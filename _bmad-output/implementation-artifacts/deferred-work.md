@@ -1676,3 +1676,18 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   passes the meeting gate. Add a vertical tolerance if P8's doorman routine puts him there at 02–03.
 - **Owners hear through floors:** Brann at his stash hears a walking player in the basement below and searches upstairs.
   Fine for now (he can't reach the basement); check it once the doorman guards the basement.
+
+## Deferred from: spec-npc-door-traversal (2026-11-28)
+
+- **The quarry cleft's Seal leaks beside its door:** after the doorway cut, a 3.9 m path still runs past `CompanyDoor`'s leaf
+  through the gap between `DoorPost_R` and `Plank_4` (posts and planks are too thin for the bake). Pre-existing (before
+  it the path ran straight through the leaf). Fix: a Not Walkable `NavMeshModifierVolume` along the Seal's plank line, in
+  the Seal's builder, then rebake.
+- Resolves two earlier entries: "NPCs walk through the locked route doors" (smuggling-route-locks-and-keys) — doorways are
+  cut and links are key-gated; "Gang basement NavMesh reaches into the tunnel" (discovery-triggers) — the basement is
+  reached only through key-gated links now, so a keyless NPC never enters it.
+- **A crossing doesn't pause for combat:** an NPC hit or attacking while on a door link keeps being moved across (about 1 s);
+  `EntityAttackStep` (`_agent.Move`) and the brain's facing can fight the crossing's facing for a few frames.
+- **A body ragdolled mid-crossing stays in the doorway** (agent disabled, no warp), and the leaf closes through it.
+- **`DoorNavAreas` key slots live for the play session**, not per region scene: once several regions exist, keys from
+  earlier scenes keep their slots and a ninth distinct key falls back to "no NPC". Clear on region unload then.

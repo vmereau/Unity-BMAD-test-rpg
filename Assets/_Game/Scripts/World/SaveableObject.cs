@@ -66,8 +66,9 @@ namespace Game.World
             var data = new ObjectSaveData();
             if (_inventory != null) data.inventory = ItemStackConverter.ToSave(_inventory.Items);
             if (_gold != null) data.gold = _gold.Gold;
-            if (_lockable != null) data.isLocked = _lockable.IsLocked;
-            if (_door != null) data.isOpen = _door.IsOpen;
+            // A door held by a passing NPC saves the state it was found in (spec-npc-door-traversal).
+            if (_lockable != null) data.isLocked = _door != null ? _door.SavedLocked : _lockable.IsLocked;
+            if (_door != null) data.isOpen = _door.SavedOpen;
             if (_entityHealth != null)
             {
                 data.hasTransform = true;

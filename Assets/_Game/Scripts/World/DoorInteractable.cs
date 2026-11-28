@@ -29,6 +29,16 @@ namespace Game.World
         private Coroutine _rotateRoutine;
         private Quaternion _closedRotation = Quaternion.identity; // authored rest pose, captured in Awake
 
+        // NPC passages (spec-npc-door-traversal): the state the first NPC found, restored once the last one is through.
+        private int _npcPassages;
+        private bool _hasSnapshot;
+        private bool _foundOpen;
+        private bool _foundLocked;
+        private Coroutine _restoreRoutine;
+        private const float RESTORE_POLL_SECONDS = 0.25f;
+        private static readonly WaitForSeconds RESTORE_POLL = new WaitForSeconds(RESTORE_POLL_SECONDS);
+        private DoorNavLink _navLink; // optional sibling: its link area waits while an NPC holds the door
+
         public string InteractPrompt
         {
             get
@@ -41,6 +51,24 @@ namespace Game.World
 
         public string NameTag => "";
         public bool IsOpen => _isOpen;
+        public float OpenDuration => _openDuration;
+        public Lockable Lockable => _lockable;
+
+        /// <summary>True while the leaf is still swinging.</summary>
+        public bool IsRotating => _rotateRoutine != null;
+
+        /// <summary>True while at least one NPC is crossing (its link's area is then left as it was).</summary>
+        public bool IsHeldByNpc => _npcPassages > 0;
+
+        /// <summary>The Visual's authored closed local rotation (the leaf's rest pose, whatever its state now).</summary>
+        public Quaternion ClosedVisualRotation => _closedRotation;
+        public Transform Visual => _visual;
+
+        /// <summary>Open state to save: the state the NPCs found while a passage holds the door, else the live one.</summary>
+        public bool SavedOpen => _hasSnapshot ? _foundOpen : _isOpen;
+
+        /// <summary>Lock state to save (see <see cref="SavedOpen"/>).</summary>
+        public bool SavedLocked => _hasSnapshot ? _foundLocked : _lockable != null && _lockable.IsLocked;
 
         /// <summary>True while the inner latch can open this door for the player: the leaf then acts as the latch.</summary>
         public bool DefersToLatch => _latch != null && _latch.isActiveAndEnabled && _latch.CanInteract;
@@ -57,6 +85,7 @@ namespace Game.World
         private void Awake()
         {
             _lockable = GetComponent<Lockable>(); // optional → null means never locked
+            _navLink = GetComponent<DoorNavLink>();
             if (_visual == null)
             {
                 GameLog.Warn(TAG, $"{gameObject.name} has no Visual transform assigned — door cannot rotate");
@@ -68,6 +97,8 @@ namespace Game.World
 
         public void Interact()
         {
+            CancelNpcRestore(); // the player takes over: whatever they do stands
+
             if (DefersToLatch)
             {
                 _latch.Interact();
@@ -122,6 +153,7 @@ namespace Game.World
         /// </summary>
         public void SetOpenImmediate(bool open)
         {
+            CancelNpcRestore(); // a load is authoritative: no NPC restore runs over it
             if (_rotateRoutine != null)
             {
                 StopCoroutine(_rotateRoutine);
@@ -129,6 +161,90 @@ namespace Game.World
             }
             _isOpen = open;
             if (_visual != null) _visual.localRotation = PoseFor(_isOpen);
+        }
+
+        /// <summary>
+        /// An NPC starts crossing (<c>NpcDoorUser</c>). The first one records the state it found; a pending restore is
+        /// called off while another NPC comes through.
+        /// </summary>
+        public void BeginNpcPassage()
+        {
+            if (_restoreRoutine != null)
+            {
+                StopCoroutine(_restoreRoutine);
+                _restoreRoutine = null;
+            }
+            else if (!_hasSnapshot) // first NPC, or the first after the player took over
+            {
+                _hasSnapshot = true;
+                _foundOpen = _isOpen;
+                _foundLocked = _lockable != null && _lockable.IsLocked;
+            }
+            _npcPassages++;
+        }
+
+        /// <summary>
+        /// An NPC is through (or gave up). The last one starts the restore: once nobody stands in the doorway
+        /// (<paramref name="isDoorwayBusy"/>) or after <paramref name="maxWait"/> seconds, the door is closed and
+        /// relocked as found.
+        /// </summary>
+        /// <param name="playerNearby">True when the player is close: the door is then closed but not relocked, so a
+        /// player who slipped in behind the NPC is never locked in.</param>
+        public void EndNpcPassage(System.Func<bool> isDoorwayBusy, System.Func<bool> playerNearby, float maxWait)
+        {
+            if (_npcPassages > 0) _npcPassages--;
+            if (_npcPassages > 0) return;
+            if (_navLink != null) _navLink.RefreshArea(); // applies a lock change deferred during the passage
+            if (!_hasSnapshot) return;
+            if (!gameObject.activeInHierarchy)
+            {
+                RestoreSnapshot(immediate: true, playerNearby);
+                return;
+            }
+            _restoreRoutine = StartCoroutine(RestoreCoroutine(isDoorwayBusy, playerNearby, maxWait));
+        }
+
+        private IEnumerator RestoreCoroutine(System.Func<bool> isDoorwayBusy, System.Func<bool> playerNearby, float maxWait)
+        {
+            float waited = 0f;
+            while (waited < maxWait && isDoorwayBusy != null && isDoorwayBusy())
+            {
+                yield return RESTORE_POLL;
+                waited += RESTORE_POLL_SECONDS;
+            }
+            _restoreRoutine = null;
+            RestoreSnapshot(immediate: false, playerNearby);
+        }
+
+        private void RestoreSnapshot(bool immediate, System.Func<bool> playerNearby)
+        {
+            if (!_hasSnapshot) return;
+            _hasSnapshot = false;
+            bool nowLocked = _lockable != null && _lockable.IsLocked;
+            DoorNavRules.RestoreActions(_foundOpen, _foundLocked, _isOpen, nowLocked, out bool close, out bool relock);
+            if (relock && playerNearby != null && playerNearby())
+            {
+                relock = false;
+                GameLog.Info(TAG, $"{gameObject.name}: player close by — closed, left unlocked");
+            }
+            if (close)
+            {
+                if (immediate) SetOpenImmediate(false);
+                else ToggleOpen();
+            }
+            if (relock) _lockable.Lock();
+        }
+
+        /// <summary>
+        /// Someone other than a passing NPC acts on the door (the player, the inner latch, a load): the NPCs' pending
+        /// restore is dropped so that action stands. Passages still in progress keep their count.
+        /// </summary>
+        public void CancelNpcRestore()
+        {
+            _hasSnapshot = false;
+            if (_restoreRoutine == null) return;
+            StopCoroutine(_restoreRoutine);
+            _restoreRoutine = null;
         }
 
         // Closed = authored rest pose; open = rest pose rotated by _openAngle around local Y.
@@ -155,6 +271,13 @@ namespace Game.World
 
         private void OnDisable()
         {
+            // A restore cut short by the disable is applied at once, so the door never stays held open.
+            if (_restoreRoutine != null)
+            {
+                _restoreRoutine = null;
+                RestoreSnapshot(immediate: true, null);
+            }
+
             // Unity silently stops coroutines on disable. Snap to the logical pose so _isOpen and the
             // transform never desync, and clear the stale handle (F4).
             if (_rotateRoutine == null) return;

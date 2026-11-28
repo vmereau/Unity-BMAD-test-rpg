@@ -69,7 +69,8 @@ Local frame of the house: x along the house toward its **west** end (the chimney
   slips behind it from either end.
 - **NavMesh:** roofs, furniture, hearth, door leaves, base, piles and rails, nets, basement walls and the tunnel's
   timber carry a Not Walkable `NavMeshModifier`; `Frame`, `Walls`, `Iron`, `Floor`, `Decks`, `Basement` and
-  `Tunnel` carry none. Goods and the hidden door are left out of the bake.
+  `Tunnel` carry none. Goods and the door roots are left out of the bake (the doors' own `NavCut` volumes still cut
+  their doorways, spec-npc-door-traversal).
 - **Night lights** (`ClockNightLight`, dark by day): a kit lantern on a bracket left of the camp door, one on the
   balcony's second post over the deck, and `HearthFire`, a shadow-casting point light. Values: the constants at
   the top of `GangHouseBuilder`.
@@ -132,8 +133,13 @@ gateway itself (x 32.4), east again along z 54.2 into the house's west wall. Its
   `_Foot`); the tunnel's walls (`Colliders/Tunnel`) line it.
 - **No seam:** stretches that meet in line overlap by 8 cm, corners are closed by 0.2 m of packed earth behind
   the planks, and the earth layer runs behind every wall and over the roof.
-- **Agents never take it:** `NavMesh/TunnelStrip`, a Not Walkable slab across its second stretch. The hidden door
-  is out of the bake too, so nobody paths into the basement.
+- **Agents walk it when they hold the key** (spec-npc-door-traversal): `TunnelStrip` is gone. The tunnel lies between
+  two locked doors (`Key_GangTunnel`), whose key-gated links are the only ways in, so a keyless NPC never paths into it.
+  The basement is reached the same way, through the hidden door's link (`Key_GangBasement`).
+- **The hidden door's NPC way:** no NavMesh is left between the lake wall and the net frame, so `BuildHiddenDoorNavPath`
+  gives its `DoorNavLink` an authored deck end (`NavMesh/HiddenDoor_DeckEnd`, 0.6 m past the nets' east end) and a via
+  point outside the door (`NavMesh/HiddenDoor_Via`). NPCs walk behind the nets like the player. Rerunning the prefab
+  build keeps both.
 - Three lanterns always burn in it (`TunnelLantern_*`), with shadows. `TunnelLantern_East` hangs one frame short of
   the door's frame (`door_leg - 1`), clear of the leaf.
 - **Door at the basement's end:** `TunnelDoor_Basement`, a nested `Poor small door` hung on the house side of the

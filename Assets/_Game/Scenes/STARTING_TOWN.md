@@ -619,10 +619,12 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   `MeetingTrigger` (the whole basement, landing included; hours 2→3; NearSpot 3 m at
   `SmugglersTunnel/Spot_SmugglingMeeting`, by `BasementCrate`; flat distance, so an NPC on the main floor right above
   passes too) → `_MeetingSeen`. `_requiredNpc` = scene `DockGuard`;
-  **TODO (P8):** add the `GangDoorman` brain to `_extraRequiredNpcs`. Until the Dock Guard's routine goes there (P5 /
-  P10) the meeting never fires in play.
-- Keys elsewhere: `Key_WarehouseCellar` in `WarehouseGuard`'s starting items, `Key_GangTunnel` + `Key_GangBasement` in
-  `HiddenStashQuest/BrannsStash`.
+  **TODO (P8):** add the `GangDoorman` brain to `_extraRequiredNpcs`. Since spec-npc-door-traversal the Dock Guard
+  goes there 02–03 (by the hidden door), so until P8 the meeting fires on him alone.
+- Keys elsewhere: `Key_WarehouseCellar` in `WarehouseGuard`'s starting items, `Key_GangBasement` in `DockGuard`'s
+  (his way into the meeting, spec-npc-door-traversal), `Key_GangTunnel` + `Key_GangBasement` in
+  `HiddenStashQuest/BrannsStash`. NPCs path through a locked door only with its key in their inventory
+  (`Scripts/World/INTERACTION.md` → NPCs and doors).
 - `CompanyStrongbox` (spec-fact-driven-seizure, quest P7): `Base_Container` chest on the warehouse tally room floor
   against its north side (23.35, 4.65, 57.0, yaw 90), empty, owned by the Warehouse Guard, locked (Lockpicking 1 or
   `Key_WarehouseCellar`), `PersistentID` → `KilledFact_CompanyStrongbox`. Keep it clear of `TallyFurniture` (z < 55.8).

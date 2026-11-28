@@ -39,6 +39,9 @@ namespace Game.Animations
         private bool _isInCombat;
         private float _upperBodyWeight;
         private float _combatLocomotion;
+        private const float MAX_LINK_STEP_SQ = 0.5f * 0.5f; // m² per frame
+        private Vector3 _lastPos;
+        private bool _hasLastPos;
 
         private void Awake()
         {
@@ -91,7 +94,16 @@ namespace Game.Animations
         public override void DriveLocomotion(NavMeshAgent agent)
         {
             if (_bridge == null || agent == null) return;
-            Vector3 worldHoriz = new Vector3(agent.velocity.x, 0f, agent.velocity.z);
+            // On an off-mesh link (a door crossing, NpcDoorUser) the agent's velocity is zero while it is moved by hand:
+            // use the root's own displacement so it walks instead of sliding.
+            Vector3 velocity = agent.velocity;
+            Vector3 pos = transform.position;
+            // A jump longer than a link step (a warp, frames without a call) is not walking: ignore that frame.
+            if (agent.isOnOffMeshLink && _hasLastPos && Time.deltaTime > 0f && (pos - _lastPos).sqrMagnitude < MAX_LINK_STEP_SQ)
+                velocity = (pos - _lastPos) / Time.deltaTime;
+            _lastPos = pos;
+            _hasLastPos = true;
+            Vector3 worldHoriz = new Vector3(velocity.x, 0f, velocity.z);
             Vector3 localVelocity = transform.InverseTransformDirection(worldHoriz);
             float normX = Mathf.Clamp(localVelocity.x / _runSpeed, -1f, 1f);
             float normZ = Mathf.Clamp(localVelocity.z / _runSpeed, -1f, 1f);

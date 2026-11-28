@@ -8,7 +8,7 @@
 
 `Game.asmdef` exists with:
 - `"name": "Game"`, `"autoReferenced": true`
-- `"references": ["Unity.InputSystem", "Unity.TextMeshPro", "Unity.Cinemachine", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"]` (URP refs are needed by `Scripts/Rendering/`)
+- `"references": ["Unity.InputSystem", "Unity.TextMeshPro", "Unity.Cinemachine", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.AI.Navigation"]` (URP refs are needed by `Scripts/Rendering/`)
 
 All scripts under `Assets/_Game/` compile into the **`Game` assembly** (not `Assembly-CSharp`).
 `InputSystem_Actions.cs` must live in `Assets/_Game/` (not `Assets/` root) so it compiles into `Game`.

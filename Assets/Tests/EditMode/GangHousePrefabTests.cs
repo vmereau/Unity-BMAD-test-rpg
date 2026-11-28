@@ -275,9 +275,8 @@ namespace Tests.EditMode
                         Assert.IsFalse(hit.transform.IsChildOf(solids), $"{hit.transform.parent.name}/{hit.name} stands in leg {i}, {along:F1} m along");
                 }
             }
-            Transform strip = _instance.transform.Find("NavMesh/TunnelStrip");
-            Assert.IsNotNull(strip, "agents are kept out of the tunnel by a Not Walkable strip");
-            Assert.AreEqual(1, new SerializedObject(strip.GetComponent("NavMeshModifierVolume")).FindProperty("m_Area").intValue);
+            // spec-npc-door-traversal: agents walk the tunnel, gated per key by its locked doors' links.
+            Assert.IsNull(_instance.transform.Find("NavMesh/TunnelStrip"), "the tunnel must stay walkable for key holders");
         }
 
         [Test]

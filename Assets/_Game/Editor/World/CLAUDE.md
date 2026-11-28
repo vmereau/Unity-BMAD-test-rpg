@@ -94,6 +94,9 @@ asset's internal name stale). The `.meta` GUID then changes in git, which is exp
   time stamp and paths run through whatever was built since. Check `NavMeshAssetManager.IsSurfaceBaking` (or the
   asset's write time) before testing paths.
 - Sparse meshes with box colliders (e.g. barricades) leave NavMesh inside them; close it with a Not Walkable volume.
+- **Every door cuts its doorway:** `Door Base/NavCut` (Not Walkable volume over the closed leaf). NPCs cross a doorway only
+  by the runtime `NavMeshLink` that `DoorNavLink` builds (`Scripts/World/INTERACTION.md` → NPCs and doors). A door whose
+  doorway can't be probed (no NavMesh within 1.6 m on one side) warns at play, and needs authored ends / via points.
 
 ### Hand-painted camp ground
 

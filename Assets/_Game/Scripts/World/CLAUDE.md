@@ -23,6 +23,7 @@
 | `DoorInteractable` / `DoorSystem` | Re-closeable door + player-side locked-door resolver → `INTERACTION.md`, Locks below |
 | `DoorLatch` | Inner-face latch that unlocks + opens a locked door with no skill / key / pick → `INTERACTION.md` |
 | `Lockable` | Lock-data holder shared by doors and containers; absence = never locked → `INTERACTION.md`, Locks below |
+| `DoorNavLink` / `NpcDoorUser` / `DoorNavRules` / `DoorNavAreas` | NPC door use: doorway link + key-gated areas, the NPC-side crossing, pure rules, area registry → `INTERACTION.md` → NPCs and doors |
 | `LockpickRules` | **Static, pure.** Key / skill / lockpick evaluation + failure toast text → `INTERACTION.md` |
 | `Bed` / `SleepSystem` / `SleepRules` | Bed prompt (player + NPC beds), player sleep flow, pure hour-picker math → `INTERACTION.md` |
 | `DialogueSystem` | Drives NPC dialogue flow: forced lines / topics, choices, give-item, close requests → `DIALOGUE_SYSTEM.md` |

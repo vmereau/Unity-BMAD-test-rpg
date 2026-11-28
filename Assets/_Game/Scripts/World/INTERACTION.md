@@ -128,6 +128,41 @@ unlocks + opens `_door` with no skill / key / pick. Interactable only while the 
 treats it as legal), so focusing the leaf from inside is never a theft and spends no pick. Optional `_unlatchedFact`
 (WorldFact) is set on lift; indexed by the Quest Explorer as a setter. Used by the quarry cleft door.
 
+### NPCs and doors (spec-npc-door-traversal)
+
+- **Doorway cut + link.** `Door Base` carries `NavCut` (Not Walkable `NavMeshModifierVolume`, 1.1 × 2.4 × 0.3 m over the
+  closed leaf: in every variant's root frame the leaf runs along +X from the hinge at z 0) and `DoorNavLink`. Before it,
+  the bake ran straight under closed and locked leaves, so agents walked through them. In `Start`, `DoorNavLink` builds a
+  bidirectional `NavMeshLink` (runtime child `NavLink`) across the leaf's middle; it probes for NavMesh 0.45–1.6 m out
+  on each side; `_authoredEnds` replace the probe on the side they stand on and `_via` points are walked between the ends (the hidden door: out behind the nets to their east end, set by `GangHouseBuilder`); it warns when it finds no end. Its cost is
+  `_crossingCost` (10, about 10 m of walking), so NPCs don't cut through houses. **Rebake after changing the cut.**
+- **Areas and per-agent gating.** `ProjectSettings/NavMeshAreas`: 3 `Door`, 4 `LockedDoor`, 5–12 `DoorKey1..8`.
+  The link's area follows `Lockable.LockChanged` (`DoorNavRules.LinkArea`): `Door` when unlocked, the key's area when
+  locked (`DoorNavAreas.AreaForKey`, assigned first come at runtime, 8 at most, overflow warned → `LockedDoor`),
+  `LockedDoor` for a lock with no key. `Entity_base`'s agent mask leaves areas 3–12 out, so monsters never path through
+  a door. `NpcDoorUser` (on `NPC_base Variant`) adds `Door` plus the area of each key it carries (polled every 1 s).
+  A door it can't open is a wall to its pathfinding. A door the player leaves unlocked opens to every NPC.
+- **Crossing.** `NpcDoorUser` turns `autoTraverseOffMeshLink` off and crosses each link itself: it unlocks with the key,
+  opens the door, waits `OpenDuration`, walks to the far end at agent speed, then calls `CompleteOffMeshLink`. If it is
+  warped, disabled or loses the link mid-way, it aborts and steps onto the nearer end. A stale mask (key just taken)
+  makes it warp back to the near end and re-plan. `HumanoidAIAnimationDriver` uses the root's displacement while the
+  agent is on a link, so the NPC walks instead of sliding.
+- **Restore.** `DoorInteractable.BeginNpcPassage` / `EndNpcPassage` are ref-counted. The first NPC records the state
+  it found, and the last one through restores it (`DoorNavRules.RestoreActions`: closes a door it found closed, relocks
+  one it found locked, leaves an open door open) once no player or conscious NPC is within 1 m of the leaf, or after
+  5 s. A player `Interact` drops the snapshot, so their action stands. `SetOpenImmediate` (load) drops it too.
+  `SaveableObject` saves `SavedOpen` / `SavedLocked`, i.e. the found state while a passage holds the door.
+- **Review hardening.** While an NPC holds a door, its link's area is left as it was. Changing it rebuilds the link under
+  the crossing agent, so the lock change is applied when the last NPC is through (`DoorNavLink.RefreshArea`).
+  - The relock is skipped when the player is within 6 m, so a player who slipped in behind is never locked in.
+  - `DoorLatch` and the player's `Interact` call `CancelNpcRestore`, so their action stands; the next NPC takes a new
+    snapshot.
+  - The NPC waits for the leaf to finish swinging, and pushes it open again if it is shut in its face.
+  - A knocked-out or dead NPC stops crossing and is put on the nearer end.
+  - A turn-back warp re-issues the brain's destination, so the brain doesn't read the warp as arrival.
+  - The leaf is measured in its closed pose (`ClosedVisualRotation`), so a door authored or restored open still gets
+    its link.
+
 ---
 
 ## Beds & sleep

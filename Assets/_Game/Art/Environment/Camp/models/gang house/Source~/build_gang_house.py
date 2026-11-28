@@ -656,12 +656,7 @@ class GangHouse:
             hook = [point[k] - side[k] * 0.16 for k in range(3)]
             self.lanterns.append({"name": name, "position": [round(hook[0], 3), round(hook[1] - 0.27, 3), round(hook[2], 3)],
                                   "out": [round(-side[0], 3), 0.0, round(-side[2], 3)], "always": True})
-        # agents never take the tunnel: a Not Walkable slab across its second leg
-        a, b = nodes[3], nodes[4]
-        f = flat([b[k] - a[k] for k in range(3)])
-        mid = [(a[k] + b[k]) * 0.5 for k in range(3)]
-        self.collider("TunnelStrip", "NotWalkable", (mid[0], mid[1] + 1.0, mid[2]), (TUNNEL_W + 1.0, 3.0, 1.2),
-                      (0.0, math.degrees(math.atan2(f[0], f[2])), 0.0), into=self.not_walkable)
+        # agents walk the tunnel: its locked doors gate it per key (spec-npc-door-traversal), no Not Walkable strip
         self.tunnel_nodes = [[round(c, 3) for c in node] for node in nodes]
 
     def tunnel_door(self, doorways):

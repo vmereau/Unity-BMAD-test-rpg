@@ -1,3 +1,4 @@
+using System;
 using Game.Core;
 using Game.Inventory;
 using Game.Progression;
@@ -27,6 +28,10 @@ namespace Game.World
         public string LockedPrompt => _lockedPrompt;
         public ItemSO KeyItem => _keyItem;
 
+        /// <summary>Raised with the new state whenever it changes (Unlock / Lock / RestoreLocked). Same-system only
+        /// (<see cref="DoorNavLink"/> re-gates its NavMesh link).</summary>
+        public event Action<bool> LockChanged;
+
         private void Awake()
         {
             // Every lock must define its skill; resolvers fall back to "lockpick only" when it is missing.
@@ -34,14 +39,29 @@ namespace Game.World
                 GameLog.Warn(TAG, $"{gameObject.name} is locked but has no required skill — assign one");
         }
 
-        /// <summary>Save/load: sets the lock state directly (can re-lock). No log, no event.</summary>
-        public void RestoreLocked(bool locked) => _isLocked = locked;
+        /// <summary>Save/load: sets the lock state directly (can re-lock). No log; raises <see cref="LockChanged"/> on a change.</summary>
+        public void RestoreLocked(bool locked)
+        {
+            if (_isLocked == locked) return;
+            _isLocked = locked;
+            LockChanged?.Invoke(_isLocked);
+        }
 
         public void Unlock()
         {
             if (!_isLocked) return;
             _isLocked = false;
             GameLog.Info(TAG, $"{gameObject.name} unlocked");
+            LockChanged?.Invoke(false);
+        }
+
+        /// <summary>Locks it again (an NPC with the key, after passing a door). Idempotent.</summary>
+        public void Lock()
+        {
+            if (_isLocked) return;
+            _isLocked = true;
+            GameLog.Info(TAG, $"{gameObject.name} locked");
+            LockChanged?.Invoke(true);
         }
     }
 }

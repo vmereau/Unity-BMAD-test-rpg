@@ -43,6 +43,7 @@ namespace Game.Editor.World
         internal const int VERSION = 2;
         private const string DOOR_PATH = "Assets/_Game/Prefabs/World/Doors/Poor small door.prefab";
         private const string HIDDEN_DOOR = "HiddenDoor";
+        private const float HIDDEN_DOOR_DECK_CLEAR = 0.6f; // the deck end of the hidden door's NPC way, past the nets' east end
         private const string HIDDEN_DOOR_SAVE_ID = "area1-gang-house-hidden-door"; // fixed, so a rebuild keeps the saved door state
         internal const string TUNNEL_DOOR = "TunnelDoor_Basement";
         private const string TUNNEL_DOOR_SAVE_ID = "area1-gang-house-tunnel-door";
@@ -309,7 +310,9 @@ namespace Game.Editor.World
                 BuildBoxes(root.transform, parts);
                 foreach (JToken point in parts["lanterns"]) BuildLantern(root.transform, (JObject)point, lantern, dayNight, glow);
                 foreach (JToken point in parts["lights"]) BuildFireLight(root.transform, (JObject)point, dayNight);
-                RouteDoorLocks.Lock(BuildDoor(root.transform, doorPrefab, HIDDEN_DOOR, HIDDEN_DOOR_SAVE_ID, facts.HiddenDoor), skill, basementKey);
+                GameObject hiddenDoor = BuildDoor(root.transform, doorPrefab, HIDDEN_DOOR, HIDDEN_DOOR_SAVE_ID, facts.HiddenDoor);
+                RouteDoorLocks.Lock(hiddenDoor, skill, basementKey);
+                BuildHiddenDoorNavPath(root.transform, hiddenDoor, facts);
                 RouteDoorLocks.Lock(BuildDoor(root.transform, doorPrefab, TUNNEL_DOOR, TUNNEL_DOOR_SAVE_ID, facts.TunnelDoor), skill, tunnelKey);
 
                 string folder = PREFAB_PATH.Substring(0, PREFAB_PATH.LastIndexOf('/'));
@@ -457,6 +460,49 @@ namespace Game.Editor.World
             saveSo.FindProperty(Game.Editor.Save.SaveableObjectValidator.SAVE_ID_PROPERTY).stringValue = saveId;
             saveSo.ApplyModifiedPropertiesWithoutUndo();
             return door;
+        }
+
+        /// <summary>
+        /// The hidden door's NPC way onto the deck (spec-npc-door-traversal): no NavMesh is left between the lake wall
+        /// and the net frame, so its <see cref="DoorNavLink"/> gets an authored deck end just past the nets' east end and
+        /// a via point outside the door, halfway to the nets. NPCs walk behind the nets like the player.
+        /// </summary>
+        private static void BuildHiddenDoorNavPath(Transform root, GameObject door, HouseFacts house)
+        {
+            float[] nets = house.Anchor("nets");        // min x, max x, z, y: the prefab's frame
+            float[] doorway = house.Anchor("hiddenDoor"); // min x, max x, height, outer z, floor y
+            float behind = (doorway[3] + nets[2]) * 0.5f; // between the wall's outer face and the frame
+            Transform nav = root.Find(NAVMESH);
+            if (nav == null)
+            {
+                nav = new GameObject(NAVMESH).transform;
+                nav.SetParent(root, false);
+            }
+            Transform via = MakeMarker(nav, "HiddenDoor_Via", new Vector3((doorway[0] + doorway[1]) * 0.5f, doorway[4], behind));
+            Transform deck = MakeMarker(nav, "HiddenDoor_DeckEnd", new Vector3(nets[1] + HIDDEN_DOOR_DECK_CLEAR, doorway[4], behind));
+
+            var link = door.GetComponent<DoorNavLink>();
+            if (link == null)
+            {
+                GameLog.Warn(TAG, $"{door.name} has no DoorNavLink (Door Base) — NPCs can't use the hidden door");
+                return;
+            }
+            var so = new SerializedObject(link);
+            SerializedProperty ends = so.FindProperty("_authoredEnds");
+            ends.arraySize = 1;
+            ends.GetArrayElementAtIndex(0).objectReferenceValue = deck;
+            SerializedProperty vias = so.FindProperty("_via");
+            vias.arraySize = 1;
+            vias.GetArrayElementAtIndex(0).objectReferenceValue = via;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static Transform MakeMarker(Transform parent, string name, Vector3 localPosition)
+        {
+            var marker = new GameObject(name).transform;
+            marker.SetParent(parent, false);
+            marker.localPosition = localPosition;
+            return marker;
         }
 
         /// <summary>
