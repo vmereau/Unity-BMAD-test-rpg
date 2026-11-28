@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_SmugglersTunnel
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: SmugglersTunnel
+  title: Bigger Than It Looks
+  description: Warden Voss thinks Venn's grain was the small end of something. The Company's cargo leaves the camp clean and counted, and yet the gang never runs short of what it sells. Voss is short of men he can trust, so he wants the new face to find out how it's done. Ask around, earn a friend or two, and see where it leads.
+  startPart:
+    fact: {fileID: 11400000, guid: 8dd7c39e53ec07b48b86b0050ba7c73f, type: 2}
+    entry: Voss thinks Venn's grain was the small end of something bigger. He has no men to spare, so the new face gets to find out how it's done.
+  completedParts:
+  - fact: {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
+    entry: I told Voss about the tunnel and named the men who keep it. The two guards lose a month's pay, and Brann loses his goods and his purse.
+  - fact: {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
+    entry: I told Voss about the tunnel between his cellar and the gang house. Brann's goods are seized. The men who held the door are still nobody's business but mine.
+  - fact: {fileID: 11400000, guid: ef87ce892523f3b4e901ff183b9229e6, type: 2}
+    entry: 'I told Voss what Brann wanted him told: a bit of field grain for friends, nothing more. Brann paid a fine, stood a morning on the stage, and kept his tunnel.'
+  failedParts: []
+  steps:
+  - title: The cellar's other door
+    description: Whatever the gang sells leaves the camp somehow, and the Company's cargo leaves from the warehouse.
+    parts:
+    - fact: {fileID: 11400000, guid: 38d633ea0d0479741b9f6d61bdf2e5f8, type: 2}
+      entry: In the cellar's side room there's a door with a gang lock on it, not a Company one.
+  - title: Where the tunnel goes
+    description: Someone dug a way into the Company's cellar. Find where it starts.
+    parts:
+    - fact: {fileID: 11400000, guid: c99ce264c292871469659176f84b6d4d, type: 2}
+      entry: Behind it, a shored tunnel runs under the wilderness gate.
+    - fact: {fileID: 11400000, guid: 722a30b2812462f408124f7f681e4fab, type: 2}
+      entry: It comes up in a basement under the gang house, with a hidden door onto the gang's pier.
+  - title: Who's in on it
+    description: A tunnel needs men who look the other way at both ends.
+    parts:
+    - fact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
+      entry: Garrick Dunn, the night dock guard, counts the barges out and chalks them short.
+    - fact: {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
+      entry: Edwy Marl keeps the wilderness gate at night, and the gang's boats go by him.
+    - fact: {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}
+      entry: Ketch keeps the gang's door, the one behind the nets.
+  - title: Brann's version
+    description: Brann has a smaller story he'd like the Warden to believe.
+    parts:
+    - fact: {fileID: 11400000, guid: d3274d811c8ced743b00e3c5ea608ec2, type: 2}
+      entry: Brann wants Voss told that he only took some field grain to feed his friends. Nothing else.

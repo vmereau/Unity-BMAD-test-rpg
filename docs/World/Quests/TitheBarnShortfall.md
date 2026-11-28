@@ -131,9 +131,9 @@ startPart:
 
 completedParts:     # ANY true → completed
   - fact:  DialogueFact_FarmReeve_Shortfall_ReportedGuard
-    entry: "I gave Pell the thief's name: Osric Venn, a garrison guard with a key to the barn."
+    entry: "I gave Pell the thief's name: Osric Venn, a garrison guard with a key to the barn. Pell says the Warden wants a word."
   - fact:  DialogueFact_FarmReeve_Shortfall_BlamedPim
-    entry: "I gave Pell a name, just not the right one. Pim from the field gang will pay for Venn's sacks."
+    entry: "I gave Pell a name, just not the right one. Pim from the field gang will pay for Venn's sacks. Pell says the Warden wants a word."
 
 failedParts:
   - fact:  KilledFact_BarnGuard
@@ -251,8 +251,9 @@ npcs:
           - Player: "It's Pim, from your field gang."  → Text_FarmReeve_Report_Pim  [sets: DialogueFact_FarmReeve_Shortfall_BlamedPim]  [requires: Mem_FarmReeve_GateDeal]
           - Player: "Not yet."  → END
           - NPC (Guard): "O.V., three sacks, twelve coin, every week, in the gang's own chalk. So it was never my count that was wrong. A Company man with a Company key. I'll take this up to the Warden myself, and I'll write down who brought it. Here, twenty-five, as promised."
+          - NPC (Guard_2): "And go up to the Warden. He asked to see whoever found my thief, and he doesn't ask twice."   # SmugglersTunnel hook (P9)
           - NPC (NoProof): "A Company guard, on a newcomer's word? If he takes it, he sells it. Find who buys my grain, and bring me something with his name on it."
-          - NPC (Pim): "Pim? I had him down as slow, not careful. Then again, slow men count badly too. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised."
+          - NPC (Pim): "Pim? I had him down as slow, not careful. Then again, slow men count badly too. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised. And go up to the Warden. He asked to see whoever found my thief, and he doesn't ask twice."   # last sentence: SmugglersTunnel hook (P9)
 
       - asset: Mem_FarmReeve_GateDeal        # gate memory, no start dialogue (V15 via gated choice, V17 same NPC)
         unlock:     [DialogueFact_BarnGuard_DealStruck]

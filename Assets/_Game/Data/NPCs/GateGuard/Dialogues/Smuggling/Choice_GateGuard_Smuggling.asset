@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_GateGuard_Smuggling
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Boats? I watch the road, not the water. There's nothing on the lake at night but fog.
+  nextNode: {fileID: 0}
+  _id: f2ad0d67dc8357547b07ad3f06d94d03
+  choices:
+  - text: Brann's tally says the gate let the second boat through, for five extra.
+    requiredMemory: {fileID: 11400000, guid: 40aaeeedf4a159a45b2e2c4eef5d987b, type: 2}
+    nextNode: {fileID: 11400000, guid: d830711418839ff4bb93661fb9cb4fbf, type: 2}
+    dialogueFact: {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: There's a gang key in the chest by your bed.
+    requiredMemory: {fileID: 11400000, guid: 86e97bf8bf70f1e48bcc37eceaf7fe0f, type: 2}
+    nextNode: {fileID: 11400000, guid: d830711418839ff4bb93661fb9cb4fbf, type: 2}
+    dialogueFact: {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Nothing.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}

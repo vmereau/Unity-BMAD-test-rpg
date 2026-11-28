@@ -2,8 +2,8 @@
 
 > Loaded when Claude accesses this NPC's data. Character sheet for Dock Guard — read it before writing any dialogue, memory or behaviour for this NPC.
 >
-> **Status: draft.** Night watch of `RestrictedAreas/RA_Docks`
-> (`spec-restricted-areas-trespass`). Identity fields marked TBD are still open.
+> Night watch of `RestrictedAreas/RA_Docks` (`spec-restricted-areas-trespass`), and "the dock man" of the smuggling
+> chain (`docs/World/Quests/SmugglersTunnel.md`).
 
 ---
 
@@ -11,12 +11,12 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Dock Guard (personal name TBD) |
-| **Nickname / Known As** | <!-- TBD --> |
+| **Name** | Garrick Dunn (`entityName`) |
+| **Nickname / Known As** | The dock guard; "the dock man" in Brann's dock tally |
 | **Profession** | Company guard of the dock compound |
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | Dock guard post by the compound gate (day); the docks (night) (npc-013) |
-| **Age** | <!-- TBD --> |
+| **Age** | Early 40s |
 
 ---
 
@@ -24,10 +24,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Alignment** | <!-- TBD --> |
+| **Alignment** | Corrupt by habit: keeps every rule he isn't paid to break |
 | **Traits** | Watchful, rule-bound, tired |
-| **Fears / Flaws** | <!-- TBD --> |
-| **Desires / Goals** | <!-- TBD --> |
+| **Fears / Flaws** | Losing a month's pay; Brann's men; thinks a count signed is a count true |
+| **Desires / Goals** | The extra coin a guard's wage never gives, and a quiet watch |
 
 ---
 
@@ -47,7 +47,10 @@
 
 ## Background
 
-<!-- TBD — 2–4 sentences: origin, key event, current situation. -->
+Garrick has stood the Company's night watch on the docks for years, long enough to know that a crate counted and signed
+is never opened again. Brann's people pay him to count the barge cargo out twelve and chalk it ten, and the goods packed
+in among the Company's crates leave the camp under his signature. He keeps a copy of the tunnel key in the chest by his
+bed and goes down to the gang's basement at two each night to settle the count with Ketch.
 
 ## Behaviour
 
@@ -67,6 +70,6 @@
 | Asset | Path |
 |-------|------|
 | KilledFact | `Assets/_Game/Data/Enemies/StartingTown/Generic/KilledFact_DockGuard.asset` |
-| Dialogues | none yet |
-| Memories | none yet |
+| Dialogues | `Dialogues/Smuggling/` ("About the night barges.", SmugglersTunnel: evidence choices set `DialogueFact_DockGuard_Smuggling_Named`) |
+| Memories | `Mem_DockGuard_Smuggling` (unlock `QuestFact_SmugglersTunnel_Started`); gate memories `_GateTally`, `_GateKey`, `_GateMeeting` |
 | Scene instance | `StartingTown.unity` → `DockGuard` (`NPC_base Variant` + `NpcRoutine`) |

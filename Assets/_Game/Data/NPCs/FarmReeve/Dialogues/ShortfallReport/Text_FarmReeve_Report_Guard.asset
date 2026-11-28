@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Text_FarmReeve_Report_Guard
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: O.V., three sacks, twelve coin, every week, in the gang's own chalk. So it was never my count that was wrong. A Company man with a Company key. I'll take this up to the Warden myself, and I'll write down who brought it. Here, twenty-five, as promised.
-  nextNode: {fileID: 0}
+  nextNode: {fileID: 11400000, guid: 9bfa516cbf7e3e942a8900e9302cb99b, type: 2}
   _id: faca6c20fe7bdf7428e414186ec9ff83

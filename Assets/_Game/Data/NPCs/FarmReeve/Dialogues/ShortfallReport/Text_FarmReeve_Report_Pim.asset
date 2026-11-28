@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Report_Pim
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Pim? I had him down as slow, not careful. Then again, slow men count badly too. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised.
+  text: Pim? I had him down as slow, not careful. Then again, slow men count badly too. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised. And go up to the Warden. He asked to see whoever found my thief, and he doesn't ask twice.
   nextNode: {fileID: 0}
   _id: 30c2a2f705317f14d9e18de29cca6e15

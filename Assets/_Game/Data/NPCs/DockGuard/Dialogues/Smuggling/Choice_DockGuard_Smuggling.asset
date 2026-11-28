@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_DockGuard_Smuggling
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: The barges go out counted, signed and closed, same as every night. Nothing to ask about. So, off my dock.
+  nextNode: {fileID: 0}
+  _id: fd0722182044d5646a681bcd622108ba
+  choices:
+  - text: Brann's tally says the dock man counts twelve and chalks ten.
+    requiredMemory: {fileID: 11400000, guid: 7a60b9f4caee8ce42a480b9649d6f920, type: 2}
+    nextNode: {fileID: 11400000, guid: 9e63d7e9e79064f4aaf3e42724666a53, type: 2}
+    dialogueFact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Why does a Company guard keep a gang key in his chest?
+    requiredMemory: {fileID: 11400000, guid: 453805acfcc8d53459f332335f90ad1f, type: 2}
+    nextNode: {fileID: 11400000, guid: 9e63d7e9e79064f4aaf3e42724666a53, type: 2}
+    dialogueFact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: I saw you in the gang's basement last night.
+    requiredMemory: {fileID: 11400000, guid: cf7a9092ef1fe6e419f8f717b3ee6834, type: 2}
+    nextNode: {fileID: 11400000, guid: 9e63d7e9e79064f4aaf3e42724666a53, type: 2}
+    dialogueFact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Nothing.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}

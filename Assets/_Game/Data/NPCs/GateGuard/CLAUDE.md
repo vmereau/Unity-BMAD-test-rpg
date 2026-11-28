@@ -2,7 +2,7 @@
 
 > Loaded when Claude accesses this NPC's data. Character sheet for Edwy Marl — read it before writing any dialogue, memory or behaviour for this NPC.
 >
-> **Status: draft.** Accomplice "the gate" in the smuggling chain (`docs/World/Quests/SmugglersTunnel.md` →
+> Accomplice "the gate" in the smuggling chain (`docs/World/Quests/SmugglersTunnel.md` →
 > GateGuard, npc-021). Placed in StartingTown (spec-place-smuggling-accomplices).
 
 ---
@@ -67,7 +67,7 @@ home with the barges.
 | Asset | Path |
 |-------|------|
 | Equipment | `_startingEquipment`: `Armor_CompanyGrunt` + `Weapon_ShortIronSword` (stats copied from `NPC_DockGuard`) |
-| Quest role | SmugglersTunnel accomplice "the gate": memories `Mem_GateGuard_Greeting`, `_Smuggling`, `_GateTally`, `_GateKey`; fact `DialogueFact_GateGuard_Smuggling_Named` (to build — `/quests:implement SmugglersTunnel`) |
+| Quest role | SmugglersTunnel accomplice "the gate": memories `Mem_GateGuard_Greeting`, `_Smuggling`, `_GateTally`, `_GateKey`; fact `DialogueFact_GateGuard_Smuggling_Named` |
 | Bed / chest | `SmugglersTunnel/GateGuardBed` (barracks `Bunk_1`) and `GateGuardChest` at its foot, both owned by him; the chest holds a `Key_GangTunnel` copy, `ContainerTakeFact` → `WorldFact_Smuggling_GateGuardKeyFound` |
 | Scene | `StartingTown.unity` → scene-root `GateGuard` (`NPC_base Variant` + `NpcRoutine`, torch at night). Routine: 21–06 Stand `NpcRoutineSpots/Spot_GateGuard_Night` (wilderness gateway, camp side; label `Gate`), 06–14 Sleep in `GateGuardBed`, 14–21 Stand `Spot_GateGuard_Yard` (garrison yard by the well, off duty; label `Yard`) |
 | KilledFact | `Assets/_Game/Data/Enemies/StartingTown/Generic/KilledFact_GateGuard.asset` (also `NPC_GateGuard._killedFact`) |

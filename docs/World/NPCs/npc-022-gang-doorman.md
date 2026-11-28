@@ -73,5 +73,4 @@ Sleeps in `worker-hut-28` in the Mafia zone. Carries `Key_GangTunnel` and `Key_G
 
 ## Open Threads
 
-- Dialogue scripts and memories not yet built (`/quests:implement SmugglersTunnel`)
 - Head / skin tone not assigned

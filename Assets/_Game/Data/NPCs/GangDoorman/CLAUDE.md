@@ -2,7 +2,7 @@
 
 > Loaded when Claude accesses this NPC's data. Character sheet for Ketch — read it before writing any dialogue, memory or behaviour for this NPC.
 >
-> **Status: draft.** Accomplice "the door" in the smuggling chain (`docs/World/Quests/SmugglersTunnel.md` →
+> Accomplice "the door" in the smuggling chain (`docs/World/Quests/SmugglersTunnel.md` →
 > GangDoorman, npc-022). Placed in StartingTown (spec-place-smuggling-accomplices).
 
 ---
@@ -65,6 +65,6 @@ Dock Guard's coin for the tunnel the same way he takes Brann's: without thinking
 |-------|------|
 | Stats / equipment | `NPC_GangDoorman`: level 8, armour 15, 180 HP, 25 damage; `_startingEquipment` `Weapon_Axe` (no armour) |
 | Keys | `Key_GangTunnel` + `Key_GangBasement` in the scene instance's `InventorySystem` `_startingItems` (lootable after a knockout; lets him path through the locked doors) |
-| Quest role | SmugglersTunnel accomplice "the door": memories `Mem_GangDoorman_Greeting`, `_Smuggling`, `_GateTally`, `_GateMeeting`; fact `DialogueFact_GangDoorman_Smuggling_Named` (to build — `/quests:implement SmugglersTunnel`). His brain is in `MeetingTrigger._extraRequiredNpcs` and `NPC_GangDoorman` in `RA_GangBasement`'s owners (`Scenes/STARTING_TOWN.md` → Smuggling route holders) |
+| Quest role | SmugglersTunnel accomplice "the door": memories `Mem_GangDoorman_Greeting`, `_Smuggling`, `_GateTally`, `_GateMeeting`; fact `DialogueFact_GangDoorman_Smuggling_Named`. His brain is in `MeetingTrigger._extraRequiredNpcs` and `NPC_GangDoorman` in `RA_GangBasement`'s owners (`Scenes/STARTING_TOWN.md` → Smuggling route holders) |
 | Scene | `StartingTown.unity` → scene-root `GangDoorman` (`NPC_base Variant` + `NpcRoutine`, no night torch). Routine: 06–21 Stand `NpcRoutineSpots/Spot_GangDoorman_Deck` (label `Deck`), 02–03 Stand `SmugglersTunnel/Spot_SmugglingMeeting` (label `Meeting`), 21–02 / 03–06 Sleep in `SmugglersTunnel/KetchBed` (owned by him, in `MafiaZone/worker-hut-28`) |
 | KilledFact | `Assets/_Game/Data/Enemies/StartingTown/Generic/KilledFact_GangDoorman.asset` (also `NPC_GangDoorman._killedFact`) |

@@ -20,9 +20,9 @@ MonoBehaviour:
     entry: Reeve Pell's tithe barn is short every dawn, and the lock is never forced. He'll pay for the thief's name.
   completedParts:
   - fact: {fileID: 11400000, guid: e4b30bd6eee0339409afaecd06ae723a, type: 2}
-    entry: 'I gave Pell the thief''s name: Osric Venn, a garrison guard with a key to the barn.'
+    entry: 'I gave Pell the thief''s name: Osric Venn, a garrison guard with a key to the barn. Pell says the Warden wants a word.'
   - fact: {fileID: 11400000, guid: cae7dd430b7513a4cb9f63344d8049ff, type: 2}
-    entry: I gave Pell a name, just not the right one. Pim from the field gang will pay for Venn's sacks.
+    entry: I gave Pell a name, just not the right one. Pim from the field gang will pay for Venn's sacks. Pell says the Warden wants a word.
   failedParts:
   - fact: {fileID: 11400000, guid: 4cef2c1fbf261d044a5735d90fc634a8, type: 2}
     entry: Venn is dead. Whatever he knew about the barn went into the ground with him.

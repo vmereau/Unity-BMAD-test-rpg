@@ -74,5 +74,4 @@ in a garrison barracks bed; the chest beside it holds a `Key_GangTunnel` copy, w
 
 ## Open Threads
 
-- Dialogue scripts and memories not yet built (`/quests:implement SmugglersTunnel`)
 - Head / skin tone not assigned

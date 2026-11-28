@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_GateGuard_Smuggling
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: d9d05cc2f37133044b9c1b760ad4c836, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
+  - {fileID: 11400000, guid: d3274d811c8ced743b00e3c5ea608ec2, type: 2}
+  - {fileID: 11400000, guid: 3d6925ad211b04f4997def58f8071693, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 0edfa6c6d3848514abf6addbf44f4443, type: 2}

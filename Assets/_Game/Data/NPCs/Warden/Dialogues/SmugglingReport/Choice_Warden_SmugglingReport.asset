@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Warden_SmugglingReport
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Well? I don't pay for news that there isn't any.
+  nextNode: {fileID: 0}
+  _id: d299b617a50ee5747a771c9dab3f0095
+  choices:
+  - text: There's a tunnel from your cellar to the gang house. Your dock man, your gate man and the gang's doorman keep it.
+    requiredMemory: {fileID: 11400000, guid: f775b4bbdede7bf4d9a06793d1361891, type: 2}
+    nextNode: {fileID: 11400000, guid: a362e497150124f4bbcd5c8fd8b633c3, type: 2}
+    dialogueFact: {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: There's a tunnel from your warehouse cellar to the gang house.
+    requiredMemory: {fileID: 11400000, guid: 3f3b2cdf43e142c47890fc64f0bc2fb5, type: 2}
+    nextNode: {fileID: 11400000, guid: 5a078f195331fc040902b1d24d9823ed, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: It's Brann. He takes field grain to feed his friends. That's all there is.
+    requiredMemory: {fileID: 11400000, guid: ee0a14e8dcb254e4983596b4241e67f1, type: 2}
+    nextNode: {fileID: 11400000, guid: bf07e50bc7a9df14a84786baa4cbcd1b, type: 2}
+    dialogueFact: {fileID: 11400000, guid: ef87ce892523f3b4e901ff183b9229e6, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Not yet.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}

@@ -1,7 +1,7 @@
 # Quest Spec — SmugglersTunnel
 
 > Template version: 1.1
-> Status: `ready`
+> Status: `implemented`
 > Spec path: `docs/World/Quests/SmugglersTunnel.md`
 > Design with `/quests:design`, build with `/quests:implement SmugglersTunnel`, check with `/quests:audit SmugglersTunnel`.
 
@@ -85,7 +85,7 @@ No fail state. Killing an accomplice only removes his evidence path.
 | P6 | **Basement restricted area** (done: same spec; owner Brann by entity, doorman added in P8) | "Confront them, probably a fight" | `RA_GangBasement` (basement + tunnel's gang half), owned by the doorman (and Brann). The existing trespass flow (warn → chase → `ShouldFightTrespasser`) gives the fight with no new code |
 | P7 | **Seizure of Brann's goods and money** (done, `spec-fact-driven-seizure`) | Company ending | `SmugglersTunnel/Seizure` (`FactSeizure`) on `Reported` / `ReportedAll`: `BrannsStash` (tally + keys spared), `BasementCrate`'s gold and Brann's purse (25) go into `SmugglersTunnel/CompanyStrongbox` (tally room, Warehouse Guard's, locked), then `WorldFact_Smuggling_GoodsSeized`. The basement goods props go on `GoodsSeized` (`FactRemovedObject`, wired by the gang house builder; it also gained optional any-of facts). The two report `DialogueFact` assets exist already. Nobody is removed |
 | P8 | **New NPCs** (done: `/NPC:create` for both + spec-place-smuggling-accomplices) | Accomplices | `GateGuard` (Edwy Marl) and `GangDoorman` (Ketch) placed in StartingTown with `KilledFact_GateGuard` / `_GangDoorman`. Edwy: 21–06 the wilderness gateway, 06–14 Sleep in `GateGuardBed` (barracks `Bunk_1`, he owns bed and chest), 14–21 off duty by the garrison well. Ketch: 06–21 the deck by the hidden door, 02–03 the meeting spot, otherwise Sleep in `KetchBed` (`MafiaZone/worker-hut-28`); carries `Key_GangTunnel` + `Key_GangBasement`; in `MeetingTrigger._extraRequiredNpcs` and `RA_GangBasement`'s owners. Dock Guard leaves his patrol 02–03 for the meeting. Still open: the Dock Guard's identity (name, background), filled by `/quests:implement` |
-| P9 | **Counted Twice edits** | Pell sends the player to Voss | See Quest Dependencies → `edits` |
+| P9 | **Counted Twice edits** (done with `/quests:implement`) | Pell sends the player to Voss | See Quest Dependencies → `edits` |
 
 ---
 
@@ -439,12 +439,29 @@ rewards:
 
 ## Implementation Checklist
 
-- [ ] Prerequisites P1–P8 shipped (separate specs; P5 + P10 done in spec-npc-door-traversal), P9 edits done
-- [ ] Fact assets created
-- [ ] QuestSO created — `Assets/_Game/Data/Quests/SmugglersTunnel/Quest_SmugglersTunnel.asset`
-- [ ] NPCs created — `GateGuard`, `GangDoorman`; DockGuard sheet filled
-- [ ] Dialogue chains + memories created (Warden, StashOwner, DockGuard, GateGuard, GangDoorman)
-- [ ] PlayerRewardSO assets created
-- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
-- [ ] `quest_report SmugglersTunnel` shows no Error / Warning
+- [x] Prerequisites P1–P8 shipped (P8: `spec-place-smuggling-accomplices`), P9 edits done (`Text_FarmReeve_Report_Guard_2`,
+  last sentence of `Text_FarmReeve_Report_Pim`, both Counted Twice completed entries, `TitheBarnShortfall.md`)
+- [x] Fact assets created — `Assets/_Game/Data/Facts/`: `DialogueFact_Warden_Smuggling_Assigned`, `_CoverStory`
+  (`_Reported` / `_ReportedAll` existed), `DialogueFact_DockGuard_Smuggling_Named`, `DialogueFact_GateGuard_Smuggling_Named`,
+  `DialogueFact_GangDoorman_Smuggling_Named`, `DialogueFact_StashOwner_Smuggling_Joined`, `_Refused`,
+  `DialogueFact_StashOwner_SmugglingAfter_Paid`, `QuestFact_SmugglersTunnel_Started`, `_Completed`, `_Step1`, `_Step2`.
+  WorldFacts and KilledFacts came with P2–P8
+- [x] QuestSO created — `Assets/_Game/Data/Quests/SmugglersTunnel/Quest_SmugglersTunnel.asset` (4 steps, 3 completed parts)
+- [x] NPCs created — `GateGuard`, `GangDoorman` (and placed); DockGuard sheet filled (Garrick Dunn, `entityName` set)
+- [x] Dialogue chains + memories created:
+  - Warden: `Dialogues/Smuggling/` (Start Venn / Pim, Text Venn / Pim / Shared / Shared_2), `Dialogues/SmugglingReport/`
+    (Start, Choice, Text Report_All / _Route / _Cover); `Mem_Warden_Smuggling_Venn`, `_Pim`, `_SmugglingReport`,
+    `_GateRoute`, `_GateAllNamed`, `_GateJoined`
+  - StashOwner: `Dialogues/Tunnel/` (Start, Choice, Text Joined + `_2`, Refused), `Dialogues/SmugglingAfter/` (Start / Text
+    Joined, Start / Text Reported); `Mem_StashOwner_Tunnel`, `_SmugglingAfter_Joined`, `_SmugglingAfter_Reported`,
+    `_SmugglingAfter_ReportedAll`
+  - DockGuard: `Dialogues/Smuggling/` (Start, Choice, Text Named); `Mem_DockGuard_Smuggling`, `_GateTally`, `_GateKey`, `_GateMeeting`
+  - GateGuard: `Dialogues/Greeting/` ("What do you guard here?"), `Dialogues/Smuggling/`; `Mem_GateGuard_Greeting`,
+    `_Smuggling`, `_GateTally`, `_GateKey`
+  - GangDoorman: `Dialogues/Greeting/` ("What's on this deck?"), `Dialogues/Smuggling/`; `Mem_GangDoorman_Greeting`,
+    `_Smuggling`, `_GateTally`, `_GateMeeting`
+- [x] PlayerRewardSO assets created — `Assets/_Game/Data/Rewards/PlayerReward_SmugglersTunnel_Step1` (100 XP), `_Step2`
+  (100 XP), `_Completed` (150 XP), `_ReportedAll` (40 gold), `_Reported` (20 gold), `_BrannsShare` (40 gold, on `_Paid`)
+- [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
+- [x] `quest_report SmugglersTunnel` shows no Error / Warning (audit: 0 issues on this quest and on all 99 memories)
 - [ ] Deferred trust steps added once the trust quests exist

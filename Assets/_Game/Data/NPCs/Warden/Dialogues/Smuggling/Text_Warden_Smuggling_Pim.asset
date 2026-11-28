@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Warden_Smuggling_Pim
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Pell gave me a field hand. A field hand steals a sack to eat. He doesn't sell it, and the gang sells a great deal more than sacks.
+  nextNode: {fileID: 11400000, guid: c7b3fc5854fc11141ad0f16beb848fe1, type: 2}
+  _id: 3e490683d8e0a5c47b28e6f347e82dd6

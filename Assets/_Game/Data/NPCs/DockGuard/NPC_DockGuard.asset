@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6497232981e61d42abf8ddcb4e1ea99, type: 3}
   m_Name: NPC_DockGuard
   m_EditorClassIdentifier: Game::Game.NPC.NPCDataSO
-  entityName: Dock Guard
+  entityName: Garrick Dunn
   _faction: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
   _aidGroup: {fileID: 0}
   _level: 10
@@ -57,7 +57,11 @@ MonoBehaviour:
   dayState: 2
   nightState: 2
   prefab: {fileID: 0}
-  memories: []
+  memories:
+  - {fileID: 11400000, guid: 453805acfcc8d53459f332335f90ad1f, type: 2}
+  - {fileID: 11400000, guid: cf7a9092ef1fe6e419f8f717b3ee6834, type: 2}
+  - {fileID: 11400000, guid: 7a60b9f4caee8ce42a480b9649d6f920, type: 2}
+  - {fileID: 11400000, guid: 9d4ba350898a7bb4f9ff5a26968bb09a, type: 2}
   _killedFact: {fileID: 11400000, guid: 739693e956e647a4ab8b5c88f4dbffaa, type: 2}
   _head: {fileID: 11400000, guid: 25ccb90c8c1352945898cdb895ece71b, type: 2}
   _skinTone: {fileID: 11400000, guid: 757a3676542f40b44a7b7a066980daf0, type: 2}

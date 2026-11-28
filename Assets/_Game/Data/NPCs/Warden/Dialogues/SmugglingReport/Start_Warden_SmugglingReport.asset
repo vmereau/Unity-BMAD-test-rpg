@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_Warden_SmugglingReport
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: About the cargo.
+  nextNode: {fileID: 11400000, guid: d299b617a50ee5747a771c9dab3f0095, type: 2}
+  _id: c06602cf4650edd4e95dc382d897eb81
+  dialogueFact: {fileID: 0}

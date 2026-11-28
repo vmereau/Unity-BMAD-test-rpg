@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_GangDoorman_Smuggling
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Wall. Behind the nets there's a wall. Walls are dull.
+  nextNode: {fileID: 0}
+  _id: 2dc09b805d308f048826e87eb281209e
+  choices:
+  - text: Brann docked you two for sleeping on watch. It's in his tally.
+    requiredMemory: {fileID: 11400000, guid: ff90fb49596379e4282e41e4a0d5dd97, type: 2}
+    nextNode: {fileID: 11400000, guid: c26614489fedc5b4ea5fa29edb0d9faf, type: 2}
+    dialogueFact: {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: I saw you and the dock guard counting coin in the basement.
+    requiredMemory: {fileID: 11400000, guid: af455d696fc8a834fbd0fc25f5747da7, type: 2}
+    nextNode: {fileID: 11400000, guid: c26614489fedc5b4ea5fa29edb0d9faf, type: 2}
+    dialogueFact: {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Nothing.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}

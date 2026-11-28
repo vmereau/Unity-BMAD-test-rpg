@@ -606,6 +606,10 @@ MonoBehaviour:
   _swimPitchMin: -5
   _swimPitchEaseSpeed: 180
   _warpDistance: 3
+  _zoomMinDistance: 1.5
+  _zoomMaxDistance: 6
+  _zoomStep: 0.5
+  _zoomEaseSpeed: 10
   _thirdPersonFollow: {fileID: 2919052011232395846}
   _lockOnSystem: {fileID: 8613668570026627261}
   _combatConfig: {fileID: 11400000, guid: 86463aac9796a76438a3015ed78aacb8, type: 2}
@@ -862,6 +866,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7a76609a89ce8564dbcc71915bd97025, type: 2}
   - {fileID: 11400000, guid: bcd7f90230bfdb746983ec7720d5b21b, type: 2}
   - {fileID: 11400000, guid: 013be5944ead08743989c3cc2063bf89, type: 2}
+  - {fileID: 11400000, guid: d6fbe08c984101c42856f6d723507e36, type: 2}
+  - {fileID: 11400000, guid: ece915866e01c424ead41c186a1517a5, type: 2}
+  - {fileID: 11400000, guid: 4c3f2704bfc470a44898cc3021b26ed5, type: 2}
+  - {fileID: 11400000, guid: f9372dc91b62d4f4fb229cc842839740, type: 2}
+  - {fileID: 11400000, guid: 6194ed15579041947a7d4e2e709d854d, type: 2}
+  - {fileID: 11400000, guid: 7317683d950c38d42bc51c20d4d364ef, type: 2}
   - {fileID: 11400000, guid: 0b82abc101cf69f40a04bc09b77f3f12, type: 2}
   - {fileID: 11400000, guid: 46c414d9017581243886f84afd7e4919, type: 2}
   - {fileID: 11400000, guid: 5cb60ac0afdc45c4ba4eb8c4b4b809a2, type: 2}

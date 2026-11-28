@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_StashOwner_Tunnel
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: 'Have you, now. Then you know a thing men have gone into the lake for knowing. The tunnel''s mine, newcomer, and so are the boats and the men at both ends of it. So you''ll tell me, slowly: are you with me, or with the Warden?'
+  nextNode: {fileID: 0}
+  _id: 675f92157fa733c4fbb4f8dfc4528e7f
+  choices:
+  - text: I'm with you.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: de48fb2c79a80be4685fc16f3d92a8a8, type: 2}
+    dialogueFact: {fileID: 11400000, guid: d3274d811c8ced743b00e3c5ea608ec2, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: I'm with the Warden.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 03170468baf11944490a50b3966cbc34, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
