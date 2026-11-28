@@ -1705,3 +1705,13 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   nothing tells the player.
 - **Edwy's bed approach is the chest's opening spot:** `GateGuardBed/NpcApproach` stands past `GateGuardChest` at the
   bunk's foot, so he gets up or lies down next to a player looting it.
+
+## Deferred from: spec-place-warehouse-manager (2026-11-28)
+
+- **Osgar detours through the hall on his way out of the tally room:** desk → ramp is a 19.4 m path (ramp → desk is
+  9 m): after `TallyDoor` the agent's path runs about 6 m south to (18.1, 48.7) in the hall and back north to the river
+  door. A NavMesh polygon quirk of the hall's bake (corners from the door link's hall end), not the spots. Visible
+  twice a day (10:00, 16:00). Fix with a rebake that splits the hall's polygons, or a stand-off point by the river door.
+- **Night looting the tally room keeps Osgar up:** any wake with the player in his (night) area goes to a trespass
+  response, and he lies down again only after 10 s with the player out of earshot. Intended for an owner, but the
+  cellar key and strongbox in that room make it the common case.

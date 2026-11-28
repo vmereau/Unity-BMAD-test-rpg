@@ -3,7 +3,7 @@
 > Loaded when Claude accesses this NPC's data. Character sheet for Osgar Pruitt — read it before writing any dialogue, memory or behaviour for this NPC.
 >
 > Giver of the Company trust quests (`docs/World/Quests/ManagersBottle.md` → `WarehouseInventory.md`, then the key in
-> `WarehouseCellar.md`), npc-023. Not placed in a scene yet (separate spec).
+> `WarehouseCellar.md`), npc-023. Placed in StartingTown (spec-place-warehouse-manager).
 
 ---
 
@@ -14,7 +14,7 @@
 | **Name** | Osgar Pruitt |
 | **Nickname / Known As** | Osgar; "the clerk", "the warehouse clerk" (Voss: "a drinker, but an honest one") |
 | **Profession** | The Company's warehouse clerk: keeps the counts, signs for the cargo that leaves on the barges, holds the warehouse keys (tally room, cellar) |
-| **Faction / Affiliation** | The Company (`Faction_Company`; owns `RA_Warehouse` like every Company NPC) |
+| **Faction / Affiliation** | The Company (`Faction_Company`; co-owner of `RA_Warehouse`, restricted 21–06) |
 | **Location** | Dock warehouse: the tally desk 06–21, the dock end of the warehouse ramp's top 10–11 and 16–17 (watching the quay), sleeps in the tally room 21–06 |
 | **Age** | Early 50s |
 
@@ -67,5 +67,5 @@ sign for a short count. He has no idea the cellar under his own desk feeds a smu
 |-------|------|
 | Stats / equipment | `NPC_WarehouseManager`: level 4, armour 0, 70 HP, 8 damage, no `_startingEquipment` (a clerk: no armour, no weapon) |
 | Quest role | `ManagersBottle` (giver: Help, Bottle, gate GateNoMoney), `WarehouseInventory` (giver: Inventory, InventoryReport, gates GateCountedClean / GateCountedTaken; owns the four cargo crates), `WarehouseCellar` (lends `Key_WarehouseCellar` once trusted). Memories `Mem_WarehouseManager_*`, facts `DialogueFact_WarehouseManager_*` (see the specs) |
-| Scene | Not placed yet. Planned (`ManagersBottle.md` P1): `NPC_base Variant` + `NpcRoutine` in the warehouse; 06–21 Stand at the tally desk, 10–11 and 16–17 Stand at the dock end of the ramp top, 21–06 Sleep in a bed in the tally room (owned by him) |
-| KilledFact | To create when placed; set it on both the scene `PersistentID` and `NPC_WarehouseManager._killedFact` |
+| Scene | StartingTown root `WarehouseManager` (`NPC_base Variant` + `NpcRoutine`): `Ramp` 10–11 / 16–17 `Spot_WarehouseManager_Ramp` (landing's dock end, facing the quay), `Desk` 06–21 `Spot_WarehouseManager_Desk` (tally room), `Sleep` 21–06 in `CompanyTrust/WarehouseManagerBed` (tally room, owned, "Osgar's bed"). Co-owner of `RA_Warehouse` with the Warehouse Guard (restricted 21–06 only, so the player reaches his desk by day). Details: `Scenes/STARTING_TOWN.md` → Company trust |
+| KilledFact | `Data/Enemies/StartingTown/Generic/KilledFact_WarehouseManager`, on both the scene `PersistentID` and `NPC_WarehouseManager._killedFact` |

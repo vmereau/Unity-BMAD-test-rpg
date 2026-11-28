@@ -53,7 +53,7 @@
 
 - Patrols `NpcPatrolRoutes/WarehouseGuard`: camp ramp → camp door → west end → river landing → east end (4 s waits).
   The stops outside each door leave the interior unwatched — the intended sneak window.
-- Sole entity owner of `RA_Warehouse` (always restricted). Warning / chase / scold lines come from
+- Entity owner of `RA_Warehouse` with Osgar (`NPC_WarehouseManager`), restricted 21–06 only (the warehouse is open by day). Warning / chase / scold lines come from
   `WitnessProfile_Humanoid` (`Barks_TrespassAlert`, `Barks_TrespassScold`). Being `Faction_Company`, he also owns
   `RA_Docks` at night.
 

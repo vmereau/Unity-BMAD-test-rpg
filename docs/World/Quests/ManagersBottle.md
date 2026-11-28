@@ -14,7 +14,7 @@ the start of the game: the player offers him a hand.
 
 | # | Need | Notes |
 |---|---|---|
-| P1 | **Osgar Pruitt** (new NPC `WarehouseManager`) | `/NPC:create` with the identity notes below, then placed: a bed in the warehouse tally room (sleeps 21–06), 06–21 at the tally desk, 10–11 and 16–17 standing at the dock end of the warehouse ramp's top, watching the quay. `Faction_Company` (owns `RA_Warehouse` like every Company NPC). Shared by the three trust quests |
+| P1 | **Osgar Pruitt** (new NPC `WarehouseManager`) (done, `spec-place-warehouse-manager`) | `/NPC:create` with the identity notes below, then placed: a bed in the warehouse tally room (sleeps 21–06), 06–21 at the tally desk, 10–11 and 16–17 standing at the dock end of the warehouse ramp's top, watching the quay. `Faction_Company` (co-owner of `RA_Warehouse` with the Warehouse Guard; the area is restricted 21–06 only since this spec, `WarehouseInventory` P5, so the player can reach his desk by day). Shared by the three trust quests |
 | P2 | **`Item_Beer`** | New drink item (ready to eat, small heal like an apple), `buyValue` 10. Art through `items:create`. A few beers in the cookhouse store container (`RA_CookhouseStore`, owned by Aldric), so it can be stolen |
 
 ---

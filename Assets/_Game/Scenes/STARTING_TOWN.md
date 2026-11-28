@@ -50,8 +50,8 @@ Hand-owned root outside the builders: Brann, two routine spots, and `BrannsStash
 
 ### Restricted areas
 
-`RestrictedAreas` (scene root, hand-owned) holds `RestrictedArea` volumes: `RA_Warehouse` (warehouse interior, owner
-`NPC_WarehouseGuard`, always), `RA_WarehouseCellar` (the cellar under it, same owner, always; rebuilt by
+`RestrictedAreas` (scene root, hand-owned) holds `RestrictedArea` volumes: `RA_Warehouse` (warehouse interior, owners
+`NPC_WarehouseGuard` and `NPC_WarehouseManager` (Osgar, who sleeps in its tally room), 21–06 only since spec-place-warehouse-manager: the warehouse is open by day), `RA_WarehouseCellar` (the cellar under it, owner `NPC_WarehouseGuard` only, always; rebuilt by
 `Tools/World/Place Warehouse Cellar`) and `RA_Docks` (layout `docks` rect clipped north of the warehouse, owner
 `Faction_Company`, 21–06) and `RA_CookhouseStore` (the cookhouse's store room inside its boards, owners `NPC_Cook` and
 `NPC_KitchenHand`, always; rebuilt by `Tools/World/Place Area 1 Canteen`) and `RA_GangBasement` (hand-placed,
@@ -642,6 +642,24 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   (sparing `Item_BrannsTally` and both gang keys) and `BasementCrate` (sparing `Item_DockTally`, so only its gold goes)
   and Brann's purse (`GoldSystem`, authored 25) into `CompanyStrongbox`, then sets `WorldFact_Smuggling_GoodsSeized`.
   The basement's goods props vanish on that done fact (`Prefabs/World/GangHouse/CLAUDE.md` → Stores).
+
+---
+
+## Company trust (`CompanyTrust`, hand-owned)
+
+Osgar Pruitt, the warehouse clerk (spec-place-warehouse-manager; quest `docs/World/Quests/ManagersBottle.md` P1).
+
+- Scene-root `WarehouseManager` (`NPC_base Variant` + `NpcRoutine`, killed fact `KilledFact_WarehouseManager` in
+  `Data/Enemies/StartingTown/Generic/`), spawned on his desk spot.
+- `CompanyTrust/WarehouseManagerBed` (`Bed_WorkerPallet`, owned by Osgar, "Osgar's bed") along the tally room's south
+  wall at (22.85, 4.65, 53.45), yaw 0 (x 21.85..23.85, z 53.0..54.1): the room's only free strip, south of the desk and
+  stool (z ≥ 54.4) and north of `TallyFurniture`'s iron box (z ≤ 52.9). `NpcApproach` on the open floor between the bed
+  and `TallyDoor` (22.25, 54.45); `NpcSleepAnchor` as `HobbsBed`'s.
+- Spots under `NpcRoutineSpots`: `Spot_WarehouseManager_Desk` (22.5, 4.65, 55.1, yaw 90: west of the stool, facing the
+  desk) and `Spot_WarehouseManager_Ramp` (19.4, 4.65, 59.2, yaw 345: the landing's east end at the top of the river
+  ramp, facing the quay and the barge).
+- The tally room joins the hall only through `TallyDoor`'s runtime door link: in edit mode every path out of it is
+  partial. Check paths in play mode.
 
 ---
 

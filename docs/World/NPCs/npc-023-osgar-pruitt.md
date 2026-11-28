@@ -28,7 +28,8 @@ a short count. He has no idea the cellar under his own desk feeds a smugglers' t
 ## Role in Area
 
 Keeps the warehouse counts at the tally desk from 06 to 21 and signs for the cargo that leaves on the barges; twice a
-day (10–11, 16–17) he stands at the dock end of the ramp top watching the quay. Sleeps in the tally room. For the
+day (10–11, 16–17) he stands at the dock end of the ramp top watching the quay. Sleeps in the tally room, in his own
+bed along its south wall (co-owner of `RA_Warehouse`, restricted 21–06: a trespasser who wakes him at night gets a trespass response; by day the warehouse is open). For the
 player he is the way into the Company's trust: a beer for his shakes (`ManagersBottle`), then a cargo to check against
 his list (`WarehouseInventory`). A player who counted straight gets the cellar key when Voss sends him
 (`WarehouseCellar`); one who stole from the crates loses him for good.
@@ -84,5 +85,4 @@ Lines are in `docs/World/Quests/ManagersBottle.md`, `WarehouseInventory.md`, `Wa
 ## Open Threads
 
 - Dialogue scripts not yet built (`/quests:implement ManagersBottle` etc.)
-- Not placed in StartingTown (tally desk, ramp-top spot, tally-room bed, `KilledFact`): separate spec
 - Head / skin tone not assigned
