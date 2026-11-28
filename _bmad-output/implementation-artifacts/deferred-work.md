@@ -1691,3 +1691,17 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 - **A body ragdolled mid-crossing stays in the doorway** (agent disabled, no warp), and the leaf closes through it.
 - **`DoorNavAreas` key slots live for the play session**, not per region scene: once several regions exist, keys from
   earlier scenes keep their slots and a ninth distinct key falls back to "no NPC". Clear on region unload then.
+
+## Deferred from: spec-place-smuggling-accomplices (2026-11-28)
+
+- **Ketch's "wake hour" is 02, not 06:** his Sleep is split (21–02, 03–06) round the meeting, and
+  `NpcRoutineSchedule.FindSleepEndHour` takes the longer block. Only daily-ration topics read it; fix it before Ketch gets one.
+- **The meeting is noisy for a walking player:** Ketch now owns `RA_GangBasement` (all day), so a player who walks rather
+  than sneaks in the basement at 02–03 is warned and chased, and `MeetingSeen` waits until Ketch is back on his spot. By
+  day his deck spot is about 1 m from the basement's lake wall, so he can hear a walking player inside. Intended (P6), but
+  the quest text should hint at sneaking.
+- **A looted `Key_GangBasement` cancels the meeting silently:** take it from a knocked-out Ketch and the hidden door is a
+  wall to him; he stops on the deck at 02:00 and `MeetingSeen` never fires. Same outcome as killing him (accepted), but
+  nothing tells the player.
+- **Edwy's bed approach is the chest's opening spot:** `GateGuardBed/NpcApproach` stands past `GateGuardChest` at the
+  bunk's foot, so he gets up or lies down next to a player looting it.

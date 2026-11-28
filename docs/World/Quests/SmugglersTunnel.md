@@ -80,11 +80,11 @@ No fail state. Killing an accomplice only removes his evidence path.
 | P2 | **Key holders** (done, `spec-smuggling-route-locks-and-keys`) | Keys come from inventories and chests (no pickpocketing yet, see `docs/IDEAS.md`) | `Key_WarehouseCellar`: Warehouse Guard's inventory (loot), Warehouse Manager (Company trust quest). `Key_GangTunnel` + `Key_GangBasement`: doorman's inventory, `BrannsStash`. `Key_GangTunnel` copy: a sleeping chest (owned container) at the Dock Guard's bed and at the gate guard's bed (garrison barracks), each with a `ContainerTakeFact`. `Key_GangBasement` copy: Dock Guard's inventory (his way into the meeting, P5) |
 | P3 | **Dock tally + basement crate** (done, `spec-smuggling-route-locks-and-keys`) | Quick-way evidence | `Item_DockTally` (`ItemSO.description` carries the anecdotes, readable in the inventory), in an owned crate in the basement (owner: doorman or Brann), `ContainerTakeFact` → `WorldFact_Smuggling_DockTallyTaken` |
 | P4 | **Route triggers** (done: spec-smuggling-discovery-triggers-and-basement-area; doorman slot of the meeting trigger filled in P8) | Steps 0–1 and the meeting | `WorldFactTrigger`s: side room (`CellarEndFound`), mid-tunnel (`TunnelWalked`), basement (`GangEndFound`), and the meeting (`MeetingSeen`: basement box, hours 2→3, required NPCs doorman **and** Dock Guard near the meeting spot) |
-| P5 | **NPCs reach the basement** (done, `spec-npc-door-traversal`) | The 02–03 meeting | The Dock Guard carries `Key_GangBasement` and has a 02–03 Stand block at `Spot_DockGuard_Meeting` (label `Meeting`, 0.8 m east of `Spot_SmugglingMeeting`): he walks from his patrol behind the nets, unlocks and opens the hidden door, then closes and relocks it behind him, and leaves the same way at 03. `TunnelStrip` is gone: the tunnel is walkable for holders of `Key_GangTunnel` (the doorman in P8). The deck fallback is no longer needed |
+| P5 | **NPCs reach the basement** (done, `spec-npc-door-traversal`) | The 02–03 meeting | The Dock Guard carries `Key_GangBasement` and has a 02–03 Stand block at `Spot_DockGuard_Meeting` (label `Meeting`, 0.8 m east of `Spot_SmugglingMeeting`): he walks from his patrol behind the nets, unlocks and opens the hidden door, then closes and relocks it behind him, and leaves the same way at 03. `TunnelStrip` is gone: the tunnel is walkable for holders of `Key_GangTunnel` (Ketch, the doorman, since P8). The deck fallback is no longer needed |
 | P10 | **NPCs open and close doors** (done, `spec-npc-door-traversal`) | The meeting walks the Dock Guard (and Ketch, P8) through the hidden door and the tunnel doors | Every door cuts its doorway out of the bake and is crossed by a `NavMeshLink`. Unlocked doors are open to every NPC (so chases follow the player through), and a locked door only to NPCs carrying its key. The NPC restores the door as it found it (closed, relocked). Details: `Assets/_Game/Scripts/World/INTERACTION.md` → NPCs and doors |
 | P6 | **Basement restricted area** (done: same spec; owner Brann by entity, doorman added in P8) | "Confront them, probably a fight" | `RA_GangBasement` (basement + tunnel's gang half), owned by the doorman (and Brann). The existing trespass flow (warn → chase → `ShouldFightTrespasser`) gives the fight with no new code |
 | P7 | **Seizure of Brann's goods and money** (done, `spec-fact-driven-seizure`) | Company ending | `SmugglersTunnel/Seizure` (`FactSeizure`) on `Reported` / `ReportedAll`: `BrannsStash` (tally + keys spared), `BasementCrate`'s gold and Brann's purse (25) go into `SmugglersTunnel/CompanyStrongbox` (tally room, Warehouse Guard's, locked), then `WorldFact_Smuggling_GoodsSeized`. The basement goods props go on `GoodsSeized` (`FactRemovedObject`, wired by the gang house builder; it also gained optional any-of facts). The two report `DialogueFact` assets exist already. Nobody is removed |
-| P8 | **New NPCs** | Accomplices | `/NPC:create` for the gate guard and the doorman; fill in the Dock Guard's identity (name, background). Routines: doorman 06–21 stands on the deck by the hidden door, 02–03 in the basement, sleeps in the gang house. Gate guard 21–06 at the wilderness gate (Harl holds it 14–21), sleeps by day in a barracks bed with his chest. Dock Guard leaves his patrol 02–03 for the meeting |
+| P8 | **New NPCs** (done: `/NPC:create` for both + spec-place-smuggling-accomplices) | Accomplices | `GateGuard` (Edwy Marl) and `GangDoorman` (Ketch) placed in StartingTown with `KilledFact_GateGuard` / `_GangDoorman`. Edwy: 21–06 the wilderness gateway, 06–14 Sleep in `GateGuardBed` (barracks `Bunk_1`, he owns bed and chest), 14–21 off duty by the garrison well. Ketch: 06–21 the deck by the hidden door, 02–03 the meeting spot, otherwise Sleep in `KetchBed` (`MafiaZone/worker-hut-28`); carries `Key_GangTunnel` + `Key_GangBasement`; in `MeetingTrigger._extraRequiredNpcs` and `RA_GangBasement`'s owners. Dock Guard leaves his patrol 02–03 for the meeting. Still open: the Dock Guard's identity (name, background), filled by `/quests:implement` |
 | P9 | **Counted Twice edits** | Pell sends the player to Voss | See Quest Dependencies → `edits` |
 
 ---
@@ -121,6 +121,7 @@ No fail state. Killing an accomplice only removes his evidence path.
 | `DialogueFact_Warden_Smuggling_ReportedAll` | `DialogueFact` | Full report choice (route + three names) in `Choice_Warden_SmugglingReport` |
 | `DialogueFact_Warden_Smuggling_Reported` | `DialogueFact` | Route-only report choice |
 | `DialogueFact_Warden_Smuggling_CoverStory` | `DialogueFact` | Brann's cover story choice (gated on `Joined`) |
+| `DialogueFact_StashOwner_SmugglingAfter_Paid` | `DialogueFact` | Start node `Start_StashOwner_SmugglingAfter_Joined` (Brann pays the player's share, 40 gold) |
 | `KilledFact_GateGuard`, `KilledFact_GangDoorman` | `KilledFact` | New NPCs' `PersistentID` (generated with the NPC; not read by the quest) |
 | `QuestFact_SmugglersTunnel_Started` | `QuestFact` | IsStarted |
 | `QuestFact_SmugglersTunnel_Completed` | `QuestFact` | IsCompleted |
@@ -295,11 +296,12 @@ npcs:
 
       - asset: Mem_StashOwner_SmugglingAfter_Joined
         unlock:     [DialogueFact_Warden_Smuggling_CoverStory]
-        invalidate: []
+        invalidate: [DialogueFact_StashOwner_SmugglingAfter_Paid]
         dialogue_topic: SmugglingAfter   # "About Voss."
+        # One-shot: the start node sets DialogueFact_StashOwner_SmugglingAfter_Paid, which carries Brann's 40 gold
+        # (decided 2026-11-28: Brann pays, not Voss). Later gang quests bring their own hook topic.
         dialogue:
-          - NPC: "A morning on the stage and a fine I'll have back in a week. Cheap. You kept your mouth shut and said the right thing, which is more than most. When you want proper work, you know where my door is."
-          # Hook for the later gang quests.
+          - NPC: "A morning on the stage and a fine I'll have back in a week. Cheap. You kept your mouth shut and said the right thing, which is more than most. Here's your share. When you want proper work, you know where my door is."
 
       - asset: Mem_StashOwner_SmugglingAfter_Reported
         unlock:     [DialogueFact_Warden_Smuggling_Reported]   # also ReportedAll: needs a second memory (AND-only unlocks), same topic and dialogue
@@ -338,12 +340,12 @@ npcs:
         unlock: [WorldFact_Smuggling_MeetingSeen]
 
   - npc: GateGuard (Edwy Marl)
-    exists: false
+    exists: true
     identity_notes: >
       Company guard (Faction_Company), late 20s, night post at the wilderness gate (21–06; Harl works it 14–21).
       A sick daughter back in the kingdom (no women or girls live in the Company encampment) and a wage that
       doesn't cover the healer there: he sends money home with the barges, and the gang pays the difference. Nervous, apologetic, too honest a face for it. Sleeps by day in a garrison barracks bed with
-      a chest holding a tunnel key copy. Company armour + short sword (NpcArmament). Run /NPC:create.
+      a chest holding a tunnel key copy. Company armour + short sword (NpcArmament). Folder `GateGuard/`, placed (spec-place-smuggling-accomplices).
 
     memories:
       - asset: Mem_GateGuard_Greeting
@@ -370,12 +372,12 @@ npcs:
         unlock: [WorldFact_Smuggling_GateGuardKeyFound]
 
   - npc: GangDoorman (Ketch)
-    exists: false
+    exists: true
     identity_notes: >
       Gang member (Faction_Neutral like Brann, owner of RA_GangBasement), early 30s, Brann's man. Big, slow to
       speak, loyal to whoever pays. By day stands on the gang house deck by the hidden door; 02–03 in the
-      basement settling the count with the Dock Guard; sleeps in the gang house. Carries Key_GangTunnel and
-      Key_GangBasement (lootable after a knockout). Run /NPC:create.
+      basement settling the count with the Dock Guard; sleeps in MafiaZone/worker-hut-28. Carries Key_GangTunnel and
+      Key_GangBasement (lootable after a knockout). Folder `GangDoorman/`, placed (spec-place-smuggling-accomplices).
 
     memories:
       - asset: Mem_GangDoorman_Greeting
@@ -427,8 +429,8 @@ rewards:
       gold: 40
     - fact: DialogueFact_Warden_Smuggling_Reported
       gold: 20
-    - fact: DialogueFact_Warden_Smuggling_CoverStory
-      gold: 40          # Brann's pay; mention it in Mem_StashOwner_SmugglingAfter_Joined ("here's your share")
+    - fact: DialogueFact_StashOwner_SmugglingAfter_Paid
+      gold: 40          # Brann's pay, given in his one-shot "About Voss." topic after the cover story (not at Voss)
 
   onFailed: null
 ```

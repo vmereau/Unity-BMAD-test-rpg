@@ -4,7 +4,7 @@
 > type: npc
 > name: Ketch
 > status: draft
-> location: area-001 — gang house deck by the hidden door (06–21); gang basement (02–03); sleeps in the gang house
+> location: area-001 — gang house deck by the hidden door (06–21); gang basement (02–03); sleeps in a Mafia zone hut (`worker-hut-28`)
 > faction: Brann's gang (none / `Faction_Neutral`)
 > role: accomplice / gatekeeper (SmugglersTunnel "the door")
 > personality: slow to speak, literal, loyal for pay
@@ -28,7 +28,7 @@ Guard's coin for the tunnel the same way he takes Brann's: without thinking abou
 
 Stands on the gang house deck by the hidden door (behind the drying nets) from 06 to 21 and turns the curious away
 to Brann. From 02 to 03 he is in the basement settling the count with the Dock Guard (the smuggling meeting).
-Sleeps in the gang house. Carries `Key_GangTunnel` and `Key_GangBasement`, lootable after a knockout.
+Sleeps in `worker-hut-28` in the Mafia zone. Carries `Key_GangTunnel` and `Key_GangBasement`, lootable after a knockout.
 
 ---
 
@@ -74,6 +74,4 @@ Sleeps in the gang house. Carries `Key_GangTunnel` and `Key_GangBasement`, loota
 ## Open Threads
 
 - Dialogue scripts and memories not yet built (`/quests:implement SmugglersTunnel`)
-- Scene placement, routine, gang house bed, keys in `_startingItems`, `KilledFact_GangDoorman`
-- Add to `MeetingTrigger._extraRequiredNpcs` and `RA_GangBasement` owners
 - Head / skin tone not assigned

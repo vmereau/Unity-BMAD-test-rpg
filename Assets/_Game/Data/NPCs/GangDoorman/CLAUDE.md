@@ -3,7 +3,7 @@
 > Loaded when Claude accesses this NPC's data. Character sheet for Ketch — read it before writing any dialogue, memory or behaviour for this NPC.
 >
 > **Status: draft.** Accomplice "the door" in the smuggling chain (`docs/World/Quests/SmugglersTunnel.md` →
-> GangDoorman, npc-022). Not placed in the scene yet.
+> GangDoorman, npc-022). Placed in StartingTown (spec-place-smuggling-accomplices).
 
 ---
 
@@ -15,7 +15,7 @@
 | **Nickname / Known As** | Ketch; "the door" in Brann's dock tally |
 | **Profession** | Brann's doorman: keeps the gang house deck, the hidden door behind the nets and the basement |
 | **Faction / Affiliation** | Brann's gang (`Faction_Neutral`, like Brann) |
-| **Location** | Gang house deck by the hidden door 06–21; gang basement 02–03 (count with the Dock Guard; deck fallback); sleeps in the gang house |
+| **Location** | Gang house deck by the hidden door 06–21; gang basement 02–03 (count with the Dock Guard); sleeps in a Mafia zone hut (`worker-hut-28`) |
 | **Age** | Early 30s |
 
 ---
@@ -64,6 +64,7 @@ Dock Guard's coin for the tunnel the same way he takes Brann's: without thinking
 | Asset | Path |
 |-------|------|
 | Stats / equipment | `NPC_GangDoorman`: level 8, armour 15, 180 HP, 25 damage; `_startingEquipment` `Weapon_Axe` (no armour) |
-| Keys | `Key_GangTunnel` + `Key_GangBasement` in the scene instance's `InventorySystem` `_startingItems` (lootable after a knockout; lets him path through the locked doors) — to set at placement |
-| Quest role | SmugglersTunnel accomplice "the door": memories `Mem_GangDoorman_Greeting`, `_Smuggling`, `_GateTally`, `_GateMeeting`; fact `DialogueFact_GangDoorman_Smuggling_Named` (to build — `/quests:implement SmugglersTunnel`). Add his brain to `MeetingTrigger._extraRequiredNpcs` (`Scenes/STARTING_TOWN.md` → Smuggling route holders) and to `RA_GangBasement`'s owners |
-| Scene | Not placed yet. Planned routine: 06–21 Stand on the gang house deck by the hidden door, 02–03 Stand at `SmugglersTunnel/Spot_SmugglingMeeting` (deck fallback), otherwise Sleep in a gang house bed. `KilledFact_GangDoorman` to create with the `PersistentID`, then set `_killedFact` |
+| Keys | `Key_GangTunnel` + `Key_GangBasement` in the scene instance's `InventorySystem` `_startingItems` (lootable after a knockout; lets him path through the locked doors) |
+| Quest role | SmugglersTunnel accomplice "the door": memories `Mem_GangDoorman_Greeting`, `_Smuggling`, `_GateTally`, `_GateMeeting`; fact `DialogueFact_GangDoorman_Smuggling_Named` (to build — `/quests:implement SmugglersTunnel`). His brain is in `MeetingTrigger._extraRequiredNpcs` and `NPC_GangDoorman` in `RA_GangBasement`'s owners (`Scenes/STARTING_TOWN.md` → Smuggling route holders) |
+| Scene | `StartingTown.unity` → scene-root `GangDoorman` (`NPC_base Variant` + `NpcRoutine`, no night torch). Routine: 06–21 Stand `NpcRoutineSpots/Spot_GangDoorman_Deck` (label `Deck`), 02–03 Stand `SmugglersTunnel/Spot_SmugglingMeeting` (label `Meeting`), 21–02 / 03–06 Sleep in `SmugglersTunnel/KetchBed` (owned by him, in `MafiaZone/worker-hut-28`) |
+| KilledFact | `Assets/_Game/Data/Enemies/StartingTown/Generic/KilledFact_GangDoorman.asset` (also `NPC_GangDoorman._killedFact`) |

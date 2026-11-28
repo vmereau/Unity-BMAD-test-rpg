@@ -55,9 +55,9 @@ Hand-owned root outside the builders: Brann, two routine spots, and `BrannsStash
 `Tools/World/Place Warehouse Cellar`) and `RA_Docks` (layout `docks` rect clipped north of the warehouse, owner
 `Faction_Company`, 21–06) and `RA_CookhouseStore` (the cookhouse's store room inside its boards, owners `NPC_Cook` and
 `NPC_KitchenHand`, always; rebuilt by `Tools/World/Place Area 1 Canteen`) and `RA_GangBasement` (hand-placed,
-owner `NPC_StashOwner` by entity, always, 1 warning before a fight; boxes `Basement` in the house's 205° frame from the
+owners `NPC_StashOwner` and `NPC_GangDoorman` by entity, always, 1 warning before a fight; boxes `Basement` in the house's 205° frame from the
 stair landing to the lake wall, top under the main floor and clear of the deck, `TunnelNorthLeg` and `TunnelEastLeg`:
-the tunnel's gang half from the leg under the gateway to the landing; add the doorman to its owners in P8). An area's shape is every box under it:
+the tunnel's gang half from the leg under the gateway to the landing). An area's shape is every box under it:
 `RA_Warehouse/TallyRoom`, `RA_WarehouseCellar/SideRoom` and `/Passage` and `RA_Docks/Quay` (the deck and the barge)
 are child boxes rebuilt by `Tools/World/Place Warehouse Cellar`. Guards' waypoints live under `NpcPatrolRoutes/<NPC>`; routine spots under `NpcRoutineSpots`.
 Keep all three out of `Area1_Blockout` (tool-rebuilt).
@@ -608,7 +608,11 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   is about 1.2 m up): a `Key_GangTunnel` copy → `WorldFact_Smuggling_DockGuardKeyFound`. Not west of the lean-to: the
   compound gate's `Leaf_South` stands there.
 - `GateGuardBed` (`Bed_WorkerPallet`) on barracks `Bunk_1`, as `BarnGuardBed` on `Bunk_0`; `GateGuardChest` at its foot:
-  a `Key_GangTunnel` copy → `WorldFact_Smuggling_GateGuardKeyFound`. Both unowned until the gate guard exists (P8).
+  a `Key_GangTunnel` copy → `WorldFact_Smuggling_GateGuardKeyFound`. Both owned by Edwy (`NPC_GateGuard`, name tags
+  "Edwy's bed" / "Edwy's chest"); the bed's `NpcApproach` stands past the chest at the bunk's foot (local x −2.2).
+- `KetchBed` (`Bed_FloorPallet`, owned by Ketch, "Ketch's bed") in the graybox `TentCamp/MafiaZone/worker-hut-28`, along
+  its east wall (hut local x +0.65), head to the back wall; `NpcApproach` in the middle of the hut. The anchor sits 0.3 m
+  lower than a worker pallet's (`Bed_FloorPallet` is 0.3 m lower). Swapping the hut for a shell means moving the bed.
 - `BasementCrate` (kit `SM_Crate_B_01`, the container's chest model off) in the gang basement against the camp wall,
   between the stacked crates and the stair well, owned by Brann: `Item_DockTally` → `WorldFact_Smuggling_DockTallyTaken`.
   The kit crate's pivot is off-centre: its box collider is fitted to the mesh, not the root.
@@ -619,9 +623,15 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   `MeetingTrigger` (the whole basement, landing included; hours 2→3; NearSpot 3 m at
   `SmugglersTunnel/Spot_SmugglingMeeting`, by `BasementCrate`; flat distance, so an NPC on the main floor right above
   passes too) → `_MeetingSeen`. `_requiredNpc` = scene `DockGuard`;
-  **TODO (P8):** add the `GangDoorman` brain to `_extraRequiredNpcs`. Since spec-npc-door-traversal the Dock Guard
-  goes there 02–03 (by the hidden door), so until P8 the meeting fires on him alone.
-- Keys elsewhere: `Key_WarehouseCellar` in `WarehouseGuard`'s starting items, `Key_GangBasement` in `DockGuard`'s
+  `_extraRequiredNpcs` = scene `GangDoorman` (Ketch): it fires only while both men are there (02–03, both by the hidden
+  door).
+- **Accomplices** (spec-place-smuggling-accomplices): scene-root `GateGuard` (Edwy Marl) and `GangDoorman` (Ketch),
+  `NPC_base Variant` + `NpcRoutine`, killed facts `KilledFact_GateGuard` / `_GangDoorman` (`Data/Enemies/StartingTown/Generic/`).
+  Spots under `NpcRoutineSpots`: `Spot_GateGuard_Night` (the gateway's camp side, 2 m west of Harl's post),
+  `Spot_GateGuard_Yard` (garrison yard by the well), `Spot_GangDoorman_Deck` (deck, beside the hidden door, facing the lake).
+  `RA_GangBasement` is owned by `NPC_StashOwner` and `NPC_GangDoorman`.
+- Keys elsewhere: `Key_WarehouseCellar` in `WarehouseGuard`'s starting items, `Key_GangTunnel` + `Key_GangBasement` in
+  `GangDoorman`'s, `Key_GangBasement` in `DockGuard`'s
   (his way into the meeting, spec-npc-door-traversal), `Key_GangTunnel` + `Key_GangBasement` in
   `HiddenStashQuest/BrannsStash`. NPCs path through a locked door only with its key in their inventory
   (`Scripts/World/INTERACTION.md` → NPCs and doors).
