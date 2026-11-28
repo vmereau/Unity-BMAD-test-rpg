@@ -123,6 +123,20 @@ namespace Game.Economy
             _onGoldChanged?.Raise(Gold);
         }
 
+        /// <summary>
+        /// Empties the balance (a seizure, spec-fact-driven-seizure) and returns how much it held. Raises OnGoldChanged
+        /// only when something was taken.
+        /// </summary>
+        public int TakeAll()
+        {
+            int taken = Gold;
+            if (taken <= 0) return 0;
+            Gold = 0;
+            GameLog.Info(TAG, $"{name}: all {taken} gold taken.");
+            _onGoldChanged?.Raise(Gold);
+            return taken;
+        }
+
         /// <summary>Save/load: sets gold directly (clamped to >= 0) and raises OnGoldChanged.</summary>
         public void RestoreGold(int gold)
         {

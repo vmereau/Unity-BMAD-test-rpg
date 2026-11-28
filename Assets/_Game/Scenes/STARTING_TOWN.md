@@ -623,6 +623,13 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   P10) the meeting never fires in play.
 - Keys elsewhere: `Key_WarehouseCellar` in `WarehouseGuard`'s starting items, `Key_GangTunnel` + `Key_GangBasement` in
   `HiddenStashQuest/BrannsStash`.
+- `CompanyStrongbox` (spec-fact-driven-seizure, quest P7): `Base_Container` chest on the warehouse tally room floor
+  against its north side (23.35, 4.65, 57.0, yaw 90), empty, owned by the Warehouse Guard, locked (Lockpicking 1 or
+  `Key_WarehouseCellar`), `PersistentID` → `KilledFact_CompanyStrongbox`. Keep it clear of `TallyFurniture` (z < 55.8).
+- `Seizure` (`FactSeizure`): on `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` it empties `BrannsStash`
+  (sparing `Item_BrannsTally` and both gang keys) and `BasementCrate` (sparing `Item_DockTally`, so only its gold goes)
+  and Brann's purse (`GoldSystem`, authored 25) into `CompanyStrongbox`, then sets `WorldFact_Smuggling_GoodsSeized`.
+  The basement's goods props vanish on that done fact (`Prefabs/World/GangHouse/CLAUDE.md` → Stores).
 
 ---
 

@@ -6,7 +6,7 @@ using UnityEngine.AI;
 namespace Game.World
 {
     /// <summary>
-    /// Hides a target object while a <see cref="Fact"/> is true: a blocker a quest clears, or an NPC who leaves the world
+    /// Hides a target object while a <see cref="Fact"/> (or any of the optional <c>_anyOfFacts</c>) is true: a blocker a quest clears, or an NPC who leaves the world
     /// (e.g. on an <see cref="ElapsedFact"/>). Lives on a parent of the target, so it keeps listening after the target
     /// goes. Reads the fact through <see cref="WorldStateManager.GetFact"/> in <c>Start</c> (which covers a load: facts
     /// are restored before the region reloads), on <c>OnFactChanged</c>, and on a slow poll for the computed facts that
@@ -22,6 +22,8 @@ namespace Game.World
 
         [Tooltip("Any fact, stored or computed (World, Dialogue, Quest, Elapsed…). The target is hidden while it is true.")]
         [SerializeField] private Fact _fact;
+        [Tooltip("Optional. More facts: the target is hidden while _fact or any of these is true.")]
+        [SerializeField] private Fact[] _anyOfFacts;
         [Tooltip("The object to hide: a blocker, or an NPC root (Entity_base / NPC_base variant).")]
         [SerializeField] private GameObject _target;
         [SerializeField] private GameEventSO_Fact _onFactChanged;
@@ -52,6 +54,9 @@ namespace Game.World
                 _target.TryGetComponent(out _brain);
                 _target.TryGetComponent(out _presence);
                 _target.TryGetComponent(out _persistentID);
+                if (_anyOfFacts != null)
+                    for (int i = 0; i < _anyOfFacts.Length; i++)
+                        if (_anyOfFacts[i] == null) GameLog.Warn(TAG, $"{name}: _anyOfFacts[{i}] is empty — skipped");
                 if (_health == null && _target.GetComponentInChildren<EntityHealth>(true) != null)
                     GameLog.Error(TAG, $"{name}: _target '{_target.name}' wraps an entity — point it at the NPC root (EntityHealth), or it is hidden like a blocker (even dead or mid-fight)");
                 return;
@@ -96,7 +101,25 @@ namespace Game.World
         {
             // Applied on the next Update, not inside the dispatch: hiding an NPC here would unsubscribe its own
             // NPCMemoryComponent before it hears this change.
-            if (_started && data.key == _fact.ToString()) _pollTimer = 0f;
+            if (_started && IsWatched(data.key)) _pollTimer = 0f;
+        }
+
+        private bool IsWatched(string key)
+        {
+            if (key == _fact.ToString()) return true;
+            if (_anyOfFacts == null) return false;
+            for (int i = 0; i < _anyOfFacts.Length; i++)
+                if (_anyOfFacts[i] != null && key == _anyOfFacts[i].ToString()) return true;
+            return false;
+        }
+
+        private bool AnyFactTrue(WorldStateManager wsm)
+        {
+            if (wsm.GetFact(_fact)) return true;
+            if (_anyOfFacts == null) return false;
+            for (int i = 0; i < _anyOfFacts.Length; i++)
+                if (_anyOfFacts[i] != null && wsm.GetFact(_anyOfFacts[i])) return true;
+            return false;
         }
 
         private void Evaluate()
@@ -104,7 +127,7 @@ namespace Game.World
             WorldStateManager wsm = WorldStateManager.Instance;
             if (wsm == null || _target == null) return;
 
-            bool factTrue = wsm.GetFact(_fact);
+            bool factTrue = AnyFactTrue(wsm);
             bool isDead = IsEntity && (_health.IsDead || IsKilled(wsm));
             // Chasing / scolding a thief is not combat, but its scold line has no requester to close.
             bool isBusy = IsEntity && (_health.IsUnconscious || (_brain != null && (_brain.IsInCombat || _brain.IsChasingThief)));
@@ -118,7 +141,7 @@ namespace Game.World
                     _waitLogged = false;
                     _hiddenByMe = false;
                     _target.SetActive(true);
-                    if (IsEntity) GameLog.Info(TAG, $"{_target.name} is back ({_fact.name} is false)");
+                    if (IsEntity) GameLog.Info(TAG, $"{_target.name} is back ({_fact.name} and its any-of facts are false)");
                     break;
                 case FactRemovalAction.Wait:
                     if (_waitLogged) break;

@@ -65,4 +65,4 @@ regards Brann with casual contempt.
 |-------|------|
 | Scene | Instance and stash under hand-owned `HiddenStashQuest`, outside `Area1_Blockout` |
 | Dialogues | `Dialogues/Greeting/`; `Dialogues/VennSentYou/` (`Mem_StashOwner_VennSentYou`: unlocked by `DialogueFact_BarnGuard_DealStruck`, invalidated by its own fact or `DialogueFact_FarmReeve_Shortfall_ReportedGuard`) |
-| Stash | `BrannsStash` also holds `Item_BrannsTally` (TitheBarnShortfall proof; a second `ContainerTakeFact` sets `WorldFact_GangStash_TallyTaken`) |
+| Stash | `BrannsStash` also holds `Item_BrannsTally` (TitheBarnShortfall proof; a second `ContainerTakeFact` sets `WorldFact_GangStash_TallyTaken`). Seized with Brann's purse (25 gold, he doesn't trade) on a Company report: `SmugglersTunnel/Seizure`, tally and keys spared (`Scenes/STARTING_TOWN.md` → Smuggling route holders) |

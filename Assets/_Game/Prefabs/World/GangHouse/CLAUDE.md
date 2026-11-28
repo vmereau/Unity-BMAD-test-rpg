@@ -101,7 +101,10 @@ at world y −0.5 (the deck's), 2.35 m to the joists.
 - A beam on two posts under the joists, a slatted panel leaning beside the tunnel's mouth, boards closing the
   joists from below over the whole footprint (the floor's boards have no underside).
 - **`BasementLantern`** on the east post always burns, with shadows (no clock: there is no daylight down there).
-- **Stores** (`Goods`): three casks against the lake wall, three crates and three sacks along the east wall.
+- **Stores** (`Goods`): three casks against the lake wall, three crates and three sacks along the east wall. Sites puts
+  every goods prop below local y −1 (the basement's) under `Goods/BasementStores`, and adds a `FactRemovedObject` on
+  `Goods` that hides it once `WorldFact_Smuggling_GoodsSeized` is true (set by Voss's seizure,
+  `SmugglersTunnel/Seizure`, spec-fact-driven-seizure); the room's three props stay. Wired by `GangHouseBuilder.BuildGoods`, so a rerun keeps it.
 - No restricted area yet (later spec).
 
 ## Tunnel

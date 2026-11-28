@@ -61,7 +61,15 @@ namespace Game.Editor.QuestExplorer
                     foreach (var setter in root.GetComponentsInChildren<DoorLatch>(true))
                         AddSceneSetter(s, setter, FactLinkSource.DoorLatch, $"Door latch: {setter.name}", "_unlatchedFact");
                     foreach (var reader in root.GetComponentsInChildren<FactRemovedObject>(true))
+                    {
                         AddSceneReader(s, reader, FactLinkSource.FactRemovedObject, $"Removes object: {reader.name}");
+                        AddSceneArrayReaders(s, reader, FactLinkSource.FactRemovedObject, $"Removes object: {reader.name}", "_anyOfFacts");
+                    }
+                    foreach (var seizure in root.GetComponentsInChildren<FactSeizure>(true))
+                    {
+                        AddSceneArrayReaders(s, seizure, FactLinkSource.FactSeizure, $"Seizes goods: {seizure.name}", "_facts");
+                        AddSceneSetter(s, seizure, FactLinkSource.FactSeizure, $"Seizure done: {seizure.name}", "_doneFact");
+                    }
                 }
             CollectPrefabs(s.KilledBindings);
             CollectClosedScenes(s, loadedScenePaths);
@@ -115,6 +123,22 @@ namespace Game.Editor.QuestExplorer
                 Fact = fact, Kind = FactLinkKind.Reader, Source = source,
                 Owner = reader, ScenePath = reader.gameObject.scene.path, Label = label
             });
+        }
+
+        // Every fact in an array field (FactRemovedObject._anyOfFacts, FactSeizure._facts) is a reader.
+        private static void AddSceneArrayReaders(IndexSources s, Component reader, FactLinkSource source, string label,
+            string arrayField)
+        {
+            using var serialized = new SerializedObject(reader);
+            var array = serialized.FindProperty(arrayField);
+            if (array == null || !array.isArray) return;
+            for (int i = 0; i < array.arraySize; i++)
+                if (array.GetArrayElementAtIndex(i).objectReferenceValue is Fact fact)
+                    s.SceneFactReaders.Add(new FactLink
+                    {
+                        Fact = fact, Kind = FactLinkKind.Reader, Source = source,
+                        Owner = reader, ScenePath = reader.gameObject.scene.path, Label = label
+                    });
         }
 
         /// <summary>Reads PersistentID._killedFact (private) — shared with the window's context menu.</summary>
@@ -202,6 +226,8 @@ namespace Game.Editor.QuestExplorer
             if (!string.IsNullOrEmpty(takeScriptGuid)) setterScripts[takeScriptGuid] = (FactLinkSource.ContainerTake, "Container take", "_fact");
             if (!string.IsNullOrEmpty(triggerScriptGuid)) setterScripts[triggerScriptGuid] = (FactLinkSource.WorldFactTrigger, "Fact trigger", "_fact");
             if (!string.IsNullOrEmpty(latchScriptGuid)) setterScripts[latchScriptGuid] = (FactLinkSource.DoorLatch, "Door latch", "_unlatchedFact");
+            string seizureScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactSeizure.cs");
+            if (!string.IsNullOrEmpty(seizureScriptGuid)) setterScripts[seizureScriptGuid] = (FactLinkSource.FactSeizure, "Seizure done", "_doneFact");
             var worldByGuid = s.AllFacts.OfType<WorldFact>().ToDictionary(
                 fact => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(fact)));
             // Scene components whose _fact (any Fact) is read: FactRemovedObject.
@@ -235,15 +261,30 @@ namespace Game.Editor.QuestExplorer
                         if (!script.Success) continue;
                         if (!string.IsNullOrEmpty(removerScriptGuid) && script.Groups[1].Value == removerScriptGuid)
                         {
+                            var readGuids = FactGuidsInArray(block.Value, "_anyOfFacts");
                             string readGuid = FactGuidInBlock(block.Value, "_fact");
-                            if (readGuid != null && factByGuid.TryGetValue(readGuid, out var readFact))
-                                s.SceneFactReaders.Add(new FactLink
-                                {
-                                    Fact = readFact, Kind = FactLinkKind.Reader, Source = FactLinkSource.FactRemovedObject,
-                                    ScenePath = path, Label = $"Removes object in {Path.GetFileNameWithoutExtension(path)}"
-                                });
+                            if (readGuid != null) readGuids.Insert(0, readGuid);
+                            foreach (string guidRead in readGuids)
+                                if (factByGuid.TryGetValue(guidRead, out var readFact))
+                                    s.SceneFactReaders.Add(new FactLink
+                                    {
+                                        Fact = readFact, Kind = FactLinkKind.Reader, Source = FactLinkSource.FactRemovedObject,
+                                        ScenePath = path, Label = $"Removes object in {Path.GetFileNameWithoutExtension(path)}"
+                                    });
                             killedScanText = killedScanText.Replace(block.Value, string.Empty);
                             continue;
+                        }
+                        if (!string.IsNullOrEmpty(seizureScriptGuid) && script.Groups[1].Value == seizureScriptGuid)
+                        {
+                            // Trigger facts are read (a KilledFact there is not a setter); the done fact is the setter below.
+                            foreach (string guidRead in FactGuidsInArray(block.Value, "_facts"))
+                                if (factByGuid.TryGetValue(guidRead, out var readFact))
+                                    s.SceneFactReaders.Add(new FactLink
+                                    {
+                                        Fact = readFact, Kind = FactLinkKind.Reader, Source = FactLinkSource.FactSeizure,
+                                        ScenePath = path, Label = $"Seizes goods in {Path.GetFileNameWithoutExtension(path)}"
+                                    });
+                            killedScanText = killedScanText.Replace(block.Value, string.Empty);
                         }
                         if (!setterScripts.TryGetValue(script.Groups[1].Value, out var setter)) continue;
                         string factGuid = FactGuidInBlock(block.Value, setter.factField);
@@ -266,6 +307,29 @@ namespace Game.Editor.QuestExplorer
                     GameLog.Warn(TAG, $"Could not scan closed scene '{path}': {e.Message}");
                 }
             }
+        }
+
+        /// <summary>
+        /// Pure: the asset GUIDs listed in a serialized array field (<c>field:</c> then <c>- {fileID: …, guid: …}</c>
+        /// lines) of one scene YAML component block. Prefab-instance overrides are not read.
+        /// </summary>
+        public static List<string> FactGuidsInArray(string block, string arrayField)
+        {
+            var guids = new List<string>();
+            if (string.IsNullOrEmpty(block) || string.IsNullOrEmpty(arrayField)) return guids;
+            var header = Regex.Match(block, $@"(?m)^([ \t]*){Regex.Escape(arrayField)}:[ \t]*\r?$");
+            if (!header.Success) return guids;
+            string indent = header.Groups[1].Value;
+            string rest = block.Substring(header.Index + header.Length);
+            foreach (string raw in rest.Split('\n'))
+            {
+                string text = raw.TrimEnd('\r');
+                if (text.Length == 0) continue;
+                var item = Regex.Match(text, $@"^{Regex.Escape(indent)}- \{{fileID: -?\d+(?:, guid: ([0-9a-f]{{32}}))?");
+                if (!item.Success) break;
+                if (item.Groups[1].Success) guids.Add(item.Groups[1].Value);
+            }
+            return guids;
         }
 
         /// <summary>

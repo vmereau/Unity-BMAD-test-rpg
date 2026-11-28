@@ -33,6 +33,8 @@ namespace Game.Editor.QuestExplorer
         DoorLatch,
         /// <summary>A scene <c>FactRemovedObject</c> hides its target (blocker / NPC) while the fact is true.</summary>
         FactRemovedObject,
+        /// <summary>A scene <c>FactSeizure</c>: its trigger facts are read, its done fact is set (spec-fact-driven-seizure).</summary>
+        FactSeizure,
         /// <summary>A <c>MealEatenFact</c> turns true when its meal is first eaten (first-meal bonus claimed).</summary>
         Meal,
         /// <summary><c>CookingUI._mealDiscoveredFact</c>: first meal discovered in the Experiment tab.</summary>
@@ -166,7 +168,7 @@ namespace Game.Editor.QuestExplorer
         public Fact[] AllFacts = Array.Empty<Fact>();
         public List<KilledFactBinding> KilledBindings = new List<KilledFactBinding>();
         public List<FactLink> SceneFactSetters = new List<FactLink>(); // ContainerTakeFact + WorldFactTrigger + DoorLatch
-        public List<FactLink> SceneFactReaders = new List<FactLink>(); // FactRemovedObject (loaded and closed scenes)
+        public List<FactLink> SceneFactReaders = new List<FactLink>(); // FactRemovedObject, FactSeizure (loaded and closed scenes)
         public List<FactLink> AssetFactSetters = new List<FactLink>(); // prefab components (CookingUI meal discovery)
         public List<(KilledFact fact, string scenePath)> ClosedSceneRefs = new List<(KilledFact fact, string scenePath)>();
         public HashSet<QuestSO> EventsManagerQuests = new HashSet<QuestSO>();

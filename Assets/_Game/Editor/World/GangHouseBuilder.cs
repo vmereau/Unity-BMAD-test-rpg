@@ -22,6 +22,12 @@ namespace Game.Editor.World
     public static class GangHouseBuilder
     {
         private const string TAG = "[GangHouseBuilder]";
+
+        // Seized basement stores (spec-fact-driven-seizure): props below this local height stand in the basement.
+        private const string BASEMENT_STORES = "BasementStores";
+        private const float BASEMENT_BELOW = -1f;
+        private const string FACT_GOODS_SEIZED = "Assets/_Game/Data/Facts/WorldFact_Smuggling_GoodsSeized.asset";
+        private const string FACT_EVENT = "Assets/_Game/Data/Events/OnWorldFactChanged.asset";
         internal const string PREFAB_PATH = "Assets/_Game/Prefabs/World/GangHouse/GangHouse.prefab";
         private const string MODEL_FOLDER = "Assets/_Game/Art/Environment/Camp/models/gang house/";
         private const string MODEL_PATH = MODEL_FOLDER + "GangHouse.fbx";
@@ -564,7 +570,9 @@ namespace Game.Editor.World
         /// <summary>
         /// Casks, crates and sacks on the deck and in the room, under <c>Goods</c>. The model's script owns where each
         /// stands (<c>goods</c> in the parts file, the prefab's frame): this only maps a kit piece to it. Dressing
-        /// stays out of the bake.
+        /// stays out of the bake. The basement's stores (below the room floor) go under <c>Goods/BasementStores</c>,
+        /// which a <see cref="FactRemovedObject"/> on <c>Goods</c> hides once Voss's seizure ran (its done fact, so the
+        /// props and the emptied containers never disagree; spec-fact-driven-seizure), wired here so a rebuild keeps it.
         /// </summary>
         internal static void BuildGoods(Transform root)
         {
@@ -572,11 +580,14 @@ namespace Game.Editor.World
             if (!TryReadHouse(parts, out _, out _)) return;
             var goods = new GameObject("Goods").transform;
             goods.SetParent(root, false);
+            var basementStores = new GameObject(BASEMENT_STORES).transform;
+            basementStores.SetParent(goods, false);
             foreach (JToken token in parts["goods"])
             {
                 string kit = (string)token["kit"];
-                Transform prop = WorkerHutKitBuilder.Piece(kit, goods, Vector3.zero);
-                prop.SetPositionAndRotation(root.TransformPoint(Vector(token["position"])), root.rotation * Quaternion.Euler(Vector(token["euler"])));
+                Vector3 local = Vector(token["position"]);
+                Transform prop = WorkerHutKitBuilder.Piece(kit, local.y < BASEMENT_BELOW ? basementStores : goods, Vector3.zero);
+                prop.SetPositionAndRotation(root.TransformPoint(local), root.rotation * Quaternion.Euler(Vector(token["euler"])));
                 prop.localScale = Vector3.one * (float)token["scale"];
                 if (prop.GetComponentInChildren<Renderer>(true) == null)
                 {
@@ -587,6 +598,26 @@ namespace Game.Editor.World
                     foreach (Collider collider in prop.GetComponentsInChildren<Collider>(true)) collider.enabled = true;
                 prop.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
             }
+            WireSeizedStores(goods, basementStores);
+        }
+
+        /// <summary>Hides <c>BasementStores</c> once the seizure's done fact is true (FactRemovedObject).</summary>
+        private static void WireSeizedStores(Transform goods, Transform basementStores)
+        {
+            var seized = AssetDatabase.LoadAssetAtPath<Fact>(FACT_GOODS_SEIZED);
+            var factEvent = AssetDatabase.LoadAssetAtPath<GameEventSO_Fact>(FACT_EVENT);
+            if (seized == null || factEvent == null)
+            {
+                GameLog.Error(TAG, $"Goods: missing {FACT_GOODS_SEIZED} or {FACT_EVENT}; the basement stores are never hidden.");
+                return;
+            }
+            if (basementStores.childCount == 0)
+                GameLog.Warn(TAG, $"Goods: no prop stands below local y {BASEMENT_BELOW}; {BASEMENT_STORES} is empty.");
+            var removal = new SerializedObject(goods.gameObject.AddComponent<FactRemovedObject>());
+            removal.FindProperty("_fact").objectReferenceValue = seized;
+            removal.FindProperty("_target").objectReferenceValue = basementStores.gameObject;
+            removal.FindProperty("_onFactChanged").objectReferenceValue = factEvent;
+            removal.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // ----------------------------------------------------------------------------------- scene

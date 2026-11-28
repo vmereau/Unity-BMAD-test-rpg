@@ -29,7 +29,8 @@
 | `ChoiceItemRules` | **Static, pure.** `Locate` a choice's required item in bag or equipment → `DIALOGUE_SYSTEM.md` |
 | `TopicUnlockEvaluator` | **Static, pure.** Evaluates memory unlock/invalidation by querying `WorldStateManager` world facts. No instance state. |
 | `WorldFactTrigger` / `WorldFactTriggerRules` | Sets a WorldFact once when the player stands in a box (optional fact / hour / NPC gates) → `FACT_OBJECTS.md` |
-| `FactRemovedObject` / `FactRemovedObjectRules` | Hides a target (e.g. an NPC leaving) while a fact is true → `FACT_OBJECTS.md` |
+| `FactRemovedObject` / `FactRemovedObjectRules` | Hides a target (e.g. an NPC leaving) while a fact (or any of several) is true → `FACT_OBJECTS.md` |
+| `FactSeizure` / `FactSeizureRules` | Once a fact is true, moves containers' unspared items and NPC purses into a destination, once (done fact) → `FACT_OBJECTS.md` |
 | `ContainerTakeFact` | Sets a WorldFact on the first take of an allowlisted item from its container → `FACT_OBJECTS.md` |
 | `ClockNightLight` | Fades a light + glow quads by night level from `GameClock.Active` → `FACT_OBJECTS.md` |
 | `PersistentID` | Marks an entity as permanently tracked by `WorldStateManager` → Persistence below |
@@ -44,7 +45,7 @@
 |------|-----------|
 | `INTERACTION.md` | Touching interaction focus / reach / occlusion / highlight, ownership & theft, stolen goods, restricted areas, harvestables, doors / latches / locks, beds & sleep |
 | `DIALOGUE_SYSTEM.md` | Touching `DialogueSystem` / `ChoiceItemRules`, or anything that opens or closes NPC dialogue |
-| `FACT_OBJECTS.md` | Touching `WorldFactTrigger`, `FactRemovedObject`, `ContainerTakeFact` or `ClockNightLight` |
+| `FACT_OBJECTS.md` | Touching `WorldFactTrigger`, `FactRemovedObject`, `FactSeizure`, `ContainerTakeFact` or `ClockNightLight` |
 
 ---
 

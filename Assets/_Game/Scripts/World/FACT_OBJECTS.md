@@ -1,7 +1,7 @@
 # Fact objects — world objects driven by facts and the clock
 
-> Read when touching `WorldFactTrigger(Rules)`, `FactRemovedObject(Rules)`, `ContainerTakeFact` or
-> `ClockNightLight`. Fact types and keys: `Data/Facts/CLAUDE.md`.
+> Read when touching `WorldFactTrigger(Rules)`, `FactRemovedObject(Rules)`, `FactSeizure(Rules)`, `ContainerTakeFact`
+> or `ClockNightLight`. Fact types and keys: `Data/Facts/CLAUDE.md`.
 
 ---
 
@@ -39,7 +39,8 @@ error, disabled; hours start == end → warning (all day); no clock → one info
 
 Hides `_target` while `_fact` (**any** `Fact`, stored or computed: World, Dialogue, Quest, `ElapsedFact`…) is true,
 shows it again when false — only a target **it** hid (`_hiddenByMe`), so another system's hiding is never undone
-(spec-fact-driven-npc-removal).
+(spec-fact-driven-npc-removal). Optional `_anyOfFacts` (spec-fact-driven-seizure): hidden while `_fact` **or** any of
+them is true, and a fact event on any of their keys triggers the read; an empty slot warns and is skipped.
 
 - Read through `WorldStateManager.GetFact` on `Start`, on `OnWorldFactChanged` (key match) and every `_pollInterval`
   (1 s): Quest / Skill / Stat facts raise no fact event. An `ElapsedFact` raises its event when its delay ends
@@ -60,6 +61,33 @@ shows it again when false — only a target **it** hid (`_hiddenByMe`), so anoth
   Quest Explorer as a **reader** (`[Removes]`).
 - Optional `_runtimeCarve`: a `NavMeshObstacle` left disabled in the scene and enabled in `Awake`, because a bake cuts
   an enabled carving obstacle into the NavMesh.
+
+---
+
+## FactSeizure / FactSeizureRules
+
+Seizes goods once **any** of `_facts` is true (spec-fact-driven-seizure; SmugglersTunnel P7, `SmugglersTunnel/Seizure`):
+every slot of `_containers` whose item is not in `_spareItems` is removed whole, and each `_purses` `GoldSystem` is
+emptied (`TakeAll`). Everything goes into `_destination` (purse gold as `_goldItem` coins), or is destroyed when it has
+none (warning; also when the destination refuses part of it). Then it sets `_doneFact` (WorldFact) and disables itself.
+
+- **The done fact is its only memory**, saved with the facts: once true it never runs again, so a reload, a second
+  trigger fact or items put back into a seized container change nothing. No save field: facts restore before the
+  region, and the seizure never runs while `SaveSystem.IsLoading` (the saved inventories land one frame after the
+  region, in `SaveableObject.Restore`): a load is checked again on the first poll after it.
+- **No save between the fact and the seizure:** a matching fact event (value true) calls `SaveSystem.BlockSaving(this)`
+  until the seizure ran or the facts turned out false (also released in `OnDisable`). Without it, an autosave or F5 in
+  the frame the report choice closes the dialogue would save "trigger true, done false", and loading it would seize
+  the authored contents and then have the restore put the saved goods back, with the done fact already set.
+- Same read pattern as `FactRemovedObject`: `Start`, fact event on any trigger key (applied on the next `Update`) and a
+  1 s poll for computed facts (a computed trigger raises no event, so it gets no save block). Missing facts / done
+  fact / event → error, disabled. A deleted item asset in a slot is left in place with a warning; a destination also
+  listed in `_containers` is not emptied (warning).
+- Props that should vanish with the seizure key a `FactRemovedObject` on the **done fact**, not the trigger facts, so
+  the props and the inventories never disagree (the gang basement's `Goods/BasementStores`).
+- Slots are taken highest index first (`FactSeizureRules.PlanTakes`), so a removal never shifts a slot still to take.
+- Nobody is removed or hurt. Pure `FactSeizureRules` (`FactSeizureRulesTests`). Quest Explorer: `_facts` readers
+  (`[Seizes]`), `_doneFact` setter.
 
 ---
 
