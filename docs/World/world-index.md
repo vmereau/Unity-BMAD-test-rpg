@@ -39,6 +39,7 @@
 | npc-019 | Gerrit (Barn Worker) | Company farm threshing floor / tent camp | Lead, TitheBarnShortfall | none | placed (StartingTown) |
 | npc-020 | Tob (Kitchen Hand) | area-001 — Canteen cookhouse | Cooking tutor, cooking quest chain | none | draft |
 | npc-021 | Edwy Marl (Gate Guard) | area-001 — wilderness gate (21–06) / garrison barracks | Accomplice "the gate", SmugglersTunnel | faction-001 (covert gang payroll) | draft |
+| npc-022 | Ketch (Gang Doorman) | area-001 — gang house deck (06–21) / basement (02–03) | Accomplice "the door", SmugglersTunnel | none (Brann's gang) | draft |
 
 ---
 
