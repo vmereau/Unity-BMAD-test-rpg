@@ -21,6 +21,7 @@ namespace Game.UI
         private const string CATEGORY_TORCH = "Torch";
         private const string CATEGORY_POTION = "Potion";
         private const string CATEGORY_MEAL = "Meal";
+        private const string CATEGORY_DRINK = "Drink";
         private const string CATEGORY_INGREDIENT = "Ingredient";
         private const string CATEGORY_CRAFTING_MATERIAL = "Crafting Material";
         private const string CATEGORY_FORGED_WEAPON = "Weapon · Forged";
@@ -76,6 +77,7 @@ namespace Game.UI
             TorchSO => CATEGORY_TORCH,
             ArmorSO armor => CATEGORY_ARMOR_PREFIX + ArmorSlotName(armor.slot),
             PotionItemSO { Kind: ConsumableKind.Meal } => CATEGORY_MEAL,
+            PotionItemSO { Kind: ConsumableKind.Drink } => CATEGORY_DRINK,
             PotionItemSO => CATEGORY_POTION,
             SkillItemSO => CATEGORY_SKILL_TOME,
             RecipeItemSO => CATEGORY_RECIPE,

@@ -35,6 +35,8 @@ namespace Game.UI
             ArmorSO => ItemFilter.Armor,
             ShieldSO => ItemFilter.Armor,
             PotionItemSO { Kind: ConsumableKind.Meal } => ItemFilter.Meals,
+            // A drink (beer) is canteen fare, not medicine: the food tab.
+            PotionItemSO { Kind: ConsumableKind.Drink } => ItemFilter.Meals,
             PotionItemSO => ItemFilter.Potions,
             SkillItemSO => ItemFilter.BooksAndRecipes,
             RecipeItemSO => ItemFilter.BooksAndRecipes,

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 991ec0725183bca4eb0e6f6e4aff6645, type: 3}
+  m_Name: Item_Beer
+  m_EditorClassIdentifier: Game::Game.Inventory.PotionItemSO
+  itemId: 6497c12e655249fda3415bafbc46c041
+  itemName: Beer
+  description: Camp beer in a rough dark-green glass bottle, thin and a little sour. It takes the edge off a long day.
+  icon: {fileID: 0}
+  maxStacks: 20
+  worldItemPrefab: {fileID: 7835129849070230760, guid: c317938cd9773a240aec0e5dfe2d66e7, type: 3}
+  buyValue: 10
+  sellValue: 3
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  consumable: 1
+  _kind: 2
+  _healAmount: 8
+  _readyToEat: 1
+  _overTimeEffect: {fileID: 11400000, guid: 2278b93e14adaae479eafb9a84a50639, type: 2}
+  _durationMinutes: 20
+  _permanentBonuses: []
+  _onMealBonusGained: {fileID: 0}

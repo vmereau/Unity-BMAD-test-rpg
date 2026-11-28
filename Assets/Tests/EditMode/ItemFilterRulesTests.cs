@@ -65,6 +65,9 @@ namespace Tests.EditMode
         public void Classify_Meal_IsMeals() => Assert.AreEqual(ItemFilter.Meals, ItemFilterRules.Classify(CreatePotion(ConsumableKind.Meal)));
 
         [Test]
+        public void Classify_Drink_IsMeals() => Assert.AreEqual(ItemFilter.Meals, ItemFilterRules.Classify(CreatePotion(ConsumableKind.Drink)));
+
+        [Test]
         public void Classify_RawFoodIngredient_IngredientFlagWinsOverPotion()
         {
             var rawFood = CreatePotion(ConsumableKind.Potion);

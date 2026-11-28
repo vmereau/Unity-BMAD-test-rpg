@@ -1715,3 +1715,10 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 - **Night looting the tally room keeps Osgar up:** any wake with the player in his (night) area goes to a trespass
   response, and he lies down again only after 10 s with the player out of earshot. Intended for an owner, but the
   cellar key and strongbox in that room make it the common case.
+
+## Deferred from: spec-item-beer (2026-11-28)
+
+- **A beer shows "Well Fed" on the HUD:** `Item_Beer` reuses the food status effect `SE_WellFed` for its heal over
+  time. A drink-specific effect (own name / icon) would read better.
+- **The beaten worker can be "fed" a beer:** `Choice_BeatenWorker_Feed` asks for `ReadyFood`, which a ready-to-eat
+  drink satisfies. Fine if intended; otherwise give the Give rules a drink exclusion.

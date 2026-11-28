@@ -74,10 +74,14 @@ The ground is flat 0.15 m below the floor: the place command cuts the plot down 
   `Decor/SM_cartB_a1` (the alley).
 - **Rebuilds** `RestrictedAreas/RA_CookhouseStore`: the store inside its boards, owners `NPC_Cook` and
   `NPC_KitchenHand`, all hours, default one warning.
+- **Leaves alone** `Canteen/StoreChest` (spec-item-beer): a hand-placed `Base_Container` against the store's east wall
+  (−13.7, 0.15, 22.9), owner `NPC_Cook`, 3 × `Item_Beer`, `KilledFact_CookhouseStoreChest` (`Data/NPCs/Cook/Facts/`).
+  It is not rebuilt: move it by hand if the store's dressing or walls move.
 
 ## Known limits
 
-- Doors are fixed open leaves; the store is closed by the restricted area only (lock, key, lootable goods: later specs).
+- Doors are fixed open leaves; the store is closed by the restricted area only (lock, key: later specs). Its only
+  lootable goods are the beers in `StoreChest`; the dressing props are scenery.
 - `CampCentre/Flag_0` stands 1 m in front of the east wall, 1 m south of the hatch. Sites owns it.
 - The ground cut follows the heightmap (about 1 m per sample) and stops at x −21: the alley's west metre
   (x −22..−21) stands on the bank, 0.1–0.3 m high, so the west fence panel and gate leaf are sunk by that much. The

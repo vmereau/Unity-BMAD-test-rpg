@@ -47,6 +47,10 @@ namespace Tests.EditMode
             Assert.IsFalse(GiveItemRules.Matches(Food(ConsumableKind.Potion, false, ingredient: true), GiveItemCategory.ReadyFood));
 
         [Test]
+        public void ReadyFood_Drink_Matches() =>
+            Assert.IsTrue(GiveItemRules.Matches(Food(ConsumableKind.Drink, true), GiveItemCategory.ReadyFood));
+
+        [Test]
         public void ReadyFood_Meal_DoesNotMatch() =>
             Assert.IsFalse(GiveItemRules.Matches(Food(ConsumableKind.Meal, false), GiveItemCategory.ReadyFood));
 

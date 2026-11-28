@@ -157,7 +157,7 @@ namespace Game.AI
             if (_inventory == null) return null;
             var items = _inventory.Items;
             for (int i = 0; i < items.Count; i++)
-                if (items[i].Item is PotionItemSO potion && potion.IsDrunk && potion.HealAmount > 0f) return potion;
+                if (items[i].Item is PotionItemSO potion && potion.IsCombatHeal) return potion;
             return null;
         }
     }

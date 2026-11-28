@@ -103,6 +103,31 @@ public class DrinkTimelineTests
         Object.DestroyImmediate(potion);
     }
 
+    [Test]
+    public void Drink_IsDrunk_ButNeverAnNpcCombatHeal()
+    {
+        var beer = ScriptableObject.CreateInstance<PotionItemSO>();
+        var so = new UnityEditor.SerializedObject(beer);
+        so.FindProperty("_kind").enumValueIndex = (int)ConsumableKind.Drink;
+        so.FindProperty("_healAmount").floatValue = 8f;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        Assert.IsTrue(beer.IsDrunk, "a drink plays the drink clip");
+        Assert.IsFalse(beer.IsCombatHeal, "NPCs don't fight on beer");
+        beer.isIngredient = true;
+        Assert.IsFalse(beer.IsDrunk, "a drink flagged as an ingredient is eaten instantly, as the OnValidate warning says");
+        Object.DestroyImmediate(beer);
+    }
+
+    [Test]
+    public void Potion_IsCombatHeal_RawFoodIsNot()
+    {
+        var potion = ScriptableObject.CreateInstance<PotionItemSO>();
+        Assert.IsTrue(potion.IsCombatHeal, "a plain potion (30 HP default) heals an NPC in combat");
+        potion.isIngredient = true;
+        Assert.IsFalse(potion.IsCombatHeal, "raw food is not a combat heal");
+        Object.DestroyImmediate(potion);
+    }
+
     private static bool Gate(bool isDead = false, bool isIncapacitated = false, bool isDrinking = false, bool isAttacking = false,
         bool isBlocking = false, bool isDodging = false, bool isAirborne = false, bool isSwimming = false, bool isAiming = false,
         bool isInDialogue = false, bool isExecuting = false, bool isScriptedHold = false, bool isSwitchingWeapon = false) =>

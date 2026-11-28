@@ -11,7 +11,9 @@ namespace Game.Inventory
     public enum ConsumableKind
     {
         Potion = 0,
-        Meal = 1
+        Meal = 1,
+        /// <summary>A drink taken as is (beer): drunk with the potion clip, shown as "Drink", never an NPC combat heal.</summary>
+        Drink = 2
     }
 
     /// <summary>
@@ -73,10 +75,13 @@ namespace Game.Inventory
         }
 
         /// <summary>
-        /// Played with the drink clip (spec-potion-drink-animation): real potions only. Meals and raw food (kind Potion but
-        /// flagged <see cref="ItemSO.isIngredient"/> — apple, bread, trout, healing plant) stay instant.
+        /// Played with the drink clip (spec-potion-drink-animation): potions and drinks (beer, spec-item-beer). Meals and
+        /// anything flagged <see cref="ItemSO.isIngredient"/> (raw food: apple, bread, trout, healing plant) stay instant.
         /// </summary>
-        public bool IsDrunk => _kind == ConsumableKind.Potion && !isIngredient;
+        public bool IsDrunk => !isIngredient && (_kind == ConsumableKind.Potion || _kind == ConsumableKind.Drink);
+
+        /// <summary>An NPC's combat heal (<c>EntityPotionDrinker</c>): real potions only, never a drink such as beer.</summary>
+        public bool IsCombatHeal => _kind == ConsumableKind.Potion && !isIngredient && _healAmount > 0f;
 
         /// <summary>
         /// A potion used by a <see cref="IPotionDrinker"/> (the player) starts a drink: true = started (the caller consumes
@@ -215,6 +220,8 @@ namespace Game.Inventory
             base.OnValidate();
             if (_kind == ConsumableKind.Meal && isIngredient)
                 GameLog.Warn(TAG, $"{name}: a Meal is flagged isIngredient — cooked meals shouldn't be cooking ingredients");
+            if (_kind == ConsumableKind.Drink && isIngredient)
+                GameLog.Warn(TAG, $"{name}: a Drink is flagged isIngredient — it shows as Ingredient and is eaten without the drink clip");
             if (_kind == ConsumableKind.Meal && _readyToEat)
                 GameLog.Warn(TAG, $"{name}: a Meal is flagged readyToEat — it counts as a Meal, never as plain food");
             if ((_overTimeEffect != null) != (_durationMinutes > 0f))

@@ -220,6 +220,15 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Drink_CategoryIsDrink()
+        {
+            var beer = CreatePotion(8f);
+            SetSerialized(beer, "_kind", p => p.enumValueIndex = (int)ConsumableKind.Drink);
+
+            Assert.AreEqual("Drink", ItemDetailFormatter.GetCategory(beer));
+        }
+
+        [Test]
         public void CraftingMaterial_CategoryIsCraftingMaterial()
         {
             var ingot = Create<ItemSO>();
