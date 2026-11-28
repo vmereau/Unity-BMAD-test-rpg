@@ -54,7 +54,10 @@ Hand-owned root outside the builders: Brann, two routine spots, and `BrannsStash
 `NPC_WarehouseGuard`, always), `RA_WarehouseCellar` (the cellar under it, same owner, always; rebuilt by
 `Tools/World/Place Warehouse Cellar`) and `RA_Docks` (layout `docks` rect clipped north of the warehouse, owner
 `Faction_Company`, 21–06) and `RA_CookhouseStore` (the cookhouse's store room inside its boards, owners `NPC_Cook` and
-`NPC_KitchenHand`, always; rebuilt by `Tools/World/Place Area 1 Canteen`). An area's shape is every box under it:
+`NPC_KitchenHand`, always; rebuilt by `Tools/World/Place Area 1 Canteen`) and `RA_GangBasement` (hand-placed,
+owner `NPC_StashOwner` by entity, always, 1 warning before a fight; boxes `Basement` in the house's 205° frame from the
+stair landing to the lake wall, top under the main floor and clear of the deck, `TunnelNorthLeg` and `TunnelEastLeg`:
+the tunnel's gang half from the leg under the gateway to the landing; add the doorman to its owners in P8). An area's shape is every box under it:
 `RA_Warehouse/TallyRoom`, `RA_WarehouseCellar/SideRoom` and `/Passage` and `RA_Docks/Quay` (the deck and the barge)
 are child boxes rebuilt by `Tools/World/Place Warehouse Cellar`. Guards' waypoints live under `NpcPatrolRoutes/<NPC>`; routine spots under `NpcRoutineSpots`.
 Keep all three out of `Area1_Blockout` (tool-rebuilt).
@@ -253,7 +256,9 @@ The camp's east side is open.
   nothing). From its west end a shored tunnel runs about 23 m underground, under the gang fence, the wilderness
   gateway and the terrace, to an opening in the south wall of the warehouse cellar's side room. Its floor is at
   y −1.7 from the gateway to the house, 0.3 m above the lake. Agents cannot path through it or through the hidden
-  door. A locked door at each end of the tunnel (`Key_GangTunnel`; see Smuggling route holders below). No restricted area yet. Add nothing buried or heavy on its line (x 22..39, z 50.8..55) and
+  door. A locked door at each end of the tunnel (`Key_GangTunnel`; see Smuggling route holders below). Restricted: `RestrictedAreas/RA_GangBasement` (basement + the
+  tunnel's gang half). The NavMesh reaches partway into the tunnel from the basement: an agent whose routine target is
+  unreachable walks in to about (32.7, −1.65, 51.7) and stops. Add nothing buried or heavy on its line (x 22..39, z 50.8..55) and
   do not lower the ground along the gang fence: the fence's panels would drop into it.
 - **Wilderness gate:** `Area1_Blockout/WildernessGate` at (31.95, 52), a cart gateway (2.5 m clear, leaves open
   toward the camp) between the north palisade's end and `CampEdge/gang-fence`, which runs over the rock clump, down
@@ -607,6 +612,15 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
 - `BasementCrate` (kit `SM_Crate_B_01`, the container's chest model off) in the gang basement against the camp wall,
   between the stacked crates and the stair well, owned by Brann: `Item_DockTally` → `WorldFact_Smuggling_DockTallyTaken`.
   The kit crate's pivot is off-centre: its box collider is fitted to the mesh, not the root.
+- `DiscoveryTriggers` (spec-smuggling-discovery-triggers-and-basement-area, quest P4), `WorldFactTrigger`s with one
+  `Shape` box each: `CellarEndTrigger` (the side room's south half, in front of `TunnelDoor_Cellar`) →
+  `WorldFact_Smuggling_CellarEndFound`; `TunnelWalkedTrigger` (the whole north leg under the gateway, x 32.4, the only
+  way through; polled every 0.1 s so a running player can't cross it between polls) → `_TunnelWalked`; `GangEndTrigger` (the basement room past the stair well) → `_GangEndFound`;
+  `MeetingTrigger` (the whole basement, landing included; hours 2→3; NearSpot 3 m at
+  `SmugglersTunnel/Spot_SmugglingMeeting`, by `BasementCrate`; flat distance, so an NPC on the main floor right above
+  passes too) → `_MeetingSeen`. `_requiredNpc` = scene `DockGuard`;
+  **TODO (P8):** add the `GangDoorman` brain to `_extraRequiredNpcs`. Until the Dock Guard's routine goes there (P5 /
+  P10) the meeting never fires in play.
 - Keys elsewhere: `Key_WarehouseCellar` in `WarehouseGuard`'s starting items, `Key_GangTunnel` + `Key_GangBasement` in
   `HiddenStashQuest/BrannsStash`.
 

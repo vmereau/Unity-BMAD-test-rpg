@@ -1667,3 +1667,12 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 - **NPCs walk through the locked route doors:** every door leaf is out of the bake, so a path crossing one ignores the
   lock. No routine crosses them today; P10 (NPCs open doors) is the fix.
 
+## Deferred from: spec-smuggling-discovery-triggers-and-basement-area (2026-11-28)
+
+- **Gang basement NavMesh reaches into the tunnel:** an agent whose routine target is unreachable from the basement island
+  (Brann sent there at night) walks into the tunnel and parks at about (32.7, −1.65, 51.7), in the narrow north leg the
+  player must pass. Pre-existing bake; revisit with P5 / P10 (NPCs reach the basement, NPC doors).
+- **`WorldFactTrigger` NearSpot is flat (XZ):** an NPC on the gang house main floor right above `Spot_SmugglingMeeting`
+  passes the meeting gate. Add a vertical tolerance if P8's doorman routine puts him there at 02–03.
+- **Owners hear through floors:** Brann at his stash hears a walking player in the basement below and searches upstairs.
+  Fine for now (he can't reach the basement); check it once the doorman guards the basement.

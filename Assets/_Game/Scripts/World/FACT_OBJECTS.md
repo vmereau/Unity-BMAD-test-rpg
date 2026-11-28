@@ -22,6 +22,12 @@ Optional gates, all checked in the same poll as the box (spec-gated-world-fact-t
   is not `IsSuspended` and `CurrentBlock.label` equals `_routineBlockLabel` (passes while still walking there; no
   block with that label → warning), `NearSpot` = flat distance to `_spot` ≤ `_spotRadius`, the one for "he is really
   there").
+- **extra required NPCs** (`_extraRequiredNpcs`, spec-smuggling-discovery-triggers-and-basement-area): more scene
+  `EntityBrain`s checked with the **same** placement rule, spot and label as `_requiredNpc`; the gate passes only when
+  every configured NPC passes (`WorldFactTriggerRules.AllNpcsPass`). An empty / Missing slot → warning, and it counts as
+  an NPC that never passes (a broken reference blocks the gate, never loosens it); a repeated NPC → warning, counted
+  once. `_requiredNpc` may stay empty when only the list is filled. NearSpot is a **flat** distance: an NPC on a floor right
+  above the spot passes too.
 
 Misconfigured gate (no `EntityHealth` on the NPC, NearSpot without spot, InRoutineBlock without label / routine) →
 error, disabled; hours start == end → warning (all day); no clock → one info log. Pure `WorldFactTriggerRules`

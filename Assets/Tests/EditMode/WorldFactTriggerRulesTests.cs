@@ -71,6 +71,27 @@ namespace Tests.EditMode
         public void NpcGate_NotPlaced_Fails() =>
             Assert.IsFalse(WorldFactTriggerRules.NpcGatePasses(true, false, false, false));
 
+        // ── Several required NPCs (all must pass) ──
+
+        [Test]
+        public void AllNpcs_NoneRequired_Passes() => Assert.IsTrue(WorldFactTriggerRules.AllNpcsPass(new bool[0]));
+
+        [Test]
+        public void AllNpcs_Null_Passes() => Assert.IsTrue(WorldFactTriggerRules.AllNpcsPass(null));
+
+        [Test]
+        public void AllNpcs_BothThere_Passes() => Assert.IsTrue(WorldFactTriggerRules.AllNpcsPass(new[] { true, true }));
+
+        [TestCase(true, false)]  // second man missing (or an empty slot)
+        [TestCase(false, true)]  // first man missing
+        [TestCase(false, false)]
+        public void AllNpcs_AnyFails_Blocks(bool a, bool b) =>
+            Assert.IsFalse(WorldFactTriggerRules.AllNpcsPass(new[] { a, b }));
+
+        [Test]
+        public void AllNpcs_LastOfThreeFails_Blocks() =>
+            Assert.IsFalse(WorldFactTriggerRules.AllNpcsPass(new[] { true, true, false }));
+
         // ── Placement ──
 
         [Test]

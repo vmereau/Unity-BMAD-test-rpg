@@ -84,6 +84,10 @@ brawl instead of warn / chase / scold), `ClearWarnings()` when the player is kno
   with `InteractionSystem`'s positive theft ids). Runtime only, not saved. Wire-box gizmos (orange, red = attack on
   sight or warnings recorded in play).
 - The reaction lives in `EntityPerception` / `EntityBrain` (`Scripts/AI/PERCEPTION.md` → Trespass).
+- **Owners of neutral NPCs go in `_ownerEntities`, never `_ownerFactions`:** `Faction_Neutral` holds most workers, so
+  listing it makes all of them owners (e.g. `RA_GangBasement` lists `NPC_StashOwner`, not Brann's faction).
+- Owners hear through floors: an owner standing right above an area (Brann at his stash over the gang basement) hears a
+  walking trespasser below and goes Suspicious / searches, but only catches one he can path to.
 - Place areas under the scene root `RestrictedAreas`, never inside a tool-built root — except the worker hut shells,
   whose builder creates an inactive `RestrictedArea` child itself (`Prefabs/World/Huts/CLAUDE.md`).
 

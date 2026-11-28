@@ -35,6 +35,15 @@ namespace Game.World
         public static bool NpcGatePasses(bool present, bool isDead, bool isUnconscious, bool placementOk) =>
             present && !isDead && !isUnconscious && placementOk;
 
+        /// <summary>True when every required NPC passed its gate (AND); an empty list = no NPC gate = true.</summary>
+        public static bool AllNpcsPass(System.Collections.Generic.IReadOnlyList<bool> results)
+        {
+            if (results == null) return true;
+            for (int i = 0; i < results.Count; i++)
+                if (!results[i]) return false;
+            return true;
+        }
+
         /// <summary>True when <paramref name="requiredLabel"/> is non-empty and equals <paramref name="currentLabel"/> (ordinal).</summary>
         public static bool IsInBlock(string currentLabel, string requiredLabel) =>
             !string.IsNullOrEmpty(requiredLabel) && string.Equals(currentLabel, requiredLabel, System.StringComparison.Ordinal);

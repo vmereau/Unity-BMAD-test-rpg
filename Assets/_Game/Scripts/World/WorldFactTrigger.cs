@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Game.AI;
 using Game.Core;
 using UnityEngine;
@@ -13,6 +14,9 @@ namespace Game.World
     /// <para>Two optional gates (<see cref="WorldFactTriggerRules"/>) must also pass in the same poll: an hour window read
     /// from <see cref="GameClock.Active"/> (no clock = never fires), and a required NPC that is present (active), alive,
     /// conscious and placed per <see cref="NpcPlacementGate"/>. No gates = plain box trigger.</para>
+    /// <para>Extra required NPCs (<c>_extraRequiredNpcs</c>) share the same placement rule: every configured NPC must
+    /// pass (e.g. a meeting that needs two men at one spot). An empty (or Missing) slot is warned about and counts as an
+    /// NPC that never passes, so a broken reference blocks the gate instead of loosening it. A repeated NPC counts once.</para>
     /// </summary>
     public class WorldFactTrigger : MonoBehaviour
     {
@@ -41,11 +45,20 @@ namespace Game.World
         [SerializeField] private Transform _spot;
         [Tooltip("NearSpot: max flat (XZ) distance from the spot, in metres.")]
         [Min(0.1f)] [SerializeField] private float _spotRadius = 2f;
+        [Tooltip("More NPCs that must ALL pass the same placement gate as the one above (e.g. a meeting of two). An empty slot blocks the gate (warning); a repeated NPC counts once.")]
+        [SerializeField] private List<EntityBrain> _extraRequiredNpcs = new();
+
+        private struct GateNpc
+        {
+            public EntityBrain Brain;
+            public EntityHealth Health;
+            public NpcRoutine Routine;
+            public bool Missing; // empty / Missing slot: never passes
+        }
 
         private BoxCollider[] _boxes = System.Array.Empty<BoxCollider>();
-        private EntityHealth _npcHealth;
-        private NpcRoutine _npcRoutine;
-        private bool _hasNpcGate;
+        private GateNpc[] _gateNpcs = System.Array.Empty<GateNpc>();
+        private bool[] _npcResults = System.Array.Empty<bool>();
         private bool _loggedNoClock;
         private float _nextPoll;
 
@@ -62,30 +75,56 @@ namespace Game.World
             if (_useHours && _startHour == _endHour)
                 GameLog.Warn(TAG, $"{name}: hour gate on with start == end ({_startHour}) — passes all day (needs only a clock).");
 
-            _hasNpcGate = _requiredNpc != null;
-            if (!_hasNpcGate) return;
+            var npcs = new List<GateNpc>();
+            var seen = new HashSet<EntityBrain>();
+            if (_requiredNpc != null && seen.Add(_requiredNpc)) npcs.Add(Resolve(_requiredNpc));
+            for (int i = 0; i < _extraRequiredNpcs.Count; i++)
+            {
+                EntityBrain extra = _extraRequiredNpcs[i];
+                if (extra == null)
+                {
+                    GameLog.Warn(TAG, $"{name}: extra required NPC slot {i} is empty — the NPC gate never passes until it is filled.");
+                    npcs.Add(new GateNpc { Missing = true });
+                    continue;
+                }
+                if (!seen.Add(extra))
+                {
+                    GameLog.Warn(TAG, $"{name}: {extra.name} is listed twice as a required NPC — counted once.");
+                    continue;
+                }
+                npcs.Add(Resolve(extra));
+            }
+            _gateNpcs = npcs.ToArray();
+            _npcResults = new bool[_gateNpcs.Length];
+            if (_gateNpcs.Length == 0) return;
 
-            _npcHealth = _requiredNpc.GetComponent<EntityHealth>();
-            _npcRoutine = _requiredNpc.GetComponent<NpcRoutine>();
-            if (_npcRoutine == null) _npcRoutine = _requiredNpc.GetComponentInChildren<NpcRoutine>(true);
             string problem = null;
-            if (_npcHealth == null)
-                problem = $"{_requiredNpc.name} has no EntityHealth (dead / unconscious can't be read)";
-            else if (_npcPlacement == NpcPlacementGate.NearSpot && _spot == null)
+            if (_npcPlacement == NpcPlacementGate.NearSpot && _spot == null)
                 problem = "NearSpot gate has no spot";
             else if (_npcPlacement == NpcPlacementGate.InRoutineBlock && string.IsNullOrEmpty(_routineBlockLabel))
                 problem = "InRoutineBlock gate has no block label";
-            else if (_npcPlacement == NpcPlacementGate.InRoutineBlock && _npcRoutine == null)
-                problem = $"InRoutineBlock gate but {_requiredNpc.name} has no NpcRoutine";
-            if (problem == null)
+            for (int i = 0; problem == null && i < _gateNpcs.Length; i++)
             {
-                if (_npcPlacement == NpcPlacementGate.InRoutineBlock && !_npcRoutine.HasBlockLabel(_routineBlockLabel))
-                    GameLog.Warn(TAG, $"{name}: no routine block on {_requiredNpc.name} is labelled '{_routineBlockLabel}' — the gate never passes.");
-                return;
+                GateNpc npc = _gateNpcs[i];
+                if (npc.Missing) continue;
+                if (npc.Health == null)
+                    problem = $"{npc.Brain.name} has no EntityHealth (dead / unconscious can't be read)";
+                else if (_npcPlacement == NpcPlacementGate.InRoutineBlock && npc.Routine == null)
+                    problem = $"InRoutineBlock gate but {npc.Brain.name} has no NpcRoutine";
+                else if (_npcPlacement == NpcPlacementGate.InRoutineBlock && !npc.Routine.HasBlockLabel(_routineBlockLabel))
+                    GameLog.Warn(TAG, $"{name}: no routine block on {npc.Brain.name} is labelled '{_routineBlockLabel}' — the gate never passes.");
             }
+            if (problem == null) return;
 
             GameLog.Error(TAG, $"{name}: {problem} — disabled.");
             enabled = false;
+        }
+
+        private static GateNpc Resolve(EntityBrain brain)
+        {
+            NpcRoutine routine = brain.GetComponent<NpcRoutine>();
+            if (routine == null) routine = brain.GetComponentInChildren<NpcRoutine>(true);
+            return new GateNpc { Brain = brain, Health = brain.GetComponent<EntityHealth>(), Routine = routine };
         }
 
         private void Update()
@@ -116,27 +155,33 @@ namespace Game.World
             }
             if (!WorldFactTriggerRules.HourGatePasses(_useHours, clock != null, clock != null ? clock.Hour : 0, _startHour, _endHour))
                 return false;
-            if (!_hasNpcGate) return true;
-
-            // Unity null: a destroyed NPC (fact-driven removal) reads as null here.
-            bool present = _requiredNpc != null && _requiredNpc.gameObject.activeInHierarchy;
-            if (!present) return false;
-            bool isDead = _npcHealth != null && _npcHealth.IsDead;
-            bool isUnconscious = _npcHealth != null && _npcHealth.IsUnconscious;
-            return WorldFactTriggerRules.NpcGatePasses(true, isDead, isUnconscious, PlacementOk());
+            for (int i = 0; i < _gateNpcs.Length; i++)
+                _npcResults[i] = NpcPasses(_gateNpcs[i]);
+            return WorldFactTriggerRules.AllNpcsPass(_npcResults);
         }
 
-        private bool PlacementOk()
+        private bool NpcPasses(GateNpc npc)
+        {
+            if (npc.Missing) return false;
+            // Unity null: a destroyed NPC (fact-driven removal) reads as null here.
+            bool present = npc.Brain != null && npc.Brain.gameObject.activeInHierarchy;
+            if (!present) return false;
+            bool isDead = npc.Health != null && npc.Health.IsDead;
+            bool isUnconscious = npc.Health != null && npc.Health.IsUnconscious;
+            return WorldFactTriggerRules.NpcGatePasses(true, isDead, isUnconscious, PlacementOk(npc));
+        }
+
+        private bool PlacementOk(GateNpc npc)
         {
             switch (_npcPlacement)
             {
                 case NpcPlacementGate.InRoutineBlock:
                     // Suspended = a story sequence moves the NPC; the stale block label doesn't say where it is.
-                    if (_npcRoutine == null || _npcRoutine.IsSuspended) return false;
-                    NpcRoutineBlock block = _npcRoutine.CurrentBlock;
+                    if (npc.Routine == null || npc.Routine.IsSuspended) return false;
+                    NpcRoutineBlock block = npc.Routine.CurrentBlock;
                     return WorldFactTriggerRules.IsInBlock(block?.label, _routineBlockLabel);
                 case NpcPlacementGate.NearSpot:
-                    return _spot != null && WorldFactTriggerRules.IsNearSpot(_requiredNpc.transform.position, _spot.position, _spotRadius);
+                    return _spot != null && WorldFactTriggerRules.IsNearSpot(npc.Brain.transform.position, _spot.position, _spotRadius);
                 default:
                     return true;
             }
