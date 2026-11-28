@@ -25,7 +25,7 @@ warehouse keys) belongs to the Company trust quests, not to this spec.
 | Quest | Role | Status |
 |---|---|---|
 | `SmugglersTunnel` (this spec) | Started by Voss. Tracks the discovery (both ends of the tunnel, the three accomplices) and the side the player picks | ready |
-| Company trust quests (1–2) | Earn the Warehouse Manager's trust → cellar access (`Key_WarehouseCellar`) | to design (`/quests:design`) |
+| Company trust quests: `ManagersBottle` → `WarehouseInventory`, then `WarehouseCellar` | Earn Osgar Pruitt's (the warehouse clerk's) trust; Voss then sends the player to the cellar and Osgar lends `Key_WarehouseCellar` | designed (ready) |
 | Gang trust quests (1–2) | Earn Brann's trust (after `DialogueFact_StashOwner_VennSentYou`, or another way in) → a crate run through the tunnel with the gang keys | to design |
 
 All the ways in meet at the same physical triggers (cellar end, tunnel, gang end), so this quest doesn't care
@@ -194,7 +194,7 @@ steps:
     # Hidden unless the player sides with Brann.
 
 # DEFERRED steps (add when the trust quests exist; their facts don't exist yet):
-#   - "A way into the warehouse": QuestFact_<CompanyTrustQuest>_Completed
+#   - "A way into the warehouse": QuestFact_WarehouseCellar_Started
 #   - "A friend in the gang":     QuestFact_<GangTrustQuest>_Completed
 # Adding steps before the existing ones shifts QuestFact step indices: add them at the end, or edit through
 # Quest Explorer, which remaps them.
@@ -213,7 +213,8 @@ edits:        # Counted Twice (TitheBarnShortfall), dialogue only; no fact, step
   - Quest_TitheBarnShortfall completedParts entries (both): append " Pell says the Warden wants a word."
   - docs/World/Quests/TitheBarnShortfall.md: record the same edits
 read_by:
-  - Company trust quests (to design): unlock on QuestFact_SmugglersTunnel_Started; end with Key_WarehouseCellar
+  - WarehouseCellar: Voss's cellar topic unlocks on QuestFact_SmugglersTunnel_Started; completes on WorldFact_Smuggling_CellarEndFound
+  - ManagersBottle / WarehouseInventory: Company trust quests, open from the start; WarehouseInventory_Completed lets Osgar lend the cellar key
   - Gang trust quests (to design): unlock on QuestFact_SmugglersTunnel_Started and/or DialogueFact_StashOwner_VennSentYou; the crate run sets the route WorldFacts by walking it
   - Mem_StashOwner_SmugglingAfter_Joined: the hook for later gang quests
   - Later quests that use the accomplices (they are kept, not removed): read ReportedAll / Reported / CoverStory
