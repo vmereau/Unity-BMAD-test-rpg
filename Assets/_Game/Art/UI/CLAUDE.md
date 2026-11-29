@@ -69,6 +69,8 @@ Made locally, not AI-generated (spec-inventory-equipment-paper-doll):
 |--------|------|-----|
 | `EquipmentSilhouette` | Paper-doll hero figure, 520×1400 (2× its 260×700 `Image`), fill `#352B21` + 2 px `#5E4C38` outline baked in, transparent | `Tools/Blender/make_equipment_silhouette.py` (base hero canonical head + body, ortho front, arms lowered until the hands sit ±100 px from the centre line). Sprite, no mipmaps, Simple `Image`, white tint |
 | `LeaderDash` | 11×4 white dash (columns 0–5 opaque, 6–10 clear) | Written once from a `Texture2D` (`EncodeToPNG`); Wrap **Repeat**, Point, no mipmaps; `Image` **Tiled** = 6 px dash / 5 px gap on screen, colour = line state |
+| `QuestDivider` | Quest banner ornament (spec-quest-banner): centre lozenge, dots, tapered rules, end curls; 2048×192 warm near-white, transparent, imported at 1024 | `Tools/Blender/make_quest_banner_sprites.py` (round-bevelled curves, ortho top render, Workbench studio). Sprite, no mipmaps, Clamp, Simple `Image` + `preserveAspect`, **tinted per banner kind** |
+| `QuestBackdrop` | Soft dark elliptical alpha gradient behind the banner texts, 1024×256 | Same script (numpy). Simple `Image`, white tint |
 | `OutlineFrame` | 9×9 white, border 3 | Created by `InventoryEquipmentLayoutBuilder`; Sliced with `fillCenter` off = the 3 px outer ring of a selected / valid equipment slot |
 
 Not 9-slice sprites — **filter glyph icons** `Inventory/UI_Filter_<Name>.png` (inventory filter tabs): own

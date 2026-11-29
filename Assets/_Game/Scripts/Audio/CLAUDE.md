@@ -26,6 +26,7 @@
 | Draw / sheathe | `PlayerCombat.OnWeaponSwapEvent` only (not the interrupt nets / watchdog); armed, non-bow; `IsInCombat` = draw |
 | Player hurt | `PlayerHealth.TakeDamage` while still alive after the hit (no grunt on the killing blow; 2D cue) |
 | Footsteps | `FootstepEmitter` (muted while swimming) |
+| Quest started / completed / failed | `QuestBannerUI` when the banner appears (2D cues, `Scripts/UI/HUD/CLAUDE.md` → Quest banner) |
 | Water splash / exit / stroke | `PlayerSwimming`. Stroke every `swimStrokeDistance` m; no exit sound when the volume vanishes, no splash on a teleport |
 
 ---

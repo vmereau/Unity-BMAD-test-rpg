@@ -23,6 +23,7 @@ UICanvas                 (Canvas + GraphicRaycaster + UIScreenManager — NO Can
 │   ├── InteractionPrompt   (nested Prefabs/UI/InteractionPrompt.prefab — own Canvas + CanvasGroup)
 │   ├── ActionBar        (ActionBarUI → 6× ActionBarSlot)
 │   ├── Clock            (own Canvas + CanvasGroup, HudClockUI — top-right time dial: Dial/{Horizon, Sun, Moon} + TimeText; before NotificationContainer)
+│   ├── QuestBanner      (QuestBanner.prefab: own Canvas sort 45, CanvasGroup ignoreParentGroups, QuestBannerUI — top-centre; before NotificationContainer)
 │   └── HealthBar (Fill + PendingFill) / StatusEffectBar / StaminaBar / ExperienceBar / NotificationContainer (own Canvas, sort 50; CanvasGroup ignoreParentGroups)
 ├── CookingUI / NPCTradeUI / ContainerUI   (nested prefabs, inactive by default, AFTER Game so they win over the HUD; each root has HideHudWhileOpen → Game; CookingUI._playerInventory is a Player.prefab override)
 ├── DialoguePanel        (nested Prefabs/UI/Dialogue/DialoguePanel.prefab)

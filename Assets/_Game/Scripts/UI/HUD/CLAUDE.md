@@ -22,6 +22,7 @@
 | `HudVisibilityUI` / `HudHiderSet` | On `UICanvas/Game` (+ `CanvasGroup`). Hides the whole HUD (alpha 0, no raycasts / interaction) while ≥ 1 hider is registered (`AddHider` / `RemoveHider`, counted by the pure `HudHiderSet`, `HudHiderSetTests`). HUD components keep running while hidden — never `SetActive(false)` the HUD (they'd miss event raises). `NotificationContainer` has a `CanvasGroup` with `ignoreParentGroups` so toasts stay visible. |
 | `HideHudWhileOpen` | On the root of each world screen that toggles its own GameObject (`ContainerUI`, `NPCTradeUI`, `CookingUI`; `_hud` → `Game`): registers in `OnEnable`, unregisters in `OnDisable`. **A new world screen opts in by adding this component** — no screen-type references in the HUD. Character tabs deliberately don't hide the HUD (action bar is a drag target). |
 | `NotificationToastUI` | Transient toast stack (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages — see Notification toasts below |
+| `QuestBannerUI` / `QuestBannerRules` | Centred quest started / completed / failed banner (`UICanvas/Game/QuestBanner`) with a sound per kind — see Quest banner below |
 
 ---
 
@@ -110,6 +111,30 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 - The hold is a per-toast unscaled timer loop, never a shared cached `WaitForSecondsRealtime` (its deadline would be
   shared by concurrent toasts and survive a restart).
 - Errors+disables if `_container`/`_toastEntryPrefab` unassigned; warns (continues) on a missing channel.
+
+---
+
+## Quest banner
+
+- `QuestBannerUI` (spec-quest-banner) on `QuestBanner.prefab`, nested in `UICanvas/Game` before `NotificationContainer`:
+  top-centre (pivot top, y −70, 1000×170), own Canvas sort 45 (under the toasts' 50), `CanvasGroup`
+  `ignoreParentGroups` so it shows while `HudVisibilityUI` hides the HUD. Children: `Backdrop` (`UI_QuestBackdrop`),
+  `Label` (22 pt bold caps, spacing 12), `Title` (46 pt parchment, no wrap, ellipsis), `Divider` (`UI_QuestDivider`,
+  680×64).
+- Listens to `OnQuestStarted` / `OnQuestCompleted` / `OnQuestFailed` (raised by `QuestEventsManager`; nothing on
+  load — `ReseedState` is silent). Label "QUEST STARTED / COMPLETED / FAILED"; label + divider tinted brass / torch /
+  dried blood (`_startedColor` …). Title = `QuestSO.title`, else `questId`, else hidden (warns).
+- One banner at a time: queue of (kind, quest), a duplicate of the showing or a queued entry is dropped, max 4 queued
+  (oldest dropped), a destroyed quest is skipped; 0.3 s gap between banners. Fade-in 0.45 s (title scale 1.06 → 1,
+  divider width 0 → 1), hold 4 s, fade-out 0.8 s — all in pure `QuestBannerRules` (`QuestBannerRulesTests`),
+  unscaled time driven from `Update` (only animates), frame step clamped to 0.1 s (unscaled delta isn't capped).
+- Save loads: `OnLoadStarted` clears everything and ignores quest events until `OnLoadFinished` (clears again) — a
+  region reload can raise quest events before `QuestEventsManager` reseeds.
+- The banner Canvas needs **`overrideSorting` on** (a nested Canvas ignores its sort order otherwise and draws under
+  the world screens after `Game`). At 45 it draws over the dialogue panel, world screens and Game Menu, under toasts.
+- Sound: `_onSfxRequested.Play(cue, Vector3.zero)` when a banner starts — `Cue_QuestStarted` / `Completed` / `Failed`
+  are 2D (`spatialBlend` 0). Prompts: `Art/Sounds/CLAUDE.md`.
+- Disable clears the queue and hides the banner.
 
 ---
 

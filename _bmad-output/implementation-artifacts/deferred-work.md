@@ -1744,11 +1744,11 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 
 ## Deferred from: playtest feedback — quest clarity (2026-11-29)
 
-- **No toast when a quest starts:** `QuestEventsManager` raises `OnQuestStarted` (only logged and listened to by
-  `QuestLogUI` while open, and `PlayerRewards`), so the player gets no on-screen cue. Show a HUD toast
-  "Quest started: [quest title]".
+- ~~**No toast when a quest starts:**~~ Done in spec-quest-banner (centred banner + sound for started / completed /
+  failed).
 - **No toast when a step / part completes:** `OnQuestStepCompleted` exists (used by `PlayerRewards`) but nothing is
-  shown. Toast on step completion (and on quest completed / failed), using the step's or part's log text.
+  shown. Toast on step completion, using the step's or part's log text (quest completed / failed: done in
+  spec-quest-banner).
 - **No toast on quest progress updates:** counted objectives give no feedback mid-step, e.g. the warehouse inventory
   crates should read "Crates checked: 1/4", "2/4"… Needs a progress source a quest can declare (counter fact or
   a count of facts set, e.g. `WorldFact_WarehouseInventory_Crate{N}...`) plus a label, raised as a quest update event

@@ -11,7 +11,7 @@
 - `MainMixer.mixer` — Master → Music, SFX (exposed `MusicVolume`, `SfxVolume`).
 - `SFX/Cue_<Name>.asset` — one `SoundCueSO` per sound; drag the clips into its `clips` array.
 - Clips: `<category>/SFX_<Name>_<N>.<ext>` — lowercase category folders: `humanoids/` (footsteps, hurt voice),
-  `humanoids/combat/` (swings, hits, blocks, draw / sheathe), e.g. `humanoids/combat/SFX_HitFlesh_1.mp3`, no spaces.
+  `humanoids/combat/` (swings, hits, blocks, draw / sheathe), `ui/quest/` (quest banner stings), e.g. `humanoids/combat/SFX_HitFlesh_1.mp3`, no spaces.
   The file name doesn't have to match the cue (`SFX_Male_hurt_N` → `Cue_PlayerHurt`). Aim for 3–4 takes per cue (some have fewer, e.g. Draw 1, Sheathe 2) — the cue picks one at random, never the same twice
   in a row. Commit each clip with its `.meta` (let Unity import before committing).
 
@@ -42,5 +42,14 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `WaterSplash` | 1.0 s | body plunging into a lake, heavy water splash, close mic, no reverb — *prompt only, not generated (`Cue_WaterSplash.clips` empty)* |
 | `WaterExit` | 1.0 s | person wading out of shallow water, water dripping and sloshing off clothes, close mic — *prompt only, not generated (`Cue_WaterExit.clips` empty)* |
 | `SwimStroke` | 0.8 s | single swimming stroke, arm pulling through calm water, soft splash and swirl, close mic — *prompt only, not generated (`Cue_SwimStroke.clips` empty)* |
+| `QuestStarted` | 2.0 s | dark medieval fantasy quest start sting, low warm brass horn swell rising over a single deep soft war drum hit, solemn and mysterious, slow attack, short natural hall tail, no melody, no voice — *prompt only, not generated yet (`Cue_QuestStarted.clips` empty)* |
+| `QuestCompleted` | 2.5 s | dark medieval fantasy quest complete sting, warm brass horns and low strings rising into one resolved major chord, a soft deep drum hit at the start, proud but restrained, short natural hall tail, no voice — *prompt only, not generated yet (`Cue_QuestCompleted.clips` empty)* |
+| `QuestFailed` | 2.0 s | dark medieval fantasy quest failed sting, low muted cello descending two notes into a dark minor drone, one dull muffled drum hit, somber and heavy, short natural hall tail, no voice — *prompt only, not generated yet (`Cue_QuestFailed.clips` empty)* |
+
+Quest stings (save as `ui/quest/SFX_Quest<Kind>_<N>.mp3`, cues 2D, spec-quest-banner): played by `QuestBannerUI`
+when a banner appears. Exception to the 3–4 takes rule: the cue keeps **one** take (a banner sting should sound the
+same every time) — generate 3–4, keep the one with the softest attack (the banner fades in over 0.45 s). Trim
+leading silence but keep the tail; stingers are the one place a reverb tail is wanted. Prompt influence ~0.5 here
+(musical stings need some freedom).
 
 New sounds: add a row here, create `Cue_<Name>.asset`, wire it (see `Scripts/Audio/CLAUDE.md` → Where sounds are raised).
