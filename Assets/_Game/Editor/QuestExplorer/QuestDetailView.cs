@@ -757,6 +757,8 @@ namespace Game.Editor.QuestExplorer
             FactLinkSource.FactStock => "[Stocks]",
             FactLinkSource.Meal => "[Meal]",
             FactLinkSource.CookingDiscovery => "[Cooking]",
+            FactLinkSource.OwnershipWhile => "[Legal]",
+            FactLinkSource.OwnershipUntil => "[Legal until]",
             _ => source.ToString()
         };
     }

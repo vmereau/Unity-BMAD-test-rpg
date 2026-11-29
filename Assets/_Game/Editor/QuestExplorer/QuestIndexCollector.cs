@@ -77,6 +77,11 @@ namespace Game.Editor.QuestExplorer
                         AddSceneArrayReaders(s, stock, FactLinkSource.FactStock, $"Stocks items: {stock.name}", "_facts");
                         AddSceneSetter(s, stock, FactLinkSource.FactStock, $"Stock added: {stock.name}", "_doneFact");
                     }
+                    foreach (var ownership in root.GetComponentsInChildren<Ownership>(true))
+                    {
+                        AddSceneArrayReaders(s, ownership, FactLinkSource.OwnershipWhile, $"Legal while: {ownership.name}", "_legalWhile");
+                        AddSceneArrayReaders(s, ownership, FactLinkSource.OwnershipUntil, $"Legal until: {ownership.name}", "_legalUntil");
+                    }
                 }
             CollectPrefabs(s.KilledBindings);
             CollectClosedScenes(s, loadedScenePaths);
@@ -243,6 +248,7 @@ namespace Game.Editor.QuestExplorer
                 fact => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(fact)));
             // Scene components whose _fact (any Fact) is read: FactRemovedObject.
             string removerScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactRemovedObject.cs");
+            string ownershipScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/Ownership.cs");
             var factByGuid = new Dictionary<string, Fact>();
             foreach (var fact in s.AllFacts)
             {
@@ -264,7 +270,7 @@ namespace Game.Editor.QuestExplorer
                 try
                 {
                     string text = File.ReadAllText(path);
-                    string killedScanText = text; // minus FactRemovedObject blocks: a KilledFact read there is not a setter
+                    string killedScanText = text; // minus reader blocks (FactRemovedObject, FactSeizure, FactStock, Ownership): a KilledFact read there is not a setter
                     // Only the fact field on this component is a setter; unrelated scene fact references are readers.
                     foreach (Match block in Regex.Matches(text, @"(?ms)^--- !u!114 .*?(?=^---|\z)"))
                     {
@@ -300,6 +306,24 @@ namespace Game.Editor.QuestExplorer
                                         Label = $"{(isSeizure ? "Seizes goods" : "Stocks items")} in {Path.GetFileNameWithoutExtension(path)}"
                                     });
                             killedScanText = killedScanText.Replace(block.Value, string.Empty);
+                        }
+                        if (!string.IsNullOrEmpty(ownershipScriptGuid) && script.Groups[1].Value == ownershipScriptGuid)
+                        {
+                            // Legal-window facts are read (a KilledFact there is not a setter).
+                            foreach (var (field, source, what) in new[]
+                                     {
+                                         ("_legalWhile", FactLinkSource.OwnershipWhile, "Legal while"),
+                                         ("_legalUntil", FactLinkSource.OwnershipUntil, "Legal until")
+                                     })
+                                foreach (string guidRead in FactGuidsInArray(block.Value, field))
+                                    if (factByGuid.TryGetValue(guidRead, out var readFact))
+                                        s.SceneFactReaders.Add(new FactLink
+                                        {
+                                            Fact = readFact, Kind = FactLinkKind.Reader, Source = source,
+                                            ScenePath = path, Label = $"{what} in {Path.GetFileNameWithoutExtension(path)}"
+                                        });
+                            killedScanText = killedScanText.Replace(block.Value, string.Empty);
+                            continue;
                         }
                         if (!setterScripts.TryGetValue(script.Groups[1].Value, out var setter)) continue;
                         string factGuid = FactGuidInBlock(block.Value, setter.factField);

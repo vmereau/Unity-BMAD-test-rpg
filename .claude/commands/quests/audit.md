@@ -11,7 +11,7 @@ and fix the ones the user approves.
 
 ## Step 0 — Load context
 
-Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V19 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
+Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V24 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
 
 ## Step 1 — Run the report
 

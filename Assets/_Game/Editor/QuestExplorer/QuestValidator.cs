@@ -17,7 +17,7 @@ namespace Game.Editor.QuestExplorer
         public UnityEngine.Object Context;
         /// <summary>Part / step row to scroll to when the issue is clicked. May be null.</summary>
         public QuestPartLocation? Location;
-        /// <summary>Rule id (V1..V19) — for tests and tooling.</summary>
+        /// <summary>Rule id (V1..V24) — for tests and tooling.</summary>
         public string Rule;
 
         public override string ToString() => $"{Severity} {Rule}: {Message}";
@@ -49,6 +49,7 @@ namespace Game.Editor.QuestExplorer
             ValidateQuestFacts(quest, index, issues);
             ValidateMemories(quest, index, issues);
             ValidateDescriptionCount(quest, issues);
+            ValidateOutcomes(quest, index, issues);
 
             return issues.OrderBy(i => (int)i.Severity).ToList(); // OrderBy is stable
         }
@@ -269,6 +270,93 @@ namespace Game.Editor.QuestExplorer
                 string list = counts.Count == 0 ? "(no steps)" : string.Join(", ", counts);
                 Add(issues, "V13", IssueSeverity.Info, $"Description says {n} but step part counts are {list}", quest, null);
             }
+        }
+
+        // V20–V24 — outcome logic: rewards, gates and fail paths that don't match the quest's outcomes.
+        private static void ValidateOutcomes(QuestSO quest, QuestReferenceIndex index, List<ValidationIssue> issues)
+        {
+            int completedCount = quest.completedParts?.Where(p => p.fact != null).Select(p => p.fact).Distinct().Count() ?? 0;
+            bool hasFailedParts = quest.failedParts?.Any(p => p.fact != null) ?? false;
+
+            foreach (var qf in index.GetQuestFactsTargeting(quest))
+            {
+                if (qf.IsStepState) continue;
+                var readers = index.GetReaders(qf);
+                if (qf.QuestState == QuestState.IsCompleted && completedCount >= 2)
+                {
+                    foreach (var link in readers.Where(l => l.Source == FactLinkSource.PlayerReward))
+                        Add(issues, "V20", IssueSeverity.Warning,
+                            $"'{qf.name}' pays reward '{link.Owner?.name}' — the quest has {completedCount} completion outcomes, every one pays the same; put per-outcome rewards on the completed parts' facts",
+                            link.Owner != null ? link.Owner : qf, null);
+                    var gated = Gates(readers, quest).Where(l => l.Source != FactLinkSource.PlayerReward).ToList();
+                    if (gated.Count > 0)
+                        Add(issues, "V21", IssueSeverity.Info,
+                            $"{ReaderList(gated)} read{(gated.Count == 1 ? "s" : "")} '{qf.name}' — any of the {completedCount} completion outcomes opens it; was one outcome meant?",
+                            qf, null);
+                }
+                else if (qf.QuestState == QuestState.IsFailed && !hasFailedParts)
+                {
+                    var dead = Gates(readers, quest).ToList();
+                    if (dead.Count > 0)
+                        Add(issues, "V22", IssueSeverity.Warning,
+                            $"{ReaderList(dead)} read{(dead.Count == 1 ? "s" : "")} '{qf.name}', but the quest has no failed parts — that condition is never true",
+                            qf, null);
+                }
+            }
+
+            var rewardChecked = new HashSet<Fact>();
+            foreach (var (loc, part) in QuestReferenceIndex.EnumerateParts(quest))
+            {
+                if (!(part.fact is DialogueFact fact) || !rewardChecked.Add(fact)) continue;
+                // Nodes no NPC plays (V4) can't fire, so they don't count.
+                int setterCount = index.GetSetters(fact).Count(s => s.Npc != null);
+                if (setterCount < 2) continue;
+                foreach (var link in index.GetReaders(fact))
+                    if (link.Source == FactLinkSource.PlayerReward)
+                        Add(issues, "V23", IssueSeverity.Warning,
+                            $"'{fact.name}' pays reward '{link.Owner?.name}' and has {setterCount} setters — dialogue rewards have no once-only guard, so it can pay again",
+                            link.Owner != null ? link.Owner : fact, loc);
+            }
+
+            var giver = SoleCompletionNpc(quest, index);
+            var killed = giver?.KilledFact;
+            if (killed != null && !(quest.failedParts?.Any(p => p.fact == killed) ?? false))
+                Add(issues, "V24", IssueSeverity.Info,
+                    $"Every completion goes through {QuestReferenceIndex.NpcDisplayName(giver)}'s dialogue, but '{killed.name}' is not a failed part — killing them leaves the quest started forever",
+                    quest, null);
+        }
+
+        // Readers that open or gate something, one per label. Closers (memory invalidations, legal-until) are left out:
+        // closing on any ending is the normal case, and a closer that never fires does no harm.
+        private static IEnumerable<FactLink> Gates(IReadOnlyList<FactLink> readers, QuestSO quest) =>
+            readers.Where(l => l.Source != FactLinkSource.QuestFactTarget
+                               && l.Source != FactLinkSource.MemoryInvalidation
+                               && l.Source != FactLinkSource.OwnershipUntil
+                               && !IsOwnPart(l, quest))
+                   .GroupBy(l => l.Label).Select(g => g.First());
+
+        private static string ReaderList(List<FactLink> links) => string.Join(", ", links.Select(l => l.Label));
+
+        private static bool IsOwnPart(FactLink link, QuestSO quest) =>
+            link.Source == FactLinkSource.QuestPart && link.Owner == quest;
+
+        // The one NPC whose dialogue sets every completed part (all DialogueFacts), or null. Nodes no NPC plays are ignored.
+        private static NPCEntity SoleCompletionNpc(QuestSO quest, QuestReferenceIndex index)
+        {
+            if (quest.completedParts == null || quest.completedParts.Count == 0) return null;
+            NPCEntity npc = null;
+            foreach (var part in quest.completedParts)
+            {
+                if (!(part.fact is DialogueFact fact)) return null;
+                var setters = index.GetSetters(fact).Where(s => s.Npc != null).ToList();
+                if (setters.Count == 0) return null;
+                foreach (var setter in setters)
+                {
+                    if (npc != null && setter.Npc != npc) return null;
+                    npc = setter.Npc;
+                }
+            }
+            return npc;
         }
 
         public static bool IsStored(Fact fact) => fact is KilledFact || fact is DialogueFact || fact is WorldFact || fact is RecipeFact;

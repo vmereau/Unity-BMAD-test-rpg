@@ -63,9 +63,13 @@ namespace Game.Editor.QuestExplorer
             var sb = new StringBuilder();
             int errors = 0, warnings = 0, infos = 0;
             sb.AppendLine("# Quest audit").AppendLine();
+            var noGiverFailPath = new List<string>(); // V24 fires on most quests: one summary line, not one per quest
             foreach (var quest in index.Quests.OrderBy(q => q.name, StringComparer.Ordinal))
             {
                 var issues = QuestValidator.Validate(quest, index, index.Quests);
+                int giverIssues = issues.RemoveAll(i => i.Rule == "V24");
+                if (giverIssues > 0) noGiverFailPath.Add(quest.name);
+                infos += giverIssues;
                 errors += Count(issues, IssueSeverity.Error);
                 warnings += Count(issues, IssueSeverity.Warning);
                 infos += Count(issues, IssueSeverity.Info);
@@ -77,8 +81,13 @@ namespace Game.Editor.QuestExplorer
             var memoryIssues = QuestValidator.ValidateAllMemories(index);
             errors += Count(memoryIssues, IssueSeverity.Error);
             warnings += Count(memoryIssues, IssueSeverity.Warning);
+            infos += Count(memoryIssues, IssueSeverity.Info);
             sb.AppendLine($"## NPC memories — all {index.AllMemories.Count} ({memoryIssues.Count} issue(s))");
             AppendIssues(sb, memoryIssues);
+            if (noGiverFailPath.Count > 0)
+                sb.AppendLine().AppendLine($"**Info V24** ({noGiverFailPath.Count} quest(s)): every completion goes through one NPC's " +
+                                           $"dialogue and killing that NPC doesn't fail the quest — {string.Join(", ", noGiverFailPath)}. " +
+                                           "Fine when meant; per-quest detail in `quest_report <quest>`.");
             sb.AppendLine().AppendLine($"**Total:** {errors} error(s), {warnings} warning(s), {infos} info. " +
                                        "Quest sections may repeat memory issues listed again in the memory section.");
             return sb.ToString();

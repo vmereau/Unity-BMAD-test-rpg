@@ -43,6 +43,10 @@ namespace Game.Editor.QuestExplorer
         CookingDiscovery,
         /// <summary>A scene <c>ContainerOpenFact</c> sets its fact the first time the player opens its container.</summary>
         ContainerOpen,
+        /// <summary>A scene <c>Ownership</c> legal window opens while its <c>_legalWhile</c> facts are all true.</summary>
+        OwnershipWhile,
+        /// <summary>A scene <c>Ownership</c> legal window closes once any <c>_legalUntil</c> fact is true (a closer).</summary>
+        OwnershipUntil,
     }
 
     /// <summary>One edge between a <see cref="Fact"/> and the asset / scene object that sets or reads it.</summary>

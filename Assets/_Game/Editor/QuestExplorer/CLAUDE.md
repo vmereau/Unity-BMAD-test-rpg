@@ -28,8 +28,9 @@ QuestReferenceIndex.Build()     pure: Fact → setters / readers, dialogue node 
         │                        choices (MemoryGateLink), memory ownership, quest → involved memories
         │                        (reads / sets quest facts), static EvaluateMemory. UI-agnostic
         ▼                        (reuse it for a future graph view)
-QuestValidator.Validate()       pure rules V1–V19 → ValidationIssue (sorted Error → Warning → Info).
-                                V14–V17 are memory rules, scoped to memories involved in the quest
+QuestValidator.Validate()       pure rules V1–V24 → ValidationIssue (sorted Error → Warning → Info).
+                                V14–V17 are memory rules, scoped to memories involved in the quest;
+                                V20–V24 are outcome-logic rules (ValidateOutcomes)
         ▼
 QuestExplorerWindow / QuestDetailView (UI Toolkit, inline styles) · QuestSceneHighlighter (Scene GUI)
 QuestEditActions (Undo-aware SerializedObject edits) · QuestStepRemap (pure) · QuestExplorerNamePrompt
@@ -62,7 +63,8 @@ Claude can't click the window — it reads the same data as text:
   start dialogue chain sets a part fact. Not transitive.
 - Scene WorldFact setters (`ContainerTakeFact`, `ContainerOpenFact`, `WorldFactTrigger`: their `_fact` field; `DoorLatch`: `_unlatchedFact`) go into
   `IndexSources.SceneFactSetters`, from loaded scenes and as text from closed ones.
-- Scene fact readers (`FactRemovedObject._fact` and `_anyOfFacts`, any `Fact`; `FactSeizure._facts`, tag `[Seizes]`; `FactStock._facts`, tag `[Stocks]`) go
+- Scene fact readers (`FactRemovedObject._fact` and `_anyOfFacts`, any `Fact`; `FactSeizure._facts`, tag `[Seizes]`; `FactStock._facts`, tag `[Stocks]`; `Ownership._legalWhile`, tag `[Legal]`, and `_legalUntil`, tag `[Legal until]`; `quest_report` prints the enum
+names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   into `IndexSources.SceneFactReaders` the same way (`FactLinkSource.FactRemovedObject`, tag `[Removes]`), and
   `FactSeizure._doneFact` / `FactStock._doneFact` into the setters; arrays are read from closed scenes by `FactGuidsInArray`; their blocks are left out of the closed-scene KilledFact GUID
   scan, so a `KilledFact` used as a removal fact is not mistaken for a setter. Closed-scene text scans read only
@@ -103,6 +105,15 @@ Claude can't click the window — it reads the same data as text:
   **V19** (Error, quest parts and memory conditions): a `MealEatenFact` with no meal / no itemId / no first-meal bonus, or
   a `CraftedFact` with no recipe fact / id — it can never be true (`QuestValidator.ComputedSourceProblem`); in quest parts
   also a `CraftedFact` whose recipe fact no `RecipeSO` uses (no setter).
+- **Outcome rules V20–V24** (spec-quest-validator-outcome-rules, found in WarehouseInventory): with ≥2 completed parts,
+  a reward on the IsCompleted `QuestFact` pays every outcome the same (V20 Warning) and anything else gated on it opens
+  for every outcome (V21 Info); an IsFailed `QuestFact` read while the quest has no failed parts is never true
+  (V22 Warning). Both skip **closers** (memory invalidations, `Ownership._legalUntil`): closing on any ending is
+  normal, and a closer that never fires does no harm — `Ownership`'s tooltip recommends Completed + Failed there; a dialogue-fact reward whose fact has ≥2
+  setters pays again (V23 Warning, `PlayerRewards` has no once-only guard); every completion set by one NPC's
+  dialogue while that NPC's `KilledFact` is not a failed part leaves the quest open forever if they die (V24 Info;
+  it fires on most quests, so `quest_report audit` folds it into one summary line).
+  Per-outcome rewards go on the completed parts' facts (SealedPassage, WarehouseInventory).
 - `ChoiceOption.requiredMemory` must be in the **owning NPC's** `memories` list (runtime checks only that
   NPC's active memories), or the choice never shows (V17).
 - Memory condition rows capture array indices: after an edit the row is disabled until the debounced

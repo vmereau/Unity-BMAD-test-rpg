@@ -6,7 +6,7 @@ wired correctly with the Quest Explorer report.
 - **`quest_report`** (Unity MCP custom tool; same as `Game.Editor.QuestExplorer.QuestReport.Run(target)` via
   `execute_code` if the tool isn't listed). Targets: `list`, `audit`, a questId / quest asset / title, a fact asset
   name, a memory asset name. Returns Markdown: parts, who sets / reads each fact, involved NPC memories, gated
-  choices, validator issues (V1–V17, meanings in `Assets/_Game/Editor/QuestExplorer/CLAUDE.md`).
+  choices, validator issues (V1–V24, meanings in `Assets/_Game/Editor/QuestExplorer/CLAUDE.md`).
 - **`QuestEditActions`** (`Game.Editor.QuestExplorer`, via `execute_code`) — the same Undo-aware edits the Quest
   Explorer window uses. Prefer them over raw `manage_scriptable_object` edits on `QuestSO` (its parts are structs):
   - Create: `CreateQuest(id, title, description)`, `GetOrCreateDialogueFact(nodeId)`, `GetOrCreateWorldFact(key)`,

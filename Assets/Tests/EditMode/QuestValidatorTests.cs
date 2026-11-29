@@ -4,14 +4,16 @@ using Game.Core;
 using Game.Dialogue;
 using Game.Editor.QuestExplorer;
 using Game.NPC;
+using Game.Progression;
 using Game.Quest;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace Tests.EditMode
 {
     /// <summary>
-    /// Edit Mode tests for <see cref="QuestValidator"/> (one positive test per rule V1–V18 plus a clean
+    /// Edit Mode tests for <see cref="QuestValidator"/> (positive tests per rule V1–V18, positive and negative ones for V20–V24, plus a clean
     /// quest) and <see cref="QuestStepRemap"/>. Every test starts from a clean quest and breaks one thing.
     /// </summary>
     public class QuestValidatorTests
@@ -305,6 +307,218 @@ namespace Tests.EditMode
             var qf = Make<QuestFact>().InitStep(_quest, 0);
             _quest.steps.Add(new QuestStep { title = "Return", parts = new List<QuestPart> { Part(qf) } });
             Assert.IsFalse(Validate().Any(i => i.Rule == "V12"));
+        }
+
+        // ── V20–V24: outcome logic ─────────────────────────────────────────
+
+        private DialogueFact CompletionFact => (DialogueFact)_quest.completedParts[0].fact;
+
+        // A DialogueFact set by a new start node on a new Guard memory.
+        private DialogueFact AddGuardDialogueFact(string name)
+        {
+            var fact = Make<DialogueFact>(name).Init(name);
+            AddGuardSetter(fact);
+            _sources.AllFacts = _sources.AllFacts.Append(fact).ToArray();
+            return fact;
+        }
+
+        private void AddGuardSetter(DialogueFact fact)
+        {
+            var node = Make<StartDialogueNode>();
+            node.dialogueFact = fact;
+            var memory = Make<NPCMemoryEntrySO>($"Mem_Set_{fact.name}_{_npc.memories.Count}");
+            memory.effects.startdialog = node;
+            _npc.memories.Add(memory);
+        }
+
+        private void AddSecondCompletion() => _quest.completedParts.Add(Part(AddGuardDialogueFact("DialogueFact_Lied")));
+
+        private PlayerRewardSO Reward(RewardFactType type, string field, Fact fact)
+        {
+            var reward = Make<PlayerRewardSO>("PlayerReward_Test");
+            using (var so = new SerializedObject(reward))
+            {
+                so.FindProperty("_factType").enumValueIndex = (int)type;
+                so.FindProperty(field).objectReferenceValue = fact;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+            _sources.Rewards = new[] { reward };
+            return reward;
+        }
+
+        private QuestFact MakeQuestFact(QuestState state)
+        {
+            var qf = Make<QuestFact>().Init(_quest, state);
+            _sources.QuestFacts = new[] { qf };
+            return qf;
+        }
+
+        private NPCMemoryEntrySO MemoryUnlockedBy(Fact fact)
+        {
+            var memory = Make<NPCMemoryEntrySO>("Mem_Gated");
+            memory.unlockConditions = new[] { fact };
+            _sources.Memories = new[] { memory };
+            return memory;
+        }
+
+        [Test]
+        public void V20_CompletionRewardWithSeveralOutcomes_IsWarning()
+        {
+            AddSecondCompletion();
+            var reward = Reward(RewardFactType.Quest, "_questFact", MakeQuestFact(QuestState.IsCompleted));
+            Assert.AreSame(reward, Single(Validate(), "V20", IssueSeverity.Warning).Context);
+        }
+
+        [Test]
+        public void V20_PerOutcomeDialogueReward_IsFine()
+        {
+            AddSecondCompletion();
+            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V20"));
+        }
+
+        [Test]
+        public void V20_CompletionRewardWithOneOutcome_IsFine()
+        {
+            Reward(RewardFactType.Quest, "_questFact", MakeQuestFact(QuestState.IsCompleted));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V20"));
+        }
+
+        [Test]
+        public void V21_MemoryGatedOnAnyCompletion_IsInfo()
+        {
+            AddSecondCompletion();
+            MemoryUnlockedBy(MakeQuestFact(QuestState.IsCompleted));
+            StringAssert.Contains("Mem_Gated", Single(Validate(), "V21", IssueSeverity.Info).Message);
+        }
+
+        [Test]
+        public void V21_MemoryClosedOnAnyCompletion_IsFine()
+        {
+            AddSecondCompletion();
+            var memory = Make<NPCMemoryEntrySO>("Mem_Closed");
+            memory.invalidationConditions = new Fact[] { MakeQuestFact(QuestState.IsCompleted) };
+            _sources.Memories = new[] { memory };
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V21"));
+        }
+
+        [Test]
+        public void V21_MemoryGatedOnCompletionWithOneOutcome_IsFine()
+        {
+            MemoryUnlockedBy(MakeQuestFact(QuestState.IsCompleted));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V21"));
+        }
+
+        [Test]
+        public void V22_FailedFactReadWithoutFailedParts_IsWarning()
+        {
+            MemoryUnlockedBy(MakeQuestFact(QuestState.IsFailed));
+            StringAssert.Contains("never true", Single(Validate(), "V22", IssueSeverity.Warning).Message);
+        }
+
+        [Test]
+        public void V22_FailedFactReadByLegalWhile_IsWarning()
+        {
+            var qf = MakeQuestFact(QuestState.IsFailed);
+            _sources.SceneFactReaders.Add(new FactLink
+            {
+                Fact = qf, Kind = FactLinkKind.Reader, Source = FactLinkSource.OwnershipWhile, Label = "Legal while: Crate"
+            });
+            StringAssert.Contains("Legal while: Crate reads", Single(Validate(), "V22", IssueSeverity.Warning).Message);
+        }
+
+        [Test]
+        public void V22_FailedFactReadOnlyByClosers_IsFine()
+        {
+            var qf = MakeQuestFact(QuestState.IsFailed);
+            var memory = Make<NPCMemoryEntrySO>("Mem_Closed");
+            memory.invalidationConditions = new Fact[] { qf };
+            _sources.Memories = new[] { memory };
+            _sources.SceneFactReaders.Add(new FactLink
+            {
+                Fact = qf, Kind = FactLinkKind.Reader, Source = FactLinkSource.OwnershipUntil, Label = "Legal until: Crate"
+            });
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V22"));
+        }
+
+        [Test]
+        public void V22_FailedFactReadWithFailedPart_IsFine()
+        {
+            _quest.failedParts.Add(Part(_killFact));
+            MemoryUnlockedBy(MakeQuestFact(QuestState.IsFailed));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V22"));
+        }
+
+        [Test]
+        public void V23_DialogueRewardOnFactWithTwoSetters_IsWarning()
+        {
+            AddGuardSetter(CompletionFact);
+            var reward = Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
+            Assert.AreSame(reward, Single(Validate(), "V23", IssueSeverity.Warning).Context);
+        }
+
+        [Test]
+        public void V23_SecondSetterOnNoNpc_IsFine()
+        {
+            var orphan = Make<StartDialogueNode>();
+            orphan.dialogueFact = CompletionFact;
+            _sources.DialogueNodes = new DialogueNode[] { orphan };
+            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V23"));
+        }
+
+        [Test]
+        public void V23_DialogueRewardOnFactWithOneSetter_IsFine()
+        {
+            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V23"));
+        }
+
+        private KilledFact GiveGuardAKilledFact()
+        {
+            var killed = Make<KilledFact>("KilledFact_Guard").Init("guid-guard");
+            using (var so = new SerializedObject(_npc))
+            {
+                so.FindProperty("_killedFact").objectReferenceValue = killed;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+            return killed;
+        }
+
+        [Test]
+        public void V24_GiverKillNotAFailedPart_IsInfo()
+        {
+            GiveGuardAKilledFact();
+            StringAssert.Contains("Guard", Single(Validate(), "V24", IssueSeverity.Info).Message);
+        }
+
+        [Test]
+        public void V24_GiverKillIsAFailedPart_IsFine()
+        {
+            _quest.failedParts.Add(Part(GiveGuardAKilledFact()));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V24"));
+        }
+
+        [Test]
+        public void V24_CompletionSetByAnotherNpc_IsFine()
+        {
+            GiveGuardAKilledFact();
+            var other = Make<StartDialogueNode>();
+            var lied = Make<DialogueFact>("DialogueFact_Other").Init("Other");
+            other.dialogueFact = lied;
+            var memory = Make<NPCMemoryEntrySO>("Mem_Other");
+            memory.effects.startdialog = other;
+            var npc = Make<NPCEntity>("NPC_Other");
+            npc.memories = new List<NPCMemoryEntrySO> { memory };
+            _sources.Npcs = new[] { _npc, npc };
+            _quest.completedParts.Add(Part(lied));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V24"));
+        }
+
+        [Test]
+        public void V24_GiverWithoutKilledFact_IsFine()
+        {
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V24"));
         }
 
         [Test]

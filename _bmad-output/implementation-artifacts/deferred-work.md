@@ -1776,3 +1776,13 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   "without steadying my hands first".
 - **Saves made before this spec** where the player lied: the quest flips from Failed to Completed silently on load and
   the 75 XP is never paid. Start a new game.
+
+## From spec-quest-validator-outcome-rules (2026-11-29)
+
+- **V23 sees only quest-part facts and counts setters, not plays.** A dialogue reward on a fact outside any part is
+  never checked, and a single setter node that can replay (memory never invalidated) pays again unseen. Two setters on
+  exclusive branches still warn (SealedPassage's two V23s may be that case: check before changing assets).
+- **Closed-scene `Ownership` in prefab instances is not indexed** (overrides `_legalWhile.Array.data[n]`, or the
+  component inside the prefab asset). Latent: all legal lists are inline in StartingTown today.
+- **V24 only knows `NPCEntity.KilledFact`.** A failed part that stands for the giver's death through another fact
+  (a WorldFact set on death, another QuestFact) still gets V24.
