@@ -59,8 +59,13 @@ MonoBehaviour:
   prefab: {fileID: 0}
   memories:
   - {fileID: 11400000, guid: cd148137fca4d60479137bb27bd080a0, type: 2}
+  - {fileID: 11400000, guid: 905517e5068cd674599041871da55fcf, type: 2}
+  - {fileID: 11400000, guid: 9cc650ad76906b94b8bb4bb6b1f1165e, type: 2}
+  - {fileID: 11400000, guid: 988aa65aeb9c49b46b9352c8efbffdd0, type: 2}
   - {fileID: 11400000, guid: aa77eddb41dd66c46ba06cc4c6419993, type: 2}
   - {fileID: 11400000, guid: 36e4237cadbfd8f4fbdbd08adeee10e0, type: 2}
+  - {fileID: 11400000, guid: 2b604798a113575459e2af8e869a7b21, type: 2}
+  - {fileID: 11400000, guid: e5525a1e432b6514eb5c4f189141f62e, type: 2}
   _killedFact: {fileID: 11400000, guid: b3fe3b3bc106dc84baaa22b0f665bda4, type: 2}
   _head: {fileID: 0}
   _skinTone: {fileID: 0}

@@ -1,7 +1,7 @@
 # Quest Spec — WarehouseInventory
 
 > Template version: 1.1
-> Status: `ready`
+> Status: `implemented`
 > Spec path: `docs/World/Quests/WarehouseInventory.md`
 > Design with `/quests:design`, build with `/quests:implement WarehouseInventory`, check with `/quests:audit WarehouseInventory`.
 
@@ -177,14 +177,22 @@ rewards:
 
 ## Implementation Checklist
 
-- [ ] Prerequisites P1–P5 shipped (P4 + P4b built in the scene)
-- [ ] Wire the QuestFacts into the P4 / P4b scene objects (`StartingTown` → `WarehouseInventory`; left empty because the facts
-  didn't exist yet): on each `Crate_{N}` `Ownership._legalWhile` = `QuestFact_WarehouseInventory_Started`, `_legalUntil` =
-  `_Completed` + `_Failed`, and `ContainerOpenFact._requiredFact` = `_Started`; on each `Shipment/Load_{N}` `FactSeizure._facts`
-  = `_Started` (until then each seizure logs a missing-facts error in Play and disables itself)
-- [ ] Fact assets created (the WorldFacts and the crates' KilledFacts exist in `Data/Quests/WarehouseInventory/`; the QuestFacts, DialogueFacts still to create)
-- [ ] QuestSO created — `Assets/_Game/Data/Quests/WarehouseInventory/Quest_WarehouseInventory.asset`
-- [ ] Dialogue chains + memories created (WarehouseManager)
-- [ ] PlayerRewardSO assets created
-- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
-- [ ] `quest_report WarehouseInventory` shows no Error / Warning
+- [x] Prerequisites P1–P5 shipped (P4 + P4b built in the scene)
+- [x] QuestFacts wired into the P4 / P4b scene objects (`StartingTown` → `WarehouseInventory`): each `Crate_{N}`
+  `Ownership._legalWhile` = `QuestFact_WarehouseInventory_Started`, `_legalUntil` = `_Completed` + `_Failed`,
+  `ContainerOpenFact._requiredFact` = `_Started`; each `Shipment/Load_{N}` `FactSeizure._facts` = `_Started`
+- [x] Fact assets created
+  - `Data/Quests/WarehouseInventory/`: `WorldFact_WarehouseInventory_Crate{1-4}Checked`, `_Crate{1-4}Filled`,
+    `_GoodsTaken`, the crates' `KilledFact_WarehouseInventory_Crate{1-4}` (from P4)
+  - `Data/Facts/`: `DialogueFact_WarehouseManager_Inventory_Accepted` / `_Clean` / `_LiedAll` / `_LiedMissing`,
+    `QuestFact_WarehouseInventory_Started` / `_Completed` / `_Failed`
+- [x] QuestSO created — `Assets/_Game/Data/Quests/WarehouseInventory/Quest_WarehouseInventory.asset`
+- [x] Dialogue chains + memories created (WarehouseManager)
+  - `Data/NPCs/WarehouseManager/Dialogues/Inventory/` (`Start_` with `_Accepted`, `Text_`, `Text_…_Inventory_2`)
+  - `Data/NPCs/WarehouseManager/Dialogues/InventoryReport/` (`Start_`, `Choice_WarehouseManager_InventoryReport`,
+    `Text_WarehouseManager_Inventory_Clean` / `_LiedAll` / `_LiedMissing`)
+  - `Data/NPCs/WarehouseManager/Memories/Mem_WarehouseManager_Inventory`, `_InventoryReport`, `_GateCountedClean`,
+    `_GateCountedTaken`
+- [x] PlayerRewardSO assets created — `Assets/_Game/Data/Rewards/PlayerReward_WarehouseInventory_Completed` (150 XP)
+- [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
+- [x] `quest_report WarehouseInventory` shows no Error / Warning (audit: only the pre-existing WardensErrand / WorkersRation issues)

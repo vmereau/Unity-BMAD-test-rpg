@@ -53197,7 +53197,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.ContainerOpenFact
   _fact: {fileID: 11400000, guid: 6c4cfb41f9d136946819d6d3d85fd57f, type: 2}
-  _requiredFact: {fileID: 0}
+  _requiredFact: {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
 --- !u!114 &220080299
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53253,8 +53253,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.Ownership
   _owner: {fileID: 11400000, guid: 5f298fd4db71dec4bb33fe385cc4030c, type: 2}
-  _legalWhile: []
-  _legalUntil: []
+  _legalWhile:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
+  _legalUntil:
+  - {fileID: 11400000, guid: 8fb20d6b20924464e966148ad5f3f601, type: 2}
+  - {fileID: 11400000, guid: c6bcfec4a12229645a6cf2ade0a63aba, type: 2}
 --- !u!65 &220080303
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -69101,7 +69104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.ContainerOpenFact
   _fact: {fileID: 11400000, guid: 5ec2200600c8f6147ad9156a4aa14882, type: 2}
-  _requiredFact: {fileID: 0}
+  _requiredFact: {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
 --- !u!114 &280579208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69157,8 +69160,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.Ownership
   _owner: {fileID: 11400000, guid: 5f298fd4db71dec4bb33fe385cc4030c, type: 2}
-  _legalWhile: []
-  _legalUntil: []
+  _legalWhile:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
+  _legalUntil:
+  - {fileID: 11400000, guid: 8fb20d6b20924464e966148ad5f3f601, type: 2}
+  - {fileID: 11400000, guid: c6bcfec4a12229645a6cf2ade0a63aba, type: 2}
 --- !u!65 &280579212
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -74091,7 +74097,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30cb90d8eb230b4ca49617a6307c1b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.FactSeizure
-  _facts: []
+  _facts:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
   _doneFact: {fileID: 11400000, guid: b38fe22118c04c542b38570946c3b291, type: 2}
   _onFactChanged: {fileID: 11400000, guid: 6bf707fa813f5d244a06a1e7a879c09b, type: 2}
   _containers:
@@ -151607,7 +151614,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30cb90d8eb230b4ca49617a6307c1b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.FactSeizure
-  _facts: []
+  _facts:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
   _doneFact: {fileID: 11400000, guid: 5f3549a84f906a8429ee85a2fd39a058, type: 2}
   _onFactChanged: {fileID: 11400000, guid: 6bf707fa813f5d244a06a1e7a879c09b, type: 2}
   _containers:
@@ -270114,7 +270122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.ContainerOpenFact
   _fact: {fileID: 11400000, guid: 1ec7d28fcd7d3b04897d2ea303b9a2d4, type: 2}
-  _requiredFact: {fileID: 0}
+  _requiredFact: {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
 --- !u!114 &1108662101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270170,8 +270178,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.Ownership
   _owner: {fileID: 11400000, guid: 5f298fd4db71dec4bb33fe385cc4030c, type: 2}
-  _legalWhile: []
-  _legalUntil: []
+  _legalWhile:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
+  _legalUntil:
+  - {fileID: 11400000, guid: 8fb20d6b20924464e966148ad5f3f601, type: 2}
+  - {fileID: 11400000, guid: c6bcfec4a12229645a6cf2ade0a63aba, type: 2}
 --- !u!65 &1108662105
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -366295,7 +366306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.ContainerOpenFact
   _fact: {fileID: 11400000, guid: 1c300144c5bbd794ba940280e5933743, type: 2}
-  _requiredFact: {fileID: 0}
+  _requiredFact: {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
 --- !u!114 &1494345452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -366351,8 +366362,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.Ownership
   _owner: {fileID: 11400000, guid: 5f298fd4db71dec4bb33fe385cc4030c, type: 2}
-  _legalWhile: []
-  _legalUntil: []
+  _legalWhile:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
+  _legalUntil:
+  - {fileID: 11400000, guid: 8fb20d6b20924464e966148ad5f3f601, type: 2}
+  - {fileID: 11400000, guid: c6bcfec4a12229645a6cf2ade0a63aba, type: 2}
 --- !u!65 &1494345456
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -460456,7 +460470,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30cb90d8eb230b4ca49617a6307c1b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.FactSeizure
-  _facts: []
+  _facts:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
   _doneFact: {fileID: 11400000, guid: f6e98e00ad6921e45b643f7501ebd93e, type: 2}
   _onFactChanged: {fileID: 11400000, guid: 6bf707fa813f5d244a06a1e7a879c09b, type: 2}
   _containers:
@@ -485024,7 +485039,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c30cb90d8eb230b4ca49617a6307c1b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.FactSeizure
-  _facts: []
+  _facts:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
   _doneFact: {fileID: 11400000, guid: 133d09a580da03e4d89ca495766b7dde, type: 2}
   _onFactChanged: {fileID: 11400000, guid: 6bf707fa813f5d244a06a1e7a879c09b, type: 2}
   _containers:

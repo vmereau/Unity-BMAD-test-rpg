@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_WarehouseCellar
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: WarehouseCellar
+  title: A Look in the Cellar
+  description: The Company's cargo leaves from the warehouse, and Warden Voss wants to know what's under it. Get into the warehouse cellar and look around. Osgar Pruitt keeps the key, if he trusts you enough to lend it.
+  startPart:
+    fact: {fileID: 11400000, guid: ce4b4f6eda1dcc148b9fecd9d4a321b9, type: 2}
+    entry: Voss wants me to look in the warehouse cellar. Osgar Pruitt keeps the key, if he trusts me with it.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 38d633ea0d0479741b9f6d61bdf2e5f8, type: 2}
+    entry: In the cellar's side room there's a door with a gang lock on it. Whatever leaves the Company's cellar doesn't all belong to the Company.
+  failedParts: []
+  steps:
+  - title: Into the cellar
+    description: Osgar has the key. Without it, there are other ways through a lock.
+    parts:
+    - fact: {fileID: 11400000, guid: 9e841b8555f9ae842ac709e670bb5f9c, type: 2}
+      entry: 'I''m in the warehouse cellar: casks, crates, sacks, all the Company''s.'

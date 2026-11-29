@@ -59,6 +59,7 @@ MonoBehaviour:
   prefab: {fileID: 0}
   memories:
   - {fileID: 11400000, guid: 570749b55e42a254586247d36b61b587, type: 2}
+  - {fileID: 11400000, guid: aab5d39ad73657e4e8d47960110be472, type: 2}
   - {fileID: 11400000, guid: 7060a5fd5de356240896b9917ccce84f, type: 2}
   - {fileID: 11400000, guid: c1a1d8ee04d209e4a8f69955d0c31c78, type: 2}
   - {fileID: 11400000, guid: f775b4bbdede7bf4d9a06793d1361891, type: 2}

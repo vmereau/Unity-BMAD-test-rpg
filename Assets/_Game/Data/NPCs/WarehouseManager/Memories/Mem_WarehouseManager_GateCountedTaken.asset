@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_WarehouseManager_GateCountedTaken
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 42b62da5a067eb848b63f306703927be, type: 2}
+  - {fileID: 11400000, guid: 1ec7d28fcd7d3b04897d2ea303b9a2d4, type: 2}
+  - {fileID: 11400000, guid: 6c4cfb41f9d136946819d6d3d85fd57f, type: 2}
+  - {fileID: 11400000, guid: 1c300144c5bbd794ba940280e5933743, type: 2}
+  - {fileID: 11400000, guid: 5ec2200600c8f6147ad9156a4aa14882, type: 2}
+  - {fileID: 11400000, guid: baf3f0311f71d4b499638fffadf320b4, type: 2}
+  invalidationConditions: []
+  effects:
+    startdialog: {fileID: 0}

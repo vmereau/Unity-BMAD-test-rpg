@@ -193,8 +193,14 @@ steps:
         entry: "Brann wants Voss told that he only took some field grain to feed his friends. Nothing else."
     # Hidden unless the player sides with Brann.
 
-# DEFERRED steps (add when the trust quests exist; their facts don't exist yet):
-#   - "A way into the warehouse": QuestFact_WarehouseCellar_Started
+  - title: "A way into the warehouse"
+    description: "The Company's cargo leaves from the warehouse. Voss pointed me at the cellar under it."
+    parts:
+      - fact:  QuestFact_WarehouseCellar_Started
+        entry: "Voss sent me to look in the warehouse cellar. Osgar Pruitt keeps the key."
+    # Added by /quests:implement WarehouseCellar (2026-11-29), appended so earlier step indices hold.
+
+# DEFERRED step (add when the gang trust quest exists; its fact doesn't exist yet):
 #   - "A friend in the gang":     QuestFact_<GangTrustQuest>_Completed
 # Adding steps before the existing ones shifts QuestFact step indices: add them at the end, or edit through
 # Quest Explorer, which remaps them.
@@ -465,4 +471,4 @@ rewards:
   (100 XP), `_Completed` (150 XP), `_ReportedAll` (40 gold), `_Reported` (20 gold), `_BrannsShare` (40 gold, on `_Paid`)
 - [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
 - [x] `quest_report SmugglersTunnel` shows no Error / Warning (audit: 0 issues on this quest and on all 99 memories)
-- [ ] Deferred trust steps added once the trust quests exist
+- [ ] Deferred trust steps added once the trust quests exist ("A way into the warehouse" done, step 5; "A friend in the gang" pending)

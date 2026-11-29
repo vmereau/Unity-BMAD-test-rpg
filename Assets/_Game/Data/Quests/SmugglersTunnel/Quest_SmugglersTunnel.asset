@@ -53,3 +53,8 @@ MonoBehaviour:
     parts:
     - fact: {fileID: 11400000, guid: d3274d811c8ced743b00e3c5ea608ec2, type: 2}
       entry: Brann wants Voss told that he only took some field grain to feed his friends. Nothing else.
+  - title: A way into the warehouse
+    description: The Company's cargo leaves from the warehouse. Voss pointed me at the cellar under it.
+    parts:
+    - fact: {fileID: 11400000, guid: 56764c16085e7e34a81087032238fbca, type: 2}
+      entry: Voss sent me to look in the warehouse cellar. Osgar Pruitt keeps the key.

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_WarehouseManager_InventoryReport
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Well? Does my list match my crates?
+  nextNode: {fileID: 0}
+  _id: 2a1dca2871be6dd438bef4311f83e406
+  choices:
+  - text: Everything on the list is there.
+    requiredMemory: {fileID: 11400000, guid: 9cc650ad76906b94b8bb4bb6b1f1165e, type: 2}
+    nextNode: {fileID: 11400000, guid: 0993257afe062eb48b91bd84caaffbb6, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 4e096fe4968ad3b4da6e53c64388e778, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Everything on the list is there.
+    requiredMemory: {fileID: 11400000, guid: 988aa65aeb9c49b46b9352c8efbffdd0, type: 2}
+    nextNode: {fileID: 11400000, guid: f3f8ef2eb46b6384fb1f9bb0b89681ac, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 7f94e8ab9ab4df6428ade0d9c0beadc6, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Some of it is missing.
+    requiredMemory: {fileID: 11400000, guid: 988aa65aeb9c49b46b9352c8efbffdd0, type: 2}
+    nextNode: {fileID: 11400000, guid: 16e7a179c1994da46aec893a45a08384, type: 2}
+    dialogueFact: {fileID: 11400000, guid: dc45a2ec910ea2f4dbc4e896f68e3ce1, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Not finished yet.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}

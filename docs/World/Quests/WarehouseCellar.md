@@ -1,7 +1,7 @@
 # Quest Spec — WarehouseCellar
 
 > Template version: 1.1
-> Status: `ready`
+> Status: `implemented`
 > Spec path: `docs/World/Quests/WarehouseCellar.md`
 > Design with `/quests:design`, build with `/quests:implement WarehouseCellar`, check with `/quests:audit WarehouseCellar`.
 
@@ -147,11 +147,18 @@ rewards:
 
 ## Implementation Checklist
 
-- [ ] Prerequisites P1–P2 shipped
-- [ ] Fact assets created
-- [ ] QuestSO created — `Assets/_Game/Data/Quests/WarehouseCellar/Quest_WarehouseCellar.asset`
-- [ ] Dialogue chains + memories created (Warden, WarehouseManager)
-- [ ] PlayerRewardSO assets created
-- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
-- [ ] `SmugglersTunnel` deferred step added ("A way into the warehouse" → `QuestFact_WarehouseCellar_Started`, at the end)
-- [ ] `quest_report WarehouseCellar` shows no Error / Warning
+- [x] Prerequisites P1–P2 shipped
+- [x] Fact assets created — `Data/Facts/`: `DialogueFact_Warden_Cellar_Asked`, `DialogueFact_WarehouseManager_Cellar_KeyGiven`,
+  `QuestFact_WarehouseCellar_Started` / `_Completed` (`WorldFact_WarehouseCellar_Entered` from P2)
+- [x] QuestSO created — `Assets/_Game/Data/Quests/WarehouseCellar/Quest_WarehouseCellar.asset`
+- [x] Dialogue chains + memories created
+  - `Data/NPCs/Warden/Dialogues/Cellar/` (`Start_Warden_Cellar` with `_Asked`, `Text_Warden_Cellar`, `_2`),
+    `Data/NPCs/Warden/Memories/Mem_Warden_Cellar`
+  - `Data/NPCs/WarehouseManager/Dialogues/Cellar/` (`Start_WarehouseManager_Cellar` with `_KeyGiven`,
+    `Text_WarehouseManager_Cellar`, `_2`), `Data/NPCs/WarehouseManager/Memories/Mem_WarehouseManager_Cellar`
+- [x] PlayerRewardSO assets created — `Assets/_Game/Data/Rewards/PlayerReward_WarehouseCellar_Completed` (100 XP),
+  `PlayerReward_WarehouseCellar_Key` (`Key_WarehouseCellar` ×1 on `_KeyGiven`)
+- [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
+- [x] `SmugglersTunnel` deferred step added — step 5 "A way into the warehouse", part `QuestFact_WarehouseCellar_Started`
+  ("Voss sent me to look in the warehouse cellar. Osgar Pruitt keeps the key.")
+- [x] `quest_report WarehouseCellar` shows no Error / Warning (audit: only the pre-existing WardensErrand / WorkersRation issues)
