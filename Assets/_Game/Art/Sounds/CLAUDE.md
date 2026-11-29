@@ -42,9 +42,9 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `WaterSplash` | 1.0 s | body plunging into a lake, heavy water splash, close mic, no reverb — *prompt only, not generated (`Cue_WaterSplash.clips` empty)* |
 | `WaterExit` | 1.0 s | person wading out of shallow water, water dripping and sloshing off clothes, close mic — *prompt only, not generated (`Cue_WaterExit.clips` empty)* |
 | `SwimStroke` | 0.8 s | single swimming stroke, arm pulling through calm water, soft splash and swirl, close mic — *prompt only, not generated (`Cue_SwimStroke.clips` empty)* |
-| `QuestStarted` | 2.0 s | dark medieval fantasy quest start sting, low warm brass horn swell rising over a single deep soft war drum hit, solemn and mysterious, slow attack, short natural hall tail, no melody, no voice — *prompt only, not generated yet (`Cue_QuestStarted.clips` empty)* |
-| `QuestCompleted` | 2.5 s | dark medieval fantasy quest complete sting, warm brass horns and low strings rising into one resolved major chord, a soft deep drum hit at the start, proud but restrained, short natural hall tail, no voice — *prompt only, not generated yet (`Cue_QuestCompleted.clips` empty)* |
-| `QuestFailed` | 2.0 s | dark medieval fantasy quest failed sting, low muted cello descending two notes into a dark minor drone, one dull muffled drum hit, somber and heavy, short natural hall tail, no voice — *prompt only, not generated yet (`Cue_QuestFailed.clips` empty)* |
+| `QuestStarted` | 2.0 s | dark medieval fantasy quest start sting, low warm brass horn swell rising over a single deep soft war drum hit, solemn and mysterious, slow attack, short natural hall tail, no melody, no voice |
+| `QuestCompleted` | 2.5 s | dark medieval fantasy quest complete sting, warm brass horns and low strings rising into one resolved major chord, a soft deep drum hit at the start, proud but restrained, short natural hall tail, no voice |
+| `QuestFailed` | 2.0 s | dark medieval fantasy quest failed sting, low muted cello descending two notes into a dark minor drone, one dull muffled drum hit, somber and heavy, short natural hall tail, no voice |
 
 Quest stings (save as `ui/quest/SFX_Quest<Kind>_<N>.mp3`, cues 2D, spec-quest-banner): played by `QuestBannerUI`
 when a banner appears. Exception to the 3–4 takes rule: the cue keeps **one** take (a banner sting should sound the
