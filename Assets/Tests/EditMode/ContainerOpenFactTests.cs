@@ -99,6 +99,44 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void ShouldRecord_NeedsFactUnsetAndRequiredTrue()
+        {
+            Assert.IsTrue(ContainerOpenFact.ShouldRecord(false, true));
+            Assert.IsFalse(ContainerOpenFact.ShouldRecord(true, true));
+            Assert.IsFalse(ContainerOpenFact.ShouldRecord(false, false));
+            Assert.IsFalse(ContainerOpenFact.ShouldRecord(true, false));
+        }
+
+        [Test]
+        public void RequiredFactFalse_OpenNotRecorded_ThenCountsOnceTrue()
+        {
+            var (state, fact, container, listener, writes) = Build();
+            var started = Asset<WorldFact>().Init("test.quest.started");
+            Set(listener, "_requiredFact", started);
+
+            container.NotifyOpened(); // before the quest: ignored, not remembered
+            Assert.IsFalse(state.GetFact(fact));
+            Assert.AreEqual(0, writes[0]);
+
+            state.SetWorldEvent(started, true);
+            container.NotifyOpened();
+            container.NotifyOpened();
+            Assert.IsTrue(state.GetFact(fact));
+            Assert.AreEqual(2, writes[0]); // the started fact, then the crate fact once
+        }
+
+        [Test]
+        public void MissingRequiredFact_BlocksTheGate()
+        {
+            var (state, fact, container, listener, _) = Build();
+            var deleted = Asset<WorldFact>();
+            Set(listener, "_requiredFact", deleted);
+            Object.DestroyImmediate(deleted); // the slot now points at a destroyed asset, like a Missing reference
+            container.NotifyOpened();
+            Assert.IsFalse(state.GetFact(fact));
+        }
+
+        [Test]
         public void DisabledListener_IgnoresOpen()
         {
             var (state, fact, container, listener, _) = Build();

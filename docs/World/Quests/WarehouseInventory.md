@@ -19,7 +19,7 @@ lies whatever he reports, and Osgar, who counted behind him, stops trusting him:
 | P1 | **Osgar Pruitt** placed | See `ManagersBottle.md` P1 |
 | P2 | **`ContainerOpenFact`** (new component) (done, `spec-container-open-fact-and-legal-ownership`) | Sets a `WorldFact` the first time the player opens its container (like `ContainerTakeFact`, on open). Quest Explorer setter support (`SceneFactSetters`), as for `ContainerTakeFact` |
 | P3 | **Ownership "legal while"** (code) (done, `spec-container-open-fact-and-legal-ownership`) | `Ownership` gains optional facts: legal while ALL of `_legalWhile` are true and NONE of `_legalUntil` are. Here: legal while `QuestFact_WarehouseInventory_Started`, until `_Completed` / `_Failed`. Opening and taking are then not thefts (no witness reaction, goods not marked stolen) |
-| P4 | **Four cargo crates** (scene) | `WarehouseInventory/Crate_1..4` on the warehouse floor: `Base_Container` + kit crate model, owned by Osgar (`NPC_WarehouseManager`), `PersistentID` + `SaveableObject`, with P3's legal-while facts. **Authored empty.** Each: a `ContainerOpenFact` → `WorldFact_WarehouseInventory_Crate{N}Checked`, and a `ContainerTakeFact` (all four items listed) → `WorldFact_WarehouseInventory_GoodsTaken` |
+| P4 | **Four cargo crates** (scene) | `WarehouseInventory/Crate_1..4` on the warehouse floor: `Base_Container` + kit crate model, owned by Osgar (`NPC_WarehouseManager`), `PersistentID` + `SaveableObject`, with P3's legal-while facts. **Authored empty.** Each: a `ContainerOpenFact` → `WorldFact_WarehouseInventory_Crate{N}Checked` with `_requiredFact` = `QuestFact_WarehouseInventory_Started`, and a `ContainerTakeFact` (all four items listed) → `WorldFact_WarehouseInventory_GoodsTaken` |
 | P4b | **Shipment fill on quest start** (scene, no code) | The shipment (the list): Crate 1 salt pork ×6, Crate 2 bread ×8, Crate 3 onions ×6, Crate 4 iron ingots ×4. Per crate, a hidden source `WarehouseInventory/Shipment/Load_{N}` (`InventorySystem` + `SaveableObject` with a scene `_saveId`, no collider, no interactable) holds that crate's goods, and a `FactSeizure` moves them in: `_facts` = `QuestFact_WarehouseInventory_Started`, `_containers` = `Load_{N}`, `_destination` = `Crate_{N}`, `_doneFact` = `WorldFact_WarehouseInventory_Crate{N}Filled`. Started is computed, so the move lands on the next 1 s poll (no save block: a save in that second reloads as started + not filled, and the move then runs after the load). The Quest Explorer lists these as `[Seizes]` readers of Started |
 | P5 | **`RA_Warehouse` night-only** (data) (done, pulled into `spec-place-warehouse-manager`) | Restricted 21–06 only, like `RA_Docks`. Permanent: the warehouse is open by day |
 
@@ -107,6 +107,7 @@ read_by:
   - P3 crates: legal while QuestFact_WarehouseInventory_Started, until _Completed / _Failed
   - P4b shipment fill: FactSeizure on QuestFact_WarehouseInventory_Started
   - Gate memories: QuestFact_WarehouseInventory_Started in their unlock
+  - Crate ContainerOpenFacts: _requiredFact = QuestFact_WarehouseInventory_Started
   - SmugglersTunnel (deferred step "A friend in the warehouse"): QuestFact_WarehouseInventory_Completed
 ```
 
@@ -151,13 +152,10 @@ npcs:
         invalidate: []
 ```
 
-**Gate the readers on the quest start (decided 2026-11-29, no code change).** A crate opened before the quest starts
-is empty, but its `ContainerOpenFact` still sets `Crate{N}Checked` for good. `/quests:implement` adds
-`QuestFact_WarehouseInventory_Started` to every reader of the Checked facts it can gate: both gate memories' `unlock`
-lists. **Open item:** a quest step part holds one fact (no AND), so the "Check the crates" parts can't be gated in data:
-a crate opened before the start completes its part as soon as the quest starts (the player could then report without
-looking). Settle it in `/quests:implement`: accept it, or add an optional required fact to `ContainerOpenFact` (like
-`WorldFactTrigger._requiredFact`, a small `gds-quick-dev` spec).
+**Only opens during the quest count (decided 2026-11-29).** A crate opened before the quest starts is empty and must
+not count as checked. Each crate's `ContainerOpenFact._requiredFact` = `QuestFact_WarehouseInventory_Started`
+(`spec-container-open-fact-required-fact`): an earlier open is ignored, the first open after the start sets
+`Crate{N}Checked`. The gate memories also list Started in their `unlock` (belt and braces).
 
 The two "Everything on the list is there." rows never show together (one gate needs the take fact, the other is closed
 by it). The player can't confess: a take means any report is a lie, and both close the path.

@@ -107,9 +107,11 @@ Sets its `_fact` (WorldFact, saved with the facts) the first time the player ope
 i.e. past the lock gate: a failed lockpick / missing-key attempt and a save restore never set it. Not derived from
 `OnContainerOpenRequested` (raised before the lock check). Idles once the fact is true. No fact → error, disabled.
 Corpse loot (`EntityPresence`, no `ContainerInteractable`) never raises `Opened`. Quest Explorer: `_fact` setter
-(`[Open]`) in loaded and closed scenes. Tests: `ContainerOpenFactTests`. It sets the fact on **any** first open, legal or
-not, before or after a quest: a quest that must only count opens during it gates its readers (e.g. with the quest's
-Started fact). Add it to each scene instance with `_fact` set there: closed scenes are scanned as text and a `_fact`
+(`[Open]`) in loaded and closed scenes (`_fact` only; `_requiredFact` is not indexed, as for `WorldFactTrigger`). Tests:
+`ContainerOpenFactTests`. Optional `_requiredFact` (any `Fact`, computed allowed, null = no gate): an open while it is
+false is ignored and not remembered, so the first open after it turns true counts (WarehouseInventory crates:
+`QuestFact_WarehouseInventory_Started`). A Missing slot (deleted asset) blocks every open (warned in `Awake`), never
+loosens it. Without it, any first open counts, legal or not, before or after a quest. Add the component to each scene instance with `_fact` set there: closed scenes are scanned as text and a `_fact`
 set as a prefab-instance override is not read (same limit as `ContainerTakeFact`).
 
 ---

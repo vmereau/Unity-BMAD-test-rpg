@@ -1722,3 +1722,10 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   time. A drink-specific effect (own name / icon) would read better.
 - **The beaten worker can be "fed" a beer:** `Choice_BeatenWorker_Feed` asks for `ReadyFood`, which a ready-to-eat
   drink satisfies. Fine if intended; otherwise give the Give rules a drink exclusion.
+
+## Deferred from: spec-container-open-fact-required-fact (2026-11-29)
+
+- **Gate facts are not indexed by the Quest Explorer:** `ContainerOpenFact._requiredFact` (and the existing
+  `WorldFactTrigger._requiredFact`, `Ownership._legalWhile` / `_legalUntil`) are read at runtime but not listed as
+  readers, so renaming or deleting e.g. `QuestFact_WarehouseInventory_Started` leaves no trace in `quest_report`. Add
+  them as scene readers (loaded scenes via `AddSceneReader` / `AddSceneArrayReaders`, closed scenes in the text scan).
