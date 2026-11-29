@@ -21,11 +21,11 @@ MonoBehaviour:
   completedParts:
   - fact: {fileID: 11400000, guid: 4e096fe4968ad3b4da6e53c64388e778, type: 2}
     entry: Everything on Osgar's list was in the crates, and I told him so. He trusts my count now.
-  failedParts:
   - fact: {fileID: 11400000, guid: 7f94e8ab9ab4df6428ade0d9c0beadc6, type: 2}
-    entry: I told Osgar the cargo was all there. He'd counted behind me. He won't trust me again.
+    entry: I told Osgar the cargo was all there. He took my word for it, for now. He'll count it himself later.
   - fact: {fileID: 11400000, guid: dc45a2ec910ea2f4dbc4e896f68e3ce1, type: 2}
-    entry: I told Osgar some of the cargo was missing, as if someone else had taken it. He'll look into it himself, and he won't need me for it.
+    entry: I told Osgar some of the cargo was missing, as if someone else had taken it. He'll go through the crates himself later.
+  failedParts: []
   steps:
   - title: Check the crates
     description: Four crates on the warehouse floor, one list. Open each and see that it matches.

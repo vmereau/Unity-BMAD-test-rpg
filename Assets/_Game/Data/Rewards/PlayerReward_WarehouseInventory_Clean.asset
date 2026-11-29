@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e70c863737e0b043bf6b1cb755d0d10, type: 3}
-  m_Name: PlayerReward_WarehouseInventory_Completed
+  m_Name: PlayerReward_WarehouseInventory_Clean
   m_EditorClassIdentifier: Game::Game.Progression.PlayerRewardSO
-  _factType: 1
+  _factType: 2
   _killedFact: {fileID: 0}
-  _questFact: {fileID: 11400000, guid: 8fb20d6b20924464e966148ad5f3f601, type: 2}
-  _dialogueFact: {fileID: 0}
+  _questFact: {fileID: 0}
+  _dialogueFact: {fileID: 11400000, guid: 4e096fe4968ad3b4da6e53c64388e778, type: 2}
   _xpReward: 150
   _lpReward: 0
   _goldReward: 0

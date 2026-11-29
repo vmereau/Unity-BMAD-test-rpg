@@ -220,7 +220,7 @@ edits:        # Counted Twice (TitheBarnShortfall), dialogue only; no fact, step
   - docs/World/Quests/TitheBarnShortfall.md: record the same edits
 read_by:
   - WarehouseCellar: Voss's cellar topic unlocks on QuestFact_SmugglersTunnel_Started; completes on WorldFact_Smuggling_CellarEndFound
-  - ManagersBottle / WarehouseInventory: Company trust quests, open from the start; WarehouseInventory_Completed lets Osgar lend the cellar key
+  - ManagersBottle / WarehouseInventory: Company trust quests, open from the start; an honest WarehouseInventory report (DialogueFact_WarehouseManager_Inventory_Clean) lets Osgar lend the cellar key
   - Gang trust quests (to design): unlock on QuestFact_SmugglersTunnel_Started and/or DialogueFact_StashOwner_VennSentYou; the crate run sets the route WorldFacts by walking it
   - Mem_StashOwner_SmugglingAfter_Joined: the hook for later gang quests
   - Later quests that use the accomplices (they are kept, not removed): read ReportedAll / Reported / CoverStory

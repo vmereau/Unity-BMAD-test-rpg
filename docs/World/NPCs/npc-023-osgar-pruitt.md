@@ -63,8 +63,8 @@ his list (`WarehouseInventory`). A player who counted straight gets the cellar k
 | `DialogueFact_WarehouseManager_Bottle_Given` | His count adds up again; he owes the player (`ManagersBottle` done) |
 | `QuestFact_ManagersBottle_Completed` | Inventory topic opens |
 | `DialogueFact_WarehouseManager_Inventory_Clean` | Trusts the player's count (`WarehouseInventory` done) |
-| `_Inventory_LiedAll` / `_LiedMissing` | Trust path closed for good: no cellar key |
-| `DialogueFact_Warden_Cellar_Asked` + `QuestFact_WarehouseInventory_Completed` | Lends `Key_WarehouseCellar` |
+| `_Inventory_LiedAll` / `_LiedMissing` | Takes the lie for now (quest completed at 75 XP), but trust path closed for good: no cellar key |
+| `DialogueFact_Warden_Cellar_Asked` + `DialogueFact_WarehouseManager_Inventory_Clean` | Lends `Key_WarehouseCellar` |
 
 ---
 
@@ -76,7 +76,7 @@ his list (`WarehouseInventory`). A player who counted straight gets the cellar k
 | Bottle | `_Bottle_Accepted` | Hand in the beer, or get five coin for it |
 | Inventory | `QuestFact_ManagersBottle_Completed` | Four crates, one list: check them before he signs |
 | InventoryReport | `_Inventory_Accepted` | Report the count; a take makes every report a lie |
-| Cellar | Voss asked + Inventory completed | Lends the cellar key |
+| Cellar | Voss asked + honest inventory report (`_Inventory_Clean`) | Lends the cellar key |
 
 Lines are in `docs/World/Quests/ManagersBottle.md`, `WarehouseInventory.md`, `WarehouseCellar.md`.
 

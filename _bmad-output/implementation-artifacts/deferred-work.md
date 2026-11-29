@@ -1763,3 +1763,16 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   while StartingTown is the only gameplay region. Fix: skip `Evaluate` until the region's restore has run.
 - **Saves made before spec-cook-beer-shop** keep Aldric's old stock (10 lockpicks, no beer): no beer to buy, and 20
   lockpicks once the grant runs. Start a new game, or add a one-off stock migration if old saves must keep working.
+
+## From spec-warehouse-inventory-lie-semi-success (2026-11-29)
+
+- **Dialogue-fact rewards pay on every set, not once.** `WorldStateManager.SetFact` raises the fact event even when
+  the fact is already true, and `PlayerRewards.HandleDialoguePlayed` has no once-only guard. Today each report fact
+  is set by one choice behind a memory that closes after it, so nothing pays twice; any second setter (node, signal,
+  dev tool) would pay again. Fix: skip already-true facts, or remember paid rewards.
+- **WarehouseInventory has no fail path.** With both lies now completing it, killing Osgar mid-quest leaves it Started
+  for good (and the crates legal). A `KilledFact_WarehouseManager` failed part would close it.
+- **Osgar's Clean line names his drinking** ("without a drink first"), against his writing rule. Reword, e.g.
+  "without steadying my hands first".
+- **Saves made before this spec** where the player lied: the quest flips from Failed to Completed silently on load and
+  the 75 XP is never paid. Start a new game.

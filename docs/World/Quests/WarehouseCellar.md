@@ -7,7 +7,7 @@
 
 Warden Voss's pointer into the smuggling investigation (`SmugglersTunnel`): the Company's cargo leaves from the
 warehouse, so he wants the newcomer to look in the warehouse cellar. He mentions that Osgar Pruitt keeps the key.
-A player who earned Osgar's trust (`WarehouseInventory` completed) gets the key by asking; anyone else gets in another
+A player who earned Osgar's trust (`WarehouseInventory` reported honestly, `DialogueFact_WarehouseManager_Inventory_Clean`; a lie completes that quest but not his trust) gets the key by asking; anyone else gets in another
 way (lockpicks, the Warehouse Guard's key, the tunnel from the gang side). The quest ends at the side room's door with
 the gang lock, the first step of `SmugglersTunnel`.
 
@@ -49,7 +49,7 @@ the gang lock, the first step of `SmugglersTunnel`.
 | Asset name | Type | Where it lives |
 |---|---|---|
 | `QuestFact_SmugglersTunnel_Started` / `_Completed` | `QuestFact` | `Data/Facts/` |
-| `QuestFact_WarehouseInventory_Completed` | `QuestFact` | Created by `/quests:implement WarehouseInventory` |
+| `DialogueFact_WarehouseManager_Inventory_Clean` | `DialogueFact` | Created by `/quests:implement WarehouseInventory` (the honest report) |
 | `WorldFact_Smuggling_CellarEndFound` | `WorldFact` | `CellarEndTrigger` (side room, in front of `TunnelDoor_Cellar`) |
 
 ---
@@ -88,7 +88,7 @@ steps:
 ```
 reads:
   - QuestFact_SmugglersTunnel_Started: unlocks Voss's topic
-  - QuestFact_WarehouseInventory_Completed: Osgar lends the key only to a player he trusts
+  - DialogueFact_WarehouseManager_Inventory_Clean: Osgar lends the key only to a player who reported his crates honestly
 read_by:
   - SmugglersTunnel (deferred step "A way into the warehouse"): QuestFact_WarehouseCellar_Started
 ```
@@ -116,7 +116,7 @@ npcs:
     exists: false   # created for ManagersBottle
     memories:
       - asset: Mem_WarehouseManager_Cellar
-        unlock:     [DialogueFact_Warden_Cellar_Asked, QuestFact_WarehouseInventory_Completed]
+        unlock:     [DialogueFact_Warden_Cellar_Asked, DialogueFact_WarehouseManager_Inventory_Clean]
         invalidate: [DialogueFact_WarehouseManager_Cellar_KeyGiven, WorldFact_Smuggling_CellarEndFound]
         dialogue_topic: Cellar   # "The Warden wants me to look in your cellar."
         # Start node sets DialogueFact_WarehouseManager_Cellar_KeyGiven (reward gives Key_WarehouseCellar).

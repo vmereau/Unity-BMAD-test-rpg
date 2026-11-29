@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Inventory_LiedMissing
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Missing. Yes, it is, I counted after you. And you're the only one I let near those crates. Thank you for telling me, I suppose. I'll look into it myself. Don't come back with offers of help.
+  text: Missing? Then I'm glad you told me. I'll go through those crates myself later, line by line, and see where it went.
   nextNode: {fileID: 0}
   _id: 16e7a179c1994da46aec893a45a08384

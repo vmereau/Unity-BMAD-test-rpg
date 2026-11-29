@@ -9,8 +9,9 @@ Second Company trust quest, after `ManagersBottle`. A shipment has just come in 
 newcomer to confirm it against the bill of lading: four crates on the warehouse floor. Everything on the list really is
 there. The crates stand empty until the quest starts; the goods land in them when it does (the shipment arrives). While the quest runs the player
 may open the crates and even take from them without an alarm, but every take is recorded. A player who took anything
-lies whatever he reports, and Osgar, who counted behind him, stops trusting him: the trust path closes for good
-(no `WarehouseCellar` key from Osgar).
+lies whatever he reports. Osgar thanks him and says he'll count it himself later: the quest still completes, at
+half the XP (75 instead of 150), but only an honest report earns his trust, so a liar never gets the `WarehouseCellar`
+key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; lies used to fail the quest).
 
 ## Prerequisites (separate `gds-quick-dev` specs, before `/quests:implement`)
 
@@ -48,7 +49,7 @@ lies whatever he reports, and Osgar, who counted behind him, stops trusting him:
 | `DialogueFact_WarehouseManager_Inventory_Clean` | `DialogueFact` | "Everything on the list is there." (nothing taken) |
 | `DialogueFact_WarehouseManager_Inventory_LiedAll` | `DialogueFact` | "Everything on the list is there." (goods taken) |
 | `DialogueFact_WarehouseManager_Inventory_LiedMissing` | `DialogueFact` | "Some of it is missing." (goods taken, blamed on someone else) |
-| `QuestFact_WarehouseInventory_Started` / `_Completed` / `_Failed` | `QuestFact` | IsStarted / IsCompleted / IsFailed (P3 legal-while, `WarehouseCellar` gate) |
+| `QuestFact_WarehouseInventory_Started` / `_Completed` / `_Failed` | `QuestFact` | IsStarted / IsCompleted / IsFailed (P3 legal-while; the cellar key reads `_Inventory_Clean`, not `_Completed`) |
 
 ### Already exists (reference only)
 
@@ -68,12 +69,12 @@ startPart:
 completedParts:
   - fact:  DialogueFact_WarehouseManager_Inventory_Clean
     entry: "Everything on Osgar's list was in the crates, and I told him so. He trusts my count now."
-
-failedParts:
   - fact:  DialogueFact_WarehouseManager_Inventory_LiedAll
-    entry: "I told Osgar the cargo was all there. He'd counted behind me. He won't trust me again."
+    entry: "I told Osgar the cargo was all there. He took my word for it, for now. He'll count it himself later."
   - fact:  DialogueFact_WarehouseManager_Inventory_LiedMissing
-    entry: "I told Osgar some of the cargo was missing, as if someone else had taken it. He'll look into it himself, and he won't need me for it."
+    entry: "I told Osgar some of the cargo was missing, as if someone else had taken it. He'll go through the crates himself later."
+
+failedParts: []
 ```
 
 ---
@@ -103,12 +104,12 @@ steps:
 reads:
   - QuestFact_ManagersBottle_Completed: unlocks Osgar's inventory topic
 read_by:
-  - WarehouseCellar: Osgar's key topic needs QuestFact_WarehouseInventory_Completed
+  - WarehouseCellar: Osgar's key topic needs DialogueFact_WarehouseManager_Inventory_Clean (the honest report, not just completion)
   - P3 crates: legal while QuestFact_WarehouseInventory_Started, until _Completed / _Failed
   - P4b shipment fill: FactSeizure on QuestFact_WarehouseInventory_Started
   - Gate memories: QuestFact_WarehouseInventory_Started in their unlock
   - Crate ContainerOpenFacts: _requiredFact = QuestFact_WarehouseInventory_Started
-  - SmugglersTunnel (deferred step "A friend in the warehouse"): QuestFact_WarehouseInventory_Completed
+  - SmugglersTunnel (deferred step "A friend in the warehouse"): DialogueFact_WarehouseManager_Inventory_Clean (trust, not completion)
 ```
 
 ---
@@ -140,8 +141,8 @@ npcs:
           - Player: "Some of it is missing."  → Text_WarehouseManager_Inventory_LiedMissing  [sets: DialogueFact_WarehouseManager_Inventory_LiedMissing]  [requires: Mem_WarehouseManager_GateCountedTaken]
           - Player: "Not finished yet."  → END
           - NPC (Clean): "All of it. Good. That's the first count this month I'd put my name under without a drink first. You've a straight eye, and I don't meet many. If I need one again, I know where to look."
-          - NPC (LiedAll): "All there, you say. I counted after you, I always count after. That cargo is short, and I'd have signed for it on your word. Go on. I don't need eyes I can't trust."
-          - NPC (LiedMissing): "Missing. Yes, it is, I counted after you. And you're the only one I let near those crates. Thank you for telling me, I suppose. I'll look into it myself. Don't come back with offers of help."
+          - NPC (LiedAll): "All there. Thank you. I always count after, you know, but I'll take your word on this one, for now. I'll go through the crates myself later."
+          - NPC (LiedMissing): "Missing? Then I'm glad you told me. I'll go through those crates myself later, line by line, and see where it went."
 
       - asset: Mem_WarehouseManager_GateCountedClean   # gate memory
         unlock:     [QuestFact_WarehouseInventory_Started, WorldFact_WarehouseInventory_Crate1Checked, WorldFact_WarehouseInventory_Crate2Checked, WorldFact_WarehouseInventory_Crate3Checked, WorldFact_WarehouseInventory_Crate4Checked]
@@ -158,7 +159,7 @@ not count as checked. Each crate's `ContainerOpenFact._requiredFact` = `QuestFac
 `Crate{N}Checked`. The gate memories also list Started in their `unlock` (belt and braces).
 
 The two "Everything on the list is there." rows never show together (one gate needs the take fact, the other is closed
-by it). The player can't confess: a take means any report is a lie, and both close the path.
+by it). The player can't confess: a take means any report is a lie. Both lies complete the quest at 75 XP and close the trust path (no cellar key).
 
 ---
 
@@ -168,8 +169,14 @@ by it). The player can't confess: a take means any report is a lie, and both clo
 rewards:
   onStart: null
   onStepCompleted: []
-  onCompleted:
-    xp: 150
+  onCompleted: null   # paid per report instead, so a lie doesn't earn the full 150
+  onDialogue:
+    - fact: DialogueFact_WarehouseManager_Inventory_Clean
+      xp: 150
+    - fact: DialogueFact_WarehouseManager_Inventory_LiedAll
+      xp: 75
+    - fact: DialogueFact_WarehouseManager_Inventory_LiedMissing
+      xp: 75
   onFailed: null
 ```
 
@@ -193,6 +200,6 @@ rewards:
     `Text_WarehouseManager_Inventory_Clean` / `_LiedAll` / `_LiedMissing`)
   - `Data/NPCs/WarehouseManager/Memories/Mem_WarehouseManager_Inventory`, `_InventoryReport`, `_GateCountedClean`,
     `_GateCountedTaken`
-- [x] PlayerRewardSO assets created — `Assets/_Game/Data/Rewards/PlayerReward_WarehouseInventory_Completed` (150 XP)
+- [x] PlayerRewardSO assets created — `Assets/_Game/Data/Rewards/PlayerReward_WarehouseInventory_Clean` (150 XP), `_LiedAll` / `_LiedMissing` (75 XP each), all dialogue-fact rewards
 - [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
 - [x] `quest_report WarehouseInventory` shows no Error / Warning (audit: only the pre-existing WardensErrand / WorkersRation issues)
