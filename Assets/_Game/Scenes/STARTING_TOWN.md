@@ -623,7 +623,10 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   The kit crate's pivot is off-centre: its box collider is fitted to the mesh, not the root.
 - `DiscoveryTriggers` (spec-smuggling-discovery-triggers-and-basement-area, quest P4), `WorldFactTrigger`s with one
   `Shape` box each: `CellarEndTrigger` (the side room's south half, in front of `TunnelDoor_Cellar`) →
-  `WorldFact_Smuggling_CellarEndFound`; `TunnelWalkedTrigger` (the whole north leg under the gateway, x 32.4, the only
+  `WorldFact_Smuggling_CellarEndFound`; `CellarEnteredTrigger` (WarehouseCellar P2, spec-warehouse-cellar-entered-trigger: the cellar's
+  main room, x 14.15..19.55, z 50.45..58.65, y −0.4..2.6 (below the floor so the feet are inside), 0.3 m in from its walls, clear of the passage and the side
+  room; a step past the dock door or out of the passage fires it, the hall floor above doesn't) →
+  `WorldFact_WarehouseCellar_Entered`; `TunnelWalkedTrigger` (the whole north leg under the gateway, x 32.4, the only
   way through; polled every 0.1 s so a running player can't cross it between polls) → `_TunnelWalked`; `GangEndTrigger` (the basement room past the stair well) → `_GangEndFound`;
   `MeetingTrigger` (the whole basement, landing included; hours 2→3; NearSpot 3 m at
   `SmugglersTunnel/Spot_SmugglingMeeting`, by `BasementCrate`; flat distance, so an NPC on the main floor right above

@@ -16,7 +16,7 @@ the gang lock, the first step of `SmugglersTunnel`.
 | # | Need | Notes |
 |---|---|---|
 | P1 | **Osgar Pruitt** placed | See `ManagersBottle.md` P1 |
-| P2 | **Cellar trigger** (scene) | `WorldFactTrigger` covering the warehouse cellar's main room (not the side room) → `WorldFact_WarehouseCellar_Entered`, under `SmugglersTunnel/DiscoveryTriggers` |
+| P2 | **Cellar trigger** (scene) (done, `spec-warehouse-cellar-entered-trigger`) | `WorldFactTrigger` covering the warehouse cellar's main room (not the side room) → `WorldFact_WarehouseCellar_Entered`, under `SmugglersTunnel/DiscoveryTriggers` |
 
 `Key_WarehouseCellar`, `Warehouse/CellarDoor` (locked, Lockpicking 1) and `WorldFact_Smuggling_CellarEndFound`
 (`CellarEndTrigger`) already exist.
