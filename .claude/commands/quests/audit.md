@@ -11,7 +11,7 @@ and fix the ones the user approves.
 
 ## Step 0 — Load context
 
-Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V17 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
+Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V19 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
 
 ## Step 1 — Run the report
 
@@ -32,9 +32,34 @@ Group the issues by quest (then the memory section). For each Error and Warning:
 List Info issues briefly at the end. Don't propose fixes for things that need design decisions (missing dialogue,
 which fact should complete a step) — ask instead.
 
+## Step 2b — Design review (single-quest target only)
+
+The validator checks wiring, not meaning. For a quest target (skip it for `audit` / `list`), also read the quest's
+dialogue lines (the `Text_` / `Choice_` nodes of every involved memory), its journal entries, its `PlayerRewardSO`s
+(`[PlayerReward]` readers in the report), each involved NPC's `Data/NPCs/<NPC>/CLAUDE.md` and
+`docs/World/Quests/<questId>.md`, then check:
+
+1. **Outcome table.** One row per end state (each completed / failed part): journal entry, XP / items / gold, what it
+   unlocks or closes downstream (memories, other quests, scene readers). Flag outcomes that pay out of proportion (a
+   lie or a theft paid like the honest route, unless the design doc says so), and gates on `QuestFact_X_Completed`
+   when X has several completion outcomes but only one of them should open the gate.
+2. **Line vs moment.** For each NPC reply, could the NPC know or have done what it says at that moment? Flag off-screen
+   actions during the conversation ("I counted after you" while the player is still talking to him), knowledge the
+   NPC can't have, events out of order.
+3. **Promises with nothing behind them.** A line or journal entry that promises a later consequence ("I'll check
+   later", "I won't forget this") that no fact, memory or step acts on. Suggest rewording it, or logging the follow-up
+   in `docs/IDEAS.md`.
+4. **NPC writing rules.** Check every line against the NPC's *Dialogue Writing Rules* and *Taboo Topics*.
+5. **Player feedback.** Can the player tell the outcomes apart in the journal? Does a path that closes (a topic that
+   never appears, a key never lent) leave any hint?
+6. **Doc vs assets.** The design doc's conditions, rewards and lines match the assets; list anything stale.
+
+Report these as **Design notes**, after the validator issues, with the player-facing effect of each. They are design
+calls: propose wording or wiring, but ask before changing anything.
+
 ## Step 3 — Fix (with approval)
 
-Ask which fixes to apply. Apply each with `QuestEditActions` (one Undo group per edit) or the matching NPC / quest
+Ask which fixes (validator issues and design notes) to apply. Apply each with `QuestEditActions` (one Undo group per edit) or the matching NPC / quest
 command (`/NPC:dialogue`, `/quests:implement`) when new content is needed. Never delete assets without asking.
 
 ## Step 4 — Re-check
