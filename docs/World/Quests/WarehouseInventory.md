@@ -16,8 +16,8 @@ lies whatever he reports, and Osgar, who counted behind him, stops trusting him:
 | # | Need | Notes |
 |---|---|---|
 | P1 | **Osgar Pruitt** placed | See `ManagersBottle.md` P1 |
-| P2 | **`ContainerOpenFact`** (new component) | Sets a `WorldFact` the first time the player opens its container (like `ContainerTakeFact`, on open). Quest Explorer setter support (`SceneFactSetters`), as for `ContainerTakeFact` |
-| P3 | **Ownership "legal while"** (code) | `Ownership` gains optional facts: legal while ALL of `_legalWhile` are true and NONE of `_legalUntil` are. Here: legal while `QuestFact_WarehouseInventory_Started`, until `_Completed` / `_Failed`. Opening and taking are then not thefts (no witness reaction, goods not marked stolen) |
+| P2 | **`ContainerOpenFact`** (new component) (done, `spec-container-open-fact-and-legal-ownership`) | Sets a `WorldFact` the first time the player opens its container (like `ContainerTakeFact`, on open). Quest Explorer setter support (`SceneFactSetters`), as for `ContainerTakeFact` |
+| P3 | **Ownership "legal while"** (code) (done, `spec-container-open-fact-and-legal-ownership`) | `Ownership` gains optional facts: legal while ALL of `_legalWhile` are true and NONE of `_legalUntil` are. Here: legal while `QuestFact_WarehouseInventory_Started`, until `_Completed` / `_Failed`. Opening and taking are then not thefts (no witness reaction, goods not marked stolen) |
 | P4 | **Four cargo crates** (scene) | `WarehouseInventory/Crate_1..4` on the warehouse floor: `Base_Container` + kit crate model, owned by Osgar (`NPC_WarehouseManager`), `PersistentID` + `SaveableObject`, with P3's legal-while facts. Contents (the list): Crate 1 salt pork ×6, Crate 2 bread ×8, Crate 3 onions ×6, Crate 4 iron ingots ×4. Each: a `ContainerOpenFact` → `WorldFact_WarehouseInventory_Crate{N}Checked`, and a `ContainerTakeFact` (all four items listed) → `WorldFact_WarehouseInventory_GoodsTaken` |
 | P5 | **`RA_Warehouse` night-only** (data) (done, pulled into `spec-place-warehouse-manager`) | Restricted 21–06 only, like `RA_Docks`. Permanent: the warehouse is open by day |
 

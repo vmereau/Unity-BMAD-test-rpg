@@ -15,11 +15,11 @@
 | `InteractionFocus` | **Static, pure.** Focus-change detection, verb/name, `IsAlive`, layer bits, outline/crosshair colour → `INTERACTION.md` |
 | `InteractionHighlight` | **Opt-in** outline on an interactable root (`Outline` rendering-layer bit) → `INTERACTION.md` |
 | `InteractableObject` | Generic scene interactable. |
-| `Ownership` | Owner marker on pickups / harvestables / containers / doors; `IsIllegal` drives theft → `INTERACTION.md` |
+| `Ownership` | Owner marker on pickups / harvestables / containers / doors; `IsIllegal` drives theft (optional legal-while / legal-until facts) → `INTERACTION.md` |
 | `StolenGoodsTracker` | On `Player.prefab`; records each theft's goods in `StolenGoodsLedger` → `INTERACTION.md` |
 | `RestrictedArea` / `RestrictedAreaRules` | Trespass zones (box shapes, owners, hours, warnings) + pure rules → `INTERACTION.md` |
 | `Harvestable` | Fixed world resource on layer Harvestable (9), never regrows → `INTERACTION.md` |
-| `ContainerSystem` / `ContainerInteractable` | Lootable container state + its interactable surface. Reads lock data from a sibling `Lockable` (optional). |
+| `ContainerSystem` / `ContainerInteractable` | Lootable container state + its interactable surface. Reads lock data from a sibling `Lockable` (optional). `ContainerSystem` calls `NotifyOpened()` once the window is open (past the lock gate) → `Opened` event |
 | `DoorInteractable` / `DoorSystem` | Re-closeable door + player-side locked-door resolver → `INTERACTION.md`, Locks below |
 | `DoorLatch` | Inner-face latch that unlocks + opens a locked door with no skill / key / pick → `INTERACTION.md` |
 | `Lockable` | Lock-data holder shared by doors and containers; absence = never locked → `INTERACTION.md`, Locks below |
@@ -33,6 +33,7 @@
 | `FactRemovedObject` / `FactRemovedObjectRules` | Hides a target (e.g. an NPC leaving) while a fact (or any of several) is true → `FACT_OBJECTS.md` |
 | `FactSeizure` / `FactSeizureRules` | Once a fact is true, moves containers' unspared items and NPC purses into a destination, once (done fact) → `FACT_OBJECTS.md` |
 | `ContainerTakeFact` | Sets a WorldFact on the first take of an allowlisted item from its container → `FACT_OBJECTS.md` |
+| `ContainerOpenFact` | Sets a WorldFact the first time the player opens its container → `FACT_OBJECTS.md` |
 | `ClockNightLight` | Fades a light + glow quads by night level from `GameClock.Active` → `FACT_OBJECTS.md` |
 | `PersistentID` | Marks an entity as permanently tracked by `WorldStateManager` → Persistence below |
 | `SaveableObject` | Save participant (`ISaveable`) for world objects → Persistence below |
@@ -46,7 +47,7 @@
 |------|-----------|
 | `INTERACTION.md` | Touching interaction focus / reach / occlusion / highlight, ownership & theft, stolen goods, restricted areas, harvestables, doors / latches / locks, beds & sleep |
 | `DIALOGUE_SYSTEM.md` | Touching `DialogueSystem` / `ChoiceItemRules`, or anything that opens or closes NPC dialogue |
-| `FACT_OBJECTS.md` | Touching `WorldFactTrigger`, `FactRemovedObject`, `FactSeizure`, `ContainerTakeFact` or `ClockNightLight` |
+| `FACT_OBJECTS.md` | Touching `WorldFactTrigger`, `FactRemovedObject`, `FactSeizure`, `ContainerTakeFact`, `ContainerOpenFact` or `ClockNightLight` |
 
 ---
 

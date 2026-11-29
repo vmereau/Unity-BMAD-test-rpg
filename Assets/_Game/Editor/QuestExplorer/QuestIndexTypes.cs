@@ -38,7 +38,9 @@ namespace Game.Editor.QuestExplorer
         /// <summary>A <c>MealEatenFact</c> turns true when its meal is first eaten (first-meal bonus claimed).</summary>
         Meal,
         /// <summary><c>CookingUI._mealDiscoveredFact</c>: first meal discovered in the Experiment tab.</summary>
-        CookingDiscovery
+        CookingDiscovery,
+        /// <summary>A scene <c>ContainerOpenFact</c> sets its fact the first time the player opens its container.</summary>
+        ContainerOpen,
     }
 
     /// <summary>One edge between a <see cref="Fact"/> and the asset / scene object that sets or reads it.</summary>
@@ -167,7 +169,7 @@ namespace Game.Editor.QuestExplorer
         public QuestFact[] QuestFacts = Array.Empty<QuestFact>();
         public Fact[] AllFacts = Array.Empty<Fact>();
         public List<KilledFactBinding> KilledBindings = new List<KilledFactBinding>();
-        public List<FactLink> SceneFactSetters = new List<FactLink>(); // ContainerTakeFact + WorldFactTrigger + DoorLatch
+        public List<FactLink> SceneFactSetters = new List<FactLink>(); // ContainerTakeFact + ContainerOpenFact + WorldFactTrigger + DoorLatch + FactSeizure done
         public List<FactLink> SceneFactReaders = new List<FactLink>(); // FactRemovedObject, FactSeizure (loaded and closed scenes)
         public List<FactLink> AssetFactSetters = new List<FactLink>(); // prefab components (CookingUI meal discovery)
         public List<(KilledFact fact, string scenePath)> ClosedSceneRefs = new List<(KilledFact fact, string scenePath)>();

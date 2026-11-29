@@ -92,6 +92,8 @@ namespace Game.World
             }
 
             _containerUI.Open(data.containerInventory, data.takeOnly);
+            // Past the lock gate and the window is open: the only "opened" moment (ContainerOpenFact listens).
+            if (data.container != null) data.container.NotifyOpened();
         }
     }
 }

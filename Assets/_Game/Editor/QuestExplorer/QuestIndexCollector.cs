@@ -56,6 +56,8 @@ namespace Game.Editor.QuestExplorer
                 {
                     foreach (var setter in root.GetComponentsInChildren<ContainerTakeFact>(true))
                         AddSceneSetter(s, setter, FactLinkSource.ContainerTake, $"Container take: {setter.name}");
+                    foreach (var setter in root.GetComponentsInChildren<ContainerOpenFact>(true))
+                        AddSceneSetter(s, setter, FactLinkSource.ContainerOpen, $"Container open: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<WorldFactTrigger>(true))
                         AddSceneSetter(s, setter, FactLinkSource.WorldFactTrigger, $"Fact trigger: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<DoorLatch>(true))
@@ -224,6 +226,8 @@ namespace Game.Editor.QuestExplorer
             string triggerScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/WorldFactTrigger.cs");
             string latchScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/DoorLatch.cs");
             if (!string.IsNullOrEmpty(takeScriptGuid)) setterScripts[takeScriptGuid] = (FactLinkSource.ContainerTake, "Container take", "_fact");
+            string openScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/ContainerOpenFact.cs");
+            if (!string.IsNullOrEmpty(openScriptGuid)) setterScripts[openScriptGuid] = (FactLinkSource.ContainerOpen, "Container open", "_fact");
             if (!string.IsNullOrEmpty(triggerScriptGuid)) setterScripts[triggerScriptGuid] = (FactLinkSource.WorldFactTrigger, "Fact trigger", "_fact");
             if (!string.IsNullOrEmpty(latchScriptGuid)) setterScripts[latchScriptGuid] = (FactLinkSource.DoorLatch, "Door latch", "_unlatchedFact");
             string seizureScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactSeizure.cs");

@@ -1,7 +1,7 @@
 # Fact objects — world objects driven by facts and the clock
 
-> Read when touching `WorldFactTrigger(Rules)`, `FactRemovedObject(Rules)`, `FactSeizure(Rules)`, `ContainerTakeFact`
-> or `ClockNightLight`. Fact types and keys: `Data/Facts/CLAUDE.md`.
+> Read when touching `WorldFactTrigger(Rules)`, `FactRemovedObject(Rules)`, `FactSeizure(Rules)`, `ContainerTakeFact`,
+> `ContainerOpenFact` or `ClockNightLight`. Fact types and keys: `Data/Facts/CLAUDE.md`.
 
 ---
 
@@ -95,7 +95,22 @@ none (warning; also when the destination refuses part of it). Then it sets `_don
 
 Listens to `OnContainerItemTaken`, matches its sibling inventory and authored item allowlist, and sets its WorldFact
 once. It never derives progress from inventory-change or container-open events, which also happen on restore or
-unsuccessful attempts. Quest Explorer indexes these setters in loaded scenes.
+unsuccessful attempts. Quest Explorer indexes these setters in loaded and closed scenes (source `ContainerTake`).
+
+---
+
+## ContainerOpenFact
+
+Sets its `_fact` (WorldFact, saved with the facts) the first time the player opens its sibling `ContainerInteractable`
+(spec-container-open-fact-and-legal-ownership; WarehouseInventory P2, the crate "checked" facts). It listens to
+`ContainerInteractable.Opened`, which `ContainerSystem` raises through `NotifyOpened()` **after** `ContainerUI.Open`,
+i.e. past the lock gate: a failed lockpick / missing-key attempt and a save restore never set it. Not derived from
+`OnContainerOpenRequested` (raised before the lock check). Idles once the fact is true. No fact → error, disabled.
+Corpse loot (`EntityPresence`, no `ContainerInteractable`) never raises `Opened`. Quest Explorer: `_fact` setter
+(`[Open]`) in loaded and closed scenes. Tests: `ContainerOpenFactTests`. It sets the fact on **any** first open, legal or
+not, before or after a quest: a quest that must only count opens during it gates its readers (e.g. with the quest's
+Started fact). Add it to each scene instance with `_fact` set there: closed scenes are scanned as text and a `_fact`
+set as a prefab-instance override is not read (same limit as `ContainerTakeFact`).
 
 ---
 

@@ -1,3 +1,4 @@
+using System;
 using Game.Core;
 using Game.Inventory;
 using UnityEngine;
@@ -20,6 +21,9 @@ namespace Game.World
         public string NameTag => _nameTag;
 
         public bool CanInteract => true;
+
+        /// <summary>Raised when this container's window really opened for the player (past any lock gate), never on restore.</summary>
+        public event Action Opened;
 
         private void Awake()
         {
@@ -51,6 +55,9 @@ namespace Game.World
                 container = this
             });
         }
+
+        /// <summary>Called by <see cref="ContainerSystem"/> once the container window is open: raises <see cref="Opened"/>.</summary>
+        public void NotifyOpened() => Opened?.Invoke();
 
         /// <summary>Unlocks the sibling Lockable, if any. Safe to call when already unlocked.</summary>
         public void Unlock() => _lockable?.Unlock();

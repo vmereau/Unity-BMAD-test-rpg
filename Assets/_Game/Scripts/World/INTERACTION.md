@@ -58,6 +58,18 @@ warned), except an **open** door (closing is free). Pure rule `IsIllegalInteract
 `Harvestable` verb becomes `Steal`, containers / doors keep theirs. Interactables never know about witnesses. Locked
 owned doors / containers: the attempt itself is the theft.
 
+**Legal window** (spec-container-open-fact-and-legal-ownership; WarehouseInventory P3): optional `_legalWhile` /
+`_legalUntil` (`Fact[]`, any type, computed allowed: a `QuestFact` Started / Completed / Failed). Interacting is legal
+while ALL of `_legalWhile` are true and NONE of `_legalUntil` are; legal then means no red prompt, no
+`OnTheftCommitted`, so no witness reaction and nothing in `StolenGoodsLedger`. Both lists empty = no window; only
+`_legalUntil` filled = legal until one turns true. An empty slot keeps the window **closed** (a broken reference never
+loosens it; `Awake` warns); no `WorldStateManager` → closed. Read at every `IsIllegal` (focus scan and E press), so the
+prompt flips in place when the quest starts or ends. The window sits beside the other rules (owner killed, open door,
+latch), it never makes an interaction illegal. Pure `IsLegalWindowOpen` + `IsIllegalInteraction(..., legalWindow)`
+(`OwnershipTests`). Not indexed by the Quest Explorer. A container's legality is decided at the E press only: if the
+window closes while its loot window is open (quest completes / fails meanwhile), the rest of that visit's takes stay
+legal, and a theft raised before the window opened keeps tracking takes until another container opens.
+
 **`StolenGoodsTracker`** — on `Player.prefab`. Records each theft's goods in the static `Game.Core.StolenGoodsLedger`
 (theft id → item counts + gold amount, runtime only, reset on play; `StolenGoodsLedgerTests`): the pickup / harvest
 item × count at the theft, and for an owned container every unit later taken from it (`OnContainerItemTaken` matched

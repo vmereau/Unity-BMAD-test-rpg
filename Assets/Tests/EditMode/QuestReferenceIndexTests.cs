@@ -92,6 +92,24 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void SceneFactSetter_ContainerOpen_IsAFactSetter()
+        {
+            var fact = Make<WorldFact>("WorldFact_CrateChecked").Init("CrateChecked");
+            var index = QuestReferenceIndex.Build(new IndexSources
+            {
+                AllFacts = new Fact[] { fact },
+                SceneFactSetters =
+                {
+                    new FactLink { Fact = fact, Kind = FactLinkKind.Setter, Source = FactLinkSource.ContainerOpen, Label = "Container open: Crate_1" }
+                }
+            });
+
+            var setters = index.GetSetters(fact);
+            Assert.AreEqual(1, setters.Count);
+            Assert.AreEqual(FactLinkSource.ContainerOpen, setters[0].Source);
+        }
+
+        [Test]
         public void ClosedSceneRef_ProducesClosedSceneSetterWithPath()
         {
             var fact = Make<KilledFact>().Init("guid-2");
