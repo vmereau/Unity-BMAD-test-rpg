@@ -1754,3 +1754,12 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   a count of facts set, e.g. `WorldFact_WarehouseInventory_Crate{N}...`) plus a label, raised as a quest update event
   the toast listens to. Single parts becoming active raise no quest event today (only `_onFactChanged`), so the
   update channel would also cover those.
+
+## From spec-cook-beer-shop (2026-11-29)
+
+- **Region re-entry restores inventories after `FactStock` / `FactSeizure` ran.** `IsLoading` covers save loads only;
+  on a plain region change `SceneLoader` raises `RegionLoaded` (→ `SaveSystem.ApplyRegion` → `RestoreSlots`) one
+  frame after `Start`, so a grant or seizure made in `Start` is overwritten and its done fact blocks a retry. Latent
+  while StartingTown is the only gameplay region. Fix: skip `Evaluate` until the region's restore has run.
+- **Saves made before spec-cook-beer-shop** keep Aldric's old stock (10 lockpicks, no beer): no beer to buy, and 20
+  lockpicks once the grant runs. Start a new game, or add a one-off stock migration if old saves must keep working.

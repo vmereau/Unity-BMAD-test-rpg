@@ -60,7 +60,6 @@ MonoBehaviour:
   memories:
   - {fileID: 11400000, guid: 40db44721da8dda40bbbf700a04010a9, type: 2}
   - {fileID: 11400000, guid: 2488e9c475ee0214e9a2945336151903, type: 2}
-  - {fileID: 11400000, guid: 809eba38c93ee1c4fb6979aa3c11e5dd, type: 2}
   - {fileID: 11400000, guid: a3d66fad7772d1544837b49b547775e6, type: 2}
   - {fileID: 11400000, guid: 2338257acb257044bbe09e5d59a9c854, type: 2}
   - {fileID: 11400000, guid: a5c52f98db7262343ac86071c0395df5, type: 2}

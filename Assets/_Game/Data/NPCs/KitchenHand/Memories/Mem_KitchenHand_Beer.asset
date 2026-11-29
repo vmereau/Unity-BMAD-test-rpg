@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
-  m_Name: Mem_Cook_GateOsgarSent
+  m_Name: Mem_KitchenHand_Beer
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
   unlockConditions:
-  - {fileID: 11400000, guid: 3954e90fd47364243a3e27797dceeec5, type: 2}
+  - {fileID: 11400000, guid: 4cf950aba2f10df4cb523dfb805ab858, type: 2}
   invalidationConditions:
-  - {fileID: 11400000, guid: 8696b9038731b3142a64377b064452a9, type: 2}
+  - {fileID: 11400000, guid: a390a549ff30fc84382a5a25241a83ce, type: 2}
   effects:
-    startdialog: {fileID: 0}
+    startdialog: {fileID: 11400000, guid: 158f4d1c17dd6734d860375dc19b81c7, type: 2}

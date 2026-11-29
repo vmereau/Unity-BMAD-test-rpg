@@ -754,6 +754,7 @@ namespace Game.Editor.QuestExplorer
             FactLinkSource.ContainerOpen => "[Open]",
             FactLinkSource.FactRemovedObject => "[Removes]",
             FactLinkSource.FactSeizure => "[Seizes]",
+            FactLinkSource.FactStock => "[Stocks]",
             FactLinkSource.Meal => "[Meal]",
             FactLinkSource.CookingDiscovery => "[Cooking]",
             _ => source.ToString()

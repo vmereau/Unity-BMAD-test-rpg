@@ -61,6 +61,6 @@ Aldric Sorn ran a modest inn in the capital before a failed deal left him owing 
 
 | Asset | Path |
 |-------|------|
-| Shop | `Dialogues/Shop/` ("I need lockpicks") + `Mem_Cook_Shop` — unlocked by `SkillFact_BeginnerLockpicking_Learned`; stock (`Item_Lockpick` ×10) on the `Cook` instance in `StartingTown.unity` |
+| Shop | `Dialogues/Shop/` ("What do you sell?") + `Mem_Cook_Shop`, always shown; starting stock `Item_Beer` ×10 on the `Cook` instance in `StartingTown.unity`. `Item_Lockpick` ×10 join it once `SkillFact_BeginnerLockpicking_Learned` is true (root `Cook_LockpickStock`, `FactStock`, done fact `WorldFact_Cook_LockpickStock_Added`); his beginner-lockpicking confirm line sends the player to the shop |
 | TitheBarnShortfall | `Dialogues/BarnTip/` (5 gold, quest started, until Venn is caught) and `Dialogues/Tally/` (5 gold, unlocked by `DialogueFact_FarmReeve_Shortfall_NeedProof`: Brann keeps tally slips in his stash) |
-| ManagersBottle | `Dialogues/Beer/` ("Do you sell beer?", always shown, repeatable): 10 gold per beer (`PlayerReward_ManagersBottle_BeerBought` gives one each pick), or 5 gold once "Osgar sent me." (gate `Mem_Cook_GateOsgarSent`, unlocked by `DialogueFact_WarehouseManager_Bottle_Money`) |
+| ManagersBottle | Beer at 10 gold is in the shop. `Dialogues/Beer/` ("Osgar sent me for a beer.", `Mem_Cook_Beer`): unlocked by `DialogueFact_WarehouseManager_Bottle_Money`, one beer for 5 gold (`PlayerReward_ManagersBottle_BeerOsgarSent`), then gone (`DialogueFact_Cook_Beer_OsgarSent`) |

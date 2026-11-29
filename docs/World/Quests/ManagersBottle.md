@@ -38,8 +38,7 @@ the start of the game: the player offers him a hand.
 | `DialogueFact_WarehouseManager_Bottle_Accepted` | `DialogueFact` | "I'll get you one." in `Choice_WarehouseManager_Help` |
 | `DialogueFact_WarehouseManager_Bottle_Money` | `DialogueFact` | "I'll need coin for it." in `Choice_WarehouseManager_Bottle` (gold reward) |
 | `DialogueFact_WarehouseManager_Bottle_Given` | `DialogueFact` | "Here's your beer." (hands over `Item_Beer`) in `Choice_WarehouseManager_Bottle` |
-| `DialogueFact_Cook_Beer_Bought` | `DialogueFact` | "A beer, please." in `Choice_Cook_Beer` (repeatable; its reward gives one beer each time) |
-| `DialogueFact_Cook_Beer_OsgarSent` | `DialogueFact` | "Osgar sent me." in `Choice_Cook_Beer` (once; reward gives one beer) |
+| `DialogueFact_Cook_Beer_OsgarSent` | `DialogueFact` | "Here's five." in `Choice_Cook_Beer` (once; reward gives one beer) |
 | `QuestFact_ManagersBottle_Started` | `QuestFact` | IsStarted |
 | `QuestFact_ManagersBottle_Completed` | `QuestFact` | IsCompleted (starts `WarehouseInventory`) |
 
@@ -122,28 +121,32 @@ npcs:
   - npc: Cook (Aldric Sorn)
     exists: true
     folder: Assets/_Game/Data/NPCs/Cook/
+    # Beer at its full price (10 g) is in Aldric's always-open shop ("What do you sell?", 10 beers in stock,
+    # no restock; spec-cook-beer-shop). Only the discount is a quest topic.
 
     memories:
       - asset: Mem_Cook_Beer
-        unlock:     []
-        invalidate: []
-        dialogue_topic: Beer   # "Do you sell beer?"  (repeatable, outlives the quest)
-        dialogue:
-          - NPC (choice prompt): "Beer? For a guest, always. Ten coin a bottle, and you didn't see me pour it."
-          - Player: "A beer, please."  → Text_Cook_Beer_Bought  [goldCost: 10]  [sets: DialogueFact_Cook_Beer_Bought]
-          - Player: "Osgar sent me."  → Text_Cook_Beer_OsgarSent  [goldCost: 5]  [sets: DialogueFact_Cook_Beer_OsgarSent]  [requires: Mem_Cook_GateOsgarSent]
-          - Player: "Not today."  → END
-          - NPC (Bought): "There you are. Who's it for? No, don't tell me. A cook hears enough without asking."
-          - NPC (OsgarSent): "Osgar, is it? Then it's half, and the other half goes against that salt. Tell him we're square, would you? He'll know what I mean."
-
-      - asset: Mem_Cook_GateOsgarSent   # gate memory
         unlock:     [DialogueFact_WarehouseManager_Bottle_Money]
         invalidate: [DialogueFact_Cook_Beer_OsgarSent]
-```
+        dialogue_topic: Beer   # "Osgar sent me for a beer."
+        dialogue:
+          - NPC (choice prompt): "Osgar, is it? Then you'll be wanting it at his price. Five coin, and not a word to the Warden."
+          - Player: "Here's five."  → Text_Cook_Beer_OsgarSent  [goldCost: 5]  [sets: DialogueFact_Cook_Beer_OsgarSent]
+          - Player: "Not today."  → END
+          - NPC (OsgarSent): "There. The other half goes against that salt. Tell him we're square, would you? He'll know what I mean."
 
-`DialogueFact_Cook_Beer_Bought` is set again on every purchase; its `PlayerRewardSO` (item reward) fires each time, which
-is what makes the purchase repeatable (`PlayerRewardSOEditor` warns about farming: intended here, the player pays each
-time). The beer topic stays after the quest (Aldric sells beer).
+  - npc: KitchenHand (Tob)
+    exists: true
+    folder: Assets/_Game/Data/NPCs/KitchenHand/
+
+    memories:
+      - asset: Mem_KitchenHand_Beer
+        unlock:     [DialogueFact_WarehouseManager_Bottle_Accepted]
+        invalidate: [DialogueFact_WarehouseManager_Bottle_Given]
+        dialogue_topic: Beer   # "Can I get a beer here?" (repeatable while the quest runs)
+        dialogue:
+          - NPC: "Beer? Not from my pot. Aldric sees to the drink, I see to the food. Ask him at the table. Now, if you want something that'll do you good, the stew's nearly there."
+```
 
 ---
 
@@ -158,8 +161,6 @@ rewards:
   onDialogue:   # PlayerRewardSO with RewardFactType = Dialogue
     - fact: DialogueFact_WarehouseManager_Bottle_Money
       gold: 5
-    - fact: DialogueFact_Cook_Beer_Bought
-      items: [{item: Item_Beer, count: 1}]
     - fact: DialogueFact_Cook_Beer_OsgarSent
       items: [{item: Item_Beer, count: 1}]
   onFailed: null
@@ -171,16 +172,17 @@ rewards:
 
 - [x] Prerequisites P1–P2 shipped (P2's icon still to generate)
 - [x] Fact assets created — `Assets/_Game/Data/Facts/`: `DialogueFact_WarehouseManager_Bottle_Accepted` / `_Money` /
-  `_Given`, `DialogueFact_Cook_Beer_Bought` / `_OsgarSent`, `QuestFact_ManagersBottle_Started` / `_Completed`
+  `_Given`, `DialogueFact_Cook_Beer_OsgarSent`, `QuestFact_ManagersBottle_Started` / `_Completed`
 - [x] QuestSO created — `Assets/_Game/Data/Quests/ManagersBottle/Quest_ManagersBottle.asset`
 - [x] NPC created — `WarehouseManager` (existing, P1)
 - [x] Dialogue chains + memories created
   - `Data/NPCs/WarehouseManager/Dialogues/Help/` (`Start_`, `Text_`, `Choice_`, `Text_…_Help_Yes`),
     `Dialogues/Bottle/` (`Start_`, `Choice_`, `Text_…_Bottle_Given`, `Text_…_Bottle_Money`)
   - `Data/NPCs/WarehouseManager/Memories/Mem_WarehouseManager_Help`, `_Bottle`, `_GateNoMoney`
-  - `Data/NPCs/Cook/Dialogues/Beer/` (`Start_`, `Choice_`, `Text_Cook_Beer_Bought`, `Text_Cook_Beer_OsgarSent`)
-  - `Data/NPCs/Cook/Memories/Mem_Cook_Beer`, `Mem_Cook_GateOsgarSent`
+  - `Data/NPCs/Cook/Dialogues/Beer/` (`Start_`, `Choice_`, `Text_Cook_Beer_OsgarSent`), `Memories/Mem_Cook_Beer`
+  - `Data/NPCs/KitchenHand/Dialogues/Beer/` (`Start_`, `Text_`), `Memories/Mem_KitchenHand_Beer`
+  - Aldric's shop sells the beer (spec-cook-beer-shop)
 - [x] PlayerRewardSO assets created — `Assets/_Game/Data/Rewards/PlayerReward_ManagersBottle_Completed` (100 XP),
-  `_Money` (5 gold), `_BeerBought` / `_BeerOsgarSent` (1 `Item_Beer` each); synced to `Player.prefab`
+  `_Money` (5 gold), `_BeerOsgarSent` (1 `Item_Beer`); synced to `Player.prefab`
 - [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
 - [x] `quest_report ManagersBottle` shows no Error / Warning (audit: only the pre-existing WardensErrand / WorkersRation issues)

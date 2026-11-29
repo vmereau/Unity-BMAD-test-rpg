@@ -55,6 +55,7 @@ the real kitchen work while Aldric "sees to the guests" — and he has learned n
   time you eat a new dish it does you the most good. No "permanent bonus", no stat names.
 - **Never explicit about Aldric's knowledge or business** — no confirmation, no hints, no pointing the player to
   Aldric for "other things". If asked, he deflects to food or work ("He cooks, I cook. That's all I know.").
+  Ordinary canteen trade is not "other things": Aldric sells the beer, and Tob says so (`Dialogues/Beer/`).
 - He encourages trying things: good cooks find dishes by mixing ingredients, not only from written recipes.
 - Short, energetic sentences; no long speeches.
 
@@ -68,4 +69,5 @@ the real kitchen work while Aldric "sees to the guests" — and he has learned n
 | Routine | 05–07 `NpcRoutineSpots/Spot_KitchenHand_Garden` (farm kitchen garden, (-31, -64)), 07–21 his spawn spot behind the counter, 21–05 Sleep in `TentCamp/Canteen/KitchenHandBed` (pallet in the kitchen's south-west corner, `Ownership` = Tob). Wake hour 05:00 (daily ration reset) |
 | Quest role | Cooking tutorial chain `WorkersRation` → `WorkersSandwich` → `CooksExperiment` (specs in `docs/World/Quests/`; all three implemented): first-meal effect, cooking a given recipe, discovering a dish by experimenting. Also hands out the daily soup ration (2 per day). Topics: `NewHere` (first topic, starts `WorkersRation`), `DailyRation` (permanent after the offer), `AboutTheSoup` (turn-in), `SomethingToCarry` (starts `WorkersSandwich`, gives the recipe), `TheSandwich` (turn-in), `MixingThings` (starts `CooksExperiment`, hint or "already found" via gate `Mem_KitchenHand_Gate_MealDiscovered`), `FoundADish` (turn-in) |
 | Shop | Topic "What do you sell?" (`Dialogues/Shop/Start_KitchenHand_Shop` → `Shop_KitchenHand`), memory `Mem_KitchenHand_Shop`, unlocks on `QuestFact_WorkersRation_Completed`. Stock (StartingTown scene instance, `NpcShopEditor`): Apple 10, Bread 10, Brown Mushroom 10, Trout 5, Onion 5, Salt Pork 5, `Item_Recipe_AppleMushroomSandwich` 2, `Item_Recipe_AppleTroutSandwich` 1 — the camp's only food and recipe seller (moved from the Storekeeper) |
+| ManagersBottle | `Dialogues/Beer/` ("Can I get a beer here?", `Mem_KitchenHand_Beer`, repeatable): Aldric sees to the drink. Shown from `DialogueFact_WarehouseManager_Bottle_Accepted` until `_Bottle_Given` |
 | KilledFact | `Data/Enemies/StartingTown/Generic/KilledFact_KitchenHand.asset` (scene `PersistentID` and `NPC_KitchenHand._killedFact`) |

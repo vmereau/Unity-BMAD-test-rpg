@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
-  m_Name: Text_Cook_Beer_Bought
+  m_Name: Text_KitchenHand_Beer
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: There you are. Who's it for? No, don't tell me. A cook hears enough without asking.
+  text: Beer? Not from my pot. Aldric sees to the drink, I see to the food. Ask him at the table. Now, if you want something that'll do you good, the stew's nearly there.
   nextNode: {fileID: 0}
-  _id: 2e3165332698cb44bab2ea505b5eb3e9
+  _id: da97ea8761d541c44bbdc308fe5ce996

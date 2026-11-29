@@ -72,6 +72,11 @@ namespace Game.Editor.QuestExplorer
                         AddSceneArrayReaders(s, seizure, FactLinkSource.FactSeizure, $"Seizes goods: {seizure.name}", "_facts");
                         AddSceneSetter(s, seizure, FactLinkSource.FactSeizure, $"Seizure done: {seizure.name}", "_doneFact");
                     }
+                    foreach (var stock in root.GetComponentsInChildren<FactStock>(true))
+                    {
+                        AddSceneArrayReaders(s, stock, FactLinkSource.FactStock, $"Stocks items: {stock.name}", "_facts");
+                        AddSceneSetter(s, stock, FactLinkSource.FactStock, $"Stock added: {stock.name}", "_doneFact");
+                    }
                 }
             CollectPrefabs(s.KilledBindings);
             CollectClosedScenes(s, loadedScenePaths);
@@ -232,6 +237,8 @@ namespace Game.Editor.QuestExplorer
             if (!string.IsNullOrEmpty(latchScriptGuid)) setterScripts[latchScriptGuid] = (FactLinkSource.DoorLatch, "Door latch", "_unlatchedFact");
             string seizureScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactSeizure.cs");
             if (!string.IsNullOrEmpty(seizureScriptGuid)) setterScripts[seizureScriptGuid] = (FactLinkSource.FactSeizure, "Seizure done", "_doneFact");
+            string stockScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactStock.cs");
+            if (!string.IsNullOrEmpty(stockScriptGuid)) setterScripts[stockScriptGuid] = (FactLinkSource.FactStock, "Stock added", "_doneFact");
             var worldByGuid = s.AllFacts.OfType<WorldFact>().ToDictionary(
                 fact => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(fact)));
             // Scene components whose _fact (any Fact) is read: FactRemovedObject.
@@ -278,15 +285,19 @@ namespace Game.Editor.QuestExplorer
                             killedScanText = killedScanText.Replace(block.Value, string.Empty);
                             continue;
                         }
-                        if (!string.IsNullOrEmpty(seizureScriptGuid) && script.Groups[1].Value == seizureScriptGuid)
+                        bool isSeizure = !string.IsNullOrEmpty(seizureScriptGuid) && script.Groups[1].Value == seizureScriptGuid;
+                        bool isStock = !string.IsNullOrEmpty(stockScriptGuid) && script.Groups[1].Value == stockScriptGuid;
+                        if (isSeizure || isStock)
                         {
                             // Trigger facts are read (a KilledFact there is not a setter); the done fact is the setter below.
                             foreach (string guidRead in FactGuidsInArray(block.Value, "_facts"))
                                 if (factByGuid.TryGetValue(guidRead, out var readFact))
                                     s.SceneFactReaders.Add(new FactLink
                                     {
-                                        Fact = readFact, Kind = FactLinkKind.Reader, Source = FactLinkSource.FactSeizure,
-                                        ScenePath = path, Label = $"Seizes goods in {Path.GetFileNameWithoutExtension(path)}"
+                                        Fact = readFact, Kind = FactLinkKind.Reader,
+                                        Source = isSeizure ? FactLinkSource.FactSeizure : FactLinkSource.FactStock,
+                                        ScenePath = path,
+                                        Label = $"{(isSeizure ? "Seizes goods" : "Stocks items")} in {Path.GetFileNameWithoutExtension(path)}"
                                     });
                             killedScanText = killedScanText.Replace(block.Value, string.Empty);
                         }

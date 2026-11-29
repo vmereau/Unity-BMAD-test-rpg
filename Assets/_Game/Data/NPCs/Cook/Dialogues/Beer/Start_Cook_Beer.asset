@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Cook_Beer
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Do you sell beer?
+  text: Osgar sent me for a beer.
   nextNode: {fileID: 11400000, guid: 59b500ce3b6249a439b0e5f6acd4a48e, type: 2}
   _id: cd2a120a1050f694aba04dc599e44317
   dialogueFact: {fileID: 0}

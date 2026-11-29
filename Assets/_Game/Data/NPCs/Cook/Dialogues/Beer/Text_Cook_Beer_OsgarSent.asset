@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_Beer_OsgarSent
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Osgar, is it? Then it's half, and the other half goes against that salt. Tell him we're square, would you? He'll know what I mean.
+  text: There. The other half goes against that salt. Tell him we're square, would you? He'll know what I mean.
   nextNode: {fileID: 0}
   _id: 146ed4cfab3b4a1419790696811eae68

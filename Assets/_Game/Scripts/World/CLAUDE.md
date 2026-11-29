@@ -32,6 +32,7 @@
 | `WorldFactTrigger` / `WorldFactTriggerRules` | Sets a WorldFact once when the player stands in a box (optional fact / hour / NPC gates) → `FACT_OBJECTS.md` |
 | `FactRemovedObject` / `FactRemovedObjectRules` | Hides a target (e.g. an NPC leaving) while a fact (or any of several) is true → `FACT_OBJECTS.md` |
 | `FactSeizure` / `FactSeizureRules` | Once a fact is true, moves containers' unspared items and NPC purses into a destination, once (done fact) → `FACT_OBJECTS.md` |
+| `FactStock` / `FactStockRules` | Once a fact is true, adds authored items to an inventory (NPC trade stock), once (done fact) → `FACT_OBJECTS.md` |
 | `ContainerTakeFact` | Sets a WorldFact on the first take of an allowlisted item from its container → `FACT_OBJECTS.md` |
 | `ContainerOpenFact` | Sets a WorldFact the first time the player opens its container → `FACT_OBJECTS.md` |
 | `ClockNightLight` | Fades a light + glow quads by night level from `GameClock.Active` → `FACT_OBJECTS.md` |
@@ -47,7 +48,7 @@
 |------|-----------|
 | `INTERACTION.md` | Touching interaction focus / reach / occlusion / highlight, ownership & theft, stolen goods, restricted areas, harvestables, doors / latches / locks, beds & sleep |
 | `DIALOGUE_SYSTEM.md` | Touching `DialogueSystem` / `ChoiceItemRules`, or anything that opens or closes NPC dialogue |
-| `FACT_OBJECTS.md` | Touching `WorldFactTrigger`, `FactRemovedObject`, `FactSeizure`, `ContainerTakeFact`, `ContainerOpenFact` or `ClockNightLight` |
+| `FACT_OBJECTS.md` | Touching `WorldFactTrigger`, `FactRemovedObject`, `FactSeizure`, `FactStock`, `ContainerTakeFact`, `ContainerOpenFact` or `ClockNightLight` |
 
 ---
 

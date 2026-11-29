@@ -299,6 +299,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2348457}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2905488
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2905490}
+  - component: {fileID: 2905489}
+  m_Layer: 0
+  m_Name: Cook_LockpickStock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2905489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2905488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b65594806a4e33439d349b9f5c0ba60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.FactStock
+  _facts:
+  - {fileID: 11400000, guid: 6ab540c1c8e896d4295feca0b7392e2b, type: 2}
+  _doneFact: {fileID: 11400000, guid: f610a29a7458ddf49aace81d4344f922, type: 2}
+  _onFactChanged: {fileID: 11400000, guid: 6bf707fa813f5d244a06a1e7a879c09b, type: 2}
+  _inventory: {fileID: 1455832621}
+  _items:
+  - item: {fileID: 11400000, guid: 9eae15620ab2b624d87cba7f0ae3923c, type: 2}
+    count: 10
+  _pollInterval: 1
+--- !u!4 &2905490
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2905488}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.3, y: 0, z: 21.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3508825
 GameObject:
   m_ObjectHideFlags: 0
@@ -356385,7 +356438,7 @@ PrefabInstance:
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.data[0].item
       value: 
-      objectReference: {fileID: 11400000, guid: 9eae15620ab2b624d87cba7f0ae3923c, type: 2}
+      objectReference: {fileID: 11400000, guid: 9419e3af2a566004cbb1773494b077f6, type: 2}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.data[0].count
       value: 10
@@ -356498,6 +356551,17 @@ MonoBehaviour:
     bed: {fileID: 0}
   _torchAtNight: 0
   _dayNight: {fileID: 0}
+--- !u!114 &1455832621 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+  m_PrefabInstance: {fileID: 1455832617}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1455832618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bb7168ca149809449a28fc126185f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Inventory.InventorySystem
 --- !u!1 &1456496287
 GameObject:
   m_ObjectHideFlags: 0
@@ -533956,6 +534020,7 @@ SceneRoots:
   - {fileID: 1023044709}
   - {fileID: 1702876202}
   - {fileID: 1455832617}
+  - {fileID: 2905490}
   - {fileID: 2132243669}
   - {fileID: 1265377380}
   - {fileID: 412625032}

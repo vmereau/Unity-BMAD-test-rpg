@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
   m_Name: Mem_Cook_Beer
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
-  unlockConditions: []
-  invalidationConditions: []
+  unlockConditions:
+  - {fileID: 11400000, guid: 3954e90fd47364243a3e27797dceeec5, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 8696b9038731b3142a64377b064452a9, type: 2}
   effects:
     startdialog: {fileID: 11400000, guid: cd2a120a1050f694aba04dc599e44317, type: 2}

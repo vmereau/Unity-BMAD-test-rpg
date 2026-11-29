@@ -91,6 +91,19 @@ none (warning; also when the destination refuses part of it). Then it sets `_don
 
 ---
 
+## FactStock / FactStockRules
+
+Adds `_items` (`{item, count}` entries) to `_inventory` once **any** of `_facts` is true, then sets `_doneFact`
+(WorldFact) and disables itself (spec-cook-beer-shop; root `Cook_LockpickStock`: Aldric's lockpicks join his shop
+once `SkillFact_BeginnerLockpicking_Learned` is true). `FactSeizure`'s twin: same done-fact memory, `IsLoading` skip
+(the saved inventory lands one frame after the region), save block between a matching fact event and the stock, 1 s
+poll for computed facts (a `SkillFact` raises no event, so Aldric's grant gets no save block: a save in that second
+holds "skill true, done false" and the grant simply lands again after the load). Entries with no item or a count ≤ 0 are skipped; an inventory
+that takes fewer warns and the rest is dropped. Lives on its own GameObject, not on the NPC. Pure `FactStockRules`
+(`FactStockRulesTests`). Quest Explorer: `_facts` readers (`[Stocks]`), `_doneFact` setter.
+
+---
+
 ## ContainerTakeFact
 
 Listens to `OnContainerItemTaken`, matches its sibling inventory and authored item allowlist, and sets its WorldFact

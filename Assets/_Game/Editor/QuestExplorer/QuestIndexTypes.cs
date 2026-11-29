@@ -35,6 +35,8 @@ namespace Game.Editor.QuestExplorer
         FactRemovedObject,
         /// <summary>A scene <c>FactSeizure</c>: its trigger facts are read, its done fact is set (spec-fact-driven-seizure).</summary>
         FactSeizure,
+        /// <summary>A scene <c>FactStock</c>: its trigger facts are read, its done fact is set (spec-cook-beer-shop).</summary>
+        FactStock,
         /// <summary>A <c>MealEatenFact</c> turns true when its meal is first eaten (first-meal bonus claimed).</summary>
         Meal,
         /// <summary><c>CookingUI._mealDiscoveredFact</c>: first meal discovered in the Experiment tab.</summary>
