@@ -12,6 +12,8 @@ namespace Game.World
         [SerializeField] private string _interactPrompt = "Open Container";
         [SerializeField] private string _nameTag = "Chest";
         [SerializeField] private GameEventSO_ContainerOpenRequest _onContainerOpenRequested;
+        [Tooltip("The player can take from this container but not put into it (same mode as corpse loot).")]
+        [SerializeField] private bool _takeOnly;
 
         private InventorySystem _inventory;
         private Lockable _lockable;
@@ -51,7 +53,7 @@ namespace Game.World
                 isLocked = isLocked,
                 requiredSkillId = isLocked ? _lockable.RequiredSkillId : null,
                 keyItem = isLocked ? _lockable.KeyItem : null,
-                takeOnly = false,
+                takeOnly = _takeOnly,
                 container = this
             });
         }

@@ -19,7 +19,7 @@
 | `StolenGoodsTracker` | On `Player.prefab`; records each theft's goods in `StolenGoodsLedger` → `INTERACTION.md` |
 | `RestrictedArea` / `RestrictedAreaRules` | Trespass zones (box shapes, owners, hours, warnings) + pure rules → `INTERACTION.md` |
 | `Harvestable` | Fixed world resource on layer Harvestable (9), never regrows → `INTERACTION.md` |
-| `ContainerSystem` / `ContainerInteractable` | Lootable container state + its interactable surface. Reads lock data from a sibling `Lockable` (optional). `ContainerSystem` calls `NotifyOpened()` once the window is open (past the lock gate) → `Opened` event |
+| `ContainerSystem` / `ContainerInteractable` | Lootable container state + its interactable surface. Reads lock data from a sibling `Lockable` (optional). `ContainerSystem` calls `NotifyOpened()` once the window is open (past the lock gate) → `Opened` event. Optional `_takeOnly`: the window opens take-only, like corpse loot (no put) |
 | `DoorInteractable` / `DoorSystem` | Re-closeable door + player-side locked-door resolver → `INTERACTION.md`, Locks below |
 | `DoorLatch` | Inner-face latch that unlocks + opens a locked door with no skill / key / pick → `INTERACTION.md` |
 | `Lockable` | Lock-data holder shared by doors and containers; absence = never locked → `INTERACTION.md`, Locks below |

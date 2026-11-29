@@ -1732,7 +1732,7 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 
 ## Deferred from: spec-warehouse-inventory-crates-and-shipment (2026-11-29)
 
-- **The player's own goods trip `GoodsTaken`:** the crates accept puts (`ContainerInteractable` always sends
+- ~~**The player's own goods trip `GoodsTaken`:**~~ Fixed: `ContainerInteractable._takeOnly`, set on the four crates. the crates accept puts (`ContainerInteractable` always sends
   `takeOnly = false`), and `ContainerTakeFact` matches only the inventory and the item type. Putting your own bread
   into a crate and taking it back sets `WorldFact_WarehouseInventory_GoodsTaken` (permanent), before or during the
   quest. Fix candidates: a serialized take-only option on `ContainerInteractable` for the four crates, or a
