@@ -19,8 +19,8 @@ lies whatever he reports, and Osgar, who counted behind him, stops trusting him:
 | P1 | **Osgar Pruitt** placed | See `ManagersBottle.md` P1 |
 | P2 | **`ContainerOpenFact`** (new component) (done, `spec-container-open-fact-and-legal-ownership`) | Sets a `WorldFact` the first time the player opens its container (like `ContainerTakeFact`, on open). Quest Explorer setter support (`SceneFactSetters`), as for `ContainerTakeFact` |
 | P3 | **Ownership "legal while"** (code) (done, `spec-container-open-fact-and-legal-ownership`) | `Ownership` gains optional facts: legal while ALL of `_legalWhile` are true and NONE of `_legalUntil` are. Here: legal while `QuestFact_WarehouseInventory_Started`, until `_Completed` / `_Failed`. Opening and taking are then not thefts (no witness reaction, goods not marked stolen) |
-| P4 | **Four cargo crates** (scene) | `WarehouseInventory/Crate_1..4` on the warehouse floor: `Base_Container` + kit crate model, owned by Osgar (`NPC_WarehouseManager`), `PersistentID` + `SaveableObject`, with P3's legal-while facts. **Authored empty.** Each: a `ContainerOpenFact` → `WorldFact_WarehouseInventory_Crate{N}Checked` with `_requiredFact` = `QuestFact_WarehouseInventory_Started`, and a `ContainerTakeFact` (all four items listed) → `WorldFact_WarehouseInventory_GoodsTaken` |
-| P4b | **Shipment fill on quest start** (scene, no code) | The shipment (the list): Crate 1 salt pork ×6, Crate 2 bread ×8, Crate 3 onions ×6, Crate 4 iron ingots ×4. Per crate, a hidden source `WarehouseInventory/Shipment/Load_{N}` (`InventorySystem` + `SaveableObject` with a scene `_saveId`, no collider, no interactable) holds that crate's goods, and a `FactSeizure` moves them in: `_facts` = `QuestFact_WarehouseInventory_Started`, `_containers` = `Load_{N}`, `_destination` = `Crate_{N}`, `_doneFact` = `WorldFact_WarehouseInventory_Crate{N}Filled`. Started is computed, so the move lands on the next 1 s poll (no save block: a save in that second reloads as started + not filled, and the move then runs after the load). The Quest Explorer lists these as `[Seizes]` readers of Started |
+| P4 | **Four cargo crates** (scene) (done, `spec-warehouse-inventory-crates-and-shipment`; QuestFact wiring pending, see checklist) | `WarehouseInventory/Crate_1..4` on the warehouse floor: `Base_Container` + kit crate model, owned by Osgar (`NPC_WarehouseManager`), `PersistentID` + `SaveableObject`, with P3's legal-while facts. **Authored empty.** Each: a `ContainerOpenFact` → `WorldFact_WarehouseInventory_Crate{N}Checked` with `_requiredFact` = `QuestFact_WarehouseInventory_Started`, and a `ContainerTakeFact` (all four items listed) → `WorldFact_WarehouseInventory_GoodsTaken` |
+| P4b | **Shipment fill on quest start** (scene, no code) (done, `spec-warehouse-inventory-crates-and-shipment`; QuestFact wiring pending, see checklist) | The shipment (the list): Crate 1 salt pork ×6, Crate 2 bread ×8, Crate 3 onions ×6, Crate 4 iron ingots ×4. Per crate, a hidden source `WarehouseInventory/Shipment/Load_{N}` (`InventorySystem` + `SaveableObject` with a scene `_saveId`, no collider, no interactable) holds that crate's goods, and a `FactSeizure` moves them in: `_facts` = `QuestFact_WarehouseInventory_Started`, `_containers` = `Load_{N}`, `_destination` = `Crate_{N}`, `_doneFact` = `WorldFact_WarehouseInventory_Crate{N}Filled`. Started is computed, so the move lands on the next 1 s poll (no save block: a save in that second reloads as started + not filled, and the move then runs after the load). The Quest Explorer lists these as `[Seizes]` readers of Started |
 | P5 | **`RA_Warehouse` night-only** (data) (done, pulled into `spec-place-warehouse-manager`) | Restricted 21–06 only, like `RA_Docks`. Permanent: the warehouse is open by day |
 
 ---
@@ -178,7 +178,11 @@ rewards:
 ## Implementation Checklist
 
 - [ ] Prerequisites P1–P5 shipped (P4 + P4b built in the scene)
-- [ ] Fact assets created
+- [ ] Wire the QuestFacts into the P4 / P4b scene objects (`StartingTown` → `WarehouseInventory`; left empty because the facts
+  didn't exist yet): on each `Crate_{N}` `Ownership._legalWhile` = `QuestFact_WarehouseInventory_Started`, `_legalUntil` =
+  `_Completed` + `_Failed`, and `ContainerOpenFact._requiredFact` = `_Started`; on each `Shipment/Load_{N}` `FactSeizure._facts`
+  = `_Started` (until then each seizure logs a missing-facts error in Play and disables itself)
+- [ ] Fact assets created (the WorldFacts and the crates' KilledFacts exist in `Data/Quests/WarehouseInventory/`; the QuestFacts, DialogueFacts still to create)
 - [ ] QuestSO created — `Assets/_Game/Data/Quests/WarehouseInventory/Quest_WarehouseInventory.asset`
 - [ ] Dialogue chains + memories created (WarehouseManager)
 - [ ] PlayerRewardSO assets created

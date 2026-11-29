@@ -1729,3 +1729,15 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   `WorldFactTrigger._requiredFact`, `Ownership._legalWhile` / `_legalUntil`) are read at runtime but not listed as
   readers, so renaming or deleting e.g. `QuestFact_WarehouseInventory_Started` leaves no trace in `quest_report`. Add
   them as scene readers (loaded scenes via `AddSceneReader` / `AddSceneArrayReaders`, closed scenes in the text scan).
+
+## Deferred from: spec-warehouse-inventory-crates-and-shipment (2026-11-29)
+
+- **The player's own goods trip `GoodsTaken`:** the crates accept puts (`ContainerInteractable` always sends
+  `takeOnly = false`), and `ContainerTakeFact` matches only the inventory and the item type. Putting your own bread
+  into a crate and taking it back sets `WorldFact_WarehouseInventory_GoodsTaken` (permanent), before or during the
+  quest. Fix candidates: a serialized take-only option on `ContainerInteractable` for the four crates, or a
+  `_requiredFact` gate on `ContainerTakeFact`.
+- **One-second fill gap:** the crates are filled on the `FactSeizure` 1 s poll after the computed
+  `QuestFact_WarehouseInventory_Started`, so an open in that second checks an empty crate. Gating
+  `ContainerOpenFact._requiredFact` on `WorldFact_WarehouseInventory_Crate{N}Filled` instead of Started would close it
+  (Filled implies Started); this is a quest design decision for `/quests:implement`.

@@ -139,6 +139,10 @@ its walls are the fence there, and the rubble boxes (`Warehouse/Colliders/Rubble
   end and kit goods along its river edge (`Warehouse/QuayGoods`, placed from the model's parts file). Its south
   2 m and the shelf beside it are the cart lane from the river ramp's foot to the gate: keep them clear, and put
   nothing taller than 2 m west of x 9 (the hunter's fire). `DockGuard/WP_3_RampFoot` stands on the deck.
+- **Cargo crates** (`WarehouseInventory`, hand-owned scene root, not in the prefab): `Crate_1..4` (0.54 m kit
+  crates owned by Osgar, authored empty) in a row against the hall's south wall at z 48.7..49.3, x 10.3..14.5, west of
+  the cart lane and clear of the hatch and the guard's waypoints; `Shipment/Load_1..4` are hidden inventories (no
+  collider) that a `FactSeizure` empties into each crate when the quest starts. Keep x 10..15, z 48.3..49.5 clear.
 - **Tally room:** a lean-to east of the hall (x 21..24.3, z 52.2..57.6, floor y 4.65), entered from the hall by
   `TallyDoor` in the east gable (z 54.3..55.44, unlocked). Its south and east walls are the palisade's panels
   (`outer-fence-3/Panel_061`, `_062`, `dock-fence-upper/Panel_147`, `_148`): removing or moving one opens the room.
