@@ -40,6 +40,12 @@ UICanvas                 (Canvas + GraphicRaycaster + UIScreenManager — NO Can
 ## Rules
 
 - **No `CanvasScaler`**: HUD elements use fixed pixel sizes.
+- **A prefab whose root has a `Canvas`** (nested-canvas HUD pieces like `QuestBanner`): saved on its own
+  (`SaveAsPrefabAsset` of an unparented GO), Unity treats it as a root canvas and writes **`m_LocalScale` 0**, anchors /
+  pivot / size 0 and drops `m_OverrideSorting`. The nested instance only overrides what was set while nested, so the
+  scale stays 0 and nothing renders (an offscreen preview under another Canvas hides it). Build such prefabs as a child
+  of a Canvas, or fix the root in the YAML (`m_LocalScale` 1, layout, `m_OverrideSorting: 1`) and refresh `if_dirty`;
+  check `transform.lossyScale` in play.
 - **`EventSystem` is a child of `UICanvas`**, not a second root. It lives here so it always ships with the Player.
 - `DialoguePanel` is a nested `PrefabInstance`; `DialogueUI._dialogueSystem` ↔ `DialogueSystem._dialogueUI`
   are cross-wired via **Player.prefab** overrides — don't try to wire them inside `UICanvas.prefab` alone.
