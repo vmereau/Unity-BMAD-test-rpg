@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_WarehouseManager_Help
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: Need a hand with anything?
+  nextNode: {fileID: 11400000, guid: e2e779c8b195e6b43be3d34a6da0934c, type: 2}
+  _id: 2a8543c3f142d7948a85f460114fe297
+  dialogueFact: {fileID: 0}

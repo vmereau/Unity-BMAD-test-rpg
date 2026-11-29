@@ -63,3 +63,4 @@ Aldric Sorn ran a modest inn in the capital before a failed deal left him owing 
 |-------|------|
 | Shop | `Dialogues/Shop/` ("I need lockpicks") + `Mem_Cook_Shop` — unlocked by `SkillFact_BeginnerLockpicking_Learned`; stock (`Item_Lockpick` ×10) on the `Cook` instance in `StartingTown.unity` |
 | TitheBarnShortfall | `Dialogues/BarnTip/` (5 gold, quest started, until Venn is caught) and `Dialogues/Tally/` (5 gold, unlocked by `DialogueFact_FarmReeve_Shortfall_NeedProof`: Brann keeps tally slips in his stash) |
+| ManagersBottle | `Dialogues/Beer/` ("Do you sell beer?", always shown, repeatable): 10 gold per beer (`PlayerReward_ManagersBottle_BeerBought` gives one each pick), or 5 gold once "Osgar sent me." (gate `Mem_Cook_GateOsgarSent`, unlocked by `DialogueFact_WarehouseManager_Bottle_Money`) |

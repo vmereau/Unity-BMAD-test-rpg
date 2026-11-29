@@ -1,7 +1,7 @@
 # Quest Spec — ManagersBottle
 
 > Template version: 1.1
-> Status: `ready`
+> Status: `implemented`
 > Spec path: `docs/World/Quests/ManagersBottle.md`
 > Design with `/quests:design`, build with `/quests:implement ManagersBottle`, check with `/quests:audit ManagersBottle`.
 
@@ -170,10 +170,17 @@ rewards:
 ## Implementation Checklist
 
 - [x] Prerequisites P1–P2 shipped (P2's icon still to generate)
-- [ ] Fact assets created
-- [ ] QuestSO created — `Assets/_Game/Data/Quests/ManagersBottle/Quest_ManagersBottle.asset`
-- [ ] NPC created — `WarehouseManager`
-- [ ] Dialogue chains + memories created (WarehouseManager, Cook)
-- [ ] PlayerRewardSO assets created
-- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
-- [ ] `quest_report ManagersBottle` shows no Error / Warning
+- [x] Fact assets created — `Assets/_Game/Data/Facts/`: `DialogueFact_WarehouseManager_Bottle_Accepted` / `_Money` /
+  `_Given`, `DialogueFact_Cook_Beer_Bought` / `_OsgarSent`, `QuestFact_ManagersBottle_Started` / `_Completed`
+- [x] QuestSO created — `Assets/_Game/Data/Quests/ManagersBottle/Quest_ManagersBottle.asset`
+- [x] NPC created — `WarehouseManager` (existing, P1)
+- [x] Dialogue chains + memories created
+  - `Data/NPCs/WarehouseManager/Dialogues/Help/` (`Start_`, `Text_`, `Choice_`, `Text_…_Help_Yes`),
+    `Dialogues/Bottle/` (`Start_`, `Choice_`, `Text_…_Bottle_Given`, `Text_…_Bottle_Money`)
+  - `Data/NPCs/WarehouseManager/Memories/Mem_WarehouseManager_Help`, `_Bottle`, `_GateNoMoney`
+  - `Data/NPCs/Cook/Dialogues/Beer/` (`Start_`, `Choice_`, `Text_Cook_Beer_Bought`, `Text_Cook_Beer_OsgarSent`)
+  - `Data/NPCs/Cook/Memories/Mem_Cook_Beer`, `Mem_Cook_GateOsgarSent`
+- [x] PlayerRewardSO assets created — `Assets/_Game/Data/Rewards/PlayerReward_ManagersBottle_Completed` (100 XP),
+  `_Money` (5 gold), `_BeerBought` / `_BeerOsgarSent` (1 `Item_Beer` each); synced to `Player.prefab`
+- [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
+- [x] `quest_report ManagersBottle` shows no Error / Warning (audit: only the pre-existing WardensErrand / WorkersRation issues)

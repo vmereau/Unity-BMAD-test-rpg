@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_WarehouseManager_Help
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: A hand? Look at mine. Forty-one sacks of meal, and I've written forty-four, then thirty-one, then something that might be a seven. It's not the count, it's the morning. A beer would settle it. One. From the canteen.
+  nextNode: {fileID: 11400000, guid: 2ff198003c67b5245858529c8977fcfe, type: 2}
+  _id: e2e779c8b195e6b43be3d34a6da0934c

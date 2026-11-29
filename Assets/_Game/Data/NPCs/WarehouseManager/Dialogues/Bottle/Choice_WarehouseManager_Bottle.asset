@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_WarehouseManager_Bottle
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Well? Don't wave it about if you've got it.
+  nextNode: {fileID: 0}
+  _id: e783b461475fc8c45a2ae6732c00350a
+  choices:
+  - text: Here's your beer.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 5c50f344bb4f0d846abc807a133e2d2f, type: 2}
+    dialogueFact: {fileID: 11400000, guid: a390a549ff30fc84382a5a25241a83ce, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 11400000, guid: 9419e3af2a566004cbb1773494b077f6, type: 2}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: I'll need coin for it.
+    requiredMemory: {fileID: 11400000, guid: aa77eddb41dd66c46ba06cc4c6419993, type: 2}
+    nextNode: {fileID: 11400000, guid: 4ea552164a4f979458fb95782b2bcf48, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 3954e90fd47364243a3e27797dceeec5, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Not yet.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}

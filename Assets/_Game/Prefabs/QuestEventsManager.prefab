@@ -47,6 +47,7 @@ MonoBehaviour:
   _quests:
   - {fileID: 11400000, guid: bc02814cf061bfb46ad01d07eaf67a24, type: 2}
   - {fileID: 11400000, guid: 718c2d235a98afe4d9d8e0db801cce29, type: 2}
+  - {fileID: 11400000, guid: 721b96937fd01cd498f4f4712086dfe4, type: 2}
   - {fileID: 11400000, guid: 71698268bdb0585458c485c6257c5d4f, type: 2}
   - {fileID: 11400000, guid: 2254fa05d76ef664e9a5d8a4ca0d0c23, type: 2}
   - {fileID: 11400000, guid: a17d292038ce07447aa24379d7fc89f9, type: 2}
