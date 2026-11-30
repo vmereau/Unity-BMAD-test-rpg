@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_GatePayment
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: GatePayment
+  title: Five a Boat
+  description: Brann will trust anyone with paper. Coin is another matter. He's given me ten to carry to Edwy Marl, the night guard of the wilderness gate, who watches the road while the gang's boats go by on the lake. Hand it over after dark, then tell Brann it's done.
+  startPart:
+    fact: {fileID: 11400000, guid: ea28b258c211a4b4293c8f1d3ff4f995, type: 2}
+    entry: Brann gave me ten coin for Edwy Marl at the wilderness gate. After dark, not in the yard.
+  completedParts:
+  - fact: {fileID: 11400000, guid: a18e2e513a7312946953602c3b78547c, type: 2}
+    entry: Edwy got his ten, and Brann heard it from him. Money that goes through my hands arrives.
+  - fact: {fileID: 11400000, guid: 1ace4669c7aa01546adc20ccf9c1bfaa, type: 2}
+    entry: Edwy got five and went asking Brann about the rest. Brann let me keep it, and that's all I'll get from him.
+  failedParts:
+  - fact: {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
+    entry: I showed Voss the tunnel. Brann's coin won't pass through my hands again.
+  - fact: {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
+    entry: I showed Voss the tunnel. Brann's coin won't pass through my hands again.
+  - fact: {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+    entry: I told Brann I'm with the Warden. The errand is off.
+  steps: []

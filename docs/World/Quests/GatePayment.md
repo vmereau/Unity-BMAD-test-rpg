@@ -1,7 +1,7 @@
 # Quest Spec — GatePayment
 
 > Template version: 1.1
-> Status: `ready`
+> Status: `implemented`
 > Spec path: `docs/World/Quests/GatePayment.md`
 > Design with `/quests:design`, build with `/quests:implement GatePayment`, check with `/quests:audit GatePayment`.
 
@@ -119,7 +119,7 @@ npcs:
 
       - asset: Mem_StashOwner_GateReport_Clean
         unlock:     [DialogueFact_GateGuard_Gate_Paid]
-        invalidate: [DialogueFact_StashOwner_Gate_Clean]
+        invalidate: [DialogueFact_StashOwner_Gate_Clean, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]   # Company side closes it (added at implementation)
         dialogue_topic: GateReport   # "Edwy has his coin."
         # Start node sets DialogueFact_StashOwner_Gate_Clean.
         dialogue:
@@ -127,7 +127,7 @@ npcs:
 
       - asset: Mem_StashOwner_GateReport_Short
         unlock:     [DialogueFact_GateGuard_Gate_Skimmed]
-        invalidate: [DialogueFact_StashOwner_Gate_Short]
+        invalidate: [DialogueFact_StashOwner_Gate_Short, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
         dialogue_topic: GateReport   # "Edwy has his coin."
         # Start node sets DialogueFact_StashOwner_Gate_Short.
         dialogue:
@@ -197,19 +197,25 @@ rewards:
 
 ## Implementation Checklist
 
-- [ ] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Gate_Accepted` / `_Clean` / `_Short`,
-  `DialogueFact_GateGuard_Gate_Paid` / `_Skimmed`, `HourWindowFact_Night_21_06`, `QuestFact_GatePayment_Started` /
+- [x] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Gate_Accepted` / `_Clean` / `_Short`,
+  `DialogueFact_GateGuard_Gate_Paid` / `_Skimmed`, `HourWindowFact_Night_21_06` (21 → 6), `QuestFact_GatePayment_Started` /
   `_Completed`
-- [ ] QuestSO created — `Assets/_Game/Data/Quests/GatePayment/Quest_GatePayment.asset`
-- [ ] Dialogue chains + memories created
-  - `Data/NPCs/StashOwner/Dialogues/Gate/` (`Start_`, `Text_`, `Choice_StashOwner_Gate`, `Text_StashOwner_Gate_Yes`),
-    `Dialogues/GateReport/` (`Start_StashOwner_GateReport_Clean`, `Start_StashOwner_GateReport_Short`)
-  - `Data/NPCs/StashOwner/Memories/Mem_StashOwner_Gate`, `_GateReport_Clean`, `_GateReport_Short`
-  - `Data/NPCs/GateGuard/Dialogues/Gate/` (`Start_GateGuard_Gate_Day`, `Start_GateGuard_Gate`, `Choice_GateGuard_Gate`,
-    `Text_GateGuard_Gate_Paid`, `_Skimmed`)
+- [x] QuestSO created — `Assets/_Game/Data/Quests/GatePayment/Quest_GatePayment.asset` (no steps, 2 completed parts,
+  3 failed parts)
+- [x] Dialogue chains + memories created
+  - `Data/NPCs/StashOwner/Dialogues/Gate/` (`Start_StashOwner_Gate`, `Text_StashOwner_Gate`, `Choice_StashOwner_Gate`,
+    `Text_StashOwner_Gate_Yes`), `Dialogues/GateReport/` (`Start_` + `Text_StashOwner_GateReport_Clean` / `_Short`)
+  - `Data/NPCs/StashOwner/Memories/Mem_StashOwner_Gate`, `_GateReport_Clean`, `_GateReport_Short` (the two reports also
+    close on `Reported` / `ReportedAll` / `Refused`, added at implementation so a player who sided with the Company can't
+    complete a failed quest through Brann)
+  - `Data/NPCs/GateGuard/Dialogues/Gate/` (`Start_` + `Text_GateGuard_Gate_Day`, `Start_GateGuard_Gate`,
+    `Choice_GateGuard_Gate` with `goldCost` 10 / 5, `Text_GateGuard_Gate_Paid`, `_Skimmed`)
   - `Data/NPCs/GateGuard/Memories/Mem_GateGuard_Gate_Day`, `_Gate`, `_GatePaid`, `_GateSkimmed`
-  - Two rows added to `Choice_GateGuard_Smuggling` (SmugglersTunnel edit)
-- [ ] PlayerRewardSO assets created — `PlayerReward_GatePayment_Coin` (10 gold), `_Clean` (100 XP), `_Short` (50 XP)
-- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
-- [ ] Edwy's and Brann's `CLAUDE.md` Asset Reference updated; `SmugglersTunnel.md` records the evidence choice
-- [ ] `quest_report GatePayment` shows no Error / Warning
+  - Two rows "I handed you Brann's coin myself." inserted before "Nothing." in `Choice_GateGuard_Smuggling` (indices
+    2–3; "Nothing." moved from 2 to 4, so its seen state moves with it)
+- [x] PlayerRewardSO assets created — `Data/Rewards/PlayerReward_GatePayment_Coin` (10 gold, on `_Gate_Accepted`),
+  `_Clean` (100 XP), `_Short` (50 XP), all dialogue-fact rewards; synced to `Player.prefab`
+- [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
+- [x] Edwy's and Brann's `CLAUDE.md` Asset Reference updated; `SmugglersTunnel.md` records the evidence choice
+- [x] `quest_report GatePayment` shows no Error / Warning (Info V13: "ten" in the description read as a count, there
+  are no steps; Info V24: killing Brann leaves it open). Audit: no new issue, all 119 memories clean

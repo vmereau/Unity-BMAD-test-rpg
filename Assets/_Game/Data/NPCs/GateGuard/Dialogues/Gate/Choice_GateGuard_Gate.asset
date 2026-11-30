@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_GateGuard_Gate
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: From Brann? Then quickly, please. Before someone comes up the road.
+  nextNode: {fileID: 0}
+  _id: 0f0a85de6239c3a449634f43f7d91d15
+  choices:
+  - text: Ten, from Brann.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 1172497f3de8a1f4299ad52321dca66e, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 39fe98fb372b3b64ba5364dbe5dc3c86, type: 2}
+    goldCost: 10
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Five, from Brann.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 1e8eac754f87e7546b2a4c78aa241569, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 4961544b25518d54e826f8c0f72f9f4e, type: 2}
+    goldCost: 5
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: Not now.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}

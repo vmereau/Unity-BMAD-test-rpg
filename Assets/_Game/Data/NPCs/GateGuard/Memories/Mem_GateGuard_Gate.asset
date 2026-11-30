@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_GateGuard_Gate
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: ea28b258c211a4b4293c8f1d3ff4f995, type: 2}
+  - {fileID: 11400000, guid: 37989fd55d356104e9022f28506ec21c, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 39fe98fb372b3b64ba5364dbe5dc3c86, type: 2}
+  - {fileID: 11400000, guid: 4961544b25518d54e826f8c0f72f9f4e, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 9f6dccbb2d8c7b644b9648dddaedb9b1, type: 2}

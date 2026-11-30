@@ -377,6 +377,9 @@ npcs:
         unlock: [WorldFact_Smuggling_DockTallyTaken]
       - asset: Mem_GateGuard_GateKey
         unlock: [WorldFact_Smuggling_GateGuardKeyFound]
+      - asset: Mem_GateGuard_GatePaid / Mem_GateGuard_GateSkimmed   # added by GatePayment (2026-11-30)
+        unlock: [DialogueFact_GateGuard_Gate_Paid] / [DialogueFact_GateGuard_Gate_Skimmed]
+        # gate two rows "I handed you Brann's coin myself." in Choice_GateGuard_Smuggling (both → Named), before "Nothing."
 
   - npc: GangDoorman (Ketch)
     exists: true
