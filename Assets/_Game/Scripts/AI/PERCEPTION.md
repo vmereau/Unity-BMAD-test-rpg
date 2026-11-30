@@ -63,7 +63,21 @@
   `ItemTheftScoldBarks`, else `TheftScoldBarks`, else a default line); resumes its routine when the dialogue closes
   (cursor locked again) or after `theftConfrontOpenTimeout` if it never opened. A hostile hit while Pursuing /
   Confronting triggers the normal combat reaction. Known gap: the player can still talk to a chasing NPC normally —
-  it scolds right after.
+  it scolds right after. The guard set lives in public **`WouldWitnessTheft(thief)`**, shared with the player's witness
+  eye (static `AnyWitnessSees(thief)` over the enabled brains, `PlayerWitnessSense`).
+- **Pickpocketing (spec-pickpocket-core, flow in `Scripts/World/INTERACTION.md` → Pickpocketing):** `TheftKind.Pickpocket`
+  incidents are ignored by the brain whose `NPCEntity` owns them (the mark never notices a clean take); bystanders treat
+  them like item thefts (`ItemTheftScoldBarks`). Known gap: given-back goods go to the catching bystander like any theft
+  return, not back to the mark (`deferred-work.md`). `GetPickpocketMarkState` / `SeesTheftBy` back the prompt
+  gate. **`HandlePickpocketCaught(thief, config)`**: Friendly → `friendlyWarnBarks` bubble (asleep → wake), nothing
+  recorded; else the catch is recorded (runtime `_pickpocketCatches` + game time, expiring after
+  `PickpocketConfigSO.repeatWindowHours` 24 with `RestrictedAreaRules.ActiveWarnings`). A sleeper gets up first
+  (`ExitSleepPose` + quiet wait, **not** `WakeByPlayer`, so no trespass response doubles the escalation) and then reacts
+  awake. A catch with an earlier one still active → `StartBrawl` (passive → scold only); otherwise a
+  `WitnessProfileSO.PickpocketScoldBarks` bubble (→ item / theft scold fallback) and a **glare**: Idle / Patrolling skip
+  their handler, the agent stops and faces the thief for `scoldBubbleDuration` (no new attempt meanwhile — mark state
+  None). The agent is released at the top of every glare tick, before any detection; a detection or any other state
+  ends the glare (`TickPickpocketGlare`, cleared in `Update` when the state isn't Idle / Patrolling).
 - **Theft return:** a pursuer keeps every theft id it adopts in one chase (`_pursuitTheftIds`,
   trespass ids excluded, cleared on a new chase / `EndPursuit`). At the catch, `TryOfferReturn` sums them from
   `Game.Core.StolenGoodsLedger` and asks the player (`OnStolenGoodsRequested`, query) what they still carry; something left →

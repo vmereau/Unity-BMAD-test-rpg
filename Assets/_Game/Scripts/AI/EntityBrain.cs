@@ -293,6 +293,14 @@ namespace Game.AI
         /// <summary>Thefts this NPC saw and chased (runtime only, not saved) — hook for future consequences.</summary>
         public int TheftsWitnessed { get; private set; }
 
+        // Pickpocket catches (spec-pickpocket-core, runtime only): count + game time of the latest, expiring like trespass
+        // warnings; the glare holds an Idle / Patrolling NPC facing the thief after a catch.
+        private int _pickpocketCatches;
+        private double _lastPickpocketCatchAt;
+        private const int PICKPOCKET_CATCHES_BEFORE_FIGHT = 1; // the second catch inside the window starts the brawl
+        private FactionMember _pickpocketGlareTarget;
+        private float _pickpocketGlareUntil;
+
         /// <summary>Trespassers this owner spotted in its restricted areas (runtime only, not saved) — escalation hook.</summary>
         public int TrespassersSpotted { get; private set; }
 
@@ -531,10 +539,13 @@ namespace Game.AI
                 return;
             }
 
+            // A glare cut short by another state (theft chase, fight, sleep...) is dropped; that state drives the agent.
+            if (_pickpocketGlareTarget != null && _state != EntityState.Idle && _state != EntityState.Patrolling)
+                _pickpocketGlareTarget = null;
             switch (_state)
             {
-                case EntityState.Idle:       HandleIdle();       break;
-                case EntityState.Patrolling: HandlePatrol();     break;
+                case EntityState.Idle:       if (!TickPickpocketGlare()) HandleIdle();   break;
+                case EntityState.Patrolling: if (!TickPickpocketGlare()) HandlePatrol(); break;
                 case EntityState.Suspicious: HandleSuspicious(); break;
                 case EntityState.Warning:    HandleWarning();    break;
                 case EntityState.Engaging:   HandleEngage();     break;
@@ -1167,18 +1178,13 @@ namespace Game.AI
         // Every NPC with a witness profile that sees the theft right now chases the thief (non-combat).
         private void HandleTheftCommitted(TheftCommittedData data)
         {
-            if (_state != EntityState.Idle && _state != EntityState.Patrolling && _state != EntityState.Suspicious &&
-                _state != EntityState.Watching && _state != EntityState.Pursuing && !IsInvestigating) return;
-            if (_stance != null && _stance.IsIncapacitated) return; // staggered / knocked down: misses the theft
-            if (_entityHealth.IsUnconscious) return;
-            if (!PerceptionActive || !_perception.CanWitness) return;
-
+            // A pickpocketed mark never notices its own loss (spec-pickpocket-core: no delayed discovery); only
+            // bystanders react, like an item theft.
+            if (data.kind == TheftKind.Pickpocket && data.owner != null && _persistentID != null &&
+                data.owner == _persistentID.Entity) return;
+            if (!PolicesTheftNow) return; // cheap guards before the thief lookup
             FactionMember thief = data.thief != null ? data.thief.GetComponentInParent<FactionMember>() : null;
-            if (!IsLive(thief)) return;
-            // Hostiles don't police theft (their own hostile behaviour already applies).
-            if (_selfFactionMember.Faction != null && thief.Faction != null &&
-                _selfFactionMember.Faction.IsHostileTo(thief.Faction)) return;
-            if (!_perception.CanSeeTheft(thief)) return;
+            if (!WouldWitnessTheft(thief)) return;
 
             if (_state == EntityState.Pursuing)
             {
@@ -1191,13 +1197,54 @@ namespace Game.AI
             TransitionToPursuing(thief, data);
         }
 
+        /// <summary>
+        /// True when this brain would witness a theft by <paramref name="thief"/> right now: a state that polices thefts,
+        /// not incapacitated / unconscious, an active witness perception, a live non-hostile thief, and
+        /// <see cref="EntityPerception.CanSeeTheft"/>. Shared by the theft channel and the player's witness eye.
+        /// </summary>
+        public bool WouldWitnessTheft(FactionMember thief)
+        {
+            if (!PolicesTheftNow) return false;
+            if (!IsLive(thief)) return false;
+            // Hostiles don't police theft (their own hostile behaviour already applies).
+            if (_selfFactionMember.Faction != null && thief.Faction != null &&
+                _selfFactionMember.Faction.IsHostileTo(thief.Faction)) return false;
+            return _perception.CanSeeTheft(thief);
+        }
+
+        // State-only part of WouldWitnessTheft (no thief needed). _started: a brain whose setup failed stays out (its
+        // OnEnable still adds it to _active).
+        private bool PolicesTheftNow
+        {
+            get
+            {
+                if (!_started || _entityHealth == null || _selfFactionMember == null) return false;
+                if (_state != EntityState.Idle && _state != EntityState.Patrolling && _state != EntityState.Suspicious &&
+                    _state != EntityState.Watching && _state != EntityState.Pursuing && !IsInvestigating) return false;
+                if (_stance != null && _stance.IsIncapacitated) return false; // staggered / knocked down: misses the theft
+                if (_entityHealth.IsUnconscious) return false;
+                return PerceptionActive && _perception.CanWitness;
+            }
+        }
+
+        /// <summary>True when any enabled brain would witness a theft by <paramref name="thief"/> right now (the
+        /// player's witness eye, spec-pickpocket-core).</summary>
+        public static bool AnyWitnessSees(FactionMember thief)
+        {
+            if (!IsLive(thief)) return false;
+            for (int i = 0; i < _active.Count; i++)
+                if (_active[i] != null && _active[i].WouldWitnessTheft(thief)) return true;
+            return false;
+        }
+
         private void StartPursuitTimers(FactionMember thief, TheftCommittedData data, RestrictedArea area)
         {
             _currentTarget = thief;
             _pursuitArea = area;
             _pursuitTheftId = data.theftId;
             if (data.kind != TheftKind.Trespass && !_pursuitTheftIds.Contains(data.theftId)) _pursuitTheftIds.Add(data.theftId);
-            if ((data.kind == TheftKind.Item || data.kind == TheftKind.Container) && data.owner != null && _persistentID != null &&
+            if ((data.kind == TheftKind.Item || data.kind == TheftKind.Container) &&
+                data.owner != null && _persistentID != null &&
                 data.owner == _persistentID.Entity)
                 _pursuitOwnGoods = true;
             _pursuitKind = data.kind;
@@ -1246,6 +1293,119 @@ namespace Game.AI
             string line = barks != null ? barks.GetRandomLine(ref _lastFledBarkIndex) : null;
             if (!string.IsNullOrEmpty(line) && _onSpeechBubbleRequested != null)
                 RaiseSpeechBubble(line, StealthConfig.theftBubbleDuration, StealthConfig.theftAlertBubblePriority);
+        }
+
+        // --- Pickpocketing (spec-pickpocket-core) ---
+
+        /// <summary>
+        /// The mark's state for a pickpocket attempt: Asleep in its bed, Standing / Walking while Idle or Patrolling
+        /// (agent speed above <paramref name="walkingSpeed"/>), None otherwise (busy, alerted, glaring after a catch,
+        /// incapacitated, down or dead). Suspicion is the caller's check (<see cref="EntityPerception.IsSuspicious"/>).
+        /// </summary>
+        public PickpocketMarkState GetPickpocketMarkState(float walkingSpeed)
+        {
+            if (!_started || !isActiveAndEnabled || _state == EntityState.Dead) return PickpocketMarkState.None;
+            if (_entityHealth.IsDead || _entityHealth.IsUnconscious) return PickpocketMarkState.None;
+            if (_stance != null && _stance.IsIncapacitated) return PickpocketMarkState.None;
+            if (_state == EntityState.Sleeping) return PickpocketMarkState.Asleep;
+            if (_state != EntityState.Idle && _state != EntityState.Patrolling) return PickpocketMarkState.None;
+            if (_pickpocketGlareTarget != null && Time.time < _pickpocketGlareUntil) return PickpocketMarkState.None;
+            float speed = _agent != null && _agent.isActiveAndEnabled ? _agent.velocity.magnitude : 0f;
+            return speed > walkingSpeed ? PickpocketMarkState.Walking : PickpocketMarkState.Standing;
+        }
+
+        /// <summary>True when this NPC's own theft sight covers <paramref name="thief"/> right now (pickpocket gate and the
+        /// mid-attempt catch). No witness perception → false.</summary>
+        public bool SeesTheftBy(FactionMember thief) =>
+            PerceptionActive && _perception.CanWitness && IsLive(thief) && _perception.CanSeeTheft(thief);
+
+        /// <summary>
+        /// The player was caught pickpocketing this NPC (nothing taken). Friendly: a warning bark, nothing recorded.
+        /// Otherwise the catch is recorded; a sleeper wakes (<see cref="WakeByPlayer"/>), an awake mark scolds and glares.
+        /// A catch while an earlier one is still inside <see cref="PickpocketConfigSO.repeatWindowHours"/> starts a brawl
+        /// when this NPC can fight. Runtime only, like <see cref="TheftsWitnessed"/>.
+        /// </summary>
+        public void HandlePickpocketCaught(FactionMember thief, PickpocketConfigSO config)
+        {
+            if (!IsLive(thief) || _state == EntityState.Dead || _entityHealth.IsDead || _entityHealth.IsUnconscious) return;
+            bool asleep = _state == EntityState.Sleeping;
+            // A caught sleeper gets up (no trespass response here: the catch decides the reaction) and then reacts awake.
+            if (asleep)
+            {
+                ExitSleepPose(true);
+                StartWaitingForQuiet();
+                _currentTarget = null;
+                if (_perception != null) _perception.ResetPerception();
+                ResumeNonCombat();
+            }
+            if (PlayerRelationship.Of(_selfFactionMember) == RelationshipTier.Friendly)
+            {
+                CombatConfigSO combat = _entityHealth.CombatConfig;
+                if (combat != null) RaiseRelationshipBark(combat.friendlyWarnBarks, ref _lastWarnBarkIndex);
+                StartPickpocketGlare(thief, config);
+                GameLog.Info(TAG, $"{gameObject.name} (friendly) caught the player pickpocketing — let off");
+                return;
+            }
+
+            GameClock clock = GameClock.Active;
+            bool hasClock = clock != null;
+            double now = hasClock ? clock.Now : 0d;
+            float window = config != null ? config.repeatWindowHours : 0f;
+            int active = RestrictedAreaRules.ActiveWarnings(_pickpocketCatches, hasClock, now, _lastPickpocketCatchAt, window);
+            bool repeat = RestrictedAreaRules.ShouldFight(active, PICKPOCKET_CATCHES_BEFORE_FIGHT);
+            _pickpocketCatches = active + 1;
+            _lastPickpocketCatchAt = now;
+
+            if (repeat && StartBrawl(thief))
+            {
+                RaisePickpocketScold(config);
+                GameLog.Info(TAG, $"{gameObject.name} caught the player pickpocketing again — brawl");
+                return;
+            }
+            RaisePickpocketScold(config);
+            StartPickpocketGlare(thief, config);
+            GameLog.Info(TAG, $"{gameObject.name} caught the player pickpocketing (catch {_pickpocketCatches})");
+        }
+
+        private void RaisePickpocketScold(PickpocketConfigSO config)
+        {
+            WitnessProfileSO profile = _persistentID != null && _persistentID.Entity != null
+                ? _persistentID.Entity.WitnessProfile : null;
+            BarkSetSO set = profile != null ? profile.PickpocketScoldBarks : null;
+            string line = set != null ? set.GetRandomLine(ref _lastScoldBarkIndex) : null;
+            if (string.IsNullOrEmpty(line)) line = DEFAULT_SCOLD_LINE;
+            if (_onSpeechBubbleRequested == null) return;
+            float duration = config != null ? config.scoldBubbleDuration : StealthConfig.theftBubbleDuration;
+            RaiseSpeechBubble(line, duration, StealthConfig.theftAlertBubblePriority);
+        }
+
+        private void StartPickpocketGlare(FactionMember thief, PickpocketConfigSO config)
+        {
+            _pickpocketGlareTarget = thief;
+            _pickpocketGlareUntil = Time.time + (config != null ? config.scoldBubbleDuration : StealthConfig.theftBubbleDuration);
+        }
+
+        // Idle / Patrolling after a pickpocket catch: stand and face the thief until the glare ends. A detection (hostile,
+        // witness) ends it at once. True while glaring (the routine handler is skipped).
+        private bool TickPickpocketGlare()
+        {
+            if (_pickpocketGlareTarget == null) return false;
+            bool agentLive = _agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh;
+            // Release the agent first: whatever runs next (the routine, or a state a detection switches to) starts moving.
+            if (agentLive) _agent.isStopped = false;
+            if (Time.time >= _pickpocketGlareUntil || !IsLive(_pickpocketGlareTarget))
+            {
+                _pickpocketGlareTarget = null;
+                return false;
+            }
+            if (TryDetectFromNonCombat())
+            {
+                _pickpocketGlareTarget = null;
+                return true; // the detection handled this tick
+            }
+            if (agentLive) _agent.isStopped = true;
+            FacePoint(_pickpocketGlareTarget.Transform.position);
+            return true;
         }
 
         private void HandlePursuing()
@@ -1352,7 +1512,8 @@ namespace Game.AI
             BarkSetSO set = null;
             if (profile != null)
                 set = _pursuitKind == TheftKind.Trespass ? profile.TrespassScoldBarks
-                    : _pursuitKind == TheftKind.Item && profile.ItemTheftScoldBarks != null
+                    : (_pursuitKind == TheftKind.Item || _pursuitKind == TheftKind.Pickpocket) &&
+                      profile.ItemTheftScoldBarks != null
                         ? profile.ItemTheftScoldBarks
                         : profile.TheftScoldBarks;
             string line = set != null ? set.GetRandomLine(ref _lastScoldBarkIndex) : null;

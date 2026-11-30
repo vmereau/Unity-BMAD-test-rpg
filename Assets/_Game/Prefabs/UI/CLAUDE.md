@@ -19,6 +19,8 @@ UICanvas                 (Canvas + GraphicRaycaster + UIScreenManager — NO Can
 ├── Game                 (HUD — CanvasGroup + HudVisibilityUI; drawn AFTER Menus, i.e. on top of tabs)
 │   ├── AimSpreadRing    (own Canvas, AimSpreadRingGraphic + AimSpreadUI — bow accuracy ring, centred, before Crosshair; _playerCombat is a Player.prefab override)
 │   ├── Crosshair        (Image, raycastTarget off — it sat over the inventory grid)
+│   ├── WitnessEye       (own Canvas + CanvasGroup, WitnessEyeUI, child Eye Image — 64×40 at y −46 under the crosshair; _sense is a Player.prefab override)
+│   ├── PickpocketMeter  (own Canvas + CanvasGroup, PickpocketMeterUI — 380×92 at y −130: Panel, Title, Track → FillArea → Fill / Notch0–2 / Label0–2; _pickpocket is a Player.prefab override)
 │   ├── SpeechBubbleLayer   (stretch, own Canvas, SpeechBubbleUI — pools Prefabs/UI/SpeechBubble.prefab; before the prompt)
 │   ├── InteractionPrompt   (nested Prefabs/UI/InteractionPrompt.prefab — own Canvas + CanvasGroup)
 │   ├── ActionBar        (ActionBarUI → 6× ActionBarSlot)

@@ -36,6 +36,10 @@ namespace Game.NPC
         [Tooltip("Forced-dialogue line for item pickups. Null = falls back to _theftScoldBarks.")]
         [SerializeField] private BarkSetSO _itemTheftScoldBarks;
 
+        [Header("Pickpocket")]
+        [Tooltip("Speech bubble when this NPC catches the player with a hand in its pockets (spec-pickpocket-core). Null = falls back to _itemTheftScoldBarks, then _theftScoldBarks.")]
+        [SerializeField] private BarkSetSO _pickpocketScoldBarks;
+
         [Header("Trespass")]
         [Tooltip("Warning shouted in a speech bubble when an owner spots the player inside its restricted area. Null = falls back to _theftAlertBarks.")]
         [SerializeField] private BarkSetSO _trespassAlertBarks;
@@ -55,6 +59,8 @@ namespace Game.NPC
         public BarkSetSO TheftAlertBarks => _theftAlertBarks;
         public BarkSetSO TheftScoldBarks => _theftScoldBarks;
         public BarkSetSO ItemTheftScoldBarks => _itemTheftScoldBarks;
+        public BarkSetSO PickpocketScoldBarks =>
+            _pickpocketScoldBarks != null ? _pickpocketScoldBarks : _itemTheftScoldBarks != null ? _itemTheftScoldBarks : _theftScoldBarks;
         public BarkSetSO TrespassAlertBarks => _trespassAlertBarks != null ? _trespassAlertBarks : _theftAlertBarks;
         public BarkSetSO TrespassScoldBarks => _trespassScoldBarks != null ? _trespassScoldBarks : _theftScoldBarks;
         public BarkSetSO TrespassFledBarks => _trespassFledBarks;

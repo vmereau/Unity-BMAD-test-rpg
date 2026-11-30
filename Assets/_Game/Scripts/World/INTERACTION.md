@@ -78,6 +78,47 @@ without a theft (`OnContainerOpenRequested`); `OnLoadStarted` clears the whole l
 `GoldSystem` answer `OnStolenGoodsRequested` (`StolenGoodsRequest`: query or take, clamped to what is still carried).
 Consumers: `EntityBrain` theft return (`Scripts/AI/PERCEPTION.md` → Theft return).
 
+**`TheftIds.Next()`** — the one incident counter (reset on play), shared by `InteractionSystem.RaiseTheft` and
+`PlayerPickpocket`. **`IInteractable.IsIllegalAction`** (default false; `EntityPresence` declares it `virtual` so
+`NPCPresence` can override — a subclass member alone doesn't replace an interface default) is ORed into the focus
+`illegal` flag: red prompt / outline for a theft verb with no `Ownership` behind it.
+
+---
+
+## Pickpocketing (spec-pickpocket-core)
+
+- **Pockets:** the coins layer = the NPC's `GoldSystem` purse (its trade purse, taken whole) + any `GoldItemSO` stacks
+  in its inventory (coins the player paid it). Other items only through an optional `PickpocketPockets` on the NPC root
+  (`ItemSO` + `PocketDepth` Light / Heavy). Real holdings, no refill; NPC inventory and gold are saved, so a robbed mark
+  stays robbed. Purses: StartingTown workers 3–80 g, the four shop NPCs (Storekeeper, Blacksmith, Cook, KitchenHand) 500.
+  A mark with neither inventory nor purse never shows the prompt.
+- **Tier:** `PlayerPickpocket` publishes it to the static `PickpocketGate` (+ the config) on enable / `Start` /
+  `OnSkillLearned` / `OnLoadFinished` — `NPCPresence` never reads `PlayerSkills` (Locks rule). `Clear(publisher)` on disable
+  only clears what that instance published. Tier None unless config, skills, inventory, gold and the request channel are wired. Skills
+  `beginner_pickpocket` (coins + Light) / `expert_pickpocket` (+ Heavy, ×1.5 reach speed, earlier tell).
+- **Prompt** `Pickpocket` (`NPCPresence.CanPickpocket`, cached per frame, pure gate `PickpocketRules.CanPrompt`): player
+  sneaking + trained, mark alive / out of combat / not hostile, `EntityBrain.GetPickpocketMarkState` ≠ None (Idle /
+  Patrolling → Standing / Walking by agent speed, Sleeping → Asleep; None while glaring after a catch), not
+  `IsSuspicious`, flat distance ≤ `reach` 1.5 m, `EntityBrain.SeesTheftBy(player)` false (the mark's own theft sight,
+  so the eye and the gate agree), something reachable at the tier. Replaces Wake / Talk; E raises
+  `OnPickpocketRequested` (`PickpocketRequest.mark`), wired on `NPC_base Variant`.
+- **Attempt** (`PlayerPickpocket.Update`, scaled time): hold `Player.Interact`; steps = the non-empty reachable layers,
+  each at its **fixed depth** (coins 1, light 2, heavy 3 × `layerTime`, `PickpocketRules.ReachTime`) — an emptied purse
+  doesn't make the next layer cheaper, so one layer per attempt is no shortcut. Difficulty `D` = state base − DEX × 0.005
+  − Expert 0.15 (clamped); notice = lerp(2 s, 0.7 s, D), twitch `tellLead` before it (cue `Cue_PickpocketTwitch`; a long
+  frame is held on the twitch once, `AdvanceHold`). The notice wins over a release on the same frame. Release → take every
+  reached layer; held to the notice, the mark's sight turning on, or a sleeping mark waking → caught
+  (`EntityBrain.HandlePickpocketCaught`), nothing taken. Mark busy / gone, the player down / held / executing, the cursor
+  unlocked (tabs don't pause) or `OnLoadStarted` → dropped, nothing happens. Leaving reach or sneak = release. The attempt
+  is marked over before the take / catch runs (an exception can't re-resolve it). `D` 0 → one tap takes all. Pure rules +
+  `PickpocketRulesTests`.
+- **Take:** purse → player `GoldSystem.Add`; items → player `AddItems` (units that don't fit go back). One
+  `TheftCommitted` per stack, kind `Pickpocket`, owner = the mark (the purse is recorded as `config.goldItem` units) →
+  `StolenGoodsLedger`, bystanders chase and ask it back; the mark ignores incidents it owns. Result toast through
+  `OnTitledToast` ("PICKPOCKETED · NAME" / "50 coins, Rusty key"; "CAUGHT · NAME" / "Nothing taken").
+- Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`). Out of scope here: key-item consequence notes and
+  validator checks (part 2), teaching and per-NPC pocket content (part 3).
+
 ---
 
 ## Restricted areas (trespass)

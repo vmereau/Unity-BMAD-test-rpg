@@ -40,6 +40,8 @@ namespace Game.UI
         [SerializeField] private GameEventSO_Void _onLoadFinished;
         [Tooltip("Entry prefab with a QuestProgressToastUI (quest title, reason, XP line).")]
         [SerializeField] private QuestProgressToastUI _questToastPrefab;
+        [Tooltip("Two-line toasts (title + body) in the quest progress look, e.g. pickpocket results. Uses _questToastPrefab.")]
+        [SerializeField] private GameEventSO_TitledToast _onTitledToast;
 
         [Header("UI References")]
         [SerializeField] private RectTransform _container;
@@ -138,6 +140,7 @@ namespace Game.UI
             _onCombatNotification?.AddListener(Show);
             _onCraftingRefused?.AddListener(Show);
             _onQuestProgressed?.AddListener(HandleQuestProgressed);
+            _onTitledToast?.AddListener(HandleTitledToast);
             _onQuestStepRewarded?.AddListener(HandleQuestStepRewarded);
             _onLoadStarted?.AddListener(HandleLoadStarted);
             _onLoadFinished?.AddListener(HandleLoadFinished);
@@ -158,6 +161,7 @@ namespace Game.UI
             _onCombatNotification?.RemoveListener(Show);
             _onCraftingRefused?.RemoveListener(Show);
             _onQuestProgressed?.RemoveListener(HandleQuestProgressed);
+            _onTitledToast?.RemoveListener(HandleTitledToast);
             _onQuestStepRewarded?.RemoveListener(HandleQuestStepRewarded);
             _onLoadStarted?.RemoveListener(HandleLoadStarted);
             _onLoadFinished?.RemoveListener(HandleLoadFinished);
@@ -238,6 +242,29 @@ namespace Game.UI
             if (_xpShownFrame != Time.frameCount) _xpShownBudget = 0;
             _xpShownFrame = Time.frameCount;
             _xpShownBudget += data.xp;
+        }
+
+        // Title + body in the quest progress entry (XP line hidden); not a quest entry (Quest stays null). Same dedup as
+        // plain toasts: equal to the newest visible entry → restart its hold.
+        private void HandleTitledToast(TitledToast data)
+        {
+            if (_questToastPrefab == null || !gameObject.activeInHierarchy) return;
+            if (_questToastPrefab.GetComponent<QuestProgressToastUI>() == null) return; // never spawn a textless entry
+            string message = data.title + "\n" + data.body;
+            if (_active.Count > 0)
+            {
+                ActiveToast newest = _active[_active.Count - 1];
+                if (newest.Go != null && newest.Message == message)
+                {
+                    Restart(newest);
+                    return;
+                }
+            }
+            var toast = Spawn(_questToastPrefab.gameObject, message);
+            var entry = toast.Go.GetComponent<QuestProgressToastUI>();
+            if (entry == null) return;
+            entry.SetTexts(data.title, data.body);
+            entry.SetXp(string.Empty);
         }
 
         private ActiveToast FindQuestToast(QuestSO quest, int stepIndex)

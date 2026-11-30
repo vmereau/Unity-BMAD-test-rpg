@@ -1847,3 +1847,16 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **Step rewards can pay during a region reload** (pre-existing): facts set by the region before `FinishLoad`'s reseed
   raise `StepCompleted` against the stale snapshot and `PlayerRewards` pays gold / items / stats (XP is overwritten by
   the player restore). Ignore fact changes in `QuestEventsManager` while loading, or gate `PlayerRewards`.
+
+## From spec-pickpocket-core (2026-11-30)
+
+- **Given-back pickpocket goods go to the bystander, not the mark.** A bystander who catches the thief takes the goods
+  back through the shared theft-return flow (`EntityBrain` take request), which keeps them; for `TheftKind.Pickpocket` the
+  owner is the mark, so its purse / items should return to it (needs a per-instance owner ref on `TheftCommittedData`).
+  The bystander then carries coin items that can be pickpocketed once more. Ask First in the spec (confront / give-back flow).
+- **Pickpocket catches are runtime only:** a save + load wipes the 24 h repeat window (same as trespass warnings).
+- **Coin stacks move one unit at a time** (`PlayerPickpocket.TakeStack` → `TryConsume` / `AddItem` per unit, each raising
+  inventory / gold events). Fine for today's purses (gold is a `GoldSystem` balance); add a bulk remove if NPCs ever carry
+  large `GoldItemSO` stacks.
+- **The mark is matched by its `NPCEntity` asset** (`EntityBrain.HandleTheftCommitted`): NPCs sharing one asset would all
+  ignore each other's pickpocket incidents. Every StartingTown NPC has its own asset today.

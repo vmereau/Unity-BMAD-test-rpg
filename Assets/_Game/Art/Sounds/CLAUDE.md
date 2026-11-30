@@ -45,6 +45,15 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `QuestStarted` | 2.0 s | dark medieval fantasy quest start sting, low warm brass horn swell rising over a single deep soft war drum hit, solemn and mysterious, slow attack, short natural hall tail, no melody, no voice |
 | `QuestCompleted` | 2.5 s | dark medieval fantasy quest complete sting, warm brass horns and low strings rising into one resolved major chord, a soft deep drum hit at the start, proud but restrained, short natural hall tail, no voice |
 | `QuestFailed` | 2.0 s | dark medieval fantasy quest failed sting, low muted cello descending two notes into a dark minor drone, one dull muffled drum hit, somber and heavy, short natural hall tail, no voice |
+| `PickpocketTwitch` | 0.4 s | short tense warning sting for a stealth game, one sharp dry pluck of a low lute string with a quick tight wooden tick on top, sudden attack, ends abruptly, dark medieval, no melody, no voice, no reverb — a first, realistic "man stirring, intake of breath" prompt gave an unreadable result; this stylised sting reads as a warning |
+| `PickpocketTake` | 0.6 s | a few coins softly clinking inside a small leather purse lifted out of a pocket, muffled, close mic, dry, quiet |
+| `PickpocketCaught` | 0.6 s | a hand grabbed by the wrist, sharp cloth snap and leather creak, sudden, close mic, dry, no voice |
+
+Pickpocket cues (save as `pickpocket/SFX_Pickpocket<Kind>.mp3`, one take each, 2D like the quest stings, spec-pickpocket-core):
+raised by `PlayerPickpocket` — the twitch is the warning tell, so keep its attack instant (trim all leading silence).
+The first Take / Caught takes came with ~0.55 s of leading silence and Take was very quiet (peak 0.06); Twitch had 60 ms.
+All three cues use `SFX_Pickpocket<Kind>_Trim.wav` (onset-trimmed, normalised to peak 0.7, written from the `.mp3` in the editor); the
+`.mp3` stays as the source.
 
 Quest stings (save as `ui/quest/SFX_Quest<Kind>_<N>.mp3`, cues 2D, spec-quest-banner): played by `QuestBannerUI`
 when a banner appears. Exception to the 3–4 takes rule: the cue keeps **one** take (a banner sting should sound the

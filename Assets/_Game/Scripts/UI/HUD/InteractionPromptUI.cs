@@ -127,7 +127,8 @@ namespace Game.UI
             bool hasFocus = _target != null;
             bool hasExecute = UpdateExecuteRow(hasFocus);
 
-            if ((hasFocus || hasExecute) && CursorManager.IsLocked)
+            // A pickpocket attempt shows its own meter: the card fades out meanwhile (spec-pickpocket-core).
+            if ((hasFocus || hasExecute) && CursorManager.IsLocked && !Game.World.PickpocketGate.AttemptActive)
             {
                 Vector3 anchor;
                 if (hasFocus)

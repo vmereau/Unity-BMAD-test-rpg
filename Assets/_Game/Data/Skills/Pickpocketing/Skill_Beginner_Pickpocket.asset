@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f9a3ad43719f0e45a6caff71b3c83e9, type: 3}
+  m_Name: Skill_Beginner_Pickpocket
+  m_EditorClassIdentifier: Game::Game.Progression.SkillSO
+  _skillId: beginner_pickpocket
+  _displayName: Beginner Pickpocketing
+  _description: 'Light fingers and a steady breath: lifting a purse from someone who isn''t looking.'
+  _effectDescription: Lets you pickpocket coins and light items while sneaking behind someone.
+  _lpCost: 10
+  _statsRequirements:
+  - statType: 1
+    value: 15
+  _skillRequirements: []

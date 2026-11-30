@@ -106,6 +106,17 @@ strip Y before feeding it into blend trees or speed checks.
 ---
 
 
+## Pickpocketing — PlayerPickpocket / PlayerWitnessSense
+
+Both on the Player root (spec-pickpocket-core; flow: `Scripts/World/INTERACTION.md` → Pickpocketing).
+`PlayerPickpocket` is the player-side resolver: publishes the tier to `PickpocketGate`, answers `OnPickpocketRequested`,
+runs the hold / release attempt from `Update` (own `InputSystem_Actions`, `Player.Interact.IsPressed()`; aborts while
+dead / incapacitated / scripted hold / executing) and moves purse + items. `PlayerWitnessSense` checks
+`EntityBrain.AnyWitnessSees` every `eyeCheckInterval` while sneaking. Both expose read-only state polled by the HUD
+(`PickpocketMeterUI`, `WitnessEyeUI` — `Player.prefab` overrides on the nested `UICanvas`).
+
+---
+
 ## Camera
 
 `CameraController`, Cinemachine OTS rig, look-up / swim / aim rig writes, teleport warp and cursor lock: `CAMERA.md`.

@@ -17,6 +17,8 @@
 | `InteractableObject` | Generic scene interactable. |
 | `Ownership` | Owner marker on pickups / harvestables / containers / doors; `IsIllegal` drives theft (optional legal-while / legal-until facts) → `INTERACTION.md` |
 | `StolenGoodsTracker` | On `Player.prefab`; records each theft's goods in `StolenGoodsLedger` → `INTERACTION.md` |
+| `TheftIds` | **Static.** The one theft incident counter (`InteractionSystem`, `PlayerPickpocket`) → `INTERACTION.md` |
+| `PickpocketRules` / `PickpocketPockets` / `PickpocketGate` | Pickpocketing: pure rules, an NPC's reachable pockets (purse + marked items), the static tier / config gate → `INTERACTION.md` → Pickpocketing |
 | `RestrictedArea` / `RestrictedAreaRules` | Trespass zones (box shapes, owners, hours, warnings) + pure rules → `INTERACTION.md` |
 | `Harvestable` | Fixed world resource on layer Harvestable (9), never regrows → `INTERACTION.md` |
 | `ContainerSystem` / `ContainerInteractable` | Lootable container state + its interactable surface. Reads lock data from a sibling `Lockable` (optional). `ContainerSystem` calls `NotifyOpened()` once the window is open (past the lock gate) → `Opened` event. Optional `_takeOnly`: the window opens take-only, like corpse loot (no put) |

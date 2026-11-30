@@ -117,6 +117,11 @@
 - **`NPCPresence`** overrides `Interact()`: dead / unconscious → `base.Interact()` (loot, never dialogue); alive and out of
   combat → raises `_onDialogueRequested`; in combat → blocked. Prompt `"Loot"` / `"Talk"` / `""`;
   `CanInteract => IsLootable || IsAliveAndOutOfCombat`.
+- **Pickpocket prompt** (spec-pickpocket-core): while the player sneaks behind it, `CanPickpocket` turns the prompt into
+  `"Pickpocket"` (red, `IsIllegalAction`) instead of Wake / Talk and E raises `_onPickpocketRequested` (`OnPickpocketRequested`,
+  wired on `NPC_base Variant`; unwired = never pickpocketable). Gate, purse and flow: `Scripts/World/INTERACTION.md` →
+  Pickpocketing. An NPC's `GoldSystem` purse is both its trade wallet and its pickpocket coins — keep shopkeepers' purses
+  large enough to buy from the player.
 - **Wiring gotcha:** `_onLootRequested` must be wired on **both** `Entity_base.prefab` (monsters) and the NPC
   variant's own `NPCPresence` — the NPC variant removes the inherited base component, so the base wiring
   doesn't carry over (`Prefabs/Entities/CLAUDE.md`). Base loot behaviour: `Scripts/AI/CLAUDE.md` → EntityPresence loot.

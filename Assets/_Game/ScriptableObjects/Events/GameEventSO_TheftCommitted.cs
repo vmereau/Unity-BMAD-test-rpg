@@ -3,8 +3,10 @@ using UnityEngine;
 namespace Game.Core
 {
     /// <summary>What was stolen: drives the scold line (item pickups have their own variants). <c>Trespass</c> = an
-    /// owner caught the player inside its <c>RestrictedArea</c> (never raised on the theft channel — pursuit kind only).</summary>
-    public enum TheftKind { Other, Item, Container, Door, Trespass }
+    /// owner caught the player inside its <c>RestrictedArea</c> (never raised on the theft channel — pursuit kind only).
+    /// <c>Pickpocket</c> = items taken from an NPC's pockets (<c>PlayerPickpocket</c>, one incident per stack; the owner is
+    /// the mark, which ignores it — bystanders treat it like an item theft). Append only: values are serialized.</summary>
+    public enum TheftKind { Other, Item, Container, Door, Trespass, Pickpocket }
 
     [System.Serializable]
     public struct TheftCommittedData

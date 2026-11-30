@@ -22,6 +22,10 @@
 
 **Folder convention:** group skills by category in subfolders, e.g. `Skills/Lockpicking/`, `Skills/Combat/`.
 
+**Pickpocketing** (`Pickpocketing/`, spec-pickpocket-core): `Skill_Beginner_Pickpocket` (`beginner_pickpocket`, 10 LP,
+DEX 15) and `Skill_Expert_Pickpocket` (`expert_pickpocket`, 15 LP, DEX 30, requires Beginner). The ids are read through
+`PickpocketConfigSO.beginnerSkillId` / `expertSkillId` — rename both together. No teacher yet (Aldric, part 3).
+
 ---
 
 ## SkillCatalogSO

@@ -23,6 +23,8 @@
 | `HideHudWhileOpen` | On the root of each world screen that toggles its own GameObject (`ContainerUI`, `NPCTradeUI`, `CookingUI`; `_hud` → `Game`): registers in `OnEnable`, unregisters in `OnDisable`. **A new world screen opts in by adding this component** — no screen-type references in the HUD. Character tabs deliberately don't hide the HUD (action bar is a drag target). |
 | `NotificationToastUI` | Transient toast stack (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages, plus quest progress entries — see Notification toasts below |
 | `QuestProgressToastUI` | Text refs (quest / reason / XP) of one `QuestProgressToast.prefab` entry, filled by `NotificationToastUI` — see Quest progress toasts below |
+| `WitnessEyeUI` | Witness eye under the crosshair (spec-pickpocket-core): shown only while sneaking; open + torch when `PlayerWitnessSense.IsSeen`, shut + dim brass otherwise. **Polls** the sense in `LateUpdate` (continuous state, same exception as `AimSpreadUI`); hidden while the cursor is unlocked. `_sense` is a `Player.prefab` override. |
+| `PickpocketMeterUI` | Pickpocket reach meter in the quest-toast look — see Pickpocket meter below |
 | `QuestBannerUI` / `QuestBannerRules` | Centred quest started / completed / failed banner (`UICanvas/Game/QuestBanner`) with a sound per kind — see Quest banner below |
 
 ---
@@ -37,7 +39,9 @@
 - `GameEventSO_Void` — `OnPlayerInventoryChanged` (raised by the player `InventorySystem` after every successful mutation; consumed by `ActionBarUI` and the open `InventoryUI`)
 - `GameEventSO_Int` — `OnXPGained` / `OnLevelUp` (consumed by `NotificationToastUI` for toasts)
 - `GameEventSO_InteractionFocus` — `OnInteractionFocusChanged` (raised by `InteractionSystem` on focus or verb/name/legality change; payload `target` is a runtime scene `Component` ref, null = no focus; `illegal` = theft → red prompt — consumed by `InteractionPromptUI`)
-- `GameEventSO_TheftCommitted` — `OnTheftCommitted` (raised by `InteractionSystem` before an illegal interaction; consumed by `EntityBrain` witnesses — not by the HUD; theft alerts reach the HUD as speech bubbles)
+- `GameEventSO_TheftCommitted` — `OnTheftCommitted` (raised by `InteractionSystem` before an illegal interaction and by `PlayerPickpocket` per taken stack; consumed by `EntityBrain` witnesses — not by the HUD; theft alerts reach the HUD as speech bubbles)
+- `GameEventSO_TitledToast` — `OnTitledToast` (title + body; raised by `PlayerPickpocket`; consumed by `NotificationToastUI` → quest-progress-look entry)
+- `GameEventSO_PickpocketRequest` — `OnPickpocketRequested` (raised by `NPCPresence` on the Pickpocket prompt; consumed by `PlayerPickpocket` — not by the HUD)
 - `GameEventSO_SpeechBubbleRequest` — `OnSpeechBubbleRequested` (payload `speaker` runtime Transform + `text`, `duration` (≤ 0 = default 3 s), `priority`, `anchorHeight`; raised by `EntityBrain` witness warnings, theft alerts and knockout-loot taunts — consumed by `SpeechBubbleUI`)
 - `GameEventSO_String` — `OnLockUnlocked` (payload is the noun `"Door"`/`"Chest"`; raised by `DoorSystem` after `Unlock()`, and by `ContainerSystem` only on the **locked-container success path** — never for an already-unlocked container)
 - `GameEventSO_Int` / `GameEventSO_String` — `OnRewardGoldGained` / `OnRewardItemReceived` (raised by `PlayerRewards` when a `PlayerRewardSO` grants gold / items; reward-only — other gold changes have no toast)
@@ -137,6 +141,24 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 - `OnLoadStarted` drops the visible quest entries; quest progress events are ignored until `OnLoadFinished`.
 - Plain toasts (`NotificationToast.prefab`) have 0 px height in the stack, so several in one frame overlap
   (pre-existing, `deferred-work.md`).
+
+---
+
+## Pickpocket meter
+
+- spec-pickpocket-core. `UICanvas/Game/PickpocketMeter` (own Canvas, `CanvasGroup` fades in only while
+  `PlayerPickpocket.IsAttempting` and the cursor is locked; **polls** the player component in `LateUpdate`).
+- The track's length is the time until the mark notices (`NoticeTime`), so nothing is hidden: the torch fill is
+  `HoldTime / NoticeTime` (`Fill` anchorMax.x inside `FillArea`, the span between the `UI_ReachTrack` rules), and each
+  step's notch + label (Coins / Pouch / Deep) sits where that layer is reached (`StepTime × (i+1) / NoticeTime`), laid out
+  once per attempt; a notch past the notice is hidden (out of reach this time). Reached notch → torch; the twitch tints
+  fill, notches and track dried blood (the quest-failed colour).
+- Title "PICKPOCKET · NAME" (14 pt brass caps, spacing 6). Texts use **Truncate**: LiberationSans has no ellipsis glyph
+  (Ellipsis logs a warning and falls back).
+- `InteractionPromptUI` fades its card out while `PickpocketGate.AttemptActive`.
+- Results reach the toast stack through **`OnTitledToast`** (`GameEventSO_TitledToast`: title + body): `NotificationToastUI`
+  spawns `_questToastPrefab` with the XP line hidden (not a quest entry; same dedup as plain toasts). Any system can use it
+  for a two-line toast in the quest-progress look.
 
 ---
 

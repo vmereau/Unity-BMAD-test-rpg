@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 845724798c7071c48b3ceec4dc66e1ee, type: 3}
+  m_Name: PickpocketConfig
+  m_EditorClassIdentifier: Game::Game.World.PickpocketConfigSO
+  beginnerSkillId: beginner_pickpocket
+  expertSkillId: expert_pickpocket
+  goldItem: {fileID: 11400000, guid: 1e8d7573cd3ec884a8832b46342d91e9, type: 2}
+  reach: 1.5
+  walkingSpeed: 0.2
+  layerTime: 0.45
+  expertReachSpeed: 1.5
+  asleepDifficulty: 0.2
+  standingDifficulty: 0.35
+  walkingDifficulty: 0.6
+  dexterityPerPoint: 0.005
+  expertBonus: 0.15
+  maxNoticeTime: 2
+  minNoticeTime: 0.7
+  tellLead: 0.3
+  expertTellLead: 0.5
+  repeatWindowHours: 24
+  scoldBubbleDuration: 3
+  eyeCheckInterval: 0.15

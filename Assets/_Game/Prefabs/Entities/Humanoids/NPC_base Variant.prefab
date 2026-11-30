@@ -462,6 +462,7 @@ MonoBehaviour:
   _onDialogueCloseRequested: {fileID: 11400000, guid: 8a2b5e40d7331bf418092e0a81a0e36c, type: 2}
   _availableAfter: {fileID: 0}
   _talkOpeners: []
+  _onPickpocketRequested: {fileID: 11400000, guid: 57370ca5e18becb4ca4501e5a1d48a66, type: 2}
 --- !u!114 &4585579539212275391
 MonoBehaviour:
   m_ObjectHideFlags: 0

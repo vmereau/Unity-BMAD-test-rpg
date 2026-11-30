@@ -55,13 +55,8 @@ namespace Game.World
         private Ownership _focusedOwnership;
         private bool _focusedIllegal;
 
-        private static int s_nextTheftId;
-
         // Occlusion probe stops this short of the hit point (target resting on a floor).
         private const float OCCLUSION_BACKOFF = 0.05f;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetOnPlay() => s_nextTheftId = 0;
 
         public IInteractable CurrentInteractable { get; private set; }
 
@@ -176,7 +171,8 @@ namespace Game.World
             string targetName = InteractionFocus.ResolveName(best);
             // TryGetComponent only when the target changes.
             Ownership ownership = ReferenceEquals(best, _previousInteractable) ? _focusedOwnership : GetOwnership(best);
-            bool illegal = ownership != null && ownership.IsIllegal;
+            // An NPC's Pickpocket verb is a theft too (spec-pickpocket-core): red prompt / outline, no Ownership.
+            bool illegal = (ownership != null && ownership.IsIllegal) || (best != null && best.IsIllegalAction);
             if (InteractionFocus.HasFocusChanged(_previousInteractable, _focusedVerb, _focusedName, _focusedIllegal,
                                                  best, verb, targetName, illegal))
                 ApplyFocus(best, verb, targetName, illegal, ownership);
@@ -275,7 +271,7 @@ namespace Game.World
 
         private void RaiseTheft(Ownership ownership)
         {
-            int id = ++s_nextTheftId;
+            int id = TheftIds.Next();
             string objectName = InteractionFocus.ResolveName(CurrentInteractable);
             if (string.IsNullOrEmpty(objectName)) objectName = ownership.gameObject.name; // doors have no name tag
             string ownerName = ownership.Owner != null ? ownership.Owner.name : "nobody";

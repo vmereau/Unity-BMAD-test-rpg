@@ -9663,6 +9663,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 1
@@ -14306,6 +14310,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1490678545}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: TentMate
@@ -19948,6 +19956,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1712890818}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 55
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: QuarryOverseer
@@ -55988,6 +56000,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 960752167}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: FieldHand_Pim
@@ -77201,6 +77217,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2033728163}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: BarnWorker_Gerrit
@@ -96950,6 +96970,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1548072820}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 40
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 1
@@ -213257,6 +213281,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 2
@@ -217768,6 +217796,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 80
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: WarehouseManager
@@ -224538,6 +224570,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1915770426}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: BeatenWorker
@@ -228425,6 +228461,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1712890818}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 45
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: FarmReeve
@@ -253816,6 +253856,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 1
@@ -278479,6 +278523,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1031326559}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 1
@@ -281969,6 +282017,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1873973499}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: BarnGuard
@@ -313211,6 +313263,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 2
@@ -359053,6 +359109,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1548072820}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 2
@@ -411973,6 +412033,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1712890818}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: QuarryWorker
@@ -429986,6 +430050,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1712890818}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 35
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: LeadHunter
@@ -441827,6 +441895,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 1
@@ -447781,6 +447853,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1712890818}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 60
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: TimberBoss
@@ -498830,6 +498906,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: GateGuard

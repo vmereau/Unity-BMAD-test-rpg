@@ -29,6 +29,8 @@ namespace Game.World
         protected ICombatStateProvider _combatState;
         private EntityStance _stance;
         private InventorySystem _inventory;
+        /// <summary>This entity's inventory (null when it has none).</summary>
+        protected InventorySystem Inventory => _inventory;
 
         /// <summary>True when this entity has died (corpse remains in the scene as a loot target).</summary>
         protected bool IsDead => _entityHealth != null && _entityHealth.IsDead;
@@ -58,6 +60,10 @@ namespace Game.World
         // Base: only a corpse with loot is interactable. Alive base entities (and emptied corpses)
         // show name/HP UI but no `[E]` prompt because the name-tag scan (scan-2) ignores CanInteract.
         public virtual bool CanInteract => IsLootable;
+
+        /// <summary>See <see cref="IInteractable.IsIllegalAction"/>. Declared here so subclasses (NPCPresence's
+        /// Pickpocket) override it — a subclass member alone would not replace the interface default.</summary>
+        public virtual bool IsIllegalAction => false;
 
         protected virtual void Awake()
         {
