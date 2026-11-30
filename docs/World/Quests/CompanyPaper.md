@@ -1,7 +1,7 @@
 # Quest Spec — CompanyPaper
 
 > Template version: 1.1
-> Status: `ready`
+> Status: `implemented`
 > Spec path: `docs/World/Quests/CompanyPaper.md`
 > Design with `/quests:design`, build with `/quests:implement CompanyPaper`, check with `/quests:audit CompanyPaper`.
 
@@ -148,15 +148,21 @@ rewards:
 
 ## Implementation Checklist
 
-- [ ] Prerequisites P1–P2 shipped
-- [ ] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Paper_Accepted` / `_Given`,
+- [x] Prerequisites P1–P2 shipped (`spec-company-paper-lading-slips-desk`; the item's icon is still to make)
+- [x] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Paper_Accepted` / `_Given`,
   `QuestFact_CompanyPaper_Started` / `_Completed`
-- [ ] QuestSO created — `Assets/_Game/Data/Quests/CompanyPaper/Quest_CompanyPaper.asset`
-- [ ] Dialogue chains + memories created
-  - `Data/NPCs/StashOwner/Dialogues/Work/` (`Start_`, `Text_`, `Choice_StashOwner_Work`, `Text_StashOwner_Work_Yes`)
-  - `Data/NPCs/StashOwner/Dialogues/Paper/` (`Start_`, `Choice_StashOwner_Paper`, `Text_StashOwner_Paper_Given`)
-  - `Data/NPCs/StashOwner/Memories/Mem_StashOwner_Work`, `_Paper`
-- [ ] PlayerRewardSO assets created — `PlayerReward_CompanyPaper_Completed` (100 XP), `_PaperGiven` (15 gold)
-- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
-- [ ] Brann's `CLAUDE.md` Asset Reference updated (gang trust quests)
-- [ ] `quest_report CompanyPaper` shows no Error / Warning
+- [x] QuestSO created — `Assets/_Game/Data/Quests/CompanyPaper/Quest_CompanyPaper.asset` (no steps, 1 completed part,
+  3 failed parts)
+- [x] Dialogue chains + memories created
+  - `Data/NPCs/StashOwner/Dialogues/Work/` (`Start_StashOwner_Work`, `Text_StashOwner_Work`, `Choice_StashOwner_Work`,
+    `Text_StashOwner_Work_Yes`)
+  - `Data/NPCs/StashOwner/Dialogues/Paper/` (`Start_StashOwner_Paper`, `Choice_StashOwner_Paper`,
+    `Text_StashOwner_Paper_Given`; the hand-in row consumes `Item_LadingSlips`)
+  - `Data/NPCs/StashOwner/Memories/Mem_StashOwner_Work`, `_Paper` (synced into `NPC_StashOwner.memories`)
+- [x] PlayerRewardSO assets created — `Data/Rewards/PlayerReward_CompanyPaper_Completed` (100 XP, on
+  `QuestFact_CompanyPaper_Completed`), `_PaperGiven` (15 gold, on `DialogueFact_StashOwner_Paper_Given`); synced to
+  `Player.prefab`
+- [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
+- [x] Brann's `CLAUDE.md` Asset Reference updated (gang trust quests)
+- [x] `quest_report CompanyPaper` shows no Error / Warning (only Info V24: killing Brann leaves it open, as on most
+  quests); `quest_report audit`: no new issue, all 112 memories clean

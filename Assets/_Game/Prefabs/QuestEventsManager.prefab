@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.Quest.QuestEventsManager
   _quests:
+  - {fileID: 11400000, guid: b93d4ba92691e56438e8f8a7f757f228, type: 2}
   - {fileID: 11400000, guid: bc02814cf061bfb46ad01d07eaf67a24, type: 2}
   - {fileID: 11400000, guid: 718c2d235a98afe4d9d8e0db801cce29, type: 2}
   - {fileID: 11400000, guid: 721b96937fd01cd498f4f4712086dfe4, type: 2}

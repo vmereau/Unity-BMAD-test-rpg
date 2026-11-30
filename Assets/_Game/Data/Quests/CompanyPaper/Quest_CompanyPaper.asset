@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_CompanyPaper
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: CompanyPaper
+  title: Company Paper
+  description: 'Brann doesn''t hand out work that matters to strangers. First he wants a few blank bills of lading from Osgar Pruitt''s desk in the warehouse tally room: the Company''s mark at the top, nothing written under it, and nobody the wiser.'
+  startPart:
+    fact: {fileID: 11400000, guid: af01dfd565408fe4c8bb2cad6959d513, type: 2}
+    entry: Brann wants a few blank bills of lading from Osgar's desk in the tally room. Quietly.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 6c63d30e52202724cb080fcb3efbc6c9, type: 2}
+    entry: I brought Brann Osgar's paper. He knows my name now.
+  failedParts:
+  - fact: {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
+    entry: I showed Voss the tunnel. Brann won't take anything from my hands now.
+  - fact: {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
+    entry: I showed Voss the tunnel. Brann won't take anything from my hands now.
+  - fact: {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+    entry: I told Brann I'm with the Warden. The errand is off.
+  steps: []
