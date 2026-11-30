@@ -1,0 +1,265 @@
+# Quest Spec — GangNightRun
+
+> Template version: 1.1
+> Status: `ready`
+> Spec path: `docs/World/Quests/GangNightRun.md`
+> Design with `/quests:design`, build with `/quests:implement GangNightRun`, check with `/quests:audit GangNightRun`.
+
+Third and last gang trust quest (chain: `CompanyPaper` → `GatePayment` → `GangNightRun`), the gang side's answer to
+Osgar lending the cellar key. Only a player who carried Edwy's coin honestly (`DialogueFact_StashOwner_Gate_Clean`)
+is offered it. Brann hands over the gang's keys and sends the newcomer on a run: three bundles from the crate by the
+basement stairs, through the tunnel under the wilderness gate, into a crate in the warehouse cellar's side room,
+between 21:00 and 02:00 (at two the dock guard and Ketch settle the count). The barge takes the crate at dawn with the
+Company's own cargo. Brann then lets the player keep the keys, and the gang basement is no longer trespass for them:
+that is the access the chain earns.
+
+Walking the run sets the `SmugglersTunnel` route facts, so it also advances Voss's investigation ("Where the tunnel
+goes") and completes `WarehouseCellar` if they are running. Brann's old "I've been through your tunnel." topic closes
+once the run starts; its "with me or with the Warden?" question is asked in the run report instead (or in a follow-up
+topic when Voss's quest starts later).
+
+## Prerequisites (separate `gds-quick-dev` specs, before `/quests:implement`)
+
+| # | Need | Notes |
+|---|---|---|
+| P1 | **`ContainerPutFact`** (new component) | Sets a `WorldFact` once the container holds every listed item in at least its count, checked when the player puts something in (the reverse of `ContainerTakeFact`). Optional `_requiredFact`, read at the moment of the put (pull, so an `HourWindowFact` works). Quest Explorer setter support (`SceneFactSetters`), as for `ContainerTakeFact` / `ContainerOpenFact` |
+| P2 | **`RestrictedArea` legal-while** (code) | `_legalWhile` (ALL true) / `_legalUntil` (ANY true), as on `Ownership`: while legal, the player is not a trespasser there. `RA_GangBasement`: legal while `DialogueFact_StashOwner_Run_Accepted`, until `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` / `DialogueFact_StashOwner_Smuggling_Refused`. Permanent after the run (the access Brann grants). `RA_WarehouseCellar` stays restricted: the Company cellar is the run's risk |
+| P3 | **`Item_GangBundle`** (new item, **not** a quest item) | "An oilcloth bundle, tied and heavy. You didn't open it." A quest item can't be put into a container (`ItemSO.CanPlayerPart`), so the bundles are a normal item: not edible, `buyValue` / `sellValue` 0 (selling gains nothing). A player who drops or sells them can't stow the run until they get three back. World prefab can reuse a kit sack mesh; icon through `items:icon-prompt` |
+| P4 | **Run crates** (scene, `GangRun` hand-owned root) | `GangRun/RunCrate` in the gang basement by the stairs (clear of `BasementCrate` and the meeting spot), owned by Brann, `Ownership._legalWhile` = `QuestFact_GangNightRun_Started`, `_legalUntil` = `_Completed` / `_Failed`; **authored empty**, filled on `Run_Accepted` by a `FactSeizure` from hidden `GangRun/Load_Run` (3 × `Item_GangBundle`, done fact `WorldFact_GangRun_CrateFilled`), as `WarehouseInventory` P4b; `ContainerTakeFact` (`Item_GangBundle`) → `WorldFact_GangRun_GoodsTaken`. `GangRun/DropCrate` in the north half of the cellar side room (clear of `CellarEndTrigger` and the tunnel door), owned by Brann, put allowed; `ContainerPutFact` (3 × `Item_GangBundle`, `_requiredFact` = `HourWindowFact_Night_21_02`) → `WorldFact_GangRun_GoodsStowed`. On `DialogueFact_StashOwner_Run_Done` a `FactSeizure` empties `DropCrate` into hidden `GangRun/BargeHold` (done fact `WorldFact_GangRun_Shipped`): the goods have left |
+| P5 | **Check the Warehouse Guard's patrol** | `NpcPatrolRoutes/WarehouseGuard`: confirm the run is possible (the guard's route doesn't sit in the side room or block the passage at night). Being seen in the cellar is ordinary trespass, which is intended |
+
+---
+
+## Metadata
+
+| Field | Value |
+|---|---|
+| `questId` | `GangNightRun` (asset `Quest_GangNightRun`) |
+| `title` | Before the Count |
+| `description` | Brann's goods leave the camp as Company cargo. Tonight a run of them goes from the gang house basement, through the tunnel, into the crate in the warehouse cellar's side room, between nine and the second hour, before the count. Brann has given me the keys. |
+
+---
+
+## Facts
+
+### To create
+
+| Asset name | Type | Key / trigger |
+|---|---|---|
+| `DialogueFact_StashOwner_Run_Accepted` | `DialogueFact` | "I'll carry it." in `Choice_StashOwner_Run` (reward: `Key_GangBasement` + `Key_GangTunnel`) |
+| `DialogueFact_StashOwner_Run_Done` | `DialogueFact` | Start nodes `Start_StashOwner_RunReport` and `Start_StashOwner_RunReport_Voss` (both set it) |
+| `WorldFact_GangRun_CrateFilled` | `WorldFact` | `FactSeizure` done fact, the bundles moved into `RunCrate` (P4) |
+| `WorldFact_GangRun_GoodsTaken` | `WorldFact` | `ContainerTakeFact` on `RunCrate` (P4) |
+| `WorldFact_GangRun_GoodsStowed` | `WorldFact` | `ContainerPutFact` on `DropCrate`, 3 bundles, 21–02 (P1, P4) |
+| `WorldFact_GangRun_Shipped` | `WorldFact` | `FactSeizure` done fact, `DropCrate` emptied into `BargeHold` (P4) |
+| `HourWindowFact_Night_21_02` | `HourWindowFact` | 21 → 2 (before the count). Only `ContainerPutFact._requiredFact` reads it |
+| `QuestFact_GangNightRun_Started` / `_Completed` / `_Failed` | `QuestFact` | IsStarted / IsCompleted / IsFailed |
+
+### Already exists (reference only)
+
+| Asset name | Type | Where it lives |
+|---|---|---|
+| `DialogueFact_StashOwner_Gate_Clean` | `DialogueFact` | Created by `/quests:implement GatePayment` |
+| `WorldFact_Smuggling_TunnelWalked` | `WorldFact` | `TunnelWalkedTrigger` (SmugglersTunnel P4) |
+| `QuestFact_SmugglersTunnel_Started` | `QuestFact` | `Data/Facts/` |
+| `DialogueFact_StashOwner_Smuggling_Joined` / `_Refused` | `DialogueFact` | `Data/Facts/` (set again here by the shared side choice) |
+| `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` | `DialogueFact` | `Data/Facts/` |
+| `Key_GangBasement`, `Key_GangTunnel` | `KeyItemSO` | `Data/Items/Quest/` |
+| `Text_StashOwner_Tunnel_Joined` (+ `_2`), `Text_StashOwner_Tunnel_Refused` | dialogue nodes | `Data/NPCs/StashOwner/Dialogues/Tunnel/` (reused as the side choice's answers) |
+
+---
+
+## Quest Conditions
+
+```
+startPart:
+  fact:  DialogueFact_StashOwner_Run_Accepted
+  entry: "Brann has a run for the barge: from his basement, through the tunnel, into the Company's cellar before the count."
+
+completedParts:
+  - fact:  DialogueFact_StashOwner_Run_Done
+    entry: "The run went out with the Company's cargo, and Brann let me keep the keys. The gang's door is open to me now."
+
+failedParts:        # only before the report: completed wins once it is true
+  - fact:  DialogueFact_Warden_Smuggling_Reported
+    entry: "I showed Voss the tunnel. Brann won't be sending anything through it with me."
+  - fact:  DialogueFact_Warden_Smuggling_ReportedAll
+    entry: "I showed Voss the tunnel. Brann won't be sending anything through it with me."
+  - fact:  DialogueFact_StashOwner_Smuggling_Refused
+    entry: "I told Brann I'm with the Warden. The run is off."
+```
+
+---
+
+## Steps
+
+```
+steps:
+  - title: "Load up"
+    description: "The run is in the crate by the basement stairs."
+    parts:
+      - fact:  WorldFact_GangRun_GoodsTaken
+        entry: "I took the bundles from the crate by the basement stairs."
+
+  - title: "Under the gate"
+    description: "The tunnel runs from the basement under the wilderness gate to the Company's cellar."
+    parts:
+      - fact:  WorldFact_Smuggling_TunnelWalked
+        entry: "Through the tunnel, under the gate."
+    # Already true for a player who walked the tunnel before (investigation, lockpicks): the step shows done.
+
+  - title: "Into the Company's cargo"
+    description: "Stow the bundles in the crate in the cellar's side room between nine and two."
+    parts:
+      - fact:  WorldFact_GangRun_GoodsStowed
+        entry: "The bundles are in the side room's crate, ready for the barge."
+```
+
+Stowing by day doesn't count: take the bundles out and put them back after 21:00 (the put fact is checked on each
+put, against the crate's whole content). No timer, no fail for being late: the run waits for the next night.
+
+---
+
+## Quest Dependencies
+
+```
+reads:
+  - DialogueFact_StashOwner_Gate_Clean: unlocks Brann's "proper work" topic (honest GatePayment only)
+  - WorldFact_Smuggling_TunnelWalked: step 1 (SmugglersTunnel route fact)
+  - QuestFact_SmugglersTunnel_Started: picks the report variant that asks "with me or with the Warden?"
+read_by:
+  - SmugglersTunnel: append step "A friend in the gang" (part QuestFact_GangNightRun_Completed, entry "Brann trusts
+    me with his keys and his tunnel.") at the END (step index 5) so earlier QuestFact step indices hold; walking the run
+    also sets WorldFact_Smuggling_CellarEndFound / _TunnelWalked / _GangEndFound (steps 0–1, Voss's GateRoute)
+  - WarehouseCellar: completes on WorldFact_Smuggling_CellarEndFound, which the run sets
+  - RA_GangBasement legal-while (P2), RunCrate ownership legal-while (P4)
+edits:
+  - Mem_StashOwner_Tunnel ("I've been through your tunnel."): add QuestFact_GangNightRun_Started to its invalidation
+    (Brann sent the player through it himself; the side question moves to the run report / RunSide topic)
+  - docs/World/Quests/SmugglersTunnel.md: record the new step, the Tunnel memory edit and the chain row
+```
+
+---
+
+## NPC Involvement
+
+```
+npcs:
+  - npc: StashOwner (Brann, npc-003)
+    exists: true
+    folder: Assets/_Game/Data/NPCs/StashOwner/
+
+    memories:
+      - asset: Mem_StashOwner_Run
+        unlock:     [DialogueFact_StashOwner_Gate_Clean]
+        invalidate: [DialogueFact_StashOwner_Run_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        dialogue_topic: Run   # "Got proper work?"
+        dialogue:
+          - NPC: "Ten went out and ten arrived. Proper work, then. Under this house there's a basement, and under the basement there's a tunnel, and at the far end of the tunnel there's the Company's own cellar. You didn't hear that from me, and nobody will ever hear it from you."
+          - NPC (choice prompt): "There's a crate by the basement stairs with a run in it. Tonight, between nine and the second hour, you carry it through and stow it in the crate in the side room at the far end. The barge takes it at dawn with the Company's own, signed and counted. Will you carry it?"
+          - Player: "I'll carry it."  → Text_StashOwner_Run_Yes  [sets: DialogueFact_StashOwner_Run_Accepted]  (+ Key_GangBasement, Key_GangTunnel: PlayerRewardSO _itemRewards)
+          - Player: "Not this one."  → END
+          - NPC (Yes): "Two keys: the door behind the nets, and the tunnel at both ends. Ketch knows you're coming. Before two, mind. At two the counting starts, and whatever isn't in that crate by then isn't on the barge."
+
+      - asset: Mem_StashOwner_RunReport
+        unlock:     [DialogueFact_StashOwner_Run_Accepted, WorldFact_GangRun_GoodsStowed]
+        invalidate: [DialogueFact_StashOwner_Run_Done, QuestFact_SmugglersTunnel_Started, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        dialogue_topic: RunReport   # "The run's in the crate."
+        # Start node sets DialogueFact_StashOwner_Run_Done.
+        dialogue:
+          - NPC: "In the crate before two, and nobody came running. Good. The barge takes it at dawn, signed for by the Company. Keep the keys. My door's open to you, newcomer, and the tunnel with it. Don't make me regret it."
+
+      - asset: Mem_StashOwner_RunReport_Voss
+        unlock:     [DialogueFact_StashOwner_Run_Accepted, WorldFact_GangRun_GoodsStowed, QuestFact_SmugglersTunnel_Started]
+        invalidate: [DialogueFact_StashOwner_Run_Done, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        dialogue_topic: RunReport   # "The run's in the crate."
+        # Start node sets DialogueFact_StashOwner_Run_Done, then continues into the shared Choice_StashOwner_RunSide.
+        dialogue:
+          - NPC: "In the crate before two, and nobody came running. Good. Keep the keys."
+          - → Choice_StashOwner_RunSide
+
+      - asset: Mem_StashOwner_RunSide
+        unlock:     [QuestFact_GangNightRun_Completed, QuestFact_SmugglersTunnel_Started]
+        invalidate: [DialogueFact_StashOwner_Smuggling_Joined, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll]
+        dialogue_topic: RunSide   # "Voss has me asking about his cargo."
+        # Catches a player who finished the run before Voss assigned SmugglersTunnel, or left the report's choice.
+        dialogue:
+          - → Choice_StashOwner_RunSide
+
+        # Shared choice (both RunReport_Voss and RunSide lead here):
+          - NPC (choice prompt): "Now. Voss has had you asking about his cargo, I hear. So tell me, slowly: are you with me, or with the Warden?"
+          - Player: "I'm with you."  → Text_StashOwner_Tunnel_Joined (existing)  [sets: DialogueFact_StashOwner_Smuggling_Joined]  [requires: Mem_StashOwner_GateUndecided]
+          - Player: "I'm with the Warden."  → Text_StashOwner_Tunnel_Refused (existing)  [sets: DialogueFact_StashOwner_Smuggling_Refused]  [requires: Mem_StashOwner_GateUndecided]
+          - Player: "I told you already. I'm with you."  → Text_StashOwner_RunSide_Already  [requires: Mem_StashOwner_GateJoined]
+          - NPC (Already): "So you did. Then you know what to tell him."
+
+      - asset: Mem_StashOwner_GateUndecided   # gate memory, no start dialogue
+        unlock:     []
+        invalidate: [DialogueFact_StashOwner_Smuggling_Joined, DialogueFact_StashOwner_Smuggling_Refused]
+
+      - asset: Mem_StashOwner_GateJoined      # gate memory, no start dialogue
+        unlock:     [DialogueFact_StashOwner_Smuggling_Joined]
+        invalidate: []
+
+  - npc: GangDoorman (Ketch)
+    exists: true
+    folder: Assets/_Game/Data/NPCs/GangDoorman/
+
+    memories:
+      - asset: Mem_GangDoorman_Run
+        unlock:     [DialogueFact_StashOwner_Run_Accepted]
+        invalidate: [QuestFact_GangNightRun_Completed, QuestFact_GangNightRun_Failed]
+        dialogue_topic: Run   # "Brann sent me."
+        dialogue:
+          - NPC: "Brann said. Door's yours tonight. Crate by the stairs. Don't drop anything in the tunnel, it echoes."
+```
+
+Order cases for the side question:
+- Voss's quest running when the run is reported → `RunReport_Voss` asks it at once.
+- Voss's quest starts after the run → `RunSide` asks it.
+- The player already joined through the old Tunnel topic (before accepting the run) → only "I told you already." shows,
+  and `RunSide` stays closed (invalidated by `Joined`).
+- "I'm with the Warden." after the report completes nothing new here (the run is already completed); it plays out in
+  `SmugglersTunnel` (Brann's grudge, the Company ending).
+
+---
+
+## Rewards
+
+```
+rewards:
+  onStart: null
+  onStepCompleted: []
+  onCompleted:
+    xp: 150
+  onDialogue:         # PlayerRewardSO with RewardFactType = Dialogue
+    - fact: DialogueFact_StashOwner_Run_Accepted
+      items: [{item: Key_GangBasement, count: 1}, {item: Key_GangTunnel, count: 1}]
+    - fact: DialogueFact_StashOwner_Run_Done
+      gold: 30
+  onFailed: null
+```
+
+---
+
+## Implementation Checklist
+
+- [ ] Prerequisites P1–P5 shipped
+- [ ] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Run_Accepted` / `_Run_Done`,
+  `HourWindowFact_Night_21_02`, `QuestFact_GangNightRun_Started` / `_Completed` / `_Failed`; `Data/Quests/GangNightRun/`:
+  `WorldFact_GangRun_CrateFilled` / `_GoodsTaken` / `_GoodsStowed` / `_Shipped` (with P4)
+- [ ] QuestFacts wired into the P2 / P4 scene objects (`RA_GangBasement` legal-while, `RunCrate` ownership legal-while)
+- [ ] QuestSO created — `Assets/_Game/Data/Quests/GangNightRun/Quest_GangNightRun.asset`
+- [ ] Dialogue chains + memories created
+  - `Data/NPCs/StashOwner/Dialogues/Run/` (`Start_`, `Text_`, `Choice_StashOwner_Run`, `Text_StashOwner_Run_Yes`),
+    `Dialogues/RunReport/` (`Start_StashOwner_RunReport`, `Start_StashOwner_RunReport_Voss` + its text),
+    `Dialogues/RunSide/` (`Start_`, `Choice_StashOwner_RunSide`, `Text_StashOwner_RunSide_Already`)
+  - `Data/NPCs/StashOwner/Memories/Mem_StashOwner_Run`, `_RunReport`, `_RunReport_Voss`, `_RunSide`, `_GateUndecided`,
+    `_GateJoined`
+  - `Data/NPCs/GangDoorman/Dialogues/Run/`, `Memories/Mem_GangDoorman_Run`
+  - Edit: `Mem_StashOwner_Tunnel` invalidation += `QuestFact_GangNightRun_Started`
+- [ ] SmugglersTunnel step "A friend in the gang" appended (index 5) through Quest Explorer
+- [ ] PlayerRewardSO assets created — `PlayerReward_GangNightRun_Keys` (2 keys), `_Done` (30 gold), `_Completed` (150 XP)
+- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
+- [ ] Brann's and Ketch's `CLAUDE.md` Asset Reference updated; `SmugglersTunnel.md` records the edits
+- [ ] `quest_report GangNightRun` and `quest_report SmugglersTunnel` show no Error / Warning

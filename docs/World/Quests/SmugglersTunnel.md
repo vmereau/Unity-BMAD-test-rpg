@@ -26,7 +26,7 @@ warehouse keys) belongs to the Company trust quests, not to this spec.
 |---|---|---|
 | `SmugglersTunnel` (this spec) | Started by Voss. Tracks the discovery (both ends of the tunnel, the three accomplices) and the side the player picks | ready |
 | Company trust quests: `ManagersBottle` → `WarehouseInventory`, then `WarehouseCellar` | Earn Osgar Pruitt's (the warehouse clerk's) trust; Voss then sends the player to the cellar and Osgar lends `Key_WarehouseCellar` | designed (ready) |
-| Gang trust quests (1–2) | Earn Brann's trust (after `DialogueFact_StashOwner_VennSentYou`, or another way in) → a crate run through the tunnel with the gang keys | to design |
+| Gang trust quests: `CompanyPaper` → `GatePayment` → `GangNightRun` | Earn Brann's trust (open from the start): steal Osgar's lading slips, carry Edwy's coin (a skim closes the run), then the night run through the tunnel with the gang keys, kept afterwards. The run report asks "with me or with the Warden?" (replaces the Tunnel topic once the run starts). A Company ending (or `Refused`) closes them; a gang ending leaves Osgar's quests open | designed (ready) |
 
 All the ways in meet at the same physical triggers (cellar end, tunnel, gang end), so this quest doesn't care
 which route the player took:
@@ -201,7 +201,7 @@ steps:
     # Added by /quests:implement WarehouseCellar (2026-11-29), appended so earlier step indices hold.
 
 # DEFERRED step (add when the gang trust quest exists; its fact doesn't exist yet):
-#   - "A friend in the gang":     QuestFact_<GangTrustQuest>_Completed
+#   - "A friend in the gang":     QuestFact_GangNightRun_Completed   (designed: docs/World/Quests/GangNightRun.md)
 # Adding steps before the existing ones shifts QuestFact step indices: add them at the end, or edit through
 # Quest Explorer, which remaps them.
 ```

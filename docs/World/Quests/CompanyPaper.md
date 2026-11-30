@@ -1,0 +1,162 @@
+# Quest Spec — CompanyPaper
+
+> Template version: 1.1
+> Status: `ready`
+> Spec path: `docs/World/Quests/CompanyPaper.md`
+> Design with `/quests:design`, build with `/quests:implement CompanyPaper`, check with `/quests:audit CompanyPaper`.
+
+First of the gang trust quests (chain: `CompanyPaper` → `GatePayment` → `GangNightRun`), the gang side's answer to the
+Company trust quests (`ManagersBottle` → `WarehouseInventory`). Brann (npc-003) hands out nothing that matters to a
+stranger, so he starts with a small errand that tests the newcomer's hands: steal a few blank bills of lading from
+Osgar Pruitt's desk in the warehouse tally room. The gang's crates leave on the barge passing as Company cargo, and
+Company paper is how. Available from the start of the game (Brann's work topic needs no unlock), like Osgar's
+"Need a hand?". It plays against the Company side: the player robs the man whose trust the other chain earns.
+
+**Side rule (whole chain, decided 2026-11-30).** Siding with the Company in `SmugglersTunnel` (`Reported` /
+`ReportedAll`, or "I'm with the Warden." to Brann, `Refused`) closes every gang offer topic and fails the gang quest in
+progress; a completed one stays completed. The reverse is not true: siding with Brann leaves Osgar's Company quests
+(`ManagersBottle`, `WarehouseInventory`) open, because Osgar isn't in on the smuggling and knows nothing of it.
+
+## Prerequisites (separate `gds-quick-dev` specs, before `/quests:implement`)
+
+| # | Need | Notes |
+|---|---|---|
+| P1 | **`Item_LadingSlips`** (new quest item) (done, `spec-company-paper-lading-slips-desk`; icon pending) | `ItemSO` in `Data/Items/Quest/`, "Blank Bills of Lading": "Blank bills of lading, the Company's mark at the head." Quest item (can't be sold, dropped or put in a container), no world prefab, as `Item_DockTally`. Icon through `items:icon-prompt` |
+| P2 | **Osgar's desk container** (scene) (done, same spec) | `CompanyTrust/OsgarsDesk` at the tally desk (`Base_Container`, no chest model, sits on / in the desk of `TallyFurniture`), `PersistentID` + `SaveableObject`, `Ownership` owner `NPC_WarehouseManager` (Osgar), unlocked. Holds `Item_LadingSlips` ×1. Taking it is ordinary theft (witnesses, stolen mark). Windows: Osgar on the ramp 10–11 / 16–17, or asleep in the room 21–06 (`RA_Warehouse` restricted then). Keep clear of the strongbox and the bed (`Scenes/STARTING_TOWN.md` → Company trust) |
+
+---
+
+## Metadata
+
+| Field | Value |
+|---|---|
+| `questId` | `CompanyPaper` (asset `Quest_CompanyPaper`) |
+| `title` | Company Paper |
+| `description` | Brann doesn't hand out work that matters to strangers. First he wants a few blank bills of lading from Osgar Pruitt's desk in the warehouse tally room: the Company's mark at the top, nothing written under it, and nobody the wiser. |
+
+---
+
+## Facts
+
+### To create
+
+| Asset name | Type | Key / trigger |
+|---|---|---|
+| `DialogueFact_StashOwner_Paper_Accepted` | `DialogueFact` | "I'll get them." in `Choice_StashOwner_Work` |
+| `DialogueFact_StashOwner_Paper_Given` | `DialogueFact` | "Here's Osgar's paper." (hands over `Item_LadingSlips`) in `Choice_StashOwner_Paper` |
+| `QuestFact_CompanyPaper_Started` | `QuestFact` | IsStarted |
+| `QuestFact_CompanyPaper_Completed` | `QuestFact` | IsCompleted (unlocks `GatePayment`) |
+
+### Already exists (reference only)
+
+| Asset name | Type | Where it lives |
+|---|---|---|
+| `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` | `DialogueFact` | `Data/Facts/` (SmugglersTunnel, Company ending) |
+| `DialogueFact_StashOwner_Smuggling_Refused` | `DialogueFact` | `Data/Facts/` (SmugglersTunnel, "I'm with the Warden.") |
+
+---
+
+## Quest Conditions
+
+```
+startPart:
+  fact:  DialogueFact_StashOwner_Paper_Accepted
+  entry: "Brann wants a few blank bills of lading from Osgar's desk in the tally room. Quietly."
+
+completedParts:
+  - fact:  DialogueFact_StashOwner_Paper_Given
+    entry: "I brought Brann Osgar's paper. He knows my name now."
+
+failedParts:        # completed wins once it is true (QuestSO.IsFailed returns false when completed)
+  - fact:  DialogueFact_Warden_Smuggling_Reported
+    entry: "I showed Voss the tunnel. Brann won't take anything from my hands now."
+  - fact:  DialogueFact_Warden_Smuggling_ReportedAll
+    entry: "I showed Voss the tunnel. Brann won't take anything from my hands now."
+  - fact:  DialogueFact_StashOwner_Smuggling_Refused
+    entry: "I told Brann I'm with the Warden. The errand is off."
+```
+
+**Caught with the slips.** A witness who catches the thief takes stolen goods back (theft return or a knockout,
+`Scripts/AI/PERCEPTION.md`), quest items included, into the catcher's inventory. The slips can't go back into the desk,
+so the way to get them back is to loot the catcher. Accepted: stealing unseen is the errand.
+
+No steps: getting the slips has no fact of its own (they're in the inventory or they aren't), and the hand-in choice
+shows red while the player has none (as `ManagersBottle`).
+
+---
+
+## Quest Dependencies
+
+```
+reads:
+  - DialogueFact_Warden_Smuggling_Reported / _ReportedAll, DialogueFact_StashOwner_Smuggling_Refused: fail parts and
+    memory invalidations (Brann deals with nobody who sided with the Warden)
+read_by:
+  - GatePayment: Mem_StashOwner_Gate unlocks on QuestFact_CompanyPaper_Completed
+```
+
+---
+
+## NPC Involvement
+
+```
+npcs:
+  - npc: StashOwner (Brann, npc-003)
+    exists: true
+    folder: Assets/_Game/Data/NPCs/StashOwner/
+
+    memories:
+      - asset: Mem_StashOwner_Work
+        unlock:     []
+        invalidate: [DialogueFact_StashOwner_Paper_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        dialogue_topic: Work   # "Got any work for me?"
+        dialogue:
+          - NPC: "Everybody in this camp wants work from me, newcomer, and most of them I wouldn't trust to carry water. So something small first, and we'll see what your hands do."
+          - NPC (choice prompt): "Osgar Pruitt keeps the Company's paper in his desk in the tally room. Bills of lading, blank, the Company's mark at the top. I want a few. He stands on the ramp twice a day watching the barge, and he sleeps like a drunk, because he is one. Will you get them?"
+          - Player: "I'll get them."  → Text_StashOwner_Work_Yes  [sets: DialogueFact_StashOwner_Paper_Accepted]
+          - Player: "Not my business."  → END
+          - NPC (Yes): "Good. Paper, a handful, and nobody shouting about it. Don't bring me his ink-pot as well."
+
+      - asset: Mem_StashOwner_Paper
+        unlock:     [DialogueFact_StashOwner_Paper_Accepted]
+        invalidate: [DialogueFact_StashOwner_Paper_Given, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        dialogue_topic: Paper   # "About the Company paper."
+        dialogue:
+          - NPC (choice prompt): "Well? Paper, or excuses?"
+          - Player: "Here's Osgar's paper."  → Text_StashOwner_Paper_Given  [sets: DialogueFact_StashOwner_Paper_Given]  [requiredItem: Item_LadingSlips (consumed)]
+          - Player: "Not yet."  → END
+          - NPC (Given): "Blank, stamped, and nobody shouting about it. That's how it's done. Fifteen coin, and I'll remember your name. Come back when you want more."
+```
+
+---
+
+## Rewards
+
+```
+rewards:
+  onStart: null
+  onStepCompleted: []
+  onCompleted:
+    xp: 100
+  onDialogue:   # PlayerRewardSO with RewardFactType = Dialogue
+    - fact: DialogueFact_StashOwner_Paper_Given
+      gold: 15
+  onFailed: null
+```
+
+---
+
+## Implementation Checklist
+
+- [ ] Prerequisites P1–P2 shipped
+- [ ] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Paper_Accepted` / `_Given`,
+  `QuestFact_CompanyPaper_Started` / `_Completed`
+- [ ] QuestSO created — `Assets/_Game/Data/Quests/CompanyPaper/Quest_CompanyPaper.asset`
+- [ ] Dialogue chains + memories created
+  - `Data/NPCs/StashOwner/Dialogues/Work/` (`Start_`, `Text_`, `Choice_StashOwner_Work`, `Text_StashOwner_Work_Yes`)
+  - `Data/NPCs/StashOwner/Dialogues/Paper/` (`Start_`, `Choice_StashOwner_Paper`, `Text_StashOwner_Paper_Given`)
+  - `Data/NPCs/StashOwner/Memories/Mem_StashOwner_Work`, `_Paper`
+- [ ] PlayerRewardSO assets created — `PlayerReward_CompanyPaper_Completed` (100 XP), `_PaperGiven` (15 gold)
+- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
+- [ ] Brann's `CLAUDE.md` Asset Reference updated (gang trust quests)
+- [ ] `quest_report CompanyPaper` shows no Error / Warning
