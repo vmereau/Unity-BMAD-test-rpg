@@ -322,12 +322,20 @@ namespace Game.Editor.QuestExplorer
                             link.Owner != null ? link.Owner : fact, loc);
             }
 
-            var giver = SoleCompletionNpc(quest, index);
-            var killed = giver?.KilledFact;
-            if (killed != null && !(quest.failedParts?.Any(p => p.fact == killed) ?? false))
-                Add(issues, "V24", IssueSeverity.Info,
-                    $"Every completion goes through {QuestReferenceIndex.NpcDisplayName(giver)}'s dialogue, but '{killed.name}' is not a failed part — killing them leaves the quest started forever",
+            // V24 — the quest's NPC (its giver, or the one who takes every hand-in) dies and the quest stays open.
+            var giver = SoleStartNpc(quest, index);
+            var handIn = SoleCompletionNpc(quest, index);
+            foreach (var npc in new[] { giver, handIn }.Where(n => n != null).Distinct())
+            {
+                var killed = npc.KilledFact;
+                if (killed == null || (quest.failedParts?.Any(p => p.fact == killed) ?? false)) continue;
+                string role = npc == giver && npc == handIn ? "gives the quest and takes every hand-in"
+                            : npc == giver ? "gives the quest" : "takes every hand-in";
+                string effect = npc == handIn ? "killing them leaves the quest started forever" : "killing them doesn't fail it";
+                Add(issues, "V24", IssueSeverity.Warning,
+                    $"{QuestReferenceIndex.NpcDisplayName(npc)} {role}, but '{killed.name}' is not a failed part — {effect}",
                     quest, null);
+            }
         }
 
         // Readers that open or gate something, one per label. Closers (memory invalidations, legal-until) are left out:
@@ -348,6 +356,14 @@ namespace Game.Editor.QuestExplorer
 
         private static bool IsOwnPart(FactLink link, QuestSO quest) =>
             link.Source == FactLinkSource.QuestPart && link.Owner == quest;
+
+        // The one NPC whose dialogue sets the start fact (the quest giver), or null. Nodes no NPC plays are ignored.
+        private static NPCEntity SoleStartNpc(QuestSO quest, QuestReferenceIndex index)
+        {
+            if (!(quest.startPart.fact is DialogueFact fact)) return null;
+            var npcs = index.GetSetters(fact).Where(s => s.Npc != null).Select(s => s.Npc).Distinct().ToList();
+            return npcs.Count == 1 ? npcs[0] : null;
+        }
 
         // The one NPC whose dialogue sets every completed part (all DialogueFacts), or null. Nodes no NPC plays are ignored.
         private static NPCEntity SoleCompletionNpc(QuestSO quest, QuestReferenceIndex index)

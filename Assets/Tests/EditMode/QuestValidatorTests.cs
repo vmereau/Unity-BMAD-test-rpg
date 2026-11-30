@@ -504,10 +504,10 @@ namespace Tests.EditMode
             Assert.IsFalse(Validate().Any(i => i.Rule == "V23"));
         }
 
-        private KilledFact GiveGuardAKilledFact()
+        private KilledFact GiveAKilledFact(NPCEntity npc, string name)
         {
-            var killed = Make<KilledFact>("KilledFact_Guard").Init("guid-guard");
-            using (var so = new SerializedObject(_npc))
+            var killed = Make<KilledFact>(name).Init("guid-" + name);
+            using (var so = new SerializedObject(npc))
             {
                 so.FindProperty("_killedFact").objectReferenceValue = killed;
                 so.ApplyModifiedPropertiesWithoutUndo();
@@ -515,11 +515,29 @@ namespace Tests.EditMode
             return killed;
         }
 
+        private KilledFact GiveGuardAKilledFact() => GiveAKilledFact(_npc, "KilledFact_Guard");
+
+        // A second NPC whose start node sets a new DialogueFact; returns that fact.
+        private DialogueFact AddOtherNpc(out NPCEntity npc)
+        {
+            var node = Make<StartDialogueNode>();
+            var fact = Make<DialogueFact>("DialogueFact_Other").Init("Other");
+            node.dialogueFact = fact;
+            var memory = Make<NPCMemoryEntrySO>("Mem_Other");
+            memory.effects.startdialog = node;
+            npc = Make<NPCEntity>("NPC_Other");
+            npc.entityName = "Other";
+            npc.memories = new List<NPCMemoryEntrySO> { memory };
+            _sources.Npcs = new[] { _npc, npc };
+            return fact;
+        }
+
         [Test]
-        public void V24_GiverKillNotAFailedPart_IsInfo()
+        public void V24_GiverAndHandInKillNotAFailedPart_IsWarning()
         {
             GiveGuardAKilledFact();
-            StringAssert.Contains("Guard", Single(Validate(), "V24", IssueSeverity.Info).Message);
+            var issue = Single(Validate(), "V24", IssueSeverity.Warning);
+            StringAssert.Contains("Guard gives the quest and takes every hand-in", issue.Message);
         }
 
         [Test]
@@ -530,18 +548,30 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void V24_CompletionSetByAnotherNpc_IsFine()
+        public void V24_CompletionSplitBetweenNpcs_StillFlagsTheGiver()
         {
             GiveGuardAKilledFact();
-            var other = Make<StartDialogueNode>();
-            var lied = Make<DialogueFact>("DialogueFact_Other").Init("Other");
-            other.dialogueFact = lied;
-            var memory = Make<NPCMemoryEntrySO>("Mem_Other");
-            memory.effects.startdialog = other;
-            var npc = Make<NPCEntity>("NPC_Other");
-            npc.memories = new List<NPCMemoryEntrySO> { memory };
-            _sources.Npcs = new[] { _npc, npc };
-            _quest.completedParts.Add(Part(lied));
+            _quest.completedParts.Add(Part(AddOtherNpc(out _)));
+            StringAssert.Contains("Guard gives the quest,", Single(Validate(), "V24", IssueSeverity.Warning).Message);
+        }
+
+        [Test]
+        public void V24_HandInByAnotherNpc_FlagsTheHandInNpc()
+        {
+            var other = AddOtherNpc(out var otherNpc);
+            GiveAKilledFact(otherNpc, "KilledFact_Other");
+            _quest.completedParts.Clear();
+            _quest.completedParts.Add(Part(other));
+            StringAssert.Contains("Other takes every hand-in", Single(Validate(), "V24", IssueSeverity.Warning).Message);
+        }
+
+        [Test]
+        public void V24_StartSetBySeveralNpcs_HasNoGiver()
+        {
+            GiveGuardAKilledFact();
+            var other = AddOtherNpc(out var otherNpc);
+            ((StartDialogueNode)otherNpc.memories[0].effects.startdialog).dialogueFact = _quest.startPart.fact as DialogueFact;
+            _quest.completedParts.Add(Part(other)); // hand-ins split too
             Assert.IsFalse(Validate().Any(i => i.Rule == "V24"));
         }
 
