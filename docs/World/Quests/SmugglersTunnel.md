@@ -399,7 +399,9 @@ npcs:
     memories:
       - asset: Mem_GangDoorman_Greeting
         unlock:     []
-        invalidate: []
+        invalidate: [DialogueFact_StashOwner_Run_Accepted]
+        # Run_Accepted added by GangNightRun: Mem_GangDoorman_Greeting_Run takes over ("Nets. Drying. You know what's
+        # behind them. Don't say it out loud.")
         dialogue_topic: Greeting
         dialogue:
           - NPC: "Nets. Drying. Nothing to see. Brann's inside if you want him. If he wants you, he'll call."

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Mem_GangDoorman_Greeting
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
   unlockConditions: []
-  invalidationConditions: []
+  invalidationConditions:
+  - {fileID: 11400000, guid: 81aa2b88bacdd3c42ac4321db8bc6043, type: 2}
   effects:
     startdialog: {fileID: 11400000, guid: 0b92a74ab69e0f745ad557d49d77c632, type: 2}
