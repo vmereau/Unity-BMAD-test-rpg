@@ -11,7 +11,8 @@
 > `Prefabs/World/Cookhouse/CLAUDE.md`. The home yard's owned huts (Tam, Pim and Gerrit, Bren) and its rearranged
 > corners: `HOME_YARD_CONCEPTS.md`. The gang's house on the lake, its deck and pier, the wilderness gate, the basement
 > and the smuggling tunnel (captures, prompts, build brief, as built): `GANG_HOUSE_CONCEPTS.md`; its model and prefab
-> pipeline: `Prefabs/World/GangHouse/CLAUDE.md`.
+> pipeline: `Prefabs/World/GangHouse/CLAUDE.md`. The dock guard post by the compound gate (fenced yard, guardhouse,
+> store lean-to, cage; captures, prompts, build brief; not built yet): `GUARD_POST_CONCEPTS.md`.
 
 ---
 

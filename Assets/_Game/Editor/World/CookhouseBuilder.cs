@@ -49,8 +49,8 @@ namespace Game.Editor.World
         private const string STATION = "/CookingStation_Fireplace";
         private const string BED = CANTEEN + "/KitchenHandBed";
         private const string CART = "/Decor/SM_cartB_a1";
-        private const string COOK_NPC = "/Cook";
-        private const string KITCHEN_HAND_NPC = "/KitchenHand";
+        private const string COOK_NPC = "/NPCs/Workers/Cook";
+        private const string KITCHEN_HAND_NPC = "/NPCs/Workers/KitchenHand";
         private const string COOK_NIGHT = "/NpcRoutineSpots/Spot_Cook_Night";
         private const string AREAS = "/RestrictedAreas";
         // Every anchor the place command reads, with the number of values it needs: checked before anything changes.

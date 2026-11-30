@@ -304,7 +304,7 @@ and `charcoal-clamp` features of `layout.json`. Reference: `Art/Artworks/Startin
   the clamp and its charcoal feeds the forge.
 - `path-timberworks` is paint only, so moving it needs a terrain run. It leaves the wood road at x −30 and joins the fort
   road at z −10.5.
-- The forge shell is tool-owned, but Edric, `SmithingStation_Anvil`, `SM_Chimney_Segment`, the root `SM_WoodBench_01a`
+- The forge shell is tool-owned, but Edric, `SmithingStation_Anvil`, `SM_Chimney_Segment`, `SM_WoodBench_01a` (all under `Camp/Forge`, Edric under `NPCs/Company`)
   and `Spot_Blacksmith_Night` are hand-owned scene objects, so moving `forge` leaves them behind. Edric's day spot is his
   spawn position, because his day routine block has no spot. Keep the 1.4 m door at the room's west wall clear of props.
 - The store is built on the shared house shell, and the Storekeeper still stands outside it by his table.

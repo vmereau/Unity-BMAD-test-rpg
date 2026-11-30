@@ -1721,40 +1721,16 @@
       "id": "guard-post",
       "kind": "zone",
       "name": "Dock guard post",
-      "x": -30.5,
-      "z": 48.5,
-      "w": 8,
-      "d": 5,
-      "yaw": -43,
+      "x": -30.25,
+      "z": 48.75,
+      "w": 6.5,
+      "d": 3.8,
+      "yaw": 45,
       "art": [
         "docks-example-1",
         "docks-example-2"
       ],
-      "note": "Enterable guard house in the palisade corner by the compound gate, with lockup cage, tally shed and bell post. Yaw turns its front to the delivery road."
-    },
-    {
-      "id": "walkway-guard-post",
-      "kind": "road",
-      "name": "Guard post walkway",
-      "width": 1.2,
-      "art": [
-        "docks-example-2"
-      ],
-      "note": "Boards from the guard house ramp, round the gate lean-to, to the delivery road. Move the start if the ramp foot moves.",
-      "points": [
-        [
-          -36.3,
-          52.1
-        ],
-        [
-          -34.4,
-          52.7
-        ],
-        [
-          -34.2,
-          55.2
-        ]
-      ]
+      "note": "Fenced guard yard in the palisade corner by the compound gate: guardhouse with a store lean-to, cage, fire and mess, privy, sentry shelter at the gateway. The generated prefab (build_guard_post.py) stands here: pose and yaw must match its CENTRE / YAW."
     },
     {
       "id": "company-road",

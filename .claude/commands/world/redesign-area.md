@@ -5,9 +5,11 @@ argument-hint: <area, e.g. "canteen" or "the dock guard post"> [phase: survey | 
 
 Your task is to take one **area** of a scene (a building, a corner, a stretch of wall) from graybox to final look,
 through the workflow of the Area 1 art pass: `spec-area-1-home-yard-beauty-corner`, `-home-yard-pass-2`,
-`-warehouse-concept-pack` / `-warehouse-rebuild`, `-palisade-rebuild`, `-broken-stretch`, `-canteen-cookhouse`.
-Each of them **decided what the place is and holds, fixed its look with concept art painted over captures of the
-real site, then built it from kit props and script-built Blender models**, with the user judging at two pauses.
+`-warehouse-concept-pack` / `-warehouse-rebuild`, `-palisade-rebuild`, `-broken-stretch`, `-canteen-cookhouse`,
+`-guard-post-yard`. Each of them **decided what the place is and holds, fixed its look with concept art painted
+over captures of the real site, then built it from kit props and script-built Blender models**, with the user
+judging at two pauses. Since the guard post, a build is made of **pieces the user can move by hand** in the scene
+(Step 6 → Pieces): plan for that from the start, not as a rework after the second pause.
 
 Work through the steps in order and **stop at every HALT**. The work is one quick spec (`gds-quick-dev`) in two
 phases; this command supplies what goes in it. When `$ARGUMENTS` names a phase, check that the earlier phases are
@@ -30,6 +32,9 @@ Read in full (they are the source of truth; never restate them from memory):
   `CANTEEN_CONCEPTS.md` + `Prefabs/World/Cookhouse/CLAUDE.md` (a building with rooms and gameplay),
   `WAREHOUSE_CONCEPTS.md` + `Prefabs/World/Warehouse/CLAUDE.md` (a building fitted to rough ground),
   `BROKEN_STRETCH_CONCEPTS.md` (a dressed site owned by a tool), `PALISADE_CONCEPTS.md` (a long kit assembled by a tool)
+- the model for **a build made of movable pieces**, whatever the pipeline: `GUARD_POST_CONCEPTS.md`,
+  `Art/Environment/Camp/models/guard post/Source~/build_guard_post.py` (`Piece`, `GuardPost.piece` / `end_piece`),
+  `Editor/World/GuardPostBuilder.cs` (`BuildPiece`, `Place`) and `Tests/EditMode/GuardPostPrefabTests.cs`
 
 ## Step 1 — Pick the area and survey the site
 
@@ -80,16 +85,21 @@ the shape the precedents converged on:
   reachable without trespass, moved spots and beds still working); build quality and materials (`M_Camp_*` on kit
   textures, rules of `Camp/CLAUDE.md`, kit materials never edited, kit props size-checked); night lights with
   `ClockNightLight`; doorway / step sizes; on the NavMesh; lanes kept clear; ownership (which tool owns the root, run
-  order unchanged; one script as the only source of sizes); **two pauses** (after the concept pack, after the first
-  build is captured by day and at 23:00 in Play); rebake the NavMesh (`StartBakingSurfaces`, check for a
-  `... 1.asset`), save the scene.
+  order unchanged; one script as the only source of sizes **and of each piece's first pose**); **built as pieces the
+  user can move, turn or switch off by hand** (Step 6 → Pieces: a pose saved through the Hand Edits window wins over
+  the script's; gameplay objects follow the pieces as they stand in the scene; restricted areas are hand-owned once
+  built); **two pauses** (after the concept pack, after the first build is captured by day and at 23:00 in Play);
+  rebake the NavMesh (`StartBakingSurfaces`, check for a `... 1.asset`), save the scene.
 - **Ask First:** any image or Meshy generation (cost and plan first); moving a neighbour, flag, lane or waypoint;
   terrain changes outside the plot; a triangle budget (precedents: 40,000–60,000 for a building or site); anything
   restricted beyond what was agreed.
 - **Never:** what belongs to later specs (loot, locks, new NPC routines, dialogue, quests); other areas;
-  `generate_image` / OpenRouter; hand-placed art inside a tool-owned root; editing `hand-edits.json`.
+  `generate_image` / OpenRouter; hand-placed art inside a tool-owned root; editing `hand-edits.json` (the user saves
+  moves through the Hand Edits window).
 - **I/O matrix:** first run, rerun (same poses, no duplicates, no new assets), model or material missing (nothing
-  changes / graybox fallback, an error naming what is missing), the gameplay rows (trespass, station, routine).
+  changes / graybox fallback, an error naming what is missing), the gameplay rows (trespass, station, routine), and
+  the hand-edit rows: a piece moved by hand, then the place command rerun (the bed / spot / station follows it; an
+  edited restricted area is left as it is).
 - **Tasks:** phase 1 (captures, concepts doc, **pause**), phase 2 (Blender script, materials, builder / place
   command, tests, scene run + rebake + captures, **pause**, play test, docs).
 
@@ -147,8 +157,10 @@ numbered question from the images. Then choose the **build pipeline**, one of th
 | **Generated prefab as a tool's root** — as above, but the owning builder (Sites, Camp Edge) instantiates the prefab under the same root name; fitted to a ground capture (`Capture … Ground`) | A building inside a tool-owned root, on rough ground | `WarehouseBuilder`, warehouse |
 | **Parts-file layout or kit, assembled by the owning tool** — the script models only shaped pieces, each on its own pivot, and writes where each goes; the tool fits them to the ground on every run | Long or ground-following pieces, sites rebuilt by a tool | palisade, `BrokenStretchBuilder` |
 
-Present the decisions, the pipeline and anything the build will deviate from in the frozen text. Record the user's
-answer under the verdict log (*Decided by the user on <date>*). **HALT** until they agree.
+Whichever pipeline is chosen, the build is **split into pieces** (Step 6 → Pieces). Present the decisions, the
+pipeline, **the list of pieces** (what moves as one: a house with its interior, a lean-to, each fence run, a gateway,
+each yard element) and anything the build will deviate from in the frozen text. Record the user's answer under the
+verdict log (*Decided by the user on <date>*). **HALT** until they agree.
 
 ## Step 6 — Phase 2: the build
 
@@ -159,8 +171,35 @@ Follow the precedent's own `CLAUDE.md` pipeline. Rules all of them shared:
   restricted boxes, `centre`, triangle counts) and the `.blend` (result only; parts file before the `.blend`).
   Builders and tests read the parts file; any size written twice is listed in the prefab's `CLAUDE.md`.
   Reuse the warehouse script's helpers as a library (one wood) rather than copying them.
+- **Pieces: everything the user may want to move is its own object.** Copy the guard post (Step 0), not the older
+  single-mesh prefabs:
+  - *In the script,* every element is built inside `piece(name, world x, world z, yaw)` … `end_piece()`: modelled
+    round its own origin (on the ground where it stands; a house's origin on its floor), never merged into a shared
+    `Yard` / `Fence` mesh. Whatever is recorded meanwhile belongs to the piece: its meshes by part name (`Frame`,
+    `Walls`, `Roof`…, each with how it meets the bake: walk / Not Walkable / ignore), walk surfaces, colliders,
+    Not Walkable volumes, lanterns, lights and kit props, all in the piece's frame. Nothing is left outside a piece.
+    One piece = what must move as one (a house with its interior and hearth light; a lean-to; each fence run; a
+    gateway with its lantern; each yard element down to a stump). Two children of a piece never share a name (a
+    `Floor` mesh and a `Floor_Walk` box).
+  - *The parts file* lists `pieces` (name, position and yaw in the prefab's frame, meshes, the boxes, lights, goods)
+    plus the anchors. Give every anchor a gameplay object needs **in the frame of the piece it belongs to** (a bed in
+    the house's frame, a stand spot in the shelter's), not only in the world.
+  - *The builder* makes one object per piece under `<Root>/Pieces/<name>` with meshes, boxes, volumes and lights as
+    its children; kit props are added under their piece too, so a pot moves with its fire. The root holds `Pieces`
+    and nothing else.
+  - *The place command* reads the pieces **as they stand in the scene** (`piece.TransformPoint(anchor)`), so the
+    user reruns it after moving a house or a shelter and the bed, chest, station or spot follows.
+  - *Restricted areas* are hand-owned child boxes under `RestrictedAreas/RA_<Place>`: the command builds them from
+    the script's boxes **only when the area does not exist**, and a separate `Tools/World/Reset … Restricted Area`
+    rebuilds them on request. They do not follow a moved fence: say so.
+  - *In a tool-owned root* (Sites), a moved piece survives a run only through `Tools/World/Area 1 Hand Edits`
+    (Scan, tick `<Root>/Pieces/…`, Save). If `hand-edits.json` pins the old graybox root of the same name, the tool
+    seats the generated root again after applying the edits (`GuardPostBuilder.Seat`), and the stale rows are
+    listed for the user to untick. Never edit that file by hand.
+  - *The user's own additions* go under a hand-owned root outside the tool's (`Camp/<Place>`): create it, empty.
 - Wood, UVs, materials, export axes, kit props, kit lights, cloth: `Camp/CLAUDE.md`. Count triangles of kit props
-  before placing them in numbers.
+  before placing them in numbers: kit barrels (about 3,000 each), firewood stacks (6,000) and `SM_burlapSackA_a1`
+  (6,500) broke the guard post's budget; a modelled barrel or stack is a few hundred.
 - **Builders** validate everything (model, groups, materials, parts fields, scene anchors by rooted path) **before**
   changing anything; a bad input stops before saving or builds the graybox fallback, with an error naming what is
   missing. Reruns give the same poses with no duplicates and no new assets. They refuse in Play and Prefab Mode.
@@ -169,14 +208,22 @@ Follow the precedent's own `CLAUDE.md` pipeline. Rules all of them shared:
 - Ground cut by the place command → `Capture Area 1 Terrain Sculpt` (or the scene's capture) before any terrain run.
 - **Tests** (`Assets/Tests/EditMode/<Piece>PrefabTests.cs` or `<Piece>Tests.cs`): doorway sizes read from the parts
   file, walk surfaces, clear lanes / spots (collider reach, not pivots), restricted box inside its room, lights carry
-  `ClockNightLight`, malformed parts files refused without a throw.
+  `ClockNightLight`, malformed parts files refused without a throw; **every piece** stands where the parts file
+  says and carries its own meshes (with the right bake modifier), colliders and light as children; an anchor given
+  both in the world and in a piece's frame agrees with itself. The tests check the layout as the script builds it,
+  not a hand-moved one: say so in the prefab's `CLAUDE.md`.
 - In the scene: run the commands in the documented order, rebake, `read_console` (no errors, no kit-light warnings),
   then captures from **every view by day** and the night view(s) **at 23:00 in Play** (lights can only be judged in
   Play), saved to `Artworks/<…>/<Place>/built/<ID> <view name> built.png`. Report the triangle total.
 
-**HALT:** show the built captures beside the artworks, list every Ask First item the build ran into (budget, ground
-cut, a moved neighbour) and every deviation. Apply the user's hand edits back into the script if they moved things
-(as the broken stretch's shore group). Then the play test (`Editor/World/CLAUDE.md` → Play tests): walk every route,
+**HALT:** show the built captures beside the artworks (add a top-down capture: it shows spacing best), list every
+Ask First item the build ran into (budget, ground cut, a moved neighbour) and every deviation, and **tell the user
+how to adjust it themselves**: move, turn or switch off a piece under `<Root>/Pieces` (the piece, not a child) →
+rerun the place command → adjust the restricted boxes if a fence or a building moved → Hand Edits window (Scan,
+tick, Save) → rebake and save; add their own props under `Camp/<Place>`. A change they ask you to make goes into
+the script (its constants are the pieces' first poses), then script → prefab → tool run → place command → rebake.
+If the user changed the ground (flattened, sculpted), survey it again before moving anything and capture the
+sculpt. Then the play test (`Editor/World/CLAUDE.md` → Play tests): walk every route,
 push at walls and rails, gameplay rows of the matrix (trespass, station, NPC routine at its hours).
 
 ## Step 7 — Review and docs
@@ -184,8 +231,9 @@ push at walls and rails, gameplay rows of the matrix (trespass, station, NPC rou
 - Review through `gds-quick-dev`'s review step (blind hunter, edge-case hunter, acceptance auditor); patch, and log
   loopbacks you did not take for the user in the spec change log.
 - Docs: *As built* in the concepts doc (every difference from the artworks and the brief); a new
-  `Prefabs/World/<Piece>/CLAUDE.md` (pipeline table, frame and contract, what a rerun discards, known limits) when
-  there is a prefab; `Editor/World/CLAUDE.md` (the command, ownership, run order); the site file; folder
+  `Prefabs/World/<Piece>/CLAUDE.md` (pipeline table, frame and contract, the list of pieces and what each carries,
+  **how to move a piece by hand** and what does not follow on its own (the restricted area, anything tied between
+  two pieces, the ground), what a rerun discards, known limits) when there is a prefab; `Editor/World/CLAUDE.md` (the command, ownership, run order); the site file; folder
   `CLAUDE.md` files of moved NPCs or systems; the root `CLAUDE.md` folder index; `deferred-work.md` for what was left.
 - Spec change log: phase 1, artworks (who generated, credits), phase 2 deviations, user decisions at the pauses,
   review; files not named in a task line. Set `status: done`.

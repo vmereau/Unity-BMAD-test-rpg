@@ -597,9 +597,22 @@ namespace Game.Editor.World
             return true;
         }
 
+        /// <summary>A hand-placed rock (the object or a parent named SM_Rock*), never one inside Area1_Blockout.</summary>
+        private static bool IsCampRock(Transform t)
+        {
+            bool rock = false;
+            for (; t != null; t = t.parent)
+            {
+                if (t.name.StartsWith("Area1_Blockout", System.StringComparison.Ordinal)) return false;
+                rock |= t.name.StartsWith(ROCK_PREFIX, System.StringComparison.Ordinal);
+            }
+            return rock;
+        }
+
         /// <summary>
         /// The highest terrain or rock surface under a point; everything else (the building, props, people) is
-        /// ignored. Rocks are the active scene roots named SM_Rock*: a rock parented under a group is not seen.
+        /// ignored. Rocks are the camp's hand-placed SM_Rock* objects, alone or grouped under a folder, but never one
+        /// inside Area1_Blockout (Sites places rock prefabs there as blockers).
         /// </summary>
         private static bool TryGround(Vector3 from, out float height, out bool rock)
         {
@@ -607,7 +620,7 @@ namespace Game.Editor.World
             rock = false;
             foreach (RaycastHit hit in Physics.RaycastAll(from, Vector3.down, RAY_TOP * 2f, ~0, QueryTriggerInteraction.Ignore))
             {
-                bool isRock = hit.collider.transform.root.name.StartsWith(ROCK_PREFIX);
+                bool isRock = IsCampRock(hit.collider.transform);
                 if (!(isRock || hit.collider is TerrainCollider) || hit.point.y <= height) continue;
                 height = hit.point.y;
                 rock = isRock;

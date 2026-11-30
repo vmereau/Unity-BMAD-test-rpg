@@ -169,14 +169,14 @@ namespace Game.Editor.World
         private static readonly string[] FarmPaths = { "path-farm", "path-field-lane" };
         private const float FIELD_MIN_SIZE = 6f; // the fence gap and a few rows
 
-        private static readonly string[] WalkwayIds = { "walkway-canteen", "walkway-guard-post" };
+        private static readonly string[] WalkwayIds = { "walkway-canteen" };
         private const string TENT = "Assets/_Game/Prefabs/World/Tent_Graybox.prefab";
         private const float WAREHOUSE_MIN_WIDTH = 8f;  // doors, landing and hoist are laid out from the middle
         private const float WAREHOUSE_MIN_DEPTH = 4f;
         // The room and yard props are fitted to 8 x 5 m, so a size outside these stops the run.
-        private const float GUARD_POST_MIN_WIDTH = 7.8f;
+        private const float GUARD_POST_MIN_WIDTH = 6f;      // the generated post is 6.5 x 3.8 m; the graybox fallback fits from here up
         private const float GUARD_POST_MAX_WIDTH = 8.5f;
-        private const float GUARD_POST_MIN_DEPTH = 4.5f;
+        private const float GUARD_POST_MIN_DEPTH = 3.5f;
         private const float GUARD_POST_MAX_DEPTH = 6f;
         // The room is fitted to 9 x 6 m, so a size outside these stops the run.
         private const float GANG_HOUSE_MIN_WIDTH = 8.5f;
@@ -527,9 +527,22 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"{DockGateBuilder.PREFAB_PATH} not found: built the graybox dock gate instead. Run Tools/World/Build Dock Gate Prefab, then Sites again.");
                 Area1CampInterior.BuildGate(dockGateAt, DOCK_GATE_WIDTH, terrain, timber, dockGateRoot);
             }
-            Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(compoundGate), (float)compoundGate["width"], terrain, timber, NewRoot(root.transform, COMPOUND_GATE));
+            // The guard post root is the generated prefab (GuardPostBuilder), whose sentry shelter replaces the compound
+            // gate's lean-to. Without the prefab, or with a layout that moved the post, the graybox post and lean-to.
+            bool postSeated = GuardPostBuilder.CanSeat(Area1BlockoutBuilder.Position(guardPost), (float)guardPost["yaw"], out GuardPostBuilder.PostFacts postFacts, out string postProblem);
+            Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(compoundGate), (float)compoundGate["width"], terrain, timber, NewRoot(root.transform, COMPOUND_GATE), guardPost: !postSeated);
             Area1CampInterior.BuildStagingYard(Area1BlockoutBuilder.Position(features[STAGING_YARD_FEATURE]), terrain, timber, stone, NewRoot(root.transform, STAGING_YARD));
-            Area1CampInterior.BuildGuardPost(Area1BlockoutBuilder.Position(guardPost), (float)guardPost["w"], (float)guardPost["d"], (float)guardPost["yaw"], terrain, timber, stone, NewRoot(root.transform, GUARD_POST));
+            if (postSeated)
+            {
+                Transform post = NewRoot(root.transform, GUARD_POST, AssetDatabase.LoadAssetAtPath<GameObject>(GuardPostBuilder.PREFAB_PATH));
+                GuardPostBuilder.Seat(post, postFacts);
+                GuardPostBuilder.BuildGoods(post);
+            }
+            else
+            {
+                GameLog.Error(TAG, $"{postProblem}: built the graybox guard post instead.");
+                Area1CampInterior.BuildGuardPost(Area1BlockoutBuilder.Position(guardPost), (float)guardPost["w"], (float)guardPost["d"], (float)guardPost["yaw"], terrain, timber, stone, NewRoot(root.transform, GUARD_POST));
+            }
             Area1CampInterior.BuildWorkGangTents(Area1BlockoutBuilder.Position(features[WORK_GANG_FEATURE]), tent, terrain, stone, NewRoot(root.transform, WORK_GANG));
             Area1CampInterior.BuildLatrine(Area1BlockoutBuilder.Position(features[LATRINE_FEATURE]), terrain, timber, stone, NewRoot(root.transform, LATRINE));
             Transform timberworks = NewRoot(root.transform, TIMBER_YARD);
@@ -619,6 +632,8 @@ namespace Game.Editor.World
                 (!workerHandOwned || (path != Area1TentCamp.TENT_CAMP
                     && !path.StartsWith(Area1TentCamp.TENT_CAMP + "/", System.StringComparison.Ordinal)))
                 && Owns(path));
+            // A generated prefab's root stands where its parts file says, never where an edit saved for the graybox post put it.
+            if (postSeated) GuardPostBuilder.Seat(root.transform.Find(GUARD_POST), postFacts);
             if (workerPlots.Count > 0) Area1WorkerSettlement.Build(workerPlots, root.transform.Find(Area1TentCamp.TENT_CAMP), terrain, timber, canvas);
             EditorSceneManager.MarkSceneDirty(root.scene);
             GameLog.Info(TAG, "Done. Rebake the NavMesh.");

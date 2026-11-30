@@ -23,7 +23,7 @@
   trestle legs, padstones and rubble are modelled against the capture. Sites warns when the floor it computes is
   more than 5 cm from the height the model was fitted to.
 - The capture measures from the **scene root as it stands** (its position is the floor) and sees rocks only as
-  active scene roots named `SM_Rock*` (its log says how many points landed on rock). After a change that moves the
+  active hand-placed `SM_Rock*` objects outside `Area1_Blockout`, alone or grouped (`Environment/Rocks/...`) (its log says how many points landed on rock). After a change that moves the
   floor or the zone, run Sites first so the root is seated, then steps 1–3, then Sites again: its warning compares
   the root's position with the capture's (`Warehouse.json` → `floorWorldY`, `centre`).
 - Rerun from step 2 for any change of shape. A size is written **once**, in the script: the builder reads colliders,

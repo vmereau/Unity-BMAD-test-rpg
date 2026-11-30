@@ -85,6 +85,24 @@ sub-folders (e.g. `Assets/_Game/Scenes/Core.unity`). Edit `.unity` files directl
 The scene keeps the name `StartingTown` (`SceneLoader`, `GameConstants`, save data use it) but is the Company Encampment.
 New props sit under `Camp/<Zone>`. Design source: `docs/World/Areas/area-001-company-encampment.md`.
 
+### Scene hierarchy (top level)
+
+| Root | Holds |
+|------|-------|
+| `Environment` | `Water_Volume`, `Global Lighting`, `PlayerSpawnPoint`, `Harvestables`, `Rocks/{NorthShore, WarehouseShore, EastBank}` (the hand-placed `SM_Rock*`) |
+| `Camp/<Zone>` | Hand-placed camp dressing: `CompanyHouse`, `CompanyYard`, `Forge`, `CanteenYard`, `WallRun`, `Quayside`, `Lakeside`, `WorkerBeds`, `InnerFence`, `Canteen`, `CampCentre`, `GuardPost` |
+| `Outskirts/<Zone>` | Dressing outside the palisade: `EastPaddock`, `EastBarricade`, `SouthWestCamp` |
+| `NPCs/{Company, Workers, Gang}` | Every camp NPC instance (`Cook_LockpickStock` sits beside the Cook) |
+| `Enemies` | `CaveSpiders`, `Bandit` |
+| `Quests` | `HiddenStashQuest`, `SealedPassage`, `TitheBarnShortfall`, `WarehouseInventory`, `CompanyTrust`, `WorkSiteManagers` |
+
+**Kept at the top level on purpose** (tools find them there, don't fold them away): `Terrain_StartingArea`,
+`Area1_Blockout`, `Decor` (`/Decor/SM_cartB_a1`), `ArrivalSequence`, `SmugglersTunnel`, `RestrictedAreas`,
+`NpcRoutineSpots`, `NpcPatrolRoutes`, `TollGates`, `CookingStation_Fireplace`, and every `SM_Barricade_*` (Sites and
+`Place Area 1 Gang House` scan the scene's top level for them). Moving an NPC means updating the absolute paths in
+`CookhouseBuilder` (`/NPCs/Workers/Cook`, `/NPCs/Workers/KitchenHand`) and `GuardPostBuilder` (`/NPCs/Company/DockGuard`).
+Relative `GameObject.Find("Parent/Child")` paths (e.g. `WorkSiteManagers/QuarryWorker`) still resolve under a folder.
+
 | Zone | Where (x, z) | Notes |
 |------|--------------|-------|
 | `CompanyHouse` | Outcrop y≈10, (0..30, −33..−45) | Hall + flags; `House` (lockable, door faces the camp) is the Warden's office; ramp on the north side |
@@ -103,8 +121,8 @@ New props sit under `Camp/<Zone>`. Design source: `docs/World/Areas/area-001-com
 | `Area1_Blockout/Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave` | Remote | Same tool; see `STARTING_TOWN.md` → Remote sites |
 | `RestrictedAreas` | Scene root (hand-owned) | `RA_Warehouse` / `RA_WarehouseCellar` / `RA_Docks` / `RA_CookhouseStore` volumes; guard waypoints under `NpcPatrolRoutes/<NPC>`, routine spots under `NpcRoutineSpots`. Keep all three out of `Area1_Blockout`; see `STARTING_TOWN.md` → Restricted areas |
 
-Other hand-owned scene roots (no tool touches them): `WorkSiteManagers`, `SealedPassage`, `HiddenStashQuest`,
-`ArrivalSequence`, `CompanyTrust`, `WarehouseInventory`, `Camp/CampCentre/StageKit` (the stage's deck) — see `STARTING_TOWN.md`.
+Other hand-owned scene objects (no tool touches them): `Quests/WorkSiteManagers`, `Quests/SealedPassage`,
+`Quests/HiddenStashQuest`, `ArrivalSequence`, `CompanyTrust`, `WarehouseInventory`, `Camp/CampCentre/StageKit` (the stage's deck) — see `STARTING_TOWN.md`.
 
 Enemies live outside the basin: spiders in and at the mouth of the tutorial cave near (85, −45), bandit patrol around
 (−110, 30). They aren't tool-owned: a Sites run leaves them alone, and moving a site doesn't move them.

@@ -222,7 +222,7 @@ gets a wall of logs assembled from the palisade kit (`Art/Environment/Camp/model
 - **A part moved by hand is reset by the next Camp Edge run.** Put the new place in the script, or save it as a hand
   edit (a saved part stops following the ground).
 - The log radii in the script are copied from `build_palisade.py`: change both together.
-- **Rocks count as ground** only when they are the camp's hand-placed `SM_Rock*` objects outside `Area1_Blockout`
+- **Rocks count as ground** only when they are the camp's hand-placed `SM_Rock*` objects (grouped under `Environment/Rocks`) outside `Area1_Blockout`
   (`IsCampRock`): a scan builds a second copy of every tool root, so anything else under a ray would differ between
   a scan and a run.
 - **It writes no asset**, so a hand-edit scan runs it (without logging). Without the model, a usable parts file (a
