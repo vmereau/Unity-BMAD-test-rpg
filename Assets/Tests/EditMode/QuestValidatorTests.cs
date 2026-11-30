@@ -469,6 +469,25 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void V23_EverySetterTopicClosedByTheFact_IsFine()
+        {
+            AddGuardSetter(CompletionFact);
+            foreach (var memory in _npc.memories.Where(m => m.name != "Mem_Offer"))
+                memory.invalidationConditions = new Fact[] { CompletionFact };
+            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V23"));
+        }
+
+        [Test]
+        public void V23_OneSetterTopicNotClosedByTheFact_IsWarning()
+        {
+            AddGuardSetter(CompletionFact);
+            _npc.memories.Single(m => m.name == "Mem_Reward").invalidationConditions = new Fact[] { CompletionFact };
+            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
+            Single(Validate(), "V23", IssueSeverity.Warning);
+        }
+
+        [Test]
         public void V23_SecondSetterOnNoNpc_IsFine()
         {
             var orphan = Make<StartDialogueNode>();

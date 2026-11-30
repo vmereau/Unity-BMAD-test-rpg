@@ -309,8 +309,12 @@ namespace Game.Editor.QuestExplorer
             {
                 if (!(part.fact is DialogueFact fact) || !rewardChecked.Add(fact)) continue;
                 // Nodes no NPC plays (V4) can't fire, so they don't count.
-                int setterCount = index.GetSetters(fact).Count(s => s.Npc != null);
+                var npcSetters = index.GetSetters(fact).Where(s => s.Npc != null).ToList();
+                int setterCount = npcSetters.Count;
                 if (setterCount < 2) continue;
+                // Every setter in a topic the fact itself closes: the first one to fire shuts all of them (stored
+                // fact), so it pays once — e.g. an early hand-in at the offer next to the usual hand-in topic.
+                if (npcSetters.All(s => ClosedByOwnFact(s, fact))) continue;
                 foreach (var link in index.GetReaders(fact))
                     if (link.Source == FactLinkSource.PlayerReward)
                         Add(issues, "V23", IssueSeverity.Warning,
@@ -335,6 +339,10 @@ namespace Game.Editor.QuestExplorer
                                && l.Source != FactLinkSource.AreaLegalUntil
                                && !IsOwnPart(l, quest))
                    .GroupBy(l => l.Label).Select(g => g.First());
+
+        private static bool ClosedByOwnFact(FactLink setter, Fact fact) =>
+            setter.Memory != null && setter.Memory.invalidationConditions != null
+                                  && System.Array.IndexOf(setter.Memory.invalidationConditions, fact) >= 0;
 
         private static string ReaderList(List<FactLink> links) => string.Join(", ", links.Select(l => l.Label));
 

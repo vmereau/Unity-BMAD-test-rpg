@@ -110,7 +110,8 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   for every outcome (V21 Info); an IsFailed `QuestFact` read while the quest has no failed parts is never true
   (V22 Warning). Both skip **closers** (memory invalidations, `Ownership._legalUntil`, `RestrictedArea._legalUntil`): closing on any ending is
   normal, and a closer that never fires does no harm — `Ownership`'s tooltip recommends Completed + Failed there; a dialogue-fact reward whose fact has ≥2
-  setters pays again (V23 Warning, `PlayerRewards` has no once-only guard); every completion set by one NPC's
+  setters pays again (V23 Warning, `PlayerRewards` has no once-only guard; skipped when every setter's memory lists the
+  fact in its invalidations, since the first to fire closes them all, e.g. CompanyPaper's early hand-in at the offer); every completion set by one NPC's
   dialogue while that NPC's `KilledFact` is not a failed part leaves the quest open forever if they die (V24 Info;
   it fires on most quests, so `quest_report audit` folds it into one summary line).
   Per-outcome rewards go on the completed parts' facts (SealedPassage, WarehouseInventory).
