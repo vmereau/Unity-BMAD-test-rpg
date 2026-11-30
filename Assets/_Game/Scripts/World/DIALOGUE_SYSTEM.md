@@ -37,9 +37,13 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
   it is unequipped first, after the gold check (`ChoiceItemRules.Locate`, `ChoiceItemRulesTests`).
 - A `ChoiceOption.requiredCategory` choice instead opens `_giveItemUI` (`SelectChoice` returns false, nothing
   applied); `CompleteGiveChoice(choice, node, item)` re-checks the item, pays the gold, moves one unit into the NPC's
-  `InventorySystem` and runs the shared choice tail (`ApplyChoice`: seen, fact, signal, next node; chain end →
+  `InventorySystem` and runs the shared choice tail (`ApplyChoice`: seen, fact, `extraFacts`, signal, next node; chain end →
   `DialogueUI.RestoreTopics`).
 - `hideWhenMissing` choices are filtered out in `AdvanceToNode` (`HasChoiceGoods`).
+- `ChoiceOption.extraFacts` (spec-dialogue-choice-extra-facts): more `DialogueFact`s the same answer establishes,
+  recorded in `ApplyChoice` right after `dialogueFact` (so on `SelectChoice` and `CompleteGiveChoice`, never on a
+  refused choice). An empty / Missing slot is skipped with a warning. Teaching choices inherit the field but don't
+  apply it (nor their `dialogueFact`).
 
 ---
 

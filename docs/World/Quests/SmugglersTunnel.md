@@ -115,7 +115,7 @@ No fail state. Killing an accomplice only removes his evidence path.
 | `WorldFact_Smuggling_MeetingSeen` | `WorldFact` | Hour- and NPC-gated `WorldFactTrigger` in the basement, 02–03, doorman + Dock Guard there (P4) |
 | `DialogueFact_DockGuard_Smuggling_Named` | `DialogueFact` | Any evidence choice in `Choice_DockGuard_Smuggling` |
 | `DialogueFact_GateGuard_Smuggling_Named` | `DialogueFact` | Any evidence choice in `Choice_GateGuard_Smuggling` |
-| `DialogueFact_GangDoorman_Smuggling_Named` | `DialogueFact` | Any evidence choice in `Choice_GangDoorman_Smuggling` |
+| `DialogueFact_GangDoorman_Smuggling_Named` | `DialogueFact` | Any evidence choice in `Choice_GangDoorman_Smuggling`; Brann's "I'll carry it." in `Choice_StashOwner_Run` (`extraFacts`, GangNightRun: accepting the run names Ketch) |
 | `DialogueFact_StashOwner_Smuggling_Joined` | `DialogueFact` | "I'm with you." in `Choice_StashOwner_Tunnel` |
 | `DialogueFact_StashOwner_Smuggling_Refused` | `DialogueFact` | "I'm with the Warden." in `Choice_StashOwner_Tunnel` |
 | `DialogueFact_Warden_Smuggling_ReportedAll` | `DialogueFact` | Full report choice (route + three names) in `Choice_Warden_SmugglingReport` |
@@ -410,7 +410,8 @@ npcs:
         unlock:     [QuestFact_SmugglersTunnel_Started]
         invalidate: [DialogueFact_GangDoorman_Smuggling_Named, DialogueFact_StashOwner_Smuggling_Joined, QuestFact_SmugglersTunnel_Completed, DialogueFact_StashOwner_Run_Accepted]
         # DialogueFact_StashOwner_Run_Accepted added by GangNightRun: Brann has sent the player through the door, so
-        # Ketch no longer denies it. Ketch can then no longer be named here (no ReportedAll through him).
+        # Ketch no longer denies it. Brann's "I'll carry it." also sets DialogueFact_GangDoorman_Smuggling_Named
+        # (ChoiceOption.extraFacts): accepting the run names Ketch for step 3 and Voss's report-all option.
         dialogue_topic: Smuggling   # "What's behind the nets?"
         dialogue:
           - NPC: "Wall. Behind the nets there's a wall. Walls are dull."

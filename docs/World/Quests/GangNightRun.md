@@ -46,7 +46,7 @@ topic when Voss's quest starts later).
 
 | Asset name | Type | Key / trigger |
 |---|---|---|
-| `DialogueFact_StashOwner_Run_Accepted` | `DialogueFact` | "I'll carry it." in `Choice_StashOwner_Run` (reward: `Key_GangBasement` + `Key_GangTunnel`) |
+| `DialogueFact_StashOwner_Run_Accepted` | `DialogueFact` | "I'll carry it." in `Choice_StashOwner_Run` (its `extraFacts` also sets `DialogueFact_GangDoorman_Smuggling_Named`) (reward: `Key_GangBasement` + `Key_GangTunnel`) |
 | `DialogueFact_StashOwner_Run_Done` | `DialogueFact` | Start nodes `Start_StashOwner_RunReport` and `Start_StashOwner_RunReport_Voss` (both set it) |
 | `WorldFact_GangRun_CrateFilled` | `WorldFact` | `FactSeizure` done fact, the bundles moved into `RunCrate` (P4) |
 | `WorldFact_GangRun_GoodsTaken` | `WorldFact` | `ContainerTakeFact` on `RunCrate` (P4) |
@@ -161,7 +161,7 @@ npcs:
         dialogue:
           - NPC: "Ten went out and ten arrived. Proper work, then. Under this house there's a basement, and under the basement there's a tunnel, and at the far end of the tunnel there's the Company's own cellar. You didn't hear that from me, and nobody will ever hear it from you."
           - NPC (choice prompt): "There's a crate by the basement stairs with a run in it. Tonight, between nine and the second hour, you carry it through and stow it in the crate in the side room at the far end. The barge takes it at dawn with the Company's own, signed and counted. Will you carry it?"
-          - Player: "I'll carry it."  → Text_StashOwner_Run_Yes  [sets: DialogueFact_StashOwner_Run_Accepted]  (+ Key_GangBasement, Key_GangTunnel: PlayerRewardSO _itemRewards)
+          - Player: "I'll carry it."  → Text_StashOwner_Run_Yes  [sets: DialogueFact_StashOwner_Run_Accepted, extraFacts: DialogueFact_GangDoorman_Smuggling_Named (the player knows Ketch now)]  (+ Key_GangBasement, Key_GangTunnel: PlayerRewardSO _itemRewards)
           - Player: "Not this one."  → END
           - NPC (Yes): "Two keys: the door behind the nets, and the tunnel at both ends. Ketch knows you're coming. Before two, mind. At two the counting starts, and whatever isn't in that crate by then isn't on the barge."
 

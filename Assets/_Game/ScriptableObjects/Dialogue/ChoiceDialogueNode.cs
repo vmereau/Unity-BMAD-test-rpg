@@ -15,6 +15,10 @@ namespace Game.Dialogue
         public DialogueNode nextNode;
         [Tooltip("Fact asset used to track and check played state in WorldStateManager. Null = not tracked.")]
         public DialogueFact dialogueFact;
+        [Tooltip("More facts this answer establishes, recorded together with dialogueFact when the choice is picked " +
+                 "(e.g. accepting Brann's run also means the player knows Ketch). Empty = none; an empty slot is skipped. " +
+                 "Not applied on teaching choices.")]
+        public DialogueFact[] extraFacts = System.Array.Empty<DialogueFact>();
         [Tooltip("Gold the player pays the NPC when picking this choice (coins go into the NPC's inventory). 0 = free. " +
                  "The button shows the cost and is disabled while the player can't afford it.")]
         [Min(0)] public int goldCost;

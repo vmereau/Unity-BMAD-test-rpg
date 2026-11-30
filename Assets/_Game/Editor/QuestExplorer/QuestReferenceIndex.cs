@@ -316,13 +316,28 @@ namespace Game.Editor.QuestExplorer
                 if (options == null) continue;
                 foreach (var option in options)
                 {
-                    if (option?.dialogueFact == null) continue;
-                    AddLink(_setters, new FactLink
+                    if (option == null) continue;
+                    string label = $"{prefix} › {node.name} › Choice '{Shorten(option.text)}'";
+                    if (option.dialogueFact != null)
+                        AddLink(_setters, new FactLink
+                        {
+                            Fact = option.dialogueFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.ChoiceOption,
+                            Owner = node, Npc = owner?.npc, Memory = owner?.memory, Label = label
+                        });
+                    // extraFacts: recorded with dialogueFact by DialogueSystem.ApplyChoice, so the same choice sets them,
+                    // once each. Teaching choices never apply them (ApplyTeachChoice), so they set nothing there.
+                    if (option.extraFacts == null || node is TeachChoiceDialogueNode) continue;
+                    for (int i = 0; i < option.extraFacts.Length; i++)
                     {
-                        Fact = option.dialogueFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.ChoiceOption,
-                        Owner = node, Npc = owner?.npc, Memory = owner?.memory,
-                        Label = $"{prefix} › {node.name} › Choice '{Shorten(option.text)}'"
-                    });
+                        var extra = option.extraFacts[i];
+                        if (extra == null || extra == option.dialogueFact
+                            || System.Array.IndexOf(option.extraFacts, extra) < i) continue;
+                        AddLink(_setters, new FactLink
+                        {
+                            Fact = extra, Kind = FactLinkKind.Setter, Source = FactLinkSource.ChoiceOption,
+                            Owner = node, Npc = owner?.npc, Memory = owner?.memory, Label = label
+                        });
+                    }
                 }
             }
         }

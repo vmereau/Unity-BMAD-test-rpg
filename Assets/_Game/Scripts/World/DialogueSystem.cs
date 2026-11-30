@@ -392,7 +392,7 @@ namespace Game.World
 
         /// <summary>
         /// Called by DialogueUI when the player selects a regular choice option.
-        /// Marks the choice seen, records its dialogueFact as played (if assigned), then advances the chain.
+        /// Marks the choice seen, records its dialogueFact and extraFacts as played (if assigned), then advances the chain.
         /// <paramref name="node"/> = the choice node that offered it (null = not tracked as seen).
         /// </summary>
         /// <returns>False when the choice wasn't applied (null, its gold cost could not be paid or its required item
@@ -420,7 +420,7 @@ namespace Game.World
 
         /// <summary>
         /// Called by the Give window when the player confirms <paramref name="item"/> for a category choice: re-checks the
-        /// item, pays the gold, moves one unit to the NPC's inventory, then applies the choice (seen, fact, signal, next
+        /// item, pays the gold, moves one unit to the NPC's inventory, then applies the choice (seen, facts, signal, next
         /// node). A choice that ends the chain returns the dialogue to its topic list.
         /// </summary>
         /// <returns>False when the dialogue was closed meanwhile or the item can no longer be given.</returns>
@@ -464,7 +464,7 @@ namespace Game.World
             return false;
         }
 
-        // Shared tail of a picked choice: seen state, dialogueFact, signal, then the next node (or topic completion).
+        // Shared tail of a picked choice: seen state, dialogueFact, extraFacts, signal, then the next node (or topic completion).
         private void ApplyChoice(ChoiceOption choice, ChoiceDialogueNode node)
         {
             if (node != null)
@@ -475,6 +475,8 @@ namespace Game.World
                 WorldStateManager.Instance.SetDialoguePlayed(choice.dialogueFact);
                 GameLog.Info(TAG, $"Choice '{choice.text}' marked as played via fact '{choice.dialogueFact}'");
             }
+
+            RecordExtraFacts(choice);
 
             if (choice.signal != null)
             {
@@ -488,6 +490,31 @@ namespace Game.World
                 AdvanceToNode(choice.nextNode);
             else
                 NotifyTopicCompleted();
+        }
+
+        // ChoiceOption.extraFacts: more facts the same answer establishes. An empty / Missing slot is skipped with a warning;
+        // a repeat of dialogueFact or of an earlier slot is skipped silently (every write raises OnDialoguePlayed, and a
+        // dialogue-fact reward would pay again).
+        private void RecordExtraFacts(ChoiceOption choice)
+        {
+            if (choice.extraFacts == null || choice.extraFacts.Length == 0) return;
+            if (WorldStateManager.Instance == null)
+            {
+                GameLog.Warn(TAG, $"WorldStateManager unavailable — choice '{choice.text}' extra facts not recorded");
+                return;
+            }
+            for (int i = 0; i < choice.extraFacts.Length; i++)
+            {
+                var fact = choice.extraFacts[i];
+                if (fact == null)
+                {
+                    GameLog.Warn(TAG, $"Choice '{choice.text}' has an empty extra fact slot — skipped");
+                    continue;
+                }
+                if (fact == choice.dialogueFact || System.Array.IndexOf(choice.extraFacts, fact) < i) continue;
+                WorldStateManager.Instance.SetDialoguePlayed(fact);
+                GameLog.Info(TAG, $"Choice '{choice.text}' also records fact '{fact}'");
+            }
         }
 
         /// <summary>True when the player holds at least one item of <paramref name="category"/> (a ChoiceOption.requiredCategory).</summary>

@@ -20,6 +20,8 @@ MonoBehaviour:
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: a626f16c947a1d6439fd02123aa86015, type: 2}
     dialogueFact: {fileID: 11400000, guid: 81aa2b88bacdd3c42ac4321db8bc6043, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
@@ -30,6 +32,7 @@ MonoBehaviour:
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0

@@ -1820,3 +1820,15 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   `FactSeizure` has no allowlist mode.
 - **Brann dying after the stow** leaves `Run_Done` unreachable (quest never completes, `Shipped` never set); the crates
   go free through his KilledFact.
+
+## From spec-dialogue-choice-extra-facts (2026-11-30)
+
+- **Teaching choices' `dialogueFact` is indexed as a setter but never applied** (`ApplyTeachChoice` ignores it; the
+  teach drawer hides it). Pre-existing; the new `extraFacts` are already skipped for teach nodes. Skip it in
+  `QuestReferenceIndex.MapDialogueSetters` too, or apply it in `ApplyTeachChoice`.
+- **Dev saves made between baeebdf7 and this change** with `DialogueFact_StashOwner_Run_Accepted` true lack
+  `DialogueFact_GangDoorman_Smuggling_Named`, and Ketch's topic that sets it is closed: toggle the fact in Quest Explorer
+  for such a save.
+- **The inspector's "+" on `ChoiceDialogueNode.choices` copies the last choice**, `extraFacts` included (folded, easy to
+  miss). Unity behaviour, as for `dialogueFact` / `nextNode`.
+

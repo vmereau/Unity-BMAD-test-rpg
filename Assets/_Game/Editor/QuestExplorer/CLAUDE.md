@@ -114,6 +114,8 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   dialogue while that NPC's `KilledFact` is not a failed part leaves the quest open forever if they die (V24 Info;
   it fires on most quests, so `quest_report audit` folds it into one summary line).
   Per-outcome rewards go on the completed parts' facts (SealedPassage, WarehouseInventory).
+- A choice's `extraFacts` are indexed as `ChoiceOption` setters with the same owner / NPC / memory / label as its
+  `dialogueFact` (a slot repeating `dialogueFact` is not a second setter), so V3 / V23 count them like it.
 - `ChoiceOption.requiredMemory` must be in the **owning NPC's** `memories` list (runtime checks only that
   NPC's active memories), or the choice never shows (V17).
 - Memory condition rows capture array indices: after an edit the row is disabled until the debounced

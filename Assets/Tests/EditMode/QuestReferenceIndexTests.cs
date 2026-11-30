@@ -233,6 +233,60 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void ChoiceExtraFacts_AreSettersOfTheSameChoice()
+        {
+            var main = Make<DialogueFact>().Init("Accepted");
+            var extra = Make<DialogueFact>().Init("Named");
+            var start = Make<StartDialogueNode>();
+            var choice = Make<ChoiceDialogueNode>("Choice_Run");
+            start.nextNode = choice;
+            choice.choices = new[]
+            {
+                new ChoiceOption { text = "I'll carry it.", dialogueFact = main, extraFacts = new[] { extra, null, main } }
+            };
+            var npc = MakeNpc("Brann", out var memory, start);
+
+            var index = QuestReferenceIndex.Build(new IndexSources { Npcs = new[] { npc } });
+
+            var setter = index.GetSetters(extra).Single();
+            Assert.AreEqual(FactLinkSource.ChoiceOption, setter.Source);
+            Assert.AreSame(npc, setter.Npc);
+            Assert.AreSame(memory, setter.Memory);
+            Assert.AreSame(choice, setter.Owner);
+            Assert.AreEqual(1, index.GetSetters(main).Count, "an extra slot repeating dialogueFact is not a second setter");
+        }
+
+        [Test]
+        public void ChoiceExtraFacts_DuplicateSlot_OneSetter()
+        {
+            var extra = Make<DialogueFact>().Init("Named");
+            var start = Make<StartDialogueNode>();
+            var choice = Make<ChoiceDialogueNode>("Choice_Run");
+            start.nextNode = choice;
+            choice.choices = new[] { new ChoiceOption { text = "Yes", extraFacts = new[] { extra, extra } } };
+            var npc = MakeNpc("Brann", out _, start);
+
+            var index = QuestReferenceIndex.Build(new IndexSources { Npcs = new[] { npc } });
+
+            Assert.AreEqual(1, index.GetSetters(extra).Count);
+        }
+
+        [Test]
+        public void TeachChoiceExtraFacts_AreNotSetters()
+        {
+            var extra = Make<DialogueFact>().Init("NeverApplied");
+            var start = Make<StartDialogueNode>();
+            var teach = Make<TeachChoiceDialogueNode>();
+            start.nextNode = teach;
+            teach.choices = new[] { new TeachChoiceOption { extraFacts = new[] { extra } } };
+            var npc = MakeNpc("Trainer", out _, start);
+
+            var index = QuestReferenceIndex.Build(new IndexSources { Npcs = new[] { npc } });
+
+            Assert.AreEqual(0, index.GetSetters(extra).Count, "teaching choices never apply extraFacts");
+        }
+
+        [Test]
         public void UnreachableDialogueNode_SetterHasNoNpc()
         {
             var fact = Make<DialogueFact>().Init("Orphan");
