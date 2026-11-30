@@ -74,6 +74,8 @@ failedParts:        # completed wins once it is true (QuestSO.IsFailed returns f
     entry: "I showed Voss the tunnel. Brann won't take anything from my hands now."
   - fact:  DialogueFact_StashOwner_Smuggling_Refused
     entry: "I told Brann I'm with the Warden. The errand is off."
+  - fact:  KilledFact_StashOwner
+    entry: "Brann is dead. Nobody wants Osgar's paper now."
 ```
 
 **Caught with the slips.** A witness who catches the thief takes stolen goods back (theft return or a knockout,

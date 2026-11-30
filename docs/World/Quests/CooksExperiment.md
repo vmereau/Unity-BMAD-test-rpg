@@ -66,7 +66,9 @@ completedParts:
   - fact:  DialogueFact_KitchenHand_Experiment_AlreadyFound
     entry: "I had already found a dish of my own."
 
-failedParts: []
+failedParts:        # the giver's death (validator V24)
+  - fact:  KilledFact_KitchenHand
+    entry: "Tob is dead. There's no one left to show a new dish to."
 ```
 
 ---

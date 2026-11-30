@@ -58,7 +58,7 @@ mentions his barn. His start topic then shows "I found this in Brann's stash. Do
 hands the tally over and records `Accepted` + `ReportedGuard` together, so the quest starts and completes at once with
 the Venn ending's rewards (the "Something with his name on it" step is already done by the take).
 
-Fail: Venn dies before the report ("dead men keep their secrets").
+Fail: Venn dies before the report ("dead men keep their secrets"), or Pell, the giver, dies before it.
 
 ---
 
@@ -143,6 +143,8 @@ completedParts:     # ANY true → completed
 failedParts:
   - fact:  KilledFact_BarnGuard
     entry: "Venn is dead. Whatever he knew about the barn went into the ground with him."
+  - fact:  KilledFact_FarmReeve
+    entry: "Pell is dead. Nobody's counting the barn now."
 ```
 
 Completion wins over failure (`QuestSO.IsFailed` is false once completed), so killing Venn after the

@@ -32,6 +32,7 @@ Mocking Tam closes every quest topic for good. Being seen stealing uses the norm
 | `Dialogue.Played.HiddenStash.FedFood` | Tam's Feed choice (ReadyFood) | Completion (base) |
 | `Dialogue.Played.HiddenStash.FedMeal` | Tam's Feed choice (Meal) | Completion (better) |
 | `Dialogue.Played.HiddenStash.Reported` | Tam's StashReported start node | Side reward only (not read by the quest) |
+| `KilledFact_BeatenWorker` | Tam's death | Failed part: "Tam is dead. Food won't help him now." |
 
 Rewards: `Data/Rewards/PlayerReward_HiddenStash_FedFood` / `_FedMeal` / `_Reported` (Dialogue fact type, on `Player.prefab` `PlayerRewards`).
 

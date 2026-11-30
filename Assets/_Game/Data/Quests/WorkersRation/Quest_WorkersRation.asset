@@ -21,7 +21,9 @@ MonoBehaviour:
   completedParts:
   - fact: {fileID: 11400000, guid: fe5f69a0f6fdad44686b5781e241c870, type: 2}
     entry: 'Tob explained it: the first time you eat something new, it does the body the most good.'
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: 485b6544b23932f469b60a8b140f9703, type: 2}
+    entry: Tob is dead. There's no one left to tell how the soup sat.
   steps:
   - title: Eat the soup
     description: Ask Tob for my daily ration and eat a bowl of the Worker's Soup.

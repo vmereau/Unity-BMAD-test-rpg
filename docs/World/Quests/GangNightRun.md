@@ -87,6 +87,8 @@ failedParts:        # only before the report: completed wins once it is true
     entry: "I showed Voss the tunnel. Brann won't be sending anything through it with me."
   - fact:  DialogueFact_StashOwner_Smuggling_Refused
     entry: "I told Brann I'm with the Warden. The run is off."
+  - fact:  KilledFact_StashOwner
+    entry: "Brann is dead. There's no run without him."
 ```
 
 ---

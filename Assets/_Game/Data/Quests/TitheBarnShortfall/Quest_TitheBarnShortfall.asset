@@ -26,6 +26,8 @@ MonoBehaviour:
   failedParts:
   - fact: {fileID: 11400000, guid: 4cef2c1fbf261d044a5735d90fc634a8, type: 2}
     entry: Venn is dead. Whatever he knew about the barn went into the ground with him.
+  - fact: {fileID: 11400000, guid: a0908207631af5f4eb40ac9ab4b0aa3e, type: 2}
+    entry: Pell is dead. Nobody's counting the barn now.
   steps:
   - title: Ask around the farm
     description: Pell wants me to ask the field gang, who work next to the barn every day, and Venn, the guard on the fields gate.

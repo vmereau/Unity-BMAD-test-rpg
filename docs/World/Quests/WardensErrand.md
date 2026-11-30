@@ -17,6 +17,7 @@ It starts on its own when event-001 ends (`WorldFact_Arrival_Done`), and Hobb's 
 | `QuestFact_WardensErrand_Step0` | computed (step 0 complete) | Step 1; unlocks Voss's report topic |
 | `DialogueFact_Warden_Errand_Reported` | `Start_Warden_ErrandReport` (one-time topic, set at its end) | Completed part |
 | `QuestFact_WardensErrand_Completed` | computed | Hides the report topic; XP reward |
+| `KilledFact_Warden` | Voss's death | Failed part: "Voss is dead. There's no one to report to." |
 
 Assets: `Data/Quests/WardensErrand/Quest_WardensErrand`, facts in `Data/Facts/`, notices in `Data/Items/Quest/`, rewards in `Data/Rewards/`, dialogues in `Warden/Dialogues/Errand/` and `<Manager>/Dialogues/{Notice,Work}/`. Managers stand under the hand-owned scene root `WorkSiteManagers`.
 

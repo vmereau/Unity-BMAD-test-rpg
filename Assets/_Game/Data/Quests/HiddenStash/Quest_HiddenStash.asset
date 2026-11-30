@@ -23,7 +23,9 @@ MonoBehaviour:
     entry: I gave Tam something to eat.
   - fact: {fileID: 11400000, guid: af6aba729f8d36a4ba040005ebcff2cb, type: 2}
     entry: I gave Tam a cooked meal. He looked like he'd remember it.
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: 35c8370b8d9b2954fa9dae179d541021, type: 2}
+    entry: Tam is dead. Food won't help him now.
   steps:
   - title: 'Optional: Brann''s supplies'
     description: Brann keeps food in a chest in the gang house by the lake. He leaves for the gang fire at six.

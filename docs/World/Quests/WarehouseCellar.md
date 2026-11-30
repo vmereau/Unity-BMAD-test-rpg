@@ -65,7 +65,9 @@ completedParts:
   - fact:  WorldFact_Smuggling_CellarEndFound
     entry: "In the cellar's side room there's a door with a gang lock on it. Whatever leaves the Company's cellar doesn't all belong to the Company."
 
-failedParts: []
+failedParts:        # the giver's death (validator V24)
+  - fact:  KilledFact_Warden
+    entry: "Voss is dead. Nobody's waiting to hear what's under the warehouse."
 ```
 
 ---

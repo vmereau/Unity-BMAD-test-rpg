@@ -25,7 +25,9 @@ MonoBehaviour:
     entry: I told Voss about the tunnel between his cellar and the gang house. Brann's goods are seized. The men who held the door are still nobody's business but mine.
   - fact: {fileID: 11400000, guid: ef87ce892523f3b4e901ff183b9229e6, type: 2}
     entry: 'I told Voss what Brann wanted him told: a bit of field grain for friends, nothing more. Brann paid a fine, stood a morning on the stage, and kept his tunnel.'
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
+    entry: Voss is dead. Whatever the gang moves now, nobody's asking.
   steps:
   - title: The cellar's other door
     description: Whatever the gang sells leaves the camp somehow, and the Company's cargo leaves from the warehouse.

@@ -59,7 +59,9 @@ completedParts:
   - fact:  DialogueFact_WarehouseManager_Bottle_Given
     entry: "I brought Osgar his beer. His count adds up again, and he owes me one."
 
-failedParts: []
+failedParts:        # the giver's death (validator V24)
+  - fact:  KilledFact_WarehouseManager
+    entry: "Osgar is dead. His hands won't shake anymore."
 ```
 
 **Beer already in the bag.** Beer is sold and stealable from the start, so the player may carry one when Osgar first

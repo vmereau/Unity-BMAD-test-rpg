@@ -73,7 +73,9 @@ completedParts:
   - fact:  DialogueFact_KitchenHand_Ration_Done
     entry: "Tob explained it: the first time you eat something new, it does the body the most good."
 
-failedParts: []
+failedParts:        # the giver's death (validator V24)
+  - fact:  KilledFact_KitchenHand
+    entry: "Tob is dead. There's no one left to tell how the soup sat."
 ```
 
 ---

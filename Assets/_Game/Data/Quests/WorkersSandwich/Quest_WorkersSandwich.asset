@@ -23,7 +23,9 @@ MonoBehaviour:
     entry: I cooked Tob's sandwich and he approved.
   - fact: {fileID: 11400000, guid: e21965ee85930894191b3714d57ec40e, type: 2}
     entry: I already knew how to make Tob's sandwich.
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: 485b6544b23932f469b60a8b140f9703, type: 2}
+    entry: Tob is dead. There's no one left to taste the sandwich.
   steps:
   - title: Learn the recipe
     description: Read the recipe Tob gave me.

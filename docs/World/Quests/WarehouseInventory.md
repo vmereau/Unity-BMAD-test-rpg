@@ -74,7 +74,9 @@ completedParts:
   - fact:  DialogueFact_WarehouseManager_Inventory_LiedMissing
     entry: "I told Osgar some of the cargo was missing, as if someone else had taken it. He'll go through the crates himself later."
 
-failedParts: []
+failedParts:        # the giver's death (validator V24)
+  - fact:  KilledFact_WarehouseManager
+    entry: "Osgar is dead. Nobody will sign for that shipment now."
 ```
 
 ---

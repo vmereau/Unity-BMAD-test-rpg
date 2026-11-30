@@ -21,7 +21,9 @@ MonoBehaviour:
   completedParts:
   - fact: {fileID: 11400000, guid: 38d633ea0d0479741b9f6d61bdf2e5f8, type: 2}
     entry: In the cellar's side room there's a door with a gang lock on it. Whatever leaves the Company's cellar doesn't all belong to the Company.
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
+    entry: Voss is dead. Nobody's waiting to hear what's under the warehouse.
   steps:
   - title: Into the cellar
     description: Osgar has the key. Without it, there are other ways through a lock.

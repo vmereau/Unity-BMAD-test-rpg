@@ -71,7 +71,9 @@ completedParts:
   - fact:  DialogueFact_KitchenHand_Sandwich_AlreadyKnown
     entry: "I already knew how to make Tob's sandwich."
 
-failedParts: []
+failedParts:        # the giver's death (validator V24)
+  - fact:  KilledFact_KitchenHand
+    entry: "Tob is dead. There's no one left to taste the sandwich."
 ```
 
 ---

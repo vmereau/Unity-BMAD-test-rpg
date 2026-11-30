@@ -50,7 +50,7 @@ completedParts:     # ANY true → completed
   - fact:  <FactAssetName>
     entry: "<text shown in Quest Log>"
 
-failedParts:        # ANY true → failed. Leave empty if quest cannot fail
+failedParts:        # ANY true → failed. Always the giver's KilledFact (and the hand-in NPC's) — validator V24
   - fact:  <FactAssetName>
     entry: "<text shown in Quest Log>"
 ```

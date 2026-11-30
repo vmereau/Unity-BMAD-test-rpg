@@ -68,7 +68,7 @@ which route the player took:
 
    Either side closes the other. No double-cross in this quest.
 
-No fail state. Killing an accomplice only removes his evidence path.
+Fails only if Voss dies ("Voss is dead. Whatever the gang moves now, nobody's asking."). Killing an accomplice only removes his evidence path.
 
 ---
 
@@ -151,7 +151,9 @@ completedParts:     # ANY true → completed
   - fact:  DialogueFact_Warden_Smuggling_CoverStory
     entry: "I told Voss what Brann wanted him told: a bit of field grain for friends, nothing more. Brann paid a fine, stood a morning on the stage, and kept his tunnel."
 
-failedParts: []     # no fail state
+failedParts:        # only the giver's death (validator V24)
+  - fact:  KilledFact_Warden
+    entry: "Voss is dead. Whatever the gang moves now, nobody's asking."
 ```
 
 ---

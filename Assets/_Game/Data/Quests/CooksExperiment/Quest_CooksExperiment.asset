@@ -23,7 +23,9 @@ MonoBehaviour:
     entry: I found a new dish by experimenting, and Tob was pleased.
   - fact: {fileID: 11400000, guid: 231b68b1360701d4d8e47109c36f4936, type: 2}
     entry: I had already found a dish of my own.
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: 485b6544b23932f469b60a8b140f9703, type: 2}
+    entry: Tob is dead. There's no one left to show a new dish to.
   steps:
   - title: Find a new dish
     description: 'At a fire, put ingredients together in the Experiment tab until something new comes out. Tob''s hint: onion and pork, with something from the woods.'

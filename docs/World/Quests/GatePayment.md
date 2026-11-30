@@ -76,6 +76,8 @@ failedParts:        # completed wins once it is true
     entry: "I showed Voss the tunnel. Brann's coin won't pass through my hands again."
   - fact:  DialogueFact_StashOwner_Smuggling_Refused
     entry: "I told Brann I'm with the Warden. The errand is off."
+  - fact:  KilledFact_StashOwner
+    entry: "Brann is dead. Nobody will ask what became of his coin."
 ```
 
 No steps: the two endings carry the outcome (as `ManagersBottle`).

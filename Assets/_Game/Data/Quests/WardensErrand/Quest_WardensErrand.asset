@@ -21,7 +21,9 @@ MonoBehaviour:
   completedParts:
   - fact: {fileID: 11400000, guid: ccfe2aaf815f44c1841db166dc8c1d05, type: 2}
     entry: The managers know me now. Every work site is open to me.
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
+    entry: Voss is dead. There's no one to report to.
   steps:
   - title: Deliver the Warden's notices
     description: Hand each manager their notice in person.

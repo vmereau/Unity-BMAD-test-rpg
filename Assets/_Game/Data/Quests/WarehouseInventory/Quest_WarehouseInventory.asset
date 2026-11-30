@@ -25,7 +25,9 @@ MonoBehaviour:
     entry: I told Osgar the cargo was all there. He took my word for it, for now. He'll count it himself later.
   - fact: {fileID: 11400000, guid: dc45a2ec910ea2f4dbc4e896f68e3ce1, type: 2}
     entry: I told Osgar some of the cargo was missing, as if someone else had taken it. He'll go through the crates himself later.
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: b3fe3b3bc106dc84baaa22b0f665bda4, type: 2}
+    entry: Osgar is dead. Nobody will sign for that shipment now.
   steps:
   - title: Check the crates
     description: Four crates on the warehouse floor, one list. Open each and see that it matches.

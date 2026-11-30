@@ -21,5 +21,7 @@ MonoBehaviour:
   completedParts:
   - fact: {fileID: 11400000, guid: a390a549ff30fc84382a5a25241a83ce, type: 2}
     entry: I brought Osgar his beer. His count adds up again, and he owes me one.
-  failedParts: []
+  failedParts:
+  - fact: {fileID: 11400000, guid: b3fe3b3bc106dc84baaa22b0f665bda4, type: 2}
+    entry: Osgar is dead. His hands won't shake anymore.
   steps: []
