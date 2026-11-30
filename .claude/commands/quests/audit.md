@@ -53,6 +53,16 @@ dialogue lines (the `Text_` / `Choice_` nodes of every involved memory), its jou
 5. **Player feedback.** Can the player tell the outcomes apart in the journal? Does a path that closes (a topic that
    never appears, a key never lent) leave any hint?
 6. **Doc vs assets.** The design doc's conditions, rewards and lines match the assets; list anything stale.
+7. **Goal already in hand.** For each step / completion the player meets by holding something (a hand-in
+   `requiredItem` / `requiredCategory`, a kill, a place found, a meal known), could they already have it **before the
+   offer**? Look at where the item comes from (containers, shops, loot) and whether that source is gated on the
+   quest. If yes, the offer needs an early answer, or the player must accept, then reopen a second topic to hand it in.
+   Pattern (CompanyPaper, ManagersBottle, TitheBarnShortfall; CooksExperiment does the same with a second completed part): a choice at the offer, hidden while the goods are missing
+   (`hideWhenMissing` + the same `requiredItem`, or `requiredMemory` on a gate memory for a fact), that sets the start
+   fact plus the completion fact (`extraFacts`) and leads to a reply that acknowledges it. Add the completion fact to
+   the offer memory's invalidations, so both setters sit in topics the fact itself closes and the reward pays once
+   (V23 stays quiet). Also check the reverse: the item **lost** after accepting (seized by a catcher, sold) — the
+   hand-in must still be reachable.
 
 Report these as **Design notes**, after the validator issues, with the player-facing effect of each. They are design
 calls: propose wording or wiring, but ask before changing anything.

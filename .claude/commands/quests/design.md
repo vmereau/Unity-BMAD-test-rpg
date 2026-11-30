@@ -114,6 +114,8 @@ Design checks to raise with the user:
   sets, or the quest's completed QuestFact).
 - A gated choice needs a **gate memory** (no start dialogue, only conditions) owned by the **same NPC** (V17).
 - Memories with no start dialogue and no gated choice do nothing (V15).
+- **Goal already in hand:** if the player can hold the hand-in item (or meet the step) before the offer, add an early
+  answer at the offer (`/quests:audit` → Design review #7 has the pattern).
 
 ---
 
