@@ -76,19 +76,17 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 - **To explore:** qui enseigne le crochetage ; une chaîne de quêtes de voleur / pickpocket pour Aldric ;
   `docs/World/NPCs/npc-011-innkeeper.md` parle encore d'une auberge (à mettre à jour).
 
-## Player / Progression
+---
+
+## Archived
 
 ### Vol à la tire (pickpocket) sur les NPC
-- **Date:** 2026-11-27 · **Status:** brut
+- **Date:** 2026-11-27 · **Status:** designé (2026-11-30, forge) → `_bmad-output/forge/pickpocket-npcs/forged-idea.md`
 - **Idea:** prendre un objet dans l'inventaire d'un NPC éveillé sans l'assommer (ex. la copie de la clé du tunnel
   que portent les gardes complices, quête `SmugglersTunnel`). Aujourd'hui seul le pillage après K.O. ou mort, ou le
   vol dans un coffre, donne accès à ces objets.
 - **To explore:** compétence dédiée ou lien avec la discrétion (`StealthDetection`) ; échec = témoin / poursuite
   comme un vol ; NPC endormi plus facile ; quels objets sont « pickpocketables ».
-
----
-
-## Archived
 
 ### Mouvement des attaques : root motion hybride au lieu de l'`AttackStep` scripté
 - **Date:** 2026-11-22 · **Status:** designé (2026-11-23) → `_bmad-output/implementation-artifacts/spec-action-root-motion-jab-trial.md`

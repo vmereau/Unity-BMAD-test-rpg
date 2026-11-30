@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge report — Pickpocketing NPCs</title>
+<style>
+  :root { --ink:#2b2118; --paper:#f3ead8; --muted:#6d5a45; --wax:#8e1f1a; --line:#cdb998; --ok:#3d5a2a; --warn:#8a5a12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#1e1813; color:var(--ink); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:880px; margin:32px auto; background:var(--paper); padding:48px 56px; border:1px solid var(--line);
+         box-shadow:0 10px 40px rgba(0,0,0,.45); position:relative; }
+  header { display:flex; gap:32px; align-items:center; border-bottom:2px solid var(--line); padding-bottom:24px; }
+  header svg { flex:0 0 170px; }
+  h1 { margin:0 0 6px; font-size:30px; letter-spacing:.5px; }
+  .sub { color:var(--muted); margin:0; }
+  h2 { font-size:19px; text-transform:uppercase; letter-spacing:1.5px; color:var(--wax); margin:34px 0 10px;
+       border-bottom:1px solid var(--line); padding-bottom:4px; }
+  ul { margin:0; padding-left:22px; }
+  li { margin:5px 0; }
+  code { font-family:Consolas, monospace; font-size:13.5px; background:#e6d9bf; padding:1px 4px; border-radius:3px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; margin-top:8px; }
+  .card { border:1px solid var(--line); border-radius:6px; padding:10px 14px; background:#efe3cb; }
+  .card b { display:block; }
+  .card i { color:var(--muted); font-size:14px; }
+  .rej li::marker { content:"✗  "; color:var(--wax); }
+  .lock li::marker { content:"✓  "; color:var(--ok); }
+  .crack li::marker { content:"⚠  "; color:var(--warn); }
+  footer { margin-top:36px; color:var(--muted); font-size:13px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg viewBox="0 0 200 200" width="170" height="170" role="img" aria-label="Wax seal: Hardened">
+    <defs>
+      <radialGradient id="wax" cx="40%" cy="35%" r="70%">
+        <stop offset="0" stop-color="#c0382d"/><stop offset=".6" stop-color="#8e1f1a"/><stop offset="1" stop-color="#5a110e"/>
+      </radialGradient>
+      <path id="ring" d="M100,100 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/>
+    </defs>
+    <path fill="url(#wax)" d="M100 8 C122 10 130 22 150 26 C170 34 168 52 182 66 C194 84 186 100 192 118 C190 140 172 146 166 164
+      C152 182 134 178 116 190 C96 196 84 186 66 184 C44 178 40 160 24 148 C10 130 18 112 10 94 C12 72 30 64 36 46
+      C50 24 68 26 84 12 C90 9 95 8 100 8Z"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="#f1c9a6" stroke-opacity=".55" stroke-width="2"/>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="#f1c9a6" stroke-opacity=".45" stroke-width="1.5"/>
+    <text font-family="Georgia,serif" font-size="13" letter-spacing="3" fill="#f6dcc2" fill-opacity=".85">
+      <textPath href="#ring" startOffset="2%">✦ FORGED ✦ 2026·11·30 ✦ PICKPOCKET ✦</textPath>
+    </text>
+    <g transform="translate(100 92)" fill="#f6dcc2" fill-opacity=".9">
+      <path d="M-14 -16 h28 l-4 8 c10 6 12 18 6 26 c-6 8 -26 8 -32 0 c-6 -8 -4 -20 6 -26z"/>
+      <path d="M-6 -20 l6 -6 l6 6z"/>
+    </g>
+    <text x="100" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold"
+          letter-spacing="2" fill="#f6dcc2">HARDENED</text>
+  </svg>
+  <div>
+    <h1>Pickpocketing NPCs</h1>
+    <p class="sub">Forge session, 2026-11-30 · Echoes of the Fallen · from <code>docs/IDEAS.md</code> (Player / Progression)</p>
+    <p class="sub" style="margin-top:10px">Outcome: <b style="color:var(--wax)">Hardened</b>. A skill-gated, real-time, push-your-luck
+      theft from NPCs' real inventories, built on the existing theft, witness and repeat-offence systems.</p>
+  </div>
+</header>
+
+<h2>Locked decisions</h2>
+<ul class="lock">
+  <li><b>Real inventory:</b> items are marked pickpocketable; no separate loot table. Stolen items are gone for later knockout loot.</li>
+  <li><b>Finite pouches:</b> all carried coins are reachable, with no refill beyond quest payments, <code>FactStock</code> and knockout loot. No prompt once nothing is left.</li>
+  <li><b>Skill as a key:</b> untrained = no attempt. Beginner reaches coins + <i>light</i> items; Expert reaches <i>heavy</i> items (keys, papers), faster, with an earlier tell. Aldric teaches.</li>
+  <li><b>Approach:</b> sneaking, in reach, outside the mark's view cone. A suspicious mark can't be attempted.</li>
+  <li><b>Minigame, push your luck, ≤ 2 s, real time:</b> hold to reach in, release to take. Coins come first, marked items deeper; a twitch tell warns you. Caught = nothing taken.</li>
+  <li><b>One difficulty number</b> (tier, Dexterity, mark state, item depth) scales the minigame; 0 = one-tap auto-success. No hidden roll.</li>
+  <li><b>Eye indicator</b> while any theft-capable witness sees you, using the AI's own <code>CanSeeTheft</code> check.</li>
+  <li><b>Caught:</b> the existing theft rules. Victim or bystander scolds (unless Friendly); a second offence within a time window turns them aggressive. A sleeping mark wakes.</li>
+  <li><b>Key items NPCs need</b> may be marked as a deliberate consequence. Taking one leaves a player-facing note on what it breaks.</li>
+  <li><b><code>/quests:design</code> and <code>/quests:audit</code></b> must flag pocketable key and quest items and require a handled "stolen" outcome.</li>
+</ul>
+
+<h2>Rejected, and why</h2>
+<ul class="rej">
+  <li><b>Every inventory open:</b> breaks the economy and every quest gate on day one.</li>
+  <li><b>Separate loot list:</b> duplicates items across routes and fights the permanent world state.</li>
+  <li><b>Hidden success roll</b> (Gothic 1 Remake): opaque odds.</li>
+  <li><b>Paused minigame:</b> the eye and the witnesses would play no part.</li>
+  <li><b>Needle sweep</b> (kept as a cheap fallback), <b>steady hand</b> (bad on controller), <b>body-rhythm cue</b> (needs beats on every animation), <b>QTE sequence</b> (action-game feel).</li>
+  <li><b>"Wary forever" after a catch:</b> replaced by the existing repeat-offence rule.</li>
+</ul>
+
+<h2>Weak points still standing</h2>
+<ul class="crack">
+  <li>After the repeat window a failed mark can be retried for one scold. Finite pouches mostly close this; watch it in play.</li>
+  <li>Stealth has no darkness factor, so a night theft isn't easier unless the mark sleeps (parked as a stealth-system change).</li>
+  <li>Edwy's tunnel key copy is in his chest, not on him. Ketch carries keys he needs for his routine doors, so taking them silently cancels the gang meeting until the consequence note and validator rule exist.</li>
+  <li>Pickpocketing would be the project's first minigame; lockpicking has none (parked: match it later?).</li>
+</ul>
+
+<h2>Who pressure-tested it</h2>
+<div class="grid">
+  <div class="card"><b>🎮 Samus Shepard</b><i>Game Designer: "The pouch tells you who's worth robbing; the choice is the gameplay."</i></div>
+  <div class="card"><b>🎨 Sally</b><i>UX Designer: "The eye only means something if it can change mid-attempt."</i></div>
+  <div class="card"><b>🛠️ Indie</b><i>Game Solo Dev: "One input in two seconds; cheap to build, easy to tune."</i></div>
+  <div class="card"><b>🗡️ Rook</b><i>Generated: Gothic veteran who breaks every system. "A failure has to close a door."</i></div>
+  <div class="card"><b>🧮 Mara</b><i>Generated: stealth systems designer. "The tension should come from the world, not the puzzle."</i></div>
+  <div class="card"><b>♿ Pell</b><i>Generated: hates reflex tests. "Stats must change what I see, not a hidden roll."</i></div>
+  <div class="card"><b>🛡️ Hesk</b><i>Generated: quest-gating guardian. "Every key an NPC needs is quest-breaking once it's pocketable."</i></div>
+</div>
+
+<footer>Decisions: <code>forged-idea.md</code> · Log: <code>.memlog.md</code> · <code>_bmad-output/forge/pickpocket-npcs/</code></footer>
+</main>
+</body>
+</html>
