@@ -666,6 +666,16 @@ Osgar Pruitt, the warehouse clerk (spec-place-warehouse-manager; quest `docs/Wor
 - Spots under `NpcRoutineSpots`: `Spot_WarehouseManager_Desk` (22.5, 4.65, 55.1, yaw 90: west of the stool, facing the
   desk) and `Spot_WarehouseManager_Ramp` (19.4, 4.65, 59.2, yaw 345: the landing's east end at the top of the river
   ramp, facing the quay and the barge).
+- `CompanyTrust/OsgarsDesk` (spec-company-paper-lading-slips-desk; quest `CompanyPaper` P2): a `Base_Container` on the
+  desk top's south end at (23.78, 5.40, 54.66), yaw 90, chest `Visual` off, child `PaperStack` (`Multistory Dungeons 2`
+  `Paper_01`, the sealed stack), child `Inkpot` (`Inkpot_01`, dressing, no collider) at world (24.0, 5.40, 54.95), and a
+  root box collider round the paper (the base prefab's collider is on `Visual`). Added per instance as on `HobbsBox`:
+  `Ownership` (Osgar), `InteractionHighlight` (`_targets` = the `PaperStack` renderer only), `SaveableObject`,
+  `PersistentID` → `KilledFact_OsgarsDesk`. Unlocked, "Osgar's desk", holds `Item_LadingSlips` ×1, no take fact.
+  `CompanyTrust` and `Quests` sit at the origin, so these positions are world ones. The desk's ledger (x 23.6..23.94,
+  z 54.85..55.58) and candle are part of `TallyFurniture`: keep new props off them.
+- **Copying `InteractionHighlight` from another instance copies its `_targets`** (they point at that instance's
+  renderers): set the new object's own targets, or empty the list so `Awake` collects its child renderers.
 - The tally room joins the hall only through `TallyDoor`'s runtime door link: in edit mode every path out of it is
   partial. Check paths in play mode.
 

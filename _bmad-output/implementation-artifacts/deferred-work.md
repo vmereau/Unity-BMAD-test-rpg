@@ -1786,3 +1786,12 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   component inside the prefab asset). Latent: all legal lists are inline in StartingTown today.
 - **V24 only knows `NPCEntity.KilledFact`.** A failed part that stands for the giver's death through another fact
   (a WorldFact set on death, another QuestFact) still gets V24.
+## From spec-company-paper-lading-slips-desk (2026-11-30)
+
+- **Generated prefabs ship lights without `UniversalAdditionalLightData`.** Rendering the scene (a camera capture is
+  enough) makes URP add it as scene instance overrides on `Warehouse` (3 lights) and `GangHouse` (4 lights). Harmless,
+  but noise in every scene diff and orphaned if a rebuild changes the lights' file ids. Have `WarehouseBuilder` /
+  `GangHouseBuilder` (and the other prefab builders) add the component to each light.
+- **Theft return takes quest items too** (`InventorySystem.HandleStolenGoodsRequested` skips `CanPlayerPart`, as for
+  keys). A quest item stolen from a container and taken back by a catcher can't be returned to its container; the only
+  way back is looting the catcher. Accepted for `CompanyPaper`; revisit if another quest relies on a stolen quest item.

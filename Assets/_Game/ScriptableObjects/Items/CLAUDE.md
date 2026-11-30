@@ -238,6 +238,9 @@ opens with nothing consumed and no skill (`Scripts/World/CLAUDE.md` → Locks).
   confiscation (`InventorySystem.HandleStolenGoodsRequested`) takes it back without asking `CanPlayerPart`.
 - Keys: `Data/Items/Quest/Item_Key_QuarrySouthDoor` (converted by an `m_Script` swap, `itemId` kept),
   `Key_WarehouseCellar`, `Key_GangTunnel`, `Key_GangBasement` (placeholder icon: the quarry key's).
+- Other quest items in `Data/Items/Quest/`: the notices, `Item_BrannsTally`, `Item_DockTally`, `Item_LadingSlips`
+  (`CompanyPaper`: stolen from `OsgarsDesk`, handed to Brann; icon not made yet). Quest items can't go into a container,
+  so goods a quest has the player stow must be normal items (`GangNightRun`'s bundles).
 
 ---
 
