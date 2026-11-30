@@ -136,6 +136,8 @@ read_by:
 edits:
   - Mem_StashOwner_Tunnel ("I've been through your tunnel."): add QuestFact_GangNightRun_Started to its invalidation
     (Brann sent the player through it himself; the side question moves to the run report / RunSide topic)
+  - Mem_GangDoorman_Smuggling (Ketch's "What's behind the nets?"): add DialogueFact_StashOwner_Run_Accepted to its
+    invalidation (Brann has sent the player through the door; Ketch stops denying it)
   - docs/World/Quests/SmugglersTunnel.md: record the new step, the Tunnel memory edit and the chain row
 ```
 

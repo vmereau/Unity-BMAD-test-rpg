@@ -406,7 +406,9 @@ npcs:
 
       - asset: Mem_GangDoorman_Smuggling
         unlock:     [QuestFact_SmugglersTunnel_Started]
-        invalidate: [DialogueFact_GangDoorman_Smuggling_Named, DialogueFact_StashOwner_Smuggling_Joined, QuestFact_SmugglersTunnel_Completed]
+        invalidate: [DialogueFact_GangDoorman_Smuggling_Named, DialogueFact_StashOwner_Smuggling_Joined, QuestFact_SmugglersTunnel_Completed, DialogueFact_StashOwner_Run_Accepted]
+        # DialogueFact_StashOwner_Run_Accepted added by GangNightRun: Brann has sent the player through the door, so
+        # Ketch no longer denies it. Ketch can then no longer be named here (no ReportedAll through him).
         dialogue_topic: Smuggling   # "What's behind the nets?"
         dialogue:
           - NPC: "Wall. Behind the nets there's a wall. Walls are dull."
