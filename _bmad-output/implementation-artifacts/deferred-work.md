@@ -1808,3 +1808,15 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 - **A trespass brawl already running doesn't stop when the window opens**, and warnings from before the window still
   count when it closes (owners at the threshold attack on sight). Check this for `RA_GangBasement` in GangNightRun's
   scene pass: a player who sides with the Company while inside the basement.
+
+## From spec-gang-night-run-crates-and-bundle (2026-11-30)
+
+For `/quests:implement GangNightRun` (dialogue / memories) to settle:
+
+- **`GoodsStowed` is never re-checked.** Once set, the player can take the bundles back out (a theft, or legally in the
+  same visit) and still report; `Run_Done` then ships an empty crate. Worth 0, so no gain, but Brann's line is wrong.
+  A report memory gated on the crate's content would need a new fact or component.
+- **The `Run_Done` seizure ships everything in `DropCrate`** (`_spareItems` empty), the player's own items included;
+  `FactSeizure` has no allowlist mode.
+- **Brann dying after the stow** leaves `Run_Done` unreachable (quest never completes, `Shipped` never set); the crates
+  go free through his KilledFact.

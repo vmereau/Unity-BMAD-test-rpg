@@ -57,7 +57,9 @@ Hand-owned root outside the builders: Brann, two routine spots, and `BrannsStash
 `NPC_KitchenHand`, always; rebuilt by `Tools/World/Place Area 1 Canteen`) and `RA_GangBasement` (hand-placed,
 owners `NPC_StashOwner` and `NPC_GangDoorman` by entity, always, 1 warning before a fight; boxes `Basement` in the house's 205° frame from the
 stair landing to the lake wall, top under the main floor and clear of the deck, `TunnelNorthLeg` and `TunnelEastLeg`:
-the tunnel's gang half from the leg under the gateway to the landing). An area's shape is every box under it:
+the tunnel's gang half from the leg under the gateway to the landing; legal for the player while
+`DialogueFact_StashOwner_Run_Accepted`, until `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` /
+`DialogueFact_StashOwner_Smuggling_Refused`: quest `GangNightRun`, see Gang run below). An area's shape is every box under it:
 `RA_Warehouse/TallyRoom`, `RA_WarehouseCellar/SideRoom` and `/Passage` and `RA_Docks/Quay` (the deck and the barge)
 are child boxes rebuilt by `Tools/World/Place Warehouse Cellar`. Guards' waypoints live under `NpcPatrolRoutes/<NPC>`; routine spots under `NpcRoutineSpots`.
 Keep all three out of `Area1_Blockout` (tool-rebuilt).
@@ -647,7 +649,8 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   against its north side (23.35, 4.65, 57.0, yaw 90), empty, owned by the Warehouse Guard, locked (Lockpicking 1 or
   `Key_WarehouseCellar`), `PersistentID` → `KilledFact_CompanyStrongbox`. Keep it clear of `TallyFurniture` (z < 55.8).
 - `Seizure` (`FactSeizure`): on `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` it empties `BrannsStash`
-  (sparing `Item_BrannsTally` and both gang keys) and `BasementCrate` (sparing `Item_DockTally`, so only its gold goes)
+  (sparing `Item_BrannsTally` and both gang keys), `BasementCrate` (sparing `Item_DockTally`, so only its gold goes),
+  the run's `Quests/GangRun/RunCrate` and `DropCrate` (the bundles, wherever they are when the Warden hears)
   and Brann's purse (`GoldSystem`, authored 25) into `CompanyStrongbox`, then sets `WorldFact_Smuggling_GoodsSeized`.
   The basement's goods props vanish on that done fact (`Prefabs/World/GangHouse/CLAUDE.md` → Stores).
 
@@ -678,6 +681,37 @@ Osgar Pruitt, the warehouse clerk (spec-place-warehouse-manager; quest `docs/Wor
   renderers): set the new object's own targets, or empty the list so `Awake` collects its child renderers.
 - The tally room joins the hall only through `TallyDoor`'s runtime door link: in edit mode every path out of it is
   partial. Check paths in play mode.
+
+---
+
+## Gang run (`Quests/GangRun`, hand-owned)
+
+Brann's night smuggling run (spec-gang-night-run-crates-and-bundle; quest `docs/World/Quests/GangNightRun.md` P3–P4).
+`Quests/GangRun` sits at the origin. Both crates are copies of `SmugglersTunnel/BasementCrate` (`Base_Container`, chest
+`Visual` off, kit `SM_Crate_B_01` model, root box collider fitted to the off-centre mesh), each with its own
+`PersistentID` → `KilledFact_GangRunCrate` / `KilledFact_GangDropCrate` (`Data/Enemies/StartingTown/Generic/`), a
+`SaveableObject`, `InteractionHighlight` on its four `CrateModel` LOD renderers, unlocked, owned by `NPC_StashOwner`.
+
+- `RunCrate` ("Brann's crate"): pivot (43.34, −0.5, 52.58), yaw 25 (the basement's 205° frame), box centre
+  (42.99, 52.45): at the head of the tunnel stairs against the camp wall (the stairs' south edge), beside
+  `BasementCrate` (0.08 m), leaving the north ~1.2 m of the stair head open. Legal while `DialogueFact_StashOwner_Run_Accepted`, until `_Run_Done`
+  / Warden `Reported` / `ReportedAll` / Brann `Refused`. Authored **empty**. `ContainerTakeFact` (`Item_GangBundle`) →
+  `WorldFact_GangRun_GoodsTaken`.
+- `DropCrate` ("A crate marked for the barge"): pivot (23.165, 0.1, 55.30), yaw 0, box x 22.63..23.17, z 54.76..55.30:
+  on the cellar side room's east wall, between the two barrels (z ≥ 55.48) and the stacked cellar crates (z ≤ 54.35),
+  north of `CellarEndTrigger` (z ≤ 54.5). Legal while `Run_Accepted`, until `WorldFact_GangRun_GoodsStowed` / `Run_Done`
+  / `Reported` / `ReportedAll` / `Refused`: the stow is legal (a day-time stow can be redone), taking the goods back
+  once they count is theft (a visit opened legally stays legal to its end). `ContainerPutFact`
+  (`OnContainerItemPut`, `Item_GangBundle` ×3, `_requiredFact` = `HourWindowFact_Night_21_02`) →
+  `WorldFact_GangRun_GoodsStowed`.
+- `Load_Run` (no collider, no renderer, at `RunCrate`): `InventorySystem` with 3 × `Item_GangBundle`, scene `_saveId`,
+  and the `FactSeizure` that moves them into `RunCrate` on `Run_Accepted` (done fact `WorldFact_GangRun_CrateFilled`).
+- `BargeHold` (same, empty, at `DropCrate`): its `FactSeizure` empties `DropCrate` into it on
+  `DialogueFact_StashOwner_Run_Done` (done fact `WorldFact_GangRun_Shipped`): the goods have left.
+- **The basement is a 205° room:** an axis-aligned box from its colliders' bounds lands in the walls (`Base_Camp` is a
+  rotated slab). Place props in the room's frame (centre (44.40, −0.5, 52.40), right (−0.906, 0, 0.423), forward
+  (−0.423, 0, −0.906)), and check them against both colliders and the `BasementStores` sacks, which have none.
+- Both crates stand on baked NavMesh, out of the NPCs' paths; the NavMesh was not rebaked.
 
 ---
 

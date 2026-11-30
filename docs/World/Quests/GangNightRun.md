@@ -24,9 +24,9 @@ topic when Voss's quest starts later).
 |---|---|---|
 | P1 | **`ContainerPutFact`** (new component) | Sets a `WorldFact` once the container holds every listed item in at least its count, checked when the player puts something in (the reverse of `ContainerTakeFact`). Optional `_requiredFact`, read at the moment of the put (pull, so an `HourWindowFact` works). Quest Explorer setter support (`SceneFactSetters`), as for `ContainerTakeFact` / `ContainerOpenFact` |
 | P2 | **`RestrictedArea` legal-while** (code) | `_legalWhile` (ALL true) / `_legalUntil` (ANY true), as on `Ownership`: while legal, the player is not a trespasser there. `RA_GangBasement`: legal while `DialogueFact_StashOwner_Run_Accepted`, until `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` / `DialogueFact_StashOwner_Smuggling_Refused`. Permanent after the run (the access Brann grants). `RA_WarehouseCellar` stays restricted: the Company cellar is the run's risk |
-| P3 | **`Item_GangBundle`** (new item, **not** a quest item) | "An oilcloth bundle, tied and heavy. You didn't open it." A quest item can't be put into a container (`ItemSO.CanPlayerPart`), so the bundles are a normal item: not edible, `buyValue` / `sellValue` 0 (selling gains nothing). A player who drops or sells them can't stow the run until they get three back. World prefab can reuse a kit sack mesh; icon through `items:icon-prompt` |
-| P4 | **Run crates** (scene, `GangRun` hand-owned root) | `GangRun/RunCrate` in the gang basement by the stairs (clear of `BasementCrate` and the meeting spot), owned by Brann, `Ownership._legalWhile` = `QuestFact_GangNightRun_Started`, `_legalUntil` = `_Completed` / `_Failed`; **authored empty**, filled on `Run_Accepted` by a `FactSeizure` from hidden `GangRun/Load_Run` (3 × `Item_GangBundle`, done fact `WorldFact_GangRun_CrateFilled`), as `WarehouseInventory` P4b; `ContainerTakeFact` (`Item_GangBundle`) → `WorldFact_GangRun_GoodsTaken`. `GangRun/DropCrate` in the north half of the cellar side room (clear of `CellarEndTrigger` and the tunnel door), owned by Brann, put allowed; `ContainerPutFact` (3 × `Item_GangBundle`, `_requiredFact` = `HourWindowFact_Night_21_02`) → `WorldFact_GangRun_GoodsStowed`. On `DialogueFact_StashOwner_Run_Done` a `FactSeizure` empties `DropCrate` into hidden `GangRun/BargeHold` (done fact `WorldFact_GangRun_Shipped`): the goods have left |
-| P5 | **Check the Warehouse Guard's patrol** | `NpcPatrolRoutes/WarehouseGuard`: confirm the run is possible (the guard's route doesn't sit in the side room or block the passage at night). Being seen in the cellar is ordinary trespass, which is intended |
+| P3 | **`Item_GangBundle`** (new item, **not** a quest item) — **done** (spec-gang-night-run-crates-and-bundle) | "An oilcloth bundle, tied and heavy. You didn't open it." A quest item can't be put into a container (`ItemSO.CanPlayerPart`), so the bundles are a normal item: not edible, `maxStacks` 5, `buyValue` / `sellValue` 0 (selling gains nothing). **No world prefab**, so it can't be dropped; a player who sells them can't stow the run until they get three back. Icon not made yet (`items:icon-prompt`) |
+| P4 | **Run crates** (scene, `Quests/GangRun` hand-owned root) — **done** (spec-gang-night-run-crates-and-bundle; layout in `STARTING_TOWN.md` → Gang run) | `GangRun/RunCrate` in the gang basement by the stairs (clear of `BasementCrate` and the meeting spot), owned by Brann, `Ownership._legalWhile` = `DialogueFact_StashOwner_Run_Accepted`, `_legalUntil` = `DialogueFact_StashOwner_Run_Done` / Warden `Reported` / `ReportedAll` / Brann `Refused` (the run's own facts, same window as the quest's Started / Completed / Failed, so the scene needed no quest asset); **authored empty**, filled on `Run_Accepted` by a `FactSeizure` from hidden `GangRun/Load_Run` (3 × `Item_GangBundle`, done fact `WorldFact_GangRun_CrateFilled`), as `WarehouseInventory` P4b; `ContainerTakeFact` (`Item_GangBundle`) → `WorldFact_GangRun_GoodsTaken`. `GangRun/DropCrate` in the north half of the cellar side room (clear of `CellarEndTrigger` and the tunnel door), owned by Brann, put allowed, legal while `Run_Accepted` until `WorldFact_GangRun_GoodsStowed` / `Run_Done` / `Reported` / `ReportedAll` / `Refused` (stowing is legal, taking the goods back once they count is theft); `ContainerPutFact` (3 × `Item_GangBundle`, `_requiredFact` = `HourWindowFact_Night_21_02`) → `WorldFact_GangRun_GoodsStowed`. On `DialogueFact_StashOwner_Run_Done` a `FactSeizure` empties `DropCrate` into hidden `GangRun/BargeHold` (done fact `WorldFact_GangRun_Shipped`): the goods have left. Both crates are also in `SmugglersTunnel/Seizure`: a Company report empties them into the Company strongbox |
+| P5 | **Check the Warehouse Guard's patrol** — **done**: his waypoints are all on the hall floor (y 4.7) | `NpcPatrolRoutes/WarehouseGuard`: confirm the run is possible (the guard's route doesn't sit in the side room or block the passage at night). Being seen in the cellar is ordinary trespass, which is intended |
 
 ---
 
@@ -132,7 +132,7 @@ read_by:
     me with his keys and his tunnel.") at the END (step index 5) so earlier QuestFact step indices hold; walking the run
     also sets WorldFact_Smuggling_CellarEndFound / _TunnelWalked / _GangEndFound (steps 0–1, Voss's GateRoute)
   - WarehouseCellar: completes on WorldFact_Smuggling_CellarEndFound, which the run sets
-  - RA_GangBasement legal-while (P2), RunCrate ownership legal-while (P4)
+  - (none: RA_GangBasement and RunCrate's legal windows read the run's dialogue facts, not the QuestFacts)
 edits:
   - Mem_StashOwner_Tunnel ("I've been through your tunnel."): add QuestFact_GangNightRun_Started to its invalidation
     (Brann sent the player through it himself; the side question moves to the run report / RunSide topic)
@@ -244,11 +244,12 @@ rewards:
 
 ## Implementation Checklist
 
-- [ ] Prerequisites P1–P5 shipped
-- [ ] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Run_Accepted` / `_Run_Done`,
-  `HourWindowFact_Night_21_02`, `QuestFact_GangNightRun_Started` / `_Completed` / `_Failed`; `Data/Quests/GangNightRun/`:
-  `WorldFact_GangRun_CrateFilled` / `_GoodsTaken` / `_GoodsStowed` / `_Shipped` (with P4)
-- [ ] QuestFacts wired into the P2 / P4 scene objects (`RA_GangBasement` legal-while, `RunCrate` ownership legal-while)
+- [x] Prerequisites P1–P5 shipped (P1–P2 spec-container-put-fact-and-area-legal-window, P3–P5 spec-gang-night-run-crates-and-bundle)
+- [ ] Fact assets created — `Data/Facts/`: `QuestFact_GangNightRun_Started` / `_Completed` / `_Failed`. Already made
+  with P3–P4 (`Data/Facts/`): `DialogueFact_StashOwner_Run_Accepted` / `_Run_Done`, `HourWindowFact_Night_21_02`,
+  `WorldFact_GangRun_CrateFilled` / `_GoodsTaken` / `_GoodsStowed` / `_Shipped`
+- [x] Scene windows wired (P2 / P4): `RA_GangBasement` and `RunCrate` read `Run_Accepted` / `Run_Done` and the
+  Company-side facts directly, so no QuestFact goes into the scene
 - [ ] QuestSO created — `Assets/_Game/Data/Quests/GangNightRun/Quest_GangNightRun.asset`
 - [ ] Dialogue chains + memories created
   - `Data/NPCs/StashOwner/Dialogues/Run/` (`Start_`, `Text_`, `Choice_StashOwner_Run`, `Text_StashOwner_Run_Yes`),
