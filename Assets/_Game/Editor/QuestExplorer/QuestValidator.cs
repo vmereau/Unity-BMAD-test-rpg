@@ -332,6 +332,7 @@ namespace Game.Editor.QuestExplorer
             readers.Where(l => l.Source != FactLinkSource.QuestFactTarget
                                && l.Source != FactLinkSource.MemoryInvalidation
                                && l.Source != FactLinkSource.OwnershipUntil
+                               && l.Source != FactLinkSource.AreaLegalUntil
                                && !IsOwnPart(l, quest))
                    .GroupBy(l => l.Label).Select(g => g.First());
 

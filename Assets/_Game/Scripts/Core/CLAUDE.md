@@ -24,6 +24,7 @@
 | `StolenGoodsLedger` | **Static, runtime only (not saved).** Per-theft-incident record (spec-theft-return-or-fight, keyed by `TheftCommittedData.theftId`) of items (`StolenItemCount`) and gold taken; written by the player's `StolenGoodsTracker` (`Scripts/World/`), read by the catching NPC. Refused incidents stay marked until recovered or the brawl ends. `ClearAll` on play. |
 | `StolenGoodsRequest` | Synchronous query / take request (spec-theft-return-or-fight, `OnStolenGoodsRequested`): `EntityBrain` asks the victim how many stolen items / gold it still carries (`Take` = remove them). The victim's `InventorySystem` fills the item part, `GoldSystem` the gold part; an unhandled part = nothing available. |
 | `ContainerItemTakenData` | Payload of `OnContainerItemTaken` (`sourceInventory`, `item`), raised by `ContainerUI` per item moved to the player; read by `ContainerTakeFact` and `StolenGoodsTracker` (`Scripts/World/`). |
+| `ContainerItemPutData` | Payload of `OnContainerItemPut` (`targetInventory`, `item`, `count`), raised by `ContainerUI.PutItems` once per successful put; read by `ContainerPutFact` (`Scripts/World/`). |
 
 ---
 

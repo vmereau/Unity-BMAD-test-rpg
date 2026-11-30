@@ -442,6 +442,17 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void V22_FailedFactReadOnlyByAreaLegalUntil_IsFine()
+        {
+            var qf = MakeQuestFact(QuestState.IsFailed);
+            _sources.SceneFactReaders.Add(new FactLink
+            {
+                Fact = qf, Kind = FactLinkKind.Reader, Source = FactLinkSource.AreaLegalUntil, Label = "Area legal until: RA"
+            });
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V22"));
+        }
+
+        [Test]
         public void V22_FailedFactReadWithFailedPart_IsFine()
         {
             _quest.failedParts.Add(Part(_killFact));

@@ -58,6 +58,8 @@ namespace Game.Editor.QuestExplorer
                         AddSceneSetter(s, setter, FactLinkSource.ContainerTake, $"Container take: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<ContainerOpenFact>(true))
                         AddSceneSetter(s, setter, FactLinkSource.ContainerOpen, $"Container open: {setter.name}");
+                    foreach (var setter in root.GetComponentsInChildren<ContainerPutFact>(true))
+                        AddSceneSetter(s, setter, FactLinkSource.ContainerPut, $"Container put: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<WorldFactTrigger>(true))
                         AddSceneSetter(s, setter, FactLinkSource.WorldFactTrigger, $"Fact trigger: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<DoorLatch>(true))
@@ -81,6 +83,11 @@ namespace Game.Editor.QuestExplorer
                     {
                         AddSceneArrayReaders(s, ownership, FactLinkSource.OwnershipWhile, $"Legal while: {ownership.name}", "_legalWhile");
                         AddSceneArrayReaders(s, ownership, FactLinkSource.OwnershipUntil, $"Legal until: {ownership.name}", "_legalUntil");
+                    }
+                    foreach (var area in root.GetComponentsInChildren<RestrictedArea>(true))
+                    {
+                        AddSceneArrayReaders(s, area, FactLinkSource.AreaLegalWhile, $"Area legal while: {area.name}", "_legalWhile");
+                        AddSceneArrayReaders(s, area, FactLinkSource.AreaLegalUntil, $"Area legal until: {area.name}", "_legalUntil");
                     }
                 }
             CollectPrefabs(s.KilledBindings);
@@ -238,6 +245,8 @@ namespace Game.Editor.QuestExplorer
             if (!string.IsNullOrEmpty(takeScriptGuid)) setterScripts[takeScriptGuid] = (FactLinkSource.ContainerTake, "Container take", "_fact");
             string openScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/ContainerOpenFact.cs");
             if (!string.IsNullOrEmpty(openScriptGuid)) setterScripts[openScriptGuid] = (FactLinkSource.ContainerOpen, "Container open", "_fact");
+            string putScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/ContainerPutFact.cs");
+            if (!string.IsNullOrEmpty(putScriptGuid)) setterScripts[putScriptGuid] = (FactLinkSource.ContainerPut, "Container put", "_fact");
             if (!string.IsNullOrEmpty(triggerScriptGuid)) setterScripts[triggerScriptGuid] = (FactLinkSource.WorldFactTrigger, "Fact trigger", "_fact");
             if (!string.IsNullOrEmpty(latchScriptGuid)) setterScripts[latchScriptGuid] = (FactLinkSource.DoorLatch, "Door latch", "_unlatchedFact");
             string seizureScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactSeizure.cs");
@@ -249,6 +258,7 @@ namespace Game.Editor.QuestExplorer
             // Scene components whose _fact (any Fact) is read: FactRemovedObject.
             string removerScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactRemovedObject.cs");
             string ownershipScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/Ownership.cs");
+            string areaScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/RestrictedArea.cs");
             var factByGuid = new Dictionary<string, Fact>();
             foreach (var fact in s.AllFacts)
             {
@@ -270,7 +280,7 @@ namespace Game.Editor.QuestExplorer
                 try
                 {
                     string text = File.ReadAllText(path);
-                    string killedScanText = text; // minus reader blocks (FactRemovedObject, FactSeizure, FactStock, Ownership): a KilledFact read there is not a setter
+                    string killedScanText = text; // minus reader blocks (FactRemovedObject, FactSeizure, FactStock, Ownership, RestrictedArea): a KilledFact read there is not a setter
                     // Only the fact field on this component is a setter; unrelated scene fact references are readers.
                     foreach (Match block in Regex.Matches(text, @"(?ms)^--- !u!114 .*?(?=^---|\z)"))
                     {
@@ -307,14 +317,22 @@ namespace Game.Editor.QuestExplorer
                                     });
                             killedScanText = killedScanText.Replace(block.Value, string.Empty);
                         }
-                        if (!string.IsNullOrEmpty(ownershipScriptGuid) && script.Groups[1].Value == ownershipScriptGuid)
+                        bool isOwnership = !string.IsNullOrEmpty(ownershipScriptGuid) && script.Groups[1].Value == ownershipScriptGuid;
+                        bool isArea = !string.IsNullOrEmpty(areaScriptGuid) && script.Groups[1].Value == areaScriptGuid;
+                        if (isOwnership || isArea)
                         {
                             // Legal-window facts are read (a KilledFact there is not a setter).
-                            foreach (var (field, source, what) in new[]
-                                     {
-                                         ("_legalWhile", FactLinkSource.OwnershipWhile, "Legal while"),
-                                         ("_legalUntil", FactLinkSource.OwnershipUntil, "Legal until")
-                                     })
+                            foreach (var (field, source, what) in isOwnership
+                                         ? new[]
+                                         {
+                                             ("_legalWhile", FactLinkSource.OwnershipWhile, "Legal while"),
+                                             ("_legalUntil", FactLinkSource.OwnershipUntil, "Legal until")
+                                         }
+                                         : new[]
+                                         {
+                                             ("_legalWhile", FactLinkSource.AreaLegalWhile, "Area legal while"),
+                                             ("_legalUntil", FactLinkSource.AreaLegalUntil, "Area legal until")
+                                         })
                                 foreach (string guidRead in FactGuidsInArray(block.Value, field))
                                     if (factByGuid.TryGetValue(guidRead, out var readFact))
                                         s.SceneFactReaders.Add(new FactLink

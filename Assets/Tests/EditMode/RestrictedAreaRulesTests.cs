@@ -13,6 +13,13 @@ namespace Tests.EditMode
         private static readonly Vector3 Center = new(1f, 2f, 0f);
         private static readonly Vector3 Size = new(4f, 2f, 6f);
 
+        [TestCase(true, false, true)]   // restricted hour, no legal window → trespass
+        [TestCase(true, true, false)]   // restricted hour, legal window open → the player may be there
+        [TestCase(false, false, false)] // outside the hours
+        [TestCase(false, true, false)]
+        public void IsRestricted_HoursAndLegalWindow(bool hourRestricted, bool legalWindow, bool expected) =>
+            Assert.AreEqual(expected, RestrictedAreaRules.IsRestricted(hourRestricted, legalWindow));
+
         [Test]
         public void InsideBox_True() => Assert.IsTrue(RestrictedAreaRules.IsInsideBox(new Vector3(2f, 2.5f, -2f), Center, Size));
 

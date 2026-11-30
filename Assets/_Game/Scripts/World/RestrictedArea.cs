@@ -33,6 +33,12 @@ namespace Game.World
         [Range(0, 23)] [SerializeField] private int _startHour = 21;
         [Range(0, 23)] [SerializeField] private int _endHour = 6;
 
+        [Header("Legal window (optional)")]
+        [Tooltip("The player may be here while ALL of these are true (and none of Legal Until). Any Fact, computed allowed. Both lists empty = no window. Empty here with Legal Until filled = legal from the start until a Legal Until fact turns true.")]
+        [SerializeField] private Fact[] _legalWhile = System.Array.Empty<Fact>();
+        [Tooltip("The legal window closes as soon as ANY of these is true (e.g. the side the gang won't forgive). Filled alone (Legal While empty), the area is legal from the start until one turns true.")]
+        [SerializeField] private Fact[] _legalUntil = System.Array.Empty<Fact>();
+
         [Header("Reaction")]
         [Tooltip("Scolds given before owners attack the trespasser instead of warning, chasing and scolding. 0 = attack on sight.")]
         [Min(0)] [SerializeField] private int _warningsBeforeFight = 1;
@@ -58,16 +64,36 @@ namespace Game.World
         /// with <c>InteractionSystem</c>'s positive theft ids.</summary>
         public int OpenIncidentId { get; private set; }
 
-        /// <summary>Within the hours window and not in a grace period.</summary>
+        /// <summary>Within the hours window, not in a grace period, and outside the legal window (if any).</summary>
         public bool IsRestrictedNow
         {
             get
             {
                 if (Time.time < _graceUntil) return false;
                 GameClock clock = GameClock.Active;
-                return RestrictedAreaRules.IsRestrictedHour(clock != null, _useHours, clock != null ? clock.Hour : 0,
-                    _startHour, _endHour);
+                bool hourRestricted = RestrictedAreaRules.IsRestrictedHour(clock != null, _useHours,
+                    clock != null ? clock.Hour : 0, _startHour, _endHour);
+                return RestrictedAreaRules.IsRestricted(hourRestricted, hourRestricted && IsLegalWindowNow());
             }
+        }
+
+        private static readonly System.Func<Fact, bool> s_getFact = fact => WorldStateManager.Instance.GetFact(fact);
+
+        // Read on every perception / pursuit check: window-less areas return before touching any fact (a stored fact's
+        // lookup builds its key string), and TryFindTrespassedArea only asks once the point is inside. The reader is a
+        // cached delegate. Same rule as Ownership's legal window.
+        private bool IsLegalWindowNow()
+        {
+            if (((_legalWhile?.Length ?? 0) + (_legalUntil?.Length ?? 0)) == 0) return false;
+            return WorldStateManager.Instance != null && Ownership.IsLegalWindowOpen(_legalWhile, _legalUntil, s_getFact);
+        }
+
+        private static bool HasEmptySlot(Fact[] facts)
+        {
+            if (facts == null) return false;
+            foreach (Fact fact in facts)
+                if (fact == null) return true;
+            return false;
         }
 
         private void Awake()
@@ -78,6 +104,8 @@ namespace Game.World
                 GameLog.Warn(TAG, $"{DebugName}: no BoxCollider shape — the area contains nothing");
             if (_ownerEntities.Count == 0 && _ownerFactions.Count == 0)
                 GameLog.Warn(TAG, $"{DebugName}: no owners — nobody will ever react");
+            if (HasEmptySlot(_legalWhile) || HasEmptySlot(_legalUntil))
+                GameLog.Warn(TAG, $"{DebugName}: empty legal-while / legal-until slot — the legal window stays closed");
         }
 
         private void OnEnable() => _active.Add(this);
@@ -160,7 +188,7 @@ namespace Game.World
             for (int i = 0; i < _active.Count; i++)
             {
                 RestrictedArea a = _active[i];
-                if (a.IsOwnedBy(entity, faction) && a.IsRestrictedNow && a.Contains(point))
+                if (a.IsOwnedBy(entity, faction) && a.Contains(point) && a.IsRestrictedNow)
                 {
                     area = a;
                     return true;

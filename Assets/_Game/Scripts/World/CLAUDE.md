@@ -35,6 +35,7 @@
 | `FactStock` / `FactStockRules` | Once a fact is true, adds authored items to an inventory (NPC trade stock), once (done fact) → `FACT_OBJECTS.md` |
 | `ContainerTakeFact` | Sets a WorldFact on the first take of an allowlisted item from its container → `FACT_OBJECTS.md` |
 | `ContainerOpenFact` | Sets a WorldFact the first time the player opens its container → `FACT_OBJECTS.md` |
+| `ContainerPutFact` | Sets a WorldFact once the player has put the listed goods into its container (optional required fact) → `FACT_OBJECTS.md` |
 | `ClockNightLight` | Fades a light + glow quads by night level from `GameClock.Active` → `FACT_OBJECTS.md` |
 | `PersistentID` | Marks an entity as permanently tracked by `WorldStateManager` → Persistence below |
 | `SaveableObject` | Save participant (`ISaveable`) for world objects → Persistence below |

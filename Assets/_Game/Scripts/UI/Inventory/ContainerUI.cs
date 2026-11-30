@@ -13,6 +13,8 @@ namespace Game.UI
 
         [SerializeField] private InventorySystem _playerInventory;
         [SerializeField] private GameEventSO_ContainerItemTaken _onItemTaken;
+        [Tooltip("Raised once per successful put (units put), read by ContainerPutFact.")]
+        [SerializeField] private GameEventSO_ContainerItemPut _onItemPut;
         private InventorySystem _containerInventory;
         private bool _takeOnly;
 
@@ -261,9 +263,11 @@ namespace Game.UI
                 put++;
             }
             if (put == 0) return;
+            GameLog.Info(TAG, $"Put {put} x {item.itemName} into container");
+            // Before the repaint: a fact it sets can move this container's goods (FactSeizure), and the grid must show that.
+            _onItemPut?.Raise(new ContainerItemPutData { targetInventory = _containerInventory, item = item, count = put });
             RefreshGrids();
             RefreshDetailPanelAfterAction(item, index, ContainerSide.Player);
-            GameLog.Info(TAG, $"Put {put} x {item.itemName} into container");
         }
 
         private void ShowContextMenu(int slotIndex, Vector2 screenPos, ContainerSide side)

@@ -110,6 +110,43 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void SceneFactSetter_ContainerPut_IsAFactSetter()
+        {
+            var fact = Make<WorldFact>("WorldFact_GoodsStowed").Init("GoodsStowed");
+            var index = QuestReferenceIndex.Build(new IndexSources
+            {
+                AllFacts = new Fact[] { fact },
+                SceneFactSetters =
+                {
+                    new FactLink { Fact = fact, Kind = FactLinkKind.Setter, Source = FactLinkSource.ContainerPut, Label = "Container put: DropCrate" }
+                }
+            });
+
+            var setters = index.GetSetters(fact);
+            Assert.AreEqual(1, setters.Count);
+            Assert.AreEqual(FactLinkSource.ContainerPut, setters[0].Source);
+        }
+
+        [Test]
+        public void SceneFactReader_AreaLegalWindow_IsAFactReader()
+        {
+            var accepted = Make<WorldFact>("WorldFact_RunAccepted").Init("RunAccepted");
+            var reported = Make<WorldFact>("WorldFact_Reported").Init("Reported");
+            var index = QuestReferenceIndex.Build(new IndexSources
+            {
+                AllFacts = new Fact[] { accepted, reported },
+                SceneFactReaders =
+                {
+                    new FactLink { Fact = accepted, Kind = FactLinkKind.Reader, Source = FactLinkSource.AreaLegalWhile, Label = "Area legal while: RA_GangBasement" },
+                    new FactLink { Fact = reported, Kind = FactLinkKind.Reader, Source = FactLinkSource.AreaLegalUntil, Label = "Area legal until: RA_GangBasement" }
+                }
+            });
+
+            Assert.AreEqual(FactLinkSource.AreaLegalWhile, index.GetReaders(accepted)[0].Source);
+            Assert.AreEqual(FactLinkSource.AreaLegalUntil, index.GetReaders(reported)[0].Source);
+        }
+
+        [Test]
         public void ClosedSceneRef_ProducesClosedSceneSetterWithPath()
         {
             var fact = Make<KilledFact>().Init("guid-2");

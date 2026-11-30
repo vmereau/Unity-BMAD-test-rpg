@@ -1795,3 +1795,16 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 - **Theft return takes quest items too** (`InventorySystem.HandleStolenGoodsRequested` skips `CanPlayerPart`, as for
   keys). A quest item stolen from a container and taken back by a catcher can't be returned to its container; the only
   way back is looting the catcher. Accepted for `CompanyPaper`; revisit if another quest relies on a stolen quest item.
+
+## From spec-container-put-fact-and-area-legal-window (2026-11-30)
+
+- **Trespass response when an area stops being restricted mid-detection** (pre-existing for hours / grace, now also
+  quest-driven by the legal window): `EntityBrain.RespondToDetectedTarget` (non-combat path) finds `IsTrespassTarget()`
+  false and falls through to a hostile-sight bark / Warning for up to one `targetScanInterval`. The Searching path
+  (`calmTrespasser`) and the wake path already guard it. Fix: return calm when `_perception.IsTrespassing` but the area
+  is no longer restricted.
+- **A chase ended by the legal window opening plays `TrespassFledBarks`** ("no longer restricted" in the log), as if the
+  player ran, and leaves the area's `OpenIncidentId` set. Same as an hours boundary today.
+- **A trespass brawl already running doesn't stop when the window opens**, and warnings from before the window still
+  count when it closes (owners at the threshold attack on sight). Check this for `RA_GangBasement` in GangNightRun's
+  scene pass: a player who sides with the Company while inside the basement.

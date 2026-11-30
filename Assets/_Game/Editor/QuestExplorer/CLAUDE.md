@@ -61,9 +61,9 @@ Claude can't click the window — it reads the same data as text:
   choices, and a live state badge in Play Mode (locked / active / active · dialogue played / invalidated).
   A memory is involved if a condition reads a quest part fact (or a QuestFact targeting the quest), or its
   start dialogue chain sets a part fact. Not transitive.
-- Scene WorldFact setters (`ContainerTakeFact`, `ContainerOpenFact`, `WorldFactTrigger`: their `_fact` field; `DoorLatch`: `_unlatchedFact`) go into
+- Scene WorldFact setters (`ContainerTakeFact`, `ContainerOpenFact`, `ContainerPutFact` (`[Put]`), `WorldFactTrigger`: their `_fact` field; `DoorLatch`: `_unlatchedFact`) go into
   `IndexSources.SceneFactSetters`, from loaded scenes and as text from closed ones.
-- Scene fact readers (`FactRemovedObject._fact` and `_anyOfFacts`, any `Fact`; `FactSeizure._facts`, tag `[Seizes]`; `FactStock._facts`, tag `[Stocks]`; `Ownership._legalWhile`, tag `[Legal]`, and `_legalUntil`, tag `[Legal until]`; `quest_report` prints the enum
+- Scene fact readers (`FactRemovedObject._fact` and `_anyOfFacts`, any `Fact`; `FactSeizure._facts`, tag `[Seizes]`; `FactStock._facts`, tag `[Stocks]`; `Ownership._legalWhile`, tag `[Legal]`, and `_legalUntil`, tag `[Legal until]`; `RestrictedArea._legalWhile` / `_legalUntil`, tags `[Area legal]` / `[Area legal until]`, enum `AreaLegalWhile` / `AreaLegalUntil`; `quest_report` prints the enum
 names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   into `IndexSources.SceneFactReaders` the same way (`FactLinkSource.FactRemovedObject`, tag `[Removes]`), and
   `FactSeizure._doneFact` / `FactStock._doneFact` into the setters; arrays are read from closed scenes by `FactGuidsInArray`; their blocks are left out of the closed-scene KilledFact GUID
@@ -108,7 +108,7 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
 - **Outcome rules V20–V24** (spec-quest-validator-outcome-rules, found in WarehouseInventory): with ≥2 completed parts,
   a reward on the IsCompleted `QuestFact` pays every outcome the same (V20 Warning) and anything else gated on it opens
   for every outcome (V21 Info); an IsFailed `QuestFact` read while the quest has no failed parts is never true
-  (V22 Warning). Both skip **closers** (memory invalidations, `Ownership._legalUntil`): closing on any ending is
+  (V22 Warning). Both skip **closers** (memory invalidations, `Ownership._legalUntil`, `RestrictedArea._legalUntil`): closing on any ending is
   normal, and a closer that never fires does no harm — `Ownership`'s tooltip recommends Completed + Failed there; a dialogue-fact reward whose fact has ≥2
   setters pays again (V23 Warning, `PlayerRewards` has no once-only guard); every completion set by one NPC's
   dialogue while that NPC's `KilledFact` is not a failed part leaves the quest open forever if they die (V24 Info;

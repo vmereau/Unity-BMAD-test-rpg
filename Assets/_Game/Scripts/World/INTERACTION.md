@@ -90,6 +90,15 @@ hours window (`_useHours`, start incl. / end excl., wraps midnight, no `GameCloc
 `RecordWarning(expiryHours)` on each scold, `ActiveWarnings` (expire `StealthConfigSO.trespassWarningExpiryHours` = 24
 in-game hours after the latest; no clock → never; a save from before it → expired), `ShouldFightTrespasser` (owners
 brawl instead of warn / chase / scold), `ClearWarnings()` when the player is knocked out in that fight.
+Optional **legal window** (spec-container-put-fact-and-area-legal-window; GangNightRun P2): `_legalWhile` (ALL true) /
+`_legalUntil` (ANY true closes it), any `Fact`, same rule as `Ownership` (`Ownership.IsLegalWindowOpen`): while open,
+`IsRestrictedNow` is false, so owners don't perceive the player as a trespasser and a running chase drops on its next
+check. Both lists empty = unchanged; `_legalUntil` filled alone = legal from the start until one turns true; an empty slot
+keeps the window closed (warned in `Awake`). Facts are read only inside the hours window, and `TryFindTrespassedArea`
+reads them only once the point is inside. A window set as a prefab-instance override (hut areas) is indexed by the Quest
+Explorer only while the scene is loaded. Opening the window doesn't stop a brawl already running, and warnings given
+before it still count once it closes. Tests: `RestrictedAreaLegalWindowTests`. Quest Explorer readers `[Area legal]` / `[Area legal until]` (the latter is a closer, like
+`[Legal until]`).
 
 - Static active list + `TryFindTrespassedArea(point, entity, faction, out area)` (owned, restricted now, contains).
   `StartGrace(s)` (owners ignore it, closes the open incident), `OpenIncident()` (negative ids so they never collide
@@ -104,7 +113,7 @@ brawl instead of warn / chase / scold), `ClearWarnings()` when the player is kno
   whose builder creates an inactive `RestrictedArea` child itself (`Prefabs/World/Huts/CLAUDE.md`).
 
 **`RestrictedAreaRules`** — **static, pure.** `IsInsideBox`, `IsRestrictedHour` (uses `GameTime.IsHourInWindow`,
-shared with `NpcRoutineSchedule`), `IsOwner`, `ActiveWarnings` (expiry), `ShouldFight` (threshold).
+shared with `NpcRoutineSchedule`), `IsRestricted` (hours × legal window), `IsOwner`, `ActiveWarnings` (expiry), `ShouldFight` (threshold).
 `RestrictedAreaRulesTests`.
 
 ---

@@ -129,6 +129,23 @@ set as a prefab-instance override is not read (same limit as `ContainerTakeFact`
 
 ---
 
+## ContainerPutFact
+
+Sets its `_fact` (WorldFact) once the player has stowed the listed goods in its sibling `InventorySystem`
+(spec-container-put-fact-and-area-legal-window; GangNightRun P1, the run's drop crate). It listens to
+`OnContainerItemPut` (`ContainerItemPutData { targetInventory, item, count }`), raised **only** by
+`ContainerUI.PutItems`, once per successful put: seizures (`FactSeizure`), stock (`FactStock`), save restores and NPC moves
+never raise it. On a put of a **listed** good into its own inventory (a put of anything else never counts) it records when the fact is unset, the optional `_requiredFact` is true
+**at that moment** (pull, so an `HourWindowFact` works; Missing slot blocks, as `ContainerOpenFact`) and the inventory
+holds at least each `_items` count (`HoldsAll`, all entries). Goods stowed while the required fact is false don't count
+until the next put after it turns true (take one out, put it back). No event / fact / valid item list → error, disabled.
+Quest items can't be put in a container (`ItemSO.CanPlayerPart`), so the listed goods must be normal items. Quest
+Explorer: `_fact` setter (`[Put]`) in loaded and closed scenes (`_requiredFact` not indexed; a `_fact` set as a
+prefab-instance override is only seen while the scene is loaded, as `ContainerTakeFact`). `ContainerUI` raises the event
+before repainting, so a fact reaction that moves the crate's goods shows at once. Tests: `ContainerPutFactTests`.
+
+---
+
 ## ClockNightLight
 
 Fades a `Light` and its additive glow quads with `1 - DayNightMath.Daylight`, polled from `GameClock.Active` (region

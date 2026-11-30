@@ -27,6 +27,12 @@ namespace Game.World
             !useHours || !hasClock || GameTime.IsHourInWindow(startHour, endHour, hour);
 
         /// <summary>
+        /// True when the player is trespassing at this moment: inside the hours window and outside the area's legal window
+        /// (<see cref="Ownership.IsLegalWindowOpen"/>, e.g. a quest that lets the player in).
+        /// </summary>
+        public static bool IsRestricted(bool hourRestricted, bool legalWindowOpen) => hourRestricted && !legalWindowOpen;
+
+        /// <summary>
         /// Warnings still in force: <paramref name="count"/> while the latest one (<paramref name="lastWarningAt"/>, world
         /// seconds) is younger than <paramref name="expiryHours"/> in-game hours. Without a clock they never expire. A
         /// warning dated after <paramref name="now"/> (a save from before it was loaded) is treated as expired.

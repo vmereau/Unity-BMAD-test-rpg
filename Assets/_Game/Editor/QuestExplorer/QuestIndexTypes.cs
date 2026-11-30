@@ -47,6 +47,12 @@ namespace Game.Editor.QuestExplorer
         OwnershipWhile,
         /// <summary>A scene <c>Ownership</c> legal window closes once any <c>_legalUntil</c> fact is true (a closer).</summary>
         OwnershipUntil,
+        /// <summary>A scene <c>ContainerPutFact</c> sets its fact once the player has stowed the listed goods.</summary>
+        ContainerPut,
+        /// <summary>A scene <c>RestrictedArea</c> is legal for the player while its <c>_legalWhile</c> facts are all true.</summary>
+        AreaLegalWhile,
+        /// <summary>A scene <c>RestrictedArea</c> legal window closes once any <c>_legalUntil</c> fact is true (a closer).</summary>
+        AreaLegalUntil,
     }
 
     /// <summary>One edge between a <see cref="Fact"/> and the asset / scene object that sets or reads it.</summary>
