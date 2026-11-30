@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_WarehouseManager_Help_AlreadyGot
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: One on you already? Then give it here, quick, before the yard sees it. Ah. That's it, that's the one. Look at that, steady as a plumb line. Forty-one sacks. I knew it was forty-one. I owe you, and I write down what I owe.
+  nextNode: {fileID: 0}
+  _id: f3187fd759c0d494aaa3ea832a5d2fd8

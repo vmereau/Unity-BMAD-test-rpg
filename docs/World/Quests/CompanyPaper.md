@@ -80,6 +80,10 @@ failedParts:        # completed wins once it is true (QuestSO.IsFailed returns f
 `Scripts/AI/PERCEPTION.md`), quest items included, into the catcher's inventory. The slips can't go back into the desk,
 so the way to get them back is to loot the catcher. Accepted: stealing unseen is the errand.
 
+**Slips taken before the offer.** The desk is open from the start, so the player may hold the slips before asking
+Brann for work. The offer then shows "I've already got them." (hidden otherwise): it hands them over and records the
+start and completion facts together, so the quest starts and completes at once with the same 15 gold + 100 XP.
+
 No steps: getting the slips has no fact of its own (they're in the inventory or they aren't), and the hand-in choice
 shows red while the player has none (as `ManagersBottle`).
 
@@ -108,14 +112,17 @@ npcs:
     memories:
       - asset: Mem_StashOwner_Work
         unlock:     []
-        invalidate: [DialogueFact_StashOwner_Paper_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
+        invalidate: [DialogueFact_StashOwner_Paper_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_StashOwner_Paper_Given]
+        # Paper_Given closes it too, so both setters of the 15-gold fact sit in topics that fact closes (pays once, V23)
         dialogue_topic: Work   # "Got any work for me?"
         dialogue:
           - NPC: "Everybody in this camp wants work from me, newcomer, and most of them I wouldn't trust to carry water. So something small first, and we'll see what your hands do."
           - NPC (choice prompt): "Osgar Pruitt keeps the Company's paper in his desk in the tally room. Bills of lading, blank, the Company's mark at the top. I want a few. He stands on the ramp twice a day watching the barge, and he sleeps like a drunk, because he is one. Will you get them?"
           - Player: "I'll get them."  → Text_StashOwner_Work_Yes  [sets: DialogueFact_StashOwner_Paper_Accepted]
+          - Player: "I've already got them."  → Text_StashOwner_Work_AlreadyGot  [sets: DialogueFact_StashOwner_Paper_Accepted + extraFacts DialogueFact_StashOwner_Paper_Given]  [requiredItem: Item_LadingSlips (consumed), hideWhenMissing]
           - Player: "Not my business."  → END
           - NPC (Yes): "Good. Paper, a handful, and nobody shouting about it. Don't bring me his ink-pot as well."
+          - NPC (AlreadyGot): "In your pocket before I asked for it. Quick hands, or plans of your own for that paper; I'll learn which soon enough. Fifteen coin, and I'll remember your name. Come back when you want more."
 
       - asset: Mem_StashOwner_Paper
         unlock:     [DialogueFact_StashOwner_Paper_Accepted]

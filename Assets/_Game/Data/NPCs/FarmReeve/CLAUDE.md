@@ -60,7 +60,9 @@ The barn-theft quest `TitheBarnShortfall` (`Data/Quests/TitheBarnShortfall/`) st
 
 - `Dialogues/Shortfall/` — quest start; the sighting choice, gated on `Mem_FarmReeve_GateSeenVenn`, starts the quest
   (sets `Accepted`) and gives the "real proof" warning; `Choice_FarmReeve_Shortfall_Venn` then sets `NeedProof` and ends
-  on `Text_FarmReeve_Shortfall_VennAccept`.
+  on `Text_FarmReeve_Shortfall_VennAccept`. "I found this in Brann's stash." (shown only while holding `Item_BrannsTally`)
+  hands it in on the spot: `Accepted` + `ReportedGuard` (`extraFacts`) → `Text_FarmReeve_Shortfall_Tally` → the shared
+  `ShortfallReport/Text_FarmReeve_Report_Guard_2` Warden hook.
 - `Dialogues/ShortfallReport/` — open from quest start; name Venn by handing over `Item_BrannsTally`, the no-proof Venn
   line gated on `Mem_FarmReeve_GateCaught` sets `NeedProof`, Pim gated on `Mem_FarmReeve_GateDeal`.
 - `Dialogues/ShortfallAfter/` — one repeatable aftermath per ending.

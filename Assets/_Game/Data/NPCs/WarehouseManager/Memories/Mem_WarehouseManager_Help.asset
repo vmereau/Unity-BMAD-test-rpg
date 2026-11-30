@@ -15,5 +15,6 @@ MonoBehaviour:
   unlockConditions: []
   invalidationConditions:
   - {fileID: 11400000, guid: 4cf950aba2f10df4cb523dfb805ab858, type: 2}
+  - {fileID: 11400000, guid: a390a549ff30fc84382a5a25241a83ce, type: 2}
   effects:
     startdialog: {fileID: 11400000, guid: 2a8543c3f142d7948a85f460114fe297, type: 2}

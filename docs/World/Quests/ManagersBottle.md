@@ -62,6 +62,10 @@ completedParts:
 failedParts: []
 ```
 
+**Beer already in the bag.** Beer is sold and stealable from the start, so the player may carry one when Osgar first
+asks. His offer then shows "I've got one on me." (hidden otherwise): it hands the beer over and records the start and
+completion facts together, so the quest starts and completes at once (same 100 XP).
+
 No steps: getting the beer has no fact (it's in the inventory or it isn't), and the hand-in choice shows red while the
 player has none.
 
@@ -93,13 +97,15 @@ npcs:
     memories:
       - asset: Mem_WarehouseManager_Help
         unlock:     []
-        invalidate: [DialogueFact_WarehouseManager_Bottle_Accepted]
+        invalidate: [DialogueFact_WarehouseManager_Bottle_Accepted, DialogueFact_WarehouseManager_Bottle_Given]
         dialogue_topic: Help   # "Need a hand with anything?"
         dialogue:
           - NPC: "A hand? Look at mine. Forty-one sacks of meal, and I've written forty-four, then thirty-one, then something that might be a seven. It's not the count, it's the morning. A beer would settle it. One. From the canteen."
           - NPC (choice prompt): "I can't fetch it myself, not with the Warden's office looking down on the yard. Would you?"
           - Player: "I'll get you one."  → Text_WarehouseManager_Help_Yes  [sets: DialogueFact_WarehouseManager_Bottle_Accepted]
+          - Player: "I've got one on me."  → Text_WarehouseManager_Help_AlreadyGot  [sets: DialogueFact_WarehouseManager_Bottle_Accepted + extraFacts DialogueFact_WarehouseManager_Bottle_Given]  [requiredItem: Item_Beer (consumed), hideWhenMissing]
           - Player: "Not my business."  → END
+          - NPC (AlreadyGot): "One on you already? Then give it here, quick, before the yard sees it. Ah. That's it, that's the one. Look at that, steady as a plumb line. Forty-one sacks. I knew it was forty-one. I owe you, and I write down what I owe."
           - NPC (Yes): "Good. Quietly, mind. Aldric at the canteen sells it by the cup, or by the bottle if you smile. I'll be here, where I always am."
 
       - asset: Mem_WarehouseManager_Bottle

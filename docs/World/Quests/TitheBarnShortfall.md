@@ -53,6 +53,11 @@ midnight, alone. The catch itself (`BarnDoorTrigger`) needs the quest started.
    topic. It is the mafia route hook, and its quests come later. A player who took the deal and still
    named Venn keeps the 40 gold, and the Brann hook closes.
 
+**Tally before the quest.** `BrannsStash` is open from the start, so a player may hold the tally before Pell ever
+mentions his barn. His start topic then shows "I found this in Brann's stash. Does it add up?" (hidden otherwise): it
+hands the tally over and records `Accepted` + `ReportedGuard` together, so the quest starts and completes at once with
+the Venn ending's rewards (the "Something with his name on it" step is already done by the take).
+
 Fail: Venn dies before the report ("dead men keep their secrets").
 
 ---
@@ -223,7 +228,8 @@ npcs:
     memories:
       - asset: Mem_FarmReeve_Shortfall
         unlock:     [WorldFact_Arrival_Done]
-        invalidate: [DialogueFact_FarmReeve_Shortfall_Accepted]
+        invalidate: [DialogueFact_FarmReeve_Shortfall_Accepted, DialogueFact_FarmReeve_Shortfall_ReportedGuard]
+        # ReportedGuard closes it too, so every setter of the 25-gold fact sits in a topic that fact closes (pays once, V23)
         dialogue_topic: Shortfall   # topic text: "Anything I can do for you around the fields?"
         dialogue:
           - NPC: "Around the fields? The gang works the fields, and I count what they bring in. No, what I could use is a pair of eyes nobody in this camp has bought yet, and you're new, so yours might still be your own. My tithe barn comes up short. Every week."
@@ -231,7 +237,10 @@ npcs:
           - NPC: "And the lock is never forced. I check it myself. So either I've a ghost in my barn, or someone walks in through the door like he owns it."
           - Player: "I'll find your thief."  → Text_FarmReeve_Shortfall_Accept  [sets: DialogueFact_FarmReeve_Shortfall_Accepted]
           - Player: "I've seen Venn around the barn at night. Is that suspicious?"  → Text_FarmReeve_Shortfall_Venn  [sets: DialogueFact_FarmReeve_Shortfall_Accepted]  [requires: Mem_FarmReeve_GateSeenVenn]
+          - Player: "I found this in Brann's stash. Does it add up?"  → Text_FarmReeve_Shortfall_Tally → Text_FarmReeve_Report_Guard_2  [sets: DialogueFact_FarmReeve_Shortfall_Accepted + extraFacts DialogueFact_FarmReeve_Shortfall_ReportedGuard]  [requiredItem: Item_BrannsTally (consumed), hideWhenMissing]
           - Player: "Not my problem."  → END
+          - NPC (Tally): "You had this before I'd said a word? O.V., three sacks, twelve coin, every week, in the gang's own chalk. O.V. is Osric Venn, on my fields gate, with a Company key. So it was never my count that was wrong. I'll take it to the Warden myself, and write down who brought it. Twenty-five, counted twice."
+          # then the shared Warden hook line (Text_FarmReeve_Report_Guard_2)
           - NPC (Venn): "Venn? Mind your tongue with that name. He's a Company guard, and a guard at the barn after dark is a guard on duty until somebody shows me otherwise. Accuse a Company man on a newcomer's word and it's the newcomer who gets counted. Bring me real proof, not a stroll in the dark."
           - Choice_FarmReeve_Shortfall_Venn NPC: "So. Are you still looking for my thief, or only for trouble?"
           - Player: "Then I'll find you proof."  → Text_FarmReeve_Shortfall_VennAccept  [sets: DialogueFact_FarmReeve_Shortfall_NeedProof]

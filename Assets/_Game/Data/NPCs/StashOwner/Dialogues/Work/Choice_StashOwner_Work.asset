@@ -20,16 +20,30 @@ MonoBehaviour:
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: ebbefe838b5450d498003df06fff6a3d, type: 2}
     dialogueFact: {fileID: 11400000, guid: af01dfd565408fe4c8bb2cad6959d513, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+  - text: I've already got them.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 2a40961c730d03f4b99d0ac9db3757d0, type: 2}
+    dialogueFact: {fileID: 11400000, guid: af01dfd565408fe4c8bb2cad6959d513, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 6c63d30e52202724cb080fcb3efbc6c9, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 11400000, guid: 5959dc1cd6bb91a488b321047bd0edc3, type: 2}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 1
+    signal: {fileID: 0}
   - text: Not my business.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
