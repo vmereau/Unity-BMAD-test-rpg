@@ -64,3 +64,4 @@ MonoBehaviour:
   _onQuestCompleted: {fileID: 11400000, guid: daa28683af9d08841ace38e079c87b14, type: 2}
   _onQuestFailed: {fileID: 11400000, guid: 156b32b9f2ddd4d42b33411f9ed4532e, type: 2}
   _onQuestStepCompleted: {fileID: 11400000, guid: ffed572c57b0ed049b91197fb8e921bf, type: 2}
+  _onQuestProgressed: {fileID: 11400000, guid: 1906c078032652049af1153913de913e, type: 2}

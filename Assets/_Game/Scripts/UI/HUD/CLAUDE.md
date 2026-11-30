@@ -21,7 +21,8 @@
 | `HudClockUI` / `HudClockMath` | Time of day (`UICanvas/Game/Clock`, top-right, own Canvas + `CanvasGroup`, placeholder built-in sprites). **Polls** `GameClock.Active` in `LateUpdate` (UICanvas can't reference Core; same accepted exception as `ClockNightLight`) and repaints only when the shown minute changes: `HH:MM` label + sun (day) or moon (night) on a half-circle of `_radius` (46 px) from the `Dial` base, using `DayNightMath.DayProgress` / `NightProgress` with `DayNightConfigSO` sunrise / sunset — the same hours as the lighting. Pure `HudClockMath.DialPosition` (`HudClockMathTests`). No clock → alpha 0 (warns once). |
 | `HudVisibilityUI` / `HudHiderSet` | On `UICanvas/Game` (+ `CanvasGroup`). Hides the whole HUD (alpha 0, no raycasts / interaction) while ≥ 1 hider is registered (`AddHider` / `RemoveHider`, counted by the pure `HudHiderSet`, `HudHiderSetTests`). HUD components keep running while hidden — never `SetActive(false)` the HUD (they'd miss event raises). `NotificationContainer` has a `CanvasGroup` with `ignoreParentGroups` so toasts stay visible. |
 | `HideHudWhileOpen` | On the root of each world screen that toggles its own GameObject (`ContainerUI`, `NPCTradeUI`, `CookingUI`; `_hud` → `Game`): registers in `OnEnable`, unregisters in `OnDisable`. **A new world screen opts in by adding this component** — no screen-type references in the HUD. Character tabs deliberately don't hide the HUD (action bar is a drag target). |
-| `NotificationToastUI` | Transient toast stack (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages — see Notification toasts below |
+| `NotificationToastUI` | Transient toast stack (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages, plus quest progress entries — see Notification toasts below |
+| `QuestProgressToastUI` | Text refs (quest / reason / XP) of one `QuestProgressToast.prefab` entry, filled by `NotificationToastUI` — see Quest progress toasts below |
 | `QuestBannerUI` / `QuestBannerRules` | Centred quest started / completed / failed banner (`UICanvas/Game/QuestBanner`) with a sound per kind — see Quest banner below |
 
 ---
@@ -111,6 +112,31 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 - The hold is a per-toast unscaled timer loop, never a shared cached `WaitForSecondsRealtime` (its deadline would be
   shared by concurrent toasts and survive a restart).
 - Errors+disables if `_container`/`_toastEntryPrefab` unassigned; warns (continues) on a missing channel.
+
+---
+
+## Quest progress toasts
+
+- spec-quest-progress-toast. `QuestEventsManager` raises `OnQuestProgressed` (`QuestProgressData`: quest, step,
+  done / total counted parts, `stepCompleted`) — rules in pure `Scripts/Quest/QuestProgressRules` (`QuestProgressRulesTests`).
+  Counted parts exclude the quest's start fact and its own `QuestFact`s. Raised for an open step whose count went up
+  (≥ 2 counted parts, not on the start evaluation) and for each completed step, right before `OnQuestStepCompleted`;
+  nothing while the quest is not started, ends this evaluation or has ended (the banner covers those).
+- `NotificationToastUI` spawns `_questToastPrefab` (`Prefabs/UI/QuestProgressToast.prefab`, 80 px row) in the same stack
+  (FIFO, fades, cap): a sober flat panel (plain `Image`, dark 60 %, hugs its texts via `ContentSizeFitter`) with the
+  quest title (14 pt brass caps), the reason (22 pt parchment: "Crates checked: 2/4", "<label>: n/n" or
+  "<step title> — done") and an XP line (16 pt torch, hidden when empty). No sound, no banner art.
+- A progress event for a quest step still on screen updates that entry in place and restarts its hold (an open-step
+  update clears its XP line). Counts are high-water marks (`QuestProgressRules.HighWater`): a part that turns false and
+  true again doesn't toast twice. An open step with every counted part true but an uncounted part pending shows nothing
+  until it completes.
+- **Step XP:** `PlayerRewards` raises `OnQuestStepRewarded` (summed step XP) **before** paying it. With a visible entry
+  for that step **showing it done** (`ActiveToast.StepDone`), the entry shows "+N XP" and the same frame's `OnXPGained`
+  toasts are skipped up to that amount (`QuestProgressRules.TryConsumeXp`). No done entry (quest ending — an older
+  "k/n" entry never takes the XP — or missing wiring) → the generic "Experience +N" stays.
+- `OnLoadStarted` drops the visible quest entries; quest progress events are ignored until `OnLoadFinished`.
+- Plain toasts (`NotificationToast.prefab`) have 0 px height in the stack, so several in one frame overlap
+  (pre-existing, `deferred-work.md`).
 
 ---
 

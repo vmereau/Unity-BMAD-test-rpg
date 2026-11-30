@@ -751,6 +751,41 @@ namespace Tests.EditMode
             StringAssert.Contains("No quest, fact or memory named 'nope'", QuestReport.Run("nope", index));
         }
 
+        // ── V25 (spec-quest-progress-toast) ───────────────────────────────────
+
+        private void AddCountedPart()
+        {
+            var fact = Make<DialogueFact>("DialogueFact_Second").Init("Second");
+            _quest.steps[0].parts.Add(Part(fact));
+        }
+
+        [Test]
+        public void V25_TwoCountedPartsWithoutLabel_IsInfo()
+        {
+            AddCountedPart();
+            var issue = Single(Validate(), "V25", IssueSeverity.Info);
+            Assert.AreEqual(QuestPartLocation.Step(0), issue.Location);
+            StringAssert.Contains("\"Kill: 1/2\"", issue.Message);
+        }
+
+        [Test]
+        public void V25_LabelledStep_IsQuiet()
+        {
+            AddCountedPart();
+            var step = _quest.steps[0];
+            step.progressLabel = "Things done";
+            _quest.steps[0] = step;
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V25"));
+        }
+
+        [Test]
+        public void V25_StartFactAndOwnQuestFactNotCounted_IsQuiet()
+        {
+            _quest.steps[0].parts.Add(Part(_quest.startPart.fact));
+            _quest.steps[0].parts.Add(Part(Make<QuestFact>().Init(_quest, QuestState.IsCompleted)));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V25"));
+        }
+
         // ── QuestStepRemap ────────────────────────────────────────────────────
 
         [Test]

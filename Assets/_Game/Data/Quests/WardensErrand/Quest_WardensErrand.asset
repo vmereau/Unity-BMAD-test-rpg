@@ -27,6 +27,7 @@ MonoBehaviour:
   steps:
   - title: Deliver the Warden's notices
     description: Hand each manager their notice in person.
+    progressLabel: Errand progress
     parts:
     - fact: {fileID: 11400000, guid: 05a797baa5a499740bf21cc8e22f0eab, type: 2}
       entry: Voss gave me notices for Overseer Dace at the quarry, Gorm Holl at the wood camp, Corvin Ash at the hunting camp and Reeve Pell at the farm.
@@ -40,6 +41,7 @@ MonoBehaviour:
       entry: Delivered the notice to Reeve Pell at the farm.
   - title: Report back to Voss
     description: Tell the Warden the notices are delivered.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 25c62c6b97cbaf0469d825fb8fad0fa2, type: 2}
       entry: All four notices are delivered. I should report back to Voss.

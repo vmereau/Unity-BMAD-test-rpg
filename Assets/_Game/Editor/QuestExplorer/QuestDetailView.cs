@@ -176,6 +176,10 @@ namespace Game.Editor.QuestExplorer
             foldout.Add(controls);
 
             foldout.Add(DelayedText("Description", step.description, true, v => Edit(QuestEditActions.SetStepDescription(_quest, i, v), false)));
+            var progressField = DelayedText("Progress label", step.progressLabel, false,
+                v => Edit(QuestEditActions.SetStepProgressLabel(_quest, i, v), false));
+            progressField.tooltip = "Counter label of the quest progress toast, e.g. 'Crates checked' → \"Crates checked: 2/4\". Empty = step title.";
+            foldout.Add(progressField);
 
             var parts = step.parts ?? new List<QuestPart>();
             for (int j = 0; j < parts.Count; j++)

@@ -31,6 +31,7 @@ MonoBehaviour:
   steps:
   - title: Ask around the farm
     description: Pell wants me to ask the field gang, who work next to the barn every day, and Venn, the guard on the fields gate.
+    progressLabel: People asked
     parts:
     - fact: {fileID: 11400000, guid: 6f38602beba8a6945bd7869fc97d4ee5, type: 2}
       entry: Pim says nobody watches the barn once the gang is out. Anyone hungry enough could slip in.
@@ -40,21 +41,25 @@ MonoBehaviour:
       entry: I asked Venn at the fields gate about Pell's grain. He wasn't much help, not by daylight anyway.
   - title: A man with a key
     description: Aldric the cook hears what sells in the camp after dark. He might know where Pell's grain goes.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: a6f60fe3c7e29b24b86e9d053a369f8e, type: 2}
       entry: Aldric says the barn grain reaches the gang's tent after midnight, carried by a man who didn't need to climb in.
   - title: Watch the barn
     description: Whoever empties the barn does it at night. Wait by the tithe barn after midnight.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 4d1bd5f652da10e449b0a1e4ebcaeb8a, type: 2}
       entry: I caught Osric Venn, a garrison guard, carrying sacks out of the tithe barn with his own key.
   - title: Pell wants proof
     description: Pell won't take a newcomer's word against a Company guard.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 553a94b1dd55371429a3560d8470a992, type: 2}
       entry: Pell won't believe me without proof. If Venn takes the grain, someone buys it. I need something with his name on it.
   - title: Something with his name on it
     description: Whoever takes Pell's grain sells it, and whoever buys it may keep a record.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 0f6517e2926a3a74584df5eca8ccb8ab, type: 2}
       entry: 'I took Brann''s grain tally from his stash. Every week the same line: O.V., three sacks, twelve coin.'

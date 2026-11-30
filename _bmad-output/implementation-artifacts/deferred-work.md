@@ -1746,14 +1746,10 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 
 - ~~**No toast when a quest starts:**~~ Done in spec-quest-banner (centred banner + sound for started / completed /
   failed).
-- **No toast when a step / part completes:** `OnQuestStepCompleted` exists (used by `PlayerRewards`) but nothing is
-  shown. Toast on step completion, using the step's or part's log text (quest completed / failed: done in
-  spec-quest-banner).
-- **No toast on quest progress updates:** counted objectives give no feedback mid-step, e.g. the warehouse inventory
-  crates should read "Crates checked: 1/4", "2/4"… Needs a progress source a quest can declare (counter fact or
-  a count of facts set, e.g. `WorldFact_WarehouseInventory_Crate{N}...`) plus a label, raised as a quest update event
-  the toast listens to. Single parts becoming active raise no quest event today (only `_onFactChanged`), so the
-  update channel would also cover those.
+- ~~**No toast when a step / part completes:**~~ Done in spec-quest-progress-toast ("<label>: n/n" or
+  "<step title> — done" with the step XP).
+- ~~**No toast on quest progress updates:**~~ Done in spec-quest-progress-toast (counted step parts + `progressLabel`,
+  "Crates checked: 1/4").
 
 ## From spec-cook-beer-shop (2026-11-29)
 
@@ -1832,3 +1828,22 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **The inspector's "+" on `ChoiceDialogueNode.choices` copies the last choice**, `extraFacts` included (folded, easy to
   miss). Unity behaviour, as for `dialogueFact` / `nextNode`.
 
+## From spec-quest-progress-toast (2026-11-30)
+
+- **Plain toasts overlap when several show at once.** `NotificationToast.prefab` has 0 px height in the
+  `NotificationContainer` layout (stretch anchors, `childControlHeight` off), so toasts raised in one frame (several
+  "Received: …" item rewards) draw on top of each other. Give the entry a fixed height / `LayoutElement`. Quest progress
+  entries (80 px) stack correctly below them.
+- **Quest XP counts as a kill.** `PlayerRewards.ApplyRewards` defaults `countAsKill: true`, so every quest / dialogue
+  reward's XP increments `XPSystem.TotalKills`. Pass `countAsKill: false` for non-kill rewards.
+- **Completed / failed quest XP still shows as "Experience +N"** next to the banner — the progress toast skips ending
+  evaluations. Showing the XP under the banner would explain it the same way.
+- **WardensErrand step 1 counts the hand-over of the notices** (`DialogueFact_Warden_Errand_Assigned` is a step part,
+  not the start fact), so the counter reads 1/5 before any delivery; labelled "Errand progress" rather than "Notices
+  delivered". Moving that fact out of the step (or making it the start) would allow "Notices delivered: k/4".
+- **`SaveSystem.FailLoad` doesn't reseed quests** (pre-existing): facts are already restored, so the next fact change
+  compares against the pre-load snapshot and can raise stale quest events — now also progress toasts. Call
+  `QuestEventsManager.ReseedState()` in `FailLoad` too.
+- **Step rewards can pay during a region reload** (pre-existing): facts set by the region before `FinishLoad`'s reseed
+  raise `StepCompleted` against the stale snapshot and `PlayerRewards` pays gold / items / stats (XP is overwritten by
+  the player restore). Ignore fact changes in `QuestEventsManager` while loading, or gate `PlayerRewards`.

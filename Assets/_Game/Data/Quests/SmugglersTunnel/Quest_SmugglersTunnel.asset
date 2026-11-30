@@ -31,11 +31,13 @@ MonoBehaviour:
   steps:
   - title: The cellar's other door
     description: Whatever the gang sells leaves the camp somehow, and the Company's cargo leaves from the warehouse.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 38d633ea0d0479741b9f6d61bdf2e5f8, type: 2}
       entry: In the cellar's side room there's a door with a gang lock on it, not a Company one.
   - title: Where the tunnel goes
     description: Someone dug a way into the Company's cellar. Find where it starts.
+    progressLabel: Tunnel followed
     parts:
     - fact: {fileID: 11400000, guid: c99ce264c292871469659176f84b6d4d, type: 2}
       entry: Behind it, a shored tunnel runs under the wilderness gate.
@@ -43,6 +45,7 @@ MonoBehaviour:
       entry: It comes up in a basement under the gang house, with a hidden door onto the gang's pier.
   - title: Who's in on it
     description: A tunnel needs men who look the other way at both ends.
+    progressLabel: Men named
     parts:
     - fact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
       entry: Garrick Dunn, the night dock guard, counts the barges out and chalks them short.
@@ -52,16 +55,19 @@ MonoBehaviour:
       entry: Ketch keeps the gang's door, the one behind the nets.
   - title: Brann's version
     description: Brann has a smaller story he'd like the Warden to believe.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: d3274d811c8ced743b00e3c5ea608ec2, type: 2}
       entry: Brann wants Voss told that he only took some field grain to feed his friends. Nothing else.
   - title: A way into the warehouse
     description: The Company's cargo leaves from the warehouse. Voss pointed me at the cellar under it.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 56764c16085e7e34a81087032238fbca, type: 2}
       entry: Voss sent me to look in the warehouse cellar. Osgar Pruitt keeps the key.
   - title: A friend in the gang
     description: Brann trusts nobody with his tunnel until they've carried something through it.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 7f0c4f26149f3204f972fc0f10793409, type: 2}
       entry: Brann trusts me with his keys and his tunnel.

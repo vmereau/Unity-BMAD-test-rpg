@@ -11,7 +11,7 @@ and fix the ones the user approves.
 
 ## Step 0 — Load context
 
-Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V24 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
+Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V25 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
 
 ## Step 1 — Run the report
 
@@ -52,6 +52,13 @@ dialogue lines (the `Text_` / `Choice_` nodes of every involved memory), its jou
 4. **NPC writing rules.** Check every line against the NPC's *Dialogue Writing Rules* and *Taboo Topics*.
 5. **Player feedback.** Can the player tell the outcomes apart in the journal? Does a path that closes (a topic that
    never appears, a key never lent) leave any hint?
+   **Missing progress toasts** (spec-quest-progress-toast): the HUD shows a quest toast only when a step part becomes
+   true ("<label>: k/n", then "<label>: n/n" or "<step title> — done" with the step XP). List each thing the player
+   does toward the quest and check it sets its own counted part fact. Flag: one fact covering several actions (three
+   crates behind one `GoodsTaken`), progress counted outside facts (items gathered with no step part), a step gated on
+   the quest's start fact or its own `QuestFact` only (not counted — no toast until the step completes), a long walk
+   or talk with no part between the start and the turn-in. Also check each multi-part step's `progressLabel` (V25)
+   reads as a counter ("Crates checked: 2/4") and each step title reads after "— done".
 6. **Doc vs assets.** The design doc's conditions, rewards and lines match the assets; list anything stale.
 7. **Goal already in hand.** For each step / completion the player meets by holding something (a hand-in
    `requiredItem` / `requiredCategory`, a kill, a place found, a meal known), could they already have it **before the

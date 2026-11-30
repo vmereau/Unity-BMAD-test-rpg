@@ -21,12 +21,22 @@ namespace Game.Quest
         [SerializeField] private GameEventSO_Quest _onQuestCompleted;
         [SerializeField] private GameEventSO_Quest _onQuestFailed;
         [SerializeField] private GameEventSO_QuestStep _onQuestStepCompleted;
+        [Tooltip("Progress toast feed: a step's countable parts went up, or the step completed (spec-quest-progress-toast).")]
+        [SerializeField] private GameEventSO_QuestProgress _onQuestProgressed;
 
         private readonly Dictionary<QuestSO, QuestReportedState> _lastState
             = new Dictionary<QuestSO, QuestReportedState>();
+        private readonly Dictionary<QuestSO, int[]> _lastPartsDone = new Dictionary<QuestSO, int[]>(); // highest counts reached
         private readonly List<QuestEventEntry> _events = new List<QuestEventEntry>();
+        private readonly List<QuestProgressEntry> _progress = new List<QuestProgressEntry>();
         private bool _evaluating;
         private bool _dirty; // a fact changed while events were being raised: evaluate again once they are done
+
+        private void Awake()
+        {
+            if (_onQuestProgressed == null)
+                GameLog.Warn(TAG, "OnQuestProgressed not assigned — no quest progress toasts");
+        }
 
         private void Start() => ReseedState();
 
@@ -37,14 +47,34 @@ namespace Game.Quest
         public void ReseedState()
         {
             _lastState.Clear();
+            _lastPartsDone.Clear();
             foreach (var quest in _quests)
             {
                 if (quest == null) continue;
                 if (quest.startPart.fact == null)
                     GameLog.Warn(TAG, $"Quest '{quest.title}' has no start fact — it never starts, so it raises no step / completed / failed event");
                 _lastState[quest] = ReadReportedState(quest, default);
+                _lastPartsDone[quest] = ReadPartsDone(quest);
             }
         }
+
+        // Countable step parts (QuestProgressRules.IsCountable) whose fact is currently true, per step.
+        private static int[] ReadPartsDone(QuestSO quest)
+        {
+            int count = quest.steps?.Count ?? 0;
+            var done = new int[count];
+            var wsm = WorldStateManager.Instance;
+            if (wsm == null) return done;
+            for (int i = 0; i < count; i++)
+            {
+                var parts = quest.steps[i].parts;
+                if (parts == null) continue;
+                foreach (var part in parts)
+                    if (QuestProgressRules.IsCountable(quest, part.fact) && wsm.GetFact(part.fact)) done[i]++;
+            }
+            return done;
+        }
+
 
         // Completed, failed and steps only count once the quest is started (spec-quest-events-start-guard).
         // A quest already reported as started stays started (prev).
@@ -100,13 +130,24 @@ namespace Game.Quest
             {
                 // Quest not yet tracked — seed snapshot without firing events.
                 _lastState[quest] = ReadReportedState(quest, default);
+                _lastPartsDone[quest] = ReadPartsDone(quest);
                 return;
             }
             QuestReportedState now = ReadReportedState(quest, prev);
             _lastState[quest] = now;
+            _lastPartsDone.TryGetValue(quest, out var prevDone);
+            int[] nowDone = ReadPartsDone(quest);
+            _lastPartsDone[quest] = QuestProgressRules.HighWater(prevDone, nowDone);
 
             _events.Clear();
             QuestEventRules.Transitions(prev, now, _events);
+            _progress.Clear();
+            // Totals are recomputed (cheap) so edits to the quest in Play mode never leave a stale "k/n".
+            QuestProgressRules.Progress(prev, now, prevDone, nowDone, QuestProgressRules.CountableTotals(quest), _progress);
+
+            // A completed step's entry goes right before its StepCompleted, so PlayerRewards can attach the step's XP to
+            // a toast that already exists. Open-step entries follow the step events: they never share an evaluation with
+            // Started, Completed or Failed (QuestProgressRules.Progress), so the raise order is unchanged.
             foreach (var e in _events)
             {
                 switch (e.kind)
@@ -117,6 +158,8 @@ namespace Game.Quest
                         break;
                     case QuestEventKind.StepCompleted:
                         GameLog.Info(TAG, $"Quest step completed: '{quest.title}' step [{e.stepIndex}] '{quest.steps[e.stepIndex].title}'");
+                        foreach (var p in _progress)
+                            if (p.stepCompleted && p.stepIndex == e.stepIndex) RaiseProgress(quest, p);
                         _onQuestStepCompleted?.Raise(new QuestStepData { quest = quest, stepIndex = e.stepIndex });
                         break;
                     case QuestEventKind.Completed:
@@ -129,6 +172,18 @@ namespace Game.Quest
                         break;
                 }
             }
+
+            foreach (var p in _progress)
+                if (!p.stepCompleted) RaiseProgress(quest, p);
+        }
+
+        private void RaiseProgress(QuestSO quest, in QuestProgressEntry p)
+        {
+            if (_onQuestProgressed == null) return;
+            _onQuestProgressed.Raise(new QuestProgressData
+            {
+                quest = quest, stepIndex = p.stepIndex, done = p.done, total = p.total, stepCompleted = p.stepCompleted
+            });
         }
     }
 }

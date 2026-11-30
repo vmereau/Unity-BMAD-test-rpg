@@ -6,12 +6,12 @@ wired correctly with the Quest Explorer report.
 - **`quest_report`** (Unity MCP custom tool; same as `Game.Editor.QuestExplorer.QuestReport.Run(target)` via
   `execute_code` if the tool isn't listed). Targets: `list`, `audit`, a questId / quest asset / title, a fact asset
   name, a memory asset name. Returns Markdown: parts, who sets / reads each fact, involved NPC memories, gated
-  choices, validator issues (V1–V24, meanings in `Assets/_Game/Editor/QuestExplorer/CLAUDE.md`).
+  choices, validator issues (V1–V25, meanings in `Assets/_Game/Editor/QuestExplorer/CLAUDE.md`).
 - **`QuestEditActions`** (`Game.Editor.QuestExplorer`, via `execute_code`) — the same Undo-aware edits the Quest
   Explorer window uses. Prefer them over raw `manage_scriptable_object` edits on `QuestSO` (its parts are structs):
   - Create: `CreateQuest(id, title, description)`, `GetOrCreateDialogueFact(nodeId)`, `GetOrCreateWorldFact(key)`,
     `GetOrCreateQuestFact(quest, QuestState.X)` / `GetOrCreateQuestFact(quest, default, stepIndex)`
-  - Quest structure: `AddStep(quest)`, `SetStepTitle/SetStepDescription(quest, i, text)`,
+  - Quest structure: `AddStep(quest)`, `SetStepTitle/SetStepDescription/SetStepProgressLabel(quest, i, text)`,
     `AddPart(quest, QuestPartSlot.Step|Completed|Failed, stepIndex)`, `SetPartFact(quest, loc, fact)`,
     `SetPartEntry(quest, loc, text)` with `QuestPartLocation.Start / StepPart(i, j) / Completed(j) / Failed(j)`
   - KilledFact: set `Selection.activeGameObject` to the enemy, then `AssignKilledFactFromSelection(quest, loc)`
@@ -66,6 +66,17 @@ setter exists in code, V3). Confirm with the user before proceeding.
 `QuestEditActions.CreateQuest(id, title, description)` → `Data/Quests/{QuestId}/Quest_{QuestId}.asset`, already
 added to QuestLogUI. Then add the steps (`AddStep`, `SetStepTitle`, `SetStepDescription`) and the parts
 (`AddPart`) — empty for now. Check `read_console`.
+
+**Progress toasts** (spec-quest-progress-toast) come for free from the parts: when a started quest's step gains a true
+part, the HUD shows a quest toast "<label>: k/n"; when the step completes, "<label>: n/n" or "<step title> — done",
+with the step's `PlayerRewardSO` XP on it (the generic "Experience +N" toast is skipped). The quest's start fact and its
+own `QuestFact`s don't count; no part-count toasts on the start evaluation (steps already done there still toast
+"— done"), and none once the quest completes / fails (the banner covers those). So:
+- every step with 2+ counted parts gets a `progressLabel` from the spec (`SetStepProgressLabel`): a few words naming
+  what is counted ("Crates checked", "Notices delivered", "Men named"); if the spec has none, propose one (V25 Info);
+- each separate player action is its own part fact — one fact set by several actions, or a count kept outside facts,
+  shows nothing;
+- step titles read well after "— done" (short, no trailing period).
 
 ---
 

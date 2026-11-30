@@ -31,6 +31,7 @@ MonoBehaviour:
   steps:
   - title: Check the crates
     description: Four crates on the warehouse floor, one list. Open each and see that it matches.
+    progressLabel: Crates checked
     parts:
     - fact: {fileID: 11400000, guid: 1ec7d28fcd7d3b04897d2ea303b9a2d4, type: 2}
       entry: Salt pork, six.

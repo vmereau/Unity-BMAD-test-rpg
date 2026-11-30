@@ -37,6 +37,8 @@ namespace Game.Progression
         // ── Reward notification channels (HUD toasts) ─────────────────────────
         [SerializeField] private GameEventSO_Int    _onRewardGoldGained;
         [SerializeField] private GameEventSO_String _onRewardItemReceived;
+        [Tooltip("Raised before a quest step's XP is paid, so the quest progress toast shows it (spec-quest-progress-toast).")]
+        [SerializeField] private GameEventSO_QuestStepReward _onQuestStepRewarded;
 
         // ── Reward definitions ────────────────────────────────────────────────
         [SerializeField] private List<PlayerRewardSO> _rewards = new List<PlayerRewardSO>();
@@ -62,6 +64,7 @@ namespace Game.Progression
             if (_inventory            == null) GameLog.Warn(TAG, "InventorySystem not assigned — item rewards skipped.");
             if (_onRewardGoldGained   == null) GameLog.Warn(TAG, "OnRewardGoldGained not assigned — reward gold toasts disabled.");
             if (_onRewardItemReceived == null) GameLog.Warn(TAG, "OnRewardItemReceived not assigned — reward item toasts disabled.");
+            if (_onQuestStepRewarded  == null) GameLog.Warn(TAG, "OnQuestStepRewarded not assigned — step XP shows as a generic XP toast.");
         }
 
         private void OnEnable()
@@ -159,6 +162,15 @@ namespace Game.Progression
 
         private void HandleQuestStepCompleted(QuestStepData data)
         {
+            // Announce the step's XP before paying it: the quest progress toast shows it and skips the generic
+            // "Experience +N" toasts this pays (spec-quest-progress-toast).
+            int xp = 0;
+            foreach (var reward in _rewards)
+                if (reward != null && reward.MatchesQuestStep(data.quest, data.stepIndex) && reward.XpReward > 0)
+                    xp += reward.XpReward;
+            if (xp > 0)
+                _onQuestStepRewarded?.Raise(new QuestStepRewardData { quest = data.quest, stepIndex = data.stepIndex, xp = xp });
+
             foreach (var reward in _rewards)
             {
                 if (reward != null && reward.MatchesQuestStep(data.quest, data.stepIndex))

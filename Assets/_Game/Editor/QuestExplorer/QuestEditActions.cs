@@ -61,6 +61,10 @@ namespace Game.Editor.QuestExplorer
         public static bool SetStepDescription(QuestSO quest, int stepIndex, string description) =>
             ModifyQuest(quest, "Edit Step Description", so => SetString(StepProp(so, stepIndex)?.FindPropertyRelative("description"), description));
 
+        /// <summary>Short counter label of the progress toast ("Crates checked" → "Crates checked: 2/4"); empty = step title.</summary>
+        public static bool SetStepProgressLabel(QuestSO quest, int stepIndex, string label) =>
+            ModifyQuest(quest, "Edit Step Progress Label", so => SetString(StepProp(so, stepIndex)?.FindPropertyRelative("progressLabel"), label));
+
         public static bool AddPart(QuestSO quest, QuestPartSlot slot, int stepIndex) =>
             ModifyQuest(quest, "Add Part", so =>
             {

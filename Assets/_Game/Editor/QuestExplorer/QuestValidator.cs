@@ -17,7 +17,7 @@ namespace Game.Editor.QuestExplorer
         public UnityEngine.Object Context;
         /// <summary>Part / step row to scroll to when the issue is clicked. May be null.</summary>
         public QuestPartLocation? Location;
-        /// <summary>Rule id (V1..V24) — for tests and tooling.</summary>
+        /// <summary>Rule id (V1..V25) — for tests and tooling.</summary>
         public string Rule;
 
         public override string ToString() => $"{Severity} {Rule}: {Message}";
@@ -50,6 +50,7 @@ namespace Game.Editor.QuestExplorer
             ValidateMemories(quest, index, issues);
             ValidateDescriptionCount(quest, issues);
             ValidateOutcomes(quest, index, issues);
+            ValidateProgressLabels(quest, issues);
 
             return issues.OrderBy(i => (int)i.Severity).ToList(); // OrderBy is stable
         }
@@ -126,6 +127,21 @@ namespace Game.Editor.QuestExplorer
                     Add(issues, "V8", IssueSeverity.Info, $"{loc} has an empty entry", quest, loc);
                 else
                     Add(issues, "V8", IssueSeverity.Warning, $"{loc} has an empty entry (shown in the quest log)", quest, loc);
+            }
+        }
+
+        // V25 — a step with several countable parts and no progress label: its toast reads "<step title>: k/n".
+        private static void ValidateProgressLabels(QuestSO quest, List<ValidationIssue> issues)
+        {
+            if (quest.steps == null) return;
+            int[] totals = QuestProgressRules.CountableTotals(quest);
+            for (int i = 0; i < quest.steps.Count; i++)
+            {
+                if (totals[i] < 2 || !string.IsNullOrWhiteSpace(quest.steps[i].progressLabel)) continue;
+                string title = string.IsNullOrWhiteSpace(quest.steps[i].title) ? $"Step {i + 1}" : quest.steps[i].title;
+                Add(issues, "V25", IssueSeverity.Info,
+                    $"Step {i + 1} counts {totals[i]} parts but has no progress label — the progress toast reads \"{title}: 1/{totals[i]}\"",
+                    quest, QuestPartLocation.Step(i));
             }
         }
 

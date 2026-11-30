@@ -3440,6 +3440,11 @@ MonoBehaviour:
   _onSleepRefused: {fileID: 11400000, guid: 78c9d8ed88772cd4f8658d3e4fb6dccd, type: 2}
   _onCombatNotification: {fileID: 11400000, guid: 9378fcbf7485c534dabd2a7076b500fc, type: 2}
   _onCraftingRefused: {fileID: 11400000, guid: 63aaf589b59f002448c2868a38e375a0, type: 2}
+  _onQuestProgressed: {fileID: 11400000, guid: 1906c078032652049af1153913de913e, type: 2}
+  _onQuestStepRewarded: {fileID: 11400000, guid: 17ece08e4bef31e4cad5b9ca81f4026e, type: 2}
+  _onLoadStarted: {fileID: 11400000, guid: 1ff9a30a7364fed40ae365d87646d6a7, type: 2}
+  _onLoadFinished: {fileID: 11400000, guid: 3b627391e83418d4abfc43225702db88, type: 2}
+  _questToastPrefab: {fileID: 8202641992636623101, guid: b94c2a7c5fa46e74387be6b4166f8fbd, type: 3}
   _container: {fileID: 6661398786721482297}
   _toastEntryPrefab: {fileID: 7453757669003199702, guid: ca8bcdf22402c1144805bf7061b1a764, type: 3}
   _maxVisible: 5

@@ -13,7 +13,7 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   cache (on region unload and on save), writes / reads slots, F5 / F9 (own `InputSystem_Actions` enabling only
   `QuickSave` / `QuickLoad`), autosave (region transition, quest completion — deferred until `CanSave`).
   Load = facts → `SceneLoader.ReloadRegion` → objects (`RegionLoaded`, one frame after load so `PersistentID.Start`
-  ran) → player → `QuestEventsManager.ReseedState`. Raises `OnLoadStarted` / `OnLoadFinished` (menus, death screen,
+  ran) → player → `QuestEventsManager.ReseedState`. Raises `OnLoadStarted` / `OnLoadFinished` (menus, death screen, quest banner / progress toasts,
   loading overlay listen) and `OnSaveNotification` (toasts). `FinishLoad` / `FailLoad` always reset
   `Time.timeScale = 1` and lock the cursor.
 - **New-game origin:** `HandleRegionLoaded(isStartup)` (not loading) resolves `GameSession.TakeOriginId()` through

@@ -25,8 +25,14 @@ QuestSO
 ├── failedParts[]    QuestPart list              — failed when ANY fact is true
 └── steps[]          QuestStep list
       ├── title / description
+      ├── progressLabel string — progress toast counter ("Crates checked: 2/4"); empty = step title
       └── parts[]    QuestPart list              — step active if ANY true; done if ALL true
 ```
+
+**Progress toasts** (spec-quest-progress-toast): every step part a started quest gains shows a HUD toast
+("<label>: k/n", then "<label>: n/n" or "<step title> — done" with the step's reward XP). The start fact and the quest's
+own `QuestFact`s are not counted. Give each player action its own part fact, and a `progressLabel` to every step with
+2+ counted parts (Quest Explorer V25). Rules: `Scripts/UI/HUD/CLAUDE.md` → Quest progress toasts.
 
 `QuestPart.entry` is the text shown in the Quest Log for that condition. It may be empty on step parts
 (the validator only reports that as Info); keep it filled on start / completed / failed parts.
@@ -39,7 +45,7 @@ QuestSO
 |---|---|
 | **Facts** | Every `QuestPart.fact` must be a `Fact` SO asset (`WorldFact`, `KilledFact`, `DialogueFact`, etc.). The fact is written externally (kill, dialogue played, etc.) — `QuestSO` only reads it. |
 | **QuestFact** | Create a `QuestFact` SO (`Game/Facts/Quest Fact`) referencing this quest + a state (IsStarted / IsCompleted / IsFailed / step index). Use it as an unlock/invalidation condition on `NPCMemoryEntrySO` or as a `QuestPart.fact` in another quest. |
-| **QuestEventsManager** | Prefab `Prefabs/QuestEventsManager.prefab` — `_quests` is **auto-synced** with every `QuestSO` by `QuestEventsManagerAutoSync` (manual: `Game/Dev/Sync Quests to QuestEventsManager Prefab`). It fires `_onQuestStarted/Completed/Failed/StepCompleted` on transitions. |
+| **QuestEventsManager** | Prefab `Prefabs/QuestEventsManager.prefab` — `_quests` is **auto-synced** with every `QuestSO` by `QuestEventsManagerAutoSync` (manual: `Game/Dev/Sync Quests to QuestEventsManager Prefab`). It fires `_onQuestStarted/Completed/Failed/StepCompleted` on transitions, and `_onQuestProgressed` for step progress (toast). |
 | **PlayerRewardSO** | Create a `PlayerRewardSO` (`Game/Rewards/Player Reward`) with `FactType = Quest`, point it at this quest + state. `PlayerRewards._rewards` on `Prefabs/Player/Player.prefab` is auto-synced. `_itemRewards` grants items (e.g. `PlayerReward_blacksmith_smithing_recipe` → `Item_Recipe_ShortIronSword`) with a "Received: …" toast; have the turn-in dialogue mention them. See `docs/World/Quests/Quest.md`. |
 | **NPC Memory** | Create a `QuestFact` for the desired state and add it to an `NPCMemoryEntrySO.unlockConditions` or `invalidationConditions` to gate NPC dialogue on quest progress. See `Assets/_Game/ScriptableObjects/Entities/NPC/`. |
 | **Quest Log UI** | Prefab `Prefabs/UI/QuestLog/QuestLogUI.prefab` — add this `QuestSO` to `_allQuests` **manually** (or Quest Explorer's "QuestLog ✗ → Fix"). No other wiring needed — the UI reads state directly from the SO. |

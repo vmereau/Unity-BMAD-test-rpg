@@ -106,7 +106,8 @@ namespace Game.Editor.QuestExplorer
                 {
                     currentStep = loc.StepIndex;
                     var step = quest.steps[currentStep];
-                    sb.AppendLine($"### Step {currentStep + 1} \"{step.title}\" — done when ALL parts are true");
+                    string progress = string.IsNullOrWhiteSpace(step.progressLabel) ? "" : $" · progress \"{step.progressLabel}\"";
+                    sb.AppendLine($"### Step {currentStep + 1} \"{step.title}\"{progress} — done when ALL parts are true");
                     if (!string.IsNullOrEmpty(step.description)) sb.AppendLine($"> {OneLine(step.description)}");
                 }
                 AppendPart(sb, quest, loc, part, index);

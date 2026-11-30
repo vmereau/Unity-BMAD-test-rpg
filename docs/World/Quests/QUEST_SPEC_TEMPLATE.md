@@ -63,12 +63,18 @@ failedParts:        # ANY true → failed. Always the giver's KilledFact (and th
 steps:
   - title: "<step title>"
     description: "<step objective description>"
+    progressLabel: "<short counter, e.g. Crates checked>"   # toast "Crates checked: 2/4"; empty = step title (V25 Info at 2+ counted parts)
     parts:
       - fact:  <FactAssetName>
         entry: "<text shown in Quest Log for this part>"   # may be empty (V8 Info)
       # All parts must be true for the step to be completed.
       # Any part true = step is shown as active in the log.
 ```
+
+Each step part the player makes true shows a quest progress toast: "<label>: k/n" while the step is open, then
+"<label>: n/n" (counted step) or "<step title> — done", with the step's reward XP. The quest's start fact and its own
+`QuestFact`s are not counted. Give each separate player action its own part fact: one fact set by several actions, or a
+count kept outside facts, gives the player no progress feedback.
 
 ---
 

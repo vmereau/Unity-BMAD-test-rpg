@@ -25,6 +25,10 @@ namespace Game.Quest
         [TextArea(1, 3)]
         public string description;
 
+        [Tooltip("Short counter label for the progress toast, e.g. 'Crates checked' → \"Crates checked: 2/4\". " +
+                 "Empty = the step title is used.")]
+        public string progressLabel;
+
         [Tooltip("All parts must be true for this step to be considered completed.")]
         public List<QuestPart> parts;
 

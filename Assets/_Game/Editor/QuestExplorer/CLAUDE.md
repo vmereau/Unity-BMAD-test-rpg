@@ -28,7 +28,7 @@ QuestReferenceIndex.Build()     pure: Fact → setters / readers, dialogue node 
         │                        choices (MemoryGateLink), memory ownership, quest → involved memories
         │                        (reads / sets quest facts), static EvaluateMemory. UI-agnostic
         ▼                        (reuse it for a future graph view)
-QuestValidator.Validate()       pure rules V1–V24 → ValidationIssue (sorted Error → Warning → Info).
+QuestValidator.Validate()       pure rules V1–V25 → ValidationIssue (sorted Error → Warning → Info).
                                 V14–V17 are memory rules, scoped to memories involved in the quest;
                                 V20–V24 are outcome-logic rules (ValidateOutcomes)
         ▼
@@ -119,6 +119,10 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   "Bren is dead. There is no one left to tell." Safe after the hand-in: `QuestSO.IsFailed` is false once completed,
   and nothing reports before the start (`QuestEventRules`).
   Per-outcome rewards go on the completed parts' facts (SealedPassage, WarehouseInventory).
+- **V25** (Info, spec-quest-progress-toast): a step with ≥ 2 counted parts (`QuestProgressRules.CountableTotals` — the
+  start fact and the quest's own `QuestFact`s don't count) and no `progressLabel`: its progress toast reads
+  "<step title>: k/n". Set one with `QuestEditActions.SetStepProgressLabel` or the step's *Progress label* field; the
+  report prints it in the step header (`· progress "…"`). Known: HiddenStash's optional step (hint + taken).
 - A choice's `extraFacts` are indexed as `ChoiceOption` setters with the same owner / NPC / memory / label as its
   `dialogueFact` (a slot repeating `dialogueFact` is not a second setter), so V3 / V23 count them like it.
 - `ChoiceOption.requiredMemory` must be in the **owning NPC's** `memories` list (runtime checks only that
