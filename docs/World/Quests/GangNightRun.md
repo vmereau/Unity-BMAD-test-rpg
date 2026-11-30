@@ -1,7 +1,7 @@
 # Quest Spec — GangNightRun
 
 > Template version: 1.1
-> Status: `ready`
+> Status: `implemented`
 > Spec path: `docs/World/Quests/GangNightRun.md`
 > Design with `/quests:design`, build with `/quests:implement GangNightRun`, check with `/quests:audit GangNightRun`.
 
@@ -232,11 +232,12 @@ rewards:
   onStepCompleted: []
   onCompleted:
     xp: 150
-  onDialogue:         # PlayerRewardSO with RewardFactType = Dialogue
-    - fact: DialogueFact_StashOwner_Run_Accepted
-      items: [{item: Key_GangBasement, count: 1}, {item: Key_GangTunnel, count: 1}]
-    - fact: DialogueFact_StashOwner_Run_Done
-      gold: 30
+  # As built: paid on QuestFacts, not on the dialogue facts (a dialogue reward pays on every replay of its node and
+  # Run_Done has two setter nodes, V23). Same moment for the player: the quest starts on Run_Accepted and completes on
+  # Run_Done.
+  onStartQuest:       # PlayerReward_GangNightRun_Keys, QuestFact_GangNightRun_Started
+    items: [{item: Key_GangBasement, count: 1}, {item: Key_GangTunnel, count: 1}]
+  onCompletedGold: 30 # in PlayerReward_GangNightRun_Completed with the 150 XP
   onFailed: null
 ```
 
@@ -245,13 +246,13 @@ rewards:
 ## Implementation Checklist
 
 - [x] Prerequisites P1–P5 shipped (P1–P2 spec-container-put-fact-and-area-legal-window, P3–P5 spec-gang-night-run-crates-and-bundle)
-- [ ] Fact assets created — `Data/Facts/`: `QuestFact_GangNightRun_Started` / `_Completed` / `_Failed`. Already made
+- [x] Fact assets created — `Data/Facts/`: `QuestFact_GangNightRun_Started` / `_Completed` / `_Failed`. Already made
   with P3–P4 (`Data/Facts/`): `DialogueFact_StashOwner_Run_Accepted` / `_Run_Done`, `HourWindowFact_Night_21_02`,
   `WorldFact_GangRun_CrateFilled` / `_GoodsTaken` / `_GoodsStowed` / `_Shipped`
 - [x] Scene windows wired (P2 / P4): `RA_GangBasement` and `RunCrate` read `Run_Accepted` / `Run_Done` and the
   Company-side facts directly, so no QuestFact goes into the scene
-- [ ] QuestSO created — `Assets/_Game/Data/Quests/GangNightRun/Quest_GangNightRun.asset`
-- [ ] Dialogue chains + memories created
+- [x] QuestSO created — `Assets/_Game/Data/Quests/GangNightRun/Quest_GangNightRun.asset`
+- [x] Dialogue chains + memories created
   - `Data/NPCs/StashOwner/Dialogues/Run/` (`Start_`, `Text_`, `Choice_StashOwner_Run`, `Text_StashOwner_Run_Yes`),
     `Dialogues/RunReport/` (`Start_StashOwner_RunReport`, `Start_StashOwner_RunReport_Voss` + its text),
     `Dialogues/RunSide/` (`Start_`, `Choice_StashOwner_RunSide`, `Text_StashOwner_RunSide_Already`)
@@ -259,8 +260,8 @@ rewards:
     `_GateJoined`
   - `Data/NPCs/GangDoorman/Dialogues/Run/`, `Memories/Mem_GangDoorman_Run`
   - Edit: `Mem_StashOwner_Tunnel` invalidation += `QuestFact_GangNightRun_Started`
-- [ ] SmugglersTunnel step "A friend in the gang" appended (index 5) through Quest Explorer
-- [ ] PlayerRewardSO assets created — `PlayerReward_GangNightRun_Keys` (2 keys), `_Done` (30 gold), `_Completed` (150 XP)
-- [ ] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
-- [ ] Brann's and Ketch's `CLAUDE.md` Asset Reference updated; `SmugglersTunnel.md` records the edits
-- [ ] `quest_report GangNightRun` and `quest_report SmugglersTunnel` show no Error / Warning
+- [x] SmugglersTunnel step "A friend in the gang" appended (index 5) through `QuestEditActions`
+- [x] PlayerRewardSO assets created — `Data/Rewards/PlayerReward_GangNightRun_Keys` (2 keys, on `QuestFact_GangNightRun_Started`), `_Completed` (150 XP + 30 gold); no `_Done` reward (see Rewards)
+- [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
+- [x] Brann's and Ketch's `CLAUDE.md` Asset Reference updated; `SmugglersTunnel.md` records the edits
+- [x] `quest_report GangNightRun` and `quest_report SmugglersTunnel` show no Error / Warning (GangNightRun: Info V13, "nine" read as a count; Info V24, Brann's death, accepted as for the other trust quests)

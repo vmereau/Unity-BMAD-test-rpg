@@ -26,7 +26,7 @@ warehouse keys) belongs to the Company trust quests, not to this spec.
 |---|---|---|
 | `SmugglersTunnel` (this spec) | Started by Voss. Tracks the discovery (both ends of the tunnel, the three accomplices) and the side the player picks | ready |
 | Company trust quests: `ManagersBottle` → `WarehouseInventory`, then `WarehouseCellar` | Earn Osgar Pruitt's (the warehouse clerk's) trust; Voss then sends the player to the cellar and Osgar lends `Key_WarehouseCellar` | designed (ready) |
-| Gang trust quests: `CompanyPaper` → `GatePayment` → `GangNightRun` | Earn Brann's trust (open from the start): steal Osgar's lading slips, carry Edwy's coin (a skim closes the run), then the night run through the tunnel with the gang keys, kept afterwards. The run report asks "with me or with the Warden?" (replaces the Tunnel topic once the run starts). A Company ending (or `Refused`) closes them; a gang ending leaves Osgar's quests open | designed (ready) |
+| Gang trust quests: `CompanyPaper` → `GatePayment` → `GangNightRun` | Earn Brann's trust (open from the start): steal Osgar's lading slips, carry Edwy's coin (a skim closes the run), then the night run through the tunnel with the gang keys, kept afterwards. The run report asks "with me or with the Warden?" (replaces the Tunnel topic once the run starts). A Company ending (or `Refused`) closes them; a gang ending leaves Osgar's quests open | implemented |
 
 All the ways in meet at the same physical triggers (cellar end, tunnel, gang end), so this quest doesn't care
 which route the player took:
@@ -200,8 +200,13 @@ steps:
         entry: "Voss sent me to look in the warehouse cellar. Osgar Pruitt keeps the key."
     # Added by /quests:implement WarehouseCellar (2026-11-29), appended so earlier step indices hold.
 
-# DEFERRED step (add when the gang trust quest exists; its fact doesn't exist yet):
-#   - "A friend in the gang":     QuestFact_GangNightRun_Completed   (designed: docs/World/Quests/GangNightRun.md)
+  - title: "A friend in the gang"
+    description: "Brann trusts nobody with his tunnel until they've carried something through it."
+    parts:
+      - fact:  QuestFact_GangNightRun_Completed
+        entry: "Brann trusts me with his keys and his tunnel."
+    # Added by /quests:implement GangNightRun (2026-11-30), appended (step index 5) so earlier step indices hold.
+
 # Adding steps before the existing ones shifts QuestFact step indices: add them at the end, or edit through
 # Quest Explorer, which remaps them.
 ```
@@ -292,7 +297,9 @@ npcs:
     memories:
       - asset: Mem_StashOwner_Tunnel
         unlock:     [QuestFact_SmugglersTunnel_Started, WorldFact_Smuggling_GangEndFound]
-        invalidate: [DialogueFact_StashOwner_Smuggling_Joined, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll]
+        invalidate: [DialogueFact_StashOwner_Smuggling_Joined, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, QuestFact_GangNightRun_Started]
+        # QuestFact_GangNightRun_Started added by GangNightRun: once Brann sends the player through the tunnel himself,
+        # the side question moves to his run report (Mem_StashOwner_RunReport_Voss) or RunSide topic.
         dialogue_topic: Tunnel   # "I've been through your tunnel."
         dialogue:
           - NPC: "Have you, now. Then you know a thing men have gone into the lake for knowing. The tunnel's mine, newcomer, and so are the boats and the men at both ends of it. So you'll tell me, slowly: are you with me, or with the Warden?"
@@ -474,4 +481,4 @@ rewards:
   (100 XP), `_Completed` (150 XP), `_ReportedAll` (40 gold), `_Reported` (20 gold), `_BrannsShare` (40 gold, on `_Paid`)
 - [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
 - [x] `quest_report SmugglersTunnel` shows no Error / Warning (audit: 0 issues on this quest and on all 99 memories)
-- [ ] Deferred trust steps added once the trust quests exist ("A way into the warehouse" done, step 5; "A friend in the gang" pending)
+- [x] Deferred trust steps added once the trust quests exist ("A way into the warehouse", step index 4; "A friend in the gang", step index 5)

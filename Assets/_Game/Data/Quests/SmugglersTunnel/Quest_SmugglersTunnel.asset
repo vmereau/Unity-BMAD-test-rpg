@@ -58,3 +58,8 @@ MonoBehaviour:
     parts:
     - fact: {fileID: 11400000, guid: 56764c16085e7e34a81087032238fbca, type: 2}
       entry: Voss sent me to look in the warehouse cellar. Osgar Pruitt keeps the key.
+  - title: A friend in the gang
+    description: Brann trusts nobody with his tunnel until they've carried something through it.
+    parts:
+    - fact: {fileID: 11400000, guid: 7f0c4f26149f3204f972fc0f10793409, type: 2}
+      entry: Brann trusts me with his keys and his tunnel.

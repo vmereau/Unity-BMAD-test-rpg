@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_StashOwner_RunReport
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 81aa2b88bacdd3c42ac4321db8bc6043, type: 2}
+  - {fileID: 11400000, guid: f736668349c568e49b69933e7f23502f, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: ec160559f9757b944a194cbad1ec480a, type: 2}
+  - {fileID: 11400000, guid: d9d05cc2f37133044b9c1b760ad4c836, type: 2}
+  - {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
+  - {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
+  - {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 986ba830d62a12945b13ba11b349250b, type: 2}
