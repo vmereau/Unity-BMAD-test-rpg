@@ -80,6 +80,10 @@ Ask:
 >
 > For each, give the fact name and the text shown in the Quest Log."
 
+Project rule (validator V24): the quest **fails when its giver dies**, and when the NPC who takes the hand-in dies.
+Always add their `KilledFact_<Npc>` (from `NPCEntity._killedFact`) as failed parts, and propose the entry yourself
+("Bren is dead. There is no one left to tell.") without asking whether the quest can fail.
+
 ---
 
 ## Step 5 — Quest dependencies
