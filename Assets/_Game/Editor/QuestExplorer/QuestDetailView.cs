@@ -147,6 +147,10 @@ namespace Game.Editor.QuestExplorer
 
             Add(PartListSection("Completed", "completed", QuestPartSlot.Completed, _quest.completedParts));
             Add(PartListSection("Failed", "failed", QuestPartSlot.Failed, _quest.failedParts));
+            var notes = PartListSection("Notes", "notes", QuestPartSlot.Note, _quest.notes);
+            notes.tooltip = "Journal notes: shown in the quest log while the quest is started and the fact is true " +
+                            "(e.g. a pickpocketed key's takenFact). Never part of the quest's progress.";
+            Add(notes);
             Add(MemoriesSection());
         }
 
@@ -194,7 +198,13 @@ namespace Game.Editor.QuestExplorer
             parts ??= new List<QuestPart>();
             for (int j = 0; j < parts.Count; j++)
             {
-                var loc = slot == QuestPartSlot.Completed ? QuestPartLocation.Completed(j) : QuestPartLocation.Failed(j);
+                var loc = slot switch
+                {
+                    QuestPartSlot.Completed => QuestPartLocation.Completed(j),
+                    QuestPartSlot.Failed => QuestPartLocation.Failed(j),
+                    QuestPartSlot.Note => QuestPartLocation.Note(j),
+                    _ => throw new System.ArgumentOutOfRangeException(nameof(slot), slot, "Not a part list slot")
+                };
                 foldout.Add(PartRow(loc, parts[j], foldout));
             }
             foldout.Add(AddPartButton(slot, -1));
@@ -766,6 +776,7 @@ namespace Game.Editor.QuestExplorer
             FactLinkSource.ContainerPut => "[Put]",
             FactLinkSource.AreaLegalWhile => "[Area legal]",
             FactLinkSource.AreaLegalUntil => "[Area legal until]",
+            FactLinkSource.Pickpocket => "[Pickpocket]",
             _ => source.ToString()
         };
     }

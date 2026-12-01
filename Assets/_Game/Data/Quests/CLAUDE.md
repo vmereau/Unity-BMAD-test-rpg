@@ -23,6 +23,7 @@ QuestSO
 ├── startPart        QuestPart { Fact, entry }   — quest is started when fact is true
 ├── completedParts[] QuestPart list              — completed when ANY fact is true
 ├── failedParts[]    QuestPart list              — failed when ANY fact is true
+├── notes[]          QuestPart list              — journal notes: shown while started + fact true; no progress
 └── steps[]          QuestStep list
       ├── title / description
       ├── progressLabel string — progress toast counter ("Crates checked: 2/4"); empty = step title
@@ -33,6 +34,11 @@ QuestSO
 ("<label>: k/n", then "<label>: n/n" or "<step title> — done" with the step's reward XP). The start fact and the quest's
 own `QuestFact`s are not counted. Give each player action its own part fact, and a `progressLabel` to every step with
 2+ counted parts (Quest Explorer V25). Rules: `Scripts/UI/HUD/CLAUDE.md` → Quest progress toasts.
+
+**Notes** (spec-pickpocket-consequence-notes): `QuestSO.notes` entries show under *Notes* in the quest log while the
+quest is started and the note's fact is true (a fact set before the start shows once the quest starts). They never
+complete a step, never complete / fail the quest, raise no quest event and no toast. Main use: the consequence of a
+pickpocketed key / quest item, whose `PickpocketPockets` entry sets a `takenFact` the note reads (validator V26).
 
 `QuestPart.entry` is the text shown in the Quest Log for that condition. It may be empty on step parts
 (the validator only reports that as Info); keep it filled on start / completed / failed parts.

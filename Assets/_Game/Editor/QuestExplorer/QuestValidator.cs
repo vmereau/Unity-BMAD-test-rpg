@@ -17,7 +17,7 @@ namespace Game.Editor.QuestExplorer
         public UnityEngine.Object Context;
         /// <summary>Part / step row to scroll to when the issue is clicked. May be null.</summary>
         public QuestPartLocation? Location;
-        /// <summary>Rule id (V1..V25) — for tests and tooling.</summary>
+        /// <summary>Rule id (V1..V26) — for tests and tooling.</summary>
         public string Rule;
 
         public override string ToString() => $"{Severity} {Rule}: {Message}";
@@ -85,7 +85,9 @@ namespace Game.Editor.QuestExplorer
 
                 if (setters.Count == 0)
                 {
-                    string msg = $"'{fact.name}' is never set — {loc} can't complete";
+                    string msg = loc.Slot == QuestPartSlot.Note
+                        ? $"'{fact.name}' is never set — {loc} never shows"
+                        : $"'{fact.name}' is never set — {loc} can't complete";
                     if (fact is WorldFact) msg += " (no WorldFact setter exists in code yet)";
                     Add(issues, "V3", IssueSeverity.Error, msg, fact, loc);
                     continue;
@@ -188,6 +190,7 @@ namespace Game.Editor.QuestExplorer
 
             foreach (var (loc, part) in QuestReferenceIndex.EnumerateParts(quest))
             {
+                if (loc.Slot == QuestPartSlot.Note) continue; // a note may read its own quest's state: not progress
                 if (!(part.fact is QuestFact qf) || qf.Quest != quest) continue;
                 if (FactOrder(qf, stepCount) >= SlotOrder(loc, stepCount))
                     Add(issues, "V12", IssueSeverity.Warning,
@@ -205,6 +208,44 @@ namespace Game.Editor.QuestExplorer
             if (index == null) return issues;
             foreach (var memory in index.AllMemories) ValidateMemory(memory, index, issues);
             return issues.OrderBy(i => (int)i.Severity).ToList();
+        }
+
+        /// <summary>
+        /// V26 over every pickpocket entry in the index (spec-pickpocket-consequence-notes): an item the NPC needs — the
+        /// key to a door NPCs cross, or an item feeding a fact a quest part reads — must have a takenFact that a quest
+        /// note reads, so stealing it tells the player what it broke. Warnings, in pocket order.
+        /// </summary>
+        public static List<ValidationIssue> ValidatePockets(QuestReferenceIndex index)
+        {
+            var issues = new List<ValidationIssue>();
+            if (index == null) return issues;
+            foreach (var pocket in index.Pockets)
+            {
+                string why = PocketNeed(pocket, index);
+                if (why == null) continue;
+                string who = $"{pocket.NpcLabel} carries '{pocket.Item.name}' ({why})";
+                if (pocket.TakenFact == null)
+                    Add(issues, "V26", IssueSeverity.Warning,
+                        $"{who}, pickpocketable with no takenFact — stealing it leaves nothing in the journal; add a WorldFact and a quest note reading it",
+                        pocket.Owner, null);
+                else if (!index.IsReadByQuestNote(pocket.TakenFact))
+                    Add(issues, "V26", IssueSeverity.Warning,
+                        $"{who}: takenFact '{pocket.TakenFact.name}' is read by no quest note — add a note to the related quest",
+                        pocket.TakenFact, null);
+            }
+            return issues;
+        }
+
+        /// <summary>Why the NPC needs this pocketed item ("opens X", "feeds Y"), or null when it is an ordinary item.</summary>
+        public static string PocketNeed(PocketBinding pocket, QuestReferenceIndex index)
+        {
+            if (pocket?.Item == null || index == null) return null;
+            var reasons = new List<string>();
+            var doors = index.GetNpcDoorsOpenedBy(pocket.Item);
+            if (doors.Count > 0) reasons.Add($"opens {string.Join(", ", doors)}");
+            var feeds = index.GetQuestFeeds(pocket.Item);
+            if (feeds.Count > 0) reasons.Add($"feeds {string.Join(", ", feeds.Select(f => $"'{f.Fact.name}' ({f.Label})"))}");
+            return reasons.Count == 0 ? null : string.Join("; ", reasons);
         }
 
         // V14, V15, V16, V17 — only memories involved in this quest, so they surface in its Issues list.
@@ -256,7 +297,7 @@ namespace Game.Editor.QuestExplorer
             }
         }
 
-        // Progression order: Start (0) → step i (1 + i) → Completed / Failed (1 + stepCount).
+        // Progression order: Start (0) → step i (1 + i) → Completed / Failed (1 + stepCount). Notes are skipped by V12.
         private static int SlotOrder(QuestPartLocation loc, int stepCount) => loc.Slot switch
         {
             QuestPartSlot.Start => 0,
@@ -323,6 +364,7 @@ namespace Game.Editor.QuestExplorer
             var rewardChecked = new HashSet<Fact>();
             foreach (var (loc, part) in QuestReferenceIndex.EnumerateParts(quest))
             {
+                if (loc.Slot == QuestPartSlot.Note) continue; // notes are not outcomes
                 if (!(part.fact is DialogueFact fact) || !rewardChecked.Add(fact)) continue;
                 // Nodes no NPC plays (V4) can't fire, so they don't count.
                 var npcSetters = index.GetSetters(fact).Where(s => s.Npc != null).ToList();
@@ -358,6 +400,7 @@ namespace Game.Editor.QuestExplorer
         // closing on any ending is the normal case, and a closer that never fires does no harm.
         private static IEnumerable<FactLink> Gates(IReadOnlyList<FactLink> readers, QuestSO quest) =>
             readers.Where(l => l.Source != FactLinkSource.QuestFactTarget
+                               && !(l.Source == FactLinkSource.QuestPart && l.Location?.Slot == QuestPartSlot.Note) // notes gate nothing
                                && l.Source != FactLinkSource.MemoryInvalidation
                                && l.Source != FactLinkSource.OwnershipUntil
                                && l.Source != FactLinkSource.AreaLegalUntil

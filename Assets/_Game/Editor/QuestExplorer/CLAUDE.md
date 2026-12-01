@@ -28,9 +28,10 @@ QuestReferenceIndex.Build()     pure: Fact → setters / readers, dialogue node 
         │                        choices (MemoryGateLink), memory ownership, quest → involved memories
         │                        (reads / sets quest facts), static EvaluateMemory. UI-agnostic
         ▼                        (reuse it for a future graph view)
-QuestValidator.Validate()       pure rules V1–V25 → ValidationIssue (sorted Error → Warning → Info).
+QuestValidator.Validate()       pure rules V1–V25 (+ V26: ValidatePockets) → ValidationIssue (sorted Error → Warning → Info).
                                 V14–V17 are memory rules, scoped to memories involved in the quest;
-                                V20–V24 are outcome-logic rules (ValidateOutcomes)
+                                V20–V24 are outcome-logic rules (ValidateOutcomes);
+                                V26 is global (ValidatePockets), like ValidateAllMemories
         ▼
 QuestExplorerWindow / QuestDetailView (UI Toolkit, inline styles) · QuestSceneHighlighter (Scene GUI)
 QuestEditActions (Undo-aware SerializedObject edits) · QuestStepRemap (pure) · QuestExplorerNamePrompt
@@ -44,7 +45,8 @@ QuestReport (Markdown text of the same data — for Claude) · ../Mcp/QuestRepor
 Claude can't click the window — it reads the same data as text:
 
 - **MCP tool `quest_report`** (`Assets/_Game/Editor/Mcp/`, assembly `Game.Editor.Mcp`, compiled only when the Unity
-  MCP package is installed). `target`: `list` · `audit` (every quest + V14–V17 over **every** memory) · a quest
+  MCP package is installed). `target`: `list` · `audit` (every quest + V14–V17 over **every** memory + V26 over every
+  pickpocket entry, section *Pickpocket consequences*) · a quest
   (questId / asset name / title) · a fact asset name · a memory asset name.
 - Fallback via `execute_code`: `return Game.Editor.QuestExplorer.QuestReport.Run("WardensErrand");`
 - Custom queries: `var idx = Game.Editor.QuestExplorer.QuestIndexCollector.BuildIndex();` then `idx.GetSetters(f)`,
@@ -119,6 +121,19 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   "Bren is dead. There is no one left to tell." Safe after the hand-in: `QuestSO.IsFailed` is false once completed,
   and nothing reports before the start (`QuestEventRules`).
   Per-outcome rewards go on the completed parts' facts (SealedPassage, WarehouseInventory).
+- **Notes** (`QuestSO.notes`, slot `QuestPartSlot.Note`, "Note #n"): enumerated last by `EnumerateParts`, so V2 / V3
+  ("never shows") / V8 (Warning) cover them and they are `QuestPart` readers. They are not outcomes (V23 skips them);
+  `IsReadByQuestProgress` (any other slot) vs `IsReadByQuestNote` tell them apart. Window: *Notes* list after Failed.
+- **V26** (Warning, spec-pickpocket-consequence-notes): a `PickpocketPockets` entry whose item the NPC needs — the
+  `KeyItem` of a `Lockable` on a door with a `DoorNavLink` (NPCs path through any door whose key they carry, so this
+  stands in for "a door on its routine"), or a `ChoiceOption.requiredItem` / `ContainerPutFact` good whose fact a
+  quest part (not a note) reads — has no `takenFact`, or no quest note reads it. The entry's `takenFact` is indexed as
+  a setter (`FactLinkSource.Pickpocket`, `[Pickpocket]`). Inputs `IndexSources.Pockets` / `NpcDoorKeys` / `ItemPuts`
+  come from **loaded scenes and prefabs only**; closed scenes only contribute the `takenFact` setters (text scan, so a
+  note isn't a false V3 orphan; prefab-instance overrides excepted). A prefab's component is skipped when a loaded scene
+  instance of it exists, and reported once across a base prefab and its variants (`PocketBinding.SourceKey` = original
+  prefab source). Notes are skipped by V12 / V21 / V22 / V23 (they gate nothing). `QuestValidator.PocketNeed` gives the
+  reason text.
 - **V25** (Info, spec-quest-progress-toast): a step with ≥ 2 counted parts (`QuestProgressRules.CountableTotals` — the
   start fact and the quest's own `QuestFact`s don't count) and no `progressLabel`: its progress toast reads
   "<step title>: k/n". Set one with `QuestEditActions.SetStepProgressLabel` or the step's *Progress label* field; the

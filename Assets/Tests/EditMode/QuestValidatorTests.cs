@@ -844,5 +844,180 @@ namespace Tests.EditMode
             Assert.AreEqual(0, map[0]);
             Assert.AreEqual(1, map[1]);
         }
+
+        // ── V26 + notes (spec-pickpocket-consequence-notes) ───────────────────
+
+        private Game.Inventory.KeyItemSO _key;
+        private WorldFact _takenFact;
+
+        // The Guard carries a key to a door NPCs cross; the pocket entry optionally sets a takenFact.
+        private void AddGuardKeyPocket(bool withFact)
+        {
+            _key = Make<Game.Inventory.KeyItemSO>("Key_Tunnel");
+            _takenFact = Make<WorldFact>("WorldFact_Pickpocket_GuardKey").Init("Pickpocket_GuardKey");
+            _sources.AllFacts = _sources.AllFacts.Concat(new Fact[] { _takenFact }).ToArray();
+            _sources.NpcDoorKeys.Add(new NpcDoorKey { Key = _key, DoorLabel = "TunnelDoor" });
+            _sources.Pockets.Add(new PocketBinding
+            {
+                NpcLabel = "Guard", Item = _key, TakenFact = withFact ? _takenFact : null, ScenePath = "Assets/Town.unity",
+                SourceKey = 1
+            });
+        }
+
+        private List<ValidationIssue> ValidatePockets() => QuestValidator.ValidatePockets(QuestReferenceIndex.Build(_sources));
+
+        [Test]
+        public void V26_DoorKeyWithoutTakenFact_IsWarning()
+        {
+            AddGuardKeyPocket(withFact: false);
+            var issue = Single(ValidatePockets(), "V26", IssueSeverity.Warning);
+            StringAssert.Contains("no takenFact", issue.Message);
+            StringAssert.Contains("TunnelDoor", issue.Message);
+        }
+
+        [Test]
+        public void V26_TakenFactWithoutNote_IsWarning()
+        {
+            AddGuardKeyPocket(withFact: true);
+            var memory = Make<NPCMemoryEntrySO>("Mem_Guard_KeyGone");
+            memory.unlockConditions = new Fact[] { _takenFact };
+            _sources.Memories = new[] { memory };
+            var issue = Single(ValidatePockets(), "V26", IssueSeverity.Warning);
+            StringAssert.Contains("read by no quest note", issue.Message);
+        }
+
+        [Test]
+        public void V26_TakenFactReadByNote_IsQuiet()
+        {
+            AddGuardKeyPocket(withFact: true);
+            _quest.notes.Add(Part(_takenFact, "I took the guard's key."));
+            Assert.IsEmpty(ValidatePockets());
+            Assert.IsEmpty(Validate(), string.Join(" | ", Validate())); // the pocket is the note fact's setter (no V3)
+        }
+
+        [Test]
+        public void V26_OrdinaryItem_IsQuiet()
+        {
+            var ring = Make<Game.Inventory.ItemSO>("Item_Ring");
+            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Guard", Item = ring, ScenePath = "Assets/Town.unity" });
+            Assert.IsEmpty(ValidatePockets());
+        }
+
+        [Test]
+        public void V26_ItemHandedOverForQuestPart_IsWarning()
+        {
+            var letter = Make<Game.Inventory.ItemSO>("Item_Letter");
+            var turnIn = _quest.completedParts[0].fact as DialogueFact;
+            Assert.IsNotNull(turnIn, "fixture: the completed part is a DialogueFact");
+            var choice = Make<ChoiceDialogueNode>("Choice_Guard_Letter");
+            choice.choices = new[] { new ChoiceOption { text = "Here's the letter", requiredItem = letter, dialogueFact = turnIn } };
+            _sources.DialogueNodes = new DialogueNode[] { choice };
+            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Courier", Item = letter, ScenePath = "Assets/Town.unity" });
+            var issue = Single(ValidatePockets(), "V26", IssueSeverity.Warning);
+            StringAssert.Contains("feeds 'DialogueFact_TurnIn'", issue.Message);
+        }
+
+        [Test]
+        public void V26_ItemFeedingOnlyANote_IsQuiet()
+        {
+            var letter = Make<Game.Inventory.ItemSO>("Item_Letter");
+            var noteFact = Make<WorldFact>("WorldFact_LetterStowed").Init("LetterStowed");
+            _sources.AllFacts = _sources.AllFacts.Concat(new Fact[] { noteFact }).ToArray();
+            _quest.notes.Add(Part(noteFact));
+            _sources.ItemPuts.Add(new ItemFactFeed { Item = letter, Fact = noteFact, Label = "Container put: Box" });
+            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Courier", Item = letter, ScenePath = "Assets/Town.unity" });
+            Assert.IsEmpty(ValidatePockets());
+        }
+
+        [Test]
+        public void V26_PrefabEntryRepeatedByScene_ReportedOnce()
+        {
+            AddGuardKeyPocket(withFact: false);
+            // The prefab's label differs (no entity on the asset): the shared source decides, not the name.
+            _sources.Pockets.Add(new PocketBinding
+            {
+                NpcLabel = "NPC_Guard", Item = _key, ScenePath = "Assets/NPC_Guard.prefab", IsPrefab = true, SourceKey = 1
+            });
+            Single(ValidatePockets(), "V26", IssueSeverity.Warning);
+        }
+
+        [Test]
+        public void V26_SceneInstanceRemovedTheEntry_PrefabNotReported()
+        {
+            _key = Make<Game.Inventory.KeyItemSO>("Key_Tunnel");
+            var ring = Make<Game.Inventory.ItemSO>("Item_Ring");
+            _sources.NpcDoorKeys.Add(new NpcDoorKey { Key = _key, DoorLabel = "TunnelDoor" });
+            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Guard", Item = ring, ScenePath = "Assets/Town.unity", SourceKey = 7 });
+            _sources.Pockets.Add(new PocketBinding
+            {
+                NpcLabel = "Guard", Item = _key, ScenePath = "Assets/NPC_Guard.prefab", IsPrefab = true, SourceKey = 7
+            });
+            Assert.IsEmpty(ValidatePockets());
+        }
+
+        [Test]
+        public void V26_BasePrefabAndVariant_ReportedOnce()
+        {
+            _key = Make<Game.Inventory.KeyItemSO>("Key_Tunnel");
+            _sources.NpcDoorKeys.Add(new NpcDoorKey { Key = _key, DoorLabel = "TunnelDoor" });
+            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Guard", Item = _key, ScenePath = "Assets/NPC_Guard.prefab", IsPrefab = true, SourceKey = 3 });
+            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Guard", Item = _key, ScenePath = "Assets/NPC_Guard Variant.prefab", IsPrefab = true, SourceKey = 3 });
+            Single(ValidatePockets(), "V26", IssueSeverity.Warning);
+        }
+
+        [Test]
+        public void Note_WithoutFact_IsV2Error()
+        {
+            _quest.notes.Add(Part(null));
+            var issue = Single(Validate(), "V2", IssueSeverity.Error);
+            StringAssert.Contains("Note #1", issue.Message);
+        }
+
+        [Test]
+        public void Note_IsIndexedAsNoteReader_NotProgress()
+        {
+            AddGuardKeyPocket(withFact: true);
+            _quest.notes.Add(Part(_takenFact));
+            var index = QuestReferenceIndex.Build(_sources);
+            var reader = index.GetReaders(_takenFact).Single();
+            Assert.AreEqual(QuestPartSlot.Note, reader.Location?.Slot);
+            Assert.IsTrue(index.IsReadByQuestNote(_takenFact));
+            Assert.IsFalse(index.IsReadByQuestProgress(_takenFact));
+        }
+
+        [Test]
+        public void Note_ReadingOwnCompletedState_IsNotV12()
+        {
+            var completed = Make<QuestFact>("QuestFact_Clean_Completed").Init(_quest, QuestState.IsCompleted);
+            _sources.QuestFacts = new[] { completed };
+            _quest.notes.Add(Part(completed));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V12"), string.Join(" | ", Validate()));
+        }
+
+        [Test]
+        public void Note_WithoutSetter_IsV3NeverShows()
+        {
+            var fact = Make<WorldFact>("WorldFact_Orphan").Init("Orphan");
+            _quest.notes.Add(Part(fact));
+            var issue = Single(Validate(), "V3", IssueSeverity.Error);
+            StringAssert.Contains("Note #1 never shows", issue.Message);
+        }
+
+        [Test]
+        public void Note_EmptyEntry_IsV8Warning()
+        {
+            AddGuardKeyPocket(withFact: true);
+            _quest.notes.Add(Part(_takenFact, ""));
+            Single(Validate(), "V8", IssueSeverity.Warning);
+        }
+
+        [Test]
+        public void PocketTakenFact_IsIndexedAsPickpocketSetter()
+        {
+            AddGuardKeyPocket(withFact: true);
+            var setter = QuestReferenceIndex.Build(_sources).GetSetters(_takenFact).Single();
+            Assert.AreEqual(FactLinkSource.Pickpocket, setter.Source);
+            StringAssert.Contains("Guard", setter.Label);
+        }
     }
 }

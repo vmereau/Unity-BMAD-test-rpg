@@ -118,8 +118,14 @@ Consumers: `EntityBrain` theft return (`Scripts/AI/PERCEPTION.md` → Theft retu
   `SetReturnTo`); bystanders chase and ask it back, and the goods go back to the mark (purse refilled); the mark ignores
   incidents it owns. Result toast through
   `OnTitledToast` ("PICKPOCKETED · NAME" / "50 coins, Rusty key"; "CAUGHT · NAME" / "Nothing taken").
-- Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`). Out of scope here: key-item consequence notes and
-  validator checks (part 2), teaching and per-NPC pocket content (part 3).
+- **Consequences** (spec-pickpocket-consequence-notes): a pocket entry's optional `takenFact` (`WorldFact`) is set by
+  `PlayerPickpocket.MarkTaken` once a unit of that item leaves the mark (never unset, also after a give-back). No toast:
+  the quest that reads it in `QuestSO.notes` shows the note in the log ("I took Ketch's tunnel key. He won't be able to
+  use the tunnel anymore."). A stolen door key also re-gates the NPC's paths by itself (`NpcDoorUser` key poll).
+  Quest Explorer V26 flags an entry the NPC needs (key to a `DoorNavLink` door, or an item feeding a quest-part fact)
+  with no `takenFact` / no note.
+- Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`). Out of scope: teaching and per-NPC pocket
+  content (part 3).
 
 ---
 

@@ -70,6 +70,12 @@ namespace Game.Quest
         [Tooltip("Optional sub-goals. Each step is completed when all its parts' facts are true.")]
         public List<QuestStep> steps = new List<QuestStep>();
 
+        [Header("Notes")]
+        [Tooltip("Journal notes (spec-pickpocket-consequence-notes): each entry shows under Notes in the quest log while " +
+                 "the quest is started and its fact is true (e.g. a pickpocketed key's takenFact). Notes never complete " +
+                 "steps, never fail or complete the quest and raise no quest event or toast.")]
+        public List<QuestPart> notes = new List<QuestPart>();
+
         /// <summary>True if startPart.fact is set to true in WorldStateManager.</summary>
         public bool IsStarted
         {

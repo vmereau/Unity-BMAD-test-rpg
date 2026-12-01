@@ -11,12 +11,12 @@ and fix the ones the user approves.
 
 ## Step 0 — Load context
 
-Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V25 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
+Read `Assets/_Game/Editor/QuestExplorer/CLAUDE.md` (rules V1–V26 and gotchas) and `Assets/_Game/Data/Facts/CLAUDE.md`.
 
 ## Step 1 — Run the report
 
 - `$ARGUMENTS` empty or `all` → `quest_report audit` (every quest + every NPC memory, including memories tied to no
-  quest).
+  quest, + the *Pickpocket consequences* section: every `PickpocketPockets` entry in loaded scenes and prefabs).
 - Otherwise → `quest_report <target>` for that quest / fact / memory.
 
 If Unity isn't reachable, say so and stop — the audit needs the live AssetDatabase and loaded scenes. Remind the user
@@ -28,6 +28,14 @@ Group the issues by quest (then the memory section). For each Error and Warning:
 - what it means for the player (e.g. "Step 1 can never complete, so the quest is stuck"),
 - the likely cause, using `quest_report <fact|memory>` to look one level deeper when needed,
 - the proposed fix and which asset it changes.
+
+**V26 (pickpocket consequences).** An NPC's pocketable item that opens a door NPCs cross, or feeds a fact a quest
+part reads, has no `takenFact`, or no quest note reads it: stealing it breaks the NPC's routine or the quest with
+nothing in the journal. Fix: create `WorldFact_Pickpocket_<Npc>_<Item>`, set it as the entry's `takenFact` (the
+NPC's scene instance), and add a note to the related quest (`QuestEditActions.AddPart(quest, QuestPartSlot.Note, -1)`
+then `SetPartFact` / `SetPartEntry`, location `QuestPartLocation.Note(i)`) in the player's voice ("I took Ketch's
+tunnel key. He won't be able to use the tunnel anymore."). Which quest owns the note, and whether it also branches,
+is a design call: ask. Pockets in closed scenes aren't scanned: open the scene first.
 
 List Info issues briefly at the end. Don't propose fixes for things that need design decisions (missing dialogue,
 which fact should complete a step) — ask instead.
@@ -70,6 +78,9 @@ dialogue lines (the `Text_` / `Choice_` nodes of every involved memory), its jou
    the offer memory's invalidations, so both setters sit in topics the fact itself closes and the reward pays once
    (V23 stays quiet). Also check the reverse: the item **lost** after accepting (seized by a catcher, sold) — the
    hand-in must still be reachable.
+8. **Stolen outcome.** For each key or item the quest relies on, is it in an NPC's pockets (*Pickpocket
+   consequences* in `quest_report audit`)? If so, check its note reads well in the journal, and whether the quest
+   should also branch when it is stolen (a step done another way, a failure, an NPC line). V26 only checks the note.
 
 Report these as **Design notes**, after the validator issues, with the player-facing effect of each. They are design
 calls: propose wording or wiring, but ask before changing anything.

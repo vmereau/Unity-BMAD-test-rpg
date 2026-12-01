@@ -1862,3 +1862,12 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - ~~**The mark is matched by its `NPCEntity` asset** (`EntityBrain.HandleTheftCommitted`): NPCs sharing one asset would all
   ignore each other's pickpocket incidents. Every StartingTown NPC has its own asset today.~~ Done 2026-12-01: matched by
   `TheftCommittedData.ownerObject` (per instance).
+
+## From spec-pickpocket-consequence-notes (2026-12-01)
+
+- **`NpcDoorUser` polls its keys every second** (Valentin: defer). Each door-using NPC scans the registered door keys
+  against its inventory once a second to rebuild its NavMesh area mask. Cheap today (a few keys, small inventories, no
+  allocation), but event-driven would be cleaner: a C# `Changed` event on `InventorySystem` (NPC inventories raise no
+  change event; `_onInventoryChanged` is the player's shared SO channel), raised by every add / remove path (loot,
+  pickpocket, give-back, dialogue hand-over, save restore), with `NpcDoorUser` refreshing its mask on it.
+- **V26 doesn't scan closed scenes**: a `PickpocketPockets` entry in a scene that isn't loaded is not checked.

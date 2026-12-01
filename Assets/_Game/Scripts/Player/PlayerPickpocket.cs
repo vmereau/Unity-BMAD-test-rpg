@@ -274,6 +274,23 @@ namespace Game.Player
             if (added == 0) return;
             _taken.Add((item, added));
             RaiseTheft(item, added, $"{added} × {item.itemName}");
+            MarkTaken(item);
+        }
+
+        // A key / quest item the mark needs: its takenFact feeds quest notes (spec-pickpocket-consequence-notes). No toast.
+        private void MarkTaken(ItemSO item)
+        {
+            WorldFact fact = _markPockets != null ? _markPockets.TakenFactOf(item) : null;
+            if (fact == null) return;
+            WorldStateManager wsm = WorldStateManager.Instance;
+            if (wsm == null)
+            {
+                GameLog.Warn(TAG, $"No WorldStateManager — '{fact.name}' not set for {item.itemName}");
+                return;
+            }
+            if (wsm.GetFact(fact)) return;
+            wsm.SetWorldEvent(fact, true);
+            GameLog.Info(TAG, $"{item.itemName} taken from {MarkName} — set {fact.name}");
         }
 
         private void RaiseTheft(ItemSO item, int count, string what)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Core;
 using Game.Economy;
 using Game.Inventory;
 using UnityEngine;
@@ -11,6 +12,9 @@ namespace Game.World
     {
         public ItemSO item;
         public PocketDepth depth;
+        [Tooltip("Optional (spec-pickpocket-consequence-notes): set true the first time this item is pickpocketed from " +
+                 "this NPC. Give one to every key / quest item the NPC needs, and read it from a quest note (validator V26).")]
+        public WorldFact takenFact;
     }
 
     /// <summary>
@@ -26,6 +30,15 @@ namespace Game.World
         [SerializeField] private List<PocketableItem> _items = new List<PocketableItem>();
 
         public IReadOnlyList<PocketableItem> Items => _items;
+
+        /// <summary>The <see cref="PocketableItem.takenFact"/> of the first entry listing <paramref name="item"/> (null if none).</summary>
+        public WorldFact TakenFactOf(ItemSO item)
+        {
+            if (item == null) return null;
+            for (int i = 0; i < _items.Count; i++)
+                if (_items[i].item == item && _items[i].takenFact != null) return _items[i].takenFact;
+            return null;
+        }
 
         /// <summary>True when the layer holds at least one unit right now.</summary>
         public static bool HasLayer(InventorySystem inventory, GoldSystem purse, PickpocketPockets pockets, PocketLayer layer)

@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using Game.Core;
 using Game.Crafting;
 using Game.Dialogue;
+using Game.Inventory;
 using Game.NPC;
 using Game.Progression;
 using Game.Quest;
@@ -32,6 +33,8 @@ namespace Game.Editor.QuestExplorer
         public const string COOKING_UI_PREFAB_PATH = "Assets/_Game/Prefabs/UI/Cooking/CookingUI.prefab";
 
         private static readonly Regex GuidRegex = new Regex("guid: ([0-9a-f]{32})", RegexOptions.Compiled);
+        private static readonly Regex TakenFactRegex =
+            new Regex(@"takenFact: \{fileID: \d+, guid: ([0-9a-f]{32})", RegexOptions.Compiled);
         private static readonly HashSet<string> s_warnedPrefabs = new HashSet<string>();
 
         public static QuestReferenceIndex BuildIndex() => QuestReferenceIndex.Build(Collect());
@@ -59,7 +62,10 @@ namespace Game.Editor.QuestExplorer
                     foreach (var setter in root.GetComponentsInChildren<ContainerOpenFact>(true))
                         AddSceneSetter(s, setter, FactLinkSource.ContainerOpen, $"Container open: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<ContainerPutFact>(true))
+                    {
                         AddSceneSetter(s, setter, FactLinkSource.ContainerPut, $"Container put: {setter.name}");
+                        AddPutGoods(s, setter);
+                    }
                     foreach (var setter in root.GetComponentsInChildren<WorldFactTrigger>(true))
                         AddSceneSetter(s, setter, FactLinkSource.WorldFactTrigger, $"Fact trigger: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<DoorLatch>(true))
@@ -89,8 +95,9 @@ namespace Game.Editor.QuestExplorer
                         AddSceneArrayReaders(s, area, FactLinkSource.AreaLegalWhile, $"Area legal while: {area.name}", "_legalWhile");
                         AddSceneArrayReaders(s, area, FactLinkSource.AreaLegalUntil, $"Area legal until: {area.name}", "_legalUntil");
                     }
+                    AddPocketsAndDoorKeys(s, root, root.scene.path);
                 }
-            CollectPrefabs(s.KilledBindings);
+            CollectPrefabs(s);
             CollectClosedScenes(s, loadedScenePaths);
 
             s.EventsManagerQuests = ReadQuestList<QuestEventsManager>(QUEST_EVENTS_PREFAB_PATH, "_quests");
@@ -118,6 +125,46 @@ namespace Game.Editor.QuestExplorer
                 {
                     Fact = fact, Kind = FactLinkKind.Setter, Source = source, Owner = prefab, Label = label
                 });
+        }
+
+        // V26 inputs under a root (scene root or prefab asset): pickpocket entries and keys to doors NPCs cross.
+        private static void AddPocketsAndDoorKeys(IndexSources s, GameObject root, string path)
+        {
+            foreach (var pockets in root.GetComponentsInChildren<PickpocketPockets>(true))
+            {
+                string npc = pockets.TryGetComponent(out PersistentID pid) && pid.Entity is NPCEntity entity
+                    ? QuestReferenceIndex.NpcDisplayName(entity)
+                    : pockets.gameObject.name;
+                var original = PrefabUtility.GetCorrespondingObjectFromOriginalSource(pockets);
+                UnityEngine.Object sourceKey = original != null ? original : pockets;
+                foreach (var entry in pockets.Items)
+                    if (entry.item != null)
+                        s.Pockets.Add(new PocketBinding
+                        {
+                            NpcLabel = npc, Owner = pockets, Item = entry.item, TakenFact = entry.takenFact, ScenePath = path,
+                            IsPrefab = path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase), SourceKey = sourceKey
+                        });
+            }
+            foreach (var link in root.GetComponentsInChildren<DoorNavLink>(true))
+            {
+                if (!link.TryGetComponent(out Lockable lockable) || lockable.KeyItem == null) continue;
+                s.NpcDoorKeys.Add(new NpcDoorKey
+                {
+                    Key = lockable.KeyItem, DoorLabel = link.name // same door in a prefab and its scene instance: one label
+                });
+            }
+        }
+
+        // ContainerPutFact._items: each good feeds the component's fact (V26 "quest item" when a quest part reads it).
+        private static void AddPutGoods(IndexSources s, ContainerPutFact setter)
+        {
+            using var so = new SerializedObject(setter);
+            if (!(so.FindProperty("_fact")?.objectReferenceValue is WorldFact fact)) return;
+            var items = so.FindProperty("_items");
+            if (items == null || !items.isArray) return;
+            for (int i = 0; i < items.arraySize; i++)
+                if (items.GetArrayElementAtIndex(i).FindPropertyRelative("item")?.objectReferenceValue is ItemSO item)
+                    s.ItemPuts.Add(new ItemFactFeed { Item = item, Fact = fact, Label = $"Container put: {setter.name}" });
         }
 
         private static void AddSceneSetter(IndexSources s, Component setter, FactLinkSource source, string label,
@@ -208,14 +255,16 @@ namespace Game.Editor.QuestExplorer
             return paths;
         }
 
-        private static void CollectPrefabs(List<KilledFactBinding> bindings)
+        private static void CollectPrefabs(IndexSources s)
         {
+            var bindings = s.KilledBindings;
             if (!AssetDatabase.IsValidFolder(PREFABS_FOLDER)) return;
             foreach (var guid in AssetDatabase.FindAssets("t:Prefab", new[] { PREFABS_FOLDER }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (prefab == null) continue;
+                AddPocketsAndDoorKeys(s, prefab, path);
                 foreach (var pid in prefab.GetComponentsInChildren<PersistentID>(true))
                 {
                     var fact = ReadKilledFact(pid);
@@ -252,6 +301,7 @@ namespace Game.Editor.QuestExplorer
             string seizureScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactSeizure.cs");
             if (!string.IsNullOrEmpty(seizureScriptGuid)) setterScripts[seizureScriptGuid] = (FactLinkSource.FactSeizure, "Seizure done", "_doneFact");
             string stockScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactStock.cs");
+            string pocketsScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/PickpocketPockets.cs");
             if (!string.IsNullOrEmpty(stockScriptGuid)) setterScripts[stockScriptGuid] = (FactLinkSource.FactStock, "Stock added", "_doneFact");
             var worldByGuid = s.AllFacts.OfType<WorldFact>().ToDictionary(
                 fact => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(fact)));
@@ -341,6 +391,19 @@ namespace Game.Editor.QuestExplorer
                                             ScenePath = path, Label = $"{what} in {Path.GetFileNameWithoutExtension(path)}"
                                         });
                             killedScanText = killedScanText.Replace(block.Value, string.Empty);
+                            continue;
+                        }
+                        if (!string.IsNullOrEmpty(pocketsScriptGuid) && script.Groups[1].Value == pocketsScriptGuid)
+                        {
+                            // Every entry's takenFact is a setter, so a note reading it isn't an orphan (V3) while the
+                            // scene is closed. V26 itself needs the scene loaded.
+                            foreach (Match taken in TakenFactRegex.Matches(block.Value))
+                                if (worldByGuid.TryGetValue(taken.Groups[1].Value, out var takenFact))
+                                    s.SceneFactSetters.Add(new FactLink
+                                    {
+                                        Fact = takenFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.Pickpocket,
+                                        ScenePath = path, Label = $"Pickpocketed in {Path.GetFileNameWithoutExtension(path)}"
+                                    });
                             continue;
                         }
                         if (!setterScripts.TryGetValue(script.Groups[1].Value, out var setter)) continue;

@@ -89,6 +89,11 @@ Facts are dependencies for parts, memories and rewards.
   or reuses `KilledFact_{GameObject}` and wires its `PersistentID`). For many enemies in the open scene,
   `Game/World/Generate Missing KilledFacts` first, then wire. One fact per entity (V5).
 - Wire each part: `SetPartFact` + `SetPartEntry`. Check `read_console`.
+- **Notes** (spec `notes:`, spec-pickpocket-consequence-notes): `GetOrCreateWorldFact` for each
+  `WorldFact_Pickpocket_<Npc>_<Item>`, `AddPart(quest, QuestPartSlot.Note, -1)`, then `SetPartFact` / `SetPartEntry` at
+  `QuestPartLocation.Note(i)`. The note's `pocket:` line (spec only, not a `QuestPart` field) names the NPC, item and
+  depth: on the NPC's scene instance, add / edit that `PickpocketPockets` entry (item, depth, `takenFact`) through `SerializedObject` and save the scene. `quest_report audit` → *Pickpocket consequences* must
+  list it with its note and no V26.
 
 ---
 

@@ -123,6 +123,28 @@ Design checks to raise with the user:
 
 ---
 
+## Step 6b — Pocketable items (stolen outcome)
+
+A player with the pickpocket skill can take any item listed in an NPC's `PickpocketPockets`. Check the involved NPCs:
+`quest_report audit` → *Pickpocket consequences* lists every pocket entry and what the NPC needs it for. Also check
+the quest's own items: is a key the quest relies on, or an item the quest asks for (a dialogue `requiredItem`, a
+`ContainerPutFact` good), carried by an NPC?
+
+For every pocketable item that **opens a door NPCs cross** or **feeds a fact one of this quest's parts reads**, ask:
+
+> "<NPC> carries <item>, and a pickpocket can take it. What happens if the player steals it?
+>
+> 1. **Consequence note** (required, validator V26) — the line the quest log shows under *Notes* once it is stolen,
+>    in the player's voice: e.g. "I took Ketch's tunnel key. He won't be able to use the tunnel anymore."
+> 2. **Quest branch** (optional) — should the quest also react: a step part, another completion, a failure, or an NPC
+>    line reading the same fact?"
+
+Each answer adds a `WorldFact_Pickpocket_<Npc>_<Item>` (the pocket entry's `takenFact`) and a `notes:` entry in the
+spec reading it. Notes show only while the quest is started (also when the item was stolen before), never complete a
+step and raise no toast. An item that is not on any NPC yet but should be pocketable: note it for the NPC's pockets.
+
+---
+
 ## Step 7 — Rewards
 
 Ask:

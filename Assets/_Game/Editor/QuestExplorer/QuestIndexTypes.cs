@@ -53,6 +53,8 @@ namespace Game.Editor.QuestExplorer
         AreaLegalWhile,
         /// <summary>A scene <c>RestrictedArea</c> legal window closes once any <c>_legalUntil</c> fact is true (a closer).</summary>
         AreaLegalUntil,
+        /// <summary>A <c>PickpocketPockets</c> entry's <c>takenFact</c>: set when the player pickpockets that item.</summary>
+        Pickpocket,
     }
 
     /// <summary>One edge between a <see cref="Fact"/> and the asset / scene object that sets or reads it.</summary>
@@ -107,7 +109,8 @@ namespace Game.Editor.QuestExplorer
 
     public enum MemoryConditionList { Unlock, Invalidation }
 
-    public enum QuestPartSlot { Start, Step, Completed, Failed }
+    /// <summary>Note = a <c>QuestSO.notes</c> entry: shown in the log, never part of the quest's progress.</summary>
+    public enum QuestPartSlot { Start, Step, Completed, Failed, Note }
 
     /// <summary>
     /// Address of a quest part. <see cref="PartIndex"/> is -1 when the location designates a whole
@@ -131,6 +134,7 @@ namespace Game.Editor.QuestExplorer
         public static QuestPartLocation Step(int step) => new QuestPartLocation(QuestPartSlot.Step, step, -1);
         public static QuestPartLocation Completed(int part) => new QuestPartLocation(QuestPartSlot.Completed, -1, part);
         public static QuestPartLocation Failed(int part) => new QuestPartLocation(QuestPartSlot.Failed, -1, part);
+        public static QuestPartLocation Note(int part) => new QuestPartLocation(QuestPartSlot.Note, -1, part);
 
         public override string ToString()
         {
@@ -141,6 +145,7 @@ namespace Game.Editor.QuestExplorer
                     return PartIndex < 0 ? $"Step {StepIndex + 1}" : $"Step {StepIndex + 1} › Part {PartIndex + 1}";
                 case QuestPartSlot.Completed: return $"Completed #{PartIndex + 1}";
                 case QuestPartSlot.Failed: return $"Failed #{PartIndex + 1}";
+                case QuestPartSlot.Note: return $"Note #{PartIndex + 1}";
                 default: return Slot.ToString();
             }
         }
@@ -166,6 +171,41 @@ namespace Game.Editor.QuestExplorer
         public bool IsPrefab;
     }
 
+    /// <summary>One <c>PickpocketPockets</c> entry found in a loaded scene or a prefab (validator V26).</summary>
+    public sealed class PocketBinding
+    {
+        /// <summary>NPC display name (its entity name, else the GameObject name).</summary>
+        public string NpcLabel;
+        /// <summary>The PickpocketPockets component (link Owner).</summary>
+        public UnityEngine.Object Owner;
+        public Game.Inventory.ItemSO Item;
+        /// <summary>The entry's takenFact; null when none.</summary>
+        public WorldFact TakenFact;
+        /// <summary>Scene path, or prefab asset path.</summary>
+        public string ScenePath;
+        /// <summary>Found in a prefab asset; dropped when a scene instance of the same component is loaded.</summary>
+        public bool IsPrefab;
+        /// <summary>Identity of the component's original prefab source (or of the component itself when it has none):
+        /// a base prefab, its variants and their scene instances share it.</summary>
+        public object SourceKey;
+    }
+
+    /// <summary>A key that opens a door NPCs can cross (<c>Lockable.KeyItem</c> on a door with a <c>DoorNavLink</c>).</summary>
+    public struct NpcDoorKey
+    {
+        public Game.Inventory.ItemSO Key;
+        /// <summary>The door's GameObject name, e.g. "TunnelDoor_Basement".</summary>
+        public string DoorLabel;
+    }
+
+    /// <summary>A good a <c>ContainerPutFact</c> asks for, with the fact it sets.</summary>
+    public struct ItemFactFeed
+    {
+        public Game.Inventory.ItemSO Item;
+        public Fact Fact;
+        public string Label;
+    }
+
     /// <summary>
     /// Raw inputs of <see cref="QuestReferenceIndex.Build"/>. Filled by <see cref="QuestIndexCollector"/>
     /// in the editor, or by hand in tests (no AssetDatabase / scenes needed).
@@ -187,5 +227,10 @@ namespace Game.Editor.QuestExplorer
         public List<(KilledFact fact, string scenePath)> ClosedSceneRefs = new List<(KilledFact fact, string scenePath)>();
         public HashSet<QuestSO> EventsManagerQuests = new HashSet<QuestSO>();
         public HashSet<QuestSO> QuestLogQuests = new HashSet<QuestSO>();
+        /// <summary>Pickpocket entries (V26); their takenFacts are added as setters by Build.</summary>
+        public List<PocketBinding> Pockets = new List<PocketBinding>();
+        public List<NpcDoorKey> NpcDoorKeys = new List<NpcDoorKey>();
+        /// <summary>ContainerPutFact goods (V26 "quest item": the fact is read by a quest part).</summary>
+        public List<ItemFactFeed> ItemPuts = new List<ItemFactFeed>();
     }
 }

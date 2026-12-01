@@ -43,11 +43,16 @@ namespace Game.Editor.QuestExplorer
         private readonly List<QuestSO> _quests;
         private readonly List<Fact> _allFacts;
         private readonly List<NPCMemoryEntrySO> _allMemories = new List<NPCMemoryEntrySO>();
+        private readonly List<PocketBinding> _pockets = new List<PocketBinding>();
+        private readonly Dictionary<Game.Inventory.ItemSO, List<string>> _doorKeys = new Dictionary<Game.Inventory.ItemSO, List<string>>();
+        private readonly Dictionary<Game.Inventory.ItemSO, List<ItemFactFeed>> _itemFeeds = new Dictionary<Game.Inventory.ItemSO, List<ItemFactFeed>>();
 
         public IReadOnlyList<QuestSO> Quests => _quests;
         public IReadOnlyList<Fact> AllFacts => _allFacts;
         /// <summary>Every memory asset plus every memory listed on an NPC, ordered by name.</summary>
         public IReadOnlyList<NPCMemoryEntrySO> AllMemories => _allMemories;
+        /// <summary>Every <c>PickpocketPockets</c> entry found (loaded scenes + prefabs), for V26.</summary>
+        public IReadOnlyList<PocketBinding> Pockets => _pockets;
 
         private QuestReferenceIndex(IndexSources s)
         {
@@ -79,6 +84,7 @@ namespace Game.Editor.QuestExplorer
             index.MapMemoryReaders(s.Memories);
             index.MapRewardReaders(s.Rewards);
             index.MapQuestFacts(s.QuestFacts);
+            index.MapPockets(s);
             return index;
         }
 
@@ -89,6 +95,25 @@ namespace Game.Editor.QuestExplorer
 
         public IReadOnlyList<FactLink> GetReaders(Fact fact) =>
             fact != null && _readers.TryGetValue(fact, out var list) ? list : NoLinks;
+
+        /// <summary>Doors NPCs cross that this item unlocks (labels), empty when none.</summary>
+        public IReadOnlyList<string> GetNpcDoorsOpenedBy(Game.Inventory.ItemSO item) =>
+            item != null && _doorKeys.TryGetValue(item, out var list) ? list : (IReadOnlyList<string>)Array.Empty<string>();
+
+        /// <summary>
+        /// Facts this item feeds that a quest part (not a note) reads: dialogue choices that take it
+        /// (<c>ChoiceOption.requiredItem</c> → its dialogueFact / extraFacts) and <c>ContainerPutFact</c> goods.
+        /// </summary>
+        public IReadOnlyList<ItemFactFeed> GetQuestFeeds(Game.Inventory.ItemSO item) =>
+            item != null && _itemFeeds.TryGetValue(item, out var list) ? list : (IReadOnlyList<ItemFactFeed>)Array.Empty<ItemFactFeed>();
+
+        /// <summary>True when a quest part other than a note reads the fact.</summary>
+        public bool IsReadByQuestProgress(Fact fact) =>
+            GetReaders(fact).Any(l => l.Source == FactLinkSource.QuestPart && l.Location?.Slot != QuestPartSlot.Note);
+
+        /// <summary>True when a quest note reads the fact.</summary>
+        public bool IsReadByQuestNote(Fact fact) =>
+            GetReaders(fact).Any(l => l.Source == FactLinkSource.QuestPart && l.Location?.Slot == QuestPartSlot.Note);
 
         public IEnumerable<(QuestPartLocation loc, QuestPart part)> GetParts(QuestSO quest) => EnumerateParts(quest);
 
@@ -196,7 +221,7 @@ namespace Game.Editor.QuestExplorer
                 : MemoryLiveState.Active;
         }
 
-        /// <summary>All parts in display order: start, steps/parts, completed, failed.</summary>
+        /// <summary>All parts in display order: start, steps/parts, completed, failed, notes.</summary>
         public static IEnumerable<(QuestPartLocation loc, QuestPart part)> EnumerateParts(QuestSO quest)
         {
             if (quest == null) yield break;
@@ -217,6 +242,9 @@ namespace Game.Editor.QuestExplorer
             if (quest.failedParts != null)
                 for (int j = 0; j < quest.failedParts.Count; j++)
                     yield return (QuestPartLocation.Failed(j), quest.failedParts[j]);
+            if (quest.notes != null)
+                for (int j = 0; j < quest.notes.Count; j++)
+                    yield return (QuestPartLocation.Note(j), quest.notes[j]);
         }
 
         public static string NpcDisplayName(NPCEntity npc)
@@ -414,6 +442,78 @@ namespace Game.Editor.QuestExplorer
                     ScenePath = scenePath,
                     Label = $"[{SceneName(scenePath)}] (closed)"
                 });
+            }
+        }
+
+        // V26 inputs: pocket takenFacts as setters, NPC door keys, and the items that feed a quest part's fact. Runs
+        // after the quest readers, so "read by a quest part" is known.
+        private void MapPockets(IndexSources s)
+        {
+            if (s.Pockets != null)
+                foreach (var pocket in s.Pockets)
+                {
+                    if (pocket == null || pocket.Item == null) continue;
+                    // A prefab's component is reported only when no loaded scene instance of it exists (the instance
+                    // may have removed or changed the entry), and once across a base prefab and its variants.
+                    if (pocket.IsPrefab && s.Pockets.Any(o => o != null && !o.IsPrefab && o.SourceKey != null && Equals(o.SourceKey, pocket.SourceKey))) continue;
+                    // Same item twice on one component (two depths), or the same prefab entry inherited by a variant.
+                    if (_pockets.Any(o => o.Item == pocket.Item &&
+                                          ((o.Owner != null && o.Owner == pocket.Owner) ||
+                                           (o.IsPrefab && pocket.IsPrefab && o.SourceKey != null && Equals(o.SourceKey, pocket.SourceKey)))))
+                        continue;
+                    _pockets.Add(pocket);
+                    if (pocket.TakenFact != null)
+                        AddLink(_setters, new FactLink
+                        {
+                            Fact = pocket.TakenFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.Pickpocket,
+                            Owner = pocket.Owner, ScenePath = pocket.ScenePath,
+                            Label = $"Pickpocketed from {pocket.NpcLabel}: {pocket.Item.name}"
+                        });
+                }
+            _pockets.Sort((a, b) =>
+            {
+                int byNpc = string.CompareOrdinal(a.NpcLabel, b.NpcLabel);
+                return byNpc != 0 ? byNpc : string.CompareOrdinal(a.Item.name, b.Item.name);
+            });
+
+            if (s.NpcDoorKeys != null)
+                foreach (var key in s.NpcDoorKeys)
+                {
+                    if (key.Key == null) continue;
+                    if (!_doorKeys.TryGetValue(key.Key, out var labels)) _doorKeys[key.Key] = labels = new List<string>();
+                    if (!labels.Contains(key.DoorLabel)) labels.Add(key.DoorLabel);
+                }
+
+            var feeds = new List<ItemFactFeed>();
+            var nodes = new HashSet<DialogueNode>(_dialogueOwners.Keys);
+            if (s.DialogueNodes != null) foreach (var n in s.DialogueNodes) if (n != null) nodes.Add(n);
+            foreach (var node in nodes)
+            {
+                IEnumerable<ChoiceOption> options = node switch
+                {
+                    ChoiceDialogueNode c => c.choices,
+                    TeachChoiceDialogueNode t => t.choices,
+                    _ => null
+                };
+                if (options == null) continue;
+                foreach (var option in options)
+                {
+                    if (option?.requiredItem == null) continue;
+                    string label = $"{node.name} › Choice '{Shorten(option.text)}'";
+                    if (option.dialogueFact != null)
+                        feeds.Add(new ItemFactFeed { Item = option.requiredItem, Fact = option.dialogueFact, Label = label });
+                    if (option.extraFacts != null && !(node is TeachChoiceDialogueNode))
+                        foreach (var extra in option.extraFacts)
+                            if (extra != null) feeds.Add(new ItemFactFeed { Item = option.requiredItem, Fact = extra, Label = label });
+                }
+            }
+            if (s.ItemPuts != null) feeds.AddRange(s.ItemPuts);
+
+            foreach (var feed in feeds)
+            {
+                if (feed.Item == null || feed.Fact == null || !IsReadByQuestProgress(feed.Fact)) continue;
+                if (!_itemFeeds.TryGetValue(feed.Item, out var list)) _itemFeeds[feed.Item] = list = new List<ItemFactFeed>();
+                if (!list.Any(f => f.Fact == feed.Fact)) list.Add(feed);
             }
         }
 

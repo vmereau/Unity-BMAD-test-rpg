@@ -531,6 +531,7 @@ namespace Game.Editor.QuestExplorer
             QuestPartSlot.Step => StepProp(so, stepIndex)?.FindPropertyRelative("parts"),
             QuestPartSlot.Completed => so.FindProperty("completedParts"),
             QuestPartSlot.Failed => so.FindProperty("failedParts"),
+            QuestPartSlot.Note => so.FindProperty("notes"),
             _ => null
         };
 

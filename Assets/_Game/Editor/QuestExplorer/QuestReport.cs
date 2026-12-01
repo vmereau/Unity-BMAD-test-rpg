@@ -16,7 +16,7 @@ namespace Game.Editor.QuestExplorer
     public static class QuestReport
     {
         public const string USAGE =
-            "Targets: 'list' (all quests), 'audit' (every quest + every NPC memory), a quest (questId, asset name " +
+            "Targets: 'list' (all quests), 'audit' (every quest + every NPC memory + pickpocket entries), a quest (questId, asset name " +
             "or title), a fact asset name, or a memory asset name. Case-insensitive.";
 
         /// <summary>Collects the project data (AssetDatabase, loaded scenes, prefabs) and reports on <paramref name="target"/>.</summary>
@@ -57,7 +57,8 @@ namespace Game.Editor.QuestExplorer
             return sb.ToString();
         }
 
-        /// <summary>Every quest's issues, then V14–V17 over every memory (including ones tied to no quest).</summary>
+        /// <summary>Every quest's issues, then V14–V17 over every memory (including ones tied to no quest), then V26 over
+        /// every pickpocket entry.</summary>
         public static string Audit(QuestReferenceIndex index)
         {
             var sb = new StringBuilder();
@@ -80,9 +81,31 @@ namespace Game.Editor.QuestExplorer
             infos += Count(memoryIssues, IssueSeverity.Info);
             sb.AppendLine($"## NPC memories — all {index.AllMemories.Count} ({memoryIssues.Count} issue(s))");
             AppendIssues(sb, memoryIssues);
+
+            var pocketIssues = QuestValidator.ValidatePockets(index);
+            warnings += Count(pocketIssues, IssueSeverity.Warning);
+            sb.AppendLine().AppendLine($"## Pickpocket consequences — {index.Pockets.Count} pocket entr{(index.Pockets.Count == 1 ? "y" : "ies")} " +
+                                       $"in loaded scenes and prefabs ({pocketIssues.Count} issue(s))");
+            AppendPockets(sb, index);
+            AppendIssues(sb, pocketIssues);
             sb.AppendLine().AppendLine($"**Total:** {errors} error(s), {warnings} warning(s), {infos} info. " +
                                        "Quest sections may repeat memory issues listed again in the memory section.");
             return sb.ToString();
+        }
+
+        private static void AppendPockets(StringBuilder sb, QuestReferenceIndex index)
+        {
+            foreach (var pocket in index.Pockets)
+            {
+                string need = QuestValidator.PocketNeed(pocket, index);
+                string fact = pocket.TakenFact != null ? $" → `{pocket.TakenFact.name}`" : "";
+                string notes = pocket.TakenFact == null ? "" : string.Join("; ", index.GetReaders(pocket.TakenFact)
+                    .Where(r => r.Source == FactLinkSource.QuestPart && r.Location?.Slot == QuestPartSlot.Note)
+                    .Select(r => r.Label));
+                sb.AppendLine($"- {pocket.NpcLabel}: `{pocket.Item.name}`{fact} [{QuestReferenceIndex.SceneName(pocket.ScenePath)}]" +
+                              (need != null ? $" — needed: {need}" : "") +
+                              (notes.Length > 0 ? $" — note: {notes}" : ""));
+            }
         }
 
         // ── Quest ─────────────────────────────────────────────────────────────
@@ -100,8 +123,14 @@ namespace Game.Editor.QuestExplorer
 
             sb.AppendLine().AppendLine("## Parts");
             int currentStep = -2;
+            bool notesHeader = false;
             foreach (var (loc, part) in QuestReferenceIndex.EnumerateParts(quest))
             {
+                if (loc.Slot == QuestPartSlot.Note && !notesHeader)
+                {
+                    notesHeader = true;
+                    sb.AppendLine("### Notes — shown in the log while started and the fact is true; never part of progress");
+                }
                 if (loc.Slot == QuestPartSlot.Step && loc.StepIndex != currentStep)
                 {
                     currentStep = loc.StepIndex;

@@ -53,6 +53,12 @@ completedParts:     # ANY true → completed
 failedParts:        # ANY true → failed. Always the giver's KilledFact (and the hand-in NPC's) — validator V24
   - fact:  <FactAssetName>
     entry: "<text shown in Quest Log>"
+
+notes:              # Journal notes: shown under Notes while the quest is started and the fact is true. No progress,
+                    # no toast. Required for every pocketable key / quest item an NPC needs (validator V26)
+  - fact:  <WorldFact_Pickpocket_Npc_Item>   # the PickpocketPockets entry's takenFact
+    entry: "<player's voice: I took Ketch's tunnel key. He won't be able to use the tunnel anymore.>"
+    pocket: <NPC> → <ItemAsset> (<Light|Heavy>)
 ```
 
 ---

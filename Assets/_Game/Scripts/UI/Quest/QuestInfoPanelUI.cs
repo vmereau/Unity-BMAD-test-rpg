@@ -25,6 +25,7 @@ namespace Game.UI
         [SerializeField] private string _acceptedSectionLabel  = "Quest accepted";
         [SerializeField] private string _completedSectionLabel = "Quest completed";
         [SerializeField] private string _failedSectionLabel    = "Quest failed";
+        [SerializeField] private string _notesSectionLabel     = "Notes";
 
         [Header("Colors")]
         [SerializeField] private Color _inProgressColor = new(0.722f, 0.663f, 0.533f); // #B8A988
@@ -130,6 +131,14 @@ namespace Game.UI
                     SpawnBlock()?.BindStep(step.title, step.description, activeParts, completed, expanded,
                         isExpanded => _stepOverrides[stepIndex] = (completed, isExpanded));
                 }
+            }
+
+            // ── Notes: journal entries whose fact is true (e.g. a pickpocketed key), never part of progress ──
+            if (quest.IsStarted)
+            {
+                var notes = QuestSO.GetActiveParts(quest.notes);
+                if (notes.Count > 0)
+                    SpawnBlock()?.BindSection(_notesSectionLabel, _inProgressColor, notes, showDivider: true);
             }
 
             // ── Outcome section ───────────────────────────────────────────────────
