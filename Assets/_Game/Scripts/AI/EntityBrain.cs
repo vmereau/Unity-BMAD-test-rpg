@@ -4,6 +4,7 @@ using Game.Animations;
 using Game.Combat;
 using Game.Core;
 using Game.Dialogue;
+using Game.Economy;
 using Game.Factions;
 using Game.Inventory;
 using Game.NPC;
@@ -1180,8 +1181,9 @@ namespace Game.AI
         {
             // A pickpocketed mark never notices its own loss (spec-pickpocket-core: no delayed discovery); only
             // bystanders react, like an item theft.
-            if (data.kind == TheftKind.Pickpocket && data.owner != null && _persistentID != null &&
-                data.owner == _persistentID.Entity) return;
+            if (data.kind == TheftKind.Pickpocket &&
+                (data.ownerObject != null ? data.ownerObject == transform
+                    : data.owner != null && _persistentID != null && data.owner == _persistentID.Entity)) return;
             if (!PolicesTheftNow) return; // cheap guards before the thief lookup
             FactionMember thief = data.thief != null ? data.thief.GetComponentInParent<FactionMember>() : null;
             if (!WouldWitnessTheft(thief)) return;
@@ -1720,22 +1722,44 @@ namespace Game.AI
         private void RecoverRefusedGoods()
         {
             if (!StolenGoodsLedger.HasRefused || _onStolenGoodsRequested == null || _inventory == null) return;
-            int gold = StolenGoodsLedger.TakeRefused(_goodsScratch);
-            int taken = TakeGoods(_lootVictim, _goodsScratch, gold);
+            StolenGoodsLedger.CopyRefused(_recoverIds);
+            int taken = TakeStolenGoods(_lootVictim, _recoverIds);
+            StolenGoodsLedger.Clear(_recoverIds);
             GameLog.Info(TAG, $"{gameObject.name} recovered {taken} refused stolen unit(s) from the knocked-out player");
         }
 
+        private readonly List<GameObject> _returnOwners = new List<GameObject>();
+        private readonly List<int> _keptIds = new List<int>();
+        private readonly List<int> _ownerIds = new List<int>();
+        private readonly List<int> _recoverIds = new List<int>();
+
+        // Goods with a return target (pickpocketing: the robbed NPC) go back to it; the rest stay with this NPC.
         private int TakeStolenGoods(FactionMember thief, List<int> theftIds)
         {
-            int gold = StolenGoodsLedger.Collect(theftIds, _goodsScratch);
-            return TakeGoods(thief, _goodsScratch, gold);
+            StolenGoodsLedger.SplitByReturnTarget(theftIds, _returnOwners, _keptIds);
+            int moved = 0;
+            for (int o = 0; o < _returnOwners.Count; o++)
+            {
+                GameObject owner = _returnOwners[o];
+                StolenGoodsLedger.IdsReturningTo(theftIds, owner, _ownerIds);
+                int ownerGold = StolenGoodsLedger.Collect(_ownerIds, _goodsScratch);
+                moved += TakeGoods(thief, _goodsScratch, ownerGold, owner.GetComponent<InventorySystem>(),
+                    owner.GetComponent<GoldSystem>());
+                GameLog.Info(TAG, $"{gameObject.name} returns the goods of {_ownerIds.Count} theft(s) to {owner.name}");
+            }
+            int gold = StolenGoodsLedger.Collect(_keptIds, _goodsScratch);
+            return moved + TakeGoods(thief, _goodsScratch, gold, _inventory, null);
         }
 
-        // Asks the thief's inventory / gold holder to give up these goods, then stores what came back in this NPC's
-        // inventory (gold as CombatConfigSO.knockoutLootGold coins). Returns the units moved (gold counted per coin).
-        private int TakeGoods(FactionMember thief, List<StolenItemCount> items, int gold)
+        // Asks the thief's inventory / gold holder to give up these goods, then stores what came back in
+        // <paramref name="toInventory"/>; gold goes to <paramref name="toPurse"/>, else into the inventory as
+        // CombatConfigSO.knockoutLootGold coins. Returns the units moved (gold counted per coin).
+        private int TakeGoods(FactionMember thief, List<StolenItemCount> items, int gold, InventorySystem toInventory,
+            GoldSystem toPurse)
         {
-            if (!IsLive(thief) || _onStolenGoodsRequested == null || _inventory == null) return 0;
+            if (!IsLive(thief) || _onStolenGoodsRequested == null) return 0;
+            if (toInventory == null && toPurse == null) return 0;
+            if (toInventory == null) items.Clear(); // nowhere to put items: leave them with the thief
             if (items.Count == 0 && gold <= 0) return 0;
             var request = new StolenGoodsRequest(thief.Transform.gameObject, items, gold, take: true);
             _onStolenGoodsRequested.Raise(request);
@@ -1743,13 +1767,21 @@ namespace Game.AI
             for (int i = 0; i < request.Items.Count; i++)
             {
                 int n = request.ItemResult(i);
-                if (n > 0) moved += _inventory.AddItems(request.Items[i].item, n);
+                if (n > 0) moved += toInventory.AddItems(request.Items[i].item, n);
             }
             if (request.GoldResult > 0)
             {
-                ItemSO coin = _entityHealth != null && _entityHealth.CombatConfig != null ? _entityHealth.CombatConfig.knockoutLootGold : null;
-                if (coin != null) moved += _inventory.AddItems(coin, request.GoldResult);
-                else GameLog.Warn(TAG, $"{gameObject.name}: {request.GoldResult} stolen gold taken but no CombatConfigSO.knockoutLootGold — coins lost");
+                if (toPurse != null)
+                {
+                    toPurse.Add(request.GoldResult);
+                    moved += request.GoldResult;
+                }
+                else
+                {
+                    ItemSO coin = _entityHealth != null && _entityHealth.CombatConfig != null ? _entityHealth.CombatConfig.knockoutLootGold : null;
+                    if (coin != null && toInventory != null) moved += toInventory.AddItems(coin, request.GoldResult);
+                    else GameLog.Warn(TAG, $"{gameObject.name}: {request.GoldResult} stolen gold taken but no CombatConfigSO.knockoutLootGold — coins lost");
+                }
             }
             return moved;
         }

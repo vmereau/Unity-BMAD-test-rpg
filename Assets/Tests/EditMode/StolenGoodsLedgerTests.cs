@@ -48,6 +48,56 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void SplitByReturnTarget_OwnersGetTheirIncidents_RestIsKept()
+        {
+            var markA = new GameObject("MarkA");
+            var markB = new GameObject("MarkB");
+            try
+            {
+                StolenGoodsLedger.RecordGold(1, 20);          // pickpocketed from A
+                StolenGoodsLedger.SetReturnTo(1, markA);
+                StolenGoodsLedger.Record(2, _bread);          // a pickup: no owner to return to
+                StolenGoodsLedger.Record(3, _potion);         // pickpocketed from B
+                StolenGoodsLedger.SetReturnTo(3, markB);
+                StolenGoodsLedger.RecordGold(4, 5);           // pickpocketed from A again
+                StolenGoodsLedger.SetReturnTo(4, markA);
+                var ids = new[] { 1, 2, 3, 4 };
+                var owners = new List<GameObject>();
+                var kept = new List<int>();
+
+                StolenGoodsLedger.SplitByReturnTarget(ids, owners, kept);
+                CollectionAssert.AreEqual(new[] { markA, markB }, owners);
+                CollectionAssert.AreEqual(new[] { 2 }, kept);
+
+                var forA = new List<int>();
+                StolenGoodsLedger.IdsReturningTo(ids, markA, forA);
+                CollectionAssert.AreEqual(new[] { 1, 4 }, forA);
+                Assert.AreEqual(25, StolenGoodsLedger.Collect(forA, _items));
+            }
+            finally
+            {
+                Object.DestroyImmediate(markA);
+                Object.DestroyImmediate(markB);
+            }
+        }
+
+        [Test]
+        public void SplitByReturnTarget_DestroyedOwner_GoodsAreKept()
+        {
+            var mark = new GameObject("Mark");
+            StolenGoodsLedger.Record(1, _bread);
+            StolenGoodsLedger.SetReturnTo(1, mark);
+            Object.DestroyImmediate(mark);
+            var owners = new List<GameObject>();
+            var kept = new List<int>();
+
+            StolenGoodsLedger.SplitByReturnTarget(new[] { 1 }, owners, kept);
+
+            Assert.AreEqual(0, owners.Count);
+            CollectionAssert.AreEqual(new[] { 1 }, kept);
+        }
+
+        [Test]
         public void Collect_SkipsUnknownAndDuplicateIds()
         {
             StolenGoodsLedger.Record(5, _bread);

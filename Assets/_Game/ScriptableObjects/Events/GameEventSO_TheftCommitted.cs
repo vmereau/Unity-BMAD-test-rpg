@@ -25,6 +25,10 @@ namespace Game.Core
         /// <summary>Containers: the opened container's inventory — every unit taken from it counts as stolen
         /// (StolenGoodsTracker). Runtime scene ref, never stored in an SO. Null otherwise.</summary>
         public Game.Inventory.InventorySystem sourceInventory;
+        /// <summary>Pickpocketing: the robbed NPC's root (runtime scene ref, never stored in an SO). The mark ignores its
+        /// own incident, and goods given back or recovered are returned to it (<c>StolenGoodsLedger</c> return target).
+        /// Null for every other theft.</summary>
+        public Transform ownerObject;
     }
 
     [CreateAssetMenu(menuName = "Game/Events/Theft Committed", fileName = "NewTheftCommittedEvent")]

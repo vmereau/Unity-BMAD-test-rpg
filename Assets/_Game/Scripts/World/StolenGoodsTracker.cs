@@ -54,6 +54,8 @@ namespace Game.World
         {
             if (data.item != null)
                 for (int i = 0; i < Mathf.Max(1, data.itemCount); i++) RecordUnit(data.theftId, data.item);
+            // Pickpocketing: goods given back or recovered return to the robbed NPC, not to whoever caught the thief.
+            if (data.ownerObject != null) StolenGoodsLedger.SetReturnTo(data.theftId, data.ownerObject.gameObject);
             if (data.sourceInventory != null)
             {
                 _stolenContainer = data.sourceInventory;

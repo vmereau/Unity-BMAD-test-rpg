@@ -30,6 +30,7 @@ namespace Game.Core
         {
             public readonly List<StolenItemCount> Items = new List<StolenItemCount>();
             public int Gold;
+            public GameObject ReturnTo; // the robbed NPC (pickpocketing); null = the recovering NPC keeps the goods
         }
 
         private static readonly Dictionary<int, Incident> s_incidents = new Dictionary<int, Incident>();
@@ -64,6 +65,49 @@ namespace Game.Core
             if (amount <= 0) return;
             GetOrCreate(theftId).Gold += amount;
         }
+
+        /// <summary>The goods of this incident go back to <paramref name="owner"/> when given back or recovered
+        /// (pickpocketing: the mark). Null = no owner to return to.</summary>
+        public static void SetReturnTo(int theftId, GameObject owner) => GetOrCreate(theftId).ReturnTo = owner;
+
+        /// <summary>
+        /// Splits <paramref name="theftIds"/> by where their goods go: <paramref name="owners"/> gets each distinct live
+        /// return target (first-seen order), <paramref name="kept"/> the ids without one (or whose owner is gone) — those
+        /// stay with the recovering NPC. Both lists are cleared first.
+        /// </summary>
+        public static void SplitByReturnTarget(IReadOnlyList<int> theftIds, List<GameObject> owners, List<int> kept)
+        {
+            owners.Clear();
+            kept.Clear();
+            if (theftIds == null) return;
+            for (int i = 0; i < theftIds.Count; i++)
+            {
+                int id = theftIds[i];
+                GameObject owner = ReturnTargetOf(id);
+                if (owner == null) { if (!kept.Contains(id)) kept.Add(id); }
+                else if (!owners.Contains(owner)) owners.Add(owner);
+            }
+        }
+
+        /// <summary>The ids of <paramref name="theftIds"/> whose goods go back to <paramref name="owner"/>.</summary>
+        public static void IdsReturningTo(IReadOnlyList<int> theftIds, GameObject owner, List<int> result)
+        {
+            result.Clear();
+            if (theftIds == null || owner == null) return;
+            for (int i = 0; i < theftIds.Count; i++)
+                if (ReturnTargetOf(theftIds[i]) == owner && !result.Contains(theftIds[i])) result.Add(theftIds[i]);
+        }
+
+        /// <summary>Copies every refused incident id into <paramref name="ids"/> (cleared first).</summary>
+        public static void CopyRefused(List<int> ids)
+        {
+            ids.Clear();
+            ids.AddRange(s_refused);
+        }
+
+        // Live return target of an incident (a destroyed owner counts as none: Unity null).
+        private static GameObject ReturnTargetOf(int theftId) =>
+            s_incidents.TryGetValue(theftId, out Incident inc) && inc.ReturnTo != null ? inc.ReturnTo : null;
 
         /// <summary>True when any of <paramref name="theftIds"/> recorded an item or gold.</summary>
         public static bool HasGoods(IReadOnlyList<int> theftIds)

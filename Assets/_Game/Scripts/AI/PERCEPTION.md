@@ -67,8 +67,12 @@
   eye (static `AnyWitnessSees(thief)` over the enabled brains, `PlayerWitnessSense`).
 - **Pickpocketing (spec-pickpocket-core, flow in `Scripts/World/INTERACTION.md` → Pickpocketing):** `TheftKind.Pickpocket`
   incidents are ignored by the brain whose `NPCEntity` owns them (the mark never notices a clean take); bystanders treat
-  them like item thefts (`ItemTheftScoldBarks`). Known gap: given-back goods go to the catching bystander like any theft
-  return, not back to the mark (`deferred-work.md`). `GetPickpocketMarkState` / `SeesTheftBy` back the prompt
+  them like item thefts (`ItemTheftScoldBarks`). The mark is matched per instance (`TheftCommittedData.ownerObject`,
+  fallback the `NPCEntity` asset). **Goods go back to the robbed NPC:** `TakeStolenGoods` splits the adopted ids with
+  `StolenGoodsLedger.SplitByReturnTarget` — incidents with a live return target (pickpocketing) go to that NPC
+  (items → its `InventorySystem`, gold → its `GoldSystem` purse), the rest stays with the catcher as before (gold as
+  `knockoutLootGold` coins). The same split applies when a knockout winner recovers refused goods
+  (`RecoverRefusedGoods`). A destroyed owner → the catcher keeps them. `GetPickpocketMarkState` / `SeesTheftBy` back the prompt
   gate. **`HandlePickpocketCaught(thief, config)`**: Friendly → `friendlyWarnBarks` bubble (asleep → wake), nothing
   recorded; else the catch is recorded (runtime `_pickpocketCatches` + game time, expiring after
   `PickpocketConfigSO.repeatWindowHours` 24 with `RestrictedAreaRules.ActiveWarnings`). A sleeper gets up first

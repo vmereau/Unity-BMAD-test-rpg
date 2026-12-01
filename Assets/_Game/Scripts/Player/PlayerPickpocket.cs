@@ -289,6 +289,7 @@ namespace Game.Player
                 owner = markEntity != null ? markEntity.Entity as Game.NPC.NPCEntity : null,
                 kind = TheftKind.Pickpocket,
                 objectName = MarkName,
+                ownerObject = _mark,
                 item = count > 0 ? item : null,
                 itemCount = count,
             });

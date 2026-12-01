@@ -114,6 +114,10 @@ context:
   the glare always releases the agent and is dropped by any other state; gate needs inventory or purse, hostility
   checked, stale-player-safe `PickpocketGate.Clear`; dead own-goods branch removed. Deferred to `deferred-work.md`:
   give-back to the mark (Ask First), runtime-only catches, per-unit coin moves, `NPCEntity`-based mark match.
+- **2026-12-01, follow-up (human decision):** goods a bystander gets back — or a knockout winner recovers — return to
+  the robbed NPC (items to its inventory, gold to its purse) through a per-incident return target in
+  `StolenGoodsLedger` (`TheftCommittedData.ownerObject`, recorded by `StolenGoodsTracker`); other thefts keep the old
+  behaviour. The mark now recognises its own incident by `ownerObject` (per instance).
 
 ## Design Notes
 

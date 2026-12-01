@@ -113,8 +113,10 @@ Consumers: `EntityBrain` theft return (`Scripts/AI/PERCEPTION.md` → Theft retu
   is marked over before the take / catch runs (an exception can't re-resolve it). `D` 0 → one tap takes all. Pure rules +
   `PickpocketRulesTests`.
 - **Take:** purse → player `GoldSystem.Add`; items → player `AddItems` (units that don't fit go back). One
-  `TheftCommitted` per stack, kind `Pickpocket`, owner = the mark (the purse is recorded as `config.goldItem` units) →
-  `StolenGoodsLedger`, bystanders chase and ask it back; the mark ignores incidents it owns. Result toast through
+  `TheftCommitted` per stack, kind `Pickpocket`, owner = the mark + `ownerObject` = its root (the purse is recorded as
+  `config.goldItem` units) → `StolenGoodsLedger` with the mark as **return target** (`StolenGoodsTracker` →
+  `SetReturnTo`); bystanders chase and ask it back, and the goods go back to the mark (purse refilled); the mark ignores
+  incidents it owns. Result toast through
   `OnTitledToast` ("PICKPOCKETED · NAME" / "50 coins, Rusty key"; "CAUGHT · NAME" / "Nothing taken").
 - Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`). Out of scope here: key-item consequence notes and
   validator checks (part 2), teaching and per-NPC pocket content (part 3).
