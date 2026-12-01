@@ -1871,3 +1871,13 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   change event; `_onInventoryChanged` is the player's shared SO channel), raised by every add / remove path (loot,
   pickpocket, give-back, dialogue hand-over, save restore), with `NpcDoorUser` refreshing its mask on it.
 - **V26 doesn't scan closed scenes**: a `PickpocketPockets` entry in a scene that isn't loaded is not checked.
+
+## From spec-pickpocket-npc-lacks-item-fact (2026-12-01)
+
+- **Killed NPC looted bare is "not loaded" after a reload** (Valentin: defer). `PersistentID.Start` hides a killed NPC
+  whose saved inventory is empty, so `NpcLacksItemFact` reads false and its note disappears. Valentin's direction:
+  don't patch the fact; a quest NPC's death gets its own journal note that overrides his other notes
+  (`docs/IDEAS.md` → Quests / Narrative → "Note de journal à la mort d'un NPC de quête").
+- **NPC's region not loaded → `NpcLacksItemFact` false.** The note hides while the player is in another region. No
+  second region exists yet. Later: remember the last value seen per NPC + item when the region unloads, or read the
+  region's saved inventory.

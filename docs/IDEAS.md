@@ -78,6 +78,18 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 
 ---
 
+## Quests / Narrative
+
+### Note de journal à la mort d'un NPC de quête (remplace ses autres notes)
+- **Date:** 2026-12-01 · **Status:** brut
+- **Idea:** quand un NPC lié à une quête meurt, le journal de cette quête affiche une note sur sa mort, qui remplace les
+  autres notes qui le concernent (ex. « Ketch n'a plus sa clé du tunnel » devient sans objet : « Ketch est mort. »).
+  Règle de Valentin (2026-12-01), en réponse au cas « NPC tué et dépouillé, caché au rechargement » de
+  `NpcLacksItemFact` (`spec-pickpocket-npc-lacks-item-fact`).
+- **To explore:** « lié à une quête » = donneur / remise (V24), porteur d'une poche nécessaire (V26), ou tout NPC lu
+  par une note ? Note auteur (`KilledFact` en note) ou générée ? Comment une note en masque d'autres (par NPC : les
+  notes `NpcLacksItemFact` de ce NPC cachées dès que son `KilledFact` est vrai) ? Règle du validateur associée.
+
 ## Archived
 
 ### Vol à la tire (pickpocket) sur les NPC
