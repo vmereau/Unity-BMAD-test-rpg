@@ -630,9 +630,10 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   room; a step past the dock door or out of the passage fires it, the hall floor above doesn't) →
   `WorldFact_WarehouseCellar_Entered`; `TunnelWalkedTrigger` (the whole north leg under the gateway, x 32.4, the only
   way through; polled every 0.1 s so a running player can't cross it between polls) → `_TunnelWalked`; `GangEndTrigger` (the basement room past the stair well) → `_GangEndFound`;
-  `MeetingTrigger` (the whole basement, landing included; hours 2→3; NearSpot 3 m at
-  `SmugglersTunnel/Spot_SmugglingMeeting`, by `BasementCrate`; flat distance, so an NPC on the main floor right above
-  passes too) → `_MeetingSeen`. `_requiredNpc` = scene `DockGuard`;
+  `MeetingTrigger` (the whole basement, landing included; hours 2→3; NearSpot 1.8 m at
+  `SmugglersTunnel/Spot_SmugglingMeeting`, by `BasementCrate`; flat distance. 1.8 m, not 3 (spec-pickpocket-teaching-and-marks):
+  a Ketch without `Key_GangBasement` stops behind the nets outside the hidden door, 2.6 m flat from the spot, and must
+  not count; the Dock Guard stands 0.8 m from it) → `_MeetingSeen`. `_requiredNpc` = scene `DockGuard`;
   `_extraRequiredNpcs` = scene `GangDoorman` (Ketch): it fires only while both men are there (02–03, both by the hidden
   door).
 - **Accomplices** (spec-place-smuggling-accomplices): scene-root `GateGuard` (Edwy Marl) and `GangDoorman` (Ketch),
@@ -735,3 +736,20 @@ event-001, `spec-area-1-arrival-escort-beating` + `spec-area-1-arrival-hut-brief
   (1.41, 45.30, Hobb's briefing spot) and `HutWatchSpot` (1.09, 44.70).
 - Set `_devStart` on the `ArrivalSequence` component to SkipAll (start by the hut) or SkipToHutEscort (start at part 2),
   or use the context menus **Dev: Skip Arrival** / **Dev: Skip to Hut Escort** in Play.
+
+## Pickpocket marks (spec-pickpocket-teaching-and-marks)
+
+`PickpocketPockets` on the scene roots; every item is also in the root's `InventorySystem._startingItems`. Coins
+(`GoldSystem._startingGold`, the trade purse) are always the first layer and need no entry.
+
+| NPC (root) | Purse | Light | Heavy |
+|---|---|---|---|
+| `QuarryWorker` | 12 | `Item_SaltPork`, `Item_ClayPipe` | — |
+| `BeatenWorker` (Tam) | 3 | `Item_Bread`, `Item_Lockpick`, `Item_BoneComb` | — |
+| `FieldHand_Pim` | 5 | `Item_Apple` ×2, `Item_WhittledFigure` | — |
+| `BarnWorker_Gerrit` | 8 | `Item_Bread`, `Item_BoneDice` | — |
+| `TentMate` (Hobb) | 6 | `Item_Apple`, `Item_TinWhistle` | — |
+| `GangDoorman` (Ketch) | 30 | — | `Key_GangTunnel`, `Key_GangBasement` |
+| `GateGuard` (Edwy) | 18 | — | `Key_GangTunnel` (a copy; `GateGuardChest` keeps its own) |
+
+Shop purses (they never refill): `Storekeeper` 200, `Blacksmith` 150, `Cook` 120, `KitchenHand` 40.

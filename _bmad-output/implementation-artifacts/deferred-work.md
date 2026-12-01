@@ -1881,3 +1881,11 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **NPC's region not loaded → `NpcLacksItemFact` false.** The note hides while the player is in another region. No
   second region exists yet. Later: remember the last value seen per NPC + item when the region unloads, or read the
   region's saved inventory.
+
+## From spec-pickpocket-teaching-and-marks (2026-12-01)
+
+- **One pickpocket can empty a shop's purse for good.** The coins layer takes the whole `GoldSystem` purse, which is
+  also the trade purse, and shop purses never refill (now Storekeeper 200, Blacksmith 150, Cook 120, KitchenHand 40).
+  After one Beginner take, that shop can't buy anything, trinkets included, until the player buys from it. Options for
+  the economy pass: a daily shop-purse refill, a separate till that pickpocketing can't reach, or excluding the shops'
+  purses from the coins layer.

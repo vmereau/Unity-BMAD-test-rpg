@@ -7121,7 +7121,7 @@ MonoBehaviour:
   _npcPlacement: 2
   _routineBlockLabel: 
   _spot: {fileID: 1057543067}
-  _spotRadius: 3
+  _spotRadius: 1.8
   _extraRequiredNpcs:
   - {fileID: 1486642119}
 --- !u!1 &31166510
@@ -14314,6 +14314,26 @@ PrefabInstance:
       propertyPath: _startingGold
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].item
+      value: 
+      objectReference: {fileID: 11400000, guid: c10c4b94977698b488c5b91219c8c8fb, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 13088df8ac96757439ab811d919620d7, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].count
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].count
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: TentMate
@@ -14397,6 +14417,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       insertIndex: -1
       addedObject: {fileID: 619065749}
+    - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 619065750}
   m_SourcePrefab: {fileID: 100100000, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
 --- !u!1 &70463633 stripped
 GameObject:
@@ -56004,6 +56027,26 @@ PrefabInstance:
       propertyPath: _startingGold
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].item
+      value: 
+      objectReference: {fileID: 11400000, guid: c10c4b94977698b488c5b91219c8c8fb, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].item
+      value: 
+      objectReference: {fileID: 11400000, guid: aaea68360f2646b489bf5b65628d74f8, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].count
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].count
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: FieldHand_Pim
@@ -56063,6 +56106,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       insertIndex: -1
       addedObject: {fileID: 247963479}
+    - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 247963480}
   m_SourcePrefab: {fileID: 100100000, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
 --- !u!4 &247963476 stripped
 Transform:
@@ -56117,6 +56163,23 @@ MonoBehaviour:
     bed: {fileID: 585036248}
   _torchAtNight: 0
   _dayNight: {fileID: 0}
+--- !u!114 &247963480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247963477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8a81ab2039661544bb0b4a5be8cff54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.PickpocketPockets
+  _items:
+  - item: {fileID: 11400000, guid: c10c4b94977698b488c5b91219c8c8fb, type: 2}
+    depth: 0
+  - item: {fileID: 11400000, guid: aaea68360f2646b489bf5b65628d74f8, type: 2}
+    depth: 0
 --- !u!1 &248301564
 GameObject:
   m_ObjectHideFlags: 0
@@ -77221,6 +77284,26 @@ PrefabInstance:
       propertyPath: _startingGold
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 176d411c700164f47b8c5ba0b73ca22b, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].item
+      value: 
+      objectReference: {fileID: 11400000, guid: ea8b12bad81aeee4fa720fe8f2fddc17, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].count
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].count
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: BarnWorker_Gerrit
@@ -77280,6 +77363,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       insertIndex: -1
       addedObject: {fileID: 328225844}
+    - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 328225845}
   m_SourcePrefab: {fileID: 100100000, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
 --- !u!4 &328225841 stripped
 Transform:
@@ -77334,6 +77420,23 @@ MonoBehaviour:
     bed: {fileID: 321684616}
   _torchAtNight: 0
   _dayNight: {fileID: 0}
+--- !u!114 &328225845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 328225842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8a81ab2039661544bb0b4a5be8cff54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.PickpocketPockets
+  _items:
+  - item: {fileID: 11400000, guid: 176d411c700164f47b8c5ba0b73ca22b, type: 2}
+    depth: 0
+  - item: {fileID: 11400000, guid: ea8b12bad81aeee4fa720fe8f2fddc17, type: 2}
+    depth: 0
 --- !u!1 &328776770
 GameObject:
   m_ObjectHideFlags: 0
@@ -144870,6 +144973,23 @@ MonoBehaviour:
     bed: {fileID: 533083867}
   _torchAtNight: 0
   _dayNight: {fileID: 0}
+--- !u!114 &619065750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70463633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8a81ab2039661544bb0b4a5be8cff54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.PickpocketPockets
+  _items:
+  - item: {fileID: 11400000, guid: c10c4b94977698b488c5b91219c8c8fb, type: 2}
+    depth: 0
+  - item: {fileID: 11400000, guid: 13088df8ac96757439ab811d919620d7, type: 2}
+    depth: 0
 --- !u!1 &619211518
 GameObject:
   m_ObjectHideFlags: 0
@@ -224574,6 +224694,34 @@ PrefabInstance:
       propertyPath: _startingGold
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 176d411c700164f47b8c5ba0b73ca22b, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 9eae15620ab2b624d87cba7f0ae3923c, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[2].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 87da1fa936ee8a3479309b1dc0ab2361, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].count
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].count
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[2].count
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: BeatenWorker
@@ -224637,6 +224785,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       insertIndex: -1
       addedObject: {fileID: 944143175}
+    - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 944143177}
   m_SourcePrefab: {fileID: 100100000, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
 --- !u!114 &944143173 stripped
 MonoBehaviour:
@@ -224691,6 +224842,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8882236327865726265, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
   m_PrefabInstance: {fileID: 944143172}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &944143177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944143174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8a81ab2039661544bb0b4a5be8cff54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.PickpocketPockets
+  _items:
+  - item: {fileID: 11400000, guid: 176d411c700164f47b8c5ba0b73ca22b, type: 2}
+    depth: 0
+  - item: {fileID: 11400000, guid: 9eae15620ab2b624d87cba7f0ae3923c, type: 2}
+    depth: 0
+  - item: {fileID: 11400000, guid: 87da1fa936ee8a3479309b1dc0ab2361, type: 2}
+    depth: 0
 --- !u!1 &944148473
 GameObject:
   m_ObjectHideFlags: 0
@@ -301763,6 +301933,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 10
@@ -351622,6 +351796,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1915770426}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 1
@@ -359192,6 +359370,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1486642120}
+    - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1486642122}
   m_SourcePrefab: {fileID: 100100000, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
 --- !u!1 &1486642118 stripped
 GameObject:
@@ -359260,6 +359441,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8882236327865726265, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
   m_PrefabInstance: {fileID: 1486642117}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1486642122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1486642118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8a81ab2039661544bb0b4a5be8cff54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.PickpocketPockets
+  _items:
+  - item: {fileID: 11400000, guid: a467e847c8755b145b1e8843005e80f7, type: 2}
+    depth: 1
+  - item: {fileID: 11400000, guid: b60588cc31f5a9a49a3b5e8da6f7beb9, type: 2}
+    depth: 1
 --- !u!1 &1487175755
 GameObject:
   m_ObjectHideFlags: 0
@@ -412037,6 +412235,26 @@ PrefabInstance:
       propertyPath: _startingGold
       value: 12
       objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].item
+      value: 
+      objectReference: {fileID: 11400000, guid: bb07a23d7e21f274b9e2684a99cf3913, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].item
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d5331f6ea08d6c46a3bd7e3ced854b4, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].count
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[1].count
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: QuarryWorker
@@ -412096,6 +412314,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1699476365}
+    - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1699476366}
   m_SourcePrefab: {fileID: 100100000, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
 --- !u!4 &1699476362 stripped
 Transform:
@@ -412157,6 +412378,23 @@ MonoBehaviour:
     bed: {fileID: 2133759854}
   _torchAtNight: 0
   _dayNight: {fileID: 0}
+--- !u!114 &1699476366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699476363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8a81ab2039661544bb0b4a5be8cff54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.PickpocketPockets
+  _items:
+  - item: {fileID: 11400000, guid: bb07a23d7e21f274b9e2684a99cf3913, type: 2}
+    depth: 0
+  - item: {fileID: 11400000, guid: 0d5331f6ea08d6c46a3bd7e3ced854b4, type: 2}
+    depth: 0
 --- !u!1 &1699777454
 GameObject:
   m_ObjectHideFlags: 0
@@ -413191,6 +413429,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119529414}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 150
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 2
@@ -498910,6 +499152,18 @@ PrefabInstance:
       propertyPath: _startingGold
       value: 18
       objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].item
+      value: 
+      objectReference: {fileID: 11400000, guid: a467e847c8755b145b1e8843005e80f7, type: 2}
+    - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingItems.Array.data[0].count
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: m_Name
       value: GateGuard
@@ -498969,6 +499223,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2037342551}
+    - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2037342553}
   m_SourcePrefab: {fileID: 100100000, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
 --- !u!1 &2037342549 stripped
 GameObject:
@@ -499030,6 +499287,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8882236327865726265, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
   m_PrefabInstance: {fileID: 2037342548}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2037342553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2037342549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8a81ab2039661544bb0b4a5be8cff54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.PickpocketPockets
+  _items:
+  - item: {fileID: 11400000, guid: a467e847c8755b145b1e8843005e80f7, type: 2}
+    depth: 1
 --- !u!1 &2037555482
 GameObject:
   m_ObjectHideFlags: 0
@@ -519972,6 +520244,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1915770426}
     m_Modifications:
+    - target: {fileID: 30696407886650039, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      propertyPath: _startingGold
+      value: 40
+      objectReference: {fileID: 0}
     - target: {fileID: 76150843049530146, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       propertyPath: _startingItems.Array.size
       value: 8

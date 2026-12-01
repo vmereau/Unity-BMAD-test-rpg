@@ -24,7 +24,8 @@
 
 **Pickpocketing** (`Pickpocketing/`, spec-pickpocket-core): `Skill_Beginner_Pickpocket` (`beginner_pickpocket`, 10 LP,
 DEX 15) and `Skill_Expert_Pickpocket` (`expert_pickpocket`, 15 LP, DEX 30, requires Beginner). The ids are read through
-`PickpocketConfigSO.beginnerSkillId` / `expertSkillId` — rename both together. No teacher yet (Aldric, part 3).
+`PickpocketConfigSO.beginnerSkillId` / `expertSkillId` — rename both together. Taught by Aldric (`Data/NPCs/Cook/Teachings/Teach/`, 50 / 120 g), gated by
+`Data/Player/SkillFact_BeginnerPickpocket_Learned` / `_ExpertPickpocket_Learned` (spec-pickpocket-teaching-and-marks).
 
 ---
 

@@ -71,3 +71,10 @@ MonoBehaviour:
     parts:
     - fact: {fileID: 11400000, guid: 7f0c4f26149f3204f972fc0f10793409, type: 2}
       entry: Brann trusts me with his keys and his tunnel.
+  notes:
+  - fact: {fileID: 11400000, guid: bebcf726899b8bf46abd78ec00a9d9ca, type: 2}
+    entry: Ketch no longer has his key to the hidden door. While it stays locked, he can't get down to the count at two.
+  - fact: {fileID: 11400000, guid: 08f4a9a7c614f8c4bb006d22eb4d71da, type: 2}
+    entry: Ketch no longer has his tunnel key. He won't be using the tunnel.
+  - fact: {fileID: 11400000, guid: 10e96563ddc1f4c43a6b92d80ce6f7b4, type: 2}
+    entry: Edwy Marl no longer carries the gang key he kept on him. A man who only watches the road had no use for it.

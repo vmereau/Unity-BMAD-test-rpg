@@ -126,8 +126,12 @@ Consumers: `EntityBrain` theft return (`Scripts/AI/PERCEPTION.md` → Theft retu
   tunnel key. He can't use the tunnel."). A stolen door key also re-gates the NPC's paths by itself (`NpcDoorUser` key
   poll). Quest Explorer V26 flags an entry the NPC needs (key to a `DoorNavLink` door, or an item feeding a quest-part
   fact) with no such note.
-- Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`). Out of scope: teaching and per-NPC pocket
-  content (part 3).
+- Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`).
+- **Content** (spec-pickpocket-teaching-and-marks): Aldric teaches both tiers (`Data/NPCs/Cook/CLAUDE.md` → Teaching).
+  Heavy: Ketch's two gang keys, Edwy's tunnel key copy (notes in SmugglersTunnel). Light: the five workers'
+  food, Tam's lockpick and the trinkets (`ItemSO.isTrinket`), listed in `Scenes/STARTING_TOWN.md` → Pickpocket marks.
+  Shop purses: Storekeeper 200, Blacksmith 150, Cook 120, KitchenHand 40 (no refill: shop gold only comes back
+  when the player buys).
 
 ---
 

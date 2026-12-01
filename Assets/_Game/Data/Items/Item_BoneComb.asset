@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1898d17eff2395b4087a0dd2aef52a28, type: 3}
+  m_Name: Item_BoneComb
+  m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
+  itemId: 79ba51a822e24ee58cc43db7e7b9755e
+  itemName: Bone Comb
+  description: A comb cut from an ox bone, yellowed and scratched, one tooth snapped off. More than most camp heads have seen in a month.
+  icon: {fileID: 21300000, guid: 219d375fbd8b1df48a8437dae6451602, type: 3}
+  maxStacks: 10
+  worldItemPrefab: {fileID: 3654614004260361706, guid: f9a15748652ab744aa316b7f8d8ea85f, type: 3}
+  buyValue: 20
+  sellValue: 5
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTrinket: 1

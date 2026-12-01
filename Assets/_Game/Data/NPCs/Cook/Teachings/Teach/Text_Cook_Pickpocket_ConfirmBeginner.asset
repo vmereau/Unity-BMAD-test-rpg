@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Cook_Pickpocket_ConfirmBeginner
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Good. Keep the warm smile; it does half the work. Practise on sleepers first, and never on my guests. Agreed?
+  nextNode: {fileID: 11400000, guid: 2f4a8145cc875e64aa3af44ea2874172, type: 2}
+  _id: c9a62e46e059ed24f818d7ef5928b9bb
