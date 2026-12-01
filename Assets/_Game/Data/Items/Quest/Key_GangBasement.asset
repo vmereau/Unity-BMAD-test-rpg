@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: 176a3e8e48d2404b84d19bf8c433396d
   itemName: Gang Basement Key
   description: A small black key. It opens the hidden door behind the nets on the gang's deck.
-  icon: {fileID: 21300000, guid: f0196f5ff122a7b49b3a5ca12e564608, type: 3}
+  icon: {fileID: 21300000, guid: 6d22be990cce1f34bb6758603536d8f9, type: 3}
   maxStacks: 5
   worldItemPrefab: {fileID: 0}
   buyValue: 0
@@ -23,3 +23,4 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
+  isTrinket: 0

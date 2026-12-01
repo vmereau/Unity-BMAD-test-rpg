@@ -14,12 +14,26 @@
   predate this rule: `sword.png`, `health potion.png`, `mana potion.png`, `Weapon_*_Icon.png` (`Axe`, `Flamberge`,
   `HuntingBow`, `big sword`), `Shield_*_Icon.png` (`KiteWoodShield`, `RoundWoodShield`), `Armor_*_Icon.png`, and the
   lower-case `Item_darkness_spider_head_Icon.png` / `Item_darkness_spider_leg_Icon.png`.
-- Existing icons are ~128 px on a flat neutral gray background — generate at 512×512, then set the
-  texture's Max Size to 128 or 256 in the importer. Texture Type: Sprite (2D and UI).
+- Icons are 1024² sources on a flat neutral gray background (no alpha: the slot shows the gray square, as every
+  existing icon does), imported with Max Size 256. Texture Type: Sprite (2D and UI).
 
 ---
 
-## AI Generation (Unity MCP `generate_image`)
+## AI Generation
+
+### Current: Meshy `text_to_image`
+
+Icons are now made with Meshy (`.claude/rules/meshy-mcp.md`; ask Valentin and give the cost first), not OpenRouter:
+`meshy_text_to_image`, `ai_model: nano-banana-pro` (9 credits, ~10–30 s), `aspect_ratio: 1:1`, the prompt template
+below with the gray `{BACKGROUND}` line. Output: a 1024² RGB PNG on flat gray, no watermark. Download the
+`image_urls[0]` into a scratchpad folder, show it, then copy it here as `Item_<Name>_Icon.png`. Import: Sprite, Single,
+no mipmaps, Clamp, Max Size 256 (as `Item_BoneComb_Icon`). Several create calls can run in parallel (each is charged).
+The `{ITEM}` phrases of every quest item / key icon are in
+`_bmad-output/implementation-artifacts/spec-quest-item-key-icons.md`.
+
+### Older route: Unity MCP `generate_image` — do not use (Valentin ruled out OpenRouter)
+
+Kept for history only.
 
 - **Test provider:** OpenRouter, model `google/gemini-2.5-flash-image` (Gemini 2.5 Flash Image).
   OpenRouter refuses image output (HTTP 402) when the account balance is under $1.
@@ -29,7 +43,7 @@
 - Gemini ignores exact `width`/`height`; it returns a square image when the prompt asks for a
   square icon. Resize via the texture importer, not the prompt.
 
-### Call parameters
+#### Call parameters (old route)
 
 ```
 action: generate, provider: openrouter, mode: text,
@@ -79,3 +93,9 @@ avoiding the *banned words* of `Art/ART_DIRECTION.md` (magic items get a physica
 | Ore | `a jagged chunk of raw dull-blue magic ore embedded in gray rock` |
 | Pelt | `a rolled wolf pelt tied with a leather cord` |
 | Letter | `a folded parchment letter sealed with cracked dark red wax` |
+| Key on a thong (`Key_WarehouseCellar`) | `an aged iron key with an oval bow, threaded on a looped dark leather thong` |
+| Slate (`Item_DockTally`) | `a small dark slate board in a worn wooden frame, covered in smudged white chalk tally strokes` |
+| Bundle (`Item_GangBundle`) | `a heavy bundle wrapped in dark waxed oilcloth, tied tight with rope in a cross` |
+
+Each key gets its own `{ITEM}` from its description (size, bow shape, finish) so keys don't read alike. A wax seal
+prompt with "a plain stamped mark" gave a cross on the seal (`Item_CompanyNotice_Icon`): name the mark if it matters.

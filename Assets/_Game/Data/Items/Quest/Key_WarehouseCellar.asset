@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: a445fcee39e142a8892d06592709ed59
   itemName: Warehouse Cellar Key
   description: A Company key on a leather thong. It opens the dock door of the warehouse cellar.
-  icon: {fileID: 21300000, guid: f0196f5ff122a7b49b3a5ca12e564608, type: 3}
+  icon: {fileID: 21300000, guid: 46a20fe1a9af02e40a51916c3ee6df37, type: 3}
   maxStacks: 5
   worldItemPrefab: {fileID: 0}
   buyValue: 0
@@ -23,3 +23,4 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
+  isTrinket: 0

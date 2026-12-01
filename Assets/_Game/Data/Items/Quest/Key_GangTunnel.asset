@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: 203d3efd5a0b4f30906c0e636c29db07
   itemName: Tunnel Key
   description: A plain iron key, filed by hand. It fits the gang's lock on both doors of the tunnel under the gate.
-  icon: {fileID: 21300000, guid: f0196f5ff122a7b49b3a5ca12e564608, type: 3}
+  icon: {fileID: 21300000, guid: 8473758c737abb3459c39044a43f093f, type: 3}
   maxStacks: 5
   worldItemPrefab: {fileID: 0}
   buyValue: 0
@@ -23,3 +23,4 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
+  isTrinket: 0

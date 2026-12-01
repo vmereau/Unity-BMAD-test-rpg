@@ -238,9 +238,10 @@ opens with nothing consumed and no skill (`Scripts/World/CLAUDE.md` → Locks).
 - **One exception to "never parted with":** a key taken from an owned container is stolen goods, and a guard's
   confiscation (`InventorySystem.HandleStolenGoodsRequested`) takes it back without asking `CanPlayerPart`.
 - Keys: `Data/Items/Quest/Item_Key_QuarrySouthDoor` (converted by an `m_Script` swap, `itemId` kept),
-  `Key_WarehouseCellar`, `Key_GangTunnel`, `Key_GangBasement` (placeholder icon: the quarry key's).
-- Other quest items in `Data/Items/Quest/`: the notices, `Item_BrannsTally`, `Item_DockTally`, `Item_LadingSlips`
-  (`CompanyPaper`: stolen from `OsgarsDesk`, handed to Brann; icon not made yet). Quest items can't go into a container,
+  `Key_WarehouseCellar`, `Key_GangTunnel`, `Key_GangBasement` (each has its own icon, `Art/UI/Items/Item_Key_*_Icon`).
+- Other quest items in `Data/Items/Quest/`: the notices (one shared icon, `Item_CompanyNotice_Icon`), `Item_BrannsTally`,
+  `Item_DockTally`, `Item_LadingSlips` (`CompanyPaper`: stolen from `OsgarsDesk`, handed to Brann). A new quest item
+  gets its own icon, never a borrowed one (the recipe parchment is for `Item_Recipe_*`). Quest items can't go into a container,
   so goods a quest has the player stow must be normal items: `Item_GangBundle` ("Oilcloth Bundle", `GangNightRun`,
   not a quest item, values 0, no world prefab so it can't be dropped; it sits in `Data/Items/Quest/` with them).
 

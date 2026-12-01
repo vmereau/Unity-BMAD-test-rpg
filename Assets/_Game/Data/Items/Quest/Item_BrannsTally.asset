@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: e6ac8da0eb974f01b7bcebc45db75387
   itemName: Brann's Grain Tally
   description: 'Chalked slips from Brann''s stash, one line a week: "O.V., 3 sacks, Company stitch, 12 coin." The same initials every time.'
-  icon: {fileID: 21300000, guid: f0196f5ff122a7b49b3a5ca12e564608, type: 3}
+  icon: {fileID: 21300000, guid: f0d5121951215fa45ae817af85afbc3d, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 0}
   buyValue: 0
@@ -23,3 +23,4 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 1
+  isTrinket: 0

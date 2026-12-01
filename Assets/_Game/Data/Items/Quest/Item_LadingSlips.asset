@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: 448ecd98e8224c109f9dbc4983f58686
   itemName: Blank Bills of Lading
   description: Blank bills of lading, the Company's mark at the head.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a1d9fe64760fa6446a16d6708bc41014, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 0}
   buyValue: 0
@@ -23,3 +23,4 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 1
+  isTrinket: 0

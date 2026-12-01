@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: 96d37ef006914d5b8bc27c282f1d0f7b
   itemName: Notice for Corvin Ash
   description: A Company work notice under the Warden's seal, to be handed to Corvin Ash at the hunting camp.
-  icon: {fileID: 21300000, guid: f0196f5ff122a7b49b3a5ca12e564608, type: 3}
+  icon: {fileID: 21300000, guid: 197900b2a50b959498d523d1f42d003e, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 0}
   buyValue: 0
@@ -23,3 +23,4 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 1
+  isTrinket: 0

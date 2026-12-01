@@ -1896,3 +1896,11 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   here?") is hidden only by `DialogueFact_WarehouseManager_Bottle_Given`, so it stays if Osgar is killed mid-quest.
   Fix: add `KilledFact_WarehouseManager` to its `invalidationConditions` (and update `KitchenHand/CLAUDE.md`), as was
   done for `Mem_Cook_Beer`.
+
+## From spec-quest-item-key-icons (2026-12-01)
+
+- **`/items:icon-prompt` still builds a `generate_image` (OpenRouter) call** (`.claude/commands/items/icon-prompt.md`
+  lines 2, 41). Icons are now made with Meshy `text_to_image` `nano-banana-pro` (`Art/UI/Items/CLAUDE.md` → *Current:
+  Meshy*), and OpenRouter is ruled out. Rewrite the command's output step to a `meshy_text_to_image` call.
+- **`Item_Beer` has no icon** (`Data/Items/Item_Beer.asset`, `icon: {fileID: 0}`): "camp beer in a rough dark-green
+  glass bottle". One Meshy icon, 9 credits.
