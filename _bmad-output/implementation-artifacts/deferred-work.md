@@ -1889,3 +1889,10 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   After one Beginner take, that shop can't buy anything, trinkets included, until the player buys from it. Options for
   the economy pass: a daily shop-purse refill, a separate till that pickpocketing can't reach, or excluding the shops'
   purses from the coins layer.
+
+## From spec-cook-beer-topic-hide-after-quest (2026-12-01)
+
+- **Kitchen hand's beer topic outlives a dead Osgar.** `KitchenHand/Memories/Mem_KitchenHand_Beer` ("Can I get a beer
+  here?") is hidden only by `DialogueFact_WarehouseManager_Bottle_Given`, so it stays if Osgar is killed mid-quest.
+  Fix: add `KilledFact_WarehouseManager` to its `invalidationConditions` (and update `KitchenHand/CLAUDE.md`), as was
+  done for `Mem_Cook_Beer`.
