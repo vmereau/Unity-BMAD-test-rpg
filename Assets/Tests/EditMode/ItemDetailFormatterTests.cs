@@ -238,6 +238,25 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Trinket_CategoryIsTrinket()
+        {
+            var dice = Create<ItemSO>();
+            dice.isTrinket = true;
+
+            Assert.AreEqual("Trinket", ItemDetailFormatter.GetCategory(dice));
+        }
+
+        [Test]
+        public void Trinket_QuestFlagWins()
+        {
+            var item = Create<ItemSO>();
+            item.isTrinket = true;
+            item.isQuestItem = true;
+
+            Assert.AreEqual("Quest Item", ItemDetailFormatter.GetCategory(item));
+        }
+
+        [Test]
         public void ForgedWeapon_CategoryForged_DamageRowOnly()
         {
             var standard = Create<SwordSO>();

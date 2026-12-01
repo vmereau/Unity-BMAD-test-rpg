@@ -84,6 +84,17 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Classify_Trinket_IsMiscWhateverTheClass()
+        {
+            var pipe = Create<ItemSO>();
+            pipe.isTrinket = true;
+            var usableTrinket = Create<PotionItemSO>(); // a potion would be Potions without the flag
+            usableTrinket.isTrinket = true;
+            Assert.AreEqual(ItemFilter.Misc, ItemFilterRules.Classify(pipe));
+            Assert.AreEqual(ItemFilter.Misc, ItemFilterRules.Classify(usableTrinket));
+        }
+
+        [Test]
         public void Classify_IngredientFlag_WinsOverCraftingFlag()
         {
             var item = Create<ItemSO>();

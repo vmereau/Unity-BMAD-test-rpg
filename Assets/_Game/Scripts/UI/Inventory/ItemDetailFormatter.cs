@@ -24,6 +24,7 @@ namespace Game.UI
         private const string CATEGORY_DRINK = "Drink";
         private const string CATEGORY_INGREDIENT = "Ingredient";
         private const string CATEGORY_CRAFTING_MATERIAL = "Crafting Material";
+        private const string CATEGORY_TRINKET = "Trinket";
         private const string CATEGORY_FORGED_WEAPON = "Weapon · Forged";
         private const string CATEGORY_SKILL_TOME = "Skill Tome";
         private const string CATEGORY_RECIPE = "Recipe";
@@ -70,6 +71,7 @@ namespace Game.UI
             // Any item type can be a cooking ingredient (raw food is a PotionItemSO): the flag wins over the class.
             { isIngredient: true } => CATEGORY_INGREDIENT,
             { isCraftingMaterial: true } => CATEGORY_CRAFTING_MATERIAL,
+            { isTrinket: true } => CATEGORY_TRINKET,
             GoldItemSO => CATEGORY_CURRENCY,
             WeaponSO { IsForged: true } => CATEGORY_FORGED_WEAPON,
             WeaponSO => CATEGORY_WEAPON,
