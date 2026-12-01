@@ -18,6 +18,7 @@
 | `SkillFact` | `Skill.{skillId}` | computed | `PlayerSkills.HasSkill` | memory conditions |
 | `StatFact` | `Stat.Requirements(n)` | computed | `PlayerStats` thresholds | memory conditions |
 | `HourWindowFact` | `Hour.{start}-{end}` (debug only) | computed | true while `GameClock.Active`'s hour is in [start, end) (wraps midnight, start == end = all day, no clock = false). Raises **no** change event: pull-only, use it in memory conditions / choice gates (re-evaluated on each dialogue open), **never** in quest parts, talk openers or `FactRemovedObject` | Venn's `Mem_BarnGuard_NightPatrol` (unlock) and `_Greeting` / `_NightTalk` (invalidation = hidden while true), fact `HourWindowFact_Night_00_03` |
+| `NpcLacksItemFact` | `Npc.Lacks.{npc}.{item}` (debug only) | computed | true while `_npc`'s live inventory (the enabled `PersistentID` with that `NPCEntity`, `PersistentID.TryGetActive`) holds none of `_item` — pickpocketed, looted, not returned; false again once returned, false while the NPC isn't loaded. Raises **no** change event: pull-only, use it in quest **notes** and memory / choice conditions, **never** in quest progress parts or event-driven scene readers — `FactRemovedObject`, `FactSeizure`, `FactStock` (validator V27; no NPC / item → V19) | quest notes for pickpocket consequences (V26) |
 | `MealEatenFact` | `Meal.Eaten.{itemId}` (debug / event only) | computed | true once `_meal`'s (`PotionItemSO`) first-meal bonus is claimed (`IsMealBonusClaimed`); the first `ClaimMealBonus` raises `OnFactChanged` with this key. A food without a bonus never makes it true (`OnValidate` warning, validator V19). Quest Explorer setter: the meal | quest parts (`WorkersRation`), memory conditions |
 | `CraftedFact` | `Crafted.{recipeId}` (debug / event only) | computed | true once `GetRecipeCraftCount(_recipe) > 0` (`_recipe` = a `RecipeFact`); `AddRecipeCraft` raises `OnFactChanged` with this key on the first craft (0 → 1). An Experiment cook matching the recipe counts. Quest Explorer setter: the `RecipeSO` | quest parts (`WorkersSandwich`), memory conditions |
 | `ElapsedFact` | `Elapsed.{sourceKey}.{h}h` (debug only) | computed | true once `_source` (a **stored** fact) is true and `_hours` game hours (decimals) passed since it turned true — timed dialogue | `NPCPresence._talkOpeners` (Hobb: `ElapsedFact_Hobb_BelongingsRummaged_2h`), any memory / quest condition |
@@ -84,6 +85,7 @@ Never build a fact key by hand — always go through the typed `WorldStateManage
 | RecipeFact | `RecipeFact_{RecipeOutput}` (`_recipeId` = same, never renamed) | `Data/Facts/` |
 | QuestFact | `QuestFact_{QuestId}_{State}` (`Started` / `Completed` / `Failed` / `Step{i}`) | `Data/Facts/` |
 | ElapsedFact | `ElapsedFact_{SourceName}_{N}h` (source name without its type prefix) | next to the source |
+| NpcLacksItemFact | `NpcLacksItemFact_{Npc}_{Item}` (NPC folder name without `NPC_`, item asset name) | `Data/Facts/` |
 | KilledFact | `KilledFact_{GameObjectName}` | `Data/Enemies/{Scene}/Generic/` (`Game/World/Generate Missing KilledFacts`) |
 
 Some older facts live under `Data/Quests/{Quest}/` — location is not significant; the index finds

@@ -30,12 +30,15 @@ Group the issues by quest (then the memory section). For each Error and Warning:
 - the proposed fix and which asset it changes.
 
 **V26 (pickpocket consequences).** An NPC's pocketable item that opens a door NPCs cross, or feeds a fact a quest
-part reads, has no `takenFact`, or no quest note reads it: stealing it breaks the NPC's routine or the quest with
-nothing in the journal. Fix: create `WorldFact_Pickpocket_<Npc>_<Item>`, set it as the entry's `takenFact` (the
-NPC's scene instance), and add a note to the related quest (`QuestEditActions.AddPart(quest, QuestPartSlot.Note, -1)`
-then `SetPartFact` / `SetPartEntry`, location `QuestPartLocation.Note(i)`) in the player's voice ("I took Ketch's
-tunnel key. He won't be able to use the tunnel anymore."). Which quest owns the note, and whether it also branches,
-is a design call: ask. Pockets in closed scenes aren't scanned: open the scene first.
+part reads, is not read by any quest note through an `NpcLacksItemFact` for that NPC + item: losing it breaks the
+NPC's routine or the quest with nothing in the journal. Fix: create `NpcLacksItemFact_<Npc>_<Item>` (`Game/Facts/Npc
+Lacks Item Fact`, NPC + item; true while the NPC holds none of it, however it left, false again if it comes back) and
+add a note reading it to the related quest (`QuestEditActions.AddPart(quest, QuestPartSlot.Note, -1)` then
+`SetPartFact` / `SetPartEntry`, location `QuestPartLocation.Note(i)`) in the player's voice, true for as long as the
+NPC lacks it ("Ketch no longer has his tunnel key. He can't use the tunnel."). Which quest owns the note, and whether
+it also branches, is a design call: ask. Pockets in closed scenes aren't scanned: open the scene first.
+**V27:** an `NpcLacksItemFact` in a quest start / step / completed / failed part, or read by a `FactRemovedObject` / `FactSeizure` / `FactStock`, never fires (no change
+event): move it to a note or a memory condition.
 
 List Info issues briefly at the end. Don't propose fixes for things that need design decisions (missing dialogue,
 which fact should complete a step) — ask instead.

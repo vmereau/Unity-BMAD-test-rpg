@@ -112,6 +112,7 @@ namespace Game.Core
                 QuestFact qf  => IsQuestFactTrue(qf),
                 ElapsedFact ef => IsElapsed(ef),
                 HourWindowFact hf => hf.IsTrueNow(),
+                NpcLacksItemFact nf => nf.IsTrueNow(),
                 MealEatenFact mf => mf.Meal != null && IsMealBonusClaimed(mf.Meal),
                 CraftedFact cf => GetRecipeCraftCount(cf.Recipe) > 0,
                 _             => _worldFacts.TryGetValue(fact.ToString(), out var v) && v
@@ -129,9 +130,9 @@ namespace Game.Core
         public void SetFact(Fact fact, bool value)
         {
             if (fact == null) { GameLog.Warn(TAG, "SetFact called with null fact"); return; }
-            if (fact is MealEatenFact || fact is CraftedFact)
+            if (fact is MealEatenFact || fact is CraftedFact || fact is NpcLacksItemFact)
             {
-                GameLog.Warn(TAG, $"SetFact called with computed fact '{fact.name}' — it can't be written (eat the meal / cook the recipe)");
+                GameLog.Warn(TAG, $"SetFact called with computed fact '{fact.name}' — it can't be written (eat the meal / cook the recipe / take the NPC's item)");
                 return;
             }
             

@@ -135,13 +135,16 @@ For every pocketable item that **opens a door NPCs cross** or **feeds a fact one
 > "<NPC> carries <item>, and a pickpocket can take it. What happens if the player steals it?
 >
 > 1. **Consequence note** (required, validator V26) — the line the quest log shows under *Notes* once it is stolen,
->    in the player's voice: e.g. "I took Ketch's tunnel key. He won't be able to use the tunnel anymore."
+>    in the player's voice, true for as long as the item is missing: e.g. "Ketch no longer has his tunnel key. He can't use the tunnel."
 > 2. **Quest branch** (optional) — should the quest also react: a step part, another completion, a failure, or an NPC
 >    line reading the same fact?"
 
-Each answer adds a `WorldFact_Pickpocket_<Npc>_<Item>` (the pocket entry's `takenFact`) and a `notes:` entry in the
-spec reading it. Notes show only while the quest is started (also when the item was stolen before), never complete a
-step and raise no toast. An item that is not on any NPC yet but should be pocketable: note it for the NPC's pockets.
+Each answer adds an `NpcLacksItemFact_<Npc>_<Item>` (computed: true while that NPC holds none of the item — stolen,
+looted from its body, or not given back; false again once returned) and a `notes:` entry reading it. Write the note
+so it stays true for as long as the NPC lacks the item, whoever took it. Notes show only while the quest is started
+(also when the item went missing before), never complete a step and raise no toast. The fact is pull-only: never use
+it in a start / step / completed / failed part or an event-driven scene reader (`FactRemovedObject` and the like, V27); an NPC reaction goes in a memory condition. An item
+that is not on any NPC yet but should be pocketable: note it for the NPC's pockets.
 
 ---
 

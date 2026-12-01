@@ -37,8 +37,9 @@ own `QuestFact`s are not counted. Give each player action its own part fact, and
 
 **Notes** (spec-pickpocket-consequence-notes): `QuestSO.notes` entries show under *Notes* in the quest log while the
 quest is started and the note's fact is true (a fact set before the start shows once the quest starts). They never
-complete a step, never complete / fail the quest, raise no quest event and no toast. Main use: the consequence of a
-pickpocketed key / quest item, whose `PickpocketPockets` entry sets a `takenFact` the note reads (validator V26).
+complete a step, never complete / fail the quest, raise no quest event and no toast. Main use: the consequence of an
+NPC losing a key / quest item (pickpocketed, looted), read through an `NpcLacksItemFact` (NPC + item, pull-only, the
+log re-reads it on open; validator V26 / V27).
 
 `QuestPart.entry` is the text shown in the Quest Log for that condition. It may be empty on step parts
 (the validator only reports that as Info); keep it filled on start / completed / failed parts.

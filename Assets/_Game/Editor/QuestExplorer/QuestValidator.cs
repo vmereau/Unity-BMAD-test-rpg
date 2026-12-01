@@ -17,7 +17,7 @@ namespace Game.Editor.QuestExplorer
         public UnityEngine.Object Context;
         /// <summary>Part / step row to scroll to when the issue is clicked. May be null.</summary>
         public QuestPartLocation? Location;
-        /// <summary>Rule id (V1..V26) — for tests and tooling.</summary>
+        /// <summary>Rule id (V1..V27) — for tests and tooling.</summary>
         public string Rule;
 
         public override string ToString() => $"{Severity} {Rule}: {Message}";
@@ -51,6 +51,7 @@ namespace Game.Editor.QuestExplorer
             ValidateDescriptionCount(quest, issues);
             ValidateOutcomes(quest, index, issues);
             ValidateProgressLabels(quest, issues);
+            ValidatePullOnlyParts(quest, issues);
 
             return issues.OrderBy(i => (int)i.Severity).ToList(); // OrderBy is stable
         }
@@ -211,9 +212,10 @@ namespace Game.Editor.QuestExplorer
         }
 
         /// <summary>
-        /// V26 over every pickpocket entry in the index (spec-pickpocket-consequence-notes): an item the NPC needs — the
-        /// key to a door NPCs cross, or an item feeding a fact a quest part reads — must have a takenFact that a quest
-        /// note reads, so stealing it tells the player what it broke. Warnings, in pocket order.
+        /// V26 over every pickpocket entry in the index (spec-pickpocket-npc-lacks-item-fact): an item the NPC needs — the
+        /// key to a door NPCs cross, or an item feeding a fact a quest part reads — must be read by a quest note through an
+        /// <see cref="NpcLacksItemFact"/> for the same NPC + item, so losing it tells the player what it broke. Plus V27
+        /// for event-driven scene readers (FactRemovedObject, FactSeizure, FactStock) of an <see cref="NpcLacksItemFact"/>. Warnings, in pocket order.
         /// </summary>
         public static List<ValidationIssue> ValidatePockets(QuestReferenceIndex index)
         {
@@ -224,16 +226,48 @@ namespace Game.Editor.QuestExplorer
                 string why = PocketNeed(pocket, index);
                 if (why == null) continue;
                 string who = $"{pocket.NpcLabel} carries '{pocket.Item.name}' ({why})";
-                if (pocket.TakenFact == null)
+                if (pocket.Npc == null)
+                {
                     Add(issues, "V26", IssueSeverity.Warning,
-                        $"{who}, pickpocketable with no takenFact — stealing it leaves nothing in the journal; add a WorldFact and a quest note reading it",
+                        $"{who}, pickpocketable, but its GameObject has no NPCEntity (PersistentID) — no NpcLacksItemFact can match it",
                         pocket.Owner, null);
-                else if (!index.IsReadByQuestNote(pocket.TakenFact))
-                    Add(issues, "V26", IssueSeverity.Warning,
-                        $"{who}: takenFact '{pocket.TakenFact.name}' is read by no quest note — add a note to the related quest",
-                        pocket.TakenFact, null);
+                    continue;
+                }
+                var facts = index.GetLacksFacts(pocket.Npc, pocket.Item).ToList();
+                if (facts.Any(index.IsReadByQuestNote)) continue;
+                string fix = facts.Count == 0
+                    ? $"create NpcLacksItemFact_{NpcFolderName(pocket.Npc)}_{pocket.Item.name} (NPC + item)"
+                    : $"'{facts[0].name}' exists";
+                Add(issues, "V26", IssueSeverity.Warning,
+                    $"{who}, pickpocketable, and no quest note reads an NpcLacksItemFact for it — losing it leaves nothing in the journal; {fix} and add a note reading it to the related quest",
+                    facts.Count > 0 ? facts[0] : pocket.Owner, null);
             }
+            foreach (var lacks in index.AllFacts.OfType<NpcLacksItemFact>())
+                foreach (var link in index.GetReaders(lacks).Where(l => EventDrivenReaders.Contains(l.Source)))
+                    Add(issues, "V27", IssueSeverity.Warning,
+                        $"{link.Label} ([{link.Source}]) reads '{lacks.name}', which raises no change event — it never reacts; use it in a note or a memory condition",
+                        link.Owner != null ? link.Owner : lacks, null);
             return issues;
+        }
+
+        // Readers that act on a fact change event, not on a read when needed: a pull-only fact never triggers them.
+        private static readonly HashSet<FactLinkSource> EventDrivenReaders = new HashSet<FactLinkSource>
+        {
+            FactLinkSource.FactRemovedObject, FactLinkSource.FactSeizure, FactLinkSource.FactStock
+        };
+
+        private static string NpcFolderName(NPCEntity npc) =>
+            npc.name.StartsWith("NPC_", System.StringComparison.Ordinal) ? npc.name.Substring(4) : npc.name;
+
+        // V27 — a pull-only fact (NpcLacksItemFact) in a quest part other than a note: no change event, so the quest never
+        // reacts to it. Use it in a note or a memory condition.
+        private static void ValidatePullOnlyParts(QuestSO quest, List<ValidationIssue> issues)
+        {
+            foreach (var (loc, part) in QuestReferenceIndex.EnumerateParts(quest))
+                if (loc.Slot != QuestPartSlot.Note && part.fact is NpcLacksItemFact)
+                    Add(issues, "V27", IssueSeverity.Warning,
+                        $"{loc} reads '{part.fact.name}', which raises no change event — the quest never reacts to it; use it in a note or a memory condition",
+                        part.fact, loc);
         }
 
         /// <summary>Why the NPC needs this pocketed item ("opens X", "feeds Y"), or null when it is an ordinary item.</summary>
@@ -468,6 +502,7 @@ namespace Game.Editor.QuestExplorer
         {
             MealEatenFact meal => MealEatenFact.Problem(meal.Meal),
             CraftedFact crafted => CraftedFact.Problem(crafted.Recipe),
+            NpcLacksItemFact lacks => NpcLacksItemFact.Problem(lacks.Npc, lacks.Item),
             _ => null
         };
 

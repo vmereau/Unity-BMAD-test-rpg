@@ -56,9 +56,9 @@ failedParts:        # ANY true → failed. Always the giver's KilledFact (and th
 
 notes:              # Journal notes: shown under Notes while the quest is started and the fact is true. No progress,
                     # no toast. Required for every pocketable key / quest item an NPC needs (validator V26)
-  - fact:  <WorldFact_Pickpocket_Npc_Item>   # the PickpocketPockets entry's takenFact
-    entry: "<player's voice: I took Ketch's tunnel key. He won't be able to use the tunnel anymore.>"
-    pocket: <NPC> → <ItemAsset> (<Light|Heavy>)
+  - fact:  <NpcLacksItemFact_Npc_Item>   # computed: true while the NPC holds none of the item (never in other parts, V27)
+    entry: "<player's voice, true while it's missing: Ketch no longer has his tunnel key. He can't use the tunnel.>"
+    pocket: <NPC> → <ItemAsset> (<Light|Heavy>)   # the PickpocketPockets entry to add on the NPC
 ```
 
 ---

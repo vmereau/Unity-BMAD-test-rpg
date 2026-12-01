@@ -53,7 +53,7 @@ namespace Game.Editor.QuestExplorer
         AreaLegalWhile,
         /// <summary>A scene <c>RestrictedArea</c> legal window closes once any <c>_legalUntil</c> fact is true (a closer).</summary>
         AreaLegalUntil,
-        /// <summary>A <c>PickpocketPockets</c> entry's <c>takenFact</c>: set when the player pickpockets that item.</summary>
+        /// <summary>A <c>PickpocketPockets</c> entry: taking it makes the matching <c>NpcLacksItemFact</c> (same NPC + item) true.</summary>
         Pickpocket,
     }
 
@@ -179,8 +179,8 @@ namespace Game.Editor.QuestExplorer
         /// <summary>The PickpocketPockets component (link Owner).</summary>
         public UnityEngine.Object Owner;
         public Game.Inventory.ItemSO Item;
-        /// <summary>The entry's takenFact; null when none.</summary>
-        public WorldFact TakenFact;
+        /// <summary>The carrying NPC (its <c>PersistentID</c> entity); null when the GameObject has none.</summary>
+        public NPCEntity Npc;
         /// <summary>Scene path, or prefab asset path.</summary>
         public string ScenePath;
         /// <summary>Found in a prefab asset; dropped when a scene instance of the same component is loaded.</summary>
@@ -227,7 +227,7 @@ namespace Game.Editor.QuestExplorer
         public List<(KilledFact fact, string scenePath)> ClosedSceneRefs = new List<(KilledFact fact, string scenePath)>();
         public HashSet<QuestSO> EventsManagerQuests = new HashSet<QuestSO>();
         public HashSet<QuestSO> QuestLogQuests = new HashSet<QuestSO>();
-        /// <summary>Pickpocket entries (V26); their takenFacts are added as setters by Build.</summary>
+        /// <summary>Pickpocket entries (V26); Build adds them as setters of the matching NpcLacksItemFacts.</summary>
         public List<PocketBinding> Pockets = new List<PocketBinding>();
         public List<NpcDoorKey> NpcDoorKeys = new List<NpcDoorKey>();
         /// <summary>ContainerPutFact goods (V26 "quest item": the fact is read by a quest part).</summary>

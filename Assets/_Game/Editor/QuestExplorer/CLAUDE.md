@@ -28,7 +28,7 @@ QuestReferenceIndex.Build()     pure: Fact → setters / readers, dialogue node 
         │                        choices (MemoryGateLink), memory ownership, quest → involved memories
         │                        (reads / sets quest facts), static EvaluateMemory. UI-agnostic
         ▼                        (reuse it for a future graph view)
-QuestValidator.Validate()       pure rules V1–V25 (+ V26: ValidatePockets) → ValidationIssue (sorted Error → Warning → Info).
+QuestValidator.Validate()       pure rules V1–V25, V27 (+ V26: ValidatePockets) → ValidationIssue (sorted Error → Warning → Info).
                                 V14–V17 are memory rules, scoped to memories involved in the quest;
                                 V20–V24 are outcome-logic rules (ValidateOutcomes);
                                 V26 is global (ValidatePockets), like ValidateAllMemories
@@ -124,16 +124,19 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
 - **Notes** (`QuestSO.notes`, slot `QuestPartSlot.Note`, "Note #n"): enumerated last by `EnumerateParts`, so V2 / V3
   ("never shows") / V8 (Warning) cover them and they are `QuestPart` readers. They are not outcomes (V23 skips them);
   `IsReadByQuestProgress` (any other slot) vs `IsReadByQuestNote` tell them apart. Window: *Notes* list after Failed.
-- **V26** (Warning, spec-pickpocket-consequence-notes): a `PickpocketPockets` entry whose item the NPC needs — the
-  `KeyItem` of a `Lockable` on a door with a `DoorNavLink` (NPCs path through any door whose key they carry, so this
-  stands in for "a door on its routine"), or a `ChoiceOption.requiredItem` / `ContainerPutFact` good whose fact a
-  quest part (not a note) reads — has no `takenFact`, or no quest note reads it. The entry's `takenFact` is indexed as
-  a setter (`FactLinkSource.Pickpocket`, `[Pickpocket]`). Inputs `IndexSources.Pockets` / `NpcDoorKeys` / `ItemPuts`
-  come from **loaded scenes and prefabs only**; closed scenes only contribute the `takenFact` setters (text scan, so a
-  note isn't a false V3 orphan; prefab-instance overrides excepted). A prefab's component is skipped when a loaded scene
-  instance of it exists, and reported once across a base prefab and its variants (`PocketBinding.SourceKey` = original
-  prefab source). Notes are skipped by V12 / V21 / V22 / V23 (they gate nothing). `QuestValidator.PocketNeed` gives the
-  reason text.
+- **V26** (Warning, spec-pickpocket-consequence-notes + -npc-lacks-item-fact): a `PickpocketPockets` entry whose item
+  the NPC needs — the `KeyItem` of a `Lockable` on a door with a `DoorNavLink` (NPCs path through any door whose key
+  they carry, so this stands in for "a door on its routine"), or a `ChoiceOption.requiredItem` / `ContainerPutFact`
+  good whose fact a quest part (not a note) reads — with no quest note reading an `NpcLacksItemFact` for the same NPC
+  (`PocketBinding.Npc`, the `PersistentID` entity) + item; a pocket with no `NPCEntity` is reported too. Each pocket is
+  listed as `[Pickpocket]` setter of its matching `NpcLacksItemFact`s (`GetLacksFacts`). Inputs `IndexSources.Pockets`
+  / `NpcDoorKeys` / `ItemPuts` come from **loaded scenes and prefabs only**. A prefab's component is skipped when a
+  loaded scene instance of it exists, and reported once across a base prefab and its variants
+  (`PocketBinding.SourceKey` = original prefab source). Notes are skipped by V12 / V21 / V22 / V23 (they gate nothing).
+  `QuestValidator.PocketNeed` gives the reason text.
+- **V27** (Warning): an `NpcLacksItemFact` (pull-only, no change event) in a start / step / completed / failed part
+  (per quest), or read by a `FactRemovedObject` / `FactSeizure` / `FactStock` (audit, `ValidatePockets`; rewards can't key on it) — never fires. Allowed: notes, memory / choice
+  conditions. **V19** also covers an `NpcLacksItemFact` with no NPC / no item.
 - **V25** (Info, spec-quest-progress-toast): a step with ≥ 2 counted parts (`QuestProgressRules.CountableTotals` — the
   start fact and the quest's own `QuestFact`s don't count) and no `progressLabel`: its progress toast reads
   "<step title>: k/n". Set one with `QuestEditActions.SetStepProgressLabel` or the step's *Progress label* field; the

@@ -848,51 +848,121 @@ namespace Tests.EditMode
         // ── V26 + notes (spec-pickpocket-consequence-notes) ───────────────────
 
         private Game.Inventory.KeyItemSO _key;
-        private WorldFact _takenFact;
+        private NpcLacksItemFact _lacksFact;
 
-        // The Guard carries a key to a door NPCs cross; the pocket entry optionally sets a takenFact.
+        // The Guard carries a key to a door NPCs cross; withFact adds the NpcLacksItemFact (Guard, key).
         private void AddGuardKeyPocket(bool withFact)
         {
             _key = Make<Game.Inventory.KeyItemSO>("Key_Tunnel");
-            _takenFact = Make<WorldFact>("WorldFact_Pickpocket_GuardKey").Init("Pickpocket_GuardKey");
-            _sources.AllFacts = _sources.AllFacts.Concat(new Fact[] { _takenFact }).ToArray();
+            _lacksFact = Make<NpcLacksItemFact>("NpcLacksItemFact_Guard_Key_Tunnel").Init(_npc, _key);
+            if (withFact) _sources.AllFacts = _sources.AllFacts.Concat(new Fact[] { _lacksFact }).ToArray();
             _sources.NpcDoorKeys.Add(new NpcDoorKey { Key = _key, DoorLabel = "TunnelDoor" });
             _sources.Pockets.Add(new PocketBinding
             {
-                NpcLabel = "Guard", Item = _key, TakenFact = withFact ? _takenFact : null, ScenePath = "Assets/Town.unity",
-                SourceKey = 1
+                NpcLabel = "Guard", Npc = _npc, Item = _key, ScenePath = "Assets/Town.unity", SourceKey = 1
             });
         }
 
         private List<ValidationIssue> ValidatePockets() => QuestValidator.ValidatePockets(QuestReferenceIndex.Build(_sources));
 
         [Test]
-        public void V26_DoorKeyWithoutTakenFact_IsWarning()
+        public void V26_DoorKeyWithoutLacksFact_IsWarning()
         {
             AddGuardKeyPocket(withFact: false);
             var issue = Single(ValidatePockets(), "V26", IssueSeverity.Warning);
-            StringAssert.Contains("no takenFact", issue.Message);
+            StringAssert.Contains("create NpcLacksItemFact_Guard_Key_Tunnel", issue.Message);
             StringAssert.Contains("TunnelDoor", issue.Message);
         }
 
         [Test]
-        public void V26_TakenFactWithoutNote_IsWarning()
+        public void V26_NoteReadsLacksFactOfAnotherNpc_IsWarning()
         {
-            AddGuardKeyPocket(withFact: true);
-            var memory = Make<NPCMemoryEntrySO>("Mem_Guard_KeyGone");
-            memory.unlockConditions = new Fact[] { _takenFact };
-            _sources.Memories = new[] { memory };
-            var issue = Single(ValidatePockets(), "V26", IssueSeverity.Warning);
-            StringAssert.Contains("read by no quest note", issue.Message);
+            AddGuardKeyPocket(withFact: false);
+            var other = Make<NPCEntity>("NPC_Other");
+            var wrong = Make<NpcLacksItemFact>("NpcLacksItemFact_Other_Key").Init(other, _key);
+            _sources.AllFacts = _sources.AllFacts.Concat(new Fact[] { wrong }).ToArray();
+            _quest.notes.Add(Part(wrong));
+            Single(ValidatePockets(), "V26", IssueSeverity.Warning);
         }
 
         [Test]
-        public void V26_TakenFactReadByNote_IsQuiet()
+        public void V26_NoteReadsLacksFactOfAnotherItem_IsWarning()
+        {
+            AddGuardKeyPocket(withFact: false);
+            var ring = Make<Game.Inventory.ItemSO>("Item_Ring");
+            var wrong = Make<NpcLacksItemFact>("NpcLacksItemFact_Guard_Ring").Init(_npc, ring);
+            _sources.AllFacts = _sources.AllFacts.Concat(new Fact[] { wrong }).ToArray();
+            _quest.notes.Add(Part(wrong));
+            Single(ValidatePockets(), "V26", IssueSeverity.Warning);
+        }
+
+        [Test]
+        public void V27_LacksFactReadByFactRemovedObject_IsWarning()
         {
             AddGuardKeyPocket(withFact: true);
-            _quest.notes.Add(Part(_takenFact, "I took the guard's key."));
+            _quest.notes.Add(Part(_lacksFact));
+            _sources.SceneFactReaders.Add(new FactLink
+            {
+                Fact = _lacksFact, Kind = FactLinkKind.Reader, Source = FactLinkSource.FactRemovedObject, Label = "Removes object: Ketch"
+            });
+            var issue = Single(ValidatePockets(), "V27", IssueSeverity.Warning);
+            StringAssert.Contains("Removes object: Ketch", issue.Message);
+        }
+
+        [Test]
+        public void V26_PocketWithoutNpcEntity_IsWarning()
+        {
+            _key = Make<Game.Inventory.KeyItemSO>("Key_Tunnel");
+            _sources.NpcDoorKeys.Add(new NpcDoorKey { Key = _key, DoorLabel = "TunnelDoor" });
+            _sources.Pockets.Add(new PocketBinding { NpcLabel = "Crate", Item = _key, ScenePath = "Assets/Town.unity", SourceKey = 2 });
+            var issue = Single(ValidatePockets(), "V26", IssueSeverity.Warning);
+            StringAssert.Contains("no NPCEntity", issue.Message);
+        }
+
+        [Test]
+        public void V27_LacksFactInCompletedPart_IsWarning()
+        {
+            AddGuardKeyPocket(withFact: true);
+            _quest.completedParts.Add(Part(_lacksFact));
+            Single(Validate(), "V27", IssueSeverity.Warning);
+        }
+
+        [Test]
+        public void V27_LacksFactInNote_IsQuiet()
+        {
+            AddGuardKeyPocket(withFact: true);
+            _quest.notes.Add(Part(_lacksFact));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V27"));
+        }
+
+        [Test]
+        public void V19_LacksFactWithoutNpc_IsError()
+        {
+            var item = Make<Game.Inventory.ItemSO>("Item_Ring");
+            var broken = Make<NpcLacksItemFact>("NpcLacksItemFact_Broken").Init(null, item);
+            _quest.notes.Add(Part(broken));
+            var issue = Single(Validate(), "V19", IssueSeverity.Error);
+            StringAssert.Contains("has no NPC", issue.Message);
+        }
+
+        [Test]
+        public void V26_LacksFactWithoutNote_IsWarning()
+        {
+            AddGuardKeyPocket(withFact: true);
+            var memory = Make<NPCMemoryEntrySO>("Mem_Guard_KeyGone");
+            memory.unlockConditions = new Fact[] { _lacksFact };
+            _sources.Memories = new[] { memory };
+            var issue = Single(ValidatePockets(), "V26", IssueSeverity.Warning);
+            StringAssert.Contains("'NpcLacksItemFact_Guard_Key_Tunnel' exists", issue.Message);
+        }
+
+        [Test]
+        public void V26_LacksFactReadByNote_IsQuiet()
+        {
+            AddGuardKeyPocket(withFact: true);
+            _quest.notes.Add(Part(_lacksFact, "I took the guard's key."));
             Assert.IsEmpty(ValidatePockets());
-            Assert.IsEmpty(Validate(), string.Join(" | ", Validate())); // the pocket is the note fact's setter (no V3)
+            Assert.IsEmpty(Validate(), string.Join(" | ", Validate()));
         }
 
         [Test]
@@ -977,12 +1047,12 @@ namespace Tests.EditMode
         public void Note_IsIndexedAsNoteReader_NotProgress()
         {
             AddGuardKeyPocket(withFact: true);
-            _quest.notes.Add(Part(_takenFact));
+            _quest.notes.Add(Part(_lacksFact));
             var index = QuestReferenceIndex.Build(_sources);
-            var reader = index.GetReaders(_takenFact).Single();
+            var reader = index.GetReaders(_lacksFact).Single();
             Assert.AreEqual(QuestPartSlot.Note, reader.Location?.Slot);
-            Assert.IsTrue(index.IsReadByQuestNote(_takenFact));
-            Assert.IsFalse(index.IsReadByQuestProgress(_takenFact));
+            Assert.IsTrue(index.IsReadByQuestNote(_lacksFact));
+            Assert.IsFalse(index.IsReadByQuestProgress(_lacksFact));
         }
 
         [Test]
@@ -1007,15 +1077,15 @@ namespace Tests.EditMode
         public void Note_EmptyEntry_IsV8Warning()
         {
             AddGuardKeyPocket(withFact: true);
-            _quest.notes.Add(Part(_takenFact, ""));
+            _quest.notes.Add(Part(_lacksFact, ""));
             Single(Validate(), "V8", IssueSeverity.Warning);
         }
 
         [Test]
-        public void PocketTakenFact_IsIndexedAsPickpocketSetter()
+        public void PocketEntry_IsPickpocketSetterOfLacksFact()
         {
             AddGuardKeyPocket(withFact: true);
-            var setter = QuestReferenceIndex.Build(_sources).GetSetters(_takenFact).Single();
+            var setter = QuestReferenceIndex.Build(_sources).GetSetters(_lacksFact).Single();
             Assert.AreEqual(FactLinkSource.Pickpocket, setter.Source);
             StringAssert.Contains("Guard", setter.Label);
         }

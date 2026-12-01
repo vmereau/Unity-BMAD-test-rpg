@@ -149,7 +149,7 @@ namespace Game.Editor.QuestExplorer
             Add(PartListSection("Failed", "failed", QuestPartSlot.Failed, _quest.failedParts));
             var notes = PartListSection("Notes", "notes", QuestPartSlot.Note, _quest.notes);
             notes.tooltip = "Journal notes: shown in the quest log while the quest is started and the fact is true " +
-                            "(e.g. a pickpocketed key's takenFact). Never part of the quest's progress.";
+                            "(e.g. an NpcLacksItemFact for a pickpocketed key). Never part of the quest's progress.";
             Add(notes);
             Add(MemoriesSection());
         }
@@ -862,6 +862,7 @@ namespace Game.Editor.QuestExplorer
             HourWindowFact => "Hour",
             MealEatenFact => "Meal Eaten",
             CraftedFact => "Crafted",
+            NpcLacksItemFact => "NPC Lacks Item",
             null => "-",
             _ => fact.GetType().Name
         };

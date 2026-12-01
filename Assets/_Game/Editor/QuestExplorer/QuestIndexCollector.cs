@@ -33,8 +33,6 @@ namespace Game.Editor.QuestExplorer
         public const string COOKING_UI_PREFAB_PATH = "Assets/_Game/Prefabs/UI/Cooking/CookingUI.prefab";
 
         private static readonly Regex GuidRegex = new Regex("guid: ([0-9a-f]{32})", RegexOptions.Compiled);
-        private static readonly Regex TakenFactRegex =
-            new Regex(@"takenFact: \{fileID: \d+, guid: ([0-9a-f]{32})", RegexOptions.Compiled);
         private static readonly HashSet<string> s_warnedPrefabs = new HashSet<string>();
 
         public static QuestReferenceIndex BuildIndex() => QuestReferenceIndex.Build(Collect());
@@ -132,16 +130,15 @@ namespace Game.Editor.QuestExplorer
         {
             foreach (var pockets in root.GetComponentsInChildren<PickpocketPockets>(true))
             {
-                string npc = pockets.TryGetComponent(out PersistentID pid) && pid.Entity is NPCEntity entity
-                    ? QuestReferenceIndex.NpcDisplayName(entity)
-                    : pockets.gameObject.name;
+                NPCEntity entity = pockets.TryGetComponent(out PersistentID pid) ? pid.Entity as NPCEntity : null;
+                string npc = entity != null ? QuestReferenceIndex.NpcDisplayName(entity) : pockets.gameObject.name;
                 var original = PrefabUtility.GetCorrespondingObjectFromOriginalSource(pockets);
                 UnityEngine.Object sourceKey = original != null ? original : pockets;
                 foreach (var entry in pockets.Items)
                     if (entry.item != null)
                         s.Pockets.Add(new PocketBinding
                         {
-                            NpcLabel = npc, Owner = pockets, Item = entry.item, TakenFact = entry.takenFact, ScenePath = path,
+                            NpcLabel = npc, Npc = entity, Owner = pockets, Item = entry.item, ScenePath = path,
                             IsPrefab = path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase), SourceKey = sourceKey
                         });
             }
@@ -301,7 +298,6 @@ namespace Game.Editor.QuestExplorer
             string seizureScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactSeizure.cs");
             if (!string.IsNullOrEmpty(seizureScriptGuid)) setterScripts[seizureScriptGuid] = (FactLinkSource.FactSeizure, "Seizure done", "_doneFact");
             string stockScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactStock.cs");
-            string pocketsScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/PickpocketPockets.cs");
             if (!string.IsNullOrEmpty(stockScriptGuid)) setterScripts[stockScriptGuid] = (FactLinkSource.FactStock, "Stock added", "_doneFact");
             var worldByGuid = s.AllFacts.OfType<WorldFact>().ToDictionary(
                 fact => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(fact)));
@@ -391,19 +387,6 @@ namespace Game.Editor.QuestExplorer
                                             ScenePath = path, Label = $"{what} in {Path.GetFileNameWithoutExtension(path)}"
                                         });
                             killedScanText = killedScanText.Replace(block.Value, string.Empty);
-                            continue;
-                        }
-                        if (!string.IsNullOrEmpty(pocketsScriptGuid) && script.Groups[1].Value == pocketsScriptGuid)
-                        {
-                            // Every entry's takenFact is a setter, so a note reading it isn't an orphan (V3) while the
-                            // scene is closed. V26 itself needs the scene loaded.
-                            foreach (Match taken in TakenFactRegex.Matches(block.Value))
-                                if (worldByGuid.TryGetValue(taken.Groups[1].Value, out var takenFact))
-                                    s.SceneFactSetters.Add(new FactLink
-                                    {
-                                        Fact = takenFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.Pickpocket,
-                                        ScenePath = path, Label = $"Pickpocketed in {Path.GetFileNameWithoutExtension(path)}"
-                                    });
                             continue;
                         }
                         if (!setterScripts.TryGetValue(script.Groups[1].Value, out var setter)) continue;

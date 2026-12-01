@@ -88,6 +88,9 @@
 
 - **Every world enemy, NPC, and container MUST have a `PersistentID` with a `KilledFact` assigned** — otherwise
   death/looted state won't persist across save/scene reload.
+- `PersistentID` also keeps a static registry of enabled **NPC** instances by `NPCEntity` (`TryGetActive`, enable
+  order, the next takes over when the first goes; monsters not registered; reset on `SubsystemRegistration`), read by
+  the computed `NpcLacksItemFact` (`Data/Facts/CLAUDE.md`).
 - `PersistentID`: on `Awake` deactivates silently if its `KilledFact` is already set. Call
   `RegisterDeath(playerCredited)` before death effects (credit = `Game.AI.KillCredit`, resolved by `EntityHealth`).
 - `SaveableObject` captures / restores whichever siblings exist (`InventorySystem`, `GoldSystem`, `Lockable`,

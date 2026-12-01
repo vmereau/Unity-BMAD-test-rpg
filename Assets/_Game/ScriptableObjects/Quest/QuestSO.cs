@@ -72,7 +72,7 @@ namespace Game.Quest
 
         [Header("Notes")]
         [Tooltip("Journal notes (spec-pickpocket-consequence-notes): each entry shows under Notes in the quest log while " +
-                 "the quest is started and its fact is true (e.g. a pickpocketed key's takenFact). Notes never complete " +
+                 "the quest is started and its fact is true (e.g. an NpcLacksItemFact: the NPC lost its key). Notes never complete " +
                  "steps, never fail or complete the quest and raise no quest event or toast.")]
         public List<QuestPart> notes = new List<QuestPart>();
 

@@ -111,6 +111,14 @@ namespace Game.Editor.QuestExplorer
         public bool IsReadByQuestProgress(Fact fact) =>
             GetReaders(fact).Any(l => l.Source == FactLinkSource.QuestPart && l.Location?.Slot != QuestPartSlot.Note);
 
+        /// <summary>Every <c>NpcLacksItemFact</c> asset for this NPC + item (empty when either is null).</summary>
+        public IEnumerable<NpcLacksItemFact> GetLacksFacts(NPCEntity npc, Game.Inventory.ItemSO item)
+        {
+            if (npc == null || item == null) yield break;
+            foreach (var fact in _allFacts)
+                if (fact is NpcLacksItemFact lacks && lacks.Npc == npc && lacks.Item == item) yield return lacks;
+        }
+
         /// <summary>True when a quest note reads the fact.</summary>
         public bool IsReadByQuestNote(Fact fact) =>
             GetReaders(fact).Any(l => l.Source == FactLinkSource.QuestPart && l.Location?.Slot == QuestPartSlot.Note);
@@ -445,8 +453,8 @@ namespace Game.Editor.QuestExplorer
             }
         }
 
-        // V26 inputs: pocket takenFacts as setters, NPC door keys, and the items that feed a quest part's fact. Runs
-        // after the quest readers, so "read by a quest part" is known.
+        // V26 inputs: pocket entries (setters of the matching NpcLacksItemFacts), NPC door keys, and the items that feed a
+        // quest part's fact. Runs after the quest readers, so "read by a quest part" is known.
         private void MapPockets(IndexSources s)
         {
             if (s.Pockets != null)
@@ -462,11 +470,11 @@ namespace Game.Editor.QuestExplorer
                                            (o.IsPrefab && pocket.IsPrefab && o.SourceKey != null && Equals(o.SourceKey, pocket.SourceKey)))))
                         continue;
                     _pockets.Add(pocket);
-                    if (pocket.TakenFact != null)
+                    foreach (var lacks in GetLacksFacts(pocket.Npc, pocket.Item))
                         AddLink(_setters, new FactLink
                         {
-                            Fact = pocket.TakenFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.Pickpocket,
-                            Owner = pocket.Owner, ScenePath = pocket.ScenePath,
+                            Fact = lacks, Kind = FactLinkKind.Setter, Source = FactLinkSource.Pickpocket,
+                            Owner = pocket.Owner, ScenePath = pocket.ScenePath, Npc = pocket.Npc,
                             Label = $"Pickpocketed from {pocket.NpcLabel}: {pocket.Item.name}"
                         });
                 }

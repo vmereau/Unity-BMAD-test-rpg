@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using _Game.ScriptableObjects.Entities;
 using Game.Core;
 using UnityEngine;
@@ -22,6 +23,39 @@ namespace Game.World
         [SerializeField] private Entity entityType;
         public Entity Entity => entityType;
         public KilledFact KilledFact => _killedFact;
+
+        // Enabled NPC instances by NPCEntity, in enable order (spec-pickpocket-npc-lacks-item-fact: NpcLacksItemFact reads
+        // the NPC's live inventory). Monsters share their Entity assets and are not registered. The first live instance
+        // answers; the next takes over when it goes (a reload enables the new instance before the old one is disabled).
+        private static readonly FirstActiveRegistry<Entity, PersistentID> s_active = new FirstActiveRegistry<Entity, PersistentID>();
+        private static readonly HashSet<Entity> s_warnedShared = new HashSet<Entity>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            s_active.Clear();
+            s_warnedShared.Clear();
+        }
+
+        /// <summary>The enabled instance of NPC <paramref name="entity"/>, if one is loaded (null / non-NPC entity → false).</summary>
+        public static bool TryGetActive(Entity entity, out PersistentID instance)
+        {
+            instance = null;
+            return entity != null && s_active.TryGetFirst(entity, p => p != null, out instance); // Unity null: destroyed
+        }
+
+        private void OnEnable()
+        {
+            if (!(entityType is Game.NPC.NPCEntity)) return;
+            if (!s_active.Add(entityType, this) && s_warnedShared.Add(entityType))
+                GameLog.Warn(TAG, $"{gameObject.name}: entity '{entityType.name}' is enabled on another GameObject too — " +
+                                  "NpcLacksItemFact reads the first one");
+        }
+
+        private void OnDisable()
+        {
+            if (entityType is Game.NPC.NPCEntity) s_active.Remove(entityType, this);
+        }
 
         private void Awake()
         {

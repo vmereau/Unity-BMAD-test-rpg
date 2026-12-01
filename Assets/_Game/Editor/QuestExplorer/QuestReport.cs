@@ -98,8 +98,9 @@ namespace Game.Editor.QuestExplorer
             foreach (var pocket in index.Pockets)
             {
                 string need = QuestValidator.PocketNeed(pocket, index);
-                string fact = pocket.TakenFact != null ? $" → `{pocket.TakenFact.name}`" : "";
-                string notes = pocket.TakenFact == null ? "" : string.Join("; ", index.GetReaders(pocket.TakenFact)
+                var facts = index.GetLacksFacts(pocket.Npc, pocket.Item).ToList();
+                string fact = facts.Count > 0 ? $" → {string.Join(", ", facts.Select(f => $"`{f.name}`"))}" : "";
+                string notes = string.Join("; ", facts.SelectMany(f => index.GetReaders(f))
                     .Where(r => r.Source == FactLinkSource.QuestPart && r.Location?.Slot == QuestPartSlot.Note)
                     .Select(r => r.Label));
                 sb.AppendLine($"- {pocket.NpcLabel}: `{pocket.Item.name}`{fact} [{QuestReferenceIndex.SceneName(pocket.ScenePath)}]" +
