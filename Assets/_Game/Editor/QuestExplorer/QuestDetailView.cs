@@ -777,6 +777,7 @@ namespace Game.Editor.QuestExplorer
             FactLinkSource.AreaLegalWhile => "[Area legal]",
             FactLinkSource.AreaLegalUntil => "[Area legal until]",
             FactLinkSource.Pickpocket => "[Pickpocket]",
+            FactLinkSource.StorySequence => "[Story]",
             _ => source.ToString()
         };
     }

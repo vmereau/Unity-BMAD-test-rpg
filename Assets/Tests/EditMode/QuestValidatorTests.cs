@@ -138,6 +138,20 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void V3_WorldFactSetByStorySequence_IsNotOrphan()
+        {
+            var world = Make<WorldFact>("WorldFact_Arrival_Done").Init("Arrival_Done");
+            var arrival = Make<Game.World.ArrivalSequenceSO>("ArrivalSequence_Test");
+            _quest.steps[0].parts.Add(Part(world));
+            _sources.AssetFactSetters.Add(new FactLink
+            {
+                Fact = world, Kind = FactLinkKind.Setter, Source = FactLinkSource.StorySequence, Owner = arrival,
+                Label = "Story sequence ends: ArrivalSequence_Test"
+            });
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V3"), "a story-sequence setter counts as a setter");
+        }
+
+        [Test]
         public void V18_ElapsedFactWithoutSource_IsError()
         {
             _quest.steps[0].parts.Add(Part(Make<ElapsedFact>("ElapsedFact_None").Init(null, 2f)));

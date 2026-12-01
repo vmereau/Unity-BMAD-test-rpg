@@ -102,7 +102,23 @@ namespace Game.Editor.QuestExplorer
             s.QuestLogQuests = ReadQuestList<QuestLogUI>(QUEST_LOG_PREFAB_PATH, "_allQuests");
             AddPrefabSetter<CookingUI>(s, COOKING_UI_PREFAB_PATH, "_mealDiscoveredFact", FactLinkSource.CookingDiscovery,
                 "Cooking: first meal discovered by experimenting (CookingUI)");
+            AddStorySequenceSetters(s);
             return s;
+        }
+
+        // ArrivalSequenceSO.completedFact: set by ArrivalSequence when event-001 ends or is dev-skipped. Owner = the data asset.
+        private static void AddStorySequenceSetters(IndexSources s)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:" + nameof(ArrivalSequenceSO)))
+            {
+                var data = AssetDatabase.LoadAssetAtPath<ArrivalSequenceSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (data == null || data.completedFact == null) continue;
+                s.AssetFactSetters.Add(new FactLink
+                {
+                    Fact = data.completedFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.StorySequence,
+                    Owner = data, Label = $"Story sequence ends: {data.name}"
+                });
+            }
         }
 
         // A WorldFact field on a UI / system prefab component (e.g. CookingUI._mealDiscoveredFact). Owner = the prefab asset.

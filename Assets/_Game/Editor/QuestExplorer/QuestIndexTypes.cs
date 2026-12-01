@@ -55,6 +55,8 @@ namespace Game.Editor.QuestExplorer
         AreaLegalUntil,
         /// <summary>A <c>PickpocketPockets</c> entry: taking it makes the matching <c>NpcLacksItemFact</c> (same NPC + item) true.</summary>
         Pickpocket,
+        /// <summary><c>ArrivalSequenceSO.completedFact</c>: set when the story sequence ends (or is dev-skipped).</summary>
+        StorySequence,
     }
 
     /// <summary>One edge between a <see cref="Fact"/> and the asset / scene object that sets or reads it.</summary>
@@ -223,7 +225,7 @@ namespace Game.Editor.QuestExplorer
         public List<KilledFactBinding> KilledBindings = new List<KilledFactBinding>();
         public List<FactLink> SceneFactSetters = new List<FactLink>(); // ContainerTakeFact + ContainerOpenFact + WorldFactTrigger + DoorLatch + FactSeizure done
         public List<FactLink> SceneFactReaders = new List<FactLink>(); // FactRemovedObject, FactSeizure (loaded and closed scenes)
-        public List<FactLink> AssetFactSetters = new List<FactLink>(); // prefab components (CookingUI meal discovery)
+        public List<FactLink> AssetFactSetters = new List<FactLink>(); // prefab components (CookingUI meal discovery), story sequence data (ArrivalSequenceSO)
         public List<(KilledFact fact, string scenePath)> ClosedSceneRefs = new List<(KilledFact fact, string scenePath)>();
         public HashSet<QuestSO> EventsManagerQuests = new HashSet<QuestSO>();
         public HashSet<QuestSO> QuestLogQuests = new HashSet<QuestSO>();
