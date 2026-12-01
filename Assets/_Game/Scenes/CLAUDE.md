@@ -16,7 +16,7 @@
 
 ## Boot flow (MainMenu → Core)
 
-Build order: `MainMenu` (0), `Core` (1), `StartingTown` (2). `MainMenu.unity` holds only a camera (solid near-black,
+Build order: `MainMenu` (0), `Core` (1), `StartingTown` (2), `Sandbox` (3, test region, reached only through the Test Sandbox scenario). `MainMenu.unity` holds only a camera (solid near-black,
 culling mask Nothing), an `EventSystem` (`InputSystemUIInputModule`) and `MainMenuCanvas` (`MainMenuUI`, `Window` with
 `MainButtons` / `SaveSlotList` / `OriginPick` (`OriginPickUI`, inactive until New Game) / `BackButton`, `ConfirmDialog`).
 
@@ -36,9 +36,29 @@ Scenario/...`; `Editor/PlayScenarios/PlayScenarioToolbar`) picks what Play start
 - **Open Scenes** (default: no start scene, the scene's `ArrivalSequence._devStart` applies)
 - **Main Menu** (`playModeStartScene` = MainMenu, arrival forced to play)
 - **Arrival (Wretch)** / **After Arrival (Wretch)** (start scene Core, origin Wretch, arrival forced to play / `SkipAll`)
+- **Test Sandbox** (start scene Core; `SceneLoader.StartupScene` loads `Sandbox` instead of `_startupScene` through
+  `PlayScenarios.ActiveStartupScene`, falling back with a warning when Sandbox isn't in the build settings)
 
 `playModeStartScene` isn't persisted, so it's reapplied on every editor load. The game reads the choice through
 `Game.Core.PlayScenarios` (editor Play only; builds = Open Scenes).
+
+### Sandbox.unity (spec-test-sandbox-scene)
+
+Flat test region (80 m ground cube, its own `NavMeshSurface` on `Environment` collecting all objects, data
+`Sandbox/NavMesh-Sandbox.asset`). **Rebake with Sandbox open alone**: with StartingTown also open the bake swallows its
+terrain (a 6 MB asset with paths across both). Not story content: no game asset references its NPCs or facts. Open it
+only through the Test Sandbox scenario: with Open Scenes and Core + Sandbox open by hand, Core still loads StartingTown
+beside it. Layout around the spawn (0, 0):
+
+| Root | Holds |
+|------|-------|
+| `Environment` | `Ground`, `PlayerSpawnPoint`, `LockedRoom` at (0, −12): `Door_BeginnerLock` + `Bed` inside |
+| `NPCs` | `SandboxMerchant` (−4, 6; whole catalog via `Tools/Sandbox/Restock Merchant`, purse 5000), `SandboxTrainer` (4, 6; every skill, +1 / +5 stats), `SandboxMark` (0, 14; faces away, purse 200 + `PickpocketPockets`) |
+| `Props` | x = −10: `Crate_Supplies` (food + ingots), `Chest_BeginnerLock`, `Chest_ExpertLock`; x = 10: `CookingStation_Fireplace`, `SmithingStation_Anvil` |
+| `Enemies` | `Spider_1..6` (1 + 2 + 3) inside `Environment/SpiderPen` (x −18..18, z 25..39, 1.5 m walls, 4 m gate facing the spawn), `KilledFact_Sandbox_Spider_N` in `Data/Enemies/Sandbox/` |
+| `SandboxStarterKit` | `Game.DevTools.SandboxStarterKit`: 1000 gold, 100 LP, 10 lockpicks, 5 health potions on a new game |
+
+Sandbox saves use the normal slots (a quicksave there overwrites the real one). No spider respawn: restart Play.
 
 ---
 

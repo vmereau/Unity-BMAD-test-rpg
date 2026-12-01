@@ -28,4 +28,22 @@ a summary panel. Allocation-free: numbers are formatted by hand into a cached `S
 
 `EnemyRespawner.cs` (namespace `Game.DevTools`) is attached to `ProgressionSystem` in TestScene. It re-enables dead entities after a configurable delay (default 5s). `EntityHealth.OnEnable()` resets `IsDead` and `CurrentHealth` on reactivation.
 
+**No longer works:** dead entities now stay active as lootable ragdoll corpses, so it never sees a death. Don't reuse
+it (the Sandbox has no respawn for that reason).
+
 **Test-only** — the game design has no enemy respawn; never use it in game scenes.
+
+---
+
+## Test Sandbox — SandboxStarterKit / SandboxShopStock
+
+For `Scenes/Sandbox.unity` (play scenario Test Sandbox; `Scenes/CLAUDE.md` → Sandbox.unity).
+
+- `SandboxStarterKit` — in `Start` gives the `Player`-tagged object gold, LP and an item list. Skipped while
+  `SaveSystem.IsLoading` (quickload / death restart keep the save). Runs before `SceneLoader.RegionLoaded`, so the
+  new-game snapshot includes it. Dev tool: calls the player's components directly (event-channel rule waived).
+- `SandboxShopStock` — pure rule for the merchant's stock: every `ItemCatalog` item except gold, quest items and keys
+  (`ItemSO.CanPlayerPart`), default 5, per-item overrides (`SandboxShopStockTests`). Applied by
+  `Editor/Sandbox/SandboxShopStockTool` (`Tools/Sandbox/Restock Merchant`, arrows 50, lockpicks 20) through
+  `NpcShopEditor.SetStock`; rerun after adding catalog items. Story items not flagged `isQuestItem` (Odo's ring, the gang
+  bundle) are sold too.

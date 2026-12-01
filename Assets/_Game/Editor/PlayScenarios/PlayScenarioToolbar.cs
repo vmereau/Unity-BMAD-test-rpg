@@ -25,9 +25,10 @@ namespace Game.Editor
         private const string MenuMainMenu = MenuRoot + "Main Menu";
         private const string MenuArrival = MenuRoot + "Arrival (Wretch)";
         private const string MenuAfterArrival = MenuRoot + "After Arrival (Wretch)";
+        private const string MenuSandbox = MenuRoot + "Test Sandbox";
 
         private static readonly PlayScenario[] s_scenarios =
-            { PlayScenario.OpenScenes, PlayScenario.MainMenu, PlayScenario.Arrival, PlayScenario.AfterArrival };
+            { PlayScenario.OpenScenes, PlayScenario.MainMenu, PlayScenario.Arrival, PlayScenario.AfterArrival, PlayScenario.Sandbox };
 
         static PlayScenarioToolbar()
         {
@@ -43,6 +44,7 @@ namespace Game.Editor
                 case PlayScenario.MainMenu: return "Main Menu";
                 case PlayScenario.Arrival: return "Arrival (Wretch)";
                 case PlayScenario.AfterArrival: return "After Arrival (Wretch)";
+                case PlayScenario.Sandbox: return "Test Sandbox";
                 default: return "Open Scenes";
             }
         }
@@ -84,7 +86,7 @@ namespace Game.Editor
             string path = scenario switch
             {
                 PlayScenario.MainMenu => MainMenuScenePath,
-                PlayScenario.Arrival or PlayScenario.AfterArrival => CoreScenePath,
+                PlayScenario.Arrival or PlayScenario.AfterArrival or PlayScenario.Sandbox => CoreScenePath,
                 _ => null,
             };
             if (path == null)
@@ -105,11 +107,13 @@ namespace Game.Editor
         [MenuItem(MenuMainMenu, priority = 1)] private static void PickMainMenu() => Select(PlayScenario.MainMenu);
         [MenuItem(MenuArrival, priority = 2)] private static void PickArrival() => Select(PlayScenario.Arrival);
         [MenuItem(MenuAfterArrival, priority = 3)] private static void PickAfterArrival() => Select(PlayScenario.AfterArrival);
+        [MenuItem(MenuSandbox, priority = 4)] private static void PickSandbox() => Select(PlayScenario.Sandbox);
 
         [MenuItem(MenuOpenScenes, true)] private static bool CanPickOpenScenes() => Validate(MenuOpenScenes, PlayScenario.OpenScenes);
         [MenuItem(MenuMainMenu, true)] private static bool CanPickMainMenu() => Validate(MenuMainMenu, PlayScenario.MainMenu);
         [MenuItem(MenuArrival, true)] private static bool CanPickArrival() => Validate(MenuArrival, PlayScenario.Arrival);
         [MenuItem(MenuAfterArrival, true)] private static bool CanPickAfterArrival() => Validate(MenuAfterArrival, PlayScenario.AfterArrival);
+        [MenuItem(MenuSandbox, true)] private static bool CanPickSandbox() => Validate(MenuSandbox, PlayScenario.Sandbox);
 
         private static bool Validate(string menuPath, PlayScenario scenario)
         {

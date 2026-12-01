@@ -25,7 +25,27 @@ namespace Game.Core
         /// <summary>True while any load / unload coroutine runs.</summary>
         public bool IsBusy => _busyCount > 0;
 
-        public string StartupScene => _startupScene;
+        /// <summary>
+        /// The New Game region: <c>_startupScene</c>, or the editor play scenario's override when it can be loaded
+        /// (<see cref="PlayScenarios.ActiveStartupScene"/>, e.g. the Sandbox test region).
+        /// </summary>
+        public string StartupScene
+        {
+            get
+            {
+                string scenarioScene = PlayScenarios.ActiveStartupScene;
+                if (scenarioScene == null) return _startupScene;
+                if (CanLoadRegion(scenarioScene)) return scenarioScene;
+                if (!_warnedScenarioScene)
+                {
+                    _warnedScenarioScene = true;
+                    GameLog.Warn(TAG, $"Play scenario region '{scenarioScene}' isn't in the build settings — loading '{_startupScene}'");
+                }
+                return _startupScene;
+            }
+        }
+
+        private bool _warnedScenarioScene;
 
         /// <summary>Raised before a region scene starts unloading (its objects are still alive).</summary>
         public event Action<string> RegionUnloading;
@@ -51,10 +71,11 @@ namespace Game.Core
         /// <summary>The New Game boot: loads the startup region (or adopts it when already open in the editor).</summary>
         public void LoadStartupRegion()
         {
-            if (!SceneManager.GetSceneByName(_startupScene).isLoaded)
-                StartCoroutine(LoadRegionCoroutine(_startupScene, isStartup: true, spawnPlayer: true, onDone: null));
+            string startup = StartupScene;
+            if (!SceneManager.GetSceneByName(startup).isLoaded)
+                StartCoroutine(LoadRegionCoroutine(startup, isStartup: true, spawnPlayer: true, onDone: null));
             else
-                StartCoroutine(StartupAlreadyLoadedCoroutine()); // Scene already open in editor — skip load
+                StartCoroutine(StartupAlreadyLoadedCoroutine(startup)); // Scene already open in editor — skip load
         }
 
         /// <summary>True when the scene is in the build settings and can be loaded.</summary>
@@ -149,15 +170,15 @@ namespace Game.Core
             }
         }
 
-        private IEnumerator StartupAlreadyLoadedCoroutine()
+        private IEnumerator StartupAlreadyLoadedCoroutine(string startup)
         {
             _busyCount++;
             try
             {
                 yield return null; // Wait one frame — ensures all Start() on scene objects have run
                 SpawnPlayerAtPoint();
-                CurrentRegion = _startupScene;
-                RegionLoaded?.Invoke(_startupScene, true);
+                CurrentRegion = startup;
+                RegionLoaded?.Invoke(startup, true);
             }
             finally
             {

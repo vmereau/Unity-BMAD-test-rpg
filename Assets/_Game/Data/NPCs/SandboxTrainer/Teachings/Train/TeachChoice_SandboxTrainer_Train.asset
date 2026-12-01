@@ -1,0 +1,252 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9fbbcd3ec0d509408d512213611c995, type: 3}
+  m_Name: TeachChoice_SandboxTrainer_Train
+  m_EditorClassIdentifier: Game::Game.Dialogue.TeachChoiceDialogueNode
+  text: 
+  nextNode: {fileID: 0}
+  _id: 7cdeb942c934fe34699fbd1bd64061f5
+  choices:
+  - text: Beginner Lockpicking
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 25
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 0
+    skill: {fileID: 11400000, guid: 8a125a0c91ecb0a4c95d294630e0ac88, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: Expert Lockpicking
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 25
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 0
+    skill: {fileID: 11400000, guid: 1b56a468c41c5454c81bdaef796e52e8, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: Beginner Pickpocketing
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 25
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 0
+    skill: {fileID: 11400000, guid: 6225c0630d75db54dadfd7e28468069e, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: Expert Pickpocketing
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 25
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 0
+    skill: {fileID: 11400000, guid: 32e20b0d6937cfc409208b28544c9f50, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: Smithing
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 25
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 0
+    skill: {fileID: 11400000, guid: 63169c475aa67ed4a83be60965166a91, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +1 Strength
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 10
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +5 Strength
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 50
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 0
+    statPoints: 5
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +1 Dexterity
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 10
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 1
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +5 Dexterity
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 50
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 1
+    statPoints: 5
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +1 Endurance
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 10
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 2
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +5 Endurance
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 50
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 2
+    statPoints: 5
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +1 Intelligence
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 10
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 3
+    statPoints: 1
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +5 Intelligence
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 50
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 3
+    statPoints: 5
+    limitStat: 0
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}

@@ -13,6 +13,8 @@ namespace Game.Core
         Arrival = 2,
         /// <summary>Start in Core as a Wretch, the arrival is skipped (player by the hut).</summary>
         AfterArrival = 3,
+        /// <summary>Start in Core, which loads the Sandbox test region instead of the startup region.</summary>
+        Sandbox = 4,
     }
 
     /// <summary>How a play scenario overrides <c>ArrivalSequence</c>'s serialized dev start.</summary>
@@ -39,6 +41,9 @@ namespace Game.Core
         /// <summary>Origin the arrival scenarios play as (<c>OriginSO.originId</c> of <c>Origin_Wretch</c>).</summary>
         public const string WretchOriginId = "Wretch";
 
+        /// <summary>Region the <see cref="PlayScenario.Sandbox"/> scenario loads instead of the startup region.</summary>
+        public const string SandboxSceneName = "Sandbox";
+
         // Snapshot taken once per Play in ApplyOnPlay (rewritten every play, so safe with domain reload disabled).
         private static PlayScenario s_active;
 
@@ -55,7 +60,7 @@ namespace Game.Core
             {
 #if UNITY_EDITOR
                 int value = UnityEditor.EditorPrefs.GetInt(PrefsKey, (int)PlayScenario.OpenScenes);
-                return value >= (int)PlayScenario.OpenScenes && value <= (int)PlayScenario.AfterArrival
+                return value >= (int)PlayScenario.OpenScenes && value <= (int)PlayScenario.Sandbox
                     ? (PlayScenario)value
                     : PlayScenario.OpenScenes;
 #else
@@ -88,6 +93,13 @@ namespace Game.Core
         /// <summary>The origin a scenario forces on the new-game boot (null = none forced).</summary>
         public static string OriginFor(PlayScenario scenario) =>
             scenario == PlayScenario.Arrival || scenario == PlayScenario.AfterArrival ? WretchOriginId : null;
+
+        /// <summary>The region a scenario loads instead of <c>SceneLoader</c>'s startup region (null = no override).</summary>
+        public static string StartupSceneFor(PlayScenario scenario) =>
+            scenario == PlayScenario.Sandbox ? SandboxSceneName : null;
+
+        /// <summary>The startup-region override of the running game (null outside Play, in builds and for most scenarios).</summary>
+        public static string ActiveStartupScene => StartupSceneFor(Active);
 
         // After GameSession.Reset (SubsystemRegistration), before the first scene's Awake (SceneLoader reads it there).
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]

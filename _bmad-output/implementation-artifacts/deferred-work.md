@@ -1904,3 +1904,11 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   Meshy*), and OpenRouter is ruled out. Rewrite the command's output step to a `meshy_text_to_image` call.
 - **`Item_Beer` has no icon** (`Data/Items/Item_Beer.asset`, `icon: {fileID: 0}`): "camp beer in a rough dark-green
   glass bottle". One Meshy icon, 9 credits.
+
+## From spec-test-sandbox-scene (2026-12-01)
+
+- **Sandbox spider respawn.** `EnemyRespawner` can't see deaths since corpses stay active (lootable ragdolls); a
+  sandbox respawn needs its own approach (fresh instance per death + a way to clear the `KilledFact`).
+- **`Scripts/World/CLAUDE.md` contradicts itself on containers:** line ~89 says every loot container MUST have a
+  `PersistentID` + `KilledFact`, lines ~99–103 say plain containers use a scene-instance `SaveableObject._saveId`
+  (the common practice). Reword line 89 to "NPC or owned containers".
