@@ -358,6 +358,13 @@ namespace Game.Editor.World
             return new Vector2((float)a[0], (float)a[1]);
         }
 
+        /// <summary>The layer a ground name of the data file stands for ("wet" → <see cref="WET_MUD"/>).</summary>
+        public static bool TryGround(string name, out int layer)
+        {
+            layer = -1;
+            return name != null && GroundNames.TryGetValue(name, out layer);
+        }
+
         private static int GroundOf(JObject o)
         {
             string name = (string)o["ground"];

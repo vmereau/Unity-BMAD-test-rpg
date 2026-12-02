@@ -60,8 +60,9 @@ namespace Game.Editor.World
         private const int ENCLOSE_RAYS = 8, ENCLOSE_HITS = 8;
         private const float LOW_PROP_TOP = 0.9f, LOW_PROP_SIZE = 4f; // beds, boards, mats: no grass through them
 
-        // CampGroundClutter: the clutter is small and flat, it must not stop grass (spec-area-1-camp-ground-clutter).
-        private static readonly string[] IgnoredRoots = { "NPCs", "Enemies", "ArrivalSequence", "Player", "RestrictedAreas", CampClutterScatter.ROOT };
+        // CampGroundClutter and CampGroundDecals: small, flat or lying on the ground, they must not stop grass
+        // (spec-area-1-camp-ground-clutter, spec-area-1-camp-ground-decals).
+        private static readonly string[] IgnoredRoots = { "NPCs", "Enemies", "ArrivalSequence", "Player", "RestrictedAreas", CampClutterScatter.ROOT, CampDecalPlacer.ROOT };
 
         /// <summary>Everything a paint needs, checked before anything is written.</summary>
         private sealed class Inputs

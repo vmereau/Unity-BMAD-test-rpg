@@ -47,6 +47,10 @@ namespace Game.Editor.World
             var camObject = new GameObject("TmpCaptureCam") { hideFlags = HideFlags.DontSave };
             var rt = new RenderTexture(WIDTH, HEIGHT, 24) { antiAliasing = 8 };
             var tex = new Texture2D(WIDTH, HEIGHT, TextureFormat.RGB24, false);
+            // A shader variant not compiled yet is skipped by Camera.Render (objects vanish, their shadows stay): compile
+            // what the shots need before drawing them.
+            bool async = UnityEditor.ShaderUtil.allowAsyncCompilation;
+            UnityEditor.ShaderUtil.allowAsyncCompilation = false;
             try
             {
                 Light sun = sunObject.AddComponent<Light>();
@@ -82,6 +86,7 @@ namespace Game.Editor.World
             }
             finally
             {
+                UnityEditor.ShaderUtil.allowAsyncCompilation = async;
                 foreach (Renderer r in hidden) r.enabled = true;
                 RenderSettings.ambientMode = mode;
                 RenderSettings.ambientSkyColor = sky;

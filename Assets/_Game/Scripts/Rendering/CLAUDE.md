@@ -24,6 +24,11 @@ Shaders live in `Assets/_Game/Shaders/`:
 
 ## Rules
 
+- **No URP Decal renderer feature.** On the user's Radeon RX Vega (driver 31.0.21925.1001, Windows graphics API
+  automatic = D3D12) it lost the GPU device three times (`d3d12: Device failed error (80004005)`, an unrecoverable
+  editor crash): twice with decal rendering layers on (also with URP's own `Decal.mat`), once in DBuffer mode without
+  them. Ground marks are draped alpha-blended meshes drawn right after the terrain (shader `Game/GroundMark`) instead (`Editor/World/CLAUDE.md` → Camp decals). Ask the user
+  before adding the feature back; an untested test would be the editor started with `-force-d3d11`.
 - **RenderGraph only** (`RecordRenderGraph`). Do not implement the legacy `Execute` path — URP 17.6 runs RenderGraph.
 - **Rendering-layer contract:** the feature's `outlineLayer` and `InteractionConfig.outlineRenderingLayer` must both be `Outline` (TagManager rendering layer index 1, bit `2`). If they diverge, highlighted objects get the bit but nothing draws.
 - **Shaders are serialized refs** on the feature (`maskShader`, `compositeShader`) so they ship in builds — never `Shader.Find`. A missing ref logs `GameLog.Error` once in `Create()` and the feature does nothing.

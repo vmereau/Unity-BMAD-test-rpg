@@ -681,8 +681,11 @@ namespace Game.Editor.World
             }
         }
 
-        /// <summary>An anchor's middle and half-width: from its mesh renderers (not lights or particles), at most 2 m.</summary>
-        private static void Footprint(Transform t, out Vector2 center, out float footprint)
+        /// <summary>
+        /// An anchor's middle and half-width on the ground: from its enabled mesh renderers (not lights or particles), at
+        /// most 2 m. Also used by the decals.
+        /// </summary>
+        internal static void Footprint(Transform t, out Vector2 center, out float footprint)
         {
             MeshRenderer[] rs = t.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).ToArray();
             if (rs.Length == 0)

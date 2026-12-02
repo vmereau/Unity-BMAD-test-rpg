@@ -17,6 +17,8 @@
 | `Build Camp Clutter Prefabs` | `CampClutterScatter` | `Art/Environment/Camp/Clutter/` prefabs (one kit LOD mesh, own cull, no collider) and, once, `M_Camp_ClutterStone` / `M_Camp_Charcoal` / `M_Camp_Ash` (see **Camp clutter**) |
 | `Scatter Area 1 Camp Clutter` | `CampClutterScatter` (+ `CampClutterRules`, `CampClutterEdits`) | The scene root `CampGroundClutter` and `docs/World/Areas/area-001/camp-clutter-edits.json` |
 | `Capture Area 1 Camp Clutter Hand Edits` | `CampClutterScatter` | `camp-clutter-edits.json`: pieces moved, deleted or added by hand under `CampGroundClutter` |
+| `Build Camp Decal Textures` | `CampDecalTextures` | `Art/Environment/Camp/Decals/`: the four decal texture sets (every run) and, when missing, their `M_Decal_*` materials (see **Camp decals**) |
+| `Place Area 1 Camp Decals` | `CampDecalPlacer` (+ `CampDecalRules`) | The scene root `CampGroundDecals`: draped decal meshes from the `decals` block of `camp-ground.json` |
 | `Build Area 1 Camp Edge` | `Area1BlockoutBuilder` (+ `PalisadeMesh`, `PalisadeKit`, `BrokenStretchBuilder`, `BrokenStretchLayout`) | `Area1_Blockout/CampEdge` only, and the wall meshes in `Art/Environment/Camp/Generated/Palisade.asset` |
 | `Sink Area 1 Broken Stretch Ground` | `BrokenStretchBuilder` | Live terrain: a 0.3 m hollow and bare-earth paint outside the broken stretch (one-time; see **Broken stretch**) |
 | `Build Area 1 Sites` | `Area1SitesBuilder` (+ `Area1CampInterior`, `Area1TentCamp`, `Area1Stoneworks`, `Area1Timberworks`, `Area1Garrison`, `Area1Farm`, `Area1RemoteSites`, `Area1Worker*`) | The site roots under `Area1_Blockout` (see **Ownership**) |
@@ -43,7 +45,8 @@ Sites, river, lake, ford, roads and site features are read from `docs/World/Area
 **Terrain → (capture first if you sculpted) → Camp Edge → Sites → rebake the NavMesh.** The terrain run paints the camp
 ground against the scene as it stands: if Sites then moved anything in its zones, run `Paint Area 1 Camp Ground` last.
 Then `Scatter Area 1 Camp Clutter` (capture its hand edits first): no run calls it, and its pieces don't follow a new
-ground or a moved prop on their own.
+ground or a moved prop on their own. `Place Area 1 Camp Decals` likewise: rerun it after a sculpt or a terrain run, or
+its meshes float over or sink into the new ground.
 
 - Re-run Camp Edge after any terrain re-run, because panels follow the ground; re-run Sites after any terrain re-run,
   because heights (e.g. the quarry blocker) come from the ground. Then rebake.
@@ -198,6 +201,49 @@ cell, recipes, anchors, areas; the file's `_about` explains each).
 - Tests: `Tests/EditMode/CampClutterRulesTests`, `CampClutterEditsTests`. Captures with the refs' light:
   `CampGroundCapture.CaptureViews(folder, suffix, "G1", ...)` (poses G1–G6 of `GROUND_CONCEPTS.md`).
 
+### Camp decals
+
+`spec-area-1-camp-ground-decals`: wet cart ruts along `shelf-lane`, boot prints along `gate-path`, a puddle on each
+`wet` spot, an ash ring under each clutter anchor of recipe `fire` / `basket` (27 in all). Data: the `decals` block of
+`camp-ground.json` (its `_about` explains each field). Pure rules in `CampDecalRules`; tests
+`Tests/EditMode/CampDecalRulesTests`.
+
+- **Meshes, not URP decals.** The URP Decal renderer feature (DBuffer) took the GPU down on the user's Radeon RX Vega
+  (D3D12 device lost, with and without decal layers): see `Scripts/Rendering/CLAUDE.md`. Each decal is a grid of
+  `cell` metres (0.25) over its rectangle, every vertex `lift` metres (0.03) over `SampleHeight` with the terrain's
+  normal; a cell with a corner outside the zones' window, or a corner or its middle over a terrain hole, is left out
+  (a decal with no cell left is skipped with a warning). The placer refuses without an enabled `TerrainCollider` (it
+  finds holes by raycast) and with a second root such as a `CampGroundDecals (1)` copy.
+- **Placement.** Strips are cut into pieces of at most `segment` metres, one span at a time, reaching past a bend by
+  the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
+  seeded turn, size (±10%) and mirror. Ids: `ruts shelf-lane 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
+  missing from the scene warns and is skipped; a decal outside the zones' window or over a hole is skipped.
+- **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
+  are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
+  `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
+  grass or clutter.
+- **Draw order: right after the terrain.** The materials are alpha blended without depth write at queue 1950–1953
+  (terrain 1900, other opaques 2000+), so everything lying on the ground, however thin (pebbles, ash flakes,
+  charcoal: 80 clutter pieces sit inside decals), the grass and the interaction outline draw over the marks. At 3 cm in the transparent queue (the first build) the decals painted over those
+  pieces. The shader has no depth, depth-normals or shadow pass: in the depth prepass a mark would hide what
+  lies under it from SSAO and the depth texture. This needs `m_DepthPrimingMode: 0` on `PC_Renderer` (with depth
+  priming, opaques test Equal against the prepass and a mesh not in it never draws).
+- **Cull.** A one-level `LODGroup` per decal, its size measured from its renderer, culls it at `drawDistance` (60 m,
+  worked out for a 60° field of view, with the quality level's LOD bias folded in: PC has bias 2). Cost as placed:
+  27 meshes, 3,556 triangles, 4 materials, about 27 draws (fewer with static batching), no extra render target or
+  pass. Known limit: the drawn terrain is simplified with distance (`heightmapPixelError` 5), so far decals can sink
+  into it in patches; none showed in G1/G4/G5.
+- **Shader `Game/GroundMark`, not URP Lit** (`Shaders/GroundMark.shader`, generated from URP's `Lit.shader` by
+  `Tools/Shaders/make_ground_mark.py`: rerun it after a URP upgrade). URP 17.6 Lit can't hold these materials: its
+  material validation (on every import) puts a transparent material back at queue 3000 + `_QueueOffset` (−50..50;
+  Lit has no `_QueueControl` in 17.6), and switches a new transparent material to *Preserve Specular*, which adds
+  reflections at full strength where alpha is 0 and lights the whole mesh rectangle as a pale sheet. The generated
+  shader keeps Lit's property names and forward pass, fixes the blend, depth and keywords, and has no ShaderGUI, so
+  the queue set on the material stays. Materials are made only when missing and never touched afterwards.
+- **Captures** (`CampGroundCapture`) turn off async shader compilation while they render: a variant not compiled yet
+  is skipped by `Camera.Render` (objects vanish, their shadows stay). The first capture after a change can take a
+  minute or more, and the MCP connection may drop meanwhile; the files still arrive.
+
 ### Hand-painted camp ground
 
 The live terrain carries hand paint in the camp (Road at the centre and elsewhere) that isn't in
@@ -218,6 +264,8 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 
 - **`CampGroundClutter`** (a scene root outside `Area1_Blockout`) belongs to `Scatter Area 1 Camp Clutter`; it is
   never replaced by Camp Edge or Sites (see **Camp clutter**).
+- **`CampGroundDecals`** (a scene root outside `Area1_Blockout`) belongs to `Place Area 1 Camp Decals`, which
+  replaces it whole on every run (see **Camp decals**).
 - **Camp Edge** replaces only `Area1_Blockout/CampEdge` (`outer-fence*`, `hill-palisade`, `inner-fence-*`,
   `dock-fence-*`, `compound-fence-*`, `shore-rail`, `ramp-rail`).
 - **Sites** replaces `Quarry`, `Fort`, `RampGate`, `Docks`, `BridgeRails`, `Barricades`, `HuntersFire`, the camp

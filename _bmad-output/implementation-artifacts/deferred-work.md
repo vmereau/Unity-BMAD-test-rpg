@@ -1932,8 +1932,10 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   collapsed passage (broken stretch), on the quay shelf and in the dock gateway, plus wood chips and bark by cut wood,
   straw by goods and walls, ash and charcoal round fires. Scatter kit stones (`CastleOfEternalMists` `SM_Stone_Small_A_*`,
   `SM_Debris_*`) by the same zones and measures as `CampGroundPainter`, with its own hand-edit story.
-- **Ground decals.** Cart ruts on the quay shelf (G4), puddle rims, ash rings, boot prints: the 1 m alphamap can't draw
-  them. Needs the URP Decal renderer feature (off today) and a few decal textures.
+- ~~**Ground decals.** Cart ruts on the quay shelf (G4), puddle rims, ash rings, boot prints: the 1 m alphamap can't draw
+  them. Needs the URP Decal renderer feature (off today) and a few decal textures.~~ Resolved 2026-12-02 by
+  `spec-area-1-camp-ground-decals.md`, with draped meshes instead: URP DBuffer decals took the GPU down (D3D12 device
+  lost on the user's Radeon RX Vega), so the Decal feature stays off.
 - **A terrain run moves heights by rounding.** Two `Build Area 1 Terrain` runs on the captured sculpt changed the height
   hash once (1205428661 → 368182329), then held it: the documented whole-centimetre rounding. Camp Edge and Sites then
   need a rerun even when nothing was sculpted.
@@ -1960,3 +1962,14 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **No scene-side tests for the clutter.** The refusals (uncaptured edits, out of step, loose objects, duplicate root),
   the zone / cover / hole filters and `AnchorTargets` are checked by hand only; they need a test scene with a terrain.
 - **Frame cost not profiled in Play.** Only edit-mode `Camera.Render` timings (well under 1 ms, noisy).
+
+## From spec-area-1-camp-ground-decals (2026-12-03)
+
+- **Decals against the drawn terrain.** Vertices sit 3 cm over `SampleHeight`, but the terrain is drawn simplified with
+  distance (`heightmapPixelError` 5): far decals can sink into it or float in patches. None showed in G1/G4/G5. Fix if
+  seen: a larger lift past some distance, or a lower pixel error in the camp.
+- **Doubled alpha where strip pieces overlap at a bend.** A piece reaches past the corner by half-width × tan(half the
+  turn) (≤ 0.5 m) and the two overlapping pieces both blend there: a slightly darker wedge on sharp bends of the gate
+  path. Clip each piece at the bisector if it shows.
+- **No scene-side tests for the placer** (window and hole clipping, duplicate root, empty decal skip, LOD cull height):
+  checked by hand only; they need a test scene with a terrain.

@@ -24,7 +24,7 @@ mud and stony mud, rule-based paint and grass in three zones, the user's hand ed
 file and hand-edit rules: `Editor/World/CLAUDE.md` → Camp ground. Captures of the build: `Artworks/Starting area/Camp/Ground/built/`
 (edit-mode captures with the refs' temporary sun, with the user's captured hand edits).
 
-**As built, differs from the artworks:** no ruts or ash rings (decals are a later pass); the worn paths are darker
+**As built, differs from the artworks:** no ruts or ash rings (added by the decals pass below); the worn paths are darker
 earth, not wetter; the alphamap is 1 m per texel, so path edges are soft.
 
 **Grass tufts, 2026-12-02** (`spec-area-1-camp-ground-follow-ups`): from high up (G6) the bank's clumps read as planted
@@ -39,6 +39,14 @@ ash round the two yard fires, the fire basket and the brazier; chips and bark by
 straw by the shelf's goods. Pipeline: `Editor/World/CLAUDE.md` → Camp clutter. Differs from the artworks: the quay
 deck covers most of G4's shelf, so only the strip between the warehouse and the deck carries stones (small from G4's
 eye height); ash is flat grey flakes, not a ring.
+
+**Decals, built on 2026-12-02** (`spec-area-1-camp-ground-decals`): 27 draped mesh decals under the scene root
+`CampGroundDecals`: two wet cart ruts along the shelf strip (G4: they run on under the deck's edge; the deck, boards, stones and
+the fires' ash pieces draw over the marks), boot prints along the gate path (G5), a puddle with a wet sheen on each `wet` spot (the
+gateway in G5, the near hut in G1) and a pale ash ring with charcoal flecks under the two yard fires, the fire basket
+and the brazier. Textures are drawn from the CC0 mud of the ground layers. Pipeline: `Editor/World/CLAUDE.md` → Camp
+decals. Differs from the artworks: the ruts are shallow from G4's eye height (they read close up), and the prints are
+faint at G5's distance. `G1` / `G4` / `G5 … built.png` in `built/` now include them.
 
 ---
 

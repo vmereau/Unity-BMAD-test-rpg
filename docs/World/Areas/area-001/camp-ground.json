@@ -71,5 +71,20 @@
       { "id": "quay-shelf-middle", "at": [13.0, 60.4], "radius": 2.6, "counts": { "stone": 8, "pebble": 14, "straw": 2 } },
       { "id": "quay-shelf-east", "at": [18.2, 60.6], "radius": 2.6, "counts": { "stone": 8, "pebble": 14, "straw": 1, "chips": 1 } }
     ]
+    },
+  "decals": {
+    "version": 1,
+    "_about": "Camp ground decals (spec-area-1-camp-ground-decals): thin transparent meshes draped on the terrain (URP Lit), placed by Tools/World/Place Area 1 Camp Decals under the scene root CampGroundDecals; no URP Decal feature (it crashes D3D12 on the user's AMD GPU). A mesh floats lift metres over the ground on a grid of cell metres, so props standing or lying on it hide it and are never painted. lines: a strip of a kind along a line above (width across it, tile = metres of line per texture repeat), cut into pieces of at most segment metres. spots: a decal on each spot of that ground, scale times its diameter. anchors: a decal under each clutter anchor of those recipes, (footprint + radius) x 2 x scale wide. drawDistance: metres past which a decal is culled. Textures and materials: Tools/World/Build Camp Decal Textures.",
+    "seed": 11,
+    "segment": 2.5,
+    "lift": 0.03,
+    "cell": 0.25,
+    "drawDistance": 60,
+    "lines": [
+      { "line": "shelf-lane", "kind": "ruts", "width": 1.9, "tile": 4 },
+      { "line": "gate-path", "kind": "prints", "width": 1.0, "tile": 2 }
+    ],
+    "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
+    "anchors": { "recipes": ["fire", "basket"], "kind": "ash", "scale": 1.0 }
   }
 }
