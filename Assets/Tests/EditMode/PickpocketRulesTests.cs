@@ -31,18 +31,23 @@ namespace Tests.EditMode
             Assert.AreEqual(0, PickpocketRules.BuildSteps(true, true, true, PickpocketTier.None, _steps));
         }
 
-        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, 1.2f, false, 1, true)]
-        [TestCase(false, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, 1.2f, false, 1, false)] // not sneaking
-        [TestCase(true, PickpocketTier.None, PickpocketMarkState.Standing, false, 1.2f, false, 1, false)]      // untrained
-        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.None, false, 1.2f, false, 1, false)]      // busy mark
-        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, true, 1.2f, false, 1, false)]   // suspicious
-        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, 1.6f, false, 1, false)]  // out of reach
-        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, 1.2f, true, 1, false)]   // seen
-        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Asleep, false, 1.2f, false, 0, false)]    // empty pockets
-        public void CanPrompt_Gate(bool sneaking, PickpocketTier tier, PickpocketMarkState state, bool suspicious,
-            float distance, bool seen, int reachable, bool expected) =>
+        // spec-npc-interaction-prompt-unify: the intent decides Hidden; then nothing reachable > too far > available.
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, false, 1.2f, 1, PickpocketPrompt.Available)]
+        [TestCase(true, PickpocketTier.Expert, PickpocketMarkState.Walking, false, false, 1.5f, 2, PickpocketPrompt.Available)]   // reach edge
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, false, 2.5f, 1, PickpocketPrompt.TooFar)]
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, false, 1.2f, 0, PickpocketPrompt.NothingToSteal)]
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, false, 2.5f, 0, PickpocketPrompt.NothingToSteal)] // wins over too far
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Asleep, false, false, 2.5f, 1, PickpocketPrompt.TooFar)]     // asleep: never Wake
+        [TestCase(false, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, false, 1.2f, 1, PickpocketPrompt.Hidden)]  // not sneaking
+        [TestCase(true, PickpocketTier.None, PickpocketMarkState.Standing, false, false, 1.2f, 1, PickpocketPrompt.Hidden)]       // untrained
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Alert, false, false, 1.2f, 1, PickpocketPrompt.Hidden)]      // alert mark
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, true, false, 1.2f, 1, PickpocketPrompt.Hidden)]    // suspicious
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Standing, false, true, 1.2f, 1, PickpocketPrompt.Hidden)]    // seen
+        [TestCase(true, PickpocketTier.Beginner, PickpocketMarkState.Alert, false, false, 2.5f, 0, PickpocketPrompt.Hidden)]      // no intent hides the reasons
+        public void Evaluate_Prompt(bool sneaking, PickpocketTier tier, PickpocketMarkState state, bool suspicious, bool seen,
+            float distance, int reachable, PickpocketPrompt expected) =>
             Assert.AreEqual(expected,
-                PickpocketRules.CanPrompt(sneaking, tier, state, suspicious, distance, 1.5f, seen, reachable));
+                PickpocketRules.Evaluate(sneaking, tier, state, suspicious, seen, distance, 1.5f, reachable));
 
         [Test]
         public void Difficulty_SubtractsDexterityAndExpertBonus_Clamped()

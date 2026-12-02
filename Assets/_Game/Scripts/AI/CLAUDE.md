@@ -99,11 +99,12 @@ shows its world-space `EntityUI` on hover. `NameTag` is null-guarded (`""` witho
 - **Loot:** `IsLootable = IsDown && HasLoot` (`IsDown` = dead **or unconscious and not yet getting up**) (`HasLoot` = `InventorySystem.Count > 0`).
   When the get-up clip starts (`EntityHealth.GettingUp`), `EntityPresence` raises `GameEventSO_Inventory _onLootSourceLost`
   (`OnLootSourceLost`) with its inventory; `ContainerUI` closes if that inventory is the one open. Wired on `Entity_base`,
-  `NPC_base Variant` and any non-prefab scene NPC. `CanInteract => IsLootable`,
+  `NPC_base Variant` and any non-prefab scene NPC. `CanInteract => IsLootable || IsExecutable` (an executable unconscious
+  body takes focus even when empty, so the HUD `[F] Execute` row follows it — spec-npc-interaction-prompt-unify),
   `InteractPrompt` = `"Loot"` when lootable, else `""`. `Interact()` → `OpenLoot()` raises
   `GameEventSO_ContainerOpenRequest _onLootRequested` with the entity's `InventorySystem` and
-  `takeOnly = true` — reusing the container pipeline (`ContainerSystem` / `ContainerUI`). An emptied corpse
-  is inert (no prompt, `Interact()` no-op).
+  `takeOnly = true` — reusing the container pipeline (`ContainerSystem` / `ContainerUI`). An emptied dead body
+  is inert (no focus, no prompt); an emptied unconscious one has focus but no `[E]` verb (`Interact()` no-op).
 - `NPCPresence` (dialogue subclass, forced topics, talk openers, wiring gotcha): `NPC/CLAUDE.md`.
 
 ---

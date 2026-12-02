@@ -9,6 +9,12 @@ namespace Game.World
     /// </summary>
     public static class InteractionFocus
     {
+        /// <summary>Disabled reason shared by every out-of-reach verb (Pickpocket, the HUD's Execute row).</summary>
+        public const string TOO_FAR_REASON = "Too far from target";
+
+        /// <summary>Half-angle that turns <c>ExecuteMath.IsCandidate</c>'s cone into a plain distance check.</summary>
+        public const float NO_CONE_HALF_ANGLE = 180f;
+
         /// <summary>
         /// True when the interactable still exists. Destroyed components compare equal to null
         /// through Unity's overloaded operator, but not through the interface reference.
@@ -16,14 +22,21 @@ namespace Game.World
         public static bool IsAlive(IInteractable interactable) =>
             interactable is Object unityObject ? unityObject != null : interactable != null;
 
-        /// <summary>True when the focused target changed, or its verb / name / legality changed in place.</summary>
+        /// <summary>True when the focused target changed, or its verb / name / legality / disabled reason changed in place.</summary>
         public static bool HasFocusChanged(IInteractable previous, string previousVerb, string previousName, bool previousIllegal,
-                                           IInteractable next, string nextVerb, string nextName, bool nextIllegal) =>
+                                           string previousReason, IInteractable next, string nextVerb, string nextName,
+                                           bool nextIllegal, string nextReason) =>
             !ReferenceEquals(previous, next) || previousVerb != nextVerb || previousName != nextName ||
-            previousIllegal != nextIllegal;
+            previousIllegal != nextIllegal || previousReason != nextReason;
 
         public static string ResolveVerb(IInteractable interactable) =>
             IsAlive(interactable) ? interactable.InteractPrompt ?? "" : "";
+
+        /// <summary>The focused verb's disabled reason ("" = enabled, or no verb to disable).</summary>
+        public static string ResolveDisabledReason(IInteractable interactable) =>
+            IsAlive(interactable) && !string.IsNullOrEmpty(interactable.InteractPrompt)
+                ? interactable.DisabledReason ?? ""
+                : "";
 
         public static string ResolveName(IInteractable interactable) =>
             IsAlive(interactable) ? interactable.NameTag ?? "" : "";

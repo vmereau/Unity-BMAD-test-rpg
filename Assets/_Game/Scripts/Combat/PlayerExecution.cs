@@ -6,12 +6,12 @@ using UnityEngine.InputSystem;
 namespace Game.Combat
 {
     /// <summary>
-    /// Execute stomp (spec-execute-unconscious-npc): in combat, hold F at an unconscious NPC to stomp it. The player
-    /// slides / turns so the clip's landing foot hits the body's chest; the kill happens only at the clip's
+    /// Execute stomp (spec-execute-unconscious-npc): hold F at an unconscious NPC to stomp it, weapon drawn or not. The
+    /// player slides / turns so the clip's landing foot hits the body's chest; the kill happens only at the clip's
     /// <c>ExecuteImpact</c> event. Releasing F, losing the target, taking damage or being interrupted before it cancels.
-    /// Target: the focused interactable when it is an executable body in reach; with no focus, the nearest one in the
-    /// cone; a focus on anything else = no target (the HUD row and F always agree). <see cref="CurrentTarget"/> feeds the
-    /// HUD <c>[F] Execute</c> row (polled). Attach to the Player root.
+    /// Target: the focused interactable's executable body only (spec-npc-interaction-prompt-unify) — no focus, no target.
+    /// <see cref="CurrentTarget"/> / <see cref="IsTargetInReach"/> feed the HUD <c>[F] Execute</c> row (polled): out of
+    /// reach it shows disabled and F does nothing. Attach to the Player root.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class PlayerExecution : MonoBehaviour
@@ -23,27 +23,32 @@ namespace Game.Combat
         [SerializeField] private PlayerStateManager _stateManager;
         [Tooltip("Damage taken mid-stomp cancels it (Player root PlayerHealth).")]
         [SerializeField] private PlayerHealth _playerHealth;
-        [Tooltip("OnInteractionFocusChanged — the focused body wins over the nearest one.")]
+        [Tooltip("OnInteractionFocusChanged — the focused body is the only execute target.")]
         [SerializeField] private GameEventSO_InteractionFocus _onFocusChanged;
 
-        /// <summary>The body F would execute now (null = none). Kept during an execute until the impact.</summary>
+        /// <summary>
+        /// The focused executable body (null = none, or the player can't execute right now). Kept during an execute until
+        /// the impact.
+        /// </summary>
         public Component CurrentTarget => _targetComponent;
 
-        /// <summary>Where the HUD anchors the execute row: the body's chest (valid while <see cref="CurrentTarget"/> is set).</summary>
+        /// <summary>True when F would start the stomp on <see cref="CurrentTarget"/>; false = the row shows disabled.</summary>
+        public bool IsTargetInReach => _targetComponent != null && _targetInReach;
+
+        /// <summary>Where the HUD anchors the card on a lying body: its chest (valid while <see cref="CurrentTarget"/> is set).</summary>
         public Vector3 CurrentTargetPoint => _target != null && _targetComponent != null ? _target.ExecutePoint : transform.position;
 
-        private Collider[] _buffer = new Collider[BUFFER_SIZE];
         private readonly RaycastHit[] _losHits = new RaycastHit[BUFFER_SIZE];
         private Collider[] _ignoredBody;
         private InputSystem_Actions _input;
         private CharacterController _characterController;
-        private int _targetMask;
 
         private Component _focus;
         private IExecutable _focusExecutable;
 
         private IExecutable _target;
         private Component _targetComponent;
+        private bool _targetInReach;
 
         private bool _executing;
         private bool _impactDone;
@@ -67,8 +72,7 @@ namespace Game.Combat
             if (_playerHealth == null)
                 GameLog.Warn(TAG, "PlayerHealth not assigned — damage won't cancel a stomp");
             if (_onFocusChanged == null)
-                GameLog.Warn(TAG, "_onFocusChanged not assigned — the nearest body is always the target");
-            _targetMask = LayerMask.GetMask(GameConstants.CHARACTER_HITBOX_LAYER_NAME);
+                GameLog.Warn(TAG, "_onFocusChanged not assigned — execute has no target");
             _input = new InputSystem_Actions();
         }
 
@@ -137,7 +141,8 @@ namespace Game.Combat
         {
             if (_executing || _config == null || _stateManager == null) return;
             FindTarget(); // Input may arrive after movement or a focus change since the last scan.
-            if (_executing || _targetComponent == null || !_stateManager.CanExecute() || !_target.CanBeExecuted) return;
+            if (_executing || _targetComponent == null || !_targetInReach || !_stateManager.CanExecute()
+                || !_target.CanBeExecuted) return;
 
             var (pos, yaw) = ExecuteMath.AlignStance(transform.position, transform.forward, _target.ExecutePoint,
                 _config.executeFootOffset);
@@ -230,59 +235,26 @@ namespace Game.Combat
             _aligned = now >= 1f;
         }
 
+        // The focus alone decides (the HUD row follows it): its executable body, enabled when in reach. No facing cone:
+        // AlignStance turns the player onto the body anyway.
         private void FindTarget()
         {
-            if (!_stateManager.CanExecute())
+            var focused = _focusExecutable;
+            if (_focus == null || focused == null || (Component)focused == null || !focused.CanBeExecuted
+                || !_stateManager.CanExecute())
             {
                 ClearTarget();
                 return;
             }
-
-            // A focus decides: its own body if executable and in reach, otherwise nothing (F must match the HUD).
-            if (_focus != null)
-            {
-                var focused = _focusExecutable;
-                if (focused != null && (Component)focused != null && IsInReach(focused))
-                    SetTarget(focused);
-                else
-                    ClearTarget();
-                return;
-            }
-
-            Vector3 origin = transform.position;
-            int count = Physics.OverlapSphereNonAlloc(origin, _config.executeRange + _config.executeScanPadding, _buffer,
-                _targetMask, QueryTriggerInteraction.Collide);
-            // Grow only on saturation, then retain the buffer for subsequent scans.
-            while (count == _buffer.Length)
-            {
-                System.Array.Resize(ref _buffer, _buffer.Length * 2);
-                count = Physics.OverlapSphereNonAlloc(origin, _config.executeRange + _config.executeScanPadding, _buffer,
-                    _targetMask, QueryTriggerInteraction.Collide);
-            }
-
-            IExecutable best = null;
-            float bestSqr = float.MaxValue;
-            for (int i = 0; i < count; i++)
-            {
-                var candidate = _buffer[i].GetComponentInParent<IExecutable>();
-                if (candidate == null || ReferenceEquals(candidate, best)) continue;
-                if (((Component)candidate).transform.IsChildOf(transform) || !IsInReach(candidate)) continue;
-
-                Vector3 flat = candidate.ExecutePoint - origin;
-                flat.y = 0f;
-                if (flat.sqrMagnitude < bestSqr)
-                {
-                    bestSqr = flat.sqrMagnitude;
-                    best = candidate;
-                }
-            }
-
-            if (best != null) SetTarget(best); else ClearTarget();
+            SetTarget(focused);
+            _targetInReach = IsInReach(focused);
         }
 
+        // Ground distance to the chest within executeRange (the 180° cone = distance only), same floor, line of sight.
         private bool IsInReach(IExecutable candidate) =>
-            candidate.CanBeExecuted && ExecuteMath.IsCandidate(transform.position, transform.forward, candidate.ExecutePoint,
-                _config.executeRange, _config.executeConeHalfAngle) && HasAccess(candidate);
+            ExecuteMath.IsCandidate(transform.position, transform.forward, candidate.ExecutePoint, _config.executeRange,
+                Game.World.InteractionFocus.NO_CONE_HALF_ANGLE)
+            && HasAccess(candidate);
 
         // Same floor, and no scenery between the player and the body. The body's own colliders don't count: humanoid
         // ragdoll bones are solid Default colliders and the chest point lies inside them.
@@ -331,6 +303,7 @@ namespace Game.Combat
         {
             _target = null;
             _targetComponent = null;
+            _targetInReach = false;
         }
     }
 }

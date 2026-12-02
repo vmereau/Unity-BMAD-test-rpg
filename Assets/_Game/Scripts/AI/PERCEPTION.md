@@ -72,8 +72,8 @@
   `StolenGoodsLedger.SplitByReturnTarget` — incidents with a live return target (pickpocketing) go to that NPC
   (items → its `InventorySystem`, gold → its `GoldSystem` purse), the rest stays with the catcher as before (gold as
   `knockoutLootGold` coins). The same split applies when a knockout winner recovers refused goods
-  (`RecoverRefusedGoods`). A destroyed owner → the catcher keeps them. `GetPickpocketMarkState` / `SeesTheftBy` back the prompt
-  gate. **`HandlePickpocketCaught(thief, config)`**: Friendly → `friendlyWarnBarks` bubble (asleep → wake), nothing
+  (`RecoverRefusedGoods`). A destroyed owner → the catcher keeps them. `GetPickpocketMarkState` (Alert = reacting / glaring) / `SeesTheftBy`
+  back the pickpocket intent. **`HandlePickpocketCaught(thief, config)`**: Friendly → `friendlyWarnBarks` bubble (asleep → wake), nothing
   recorded; else the catch is recorded (runtime `_pickpocketCatches` + game time, expiring after
   `PickpocketConfigSO.repeatWindowHours` 24 with `RestrictedAreaRules.ActiveWarnings`). A sleeper gets up first
   (`ExitSleepPose` + quiet wait, **not** `WakeByPlayer`, so no trespass response doubles the escalation) and then reacts

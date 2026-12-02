@@ -38,7 +38,7 @@
 - `GameEventSO_Int` — `OnActionBarUsed` (raised externally when a slot is activated by key)
 - `GameEventSO_Void` — `OnPlayerInventoryChanged` (raised by the player `InventorySystem` after every successful mutation; consumed by `ActionBarUI` and the open `InventoryUI`)
 - `GameEventSO_Int` — `OnXPGained` / `OnLevelUp` (consumed by `NotificationToastUI` for toasts)
-- `GameEventSO_InteractionFocus` — `OnInteractionFocusChanged` (raised by `InteractionSystem` on focus or verb/name/legality change; payload `target` is a runtime scene `Component` ref, null = no focus; `illegal` = theft → red prompt — consumed by `InteractionPromptUI`)
+- `GameEventSO_InteractionFocus` — `OnInteractionFocusChanged` (raised by `InteractionSystem` on focus or verb/name/legality/disabled-reason change; payload `target` is a runtime scene `Component` ref, null = no focus; `illegal` = theft → red prompt; `disabledReason` non-empty = verb shown disabled — consumed by `InteractionPromptUI`, `PlayerExecution`)
 - `GameEventSO_TheftCommitted` — `OnTheftCommitted` (raised by `InteractionSystem` before an illegal interaction and by `PlayerPickpocket` per taken stack; consumed by `EntityBrain` witnesses — not by the HUD; theft alerts reach the HUD as speech bubbles)
 - `GameEventSO_TitledToast` — `OnTitledToast` (title + body; raised by `PlayerPickpocket`; consumed by `NotificationToastUI` → quest-progress-look entry)
 - `GameEventSO_PickpocketRequest` — `OnPickpocketRequested` (raised by `NPCPresence` on the Pickpocket prompt; consumed by `PlayerPickpocket` — not by the HUD)
@@ -72,12 +72,18 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
   destroyed. Fixed pixel sizes (UICanvas has no CanvasScaler). The `E` key label is authored text.
 - `data.illegal` (theft) tints verb + name `_illegalColor` (defaults cached from the texts in `Awake`); the key label
   keeps its colour.
-- **Rows:** `Card` (VerticalLayoutGroup) = `PrimaryRow` (`[E]` badge + verb / name) + `ExecuteRow` (`[F] Execute`). The
-  execute row **polls** `PlayerExecution.CurrentTarget` (`_playerExecution`, a `Player.prefab` override) and shows
-  whenever it is set — `PlayerExecution` already keeps only the focused body or, with no focus, the nearest one. With no
-  focus `PrimaryRow` hides and the card anchors `_executeAnchorHeight` above `CurrentTargetPoint` (the chest; a body's
-  first collider can be a disabled capsule). Rows toggle (and the card re-lays) only when what shows changes; with
-  nothing to show they're left as is so the fading card keeps its text.
+- **Rows:** `Card` (VerticalLayoutGroup) = `PrimaryRow` (`[E]` badge + verb / name / `ReasonText`) + `ExecuteRow`
+  (`[F] Execute` / `ReasonText`). `PrimaryRow` shows when the focus has a verb (an unconscious body with nothing to loot
+  has none). The execute row **polls** `PlayerExecution.CurrentTarget` / `IsTargetInReach` (`_playerExecution`, a
+  `Player.prefab` override) — the target is the focused body only, so both rows describe the same NPC
+  (spec-npc-interaction-prompt-unify); it shows only when its target is the focused body (or mid-stomp, focus dropped). A
+  focused executable body anchors the card `_executeAnchorHeight` above its `ExecutePoint` (the chest; its first collider
+  can be a standing capsule) even while the row hides (blocking / dodging), so the card never jumps. Rows toggle (and the card
+  re-lays) only when what shows changes; with nothing to show they're left as is so the fading card keeps its text.
+- **Disabled row:** a non-empty reason (focus `disabledReason`, or the execute target out of reach → "Too far from
+  target") fades the row's `KeyBadge` + `VerbText` CanvasGroups (`_primaryDimGroups` / `_executeDimGroups`) to
+  `_disabledAlpha` 0.4 and shows the italic `ReasonText` (inactive otherwise) under the verb. The key does nothing
+  (`InteractionSystem` / `PlayerExecution` check it themselves).
 
 ---
 

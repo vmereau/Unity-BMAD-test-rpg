@@ -173,10 +173,9 @@ namespace Game.Combat
         [Min(0f)] public float npcTargetVelocitySmoothTime = 0.15f;
 
         [Header("Execute (stomp an unconscious NPC — spec-execute-unconscious-npc)")]
-        [Tooltip("Max ground distance from the player to the body's chest for F to execute.")]
+        [Tooltip("Max ground distance from the player to the focused body's chest for F to execute. Farther = the [F] row " +
+                 "shows disabled \"Too far from target\".")]
         [Min(0.1f)] public float executeRange = 1.8f;
-        [Tooltip("Half-angle (degrees) of the forward cone the body must be in.")]
-        [Range(0f, 180f)] public float executeConeHalfAngle = 70f;
         [Tooltip("Where the stomping foot lands, in player-local space (measured on execute stomp.fbx, frame 22).")]
         public Vector3 executeFootOffset = new Vector3(-0.45f, 0f, 0.88f);
         [Tooltip("Seconds the player slides / turns into the stomp stance at the start.")]
@@ -187,8 +186,6 @@ namespace Game.Combat
         [Min(0f)] public float executeWatchdogMargin = 0.5f;
         [Tooltip("Clip events earlier than this after F are ignored: a just-cancelled stomp blending out can still fire them.")]
         [Min(0f)] public float executeMinEventDelay = 0.3f;
-        [Tooltip("Overlap radius beyond executeRange: hurtbox colliders sit away from the chest point that is range-checked.")]
-        [Min(0f)] public float executeScanPadding = 1f;
         [Tooltip("Maximum chest height difference from the player's feet; rejects bodies on another floor.")]
         [Min(0f)] public float executeVerticalReach = 0.9f;
         [Tooltip("Maximum ground-plane gap from the calibrated landing foot to the chest at impact.")]

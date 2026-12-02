@@ -514,14 +514,14 @@ namespace Game.Player
         /// <summary>True when the player is allowed to start an attack.</summary>
         public bool CanAttack() => !IsSwimming && !IsDrinking && !IsBusy && !IsAirborne && !IsBlocking && !IsDodging && !IsSwitchingWeapon && IsInCombat;
 
-        /// <summary>True when F may start an execute stomp (any drawn weapon, idle enough to commit to the clip).</summary>
-        public bool CanExecute() => !IsDrinking && EvaluateCanExecute(IsBusy, IsInCombat, IsAirborne, IsSwimming, IsAttacking, IsBlocking,
+        /// <summary>True when F may start an execute stomp (weapon drawn or not, idle enough to commit to the clip).</summary>
+        public bool CanExecute() => !IsDrinking && EvaluateCanExecute(IsBusy, IsAirborne, IsSwimming, IsAttacking, IsBlocking,
             IsAiming, IsDodging, IsSwitchingWeapon);
 
-        /// <summary>Pure execute gate (tested in ExecuteTests).</summary>
-        public static bool EvaluateCanExecute(bool isBusy, bool isInCombat, bool isAirborne, bool isSwimming, bool isAttacking,
+        /// <summary>Pure execute gate (tested in ExecuteTests). No drawn weapon needed (spec-npc-interaction-prompt-unify).</summary>
+        public static bool EvaluateCanExecute(bool isBusy, bool isAirborne, bool isSwimming, bool isAttacking,
             bool isBlocking, bool isAiming, bool isDodging, bool isSwitchingWeapon) =>
-            isInCombat && !isBusy && !isAirborne && !isSwimming && !isAttacking && !isBlocking && !isAiming && !isDodging
+            !isBusy && !isAirborne && !isSwimming && !isAttacking && !isBlocking && !isAiming && !isDodging
             && !isSwitchingWeapon;
 
         /// <summary>

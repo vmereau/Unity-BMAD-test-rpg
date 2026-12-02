@@ -1301,17 +1301,17 @@ namespace Game.AI
 
         /// <summary>
         /// The mark's state for a pickpocket attempt: Asleep in its bed, Standing / Walking while Idle or Patrolling
-        /// (agent speed above <paramref name="walkingSpeed"/>), None otherwise (busy, alerted, glaring after a catch,
+        /// (agent speed above <paramref name="walkingSpeed"/>), Alert otherwise (reacting to something, glaring after a catch,
         /// incapacitated, down or dead). Suspicion is the caller's check (<see cref="EntityPerception.IsSuspicious"/>).
         /// </summary>
         public PickpocketMarkState GetPickpocketMarkState(float walkingSpeed)
         {
-            if (!_started || !isActiveAndEnabled || _state == EntityState.Dead) return PickpocketMarkState.None;
-            if (_entityHealth.IsDead || _entityHealth.IsUnconscious) return PickpocketMarkState.None;
-            if (_stance != null && _stance.IsIncapacitated) return PickpocketMarkState.None;
+            if (!_started || !isActiveAndEnabled || _state == EntityState.Dead) return PickpocketMarkState.Alert;
+            if (_entityHealth.IsDead || _entityHealth.IsUnconscious) return PickpocketMarkState.Alert;
+            if (_stance != null && _stance.IsIncapacitated) return PickpocketMarkState.Alert;
             if (_state == EntityState.Sleeping) return PickpocketMarkState.Asleep;
-            if (_state != EntityState.Idle && _state != EntityState.Patrolling) return PickpocketMarkState.None;
-            if (_pickpocketGlareTarget != null && Time.time < _pickpocketGlareUntil) return PickpocketMarkState.None;
+            if (_state != EntityState.Idle && _state != EntityState.Patrolling) return PickpocketMarkState.Alert;
+            if (_pickpocketGlareTarget != null && Time.time < _pickpocketGlareUntil) return PickpocketMarkState.Alert;
             float speed = _agent != null && _agent.isActiveAndEnabled ? _agent.velocity.magnitude : 0f;
             return speed > walkingSpeed ? PickpocketMarkState.Walking : PickpocketMarkState.Standing;
         }

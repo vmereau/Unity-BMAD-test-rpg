@@ -83,24 +83,24 @@ public class ExecuteTests
     }
 
     [Test]
-    public void CanExecute_IdleInCombat()
+    public void CanExecute_Idle_WeaponDrawnOrNot()
     {
-        Assert.IsTrue(PlayerStateManager.EvaluateCanExecute(false, true, false, false, false, false, false, false, false));
+        // The gate no longer reads the combat stance: sheathed or drawn, an idle player may stomp.
+        Assert.IsTrue(PlayerStateManager.EvaluateCanExecute(false, false, false, false, false, false, false, false));
     }
 
-    [TestCase(true, true, false, false, false, false, false, false, false, TestName = "Busy")]
-    [TestCase(false, false, false, false, false, false, false, false, false, TestName = "Sheathed")]
-    [TestCase(false, true, true, false, false, false, false, false, false, TestName = "Airborne")]
-    [TestCase(false, true, false, true, false, false, false, false, false, TestName = "Swimming")]
-    [TestCase(false, true, false, false, true, false, false, false, false, TestName = "Attacking")]
-    [TestCase(false, true, false, false, false, true, false, false, false, TestName = "Blocking")]
-    [TestCase(false, true, false, false, false, false, true, false, false, TestName = "Aiming")]
-    [TestCase(false, true, false, false, false, false, false, true, false, TestName = "Dodging")]
-    [TestCase(false, true, false, false, false, false, false, false, true, TestName = "SwitchingWeapon")]
-    public void CanExecute_Refused(bool busy, bool inCombat, bool airborne, bool swimming, bool attacking, bool blocking,
+    [TestCase(true, false, false, false, false, false, false, false, TestName = "Busy")]
+    [TestCase(false, true, false, false, false, false, false, false, TestName = "Airborne")]
+    [TestCase(false, false, true, false, false, false, false, false, TestName = "Swimming")]
+    [TestCase(false, false, false, true, false, false, false, false, TestName = "Attacking")]
+    [TestCase(false, false, false, false, true, false, false, false, TestName = "Blocking")]
+    [TestCase(false, false, false, false, false, true, false, false, TestName = "Aiming")]
+    [TestCase(false, false, false, false, false, false, true, false, TestName = "Dodging")]
+    [TestCase(false, false, false, false, false, false, false, true, TestName = "SwitchingWeapon")]
+    public void CanExecute_Refused(bool busy, bool airborne, bool swimming, bool attacking, bool blocking,
         bool aiming, bool dodging, bool switching)
     {
-        Assert.IsFalse(PlayerStateManager.EvaluateCanExecute(busy, inCombat, airborne, swimming, attacking, blocking,
+        Assert.IsFalse(PlayerStateManager.EvaluateCanExecute(busy, airborne, swimming, attacking, blocking,
             aiming, dodging, switching));
     }
 }

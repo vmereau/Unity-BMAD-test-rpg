@@ -83,6 +83,14 @@ Consumers: `EntityBrain` theft return (`Scripts/AI/PERCEPTION.md` → Theft retu
 `NPCPresence` can override — a subclass member alone doesn't replace an interface default) is ORed into the focus
 `illegal` flag: red prompt / outline for a theft verb with no `Ownership` behind it.
 
+**Disabled verbs (spec-npc-interaction-prompt-unify).** `IInteractable.DisabledReason` (default "", `virtual` on
+`EntityPresence` for the same reason) non-empty = the verb still shows, dimmed, with the reason under it
+(`InteractionFocusData.disabledReason`, part of `HasFocusChanged`), and `InteractionSystem.LateUpdate` never calls
+`Interact()` on E (re-read at press time). The target must keep `CanInteract` true to hold the focus. Only NPCs use it
+today (disabled Pickpocket); the HUD's execute row uses the same look (`Scripts/UI/HUD/CLAUDE.md` → InteractionPromptUI).
+**One NPC, one focus:** an unconscious body takes focus even with nothing to loot (`EntityPresence.CanInteract` =
+`IsLootable || IsExecutable`), with an empty verb — the card then shows only `[F] Execute`, which follows the focus too.
+
 ---
 
 ## Pickpocketing (spec-pickpocket-core)
@@ -96,19 +104,24 @@ Consumers: `EntityBrain` theft return (`Scripts/AI/PERCEPTION.md` → Theft retu
   `OnSkillLearned` / `OnLoadFinished` — `NPCPresence` never reads `PlayerSkills` (Locks rule). `Clear(publisher)` on disable
   only clears what that instance published. Tier None unless config, skills, inventory, gold and the request channel are wired. Skills
   `beginner_pickpocket` (coins + Light) / `expert_pickpocket` (+ Heavy, ×1.5 reach speed, earlier tell).
-- **Prompt** `Pickpocket` (`NPCPresence.CanPickpocket`, cached per frame, pure gate `PickpocketRules.CanPrompt`): player
-  sneaking + trained, mark alive / out of combat / not hostile, `EntityBrain.GetPickpocketMarkState` ≠ None (Idle /
-  Patrolling → Standing / Walking by agent speed, Sleeping → Asleep; None while glaring after a catch), not
-  `IsSuspicious`, flat distance ≤ `reach` 1.5 m, `EntityBrain.SeesTheftBy(player)` false (the mark's own theft sight,
-  so the eye and the gate agree), something reachable at the tier. Replaces Wake / Talk; E raises
-  `OnPickpocketRequested` (`PickpocketRequest.mark`), wired on `NPC_base Variant`.
+- **Prompt** (`NPCPresence.PickpocketState`, cached per frame, pure `PickpocketRules.Evaluate` →
+  `PickpocketPrompt` Hidden / Available / TooFar / NothingToSteal, spec-npc-interaction-prompt-unify). **Intent**
+  (`HasIntent`): player sneaking + trained, mark alive / out of combat / not hostile, `EntityBrain.GetPickpocketMarkState`
+  ≠ **Alert** (Idle / Patrolling → Standing / Walking by agent speed, Sleeping → Asleep; Alert while reacting —
+  suspicious, warning, searching, watching, pursuing, confronting, intercepting, looting — or glaring after a catch), not
+  `IsSuspicious`, `EntityBrain.SeesTheftBy(player)` false (the mark's own theft sight, so the eye and the gate agree). No
+  intent → Hidden: Talk / Wake as usual. With intent "Pickpocket" **always** replaces Wake / Talk: nothing reachable at
+  the tier (or no inventory / purse) → disabled "Target has nothing to pickpocket" (wins: walking closer won't help);
+  flat distance > `reach` 1.5 m → disabled "Too far from target"; else Available (`CanPickpocket`), red, and E raises
+  `OnPickpocketRequested` (`PickpocketRequest.mark`), wired on `NPC_base Variant`. A disabled one never falls back to
+  Talk. Unwired channel / no config / attempt running → Hidden.
 - **Attempt** (`PlayerPickpocket.Update`, scaled time): hold `Player.Interact`; steps = the non-empty reachable layers,
   each at its **fixed depth** (coins 1, light 2, heavy 3 × `layerTime`, `PickpocketRules.ReachTime`) — an emptied purse
   doesn't make the next layer cheaper, so one layer per attempt is no shortcut. Difficulty `D` = state base − DEX × 0.005
   − Expert 0.15 (clamped); notice = lerp(2 s, 0.7 s, D), twitch `tellLead` before it (cue `Cue_PickpocketTwitch`; a long
   frame is held on the twitch once, `AdvanceHold`). The notice wins over a release on the same frame. Release → take every
   reached layer; held to the notice, the mark's sight turning on, or a sleeping mark waking → caught
-  (`EntityBrain.HandlePickpocketCaught`), nothing taken. Mark busy / gone, the player down / held / executing, the cursor
+  (`EntityBrain.HandlePickpocketCaught`), nothing taken. Mark alert / gone, the player down / held / executing, the cursor
   unlocked (tabs don't pause) or `OnLoadStarted` → dropped, nothing happens. Leaving reach or sneak = release. The attempt
   is marked over before the take / catch runs (an exception can't re-resolve it). `D` 0 → one tap takes all. Pure rules +
   `PickpocketRulesTests`.

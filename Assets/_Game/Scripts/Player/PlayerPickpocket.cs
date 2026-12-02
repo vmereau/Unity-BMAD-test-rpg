@@ -194,9 +194,9 @@ namespace Game.Player
             PickpocketMarkState state = _markBrain.GetPickpocketMarkState(_config.walkingSpeed);
             // A sleeper that wakes under the player's hand has felt it: caught, whatever woke it.
             bool woke = _startState == PickpocketMarkState.Asleep && state != PickpocketMarkState.Asleep;
-            if (!woke && state == PickpocketMarkState.None)
+            if (!woke && state == PickpocketMarkState.Alert)
             {
-                GameLog.Info(TAG, $"Attempt dropped: {MarkName} is busy");
+                GameLog.Info(TAG, $"Attempt dropped: {MarkName} is alert");
                 EndAttempt();
                 return;
             }

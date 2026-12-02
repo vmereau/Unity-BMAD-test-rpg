@@ -8,14 +8,16 @@
 `PlayerExecution` (Player root) finishes off an **unconscious NPC** (`IExecutable`, implemented by `EntityHealth` — rules in
 `Scripts/AI/KNOCKOUT.md` → Unconscious). No lock-on: lock-on is hostile-only and knockouts only happen to non-hostiles.
 
-- **Target** (only while `PlayerStateManager.CanExecute()`: in combat, any weapon incl. bow; not busy / airborne / swimming /
-  attacking / blocking / aiming / dodging / switching). A focused interactable decides (`OnInteractionFocusChanged`): its
-  own `IExecutable` if in reach, else **no target**. With no focus: `OverlapSphereNonAlloc` (`executeRange` +
-  `executeScanPadding`) on CharacterHitbox, nearest in reach. In reach = `CanBeExecuted` + `ExecuteMath.IsCandidate`
-  (`executeRange` on the ground plane, `executeConeHalfAngle`) + `HasAccess` (`executeVerticalReach`, and no
-  `executeOcclusionMask` hit between the player and the chest **except the body's own colliders** — humanoid ragdoll bones
-  are solid Default colliders and the chest point lies inside them; a plain `Linecast` rejected every body).
-  `CurrentTarget` / `CurrentTargetPoint` are polled by the HUD prompt, so the `[F]` row always matches what F does.
+- **Target** (spec-npc-interaction-prompt-unify) — **the focused body only** (`OnInteractionFocusChanged`): its
+  `IExecutable` while `CanBeExecuted` and `PlayerStateManager.CanExecute()` (weapon drawn **or sheathed**; not busy /
+  airborne / swimming / attacking / blocking / aiming / dodging / switching). No focus → no target (the old nearest-body
+  scan and facing cone are gone: the interaction focus and F always pick the same NPC; an empty unconscious body still
+  takes focus, `EntityPresence.IsExecutable`). `IsTargetInReach` = flat distance to the chest ≤ `executeRange` 1.8 m
+  (`ExecuteMath.IsCandidate` with a 180° cone) + `HasAccess` (`executeVerticalReach`, and no `executeOcclusionMask` hit
+  between the player and the chest **except the body's own colliders** — humanoid ragdoll bones are solid Default
+  colliders and the chest point lies inside them; a plain `Linecast` rejected every body). Out of reach the HUD row shows
+  disabled (`InteractionFocus.TOO_FAR_REASON` "Too far from target", shared with Pickpocket) and F does nothing. `CurrentTarget` /
+  `IsTargetInReach` / `CurrentTargetPoint` are polled by the HUD prompt.
 - **F started** → re-scan → `ExecuteMath.AlignStance` (keeps the approach bearing, or the facing when standing on the body;
   puts `executeFootOffset` — the clip's landing foot, measured (−0.45, 0, 0.88) — on the chest) → `SetExecuting(true)`; the
   player slides with the CharacterController and turns over `executeAlignDuration`, with `Physics.IgnoreCollision` against

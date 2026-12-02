@@ -54,6 +54,7 @@ namespace Game.World
         private uint _outlineBits;
         private Ownership _focusedOwnership;
         private bool _focusedIllegal;
+        private string _focusedReason = "";
 
         // Occlusion probe stops this short of the hit point (target resting on a floor).
         private const float OCCLUSION_BACKOFF = 0.05f;
@@ -173,9 +174,11 @@ namespace Game.World
             Ownership ownership = ReferenceEquals(best, _previousInteractable) ? _focusedOwnership : GetOwnership(best);
             // An NPC's Pickpocket verb is a theft too (spec-pickpocket-core): red prompt / outline, no Ownership.
             bool illegal = (ownership != null && ownership.IsIllegal) || (best != null && best.IsIllegalAction);
+            // A disabled verb (spec-npc-interaction-prompt-unify) shows dimmed with its reason; E does nothing on it.
+            string reason = InteractionFocus.ResolveDisabledReason(best);
             if (InteractionFocus.HasFocusChanged(_previousInteractable, _focusedVerb, _focusedName, _focusedIllegal,
-                                                 best, verb, targetName, illegal))
-                ApplyFocus(best, verb, targetName, illegal, ownership);
+                                                 _focusedReason, best, verb, targetName, illegal, reason))
+                ApplyFocus(best, verb, targetName, illegal, reason, ownership);
 
             // 2. Name-range scan (Show World-Space UI)
             _uiToHide.Clear();
@@ -224,8 +227,10 @@ namespace Game.World
             // Re-check CanInteract: the scan is throttled by _config.scanInterval, so combat could have
             // started on the cached target since the last scan.
             // IsAlive: the target may have been destroyed (e.g. picked up) since the last scan.
+            // Disabled verb (reason re-read at press time: the scan is throttled): E does nothing.
             if (InteractionFocus.IsAlive(CurrentInteractable) && CurrentInteractable.CanInteract
-                && _input.Player.Interact.WasPressedThisFrame())
+                && _input.Player.Interact.WasPressedThisFrame()
+                && string.IsNullOrEmpty(InteractionFocus.ResolveDisabledReason(CurrentInteractable)))
             {
                 // Before Interact(): a picked-up item destroys itself. Legality re-evaluated at press time.
                 if (_focusedOwnership != null && _focusedOwnership.IsIllegal)
@@ -296,7 +301,8 @@ namespace Game.World
             });
         }
 
-        private void ApplyFocus(IInteractable next, string verb, string targetName, bool illegal, Ownership ownership)
+        private void ApplyFocus(IInteractable next, string verb, string targetName, bool illegal, string reason,
+                                Ownership ownership)
         {
             if (_focusedHighlight != null) _focusedHighlight.SetHighlighted(false, _outlineBits);
 
@@ -322,6 +328,7 @@ namespace Game.World
             _focusedName = targetName;
             _focusedOwnership = ownership;
             _focusedIllegal = illegal;
+            _focusedReason = reason;
             if (_crosshairImage != null)
                 _crosshairImage.color = InteractionFocus.SelectCrosshairColor(next != null, _defaultColor, _highlightColor);
 
@@ -330,14 +337,15 @@ namespace Game.World
                 target = next as Component,
                 verb = verb,
                 name = targetName,
-                illegal = illegal
+                illegal = illegal,
+                disabledReason = reason
             });
         }
 
         private void ClearFocus()
         {
             if (CurrentInteractable == null && _focusedHighlight == null) return;
-            ApplyFocus(null, "", "", false, null);
+            ApplyFocus(null, "", "", false, "", null);
         }
 
         private void OnDrawGizmos()

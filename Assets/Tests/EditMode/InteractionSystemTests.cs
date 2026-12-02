@@ -37,7 +37,7 @@ namespace Tests.EditMode
             interactable != null && interactable.CanInteract;
 
         private static bool TargetChanged(IInteractable previous, IInteractable next) =>
-            InteractionFocus.HasFocusChanged(previous, "", "", false, next, "", "", false);
+            InteractionFocus.HasFocusChanged(previous, "", "", false, "", next, "", "", false, "");
 
         // ── Crosshair color tests ──────────────────────────────────────────────
 
@@ -141,21 +141,21 @@ namespace Tests.EditMode
         {
             // e.g. a door's lock prompt changing after it is unlocked while focused
             var stub = new StubInteractable();
-            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "", "Spider", false, stub, "Loot", "Spider", false));
+            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "", "Spider", false, "", stub, "Loot", "Spider", false, ""));
         }
 
         [Test]
         public void FocusChange_SameTargetNameChanged_Changed()
         {
             var stub = new StubInteractable();
-            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Pick Up", "A", false, stub, "Pick Up", "B", false));
+            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Pick Up", "A", false, "", stub, "Pick Up", "B", false, ""));
         }
 
         [Test]
         public void FocusChange_SameTargetSameText_NoChange()
         {
             var stub = new StubInteractable();
-            Assert.IsFalse(InteractionFocus.HasFocusChanged(stub, "Pick Up", "Potion", false, stub, "Pick Up", "Potion", false));
+            Assert.IsFalse(InteractionFocus.HasFocusChanged(stub, "Pick Up", "Potion", false, "", stub, "Pick Up", "Potion", false, ""));
         }
 
         [Test]
@@ -163,14 +163,25 @@ namespace Tests.EditMode
         {
             // e.g. the owner of a focused object dies → prompt and outline turn back to normal
             var stub = new StubInteractable();
-            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Steal", "Potion", true, stub, "Steal", "Potion", false));
+            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Steal", "Potion", true, "", stub, "Steal", "Potion", false, ""));
         }
 
         [Test]
         public void FocusChange_SameTargetSameIllegal_NoChange()
         {
             var stub = new StubInteractable();
-            Assert.IsFalse(InteractionFocus.HasFocusChanged(stub, "Open", "Chest", true, stub, "Open", "Chest", true));
+            Assert.IsFalse(InteractionFocus.HasFocusChanged(stub, "Open", "Chest", true, "", stub, "Open", "Chest", true, ""));
+        }
+
+        [Test]
+        public void FocusChange_SameTargetDisabledReasonChanged_Changed()
+        {
+            // e.g. a sneaking player steps into pickpocket reach: same verb, the "Too far from target" reason goes
+            var stub = new StubInteractable();
+            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Pickpocket", "Tam", false, "Too far from target",
+                                                           stub, "Pickpocket", "Tam", true, ""));
+            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Pickpocket", "Tam", false, "Too far from target",
+                                                           stub, "Pickpocket", "Tam", false, ""));
         }
 
         // ── Liveness ───────────────────────────────────────────────────────────

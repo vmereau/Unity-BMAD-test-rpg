@@ -116,10 +116,13 @@
   `TollGate` calls it when Harl is disturbed mid-talk, `ArrivalSequence` on region unload mid speech / briefing.
 - **`NPCPresence`** overrides `Interact()`: dead / unconscious → `base.Interact()` (loot, never dialogue); alive and out of
   combat → raises `_onDialogueRequested`; in combat → blocked. Prompt `"Loot"` / `"Talk"` / `""`;
-  `CanInteract => IsLootable || IsAliveAndOutOfCombat`.
-- **Pickpocket prompt** (spec-pickpocket-core): while the player sneaks behind it, `CanPickpocket` turns the prompt into
-  `"Pickpocket"` (red, `IsIllegalAction`) instead of Wake / Talk and E raises `_onPickpocketRequested` (`OnPickpocketRequested`,
-  wired on `NPC_base Variant`; unwired = never pickpocketable). Gate, purse and flow: `Scripts/World/INTERACTION.md` →
+  `CanInteract => IsLootable || IsExecutable || (IsAliveAndOutOfCombat && !IsHostileToPlayer && (IsAvailable || IsAsleep ||
+  PickpocketState != Hidden))`.
+- **Pickpocket prompt** (spec-pickpocket-core, spec-npc-interaction-prompt-unify): with the pickpocket intent (player sneaking
+  and trained, the NPC not alert / suspicious and not seeing the player) `PickpocketState != Hidden` turns the prompt into
+  `"Pickpocket"` instead of Wake / Talk — even disabled (`DisabledReason` "Too far from target" / "Target has nothing to
+  pickpocket"; E does nothing, never falls back to Talk). Only `CanPickpocket` (Available) is red (`IsIllegalAction`) and
+  raises `_onPickpocketRequested` on E (`OnPickpocketRequested`, wired on `NPC_base Variant`; unwired = never pickpocketable). Gate, purse and flow: `Scripts/World/INTERACTION.md` →
   Pickpocketing. An NPC's `GoldSystem` purse is both its trade wallet and its pickpocket coins — keep shopkeepers' purses
   large enough to buy from the player.
 - **Wiring gotcha:** `_onLootRequested` must be wired on **both** `Entity_base.prefab` (monsters) and the NPC

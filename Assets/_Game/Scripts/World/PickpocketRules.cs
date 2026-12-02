@@ -11,8 +11,17 @@ namespace Game.World
     /// <summary>Pocket layers in reach order. Coins = every gold stack the mark carries.</summary>
     public enum PocketLayer { Coins = 1, Light = 2, Heavy = 3 }
 
-    /// <summary>The mark's state for the difficulty. None = it can't be pickpocketed right now.</summary>
-    public enum PickpocketMarkState { None, Asleep, Standing, Walking }
+    /// <summary>
+    /// The mark's state for the difficulty. Alert = it can't be pickpocketed right now: reacting to something (suspicious,
+    /// warning, searching, watching, pursuing, confronting, intercepting, looting, glaring after a catch), down, or not started.
+    /// </summary>
+    public enum PickpocketMarkState { Alert, Asleep, Standing, Walking }
+
+    /// <summary>
+    /// What an NPC's prompt shows for pickpocketing (spec-npc-interaction-prompt-unify). Hidden = no pickpocket intent (the
+    /// usual Talk / Wake shows); TooFar / NothingToSteal = "Pickpocket" shown disabled with a reason; Available = it runs.
+    /// </summary>
+    public enum PickpocketPrompt { Hidden, Available, TooFar, NothingToSteal }
 
     public enum PickpocketOutcome { Ongoing, Abort, Take, Caught }
 
@@ -57,15 +66,32 @@ namespace Game.World
         public static PocketLayer LayerOf(PocketDepth depth) => depth == PocketDepth.Heavy ? PocketLayer.Heavy : PocketLayer.Light;
 
         /// <summary>
-        /// The Pickpocket prompt shows: player sneaking and trained, mark in an allowed state and not suspicious, within
-        /// reach, the mark doesn't see the player, and something is reachable at the player's tier.
+        /// True when the player clearly means to pickpocket: sneaking and trained, the mark in an allowed state (not
+        /// <see cref="PickpocketMarkState.Alert"/>), not suspicious, and not seeing the player. Distance and pockets don't count.
         /// </summary>
-        public static bool CanPrompt(bool sneaking, PickpocketTier tier, PickpocketMarkState markState, bool markSuspicious,
-            float flatDistance, float reach, bool markSeesPlayer, int reachableLayerCount) =>
-            sneaking && tier != PickpocketTier.None && markState != PickpocketMarkState.None && !markSuspicious &&
-            flatDistance <= reach && !markSeesPlayer && reachableLayerCount > 0;
+        public static bool HasIntent(bool sneaking, PickpocketTier tier, PickpocketMarkState markState, bool markSuspicious,
+            bool markSeesPlayer) =>
+            sneaking && tier != PickpocketTier.None && markState != PickpocketMarkState.Alert && !markSuspicious &&
+            !markSeesPlayer;
 
-        /// <summary>Base difficulty of a mark state (None → 1, never attempted anyway).</summary>
+        /// <summary>
+        /// The pickpocket prompt for a mark the intent holds on (<see cref="HasIntent"/>): nothing reachable at the
+        /// player's tier → NothingToSteal (wins: walking closer would not help); beyond <paramref name="reach"/> → TooFar;
+        /// otherwise Available.
+        /// </summary>
+        public static PickpocketPrompt PromptState(float flatDistance, float reach, int reachableLayerCount) =>
+            reachableLayerCount <= 0 ? PickpocketPrompt.NothingToSteal
+            : flatDistance > reach ? PickpocketPrompt.TooFar
+            : PickpocketPrompt.Available;
+
+        /// <summary>Intent and prompt in one call: Hidden without intent, else <see cref="PromptState"/>.</summary>
+        public static PickpocketPrompt Evaluate(bool sneaking, PickpocketTier tier, PickpocketMarkState markState,
+            bool markSuspicious, bool markSeesPlayer, float flatDistance, float reach, int reachableLayerCount) =>
+            HasIntent(sneaking, tier, markState, markSuspicious, markSeesPlayer)
+                ? PromptState(flatDistance, reach, reachableLayerCount)
+                : PickpocketPrompt.Hidden;
+
+        /// <summary>Base difficulty of a mark state (Alert → 1, never attempted anyway).</summary>
         public static float StateDifficulty(PickpocketMarkState state, PickpocketConfigSO config) => state switch
         {
             PickpocketMarkState.Asleep => config.asleepDifficulty,

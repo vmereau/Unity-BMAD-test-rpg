@@ -50,6 +50,13 @@ namespace Game.World
         /// <summary>A dead or unconscious body is lootable only while it still holds items — an empty one is inert.</summary>
         protected bool IsLootable => IsDown && HasLoot;
 
+        /// <summary>
+        /// An unconscious body the player can stomp (<see cref="EntityHealth.CanBeExecuted"/>). It takes focus even with
+        /// nothing to loot, so the HUD's <c>[F] Execute</c> row (which follows the focus) always has it
+        /// (spec-npc-interaction-prompt-unify).
+        /// </summary>
+        protected bool IsExecutable => _entityHealth != null && _entityHealth.CanBeExecuted;
+
         // A non-empty dead body is lootable; an alive (or emptied) base entity offers no prompt.
         public virtual string InteractPrompt => IsLootable ? "Loot" : string.Empty;
 
@@ -57,13 +64,16 @@ namespace Game.World
         // the component is disabled (GetComponentInParent ignores `enabled`).
         public string NameTag => Data != null ? Data.entityName : string.Empty;
 
-        // Base: only a corpse with loot is interactable. Alive base entities (and emptied corpses)
-        // show name/HP UI but no `[E]` prompt because the name-tag scan (scan-2) ignores CanInteract.
-        public virtual bool CanInteract => IsLootable;
+        // Base: only a body with loot, or an executable unconscious one, is interactable (focused). Alive base entities
+        // (and emptied corpses) show name/HP UI but no `[E]` prompt because the name-tag scan (scan-2) ignores CanInteract.
+        public virtual bool CanInteract => IsLootable || IsExecutable;
 
         /// <summary>See <see cref="IInteractable.IsIllegalAction"/>. Declared here so subclasses (NPCPresence's
         /// Pickpocket) override it — a subclass member alone would not replace the interface default.</summary>
         public virtual bool IsIllegalAction => false;
+
+        /// <summary>See <see cref="IInteractable.DisabledReason"/> (overridden by NPCPresence's disabled Pickpocket).</summary>
+        public virtual string DisabledReason => string.Empty;
 
         protected virtual void Awake()
         {

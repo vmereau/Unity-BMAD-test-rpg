@@ -72,13 +72,11 @@ MonoBehaviour:
   npcBowNockTimeout: 2.5
   npcTargetVelocitySmoothTime: 0.15
   executeRange: 1.8
-  executeConeHalfAngle: 70
   executeFootOffset: {x: -0.45, y: 0, z: 0.88}
   executeAlignDuration: 0.2
   executeClipDuration: 1.867
   executeWatchdogMargin: 0.5
   executeMinEventDelay: 0.3
-  executeScanPadding: 1
   executeVerticalReach: 0.9
   executeImpactTolerance: 0.35
   executeOcclusionMask:

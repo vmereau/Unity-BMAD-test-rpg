@@ -9,6 +9,7 @@ namespace Game.Core
         public string verb;       // IInteractable.InteractPrompt
         public string name;       // IInteractable.NameTag
         public bool illegal;      // focused interaction is a theft (prompt drawn in red)
+        public string disabledReason; // IInteractable.DisabledReason — non-empty = verb shown disabled with this reason
     }
 
     [CreateAssetMenu(menuName = "Game/Events/Interaction Focus", fileName = "NewInteractionFocusEvent")]

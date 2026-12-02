@@ -32,8 +32,9 @@ namespace Game.AI
         private GoldSystem _purse;          // the coins layer (with any coin items)
         private readonly PocketLayer[] _pocketSteps = new PocketLayer[3];
         private int _pickpocketFrame = -1;
-        private bool _pickpocketCached;
+        private PickpocketPrompt _pickpocketCached;
         private const string PICKPOCKET_PROMPT = "Pickpocket";
+        private const string NOTHING_TO_STEAL_REASON = "Target has nothing to pickpocket";
         private bool _closeEventWarned;
         private static bool s_noPlayerWarned;
 
@@ -62,30 +63,46 @@ namespace Game.AI
             }
         }
 
-        // Dead / unconscious with loot → "Loot"; empty → no prompt; alive & hostile → no prompt; asleep → "Wake";
-        // alive → "Talk" (CanInteract still hides "Talk" while in combat or staggered).
-        // Sneaking, trained, in reach and unseen → "Pickpocket" replaces Wake / Talk (spec-pickpocket-core).
+        // Dead / unconscious with loot → "Loot"; empty → no verb (an executable body still takes focus for [F]);
+        // alive & hostile → no prompt; asleep → "Wake"; alive → "Talk" (CanInteract still hides "Talk" in combat or staggered).
+        // Pickpocket intent (sneaking, trained, unseen, mark not alert / suspicious) → "Pickpocket" replaces Wake / Talk,
+        // shown disabled when too far or nothing is reachable (spec-pickpocket-core, spec-npc-interaction-prompt-unify).
         public override string InteractPrompt =>
             IsDown ? (IsLootable ? "Loot" : string.Empty)
             : IsHostileToPlayer ? string.Empty
-            : CanPickpocket ? PICKPOCKET_PROMPT
+            : PickpocketState != PickpocketPrompt.Hidden ? PICKPOCKET_PROMPT
             : IsAsleep ? WAKE_PROMPT
             : !IsAvailable ? string.Empty : "Talk";
 
-        // Interactable when a non-empty corpse (loot) OR alive, out of combat and not hostile (dialogue).
-        // In combat, hostile & alive, or an emptied corpse → no interaction.
-        public override bool CanInteract => IsLootable || (IsAliveAndOutOfCombat && !IsHostileToPlayer && (IsAvailable || IsAsleep || CanPickpocket));
+        /// <summary>Why the "Pickpocket" verb is shown disabled ("" = enabled, or another verb shows).</summary>
+        public override string DisabledReason =>
+            IsDown || IsHostileToPlayer ? string.Empty
+            : PickpocketState switch
+            {
+                PickpocketPrompt.TooFar => InteractionFocus.TOO_FAR_REASON,
+                PickpocketPrompt.NothingToSteal => NOTHING_TO_STEAL_REASON,
+                _ => string.Empty,
+            };
 
-        /// <summary>The Pickpocket verb is a theft: red prompt / outline (no Ownership behind it).</summary>
+        // Interactable when a non-empty or executable body (loot / execute) OR alive, out of combat and not hostile
+        // (dialogue / pickpocket). In combat, hostile & alive, or an emptied dead body → no interaction.
+        public override bool CanInteract => IsLootable || IsExecutable ||
+            (IsAliveAndOutOfCombat && !IsHostileToPlayer && (IsAvailable || IsAsleep || PickpocketState != PickpocketPrompt.Hidden));
+
+        /// <summary>An available Pickpocket verb is a theft: red prompt / outline (no Ownership behind it). A disabled one is not.</summary>
         public override bool IsIllegalAction => !IsDown && !IsHostileToPlayer && CanPickpocket;
 
+        /// <summary>True when E would start a pickpocket attempt now (<see cref="PickpocketPrompt.Available"/>).</summary>
+        public bool CanPickpocket => PickpocketState == PickpocketPrompt.Available;
+
         /// <summary>
-        /// The pickpocket gate (<see cref="PickpocketRules.CanPrompt"/>), computed once per frame: the player sneaks and is
-        /// trained, this NPC is alive, out of combat, Idle / Patrolling / asleep and not suspicious, within reach, its own
-        /// theft sight misses the player, and its pockets hold something the player's tier reaches. Needs the request
-        /// channel and a published <see cref="PickpocketGate.Config"/>.
+        /// The pickpocket prompt (<see cref="PickpocketRules.Evaluate"/>), computed once per frame. Hidden unless the player
+        /// sneaks and is trained, this NPC is alive, out of combat, not hostile, Idle / Patrolling / asleep (not
+        /// <see cref="PickpocketMarkState.Alert"/>), not suspicious, and its own theft sight misses the player. Then
+        /// NothingToSteal when its pockets hold nothing the player's tier reaches, TooFar beyond the reach, else Available.
+        /// Needs the request channel and a published <see cref="PickpocketGate.Config"/>.
         /// </summary>
-        public bool CanPickpocket
+        public PickpocketPrompt PickpocketState
         {
             get
             {
@@ -96,25 +113,27 @@ namespace Game.AI
             }
         }
 
-        private bool EvaluatePickpocket()
+        private PickpocketPrompt EvaluatePickpocket()
         {
             PickpocketConfigSO config = PickpocketGate.Config;
-            if (config == null || _onPickpocketRequested == null || _brain == null || PickpocketGate.AttemptActive) return false;
-            if (Inventory == null && _purse == null) return false; // nothing to reach into
+            if (config == null || _onPickpocketRequested == null || _brain == null || PickpocketGate.AttemptActive)
+                return PickpocketPrompt.Hidden;
             if (PickpocketGate.PlayerTier == PickpocketTier.None || IsDown || !IsAliveAndOutOfCombat || IsHostileToPlayer)
-                return false;
+                return PickpocketPrompt.Hidden;
             FactionMember player = TargetRegistry.Player;
-            if (player == null || player.StealthTarget == null || !player.StealthTarget.IsSneaking) return false;
-            Vector3 offset = player.Transform.position - transform.position;
-            offset.y = 0f;
+            if (player == null || player.StealthTarget == null || !player.StealthTarget.IsSneaking) return PickpocketPrompt.Hidden;
             PickpocketMarkState state = _brain.GetPickpocketMarkState(config.walkingSpeed);
             bool suspicious = _perception != null && _perception.IsSuspicious;
-            // Cheap checks first; the sight raycast and the pocket scan only when everything else passes.
-            if (!PickpocketRules.CanPrompt(true, PickpocketGate.PlayerTier, state, suspicious, offset.magnitude, config.reach,
-                    false, 1))
-                return false;
-            if (_brain.SeesTheftBy(player)) return false;
-            return PickpocketPockets.BuildSteps(Inventory, _purse, _pockets, PickpocketGate.PlayerTier, _pocketSteps) > 0;
+            // Cheap checks first; the sight raycast only when they pass.
+            if (!PickpocketRules.HasIntent(true, PickpocketGate.PlayerTier, state, suspicious, false))
+                return PickpocketPrompt.Hidden;
+            if (_brain.SeesTheftBy(player)) return PickpocketPrompt.Hidden;
+            Vector3 offset = player.Transform.position - transform.position;
+            offset.y = 0f;
+            int reachable = Inventory == null && _purse == null
+                ? 0 // nothing to reach into
+                : PickpocketPockets.BuildSteps(Inventory, _purse, _pockets, PickpocketGate.PlayerTier, _pocketSteps);
+            return PickpocketRules.PromptState(offset.magnitude, config.reach, reachable);
         }
 
         private const string WAKE_PROMPT = "Wake";
@@ -162,9 +181,12 @@ namespace Game.AI
                 GameLog.Info(TAG, $"{gameObject.name} is in combat — dialogue interaction blocked");
                 return;
             }
-            if (CanPickpocket)
+            PickpocketPrompt pickpocket = PickpocketState;
+            if (pickpocket != PickpocketPrompt.Hidden)
             {
-                _onPickpocketRequested.Raise(new PickpocketRequest { mark = transform });
+                // A disabled Pickpocket never falls back to Wake / Talk (InteractionSystem already skips E on it).
+                if (pickpocket == PickpocketPrompt.Available)
+                    _onPickpocketRequested.Raise(new PickpocketRequest { mark = transform });
                 return;
             }
             if (IsAsleep)
