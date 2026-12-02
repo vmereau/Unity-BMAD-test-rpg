@@ -1928,7 +1928,7 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 
 ## From spec-area-1-camp-ground-pass (2026-12-02)
 
-- **Camp ground clutter (next spec, agreed with Valentin).** Small stones, pebbles and rubble at cliff feet, in the
+- ~~**Camp ground clutter (next spec, agreed with Valentin).**~~ — resolved by spec-area-1-camp-ground-clutter (2026-12-02). Small stones, pebbles and rubble at cliff feet, in the
   collapsed passage (broken stretch), on the quay shelf and in the dock gateway, plus wood chips and bark by cut wood,
   straw by goods and walls, ash and charcoal round fires. Scatter kit stones (`CastleOfEternalMists` `SM_Stone_Small_A_*`,
   `SM_Debris_*`) by the same zones and measures as `CampGroundPainter`, with its own hand-edit story.
@@ -1943,3 +1943,16 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   high up (G6). A higher detail resolution or clump meshes with more spread would hide it.
 - **Camp ground beyond the two corners.** The rest of Area 1 (forest floor, quarry, fields, canteen, guard post) keeps
   the old paint and has no grass; extend `camp-ground.json` zones as those areas leave blockout.
+
+## From spec-area-1-camp-ground-clutter (2026-12-02)
+
+- **Anchor children keyed by sibling order.** `shelf-casks` keys repeated child names `~N` in hierarchy order; a Sites
+  run that reorders `Warehouse/CellarGoods` moves captured edits onto another barrel's pieces. Key by a rounded
+  position instead if edits there start to matter.
+- **Inactive anchors.** Anchors are found with `GameObject.Find` (active objects only): a fire switched off in edit
+  mode loses its pieces and their captured edits at the next capture.
+- **`CampGroundEdits.Save` is not atomic** (delete, then move), the same defect fixed in `CampClutterEdits.Save` with
+  `File.Replace`: a failure between the two leaves no `camp-ground-edits.bin`.
+- **No scene-side tests for the clutter.** The refusals (uncaptured edits, out of step, loose objects, duplicate root),
+  the zone / cover / hole filters and `AnchorTargets` are checked by hand only; they need a test scene with a terrain.
+- **Frame cost not profiled in Play.** Only edit-mode `Camera.Render` timings (well under 1 ms, noisy).

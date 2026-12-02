@@ -325,7 +325,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>A hand-placed rock, alone or grouped under a parent, but never one inside a build tool's root.</summary>
-        private static bool IsCampRock(Transform t)
+        internal static bool IsCampRock(Transform t)
         {
             bool rock = false;
             for (; t != null; t = t.parent)

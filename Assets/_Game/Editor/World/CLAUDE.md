@@ -14,6 +14,9 @@
 | `Capture Area 1 Terrain Sculpt` | `Area1TerrainSculpt` | `docs/World/Areas/area-001/terrain-sculpt.bin` |
 | `Paint Area 1 Camp Ground` | `CampGroundPainter` (+ `CampGroundRules`, `CampGroundEdits`) | Live terrain: the 8-layer set, paint and grass in the zones of `camp-ground.json`, and `camp-ground-edits.bin` (see **Camp ground**); also run at the end of every terrain build |
 | `Capture Area 1 Camp Ground Hand Edits` | `CampGroundPainter` | `docs/World/Areas/area-001/camp-ground-edits.bin`: hand paint and grass changes in the zones |
+| `Build Camp Clutter Prefabs` | `CampClutterScatter` | `Art/Environment/Camp/Clutter/` prefabs (one kit LOD mesh, own cull, no collider) and, once, `M_Camp_ClutterStone` / `M_Camp_Charcoal` / `M_Camp_Ash` (see **Camp clutter**) |
+| `Scatter Area 1 Camp Clutter` | `CampClutterScatter` (+ `CampClutterRules`, `CampClutterEdits`) | The scene root `CampGroundClutter` and `docs/World/Areas/area-001/camp-clutter-edits.json` |
+| `Capture Area 1 Camp Clutter Hand Edits` | `CampClutterScatter` | `camp-clutter-edits.json`: pieces moved, deleted or added by hand under `CampGroundClutter` |
 | `Build Area 1 Camp Edge` | `Area1BlockoutBuilder` (+ `PalisadeMesh`, `PalisadeKit`, `BrokenStretchBuilder`, `BrokenStretchLayout`) | `Area1_Blockout/CampEdge` only, and the wall meshes in `Art/Environment/Camp/Generated/Palisade.asset` |
 | `Sink Area 1 Broken Stretch Ground` | `BrokenStretchBuilder` | Live terrain: a 0.3 m hollow and bare-earth paint outside the broken stretch (one-time; see **Broken stretch**) |
 | `Build Area 1 Sites` | `Area1SitesBuilder` (+ `Area1CampInterior`, `Area1TentCamp`, `Area1Stoneworks`, `Area1Timberworks`, `Area1Garrison`, `Area1Farm`, `Area1RemoteSites`, `Area1Worker*`) | The site roots under `Area1_Blockout` (see **Ownership**) |
@@ -39,6 +42,8 @@ Sites, river, lake, ford, roads and site features are read from `docs/World/Area
 
 **Terrain → (capture first if you sculpted) → Camp Edge → Sites → rebake the NavMesh.** The terrain run paints the camp
 ground against the scene as it stands: if Sites then moved anything in its zones, run `Paint Area 1 Camp Ground` last.
+Then `Scatter Area 1 Camp Clutter` (capture its hand edits first): no run calls it, and its pieces don't follow a new
+ground or a moved prop on their own.
 
 - Re-run Camp Edge after any terrain re-run, because panels follow the ground; re-run Sites after any terrain re-run,
   because heights (e.g. the quarry blocker) come from the ground. Then rebake.
@@ -136,6 +141,56 @@ then Trodden, WetMud, Stony (CC0; `Art/TerrainLayers/Textures/README.md`). The t
   owns it (window in `camp-ground-edits.bin`, about x −18..55, z 23..75); and widen a 5-layer saved alphamap to 8
   layers before putting samples back.
 
+### Camp clutter
+
+`spec-area-1-camp-ground-clutter`: about 390 small kit pieces (stones, pebbles, rubble heaps, chips, bark, straw,
+charcoal, ash) as collider-free prefab instances under the scene root **`CampGroundClutter`** (outside
+`Area1_Blockout`), one group per kind. Data: the `clutter` block of `camp-ground.json` (caps per kind, densities per
+cell, recipes, anchors, areas; the file's `_about` explains each).
+
+- **Sources.** Per terrain cell in the zones (zone share ≥ 0.4): the Stony weight, a rock foot (a cell next to the
+  Rock layer, or a camp rock (`BrokenStretchBuilder.IsCampRock`) 0.1–0.7 m above the ground within 1.3 m) and a wall
+  foot (the painter's `Measure`; wall-foot straw and chips are weighted by Stony too, so a wall on packed earth gets none). **Anchors** are scene objects found by path (fires, the fire basket, the brazier, the woodpile,
+  the lean-to, goods) with a recipe of pieces round their footprint; a missing one warns and is skipped. **Areas** are
+  discs with fixed counts (broken stretch, gateway, gate path, the shelf strip). Anchor and area pieces only need to
+  be inside the zones' outer window: the broken stretch lies in the gap between the two zones.
+- **Kept off:** covered ground (a solid collider 0.3–2.5 m overhead: shorter than the painter's 9 m, so the warehouse
+  ramp high over the shelf doesn't hide it; anchors with `underCover` skip this, for ash under a fire basket),
+  enclosed cells (cell pieces only), terrain holes (the cellars), the inside of any solid collider, low props, ground
+  under the water top, and 0.35 m round the escort lanes (`ArrivalSequence/HutLanes`).
+  The painter ignores the root, so clutter never blocks grass. The root has a `NavMeshModifier` that ignores it from
+  bakes: no rebake after a scatter.
+- **Stable.** Ids come from the source and slot (`c{x}_{z}.stone3`, `home-fire.ash2`, `quay-shelf-east.pebble8`); a
+  rerun on the same file and scene gives identical pieces. A cell's slot keeps its piece when the density changes.
+  Over a cap, anchor and area pieces are kept first, then cell pieces by a seeded rank.
+- **Hand edits:** move, delete or duplicate pieces (or drop a clutter prefab in a group), then run `Capture Area 1
+  Camp Clutter Hand Edits`: it stores moved and added pieces with their absolute transforms and removed ids, and
+  renames added objects `hand-NNN`. The scatter puts them back and **refuses while the root differs from the last
+  scatter** (beyond the capture's 2 mm / 0.2° tolerance), and refuses when the edits file is missing but the root
+  holds pieces. A captured edit whose piece the rules no longer place is dropped and counted as stale in the log.
+- **Scene and file go together.** A scatter or capture writes `camp-clutter-edits.json` at once but only dirties the
+  scene: **save the scene right after**, and commit or revert the two together. The root carries an inactive,
+  EditorOnly child `ScatterStamp <hash>` with the file's `placedHash`; when they differ (scene saved or reverted apart
+  from the file) both commands refuse, because a capture would turn the old pieces into hand edits. Fix: restore both
+  from git, or delete the root and scatter again.
+- **The root is strict.** It must stay a root object of the terrain's scene named exactly `CampGroundClutter` (a
+  duplicate or a reparented root is refused), and hold only the kind groups, the stamp and active clutter prefab
+  instances (no loose objects, no piece inside a piece, no switched-off piece: delete it instead). A scatter builds
+  the new root first and destroys the old one only once the new root and the file are written; it has no undo.
+- **Prefabs and materials.** `Build Camp Clutter Prefabs` rebuilds the 26 prefabs from kit meshes: stones, charcoal
+  and ash from `SM_Stone_Small_A_*` LOD2/LOD3, rubble from `SM_Debris_A/B/C` LOD3, bark from sticks, chips from the
+  broken stretch's `Chips`, straw from `SM_Hay_02a` LOD1. Each is offset so its footprint's middle is on the origin
+  and its bottom on y 0, with one LOD that culls it (stones ≈ 20 m, patches ≈ 35 m). The three own materials are
+  copies of the kit stone's and are made only when missing (a hand tune survives). Ash and charcoal are **matte**: the
+  kit stone's ORM map made flat ash flakes shine like glass and charcoal like metal.
+- **Cost:** about 101k triangles at full detail (the log gives them per kind), static batching on; in edit mode the
+  root costs well under 1 ms of render time in G1, G4 and G5. Pebbles reuse the stone prefabs and their cull, so they
+  vanish at about 7–12 m, full-size stones at about 18–33 m.
+- **Anchor children are keyed by name**, a repeated name by its order (`shelf-casks/SM_WoodBarrel_01a~14`): reordering
+  `CellarGoods` (a Sites run) can move captured edits onto another barrel's pieces.
+- Tests: `Tests/EditMode/CampClutterRulesTests`, `CampClutterEditsTests`. Captures with the refs' light:
+  `CampGroundCapture.CaptureViews(folder, suffix, "G1", ...)` (poses G1–G6 of `GROUND_CONCEPTS.md`).
+
 ### Hand-painted camp ground
 
 The live terrain carries hand paint in the camp (Road at the centre and elsewhere) that isn't in
@@ -154,6 +209,8 @@ Moving that paint into the source asset would end this.
 
 Each build tool replaces only the roots it owns; anything else in the scene is hand-owned.
 
+- **`CampGroundClutter`** (a scene root outside `Area1_Blockout`) belongs to `Scatter Area 1 Camp Clutter`; it is
+  never replaced by Camp Edge or Sites (see **Camp clutter**).
 - **Camp Edge** replaces only `Area1_Blockout/CampEdge` (`outer-fence*`, `hill-palisade`, `inner-fence-*`,
   `dock-fence-*`, `compound-fence-*`, `shore-rail`, `ramp-rail`).
 - **Sites** replaces `Quarry`, `Fort`, `RampGate`, `Docks`, `BridgeRails`, `Barricades`, `HuntersFire`, the camp

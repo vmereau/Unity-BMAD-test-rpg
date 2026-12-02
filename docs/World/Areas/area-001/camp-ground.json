@@ -34,5 +34,42 @@
     { "at": [28.0, 58.6], "radius": 1.8, "ground": "trodden" }
   ],
   "waterlineTop": -1.0,
-  "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] }
+  "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },
+  "clutter": {
+    "version": 1,
+    "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): small kit pieces scattered by Tools/World/Scatter Area 1 Camp Clutter. cells: expected pieces per 1 m cell (stony: times the Stony weight; rockFoot: at a camp rock or cliff foot; wallFoot: at a wall foot, times the Stony weight). recipes: pieces round an anchor. caps: most pieces per kind.",
+    "seed": 7,
+    "caps": { "stone": 220, "pebble": 160, "rubble": 25, "chips": 30, "bark": 30, "straw": 40, "charcoal": 40, "ash": 30 },
+    "cells": {
+      "stony": { "stone": 0.6, "pebble": 1.1 },
+      "rockFoot": { "stone": 0.9, "pebble": 1.0, "rubble": 0.12 },
+      "wallFoot": { "stone": 0.2, "straw": 0.15, "chips": 0.05 }
+    },
+    "recipes": {
+      "fire": { "charcoal": 12, "ash": 9, "stone": 2 },
+      "basket": { "charcoal": 6, "ash": 6, "stone": 3 },
+      "wood": { "chips": 3, "bark": 4 },
+      "goods": { "straw": 2 }
+    },
+    "anchors": [
+      { "id": "home-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/PlayersZone/HomeYardDressing/Fire/FireRing", "footprint": 0.55, "radius": 0.9 },
+      { "id": "wretches-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/WretchesCorner/Fire", "footprint": 0.6, "radius": 0.8 },
+      { "id": "stretch-basket", "recipe": "basket", "path": "Area1_Blockout/CampEdge/BrokenStretch/FireBasket", "footprint": 0.15, "radius": 0.6, "underCover": true },
+      { "id": "gate-brazier", "recipe": "basket", "path": "Area1_Blockout/DockGate/Model/Brazier", "footprint": 0.15, "radius": 0.6, "underCover": true },
+      { "id": "home-woodpile", "recipe": "wood", "path": "Area1_Blockout/TentCamp/PlayersZone/HomeYardDressing/WoodCorner", "footprint": 1.0, "radius": 1.4 },
+      { "id": "gate-lean-to", "recipe": "wood", "path": "Area1_Blockout/DockGate/Model/LeanTo", "radius": 1.0 },
+      { "id": "shelf-casks", "recipe": "goods", "path": "Area1_Blockout/Warehouse/CellarGoods", "children": true, "radius": 0.7 },
+      { "id": "hoist-goods", "recipe": "goods", "path": "Area1_Blockout/Warehouse/HoistGoods", "radius": 0.7 },
+      { "id": "gate-barrels", "recipe": "goods", "path": "Camp/Quayside/SM_Barrels_UV_SM_Barrels_high", "radius": 0.7 },
+      { "id": "gate-crate", "recipe": "goods", "path": "Camp/Quayside/SM_WoodCrate_01a_1", "radius": 0.7 }
+    ],
+    "areas": [
+      { "id": "broken-stretch", "at": [2.8, 54.4], "radius": 3.6, "counts": { "stone": 16, "pebble": 18, "rubble": 2, "chips": 2, "bark": 4 } },
+      { "id": "dock-gateway", "at": [25.6, 59.2], "radius": 2.4, "counts": { "stone": 10, "pebble": 14 } },
+      { "id": "gate-path", "at": [28.6, 58.8], "radius": 2.4, "counts": { "stone": 7, "pebble": 12, "bark": 1 } },
+      { "id": "quay-shelf-west", "at": [8.0, 60.0], "radius": 2.6, "counts": { "stone": 8, "pebble": 14, "straw": 1, "chips": 1 } },
+      { "id": "quay-shelf-middle", "at": [13.0, 60.4], "radius": 2.6, "counts": { "stone": 8, "pebble": 14, "straw": 2 } },
+      { "id": "quay-shelf-east", "at": [18.2, 60.6], "radius": 2.6, "counts": { "stone": 8, "pebble": 14, "straw": 1, "chips": 1 } }
+    ]
+  }
 }

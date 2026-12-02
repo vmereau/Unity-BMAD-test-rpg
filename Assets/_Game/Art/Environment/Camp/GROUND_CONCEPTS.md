@@ -24,8 +24,16 @@ mud and stony mud, rule-based paint and grass in three zones, the user's hand ed
 file and hand-edit rules: `Editor/World/CLAUDE.md` → Camp ground. Captures of the build: `Artworks/Starting area/Camp/Ground/built/`
 (edit-mode captures with the refs' temporary sun, with the user's captured hand edits).
 
-**As built, differs from the artworks:** no ruts, ash rings, straw, chips or loose stones (clutter and decals are later
-passes); the worn paths are darker earth, not wetter; the alphamap is 1 m per texel, so path edges are soft.
+**As built, differs from the artworks:** no ruts or ash rings (decals are a later pass); the worn paths are darker
+earth, not wetter; the alphamap is 1 m per texel, so path edges are soft.
+
+**Clutter, built on 2026-12-02** (`spec-area-1-camp-ground-clutter`, accepted on the G1/G4/G5 captures): about 390
+kit pieces under the scene root `CampGroundClutter`: stones and pebbles on Stony ground, at rock and wall feet, in the
+broken stretch, the gateway, on the gate path and along the shelf strip; small rubble heaps at rock feet; charcoal and
+ash round the two yard fires, the fire basket and the brazier; chips and bark by the woodpile and the gate lean-to;
+straw by the shelf's goods. Pipeline: `Editor/World/CLAUDE.md` → Camp clutter. Differs from the artworks: the quay
+deck covers most of G4's shelf, so only the strip between the warehouse and the deck carries stones (small from G4's
+eye height); ash is flat grey flakes, not a ring.
 
 ---
 

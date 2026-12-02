@@ -58,7 +58,8 @@ namespace Game.Editor.World
         private const int ENCLOSE_RAYS = 8, ENCLOSE_HITS = 8;
         private const float LOW_PROP_TOP = 0.9f, LOW_PROP_SIZE = 4f; // beds, boards, mats: no grass through them
 
-        private static readonly string[] IgnoredRoots = { "NPCs", "Enemies", "ArrivalSequence", "Player", "RestrictedAreas" };
+        // CampGroundClutter: the clutter is small and flat, it must not stop grass (spec-area-1-camp-ground-clutter).
+        private static readonly string[] IgnoredRoots = { "NPCs", "Enemies", "ArrivalSequence", "Player", "RestrictedAreas", CampClutterScatter.ROOT };
 
         /// <summary>Everything a paint needs, checked before anything is written.</summary>
         private sealed class Inputs
@@ -460,7 +461,8 @@ namespace Game.Editor.World
             return true;
         }
 
-        private static Rules.Cell Measure(Terrain terrain, Vector2 p)
+        /// <summary>The scene measures at a point: ground height, nearest wall in the wall band, cover overhead, enclosure.</summary>
+        internal static Rules.Cell Measure(Terrain terrain, Vector2 p)
         {
             float ground = terrain.SampleHeight(new Vector3(p.x, 0f, p.y)) + terrain.transform.position.y;
             var foot = new Vector3(p.x, ground, p.y);
@@ -499,7 +501,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>A wall, post, rock or floor: not a trigger, not the terrain, not a character or anything under their roots.</summary>
-        private static bool Solid(Collider c)
+        internal static bool Solid(Collider c)
         {
             if (c.isTrigger || c is TerrainCollider || c is CharacterController) return false;
             Transform root = c.transform.root;
@@ -507,7 +509,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>Low, small renderers on the ground (beds, boards) in the window: grass never grows through them.</summary>
-        private static List<Bounds> LowProps(Terrain terrain, Vector2 min, Vector2 max)
+        internal static List<Bounds> LowProps(Terrain terrain, Vector2 min, Vector2 max)
         {
             var result = new List<Bounds>();
             foreach (MeshRenderer r in Object.FindObjectsByType<MeshRenderer>())
