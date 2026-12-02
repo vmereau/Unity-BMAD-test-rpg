@@ -1937,10 +1937,14 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **A terrain run moves heights by rounding.** Two `Build Area 1 Terrain` runs on the captured sculpt changed the height
   hash once (1205428661 → 368182329), then held it: the documented whole-centimetre rounding. Camp Edge and Sites then
   need a rerun even when nothing was sculpted.
-- **Unused broken layers in `Art/TerrainLayers/`.** `Grass`, `Dirt`, `Cobblestone.terrainlayer` point at texture GUIDs
-  that don't exist (`abc0000…`). Nothing uses them; delete or repoint.
-- **Grass lattice from above.** On open grass (dock bank) the clumps still line up on the 1 m detail grid seen from
-  high up (G6). A higher detail resolution or clump meshes with more spread would hide it.
+- ~~**Unused broken layers in `Art/TerrainLayers/`.** `Grass`, `Dirt`, `Cobblestone.terrainlayer` point at texture GUIDs
+  that don't exist (`abc0000…`). Nothing uses them; delete or repoint.~~ Resolved 2026-12-02 by
+  `spec-area-1-camp-ground-follow-ups.md`: the three are deleted. `Cobblestone` was still layer 3 of
+  `StartingTownTerrain_Source.asset` (repointed to `TL_Camp_Cobble`, alphamap unchanged); `Grass` was valid but unused.
+- ~~**Grass lattice from above.** On open grass (dock bank) the clumps still line up on the 1 m detail grid seen from
+  high up (G6). A higher detail resolution or clump meshes with more spread would hide it.~~ Resolved 2026-12-02 by
+  `spec-area-1-camp-ground-follow-ups.md`: positions were already random in each cell (a finer grid wouldn't help);
+  the meadow's counts are gathered into tufts with bare gaps and clump sizes vary more.
 - **Camp ground beyond the two corners.** The rest of Area 1 (forest floor, quarry, fields, canteen, guard post) keeps
   the old paint and has no grass; extend `camp-ground.json` zones as those areas leave blockout.
 

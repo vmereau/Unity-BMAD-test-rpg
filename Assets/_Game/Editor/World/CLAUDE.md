@@ -123,6 +123,13 @@ then Trodden, WetMud, Stony (CC0; `Art/TerrainLayers/Textures/README.md`). The t
 - **Grass** is three terrain details (instance count, `detailResolution` = alphamap 1024, one measure per cell): two
   Hivemind olive clumps and `Art/Terrain/Details/GrassStraw.prefab` (the LOD1 mesh of `SM_WildGrass_L_01`, rotated
   upright: a detail prototype can't use a LOD group or a child's transform). About 1,200 clumps, 90k triangles.
+- **Grass spacing:** clumps already land anywhere in their cell (`positionJitter` runs 0..1; 1 = full), so a finer
+  detail grid doesn't break up even spacing. Even spacing comes from the counts: the open meadow is gathered into
+  tufts with bare gaps by `CampGroundRules.Tuft` (a ~2 m world noise, mean about 1, about 23% bare). Only the meadow
+  term takes it: inside the camp (packed ground) the wall strip is unchanged; at a wall foot on grass the count is the
+  larger of the tufted meadow and the strip. A cell holds at most 16 clumps (`MAX_PER_CELL`, Unity's cap per cell).
+  Clump sizes (`GrassKinds`, `GRASS_NOISE_SPREAD`) are written to the prototypes on **every** paint, so a change
+  there only needs `Paint Area 1 Camp Ground` (reassigning the same three prototypes keeps the detail layers).
 - **Grass** belongs to the painter: it refuses when the terrain has other detail prototypes or another detail
   resolution, and writes only the zones' window, so nothing else is touched.
 - **Hand edits:** paint or grass changed by hand in the zones is kept only once captured

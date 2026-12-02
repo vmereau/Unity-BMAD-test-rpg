@@ -22,6 +22,14 @@ namespace Game.Editor.World
         public const float MIN_EDGE = 0.5f;        // a zone's blend band, metres
         public const float WALL_STRIP_FULL = 0.45f; // the wall strip is full this close to a wall
 
+        // Meadow tufts (see Tuft): noise below GAP is bare (about 23% of the ground), above FULL is a full tuft. The blended
+        // Perlin noise averages a little under 0.5, so GAP / FULL sit low to keep Tuft's mean at about 1 (1.02 measured).
+        public const float TUFT_GAIN = 2f;
+        private const float TUFT_FREQUENCY = 0.45f, TUFT_GAP = 0.36f, TUFT_FULL = 0.56f;
+        // Unity's per-cell detail cap in instance-count mode (the terrain's maxDetailScatterPerRes): a higher count would be
+        // clamped on write, and the next capture would take the difference for a hand edit.
+        public const int MAX_PER_CELL = 16;
+
         private static readonly Dictionary<string, int> GroundNames = new Dictionary<string, int>
         {
             { "grass", GRASS }, { "mud", MUD }, { "packed", ROAD }, { "trodden", TRODDEN }, { "wet", WET_MUD }, { "stony", STONY },
@@ -261,9 +269,10 @@ namespace Game.Editor.World
 
         /// <summary>
         /// Grass instances per kind at a cell. None inside or under buildings, on paths, wet ground or water; a strip along wall
-        /// feet in the camp; dense on open grass outside. <paramref name="noise"/> and <paramref name="hash"/> are 0..1.
+        /// feet in the camp; dense on open grass outside, gathered into tufts. <paramref name="noise"/> and <paramref name="hash"/>
+        /// are 0..1; <paramref name="tufts"/> false gives the untufted meadow (tests compare the two).
         /// </summary>
-        public static int[] GrassCounts(Data data, Cell cell, float[] weights, float zoneShare, float noise, float hash)
+        public static int[] GrassCounts(Data data, Cell cell, float[] weights, float zoneShare, float noise, float hash, bool tufts = true)
         {
             var counts = new int[GRASS_KINDS];
             if (zoneShare <= 0f || cell.Covered || cell.Enclosed || cell.Height < data.WaterlineTop) return counts;
@@ -272,14 +281,15 @@ namespace Game.Editor.World
             float open = 1f - Math.Ramp(walked, 0.15f, 0.45f);
             if (open <= 0f) return counts;
 
-            float outside = data.Grass.OutsideMax * Math.Ramp(weights[GRASS], 0.45f, 0.9f) * (0.25f + 0.75f * noise);
+            float outside = data.Grass.OutsideMax * Math.Ramp(weights[GRASS], 0.45f, 0.9f) * (0.25f + 0.75f * noise)
+                * (tufts ? Tuft(cell.Position) : 1f);
             float wall = cell.WallDistance < data.Grass.WallReach
                 ? data.Grass.WallMax * (1f - Math.Ramp(cell.WallDistance, WALL_STRIP_FULL, data.Grass.WallReach)) * (0.4f + 0.6f * noise)
                 : 0f;
             float total = Mathf.Max(outside, wall) * open * zoneShare;
             // Thin out about a third of the cells, so a meadow reads as clumps, not as a grid of them.
             if (Mathf.Repeat(hash * 7.31f, 1f) < 0.3f) total *= 0.35f;
-            int n = Mathf.FloorToInt(total + hash); // dithered rounding: thin edges keep single clumps
+            int n = Mathf.Min(MAX_PER_CELL, Mathf.FloorToInt(total + hash)); // dithered rounding: thin edges keep single clumps
             if (n <= 0) return counts;
 
             // Hand out the clumps by share, the remainder to the kind the hash picks.
@@ -317,6 +327,18 @@ namespace Game.Editor.World
                 h ^= h >> 15;
                 return (h & 0xFFFFFF) / (float)0x1000000;
             }
+        }
+
+        /// <summary>
+        /// The meadow's tufts (spec-area-1-camp-ground-follow-ups): a ~2 m noise in world space that empties the gaps and
+        /// doubles the tufts, so the mean stays about 1 but clumps no longer sit evenly, one set per cell, seen from above.
+        /// Only the meadow term takes it; at a wall foot on grass the count is the larger of the tufted meadow and the strip.
+        /// </summary>
+        public static float Tuft(Vector2 p)
+        {
+            float n = Mathf.PerlinNoise((p.x + 500f) * TUFT_FREQUENCY + 31f, (p.y + 500f) * TUFT_FREQUENCY + 53f) * 0.75f
+                + Mathf.PerlinNoise((p.x + 500f) * TUFT_FREQUENCY * 2.3f + 7f, (p.y + 500f) * TUFT_FREQUENCY * 2.3f + 91f) * 0.25f;
+            return TUFT_GAIN * Math.Ramp(n, TUFT_GAP, TUFT_FULL);
         }
 
         public static float Noise(Vector2 p) =>

@@ -144,12 +144,73 @@ namespace Tests.EditMode
         {
             Rules.Data data = Data();
             var zone = new Rules.Zone { Id = "bank", Min = Vector2.zero, Max = Vector2.one * 20f, Ground = Rules.GRASS, Edge = 3f };
-            Rules.Cell c = Cell(15f, 3f);
+            // A cell in a full tuft (Tuft at its gain), so the meadow term is at its largest. Searched on z = 16, clear of the
+            // fixture's path (z = 10) and wet spot (5, 5), so only the tuft decides which cell it is.
+            Rules.Cell c = Cell(0.5f, 16f);
+            for (float x = 0.5f; x < 40f && Rules.Tuft(c.Position) < Rules.TUFT_GAIN; x += 0.5f) c = Cell(x, 16f);
+            Assert.AreEqual(Rules.TUFT_GAIN, Rules.Tuft(c.Position), 1e-4f, "no full tuft found along z = 16");
             float[] w = Rules.Weights(data, zone, c, Existing(), 0.7f);
             int[] a = Rules.GrassCounts(data, c, w, 1f, 0.7f, Rules.Hash(3, 4));
             int[] b = Rules.GrassCounts(data, c, w, 1f, 0.7f, Rules.Hash(3, 4));
             CollectionAssert.AreEqual(a, b);
-            Assert.That(a.Sum(), Is.GreaterThan(0).And.LessThanOrEqualTo(data.Grass.OutsideMax + 1));
+            Assert.That(a.Sum(), Is.GreaterThan(0).And.LessThanOrEqualTo(Mathf.CeilToInt(data.Grass.OutsideMax * Rules.TUFT_GAIN) + 1));
+        }
+
+        [Test]
+        public void Grass_MeadowGathersInTuftsWithGaps()
+        {
+            Rules.Data data = Data();
+            // z from 13: clear of the fixture's path (z = 10) and wet spot (5, 5), so every cell is open meadow.
+            var zone = new Rules.Zone { Id = "bank", Min = new Vector2(0f, 13f), Max = new Vector2(40f, 53f), Ground = Rules.GRASS, Edge = 3f };
+            int cells = 0, empty = 0, emptyUntufted = 0, aboveOldMax = 0, tufted = 0, untufted = 0;
+            for (int x = 0; x < 40; x++)
+                for (int z = 13; z < 53; z++)
+                {
+                    Rules.Cell c = Cell(x + 0.5f, z + 0.5f);
+                    float noise = Rules.Noise(c.Position);
+                    float[] w = Rules.Weights(data, zone, c, Existing(), noise);
+                    int n = Rules.GrassCounts(data, c, w, 1f, noise, Rules.Hash(x, z)).Sum();
+                    int plain = Rules.GrassCounts(data, c, w, 1f, noise, Rules.Hash(x, z), tufts: false).Sum();
+                    cells++;
+                    tufted += n;
+                    untufted += plain;
+                    if (n == 0) empty++;
+                    if (plain == 0) emptyUntufted++;
+                    if (n > data.Grass.OutsideMax + 1) aboveOldMax++; // only a tuft goes past the untufted maximum
+                }
+            Assert.That((float)tufted / untufted, Is.InRange(0.9f, 1.1f), "tufts move clumps around, they don't thin the meadow");
+            Assert.Greater(empty, cells / 5, "bare gaps between tufts");
+            Assert.Greater(empty, emptyUntufted * 2, "the gaps come from the tufts");
+            Assert.Greater(aboveOldMax, cells / 20, "dense tufts");
+        }
+
+        [Test]
+        public void Grass_CountStaysUnderTheDetailCap()
+        {
+            string json = Json.Replace("\"outsideMax\": 6", "\"outsideMax\": 16").Replace("[0.45, 0.35, 0.2]", "[1, 0, 0]");
+            Assert.IsTrue(Rules.TryParse(json, out Rules.Data data, out string problem), problem);
+            var zone = new Rules.Zone { Id = "bank", Min = new Vector2(0f, 13f), Max = new Vector2(40f, 53f), Ground = Rules.GRASS, Edge = 3f };
+            int max = 0;
+            for (int x = 0; x < 40; x++)
+                for (int z = 13; z < 53; z++)
+                {
+                    Rules.Cell c = Cell(x + 0.5f, z + 0.5f);
+                    max = Mathf.Max(max, Rules.GrassCounts(data, c, Rules.Weights(data, zone, c, Existing(), 1f), 1f, 1f, 0.5f).Sum());
+                }
+            Assert.AreEqual(Rules.MAX_PER_CELL, max, "full tufts reach the cap and stop there");
+        }
+
+        [Test]
+        public void Grass_WallStripIgnoresTufts()
+        {
+            Rules.Data data = Data();
+            Rules.Zone zone = data.Zones[0];
+            for (float x = 8.5f; x < 20f; x += 0.5f) // clear of the wet spot at (5, 5)
+            {
+                Rules.Cell foot = Cell(x, 3f, wall: 0.3f);
+                int n = Rules.GrassCounts(data, foot, Rules.Weights(data, zone, foot, Existing(), 0f), 1f, 0f, 0.5f).Sum();
+                Assert.Greater(n, 0, $"wall foot at x = {x} (tuft {Rules.Tuft(foot.Position)})");
+            }
         }
 
         [TestCase(@"not json")]

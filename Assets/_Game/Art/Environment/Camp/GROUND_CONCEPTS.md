@@ -27,6 +27,11 @@ file and hand-edit rules: `Editor/World/CLAUDE.md` → Camp ground. Captures of 
 **As built, differs from the artworks:** no ruts or ash rings (decals are a later pass); the worn paths are darker
 earth, not wetter; the alphamap is 1 m per texel, so path edges are soft.
 
+**Grass tufts, 2026-12-02** (`spec-area-1-camp-ground-follow-ups`): from high up (G6) the bank's clumps read as planted
+rows, evenly spaced and of one size. The meadow now gathers into tufts with bare gaps (a ~2 m noise), and clump sizes
+vary more, with the bank's clump count kept (about 1,260 in the zones). In `built/`: `G5` / `G6 … built.png` after,
+`… before tufts.png` before.
+
 **Clutter, built on 2026-12-02** (`spec-area-1-camp-ground-clutter`, accepted on the G1/G4/G5 captures): about 390
 kit pieces under the scene root `CampGroundClutter`: stones and pebbles on Stony ground, at rock and wall feet, in the
 broken stretch, the gateway, on the gate path and along the shelf strip; small rubble heaps at rock feet; charcoal and

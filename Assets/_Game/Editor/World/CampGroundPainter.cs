@@ -37,12 +37,14 @@ namespace Game.Editor.World
             LAYER_FOLDER + "TL_Camp_StonyMud.terrainlayer",
         };
 
+        // Wide size ranges and a fast size noise, so neighbouring clumps differ (spec-area-1-camp-ground-follow-ups).
         private static readonly (string path, float minHeight, float maxHeight, float minWidth, float maxWidth)[] GrassKinds =
         {
-            ("Assets/Hivemind/Art/Terrain/SM_WildGrass_01Foliage.prefab", 0.7f, 1.05f, 0.7f, 1.1f),   // tall olive clump
-            ("Assets/Hivemind/Art/Terrain/SM_WildGrass_03Foliage.prefab", 0.75f, 1.15f, 0.6f, 1.0f),  // wide olive clump
-            ("Assets/_Game/Art/Terrain/Details/GrassStraw.prefab", 0.5f, 0.75f, 0.6f, 0.9f),          // straw-tipped
+            ("Assets/Hivemind/Art/Terrain/SM_WildGrass_01Foliage.prefab", 0.6f, 1.2f, 0.55f, 1.3f),   // tall olive clump
+            ("Assets/Hivemind/Art/Terrain/SM_WildGrass_03Foliage.prefab", 0.6f, 1.25f, 0.5f, 1.25f),  // wide olive clump
+            ("Assets/_Game/Art/Terrain/Details/GrassStraw.prefab", 0.4f, 0.85f, 0.45f, 1.0f),         // straw-tipped
         };
+        private const float GRASS_NOISE_SPREAD = 1.5f;
 
         private const int DETAIL_PER_PATCH = 32;
         private const float DETAIL_DISTANCE = 80f;
@@ -384,21 +386,10 @@ namespace Game.Editor.World
             {
                 data.SetDetailResolution(res, DETAIL_PER_PATCH);
                 data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
-                data.detailPrototypes = GrassKinds.Select((k, i) => new DetailPrototype
-                {
-                    prototype = inputs.GrassPrefabs[i],
-                    usePrototypeMesh = true,
-                    useInstancing = true,
-                    renderMode = DetailRenderMode.VertexLit,
-                    minHeight = k.minHeight,
-                    maxHeight = k.maxHeight,
-                    minWidth = k.minWidth,
-                    maxWidth = k.maxWidth,
-                    noiseSpread = 0.4f,
-                    alignToGround = 0.4f,
-                    positionJitter = 1f,
-                }).ToArray();
             }
+            // Reassigned on every paint, so a size change here reaches a painted terrain; the same prototype count keeps
+            // the detail layers (TryInputs refused anything that isn't our three prefabs).
+            data.detailPrototypes = GrassPrototypes(inputs.GrassPrefabs);
             for (int k = 0; k < Rules.GRASS_KINDS; k++) data.SetDetailLayer(inputs.X0, inputs.Z0, k, result.Grass[k]);
 
             terrain.drawInstanced = true;
@@ -411,6 +402,22 @@ namespace Game.Editor.World
             EditorSceneManager.MarkSceneDirty(terrain.gameObject.scene);
             AssetDatabase.SaveAssets();
         }
+
+        private static DetailPrototype[] GrassPrototypes(GameObject[] prefabs) =>
+            GrassKinds.Select((k, i) => new DetailPrototype
+            {
+                prototype = prefabs[i],
+                usePrototypeMesh = true,
+                useInstancing = true,
+                renderMode = DetailRenderMode.VertexLit,
+                minHeight = k.minHeight,
+                maxHeight = k.maxHeight,
+                minWidth = k.minWidth,
+                maxWidth = k.maxWidth,
+                noiseSpread = GRASS_NOISE_SPREAD,
+                alignToGround = 0.4f,
+                positionJitter = 1f, // 0..1: 1 places each clump anywhere in its cell
+            }).ToArray();
 
         /// <summary>
         /// After a terrain run whose paint failed: the zones hold the terrain tool's paint. Take it as base and last paint
