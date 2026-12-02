@@ -41,10 +41,19 @@ The ground is flat 0.15 m below the floor: the place command cuts the plot down 
 - **Root children:** `Model` (`Frame`, `Walls`, `Floor`, `Roof`, `Doors`, `Hearth`, `Rubble`, `Iron`, `Furniture`,
   `Shelters`, `Yard`), `Tables` (six copies of the model's `TableSet`, three box colliders each), the walk boxes
   `Floor`, `Step_Kitchen`, `Step_Delivery`, `Colliders` (`Walls`, `Roof`, `Doors`, `Furniture`, `Structure`, `Fence`),
-  `HatchLantern`, `HearthFire`, `PorchFire`.
+  `HatchLantern`, `HearthFire`, `PorchFire`, `StoreBackDoor`, `StoreBackDoorLatch`.
 - **Rooms:** kitchen z −4.5..0.8 (door in the south gable, x 0.75..1.85, into the porch), store z 1.04..4.26 (inner
-  door in the partition, x 1.15..2.15; delivery door in the west wall, z 2.0..3.6). All three are 2.1–2.2 m high and
-  at least 1 m wide; their leaves are fixed, standing open.
+  door in the partition, x 1.15..2.15; back door in the west wall, z 2.23..3.37, jamb posts at 2.13 / 3.47). All three
+  are 2.1–2.2 m high and at least 1 m wide. The kitchen and inner doors' leaves are the model's, fixed open.
+- **Back door** (spec StrangeNote): `StoreBackDoor`, a nested `Prefabs/World/Doors/Poor small door` placed from the
+  parts file's `backDoor` (hinge on the south jamb, yaw 270, stretched 1.06 high, opens 90° into the store along the
+  jamb, clear of the barrels), **locked with no key** (`Skill_Expert_Lockpicking`), `Ownership` = `NPC_Cook`, save id
+  `area1-cookhouse-store-back-door`, out of the bake (its `NavCut` cuts the doorway; `DoorNavLink` area `LockedDoor`, so
+  no NPC paths through while it is locked). `StoreBackDoorLatch` (a `DoorLatch`, trigger collider on Interactable, a
+  0.3 m bar of `M_Camp_HutShellDark`) stands on the north jamb's inner face, its +z into the store: from inside the leaf
+  defers to it, so the player slips out with no pick and no theft. Lifting it leaves the door unlocked for good (saved).
+  The script still draws the old 1.6 m wall and its two open leaves into meshes nobody keeps (`discarded`) and the new
+  west wall on its own stream (`rng2`), so every other piece keeps its look: move the door, change both.
 - **Hatch** in the east wall, z −1.4..0.8, sill 0.95: a wall collider under the sill and the counter's box keep
   everyone out. The shutter is solid.
 - **NavMesh** (the bake collects render meshes, so the collider boxes play no part): `Roof`, `Shelters`, `Furniture`,
@@ -56,8 +65,9 @@ The ground is flat 0.15 m below the floor: the place command cuts the plot down 
   at the top of `CookhouseBuilder`.
 - **Mess tables** stand in two rows 2.5 m apart under the shelter and two in the open; poses are world x, z, yaw in
   the script's `TABLES`. At 2.1 m apart the benches left 0.48 m and the NavMesh closed the aisle.
-- Tests: `Tests/EditMode/CookhousePrefabTests` (walk surfaces, clear doorways, hatch, partition, the restricted box
-  inside the store and clear of every spot NPCs and the player use, lights, tables).
+- Tests: `Tests/EditMode/CookhousePrefabTests` (walk surfaces, clear doorways (the back doorway may hold only its own
+  door), the back door's lock / owner / latch side, hatch, partition, the restricted box inside the store and clear of
+  every spot NPCs and the player use, lights, tables).
 
 ## What the place command does
 
@@ -75,13 +85,17 @@ The ground is flat 0.15 m below the floor: the place command cuts the plot down 
 - **Rebuilds** `RestrictedAreas/RA_CookhouseStore`: the store inside its boards, owners `NPC_Cook` and
   `NPC_KitchenHand`, all hours, default one warning.
 - **Leaves alone** `Canteen/StoreChest` (spec-item-beer): a hand-placed `Base_Container` against the store's east wall
-  (−13.7, 0.15, 22.9), owner `NPC_Cook`, 3 × `Item_Beer`, `KilledFact_CookhouseStoreChest` (`Data/NPCs/Cook/Facts/`).
+  (−13.7, 0.15, 22.9), owner `NPC_Cook`, 3 × `Item_Beer` and `Item_AldricsNote` (StrangeNote's start: two
+  `ContainerTakeFact`s), `KilledFact_CookhouseStoreChest` (`Data/NPCs/Cook/Facts/`).
   It is not rebuilt: move it by hand if the store's dressing or walls move.
 
 ## Known limits
 
-- Doors are fixed open leaves; the store is closed by the restricted area only (lock, key: later specs). Its only
-  lootable goods are the beers in `StoreChest`; the dressing props are scenery.
+- The kitchen and inner doors are fixed open leaves: the store is closed from the kitchen by the restricted area
+  only. Its only lootable goods are in `StoreChest`; the dressing props are scenery.
+- The alley props by the back door (`Dressing/Yard`, placed from the `storeDoor` anchor) still stand where the place
+  command put them for the old 1.6 m doorway (it was not rerun for the back door); they clear the narrower one. A rerun
+  moves them 0.23 m toward it.
 - `CampCentre/Flag_0` stands 1 m in front of the east wall, 1 m south of the hatch. Sites owns it.
 - The ground cut follows the heightmap (about 1 m per sample) and stops at x −21: the alley's west metre
   (x −22..−21) stands on the bank, 0.1–0.3 m high, so the west fence panel and gate leaf are sunk by that much. The

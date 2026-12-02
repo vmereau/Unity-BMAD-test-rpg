@@ -30,6 +30,15 @@ namespace Game.Editor.World
         private const string GLOW = "Assets/_Game/Art/Materials/Blockout_FireGlow.mat";
         private const string COOK = "Assets/_Game/Data/NPCs/Cook/NPC_Cook.asset";
         private const string KITCHEN_HAND = "Assets/_Game/Data/NPCs/KitchenHand/NPC_KitchenHand.asset";
+        // The store's back door (spec StrangeNote): the game's door prefab, locked with no key, picked at Expert
+        // Lockpicking from the alley, owned by Aldric, opened from inside by a latch.
+        private const string DOOR_PATH = "Assets/_Game/Prefabs/World/Doors/Poor small door.prefab";
+        private const string BACK_DOOR_SKILL = "Assets/_Game/Data/Skills/Lockpicking/Skill_Expert_Lockpicking.asset";
+        private const string LATCH_MATERIAL = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_HutShellDark.mat";
+        private const string BACK_DOOR = "StoreBackDoor";
+        private const string BACK_DOOR_LATCH = "StoreBackDoorLatch";
+        private const string BACK_DOOR_SAVE_ID = "area1-cookhouse-store-back-door";
+        private static readonly Vector3 LatchSize = new Vector3(0.3f, 0.08f, 0.08f);
         private const string OWNER_TYPE = "NPCEntity";
         private const string MATERIAL_PREFIX = "M_Camp_";
         private const string MODEL = "Model";
@@ -107,12 +116,22 @@ namespace Game.Editor.World
             var lantern = AssetDatabase.LoadAssetAtPath<GameObject>(LANTERN_PATH);
             var dayNight = AssetDatabase.LoadAssetAtPath<DayNightConfigSO>(DAY_NIGHT);
             var glow = AssetDatabase.LoadAssetAtPath<Material>(GLOW);
+            var door = AssetDatabase.LoadAssetAtPath<GameObject>(DOOR_PATH);
+            var skill = AssetDatabase.LoadAssetAtPath<Game.Progression.SkillSO>(BACK_DOOR_SKILL);
+            var latchMaterial = AssetDatabase.LoadAssetAtPath<Material>(LATCH_MATERIAL);
+            var cook = AssetDatabase.LoadAssetAtPath<ScriptableObject>(COOK);
             var absent = new List<string>();
             if (model == null) absent.Add(MODEL_PATH + " (run build_cookhouse.py)");
             if (parts == null) absent.Add(PARTS_PATH + " (run build_cookhouse.py)");
             if (lantern == null) absent.Add(LANTERN_PATH);
             if (dayNight == null) absent.Add(DAY_NIGHT);
             if (glow == null) absent.Add(GLOW);
+            if (door == null || door.GetComponent<DoorInteractable>() == null || door.GetComponent<Lockable>() == null)
+                absent.Add(DOOR_PATH + " (with DoorInteractable + Lockable)");
+            if (skill == null) absent.Add(BACK_DOOR_SKILL);
+            if (latchMaterial == null) absent.Add(LATCH_MATERIAL);
+            if (cook == null || cook.GetType().Name != OWNER_TYPE) absent.Add(COOK + $" (an {OWNER_TYPE})");
+            if (parts != null && !TryReadBackDoor(parts, out _)) absent.Add($"'backDoor' in {PARTS_PATH} (rerun build_cookhouse.py)");
             if (absent.Count > 0)
             {
                 GameLog.Error(TAG, $"Missing: {string.Join(", ", absent)}; {PREFAB_PATH} left as it was.");
@@ -132,6 +151,8 @@ namespace Game.Editor.World
                 BuildBoxes(root.transform, parts);
                 foreach (JToken point in parts["lanterns"]) BuildLantern(root.transform, (JObject)point, lantern, dayNight, glow);
                 foreach (JToken point in parts["lights"]) BuildFireLight(root.transform, (JObject)point, dayNight);
+                TryReadBackDoor(parts, out BackDoorFacts backDoor);
+                BuildBackDoor(root.transform, backDoor, door, skill, cook, latchMaterial);
 
                 string folder = PREFAB_PATH.Substring(0, PREFAB_PATH.LastIndexOf('/'));
                 if (!AssetDatabase.IsValidFolder(folder))
@@ -341,6 +362,87 @@ namespace Game.Editor.World
             renderers.arraySize = glow == null ? 0 : 1;
             if (glow != null) renderers.GetArrayElementAtIndex(0).objectReferenceValue = glow;
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>The store's back door as the parts file places it, in the prefab's frame.</summary>
+        internal struct BackDoorFacts
+        {
+            public Vector3 Position, Latch;
+            public float Yaw, ScaleY, OpenAngle, LatchYaw;
+        }
+
+        /// <summary>Reads <c>backDoor</c>; false when it is missing or malformed.</summary>
+        internal static bool TryReadBackDoor(JObject parts, out BackDoorFacts facts)
+        {
+            facts = default;
+            if (!(parts["backDoor"] is JObject data)) return false;
+            if (!(data["position"] is JArray at) || at.Count != 3 || !(data["latch"] is JArray latch) || latch.Count != 3) return false;
+            foreach (string key in new[] { "yaw", "scaleY", "openAngle", "latchYaw" })
+                if (data[key] == null || (data[key].Type != JTokenType.Float && data[key].Type != JTokenType.Integer)) return false;
+            if ((float)data["scaleY"] <= 0f) return false;
+            facts = new BackDoorFacts
+            {
+                Position = Vector(at), Latch = Vector(latch),
+                Yaw = (float)data["yaw"], ScaleY = (float)data["scaleY"], OpenAngle = (float)data["openAngle"], LatchYaw = (float)data["latchYaw"],
+            };
+            return true;
+        }
+
+        /// <summary>
+        /// The store's back door: the game's door prefab hung in the west doorway, locked with no key (Expert
+        /// Lockpicking from the alley), owned by Aldric, with a fixed save id so a rebuild keeps its saved state, and
+        /// left out of the bake like the warehouse's doors. Beside it the latch (its +z into the store): from inside, the
+        /// leaf defers to it, so the player slips out with no pick and no theft (<see cref="DoorLatch"/>).
+        /// </summary>
+        private static void BuildBackDoor(Transform root, BackDoorFacts facts, GameObject prefab, Game.Progression.SkillSO skill,
+            ScriptableObject owner, Material latchMaterial)
+        {
+            var door = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root);
+            door.name = BACK_DOOR;
+            door.transform.localPosition = facts.Position;
+            door.transform.localRotation = Quaternion.Euler(0f, facts.Yaw, 0f);
+            door.transform.localScale = new Vector3(1f, facts.ScaleY, 1f);
+            door.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+
+            var doorSo = new SerializedObject(door.GetComponent<DoorInteractable>());
+            doorSo.FindProperty("_openAngle").floatValue = facts.OpenAngle;
+            doorSo.ApplyModifiedPropertiesWithoutUndo();
+
+            var lockSo = new SerializedObject(door.GetComponent<Lockable>());
+            lockSo.FindProperty("_isLocked").boolValue = true;
+            lockSo.FindProperty("_requiredSkill").objectReferenceValue = skill;
+            lockSo.FindProperty("_keyItem").objectReferenceValue = null;
+            lockSo.ApplyModifiedPropertiesWithoutUndo();
+
+            var ownerSo = new SerializedObject(door.AddComponent<Ownership>());
+            ownerSo.FindProperty("_owner").objectReferenceValue = owner;
+            ownerSo.ApplyModifiedPropertiesWithoutUndo();
+
+            var saveable = door.GetComponent<SaveableObject>();
+            if (saveable == null) saveable = door.AddComponent<SaveableObject>(); // the prefab has none; scene doors add it
+            var saveSo = new SerializedObject(saveable);
+            saveSo.FindProperty(Game.Editor.Save.SaveableObjectValidator.SAVE_ID_PROPERTY).stringValue = BACK_DOOR_SAVE_ID;
+            saveSo.ApplyModifiedPropertiesWithoutUndo();
+
+            var latch = new GameObject(BACK_DOOR_LATCH) { layer = LayerMask.NameToLayer("Interactable") };
+            latch.transform.SetParent(root, false);
+            latch.transform.localPosition = facts.Latch;
+            latch.transform.localRotation = Quaternion.Euler(0f, facts.LatchYaw, 0f);
+            // A trigger (the focus scan finds triggers, like NPCs' interaction colliders): it blocks no one in the doorway.
+            var latchCollider = latch.AddComponent<BoxCollider>();
+            latchCollider.size = LatchSize + new Vector3(0f, 0.04f, 0.04f);   // a little larger than the bar, easier to focus
+            latchCollider.isTrigger = true;
+            latch.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            var latchSo = new SerializedObject(latch.AddComponent<DoorLatch>());
+            latchSo.FindProperty("_door").objectReferenceValue = door.GetComponent<DoorInteractable>();
+            latchSo.ApplyModifiedPropertiesWithoutUndo();
+
+            GameObject bar = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            bar.name = "Bar";
+            Object.DestroyImmediate(bar.GetComponent<Collider>());
+            bar.transform.SetParent(latch.transform, false);
+            bar.transform.localScale = LatchSize;
+            bar.GetComponent<MeshRenderer>().sharedMaterial = latchMaterial;
         }
 
         // ----------------------------------------------------------------------------------- scene

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Cook_TamSent
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: He did, and he spoke well of you. Though you'd already found your own way to my door, hadn't you? A man who sends me good people is worth his bread, and one who finds me on his own is worth a little more. Sit down whenever you like, friend.
+  nextNode: {fileID: 0}
+  _id: 89993d4e74c73e846bb3ea021556b148

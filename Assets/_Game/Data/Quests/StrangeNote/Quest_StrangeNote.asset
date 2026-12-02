@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_StrangeNote
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: StrangeNote
+  title: Strange Note
+  description: 'I found a note in a chest in the canteen store: "If you read this, come see me. Aldric." Do I mention the note to Aldric, the camp''s cook?'
+  startPart:
+    fact: {fileID: 11400000, guid: 0db9bdc9474aa184d89294fe3b3b6e2a, type: 2}
+    entry: I took a note from a chest in the canteen store. Aldric wants to see whoever reads it.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
+    entry: I told Aldric about his note. He has a use for quick hands, and he's willing to teach me.
+  failedParts:
+  - fact: {fileID: 11400000, guid: 5d8dd24d8ae0bee4a91ac3264c98cfe5, type: 2}
+    entry: Aldric is dead. Whatever he wanted from me, I'll never know.
+  steps: []
+  notes: []

@@ -66,6 +66,7 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 |----------|---------|---------|
 | Intro | first meeting | "Who are you?" |
 | FreeTime / ThiefSide | after the intro | Brush-off, or the thief-side reveal once Tam has referred the player |
+| Note / NoteTrusted | after the intro, once the player took his note from the store chest | Quest `StrangeNote`: he reveals his trade (or, if Tam already sent the player, says he already trusts them), then the beers: a gift of goodwill |
 | Teach | after the reveal | +1 Dexterity, Beginner / Expert Lockpicking and Pickpocketing |
 
 ---
@@ -73,6 +74,6 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 ## Open Threads
 
 - Lockpicking / pickpocket introduction quest and the thieves' questline (start: `DialogueFact_Cook_ThiefSide_Revealed`)
-- More roads to the reveal besides Tam's referral
+- More roads to the reveal besides Tam's referral and the note in the store chest (`StrangeNote`)
 - Cellar secret — what is actually down there?
 - Prior debts — who does Aldric owe, and could they become a quest hook?

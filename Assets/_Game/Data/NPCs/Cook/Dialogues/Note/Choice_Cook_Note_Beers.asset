@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Cook_Note_Beers
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: 'And about the beers: if you took some, consider them a gift of goodwill.'
+  nextNode: {fileID: 0}
+  _id: b744864dbd8711748a542cae731b990e
+  choices:
+  - text: I did not take the beers.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 01bdad42b6facc84f9fd7285fa4d19a0, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: a6de423205e4bec47a2eabd8f35ef81c, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+  - text: I'll make good use of them.
+    requiredMemory: {fileID: 11400000, guid: 9d973eb132781c14f843a45dc0067532, type: 2}
+    nextNode: {fileID: 11400000, guid: a9fd0f43b2a38274dbdac8f8c3e1d1b7, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: a6de423205e4bec47a2eabd8f35ef81c, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}

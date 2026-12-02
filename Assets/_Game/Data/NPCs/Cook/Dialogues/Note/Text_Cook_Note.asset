@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Cook_Note
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Did I write that? A chest that isn't yours, in a room that isn't yours, and here you stand telling me about it. Most folk would keep very quiet about a find like that. You didn't. Now why is that, I wonder?
+  nextNode: {fileID: 11400000, guid: 0dd1846aa5646e9489a5c772b4b3313e, type: 2}
+  _id: 84edc73a82e8d6e43ab90d34eae1a253

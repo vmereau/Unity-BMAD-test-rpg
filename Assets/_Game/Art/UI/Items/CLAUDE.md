@@ -96,6 +96,7 @@ avoiding the *banned words* of `Art/ART_DIRECTION.md` (magic items get a physica
 | Key on a thong (`Key_WarehouseCellar`) | `an aged iron key with an oval bow, threaded on a looped dark leather thong` |
 | Slate (`Item_DockTally`) | `a small dark slate board in a worn wooden frame, covered in smudged white chalk tally strokes` |
 | Bundle (`Item_GangBundle`) | `a heavy bundle wrapped in dark waxed oilcloth, tied tight with rope in a cross` |
+| Note (`Item_AldricsNote`, nano-banana) | `a small scrap of rough yellowed paper folded twice into a narrow packet, unsealed, one corner torn, a few short lines of faded brown ink scrawl showing on the outer fold, a faint grease thumbprint` (came out a saturated yellow, thick as a block, with invented lettering: drop "thumbprint" and "scrawl" on a retry) |
 
 Each key gets its own `{ITEM}` from its description (size, bow shape, finish) so keys don't read alike. A wax seal
 prompt with "a plain stamped mark" gave a cross on the seal (`Item_CompanyNotice_Icon`): name the mark if it matters.

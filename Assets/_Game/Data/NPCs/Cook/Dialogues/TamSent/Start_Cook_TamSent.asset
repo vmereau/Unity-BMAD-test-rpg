@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_Cook_TamSent
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: Tam sent me. He said you'd hear about me from him.
+  nextNode: {fileID: 11400000, guid: 89993d4e74c73e846bb3ea021556b148, type: 2}
+  _id: 59cd2135bb3bf6649939e6e6be883c3f
+  dialogueFact: {fileID: 11400000, guid: faeac1d523d553b4c97a39bdde1a1a4d, type: 2}

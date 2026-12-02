@@ -24,11 +24,14 @@ namespace Tests.EditMode
         private static readonly Vector3 Away = new Vector3(0f, 5000f, 0f);
         private static readonly string[] Walks = { "Floor", "Step_Kitchen", "Step_Delivery" };
 
-        // Doorways, from the parts file's anchors (from, to, head, the wall's line); true = the wall runs along x.
-        private static readonly (string anchor, bool alongX)[] Doors =
+        // Doorways, from the parts file's anchors (from, to, head, the wall's line); true = the wall runs along x. The
+        // last field names a door that may stand in the opening (the store's back door, shut and locked).
+        private static readonly (string anchor, bool alongX, string door)[] Doors =
         {
-            ("kitchenDoor", true), ("innerDoor", true), ("deliveryDoor", false),
+            ("kitchenDoor", true, null), ("innerDoor", true, null), ("deliveryDoor", false, BACK_DOOR),
         };
+        private const string BACK_DOOR = "StoreBackDoor";
+        private const string EXPERT_LOCKPICKING = "Assets/_Game/Data/Skills/Lockpicking/Skill_Expert_Lockpicking.asset";
 
         private GameObject _instance;
         private JObject _anchors;
@@ -67,7 +70,7 @@ namespace Tests.EditMode
         [Test]
         public void Doorways_AreClear_AMetreWideAndHeadHigh()
         {
-            foreach ((string anchor, bool alongX) in Doors)
+            foreach ((string anchor, bool alongX, string allowedDoor) in Doors)
             {
                 float[] door = Floats(anchor);   // from, to, head, line
                 Assert.GreaterOrEqual(door[1] - door[0], MIN_DOOR - 0.001f, anchor + " width");
@@ -76,8 +79,39 @@ namespace Tests.EditMode
                 float mid = (door[0] + door[1]) * 0.5f, halfWidth = (door[1] - door[0]) * 0.5f - SKIN, halfHeight = (door[2] - 0.05f - SKIN) * 0.5f;
                 var centre = Away + (alongX ? new Vector3(mid, 0.05f + halfHeight, door[3]) : new Vector3(door[3], 0.05f + halfHeight, mid));
                 var half = alongX ? new Vector3(halfWidth, halfHeight, 0.2f) : new Vector3(0.2f, halfHeight, halfWidth);
-                CollectionAssert.IsEmpty(Blockers(centre, half), anchor);
+                CollectionAssert.IsEmpty(Blockers(centre, half, allowedDoor), anchor);
             }
+        }
+
+        [Test]
+        public void BackDoor_IsLockedWithNoKey_OwnedByTheCook_AndLatchedFromTheStore()
+        {
+            Transform door = _instance.transform.Find(BACK_DOOR);
+            Assert.IsNotNull(door, BACK_DOOR);
+            var lockable = door.GetComponent<Lockable>();
+            Assert.IsNotNull(lockable);
+            Assert.IsTrue(lockable.IsLocked, "locked");
+            Assert.IsNull(lockable.KeyItem, "no key: nothing to pickpocket");
+            var skill = AssetDatabase.LoadAssetAtPath<Game.Progression.SkillSO>(EXPERT_LOCKPICKING);
+            Assert.IsNotNull(skill);
+            Assert.AreEqual(skill.skillId, lockable.RequiredSkillId, "picked at Expert Lockpicking");
+            var owner = new SerializedObject(door.GetComponent<Ownership>()).FindProperty("_owner").objectReferenceValue;
+            Assert.IsNotNull(owner);
+            Assert.AreEqual("NPC_Cook", owner.name);
+            Assert.IsFalse(string.IsNullOrEmpty(new SerializedObject(door.GetComponent<SaveableObject>()).FindProperty("_saveId").stringValue), "fixed save id");
+
+            // Closed, the leaf covers the opening: its collider spans the doorway along z.
+            float[] opening = Floats("deliveryDoor");
+            Bounds leaf = door.Find("Visual").GetComponent<BoxCollider>().bounds;
+            Assert.LessOrEqual(leaf.min.z - Away.z, opening[0] + 0.1f, "south edge");
+            Assert.GreaterOrEqual(leaf.max.z - Away.z, opening[1] - 0.1f, "north edge");
+
+            DoorLatch latch = _instance.GetComponentInChildren<DoorLatch>(true);
+            Assert.IsNotNull(latch);
+            Assert.AreEqual(door.GetComponent<DoorInteractable>(), new SerializedObject(latch).FindProperty("_door").objectReferenceValue);
+            Vector3 inside = Away + new Vector3(-1.5f, 1f, (opening[0] + opening[1]) * 0.5f), alley = Away + new Vector3(-3.5f, 1f, (opening[0] + opening[1]) * 0.5f);
+            Assert.IsTrue(DoorLatch.IsOnLatchSide(latch.transform.position, latch.transform.forward, inside), "the store's side lifts the latch");
+            Assert.IsFalse(DoorLatch.IsOnLatchSide(latch.transform.position, latch.transform.forward, alley), "the alley's side does not");
         }
 
         [Test]
@@ -149,12 +183,14 @@ namespace Tests.EditMode
             return values;
         }
 
-        private List<string> Blockers(Vector3 centre, Vector3 half)
+        private List<string> Blockers(Vector3 centre, Vector3 half, string allowedDoor = null)
         {
             var found = new List<string>();
+            Transform door = allowedDoor == null ? null : _instance.transform.Find(allowedDoor);
             foreach (Collider collider in Physics.OverlapBox(centre, half, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
             {
                 if (!collider.transform.IsChildOf(_instance.transform)) continue;
+                if (door != null && collider.transform.IsChildOf(door)) continue;
                 if (collider.transform.parent == _instance.transform && System.Array.IndexOf(Walks, collider.name) >= 0) continue;
                 found.Add($"{collider.transform.parent.name}/{collider.name}");
             }

@@ -42,7 +42,13 @@ EAVE_OVERHANG, GABLE_OVERHANG = 0.35, 0.4
 HATCH = (-1.4, 0.8, 0.95, 2.0)       # east wall: z from, z to, sill, head
 KITCHEN_DOOR = (0.75, 1.85, 2.1)     # south gable: x from, x to, head
 INNER_DOOR = (1.15, 2.15, 2.1)       # partition
-DELIVERY_DOOR = (2.0, 3.6, 2.2)      # west wall: z from, z to, head
+# west wall, the store's back door: z from, z to, head. The game's door prefab hangs in it (its leaf is 1.1 m wide,
+# stretched to BACK_DOOR_SCALE_Y), locked, with a latch inside (CookhouseBuilder, spec StrangeNote)
+DELIVERY_DOOR = (2.23, 3.37, 2.14)
+BACK_DOOR_SCALE_Y = 1.06
+# the wall as it stood before (a 1.6 m doorway, two leaves standing open): still drawn into meshes nobody keeps, so the
+# shared random stream, and with it every later piece, stays as it was (west_wall)
+OLD_DELIVERY_DOOR = (2.0, 3.6, 2.2)
 PORCH_DEPTH = 3.0                    # lean-to south of the kitchen
 PORCH_HIGH, PORCH_LOW = 2.55, 2.2    # underside of its boards at the wall and at the posts: under the main roof's eave line
 MESS = (4.25, 10.25, -10.0, -5.5)    # mess shelter: min x, max x, min z (palisade side), max z
@@ -58,7 +64,8 @@ INNER = POST                         # footprint line to the boards' outer face
 PLATE = 0.16
 TAN, COS, SIN = math.tan(PITCH), math.cos(PITCH), math.sin(PITCH)
 EAST_POSTS = (-4.4, -2.9, -1.5, 0.9, 2.7, 4.4)
-WEST_POSTS = (-4.4, -2.6, -0.8, 0.9, 1.9, 3.7, 4.4)
+WEST_POSTS = (-4.4, -2.6, -0.8, 0.9, 2.13, 3.47, 4.4)   # the back door's jambs at 2.13 / 3.47
+OLD_WEST_POSTS = (-4.4, -2.6, -0.8, 0.9, 1.9, 3.7, 4.4)
 SOUTH_POSTS = (-2.65, -1.0, 0.65, 1.95, 2.65)
 NORTH_POSTS = (-2.65, -0.9, 0.9, 2.65)
 PART_POSTS = (-2.65, 1.05, 2.25, 2.65)
@@ -83,6 +90,8 @@ class Cookhouse:
                       ("Frame", "Walls", "Floor", "Roof", "Doors", "Hearth", "Rubble", "Iron", "Furniture", "Shelters",
                        "Yard", "TableSet")}
         self.colliders, self.walk, self.lights, self.lanterns, self.anchors = [], [], [], [], {}
+        self.rng2 = random.Random(seed * 7 + 3)   # the west wall's own stream (west_wall)
+        self.back_door = None
 
     # -- parts file --------------------------------------------------------------------------------
     def collider(self, name, group, centre, size, euler=(0.0, 0.0, 0.0)):
@@ -183,10 +192,37 @@ class Cookhouse:
             # narrow enough to stay under the roof: at 0.85 m from the ridge the boards are 1.1 m above the plates
             self.box_collider(name + "_Gable", "Walls", p(a + 1.9, mid_c - WALL_BOX * 0.5, WALL), p(b - 1.9, mid_c + WALL_BOX * 0.5, WALL + 1.0))
 
+    def discarded(self, names, draw):
+        """Runs `draw` with the named parts swapped for meshes nobody keeps and no colliders recorded: the shared
+        random stream advances exactly as it did when that geometry was kept."""
+        kept_parts, kept_colliders = self.parts, self.colliders
+        self.parts = dict(kept_parts, **{n: Mesh(self.rng) for n in names})
+        self.colliders = []
+        try:
+            draw()
+        finally:
+            self.parts, self.colliders = kept_parts, kept_colliders
+
+    def west_wall(self):
+        """The west wall round the store's narrower back door, on its own random stream; the old wall is drawn and
+        dropped first, in its old place in the shared stream."""
+        self.discarded(("Frame", "Walls", "Rubble"), lambda: self.wall(
+            "Wall_West", False, -HX, -1, -HZ, HZ, OLD_WEST_POSTS, [(OLD_DELIVERY_DOOR[0], OLD_DELIVERY_DOOR[1], 0.0, OLD_DELIVERY_DOOR[2])]))
+        shared, meshes = self.rng, [self.parts[n] for n in ("Frame", "Walls", "Rubble")]
+        self.rng = self.rng2
+        for mesh in meshes:
+            mesh.rng = self.rng2
+        try:
+            self.wall("Wall_West", False, -HX, -1, -HZ, HZ, WEST_POSTS, [(DELIVERY_DOOR[0], DELIVERY_DOOR[1], 0.0, DELIVERY_DOOR[2])])
+        finally:
+            self.rng = shared
+            for mesh in meshes:
+                mesh.rng = shared
+
     def shell(self):
         frame = self.parts["Frame"]
         self.wall("Wall_East", False, HX, 1, -HZ, HZ, EAST_POSTS, [HATCH])
-        self.wall("Wall_West", False, -HX, -1, -HZ, HZ, WEST_POSTS, [(DELIVERY_DOOR[0], DELIVERY_DOOR[1], 0.0, DELIVERY_DOOR[2])])
+        self.west_wall()
         self.wall("Wall_South", True, -HZ, -1, -HX, HX, SOUTH_POSTS, [(KITCHEN_DOOR[0], KITCHEN_DOOR[1], 0.0, KITCHEN_DOOR[2])], gable=True)
         self.wall("Wall_North", True, HZ, 1, -HX, HX, NORTH_POSTS, gable=True)
         self.wall("Partition", True, PART_Z, -1, -HX, HX, PART_POSTS, [(INNER_DOOR[0], INNER_DOOR[1], 0.0, INNER_DOOR[2])],
@@ -323,12 +359,29 @@ class Cookhouse:
         along = swing(0.0, 8.0)
         self.leaf((INNER_DOOR[1] + 0.06, y0, PART_Z + POST + BOARD + 0.02), along, face(along), INNER_DOOR[1] - INNER_DOOR[0], INNER_DOOR[2] - 0.06,
                   name="Leaf_Store")
-        # delivery door: two leaves standing open against the west wall
-        half = (DELIVERY_DOOR[1] - DELIVERY_DOOR[0]) * 0.5
-        along = swing(180.0, 14.0)
-        self.leaf((-HX - 0.03, y0, DELIVERY_DOOR[0]), along, face(along), half, DELIVERY_DOOR[2] - 0.06, planks=4, name="Leaf_Delivery_S")
-        along = swing(0.0, -14.0)
-        self.leaf((-HX - 0.03, y0, DELIVERY_DOOR[1]), along, face(along), half, DELIVERY_DOOR[2] - 0.06, planks=4, name="Leaf_Delivery_N")
+        # delivery door: the two open leaves it had are drawn and dropped (stream kept); the store's back door is now the
+        # game's door prefab, placed by CookhouseBuilder from `backDoor`: hinged on the south jamb in the middle of the
+        # wall (closed, it covers the opening; open, it swings into the store along the jamb, clear of the barrels),
+        # and a latch bar on the inner face of the north jamb, facing into the store
+        def old_leaves():
+            half = (OLD_DELIVERY_DOOR[1] - OLD_DELIVERY_DOOR[0]) * 0.5
+            along = swing(180.0, 14.0)
+            self.leaf((-HX - 0.03, y0, OLD_DELIVERY_DOOR[0]), along, face(along), half, OLD_DELIVERY_DOOR[2] - 0.06, planks=4)
+            along = swing(0.0, -14.0)
+            self.leaf((-HX - 0.03, y0, OLD_DELIVERY_DOOR[1]), along, face(along), half, OLD_DELIVERY_DOOR[2] - 0.06, planks=4)
+
+        self.discarded(("Doors", "Iron"), old_leaves)
+        self.back_door = {
+            # the prefab's leaf runs along its +x from the hinge: yaw 270 lays it along +z; 4 cm in from the south jamb
+            # so the open leaf only grazes the jamb post
+            "position": [round(-HX + POST * 0.5, 3), 0.0, round(DELIVERY_DOOR[0] + 0.04, 3)],
+            "yaw": 270.0, "scaleY": BACK_DOOR_SCALE_Y, "openAngle": 90.0,
+            "opening": [DELIVERY_DOOR[0], DELIVERY_DOOR[1], DELIVERY_DOOR[2]],
+            # the latch: its +z faces into the store (yaw 90), a 0.3 m bar on the north jamb reaching 5 cm over the
+            # closed leaf's free edge (so the opening leaf barely grazes it), touching the leaf's inner face (x -2.575)
+            # and sunk 2 cm into the jamb's boards
+            "latch": [round(-HX + INNER + 0.015, 3), 1.1, round(DELIVERY_DOOR[1] + 0.1, 3)], "latchYaw": 90.0,
+        }
 
         # serving hatch: counter through the wall, shutter hinged at the head and propped open like an awning
         z0, z1, sill, head = HATCH
@@ -614,7 +667,8 @@ class Cookhouse:
             yard.log((x, ground - 0.3, FENCE_Z), (x, ground + 1.75, FENCE_Z), 0.07, FRAME, sides=8, rings=4)
             self.box_collider("GatePost_%d" % i, "Fence", (x - 0.07, ground, FENCE_Z - 0.07), (x + 0.07, ground + 1.75, FENCE_Z + 0.07))
         # two leaves standing open: the west one into the alley, along the huts (the lane's ground rises north of
-        # the fence and would bury it), the east one out toward the lane, clear of the delivery door's leaves
+        # the fence and would bury it), the east one out toward the lane (it once had to clear the delivery door's
+        # open leaves)
         panel(a + 0.52, a + 0.52 + gate, hinge=a + 0.45, swing=math.radians(-100.0), name="Gate_W")
         panel(b - 0.52 - gate, b - 0.52, hinge=b - 0.45, swing=math.radians(-82.0), name="Gate_E")
         # fish rack at the far end of the alley
@@ -681,7 +735,7 @@ def main():
     parts = {"centre": list(CENTRE), "floorAboveGround": GROUND, "triangles": triangles,
              "total": sum(triangles.values()) + triangles["TableSet"] * (len(TABLES) - 1),
              "objects": list(house.parts), "walk": house.walk, "colliders": house.colliders, "lanterns": house.lanterns,
-             "lights": house.lights, "tables": tables, "anchors": house.anchors}
+             "lights": house.lights, "tables": tables, "anchors": house.anchors, "backDoor": house.back_door}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

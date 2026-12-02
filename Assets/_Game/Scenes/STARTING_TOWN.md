@@ -451,9 +451,12 @@ contract, pipeline and what a rerun discards: `Prefabs/World/Cookhouse/CLAUDE.md
 
 - **Cookhouse** x −18.5..−13, z 15.5..24.5, long side to the square. Kitchen in the south (door in the south gable,
   into the porch; serving hatch in the east wall, z 18.6..20.8), store in the north (inner door in the partition at
-  z 20.8..21, delivery door in the west wall, z 22..23.6). The store is `RestrictedAreas/RA_CookhouseStore`; the
-  kitchen, porch, mess and alley are free to enter. `Canteen/StoreChest` (Aldric's, 3 beers) stands against the
-  store's east wall at (−13.7, 22.9), north of the inner door: hand-placed, the place command leaves it alone.
+  z 20.8..21, back door in the west wall, z 22.23..23.37). The store is `RestrictedAreas/RA_CookhouseStore`; the
+  kitchen, porch, mess and alley are free to enter. The back door (`Cookhouse/StoreBackDoor`, part of the prefab) is
+  locked with no key: Expert Lockpicking from the alley, a latch from inside (StrangeNote), so the way in is through
+  the kitchen past Tob. `Canteen/StoreChest` (Aldric's: 3 beers and `Item_AldricsNote`, two `ContainerTakeFact`s →
+  `WorldFact_Cook_NoteTaken` / `WorldFact_Cook_StoreBeerTaken`) stands against the store's east wall at (−13.7, 22.9),
+  north of the inner door: hand-placed, the place command leaves it alone.
 - **The north end is fixed by the arrival sight lane** (6 m wide, post → `arrival-gate`): its south edge is at z 26.0
   over x −13 and z 27.4 over x −18.5. Nothing taller than the alley's fence (z 25) may stand north of the building.
 - **Cook porch** z 12.5..15.5: `CookingStation_Fireplace` (the tripod and cauldron) at (−16.6, 0, 13.9), open to the

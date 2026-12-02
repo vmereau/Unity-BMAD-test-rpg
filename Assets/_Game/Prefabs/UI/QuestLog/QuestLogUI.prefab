@@ -1116,6 +1116,7 @@ MonoBehaviour:
   _acceptedSectionLabel: Quest accepted
   _completedSectionLabel: Quest completed
   _failedSectionLabel: Quest failed
+  _notesSectionLabel: Notes
   _inProgressColor: {r: 0.722, g: 0.663, b: 0.533, a: 1}
   _completedColor: {r: 0.478, g: 0.529, b: 0.357, a: 1}
   _failedColor: {r: 0.651, g: 0.29, b: 0.243, a: 1}
@@ -1464,6 +1465,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b93d4ba92691e56438e8f8a7f757f228, type: 2}
   - {fileID: 11400000, guid: 0dfb4360219d5b74bbc770454b63140e, type: 2}
   - {fileID: 11400000, guid: 4eb8c22c35d337d4ca2a3967d2a1ed4c, type: 2}
+  - {fileID: 11400000, guid: d3ea0a5c6e19bfe459c1b22531b2c162, type: 2}
   _listPanel: {fileID: 1334935607466577709}
   _infoPanel: {fileID: 1052129274159568305}
   _onQuestStarted: {fileID: 11400000, guid: 67aad4bc5c2e30b4aaed68fd09a6b30e, type: 2}
