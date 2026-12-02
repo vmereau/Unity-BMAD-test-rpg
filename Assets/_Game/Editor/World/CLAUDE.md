@@ -12,6 +12,8 @@
 |--------------------------|-------|--------|
 | `Build Area 1 Terrain` | `Area1TerrainBuilder` (+ `Area1TerrainMath`, `Area1TerrainSculpt`) | `StartingTownTerrain.asset`: sculpt, paint, forest |
 | `Capture Area 1 Terrain Sculpt` | `Area1TerrainSculpt` | `docs/World/Areas/area-001/terrain-sculpt.bin` |
+| `Paint Area 1 Camp Ground` | `CampGroundPainter` (+ `CampGroundRules`, `CampGroundEdits`) | Live terrain: the 8-layer set, paint and grass in the zones of `camp-ground.json`, and `camp-ground-edits.bin` (see **Camp ground**); also run at the end of every terrain build |
+| `Capture Area 1 Camp Ground Hand Edits` | `CampGroundPainter` | `docs/World/Areas/area-001/camp-ground-edits.bin`: hand paint and grass changes in the zones |
 | `Build Area 1 Camp Edge` | `Area1BlockoutBuilder` (+ `PalisadeMesh`, `PalisadeKit`, `BrokenStretchBuilder`, `BrokenStretchLayout`) | `Area1_Blockout/CampEdge` only, and the wall meshes in `Art/Environment/Camp/Generated/Palisade.asset` |
 | `Sink Area 1 Broken Stretch Ground` | `BrokenStretchBuilder` | Live terrain: a 0.3 m hollow and bare-earth paint outside the broken stretch (one-time; see **Broken stretch**) |
 | `Build Area 1 Sites` | `Area1SitesBuilder` (+ `Area1CampInterior`, `Area1TentCamp`, `Area1Stoneworks`, `Area1Timberworks`, `Area1Garrison`, `Area1Farm`, `Area1RemoteSites`, `Area1Worker*`) | The site roots under `Area1_Blockout` (see **Ownership**) |
@@ -35,7 +37,8 @@ Sites, river, lake, ford, roads and site features are read from `docs/World/Area
 
 ## Run order
 
-**Terrain → (capture first if you sculpted) → Camp Edge → Sites → rebake the NavMesh.**
+**Terrain → (capture first if you sculpted) → Camp Edge → Sites → rebake the NavMesh.** The terrain run paints the camp
+ground against the scene as it stands: if Sites then moved anything in its zones, run `Paint Area 1 Camp Ground` last.
 
 - Re-run Camp Edge after any terrain re-run, because panels follow the ground; re-run Sites after any terrain re-run,
   because heights (e.g. the quarry blocker) come from the ground. Then rebake.
@@ -97,6 +100,41 @@ asset's internal name stale). The `.meta` GUID then changes in git, which is exp
 - **Every door cuts its doorway:** `Door Base/NavCut` (Not Walkable volume over the closed leaf). NPCs cross a doorway only
   by the runtime `NavMeshLink` that `DoorNavLink` builds (`Scripts/World/INTERACTION.md` → NPCs and doors). A door whose
   doorway can't be probed (no NavMesh within 1.6 m on one side) warns at play, and needs authored ends / via points.
+
+### Camp ground
+
+`spec-area-1-camp-ground-pass` (look: `Art/Environment/Camp/GROUND_CONCEPTS.md`). The terrain has **8 layers**, in
+`CampGroundRules` order: own copies of Grass, Mud, Road (packed earth), Cobble with fixed mask maps, the Hivemind Rock,
+then Trodden, WetMud, Stony (CC0; `Art/TerrainLayers/Textures/README.md`). The terrain tool takes the set from
+`CampGroundPainter.LayerPaths` and paints only the first five; the painter owns the last three.
+
+- **Zones, worn lines, wet / stony spots, grass counts** live in `docs/World/Areas/area-001/camp-ground.json` (not in
+  `layout.json`: the planner would drop them). Outside the zones nothing changes. Edit the file, then run
+  `Paint Area 1 Camp Ground`. A broken file, layer or grass prefab changes nothing and logs what is wrong.
+- **Scene measures:** walls are colliders standing in the band 0.6–1.4 m over the ground (fire stones and benches are not); a cell
+  with a collider over it (hut roofs, floors, the ramp) is bare damp earth with no grass; low small renderers (beds,
+  boards) block grass. Characters, `NPCs`, `Enemies`, `ArrivalSequence`, `RestrictedAreas` are ignored. Moving a hut
+  or prop needs a repaint for the grass to follow.
+- **Grass** is three terrain details (instance count, `detailResolution` = alphamap 1024, one measure per cell): two
+  Hivemind olive clumps and `Art/Terrain/Details/GrassStraw.prefab` (the LOD1 mesh of `SM_WildGrass_L_01`, rotated
+  upright: a detail prototype can't use a LOD group or a child's transform). About 1,200 clumps, 90k triangles.
+- **Grass** belongs to the painter: it refuses when the terrain has other detail prototypes or another detail
+  resolution, and writes only the zones' window, so nothing else is touched.
+- **Hand edits:** paint or grass changed by hand in the zones is kept only once captured
+  (`Capture Area 1 Camp Ground Hand Edits` → `camp-ground-edits.bin`; a stored cell wins over the rules). The file also
+  holds the window's **base** (the paint before the pass: zone edges blend over it, and cells that leave the window when
+  a zone shrinks get it back), **what the rules painted last time** (a capture diffs the live terrain against that, so a
+  changed data file or a moved hut is never taken for a hand edit) and the hash of the last paint.
+  `Paint Area 1 Camp Ground` and `Build Area 1 Terrain` **refuse while the zones have uncaptured edits**, like the height
+  sculpt check. Change the data file or move things, then paint, then hand-edit, then capture.
+- **A missing `camp-ground-edits.bin` on a painted terrain** is refused: restore the file from git, or run a terrain
+  build to start from fresh paint (hand edits are then lost).
+- **A terrain run** checks the painter's inputs before it writes anything, repaints the base from the source asset, then
+  repaints the zones over it and puts captured edits back: two runs in a row give identical zones and grass. If the
+  paint still fails late, the window's current paint becomes the base so the next Paint isn't blocked.
+- **Restoring hand-painted camp ground after a terrain run** (below): leave the camp ground window alone, the painter
+  owns it (window in `camp-ground-edits.bin`, about x −18..55, z 23..75); and widen a 5-layer saved alphamap to 8
+  layers before putting samples back.
 
 ### Hand-painted camp ground
 
@@ -381,7 +419,8 @@ Site facts for all of them: `Scenes/STARTING_TOWN.md` → Mafia buildings / Home
 
 ## Checklist — before / after an Area 1 tool run
 
-1. Capture the terrain sculpt if you sculpted (and before changing `fight-pit` / `FightPit.Offset`).
+1. Capture the terrain sculpt if you sculpted (and before changing `fight-pit` / `FightPit.Offset`), and the camp ground
+   hand edits if you painted in its zones.
 2. Save the alphamap if the run touches hand-painted camp ground.
 3. Move any art out of a tool-owned root (or save it as a hand edit) — the run replaces the root with no undo.
 4. Keep `settlement-hand-owned.enabled` on.

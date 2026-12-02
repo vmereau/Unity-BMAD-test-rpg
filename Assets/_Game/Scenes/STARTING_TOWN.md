@@ -6,6 +6,9 @@
 
 NPC day/night spots and routines of the StartingTown cast: `Scripts/AI/NPC/CLAUDE.md` → StartingTown routine cast.
 
+Ground of the starting corner and the docks (terrain layers, worn paths, wet spots, grass; hand edits must be captured):
+`Editor/World/CLAUDE.md` → Camp ground, data in `docs/World/Areas/area-001/camp-ground.json`.
+
 ---
 
 ## Hand-owned scene roots

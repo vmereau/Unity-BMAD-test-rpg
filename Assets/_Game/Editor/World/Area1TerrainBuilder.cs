@@ -23,7 +23,6 @@ namespace Game.Editor.World
 
         private const string TERRAIN_ASSET = "Assets/_Game/Art/Terrain/StartingTownTerrain.asset";
         private const string SOURCE_ASSET = "Assets/_Game/Art/Terrain/StartingTownTerrain_Source.asset";
-        private const string ROCK_LAYER = "Assets/Hivemind/CastleOfEternalMists/HDRP(Default)/Art/Terrain/TL_RockyCliff.terrainlayer";
         private const string TREE_FOLDER = "Assets/Hivemind/HDRP(Default)/MedievalFantasyVillage/Art/Prefabs/";
         private static readonly string[] TreePrefabs = { "SM_EuropeanBeech_L_02", "SM_EuropeanBeech_L_03", "SM_EuropeanBeech_XL_01" };
         private static readonly float[] TreeShare = { 0.3f, 0.65f, 1f };
@@ -98,7 +97,8 @@ namespace Game.Editor.World
         private const string DELIVERY_ROAD = "delivery-road";
         private const string PATH_PREFIX = "path-";
 
-        private enum Layer { Grass, Mud, Road, Cobble, Rock, Count }
+        // The last three are painted only by CampGroundPainter (same order as CampGroundRules); this tool leaves them at 0.
+        private enum Layer { Grass, Mud, Road, Cobble, Rock, Trodden, WetMud, Stony, Count }
         internal const int MUD_LAYER = (int)Layer.Mud;   // for tools that paint the live terrain
 
         private readonly struct Shape
@@ -223,10 +223,14 @@ namespace Game.Editor.World
             }
 
             GameObject[] prefabs = TreePrefabs.Select(n => AssetDatabase.LoadAssetAtPath<GameObject>(TREE_FOLDER + n + ".prefab")).ToArray();
-            TerrainLayer rock = AssetDatabase.LoadAssetAtPath<TerrainLayer>(ROCK_LAYER);
-            if (prefabs.Any(p => p == null) || rock == null)
+            if (prefabs.Any(p => p == null))
             {
-                GameLog.Error(TAG, "Tree prefab or rock layer missing; nothing changed.");
+                GameLog.Error(TAG, "Tree prefab missing; nothing changed.");
+                return;
+            }
+            if (!CampGroundPainter.TryLoadLayers(out TerrainLayer[] terrainLayers, out string layerProblem))
+            {
+                GameLog.Error(TAG, $"{layerProblem}; nothing changed.");
                 return;
             }
 
@@ -257,6 +261,18 @@ namespace Game.Editor.World
                 return;
             }
 
+            if (rerun && CampGroundPainter.HasUncapturedEdits(terrain, out string editsProblem))
+            {
+                GameLog.Error(TAG, $"{editsProblem}; nothing changed.");
+                return;
+            }
+            // Everything the camp ground's paint needs, checked now: once the heights are written it is too late to refuse.
+            if (!CampGroundPainter.TryValidateForTerrainRun(terrain, out string groundInputProblem))
+            {
+                GameLog.Error(TAG, $"Camp ground: {groundInputProblem}; nothing changed.");
+                return;
+            }
+
             float[,] heights = SculptHeights(layout, source, out float[,] roadDistance, out float[,] protect);
             sculpt?.Apply(heights);
             float[,,] alpha = Paint(layout, source, heights, roadDistance, protect);
@@ -278,8 +294,8 @@ namespace Game.Editor.World
             GangHouseBuilder.CutBasementHole(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             data.SetHoles(0, 0, holes);
 
-            TerrainLayer[] layers = source.terrainLayers;
-            data.terrainLayers = new[] { layers[0], layers[1], layers[2], layers[3], rock };
+            // The camp's own copies of the source's four layers (fixed masks) plus rock and the camp ground's three.
+            data.terrainLayers = terrainLayers;
             data.SetAlphamaps(0, 0, alpha);
 
             data.treePrototypes = prefabs.Select(p => new TreePrototype { prefab = p }).ToArray();
@@ -288,6 +304,11 @@ namespace Game.Editor.World
             terrain.transform.position = new Vector3(-TERRAIN_SIZE * 0.5f, TERRAIN_Y, -TERRAIN_SIZE * 0.5f);
             terrain.treeDistance = 800f;
             terrain.Flush();
+
+            // The ground of the starting corner and the docks: repainted on every run, so a run never loses it.
+            // This run's paint is the camp ground's new base; hand edits captured in camp-ground-edits.bin go back on top.
+            if (!CampGroundPainter.TryPaint(terrain, out string groundProblem, fromTerrainRun: true))
+                GameLog.Error(TAG, $"Camp ground not painted ({groundProblem}); run Tools/World/Paint Area 1 Camp Ground once it is fixed.");
 
             EditorUtility.SetDirty(data);
             EditorUtility.SetDirty(terrain);

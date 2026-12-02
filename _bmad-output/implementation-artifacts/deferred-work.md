@@ -1925,3 +1925,21 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   StatBased row: Aldric's Dexterity, Edric's Strength).
 - **Tam refers the player to a dead Aldric.** `Text_BeatenWorker_StashReported_2` always plays; nothing checks
   `KilledFact` of the Cook. Minor: a dead-Aldric variant or a `requiredMemory` split.
+
+## From spec-area-1-camp-ground-pass (2026-12-02)
+
+- **Camp ground clutter (next spec, agreed with Valentin).** Small stones, pebbles and rubble at cliff feet, in the
+  collapsed passage (broken stretch), on the quay shelf and in the dock gateway, plus wood chips and bark by cut wood,
+  straw by goods and walls, ash and charcoal round fires. Scatter kit stones (`CastleOfEternalMists` `SM_Stone_Small_A_*`,
+  `SM_Debris_*`) by the same zones and measures as `CampGroundPainter`, with its own hand-edit story.
+- **Ground decals.** Cart ruts on the quay shelf (G4), puddle rims, ash rings, boot prints: the 1 m alphamap can't draw
+  them. Needs the URP Decal renderer feature (off today) and a few decal textures.
+- **A terrain run moves heights by rounding.** Two `Build Area 1 Terrain` runs on the captured sculpt changed the height
+  hash once (1205428661 → 368182329), then held it: the documented whole-centimetre rounding. Camp Edge and Sites then
+  need a rerun even when nothing was sculpted.
+- **Unused broken layers in `Art/TerrainLayers/`.** `Grass`, `Dirt`, `Cobblestone.terrainlayer` point at texture GUIDs
+  that don't exist (`abc0000…`). Nothing uses them; delete or repoint.
+- **Grass lattice from above.** On open grass (dock bank) the clumps still line up on the 1 m detail grid seen from
+  high up (G6). A higher detail resolution or clump meshes with more spread would hide it.
+- **Camp ground beyond the two corners.** The rest of Area 1 (forest floor, quarry, fields, canteen, guard post) keeps
+  the old paint and has no grass; extend `camp-ground.json` zones as those areas leave blockout.
