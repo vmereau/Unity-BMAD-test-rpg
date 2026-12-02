@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Cook_Intro
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Aldric Sorn, and this is my canteen, for whatever a cookhouse and a few benches are worth. I'm the cook on paper, but Tob back there does most of the real work at the pots, and I've learned not to get in his way.
+  nextNode: {fileID: 11400000, guid: 7c3215f60c800934f98b47a8b66f65e3, type: 2}
+  _id: 607d5dbb315426b4ab5ec2861c84d131

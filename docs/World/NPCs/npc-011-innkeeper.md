@@ -45,7 +45,8 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 
 | NPC | Relationship |
 |-----|-------------|
-| (fill as known) | |
+| npc-002 (Tam) | Secret accomplice: scouts and tests newcomers, sends the worthy ones. Nobody knows they work together. |
+| Tob (kitchen hand) | Does most of the cooking; loyal, discreet about Aldric's affairs. |
 
 ---
 
@@ -53,7 +54,9 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 
 | Condition | Change |
 |-----------|--------|
-| (fill as known) | |
+| First meeting | Only "Who are you?": he introduces himself (cook on paper, Tob cooks, he pours and serves). Then the shop and quest topics open |
+| Asked "What else do you do?", not referred | Polite brush-off: go chat with someone who has more time, unless you're buying |
+| Referred by Tam (stash report) | He drops the act: locks, pockets, the things people keep. Teaching opens (+1 Dexterity, lockpicking, pickpocketing) and the thieves' questline starts from here (designed later) |
 
 ---
 
@@ -61,12 +64,15 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
-| Lockpicking | always-active | Teaches beginner lockpicking for a fee |
+| Intro | first meeting | "Who are you?" |
+| FreeTime / ThiefSide | after the intro | Brush-off, or the thief-side reveal once Tam has referred the player |
+| Teach | after the reveal | +1 Dexterity, Beginner / Expert Lockpicking and Pickpocketing |
 
 ---
 
 ## Open Threads
 
-- Dialogue scripts not yet written beyond Lockpicking teaching chain
+- Lockpicking / pickpocket introduction quest and the thieves' questline (start: `DialogueFact_Cook_ThiefSide_Revealed`)
+- More roads to the reveal besides Tam's referral
 - Cellar secret — what is actually down there?
 - Prior debts — who does Aldric owe, and could they become a quest hook?

@@ -10,7 +10,7 @@
 |-------|-------|
 | **Name** | Tam |
 | **Nickname / Known As** | Tam |
-| **Profession** | Long-time laborer, social informant (npc-002) |
+| **Profession** | Long-time laborer, social informant (npc-002); secretly a thief and Aldric Sorn's (`Cook`) accomplice |
 | **Faction / Affiliation** | Unaffiliated |
 | **Location** | Player's Zone, by the campfire |
 | **Age** | Late 30s |
@@ -35,7 +35,7 @@
 | **Tone** | Soft, weary, friendly. Grateful for small kindness |
 | **Vocabulary** | Simple working words; talks about people more than places |
 | **Quirks** | Worries about the player before himself; plays down his own hurt with a small tired joke; never asks outright for help, he says what he'd be grateful for; hesitates (one "...") only when he is hurt |
-| **Taboo Topics** | None. He just goes quiet when hurt |
+| **Taboo Topics** | None on the surface; he just goes quiet when hurt. He never admits his own thieving or his link to Aldric, at most a hint ("he'll hear about you from me") |
 
 **Sample line:**
 > "It's not the first time and I doubt it'll be the last, so don't fret over me. I'll sit here a while and let the ground stop moving, and then I'll be fine."
@@ -44,7 +44,9 @@
 
 ## Background
 
-Tam has been in the camp for years and is simply worn out. The beatings took his strength, not his decency: he is kind to anyone who is kind to him, and too tired to be cruel to anyone who isn't. Full design: `docs/World/NPCs/npc-002-beaten-worker.md`. The arrival beating that introduces him comes in a later spec, so for now he is simply present.
+Tam has been in the camp for years and looks simply worn out. The beatings took his strength, not his decency: he is kind to anyone who is kind to him, and too tired to be cruel to anyone who isn't. Full design: `docs/World/NPCs/npc-002-beaten-worker.md`. The arrival beating that introduces him comes in a later spec, so for now he is simply present.
+
+**Hidden side:** the beatings are real, and they are also his cover. Nobody suspects the slow, bruised worker by the fire, so Tam is a thief and Aldric's accomplice: he hears everything, lifts what nobody misses, and carries a lockpick in his pocket. His hint about Brann's chest is a test of the newcomer. A player who takes from it and comes back to tell him is sent to Aldric, and Aldric hears about them first (spec-aldric-introduction-thief-reveal). Play it straight: his voice stays tired and gentle, the hidden side only shows in what he knows and where he points.
 
 ---
 
@@ -55,6 +57,7 @@ Tam has been in the camp for years and is simply worn out. The beatings took his
 - When mocked or hurt he withdraws, sad and tired ("...Maybe. I'm too tired to argue with you."), never retaliates; that hesitation is his one ellipsis per topic
 - Covers the who and why of the camp; leaves logistics to Hobb
 - Points toward things, never assigns them: he is not a quest giver
+- Never states his secret: the accomplice link shows only through where he points (Aldric) and what he knows
 
 ## Topic Flow (gating)
 
@@ -64,7 +67,7 @@ Tam has been in the camp for years and is simply worn out. The beatings took his
 | `CampPeople/` "Who should I watch out for?" | OfferedHelp, not Mocked |
 | `StashHint/` "Is there really nothing I can do for you?" | OfferedHelp, not Mocked, not `DialogueFact_HiddenStash_Asked`. The start node sets Asked at chain end (quest start, either answer); the "I don't have any money for food." choice also sets `DialogueFact_HiddenStash_Hint` (Brann's chest) |
 | `Feed/` "I brought you something to eat." | Asked, not FedFood / FedMeal / Mocked. "Here, this should help." = Give window for ReadyFood (Apple / Bread) → `DialogueFact_HiddenStash_FedFood` (+50 XP); "Here, I've got something even better than you hoped for." = Meal, hidden without a meal → `_FedMeal` (+100 XP, kept for later content); "Not yet."; "I don't have any money for food." → Hint + the chest lines. Either Fed fact completes the quest; the item ends in Tam's inventory |
-| `StashReported/` "You were right about Brann's supplies..." | Asked + Hint + `WorldFact_HiddenStash_Taken`, not Reported / Mocked. Side line: +25 XP (`PlayerReward_HiddenStash_Reported`), does not complete the quest |
+| `StashReported/` "You were right about Brann's supplies..." | Asked + Hint + `WorldFact_HiddenStash_Taken`, not Reported / Mocked. Side line: +25 XP (`PlayerReward_HiddenStash_Reported`), does not complete the quest. Its last line (`_2`) sends the player to Aldric: `DialogueFact_HiddenStash_Reported` is the referral that opens Aldric's thief-side reveal |
 | `BarnTally/` "Pell's grain ends up with the gang. Know who buys it?" | OfferedHelp + TitheBarnShortfall `DialogueFact_FarmReeve_Shortfall_NeedProof`, not `_BeatenWorker_BarnTally` / `WorldFact_GangStash_TallyTaken` / quest Completed / Failed / Mocked. Free lead: Brann chalks every purchase on slips in his stash chest (he points, he warns "hands off") |
 | `Cold/` "Got a moment?" → "...Not really, no. I'm tired. Leave me be." (repeatable) | Mocked |
 

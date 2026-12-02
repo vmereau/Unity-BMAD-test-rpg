@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
   unlockConditions:
   - {fileID: 11400000, guid: 588e9e76ca6274740a85be29b599ac83, type: 2}
+  - {fileID: 11400000, guid: 4d63eb34f1729474c9af5431834debca, type: 2}
   invalidationConditions:
   - {fileID: 11400000, guid: a6f60fe3c7e29b24b86e9d053a369f8e, type: 2}
   - {fileID: 11400000, guid: 1531c1f10eb11f74699f43251ce79e7b, type: 2}

@@ -1912,3 +1912,16 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **`Scripts/World/CLAUDE.md` contradicts itself on containers:** line ~89 says every loot container MUST have a
   `PersistentID` + `KilledFact`, lines ~99–103 say plain containers use a scene-instance `SaveableObject._saveId`
   (the common practice). Reword line 89 to "NPC or owned containers".
+
+## From spec-aldric-introduction-thief-reveal (2026-12-02)
+
+- **Aldric's thief side has a single, narrow road.** `Mem_Cook_ThiefSide` needs `DialogueFact_HiddenStash_Reported`,
+  which needs Tam's `DialogueFact_HiddenStash_Hint` (only from "I don't have any money for food."). Feeding Tam on the
+  kind path, mocking him or his death closes the reveal, and with it all of Aldric's teaching (Dexterity, lockpicking,
+  pickpocketing) and the lockpick routes of SealedPassage / SmugglersTunnel. Valentin plans more roads: each adds its
+  own copy of `Mem_Cook_ThiefSide` with its fact, plus that fact on `Mem_Cook_FreeTime`'s invalidations.
+- **Teach at-cap line unreachable while unaffordable.** A stat row's cap is checked only on apply, but the UI disables
+  the row first when LP or gold are short, so a capped player without the cost never hears the at-cap line (any
+  StatBased row: Aldric's Dexterity, Edric's Strength).
+- **Tam refers the player to a dead Aldric.** `Text_BeatenWorker_StashReported_2` always plays; nothing checks
+  `KilledFact` of the Cook. Minor: a dead-Aldric variant or a `requiredMemory` split.

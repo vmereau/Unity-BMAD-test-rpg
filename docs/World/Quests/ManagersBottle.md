@@ -129,12 +129,12 @@ npcs:
   - npc: Cook (Aldric Sorn)
     exists: true
     folder: Assets/_Game/Data/NPCs/Cook/
-    # Beer at its full price (10 g) is in Aldric's always-open shop ("What do you sell?", 10 beers in stock,
+    # Beer at its full price (10 g) is in Aldric's shop, open once his intro has played ("What do you sell?", 10 beers in stock,
     # no restock; spec-cook-beer-shop). Only the discount is a quest topic.
 
     memories:
       - asset: Mem_Cook_Beer
-        unlock:     [DialogueFact_WarehouseManager_Bottle_Money]
+        unlock:     [DialogueFact_WarehouseManager_Bottle_Money, DialogueFact_Cook_Intro_Done]   # intro gate: spec-aldric-introduction-thief-reveal
         invalidate: [DialogueFact_Cook_Beer_OsgarSent]
         dialogue_topic: Beer   # "Osgar sent me for a beer."
         dialogue:

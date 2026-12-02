@@ -300,7 +300,7 @@ npcs:
 
     memories:
       - asset: Mem_Cook_BarnTip
-        unlock:     [QuestFact_TitheBarnShortfall_Started]
+        unlock:     [QuestFact_TitheBarnShortfall_Started, DialogueFact_Cook_Intro_Done]   # intro gate: spec-aldric-introduction-thief-reveal
         invalidate: [DialogueFact_Cook_BarnTip, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed, WorldFact_TitheBarn_ThiefCaught]
         dialogue_topic: BarnTip   # "Pell's barn is short. Heard anything?"
         dialogue:
@@ -310,7 +310,7 @@ npcs:
           - NPC (Tip): "Barn sacks turn up at the gang's tent, late, after midnight. Good sacks, Company stitching. And the man who brings them doesn't come over the fence. He walks the fields road like he's on duty. Make of that what you like."
 
       - asset: Mem_Cook_Tally
-        unlock:     [DialogueFact_FarmReeve_Shortfall_NeedProof]
+        unlock:     [DialogueFact_FarmReeve_Shortfall_NeedProof, DialogueFact_Cook_Intro_Done]
         invalidate: [DialogueFact_Cook_Tally, WorldFact_GangStash_TallyTaken, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
         dialogue_topic: Tally   # "Who buys Pell's grain?"
         dialogue:

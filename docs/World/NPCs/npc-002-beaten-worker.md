@@ -6,7 +6,7 @@
 > status: draft
 > location: area-001 — Player's Zone (recovers near campfire after event-001)
 > faction: none
-> role: social-informant
+> role: social-informant (secretly a thief, Aldric's accomplice)
 > personality: tired, gentle, observant
 > unity-asset: Assets/_Game/Data/NPCs/BeatenWorker/
 > quests-given: none
@@ -23,6 +23,8 @@ A long-timer in the encampment. Has been beaten before and will be beaten again.
 He is the first NPC the player can choose to interact with after the arrival sequence. He is found recovering near the campfire in the player's tent zone — conscious, bruised, exhausted.
 
 Named Tam: an ordinary laborer's name, nothing remarkable.
+
+**Hidden side.** The beatings are real, and they are also his cover. Nobody suspects the slow, bruised worker by the fire, so Tam is a thief and the secret accomplice of Aldric Sorn (npc-011), the camp cook. He hears everything, lifts what nobody misses and keeps a lockpick in his pocket. His stash hint is a test: a newcomer who robs Brann's chest and comes back to say so is sent to Aldric, who has already heard of them. Tam never admits any of it.
 
 ---
 
@@ -65,6 +67,7 @@ He is **not a quest giver** — he points toward quests (the stash) and toward a
 | npc-003 (Stash Owner) | Aware of the stash. Wary of him, not bitter. |
 | faction-002 (Workers' Ring) | Knows they exist. Not a member. Admires from a distance he'll never close. |
 | npc-001 (Tent Mate) | Aware of each other. Different social orbit. |
+| npc-011 (Aldric Sorn, cook) | Secret accomplice: his eyes in the camp. Sends him newcomers who pass the stash test. Nobody knows they work together. |
 
 ---
 
@@ -90,7 +93,7 @@ He is **not a quest giver** — he points toward quests (the stash) and toward a
 | dlg-npc002-camp-people | After offering help in the opener | Impressions of key NPCs — warden, stash owner, guards |
 | dlg-npc002-stash-hint | After offering help in the opener | He's hungry and not picky about food; either answer starts quest-001 (Food for Tam). Only if the player says they have no money (a claim, not a gold check) does he point at Brann's chest: "if he catches you, please don't mention my name" |
 | dlg-npc002-feed | quest-001 started | Player hands him food through the Give window: bread or an apple (base ending) or a cooked meal ("something even better than you hoped for": better ending, he won't forget it). Completes quest-001 |
-| dlg-npc002-stash-reported | Hint + stash taken | "You were right about Brann's supplies." Worried approval, small XP, doesn't complete the quest |
+| dlg-npc002-stash-reported | Hint + stash taken | "You were right about Brann's supplies." Worried approval, small XP, doesn't complete the quest. Ends by sending the player to Aldric ("he'll hear about you from me before you get there"): the only road to Aldric's thief side for now |
 | dlg-npc002-rebel-mention | Player asks about resistance | "Heard there's people who've had enough." No more than that. |
 
 ---

@@ -16,6 +16,24 @@ MonoBehaviour:
   nextNode: {fileID: 0}
   _id: 2f4a8145cc875e64aa3af44ea2874172
   choices:
+  - text: +1 Dexterity
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 50
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 1
+    statPoints: 1
+    limitStat: 30
+    confirmNextNode: {fileID: 11400000, guid: 2d3c9b8bfc76f464f8e18bccb9654260, type: 2}
+    denyNextNode: {fileID: 11400000, guid: fdd3ff43467f9364981ba0ebef965dcb, type: 2}
   - text: Beginner Lockpicking
     requiredMemory: {fileID: 11400000, guid: 2338257acb257044bbe09e5d59a9c854, type: 2}
     nextNode: {fileID: 0}

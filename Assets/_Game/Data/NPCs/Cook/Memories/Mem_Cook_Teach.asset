@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
   m_Name: Mem_Cook_Teach
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
-  unlockConditions: []
+  unlockConditions:
+  - {fileID: 11400000, guid: a6de423205e4bec47a2eabd8f35ef81c, type: 2}
   invalidationConditions: []
   effects:
     startdialog: {fileID: 11400000, guid: 43919d08bd0426e42bc7b009676b846f, type: 2}
