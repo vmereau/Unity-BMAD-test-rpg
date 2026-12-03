@@ -14,7 +14,9 @@
 > pipeline: `Prefabs/World/GangHouse/CLAUDE.md`. The dock guard post by the compound gate (fenced yard, guardhouse,
 > store lean-to, cage; captures, prompts, build brief; not built yet): `GUARD_POST_CONCEPTS.md`. The fishery on the
 > compound's beach and the pier rebuilt to join the quay (captures, prompts, build brief, as built):
-> `FISHERY_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Fishery/CLAUDE.md`. The ground of the
+> `FISHERY_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Fishery/CLAUDE.md`. The gang boss's compound
+> above the fight pit (house, overlook box, public stand, physic garden; captures, prompts, build brief; not built
+> yet): `BOSS_COMPOUND_CONCEPTS.md`. The ground of the
 > starting corner and the docks (terrain layers, paint, grass; captures and ground-only prompts): `GROUND_CONCEPTS.md`.
 
 ---
