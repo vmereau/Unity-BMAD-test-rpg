@@ -38,11 +38,12 @@ retarget), the two-handed override maps it to `2hand blocking` too); the two-han
   (`Scripts/Core/Animations/CLAUDE.md`). Pose clips carry no events. A rebuild keeps each hand layer at its index; a new layer goes after them
   (update the indices in `HumanoidTemplateControllerTests`).
 - **Off-hand arm layer** (spec-sword-shield-take-combo): **`LeftArm`** (index 4), Override, default weight **0**, mask
-  `Animations/OffhandPoses/LeftArmMask` (left arm only, no fingers). One state, `TorchHold` (`Torch Hold.anim`, constant
-  muscles). `HandPoseDriver` steps the weight to 1 while the off-hand item's `offhandArmPose` isn't None, 0 in `Attack` /
+  `Animations/OffhandPoses/LeftArmMask` (left arm only, no fingers). One state per pose, `TorchHold` (default, `Torch Hold.anim`) and `ShieldLowReady` (`Shield Low Ready.anim`), constant
+  muscles, picked from Any State by the int **`OffhandArmPose`** (the enum value, 0.12 s; `None` is never written, so the
+  pose holds while the weight fades out). `HandPoseDriver` steps the weight to 1 while the off-hand item's `offhandArmPose` isn't None, 0 in `Attack` /
   `FullBody` states, `UpperBodyAction` states and while down: actions play the clip's own left arm (attacks swing it clear of the blade). **Built by `Tools/Characters/Build Offhand Arm Layer`**
-  (`Editor/Characters/OffhandArmLayerBuilder`, muscle values in code): never hand-edit it. A second pose = a new state +
-  an int parameter.
+  (`Editor/Characters/OffhandArmLayerBuilder`, muscle values in code): never hand-edit it. A new pose = an `OffhandArmPose`
+  value, a muscle table and an entry in the builder's pose list (and its state hash in `HumanoidAnimationBridge.SetOffhandArmPose`).
 - **Attacks are full-body.** Every attack state exits to `LockOn Locomotion` on `IsBlocking` (listed first — block-cancel),
   then the recovery cancels (`AttackCancel` bool, player-only — NPCs never set it, spec-attack-recovery-cancel):
   `→ Attack_1_State` on `AttackCancel` + `Attack_1` (0.15 s, restart; self-transition on Attack_1), `→ LockOn Locomotion`
@@ -71,7 +72,7 @@ Base `LockOn Locomotion` plays a 1D tree `Locomotion (free / combat)` on `Combat
 (`Idle`, `Walking`, … — unchanged, also plays with a sheathed weapon), **1 = `Combat Locomotion`**, the same 9 positions and
 time scales over `.anim` **copies** of those clips (`Animations/CombatLocomotion/Combat <name>.anim`). The copies exist only
 to be distinct override keys: an override applies whether the weapon is drawn or sheathed, so a weapon's combat stance can
-never override `Walking` itself. Sword → the pack (`Combat Idle` → `sword shield idle`, walk / walk back / run / run back /
+never override `Walking` itself. Sword → the pack (`Combat Idle` → `sword shield idle calm`, walk / walk back / run / run back /
 strafe walk L R / strafe run L R → `walk`, `walk (2)`, `run`, `run (2)`, `strafe (2)`, `strafe`, `strafe (3)`, `strafe (4)`);
 every other override leaves them (= today's legs). Both drivers step the float toward `IsInCombat` over the UpperBody
 blend time and re-push it every frame (a controller swap resets it). **Built by `Tools/Characters/Build Combat Locomotion`**
@@ -151,7 +152,7 @@ unarmed punch with a weapon in hand: sword `lead jab step` → `sword cut fit`, 
 **Changing a base state's motion orphans the override entries keyed on the old clip** — re-key them in the same change
 and delete the stale `m_Clips` entries (`SerializedObject`), or the old clip stays referenced (or re-key in place: set
 each entry's `m_OriginalClip` to the new base clip, which leaves no stale entry). Same for `CombatIdle`
-(= `Unarmed Idle Guard.anim`; sword → `sword shield idle`, axe → `SwordIdle`, two-handed → `2hand idle`, bow → `Bow Idle.anim`, the
+(= `Unarmed Idle Guard.anim`; sword → `sword shield idle calm`, axe → `SwordIdle`, two-handed → `2hand idle`, bow → `Bow Idle.anim`, the
 yaw-compensated bake of the Mixamo idle, played with the bow's carry seat — spec-bow-idle-compensated-bake) and `Block_State` (= `Unarmed Block
 Guard.anim`, the unarmed high guard; sword → `Sword Braced Guard`, two-handed → `2hand blocking`). The player and styled
 NPCs (`EntityGuard` → `AIAnimationDriver.SetBlocking`, spec-ai-npc-blocking) set `IsBlocking`.
@@ -172,6 +173,20 @@ old clip: `state.motion` and the YAML look right, but at runtime the state repor
 doesn't fix it. Reassigning `state.motion` (null → clip) or restarting the editor does.
 
 ---
+
+## Weapon switch leg step (spec-sword-drawn-animation-polish)
+
+Base `DrawStep_State` / `SheatheStep_State` (`Sword Draw Step.anim` / `Sword Sheathe Step.anim`): entered from `LockOn
+Locomotion` only, on the triggers `DrawStep` / `SheatheStep` (0.08 s), **Foot IK on** (the feet follow the clips' foot
+goals), speed × `WeaponSwitchSpeed`, back to `LockOn Locomotion` at 0.9 or as soon as `VelocityX/Z` passes ±0.05 (as the
+sneak transition clips), to `Stand To Sneak` on `IsSneaking`. The bridge fires the trigger only when Base is settled in
+`LockOn Locomotion` with both velocity parameters under 0.05 (`CanPlayWeaponSwitchStep`): a latched trigger would start the
+step late. The states count as locomotion for the UpperBody weight (`IsBaseWeaponStep`). **No tag**: the UpperBody draw / sheathe arm must stay on top, and Any State (dodge, attack,
+stagger, jump) interrupts as usual. They hide the 0.15 s `CombatLocomotion` blend, which slid the feet between the
+standing and sword stances; the float finishes underneath. Only the player fires the triggers
+(`WeaponSwitchStepRule`, `Scripts/Combat/CLAUDE.md`). **Built by `Tools/Characters/Build Weapon Switch Step States`**
+(`Editor/Characters/WeaponSwitchStepBaker.BuildStates`): never hand-edit them. The clips are fitted to the sword idle: a
+second family with `fullBodyCombatLocomotion` needs its own clips (override keys) before it uses them.
 
 ## SMB Wiring
 

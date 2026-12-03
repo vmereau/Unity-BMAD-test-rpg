@@ -240,3 +240,51 @@ forearm 45° up, fist knuckles near vertical; the shoulder muscles keep the idle
 on an Animator instance in edit mode moved no bone. A first fit (hand at waist-front) and this one both met the sword
 during attacks (6 cm / 1.7 cm), so attacks release the layer and play the clip's arm (hand ≥ 0.16 m from the blade).
 Re-fit if the body or the idle changes.
+
+---
+
+## Mixamo "without skin" avatars (sword locomotion, spec-sword-drawn-animation-polish)
+A Mixamo clip downloaded without skin has no bind pose: Unity builds the avatar on the model's default pose, which is the
+clip's **first frame**, and its automatic T-pose only straightens the limbs. A foot that was in the air at frame 0 stays
+pointing down in the avatar, so that foot reads wrong for the whole clip (the sword run: left foot 40° out and flat, toes
+of the other 1–7 cm in the ground, on all eight locomotion clips). `Copy From Other Avatar` (`Idle.fbx`) does not work
+for the Sword and Shield Pack (bone lengths differ, the hips collapse). Fix: read the file's real rest pose in Blender
+and write it as the importer's explicit skeleton.
+1. `blender -b --factory-startup -P Tools/Blender/mixamo_rest_pose.py -- <out_dir> <fbx>...` → one table per clip.
+2. `Tools/Blender/mixamo_rest_avatar.cs` (`execute_code`; set `tables`): checks Unity's default pose against Blender's
+   frame 1, turns every bone to the rest pose, puts the toes on the ground, writes `humanDescription.skeleton`.
+3. `Tools/Blender/mixamo_feet_measure.cs`: both feet should show the same pitch in stance, toes at or above the ground.
+- **The sword idle, block idle and the fitted attacks keep first-frame avatars on purpose**: their stances were matched to
+  each other through those avatars (`sword and shield idle (4)` frame 0 equals hit 1's start to 0.01 cm). Don't "fix" one alone.
+- The 12–21° of foot yaw left in run back, walk back and three strafes is the mocap's own footwork.
+
+## Shield low ready (`OffhandPoses/Shield Low Ready.anim`, spec-sword-drawn-animation-polish)
+The `LeftArm` layer's second clip (`OffhandArmLayerBuilder.ShieldLowReady`), fitted with
+**`Editor/Characters/OffhandArmPoseFit`** (`Fit` / `Check` / `Capture`, called from `execute_code`; base hero in a preview
+scene, the same two-layer mix as the Animator) over `sword shield idle calm` frame 0 with the shields' `heldPose`.
+- `heldPose` is solved for the block, where the shield's **face lies along the forearm**: to face forward the forearm
+  points forward and down and the wrist bends. Cap the wrist muscles (`Target.WristLimit` 0.6): uncapped, Hand Down-Up
+  went to 1.
+- Result in the idle: face 5° left of front, 15–16° from upright (the 15° target missed by 1°), grip 0.97 m up; the
+  round shield's top edge is ~3 cm above the chest bone (target: below it), the kite's higher. Blade and body clearance
+  were judged on look, not measured. Before: lying flat, facing right.
+- A constant arm pose turns with the chest: the idle stands side-on (left shoulder 56° ahead), walk and run square up, so
+  the shield faces 40–50° left in the walk and swings −89…−39° in the run. Accepted on look; a second pose fitted on the
+  walk is the fix if it ever bothers.
+- `Capture` renders one pose per call (several in one editor frame draw stale skinning).
+
+## Weapon switch leg step (`Sword Draw Step.anim` / `Sword Sheathe Step.anim`, spec-sword-drawn-animation-polish)
+Baked by **`Tools/Characters/Bake Weapon Switch Steps`** (`Editor/Characters/WeaponSwitchStepBaker`, constants in code,
+idempotent) from frame 0 of `Idle.fbx` and `sword and shield idle (4).fbx`, in the humanoid curves' own space: muscles and
+`RootT/Q` eased from one pose to the other, the foot goals rebuilt per frame.
+- The two stances differ on **both** feet (left 0.40 m forward, right 0.46 m back, each turned ~55°) with no root travel, so
+  each clip is two steps: left then right on the draw, the reverse on the sheathe; 8 cm lift, windows 4–48 % and 52–96 %.
+- **Foot goals (`LeftFootT/Q`, `RightFootT/Q`) are stored relative to the body (`RootT` / `RootQ`), in units of the
+  avatar's `humanScale`**, not relative to the character root. Design the path in character space
+  (`RootT + RootQ * FootT`) and convert each frame back through that frame's body. The playing state needs Foot IK on.
+- A source clip with root rotation on Body Orientation / position on Center of Mass plays with its first frame's yaw and
+  XZ removed (`Idle.fbx`): `Pose.Read` applies that so the baked clip keeps everything on Original.
+- `WeaponSwitchStepBaker.Measure(clip, startClip, endClip)`: lift, the other foot's slide and the distance to both
+  stances on the Player rig (all 0.000 m slide / end error at the bake). Lengths 20 / 22 frames (0.667 s / 0.733 s) at
+  speed 1 (× 1.5 in game).
+  Re-bake when either idle or the player body changes.

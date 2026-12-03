@@ -36,6 +36,11 @@ namespace Game.Animations
         private static readonly int SneakToSprintHash = Animator.StringToHash("SneakToSprint");
         private static readonly int DrawWeaponHash = Animator.StringToHash("DrawWeapon");
         private static readonly int SheatheWeaponHash = Animator.StringToHash("SheatheWeapon");
+        /// <summary>Base leg step under a standing draw / sheathe (spec-sword-drawn-animation-polish).</summary>
+        public const string DRAW_STEP_PARAM = "DrawStep";
+        public const string SHEATHE_STEP_PARAM = "SheatheStep";
+        private static readonly int DrawStepHash = Animator.StringToHash(DRAW_STEP_PARAM);
+        private static readonly int SheatheStepHash = Animator.StringToHash(SHEATHE_STEP_PARAM);
         private static readonly int WeaponSwitchSpeedHash = Animator.StringToHash("WeaponSwitchSpeed");
         private static readonly int IsAimingHash = Animator.StringToHash("IsAiming");
         private static readonly int BowFireHash = Animator.StringToHash("BowFire");
@@ -46,6 +51,7 @@ namespace Game.Animations
         private static readonly int AttackCancelHash = Animator.StringToHash("AttackCancel");
         private static readonly int LeftHandPoseHash = Animator.StringToHash("LeftHandPose");
         private static readonly int RightHandPoseHash = Animator.StringToHash("RightHandPose");
+        private static readonly int OffhandArmPoseHash = Animator.StringToHash(OffhandArmRule.POSE_PARAM);
         private static readonly int DrawStateHash = Animator.StringToHash("Draw_State");
         private static readonly int SheatheStateHash = Animator.StringToHash("Sheathe_State");
         private static readonly int CombatIdleStateHash = Animator.StringToHash("CombatIdle");
@@ -62,6 +68,14 @@ namespace Game.Animations
 
         private RuntimeAnimatorController _handParamsCheckedFor; // controller the hand-pose params were looked up on
         private bool _hasHandParams;
+        private RuntimeAnimatorController _armParamCheckedFor; // same check for the off-hand arm pose int
+        private bool _hasArmParam;
+        private Game.Inventory.OffhandArmPose _lastArmPose; // last pose asked for: rewritten after a controller swap
+        private static readonly int TorchHoldStateHash = Animator.StringToHash("TorchHold");
+        private static readonly int ShieldLowReadyStateHash = Animator.StringToHash("ShieldLowReady");
+        private static readonly int DrawStepStateHash = Animator.StringToHash("DrawStep_State");
+        private static readonly int SheatheStepStateHash = Animator.StringToHash("SheatheStep_State");
+        private const float STEP_VELOCITY_LIMIT = 0.05f; // the step states' own move exits
 
         private int _upperBodyLayer = -1; // cached once found; looked up again while missing (controller assigned late)
         private int _offhandArmLayer = -1; // same caching as _upperBodyLayer
@@ -120,6 +134,32 @@ namespace Game.Animations
             _animator.SetLayerWeight(OffhandArmLayer, weight);
         }
 
+        /// <summary>
+        /// State of the <c>LeftArm</c> layer (<see cref="OffhandArmRule.POSE_PARAM"/>), written on change. <c>None</c> keeps
+        /// the last pose, so the layer holds it while its weight fades out. A change made while the layer is hidden (weight
+        /// 0) or after a controller swap (the int and the layer go back to their defaults) jumps to the state instead of
+        /// blending through the default one. No-op without the parameter.
+        /// </summary>
+        public void SetOffhandArmPose(Game.Inventory.OffhandArmPose pose)
+        {
+            if (pose == Game.Inventory.OffhandArmPose.None) pose = _lastArmPose;
+            if (pose == Game.Inventory.OffhandArmPose.None || !IsAnimatorLive) return;
+            _lastArmPose = pose;
+            var controller = _animator.runtimeAnimatorController;
+            bool swapped = controller != _armParamCheckedFor;
+            if (swapped)
+            {
+                _armParamCheckedFor = controller;
+                _hasArmParam = HasIntParam(OffhandArmPoseHash);
+            }
+            if (!_hasArmParam || _animator.GetInteger(OffhandArmPoseHash) == (int)pose) return;
+            _animator.SetInteger(OffhandArmPoseHash, (int)pose);
+            int layer = OffhandArmLayer;
+            if (layer < 0 || !(swapped || _animator.GetLayerWeight(layer) < 0.01f)) return;
+            int state = pose == Game.Inventory.OffhandArmPose.ShieldLowReady ? ShieldLowReadyStateHash : TorchHoldStateHash;
+            if (_animator.HasState(layer, state)) _animator.Play(state, layer, 0f);
+        }
+
         /// <summary>True while the UpperBody layer is in (or heading into) block, draw / sheathe or a bow aim state.</summary>
         public bool IsUpperBodyAction => IsAnimatorLive && UpperBodyLayer >= 0
             && DestinationHasTag(UpperBodyLayer, UpperBodyWeight.UPPER_BODY_ACTION_TAG);
@@ -172,8 +212,21 @@ namespace Game.Animations
         /// <summary>True while the Base Layer is in (or heading into) <c>LockOn Locomotion</c>.</summary>
         public bool IsBaseLocomotion => IsAnimatorLive && DestinationIs(0, LockOnLocomotionHash, LockOnLocomotionHash);
 
+        /// <summary>True while the Base Layer plays (or heads into) a draw / sheathe leg step: locomotion legs for the UpperBody rule.</summary>
+        public bool IsBaseWeaponStep => IsAnimatorLive && DestinationIs(0, DrawStepStateHash, SheatheStepStateHash);
+
+        /// <summary>
+        /// The leg step can start now: Base settled in <c>LockOn Locomotion</c> (its only entry) and the damped velocity
+        /// parameters under the step states' own move exits. Elsewhere the trigger would wait and fire late, or the step
+        /// would be left at once.
+        /// </summary>
+        public bool CanPlayWeaponSwitchStep => IsAnimatorLive && !_animator.IsInTransition(0)
+            && _animator.GetCurrentAnimatorStateInfo(0).shortNameHash == LockOnLocomotionHash
+            && Mathf.Abs(_animator.GetFloat(VelocityXHash)) < STEP_VELOCITY_LIMIT
+            && Mathf.Abs(_animator.GetFloat(VelocityZHash)) < STEP_VELOCITY_LIMIT;
+
         /// <summary>UpperBody target input: full-body combat locomotion applies only while Base is in locomotion.</summary>
-        public bool IsFullBodyCombatLocomotion => FullBodyCombatLocomotion && IsBaseLocomotion;
+        public bool IsFullBodyCombatLocomotion => FullBodyCombatLocomotion && (IsBaseLocomotion || IsBaseWeaponStep);
 
         /// <summary>The Animator's <c>IsInCombat</c> (false without a live Animator).</summary>
         public bool IsInCombat => IsAnimatorLive && _animator.GetBool(IsInCombatHash);
@@ -293,12 +346,27 @@ namespace Game.Animations
             _animator.SetTrigger(draw ? DrawWeaponHash : SheatheWeaponHash);
         }
 
-        /// <summary>Clears pending DrawWeapon / SheatheWeapon triggers so a stale one can't replay the clip.</summary>
+        /// <summary>
+        /// Fires the Base leg step of a draw (true) or sheathe (false): <c>LockOn Locomotion</c> → <c>DrawStep_State</c> /
+        /// <c>SheatheStep_State</c>. Call after <see cref="PlayWeaponSwitch"/> (it sets the speed both use). The caller
+        /// decides when a step applies (<c>WeaponSwitchStepRule</c>); skipped unless <see cref="CanPlayWeaponSwitchStep"/>;
+        /// cleared by <see cref="ResetWeaponSwitchTriggers"/>.
+        /// </summary>
+        public void PlayWeaponSwitchStep(bool draw)
+        {
+            if (_animator == null || !CanPlayWeaponSwitchStep) return;
+            _animator.ResetTrigger(draw ? SheatheStepHash : DrawStepHash);
+            _animator.SetTrigger(draw ? DrawStepHash : SheatheStepHash);
+        }
+
+        /// <summary>Clears pending DrawWeapon / SheatheWeapon (and leg step) triggers so a stale one can't replay the clip.</summary>
         public void ResetWeaponSwitchTriggers()
         {
             if (_animator == null) return;
             _animator.ResetTrigger(DrawWeaponHash);
             _animator.ResetTrigger(SheatheWeaponHash);
+            _animator.ResetTrigger(DrawStepHash);
+            _animator.ResetTrigger(SheatheStepHash);
         }
 
         /// <summary>Sets the IsAiming bool (bow aim: UpperBody layer CombatIdle ⇄ BowDrawArrow / BowAim / BowFire).</summary>

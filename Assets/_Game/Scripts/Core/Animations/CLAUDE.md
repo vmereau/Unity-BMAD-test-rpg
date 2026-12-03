@@ -93,7 +93,17 @@ Symmetric on both sides: bridge + driver.
   idle / locomotion, 0 while `IsBaseFullBody` (attacks + `FullBody` states), `IsUpperBodyAction` (block, draw / sheathe,
   drink, bow aim) or down — every action plays the clip's own left arm (a fixed torch pose came within 2–6 cm of the sword). `TorchHold` also forces the left fingers to `Fist`, attacks
   included. Bridge: `SetOffhandArmWeight` (layer looked up by name, cached). A torch asks for `TorchHold` only while
-  `EquipmentVisuals.TorchInHand` (hidden while a two-hander / bow is drawn → `None`). NPC off-hand items have no pose today.
+  `EquipmentVisuals.TorchInHand` (hidden while a two-hander / bow is drawn → `None`). NPC off-hand items other than shields have no pose today.
+  **Shield low ready (spec-sword-drawn-animation-polish):** shields ask for `ShieldLowReady`, only while
+  `EquipmentVisuals.ShieldInHand` (on the back → `None`) and only over the weapon's own stance (`OffhandArmRule.Effective`:
+  `fullBodyCombatLocomotion` weapon in hand, the sword — over the default legs and the axe's carry pose the same muscles
+  turn the shield ~60° outward, so the axe keeps the clips' arm); same weight rule, so block, attacks and draw / sheathe keep the
+  clips' arm, and the fingers stay `ShieldHold`. The driver writes the pose with `SetOffhandArmPose` (Animator int
+  `OffhandArmPose`, on change; `None` keeps the last pose; a change at layer weight 0 or after a controller swap `Play`s the
+  state, since the layer's default state is `TorchHold`). Player and NPCs alike.
+  **Leg step:** `PlayWeaponSwitchStep(draw)` fires `DrawStep` / `SheatheStep` (Base, `Controllers/CLAUDE.md`);
+  skipped unless `CanPlayWeaponSwitchStep` (Base settled in `LockOn Locomotion`, velocity parameters under 0.05);
+  `ResetWeaponSwitchTriggers` clears them with the switch triggers. Player only (`PlayerAnimationDriver.PlayWeaponSwitch(draw, speed, legStep)`).
   **Bow carry seat (spec-bow-idle-compensated-bake):** for a left-hand, rigid archetype with `hasCarryPose`
   (`EquipmentVisuals.UsesCarrySeat`), `HandPoseRule.CarrySeat` is true only in the combat idle: bow in hand, UpperBody heading
   into `CombatIdle` (`bridge.IsUpperBodyCombatIdle`) and the Base Layer not full-body (`IsBaseFullBody`). It picks

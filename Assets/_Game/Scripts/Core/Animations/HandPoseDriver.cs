@@ -66,6 +66,7 @@ namespace Game.Animations
             }
 
             _bridge.FullBodyCombatLocomotion = fullBodyLocomotion; // read by the drivers' UpperBody weight
+            armPose = OffhandArmRule.Effective(armPose, fullBodyLocomotion);
             bool switching = _bridge.IsSwitchingWeapon;
             bool carrySeat = HandPoseRule.CarrySeat(weaponInHand, hasCarryPose, leftHandWeapon && !twoHanded,
                 _bridge.IsUpperBodyCombatIdle, _bridge.IsBaseFullBody);
@@ -74,6 +75,7 @@ namespace Game.Animations
             bool baseDown = _bridge.IsBaseDown;
             if (!baseDown) left = OffhandArmRule.LeftHand(armPose, left);
             _bridge.SetHandPoses(left, right);
+            _bridge.SetOffhandArmPose(armPose);
             StepOffhandArm(OffhandArmRule.Target(armPose, _bridge.IsBaseFullBody, _bridge.IsUpperBodyAction, baseDown));
             if (hasCarryPose) StepCarrySeat(carrySeat, weaponInHand && !_wasWeaponInHand && !switching);
             else _carryArchetype = null;

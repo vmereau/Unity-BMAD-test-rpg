@@ -16,8 +16,9 @@ Combat/
 │   └── sword and shield/ — the sword combo, from the Mixamo Sword and Shield Pack (rest of the pack untracked in
 │                 `Assets/mixamo packs/`): `sword cut fit` / `sword cut 2 fit` / `sword finisher fit` (Attack_1 / 2 / 3, fitted in
 │                 Blender from `sword and shield slash`, `slash (3)` and `AttackThrust`; the pack attacks and
-│                 `sword shield overhead.fbx` are the unreferenced previous combo), `sword and shield idle` (the sword's CombatIdle and combat locomotion
-│                 idle), `walk` / `walk (2)` / `run` / `run (2)` / `strafe` … `strafe (4)` (the sword's combat locomotion,
+│                 `sword shield overhead.fbx` are the unreferenced previous combo), `sword and shield idle (4)` (clip `sword shield idle calm`: the sword's CombatIdle and combat locomotion
+│                 idle; the first `sword and shield idle` looked around every loop and is unreferenced), `Sword Draw Step.anim` /
+│                 `Sword Sheathe Step.anim` (leg steps under a standing draw / sheathe, `BAKE_RECIPES.md`), `walk` / `walk (2)` / `run` / `run (2)` / `strafe` … `strafe (4)` (the sword's combat locomotion,
 │                 `../../Controllers/CLAUDE.md` → Combat locomotion), `block idle` (the sword's shield guard)
 ├── two handed/ — 2hand idle / attack (+ attack refined, Blender) / attack 2 (+ attack 2 refined, Blender) / blocking / stagger, draw 1+2 / sheath 1+2 (sources) → baked `2hand draw.anim` /
 │                 `2hand sheath.anim` + TwoHanded_AnimatorOverride (→ `Archetype_TwoHanded`);

@@ -26,7 +26,7 @@ namespace Tests.EditMode
         // combat tree key → (pack FBX, clip)
         private static readonly (string key, string fbx, string clip)[] SwordMap =
         {
-            ("Combat Idle", "sword and shield idle.fbx", "sword shield idle"),
+            ("Combat Idle", "sword and shield idle (4).fbx", "sword shield idle calm"),
             ("Combat Walking", "sword and shield walk.fbx", "sword shield walk"),
             ("Combat Walking Backwards", "sword and shield walk (2).fbx", "sword shield walk back"),
             ("Combat Running", "sword and shield run.fbx", "sword shield run"),
@@ -130,7 +130,7 @@ namespace Tests.EditMode
                 Assert.That(c.lockRootHeightY && c.keepOriginalPositionY, fbx + " root Y baked on Original");
                 // The two holds don't travel (the idle keeps its earlier XZ bake); the loops' travel goes to root motion,
                 // discarded outside attacks (applyRootMotion off): they play in place.
-                if (fbx != "sword and shield idle.fbx")
+                if (fbx != "sword and shield idle (4).fbx")
                     Assert.That(c.lockRootPositionXZ, Is.False, fbx + " root XZ not baked");
             }
         }

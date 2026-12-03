@@ -26,7 +26,7 @@
 | Attack steering | `CanSteerAttack()` / `IsAttackCommitted` | `PlayerCombat` → `SetAttackCommitted(bool)` (true at `HitboxEnable`, false on attack-state enter); `PlayerController` turns at `attackSteerSpeed` while it's true (`Scripts/Combat/PLAYER_COMBO.md`) |
 | InCombat | `IsInCombat` | `PlayerCombat.SetInCombat()` via `PlayerStateManager.SetInCombat()` |
 | Aggroed | `IsAggroed` (read-only, cached per frame) | — computed: `EntityBrain.IsAnyFighting(player FactionMember)` = any active brain in Warning / Engaging / Attacking / Searching on the player, any faction. **Not** `IsInCombat` (drawn weapon) |
-| Draw / sheathe (R) | `CanSwitchWeapon()` / `IsSwitchingWeapon` | `PlayerCombat` → `BeginWeaponSwitch(draw, speed)` / `EndWeaponSwitch()` (flow: `Scripts/Combat/CLAUDE.md`) |
+| Draw / sheathe (R) | `CanSwitchWeapon()` / `IsSwitchingWeapon` | `PlayerCombat` → `BeginWeaponSwitch(draw, speed, legStep)` / `EndWeaponSwitch()` (flow: `Scripts/Combat/CLAUDE.md`) |
 | Equip from the action bar | `CanChangeEquipment()` — not dead, attacking, blocking, aiming, dodging, airborne, switching or drinking; **not** `IsBusy` (the cursor is unlocked when clicking a bar slot) | — (read-only gate; `ActionBarSystem`, `PlayerCombat` swap) |
 | Bow aim | `CanAim()` / `IsAiming` | `PlayerCombat` → `SetAiming(bool)` / `PlayBowFire()`. R is blocked while aiming (`PLAYER_STATES.md` → Bow aim) |
 | Sneak  | `CanSneak()` / `IsSneaking` | `PlayerSneak` → `SetSneaking(bool)` / `ExitSneakToSprint()` |
@@ -89,7 +89,7 @@ blends a free 2D Freeform Cartesian tree into a combat one on `CombatLocomotion`
 | `PlayDodge(bool isBackward)` | `HumanoidAnimationBridge.PlayDodge` | Fires `IsDodging` or `IsDodgingBackwards` trigger |
 | `Update` (UpperBody weight) | `HumanoidAnimationBridge.SetUpperBodyWeight` | `UpperBodyWeight.Target(IsBaseFullBody, IsUpperBodyAction, IsInCombat, IsFullBodyCombatLocomotion)` stepped over `PlayerConfigSO.upperBodyBlendTime`, and `SetCombatLocomotion` stepped toward `IsInCombat` over the same time — same rule as NPCs (`Scripts/Core/Animations/CLAUDE.md`) |
 | `SetInCombat(bool)` | `HumanoidAnimationBridge.SetInCombat` | Sets `IsInCombat` bool (UpperBody layer: `LockOn Locomotion` ⇄ `CombatIdle`; in combat the drivers fade the layer to 1 — the weapon carry pose) |
-| `PlayWeaponSwitch(bool draw, float speed)` | `HumanoidAnimationBridge.PlayWeaponSwitch` | Sets `WeaponSwitchSpeed`, fires `DrawWeapon` / `SheatheWeapon` (clears the opposite one) |
+| `PlayWeaponSwitch(bool draw, float speed, bool legStep = false)` | `HumanoidAnimationBridge.PlayWeaponSwitch` (+ `PlayWeaponSwitchStep` when `legStep`) | Sets `WeaponSwitchSpeed`, fires `DrawWeapon` / `SheatheWeapon` (clears the opposite one); `legStep` adds the Base leg step of a standing sword switch |
 | `ResetWeaponSwitchTriggers()` | `HumanoidAnimationBridge.ResetWeaponSwitchTriggers` | Clears both — called by `PlayerStateManager.EndWeaponSwitch()` |
 | `SetSneaking(bool)` | `HumanoidAnimationBridge.SetSneaking` | Sets `IsSneaking` bool (entering also resets `SneakToSprint`) |
 | `PlaySneakToSprint()` | `SetSneaking(false)` + `TriggerSneakToSprint` | Leaves sneak through the `sneak to sprint` clip |

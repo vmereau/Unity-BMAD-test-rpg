@@ -93,12 +93,16 @@ namespace Game.Inventory
         /// </summary>
         public OffhandArmPose OffhandArmPose =>
             _equipmentSystem != null && _equipmentSystem.GetEquipped(EquipmentSlot.Offhand) is EquipableItemSO item
-                ? ResolveOffhandArmPose(item.offhandArmPose, item is TorchSO, TorchInHand)
+                ? ResolveOffhandArmPose(item.offhandArmPose, item is TorchSO, TorchInHand, item is ShieldSO, ShieldInHand)
                 : OffhandArmPose.None;
 
-        /// <summary>Pure rule behind <see cref="OffhandArmPose"/> (tested): a torch's pose counts only while it is held.</summary>
-        public static OffhandArmPose ResolveOffhandArmPose(OffhandArmPose itemPose, bool isTorch, bool torchHeld) =>
-            isTorch && !torchHeld ? OffhandArmPose.None : itemPose;
+        /// <summary>
+        /// Pure rule behind <see cref="OffhandArmPose"/> (tested): a torch's or a shield's pose counts only while it is in the
+        /// hand (a shield on the back leaves the clips' arm).
+        /// </summary>
+        public static OffhandArmPose ResolveOffhandArmPose(OffhandArmPose itemPose, bool isTorch, bool torchHeld,
+            bool isShield = false, bool shieldHeld = false) =>
+            (isTorch && !torchHeld) || (isShield && !shieldHeld) ? OffhandArmPose.None : itemPose;
 
         /// <summary>A torch is in the left hand (spec-torch-offhand-item) — lit unless doused (swimming).</summary>
         public bool TorchInHand => _torchHeld && _torchVisual != null;

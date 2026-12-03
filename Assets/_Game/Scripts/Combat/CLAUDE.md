@@ -118,6 +118,12 @@ Archetypes: sword 25 / no KD, axe 35 / KD, two-handed 45 / KD, bow 10 / no KD. R
 Spec: `spec-player-draw-sheathe-animations.md`. `PlayerCombat.OnDrawWeaponStarted` flips
 `PlayerStateManager.SetInCombat(...)` (state + animator bool) **immediately** and calls `BeginWeaponSwitch(draw, speed)`
 (`IsSwitchingWeapon` + `DrawWeapon` / `SheatheWeapon` trigger, `WeaponSwitchSpeed` = `CombatConfigSO.weaponSwitchAnimSpeed`).
+**Leg step (spec-sword-drawn-animation-polish):** the three switch starts (R, equip-swap sheathe, equip-swap draw) pass
+`WantsSwitchStep()` as `BeginWeaponSwitch`'s `legStep`: the pure `WeaponSwitchStepRule.ShouldStep` (tested) — the equipped
+weapon's archetype has `fullBodyCombatLocomotion` (sword), no move input, grounded, not sneaking, not swimming. The fists → weapon action-bar swap passes no step (the legs already stand in the
+combat stance). The legs
+then step into / out of the sword stance on the Base Layer; timing, the switch lock and `WeaponSwap` are unchanged.
+
 The weapon visual moves (`EquipmentVisuals.SetCombatState(IsInCombat)`) only in `CompleteWeaponSwitch()`, reached from:
 
 | Path | Why |

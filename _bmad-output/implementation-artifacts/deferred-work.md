@@ -955,7 +955,9 @@ Built on the `CombatStyleSO` + `EntityCombatTactics` utility layer of that spec;
 
 ### From spec-shield-offhand-blocking (2026-11-17)
 
-- **Shield block / idle clips:** the block reuses the sword's `Block Idle` (left forearm raised forward; since
+- ~~**Shield block / idle clips**~~ Idle / locomotion done (spec-sword-drawn-animation-polish: `ShieldLowReady` arm pose on the
+  `LeftArm` layer, `heldPose` unchanged). Left over: the shield turns 40–50° outward in the walk and swings in the run (one
+  constant pose follows the chest). Original note: the block reuses the sword's `Block Idle` (left forearm raised forward; since
   spec-one-hand-braced-block it plays only with a shield in hand, the sword alone has `Sword Braced Guard`). `ShieldSO.heldPose` is
   solved for that block pose, so in combat idle / locomotion (hand hanging) the shield sits flat at the hip — the two hand
   orientations are 118° apart, no rigid grip fits both. Needs a shield guard idle + block clip (UpperBody override for
@@ -1992,3 +1994,20 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   under-reach (target closer than the leg can fold) is not reported, the planted-hips weight is noisy for a source with
   almost no lean. None triggered by the three sword configs.
 
+
+## From spec-sword-drawn-animation-polish (2026-12-03)
+
+- **Sword chain slide not re-measured in play after the idle change** — the new idle's frame 0 matches the old one and hit
+  1's start to 0.01 cm, so the chain start / exit slide was not re-run with `sword_combo_play_measure.cs`.
+- **Shield low ready misses two of its targets** — 15–16° from upright (target 15°) and the round shield's top edge ~3 cm
+  above the chest bone (target below); the kite's edge and the blade / body clearance were judged on look only.
+- **Shield turns outward when moving** — one constant arm pose follows the chest: 40–50° left in the walk, −89…−39° in the
+  run. Accepted on look; a second pose fitted on the walk, blended with movement, is the fix.
+- **Axe + shield keeps the old arm** — low ready is fitted on the sword stance and limited to it
+  (`OffhandArmRule.Effective`); over the default legs it turned the shield ~60° outward. Fit a pose for the axe carry
+  stance if the axe's shield hold looks wrong.
+- **Leg step review leftovers (not played):** the step's exit is measured on the clip alone, not through the 0.9 exit +
+  0.12 s blend; `WeaponSwitchStepBaker.Pose.Read` undoes only the root XZ / orientation import settings (not Y on feet,
+  offsets or level), fine for today's two idles.
+- **Sword run back / walk back / three strafes** keep 12–21° of left / right foot yaw difference: the mocap's own footwork.
+- **`Tools/Blender/mixamo_rest_avatar.cs`** has a placeholder `tables` path to set before a run.

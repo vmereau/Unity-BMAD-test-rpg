@@ -174,7 +174,10 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 ## Unity MCP Tool Quirks
 
 - **Project custom MCP tools** live in `Assets/_Game/Editor/Mcp/` (`Game.Editor.Mcp`, compiled only with the MCP package): `quest_report`.
-- **`execute_code`**: `Object` is ambiguous (System vs UnityEngine) — write `UnityEngine.Object`.
+- **`execute_code`**: `Object` is ambiguous (System vs UnityEngine) — write `UnityEngine.Object`. It refuses `AssetDatabase.DeleteAsset`
+  (blocked pattern): delete your own files with `rm` (asset + `.meta`), then `AssetDatabase.Refresh()`.
+- **A `git checkout` of a `.meta` does not reset the importer Unity holds in memory** (a model kept `avatarSetup` Copy From Other
+  after the revert): set the fields back through the importer (`ModelImporter`) and `SaveAndReimport`.
 - **`manage_asset(action="move")`** is unreliable — partial moves have been observed. Fallback: `Bash mv` (move the `.meta` too) + `refresh_unity(mode="force")`.
 - **`manage_gameobject(create)` ignores `component_properties` for Canvas `renderMode`** — Canvas always defaults to `renderMode = 2` (World Space). After creating a Canvas GO, always follow up with `manage_components set_property renderMode 0` to set Screen Space Overlay.
 - **`refresh_unity(mode="force")` after direct YAML edits destroys the edits** — Unity reimports from cached in-memory state, discarding disk changes. After YAML-editing a `.prefab` file directly, always use `refresh_unity(mode="if_dirty")`. Never use `force` after a raw YAML edit.

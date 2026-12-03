@@ -98,7 +98,12 @@ namespace Game.Player
         public bool IsBaseLeavingAttack => Bridge.IsBaseLeavingAttack;
         public void PlayDodge(bool isBackwardRoll = false) => Bridge.PlayDodge(isBackwardRoll);
         public void SetInCombat(bool value) => Bridge.SetInCombat(value);
-        public void PlayWeaponSwitch(bool draw, float speed) => Bridge.PlayWeaponSwitch(draw, speed);
+        /// <summary>Draw / sheathe clip, plus the Base leg step when <paramref name="legStep"/> (standing sword switch).</summary>
+        public void PlayWeaponSwitch(bool draw, float speed, bool legStep = false)
+        {
+            Bridge.PlayWeaponSwitch(draw, speed);
+            if (legStep) Bridge.PlayWeaponSwitchStep(draw);
+        }
         public void ResetWeaponSwitchTriggers() => Bridge.ResetWeaponSwitchTriggers();
         public void SetSneaking(bool value) => Bridge.SetSneaking(value);
         public void SetAiming(bool value) => Bridge.SetAiming(value);

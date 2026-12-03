@@ -13,9 +13,10 @@ namespace Game.Editor.Characters
     /// Builds the <c>LeftArm</c> layer of Humanoid_Template (spec-sword-shield-take-combo): a left-arm-only
     /// <see cref="AvatarMask"/> (shoulder to hand, no fingers — the <c>LeftHand</c> layer owns them), one constant-muscle
     /// clip per <see cref="OffhandArmPose"/> other than None, and the layer itself (Override, weight 0, after the hand
-    /// layers). <c>HandPoseDriver</c> steps the weight (<see cref="OffhandArmRule"/>); one pose today, so the layer has one
+    /// layers). <c>HandPoseDriver</c> steps the weight (<see cref="OffhandArmRule"/>) and writes the pose int that picks the
     /// state. Idempotent: the clip and mask are overwritten in place (GUIDs kept), the layer rebuilt at its index.
-    /// Muscle values are fitted on the Player rig over <c>sword and shield idle</c> (frame 0) by coordinate descent through
+    /// The torch's muscle values are fitted on the Player rig over <c>sword and shield idle</c> (frame 0, the same pose as
+    /// frame 0 of today's <c>sword shield idle calm</c>) by coordinate descent through
     /// a PlayableGraph (BAKE_RECIPES.md → Torch hold): hand at shoulder height, 0.40 m left / 0.26 m above / 0.14 m ahead of
     /// the chest bone, elbow out to the side, forearm 45° up, fist knuckles near vertical (torch upright). Idle and
     /// locomotion only: attacks release the layer (<see cref="OffhandArmRule"/>), no fixed pose clears the sword swings.
@@ -27,6 +28,9 @@ namespace Game.Editor.Characters
         public const string MASK_PATH = FOLDER + "/LeftArmMask.mask";
         public const string TORCH_CLIP_PATH = FOLDER + "/Torch Hold.anim";
         public const string TORCH_STATE = "TorchHold";
+        public const string SHIELD_CLIP_PATH = FOLDER + "/Shield Low Ready.anim";
+        public const string SHIELD_STATE = "ShieldLowReady";
+        private const float POSE_TRANSITION_SECONDS = 0.12f; // as the hand layers
         private const float CLIP_LENGTH = 1f;
 
         /// <summary>Torch hold: left-arm muscles (humanoid units), constant over the clip.</summary>
@@ -43,6 +47,25 @@ namespace Game.Editor.Characters
             ("Left Hand In-Out", 0.706f),
         };
 
+        /// <summary>
+        /// Shield low ready (spec-sword-drawn-animation-polish): fitted with <see cref="OffhandArmPoseFit"/> over
+        /// <c>sword shield idle calm</c> (frame 0) with the shields' <c>heldPose</c>: grip 0.07 m left of the root, 0.97 m
+        /// up, 0.41 m ahead, the shield 15 degrees from upright facing 5 degrees left of the character's front. The wrist
+        /// muscles were capped at 0.6: <c>heldPose</c> is solved for the block, where the face lies along the forearm.
+        /// </summary>
+        public static readonly (string muscle, float value)[] ShieldLowReady =
+        {
+            ("Left Shoulder Down-Up", 0.000f),
+            ("Left Shoulder Front-Back", 0.000f),
+            ("Left Arm Down-Up", -0.565f),
+            ("Left Arm Front-Back", 0.433f),
+            ("Left Arm Twist In-Out", 0.298f),
+            ("Left Forearm Stretch", 0.057f),
+            ("Left Forearm Twist In-Out", -0.792f),
+            ("Left Hand Down-Up", 0.600f),
+            ("Left Hand In-Out", 0.600f),
+        };
+
         [MenuItem("Tools/Characters/Build Offhand Arm Layer")]
         private static void BuildFromMenu()
         {
@@ -55,17 +78,26 @@ namespace Game.Editor.Characters
         {
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(HandPoseBuilder.CONTROLLER_PATH);
             if (controller == null) throw new InvalidOperationException($"OffhandArmLayerBuilder: no controller at {HandPoseBuilder.CONTROLLER_PATH}");
-            foreach (var (muscle, _) in TorchHold)
-                if (Array.IndexOf(HumanTrait.MuscleName, muscle) < 0)
-                    throw new InvalidOperationException($"OffhandArmLayerBuilder: unknown muscle '{muscle}'");
+            foreach (var pose in new[] { TorchHold, ShieldLowReady })
+                foreach (var (muscle, _) in pose)
+                    if (Array.IndexOf(HumanTrait.MuscleName, muscle) < 0)
+                        throw new InvalidOperationException($"OffhandArmLayerBuilder: unknown muscle '{muscle}'");
 
             EnsureFolder(FOLDER);
             var mask = WriteMask();
             var torch = WriteClip(TORCH_CLIP_PATH, TorchHold);
-            BuildLayer(controller, mask, torch);
+            var shield = WriteClip(SHIELD_CLIP_PATH, ShieldLowReady);
+            bool hasParam = false;
+            foreach (var p in controller.parameters) hasParam |= p.name == OffhandArmRule.POSE_PARAM;
+            if (!hasParam) controller.AddParameter(OffhandArmRule.POSE_PARAM, AnimatorControllerParameterType.Int);
+            BuildLayer(controller, mask, new[]
+            {
+                (TORCH_STATE, OffhandArmPose.TorchHold, torch),
+                (SHIELD_STATE, OffhandArmPose.ShieldLowReady, shield),
+            });
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
-            return $"built {OffhandArmRule.LAYER} layer (mask, {torch.name})";
+            return $"built {OffhandArmRule.LAYER} layer (mask, {torch.name}, {shield.name})";
         }
 
         private static AvatarMask WriteMask()
@@ -104,7 +136,9 @@ namespace Game.Editor.Characters
             return clip;
         }
 
-        private static void BuildLayer(AnimatorController controller, AvatarMask mask, AnimationClip torch)
+        // One state per pose, picked by the POSE_PARAM int from Any State; the first is the default (parameter 0 = None).
+        private static void BuildLayer(AnimatorController controller, AvatarMask mask,
+            (string state, OffhandArmPose pose, AnimationClip clip)[] poses)
         {
             // Rebuilt in place: a rebuild keeps the layer's index; a first build appends it after the hand layers.
             var layers = controller.layers;
@@ -118,10 +152,19 @@ namespace Game.Editor.Characters
 
             var sm = new AnimatorStateMachine { name = OffhandArmRule.LAYER, hideFlags = HideFlags.HideInHierarchy };
             AssetDatabase.AddObjectToAsset(sm, controller);
-            var state = sm.AddState(TORCH_STATE);
-            state.motion = torch;
-            state.writeDefaultValues = false;
-            sm.defaultState = state;
+            for (int i = 0; i < poses.Length; i++)
+            {
+                var state = sm.AddState(poses[i].state, new Vector3(300f, 60f * i, 0f));
+                state.motion = poses[i].clip;
+                state.writeDefaultValues = false;
+                if (i == 0) sm.defaultState = state;
+                var transition = sm.AddAnyStateTransition(state);
+                transition.AddCondition(AnimatorConditionMode.Equals, (int)poses[i].pose, OffhandArmRule.POSE_PARAM);
+                transition.hasExitTime = false;
+                transition.hasFixedDuration = true;
+                transition.duration = POSE_TRANSITION_SECONDS;
+                transition.canTransitionToSelf = false;
+            }
 
             controller.AddLayer(new AnimatorControllerLayer
             {

@@ -23,12 +23,14 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
+  isTrinket: 0
   equipVisualPrefab: {fileID: 4395296239982204464, guid: b267ba7449341ad4c9a42c5efe502da6, type: 3}
   strengthBonus: 0
   dexterityBonus: 0
   enduranceBonus: 0
   intelligenceBonus: 0
   defenseBonus: 6
+  offhandArmPose: 2
   blockStaminaCost: 12
   perfectBlockWindow: 0.2
   heldPose:

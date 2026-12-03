@@ -327,7 +327,7 @@ namespace Game.Combat
             _pendingDraw = entering;
             _weaponSwitchStartTime = Time.time;
             _stateManager.SetInCombat(entering);
-            _stateManager.BeginWeaponSwitch(entering, _config.weaponSwitchAnimSpeed);
+            _stateManager.BeginWeaponSwitch(entering, _config.weaponSwitchAnimSpeed, WantsSwitchStep());
         }
 
         private void OnBlockStarted(InputAction.CallbackContext ctx)
@@ -1247,7 +1247,7 @@ namespace Game.Combat
                 _stateManager.SetInCombat(false);
                 if (_equipmentVisuals != null) _equipmentVisuals.SetCombatState(false);
                 _equipmentSystem.Equip(item);
-                BeginDraw();
+                BeginDraw(legStep: false); // the legs already stand in the combat stance: no step from the standing pose
                 return;
             }
             _pendingEquip = item;
@@ -1255,7 +1255,7 @@ namespace Game.Combat
             _pendingDraw = false;
             _weaponSwitchStartTime = Time.time;
             _stateManager.SetInCombat(false);
-            _stateManager.BeginWeaponSwitch(false, _config.weaponSwitchAnimSpeed);
+            _stateManager.BeginWeaponSwitch(false, _config.weaponSwitchAnimSpeed, WantsSwitchStep());
             GameLog.Info(TAG, $"Equip swap: sheathing before equipping {item.itemName}");
         }
 
@@ -1275,12 +1275,24 @@ namespace Game.Combat
             if (_equipmentSystem.GetEquipped(EquipmentSlot.Weapon) != null) BeginDraw();
         }
 
-        private void BeginDraw()
+        private void BeginDraw(bool legStep = true)
         {
             _pendingDraw = true;
             _weaponSwitchStartTime = Time.time;
             _stateManager.SetInCombat(true);
-            _stateManager.BeginWeaponSwitch(true, _config.weaponSwitchAnimSpeed);
+            _stateManager.BeginWeaponSwitch(true, _config.weaponSwitchAnimSpeed, legStep && WantsSwitchStep());
+        }
+
+        // Leg step under the draw / sheathe (spec-sword-drawn-animation-polish): the equipped weapon's family stands in its
+        // own stance (sword) and the player is standing still on the ground.
+        private bool WantsSwitchStep()
+        {
+            WeaponSO weapon = _equipmentSystem != null ? _equipmentSystem.GetEquipped(EquipmentSlot.Weapon) as WeaponSO : null;
+            bool ownStance = weapon != null && weapon.archetype != null && weapon.archetype.fullBodyCombatLocomotion;
+            bool moving = _input != null
+                && _input.Player.Move.ReadValue<Vector2>().sqrMagnitude > WeaponSwitchStepRule.MOVE_INPUT_SQR;
+            return WeaponSwitchStepRule.ShouldStep(ownStance, moving, _stateManager.IsAirborne, _stateManager.IsSneaking,
+                _stateManager.IsSwimming);
         }
 
         private bool InventoryContains(ItemSO item)

@@ -80,7 +80,7 @@ namespace Tests.EditMode
         {
             Dictionary<string, AnimationClip> map = Overrides("Sword_AnimatorOverride.overrideController");
             foreach (var step in Steps) Assert.That(map[step.baseClip].name, Is.EqualTo(step.clip), step.baseClip);
-            Assert.That(map["Unarmed Idle Guard"].name, Is.EqualTo("sword shield idle"));
+            Assert.That(map["Unarmed Idle Guard"].name, Is.EqualTo("sword shield idle calm"));
         }
 
         [Test]
@@ -196,9 +196,9 @@ namespace Tests.EditMode
         [Test]
         public void Idle_Loops()
         {
-            var importer = AssetImporter.GetAtPath(CLIPS + "sword and shield idle.fbx") as ModelImporter;
+            var importer = AssetImporter.GetAtPath(CLIPS + "sword and shield idle (4).fbx") as ModelImporter;
             ModelImporterClipAnimation idle = importer.clipAnimations.Single();
-            Assert.That(idle.name, Is.EqualTo("sword shield idle"));
+            Assert.That(idle.name, Is.EqualTo("sword shield idle calm"));
             Assert.That(idle.loopTime, Is.True);
             Assert.That(idle.loopPose, Is.True, "Loop Pose");
             Assert.That(idle.events, Is.Empty);

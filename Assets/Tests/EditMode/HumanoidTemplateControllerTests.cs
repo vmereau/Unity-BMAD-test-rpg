@@ -67,6 +67,42 @@ namespace Tests.EditMode
                 Assert.That(binding.propertyName, Does.StartWith("Left "), $"{clip.name} keys only the left arm: {binding.propertyName}");
         }
 
+        // spec-sword-drawn-animation-polish: one state per off-hand arm pose, picked by the OffhandArmPose int from Any State.
+        [TestCase("TorchHold", (int)Game.Inventory.OffhandArmPose.TorchHold)]
+        [TestCase("ShieldLowReady", (int)Game.Inventory.OffhandArmPose.ShieldLowReady)]
+        public void LeftArmLayer_OneStatePerPose_PickedByThePoseInt(string stateName, int pose)
+        {
+            AnimatorController controller = LoadController();
+            Assert.That(controller.parameters.Any(p => p.name == OffhandArmRule.POSE_PARAM
+                && p.type == UnityEngine.AnimatorControllerParameterType.Int), $"int {OffhandArmRule.POSE_PARAM}");
+            AnimatorStateMachine sm = controller.layers[4].stateMachine;
+            AnimatorState state = FindState(sm, stateName);
+            Assert.That(state, Is.Not.Null, stateName);
+            Assert.That(sm.defaultState.name, Is.EqualTo("TorchHold"), "default state");
+            var clip = state.motion as AnimationClip;
+            Assert.That(clip, Is.Not.Null);
+            Assert.That(AnimationUtility.GetAnimationEvents(clip), Is.Empty);
+            var bindings = AnimationUtility.GetCurveBindings(clip);
+            Assert.That(bindings.Length, Is.EqualTo(9), "nine left-arm muscles");
+            foreach (var binding in bindings)
+                Assert.That(binding.propertyName, Does.StartWith("Left "), $"{clip.name}: {binding.propertyName}");
+            AnimatorStateTransition transition = sm.anyStateTransitions.Single(t => t.destinationState == state);
+            Assert.That(transition.hasExitTime, Is.False);
+            Assert.That(transition.canTransitionToSelf, Is.False);
+            Assert.That(transition.conditions.Single().parameter, Is.EqualTo(OffhandArmRule.POSE_PARAM));
+            Assert.That(transition.conditions.Single().mode, Is.EqualTo(AnimatorConditionMode.Equals));
+            Assert.That(transition.conditions.Single().threshold, Is.EqualTo((float)pose));
+        }
+
+        [TestCase("Shield_RoundWoodShield")]
+        [TestCase("Shield_KiteWoodShield")]
+        public void Shields_AskForTheLowReadyArm(string asset)
+        {
+            var shield = AssetDatabase.LoadAssetAtPath<Game.Inventory.ShieldSO>($"Assets/_Game/Data/Items/Shields/{asset}.asset");
+            Assert.That(shield, Is.Not.Null);
+            Assert.That(shield.offhandArmPose, Is.EqualTo(Game.Inventory.OffhandArmPose.ShieldLowReady));
+        }
+
         // spec-hand-pose-layer: finger-only layers built by Tools/Characters/Build Hand Poses.
         [TestCase(2, "LeftHand", "LeftHandPose", AvatarMaskBodyPart.LeftFingers, "LeftHand.")]
         [TestCase(3, "RightHand", "RightHandPose", AvatarMaskBodyPart.RightFingers, "RightHand.")]

@@ -303,11 +303,14 @@ namespace Game.Player
             GameLog.Info(TAG, $"Combat stance: {(value ? "DRAWN" : "sheathed")}");
         }
 
-        /// <summary>Starts a draw (true) or sheathe (false): locks switching and plays the clip at <paramref name="speed"/>.</summary>
-        public void BeginWeaponSwitch(bool draw, float speed)
+        /// <summary>
+        /// Starts a draw (true) or sheathe (false): locks switching and plays the clip at <paramref name="speed"/>, with the
+        /// leg step under it when <paramref name="legStep"/> (<c>WeaponSwitchStepRule</c>, decided by PlayerCombat).
+        /// </summary>
+        public void BeginWeaponSwitch(bool draw, float speed, bool legStep = false)
         {
             IsSwitchingWeapon = true;
-            if (_playerAnimator != null) _playerAnimator.PlayWeaponSwitch(draw, speed);
+            if (_playerAnimator != null) _playerAnimator.PlayWeaponSwitch(draw, speed, legStep);
         }
 
         /// <summary>Ends the draw / sheathe lock and clears any trigger the Animator has not taken.</summary>
