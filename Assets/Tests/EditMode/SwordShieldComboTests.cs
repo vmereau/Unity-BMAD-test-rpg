@@ -9,9 +9,11 @@ using UnityEngine;
 namespace Tests.EditMode
 {
     /// <summary>
-    /// One-handed sword combo from the Mixamo sword-and-shield pack (spec-sword-shield-take-combo): the sword override maps
-    /// the three attack states and the combat idle to the pack clips, the clips carry their own travel and the right
-    /// events, every window closes before its state's exit, and the axe keeps the previous two-hit combo.
+    /// One-handed sword combo, three mocap strikes fitted in Blender (spec-sword-combo-mocap-fit): the sword override maps
+    /// the three attack states to the fitted clips and the combat idle to the pack idle, the clips carry their own travel
+    /// and the right events, every window closes before its state's exit, the shared controller keeps Foot IK and the
+    /// short combo blend they need, and the axe keeps the previous two-hit combo. Travel and foot slide are measured in
+    /// play (Tools/Blender/sword_combo_play_measure.cs), not here.
     /// </summary>
     public class SwordShieldComboTests
     {
@@ -23,9 +25,9 @@ namespace Tests.EditMode
         // base clip → (FBX, state) of the sword combo
         private static readonly (string baseClip, string fbx, string clip, string state)[] Steps =
         {
-            ("lead jab step", "sword and shield slash.fbx", "sword shield cut", "Attack_1_State"),
-            ("hook step", "sword and shield slash (3).fbx", "sword shield rising cut", "Attack_2_State"),
-            ("uppercut step", "sword shield overhead.fbx", "sword shield overhead", "Attack_3_State"),
+            ("lead jab step", "sword cut fit.fbx", "sword cut fit", "Attack_1_State"),
+            ("hook step", "sword cut 2 fit.fbx", "sword cut 2 fit", "Attack_2_State"),
+            ("uppercut step", "sword finisher fit.fbx", "sword finisher fit", "Attack_3_State"),
         };
 
         private static Dictionary<string, AnimationClip> Overrides(string file)
@@ -128,7 +130,9 @@ namespace Tests.EditMode
                     ? new[] { "HitboxEnable", "HitboxDisable", "ComboWindowClose" }
                     : new[] { "HitboxEnable", "HitboxDisable", "ComboWindowOpen", "ComboWindowClose" }), name);
                 Assert.That(events["HitboxEnable"], Is.LessThan(events["HitboxDisable"]), name);
-                if (i > 0) Assert.That(events["HitboxEnable"] * length, Is.GreaterThanOrEqualTo(0.30f), name + ": chained hit late in the 0.42 s blend");
+                Assert.That(length, Is.InRange(1.0f, 1.4f + 0.01f), name + ": cut to wind-up, strike and a short settle");
+                Assert.That(events["HitboxEnable"] * length, Is.LessThanOrEqualTo(finisher ? 0.60f : 0.50f), name + ": the hit comes early");
+                if (i > 0) Assert.That(events["HitboxEnable"] * length, Is.GreaterThanOrEqualTo(0.20f), name + ": chained hit after the 0.2 s combo blend");
                 if (!finisher) Assert.That(events["ComboWindowOpen"], Is.GreaterThanOrEqualTo(events["HitboxDisable"]), name);
                 Assert.That(events["ComboWindowClose"], Is.LessThan(ExitTime(state)), name + ": window closes before the exit-time transition");
             }
@@ -152,6 +156,41 @@ namespace Tests.EditMode
                     Assert.That(times[i] - times[i - 1], Is.LessThan(config.attackStallTimeout),
                         $"{name}: {times[i] - times[i - 1]:F2} s without an attack callback");
             }
+        }
+
+        // The fitted clips keep their feet where the Blender fit put them only with Foot IK on, and their seams only
+        // hold with the short combo blend (spec-sword-combo-mocap-fit: 0.42 s slid a planted foot 9-19 cm).
+        [Test]
+        public void Controller_FootIkOnAttacks_ShortComboBlend()
+        {
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(CONTROLLER);
+            List<AnimatorState> states = controller.layers[0].stateMachine.states.Select(c => c.state).ToList();
+            foreach (string name in new[] { "Attack_1_State", "Attack_2_State", "Attack_3_State", "LockOn Locomotion" })
+                Assert.That(states.First(x => x.name == name).iKOnFeet, Is.True, name + ": Foot IK");
+            foreach (var (from, to) in new[] { ("Attack_1_State", "Attack_2_State"), ("Attack_2_State", "Attack_3_State") })
+            {
+                List<AnimatorStateTransition> combos = states.First(x => x.name == from).transitions
+                    .Where(t => t.destinationState != null && t.destinationState.name == to).ToList();
+                Assert.That(combos, Is.Not.Empty, from + " -> " + to);
+                foreach (AnimatorStateTransition combo in combos)
+                {
+                    Assert.That(combo.hasFixedDuration, Is.True, from);
+                    Assert.That(combo.duration, Is.EqualTo(0.2f).Within(0.005f), from + " -> " + to);
+                }
+                // the previous clip must hold its pose from the window to the end of the blend: the window is short
+                var (_, fbx, _, _) = Steps.First(s => s.state == from);
+                ModelImporterClipAnimation clip = ImportedClip(fbx);
+                Assert.That(Events(clip)["ComboWindowClose"] * Seconds(clip, fbx), Is.LessThanOrEqualTo(0.81f), from + ": window closes before the weight settles");
+            }
+        }
+
+        [Test]
+        public void SwordArchetype_NpcStepsFollowThePlayersChainTravel()
+        {
+            var sword = AssetDatabase.LoadAssetAtPath<WeaponArchetypeSO>(ARCHETYPES + "Archetype_OneHandedSword.asset");
+            float[] chain = { 0.51f, 0.17f, 0.20f };   // the player's travel per hit in a chain, measured in play (0.88 m)
+            for (int i = 0; i < chain.Length; i++)
+                Assert.That(sword.attackSteps[i].distance, Is.EqualTo(chain[i]).Within(0.05f), "step " + (i + 1));
         }
 
         [Test]

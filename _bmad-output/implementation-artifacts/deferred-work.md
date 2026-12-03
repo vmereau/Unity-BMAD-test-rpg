@@ -1973,3 +1973,22 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   path. Clip each piece at the bisector if it shows.
 - **No scene-side tests for the placer** (window and hole clipping, duplicate root, empty decal skip, LOD cull height):
   checked by hand only; they need a test scene with a terrain.
+
+## From spec-sword-combo-mocap-fit (2026-12-03)
+
+- **Late sword press restarts at hit 1.** The combo windows close at 0.80 s (hits 1–2) so the seams hold; a press between
+  0.80 s and the exit (1.13 / 1.25 s) takes the recovery-restart path. Widening the window to ~0.95 s would chain it at
+  the cost of an estimated 5–7 cm of foot slide on those late presses (not measured). User's call on feel.
+- **Other weapons under the 0.20 s combo blend and Foot IK were not measured**: axe, two-hander (its window rule in
+  `Combat/CLAUDE.md` is still argued with 0.42 s), bow, and transitions between Foot-IK states and the others (sneak,
+  dodge, stagger, knockdown: a 5–14 cm foot correction blending in or out).
+- **Unarmed NPC steps** (`CombatConfig`: 0.40 + 0.37 + 0.48 = 1.25 m) were tuned to the 1.22 m chain; the player's unarmed
+  chain is 1.34 m with the 0.20 s blend.
+- **Sword matrix rows not play-measured:** kite shield and finisher clearance (the round shield's box is crossed 0.12 s
+  into hit 2), cancels on each step, a sword NPC's path. An NPC's single hit stays 0.51 m ahead (player: 0.25 m).
+- **Exit transitions still carry the old clips' numbers**: each sword exit blend ends ~0.1 s past the clip's last frame
+  (held pose). Harmless; retune with the exit times if the clips change again.
+- **`mixamo_motion_fit.py`**: the knee hint is the source thigh direction (could flip on a near-straight leg moved far),
+  under-reach (target closer than the leg can fold) is not reported, the planted-hips weight is noisy for a source with
+  almost no lean. None triggered by the three sword configs.
+

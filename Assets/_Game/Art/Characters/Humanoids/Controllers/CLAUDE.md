@@ -145,8 +145,8 @@ references a shared blend tree deletes it for every state (rebuilt once this way
 
 Base motions: `Attack_1_State` = `lead jab step`, `Attack_2_State` = `hook step`, `Attack_3_State` = `uppercut step` (three
 distinct clips). Overrides are keyed on the **base clip**, so every weapon override must map all three, or that state plays the
-unarmed punch with a weapon in hand: sword `lead jab step` → `sword shield cut`, `hook step` → `sword shield rising cut`,
-`uppercut step` → `sword shield overhead` (axe override: `SwordAttackLeft` / `SwordAttackThrust` / `SwordAttackLeft`); two-handed `lead jab step` / `uppercut step` → `2hand attack refined`, `hook step` →
+unarmed punch with a weapon in hand: sword `lead jab step` → `sword cut fit`, `hook step` → `sword cut 2 fit`,
+`uppercut step` → `sword finisher fit` (axe override: `SwordAttackLeft` / `SwordAttackThrust` / `SwordAttackLeft`); two-handed `lead jab step` / `uppercut step` → `2hand attack refined`, `hook step` →
 `2hand attack 2 refined`.
 **Changing a base state's motion orphans the override entries keyed on the old clip** — re-key them in the same change
 and delete the stale `m_Clips` entries (`SerializedObject`), or the old clip stays referenced (or re-key in place: set
@@ -184,6 +184,21 @@ interrupt cleanup (hitbox and `IsAttacking` stay on).
 ---
 
 ## Transition Rules
+
+- **Combo blend = 0.20 s** (`Attack_1 → Attack_2`, `Attack_2 → Attack_3`, fixed duration; was 0.42 s until
+  spec-sword-combo-mocap-fit). Shared by every weapon and by NPCs. Older notes in these docs that say "the 0.42 s combo
+  blend" describe measurements made before the change.
+- **Foot IK is on for `Attack_1/2/3_State` and `LockOn Locomotion`**, off on the other states. Off, Unity's Humanoid
+  retarget does not keep a Mixamo clip's feet where the source has them on the Player (the sword pack: stance 14 cm
+  shorter, a planted foot wandering 5–9 cm); on, the feet land on the source's positions. A clip fitted in Blender
+  space (`mixamo_motion_fit.py`) needs it on. The unarmed clips were tuned with it off and shift by up to 11 cm with it
+  on (accepted on look, 2026-12-03).
+- **Chaining clips with planted feet.** A planted foot stays put through a crossfade only if both clips hold the same
+  foot position *relative to the root* for the whole blend (slide speed = blend rate × the difference). So: (1) match
+  the next clip's first frame to the previous clip's window pose in **FBX-origin** coordinates: Unity anchors a
+  clip's first frame on the file origin, not on the body, and the root then follows the centre of mass, arms included;
+  (2) the next clip must not shift its weight before the blend is over; (3) the previous clip must hold its pose from
+  the window open to the end of the latest blend. A foot in the air during the blend is free.
 
 - **Attack transitions use `interruptionSource = Destination`** (every Base attack-state transition + AnyState →
   `Attack_1`; tested). **Never `None` on the Base Layer**: a non-interruptible transition blocks AnyState too, so a dodge,

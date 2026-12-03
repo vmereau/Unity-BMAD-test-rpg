@@ -1,0 +1,28 @@
+{
+  "input_fbx": "Assets/_Game/Art/Characters/Humanoids/Animations/Combat/one handed/sword and shield/sword and shield slash (3).fbx",
+  "output_fbx": "Assets/_Game/Art/Characters/Humanoids/Animations/Combat/one handed/sword and shield/sword cut 2 fit.fbx",
+  "time_map": [[1, 1], [12, 21], [21, 30], [38, 51], [43, 51]],
+  "lead": "L",
+  "lateral_scale": 0.5,
+  "forward_scale": 0.8,
+  "foot_forward_scale": {
+    "R": 0.65
+  },
+  "foot_lateral_scale": {
+    "L": 0.0,
+    "R": 0.5
+  },
+  "part_time_map": {
+    "hips": [[21, 21], [30, 22], [38, 38]],
+    "R": [[21, 21], [30, 22], [38, 38]]
+  },
+  "offsets": [
+    {"part": "L", "m": [0.17, -0.27, 0.0], "frames": [1, 1, 99, 100]},
+    {"part": "R", "m": [0.17, -0.27, 0.0], "frames": [1, 1, 99, 100]},
+    {"part": "R", "m": [0.0, 0.03, 0.08], "frames": [1, 1, 6, 11]},
+    {"part": "hips", "m": [0.17, 0.0, 0.0], "frames": [6, 16, 99, 100]},
+    {"part": "hips", "m": [0.0, 0.0, -0.12], "frames": [1, 1, 6, 14]},
+    {"part": "hips", "m": [0.0, -0.27, 0.0], "frames": [6, 14, 99, 100]},
+    {"part": "hips", "m": [0.0, -0.16, 0.0], "frames": [1, 6, 7, 12]}
+  ]
+}

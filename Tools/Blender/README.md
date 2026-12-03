@@ -25,7 +25,9 @@ through the Blender MCP (`mcp__blender__execute_blender_code`) or from the Blend
 | `configs/sword/meshy_sword_cut.json` / `meshy_sword_backhand.json` / `meshy_sword_thrust.json` + `sources/meshy_sword_*_armature.fbx` | Inputs of the one-handed sword combo attempt (spec-sword-three-hit-combo, **abandoned: rejected on look, the clips are not in the project**; running a config writes `one handed/sword * step.fbx` again): same fit script, plus the blade aim and retime options below |
 | `sword_blade_measure.cs` | Unity MCP `execute_code` body (edit mode): per-frame blade direction, edge, tip and off-hand distances of one-handed clips on the Player rig, rebuilt from the right-hand socket and the archetype's `drawnPose`; optional shield held as `EquipmentVisuals` holds it, with its distance to the blade |
 | `sword_combo_play_measure.cs` | Unity MCP `execute_code` body (play mode): equips a weapon and an optional off-hand item and runs a list of chains (press times, Animator speed, a cancel on a given step), one CSV per run with the `action_root_motion_play_measure.cs` columns plus blade tip, hand and off-hand item distances; read by `action_root_motion_analyse.py` |
-| `mixamo_retime.py` + `configs/sword/sword_shield_overhead.json` | Retimes a Mixamo clip with a piecewise time map (`[[output_frame, source_frame], …]`, flat segment = hold) and exports an armature-only FBX: the sword finisher's slowed ending (spec-sword-shield-take-combo, `Combat/BAKE_RECIPES.md` → Sword finisher ending). `blender -b --factory-startup -P Tools/Blender/mixamo_retime.py -- <config>` |
+| `mixamo_retime.py` + `configs/sword/sword_shield_overhead.json` | Retimes a Mixamo clip with a piecewise time map (`[[output_frame, source_frame], …]`, flat segment = hold) and exports an armature-only FBX: the sword finisher's slowed ending (spec-sword-shield-take-combo, `Combat/BAKE_RECIPES.md` → Previous sword finisher ending; that clip is no longer referenced). `blender -b --factory-startup -P Tools/Blender/mixamo_retime.py -- <config>` |
+| `mixamo_motion_fit.py` + `configs/sword/mocap_cut.json` / `mocap_cut2.json` / `mocap_finisher.json` | Fits a Mixamo attack (lunge and step back to its idle) into a clip that stays forward and chains: retime, scaled strides, pinned feet, start-stance offsets (see *Mixamo motion fit*). The one-handed sword combo (spec-sword-combo-mocap-fit) |
+| `mixamo_fit_measure.cs` | Unity MCP `execute_code` body (edit mode): one clip on the Player rig with Foot IK on and off — root, hips, feet, blade tip and its speed (event timing) |
 | `meshy_motion_measure.cs` | Unity MCP `execute_code` body (edit mode): per-frame root travel and root-relative hips / feet / hands of the three clips on the Player rig — the input of the `start_match` / `end_match` offsets |
 | `action_root_motion_play_measure.cs` + `action_root_motion_analyse.py` | Unity MCP `execute_code` body (play mode) that runs an unarmed chain through `PlayerCombat.TryAttack` with chosen press times and logs one CSV row per frame; the Python script turns the CSVs into travel per attack, sideways drift, root speed inside the crossfades, planted-foot slide and velocity jumps |
 
@@ -106,6 +108,31 @@ Gotchas:
   (after ~3.5 m the StartingTown spawn has scenery in the way), and refill stamina (5 swings empty it).
 - Keep the clip's start on the world origin, and `Animator.feetPivotActive` at 0 in game: at 1, blends drag the player
   sideways (`PLAYER_COMBO.md` → Action root motion).
+
+## Mixamo motion fit
+
+`mixamo_motion_fit.py` shares `meshy_motion_fit.py`'s helpers and works on the Mixamo skeleton. Run it headless from
+the repo root (never through the Blender MCP: the import clears the scene):
+
+```
+blender -b --factory-startup -P Tools/Blender/mixamo_motion_fit.py -- Tools/Blender/configs/sword/mocap_cut2.json
+```
+
+It prints `FIT {...}`: `reach_clamp_max_m` and, when a leg was clamped, `reach_clamp_worst` (a leg that cannot reach its
+target: keep under ~3 cm on a planted foot); `end_shift_m` / `other_foot_end_miss_m` are in Blender axes (+X left, −Y
+forward), measured from the source's first frame, so whole-clip `offsets` show up in them. Config keys are in the script's docstring. Gotchas:
+
+- **The sword pack's FBX is a 1.6 cm tall figure in Blender** (armature object scale 0.01 on metre-sized bones); Unity's
+  Humanoid import hides it. The script reports and takes `offsets` in Player-rig metres (through the hips height).
+- **Positions are the source's own = what Unity shows with Foot IK on.** With Foot IK off the retarget moves the feet
+  (`Controllers/CLAUDE.md` → Transition Rules): judge and measure a fitted clip with Foot IK on.
+- **Unity anchors the first frame on the FBX origin** and then moves the root with the centre of mass. A start match is
+  therefore written as: feet offset for the whole clip, hips left on the source's spot at frame 1 and eased onto the
+  feet afterwards. Check it in Unity (first frame against the previous clip's window, root-relative).
+- A clip chained from a planted stance must hold its weight until the combo blend is over, and the previous clip must
+  hold its pose through its window (`part_time_map`): `Controllers/CLAUDE.md` → Chaining clips with planted feet.
+- An edit-mode camera render of several poses in one editor frame draws stale skinning (legs in an earlier pose while
+  the bones are right): do not judge a clip from such a strip, look in play.
 
 ## Unarmed foot step
 

@@ -884,7 +884,7 @@ AnimatorState:
   - {fileID: 7641325572605463842}
   - {fileID: -4044384565305389942}
   m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
+  m_IKOnFeet: 1
   m_WriteDefaultValues: 0
   m_Mirror: 0
   m_SpeedParameterActive: 0
@@ -2346,7 +2346,7 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.4229598
+  m_TransitionDuration: 0.2
   m_TransitionOffset: 0.00075596076
   m_ExitTime: 0.4395174
   m_HasExitTime: 0
@@ -3002,7 +3002,7 @@ AnimatorState:
   - {fileID: -4570783626297359340}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
+  m_IKOnFeet: 1
   m_WriteDefaultValues: 0
   m_Mirror: 0
   m_SpeedParameterActive: 0
@@ -3275,7 +3275,7 @@ AnimatorState:
   - {fileID: -1038229989806857624}
   - {fileID: 3739354397587089786}
   m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
+  m_IKOnFeet: 1
   m_WriteDefaultValues: 0
   m_Mirror: 0
   m_SpeedParameterActive: 0
@@ -4089,7 +4089,7 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.42296028
+  m_TransitionDuration: 0.2
   m_TransitionOffset: 0
   m_ExitTime: 0.34157395
   m_HasExitTime: 0
@@ -4468,7 +4468,7 @@ AnimatorState:
   - {fileID: 5198658384758840338}
   - {fileID: -7547395669516249119}
   m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
+  m_IKOnFeet: 1
   m_WriteDefaultValues: 0
   m_Mirror: 0
   m_SpeedParameterActive: 0

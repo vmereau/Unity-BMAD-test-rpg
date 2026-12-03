@@ -14,9 +14,9 @@ Combat/
 │                 Sheath Sword + Sword_AnimatorOverride; `sword braced guard source.fbx` (Meshy) → baked `Sword Braced Guard.anim`
 │                 (block without a shield, `BAKE_RECIPES.md`)
 │   └── sword and shield/ — the sword combo, from the Mixamo Sword and Shield Pack (rest of the pack untracked in
-│                 `Assets/mixamo packs/`): `sword and shield slash` / `slash (3)` (Attack_1 / 2), `sword shield overhead.fbx`
-│                 (Attack_3: `slash (4)` with its ending slowed in Blender, `BAKE_RECIPES.md` → Sword finisher ending; `slash (4)`
-│                 itself is the unreferenced source), `sword and shield idle` (the sword's CombatIdle and combat locomotion
+│                 `Assets/mixamo packs/`): `sword cut fit` / `sword cut 2 fit` / `sword finisher fit` (Attack_1 / 2 / 3, fitted in
+│                 Blender from `sword and shield slash`, `slash (3)` and `AttackThrust`; the pack attacks and
+│                 `sword shield overhead.fbx` are the unreferenced previous combo), `sword and shield idle` (the sword's CombatIdle and combat locomotion
 │                 idle), `walk` / `walk (2)` / `run` / `run (2)` / `strafe` … `strafe (4)` (the sword's combat locomotion,
 │                 `../../Controllers/CLAUDE.md` → Combat locomotion), `block idle` (the sword's shield guard)
 ├── two handed/ — 2hand idle / attack (+ attack refined, Blender) / attack 2 (+ attack 2 refined, Blender) / blocking / stagger, draw 1+2 / sheath 1+2 (sources) → baked `2hand draw.anim` /
@@ -68,26 +68,43 @@ retracts (~0.35–0.5). Thrust/jab clips need an earlier `HitboxEnable` than ove
 `ComboWindowOpen` also moves the combo blend start — re-check the transition rule in
 `../../Controllers/CLAUDE.md`.
 
-### One handed — sword (`one handed/sword and shield/`, spec-sword-shield-take-combo)
+### One handed — sword (`one handed/sword and shield/`, spec-sword-combo-mocap-fit)
 
-Three whole Mixamo sword-and-shield attacks, each starting and ending in `sword and shield idle` (the sword's CombatIdle),
-**clip root motion** (root XZ unbaked, rotation and Y baked on Original; `rootMotionScale` 1 on `Archetype_OneHandedSword`).
-Times in **seconds** (the `.meta` stores them normalized), timed on the sword hand's speed on the Player rig:
+Three sword mocap strikes fitted in Blender (`Tools/Blender/mixamo_motion_fit.py`, one config per clip in
+`Tools/Blender/configs/sword/mocap_*.json`): cut to wind-up → strike → short settle, the step back removed, each start
+matched to the previous clip's combo-window stance. **Clip root motion** (root XZ unbaked, rotation and Y baked on
+Original; `rootMotionScale` 1 on `Archetype_OneHandedSword`). Times in **seconds** (the `.meta` stores them normalized),
+timed on the blade tip on the Player rig:
 
-| Clip (FBX) | State | Length | HitboxEnable | HitboxDisable | ComboWindowOpen | ComboWindowClose |
-|------|-------|-------|-------------|--------------|-----------------|-----------------|
-| `sword shield cut` (`sword and shield slash`) | Attack_1 | 1.50 | 0.50 | 0.70 | 0.72 | 1.18 |
-| `sword shield rising cut` (`slash (3)`) | Attack_2 | 1.67 | 0.72 | 0.95 | 0.97 | 1.45 |
-| `sword shield overhead` (`sword shield overhead.fbx`) | Attack_3 (finisher) | 3.03 | 1.22 | 1.43 | — | 1.70 |
+| Clip (FBX = clip name) | Source | State | Length | HitboxEnable | HitboxDisable | ComboWindowOpen | ComboWindowClose |
+|------|------|-------|-------|-------------|--------------|-----------------|-----------------|
+| `sword cut fit` | `sword and shield slash` | Attack_1 | 1.40 | 0.45 | 0.63 | 0.65 | 0.80 |
+| `sword cut 2 fit` | `sword and shield slash (3)` | Attack_2 | 1.40 | 0.42 | 0.65 | 0.67 | 0.80 |
+| `sword finisher fit` | `one handed/AttackThrust` (an overhead cut) | Attack_3 (finisher) | 1.37 | 0.52 | 0.66 | — | 0.80 |
 
-- The cut and the rising cut lunge ~0.5 m and step back to the guard. A chained press (buffered: `PLAYER_COMBO.md` →
-  Combo press buffer) fires at the window open, before the step back, so a buffered chain advances 0.52 / 0.39 / 0.78 m
-  (1.7 m); a late press lunges again from where the step back left it (1.0 m). A single cut ends 0.11 m forward.
-- The overhead leaps (hips +0.5 m), lands in a crouch and rises; it ends 1.05 m forward. Its rise is slowed ×1.5 + held
-  0.2 s so the exit (0.8958 × 3.03 = 2.72 s) starts once standing.
-- Every window closes before its state's exit-time transition (0.8065 / 0.8897 / 0.8958 normalized) — `SwordShieldComboTests`.
-- Held shields touch the blade (0 m, box-to-line) for ~0.1 s at the start of the rising cut (round) and the end of the cut
-  (kite): the pack was recorded with its own shield.
+- Footwork: hit 1 steps with the lead (left) foot and the rear follows; hit 2 keeps the lead foot planted and gathers the
+  rear foot up beside it (the source's step through, scaled to 65 %); the finisher steps the lead foot out 0.57 m (added
+  in the fit: the source stands still). In a chain the root travels 0.51 / +0.17 / +0.28 m to each strike; the finisher
+  gives 0.08 m back as it settles, so the chain ends 0.88 m ahead (0.51 + 0.17 + 0.20), the same for the earliest and the
+  latest press. A single cut ends 0.25 m ahead: no foot steps back, the weight settles
+  from the lunge onto the idle stance (the root is the centre of mass).
+- **They need Foot IK on and the 0.20 s combo blend** (`Controllers/CLAUDE.md` → Foot IK, Chaining clips with planted
+  feet). With the old 0.42 s blend the same clips slid a planted foot 9–19 cm at each seam; with 0.20 s, ≤ 3 cm.
+- The combo windows are short on purpose (0.65–0.80, 0.67–0.80): each clip holds its pose from the window open to the
+  end of the blend (hit 2 through `part_time_map`), then settles. Do not move `ComboWindowClose` later without moving
+  the settle. A press up to `comboPressBufferTime` before the open still chains.
+- Every window closes before its state's exit-time transition (0.8065 / 0.8897 / 0.8958 normalized: 1.13 / 1.25 /
+  1.22 s) — `SwordShieldComboTests`. The settle is over by 1.20 / 1.23 / 1.23 s, a little into hit 1's exit blend:
+  measured ≤ 3 cm of foot slide on each exit. No test covers the settle: re-measure in play after a re-fit.
+- **A press after the window (0.80 s) and before the exit (1.13 / 1.25 s) restarts the combo at hit 1** (recovery
+  restart, `PLAYER_COMBO.md`); the previous clips chained until 1.18 / 1.45 s. Held movement cancels the recovery from
+  0.80 s as well, before the weight settles (the single cut then stays ~0.5 m ahead).
+- With a round shield the blade crosses the shield box for a moment 0.12 s into hit 2 (during the blend). The kite
+  shield and the finisher were not measured.
+- The previous combo's clips stay in the folder, unreferenced, for a revert: `sword shield cut` (`sword and shield
+  slash.fbx`), `sword shield rising cut` (`slash (3)`), `sword shield overhead` (`sword shield overhead.fbx`).
+- Sword NPCs play the same clips on scripted `attackSteps` (0.51 / 0.17 / 0.21 m: the player's three-hit chain, 0.89 m).
+  A scripted step never moves back, so an NPC's single hit stays 0.51 m ahead where the player's settles to 0.25 m.
 
 **Sword combat locomotion** (spec-sword-shield-pack-locomotion): the pack's walk / run / strafe loops, imported Humanoid,
 Loop Time + Loop Pose, root rotation and Y baked on Original, **root XZ not baked** (they travel; `applyRootMotion` is off,

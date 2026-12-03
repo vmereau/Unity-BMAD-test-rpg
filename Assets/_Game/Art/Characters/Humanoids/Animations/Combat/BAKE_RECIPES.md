@@ -200,7 +200,26 @@ runs; `SampleAnimation` can't read a masked layer). `BowIdleBaker.Measure` retur
 
 ---
 
-## Sword finisher ending (`one handed/sword and shield/sword shield overhead.fbx`, spec-sword-shield-take-combo)
+## Sword combo fit (`sword cut fit` / `sword cut 2 fit` / `sword finisher fit`, spec-sword-combo-mocap-fit)
+
+`Tools/Blender/mixamo_motion_fit.py` + `Tools/Blender/configs/sword/mocap_cut.json` / `mocap_cut2.json` /
+`mocap_finisher.json` (`Tools/Blender/README.md` → Mixamo motion fit). Re-run a config, then `refresh_unity`; the
+`.meta` next to each FBX holds the events.
+
+- **Hit 1** (`sword and shield slash`): wind-up × 1.25, cut at real time, recovery × 1.5, last 0.2 s held; feet pinned
+  from the end of the cut (`plant_from`: the source's step back is dropped), feet kept in their lanes.
+- **Hit 2** (`slash (3)`): wind-up × 1.8, strike at real time; rear foot's step through scaled to 65 %, hips forward
+  80 %; start written around the FBX origin (feet 0.27 m back and 0.17 m right, hips eased onto them after frame 6, a
+  0.16 m counter shift against the sword arm's swing over frames 1–12); hips and rear foot held through the window
+  (`part_time_map`), then they return together.
+- **Finisher** (`AttackThrust`, a copy of the motion: the axe still uses the original): wind-up × 1.8, strike at real
+  time, recovery × 2.35; a 0.57 m lead-foot step over frames 2–10 (offsets: the source has none), hips lowered 7 cm
+  through the strike so the longer stance reaches, hips eased 0.14 m forward in the recovery to end on the idle stance.
+- Check after a re-fit: `mixamo_fit_measure.cs` (edit mode, feet and blade), then the stance of each clip's first frame
+  against the previous clip's window (root-relative, within 5 cm), then a chain in play
+  (`sword_combo_play_measure.cs`): each planted foot within 3 cm through the seams.
+
+## Previous sword finisher ending (`one handed/sword and shield/sword shield overhead.fbx`, spec-sword-shield-take-combo, unreferenced)
 `slash (4)` (Mixamo sword-and-shield pack, 2.43 s) ended abruptly in game: `Attack_3_State` leaves at 0.8958 normalized,
 while the character was still rising from the landing crouch. `Tools/Blender/mixamo_retime.py` +
 `Tools/Blender/configs/sword/sword_shield_overhead.json` resample every bone through a piecewise time map — source frames

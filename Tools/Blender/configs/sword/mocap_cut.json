@@ -1,0 +1,10 @@
+{
+  "input_fbx": "Assets/_Game/Art/Characters/Humanoids/Animations/Combat/one handed/sword and shield/sword and shield slash.fbx",
+  "output_fbx": "Assets/_Game/Art/Characters/Humanoids/Animations/Combat/one handed/sword and shield/sword cut fit.fbx",
+  "time_map": [[1, 1], [13, 16], [26, 29], [37, 46], [43, 46]],
+  "plant_from": 26,
+  "lead": "L",
+  "lateral_scale": 0.5,
+  "foot_forward_scale": {"R": 0.9},
+  "foot_lateral_scale": {"L": 0.0, "R": 0.0}
+}

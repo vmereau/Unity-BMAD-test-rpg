@@ -162,9 +162,10 @@ a 0 multiplier — a struct element just added in the Inspector — into 1.
 ## Action root motion (`ActionRootMotion`, the unarmed and sword combos)
 
 Clip-driven chains today: the unarmed combo (below) and the one-handed sword (`Archetype_OneHandedSword`, `rootMotionScale`
-1 on its three steps: Mixamo sword-and-shield clips, `Art/.../Animations/Combat/CLAUDE.md` → One handed — sword). The
-sword's cut / rising cut lunge and step back: a buffered chain fires before the step back (1.7 m over three hits), a
-late press after it (1.0 m); the unarmed notes below hold for both.
+1 on its three steps: sword mocap fitted in Blender, `Art/.../Animations/Combat/CLAUDE.md` → One handed — sword). The
+sword chain ends 0.88 m ahead whatever the press time (its clips hold their pose through the combo window); the unarmed
+notes below hold for both. The combo blend is 0.20 s since spec-sword-combo-mocap-fit: the unarmed figures below were
+measured with 0.42 s (unarmed chain travel then 1.22 m, now 1.34 m).
 
 Hybrid from `docs/IDEAS.md`: locomotion stays code-driven, an action clip carries its own travel. `ActionRootMotion`
 implements `OnAnimatorMove` on the Player root (the Animator's GameObject), which makes Unity hand root motion to the
