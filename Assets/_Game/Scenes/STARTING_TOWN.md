@@ -104,104 +104,16 @@ Built by Camp Edge (`Editor/World/CLAUDE.md` → Camp Edge for the procedure).
 `Fort`, `RampGate`, `Docks`, `BridgeRails`, `Barricades` and `HuntersFire` are built by Sites; the hand-built
 `CampBridge`, `CompanyCliff`, `FightPit` and the root `SM_Barricade_*` are not (ownership: `Editor/World/CLAUDE.md`).
 
-- **Docks:** the two hand-built `SM_WoodPlatformFloorKit_01a` deck pieces live in `Docks` and stay; rerun Sites if they
-  move. The deck's colliders sit 0.45 m under the planks with holes at the T junction, and its planks have gaps that
-  split a render-mesh bake, so `DeckFloor_*` are the walkable surface for the player and the bake: a box with its
-  `MeshRenderer` on `ShadowsOnly`. The deck model's own collider rises to y 1.2 at the edges, so a straight walker can
-  snag near the T junction at (7.5, 69.3); agents and the player pass.
-- **Barricades:** `SM_Barricade_*` colliders match their mesh bounds, but the meshes are sparse, so the bake leaves
-  NavMesh inside them; `Barricades/NotWalkable_*` close that.
-- **HuntersFire** is driven by `ClockNightLight`. A point light only reaches the ground around it, so the 80–90 m read
-  comes from the flame and halo quads, which centre near y 3 because the rim clears the (11, 35) sight line by only 0.4 m.
-- `Fort` is under **Fort hill**, `FightPit` under **Lakeside**.
-
----
-
-## Camp interior
-
-Sites builds these from `Editor/World/Area1CampInterior`, and Camp Edge builds the fence lines (`inner-fence-*`,
-`dock-fence-*`, `compound-fence-*`). Rerun both if `warehouse` moves: Camp Edge clips the panels at its footprint, so
-its walls are the fence there, and the rubble boxes (`Warehouse/Colliders/Rubble`) close the line under the floor.
-
-- The inner palisade runs ring to ring, so the gate at (0, 9) is the only way between the two halves inside the ring;
-  everything else goes out through an opening.
-- The warehouse is a real route: camp ramp, floor at the highest ground its 5 × 5 samples find in the footprint,
-  river door, landing, ramp to the deck. It is the doc's Storage Hut, and since 2026-11-26 an instance of the
-  generated `Prefabs/World/Warehouse/Warehouse.prefab` (contract and known limits: that folder's `CLAUDE.md`): both
-  ramps and the landing have handrails, a rubble bank and collider boxes close the space under the floor, and a
-  lantern by each cart door lights at night. The NavMesh still links the low tip of the warehouse's camp ramp, so a walker
-  heading east from the player's hut goes round its foot.
-- **Cellar** (`spec-area-1-warehouse-cellar`): a rubble-walled room under the landing and most of the hall, inside faces
-  x 13.8..19.9, z 50.1..59.0, floor y 0.1 (buried rocks stop it at z 50). Its plank door is in the dock-side wall under the landing at
-  x 17.9..19.0 (locked: `Key_WarehouseCellar` or Lockpicking 1; a stone step up from the shelf); a shut hatch lies in the hall's floor at
-  x 14.2..15.2, z 54.3..55.3 with a ladder under it (opening it is a later spec). The terrain has a **hole** there
-  (heights unchanged), hidden in the cellar's walls: sculpting or painting near x 13..21, z 49..59 shows nothing
-  inside the room, and moving the warehouse means running `Place Warehouse Cellar` again and closing the old hole.
-  Stores (casks, crates, sacks) are `Warehouse/CellarGoods`; two casks stand outside, east of the door. Contract:
-  `Prefabs/World/Warehouse/CLAUDE.md` → Cellar; look: `Art/Environment/Camp/WAREHOUSE_CELLAR_CONCEPTS.md`.
-- **Quay** (`spec-area-1-warehouse-quay`, part of the warehouse prefab): a plank deck x 6.5..24.2, z 61..65.5 at
-  y 0 along the dock shelf, with a moored barge (x 13.6..21, z 66..68.2), two lantern posts, a net rack at its west
-  end and kit goods along its river edge (`Warehouse/QuayGoods`, placed from the model's parts file). Its south
-  2 m and the shelf beside it are the cart lane from the river ramp's foot to the gate: keep them clear, and put
-  nothing taller than 2 m west of x 9 (the hunter's fire). `DockGuard/WP_3_RampFoot` stands on the deck.
-- **Cargo crates** (`WarehouseInventory`, hand-owned scene root, not in the prefab): `Crate_1..4` (0.54 m kit
-  crates owned by Osgar, authored empty, take-only so the player can't put anything in) in a row against the hall's south wall at z 48.7..49.3, x 10.3..14.5, west of
-  the cart lane and clear of the hatch and the guard's waypoints; `Shipment/Load_1..4` are hidden inventories (no
-  collider) that a `FactSeizure` empties into each crate when the quest starts. Keep x 10..15, z 48.3..49.5 clear.
-- **Tally room:** a lean-to east of the hall (x 21..24.3, z 52.2..57.6, floor y 4.65), entered from the hall by
-  `TallyDoor` in the east gable (z 54.3..55.44, unlocked). Its south and east walls are the palisade's panels
-  (`outer-fence-3/Panel_061`, `_062`, `dock-fence-upper/Panel_147`, `_148`): removing or moving one opens the room.
-  Under it a dry-stone retaining wall (face z 57.7) holds the bank, and behind that wall lies the **cellar's side
-  room** (x 21.25..23.2, z 52.95..56.4, floor y 0.1), reached through the cellar's east wall, under a second
-  terrain hole (x 20.5..23.4, z 52.7..56.6). Its south wall holds the opening of the gang's smuggling tunnel
-  (x 21.7..22.9; see **Lakeside**). Contract: `Prefabs/World/Warehouse/CLAUDE.md` → Quay; look:
-  `Art/Environment/Camp/QUAY_CONCEPTS.md`.
-- The dock spur at x 24.5 clears the hand-placed barricades and runs into the river. `DockGate` is an instance of
-  the generated `Prefabs/World/DockGate/DockGate.prefab` (that folder's `CLAUDE.md`): a palisade gateway 2.5 m
-  clear and 3.2 m high with two leaves standing open, the guard's lean-to outside it (x 26.3..28.6, z 56.1..57.6)
-  and a fire basket at (27.4, 60.85) that burns at night. Restricting the gate is later gameplay.
-- The work yard outside `BrokenStretch` leaves the walk from the warehouse's river ramp to the dock clear.
-- Each area keeps part of its block free for later NPCs.
-
-### Camp centre
-
-Sites builds `CampCentre` (stage, punishment post, flags round the square, on the inner gate and on the warehouse) from
-`Editor/World/Area1TentCamp` and the `camp-centre` point, even while the settlement is hand-owned.
-
-- **The stage's deck is hand-owned:** `Camp/CampCentre/StageKit` (same world pose as the tool's `Stage`) holds the kit
-  beams, floors, stair and torches. The tool's `Stage` keeps only the post, pillory, chain and banner, pinned by
-  `hand-edits.json`, which also removes its blockout `Platform` / `Step_*`. Never add art under
-  `Area1_Blockout/CampCentre`: a Sites run replaces the root, and hand edits can't keep added children (the deck was
-  lost that way in the gang house run, `spec-restore-camp-stage-kit`).
-- Three 6 m sight lanes run from the post to `arrival-gate`, `wilderness-trail`'s first point and `inner-gate`.
-- `Area1TentCamp.TryRead` still checks the layout's tent / fire points (`players-tent`, `tents-*`, `fire-*`,
-  `black-market`, `zone-ditch`) before every Sites run: it stops a run if any stands in a lane, on the square, on
-  `lakeside`, on the fight pit's bank, in the ditch, too close to the inner fence or to another point, or on the
-  warehouse, the work-gang tents or the latrine, so move points in the layout and rerun.
-- Steps stay under the player's 0.3 m `stepOffset` (stage risers 0.24 m), and doors are at least 2.1 m high, because the
-  player's capsule reaches 1.8 m.
-- The Warden stands at (−3, 12) by the gate by day; event-001 snaps him to the stage (see **Arrival sequence**).
-
----
-
-## Company compound
-
-The north bank between `Tower_R` and the dock spur.
-
-- `compound-fence-upper` and `-lower` (Camp Edge) close it on the west, and the lower line runs to z 84, because the
-  river at z 81 is 1.2 m deep and swimming starts at 1.3 m. The only ways in are `CompoundGate` (5 m, open), the
-  warehouse, `DockGate` or swimming.
-- **Road paint:** the terrain tool paints `path-*` in mud under the carved roads, then `delivery-road` in Road and
-  `company-road` in Cobble, so the Company Road stays clean over everything, including through the inner gate. These
-  lines are paint only and never reach `CarveRoads` (moving one: `Editor/World/CLAUDE.md` → Run order). The Company Road
-  is also hand-painted Road through the centre (`Editor/World/CLAUDE.md` → Hand-painted camp ground).
-- No trees grow inside the `compound` rectangle.
-- The Company Road is 5 m wide to the rock ramp at (17.3, −21), and the ramp keeps its 2–4 m between hand-placed rocks.
-- The warehouse ramps are 3.5 m wide for carts: 17.6° on the camp side, 16.2° on the river side. The river ramp's north
-  edge stands about 0.8 m over the falling bank near its foot, so the player joins it from the foot end; the bake still
-  links that edge, so a straight walker from the deck snags there.
-- `StagingYard` holds the cart shed, stacks, smokehouse, net racks and gutting table, west of the tents-to-fire strip and
-  north of the delivery road.
+- **Docks:** the pier is part of the fishery prefab (`StagingYard/Pieces/Pier`): landing stage x −2.8..6.5 joining the
+  quay at x 6.5 on the same deck level (y 0), finger to a T-head (x −5..6, z 73.5..76), a stair down to the float
+  (`Pieces/Float`, y −1.75, x −9.9..−7.6), a plank ramp onto the beach at the stage's west end. `Docks` holds only the
+  punt (`Boat`, hand-placed north of the head's west half). The Dock Guard's waypoints stand on the pier
+  (`WP_0_Shore` (0.9, 64.6), `WP_1_WestTip` (−4, 74.6), `WP_2_EastTip` (5.2, 74.6)); `RA_Docks/RA fishery pier` covers
+  the pier and float, not the beach.
+- `StagingYard` is the **Company fishery**, an instance of the generated fishery prefab in 20 movable pieces
+  (`Prefabs/World/Fishery/CLAUDE.md`): enterable smokehouse (door south, toward the road) with a salting lean-to, cart
+  shed, drying racks, gutting station, net yard, two skiffs, west of the tents-to-fire strip and north of the delivery
+  road. Ground zones `fishery-bank` (grass) and `fishery-beach` (trodden) in `camp-ground.json`.
 - `GuardPost` (`guard-post`, which has a `yaw`, like `gang-house`) is the enterable house in the corner by the gate, with
   `Lockup` and `TallyShed` as closed shapes under it. The ground falls about 3 m across the house, so its floor sits at
   the highest point, a skirt closes the underside, and the 1.6 m ramp lengthens up to 7 m of plan until it is no steeper

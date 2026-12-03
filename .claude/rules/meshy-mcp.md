@@ -106,3 +106,9 @@ unexpectedly. Prompt rules and the per-clip prompt log for combat clips:
 - Small props drift toward the foreground (a stool and a fire basket moved in two views of four), and a steep
   top-down view lost what was outside the subject (a river and a dock became a stream between rocks): name such
   things in the view paragraph as "stays exactly as it is".
+- **"Far off" buildings get painted where there is room** (fishery F3): sheds described as "far off, against the log
+  fence" appeared on the opposite river bank. Give their side of the frame, or leave distant buildings out of the
+  view paragraph. In the same view, placeholder decks over water in the middle distance stayed in the placeholder
+  colour: name them by position ("the orange deck on the right, over the water").
+- A river behind buildings seen from a slope was painted as grass (fishery F1); "the river stays open water" in the
+  repaint rules kept it in the six later views.

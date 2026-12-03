@@ -131,12 +131,51 @@ namespace Game.Editor.World
                 problem = $"anchor '{name}' must be {count} numbers";
                 return false;
             }
+            if (!TryReadPieces(parts, out HashSet<string> seen, out problem)) return false;
+            foreach (string needed in new[] { HOUSE, SENTRY })
+                if (!seen.Contains(needed))
+                {
+                    problem = $"no piece '{needed}'";
+                    return false;
+                }
+            if (!(parts["restricted"] is JObject restricted) || !(restricted["boxes"] is JArray areaBoxes) || areaBoxes.Count == 0
+                || !(restricted["y"] is JArray span) || span.Count != 2 || !AllNumbers(span) || (float)span[1] <= (float)span[0])
+            {
+                problem = "'restricted' needs 'boxes' and 'y' [bottom, top]";
+                return false;
+            }
+            var areas = new Vector4[areaBoxes.Count];
+            for (int i = 0; i < areas.Length; i++)
+            {
+                if (!(areaBoxes[i] is JArray b) || b.Count != 4 || !AllNumbers(b) || (float)b[1] <= (float)b[0] || (float)b[3] <= (float)b[2])
+                {
+                    problem = "every 'restricted' box must be [min x, max x, min z, max z]";
+                    return false;
+                }
+                areas[i] = new Vector4((float)b[0], (float)b[1], (float)b[2], (float)b[3]);
+            }
+            post = new PostFacts
+            {
+                Centre = new Vector2((float)centre[0], (float)centre[1]), Yaw = (float)parts["yaw"], FloorWorldY = (float)parts["floorWorldY"],
+                Anchors = anchors, RestrictedBoxes = areas, RestrictedY = new Vector2((float)span[0], (float)span[1]),
+            };
+            problem = null;
+            return true;
+        }
+
+        /// <summary>
+        /// The <c>pieces</c> list of a parts file written by a piece-built model script (the guard post's, the
+        /// fishery's): every piece has a name of its own, a pose, its meshes and its lists of boxes, lights and goods.
+        /// </summary>
+        internal static bool TryReadPieces(JObject parts, out HashSet<string> seen, out string problem)
+        {
             if (!(parts["pieces"] is JArray pieces) || pieces.Count == 0)
             {
+                seen = null;
                 problem = "no list 'pieces'";
                 return false;
             }
-            var seen = new HashSet<string>();
+            seen = new HashSet<string>();
             foreach (JToken token in pieces)
             {
                 if (!(token is JObject piece) || piece["name"] == null || piece["name"].Type != JTokenType.String || !IsVector(piece["position"]) || !IsNumber(piece["yaw"])
@@ -191,42 +230,15 @@ namespace Game.Editor.World
                         return false;
                     }
             }
-            foreach (string needed in new[] { HOUSE, SENTRY })
-                if (!seen.Contains(needed))
-                {
-                    problem = $"no piece '{needed}'";
-                    return false;
-                }
-            if (!(parts["restricted"] is JObject restricted) || !(restricted["boxes"] is JArray areaBoxes) || areaBoxes.Count == 0
-                || !(restricted["y"] is JArray span) || span.Count != 2 || !AllNumbers(span) || (float)span[1] <= (float)span[0])
-            {
-                problem = "'restricted' needs 'boxes' and 'y' [bottom, top]";
-                return false;
-            }
-            var areas = new Vector4[areaBoxes.Count];
-            for (int i = 0; i < areas.Length; i++)
-            {
-                if (!(areaBoxes[i] is JArray b) || b.Count != 4 || !AllNumbers(b) || (float)b[1] <= (float)b[0] || (float)b[3] <= (float)b[2])
-                {
-                    problem = "every 'restricted' box must be [min x, max x, min z, max z]";
-                    return false;
-                }
-                areas[i] = new Vector4((float)b[0], (float)b[1], (float)b[2], (float)b[3]);
-            }
-            post = new PostFacts
-            {
-                Centre = new Vector2((float)centre[0], (float)centre[1]), Yaw = (float)parts["yaw"], FloorWorldY = (float)parts["floorWorldY"],
-                Anchors = anchors, RestrictedBoxes = areas, RestrictedY = new Vector2((float)span[0], (float)span[1]),
-            };
             problem = null;
             return true;
         }
 
-        private static bool IsNumber(JToken token) => token != null && (token.Type == JTokenType.Float || token.Type == JTokenType.Integer);
+        internal static bool IsNumber(JToken token) => token != null && (token.Type == JTokenType.Float || token.Type == JTokenType.Integer);
 
         private static bool IsText(JToken token) => token != null && token.Type == JTokenType.String;
 
-        private static bool AllNumbers(JArray array)
+        internal static bool AllNumbers(JArray array)
         {
             foreach (JToken value in array)
                 if (!IsNumber(value)) return false;
@@ -256,7 +268,7 @@ namespace Game.Editor.World
             if (File.Exists(MODEL_PATH))
             {
                 AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
-                Remap();
+                Remap(MODEL_PATH);
             }
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(MODEL_PATH);
             var lantern = AssetDatabase.LoadAssetAtPath<GameObject>(LANTERN_PATH);
@@ -310,10 +322,10 @@ namespace Game.Editor.World
         }
 
         /// <summary>The model's materials (Wh_*) point at the same camp materials as the warehouse's, except the cloth slot: sackcloth.</summary>
-        private static void Remap()
+        internal static void Remap(string modelPath)
         {
             var source = AssetImporter.GetAtPath(REMAP_SOURCE) as ModelImporter;
-            var target = AssetImporter.GetAtPath(MODEL_PATH) as ModelImporter;
+            var target = AssetImporter.GetAtPath(modelPath) as ModelImporter;
             var cloth = AssetDatabase.LoadAssetAtPath<Material>(CLOTH);
             if (source == null || target == null) return;
             Dictionary<AssetImporter.SourceAssetIdentifier, Object> have = target.GetExternalObjectMap();
@@ -361,7 +373,7 @@ namespace Game.Editor.World
         /// Roofs, furniture, fences and yard things are Not Walkable for the bake; cloth and thin iron are left out;
         /// the frame, the walls and the floor carry no modifier (one on the frame would cut the floor at every post).
         /// </summary>
-        private static void BuildPiece(Transform pieces, Transform model, JObject piece, GameObject lantern, DayNightConfigSO dayNight, Material glow, Material flag)
+        internal static void BuildPiece(Transform pieces, Transform model, JObject piece, GameObject lantern, DayNightConfigSO dayNight, Material glow, Material flag)
         {
             var holder = new GameObject((string)piece["name"]).transform;
             holder.SetParent(pieces, false);
@@ -688,7 +700,7 @@ namespace Game.Editor.World
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static Vector3 Vector(JToken array) => new Vector3((float)array[0], (float)array[1], (float)array[2]);
+        internal static Vector3 Vector(JToken array) => new Vector3((float)array[0], (float)array[1], (float)array[2]);
 
         internal static JObject ReadParts() => ReadParts(PARTS_PATH);
 

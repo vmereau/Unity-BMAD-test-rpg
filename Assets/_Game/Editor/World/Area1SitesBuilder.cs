@@ -475,9 +475,12 @@ namespace Game.Editor.World
             Bounds bridgeDeck = default;
             bool bridgeFound = bridge != null && TryBounds(bridge, out bridgeDeck) && bridgeDeck.size.z > RAIL_END_INSET * 2f;
             bool barricadesFound = TryFindBarricades(root, out List<BoxCollider> barricades);
-            if (!deckFound || !bridgeFound || !barricadesFound)
+            // The staging yard root is the generated fishery (FisheryBuilder), whose pier replaces the hand-built kit deck:
+            // with it the deck is not needed, and only the punt is built under Docks.
+            bool fisherySeated = FisheryBuilder.CanSeat(Area1BlockoutBuilder.Position(features[STAGING_YARD_FEATURE]), out FisheryBuilder.Facts fisheryFacts, out string fisheryProblem);
+            if ((!fisherySeated && !deckFound) || !bridgeFound || !barricadesFound)
             {
-                problem = $"Need {DECK_PREFIX}* twice under {DOCKS}, both rendered, {HAND_BRIDGE} and {BARRICADE_PREFIX}* barricades, each with a box collider; nothing changed.";
+                problem = $"Need {DECK_PREFIX}* twice under {DOCKS}, both rendered{(fisherySeated ? "" : $" (the generated fishery is not usable: {fisheryProblem})")}, {HAND_BRIDGE} and {BARRICADE_PREFIX}* barricades, each with a box collider; nothing changed.";
                 return false;
             }
 
@@ -497,8 +500,14 @@ namespace Game.Editor.World
             var fields = new GameObject(FIELDS_GATE).transform;
             fields.SetParent(rampGates, false);
             Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(fieldsGate), (float)fieldsGate["width"], terrain, timber, fields, (float)fieldsGate["yaw"], guardPost: false, leaves: false); // an open way to the farm
-            ClearDockParts(docks);
-            BuildDocks(deck, timber, docks);
+            if (docks != null) ClearDockParts(docks);
+            if (!fisherySeated) BuildDocks(deck, timber, docks);
+            else if (docks != null)
+            {
+                float[] boat = fisheryFacts.Anchor("boat");   // world x, z, yaw: where the punt was moored at the old pier head
+                float boatYaw = boat[2] * Mathf.Deg2Rad;
+                BuildBoat(new Vector2(boat[0], boat[1]), new Vector2(Mathf.Sin(boatYaw), Mathf.Cos(boatYaw)), timber, docks);
+            }
             BuildBridgeRails(bridgeDeck, timber, NewRoot(root.transform, RAILS));
             BuildBarricadeVolumes(barricades, NewRoot(root.transform, BARRICADES));
             Transform oldHollow = root.transform.Find(OLD_HOLLOW);
@@ -531,7 +540,13 @@ namespace Game.Editor.World
             // gate's lean-to. Without the prefab, or with a layout that moved the post, the graybox post and lean-to.
             bool postSeated = GuardPostBuilder.CanSeat(Area1BlockoutBuilder.Position(guardPost), (float)guardPost["yaw"], out GuardPostBuilder.PostFacts postFacts, out string postProblem);
             Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(compoundGate), (float)compoundGate["width"], terrain, timber, NewRoot(root.transform, COMPOUND_GATE), guardPost: !postSeated);
-            Area1CampInterior.BuildStagingYard(Area1BlockoutBuilder.Position(features[STAGING_YARD_FEATURE]), terrain, timber, stone, NewRoot(root.transform, STAGING_YARD));
+            if (fisherySeated)
+                FisheryBuilder.Seat(NewRoot(root.transform, STAGING_YARD, AssetDatabase.LoadAssetAtPath<GameObject>(FisheryBuilder.PREFAB_PATH)), fisheryFacts);
+            else
+            {
+                GameLog.Error(TAG, $"{fisheryProblem}: built the graybox staging yard instead.");
+                Area1CampInterior.BuildStagingYard(Area1BlockoutBuilder.Position(features[STAGING_YARD_FEATURE]), terrain, timber, stone, NewRoot(root.transform, STAGING_YARD));
+            }
             if (postSeated)
             {
                 Transform post = NewRoot(root.transform, GUARD_POST, AssetDatabase.LoadAssetAtPath<GameObject>(GuardPostBuilder.PREFAB_PATH));
@@ -634,6 +649,7 @@ namespace Game.Editor.World
                 && Owns(path));
             // A generated prefab's root stands where its parts file says, never where an edit saved for the graybox post put it.
             if (postSeated) GuardPostBuilder.Seat(root.transform.Find(GUARD_POST), postFacts);
+            if (fisherySeated) FisheryBuilder.Seat(root.transform.Find(STAGING_YARD), fisheryFacts);
             if (workerPlots.Count > 0) Area1WorkerSettlement.Build(workerPlots, root.transform.Find(Area1TentCamp.TENT_CAMP), terrain, timber, canvas);
             EditorSceneManager.MarkSceneDirty(root.scene);
             GameLog.Info(TAG, "Done. Rebake the NavMesh.");
