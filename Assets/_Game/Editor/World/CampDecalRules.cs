@@ -10,9 +10,9 @@ using Ground = Game.Editor.World.CampGroundRules;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// Pure rules of the camp ground decals (spec-area-1-camp-ground-decals): where the cart ruts, boot prints, puddles
+    /// Pure rules of the camp ground decals (spec-area-1-camp-ground-decals, spec-area-1-camp-decal-routes): where the cart ruts, boot prints, puddles
     /// and ash rings go, from the <c>decals</c> block of <c>docs/World/Areas/area-001/camp-ground.json</c>. Strips follow
-    /// the file's lines, puddles its spots, ash rings the clutter anchors with a fire recipe. No scene or asset access: the
+    /// the file's ground lines or routes of their own, puddles its spots, ash rings the clutter anchors with a fire recipe. No scene or asset access: the
     /// placer resolves anchors, heights and slopes.
     /// </summary>
     public static class CampDecalRules
@@ -22,17 +22,24 @@ namespace Game.Editor.World
         public const int VERSION = 1;
         public const int MAX_DECALS = 200;
         public const float MIN_SPAN = 0.05f;   // metres: closer line points are one point
+        public const float MAX_COORD = 2000f;  // metres: a route point with a larger x or z is a typo
         public static readonly string[] KindNames = { "ruts", "prints", "puddle", "ash" };
 
         /// <summary>Ruts and prints are strips laid along a line; puddles and ash rings are single squares.</summary>
         public static bool IsStrip(Kind kind) => kind == Kind.Ruts || kind == Kind.Prints;
 
+        /// <summary>
+        /// A strip along a route: a line of the ground data (<c>line</c>) or the entry's own <c>id</c> + <c>points</c>
+        /// (spec-area-1-camp-decal-routes), which needs no painted ground line.
+        /// </summary>
         public sealed class LineDecal
         {
-            public string Line;   // id of a line of the ground data
+            public string Line;        // the route's id: a ground line's, or the entry's own
             public Kind Kind;
-            public float Width;   // metres across the line
-            public float Tile;    // metres of line one texture repeat covers
+            public float Width;        // metres across the line
+            public float Tile;         // metres of line one texture repeat covers
+            public Vector2[] Points;   // world x, z; no repeats (see Distinct)
+            public bool Closed;        // a loop: the last point joins the first
         }
 
         public sealed class Data
@@ -109,12 +116,42 @@ namespace Game.Editor.World
                 var lines = new List<LineDecal>();
                 foreach (JToken t in d["lines"] as JArray ?? throw new FormatException("decals.lines must be a list"))
                 {
-                    var l = new LineDecal { Line = (string)t["line"], Kind = KindOf(t["kind"]), Width = (float)t["width"], Tile = (float)t["tile"] };
-                    if (ground.Lines.All(g => g.Id != l.Line)) { problem = $"decals.lines: no line '{l.Line}' in the ground data"; return false; }
+                    bool named = Has(t, "line"), own = Has(t, "points");
+                    if (named == own) { problem = "decals.lines: an entry needs either 'line' (a ground line) or 'id' + 'points', not both"; return false; }
+                    var l = new LineDecal { Kind = KindOf(t["kind"]), Width = (float)t["width"], Tile = (float)t["tile"] };
+                    if (Has(t, "closed"))
+                    {
+                        if (t["closed"].Type != JTokenType.Boolean) { problem = "decals.lines: closed must be true or false"; return false; }
+                        if (named) { problem = $"decals.lines '{t["line"]}': closed is for an entry with its own points, not a ground line"; return false; }
+                        l.Closed = (bool)t["closed"];
+                    }
+                    Vector2[] points;
+                    if (named)
+                    {
+                        if (Has(t, "id")) { problem = $"decals.lines '{t["line"]}': an entry along a ground line takes no id"; return false; }
+                        l.Line = (string)t["line"];
+                        Ground.Line line = ground.Lines.FirstOrDefault(g => g.Id == l.Line);
+                        if (line == null) { problem = $"decals.lines: no line '{l.Line}' in the ground data"; return false; }
+                        points = line.Points;
+                    }
+                    else
+                    {
+                        l.Line = t["id"]?.Type == JTokenType.String ? (string)t["id"] : null;
+                        if (string.IsNullOrWhiteSpace(l.Line)) { problem = "decals.lines: an entry with points needs an id"; return false; }
+                        if (ground.Lines.Any(g => g.Id == l.Line)) { problem = $"decals.lines: '{l.Line}' is a ground line's id (use 'line', or another id)"; return false; }
+                        if (!TryPoints(t["points"], out points)) { problem = $"decals.lines '{l.Line}': points must be a list of [x, z] numbers within {MAX_COORD} m"; return false; }
+                    }
                     if (!IsStrip(l.Kind)) { problem = $"decals.lines: '{KindNames[(int)l.Kind]}' is not a strip kind (use ruts or prints)"; return false; }
                     if (!(l.Width >= 0.2f && l.Width <= 4f)) { problem = $"decals.lines '{l.Line}': width must be 0.2..4 m"; return false; }
                     if (!(l.Tile >= 0.5f && l.Tile <= 10f)) { problem = $"decals.lines '{l.Line}': tile must be 0.5..10 m"; return false; }
                     if (lines.Any(o => o.Line == l.Line && o.Kind == l.Kind)) { problem = $"decals.lines: '{l.Line}' has {KindNames[(int)l.Kind]} twice"; return false; }
+                    l.Points = Distinct(points, l.Closed);
+                    int least = l.Closed ? 3 : 2;
+                    if (l.Points.Length < least) { problem = $"decals.lines '{l.Line}': needs {least} or more points at least 5 cm apart"; return false; }
+                    // One id is one route: its ruts and its prints lie on the same points.
+                    LineDecal same = lines.FirstOrDefault(o => o.Line == l.Line);
+                    if (same != null && (same.Closed != l.Closed || !same.Points.SequenceEqual(l.Points)))
+                    { problem = $"decals.lines: '{l.Line}' has other points for {KindNames[(int)l.Kind]} than for {KindNames[(int)same.Kind]} (one id is one route)"; return false; }
                     lines.Add(l);
                 }
                 result.Lines = lines.ToArray();
@@ -152,23 +189,25 @@ namespace Game.Editor.World
         /// <summary>
         /// The strips: each line cut into pieces of at most <see cref="Data.Segment"/>, one span at a time. At a bend each
         /// piece reaches past the corner by the half-width × tan(half the turn), at most half a metre, so the outer side of
-        /// the bend has no gap; its V starts that much earlier.
+        /// the bend has no gap; its V starts that much earlier. A closed route has one more span, from its last point back
+        /// to its first, and that joint is a bend like the others (the texture has its one seam there).
         /// </summary>
-        public static List<Placement> LinePlacements(Data data, Ground.Data ground)
+        public static List<Placement> LinePlacements(Data data)
         {
             var result = new List<Placement>();
             foreach (LineDecal decal in data.Lines)
             {
-                Vector2[] pts = Distinct(ground.Lines.First(l => l.Id == decal.Line).Points);
+                Vector2[] pts = decal.Points;
+                int n = pts.Length, spans = decal.Closed ? n : n - 1;
                 float covered = 0f;
                 int index = 0;
-                for (int s = 0; s < pts.Length - 1; s++)
+                for (int s = 0; s < spans; s++)
                 {
-                    Vector2 a = pts[s], b = pts[s + 1];
+                    Vector2 a = pts[s], b = pts[(s + 1) % n];
                     float length = Vector2.Distance(a, b);
                     Vector2 dir = (b - a) / length;
-                    float reachIn = s > 0 ? Reach(pts[s - 1], a, b, decal.Width) : 0f;
-                    float reachOut = s < pts.Length - 2 ? Reach(a, b, pts[s + 2], decal.Width) : 0f;
+                    float reachIn = decal.Closed || s > 0 ? Reach(pts[(s - 1 + n) % n], a, b, decal.Width) : 0f;
+                    float reachOut = decal.Closed || s < spans - 1 ? Reach(a, b, pts[(s + 2) % n], decal.Width) : 0f;
                     int pieces = Mathf.Max(1, Mathf.CeilToInt(length / data.Segment - 1e-4f));
                     float piece = length / pieces;
                     for (int k = 0; k < pieces; k++)
@@ -247,22 +286,49 @@ namespace Game.Editor.World
         }
 
         /// <summary>The line's points without repeats: a point closer than 5 cm to the last kept one is dropped, so no
-        /// span is too short to have a direction.</summary>
-        private static Vector2[] Distinct(Vector2[] points)
+        /// span is too short to have a direction. A closed route also loses a last point that repeats its first.</summary>
+        private static Vector2[] Distinct(Vector2[] points, bool closed)
         {
             var kept = new List<Vector2>(points.Length);
             foreach (Vector2 p in points)
             {
                 if (kept.Count == 0 || Vector2.Distance(kept[kept.Count - 1], p) >= MIN_SPAN) kept.Add(p);
             }
+            while (closed && kept.Count > 1 && Vector2.Distance(kept[kept.Count - 1], kept[0]) < MIN_SPAN) kept.RemoveAt(kept.Count - 1);
             return kept.ToArray();
+        }
+
+        /// <summary>A route's own points: a list of [x, z] pairs of finite numbers within <see cref="MAX_COORD"/>.</summary>
+        private static bool TryPoints(JToken token, out Vector2[] points)
+        {
+            points = null;
+            if (!(token is JArray list)) return false;
+            var result = new List<Vector2>(list.Count);
+            foreach (JToken t in list)
+            {
+                if (!(t is JArray pair) || pair.Count != 2) return false;
+                if (pair.Any(c => c.Type != JTokenType.Float && c.Type != JTokenType.Integer)) return false;
+                float x = (float)pair[0], z = (float)pair[1];
+                if (!(Mathf.Abs(x) <= MAX_COORD && Mathf.Abs(z) <= MAX_COORD)) return false;   // NaN fails too
+                result.Add(new Vector2(x, z));
+            }
+            points = result.ToArray();
+            return true;
         }
 
         private static float Reach(Vector2 a, Vector2 b, Vector2 c, float width)
         {
             Vector2 d1 = (b - a).normalized, d2 = (c - b).normalized;
-            float turn = Vector2.Angle(d1, d2) * Mathf.Deg2Rad;
-            return Mathf.Min(0.5f, width * 0.5f * Mathf.Tan(turn * 0.5f));
+            // Half the turn stays under 90°: at an exact reversal the single-precision tangent is hugely negative.
+            float half = Mathf.Min(Vector2.Angle(d1, d2) * 0.5f, 89f) * Mathf.Deg2Rad;
+            return Mathf.Clamp(width * 0.5f * Mathf.Tan(half), 0f, 0.5f);
+        }
+
+        /// <summary>True when an entry has that field with a value (a JSON null counts as absent).</summary>
+        private static bool Has(JToken entry, string field)
+        {
+            JToken value = entry[field];
+            return value != null && value.Type != JTokenType.Null;
         }
 
         private static Kind KindOf(JToken t)

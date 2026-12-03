@@ -10,7 +10,7 @@ using Ground = Game.Editor.World.CampGroundRules;
 
 namespace Tests.EditMode
 {
-    /// <summary>The pure rules of the camp ground decals (spec-area-1-camp-ground-decals), on the project's data file.</summary>
+    /// <summary>The pure rules of the camp ground decals (spec-area-1-camp-ground-decals, spec-area-1-camp-decal-routes), on the project's data file.</summary>
     public class CampDecalRulesTests
     {
         private const string FILE = "docs/World/Areas/area-001/camp-ground.json";
@@ -41,6 +41,32 @@ namespace Tests.EditMode
             return root.ToString();
         }
 
+        /// <summary>The block's first strip along a ground line / along points of its own.</summary>
+        private static JObject GroundLineEntry(JObject decals) => ((JArray)decals["lines"]).OfType<JObject>().First(l => l["line"] != null);
+
+        private static JObject RouteEntry(JObject decals) => ((JArray)decals["lines"]).OfType<JObject>().First(l => l["points"] != null);
+
+        private static JArray Points(params float[] xz)
+        {
+            var list = new JArray();
+            for (int i = 0; i < xz.Length; i += 2) list.Add(new JArray(xz[i], xz[i + 1]));
+            return list;
+        }
+
+        /// <summary>Placements of one prints strip (width 1, tile 2) along a route of its own, alone in the block.</summary>
+        private List<Decals.Placement> Route(bool closed, params float[] xz)
+        {
+            string json = With(d =>
+            {
+                d["segment"] = 5.0;   // the tests below count pieces: don't follow the project file's tuning
+                d["lines"] = new JArray(new JObject
+            {
+                ["id"] = "test-route", ["kind"] = "prints", ["width"] = 1.0, ["tile"] = 2.0, ["closed"] = closed, ["points"] = Points(xz),
+            });
+            });
+            return Decals.LinePlacements(Parse(json));
+        }
+
         private void Refused(string json, string expected)
         {
             Assert.IsFalse(Decals.TryParse(json, _ground, _clutter, out _, out string problem));
@@ -63,7 +89,7 @@ namespace Tests.EditMode
             string json = root.ToString();
             Assert.IsTrue(Ground.TryParse(json, out Ground.Data ground, out string p1), p1);
             Assert.IsTrue(Decals.TryParse(json, ground, _clutter, out data, out string p2), p2);
-            return Decals.LinePlacements(data, ground);
+            return Decals.LinePlacements(data);
         }
 
         private static Vector2 Along(Decals.Placement p) =>
@@ -77,7 +103,12 @@ namespace Tests.EditMode
         public void TheProjectDataFileParses()
         {
             Decals.Data d = Parse(_json);
-            Assert.AreEqual(2, d.Lines.Length);
+            Assert.IsTrue(d.Lines.Any(l => l.Line == "gate-path" && l.Kind == Decals.Kind.Prints));      // a ground line
+            Assert.IsTrue(d.Lines.Any(l => l.Line == "camp-cart-way" && l.Kind == Decals.Kind.Ruts));    // a route of its own
+            Assert.IsFalse(d.Lines.Any(l => l.Line == "shelf-lane"), "the quay covers the shelf lane: no strip there");
+            CollectionAssert.AreEquivalent(new[] { "home-fire-ring", "stage-ring" }, d.Lines.Where(l => l.Closed).Select(l => l.Line));
+            int squares = Decals.SpotPlacements(d, _ground).Count + _clutter.Anchors.Count(a => d.AnchorRecipes.Contains(a.Recipe));
+            Assert.LessOrEqual(Decals.LinePlacements(d).Count + squares, Decals.MAX_DECALS);
             Assert.AreEqual(Decals.Kind.Puddle, d.SpotKind);
             Assert.AreEqual(Decals.Kind.Ash, d.AnchorKind);
             Assert.Greater(d.Lift, 0f);
@@ -92,7 +123,7 @@ namespace Tests.EditMode
             Refused(With(d => d["cell"] = 0.05), "cell");
             Refused(With(d => d["segment"] = 20), "segment");
             Refused(With(d => d["drawDistance"] = 1), "drawDistance");
-            Refused(With(d => d["lines"][0]["line"] = "nowhere"), "no line 'nowhere'");
+            Refused(With(d => GroundLineEntry(d)["line"] = "nowhere"), "no line 'nowhere'");
             Refused(With(d => d["lines"][0]["kind"] = "puddle"), "not a strip kind");
             Refused(With(d => d["lines"][0]["kind"] = "tracks"), "unknown decal kind");
             Refused(With(d => d["lines"][0]["width"] = 9), "width");
@@ -106,6 +137,103 @@ namespace Tests.EditMode
             Refused(With(d => d["spots"]["scale"] = 0), "scale");
             Refused(With(d => d["anchors"]["scale"] = -1), "scale");
             Refused(With(d => d["lines"][0] = 5), "wrong type");
+        }
+
+        [Test]
+        public void Parse_RefusesBrokenRoutes()
+        {
+            Refused(With(d => RouteEntry(d)["line"] = "gate-path"), "not both");
+            Refused(With(d => GroundLineEntry(d).Remove("line")), "not both");
+            Refused(With(d => RouteEntry(d).Remove("id")), "needs an id");
+            Refused(With(d => RouteEntry(d)["id"] = 7), "needs an id");
+            Refused(With(d => RouteEntry(d)["id"] = "gate-path"), "ground line's id");
+            Refused(With(d => RouteEntry(d)["points"] = Points(1f, 1f)), "2 or more points");
+            Refused(With(d => RouteEntry(d)["points"] = Points(1f, 1f, 1.01f, 1f)), "2 or more points");   // one point twice
+            Refused(With(d => RouteEntry(d)["points"] = new JArray(new JArray(1.0, 1.0), new JArray(2.0, double.NaN))), "points must be");
+            Refused(With(d => RouteEntry(d)["points"] = new JArray(new JArray(1.0, 1.0), new JArray(2.0))), "points must be");
+            Refused(With(d => RouteEntry(d)["points"] = new JArray(new JArray(1.0, 1.0), new JArray("2", "3"))), "points must be");
+            Refused(With(d => RouteEntry(d)["points"] = new JArray(new JArray(1.0, 1.0), new JArray(2.0, 1e9))), "points must be");
+            Refused(With(d => RouteEntry(d)["points"] = "here"), "points must be");
+            Refused(With(d => RouteEntry(d)["closed"] = "yes"), "closed must be");
+            Refused(With(d => { RouteEntry(d)["closed"] = true; RouteEntry(d)["points"] = Points(0f, 0f, 0f, 3f, 0f, 0f); }), "3 or more points");
+            Refused(With(d => ((JArray)d["lines"]).Add(RouteEntry(d).DeepClone())), "twice");
+            Refused(With(d => GroundLineEntry(d)["closed"] = true), "not a ground line");
+            Refused(With(d => GroundLineEntry(d)["id"] = "other"), "takes no id");
+            // One id, two kinds, other points: the ruts and the prints of a route would drift apart.
+            Refused(With(d =>
+            {
+                JObject other = (JObject)RouteEntry(d).DeepClone();
+                other["kind"] = (string)other["kind"] == "ruts" ? "prints" : "ruts";
+                other["points"] = Points(0f, 0f, 0f, 9f);
+                ((JArray)d["lines"]).Add(other);
+                foreach (JObject l in ((JArray)d["lines"]).OfType<JObject>().Where(x => x != other && (string)x["id"] == (string)other["id"] && (string)x["kind"] == (string)other["kind"]).ToList()) l.Remove();
+            }), "one id is one route");
+        }
+
+        [Test]
+        public void Parse_ANullFieldCountsAsAbsent()
+        {
+            Parse(With(d => { RouteEntry(d)["line"] = JValue.CreateNull(); RouteEntry(d)["closed"] = JValue.CreateNull(); }));
+            Parse(With(d => { GroundLineEntry(d)["points"] = JValue.CreateNull(); GroundLineEntry(d)["id"] = JValue.CreateNull(); }));
+        }
+
+        [Test]
+        public void Route_ExactReversal_ReachesHalfAMetreNotBackwards()
+        {
+            // Out and straight back: the turn is exactly 180°, where tan(half the turn) overflows to a negative number.
+            List<Decals.Placement> open = Route(false, 0f, 0f, 0f, 3f, 0f, 1f);
+            Assert.AreEqual(2, open.Count);
+            Assert.AreEqual(3.5f, open[0].Size.y, 1e-4f);
+            Assert.AreEqual(2.5f, open[1].Size.y, 1e-4f);
+            // A closed route of points in a line turns back twice.
+            foreach (Decals.Placement piece in Route(true, 0f, 0f, 0f, 3f, 0f, 6f))
+                Assert.That(piece.Size.y, Is.InRange(3f, 7f), piece.Id);
+        }
+
+        [Test]
+        public void Route_Closed_PointsCrowdingTheFirstAreAllDropped()
+        {
+            List<Decals.Placement> a = Route(true, 0f, 0f, 0f, 3f, 3f, 3f, 3f, 0f);
+            List<Decals.Placement> b = Route(true, 0f, 0f, 0f, 3f, 3f, 3f, 3f, 0f, 0.04f, 0f, -0.012f, 0f);
+            CollectionAssert.AreEqual(a, b);
+        }
+
+        [Test]
+        public void Route_OfItsOwn_NeedsNoGroundLine_WhereverItsPointsAre()
+        {
+            List<Decals.Placement> p = Route(false, -300f, -200f, -300f, -193f);   // far outside the camp ground zones
+            Assert.AreEqual(2, p.Count);
+            Assert.AreEqual("prints test-route 00", p[0].Id);
+            Assert.That(Vector2.Distance(Start(p[0]), new Vector2(-300f, -200f)), Is.LessThan(1e-3f));
+            Assert.That(Vector2.Distance(End(p[p.Count - 1]), new Vector2(-300f, -193f)), Is.LessThan(1e-3f));
+        }
+
+        [Test]
+        public void Route_Closed_JoinsItsLastPointToItsFirstWithABendAtEveryCorner()
+        {
+            // A 3 m square: four spans, each one piece (segment is longer), every corner a 90° bend.
+            List<Decals.Placement> open = Route(false, 0f, 0f, 0f, 3f, 3f, 3f, 3f, 0f);
+            List<Decals.Placement> closed = Route(true, 0f, 0f, 0f, 3f, 3f, 3f, 3f, 0f);
+            Assert.AreEqual(3, open.Count);
+            Assert.AreEqual(4, closed.Count);
+            Assert.AreEqual(4, closed.Select(x => x.Id).Distinct().Count());
+            // Half-width 0.5 × tan(45°) = 0.5 m of reach at both ends of every piece, the first and the last included.
+            foreach (Decals.Placement piece in closed) Assert.AreEqual(4f, piece.Size.y, 1e-4f, piece.Id);
+            Assert.AreEqual(3.5f, open[0].Size.y, 1e-4f);   // an open route's first piece starts on its first point
+            // The closing piece runs from the last point back to the first.
+            Decals.Placement last = closed[3];
+            Assert.That(Vector2.Distance(Start(last), new Vector2(3.5f, 0f)), Is.LessThan(1e-3f));
+            Assert.That(Vector2.Distance(End(last), new Vector2(-0.5f, 0f)), Is.LessThan(1e-3f));
+            // Its texture runs on from the third piece's.
+            Assert.AreEqual((9f - 0.5f) / 2f, last.UvBias.y, 1e-4f);
+        }
+
+        [Test]
+        public void Route_Closed_ARepeatedFirstPointAtTheEndIsDropped()
+        {
+            List<Decals.Placement> a = Route(true, 0f, 0f, 0f, 3f, 3f, 3f, 3f, 0f);
+            List<Decals.Placement> b = Route(true, 0f, 0f, 0f, 3f, 3f, 3f, 3f, 0f, 0f, 0.01f);
+            CollectionAssert.AreEqual(a, b);
         }
 
         [Test]
@@ -160,8 +288,8 @@ namespace Tests.EditMode
         public void LinePlacements_RunOnWithoutJumpsAndAreStable()
         {
             Decals.Data d = Parse(_json);
-            List<Decals.Placement> a = Decals.LinePlacements(d, _ground);
-            List<Decals.Placement> b = Decals.LinePlacements(d, _ground);
+            List<Decals.Placement> a = Decals.LinePlacements(d);
+            List<Decals.Placement> b = Decals.LinePlacements(d);
             CollectionAssert.AreEqual(a, b);   // field by field, exact floats
 
             foreach (Decals.LineDecal line in d.Lines)

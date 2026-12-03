@@ -15,14 +15,14 @@ using Ground = Game.Editor.World.CampGroundRules;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// Places the camp ground decals (spec-area-1-camp-ground-decals): decal meshes under the scene root
+    /// Places the camp ground decals (spec-area-1-camp-ground-decals, spec-area-1-camp-decal-routes): decal meshes under the scene root
     /// <see cref="ROOT"/>, from the <c>decals</c> block of <c>camp-ground.json</c> through <see cref="CampDecalRules"/>.
     /// Each decal is a thin mesh draped on the terrain (a grid of <c>cell</c> metres, <c>lift</c> metres over the ground)
     /// with a blended <c>Game/GroundMark</c> material (URP Lit's forward pass), not a URP DecalProjector: the Decal renderer feature took the GPU down on the
     /// user's Radeon (D3D12 device loss, with or without decal layers). The material draws right after the terrain and
     /// before every other opaque, without writing depth, so anything lying on the ground (however thin) and the grass
-    /// draw over it: only the ground is marked, and the interaction outline is untouched. Cells outside the zones'
-    /// window or over a terrain hole are left out. Data only: every run rebuilds the root, hand changes are lost.
+    /// draw over it: only the ground is marked, and the interaction outline is untouched. Cells over a terrain hole or
+    /// off the terrain are left out; a decal may lie anywhere else (spec-area-1-camp-decal-routes). Data only: every run rebuilds the root, hand changes are lost.
     /// </summary>
     public static class CampDecalPlacer
     {
@@ -79,7 +79,7 @@ namespace Game.Editor.World
             { problem = $"{ROOT} must stay a root object of the terrain's scene, named exactly {ROOT}"; return false; }
 
             var missing = new List<string>();
-            List<Decals.Placement> placements = Decals.LinePlacements(data, ground)
+            List<Decals.Placement> placements = Decals.LinePlacements(data)
                 .Concat(Decals.SpotPlacements(data, ground))
                 .Concat(Decals.AnchorPlacements(data, clutter, FindAnchors(data, clutter), missing))
                 .ToList();
@@ -88,7 +88,6 @@ namespace Game.Editor.World
             if (twice != null) { problem = $"two decals got the id '{twice}': two spots at the same place?"; return false; }
             if (placements.Count > Decals.MAX_DECALS) { problem = $"{placements.Count} decals; at most {Decals.MAX_DECALS}"; return false; }
 
-            ZoneWindow(ground, out Vector2 min, out Vector2 max);
             var root = new GameObject(ROOT);
             int placed = 0, skipped = 0, triangles = 0;
             try
@@ -104,8 +103,8 @@ namespace Game.Editor.World
                         groups[k] = new GameObject(GroupNames[k]).transform;
                         groups[k].SetParent(root.transform, false);
                     }
-                    int built = Build(terrain, collider, d, data, materials[k], groups[k], min, max);
-                    if (built == 0) { GameLog.Warn(TAG, $"'{d.Id}' lies outside the camp ground zones or over a terrain hole; skipped."); skipped++; continue; }
+                    int built = Build(terrain, collider, d, data, materials[k], groups[k]);
+                    if (built == 0) { GameLog.Warn(TAG, $"'{d.Id}' lies over a terrain hole or off the terrain; skipped."); skipped++; continue; }
                     triangles += built;
                     placed++;
                 }
@@ -128,12 +127,12 @@ namespace Game.Editor.World
         /// <summary>
         /// One decal: a grid of about <c>cell</c> metres over its rectangle, each vertex <c>lift</c> metres over the
         /// terrain with the terrain's normal, UVs across (U) and along (V) the rectangle through its uvScale / uvBias.
-        /// A cell with a corner outside the zones' window, or a corner or its middle over a terrain hole, is left out.
+        /// A cell with a corner or its middle over a terrain hole, or off the terrain, is left out.
         /// Culled past <c>drawDistance</c> by a one-level LOD group. Returns its triangle count; with none left, nothing
         /// is built and 0 is returned.
         /// </summary>
         private static int Build(Terrain terrain, TerrainCollider collider, Decals.Placement d, Decals.Data data, Material material,
-            Transform parent, Vector2 min, Vector2 max)
+            Transform parent)
         {
             float groundY = GroundY(terrain, d.Center);
             float yaw = d.Yaw * Mathf.Deg2Rad;
@@ -149,7 +148,7 @@ namespace Game.Editor.World
             var vertices = new Vector3[count];
             var normals = new Vector3[count];
             var uvs = new Vector2[count];
-            var off = new bool[count];   // outside the window or over a hole
+            var off = new bool[count];   // over a hole or off the terrain
             for (int j = 0; j <= ny; j++)
             {
                 for (int i = 0; i <= nx; i++)
@@ -161,7 +160,7 @@ namespace Game.Editor.World
                     vertices[k] = toLocal * (new Vector3(p.x, y + data.Lift, p.y) - centre);
                     normals[k] = toLocal * Normal(terrain, p);
                     uvs[k] = new Vector2(u * d.UvScale.x + d.UvBias.x, v * d.UvScale.y + d.UvBias.y);
-                    off[k] = p.x < min.x || p.y < min.y || p.x > max.x || p.y > max.y || OverHole(collider, p, y);
+                    off[k] = OverHole(collider, p, y);
                 }
             }
             var indices = new List<int>(nx * ny * 6);
@@ -224,18 +223,6 @@ namespace Game.Editor.World
                 found[anchor.Id] = new Decals.AnchorSpot(center, footprint);
             }
             return found;
-        }
-
-        /// <summary>The zones' outer window: every zone with its blend band.</summary>
-        private static void ZoneWindow(Ground.Data ground, out Vector2 min, out Vector2 max)
-        {
-            min = new Vector2(float.MaxValue, float.MaxValue);
-            max = new Vector2(float.MinValue, float.MinValue);
-            foreach (Ground.Zone z in ground.Zones)
-            {
-                min = Vector2.Min(min, z.Min - Vector2.one * z.Edge);
-                max = Vector2.Max(max, z.Max + Vector2.one * z.Edge);
-            }
         }
 
         /// <summary>A terrain hole (a cellar's) or off the terrain: SampleHeight still answers there, the collider doesn't.</summary>

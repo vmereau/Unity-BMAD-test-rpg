@@ -203,21 +203,32 @@ cell, recipes, anchors, areas; the file's `_about` explains each).
 
 ### Camp decals
 
-`spec-area-1-camp-ground-decals`: wet cart ruts along `shelf-lane`, boot prints along `gate-path`, a puddle on each
-`wet` spot, an ash ring under each clutter anchor of recipe `fire` / `basket` (27 in all). Data: the `decals` block of
-`camp-ground.json` (its `_about` explains each field). Pure rules in `CampDecalRules`; tests
+`spec-area-1-camp-ground-decals`, routes from `spec-area-1-camp-decal-routes`: wet cart ruts on the two cart ways out
+of the warehouse (`camp-cart-way` to the inner gate, `delivery-road` to the compound gate), boot prints on both and on
+the walks (`wilderness-walk`, `home-yard`, `home-fire-ring`, `stage-ring`, `arrival-walk`, `gate-path`), a puddle on
+each `wet` spot, an ash ring under each clutter anchor of recipe `fire` / `basket` (104 in all). Data: the `decals`
+block of `camp-ground.json` (its `_about` explains each field). Pure rules in `CampDecalRules`; tests
 `Tests/EditMode/CampDecalRulesTests`.
 
+- **Routes.** A strip entry follows either a ground line (`line`: its id) or points of its own (`id` + `points`, no
+  ground painted; `closed: true` joins the last point to the first, with a bend at that joint like any other; a
+  ground-line entry takes neither `id` nor `closed`). One id is one route: its ruts and prints entries must give the
+  same points, or the file is refused. A
+  route may leave the camp ground zones: nothing clips a decal but terrain holes and the terrain's edge. Points were
+  set against a top-down capture (worn tracks, gateways); nothing checks them against walls, so after moving a hut
+  or a route look at it from above. Seats and props standing on a route are fine: they draw over it. Don't put ruts
+  back on `shelf-lane`: the quay and the river ramp cover it.
 - **Meshes, not URP decals.** The URP Decal renderer feature (DBuffer) took the GPU down on the user's Radeon RX Vega
   (D3D12 device lost, with and without decal layers): see `Scripts/Rendering/CLAUDE.md`. Each decal is a grid of
   `cell` metres (0.25) over its rectangle, every vertex `lift` metres (0.03) over `SampleHeight` with the terrain's
-  normal; a cell with a corner outside the zones' window, or a corner or its middle over a terrain hole, is left out
+  normal; a cell with a corner or its middle over a terrain hole, or off the terrain, is left out
   (a decal with no cell left is skipped with a warning). The placer refuses without an enabled `TerrainCollider` (it
   finds holes by raycast) and with a second root such as a `CampGroundDecals (1)` copy.
-- **Placement.** Strips are cut into pieces of at most `segment` metres, one span at a time, reaching past a bend by
+- **Placement.** Strips are cut into pieces of at most `segment` metres (5), one span at a time, reaching past a bend by
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
-  seeded turn, size (±10%) and mirror. Ids: `ruts shelf-lane 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
-  missing from the scene warns and is skipped; a decal outside the zones' window or over a hole is skipped.
+  seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
+  missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
+  `MAX_DECALS` (200) in all.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -230,9 +241,10 @@ cell, recipes, anchors, areas; the file's `_about` explains each).
   priming, opaques test Equal against the prepass and a mesh not in it never draws).
 - **Cull.** A one-level `LODGroup` per decal, its size measured from its renderer, culls it at `drawDistance` (60 m,
   worked out for a 60° field of view, with the quality level's LOD bias folded in: PC has bias 2). Cost as placed:
-  27 meshes, 3,556 triangles, 4 materials, about 27 draws (fewer with static batching), no extra render target or
+  104 meshes, 14,884 triangles, 4 materials, about 104 draws (fewer with static batching), no extra render target or
   pass. Known limit: the drawn terrain is simplified with distance (`heightmapPixelError` 5), so far decals can sink
-  into it in patches; none showed in G1/G4/G5.
+  into it in patches; none showed in G1/G4/G5 or along the routes. Prints are faint on pale ground: they read within
+  a few metres on trodden earth and hardly at all on the Road layer.
 - **Shader `Game/GroundMark`, not URP Lit** (`Shaders/GroundMark.shader`, generated from URP's `Lit.shader` by
   `Tools/Shaders/make_ground_mark.py`: rerun it after a URP upgrade). URP 17.6 Lit can't hold these materials: its
   material validation (on every import) puts a transparent material back at queue 3000 + `_QueueOffset` (−50..50;

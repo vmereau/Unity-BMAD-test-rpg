@@ -48,6 +48,17 @@ and the brazier. Textures are drawn from the CC0 mud of the ground layers. Pipel
 decals. Differs from the artworks: the ruts are shallow from G4's eye height (they read close up), and the prints are
 faint at G5's distance. `G1` / `G4` / `G5 … built.png` in `built/` now include them.
 
+**Decal routes, built on 2026-12-03** (`spec-area-1-camp-decal-routes`, from the user's sketch
+`refs/Ruts and Prints decals example.PNG`: blue = ruts, red = prints, north down): the quay covers the shelf strip,
+so its ruts are gone. Ruts now leave the warehouse by its two cart ways: from the camp ramp's foot along the worn
+track east of the stage to the inner gate, and from the river ramp's foot along the delivery road to the compound
+gate. Prints lie on both of those, on the walk from the home yard to the wilderness gate, on the lane into the home
+yard and round its fire, round the stage (a closed ring whose east side runs beside the cart way), along the arrival
+path, and as before on the gate path. 104 decals in all. The ruts read from standing height along the whole road; the
+prints read within a few metres on dark trodden earth (the home yard) and hardly at all on the pale road ground.
+Captures: `built/Decal routes … built.png` (a top view framed like the sketch and seven eye-level shots). Points 2
+and 5 of the build brief below still describe the first placement (ruts on the shelf): this paragraph replaces them.
+
 ---
 
 ## The place
