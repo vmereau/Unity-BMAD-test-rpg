@@ -1,6 +1,7 @@
 ---
 stepsCompleted: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-inputDocuments: []
+inputDocuments:
+  - '_bmad-output/planning-artifacts/research/competitive-rendering-and-post-processing-look-of-go-2026-12-04/research.md'
 documentCounts:
   briefs: 0
   research: 0
@@ -601,9 +602,11 @@ playtesting:
 atmosphere and environmental believability over technical spectacle. The world
 should feel grounded and lived-in, not polished or heroic.
 
-**Visual References:** Gothic 1 & 2 (primary). Modern equivalents for
-technical quality bar: Kingdom Come: Deliverance (environmental realism),
-A Plague Tale: Innocence (dark atmosphere and lighting).
+**Visual References:** Gothic 1 & 2 (primary: mood, materials, sobriety).
+Modern in-engine references: Kingdom Come: Deliverance (environmental realism),
+Gothic 1 Remake (colour grade, fog and night darkness). Cautionary reference:
+Of Ash and Steel's launch look, which its developers judged "too dull and noisy"
+and relit a year later. Muted must never turn murky.
 
 **Color Palette:** Muted and earthy — browns, mossy greens, stone grays,
 dark blues at night. Warm firelight and torchlight provide contrast in
@@ -613,6 +616,34 @@ interior and nighttime scenes. No saturated or vibrant colors.
 Sunlight filters through forest canopies. Interiors are lit by fire and
 torches. Weather effects (overcast, rain, fog) shift the mood of outdoor
 regions.
+
+**In-Engine Look:** Atmosphere is where the visual effort goes. In both
+reference remakes, reviewers praised lighting and atmosphere and criticised
+murk and screen noise.
+
+- **Colour grade:** Muted and contrast-forward: desaturated, warm firelight
+  against cold shadows. Paths, doors and camp layouts keep a readable value
+  contrast against their surroundings, so the palette never blends into one
+  tone and the player can find their way by sight (the world guides, not
+  markers).
+- **Fog and atmosphere (signature):** Fog and haze carry the look. Each region
+  has its own fog and grade, and weather changes both (rain and storms thicken
+  the fog). Fog density stays tunable to the end of production; expect to
+  retune it per region after playtests.
+- **Night:** Dark enough that a torch or the Light spell matters, with a floor:
+  moonlight stays just bright enough to read terrain silhouettes. The player
+  gets a brightness setting and a separate night-brightness setting.
+- **Interiors, caves and mines:** Exposure is set per zone, not adapted
+  automatically. Each interior, cave and mine gets its own brightness and grade,
+  tuned by hand.
+- **Screen effects:** Little or no film grain, chromatic aberration or heavy
+  vignette by default. The player can toggle motion blur, depth of field, film
+  grain and vignette, and set bloom intensity.
+- **Effects:** Restrained. Magic is rare and weighty: a cast is an event, not a
+  stream of particles. Blood stays on wounded characters, enemies and player
+  alike. Weather drives fog.
+- **Known technical risk:** URP 17 ships no volumetric fog or light shafts; the
+  fog signature needs a third-party or custom feature.
 
 **Camera:** Third-person, over-the-shoulder. Close enough to feel the
 world, far enough to read enemy positions in combat.
@@ -855,7 +886,7 @@ The following features are explicitly not included in the prototype (v1.0):
 ## Document Information
 
 **Document:** Echoes of the Fallen - Game Design Document
-**Version:** 1.0
+**Version:** 1.1
 **Created:** 2026-02-28
 **Author:** Valentin
 **Status:** Complete
@@ -865,3 +896,4 @@ The following features are explicitly not included in the prototype (v1.0):
 | Version | Date | Changes |
 |---|---|---|
 | 1.0 | 2026-02-28 | Initial GDD complete |
+| 1.1 | 2026-12-04 | Art Style: Gothic 1 Remake replaces A Plague Tale as a look reference, Of Ash and Steel added as a cautionary one; new In-Engine Look (grade, fog, night, per-zone exposure, screen effects, effects) from the look research |

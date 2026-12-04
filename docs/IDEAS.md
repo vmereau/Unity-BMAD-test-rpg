@@ -97,6 +97,17 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   par une note ? Note auteur (`KilledFact` en note) ou générée ? Comment une note en masque d'autres (par NPC : les
   notes `NpcLacksItemFact` de ce NPC cachées dès que son `KilledFact` est vrai) ? Règle du validateur associée.
 
+## Player / Progression
+
+### Light spell
+- **Date:** 2026-12-04 · **Status:** brut
+- **Idea:** a Light spell (Mana) as the alternative to a torch at night and in caves and mines. The GDD's
+  *In-Engine Look* (v1.1) now names it as a night light source, but *Game Mechanics* lists no Light spell yet
+  (spells today: teleportation).
+- **To explore:** how it's learned (trainer / LP / scroll), Mana cost and duration, how it looks while staying
+  within `ART_DIRECTION.md` (magic is rare and physical, no glowing particle effects), and whether it frees the
+  hand that holds a torch.
+
 ## Archived
 
 ### Vol à la tire (pickpocket) sur les NPC
