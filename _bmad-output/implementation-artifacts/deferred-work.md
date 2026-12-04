@@ -2094,3 +2094,20 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 - **`StatType.Defense` reads the lowest type.** `PlayerStats.GetStat(Defense)` = `Defense.Lowest`, which feeds stat
   requirements, `StatFact` and dialogue conditions. No data uses it today; once armour types differ, decide whether a
   "Defense ≥ N" gate should check one type, the lowest, or be retired.
+
+## From spec-in-engine-look-foundation (2026-12-04)
+
+- **Camp path and grass read as the same grey.** The greyscale check (`Tools/Rendering/Greyscale Check`) on the worker
+  lane shows huts and fences well apart from the ground, but the dirt path and the grass beside it at almost the same
+  value, so the way through does not read in values (ART_DIRECTION → In-Engine Look → Readable values). Fix it in the
+  ground (path texture lighter / grass darker) during the area's ground pass, not in the grade. Measured with the first build of the
+  tool, which also reset contrast to 0 (fixed in review): recheck once with the fixed toggle before the ground pass.
+- **Doors can't be judged yet.** The graybox huts have no doors that differ from their walls; rerun the greyscale check
+  when the huts get their final doors.
+- **Cellar exposure is a workaround.** Ambient light is global, so the warehouse cellar still gets sky ambient by day;
+  `Look_WarehouseCellar` darkens the whole view (Post Exposure −1). It reads right with the lanterns, but every new dark
+  interior needs its own local Volume until baked occlusion / GI (research rec 6).
+- **Cellar Volume follows the camera, not the player.** The Player camera's Volume trigger is the camera itself, so
+  with `blendDistance` 1.2 m the cellar's −1 exposure reaches a camera less than ~1 m above the warehouse hall floor or
+  just outside the dock door, and the blend happens where the camera (3–4 m behind the player) crosses the boxes. Not
+  seen in the approved captures; if it shows in play, set the camera's Volume trigger to the player or shrink the boxes.

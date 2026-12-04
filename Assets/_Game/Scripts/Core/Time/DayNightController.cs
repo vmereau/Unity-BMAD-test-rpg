@@ -9,7 +9,7 @@ namespace Game.Core
     /// Visual day / night cycle (GO <c>DayNightController</c> in Core.unity). Every frame it reads <see cref="GameClock.Now"/>
     /// and moves the <see cref="_sun"/> (east → west between sunrise and sunset, fading over the twilight) and the dim
     /// <see cref="_moon"/> (across the night — URP's main light while the sun is off), and blends the trilight ambient,
-    /// the skybox exposure and the reflection intensity between day and night. Reading the clock (no events) means sleep
+    /// the skybox exposure, the reflection intensity and the exponential distance fog between day and night. Reading the clock (no events) means sleep
     /// skips and save loads are followed on the next frame; it runs after <see cref="GameClock"/> so it never lags one.
     /// The only writer of <see cref="RenderSettings"/>; region scenes must not add their own sun.
     /// </summary>
@@ -18,6 +18,8 @@ namespace Game.Core
     {
         private const string TAG = "[DayNight]";
         private static readonly int EXPOSURE_ID = Shader.PropertyToID("_Exposure");
+        // Must match Core.unity's Lighting fog mode: build-time variant stripping keeps only the fog modes scenes use.
+        private const FogMode FOG_MODE = FogMode.Exponential;
 
         [SerializeField] private GameClock _gameClock;
         [SerializeField] private DayNightConfigSO _config;
@@ -69,6 +71,8 @@ namespace Game.Core
         {
             RenderSettings.sun = _sun;
             RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.fog = _config.fogEnabled;
+            RenderSettings.fogMode = FOG_MODE;
 
             Material source = RenderSettings.skybox;
             if (source != null && _skyboxCopies.ContainsValue(source)) { _skybox = source; return; } // already ours
@@ -118,6 +122,12 @@ namespace Game.Core
             RenderSettings.ambientEquatorColor = Color.Lerp(_config.nightEquatorAmbient, _config.dayEquatorAmbient, daylight);
             RenderSettings.ambientGroundColor = Color.Lerp(_config.nightGroundAmbient, _config.dayGroundAmbient, daylight);
             RenderSettings.reflectionIntensity = Mathf.Lerp(_config.nightReflectionIntensity, _config.dayReflectionIntensity, daylight);
+            if (RenderSettings.fog != _config.fogEnabled) RenderSettings.fog = _config.fogEnabled; // config toggled in Play
+            if (_config.fogEnabled)
+            {
+                RenderSettings.fogColor = Color.Lerp(_config.nightFogColor, _config.dayFogColor, daylight);
+                RenderSettings.fogDensity = DayNightMath.FogDensity(daylight, _config.dayFogDensity, _config.nightFogDensity);
+            }
             if (_skybox != null)
                 _skybox.SetFloat(EXPOSURE_ID, Mathf.Lerp(_config.nightSkyExposure, _config.daySkyExposure, daylight));
         }

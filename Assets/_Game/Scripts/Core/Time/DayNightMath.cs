@@ -58,6 +58,17 @@ namespace Game.Core
         /// <summary>Heading in degrees along the arc: rises at <paramref name="riseAzimuth"/>, sets 180° later.</summary>
         public static float ArcAzimuth(float progress, float riseAzimuth) => riseAzimuth + Clamp01(progress) * 180f;
 
+        /// <summary>
+        /// Fog density for the given daylight (0 night → 1 day): blends <paramref name="nightDensity"/> to
+        /// <paramref name="dayDensity"/>. Daylight is clamped (NaN = night) and the result is never negative.
+        /// </summary>
+        public static float FogDensity(float daylight, float dayDensity, float nightDensity)
+        {
+            float t = Clamp01(daylight);
+            float density = nightDensity + (dayDensity - nightDensity) * t;
+            return density > 0f ? density : 0f;
+        }
+
         // NaN → 0 (a degenerate day must never reach a light rotation).
         private static float Clamp01(float value) => !(value > 0f) ? 0f : value > 1f ? 1f : value;
     }

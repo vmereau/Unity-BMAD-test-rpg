@@ -41,3 +41,10 @@ material copies, one per source, kept for the session) from `DayNightConfigSO` (
 promotes the `Moon` to main light — it has soft shadows and the procedural skybox's disc follows it.
 `[DefaultExecutionOrder(100)]` (after `GameClock`). **The only writer of `RenderSettings`**; re-applies them on
 `SceneManager.activeSceneChanged` (RenderSettings belong to the active scene — in the editor that can be the region).
+
+**Fog** (spec-in-engine-look-foundation): one global exponential distance fog, colour and density blended night → day
+from `DayNightConfig` (`fogEnabled`, `day/nightFogColor`, `day/nightFogDensity`; density through the pure
+`DayNightMath.FogDensity`). The mode is the code constant `FOG_MODE` (Exponential) and **must match Core.unity's
+Lighting fog (on, Exponential)**: build-time stripping keeps only the fog variants the build's scenes use, and every
+scene saves fog off — turn Core's off and fog vanishes in builds while the editor still shows it. No per-region fog yet
+(placeholder until the volumetric fog spike).

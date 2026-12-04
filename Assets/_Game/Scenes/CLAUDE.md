@@ -106,9 +106,22 @@ sub-folders (e.g. `Assets/_Game/Scenes/Core.unity`). Edit `.unity` files directl
 The scene keeps the name `StartingTown` (`SceneLoader`, `GameConstants`, save data use it) but is the Company Encampment.
 New props sit under `Camp/<Zone>`. Design source: `docs/World/Areas/area-001-company-encampment.md`.
 
-**Post-processing is live** (Player camera, since spec-perfect-parry-moment): `Environment/Global Lighting`'s Volume
-(no profile today) renders as soon as a profile is assigned, on top of the base look from `PC_RPAsset`'s
-`SampleSceneProfile`. The parry pulse Volume on the Player is priority 10 — keep scene Volumes below it.
+**Post-processing layers** (spec-in-engine-look-foundation; ART_DIRECTION → In-Engine Look):
+
+| Layer | Where | Priority | Holds |
+|-------|-------|----------|-------|
+| Base | `PC_RPAsset` → `Assets/Settings/SampleSceneProfile` (every scene, menu included) | — | Screen effects: Neutral tonemapping, bloom 0.25, vignette 0.2, film grain and chromatic aberration 0 |
+| Region | `Environment/Global Lighting` → `Data/Look/Look_StartingTown` | 0 | The region grade: saturation −22, contrast +12, split toning (cold shadows, warm highlights) |
+| Interior | `Environment/LookVolumes/<Place>` (local, trigger boxes on Default, blend ~1.2 m) → `Data/Look/Look_<Place>` | 1 | Hand-set Post Exposure + grade. `WarehouseCellar`: three boxes (cellar, passage, side room), exposure −1, saturation −10, warm filter |
+| Parry pulse | Core, on the Player | 10 | `Data/VFX/ParryPulseProfile` |
+| Greyscale check | `Tools/Rendering/Greyscale Check` (editor, never saved) | 100 | Saturation −100, for the readability check |
+
+Grading runs in HDR mode. **Overrides replace, they don't add:** inside the cellar its saturation −10 / contrast 15 win
+over the region's −22 / 12 (approved on sight — the cellar keeps more colour so lantern light stays warm); write an
+interior's full values, not a delta. Local Volumes are judged from the **camera** position (`m_VolumeTrigger` unset on
+the Player camera), so the blend shows where the camera crosses the boxes, not the player. A new dark interior gets its own local Volume under `Environment/LookVolumes` (hand-owned —
+never under `Area1_Blockout`); ambient light is global, so exposure is the only thing that darkens it. Fog is not a
+Volume: it comes from `DayNightController` (`Scripts/Core/Time/CLAUDE.md`).
 
 ### Scene hierarchy (top level)
 

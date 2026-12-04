@@ -39,6 +39,16 @@ Shaders live in `Assets/_Game/Shaders/`:
 
 ---
 
+## Capturing the look (MCP)
+
+**Never render a camera offscreen from `execute_code` in edit mode** (`cam.Render()` into a RenderTexture, or
+`RenderPipeline.SubmitRenderRequest`). On the user's Radeon RX Vega (D3D12) the first call returned a garbage image and
+the second lost the GPU device (`d3d12: Unrecoverable GPU device error`, editor crash). Capture the look in Play mode
+with `manage_camera(action="screenshot")` (ScreenCapture of the game view) instead. Move the player through its
+`CharacterController` (disable, set position, enable), aim through `CameraController._yaw` / `_pitch`, change the hour
+with `GameClock.SkipTo` — and **check `EditorApplication.isPlaying` before trusting a shot**: any script edit recompiles
+and stops Play, after which screenshots show the edit-mode game view (no Core, no day / night, characters in T-pose).
+
 ## Verifying in the editor (MCP)
 
 With the editor unfocused, Play mode barely advances frames. To test without focus: drive

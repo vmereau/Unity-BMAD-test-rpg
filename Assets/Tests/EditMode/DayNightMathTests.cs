@@ -105,6 +105,23 @@ namespace Tests.EditMode
             Assert.AreEqual(0f, DayNightMath.HourOfDay(double.NaN), EPS);
         }
 
+        [TestCase(1f, 0.004f)]    // full day → day density
+        [TestCase(0f, 0.012f)]    // full night → night density
+        [TestCase(0.5f, 0.008f)]  // twilight → halfway
+        [TestCase(2f, 0.004f)]    // clamped above 1
+        [TestCase(-1f, 0.012f)]   // clamped below 0
+        [TestCase(float.NaN, 0.012f)] // NaN = night
+        public void FogDensity_BlendsNightToDay(float daylight, float expected)
+        {
+            Assert.AreEqual(expected, DayNightMath.FogDensity(daylight, 0.004f, 0.012f), EPS);
+        }
+
+        [Test]
+        public void FogDensity_NeverNegative()
+        {
+            Assert.AreEqual(0f, DayNightMath.FogDensity(1f, -0.5f, 0.01f), EPS);
+        }
+
         [TestCase(6f, 22f, true)]
         [TestCase(22f, 6f, false)]
         [TestCase(6f, 6f, false)]

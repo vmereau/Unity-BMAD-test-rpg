@@ -49,6 +49,18 @@ namespace Game.Core
         [Range(0f, 1f)] public float dayReflectionIntensity = 1f;
         [Range(0f, 1f)] public float nightReflectionIntensity = 0.15f;
 
+        [Header("Fog (exponential distance fog, placeholder until the volumetric fog spike)")]
+        [Tooltip("Turns the distance fog on. Core.unity's Lighting fog must stay on (Exponential) so builds keep the fog shader variants.")]
+        public bool fogEnabled = true;
+        [Tooltip("Fog colour in full day — a cold grey-blue haze, never brighter than the sky near the horizon.")]
+        public Color dayFogColor = new Color(0.48f, 0.52f, 0.55f);
+        [Tooltip("Fog colour in full night — dark, so distant terrain fades to black-blue, not to a grey band.")]
+        public Color nightFogColor = new Color(0.03f, 0.035f, 0.05f);
+        [Tooltip("Exponential fog density in full day (0.003 ≈ half the light lost at ~230 m).")]
+        [Min(0f)] public float dayFogDensity = 0.003f;
+        [Tooltip("Exponential fog density in full night.")]
+        [Min(0f)] public float nightFogDensity = 0.006f;
+
 #if UNITY_EDITOR
         private void OnValidate()
         {

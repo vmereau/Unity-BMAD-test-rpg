@@ -62,3 +62,8 @@ MonoBehaviour:
   nightSkyExposure: 0.1
   dayReflectionIntensity: 1
   nightReflectionIntensity: 0.15
+  fogEnabled: 1
+  dayFogColor: {r: 0.48, g: 0.52, b: 0.55, a: 1}
+  nightFogColor: {r: 0.03, g: 0.035, b: 0.05, a: 1}
+  dayFogDensity: 0.003
+  nightFogDensity: 0.006
