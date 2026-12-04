@@ -18,7 +18,7 @@ namespace Game.Combat
         private const string TAG = "[Combat]";
 
         [SerializeField] private HitStopConfigSO _config;
-        [Tooltip("Global Volume (vignette + desaturation) whose weight follows the slow-mo. Optional.")]
+        [Tooltip("Global Volume (vignette) whose weight follows the slow-mo. Optional.")]
         [SerializeField] private Volume _pulseVolume;
         [SerializeField] private GameEventSO_Void _onPlayerDied;
         [SerializeField] private GameEventSO_Void _onPlayerKnockedOut;

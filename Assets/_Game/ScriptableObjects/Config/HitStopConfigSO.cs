@@ -67,7 +67,7 @@ namespace Game.Combat
         [Min(0f)] public float slowMoRecover = 0.12f;
         [Tooltip("Scale Time.fixedDeltaTime with the slow-mo, so physics keeps stepping smoothly (restored after).")]
         public bool scaleFixedDeltaTime = true;
-        [Tooltip("Colour pulse (vignette + desaturation Volume on the Player) following the slow-mo.")]
+        [Tooltip("Vignette pulse (Volume on the Player) following the slow-mo.")]
         public bool pulseEnabled = true;
         [Tooltip("Volume weight at full slow-mo; it follows the time scale back to 0.")]
         [Range(0f, 1f)] public float pulseMaxWeight = 1f;

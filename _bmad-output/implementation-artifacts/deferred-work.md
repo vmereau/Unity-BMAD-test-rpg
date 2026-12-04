@@ -2036,6 +2036,11 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   generates, then trim (`Tools/Audio/Trim Clip Onsets`) and wire. Decide whether a perfect block also varies by gear.
 - **Slow-mo audio** — SFX keep normal pitch during the parry slow-mo. A short pitch / low-pass dip on the SFX mixer group
   (unscaled, owned by `ParrySlowMotion`) would sell it more, if the moment still reads light in play.
+- **Colour drain at low health (user idea)** — desaturate the screen as the player's health drops low (e.g. below
+  25–30 %), eased in and out, as a danger cue. A desaturation was tried on the perfect parry and removed (kept the
+  vignette only). Reuse the pattern: a global Volume on the Player (ColorAdjustments saturation, maybe a red-tinted
+  vignette) whose weight follows a pure health → weight curve; priority below or above the parry pulse to decide.
+  Values in a config SO; read health through the existing health-changed channel, not by polling.
 - **NPC brain timers in a long slow-mo** — fine at 0.4 s. A longer or more frequent slow-mo (e.g. a skill) would need a
   look at the scaled-time timers listed in `Scripts/Combat/CLAUDE.md` → Perfect parry.
 

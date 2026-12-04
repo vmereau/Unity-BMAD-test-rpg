@@ -123,7 +123,7 @@ Any perfect block the player is part of: `perfectBlockDuration` freeze (0.14 s v
   knockout, `OnLoadStarted` and `OnDisable` stop it at once (back to 1 if still owned). A new `timeScale` writer must
   respect this rule or the two will fight.
 - **Colour pulse:** global Volume `ParryPulseVolume` (Player child, priority 10, profile `Data/VFX/ParryPulseProfile`:
-  vignette + saturation −55 / contrast +12), weight = `SlowMotionRules.PulseWeight` (follows the time scale, × `pulseMaxWeight`).
+  vignette only — Valentin dropped the desaturation after play-testing), weight = `SlowMotionRules.PulseWeight` (follows the time scale, × `pulseMaxWeight`).
   Needs post-processing on the Player camera (on since this spec — Valentin accepted the base look it brings: `PC_RPAsset`'s `SampleSceneProfile`, Neutral tonemapping + bloom 0.25 + vignette 0.2; the pulse blends over it, its vignette at priority 10 wins).
 - **Scaled-time audit during the window:** AI timers, stamina regen, attack clock / watchdog / buffer, stance, `GameClock`,
   particles, Cinemachine damping + impulse all slow together (consistent world). Real-time and unaffected: music, SFX

@@ -91,6 +91,9 @@ Other `timeScale` writers. Changing pause-screen code.
   fists), deferred-work. Ask First triggered: post-processing on → `PC_RPAsset`'s `SampleSceneProfile` (Neutral
   tonemapping, bloom 0.25, vignette 0.2) starts rendering — Valentin accepted it as the base look.
 
+- **After play-test (2026-12-04, Valentin)** — the colour drain (ColorAdjustments saturation / contrast) removed from
+  `ParryPulseProfile`; the pulse is a vignette only. Low-health colour drain noted in deferred-work.
+
 ## Design Notes
 
 Scaled-time audit for the window: AI brain timers, stamina regen, attack watchdog / buffer (`AttackClock`), stance
