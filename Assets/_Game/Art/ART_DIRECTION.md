@@ -14,10 +14,14 @@
 A **realistic, dark medieval fantasy** world in the spirit of **Gothic 1 & 2**. Grounded, lived-in,
 worn and functional — never polished, heroic or glamorous. Atmosphere and believability beat
 spectacle: things look like someone made them, used them and repaired them. Magic is rare and
-physical (ore, runes, stained glass), not glowing particle effects.
+physical (ore, runes, stained glass), not glowing particle effects. Magic that gives light (the Light
+spell) is a light source, not a show: a plain warm or cold glow with a physical cue, no particle orb,
+no sparkle.
 
-**References:** Gothic 1 & 2 (primary — mood, materials, UI sobriety). Technical quality bar:
-Kingdom Come: Deliverance (material realism), A Plague Tale: Innocence (dark atmosphere, lighting).
+**References:** Gothic 1 & 2 (primary — mood, materials, UI sobriety). In-engine references:
+Kingdom Come: Deliverance (material realism), Gothic 1 Remake (colour grade, fog, night darkness).
+Cautionary reference: Of Ash and Steel's launch look, which its developers judged "too dull and
+noisy" and relit — muted must never turn murky.
 
 ---
 
@@ -49,8 +53,8 @@ palette — stay in their neighbourhood.
 | Dull brass | UI selection / highlight, fittings | `#8C7343` |
 | Dried blood | Health, danger, illegal actions | `#7A2A22` |
 
-Rules: no pure black or pure white; no saturated hues; accents are small and earned (torchlight,
-a selected slot, a health bar).
+Rules: no pure black or pure white — night scenes included, the moonlight floor relies on it; no
+saturated hues; accents are small and earned (torchlight, a selected slot, a health bar).
 
 ---
 
@@ -75,13 +79,46 @@ cue** instead (dull-blue ore, faded runes scratched into wood, a cracked stone w
 ## Lighting
 
 - **World:** dynamic day/night, dramatic directional sun filtered through canopies; overcast, rain and
-  fog shift the mood. Interiors and night are lit by fire and torches (warm vs. cold-blue contrast).
+  fog shift the mood, and each region has its own fog. Interiors and night are lit by fire and torches
+  (warm vs. cold-blue contrast). Nights are dark enough that a torch or the Light spell matters, but
+  moonlight keeps terrain silhouettes readable. Interiors, caves and mines are each lit and exposed on
+  their own. Full in-engine rules: *In-Engine Look* below.
+- **2D assets vs. in-engine:** the "no bloom / no glow" rules below apply to generated 2D images
+  (icons, illustrations, sprites, concept sheets). In-engine bloom stays, at a player-set intensity.
 - **Item icons:** soft warm light from the **upper left**, like torchlight; subtle shadows on the object only;
   no rim light, no lens flare, no bloom.
 - **UI sprites:** flat, even light with no baked highlights or shadows — Unity tints and stretches them
   (`Art/UI/CLAUDE.md`).
 - **3D generation inputs** (concept sheets for image-to-3D): flat, even, shadowless studio light — the
   mesh needs readable geometry, the mood comes from in-engine lighting.
+
+---
+
+## In-Engine Look
+
+How the game looks on screen: grade, fog, night, exposure, screen effects. Source: GDD *Art Style* →
+*In-Engine Look* (v1.1), drawn from the look research
+(`_bmad-output/planning-artifacts/research/competitive-rendering-and-post-processing-look-of-go-2026-12-04/`).
+Atmosphere is where the visual effort goes.
+
+- **Grade:** muted and contrast-forward — desaturated, warm firelight against cold shadows.
+- **Readable values:** paths, doors and camp layouts stand out from their surroundings **in value**
+  (light vs. dark), not in hue. Check a new area in greyscale: if the way through or a door disappears,
+  fix the materials, light or ground before touching the grade. This is what lets the world guide the
+  player without markers (*Diegetic*).
+- **Fog is the signature:** each region has its own fog and grade identity; rain and storms thicken
+  the fog. Fog density stays tunable late — expect to retune each region after playtests.
+- **Night:** dark enough that a torch or the Light spell matters; moonlight stays just bright enough
+  to read terrain silhouettes. The player has a brightness setting and a night-brightness setting.
+- **Interiors, caves, mines:** exposure is set by hand per zone, never adapted automatically; each
+  gets its own brightness and grade.
+- **Screen effects:** little or no film grain, chromatic aberration or heavy vignette by default.
+  Player toggles for motion blur, depth of field, film grain and vignette, plus a bloom intensity setting.
+- **Effects:** restrained. Magic is rare and weighty — a cast is an event, not a stream of particles.
+  Blood stays on wounded characters, enemies and player alike. Weather drives fog.
+
+Implementation (Volume profiles, the fog feature — URP 17 has no volumetric fog, a known risk — and
+GI) belongs to a `gds-quick-dev` spec, not here.
 
 ---
 
