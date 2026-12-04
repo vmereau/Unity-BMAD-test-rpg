@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Cue_HitFlesh
   m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
   clips:
-  - {fileID: 8300000, guid: 00406915f5cfe47449f17a6d21cd937a, type: 3}
-  - {fileID: 8300000, guid: e931064f95338204eb133129a461cc3e, type: 3}
-  - {fileID: 8300000, guid: 1f70f437dfa01ef4491a3da141ec5864, type: 3}
-  - {fileID: 8300000, guid: 202b30294ed36334987636c438e40d29, type: 3}
+  - {fileID: 8300000, guid: edb8b5b1ae5c11b46af4218293a101cf, type: 3}
+  - {fileID: 8300000, guid: 505aae3d17b4cba4c9b0b14601df0a4c, type: 3}
+  - {fileID: 8300000, guid: cf4dead1c40ebef4d8cfb8e85bccf0d5, type: 3}
+  - {fileID: 8300000, guid: b998ae15b96f65142a09db9c69232d14, type: 3}
   volume: 1
   volumeJitter: 0.1
   pitchMin: 0.92

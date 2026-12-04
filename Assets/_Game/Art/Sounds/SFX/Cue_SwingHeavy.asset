@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Cue_SwingHeavy
   m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
   clips:
-  - {fileID: 8300000, guid: a7d7dd3da2aab5e48ad1574cfd236b88, type: 3}
-  - {fileID: 8300000, guid: 8696bd7ffa87b0b4ab23dbfb478b0c15, type: 3}
-  - {fileID: 8300000, guid: 162b3c707eebe5143989f2ae8fc4f262, type: 3}
-  - {fileID: 8300000, guid: 137ad5b12bfce2746aaae02e59f29bd0, type: 3}
+  - {fileID: 8300000, guid: bafdd559230eed643bcac56505a0f32b, type: 3}
+  - {fileID: 8300000, guid: 9dd7e536accc9da4ea98ca33dba043a4, type: 3}
+  - {fileID: 8300000, guid: f8e058699e7d3014393ebd521a31059f, type: 3}
+  - {fileID: 8300000, guid: 144c6604d73501c4bbb9916cc345dd92, type: 3}
   volume: 0.9
   volumeJitter: 0.1
   pitchMin: 0.9

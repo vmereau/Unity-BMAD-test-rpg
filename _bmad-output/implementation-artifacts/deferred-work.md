@@ -2011,3 +2011,29 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   offsets or level), fine for today's two idles.
 - **Sword run back / walk back / three strafes** keep 12–21° of left / right foot yaw difference: the mocap's own footwork.
 - **`Tools/Blender/mixamo_rest_avatar.cs`** has a placeholder `tables` path to set before a run.
+
+## Follow-up specs from spec-combat-sound-sync (2026-12-04, combat feel)
+
+Split out of the combat-feel request; run them in this order, each as its own `gds-quick-dev` spec.
+
+1. **Hit-stop + camera impulse** — freeze the attacker's and victim's Animators (~50–100 ms, `Animator.speed` ≈ 0) on
+   every hit involving the player: the player lands a hit (strongest; finisher / stagger / kill stronger still), the
+   player takes a hit, a block or perfect block. NPC vs NPC: none. Add a Cinemachine Impulse on the same events (small
+   on a landed hit, bigger on a hit taken or a block). Not a global `Time.timeScale` slow-mo. Must fix: the attack
+   stall watchdog and the scripted `PlayerAttackStep` / `EntityAttackStep` run on scaled time (see the
+   "Stall watchdog vs `Animator.speed`" and lunge entries above).
+2. **Hit effects** — blood / flesh puff at the hit point on `NotBlocked`, sparks on a block / perfect block (pooled VFX,
+   raised like the SFX at the hit point).
+3. **Perfect-parry moment** — a longer hit-stop, the ring sound (`Cue_PerfectBlock`, clips still to generate), a short
+   global slow-mo (~0.3 s at ~0.3×, unscaled-time restore), maybe a flash. The one place a `timeScale` change belongs.
+
+## From spec-combat-sound-sync (2026-12-04 review)
+
+- **Per-cue cooldown is global, not per emitter** (`SfxPlayer` / `SoundCuePicker`) — with NPC grunts (`Cue_NpcHurt`, 0.1 s), a
+  grunt from an NPC fight elsewhere within 25 m can swallow the grunt of the NPC the player just hit, and one sweep through
+  two NPCs grunts once. Key the cooldown on (cue, emitter) — needs an emitter id in `SfxRequest`.
+- **Trimmer decodes through `defaultSampleSettings` only** — a Standalone platform override (Vorbis) or Optimize sample rate on
+  a source would decode lossy / resampled audio, and `loadInBackground` on would make `GetData` read before the load. No
+  current source has either; switch the platform override too if one appears.
+- **Listening pass not done in the session** — `SwingLight_4` (0.14 s, ends on its peak) is still in `Cue_SwingLight` /
+  `Cue_UnarmedSwing`; `Sheathe_1/2` peak at 0.02 (near-silent). Regenerate or drop after the user listens.

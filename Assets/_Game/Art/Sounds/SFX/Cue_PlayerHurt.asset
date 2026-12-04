@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Cue_PlayerHurt
   m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
   clips:
-  - {fileID: 8300000, guid: 1de21df0bb375c64f8f249bcf9db2fbd, type: 3}
-  - {fileID: 8300000, guid: 048d460c7fc146e469f98895dbbc0a2c, type: 3}
-  - {fileID: 8300000, guid: c0be7a9576b71e34fbf4442fd0c8d001, type: 3}
-  - {fileID: 8300000, guid: 91fb1098efa031744832554c56648384, type: 3}
+  - {fileID: 8300000, guid: 6a4742c2a4365414d981973464960947, type: 3}
+  - {fileID: 8300000, guid: f4dc36d487d967543a07c4c3d4ea3903, type: 3}
+  - {fileID: 8300000, guid: f19207b2b78c2e9408faae922fa512bd, type: 3}
+  - {fileID: 8300000, guid: 46a9a22344134544c9b63257fb5f849d, type: 3}
   volume: 0.9
   volumeJitter: 0.1
   pitchMin: 0.95

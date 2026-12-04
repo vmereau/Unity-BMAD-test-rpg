@@ -32,6 +32,13 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 
 ## Combat
 
+### Combat readability: missing sounds and tells
+- **Date:** 2026-12-04 · **Status:** brut
+- **Idea:** from the combat-feel review (spec-combat-sound-sync): NPC swing whooshes (AI swings are silent, so an
+  incoming attack can't be heard), the block / perfect-block clips (`Cue_Block` / `Cue_PerfectBlock` are empty), a short
+  hit flash on the victim's body (~80 ms), and a wind-up tell (sound or glint) when an enemy starts a heavy attack.
+- **To explore:** which of these after the hit-stop / hit-effects follow-ups (`deferred-work.md`).
+
 ### Root motion hybride : étendre après l'essai du jab
 - **Date:** 2026-11-23 · **Status:** à designer
 - **Constat :** l'essai (`spec-action-root-motion-jab-trial`) marche sur le jab à main nue du joueur : `ActionRootMotion`

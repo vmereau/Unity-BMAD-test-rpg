@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Cue_FootstepDirtRun
   m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
   clips:
-  - {fileID: 8300000, guid: 655672bb59ab83b4f8f35eafe27ced39, type: 3}
-  - {fileID: 8300000, guid: c83b05b6a56a00949bba42bbb3a0ddcb, type: 3}
-  - {fileID: 8300000, guid: 791940ca99e34d546b99026ad2fea424, type: 3}
-  - {fileID: 8300000, guid: 38020a05a73be7a4e89861fd0cb2bd81, type: 3}
+  - {fileID: 8300000, guid: 75f9de892ebca864281b6c1b11be4fa0, type: 3}
+  - {fileID: 8300000, guid: 92b650089866af94688dc37eb410d162, type: 3}
+  - {fileID: 8300000, guid: 1527bde960f4cb14fb7f8258b10e9a9b, type: 3}
+  - {fileID: 8300000, guid: 0a0c88c9fdeafe248ad37a0523a63c49, type: 3}
   volume: 0.7
   volumeJitter: 0.15
   pitchMin: 0.92

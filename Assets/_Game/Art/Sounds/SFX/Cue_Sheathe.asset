@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Cue_Sheathe
   m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
   clips:
-  - {fileID: 8300000, guid: 76c8ce5f645bae84596769790755c231, type: 3}
-  - {fileID: 8300000, guid: f898b6351df47ec4996b49aee956e287, type: 3}
+  - {fileID: 8300000, guid: ab5bcb75ce008684fac7ff67dbcb115d, type: 3}
+  - {fileID: 8300000, guid: 221607580d099bf4fb4b0290bdcfa7c3, type: 3}
   volume: 0.8
   volumeJitter: 0.05
   pitchMin: 0.97

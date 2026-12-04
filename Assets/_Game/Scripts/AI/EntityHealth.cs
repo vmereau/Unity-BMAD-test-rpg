@@ -1,6 +1,7 @@
 using System;
 using _Game.ScriptableObjects.Entities;
 using Game.Animations;
+using Game.Audio;
 using Game.Combat;
 using Game.Core;
 using Game.NPC;
@@ -30,6 +31,11 @@ namespace Game.AI
         [SerializeField] private AIAnimationDriver _animationDriver;
         [Tooltip("Unconscious timings (spec-unconscious-knockout). Null → every 0-HP blow kills.")]
         [SerializeField] private CombatConfigSO _combatConfig;
+
+        [Header("Audio")]
+        [Tooltip("Hurt grunt on a hit that leaves the entity alive and conscious (humanoid NPCs: Cue_NpcHurt). Empty = silent (monsters).")]
+        [SerializeField] private SoundCueSO _hurtCue;
+        [SerializeField] private GameEventSO_SfxRequest _onSfxRequested;
 
         public float CurrentHealth { get; private set; }
         public float MaxHealth => _persistentID != null && _persistentID.Entity != null ? _persistentID.Entity.BaseHealth : 100f;
@@ -113,6 +119,8 @@ namespace Game.AI
                 GameLog.Warn(TAG, $"{gameObject.name}: PersistentID not assigned — kill will not be registered");
 
             CurrentHealth = _persistentID.Entity.BaseHealth;
+            if (_hurtCue != null && _onSfxRequested == null)
+                GameLog.Warn(TAG, $"{gameObject.name}: hurt cue set but OnSfxRequested not assigned — no grunt");
         }
 
         /// <summary>
@@ -194,7 +202,8 @@ namespace Game.AI
                 if (knockout) KnockOut(attacker); else Die(attacker); // no GetHit either way
                 return;
             }
-            if (IsUnconscious) return; // lying on the ground: no hit reaction
+            if (IsUnconscious) return; // lying on the ground: no hit reaction, no grunt
+            if (_hurtCue != null && _onSfxRequested != null) _onSfxRequested.Play(_hurtCue, transform.position);
             // Hit reaction only if still alive, and not while staggered / knocked down (GetHit would cut the clip).
             if (_stance == null || !_stance.IsIncapacitated) _animationDriver?.TriggerGetHit();
         }

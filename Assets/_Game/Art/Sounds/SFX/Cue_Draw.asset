@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cue_Draw
   m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
   clips:
-  - {fileID: 8300000, guid: c01b28f61cee46a40a5428b7dd6d2910, type: 3}
+  - {fileID: 8300000, guid: 478fe45bdb1664543857218e98e3c070, type: 3}
   volume: 0.8
   volumeJitter: 0.05
   pitchMin: 0.97

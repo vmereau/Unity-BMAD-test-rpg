@@ -18,8 +18,21 @@
 ## Import recipe (short SFX)
 
 Load Type **Decompress On Load**, Compression **ADPCM**, **Force To Mono** on (all current cues; 3D sources
-are mono anyway), Preload Audio Data on, Normalize off. Trim silence at the start — ElevenLabs often adds
-~50–150 ms, which reads as input lag on swings and hits.
+are mono anyway), Preload Audio Data on, Normalize off.
+
+**Trim the onset of every new clip** (spec-combat-sound-sync). ElevenLabs takes open with a faint ~40 ms blip, then
+near-silence, then the event: measured 0.42–0.47 s (hit flesh), 0.45–0.55 s (light swing), 0.65–0.75 s (heavy swing), up
+to 0.53 s (footsteps) — heard as the sound playing late. Select the clips or their folder → `Tools/Audio/Trim Clip
+Onsets` (`Editor/Audio/AudioOnsetTrimmer`, rule `Scripts/Audio/AudioOnsetMath`): writes `<name>_Trim.wav` beside the
+source (16-bit PCM, decoded from the source at full quality, 10 ms pre-roll, 5 ms fade-in, build-up of a whoosh kept),
+applies this recipe and re-points every `SoundCueSO` from the source to the copy (only cues — a clip set directly on an
+`AudioSource` is not re-pointed). The `.mp3` stays as the source; re-running overwrites the copies (hand edits to their
+import settings are reset). Clips over 5 s (music, ambience) are skipped; one clip failing never stops the batch.
+**SFX cues reference only `_Trim.wav` clips** (pickpocket, combat, footsteps, hurt; the quest stings keep their hand-trimmed
+`.mp3`). Read the report: the build-up before the peak is kept (heavy swings reach 25 % of peak ~90 ms in, `SFX_Draw`'s
+scrape runs ~430 ms before its ring), so a small trim on a clip that still sounds late means room tone in its gap — trim it
+by hand. Tail is never cut — a take that ends on its loudest point (`SwingLight_4`, 0.14 s after trim) was cut off at
+generation. `Sheathe_1/2` peak at 0.02 (near-silent takes).
 
 ## ElevenLabs prompts
 
@@ -38,7 +51,7 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `PerfectBlock` | 1.2 s | perfect sword parry, sharp bright high-pitched metallic ring, clean steel ping with shimmering tail — *prompt only, not generated (`Cue_PerfectBlock.clips` empty)* |
 | `Draw` | 1.0 s | drawing a steel sword from a leather scabbard, metallic scrape, ending with a ring |
 | `Sheathe` | 1.0 s | sliding a steel sword into a leather scabbard, scrape ending with a soft thud |
-| `PlayerHurt` | 0.6 s | male warrior pain grunt, short, gritty, medieval, no words |
+| `PlayerHurt` | 0.6 s | male warrior pain grunt, short, gritty, medieval, no words — the same four takes feed `Cue_NpcHurt` (3D, pitch 0.9–1.08, cooldown 0.1) |
 | `WaterSplash` | 1.0 s | body plunging into a lake, heavy water splash, close mic, no reverb — *prompt only, not generated (`Cue_WaterSplash.clips` empty)* |
 | `WaterExit` | 1.0 s | person wading out of shallow water, water dripping and sloshing off clothes, close mic — *prompt only, not generated (`Cue_WaterExit.clips` empty)* |
 | `SwimStroke` | 0.8 s | single swimming stroke, arm pulling through calm water, soft splash and swirl, close mic — *prompt only, not generated (`Cue_SwimStroke.clips` empty)* |

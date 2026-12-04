@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Cue_SwingLight
   m_EditorClassIdentifier: Game::Game.Audio.SoundCueSO
   clips:
-  - {fileID: 8300000, guid: ed04766de71fa3643bb987f83dc49fe2, type: 3}
-  - {fileID: 8300000, guid: cf2f808ded41dc44097c7d502dc9d5f8, type: 3}
-  - {fileID: 8300000, guid: ea1dc0ac30895d247a5e6ffc0e247e73, type: 3}
-  - {fileID: 8300000, guid: 7acd0568231553842bc99ce59e7a7d86, type: 3}
+  - {fileID: 8300000, guid: 2f7117e15967388449f51ef1b156e78b, type: 3}
+  - {fileID: 8300000, guid: d71f4442c2c05c143909a4e0c9d9a762, type: 3}
+  - {fileID: 8300000, guid: 717391dbad71d6c4db9c5c313365189c, type: 3}
+  - {fileID: 8300000, guid: 5db605ca0fc0ee34da392d3b66bb0875, type: 3}
   volume: 0.8
   volumeJitter: 0.1
   pitchMin: 0.92
