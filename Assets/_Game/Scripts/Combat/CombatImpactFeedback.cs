@@ -20,6 +20,8 @@ namespace Game.Combat
         [SerializeField] private GameEventSO_CombatImpact _onCombatImpact;
         [Tooltip("Impulse source fired on each contact (Uniform type, Bump shape; duration set from the config).")]
         [SerializeField] private CinemachineImpulseSource _impulseSource;
+        [Tooltip("Slow-mo + colour pulse after the player's perfect parry (spec-perfect-parry-moment). Optional.")]
+        [SerializeField] private ParrySlowMotion _parrySlowMotion;
 
         // Strongest kick of this frame, fired in LateUpdate: one sweep through three NPCs (or two NPCs hitting at once) raises
         // several contacts, and the listener adds impulses up — one kick per frame keeps the tuned strength.
@@ -32,6 +34,7 @@ namespace Game.Combat
             if (_config == null) GameLog.Warn(TAG, "HitStopConfigSO not assigned — no hit-stop or camera impulse");
             if (_onCombatImpact == null) GameLog.Warn(TAG, "_onCombatImpact not assigned — no hit-stop or camera impulse");
             if (_impulseSource == null) GameLog.Warn(TAG, "CinemachineImpulseSource not assigned — hit-stop without camera impulse");
+            if (_parrySlowMotion == null) GameLog.Warn(TAG, "ParrySlowMotion not assigned — no slow-mo on a perfect parry");
         }
 
         private void OnEnable()
@@ -52,12 +55,24 @@ namespace Game.Combat
             if (role == HitStopRole.None) return;
 
             HitStopProfile profile = HitStopRules.Resolve(_config, role, impact.kind, impact.flags);
-            if (profile.Duration > 0f)
+            bool parry = HitStopRules.TriggersParrySlowMo(role, impact.kind);
+            float freeze = profile.Duration * FreezeTimeScale(parry);
+            if (freeze > 0f)
             {
-                FreezeBody(impact.attacker, profile.Duration);
-                FreezeBody(impact.victim, profile.Duration);
+                FreezeBody(impact.attacker, freeze);
+                FreezeBody(impact.victim, freeze);
             }
             if (profile.ImpulseForce > 0f) QueueKick(impact, profile.ImpulseForce);
+            // The player parried: slow time once the parry freeze is over (the freeze runs at normal speed).
+            if (_parrySlowMotion != null && parry) _parrySlowMotion.Trigger(profile.Duration);
+        }
+
+        // Freezes tick on scaled time: inside the parry slow-mo, shorten them by the time scale so they last the same real
+        // time (a parry while slowed restarts the hold at slowMoScale, so its freeze uses that scale).
+        private float FreezeTimeScale(bool parry)
+        {
+            if (_parrySlowMotion == null || !_parrySlowMotion.IsSlowing) return 1f;
+            return parry ? _config.slowMoScale : Time.timeScale;
         }
 
         private void LateUpdate()

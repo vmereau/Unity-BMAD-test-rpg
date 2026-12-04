@@ -104,8 +104,35 @@ the camera. Arrows, dodges, executions and NPC-vs-NPC contacts get nothing.
   `PlayerCombat.AttackClock` (= `HitStopBody.LocalTime` = `Time.time` − time lost to freezes — keeps running when the
   component is disabled). `ActionRootMotion` needs nothing (`deltaPosition` is 0 at speed 0). Pure rules: `HitStopRulesTests`.
 - Known limits (deferred-work): NPC agent creep while frozen ≤ acceleration × dt² per frame and NPC brain facing keeps
-  turning; stance reaction timers, NPC brain timers, the perfect-block window and the execute / weapon-switch / nock
-  watchdogs keep running on scaled time (≤ 0.2 s per freeze, wide margins).
+  turning; stance reaction timers, NPC brain timers and the execute / weapon-switch / nock watchdogs keep running on
+  scaled time (≤ 0.2 s per freeze, wide margins). The player's perfect-block window counts down × `TimeFactor`.
+
+### Perfect parry moment (spec-perfect-parry-moment)
+
+Any perfect block the player is part of: `perfectBlockDuration` freeze (0.14 s vs 0.06 s block), `Cue_PerfectBlock` ring,
+`PerfectSparks`. When **the player** parries an NPC melee swing (`HitStopRules.TriggersParrySlowMo`: role `PlayerVictim` +
+`PerfectBlock`; never an NPC parrying the player, NPC vs NPC, arrows), `CombatImpactFeedback` calls
+`ParrySlowMotion.Trigger(delay = the freeze)` (Player root).
+
+- **`ParrySlowMotion` is the only gameplay writer of `Time.timeScale`** (the others: `GameMenuUI` / `DeathScreenUI` 0,
+  close / `SaveSystem` load 1). Pure timeline `SlowMotionTimeline` on **unscaled** time: waits the freeze at speed 1, holds
+  `slowMoScale` (0.3) for `slowMoHold` (0.3 s), smoothsteps back over `slowMoRecover` (0.12 s). A parry while slowed
+  restarts the hold (scale clamped ≥ `MIN_SCALE` 0.05: a 0 would read as a pause). `fixedDeltaTime` × scale while slowed (`scaleFixedDeltaTime`), base restored on every end path.
+- **Ownership rule:** it writes only while `Time.timeScale` still reads its last write (`SlowMotionRules.OwnsTimeScale`).
+  A pause (0) or a load (1) in between → it stops **without** writing `timeScale`. It only starts at speed 1. Death,
+  knockout, `OnLoadStarted` and `OnDisable` stop it at once (back to 1 if still owned). A new `timeScale` writer must
+  respect this rule or the two will fight.
+- **Colour pulse:** global Volume `ParryPulseVolume` (Player child, priority 10, profile `Data/VFX/ParryPulseProfile`:
+  vignette + saturation −55 / contrast +12), weight = `SlowMotionRules.PulseWeight` (follows the time scale, × `pulseMaxWeight`).
+  Needs post-processing on the Player camera (on since this spec — Valentin accepted the base look it brings: `PC_RPAsset`'s `SampleSceneProfile`, Neutral tonemapping + bloom 0.25 + vignette 0.2; the pulse blends over it, its vignette at priority 10 wins).
+- **Scaled-time audit during the window:** AI timers, stamina regen, attack clock / watchdog / buffer, stance, `GameClock`,
+  particles, Cinemachine damping + impulse all slow together (consistent world). Real-time and unaffected: music, SFX
+  (pitch, cooldowns, pool), hit-effect pool age, UI fades, camera zoom, death-screen delay. Freezes tick on scaled time,
+  so `CombatImpactFeedback` shortens a freeze requested while slowed by the time scale (a re-parry: × `slowMoScale`) — every
+  freeze lasts the same real time. The timeline steps ≤ `SlowMotionRules.MAX_TICK` (0.05 s) per frame (a hitch on the parry
+  frame must not swallow the hold), and never starts or keeps waiting during `SaveSystem.IsLoading` (old-region NPCs still
+  swing while the next world loads).
+- Tests: `SlowMotionRulesTests` (timeline, ownership, pulse, trigger, config + Player wiring).
 
 ### Hit effects (spec-combat-hit-effects)
 
@@ -264,6 +291,7 @@ Aim, nock, shot, `BowAimCorrection`, spread and `ArrowProjectile`: `BOW.md`.
 | MEDIUM | Weapon hit applied with `TakeDamage` directly — always `TryReceiveHit` first, damage only on `NotBlocked` |
 | MEDIUM | New attack-timed logic on `Time.time` / raw `Time.deltaTime` (step, watchdog, buffer) — use `HitStopBody.TimeFactor` / `AttackClock`, or a hit-stop makes it drift |
 | MEDIUM | Code writing `Animator.speed` outside `HitStopBody` — the hit-stop restores the speed it captured and would undo / fight it |
+| MEDIUM | Gameplay code writing `Time.timeScale` / `fixedDeltaTime` outside `ParrySlowMotion` (pause screens and the load excepted) — see Perfect parry → ownership rule |
 | MEDIUM | `OnDrawWeaponStarted` not gated by `CanSwitchWeapon()` (attacking / blocking / airborne / switching) |
 | MEDIUM | Code moving the weapon visual on R directly instead of through `CompleteWeaponSwitch` — breaks the event timing and the switch lock |
 

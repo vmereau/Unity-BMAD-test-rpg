@@ -38,7 +38,7 @@ namespace Game.Combat
         [Tooltip("A regular block, the player's or an NPC's guard against the player.")]
         [Min(0f)] public float blockDuration = 0.06f;
         [Tooltip("A perfect block (parry), either direction.")]
-        [Min(0f)] public float perfectBlockDuration = 0.09f;
+        [Min(0f)] public float perfectBlockDuration = 0.14f;
 
         [Header("Camera impulse")]
         [Tooltip("Length (s) of the camera bump (Cinemachine impulse duration).")]
@@ -55,5 +55,21 @@ namespace Game.Combat
         [Min(0f)] public float blockForce = 0.12f;
         [Tooltip("Kick of a perfect block.")]
         [Min(0f)] public float perfectBlockForce = 0.15f;
+
+        [Header("Perfect parry — the player parries an NPC melee swing (spec-perfect-parry-moment)")]
+        [Tooltip("Global slow-mo after the parry freeze (the only gameplay Time.timeScale writer: ParrySlowMotion).")]
+        public bool slowMoEnabled = true;
+        [Tooltip("Time.timeScale while slowed.")]
+        [Range(0.05f, 1f)] public float slowMoScale = 0.3f;
+        [Tooltip("Real seconds (unscaled) held at slowMoScale, starting when the parry freeze ends.")]
+        [Min(0f)] public float slowMoHold = 0.3f;
+        [Tooltip("Real seconds (unscaled) of the ease back to normal speed.")]
+        [Min(0f)] public float slowMoRecover = 0.12f;
+        [Tooltip("Scale Time.fixedDeltaTime with the slow-mo, so physics keeps stepping smoothly (restored after).")]
+        public bool scaleFixedDeltaTime = true;
+        [Tooltip("Colour pulse (vignette + desaturation Volume on the Player) following the slow-mo.")]
+        public bool pulseEnabled = true;
+        [Tooltip("Volume weight at full slow-mo; it follows the time scale back to 0.")]
+        [Range(0f, 1f)] public float pulseMaxWeight = 1f;
     }
 }

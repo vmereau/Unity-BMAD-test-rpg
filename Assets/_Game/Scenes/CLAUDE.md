@@ -106,6 +106,10 @@ sub-folders (e.g. `Assets/_Game/Scenes/Core.unity`). Edit `.unity` files directl
 The scene keeps the name `StartingTown` (`SceneLoader`, `GameConstants`, save data use it) but is the Company Encampment.
 New props sit under `Camp/<Zone>`. Design source: `docs/World/Areas/area-001-company-encampment.md`.
 
+**Post-processing is live** (Player camera, since spec-perfect-parry-moment): `Environment/Global Lighting`'s Volume
+(no profile today) renders as soon as a profile is assigned, on top of the base look from `PC_RPAsset`'s
+`SampleSceneProfile`. The parry pulse Volume on the Player is priority 10 — keep scene Volumes below it.
+
 ### Scene hierarchy (top level)
 
 | Root | Holds |

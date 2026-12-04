@@ -47,8 +47,8 @@ tone: dry, close, weighty, no music, no reverb tail unless stated.
 | `SwingHeavy` | 0.9 s | heavy two-handed greatsword swing, deep slow whoosh, weighty air displacement, dry |
 | `UnarmedSwing` | 0.4 s | quick punch swing, cloth rustle and air whoosh, short |
 | `HitFlesh` | 0.7 s | sword slash hitting flesh and leather armor, wet meaty impact, brutal, medieval combat, dry |
-| `Block` | 0.8 s | sword blocked by sword, heavy metal clang with crunch, steel on steel impact, short ring tail — *prompt only, not generated (`Cue_Block.clips` empty)* |
-| `PerfectBlock` | 1.2 s | perfect sword parry, sharp bright high-pitched metallic ring, clean steel ping with shimmering tail — *prompt only, not generated (`Cue_PerfectBlock.clips` empty)* |
+| `Block` | 0.8 s | heavy sword blow blocked by a steel sword, dull heavy metal clang with a gritty grinding crunch, short damped ring that dies quickly, close mic, dry, dark medieval combat, no reverb, no music — *prompt only, not generated yet (`Cue_Block.clips` empty). Metal on metal only: blocks by gear (wooden shield, unarmed) are a pending spec (deferred-work → Block sound by gear) — generate with it* |
+| `PerfectBlock` | 1.2 s | perfect sword parry, one sharp steel-on-steel strike with an instant attack, a bright high-pitched metallic ring that sings out clean and shimmers into a short fading tail, no clang, no crunch, close mic, dry, dark medieval combat, no reverb, no music — *prompt only, not generated yet (`Cue_PerfectBlock.clips` empty); save as `humanoids/combat/SFX_PerfectBlock_<N>.mp3`. Must read as a different event from `Block`: bright and singing, not heavy* |
 | `Draw` | 1.0 s | drawing a steel sword from a leather scabbard, metallic scrape, ending with a ring |
 | `Sheathe` | 1.0 s | sliding a steel sword into a leather scabbard, scrape ending with a soft thud |
 | `PlayerHurt` | 0.6 s | male warrior pain grunt, short, gritty, medieval, no words — the same four takes feed `Cue_NpcHurt` (3D, pitch 0.9–1.08, cooldown 0.1) |

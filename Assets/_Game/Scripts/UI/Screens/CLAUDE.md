@@ -86,6 +86,8 @@
 
 Only the Game Menu and the death screen set `Time.timeScale = 0`; character tabs never pause. Every exit path restores
 it (Resume / Esc, load finish / fail). Coroutines and fades used while paused must use realtime waits.
+The parry slow-mo (`Combat/ParrySlowMotion`, ~0.4 s at 0.3×) is the only other writer: it backs off as soon as a screen
+writes `timeScale`, so the screens keep writing plain 0 / 1 and need no change (`Scripts/Combat/CLAUDE.md` → Perfect parry).
 
 ---
 

@@ -25,11 +25,13 @@ Player.prefab
 │   Also on the root: ActionRootMotion, AnimationEventReceiver, PlayerAttackStep, PlayerExecution, PlayerFallDamage,
 │   PlayerMovementStamina, PlayerPotionDrinker, PlayerRewards, PlayerSaveAdapter, PlayerSneak, PlayerStance,
 │   PlayerSwimming, SleepSystem, StatusEffectHost, StolenGoodsTracker, ContainerSystem, CookingSystem, DoorSystem,
-│   FactionMember, HitStopBody + CombatImpactFeedback + CinemachineImpulseSource (hit-stop / camera kick — Scripts/Combat/CLAUDE.md)
+│   FactionMember, HitStopBody + CombatImpactFeedback + CinemachineImpulseSource (hit-stop / camera kick — Scripts/Combat/CLAUDE.md),
+│   ParrySlowMotion (parry slow-mo, the only gameplay Time.timeScale writer — Scripts/Combat/CLAUDE.md → Perfect parry)
+├── ParryPulseVolume     (global Volume, priority 10, weight 0 at rest — driven by ParrySlowMotion; profile Data/VFX/ParryPulseProfile)
 ├── UICanvas             (nested prefab Prefabs/UI/UICanvas.prefab — see Prefabs/UI/CLAUDE.md)
 ├── CameraTarget         (pure Transform pivot, local Y 1.6 — Cinemachine Follow/LookAt target)
 ├── Virtual Camera       (CinemachineCamera + CinemachineThirdPersonFollow + CinemachineRotateWithFollowTarget + CinemachineImpulseListener — no Deoccluder / Decollider, see Scripts/Player/CAMERA.md)
-├── Camera               (Camera + CinemachineBrain + AudioListener + UniversalAdditionalCameraData)
+├── Camera               (Camera + CinemachineBrain + AudioListener + UniversalAdditionalCameraData — Post Processing on since spec-perfect-parry-moment: renders the parry pulse, the base look of `PC_RPAsset`'s `SampleSceneProfile` and any scene Volume)
 ├── Character            (nested Mixamo FBX prefab, Humanoid rig)
 │   ├── base_hero                     (Body SMR below the neck — mesh `base_hero_body_baked`; hidden while armor is worn)
 │   ├── Head                          (added SMR, `base_hero_head_baked`, same canonical bones / skin material; includes inset, closed neck below the garment — always visible)

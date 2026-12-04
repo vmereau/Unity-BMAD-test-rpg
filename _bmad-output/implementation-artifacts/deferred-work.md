@@ -2024,8 +2024,20 @@ Split out of the combat-feel request; run them in this order, each as its own `g
    "Stall watchdog vs `Animator.speed`" and lunge entries above).
 2. [Done: spec-combat-hit-effects] **Hit effects** — blood / flesh puff at the hit point on `NotBlocked`, sparks on a block / perfect block (pooled VFX,
    raised like the SFX at the hit point).
-3. **Perfect-parry moment** — a longer hit-stop, the ring sound (`Cue_PerfectBlock`, clips still to generate), a short
+3. [Done: spec-perfect-parry-moment] **Perfect-parry moment** — a longer hit-stop, the ring sound (`Cue_PerfectBlock`, clips still to generate), a short
    global slow-mo (~0.3 s at ~0.3×, unscaled-time restore), maybe a flash. The one place a `timeScale` change belongs.
+
+## From spec-perfect-parry-moment (2026-12-04)
+
+- **Block sound by gear (next spec, user-requested)** — `Cue_Block` is one cue for every block (still no clips). Split it
+  by the blocker's gear: steel weapon (metal on metal), wooden shield (Round / Kite: wood knock), unarmed forearm (dull
+  thud). `CombatAudioSO.ForHit` needs the blocker's gear (`IBlockGear` / shield in hand) like the hit effect's Sparks vs
+  Thud. Prompts: the metal one is in `Art/Sounds/CLAUDE.md` (`Block` row); write the wood and fist rows, Valentin
+  generates, then trim (`Tools/Audio/Trim Clip Onsets`) and wire. Decide whether a perfect block also varies by gear.
+- **Slow-mo audio** — SFX keep normal pitch during the parry slow-mo. A short pitch / low-pass dip on the SFX mixer group
+  (unscaled, owned by `ParrySlowMotion`) would sell it more, if the moment still reads light in play.
+- **NPC brain timers in a long slow-mo** — fine at 0.4 s. A longer or more frequent slow-mo (e.g. a skill) would need a
+  look at the scaled-time timers listed in `Scripts/Combat/CLAUDE.md` → Perfect parry.
 
 ## From spec-combat-hit-effects (2026-12-04, scoped out with the user)
 
@@ -2062,8 +2074,8 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   `HitStopBody.TimeFactor` if it reads as a slide in play.
 - **Other player timers on scaled time** — perfect-block window (`PlayerCombat._perfectBlockWindowTimer`), execute watchdog
   (`PlayerExecution._elapsed`), weapon-switch and bow-nock watchdogs keep running during a freeze. Margins are 0.5–2.5 s, so
-  only a burst of hits (≈ 6 during an execute stomp) could trip one. Move them to `AttackClock` / `TimeFactor` if seen; the
-  perfect-block window belongs with the perfect-parry follow-up (spec 3).
+  only a burst of hits (≈ 6 during an execute stomp) could trip one. Move them to `AttackClock` / `TimeFactor` if seen.
+  [Perfect-block window done in spec-perfect-parry-moment: counts down × `TimeFactor`.]
 - **Arrows have no hit-stop** — out of scope by decision (melee only). If wanted: victim-only freeze + the hit-taken kick.
 - **Attack-speed stat** — the hit-stop clock covers freezes only; an Animator speed ≠ 1 from a stat would still desync the
   scripted steps (`AttackStep` on seconds) and the watchdog. Use normalized clip time then.

@@ -22,7 +22,7 @@ MonoBehaviour:
   killDuration: 0.1
   hitTakenDuration: 0.07
   blockDuration: 0.06
-  perfectBlockDuration: 0.09
+  perfectBlockDuration: 0.14
   impulseDuration: 0.15
   impulseDownBias: 0.5
   landedHitForce: 0.04
@@ -30,3 +30,10 @@ MonoBehaviour:
   hitTakenForce: 0.15
   blockForce: 0.12
   perfectBlockForce: 0.15
+  slowMoEnabled: 1
+  slowMoScale: 0.3
+  slowMoHold: 0.3
+  slowMoRecover: 0.12
+  scaleFixedDeltaTime: 1
+  pulseEnabled: 1
+  pulseMaxWeight: 1

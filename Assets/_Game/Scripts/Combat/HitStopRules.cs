@@ -71,6 +71,13 @@ namespace Game.Combat
             return new HitStopProfile(duration, force);
         }
 
+        /// <summary>
+        /// The player parried an NPC melee swing (spec-perfect-parry-moment): the only contact that starts the slow-mo and the
+        /// colour pulse. An NPC parrying the player, or any block, only gets the hit-stop and the sound.
+        /// </summary>
+        public static bool TriggersParrySlowMo(HitStopRole role, CombatImpactKind kind) =>
+            role == HitStopRole.PlayerVictim && kind == CombatImpactKind.PerfectBlock;
+
         private static float Max(float a, float b) => a > b ? a : b;
         private static float Clamp(float v, float min, float max) => v < min ? min : v > max ? max : v;
     }

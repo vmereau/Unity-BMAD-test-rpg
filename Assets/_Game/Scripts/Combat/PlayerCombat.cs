@@ -247,10 +247,11 @@ namespace Game.Combat
 #if false // DISABLED: debug OnGUI — to be reworked
             DrawAttackRangeDebug();
 #endif
-            // Perfect block window countdown — independent of combo state, runs every frame
+            // Perfect block window countdown — independent of combo state, runs every frame. Paused by a hit-stop freeze
+            // (spec-perfect-parry-moment): the frozen pose must not eat the window.
             if (_isPerfectBlockWindowOpen && _perfectBlockWindowTimer > 0f)
             {
-                _perfectBlockWindowTimer -= Time.deltaTime;
+                _perfectBlockWindowTimer -= Time.deltaTime * (_hitStop != null ? _hitStop.TimeFactor : 1f);
                 if (_perfectBlockWindowTimer <= 0f)
                 {
                     _isPerfectBlockWindowOpen = false;
