@@ -30,6 +30,7 @@ namespace Game.AI
 
         private EntityMeleeAttacker _attacker;
         private NavMeshAgent _agent;
+        private HitStopBody _hitStop; // optional: a hit-stop pauses the step with the swing
 
         private AttackStep _step;
         private float _elapsed;
@@ -44,6 +45,7 @@ namespace Game.AI
         {
             _attacker = GetComponent<EntityMeleeAttacker>();
             _agent = GetComponent<NavMeshAgent>();
+            _hitStop = GetComponent<HitStopBody>();
             if (_combatConfig == null || _agent == null)
             {
                 GameLog.Warn(TAG, $"{gameObject.name}: EntityAttackStep needs a CombatConfigSO and a NavMeshAgent — swings stay in place");
@@ -77,7 +79,8 @@ namespace Game.AI
             }
 
             float from = _elapsed;
-            _elapsed += Time.deltaTime;
+            // Step time follows the swing: a hit-stop (Animator speed ≈ 0) pauses it instead of letting it run ahead.
+            _elapsed += Time.deltaTime * (_hitStop != null ? _hitStop.TimeFactor : 1f);
             float metres = _step.DisplacementBetween(from, _elapsed);
             if (_elapsed >= _step.startTime + _step.duration) _active = false;
             if (metres <= 0f) return;

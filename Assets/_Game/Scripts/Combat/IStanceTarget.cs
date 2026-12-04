@@ -8,7 +8,9 @@ namespace Game.Combat
     public interface IStanceTarget
     {
         /// <param name="canKnockDown">False = the hit can't take stance below the stagger threshold.</param>
-        void ApplyStanceDamage(float amount, bool canKnockDown);
+        /// <returns>The reaction this hit started (None when absorbed, floored or already down) — read by the
+        /// hit-stop to weigh a staggering hit.</returns>
+        StanceReaction ApplyStanceDamage(float amount, bool canKnockDown);
 
         /// <summary>A regular block absorbed the hit: reduced stance damage, never a knockdown.</summary>
         void ApplyBlockedStanceDamage(float amount);

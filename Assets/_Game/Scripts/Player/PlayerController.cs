@@ -1,3 +1,4 @@
+using Game.Combat;
 using Game.Core;
 using UnityEngine;
 
@@ -36,6 +37,7 @@ namespace Game.Player
         private PlayerSwimming _swimming;
         private PlayerMovementStamina _movementStamina;
         private PlayerFallDamage _fallDamage;
+        private HitStopBody _hitStop; // optional: a hit-stop pauses the walk with the frozen pose
 
         private bool IsSwimming => _swimming != null && _stateManager != null && _stateManager.IsSwimming;
 
@@ -75,6 +77,8 @@ namespace Game.Player
             _fallDamage = GetComponent<PlayerFallDamage>();
             if (_fallDamage == null)
                 GameLog.Warn(TAG, "PlayerFallDamage not found on Player — no fall damage");
+
+            _hitStop = GetComponent<HitStopBody>();
 
             if (_lockOnSystem == null) _lockOnSystem = GetComponent<LockOnSystem>();
             if (_lockOnSystem == null)
@@ -160,6 +164,9 @@ namespace Game.Player
             // Attack wind-up: no movement (PlayerAttackStep moves the swing), but the raw input still turns the player
             // until the step's HitboxEnable commits it.
             bool steering = _stateManager != null && _stateManager.CanSteerAttack();
+            // Hit-stop: the frozen body neither walks nor turns (gravity keeps running).
+            float hitStopFactor = _hitStop != null ? _hitStop.TimeFactor : 1f;
+            float turnDelta = Time.deltaTime * hitStopFactor;
 
             Vector3 moveDir = Vector3.zero;
 
@@ -181,7 +188,7 @@ namespace Game.Player
                     // Always face the target (even when stationary)
                     Quaternion targetRot = Quaternion.LookRotation(lockForward);
                     transform.rotation = Quaternion.Slerp(transform.rotation, targetRot,
-                        _config.rotationSpeed * Time.deltaTime);
+                        _config.rotationSpeed * turnDelta);
                 }
                 // else: coincident with target — keep moveDir = zero, skip rotation to avoid NaN
             }
@@ -209,21 +216,21 @@ namespace Game.Player
                     Quaternion targetRot = Quaternion.Euler(0f,
                         _mainCamera.transform.eulerAngles.y + _config.aimStanceYaw, 0f);
                     transform.rotation = Quaternion.Slerp(transform.rotation, targetRot,
-                        _config.rotationSpeed * Time.deltaTime);
+                        _config.rotationSpeed * turnDelta);
                 }
                 // Attack wind-up: turn toward the input, slower than free movement
                 else if (steering)
                 {
                     if (inputDir.sqrMagnitude > 0.01f)
                         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(inputDir),
-                            _config.attackSteerSpeed * Time.deltaTime);
+                            _config.attackSteerSpeed * turnDelta);
                 }
                 // Rotate body to face movement direction
                 else if (moveDir.sqrMagnitude > 0.01f)
                 {
                     Quaternion targetRot = Quaternion.LookRotation(moveDir);
                     transform.rotation = Quaternion.Slerp(transform.rotation, targetRot,
-                        _config.rotationSpeed * Time.deltaTime);
+                        _config.rotationSpeed * turnDelta);
                 }
             }
 
@@ -240,7 +247,7 @@ namespace Game.Player
                 currentSpeed = _config.sneakSpeed;
             else
                 currentSpeed = isSprinting ? _config.runSpeed : _config.walkSpeed;
-            Vector3 velocity = moveDir * currentSpeed + Vector3.up * _verticalVelocity;
+            Vector3 velocity = moveDir * (currentSpeed * hitStopFactor) + Vector3.up * _verticalVelocity;
             _characterController.Move(velocity * Time.deltaTime);
         }
     }

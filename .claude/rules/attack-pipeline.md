@@ -59,6 +59,10 @@ through the attack → attack crossfades
 (`Scripts/Combat/PLAYER_COMBO.md` → Action root motion). AI entities ignore the scale and keep the scripted step, tuned to
 the travel the player gets in a chain; `applyRootMotion` stays off on every Animator.
 
+**Hit-stop clock:** a hit-stop (`HitStopBody`, `Scripts/Combat/CLAUDE.md` → Hit-stop) drops `Animator.speed` to ≈ 0 for
+~0.1 s. Anything that times an attack must follow it: scripted steps scale by `HitStopBody.TimeFactor`, player attack
+timestamps (tracker, stall watchdog, press buffer) use `PlayerCombat.AttackClock`. Never `Time.time` for a new attack timer.
+
 ## State callbacks across crossfades
 
 Unity fires `OnStateEnter(next)` at transition **start** and `OnStateExit(previous)` at transition **end**.

@@ -54,6 +54,11 @@ namespace Game.AI
         [SerializeField] private CombatAudioSO _combatAudio;
         [SerializeField] private GameEventSO_SfxRequest _onSfxRequested;
 
+        [Header("Hit feedback")]
+        [Tooltip("Melee contact (hit / block / parry) → hit-stop + camera impulse. Raised for every target; the player's " +
+                 "CombatImpactFeedback ignores NPC-vs-NPC contacts. Empty = none.")]
+        [SerializeField] private GameEventSO_CombatImpact _onCombatImpact;
+
         public float CurrentDamage { get; private set; }
         public bool IsAttacking { get; private set; }
         public IReadOnlyList<NamedHitbox> Hitboxes => _hitboxes;
@@ -318,6 +323,7 @@ namespace Game.AI
 
             HitResult result = target.TryReceiveHit(gameObject);
             PlayHitSound(result, hitPoint);
+            RaiseImpact(target, result);
             switch (result)
             {
                 case HitResult.PerfectBlock:
@@ -350,6 +356,14 @@ namespace Game.AI
                         stanceTarget.ApplyStanceDamage(ResolveStanceDamage(out bool canKnockDown), canKnockDown);
                     break;
             }
+        }
+
+        // Hit-stop / camera impulse (melee only: arrows go through EntityArcher). Dodged raises nothing.
+        private void RaiseImpact(IDamageable target, HitResult result)
+        {
+            if (_onCombatImpact == null || target is not Component victim || victim == null) return;
+            if (!CombatImpact.TryKindOf(result, out CombatImpactKind kind)) return;
+            _onCombatImpact.Raise(new CombatImpact(gameObject, victim.gameObject, kind, CombatImpactFlags.None));
         }
 
         // Stance damage of the combo step being played (Entity: monster fixed / humanoid base + wielded weapon + finisher).

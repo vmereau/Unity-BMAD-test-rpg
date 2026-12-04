@@ -68,6 +68,10 @@ namespace Game.Combat
         [SerializeField] private CombatAudioSO _combatAudio;
         [SerializeField] private GameEventSO_SfxRequest _onSfxRequested;
 
+        [Header("Hit feedback")]
+        [Tooltip("Melee contact (hit / block / parry) → hit-stop + camera impulse (CombatImpactFeedback). Empty = none.")]
+        [SerializeField] private GameEventSO_CombatImpact _onCombatImpact;
+
         private StaminaSystem _staminaSystem;
         private PlayerStateManager _stateManager;
         private InputSystem_Actions _input;
@@ -116,6 +120,7 @@ namespace Game.Combat
         private PlayerAttackStep _attackStep;             // forward step of each swing (optional)
         private ActionRootMotion _actionRootMotion;       // clip-driven travel of attacks with a rootMotionScale (optional)
         private PlayerStance _stance;                     // takes the stance hit when an NPC parries (optional)
+        private HitStopBody _hitStop;                     // hit-stop freeze; its LocalTime drives the attack timers (optional)
 
         private WeaponHitbox _activeHitbox;
         // Unarmed: both hands are bound (owner + OnHit); _activeHitbox is the hand of the current step.
@@ -194,6 +199,7 @@ namespace Game.Combat
             _stance = GetComponent<PlayerStance>();
             if (_stance == null)
                 GameLog.Warn(TAG, "PlayerStance not found — NPC parries cost the player no stance");
+            _hitStop = GetComponent<HitStopBody>(); // optional: without it the attack timers run on Time.time
 
             _input = new InputSystem_Actions();
         }
@@ -254,7 +260,7 @@ namespace Game.Combat
 
             // Watchdog: an attack trigger the Animator never took (or a lost OnStateExit) leaves IsAttacking on
             // with no callback ever arriving — force the end instead of locking every further attack.
-            if (_attackTracker.IsStalled(_stateManager.IsAttacking, Time.time, _config.attackStallTimeout))
+            if (_attackTracker.IsStalled(_stateManager.IsAttacking, AttackClock, _config.attackStallTimeout))
             {
                 GameLog.Warn(TAG, $"Attack stalled ({_config.attackStallTimeout:F2}s without attack state or event) — forcing end");
                 _attackTracker.Reset();
@@ -466,7 +472,7 @@ namespace Game.Combat
                 // A swing is playing and its window is still closed: remember the press, OnComboWindowOpen fires it.
                 if (_config != null && _config.comboPressBufferTime > 0f && _attackTracker.ActiveStates > 0)
                 {
-                    _pressBuffer.Store(Time.time);
+                    _pressBuffer.Store(AttackClock);
                     GameLog.Info(TAG, "Attack input buffered — fires when the combo window opens");
                 }
                 else GameLog.Info(TAG, "Attack input ignored — waiting for combo window (animation event)");
@@ -498,7 +504,7 @@ namespace Game.Combat
                 CancelAttack();
                 ExecuteAttack();
                 ManageComboStep();
-                _attackTracker.Press(Time.time, isChainStep: true);
+                _attackTracker.Press(AttackClock, isChainStep: true);
                 _stateManager.SetAttackCancel(true);
                 return;
             }
@@ -507,7 +513,7 @@ namespace Game.Combat
             ManageComboStep();
             // A cancelled swing (move / block / dodge) may still be blending out: its exit is still to come, so keep it
             // counted — a resync to 0 would let that exit end this new attack.
-            _attackTracker.Press(Time.time, isChainStep: _comboStep > 1 || _attackTracker.ActiveStates > 0);
+            _attackTracker.Press(AttackClock, isChainStep: _comboStep > 1 || _attackTracker.ActiveStates > 0);
         }
 
         private void ExecuteAttack()
@@ -527,6 +533,10 @@ namespace Game.Combat
             if (_activeHitbox == null)
                 GameLog.Warn(TAG, $"Warning: No active hitbox");
         }
+
+        // Clock of the attack lifecycle (stall watchdog, tracker, combo press buffer): scaled time minus hit-stop freezes, so
+        // a freeze never ages an attack or a buffered press (spec-hit-stop-camera-impulse).
+        private float AttackClock => _hitStop != null ? _hitStop.LocalTime : Time.time;
 
         private bool IsMaxCombo()
         {
@@ -758,12 +768,13 @@ namespace Game.Combat
         private void OnWeaponHit(IDamageable target, Vector3 hitPoint)
         {
             float damage = ComputeEffectiveDamage();
-            ResolveHit(target, hitPoint, damage, ComputeMeleeStanceDamage(), MeleeCanKnockDown());
+            ResolveHit(target, hitPoint, damage, ComputeMeleeStanceDamage(), MeleeCanKnockDown(), melee: true);
         }
 
         // Mirrors EntityBrain.ExecuteAttack: TryReceiveHit first, damage only when NotBlocked.
-        // Shared by melee hitboxes and arrows (arrow damage is snapshotted at fire time).
-        private void ResolveHit(IDamageable target, Vector3 hitPoint, float damage, float stanceDamage, bool canKnockDown)
+        // Shared by melee hitboxes and arrows (arrow damage is snapshotted at fire time). Melee contacts raise the hit-stop.
+        private void ResolveHit(IDamageable target, Vector3 hitPoint, float damage, float stanceDamage, bool canKnockDown,
+            bool melee)
         {
             if (this == null) return; // arrow landing after the player was destroyed
             if (target == null || target.IsDead) return;
@@ -771,6 +782,7 @@ namespace Game.Combat
             PlayHitSound(result, hitPoint);
             if (result != HitResult.NotBlocked)
             {
+                if (melee) RaiseImpact(target, result, CombatImpactFlags.None);
                 GameLog.Info(TAG, $"Weapon hit {result} at {hitPoint}");
                 // An NPC guard (spec-ai-npc-blocking): a block costs the blocker stance, a parry costs ours.
                 if (result == HitResult.Blocked && target is Component blocker &&
@@ -792,12 +804,28 @@ namespace Game.Combat
                 }
                 sneakTarget.NotifyHitBy(gameObject);
             }
+            bool wasUnconscious = target.IsUnconscious;
             target.TakeDamage(damage, gameObject);
             GameLog.Info(TAG, $"Weapon hit landed at {hitPoint} ({damage} dmg)");
             // Stance after health: the damage reaction acquires the attacker first; a lethal or knockout hit skips stance.
+            StanceReaction reaction = StanceReaction.None;
             if (!target.IsDead && !target.IsUnconscious && target is Component stanceComponent &&
                 stanceComponent.TryGetComponent(out IStanceTarget stanceTarget))
-                stanceTarget.ApplyStanceDamage(stanceDamage, canKnockDown);
+                reaction = stanceTarget.ApplyStanceDamage(stanceDamage, canKnockDown);
+            if (!melee) return;
+            CombatImpactFlags flags = CombatImpactFlags.None;
+            if (IsMaxCombo()) flags |= CombatImpactFlags.Finisher;
+            if (reaction != StanceReaction.None) flags |= CombatImpactFlags.Stagger;
+            if (target.IsDead || (!wasUnconscious && target.IsUnconscious)) flags |= CombatImpactFlags.Kill;
+            RaiseImpact(target, result, flags);
+        }
+
+        // Hit-stop / camera impulse of a melee contact (CombatImpactFeedback). Dodged raises nothing.
+        private void RaiseImpact(IDamageable target, HitResult result, CombatImpactFlags flags)
+        {
+            if (_onCombatImpact == null || target is not Component victim || victim == null) return;
+            if (!CombatImpact.TryKindOf(result, out CombatImpactKind kind)) return;
+            _onCombatImpact.Raise(new CombatImpact(gameObject, victim.gameObject, kind, flags));
         }
 
         // Bow ------------------------------------------------------------------------
@@ -961,7 +989,7 @@ namespace Game.Combat
             float stanceDamage = bow.ResolvedStanceDamage; // snapshotted like damage; no Strength / finisher
             bool canKnockDown = bow.ResolvedCanKnockDown;
             projectile.Launch(transform, direction, bow.projectileSpeed, bow.projectileLifetime,
-                (target, point) => ResolveHit(target, point, damage, stanceDamage, canKnockDown),
+                (target, point) => ResolveHit(target, point, damage, stanceDamage, canKnockDown, melee: false),
                 bow.ammoItem.worldItemPrefab, bow.gravityScale, bow.gravityDelay, bow.gravityRampTime);
             GameLog.Info(TAG, $"Arrow fired ({damage} dmg, spread {spread:F1}°), {_inventory.CountOf(bow.ammoItem)} left");
         }
@@ -1047,17 +1075,17 @@ namespace Game.Combat
             // Guard: after a cancel (dodge) or a forced end, the outgoing clip keeps firing events while it
             // blends out. A stale ComboWindowOpen must be ignored, otherwise _comboWindowOpen becomes true
             // while IsAttacking is false, allowing TryAttack() to start a new chain mid-animation.
-            _attackTracker.Event(Time.time);
+            _attackTracker.Event(AttackClock);
             if (!_stateManager.IsAttacking) return;
             _comboWindowOpen = true;
             GameLog.Info(TAG, $"Combo window opened — step {_comboStep} ready");
             // A press made during the swing fires now, so a buffered chain always starts at the window open.
-            if (_config != null && _pressBuffer.Consume(Time.time, _config.comboPressBufferTime)) TryAttack();
+            if (_config != null && _pressBuffer.Consume(AttackClock, _config.comboPressBufferTime)) TryAttack();
         }
 
         public void OnComboWindowClose()
         {
-            _attackTracker.Event(Time.time);
+            _attackTracker.Event(AttackClock);
             // Next step queued, or this is the OUTGOING clip's close event firing during the crossfade
             // (e.g. Uppercut's 0.93 inside the Attack_2 → Attack_3 blend) — not an expired window.
             if (_attackTracker.ShouldIgnoreWindowClose) return;
@@ -1069,7 +1097,7 @@ namespace Game.Combat
 
         public void OnHitboxEnable()
         {
-            _attackTracker.Event(Time.time);
+            _attackTracker.Event(AttackClock);
             // Same guard as OnComboWindowOpen: a cancelled / force-ended attack still blending out must not
             // reopen the hit window (phantom hits during the dodge).
             if (!_stateManager.IsAttacking) return;
@@ -1080,7 +1108,7 @@ namespace Game.Combat
 
         public void OnHitboxDisable()  // Story 7.11
         {
-            _attackTracker.Event(Time.time);
+            _attackTracker.Event(AttackClock);
             CloseHitWindows();
         }
 
@@ -1092,7 +1120,7 @@ namespace Game.Combat
         /// </summary>
         public void OnAttackStateEntered(int attackIndex)
         {
-            _attackTracker.Enter(Time.time);
+            _attackTracker.Enter(AttackClock);
             CloseHitWindows();
             _comboWindowOpen = false;
             _pressBuffer.Clear(); // a press belongs to the swing it was made in
@@ -1131,7 +1159,7 @@ namespace Game.Combat
         /// </summary>
         public void OnAttackStateExited()
         {
-            if (!_attackTracker.Exit(Time.time)) return; // chain in flight
+            if (!_attackTracker.Exit(AttackClock)) return; // chain in flight
             EndAttack();
         }
 

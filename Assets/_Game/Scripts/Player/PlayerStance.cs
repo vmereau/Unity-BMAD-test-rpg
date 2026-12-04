@@ -79,7 +79,7 @@ namespace Game.Player
             if (_stateManager != null) _stateManager.EndStanceReaction();
         }
 
-        public void ApplyStanceDamage(float amount, bool canKnockDown) => Apply(amount, canKnockDown, blocked: false);
+        public StanceReaction ApplyStanceDamage(float amount, bool canKnockDown) => Apply(amount, canKnockDown, blocked: false);
 
         public void ApplyBlockedStanceDamage(float amount) => Apply(amount, false, blocked: true);
 
@@ -100,27 +100,28 @@ namespace Game.Player
         private bool IsDead => _health != null && _health.IsDead;
         private bool IsUnconscious => _health != null && _health.IsUnconscious;
 
-        private void Apply(float amount, bool canKnockDown, bool blocked, bool attackResistance = true)
+        private StanceReaction Apply(float amount, bool canKnockDown, bool blocked, bool attackResistance = true)
         {
-            if (!enabled || IsDead || IsUnconscious || amount <= 0f) return;
+            if (!enabled || IsDead || IsUnconscious || amount <= 0f) return StanceReaction.None;
 
             if (blocked) amount = StanceMath.ApplyBlockMultiplier(amount, _config.blockStanceMultiplier);
             if (attackResistance && _stateManager.IsAttacking)
                 amount = StanceMath.ApplyResistance(amount, _config.playerAttackStanceResistance);
-            if (amount <= 0f) return; // fully absorbed
+            if (amount <= 0f) return StanceReaction.None; // fully absorbed
 
             float before = CurrentStance;
             StanceReaction reaction = _meter.Apply(amount, canKnockDown, Settings, out bool applied);
-            if (!applied) return; // knocked down, or floored (no-knockdown hit at/below the threshold)
+            if (!applied) return StanceReaction.None; // knocked down, or floored (no-knockdown hit at/below the threshold)
             GameLog.Info(TAG, $"Player stance {before:F0} → {CurrentStance:F0}/{MaxStance:F0} " +
                               $"(hit {amount:F0}{(blocked ? ", blocked" : "")}, knockdown {(canKnockDown ? "on" : "off")}) {reaction}");
 
-            if (reaction == StanceReaction.None) return;
+            if (reaction == StanceReaction.None) return reaction;
             if (_playerCombat != null) _playerCombat.InterruptForStance();
             if (reaction == StanceReaction.Stagger)
                 _stateManager.BeginStagger(Random.Range(0, STAGGER_VARIANTS));
             else
                 _stateManager.BeginKnockDown();
+            return reaction;
         }
     }
 }

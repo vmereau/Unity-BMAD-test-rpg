@@ -43,6 +43,11 @@ Working OTS configuration (spec-third-person-camera-spring-arm):
 - **Teleports:** `CameraController.DetectWarp` calls `CinemachineCore.OnTargetObjectWarped` when `CameraTarget` jumps
   more than `_warpDistance` (3 m) in a frame — otherwise the rig damping sweeps the camera across the map after a
   load / spawn / story teleport. Teleport code doesn't need to notify the camera.
+- **Hit impulse:** `CinemachineImpulseListener` on the `Virtual Camera` (ApplyAfter Noise, channel 1, gain 1,
+  **`UseCameraSpace` off** — the kick direction is world space, attacker → victim; no secondary reaction). The source is a
+  `CinemachineImpulseSource` on the Player root (Uniform, Bump; duration and force set per hit by `CombatImpactFeedback`
+  from `HitStopConfigSO`, `Scripts/Combat/CLAUDE.md` → Hit-stop). It runs after the rig and `AvoidObstacles`, so a big
+  force can push the camera into a wall for a frame — keep forces small.
 - **Aim:** `CinemachineRotateWithFollowTarget` — inherits `CameraTarget` world rotation directly
   (`CinemachineSameAsFollowTarget` is **deprecated** in the 3.x API — do not use it)
 - **Do NOT use** `CinemachineRotationComposer` for OTS — it aim-corrects toward a world point

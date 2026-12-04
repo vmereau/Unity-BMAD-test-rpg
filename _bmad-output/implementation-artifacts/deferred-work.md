@@ -31,7 +31,7 @@
 
 - **Lock-on collider layout** — ragdoll bone colliders sit on layer 6 (Characters), the lock-on layer. The 64-slot buffer covers ~5 spiders; a dense fight could still truncate. Proper fix: one dedicated lock-on collider per entity, ragdoll bones on another layer.
 - **Late combo press consumes stamina** — a press during the uninterruptible blend-out to `CombatIdle` is dropped cleanly but its stamina is spent. Options: retime `ComboWindowClose` to ≤ the exit time (clip events), or refund on a dropped queued step.
-- **Stall watchdog vs `Animator.speed`** — `attackStallTimeout` uses scaled time; a future hit-stop / attack-speed modifier (animator speed ≠ 1) could false-trigger it. Scale or skip the check when the player Animator speed changes.
+- [Resolved in spec-hit-stop-camera-impulse: watchdog / tracker / press buffer read `PlayerCombat.AttackClock` (frozen time excluded); an attack-speed stat would still need its own clock] **Stall watchdog vs `Animator.speed`** — `attackStallTimeout` uses scaled time; a future hit-stop / attack-speed modifier (animator speed ≠ 1) could false-trigger it. Scale or skip the check when the player Animator speed changes.
 - **Dodge during a combo blend** — both combo transitions use `interruptionSource = None`; verify AnyState → Dodging still cuts in mid-blend (otherwise the roll animation lags the dodge movement by up to the 0.42 s blend).
 
 ## From spec-cooking-stations (2026-10-23 review)
@@ -296,7 +296,7 @@ Trade, container and crafting screens (and the shared `ItemDetailPanel`):
   clip event).
 - **Watchdog roots the player** — a trigger the Animator never takes now keeps `CanMove()` false for the full
   `attackStallTimeout` (1.5 s) for every weapon, not only 2H (pre-existing watchdog, wider impact now).
-- **Attack step is time-based** — `AttackStep` runs on seconds since the state entered, not clip time: an Animator speed
+- [Resolved for hit-stop in spec-hit-stop-camera-impulse: steps scale by `HitStopBody.TimeFactor`; an attack-speed stat would still need normalized time] **Attack step is time-based** — `AttackStep` runs on seconds since the state entered, not clip time: an Animator speed
   change (future attack-speed stat, hit-stop) would desync the lunge from the swing. Switch to normalized time if speeds vary.
 - [Resolved in `c91fb90`: `PlayerAnimationDriver.Bridge` resolves lazily] **PlayerAnimationDriver NRE at startup** — `EquipmentVisuals.OnEnable → PlayerCombat.HandleVisualsRefreshed →
   PlayerStateManager.SetInCombat → PlayerAnimationDriver.SetInCombat` runs before the driver's `Awake` cached the bridge
@@ -2016,7 +2016,7 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 
 Split out of the combat-feel request; run them in this order, each as its own `gds-quick-dev` spec.
 
-1. **Hit-stop + camera impulse** — freeze the attacker's and victim's Animators (~50–100 ms, `Animator.speed` ≈ 0) on
+1. [Done: spec-hit-stop-camera-impulse] **Hit-stop + camera impulse** — freeze the attacker's and victim's Animators (~50–100 ms, `Animator.speed` ≈ 0) on
    every hit involving the player: the player lands a hit (strongest; finisher / stagger / kill stronger still), the
    player takes a hit, a block or perfect block. NPC vs NPC: none. Add a Cinemachine Impulse on the same events (small
    on a landed hit, bigger on a hit taken or a block). Not a global `Time.timeScale` slow-mo. Must fix: the attack
@@ -2037,3 +2037,16 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   current source has either; switch the platform override too if one appears.
 - **Listening pass not done in the session** — `SwingLight_4` (0.14 s, ends on its peak) is still in `Cue_SwingLight` /
   `Cue_UnarmedSwing`; `Sheathe_1/2` peak at 0.02 (near-silent). Regenerate or drop after the user listens.
+
+## From spec-hit-stop-camera-impulse (2026-12-04 review)
+
+- **NPC brain facing turns a frozen NPC** — `HitStopBody` zeroes the agent velocity only; `EntityBrain` facing / `FaceTarget`
+  keeps rotating the transform with raw `Time.deltaTime` during a freeze (≤ 0.2 s). Scale the brain's turn by
+  `HitStopBody.TimeFactor` if it reads as a slide in play.
+- **Other player timers on scaled time** — perfect-block window (`PlayerCombat._perfectBlockWindowTimer`), execute watchdog
+  (`PlayerExecution._elapsed`), weapon-switch and bow-nock watchdogs keep running during a freeze. Margins are 0.5–2.5 s, so
+  only a burst of hits (≈ 6 during an execute stomp) could trip one. Move them to `AttackClock` / `TimeFactor` if seen; the
+  perfect-block window belongs with the perfect-parry follow-up (spec 3).
+- **Arrows have no hit-stop** — out of scope by decision (melee only). If wanted: victim-only freeze + the hit-taken kick.
+- **Attack-speed stat** — the hit-stop clock covers freezes only; an Animator speed ≠ 1 from a stat would still desync the
+  scripted steps (`AttackStep` on seconds) and the watchdog. Use normalized clip time then.

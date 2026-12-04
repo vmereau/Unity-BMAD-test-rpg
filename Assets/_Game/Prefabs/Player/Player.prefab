@@ -486,6 +486,9 @@ GameObject:
   - component: {fileID: 201968309500330401}
   - component: {fileID: 9221665466994086457}
   - component: {fileID: 6849533232546376976}
+  - component: {fileID: 2622690303110142427}
+  - component: {fileID: 3816797430139478321}
+  - component: {fileID: 5957570088680874721}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -716,6 +719,7 @@ MonoBehaviour:
   _onEquipSwapRequested: {fileID: 11400000, guid: c95dd7368e0190643bec813c66e54953, type: 2}
   _combatAudio: {fileID: 11400000, guid: 4935f24c3b5283c43b321a63518e3e3f, type: 2}
   _onSfxRequested: {fileID: 11400000, guid: b7b813ab25833634dba988ae2c4d8bb7, type: 2}
+  _onCombatImpact: {fileID: 11400000, guid: 72bbee01cbe360b4b9b6aa738115efbd, type: 2}
 --- !u!114 &4959302933258015613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1420,6 +1424,88 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.Player.PlayerWitnessSense
   _config: {fileID: 11400000, guid: 0c6b8670b93542c429eb98bdcae5762f, type: 2}
+--- !u!114 &2622690303110142427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 630391e1e491d094d811b861a66f5418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Combat.HitStopBody
+  _animator: {fileID: 0}
+  _agent: {fileID: 0}
+--- !u!114 &3816797430139478321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.15
+    ImpulseType: 0
+    DissipationRate: 0.25
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 100
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0, y: -1, z: 0}
+--- !u!114 &5957570088680874721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ebfa332bf41b0e4eb99b505f16ebfac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Combat.CombatImpactFeedback
+  _config: {fileID: 11400000, guid: 361cc7021c01451438ff30670eff5837, type: 2}
+  _onCombatImpact: {fileID: 11400000, guid: 72bbee01cbe360b4b9b6aa738115efbd, type: 2}
+  _impulseSource: {fileID: 3816797430139478321}
 --- !u!1 &2908738489711061366
 GameObject:
   m_ObjectHideFlags: 0
@@ -2047,6 +2133,7 @@ GameObject:
   - component: {fileID: 5643702231325100526}
   - component: {fileID: 5884881607163165428}
   - component: {fileID: 2919052011232395846}
+  - component: {fileID: 6324280709526829036}
   m_Layer: 0
   m_Name: Virtual Camera
   m_TagString: Untagged
@@ -2151,6 +2238,30 @@ MonoBehaviour:
     CameraRadius: 0.2
     DampingIntoCollision: 0
     DampingFromCollision: 0.5
+--- !u!114 &6324280709526829036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6284543806637964065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 0
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 0
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1 &6929036341691789746
 GameObject:
   m_ObjectHideFlags: 0

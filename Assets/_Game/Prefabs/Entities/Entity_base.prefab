@@ -349,6 +349,7 @@ GameObject:
   - component: {fileID: 3775384477627673643}
   - component: {fileID: 2190632274172687002}
   - component: {fileID: 8384494803756781266}
+  - component: {fileID: 1140112289313999170}
   m_Layer: 6
   m_Name: Entity_base
   m_TagString: Untagged
@@ -421,6 +422,8 @@ MonoBehaviour:
   _persistentID: {fileID: 1186952831256218892}
   _animationDriver: {fileID: 3299999205233303053}
   _combatConfig: {fileID: 11400000, guid: 86463aac9796a76438a3015ed78aacb8, type: 2}
+  _hurtCue: {fileID: 0}
+  _onSfxRequested: {fileID: 0}
 --- !u!114 &6892060459904109189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -586,6 +589,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.AI.EntityStance
   _persistentID: {fileID: 1186952831256218892}
   _animationDriver: {fileID: 3299999205233303053}
+--- !u!114 &1140112289313999170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8283577674775524483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 630391e1e491d094d811b861a66f5418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Combat.HitStopBody
+  _animator: {fileID: 0}
+  _agent: {fileID: 0}
 --- !u!1 &8934368094500991404
 GameObject:
   m_ObjectHideFlags: 0

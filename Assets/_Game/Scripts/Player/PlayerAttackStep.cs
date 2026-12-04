@@ -1,3 +1,4 @@
+using Game.Combat;
 using Game.Core;
 using Game.Inventory;
 using UnityEngine;
@@ -21,6 +22,7 @@ namespace Game.Player
 
         private CharacterController _characterController;
         private PlayerStateManager _stateManager;
+        private HitStopBody _hitStop; // optional: a hit-stop pauses the step with the swing
 
         private AttackStep _step;
         private float _elapsed;
@@ -30,6 +32,7 @@ namespace Game.Player
         {
             _characterController = GetComponent<CharacterController>();
             _stateManager = GetComponent<PlayerStateManager>();
+            _hitStop = GetComponent<HitStopBody>();
             if (_stateManager == null)
             {
                 GameLog.Error(TAG, "PlayerStateManager not found — PlayerAttackStep disabled");
@@ -56,7 +59,8 @@ namespace Game.Player
             }
 
             float from = _elapsed;
-            _elapsed += Time.deltaTime;
+            // Step time follows the swing: a hit-stop (Animator speed ≈ 0) pauses it instead of letting it run ahead.
+            _elapsed += Time.deltaTime * (_hitStop != null ? _hitStop.TimeFactor : 1f);
             float metres = _step.DisplacementBetween(from, _elapsed);
             if (_elapsed >= _step.startTime + _step.duration) _active = false;
             if (metres <= 0f) return;

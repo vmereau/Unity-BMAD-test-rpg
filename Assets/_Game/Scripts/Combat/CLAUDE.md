@@ -58,7 +58,7 @@ Every hitbox owner resolves hits the same way: `target.TryReceiveHit(attacker)` 
 **only on `NotBlocked`** (the attacker overload lets the victim choose knockout vs death — `Scripts/AI/KNOCKOUT.md` → Unconscious); other results deal no damage. Player: `PlayerCombat.OnWeaponHit`. AI:
 `EntityMeleeAttacker` (see `Scripts/AI/COMBAT.md`).
 
-**Stance** (player → AI; AI → player / NPC is in `Scripts/AI/COMBAT.md` → Stance): after `TakeDamage`, a live `IStanceTarget` gets `ApplyStanceDamage(amount, canKnockDown)`.
+**Stance** (player → AI; AI → player / NPC is in `Scripts/AI/COMBAT.md` → Stance): after `TakeDamage`, a live `IStanceTarget` gets `ApplyStanceDamage(amount, canKnockDown)`, which returns the `StanceReaction` it started (read by the hit-stop).
 Melee = `StanceMath.ComputeMeleeStanceDamage`: weapon `ResolvedStanceDamage` (archetype `stanceDamage`, or the weapon's
 own value when set; unarmed `CombatConfigSO.unarmedStanceDamage`) + Strength × `stancePerStrength`, × `finisherStanceMultiplier` on
 `IsMaxCombo()` (unarmed: × the step's `UnarmedAttack.stanceMultiplier` instead — `PLAYER_COMBO.md`). `canKnockDown` = `WeaponSO.ResolvedCanKnockDown` (archetype flag, weapon
@@ -76,6 +76,34 @@ Archetypes: sword 25 / no KD, axe 35 / KD, two-handed 45 / KD, bow 10 / no KD. R
 - Taken = `DamageMath.Mitigate(raw, armor, CombatConfigSO.minDamageFraction)` = `max(raw − armor, raw × 10 %)`, min 1, applied
   **in the victim's `TakeDamage`** (`PlayerHealth`: `PlayerStats.Defense`; `EntityHealth`: `Entity.Armor`) — callers pass raw
   damage, never pre-mitigate. New content: pick the tier first, then stay inside its band.
+
+### Hit-stop + camera impulse (spec-hit-stop-camera-impulse)
+
+Melee contacts the player is part of (lands a hit, takes a hit, a block / parry either way) freeze both bodies and kick
+the camera. Arrows, dodges, executions and NPC-vs-NPC contacts get nothing.
+
+- **Raise:** `PlayerCombat.ResolveHit` (melee only, `melee: true` from `OnWeaponHit`) and `EntityMeleeAttacker.HandleHit`
+  raise `OnCombatImpact` (`GameEventSO_CombatImpact`, payload `CombatImpact`: attacker, victim, kind, flags) for every
+  Hit / Block / PerfectBlock. The player sets `Finisher` (`IsMaxCombo()`), `Stagger` (stance reaction ≠ None) and `Kill`
+  (dead, or knocked out by this hit).
+- **Listen:** `CombatImpactFeedback` (Player root) ignores contacts without the player, resolves `HitStopRules.Resolve`
+  (`HitStopConfigSO`, `Data/Config/HitStopConfig.asset`: switches, durations, forces — edits in play apply to the next hit and
+  persist) and calls `HitStopBody.Freeze` on both bodies (`GetComponentInParent`). The camera kick is queued and fired once
+  per frame in `LateUpdate` (strongest contact wins — the listener adds impulses, so a sweep through three NPCs would kick
+  ×3) through the `CinemachineImpulseSource` on the Player root (world direction attacker → victim + down bias; listener in
+  `Scripts/Player/CAMERA.md`).
+- **`HitStopBody`** (Player root, `Entity_base` root → every entity; order −20): sets `Animator.speed` to
+  `frozenAnimatorSpeed`, zeroes its `NavMeshAgent` velocity each frozen frame, restores the speed on end / `OnDisable`. A new
+  freeze extends to the longer one (never adds). Animator auto-resolved (own GO, else first child) — nothing else in the
+  project writes `Animator.speed`; anything that does must go through this component.
+- **Clock rule:** anything timed against an attack must follow the frozen body: scripted steps (`PlayerAttackStep`,
+  `EntityAttackStep`), the player walk and turn (`PlayerController`) and the dodge roll (`DodgeController`, timer + travel)
+  scale by `HitStopBody.TimeFactor`; the attack tracker, stall watchdog and combo press buffer read
+  `PlayerCombat.AttackClock` (= `HitStopBody.LocalTime` = `Time.time` − time lost to freezes — keeps running when the
+  component is disabled). `ActionRootMotion` needs nothing (`deltaPosition` is 0 at speed 0). Pure rules: `HitStopRulesTests`.
+- Known limits (deferred-work): NPC agent creep while frozen ≤ acceleration × dt² per frame and NPC brain facing keeps
+  turning; stance reaction timers, NPC brain timers, the perfect-block window and the execute / weapon-switch / nock
+  watchdogs keep running on scaled time (≤ 0.2 s per freeze, wide margins).
 
 ### Hit-window tooling
 
@@ -201,6 +229,8 @@ Aim, nock, shot, `BowAimCorrection`, spread and `ArrowProjectile`: `BOW.md`.
 | MEDIUM | Hitbox shape collider left enabled, not Box/Sphere/Capsule, or on a child instead of the hitbox GO itself |
 | MEDIUM | Low-target misses "fixed" by inflating the target's hurtbox — tune the attacker's `_verticalReach` / `_reachPadding` |
 | MEDIUM | Weapon hit applied with `TakeDamage` directly — always `TryReceiveHit` first, damage only on `NotBlocked` |
+| MEDIUM | New attack-timed logic on `Time.time` / raw `Time.deltaTime` (step, watchdog, buffer) — use `HitStopBody.TimeFactor` / `AttackClock`, or a hit-stop makes it drift |
+| MEDIUM | Code writing `Animator.speed` outside `HitStopBody` — the hit-stop restores the speed it captured and would undo / fight it |
 | MEDIUM | `OnDrawWeaponStarted` not gated by `CanSwitchWeapon()` (attacking / blocking / airborne / switching) |
 | MEDIUM | Code moving the weapon visual on R directly instead of through `CompleteWeaponSwitch` — breaks the event timing and the switch lock |
 

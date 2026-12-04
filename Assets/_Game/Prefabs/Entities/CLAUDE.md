@@ -19,6 +19,9 @@ Every entity is a variant of `Entity_base.prefab` (`Humanoids/NPC_base Variant`,
   collider to the root.
 - **`InventorySystem`** on the root (empty `_startingItems`) — every entity inherits exactly one. Per-
   instance stock (e.g. the shopkeeper) is a **scene `_startingItems` override**, not a prefab edit.
+- **`HitStopBody`** on the root (hit-stop freeze, `Scripts/Combat/CLAUDE.md` → Hit-stop): Animator auto-resolved to the
+  variant's `Character` / `CreatureVisual`, agent from the root. The variants' `EntityMeleeAttacker._onCombatImpact` →
+  `OnCombatImpact` (melee contacts feed the player's hit-stop / camera kick).
 - `GoldSystem` is **not** on the base — only `NPC_base Variant` adds it (`_startingGold: 500`).
 - Monsters inherit `EntityPresence` + collider unchanged → hover UI, no `[E]` until dead with loot.
 - **`NavMeshAgent.areaMask` leaves out the door areas 3–12** (`-8185`), so monsters never path through a door. The

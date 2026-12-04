@@ -25,10 +25,10 @@ Player.prefab
 │   Also on the root: ActionRootMotion, AnimationEventReceiver, PlayerAttackStep, PlayerExecution, PlayerFallDamage,
 │   PlayerMovementStamina, PlayerPotionDrinker, PlayerRewards, PlayerSaveAdapter, PlayerSneak, PlayerStance,
 │   PlayerSwimming, SleepSystem, StatusEffectHost, StolenGoodsTracker, ContainerSystem, CookingSystem, DoorSystem,
-│   FactionMember
+│   FactionMember, HitStopBody + CombatImpactFeedback + CinemachineImpulseSource (hit-stop / camera kick — Scripts/Combat/CLAUDE.md)
 ├── UICanvas             (nested prefab Prefabs/UI/UICanvas.prefab — see Prefabs/UI/CLAUDE.md)
 ├── CameraTarget         (pure Transform pivot, local Y 1.6 — Cinemachine Follow/LookAt target)
-├── Virtual Camera       (CinemachineCamera + CinemachineThirdPersonFollow + CinemachineRotateWithFollowTarget — no Deoccluder / Decollider, see Scripts/Player/CAMERA.md)
+├── Virtual Camera       (CinemachineCamera + CinemachineThirdPersonFollow + CinemachineRotateWithFollowTarget + CinemachineImpulseListener — no Deoccluder / Decollider, see Scripts/Player/CAMERA.md)
 ├── Camera               (Camera + CinemachineBrain + AudioListener + UniversalAdditionalCameraData)
 ├── Character            (nested Mixamo FBX prefab, Humanoid rig)
 │   ├── base_hero                     (Body SMR below the neck — mesh `base_hero_body_baked`; hidden while armor is worn)

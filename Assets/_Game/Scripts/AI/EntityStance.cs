@@ -87,7 +87,7 @@ namespace Game.AI
             if (_meter.Tick(Time.deltaTime, Settings)) Recover();
         }
 
-        public void ApplyStanceDamage(float amount, bool canKnockDown) => Apply(amount, canKnockDown, hyperArmor: true);
+        public StanceReaction ApplyStanceDamage(float amount, bool canKnockDown) => Apply(amount, canKnockDown, hyperArmor: true);
 
         /// <summary>
         /// A hit absorbed by this entity's guard (<see cref="EntityGuard"/>): × the style's <c>guardStanceMultiplier</c>,
@@ -109,19 +109,19 @@ namespace Game.AI
         /// </summary>
         public void ApplyPerfectBlockStanceDamage(float amount) => Apply(amount, false, hyperArmor: false);
 
-        private void Apply(float amount, bool canKnockDown, bool hyperArmor)
+        private StanceReaction Apply(float amount, bool canKnockDown, bool hyperArmor)
         {
-            if (!enabled || IsKnockedDown || amount <= 0f) return;
-            if (_health != null && (_health.IsDead || _health.IsUnconscious)) return;
+            if (!enabled || IsKnockedDown || amount <= 0f) return StanceReaction.None;
+            if (_health != null && (_health.IsDead || _health.IsUnconscious)) return StanceReaction.None;
 
             Entity entity = _persistentID.Entity;
             if (hyperArmor && _attacker != null && _attacker.IsInAttackState)
                 amount = StanceMath.ApplyResistance(amount, entity.AttackStanceResistance);
-            if (amount <= 0f) return; // fully absorbed
+            if (amount <= 0f) return StanceReaction.None; // fully absorbed
 
             float before = CurrentStance;
             StanceReaction reaction = _meter.Apply(amount, canKnockDown, Settings, out bool applied);
-            if (!applied) return; // floored (no-knockdown hit at/below the threshold): regen keeps running
+            if (!applied) return StanceReaction.None; // floored (no-knockdown hit at/below the threshold): regen keeps running
             GameLog.Info(TAG, $"{gameObject.name} stance {before:F0} → {CurrentStance:F0}/{MaxStance:F0} " +
                               $"(hit {amount:F0}, knockdown {(canKnockDown ? "on" : "off")}) {reaction}");
 
@@ -136,6 +136,7 @@ namespace Game.AI
                     KnockedDown?.Invoke();
                     break;
             }
+            return reaction;
         }
 
         // The meter already refilled (knockdown) and cleared the reaction.

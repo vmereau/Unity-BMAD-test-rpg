@@ -29,6 +29,7 @@ namespace Game.Combat
         private StaminaSystem _staminaSystem;
         private PlayerStateManager _stateManager;
         private PlayerCombat _combat;
+        private HitStopBody _hitStop; // optional: a hit-stop pauses the roll (timer + travel) with the frozen pose
         private Camera _mainCamera;
         private InputSystem_Actions _input;
 
@@ -77,6 +78,8 @@ namespace Game.Combat
                 return;
             }
 
+            _hitStop = GetComponent<HitStopBody>();
+
             _mainCamera = Camera.main;
             if (_mainCamera == null)
                 GameLog.Warn(TAG, "Camera.main not found — dodge direction will use world-space fallback");
@@ -105,10 +108,12 @@ namespace Game.Combat
         {
             if (!_stateManager.IsDodging) return;
 
-            _dodgeTimer -= Time.deltaTime;
+            // Hit-stop: the roll (and its i-frames) pauses with the frozen pose; gravity keeps running.
+            float hitStopFactor = _hitStop != null ? _hitStop.TimeFactor : 1f;
+            _dodgeTimer -= Time.deltaTime * hitStopFactor;
             _dodgeVerticalVelocity += GRAVITY * Time.deltaTime;
 
-            Vector3 velocity = _dodgeDirection * _config.dodgeSpeed
+            Vector3 velocity = _dodgeDirection * (_config.dodgeSpeed * hitStopFactor)
                              + Vector3.up * _dodgeVerticalVelocity;
             _characterController.Move(velocity * Time.deltaTime);
 
