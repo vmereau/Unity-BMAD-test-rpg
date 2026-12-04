@@ -21,7 +21,7 @@ namespace Game.AI
     /// Enemy Creature System: Migrated to EnemyTypeSO; death triggers AIAnimationDriver instead of SetActive(false).
     /// Renamed EntityHealth: generic for any entity type; NavMeshAgent stop is optional via TryGetComponent.
     /// </summary>
-    public class EntityHealth : MonoBehaviour, IDamageable, IExecutable
+    public class EntityHealth : MonoBehaviour, IDamageable, IExecutable, IBloodSource
     {
         private const string TAG = "[Combat]";
 
@@ -36,6 +36,13 @@ namespace Game.AI
         [Tooltip("Hurt grunt on a hit that leaves the entity alive and conscious (humanoid NPCs: Cue_NpcHurt). Empty = silent (monsters).")]
         [SerializeField] private SoundCueSO _hurtCue;
         [SerializeField] private GameEventSO_SfxRequest _onSfxRequested;
+
+        [Header("Hit effects")]
+        [Tooltip("Tint of the flesh hit effects on this body (Blood_Human, Blood_SpiderIchor). Empty = the set's default red.")]
+        [SerializeField] private BloodSO _blood;
+
+        /// <inheritdoc />
+        public BloodSO Blood => _blood;
 
         public float CurrentHealth { get; private set; }
         public float MaxHealth => _persistentID != null && _persistentID.Entity != null ? _persistentID.Entity.BaseHealth : 100f;

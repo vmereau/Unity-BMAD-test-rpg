@@ -33,7 +33,7 @@
   hostile body or nothing — a wall or a non-hostile body → circle. Hit = `EntityMeleeAttacker.IsHostileTarget` filter (a
   non-hostile absorbs it), then `TryReceiveHit(shooter)`: `NotBlocked` → `NotifyHitBy` + `TakeDamage(AttackDamage +
   bow.damageBonus, shooter)` + stance (`bow.ResolvedStanceDamage`); `Blocked` → blocker `ApplyBlockedStanceDamage`;
-  `PerfectBlock` / `Dodged` → nothing for the shooter. Sound via `EntityMeleeAttacker.PlayHitSound`.
+  `PerfectBlock` / `Dodged` → nothing for the shooter. Sound via `EntityMeleeAttacker.PlayHitSound`, hit effect via `PlayHitEffect` (Pierce, flight velocity = launch → hit point).
 - **No guard while a bow is wielded** — the bow bumps the shield into the inventory, so `ShieldInHand` is false (`EntityGuard`); no melee swing (`IsAttackReady`; `HandleAttack` — a fight the tactics
   don't drive asks `SetRanged(false)` instead). Target lead velocity is smoothed with `npcTargetVelocitySmoothTime`
   (frame-rate independent). The clear-shot sweep skips corpses (the arrow does too) and holds the shot if its buffer fills.

@@ -33,8 +33,10 @@ layer-collision-matrix dependency.
 - **Owner:** the binder must call `SetOwner(transform)`. Colliders under the owner are skipped and the
   owner's own `IDamageable` is rejected. No faction filter here — AI hits are faction-filtered by
   `EntityMeleeAttacker` (`Game.AI`), keeping `Game.Combat` free of AI deps.
-- Targets resolve via `GetComponentInParent<IDamageable>()`; `event Action<IDamageable, Vector3> OnHit`
-  fires **once per target per window**.
+- Targets resolve via `GetComponentInParent<IDamageable>()`; `event Action<IDamageable, HitboxContact> OnHit`
+  fires **once per target per window**. `HitboxContact` = hit point, `Velocity` (shape-centre velocity over the frame that
+  hit, m/s — the slash / pierce spray direction) and `DamageType` (the hitbox's `_damageType`: default Blunt for fists; a weapon's is set from
+  `WeaponArchetypeSO.damageType` by its binder — `PlayerCombat.BindWeaponHitbox`, `NpcArmament.ApplyMode`).
 - `[DefaultExecutionOrder(300)]`: the sweep runs after every bone / weapon pose writer (`BowAimCorrection` 200,
   `TwoHandGripConstraint` 250) — at the default order it would sweep last frame's grip on this frame's hands.
 - Pure logic (dedupe, owner/dead/null rejection, sub-step count, inflation math) is in `HitSweepTracker`
@@ -104,6 +106,37 @@ the camera. Arrows, dodges, executions and NPC-vs-NPC contacts get nothing.
 - Known limits (deferred-work): NPC agent creep while frozen ≤ acceleration × dt² per frame and NPC brain facing keeps
   turning; stance reaction timers, NPC brain timers, the perfect-block window and the execute / weapon-switch / nock
   watchdogs keep running on scaled time (≤ 0.2 s per freeze, wide margins).
+
+### Hit effects (spec-combat-hit-effects)
+
+A pooled particle effect at the contact point on the same frame as the hit sound, for every melee and arrow contact
+(player and NPCs, NPC vs NPC included). Gameplay never instantiates effects.
+
+- **Raise:** `HitEffectRaiser.Raise(channel, result, damageType, attacker, target, point, velocity)` right after the hit
+  sound in `PlayerCombat.ResolveHit` (melee: the contact's type / velocity; arrows: Pierce, flight velocity =
+  `PlayerCombat.ArrowFlightVelocity(launch, hit, speed)`),
+  `EntityMeleeAttacker.HandleHit` and `EntityArcher.ResolveArrowHit` (through `EntityMeleeAttacker.PlayHitEffect`). Channel
+  `OnHitEffectRequested` (`GameEventSO_HitEffectRequest`, payload `HitEffectRequest`: kind, position, direction, blood).
+- **Rules (pure `HitEffectRules`, `HitEffectRulesTests`):** NotBlocked → `SlashFlesh` / `BluntFlesh` / `PierceFlesh` by
+  `DamageType`; Blocked / PerfectBlock → `Sparks` / `PerfectSparks` when the blocker's `IBlockGear.HasBlockGear` (player:
+  shield in hand or a melee weapon equipped; `NpcArmament`: shield in hand or a melee weapon wielded), else `Thud`; Dodged →
+  nothing. Spray (prefab +Z): slash along the blade velocity when ≥ `MIN_SLASH_SPEED` (fallback away from the
+  attacker), blunt away from the attacker, pierce back along the strike (−velocity; fallback toward the attacker), sparks /
+  thud back toward the attacker (horizontal). A null channel at a hit site warns once (`HitEffectRaiser`). Flesh effects are tinted by the victim's `IBloodSource.Blood`
+  (`EntityHealth` / `PlayerHealth._blood`: `Blood_Human` on `Entity_base` and the Player, `Blood_SpiderIchor` on the spider;
+  none → `HitEffectSetSO.defaultBloodColor`).
+- **Damage types:** `DamageType` Blunt / Slash / Pierce. Archetypes: sword, axe, two-handed Slash; bow Pierce (arrows are
+  Pierce whatever the archetype). Fists Blunt (hitbox default), spider bite Pierce. Only the hit effect reads it today.
+- **Play:** `HitEffectPlayer` (`VfxManager` in Core.unity) makes `HitEffectSetSO.poolSizePerEffect` instances per kind in
+  `Awake`, reuses an idle one (else the oldest), drops requests beyond `cullDistance` from `Camera.main`.
+  `HitEffectInstance` (prefab root) moves / orients, multiplies the start colour of its `_tinted` systems and restarts every
+  system. Particles run on scaled time (a hit-stop freezes Animators only, so sprays keep moving).
+- **Assets:** `Tools/VFX/Build Hit Effects` (`Editor/VFX/HitEffectPrefabBuilder`) rebuilds everything from code: soft-dot
+  texture `Art/VFX/Textures/T_HitFx_SoftDot`, URP `Particles/Unlit` materials `M_HitFx_Alpha` / `M_HitFx_Additive`, prefabs
+  `Prefabs/VFX/HitFx_*`, `Data/VFX/HitEffectSet`. Tune the layer values in the builder and re-run (GUIDs kept) — hand edits
+  to the prefabs are overwritten. Blood layers are authored light grey so the tint sets the hue.
+- New body type: give its `EntityHealth` a `BloodSO`; new weapon family: set the archetype's `damageType`; new creature
+  hitbox: set its `WeaponHitbox._damageType` (`Prefabs/Entities/Monsters/CLAUDE.md` checklist).
 
 ### Hit-window tooling
 

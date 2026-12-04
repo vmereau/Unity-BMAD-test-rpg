@@ -38,7 +38,7 @@ namespace Game.AI
     /// A controller swap resets every animator parameter and state, so it never happens while down / dead, and
     /// <c>IsInCombat</c> is re-pushed after each one.
     /// </summary>
-    public class NpcArmament : MonoBehaviour
+    public class NpcArmament : MonoBehaviour, IBlockGear
     {
         private const string TAG = "[AI]";
         public const string WEAPON_HITBOX_ID = "Weapon";
@@ -137,6 +137,9 @@ namespace Game.AI
         /// perfect-block chance. False with fists, a sheathed weapon, a bow / two-hander, or no shield.
         /// </summary>
         public bool ShieldInHand => _ready && _visuals.ShieldInHand;
+
+        /// <summary>A block / parry shows sparks: a shield in hand or a melee weapon wielded (fists → thud).</summary>
+        public bool HasBlockGear => HitEffectRules.HasBlockGear(ShieldInHand, _wielded != null, _wielded is BowSO);
 
         /// <summary>
         /// Armor added to <c>Entity.Armor</c>: the equipped shield's <c>defenseBonus</c> (body armor isn't counted). None in a fists
@@ -580,6 +583,7 @@ namespace Game.AI
                     GameLog.Warn(TAG, $"{gameObject.name}: {weapon.itemName} visual has no WeaponHitbox — fighting with fists");
             }
             bool armed = weaponHitbox != null || ranged;
+            if (weaponHitbox != null && weapon.archetype != null) weaponHitbox.DamageType = weapon.archetype.damageType;
             if (ranged) RemoveAllHitboxes();
             else ApplyHitboxes(weaponHitbox);
             _wielded = armed ? weapon : null;

@@ -2022,10 +2022,27 @@ Split out of the combat-feel request; run them in this order, each as its own `g
    on a landed hit, bigger on a hit taken or a block). Not a global `Time.timeScale` slow-mo. Must fix: the attack
    stall watchdog and the scripted `PlayerAttackStep` / `EntityAttackStep` run on scaled time (see the
    "Stall watchdog vs `Animator.speed`" and lunge entries above).
-2. **Hit effects** — blood / flesh puff at the hit point on `NotBlocked`, sparks on a block / perfect block (pooled VFX,
+2. [Done: spec-combat-hit-effects] **Hit effects** — blood / flesh puff at the hit point on `NotBlocked`, sparks on a block / perfect block (pooled VFX,
    raised like the SFX at the hit point).
 3. **Perfect-parry moment** — a longer hit-stop, the ring sound (`Cue_PerfectBlock`, clips still to generate), a short
    global slow-mo (~0.3 s at ~0.3×, unscaled-time restore), maybe a flash. The one place a `timeScale` change belongs.
+
+## From spec-combat-hit-effects (2026-12-04, scoped out with the user)
+
+- **Damage types in armour / defence / damage maths (next spec, user-requested)** — `DamageType` (Blunt / Slash / Pierce)
+  exists on `WeaponArchetypeSO`, `WeaponHitbox` and arrows but only shapes the hit effect. Armour (`ArmorSO`, shields,
+  `Entity.Armor`), `DamageMath.Mitigate` and the defence stat should resist / take each type differently.
+- **Blood on the blade** — a sword that lands slash hits gets stained (material blend on the `_Visual`), cleaned on
+  sheathe or over time. Needs a weapon shader / material property and per-weapon state.
+- **Heavier hit-stop for fists** — a per-damage-type multiplier on the `HitStopConfig` durations (impact weapons freeze
+  longer). The contact already carries `DamageType`; `CombatImpact` would need it too.
+- **Block sparks spawn on the defender's hurtbox** (review) — the contact point is the closest point on the blocker's
+  body, not on the blade / shield that blocked. Expose a block point on `IBlockGear` (shield or weapon `Drawn`) if the
+  sparks read wrong in play.
+- **Player's long bow hits are culled** (review) — `HitEffectSetSO.cullDistance` 40 m from the camera; arrows reach
+  ~200 m. Skip the cull for the player's own shots if hit confirmation at range is wanted.
+- **Damage-type tuning** — two-handed is Slash for now; spears (likely two-handed) would be Pierce, so the two-handed
+  family may split into its own archetypes. Per-weapon override (`WeaponSO`) if one family mixes types.
 
 ## From spec-combat-sound-sync (2026-12-04 review)
 

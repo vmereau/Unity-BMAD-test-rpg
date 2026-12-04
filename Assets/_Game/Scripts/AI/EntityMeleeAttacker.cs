@@ -58,6 +58,9 @@ namespace Game.AI
         [Tooltip("Melee contact (hit / block / parry) → hit-stop + camera impulse. Raised for every target; the player's " +
                  "CombatImpactFeedback ignores NPC-vs-NPC contacts. Empty = none.")]
         [SerializeField] private GameEventSO_CombatImpact _onCombatImpact;
+        [Tooltip("Hit effect (blood / sparks) at the contact point, raised with the hit sound — melee and this entity's " +
+                 "arrows (EntityArcher). Empty = none.")]
+        [SerializeField] private GameEventSO_HitEffectRequest _onHitEffectRequested;
 
         public float CurrentDamage { get; private set; }
         public bool IsAttacking { get; private set; }
@@ -316,13 +319,15 @@ namespace Game.AI
             return -1;
         }
 
-        private void HandleHit(IDamageable target, Vector3 hitPoint)
+        private void HandleHit(IDamageable target, HitboxContact contact)
         {
             if (target == null || target.IsDead || !IsAttacking) return;
             if (!IsHostileTarget(target)) return;
 
+            Vector3 hitPoint = contact.Point;
             HitResult result = target.TryReceiveHit(gameObject);
             PlayHitSound(result, hitPoint);
+            PlayHitEffect(result, contact.DamageType, target, hitPoint, contact.Velocity);
             RaiseImpact(target, result);
             switch (result)
             {
@@ -386,6 +391,10 @@ namespace Game.AI
         {
             if (_onSfxRequested != null && _combatAudio != null) _onSfxRequested.Play(_combatAudio.ForHit(result), point);
         }
+
+        /// <summary>Hit effect of a contact (melee here, arrows from <c>EntityArcher</c>), raised with the hit sound.</summary>
+        public void PlayHitEffect(HitResult result, DamageType damageType, IDamageable target, Vector3 point, Vector3 velocity) =>
+            HitEffectRaiser.Raise(_onHitEffectRequested, result, damageType, gameObject, target, point, velocity);
 
         /// <summary>
         /// Faction filter shared by melee hits and NPC arrows (<see cref="EntityArcher"/>): the target's

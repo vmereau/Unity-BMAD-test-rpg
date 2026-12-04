@@ -424,6 +424,7 @@ MonoBehaviour:
   _combatConfig: {fileID: 11400000, guid: 86463aac9796a76438a3015ed78aacb8, type: 2}
   _hurtCue: {fileID: 0}
   _onSfxRequested: {fileID: 0}
+  _blood: {fileID: 11400000, guid: 82f70621a6a42a94bb1c04901bcb6aa0, type: 2}
 --- !u!114 &6892060459904109189
 MonoBehaviour:
   m_ObjectHideFlags: 0

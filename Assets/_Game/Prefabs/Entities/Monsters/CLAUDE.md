@@ -40,6 +40,10 @@ Checklist when creating a new monster prefab (as a variant of `Entity_base`):
 - [ ] `EntityHealth` component is on the root GO or any ancestor of the hurtbox GO
 - [ ] No `Rigidbody` needed for hit detection
 - [ ] Attack recipe below applied (attacker, receiver, `Hitbox_<id>`, clip events)
+- [ ] Hit effects (spec-combat-hit-effects): `EntityHealth._blood` overrides `Blood_Human` from `Entity_base` when the creature
+      bleeds another colour (spider: `Blood_SpiderIchor`, `Data/VFX/`); each `Hitbox_<id>`'s `WeaponHitbox._damageType` set
+      (bite / sting: Pierce, claw: Slash, ram: Blunt — default Blunt); `EntityMeleeAttacker._onHitEffectRequested` →
+      `OnHitEffectRequested`
 
 ---
 

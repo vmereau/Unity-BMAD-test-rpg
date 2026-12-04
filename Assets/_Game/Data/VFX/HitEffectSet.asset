@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85fc04fc1aa65ae4fa4a63cb3d798992, type: 3}
+  m_Name: HitEffectSet
+  m_EditorClassIdentifier: Game::Game.Combat.HitEffectSetSO
+  bluntFlesh: {fileID: 426357143477425356, guid: 6e4a02a49158b72438ca027e27e611dd, type: 3}
+  slashFlesh: {fileID: 2671438640193701274, guid: d676b7f8fae7e0c45ace27b11e4c1b9c, type: 3}
+  pierceFlesh: {fileID: 4329331238194273069, guid: 32c82d301aaa1194b9592c3615fc93a5, type: 3}
+  sparks: {fileID: 6877566856116629967, guid: 54560b02e837d884caf3b1441b3aaa75, type: 3}
+  perfectSparks: {fileID: 2071632973489704744, guid: 433775b2a1091e4448a50ab2fc53905f, type: 3}
+  thud: {fileID: 5963538605676729855, guid: c09af9e2c9165ec4c922d2136b8f1c48, type: 3}
+  poolSizePerEffect: 6
+  cullDistance: 40
+  defaultBloodColor: {r: 0.478, g: 0.165, b: 0.133, a: 1}

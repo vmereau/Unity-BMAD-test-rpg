@@ -59,6 +59,11 @@ namespace Game.Inventory
         [Tooltip("True = hits can take stance to 0 (knockdown). False = they stop at the stagger threshold.")]
         public bool canKnockDown;
 
+        [Header("Damage type")]
+        [Tooltip("How this family wounds (spec-combat-hit-effects): shapes the hit effect today; armour / damage maths later. " +
+                 "Set on the weapon's WeaponHitbox when it is bound (PlayerCombat, NpcArmament). Bows: arrows are always Pierce.")]
+        public Game.Combat.DamageType damageType = Game.Combat.DamageType.Slash;
+
         [Header("Audio")]
         [Tooltip("Swing whoosh played when a melee hit window opens. Empty = silent (bows).")]
         public Game.Audio.SoundCueSO swingSound;

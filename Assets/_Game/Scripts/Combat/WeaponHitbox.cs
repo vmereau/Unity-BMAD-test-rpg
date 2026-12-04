@@ -33,9 +33,19 @@ namespace Game.Combat
         [SerializeField, Min(0.01f)] private float _maxStepDistance = 0.1f;
         [Tooltip("Upper bound on samples per frame.")]
         [SerializeField, Min(1)] private int _maxSubSteps = 8;
+        [Tooltip("How this hitbox wounds (hit effect today, armour later). Fists: Blunt; creature bites: Pierce. A weapon's " +
+                 "hitbox is set from its archetype by the binder (PlayerCombat, NpcArmament).")]
+        [SerializeField] private DamageType _damageType = DamageType.Blunt;
 
-        /// <summary>Raised once per target per hit window: (target, approximate hit point).</summary>
-        public event System.Action<IDamageable, Vector3> OnHit;
+        /// <summary>Raised once per target per hit window: (target, contact — point, frame velocity, damage type).</summary>
+        public event System.Action<IDamageable, HitboxContact> OnHit;
+
+        /// <summary>Damage type reported with each contact. Binders set it from the weapon archetype.</summary>
+        public DamageType DamageType
+        {
+            get => _damageType;
+            set => _damageType = value;
+        }
 
         /// <summary>Root of the attacker's hierarchy — its colliders are never hit.</summary>
         public Transform Owner { get; private set; }
@@ -49,6 +59,7 @@ namespace Game.Combat
         private IDamageable _ownerDamageable;
         private Vector3 _prevPosition;
         private Quaternion _prevRotation;
+        private Vector3 _frameVelocity;       // shape-centre velocity over the frame being swept (spray direction), m/s
         private bool _saturationWarned;
 
         private void Awake()
@@ -106,6 +117,11 @@ namespace Game.Combat
             Quaternion currentRotation = transform.rotation;
             int steps = HitSweepTracker.ComputeSubSteps(
                 Vector3.Distance(_prevPosition, currentPosition), _maxStepDistance, _maxSubSteps);
+            Vector3 lossyScale = transform.lossyScale;
+            Vector3 frameTravel = ComputeShapeCenter(_shape, currentPosition, currentRotation, lossyScale)
+                                  - ComputeShapeCenter(_shape, _prevPosition, _prevRotation, lossyScale);
+            float dt = Time.deltaTime;
+            _frameVelocity = dt > 0f ? frameTravel / dt : Vector3.zero;
 
             for (int i = 1; i <= steps; i++)
             {
@@ -210,7 +226,7 @@ namespace Game.Combat
                 if (!_tracker.TryRegisterHit(target, _ownerDamageable)) continue;
 
                 Vector3 hitPoint = ClosestPointOn(col, queryCenter);
-                OnHit?.Invoke(target, hitPoint);
+                OnHit?.Invoke(target, new HitboxContact(hitPoint, _frameVelocity, _damageType));
 #if UNITY_EDITOR
                 if (HitboxDebug.DrawSweeps) RecordDebugSample(hitPoint, DEBUG_HIT_RADIUS, true);
 #endif

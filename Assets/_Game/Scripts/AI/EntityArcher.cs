@@ -248,14 +248,16 @@ namespace Game.AI
             float stanceDamage = bow.ResolvedStanceDamage;
             bool canKnockDown = bow.ResolvedCanKnockDown;
             projectile.Launch(transform, direction, bow.projectileSpeed, bow.projectileLifetime,
-                (hit, point) => ResolveArrowHit(hit, point, damage, stanceDamage, canKnockDown),
+                (hit, point) => ResolveArrowHit(hit, point, damage, stanceDamage, canKnockDown,
+                    PlayerCombat.ArrowFlightVelocity(origin, point, bow.projectileSpeed)),
                 bow.ammoItem.worldItemPrefab, bow.gravityScale, bow.gravityDelay, bow.gravityRampTime);
             GameLog.Info(TAG, $"{gameObject.name} shoots at {_target.name} ({damage} dmg), {_inventory.CountOf(bow.ammoItem)} arrows left");
         }
 
         // Same resolution as a melee hit (EntityMeleeAttacker.HandleHit), owned by the shooter. A non-hostile body absorbs
         // the arrow; a parry at range costs the shooter nothing.
-        private void ResolveArrowHit(IDamageable target, Vector3 point, float damage, float stanceDamage, bool canKnockDown)
+        private void ResolveArrowHit(IDamageable target, Vector3 point, float damage, float stanceDamage, bool canKnockDown,
+            Vector3 flightVelocity)
         {
             if (this == null) return; // arrow landing after the shooter was destroyed
             if (target == null || target.IsDead || _attacker == null) return;
@@ -266,6 +268,7 @@ namespace Game.AI
             }
             HitResult result = target.TryReceiveHit(gameObject);
             _attacker.PlayHitSound(result, point);
+            _attacker.PlayHitEffect(result, DamageType.Pierce, target, point, flightVelocity);
             switch (result)
             {
                 case HitResult.Blocked:

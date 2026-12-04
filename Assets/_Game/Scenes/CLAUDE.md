@@ -66,7 +66,7 @@ Sandbox saves use the normal slots (a quicksave there overwrites the real one). 
 
 Manager GameObjects in `Core.unity`:
 `WorldStateManager`, `GameEventBus`, `SaveSystem`, `SceneLoader`, `GameClock`, `DayNightController`, `AudioManager`,
-`StealthDebugOverlay`
+`VfxManager`, `StealthDebugOverlay`
 
 | GO | Status |
 |----|--------|
@@ -76,6 +76,7 @@ Manager GameObjects in `Core.unity`:
 | `GameClock` | Scripted — `Game.Core.GameClock` (world time; `TimeConfig`, `OnHourChanged`, `OnTimeSkipped`). Referenced by `SaveSystem` and the Player instance's `SleepSystem` / `StatusEffectHost` (scene overrides — `Player.prefab` itself has no clock, so beds refuse with a warning in scenes without one, e.g. `TestScene`) |
 | `DayNightController` | Scripted — `Game.Core.DayNightController` (`GameClock`, `DayNightConfig`, children `Sun` / `Moon` directional lights). **Region scenes must not contain a directional light** — the sun lives here (StartingTown's was removed). `TestScene` keeps its own (it runs without Core) |
 | `AudioManager` | Scripted — `MusicPlayer` + `AudioSource` (Output = `MainMixer/Music`), `SfxPlayer` (pooled one-shots), `AudioMixerVolumes`; see `Scripts/Audio/CLAUDE.md` |
+| `VfxManager` | Scripted — `Game.Combat.HitEffectPlayer` (pooled combat hit effects: `OnHitEffectRequested`, `Data/VFX/HitEffectSet`); pools are its children at runtime. See `Scripts/Combat/CLAUDE.md` → Hit effects |
 | `StealthDebugOverlay` | Scripted — `Game.DevTools.StealthDebugOverlay` (F3 overlay); child `StealthDebugCanvas` (Screen Space Overlay canvas, sort order 500, `Summary` text) is its `_canvas`; see `Scripts/Stealth/CLAUDE.md` |
 | `GameEventBus` | Empty stub |
 

@@ -16,7 +16,7 @@ namespace Game.Player
     /// Story 2.9: Initial implementation.
     /// Story 7.3: Added Defense reduction via PlayerStats.Defense.
     /// </summary>
-    public class PlayerHealth : MonoBehaviour, IDamageable, IKnockoutRecovery
+    public class PlayerHealth : MonoBehaviour, IDamageable, IKnockoutRecovery, IBloodSource
     {
         private const string TAG = "[Combat]";
 
@@ -30,6 +30,13 @@ namespace Game.Player
         [Tooltip("Hurt grunt (CombatAudioSO.playerHurt) on damage taken while alive. Empty = silent.")]
         [SerializeField] private CombatAudioSO _combatAudio;
         [SerializeField] private GameEventSO_SfxRequest _onSfxRequested;
+
+        [Header("Hit effects")]
+        [Tooltip("Tint of the flesh hit effects on the player (Blood_Human). Empty = the set's default red.")]
+        [SerializeField] private BloodSO _blood;
+
+        /// <inheritdoc />
+        public BloodSO Blood => _blood;
 
         // Same-system reference — PlayerHealth and PlayerStats both in Scripts/Player/. No architecture violation.
         [SerializeField] private PlayerStats _playerStats;

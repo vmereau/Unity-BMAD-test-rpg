@@ -25,7 +25,7 @@ namespace Game.Combat
     /// </summary>
     [RequireComponent(typeof(StaminaSystem))]
     [RequireComponent(typeof(PlayerStateManager))]
-    public class PlayerCombat : MonoBehaviour, IMeleeThreat, IBowAimSource
+    public class PlayerCombat : MonoBehaviour, IMeleeThreat, IBowAimSource, IBlockGear
     {
         private const string TAG = "[Combat]";
 
@@ -71,6 +71,9 @@ namespace Game.Combat
         [Header("Hit feedback")]
         [Tooltip("Melee contact (hit / block / parry) → hit-stop + camera impulse (CombatImpactFeedback). Empty = none.")]
         [SerializeField] private GameEventSO_CombatImpact _onCombatImpact;
+        [Tooltip("Hit effect (blood / sparks) at the contact point, raised with the hit sound — melee and arrows " +
+                 "(HitEffectPlayer in Core.unity). Empty = none.")]
+        [SerializeField] private GameEventSO_HitEffectRequest _onHitEffectRequested;
 
         private StaminaSystem _staminaSystem;
         private PlayerStateManager _stateManager;
@@ -667,6 +670,8 @@ namespace Game.Combat
             if (_activeHitbox != null)
             {
                 _activeHitbox.SetOwner(transform);
+                if (_currentWeaponSO != null && _currentWeaponSO.archetype != null)
+                    _activeHitbox.DamageType = _currentWeaponSO.archetype.damageType;
                 _activeHitbox.OnHit += OnWeaponHit;
             }
             else
@@ -765,21 +770,25 @@ namespace Game.Combat
             _activeHitbox = wanted;
         }
 
-        private void OnWeaponHit(IDamageable target, Vector3 hitPoint)
+        private void OnWeaponHit(IDamageable target, HitboxContact contact)
         {
             float damage = ComputeEffectiveDamage();
-            ResolveHit(target, hitPoint, damage, ComputeMeleeStanceDamage(), MeleeCanKnockDown(), melee: true);
+            ResolveHit(target, contact.Point, damage, ComputeMeleeStanceDamage(), MeleeCanKnockDown(), melee: true,
+                contact.DamageType, contact.Velocity);
         }
 
         // Mirrors EntityBrain.ExecuteAttack: TryReceiveHit first, damage only when NotBlocked.
         // Shared by melee hitboxes and arrows (arrow damage is snapshotted at fire time). Melee contacts raise the hit-stop.
+        // The hit effect is raised with the hit sound (spec-combat-hit-effects); velocity = the hitbox's (melee) or the
+        // arrow's flight velocity (arrows).
         private void ResolveHit(IDamageable target, Vector3 hitPoint, float damage, float stanceDamage, bool canKnockDown,
-            bool melee)
+            bool melee, DamageType damageType, Vector3 velocity)
         {
             if (this == null) return; // arrow landing after the player was destroyed
             if (target == null || target.IsDead) return;
             HitResult result = target.TryReceiveHit(gameObject);
             PlayHitSound(result, hitPoint);
+            HitEffectRaiser.Raise(_onHitEffectRequested, result, damageType, gameObject, target, hitPoint, velocity);
             if (result != HitResult.NotBlocked)
             {
                 if (melee) RaiseImpact(target, result, CombatImpactFlags.None);
@@ -989,7 +998,8 @@ namespace Game.Combat
             float stanceDamage = bow.ResolvedStanceDamage; // snapshotted like damage; no Strength / finisher
             bool canKnockDown = bow.ResolvedCanKnockDown;
             projectile.Launch(transform, direction, bow.projectileSpeed, bow.projectileLifetime,
-                (target, point) => ResolveHit(target, point, damage, stanceDamage, canKnockDown, melee: false),
+                (target, point) => ResolveHit(target, point, damage, stanceDamage, canKnockDown, melee: false,
+                    DamageType.Pierce, ArrowFlightVelocity(origin, point, bow.projectileSpeed)),
                 bow.ammoItem.worldItemPrefab, bow.gravityScale, bow.gravityDelay, bow.gravityRampTime);
             GameLog.Info(TAG, $"Arrow fired ({damage} dmg, spread {spread:F1}°), {_inventory.CountOf(bow.ammoItem)} left");
         }
@@ -1200,6 +1210,16 @@ namespace Game.Combat
         // Read live, not _currentWeaponSO: that cache is only set on visuals refresh (startup race, see ResolveAttackStep).
         private WeaponSO EquippedWeapon() =>
             _equipmentSystem != null ? _equipmentSystem.GetEquipped(EquipmentSlot.Weapon) as WeaponSO : null;
+
+        /// <summary>A block / parry shows sparks: a shield in hand or a melee weapon equipped (fists → thud).</summary>
+        public bool HasBlockGear => HitEffectRules.HasBlockGear(HeldShield() != null, EquippedWeapon() != null, EquippedBow != null);
+
+        /// <summary>Approximate arrow velocity at impact for the pierce jet: launch → hit point at the launch speed.</summary>
+        public static Vector3 ArrowFlightVelocity(Vector3 launch, Vector3 hit, float speed)
+        {
+            Vector3 path = hit - launch;
+            return path.sqrMagnitude > 1e-6f ? path.normalized * speed : Vector3.zero;
+        }
 
         // Equipped weapon's archetype swing, unarmed swing when no weapon.
         private SoundCueSO SwingCue()

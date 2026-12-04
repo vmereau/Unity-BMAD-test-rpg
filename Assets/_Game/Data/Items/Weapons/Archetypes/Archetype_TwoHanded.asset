@@ -19,20 +19,29 @@ MonoBehaviour:
   sheathedPose:
     localPosition: {x: 0.16704082, y: 0.2821727, z: 0.09246846}
     localEulerAngles: {x: 10.239747, y: 107.87293, z: 197.912}
+  hasCarryPose: 0
+  carryPose:
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: 0, y: 0, z: 0}
+  carryPivot: {x: 0, y: 0, z: 0}
   twoHandedGrip: 1
   gripRoll: 0
   gripSlide: 0
   sheathSocket: 1
   animatorOverrideController: {fileID: 22100000, guid: b550023594eb9c34ca5509c55f78fb4b, type: 2}
+  fullBodyCombatLocomotion: 0
   attackSteps:
   - distance: 0.6
     startTime: 0.35
     duration: 0.3
+    rootMotionScale: 0
   - distance: 0.8
     startTime: 0.25
     duration: 0.3
+    rootMotionScale: 0
   defaultComboSteps: 2
   attackStaminaMultiplier: 2
   stanceDamage: 45
   canKnockDown: 1
+  damageType: 1
   swingSound: {fileID: 11400000, guid: e8289b5ea30a9df44805ae18b4bcf78d, type: 2}
