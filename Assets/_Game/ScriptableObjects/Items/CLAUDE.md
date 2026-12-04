@@ -31,7 +31,7 @@ ItemSO                              (base — any item in the inventory)
     │   ├── SwordSO                 (Weapons/SwordSO.cs — every melee weapon)
     │   └── BowSO                   (Weapons/BowSO.cs — ranged: ammoItem, projectilePrefab, speed, cooldown; see Scripts/Combat/BOW.md)
     ├── ArmorSO                     (Helmet/Armor/Necklace slots; a ring asset uses `slot = Ring1` and equips to Ring1 or Ring2 — `EquipmentRules`)
-    ├── ShieldSO                    (occupies Offhand; blockStaminaCost, perfectBlockWindow, heldPose / backPose — armor = defenseBonus)
+    ├── ShieldSO                    (occupies Offhand; blockStaminaCost, perfectBlockWindow, heldPose / backPose — armor = `defense` per damage type)
     └── TorchSO                     (occupies Offhand; light source, no stats; heldPose / stowPose — see TorchSO below)
 KeyItemSO                           (ItemSO: a key a Lockable names as its _keyItem — see KeyItemSO below)
 
@@ -196,13 +196,13 @@ prefabs `Prefabs/Items/Shields/<Name>/` (`_World` / `_Visual` hierarchy, `Mesh` 
 
 | Field | Purpose |
 |---|---|
-| `defenseBonus` (inherited) | Armor — player `Defense`, NPC armor (offhand only) |
+| `defense` (inherited, `DamageDefense` slash / blunt / pierce) | Armor per damage type — player `Defense`, NPC armor (offhand only) |
 | `blockStaminaCost` | Player stamina per absorbed hit (and the minimum to raise the block) |
 | `perfectBlockWindow` | Player perfect-block window (s) |
 | `heldPose` | `Drawn` pose in the offhand socket — solved so the shield faces forward, world-up, in the in-game block (sword override, `IsBlocking`, UpperBody weight 1, evaluated with `Animator.Update` — **not** `clip.SampleAnimation`: `Block Idle` turns the hips ~90°, the masked layer doesn't) |
 | `backPose` | `Sheathed` pose on `BackWeaponSocket` (tuned offsets: `Prefabs/Items/CLAUDE.md` → Shield prefabs) |
 
-Detail panel: category "Shield", rows Block Stamina / Perfect Block, then Defense. Shields: `Shield_RoundWoodShield`
+Detail panel: category "Shield", rows Block Stamina / Perfect Block, then Slash / Blunt / Pierce Defense. Shields: `Shield_RoundWoodShield`
 (+3, 20, 0.35 s, 40 g) and `Shield_KiteWoodShield` (+6, 12, 0.2 s, 60 g); both sold by the Storekeeper.
 
 ---

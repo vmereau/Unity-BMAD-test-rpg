@@ -110,15 +110,17 @@ namespace Tests.EditMode
         {
             var helmet = Create<ArmorSO>();
             helmet.slot = EquipmentSlot.Helmet;
-            helmet.defenseBonus = 2;
+            helmet.defense = Game.Combat.DamageDefense.Uniform(2);
             helmet.strengthBonus = -1;
 
             ItemDetailFormatter.BuildStatLines(helmet, _lines);
 
             Assert.AreEqual("Armor · Helmet", ItemDetailFormatter.GetCategory(helmet));
-            Assert.AreEqual(2, _lines.Count);
+            Assert.AreEqual(4, _lines.Count);
             AssertLine(_lines[0], "Strength", "-1", StatPolarity.Negative);
-            AssertLine(_lines[1], "Defense", "+2", StatPolarity.Positive);
+            AssertLine(_lines[1], "Slash Defense", "+2", StatPolarity.Positive);
+            AssertLine(_lines[2], "Blunt Defense", "+2", StatPolarity.Positive);
+            AssertLine(_lines[3], "Pierce Defense", "+2", StatPolarity.Positive);
         }
 
         [Test]
@@ -127,15 +129,32 @@ namespace Tests.EditMode
             var shield = Create<ShieldSO>();
             shield.blockStaminaCost = 12f;
             shield.perfectBlockWindow = 0.2f;
-            shield.defenseBonus = 6;
+            shield.defense = Game.Combat.DamageDefense.Uniform(6);
 
             ItemDetailFormatter.BuildStatLines(shield, _lines);
 
             Assert.AreEqual("Shield", ItemDetailFormatter.GetCategory(shield));
-            Assert.AreEqual(3, _lines.Count);
+            Assert.AreEqual(5, _lines.Count);
             AssertLine(_lines[0], "Block Stamina", "12", StatPolarity.Neutral);
             AssertLine(_lines[1], "Perfect Block", "0.20 s", StatPolarity.Neutral);
-            AssertLine(_lines[2], "Defense", "+6", StatPolarity.Positive);
+            AssertLine(_lines[2], "Slash Defense", "+6", StatPolarity.Positive);
+            AssertLine(_lines[3], "Blunt Defense", "+6", StatPolarity.Positive);
+            AssertLine(_lines[4], "Pierce Defense", "+6", StatPolarity.Positive);
+        }
+
+        // spec-damage-type-defense: one line per damage type, a zero type omitted.
+        [Test]
+        public void Armor_DefensePerType_ZeroTypeOmitted()
+        {
+            var armor = Create<ArmorSO>();
+            armor.slot = EquipmentSlot.Armor;
+            armor.defense = new Game.Combat.DamageDefense(slash: 8, blunt: 0, pierce: 3);
+
+            ItemDetailFormatter.BuildStatLines(armor, _lines);
+
+            Assert.AreEqual(2, _lines.Count);
+            AssertLine(_lines[0], "Slash Defense", "+8", StatPolarity.Positive);
+            AssertLine(_lines[1], "Pierce Defense", "+3", StatPolarity.Positive);
         }
 
         [Test]

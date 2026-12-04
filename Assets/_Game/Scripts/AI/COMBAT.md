@@ -97,8 +97,8 @@
   the Offhand slot and the weapon drawn) keeps the full `perfectBlockChance`; without one it is × the style's
   `unshieldedPerfectBlockMultiplier` (0.5, `CombatBlockRules.PerfectBlockChance`) and no shield armor. Guards (`CompanyGuard_*`,
   Dock / Racket / Warehouse / Barn guards, Warden) carry `Shield_KiteWoodShield`, the bandit `Shield_RoundWoodShield`
-  (`NPCEntity._startingEquipment`). The shield's `defenseBonus` adds to `Entity.Armor` in `EntityHealth.TakeDamage`
-  (`NpcArmament.ShieldArmorBonus`; none in a fists fight — the shield stays on the back; body armor still doesn't count). Shield stamina / window are player-only — NPCs use the
+  (`NPCEntity._startingEquipment`). The shield's `defense` adds to `Entity.Defense` per damage type in `EntityHealth.TakeDamage`
+  (`NpcArmament.ShieldDefense`; none in a fists fight — the shield stays on the back; body armor still doesn't count). Shield stamina / window are player-only — NPCs use the
   style's `perfectBlockChance` (halved without a shield, above). A bow swap bumps the shield into the inventory; `NpcArmament.EquipCarriedShield` re-equips it
   on the way back to melee and on wake-up — only the shield it stowed (`_stowedShield`), never trade stock. `GrantLoadout`
   equips shields after weapons (a loadout shield next to a two-hander is carried, warned). A restored living NPC with no

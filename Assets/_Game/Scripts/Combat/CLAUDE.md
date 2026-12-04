@@ -56,7 +56,7 @@ layer-collision-matrix dependency.
 
 ### Hit resolution
 
-Every hitbox owner resolves hits the same way: `target.TryReceiveHit(attacker)` → `TakeDamage(amount, attacker)`
+Every hitbox owner resolves hits the same way: `target.TryReceiveHit(attacker)` → `TakeDamage(amount, attacker, damageType)`
 **only on `NotBlocked`** (the attacker overload lets the victim choose knockout vs death — `Scripts/AI/KNOCKOUT.md` → Unconscious); other results deal no damage. Player: `PlayerCombat.OnWeaponHit`. AI:
 `EntityMeleeAttacker` (see `Scripts/AI/COMBAT.md`).
 
@@ -76,8 +76,14 @@ Archetypes: sword 25 / no KD, axe 35 / KD, two-handed 45 / KD, bow 10 / no KD. R
   axes STR, bows DEX), 1:1. Fists are a weapon: (`CombatConfigSO.unarmedDamage` 10 + STR) × the step's
   `UnarmedAttack.damageMultiplier`. × `sneakAttackDamageMultiplier` on an unaware target. AI raw = `Entity.AttackDamage` + wielded weapon `damageBonus` (no stat).
 - Taken = `DamageMath.Mitigate(raw, armor, CombatConfigSO.minDamageFraction)` = `max(raw − armor, raw × 10 %)`, min 1, applied
-  **in the victim's `TakeDamage`** (`PlayerHealth`: `PlayerStats.Defense`; `EntityHealth`: `Entity.Armor`) — callers pass raw
-  damage, never pre-mitigate. New content: pick the tier first, then stay inside its band.
+  **in the victim's `TakeDamage`** — callers pass raw damage and the blow's `DamageType`, never pre-mitigate. New content:
+  pick the tier first, then stay inside its band.
+- **Defence per damage type (spec-damage-type-defense):** `DamageDefense` (slash / blunt / pierce ints) on
+  `EquipableItemSO.defense`, `Entity.Defense` and summed into `PlayerStats.Defense` (`PlayerHealth`); `EntityHealth` uses
+  `Entity.Defense` + `NpcArmament.ShieldDefense`. The armor a hit meets is `DamageMath.DefenseAgainst(defense, type)`; the
+  type-less `TakeDamage(amount)` (unknown source) meets the lowest of the three. Every shipped value is uniform (the old
+  single number in all three); making types differ is a balance decision — ask Valentin first. `StatType.Defense` /
+  `GetStat` read the lowest. Display: item detail "Slash / Blunt / Pierce Defense" lines, stats screen `DEF: S8 B8 P8`.
 
 ### Hit-stop + camera impulse (spec-hit-stop-camera-impulse)
 
@@ -153,7 +159,7 @@ A pooled particle effect at the contact point on the same frame as the hit sound
   (`EntityHealth` / `PlayerHealth._blood`: `Blood_Human` on `Entity_base` and the Player, `Blood_SpiderIchor` on the spider;
   none → `HitEffectSetSO.defaultBloodColor`).
 - **Damage types:** `DamageType` Blunt / Slash / Pierce. Archetypes: sword, axe, two-handed Slash; bow Pierce (arrows are
-  Pierce whatever the archetype). Fists Blunt (hitbox default), spider bite Pierce. Only the hit effect reads it today.
+  Pierce whatever the archetype). Fists Blunt (hitbox default), spider bite Pierce. Read by the hit effect and by defence (above).
 - **Play:** `HitEffectPlayer` (`VfxManager` in Core.unity) makes `HitEffectSetSO.poolSizePerEffect` instances per kind in
   `Awake`, reuses an idle one (else the oldest), drops requests beyond `cullDistance` from `Camera.main`.
   `HitEffectInstance` (prefab root) moves / orients, multiplies the start colour of its `_tinted` systems and restarts every
@@ -259,7 +265,7 @@ Right click blocks in every melee mode — fists, one-hander, two-hander; a bow 
 `unshieldedPerfectBlockWindow` (0.2 s). Shield (or null) and the cost are snapshotted at the raise (`_blockShield`,
 `_blockStaminaCost`). `BlockSourceChanged()` (held shield ≠ snapshot, or a bow equipped) lowers a raised block in
 `HandleVisualsRefreshed` and fails `TryReceiveHit` closed — the next press snapshots the new values. Every lower goes through
-`LowerBlock()`. Shields: Round 20 stamina / 0.35 s / +3 armor, Kite 12 / 0.2 s / +6. Clips (`Block_State` + overrides):
+`LowerBlock()`. Shields: Round 20 stamina / 0.35 s / +3 defence (each type), Kite 12 / 0.2 s / +6. Clips (`Block_State` + overrides):
 fists `Unarmed Block Guard`, two-hander `2hand blocking`, sword alone `Sword Braced Guard` (blade diagonal, left palm on
 the blade), sword + shield `Block Idle` — picked by the `ShieldInHand` float passed to `SetBlocking(true, shield != null)`
 (`Controllers/CLAUDE.md` → `Block_State`). NPC side: `Scripts/AI/COMBAT.md` → Blocking.

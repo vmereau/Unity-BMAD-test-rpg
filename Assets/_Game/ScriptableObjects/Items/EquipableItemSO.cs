@@ -1,3 +1,4 @@
+using Game.Combat;
 using UnityEngine;
 
 namespace Game.Inventory
@@ -12,7 +13,10 @@ namespace Game.Inventory
         public int dexterityBonus;
         public int enduranceBonus;
         public int intelligenceBonus;
-        public int defenseBonus;
+
+        [Header("Defense (added while equipped, per damage type — spec-damage-type-defense)")]
+        [Tooltip("Flat defence per damage type: player Defense (summed over worn items); for NPCs only a shield in hand counts.")]
+        public DamageDefense defense;
 
         [Header("Off-hand")]
         [Tooltip("Left-arm pose held in idle and locomotion while this item is in the Offhand slot (LeftArm layer; attacks, " +

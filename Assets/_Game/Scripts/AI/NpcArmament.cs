@@ -142,15 +142,15 @@ namespace Game.AI
         public bool HasBlockGear => HitEffectRules.HasBlockGear(ShieldInHand, _wielded != null, _wielded is BowSO);
 
         /// <summary>
-        /// Armor added to <c>Entity.Armor</c>: the equipped shield's <c>defenseBonus</c> (body armor isn't counted). None in a fists
-        /// fight — the shield stays on the back (spec-unshielded-blocking).
+        /// Defence added to <c>Entity.Defense</c>: the equipped shield's <c>defense</c> per damage type (body armor isn't
+        /// counted). None in a fists fight — the shield stays on the back (spec-unshielded-blocking).
         /// </summary>
-        public float ShieldArmorBonus
+        public DamageDefense ShieldDefense
         {
             get
             {
                 ShieldSO shield = _ready && !_fistsRequested ? _equipment.EquippedShield : null;
-                return shield != null ? shield.defenseBonus : 0f;
+                return shield != null ? shield.defense : default;
             }
         }
 

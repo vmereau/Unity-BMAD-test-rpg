@@ -16,7 +16,10 @@ MonoBehaviour:
   _faction: {fileID: 11400000, guid: 3efbb85c3945ebf498611238461fb66e, type: 2}
   _aidGroup: {fileID: 0}
   _level: 6
-  _armor: 15
+  _defense:
+    slash: 15
+    blunt: 15
+    pierce: 15
   _baseHealth: 90
   _attackDamage: 15
   _detectionRange: 8

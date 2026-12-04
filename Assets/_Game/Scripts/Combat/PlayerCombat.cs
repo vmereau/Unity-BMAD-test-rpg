@@ -815,7 +815,7 @@ namespace Game.Combat
                 sneakTarget.NotifyHitBy(gameObject);
             }
             bool wasUnconscious = target.IsUnconscious;
-            target.TakeDamage(damage, gameObject);
+            target.TakeDamage(damage, gameObject, damageType);
             GameLog.Info(TAG, $"Weapon hit landed at {hitPoint} ({damage} dmg)");
             // Stance after health: the damage reaction acquires the attacker first; a lethal or knockout hit skips stance.
             StanceReaction reaction = StanceReaction.None;

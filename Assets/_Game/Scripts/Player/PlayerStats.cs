@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Combat;
 using Game.Core;
 using Game.Progression;
 using UnityEngine;
@@ -24,7 +25,8 @@ namespace Game.Player
         private int _baseStrength, _baseDexterity, _baseEndurance, _baseIntelligence;
 
         // Equipment bonuses — replaced wholesale by ApplyEquipmentBonuses()
-        private int _equipStrBonus, _equipDexBonus, _equipEndBonus, _equipIntBonus, _equipDefBonus;
+        private int _equipStrBonus, _equipDexBonus, _equipEndBonus, _equipIntBonus;
+        private DamageDefense _equipDefense;
 
         // Effective values — computed properties; all callers receive base + equipment total automatically
         public int Strength  => _baseStrength  + _equipStrBonus;
@@ -32,8 +34,11 @@ namespace Game.Player
         public int Endurance => _baseEndurance + _equipEndBonus;
         public int Intelligence => _baseIntelligence + _equipIntBonus;
 
-        // New — no base defense; purely equipment-derived
-        public int Defense => _equipDefBonus;
+        /// <summary>
+        /// Defence per damage type (spec-damage-type-defense): no base value, the sum of the worn items'
+        /// <c>EquipableItemSO.defense</c>. <see cref="StatType.Defense"/> reads its lowest value.
+        /// </summary>
+        public DamageDefense Defense => _equipDefense;
 
 #if false // DISABLED: debug OnGUI — to be reworked
         private GUIStyle _guiStyle;
@@ -123,7 +128,7 @@ namespace Game.Player
                 StatType.Dexterity => Dexterity,
                 StatType.Endurance => Endurance,
                 StatType.Intelligence => Intelligence,
-                StatType.Defense   => Defense,
+                StatType.Defense   => Defense.Lowest,
                 _                  => 0
             };
         }
@@ -139,7 +144,7 @@ namespace Game.Player
                 StatType.Dexterity => _baseDexterity,
                 StatType.Endurance => _baseEndurance,
                 StatType.Intelligence => _baseIntelligence,
-                StatType.Defense   => Defense,
+                StatType.Defense   => Defense.Lowest,
                 _                  => 0
             };
         }
@@ -158,14 +163,14 @@ namespace Game.Player
         /// Called by EquipmentSystem whenever the equipped loadout changes.
         /// Raises _onStatsChanged so UI and systems refresh immediately.
         /// </summary>
-        public void ApplyEquipmentBonuses(int str, int dex, int end, int intl, int def)
+        public void ApplyEquipmentBonuses(int str, int dex, int end, int intl, DamageDefense def)
         {
             _equipStrBonus = str;
             _equipDexBonus = dex;
             _equipEndBonus = end;
             _equipIntBonus = intl;
-            _equipDefBonus = def;
-            GameLog.Info(TAG, $"Equipment bonuses applied — STR+{str} DEX+{dex} END+{end} INT+{intl} DEF+{def}");
+            _equipDefense = def;
+            GameLog.Info(TAG, $"Equipment bonuses applied — STR+{str} DEX+{dex} END+{end} INT+{intl} DEF {def}");
             _onStatsChanged?.Raise(true);
         }
 

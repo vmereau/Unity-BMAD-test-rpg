@@ -1,4 +1,5 @@
-﻿using Game.Core;
+﻿using Game.Combat;
+using Game.Core;
 using Game.Factions;
 using Game.Inventory;
 using Game.NPC;
@@ -26,8 +27,8 @@ namespace _Game.ScriptableObjects.Entities
         [Header("Stats")]
         [Tooltip("Creature level: anchors its tier band (_bmad-output/balance.md) and its derived kill XP.")]
         [SerializeField, Min(1)] private int _level = 1;
-        [Tooltip("Flat armor: damage taken = max(raw - armor, raw * CombatConfigSO.minDamageFraction), min 1.")]
-        [SerializeField, Min(0f)] private float _armor = 0f;
+        [Tooltip("Flat armor per damage type: damage taken = max(raw - defense[type], raw * CombatConfigSO.minDamageFraction), min 1.")]
+        [SerializeField] private DamageDefense _defense;
         [SerializeField, FormerlySerializedAs("baseHealth")]   private float _baseHealth   = 50f;
         [SerializeField, FormerlySerializedAs("attackDamage")] private float _attackDamage = 10f;
 
@@ -122,7 +123,7 @@ namespace _Game.ScriptableObjects.Entities
         public float BaseSpeed                => _baseSpeed;
         public float EngageSpeed              => _engageSpeed;
         public int Level                      => _level;
-        public float Armor                    => _armor;
+        public DamageDefense Defense          => _defense;
         public int XpOnKill => _xpOnKill >= 0 ? _xpOnKill : Mathf.Max(1, _level) * XP_PER_LEVEL;
         
         public float DetectionRange           => _detectionRange;

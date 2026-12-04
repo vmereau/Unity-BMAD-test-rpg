@@ -107,7 +107,7 @@ namespace Game.Editor.Characters
             item.description = "An issued leather breastpiece over a charcoal padded jack, marked with the Company's barred passage. Faded ochre shoulders identify its wearer at every gate.";
             item.maxStacks = 1;
             item.slot = EquipmentSlot.Armor;
-            item.defenseBonus = leather.defenseBonus;
+            item.defense = leather.defense;
             item.enduranceBonus = leather.enduranceBonus;
             item.buyValue = leather.buyValue;
             item.sellValue = leather.sellValue;

@@ -168,32 +168,35 @@ namespace Game.Player
         }
 
         /// <summary>
-        /// Applies damage to the player, mitigated by Defense (<see cref="DamageMath.Mitigate"/>).
-        /// Triggers death when health reaches zero. Calls are ignored if the player is already dead.
+        /// Applies damage of unknown type to the player, mitigated by the lowest Defense value
+        /// (<see cref="DamageMath.Mitigate"/>). Triggers death when health reaches zero. Ignored if the player is already dead.
         /// </summary>
-        public void TakeDamage(float amount) => TakeDamage(amount, null);
+        public void TakeDamage(float amount) => ApplyDamage(amount, null, null);
 
         /// <summary>
         /// Damage from <paramref name="attacker"/>, reduced by Defense. At zero health a non-hostile humanoid attacker
         /// knocks the player out instead of killing (no death event); its hits on an unconscious player are ignored, any
         /// other hit (monster, hostile, unknown) still lands and can kill.
         /// </summary>
-        public void TakeDamage(float amount, GameObject attacker)
+        public void TakeDamage(float amount, GameObject attacker, DamageType type) => ApplyDamage(amount, attacker, type);
+
+        /// <summary>Shared damage path; a null <paramref name="type"/> is mitigated by the lowest defence.</summary>
+        private void ApplyDamage(float amount, GameObject attacker, DamageType? type)
         {
             if (IsDead) return;
             // Disabled (no config): no Update would ever end the knockout — always lethal.
             bool knockout = enabled && FactionMember.IsKnockoutPair(FactionMember.Of(attacker), _factionMember);
             if (IsUnconscious && knockout) return; // no finishing blow from a brawl opponent
-            float defense = _playerStats != null ? _playerStats.Defense : 0f;
+            float defense = _playerStats != null ? DamageMath.DefenseAgainst(_playerStats.Defense, type) : 0f;
             float effective = DamageMath.Mitigate(amount, defense, _config != null ? _config.minDamageFraction : 0f);
             ApplyHealthLoss(effective);
-            GameLog.Info(TAG, $"Player took {effective:F0} damage (raw {amount:F0} - def {defense:F0}) — HP: {CurrentHealth:F0}/{MaxHealth:F0}");
+            GameLog.Info(TAG, $"Player took {effective:F0} damage (raw {amount:F0} {type?.ToString() ?? "untyped"} - def {defense:F0}) — HP: {CurrentHealth:F0}/{MaxHealth:F0}");
             FinishDamage(knockout);
         }
 
         /// <summary>
         /// Environmental damage that ignores Defense (fall damage, <c>PlayerFallDamage</c>). Unknown source: lethal at zero
-        /// health, never a knockout. Same hurt sound / health event / death path as <see cref="TakeDamage(float, GameObject)"/>.
+        /// health, never a knockout. Same hurt sound / health event / death path as <see cref="TakeDamage(float, GameObject, DamageType)"/>.
         /// </summary>
         public void TakeUnmitigatedDamage(float amount)
         {

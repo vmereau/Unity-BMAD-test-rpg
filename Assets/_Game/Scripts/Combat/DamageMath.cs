@@ -16,6 +16,13 @@ namespace Game.Combat
             Mathf.Max(0f, weaponDamage + Mathf.Max(0, scalingStatValue));
 
         /// <summary>
+        /// The defence a blow is mitigated by (spec-damage-type-defense): the value for its <paramref name="type"/>, or the
+        /// lowest of the three for a blow of unknown type (null).
+        /// </summary>
+        public static float DefenseAgainst(DamageDefense defense, DamageType? type) =>
+            type.HasValue ? defense.Get(type.Value) : defense.Lowest;
+
+        /// <summary>
         /// Damage taken after armor: <c>max(raw − armor, raw × minFraction)</c>, never below 1 for a positive hit.
         /// The fraction floor keeps late-game trash able to scratch the player and keeps bosses killable.
         /// </summary>

@@ -29,7 +29,10 @@ MonoBehaviour:
   dexterityBonus: 0
   enduranceBonus: 0
   intelligenceBonus: 0
-  defenseBonus: 6
+  defense:
+    slash: 6
+    blunt: 6
+    pierce: 6
   offhandArmPose: 2
   blockStaminaCost: 12
   perfectBlockWindow: 0.2

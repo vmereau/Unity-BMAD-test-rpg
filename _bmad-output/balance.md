@@ -16,15 +16,17 @@
 | Player raw arrow | `bow damage + DEX` | `PlayerCombat.ComputeRangedDamage` |
 | Sneak attack | raw × 2 on an unaware target | `CombatConfigSO.sneakAttackDamageMultiplier` |
 | AI raw | `Entity.AttackDamage + wielded weapon damage` | `EntityBrain` |
-| Damage taken | `max(raw − armor, raw × 10 %)`, min 1 | `DamageMath.Mitigate`, `CombatConfigSO.minDamageFraction` |
-| Player armor | sum of worn `defenseBonus` | `PlayerStats.Defense` |
-| Creature armor | `Entity._armor` | `EntityHealth` |
+| Damage taken | `max(raw − armor[type], raw × 10 %)`, min 1 | `DamageMath.Mitigate` / `DefenseAgainst`, `CombatConfigSO.minDamageFraction` |
+| Player armor | sum of worn `defense` (slash / blunt / pierce) | `PlayerStats.Defense` |
+| Creature armor | `Entity._defense` (slash / blunt / pierce) | `EntityHealth` |
 | Kill XP | `level × 10` (`_xpOnKill` −1); an explicit value ≥ 0 overrides | `Entity.XpOnKill` |
 | Level curve | cumulative `100·n(n+1)/2` → 100, 300, 600, 1000, 1500 … 46 500 (30 levels) | `ProgressionConfig.xpPerLevel` |
 | Per level-up | +10 max HP, +10 LP | `ProgressionConfig` |
 
 Weapons choose their stat with `WeaponSO.scalingStat` (swords / axes / two-handed: Strength, bows: Dexterity).
 The armor floor (10 %) is what keeps late trash harmless but not zero, and bosses killable even with low damage.
+Armor is per damage type (spec-damage-type-defense): a hit meets the value for its type (sword / axe Slash, fists Blunt,
+arrows Pierce). Every value below is the same for all three types; the Armor and Defense columns give that one number.
 
 ## Player baseline
 

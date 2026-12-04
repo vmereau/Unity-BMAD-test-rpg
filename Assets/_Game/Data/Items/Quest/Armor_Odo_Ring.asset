@@ -28,5 +28,8 @@ MonoBehaviour:
   dexterityBonus: 0
   enduranceBonus: 0
   intelligenceBonus: 0
-  defenseBonus: 1
+  defense:
+    slash: 1
+    blunt: 1
+    pierce: 1
   slot: 3

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Combat;
 using Game.Core;
 using Game.Player;
 using UnityEngine;
@@ -227,7 +228,8 @@ namespace Game.Inventory
         private void RecomputeAndApplyBonuses()
         {
             if (_playerStats == null) return;
-            int str = 0, dex = 0, end = 0, intl = 0, def = 0;
+            int str = 0, dex = 0, end = 0, intl = 0;
+            DamageDefense def = default;
             foreach (var item in _equipped.Values)
             {
                 if (item is not EquipableItemSO eq) continue;
@@ -235,7 +237,7 @@ namespace Game.Inventory
                 dex += eq.dexterityBonus;
                 end += eq.enduranceBonus;
                 intl += eq.intelligenceBonus;
-                def += eq.defenseBonus;
+                def += eq.defense;
             }
             _playerStats.ApplyEquipmentBonuses(str, dex, end, intl, def);
         }

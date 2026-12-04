@@ -28,7 +28,10 @@ MonoBehaviour:
   dexterityBonus: 0
   enduranceBonus: 0
   intelligenceBonus: 0
-  defenseBonus: 0
+  defense:
+    slash: 0
+    blunt: 0
+    pierce: 0
   archetype: {fileID: 11400000, guid: fc2dbd72d1523f6469137c51246c5a15, type: 2}
   damageBonus: 16
   scalingStat: 0

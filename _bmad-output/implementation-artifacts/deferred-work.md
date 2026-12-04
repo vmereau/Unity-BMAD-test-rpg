@@ -2046,7 +2046,7 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 
 ## From spec-combat-hit-effects (2026-12-04, scoped out with the user)
 
-- **Damage types in armour / defence / damage maths (next spec, user-requested)** — `DamageType` (Blunt / Slash / Pierce)
+- [Done: spec-damage-type-defense — same formula, per-type values, all uniform for now] **Damage types in armour / defence / damage maths (next spec, user-requested)** — `DamageType` (Blunt / Slash / Pierce)
   exists on `WeaponArchetypeSO`, `WeaponHitbox` and arrows but only shapes the hit effect. Armour (`ArmorSO`, shields,
   `Entity.Armor`), `DamageMath.Mitigate` and the defence stat should resist / take each type differently.
 - **Blood on the blade** — a sword that lands slash hits gets stained (material blend on the `_Visual`), cleaned on
@@ -2084,3 +2084,13 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 - **Arrows have no hit-stop** — out of scope by decision (melee only). If wanted: victim-only freeze + the hit-taken kick.
 - **Attack-speed stat** — the hit-stop clock covers freezes only; an Animator speed ≠ 1 from a stat would still desync the
   scripted steps (`AttackStep` on seconds) and the watchdog. Use normalized clip time then.
+
+## From spec-damage-type-defense (2026-12-04 review)
+
+- **Weapon without an archetype hits as Blunt.** `PlayerCombat` / `NpcArmament.ApplyMode` set the hitbox `DamageType` from
+  `WeaponSO.archetype`; a null archetype keeps the hitbox's serialized default (Blunt) or the previous weapon's type. It
+  only shaped the hit effect before; it now picks the defence the blow meets. No shipped weapon lacks an archetype —
+  warn or fall back explicitly if one ever does.
+- **`StatType.Defense` reads the lowest type.** `PlayerStats.GetStat(Defense)` = `Defense.Lowest`, which feeds stat
+  requirements, `StatFact` and dialogue conditions. No data uses it today; once armour types differ, decide whether a
+  "Defense ≥ N" gate should check one type, the lowest, or be retired.

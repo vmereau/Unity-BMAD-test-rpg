@@ -351,7 +351,7 @@ namespace Game.AI
                         targetComponent.TryGetComponent(out ISneakAttackTarget victim))
                         victim.NotifyHitBy(gameObject);
                     bool wasUnconscious = target.IsUnconscious;
-                    target.TakeDamage(CurrentDamage, gameObject);
+                    target.TakeDamage(CurrentDamage, gameObject, contact.DamageType);
                     // This blow knocked the target out: the brain may rob it (spec-knockout-gold-looting).
                     if (!wasUnconscious && target.IsUnconscious && target is Component knockedOut)
                         _knockedOutVictim = FactionMember.Of(knockedOut.gameObject);

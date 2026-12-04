@@ -14,7 +14,7 @@ namespace Game.AI
     /// comes from <c>SMB_BowAimState</c> (through <see cref="EntityAnimationEventReceiver"/>) or a watchdog, the arrow
     /// leaves <see cref="CombatStyleSO.aimTime"/> after it (the tell), then the bow is held up briefly for the release clip
     /// and lowered. Arrows are <see cref="ArrowProjectile"/>s owned by this shooter: faction-filtered like melee hits,
-    /// <c>TryReceiveHit</c> → <c>TakeDamage(amount, shooter)</c> on <c>NotBlocked</c>, stance, <c>NotifyHitBy</c>.
+    /// <c>TryReceiveHit</c> → <c>TakeDamage(amount, shooter, Pierce)</c> on <c>NotBlocked</c>, stance, <c>NotifyHitBy</c>.
     /// One arrow (the bow's ammo item) leaves the inventory per shot. Also the <see cref="IBowAimSource"/> of the NPC's
     /// <see cref="BowAimCorrection"/>.
     /// </summary>
@@ -283,7 +283,7 @@ namespace Game.AI
                 case HitResult.NotBlocked:
                     if (target is Component victimComponent && victimComponent.TryGetComponent(out ISneakAttackTarget victim))
                         victim.NotifyHitBy(gameObject);
-                    target.TakeDamage(damage, gameObject);
+                    target.TakeDamage(damage, gameObject, DamageType.Pierce);
                     GameLog.Info(TAG, $"{gameObject.name}'s arrow hit at {point} ({damage} dmg)");
                     if (!target.IsDead && !target.IsUnconscious && target is Component stanceComponent
                         && stanceComponent.TryGetComponent(out IStanceTarget stanceTarget))

@@ -144,7 +144,11 @@ namespace Game.UI
             _dexterityLabel.SetText($"DEX: {_playerStats.Dexterity}");
             _enduranceLabel.SetText($"END: {_playerStats.Endurance}");
             _intelligenceLabel.SetText($"INT: {_playerStats.Intelligence}");
-            _defenseLabel.SetText($"DEF: {_playerStats.Defense}");
+            _defenseLabel.SetText(FormatDefense(_playerStats.Defense));
         }
+
+        /// <summary>Defence per damage type on one line: <c>DEF: S8 B8 P8</c> (Slash / Blunt / Pierce — spec-damage-type-defense).</summary>
+        public static string FormatDefense(DamageDefense defense) =>
+            $"DEF: S{defense.slash} B{defense.blunt} P{defense.pierce}";
     }
 }

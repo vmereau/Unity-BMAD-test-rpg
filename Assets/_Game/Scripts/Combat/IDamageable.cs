@@ -16,14 +16,18 @@ namespace Game.Combat
         /// </summary>
         bool IsUnconscious { get; }
 
-        /// <summary>Damage from an unknown source — always lethal at 0 HP.</summary>
+        /// <summary>
+        /// Damage from an unknown source and of unknown type — mitigated by the victim's lowest defence
+        /// (<see cref="DamageDefense.Lowest"/>), always lethal at 0 HP.
+        /// </summary>
         void TakeDamage(float amount);
 
         /// <summary>
-        /// Damage from <paramref name="attacker"/>. The victim decides whether a blow reaching 0 HP kills or knocks out
-        /// (<see cref="KnockoutRules"/>). Null attacker = <see cref="TakeDamage(float)"/>.
+        /// Raw damage of <paramref name="type"/> from <paramref name="attacker"/>, mitigated by the victim's defence against
+        /// that type (spec-damage-type-defense). The victim decides whether a blow reaching 0 HP kills or knocks out
+        /// (<see cref="KnockoutRules"/>); a null attacker is lethal like <see cref="TakeDamage(float)"/>.
         /// </summary>
-        void TakeDamage(float amount, GameObject attacker);
+        void TakeDamage(float amount, GameObject attacker, DamageType type);
 
         HitResult TryReceiveHit(GameObject attacker);
     }

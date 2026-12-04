@@ -9,7 +9,7 @@
 
 ## Unconscious
 
-- **Who decides:** the victim. Hits go through `IDamageable.TakeDamage(amount, attacker)` (`PlayerCombat.ResolveHit`,
+- **Who decides:** the victim. Hits go through `IDamageable.TakeDamage(amount, attacker, damageType)` (`PlayerCombat.ResolveHit`,
   `EntityMeleeAttacker.HandleHit`); `TakeDamage(amount)` = unknown source = lethal. A 0-HP blow is a **knockout** when
   `FactionMember.IsKnockoutPair(attacker, victim)`: both `IsHumanoid` (`IsPlayer` or `Entity is NPCEntity`) and not
   `FactionSO.AreHostile` (pure rule `Game.Combat.KnockoutRules`, `KnockoutRulesTests`). Monsters / hostiles / unknown

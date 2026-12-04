@@ -115,7 +115,7 @@ namespace Tests.EditMode
         {
             var a = CreateSO<ArmorSO>();
             a.slot          = slot;
-            a.defenseBonus  = defBonus;
+            a.defense       = DamageDefense.Uniform(defBonus);
             a.enduranceBonus = endBonus;
             return a;
         }
@@ -141,7 +141,7 @@ namespace Tests.EditMode
         {
             var ps = CreatePlayerStats(CreateProgConfig(baseStr: 5));
 
-            ps.ApplyEquipmentBonuses(str: 2, dex: 0, end: 0, intl: 0, def: 0);
+            ps.ApplyEquipmentBonuses(str: 2, dex: 0, end: 0, intl: 0, def: default);
 
             Assert.AreEqual(5 + 2, ps.Strength, "Effective Strength should be base + equipment bonus");
         }
@@ -151,9 +151,10 @@ namespace Tests.EditMode
         {
             var ps = CreatePlayerStats();
 
-            ps.ApplyEquipmentBonuses(str: 0, dex: 0, end: 0, intl: 0, def: 5);
+            ps.ApplyEquipmentBonuses(str: 0, dex: 0, end: 0, intl: 0, def: DamageDefense.Uniform(5));
 
-            Assert.AreEqual(5, ps.Defense, "Defense should equal the equipment bonus");
+            Assert.AreEqual(DamageDefense.Uniform(5), ps.Defense, "Defense should equal the equipment bonus");
+            Assert.AreEqual(5, ps.GetStat(StatType.Defense), "StatType.Defense reads the lowest value");
         }
 
         [Test]
@@ -161,7 +162,7 @@ namespace Tests.EditMode
         {
             var config = CreateProgConfig(baseStr: 5);
             var ps = CreatePlayerStats(config);
-            ps.ApplyEquipmentBonuses(str: 2, dex: 0, end: 0, intl: 0, def: 0);
+            ps.ApplyEquipmentBonuses(str: 2, dex: 0, end: 0, intl: 0, def: default);
 
             ps.UpgradeStat(StatType.Strength, 3);
 
@@ -178,7 +179,7 @@ namespace Tests.EditMode
             evt.AddListener(_ => raised = true);
             var ps = CreatePlayerStats(onStatsChanged: evt);
 
-            ps.ApplyEquipmentBonuses(0, 0, 0, 0, 0);
+            ps.ApplyEquipmentBonuses(0, 0, 0, 0, default);
 
             Assert.IsTrue(raised, "_onStatsChanged should be raised by ApplyEquipmentBonuses");
         }
@@ -187,7 +188,7 @@ namespace Tests.EditMode
         public void TakeDamage_ReducedByDefense()
         {
             var ps = CreatePlayerStats();
-            ps.ApplyEquipmentBonuses(str: 0, dex: 0, end: 0, intl: 0, def: 4);
+            ps.ApplyEquipmentBonuses(str: 0, dex: 0, end: 0, intl: 0, def: DamageDefense.Uniform(4));
             var config = CreateCombatConfig(baseHealth: 100f);
             var ph = CreatePlayerHealth(config, ps);
 
@@ -197,11 +198,57 @@ namespace Tests.EditMode
                 "HP should be reduced by max(raw - defense, raw * floor)");
         }
 
+        // spec-damage-type-defense: a hit is mitigated by the defence against its type.
+        [TestCase(DamageType.Slash, 100f - 10f)]  // 20 - 10
+        [TestCase(DamageType.Blunt, 100f - 18f)]  // 20 - 2
+        [TestCase(DamageType.Pierce, 100f - 20f)] // 20 - 0
+        public void TakeDamage_Typed_UsesDefenseForThatType(DamageType type, float expectedHealth)
+        {
+            var ps = CreatePlayerStats();
+            ps.ApplyEquipmentBonuses(str: 0, dex: 0, end: 0, intl: 0, def: new DamageDefense(slash: 10, blunt: 2, pierce: 0));
+            var ph = CreatePlayerHealth(CreateCombatConfig(baseHealth: 100f), ps);
+
+            ph.TakeDamage(20f, null, type);
+
+            Assert.AreEqual(expectedHealth, ph.CurrentHealth, 0.001f);
+        }
+
+        [Test]
+        public void TakeDamage_Untyped_UsesLowestDefense()
+        {
+            var ps = CreatePlayerStats();
+            ps.ApplyEquipmentBonuses(str: 0, dex: 0, end: 0, intl: 0, def: new DamageDefense(slash: 10, blunt: 6, pierce: 4));
+            var ph = CreatePlayerHealth(CreateCombatConfig(baseHealth: 100f), ps);
+
+            ph.TakeDamage(20f);
+
+            Assert.AreEqual(100f - 16f, ph.CurrentHealth, 0.001f, "Unknown-type damage meets the weakest defence (pierce 4)");
+        }
+
+        [Test]
+        public void RecomputeBonuses_SumsDefensePerType()
+        {
+            var ps = CreatePlayerStats();
+            var (eq, inv) = CreateEquipmentSystem(ps);
+            var helmet = CreateArmor(EquipmentSlot.Helmet);
+            helmet.defense = new DamageDefense(slash: 3, blunt: 1, pierce: 0);
+            var body = CreateArmor(EquipmentSlot.Armor);
+            body.defense = new DamageDefense(slash: 5, blunt: 2, pierce: 7);
+            inv.AddItem(helmet);
+            inv.AddItem(body);
+
+            eq.Equip(0);
+            eq.Equip(0);
+
+            Assert.AreEqual(new DamageDefense(slash: 8, blunt: 3, pierce: 7), ps.Defense);
+            Assert.AreEqual(3, ps.GetStat(StatType.Defense), "StatType.Defense reads the lowest value");
+        }
+
         [Test]
         public void TakeDamage_MinimumOneDamage()
         {
             var ps = CreatePlayerStats();
-            ps.ApplyEquipmentBonuses(str: 0, dex: 0, end: 0, intl: 0, def: 10);
+            ps.ApplyEquipmentBonuses(str: 0, dex: 0, end: 0, intl: 0, def: DamageDefense.Uniform(10));
             var config = CreateCombatConfig(baseHealth: 100f);
             var ph = CreatePlayerHealth(config, ps);
 
@@ -238,7 +285,7 @@ namespace Tests.EditMode
             eq.Equip(0); // helmet (sword now gone from inv, helmet at index 0)
 
             Assert.AreEqual(5 + 2, ps.Strength, "Strength should include weapon strengthBonus");
-            Assert.AreEqual(3, ps.Defense, "Defense should equal armor defenseBonus");
+            Assert.AreEqual(DamageDefense.Uniform(3), ps.Defense, "Defense should equal the armor's defense");
         }
 
         [Test]

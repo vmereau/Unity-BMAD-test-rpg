@@ -40,7 +40,7 @@ namespace Tests.EditMode
         {
             public bool IsDead { get; set; }
             public void TakeDamage(float amount) { }
-            public void TakeDamage(float amount, GameObject attacker) { }
+            public void TakeDamage(float amount, GameObject attacker, DamageType type) { }
             public bool IsUnconscious => false;
             public HitResult TryReceiveHit(GameObject attacker) => HitResult.NotBlocked;
         }

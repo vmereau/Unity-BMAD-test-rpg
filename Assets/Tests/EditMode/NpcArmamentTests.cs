@@ -158,6 +158,31 @@ namespace Tests.EditMode
             return shield;
         }
 
+        // spec-damage-type-defense: a held shield adds its per-type defence to Entity.Defense, none in a fists fight.
+        [Test]
+        public void ShieldDefense_ShieldEquipped_IsItsDefense()
+        {
+            ShieldSO shield = Shield();
+            shield.defense = new Game.Combat.DamageDefense(slash: 6, blunt: 4, pierce: 2);
+            GiveAndEquip(shield);
+
+            Assert.AreEqual(new Game.Combat.DamageDefense(slash: 6, blunt: 4, pierce: 2), _armament.ShieldDefense);
+        }
+
+        [Test]
+        public void ShieldDefense_FistsFight_IsZero()
+        {
+            ShieldSO shield = Shield();
+            shield.defense = Game.Combat.DamageDefense.Uniform(6);
+            GiveAndEquip(shield);
+            Set(_armament, "_fistsRequested", true);
+
+            Assert.IsTrue(_armament.ShieldDefense.IsZero);
+        }
+
+        [Test]
+        public void ShieldDefense_NoShield_IsZero() => Assert.IsTrue(_armament.ShieldDefense.IsZero);
+
         // Re-equipping a shield in EditMode builds its placeholder visual (Destroy + renderer.material: edit-mode-only errors).
         private static void ExpectShieldPlaceholderError()
         {

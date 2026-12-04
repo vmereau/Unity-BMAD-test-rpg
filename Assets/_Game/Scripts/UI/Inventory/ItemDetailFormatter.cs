@@ -53,7 +53,9 @@ namespace Game.UI
         private const string LABEL_DEXTERITY = "Dexterity";
         private const string LABEL_ENDURANCE = "Endurance";
         private const string LABEL_INTELLIGENCE = "Intelligence";
-        private const string LABEL_DEFENSE = "Defense";
+        private const string LABEL_SLASH_DEFENSE = "Slash Defense";
+        private const string LABEL_BLUNT_DEFENSE = "Blunt Defense";
+        private const string LABEL_PIERCE_DEFENSE = "Pierce Defense";
         private const string LABEL_CONSUMABLE = "Consumable";
         private const string LABEL_REUSABLE = "Reusable";
         private const string LABEL_STACK = "Stack";
@@ -147,7 +149,10 @@ namespace Game.UI
                 AddBonus(into, LABEL_DEXTERITY, equipable.dexterityBonus);
                 AddBonus(into, LABEL_ENDURANCE, equipable.enduranceBonus);
                 AddBonus(into, LABEL_INTELLIGENCE, equipable.intelligenceBonus);
-                AddBonus(into, LABEL_DEFENSE, equipable.defenseBonus);
+                // One line per damage type (spec-damage-type-defense), zeros omitted like every bonus.
+                AddBonus(into, LABEL_SLASH_DEFENSE, equipable.defense.slash);
+                AddBonus(into, LABEL_BLUNT_DEFENSE, equipable.defense.blunt);
+                AddBonus(into, LABEL_PIERCE_DEFENSE, equipable.defense.pierce);
             }
 
             if (item is UsableItemSO usable)

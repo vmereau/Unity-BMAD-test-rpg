@@ -181,27 +181,32 @@ namespace Game.AI
         /// <summary>
         /// Applies damage from an unknown source — lethal at zero health. Ignored if the entity is already dead.
         /// </summary>
-        public void TakeDamage(float amount) => TakeDamage(amount, null);
+        public void TakeDamage(float amount) => ApplyDamage(amount, null, null);
 
         /// <summary>
         /// Applies damage from <paramref name="attacker"/>. At zero health a non-hostile humanoid attacker knocks a
         /// humanoid out instead of killing it (<see cref="FactionMember.IsKnockoutPair"/>); its hits on an unconscious
         /// entity are ignored, any other hit still lands (and can kill). Ignored if the entity is already dead.
         /// </summary>
-        public void TakeDamage(float amount, GameObject attacker)
+        public void TakeDamage(float amount, GameObject attacker, DamageType type) => ApplyDamage(amount, attacker, type);
+
+        /// <summary>Shared damage path; a null <paramref name="type"/> (unknown source) is mitigated by the lowest defence.</summary>
+        private void ApplyDamage(float amount, GameObject attacker, DamageType? type)
         {
             if (IsDead) return;
             FactionMember by = FactionMember.Of(attacker);
             bool knockout = _combatConfig != null && FactionMember.IsKnockoutPair(by, _factionMember);
             if (IsUnconscious && knockout) return; // no finishing blow from a brawl opponent
 
-            // An equipped shield adds its defenseBonus (spec-shield-offhand-blocking); body armor stays in Entity.Armor.
-            float armor = _persistentID.Entity.Armor + (_armament != null ? _armament.ShieldArmorBonus : 0f);
+            // Entity defence + a shield in hand (spec-shield-offhand-blocking), per damage type (spec-damage-type-defense).
+            // Worn body armor isn't counted: Entity.Defense already stands for it.
+            DamageDefense defense = _persistentID.Entity.Defense + (_armament != null ? _armament.ShieldDefense : default);
+            float armor = DamageMath.DefenseAgainst(defense, type);
             float effective = DamageMath.Mitigate(amount, armor, _combatConfig != null ? _combatConfig.minDamageFraction : 0f);
             if (effective > 0f && by != null && by.IsPlayer) _playerDamaged = true;
             CurrentHealth -= effective;
             CurrentHealth = Mathf.Max(CurrentHealth, 0f);
-            GameLog.Info(TAG, $"{gameObject.name} took {effective:F1} damage (raw {amount:F1} - armor {armor:F0}) — HP: {CurrentHealth:F0}/{MaxHealth:F0}");
+            GameLog.Info(TAG, $"{gameObject.name} took {effective:F1} damage (raw {amount:F1} {type?.ToString() ?? "untyped"} - armor {armor:F0}) — HP: {CurrentHealth:F0}/{MaxHealth:F0}");
             HealthChanged?.Invoke(CurrentHealth, MaxHealth);
 
             if (CurrentHealth <= 0f)
