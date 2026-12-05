@@ -2124,3 +2124,15 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   grace expiry triggers the next catch directly instead of waiting for the meter to refill, how several owners of
   the same area share the watch (open incident), and interaction with the routine / sleep / hours window ending.
   See `Scripts/AI/PERCEPTION.md` → Trespass.
+
+## From user note (2026-12-05) — door focus stolen by interactables behind it
+
+- **A closed door doesn't block focus on what is behind it.** Looking at a closed door, the focus can jump to an
+  interactable just behind it (item pickup, NPC talk…), so the player struggles to get the door's "Open" prompt.
+  Notable at the docks warehouse manager's room door. Likely cause (to confirm): `InteractionSystem`'s sphere cast
+  on `_raycastMask` collects every candidate in reach and keeps the smallest angle to the screen-centre ray, and the
+  occlusion probe only uses `_occlusionMask` (Default) — Interactable-layer objects, closed doors included, never
+  occlude others (`Scripts/World/INTERACTION.md` → Occlusion). Wanted: when the player looks at a closed door, only
+  the door can be focused — the door stops the scan (e.g. a closed door occludes candidates behind it, or the
+  occlusion probe also treats closed `DoorInteractable` colliders as blockers, ignoring the candidate itself). An
+  open door should not block. Check the name-tag cast too, and containers in the same situation.
