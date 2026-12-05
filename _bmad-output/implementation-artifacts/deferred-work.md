@@ -2111,3 +2111,16 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   with `blendDistance` 1.2 m the cellar's −1 exposure reaches a camera less than ~1 m above the warehouse hall floor or
   just outside the dock door, and the blend happens where the camera (3–4 m behind the player) crosses the boxes. Not
   seen in the approved captures; if it shows in play, set the camera's Volume trigger to the player or shrink the boxes.
+
+## From user note (2026-12-05) — trespass scold follow-up
+
+- **Owner keeps watch after a trespass scold.** Today the owner who scolds a trespasser (`RespondToTrespasser` →
+  Pursuing / `TheftKind.Trespass`, scold dialogue, `area.StartGrace(trespassGraceDuration)` on close) ends the pursuit
+  and goes back to its routine right after the scold. Wanted: after the scold the owner stays on the player — follows
+  them and tries to keep them in sight — until either the player leaves the restricted area (→ resume routine, like
+  `ShouldStopTrespassChase` today) or the grace period runs out with the player still inside (→ next scold, or the
+  brawl once `area.ShouldFightTrespasser` is met by the area's `_warningsBeforeFight`). Points to settle in the spec:
+  a "watching" state (follow distance, face the player, lose-sight behaviour — re-search or give up), whether the
+  grace expiry triggers the next catch directly instead of waiting for the meter to refill, how several owners of
+  the same area share the watch (open incident), and interaction with the routine / sleep / hours window ending.
+  See `Scripts/AI/PERCEPTION.md` → Trespass.
