@@ -2111,3 +2111,28 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   with `blendDistance` 1.2 m the cellar's −1 exposure reaches a camera less than ~1 m above the warehouse hall floor or
   just outside the dock door, and the blend happens where the camera (3–4 m behind the player) crosses the boxes. Not
   seen in the approved captures; if it shows in play, set the camera's Volume trigger to the player or shrink the boxes.
+
+## From user note (2026-12-05) — trespass scold follow-up
+
+- **Owner keeps watch after a trespass scold.** Today the owner who scolds a trespasser (`RespondToTrespasser` →
+  Pursuing / `TheftKind.Trespass`, scold dialogue, `area.StartGrace(trespassGraceDuration)` on close) ends the pursuit
+  and goes back to its routine right after the scold. Wanted: after the scold the owner stays on the player — follows
+  them and tries to keep them in sight — until either the player leaves the restricted area (→ resume routine, like
+  `ShouldStopTrespassChase` today) or the grace period runs out with the player still inside (→ next scold, or the
+  brawl once `area.ShouldFightTrespasser` is met by the area's `_warningsBeforeFight`). Points to settle in the spec:
+  a "watching" state (follow distance, face the player, lose-sight behaviour — re-search or give up), whether the
+  grace expiry triggers the next catch directly instead of waiting for the meter to refill, how several owners of
+  the same area share the watch (open incident), and interaction with the routine / sleep / hours window ending.
+  See `Scripts/AI/PERCEPTION.md` → Trespass.
+
+## From user note (2026-12-05) — door focus stolen by interactables behind it
+
+- **A closed door doesn't block focus on what is behind it.** Looking at a closed door, the focus can jump to an
+  interactable just behind it (item pickup, NPC talk…), so the player struggles to get the door's "Open" prompt.
+  Notable at the docks warehouse manager's room door. Likely cause (to confirm): `InteractionSystem`'s sphere cast
+  on `_raycastMask` collects every candidate in reach and keeps the smallest angle to the screen-centre ray, and the
+  occlusion probe only uses `_occlusionMask` (Default) — Interactable-layer objects, closed doors included, never
+  occlude others (`Scripts/World/INTERACTION.md` → Occlusion). Wanted: when the player looks at a closed door, only
+  the door can be focused — the door stops the scan (e.g. a closed door occludes candidates behind it, or the
+  occlusion probe also treats closed `DoorInteractable` colliders as blockers, ignoring the candidate itself). An
+  open door should not block. Check the name-tag cast too, and containers in the same situation.
