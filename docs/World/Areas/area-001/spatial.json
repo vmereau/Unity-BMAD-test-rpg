@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "doc": "docs/World/Areas/area-001/spatial-design.md",
+  "notes": "Data for Tools/World/area_views.py. x/z are world coordinates. 'y' is an absolute height; 'eye' and 'above' are metres above the ground at that point. status: exists | planned | candidate | rejected. 'clear' (vistas) is the radius in metres of the tree clearing the vista assumes around the viewer (default 8). 'clear' on a sightline is the same, measured from its 'from' end.",
+  "landmarks": [
+    {
+      "id": "L1",
+      "name": "Fort tower",
+      "x": 0.8,
+      "z": -31,
+      "y": 26.6,
+      "tier": "primary",
+      "status": "exists"
+    },
+    {
+      "id": "L2",
+      "name": "Ruins arch and tower",
+      "x": 127,
+      "z": 148,
+      "y": 53,
+      "tier": "primary",
+      "status": "exists"
+    },
+    {
+      "id": "L3",
+      "name": "East waterfall (river source)",
+      "x": 410,
+      "z": 74,
+      "y": 30,
+      "tier": "primary",
+      "status": "candidate"
+    },
+    {
+      "id": "L4",
+      "name": "Hunter's fire (night)",
+      "x": -24,
+      "z": 109.2,
+      "above": 1,
+      "tier": "night",
+      "status": "exists"
+    },
+    {
+      "id": "L5",
+      "name": "Warehouse roof",
+      "x": 15,
+      "z": 52,
+      "above": 8,
+      "tier": "secondary",
+      "status": "exists"
+    },
+    {
+      "id": "L6",
+      "name": "Gang house chimney",
+      "x": 43.5,
+      "z": 53.5,
+      "y": 7.45,
+      "tier": "secondary",
+      "status": "exists"
+    },
+    {
+      "id": "L7",
+      "name": "Old watchtower, NW plateau",
+      "x": -334,
+      "z": 218,
+      "above": 20,
+      "tier": "secondary",
+      "status": "candidate"
+    },
+    {
+      "id": "L8",
+      "name": "Quarry rim lookout",
+      "x": 210,
+      "z": -70,
+      "above": 12,
+      "tier": "secondary",
+      "status": "candidate"
+    }
+  ],
+  "vistas": [
+    {
+      "id": "V1",
+      "name": "Ruins lip",
+      "x": 106,
+      "z": 136,
+      "eye": 1.7,
+      "status": "candidate",
+      "order": "first",
+      "reveals": [
+        "Camp square",
+        "Player's hut",
+        "Fort tower",
+        "Fight pit",
+        "Docks",
+        "Gang house",
+        "East waterfall (river source)"
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Quarry rim lookout",
+      "x": 210,
+      "z": -70,
+      "eye": 11.7,
+      "status": "candidate",
+      "order": "work day",
+      "reveals": [
+        "Camp square",
+        "Fort tower",
+        "Lake",
+        "Hunter's fire (night)",
+        "Tithe barn",
+        "Ruins arch and tower"
+      ],
+      "clear": 30
+    },
+    {
+      "id": "V3",
+      "name": "Fort tower top",
+      "x": 0.8,
+      "z": -31,
+      "eye": 16.6,
+      "status": "candidate",
+      "order": "last",
+      "reveals": [
+        "Camp square",
+        "Lake",
+        "Hunter's fire (night)",
+        "Docks",
+        "Tithe barn",
+        "Ruins arch and tower"
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Old watchtower, NW plateau",
+      "x": -334,
+      "z": 218,
+      "eye": 13.7,
+      "status": "candidate",
+      "order": "wilderness",
+      "reveals": [
+        "Fort tower",
+        "Ruins arch and tower",
+        "Lake",
+        "Docks",
+        "Gang house"
+      ],
+      "clear": 30
+    },
+    {
+      "id": "V5",
+      "name": "SW highland",
+      "x": -362,
+      "z": -122,
+      "eye": 1.7,
+      "status": "rejected",
+      "order": "-",
+      "reveals": [
+        "Fort tower",
+        "Camp square"
+      ]
+    }
+  ],
+  "overlooks": [
+    {
+      "id": "O1",
+      "name": "Gang house balcony",
+      "x": 45,
+      "z": 56,
+      "eye": 4,
+      "status": "exists"
+    },
+    {
+      "id": "O2",
+      "name": "Boss overlook over the pit",
+      "x": 45.5,
+      "z": 12.5,
+      "y": 6.35,
+      "status": "exists"
+    },
+    {
+      "id": "O3",
+      "name": "Fort north rim",
+      "x": 14,
+      "z": -38,
+      "eye": 1.7,
+      "status": "exists"
+    },
+    {
+      "id": "O4",
+      "name": "Mafia viewing decks",
+      "x": 43.1,
+      "z": 21.8,
+      "y": 6.35,
+      "status": "exists"
+    }
+  ],
+  "targets": [
+    {
+      "name": "Camp square",
+      "x": 1.5,
+      "z": 25,
+      "above": 2
+    },
+    {
+      "name": "Player's hut",
+      "x": -0.5,
+      "z": 48,
+      "above": 2.5
+    },
+    {
+      "name": "Fight pit",
+      "x": 52.5,
+      "z": 24,
+      "above": 0.5
+    },
+    {
+      "name": "Docks",
+      "x": 1,
+      "z": 66,
+      "above": 0.5
+    },
+    {
+      "name": "Gang house",
+      "x": 43.5,
+      "z": 53.5,
+      "above": 5
+    },
+    {
+      "name": "Lake",
+      "x": 104,
+      "z": 45,
+      "above": 0.5
+    },
+    {
+      "name": "Tithe barn",
+      "x": 1,
+      "z": -84,
+      "above": 6
+    },
+    {
+      "name": "Arrival gate",
+      "x": -38.4,
+      "z": 36.3,
+      "above": 5
+    },
+    {
+      "name": "Quarry floor",
+      "x": 226,
+      "z": -96,
+      "above": 1
+    },
+    {
+      "name": "Ruins 2",
+      "x": 272,
+      "z": -147,
+      "above": 3
+    },
+    {
+      "name": "Hunting camp",
+      "x": 32,
+      "z": 222,
+      "above": 1
+    },
+    {
+      "name": "Wood camp",
+      "x": -224,
+      "z": -8,
+      "above": 2
+    },
+    {
+      "name": "West pass",
+      "x": -400,
+      "z": 90,
+      "above": 2
+    }
+  ],
+  "sightlines": [
+    {
+      "id": "S1",
+      "from": [
+        15,
+        28
+      ],
+      "eye": 1.7,
+      "to": "Ruins arch and tower",
+      "status": "exists",
+      "why": "The ruins ridge must read from the tents (layout note)."
+    },
+    {
+      "id": "S2",
+      "from": [
+        1.5,
+        25
+      ],
+      "eye": 1.7,
+      "to": "Arrival gate",
+      "status": "exists",
+      "why": "Camp square sight lane."
+    },
+    {
+      "id": "S3",
+      "from": [
+        -0.5,
+        46
+      ],
+      "eye": 1.7,
+      "to": "Hunter's fire (night)",
+      "status": "check",
+      "why": "Freedom across the river, seen through the broken stretch at night. Light, not geometry: the forest may hide the flame but not its glow and smoke. Measured 2026-12-07: from the hut door at (-0.5, 46) the palisade bank at x -2.8 hides it (the gap is x -1..7); from (3, 50) it shows. Decide whether the hut's back opening must frame it."
+    },
+    {
+      "id": "S3b",
+      "from": [
+        3,
+        50
+      ],
+      "eye": 1.7,
+      "to": "Hunter's fire (night)",
+      "status": "exists",
+      "why": "Through the broken stretch, a few steps east of the player's hut."
+    },
+    {
+      "id": "S4",
+      "from": [
+        1,
+        66
+      ],
+      "eye": 1.7,
+      "to": "Hunter's fire (night)",
+      "status": "exists",
+      "why": "Seen from the docks at night (layout note)."
+    },
+    {
+      "id": "S5",
+      "from": [
+        -38.4,
+        36.3
+      ],
+      "eye": 1.7,
+      "to": "Fort tower",
+      "status": "exists",
+      "why": "Arrival reveal: the road enters facing the fort."
+    },
+    {
+      "id": "S6",
+      "from": [
+        1.5,
+        25
+      ],
+      "eye": 1.7,
+      "to": "Fort tower",
+      "status": "exists",
+      "why": "The Company watches the square."
+    },
+    {
+      "id": "S7",
+      "from": [
+        1,
+        66
+      ],
+      "eye": 1.7,
+      "to": "East waterfall (river source)",
+      "status": "candidate",
+      "why": "The river's origin as an east landmark from the docks."
+    },
+    {
+      "id": "S8",
+      "from": [
+        32,
+        222
+      ],
+      "eye": 1.7,
+      "to": "Old watchtower, NW plateau",
+      "status": "candidate",
+      "why": "The hunting camp sees no landmark today. Needs a sight corridor about 60 m long cut through the forest from the camp clearing.",
+      "clear": 60
+    },
+    {
+      "id": "S9",
+      "from": [
+        -0.5,
+        46
+      ],
+      "eye": 1.7,
+      "to": "Ruins arch and tower",
+      "status": "exists",
+      "why": "Seen before reached: the first vista is visible from home."
+    }
+  ]
+}

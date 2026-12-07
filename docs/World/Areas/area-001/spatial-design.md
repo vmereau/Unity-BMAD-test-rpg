@@ -1,0 +1,285 @@
+# Area 1 — Spatial Design (landmarks, vistas, verticality, paths)
+
+> status: draft (2026-12-07) · area: area-001 · data: `spatial.json` · tool: `Tools/World/area_views.py`
+> Read with `../area-001-company-encampment.md` (what the places are) and `Assets/_Game/Scenes/STARTING_TOWN.md`
+> (where things stand). This doc decides **how the area reads as a space**: what the player sees, from where, what
+> pulls them on, and what height means. `/world:redesign-area` reads it before any site pass.
+
+![Area 1 spatial map](spatial-map.png)
+
+*Map: `python3 Tools/World/area_views.py map docs/World/Areas/area-001/spatial-map.png` (heights from the committed
+terrain, trees as dots, roads brown, palisades black). Regenerate after a terrain or `spatial.json` change.*
+
+---
+
+## Why this matters here
+
+The GDD rules out map markers, objective arrows and waypoints (*Quest Log*), and its principles are "danger is
+communicated, not blocked" and "reward exploration visibly". So **the land itself is the map**. The player finds their
+way by landmarks they can name, learns the valley from high places, and wants to reach what they have seen. That is how
+Gothic's colony worked: a small, dense valley, read from a few heights, with the Old Camp's castle always in view.
+
+---
+
+## What the terrain is today (measured 2026-12-07)
+
+Measured from `StartingTownTerrain.asset` with `area_views.py`: heights exact, trees modelled as 10 m cylinders, no
+palisades or buildings (limits: see the script's header). Confirm every vista with a camera capture in Unity.
+
+| Ground | Height (y) | Notes |
+|--------|-----------|-------|
+| Lake / river bed | −7 / −6 | Water at −2 |
+| Valley floor, camp | 0 – 8 | Camp at ≈ 0.5, hunting grounds ≈ 7 |
+| Fort plateau | 10 | 50 × 37 m, tower top eye at 26.6 |
+| NW plateau (over the hunting grounds) | 35 – 41 | (−340..−150, 170..260), forested |
+| NE ruins ridge | 35 (lip) – 55 (back) | The ruins at (127, 146); rises east towards the wall |
+| SW highland (over the wood camp) | 25 – 49 | (−370..−100, −170..−60), forested |
+| SE quarry massif | 25 (floor) – 56 (rim) | Steep outer face, goat-track notch at 50 |
+| Mountain wall | 100 – 220 | Cliff. Seals the valley |
+
+**Findings**
+
+1. **Two landmarks carry the valley, and they work.** The fort tower (L1) is seen from the camp square, the player's
+   hut, the docks, the arrival gate, the pit, the lake and the farm. The ruins on their ridge (L2) are seen from
+   10 of 13 test spots, the west pass included. Keep both silhouettes clear in every site pass.
+2. **Height costs nothing yet.** Every highland is in the same walkable region as the camp (surface slope under the
+   player's 45° limit): the ruins ridge, the plateaus and the quarry are reached by walking up a long rise. No view
+   is earned yet.
+3. **The forest hides the far highlands.** The NW plateau and the SW highland are 35–49 m high but 300–400 m away:
+   seen from them, the view over the camp sits 5–6° below the horizon, under the treetops. From inside their forest
+   they see nothing. Even with a 30 m clearing they see only the fort tower and the ruins. Only the **ruins lip** and
+   the **quarry's north rim** look over the forest, because they are near and steep.
+4. **Some places have no landmark.** The hunting camp sees nothing (forest all round). The quarry road and the farm see
+   only the fort, the wood camp only the ruins. Players get lost where nothing is in view.
+5. **The arrival works.** Along the whole road the east end of the valley stays in line (the waterfall L3, if built,
+   holds that axis). The ruins come and go between the trees. The **fort tower appears at (−70, 56), 35 m before the
+   gate**, and then the camp opens. Protect that moment: nothing tall in the forest edge west of the gate.
+6. **The night line is narrower than the design note says.** The hunter's fire (L4) shows through the broken stretch
+   from (3, 50), but **not from the player's hut door** at (−0.5, 46): the line crosses the palisade bank at
+   x −2.8, just west of the gap (x −1..7). The docks and the gang house see it. Decide whether the hut's back opening
+   must frame it (turn the hut, or widen the gap westward).
+7. **Fog sets the reading distance.** Day fog 0.003 leaves 66 % contrast at 140 m, 40 % at 300 m, 22 % at 500 m. Vistas
+   within 300 m read as places; beyond, as silhouettes. That works as layering: near sites in detail, the far wall as
+   shapes. At night (0.006) only lights carry: fires, lanterns, the fort's windows.
+8. **Camp verticality already follows status** (keep it): lake −7 → gang deck −0.5 → tents 0.5 → sunken pit → mafia
+   decks and boss overlook ≈ 4.65 → fort 10 → tower 26.6. The poor live low and wet, the Company looks down.
+
+---
+
+## Principles for Area 1
+
+How the general level-design ideas apply to this valley. Each pass checks its site against these.
+
+1. **Landmarks orient.** Two primaries (fort tower, ruins) must be visible from the camp and most work routes. Each
+   remote site gets one secondary of its own (a tower, a smoke plume, a crane) that is seen from its approach.
+   Landmarks are unique shapes: no second tower may rival the fort's silhouette from the camp.
+2. **Seen before reached.** The player sees each vista and each major site before they can get there: the ruins from
+   their hut, the fort from the square, the hoists from the Stoneworks, the waterfall from the docks.
+3. **Vistas are earned and staged.** A vista is a high spot that reveals much of the valley at once. It comes at the
+   end of an effort (a climb, a hidden path, a trust earned), through a narrow, closed approach (compression), then
+   opens (release). It is marked by something that says "stop and look": a bench, a cairn, a post, a ruined seat. It
+   rewards: the view shows where to go next, and the spot holds something (a cache, a note, an LP shrine).
+4. **Height means status.** The Company builds high, workers low. A worker who gets up high is somewhere they should
+   not be, which ties height to stealth and trespass.
+5. **Up is hard, down is fast.** Climbs take effort (winding path, ladder, guarded ramp); descents are quick (a drop
+   into water, a slide, a one-way ledge). Each descent is a shortcut back.
+6. **Every closed place has a second way.** Each gate and guarded route has at least one hidden route around it
+   (swim, tunnel, climb, night), which the player finds by looking. Many already exist: the tunnel, the swim round the
+   gang fence, the goat track, the hoists kept for a later route.
+7. **Paths make loops.** No long dead ends: a route out connects back by another way. Breadcrumbs (worn ground, ruts,
+   litter, torches) show where people go; the ground tools draw them.
+8. **Keep sightlines.** The sightlines in `spatial.json` are as binding as doorways and NavMesh lanes: a build that
+   blocks one changes this doc first.
+9. **Light draws the night map.** At night, fires and lanterns mark who is where and which ground is watched. A
+   vista's night view is designed too (camp fires, the hunter's fire, the fort's windows).
+
+---
+
+## Landmarks
+
+| Id | Landmark | Where | Status | Role |
+|----|----------|-------|--------|------|
+| L1 | Fort tower | (0.8, −31), top 26.6 | exists | Primary. The Company's eye; seen from the camp, the farm, the arrival |
+| L2 | Ruins arch and tower | (127, 148), lip 35 | exists | Primary. The old world; seen from the tents, the west pass, the wood camp, the quarry floor |
+| L3 | East waterfall | river source at the east wall (≈ 410, 74), 30 m | candidate | Primary. The valley's east end; seen from the square, the docks, the ford, the arrival road |
+| L4 | Hunter's fire | (−24, 109) | exists | Night. Freedom across the river (docks, gang house, broken stretch) |
+| L5 | Warehouse | (15, 52) | exists | Secondary, inside the camp |
+| L6 | Gang house chimney | (43.5, 53.5) | exists | Secondary. Smoke over the lake side |
+| L7 | Old watchtower, NW plateau | (−334, 218), ≈ 20 m | candidate | The hunting grounds' landmark, and vista V4 |
+| L8 | Quarry rim lookout | (210, −70), ≈ 12 m | candidate | The quarry's landmark from the road, and vista V2 |
+
+**L3 waterfall:** the layout already says the river "rises as a spring or waterfall in the eastern mountains". A fall
+about 30 m high on the wall face is in line with the arrival road all the way, visible from the square, the docks and
+every vista. It gives the valley an east pole as the fort gives it a south one. Cost: a rock face, a water strip and
+spray; no gameplay.
+
+**Gaps:** the wood camp needs its own secondary (a charcoal plume, a tall dead tree with the gang's sign, a log
+chute) so it can be found from the wood road. The hunting camp needs L7 plus a sight corridor (S8).
+
+---
+
+## Vista points
+
+Ranked in the order the player should meet them. `reveals` and measurements come from `area_views.py check`.
+
+### V1 — Ruins lip (first vista) · candidate
+
+- **Where:** the camp side of the ruins at (106, 136), y 32, beside the arch.
+- **Sees (measured):** the camp square, the player's hut, the fort, the pit, the docks, the gang house, the warehouse,
+  the waterfall, the arrival gate, the wood camp in the distance. The whole prologue in one look, within 100–200 m, so
+  it reads clearly through the fog.
+- **Why first:** it is the "freedom across the river" view turned round. The player has looked at the ruins from their
+  hut since the first night (S1, S9); getting there is the first escape, and the view shows the camp as small.
+- **Make it earned:** today the ridge's camp face is a walkable rise (21° low down, up to 41° under the lip, all under the 45° limit). Steepen the camp face into a scarp
+  (rock and ruin wall), and keep one way up round the back: a ruined stair from the hunting trail side. The player
+  climbs out of sight of the camp, passes under the arch (compression), then turns to the camp (release).
+- **Marker / reward:** a broken stone seat of the ancient civilization facing the camp; a small find on it (a note,
+  a ruin fragment that hints at Ruins 2). At night: every camp fire, the fort's windows, the hunter's fire below.
+- **Fast way down:** a slide or ledge drops down the scarp towards the river bank, so the way back is quick.
+
+### V2 — Quarry rim lookout (work-day vista) · candidate
+
+- **Where:** the quarry plateau's north edge at (210, −70), y 25, with the eye raised ≈ 10 m: a rock crag or the
+  overseer's timber lookout on the edge.
+- **Sees (measured, with a 30 m clearing):** the camp, the fort from behind and above its back wall, the lake, the
+  hunter's fire, the tithe barn, the ruins, the waterfall, the NW plateau. Without the raise it sees only the quarry.
+- **Why:** it is the Company's lookout over the work road (Dace watches the workers and the road from here), so
+  climbing it is trespass by day and free at night. It shows the fort's back and the farm, which plants later theft
+  routes (tithe barn, ramp, hoists).
+- **Make it earned:** a ladder, or a scramble up the crag's back; guarded by day.
+- **Link:** it overlooks the start of the goat track (quest-002). The goat-track notch (298, −148) is a weaker vista
+  (camp and ruins only with a 22 m crag); leave it as the quest's private place.
+
+### V3 — Fort tower top (last vista) · candidate
+
+- **Where:** the tower at (0.8, −31), eye 26.6.
+- **Sees:** everything the Company owns: the square (56 m below, in detail), the docks, the lake, the hunter's fire,
+  the tithe barn, the ruins, the waterfall.
+- **Why last:** the fort comes last in the theft order. Reaching it means the player stands where Voss stands; it
+  fits the prologue's end (a confrontation, an escape, a declaration). The view should make the camp look like a
+  thing that can be held.
+- **Reward:** design with the fort interior pass (not yet designed). Its **fast way down** is a shortcut: a rope, the
+  hoist on the outcrop (the "later route" already kept clear), or a drop into the drill yard's straw butts.
+
+### V4 — Old watchtower, NW plateau (wilderness vista) · candidate
+
+- **Where:** the NW plateau's crest at (−334, 218), y 40.6. Needs a structure: a ruined watchtower of the ancient
+  civilization (`Art/Environment/ANCIENT_CIVILIZATION.md`), eye ≈ 12 m up.
+- **Sees (measured, with a 30 m clearing):** the fort, the ruins, the lake, the docks, the gang house, the quarry
+  floor, the waterfall and the **west pass**. It is the only vista that shows the way out of the valley, so it sets
+  up the prologue's ending.
+- **Why:** it gives the hunting grounds a landmark (L7, today they have none) and a reason to climb above the work
+  site. Corvin and the independent hunter would know it.
+- **Needs:** a sight corridor ≈ 60 m long cut through the forest from the hunting camp clearing towards it (S8), or the
+  tower stays hidden from the camp it should orient. The view runs 370–470 m to the camp, so it reads as silhouettes
+  and lights: build it for a dusk or night view.
+
+### Rejected — SW highland (V5)
+
+Measured at its best spot (−362, −122), y 49: it sees only the fort tower and the ruins over the forest, even raised
+by 20 m. It stays a forested highland: a hidden glade, a grove, a cache. Not a vista.
+
+### Overlooks inside the camp (status, not exploration)
+
+Small high places that show who has rank. They already exist; keep their views clear when sites around them change.
+
+| Id | Overlook | Who stands there | Looks at |
+|----|----------|------------------|----------|
+| O1 | Gang house balcony | the gang | the lake, the hunter's fire, the docks |
+| O2 | Boss overlook over the pit | the boss | the fight pit |
+| O3 | Fort north rim | the Company | the camp square, the tents |
+| O4 | Mafia viewing decks | the gang's bettors | the fight pit |
+
+---
+
+## Sightlines to protect
+
+Full list with coordinates in `spatial.json` (`sightlines`). Checked by `area_views.py check`.
+
+| Id | From → to | Status | Why |
+|----|-----------|--------|-----|
+| S1 | Tents (15, 28) → ruins | clear | The ruins ridge must read from the tents |
+| S2 | Camp square → arrival gate | clear | Square sight lane (also to the wilderness opening and inner gate) |
+| S3 | Player's hut door → hunter's fire | **blocked** (palisade bank) | See finding 6: decide |
+| S3b | Broken stretch (3, 50) → hunter's fire | clear | The fire through the gap |
+| S4 | Docks → hunter's fire | clear | Night freedom from the docks |
+| S5 | Arrival gate → fort tower | clear | The arrival reveal |
+| S6 | Camp square → fort tower | clear | The Company watches the square |
+| S7 | Docks → east waterfall | clear | If L3 is built |
+| S8 | Hunting camp → NW watchtower | needs a 60 m corridor | If L7 is built |
+| S9 | Player's hut → ruins | clear | The first vista is seen from home |
+
+---
+
+## Verticality and layers
+
+The camp is a stack. Each layer has its owners and its ways between layers.
+
+| Layer | y | Places | Ways up / down |
+|-------|---|--------|----------------|
+| Underground | below 0 (tunnel floor −1.7) | warehouse cellar and side room, smuggling tunnel, gang basement | hatch, dock door, hidden door |
+| Water and decks | −2 … 0 | lake, docks, gang deck and pier, barge | swim, walkway, pier |
+| Camp ground | 0 – 1 | tents, square, pit floor, compound | — |
+| Raised camp | 1.2 – 6 | punishment stage, mafia decks, boss overlook, gang house floor, warehouse ramp | stairs, ramps |
+| Fort | 10 | fort, outcrop, hoist rim frames | fort ramp + cart gate, ruin-pillar foot entrance, hoists (later) |
+| Tower | 26.6 | fort tower | inside the fort |
+| Highlands | 25 – 56 | ruins lip, quarry plateau, NW plateau, SW highland | today: anywhere (finding 2) |
+
+Rules for later passes:
+- **One hard way up, one fast way down** per highland and per Company height (fort, quarry lookout, ruins).
+- **Ways up are where the Company is not looking**, or through it (the ramp, under the fort's west wall, is exposed on
+  purpose).
+- **Water is the soft landing**: drops into the lake or the river are the fast ways down by the camp (gang balcony,
+  ruins scarp towards the river).
+- **Roofs stay out of reach** where they would short-cut a wall (hut ridges under y 3.6, barracks props under 1.2 m:
+  `STARTING_TOWN.md`). A climbable route over a wall is designed, never accidental.
+
+---
+
+## Paths and loops
+
+- **Camp loops (exist):** daily path (hut, canteen, latrine), morning commute (hut, square, inner gate), night path (pit,
+  wilderness opening, bank, docks). Each skirts the square; keep it so.
+- **Second ways round the gates:** tunnel (warehouse cellar ↔ gang basement), swim round the gang fence, the
+  goat track into Ruins 2. Still to design: a second way onto the fort (hoists), and one past the arrival gate.
+- **Valley loop (proposed):** today each work site is a dead-end spoke from the camp. Link the highlands into a
+  ring the player discovers: hunting grounds → NW plateau (V4) → back along the river; ruins ridge (V1) → ridge path
+  east → river source (L3) → across to the quarry plateau (V2) → down the quarry road. Each link is a ridge path or a
+  crossing found by looking from a vista.
+
+---
+
+## Priorities (what to do next, ranked)
+
+1. **V1 ruins lip:** steepen the camp face, the back stair, the arch approach, the seat. It turns an existing landmark
+   into the first earned view (terrain sculpt + the ruins dressing; a `/world:redesign-area ruins` pass).
+2. **Vista clearings:** teach the terrain tool to keep trees out of each vista's cone and each sightline corridor
+   (it already keeps trees off the goat track and roads); drive it from `spatial.json`.
+3. **L3 waterfall:** the east pole; cheap and seen from everywhere.
+4. **V2 quarry lookout:** with the quarry art pass; gives the quarry road a landmark.
+5. **L7 / V4 watchtower + S8 corridor:** with the hunting grounds pass.
+6. **Decide S3:** whether the player's hut frames the hunter's fire.
+7. **V3 fort tower:** with the fort interior design.
+
+---
+
+## Use in `/world:redesign-area`
+
+- **Step 0:** read this doc and `spatial.json`.
+- **Step 1 (survey):** run `python3 Tools/World/area_views.py check` and note every landmark, vista, overlook or
+  sightline whose line crosses or ends at the plot.
+- **Step 2 (program):** say what the place adds to the space: its silhouette from the camp and from the nearest vista,
+  its high point and who uses it, its second way in, what it adds to a loop. Add any new landmark, vista or sightline
+  to `spatial.json`.
+- **Step 4 (views):** one capture from the nearest vista or landmark line looking at the plot.
+- **Step 7 (docs):** update this doc's tables and rerun `check` and `map`.
+
+---
+
+## Method
+
+`Tools/World/area_views.py` (Python: `UnityPy`, `numpy`, `matplotlib`) reads the committed terrain asset: heights,
+tree instances. `check` tests every entry of `spatial.json`, `eye X Z [EYE] [CLEAR]` reports what one spot sees, `scan`
+finds the best viewpoints in a box, `map` draws the map above. The tree size is a guess (10 m × heightScale, radius
+2.5 m), and palisades and buildings are not modelled: treat a "clear" line as a candidate, and confirm it with a
+camera capture from the eye in Unity before building on it.

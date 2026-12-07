@@ -23,6 +23,7 @@
 | **Authoritative coding rules** | `_bmad-output/project-context.md` |
 | **Art direction (all visual assets)** | `Assets/_Game/Art/ART_DIRECTION.md` |
 | **GDD / architecture / narrative** | `_bmad-output/gdd.md`, `game-architecture.md`, `narrative-design.md` |
+| **Area spatial design (landmarks, vistas, sightlines)** | `docs/World/Areas/area-001/spatial-design.md` + `spatial.json`; checks: `python3 Tools/World/area_views.py check` |
 | **Obsolete plan (history only)** | `_bmad-output/epics.md`, `implementation-artifacts/sprint-status.yaml` |
 | **Ideas inbox (notes / ideas / suggestions for later)** | `docs/IDEAS.md` — see rule below |
 | **Story files + tech specs** | `_bmad-output/implementation-artifacts/*.md` |
