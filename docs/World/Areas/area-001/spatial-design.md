@@ -3,7 +3,7 @@
 > status: draft (2026-12-07) · area: area-001 · data: `spatial.json` · tool: `Tools/World/area_views.py`
 > Read with `../area-001-company-encampment.md` (what the places are) and `Assets/_Game/Scenes/STARTING_TOWN.md`
 > (where things stand). This doc decides **how the area reads as a space**: what the player sees, from where, what
-> pulls them on, and what height means. `/world:redesign-area` reads it before any site pass.
+> pulls them on, and what height means. `/world:build-site` reads it before any site pass.
 
 ![Area 1 spatial map](spatial-map.png)
 
@@ -262,7 +262,7 @@ Items 1, 2, 4, 5 and 7 change terrain or forest that is still blockout: settle t
 then build them site by site.
 
 1. **V1 ruins lip:** steepen the camp face, the back stair, the arch approach, the seat. It turns an existing landmark
-   into the first earned view (terrain sculpt + the ruins dressing; a `/world:redesign-area ruins` pass).
+   into the first earned view (terrain sculpt + the ruins dressing; a `/world:build-site ruins` pass).
 2. **Vista clearings:** teach the terrain tool to keep trees out of each vista's cone and each sightline corridor
    (it already keeps trees off the goat track and roads); drive it from `spatial.json`.
 3. **L3 waterfall:** the east pole; cheap and seen from everywhere.
@@ -273,7 +273,7 @@ then build them site by site.
 
 ---
 
-## Use in `/world:redesign-area`
+## Use in `/world:build-site`
 
 - **Step 0:** read this doc and `spatial.json`.
 - **Step 1 (survey):** run `python3 Tools/World/area_views.py check` and note every landmark, vista, overlook or

@@ -1,9 +1,9 @@
 ---
-description: Redesign a graybox area of the world to final quality — site survey and program, concept pack (massing captures, image-to-image prompts, build brief), the user's artworks and verdict, then the build from kit props and script-built Blender models, and its ground (terrain paint, grass, clutter, decals)
-argument-hint: <area, e.g. "canteen" or "the dock guard post"> [phase: survey | concepts | build] (empty = ask)
+description: Build one site of a designed area from graybox to final quality — site survey and program, concept pack (massing captures, image-to-image prompts, build brief), the user's artworks and verdict, then the build from kit props and script-built Blender models, and its ground (terrain paint, grass, clutter, decals)
+argument-hint: <site, e.g. "canteen" or "the dock guard post"> [phase: survey | concepts | build] (empty = ask)
 ---
 
-Your task is to take one **area** of a scene (a building, a corner, a stretch of wall) from graybox to final look,
+Your task is to take one **site** of a scene (a building, a corner, a stretch of wall) from graybox to final look,
 through the workflow of the Area 1 art pass: `spec-area-1-home-yard-beauty-corner`, `-home-yard-pass-2`,
 `-warehouse-concept-pack` / `-warehouse-rebuild`, `-palisade-rebuild`, `-broken-stretch`, `-canteen-cookhouse`,
 `-guard-post-yard`. Each of them **decided what the place is and holds, fixed its look with concept art painted
@@ -11,12 +11,16 @@ over captures of the real site, then built it from kit props and script-built Bl
 judging at two pauses. Since the guard post, a build is made of **pieces the user can move by hand** in the scene
 (Step 6 → Pieces): plan for that from the start, not as a rework after the second pause.
 
-The **ground** is part of the area, not a later pass. In Area 1 it came last, as its own concept pack and four specs
+The site sits in a space designed at area scale by `/world:design-area`: its footprint, height, what it must
+show and must not block come from that pass (the spatial doc's *Priorities* hold the queue of sites). A site in a
+region still in blockout can be built, but say so in Step 2: its surroundings may still change.
+
+The **ground** is part of the site, not a later pass. In Area 1 it came last, as its own concept pack and four specs
 (`spec-area-1-camp-ground-pass`, `-camp-ground-clutter`, `-camp-ground-decals`, `-camp-decal-routes`): terrain layers
 painted by rules, grass as terrain details, small kit pieces scattered as clutter, draped mesh decals for ruts, prints,
-puddles and ash. Those tools now exist and are driven by one data file (`camp-ground.json`), so an area plans its
+puddles and ash. Those tools now exist and are driven by one data file (`camp-ground.json`), so a site plans its
 ground in the program, gets it painted in the same artworks, and lays it with the three ground tools once the build
-stands (Step 6 → The ground). No new ground code is expected: a redesign adds **data**.
+stands (Step 6 → The ground). No new ground code is expected: a site pass adds **data**.
 
 Work through the steps in order and **stop at every HALT**. The work is one quick spec (`gds-quick-dev`) in two
 phases; this command supplies what goes in it. When `$ARGUMENTS` names a phase, check that the earlier phases are
@@ -33,7 +37,7 @@ Read in full (they are the source of truth; never restate them from memory):
   weight, kit lights, custom Blender pieces, cloth, density), `.claude/rules/meshy-mcp.md` (*Image to image*)
 - `Assets/_Game/Editor/World/CLAUDE.md` (*Run order*, *Ownership*, *NavMesh bake*, *One-shot authoring commands*,
   *Play tests*, the *Checklist*) and `Assets/_Game/Scenes/CLAUDE.md`
-- the scene's site file (`Assets/_Game/Scenes/STARTING_TOWN.md` for Area 1): the section for the area and its
+- the scene's site file (`Assets/_Game/Scenes/STARTING_TOWN.md` for Area 1): the section for the site and its
   neighbours
 - the closest precedent, as a model to copy, chosen by the pipeline it will likely need (Step 5):
   `CANTEEN_CONCEPTS.md` + `Prefabs/World/Cookhouse/CLAUDE.md` (a building with rooms and gameplay),
@@ -51,9 +55,9 @@ Read in full (they are the source of truth; never restate them from memory):
   vistas, overlooks, sightlines, verticality layers, loops, its *Principles*) and its data `spatial.json`; run
   `python3 Tools/World/area_views.py check` once (terrain-only lines of sight; limits in the script's header)
 
-## Step 1 — Pick the area and survey the site
+## Step 1 — Pick the site and survey it
 
-If `$ARGUMENTS` names no area, ask with `AskUserQuestion` (candidates: graybox sites from the site file and
+If `$ARGUMENTS` names no site, ask with `AskUserQuestion` (candidates: graybox sites from the site file and
 `deferred-work.md`). Then measure the site through Unity MCP (`find_gameobjects`, `execute_code`), never from
 memory, and write down:
 

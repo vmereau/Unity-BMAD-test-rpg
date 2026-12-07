@@ -6,7 +6,7 @@ argument-hint: <region, e.g. "the hunting grounds" or "north bank"> [phase: surv
 Your task is to design one **region** of an area (a stretch of the valley: the hunting grounds, the ruins ridge, the
 quarry plateau, a new wilderness) at **area scale**: what the region is for, how the player reads and crosses it, what
 they see from where, and the shape of its ground and forest. You place **sites, landmarks and vistas as massing**, not
-as finished builds: each site you place is later taken to final look, one at a time, by `/world:redesign-area`.
+as finished builds: each site you place is later taken to final look, one at a time, by `/world:build-site`.
 
 The brief is the area's spatial design doc (`docs/World/Areas/area-001/spatial-design.md` for Area 1) and its data
 `spatial.json`: landmarks, vistas, overlooks, sightlines and the *Principles*. Its measurements describe the blockout;
@@ -99,7 +99,7 @@ Through `gds-quick-dev`: `_bmad-output/implementation-artifacts/spec-<area>-desi
 - *Terrain and forest brief* (Step 4's list), *Massing* (each placeholder, its size and colour, its owner root);
 - *Checks*: the `area_views.py check` lines that must pass after the build, each vista's capture set, the walk tests
   (routes and times, climbs that must work and climbs that must fail);
-- *Sites queue*: each site for `/world:redesign-area`, with what this pass fixed for it (footprint, height, what it
+- *Sites queue*: each site for `/world:build-site`, with what this pass fixed for it (footprint, height, what it
   must show and must not block);
 - tasks for phase 1 (plan) and phase 2 (build), and a *Verdict log* for the user's decisions at the pauses.
 
@@ -120,7 +120,7 @@ Through `gds-quick-dev`: `_bmad-output/implementation-artifacts/spec-<area>-desi
    clearing, and say which results depend on ground that does not exist yet.
 3. **The map:** `area_views.py map` into the spec's folder or the scratchpad, plus the planner.
 4. **Optional concept paintings** (one per vista or key approach): only if the user wants them, from a massing
-   capture repainted with `meshy_image_to_image` as in `/world:redesign-area` Step 4, after giving the cost.
+   capture repainted with `meshy_image_to_image` as in `/world:build-site` Step 4, after giving the cost.
 
 **HALT:** give the user the brief, the map and the planner link. Record their verdict and every change in the spec's
 *Verdict log*.
@@ -132,7 +132,7 @@ Through `gds-quick-dev`: `_bmad-output/implementation-artifacts/spec-<area>-desi
    terrain → capture → Camp Edge → Sites → ground tools where the camp ground is touched → rebake the NavMesh). Check
    the sites the run regrounds (Sites roots follow the ground; prefabs from site passes do not).
 2. **Massing:** each new site, landmark and vista marker as placeholder primitives at its planned size, in the
-   flat colours of `/world:redesign-area` Step 4, under a graybox root a tool owns (extend `Area1RemoteSites` /
+   flat colours of `/world:build-site` Step 4, under a graybox root a tool owns (extend `Area1RemoteSites` /
    `Area1SitesBuilder` for lasting roots) or under a hand-owned root named in the site file.
 3. **Checks:**
    - `python3 Tools/World/area_views.py check` (after saving: it reads the terrain asset on disk): every planned
@@ -155,6 +155,6 @@ capture). Record the verdict.
   `world-index.md` if sites or NPC locations changed; the site file (`STARTING_TOWN.md`: the region's roots, heights,
   clearings, what must stay clear); `Editor/World/CLAUDE.md` (new terrain constants or feature kinds, ownership, run
   order); `deferred-work.md` for what was left.
-- The **sites queue** goes into the spatial doc's *Priorities*, each entry ready for `/world:redesign-area <site>`.
+- The **sites queue** goes into the spatial doc's *Priorities*, each entry ready for `/world:build-site <site>`.
 - Spec change log: phases, verdicts, deviations, review. Set `status: done`. Offer `/perso:commit` (the data and the
   terrain asset in one commit; the docs may go in their own).
