@@ -21,6 +21,13 @@ Gothic's colony worked: a small, dense valley, read from a few heights, with the
 
 ---
 
+> **Scope: most of the valley is still blockout.** The camp and a few sites are past graybox; the highlands, the
+> wilderness, the remote sites and the forest are not designed yet. So the measurements below describe the blockout,
+> not a final layout: they show what the first terrain gives and lacks. The landmarks, vistas and sightlines are
+> **design targets**. When the valley is designed (an area-scale design pass), shape the terrain and the forest around
+> them (raise a crest, cut a scarp, open a clearing) instead of placing them on the heights that happen to exist. The
+> camp's sightlines (S1–S6, S9) are already fixed by built work and stay binding.
+
 ## What the terrain is today (measured 2026-12-07)
 
 Measured from `StartingTownTerrain.asset` with `area_views.py`: heights exact, trees modelled as 10 m cylinders, no
@@ -250,6 +257,9 @@ Rules for later passes:
 ---
 
 ## Priorities (what to do next, ranked)
+
+Items 1, 2, 4, 5 and 7 change terrain or forest that is still blockout: settle them in the valley design pass first,
+then build them site by site.
 
 1. **V1 ruins lip:** steepen the camp face, the back stair, the arch approach, the seat. It turns an existing landmark
    into the first earned view (terrain sculpt + the ruins dressing; a `/world:redesign-area ruins` pass).
