@@ -1,9 +1,9 @@
 ---
-description: Redesign a graybox area of the world to final quality — site survey and program, concept pack (massing captures, image-to-image prompts, build brief), the user's artworks and verdict, then the build from kit props and script-built Blender models, and its ground (terrain paint, grass, clutter, decals)
-argument-hint: <area, e.g. "canteen" or "the dock guard post"> [phase: survey | concepts | build] (empty = ask)
+description: Build one site of a designed area from graybox to final quality — site survey and program, concept pack (massing captures, image-to-image prompts, build brief), the user's artworks and verdict, then the build from kit props and script-built Blender models, and its ground (terrain paint, grass, clutter, decals)
+argument-hint: <site, e.g. "canteen" or "the dock guard post"> [phase: survey | concepts | build] (empty = ask)
 ---
 
-Your task is to take one **area** of a scene (a building, a corner, a stretch of wall) from graybox to final look,
+Your task is to take one **site** of a scene (a building, a corner, a stretch of wall) from graybox to final look,
 through the workflow of the Area 1 art pass: `spec-area-1-home-yard-beauty-corner`, `-home-yard-pass-2`,
 `-warehouse-concept-pack` / `-warehouse-rebuild`, `-palisade-rebuild`, `-broken-stretch`, `-canteen-cookhouse`,
 `-guard-post-yard`. Each of them **decided what the place is and holds, fixed its look with concept art painted
@@ -11,12 +11,16 @@ over captures of the real site, then built it from kit props and script-built Bl
 judging at two pauses. Since the guard post, a build is made of **pieces the user can move by hand** in the scene
 (Step 6 → Pieces): plan for that from the start, not as a rework after the second pause.
 
-The **ground** is part of the area, not a later pass. In Area 1 it came last, as its own concept pack and four specs
+The site sits in a space designed at area scale by `/world:design-area`: its footprint, height, what it must
+show and must not block come from that pass (the spatial doc's *Priorities* hold the queue of sites). A site in a
+region still in blockout can be built, but say so in Step 2: its surroundings may still change.
+
+The **ground** is part of the site, not a later pass. In Area 1 it came last, as its own concept pack and four specs
 (`spec-area-1-camp-ground-pass`, `-camp-ground-clutter`, `-camp-ground-decals`, `-camp-decal-routes`): terrain layers
 painted by rules, grass as terrain details, small kit pieces scattered as clutter, draped mesh decals for ruts, prints,
-puddles and ash. Those tools now exist and are driven by one data file (`camp-ground.json`), so an area plans its
+puddles and ash. Those tools now exist and are driven by one data file (`camp-ground.json`), so a site plans its
 ground in the program, gets it painted in the same artworks, and lays it with the three ground tools once the build
-stands (Step 6 → The ground). No new ground code is expected: a redesign adds **data**.
+stands (Step 6 → The ground). No new ground code is expected: a site pass adds **data**.
 
 Work through the steps in order and **stop at every HALT**. The work is one quick spec (`gds-quick-dev`) in two
 phases; this command supplies what goes in it. When `$ARGUMENTS` names a phase, check that the earlier phases are
@@ -33,7 +37,7 @@ Read in full (they are the source of truth; never restate them from memory):
   weight, kit lights, custom Blender pieces, cloth, density), `.claude/rules/meshy-mcp.md` (*Image to image*)
 - `Assets/_Game/Editor/World/CLAUDE.md` (*Run order*, *Ownership*, *NavMesh bake*, *One-shot authoring commands*,
   *Play tests*, the *Checklist*) and `Assets/_Game/Scenes/CLAUDE.md`
-- the scene's site file (`Assets/_Game/Scenes/STARTING_TOWN.md` for Area 1): the section for the area and its
+- the scene's site file (`Assets/_Game/Scenes/STARTING_TOWN.md` for Area 1): the section for the site and its
   neighbours
 - the closest precedent, as a model to copy, chosen by the pipeline it will likely need (Step 5):
   `CANTEEN_CONCEPTS.md` + `Prefabs/World/Cookhouse/CLAUDE.md` (a building with rooms and gameplay),
@@ -47,10 +51,13 @@ Read in full (they are the source of truth; never restate them from memory):
   *Camp clutter*, *Camp decals* and *Run order*, and `docs/World/Areas/area-001/camp-ground.json` (each block's
   `_about`: zones, worn lines, spots, grass, the `clutter` block's caps / cells / recipes / anchors / areas, the
   `decals` block's routes)
+- the **space**: the area's spatial design doc (`docs/World/Areas/area-001/spatial-design.md` for Area 1: landmarks,
+  vistas, overlooks, sightlines, verticality layers, loops, its *Principles*) and its data `spatial.json`; run
+  `python3 Tools/World/area_views.py check` once (terrain-only lines of sight; limits in the script's header)
 
-## Step 1 — Pick the area and survey the site
+## Step 1 — Pick the site and survey it
 
-If `$ARGUMENTS` names no area, ask with `AskUserQuestion` (candidates: graybox sites from the site file and
+If `$ARGUMENTS` names no site, ask with `AskUserQuestion` (candidates: graybox sites from the site file and
 `deferred-work.md`). Then measure the site through Unity MCP (`find_gameobjects`, `execute_code`), never from
 memory, and write down:
 
@@ -70,6 +77,10 @@ memory, and write down:
   anchors and areas and decal routes that touch it, and the pieces under `CampGroundClutter` / `CampGroundDecals` on
   it (count them). Check that no hand edits are waiting to be captured (`CampGroundPainter` and `CampClutterScatter`
   guards): they would block every ground run of the build.
+- **The space:** which landmarks, vistas, overlooks and sightlines of `spatial.json` touch the plot (a line crossing
+  it, a view ending on it, a vista standing in it): `area_views.py eye X Z` from the plot's middle and from its tallest
+  point lists what it sees and is seen by. Note the plot's height layer (*Verticality and layers*), its ways up and
+  down, and whether it sits on a loop or a dead end.
 - **Budget:** triangle count of what stands there today; for the ground, grass clumps, clutter pieces and triangles,
   and decals against `CampDecalRules.MAX_DECALS` (all of Area 1 shares one decal cap and one clutter cap per kind).
 
@@ -87,11 +98,18 @@ Propose, in the conversation, short and concrete:
   round (ash and charcoal at fires, chips and bark at cut wood, straw by goods, stones at rock feet); the marks (cart
   ruts on cart ways, boot prints on walks, a puddle per wet spot, an ash ring per fire). Start from the camp-wide
   answers of `GROUND_CONCEPTS.md` and say only where this place differs.
+- **The place in the space:** answer against the spatial doc's *Principles*: its silhouette from the camp and from
+  the nearest vista or landmark line (does it add a landmark, or must it stay low to keep one?); its high point and
+  who stands there (height means status); its **second way in** (a back door, a climb, water, night); whether it
+  offers a view worth staging (compression, then release, and a marker that says "stop and look") or a fast way down;
+  what it adds to a path or loop (a shortcut, a breadcrumb). A new landmark, vista, overlook or sightline is added to
+  `spatial.json` here, as `candidate`.
 - **What the artworks must settle:** the open look questions (walls, roofs, a key detail, how much dressing, night
   lights, a neighbour to move or not, and the ground questions the camp answers don't cover), numbered.
-- **The views:** five to seven captures. Always one look-setting view (generated first), one overview from above,
+- **The views:** five to seven captures. Always one look-setting view (generated first), one view from the nearest
+  vista, landmark line or sightline that ends on the plot (how it reads from afar), one overview from above,
   one night view; interiors when there are rooms.
-- **Conflicts found in the survey** (a lane through the plot, a flag in front of a wall, ground that needs a cut, a
+- **Conflicts found in the survey** (a build that would block a sightline or a landmark's silhouette, a lane through the plot, a flag in front of a wall, ground that needs a cut, a
   worn line or decal route that will cross a new wall, a plot outside every ground zone) and the plan change each
   suggests.
 
@@ -284,6 +302,10 @@ Follow the precedent's own `CLAUDE.md` pipeline. Rules all of them shared:
   saved to `Artworks/<…>/<Place>/built/<ID> <view name> built.png`, ground included. Report the triangle total, the
   ground's apart (grass clumps, clutter pieces and triangles, decals and their triangles).
 
+- **The space:** recapture the view from the nearest vista or sightline end (camera at the eye height `spatial.json`
+  gives) and check each line that crosses the plot by eye: the script models terrain and trees only, so buildings
+  and palisades are checked here. After a terrain change, rerun `area_views.py check`.
+
 **HALT:** show the built captures beside the artworks (add a top-down capture: it shows spacing best), list every
 Ask First item the build ran into (budget, ground cut, a moved neighbour) and every deviation, and **tell the user
 how to adjust it themselves**: move, turn or switch off a piece under `<Root>/Pieces` (the piece, not a child) →
@@ -312,7 +334,8 @@ for clutter floating or sunk, decals climbing a step or showing through a floor.
   (the command, ownership, run order; the *Camp ground* / *Camp clutter* / *Camp decals* counts and costs when they
   changed); the ground: the place's ground in its concepts doc's *As built*, a dated paragraph in
   `GROUND_CONCEPTS.md` → *As built* pointing to it, `camp-ground.json`'s `_about` if a field's meaning changed; the
-  site file; folder `CLAUDE.md` files of moved NPCs or systems; the root `CLAUDE.md` folder index; `deferred-work.md`
+  site file; the spatial doc and `spatial.json` (a landmark, vista, overlook or sightline added, built, moved or
+  blocked: its status and tables, then rerun `area_views.py check` and `map`); folder `CLAUDE.md` files of moved NPCs or systems; the root `CLAUDE.md` folder index; `deferred-work.md`
   for what was left.
 - Spec change log: phase 1, artworks (who generated, credits), phase 2 deviations, user decisions at the pauses,
   review; files not named in a task line. Set `status: done`.

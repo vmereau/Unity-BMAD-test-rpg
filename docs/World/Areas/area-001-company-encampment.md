@@ -19,6 +19,8 @@
 
 > **Layout planning (2026-11-04):** [zone planner](https://claude.ai/artifact/FLxhSZ4NDN1EtunT4bukyv) (source in `area-001/planner.html`). The approved valley geography and camp interior are in `area-001/layout.json`.
 >
+> **Spatial design (2026-12-07):** landmarks, vista points, sightlines, verticality layers and loops, measured on the terrain, are in `area-001/spatial-design.md` (data `area-001/spatial.json`, checks `Tools/World/area_views.py`).
+>
 > **Art decisions:** the Company house becomes an old stone fort with a tower on the outcrop, repaired with timber. Its walls now follow the whole plateau rim: stone facing the camp and the ramp, timber palisade on the back. The interior is still to be designed. The quarry passage stays a hidden crack that a worker sealed with rubble and planks, not a visible door. Reference images: `Assets/_Game/Art/Artworks/Starting area/`, with the camp under `Camp/` and the docks under `Camp/Docks/`. The new north-west arrival gate replaces the Civilization gate. A timber palisade rings the camp, with an opening wherever a road crosses, except on the lake side, which stands open. The Company emblem is still open.
 
 The Company Encampment is the player's arrival point and prologue zone. It is a remote frontier labor camp run by the Company — grim, barely maintained, and governed by debt bondage. The player arrives deceived and stripped of possessions, and must accumulate power, allies, and agency through any means available before choosing a path out.
