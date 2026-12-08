@@ -18,7 +18,9 @@
 > above the fight pit (house, overlook box, public stand, physic garden; captures, prompts, build brief; not built
 > yet): `BOSS_COMPOUND_CONCEPTS.md`. The east court of worker huts and the hut family it is rebuilt with (twin hut,
 > bunkhouse, sleeping shed, roof variations; captures, prompts, build brief, as built):
-> `EAST_COURT_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/EastCourt/CLAUDE.md`. The ground of the
+> `EAST_COURT_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/EastCourt/CLAUDE.md`. Wretches' Corner
+> stacked up its bank (plank shelf, hovels, perch, burrow; captures, prompts, build brief, as built):
+> `WRETCHES_SHELVES_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/WretchesShelves/CLAUDE.md`. The ground of the
 > starting corner and the docks (terrain layers, paint, grass; captures and ground-only prompts): `GROUND_CONCEPTS.md`.
 
 ---
@@ -52,6 +54,8 @@ barge, the tally room, the retaining wall and the cellar's side room (`Prefabs/W
 with a parts file; same library; its frame stands turned 205° in the scene, so world points go through `to_local`;
 see `Prefabs/World/GangHouse/CLAUDE.md`), `east court` (bunkhouse, twin hut, long hut, sleeping shed, yard pieces and two roof variations in one FBX with
 a parts file; same library, on the hut shell's wood; see `Prefabs/World/EastCourt/CLAUDE.md`),
+`wretches shelves` (two deck arms, hovels, perch, stair, ramp, burrow and yard pieces in one FBX with a parts file;
+its script loads the east court's; fitted to a ground capture of the bank; see `Prefabs/World/WretchesShelves/CLAUDE.md`),
 `wilderness gate` (the dock gate's gateway alone: its script loads the
 dock gate's and exports two of its parts).
 

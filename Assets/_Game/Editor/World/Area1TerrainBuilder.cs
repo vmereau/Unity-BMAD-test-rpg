@@ -292,6 +292,8 @@ namespace Game.Editor.World
             WarehouseBuilder.CutCellarHole(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             // The gang house's basement is another: its hole is not in the source asset either.
             GangHouseBuilder.CutBasementHole(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
+            // The Wretches' burrow is a room dug into the north bank: its hole is not in the source asset either.
+            WretchesShelvesBuilder.CutBurrowHole(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             data.SetHoles(0, 0, holes);
 
             // The camp's own copies of the source's four layers (fixed masks) plus rock and the camp ground's three.

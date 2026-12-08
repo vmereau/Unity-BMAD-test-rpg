@@ -35,6 +35,7 @@
 | `Build Gang House Prefab`, `Build Wilderness Gate Prefab`, `Place Area 1 Gang House` | `GangHouseBuilder`, `DockGateBuilder` | `Prefabs/World/GangHouse/GangHouse.prefab` and `Prefabs/World/DockGate/WildernessGate.prefab` from their models and parts files; then, in the scene, the lowered bank under the gang house's deck, the terrain hole over its basement, the old wilderness opening's barricades removed and `TollGates/TollGate_Wilderness` moved into the gateway (pipeline: `Prefabs/World/GangHouse/CLAUDE.md`); capture the sculpt, run Camp Edge and Sites, rebake afterwards |
 | `Build Cookhouse Prefab`, `Place Area 1 Canteen` | `CookhouseBuilder` | `Prefabs/World/Cookhouse/Cookhouse.prefab` from the cookhouse model and its parts file, then the canteen in the scene: levelled ground, the instance, `Canteen/Dressing`, moved gameplay objects, `RestrictedAreas/RA_CookhouseStore` (pipeline: that folder's `CLAUDE.md`); capture the sculpt and rebake afterwards |
 | `Build East Court Prefab`, `Place Area 1 East Court` | `EastCourtBuilder` | `Prefabs/World/EastCourt/EastCourt.prefab` from the east court model and its parts file, then the court in the hand-owned `TentCamp/PlayersZone`: ten graybox huts, a tarp and a fire removed, two `Camp/WallRun` logs removed for the gateway, the instance, its goods and floor beds, the door of `worker-hut-13` (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
+| `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the burrow's terrain hole, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
 Sites, river, lake, ford, roads and site features are read from `docs/World/Areas/area-001/layout.json`
@@ -78,7 +79,8 @@ so ground can sit below y = 0. The sculpt, paint and forest come from `Tools/Wor
   cells the warehouse parts file names (`WarehouseBuilder.CutCellarHole`). Without a readable parts file it logs an
   error, leaves that ground solid and goes on: the cellar is then filled with terrain until `Place Warehouse Cellar`
   is run again. No terrain run has exercised this yet. The gang house's basement has a hole of its own, cut the
-  same way right after (`GangHouseBuilder.CutBasementHole`; `Place Area 1 Gang House` cuts it in the scene).
+  same way right after (`GangHouseBuilder.CutBasementHole`; `Place Area 1 Gang House` cuts it in the scene), and so
+  has the Wretches' burrow (`WretchesShelvesBuilder.CutBurrowHole`).
 - A rebuild scatters the forest from the current heights, so the first run after a sculpt changes trees on the sculpted
   ground, and a sculpt's whole-centimetre rounding can move heights by one heightmap step (1.83 cm).
 - Water is one `Water_Volume` covering the valley, top at y = −2. Any non-water ground must stay above that, and
@@ -106,6 +108,11 @@ asset's internal name stale). The `.meta` GUID then changes in git, which is exp
 - **A script compile during a bake drops it silently**: the domain reload ends the async bake, the asset keeps its old
   time stamp and paths run through whatever was built since. Check `NavMeshAssetManager.IsSurfaceBaking` (or the
   asset's write time) before testing paths.
+- **A bake collects the terrain without its holes.** A room in a hole under flat ground bakes (the phantom ground is
+  a ceiling); one dug into a bank's face does not: sink the terrain corners that touch only hole cells
+  (`Prefabs/World/WretchesShelves/CLAUDE.md` → The burrow and the terrain).
+- **A gap is an edge.** A stair whose first step stands 15 cm off a deck's edge is cut off from the deck (both sides
+  are eroded by the agent's radius): overlap steps and edges. Anything hanging under 1.8 m over a walk closes it.
 - Sparse meshes with box colliders (e.g. barricades) leave NavMesh inside them; close it with a Not Walkable volume.
 - **Every door cuts its doorway:** `Door Base/NavCut` (Not Walkable volume over the closed leaf). NPCs cross a doorway only
   by the runtime `NavMeshLink` that `DoorNavLink` builds (`Scripts/World/INTERACTION.md` → NPCs and doors). A door whose
@@ -532,6 +539,13 @@ These author hand-owned geometry once; they are not part of the run order.
   and `Camp/WallRun` by design, so it uses `GameObject.Find`. Rerunnable: an existing `EastCourt` root and pieces
   moved by hand stay as they are; goods and beds are rebuilt. Never saves, never bakes. Contract:
   `Prefabs/World/EastCourt/CLAUDE.md`.
+
+- **`Tools/World/Place Area 1 Wretches Shelves`** (`WretchesShelvesBuilder.Place`) edits the hand-owned
+  `TentCamp/WretchesCorner`, `PlayersZone` and `Environment/Rocks` by design, so it uses `GameObject.Find`.
+  Rerunnable: an existing `Shelves` root and pieces moved by hand stay; goods and beds are rebuilt; the two huts are
+  moved and the rocks stood on the first run only. It opens the burrow's hole and sinks the corners inside it (a
+  height edit: capture the sculpt), refuses when the bank's rim has moved since the ground capture, never saves,
+  never bakes. Contract: `Prefabs/World/WretchesShelves/CLAUDE.md`.
 
 Site facts for all of them: `Scenes/STARTING_TOWN.md` → Mafia buildings / Home yard art pass / Hut rollout.
 

@@ -106,7 +106,7 @@ namespace Tests.EditMode
             Assert.IsTrue(d.Lines.Any(l => l.Line == "gate-path" && l.Kind == Decals.Kind.Prints));      // a ground line
             Assert.IsTrue(d.Lines.Any(l => l.Line == "camp-cart-way" && l.Kind == Decals.Kind.Ruts));    // a route of its own
             Assert.IsFalse(d.Lines.Any(l => l.Line == "shelf-lane"), "the quay covers the shelf lane: no strip there");
-            CollectionAssert.AreEquivalent(new[] { "home-fire-ring", "stage-ring", "east-court-fire-ring" }, d.Lines.Where(l => l.Closed).Select(l => l.Line));
+            CollectionAssert.AreEquivalent(new[] { "home-fire-ring", "stage-ring", "east-court-fire-ring", "wretches-fire-ring" }, d.Lines.Where(l => l.Closed).Select(l => l.Line));
             int squares = Decals.SpotPlacements(d, _ground).Count + _clutter.Anchors.Count(a => d.AnchorRecipes.Contains(a.Recipe));
             Assert.LessOrEqual(Decals.LinePlacements(d).Count + squares, Decals.MAX_DECALS);
             Assert.AreEqual(Decals.Kind.Puddle, d.SpotKind);

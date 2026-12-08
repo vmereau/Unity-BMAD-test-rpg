@@ -9,7 +9,8 @@
     { "id": "fishery-beach", "min": [-41, 62.4], "max": [-3, 77.5], "ground": "trodden", "edge": 2 },
     { "id": "boss-shelf", "min": [44, 9.3], "max": [65, 17.5], "ground": "grass", "edge": 1.5 },
     { "id": "pit-west-bank", "min": [37, 10], "max": [46.5, 28], "ground": "grass", "edge": 2 },
-    { "id": "east-court", "min": [8.5, 9.5], "max": [25, 26.5], "ground": "packed", "edge": 1.5 }
+    { "id": "east-court", "min": [8.5, 9.5], "max": [25, 26.5], "ground": "packed", "edge": 1.5 },
+    { "id": "wretches-corner", "min": [-32, 30], "max": [-14, 51], "ground": "packed", "edge": 3 }
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -41,7 +42,13 @@
     { "id": "east-court-twin", "ground": "trodden", "width": 1.5, "points": [[17.4, 21.6], [18.8, 24.4], [19.95, 26.7]] },
     { "id": "east-court-long", "ground": "trodden", "width": 1.3, "points": [[18.2, 21.9], [20.2, 23.0], [21.4, 23.2]] },
     { "id": "east-court-passage", "ground": "trodden", "width": 1.2, "points": [[18.6, 20.6], [20.4, 21.3], [21.6, 21.3]] },
-    { "id": "east-court-twin-north", "ground": "trodden", "width": 1.3, "points": [[23.05, 30.1], [22.4, 31.6]] }
+    { "id": "east-court-twin-north", "ground": "trodden", "width": 1.3, "points": [[23.05, 30.1], [22.4, 31.6]] },
+    { "id": "wretches-ramp", "ground": "trodden", "width": 1.8, "points": [[-9.8, 37.3], [-13.6, 39.8], [-17.5, 42.4]] },
+    { "id": "wretches-stair", "ground": "trodden", "width": 1.8, "points": [[-10, 36.6], [-15.5, 38.3], [-21.5, 38.8], [-26.6, 38.3]] },
+    { "id": "wretches-burrow", "ground": "trodden", "width": 1.4, "points": [[-17.7, 42.8], [-18.5, 46.4], [-19, 49.6]] },
+    { "id": "wretches-bays", "ground": "trodden", "width": 1.5, "points": [[-26.4, 38.8], [-25.6, 41.6], [-23.2, 44.2], [-19.6, 46.2]] },
+    { "id": "wretches-arrival", "ground": "trodden", "width": 1.6, "points": [[-26.8, 38.2], [-28.4, 35.9], [-29.3, 34.5]] },
+    { "id": "wretches-hovels", "ground": "trodden", "width": 1.3, "points": [[-10.2, 35.9], [-14.2, 34.3], [-19.6, 36.6], [-23.2, 37.6]] }
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -57,7 +64,12 @@
     { "at": [40.8, 22.8], "radius": 1.0, "ground": "wet" },
     { "at": [16.8, 19.7], "radius": 2.2, "ground": "trodden" },
     { "at": [12.15, 13.2], "radius": 0.8, "ground": "wet" },
-    { "at": [16.1, 12.9], "radius": 0.9, "ground": "wet" }
+    { "at": [16.1, 12.9], "radius": 0.9, "ground": "wet" },
+    { "at": [-26.3, 42.3], "radius": 1.0, "ground": "wet" },
+    { "at": [-23.3, 45.2], "radius": 0.9, "ground": "wet" },
+    { "at": [-20.2, 46.9], "radius": 1.0, "ground": "wet" },
+    { "at": [-29.6, 39.6], "radius": 0.9, "ground": "wet" },
+    { "at": [-8.5, 36.5], "radius": 2.0, "ground": "trodden" }
   ],
   "waterlineTop": -1.0,
   "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },
@@ -65,7 +77,7 @@
     "version": 1,
     "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): small kit pieces scattered by Tools/World/Scatter Area 1 Camp Clutter. cells: expected pieces per 1 m cell (stony: times the Stony weight; rockFoot: at a camp rock or cliff foot; wallFoot: at a wall foot, times the Stony weight). recipes: pieces round an anchor. caps: most pieces per kind.",
     "seed": 7,
-    "caps": { "stone": 220, "pebble": 200, "rubble": 25, "chips": 30, "bark": 30, "straw": 40, "charcoal": 40, "ash": 30 },
+    "caps": { "stone": 260, "pebble": 400, "rubble": 25, "chips": 30, "bark": 30, "straw": 40, "charcoal": 40, "ash": 30 },
     "cells": {
       "stony": { "stone": 0.6, "pebble": 1.1 },
       "rockFoot": { "stone": 0.9, "pebble": 1.0, "rubble": 0.12 },
@@ -79,7 +91,7 @@
     },
     "anchors": [
       { "id": "home-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/PlayersZone/HomeYardDressing/Fire/FireRing", "footprint": 0.55, "radius": 0.9 },
-      { "id": "wretches-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/WretchesCorner/Fire", "footprint": 0.6, "radius": 0.8 },
+      { "id": "wretches-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/Fire", "footprint": 0.6, "radius": 0.8 },
       { "id": "stretch-basket", "recipe": "basket", "path": "Area1_Blockout/CampEdge/BrokenStretch/FireBasket", "footprint": 0.15, "radius": 0.6, "underCover": true },
       { "id": "gate-brazier", "recipe": "basket", "path": "Area1_Blockout/DockGate/Model/Brazier", "footprint": 0.15, "radius": 0.6, "underCover": true },
       { "id": "home-woodpile", "recipe": "wood", "path": "Area1_Blockout/TentCamp/PlayersZone/HomeYardDressing/WoodCorner", "footprint": 1.0, "radius": 1.4 },
@@ -97,7 +109,10 @@
       { "id": "east-court-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Fire", "footprint": 0.8, "radius": 0.75 },
       { "id": "east-court-woodpile", "recipe": "wood", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Woodpile", "footprint": 0.8, "radius": 1.3 },
       { "id": "east-court-chopping-block", "recipe": "wood", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/ChoppingBlock", "footprint": 0.3, "radius": 0.9 },
-      { "id": "east-court-shed-barrel", "recipe": "goods", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Barrel_Shed", "footprint": 0.4, "radius": 0.9 }
+      { "id": "east-court-shed-barrel", "recipe": "goods", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Barrel_Shed", "footprint": 0.4, "radius": 0.9 },
+      { "id": "wretches-straw-heap", "recipe": "goods", "path": "Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/StrawHeap", "footprint": 1.2, "radius": 1.0 },
+      { "id": "wretches-sacks", "recipe": "goods", "path": "Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/Sacks", "footprint": 0.5, "radius": 0.9 },
+      { "id": "wretches-barrel", "recipe": "goods", "path": "Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/Barrel", "footprint": 0.4, "radius": 0.9 }
     ],
     "areas": [
       { "id": "broken-stretch", "at": [2.8, 54.4], "radius": 3.6, "counts": { "stone": 16, "pebble": 18, "rubble": 2, "chips": 2, "bark": 4 } },
@@ -108,7 +123,9 @@
       { "id": "quay-shelf-east", "at": [18.2, 60.6], "radius": 2.6, "counts": { "stone": 8, "pebble": 14, "straw": 1, "chips": 1 } },
       { "id": "fishery-waterline-west", "at": [-32.0, 74.2], "radius": 2.6, "counts": { "stone": 8, "pebble": 10 } },
       { "id": "fishery-waterline-middle", "at": [-20.0, 71.2], "radius": 2.6, "counts": { "stone": 8, "pebble": 10 } },
-      { "id": "fishery-slip", "at": [-11.5, 69.0], "radius": 2.4, "counts": { "stone": 6, "pebble": 8, "bark": 3 } }
+      { "id": "fishery-slip", "at": [-11.5, 69.0], "radius": 2.4, "counts": { "stone": 6, "pebble": 8, "bark": 3 } },
+      { "id": "wretches-bank-foot", "at": [-16.2, 49.9], "radius": 1.8, "counts": { "stone": 6, "pebble": 8, "rubble": 1 } },
+      { "id": "wretches-bank-west", "at": [-30.6, 39.6], "radius": 1.6, "counts": { "stone": 5, "pebble": 7, "rubble": 1 } }
     ]
     },
   "decals": {
@@ -136,7 +153,12 @@
       { "line": "boss-stair", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "boss-garden-path", "kind": "prints", "width": 0.9, "tile": 2 },
       { "id": "east-court-walk", "kind": "prints", "width": 1.0, "tile": 2, "points": [[9, 20.5], [12.2, 20.2], [14.9, 20.7], [15.8, 22.4], [16.4, 24.8], [17, 28.5]] },
-      { "id": "east-court-fire-ring", "kind": "prints", "width": 0.9, "tile": 2, "closed": true, "points": [[16.8, 21.05], [17.59, 20.79], [18.08, 20.12], [18.08, 19.28], [17.59, 18.61], [16.8, 18.35], [16.01, 18.61], [15.52, 19.28], [15.52, 20.12], [16.01, 20.79]] }
+      { "id": "east-court-fire-ring", "kind": "prints", "width": 0.9, "tile": 2, "closed": true, "points": [[16.8, 21.05], [17.59, 20.79], [18.08, 20.12], [18.08, 19.28], [17.59, 18.61], [16.8, 18.35], [16.01, 18.61], [15.52, 19.28], [15.52, 20.12], [16.01, 20.79]] },
+      { "line": "wretches-ramp", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "wretches-stair", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "wretches-burrow", "kind": "prints", "width": 0.9, "tile": 2 },
+      { "line": "wretches-arrival", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "id": "wretches-fire-ring", "kind": "prints", "width": 0.9, "tile": 2, "closed": true, "points": [[-8.50, 37.85], [-7.71, 37.59], [-7.22, 36.92], [-7.22, 36.08], [-7.71, 35.41], [-8.50, 35.15], [-9.29, 35.41], [-9.78, 36.08], [-9.78, 36.92], [-9.29, 37.59]] }
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
     "anchors": { "recipes": ["fire", "basket"], "kind": "ash", "scale": 1.0 }

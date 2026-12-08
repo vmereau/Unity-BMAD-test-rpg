@@ -193,6 +193,14 @@
       "z": 21.8,
       "y": 6.35,
       "status": "exists"
+    },
+    {
+      "id": "O5",
+      "name": "Wretches' perch",
+      "x": -29.95,
+      "z": 41.1,
+      "y": 6.1,
+      "status": "exists"
     }
   ],
   "targets": [

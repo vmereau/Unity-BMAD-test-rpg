@@ -115,3 +115,7 @@ unexpectedly. Prompt rules and the per-clip prompt log for combat clips:
 - Six create calls sent together all ran and finished in under 30 s (east court T2–T7). A loose sheet between two
   buildings ("a tarp hangs across a narrow gap") was painted flat on the nearest wall, and an overview added a
   second copy of a named prop (a chopping block) outside the site: in a top-down view, give each prop's place.
+- **The look-setting view's mistakes are copied by the views that take it as reference** (Wretches' shelves W4): a
+  fire ring and two flags the model invented in W1 came back in the overview, though that prompt said "only one
+  fire ring" and "no flags". Regenerate a look-setting view that holds invented objects, or name each of them in the
+  later prompts as "in the second image only, do not copy".

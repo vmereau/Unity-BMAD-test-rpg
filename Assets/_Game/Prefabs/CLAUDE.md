@@ -26,6 +26,7 @@
 | `World/Cookhouse/` | The Area 1 canteen: generated prefab round a script-built Blender model, and its place command (own `CLAUDE.md`) |
 | `World/DockGate/` | The Area 1 dock gate: generated prefab round a script-built Blender model (own `CLAUDE.md`) |
 | `World/EastCourt/` | The Area 1 east court of worker huts: generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
+| `World/WretchesShelves/` | The Area 1 Wretches' Shelves (deck on the bank, hovels, perch, burrow in a terrain hole): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/Fishery/` | The Area 1 Company fishery and its pier: generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/Water_Volume` | Lakes, rivers: swimmable water — contract below |
 | `World/Containers/` | `Base_Container` |

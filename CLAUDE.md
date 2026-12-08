@@ -153,6 +153,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 | Gang house prefab | `Prefabs/World/GangHouse/CLAUDE.md` | Generated Area 1 gang house (lodge on a rubble base, deck, pier, walkway, the basement behind a hidden door under a terrain hole, the shored smuggling tunnel to the warehouse cellar), the wilderness gate beside it, their pipeline and contract, the command that readies the site, and known limits |
 | Cookhouse prefab | `Prefabs/World/Cookhouse/CLAUDE.md` | Generated Area 1 canteen (cookhouse with kitchen and restricted store, porch, mess shelter, tables, alley fence), its contract, and the command that places it with its dressing, the moved NPCs and the store's restricted area |
 | Fishery prefab | `Prefabs/World/Fishery/CLAUDE.md` | Generated Area 1 Company fishery (smokehouse, cart shed, racks, skiffs) and the pier joined to the warehouse quay, in movable pieces: pipeline, contract, the place command (waypoints, pier restricted area) and known limits |
+| Wretches' Shelves prefab | `Prefabs/World/WretchesShelves/CLAUDE.md` | Generated Area 1 Wretches' Shelves (plank deck on the bank, hovels, perch, log stair, plank ramp, burrow in a terrain hole) in movable pieces: pipeline, the terrain hole and the bake, walk rules, known limits |
 | East court prefab | `Prefabs/World/EastCourt/CLAUDE.md` | Generated Area 1 east court (bunkhouse, twin hut, long hut, sleeping shed, yard fire, gateway, hidden passage) in movable pieces: pipeline, the place command (real beds and door, removed huts, opened wall) and known limits |
 | Item prefabs | `Prefabs/Items/CLAUDE.md` | World-item (drop / pickup) requirements |
 | Weapon prefabs | `Prefabs/Items/Weapons/CLAUDE.md` (+ `WEAPON_TOOLS.md`) | `_World` / `_Visual` convention, sockets, grip; topic file: Weapon Creator / Pose Tuner |
@@ -184,6 +185,10 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 - **`manage_asset(action="move")`** is unreliable — partial moves have been observed. Fallback: `Bash mv` (move the `.meta` too) + `refresh_unity(mode="force")`.
 - **`manage_gameobject(create)` ignores `component_properties` for Canvas `renderMode`** — Canvas always defaults to `renderMode = 2` (World Space). After creating a Canvas GO, always follow up with `manage_components set_property renderMode 0` to set Screen Space Overlay.
 - **`refresh_unity(mode="force")` after direct YAML edits destroys the edits** — Unity reimports from cached in-memory state, discarding disk changes. After YAML-editing a `.prefab` file directly, always use `refresh_unity(mode="if_dirty")`. Never use `force` after a raw YAML edit.
+- **`run_tests` (EditMode) saves the open scene and leaves an empty untitled one open**: reopen the scene before any scene work
+  (`EditorSceneManager.OpenScene`). A compile error in the test assembly does not fail the run: it uses the last
+  assembly that compiled, so new tests are silently absent. Read the console for `error CS` before trusting a pass. A
+  compile error anywhere also keeps `manage_editor(play)` from entering Play while it answers "Entered play mode".
 - The scene-loading quirk (`manage_scene(load)` can't reach sub-folder scenes) lives in `Scenes/CLAUDE.md`.
 
 ---
