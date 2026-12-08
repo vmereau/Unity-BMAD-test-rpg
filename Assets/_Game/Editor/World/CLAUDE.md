@@ -34,6 +34,7 @@
 | `Capture Fishery Ground`, `Build Fishery Prefab`, `Place Area 1 Fishery`, `Reset Fishery Pier Restricted Area` | `FisheryBuilder` | `Prefabs/World/Fishery/Fishery.prefab` from the fishery model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `StagingYard` root in movable pieces; the place command removes the old kit deck, moves the Dock Guard's waypoints onto the pier and builds `RA_Docks/RA fishery pier` (hand-owned afterwards) |
 | `Build Gang House Prefab`, `Build Wilderness Gate Prefab`, `Place Area 1 Gang House` | `GangHouseBuilder`, `DockGateBuilder` | `Prefabs/World/GangHouse/GangHouse.prefab` and `Prefabs/World/DockGate/WildernessGate.prefab` from their models and parts files; then, in the scene, the lowered bank under the gang house's deck, the terrain hole over its basement, the old wilderness opening's barricades removed and `TollGates/TollGate_Wilderness` moved into the gateway (pipeline: `Prefabs/World/GangHouse/CLAUDE.md`); capture the sculpt, run Camp Edge and Sites, rebake afterwards |
 | `Build Cookhouse Prefab`, `Place Area 1 Canteen` | `CookhouseBuilder` | `Prefabs/World/Cookhouse/Cookhouse.prefab` from the cookhouse model and its parts file, then the canteen in the scene: levelled ground, the instance, `Canteen/Dressing`, moved gameplay objects, `RestrictedAreas/RA_CookhouseStore` (pipeline: that folder's `CLAUDE.md`); capture the sculpt and rebake afterwards |
+| `Build East Court Prefab`, `Place Area 1 East Court` | `EastCourtBuilder` | `Prefabs/World/EastCourt/EastCourt.prefab` from the east court model and its parts file, then the court in the hand-owned `TentCamp/PlayersZone`: ten graybox huts, a tarp and a fire removed, two `Camp/WallRun` logs removed for the gateway, the instance, its goods and floor beds, the door of `worker-hut-13` (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
 Sites, river, lake, ford, roads and site features are read from `docs/World/Areas/area-001/layout.json`
@@ -526,6 +527,11 @@ These author hand-owned geometry once; they are not part of the run order.
   deletes each graybox hut it swaps (one undo step, no save, no bake) and never moves one. It measures plots with
   `Physics.OverlapBox` in edit mode, so it calls `Physics.SyncTransforms()` first; inactive objects are not seen.
   Order for the camp: `Build Worker Hut Kit Prefabs` → `Replace Graybox Worker Huts` → `Dress Home Yard` → rebake.
+
+- **`Tools/World/Place Area 1 East Court`** (`EastCourtBuilder.Place`) edits the hand-owned `TentCamp/PlayersZone`
+  and `Camp/WallRun` by design, so it uses `GameObject.Find`. Rerunnable: an existing `EastCourt` root and pieces
+  moved by hand stay as they are; goods and beds are rebuilt. Never saves, never bakes. Contract:
+  `Prefabs/World/EastCourt/CLAUDE.md`.
 
 Site facts for all of them: `Scenes/STARTING_TOWN.md` → Mafia buildings / Home yard art pass / Hut rollout.
 

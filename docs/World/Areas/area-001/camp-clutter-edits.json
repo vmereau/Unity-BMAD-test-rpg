@@ -1,7 +1,7 @@
 {
   "version": 1,
   "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): last scatter and hand edits. Written by Tools/World/Scatter Area 1 Camp Clutter and Capture Area 1 Camp Clutter Hand Edits; don't edit by hand.",
-  "placedHash": 2354322408,
+  "placedHash": 259257164,
   "moved": [],
   "removed": [],
   "added": [],
@@ -6684,6 +6684,386 @@
         0.8966011,
         0.8966011,
         0.8966011
+      ]
+    },
+    {
+      "id": "east-court-chopping-block.bark0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Bark_1.prefab",
+      "p": [
+        12.77651,
+        0.468168259,
+        15.4947233
+      ],
+      "r": [
+        -0.0042211106,
+        0.311603218,
+        0.002136299,
+        0.950200558
+      ],
+      "s": [
+        0.266878933,
+        0.2538845,
+        0.266878933
+      ]
+    },
+    {
+      "id": "east-court-chopping-block.bark3",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Bark_1.prefab",
+      "p": [
+        13.0722256,
+        0.470609665,
+        17.0262012
+      ],
+      "r": [
+        -0.000410177541,
+        0.008342079,
+        0.000403390441,
+        0.999965
+      ],
+      "s": [
+        0.285752356,
+        0.279738039,
+        0.285752356
+      ]
+    },
+    {
+      "id": "east-court-chopping-block.chips0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
+      "p": [
+        13.1592035,
+        0.463537216,
+        15.2478275
+      ],
+      "r": [
+        -0.00326969544,
+        0.1692185,
+        0.00231143739,
+        0.9855705
+      ],
+      "s": [
+        0.658885539,
+        0.658885539,
+        0.658885539
+      ]
+    },
+    {
+      "id": "east-court-chopping-block.chips1",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
+      "p": [
+        12.9504347,
+        0.470609665,
+        17.01999
+      ],
+      "r": [
+        -0.000650715141,
+        0.9178464,
+        -0.000257810781,
+        0.3969351
+      ],
+      "s": [
+        0.6317692,
+        0.5889783,
+        0.6317692
+      ]
+    },
+    {
+      "id": "east-court-chopping-block.chips2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
+      "p": [
+        13.79025,
+        0.470609665,
+        15.4957056
+      ],
+      "r": [
+        -0.0017396718,
+        0.399935544,
+        0.000682674057,
+        0.916541338
+      ],
+      "s": [
+        0.6177376,
+        0.6177376,
+        0.6177376
+      ]
+    },
+    {
+      "id": "east-court-fire.ash0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_0.prefab",
+      "p": [
+        16.10483,
+        0.467306852,
+        20.7344322
+      ],
+      "r": [
+        -3.46804754E-08,
+        0.834742665,
+        -1.69114131E-07,
+        -0.5506402
+      ],
+      "s": [
+        0.521737933,
+        0.0597788841,
+        0.521737933
+      ]
+    },
+    {
+      "id": "east-court-fire.ash2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_3.prefab",
+      "p": [
+        16.0228214,
+        0.466523826,
+        19.978096
+      ],
+      "r": [
+        -1.7229361E-07,
+        0.7500651,
+        -1.08277609E-08,
+        0.6613641
+      ],
+      "s": [
+        0.684481263,
+        0.091315344,
+        0.684481263
+      ]
+    },
+    {
+      "id": "east-court-fire.ash4",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_4.prefab",
+      "p": [
+        17.5108948,
+        0.467532545,
+        19.8805141
+      ],
+      "r": [
+        -1.67940456E-07,
+        0.8516384,
+        -3.99790743E-08,
+        0.5241298
+      ],
+      "s": [
+        0.4909113,
+        0.058833003,
+        0.4909113
+      ]
+    },
+    {
+      "id": "east-court-fire.ash6",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_0.prefab",
+      "p": [
+        17.4682655,
+        0.468141049,
+        19.5763588
+      ],
+      "r": [
+        -1.720345E-07,
+        0.6458001,
+        1.436846E-08,
+        0.763506532
+      ],
+      "s": [
+        0.352494,
+        0.0446806923,
+        0.352494
+      ]
+    },
+    {
+      "id": "east-court-fire.ash7",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_4.prefab",
+      "p": [
+        17.3788548,
+        0.468310177,
+        18.85029
+      ],
+      "r": [
+        4.78571849E-08,
+        0.483370066,
+        -1.65867462E-07,
+        -0.8754161
+      ],
+      "s": [
+        0.4122273,
+        0.04396535,
+        0.4122273
+      ]
+    },
+    {
+      "id": "east-court-fire.charcoal1",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_3.prefab",
+      "p": [
+        17.43142,
+        0.467273921,
+        18.97231
+      ],
+      "r": [
+        3.77558464E-08,
+        0.5353405,
+        -1.68454221E-07,
+        -0.8446364
+      ],
+      "s": [
+        0.234586358,
+        0.186378092,
+        0.234586358
+      ]
+    },
+    {
+      "id": "east-court-fire.charcoal11",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_4.prefab",
+      "p": [
+        16.2716,
+        0.465748072,
+        18.739151
+      ],
+      "r": [
+        -1.29506944E-07,
+        0.06290107,
+        1.14150232E-07,
+        0.998019755
+      ],
+      "s": [
+        0.383746654,
+        0.2323779,
+        0.383746654
+      ]
+    },
+    {
+      "id": "east-court-fire.charcoal4",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_4.prefab",
+      "p": [
+        18.1140862,
+        0.466170371,
+        19.8000088
+      ],
+      "r": [
+        -7.76731355E-08,
+        0.949640334,
+        -1.54172653E-07,
+        -0.313342035
+      ],
+      "s": [
+        0.336911917,
+        0.212193012,
+        0.336911917
+      ]
+    },
+    {
+      "id": "east-court-fire.charcoal9",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_1.prefab",
+      "p": [
+        16.3633976,
+        0.464246839,
+        18.9055157
+      ],
+      "r": [
+        -1.24240827E-07,
+        0.999839,
+        -1.198605E-07,
+        0.01794178
+      ],
+      "s": [
+        0.361153632,
+        0.275809973,
+        0.361153632
+      ]
+    },
+    {
+      "id": "east-court-fire.stone0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_5.prefab",
+      "p": [
+        17.1975079,
+        0.454539418,
+        20.6556549
+      ],
+      "r": [
+        -1.28483E-08,
+        0.769823432,
+        -1.3750784E-07,
+        -0.638256848
+      ],
+      "s": [
+        0.6259793,
+        0.6010234,
+        0.6259793
+      ]
+    },
+    {
+      "id": "east-court-shed-barrel.straw1",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+      "p": [
+        15.5653477,
+        0.468868852,
+        11.1206923
+      ],
+      "r": [
+        -0.004125841,
+        0.9265297,
+        0.00115571,
+        0.376197129
+      ],
+      "s": [
+        0.304832637,
+        0.269768447,
+        0.304832637
+      ]
+    },
+    {
+      "id": "east-court-woodpile.bark2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Bark_2.prefab",
+      "p": [
+        11.9363928,
+        0.470609665,
+        16.98057
+      ],
+      "r": [
+        0.000631964242,
+        0.7647219,
+        -0.00186298881,
+        -0.644357562
+      ],
+      "s": [
+        0.2090412,
+        0.2090412,
+        0.2090412
+      ]
+    },
+    {
+      "id": "east-court-woodpile.bark3",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Bark_2.prefab",
+      "p": [
+        10.6942062,
+        0.466587067,
+        16.3870468
+      ],
+      "r": [
+        -0.004576289,
+        0.7128189,
+        -0.00167631288,
+        0.7013312
+      ],
+      "s": [
+        0.242364615,
+        0.242364615,
+        0.242364615
+      ]
+    },
+    {
+      "id": "east-court-woodpile.chips0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
+      "p": [
+        11.8924913,
+        0.470609665,
+        16.8355045
+      ],
+      "r": [
+        -0.00124055741,
+        0.988069236,
+        -0.00218611769,
+        0.15399003
+      ],
+      "s": [
+        0.726200938,
+        0.726200938,
+        0.726200938
       ]
     },
     {

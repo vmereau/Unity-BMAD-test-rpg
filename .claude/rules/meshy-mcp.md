@@ -112,3 +112,6 @@ unexpectedly. Prompt rules and the per-clip prompt log for combat clips:
   colour: name them by position ("the orange deck on the right, over the water").
 - A river behind buildings seen from a slope was painted as grass (fishery F1); "the river stays open water" in the
   repaint rules kept it in the six later views.
+- Six create calls sent together all ran and finished in under 30 s (east court T2–T7). A loose sheet between two
+  buildings ("a tarp hangs across a narrow gap") was painted flat on the nearest wall, and an overview added a
+  second copy of a named prop (a chopping block) outside the site: in a top-down view, give each prop's place.

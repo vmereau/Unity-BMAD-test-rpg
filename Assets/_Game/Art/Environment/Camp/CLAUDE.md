@@ -16,7 +16,9 @@
 > compound's beach and the pier rebuilt to join the quay (captures, prompts, build brief, as built):
 > `FISHERY_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Fishery/CLAUDE.md`. The gang boss's compound
 > above the fight pit (house, overlook box, public stand, physic garden; captures, prompts, build brief; not built
-> yet): `BOSS_COMPOUND_CONCEPTS.md`. The ground of the
+> yet): `BOSS_COMPOUND_CONCEPTS.md`. The east court of worker huts and the hut family it is rebuilt with (twin hut,
+> bunkhouse, sleeping shed, roof variations; captures, prompts, build brief, as built):
+> `EAST_COURT_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/EastCourt/CLAUDE.md`. The ground of the
 > starting corner and the docks (terrain layers, paint, grass; captures and ground-only prompts): `GROUND_CONCEPTS.md`.
 
 ---
@@ -48,7 +50,9 @@ lean-to and a fire basket in one FBX with a parts file; same library; its round 
 barge, the tally room, the retaining wall and the cellar's side room (`Prefabs/World/Warehouse/CLAUDE.md` → Quay).
 `gang house` (the lodge on a rubble base, deck, pier, walkway, basement and the shored smuggling tunnel in one FBX
 with a parts file; same library; its frame stands turned 205° in the scene, so world points go through `to_local`;
-see `Prefabs/World/GangHouse/CLAUDE.md`), `wilderness gate` (the dock gate's gateway alone: its script loads the
+see `Prefabs/World/GangHouse/CLAUDE.md`), `east court` (bunkhouse, twin hut, long hut, sleeping shed, yard pieces and two roof variations in one FBX with
+a parts file; same library, on the hut shell's wood; see `Prefabs/World/EastCourt/CLAUDE.md`),
+`wilderness gate` (the dock gate's gateway alone: its script loads the
 dock gate's and exports two of its parts).
 
 ---

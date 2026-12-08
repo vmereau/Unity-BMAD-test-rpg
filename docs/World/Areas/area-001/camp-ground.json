@@ -8,7 +8,8 @@
     { "id": "fishery-bank", "min": [-41, 59.4], "max": [-10, 62.4], "ground": "grass", "edge": 1.5 },
     { "id": "fishery-beach", "min": [-41, 62.4], "max": [-3, 77.5], "ground": "trodden", "edge": 2 },
     { "id": "boss-shelf", "min": [44, 9.3], "max": [65, 17.5], "ground": "grass", "edge": 1.5 },
-    { "id": "pit-west-bank", "min": [37, 10], "max": [46.5, 28], "ground": "grass", "edge": 2 }
+    { "id": "pit-west-bank", "min": [37, 10], "max": [46.5, 28], "ground": "grass", "edge": 2 },
+    { "id": "east-court", "min": [8.5, 9.5], "max": [25, 26.5], "ground": "packed", "edge": 1.5 }
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -31,7 +32,16 @@
     { "id": "fishery-shed", "ground": "trodden", "width": 2.4, "points": [[-29, 58.8], [-29, 63.2]] },
     { "id": "boss-stair", "ground": "trodden", "width": 2.0, "points": [[33, 18.5], [37, 21.5], [40.8, 22.6]] },
     { "id": "boss-garden-path", "ground": "trodden", "width": 1.5, "points": [[55.9, 16.1], [56.75, 14.6], [56.75, 12.35], [56.75, 10.6]] },
-    { "id": "boss-garden-beds", "ground": "trodden", "width": 1.5, "points": [[56.75, 12.35], [61.05, 12.35], [61.05, 14.5]] }
+    { "id": "boss-garden-beds", "ground": "trodden", "width": 1.5, "points": [[56.75, 12.35], [61.05, 12.35], [61.05, 14.5]] },
+    { "id": "east-court-gate", "ground": "trodden", "width": 2.0, "points": [[6.8, 20.6], [9, 20.5], [12.2, 20.2], [15, 19.9]] },
+    { "id": "east-court-north", "ground": "trodden", "width": 1.8, "points": [[15.8, 21.4], [16.4, 24.8], [17, 28.5], [17, 30.2]] },
+    { "id": "east-court-bunk", "ground": "trodden", "width": 1.5, "points": [[15.6, 18.6], [14.6, 15.8], [13.2, 13.8], [11.85, 13.2]] },
+    { "id": "east-court-bunk-north", "ground": "trodden", "width": 1.5, "points": [[9.38, 17.0], [10.3, 18.6], [11.8, 19.8]] },
+    { "id": "east-court-shed", "ground": "trodden", "width": 1.6, "points": [[17.4, 17.9], [18.2, 15.2], [18.9, 12.7]] },
+    { "id": "east-court-twin", "ground": "trodden", "width": 1.5, "points": [[17.4, 21.6], [18.8, 24.4], [19.95, 26.7]] },
+    { "id": "east-court-long", "ground": "trodden", "width": 1.3, "points": [[18.2, 21.9], [20.2, 23.0], [21.4, 23.2]] },
+    { "id": "east-court-passage", "ground": "trodden", "width": 1.2, "points": [[18.6, 20.6], [20.4, 21.3], [21.6, 21.3]] },
+    { "id": "east-court-twin-north", "ground": "trodden", "width": 1.3, "points": [[23.05, 30.1], [22.4, 31.6]] }
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -44,7 +54,10 @@
     { "at": [-22.4, 70.9], "radius": 1.2, "ground": "wet" },
     { "at": [-28.0, 70.2], "radius": 1.5, "ground": "wet" },
     { "at": [55.7, 14.95], "radius": 0.9, "ground": "wet" },
-    { "at": [40.8, 22.8], "radius": 1.0, "ground": "wet" }
+    { "at": [40.8, 22.8], "radius": 1.0, "ground": "wet" },
+    { "at": [16.8, 19.7], "radius": 2.2, "ground": "trodden" },
+    { "at": [12.15, 13.2], "radius": 0.8, "ground": "wet" },
+    { "at": [16.1, 12.9], "radius": 0.9, "ground": "wet" }
   ],
   "waterlineTop": -1.0,
   "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },
@@ -80,7 +93,11 @@
       { "id": "fishery-barrels", "recipe": "goods", "path": "Area1_Blockout/StagingYard/Pieces/BarrelStack", "footprint": 0.9, "radius": 1.3 },
       { "id": "boss-firewood", "recipe": "wood", "path": "Area1_Blockout/TentCamp/MafiaZone/BossCompound/Pieces/Firewood", "footprint": 0.8, "radius": 1.3 },
       { "id": "boss-mushroom-logs", "recipe": "wood", "path": "Area1_Blockout/TentCamp/MafiaZone/BossCompound/Pieces/MushroomLogs", "footprint": 0.9, "radius": 1.4 },
-      { "id": "boss-rain-barrel", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/BossCompound/Pieces/RainBarrel", "footprint": 0.5, "radius": 0.9 }
+      { "id": "boss-rain-barrel", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/BossCompound/Pieces/RainBarrel", "footprint": 0.5, "radius": 0.9 },
+      { "id": "east-court-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Fire", "footprint": 0.8, "radius": 0.75 },
+      { "id": "east-court-woodpile", "recipe": "wood", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Woodpile", "footprint": 0.8, "radius": 1.3 },
+      { "id": "east-court-chopping-block", "recipe": "wood", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/ChoppingBlock", "footprint": 0.3, "radius": 0.9 },
+      { "id": "east-court-shed-barrel", "recipe": "goods", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Barrel_Shed", "footprint": 0.4, "radius": 0.9 }
     ],
     "areas": [
       { "id": "broken-stretch", "at": [2.8, 54.4], "radius": 3.6, "counts": { "stone": 16, "pebble": 18, "rubble": 2, "chips": 2, "bark": 4 } },
@@ -117,7 +134,9 @@
       { "line": "fishery-smoke-door", "kind": "prints", "width": 1.0, "tile": 2 },
       { "id": "fishery-beach-walk", "kind": "prints", "width": 1.0, "tile": 2, "points": [[-29, 62.6], [-24.4, 59.9], [-18, 61], [-10, 62.4], [-5, 63.6]] },
       { "line": "boss-stair", "kind": "prints", "width": 1.0, "tile": 2 },
-      { "line": "boss-garden-path", "kind": "prints", "width": 0.9, "tile": 2 }
+      { "line": "boss-garden-path", "kind": "prints", "width": 0.9, "tile": 2 },
+      { "id": "east-court-walk", "kind": "prints", "width": 1.0, "tile": 2, "points": [[9, 20.5], [12.2, 20.2], [14.9, 20.7], [15.8, 22.4], [16.4, 24.8], [17, 28.5]] },
+      { "id": "east-court-fire-ring", "kind": "prints", "width": 0.9, "tile": 2, "closed": true, "points": [[16.8, 21.05], [17.59, 20.79], [18.08, 20.12], [18.08, 19.28], [17.59, 18.61], [16.8, 18.35], [16.01, 18.61], [15.52, 19.28], [15.52, 20.12], [16.01, 20.79]] }
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
     "anchors": { "recipes": ["fire", "basket"], "kind": "ash", "scale": 1.0 }

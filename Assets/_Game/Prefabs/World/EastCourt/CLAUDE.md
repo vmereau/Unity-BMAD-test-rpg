@@ -1,0 +1,54 @@
+# CLAUDE.md — Assets/_Game/Prefabs/World/EastCourt
+
+> Loaded when Claude accesses files in this folder. The generated east court of `TentCamp/PlayersZone`
+> (`spec-area-1-east-court-hut-family`): bunkhouse, twin hut, long hut, sleeping shed, yard fire, gateway, hidden
+> passage and two roof variations, in movable pieces. Look, build brief and *As built*:
+> `Art/Environment/Camp/EAST_COURT_CONCEPTS.md`. Piece model: `Prefabs/World/Fishery/CLAUDE.md` and the guard post.
+
+---
+
+## Pipeline
+
+`Art/Environment/Camp/models/east court/Source~/build_east_court.py` (loads the warehouse's script as its library)
+→ `EastCourt.fbx` + `EastCourt.json` → `Tools/World/Build East Court Prefab` (`EastCourtBuilder.Build`) →
+`EastCourt.prefab` → `Tools/World/Place Area 1 East Court` (`EastCourtBuilder.Place`) → rebake → the ground
+(paint, scatter, decals). The script is the only source of sizes and of each piece's first pose. In a Blender
+session: `runpy.run_path(path, run_name="east_court_lib")`, then `ns["main"]()`.
+
+- **One wood.** The library's wood slots are remapped to `M_Camp_HutShell` / `M_Camp_HutShellDark`; parts named
+  `Blankets`, `Sacks`, `Cloth`, `Bark` take `M_Camp_WoolGrey`, `M_Camp_SackCloth`, `M_Camp_Tarp`,
+  `M_Camp_PalisadeLog` (`EastCourtBuilder.PartMaterials`).
+- **Pieces** (`Root/Pieces/<name>`, 22; about 21,000 triangles): `Bunkhouse`, `TwinHut`, `LongHut`,
+  `SleepingShed`, `Fire`, `Seat_A/B/C`, `Stool`, `LanternPole`, `Woodpile`, `ChoppingBlock`, `Barrel_Shed`,
+  `Barrel_LongHut`, `Gateway`, `Passage`, `Gap_LongTwin_W/E`, `Gap_Bunk_W/E`, `Hut15_Canvas`, `Hut14_Bark`. Each
+  carries its meshes, colliders, Not Walkable volumes and lights, built by `GuardPostBuilder.BuildPiece`.
+- **Nothing a player uses is modelled.** Beds and doors are the game's prefabs, placed by the place command: the
+  shed's three beds are `Bed_FloorPallet` (listed as goods of `SleepingShed`, kit name `Bed_FloorPallet`), the door
+  of `worker-hut-13` is `Poor small door`. Never model a door leaf or a bed that looks usable into a piece
+  (`EastCourtPrefabTests.NothingAPlayerUses_IsModelled…`). The bunkhouse's and the huts' pallets are plain furniture.
+- **Goods** (`<piece>/Goods`, rebuilt on every place run, out of the bake): the kettle and a bowl (kit props), the
+  straw on floors (`Clutter_Straw` prefabs at 0.4–0.5: modelled straw read as striped boards) and the floor beds.
+
+## Place command
+
+An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); rerunnable, never saves or bakes.
+
+- Removes the ten graybox huts, `worker-tarp-south` and `Fire` it replaces, and `Camp/WallRun/SM_Wall_A (1)` and
+  `(2)` for the gateway. Only on the run that opens the wall it shifts `SM_Cart_02`, `SM_Crate_02` and
+  `SM_crateLogs` aside.
+- Instantiates the prefab as `PlayersZone/EastCourt` when absent; an existing root and its hand-moved pieces are
+  left as they stand.
+- Rebuilds every piece's `Goods`, and hangs `worker-hut-13/Door` (a child of the hut, so it follows it): unlocked,
+  no key, no owner, save id `area1-east-court-hut-13-door`, fitted to the variant's doorway
+  (`WorkerHutKitBuilder.TryGetVariant`). An existing door is only put back in the doorway. **Rebake after the
+  first run:** the door's `NavCut` closes the doorway and NPCs cross by its runtime link.
+
+## Known limits
+
+- `Hut15_Canvas` and `Hut14_Bark` stand at their huts' world poses from the script: they don't follow a moved hut.
+- The twin hut's east room opens north, onto the lane: the long hut stands before its south wall.
+- The gateway's clear way is about 2.2 m: `Flag_3`'s pole and the log crate stand in its south part.
+- `YardFire`'s light sits 1.5 m up, over the pot: at fire height the stone ring and the pot shadow the yard.
+- The clutter anchor on `Fire` uses footprint 0.8: the ring's box collider (0.62 half) rejects pieces nearer.
+- `EveryDoorway_…StandsClear` tests the prefab alone: it does not see a doorway shut in by another piece. Ask the
+  NavMesh for a path into every room after a layout change.

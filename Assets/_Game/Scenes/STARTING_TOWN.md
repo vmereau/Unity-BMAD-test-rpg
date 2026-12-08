@@ -499,6 +499,24 @@ East side of the home yard, built by `Dress Home Yard` in `HomeYardDressing/East
 - Moving hut-05, hut-06, `worker-hut` or the ramp moves the tarps on the next dresser run; a hut swapped back to
   graybox makes the dresser skip its tarp.
 
+### East court (`spec-area-1-east-court-hut-family`)
+
+`PlayersZone/EastCourt` (x 7..25, z 9.5..30) replaced ten huts, `worker-tarp-south` and the graybox `Fire` with a
+court round one fire: a bunkhouse (five pallets, doors east and north), a twin hut (west room to the court under a
+porch, east room to the lane north), a long hut with a bark roof, an open sleeping shed against the inner palisade
+with three `Bed_FloorPallet` (places to sleep, no owner), log seats, a woodpile and a lantern pole. Pieces, place
+command and limits: `Prefabs/World/EastCourt/CLAUDE.md`; look: `Art/Environment/Camp/EAST_COURT_CONCEPTS.md`.
+
+- **Ways in:** the gateway cut in `Camp/WallRun` at (9, 19.9), in line with `Flag_3` (clear way about 2.2 m); the
+  north entrance at (17, 28.5); a hidden 1.3 m passage behind the tarp at (21.75, 21.3), between `worker-hut-15`
+  and the long hut, toward the mafia tarp bay (Not Walkable to agents).
+- Kept huts: `worker-hut-13` (now with a real, unlocked `Door`), `worker-hut-15` (canvas patch), `worker-hut-14 (2)`
+  (bark roof). Moving 15 or 14 (2) leaves its roof piece behind.
+- The bunkhouse stands at (9.38, 13.2), moved west by hand on 2026-12-08; the script holds the same pose.
+- Ground: zone `east-court`, lines `east-court-*`, decal routes `east-court-walk` and `east-court-fire-ring` in
+  `camp-ground.json`. Lines and routes are world points: move them when a doorway moves.
+- `hand-edits.json` still lists the removed huts and fire: untick those rows in the Hand Edits window.
+
 ### Hobb's hut and bed
 
 **Hobb owns his hut (`spec-hobb-hut-ownership`):**
