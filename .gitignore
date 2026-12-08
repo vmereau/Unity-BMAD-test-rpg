@@ -65,3 +65,6 @@ Tools/Blender/sources/base_hero_v2/
 # Local Mixamo animation packs (large, kept locally)
 /Assets/mixamo packs/
 /Assets/mixamo packs.meta
+
+# Python bytecode caches (Blender build scripts)
+__pycache__/
