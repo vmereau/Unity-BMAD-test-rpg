@@ -1,50 +1,63 @@
 # CLAUDE.md — Assets/_Game/Prefabs/World/WretchesShelves
 
 > Loaded when Claude accesses files in this folder. The generated Wretches' Shelves of `TentCamp/WretchesCorner`
-> (`spec-area-1-wretches-shelves`): a plank deck on posts against the bank, hovels on it and before it, a perch,
-> a log stair, a plank ramp and a burrow in a terrain hole, in movable pieces. Look, build brief and *As built*:
-> `Art/Environment/Camp/WRETCHES_SHELVES_CONCEPTS.md`. Piece model: `Prefabs/World/EastCourt/CLAUDE.md` and the
-> guard post.
+> (`spec-area-1-wretches-shelves`, second pass `spec-area-1-wretches-shelves-rooms`): a plank deck on posts against
+> the bank, four rooms on it built into the rock, three alcoves and a burrow under it, four hovels in the yard, a
+> perch, a log stair and a plank ramp, in movable pieces. The rooms, alcoves and burrow stand in terrain holes. Look,
+> build brief and *As built*: `Art/Environment/Camp/WRETCHES_SHELVES_CONCEPTS.md`. Piece model:
+> `Prefabs/World/EastCourt/CLAUDE.md` and the guard post.
 
 ---
 
 ## Pipeline
 
-`Tools/World/Capture Wretches Shelves Ground` (`Source~/wretches_shelves_ground.json`: the burrow's hole cells and
-the bank's heights at their corners) → `Art/Environment/Camp/models/wretches shelves/Source~/build_wretches_shelves.py`
+`Tools/World/Capture Wretches Shelves Ground` (`Source~/wretches_shelves_ground.json`: the hole cells and the
+bank's heights over a window of 16 × 10 terrain corners) → `Art/Environment/Camp/models/wretches shelves/Source~/build_wretches_shelves.py`
 (loads the east court's script, which loads the warehouse's; `blender -b -P`) → `WretchesShelves.fbx` +
 `WretchesShelves.json` → `Tools/World/Build Wretches Shelves Prefab` → `WretchesShelves.prefab` →
 `Tools/World/Place Area 1 Wretches Shelves` → `Tools/World/Capture Area 1 Terrain Sculpt` (first run) → rebake → the
 ground (paint, scatter, decals). All three commands are `WretchesShelvesBuilder`'s. The script is the only source of
-sizes and of each piece's first pose; the hole's rectangle is the builder's (`BurrowHole`).
+sizes and of each piece's first pose; the holes' rectangles are the builder's (`Holes`), and the script refuses a
+capture made for other cells.
 
 - **Frame.** Root at world (−22, 0.6, 44), unturned. The west arm runs along the diagonal bank: `P(s, off)` in the
   script gives the point `s` metres along the foot line from (−31, 41.5) and `off` metres out of the bank.
-- **Pieces** (`Shelves/Pieces/<name>`, 27; about 30,000 triangles): `Shelf_West`, `Shelf_North`, `ShelfHovel_1..4`,
-  `Perch`, `LogStair`, `PlankRamp`, `StrawHeap`, `BayBed_1..3`, `Burrow`, `Hovel_1..6`, `LeanTo`, `Fire`, `Seat_A/B`,
-  `LampPost`, `Barrel`, `Sacks`.
-- **One wood** as in the east court; own parts: `Blankets`, `Sacks`, `Cloth`, `Rags`, `Bark`, `Straw`, `Bank`
-  (`WretchesShelvesBuilder.PartMaterials`). `Bank` is the piece of bank the hole takes away, rebuilt from the
-  captured heights on `M_Camp_BankRock` (URP Lit on the terrain rock layer's textures, mapped as the terrain is).
+- **Pieces** (`Shelves/Pieces/<name>`, 26; about 31,000 triangles): `Shelf_West`, `Shelf_North`, `ShelfRoom_1..4`,
+  `Perch`, `LogStair`, `PlankRamp`, `StrawHeap`, `Bank_West`, `Alcove_1..3`, `Burrow`, `Hovel_1..4`, `LeanTo`, `Fire`,
+  `Seat_A/B`, `LampPost`, `Barrel`, `Sacks`. A room or hovel piece carries a `door` point in the parts file (the
+  doorway's middle), which the tests stand a capsule in.
+- **One wood** as in the east court; own parts: `Blankets`, `Sacks`, `Bark`, `Straw`, `Bank`, `RockFloor`
+  (`WretchesShelvesBuilder.PartMaterials`). `Bank` is the bank the holes take away, rebuilt from the captured
+  heights on `M_Camp_BankRock` (URP Lit on the terrain rock layer's textures, mapped as the terrain is), with the
+  rooms, alcoves and burrow hacked into it; `RockFloor` is the rooms' floor behind the deck, on the same material
+  but walkable. The rebuilt rock is one piece per arm (`Bank_West`, and inside `Burrow`): it is fitted to its hole
+  and is not meant to be moved; the rooms and alcoves in front of it are.
+- **No tarps** (decided by the user): each room and hovel has a roof of its own.
 - **Straw.** `T_Hay_01a_A` is a card: its lower 45% is empty. A modelled straw surface keeps its V inside the solid
   band (the heap folds it back and forth); a box projection shows black stripes.
-- **Beds** are the game's `Bed_FloorPallet`, as goods: three bays under the west arm, the open `Hovel_4`, the
-  lean-to. The other hovels are closed, solid dressing: nobody enters them (see *Known limits*).
+- **Beds** are the game's `Bed_FloorPallet`, as goods, fourteen: one in each shelf room, alcove and hovel, two in
+  the burrow, one under the lean-to. A bed follows its piece.
 - **Lights:** the fire and one kit lantern on a pole at the shelf's corner, both `ClockNightLight`.
 - **Kit rocks.** The place command stands eleven `SM_Rock_01/02/04` once, as `Environment/Rocks/WretchesBank`
-  (hand-owned from then on; never rebuilt while the group exists). Their full-detail meshes are 140k–283k triangles
+  (hand-owned from then on; a group without the child `Layout_Rooms` is the first pass's and is replaced once).
+  They sit where the rebuilt rock meets the terrain and in the crest over the rooms. Their full-detail meshes are 140k–283k triangles
   each (they have LOD groups): keep the count low. A rock hanging under 1.8 m over a walk closes it in the bake.
 
-## The burrow and the terrain
+## The holes and the terrain
 
-- The hole is 3 × 2 terrain cells (x −20.51..−17.58, z 49.80..51.76): the bank is a ridge about 2 m thick with the
-  palisade on it (`outer-fence-3` stands at z 52.1–52.5 there, and 0.9 m behind the west bank's foot line), so no
-  room goes deeper and nothing can be cut back.
-- `Area1TerrainBuilder` cuts the hole again on every terrain run (`CutBurrowHole`, from the parts file).
+- 21 terrain cells in six rectangles: nine on the west arm, a stair of cells along the diagonal bank
+  ((482,556) to (486,560)), and 6 × 2 on the north arm (x −20.54..−14.62, z 49.77..51.79). The bank is a ridge
+  two to three corners thick with the palisade on it, so no room goes deeper than about 1 m into the rock.
+- **No hole cell under a panel.** The place command refuses a hole cell that a `Panel_*` box of `CampEdge` overlaps
+  (`Overlaps`, a turned-box test): `Panel_052` covers cell (490, 564), which is why the north hole starts at
+  column 491.
+- `Area1TerrainBuilder` cuts the holes again on every terrain run (`CutHoles`, from the parts file).
 - **A bake collects the terrain without its holes.** The place command sinks the terrain corners that touch only
-  hole cells to 0.3 m under the yard (`SINK`), or the bank's face still stands in the mouth for agents. That is a
-  height edit: capture the sculpt after the first run. `BankDrift` compares the hole's rim only, and the ground
-  capture writes the inner corners as a line between their row's ends, sunk or not.
+  hole cells to 0.3 m under the yard (`SINK`). The north arm has five such corners, so the burrow and the front
+  1 m of the two north rooms bake. **The west arm has none** (its hole is one or two cells wide on a diagonal), so
+  the bank's slab still stands there for agents: they reach the deck half of the two west rooms and the alcove
+  mouths, not the rock half. The player enters everything (a terrain collider has no surface in a hole cell).
+- The sinking is a height edit: capture the sculpt after the first run. `BankDrift` compares the holes' rim only.
 - The place command refuses when the rim has moved more than 5 cm since the capture: capture, run the script,
   rebuild.
 
@@ -56,14 +69,20 @@ sizes and of each piece's first pose; the hole's rectangle is the builder's (`Bu
   to the bake: both sides are eroded by the agent's radius and the stair is cut off. The first log reaches under
   the deck; steps overlap.
 - A stair or a platform an agent uses is at least 1.3 m wide between rails (0.8 m baked to nothing).
-- Agents reach both arms (stair, ramp), the perch and the burrow. The metre where the two arms meet has no
-  NavMesh (the player crosses it); agents go round by the yard.
+- Agents reach both arms (stair, ramp), the perch, the burrow, every room's doorway, every hovel and the three
+  alcove mouths, and cross the corner between the two arms on the deck (a corner strip of planks; nothing stands
+  under 1.8 m over it).
+- **1.8 m clear is not enough to the centimetre.** The bake rounds heights to its voxel: a lintel 1.84 m over a
+  floor closed the burrow's mouth in one bake and not in another. Keep 1.95 m or more under anything agents pass.
+- Small stones modelled at a rock's foot are baked: keep them out of a mouth narrower than 1.6 m.
 
 ## Known limits
 
-- The hovels are too small to enter and the shelf hovels and the bay beds cut into the bank: to be remade with
-  rooms in terrain holes (a later spec).
-- The burrow is 2.9 × 1.75 m with a mouth 1.9 m clear, under the camp's 2.1 m doorway rule.
-- No ground line to the latrine.
-- Tests: `Tests/EditMode/WretchesShelvesPrefabTests` (pieces, part materials, walk boxes, the mouth, lights, beds,
-  budget, `BankDrift`, `CutBurrowHole`, malformed parts files). Walk heights and slopes are not tested.
+- Agents use only the front of the two west rooms and the alcove mouths (above). A bed's use point must be there.
+- West rooms are 2.1 m wide (twins sharing a wall), north rooms 2.5 m; the alcoves are 1.4–1.55 m wide with the
+  bed lengthwise, half out of the mouth.
+- The burrow is 4.6 × 1.75 m with a mouth 1.97 m clear, under the camp's 2.1 m doorway rule.
+- `Hovel_1` stands in the hollow south-east of the yard, 0.55 m lower than the others.
+- Tests: `Tests/EditMode/WretchesShelvesPrefabTests` (pieces, part materials, walk boxes, the mouth, a doorway and
+  one bed per room and hovel, lights, beds, budget, `BankDrift`, `Overlaps`, `CutHoles`, malformed parts files). Walk
+  heights and slopes are not tested.

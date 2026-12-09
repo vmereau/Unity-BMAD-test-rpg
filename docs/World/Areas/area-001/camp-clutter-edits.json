@@ -1,7 +1,7 @@
 {
   "version": 1,
   "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): last scatter and hand edits. Written by Tools/World/Scatter Area 1 Camp Clutter and Capture Area 1 Camp Clutter Hand Edits; don't edit by hand.",
-  "placedHash": 569830420,
+  "placedHash": 2557462383,
   "moved": [],
   "removed": [],
   "added": [],
@@ -787,86 +787,6 @@
       ]
     },
     {
-      "id": "c484_554.stone0",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_0.prefab",
-      "p": [
-        -26.8459072,
-        0.572115242,
-        41.52863
-      ],
-      "r": [
-        -1.27057319E-07,
-        0.373394,
-        5.41287974E-08,
-        0.927672863
-      ],
-      "s": [
-        0.68681103,
-        0.68681103,
-        0.68681103
-      ]
-    },
-    {
-      "id": "c485_555.pebble0",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_4.prefab",
-      "p": [
-        -25.8626823,
-        0.589028537,
-        42.46942
-      ],
-      "r": [
-        -1.27022844E-07,
-        0.372803569,
-        5.420964E-08,
-        0.927910268
-      ],
-      "s": [
-        0.358109981,
-        0.312120259,
-        0.358109981
-      ]
-    },
-    {
-      "id": "c485_555.stone0",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_2.prefab",
-      "p": [
-        -25.5527878,
-        0.574615836,
-        42.9462166
-      ],
-      "r": [
-        -7.968211E-08,
-        0.9855176,
-        -1.12801814E-07,
-        -0.169572875
-      ],
-      "s": [
-        0.6390721,
-        0.6390721,
-        0.6390721
-      ]
-    },
-    {
-      "id": "c486_556.pebble0",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_0.prefab",
-      "p": [
-        -24.9373,
-        0.588030756,
-        43.8074036
-      ],
-      "r": [
-        6.69899762E-08,
-        0.275363,
-        -1.20771816E-07,
-        -0.9613403
-      ],
-      "s": [
-        0.323215544,
-        0.323215544,
-        0.323215544
-      ]
-    },
-    {
       "id": "c487_587.stone0",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_1.prefab",
       "p": [
@@ -927,23 +847,23 @@
       ]
     },
     {
-      "id": "c490_560.pebble0",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_0.prefab",
+      "id": "c490_559.stone0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_2.prefab",
       "p": [
-        -21.2889652,
-        0.5883092,
-        46.96328
+        -21.0099163,
+        0.5640357,
+        46.8210869
       ],
       "r": [
-        0.0153651563,
-        0.7507466,
-        -0.0009837438,
-        -0.6604109
+        -1.358523E-07,
+        0.8228078,
+        -2.48523442E-08,
+        0.5683198
       ],
       "s": [
-        0.314851,
-        0.314851,
-        0.314851
+        0.91875726,
+        0.91875726,
+        0.91875726
       ]
     },
     {
@@ -955,10 +875,10 @@
         49.29967
       ],
       "r": [
-        -1.35420379E-07,
-        0.8321419,
-        -2.71073315E-08,
-        0.5545628
+        -0.00103668449,
+        0.832130253,
+        0.005177921,
+        0.554555058
       ],
       "s": [
         0.2551506,
@@ -975,9 +895,9 @@
         48.8444
       ],
       "r": [
-        1.02534548E-09,
+        -0.0002549387,
         0.70183754,
-        -1.3810299E-07,
+        -2.03423883E-06,
         -0.7123371
       ],
       "s": [
@@ -12427,32 +12347,12 @@
       ]
     },
     {
-      "id": "wretches-bank-foot.pebble3",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_4.prefab",
-      "p": [
-        -15.9845228,
-        3.20567656,
-        51.28779
-      ],
-      "r": [
-        -0.0760037,
-        0.83618027,
-        -0.416477323,
-        0.3486725
-      ],
-      "s": [
-        0.35293135,
-        0.348695755,
-        0.35293135
-      ]
-    },
-    {
       "id": "wretches-bank-foot.pebble4",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_4.prefab",
       "p": [
-        -14.64403,
+        -13.2169151,
         0.5909803,
-        49.6957054
+        49.4184
       ],
       "r": [
         -2.04388346E-08,
@@ -12470,15 +12370,15 @@
       "id": "wretches-bank-foot.pebble5",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_1.prefab",
       "p": [
-        -14.6963463,
+        -13.2634182,
         0.5913235,
-        49.4331436
+        49.1850128
       ],
       "r": [
-        -0.00102701283,
-        0.270783454,
-        -0.00183063489,
-        0.962637961
+        -1.20451588E-07,
+        0.27078405,
+        6.756407E-08,
+        0.9626401
       ],
       "s": [
         0.251227379,
@@ -12487,43 +12387,103 @@
       ]
     },
     {
-      "id": "wretches-bank-foot.pebble6",
-      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_3.prefab",
+      "id": "wretches-bank-foot.rubble0",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Rubble_2.prefab",
       "p": [
-        -16.8946171,
-        2.66013932,
-        50.7903
+        -13.5696554,
+        0.5247353,
+        48.5741043
       ],
       "r": [
-        -0.426585764,
-        0.0133173913,
-        -0.136566982,
-        0.893978059
+        4.34952021E-08,
+        0.506139159,
+        -1.67064343E-07,
+        -0.862451851
       ],
       "s": [
-        0.249436438,
-        0.246884912,
-        0.249436438
+        0.148998171,
+        0.136315435,
+        0.148998171
+      ]
+    },
+    {
+      "id": "wretches-bank-foot.stone1",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_5.prefab",
+      "p": [
+        -14.7073755,
+        0.5733333,
+        49.6839676
+      ],
+      "r": [
+        0.0107845291,
+        0.260214865,
+        0.0165086426,
+        0.965349257
+      ],
+      "s": [
+        0.9521158,
+        0.9521158,
+        0.9521158
+      ]
+    },
+    {
+      "id": "wretches-bank-foot.stone2",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_1.prefab",
+      "p": [
+        -13.57374,
+        0.5766415,
+        48.67431
+      ],
+      "r": [
+        3.05591925E-08,
+        0.533116043,
+        -1.34683418E-07,
+        -0.846042156
+      ],
+      "s": [
+        0.566419065,
+        0.550293267,
+        0.566419065
       ]
     },
     {
       "id": "wretches-bank-foot.stone4",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_4.prefab",
       "p": [
-        -14.8333635,
+        -13.3852119,
         0.578427136,
-        48.8897171
+        48.70197
       ],
       "r": [
-        -0.000128254469,
-        0.5889503,
-        -0.000816476764,
-        0.8081689
+        -1.36437464E-07,
+        0.588950455,
+        2.14080735E-08,
+        0.8081691
       ],
       "s": [
         0.558049738,
         0.558049738,
         0.558049738
+      ]
+    },
+    {
+      "id": "wretches-bank-foot.stone5",
+      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_3.prefab",
+      "p": [
+        -14.27133,
+        0.5821931,
+        49.0870972
+      ],
+      "r": [
+        -0.002455191,
+        0.00652462849,
+        -0.00242361636,
+        -0.999972761
+      ],
+      "s": [
+        0.609275341,
+        0.5305555,
+        0.609275341
       ]
     },
     {
@@ -12710,15 +12670,15 @@
       "id": "wretches-fire.ash0",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_1.prefab",
       "p": [
-        -8.29131,
+        -8.297941,
         0.594752431,
-        35.7617531
+        35.7546539
       ],
       "r": [
-        0.00223873067,
-        0.999990046,
-        -0.00103332382,
-        -0.00372662535
+        0.002224789,
+        0.9999901,
+        -0.00103459379,
+        -0.00372662558
       ],
       "s": [
         0.5601439,
@@ -12730,14 +12690,14 @@
       "id": "wretches-fire.ash8",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Ash_2.prefab",
       "p": [
-        -7.924943,
+        -7.931574,
         0.5953072,
-        37.2014351
+        37.1943359
       ],
       "r": [
-        -0.0004824224,
+        -0.000486490433,
         0.439058781,
-        -0.00145942334,
+        -0.0014699701,
         0.898457
       ],
       "s": [
@@ -12750,15 +12710,15 @@
       "id": "wretches-fire.charcoal1",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_3.prefab",
       "p": [
-        -9.3153,
+        -9.321931,
         0.5950852,
-        36.339653
+        36.3325539
       ],
       "r": [
-        0.00225505419,
-        0.8210598,
-        0.0004993468,
-        -0.570837557
+        0.00226624124,
+        0.821059763,
+        0.0005083011,
+        -0.5708375
       ],
       "s": [
         0.3154548,
@@ -12770,14 +12730,14 @@
       "id": "wretches-fire.charcoal4",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Charcoal_2.prefab",
       "p": [
-        -7.72751236,
+        -7.73414326,
         0.594153941,
-        36.7716751
+        36.764576
       ],
       "r": [
-        0.00160750921,
+        0.00160320674,
         0.160286635,
-        0.00197808538,
+        0.00198157434,
         -0.9870673
       ],
       "s": [
@@ -12790,14 +12750,14 @@
       "id": "wretches-fire.stone1",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Stone_1.prefab",
       "p": [
-        -9.083978,
+        -9.090609,
         0.5745217,
-        35.3013077
+        35.29421
       ],
       "r": [
-        0.000597840932,
+        0.000588719442,
         0.992760062,
-        -0.00125981669,
+        -0.00128174177,
         -0.120106362
       ],
       "s": [
@@ -12810,9 +12770,9 @@
       "id": "wretches-sacks.straw0",
       "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
       "p": [
-        -14.70502,
+        -14.0521164,
         0.5980058,
-        48.5253
+        48.1967659
       ],
       "r": [
         -8.06953864E-08,

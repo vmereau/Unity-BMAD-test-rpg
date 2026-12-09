@@ -12,15 +12,20 @@ namespace Tests.EditMode
     /// <summary>
     /// The contract the game relies on in the generated Wretches' Shelves prefab (Tools/World/Build Wretches Shelves
     /// Prefab), with every piece where the model script put it (not a hand-moved one): every piece is one movable
-    /// object carrying its own meshes, colliders and lights, the burrow's mouth stands clear, the fire and the lamp
-    /// are night lights, the beds are the game's own, and a malformed parts file is refused. Sizes come from the
-    /// model's parts file.
+    /// object carrying its own meshes, colliders and lights, the burrow's mouth and every doorway stand clear, the
+    /// fire and the lamp are night lights, the beds are the game's own, the terrain holes are the cells the model was
+    /// fitted to, and a malformed parts file is refused. Sizes come from the model's parts file.
     /// </summary>
     public class WretchesShelvesPrefabTests
     {
         private const string PIECES = "Pieces/";
         // WRETCHES_SHELVES_CONCEPTS.md -> Build brief: the deck's underside limits the mouth to under the camp's 2.1 m
         private const float MOUTH_HEIGHT = 1.8f, MOUTH_WIDTH = 1f;
+        // Camp rule: a doorway is 1 m wide and 2.1 m high. Tested a little inside both, so a board's ragged end does not fail it.
+        private const float DOOR_HEIGHT = 2f, DOOR_WIDTH = 0.9f;
+        private static readonly Vector2 TerrainMin = new Vector2(-500f, -500f);
+        private const float TERRAIN_SIZE = 1000f;
+        private const int HOLE_MAP = 1024;
         // Far from anything a loaded scene holds, so only the prefab's own colliders answer the overlap tests.
         private static readonly Vector3 Away = new Vector3(0f, 5000f, 900f);
 
@@ -120,7 +125,7 @@ namespace Tests.EditMode
         [Test]
         public void TheWaysUp_AndTheDeck_HaveWalkBoxes()
         {
-            foreach (string name in new[] { "Shelf_West", "Shelf_North", "LogStair", "PlankRamp", "Perch", "Burrow" })
+            foreach (string name in new[] { "Shelf_West", "Shelf_North", "LogStair", "PlankRamp", "Perch", "Burrow", "Bank_West" })
                 Assert.Greater(Piece(name).GetComponentsInChildren<BoxCollider>().Length, 0, $"{name}: a box to walk on");
         }
 
@@ -135,6 +140,26 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void EveryRoomAndHovel_HasADoorwayThatStandsClear_AndOneBed()
+        {
+            int rooms = 0;
+            foreach (JToken token in _parts["pieces"])
+            {
+                string name = (string)token["name"];
+                if (!name.StartsWith("ShelfRoom_") && !name.StartsWith("Hovel_")) continue;
+                rooms++;
+                Assert.IsTrue(token["door"] is JArray door && door.Count == 3, $"{name}: 'door' (the middle of its sill, the piece's frame)");
+                Transform piece = Piece(name);
+                // a person-sized box through the wall's thickness, from 5 cm over the sill
+                Vector3 centre = piece.TransformPoint(V(token["door"]) + Vector3.up * (0.05f + DOOR_HEIGHT * 0.5f));
+                foreach (Collider hit in Physics.OverlapBox(centre, new Vector3(DOOR_WIDTH * 0.5f, DOOR_HEIGHT * 0.5f, 0.3f), piece.rotation))
+                    Assert.IsFalse(hit.transform.IsChildOf(_instance.transform) && !hit.isTrigger, $"{name}: '{hit.transform.parent.parent.name}/{hit.name}' stands in the doorway");
+                Assert.AreEqual(1, Beds(token), $"{name}: one floor bed inside");
+            }
+            Assert.AreEqual(8, rooms, "four rooms on the shelf, four hovels in the yard");
+        }
+
+        [Test]
         public void Lights_AreNightLights_OffByDay()
         {
             var lights = _instance.GetComponentsInChildren<Light>(true);
@@ -146,58 +171,106 @@ namespace Tests.EditMode
             }
         }
 
-        [Test]
-        public void Beds_AreTheGamesFloorBed_FiveOfThem()
+        private static int Beds(JToken piece)
         {
             int beds = 0;
+            foreach (JToken good in piece["goods"])
+                if ((string)good["kit"] == "Bed_FloorPallet") beds++;
+            return beds;
+        }
+
+        [Test]
+        public void Beds_AreTheGamesFloorBed_Fourteen()
+        {
+            int beds = 0, alcoves = 0;
             foreach (JToken piece in _parts["pieces"])
-                foreach (JToken good in piece["goods"])
-                    if ((string)good["kit"] == "Bed_FloorPallet") beds++;
-            Assert.AreEqual(5, beds, "three bays under the shelf, the open hovel, the lean-to");
+            {
+                beds += Beds(piece);
+                string name = (string)piece["name"];
+                if (name.StartsWith("Alcove_"))
+                {
+                    alcoves++;
+                    Assert.AreEqual(1, Beds(piece), $"{name}: one bed");
+                }
+                if (name == "Burrow") Assert.AreEqual(2, Beds(piece), "the burrow sleeps two");
+            }
+            Assert.AreEqual(3, alcoves, "three alcoves under the west arm");
+            Assert.AreEqual(14, beds, "four rooms, three alcoves, two in the burrow, four hovels, the lean-to");
             Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/World/Beds/Bed_FloorPallet.prefab").GetComponent<Bed>());
         }
 
         [Test]
         public void Triangles_StayUnderTheBudget()
         {
-            Assert.LessOrEqual((int)_parts["total"], 40000, "spec-area-1-wretches-shelves: under 40,000 triangles");
+            Assert.LessOrEqual((int)_parts["total"], 40000, "spec-area-1-wretches-shelves-rooms: under 40,000 triangles");
         }
 
         [Test]
-        public void BankDrift_IsTheLargestDifferenceAlongTheRim_AndInfiniteForAnotherGrid()
+        public void BankDrift_ComparesTheRimOfTheHoles_AndIsInfiniteForAnotherGrid()
         {
-            var rim = new[,] { { 1f, 1f, 1f }, { 1f, 9f, 1f }, { 1f, 1f, 1f } };
-            var sunk = (float[,])rim.Clone();
-            sunk[1, 1] = -3f;   // a corner inside the hole, sunk by the place command
-            Assert.AreEqual(0f, WretchesShelvesBuilder.BankDrift(rim, sunk));
-            var fitted = new[,] { { 1f, 2f }, { 3f, 4f } };
-            Assert.AreEqual(0f, WretchesShelvesBuilder.BankDrift(fitted, (float[,])fitted.Clone()));
-            Assert.AreEqual(0.5f, WretchesShelvesBuilder.BankDrift(fitted, new[,] { { 1f, 2.1f }, { 2.5f, 4f } }), 1e-5f);
-            Assert.IsTrue(float.IsPositiveInfinity(WretchesShelvesBuilder.BankDrift(fitted, new float[2, 3])));
-            Assert.IsTrue(float.IsPositiveInfinity(WretchesShelvesBuilder.BankDrift(fitted, null)));
+            // a block of 2 x 2 hole cells in a window of 3 x 2 cells: one inner corner, eight on the rim, three that touch no hole
+            var cells = new HashSet<Vector2Int> { new Vector2Int(10, 20), new Vector2Int(11, 20), new Vector2Int(10, 21), new Vector2Int(11, 21) };
+            var window = new RectInt(10, 20, 3, 2);
+            Assert.IsTrue(WretchesShelvesBuilder.IsInner(cells, 11, 21));
+            Assert.IsTrue(WretchesShelvesBuilder.IsRim(cells, 10, 20) && WretchesShelvesBuilder.IsRim(cells, 12, 21) && WretchesShelvesBuilder.IsRim(cells, 11, 22));
+            Assert.IsFalse(WretchesShelvesBuilder.IsRim(cells, 11, 21) || WretchesShelvesBuilder.IsRim(cells, 13, 21));
+            var fitted = new float[3, 4];
+            var now = (float[,])fitted.Clone();
+            now[1, 1] = -3f;    // the inner corner, sunk by the place command
+            now[1, 3] = 2f;     // ground the holes do not touch
+            Assert.AreEqual(0f, WretchesShelvesBuilder.BankDrift(fitted, now, cells, window));
+            now[2, 1] = 0.5f;   // a corner on the rim
+            Assert.AreEqual(0.5f, WretchesShelvesBuilder.BankDrift(fitted, now, cells, window), 1e-5f);
+            Assert.IsTrue(float.IsPositiveInfinity(WretchesShelvesBuilder.BankDrift(fitted, new float[3, 3], cells, window)));
+            Assert.IsTrue(float.IsPositiveInfinity(WretchesShelvesBuilder.BankDrift(fitted, null, cells, window)));
+            Assert.IsTrue(float.IsPositiveInfinity(WretchesShelvesBuilder.BankDrift(fitted, now, cells, new RectInt(10, 20, 2, 2))));
         }
 
         [Test]
-        public void CutBurrowHole_OpensOnlyTheHolesCells()
+        public void Overlaps_TellsACellUnderATurnedPanel()
+        {
+            var cell = new Rect(0f, 0f, 1f, 1f);
+            // a panel 0.6 m thick and 3.5 m long, turned 45 degrees: its long side passes 0.1 m beyond the cell's corner, then through it
+            Vector2 away = new Vector2(1f, 1f) + new Vector2(0.7071f, 0.7071f) * 0.4f;
+            Assert.IsFalse(WretchesShelvesBuilder.Overlaps(cell, away, new Vector2(3.5f, 0.6f), 45f));
+            Vector2 over = new Vector2(1f, 1f) + new Vector2(0.7071f, 0.7071f) * 0.2f;
+            Assert.IsTrue(WretchesShelvesBuilder.Overlaps(cell, over, new Vector2(3.5f, 0.6f), 45f));
+            Assert.IsTrue(WretchesShelvesBuilder.Overlaps(cell, new Vector2(0.5f, 0.5f), new Vector2(0.1f, 0.1f), 30f), "a box inside the cell");
+            Assert.IsFalse(WretchesShelvesBuilder.Overlaps(cell, new Vector2(3f, 0.5f), new Vector2(0.6f, 3.5f), 0f));
+        }
+
+        [Test]
+        public void TheHoles_AreTheCellsTheModelWasFittedTo_AndCutHolesOpensOnlyThem()
         {
             Assert.IsTrue(WretchesShelvesBuilder.TryRead(_parts, out WretchesShelvesBuilder.Facts facts, out _));
-            var holes = new bool[1024, 1024];
-            for (int z = 0; z < 1024; z++)
-                for (int x = 0; x < 1024; x++)
+            HashSet<Vector2Int> cells = WretchesShelvesBuilder.Cells(facts.Holes, TerrainMin, TERRAIN_SIZE, HOLE_MAP);
+            Assert.AreEqual(WretchesShelvesBuilder.Cells(WretchesShelvesBuilder.Holes, TerrainMin, TERRAIN_SIZE, HOLE_MAP), cells, "the parts file's holes are the builder's: capture the ground and rerun the script");
+            Assert.AreEqual(21, cells.Count, "nine along the west bank, twelve in the north bank");
+            RectInt window = WretchesShelvesBuilder.Window(cells);
+            Assert.AreEqual(window.height + 1, facts.BankHeights.GetLength(0), "the captured window's rows");
+            Assert.AreEqual(window.width + 1, facts.BankHeights.GetLength(1), "the captured window's columns");
+
+            var holes = new bool[HOLE_MAP, HOLE_MAP];
+            for (int z = 0; z < HOLE_MAP; z++)
+                for (int x = 0; x < HOLE_MAP; x++)
                     holes[z, x] = true;
-            Assert.IsTrue(WretchesShelvesBuilder.CutBurrowHole(holes, new Vector2(-500f, -500f), 1000f));
+            Assert.IsTrue(WretchesShelvesBuilder.CutHoles(holes, TerrainMin, TERRAIN_SIZE));
             int open = 0;
-            for (int z = 0; z < 1024; z++)
-                for (int x = 0; x < 1024; x++)
-                    if (!holes[z, x]) open++;
-            Assert.AreEqual((facts.BankHeights.GetLength(0) - 1) * (facts.BankHeights.GetLength(1) - 1), open, "the cells the model was fitted to");
+            for (int z = 0; z < HOLE_MAP; z++)
+                for (int x = 0; x < HOLE_MAP; x++)
+                    if (!holes[z, x])
+                    {
+                        open++;
+                        Assert.IsTrue(cells.Contains(new Vector2Int(x, z)), $"cell {x}, {z} is no hole of the model's");
+                    }
+            Assert.AreEqual(cells.Count, open);
         }
 
         [Test]
         public void TryRead_RefusesMalformedPartsFiles_WithoutThrowing()
         {
             var cases = new List<JObject> { null, new JObject() };
-            foreach (string field in new[] { "version", "centre", "groundWorldY", "pieces", "hole", "bank" })
+            foreach (string field in new[] { "version", "centre", "groundWorldY", "pieces", "holes", "bank" })
             {
                 JObject broken = Parts();
                 broken.Remove(field);
@@ -209,6 +282,12 @@ namespace Tests.EditMode
             JObject ragged = Parts();
             ((JArray)ragged["bank"]["heights"][0]).RemoveAt(0);
             cases.Add(ragged);
+            JObject flat = Parts();
+            ((JArray)flat["holes"][0])[2] = flat["holes"][0][0];   // a hole with no width
+            cases.Add(flat);
+            JObject none = Parts();
+            ((JArray)none["holes"]).Clear();
+            cases.Add(none);
             foreach (JObject broken in cases)
             {
                 Assert.IsFalse(WretchesShelvesBuilder.TryRead(broken, out _, out string problem));

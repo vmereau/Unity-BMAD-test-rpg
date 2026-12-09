@@ -1,17 +1,19 @@
-"""Area 1 Wretches' Corner, "the Shelves": a plank deck on posts against the bank (two arms), four hovels on it, a
-perch above its west end, a log stair and a plank ramp, the straw heap under the rail's gap, the burrow dug into the
-north bank (a room in a terrain hole, with the piece of bank the hole takes away), a row of ground hovels, a
-lean-to, the fire and its seats, a lamp post, a barrel and sacks, piece by piece. Beds are the game's floor bed,
-placed by the builder (WretchesShelvesBuilder.Place): none is modelled here.
+"""Area 1 Wretches' Corner, "the Shelves": a plank deck on posts against the bank (two arms), four rooms on it set
+into the rock, three alcoves hacked into the bank under the west arm, a perch above its west end, a log stair and a
+plank ramp, the straw heap under the rail's gap, the burrow dug into the north bank, four hovels in the yard, a
+lean-to, the fire and its seats, a lamp post, a barrel and sacks, piece by piece. The rooms, the alcoves and the
+burrow reach into the bank through terrain holes: the rock the holes take away is rebuilt here, fitted to the
+terrain's own heights along each hole's rim (`Bank_West`, and the `Bank` part of `Burrow`). Beds are the game's
+floor bed, placed by the builder (WretchesShelvesBuilder.Place): none is modelled here.
 
 Run in Blender (5.x):  blender -b -P build_wretches_shelves.py
 or from a session:      ns = runpy.run_path(r"...\\build_wretches_shelves.py", run_name="wretches_lib"); ns["main"]()
 
-Reads   wretches_shelves_ground.json (Tools/World/Capture Wretches Shelves Ground: which terrain cells the burrow's
-        hole opens, the terrain's heights at their corners, and the rock layer's tile size). The hole's place is
-        WretchesShelvesBuilder's: this script takes it from that file.
+Reads   wretches_shelves_ground.json (Tools/World/Capture Wretches Shelves Ground: the holes, the terrain cells they
+        open, the terrain's heights at the corners of the window that holds them, and the rock layer's tile size).
+        The holes are WretchesShelvesBuilder's: this script is laid out for those cells and refuses any others.
 Writes  ../WretchesShelves.fbx, ../WretchesShelves.json (pieces with their walk boxes, colliders, Not Walkable
-        volumes, lights and goods; the burrow's hole; the bank heights the model was fitted to) and
+        volumes, lights, goods and doorways; the holes; the bank heights the model was fitted to) and
         WretchesShelves.blend (the built objects only: this script is the source).
 
 The mesh helpers, materials and export are the warehouse's, the piece helpers the east court's: both scripts are
@@ -51,40 +53,62 @@ YAW_ALONG, YAW_OUT = 47.0, 137.0     # a piece's +z along D, or along N
 DECK = 2.2                           # the west arm's top above the yard (world y 2.8)
 DECK_NORTH = 2.17                    # the north arm laps under it
 WEST_S = (0.5, 10.3)                 # the west arm along the bank ...
-WEST_OFF = (-0.6, 2.4)               # ... and across it: 3.0 m, so 1.5 m stays to walk before the hovels
+WEST_OFF = (-0.6, 3.2)               # ... and across it: 1.5 m stays to walk before the rooms' fronts
+WEST_INNER = 0.0                     # from WEST_SPLIT on the planks stop here: the rock stands behind
+WEST_SPLIT = 3.0                     # s
 NORTH_X = (-23.5, -15.0)
-NORTH_Z = (47.4, 50.4)
-POST_OFF = 2.25                      # the west arm's outer posts
-WEST_POSTS = (0.7, 3.1, 5.5, 7.9, 10.1)          # s
-CORNER = (-21.75, 46.7)   # the corner strip of the north arm: its east edge (x) and south edge (z)
-NORTH_POSTS = (-23.0, -20.65, -17.45, -15.2)     # world x, on z 47.55: the middle two frame the burrow's mouth
+NORTH_Z = (47.4, 50.6)
+POST_OFF = 3.05                      # the west arm's outer posts
+INNER_OFF = 0.78                     # its inner posts stand before the ribs of rock between the alcoves
+WEST_POSTS = (0.7, 2.65, 4.78, 6.6, 8.5, 10.1)   # s
+CORNER = (-21.1, 46.1)    # the corner strip of the north arm: its east edge (x) and south edge (z)
+NORTH_POSTS = (-23.0, -20.65, -18.07, -15.5)     # world x, on z 47.55: the burrow's mouth opens between the second and the last
 HEAP_GAP = (7.9, 9.1)                # s: the rail is open over the straw heap
-SHELF_HOVELS = ((5.2, 0.15), (8.3, 0.15))        # s, off of the two on the west arm
-NORTH_HOVELS = ((-20.6, 49.65), (-16.7, 49.65))
-HOVEL_SHELF = (2.0, 1.5, 1.4, 1.8)   # width, depth, front height, back height (against the bank)
-HOVEL_GROUND = (2.0, 2.4, 1.7, 1.15) # width, depth, front height, back height
-GROUND_HOVELS = ((-12.5, 34.0, 100.0), (-11.6, 31.3, 60.0), (-15.2, 32.1, 20.0), (-17.6, 35.0, 70.0),
-                 (-21.6, 34.6, 10.0), (-24.8, 36.7, 30.0))   # x, z, yaw (the front faces +z)
-OPEN_HOVEL = 3                       # the one with no front and a bed
+# The rooms on the shelf: a built front on the deck, the back of the room in the rock (a terrain hole).
+ROOM_FRONT = 2.25                    # the front wall's height: a 2.1 m doorway under its plate
+WEST_ROOMS = (5.25, 7.35)            # s of the two on the west arm: they share a side wall
+WEST_ROOM = (2.1, 1.65, -0.7, 0.3)   # width, then off of the front wall, of the room's back, of the rock's face at deck level
+NORTH_ROOMS = (-18.95, -16.05)       # world x of the two on the north arm
+NORTH_ROOM = (2.5, 49.3, 51.6, 50.5) # width, then world z of the front wall, of the room's back, of the rock's face
+ROOM_TOP = (4.6, 4.1)                # the rock ceiling of a room above the yard: west, north
+# The alcoves under the west arm: s of each mouth's two sides (the second one's are corners of the hole's rim).
+ALCOVES = ((3.0, 4.55), (5.01, 6.39), (6.8, 8.3))
+ALCOVE_BACK = -0.8                   # off
+ALCOVE_HEAD = 1.9
+FOOT_OFF = 0.55                      # where the rebuilt west face meets the yard
+HUT = (2.6, 2.9, 2.35, 1.95)         # a ground hovel: width, depth, front height, back height
+# x, z, yaw (the front faces +z) and the ground there above the yard: the first stands down in the hollow south-east
+# of the yard, where the ground is level again; the slope between is too steep for a floor.
+GROUND_HOVELS = ((-12.0, 31.1, 20.0, -0.55), (-16.4, 35.9, 30.0, 0.0), (-20.0, 34.5, 15.0, 0.0), (-23.6, 35.6, 20.0, 0.0))
 PERCH = (0.5, 1.0)                   # s, off of its middle
 PERCH_TOP = 3.8                      # world y 4.4: nothing walkable stands above 4.6
 PERCH_HALF = 1.3                     # 2.6 m square: a smaller one leaves no room for an agent between rail and seat
-PERCH_STAIR = (-1.0, 0.3, 2.2)       # the stair down to the west arm: from x, to x (the perch's frame; 1.3 m wide, or the bake leaves no way up), plan run
+PERCH_STAIR = (-1.0, 0.3, 1.9)       # the stair down to the west arm: from x, to x (the perch's frame; 1.3 m wide, or the bake leaves no way up), plan run: it lands before the first room
 STAIR_S, STAIR_RUN, STAIR_W = 2.0, 2.8, 1.5      # the log stair off the west arm's edge
 RAMP = (-17.5, 47.4, 4.4, 1.2)       # the plank ramp: top x, z, plan run to the south, width
-HEAP = (8.5, 3.4)                    # s, off
-BAY_BEDS = (4.3, 6.7, 9.0)           # s, at off 0.9: between the posts
+HEAP = (8.5, 4.2)                    # s, off
 BURROW_HEAD = 2.05                   # the room's ceiling above its floor
-BARREL = (-22.3, 48.5)
-SACKS = (-15.9, 49.0)
+BURROW_HALF = 2.3                    # half its width inside
+BURROW_BACK = 1.75                   # its back, from the mouth's sill
+BARREL = (-20.9, 48.9)
+SACKS = (-15.25, 48.7)
 LEAN_TO = (-8.8, 42.3)
 FIRE = (-8.5, 36.5)
 SEATS = ((-9.4, 37.9), (-10.3, 36.1))
-LAMP = (10.2, 2.55)                  # s, off: a pole from the ground at the west arm's outer corner
+LAMP = (10.2, 3.35)                  # s, off: a pole from the ground at the west arm's outer corner
 # What the place command moves and removes lives in WretchesShelvesBuilder (scene names).
 
+# The terrain cells of the holes (hole map x, z), as WretchesShelvesBuilder.Holes opens them. The rebuilt rock is laid
+# out corner by corner for these: another set is refused.
+WEST_CELLS = ((482, 556), (483, 556), (483, 557), (484, 557), (484, 558), (485, 558), (485, 559), (486, 559), (486, 560))
+NORTH_CELLS = tuple((i, j) for j in (563, 564) for i in range(491, 497))
+WEST_CREST = ((482, 557), (483, 557), (484, 558), (485, 559), (486, 560), (487, 561))   # the rim the west face ends on, corner by corner
+WEST_ENDS = (((482, 556), (482, 557)), ((487, 560), (487, 561)))                       # the two rim edges it ends against, foot then top
+NORTH_ENDS = (((491, 563), (491, 564)), ((497, 564), (497, 565)))
+NORTH_RIM = 565                      # the row of corners behind the north hole
+
 NOT_WALKABLE = ("Roof", "Bark", "Yard", "Rail", "Straw", "Bank", "Furniture")
-IGNORED = ("Cloth", "Sacks", "Blankets", "Rags")
+IGNORED = ("Sacks", "Blankets")
 
 
 def P(s, off):
@@ -92,10 +116,165 @@ def P(s, off):
     return (F0[0] + D[0] * s + N[0] * off, F0[1] + D[1] * s + N[1] * off)
 
 
+def SO(wx, wz):
+    """s, off of a world point."""
+    dx, dz = wx - F0[0], wz - F0[1]
+    return dx * D[0] + dz * D[1], dx * N[0] + dz * N[1]
+
+
+def lerp(a, b, t):
+    return tuple(a[i] + (b[i] - a[i]) * t for i in range(len(a)))
+
+
+def along(points, a):
+    """The point of a polyline whose first coordinate is `a` (its points sorted by that coordinate)."""
+    for p, q in zip(points, points[1:]):
+        if a <= q[0] or q is points[-1]:
+            return lerp(p, q, min(1.0, max(0.0, (a - p[0]) / (q[0] - p[0]))))
+    return points[-1]
+
+
+def stations(must, step=0.36):
+    """The given places in order, with the gaps between them cut into steps."""
+    must = sorted(must)
+    out = [must[0]]
+    for a, b in zip(must, must[1:]):
+        if b - a < 1e-4:
+            continue
+        n = max(1, int(math.ceil((b - a) / step - 1e-6)))
+        out.extend(a + (b - a) * i / n for i in range(1, n + 1))
+    return out
+
+
+class Capture:
+    """The ground capture: the terrain's heights above the yard at the corners of the holes' window."""
+
+    def __init__(self, ground):
+        self.g = ground
+        cells = sorted(tuple(c) for c in ground["cells"])
+        if cells != sorted(WEST_CELLS + NORTH_CELLS):
+            raise RuntimeError("wretches_shelves_ground.json holds other hole cells than this script is laid out for (WEST_CELLS, NORTH_CELLS)")
+        self.cell, self.tile = ground["cell"], ground["tile"]
+
+    def y(self, i, j):
+        return self.g["heights"][j - self.g["row0"]][i - self.g["column0"]] - GROUND_WORLD_Y
+
+    def xz(self, i, j):
+        return (self.g["terrainX"] + i * self.cell, self.g["terrainZ"] + j * self.cell)
+
+
+class Rock:
+    """The rebuilt bank of a piece: rough faces on the rock material (the piece's `Bank` part, never walked on) and
+    the flat rock floors of the rooms (`RockFloor`, baked as it is), with the yard's ground over the open cells (`Floor`). `world` gives the world x, z of a point of the
+    piece's frame: flat faces are mapped as the terrain is, upright ones along their own run."""
+
+    def __init__(self, parts, rng, capture, world):
+        self.bank, self.floor, self.earth, self.rng, self.capture, self.world = parts["Bank"], parts["RockFloor"], parts["Floor"], rng, capture, world
+
+    def uv(self, p, hint, tile):
+        if abs(hint[1]) > 0.75 * math.sqrt(sum(c * c for c in hint)):
+            wx, wz = self.world(p)
+            return ((wx - self.capture.g["terrainX"]) / tile, (wz - self.capture.g["terrainZ"]) / tile)
+        ln = math.hypot(hint[0], hint[2]) or 1.0
+        tx, tz = hint[2] / ln, -hint[0] / ln
+        return ((p[0] * tx + p[2] * tz) * 2.0 / tile, p[1] * 2.0 / tile)
+
+    def face(self, mesh, ids, pts, hint, smooth, mat=RUBBLE, tile=None):
+        """A face through `pts` (the piece's frame) that looks the way `hint` points."""
+        blender = [to_blender(q) for q in pts]
+        n, want = _LIB["_normal"](blender[0], blender[1], blender[2]), to_blender(hint)
+        order = list(range(len(pts)))
+        if n[0] * want[0] + n[1] * want[1] + n[2] * want[2] < 0:
+            order.reverse()
+        mesh.faces.append([ids[i] for i in order])
+        mesh.uvs.append([self.uv(pts[i], hint, tile or self.capture.tile) for i in order])
+        mesh.mats.append(mat)
+        mesh.smooth.append(smooth)
+
+    def poly(self, pts, hint, walk=False, mat=RUBBLE, tile=None):
+        """A flat-shaded face with its own corners; one that closes to less than a triangle is left out."""
+        kept = []
+        for q in pts:
+            if not kept or max(abs(q[i] - kept[-1][i]) for i in range(3)) > 1e-5:
+                kept.append(q)
+        if len(kept) > 1 and max(abs(kept[0][i] - kept[-1][i]) for i in range(3)) <= 1e-5:
+            kept.pop()
+        if len(kept) < 3:
+            return
+        mesh = (self.earth if mat == EARTH else self.floor) if walk else self.bank
+        base = len(mesh.verts)
+        mesh.verts.extend(to_blender(q) for q in kept)
+        self.face(mesh, [base + i for i in range(len(kept))], kept, hint, False, mat, tile)
+
+    def grid(self, nodes, keep, hint):
+        """The quads of a grid of points nodes[k][r] that `keep` wants, sharing their corners (smooth)."""
+        ids = {}
+
+        def vert(k, r):
+            if (k, r) not in ids:
+                ids[(k, r)] = len(self.bank.verts)
+                self.bank.verts.append(to_blender(nodes[k][r]))
+            return ids[(k, r)]
+
+        for k in range(len(nodes) - 1):
+            for r in range(len(nodes[0]) - 1):
+                if not keep(k, r):
+                    continue
+                quad = ((k, r), (k + 1, r), (k + 1, r + 1), (k, r + 1))
+                self.face(self.bank, [vert(*q) for q in quad], [nodes[a][b] for a, b in quad], hint, True)
+
+    def wall(self, places, levels, node, cavities, out, deep):
+        """A face of rock over a grid (`places` along the bank, `levels` up it; `node(k, r)` gives each point),
+        with cavities hacked into it: each a span along the bank ('a'), heights ('y', or 'top' as a function of
+        the place) and a depth ('back'). A cavity leaves its quads out of the face and gets a back wall, sides, a
+        ceiling and, above the ground, a floor. `out` points out of the bank; `deep(point, depth)` pushes a point
+        into it."""
+        cols, rows = len(places), len(levels)
+        nodes = [[node(k, r) for r in range(rows)] for k in range(cols)]
+
+        def owner(k, r):
+            a, y = (places[k] + places[k + 1]) * 0.5, (levels[r] + levels[r + 1]) * 0.5
+            for c in cavities:
+                if c["a"][0] < a < c["a"][1] and c["y"][0] < y < (c["top"](a) if "top" in c else c["y"][1]):
+                    return c
+            return None
+
+        own = {(k, r): owner(k, r) for k in range(cols - 1) for r in range(rows - 1)}
+        self.grid(nodes, lambda k, r: own[(k, r)] is None, out)
+        for c in cavities:
+            back = {}
+
+            def behind(k, r):
+                if (k, r) not in back:
+                    back[(k, r)] = deep(nodes[k][r], c["back"] + self.rng.uniform(-0.05, 0.05))
+                return back[(k, r)]
+
+            for (k, r), o in own.items():
+                if o is not c:
+                    continue
+                quad = ((k, r), (k + 1, r), (k + 1, r + 1), (k, r + 1))
+                self.poly([behind(*q) for q in quad], out)
+                mid = [sum(nodes[a][b][i] for a, b in quad) * 0.25 for i in range(3)]
+                for (dk, dr), (m, n) in (((-1, 0), (quad[0], quad[3])), ((1, 0), (quad[1], quad[2])), ((0, -1), (quad[0], quad[1])), ((0, 1), (quad[3], quad[2]))):
+                    if r + dr < 0 or own.get((k + dk, r + dr)) is c:
+                        continue   # under the ground, or more of the same cavity
+                    p, q = nodes[m[0]][m[1]], nodes[n[0]][n[1]]
+                    edge = [(p[i] + q[i]) * 0.5 for i in range(3)]
+                    self.poly([p, q, behind(*n), behind(*m)], [mid[i] - edge[i] for i in range(3)], walk=dr == -1)
+        return nodes
+
+    def apron(self, cells, local, tile=3.0):
+        """The yard's flat ground over the hole cells, on the earth material: the terrain is open there."""
+        for i, j in cells:
+            pts = [local(*self.capture.xz(a, b)) for a, b in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
+            self.poly([(q[0], 0.0, q[1]) for q in pts], (0.0, 1.0, 0.0), walk=True, mat=EARTH, tile=tile)
+
+
+
 class Shelves(Court):
     def __init__(self, ground, seed=47):
         super().__init__(seed)
-        self.ground = ground
+        self.capture = Capture(ground)
 
     def piece(self, name, wx, wz, yaw=0.0, y=0.0):
         if self._piece is not None:
@@ -215,79 +394,118 @@ class Shelves(Court):
         pitch = math.degrees(math.atan2(-dy, abs(dz))) * (1.0 if dz > 0 else -1.0)
         self.collider(name, (-length * 0.5, mid[1] - 0.06, mid[2] - slope * 0.5), (length * 0.5, mid[1] + 0.08, mid[2] + slope * 0.5), (pitch, 0.0, 0.0))
 
-    def hovel(self, size, style, open_front=False, high_back=False):
-        """A hovel too low to stand in, in its piece's frame (front +z): corner stakes, walls of upright boards and
-        wattle, a lean-to roof of bark slabs on poles. `style` picks which side is wattle and whether a rag hangs
-        in the doorway. A closed hovel is one solid box; an open one keeps its three walls."""
-        w, dep, front, back = size
+    def front_wall(self, line, hw, height, door, style, foot=-0.08):
+        """A front of upright boards along x at z = `line`, with a 1 m by 2.1 m doorway (`door`: its middle), a
+        low wattle panel under the boards of its wider side, a plate over it and a rag pinned to the boards."""
+        walls, frame, rng = self.parts["Walls"], self.parts["Frame"], self.rng
+        d0, d1 = door - 0.5, door + 0.5
+        for x in (d0 - 0.045, d1 + 0.045):   # door posts and the lintel pole
+            frame.log((x, -0.15, line), (x, height, line), 0.04, FRAME, sides=6, rings=3, wobble=0.006)
+        frame.log((d0 - 0.2, 2.16, line), (d1 + 0.2, 2.17, line), 0.04, FRAME, sides=6, rings=3, wobble=0.006)
+        frame.log((-hw - 0.12, height + 0.04, line), (hw + 0.12, height + 0.05, line), 0.045, FRAME, sides=6, rings=4, wobble=0.008)
+        for i, (a, b) in enumerate(((-hw + 0.06, d0 - 0.09), (d1 + 0.09, hw - 0.06))):
+            if b - a < 0.1:
+                continue
+            if b - a > 0.6:
+                self.wattle(walls, True, a + 0.05, b - 0.05, line, 0.95)
+                frame.box((a, 0.97, line - 0.03), (b, 1.03, line + 0.03), 0, FRAME)
+                self.plank_wall(walls, True, a, b, line, height - 0.03, foot=1.02, ragged=0.08)
+                x = a + (b - a) * (0.3 if style % 2 else 0.55)
+                self.hanging("Blankets", (x, line + 0.035), (x + 0.42, line + 0.035), 1.9, 1.3, cols=4, rows=5)   # a rag of grey wool pinned to the boards
+            else:
+                self.plank_wall(walls, True, a, b, line, height - 0.03, foot=foot, ragged=0.08)
+            self.collider("Front_%s" % "AB"[i], (a - 0.06, 0.0, line - 0.06), (b + 0.06, height, line + 0.06))
+        self.collider("Lintel", (d0 - 0.09, 2.12, line - 0.05), (d1 + 0.09, height, line + 0.05))
+        self._piece["door"] = [round(door, 3), 0.0, round(line, 3)]
+
+    def shelf_room(self, width, depth, rock, rise, door, bed, sack, style):
+        """A room on the shelf, in its piece's frame (the front wall on z = 0, the doorway facing +z, the floor the
+        deck's): a front of boards and wattle, side walls of boards that run into the rock `rock` metres behind
+        it, and a roof of bark on poles that climbs (`rise` > 0) or falls into the rock. The back of the room, to
+        `depth`, is the cavity the bank's piece leaves. `bed`: x, z and turn of the floor bed; `sack`: x, z of a sack."""
+        walls, frame, rng = self.parts["Walls"], self.parts["Frame"], self.rng
+        hw, h = width * 0.5, ROOM_FRONT
+        end = -(rock + 0.2)
+
+        def under(z):   # the roof's underside
+            return h + 0.06 + rise * (-z / rock)
+
+        self.front_wall(0.0, hw, h, door, style)
+        for sx in (-1, 1):
+            x = sx * (hw - 0.05)
+            frame.log((x, -0.15, 0.0), (x + rng.uniform(-0.02, 0.02), h + 0.03, 0.0), 0.05, FRAME, sides=6, rings=3, wobble=0.008)
+            frame.log((x, -0.15, end + 0.08), (x, under(end) - 0.02, end + 0.08), 0.045, FRAME, sides=6, rings=3, wobble=0.008)
+            frame.log((x, under(-0.05) - 0.03, 0.1), (x, under(end) - 0.03, end), 0.04, FRAME, sides=6, rings=4, wobble=0.008)   # the wall's plate, under the roof
+            self.plank_wall(walls, False, end, -0.07, x, lambda z: under(z) - 0.08, ragged=0.06)
+            self.collider("Wall_%s" % ("W" if sx < 0 else "E"), (x - 0.05, 0.0, end), (x + 0.05, h, 0.0))
+        hi, lo = ((under(end) + 0.04, end - 0.1), (under(0.0) + 0.04, 0.0)) if rise > 0 else ((under(0.0) + 0.04, 0.0), (under(end) + 0.04, end - 0.1))
+        self.slope_roof(width, hi, lo, boards=0.45 if style % 2 else 0.7)
+        self.put(FLOOR_BED, (bed[0], 0.0, bed[1]), bed[2])
+        self.put("Clutter_Straw", (door * 0.5, 0.0, -0.9), round(rng.uniform(0.0, 360.0), 1), 0.45)
+        self.sack(sack[0], sack[1], 0.36)
+
+    def hut(self, style):
+        """A ground hovel a person stands in, in its piece's frame (front +z): corner stakes, walls of upright
+        boards (wattle under them on one side), a doorway, a lean-to roof of bark slabs on poles, a floor bed
+        across its back. Its floor is the yard."""
+        w, dep, front, back = HUT
         walls, frame, rng = self.parts["Walls"], self.parts["Frame"], self.rng
         hw, hd = w * 0.5, dep * 0.5
-        if high_back:
-            front, back = min(front, back), max(front, back)
 
         def top(z):
             return back + (front - back) * (z + hd) / dep
 
         for sx in (-1, 1):
             for z in (-hd + 0.05, hd - 0.05):
-                frame.log((sx * (hw - 0.05), -0.25, z), (sx * (hw - 0.05) + rng.uniform(-0.03, 0.03), top(z) + 0.03, z), 0.045, FRAME, sides=6, rings=3, wobble=0.008)
-        for z in (-hd + 0.05, hd - 0.05):   # plates
-            frame.log((-hw - 0.1, top(z) + 0.04, z), (hw + 0.1, top(z) + 0.05, z), 0.04, FRAME, sides=6, rings=3, wobble=0.008)
+                frame.log((sx * (hw - 0.05), -0.25, z), (sx * (hw - 0.05) + rng.uniform(-0.03, 0.03), top(z) + 0.03, z), 0.05, FRAME, sides=6, rings=3, wobble=0.008)
+        frame.log((-hw - 0.1, back + 0.04, -hd + 0.05), (hw + 0.1, back + 0.05, -hd + 0.05), 0.04, FRAME, sides=6, rings=3, wobble=0.008)
+        door = (-hw + 0.8) if style % 2 else (hw - 0.8)
+        self.front_wall(hd - 0.05, hw, front, door, style, foot=-0.3)
         wattle_side = -1 if style % 2 else 1
         for sx in (-1, 1):
             line = sx * (hw - 0.05)
             if sx == wattle_side:
-                self.wattle(walls, False, -hd + 0.1, hd - 0.1, line, lambda z: top(z) - 0.08)
-                for z in (-hd + 0.2, hd - 0.3):   # a board or two leaned against the weave
-                    if rng.random() < 0.6:
-                        walls.box((line + sx * 0.03, -0.05, z), (line + sx * 0.06, top(z) * rng.uniform(0.6, 0.85), z + rng.uniform(0.16, 0.2)), 1, WOOD)
+                self.wattle(walls, False, -hd + 0.12, hd - 0.12, line, 0.95)
+                frame.box((line - 0.03, 0.97, -hd + 0.06), (line + 0.03, 1.03, hd - 0.06), 2, FRAME)
+                self.plank_wall(walls, False, -hd + 0.06, hd - 0.06, line, lambda z: top(z) - 0.03, foot=1.02, ragged=0.1)
             else:
-                self.plank_wall(walls, False, -hd + 0.06, hd - 0.06, line, lambda z: top(z) - 0.03, ragged=0.1)
-        if style % 3 == 0:
-            self.wattle(walls, True, -hw + 0.1, hw - 0.1, -hd + 0.05, back - 0.08)
-        else:
-            self.plank_wall(walls, True, -hw + 0.06, hw - 0.06, -hd + 0.05, back - 0.03, ragged=0.12)
-        if not open_front:
-            door = (-hw + 0.25, -hw + 0.95) if style % 2 else (hw - 0.95, hw - 0.25)
-            for a, b in ((-hw + 0.06, door[0]), (door[1], hw - 0.06)):
-                if b - a > 0.1:
-                    self.plank_wall(walls, True, a, b, hd - 0.05, front - 0.03, ragged=0.1)
-            frame.log((door[0] - 0.03, -0.2, hd - 0.05), (door[0] - 0.03, front, hd - 0.05), 0.03, FRAME, sides=5, rings=2, wobble=0.0)
-            frame.log((door[1] + 0.03, -0.2, hd - 0.05), (door[1] + 0.03, front, hd - 0.05), 0.03, FRAME, sides=5, rings=2, wobble=0.0)
-            if style % 4 != 3:
-                self.hanging("Rags", (door[0], hd - 0.02), (door[1], hd - 0.02), front - 0.02, 0.22 + 0.3 * (style % 2), cols=5, rows=6)
-        hi, lo = ((front + 0.08, hd), (back + 0.08, -hd)) if front >= back else ((back + 0.08, -hd), (front + 0.08, hd))
-        self.slope_roof(w, hi, lo, boards=0.35 if style % 2 else 0.7)
-        if open_front:
-            self.collider("Wall_Back", (-hw, 0.0, -hd), (hw, back, -hd + 0.1))
-            self.collider("Wall_W", (-hw, 0.0, -hd), (-hw + 0.1, back, hd))
-            self.collider("Wall_E", (hw - 0.1, 0.0, -hd), (hw, back, hd))
-        else:
-            self.collider("Hovel", (-hw, 0.0, -hd), (hw, min(front, back), hd), block=0.1)
+                self.plank_wall(walls, False, -hd + 0.06, hd - 0.06, line, lambda z: top(z) - 0.03, foot=-0.3, ragged=0.1)
+            self.collider("Wall_%s" % ("W" if sx < 0 else "E"), (line - 0.05, 0.0, -hd), (line + 0.05, back, hd))
+        self.plank_wall(walls, True, -hw + 0.06, hw - 0.06, -hd + 0.05, back - 0.03, foot=-0.3, ragged=0.12)
+        self.collider("Wall_Back", (-hw, 0.0, -hd), (hw, back, -hd + 0.1))
+        self.slope_roof(w, (front + 0.08, hd), (back + 0.08, -hd), boards=0.4 if style % 2 else 0.7)
+        self.put(FLOOR_BED, (0.0, 0.0, -hd + 0.7), 180.0 if style % 2 else 0.0)
+        self.put("Clutter_Straw", (-door * 0.5, 0.0, 0.3), round(rng.uniform(0.0, 360.0), 1), 0.5)
+        self.sack(-door * 0.9, hd - 0.5, 0.38)
 
     # -- the shelf ---------------------------------------------------------------------------------
     def west_arm(self):
-        """The arm along the diagonal bank; frame: x = off - 0.9 (out of the bank), z = s - 5.4 (along it)."""
+        """The arm along the diagonal bank; frame: x = off - 1.3 (out of the bank), z = s - 5.4 (along it). Past
+        WEST_SPLIT the bank's face is rebuilt rock: the planks stop inside it."""
         s0, s1 = WEST_S
         mid_s, mid_off = (s0 + s1) * 0.5, (WEST_OFF[0] + WEST_OFF[1]) * 0.5
         self.piece("Shelf_West", *P(mid_s, mid_off), YAW_ALONG)
         frame = self.parts["Frame"]
         x0, x1, z0, z1 = WEST_OFF[0] - mid_off, WEST_OFF[1] - mid_off, s0 - mid_s, s1 - mid_s
-        self.deck(x0, x1, z0, z1, DECK, "z")
-        px = POST_OFF - mid_off
+        split, inner = WEST_SPLIT - mid_s, WEST_INNER - mid_off
+        self.deck(x0, x1, z0, split, DECK, "z")
+        self.deck(inner, x1, split, z1, DECK, "z")
+        px, ix = POST_OFF - mid_off, INNER_OFF - mid_off
         zs = [s - mid_s for s in WEST_POSTS]
         for i, z in enumerate(zs):
             self.post(frame, px, z, DECK - 0.15, name="Post_%d" % i)
-            self.post(frame, -mid_off + 0.05, z, DECK - 0.15, radius=0.08)   # at the bank's foot
-        for x in (px, -mid_off + 0.05):
-            frame.log((x, DECK - 0.19, z0 - 0.1), (x, DECK - 0.18, z1 + 0.1), 0.07, FRAME, sides=7, rings=9, wobble=0.012)
+            if i == 0:
+                self.post(frame, -mid_off + 0.05, z, DECK - 0.15, radius=0.08)   # at the bank's foot
+            elif i < len(zs) - 1:
+                self.post(frame, ix, z, DECK - 0.15, radius=0.08, name="Inner_%d" % i, block=None)   # before a rib of rock
+        frame.log((px, DECK - 0.19, z0 - 0.1), (px, DECK - 0.18, z1 + 0.1), 0.07, FRAME, sides=7, rings=9, wobble=0.012)
+        frame.log((ix, DECK - 0.19, zs[1] - 0.2), (ix, DECK - 0.18, zs[-2] + 0.2), 0.07, FRAME, sides=7, rings=7, wobble=0.012)
         stair = STAIR_S - mid_s
         cuts = [(z0, stair - STAIR_W * 0.5 - 0.05), (stair + STAIR_W * 0.5 + 0.05, HEAP_GAP[0] - mid_s), (HEAP_GAP[1] - mid_s, z1)]
         for i, (a, b) in enumerate(cuts):
             self.rail("Rail_%d" % i, (x1 - 0.06, a), (x1 - 0.06, b), DECK + 0.9, DECK - 0.1)
-        for a, b in ((zs[1] + 0.15, zs[2] - 0.15), (zs[2] + 0.15, zs[3] - 0.2)):   # tarps over the first two bays
-            self.hanging("Cloth", (px + 0.02, a), (px + 0.02, b), DECK - 0.22, 0.14)
-        self.walk("Deck_Walk", (0.0, DECK - 0.1, 0.0), (x1 - x0, 0.2, z1 - z0))
+        self.walk("Deck_Walk", ((x0 + x1) * 0.5, DECK - 0.1, (z0 + split) * 0.5), (x1 - x0, 0.2, split - z0))
+        self.walk("Deck_Walk_Rooms", ((inner + x1) * 0.5, DECK - 0.1, (split + z1) * 0.5), (x1 - inner, 0.2, z1 - split))
         self.end_piece()
 
     def north_arm(self):
@@ -298,29 +516,33 @@ class Shelves(Court):
         self.deck(-hx, hx, -hz, hz, DECK_NORTH, "x")
         for i, wx in enumerate(NORTH_POSTS):
             self.post(frame, wx - cx, -hz + 0.15, DECK_NORTH - 0.15, name="Post_%d" % i)
-        self.post(frame, NORTH_POSTS[-1] - cx, hz - 0.75, DECK_NORTH - 0.15, radius=0.08, name="Post_Back")
         frame.log((-hx - 0.1, DECK_NORTH - 0.19, -hz + 0.15), (hx + 0.1, DECK_NORTH - 0.18, -hz + 0.15), 0.07, FRAME, sides=7, rings=8, wobble=0.012)
         ramp = RAMP[0] - cx
-        west_corner = P(WEST_S[1], WEST_OFF[1])[0] - cx + 0.15   # the west arm's corner stands before this edge
-        self.rail("Rail_0", (west_corner, -hz + 0.06), (ramp - RAMP[3] * 0.5 - 0.05, -hz + 0.06), DECK_NORTH + 0.9, DECK_NORTH - 0.1)
+        cx0, cx1, cz0 = -hx, CORNER[0] - cx, CORNER[1] - cz
+        self.rail("Rail_0", (cx1 - 0.06, -hz + 0.06), (ramp - RAMP[3] * 0.5 - 0.05, -hz + 0.06), DECK_NORTH + 0.9, DECK_NORTH - 0.1)
         self.rail("Rail_1", (ramp + RAMP[3] * 0.5 + 0.05, -hz + 0.06), (hx - 0.06, -hz + 0.06), DECK_NORTH + 0.9, DECK_NORTH - 0.1)
         self.rail("Rail_2", (hx - 0.06, -hz + 0.06), (hx - 0.06, hz - 0.1), DECK_NORTH + 0.9, DECK_NORTH - 0.1)
         self.walk("Deck_Walk", (0.0, DECK_NORTH - 0.1, 0.0), (hx * 2.0, 0.2, hz * 2.0))
         # The corner: the west arm's end crosses this arm's south edge at a slant, which leaves a way too narrow
-        # for an agent. A strip of deck under the west arm's end opens the whole end onto this arm.
-        cx0, cx1, cz0 = -hx, CORNER[0] - cx, CORNER[1] - cz
+        # for an agent. A strip of deck under the west arm's end opens the whole end onto this arm; its open
+        # side, past the west arm's outer corner, takes a rail.
         self.deck(cx0, cx1, cz0, -hz, DECK_NORTH, "x")
         self.walk("Corner_Walk", ((cx0 + cx1) * 0.5, DECK_NORTH - 0.1, (cz0 - hz) * 0.5), (cx1 - cx0, 0.2, -hz - cz0))
+        self.rail("Rail_3", (cx1 - 0.06, cz0 + 0.3), (cx1 - 0.06, -hz), DECK_NORTH + 0.9, DECK_NORTH - 0.1)
+        self.post(frame, cx1 - 0.15, cz0 + 0.3, DECK_NORTH - 0.15, radius=0.08, name="Post_Corner")
         self.end_piece()
 
-    def shelf_hovels(self):
-        for i, (s, off) in enumerate(SHELF_HOVELS):
-            self.piece("ShelfHovel_%d" % (i + 1), *P(s, off), YAW_OUT, y=DECK)
-            self.hovel(HOVEL_SHELF, i, high_back=True)
+    def shelf_rooms(self):
+        w, front, back, face = WEST_ROOM
+        for i, s in enumerate(WEST_ROOMS):
+            self.piece("ShelfRoom_%d" % (i + 1), *P(s, front), YAW_OUT, y=DECK)
+            side = 1 if i == 0 else -1   # the piece's +x runs down the bank (toward F0): the two doors stand side by side
+            self.shelf_room(w, front - back, front - face, 0.12, -side * 0.4, (side * 0.42, -(front - back) + 1.1, 90.0), (-side * 0.65, -(front - back) + 0.35), i)
             self.end_piece()
-        for i, (x, z) in enumerate(NORTH_HOVELS):
-            self.piece("ShelfHovel_%d" % (i + 3), x, z, 180.0, y=DECK_NORTH)
-            self.hovel(HOVEL_SHELF, i + 2, high_back=True)
+        w, front, back, face = NORTH_ROOM
+        for i, x in enumerate(NORTH_ROOMS):
+            self.piece("ShelfRoom_%d" % (i + 3), x, front, 180.0, y=DECK_NORTH)
+            self.shelf_room(w, back - front, face - front, -0.15, 0.55 if i else -0.55, (0.0, -(back - front) + 0.62, 0.0 if i else 180.0), (-0.85 if i else 0.85, -0.45), i + 2)
             self.end_piece()
 
     def perch(self):
@@ -437,104 +659,178 @@ class Shelves(Court):
         self.collider("Heap", (-0.8, 0.0, -0.65), (0.8, 0.4, 0.65), block=0.3)
         self.end_piece()
 
-    def bay_beds(self):
-        """Three beds on the ground under the west arm: the game's floor bed, a split log at its foot, straw."""
-        for i, s in enumerate(BAY_BEDS):
-            y = self.piece("BayBed_%d" % (i + 1), *P(s, 0.95), YAW_OUT)["Yard"]
-            y.log((-0.5, 0.07, 1.0), (0.5, 0.08, 1.02), 0.08, FRAME, sides=7, rings=3, wobble=0.008)
-            self.put(FLOOR_BED, (0.0, 0.0, 0.0), 90.0 + self.rng.uniform(-5.0, 5.0))   # the pillow at its +X: toward the bank
-            self.put("Clutter_Straw", (self.rng.uniform(-0.3, 0.3), 0.0, 0.5), round(self.rng.uniform(0.0, 360.0), 1), 0.5)
+    # -- the rock --------------------------------------------------------------------------------
+    def bank_west(self):
+        """The west bank where the terrain is open (nine cells along its face): the face rebuilt from the yard to
+        the crest, ending on the hole's rim on every side, with three alcoves hacked into its foot and the cavity
+        of the two rooms above; the yard's ground over the open cells; the solid boxes that stand for the rock.
+        Frame: x = off, z = s - 5.4. Nothing here moves: it is fitted to the terrain."""
+        cap = self.capture
+        self.piece("Bank_West", *P(5.4, 0.0), YAW_ALONG)
+
+        def local(wx, wz):
+            s, off = SO(wx, wz)
+            return (off, s - 5.4)
+
+        def world(p):
+            return P(p[2] + 5.4, p[0])
+
+        def corner(i, j):   # s, off, y
+            s, off = SO(*cap.xz(i, j))
+            return (s, off, cap.y(i, j))
+
+        rock = Rock(self.parts, self.rng, cap, world)
+        crest = [corner(*c) for c in WEST_CREST]
+        ends = [(corner(*a), corner(*b)) for a, b in WEST_ENDS]
+        room = (WEST_ROOMS[0] - WEST_ROOM[0] * 0.5, WEST_ROOMS[1] + WEST_ROOM[0] * 0.5)
+        must = [WEST_SPLIT, room[0], room[1]] + [s for a in ALCOVES for s in a] + [c[0] for c in crest[1:-1]]
+        places = [ends[0][0][0]] + stations([m for i, m in enumerate(sorted(must)) if i == 0 or m - sorted(must)[i - 1] > 0.05]) + [ends[1][1][0]]
+        levels = [-0.15, 0.25, 0.6, 0.95, 1.3, 1.6, ALCOVE_HEAD, DECK - 0.01, 2.6, 3.0, 3.4, 3.8, 4.2, ROOM_TOP[0], 9.0]
+        profile = ((-0.15, FOOT_OFF + 0.02), (0.0, FOOT_OFF), (DECK - 0.01, WEST_ROOM[3]), (ROOM_TOP[0], 0.0))
+        rng = self.rng
+
+        def node(k, r):
+            y, top = levels[r], r == len(levels) - 1
+            if k in (0, len(places) - 1):   # on the rim: the edge of the terrain's own cell
+                foot, head = ends[0 if k == 0 else 1]
+                s, off, y = lerp(foot, head, 1.0 if top else max(0.0, y) / head[2])[:2] + (head[2] if top else y,)
+            elif top:
+                s, off, y = along(crest, places[k])
+            else:
+                s = places[k]
+                off = along(profile, y)[1] + (0.0 if r == 0 else rng.uniform(-0.07, 0.07))
+                if r == len(levels) - 2 and room[0] < s < room[1]:
+                    off += 0.14   # a lip of rock over the roofs
+            return (off, y, s - 5.4)
+
+        cavities = [{"a": a, "y": (-1.0, ALCOVE_HEAD), "back": ALCOVE_BACK} for a in ALCOVES]
+        cavities.append({"a": room, "y": (DECK - 0.01, ROOM_TOP[0]), "back": WEST_ROOM[2] - 0.08})
+        nodes = rock.wall(places, levels, node, cavities, (1.0, 0.0, 0.0), lambda p, depth: (depth, p[1], p[2]))
+        # the crest: from the face's top to the rim's own corners behind it (a notch of each cell stays ground)
+        for n in range(1, len(WEST_CREST) - 1):
+            i, j = WEST_CREST[n]
+            s, off, y = corner(i, j + 1)
+            notch = (off, y, s - 5.4)
+            for k in range(len(places) - 1):
+                if crest[n][0] - 2e-3 <= places[k] and places[k + 1] <= crest[n + 1][0] + 2e-3:
+                    rock.poly([nodes[k][-1], nodes[k + 1][-1], notch], (0.0, 1.0, 0.0))
+        rock.apron(WEST_CELLS, local)
+        earth = self.parts["Floor"]
+        for a0, a1 in ALCOVES:   # an alcove's floor runs on under ground the holes leave whole
+            earth.box((ALCOVE_BACK - 0.1, -0.2, a0 - 5.4), (FOOT_OFF + 0.1, 0.02, a1 - 5.4), 0, EARTH, skip=((1, 0),), mode="stone")
+        z0, z1 = ends[0][0][0] - 5.4, ends[1][1][0] - 5.4
+        self.walk("Floor_Walk", (0.2, -0.1, (z0 + z1) * 0.5), (2.2, 0.2, z1 - z0))
+        self.collider("Back", (ALCOVE_BACK - 0.3, 0.0, z0), (ALCOVE_BACK, 5.0, z1))
+        ribs = [ends[0][0][0] + 0.4] + [s for a in ALCOVES for s in a] + [ends[1][0][0]]   # the end ribs lean back: their boxes stop short
+        for i in range(0, len(ribs), 2):
+            self.collider("Rib_%d" % (i // 2), (ALCOVE_BACK, 0.0, ribs[i] - 5.4), (FOOT_OFF - 0.08, ALCOVE_HEAD, ribs[i + 1] - 5.4))
+            mid = (ribs[i] + ribs[i + 1]) * 0.5 - 5.4
+            for _ in range(4):   # stones fallen at the rib's foot, clear of the mouths (an agent needs 0.6 m)
+                size = rng.uniform(0.12, 0.22)
+                self.parts["Yard"].stone((FOOT_OFF + rng.uniform(0.0, 0.2), size * 0.3, mid + rng.uniform(-0.12, 0.12)),
+                                         (size, size * rng.uniform(0.55, 0.8), size * rng.uniform(0.7, 1.0)))
+        self.collider("Lintel", (ALCOVE_BACK, ALCOVE_HEAD, ALCOVES[0][0] - 5.4), (WEST_ROOM[3] + 0.05, DECK - 0.01, ALCOVES[-1][1] - 5.4))
+        self.collider("Upper_W", (ALCOVE_BACK, DECK - 0.01, z0 + 0.2), (WEST_ROOM[3] - 0.1, 4.9, room[0] - 5.4))
+        self.collider("Upper_E", (ALCOVE_BACK, DECK - 0.01, room[1] - 5.4), (WEST_ROOM[3] - 0.1, 4.9, z1))
+        self.collider("Top", (ALCOVE_BACK, ROOM_TOP[0], room[0] - 5.4), (0.1, 4.95, room[1] - 5.4))
+        self.end_piece()
+
+    def alcoves(self):
+        """What lies in the three alcoves: the game's floor bed, half out of the mouth, a split log at its foot,
+        straw dragged out. Frame: the mouth's middle at the face's foot, +z out of the bank."""
+        for i, (a0, a1) in enumerate(ALCOVES):
+            y = self.piece("Alcove_%d" % (i + 1), *P((a0 + a1) * 0.5, FOOT_OFF), YAW_OUT)["Yard"]
+            y.log((-0.45, 0.07, 1.05), (0.45, 0.08, 1.07), 0.08, FRAME, sides=7, rings=3, wobble=0.008)
+            self.put(FLOOR_BED, (self.rng.uniform(-0.08, 0.08), 0.02, ALCOVE_BACK - FOOT_OFF + 1.15), 90.0 + self.rng.uniform(-5.0, 5.0))   # the pillow at its +X: toward the bank
+            self.put("Clutter_Straw", (self.rng.uniform(-0.3, 0.3), 0.0, 0.6), round(self.rng.uniform(0.0, 360.0), 1), 0.5)
             self.end_piece()
 
-    # -- the burrow --------------------------------------------------------------------------------
     def burrow(self):
-        """A room dug into the north bank, in a terrain hole: an earth floor, boarded sides, a boarded back wall
-        (a dead end), a ceiling of boards on poles, two posts and a lintel at its mouth, and the piece of bank the
-        hole takes away, rebuilt from the terrain's own heights. Frame: the mouth's sill, +z into the bank."""
-        g = self.ground
-        cell, cols, rows = g["cell"], g["columns"], g["rows"]
-        x_min, z_min = g["minX"], g["minZ"]
-        width, depth = cell * (cols - 1), cell * (rows - 1)
-        ox, oz = x_min + width * 0.5, z_min
+        """The burrow dug into the north bank and the rock round it, in a terrain hole of twelve cells: an earth
+        floor, boarded sides and back (a dead end), a ceiling of boards on poles, two posts and a lintel at its
+        mouth; and the bank's face rebuilt from the yard to its top, ending on the hole's rim, with the burrow
+        and the cavities of the two rooms above hacked into it. Frame: the middle of the mouth's sill, +z into
+        the bank."""
+        cap = self.capture
+        cell = cap.cell
+        x_west, z_min = cap.xz(*NORTH_ENDS[0][0])
+        ox, oz = x_west + cell * 2.5, z_min
         self.piece("Burrow", ox, oz)
-        hw, head, rng = width * 0.5, BURROW_HEAD, self.rng
-        floor, walls, frame, bank = self.parts["Floor"], self.parts["Walls"], self.parts["Frame"], self.parts["Bank"]
-        back = depth - 0.2
-        floor.box((-hw, -0.25, 0.0), (hw, 0.0, depth), 0, EARTH, skip=((1, 0),), mode="stone")
-        self.walk("Floor_Walk", (0.0, -0.1, back * 0.5), (width - 0.2, 0.2, back))
-        heights = [[y - GROUND_WORLD_Y for y in row] for row in g["heights"]]   # [row z][column x], above the yard
-        front = min(heights[1])
-        mouth = head / front * cell          # where the bank's face is as high as the ceiling
-        for sx in (-1, 1):                    # sides: upright boards behind two posts
-            self.plank_wall(walls, False, 0.12, back, sx * (hw - 0.07), head + 0.05, thick=0.035, ragged=0.03)
+        hw, head, back, rng = BURROW_HALF, BURROW_HEAD, BURROW_BACK, self.rng
+        walls, frame = self.parts["Walls"], self.parts["Frame"]
+
+        def corner(i, j):   # x, y, z of the piece's frame
+            wx, wz = cap.xz(i, j)
+            return (wx - ox, cap.y(i, j), wz - oz)
+
+        rock = Rock(self.parts, rng, cap, lambda p: (p[0] + ox, p[2] + oz))
+        ends = [(corner(*a), corner(*b)) for a, b in NORTH_ENDS]
+        rim = [corner(i, NORTH_RIM) for i in range(NORTH_ENDS[0][0][0], NORTH_ENDS[1][0][0] + 1)]
+        rooms = [(x - ox - NORTH_ROOM[0] * 0.5, x - ox + NORTH_ROOM[0] * 0.5) for x in NORTH_ROOMS]
+        face = NORTH_ROOM[3] - oz
+        must = [-hw, hw] + [a for r in rooms for a in r] + [c[0] for c in rim[1:-1]]
+        places = [rim[0][0]] + stations(must) + [rim[-1][0]]
+        floor = DECK_NORTH - 0.01
+        levels = [-0.15, 0.3, 0.7, 1.1, 1.5, head + 0.04, floor, 2.6, 3.0, 3.4, 3.8, ROOM_TOP[1], 9.0]
+        profile = ((-0.15, 0.02), (0.0, 0.05), (head + 0.04, face - 0.15), (floor, face), (ROOM_TOP[1], face + 0.35))
+        crest = [(ends[0][1][0], ends[0][1][1], ends[0][1][2]), (ends[0][1][0] + 0.45, 4.5, face + 0.45), (2.5, 4.5, face + 0.45), ends[1][1]]
+
+        def node(k, r):
+            y, top = levels[r], r == len(levels) - 1
+            if k in (0, len(places) - 1):   # on the rim: the edge of the terrain's own cell
+                foot, head_ = ends[0 if k == 0 else 1]
+                return head_ if top else (foot[0], y, lerp(foot, head_, max(0.0, y) / head_[1])[2])
+            if top:
+                return along(crest, places[k])
+            return (places[k], y, along(profile, y)[1] + (0.0 if r == 0 else rng.uniform(-0.07, 0.07)))
+
+        cavities = [{"a": (-hw, hw), "y": (-1.0, head + 0.04), "back": back + 0.06}]
+        cavities += [{"a": r, "y": (floor, ROOM_TOP[1]), "back": NORTH_ROOM[2] - oz + 0.08} for r in rooms]
+        nodes = rock.wall(places, levels, node, cavities, (0.0, 0.0, -1.0), lambda p, depth: (p[0], p[1], depth))
+        for k in range(len(places) - 1):   # the top: from the face's top back to the rim
+            behind = [along(rim, places[k]), along(rim, places[k + 1])]
+            rock.poly([nodes[k][-1], nodes[k + 1][-1], behind[1], behind[0]], (0.0, 1.0, 0.0))
+        rock.apron(NORTH_CELLS, lambda wx, wz: (wx - ox, wz - oz))
+        depth = cell * 2.0
+        self.walk("Floor_Walk", ((rim[0][0] + rim[-1][0]) * 0.5, -0.1, depth * 0.5), (rim[-1][0] - rim[0][0], 0.2, depth))
+        # the burrow: boards before the rock
+        for sx in (-1, 1):
+            self.plank_wall(walls, False, 0.3, back, sx * (hw - 0.07), head + 0.02, thick=0.035, ragged=0.03)
             self.post(frame, sx * (hw - 0.13), 0.75, head, radius=0.07)
-            self.collider("Side_%s" % ("W" if sx < 0 else "E"), (sx * hw, 0.0, 0.0), (sx * (hw - 0.14), head, depth))
-        self.plank_wall(walls, True, -hw + 0.05, hw - 0.05, back, head + 0.05, thick=0.035, ragged=0.02)
+        self.plank_wall(walls, True, -hw + 0.05, hw - 0.05, back, head + 0.02, thick=0.035, ragged=0.02)
         for y in (0.6, 1.5):
             frame.box((-hw + 0.05, y, back - 0.09), (hw - 0.05, y + 0.08, back - 0.02), 0, FRAME)
-        self.collider("Back", (-hw, 0.0, back), (hw, head, depth))
         for xa, xb in walls.rows(-hw + 0.02, hw - 0.02, 0.16):   # ceiling boards on three poles
-            walls.box((xa + 0.003, head, mouth - 0.1), (xb - 0.003, head + 0.035, back + 0.05), 2, WOOD)
-        for z in (mouth + 0.1, (mouth + back) * 0.5, back - 0.15):
-            frame.log((-hw + 0.03, head - 0.05, z), (hw - 0.03, head - 0.04, z), 0.05, FRAME, sides=6, rings=4, wobble=0.008)
-        self.collider("Ceiling", (-hw, head, mouth - 0.1), (hw, head + 0.2, depth))
+            walls.box((xa + 0.003, head, 0.45), (xb - 0.003, head + 0.035, back + 0.05), 2, WOOD)
+        for z in (0.6, (0.6 + back) * 0.5, back - 0.15):
+            frame.log((-hw + 0.03, head - 0.05, z), (hw - 0.03, head - 0.04, z), 0.05, FRAME, sides=6, rings=6, wobble=0.008)
         for i, sx in enumerate((-1, 1)):      # the mouth: two posts and a lintel under the deck
             self.post(frame, sx * (hw - 0.12), 0.22, head - 0.12, radius=0.1, name="Mouth_%d" % i, block=None)
-        frame.log((-hw - 0.15, head - 0.09, 0.24), (hw + 0.15, head - 0.08, 0.24), 0.07, FRAME, sides=8, rings=5, wobble=0.01)
-        # the bank over the room: the terrain's own surface from the ceiling line up, mapped as the terrain is
-        tile = g["tile"]
-
-        def quad(pts):
-            base = len(bank.verts)
-            blender = [to_blender(p) for p in pts]
-            order = [0, 1, 2, 3]
-            if _LIB["_normal"](blender[0], blender[1], blender[2])[2] < 0:   # Blender's z is up: the face looks at the sky
-                order.reverse()
-            bank.verts.extend(blender)
-            bank.faces.append([base + i for i in order])
-            bank.uvs.append([((pts[i][0] + ox - g["terrainX"]) / tile, (pts[i][2] + oz - g["terrainZ"]) / tile) for i in order])
-            bank.mats.append(RUBBLE)
-            bank.smooth.append(True)
-
-        xs = [-hw + c * cell for c in range(cols)]
-        lip = [head + 0.02] * cols
-        for c in range(cols - 1):
-            quad([(xs[c], lip[c], mouth), (xs[c + 1], lip[c + 1], mouth), (xs[c + 1], heights[1][c + 1], cell), (xs[c], heights[1][c], cell)])
-            for r in range(1, rows - 1):
-                quad([(xs[c], heights[r][c], cell * r), (xs[c + 1], heights[r][c + 1], cell * r),
-                      (xs[c + 1], heights[r + 1][c + 1], cell * (r + 1)), (xs[c], heights[r + 1][c], cell * (r + 1))])
-        def cheek(pts):
-            """A two-sided upright face of bank rock (the hole's own sides, seen past the boards)."""
-            for order in (list(range(len(pts))), list(reversed(range(len(pts))))):
-                base = len(bank.verts)
-                bank.verts.extend(to_blender(pts[i]) for i in order)
-                bank.faces.append([base + i for i in range(len(pts))])
-                bank.uvs.append([((pts[i][0] + pts[i][2]) / tile * 2.0, pts[i][1] / tile * 2.0) for i in order])
-                bank.mats.append(RUBBLE)
-                bank.smooth.append(False)
-
-        for c in (0, cols - 1):
-            x = xs[c]
-            for r in range(rows - 1):
-                cheek([(x, -0.25, cell * r), (x, -0.25, cell * (r + 1)), (x, heights[r + 1][c], cell * (r + 1)), (x, max(heights[r][c], -0.25), cell * r)])
-        for c in range(cols - 1):
-            cheek([(xs[c], -0.25, depth), (xs[c + 1], -0.25, depth), (xs[c + 1], heights[rows - 1][c + 1], depth), (xs[c], heights[rows - 1][c], depth)])
-        top = max(max(row) for row in heights[1:])
-        self.collider("Bank", (-hw, head + 0.2, mouth + 0.25), (hw, top - 0.15, depth))
-        for _ in range(3):
-            self.put("Clutter_Straw", (rng.uniform(-hw + 0.5, hw - 0.5), 0.0, rng.uniform(0.6, back - 0.4)), round(rng.uniform(0.0, 360.0), 1), 0.5)
-        self.sack(hw - 0.5, back - 0.35, 0.4)
-        self.hole = [x_min, z_min, x_min + width, z_min + depth]
+        frame.log((-hw - 0.15, head - 0.01, 0.24), (hw + 0.15, head, 0.24), 0.07,   # 1.97 m clear: the bake needs 1.8 and rounds to 0.1
+                   FRAME, sides=8, rings=7, wobble=0.01)
+        # the rock, as solid boxes
+        x0, x1 = rim[0][0], rim[-1][0]
+        self.collider("Back", (x0, 0.0, back), (x1, head, depth))
+        self.collider("Behind", (x0, head, NORTH_ROOM[2] - oz), (x1, 4.5, depth + 0.3))
+        self.collider("Side_W", (x0 - 0.2, 0.0, 0.0), (-hw, head, depth))
+        self.collider("Side_E", (hw, 0.0, 0.35), (x1, head, depth))
+        self.collider("Ceiling", (x0, head, 0.45), (x1, floor, depth))
+        edges = [x0] + [a for r in rooms for a in r] + [x1]
+        for i in range(0, len(edges), 2):
+            self.collider("Rib_%d" % (i // 2), (edges[i], floor, face - 0.05), (edges[i + 1], 4.5, depth))
+        self.collider("Top", (x0, ROOM_TOP[1], face + 0.3), (x1, 4.5, depth))
+        for sx in (-1, 1):
+            self.put(FLOOR_BED, (sx * 1.2, 0.0, 1.08), 90.0 - sx * 90.0 + rng.uniform(-4.0, 4.0))
+            self.put("Clutter_Straw", (sx * rng.uniform(0.4, 1.6), 0.0, rng.uniform(0.5, 0.9)), round(rng.uniform(0.0, 360.0), 1), 0.5)
+        self.put("Clutter_Straw", (rng.uniform(-0.3, 0.3), 0.0, 0.3), round(rng.uniform(0.0, 360.0), 1), 0.5)
+        self.sack(0.0, back - 0.35, 0.4)
         self.end_piece()
 
     # -- the yard ----------------------------------------------------------------------------------
     def ground_hovels(self):
-        for i, (x, z, yaw) in enumerate(GROUND_HOVELS):
-            self.piece("Hovel_%d" % (i + 1), x, z, yaw)
-            self.hovel(HOVEL_GROUND, i + 1, open_front=i == OPEN_HOVEL)
-            if i == OPEN_HOVEL:
-                self.put(FLOOR_BED, (0.25, 0.0, -0.1), 270.0)   # the pillow toward the back
-                self.put("Clutter_Straw", (-0.5, 0.0, 0.3), 40.0, 0.5)
+        for i, (x, z, yaw, y) in enumerate(GROUND_HOVELS):
+            self.piece("Hovel_%d" % (i + 1), x, z, yaw, y=y)
+            self.hut(i + 1)
             self.end_piece()
 
     def lean_to(self):
@@ -600,15 +896,15 @@ class Shelves(Court):
         self.end_piece()
 
     def build(self):
-        self.hole = None
         self.west_arm()
         self.north_arm()
-        self.shelf_hovels()
+        self.shelf_rooms()
         self.perch()
         self.log_stair()
         self.ramp()
         self.heap()
-        self.bay_beds()
+        self.bank_west()
+        self.alcoves()
         self.burrow()
         self.ground_hovels()
         self.lean_to()
@@ -652,8 +948,8 @@ def main():
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
     # the parts file goes out with the FBX, before anything else can fail: the two must never be a version apart
-    parts = {"version": 1, "centre": list(CENTRE), "groundWorldY": GROUND_WORLD_Y, "triangles": triangles, "total": sum(triangles.values()),
-             "pieces": list(shelves.pieces.values()), "hole": shelves.hole,
+    parts = {"version": 2, "centre": list(CENTRE), "groundWorldY": GROUND_WORLD_Y, "triangles": triangles, "total": sum(triangles.values()),
+             "pieces": list(shelves.pieces.values()), "holes": ground["holes"],
              "bank": {"minX": ground["minX"], "minZ": ground["minZ"], "cell": ground["cell"], "heights": ground["heights"]},
              "perchTopWorldY": GROUND_WORLD_Y + PERCH_TOP, "deckWorldY": GROUND_WORLD_Y + DECK}
     with open(os.path.join(out, name + ".json"), "w") as f:

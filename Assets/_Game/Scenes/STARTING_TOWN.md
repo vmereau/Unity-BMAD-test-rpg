@@ -500,21 +500,26 @@ East side of the home yard, built by `Dress Home Yard` in `HomeYardDressing/East
 - Moving hut-05, hut-06, `worker-hut` or the ramp moves the tarps on the next dresser run; a hut swapped back to
   graybox makes the dresser skip its tarp.
 
-### Wretches' Shelves (`spec-area-1-wretches-shelves`)
+### Wretches' Shelves (`spec-area-1-wretches-shelves`, second pass `spec-area-1-wretches-shelves-rooms`)
 
 `WretchesCorner/Shelves` (root at (−22, 0.6, 44); x −32..−8, z 30..52) replaced fourteen graybox hovels, seven tarp
 bays, `PlayersZone/worker-tarp-north (6)` and the graybox `Fire`. Contract: `Prefabs/World/WretchesShelves/CLAUDE.md`.
 
 - A plank deck on bark posts in two arms against the bank (top y 2.8): the west arm on the diagonal from
-  (−31, 41.5) toward (−23, 49), the north arm x −23.5..−15, z 47.4..50.4. Four hovels on it, three floor beds in the
-  bays under the west arm, a perch above the west end (y 4.4, overlook O5), a log stair down to (−26, 38.5), a plank
+  (−31, 41.5) toward (−23, 49), the north arm x −23.5..−15, z 47.4..50.6. Four rooms on it built into the rock (two
+  twins on the west arm, two on the north arm; a doorway and a floor bed each), three alcoves with a bed each hacked
+  into the bank under the west arm, a perch above the west end (y 4.4, overlook O5), a log stair down to (−26, 38.5), a plank
   ramp down to (−17.5, 43), a straw heap under the rail's gap to drop onto.
-- The burrow: a room in a terrain hole in the north bank under the north arm (mouth at (−19, 49.8)), a dead end.
-- In the yard: six ground hovels in a row north of the arrival sight lane (`Hovel_4` open, with a bed), a lean-to
-  with a bed at (−8.8, 42.3), the fire at (−8.5, 36.5) with two log seats (`Spot_QuarryWorker_Night` stands by it),
-  one lamp on a pole at the shelf's corner. Five usable beds, no owner.
+- The burrow: a room 4.6 m wide in the north bank under the north arm (mouth at (−18.1, 49.9)), two beds, a dead end.
+- Rooms, alcoves and burrow stand in 21 terrain hole cells (nine along the west bank, 6 × 2 in the north bank).
+  NPCs reach every doorway and mouth, but only the deck half of the two west rooms: put a use point there.
+- In the yard: four enterable hovels with a bed each (`Hovel_2..4` north of the arrival sight lane, `Hovel_1` in
+  the hollow at (−12, 31.1), 0.55 m lower), a lean-to with a bed at (−8.8, 42.3), the fire at (−8.5, 36.5) with two
+  log seats (`Spot_QuarryWorker_Night` stands by it), one lamp on a pole at the shelf's corner. Fourteen beds, no
+  owner. Agents cross the corner between the two arms on the deck and walk from the fire to the latrine east of
+  the lean-to.
 - `PlayersZone/worker-hut-02 (4)` and `02 (3)` moved to (−12.2, 41.2) and (−11.8, 45.0).
-- `Environment/Rocks/WretchesBank`: eleven kit rocks facing the bank, hand-owned.
+- `Environment/Rocks/WretchesBank`: eleven kit rocks at the ends of the rebuilt rock and in the crest, hand-owned.
 - The palisade stands on the bank, 0.9 m behind the west foot line and at z 52.1–52.5 in the north: the bank cannot
   be cut back. Highest standing point 6.0 (a rock), wall tops 9.3–10.8: no way over.
 - Ground: zone `wretches-corner` (x −32..−14, z 30..51) and the `wretches-*` lines, anchors, areas and print routes

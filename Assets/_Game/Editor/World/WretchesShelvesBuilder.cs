@@ -18,7 +18,8 @@ namespace Game.Editor.World
     /// and the command that puts it in the hand-owned <c>TentCamp/WretchesCorner</c>. The site is a set of
     /// <b>pieces</b>, each one object under <c>Pieces</c> with its meshes, walk boxes, colliders, Not Walkable
     /// volumes, lights and props as children, so a piece moved or switched off by hand takes all of them along.
-    /// The burrow is a room in a terrain hole: <see cref="CutBurrowHole"/> keeps the hole through a terrain run.
+    /// The burrow, the shelf rooms and the alcoves reach into the bank through terrain holes (<see cref="Holes"/>):
+    /// <see cref="CutHoles"/> keeps them through a terrain run.
     /// Look: <c>Art/Environment/Camp/WRETCHES_SHELVES_CONCEPTS.md</c>; contract:
     /// <c>Prefabs/World/WretchesShelves/CLAUDE.md</c>.
     /// </summary>
@@ -46,21 +47,31 @@ namespace Game.Editor.World
         internal const string PIECES = "Pieces";
         internal const string GOODS = "Goods";
         internal const string BURROW = "Burrow";
-        public const int VERSION = 1;
-        /// <summary>How far a corner of the burrow's hole may have moved since the capture before the place command refuses.</summary>
+        public const int VERSION = 2;
+        /// <summary>How far a corner on the rim of a hole may have moved since the capture before the place command refuses.</summary>
         public const float BANK_TOLERANCE = 0.05f;
         /// <summary>
-        /// How far under the yard the place command sinks the terrain corners inside the burrow's hole. A bake collects
-        /// the terrain without its holes: left at the bank's height, the face would still stand in the burrow's mouth
-        /// for agents. Those corners touch only cells of the hole, so nothing drawn or solid changes.
+        /// How far under the yard the place command sinks the terrain corners that touch only hole cells. A bake
+        /// collects the terrain without its holes: left at the bank's height, the face would still stand in a mouth
+        /// for agents. Those corners touch only cells of a hole, so nothing drawn or solid changes.
         /// </summary>
         public const float SINK = 0.3f;
 
         /// <summary>
-        /// The burrow's hole in the north bank (world min x, min z, max x, max z): the terrain cells wholly inside
-        /// are opened. The model script takes the cells from the ground capture, so this is the only place it is written.
+        /// The terrain holes (world min x, min z, max x, max z; the cells wholly inside are opened): five rows of
+        /// cells stepping along the diagonal west bank (the alcoves under the shelf and the two rooms on it) and one
+        /// block in the north bank (the burrow and the two rooms over it). The bank is a ridge with the palisade on
+        /// it: no cell may lie under a panel (<see cref="Place"/> checks it), which is why the west holes are two
+        /// cells thick and hold no corner that can be sunk. This is the only place they are written: the model
+        /// script takes the cells from the ground capture.
         /// </summary>
-        public static readonly Rect BurrowHole = Rect.MinMaxRect(-20.6f, 49.7f, -17.5f, 51.85f);
+        public static readonly Rect[] Holes =
+        {
+            Rect.MinMaxRect(-29.33f, 42.94f, -27.31f, 43.98f), Rect.MinMaxRect(-28.35f, 43.92f, -26.33f, 44.95f),
+            Rect.MinMaxRect(-27.37f, 44.89f, -25.36f, 45.93f), Rect.MinMaxRect(-26.40f, 45.87f, -24.38f, 46.90f),
+            Rect.MinMaxRect(-25.42f, 46.85f, -24.38f, 47.88f),
+            Rect.MinMaxRect(-20.54f, 49.77f, -14.62f, 51.79f),
+        };
 
         /// <summary>The library's wood slots take the hut shell's materials here, so the site reads as the huts' wood.</summary>
         private static readonly (string slot, string material)[] SlotMaterials =
@@ -71,8 +82,8 @@ namespace Game.Editor.World
         /// <summary>Parts that take one material of their own, whatever slot the script modelled them on.</summary>
         public static readonly (string part, string material)[] PartMaterials =
         {
-            ("Blankets", "M_Camp_WoolGrey"), ("Sacks", "M_Camp_SackCloth"), ("Cloth", "M_Camp_Tarp"), ("Rags", "M_Camp_Rag"),
-            ("Bark", "M_Camp_PalisadeLog"), ("Straw", "M_Camp_Straw"), ("Bank", "M_Camp_BankRock"),
+            ("Blankets", "M_Camp_WoolGrey"), ("Sacks", "M_Camp_SackCloth"),
+            ("Bark", "M_Camp_PalisadeLog"), ("Straw", "M_Camp_Straw"), ("Bank", "M_Camp_BankRock"), ("RockFloor", "M_Camp_BankRock"),
         };
 
         // Scene objects the place command edits (hand-owned, so found by rooted path: an authoring command, not a builder).
@@ -81,6 +92,10 @@ namespace Game.Editor.World
         internal const string ROOT = "Shelves";
         internal const string ROCKS = "/Environment/Rocks";
         internal const string ROCK_GROUP = "WretchesBank";
+        /// <summary>A child of the rocks group that says which layout it was stood for: a group without it is the first pass's, and is stood again once.</summary>
+        internal const string ROCK_LAYOUT = "Layout_Rooms";
+        internal const string PANELS = "/Area1_Blockout/CampEdge";
+        internal const string PANEL_PREFIX = "Panel_";
         /// <summary>What the Shelves replace, under <see cref="ZONE"/>.</summary>
         internal static readonly string[] Replaced =
         {
@@ -99,22 +114,23 @@ namespace Game.Editor.World
         /// <summary>
         /// The kit rocks facing the bank, stood once under <see cref="ROCKS"/>/<see cref="ROCK_GROUP"/> and hand-owned from
         /// then on: prefab, the middle of its bounds (world), its turn, the way its top faces (zero: up; a slab leant
-        /// against the bank gives the bank's outward normal) and its scale. Slabs lean on the face between the hovels,
-        /// pillars stand in the gaps from the yard to the crest, boulders sit in the crest and at the foot.
+        /// against the bank gives the bank's outward normal) and its scale. They sit where the rebuilt rock meets the
+        /// terrain (the ends of each hole, at the foot and in the crest) and in the crest over the rooms. None hangs
+        /// under 1.8 m over a walk: it would close the walk in the bake.
         /// </summary>
         internal static readonly (string prefab, Vector3 centre, float yaw, Vector3 top, float scale)[] Rocks =
         {
             ("SM_Rock_01_1", new Vector3(-31.9f, 2.7f, 40.6f), 47f, Vector3.zero, 0.6f),                          // west of the perch
-            ("SM_Rock_04_1", new Vector3(-28.9f, 4.2f, 44.1f), 15f, new Vector3(0.66f, 0.25f, -0.71f), 0.45f),     // between the stair and the first hovel
-            ("SM_Rock_04_1", new Vector3(-26.1f, 4.4f, 46.4f), 200f, new Vector3(0.66f, 0.25f, -0.71f), 0.4f),     // between the two shelf hovels
-            ("SM_Rock_02_1", new Vector3(-23.9f, 5.0f, 49.4f), 130f, Vector3.zero, 0.5f),                          // the corner, back from the deck: nothing may hang under 1.8 m over a walk
-            ("SM_Rock_04_1", new Vector3(-22.2f, 4.3f, 49.5f), 70f, new Vector3(0.35f, 0.25f, -0.9f), 0.4f),
-            ("SM_Rock_04_1", new Vector3(-19.0f, 4.3f, 50.9f), 110f, new Vector3(0f, 0.25f, -0.97f), 0.45f),       // over the burrow
-            ("SM_Rock_02_1", new Vector3(-15.6f, 1.4f, 51.6f), 70f, Vector3.zero, 0.6f),                           // the foot, past the north arm
-            ("SM_Rock_01_1", new Vector3(-13.2f, 2.6f, 51.8f), 10f, Vector3.zero, 0.55f),
+            ("SM_Rock_02_1", new Vector3(-29.6f, 5.2f, 44.0f), 20f, Vector3.zero, 0.4f),                           // the crest, where the west hole begins
+            ("SM_Rock_02_1", new Vector3(-27.1f, 5.7f, 46.6f), 200f, Vector3.zero, 0.4f),                          // over the two west rooms
+            ("SM_Rock_02_1", new Vector3(-25.8f, 5.1f, 48.5f), 20f, Vector3.zero, 0.4f),                           // the crest, where the west hole ends
+            ("SM_Rock_02_1", new Vector3(-23.6f, 1.0f, 47.2f), 130f, Vector3.zero, 0.4f),                          // the foot, past the last alcove
+            ("SM_Rock_02_1", new Vector3(-23.6f, 5.4f, 49.6f), 130f, Vector3.zero, 0.4f),                          // the corner, in the crest
+            ("SM_Rock_02_1", new Vector3(-21.1f, 4.8f, 51.2f), 250f, Vector3.zero, 0.35f),                         // where the north hole begins
+            ("SM_Rock_02_1", new Vector3(-17.5f, 5.3f, 52.0f), 70f, Vector3.zero, 0.4f),                           // over the rib between the two north rooms
+            ("SM_Rock_02_1", new Vector3(-14.0f, 1.4f, 50.9f), 70f, Vector3.zero, 0.6f),                           // the foot, where the north hole ends
+            ("SM_Rock_04_1", new Vector3(-13.3f, 4.2f, 51.7f), 110f, new Vector3(0f, 0.25f, -0.97f), 0.4f),
             ("SM_Rock_04_1", new Vector3(-11.4f, 3.9f, 51.8f), 300f, new Vector3(0f, 0.25f, -0.97f), 0.4f),
-            ("SM_Rock_02_1", new Vector3(-20.9f, 4.9f, 51.5f), 250f, Vector3.zero, 0.4f),                          // in the crest
-            ("SM_Rock_02_1", new Vector3(-25.4f, 5.3f, 48.1f), 20f, Vector3.zero, 0.4f),
         };
 
         /// <summary>What the parts file says about where the Shelves stand.</summary>
@@ -123,9 +139,9 @@ namespace Game.Editor.World
             /// <summary>World x, z of the root.</summary>
             public Vector2 Centre;
             public float GroundWorldY;
-            /// <summary>The burrow's hole (world).</summary>
-            public Rect Hole;
-            /// <summary>The corner of the first hole cell (world x, z), the terrain's cell size, and the heights (world y) at the cells' corners, [row z, column x], the model was fitted to.</summary>
+            /// <summary>The terrain holes (world), as <see cref="Holes"/> stood when the ground was captured.</summary>
+            public Rect[] Holes;
+            /// <summary>The first corner of the captured window (world x, z), the terrain's cell size, and the heights (world y) at the window's corners, [row z, column x], the model was fitted to.</summary>
             public Vector2 BankMin;
             public float BankCell;
             public float[,] BankHeights;
@@ -158,10 +174,20 @@ namespace Game.Editor.World
                 problem = $"no piece '{BURROW}'";
                 return false;
             }
-            if (!(parts["hole"] is JArray hole) || hole.Count != 4 || !GuardPostBuilder.AllNumbers(hole) || (float)hole[2] <= (float)hole[0] || (float)hole[3] <= (float)hole[1])
+            if (!(parts["holes"] is JArray holes) || holes.Count == 0)
             {
-                problem = "'hole' must be [min x, min z, max x, max z]";
+                problem = "'holes' must list one hole or more";
                 return false;
+            }
+            var rects = new Rect[holes.Count];
+            for (int i = 0; i < holes.Count; i++)
+            {
+                if (!(holes[i] is JArray hole) || hole.Count != 4 || !GuardPostBuilder.AllNumbers(hole) || (float)hole[2] <= (float)hole[0] || (float)hole[3] <= (float)hole[1])
+                {
+                    problem = "every hole of 'holes' must be [min x, min z, max x, max z]";
+                    return false;
+                }
+                rects[i] = Rect.MinMaxRect((float)hole[0], (float)hole[1], (float)hole[2], (float)hole[3]);
             }
             if (!(parts["bank"] is JObject bank) || !GuardPostBuilder.IsNumber(bank["minX"]) || !GuardPostBuilder.IsNumber(bank["minZ"])
                 || !GuardPostBuilder.IsNumber(bank["cell"]) || (float)bank["cell"] <= 0f || !(bank["heights"] is JArray rows) || rows.Count < 2)
@@ -183,27 +209,85 @@ namespace Game.Editor.World
             facts = new Facts
             {
                 Centre = new Vector2((float)centre[0], (float)centre[1]), GroundWorldY = (float)parts["groundWorldY"],
-                Hole = Rect.MinMaxRect((float)hole[0], (float)hole[1], (float)hole[2], (float)hole[3]),
+                Holes = rects,
                 BankMin = new Vector2((float)bank["minX"], (float)bank["minZ"]), BankCell = (float)bank["cell"], BankHeights = heights,
             };
             problem = null;
             return true;
         }
 
-        /// <summary>
-        /// The largest difference between two grids of heights along their rim; infinity when their sizes differ. The
-        /// corners inside the rim touch only cells of the hole, and the place command sinks them (<see cref="SINK"/>):
-        /// they are not compared.
-        /// </summary>
-        public static float BankDrift(float[,] fitted, float[,] now)
+        /// <summary>The terrain cells (hole map x, z) wholly inside the holes.</summary>
+        public static HashSet<Vector2Int> Cells(IEnumerable<Rect> holes, Vector2 terrainMin, float size, int resolution)
         {
-            if (fitted == null || now == null || fitted.GetLength(0) != now.GetLength(0) || fitted.GetLength(1) != now.GetLength(1)) return float.PositiveInfinity;
-            int rows = fitted.GetLength(0), columns = fitted.GetLength(1);
+            var cells = new HashSet<Vector2Int>();
+            if (holes == null) return cells;
+            foreach (Rect hole in holes)
+            {
+                RectInt found = WarehouseBuilder.HoleCells(hole, terrainMin, size, resolution);
+                for (int z = found.yMin; z < found.yMax; z++)
+                    for (int x = found.xMin; x < found.xMax; x++)
+                        cells.Add(new Vector2Int(x, z));
+            }
+            return cells;
+        }
+
+        /// <summary>The smallest rectangle of cells that holds them all.</summary>
+        public static RectInt Window(HashSet<Vector2Int> cells)
+        {
+            if (cells == null || cells.Count == 0) return new RectInt(0, 0, 0, 0);
+            int x0 = int.MaxValue, z0 = int.MaxValue, x1 = int.MinValue, z1 = int.MinValue;
+            foreach (Vector2Int cell in cells)
+            {
+                x0 = Mathf.Min(x0, cell.x);
+                z0 = Mathf.Min(z0, cell.y);
+                x1 = Mathf.Max(x1, cell.x + 1);
+                z1 = Mathf.Max(z1, cell.y + 1);
+            }
+            return new RectInt(x0, z0, x1 - x0, z1 - z0);
+        }
+
+        /// <summary>True when the height-map corner touches only hole cells: the place command sinks it (<see cref="SINK"/>).</summary>
+        public static bool IsInner(HashSet<Vector2Int> cells, int x, int z) =>
+            cells.Contains(new Vector2Int(x - 1, z - 1)) && cells.Contains(new Vector2Int(x, z - 1)) && cells.Contains(new Vector2Int(x - 1, z)) && cells.Contains(new Vector2Int(x, z));
+
+        /// <summary>True when the height-map corner is on the rim of a hole: it touches a hole cell and solid ground.</summary>
+        public static bool IsRim(HashSet<Vector2Int> cells, int x, int z) =>
+            !IsInner(cells, x, z) && (cells.Contains(new Vector2Int(x - 1, z - 1)) || cells.Contains(new Vector2Int(x, z - 1)) || cells.Contains(new Vector2Int(x - 1, z)) || cells.Contains(new Vector2Int(x, z)));
+
+        /// <summary>
+        /// The largest difference between two grids of heights over the corners on the holes' rims; infinity when
+        /// their sizes differ. <paramref name="window"/> is the grids' place in the hole map. Corners inside a hole are
+        /// sunk by the place command and corners that touch no hole are not the model's: neither is compared.
+        /// </summary>
+        public static float BankDrift(float[,] fitted, float[,] now, HashSet<Vector2Int> cells, RectInt window)
+        {
+            if (fitted == null || now == null || cells == null || fitted.GetLength(0) != now.GetLength(0) || fitted.GetLength(1) != now.GetLength(1)
+                || fitted.GetLength(0) != window.height + 1 || fitted.GetLength(1) != window.width + 1) return float.PositiveInfinity;
             float worst = 0f;
-            for (int z = 0; z < rows; z++)
-                for (int x = 0; x < columns; x++)
-                    if (z == 0 || x == 0 || z == rows - 1 || x == columns - 1) worst = Mathf.Max(worst, Mathf.Abs(fitted[z, x] - now[z, x]));
+            for (int z = 0; z <= window.height; z++)
+                for (int x = 0; x <= window.width; x++)
+                    if (IsRim(cells, window.xMin + x, window.yMin + z)) worst = Mathf.Max(worst, Mathf.Abs(fitted[z, x] - now[z, x]));
             return worst;
+        }
+
+        /// <summary>
+        /// True when a terrain cell (world x, z) and a box seen from above (its middle, its size along its own x and
+        /// z, its turn round y) overlap: a hole cell under a palisade panel would let the panel's logs see lower ground.
+        /// </summary>
+        public static bool Overlaps(Rect cell, Vector2 centre, Vector2 size, float yaw)
+        {
+            float a = yaw * Mathf.Deg2Rad;
+            var right = new Vector2(Mathf.Cos(a), -Mathf.Sin(a));     // the box's own x, in world x, z
+            var forward = new Vector2(Mathf.Sin(a), Mathf.Cos(a));
+            Vector2 offset = centre - cell.center;
+            Vector2 half = size * 0.5f, cellHalf = cell.size * 0.5f;
+            foreach (Vector2 axis in new[] { Vector2.right, Vector2.up, right, forward })
+            {
+                float reachCell = cellHalf.x * Mathf.Abs(axis.x) + cellHalf.y * Mathf.Abs(axis.y);
+                float reachBox = half.x * Mathf.Abs(Vector2.Dot(right, axis)) + half.y * Mathf.Abs(Vector2.Dot(forward, axis));
+                if (Mathf.Abs(Vector2.Dot(offset, axis)) > reachCell + reachBox) return false;
+            }
+            return true;
         }
 
         // ---------------------------------------------------------------------------------- ground
@@ -223,9 +307,9 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// Which terrain cells the burrow's hole opens, the terrain's heights at their corners and the rock layer's
-        /// tile size, for the model script: the piece of bank the hole takes away is rebuilt from them. Run after
-        /// sculpting the north bank, then rerun the script and rebuild the prefab.
+        /// Which terrain cells the holes open, the terrain's heights at the corners of the window that holds them and
+        /// the rock layer's tile size, for the model script: the bank the holes take away is rebuilt from them. Run
+        /// after sculpting either bank, then rerun the script and rebuild the prefab.
         /// </summary>
         internal static bool CaptureGround()
         {
@@ -237,10 +321,11 @@ namespace Game.Editor.World
             }
             TerrainData data = terrain.terrainData;
             Vector3 corner = terrain.transform.position;
-            RectInt cells = WarehouseBuilder.HoleCells(BurrowHole, new Vector2(corner.x, corner.z), data.size.x, data.holesResolution);
-            if (cells.width == 0 || cells.height == 0 || data.heightmapResolution != data.holesResolution + 1)
+            HashSet<Vector2Int> cells = Cells(Holes, new Vector2(corner.x, corner.z), data.size.x, data.holesResolution);
+            RectInt window = Window(cells);
+            if (cells.Count == 0 || data.heightmapResolution != data.holesResolution + 1)
             {
-                GameLog.Error(TAG, "The burrow's hole holds no terrain cell (or the hole map and the height map are a different grid); nothing written.");
+                GameLog.Error(TAG, "The holes hold no terrain cell (or the hole map and the height map are a different grid); nothing written.");
                 return false;
             }
             float cell = data.size.x / data.holesResolution;
@@ -252,51 +337,51 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"The terrain has no layer '{ROCK_LAYER}'; nothing written.");
                 return false;
             }
-            float[,] heights = CornerHeights(terrain, cells);
-            // the corners inside the rim may be sunk (SINK): the model takes a straight line between their row's ends
-            for (int z = 1; z < cells.height; z++)
-                for (int x = 1; x < cells.width; x++)
-                    heights[z, x] = Mathf.Lerp(heights[z, 0], heights[z, cells.width], x / (float)cells.width);
+            float[,] heights = CornerHeights(terrain, window);
+            CultureInfo inv = CultureInfo.InvariantCulture;
             var text = new StringBuilder();
             text.Append("{\n");
-            text.Append(string.Format(CultureInfo.InvariantCulture, "  \"minX\": {0}, \"minZ\": {1}, \"cell\": {2}, \"columns\": {3}, \"rows\": {4},\n",
-                corner.x + cells.xMin * cell, corner.z + cells.yMin * cell, cell, cells.width + 1, cells.height + 1));
-            text.Append(string.Format(CultureInfo.InvariantCulture, "  \"terrainX\": {0}, \"terrainZ\": {1}, \"tile\": {2},\n", corner.x, corner.z, tile));
+            text.Append(string.Format(inv, "  \"minX\": {0}, \"minZ\": {1}, \"cell\": {2}, \"column0\": {3}, \"row0\": {4}, \"columns\": {5}, \"rows\": {6},\n",
+                corner.x + window.xMin * cell, corner.z + window.yMin * cell, cell, window.xMin, window.yMin, window.width + 1, window.height + 1));
+            text.Append(string.Format(inv, "  \"terrainX\": {0}, \"terrainZ\": {1}, \"tile\": {2},\n", corner.x, corner.z, tile));
+            var rects = new List<string>();
+            foreach (Rect hole in Holes) rects.Add(string.Format(inv, "[{0}, {1}, {2}, {3}]", hole.xMin, hole.yMin, hole.xMax, hole.yMax));
+            text.Append("  \"holes\": [").Append(string.Join(", ", rects)).Append("],\n");
+            var listed = new List<string>();
+            for (int z = window.yMin; z < window.yMax; z++)
+                for (int x = window.xMin; x < window.xMax; x++)
+                    if (cells.Contains(new Vector2Int(x, z))) listed.Add($"[{x}, {z}]");
+            text.Append("  \"cells\": [").Append(string.Join(", ", listed)).Append("],\n");
             text.Append("  \"heights\": [\n");
-            for (int z = 0; z <= cells.height; z++)
+            for (int z = 0; z <= window.height; z++)
             {
                 text.Append("    [");
-                for (int x = 0; x <= cells.width; x++) text.Append(heights[z, x].ToString("F3", CultureInfo.InvariantCulture)).Append(x < cells.width ? "," : "");
-                text.Append(z < cells.height ? "],\n" : "]\n");
+                for (int x = 0; x <= window.width; x++) text.Append(heights[z, x].ToString("F3", inv)).Append(x < window.width ? "," : "");
+                text.Append(z < window.height ? "],\n" : "]\n");
             }
             text.Append("  ]\n}\n");
             File.WriteAllText(GROUND_PATH, text.ToString());
-            GameLog.Info(TAG, $"Wrote {GROUND_PATH} ({cells.width} x {cells.height} cells). Rerun {SCRIPT}, then Tools/World/Build Wretches Shelves Prefab.");
+            GameLog.Info(TAG, $"Wrote {GROUND_PATH} ({cells.Count} cells in a window of {window.width} x {window.height}). Rerun {SCRIPT}, then Tools/World/Build Wretches Shelves Prefab.");
             return true;
         }
 
         /// <summary>
-        /// For the terrain tool: opens the burrow's hole in a hole map being rebuilt (true = solid ground). False,
+        /// For the terrain tool: opens the Shelves' holes in a hole map being rebuilt (true = solid ground). False,
         /// with an error, when the parts file cannot be read: the ground is then left solid there and the run goes on.
         /// </summary>
-        public static bool CutBurrowHole(bool[,] holes, Vector2 terrainMin, float size)
+        public static bool CutHoles(bool[,] holes, Vector2 terrainMin, float size)
         {
             if (holes == null) return false;
             if (!File.Exists(PARTS_PATH)) return false;   // the Shelves are not built: nothing to keep open
             if (!TryRead(GuardPostBuilder.ReadParts(PARTS_PATH), out Facts facts, out string problem))
             {
-                GameLog.Error(TAG, $"{PARTS_PATH}: {problem} (run {SCRIPT}); the burrow's terrain hole was not cut.");
+                GameLog.Error(TAG, $"{PARTS_PATH}: {problem} (run {SCRIPT}); the Shelves' terrain holes were not cut.");
                 return false;
             }
-            RectInt cells = WarehouseBuilder.HoleCells(Grown(facts.Hole), terrainMin, size, holes.GetLength(0));
-            for (int z = cells.yMin; z < cells.yMax; z++)
-                for (int x = cells.xMin; x < cells.xMax; x++)
-                    holes[z, x] = false;
-            return cells.width > 0 && cells.height > 0;
+            HashSet<Vector2Int> cells = Cells(facts.Holes, terrainMin, size, holes.GetLength(0));
+            foreach (Vector2Int cell in cells) holes[cell.y, cell.x] = false;
+            return cells.Count > 0;
         }
-
-        /// <summary>The parts file gives the hole as the cells' own outline: grown a little, so rounding never drops a cell.</summary>
-        private static Rect Grown(Rect hole) => Rect.MinMaxRect(hole.xMin - 0.05f, hole.yMin - 0.05f, hole.xMax + 0.05f, hole.yMax + 0.05f);
 
         // ---------------------------------------------------------------------------------- prefab
 
@@ -443,12 +528,13 @@ namespace Game.Editor.World
 
         /// <summary>
         /// Puts the Shelves in the scene: removes the graybox hovels, tarp bays and fire they replace, opens the
-        /// burrow's terrain hole, stands the prefab as <c>WretchesCorner/Shelves</c> when it is not there yet (on
-        /// that run only it also moves the two finished huts aside and stands the kit rocks facing the bank, both
-        /// hand-owned afterwards), and rebuilds each piece's beds and props under its <c>Goods</c> child. An
-        /// instance already in the scene is left where it is, with its pieces as they were moved by hand. It
-        /// refuses when the bank has been sculpted since the ground capture. Everything is checked before anything
-        /// changes; it never saves and never bakes.
+        /// terrain holes and sinks the corners inside them, stands the prefab as <c>WretchesCorner/Shelves</c> when
+        /// it is not there yet (on that run only it also moves the two finished huts aside), stands the kit rocks
+        /// facing the bank once for this layout (hand-owned afterwards) and rebuilds each piece's beds and props
+        /// under its <c>Goods</c> child. An instance already in the scene is left where it is, with its pieces as
+        /// they were moved by hand. It refuses when a bank has been sculpted since the ground capture, and when a
+        /// hole cell lies under a palisade panel. Everything is checked before anything changes; it never saves and
+        /// never bakes.
         /// </summary>
         internal static bool Place()
         {
@@ -479,18 +565,39 @@ namespace Game.Editor.World
             }
             TerrainData data = terrain.terrainData;
             Vector3 corner = terrain.transform.position;
-            RectInt cells = WarehouseBuilder.HoleCells(Grown(facts.Hole), new Vector2(corner.x, corner.z), data.size.x, data.holesResolution);
-            if (cells.width + 1 != facts.BankHeights.GetLength(1) || cells.height + 1 != facts.BankHeights.GetLength(0))
+            float cellSize = data.size.x / data.holesResolution;
+            HashSet<Vector2Int> cells = Cells(facts.Holes, new Vector2(corner.x, corner.z), data.size.x, data.holesResolution);
+            var window = new RectInt(Mathf.RoundToInt((facts.BankMin.x - corner.x) / cellSize), Mathf.RoundToInt((facts.BankMin.y - corner.z) / cellSize),
+                facts.BankHeights.GetLength(1) - 1, facts.BankHeights.GetLength(0) - 1);
+            if (cells.Count == 0 || Mathf.Abs(facts.BankCell - cellSize) > 1e-4f || !Window(cells).Equals(window))
             {
-                GameLog.Error(TAG, $"The burrow's hole covers {cells.width} x {cells.height} terrain cells, not the ones the model was fitted to: run Tools/World/Capture Wretches Shelves Ground, {SCRIPT} and Build Wretches Shelves Prefab; nothing changed.");
+                GameLog.Error(TAG, $"The holes do not cover the terrain cells the model was fitted to: run Tools/World/Capture Wretches Shelves Ground, {SCRIPT} and Build Wretches Shelves Prefab; nothing changed.");
                 return false;
             }
-            float drift = BankDrift(facts.BankHeights, CornerHeights(terrain, cells));
+            float drift = BankDrift(facts.BankHeights, CornerHeights(terrain, window), cells, window);
             if (drift > BANK_TOLERANCE)
             {
-                GameLog.Error(TAG, $"The north bank has moved by up to {drift:F2} m since the model was fitted to it: run Tools/World/Capture Wretches Shelves Ground, {SCRIPT} and Build Wretches Shelves Prefab; nothing changed.");
+                GameLog.Error(TAG, $"The bank has moved by up to {drift:F2} m on a hole's rim since the model was fitted to it: run Tools/World/Capture Wretches Shelves Ground, {SCRIPT} and Build Wretches Shelves Prefab; nothing changed.");
                 return false;
             }
+            // A corner sunk inside a hole changes the ground's height over the cells round it, all of them hole
+            // cells: no panel may stand over one, or its logs would be cut to the sunk ground on the next Camp Edge run.
+            GameObject fence = GameObject.Find(PANELS);
+            if (fence == null) GameLog.Warn(TAG, $"{PANELS} not found: the holes were not checked against the palisade.");
+            else
+                foreach (BoxCollider panel in fence.GetComponentsInChildren<BoxCollider>(true))
+                {
+                    if (!panel.name.StartsWith(PANEL_PREFIX)) continue;
+                    Vector3 middle = panel.transform.TransformPoint(panel.center);
+                    Vector3 size = Vector3.Scale(panel.size, panel.transform.lossyScale);
+                    foreach (Vector2Int cell in cells)
+                    {
+                        var ground = new Rect(corner.x + cell.x * cellSize, corner.z + cell.y * cellSize, cellSize, cellSize);
+                        if (!Overlaps(ground, new Vector2(middle.x, middle.z), new Vector2(Mathf.Abs(size.x), Mathf.Abs(size.z)), panel.transform.eulerAngles.y)) continue;
+                        GameLog.Error(TAG, $"The hole cell at ({ground.center.x:F1}, {ground.center.y:F1}) lies under the palisade panel '{panel.name}': take it out of {nameof(Holes)}; nothing changed.");
+                        return false;
+                    }
+                }
 
             int removed = 0;
             foreach ((Transform parent, string[] names) in new[] { (zone.transform, Replaced), (playersZone.transform, ReplacedPlayersZone) })
@@ -502,20 +609,18 @@ namespace Game.Editor.World
                     removed++;
                 }
 
-            int opened = 0;
-            for (int z = cells.yMin; z < cells.yMax; z++)
-                for (int x = cells.xMin; x < cells.xMax; x++)
-                {
-                    if (!data.GetHoles(x, z, 1, 1)[0, 0]) continue;
-                    data.SetHoles(x, z, new bool[1, 1]);   // false: open
-                    opened++;
-                }
-            int sunk = 0;
+            int opened = 0, sunk = 0;
             float floor = (facts.GroundWorldY - SINK - corner.y) / data.size.y;
-            for (int z = cells.yMin + 1; z < cells.yMax; z++)
-                for (int x = cells.xMin + 1; x < cells.xMax; x++)
+            foreach (Vector2Int cell in cells)
+            {
+                if (!data.GetHoles(cell.x, cell.y, 1, 1)[0, 0]) continue;
+                data.SetHoles(cell.x, cell.y, new bool[1, 1]);   // false: open
+                opened++;
+            }
+            for (int z = window.yMin; z <= window.yMax; z++)
+                for (int x = window.xMin; x <= window.xMax; x++)
                 {
-                    if (Mathf.Abs(data.GetHeight(x, z) / data.size.y - floor) < 1e-4f) continue;
+                    if (!IsInner(cells, x, z) || Mathf.Abs(data.GetHeight(x, z) / data.size.y - floor) < 1e-4f) continue;
                     data.SetHeights(x, z, new[,] { { floor } });
                     sunk++;
                 }
@@ -541,22 +646,29 @@ namespace Game.Editor.World
                     EditorUtility.SetDirty(hut);
                     moved++;
                 }
-                faced = StandRocks(rocks.transform);
             }
+            faced = StandRocks(rocks.transform);
             int props = BuildGoods(root, parts);
             EditorSceneManager.MarkSceneDirty(zone.scene);
-            GameLog.Info(TAG, $"Wretches' Shelves: {removed} replaced objects removed, {opened} terrain cell(s) opened for the burrow{(sunk > 0 ? $" and {sunk} corner(s) inside the hole sunk (run Tools/World/Capture Area 1 Terrain Sculpt)" : "")}, " +
+            GameLog.Info(TAG, $"Wretches' Shelves: {removed} replaced objects removed, {opened} terrain cell(s) opened{(sunk > 0 ? $" and {sunk} corner(s) inside the holes sunk (run Tools/World/Capture Area 1 Terrain Sculpt)" : "")}, " +
                               $"{ZONE}/{ROOT} {(stood ? $"stood at {facts.Origin} ({moved} hut(s) moved aside, {faced} rock(s) stood under {ROCKS}/{ROCK_GROUP})" : "left where it stands")}, " +
-                              $"{props} props and beds placed. Rebake and save.");
+                              $"{(stood ? "" : $"{faced} rock(s) stood under {ROCKS}/{ROCK_GROUP}, ")}{props} props and beds placed. Rebake and save.");
             return true;
         }
 
-        /// <summary>The kit rocks of <see cref="Rocks"/> under a new group, each with the middle of its bounds where the table says. Nothing when the group exists: it is hand-owned.</summary>
+        /// <summary>
+        /// The kit rocks of <see cref="Rocks"/> under a new group, each with the middle of its bounds where the table
+        /// says. Nothing when the group stands for this layout (it holds <see cref="ROCK_LAYOUT"/>): it is hand-owned.
+        /// The first pass's group is replaced once: its rocks stood where rooms and alcoves now open.
+        /// </summary>
         private static int StandRocks(Transform rocks)
         {
-            if (rocks.Find(ROCK_GROUP) != null) return 0;
+            Transform old = rocks.Find(ROCK_GROUP);
+            if (old != null && old.Find(ROCK_LAYOUT) != null) return 0;
+            if (old != null) Object.DestroyImmediate(old.gameObject);
             var group = new GameObject(ROCK_GROUP).transform;
             group.SetParent(rocks, false);
+            new GameObject(ROCK_LAYOUT).transform.SetParent(group, false);
             int count = 0;
             foreach ((string name, Vector3 centre, float yaw, Vector3 top, float scale) in Rocks)
             {

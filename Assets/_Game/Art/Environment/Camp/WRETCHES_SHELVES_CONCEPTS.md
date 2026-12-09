@@ -3,7 +3,8 @@
 > Read when generating or judging a Wretches' Corner artwork (W1–W7), or before building the Shelves. Art rules these
 > prompts follow: `Art/ART_DIRECTION.md`; camp rules: `CLAUDE.md` (this folder), in particular *One wood*, *Cloth*,
 > *Density*, *Scale* and *Weight*; ground: `GROUND_CONCEPTS.md`; the closest built precedent: `EAST_COURT_CONCEPTS.md`.
-> Spec: `spec-area-1-wretches-shelves`.
+> Spec: `spec-area-1-wretches-shelves`. The second pass (rooms set into the bank, views R1–R4,
+> `spec-area-1-wretches-shelves-rooms`) is the last section of this file.
 
 Wretches' Corner is the north-west of the worker half, the first thing on the left inside the arrival gate. This pack
 covers its cluster against the bank (`TentCamp/WretchesCorner`, x −32..−10, z 33..51). Before this pass it was 14
@@ -306,3 +307,218 @@ lip, at post feet and hovel backs, sparse straw, no chips.
   west foot line and at z 52.1–52.5 behind the north bank.
 - Captures: `Artworks/Starting area/Camp/Wretches shelves/built/` (W1–W6 and W8 top-down by day, W7 and W7b at 23:00).
 
+---
+
+## Second pass — rooms set into the bank (R1–R4)
+
+> Spec: `spec-area-1-wretches-shelves-rooms`. The first pass was closed with hovels nobody could enter and with
+> shelf hovels and bay beds cut by the terrain. This pass makes every hovel a room. The seven W artworks stand: only
+> the fronts in the rock, an alcove under the shelf and a room's inside are painted again.
+
+### The place, second pass
+
+- **What changed in the story.** Nothing. The Wretches dug where they could not build: the bank is the Company's
+  wall footing, so they hacked back the metre of rock the wall leaves them and closed each hole with a front of
+  boards and wattle. A room is half hut, half hole.
+- **Shelf rooms (four).** A front on the deck, about 2.8 m wide and 2.25 m high, with a doorway a man walks
+  through (1.0 × 2.1 m). The room is about 2.6 × 2.3 m inside; its back metre is in the rock. A lean-to roof runs
+  from the front up into the rock just under the bank's crest. One bed on the floor along the back.
+- **Alcoves (three).** Under the west arm, one per bay between the posts: a hollow about 2.4 m wide, 1.4 m deep
+  and 2 m high, hacked into the foot of the bank, with one bed. Under a shelf room, the alcove's roof is the
+  room's floor.
+- **The burrow** grows wider (about 4.9 m, two beds) under the north arm; its mouth stays as built.
+- **The west deck** is 0.8 m deeper, so 1.6 m stays to walk in front of the fronts.
+- **Stone round every front and every mouth.** Rock closes on the boards: no gap, nothing leaning on the bank.
+- **Ground hovels.** Four instead of six, each a room (about 2.6 × 2.9 m outside, a doorway of 1.0 × 2.1 m, one
+  bed), door-height as W1 painted them. No new artwork: W1 and W3 give their walls and roof.
+- **Why only a metre.** Measured: the palisade's camp face stands 0.94 m behind the west foot line with the guard
+  post's terrace right behind it, and at z 52.4 behind the north bank with its log feet at y 2.0. No room passes
+  the wall.
+
+### What the second-pass artworks should settle
+
+10. **The front's wall:** upright boards, a wattle panel, or both; what hangs in the doorway (a rag, nothing).
+11. **Roof into rock:** how the lean-to roof ends against the bank (bark slabs run under an overhang of rock, a
+    packed line of rubble and earth, turf).
+12. **The stone round a front:** rock hacked back with picks, loose rubble packed into the gaps, or boulders
+    left standing each side (R1, R2).
+13. **The alcove's mouth:** bare hacked rock, or two posts and a lintel like the burrow; a tarp over one bay or
+    none (R3).
+14. **Inside a room:** where boards end and rock begins; the floor (deck planks in front, bare rock or earth at
+    the back); how dark it is with no light of its own (R4).
+15. **Ground under the shelf:** what lies at an alcove's mouth (trodden earth, a sill log, straw dragged out).
+
+### How to generate (second pass)
+
+1. Input image: the capture in `refs/` (1920 × 1080). Second reference image, for **all four views**: the accepted
+   `W1 shelves from the yard.png`. The template's second line already says which is which.
+2. Prompt: the template below with the view's paragraph in place of `{VIEW}`. R3 and R4 replace the fifth line.
+3. Save beside `refs/` under the name given.
+4. Generate **R1 first** and judge it. If its stone and fronts are accepted, use R1 instead of W1 as the second
+   image for R2–R4.
+5. Each view paragraph names only what that view shows: add nothing to it (a named object gets painted).
+
+In these captures the deck, its posts and rails, the stairs, the ramp, the straw heap, the burrow, the palisade,
+the bank and the kit rocks are **finished**. Placeholders, by colour:
+
+| Placeholder | Stands for |
+|-------------|-----------|
+| Dark brown boxes | Fronts and inner walls of rough boards and wattle |
+| Grey-brown slabs | Lean-to roofs of bark slabs and ragged boards (R4: the underside of that roof) |
+| Plain light-grey blocks, slabs and balls | Natural rock of the bank, hacked back round a front or a mouth |
+| Black rectangles | A dark doorway (on a front) or the dark inside of an alcove (at the bank's foot) |
+| Straw-yellow slabs | Beds of straw and sacking on the ground |
+| Dull grey-green slabs | Coarse wool blankets |
+| Light orange-brown slab (R4 only) | The room's floor of deck planks |
+| Off-white ball (R4 only) | A full sack |
+
+### Template (second pass)
+
+```
+Environment concept art for a dark medieval fantasy RPG in the style of Gothic 1 and 2, realistic and grounded.
+Repaint the first input image. Keep the camera, the composition and the position, size and proportions of every structure and object exactly as they are. The tall wall of upright sharpened logs, the plank decks on bark posts with their pole rails, the stairs, the plank ramp, the heap of straw, the rock bank and its mossy boulders are finished: keep them exactly as they are. Every smooth single-coloured box, slab, block, ball and rectangle is a placeholder: replace each one with the object described below, keeping its position, its size and its direction. Do not add, move or remove buildings. The second image is a material and construction reference only: copy its wood, roof and details, never its camera or layout. Add no object where the first image shows none.
+{VIEW}
+The place is the poorest corner of a trading company's labour camp, where the lowest workers live against a wet bank of rock and mud. They have hacked shallow hollows into the rock and closed each with a front knocked together from what the camp throws away. The dark brown boxes are those fronts: walls of split grey-brown upright boards and woven wattle on crooked poles, patched with rags. The black rectangle on a front is its open doorway, dark inside. The grey-brown slabs are lean-to roofs of bark slabs and ragged boards held down by lashed poles, running back into the bank. The plain light-grey blocks, slabs and balls are the natural rock of the bank where it has been hacked back with picks: rough, wet, dark grey-brown stone with pick marks, roots and moss, with loose rubble and earth packed into the gaps, closing tight round the boards; never built stonework. The black rectangles at the foot of the bank are the dark insides of shallow hollows dug into the rock. The straw-yellow slabs are beds of old straw and sacking, the dull grey-green slabs coarse wool blankets. Ground materials. Trampled earth is dark brown packed soil with a fine crust, small embedded stones and boot prints, darker and damp where it is walked most. Mud is wet dark grey-brown, churned, with shallow puddles that dully reflect the sky and the walls, never mirror-bright. Grass is short coarse meadow grass in muted olive and straw colours, uneven, in tufts and clumps where it meets bare ground, with a few weeds, nettles and dock leaves at wall feet; never lawn, never bright green. Where ground meets a wall, a post or a rock, it is darker, wetter and grassier.
+Overcast sky, cold diffuse daylight, damp air, damp ground. Muted earthy palette: weathered wood browns and greys, stone grays, mossy greens, earth browns; no saturated colors, no glow.
+No masonry walls, no cut stone blocks, no brick, no plaster, no arches, no glass windows, no chimneys, no ladders, no doors on hinges, no furniture, no rugs, no decorations, no banners, no flags, no tower above the palisade, no fresh or new-looking timber, no cobblestones, no paving, no laid gravel paths, no lush green, no snow, no fire, no fire stones, no lit lamps, no lit candles, no smoke, no fog, no light rays, no wood chips strewn over the ground, no animals, no people, no text, no watermark, no logo, no signature, no frame. Wide 16:9 composition.
+```
+
+### Views (second pass)
+
+#### R1 — Shelf fronts in the rock (the look-setting view)
+
+Input: `refs/R1 shelf fronts in the rock ref.png`. Save as `R1 shelf fronts in the rock.png`.
+
+```
+View at eye level from a yard, looking north-west at a bank of wet rock about five metres high with the tall log palisade on its top. A deck of rough planks on bark posts runs across the picture, a little over two metres above the yard, with a rail of thin poles; a higher small platform and a stair of split logs stand at the left. On the deck, two fronts of boards and wattle are set into the bank side by side, each with one dark open doorway a man can walk through and a lean-to roof of bark slabs running back into the rock; rock hacked back with picks closes round each front, between the two and above their roofs. At the right edge, part of a third front. Under the deck, at the foot of the bank, three shallow hollows are dug into the rock between the posts, dark inside, each with a bed of straw and a folded blanket at its mouth; rough rock stands between them. In the foreground right, the heap of old straw stays as it is. The yard is dark trampled earth, wet under the deck's edge.
+```
+
+#### R2 — North fronts over the burrow
+
+Input: `refs/R2 north fronts over the burrow ref.png`. Save as `R2 north fronts over the burrow.png`.
+
+```
+View from a yard looking up and north at a deck of rough planks on bark posts against a bank of wet rock, the tall log palisade on its top. On the deck, two fronts of boards and wattle are set into the bank side by side, each with one dark open doorway and a lean-to roof of bark slabs running back into the rock; a rib of hacked rock stands between the two fronts and rock closes on their outer sides. Under the deck, the boarded hollow with its two posts and lintel, the straw and the sacks stay exactly as they are. The plank ramp at the right, the small dark object on the rock at the left and the boulders stay as they are. The ground is dark trampled earth with tufts of coarse grass at the right.
+```
+
+#### R3 — An alcove under the shelf
+
+Input: `refs/R3 alcove under the shelf ref.png`. Save as `R3 alcove under the shelf.png`.
+
+Replace the template's **fifth line** with:
+
+```
+Deep shade under a low plank deck, cold grey daylight coming in from the left, the hollows on the right dim and their far ends dark. Muted earthy palette: dark wood browns, wet stone greys, sackcloth greys, earth browns; no saturated colors, no glow.
+```
+
+View paragraph:
+
+```
+View from under a low deck of rough planks on round joists, looking along the foot of a bank of wet rock on the right. Two shallow hollows are hacked into the rock side by side, each about as wide as a bed is long and as high as a man, dark inside, with rough pick-marked rock standing between them and over them as a lintel of natural stone. In each hollow a bed of old straw and sacking lies on the ground with a folded wool blanket at its near end, half inside the hollow. On the left, the row of bark posts, the yard beyond, the stair of split logs and the board huts stay exactly as they are. The ground is damp dark trodden earth, worn bare in front of each hollow, with a little straw dragged out.
+```
+
+#### R4 — Inside a room
+
+Input: `refs/R4 room interior ref.png`. Save as `R4 room interior.png`.
+
+Replace the template's **fifth line** with:
+
+```
+Dim interior, cold grey daylight coming from the doorway behind the viewer and through cracks between the boards, the back of the room in shadow. Muted earthy palette: dark wood browns, wet stone greys, sackcloth greys; no saturated colors, no glow, no lamp.
+```
+
+View paragraph (the plain strip of landscape at the lower left edge is outside the room: paint it as a dark board wall):
+
+```
+View from the doorway into a very small room, half hut and half hole. The near half is built: walls of rough upright boards and wattle on the left and right, a low sloping ceiling of bark slabs on thin pole rafters overhead, a floor of uneven planks. The far half is dug into rock: the back wall, the far ends of both side walls and the ceiling above them are rough natural rock, wet and pick-marked, with two lumps of rock left standing out of it. Along the back wall, on the bare rock floor, a bed of old straw and sacking with a folded wool blanket at its left end. In the near right corner, one full sack of stained linen on the planks. Nothing else in the room.
+```
+
+### Build brief, second pass (facts the build keeps)
+
+World coordinates; `s` / `off` as in the first brief. Measured in the scene on 2026-12-08.
+
+| What | Value |
+|------|-------|
+| West wall (`outer-fence-3/Panel_047`–`051`) | Centre line off −1.24, camp face off −0.94, 0.6 m thick; box bottoms and log feet y 3.4–4.3; tops y 10.2–10.8 |
+| Behind the west wall | A terrace at y 2.5 from off −2.5: the guard post's house, store, the dock guard's bed and chest stand against the wall |
+| West bank face | off +0.7 at yard level, off +0.35 at deck level for s 4–9; leans back to off −0.2 for s 1–3; crest y 5.5–5.8 from off −0.5 to −1.5 |
+| North wall (`Panel_052`–`056`) | Camp face z 52.4; log feet y 2.0–2.1 under 053 and 054 (x −20.7..−15.1), y 3.2–3.3 under 055 and 056 |
+| North bank face | z 50.0 (x −20..−19) to z 51.0 (x −16..−10) at yard level; z 50.7–51.3 at deck level; crest y 4.9 at z 52–52.5 |
+| East of x −14.7 | The bank holds the `Environment/Rocks/NorthShore` kit rocks: nothing is dug there |
+| Room limits | Back boards no further than off −0.7 (west) and z 52.15 (north) |
+| West deck | off −0.6..3.2 (3.8 m), s 0.5..10.3, top y 2.8; outer posts on off 3.05 |
+| Shelf rooms, west arm | Massed at s 4.3 and s 8.3: front 2.8 m wide from off 0.2 to off 1.6, 2.25 m high; doorway 1.0 × 2.1 m; roof from y 5.1 at off 1.9 to y 5.5 in the rock |
+| Shelf rooms, north arm | Massed at x −20.2 and x −16.6: front 2.8 m wide, its face at z 49.75; walk left on the deck 2.35 m |
+| Alcoves | Massed at s 4.3, 6.7, 9.0 (one per bay): mouth 2.2–2.4 m wide, 2.0 m high at off 0.7; back at off −0.7 |
+| Burrow | Five cells wide (about x −21.5..−16.6), back as today (z 51.76); ceiling 10 cm lower |
+| Ground hovels | Four, about 2.6 × 2.9 m outside, in the band between the sight lane's north edge + 1.2 m and the yard walk (3.9 m deep at x −24, 6–7 m at x −18..−13) |
+| NavMesh agent | Height 1.8, radius 0.3, climb 0.75; terrain cell 0.977 m |
+
+Constraints:
+
+- **No room passes the wall**, and no terrain corner is sunk where it would change the ground height under a
+  panel's box (Camp Edge reads that height for the logs' feet).
+- **The west bank is diagonal on a square grid:** its holes are staircases of cells, wider than the rooms; the
+  rebuilt bank (`M_Camp_BankRock`) covers each hole's cells and carries the collar.
+- **Roofs:** the fronts' roofs reach about y 5.5. Not walkable for agents; a player on one stays 3.8 m or more under
+  the lowest wall top (9.3).
+- **Corner:** agents cross from the west deck to the north deck on the decks (today they go round by the yard).
+- **Kit rocks:** `Environment/Rocks/WretchesBank` is stood again once for this layout (agreed: hand moves in that
+  group are lost). In the captures the four rocks crossing a front are hidden.
+- **Tarps:** hidden in the captures; kept or dropped by answer 13.
+- **Pieces:** each shelf room with its collar, hole lining and bed; each alcove with its collar and bed; the
+  burrow; each ground hovel with its bed; the arms, perch, stairs, ramp, heap, lean-to, fire, seats, lamp post,
+  barrel and sacks as in the first pass.
+- **Budget:** 30,040 triangles today; estimate for the second pass 38,600; cap 40,000.
+
+**Ground brief, second pass:**
+
+- **Worn lines:** `wretches-stair` and `wretches-arrival` end at the stair's new foot (about (−25.4, 38.5));
+  `wretches-bays` runs along the alcove mouths 0.8 m further out; `wretches-hovels` follows the new row; a new
+  `wretches-latrine`: fire (−8.5, 37.9) → (−6.6, 41) → (−6.6, 44.5) → latrine (−9.5, 48), about 1.5 m wide, with
+  prints.
+- **Wet spots:** the drip line moves out with the deck's edge (off 3.4).
+- **Clutter anchors:** paths of pieces that are renamed or gone are removed; straw anchors at the alcove mouths
+  if answer 15 asks for it.
+- **Decals:** prints on the latrine line; no new puddle or ring. Counts are checked against the caps before the run.
+
+### Verdict log, second pass
+
+| View | Date | Kept? | Notes (Carry / Ignore / Differs from) |
+|------|------|-------|---------------------------------------|
+| R1 shelf fronts in the rock | 2026-12-08 | Yes | Carry: fronts of upright boards with a low wattle panel beside each open doorway, rags pinned to the boards; a roof of ragged boards and bark running into the rock; alcoves as rounded hacked mouths with rock piers behind the posts, rubble at their feet, beds half out. Differs from the massing: one long roof over both fronts (not built: a roof per room) |
+| R2 north fronts over the burrow | 2026-12-08 | Yes | Carry: the same front family seen from below, a roof per front, rubble packed at the bank's foot beside the burrow. Ignore: the strip of pale light between the two fronts (a rib of rock stands there) |
+| R3 alcove under the shelf | 2026-12-08 | Yes | Carry: bare hacked rock with an overhanging natural lintel, no timber; the bed lying along the mouth, straw and sackcloth dragged out, loose stones at the pier's foot, roots; the far end dark |
+| R4 room interior | 2026-12-08 | Yes | Carry: boards and wattle for the near half, pick-marked rock for the far half; planks up to the bed, a ceiling of boards on pole rafters, one sack; readable with no light. Ignore: the square slab on the back wall (reads as a cut block) |
+
+**As generated (2026-12-08, by the user with their own tool).** The prompts used were cut to each view: only the
+finished objects and placeholders in frame, R3 with `no shoring timbers, no hanging cloth` added, R4 with nothing
+from outside the room. Use that cut form for any regeneration.
+
+**Decided by the user on 2026-12-08:** all four kept. Answers: (10) upright boards with a low wattle panel beside
+the doorway, nothing in the doorway, rags pinned on the boards; (11) the roof runs straight into the rock under an
+overhang; (12) rock hacked back, a rib of rock between neighbouring fronts, rubble at the foot, no modelled
+boulders (the kit rocks stay the boulders); (13) bare hacked mouths, rounded, no posts or lintel of their own, **no
+tarps**; (14) boards to the middle of the room and rock beyond, planks up to the bed, no light inside; (15) trodden
+earth at each mouth with straw and sacking dragged out and a few stones at the piers. **A roof per room**, not
+R1's long roof: each room is a piece that moves with its whole roof.
+
+### As built, second pass (2026-12-09; approved by the user on sight)
+
+- 26 pieces, 30,963 triangles, 14 floor beds. Contract: `Prefabs/World/WretchesShelves/CLAUDE.md`.
+- **Shelf rooms:** two twins on the west arm (2.1 m wide, sharing a wall), two on the north arm over the burrow
+  (2.5 m wide, 2.3 m deep). A front of upright boards with a low wattle panel and a pinned rag beside a 2.1 m
+  doorway, a roof of boards and bark per room running into the rock, a floor of planks then rock, one bed, one sack.
+- **Alcoves:** three under the west arm, 1.4–1.55 m wide, bare rock with squared mouths (R1's were rounded), the
+  bed lengthwise and half out, a split log and straw before it, a few stones at each rib's foot.
+- **Burrow:** 4.6 m wide, two beds, ceiling 2.05 m, mouth 1.97 m clear.
+- **Hovels:** four, 2.6 × 2.9 m, W3's family made enterable; `Hovel_1` in the hollow south-east of the yard.
+- **Rock:** one rebuilt piece per arm on `M_Camp_BankRock`, not a collar per front; eleven kit rocks at its ends
+  and in the crest. It reads darker and rougher than the terrain bank beside it: accepted.
+- **No tarps**, a roof per room (user). Night: the fire and the one lamp; the rooms are dark.
+- **Agents** reach every doorway, hovel, alcove mouth and the burrow, cross the corner between the arms on the deck
+  and walk to the latrine; on the west arm they use only the deck half of the rooms (no terrain corner can be sunk
+  there). The player enters everything; jump runs from the decks, the perch, the roofs and the crest stay inside.
+- **Ground:** `wretches-stair`, `-bays`, `-arrival` and `-hovels` moved; new `wretches-hollow` and
+  `wretches-latrine` (with prints).
+- Captures: `Artworks/Starting area/Camp/Wretches shelves/built/` (R1–R8 by day, R1, R2 and R9 at 23:00).
