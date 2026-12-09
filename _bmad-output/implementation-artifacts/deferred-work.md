@@ -1770,7 +1770,7 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   dev tool) would pay again. Fix: skip already-true facts, or remember paid rewards.
 - **WarehouseInventory has no fail path.** With both lies now completing it, killing Osgar mid-quest leaves it Started
   for good (and the crates legal). A `KilledFact_WarehouseManager` failed part would close it.
-- **Osgar's Clean line names his drinking** ("without a drink first"), against his writing rule. Reword, e.g.
+- ~~**Osgar's Clean line names his drinking**~~ Resolved 2026-12-09 (quick wins): "without steadying my hands first". ("without a drink first"), against his writing rule. Reword, e.g.
   "without steadying my hands first".
 - **Saves made before this spec** where the player lied: the quest flips from Failed to Completed silently on load and
   the 75 XP is never paid. Start a new game.
@@ -1832,11 +1832,11 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 
 ## From spec-quest-progress-toast (2026-11-30)
 
-- **Plain toasts overlap when several show at once.** `NotificationToast.prefab` has 0 px height in the
+- ~~**Plain toasts overlap when several show at once.**~~ Resolved 2026-12-09 (quick wins): `NotificationToast.prefab` is a fixed 40 px row (top-stretch, pivot top). `NotificationToast.prefab` has 0 px height in the
   `NotificationContainer` layout (stretch anchors, `childControlHeight` off), so toasts raised in one frame (several
   "Received: …" item rewards) draw on top of each other. Give the entry a fixed height / `LayoutElement`. Quest progress
   entries (80 px) stack correctly below them.
-- **Quest XP counts as a kill.** `PlayerRewards.ApplyRewards` defaults `countAsKill: true`, so every quest / dialogue
+- ~~**Quest XP counts as a kill.**~~ Resolved 2026-12-09 (quick wins): `ApplyRewards` never counts a kill (`KillCreditTests.PlayerRewards_DialogueReward_PaysXpWithoutCountingAKill`). `PlayerRewards.ApplyRewards` defaults `countAsKill: true`, so every quest / dialogue
   reward's XP increments `XPSystem.TotalKills`. Pass `countAsKill: false` for non-kill rewards.
 - **Completed / failed quest XP still shows as "Experience +N"** next to the banner — the progress toast skips ending
   evaluations. Showing the XP under the banner would explain it the same way.
@@ -1894,24 +1894,24 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 
 ## From spec-cook-beer-topic-hide-after-quest (2026-12-01)
 
-- **Kitchen hand's beer topic outlives a dead Osgar.** `KitchenHand/Memories/Mem_KitchenHand_Beer` ("Can I get a beer
+- ~~**Kitchen hand's beer topic outlives a dead Osgar.**~~ Resolved 2026-12-09 (quick wins): `KilledFact_WarehouseManager` added to the invalidations. `KitchenHand/Memories/Mem_KitchenHand_Beer` ("Can I get a beer
   here?") is hidden only by `DialogueFact_WarehouseManager_Bottle_Given`, so it stays if Osgar is killed mid-quest.
   Fix: add `KilledFact_WarehouseManager` to its `invalidationConditions` (and update `KitchenHand/CLAUDE.md`), as was
   done for `Mem_Cook_Beer`.
 
 ## From spec-quest-item-key-icons (2026-12-01)
 
-- **`/items:icon-prompt` still builds a `generate_image` (OpenRouter) call** (`.claude/commands/items/icon-prompt.md`
+- ~~**`/items:icon-prompt` still builds a `generate_image` (OpenRouter) call**~~ Resolved 2026-12-09 (quick wins): the command outputs a `meshy_text_to_image` call. (`.claude/commands/items/icon-prompt.md`
   lines 2, 41). Icons are now made with Meshy `text_to_image` `nano-banana-pro` (`Art/UI/Items/CLAUDE.md` → *Current:
   Meshy*), and OpenRouter is ruled out. Rewrite the command's output step to a `meshy_text_to_image` call.
-- **`Item_Beer` has no icon** (`Data/Items/Item_Beer.asset`, `icon: {fileID: 0}`): "camp beer in a rough dark-green
+- ~~**`Item_Beer` has no icon**~~ Resolved 2026-12-09: `Art/UI/Items/Item_Beer_Icon.png` (watermark corner painted out), assigned. (`Data/Items/Item_Beer.asset`, `icon: {fileID: 0}`): "camp beer in a rough dark-green
   glass bottle". One Meshy icon, 9 credits.
 
 ## From spec-test-sandbox-scene (2026-12-01)
 
 - **Sandbox spider respawn.** `EnemyRespawner` can't see deaths since corpses stay active (lootable ragdolls); a
   sandbox respawn needs its own approach (fresh instance per death + a way to clear the `KilledFact`).
-- **`Scripts/World/CLAUDE.md` contradicts itself on containers:** line ~89 says every loot container MUST have a
+- ~~**`Scripts/World/CLAUDE.md` contradicts itself on containers:**~~ Resolved 2026-12-09 (quick wins): the rule now says owned containers. line ~89 says every loot container MUST have a
   `PersistentID` + `KilledFact`, lines ~99–103 say plain containers use a scene-instance `SaveableObject._saveId`
   (the common practice). Reword line 89 to "NPC or owned containers".
 
