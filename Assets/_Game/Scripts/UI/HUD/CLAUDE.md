@@ -145,8 +145,9 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
   toasts are skipped up to that amount (`QuestProgressRules.TryConsumeXp`). No done entry (quest ending — an older
   "k/n" entry never takes the XP — or missing wiring) → the generic "Experience +N" stays.
 - `OnLoadStarted` drops the visible quest entries; quest progress events are ignored until `OnLoadFinished`.
-- Plain toasts (`NotificationToast.prefab`) have 0 px height in the stack, so several in one frame overlap
-  (pre-existing, `deferred-work.md`).
+- Plain toasts (`NotificationToast.prefab`) are a fixed 40 px row (top-stretch anchors, pivot top, like the quest
+  toast): the container's `VerticalLayoutGroup` doesn't control child height, so an entry's own rect height is its
+  row. A message that wraps to two lines overflows its row.
 
 ---
 
