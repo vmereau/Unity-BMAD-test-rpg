@@ -37,5 +37,39 @@ namespace Game.Stealth
         /// the area stopped being restricted (hours / grace). Theft chases and chases without an area never stop here.</summary>
         public static bool ShouldStopTrespassChase(bool isTrespass, bool hasArea, bool areaRestrictedNow, bool targetInside) =>
             isTrespass && hasArea && (!areaRestrictedNow || !targetInside);
+
+        /// <summary>
+        /// One tick of an owner keeping watch over a scolded trespasser during the area's grace. Priority: the target
+        /// left the area or the area stopped being restricted apart from the grace (hours / legal window) → Release;
+        /// a dialogue open → Continue (everything waits); the grace over → Respond when the target is sensed, else
+        /// GraceOverUnseen; out of sight for <paramref name="loseSightTime"/> → Lost; else Continue.
+        /// </summary>
+        public static TrespassWatchOutcome TrespassWatchStep(bool targetInside, bool restrictedIgnoringGrace, bool inGrace,
+            bool sensed, float noSightTime, float loseSightTime, bool dialogueOpen)
+        {
+            if (!targetInside || !restrictedIgnoringGrace) return TrespassWatchOutcome.Release;
+            if (dialogueOpen) return TrespassWatchOutcome.Continue;
+            if (!inGrace) return sensed ? TrespassWatchOutcome.Respond : TrespassWatchOutcome.GraceOverUnseen;
+            if (noSightTime >= loseSightTime) return TrespassWatchOutcome.Lost;
+            return TrespassWatchOutcome.Continue;
+        }
+
+        /// <summary>The watching owner runs to catch up once the target is farther than <paramref name="runDistance"/>.</summary>
+        public static bool ShouldWatchRun(float flatDistance, float runDistance) => flatDistance > runDistance;
+    }
+
+    /// <summary>Result of <see cref="TheftDetection.TrespassWatchStep"/>.</summary>
+    public enum TrespassWatchOutcome
+    {
+        /// <summary>Keep following / facing the trespasser.</summary>
+        Continue,
+        /// <summary>The trespasser is out of the area, or the area no longer restricted: back to the routine.</summary>
+        Release,
+        /// <summary>Out of sight too long: give up, back to the routine.</summary>
+        Lost,
+        /// <summary>Grace over with the trespasser sensed: react at once (brawl or new chase).</summary>
+        Respond,
+        /// <summary>Grace over without sensing the trespasser: back to the routine, normal perception takes over.</summary>
+        GraceOverUnseen,
     }
 }

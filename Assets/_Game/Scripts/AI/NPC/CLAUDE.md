@@ -43,7 +43,7 @@
   / witness / theft flows need no routine checks. Idle on a stand target walks there, stops within
   `WaypointArrivalThreshold`, then turns to the spot's yaw.
 - Walking changes wait while `CursorManager.IsLocked` is false (dialogue / trade / menus — the NPC never walks off
-  mid-conversation); snaps don't. A snap while Suspicious / Watching drops the witness flow (perception reset) and warps;
+  mid-conversation); snaps don't. A snap while Suspicious / Watching / KeepingWatch drops the flow (perception reset, watched area cleared) and warps;
   combat / Pursuing / Confronting keep the target for their exit (walk). Requests before `Start` completed, on a disabled
   brain or a corpse (`EntityHealth.IsDead`, incl. save-restored ones) are stored only. Pushed > 2× the arrival threshold
   off the spot → walks back; a partial path logs one warning.

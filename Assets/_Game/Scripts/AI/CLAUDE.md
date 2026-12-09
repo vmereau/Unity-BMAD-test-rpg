@@ -45,7 +45,7 @@
 ## Topic files
 
 `EntityBrain` flows: Idle / Patrolling → (Suspicious) → Warning → Engaging ⇄ Attacking → (Searching) → back; witnesses:
-(Suspicious) → **Watching** → back; theft witnesses / restricted-area owners: **Pursuing** → **Confronting** → back;
+(Suspicious) → **Watching** → back; theft witnesses / restricted-area owners: **Pursuing** → **Confronting** → (trespass, player still inside: **KeepingWatch**) → back;
 an owner that heard a trespasser who fell silent: Suspicious → non-combat **Searching** (investigation) → back;
 knockout winner over the player: **Looting** → back; toll collector: **Intercepting** (driven by `TollGate`) → back or
 brawl; routine **Sleeping**; stance **Staggered / KnockedDown**; Dead. Warning / Engaging basics and the damage rules are
@@ -53,7 +53,7 @@ in **Rules** below.
 
 | File | Read before touching |
 |------|----------------------|
-| `PERCEPTION.md` | `EntityPerception`, `TheftPursuitRegistry`; brain states **Suspicious / Searching / Watching / Pursuing / Confronting**; witness, theft pursuit + return, trespass (+ escalation fight), hearing, patrol detection, damage reaction (`NotifyHitBy`), sneak attack (`IsUnawareOf`) |
+| `PERCEPTION.md` | `EntityPerception`, `TheftPursuitRegistry`; brain states **Suspicious / Searching / Watching / Pursuing / Confronting / KeepingWatch**; witness, theft pursuit + return, trespass (+ escalation fight), hearing, patrol detection, damage reaction (`NotifyHitBy`), sneak attack (`IsUnawareOf`) |
 | `COMBAT.md` | `EntityMeleeAttacker`, `AttackComboPlan`, `EntityAttackStep`, `SMB_EntityAttackState`; **Engaging / Attacking** with tactics, attack tokens, blocking (`EntityGuard`), potions (`EntityPotionDrinker`), stance (`EntityStance`, **Staggered / KnockedDown**) |
 | `RANGED_EQUIPMENT.md` | `EntityArcher`, NPC `BowAimCorrection`, `NpcArmament` (loadout, fists vs weapon, draw / sheathe, ranged switch, `WeaponSwap`, save) |
 | `KNOCKOUT.md` | `EntityHealth` death / knockout / execute, `KillCredit`, brawl retaliation, **Looting** state |

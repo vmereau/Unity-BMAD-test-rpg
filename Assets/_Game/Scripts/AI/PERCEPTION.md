@@ -117,6 +117,20 @@
     area the owner also owns (`TryFindTrespassedArea`) hands the chase over to it instead. No LOS needed, no grace — walking back in
     refills the meter from 0. A theft seen mid-chase switches `_pursuitKind`, so that chase follows the theft rules.
     `IsTrespassTarget` re-checks `TrespassArea.IsRestrictedNow` (grace / hours can change between perception scans).
+  - **Keeping watch after the scold** (spec-trespass-owner-watch-after-scold): when a trespass scold closes with the
+    player still inside the area (and the area restricted apart from the grace — `RestrictedArea.IsRestrictedIgnoringGrace`),
+    the catcher goes **KeepingWatch** instead of `EndPursuit` (not with a 0 s grace); the other owners keep ignoring the area during the grace.
+    Non-combat (dialogue opens, `PolicesTheftNow`, hit reaction and time-skip snap drop like Pursuing / Watching), not
+    unaware. One `TrespassWatchBarks` bubble (`Barks_TrespassWatch`, own no-repeat index; null = silent). Follows at
+    `trespassWatchFollowDistance` (3.5 m, `BaseSpeed`, `EngageSpeed` past `trespassWatchRunDistance` 8 m; restarts `trespassWatchResumeMargin`
+    1 m past the stop distance), faces the player when stopped (also when its path ends short of that: player on a crate). **Own LOS check** (pursuit LOS timer, ≤ `theftChaseMaxDistance`):
+    during the grace the perception isn't in trespass mode, so no hearing. Decisions in pure
+    `TheftDetection.TrespassWatchStep`: player out of the area / area unrestricted apart from the grace → routine (no
+    bark); dialogue open → stands, timers and the grace-end reaction wait; grace over (`IsInGrace` false) with LOS →
+    `RespondToTrespasser(area)` at once (no meter refill: brawl if warned enough, else alert + chase → scold); grace over
+    unseen → routine; unseen for `theftChaseLoseSightTime` (walks to the last seen spot meanwhile) → routine. Leaving into
+    another owned area ends the watch; that area isn't in grace, so perception picks the player up there. A hostile in
+    radius takes over as in Pursuing. Disabling the brain (`FactRemovedObject`, unload) drops the watch.
   - **Escalation:** `area.ShouldFightTrespasser(trespassWarningExpiryHours)` (the
     area's active warnings ≥ its `_warningsBeforeFight`; 0 = attack on sight) →
     `StartBrawl(player)` (**armed**; passive / no attacker → false → the chase above) + `TrespassPunishBarks` bubble

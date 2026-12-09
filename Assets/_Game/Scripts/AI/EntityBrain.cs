@@ -36,13 +36,15 @@ namespace Game.AI
     /// Trespass: an owner fully aware of the player inside its <see cref="RestrictedArea"/> (perception trespass mode)
     /// shouts a warning and runs the same Pursuing → Confronting flow on the area's incident (scold → area grace + one area warning), or —
     /// once the area warned enough (0 = on sight) — starts an armed brawl (knockout → gold looting, warnings reset).
+    /// After a trespass scold with the player still inside, the catcher goes KeepingWatch (non-combat: follows at a
+    /// distance, facing them) until they leave, it loses them, or the grace ends with them in sight (→ RespondToTrespasser).
     /// </summary>
     [RequireComponent(typeof(NavMeshAgent))]
     public class EntityBrain : MonoBehaviour, ICombatStateProvider, ISneakAttackTarget
     {
         private const string TAG = "[AI]";
 
-        private enum EntityState { Idle, Patrolling, Suspicious, Warning, Engaging, Attacking, Searching, Watching, Pursuing, Confronting, Looting, Intercepting, Sleeping, Dead }
+        private enum EntityState { Idle, Patrolling, Suspicious, Warning, Engaging, Attacking, Searching, Watching, Pursuing, Confronting, KeepingWatch, Looting, Intercepting, Sleeping, Dead }
 
         private const string DEFAULT_SCOLD_LINE = "Hey! What do you think you're doing?";
 
@@ -288,6 +290,8 @@ namespace Game.AI
         private bool _confrontOpened;
         private int _lastAlertBarkIndex = -1;
         private int _lastFledBarkIndex = -1;
+        private int _lastWatchBarkIndex = -1;
+        private bool _watchHolding; // KeepingWatch: stopped facing the trespasser (walks again past the resume margin)
         private int _lastScoldBarkIndex = -1;
         private bool _warnedMissingScold;
 
@@ -441,6 +445,14 @@ namespace Game.AI
                 _currentTarget = null;
                 _state = EntityState.Idle;
             }
+            if (_state == EntityState.KeepingWatch)
+            {
+                // Disabled mid-watch (hidden by a fact, unload): the watch is over; OnEnable resumes the routine.
+                _currentTarget = null;
+                _pursuitArea = null;
+                _watchHolding = false;
+                _state = EntityState.Idle;
+            }
             if (_state == EntityState.Intercepting)
             {
                 // Disabled mid-intercept: reported as Aborted to the caller; OnEnable resumes the routine.
@@ -555,6 +567,7 @@ namespace Game.AI
                 case EntityState.Watching:   HandleWatching();   break;
                 case EntityState.Pursuing:   HandlePursuing();   break;
                 case EntityState.Confronting: HandleConfronting(); break;
+                case EntityState.KeepingWatch: HandleKeepingWatch(); break;
                 case EntityState.Looting:    HandleLooting();    break;
                 case EntityState.Intercepting: HandleIntercepting(); break;
                 case EntityState.Sleeping:   HandleSleeping();   break;
@@ -1222,7 +1235,8 @@ namespace Game.AI
             {
                 if (!_started || _entityHealth == null || _selfFactionMember == null) return false;
                 if (_state != EntityState.Idle && _state != EntityState.Patrolling && _state != EntityState.Suspicious &&
-                    _state != EntityState.Watching && _state != EntityState.Pursuing && !IsInvestigating) return false;
+                    _state != EntityState.Watching && _state != EntityState.Pursuing &&
+                    _state != EntityState.KeepingWatch && !IsInvestigating) return false;
                 if (_stance != null && _stance.IsIncapacitated) return false; // staggered / knocked down: misses the theft
                 if (_entityHealth.IsUnconscious) return false;
                 return PerceptionActive && _perception.CanWitness;
@@ -1579,6 +1593,7 @@ namespace Game.AI
                     RefuseReturn();
                     return;
                 }
+                if (ShouldKeepWatch()) { TransitionToKeepingWatch(); return; }
                 EndPursuit("scolded the thief");
             }
         }
@@ -1605,6 +1620,139 @@ namespace Game.AI
             _confrontThief = null;
             if (_perception != null) _perception.ResetPerception();
             GameLog.Info(TAG, $"{gameObject.name} ends the theft chase — {reason}");
+            ResumeNonCombat();
+        }
+
+        // --- Keeping watch after a trespass scold (spec-trespass-owner-watch-after-scold) ---
+
+        // The scolded trespasser is still inside the scolded area, the area is restricted apart from the grace, and the
+        // grace runs (a 0 s grace would make the first watch tick respond at once: scold after scold).
+        private bool ShouldKeepWatch() =>
+            _pursuitKind == TheftKind.Trespass && _pursuitArea != null && IsLive(_currentTarget) &&
+            !_currentTarget.Damageable.IsUnconscious && _pursuitArea.IsInGrace &&
+            _pursuitArea.IsRestrictedIgnoringGrace && _pursuitArea.Contains(_currentTarget.Transform.position);
+
+        // Non-combat: _currentTarget = the trespasser, _pursuitArea = the scolded area; reuses the pursuit sight timers.
+        private void TransitionToKeepingWatch()
+        {
+            _state = EntityState.KeepingWatch;
+            _pursuitTheftIds.Clear();
+            SpendWitnessedOpeners();
+            _confrontReturnOffered = false;
+            _confrontThief = null;
+            if (_perception != null) _perception.ResetPerception();
+            _pursuitNoSightTimer = 0f;
+            _pursuitLosTimer = 0f;
+            _pursuitHasLos = true;
+            _pursuitLastSeen = _currentTarget.Transform.position;
+            _watchHolding = false;
+            if (_agent.isOnNavMesh) _agent.isStopped = true;
+            _agent.speed = _persistentID.Entity.BaseSpeed;
+            _agent.stoppingDistance = StealthConfig.trespassWatchFollowDistance;
+
+            WitnessProfileSO profile = _persistentID.Entity.WitnessProfile;
+            BarkSetSO barks = profile != null ? profile.TrespassWatchBarks : null;
+            string line = barks != null ? barks.GetRandomLine(ref _lastWatchBarkIndex) : null;
+            if (!string.IsNullOrEmpty(line) && _onSpeechBubbleRequested != null)
+                RaiseSpeechBubble(line, StealthConfig.theftBubbleDuration, StealthConfig.theftAlertBubblePriority);
+            GameLog.Info(TAG, $"{gameObject.name} keeps watch over {_currentTarget.Transform.name} in {_pursuitArea.DebugName}");
+        }
+
+        private void HandleKeepingWatch()
+        {
+            if (!IsLive(_currentTarget) || _pursuitArea == null) { EndKeepingWatch("trespasser lost"); return; }
+            if (_currentTarget.Damageable.IsUnconscious) { EndKeepingWatch("trespasser knocked out"); return; }
+
+            // A hostile (non-stealth, radius scan) showing up takes over: normal warning / engage reaction.
+            FactionMember watched = _currentTarget;
+            if (TryAcquireTargetThrottled())
+            {
+                GameLog.Info(TAG, $"{gameObject.name} stops keeping watch — hostile {_currentTarget.Transform.name} spotted");
+                _pursuitArea = null;
+                _perception.ResetPerception();
+                RespondToDetectedTarget();
+                return;
+            }
+            _currentTarget = watched; // TryAcquireTarget clears it when nothing is found
+
+            StealthConfigSO config = StealthConfig;
+            Vector3 targetPos = _currentTarget.Transform.position;
+            Vector3 toTarget = targetPos - transform.position;
+            toTarget.y = 0f;
+            float distance = toTarget.magnitude;
+            bool dialogueOpen = !CursorManager.IsLocked;
+
+            // Own sight check: during the grace the perception isn't in trespass mode (no hearing, no awareness).
+            _pursuitLosTimer -= Time.deltaTime;
+            if (_pursuitLosTimer <= 0f)
+            {
+                _pursuitLosTimer = config.losCheckInterval;
+                _pursuitHasLos = _perception.HasLineOfSightTo(_perception.GetVisibilityPoint(_currentTarget));
+            }
+            bool sensed = _pursuitHasLos && distance <= config.theftChaseMaxDistance;
+            if (!dialogueOpen)
+            {
+                if (sensed) _pursuitLastSeen = targetPos;
+                _pursuitNoSightTimer = sensed ? 0f : _pursuitNoSightTimer + Time.deltaTime;
+            }
+
+            RestrictedArea area = _pursuitArea;
+            switch (TheftDetection.TrespassWatchStep(area.Contains(targetPos), area.IsRestrictedIgnoringGrace,
+                        area.IsInGrace, sensed, _pursuitNoSightTimer, config.theftChaseLoseSightTime, dialogueOpen))
+            {
+                case TrespassWatchOutcome.Release:
+                    EndKeepingWatch(area.IsRestrictedIgnoringGrace
+                        ? $"trespasser left {area.DebugName}"
+                        : $"{area.DebugName} is no longer restricted");
+                    return;
+                case TrespassWatchOutcome.Lost:
+                    EndKeepingWatch("lost sight of the trespasser");
+                    return;
+                case TrespassWatchOutcome.GraceOverUnseen:
+                    EndKeepingWatch("grace over, trespasser out of sight");
+                    return;
+                case TrespassWatchOutcome.Respond:
+                    GameLog.Info(TAG, $"{gameObject.name}: grace over in {area.DebugName}, trespasser still in sight");
+                    _pursuitArea = null;
+                    RespondToTrespasser(area); // brawl if warned enough, else alert + chase → scold
+                    return;
+            }
+
+            // Continue: stand facing them while a dialogue is open or once within the follow distance; else follow.
+            float follow = config.trespassWatchFollowDistance;
+            if (dialogueOpen ||
+                (sensed && distance <= (_watchHolding ? follow + config.trespassWatchResumeMargin : follow)))
+            {
+                _watchHolding = true;
+                if (_agent.isOnNavMesh) _agent.isStopped = true;
+                FacePoint(targetPos, config.witnessTurnSpeed);
+                return;
+            }
+            _watchHolding = false;
+            if (!_agent.isOnNavMesh) return;
+            _agent.isStopped = false;
+            // Seen: stop at the follow distance. Lost from view: walk right up to the last seen spot to look again, paced
+            // by the distance to that spot (not to where the unseen player really is).
+            Vector3 destination = sensed ? targetPos : _pursuitLastSeen;
+            Vector3 toDestination = destination - transform.position;
+            toDestination.y = 0f;
+            _agent.speed = TheftDetection.ShouldWatchRun(toDestination.magnitude, config.trespassWatchRunDistance)
+                ? _persistentID.Entity.EngageSpeed
+                : _persistentID.Entity.BaseSpeed;
+            _agent.stoppingDistance = sensed ? follow : 0f;
+            if (sensed || (_agent.destination - destination).sqrMagnitude > 0.01f) _agent.SetDestination(destination);
+            // The path ends short of the follow distance (player on a crate / ledge, avoidance): still face them.
+            if (sensed && _agent.velocity.sqrMagnitude < PURSUIT_MIN_SPEED * PURSUIT_MIN_SPEED)
+                FacePoint(targetPos, config.witnessTurnSpeed);
+        }
+
+        private void EndKeepingWatch(string reason)
+        {
+            _currentTarget = null;
+            _pursuitArea = null;
+            _watchHolding = false;
+            if (_perception != null) _perception.ResetPerception();
+            GameLog.Info(TAG, $"{gameObject.name} stops keeping watch — {reason}");
             ResumeNonCombat();
         }
 
@@ -2363,7 +2511,7 @@ namespace Game.AI
             if (_state != EntityState.Idle && _state != EntityState.Patrolling && _state != EntityState.Suspicious &&
                 _state != EntityState.Searching && _state != EntityState.Warning && _state != EntityState.Watching &&
                 _state != EntityState.Pursuing && _state != EntityState.Confronting && _state != EntityState.Looting &&
-                _state != EntityState.Intercepting) return;
+                _state != EntityState.Intercepting && _state != EntityState.KeepingWatch) return;
             FactionSO faction = _selfFactionMember.Faction;
             if (faction == null) return;
 
@@ -2669,9 +2817,11 @@ namespace Game.AI
             }
 
             // A time skip outlasts a witness flow: drop it and warp. Combat / theft flows apply the target on their exit.
-            if (snap && (_state == EntityState.Suspicious || _state == EntityState.Watching))
+            if (snap && (_state == EntityState.Suspicious || _state == EntityState.Watching ||
+                         _state == EntityState.KeepingWatch))
             {
                 _currentTarget = null;
+                _pursuitArea = null;
                 if (_perception != null) _perception.ResetPerception();
                 _state = EntityState.Idle;
             }

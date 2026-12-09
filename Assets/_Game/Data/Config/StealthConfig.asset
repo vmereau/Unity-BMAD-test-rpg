@@ -53,3 +53,6 @@ MonoBehaviour:
   theftRefuseSignal: {fileID: 11400000, guid: 45fb077e52b4aff4d83eb98a660f521e, type: 2}
   trespassGraceDuration: 15
   trespassWarningExpiryHours: 24
+  trespassWatchFollowDistance: 3.5
+  trespassWatchRunDistance: 8
+  trespassWatchResumeMargin: 1

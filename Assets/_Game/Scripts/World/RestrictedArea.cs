@@ -65,11 +65,17 @@ namespace Game.World
         public int OpenIncidentId { get; private set; }
 
         /// <summary>Within the hours window, not in a grace period, and outside the legal window (if any).</summary>
-        public bool IsRestrictedNow
+        public bool IsRestrictedNow => !IsInGrace && IsRestrictedIgnoringGrace;
+
+        /// <summary>A scold's grace is running (owners ignore the area).</summary>
+        public bool IsInGrace => Time.time < _graceUntil;
+
+        /// <summary>Within the hours window and outside the legal window (if any), whatever the grace: what a watching
+        /// owner checks to tell the grace apart from the area stopping being restricted.</summary>
+        public bool IsRestrictedIgnoringGrace
         {
             get
             {
-                if (Time.time < _graceUntil) return false;
                 GameClock clock = GameClock.Active;
                 bool hourRestricted = RestrictedAreaRules.IsRestrictedHour(clock != null, _useHours,
                     clock != null ? clock.Hour : 0, _startHour, _endHour);

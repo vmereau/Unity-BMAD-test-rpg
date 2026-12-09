@@ -511,7 +511,7 @@ Each ships as its own quick-dev spec, on top of the camp layout and cast:
 
 ## From spec-restricted-areas-trespass (2026-11-09)
 
-- **Grace across overlapping areas.** Grace is per `RestrictedArea`; a point inside two overlapping areas with shared owners is re-detected through the second area right after a scold. Make grace per owner / per trespasser, or share it across areas containing the point.
+- **Grace across overlapping areas.** Grace is per `RestrictedArea`; a point inside two overlapping areas with shared owners is re-detected through the second area right after a scold. Make grace per owner / per trespasser, or share it across areas containing the point. Also seen during KeepingWatch (spec-trespass-owner-watch-after-scold): a watcher of X ignores a trespass in an overlapping Y it also owns until X's grace ends or the player leaves X.
 - **Lock-on vs aggro owners.** `LockOnSystem` only targets hostile factions, so the player can't lock on to an instant-aggression owner attacking them.
 - **Humanoid unarmed reach.** NPC `AttackRange` 1.5 m stops the attacker just beyond the unarmed hitbox's reach: in play testing the punches whiffed on a standing player at 1.48 m and landed at 0.9 m. Lower `AttackRange` / `EngageStoppingDistance` or extend the unarmed hitbox (affects every humanoid NPC).
 - **Trespass escalation.** `TrespassersSpotted` (runtime) is the hook for repeat-offence escalation, bounty or hostility; nothing reads it yet.
@@ -2114,7 +2114,7 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 
 ## From user note (2026-12-05) — trespass scold follow-up
 
-- **Owner keeps watch after a trespass scold.** Today the owner who scolds a trespasser (`RespondToTrespasser` →
+- [Resolved in spec-trespass-owner-watch-after-scold: the catcher goes KeepingWatch — follows / faces, released on leaving, gives up when lost, reacts at once when the grace ends in sight] **Owner keeps watch after a trespass scold.** Today the owner who scolds a trespasser (`RespondToTrespasser` →
   Pursuing / `TheftKind.Trespass`, scold dialogue, `area.StartGrace(trespassGraceDuration)` on close) ends the pursuit
   and goes back to its routine right after the scold. Wanted: after the scold the owner stays on the player — follows
   them and tries to keep them in sight — until either the player leaves the restricted area (→ resume routine, like
@@ -2163,3 +2163,7 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 - **`camp-ground-edits.bin` check tripped once** on a terrain run after a manual alphamap restore outside the painter's
   window; the window was put back from the file's stored rules and edits. Leave the window to the painter.
 
+## From spec-trespass-owner-watch-after-scold (2026-12-09 review)
+
+- **Grace runs during a dialogue opened mid-watch.** The watcher waits while the cursor is unlocked (dialogue, trade, inventory), but the area's grace keeps running (the spec forbids the watcher extending it). A long talk inside the area lets other owners detect and chase the player mid-conversation, and the watcher responds (brawl if warned enough) on the first tick after the close. Consider `HoldGrace` while a dialogue with this very watcher is open.
+- **Endless scold loop with passive owners.** An owner that can't brawl (passive, no attacker) or an area whose warnings expire before its threshold never escalates: scold → watch → grace ends in sight → chase → scold, every ~15 s, as long as the player stays. It existed before through re-detection; the watch makes it tighter. Needs an escalation for non-fighters (call a guard, a fixed number of scolds, a bark-only warning).

@@ -230,5 +230,127 @@ namespace Tests.EditMode
         {
             Assert.IsFalse(TheftDetection.ShouldStopTrespassChase(true, false, false, false));
         }
+
+        // ── TrespassWatchStep (args: inside, restrictedIgnoringGrace, inGrace, sensed, noSight, loseSight, dialogueOpen) ──
+
+        private const float LOSE = 4f;
+
+        [Test]
+        public void TrespassWatchStep_InsideInGraceSeen_Continue()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Continue,
+                TheftDetection.TrespassWatchStep(true, true, true, true, 0f, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_TargetLeftArea_Release()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Release,
+                TheftDetection.TrespassWatchStep(false, true, true, true, 0f, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_HoursWindowEnded_Release()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Release,
+                TheftDetection.TrespassWatchStep(true, false, true, true, 0f, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_LeftAreaWhileDialogueOpen_StillRelease()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Release,
+                TheftDetection.TrespassWatchStep(false, true, false, true, 0f, LOSE, true));
+        }
+
+        [Test]
+        public void TrespassWatchStep_UnseenTooLong_Lost()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Lost,
+                TheftDetection.TrespassWatchStep(true, true, true, false, LOSE, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_UnseenBriefly_Continue()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Continue,
+                TheftDetection.TrespassWatchStep(true, true, true, false, LOSE - 0.1f, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_GraceOverSeen_Respond()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Respond,
+                TheftDetection.TrespassWatchStep(true, true, false, true, 0f, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_GraceOverUnseen_GraceOverUnseen()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.GraceOverUnseen,
+                TheftDetection.TrespassWatchStep(true, true, false, false, 1f, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_GraceOverButDialogueOpen_Continue()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Continue,
+                TheftDetection.TrespassWatchStep(true, true, false, true, 0f, LOSE, true));
+        }
+
+        [Test]
+        public void TrespassWatchStep_DialogueOpenUnseenTooLong_Continue()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Continue,
+                TheftDetection.TrespassWatchStep(true, true, true, false, LOSE + 1f, LOSE, true));
+        }
+
+        [Test]
+        public void TrespassWatchStep_GraceOverSeenAfterLongUnseen_RespondBeatsLost()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Respond,
+                TheftDetection.TrespassWatchStep(true, true, false, true, LOSE + 1f, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_GraceOverUnseenTooLong_GraceOverUnseenBeatsLost()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.GraceOverUnseen,
+                TheftDetection.TrespassWatchStep(true, true, false, false, LOSE + 1f, LOSE, false));
+        }
+
+        [Test]
+        public void TrespassWatchStep_GraceOverUnseenDialogueOpen_Continue()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Continue,
+                TheftDetection.TrespassWatchStep(true, true, false, false, 0f, LOSE, true));
+        }
+
+        [Test]
+        public void TrespassWatchStep_LeftAreaAndUnseenTooLong_ReleaseBeatsLost()
+        {
+            Assert.AreEqual(TrespassWatchOutcome.Release,
+                TheftDetection.TrespassWatchStep(false, true, true, false, LOSE + 1f, LOSE, false));
+        }
+
+        // ── ShouldWatchRun ─────────────────────────────────────────────────────
+
+        [Test]
+        public void ShouldWatchRun_BelowRunDistance_False()
+        {
+            Assert.IsFalse(TheftDetection.ShouldWatchRun(4f, 8f));
+        }
+
+        [Test]
+        public void ShouldWatchRun_BeyondRunDistance_True()
+        {
+            Assert.IsTrue(TheftDetection.ShouldWatchRun(8.5f, 8f));
+        }
+
+        [Test]
+        public void ShouldWatchRun_AtRunDistance_False()
+        {
+            Assert.IsFalse(TheftDetection.ShouldWatchRun(8f, 8f));
+        }
     }
 }

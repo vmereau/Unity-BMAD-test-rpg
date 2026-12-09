@@ -12,7 +12,7 @@ namespace Game.NPC
     /// Also covers <b>thefts</b>: the range at which the NPC notices the player stealing (standing or sneaking), the
     /// alert shouted when it starts chasing and the scold line said when it catches the thief.
     /// And <b>trespass</b> (owners of a <c>RestrictedArea</c>): the warning shouted when it spots the player inside and
-    /// the scold line said when it catches them.
+    /// the scold line said when it catches them, and the line said when it keeps watch over them after the scold.
     /// </summary>
     [CreateAssetMenu(menuName = "Game/NPC/Witness Profile", fileName = "WitnessProfile_")]
     public class WitnessProfileSO : ScriptableObject
@@ -49,6 +49,8 @@ namespace Game.NPC
         [SerializeField] private BarkSetSO _trespassFledBarks;
         [Tooltip("Shouted in a speech bubble when an owner attacks a trespasser it already warned (repeat offence). Null = falls back to TrespassAlertBarks.")]
         [SerializeField] private BarkSetSO _trespassPunishBarks;
+        [Tooltip("Said in a speech bubble when the owner that scolded a trespasser starts keeping watch over them (still inside the area after the scold). Null = watches silently.")]
+        [SerializeField] private BarkSetSO _trespassWatchBarks;
         [Tooltip("Grumbled in a speech bubble when the player wakes this NPC from its sleep (noise or 'Wake'), outside a trespass. Null = wakes silently.")]
         [SerializeField] private BarkSetSO _wokenBarks;
 
@@ -65,6 +67,7 @@ namespace Game.NPC
         public BarkSetSO TrespassScoldBarks => _trespassScoldBarks != null ? _trespassScoldBarks : _theftScoldBarks;
         public BarkSetSO TrespassFledBarks => _trespassFledBarks;
         public BarkSetSO TrespassPunishBarks => _trespassPunishBarks != null ? _trespassPunishBarks : TrespassAlertBarks;
+        public BarkSetSO TrespassWatchBarks => _trespassWatchBarks;
         public BarkSetSO WokenBarks => _wokenBarks;
 
         /// <summary>Watch range, never below the witness range (otherwise a witness would stop watching at once).</summary>

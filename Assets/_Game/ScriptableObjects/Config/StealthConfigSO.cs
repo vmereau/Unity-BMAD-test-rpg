@@ -115,6 +115,15 @@ namespace Game.Stealth
         public float trespassGraceDuration = 15f;
         [Tooltip("In-game hours a restricted area remembers its latest scold (warning). After that the trespasser gets a scold again instead of a fight. 0 = warnings expire at once (areas with a threshold above 0 never escalate).")]
         public float trespassWarningExpiryHours = 24f;
+        [Tooltip("Flat distance (m) at which the owner keeping watch after a scold stops behind the trespasser (it stays on " +
+                 "them, facing them, until they leave or the grace ends).")]
+        public float trespassWatchFollowDistance = 3.5f;
+        [Tooltip("Flat distance (m) beyond which the watching owner runs (EngageSpeed) instead of walking to catch up. " +
+                 "Never below trespassWatchFollowDistance.")]
+        public float trespassWatchRunDistance = 8f;
+        [Tooltip("Metres past trespassWatchFollowDistance the trespasser must get before the stopped watching owner walks " +
+                 "again (no stop / start jitter at the boundary).")]
+        public float trespassWatchResumeMargin = 1f;
 
         [Header("Sleep (NPC routine Sleep blocks)")]
         [Tooltip("Seconds a woken sleeper waits, with the player beyond its walk hearing radius, before lying down again.")]
@@ -147,6 +156,9 @@ namespace Game.Stealth
             theftBubbleDuration       = Mathf.Max(0f, theftBubbleDuration);
             trespassGraceDuration     = Mathf.Max(0f, trespassGraceDuration);
             trespassWarningExpiryHours = Mathf.Max(0f, trespassWarningExpiryHours);
+            trespassWatchFollowDistance = Mathf.Max(0.5f, trespassWatchFollowDistance);
+            trespassWatchRunDistance   = Mathf.Max(trespassWatchFollowDistance, trespassWatchRunDistance);
+            trespassWatchResumeMargin  = Mathf.Max(0f, trespassWatchResumeMargin);
             sleepResumeDelay          = Mathf.Max(0f, sleepResumeDelay);
             wokenBubbleDuration       = Mathf.Max(0f, wokenBubbleDuration);
         }
