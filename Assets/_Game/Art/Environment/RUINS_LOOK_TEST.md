@@ -1,8 +1,9 @@
 # Ruins Look Test — batch 1 prompts and verdict log
 
 > Read when generating or judging a ruins look-test piece (M1–M3 mood concepts, P1–P3 image-to-3D sheets) or
-> filling the verdict log. Templates these prompts follow: `CLAUDE.md` (this folder); design language:
-> `ANCIENT_CIVILIZATION.md`.
+> filling the verdict log. Templates these prompts follow: `CLAUDE.md` (this folder); design language: the first pass
+> (v1), archived in `_bmad-output/archive/ancient-civilization-design-v1.md` (the direction is open again:
+> `ANCIENT_CIVILIZATION.md`).
 
 ---
 

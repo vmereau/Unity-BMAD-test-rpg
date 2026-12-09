@@ -162,10 +162,9 @@ History in every detail: ruins, repaired fences, worn paths, soot above hearths.
 overgrown and slightly hostile. Act changes are visible (camps, opened gates, scorched areas).
 No floating markers or glowing quest objects — the world itself guides the player.
 
-**Ancient ruins** are the one deliberate exception to *Worn*: seamless local grey stone, perfect
-circles, razor edges, non-human proportions, no erosion — displaced (tilted, sunk, sheared), never
-crumbled, and never figurative. All wear belongs to the natural and human layers on top. Design
-language: `Art/Environment/ANCIENT_CIVILIZATION.md`; templates: `Art/Environment/CLAUDE.md`.
+**Ancient ruins:** the direction is open (reopened 2026-12-09); pack pieces stand in as placeholders. What holds and
+the placeholder rules: `Art/Environment/ANCIENT_CIVILIZATION.md`; the first-pass language (seamless stone, never
+eroded, displaced) is archived in `_bmad-output/archive/ancient-civilization-design-v1.md`.
 
 ---
 
@@ -191,5 +190,5 @@ language: `Art/Environment/ANCIENT_CIVILIZATION.md`; templates: `Art/Environment
 | Origin illustrations (hero in his past) | `Art/UI/Origins/CLAUDE.md` | — |
 | Character concept sheets | `Art/Characters/Humanoids/CLAUDE.md` | `/characters:concept-prompt` |
 | NPC face portraits (front + side, for portrait faces) | `Art/Characters/Humanoids/CLAUDE.md` → *Face Portrait Prompt* | `/characters:portrait-face` |
-| Ancient ruins (mood concepts, image-to-3D sheets) | `Art/Environment/CLAUDE.md` (design: `Art/Environment/ANCIENT_CIVILIZATION.md`; look-test batch: `Art/Environment/RUINS_LOOK_TEST.md`) | — |
+| Ancient ruins (mood concepts, image-to-3D sheets) | `Art/Environment/CLAUDE.md` (status and placeholders: `Art/Environment/ANCIENT_CIVILIZATION.md`, direction open; look-test batch (v1): `Art/Environment/RUINS_LOOK_TEST.md`) | — |
 | Camp kit (wall modules, roofs, custom Blender pieces) | `Art/Environment/Camp/CLAUDE.md` | — |
