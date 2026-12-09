@@ -23,7 +23,7 @@ context:
 
 **Ask First:** Changing grace duration, warning counts or `ShouldFightTrespasser` rules; making other owners join the watch.
 
-**Never:** No change to `Watching` (the witness state) or to the chase / scold flow before the scold closes. No grace pause or extension by the watcher. No save data.
+**Never:** No change to `Watching` (the witness state) or to the chase / scold flow before the scold closes. No grace pause or extension by the watcher, except holding it while a dialogue / menu is open (the full grace restarts when it closes — Valentin, 2026-12-09). No save data.
 
 ## I/O & Edge-Case Matrix
 
@@ -36,7 +36,7 @@ context:
 | Lost | No LOS (or beyond `theftChaseMaxDistance`) for `theftChaseLoseSightTime` | Walks to the last seen spot meanwhile; then gives up → routine; perception reset |
 | Grace ends, in sight | `IsRestrictedNow` true, LOS, cursor locked | `RespondToTrespasser(area)` with the watched player |
 | Grace ends, unseen | `IsRestrictedNow` true, no LOS | Watch ends → routine (normal perception takes over) |
-| Dialogue open | Cursor unlocked during the watch | Stands facing the player; timers and grace-end reaction wait until the cursor locks |
+| Dialogue open | Cursor unlocked during the watch | Stands facing the player; timers and grace-end reaction wait, and the grace is held (`HoldGrace`), until the cursor locks: the full grace starts at the close |
 | Interruptions | Theft seen / hit / hostile in radius / player unconscious or gone | Theft → `Pursuing`; hit / hostile → normal reaction; downed or gone → routine |
 
 </frozen-after-approval>
@@ -67,6 +67,13 @@ context:
 - Given two owners of one area, when one scolds the player, then only that one watches, and the other keeps its routine until the grace ends.
 - Given the area has `_warningsBeforeFight` 1 and the player waits inside in the watcher's sight, when the grace ends, then the watcher attacks at once (punish bark), with no detection-meter fill.
 - Given the watcher stands at its follow distance, then it faces the player and does not crowd them (stops at about 3.5 m).
+
+## Spec Change Log
+
+- 2026-12-09 (after ship, Valentin): "fix the grace period, it starts when the dialogue ends". Review had deferred "grace runs
+  during a dialogue opened mid-watch" (long talk → other owners chase mid-conversation, watcher reacts the frame it closes).
+  Amended Never + the Dialogue open row: the watcher calls `area.HoldGrace(trespassGraceDuration)` while the cursor is
+  unlocked and the grace still runs. KEEP: no grace extension otherwise; a grace that already ran out is never re-granted.
 
 ## Design Notes
 
@@ -102,7 +109,7 @@ The watch reuses `_currentTarget`, `_pursuitArea`, the pursuit LOS timer and `_p
   [`TheftDetection.cs:47`](../../Assets/_Game/Scripts/Stealth/TheftDetection.cs#L47)
 
 - Grace ends in sight: straight into the existing trespass response (brawl or chase).
-  [`EntityBrain.cs:1717`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L1717)
+  [`EntityBrain.cs:1720`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L1720)
 
 - Grace split from hours / legal window so the watch can tell them apart.
   [`RestrictedArea.cs:68`](../../Assets/_Game/Scripts/World/RestrictedArea.cs#L68)
@@ -110,16 +117,16 @@ The watch reuses `_currentTarget`, `_pursuitArea`, the pursuit LOS timer and `_p
 **Exits and interruptions**
 
 - Common exit: clears target and area, resumes the stored routine.
-  [`EntityBrain.cs:1749`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L1749)
+  [`EntityBrain.cs:1752`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L1752)
 
 - Thefts seen while watching start a theft chase, like Pursuing.
   [`EntityBrain.cs:1239`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L1239)
 
 - Hits while watching get the normal damage reaction.
-  [`EntityBrain.cs:2514`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L2514)
+  [`EntityBrain.cs:2517`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L2517)
 
 - Time-skip snap drops the watch and warps, like Watching.
-  [`EntityBrain.cs:2821`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L2821)
+  [`EntityBrain.cs:2824`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L2824)
 
 - Disabled mid-watch (fact-hidden, unload): dropped so OnEnable resumes the routine.
   [`EntityBrain.cs:448`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L448)

@@ -1697,6 +1697,9 @@ namespace Game.AI
             }
 
             RestrictedArea area = _pursuitArea;
+            // A dialogue / menu open mid-watch holds the grace, like the scold: the full grace starts when it closes
+            // (no other owner chases the player mid-conversation, no reaction the moment it ends).
+            if (dialogueOpen && area.IsInGrace) area.HoldGrace(config.trespassGraceDuration);
             switch (TheftDetection.TrespassWatchStep(area.Contains(targetPos), area.IsRestrictedIgnoringGrace,
                         area.IsInGrace, sensed, _pursuitNoSightTimer, config.theftChaseLoseSightTime, dialogueOpen))
             {

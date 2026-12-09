@@ -126,7 +126,7 @@
     1 m past the stop distance), faces the player when stopped (also when its path ends short of that: player on a crate). **Own LOS check** (pursuit LOS timer, ≤ `theftChaseMaxDistance`):
     during the grace the perception isn't in trespass mode, so no hearing. Decisions in pure
     `TheftDetection.TrespassWatchStep`: player out of the area / area unrestricted apart from the grace → routine (no
-    bark); dialogue open → stands, timers and the grace-end reaction wait; grace over (`IsInGrace` false) with LOS →
+    bark); dialogue / menu open → stands, timers and the grace-end reaction wait and the grace is held (`HoldGrace`, as in the scold: the full grace starts at the close); grace over (`IsInGrace` false) with LOS →
     `RespondToTrespasser(area)` at once (no meter refill: brawl if warned enough, else alert + chase → scold); grace over
     unseen → routine; unseen for `theftChaseLoseSightTime` (walks to the last seen spot meanwhile) → routine. Leaving into
     another owned area ends the watch; that area isn't in grace, so perception picks the player up there. A hostile in
