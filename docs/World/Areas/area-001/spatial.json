@@ -74,6 +74,15 @@
       "above": 12,
       "tier": "secondary",
       "status": "candidate"
+    },
+    {
+      "id": "L9",
+      "name": "The Tooth",
+      "x": 140,
+      "z": -85,
+      "y": 32,
+      "tier": "secondary",
+      "status": "exists"
     }
   ],
   "vistas": [
@@ -159,6 +168,23 @@
         "Fort tower",
         "Camp square"
       ]
+    },
+    {
+      "id": "V6",
+      "name": "Tooth top",
+      "x": 140,
+      "z": -85,
+      "eye": 1.7,
+      "status": "exists",
+      "order": "first days, off the quarry road",
+      "clear": 12,
+      "reveals": [
+        "Camp square",
+        "Fort tower",
+        "Tithe barn",
+        "Arrival gate"
+      ],
+      "note": "The lake is hidden by the forest north of the road and the cave mouth lies under the scarp's crest: neither is a target."
     }
   ],
   "overlooks": [
@@ -200,6 +226,14 @@
       "x": -29.95,
       "z": 41.1,
       "y": 6.1,
+      "status": "exists"
+    },
+    {
+      "id": "O6",
+      "name": "Tooth top",
+      "x": 140,
+      "z": -85,
+      "y": 32,
       "status": "exists"
     }
   ],
@@ -281,6 +315,12 @@
       "x": -400,
       "z": 90,
       "above": 2
+    },
+    {
+      "name": "Spider cave",
+      "x": 120,
+      "z": -112,
+      "above": 1
     }
   ],
   "sightlines": [
@@ -394,6 +434,42 @@
       "to": "Ruins arch and tower",
       "status": "exists",
       "why": "Seen before reached: the first vista is visible from home."
+    },
+    {
+      "id": "S10",
+      "from": [
+        58,
+        -6
+      ],
+      "eye": 1.7,
+      "to": "The Tooth",
+      "status": "exists",
+      "why": "The wilds' landmark shows as the player leaves the quarry opening.",
+      "clear": 25
+    },
+    {
+      "id": "S11",
+      "from": [
+        95,
+        -24
+      ],
+      "eye": 1.7,
+      "to": "The Tooth",
+      "status": "exists",
+      "why": "From the wash ford on the quarry road.",
+      "clear": 12
+    },
+    {
+      "id": "S12",
+      "from": [
+        140,
+        -85
+      ],
+      "eye": 13.7,
+      "to": "Fort tower",
+      "status": "exists",
+      "why": "From the Tooth's top (planned 12 m crag: the eye height stands in for ground that is not built yet).",
+      "clear": 12
     }
   ]
 }

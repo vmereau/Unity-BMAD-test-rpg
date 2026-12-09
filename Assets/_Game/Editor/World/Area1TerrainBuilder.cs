@@ -182,6 +182,8 @@ namespace Game.Editor.World
             public Vector2[] Cleft;
             public float CleftHalf;
             public (Vector2 center, float radius)[] Clearings;
+            public Area1WildsRules Wilds;       // optional: null when wilds.json is absent or unusable
+            public Area1TerrainSculpt BaseSculpt; // optional: the frozen sculpt under the wilds
         }
 
         [MenuItem("Tools/World/Build Area 1 Terrain")]
@@ -217,6 +219,12 @@ namespace Game.Editor.World
             }
 
             if (!TryLoadLayout(out Layout layout, out string problem))
+            {
+                GameLog.Error(TAG, $"{problem}; nothing changed.");
+                return;
+            }
+
+            if (!TryLoadUnderlay(layout, out problem))
             {
                 GameLog.Error(TAG, $"{problem}; nothing changed.");
                 return;
@@ -294,6 +302,8 @@ namespace Game.Editor.World
             GangHouseBuilder.CutBasementHole(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             // The Wretches' burrow, shelf rooms and alcoves reach into the bank: their holes are not in the source asset either.
             WretchesShelvesBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
+            // The spider cave's mouth in the scarp face and its chimney exit on the scarp top.
+            layout.Wilds?.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             data.SetHoles(0, 0, holes);
 
             // The camp's own copies of the source's four layers (fixed masks) plus rock and the camp ground's three.
@@ -337,6 +347,12 @@ namespace Game.Editor.World
             }
 
             if (!TryLoadLayout(out Layout layout, out string problem))
+            {
+                GameLog.Error(TAG, $"{problem}; nothing changed.");
+                return;
+            }
+
+            if (!TryLoadUnderlay(layout, out problem))
             {
                 GameLog.Error(TAG, $"{problem}; nothing changed.");
                 return;
@@ -412,7 +428,45 @@ namespace Game.Editor.World
             roadDistance = CarveRoads(layout, heights);
             OpenSightLines(layout, heights);
             AddFightPit(layout, heights);
+            // The frozen sculpt flattens the ground the wilds stand on, so it goes under them; later hand edits go over.
+            layout.BaseSculpt?.Apply(heights);
+            AddWilds(layout, heights, roadDistance, protect);
             return heights;
+        }
+
+        /// <summary>The Quarry Road Wilds' shapes, over the carved roads and outside the kept camp ground.</summary>
+        private static void AddWilds(Layout layout, float[,] heights, float[,] roadDistance, float[,] protect)
+        {
+            if (layout.Wilds == null) return;
+            for (int z = 0; z < HEIGHT_RES; z++)
+                for (int x = 0; x < HEIGHT_RES; x++)
+                {
+                    if (protect[z, x] >= 1f) continue;
+                    float shaped = layout.Wilds.Height(World(x, z), heights[z, x], roadDistance[z, x]);
+                    heights[z, x] = Mathf.Lerp(shaped, heights[z, x], protect[z, x]);
+                }
+        }
+
+        /// <summary>
+        /// What goes on between the generated ground and the hand sculpt: the frozen base sculpt and the wilds' rules.
+        /// False only for a broken base sculpt (its edits would be lost). Unreadable wilds numbers log one error and the
+        /// valley builds without those shapes.
+        /// </summary>
+        private static bool TryLoadUnderlay(Layout layout, out string problem)
+        {
+            problem = null;
+            if (File.Exists(Area1TerrainSculpt.PathOf(Area1TerrainSculpt.BASE_FILE))
+                && !Area1TerrainSculpt.TryLoad(Area1TerrainSculpt.BASE_FILE, out layout.BaseSculpt))
+            {
+                problem = $"{Area1TerrainSculpt.BASE_FILE} is broken, so a rebuild would lose the hand edits";
+                return false;
+            }
+
+            var warnings = new List<string>();
+            if (!Area1WildsRules.TryLoad(out layout.Wilds, out string wildsProblem, warnings) || layout.Wilds == null)
+                GameLog.Error(TAG, $"{wildsProblem ?? Area1WildsRules.FILE + " not found"}; the terrain is built without the Quarry Road Wilds shapes.");
+            foreach (string warning in warnings) GameLog.Warn(TAG, $"Wilds: {warning}; skipped.");
+            return true;
         }
 
         /// <summary>Last, as an offset: <see cref="Area1TerrainSculpt"/> stores hand edits over this result, so a capture keeps no pit in them.</summary>
@@ -743,6 +797,7 @@ namespace Game.Editor.World
 
                     if (!TreeAllowed(layout, heights, roadDistance, p)) continue;
                     float chance = Fbm(p, 140f, 3, 60f) > 0.46f ? 0.92f : 0.14f;
+                    if (layout.Wilds != null) chance = layout.Wilds.TreeChance(p, chance);
                     if (roll > chance) continue;
 
                     trees.Add(new TreeInstance
@@ -808,6 +863,8 @@ namespace Game.Editor.World
 
             foreach ((Vector2 center, float radius) in layout.Clearings)
                 if (Vector2.Distance(p, center) < radius) return false;
+
+            if (layout.Wilds != null && layout.Wilds.TreeFree(p)) return false;
 
             return Vector2.Distance(p, layout.Fire) >= 7f;
         }

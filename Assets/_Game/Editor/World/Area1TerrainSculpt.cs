@@ -20,7 +20,15 @@ namespace Game.Editor.World
         public uint BuiltHash;
         public short[] Offsets = new short[0];
 
-        public static string FullPath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", FILE));
+        /// <summary>
+        /// The hand sculpt as it stood before the Quarry Road Wilds (2026-12-09), frozen. It goes on under the wilds'
+        /// shapes, because it flattens the ground they stand on; <see cref="FILE"/> holds the edits made since, over them.
+        /// </summary>
+        public const string BASE_FILE = "docs/World/Areas/area-001/terrain-sculpt-base.bin";
+
+        public static string FullPath => PathOf(FILE);
+
+        public static string PathOf(string file) => Path.GetFullPath(Path.Combine(Application.dataPath, "..", file));
 
         /// <summary>Offsets from <paramref name="generated"/> to <paramref name="live"/>, cropped to what changed. Both in metres.</summary>
         public static Area1TerrainSculpt Capture(float[,] generated, float[,] live)
@@ -65,9 +73,11 @@ namespace Game.Editor.World
                     heights[z + Z, x + X] += Offsets[z * Width + x] / CENTIMETRES;
         }
 
-        public void Save()
+        public void Save() => Save(FILE);
+
+        public void Save(string file)
         {
-            using var writer = new BinaryWriter(File.Create(FullPath));
+            using var writer = new BinaryWriter(File.Create(PathOf(file)));
             writer.Write(MAGIC);
             writer.Write(BuiltHash);
             writer.Write(X);
@@ -77,12 +87,14 @@ namespace Game.Editor.World
             foreach (short offset in Offsets) writer.Write(offset);
         }
 
-        public static bool TryLoad(out Area1TerrainSculpt sculpt)
+        public static bool TryLoad(out Area1TerrainSculpt sculpt) => TryLoad(FILE, out sculpt);
+
+        public static bool TryLoad(string file, out Area1TerrainSculpt sculpt)
         {
             sculpt = null;
-            if (!File.Exists(FullPath)) return false;
+            if (!File.Exists(PathOf(file))) return false;
 
-            using var reader = new BinaryReader(File.OpenRead(FullPath));
+            using var reader = new BinaryReader(File.OpenRead(PathOf(file)));
             if (reader.BaseStream.Length < 24 || reader.ReadInt32() != MAGIC) return false;
 
             var loaded = new Area1TerrainSculpt

@@ -685,11 +685,11 @@
     {
       "id": "cave",
       "kind": "point",
-      "name": "Tutorial cave",
-      "x": 85,
-      "z": -45,
+      "name": "Spider cave",
+      "x": 120,
+      "z": -112,
       "art": [],
-      "note": "The GDD's nearby cave. It teaches dungeon exploring and looting."
+      "note": "The GDD's nearby cave, moved into the scarp (spec-area-1-design-quarry-road-wilds). The point is the mouth, at the scarp's foot, facing west; the rooms run east under the scarp top. It teaches dungeon exploring and looting."
     },
     {
       "id": "quarry-cleft",
@@ -3057,6 +3057,187 @@
       "z": 40,
       "enabled": true,
       "note": "Finalized hand-authored TentCamp in StartingTown is authoritative. Sites skips this root; worker plot features are historical generation inputs."
+    },
+    {
+      "id": "wild-scarp",
+      "kind": "road",
+      "name": "Wilds: the Scarp",
+      "width": 4,
+      "art": [],
+      "note": "Terrain shape, not a road: a west-facing rock band, foot y 8, top y 20. The cave mouth is at its foot. Quarry Road Wilds. Numbers in wilds.json.",
+      "points": [
+        [
+          128,
+          -72
+        ],
+        [
+          124,
+          -90
+        ],
+        [
+          122,
+          -110
+        ],
+        [
+          128,
+          -128
+        ]
+      ]
+    },
+    {
+      "id": "wild-wash",
+      "kind": "road",
+      "name": "Wilds: the Wash",
+      "width": 8,
+      "art": [],
+      "note": "Terrain shape, not a road: a dry gully 2.5 m deep from the scarp to the lake; level with the quarry road where it crosses at (95, -24). Quarry Road Wilds. Numbers in wilds.json.",
+      "points": [
+        [
+          118,
+          -100
+        ],
+        [
+          104,
+          -78
+        ],
+        [
+          97,
+          -50
+        ],
+        [
+          95,
+          -24
+        ],
+        [
+          97,
+          -5
+        ],
+        [
+          100,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "wild-tooth",
+      "kind": "point",
+      "name": "Wilds: the Tooth",
+      "x": 140,
+      "z": -85,
+      "art": [],
+      "note": "A 12 m rock crag on the scarp top: the region's landmark (L9) and overlook (O6). Climbed by a back ledge; a cache on top; the cave's chimney comes out beside it. Quarry Road Wilds. Numbers in wilds.json."
+    },
+    {
+      "id": "wild-knoll-1",
+      "kind": "point",
+      "name": "Wilds: knoll 1",
+      "x": 82,
+      "z": -52,
+      "art": [],
+      "note": "Rocky knoll, 6 m. Hides the runaway's hollow from the road. Quarry Road Wilds. Numbers in wilds.json."
+    },
+    {
+      "id": "wild-knoll-2",
+      "kind": "point",
+      "name": "Wilds: knoll 2",
+      "x": 62,
+      "z": -95,
+      "art": [],
+      "note": "Rocky knoll, 5 m, between the farm and the wolf meadow. Quarry Road Wilds. Numbers in wilds.json."
+    },
+    {
+      "id": "wild-knoll-3",
+      "kind": "point",
+      "name": "Wilds: knoll 3",
+      "x": 150,
+      "z": -25,
+      "art": [],
+      "note": "Rocky knoll, 7 m, north of the road. Quarry Road Wilds. Numbers in wilds.json."
+    },
+    {
+      "id": "wild-knoll-4",
+      "kind": "point",
+      "name": "Wilds: knoll 4",
+      "x": 100,
+      "z": -140,
+      "art": [],
+      "note": "Rocky knoll, 8 m, over the wolf meadow. Quarry Road Wilds. Numbers in wilds.json."
+    },
+    {
+      "id": "wild-forest-south",
+      "kind": "zone",
+      "name": "Wilds: south forest",
+      "x": 95,
+      "z": -100,
+      "w": 110,
+      "d": 110,
+      "art": [],
+      "note": "Denser forest south of the quarry road. Quarry Road Wilds. Numbers in wilds.json."
+    },
+    {
+      "id": "wilds",
+      "kind": "zone",
+      "name": "Quarry Road Wilds",
+      "x": 131,
+      "z": -78,
+      "w": 138,
+      "d": 185,
+      "art": [],
+      "note": "The region box: ground noise inside it, none on roads. Road and 25 m verge hold no enemy."
+    },
+    {
+      "id": "wild-gibbet",
+      "kind": "point",
+      "name": "Gibbet and warning board",
+      "x": 75,
+      "z": -20,
+      "art": [],
+      "note": "The Company's warning, 5 m off the road. Massing."
+    },
+    {
+      "id": "wild-broken-cart",
+      "kind": "point",
+      "name": "Broken cart",
+      "x": 125,
+      "z": -41,
+      "art": [],
+      "note": "Mid-road beat on the south verge, a little stone to loot. Massing."
+    },
+    {
+      "id": "wild-runaways-hollow",
+      "kind": "point",
+      "name": "Runaway's hollow",
+      "x": 108,
+      "z": -68,
+      "art": [],
+      "note": "Dead worker, cold fire, bedroll, coins and a note, on the wash's east bank under the scarp, 45 m from the road. Rats (marker)."
+    },
+    {
+      "id": "wild-wolf-meadow",
+      "kind": "point",
+      "name": "Wolf meadow",
+      "x": 75,
+      "z": -125,
+      "art": [],
+      "note": "Wolf pair (marker), a dead worker with a pack, healing plants."
+    },
+    {
+      "id": "wild-stele",
+      "kind": "point",
+      "name": "Sunk stele",
+      "x": 120,
+      "z": 8,
+      "art": [],
+      "note": "One tilted ancient monolith (1.2 x 2.4 x 8.4 m) on the lake shore. Hints at Ruins 2."
+    },
+    {
+      "id": "wild-fishing-spot",
+      "kind": "point",
+      "name": "Night fishing spot",
+      "x": 105,
+      "z": 12,
+      "art": [],
+      "note": "The illegal night fishing spot on the far side of the lake, out of the Company's sight."
     }
   ],
   "decisions": [
@@ -3092,5 +3273,5 @@
       "value": "Something else"
     }
   ],
-  "notes": "Valley layout, camp interior still open.\n- River rises as a spring or waterfall in the eastern mountains, runs through the lake and leaves by the western pass. No exit through the mountains.\n- Fight Pit: a raised bank hides it from the fort; the Company knows and tolerates it.\n- Ruins ridge must read from the tents at about 200 m.\n- Ruins 2: extra ruins in and hidden around the quarry; the sealed passage connects to them.\n- Quarry and wood roads join the camp at the current centre; revisit with the camp layout.\n- Hand-sculpted heights live in terrain-sculpt.bin next to this file: Tools/World/Capture Area 1 Terrain Sculpt saves them, and the terrain tool reapplies them.\n- Valley grown to 1000 m (2026-11-04): the mountain wall moved out to a 700 m valley and the quarry, Ruins 2, wood camp, hunting grounds and river ends moved out; the camp and the sites near it did not move."
+  "notes": "Valley layout, camp interior still open.\n- River rises as a spring or waterfall in the eastern mountains, runs through the lake and leaves by the western pass. No exit through the mountains.\n- Fight Pit: a raised bank hides it from the fort; the Company knows and tolerates it.\n- Ruins ridge must read from the tents at about 200 m.\n- Ruins 2: extra ruins in and hidden around the quarry; the sealed passage connects to them.\n- Quarry and wood roads join the camp at the current centre; revisit with the camp layout.\n- Hand-sculpted heights live in terrain-sculpt.bin next to this file: Tools/World/Capture Area 1 Terrain Sculpt saves them, and the terrain tool reapplies them.\n- Valley grown to 1000 m (2026-11-04): the mountain wall moved out to a 700 m valley and the quarry, Ruins 2, wood camp, hunting grounds and river ends moved out; the camp and the sites near it did not move. Quarry Road Wilds (2026-12-09, spec-area-1-design-quarry-road-wilds): the cave moved from (85, -45) to (120, -112); the wild-* features are terrain shapes and massing sites, with their heights and depths in wilds.json."
 }

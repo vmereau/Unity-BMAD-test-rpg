@@ -519,7 +519,22 @@ namespace Game.Editor.World
             Area1RemoteSites.BuildRuins2(Area1BlockoutBuilder.Position(ruins2), terrain, stone, NewRoot(root.transform, RUINS2_DRESSING));
             Area1RemoteSites.BuildWoodCamp(Area1BlockoutBuilder.Position(features[WOOD_FEATURE]), terrain, timber, NewRoot(root.transform, WOOD_CAMP));
             Area1RemoteSites.BuildHuntingCamp(Area1BlockoutBuilder.Position(features[HUNTING_FEATURE]), terrain, timber, stone, NewRoot(root.transform, HUNTING_CAMP));
-            Area1RemoteSites.BuildCave(Area1BlockoutBuilder.Position(features[CAVE_FEATURE]), terrain, stone, rockTall, rockLow, NewRoot(root.transform, CAVE));
+            // The Quarry Road Wilds: the cave under the scarp and the sites' massing, from wilds.json. Without that file the
+            // old box cave is built where the layout puts it.
+            var wildsWarnings = new List<string>();
+            if (!Area1WildsRules.TryLoad(out Area1WildsRules wilds, out string wildsProblem, wildsWarnings))
+                GameLog.Error(TAG, $"{wildsProblem}; the cave and the wilds were not built.");
+            else if (wilds == null || wilds.TheCave == null)
+                Area1RemoteSites.BuildCave(Area1BlockoutBuilder.Position(features[CAVE_FEATURE]), terrain, stone, rockTall, rockLow, NewRoot(root.transform, CAVE));
+            else
+            {
+                foreach (string warning in wildsWarnings) GameLog.Warn(TAG, $"Wilds: {warning}; skipped.");
+                if (Area1Wilds.MouthIsInAFace(wilds, terrain, out string mouthProblem))
+                    Area1Wilds.BuildCave(wilds, terrain, stone, rockLow, NewRoot(root.transform, CAVE));
+                else
+                    GameLog.Error(TAG, $"Cave not built: {mouthProblem}.");
+                Area1Wilds.BuildSites(features, wilds, terrain, timber, stone, canvas, rockLow, NewRoot(root.transform, Area1Wilds.ROOT));
+            }
 
             Area1CampInterior.BuildInnerGate(Area1BlockoutBuilder.Position(features[INNER_GATE_FEATURE]), terrain, timber, stone, NewRoot(root.transform, INNER_GATE));
             // The warehouse root is the generated prefab (WarehouseBuilder); without it, the graybox hall.

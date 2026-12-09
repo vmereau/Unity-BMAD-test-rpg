@@ -1,0 +1,136 @@
+{
+  "_about": "Numbers for the wild-* features of layout.json (the planner keeps only its own fields, so they live here). Keys are feature ids; positions and lines stay in layout.json. Heights are world y in metres. Read by Area1WildsRules; a key without a feature, or a wild shape without a key, is skipped with a warning.",
+  "version": 1,
+  "scarp": {
+    "wild-scarp": {
+      "foot": 8,
+      "top": 20,
+      "face": "west",
+      "crest": 22,
+      "blend": 30,
+      "_about": "foot/top: ground height below and above the band. face: the low side. crest: metres from the line to the cliff edge. blend: metres over which the top eases back into the old ground."
+    }
+  },
+  "crag": {
+    "wild-tooth": {
+      "height": 12,
+      "radius": 7,
+      "_about": "A rock stack: height above the ground under it, radius of its base."
+    }
+  },
+  "wash": {
+    "wild-wash": {
+      "depth": 1.8,
+      "width": 8,
+      "road_blend": 10,
+      "_about": "depth at the middle, width bank to bank; the depth falls to 0 within road_blend metres of a carved road."
+    }
+  },
+  "knoll": {
+    "wild-knoll-1": {
+      "height": 6,
+      "radius": 16
+    },
+    "wild-knoll-2": {
+      "height": 5,
+      "radius": 18
+    },
+    "wild-knoll-3": {
+      "height": 7,
+      "radius": 14
+    },
+    "wild-knoll-4": {
+      "height": 8,
+      "radius": 20
+    }
+  },
+  "forest": {
+    "wild-forest-south": {
+      "share": 0.8,
+      "_about": "Share of tree cells kept in the zone (the valley default is lower)."
+    }
+  },
+  "verge": {
+    "road": "quarry-road",
+    "bare": 12,
+    "thin": 25,
+    "_about": "No trees within 'bare' metres of the road, thinning out to 'thin'. Also the band that holds no enemy."
+  },
+  "noise": {
+    "zone": "wilds",
+    "amplitude": 0.8,
+    "wavelength": 25,
+    "_about": "Ground noise inside the zone, 0 on carved roads and at the zone's edge."
+  },
+  "clearings": {
+    "wild-runaways-hollow": 8,
+    "cave": 10,
+    "wild-tooth": 12
+  },
+  "cave": {
+    "_about": "Graybox cave under the scarp top, in world metres. Terrain holes at the mouth and the chimney exit only.",
+    "mouth": {
+      "width": 3,
+      "height": 2.2
+    },
+    "tunnel": [
+      [
+        120,
+        -112
+      ],
+      [
+        126,
+        -112
+      ],
+      [
+        131,
+        -108.5
+      ]
+    ],
+    "tunnel_height": 2.5,
+    "chamber": {
+      "x": 137,
+      "z": -106,
+      "w": 12,
+      "d": 10,
+      "h": 7,
+      "floor": 9
+    },
+    "ledge": {
+      "x": 136.5,
+      "z": -99,
+      "w": 5,
+      "d": 4,
+      "h": 3,
+      "floor": 13
+    },
+    "chimney": {
+      "path": [
+        [
+          136.5,
+          -97
+        ],
+        [
+          136.5,
+          -94.5
+        ],
+        [
+          129,
+          -88
+        ]
+      ],
+      "width": 2.4
+    }
+  },
+  "corridors": {
+    "S11": {
+      "from": [
+        95,
+        -24
+      ],
+      "to": "wild-tooth",
+      "half_width": 4,
+      "_about": "Tree-free strip from the wash ford to the Tooth (sightline S11 is blocked by trees without it)."
+    }
+  }
+}
