@@ -760,6 +760,14 @@ namespace Game.Editor.World
 
                     PaintLines(layout, w, p, false);
 
+                    if (layout.Wilds != null)
+                    {
+                        // The cave stream: wet banks, a stony bed (over the road too, where the road fords it).
+                        (float bed, float bank) = layout.Wilds.StreamPaint(p);
+                        if (bank > 0f) Math.BlendLayer(w, (int)Layer.WetMud, bank * (1f - rock));
+                        if (bed > 0f) Math.BlendLayer(w, (int)Layer.Stony, bed);
+                    }
+
                     float total = w.Sum();
                     for (int l = 0; l < layers; l++) alpha[z, x, l] = w[l] / total;
                 }

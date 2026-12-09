@@ -3085,28 +3085,56 @@
       ]
     },
     {
-      "id": "wild-wash",
+      "id": "wild-stream",
       "kind": "road",
-      "name": "Wilds: the Wash",
-      "width": 8,
+      "name": "Wilds: the cave stream",
+      "width": 5,
       "art": [],
-      "note": "Terrain shape, not a road: a dry gully 2.5 m deep from the scarp to the lake; level with the quarry road where it crosses at (95, -24). Quarry Road Wilds. Numbers in wilds.json.",
+      "note": "Terrain shape, not a road: the stream that carved the spider cave, from its mouth (120, -112) down the old wash to the lake by the night fishing spot. Walkable bed, ankle-to-knee water, falls where it leaves the scarp's foot shelf; crosses the quarry road at a ford (95, -24). Replaces wild-wash (spec-area-1-design-cave-stream). Bed heights in wilds.json.",
       "points": [
         [
-          118,
+          120,
+          -112
+        ],
+        [
+          117.5,
+          -109
+        ],
+        [
+          117.5,
           -100
+        ],
+        [
+          115,
+          -93
+        ],
+        [
+          108,
+          -82
         ],
         [
           104,
           -78
         ],
         [
+          101,
+          -66
+        ],
+        [
           97,
           -50
         ],
         [
+          96,
+          -36
+        ],
+        [
           95,
           -24
+        ],
+        [
+          96,
+          -11
         ],
         [
           97,
@@ -3117,6 +3145,16 @@
           10
         ]
       ]
+    },
+    {
+      "id": "wild-footbridge",
+      "kind": "point",
+      "name": "Ford footbridge",
+      "x": 95.5,
+      "z": -17.5,
+      "yaw": 0,
+      "art": [],
+      "note": "Plank footbridge across the stream, just downstream of the ford, for workers walking the quarry road. The deck runs along local X (yaw 0 = along world X). Massing."
     },
     {
       "id": "wild-tooth",
@@ -3207,10 +3245,10 @@
       "id": "wild-runaways-hollow",
       "kind": "point",
       "name": "Runaway's hollow",
-      "x": 108,
+      "x": 110.5,
       "z": -68,
       "art": [],
-      "note": "Dead worker, cold fire, bedroll, coins and a note, on the wash's east bank under the scarp, 45 m from the road. Rats (marker)."
+      "note": "Dead worker, cold fire, bedroll, coins and a note, on the stream's east bank under the scarp, 45 m from the road. Rats (marker)."
     },
     {
       "id": "wild-wolf-meadow",

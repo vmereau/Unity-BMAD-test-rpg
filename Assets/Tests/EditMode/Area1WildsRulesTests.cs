@@ -12,7 +12,8 @@ namespace Tests.EditMode
             ""version"": 1,
             ""scarp"": { ""wild-scarp"": { ""foot"": 8, ""top"": 20, ""face"": ""west"", ""crest"": 22, ""blend"": 30 } },
             ""crag"": { ""wild-tooth"": { ""height"": 12, ""radius"": 7 } },
-            ""wash"": { ""wild-wash"": { ""depth"": 2.5, ""width"": 8, ""road_blend"": 10 } },
+            ""stream"": { ""wild-stream"": { ""bed"": [3, 2, 1], ""depth"": [0.2, 0.2, 0.2], ""width"": 4, ""bank"": 3, ""tree_free"": 5,
+                                            ""water_width"": 2, ""max_cut"": 3, ""ford"": { ""road"": ""ford-road"", ""grade"": 0.1 } } },
             ""knoll"": { ""wild-knoll-1"": { ""height"": 6, ""radius"": 16 } },
             ""forest"": { ""wild-forest"": { ""share"": 0.8 } },
             ""verge"": { ""road"": ""road"", ""bare"": 12, ""thin"": 25 },
@@ -29,7 +30,8 @@ namespace Tests.EditMode
         {
             ["wild-scarp"] = JObject.Parse(@"{ ""points"": [[100, -100], [100, 100]] }"),
             ["wild-tooth"] = JObject.Parse(@"{ ""x"": 110, ""z"": 50 }"),
-            ["wild-wash"] = JObject.Parse(@"{ ""points"": [[0, 200], [80, 200]] }"),
+            ["wild-stream"] = JObject.Parse(@"{ ""points"": [[0, 200], [40, 200], [80, 200]] }"),
+            ["ford-road"] = JObject.Parse(@"{ ""points"": [[60, 100], [60, 300]] }"),
             ["wild-knoll-1"] = JObject.Parse(@"{ ""x"": 0, ""z"": -200 }"),
             ["wild-forest"] = JObject.Parse(@"{ ""x"": -100, ""z"": 0, ""w"": 50, ""d"": 50 }"),
             ["wild-hollow"] = JObject.Parse(@"{ ""x"": -100, ""z"": 10 }"),
@@ -79,12 +81,94 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void Wash_CutsItsDepth_ButNotAcrossARoad()
+        public void Stream_SetsItsBed_AndEasesItsBanks()
         {
             Area1WildsRules rules = Read();
-            Assert.AreEqual(5f - 2.5f, rules.Height(new Vector2(40f, 200f), 5f, FAR), 1e-3f);
-            Assert.AreEqual(5f, rules.Height(new Vector2(40f, 200f), 5f, 2f), 1e-3f, "level where a road crosses");
-            Assert.AreEqual(5f, rules.Height(new Vector2(40f, 210f), 5f, FAR), 1e-3f, "outside its width");
+            Assert.AreEqual(2f, rules.Height(new Vector2(40f, 200f), 4f, FAR), 1e-3f, "cut down to the bed");
+            Assert.AreEqual(2.5f, rules.Height(new Vector2(20f, 201f), 4f, FAR), 1e-3f, "bed lerped between points");
+            Assert.AreEqual(2f, rules.Height(new Vector2(40f, 200f), 1.5f, FAR), 1e-3f, "a dip inside the bed is filled to it");
+            float bank = rules.Height(new Vector2(40f, 203.5f), 4f, FAR);
+            Assert.That(bank, Is.GreaterThan(2f).And.LessThan(4f), "the bank");
+            Assert.AreEqual(4f, rules.Height(new Vector2(40f, 205.1f), 4f, FAR), 1e-3f, "past the bank the ground is untouched");
+        }
+
+        [Test]
+        public void Stream_LeavesAFaceAlone_StopsBehindItsStart_AndRunsOutPastItsEnd()
+        {
+            Area1WildsRules rules = Read();
+            Assert.AreEqual(12f, rules.Height(new Vector2(40f, 200f), 12f, FAR), 1e-3f, "ground far above the bed is a face");
+            Assert.AreEqual(4f, rules.Height(new Vector2(-1f, 200f), 4f, FAR), 1e-3f, "behind the first point");
+            Assert.AreEqual(1f, rules.Height(new Vector2(81f, 200f), 4f, FAR), 1e-3f, "just past the last point the bed runs on: no sill");
+            float cap = rules.Height(new Vector2(83.5f, 200f), 4f, FAR);
+            Assert.That(cap, Is.GreaterThan(1f).And.LessThan(4f), "and eases out round its end");
+            Assert.AreEqual(4f, rules.Height(new Vector2(86f, 200f), 4f, FAR), 1e-3f, "past the bank the ground is untouched");
+            Assert.AreEqual(-3f, rules.Height(new Vector2(81f, 200f), -3f, FAR), 1e-3f, "past the end it never fills (a lake bottom)");
+        }
+
+        [Test]
+        public void Read_WarnsWhenTheShellMouthFloorMissesTheStreamBed()
+        {
+            var warnings = new List<string>();
+            JObject file = JObject.Parse(WILDS);
+            file["cave"]["shell"] = JObject.Parse(@"{ ""fbx"": ""x.fbx"", ""half_width"": 2, ""mouth_floor"": 7 }");
+            file["cave"]["block"] = JObject.Parse(@"{ ""width"": 6, ""front"": 2 }");
+            Dictionary<string, JObject> features = Features();
+            features["wild-stream"] = JObject.Parse(@"{ ""points"": [[98, 0], [90, 10], [80, 20]] }");
+            Assert.IsTrue(Area1WildsRules.TryRead(features, file.ToString(), out _, out string problem, warnings), problem);
+            Assert.That(warnings, Has.Some.Contains("mouth_floor"));
+        }
+
+        [Test]
+        public void Stream_FordRoad_EasesDownToTheBed_NoSteeperThanItsGrade()
+        {
+            Area1WildsRules rules = Read();
+            float bed = 1.5f;   // bed at x 60
+            Assert.AreEqual(bed, rules.Height(new Vector2(60f, 200f), 2.5f, 0f), 1e-3f, "the road meets the bed");
+            Assert.Less(rules.Height(new Vector2(60f, 208f), 2.5f, 0f), 2.5f, "the ramp reaches past the stream's own banks");
+            Assert.AreEqual(2.5f, rules.Height(new Vector2(70f, 208f), 2.5f, FAR), 1e-3f, "but only near the road");
+            float steepest = 0f, last = rules.Height(new Vector2(60f, 200f), 2.5f, 0f);
+            for (float z = 200.5f; z < 230f; z += 0.5f)
+            {
+                float h = rules.Height(new Vector2(60f, z), 2.5f, 0f);
+                steepest = Mathf.Max(steepest, Mathf.Abs(h - last) / 0.5f);
+                last = h;
+            }
+            Assert.LessOrEqual(steepest, 0.1f + 1e-3f);
+        }
+
+        [Test]
+        public void Stream_KeepsTreesOffItsBand_AndPaintsItsBed()
+        {
+            Area1WildsRules rules = Read();
+            Assert.IsTrue(rules.TreeFree(new Vector2(20f, 209f)), "inside bed + bank + tree_free");
+            Assert.IsFalse(rules.TreeFree(new Vector2(20f, 211f)));
+            Assert.AreEqual(1f, rules.StreamPaint(new Vector2(40f, 200f)).bed, 1e-3f);
+            Assert.AreEqual(0f, rules.StreamPaint(new Vector2(40f, 210f)).bank, 1e-3f);
+        }
+
+        [Test]
+        public void Stream_NeverCutsTheRockRoundTheCavePassage()
+        {
+            // The stream leaves the mouth (98, 0) heading west; the passage runs east into the scarp from there.
+            Dictionary<string, JObject> features = Features();
+            features["wild-stream"] = JObject.Parse(@"{ ""points"": [[98, 0], [90, 10], [80, 20]] }");
+            string json = WILDS.Replace(@"""bed"": [3, 2, 1]", @"""bed"": [7, 6, 5]");
+            Assert.IsTrue(Area1WildsRules.TryRead(features, json, out Area1WildsRules rules, out string problem, null), problem);
+            features.Remove("wild-stream");
+            Assert.IsTrue(Area1WildsRules.TryRead(features, json, out Area1WildsRules bare, out problem, null), problem);
+
+            Assert.Less(rules.Height(new Vector2(97f, 1f), 1f, FAR), bare.Height(new Vector2(97f, 1f), 1f, FAR), "in front of the mouth it cuts");
+            Assert.AreEqual(bare.Height(new Vector2(99f, 2f), 1f, FAR), rules.Height(new Vector2(99f, 2f), 1f, FAR), 1e-4f, "beside the passage it does not");
+        }
+
+        [Test]
+        public void Read_SkipsAStreamWithTheWrongNumberOfBeds_AndSaysSo()
+        {
+            var warnings = new List<string>();
+            string json = WILDS.Replace(@"""bed"": [3, 2, 1]", @"""bed"": [3, 1]");
+            Assert.IsTrue(Area1WildsRules.TryRead(Features(), json, out Area1WildsRules rules, out _, warnings));
+            Assert.AreEqual(0, rules.Streams.Count);
+            Assert.That(warnings, Has.Some.Contains("wild-stream"));
         }
 
         [Test]

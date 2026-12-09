@@ -9,8 +9,8 @@ using Math = Game.Editor.World.Area1TerrainMath;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// Pure rules for the Quarry Road Wilds (spec-area-1-design-quarry-road-wilds): the scarp, the Tooth, the wash, the
-    /// knolls, the ground noise, the forest and the cave's terrain holes. Positions and lines come from the
+    /// Pure rules for the Quarry Road Wilds (spec-area-1-design-quarry-road-wilds): the scarp, the Tooth, the cave stream
+    /// (spec-area-1-design-cave-stream), the knolls, the ground noise, the forest and the cave's terrain holes. Positions and lines come from the
     /// <c>wild-*</c> features of layout.json; the numbers the planner would drop come from wilds.json, keyed by feature id.
     /// Every shape is an offset over the ground the terrain tool has already built, so two runs give the same result.
     /// </summary>
@@ -25,16 +25,78 @@ namespace Game.Editor.World
         private const float MOUTH_HOLE = 1.2f;   // how far into the face the mouth's hole reaches
         public const float CHIMNEY_HOLE = 4f;
         private const float HOLE_MARGIN = 0.7f;  // the last metres of the chimney's ramp are open to the sky
+        private const float CUT_FADE = 1.5f;     // a stream's cut fades out over this much height past its max_cut
+        private const float FORD_FADE = 7f;      // metres from the ford road's line over which its long ramps end
+        private const float FORD_SMOOTH = 1.5f;  // a smoothstep's steepest grade over its mean
+        private const float CAVE_ROCK = 1.5f;    // rock kept round the cave's passage, past its half width, that no stream cuts
 
         public sealed class Scarp { public string Id; public Vector2[] Line; public float Foot, Top, Crest, Blend; public Vector2 Low; }
         public sealed class Crag { public string Id; public Vector2 At; public float Height, Radius; }
-        public sealed class Wash { public string Id; public Vector2[] Line; public float Depth, Width, RoadBlend; }
+
+        /// <summary>
+        /// A walkable stream (wilds.json → stream): an absolute bed height and a water depth at each line point. The bed is
+        /// set after the scarp and the crags, eased into the ground over <see cref="Bank"/> metres, and never cut more than
+        /// <see cref="MaxCut"/> into higher ground, so it runs along a rock face's foot without eating the face. Where it
+        /// crosses <see cref="FordRoad"/> the road eases down to the bed at <see cref="FordGrade"/>.
+        /// </summary>
+        public sealed class Stream
+        {
+            public string Id;
+            public Vector2[] Line;
+            public float[] Bed, Depth;
+            public float Width, Bank, TreeFree, WaterWidth, MaxCut, FordGrade, FordRoadWidth;
+            public Vector2[] FordRoad;
+
+            /// <summary>Distance to the line, the metres along it of the nearest point, and whether that point lies past an end.</summary>
+            public float Distance(Vector2 p, out float along, out bool pastEnd)
+            {
+                float best = float.PositiveInfinity, walked = 0f;
+                along = 0f;
+                pastEnd = false;
+                for (int i = 1; i < Line.Length; i++)
+                {
+                    Vector2 a = Line[i - 1], ab = Line[i] - a;
+                    float length = ab.magnitude;
+                    if (length <= 0f) continue;
+                    float raw = Vector2.Dot(p - a, ab) / (length * length), t = Mathf.Clamp01(raw);
+                    float d = Vector2.Distance(p, a + ab * t);
+                    if (d < best)
+                    {
+                        best = d;
+                        along = walked + t * length;
+                        pastEnd = (i == 1 && raw < 0f) || (i == Line.Length - 1 && raw > 1f);
+                    }
+                    walked += length;
+                }
+                return best;
+            }
+
+            public float BedAt(float along) => At(Bed, along);
+            public float SurfaceAt(float along) => At(Bed, along) + At(Depth, along);
+
+            private float At(float[] values, float along)
+            {
+                float walked = 0f;
+                for (int i = 1; i < Line.Length; i++)
+                {
+                    float length = Vector2.Distance(Line[i - 1], Line[i]);
+                    if (along <= walked + length || i == Line.Length - 1)
+                        return Mathf.Lerp(values[i - 1], values[i], length > 0f ? Mathf.Clamp01((along - walked) / length) : 0f);
+                    walked += length;
+                }
+                return values[0];
+            }
+        }
         public sealed class Box { public float X, Z, W, D, H, Floor; }
 
         /// <summary>The cave under the scarp, in world metres (see wilds.json → cave).</summary>
         public sealed class Cave
         {
             public float MouthWidth, MouthHeight, TunnelHeight, ChimneyWidth;
+            public float PassageHalf;   // half the natural passage's width (the shell's, else the mouth's)
+            public string ShellFbx;     // the stream-carved shell (null: the box tunnel and chamber)
+            public float ShellMouthFloor;
+            public float BlockWidth, BlockFront;   // the ancient block in the chamber's north wall (0: none)
             public Vector2[] Tunnel;
             public Box Chamber, Ledge;
             public Vector2[] Chimney;   // from the ledge room's wall to the exit on the scarp top
@@ -46,7 +108,7 @@ namespace Game.Editor.World
         public readonly List<Scarp> Scarps = new List<Scarp>();
         public readonly List<Crag> Crags = new List<Crag>();
         public readonly List<Crag> Knolls = new List<Crag>();
-        public readonly List<Wash> Washes = new List<Wash>();
+        public readonly List<Stream> Streams = new List<Stream>();
         public readonly List<(Vector2 center, Vector2 size, float share)> Forests = new List<(Vector2, Vector2, float)>();
         public readonly List<(Vector2[] line, float half)> Corridors = new List<(Vector2[], float)>();
         public readonly List<(Vector2 center, float radius)> Clearings = new List<(Vector2, float)>();
@@ -87,10 +149,28 @@ namespace Game.Editor.World
                     if (!Point(features, id, out Vector2 at)) { warnings?.Add($"knoll '{id}' has no point feature"); continue; }
                     r.Knolls.Add(new Crag { Id = id, At = at, Height = F(n, "height"), Radius = F(n, "radius") });
                 }
-                foreach ((string id, JObject n) in Entries(file, "wash"))
+                foreach ((string id, JObject n) in Entries(file, "stream"))
                 {
-                    if (!Line(features, id, out Vector2[] line)) { warnings?.Add($"wash '{id}' has no line feature"); continue; }
-                    r.Washes.Add(new Wash { Id = id, Line = line, Depth = F(n, "depth"), Width = F(n, "width"), RoadBlend = F(n, "road_blend") });
+                    if (!Line(features, id, out Vector2[] line)) { warnings?.Add($"stream '{id}' has no line feature"); continue; }
+                    float[] bed = Numbers(n, "bed"), depth = Numbers(n, "depth");
+                    if (bed.Length != line.Length || depth.Length != line.Length)
+                    { warnings?.Add($"stream '{id}' needs one bed and one depth per line point ({line.Length})"); continue; }
+                    var stream = new Stream
+                    {
+                        Id = id, Line = line, Bed = bed, Depth = depth, Width = F(n, "width"), Bank = F(n, "bank"), TreeFree = F(n, "tree_free"),
+                        WaterWidth = F(n, "water_width"), MaxCut = F(n, "max_cut"),
+                    };
+                    if (n["ford"] is JObject ford)
+                    {
+                        if (Line(features, (string)ford["road"], out Vector2[] road))
+                        {
+                            stream.FordRoad = road;
+                            stream.FordGrade = F(ford, "grade");
+                            stream.FordRoadWidth = features[(string)ford["road"]]["width"] is JToken w && w.Type != JTokenType.Null ? (float)w : 4f;
+                        }
+                        else warnings?.Add($"stream '{id}': ford road '{(string)ford["road"]}' has no line feature");
+                    }
+                    r.Streams.Add(stream);
                 }
                 foreach ((string id, JObject n) in Entries(file, "forest"))
                 {
@@ -125,9 +205,18 @@ namespace Game.Editor.World
             }
             catch (Exception e) { problem = $"{FILE}: {e.Message}"; return false; }
 
+            // The shell's floor at the mouth meets the stream's first bed, or the mouth shows a lip the walk snags on.
+            if (r.TheCave?.ShellFbx != null)
+            {
+                if (r.TheCave.BlockFront <= 0f) warnings?.Add("cave: a shell needs a block (the shell opens its vault only over the block, so without one the slot is shut)");
+                foreach (Stream st in r.Streams)
+                    if (r.TheCave.Tunnel.Length > 0 && Vector2.Distance(st.Line[0], r.TheCave.Tunnel[0]) < 0.5f && Mathf.Abs(st.Bed[0] - r.TheCave.ShellMouthFloor) > 0.05f)
+                        warnings?.Add($"cave: shell mouth_floor {r.TheCave.ShellMouthFloor} differs from stream '{st.Id}' first bed {st.Bed[0]}");
+            }
+
             foreach (string id in features.Keys.Where(id => id.StartsWith("wild-scarp", StringComparison.Ordinal) || id.StartsWith("wild-knoll", StringComparison.Ordinal)
-                                                            || id.StartsWith("wild-wash", StringComparison.Ordinal) || id == "wild-tooth"))
-                if (r.Scarps.All(s => s.Id != id) && r.Knolls.All(k => k.Id != id) && r.Washes.All(w => w.Id != id) && r.Crags.All(c => c.Id != id))
+                                                            || id.StartsWith("wild-stream", StringComparison.Ordinal) || id == "wild-tooth"))
+                if (r.Scarps.All(s => s.Id != id) && r.Knolls.All(k => k.Id != id) && r.Streams.All(w => w.Id != id) && r.Crags.All(c => c.Id != id))
                     warnings?.Add($"feature '{id}' has no numbers in {FILE}");
 
             rules = r;
@@ -177,15 +266,6 @@ namespace Game.Editor.World
                 if (d < k.Radius) h += k.Height * (1f - Math.Ramp(d, 0f, k.Radius)) * offRoad;
             }
 
-            foreach (Wash w in Washes)
-            {
-                float d = Math.PolylineDistance(p, w.Line, out _);
-                float half = w.Width * 0.5f + 1.5f;
-                if (d >= half) continue;
-                float along = Along(p, w.Line);
-                h -= w.Depth * (1f - Math.Ramp(d, w.Width * 0.2f, half)) * Math.Ramp(roadDistance, 3f, 3f + w.RoadBlend) * Math.Ramp(along, 0f, 0.1f);
-            }
-
             foreach (Scarp s in Scarps)
             {
                 float d = Signed(p, s, out float along);
@@ -203,7 +283,58 @@ namespace Game.Editor.World
                 float d = Vector2.Distance(p, c.At);
                 if (d < c.Radius) h += c.Height * (1f - Math.Ramp(d, c.Radius * 0.3f, c.Radius));
             }
+
+            if (Streams.Count > 0 && !InCaveRock(p))
+                foreach (Stream st in Streams) h = StreamHeight(st, p, h);
             return h;
+        }
+
+        /// <summary>True in the rock round the cave's passage (not in front of the mouth): no stream cuts it, or the shell would show.</summary>
+        private bool InCaveRock(Vector2 p)
+        {
+            if (TheCave?.Tunnel == null || TheCave.Tunnel.Length < 2) return false;
+            Vector2 mouth = TheCave.Tunnel[0], into = (TheCave.Tunnel[1] - mouth).normalized;
+            return Vector2.Dot(p - mouth, into) > 0f && Math.PolylineDistance(p, TheCave.Tunnel, out _) < TheCave.PassageHalf + CAVE_ROCK;
+        }
+
+        /// <summary>The ground once <paramref name="st"/>'s bed is cut into <paramref name="h"/>.</summary>
+        private static float StreamHeight(Stream st, Vector2 p, float h)
+        {
+            float d = st.Distance(p, out float along, out bool past);
+            // Behind the first point (the cave's face) nothing is cut. Past the last the bed runs out round its end point
+            // and only cuts, never fills: it opens into the lake instead of stopping at a sill or building a spit into it.
+            bool pastLast = past && along > 0f;
+            if (past && !pastLast) return h;
+            float half = st.Width * 0.5f, bed = st.BedAt(along), run = st.Bank;
+            if (st.FordRoad != null && st.FordGrade > 0f)
+            {
+                // On the ford road the banks stretch into ramps no steeper than the grade (a smoothstep's middle is 1.5 times
+                // its mean slope); off the road they ease back to the stream's own banks.
+                float ford = 1f - Math.Ramp(Math.PolylineDistance(p, st.FordRoad, out _), 2f, 2f + FORD_FADE);
+                if (ford > 0f) run = Mathf.Lerp(run, Mathf.Max(run, FORD_SMOOTH * Mathf.Abs(h - bed) / st.FordGrade), ford);
+            }
+            if (d >= half + run) return h;
+            float shaped = Mathf.Lerp(bed, h, Math.Ramp(d, half, half + run));
+            // Ground far above the bed (a rock face) is left alone; the cut fades out instead of stopping at a step.
+            float reach = 1f - Math.Ramp(h - bed, st.MaxCut, st.MaxCut + CUT_FADE);
+            float result = Mathf.Lerp(h, shaped, reach);
+            return pastLast ? Mathf.Min(h, result) : result;
+        }
+
+        /// <summary>Paint shares at <paramref name="p"/>: the stream's bed (stony) and its banks (wet mud).</summary>
+        public (float bed, float bank) StreamPaint(Vector2 p)
+        {
+            float bed = 0f, bank = 0f;
+            if (InCaveRock(p)) return (0f, 0f);   // the face over the passage is not cut, so not painted either
+            foreach (Stream st in Streams)
+            {
+                float d = st.Distance(p, out _, out bool past);
+                if (past) continue;
+                float half = st.Width * 0.5f;
+                bed = Mathf.Max(bed, 1f - Math.Ramp(d, half - 0.5f, half + 0.5f));
+                bank = Mathf.Max(bank, 1f - Math.Ramp(d, half + st.Bank * 0.5f, half + st.Bank + 1f));
+            }
+            return (bed, bank);
         }
 
         /// <summary>True where no tree may grow: the road's bare verge, sight corridors and clearings.</summary>
@@ -214,6 +345,8 @@ namespace Game.Editor.World
                 if (Math.PolylineDistance(p, line, out _) < half) return true;
             foreach ((Vector2 center, float radius) in Clearings)
                 if (Vector2.Distance(p, center) < radius) return true;
+            foreach (Stream st in Streams)
+                if (st.Distance(p, out _, out bool past) < st.Width * 0.5f + st.Bank + st.TreeFree && !past) return true;
             foreach (Crag c in Crags)
                 if (Vector2.Distance(p, c.At) < c.Radius) return true;
             return false;
@@ -297,23 +430,6 @@ namespace Game.Editor.World
             return best * sign;
         }
 
-        /// <summary>0..1 along the whole line, at the point nearest to <paramref name="p"/>.</summary>
-        private static float Along(Vector2 p, Vector2[] line)
-        {
-            float best = float.PositiveInfinity, total = 0f, at = 0f, walked = 0f;
-            for (int i = 1; i < line.Length; i++) total += Vector2.Distance(line[i - 1], line[i]);
-            for (int i = 1; i < line.Length; i++)
-            {
-                Vector2 a = line[i - 1], ab = line[i] - a;
-                float length = ab.magnitude;
-                float t = length > 0f ? Mathf.Clamp01(Vector2.Dot(p - a, ab) / (length * length)) : 0f;
-                float d = Vector2.Distance(p, a + ab * t);
-                if (d < best) { best = d; at = walked + t * length; }
-                walked += length;
-            }
-            return total > 0f ? at / total : 0f;
-        }
-
         private static Vector2 Facing(string face)
         {
             switch (face)
@@ -331,12 +447,18 @@ namespace Game.Editor.World
             Box ReadBox(JObject b) => new Box { X = F(b, "x"), Z = F(b, "z"), W = F(b, "w"), D = F(b, "d"), H = F(b, "h"), Floor = F(b, "floor") };
             Vector2 V(JToken t) => new Vector2((float)t[0], (float)t[1]);
             var chimney = (JObject)n["chimney"];
+            float mouthWidth = F((JObject)n["mouth"], "width");
             return new Cave
             {
-                MouthWidth = F((JObject)n["mouth"], "width"), MouthHeight = F((JObject)n["mouth"], "height"),
+                PassageHalf = n["shell"] is JObject shell ? F(shell, "half_width") : mouthWidth * 0.5f,
+                MouthWidth = mouthWidth, MouthHeight = F((JObject)n["mouth"], "height"),
                 Tunnel = ((JArray)n["tunnel"]).Select(V).ToArray(), TunnelHeight = F(n, "tunnel_height"),
                 Chamber = ReadBox((JObject)n["chamber"]), Ledge = ReadBox((JObject)n["ledge"]),
                 Chimney = ((JArray)chimney["path"]).Select(V).ToArray(), ChimneyWidth = F(chimney, "width"),
+                ShellFbx = n["shell"] is JObject s1 ? (string)s1["fbx"] : null,
+                ShellMouthFloor = n["shell"] is JObject s2 ? F(s2, "mouth_floor") : 0f,
+                BlockWidth = n["block"] is JObject b1 ? F(b1, "width") : 0f,
+                BlockFront = n["block"] is JObject b2 ? F(b2, "front") : 0f,
             };
         }
 
@@ -345,6 +467,13 @@ namespace Game.Editor.World
             if (!(file[block] is JObject o)) yield break;
             foreach (JProperty p in o.Properties())
                 if (!p.Name.StartsWith("_", StringComparison.Ordinal) && p.Value is JObject numbers) yield return (p.Name, numbers);
+        }
+
+        private static float[] Numbers(JObject n, string key)
+        {
+            if (!(n?[key] is JArray a) || a.Any(t => t.Type != JTokenType.Float && t.Type != JTokenType.Integer))
+                throw new FormatException($"'{key}' must be a list of numbers");
+            return a.Select(t => (float)t).ToArray();
         }
 
         private static float F(JObject n, string key)

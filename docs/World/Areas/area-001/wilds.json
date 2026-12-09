@@ -18,12 +18,48 @@
       "_about": "A rock stack: height above the ground under it, radius of its base."
     }
   },
-  "wash": {
-    "wild-wash": {
-      "depth": 1.8,
-      "width": 8,
-      "road_blend": 10,
-      "_about": "depth at the middle, width bank to bank; the depth falls to 0 within road_blend metres of a carved road."
+  "stream": {
+    "wild-stream": {
+      "bed": [
+        7.6,
+        7.55,
+        7.4,
+        7.1,
+        0.3,
+        0.3,
+        -0.1,
+        -0.7,
+        -0.3,
+        -0.3,
+        -0.7,
+        -1.0,
+        -1.9
+      ],
+      "depth": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.55,
+        0.2,
+        0.2,
+        0.6,
+        0.2,
+        0.15,
+        0.2,
+        0.2,
+        0.1
+      ],
+      "width": 5,
+      "bank": 3,
+      "tree_free": 5,
+      "water_width": 2.5,
+      "max_cut": 3,
+      "ford": {
+        "road": "quarry-road",
+        "grade": 0.1
+      },
+      "_about": "bed: absolute ground height of the bed at each line point (world y), set after the scarp and crags; depth: water over the bed there (surface = bed + depth, never rising downstream; visual only, swimming starts at 1.3 m); width: bed width; bank: metres over which the bed eases into the ground beside it; tree_free: metres past the bank kept clear; water_width: water ribbon width in the runs (pools at depth >= 0.4 fill the bed); max_cut: the bed never cuts more than this into higher ground (it fades out over 1.5 m more), so it runs along the scarp's foot without eating the face or the rock over the cave mouth; ford: where the stream crosses that road, the road eases down to the bed at this grade. The cut never reaches the cave's rock: points within the tunnel's half width + 1.5 m of its line (behind the mouth) are left alone."
     }
   },
   "knoll": {
@@ -68,10 +104,10 @@
     "wild-tooth": 12
   },
   "cave": {
-    "_about": "Graybox cave under the scarp top, in world metres. Terrain holes at the mouth and the chimney exit only.",
+    "_about": "Cave under the scarp, in world metres (spec-area-1-design-cave-stream). The natural lower part (tunnel, chamber) is the Blender shell (shell: Art/Environment/Cave/Source~/build_cave_shell.py reads this block); without its FBX, Sites builds the old box tunnel and chamber. The ancient upper part is tool-built: a block standing out of the chamber's north wall (block), the slot through it (ledge: x, floor, w = slot width, h = slot height), then the chimney ramp to the exit at the Tooth's foot. Terrain holes at the mouth and the chimney exit only.",
     "mouth": {
-      "width": 3,
-      "height": 2.2
+      "width": 4,
+      "height": 3
     },
     "tunnel": [
       [
@@ -87,22 +123,27 @@
         -108.5
       ]
     ],
-    "tunnel_height": 2.5,
+    "tunnel_height": 3.0,
     "chamber": {
       "x": 137,
       "z": -106,
       "w": 12,
       "d": 10,
-      "h": 7,
+      "h": 7.5,
       "floor": 9
     },
     "ledge": {
       "x": 136.5,
       "z": -99,
-      "w": 5,
+      "w": 2.4,
       "d": 4,
-      "h": 3,
+      "h": 5,
       "floor": 13
+    },
+    "block": {
+      "width": 6,
+      "front": 2.5,
+      "_about": "The ancient block: width across x, centred on the ledge; front = metres it stands out of the chamber's north wall (chamber z + d/2) into the chamber. The slot runs through it from its front face to the chimney."
     },
     "chimney": {
       "path": [
@@ -120,6 +161,100 @@
         ]
       ],
       "width": 2.4
+    },
+    "shell": {
+      "fbx": "Assets/_Game/Art/Environment/Cave/CaveShell.fbx",
+      "mouth_floor": 7.6,
+      "half_width": 2.2,
+      "heights": [
+        3.0,
+        3.4,
+        3.8
+      ],
+      "chamber_height": 7.5,
+      "edge_run": [
+        2.5,
+        4.0
+      ],
+      "outline": [
+        [
+          130.6,
+          -110.6
+        ],
+        [
+          133,
+          -112.6
+        ],
+        [
+          138,
+          -113
+        ],
+        [
+          142.5,
+          -111.5
+        ],
+        [
+          144.6,
+          -107.5
+        ],
+        [
+          144,
+          -103.5
+        ],
+        [
+          141.5,
+          -100.6
+        ],
+        [
+          131.5,
+          -100.6
+        ],
+        [
+          130.4,
+          -104.5
+        ]
+      ],
+      "channel": {
+        "line": [
+          [
+            141,
+            -107
+          ],
+          [
+            137,
+            -109.8
+          ],
+          [
+            131.7,
+            -109.6
+          ],
+          [
+            126.7,
+            -113.1
+          ],
+          [
+            122.5,
+            -113
+          ],
+          [
+            119,
+            -111.4
+          ]
+        ],
+        "width": 1.2,
+        "depth": 0.3,
+        "water": 0.2
+      },
+      "pool": {
+        "x": 141,
+        "z": -107,
+        "radius": 2.2,
+        "depth": 0.8
+      },
+      "noise": 0.3,
+      "seed": 7,
+      "cell": 0.3,
+      "_about": "Natural stream-carved shell. Walk floor from mouth_floor at the mouth (x 119.5) to the chamber floor along the tunnel; the passage is 2 x half_width wide, its vault heights per tunnel point; the chamber is the outline polygon, its vault chamber_height; the vault rises from the floor at the edge over edge_run m (tunnel, chamber). The channel is cut depth m into the floor along its line (water: depth of the visual water in it), the spring pool depth m at its centre. noise: vault roughness in m."
     }
   },
   "corridors": {

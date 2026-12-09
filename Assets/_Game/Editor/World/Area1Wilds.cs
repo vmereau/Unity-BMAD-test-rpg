@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using Game.Core;
 using Newtonsoft.Json.Linq;
 using Unity.AI.Navigation;
+using UnityEditor;
 using UnityEngine;
 
 namespace Game.Editor.World
@@ -21,6 +23,18 @@ namespace Game.Editor.World
         private const int SEED = 4117;
         private const float LINK_OUT = 2f;      // a NavMesh link starts this far outside an opening
         private const float LINK_IN = 3f;       // and ends this far inside the mouth
+        private const float SHELL_BITE = 0.5f;  // the ancient block runs this far past the chamber's north wall, into the rock
+        private const float STEP_SPACING = 0.9f;
+        private const float EXIT_BLOCK = 1.6f;  // width of the cut blocks either side of the chimney's open top
+        private const float EXIT_RISE = 0.5f;   // how far their tops stand out of the ground at their middle
+        private const string TAG = "[Area1Wilds]";
+        private const string FOOTBRIDGE_FEATURE = "wild-footbridge";
+        private const float FOOTBRIDGE_LENGTH = 9f;
+        private const float DECK_STEP = 0.25f;      // the deck's top over the bed, under the controller's 0.3 m step
+        private const float ROCK_RADIUS = 3.25f;    // the low rock mesh's half width at scale 1
+        private const float WATER_OVERLAP = 0.8f;   // ribbons run past their ends so the bends leave no gap
+        private const float FALLS_DROP = 2f;
+        private const float POOL_DEPTH = 0.4f;  // water this deep fills the stream's bed (wilds.json stream _about)        // a bed drop past this between two points is the falls
 
         // ------------------------------------------------------------------------------------ cave
 
@@ -38,19 +52,145 @@ namespace Game.Editor.World
             return problem == null;
         }
 
-        internal static void BuildCave(Area1WildsRules rules, Terrain terrain, Material stone, GameObject rockLow, Transform root)
+        internal static void BuildCave(Area1WildsRules rules, Terrain terrain, Material stone, Material caveRock, Material ancient, Material water,
+            Material timber, GameObject rockLow, Transform root)
         {
             Area1WildsRules.Cave cave = rules.TheCave;
             Vector2 mouth = cave.Tunnel[0];
             float mouthGround = Area1BlockoutBuilder.Ground(terrain, mouth - (cave.Tunnel[1] - mouth).normalized);
             root.position = new Vector3(mouth.x, mouthGround, mouth.y);
-
             Area1WildsRules.Box c = cave.Chamber, l = cave.Ledge;
-            float roof = Mathf.Max(c.Floor + c.H, l.Floor + l.H);
-
-            // Tunnel: from the mouth at the scarp's foot, bending, up to the chamber's floor.
             float total = 0f;
             for (int i = 1; i < cave.Tunnel.Length; i++) total += Vector2.Distance(cave.Tunnel[i - 1], cave.Tunnel[i]);
+
+            // The natural part: the stream-carved shell, or the old box tunnel and chamber when its model is missing.
+            GameObject model = string.IsNullOrEmpty(cave.ShellFbx) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(cave.ShellFbx);
+            float mouthFloor = mouthGround;
+            if (model != null)
+            {
+                PlaceShell(model, mouth, caveRock, water, root);
+                mouthFloor = cave.ShellMouthFloor;
+            }
+            else
+            {
+                GameLog.Warn(TAG, $"cave shell '{cave.ShellFbx}' not found (run its Blender script): built the box tunnel and chamber instead.");
+                BuildBoxCave(cave, mouthGround, total, stone, root);
+            }
+            BuildAncient(cave, terrain, ancient, timber, root);
+
+            // A bake collects the terrain without its holes, so the NavMesh stops at the face and at the chimney's top:
+            // one link carries agents through each opening.
+            Vector2 inward = (cave.Tunnel[1] - mouth).normalized;
+            float mouthLink = (model != null ? cave.MouthWidth : TUNNEL_WIDTH) - 1f;   // the box tunnel is narrower than the shell's mouth
+            Link(root, At(mouth - inward * LINK_OUT, mouthGround), At(mouth + inward * LINK_IN, Mathf.Lerp(mouthFloor, c.Floor, LINK_IN / total)), mouthLink);
+            Vector2[] chimney = cave.Chimney;
+            Vector2 down = cave.ChimneyDown;
+            int last = chimney.Length - 1;
+            float exitGround = Area1BlockoutBuilder.Ground(terrain, cave.ChimneyExit - down * 1.5f);
+            float rampRun = Vector2.Distance(chimney[last - 1], cave.ChimneyExit), linkDown = Mathf.Min(rampRun - 1f, Area1WildsRules.CHIMNEY_HOLE + 2.5f);
+            Link(root, At(cave.ChimneyExit - down * LINK_OUT, exitGround), At(cave.ChimneyExit + down * linkDown, Mathf.Lerp(exitGround, l.Floor, linkDown / rampRun)),
+                cave.ChimneyWidth - 0.8f);
+
+            // Rocks round the mouth, so the opening reads as a crack between boulders, and one over the chimney's roofed stretch.
+            var random = new System.Random(SEED);
+            float Spin() => (float)random.NextDouble() * 360f;
+            Vector2 into = inward, side = new Vector2(-into.y, into.x);
+            int index = 0;
+            void Rock(Vector2 at, float lift, Vector3 scale)
+            {
+                // The stream leaves the mouth: no boulder stands in its band, or its walk is shut.
+                foreach (Area1WildsRules.Stream st in rules.Streams)
+                    if (st.Distance(at, out _, out bool past) < ROCK_RADIUS * scale.x + st.Width * 0.5f && !past) return;
+                var position = new Vector3(at.x, Area1BlockoutBuilder.Ground(terrain, at) + lift, at.y);
+                Area1SitesBuilder.PlaceRock(rockLow, $"Rock_{index++:00}", root, position, Spin(), scale);
+            }
+            float spread = cave.MouthWidth * 0.5f - TUNNEL_WIDTH * 0.5f;   // the rocks stand back as far as the mouth widened
+            foreach (float s in new[] { -1f, 1f })
+            {
+                Rock(mouth + side * s * (4.8f + spread) - into * 0.6f, -0.5f, new Vector3(1.3f, 1.9f, 1.3f));
+                Rock(mouth + side * s * (7.5f + spread) - into * 1.8f, -0.4f, new Vector3(1.5f, 1.3f, 1.5f));
+                Rock(mouth + side * s * (4.2f + spread) - into * 4f, -0.3f, Vector3.one);
+            }
+            Rock(cave.ChimneyExit + down * 10f, -0.2f, Vector3.one);
+
+            // The hole in the face is taller than the passage: with the shell, each hole cell is filled from the vault up to
+            // its own ground, so the face closes round the arch and nothing stands out of it; without it, a block.
+            if (model != null)
+                FillMouth(terrain, cave, mouthFloor, caveRock, root);
+            else
+            {
+                Transform block = Area1BlockoutBuilder.Box("Mouth_Lintel", root, stone, At(mouth + into * 1.9f, mouthGround + cave.TunnelHeight + WALL * 0.5f + 2.25f),
+                    new Vector3(2.4f, 4.5f, TUNNEL_WIDTH + WALL * 2f));
+                block.rotation = Quaternion.LookRotation(new Vector3(-into.y, 0f, into.x), Vector3.up);
+            }
+        }
+
+        /// <summary>
+        /// Rock columns in the mouth's terrain hole cells: from over the shell's vault (a ray up from its floor) to the
+        /// highest corner of the cell's ground. A cell beside the shell is filled from under the ground.
+        /// </summary>
+        private static void FillMouth(Terrain terrain, Area1WildsRules.Cave cave, float floorY, Material rock, Transform root)
+        {
+            Transform shell = root.Find("Shell");
+            TerrainData data = terrain.terrainData;
+            Vector3 origin = terrain.transform.position;
+            float cell = data.size.x / data.holesResolution;
+            Vector2 mouth = cave.Tunnel[0];
+            int reach = Mathf.CeilToInt((cave.MouthWidth * 0.5f + 3f) / cell);
+            int cx = Mathf.FloorToInt((mouth.x - origin.x) / cell), cz = Mathf.FloorToInt((mouth.y - origin.z) / cell);
+            int x0 = Mathf.Max(0, cx - reach), z0 = Mathf.Max(0, cz - reach);
+            int w = Mathf.Min(data.holesResolution - x0, reach * 2 + 1), h = Mathf.Min(data.holesResolution - z0, reach * 2 + 1);
+            bool[,] solid = data.GetHoles(x0, z0, w, h);
+            Physics.SyncTransforms();
+            Transform fill = Group("Mouth_Fill", root);
+            int n = 0;
+            float Ground(float x, float z) => terrain.SampleHeight(new Vector3(x, 0f, z)) + origin.y;
+            for (int j = 0; j < h; j++)
+                for (int i = 0; i < w; i++)
+                {
+                    if (solid[j, i]) continue;
+                    float xa = origin.x + (x0 + i) * cell, za = origin.z + (z0 + j) * cell, xb = xa + cell, zb = za + cell;
+                    float top = Mathf.Max(Mathf.Max(Ground(xa, za), Ground(xb, za)), Mathf.Max(Ground(xa, zb), Ground(xb, zb)));
+                    float low = Mathf.Min(Mathf.Min(Ground(xa, za), Ground(xb, za)), Mathf.Min(Ground(xa, zb), Ground(xb, zb)));
+                    float bottom = float.MinValue;
+                    bool inShell = false;
+                    foreach (Vector2 f in new[] { new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.1f), new Vector2(0.1f, 0.9f), new Vector2(0.9f, 0.9f), new Vector2(0.5f, 0.5f) })
+                    {
+                        var from = new Vector3(Mathf.Lerp(xa, xb, f.x), floorY + 0.3f, Mathf.Lerp(za, zb, f.y));
+                        foreach (RaycastHit hit in Physics.RaycastAll(from, Vector3.up, 30f, ~0, QueryTriggerInteraction.Ignore))
+                            if (shell != null && hit.collider is MeshCollider && hit.collider.transform.IsChildOf(shell))   // not the mouth rocks
+                            {
+                                inShell = true;
+                                bottom = Mathf.Max(bottom, hit.point.y);
+                            }
+                    }
+                    if (!inShell) bottom = low - 1f;
+                    if (top - bottom < 0.05f) continue;
+                    Slab($"Fill_{n++:00}", fill, rock, xa, xb, bottom, top + 0.05f, za, zb);
+                }
+        }
+
+        /// <summary>The shell model at the mouth (its frame is world metres less the mouth's x and z), with a collider on the rock.</summary>
+        private static void PlaceShell(GameObject model, Vector2 mouth, Material caveRock, Material water, Transform root)
+        {
+            var shell = (GameObject)PrefabUtility.InstantiatePrefab(model, root);
+            shell.name = "Shell";
+            shell.transform.SetPositionAndRotation(new Vector3(mouth.x, 0f, mouth.y), Quaternion.identity);
+            foreach (MeshRenderer renderer in shell.GetComponentsInChildren<MeshRenderer>())
+            {
+                bool isWater = renderer.name == "Water";
+                renderer.sharedMaterial = isWater ? water : caveRock;
+                renderer.gameObject.isStatic = true;
+                if (isWater) renderer.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+                else renderer.gameObject.AddComponent<MeshCollider>().sharedMesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+            }
+        }
+
+        /// <summary>The old graybox: box tunnels from the mouth to the chamber, and a box chamber.</summary>
+        private static void BuildBoxCave(Area1WildsRules.Cave cave, float mouthGround, float total, Material stone, Transform root)
+        {
+            Area1WildsRules.Box c = cave.Chamber, l = cave.Ledge;
+            float roof = Mathf.Max(c.Floor + c.H, l.Floor + l.H);
             float walked = 0f;
             for (int i = 1; i < cave.Tunnel.Length; i++)
             {
@@ -60,8 +200,6 @@ namespace Game.Editor.World
                 Tube($"Tunnel_{i}", root, stone, At(cave.Tunnel[i - 1], from), At(cave.Tunnel[i], to), TUNNEL_WIDTH, cave.TunnelHeight,
                     i == 1 ? 0f : BEND, BEND, 0f, Turn(cave.Tunnel, i - 1), Turn(cave.Tunnel, i));
             }
-
-            // Chamber: the tunnel comes in through the west wall; the ledge room opens high in the north wall.
             Transform chamber = Group("Chamber", root);
             float west = c.X - c.W * 0.5f, east = c.X + c.W * 0.5f, south = c.Z - c.D * 0.5f, north = c.Z + c.D * 0.5f;
             Slab("Floor", chamber, stone, west - WALL, east + WALL, c.Floor - WALL, c.Floor, south - WALL, north + WALL);
@@ -73,24 +211,46 @@ namespace Game.Editor.World
             if (doorSouth > south) Slab("Wall_West_S", chamber, stone, west - WALL, west, c.Floor, roof, south, doorSouth);
             Slab("Wall_West_N", chamber, stone, west - WALL, west, c.Floor, roof, doorNorth, north);
             Slab("Wall_West_Header", chamber, stone, west - WALL, west, c.Floor + cave.TunnelHeight, roof, doorSouth, doorNorth);
-            float ledgeWest = l.X - l.W * 0.5f, ledgeEast = l.X + l.W * 0.5f, ledgeNorth = l.Z + l.D * 0.5f;
-            Slab("Wall_North_Low", chamber, stone, west - WALL, east + WALL, c.Floor, l.Floor, north, north + WALL);
-            Slab("Wall_North_W", chamber, stone, west - WALL, ledgeWest, l.Floor, roof, north, north + WALL);
-            Slab("Wall_North_E", chamber, stone, ledgeEast, east + WALL, l.Floor, roof, north, north + WALL);
+            // The north wall opens where the ancient slot runs through it (BuildAncient), or the ledge is cut off.
+            float slotW = Mathf.Clamp(l.X - l.W * 0.5f, west, east), slotE = Mathf.Clamp(l.X + l.W * 0.5f, west, east), slotTop = Mathf.Min(l.Floor + l.H, roof);
+            Slab("Wall_North_W", chamber, stone, west - WALL, slotW, c.Floor, roof, north, north + WALL);
+            Slab("Wall_North_E", chamber, stone, slotE, east + WALL, c.Floor, roof, north, north + WALL);
+            Slab("Wall_North_Low", chamber, stone, slotW, slotE, c.Floor, l.Floor, north, north + WALL);
+            if (roof > slotTop) Slab("Wall_North_High", chamber, stone, slotW, slotE, slotTop, roof, north, north + WALL);
+        }
 
-            // Ledge room: a balcony over the chamber. The drop is one way; the way in is the chimney.
+        /// <summary>
+        /// The ancient part: a cut block standing out of the chamber's north wall, the tall slot through it (its front edge
+        /// is the ledge the player drops from; its face under the ledge is upright, so no jump climbs it), then the
+        /// chimney: a level stub, the ramp with a rope and timber steps, and cut blocks either side of its open top.
+        /// </summary>
+        private static void BuildAncient(Area1WildsRules.Cave cave, Terrain terrain, Material ancient, Material timber, Transform root)
+        {
+            Area1WildsRules.Box c = cave.Chamber, l = cave.Ledge;
+            float north = c.Z + c.D * 0.5f, front = north - cave.BlockFront, back = north + SHELL_BITE;
+            float slotW = l.X - l.W * 0.5f, slotE = l.X + l.W * 0.5f, slotTop = l.Floor + l.H, slotEnd = l.Z + l.D * 0.5f;
+            float blockHalf = Mathf.Max(cave.BlockWidth, l.W + WALL * 2f) * 0.5f;
+
             Transform ledge = Group("Ledge", root);
-            Slab("Floor", ledge, stone, ledgeWest - WALL, ledgeEast + WALL, l.Floor - WALL, l.Floor, north + WALL, ledgeNorth + WALL);
-            Slab("Roof", ledge, stone, ledgeWest - WALL, ledgeEast + WALL, roof, roof + WALL, north + WALL, ledgeNorth + WALL);
-            Slab("Wall_West", ledge, stone, ledgeWest - WALL, ledgeWest, l.Floor, roof, north + WALL, ledgeNorth);
-            Slab("Wall_East", ledge, stone, ledgeEast, ledgeEast + WALL, l.Floor, roof, north + WALL, ledgeNorth);
-            float gapHalf = cave.ChimneyWidth * 0.5f + 0.8f;
-            Slab("Wall_North_W", ledge, stone, ledgeWest - WALL, cave.ChimneyFrom.x - gapHalf, l.Floor, roof, ledgeNorth, ledgeNorth + WALL);
-            Slab("Wall_North_E", ledge, stone, cave.ChimneyFrom.x + gapHalf, ledgeEast + WALL, l.Floor, roof, ledgeNorth, ledgeNorth + WALL);
-            Slab("Wall_North_Header", ledge, stone, cave.ChimneyFrom.x - gapHalf, cave.ChimneyFrom.x + gapHalf, l.Floor + cave.TunnelHeight, roof, ledgeNorth, ledgeNorth + WALL);
+            if (cave.BlockFront > 0f)
+            {
+                Slab("CutFace", ledge, ancient, l.X - blockHalf, l.X + blockHalf, c.Floor - WALL, l.Floor, front, back);
+                Slab("Block_W", ledge, ancient, l.X - blockHalf, slotW, l.Floor, slotTop + WALL, front, back);
+                Slab("Block_E", ledge, ancient, slotE, l.X + blockHalf, l.Floor, slotTop + WALL, front, back);
+                Slab("Block_Head", ledge, ancient, slotW, slotE, slotTop, slotTop + WALL, front, back);
+            }
+            else back = north;
+            Slab("Floor", ledge, ancient, slotW - WALL, slotE + WALL, l.Floor - WALL, l.Floor, back, slotEnd + WALL);
+            Slab("Roof", ledge, ancient, slotW - WALL, slotE + WALL, slotTop, slotTop + WALL, back, slotEnd + WALL);
+            Slab("Wall_W", ledge, ancient, slotW - WALL, slotW, l.Floor, slotTop, back, slotEnd);
+            Slab("Wall_E", ledge, ancient, slotE, slotE + WALL, l.Floor, slotTop, back, slotEnd);
+            // The slot's end: the chimney's doorway, as wide as the chimney and as tall as a tunnel.
+            float doorHalf = cave.ChimneyWidth * 0.5f, door = cave.ChimneyFrom.x;
+            Slab("End_W", ledge, ancient, slotW - WALL, door - doorHalf, l.Floor, slotTop + WALL, slotEnd, slotEnd + WALL);
+            Slab("End_E", ledge, ancient, door + doorHalf, slotE + WALL, l.Floor, slotTop + WALL, slotEnd, slotEnd + WALL);
+            Slab("End_Header", ledge, ancient, door - doorHalf, door + doorHalf, l.Floor + cave.TunnelHeight, slotTop + WALL, slotEnd, slotEnd + WALL);
 
-            // Chimney: a level stub square through the ledge room's wall, then a ramp up to the scarp top; the ramp's last
-            // metres are open to the sky.
+            // Chimney: a level stub through the slot's end, then a ramp up to the scarp top; the ramp's last metres are open.
             Vector2[] chimney = cave.Chimney;
             Vector2 down = cave.ChimneyDown;
             float exitGround = Area1BlockoutBuilder.Ground(terrain, cave.ChimneyExit - down * 1.5f);
@@ -98,67 +258,59 @@ namespace Game.Editor.World
             for (int i = 1; i <= last; i++)
             {
                 bool ramp = i == last;
-                Tube(ramp ? "Chimney" : $"ChimneyFoot_{i}", root, stone, At(chimney[i - 1], l.Floor), At(chimney[i], ramp ? exitGround : l.Floor),
+                Tube(ramp ? "Chimney" : $"ChimneyFoot_{i}", root, ancient, At(chimney[i - 1], l.Floor), At(chimney[i], ramp ? exitGround : l.Floor),
                     cave.ChimneyWidth, cave.TunnelHeight, i == 1 ? 0f : BEND, ramp ? 0f : BEND, ramp ? Area1WildsRules.CHIMNEY_HOLE + 1f : 0f,
                     Turn(chimney, i - 1), Turn(chimney, i), roofPastEnds: false);
                 // A roof run past a joint between a level piece and a ramp hangs under 1.8 m over the walk and shuts it,
                 // so those roofs stop at the joint and a block over it closes the crack between them.
                 if (!ramp)
-                    Area1BlockoutBuilder.Box($"ChimneyCap_{i}", root, stone, At(chimney[i], l.Floor + cave.TunnelHeight + WALL + 1.7f),   // its underside clears the ramp's first metres
+                    Area1BlockoutBuilder.Box($"ChimneyCap_{i}", root, ancient, At(chimney[i], l.Floor + cave.TunnelHeight + WALL + 1.7f),   // its underside clears the ramp's first metres
                         new Vector3(cave.ChimneyWidth + WALL * 2f, 1.8f, cave.ChimneyWidth + WALL * 2f));
+            }
+
+            // The ramp's rope and timber steps: dressing, no colliders (the ramp is the walk).
+            Vector3 foot = At(chimney[last - 1], l.Floor), top = At(cave.ChimneyExit, exitGround), up = top - foot;
+            Vector3 level = new Vector3(up.x, 0f, up.z).normalized, across = new Vector3(level.z, 0f, -level.x);
+            Quaternion along = Quaternion.LookRotation(up, Vector3.up);
+            Transform rope = Area1BlockoutBuilder.Box("Rope", root, timber, (foot + top) * 0.5f + Vector3.up * 1f - across * (cave.ChimneyWidth * 0.5f - 0.12f),
+                new Vector3(0.06f, 0.06f, up.magnitude));
+            rope.rotation = along;
+            Dressing(rope);
+            int steps = Mathf.FloorToInt(up.magnitude / STEP_SPACING);
+            for (int i = 1; i < steps; i++)
+            {
+                Transform step = Area1BlockoutBuilder.Box($"TimberStep_{i:00}", root, timber, Vector3.Lerp(foot, top, i / (float)steps) + Vector3.up * 0.03f,
+                    new Vector3(cave.ChimneyWidth - 0.3f, 0.08f, 0.25f));
+                step.rotation = along;
+                Dressing(step);
             }
 
             // The hole starts a metre before the ramp's top end: a level sill fills that gap, or a walker going down drops
             // into it and stays there.
-            Transform sill = Area1BlockoutBuilder.Box("Chimney_Sill", root, stone, At(cave.ChimneyExit - down * 1f, exitGround - 0.5f),
+            Transform sill = Area1BlockoutBuilder.Box("Chimney_Sill", root, ancient, At(cave.ChimneyExit - down * 1f, exitGround - 0.5f),
                 new Vector3(cave.ChimneyWidth + WALL * 2f, 1f, 2f));   // ends flush with the ramp's top: any overlap is a step
             sill.rotation = Quaternion.LookRotation(new Vector3(down.x, 0f, down.y), Vector3.up);
 
-            // A bake collects the terrain without its holes, so the NavMesh stops at the face and at the chimney's top:
-            // one link carries agents through each opening.
-            Vector2 inward = (cave.Tunnel[1] - mouth).normalized;
-            Link(root, At(mouth - inward * LINK_OUT, mouthGround), At(mouth + inward * LINK_IN, Mathf.Lerp(mouthGround, c.Floor, LINK_IN / total)), TUNNEL_WIDTH - 1f);
-            float rampRun = Vector2.Distance(chimney[last - 1], cave.ChimneyExit), linkDown = Mathf.Min(rampRun - 1f, Area1WildsRules.CHIMNEY_HOLE + 2.5f);
-            Link(root, At(cave.ChimneyExit - down * LINK_OUT, exitGround), At(cave.ChimneyExit + down * linkDown, Mathf.Lerp(exitGround, l.Floor, linkDown / rampRun)),
-                cave.ChimneyWidth - 0.8f);
-
-            // Rocks: around the mouth, so the opening reads as a crack between boulders, and a ring at the chimney's top.
-            var random = new System.Random(SEED);
-            float Spin() => (float)random.NextDouble() * 360f;
-            Vector2 into = (cave.Tunnel[1] - mouth).normalized, side = new Vector2(-into.y, into.x);
-            int index = 0;
-            void Rock(Vector2 at, float lift, GameObject prefab, Vector3 scale)
-            {
-                var position = new Vector3(at.x, Area1BlockoutBuilder.Ground(terrain, at) + lift, at.y);
-                Area1SitesBuilder.PlaceRock(prefab, $"Rock_{index++:00}", root, position, Spin(), scale);
-            }
+            // The exit: two cut blocks along the open stretch, so the opening reads as a slot cut in the ground.
+            Vector2 side = new Vector2(-down.y, down.x);
             foreach (float s in new[] { -1f, 1f })
             {
-                Rock(mouth + side * s * 4.8f - into * 0.6f, -0.5f, rockLow, new Vector3(1.3f, 1.9f, 1.3f));
-                Rock(mouth + side * s * 7.5f - into * 1.8f, -0.4f, rockLow, new Vector3(1.5f, 1.3f, 1.5f));
-                Rock(mouth + side * s * 4.2f - into * 4f, -0.3f, rockLow, Vector3.one);
+                Vector2 at = cave.ChimneyExit + down * (Area1WildsRules.CHIMNEY_HOLE * 0.5f - 0.5f) + side * s * (cave.ChimneyWidth * 0.5f + WALL + EXIT_BLOCK * 0.5f);
+                float ground = Area1BlockoutBuilder.Ground(terrain, at);
+                Transform slot = Area1BlockoutBuilder.Box(s < 0f ? "ExitSlot_L" : "ExitSlot_R", root, ancient, At(at, ground + EXIT_RISE - 1.5f),
+                    new Vector3(EXIT_BLOCK, 3f, Area1WildsRules.CHIMNEY_HOLE + 2f));   // their tops just out of the ground: a cut, not a wall
+                slot.rotation = Quaternion.LookRotation(new Vector3(down.x, 0f, down.y), Vector3.up);
             }
-            Vector2 across = new Vector2(-down.y, down.x);
-            foreach (float s in new[] { -1f, 1f })
-            {
-                // The low rock is 6 to 7 m across: nearer than this it closes the ramp.
-                Rock(cave.ChimneyExit + down * 1f + across * s * 5.6f, -0.5f, rockLow, Vector3.one);
-                Rock(cave.ChimneyExit + down * 5f + across * s * 5.2f, -0.5f, rockLow, new Vector3(0.9f, 0.8f, 0.9f));
-            }
-            Rock(cave.ChimneyExit + down * 10f, -0.2f, rockLow, Vector3.one);   // over the roofed stretch, clear of the open one
-
-            // The hole in the face is taller than the tunnel: a block over the roof closes the window above it.
-            float lintelLow = mouthGround + cave.TunnelHeight + WALL * 0.5f;
-            Vector3 lintel = At(mouth + into * 1.9f, lintelLow + 2.25f);
-            Transform block = Area1BlockoutBuilder.Box("Mouth_Lintel", root, stone, lintel, new Vector3(2.4f, 4.5f, TUNNEL_WIDTH + WALL * 2f));
-            block.rotation = Quaternion.LookRotation(new Vector3(-into.y, 0f, into.x), Vector3.up);
         }
 
         // ----------------------------------------------------------------------------------- sites
 
         internal static void BuildSites(IReadOnlyDictionary<string, JObject> features, Area1WildsRules rules, Terrain terrain,
-            Material timber, Material stone, Material canvas, GameObject rockLow, Transform root)
+            Material timber, Material stone, Material canvas, Material water, GameObject rockLow, Transform root)
         {
+            foreach (Area1WildsRules.Stream st in rules.Streams)
+                BuildStream(st, features, terrain, timber, stone, water, rockLow, Group("Stream", root));
+
             Transform Site(string name, string id, out Vector2 at)
             {
                 at = default;
@@ -268,9 +420,124 @@ namespace Game.Editor.World
             }
         }
 
+        /// <summary>
+        /// The stream's massing: its water (flat ribbons on the surface, no collider: the bed is the walk), rocks at the
+        /// falls, stepping stones beside the ford road's line, and the footbridge.
+        /// </summary>
+        private static void BuildStream(Area1WildsRules.Stream st, IReadOnlyDictionary<string, JObject> features, Terrain terrain,
+            Material timber, Material stone, Material water, GameObject rockLow, Transform root)
+        {
+            float walked = 0f;
+            for (int i = 1; i < st.Line.Length; i++)
+            {
+                float length = Vector2.Distance(st.Line[i - 1], st.Line[i]);
+                if (length < 0.01f) continue;
+                Vector3 a = At(st.Line[i - 1], st.SurfaceAt(walked)), b = At(st.Line[i], st.SurfaceAt(walked + length));
+                walked += length;
+                // A pool (deep water at either end) fills the bed's flat width; a run keeps to its middle.
+                float wide = Mathf.Max(st.Depth[i - 1], st.Depth[i]) >= POOL_DEPTH ? st.Width - 0.2f : st.WaterWidth;
+                Transform ribbon = Area1BlockoutBuilder.Box($"Water_{i:00}", root, water, (a + b) * 0.5f, new Vector3(wide, 0.04f, (b - a).magnitude + WATER_OVERLAP));
+                ribbon.rotation = Quaternion.LookRotation(b - a, Vector3.up);
+                Dressing(ribbon);
+            }
+
+            // Falls: where the bed drops most between two points, rocks on its higher bank, clear of the bed; the lower bank
+            // stays the dry path beside the falls.
+            int falls = 1;
+            for (int i = 2; i < st.Line.Length; i++)
+                if (st.Bed[i - 1] - st.Bed[i] > st.Bed[falls - 1] - st.Bed[falls]) falls = i;
+            if (st.Bed[falls - 1] - st.Bed[falls] > FALLS_DROP)
+            {
+                Vector2 dir = (st.Line[falls] - st.Line[falls - 1]).normalized, side = new Vector2(-dir.y, dir.x);
+                Vector2 mid = (st.Line[falls] + st.Line[falls - 1]) * 0.5f, bank = side * (st.Width * 0.5f + st.Bank);
+                float s = Area1BlockoutBuilder.Ground(terrain, mid + bank) >= Area1BlockoutBuilder.Ground(terrain, mid - bank) ? 1f : -1f;
+                int n = 0;
+                foreach (int at in new[] { falls - 1, falls })
+                    foreach (float out_ in new[] { 1.5f, 3.5f })
+                    {
+                        Vector2 p = st.Line[at] + side * s * (st.Width * 0.5f + out_);
+                        Area1SitesBuilder.PlaceRock(rockLow, $"FallsRock_{n++}", root, At(p, Area1BlockoutBuilder.Ground(terrain, p) - 0.3f),
+                            n * 67f, new Vector3(0.35f, 0.4f, 0.35f));
+                    }
+            }
+
+            // Ford: stepping stones on the water beside the road, a metre clear of its edge (carts keep the road).
+            if (st.FordRoad != null && FordCrossing(st, out Vector2 crossing, out Vector2 road))
+            {
+                Vector2 off = new Vector2(-road.y, road.x) * (st.FordRoadWidth * 0.5f + 1f);
+                st.Distance(crossing, out float along, out _);
+                float y = st.SurfaceAt(along);
+                for (int k = 0; k < 4; k++)
+                {
+                    Vector2 p = crossing + off + road * ((k - 1.5f) * 0.95f);
+                    Transform stone2 = Area1BlockoutBuilder.Box($"FordStone_{k}", root, stone, At(p, y - 0.1f), new Vector3(0.8f, 0.36f, 0.7f));
+                    stone2.rotation = Quaternion.Euler(0f, 20f * k, 0f);
+                }
+            }
+
+            // Footbridge: a makeshift plank deck from bank to bank, just over the water. Its ends sit on the ground, and over
+            // the bed it stays a step high, so a walker coming up the stream steps over it (there is no room under it).
+            if (features.TryGetValue(FOOTBRIDGE_FEATURE, out JObject f) && Area1BlockoutBuilder.HasPosition(f))
+            {
+                Vector2 at = Area1BlockoutBuilder.Position(f);
+                Vector3 x3 = Quaternion.Euler(0f, (float?)f["yaw"] ?? 0f, 0f) * Vector3.right;
+                Vector2 x = new Vector2(x3.x, x3.z), z = new Vector2(-x.y, x.x);
+                float half = FOOTBRIDGE_LENGTH * 0.5f;
+                st.Distance(at, out float along, out _);
+                float yA = Area1BlockoutBuilder.Ground(terrain, at - x * half) + 0.05f, yB = Area1BlockoutBuilder.Ground(terrain, at + x * half) + 0.05f;
+                float yC = Mathf.Max(Mathf.Min((yA + yB) * 0.5f, st.BedAt(along) + DECK_STEP), st.SurfaceAt(along) + 0.05f);
+                Vector3 a = At(at - x * half, yA), mid = At(at, yC), b = At(at + x * half, yB);
+                Transform bridge = Group("Footbridge", root);
+                int n = 0;
+                foreach ((Vector3 from, Vector3 to) in new[] { (a, mid), (mid, b) })
+                {
+                    Transform plank = Area1BlockoutBuilder.Box($"Deck_{n++}", bridge, timber, (from + to) * 0.5f - Vector3.up * 0.075f,
+                        new Vector3(1f, 0.15f, (to - from).magnitude + 0.1f));
+                    plank.rotation = Quaternion.LookRotation(to - from, Vector3.up);
+                }
+                int post = 0;
+                foreach (float u in new[] { -half + 0.3f, half - 0.3f })
+                    foreach (float v in new[] { -0.45f, 0.45f })
+                    {
+                        Vector2 p = at + x * u + z * v;
+                        float low = Area1BlockoutBuilder.Ground(terrain, p) - 0.5f, high = (u < 0f ? yA : yB) + 0.6f;   // a handhold over each end
+                        Area1BlockoutBuilder.Box($"Post_{post++}", bridge, timber, At(p, (low + high) * 0.5f), new Vector3(0.15f, high - low, 0.15f));
+                    }
+            }
+        }
+
+        /// <summary>Where the ford road's line comes nearest the stream's, and the road's direction there.</summary>
+        private static bool FordCrossing(Area1WildsRules.Stream st, out Vector2 crossing, out Vector2 road)
+        {
+            crossing = road = default;
+            float best = float.MaxValue;
+            for (int i = 1; i < st.FordRoad.Length; i++)
+            {
+                Vector2 a = st.FordRoad[i - 1], b = st.FordRoad[i];
+                int samples = Mathf.CeilToInt(Vector2.Distance(a, b) / 0.25f);
+                for (int k = 0; k <= samples; k++)
+                {
+                    Vector2 p = Vector2.Lerp(a, b, k / (float)samples);
+                    float d = st.Distance(p, out _, out bool past);
+                    if (past || d >= best) continue;
+                    best = d;
+                    crossing = p;
+                    road = (b - a).normalized;
+                }
+            }
+            return best < st.Width * 0.5f;
+        }
+
         // --------------------------------------------------------------------------------- helpers
 
         private static Vector3 At(Vector2 p, float y) => new Vector3(p.x, y, p.y);
+
+        /// <summary>Dressing only: no collider, and left out of the NavMesh bake (a bake collects render meshes).</summary>
+        private static void Dressing(Transform piece)
+        {
+            Object.DestroyImmediate(piece.GetComponent<Collider>());
+            piece.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+        }
 
         private static void Link(Transform root, Vector3 from, Vector3 to, float width)
         {

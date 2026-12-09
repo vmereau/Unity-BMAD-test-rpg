@@ -321,6 +321,12 @@
       "x": 120,
       "z": -112,
       "above": 1
+    },
+    {
+      "name": "Cave stream falls",
+      "x": 111,
+      "z": -86,
+      "above": 1.5
     }
   ],
   "sightlines": [
@@ -456,7 +462,7 @@
       "eye": 1.7,
       "to": "The Tooth",
       "status": "exists",
-      "why": "From the wash ford on the quarry road.",
+      "why": "From the ford on the quarry road.",
       "clear": 12
     },
     {
@@ -470,6 +476,18 @@
       "status": "exists",
       "why": "From the Tooth's top (planned 12 m crag: the eye height stands in for ground that is not built yet).",
       "clear": 12
+    },
+    {
+      "id": "S13",
+      "from": [
+        95,
+        -24
+      ],
+      "eye": 1.7,
+      "to": "Cave stream falls",
+      "status": "exists",
+      "why": "From the ford on the quarry road, up the stream: white water under the scarp invites the walk to the cave.",
+      "clear": 8
     }
   ]
 }

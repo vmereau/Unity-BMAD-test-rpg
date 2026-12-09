@@ -26,6 +26,9 @@ namespace Game.Editor.World
         private const string BLOCKER_LAYER = "Ignore Raycast";
         private const string TIMBER = "Assets/_Game/Art/Materials/Blockout_Timber.mat";
         private const string STONE = "Assets/_Game/Art/Materials/Blockout_Stone.mat";
+        private const string CAVE_ROCK = "Assets/_Game/Art/Materials/Blockout_CaveRock.mat";
+        private const string ANCIENT = "Assets/_Game/Art/Materials/Blockout_Ancient.mat";
+        private const string WATER = "Assets/_Game/Art/Materials/Blockout_Water.mat";
         private const string FACT = "Assets/_Game/Data/Facts/WorldFact_QuarryPassageOpened.asset";
         private const string UNLATCHED_FACT = "Assets/_Game/Data/Facts/WorldFact_SealedPassage_Unlatched.asset";
         private const string FACT_EVENT = "Assets/_Game/Data/Events/OnWorldFactChanged.asset";
@@ -529,11 +532,15 @@ namespace Game.Editor.World
             else
             {
                 foreach (string warning in wildsWarnings) GameLog.Warn(TAG, $"Wilds: {warning}; skipped.");
+                Material caveRock = AssetDatabase.LoadAssetAtPath<Material>(CAVE_ROCK), ancient = AssetDatabase.LoadAssetAtPath<Material>(ANCIENT),
+                    water = AssetDatabase.LoadAssetAtPath<Material>(WATER);
+                if (caveRock == null || ancient == null || water == null)
+                    GameLog.Warn(TAG, $"Wilds: {CAVE_ROCK}, {ANCIENT} or {WATER} missing; the stone material stands in.");
                 if (Area1Wilds.MouthIsInAFace(wilds, terrain, out string mouthProblem))
-                    Area1Wilds.BuildCave(wilds, terrain, stone, rockLow, NewRoot(root.transform, CAVE));
+                    Area1Wilds.BuildCave(wilds, terrain, stone, caveRock ?? stone, ancient ?? stone, water ?? stone, timber, rockLow, NewRoot(root.transform, CAVE));
                 else
                     GameLog.Error(TAG, $"Cave not built: {mouthProblem}.");
-                Area1Wilds.BuildSites(features, wilds, terrain, timber, stone, canvas, rockLow, NewRoot(root.transform, Area1Wilds.ROOT));
+                Area1Wilds.BuildSites(features, wilds, terrain, timber, stone, canvas, water ?? stone, rockLow, NewRoot(root.transform, Area1Wilds.ROOT));
             }
 
             Area1CampInterior.BuildInnerGate(Area1BlockoutBuilder.Position(features[INNER_GATE_FEATURE]), terrain, timber, stone, NewRoot(root.transform, INNER_GATE));
