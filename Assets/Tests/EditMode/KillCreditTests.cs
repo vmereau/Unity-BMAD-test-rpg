@@ -151,6 +151,23 @@ namespace Tests.EditMode
             Assert.AreEqual(1, xp.TotalKills);
         }
 
+        [Test]
+        public void PlayerRewards_DialogueReward_PaysXpWithoutCountingAKill()
+        {
+            var talked = Create<DialogueFact>();
+            var reward = Create<PlayerRewardSO>();
+            Set(reward, "_factType", RewardFactType.Dialogue);
+            Set(reward, "_dialogueFact", talked);
+            Set(reward, "_xpReward", 25);
+            var xp = MakeRewards(reward);
+            var rewards = xp.GetComponent<PlayerRewards>();
+
+            typeof(PlayerRewards).GetMethod("HandleDialoguePlayed", PRIVATE).Invoke(rewards, new object[] { talked });
+
+            Assert.AreEqual(25, xp.CurrentXP);
+            Assert.AreEqual(0, xp.TotalKills, "quest / dialogue XP is not a kill");
+        }
+
         private XPSystem MakeRewards(PlayerRewardSO bonus)
         {
             var go = new GameObject("PlayerRewards_Test");

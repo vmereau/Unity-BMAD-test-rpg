@@ -106,7 +106,7 @@ namespace Game.Progression
             foreach (var reward in _rewards)
             {
                 if (reward != null && reward.MatchesKilledFact(e.fact))
-                    ApplyRewards(reward, countAsKill: false);
+                    ApplyRewards(reward);
             }
         }
 
@@ -180,10 +180,12 @@ namespace Game.Progression
 
         // ── Reward applicator ─────────────────────────────────────────────────
 
-        private void ApplyRewards(PlayerRewardSO reward, bool countAsKill = true)
+        // A reward is never the kill itself (the kill is counted by HandleEntityKilled's base XP), so its XP never
+        // increments TotalKills: quest, step, dialogue and kill-bonus rewards alike.
+        private void ApplyRewards(PlayerRewardSO reward)
         {
             if (reward.XpReward > 0)
-                _xpSystem.GiveExperience(reward.XpReward, countAsKill);
+                _xpSystem.GiveExperience(reward.XpReward, countAsKill: false);
 
             if (reward.LpReward > 0 && _lpSystem != null)
                 _lpSystem.GiveLp(reward.LpReward);

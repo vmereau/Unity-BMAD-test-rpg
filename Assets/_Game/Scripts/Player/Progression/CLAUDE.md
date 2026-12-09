@@ -18,6 +18,7 @@ kill → XPSystem.GiveExperience()         (per-enemy XP routed via PlayerReward
 entity death → EntityHealth resolves KillCredit (Scripts/AI) → PersistentID.RegisterDeath(credited) →
      WorldStateManager.RegisterKill (fact always set) → OnEntityKilled (EntityKilled.playerCredited) → PlayerRewards:
      XpOnKill + kill count only if credited; matching PlayerRewardSO bonus always  (spec-kill-xp-credit-assist)
+     (no PlayerRewardSO, whether kill bonus, quest, step or dialogue reward, ever increments TotalKills)
 credited knockout → PersistentID.RegisterKnockout → WorldStateManager.RegisterKnockout (first time per
      KilledFact only, claim saved) → OnEntityKnockedOut → PlayerRewards → GiveExperience(
      NPCEntity.XpOnKnockout, countAsKill: false)   (TotalKills unchanged; kill XP still paid on a later death)
