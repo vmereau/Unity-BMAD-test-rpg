@@ -2148,3 +2148,18 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 - **The opening swing hides nothing.** `IsOpen` turns true when the swing starts, so for `_openDuration` (0.5 s) the
   still-closed leaf no longer occludes. Accepted by the spec; use the leaf's angle if focus jumping during the swing
   shows in play.
+
+## From spec-area-1-design-quarry-road-wilds (2026-12-09)
+
+- **Road safety not play-tested.** No detection run was made along the quarry road; the nearest real enemy is the
+  mouth spider, 77 m away. Test once wolves and rats are real prefabs.
+- **The scarp face can be jump-climbed** (6 s at z −100). If the chimney must be the only way up, add collider caps
+  (`Climbability`).
+- **Knoll 2 spills west** to x ≈ 45 (up to 4.7 m), a metre short of the farm's edge: shrink its radius in `wilds.json`
+  if the farm grows east.
+- **Chimney opening:** jagged hole edge and flat curb tops show on the scarp top; the cave has no light or look volume.
+- **Not placed:** harvestables; wolves, rats and the brood mother are `Enemies/WildsMarkers` capsules.
+- **Concept paintings** (4 views, 36 Meshy credits) were agreed in principle and not made.
+- **`camp-ground-edits.bin` check tripped once** on a terrain run after a manual alphamap restore outside the painter's
+  window; the window was put back from the file's stored rules and edits. Leave the window to the painter.
+

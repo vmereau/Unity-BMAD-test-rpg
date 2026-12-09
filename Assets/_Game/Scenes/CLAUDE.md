@@ -131,7 +131,7 @@ Volume: it comes from `DayNightController` (`Scripts/Core/Time/CLAUDE.md`).
 | `Camp/<Zone>` | Hand-placed camp dressing: `CompanyHouse`, `CompanyYard`, `Forge`, `CanteenYard`, `WallRun`, `Quayside`, `Lakeside`, `WorkerBeds`, `InnerFence`, `Canteen`, `CampCentre`, `GuardPost` |
 | `Outskirts/<Zone>` | Dressing outside the palisade: `EastPaddock`, `EastBarricade`, `SouthWestCamp` |
 | `NPCs/{Company, Workers, Gang}` | Every camp NPC instance (`Cook_LockpickStock` sits beside the Cook) |
-| `Enemies` | `CaveSpiders`, `Bandit` |
+| `Enemies` | `CaveSpiders`, `WildsMarkers`, `Bandit` |
 | `Quests` | `HiddenStashQuest`, `SealedPassage`, `TitheBarnShortfall`, `WarehouseInventory`, `CompanyTrust`, `WorkSiteManagers` |
 
 **Kept at the top level on purpose** (tools find them there, don't fold them away): `Terrain_StartingArea`,
@@ -156,11 +156,11 @@ Relative `GameObject.Find("Parent/Child")` paths (e.g. `WorkSiteManagers/QuarryW
 | `Area1_Blockout/GangHouse`, `GangDock`, `WildernessGate`, `CampEdge/gang-fence`, `CampEdge/ShoreRail` | Lake side | Same tools; the gang house (with its basement and the smuggling tunnel to the warehouse cellar) and the wilderness gate are instances of generated prefabs (`Prefabs/World/GangHouse/CLAUDE.md`); see `STARTING_TOWN.md` → Lakeside |
 | `Area1_Blockout/InnerGate`, `Warehouse`, `DockGate`, `CompoundGate`, `StagingYard`, `GuardPost`, `WorkGangTents`, `Latrine`, `TimberYard`, `WorkshopYard`, `Garrison`, `Walkways` | Camp interior | Same tool; see `STARTING_TOWN.md` → Camp interior, Company compound, Stoneworks, Timberworks, Garrison quarter |
 | `Area1_Blockout/Farm` | Plain south of the fort hill, (−48..44, −50..−148) | Same tool; see `STARTING_TOWN.md` → Farm |
-| `Area1_Blockout/Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave` | Remote | Same tool; see `STARTING_TOWN.md` → Remote sites |
+| `Area1_Blockout/Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave`, `Wilds` | Remote | Same tool; see `STARTING_TOWN.md` → Remote sites |
 | `RestrictedAreas` | Scene root (hand-owned) | `RA_Warehouse` / `RA_WarehouseCellar` / `RA_Docks` / `RA_CookhouseStore` volumes; guard waypoints under `NpcPatrolRoutes/<NPC>`, routine spots under `NpcRoutineSpots`. Keep all three out of `Area1_Blockout`; see `STARTING_TOWN.md` → Restricted areas |
 
 Other hand-owned scene objects (no tool touches them): `Quests/WorkSiteManagers`, `Quests/SealedPassage`,
 `Quests/HiddenStashQuest`, `ArrivalSequence`, `CompanyTrust`, `WarehouseInventory`, `Camp/CampCentre/StageKit` (the stage's deck) — see `STARTING_TOWN.md`.
 
-Enemies live outside the basin: spiders in and at the mouth of the tutorial cave near (85, −45), bandit patrol around
-(−110, 30). They aren't tool-owned: a Sites run leaves them alone, and moving a site doesn't move them.
+Enemies live outside the basin: spiders in and at the mouth of the cave in the quarry road wilds' scarp (mouth (120, −112)),
+placeholder capsules under `Enemies/WildsMarkers`, bandit patrol around (−110, 30). They aren't tool-owned: a Sites run leaves them alone, and moving a site doesn't move them.

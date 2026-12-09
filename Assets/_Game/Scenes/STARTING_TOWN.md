@@ -288,9 +288,29 @@ Ownership).
   so its opening reads from there and (127, 143) stays walkable. Measured from the tents' eye (15, 2.17, 28), the
   palisade hides y 40–44 at x 118–138 and the lip is y 35, so an 18 m tower shows its top 9–13 m. Foliage partly screens
   the lower piece at x 140.
-- `Cave` is a box chamber on the ground, with its mouth towards the camp and rock meshes outside it; the rocks stay clear
-  of the interior at any yaw, and terrain holes aren't used.
+- `Cave` and `Wilds` are the quarry road wilds (below). Without `wilds.json`'s `cave` block, `Cave` falls back to the old
+  box chamber on the ground at the `cave` feature.
 - `Ruins2Dressing` stays within 10 m of the centre, where the pad is flat.
+
+### Quarry road wilds (graybox, spec-area-1-design-quarry-road-wilds)
+
+South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and numbers: `layout.json` `wild-*` features +
+`docs/World/Areas/area-001/wilds.json` (`Editor/World/CLAUDE.md` → Wilds).
+
+- **Ground:** a scarp facing west (foot y 8, top y 20) with the cave mouth in its face at (120, −112); the Tooth, a 12 m
+  crag on the scarp top at (140, −85), summit y 32 (landmark L9, vista V6); a wash 1.8 m deep across the road near
+  (95, −24); four knolls. The road keeps a 12 m bare verge and thin trees to 25 m; a tree-free corridor keeps the wash
+  ford → Tooth line (S11).
+- **`Area1_Blockout/Cave`** (Sites): `Tunnel_1/2` from the mouth, `Chamber` (floor y 9), `Ledge` room (floor y 13) with a
+  4 m one-way drop into the chamber, `ChimneyFoot_1` + `Chimney` ramp to the scarp top at (129, −88), `Mouth_Lintel`,
+  `Chimney_Sill`, flank rocks, two `NavMeshLink`s. Two terrain holes only (mouth, chimney top). No light inside yet.
+- **`Area1_Blockout/Wilds`** (Sites): `Gibbet` (75, −20), `BrokenCart` (125, −41), `RunawaysHollow` (108, −68),
+  `WolfMeadow` (75, −125), `Stele` (120, 8), `FishingSpot` (105, 12), `Tooth` (nine 1 m ledges, cairn, cache).
+- **Hand-owned:** `Enemies/CaveSpiders` (two in the chamber, one at the mouth) and `Enemies/WildsMarkers` (EditorOnly
+  capsules for rats near the hollow, wolves in the meadow, the brood mother in the chamber). Nothing moves them when
+  the data changes.
+- **Keep:** no enemy within 25 m of the quarry road; the scarp face can be jump-climbed (terrain never blocks), so the
+  ledge drop is the only one-way step; knoll 2 ends about a metre east of the farm's edge (x 44).
 - `RuinsRing`'s north wall runs along z ≈ −118.6, so test the ring from outside it.
 - The `Bandit` root's `waypoint 1`–`5` children are the child `bandit`'s route: one all-day Patrol block in its
   scene-added `NpcRoutine._blocks` (`waypoints`); the nearest is about 13 m from the wood road, and it detects at 8 m.

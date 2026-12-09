@@ -93,6 +93,31 @@ so ground can sit below y = 0. The sculpt, paint and forest come from `Tools/Wor
 - Tree-free rectangles and field paint (`compound`, `zone-3`, `farm`, `field-*`) and the checks on them are listed per
   site in `Scenes/STARTING_TOWN.md`.
 
+### Wilds (quarry road)
+
+`spec-area-1-design-quarry-road-wilds`. Data-driven shapes for one region: `wild-*` features in `layout.json` (where)
+plus `docs/World/Areas/area-001/wilds.json` (numbers the planner would drop: scarp foot / top / crest / blend, crag
+height, wash depth, knoll heights, forest share, road verge, noise, clearings, sight corridors, the cave's rooms in
+world metres). `Area1WildsRules` reads both (pure, tested by `Area1WildsRulesTests`); `Area1Wilds` builds the massing.
+
+- **Order in `SculptHeights`:** land, roads, sight lines, fight pit, then **`terrain-sculpt-base.bin`** (the hand sculpt
+  frozen on 2026-12-09), then the wilds shapes; `terrain-sculpt.bin` (later hand edits) goes on top as before. A hand
+  sculpt stored *over* a rule-made shape cancels it when the rule changes, so a new feature kind over sculpted ground
+  needs the old offsets frozen under it. Never capture into the base file.
+- A missing or unreadable `wilds.json` logs one error and builds the valley without the wilds; a broken base file
+  refuses the run.
+- The terrain run cuts two holes for the cave (mouth strip, chimney top; `Area1WildsRules.HoleStrips`). Sites refuses
+  the cave when the mouth isn't in a face (`Area1Wilds.MouthIsInAFace`).
+- **Cave massing rules** (`Area1Wilds.Tube`), each found by a blocked walk: a pitched wall leans back over its start,
+  so a steep tube starts its walls past the joint and upright jambs close the sides; a roof or block lower than 1.8 m
+  over the walk shuts the NavMesh; the hole starts a metre before the ramp's top, so a level sill fills it and ends
+  flush (an overlap is a step over 0.3 m); the low rock mesh is 6–7 m across, keep it 5.5 m from a ramp's line; the
+  hole in the face is taller than the tunnel, a lintel block closes it.
+- **A bake collects the terrain without its holes**, so the mouth and the chimney top each carry a `NavMeshLink` on the
+  `Cave` root; call `UpdateLink()` on them after a bake before testing paths in the editor.
+- Check a passage with `Physics.OverlapCapsule` (radius 0.3, 0.3–1.4 m over the floor) along its line before baking:
+  it names the blocker at once.
+
 ### NavMesh bake
 
 Bake with `NavMeshAssetManager.StartBakingSurfaces`, on `Terrain_StartingArea` only: `NavMeshSurface.BuildNavMesh()`
@@ -292,7 +317,7 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   `dock-fence-*`, `compound-fence-*`, `shore-rail`, `ramp-rail`).
 - **Sites** replaces `Quarry`, `Fort`, `RampGate`, `Docks`, `BridgeRails`, `Barricades`, `HuntersFire`, the camp
   interior roots, `TimberYard`, `WorkshopYard`, `Garrison`, `Farm`, `CampCentre`, `Walkways`, the remote-site roots
-  (`Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave`) and — only when not hand-owned —
+  (`Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave`, `Wilds`) and — only when not hand-owned —
   `TentCamp`.
 - `Warehouse` is a Sites root whose content is an **instance of the generated warehouse prefab**
   (`Area1SitesBuilder.NewRoot(parent, name, prefab)`), plus `HoistGoods` and `CellarGoods` (the cellar's casks,

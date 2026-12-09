@@ -114,6 +114,7 @@ How the general level-design ideas apply to this valley. Each pass checks its si
 | L6 | Gang house chimney | (43.5, 53.5) | exists | Secondary. Smoke over the lake side |
 | L7 | Old watchtower, NW plateau | (−334, 218), ≈ 20 m | candidate | The hunting grounds' landmark, and vista V4 |
 | L8 | Quarry rim lookout | (210, −70), ≈ 12 m | candidate | The quarry's landmark from the road, and vista V2 |
+| L9 | The Tooth | (140, −85), top 32 | exists (graybox) | Secondary. The quarry road wilds' crag on the scarp top; seen from the quarry opening, the wash ford and, far off, the camp square; vista V6 |
 
 **L3 waterfall:** the layout already says the river "rises as a spring or waterfall in the eastern mountains". A fall
 about 30 m high on the wall face is in line with the arrival road all the way, visible from the square, the docks and
@@ -181,6 +182,13 @@ Ranked in the order the player should meet them. `reveals` and measurements come
   tower stays hidden from the camp it should orient. The view runs 370–470 m to the camp, so it reads as silhouettes
   and lights: build it for a dusk or night view.
 
+### V6 — Tooth top (quarry road wilds) · exists (graybox)
+
+(140, −85), eye y 33.7. Earned by leaving the quarry road: up the quarry road top and along the scarp, or through the spider
+cave and out by its chimney, then nine 1 m ledges that need jumping. Reveals the camp square (177 m), the fort tower, the
+tithe barn and the arrival gate; the lake is hidden by the forest north of the road and the cave mouth lies under the
+scarp's crest. Marker: a cairn and a cache on top. Built by `spec-area-1-design-quarry-road-wilds`.
+
 ### Rejected — SW highland (V5)
 
 Measured at its best spot (−362, −122), y 49: it sees only the fort tower and the ruins over the forest, even raised
@@ -215,6 +223,9 @@ Full list with coordinates in `spatial.json` (`sightlines`). Checked by `area_vi
 | S7 | Docks → east waterfall | clear | If L3 is built |
 | S8 | Hunting camp → NW watchtower | needs a 60 m corridor | If L7 is built |
 | S9 | Player's hut → ruins | clear | The first vista is seen from home |
+| S10 | Quarry opening (58, −6) → the Tooth | clear (25 m verge) | The wilds' landmark from the camp's east gate |
+| S11 | Wash ford (95, −24) → the Tooth | clear (corridor in `wilds.json`) | The landmark from the road, where the hollow's track leaves it |
+| S12 | Tooth top → fort tower | clear | The Company is seen from the vista |
 
 ---
 
@@ -270,6 +281,17 @@ then build them site by site.
 5. **L7 / V4 watchtower + S8 corridor:** with the hunting grounds pass.
 6. **Decide S3:** whether the player's hut frames the hunter's fire.
 7. **V3 fort tower:** with the fort interior design.
+
+**Quarry road wilds sites queue** (graybox built 2026-12-09, `spec-area-1-design-quarry-road-wilds`; footprints and
+levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <site>`:
+
+- `cave`: mouth (120, −112) in the scarp face, tunnel, chamber (floor 9), ledge room (floor 13, one-way 4 m drop),
+  chimney to the scarp top. Must hide everything but the mouth and the chimney opening; needs its own light and look
+  volume, and the brood mother.
+- `tooth`: 12 m crag, ledges, cairn and cache; vista V6. Must stay under the fort tower's read from the camp.
+- `runaways-hollow` (108, −68), `gibbet-and-road-dressing` (gibbet (75, −20), broken cart (125, −41)), `wolf-meadow`
+  (75, −125), `stele` (120, 8), `fishing-spot` (105, 12).
+- Follow-up specs: wolf prefab, rat prefab, brood mother (today `Enemies/WildsMarkers` capsules); harvestables.
 
 ---
 
