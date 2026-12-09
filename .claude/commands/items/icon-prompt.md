@@ -1,5 +1,5 @@
 ---
-description: Build a Gothic-style AI image prompt (and generate_image call) for an item icon
+description: Build a Gothic-style AI image prompt (and Meshy text_to_image call) for an item icon
 argument-hint: <item description, e.g. "lockpicking set">
 ---
 
@@ -12,7 +12,8 @@ Read in full:
 
 1. `Assets/_Game/Art/ART_DIRECTION.md` — palette, *Materials Vocabulary*, banned words, icon lighting.
 2. `Assets/_Game/Art/UI/Items/CLAUDE.md` — its *Prompt template*, `{BACKGROUND}` table,
-   *Writing `{ITEM}`* rules and *Call parameters*.
+   *Writing `{ITEM}`* rules and *Current: Meshy `text_to_image`* (model, cost, import settings).
+3. `.claude/rules/meshy-mcp.md` — *Before spending*.
 
 These are the single source of truth — never restate the template or the art direction from memory.
 
@@ -36,11 +37,14 @@ and matching any existing `ItemSO` name).
 
 Reply with exactly these sections:
 
-1. **Prompt** — the full template with `{ITEM}` filled in and the Gemini/default `{BACKGROUND}` line
-   (unless the user names an alpha-capable model), in a single fenced code block, ready to paste.
-2. **Call** — the `generate_image` parameters from *Call parameters* with `name` filled in
-   (`Item_<Name>_Icon`), in a fenced code block.
-3. One line noting if an icon with that name already exists in `Assets/_Game/Art/UI/Items/`
+1. **Prompt** — the full template with `{ITEM}` filled in and the gray (default) `{BACKGROUND}` line, in a
+   single fenced code block, ready to paste.
+2. **Call** — the `meshy_text_to_image` parameters (`ai_model: nano-banana-pro`, `aspect_ratio: 1:1`, the prompt),
+   in a fenced code block, with its cost (9 credits).
+3. **Save to** — `Assets/_Game/Art/UI/Items/Item_<Name>_Icon.png`, the import settings from the Meshy section, and
+   the `ItemSO` whose `icon` field gets the sprite (if one exists).
+4. One line noting if an icon with that name already exists in `Assets/_Game/Art/UI/Items/`
    (Glob for it) — generating would overwrite or duplicate it.
 
-Then offer to run the generation.
+Then offer to run the generation. Never call `generate_image` (OpenRouter is ruled out), and run the Meshy call only
+after the user agrees to the cost.

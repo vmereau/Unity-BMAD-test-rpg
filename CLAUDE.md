@@ -76,7 +76,7 @@ The `bmad-cis-*` skills were added by hand and are not managed by the installer.
 | `NPC:shop-dialogue` | Create / edit an NPC shop: topic, stock (scene `InventorySystem` via `Editor/NPCs/NpcShopEditor`), visibility conditions |
 | `quests:design` → `quests:implement` → `quests:audit` | Quest spec, Unity assets, then validation (all use the MCP `quest_report` tool) |
 | `items:create <folder> [Name]` | Build a generic pickable item (`ItemSO` + world prefab + URP material + icon) from a Meshy FBX/texture folder via `Editor/Items/ItemAssetBuilder` |
-| `items:icon-prompt <item>` | Build a Gothic-style icon prompt + `generate_image` call from the `Art/UI/Items` template |
+| `items:icon-prompt <item>` | Build a Gothic-style icon prompt + Meshy `text_to_image` call from the `Art/UI/Items` template |
 | `ui:create <element\|screen> [state]` | Build prompts for implementable UI sprites (full-bleed, 9-slice, shared across screens) from the `Art/UI` sprite catalog, with `generate_image` calls and Unity import settings |
 | `characters:concept-prompt <outfit>` | Build a T-pose character concept prompt (base hero + outfit) for Meshy image-to-3D, from the `Art/Characters/Humanoids` template |
 | `characters:portrait-face [NPC]` | Give an NPC a portrait-matched face: front + side portrait prompts, then MediaPipe fit, projection, bake and assign (asks which NPC when none is given) |

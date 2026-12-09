@@ -86,8 +86,9 @@
 
 ## Persistence and save ids
 
-- **Every world enemy, NPC, and container MUST have a `PersistentID` with a `KilledFact` assigned** — otherwise
-  death/looted state won't persist across save/scene reload.
+- **Every world enemy, NPC and owned container MUST have a `PersistentID` with a `KilledFact` assigned** — otherwise
+  death/looted state won't persist across save/scene reload. Plain (unowned) containers don't: they use a
+  scene-instance `SaveableObject._saveId` (below).
 - `PersistentID` also keeps a static registry of enabled **NPC** instances by `NPCEntity` (`TryGetActive`, enable
   order, the next takes over when the first goes; monsters not registered; reset on `SubsystemRegistration`), read by
   the computed `NpcLacksItemFact` (`Data/Facts/CLAUDE.md`).
