@@ -15,7 +15,7 @@ MonoBehaviour:
   itemId: 6497c12e655249fda3415bafbc46c041
   itemName: Beer
   description: Camp beer in a rough dark-green glass bottle, thin and a little sour. It takes the edge off a long day.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 383021d5493563b40b108878a0f0679f, type: 3}
   maxStacks: 20
   worldItemPrefab: {fileID: 7835129849070230760, guid: c317938cd9773a240aec0e5dfe2d66e7, type: 3}
   buyValue: 10
@@ -23,6 +23,7 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
+  isTrinket: 0
   consumable: 1
   _kind: 2
   _healAmount: 8
