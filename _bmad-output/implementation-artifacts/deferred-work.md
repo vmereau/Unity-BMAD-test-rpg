@@ -1768,7 +1768,7 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
   the fact is already true, and `PlayerRewards.HandleDialoguePlayed` has no once-only guard. Today each report fact
   is set by one choice behind a memory that closes after it, so nothing pays twice; any second setter (node, signal,
   dev tool) would pay again. Fix: skip already-true facts, or remember paid rewards.
-- **WarehouseInventory has no fail path.** With both lies now completing it, killing Osgar mid-quest leaves it Started
+- ~~**WarehouseInventory has no fail path.**~~ Resolved 2026-11-30 by d4c82c78 (fail quests when their giver dies): failed part `KilledFact_WarehouseManager` ("Osgar is dead…"); struck 2026-12-09. With both lies now completing it, killing Osgar mid-quest leaves it Started
   for good (and the crates legal). A `KilledFact_WarehouseManager` failed part would close it.
 - ~~**Osgar's Clean line names his drinking**~~ Resolved 2026-12-09 (quick wins): "without steadying my hands first". ("without a drink first"), against his writing rule. Reword, e.g.
   "without steadying my hands first".
@@ -1925,7 +1925,7 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **Teach at-cap line unreachable while unaffordable.** A stat row's cap is checked only on apply, but the UI disables
   the row first when LP or gold are short, so a capped player without the cost never hears the at-cap line (any
   StatBased row: Aldric's Dexterity, Edric's Strength).
-- **Tam refers the player to a dead Aldric.** `Text_BeatenWorker_StashReported_2` always plays; nothing checks
+- ~~**Tam refers the player to a dead Aldric.**~~ Resolved 2026-12-09 (quick wins): `KilledFact_Cook` closes `Mem_BeatenWorker_StashReported`; `Mem_BeatenWorker_StashReported_AldricDead` plays the chain without the Aldric line. `Text_BeatenWorker_StashReported_2` always plays; nothing checks
   `KilledFact` of the Cook. Minor: a dead-Aldric variant or a `requiredMemory` split.
 
 ## From spec-area-1-camp-ground-pass (2026-12-02)
