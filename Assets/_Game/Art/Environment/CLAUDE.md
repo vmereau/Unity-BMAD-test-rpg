@@ -2,8 +2,9 @@
 
 > Loaded when Claude accesses files in this folder. Environment art: ruins of the ancient civilization; the worker
 > camp kit has its own `Camp/CLAUDE.md`.
-> **Design language:** `ANCIENT_CIVILIZATION.md` (this folder) — read it, and `Art/ART_DIRECTION.md`,
-> before writing any ruins prompt or modelling any ruin piece.
+> **Ancient-civilization direction is open** (`ANCIENT_CIVILIZATION.md`, this folder: what holds, pack pieces allowed
+> as placeholders). The templates below follow the archived first pass (v1,
+> `_bmad-output/archive/ancient-civilization-design-v1.md`): use them only when the user picks that direction.
 > This file holds the prompt templates and the Meshy prop notes.
 > Claude writes prompts and save paths only — the user runs image and Meshy generation.
 
@@ -13,7 +14,7 @@
 
 | File | Read when |
 |------|-----------|
-| `ANCIENT_CIVILIZATION.md` | Before writing any ruins prompt or modelling any ruin piece (design language) |
+| `ANCIENT_CIVILIZATION.md` | Before any ruins prompt, ruin piece or placeholder (status, what holds, placeholder packs) |
 | `RUINS_LOOK_TEST.md` | Generating or judging look-test batch 1 (M1–M3, P1–P3), filling the verdict log |
 
 ---
@@ -22,9 +23,12 @@
 
 ```
 Art/Environment/
-├── ANCIENT_CIVILIZATION.md      — design language (pillars, forms, metrics, notation, layers)
+├── ANCIENT_CIVILIZATION.md      — direction status (open), what holds, placeholders; v1 archived
 ├── RUINS_LOOK_TEST.md           — look-test batch 1 prompts + verdict log
-└── Camp/                        — worker camp kit (own CLAUDE.md)
+├── Camp/                        — worker camp kit (own CLAUDE.md)
+└── Cave/                        — spider cave graybox shell: `CaveShell.fbx` (`Shell`, `Water`) built by
+                                   `Source~/build_cave_shell.py` from `wilds.json`'s `cave` block (rules:
+                                   `Editor/World/CLAUDE.md` → Wilds). Graybox, not art: the cave site pass dresses it
 Art/Artworks/Ruins/              — mood concepts (full scenes). `Artworks/Starting area/Ruins.png`
                                    is the pre-design concept, kept as the "before"
 └── Concepts/                    — ruin piece image-to-3D sheets (one object, off-white background) and their

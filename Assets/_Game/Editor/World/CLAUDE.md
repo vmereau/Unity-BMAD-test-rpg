@@ -97,8 +97,8 @@ so ground can sit below y = 0. The sculpt, paint and forest come from `Tools/Wor
 
 `spec-area-1-design-quarry-road-wilds`. Data-driven shapes for one region: `wild-*` features in `layout.json` (where)
 plus `docs/World/Areas/area-001/wilds.json` (numbers the planner would drop: scarp foot / top / crest / blend, crag
-height, wash depth, knoll heights, forest share, road verge, noise, clearings, sight corridors, the cave's rooms in
-world metres). `Area1WildsRules` reads both (pure, tested by `Area1WildsRulesTests`); `Area1Wilds` builds the massing.
+height, the stream (bed and depth per point), knoll heights, forest share, road verge, noise, clearings, sight
+corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure, tested by `Area1WildsRulesTests`); `Area1Wilds` builds the massing.
 
 - **Order in `SculptHeights`:** land, roads, sight lines, fight pit, then **`terrain-sculpt-base.bin`** (the hand sculpt
   frozen on 2026-12-09), then the wilds shapes; `terrain-sculpt.bin` (later hand edits) goes on top as before. A hand
@@ -112,7 +112,33 @@ world metres). `Area1WildsRules` reads both (pure, tested by `Area1WildsRulesTes
   so a steep tube starts its walls past the joint and upright jambs close the sides; a roof or block lower than 1.8 m
   over the walk shuts the NavMesh; the hole starts a metre before the ramp's top, so a level sill fills it and ends
   flush (an overlap is a step over 0.3 m); the low rock mesh is 6–7 m across, keep it 5.5 m from a ramp's line; the
-  hole in the face is taller than the tunnel, a lintel block closes it.
+  hole in the face is taller than the tunnel: the box fallback closes it with a lintel, the shell with the mouth
+  fill (below).
+- **Stream** (`spec-area-1-design-cave-stream`): `wild-stream`'s points in `layout.json`, one `bed` and one `depth`
+  per point in `wilds.json` (the counts must match the points). The terrain run carves the bed and banks last among
+  the wilds shapes, except inside the rock round the cave passage (`InCaveRock`: past the mouth, within the passage
+  half-width + 1.5 m of the tunnel line), where cutting would open the shell to the sky (nor paints it). Behind the
+  first point nothing is cut; past the last the bed runs out round its end point and only cuts, so it opens into the
+  lake with no sill. Ground under the bed inside the line is filled to it (a level walk). Banks are a fixed `bank` run,
+  so a deep cut gives a steep bank (44–55° in places today). Sites builds `Wilds/Stream`: water ribbons (a segment
+  with an end at depth ≥ 0.4 fills the bed's width), falls rocks on the higher bank at the largest drop (the lower bank
+  is the dry path beside the falls), ford stones a metre clear of the ford road's edge where the line crosses it within
+  half its width, and the footbridge at `wild-footbridge`. Keep the deck low (top ≤ bed + 0.25 m) with posts at its ends only: a deck
+  0.5 m over the bed or a post in the water blocked the bed walk. A line that runs into the scarp foot stalls the
+  walk: add a point rather than deepen the bed.
+- **Cave shell:** `Art/Environment/Cave/Source~/build_cave_shell.py` builds `CaveShell.fbx` (`Shell`, `Water`) from
+  the `cave` block's `shell` (outline, heights, channel, pool, noise, seed) and `block` (where the ancient block stands
+  out of the chamber wall: the vault lifts over it to the slot top + 0.5 and opens; the script refuses a shell without
+  a block, and the reader warns). Run it in Blender (`runpy`; a rerun removes the last `Shell` / `Water` objects and
+  meshes so the names stay, exports with −Z forward, Y up), then Sites. Frame: world metres less the mouth's x and z;
+  the FBX is placed at (mouth.x, 0, mouth.z). `mouth_floor` must equal the stream's first bed value, or the mouth
+  shows a lip the walk snags on (the reader warns). Without the FBX, Sites warns and builds the old boxes, with an
+  opening in the chamber's north wall for the slot.
+- **Mouth fill:** the terrain hole is taller than the arch; `FillMouth` closes every hole cell above it with a rock
+  column from the shell's vault (raycast up, the `Shell` instance's collider only: the mouth rocks have mesh colliders too) to the cell's highest corner + 5 cm.
+  The columns read as steps from outside (a site pass hides them with rocks).
+- **Dressing** (water, rope, timber steps) gets `NavMeshModifier.ignoreFromBuild` and no collider (`Area1Wilds.Dressing`):
+  the bake collects render meshes, so a water ribbon or a rope would otherwise become walkable ground.
 - **A bake collects the terrain without its holes**, so the mouth and the chimney top each carry a `NavMeshLink` on the
   `Cave` root; call `UpdateLink()` on them after a bake before testing paths in the editor.
 - Check a passage with `Physics.OverlapCapsule` (radius 0.3, 0.3–1.4 m over the floor) along its line before baking:
@@ -149,7 +175,8 @@ asset's internal name stale). The `.meta` GUID then changes in git, which is exp
 `spec-area-1-camp-ground-pass` (look: `Art/Environment/Camp/GROUND_CONCEPTS.md`). The terrain has **8 layers**, in
 `CampGroundRules` order: own copies of Grass, Mud, Road (packed earth), Cobble with fixed mask maps, the Hivemind Rock,
 then Trodden, WetMud, Stony (CC0; `Art/TerrainLayers/Textures/README.md`). The terrain tool takes the set from
-`CampGroundPainter.LayerPaths` and paints only the first five; the painter owns the last three.
+`CampGroundPainter.LayerPaths` and paints only the first five, except along the wilds stream (WetMud banks, Stony
+bed: `Area1WildsRules.StreamPaint`, far outside the camp ground window); the painter owns the last three in the camp.
 
 - **Zones, worn lines, wet / stony spots, grass counts** live in `docs/World/Areas/area-001/camp-ground.json` (not in
   `layout.json`: the planner would drop them). Outside the zones nothing changes. Edit the file, then run
@@ -585,6 +612,11 @@ Site facts for all of them: `Scenes/STARTING_TOWN.md` → Mafia buildings / Home
 - Walk the player by `CharacterController.Move` along NavMesh corners, and start inside the opening, because camp props
   snag a simple walker.
 - Include run-offs from high ground as well as pushes at the wall.
+- **Edit-mode walk harness** (no Play needed): a temporary `CharacterController` (radius 0.3, height 1.7, step 0.3,
+  slope 45, skin 0.08, centre y 0.9) moved by `Move` at 1/60 s steps toward waypoints, gravity −9.81, jump 5 when a
+  climb test holds jump; call `Physics.SyncTransforms()` after a run, stop a walk after 2 s without progress and report
+  how far it got. It found every snag of the cave stream pass (a lip, a deck, a post, a bank).
+- `Tools/World/area_views.py` runs with `python`; `python3` on this machine lacks its packages.
 - Test sealing (cleft blocker) in play mode: edit-mode paths go through the cleft.
 
 ---

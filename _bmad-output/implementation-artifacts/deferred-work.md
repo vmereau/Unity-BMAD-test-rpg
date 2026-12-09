@@ -2167,3 +2167,22 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 
 - [Resolved 2026-12-09: the watcher holds the grace while the cursor is unlocked; the full grace starts at the close] **Grace runs during a dialogue opened mid-watch.** The watcher waits while the cursor is unlocked (dialogue, trade, inventory), but the area's grace keeps running (the spec forbids the watcher extending it). A long talk inside the area lets other owners detect and chase the player mid-conversation, and the watcher responds (brawl if warned enough) on the first tick after the close. Consider `HoldGrace` while a dialogue with this very watcher is open.
 - **Endless scold loop with passive owners.** An owner that can't brawl (passive, no attacker) or an area whose warnings expire before its threshold never escalates: scold → watch → grace ends in sight → chase → scold, every ~15 s, as long as the player stays. It existed before through re-detection; the watch makes it tighter. Needs an escalation for non-fighters (call a guard, a fixed number of scolds, a bark-only warning).
+
+## From spec-area-1-design-cave-stream (2026-12-09 review)
+
+- **Stream banks steeper than the brief's 30°.** `StreamHeight` eases every bank over a fixed `bank` (3 m), so a deep
+  cut gives a steep bank: 44–55° on the stretch (101, −66) → (96, −36), 47–49° at the lake end, 31–37° elsewhere
+  (the scarp side is the scarp face). Fix: scale the bank run with the cut (run ≥ 2.6 × cut for 30°), then rerun the
+  tools and the bed walk.
+- **Mouth fill on a cell straddling the vault's edge** takes the highest ray hit as its bottom, so the lower part of
+  such a cell could stay open. None shows with today's data (all six cells sit over the vault).
+- **Footbridge:** built once per stream (one stream today), and its deck rises above bed + 0.25 m where the water is
+  deeper than 0.2 m, so moving it near a pool would block the bed walk.
+- **A partial optional block** (`shell` or `block` missing a key, a stream without `depth`, a `ford` without `grade`)
+  fails the whole `wilds.json`, not just that block; a wrong bed count only skips the stream.
+- **Cave channel water sits 0.3 m under the stream's water at the mouth** (7.5 vs 7.8): fine in graybox, match them
+  in the water pass.
+- **Without a `cave` block** in `wilds.json`, Sites builds neither the wilds sites nor the stream's water, ford and
+  footbridge, while the terrain run still carves the stream.
+- **Mouth:** the fill columns read as stepped blocks over the arch (C5); the cave has no light or look volume yet;
+  night exteriors of the wilds are near black. All for the `cave` and `cave-stream` site passes.

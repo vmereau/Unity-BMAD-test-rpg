@@ -298,16 +298,29 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
 `docs/World/Areas/area-001/wilds.json` (`Editor/World/CLAUDE.md` → Wilds).
 
 - **Ground:** a scarp facing west (foot y 8, top y 20) with the cave mouth in its face at (120, −112); the Tooth, a 12 m
-  crag on the scarp top at (140, −85), summit y 32 (landmark L9, vista V6); a wash 1.8 m deep across the road near
-  (95, −24); four knolls. The road keeps a 12 m bare verge and thin trees to 25 m; a tree-free corridor keeps the wash
-  ford → Tooth line (S11).
-- **`Area1_Blockout/Cave`** (Sites): `Tunnel_1/2` from the mouth, `Chamber` (floor y 9), `Ledge` room (floor y 13) with a
-  4 m one-way drop into the chamber, `ChimneyFoot_1` + `Chimney` ramp to the scarp top at (129, −88), `Mouth_Lintel`,
-  `Chimney_Sill`, flank rocks, two `NavMeshLink`s. Two terrain holes only (mouth, chimney top). No light inside yet.
-- **`Area1_Blockout/Wilds`** (Sites): `Gibbet` (75, −20), `BrokenCart` (125, −41), `RunawaysHollow` (108, −68),
+  crag on the scarp top at (140, −85), summit y 32 (landmark L9, vista V6); four knolls. The road keeps a 12 m bare
+  verge and thin trees to 25 m; a tree-free corridor keeps the ford → Tooth line (S11).
+- **Stream** (`wild-stream` + `wilds.json` `stream`, spec-area-1-design-cave-stream): from the cave mouth (120, −112)
+  down the scarp foot to the lake at (100, 10), where the bed runs out into the lake with no sill, bed and water depth per point (water ankle to knee deep, never over
+  the head: lowest walk y −1.79 over the valley water at −2). Crosses the quarry road at (95, −24) by a ford; a plank
+  footbridge at (95.5, −17.5); falls under the scarp at the largest drop (S13's target). A tree-free band 5 m past
+  the bank tops. The terrain rule never cuts the stream into the rock round the cave passage (`InCaveRock`).
+- **`Area1_Blockout/Cave`** (Sites): the natural lower part is an instance of `Art/Environment/Cave/CaveShell.fbx`
+  (children `Shell`: double-sided rock with a mesh collider; `Water`: channel and spring pool, no collider, ignored by
+  bakes). It runs from the mouth (floor 7.6, matched to the stream bed) to the chamber (floor 9, pool at (141, −107)).
+  The ancient upper part is boxes: `Ledge` (`CutFace`, `Block_*` standing out of the chamber's north wall, the slot
+  behind it, floor 13, 5 m tall, with a 4 m one-way drop into the chamber), `Chimney` ramp with `Rope` and
+  `TimberStep_*` (dressing, no collider), `Chimney_Sill`, `ExitSlot_L/R` cut blocks 0.5 m out of the ground beside the
+  exit at (129, −88). `Mouth_Fill/Fill_*` (six rock columns) close the terrain hole above the arch. Flank rocks and two
+  `NavMeshLink`s. Without the FBX, Sites builds the old box tunnel and chamber. No light inside yet.
+- **`Area1_Blockout/Wilds/Stream`** (Sites): `Water_*` ribbons (wider over the pools), `FallsRock_*` on the scarp-side
+  bank (the west bank is the dry path past the falls), `FordStone_0..3` a metre north of the road's edge, `Footbridge`
+  (two low plank decks, top at most 0.25 m over the bed so a walker coming up the bed steps over it, end posts only).
+- **`Area1_Blockout/Wilds`** (Sites): `Gibbet` (75, −20), `BrokenCart` (125, −41), `RunawaysHollow` (110.5, −68),
   `WolfMeadow` (75, −125), `Stele` (120, 8), `FishingSpot` (105, 12), `Tooth` (nine 1 m ledges, cairn, cache).
 - **Hand-owned:** `Enemies/CaveSpiders` (two in the chamber, one at the mouth) and `Enemies/WildsMarkers` (EditorOnly
-  capsules for rats near the hollow, wolves in the meadow, the brood mother in the chamber). Nothing moves them when
+  capsules for rats near the hollow, wolves in the meadow, the brood mother in the chamber at (133, −107), out of
+  the pool). Spiders: two on the chamber floor at (138, −105.5) and (135, −108.5), one outside the mouth at (114, −113). Nothing moves them when
   the data changes.
 - **Keep:** no enemy within 25 m of the quarry road; the scarp face can be jump-climbed (terrain never blocks), so the
   ledge drop is the only one-way step; knoll 2 ends about a metre east of the farm's edge (x 44).

@@ -35,6 +35,12 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
 - Built along a **riverbank** — water and fishing are Company-controlled resources
 - **Company house** sits on elevated ground above the river, physically looming over the worker area
 - **Wilderness** surrounds the camp on all other sides — dense, frontier, where workers labor by day
+- **Quarry road wilds** (south of the quarry road, graybox 2026-12-09): a scarp with the Tooth crag on top (vista
+  V6) and the spider cave in its face. A stream runs out of the cave, walkable ankle to knee deep, down to the lake;
+  the quarry road crosses it by a ford with a plank footbridge beside it. The stream carved the cave's lower part
+  (tunnel, chamber, spring pool); above the chamber an older passage cut by the ancient civilization leads up a
+  ramp to an exit at the Tooth's foot, so the cave is a way through to the scarp top. Spec:
+  `spec-area-1-design-cave-stream`; layout in `area-001/spatial-design.md` and `Scenes/STARTING_TOWN.md`.
 
 ### Structures
 - **Company House** — the fort on the outcrop. Officers' quarters and warden's office. More maintained than the rest. Voss stays here, out of the player's reach early on.
