@@ -23,6 +23,8 @@ namespace Game.World
 
         public string InteractPrompt => _interactPrompt;
         public string NameTag => "";
+        /// <summary>The door this latch opens; its closed leaf never hides the latch from focus.</summary>
+        public DoorInteractable Door => _door;
 
         public bool CanInteract
         {

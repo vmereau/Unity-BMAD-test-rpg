@@ -2127,7 +2127,9 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 
 ## From user note (2026-12-05) — door focus stolen by interactables behind it
 
-- **A closed door doesn't block focus on what is behind it.** Looking at a closed door, the focus can jump to an
+- ~~**A closed door doesn't block focus on what is behind it.**~~ Done 2026-12-09 in
+  spec-closed-door-blocks-focus (closed `DoorInteractable` leaves occlude both scans; containers left out on
+  purpose). Looking at a closed door, the focus can jump to an
   interactable just behind it (item pickup, NPC talk…), so the player struggles to get the door's "Open" prompt.
   Notable at the docks warehouse manager's room door. Likely cause (to confirm): `InteractionSystem`'s sphere cast
   on `_raycastMask` collects every candidate in reach and keeps the smallest angle to the screen-centre ray, and the
@@ -2136,3 +2138,13 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   the door can be focused — the door stops the scan (e.g. a closed door occludes candidates behind it, or the
   occlusion probe also treats closed `DoorInteractable` colliders as blockers, ignoring the candidate itself). An
   open door should not block. Check the name-tag cast too, and containers in the same situation.
+
+## From spec-closed-door-blocks-focus (2026-12-09 review)
+
+- **A probe that starts inside a shut leaf ignores it.** `DoorInteractable.ToggleOpen` and the NPC restore (after
+  `maxWait`) swing the leaf shut with no clearance check; a player standing in the doorway then has the probe origin
+  inside the leaf's collider, and `RaycastNonAlloc` doesn't report colliders it starts inside, so what lies behind is
+  focusable again from that spot. Rare; fix with a clearance check before closing, or an overlap test at the origin.
+- **The opening swing hides nothing.** `IsOpen` turns true when the swing starts, so for `_openDuration` (0.5 s) the
+  still-closed leaf no longer occludes. Accepted by the spec; use the leaf's angle if focus jumping during the swing
+  shows in play.

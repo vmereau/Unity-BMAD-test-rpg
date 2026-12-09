@@ -335,5 +335,137 @@ namespace Tests.EditMode
             float d = InteractionFocus.ReachStartDistance(Vector3.zero, new Vector3(0f, 0f, 10f), new Vector3(0f, 0f, 3f));
             Assert.AreEqual(3f, d, 0.001f);
         }
+
+        // ── Closed doors occlude (spec-closed-door-blocks-focus) ───────────────
+
+        [Test]
+        public void DoorBlocksCandidate_OnlyAClosedDoorHidingSomethingElse()
+        {
+            Assert.IsTrue(InteractionFocus.DoorBlocksCandidate(false, false, false));
+            Assert.IsFalse(InteractionFocus.DoorBlocksCandidate(true, false, false), "open door");
+            Assert.IsFalse(InteractionFocus.DoorBlocksCandidate(false, true, false), "the door itself");
+            Assert.IsFalse(InteractionFocus.DoorBlocksCandidate(false, false, true), "the door's own latch");
+        }
+
+        // Probe from Origin along +Z; the door leaf is a 0.1 m slab at z 2, far from anything in the open scene.
+        private static readonly Vector3 Origin = new Vector3(5000f, 1f, 0f);
+        private const int InteractableLayer = 8;
+        private static readonly LayerMask ProbeMask = 1 << InteractableLayer;
+        private readonly System.Collections.Generic.List<GameObject> _spawned = new System.Collections.Generic.List<GameObject>();
+
+        [TearDown]
+        public void DestroySpawned()
+        {
+            foreach (var go in _spawned) if (go != null) Object.DestroyImmediate(go);
+            _spawned.Clear();
+        }
+
+        private GameObject SpawnBox(string name, Vector3 offset, Vector3 size)
+        {
+            var go = new GameObject(name) { layer = InteractableLayer };
+            go.transform.position = Origin + offset;
+            go.AddComponent<BoxCollider>().size = size;
+            _spawned.Add(go);
+            return go;
+        }
+
+        // Door root with the leaf collider on a child, as on Door Base (collider on Visual).
+        private DoorInteractable SpawnDoor(float z)
+        {
+            var root = new GameObject("TestDoor") { layer = InteractableLayer };
+            root.transform.position = Origin + new Vector3(0f, 0f, z);
+            _spawned.Add(root);
+            var leaf = new GameObject("Visual") { layer = InteractableLayer };
+            leaf.transform.SetParent(root.transform, false);
+            leaf.AddComponent<BoxCollider>().size = new Vector3(1f, 2f, 0.1f);
+            return root.AddComponent<DoorInteractable>();
+        }
+
+        private static bool Behind(IInteractable candidate, float length)
+        {
+            Physics.SyncTransforms();
+            return InteractionSystem.IsBehindClosedDoor(Origin, Vector3.forward, length, ProbeMask, candidate,
+                                                        new RaycastHit[8]);
+        }
+
+        [Test]
+        public void IsBehindClosedDoor_ClosedDoorHidesItemBehind_OpenDoorDoesNot()
+        {
+            DoorInteractable door = SpawnDoor(2f);
+            var item = SpawnBox("Item", new Vector3(0f, 0f, 2.5f), Vector3.one * 0.2f).AddComponent<InteractableObject>();
+
+            Assert.IsTrue(Behind(item, 2.35f), "closed door hides the item");
+            door.SetOpenImmediate(true);
+            Assert.IsFalse(Behind(item, 2.35f), "open door hides nothing");
+        }
+
+        [Test]
+        public void IsBehindClosedDoor_NeverHidesTheDoorItself()
+        {
+            DoorInteractable door = SpawnDoor(2f);
+            Assert.IsFalse(Behind(door, 2.1f));
+        }
+
+        [Test]
+        public void IsBehindClosedDoor_ItemInFrontOfTheDoor_IsVisible()
+        {
+            SpawnDoor(2f);
+            var item = SpawnBox("Item", new Vector3(0f, 0f, 1f), Vector3.one * 0.2f).AddComponent<InteractableObject>();
+            Assert.IsFalse(Behind(item, 0.85f), "probe stops before reaching the leaf");
+        }
+
+        [Test]
+        public void IsBehindClosedDoor_AnotherDoorBehindAClosedOne_IsHidden()
+        {
+            SpawnDoor(2f);
+            DoorInteractable doorB = SpawnDoor(4f);
+            Assert.IsTrue(Behind(doorB, 3.9f));
+        }
+
+        // Point-blank: the player against the leaf, an NPC's 0.5 m talk capsule (a trigger) reaching through it.
+        [Test]
+        public void IsOverlapBehindClosedDoor_CapsuleReachingThroughTheLeaf_IsHiddenUntilTheDoorOpens()
+        {
+            DoorInteractable door = SpawnDoor(0.4f);
+            var npc = new GameObject("Npc") { layer = InteractableLayer };
+            npc.transform.position = Origin + new Vector3(0f, 0f, 0.85f);
+            _spawned.Add(npc);
+            var capsule = npc.AddComponent<CapsuleCollider>();
+            capsule.radius = 0.5f;
+            capsule.height = 2f;
+            capsule.isTrigger = true;
+            var presence = npc.AddComponent<InteractableObject>();
+            Physics.SyncTransforms();
+
+            Assert.IsTrue(InteractionSystem.IsOverlapBehindClosedDoor(Origin, capsule, ProbeMask, presence, new RaycastHit[16]));
+            door.SetOpenImmediate(true);
+            Assert.IsFalse(InteractionSystem.IsOverlapBehindClosedDoor(Origin, capsule, ProbeMask, presence, new RaycastHit[16]));
+        }
+
+        [Test]
+        public void IsOverlapBehindClosedDoor_ItemOnThePlayersSide_IsVisible()
+        {
+            SpawnDoor(0.6f);
+            var item = SpawnBox("Item", new Vector3(0f, 0f, 0.3f), Vector3.one * 0.2f);
+            var target = item.AddComponent<InteractableObject>();
+            Physics.SyncTransforms();
+            Assert.IsFalse(InteractionSystem.IsOverlapBehindClosedDoor(Origin, item.GetComponent<BoxCollider>(), ProbeMask,
+                                                                      target, new RaycastHit[16]));
+        }
+
+        [Test]
+        public void IsBehindClosedDoor_OwnLatchIsVisible_AnotherDoorsLatchIsNot()
+        {
+            DoorInteractable door = SpawnDoor(2f);
+            DoorInteractable otherDoor = SpawnDoor(10f);
+            var latch = SpawnBox("Latch", new Vector3(0f, 0f, 2.1f), new Vector3(0.2f, 0.2f, 0.05f)).AddComponent<DoorLatch>();
+            var doorField = typeof(DoorLatch).GetField("_door",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
+            doorField.SetValue(latch, door);
+            Assert.IsFalse(Behind(latch, 2.2f), "own latch, probe grazing the leaf");
+            doorField.SetValue(latch, otherDoor);
+            Assert.IsTrue(Behind(latch, 2.2f), "another door's latch behind this leaf");
+        }
     }
 }

@@ -16,13 +16,19 @@ Player-side raycast (no focus / E while dead, incapacitated or `IsScriptedHold`)
   `InteractionFocus.ReachStartDistance`) and `InteractionConfig.interactionRange` (3) counts from there — the orbit
   camera sits metres behind the player, so a camera-origin range broke floor pickups (name tags still count from the
   camera).
-- **Occlusion** is a separate per-candidate `Physics.Raycast` from the camera toward each hit point on
-  `_occlusionMask` (Default; triggers ignored, stops 0.05 m short via `InteractionFocus.OcclusionProbeLength`) —
-  applied to both the interaction and name-tag scans, so walls must be on Default (or a layer added to the mask) with
-  a collider. A blocker belonging to the candidate itself (its Default model collider) doesn't count;
-  Interactable-layer objects (closed doors, containers) never occlude others, but humanoid NPC ragdoll bones are on
-  Default, so an NPC body in front does. Convex `MeshCollider` props occlude anything placed inside their hull (items
-  on a lower shelf / in an open crate).
+- **Occlusion** is a separate per-candidate `Physics.Raycast` toward each hit point (from the reach-ray origin for
+  the interaction scan, from the camera for name tags) on `_occlusionMask` (Default; triggers ignored, stops 0.05 m
+  short via `InteractionFocus.OcclusionProbeLength`) — applied to both scans, so walls must be on Default (or a layer
+  added to the mask) with a collider. A blocker belonging to the candidate itself (its Default model collider) doesn't
+  count. Humanoid NPC ragdoll bones are on Default, so an NPC body in front occludes. Convex `MeshCollider` props occlude
+  anything placed inside their hull (items on a lower shelf / in an open crate).
+- **Closed doors occlude** (spec-closed-door-blocks-focus): a second probe on `_raycastMask`
+  (`InteractionSystem.IsBehindClosedDoor`, non-alloc) hides a candidate behind a **closed** `DoorInteractable` leaf
+  (`IsOpen` false; a door swinging open already counts as open), unless the candidate is that door or its own
+  `DoorLatch` (`InteractionFocus.DoorBlocksCandidate`). A candidate the scan starts inside (distance-0 hit, e.g. an
+  NPC's 0.5 m talk capsule reaching through the leaf the player stands against) gets only this door probe, aimed at
+  its bounds centre (`IsOverlapBehindClosedDoor`). Other Interactable-layer objects (containers, NPC capsules) still
+  never occlude: items sit on and in containers.
 - **Focus:** on focus change **or** an in-place verb/name change (e.g. a corpse becoming lootable) it toggles the
   target's `InteractionHighlight`, sets the global outline color, tints the crosshair and raises
   `OnInteractionFocusChanged` (`InteractionFocusData { target, verb, name, illegal }`, target null = no focus) for the

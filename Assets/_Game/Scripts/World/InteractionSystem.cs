@@ -44,6 +44,7 @@ namespace Game.World
         private RaycastHit[] _sphereHitBuffer = new RaycastHit[16];
 
         private RaycastHit[] _nameTagHitBuffer = new RaycastHit[16];
+        private readonly RaycastHit[] _doorProbeBuffer = new RaycastHit[16];
         private readonly HashSet<IInteractable> _nameTagSeen = new HashSet<IInteractable>();
         private readonly List<EntityUI> _activeUIs = new List<EntityUI>();
         private readonly HashSet<EntityUI> _uiToHide = new HashSet<EntityUI>();
@@ -242,20 +243,61 @@ namespace Game.World
         }
 
         /// <summary>
-        /// True when a collider on <see cref="_occlusionMask"/> sits between the camera and the hit point.
-        /// Probes toward hit.point, not along the centre ray: sphere-cast hits are offset by up to scanRadius.
-        /// A nearest blocker that belongs to the candidate (e.g. its Default-layer model collider) means the
+        /// True when a collider on <see cref="_occlusionMask"/>, or a closed door leaf, sits between the probe origin
+        /// and the hit point. Probes toward hit.point, not along the centre ray: sphere-cast hits are offset by up to
+        /// scanRadius. A nearest blocker that belongs to the candidate (e.g. its Default-layer model collider) means the
         /// candidate itself is in front, so it counts as visible.
         /// </summary>
         private bool IsOccluded(Vector3 origin, RaycastHit hit, IInteractable candidate)
         {
+            // The scan started inside the candidate (distance 0, no hit point): only the door probe runs, toward its
+            // bounds centre — an NPC's talk capsule can reach through a leaf the player stands against.
+            if (hit.distance <= 0f)
+                return IsOverlapBehindClosedDoor(origin, hit.collider, _raycastMask, candidate, _doorProbeBuffer);
+
             Vector3 toPoint = hit.point - origin;
             float length = InteractionFocus.OcclusionProbeLength(hit.distance, toPoint.magnitude, OCCLUSION_BACKOFF);
             if (length <= 0f) return false;
-            if (!Physics.Raycast(origin, toPoint, out RaycastHit blocker, length, _occlusionMask,
-                                 QueryTriggerInteraction.Ignore))
-                return false;
-            return !ReferenceEquals(blocker.collider.GetComponentInParent<IInteractable>(), candidate);
+            if (Physics.Raycast(origin, toPoint, out RaycastHit blocker, length, _occlusionMask,
+                                QueryTriggerInteraction.Ignore)
+                && !ReferenceEquals(blocker.collider.GetComponentInParent<IInteractable>(), candidate))
+                return true;
+            // Door leaves are on the Interactable layer, outside _occlusionMask (spec-closed-door-blocks-focus).
+            return IsBehindClosedDoor(origin, toPoint, length, _raycastMask, candidate, _doorProbeBuffer);
+        }
+
+        /// <summary>
+        /// Door probe for a candidate the scan started inside: aimed at the collider's bounds centre (its closest point
+        /// would lie on the player's side of a leaf it reaches through), stopped <see cref="OCCLUSION_BACKOFF"/> short.
+        /// </summary>
+        public static bool IsOverlapBehindClosedDoor(Vector3 origin, Collider target, LayerMask mask,
+                                                     IInteractable candidate, RaycastHit[] buffer)
+        {
+            if (target == null) return false;
+            Vector3 toCentre = target.bounds.center - origin;
+            float length = toCentre.magnitude - OCCLUSION_BACKOFF;
+            return length > 0f && IsBehindClosedDoor(origin, toCentre, length, mask, candidate, buffer);
+        }
+
+        /// <summary>
+        /// True when the probe from <paramref name="origin"/> crosses a closed <see cref="DoorInteractable"/> leaf on
+        /// <paramref name="mask"/> that is neither the candidate nor the door of the candidate's latch. Triggers ignored.
+        /// </summary>
+        public static bool IsBehindClosedDoor(Vector3 origin, Vector3 direction, float length, LayerMask mask,
+                                              IInteractable candidate, RaycastHit[] buffer)
+        {
+            if (length <= 0f || buffer == null || buffer.Length == 0) return false;
+            int count = Physics.RaycastNonAlloc(origin, direction, buffer, length, mask, QueryTriggerInteraction.Ignore);
+            DoorInteractable latchDoor = candidate is DoorLatch latch ? latch.Door : null;
+            for (int i = 0; i < count; i++)
+            {
+                var door = buffer[i].collider.GetComponentInParent<DoorInteractable>();
+                if (door == null) continue;
+                if (InteractionFocus.DoorBlocksCandidate(door.IsOpen, ReferenceEquals(door, candidate),
+                                                         latchDoor != null && ReferenceEquals(door, latchDoor)))
+                    return true;
+            }
+            return false;
         }
 
         // The screen-centre ray, advanced to the point closest to the player (reach is a player distance).

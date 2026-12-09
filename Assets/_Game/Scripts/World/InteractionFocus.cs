@@ -50,6 +50,13 @@ namespace Game.World
             hitDistance <= 0f ? 0f : Mathf.Max(0f, distanceToPoint - backoff);
 
         /// <summary>
+        /// A door leaf crossed by the occlusion probe hides the candidate when the door is closed, unless the candidate
+        /// is that door or its own latch (the latch sits on the leaf's inner face). An open door hides nothing.
+        /// </summary>
+        public static bool DoorBlocksCandidate(bool doorIsOpen, bool candidateIsDoor, bool candidateIsDoorsLatch) =>
+            !doorIsOpen && !candidateIsDoor && !candidateIsDoorsLatch;
+
+        /// <summary>
         /// Distance along the camera ray to start the interaction scan: the point closest to
         /// <paramref name="reachOrigin"/> (the player's head), never behind the camera. The orbit camera sits
         /// metres behind the player, so measuring the reach from the camera made it depend on pitch and arm length
