@@ -1,0 +1,92 @@
+- id: "1"
+  title: Faction data and player standing core
+  description: >-
+    Faction data (ranks, lore entries, authority NPC, pair switches Exclusive / Shuns members, fact-driven
+    hostility kept as data only) and the player's standings, memberships, ranks and discovered factions,
+    with effective standing = worse of earned and derived, saved and loaded (SPEC CAP-1, CAP-2, CAP-3, CAP-8
+    data; faction-rules.md).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-player-faction-system/ (SPEC.md + faction-rules.md + brownfield.md).
+    Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped.
+    No faction, rank or relation identity in code: all data.
+- id: "2"
+  title: Relationship tiers derived from standing
+  description: >-
+    PlayerRelationship derives Hostile / Neutral / Friendly from effective standing while the player keeps
+    Faction_Player, so joining never causes attack on sight and members get friendly assist (SPEC CAP-4).
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-player-faction-system/ (SPEC.md + faction-rules.md + brownfield.md).
+    Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped.
+    No faction, rank or relation identity in code: all data.
+- id: "3"
+  title: Faction authoring surface
+  description: >-
+    Computed facts for standing, rank and membership, dialogue / quest actions to join, leave, grant a rank
+    and set standing, the join-chain quest tag closed by exclusive joins, and Quest Explorer validator
+    support (SPEC CAP-7, CAP-2 acts).
+  spec_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-player-faction-system/ (SPEC.md + faction-rules.md + brownfield.md).
+    Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped.
+    No faction, rank or relation identity in code: all data.
+- id: "4"
+  title: Shunned behavior
+  description: >-
+    NPCs of a faction that shuns the player give a brush-off bark, hide topics, refuse trade and new quests,
+    and their restricted areas never grant permission, except the fine topic, story-critical topics and
+    quests in progress (SPEC CAP-5).
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-player-faction-system/ (SPEC.md + faction-rules.md + brownfield.md).
+    Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped.
+    No faction, rank or relation identity in code: all data.
+- id: "5"
+  title: Witnessed murder and fine
+  description: >-
+    A murder seen by a witness of the victim's faction sets earned Shunned, cleared by a fine paid to the
+    faction's authority NPC; a member who murders a fellow member is expelled (SPEC CAP-6).
+  spec_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-player-faction-system/ (SPEC.md + faction-rules.md + brownfield.md).
+    Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped.
+    No faction, rank or relation identity in code: all data.
+    Murder witnessing reuses the theft-witness perception (Assets/_Game/Scripts/AI/PERCEPTION.md).
+- id: "6"
+  title: Faction screen and stats line
+  description: >-
+    A Faction screen tab with "? ? ?" cards for undiscovered factions, lore entries, named standing, rank
+    and the Shunned cause and fix, plus the rank title line on the stats screen that opens it (SPEC CAP-9,
+    CAP-10).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-player-faction-system/ (SPEC.md + faction-rules.md + brownfield.md).
+    Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped.
+    No faction, rank or relation identity in code: all data.
+- id: "7"
+  title: Join the Company
+  description: >-
+    Company data (Runner, Voss as authority, basic lore) and the audience with Voss, gated on Osgar's chain
+    and TitheBarnShortfall, with warning, back-out and entry armor (SPEC CAP-11; faction-rules.md slice-1
+    data).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-player-faction-system/ (SPEC.md + faction-rules.md + brownfield.md).
+    Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped.
+    No faction, rank or relation identity in code: all data.
+- id: "8"
+  title: Join the gang and migrate CompanyPaper
+  description: >-
+    A gang faction joinable through Brann's chain and binding act, revealed on the Faction screen at its
+    introduction, with smuggling topics closed to Company members and CompanyPaper's side rule moved onto
+    membership conditions (SPEC CAP-11).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-player-faction-system/ (SPEC.md + faction-rules.md + brownfield.md).
+    Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped.
+    No faction, rank or relation identity in code: all data.
+    Blocked until the gang's rank-1 title, entry armor, binding act, authority NPC and reveal beat are decided
+    (SPEC Open Questions).

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forge Report: Player Faction System</title>
+<style>
+  :root { --ink:#2b2118; --paper:#f3ead8; --muted:#7a6a55; --rule:#c9b48f; --wax:#8e1c1c; --wax2:#b8342b; --ok:#3f5b2f; --warn:#8a5a12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#d9cdb4; color:var(--ink); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  .sheet { max-width:920px; margin:32px auto; background:var(--paper); padding:48px 56px 56px; border:1px solid var(--rule);
+           box-shadow:0 2px 0 #bfae8a, 0 12px 40px rgba(0,0,0,.18); position:relative; }
+  header { display:flex; gap:32px; align-items:center; border-bottom:2px solid var(--rule); padding-bottom:24px; }
+  header h1 { font-size:30px; margin:0 0 6px; letter-spacing:.5px; }
+  header p { margin:2px 0; color:var(--muted); }
+  .seal { flex:0 0 170px; }
+  h2 { font-size:19px; text-transform:uppercase; letter-spacing:2px; color:var(--wax); margin:34px 0 10px;
+       border-bottom:1px solid var(--rule); padding-bottom:4px; }
+  ul { margin:6px 0 0; padding-left:20px; }
+  li { margin:4px 0; }
+  code { font:13px Consolas, monospace; background:#e8dcc2; padding:1px 4px; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin-top:8px; font-size:15px; }
+  th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th { color:var(--muted); font-weight:normal; text-transform:uppercase; font-size:12px; letter-spacing:1px; }
+  .tag { display:inline-block; font-size:12px; padding:1px 7px; border-radius:10px; border:1px solid currentColor; }
+  .hostile { color:#8e1c1c } .shunned { color:var(--warn) } .neutral { color:var(--muted) }
+  .friendly { color:var(--ok) } .member { color:#2f4b78 } .former { color:#5d4a6e }
+  .rejected li::marker { content:"✕  "; color:var(--wax); }
+  .weak li::marker { content:"△  "; color:var(--warn); }
+  .cast { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:12px; margin-top:10px; }
+  .card { border:1px solid var(--rule); padding:10px 12px; background:#f8f1e2; }
+  .card b { display:block; } .card i { color:var(--muted); font-size:14px; }
+  .gen { border-style:dashed; }
+  footer { margin-top:36px; color:var(--muted); font-size:13px; border-top:1px solid var(--rule); padding-top:12px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Wax seal: Hardened">
+    <defs>
+      <radialGradient id="w" cx="40%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#c8443a"/><stop offset="60%" stop-color="#8e1c1c"/><stop offset="100%" stop-color="#5a0f0f"/>
+      </radialGradient>
+      <path id="arc" d="M100,100 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/>
+    </defs>
+    <path fill="url(#w)" d="M100 8c12 0 16 9 27 12s20-3 28 6 2 18 7 28 15 12 15 25-10 15-13 26 4 20-5 28-18 2-28 7-12 15-31 15-19-10-30-14-21 1-28-8-1-18-6-28-15-13-15-26 10-15 13-26-3-20 6-28 18-2 28-6 12-11 25-11z"/>
+    <circle cx="100" cy="100" r="74" fill="none" stroke="#e7b3a6" stroke-opacity=".45" stroke-width="2"/>
+    <circle cx="100" cy="100" r="52" fill="none" stroke="#e7b3a6" stroke-opacity=".35" stroke-width="1.5"/>
+    <text font-family="Georgia,serif" font-size="13" letter-spacing="3" fill="#f2d6cc" fill-opacity=".85">
+      <textPath href="#arc" startOffset="2%">FORGED · PLAYER FACTION SYSTEM · 2026 ·</textPath>
+    </text>
+    <g fill="#f2d6cc" fill-opacity=".9">
+      <path d="M100 66 l10 18 h-20z"/><rect x="96" y="84" width="8" height="30"/><rect x="84" y="112" width="32" height="6" rx="2"/>
+    </g>
+    <text x="100" y="140" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" letter-spacing="2" fill="#fbe7df">HARDENED</text>
+  </svg>
+  <div>
+    <h1>Player Faction System</h1>
+    <p>Gothic-like, quest-joined factions: ranks, named standings, a Faction screen</p>
+    <p>Forged 2026-12-10 → 12-11 · for Valentin · goal: a brief for <code>bmad-spec</code></p>
+    <p>Brief: <code>forged-idea.md</code> · log: <code>.memlog.md</code></p>
+  </div>
+</header>
+
+<h2>Outcome</h2>
+<p>The idea is <b>hardened</b>. All eight of the original questions are answered. The mechanics don't depend on the roster, and the roster is left to the story. Slice 1 proves the loop with what Area 1 already has: join the <b>Company</b> at its lowest rank through Osgar's trust chain and an audience with Voss.</p>
+
+<h2>Standing: the core model</h2>
+<table>
+  <tr><th>Standing</th><th>Meaning</th><th>Derived tier</th></tr>
+  <tr><td><span class="tag hostile">Hostile</span></td><td>Only from story acts or enmity built into a faction</td><td>Hostile</td></tr>
+  <tr><td><span class="tag shunned">Shunned</span></td><td>Brush-off, no trade or quests, gates shut, fine topic open</td><td>Neutral</td></tr>
+  <tr><td><span class="tag neutral">Neutral</span></td><td>Default</td><td>Neutral</td></tr>
+  <tr><td><span class="tag friendly">Friendly</span></td><td>Assists you in fights</td><td>Friendly</td></tr>
+  <tr><td><span class="tag member">Member (rank N)</span></td><td>That rank's bundle</td><td>Friendly</td></tr>
+  <tr><td><span class="tag former">Former member</span></td><td>Left or expelled; the story decides how they treat you</td><td>Neutral</td></tr>
+</table>
+
+<h2>Locked decisions</h2>
+<ul>
+  <li><b>The mechanics don't depend on the roster.</b> Which factions exist is narrative content, decided later.</li>
+  <li><b>Joining is quest-only.</b> The binding act's warning lists what will close, with a way to back out.</li>
+  <li><b>Membership is a set,</b> limited by <b>exclusive</b> pairs. Switches and sub-factions are story-offered, and a faction you leave becomes Former member.</li>
+  <li><b>Leaving takes back nothing you earned.</b> It only ends future access.</li>
+  <li><b>Staying unaligned is a full path:</b> harder, not weaker. Faction access is a shortcut.</li>
+  <li><b>Named standings only.</b> The player keeps <code>Faction_Player</code>, and the existing tiers are derived from standing.</li>
+  <li><b>Faction-pair data has two switches:</b> Exclusive, and Shuns members (derived, never stored). Finer closures are per-topic dialogue conditions.</li>
+  <li><b>A witnessed murder → Shunned.</b> A fine to the authority NPC lifts it.</li>
+  <li><b>Promotion is pure story:</b> any authored NPC grants it, with a repeatable hint dialogue and no conditions shown.</li>
+  <li><b>Faction armor is given at ranks and special occasions,</b> never sold. Anyone can wear it.</li>
+  <li><b>The Faction screen shows only what you've discovered,</b> and a Shunned card names the cause and the fix. The stats screen shows the rank and opens the Faction screen.</li>
+  <li><b>The gang is a minor faction,</b> exclusive with the Company. Joining the Company closes some gang topics.</li>
+</ul>
+
+<h2>Rejected, and why</h2>
+<ul class="rejected">
+  <li><b>Double agent / cover membership:</b> spying belongs to its own quest system.</li>
+  <li><b>One membership for life:</b> Gothic 1's Fire → Water → Dark mage arc needs switches.</li>
+  <li><b>A reputation number:</b> a hidden threshold that sends players to the wiki.</li>
+  <li><b>Joining by swapping the player's <code>FactionSO</code>:</b> rivals would attack on sight.</li>
+  <li><b>Murder → Hostile:</b> it would block the way to the authority NPC.</li>
+  <li><b>Visible rank conditions, or the leader always promoting:</b> promotion stays a story scene.</li>
+  <li><b>Faction armor in shops; a wear restriction:</b> armor stays a mark of an occasion, and loot stays loot.</li>
+  <li><b>Disguise now:</b> deferred; the data must not block it.</li>
+</ul>
+
+<h2>Weak points that survived</h2>
+<ul class="weak">
+  <li>Opaque promotions, the Archolos complaint: only the hint dialogue mitigates them.</li>
+  <li>A murder has no lasting violent cost, only closed doors.</li>
+  <li>The roster, the gang's place, the Independents' camp and leader, and the Ring are all undesigned.</li>
+  <li><code>FactionSO</code> relations are static today; the design needs runtime, fact-driven changes.</li>
+  <li>The GDD still says "No faction reputation system" (lines 230, 854).</li>
+</ul>
+
+<h2>Who pressure-tested it</h2>
+<div class="cast">
+  <div class="card">🎲 <b>Samus Shepard</b><i>Game Designer: "A faction is a place with a leader and armor."</i></div>
+  <div class="card">🏛️ <b>Cloud Dragonborn</b><i>Game Architect: "Membership is data; decide what <q>none</q> means."</i></div>
+  <div class="card">📋 <b>John</b><i>PM: "Is the spy a Ring member or not?"</i></div>
+  <div class="card">🏗️ <b>Winston</b><i>Architect: "Derive the tiers; never store derived shunning."</i></div>
+  <div class="card">🎨 <b>Sally</b><i>UX: "The screen fills in like a journal."</i></div>
+  <div class="card">🎮 <b>Indie</b><i>Solo Dev: "Plug the system into a chain that already plays."</i></div>
+  <div class="card">🪵 <b>Splinter</b><i>Consensus Challenger: "Doors that close vs membership that changes."</i></div>
+  <div class="card">😤 <b>Grumbal</b><i>Adversary: "Murder must cost something."</i></div>
+  <div class="card">🛑 <b>Killjoy</b><i>Loop Stopper: "Prove the mechanics, not the story."</i></div>
+  <div class="card">✂️ <b>Yui</b><i>Craftsman: "Three mechanisms, one job each."</i></div>
+  <div class="card gen">🗡️ <b>Mirka</b><i>Gothic veteran: "Tell me what the gang stops doing."</i></div>
+  <div class="card gen">📜 <b>Hollis</b><i>Narrative designer: "Make Independents a faction on purpose."</i></div>
+  <div class="card gen">🧮 <b>Oskar</b><i>Min-maxer: "Free switching lets me collect factions."</i></div>
+  <div class="card gen">📉 <b>Rhea</b><i>Systems designer: "Never a hidden reputation number."</i></div>
+  <div class="card gen">⚒️ <b>Bruno</b><i>Gothic modder: "Promotion is a leader's line, not a system."</i></div>
+  <div class="card gen">🧪 <b>Tessa</b><i>QA lead: "A hostile quest giver soft-locks the save."</i></div>
+  <div class="card gen">🏹 <b>Maren</b><i>Unaligned looter: "Let me wear what I take."</i></div>
+  <div class="card gen">🧾 <b>Pell</b><i>A refusing reeve: "Say no in one line."</i></div>
+  <div class="card gen">🕵️ <b>Odile</b><i>Day-one spoiler: "List members and I post the rebel leader's name."</i></div>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-top:6px">Dashed cards are voices generated for this session.</p>
+
+<footer>bmad-forge-idea · session <code>player-faction-system</code> · next: <code>bmad-spec</code> with <code>forged-idea.md</code></footer>
+</div>
+</body>
+</html>
