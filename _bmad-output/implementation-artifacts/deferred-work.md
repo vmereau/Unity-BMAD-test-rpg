@@ -2176,8 +2176,9 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   tools and the bed walk.
 - **Mouth fill on a cell straddling the vault's edge** takes the highest ray hit as its bottom, so the lower part of
   such a cell could stay open. None shows with today's data (all six cells sit over the vault).
-- **Footbridge:** built once per stream (one stream today), and its deck rises above bed + 0.25 m where the water is
-  deeper than 0.2 m, so moving it near a pool would block the bed walk.
+- ~~**Footbridge:** built once per stream (one stream today), and its deck rises above bed + 0.25 m where the water is
+  deeper than 0.2 m, so moving it near a pool would block the bed walk.~~ Superseded 2026-12-10 by the trestle bridge
+  (spec-area-1-wilds-stream): it blocks the bed on purpose, the walk goes round its west end.
 - **A partial optional block** (`shell` or `block` missing a key, a stream without `depth`, a `ford` without `grade`)
   fails the whole `wilds.json`, not just that block; a wrong bed count only skips the stream.
 - **Cave channel water sits 0.3 m under the stream's water at the mouth** (7.5 vs 7.8): fine in graybox, match them
@@ -2213,3 +2214,16 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   - `CaveTests` check the stub and gallery from constants and box colliders, not from piece tops or the vault.
   - A piece switched off by hand comes back on a Sites run (hand edits keep transforms and removals only): delete it.
   - Dead code in the script (`cones_object`'s unused `centre` / `axis`, `flat_bottom`, `Builder.objects`).
+
+## From spec-area-1-wilds-stream (2026-12-10)
+
+- **Cart ruts and gravel at the ford's approaches** (artworks S4, S5): not built. The camp ground tools own decals and
+  no zone covers the stream; needs a zone or a wilds decal route.
+- **Ferns are sparse and small from eye height** (one eagle fern per 3.5 m of bank, a tall one per 9 m): the artworks
+  show a band. More would break the 50,000 triangle budget (48,958 today) unless the rocks get lighter.
+- **The cascade is one white ribbon**, not the artwork's four or five rock steps split by wet rocks: the terrain rule
+  gives an even slope there. Needs steps in the rule, or modelled ledges.
+- **The bed strip and rocks are seated at build time**: a terrain change needs a Sites run after it.
+- **Sound, wading splashes** (out of scope, later specs). The cave channel's water still sits a little under the
+  stream's at the mouth (see the cave-stream entry above).
+- **No Play walk as the player** was done by Claude: the walks were proven with the edit-mode harness and NavMesh paths.

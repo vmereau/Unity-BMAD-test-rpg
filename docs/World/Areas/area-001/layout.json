@@ -3150,11 +3150,11 @@
       "id": "wild-footbridge",
       "kind": "point",
       "name": "Ford footbridge",
-      "x": 95.5,
-      "z": -17.5,
+      "x": 94.5,
+      "z": -16.3,
       "yaw": 0,
       "art": [],
-      "note": "Plank footbridge across the stream, just downstream of the ford, for workers walking the quarry road. The deck runs along local X (yaw 0 = along world X). Massing."
+      "note": "Trestle footbridge across the whole stream, just downstream of the ford, for workers walking the quarry road. The deck runs along local X (yaw 0 = along world X); this point is the model's origin, 7.1 m from the deck's west end. Moved 1.2 m north and 1 m west on 2026-12-10: its west ramp stands clear of the cart road and its east end meets the bank top."
     },
     {
       "id": "wild-tooth",

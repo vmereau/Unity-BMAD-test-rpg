@@ -39,9 +39,109 @@ namespace Game.Editor.World
         /// <see cref="MaxCut"/> into higher ground, so it runs along a rock face's foot without eating the face. Where it
         /// crosses <see cref="FordRoad"/> the road eases down to the bed at <see cref="FordGrade"/>.
         /// </summary>
+        /// <summary>
+        /// The bed's relief (wilds.json → stream → relief): a deeper channel that winds from side to side and a gravel bar
+        /// on the inside of each bend, so the water narrows and widens. Null: a flat bed.
+        /// </summary>
+        public sealed class StreamRelief
+        {
+            public float Meander;      // how far the channel swings either side of the line
+            public float Wavelength;   // metres along the stream for one full swing
+            public float Channel;      // how much deeper the channel is than the bed
+            public float Bar;          // a bar's height over the bed at the bend's tightest
+            public float BarAt;        // a bar's crest, metres from the line on the side away from the channel
+            public float ClearRoad;    // no relief within this distance of the ford road's line
+        }
+
         public sealed class Stream
         {
+            public const float POOL = 0.4f;            // water this deep is a pool: the channel is not cut deeper there
+            private const float RELIEF_HALF = 2.5f;    // the relief never reaches further from the line
+            private const float RELIEF_EDGE = 1.7f;    // ... and fades out from here
+            private const float RELIEF_ENDS = 3f;      // metres over which it eases in at each end
+            private const float CHANNEL_HALF = 0.9f, BAR_HALF = 1f;
+            private const float CALM = 0.05f, STEEP = 0.15f;   // bed drop per metre: full relief under the first, none over the second
+
             public string Id;
+            public StreamRelief Relief;
+
+            public float Length
+            {
+                get
+                {
+                    float total = 0f;
+                    for (int i = 1; i < Line.Length; i++) total += Vector2.Distance(Line[i - 1], Line[i]);
+                    return total;
+                }
+            }
+
+            /// <summary>Where the deeper channel runs at this distance along: metres from the line, positive on the left of the flow.</summary>
+            public float ChannelAt(float along) => Relief == null ? 0f : Relief.Meander * Mathf.Sin(along * 2f * Mathf.PI / Relief.Wavelength);
+
+            /// <summary>
+            /// The relief's offset over the flat bed at <paramref name="side"/> metres from the line (positive on the left of
+            /// the flow) and <paramref name="along"/> metres down it. <paramref name="roadDistance"/> is the distance to the
+            /// ford road's line (the crossing stays flat). Zero on a cascade and at both ends.
+            /// </summary>
+            public float ReliefAt(float side, float along, float roadDistance)
+            {
+                if (Relief == null || Mathf.Abs(side) >= RELIEF_HALF) return 0f;
+                float total = Length;
+                float k = Math.Ramp(along, 0f, RELIEF_ENDS) * (1f - Math.Ramp(along, total - RELIEF_ENDS, total))
+                          * Math.Ramp(roadDistance, Relief.ClearRoad, Relief.ClearRoad + 2f)
+                          * (1f - Math.Ramp(Mathf.Abs(BedAt(along - 1f) - BedAt(along + 1f)) * 0.5f, CALM, STEEP));
+                if (k <= 0f) return 0f;
+                float m = ChannelAt(along), bend = Relief.Meander > 0f ? Mathf.Abs(m) / Relief.Meander : 0f;
+                float c = (side - m) / CHANNEL_HALF, b = (side + Mathf.Sign(m) * Relief.BarAt) / BAR_HALF;
+                float channel = -Relief.Channel * Mathf.Exp(-c * c) * (1f - Math.Ramp(At(Depth, along), POOL - 0.1f, POOL));
+                float bar = Relief.Bar * bend * Mathf.Exp(-b * b);
+                return (channel + bar) * (1f - Math.Ramp(Mathf.Abs(side), RELIEF_EDGE, RELIEF_HALF)) * k;
+            }
+
+            /// <summary>The point <paramref name="along"/> metres down the line and <paramref name="side"/> metres to its left.</summary>
+            public Vector2 PointAt(float along, float side)
+            {
+                float walked = 0f;
+                for (int i = 1; i < Line.Length; i++)
+                {
+                    Vector2 ab = Line[i] - Line[i - 1];
+                    float length = ab.magnitude;
+                    if (length <= 0f) continue;
+                    if (along <= walked + length || i == Line.Length - 1)
+                    {
+                        Vector2 dir = ab / length;
+                        return Line[i - 1] + dir * (along - walked) + new Vector2(-dir.y, dir.x) * side;
+                    }
+                    walked += length;
+                }
+                return Line[0];
+            }
+
+            /// <summary>As <see cref="Distance"/>, signed: positive on the left of the flow.</summary>
+            public float Side(Vector2 p, out float along, out bool pastEnd)
+            {
+                float best = float.PositiveInfinity, walked = 0f, sign = 1f;
+                along = 0f;
+                pastEnd = false;
+                for (int i = 1; i < Line.Length; i++)
+                {
+                    Vector2 a = Line[i - 1], ab = Line[i] - a;
+                    float length = ab.magnitude;
+                    if (length <= 0f) continue;
+                    float raw = Vector2.Dot(p - a, ab) / (length * length), t = Mathf.Clamp01(raw);
+                    float d = Vector2.Distance(p, a + ab * t);
+                    if (d < best)
+                    {
+                        best = d;
+                        along = walked + t * length;
+                        pastEnd = (i == 1 && raw < 0f) || (i == Line.Length - 1 && raw > 1f);
+                        sign = ab.x * (p.y - a.y) - ab.y * (p.x - a.x) >= 0f ? 1f : -1f;
+                    }
+                    walked += length;
+                }
+                return best * sign;
+            }
+
             public Vector2[] Line;
             public float[] Bed, Depth;
             public float Width, Bank, TreeFree, WaterWidth, MaxCut, FordGrade, FordRoadWidth;
@@ -161,6 +261,7 @@ namespace Game.Editor.World
                         Id = id, Line = line, Bed = bed, Depth = depth, Width = F(n, "width"), Bank = F(n, "bank"), TreeFree = F(n, "tree_free"),
                         WaterWidth = F(n, "water_width"), MaxCut = F(n, "max_cut"),
                     };
+                    if (n["relief"] is JObject relief) stream.Relief = ReadRelief(id, relief, stream.Width, warnings);
                     if (n["ford"] is JObject ford)
                     {
                         if (Line(features, (string)ford["road"], out Vector2[] road))
@@ -315,6 +416,8 @@ namespace Game.Editor.World
                 if (ford > 0f) run = Mathf.Lerp(run, Mathf.Max(run, FORD_SMOOTH * Mathf.Abs(h - bed) / st.FordGrade), ford);
             }
             if (d >= half + run) return h;
+            if (st.Relief != null && d < half)
+                bed += st.ReliefAt(st.Side(p, out _, out _), along, st.FordRoad != null ? Math.PolylineDistance(p, st.FordRoad, out _) : float.MaxValue);
             float shaped = Mathf.Lerp(bed, h, Math.Ramp(d, half, half + run));
             // Ground far above the bed (a rock face) is left alone; the cut fades out instead of stopping at a step.
             float reach = 1f - Math.Ramp(h - bed, st.MaxCut, st.MaxCut + CUT_FADE);
@@ -441,6 +544,29 @@ namespace Game.Editor.World
                 case "south": return Vector2.down;
                 default: throw new FormatException($"face must be west, east, north or south, not '{face}'");
             }
+        }
+
+        /// <summary>The relief block, or null with a warning when a number is missing or out of range (the bed then stays flat).</summary>
+        private static StreamRelief ReadRelief(string id, JObject n, float width, List<string> warnings)
+        {
+            try
+            {
+                var r = new StreamRelief
+                {
+                    Meander = F(n, "meander"), Wavelength = F(n, "wavelength"), Channel = F(n, "channel"), Bar = F(n, "bar"),
+                    BarAt = F(n, "bar_at"), ClearRoad = F(n, "clear_road"),
+                };
+                string bad = r.Meander < 0f || r.Meander > width * 0.5f - 1f ? "meander (0 .. half the width less 1 m)"
+                    : r.Wavelength < 6f ? "wavelength (6 m or more)"
+                    : r.Channel < 0f || r.Channel > 0.3f ? "channel (0 .. 0.3)"
+                    : r.Bar < 0f || r.Bar > 0.4f ? "bar (0 .. 0.4)"
+                    : r.BarAt < 0f || r.BarAt > width * 0.5f ? "bar_at (0 .. half the width)"
+                    : r.ClearRoad < 0f ? "clear_road (0 or more)" : null;
+                if (bad == null) return r;
+                warnings?.Add($"stream '{id}': relief {bad} is out of range, the bed stays flat");
+            }
+            catch (FormatException e) { warnings?.Add($"stream '{id}': relief {e.Message}, the bed stays flat"); }
+            return null;
         }
 
         private static Cave ReadCave(JObject n)

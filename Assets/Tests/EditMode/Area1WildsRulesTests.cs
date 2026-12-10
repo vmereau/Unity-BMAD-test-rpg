@@ -258,5 +258,71 @@ namespace Tests.EditMode
             var p = new Vector2(97.3f, 12.1f);
             Assert.AreEqual(a.Height(p, 2f, 50f), b.Height(p, 2f, 50f));
         }
+
+        private const string RELIEF = @"""relief"": { ""meander"": 0.9, ""wavelength"": 22, ""channel"": 0.12, ""bar"": 0.27, ""bar_at"": 1.5, ""clear_road"": 3.6 }, ";
+
+        private static Area1WildsRules ReadWith(string relief, List<string> warnings = null)
+        {
+            string json = WILDS.Replace(@"""water_width"": 2,", relief + @"""water_width"": 2,");
+            Assert.AreNotEqual(WILDS, json);
+            Assert.IsTrue(Area1WildsRules.TryRead(Features(), json, out Area1WildsRules rules, out string problem, warnings), problem);
+            return rules;
+        }
+
+        [Test]
+        public void Relief_CutsAChannel_RaisesABarInsideTheBend_AndKeepsTheFordFlat()
+        {
+            Area1WildsRules flat = Read(), rules = ReadWith(RELIEF);
+            Area1WildsRules.Stream st = rules.Streams[0];
+            Assert.IsNotNull(st.Relief);
+            // The stream runs east, so its left is north. A quarter wavelength down, the channel is at its furthest left.
+            Assert.AreEqual(0.9f, st.ChannelAt(5.5f), 1e-3f);
+            var channel = new Vector2(5.5f, 200.9f); var bar = new Vector2(5.5f, 198.5f);
+            Assert.AreEqual(-0.12f, rules.Height(channel, 4f, FAR) - flat.Height(channel, 4f, FAR), 0.01f, "the channel");
+            Assert.AreEqual(0.27f, rules.Height(bar, 4f, FAR) - flat.Height(bar, 4f, FAR), 0.01f, "the bar, on the other side");
+            var ford = new Vector2(60f, 200.9f);
+            Assert.AreEqual(flat.Height(ford, 4f, FAR), rules.Height(ford, 4f, FAR), 1e-4f, "nothing on the ford road");
+            var bank = new Vector2(5.5f, 203f);
+            Assert.AreEqual(flat.Height(bank, 4f, FAR), rules.Height(bank, 4f, FAR), 1e-4f, "nothing on the banks");
+            Assert.AreEqual(0f, st.ReliefAt(0.9f, 0f, FAR), 1e-4f, "eased out at the stream's start");
+        }
+
+        [Test]
+        public void Relief_StaysInsideItsNumbers_AndNeverCutsAPoolDeeper()
+        {
+            Area1WildsRules.Stream st = ReadWith(RELIEF).Streams[0];
+            for (float along = 0f; along <= st.Length; along += 0.5f)
+                for (float side = -2.5f; side <= 2.5f; side += 0.25f)
+                    Assert.That(st.ReliefAt(side, along, FAR), Is.InRange(-0.12f - 1e-4f, 0.27f + 1e-4f));
+            st.Depth = new[] { 0.6f, 0.6f, 0.6f };
+            for (float side = -2.5f; side <= 2.5f; side += 0.25f)
+                Assert.GreaterOrEqual(st.ReliefAt(side, 16.5f, FAR), 0f, "a pool is not cut deeper");
+        }
+
+        [Test]
+        public void Relief_Absent_IsAFlatBed_AndOutOfRangeWarns()
+        {
+            Assert.IsNull(Read().Streams[0].Relief);
+            Assert.AreEqual(0f, Read().Streams[0].ReliefAt(0f, 20f, FAR));
+            foreach (string bad in new[] { RELIEF.Replace(@"""channel"": 0.12", @"""channel"": 0.9"), RELIEF.Replace(@"""bar"": 0.27", @"""bar"": -1"),
+                                           RELIEF.Replace(@"""wavelength"": 22", @"""wavelength"": ""long""") })
+            {
+                var warnings = new List<string>();
+                Area1WildsRules rules = ReadWith(bad, warnings);
+                Assert.IsNull(rules.Streams[0].Relief, bad);
+                Assert.That(warnings, Has.Some.Contains("relief"));
+                Assert.AreEqual(2f, rules.Height(new Vector2(40f, 200f), 4f, FAR), 1e-3f, "the stream is still cut, flat");
+            }
+        }
+
+        [Test]
+        public void Stream_SideAndPointAt_Agree()
+        {
+            Area1WildsRules.Stream st = Read().Streams[0];
+            Assert.AreEqual(1.2f, st.Side(st.PointAt(10f, 1.2f), out float along, out _), 1e-3f);
+            Assert.AreEqual(10f, along, 1e-3f);
+            Assert.AreEqual(-0.7f, st.Side(st.PointAt(55f, -0.7f), out _, out _), 1e-3f);
+            Assert.AreEqual(80f, st.Length, 1e-3f);
+        }
     }
 }

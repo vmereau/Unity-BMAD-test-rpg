@@ -301,10 +301,10 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
   **Built 2026-12-10** (`spec-area-1-spider-cave`, `Art/Environment/Cave/CAVE_CONCEPTS.md` → As built): larger shell
   with two passages, modelled cut stone, side room and collapse field, pack rock, slot light and look volume. Left:
   the brood mother, loot in the room, sound, a clock-driven slot light.
-- `cave-stream`: water material, rocks along the bed, the falls under the scarp (S13's target), sound. Keep the bed
-  walkable and no deeper than the knee.
-- `ford-and-footbridge`: ford stones and gravel on the quarry road at (95, −24), plank footbridge at (95.5, −17.5).
-  The road must stay walkable for carts and agents.
+- `cave-stream` (built 2026-12-10, `spec-area-1-wilds-stream`): flow water, pebble bed, rocks and ferns, the white
+  cascade under the scarp (S13's target). Left: sound, wading splashes. Keep the bed walkable and no deeper than the knee.
+- `ford-and-footbridge` (built 2026-12-10, same spec): open shallow ford on the quarry road at (95, −24), trestle
+  footbridge bank to bank at (94.5, −16.3). Left: wheel ruts and gravel on the road's approaches.
 - `tooth`: 12 m crag, ledges, cairn and cache; vista V6. Must stay under the fort tower's read from the camp.
 - `runaways-hollow` (110.5, −68), `gibbet-and-road-dressing` (gibbet (75, −20), broken cart (125, −41)), `wolf-meadow`
   (75, −125), `stele` (120, 8), `fishing-spot` (105, 12).

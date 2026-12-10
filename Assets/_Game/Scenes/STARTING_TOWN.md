@@ -302,8 +302,9 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   verge and thin trees to 25 m; a tree-free corridor keeps the ford → Tooth line (S11).
 - **Stream** (`wild-stream` + `wilds.json` `stream`, spec-area-1-design-cave-stream): from the cave mouth (120, −112)
   down the scarp foot to the lake at (100, 10), where the bed runs out into the lake with no sill, bed and water depth per point (water ankle to knee deep, never over
-  the head: lowest walk y −1.79 over the valley water at −2). Crosses the quarry road at (95, −24) by a ford; a plank
-  footbridge at (95.5, −17.5); falls under the scarp at the largest drop (S13's target). A tree-free band 5 m past
+  the head: lowest walk y −1.79 over the valley water at −2). Crosses the quarry road at (95, −24) by a ford (0.2 m of open water, no
+  stones: carts pass); a trestle footbridge bank to bank at (94.5, −16.3), clear of the road; a winding channel and
+  gravel bars from the `relief` block; falls under the scarp at the largest drop (S13's target). A tree-free band 5 m past
   the bank tops. The terrain rule never cuts the stream into the rock round the cave passage (`InCaveRock`).
 - **`Area1_Blockout/Cave`** (Sites): the natural lower part is an instance of `Art/Environment/Cave/CaveShell.fbx`
   (children `Shell`: double-sided rock with a mesh collider; `Water`: channel and spring pool, no collider, ignored by
@@ -320,9 +321,12 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   exit at (129, −88). `Mouth_Fill/Fill_*` (six rock columns) close the terrain hole above the arch, behind the mouth
   boulders. Two `NavMeshLink`s. Without the parts file Sites builds the bare shell and its own block; without the FBX,
   the old box tunnel and chamber.
-- **`Area1_Blockout/Wilds/Stream`** (Sites): `Water_*` ribbons (wider over the pools), `FallsRock_*` on the scarp-side
-  bank (the west bank is the dry path past the falls), `FordStone_0..3` a metre north of the road's edge, `Footbridge`
-  (two low plank decks, top at most 0.25 m over the bed so a walker coming up the bed steps over it, end posts only).
+- **`Area1_Blockout/Wilds/Stream/Pieces`** (Sites, spec-area-1-wilds-stream): `Water` (flow ribbon), `Bed` (pebble
+  strip), `Footbridge` (deck x 87.4..100.2 at z −16.3, top y 0.39, 0.75 m over the water, three trestles in the
+  stream, a 2.6 m ramp down the low west bank to x 84.8), and the dressing groups `MouthApron`, `Reach_1..6`, `Falls`
+  (boulders on both edges of the cascade; the west bank stays the dry path), `LakeMouth`, `Ford` (two boulders set
+  back from the road). The walk up the bed leaves the water at the ford and passes round the bridge's west end.
+  Move a piece, then Hand Edits (Scan, tick, Save) and rebake.
 - **`Area1_Blockout/Wilds`** (Sites): `Gibbet` (75, −20), `BrokenCart` (125, −41), `RunawaysHollow` (110.5, −68),
   `WolfMeadow` (75, −125), `Stele` (120, 8), `FishingSpot` (105, 12), `Tooth` (nine 1 m ledges, cairn, cache).
 - **Hand-owned:** `Enemies/CaveSpiders` (two in the chamber, one at the mouth) and `Enemies/WildsMarkers` (EditorOnly

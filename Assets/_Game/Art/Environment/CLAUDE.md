@@ -17,6 +17,7 @@
 | `ANCIENT_CIVILIZATION.md` | Before any ruins prompt, ruin piece or placeholder (status, what holds, placeholder packs) |
 | `RUINS_LOOK_TEST.md` | Generating or judging look-test batch 1 (M1–M3, P1–P3), filling the verdict log |
 | `Cave/CAVE_CONCEPTS.md` | Generating or judging a spider cave artwork (V1–V7), or before building the cave (captures, prompts, build brief, verdicts, as built) |
+| `Wilds/STREAM_CONCEPTS.md` | Generating or judging a wilds stream artwork (S1–S5), or before building the cave stream, its ford and footbridge (captures, prompts, build brief, verdicts) |
 
 ---
 

@@ -59,7 +59,15 @@
         "road": "quarry-road",
         "grade": 0.1
       },
-      "_about": "bed: absolute ground height of the bed at each line point (world y), set after the scarp and crags; depth: water over the bed there (surface = bed + depth, never rising downstream; visual only, swimming starts at 1.3 m); width: bed width; bank: metres over which the bed eases into the ground beside it; tree_free: metres past the bank kept clear; water_width: water ribbon width in the runs (pools at depth >= 0.4 fill the bed); max_cut: the bed never cuts more than this into higher ground (it fades out over 1.5 m more), so it runs along the scarp's foot without eating the face or the rock over the cave mouth; ford: where the stream crosses that road, the road eases down to the bed at this grade. The cut never reaches the cave's rock: points within the tunnel's half width + 1.5 m of its line (behind the mouth) are left alone."
+      "relief": {
+        "meander": 0.9,
+        "wavelength": 22,
+        "channel": 0.12,
+        "bar": 0.27,
+        "bar_at": 1.5,
+        "clear_road": 3.6
+      },
+      "_about": "bed: absolute ground height of the bed at each line point (world y), set after the scarp and crags; depth: water over the bed there (surface = bed + depth, never rising downstream; visual only, swimming starts at 1.3 m); width: bed width; bank: metres over which the bed eases into the ground beside it; tree_free: metres past the bank kept clear; water_width: water ribbon width in the runs (pools at depth >= 0.4 fill the bed); max_cut: the bed never cuts more than this into higher ground (it fades out over 1.5 m more), so it runs along the scarp's foot without eating the face or the rock over the cave mouth; ford: where the stream crosses that road, the road eases down to the bed at this grade. The cut never reaches the cave's rock: points within the tunnel's half width + 1.5 m of its line (behind the mouth) are left alone. relief (optional; absent or out of range: a flat bed): a channel `channel` m deeper than the bed swings `meander` m either side of the line every `wavelength` m, with a gravel bar up to `bar` m high whose crest is `bar_at` m from the line on the inside of each bend; nothing within `clear_road` m of the ford road's line, on a cascade (bed dropping over 0.15 m per metre), in the last 3 m of each end or past 2.5 m from the line; the channel is not cut where the water is 0.4 m deep or more."
     }
   },
   "knoll": {

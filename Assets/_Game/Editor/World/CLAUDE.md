@@ -121,12 +121,30 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   half-width + 1.5 m of the tunnel line), where cutting would open the shell to the sky (nor paints it). Behind the
   first point nothing is cut; past the last the bed runs out round its end point and only cuts, so it opens into the
   lake with no sill. Ground under the bed inside the line is filled to it (a level walk). Banks are a fixed `bank` run,
-  so a deep cut gives a steep bank (44–55° in places today). Sites builds `Wilds/Stream`: water ribbons (a segment
-  with an end at depth ≥ 0.4 fills the bed's width), falls rocks on the higher bank at the largest drop (the lower bank
-  is the dry path beside the falls), ford stones a metre clear of the ford road's edge where the line crosses it within
-  half its width, and the footbridge at `wild-footbridge`. Keep the deck low (top ≤ bed + 0.25 m) with posts at its ends only: a deck
-  0.5 m over the bed or a post in the water blocked the bed walk. A line that runs into the scarp foot stalls the
-  walk: add a point rather than deepen the bed.
+  so a deep cut gives a steep bank (44–55° in places today). A line that runs into the scarp foot stalls the
+  walk: add a point rather than deepen the bed. An optional `relief` block (`meander`, `wavelength`, `channel`, `bar`,
+  `bar_at`, `clear_road`) adds a winding deeper channel and a gravel bar inside each bend, eased out at the banks, the
+  ends, the ford road and the cascade; a missing or out-of-range number warns and leaves the bed flat.
+- **Stream pieces** (`spec-area-1-wilds-stream`; look and as built: `Art/Environment/Wilds/STREAM_CONCEPTS.md`). Sites
+  builds `Wilds/Stream/Pieces`, each one movable through the Hand Edits window: `Water` (one flow ribbon,
+  `StreamWaterMesh`, `M_Stream_Water` on `Game/StreamWater`: white on slopes by vertex colour, faded out at the lake),
+  `Bed` (a pebble strip draped on the ground, `M_Stream_Bed` on `Game/StreamBed`, cover and wetness by vertex colour),
+  `Footbridge` (model + `Footbridge.json` from `Art/Environment/Wilds/models/footbridge/Source~/build_footbridge.py`,
+  the only source of its sizes; seated `overWater` above the surface at `wild-footbridge`, the ramp pitched to the
+  ground), and one group per span (`MouthApron`, `Reach_1..6`, `Falls`, `LakeMouth`, `Ford`) of pack rocks and ferns
+  planned by `StreamLayout.Plan` (pure, seeded). Only bank boulders and the bridge collide; the 1.5 m lane along the
+  channel, the ford road and the bridge line are kept clear by the plan. Missing material, model or pack prefab: box
+  water / box bridge / that dressing skipped, one error naming them. Rules found building it:
+  - The bridge stands on trestles in the water, so the ground under its deck is closed: the bed walk leaves the water
+    at the ford and passes round the bridge's west end. Moving `wild-footbridge` changes which rocks the plan drops.
+  - The pieces don't follow a terrain change: after a terrain run, run Sites again (the bed strip and the rocks are
+    seated on the ground at build time).
+  - Pack rocks carry up to five detail levels; count the first only against a budget. The mountain pack's plants
+    (`SM_Plant_0x`, `SM_Fern_01`) render straw and rust coloured in URP: the greens are `SM_EagleFern_*` copies of
+    one detail level (no LOD group).
+  - Water tuning lives on the material: `_Clarity` 1.5 with `_MinTint` 0.22 and `_MaxTint` 0.72 (at 1 a knee-deep
+    pool seen at a low angle goes black). Set values again after a shader reimport and `SaveAssets`: a value set in
+    the same call as the import was lost once.
 - **Cave pieces** (`spec-area-1-spider-cave`; look and as built: `Art/Environment/Cave/CAVE_CONCEPTS.md`). The same
   script also writes the parts file `Art/Environment/Cave/Cave.json` (named by `shell.parts` in `wilds.json`, read by
   the pure `CaveParts`): 32 pieces, each with its first pose, meshes (materials by name, how each meets the bake:

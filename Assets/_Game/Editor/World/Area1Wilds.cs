@@ -44,7 +44,14 @@ namespace Game.Editor.World
         private const float DECK_STEP = 0.25f;      // the deck's top over the bed, under the controller's 0.3 m step
         private const float ROCK_RADIUS = 3.25f;    // the low rock mesh's half width at scale 1
         private const float WATER_OVERLAP = 0.8f;   // ribbons run past their ends so the bends leave no gap
-        private const float FALLS_DROP = 2f;
+        private const string STREAM_WATER = "Assets/_Game/Art/Environment/Wilds/Materials/M_Stream_Water.mat";
+        private const string STREAM_BED = "Assets/_Game/Art/Environment/Wilds/Materials/M_Stream_Bed.mat";
+        private const string FOOTBRIDGE_MODEL = "Assets/_Game/Art/Environment/Wilds/models/footbridge/Footbridge.fbx";
+        private const string FOOTBRIDGE_PARTS = "Assets/_Game/Art/Environment/Wilds/models/footbridge/Footbridge.json";
+        private const float STREAM_HALF = 4.5f;     // the water ribbon reaches at most this far from the line
+        private const float BED_HALF = 6f;          // ... and the pebble strip this far (the ford's beaches)
+        private const float BED_FROM = 1.5f;        // the strip starts past the mouth's terrain hole
+        private const float RAMP_MAX_PITCH = 25f;
         private const float POOL_DEPTH = 0.4f;  // water this deep fills the stream's bed (wilds.json stream _about)        // a bed drop past this between two points is the falls
 
         // ------------------------------------------------------------------------------------ cave
@@ -720,11 +727,253 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// The stream's massing: its water (flat ribbons on the surface, no collider: the bed is the walk), rocks at the
-        /// falls, stepping stones beside the ford road's line, and the footbridge.
+        /// The stream (spec-area-1-wilds-stream; look: Art/Environment/Wilds/STREAM_CONCEPTS.md), as pieces under
+        /// <c>Stream/Pieces</c>: <c>Water</c> (one ribbon on the surface) and <c>Bed</c> (the pebble strip draped on the
+        /// ground), both dressing; the rocks, stones and ferns of <see cref="StreamLayout"/>, one group per stretch; and
+        /// the <c>Footbridge</c>. The bed is the walk: only bank boulders and the bridge collide. Whatever is missing
+        /// (a material, the bridge's model, a pack prefab) is named in one error and replaced by the graybox or left out.
         /// </summary>
         private static void BuildStream(Area1WildsRules.Stream st, IReadOnlyDictionary<string, JObject> features, Terrain terrain,
             Material timber, Material stone, Material water, GameObject rockLow, Transform root)
+        {
+            var missing = new List<string>();
+            Transform pieces = Group(PIECES, root);
+            float Ground(Vector2 p) => Area1BlockoutBuilder.Ground(terrain, p);
+            float total = st.Length;
+
+            // Water: one ribbon from the mouth to the lake, its edges under the banks, fading out at the lake's level.
+            var flow = AssetDatabase.LoadAssetAtPath<Material>(STREAM_WATER);
+            Mesh ribbon = flow == null ? null : StreamWaterMesh.Build(StreamWaterMesh.Sections(st, 0f, total, STREAM_HALF, Ground, false, true), "StreamWater");
+            if (ribbon != null) MeshPiece("Water", pieces, ribbon, flow);
+            else
+            {
+                if (flow == null) missing.Add(STREAM_WATER);
+                BuildWaterBoxes(st, water, Group("Water", pieces));
+            }
+
+            // Bed: pebbles over the terrain's own paint, from just outside the mouth's hole to the lake.
+            var pebbles = AssetDatabase.LoadAssetAtPath<Material>(STREAM_BED);
+            Mesh bed = pebbles == null ? null : StreamWaterMesh.BuildBed(st, BED_FROM, total, BED_HALF, Ground, "StreamBed");
+            if (bed != null) MeshPiece("Bed", pieces, bed, pebbles);
+            else if (pebbles == null) missing.Add(STREAM_BED);
+
+            // Footbridge first: the dressing keeps off its line.
+            (Vector2 a, Vector2 b)? bridgeLine = null;
+            if (features.TryGetValue(FOOTBRIDGE_FEATURE, out JObject f) && Area1BlockoutBuilder.HasPosition(f))
+            {
+                Vector2 at = Area1BlockoutBuilder.Position(f);
+                float yaw = (float?)f["yaw"] ?? 0f;
+                Transform bridge = Group("Footbridge", pieces);
+                if (FootbridgeParts.TryLoad(FOOTBRIDGE_PARTS, out FootbridgeParts parts, out string problem)
+                    && BuildFootbridge(parts, st, at, yaw, terrain, bridge, out problem))
+                {
+                    Vector3 x3 = Quaternion.Euler(0f, yaw, 0f) * Vector3.right;
+                    var x = new Vector2(x3.x, x3.z);
+                    bridgeLine = (at + x * (parts.DeckFrom - parts.RampLength), at + x * parts.DeckTo);
+                }
+                else
+                {
+                    missing.Add(problem);
+                    BuildBoxFootbridge(st, at, yaw, terrain, timber, bridge);
+                }
+            }
+
+            // Rocks, stones and plants, one group per stretch, each seated on the ground as it is now.
+            var groups = new Dictionary<string, Transform>();
+            foreach ((string piece, float from, float to) in StreamLayout.Spans(st))
+            {
+                Transform g = Group(piece, pieces);
+                Vector2 mid = st.PointAt((from + to) * 0.5f, 0f);
+                g.position = At(mid, Ground(mid));
+                groups[piece] = g;
+            }
+            if (StreamLayout.FordAlong(st, out float ford))
+            {
+                Transform g = Group("Ford", pieces);
+                Vector2 mid = st.PointAt(ford, 0f);
+                g.position = At(mid, Ground(mid));
+                groups["Ford"] = g;
+            }
+            var prefabs = new Dictionary<string, GameObject>();
+            GameObject Pack(string name)
+            {
+                if (prefabs.TryGetValue(name, out GameObject found)) return found;
+                found = FindPrefab(name);
+                if (found == null) missing.Add("pack prefab " + name);
+                return prefabs[name] = found;
+            }
+            var counts = new Dictionary<string, int>();
+            foreach (StreamLayout.Item item in StreamLayout.Plan(st, bridgeLine, SEED))
+            {
+                if (!groups.TryGetValue(item.Piece, out Transform group)) continue;
+                Vector2 p = st.PointAt(item.Along, item.Side);
+                counts.TryGetValue(item.Piece + item.Kind, out int n);
+                counts[item.Piece + item.Kind] = n + 1;
+                string name = $"{item.Kind}_{n:00}";
+                Quaternion turn = Quaternion.Euler(0f, item.Yaw, 0f);
+                if (item.Kind == StreamLayout.Kind.Fern || item.Kind == StreamLayout.Kind.Plant)
+                {
+                    GameObject prefab = Pack(item.Kind == StreamLayout.Kind.Fern ? StreamLayout.FERN : StreamLayout.PLANT);
+                    if (prefab == null) continue;
+                    Transform plant = PlantCopy(prefab, item.Kind == StreamLayout.Kind.Fern ? StreamLayout.FERN_LOD : StreamLayout.PLANT_LOD, name, group);
+                    plant.SetPositionAndRotation(At(p, Ground(p) - 0.03f), turn);
+                    plant.localScale = Vector3.one * item.Scale;
+                    continue;
+                }
+                StreamLayout.Rock rock = (item.Kind == StreamLayout.Kind.Boulder ? StreamLayout.Boulders : StreamLayout.Stones)[item.Variant];
+                GameObject rockPrefab = Pack(rock.Prefab);
+                if (rockPrefab == null) continue;
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(rockPrefab, group);
+                instance.name = name;
+                // The pack's pivots are off their rocks: seat the mesh's own middle on the point, its foot sunk in the ground.
+                Bounds own = PrefabBounds(rockPrefab);
+                Vector3 scale = Vector3.one * item.Scale;
+                Vector3 offset = turn * Vector3.Scale(new Vector3(own.center.x, own.min.y, own.center.z), scale);
+                instance.transform.SetPositionAndRotation(At(p, Ground(p) - rock.Height * item.Scale * item.Sunk) - offset, turn);
+                instance.transform.localScale = scale;
+                bool hasCollider = false;
+                foreach (Collider c in instance.GetComponentsInChildren<Collider>()) { c.enabled = item.Collides; hasCollider = true; }
+                if (item.Collides && !hasCollider) AddRockCollider(instance);
+                if (!item.Collides) instance.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            }
+
+            if (missing.Count > 0)
+                GameLog.Error(TAG, $"Stream '{st.Id}': {string.Join("; ", missing.Distinct())}. The graybox stands in or the dressing is left out.");
+        }
+
+        /// <summary>A generated mesh as a piece of dressing: drawn, never collided with, left out of the bake, casting no shadow.</summary>
+        private static void MeshPiece(string name, Transform parent, Mesh mesh, Material material)
+        {
+            Transform piece = Group(name, parent);
+            piece.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = piece.gameObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            piece.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+        }
+
+        /// <summary>One detail level of a pack plant as a plain mesh object: no LOD group, no collider, out of the bake.</summary>
+        private static Transform PlantCopy(GameObject prefab, int lod, string name, Transform parent)
+        {
+            Renderer source = null;
+            var group = prefab.GetComponentInChildren<LODGroup>();
+            if (group != null)
+            {
+                LOD[] lods = group.GetLODs();
+                source = lods[Mathf.Min(lod, lods.Length - 1)].renderers.FirstOrDefault(r => r != null);
+            }
+            if (source == null) source = prefab.GetComponentInChildren<MeshRenderer>();
+            Transform plant = Group(name, parent);
+            Transform mesh = Group("Mesh", plant);
+            // Keep the renderer's own pose inside the prefab (pack plants are turned or scaled on a child).
+            mesh.localPosition = prefab.transform.InverseTransformPoint(source.transform.position);
+            mesh.localRotation = Quaternion.Inverse(prefab.transform.rotation) * source.transform.rotation;
+            mesh.localScale = source.transform.lossyScale;
+            mesh.gameObject.AddComponent<MeshFilter>().sharedMesh = source.GetComponent<MeshFilter>().sharedMesh;
+            var renderer = mesh.gameObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials = source.sharedMaterials;
+            plant.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            return plant;
+        }
+
+        /// <summary>The bounds of a prefab's most detailed mesh, in the prefab's own frame.</summary>
+        private static Bounds PrefabBounds(GameObject prefab)
+        {
+            var group = prefab.GetComponentInChildren<LODGroup>();
+            Renderer r = group != null ? group.GetLODs()[0].renderers.FirstOrDefault(x => x != null) : null;
+            if (r == null) r = prefab.GetComponentInChildren<MeshRenderer>();
+            return r != null ? r.bounds : new Bounds(Vector3.zero, Vector3.one);
+        }
+
+        /// <summary>A mesh collider on a pack rock that has none, from its coarsest detail level.</summary>
+        private static void AddRockCollider(GameObject rock)
+        {
+            var group = rock.GetComponentInChildren<LODGroup>();
+            Renderer r = null;
+            if (group != null)
+            {
+                LOD[] lods = group.GetLODs();
+                for (int i = lods.Length - 1; i >= 0 && r == null; i--) r = lods[i].renderers.FirstOrDefault(x => x != null);
+            }
+            if (r == null) r = rock.GetComponentInChildren<MeshRenderer>();
+            if (r == null) return;
+            r.gameObject.AddComponent<MeshCollider>().sharedMesh = r.GetComponent<MeshFilter>().sharedMesh;
+        }
+
+        private static GameObject FindPrefab(string name)
+        {
+            foreach (string guid in AssetDatabase.FindAssets(name + " t:Prefab", new[] { "Assets/Hivemind" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (Path.GetFileNameWithoutExtension(path) == name) return AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// The trestle footbridge from its model and parts file: the level deck seated over the water, the ramp pitched
+        /// about its hinge until its foot meets the ground, a walk box on each and a capsule per leg. Deck and ramp are
+        /// collected by the bake (agents can cross); the bed under the deck closes.
+        /// </summary>
+        private static bool BuildFootbridge(FootbridgeParts parts, Area1WildsRules.Stream st, Vector2 at, float yaw, Terrain terrain,
+            Transform bridge, out string problem)
+        {
+            problem = null;
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(FOOTBRIDGE_MODEL);
+            Transform deckModel = model != null ? model.transform.Find("Deck") : null, rampModel = model != null ? model.transform.Find("Ramp") : null;
+            if (deckModel == null || rampModel == null) { problem = $"{FOOTBRIDGE_MODEL} (objects Deck and Ramp)"; return false; }
+            foreach (Transform part in new[] { deckModel, rampModel })
+                if (part.GetComponent<MeshRenderer>().sharedMaterials.Any(m => m == null || !m.name.StartsWith("M_Camp_", System.StringComparison.Ordinal)))
+                { problem = $"{FOOTBRIDGE_MODEL}: remap its materials to M_Camp_* (model importer, Materials tab)"; return false; }
+
+            st.Distance(at, out float along, out _);
+            bridge.SetPositionAndRotation(At(at, st.SurfaceAt(along) + parts.OverWater), Quaternion.Euler(0f, yaw, 0f));
+
+            Transform Part(string name, Transform source, Transform parent)
+            {
+                Transform part = Group(name, parent);
+                part.gameObject.AddComponent<MeshFilter>().sharedMesh = source.GetComponent<MeshFilter>().sharedMesh;
+                part.gameObject.AddComponent<MeshRenderer>().sharedMaterials = source.GetComponent<MeshRenderer>().sharedMaterials;
+                return part;
+            }
+            void WalkBox(string name, Transform parent, float from, float to, float thickness)
+            {
+                var box = Group(name, parent).gameObject.AddComponent<BoxCollider>();
+                box.center = new Vector3((from + to) * 0.5f, -thickness * 0.5f, 0f);
+                box.size = new Vector3(to - from, thickness, parts.Width);
+                box.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;   // the planks are the walk surface
+            }
+
+            Transform deck = Part("Deck", deckModel, bridge);
+            WalkBox("Deck_Walk", deck, parts.DeckFrom, parts.DeckTo, parts.Thickness);
+            for (int i = 0; i < parts.Legs.Count; i++)
+            {
+                FootbridgeParts.Leg leg = parts.Legs[i];
+                var capsule = Group($"Leg_{i}", deck).gameObject.AddComponent<CapsuleCollider>();
+                capsule.transform.localPosition = new Vector3(leg.X, (leg.Top + leg.Bottom) * 0.5f, leg.Z);
+                capsule.radius = leg.Radius;
+                capsule.height = leg.Top - leg.Bottom;
+                capsule.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            }
+
+            // The ramp: its foot's top lands a plank over the ground.
+            Transform ramp = Part("Ramp", rampModel, bridge);
+            ramp.localPosition = new Vector3(parts.DeckFrom, 0f, 0f);
+            Vector3 hinge = ramp.position, out3 = -(bridge.rotation * Vector3.right);
+            float pitch = 0f;
+            for (int pass = 0; pass < 3; pass++)
+            {
+                Vector3 foot = hinge + out3 * (parts.RampLength * Mathf.Cos(pitch * Mathf.Deg2Rad));
+                float drop = hinge.y - (Area1BlockoutBuilder.Ground(terrain, new Vector2(foot.x, foot.z)) + 0.04f);
+                pitch = Mathf.Clamp(Mathf.Asin(Mathf.Clamp(drop / parts.RampLength, -1f, 1f)) * Mathf.Rad2Deg, 0f, RAMP_MAX_PITCH);
+            }
+            ramp.localRotation = Quaternion.Euler(0f, 0f, pitch);
+            WalkBox("Ramp_Walk", ramp, -parts.RampLength, 0f, parts.Thickness);
+            return true;
+        }
+
+        /// <summary>The water as flat boxes, one per segment: the fallback when the stream's own material is missing.</summary>
+        private static void BuildWaterBoxes(Area1WildsRules.Stream st, Material water, Transform root)
         {
             float walked = 0f;
             for (int i = 1; i < st.Line.Length; i++)
@@ -739,92 +988,36 @@ namespace Game.Editor.World
                 ribbon.rotation = Quaternion.LookRotation(b - a, Vector3.up);
                 Dressing(ribbon);
             }
-
-            // Falls: where the bed drops most between two points, rocks on its higher bank, clear of the bed; the lower bank
-            // stays the dry path beside the falls.
-            int falls = 1;
-            for (int i = 2; i < st.Line.Length; i++)
-                if (st.Bed[i - 1] - st.Bed[i] > st.Bed[falls - 1] - st.Bed[falls]) falls = i;
-            if (st.Bed[falls - 1] - st.Bed[falls] > FALLS_DROP)
-            {
-                Vector2 dir = (st.Line[falls] - st.Line[falls - 1]).normalized, side = new Vector2(-dir.y, dir.x);
-                Vector2 mid = (st.Line[falls] + st.Line[falls - 1]) * 0.5f, bank = side * (st.Width * 0.5f + st.Bank);
-                float s = Area1BlockoutBuilder.Ground(terrain, mid + bank) >= Area1BlockoutBuilder.Ground(terrain, mid - bank) ? 1f : -1f;
-                int n = 0;
-                foreach (int at in new[] { falls - 1, falls })
-                    foreach (float out_ in new[] { 1.5f, 3.5f })
-                    {
-                        Vector2 p = st.Line[at] + side * s * (st.Width * 0.5f + out_);
-                        Area1SitesBuilder.PlaceRock(rockLow, $"FallsRock_{n++}", root, At(p, Area1BlockoutBuilder.Ground(terrain, p) - 0.3f),
-                            n * 67f, new Vector3(0.35f, 0.4f, 0.35f));
-                    }
-            }
-
-            // Ford: stepping stones on the water beside the road, a metre clear of its edge (carts keep the road).
-            if (st.FordRoad != null && FordCrossing(st, out Vector2 crossing, out Vector2 road))
-            {
-                Vector2 off = new Vector2(-road.y, road.x) * (st.FordRoadWidth * 0.5f + 1f);
-                st.Distance(crossing, out float along, out _);
-                float y = st.SurfaceAt(along);
-                for (int k = 0; k < 4; k++)
-                {
-                    Vector2 p = crossing + off + road * ((k - 1.5f) * 0.95f);
-                    Transform stone2 = Area1BlockoutBuilder.Box($"FordStone_{k}", root, stone, At(p, y - 0.1f), new Vector3(0.8f, 0.36f, 0.7f));
-                    stone2.rotation = Quaternion.Euler(0f, 20f * k, 0f);
-                }
-            }
-
-            // Footbridge: a makeshift plank deck from bank to bank, just over the water. Its ends sit on the ground, and over
-            // the bed it stays a step high, so a walker coming up the stream steps over it (there is no room under it).
-            if (features.TryGetValue(FOOTBRIDGE_FEATURE, out JObject f) && Area1BlockoutBuilder.HasPosition(f))
-            {
-                Vector2 at = Area1BlockoutBuilder.Position(f);
-                Vector3 x3 = Quaternion.Euler(0f, (float?)f["yaw"] ?? 0f, 0f) * Vector3.right;
-                Vector2 x = new Vector2(x3.x, x3.z), z = new Vector2(-x.y, x.x);
-                float half = FOOTBRIDGE_LENGTH * 0.5f;
-                st.Distance(at, out float along, out _);
-                float yA = Area1BlockoutBuilder.Ground(terrain, at - x * half) + 0.05f, yB = Area1BlockoutBuilder.Ground(terrain, at + x * half) + 0.05f;
-                float yC = Mathf.Max(Mathf.Min((yA + yB) * 0.5f, st.BedAt(along) + DECK_STEP), st.SurfaceAt(along) + 0.05f);
-                Vector3 a = At(at - x * half, yA), mid = At(at, yC), b = At(at + x * half, yB);
-                Transform bridge = Group("Footbridge", root);
-                int n = 0;
-                foreach ((Vector3 from, Vector3 to) in new[] { (a, mid), (mid, b) })
-                {
-                    Transform plank = Area1BlockoutBuilder.Box($"Deck_{n++}", bridge, timber, (from + to) * 0.5f - Vector3.up * 0.075f,
-                        new Vector3(1f, 0.15f, (to - from).magnitude + 0.1f));
-                    plank.rotation = Quaternion.LookRotation(to - from, Vector3.up);
-                }
-                int post = 0;
-                foreach (float u in new[] { -half + 0.3f, half - 0.3f })
-                    foreach (float v in new[] { -0.45f, 0.45f })
-                    {
-                        Vector2 p = at + x * u + z * v;
-                        float low = Area1BlockoutBuilder.Ground(terrain, p) - 0.5f, high = (u < 0f ? yA : yB) + 0.6f;   // a handhold over each end
-                        Area1BlockoutBuilder.Box($"Post_{post++}", bridge, timber, At(p, (low + high) * 0.5f), new Vector3(0.15f, high - low, 0.15f));
-                    }
-            }
         }
 
-        /// <summary>Where the ford road's line comes nearest the stream's, and the road's direction there.</summary>
-        private static bool FordCrossing(Area1WildsRules.Stream st, out Vector2 crossing, out Vector2 road)
+        /// <summary>
+        /// The graybox footbridge (the fallback without the model): a plank deck from bank to bank, just over the water. Its
+        /// ends sit on the ground, and over the bed it stays a step high, so a walker coming up the stream steps over it.
+        /// </summary>
+        private static void BuildBoxFootbridge(Area1WildsRules.Stream st, Vector2 at, float yaw, Terrain terrain, Material timber, Transform bridge)
         {
-            crossing = road = default;
-            float best = float.MaxValue;
-            for (int i = 1; i < st.FordRoad.Length; i++)
+            Vector3 x3 = Quaternion.Euler(0f, yaw, 0f) * Vector3.right;
+            Vector2 x = new Vector2(x3.x, x3.z), z = new Vector2(-x.y, x.x);
+            float half = FOOTBRIDGE_LENGTH * 0.5f;
+            st.Distance(at, out float along, out _);
+            float yA = Area1BlockoutBuilder.Ground(terrain, at - x * half) + 0.05f, yB = Area1BlockoutBuilder.Ground(terrain, at + x * half) + 0.05f;
+            float yC = Mathf.Max(Mathf.Min((yA + yB) * 0.5f, st.BedAt(along) + DECK_STEP), st.SurfaceAt(along) + 0.05f);
+            Vector3 a = At(at - x * half, yA), mid = At(at, yC), b = At(at + x * half, yB);
+            int n = 0;
+            foreach ((Vector3 from, Vector3 to) in new[] { (a, mid), (mid, b) })
             {
-                Vector2 a = st.FordRoad[i - 1], b = st.FordRoad[i];
-                int samples = Mathf.CeilToInt(Vector2.Distance(a, b) / 0.25f);
-                for (int k = 0; k <= samples; k++)
-                {
-                    Vector2 p = Vector2.Lerp(a, b, k / (float)samples);
-                    float d = st.Distance(p, out _, out bool past);
-                    if (past || d >= best) continue;
-                    best = d;
-                    crossing = p;
-                    road = (b - a).normalized;
-                }
+                Transform plank = Area1BlockoutBuilder.Box($"Deck_{n++}", bridge, timber, (from + to) * 0.5f - Vector3.up * 0.075f,
+                    new Vector3(1f, 0.15f, (to - from).magnitude + 0.1f));
+                plank.rotation = Quaternion.LookRotation(to - from, Vector3.up);
             }
-            return best < st.Width * 0.5f;
+            int post = 0;
+            foreach (float u in new[] { -half + 0.3f, half - 0.3f })
+                foreach (float v in new[] { -0.45f, 0.45f })
+                {
+                    Vector2 p = at + x * u + z * v;
+                    float low = Area1BlockoutBuilder.Ground(terrain, p) - 0.5f, high = (u < 0f ? yA : yB) + 0.6f;   // a handhold over each end
+                    Area1BlockoutBuilder.Box($"Post_{post++}", bridge, timber, At(p, (low + high) * 0.5f), new Vector3(0.15f, high - low, 0.15f));
+                }
         }
 
         // --------------------------------------------------------------------------------- helpers
