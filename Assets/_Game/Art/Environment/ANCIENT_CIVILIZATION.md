@@ -43,7 +43,7 @@ Until the direction is settled, ancient sites may be blocked out and dressed wit
 |------|-------|-------------------|-------|
 | Ruins ridge (L2) | (127, 146) | Arch and tower graybox | `Scenes/STARTING_TOWN.md` → Remote sites |
 | Ruins 2 / sealed passage | Quarry | Ring, sealed cleft | `docs/World/Quests/SealedPassage.md` |
-| Sunk stele | (120, 8) | Tilted monolith massing | Quarry road wilds |
+| Stele row (L10) | (118.6, 16.2) → (120.4, 44.1) | Five standing slabs (2.4 × 1.2 × 8.4 m, one piece each, `M_Cave_CutStone` with one inscription band), sunk and leaning, stepping into the lake toward the ruins arch | Placeholder look. `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md`; what the row was for is left open |
 | Cave passage | Spider cave, ledge → Tooth exit | Tall passage ending at a cut edge over the natural chamber, tilted ramp, exit slot | `spec-area-1-design-cave-stream`: the stream carved the rock round the passage and broke into it |
 
 ---

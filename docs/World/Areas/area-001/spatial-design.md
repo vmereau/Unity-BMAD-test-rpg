@@ -115,6 +115,7 @@ How the general level-design ideas apply to this valley. Each pass checks its si
 | L7 | Old watchtower, NW plateau | (−334, 218), ≈ 20 m | candidate | The hunting grounds' landmark, and vista V4 |
 | L8 | Quarry rim lookout | (210, −70), ≈ 12 m | candidate | The quarry's landmark from the road, and vista V2 |
 | L9 | The Tooth | (140, −85), top 32 | exists (graybox) | Secondary. The quarry road wilds' crag on the scarp top; seen from the quarry opening, the ford and, far off, the camp square; vista V6 |
+| L10 | Stele row | (118.6, 16.2) → (120.4, 44.1), tallest top 3.6 | exists (placeholder stone) | Secondary. Five cut standing stones stepping from the stele point into the lake on the bearing of the ruins arch; seen from the gang house, the lake and the player's hut; overlook O7 |
 
 **L3 waterfall:** the layout already says the river "rises as a spring or waterfall in the eastern mountains". A fall
 about 30 m high on the wall face is in line with the arrival road all the way, visible from the square, the docks and
@@ -204,6 +205,7 @@ Small high places that show who has rank. They already exist; keep their views c
 | O2 | Boss overlook over the pit | the boss | the fight pit |
 | O3 | Fort north rim | the Company | the camp square, the tents |
 | O4 | Mafia viewing decks | the gang's bettors | the fight pit |
+| O7 | Stele point (120.5, 10.2), top 3.4, outside the camp | whoever walks out along the stream | the stone row, the lake, the camp's lake side, the ruins ridge |
 
 ---
 
@@ -227,6 +229,8 @@ Full list with coordinates in `spatial.json` (`sightlines`). Checked by `area_vi
 | S11 | Ford (95, −24) → the Tooth | clear (corridor in `wilds.json`) | The landmark from the road, where the hollow's track leaves it |
 | S12 | Tooth top → fort tower | clear | The Company is seen from the vista |
 | S13 | Ford (95, −24) → cave stream falls (111, −86) | clear (stream's tree-free band) | White water under the scarp draws the walk up the stream to the cave |
+| S14 | Gang house balcony (45, 56) → stele row | clear (checked by eye in the B4 capture: the stele and row stones 2–4; stone 1 stands behind the stele from there) | The row reads from the camp as made things in a line |
+| S15 | Stele point (120.5, 10.2) → ruins arch | clear | The row points at the ruins: the old world's two places answer each other across the lake |
 
 ---
 
@@ -307,7 +311,12 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
   footbridge bank to bank at (94.5, −16.3). Left: wheel ruts and gravel on the road's approaches.
 - `tooth`: 12 m crag, ledges, cairn and cache; vista V6. Must stay under the fort tower's read from the camp.
 - `runaways-hollow` (110.5, −68), `gibbet-and-road-dressing` (gibbet (75, −20), broken cart (125, −41)), `wolf-meadow`
-  (75, −125), `stele` (120, 8), `fishing-spot` (105, 12).
+  (75, −125).
+- `lake-shore` (built 2026-12-10, `spec-area-1-wilds-lake-shore`, `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md` →
+  As built): the stream's inlet, the fishing cove on a gravel shelf at (109.6, 11.4), the stele point (headland to
+  3.4 m at (120.5, 10.2)) with the stone row L10, broken banks with two beaches and a knoll. The cove's middle shows
+  from the fort tower's top; whether fishing there is forbidden is not decided, so nothing was done to hide it.
+  Left: who fishes there and when, fishing gameplay, sound.
 - Follow-up specs: wolf prefab, rat prefab, brood mother (today `Enemies/WildsMarkers` capsules); harvestables.
 
 ---

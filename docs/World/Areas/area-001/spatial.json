@@ -83,6 +83,15 @@
       "y": 32,
       "tier": "secondary",
       "status": "exists"
+    },
+    {
+      "id": "L10",
+      "name": "Stele row",
+      "x": 118.6,
+      "z": 16.2,
+      "y": 3.6,
+      "tier": "secondary",
+      "status": "exists"
     }
   ],
   "vistas": [
@@ -234,6 +243,14 @@
       "x": 140,
       "z": -85,
       "y": 32,
+      "status": "exists"
+    },
+    {
+      "id": "O7",
+      "name": "Stele point",
+      "x": 120.5,
+      "z": 10.2,
+      "eye": 1.7,
       "status": "exists"
     }
   ],
@@ -488,6 +505,28 @@
       "status": "exists",
       "why": "From the ford on the quarry road, up the stream: white water under the scarp invites the walk to the cave.",
       "clear": 8
+    },
+    {
+      "id": "S14",
+      "from": [
+        45,
+        56
+      ],
+      "eye": 4,
+      "to": "Stele row",
+      "status": "exists",
+      "why": "From the gang house balcony, east across the lake: five cut stones in a line read as made things, not rocks."
+    },
+    {
+      "id": "S15",
+      "from": [
+        120.5,
+        10.2
+      ],
+      "eye": 1.7,
+      "to": "Ruins arch and tower",
+      "status": "exists",
+      "why": "From the stele point's top, along the row: the stones march into the lake toward the ruins on the ridge."
     }
   ]
 }

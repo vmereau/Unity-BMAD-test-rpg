@@ -1,0 +1,1130 @@
+{
+ "version": 1,
+ "model": "LakeShore.fbx",
+ "water": -2.0,
+ "triangles": {
+  "Slab": 28,
+  "FirePit": 108,
+  "LogSeat": 60,
+  "Rod": 74,
+  "Creel": 88,
+  "FishTrap": 43,
+  "Punt": 172,
+  "DriftLogLong": 112,
+  "DriftLogShort": 112
+ },
+ "total": 983,
+ "boxes": {
+  "Slab": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.4,
+    8.4,
+    1.2
+   ]
+  },
+  "LogSeat": {
+   "centre": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "size": [
+    1.8,
+    0.4,
+    0.4
+   ]
+  },
+  "Punt": {
+   "centre": [
+    0.0,
+    0.19,
+    0.0
+   ],
+   "size": [
+    3.4,
+    0.32,
+    1.0
+   ]
+  }
+ },
+ "row": {
+  "from": [
+   118.6,
+   16.2
+  ],
+  "toward": [
+   127.0,
+   148.0
+  ],
+  "step": 7.0
+ },
+ "pieces": [
+  {
+   "site": "Stele",
+   "name": "Stele",
+   "x": 118.6,
+   "z": 16.2,
+   "yaw": 30.0,
+   "pitch": 14.0,
+   "roll": 9.0,
+   "seat": "level",
+   "y": -0.75,
+   "meshes": [
+    {
+     "name": "Slab",
+     "bake": "notWalkable",
+     "collider": "box"
+    }
+   ]
+  },
+  {
+   "site": "Stele",
+   "name": "RowStone1",
+   "x": 119.05,
+   "z": 23.19,
+   "yaw": 22.0,
+   "pitch": -8.0,
+   "roll": 12.0,
+   "seat": "level",
+   "y": -3.2,
+   "meshes": [
+    {
+     "name": "Slab",
+     "bake": "notWalkable",
+     "collider": "box"
+    }
+   ]
+  },
+  {
+   "site": "Stele",
+   "name": "RowStone2",
+   "x": 119.49,
+   "z": 30.17,
+   "yaw": 41.0,
+   "pitch": 10.0,
+   "roll": -7.0,
+   "seat": "level",
+   "y": -4.25,
+   "meshes": [
+    {
+     "name": "Slab",
+     "bake": "notWalkable",
+     "collider": "box"
+    }
+   ]
+  },
+  {
+   "site": "Stele",
+   "name": "RowStone3",
+   "x": 119.94,
+   "z": 37.16,
+   "yaw": 15.0,
+   "pitch": -15.0,
+   "roll": -10.0,
+   "seat": "level",
+   "y": -5.25,
+   "meshes": [
+    {
+     "name": "Slab",
+     "bake": "notWalkable",
+     "collider": "box"
+    }
+   ]
+  },
+  {
+   "site": "Stele",
+   "name": "RowStone4",
+   "x": 120.38,
+   "z": 44.14,
+   "yaw": 35.0,
+   "pitch": 20.0,
+   "roll": 14.0,
+   "seat": "level",
+   "y": -5.96,
+   "meshes": [
+    {
+     "name": "Slab",
+     "bake": "notWalkable",
+     "collider": "box"
+    }
+   ]
+  },
+  {
+   "site": "FishingSpot",
+   "name": "FirePit",
+   "x": 108.6,
+   "z": 11.2,
+   "yaw": 20.0,
+   "seat": "ground",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "FirePit",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ],
+   "rocks": [
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": 0.53,
+     "dz": 0.0,
+     "scale": 1.06,
+     "yaw": 84.4,
+     "sunk": 0.3,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": 0.41,
+     "dz": 0.39,
+     "scale": 1.05,
+     "yaw": 102.7,
+     "sunk": 0.3,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": 0.0,
+     "dz": 0.57,
+     "scale": 1.14,
+     "yaw": 81.6,
+     "sunk": 0.3,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -0.41,
+     "dz": 0.37,
+     "scale": 1.29,
+     "yaw": 318.4,
+     "sunk": 0.3,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": -0.59,
+     "dz": 0.0,
+     "scale": 1.29,
+     "yaw": 169.4,
+     "sunk": 0.3,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -0.41,
+     "dz": -0.4,
+     "scale": 0.96,
+     "yaw": 87.5,
+     "sunk": 0.3,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": -0.0,
+     "dz": -0.53,
+     "scale": 1.01,
+     "yaw": 286.2,
+     "sunk": 0.3,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": 0.38,
+     "dz": -0.4,
+     "scale": 1.28,
+     "yaw": 308.9,
+     "sunk": 0.3,
+     "collides": false
+    }
+   ]
+  },
+  {
+   "site": "FishingSpot",
+   "name": "LogSeat",
+   "x": 107.3,
+   "z": 10.2,
+   "yaw": 30.0,
+   "seat": "ground",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "LogSeat",
+     "bake": "notWalkable",
+     "collider": "box"
+    }
+   ]
+  },
+  {
+   "site": "FishingSpot",
+   "name": "RodWest",
+   "x": 108.2,
+   "z": 13.2,
+   "yaw": -8.0,
+   "seat": "ground",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "Rod",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "site": "FishingSpot",
+   "name": "RodEast",
+   "x": 110.0,
+   "z": 13.3,
+   "yaw": 6.0,
+   "seat": "ground",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "Rod",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "site": "FishingSpot",
+   "name": "Creel",
+   "x": 110.2,
+   "z": 11.0,
+   "yaw": 65.0,
+   "seat": "ground",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "Creel",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "site": "FishingSpot",
+   "name": "FishTrap",
+   "x": 105.2,
+   "z": 12.4,
+   "yaw": 35.0,
+   "seat": "level",
+   "y": -2.33,
+   "meshes": [
+    {
+     "name": "FishTrap",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "site": "FishingSpot",
+   "name": "Punt",
+   "x": 111.2,
+   "z": 9.95,
+   "yaw": 4.0,
+   "seat": "ground",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "Punt",
+     "bake": "notWalkable",
+     "collider": "box"
+    }
+   ],
+   "plants": [
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -1.23,
+     "dz": 0.0,
+     "scale": 1.21,
+     "yaw": 43.9,
+     "lift": 0.23
+    },
+    {
+     "prefab": "SM_EagleFern_M_01",
+     "dx": -0.8,
+     "dz": 0.14,
+     "scale": 1.25,
+     "yaw": 217.7,
+     "lift": 0.26
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -0.16,
+     "dz": -0.1,
+     "scale": 1.2,
+     "yaw": 95.3,
+     "lift": 0.17
+    },
+    {
+     "prefab": "SM_EagleFern_M_01",
+     "dx": 0.22,
+     "dz": -0.01,
+     "scale": 1.14,
+     "yaw": 146.5,
+     "lift": 0.25
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 0.84,
+     "dz": 0.23,
+     "scale": 1.06,
+     "yaw": 71.9,
+     "lift": 0.19
+    },
+    {
+     "prefab": "SM_EagleFern_M_01",
+     "dx": 1.35,
+     "dz": -0.15,
+     "scale": 1.12,
+     "yaw": 210.8,
+     "lift": 0.27
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Boulders_HeadlandFoot",
+   "x": 120.4,
+   "z": 15.5,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "rocks": [
+    {
+     "prefab": "SM_Small_Rock_E",
+     "dx": -4.2,
+     "dz": -0.9,
+     "scale": 1.2,
+     "yaw": 60.5,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_Small_Rock_A",
+     "dx": 3.0,
+     "dz": -0.7,
+     "scale": 1.5,
+     "yaw": 205.9,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_Small_Rock_E",
+     "dx": 1.4,
+     "dz": 0.1,
+     "scale": 0.9,
+     "yaw": 21.7,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -5.94,
+     "dz": 0.71,
+     "scale": 2.32,
+     "yaw": 293.2,
+     "sunk": 0.4,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -4.35,
+     "dz": -2.34,
+     "scale": 1.76,
+     "yaw": 66.7,
+     "sunk": 0.49,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": 0.47,
+     "dz": 2.16,
+     "scale": 1.81,
+     "yaw": 84.9,
+     "sunk": 0.5,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -5.68,
+     "dz": -2.1,
+     "scale": 2.05,
+     "yaw": 37.0,
+     "sunk": 0.47,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": 3.57,
+     "dz": 0.57,
+     "scale": 1.4,
+     "yaw": 115.0,
+     "sunk": 0.4,
+     "collides": false
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Boulders_Crest",
+   "x": 122.3,
+   "z": 10.6,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "rocks": [
+    {
+     "prefab": "SM_Small_Rock_A",
+     "dx": 0.0,
+     "dz": 0.0,
+     "scale": 0.9,
+     "yaw": 157.2,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -0.99,
+     "dz": -2.28,
+     "scale": 2.23,
+     "yaw": 215.3,
+     "sunk": 0.44,
+     "collides": false
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Boulders_CoveBank",
+   "x": 110.0,
+   "z": 8.4,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "rocks": [
+    {
+     "prefab": "SM_Small_Rock_E",
+     "dx": 0.6,
+     "dz": -2.2,
+     "scale": 1.0,
+     "yaw": 189.3,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_Small_Rock_A",
+     "dx": -4.4,
+     "dz": -0.8,
+     "scale": 1.1,
+     "yaw": 249.5,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -0.88,
+     "dz": -3.36,
+     "scale": 2.57,
+     "yaw": 311.1,
+     "sunk": 0.49,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -5.89,
+     "dz": -1.48,
+     "scale": 1.46,
+     "yaw": 284.4,
+     "sunk": 0.35,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": -6.53,
+     "dz": -1.52,
+     "scale": 2.13,
+     "yaw": 101.1,
+     "sunk": 0.36,
+     "collides": false
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Boulders_MouthWest",
+   "x": 93.5,
+   "z": 10.9,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "rocks": [
+    {
+     "prefab": "SM_Small_Rock_E",
+     "dx": 0.5,
+     "dz": -2.3,
+     "scale": 1.1,
+     "yaw": 318.2,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_Small_Rock_A",
+     "dx": -0.5,
+     "dz": 2.3,
+     "scale": 1.0,
+     "yaw": 262.0,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -2.45,
+     "dz": 2.04,
+     "scale": 1.72,
+     "yaw": 346.0,
+     "sunk": 0.34,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": -0.84,
+     "dz": -2.44,
+     "scale": 2.34,
+     "yaw": 64.8,
+     "sunk": 0.44,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": -2.89,
+     "dz": 3.02,
+     "scale": 1.5,
+     "yaw": 253.8,
+     "sunk": 0.4,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": -2.41,
+     "dz": 3.73,
+     "scale": 2.03,
+     "yaw": 46.2,
+     "sunk": 0.42,
+     "collides": false
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Boulders_MouthEast",
+   "x": 104.4,
+   "z": 9.6,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "rocks": [
+    {
+     "prefab": "SM_Small_Rock_E",
+     "dx": 0.5,
+     "dz": 4.3,
+     "scale": 0.8,
+     "yaw": 134.8,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_Small_Rock_A",
+     "dx": -0.5,
+     "dz": -4.2,
+     "scale": 0.9,
+     "yaw": 192.7,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": 2.64,
+     "dz": 5.57,
+     "scale": 2.43,
+     "yaw": 119.9,
+     "sunk": 0.42,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": 0.35,
+     "dz": -5.29,
+     "scale": 2.23,
+     "yaw": 209.5,
+     "sunk": 0.48,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": 0.21,
+     "dz": 5.7,
+     "scale": 2.26,
+     "yaw": 202.3,
+     "sunk": 0.5,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -0.67,
+     "dz": 5.44,
+     "scale": 2.53,
+     "yaw": 352.1,
+     "sunk": 0.49,
+     "collides": false
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Boulders_BankWest",
+   "x": 86.6,
+   "z": 12.6,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "rocks": [
+    {
+     "prefab": "SM_Small_Rock_E",
+     "dx": -1.2,
+     "dz": -3.4,
+     "scale": 1.0,
+     "yaw": 133.5,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -2.84,
+     "dz": -4.67,
+     "scale": 2.06,
+     "yaw": 115.1,
+     "sunk": 0.45,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -0.06,
+     "dz": -2.18,
+     "scale": 1.74,
+     "yaw": 172.0,
+     "sunk": 0.35,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": 0.5,
+     "dz": -4.01,
+     "scale": 2.42,
+     "yaw": 215.9,
+     "sunk": 0.39,
+     "collides": false
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Boulders_BankEast",
+   "x": 131.3,
+   "z": 16.7,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "rocks": [
+    {
+     "prefab": "SM_Small_Rock_A",
+     "dx": -0.3,
+     "dz": -1.5,
+     "scale": 1.2,
+     "yaw": 144.7,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_Small_Rock_E",
+     "dx": 4.9,
+     "dz": 2.9,
+     "scale": 1.1,
+     "yaw": 65.3,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_Small_Rock_E",
+     "dx": -4.7,
+     "dz": -1.3,
+     "scale": 0.9,
+     "yaw": 44.4,
+     "sunk": 0.25,
+     "collides": true
+    },
+    {
+     "prefab": "SM_smallStoneC_a1",
+     "dx": -2.3,
+     "dz": -2.52,
+     "scale": 2.06,
+     "yaw": 332.8,
+     "sunk": 0.36,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": 6.25,
+     "dz": 2.42,
+     "scale": 2.0,
+     "yaw": 304.7,
+     "sunk": 0.48,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": 2.99,
+     "dz": 1.81,
+     "scale": 2.17,
+     "yaw": 292.2,
+     "sunk": 0.36,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": -1.43,
+     "dz": -0.47,
+     "scale": 1.77,
+     "yaw": 129.5,
+     "sunk": 0.32,
+     "collides": false
+    },
+    {
+     "prefab": "SM_smallStoneA_a1",
+     "dx": 5.08,
+     "dz": 1.26,
+     "scale": 2.56,
+     "yaw": 27.9,
+     "sunk": 0.49,
+     "collides": false
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Ferns_West",
+   "x": 90.5,
+   "z": 7.0,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "plants": [
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -4.31,
+     "dz": -0.98,
+     "scale": 1.32,
+     "yaw": 181.4,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 3.36,
+     "dz": -0.48,
+     "scale": 1.09,
+     "yaw": 40.7,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -2.87,
+     "dz": -2.13,
+     "scale": 1.21,
+     "yaw": 22.8,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_M_01",
+     "dx": 0.12,
+     "dz": -2.12,
+     "scale": 1.11,
+     "yaw": 318.2,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -3.72,
+     "dz": -0.68,
+     "scale": 1.19,
+     "yaw": 341.3,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 1.53,
+     "dz": 0.36,
+     "scale": 1.08,
+     "yaw": 72.4,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 0.81,
+     "dz": 2.75,
+     "scale": 1.27,
+     "yaw": 276.9,
+     "lift": 0.0
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Ferns_Cove",
+   "x": 109.5,
+   "z": 7.300000000000001,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "plants": [
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -3.89,
+     "dz": 0.25,
+     "scale": 1.29,
+     "yaw": 111.2,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -4.56,
+     "dz": 0.15,
+     "scale": 1.4,
+     "yaw": 172.6,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 4.89,
+     "dz": 0.47,
+     "scale": 1.26,
+     "yaw": 123.1,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_M_01",
+     "dx": -2.61,
+     "dz": 0.51,
+     "scale": 1.03,
+     "yaw": 222.2,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 0.3,
+     "dz": 0.37,
+     "scale": 1.21,
+     "yaw": 163.0,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 0.51,
+     "dz": 0.14,
+     "scale": 0.96,
+     "yaw": 32.7,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -2.72,
+     "dz": -0.39,
+     "scale": 1.17,
+     "yaw": 227.1,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_M_01",
+     "dx": 1.49,
+     "dz": 0.84,
+     "scale": 1.09,
+     "yaw": 81.2,
+     "lift": 0.0
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Ferns_Headland",
+   "x": 121.0,
+   "z": 5.25,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "plants": [
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 3.55,
+     "dz": 0.9,
+     "scale": 0.93,
+     "yaw": 50.5,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -1.62,
+     "dz": -0.21,
+     "scale": 0.98,
+     "yaw": 290.2,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 4.73,
+     "dz": -2.27,
+     "scale": 0.98,
+     "yaw": 225.4,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_M_01",
+     "dx": -2.18,
+     "dz": -0.39,
+     "scale": 1.09,
+     "yaw": 3.5,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -4.56,
+     "dz": -1.54,
+     "scale": 1.4,
+     "yaw": 89.4,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -3.25,
+     "dz": 0.77,
+     "scale": 1.39,
+     "yaw": 154.2,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 5.23,
+     "dz": -2.51,
+     "scale": 1.02,
+     "yaw": 16.8,
+     "lift": 0.0
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Ferns_East",
+   "x": 132.5,
+   "z": 12.5,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": 0.0,
+   "plants": [
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -1.1,
+     "dz": 1.05,
+     "scale": 1.21,
+     "yaw": 146.8,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -0.1,
+     "dz": -0.94,
+     "scale": 1.07,
+     "yaw": 19.3,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -0.82,
+     "dz": -2.67,
+     "scale": 1.37,
+     "yaw": 315.7,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_M_01",
+     "dx": -0.2,
+     "dz": -0.36,
+     "scale": 1.39,
+     "yaw": 293.1,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -2.36,
+     "dz": 2.84,
+     "scale": 1.02,
+     "yaw": 76.4,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": -4.13,
+     "dz": -1.57,
+     "scale": 0.96,
+     "yaw": 55.3,
+     "lift": 0.0
+    },
+    {
+     "prefab": "SM_EagleFern_S_01",
+     "dx": 4.81,
+     "dz": 2.84,
+     "scale": 1.11,
+     "yaw": 143.2,
+     "lift": 0.0
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Driftwood_West",
+   "x": 90.6,
+   "z": 12.5,
+   "yaw": 62.0,
+   "seat": "level",
+   "y": -2.08,
+   "meshes": [
+    {
+     "name": "DriftLogLong",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "site": "Shore",
+   "name": "Driftwood_Point",
+   "x": 115.4,
+   "z": 14.3,
+   "yaw": -28.0,
+   "seat": "level",
+   "y": -2.08,
+   "meshes": [
+    {
+     "name": "DriftLogShort",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  }
+ ]
+}

@@ -328,7 +328,21 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   back from the road). The walk up the bed leaves the water at the ford and passes round the bridge's west end.
   Move a piece, then Hand Edits (Scan, tick, Save) and rebake.
 - **`Area1_Blockout/Wilds`** (Sites): `Gibbet` (75, −20), `BrokenCart` (125, −41), `RunawaysHollow` (110.5, −68),
-  `WolfMeadow` (75, −125), `Stele` (120, 8), `FishingSpot` (105, 12), `Tooth` (nine 1 m ledges, cairn, cache).
+  `WolfMeadow` (75, −125), `Tooth` (nine 1 m ledges, cairn, cache).
+- **Lake shore, x 84..140, z −4..24** (Sites, spec-area-1-wilds-lake-shore; look and as built:
+  `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md`). Ground from the `shore` block of `wilds.json`: the stream's inlet
+  (bed −2.25 → −2.6 from (98.4, 2) to (100.8, 14), 5 → 10 m wide, wading depth 0.6 m at most, no NavMesh in it), a
+  gravel shelf at y −1.5 round (109.6, 11.4) under a 2 m cut bank, a rock headland to y 3.4 at (120.5, 10.2), a
+  2.9 m knoll at (91.5, 4), gravel beaches at (89.5, 11.3) and (133, 18.5), a bank line that swings up to 3 m.
+  `Wilds/Stele/Pieces`: `Stele` at (118.6, 16.2) and `RowStone1..4` every 7 m toward the ruins arch, the last at
+  (120.4, 44.1) with its top 0.35 m out of the water; one cut-stone slab each (cave materials, **placeholders for
+  the open ancient direction**), all with colliders. `Wilds/FishingSpot/Pieces`: `FirePit` (cold, ring of pack
+  stones), `LogSeat`, `RodWest`, `RodEast`, `Creel`, `FishTrap` (in the water), `Punt` under cut ferns. No light: the
+  cove is dark at night. `Wilds/Shore/Pieces`: seven boulder groups, four fern groups, two drift logs.
+  `Stream/Pieces/LakeMouth` is empty while the shore is built. Walks proven with the harness: road ↔ shelf (by the
+  ramp at the shelf's east end), shelf ↔ headland top (its south slope), both beaches, the knoll. Move a piece, then
+  Hand Edits (Scan, tick, Save) and rebake. The shelf's middle shows from the fort tower's top; whether fishing here
+  is forbidden is not decided.
 - **Hand-owned:** `Enemies/CaveSpiders` (two in the chamber, one at the mouth) and `Enemies/WildsMarkers` (EditorOnly
   capsules for rats near the hollow, wolves in the meadow, the brood mother in the cave's alcove at (137.5, −117.5)).
   Spiders: one by the collapse field at (138.3, −107.2), one by the pool at (143.6, −113.4), one outside the mouth at (114, −113). Nothing moves them when

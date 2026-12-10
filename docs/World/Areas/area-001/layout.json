@@ -3090,7 +3090,7 @@
       "name": "Wilds: the cave stream",
       "width": 5,
       "art": [],
-      "note": "Terrain shape, not a road: the stream that carved the spider cave, from its mouth (120, -112) down the old wash to the lake by the night fishing spot. Walkable bed, ankle-to-knee water, falls where it leaves the scarp's foot shelf; crosses the quarry road at a ford (95, -24). Replaces wild-wash (spec-area-1-design-cave-stream). Bed heights in wilds.json.",
+      "note": "Terrain shape, not a road: the stream that carved the spider cave, from its mouth (120, -112) down the old wash to the lake by the night fishing spot. Walkable bed, ankle-to-knee water, falls where it leaves the scarp's foot shelf; crosses the quarry road at a ford (95, -24). Replaces wild-wash (spec-area-1-design-cave-stream). Bed heights in wilds.json. The point (98.4, 2) lies on the last stretch: from there the water stands at the lake's level (spec-area-1-wilds-lake-shore).",
       "points": [
         [
           120,
@@ -3139,6 +3139,10 @@
         [
           97,
           -5
+        ],
+        [
+          98.4,
+          2
         ],
         [
           100,
@@ -3262,20 +3266,20 @@
     {
       "id": "wild-stele",
       "kind": "point",
-      "name": "Sunk stele",
-      "x": 120,
-      "z": 8,
+      "name": "Stele point",
+      "x": 120.5,
+      "z": 10.2,
       "art": [],
-      "note": "One tilted ancient monolith (1.2 x 2.4 x 8.4 m) on the lake shore. Hints at Ruins 2."
+      "note": "The stele point: a rock headland with a row of five ancient standing stones (2.4 x 1.2 x 8.4 m each) going out into the lake from its foot, toward the ruins. The headland and the stones' places are in wilds.json (shore) and the lake shore's parts file; this point only names the site."
     },
     {
       "id": "wild-fishing-spot",
       "kind": "point",
       "name": "Night fishing spot",
-      "x": 105,
-      "z": 12,
+      "x": 109.6,
+      "z": 11.4,
       "art": [],
-      "note": "The illegal night fishing spot on the far side of the lake, out of the Company's sight."
+      "note": "The night fishing cove, on a gravel shelf under a cut bank (whether fishing here is forbidden is not decided; its middle shows from the fort tower's top). The shelf is in wilds.json (shore), the kit in the lake shore's parts file; this point only names the site."
     }
   ],
   "decisions": [

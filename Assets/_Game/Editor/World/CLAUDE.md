@@ -132,7 +132,7 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   `Footbridge` (model + `Footbridge.json` from `Art/Environment/Wilds/models/footbridge/Source~/build_footbridge.py`,
   the only source of its sizes; seated `overWater` above the surface at `wild-footbridge`, the ramp pitched to the
   ground), and one group per span (`MouthApron`, `Reach_1..6`, `Falls`, `LakeMouth`, `Ford`) of pack rocks and ferns
-  planned by `StreamLayout.Plan` (pure, seeded). Only bank boulders and the bridge collide; the 1.5 m lane along the
+  planned by `StreamLayout.Plan` (pure, seeded; `LakeMouth` is left empty when the lake shore's pieces are built). Only bank boulders and the bridge collide; the 1.5 m lane along the
   channel, the ford road and the bridge line are kept clear by the plan. Missing material, model or pack prefab: box
   water / box bridge / that dressing skipped, one error naming them. Rules found building it:
   - The bridge stands on trestles in the water, so the ground under its deck is closed: the bed walk leaves the water
@@ -145,6 +145,32 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   - Water tuning lives on the material: `_Clarity` 1.5 with `_MinTint` 0.22 and `_MaxTint` 0.72 (at 1 a knee-deep
     pool seen at a low angle goes black). Set values again after a shader reimport and `SaveAssets`: a value set in
     the same call as the import was lost once.
+- **Lake shore** (`spec-area-1-wilds-lake-shore`; look and as built: `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md`).
+  The optional `shore` block of `wilds.json` (`Area1WildsRules.Shore`, its `_about` explains each field) shapes the
+  ground inside its `zone` only, **after every other wilds shape** (`Area1TerrainBuilder.AddShore`): a bank line taken
+  from ground up to 4 m north or south (`bank.waves`, held still round the `keep` x values), `beaches` and the `inlet`
+  (both only cut), `shelves` (level, a short `bank` run on the south, a longer `ease` on the north), `headlands` and
+  `rises` (added). It paints too (`Shore.Paint`: Stony under and at the waterline, on beaches and shelves; WetMud on
+  the banks up to 2 m over the water; Rock on a headland's steep sides) and keeps trees off those shapes. No block:
+  the shore as before. A number missing or a shape outside the zone: one warning, the shore left unshaped.
+  - **Pieces.** `Art/Environment/Wilds/models/lake shore/Source~/build_lake_shore.py` (run in Blender:
+    `runpy.run_path(path, run_name="lake_shore")`, then `main()`) writes `LakeShore.fbx` and `LakeShore.json`
+    (`LakeShoreParts`): each piece's site (`Stele`, `FishingSpot`, `Shore`), world x / z, seat (`ground` + offset or a
+    `level` world height), lean, model meshes (bake and collider each), pack rocks and pack plants in the piece's
+    frame. `Area1Wilds.BuildShore` builds `Wilds/<site>/Pieces/<name>`; the stream's `LakeMouth` group then stays
+    empty. Without the file, the model, a mesh or a material of the model: one error, and the box stele and box
+    fishing camp stand in. A missing pack prefab leaves those rocks or plants out, named in one error.
+  - **Model materials are mapped by Blender material name** (`Area1Wilds.SHORE_MATERIALS`: `Wh_*` → `M_Camp_*`,
+    `Ls_CutStone` / `Ls_Inscription` → the cave's): a new material in the script needs a row there, or Sites falls
+    back to the boxes.
+  - **Pack rocks lean with the ground** (four height samples at 0.7 of the rock's reach, 40° at most) and sit at the
+    lower of the centre and the samples' mean, less `sunk` of their height. A level rock hangs in the air on a bank;
+    the flat `SM_Small_Rock_E` still bridges a 2 m cut bank: keep wide flat rocks on even ground.
+  - **Order of the shapes matters for the walk:** the shelf's `ease` (3.2) and the inlet's `bank` (2.8) are as
+    short as the walker can climb; shorter stalls it. A boulder at a ramp's top or a beach's way out blocks the
+    route: rerun the walk harness (**Play tests**) after moving one.
+  - Plants whose ground lies under the water are left out; cut ferns laid over the punt (`lift` > 0) are not seated.
+  - Tests: `Tests/EditMode/LakeShoreTests` (rule, parts file, the project's files), not hand-moved pieces.
 - **Cave pieces** (`spec-area-1-spider-cave`; look and as built: `Art/Environment/Cave/CAVE_CONCEPTS.md`). The same
   script also writes the parts file `Art/Environment/Cave/Cave.json` (named by `shell.parts` in `wilds.json`, read by
   the pure `CaveParts`): 32 pieces, each with its first pose, meshes (materials by name, how each meets the bake:

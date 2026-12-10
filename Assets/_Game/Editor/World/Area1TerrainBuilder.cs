@@ -445,6 +445,30 @@ namespace Game.Editor.World
                     float shaped = layout.Wilds.Height(World(x, z), heights[z, x], roadDistance[z, x]);
                     heights[z, x] = Mathf.Lerp(shaped, heights[z, x], protect[z, x]);
                 }
+            AddShore(layout.Wilds.TheShore, heights, protect);
+        }
+
+        /// <summary>The lake shore's shapes, last: they read the ground the other wilds shapes left (the bank line takes its ground from beside it).</summary>
+        private static void AddShore(Area1WildsRules.Shore shore, float[,] heights, float[,] protect)
+        {
+            if (shore == null) return;
+            float half = TERRAIN_SIZE * 0.5f, scale = (HEIGHT_RES - 1) / TERRAIN_SIZE;
+            var before = (float[,])heights.Clone();
+            float Ground(Vector2 p)
+            {
+                float fx = Mathf.Clamp((p.x + half) * scale, 0f, HEIGHT_RES - 1.001f), fz = Mathf.Clamp((p.y + half) * scale, 0f, HEIGHT_RES - 1.001f);
+                int x0 = (int)fx, z0 = (int)fz;
+                float tx = fx - x0, tz = fz - z0;
+                return Mathf.Lerp(Mathf.Lerp(before[z0, x0], before[z0, x0 + 1], tx), Mathf.Lerp(before[z0 + 1, x0], before[z0 + 1, x0 + 1], tx), tz);
+            }
+            int xa = Mathf.Clamp(Mathf.FloorToInt((shore.Min.x + half) * scale), 0, HEIGHT_RES - 1), xb = Mathf.Clamp(Mathf.CeilToInt((shore.Max.x + half) * scale), 0, HEIGHT_RES - 1);
+            int za = Mathf.Clamp(Mathf.FloorToInt((shore.Min.y + half) * scale), 0, HEIGHT_RES - 1), zb = Mathf.Clamp(Mathf.CeilToInt((shore.Max.y + half) * scale), 0, HEIGHT_RES - 1);
+            for (int z = za; z <= zb; z++)
+                for (int x = xa; x <= xb; x++)
+                {
+                    if (protect[z, x] >= 1f) continue;
+                    heights[z, x] = Mathf.Lerp(shore.Height(World(x, z), Ground), heights[z, x], protect[z, x]);
+                }
         }
 
         /// <summary>
@@ -766,6 +790,14 @@ namespace Game.Editor.World
                         (float bed, float bank) = layout.Wilds.StreamPaint(p);
                         if (bank > 0f) Math.BlendLayer(w, (int)Layer.WetMud, bank * (1f - rock));
                         if (bed > 0f) Math.BlendLayer(w, (int)Layer.Stony, bed);
+                        if (layout.Wilds.TheShore != null)
+                        {
+                            // The lake shore: wet banks, gravel at the waterline and on the beaches, bare rock on the headland.
+                            (float stony, float wet, float bare) = layout.Wilds.TheShore.Paint(p, height, slope);
+                            if (wet > 0f) Math.BlendLayer(w, (int)Layer.WetMud, wet * (1f - rock));
+                            if (stony > 0f) Math.BlendLayer(w, (int)Layer.Stony, stony);
+                            if (bare > 0f) Math.BlendLayer(w, (int)Layer.Rock, bare);
+                        }
                     }
 
                     float total = w.Sum();

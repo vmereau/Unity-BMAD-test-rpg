@@ -31,6 +31,8 @@ namespace Game.Editor.World
         private const float EXIT_RISE = 0.5f;   // how far their tops stand out of the ground at their middle
         private const string TAG = "[Area1Wilds]";
         internal const string PIECES = "Pieces";
+        internal const string LAKE_MOUTH = "LakeMouth";     // the stream's last stretch: empty when the lake shore is built
+        private const string CAMP_MATERIALS = "Assets/_Game/Art/Environment/Camp/Materials/";
         internal const string SHELL = "Shell";              // the piece FillMouth raycasts against
         internal const string SLOT_BLOCK = "CutFace_Slot";  // with this piece, the tool leaves out its own block
         internal const string MOUTH_PREFIX = "Mouth_";      // with such pieces, the tool leaves out its own mouth rocks
@@ -614,8 +616,13 @@ namespace Game.Editor.World
         internal static void BuildSites(IReadOnlyDictionary<string, JObject> features, Area1WildsRules rules, Terrain terrain,
             Material timber, Material stone, Material canvas, Material water, GameObject rockLow, Transform root)
         {
+            // The lake shore's pieces replace the box stele, the box fishing spot and the stream's own rocks at the lake.
+            bool shore = LakeShoreParts.TryLoad(LakeShoreParts.FILE, out LakeShoreParts shoreParts, out string shoreProblem)
+                         && ShoreModel(shoreParts, out shoreProblem);
+            if (!shore) GameLog.Error(TAG, $"Lake shore: {shoreProblem}. The box stele and fishing spot stand in.");
+
             foreach (Area1WildsRules.Stream st in rules.Streams)
-                BuildStream(st, features, terrain, timber, stone, water, rockLow, Group("Stream", root));
+                BuildStream(st, features, terrain, timber, stone, water, rockLow, Group("Stream", root), shore);
 
             Transform Site(string name, string id, out Vector2 at)
             {
@@ -686,18 +693,27 @@ namespace Game.Editor.World
                 Area1SitesBuilder.PlaceRock(rockLow, "DenRock", meadow, at, 40f, new Vector3(1.5f, 1.2f, 1.5f));
             }
 
-            // One monolith of the old world (module 1.2 m: 1.2 x 2.4 x 8.4), tilted and sunk at the lake's edge.
+            // The stele point and the night fishing cove (spec-area-1-wilds-lake-shore): pieces from the lake shore's parts
+            // file. Without it, one box monolith and a box camp, as before.
             Transform stele = Site("Stele", "wild-stele", out _);
-            if (stele != null)
-                Part("Monolith", stele, stone, new Vector3(0f, 2.2f, 0f), new Vector3(2.4f, 8.4f, 1.2f), new Vector3(14f, 30f, 9f));
-
             Transform fishing = Site("FishingSpot", "wild-fishing-spot", out _);
-            if (fishing != null)
+            if (shore)
             {
-                FireRing(fishing, new Vector3(0f, 0f, -1.5f));
-                Part("LogSeat", fishing, timber, new Vector3(-1.2f, 0.2f, -2.4f), new Vector3(1.8f, 0.4f, 0.4f), new Vector3(0f, 30f, 0f));
-                Part("Rod", fishing, timber, new Vector3(0.8f, 0.7f, 0.8f), new Vector3(0.05f, 0.05f, 2.6f), new Vector3(-25f, 10f, 0f));
-                Part("Creel", fishing, timber, new Vector3(1.3f, 0.15f, -0.4f), new Vector3(0.4f, 0.3f, 0.3f));
+                Transform bank = Group("Shore", root);
+                if (stele != null) bank.position = stele.position;
+                BuildShore(shoreParts, terrain, new Dictionary<string, Transform> { ["Stele"] = stele, ["FishingSpot"] = fishing, ["Shore"] = bank });
+            }
+            else
+            {
+                if (stele != null)
+                    Part("Monolith", stele, stone, new Vector3(0f, 2.2f, 0f), new Vector3(2.4f, 8.4f, 1.2f), new Vector3(14f, 30f, 9f));
+                if (fishing != null)
+                {
+                    FireRing(fishing, new Vector3(0f, 0f, -1.5f));
+                    Part("LogSeat", fishing, timber, new Vector3(-1.2f, 0.2f, -2.4f), new Vector3(1.8f, 0.4f, 0.4f), new Vector3(0f, 30f, 0f));
+                    Part("Rod", fishing, timber, new Vector3(0.8f, 0.7f, 0.8f), new Vector3(0.05f, 0.05f, 2.6f), new Vector3(-25f, 10f, 0f));
+                    Part("Creel", fishing, timber, new Vector3(1.3f, 0.15f, -0.4f), new Vector3(0.4f, 0.3f, 0.3f));
+                }
             }
 
             // The Tooth: ledges winding up its back (east and south, away from the road), a cairn and a cache on top.
@@ -726,6 +742,132 @@ namespace Game.Editor.World
             }
         }
 
+        // ------------------------------------------------------------------------------- lake shore
+
+        /// <summary>Blender material name → project material, for the lake shore's model.</summary>
+        internal static readonly Dictionary<string, string> SHORE_MATERIALS = new Dictionary<string, string>
+        {
+            ["Wh_Wood"] = CAMP_MATERIALS + "M_Camp_HutShell.mat", ["Wh_Frame"] = CAMP_MATERIALS + "M_Camp_HutShellDark.mat",
+            ["Wh_ShinglePale"] = CAMP_MATERIALS + "M_Camp_ShinglePale.mat", ["Wh_Rubble"] = CAMP_MATERIALS + "M_Camp_Rubble.mat",
+            ["Wh_Rope"] = CAMP_MATERIALS + "M_Camp_Rope.mat", ["Ls_Ash"] = CAMP_MATERIALS + "M_Camp_Ash.mat",
+            ["Ls_Charcoal"] = CAMP_MATERIALS + "M_Camp_Charcoal.mat", ["Ls_Wicker"] = CAMP_MATERIALS + "M_Camp_Straw.mat",
+            ["Ls_CutStone"] = MATERIAL_FOLDER + "M_Cave_CutStone.mat", ["Ls_Inscription"] = MATERIAL_FOLDER + "M_Cave_Inscription.mat",
+        };
+
+        /// <summary>True when the model holds every mesh the parts file names and every material of those meshes has a project material.</summary>
+        private static bool ShoreModel(LakeShoreParts parts, out string problem)
+        {
+            problem = null;
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(LakeShoreParts.MODEL);
+            if (model == null) { problem = LakeShoreParts.MODEL; return false; }
+            foreach (string name in parts.Pieces.SelectMany(p => p.Meshes).Select(m => m.Name).Distinct())
+            {
+                Transform part = model.transform.Find(name);
+                var renderer = part != null ? part.GetComponent<MeshRenderer>() : null;
+                if (renderer == null || part.GetComponent<MeshFilter>() == null) { problem = $"{LakeShoreParts.MODEL} (object {name})"; return false; }
+                foreach (Material m in renderer.sharedMaterials)
+                    if (m == null || !SHORE_MATERIALS.TryGetValue(m.name, out string path) || AssetDatabase.LoadAssetAtPath<Material>(path) == null)
+                    { problem = $"{LakeShoreParts.MODEL}: no project material for '{(m != null ? m.name : "none")}' of {name}"; return false; }
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// The lake shore's pieces (look and brief: Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md), one object per piece under
+        /// <c>&lt;site&gt;/Pieces</c>, each movable through the Hand Edits window: the standing stones, the fishing kit, groups
+        /// of pack boulders and stones, groups of ferns, drift logs. Rocks and plants are seated on the ground as it is
+        /// now; a plant whose ground lies under the water is left out. A missing pack prefab is named in one error.
+        /// </summary>
+        private static void BuildShore(LakeShoreParts parts, Terrain terrain, Dictionary<string, Transform> sites)
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(LakeShoreParts.MODEL);
+            var missing = new List<string>();
+            var prefabs = new Dictionary<string, GameObject>();
+            float Ground(Vector2 p) => Area1BlockoutBuilder.Ground(terrain, p);
+            GameObject Pack(string name)
+            {
+                if (prefabs.TryGetValue(name, out GameObject found)) return found;
+                found = FindPrefab(name);
+                if (found == null) missing.Add("pack prefab " + name);
+                return prefabs[name] = found;
+            }
+
+            foreach (LakeShoreParts.Piece p in parts.Pieces)
+            {
+                if (!sites.TryGetValue(p.Site, out Transform site) || site == null) { missing.Add($"site {p.Site} (its layout feature)"); continue; }
+                Transform pieces = site.Find(PIECES);
+                if (pieces == null) pieces = Group(PIECES, site);
+                Transform piece = Group(p.Name, pieces);
+                piece.SetPositionAndRotation(At(p.At, p.Level ? p.Y : Ground(p.At) + p.Y), Quaternion.Euler(p.Pitch, p.Yaw, p.Roll));
+
+                foreach (LakeShoreParts.MeshRef m in p.Meshes)
+                {
+                    Transform source = model.transform.Find(m.Name);
+                    Transform part = Group(m.Name, piece);
+                    Mesh mesh = source.GetComponent<MeshFilter>().sharedMesh;
+                    part.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    part.gameObject.AddComponent<MeshRenderer>().sharedMaterials = source.GetComponent<MeshRenderer>().sharedMaterials
+                        .Select(x => AssetDatabase.LoadAssetAtPath<Material>(SHORE_MATERIALS[x.name])).ToArray();
+                    var modifier = part.gameObject.AddComponent<NavMeshModifier>();
+                    if (m.Bake == "ignore") modifier.ignoreFromBuild = true;
+                    else if (m.Bake == "notWalkable") { modifier.overrideArea = true; modifier.area = NOT_WALKABLE; }
+                    if (m.Collider == "box")
+                    {
+                        var box = part.gameObject.AddComponent<BoxCollider>();
+                        box.center = parts.Boxes[m.Name].center;
+                        box.size = parts.Boxes[m.Name].size;
+                    }
+                    else if (m.Collider == "mesh") part.gameObject.AddComponent<MeshCollider>().sharedMesh = mesh;
+                }
+
+                Vector2 World(Vector2 offset)
+                {
+                    Vector3 w = piece.position + Quaternion.Euler(0f, p.Yaw, 0f) * new Vector3(offset.x, 0f, offset.y);
+                    return new Vector2(w.x, w.z);
+                }
+                for (int i = 0; i < p.Rocks.Count; i++)
+                {
+                    LakeShoreParts.Rock r = p.Rocks[i];
+                    GameObject prefab = Pack(r.Prefab);
+                    if (prefab == null) continue;
+                    Vector2 at = World(r.Offset);
+                    var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, piece);
+                    instance.name = $"{(r.Collides ? "Boulder" : "Stone")}_{i:00}";
+                    Bounds own = PrefabBounds(prefab);
+                    Quaternion turn = Quaternion.Euler(0f, r.Yaw, 0f);
+                    Vector3 scale = Vector3.one * r.Scale;
+                    Vector3 offset = turn * Vector3.Scale(new Vector3(own.center.x, own.min.y, own.center.z), scale);
+                    // On a slope a level rock hangs over the low side: it leans with the ground under it (40 degrees at most).
+                    float reach = Mathf.Max(own.extents.x, own.extents.z) * r.Scale * 0.7f;
+                    float west = Ground(at + Vector2.left * reach), east = Ground(at + Vector2.right * reach);
+                    float south = Ground(at + Vector2.down * reach), north = Ground(at + Vector2.up * reach);
+                    Vector3 normal = new Vector3(west - east, 2f * reach, south - north).normalized;
+                    Quaternion lean = Quaternion.RotateTowards(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, normal), 40f);
+                    float seat = Mathf.Min(Ground(at), (west + east + south + north) * 0.25f);
+                    instance.transform.SetPositionAndRotation(At(at, seat) - lean * (offset + Vector3.up * (own.size.y * r.Scale * r.Sunk)), lean * turn);
+                    instance.transform.localScale = scale;
+                    bool hasCollider = false;
+                    foreach (Collider c in instance.GetComponentsInChildren<Collider>()) { c.enabled = r.Collides; hasCollider = true; }
+                    if (r.Collides && !hasCollider) AddRockCollider(instance);
+                    if (!r.Collides) instance.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+                }
+                for (int i = 0; i < p.Plants.Count; i++)
+                {
+                    LakeShoreParts.Plant g = p.Plants[i];
+                    GameObject prefab = Pack(g.Prefab);
+                    if (prefab == null) continue;
+                    Vector2 at = World(g.Offset);
+                    float ground = Ground(at);
+                    bool laid = g.Lift > 0f;   // cut greenery laid over something, not growing
+                    if (!laid && ground < parts.Water + 0.1f) continue;
+                    Transform plant = PlantCopy(prefab, g.Prefab == StreamLayout.FERN ? StreamLayout.FERN_LOD : StreamLayout.PLANT_LOD, $"Fern_{i:00}", piece);
+                    plant.SetPositionAndRotation(At(at, laid ? piece.position.y + g.Lift : ground - 0.03f), Quaternion.Euler(laid ? 75f : 0f, g.Yaw, 0f));
+                    plant.localScale = Vector3.one * g.Scale;
+                }
+            }
+            if (missing.Count > 0) GameLog.Error(TAG, $"Lake shore: {string.Join("; ", missing.Distinct())}. Those pieces are left out.");
+        }
+
         /// <summary>
         /// The stream (spec-area-1-wilds-stream; look: Art/Environment/Wilds/STREAM_CONCEPTS.md), as pieces under
         /// <c>Stream/Pieces</c>: <c>Water</c> (one ribbon on the surface) and <c>Bed</c> (the pebble strip draped on the
@@ -734,7 +876,7 @@ namespace Game.Editor.World
         /// (a material, the bridge's model, a pack prefab) is named in one error and replaced by the graybox or left out.
         /// </summary>
         private static void BuildStream(Area1WildsRules.Stream st, IReadOnlyDictionary<string, JObject> features, Terrain terrain,
-            Material timber, Material stone, Material water, GameObject rockLow, Transform root)
+            Material timber, Material stone, Material water, GameObject rockLow, Transform root, bool shoreAtLake = false)
         {
             var missing = new List<string>();
             Transform pieces = Group(PIECES, root);
@@ -806,6 +948,7 @@ namespace Game.Editor.World
             foreach (StreamLayout.Item item in StreamLayout.Plan(st, bridgeLine, SEED))
             {
                 if (!groups.TryGetValue(item.Piece, out Transform group)) continue;
+                if (shoreAtLake && item.Piece == LAKE_MOUTH) continue;   // the lake shore's own boulders and ferns stand at the inlet
                 Vector2 p = st.PointAt(item.Along, item.Side);
                 counts.TryGetValue(item.Piece + item.Kind, out int n);
                 counts[item.Piece + item.Kind] = n + 1;

@@ -2227,3 +2227,19 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 - **Sound, wading splashes** (out of scope, later specs). The cave channel's water still sits a little under the
   stream's at the mouth (see the cave-stream entry above).
 - **No Play walk as the player** was done by Claude: the walks were proven with the edit-mode harness and NavMesh paths.
+
+## From spec-area-1-wilds-lake-shore (2026-12-10)
+
+- **Who fishes at the cove, when, and whether it is forbidden** is not decided (user, 2026-12-10). The shelf's middle
+  shows from the fort tower's top; if the spot becomes illegal, close that with a rock spur or trees on the shelf's
+  west lip (it narrows the cove's opening onto the inlet). Fishing gameplay, NPCs, sound: later specs.
+- **The standing stones are plain**: no moss cap or algae band (artworks B1, B6), one inscription band. They are
+  placeholders for the open ancient direction.
+- **Row stone 1 hides behind the stele** from the gang house balcony's exact eye.
+- **Banks are bare terrain**: no undercut earth with roots (B2), no pebbles under the shallows beyond the paint band.
+- **The simple walker catches on the footbridge's deck end** at about (100.7, 0.1, −18.4) when a walk starts at that
+  NavMesh corner (`Deck_Walk`, from the stream build); another route over it passed.
+- **The inlet has no NavMesh** (wading only): an NPC cannot cross the mouth, it goes round by the footbridge.
+- **`BuildShore` rock lean** assumes the pack prefab has bounds (a prefab without a renderer gives a zero reach).
+  `LakeShoreTests` keeps its own rise height (1.1) in its test data.
+- **No Play walk as the player** was done by Claude: the walks were proven with the edit-mode harness and NavMesh paths.

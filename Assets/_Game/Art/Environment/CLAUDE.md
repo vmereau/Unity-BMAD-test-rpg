@@ -18,6 +18,7 @@
 | `RUINS_LOOK_TEST.md` | Generating or judging look-test batch 1 (M1–M3, P1–P3), filling the verdict log |
 | `Cave/CAVE_CONCEPTS.md` | Generating or judging a spider cave artwork (V1–V7), or before building the cave (captures, prompts, build brief, verdicts, as built) |
 | `Wilds/STREAM_CONCEPTS.md` | Generating or judging a wilds stream artwork (S1–S5), or before building the cave stream, its ford and footbridge (captures, prompts, build brief, verdicts) |
+| `Wilds/LAKE_SHORE_CONCEPTS.md` | Generating or judging a lake shore artwork (B1–B7), or before building the stream's inlet, the night fishing cove, the stele row and the banks (captures, prompts, build brief, verdicts) |
 
 ---
 
@@ -28,10 +29,15 @@ Art/Environment/
 ├── ANCIENT_CIVILIZATION.md      — direction status (open), what holds, placeholders; v1 archived
 ├── RUINS_LOOK_TEST.md           — look-test batch 1 prompts + verdict log
 ├── Camp/                        — worker camp kit (own CLAUDE.md)
-└── Cave/                        — spider cave: `CaveShell.fbx` (one mesh per part) and the parts file `Cave.json`,
+├── Cave/                        — spider cave: `CaveShell.fbx` (one mesh per part) and the parts file `Cave.json`,
                                    both written by `Source~/build_cave_shell.py` from `wilds.json`'s `cave` block;
                                    `Materials/M_Cave_*`, `Textures/T_Cave_*` (`Source~/make_cave_textures.py`).
                                    Rules: `Editor/World/CLAUDE.md` → Wilds → Cave pieces; look: `CAVE_CONCEPTS.md`
+└── Wilds/                       — quarry road wilds: `Materials/M_Stream_*`, `Textures/`, `models/footbridge/` and
+                                   `models/lake shore/` (`LakeShore.fbx` + parts file `LakeShore.json`, both written by
+                                   `Source~/build_lake_shore.py`: standing stones, fishing kit, drift logs, and where the
+                                   pack rocks and ferns go). Rules: `Editor/World/CLAUDE.md` → Wilds; look:
+                                   `STREAM_CONCEPTS.md`, `LAKE_SHORE_CONCEPTS.md`
 Art/Artworks/Ruins/              — mood concepts (full scenes). `Artworks/Starting area/Ruins.png`
                                    is the pre-design concept, kept as the "before"
 └── Concepts/                    — ruin piece image-to-3D sheets (one object, off-white background) and their

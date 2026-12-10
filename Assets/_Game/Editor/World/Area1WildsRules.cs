@@ -189,6 +189,148 @@ namespace Game.Editor.World
         }
         public sealed class Box { public float X, Z, W, D, H, Floor; }
 
+        /// <summary>
+        /// The lake shore (wilds.json → shore; spec-area-1-wilds-lake-shore, numbers from
+        /// Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md → Build brief): the stream's inlet, gravel beaches, a level shelf
+        /// under a cut bank, a rock headland, a low rise and a bank line that swings in and out. Applied after every other
+        /// wilds shape, over the ground they left; nothing changes outside <see cref="Min"/> .. <see cref="Max"/>.
+        /// </summary>
+        public sealed class Shore
+        {
+            public struct Wave { public float Amplitude, Wavelength, Phase; }
+            public struct Keep { public float X, Near, Far; }
+            public struct Beach { public Vector2 At; public float Radius, Level, Fall; }
+            public struct Shelf { public string Id; public Vector2 At, Half; public float Level, Bank, Ease; }
+            public struct Headland { public string Id; public Vector2 At; public float Height, West, East, North, South, Plateau; }
+            public struct Rise { public Vector2 At; public float Height, Radius; }
+
+            private const float PAINT_EDGE = 2f;   // the waterline's paint fades in over this distance inside the zone
+
+            public float Water;
+            public Vector2 Min, Max;
+            public readonly List<Wave> Waves = new List<Wave>();
+            public readonly List<Keep> Keeps = new List<Keep>();
+            public float WaveFromZ0, WaveFromZ1, WaveToZ0, WaveToZ1, WaveEdge;
+            public readonly List<Beach> Beaches = new List<Beach>();
+            public readonly List<Shelf> Shelves = new List<Shelf>();
+            public readonly List<Headland> Headlands = new List<Headland>();
+            public readonly List<Rise> Rises = new List<Rise>();
+            public bool HasInlet;
+            public Vector2 InletFrom, InletTo;
+            public float InletHalfFrom, InletHalfTo, InletBedFrom, InletBedTo, InletBank;
+
+            public bool Inside(Vector2 p) => p.x >= Min.x && p.x <= Max.x && p.y >= Min.y && p.y <= Max.y;
+
+            /// <summary>How far north (+) or south (−) the ground at <paramref name="p"/> is taken from: the bank line's swing.</summary>
+            public float WaveOffset(Vector2 p)
+            {
+                if (Waves.Count == 0 || !Inside(p)) return 0f;
+                float share = Math.Ramp(p.x - Min.x, 0f, WaveEdge) * Math.Ramp(Max.x - p.x, 0f, WaveEdge)
+                              * Math.Ramp(p.y, WaveFromZ0, WaveFromZ1) * (1f - Math.Ramp(p.y, WaveToZ0, WaveToZ1));
+                foreach (Keep k in Keeps) share *= Math.Ramp(Mathf.Abs(p.x - k.X), k.Near, k.Far);
+                if (share <= 0f) return 0f;
+                float off = 0f;
+                foreach (Wave w in Waves) off += w.Amplitude * Mathf.Sin(p.x * 2f * Mathf.PI / w.Wavelength + w.Phase);
+                return off * share;
+            }
+
+            /// <summary>Distance outside a shelf's rectangle (0 on it) and the run its edge eases over there: the bank on the south, the ease on the north.</summary>
+            public static float ShelfDistance(Shelf s, Vector2 p, out float run)
+            {
+                float dz = p.y - s.At.y;
+                var outside = new Vector2(Mathf.Max(0f, Mathf.Abs(p.x - s.At.x) - s.Half.x), Mathf.Max(0f, Mathf.Abs(dz) - s.Half.y));
+                run = Mathf.Lerp(s.Bank, s.Ease, Math.Ramp(dz, -s.Half.y, s.Half.y));
+                return outside.magnitude;
+            }
+
+            /// <summary>0 at a headland's top, 1 at its foot, more outside.</summary>
+            public static float HeadlandRadius(Headland h, Vector2 p)
+            {
+                float dx = p.x - h.At.x, dz = p.y - h.At.y;
+                float rx = dx < 0f ? h.West : h.East, rz = dz > 0f ? h.North : h.South;
+                return Mathf.Sqrt(dx * dx / (rx * rx) + dz * dz / (rz * rz));
+            }
+
+            /// <summary>Distance to the inlet's centre line (round past its end), with its half width and bed there. False behind its start.</summary>
+            public bool Inlet(Vector2 p, out float distance, out float half, out float bed)
+            {
+                distance = half = bed = 0f;
+                if (!HasInlet) return false;
+                Vector2 ab = InletTo - InletFrom;
+                float t = Vector2.Dot(p - InletFrom, ab) / ab.sqrMagnitude;
+                if (t < 0f) return false;
+                float on = Mathf.Min(t, 1f);
+                distance = Vector2.Distance(p, InletFrom + ab * on);
+                half = Mathf.Lerp(InletHalfFrom, InletHalfTo, on);
+                bed = Mathf.Lerp(InletBedFrom, InletBedTo, on);
+                return true;
+            }
+
+            /// <summary>The ground at <paramref name="p"/> with the shore's shapes on it. <paramref name="ground"/> gives the ground before them.</summary>
+            public float Height(Vector2 p, Func<Vector2, float> ground)
+            {
+                if (!Inside(p)) return ground(p);
+                float off = WaveOffset(p);
+                float h = off != 0f ? ground(p + new Vector2(0f, off)) : ground(p);
+
+                foreach (Beach b in Beaches)
+                {
+                    float d = Vector2.Distance(p, b.At);
+                    if (d >= b.Radius) continue;
+                    float target = b.Level - b.Fall * (p.y - b.At.y);
+                    h = Mathf.Min(h, Mathf.Lerp(target, h, Math.Ramp(d, b.Radius * 0.5f, b.Radius)));   // a beach only cuts
+                }
+                foreach (Shelf s in Shelves)
+                {
+                    float d = ShelfDistance(s, p, out float run);
+                    if (d < run) h = Mathf.Lerp(s.Level, h, Math.Ramp(d, 0f, run));
+                }
+                foreach (Headland l in Headlands)
+                {
+                    float r = HeadlandRadius(l, p);
+                    if (r < 1f) h += l.Height * (1f - Math.Ramp(r, l.Plateau, 1f));
+                }
+                foreach (Rise r in Rises)
+                {
+                    float d = Vector2.Distance(p, r.At);
+                    if (d < r.Radius) h += r.Height * (1f - Math.Ramp(d, 0f, r.Radius));
+                }
+                if (Inlet(p, out float away, out float half, out float bed) && away < half + InletBank)
+                    h = Mathf.Min(h, Mathf.Lerp(bed, h, Math.Ramp(away, half, half + InletBank)));       // the inlet only cuts
+                return h;
+            }
+
+            /// <summary>
+            /// Paint shares at <paramref name="p"/> for ground at <paramref name="height"/> sloping <paramref name="slope"/>
+            /// degrees: gravel (beaches, shelves and the band at the waterline), wet earth (the banks just over the water),
+            /// bare rock (a headland's steep sides).
+            /// </summary>
+            public (float stony, float wet, float rock) Paint(Vector2 p, float height, float slope)
+            {
+                if (!Inside(p)) return (0f, 0f, 0f);
+                float edge = Math.Ramp(Mathf.Min(Mathf.Min(p.x - Min.x, Max.x - p.x), Mathf.Min(p.y - Min.y, Max.y - p.y)), 0f, PAINT_EDGE);
+                // Under the water the bed is all gravel (it shows through the shallows); over it the gravel thins into wet earth.
+                float stony = Math.Ramp(height, Water - 1.4f, Water - 0.5f) * (1f - Math.Ramp(height, Water + 0.15f, Water + 0.45f)) * 0.85f * edge;
+                float wet = Math.Ramp(height, Water - 0.1f, Water + 0.3f) * (1f - Math.Ramp(height, Water + 1.3f, Water + 2.1f)) * 0.85f * edge;
+                float rock = 0f;
+                foreach (Beach b in Beaches) stony = Mathf.Max(stony, (1f - Math.Ramp(Vector2.Distance(p, b.At), b.Radius * 0.6f, b.Radius)) * 0.75f);
+                foreach (Shelf s in Shelves) stony = Mathf.Max(stony, (1f - Math.Ramp(ShelfDistance(s, p, out _), 0f, 0.8f)) * 0.6f);
+                foreach (Headland l in Headlands)
+                    rock = Mathf.Max(rock, (1f - Math.Ramp(HeadlandRadius(l, p), 0.8f, 1.05f)) * Math.Ramp(slope, 20f, 32f));
+                return (stony, wet, rock);
+            }
+
+            /// <summary>True where the shore keeps trees off: a headland's top, a shelf, a beach, the inlet.</summary>
+            public bool TreeFree(Vector2 p)
+            {
+                if (!Inside(p)) return false;
+                foreach (Headland l in Headlands) if (HeadlandRadius(l, p) < 0.55f) return true;
+                foreach (Shelf s in Shelves) if (ShelfDistance(s, p, out _) < 1.5f) return true;
+                foreach (Beach b in Beaches) if (Vector2.Distance(p, b.At) < b.Radius) return true;
+                return Inlet(p, out float away, out float half, out _) && away < half + InletBank;
+            }
+        }
+
         /// <summary>The cave under the scarp, in world metres (see wilds.json → cave).</summary>
         public sealed class Cave
         {
@@ -218,6 +360,7 @@ namespace Game.Editor.World
         public Vector2 NoiseCenter, NoiseSize;
         public float NoiseAmplitude, NoiseWavelength;
         public Cave TheCave;
+        public Shore TheShore;   // null: no shore block
 
         /// <summary>
         /// Reads the rules. False (with <paramref name="problem"/>) when the file is unusable; a shape whose feature or
@@ -304,6 +447,7 @@ namespace Game.Editor.World
                     else warnings?.Add($"noise zone '{(string)noise["zone"]}' has no zone feature");
                 }
                 if (file["cave"] is JObject cave) r.TheCave = ReadCave(cave);
+                if (file["shore"] is JObject shore) r.TheShore = ReadShore(shore, warnings);
             }
             catch (Exception e) { problem = $"{FILE}: {e.Message}"; return false; }
 
@@ -453,7 +597,7 @@ namespace Game.Editor.World
                 if (st.Distance(p, out _, out bool past) < st.Width * 0.5f + st.Bank + st.TreeFree && !past) return true;
             foreach (Crag c in Crags)
                 if (Vector2.Distance(p, c.At) < c.Radius) return true;
-            return false;
+            return TheShore != null && TheShore.TreeFree(p);
         }
 
         /// <summary>The chance a tree cell is kept: raised in the forest zones, thinned along the road's verge.</summary>
@@ -568,6 +712,71 @@ namespace Game.Editor.World
             catch (FormatException e) { warnings?.Add($"stream '{id}': relief {e.Message}, the bed stays flat"); }
             return null;
         }
+
+        /// <summary>The shore block, or null with a warning when a number is missing or a shape leaves the zone (the shore is then left as it is).</summary>
+        private static Shore ReadShore(JObject n, List<string> warnings)
+        {
+            try
+            {
+                Vector2 V(JToken t) => new Vector2((float)t[0], (float)t[1]);
+                Vector2 At(JObject o) => new Vector2(F(o, "x"), F(o, "z"));
+                var zone = (JObject)n["zone"];
+                var s = new Shore
+                {
+                    Water = F(n, "water"),
+                    Min = new Vector2((float)zone["x"][0], (float)zone["z"][0]), Max = new Vector2((float)zone["x"][1], (float)zone["z"][1]),
+                };
+                if (n["bank"] is JObject bank)
+                {
+                    foreach (JToken w in (JArray)bank["waves"])
+                        s.Waves.Add(new Shore.Wave { Amplitude = (float)w[0], Wavelength = Mathf.Max(1f, (float)w[1]), Phase = (float)w[2] });
+                    foreach (JToken k in (JArray)bank["keep"]) s.Keeps.Add(new Shore.Keep { X = (float)k[0], Near = (float)k[1], Far = (float)k[2] });
+                    s.WaveFromZ0 = (float)bank["from_z"][0]; s.WaveFromZ1 = (float)bank["from_z"][1];
+                    s.WaveToZ0 = (float)bank["to_z"][0]; s.WaveToZ1 = (float)bank["to_z"][1];
+                    s.WaveEdge = F(bank, "edge");
+                }
+                foreach (JObject b in n["beaches"] as JArray ?? new JArray())
+                    s.Beaches.Add(new Shore.Beach { At = At(b), Radius = F(b, "radius"), Level = F(b, "level"), Fall = F(b, "fall") });
+                foreach (JObject b in n["shelves"] as JArray ?? new JArray())
+                    s.Shelves.Add(new Shore.Shelf { Id = (string)b["id"], At = At(b), Half = V(b["half"]), Level = F(b, "level"), Bank = F(b, "bank"), Ease = F(b, "ease") });
+                foreach (JObject b in n["headlands"] as JArray ?? new JArray())
+                    s.Headlands.Add(new Shore.Headland
+                    {
+                        Id = (string)b["id"], At = At(b), Height = F(b, "height"), West = F(b, "west"), East = F(b, "east"),
+                        North = F(b, "north"), South = F(b, "south"), Plateau = F(b, "plateau"),
+                    });
+                foreach (JObject b in n["rises"] as JArray ?? new JArray())
+                    s.Rises.Add(new Shore.Rise { At = At(b), Height = F(b, "height"), Radius = F(b, "radius") });
+                if (n["inlet"] is JObject inlet)
+                {
+                    s.HasInlet = true;
+                    s.InletFrom = V(inlet["from"]); s.InletTo = V(inlet["to"]);
+                    s.InletHalfFrom = (float)inlet["half"][0]; s.InletHalfTo = (float)inlet["half"][1];
+                    s.InletBedFrom = (float)inlet["bed"][0]; s.InletBedTo = (float)inlet["bed"][1];
+                    s.InletBank = F(inlet, "bank");
+                }
+
+                string bad = s.Max.x - s.Min.x < 1f || s.Max.y - s.Min.y < 1f ? "zone (x and z as [from, to])"
+                    : s.Waves.Any(w => Mathf.Abs(w.Amplitude) > 4f) ? "bank waves (4 m at most)"
+                    : s.Beaches.Any(b => b.Radius <= 0f || !Fits(s, b.At, b.Radius, b.Radius)) ? "a beach (inside the zone)"
+                    : s.Shelves.Any(b => b.Half.x <= 0f || b.Half.y <= 0f || b.Bank <= 0f || b.Ease <= 0f || b.Level <= s.Water
+                                         || !Fits(s, b.At, b.Half.x + Mathf.Max(b.Bank, b.Ease), b.Half.y + Mathf.Max(b.Bank, b.Ease))) ? "a shelf (inside the zone, over the water)"
+                    : s.Headlands.Any(b => b.West <= 0f || b.East <= 0f || b.North <= 0f || b.South <= 0f || b.Plateau < 0f || b.Plateau >= 1f || b.Height < 0f || b.Height > 6f
+                                           || !Fits(s, b.At + new Vector2((b.East - b.West) * 0.5f, (b.North - b.South) * 0.5f), (b.East + b.West) * 0.5f, (b.North + b.South) * 0.5f))
+                        ? "a headland (inside the zone, 6 m at most)"
+                    : s.Rises.Any(b => b.Radius <= 0f || !Fits(s, b.At, b.Radius, b.Radius)) ? "a rise (inside the zone)"
+                    : s.HasInlet && (Vector2.Distance(s.InletFrom, s.InletTo) < 1f || s.InletHalfFrom <= 0f || s.InletHalfTo <= 0f || s.InletBank <= 0f
+                                     || s.InletBedFrom >= s.Water || s.InletBedTo >= s.Water || !s.Inside(s.InletFrom) || !s.Inside(s.InletTo)) ? "inlet (inside the zone, its bed under the water)"
+                    : null;
+                if (bad == null) return s;
+                warnings?.Add($"shore: {bad} is out of range, the shore is left as it is");
+            }
+            catch (Exception e) { warnings?.Add($"shore: {e.Message}, the shore is left as it is"); }
+            return null;
+        }
+
+        private static bool Fits(Shore s, Vector2 centre, float halfX, float halfZ) =>
+            centre.x - halfX >= s.Min.x && centre.x + halfX <= s.Max.x && centre.y - halfZ >= s.Min.y && centre.y + halfZ <= s.Max.y;
 
         private static Cave ReadCave(JObject n)
         {
