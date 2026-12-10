@@ -1,0 +1,1341 @@
+{
+ "version": 1,
+ "_about": "Written by Source~/build_cave_shell.py: do not edit. pieces: first pose in world metres and Unity euler angles; meshes are FBX mesh names in the piece's frame (bake: walk | notWalkable | ignore; collider: mesh | convex | none); boxes are box colliders in the piece's frame; pack: a pack prefab drawn in the mesh's place when the pack is installed; lights are point lights in the piece's frame. anchors are world points.",
+ "fbx": "Assets/_Game/Art/Environment/Cave/CaveShell.fbx",
+ "door": {
+  "floor": 12.0,
+  "x": [
+   140.7,
+   143.1
+  ],
+  "height": 3.2,
+  "front": -103.2
+ },
+ "room": {
+  "inside": [
+   147.0,
+   153.0,
+   -102.5,
+   -95.5
+  ],
+  "height": 4.5,
+  "breach": [
+   148.6,
+   151.2,
+   -102.5,
+   -100.0
+  ]
+ },
+ "rubble_top": 10.2,
+ "anchors": {
+  "ledge_edge": [
+   137.4,
+   13,
+   -104.0
+  ],
+  "stub": [
+   141.9,
+   12.0,
+   -103.85
+  ],
+  "find": [
+   150.0,
+   12.9,
+   -98.0
+  ]
+ },
+ "triangles": 32392,
+ "pieces": [
+  {
+   "name": "Shell",
+   "position": [
+    120,
+    0.0,
+    -112
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Shell",
+     "materials": [
+      "rock",
+      "floor"
+     ],
+     "bake": "walk",
+     "collider": "mesh",
+     "triangles": 17552
+    },
+    {
+     "mesh": "Water",
+     "materials": [
+      "water"
+     ],
+     "bake": "ignore",
+     "collider": "none",
+     "triangles": 136
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "CutFace_Slot",
+   "position": [
+    136.5,
+    9,
+    -103.5
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "CutFace_Slot",
+     "materials": [
+      "cut"
+     ],
+     "bake": "walk",
+     "collider": "none",
+     "triangles": 1776
+    }
+   ],
+   "boxes": [
+    {
+     "center": [
+      0.0,
+      1.5,
+      1.5
+     ],
+     "size": [
+      6.0,
+      5.0,
+      3.0
+     ]
+    },
+    {
+     "center": [
+      -2.1,
+      7.0,
+      1.5
+     ],
+     "size": [
+      1.8,
+      6.0,
+      3.0
+     ]
+    },
+    {
+     "center": [
+      2.1,
+      7.0,
+      1.5
+     ],
+     "size": [
+      1.8,
+      6.0,
+      3.0
+     ]
+    },
+    {
+     "center": [
+      0.0,
+      9.5,
+      1.5
+     ],
+     "size": [
+      2.4,
+      1.0,
+      3.0
+     ]
+    },
+    {
+     "center": [
+      0.3,
+      3.8,
+      -0.4
+     ],
+     "size": [
+      3.0,
+      0.4,
+      0.8
+     ]
+    }
+   ],
+   "lights": [
+    {
+     "position": [
+      0.0,
+      6.6,
+      1.6
+     ],
+     "range": 11.0,
+     "intensity": 2.2,
+     "color": [
+      0.62,
+      0.74,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CutFace_Door",
+   "position": [
+    141.9,
+    9,
+    -103.2
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "CutFace_Door",
+     "materials": [
+      "cut"
+     ],
+     "bake": "walk",
+     "collider": "none",
+     "triangles": 1312
+    }
+   ],
+   "boxes": [
+    {
+     "center": [
+      -1.8,
+      4.5,
+      1.3
+     ],
+     "size": [
+      1.2,
+      11.0,
+      2.6
+     ]
+    },
+    {
+     "center": [
+      1.8,
+      4.5,
+      1.3
+     ],
+     "size": [
+      1.2,
+      11.0,
+      2.6
+     ]
+    },
+    {
+     "center": [
+      0.0,
+      1.0,
+      1.3
+     ],
+     "size": [
+      2.4,
+      4.0,
+      2.6
+     ]
+    },
+    {
+     "center": [
+      0.0,
+      8.1,
+      1.3
+     ],
+     "size": [
+      2.4,
+      3.8,
+      2.6
+     ]
+    },
+    {
+     "center": [
+      -0.65,
+      2.725,
+      -0.9
+     ],
+     "size": [
+      1.1,
+      0.55,
+      1.8
+     ]
+    },
+    {
+     "center": [
+      0.55,
+      2.725,
+      -0.65
+     ],
+     "size": [
+      1.3,
+      0.55,
+      1.3
+     ]
+    }
+   ],
+   "lights": []
+  },
+  {
+   "name": "Corridor",
+   "position": [
+    141.9,
+    12.0,
+    -100.6
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Corridor",
+     "materials": [
+      "cut"
+     ],
+     "bake": "walk",
+     "collider": "none",
+     "triangles": 1154
+    }
+   ],
+   "boxes": [
+    {
+     "center": [
+      0.0,
+      -0.3,
+      2.45
+     ],
+     "size": [
+      3.6,
+      0.6,
+      4.9
+     ]
+    },
+    {
+     "center": [
+      3.15,
+      -0.3,
+      3.1
+     ],
+     "size": [
+      2.7,
+      0.6,
+      3.6
+     ]
+    },
+    {
+     "center": [
+      0.0,
+      3.5,
+      2.45
+     ],
+     "size": [
+      3.6,
+      0.6,
+      4.9
+     ]
+    },
+    {
+     "center": [
+      3.15,
+      3.5,
+      3.1
+     ],
+     "size": [
+      2.7,
+      0.6,
+      3.6
+     ]
+    },
+    {
+     "center": [
+      -1.5,
+      1.6,
+      2.45
+     ],
+     "size": [
+      0.6,
+      3.2,
+      4.9
+     ]
+    },
+    {
+     "center": [
+      1.65,
+      1.6,
+      4.6
+     ],
+     "size": [
+      5.7,
+      3.2,
+      0.6
+     ]
+    },
+    {
+     "center": [
+      1.5,
+      1.6,
+      0.95
+     ],
+     "size": [
+      0.6,
+      3.2,
+      1.9
+     ]
+    },
+    {
+     "center": [
+      3.15,
+      1.6,
+      1.6
+     ],
+     "size": [
+      2.7,
+      3.2,
+      0.6
+     ]
+    }
+   ],
+   "lights": []
+  },
+  {
+   "name": "Room",
+   "position": [
+    150.0,
+    12.0,
+    -99.0
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Room",
+     "materials": [
+      "cut"
+     ],
+     "bake": "walk",
+     "collider": "none",
+     "triangles": 2424
+    },
+    {
+     "mesh": "Room_Breach",
+     "materials": [
+      "cut",
+      "rock"
+     ],
+     "bake": "ignore",
+     "collider": "none",
+     "triangles": 52
+    },
+    {
+     "mesh": "Room_Inscription",
+     "materials": [
+      "inscription"
+     ],
+     "bake": "ignore",
+     "collider": "none",
+     "triangles": 2
+    }
+   ],
+   "boxes": [
+    {
+     "center": [
+      0.0,
+      -0.3,
+      1.55
+     ],
+     "size": [
+      7.2,
+      0.6,
+      5.1
+     ]
+    },
+    {
+     "center": [
+      -2.5,
+      -0.3,
+      -2.55
+     ],
+     "size": [
+      2.2,
+      0.6,
+      3.1
+     ]
+    },
+    {
+     "center": [
+      2.4,
+      -0.3,
+      -2.55
+     ],
+     "size": [
+      2.4,
+      0.6,
+      3.1
+     ]
+    },
+    {
+     "center": [
+      -0.1,
+      -0.3,
+      -3.8
+     ],
+     "size": [
+      2.6,
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "center": [
+      0.0,
+      4.8,
+      0.0
+     ],
+     "size": [
+      7.2,
+      0.6,
+      8.2
+     ]
+    },
+    {
+     "center": [
+      0.0,
+      2.25,
+      -3.8
+     ],
+     "size": [
+      6.0,
+      4.5,
+      0.6
+     ]
+    },
+    {
+     "center": [
+      0.0,
+      2.25,
+      3.8
+     ],
+     "size": [
+      6.0,
+      4.5,
+      0.6
+     ]
+    },
+    {
+     "center": [
+      3.3,
+      2.25,
+      0.0
+     ],
+     "size": [
+      0.6,
+      4.5,
+      8.2
+     ]
+    },
+    {
+     "center": [
+      -3.3,
+      2.25,
+      -1.9
+     ],
+     "size": [
+      0.6,
+      4.5,
+      4.4
+     ]
+    },
+    {
+     "center": [
+      -3.3,
+      2.25,
+      3.4
+     ],
+     "size": [
+      0.6,
+      4.5,
+      1.4
+     ]
+    },
+    {
+     "center": [
+      -3.3,
+      3.85,
+      1.5
+     ],
+     "size": [
+      0.6,
+      1.3,
+      2.4
+     ]
+    },
+    {
+     "center": [
+      0.0,
+      0.45,
+      1.0
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.9
+     ]
+    }
+   ],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Slab_1",
+   "position": [
+    141.2,
+    8.9,
+    -105.7
+   ],
+   "euler": [
+    8,
+    20,
+    -6
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Slab_1",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 12
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Slab_2",
+   "position": [
+    143.1,
+    8.95,
+    -106.5
+   ],
+   "euler": [
+    -12,
+    70,
+    5
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Slab_2",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 12
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Slab_3",
+   "position": [
+    141.9,
+    9.25,
+    -107.0
+   ],
+   "euler": [
+    18,
+    -35,
+    0
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Slab_3",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 12
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Slab_4",
+   "position": [
+    139.9,
+    8.88,
+    -107.4
+   ],
+   "euler": [
+    4,
+    110,
+    3
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Slab_4",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 12
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Lintel",
+   "position": [
+    142.7,
+    8.9,
+    -108.2
+   ],
+   "euler": [
+    0,
+    -15,
+    6
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Lintel",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 12
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Drum_1",
+   "position": [
+    140.5,
+    9.38,
+    -108.8
+   ],
+   "euler": [
+    0,
+    40,
+    90
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Drum_1",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 112
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Drum_2",
+   "position": [
+    144.6,
+    9.38,
+    -107.3
+   ],
+   "euler": [
+    0,
+    -60,
+    90
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Drum_2",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 112
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Drum_3",
+   "position": [
+    144.5,
+    9.36,
+    -105.5
+   ],
+   "euler": [
+    0,
+    15,
+    84
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Drum_3",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 112
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Fallen_Stump",
+   "position": [
+    143.0,
+    8.95,
+    -109.4
+   ],
+   "euler": [
+    3,
+    0,
+    -2
+   ],
+   "meshes": [
+    {
+     "mesh": "Fallen_Stump",
+     "materials": [
+      "cut"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 112
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Rib_1",
+   "position": [
+    147.0,
+    9,
+    -104.7
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Rib_1",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_RockWall_C"
+   }
+  },
+  {
+   "name": "Rib_2",
+   "position": [
+    147.3,
+    9,
+    -107.4
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Rib_2",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_RockWall_C"
+   }
+  },
+  {
+   "name": "Rib_3",
+   "position": [
+    147.6,
+    9,
+    -110.1
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Rib_3",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_RockWall_C"
+   }
+  },
+  {
+   "name": "Boulder_1",
+   "position": [
+    134.2,
+    9,
+    -104.7
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Boulder_1",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Boulder_A"
+   }
+  },
+  {
+   "name": "Boulder_2",
+   "position": [
+    147.6,
+    9,
+    -113.4
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Boulder_2",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Stone_C"
+   }
+  },
+  {
+   "name": "Boulder_3",
+   "position": [
+    132.0,
+    9,
+    -102.4
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Boulder_3",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Stone_A"
+   }
+  },
+  {
+   "name": "Mouth_L",
+   "position": [
+    120.3,
+    7.2,
+    -108.5
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Mouth_L",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Boulder_A"
+   }
+  },
+  {
+   "name": "Mouth_R",
+   "position": [
+    120.5,
+    7.2,
+    -115.6
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Mouth_R",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Boulder_D"
+   }
+  },
+  {
+   "name": "Mouth_Top",
+   "position": [
+    121.0,
+    11.0,
+    -112
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Mouth_Top",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Boulder_C"
+   }
+  },
+  {
+   "name": "Mouth_Crown",
+   "position": [
+    121.9,
+    12.8,
+    -112.3
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Mouth_Crown",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Boulder_A"
+   }
+  },
+  {
+   "name": "Mouth_Cap",
+   "position": [
+    122.9,
+    16.8,
+    -111.6
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Mouth_Cap",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Boulder_C"
+   }
+  },
+  {
+   "name": "Mouth_L2",
+   "position": [
+    118.6,
+    7.1,
+    -106.8
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Mouth_L2",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Stone_B"
+   }
+  },
+  {
+   "name": "Mouth_R2",
+   "position": [
+    118.8,
+    7.1,
+    -117.4
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Mouth_R2",
+     "materials": [
+      "rock"
+     ],
+     "bake": "notWalkable",
+     "collider": "mesh",
+     "triangles": 320
+    }
+   ],
+   "boxes": [],
+   "lights": [],
+   "pack": {
+    "prefab": "SM_Stone_D"
+   }
+  },
+  {
+   "name": "Stalactites",
+   "position": [
+    120,
+    0.0,
+    -112
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Stalactites",
+     "materials": [
+      "rock"
+     ],
+     "bake": "ignore",
+     "collider": "none",
+     "triangles": 3060
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "Webs",
+   "position": [
+    137.5,
+    9,
+    -118.5
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "Webs",
+     "materials": [
+      "web"
+     ],
+     "bake": "ignore",
+     "collider": "none",
+     "triangles": 16
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "EggSac_1",
+   "position": [
+    136.6,
+    9,
+    -120.2
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "EggSac_1",
+     "materials": [
+      "silk"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 80
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "EggSac_2",
+   "position": [
+    138.4,
+    9,
+    -120.5
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "EggSac_2",
+     "materials": [
+      "silk"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 80
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  },
+  {
+   "name": "EggSac_3",
+   "position": [
+    137.6,
+    9,
+    -121.0
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meshes": [
+    {
+     "mesh": "EggSac_3",
+     "materials": [
+      "silk"
+     ],
+     "bake": "notWalkable",
+     "collider": "convex",
+     "triangles": 80
+    }
+   ],
+   "boxes": [],
+   "lights": []
+  }
+ ]
+}

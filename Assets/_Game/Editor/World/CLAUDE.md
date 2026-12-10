@@ -23,6 +23,7 @@
 | `Sink Area 1 Broken Stretch Ground` | `BrokenStretchBuilder` | Live terrain: a 0.3 m hollow and bare-earth paint outside the broken stretch (one-time; see **Broken stretch**) |
 | `Build Area 1 Sites` | `Area1SitesBuilder` (+ `Area1CampInterior`, `Area1TentCamp`, `Area1Stoneworks`, `Area1Timberworks`, `Area1Garrison`, `Area1Farm`, `Area1RemoteSites`, `Area1Worker*`) | The site roots under `Area1_Blockout` (see **Ownership**) |
 | `Build Area 1 Worker Settlement` | `Area1WorkerSettlement` | Scoped settlement build; refuses while the settlement is hand-owned |
+| `Build Cave Materials` | `CaveMaterialsBuilder` | `Art/Environment/Cave/Materials/M_Cave_*` (rock, floor, water, cut stone, inscription, web, silk), each made only when missing; sets the import of `Textures/T_Cave_*` (see **Wilds** → Cave pieces) |
 | `Area 1 Hand Edits` | `Area1HandEditsWindow` / `Area1HandEdits` | `docs/World/Areas/area-001/hand-edits.json` |
 | `Grade Area 1 Fort Ramp` / `Grade Area 1 Goat Track` | `Area1FortRamp` | Live terrain heights along one path |
 | `Rebuild Mafia Quarters`, `Author Mafia Buildings And Overlooks` | `Area1MafiaBlockout` | One-shot authoring (see below) |
@@ -126,6 +127,29 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   half its width, and the footbridge at `wild-footbridge`. Keep the deck low (top ≤ bed + 0.25 m) with posts at its ends only: a deck
   0.5 m over the bed or a post in the water blocked the bed walk. A line that runs into the scarp foot stalls the
   walk: add a point rather than deepen the bed.
+- **Cave pieces** (`spec-area-1-spider-cave`; look and as built: `Art/Environment/Cave/CAVE_CONCEPTS.md`). The same
+  script also writes the parts file `Art/Environment/Cave/Cave.json` (named by `shell.parts` in `wilds.json`, read by
+  the pure `CaveParts`): 32 pieces, each with its first pose, meshes (materials by name, how each meets the bake:
+  walk / notWalkable / ignore, its collider: mesh / convex / none), box colliders, point lights and an optional pack
+  stand-in. With a readable parts file `Area1Wilds.BuildCave` builds `Cave/Pieces/<name>`, leaves out its own block
+  (`CutFace`, `Block_*`) when the file has `CutFace_Slot` and its own mouth rocks when it has `Mouth_*` pieces, and
+  retiles the boxes it still builds (ledge, kerbs, mouth fill). Without one it builds the bare shell as before.
+  - The script is the only source of sizes and first poses: change it, run it in Blender, run Sites, rebake when a
+    walk surface or a blocker moved. A piece moved by hand survives a Sites run only through the Hand Edits window; one switched off comes back (delete it instead).
+  - **Cut stone is modelled** (slabs with recessed joints); the CaveOfHiddenTomb pack gives natural rock only. A
+    piece with `pack` gets the pack prefab as a `Pack` child scaled to the script blob's bounds; the blob then draws
+    shadows only but still collides and bakes. Without the pack the blob is drawn. Pack rocks are 5–8k triangles
+    each: 14 of them are 100k of the cave's 136k (budget 150k).
+  - Run `Build Cave Materials` once before Sites; a missing material warns and the Sites graybox material stands in for it.
+  - Rock UVs are box-projected per face from the wall's direction (how the edge points near the face are spread),
+    not from the face's own bumpy normal: the normal flips either side of a diagonal, and a projection along the
+    wall draws streaks.
+  - The importer drops the zero-area triangles of the recessed joints, so a model mesh can hold fewer triangles than
+    the parts file says (`CaveTests` allows it).
+  - The stub (floor 12) is reached by a jump from the ledge only: fallen pieces must stay under `rubble_top` (10.2;
+    the script refuses otherwise). After moving one by hand, rerun the held-jump walk (**Play tests**).
+  - The slot's light is constant (no clock). `Environment/LookVolumes/Cave` is hand-owned.
+  - Tests: `Tests/EditMode/CaveTests` check the parts file and the model as the script wrote them, not hand-moved pieces.
 - **Cave shell:** `Art/Environment/Cave/Source~/build_cave_shell.py` builds `CaveShell.fbx` (`Shell`, `Water`) from
   the `cave` block's `shell` (outline, heights, channel, pool, noise, seed) and `block` (where the ancient block stands
   out of the chamber wall: the vault lifts over it to the slot top + 0.5 and opens; the script refuses a shell without
@@ -314,7 +338,8 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   reflections at full strength where alpha is 0 and lights the whole mesh rectangle as a pale sheet. The generated
   shader keeps Lit's property names and forward pass, fixes the blend, depth and keywords, and has no ShaderGUI, so
   the queue set on the material stays. Materials are made only when missing and never touched afterwards.
-- **Captures** (`CampGroundCapture`) turn off async shader compilation while they render: a variant not compiled yet
+- **Captures** (`CampGroundCapture`, and any `Camera.Render` capture from `execute_code`: set
+  `ShaderUtil.allowAsyncCompilation = false` round it and render twice) turn off async shader compilation while they render: a variant not compiled yet
   is skipped by `Camera.Render` (objects vanish, their shadows stay). The first capture after a change can take a
   minute or more, and the MCP connection may drop meanwhile; the files still arrive.
 

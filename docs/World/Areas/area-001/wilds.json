@@ -104,7 +104,7 @@
     "wild-tooth": 12
   },
   "cave": {
-    "_about": "Cave under the scarp, in world metres (spec-area-1-design-cave-stream). The natural lower part (tunnel, chamber) is the Blender shell (shell: Art/Environment/Cave/Source~/build_cave_shell.py reads this block); without its FBX, Sites builds the old box tunnel and chamber. The ancient upper part is tool-built: a block standing out of the chamber's north wall (block), the slot through it (ledge: x, floor, w = slot width, h = slot height), then the chimney ramp to the exit at the Tooth's foot. Terrain holes at the mouth and the chimney exit only.",
+    "_about": "Cave under the scarp, in world metres (spec-area-1-design-cave-stream). The natural lower part (tunnel, chamber) is the Blender shell (shell: Art/Environment/Cave/Source~/build_cave_shell.py reads this block); without its FBX, Sites builds the old box tunnel and chamber. With the shell's parts file the cut stone is the script's too (pieces); the slot's passage and the chimney stay tool-built. Without it, the ancient upper part is tool-built: a block standing out of the chamber's north wall (block), the slot through it (ledge: x, floor, w = slot width, h = slot height), then the chimney ramp to the exit at the Tooth's foot. Terrain holes at the mouth and the chimney exit only.",
     "mouth": {
       "width": 4,
       "height": 3
@@ -171,7 +171,7 @@
         3.4,
         3.8
       ],
-      "chamber_height": 7.5,
+      "chamber_height": 9,
       "edge_run": [
         2.5,
         4.0
@@ -182,24 +182,60 @@
           -110.6
         ],
         [
-          133,
-          -112.6
+          132.5,
+          -113.5
+        ],
+        [
+          133.5,
+          -117.5
+        ],
+        [
+          134.5,
+          -121
         ],
         [
           138,
-          -113
+          -122
         ],
         [
-          142.5,
-          -111.5
+          140.5,
+          -120.5
         ],
         [
-          144.6,
-          -107.5
+          140.5,
+          -117
         ],
         [
           144,
-          -103.5
+          -116.5
+        ],
+        [
+          148.5,
+          -114.8
+        ],
+        [
+          151.3,
+          -110.5
+        ],
+        [
+          151.8,
+          -105
+        ],
+        [
+          152.6,
+          -101
+        ],
+        [
+          150.5,
+          -98.3
+        ],
+        [
+          146.5,
+          -100.5
+        ],
+        [
+          144.5,
+          -102.5
         ],
         [
           141.5,
@@ -217,12 +253,16 @@
       "channel": {
         "line": [
           [
-            141,
-            -107
+            145.5,
+            -112
           ],
           [
-            137,
-            -109.8
+            140,
+            -111
+          ],
+          [
+            135,
+            -110
           ],
           [
             131.7,
@@ -246,15 +286,28 @@
         "water": 0.2
       },
       "pool": {
-        "x": 141,
-        "z": -107,
+        "x": 145.5,
+        "z": -112,
         "radius": 2.2,
         "depth": 0.8
       },
       "noise": 0.3,
       "seed": 7,
       "cell": 0.3,
-      "_about": "Natural stream-carved shell. Walk floor from mouth_floor at the mouth (x 119.5) to the chamber floor along the tunnel; the passage is 2 x half_width wide, its vault heights per tunnel point; the chamber is the outline polygon, its vault chamber_height; the vault rises from the floor at the edge over edge_run m (tunnel, chamber). The channel is cut depth m into the floor along its line (water: depth of the visual water in it), the spring pool depth m at its centre. noise: vault roughness in m."
+      "_about": "Natural stream-carved shell. Walk floor from mouth_floor at the mouth (x 119.5) to the chamber floor along the tunnel; the passage is 2 x half_width wide, its vault heights per tunnel point; the chamber is the outline polygon, its vault chamber_height; the vault rises from the floor at the edge over edge_run m (tunnel, chamber). The channel is cut depth m into the floor along its line (water: depth of the visual water in it), the spring pool depth m at its centre. noise: vault roughness in m. chamber_height is the vault east of chamber_height_west.x. parts: the file the script writes beside the FBX (the pieces Sites builds under Cave/Pieces: cut stone, fallen slabs, rocks, the mouth's boulders; spec-area-1-spider-cave); the ancient side door, corridor and room are sized in the script, not here.",
+      "chamber_height_west": {
+        "height": 7.5,
+        "x": 136,
+        "blend": 2,
+        "_about": "West of x the chamber's vault is this high, over blend m either side."
+      },
+      "alcove": {
+        "z": -116.5,
+        "height": 4.5,
+        "blend": 1.5,
+        "_about": "South of z the vault comes down to height: the brood mother's alcove."
+      },
+      "parts": "Assets/_Game/Art/Environment/Cave/Cave.json"
     }
   },
   "corridors": {

@@ -95,6 +95,7 @@ namespace Game.Editor.World
             public float MouthWidth, MouthHeight, TunnelHeight, ChimneyWidth;
             public float PassageHalf;   // half the natural passage's width (the shell's, else the mouth's)
             public string ShellFbx;     // the stream-carved shell (null: the box tunnel and chamber)
+            public string PartsFile;    // the shell's parts file (null: the bare shell and the tool's own blocks)
             public float ShellMouthFloor;
             public float BlockWidth, BlockFront;   // the ancient block in the chamber's north wall (0: none)
             public Vector2[] Tunnel;
@@ -456,6 +457,7 @@ namespace Game.Editor.World
                 Chamber = ReadBox((JObject)n["chamber"]), Ledge = ReadBox((JObject)n["ledge"]),
                 Chimney = ((JArray)chimney["path"]).Select(V).ToArray(), ChimneyWidth = F(chimney, "width"),
                 ShellFbx = n["shell"] is JObject s1 ? (string)s1["fbx"] : null,
+                PartsFile = n["shell"] is JObject s3 ? (string)s3["parts"] : null,
                 ShellMouthFloor = n["shell"] is JObject s2 ? F(s2, "mouth_floor") : 0f,
                 BlockWidth = n["block"] is JObject b1 ? F(b1, "width") : 0f,
                 BlockFront = n["block"] is JObject b2 ? F(b2, "front") : 0f,

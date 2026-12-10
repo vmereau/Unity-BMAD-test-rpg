@@ -242,7 +242,7 @@ The camp is a stack. Each layer has its owners and its ways between layers.
 | Raised camp | 1.2 – 6 | punishment stage, mafia decks, boss overlook, gang house floor, warehouse ramp | stairs, ramps |
 | Fort | 10 | fort, outcrop, hoist rim frames | fort ramp + cart gate, ruin-pillar foot entrance, hoists (later) |
 | Tower | 26.6 | fort tower | inside the fort |
-| Under the scarp | 7.6 – 20 | spider cave: stream tunnel and chamber (floor 9), ancient slot (13), chimney ramp to the scarp top (20) | the stream bed in, the 4 m drop from the slot (one-way), the chimney ramp out |
+| Under the scarp | 7.6 – 20 | spider cave: stream tunnel, chamber, pool gallery and alcove (floor 9), ancient side room (12), ancient slot (13), chimney ramp to the scarp top (20) | the stream bed in, the 4 m drop from the slot (one-way), the jump from the slot to the door stub (one-way, 1 m down), the room's floor breach into the pool gallery (one-way), the chimney ramp out |
 | Highlands | 25 – 56 | ruins lip, quarry plateau, NW plateau, SW highland | today: anywhere (finding 2) |
 
 Rules for later passes:
@@ -263,6 +263,8 @@ Rules for later passes:
 - **Quarry road wilds loop (built 2026-12-09):** quarry road → ford → up the stream bed (no jump, no swim) → cave
   mouth → chamber; out by the ancient slot and the chimney ramp to the scarp top by the Tooth, back down the quarry road.
   The slot drops into the chamber one way (4 m), so the cave is also a fast way down from the Tooth.
+  Inside (built 2026-12-10): the ancient side room is entered only from above (chimney → slot → jump to the stub →
+  corridor) and left through its floor breach into the pool gallery: a find for whoever came in the back way.
 - **Second ways round the gates:** tunnel (warehouse cellar ↔ gang basement), swim round the gang fence, the
   goat track into Ruins 2. Still to design: a second way onto the fort (hoists), and one past the arrival gate.
 - **Valley loop (proposed):** today each work site is a dead-end spoke from the camp. Link the highlands into a
@@ -296,6 +298,9 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
   and timber steps; cut-block exit at the Tooth's foot). Must hide everything but the mouth and the chimney exit. Needs
   its own light and look volume, pack rocks and stalactites over the shell, a mouth that hides the stepped fill
   columns, and the brood mother. Pack pieces may stand in for the ancient parts (direction open).
+  **Built 2026-12-10** (`spec-area-1-spider-cave`, `Art/Environment/Cave/CAVE_CONCEPTS.md` → As built): larger shell
+  with two passages, modelled cut stone, side room and collapse field, pack rock, slot light and look volume. Left:
+  the brood mother, loot in the room, sound, a clock-driven slot light.
 - `cave-stream`: water material, rocks along the bed, the falls under the scarp (S13's target), sound. Keep the bed
   walkable and no deeper than the knee.
 - `ford-and-footbridge`: ford stones and gravel on the quarry road at (95, −24), plank footbridge at (95.5, −17.5).

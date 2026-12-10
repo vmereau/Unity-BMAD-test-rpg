@@ -2186,3 +2186,30 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   footbridge, while the terrain run still carves the stream.
 - **Mouth:** the fill columns read as stepped blocks over the arch (C5); the cave has no light or look volume yet;
   night exteriors of the wilds are near black. All for the `cave` and `cave-stream` site passes.
+
+## Spider cave (spec-area-1-spider-cave, 2026-12-10)
+
+- **Slot light is constant:** it glows at night. Tie it to the clock (a day counterpart of `ClockNightLight`).
+- **The chamber has no daylight from the mouth** and is dim at noon in Play; the room and the alcove are black
+  without a torch. Decide the cave's light with the torch item.
+- **Mouth:** seven pack boulders stacked up the face hide the fill columns; no moss or ferns. Wants a rock piece
+  made for the hole, or a lower terrain hole.
+- **Look left rough:** square breach, faceted drums, plain egg sacs, faint webs, no chips or damp runs on the cut stone.
+- **Budget:** 136k of 150k triangles, 100k of them in 14 pack rocks at LOD0 (they have five LODs).
+- **No Play walk** was done; the edit-mode harness covered the routes and the held-jump climbs.
+- Brood mother, loot in the room, sound: later specs.
+- **From the review, not patched:**
+  - `FindMeshes` checks names only: a model and a parts file a run apart (triangles, material slots, shell position)
+    build without a word; `CaveTests` allows 20% fewer triangles because the joints' zero-area rim quads are emitted
+    then dropped by the importer (skip them in `panel_face`, then assert equality).
+  - `FitPack` accepts a flat target and hides only the first mesh; a failed fit logs nothing; the hidden blob still
+    casts a second shadow beside the pack rock's.
+  - A scene saved with the pack opens without it as missing `Pack` prefabs and shadow-only blobs.
+  - `Retile` makes new meshes on every Sites run and scan (editor memory until the scene reloads).
+  - The script's rerun cleanup relies on the `CaveBuild` collection: a run that raises midway, or one started from
+    the saved `.blend`, leaves names taken.
+  - `BLOCK_BACK`, the block's top and width clamp, and both tile sizes are written in the script and again in C#.
+  - Rock blobs orient faces from the piece origin, not the rock's centre (only drawn without the pack).
+  - `CaveTests` check the stub and gallery from constants and box colliders, not from piece tops or the vault.
+  - A piece switched off by hand comes back on a Sites run (hand edits keep transforms and removals only): delete it.
+  - Dead code in the script (`cones_object`'s unused `centre` / `axis`, `flat_bottom`, `Builder.objects`).

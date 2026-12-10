@@ -119,6 +119,18 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Read_TakesTheShellsPartsFile_AndNoneWithoutAShell()
+        {
+            JObject file = JObject.Parse(WILDS);
+            Assert.IsTrue(Area1WildsRules.TryRead(Features(), file.ToString(), out Area1WildsRules bare, out string problem, null), problem);
+            Assert.IsNull(bare.TheCave.PartsFile, "no shell, no parts file");
+            file["cave"]["shell"] = JObject.Parse(@"{ ""fbx"": ""x.fbx"", ""half_width"": 2, ""mouth_floor"": 7, ""parts"": ""x.json"" }");
+            file["cave"]["block"] = JObject.Parse(@"{ ""width"": 6, ""front"": 2 }");
+            Assert.IsTrue(Area1WildsRules.TryRead(Features(), file.ToString(), out Area1WildsRules rules, out problem, null), problem);
+            Assert.AreEqual("x.json", rules.TheCave.PartsFile);
+        }
+
+        [Test]
         public void Stream_FordRoad_EasesDownToTheBed_NoSteeperThanItsGrade()
         {
             Area1WildsRules rules = Read();

@@ -308,22 +308,29 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
 - **`Area1_Blockout/Cave`** (Sites): the natural lower part is an instance of `Art/Environment/Cave/CaveShell.fbx`
   (children `Shell`: double-sided rock with a mesh collider; `Water`: channel and spring pool, no collider, ignored by
   bakes). It runs from the mouth (floor 7.6, matched to the stream bed) to the chamber (floor 9, pool at (141, −107)).
-  The ancient upper part is boxes: `Ledge` (`CutFace`, `Block_*` standing out of the chamber's north wall, the slot
-  behind it, floor 13, 5 m tall, with a 4 m one-way drop into the chamber), `Chimney` ramp with `Rope` and
+  Since `spec-area-1-spider-cave` the shell is larger (about 22 × 24 m with a pool gallery east at (150, −106) and a
+  brood alcove south at (137.5, −119); pool at (145.5, −112)) and everything shaped lives in 32 movable pieces under
+  `Cave/Pieces` (list, look and limits: `Art/Environment/Cave/CAVE_CONCEPTS.md` → As built): the cut face with the
+  slot, a second block with a doorway and a broken stub (floor 12) reached by a 3.5 m jump from the ledge, a corridor
+  to a room at (150, −99) whose floor breach drops into the pool gallery, the collapse field under the stub, pack
+  rocks (ribs, boulders, seven round the mouth), stalactites, webs and egg sacs. Placeholder pack: CaveOfHiddenTomb,
+  natural rock only. One cold light in the slot; `Environment/LookVolumes/Cave` (hand-owned).
+  Still boxes from the tool: `Ledge` (the slot's floor 13, with a 4 m one-way drop into the chamber), `Chimney` ramp with `Rope` and
   `TimberStep_*` (dressing, no collider), `Chimney_Sill`, `ExitSlot_L/R` cut blocks 0.5 m out of the ground beside the
-  exit at (129, −88). `Mouth_Fill/Fill_*` (six rock columns) close the terrain hole above the arch. Flank rocks and two
-  `NavMeshLink`s. Without the FBX, Sites builds the old box tunnel and chamber. No light inside yet.
+  exit at (129, −88). `Mouth_Fill/Fill_*` (six rock columns) close the terrain hole above the arch, behind the mouth
+  boulders. Two `NavMeshLink`s. Without the parts file Sites builds the bare shell and its own block; without the FBX,
+  the old box tunnel and chamber.
 - **`Area1_Blockout/Wilds/Stream`** (Sites): `Water_*` ribbons (wider over the pools), `FallsRock_*` on the scarp-side
   bank (the west bank is the dry path past the falls), `FordStone_0..3` a metre north of the road's edge, `Footbridge`
   (two low plank decks, top at most 0.25 m over the bed so a walker coming up the bed steps over it, end posts only).
 - **`Area1_Blockout/Wilds`** (Sites): `Gibbet` (75, −20), `BrokenCart` (125, −41), `RunawaysHollow` (110.5, −68),
   `WolfMeadow` (75, −125), `Stele` (120, 8), `FishingSpot` (105, 12), `Tooth` (nine 1 m ledges, cairn, cache).
 - **Hand-owned:** `Enemies/CaveSpiders` (two in the chamber, one at the mouth) and `Enemies/WildsMarkers` (EditorOnly
-  capsules for rats near the hollow, wolves in the meadow, the brood mother in the chamber at (133, −107), out of
-  the pool). Spiders: two on the chamber floor at (138, −105.5) and (135, −108.5), one outside the mouth at (114, −113). Nothing moves them when
+  capsules for rats near the hollow, wolves in the meadow, the brood mother in the cave's alcove at (137.5, −117.5)).
+  Spiders: one by the collapse field at (138.3, −107.2), one by the pool at (143.6, −113.4), one outside the mouth at (114, −113). Nothing moves them when
   the data changes.
 - **Keep:** no enemy within 25 m of the quarry road; the scarp face can be jump-climbed (terrain never blocks), so the
-  ledge drop is the only one-way step; knoll 2 ends about a metre east of the farm's edge (x 44).
+  ledge drop and the jump to the stub are the only one-way steps (the room is left by its floor breach); knoll 2 ends about a metre east of the farm's edge (x 44).
 - `RuinsRing`'s north wall runs along z ≈ −118.6, so test the ring from outside it.
 - The `Bandit` root's `waypoint 1`–`5` children are the child `bandit`'s route: one all-day Patrol block in its
   scene-added `NpcRoutine._blocks` (`waypoints`); the nearest is about 13 m from the wood road, and it detects at 8 m.

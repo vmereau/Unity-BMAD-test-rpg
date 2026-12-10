@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Game.Core;
 using Newtonsoft.Json.Linq;
 using Unity.AI.Navigation;
@@ -28,6 +30,15 @@ namespace Game.Editor.World
         private const float EXIT_BLOCK = 1.6f;  // width of the cut blocks either side of the chimney's open top
         private const float EXIT_RISE = 0.5f;   // how far their tops stand out of the ground at their middle
         private const string TAG = "[Area1Wilds]";
+        internal const string PIECES = "Pieces";
+        internal const string SHELL = "Shell";              // the piece FillMouth raycasts against
+        internal const string SLOT_BLOCK = "CutFace_Slot";  // with this piece, the tool leaves out its own block
+        internal const string MOUTH_PREFIX = "Mouth_";      // with such pieces, the tool leaves out its own mouth rocks
+        private const string PACK_FOLDER = "Assets/Hivemind/CaveOfHiddenTomb";
+        internal const string MATERIAL_FOLDER = "Assets/_Game/Art/Environment/Cave/Materials/";
+        private const float STONE_TILE = 2f;                // metres of cut stone per texture repeat (build_cave_shell.py STONE_TILE)
+        private const float ROCK_TILE = 3f;                 // metres of rock per texture repeat (build_cave_shell.py TILE)
+        private const int NOT_WALKABLE = 1;
         private const string FOOTBRIDGE_FEATURE = "wild-footbridge";
         private const float FOOTBRIDGE_LENGTH = 9f;
         private const float DECK_STEP = 0.25f;      // the deck's top over the bed, under the controller's 0.3 m step
@@ -64,19 +75,41 @@ namespace Game.Editor.World
             for (int i = 1; i < cave.Tunnel.Length; i++) total += Vector2.Distance(cave.Tunnel[i - 1], cave.Tunnel[i]);
 
             // The natural part: the stream-carved shell, or the old box tunnel and chamber when its model is missing.
+            // With the model's parts file the cave is built as pieces (shell, cut stone, fallen slabs, rocks); a model
+            // without one is the older single shell.
             GameObject model = string.IsNullOrEmpty(cave.ShellFbx) ? null : AssetDatabase.LoadAssetAtPath<GameObject>(cave.ShellFbx);
+            CaveParts parts = model != null ? LoadParts(cave) : null;
+            Dictionary<string, Mesh> meshes = null;
+            if (parts != null && !FindMeshes(cave.ShellFbx, parts, out meshes, out string missing))
+            {
+                GameLog.Error(TAG, $"cave parts file '{cave.PartsFile}' names mesh '{missing}', which '{cave.ShellFbx}' lacks (rerun its Blender script): built the box cave instead.");
+                parts = null;
+                model = null;
+            }
             float mouthFloor = mouthGround;
-            if (model != null)
+            Material cut = ancient;
+            if (parts != null)
+            {
+                Dictionary<string, Material> materials = CaveMaterials(caveRock, ancient, water);
+                cut = materials["cut"];
+                caveRock = materials["rock"];   // the mouth's fill takes the shell's rock
+                BuildAncient(cave, terrain, cut, timber, root, withBlock: !parts.Has(SLOT_BLOCK));
+                Retile(root, cut, STONE_TILE);
+                BuildPieces(parts, meshes, materials, root);
+                mouthFloor = cave.ShellMouthFloor;
+            }
+            else if (model != null)
             {
                 PlaceShell(model, mouth, caveRock, water, root);
                 mouthFloor = cave.ShellMouthFloor;
+                BuildAncient(cave, terrain, ancient, timber, root);
             }
             else
             {
                 GameLog.Warn(TAG, $"cave shell '{cave.ShellFbx}' not found (run its Blender script): built the box tunnel and chamber instead.");
                 BuildBoxCave(cave, mouthGround, total, stone, root);
+                BuildAncient(cave, terrain, ancient, timber, root);
             }
-            BuildAncient(cave, terrain, ancient, timber, root);
 
             // A bake collects the terrain without its holes, so the NavMesh stops at the face and at the chimney's top:
             // one link carries agents through each opening.
@@ -105,6 +138,7 @@ namespace Game.Editor.World
                 Area1SitesBuilder.PlaceRock(rockLow, $"Rock_{index++:00}", root, position, Spin(), scale);
             }
             float spread = cave.MouthWidth * 0.5f - TUNNEL_WIDTH * 0.5f;   // the rocks stand back as far as the mouth widened
+            if (parts == null || !parts.HasPrefix(MOUTH_PREFIX))   // the pieces bring the mouth's own boulders
             foreach (float s in new[] { -1f, 1f })
             {
                 Rock(mouth + side * s * (4.8f + spread) - into * 0.6f, -0.5f, new Vector3(1.3f, 1.9f, 1.3f));
@@ -116,7 +150,10 @@ namespace Game.Editor.World
             // The hole in the face is taller than the passage: with the shell, each hole cell is filled from the vault up to
             // its own ground, so the face closes round the arch and nothing stands out of it; without it, a block.
             if (model != null)
+            {
                 FillMouth(terrain, cave, mouthFloor, caveRock, root);
+                if (parts != null) Retile(root.Find("Mouth_Fill"), caveRock, ROCK_TILE);
+            }
             else
             {
                 Transform block = Area1BlockoutBuilder.Box("Mouth_Lintel", root, stone, At(mouth + into * 1.9f, mouthGround + cave.TunnelHeight + WALL * 0.5f + 2.25f),
@@ -131,7 +168,12 @@ namespace Game.Editor.World
         /// </summary>
         private static void FillMouth(Terrain terrain, Area1WildsRules.Cave cave, float floorY, Material rock, Transform root)
         {
-            Transform shell = root.Find("Shell");
+            Transform shell = root.Find(PIECES + "/" + SHELL) ?? root.Find(SHELL);
+            if (shell == null || shell.GetComponentInChildren<MeshCollider>() == null)
+            {
+                GameLog.Error(TAG, $"cave: no '{SHELL}' with a mesh collider under '{root.name}': the mouth's terrain hole is left open.");
+                return;
+            }
             TerrainData data = terrain.terrainData;
             Vector3 origin = terrain.transform.position;
             float cell = data.size.x / data.holesResolution;
@@ -158,7 +200,7 @@ namespace Game.Editor.World
                     {
                         var from = new Vector3(Mathf.Lerp(xa, xb, f.x), floorY + 0.3f, Mathf.Lerp(za, zb, f.y));
                         foreach (RaycastHit hit in Physics.RaycastAll(from, Vector3.up, 30f, ~0, QueryTriggerInteraction.Ignore))
-                            if (shell != null && hit.collider is MeshCollider && hit.collider.transform.IsChildOf(shell))   // not the mouth rocks
+                            if (shell != null && hit.collider is MeshCollider && hit.collider.transform.IsChildOf(shell))   // not the mouth's boulders
                             {
                                 inShell = true;
                                 bottom = Mathf.Max(bottom, hit.point.y);
@@ -170,6 +212,254 @@ namespace Game.Editor.World
                 }
         }
 
+        /// <summary>The parts file beside the shell model, or null (with a warning) when it is missing or unreadable.</summary>
+        private static CaveParts LoadParts(Area1WildsRules.Cave cave)
+        {
+            if (string.IsNullOrEmpty(cave.PartsFile)) return null;
+            if (!File.Exists(cave.PartsFile))
+            {
+                GameLog.Error(TAG, $"cave parts file '{cave.PartsFile}' not found (run build_cave_shell.py): built the bare shell and the tool's own blocks.");
+                return null;
+            }
+            string text, problem;
+            try { text = File.ReadAllText(cave.PartsFile); }
+            catch (System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException)
+            {
+                GameLog.Error(TAG, $"cave parts file '{cave.PartsFile}' can't be read ({e.Message}); built the bare shell and the tool's own blocks.");
+                return null;
+            }
+            if (CaveParts.TryRead(text, out CaveParts parts, out problem)) return parts;
+            GameLog.Error(TAG, $"cave parts file '{cave.PartsFile}': {problem}; built the bare shell and the tool's own blocks.");
+            return null;
+        }
+
+        private static bool FindMeshes(string fbx, CaveParts parts, out Dictionary<string, Mesh> meshes, out string missing)
+        {
+            meshes = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Mesh>().GroupBy(m => m.name).ToDictionary(g => g.Key, g => g.First());
+            foreach (CaveParts.Piece piece in parts.Pieces)
+                foreach (CaveParts.MeshPart part in piece.Meshes)
+                    if (!meshes.ContainsKey(part.Mesh))
+                    {
+                        missing = part.Mesh;
+                        return false;
+                    }
+            missing = null;
+            return true;
+        }
+
+        /// <summary>
+        /// The cave's own materials by the parts file's names (<c>Tools/World/Build Cave Materials</c> makes them); a
+        /// missing one falls back to the graybox material of its kind, with one warning.
+        /// </summary>
+        private static Dictionary<string, Material> CaveMaterials(Material caveRock, Material ancient, Material water)
+        {
+            var fallback = new Dictionary<string, Material>
+            {
+                ["rock"] = caveRock, ["floor"] = caveRock, ["water"] = water, ["cut"] = ancient, ["inscription"] = ancient, ["web"] = ancient, ["silk"] = ancient,
+            };
+            var materials = new Dictionary<string, Material>();
+            string first = null;
+            foreach (KeyValuePair<string, string> name in CaveMaterialNames)
+            {
+                Material material = AssetDatabase.LoadAssetAtPath<Material>(MATERIAL_FOLDER + name.Value + ".mat");
+                if (material == null) first = first ?? name.Value;
+                materials[name.Key] = material != null ? material : fallback[name.Key];
+            }
+            if (first != null) GameLog.Warn(TAG, $"cave material '{first}' not found (run Tools/World/Build Cave Materials): graybox materials stand in.");
+            return materials;
+        }
+
+        internal static readonly Dictionary<string, string> CaveMaterialNames = new Dictionary<string, string>
+        {
+            ["rock"] = "M_Cave_Rock", ["floor"] = "M_Cave_Floor", ["water"] = "M_Cave_Water", ["cut"] = "M_Cave_CutStone",
+            ["inscription"] = "M_Cave_Inscription", ["web"] = "M_Cave_Web", ["silk"] = "M_Cave_Silk",
+        };
+
+        /// <summary>
+        /// One object per piece under <c>Pieces</c>, at the pose the parts file gives, with its meshes, colliders and
+        /// pack stand-in as children: what the user moves, turns or switches off by hand is the piece. A piece that
+        /// names a pack prefab draws it, fitted to its own mesh's bounds, when the pack is installed; its mesh then
+        /// only casts shadows (and still collides, and still counts in a bake).
+        /// </summary>
+        private static void BuildPieces(CaveParts parts, Dictionary<string, Mesh> meshes, Dictionary<string, Material> materials, Transform root)
+        {
+            Transform pieces = Group(PIECES, root);
+            string missingPack = null;
+            string unknown = parts.Pieces.SelectMany(p => p.Meshes).SelectMany(m => m.Materials).FirstOrDefault(m => !materials.ContainsKey(m));
+            if (unknown != null) GameLog.Warn(TAG, $"cave parts file names material '{unknown}', which the tool has none for: the cave rock stands in.");
+            foreach (CaveParts.Piece p in parts.Pieces)
+            {
+                Transform piece = Group(p.Name, pieces);
+                piece.SetPositionAndRotation(p.Position, Quaternion.Euler(p.Euler));
+                piece.gameObject.isStatic = true;
+                MeshRenderer first = null;
+                foreach (CaveParts.MeshPart part in p.Meshes)
+                {
+                    var child = new GameObject(part.Mesh) { isStatic = true };
+                    child.transform.SetParent(piece, false);
+                    Mesh mesh = meshes[part.Mesh];
+                    child.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var renderer = child.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterials = part.Materials.Select(m => materials.TryGetValue(m, out Material found) ? found : materials["rock"]).ToArray();
+                    first = first != null ? first : renderer;
+                    if (part.Collider != CaveParts.COLLIDER_NONE)
+                    {
+                        var collider = child.AddComponent<MeshCollider>();
+                        collider.sharedMesh = mesh;
+                        collider.convex = part.Collider == CaveParts.COLLIDER_CONVEX;
+                    }
+                    if (part.Bake == CaveParts.BAKE_IGNORE) child.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+                    else if (part.Bake == CaveParts.BAKE_NOT_WALKABLE)
+                    {
+                        var modifier = child.AddComponent<NavMeshModifier>();
+                        modifier.overrideArea = true;
+                        modifier.area = NOT_WALKABLE;
+                    }
+                }
+                for (int i = 0; i < p.Boxes.Length; i++)
+                {
+                    var box = new GameObject($"Col_{i:00}") { isStatic = true };
+                    box.transform.SetParent(piece, false);
+                    box.transform.localPosition = p.Boxes[i].center;
+                    box.AddComponent<BoxCollider>().size = p.Boxes[i].size;
+                }
+                for (int i = 0; i < p.Lights.Length; i++)
+                {
+                    var holder = new GameObject(p.Lights.Length == 1 ? "Light" : $"Light_{i}");
+                    holder.transform.SetParent(piece, false);
+                    holder.transform.localPosition = p.Lights[i].position;
+                    Light light = holder.AddComponent<Light>();
+                    light.type = LightType.Point;
+                    light.range = p.Lights[i].range;
+                    light.intensity = p.Lights[i].intensity;
+                    light.color = p.Lights[i].color;
+                    light.shadows = LightShadows.Soft;
+                }
+                if (p.Pack == null || first == null) continue;
+                GameObject prefab = PackPrefab(p.Pack);
+                if (prefab == null)
+                {
+                    missingPack = missingPack ?? p.Pack;
+                    continue;
+                }
+                if (FitPack(prefab, piece, first.GetComponent<MeshFilter>().sharedMesh.bounds))
+                    first.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+            }
+            if (missingPack != null)
+                GameLog.Warn(TAG, $"cave pack piece '{missingPack}' not found under {PACK_FOLDER}: the rocks keep their own plain meshes.");
+        }
+
+        private static GameObject PackPrefab(string name)
+        {
+            if (!AssetDatabase.IsValidFolder(PACK_FOLDER)) return null;
+            foreach (string guid in AssetDatabase.FindAssets(name + " t:Prefab", new[] { PACK_FOLDER }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (Path.GetFileNameWithoutExtension(path) == name) return AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// The pack prefab as the piece's child <c>Pack</c>, scaled per axis and moved so its drawn bounds are the
+        /// piece's own mesh's (<paramref name="target"/>, in the piece's frame): looks only, no collider, out of the bake.
+        /// </summary>
+        private static bool FitPack(GameObject prefab, Transform piece, Bounds target)
+        {
+            var pack = (GameObject)PrefabUtility.InstantiatePrefab(prefab, piece);
+            pack.name = "Pack";
+            pack.transform.localPosition = Vector3.zero;
+            pack.transform.localRotation = Quaternion.identity;
+            if (!LocalBounds(pack, piece, out Bounds drawn) || drawn.size.x < 0.01f || drawn.size.y < 0.01f || drawn.size.z < 0.01f)
+            {
+                Object.DestroyImmediate(pack);
+                return false;
+            }
+            Vector3 scale = pack.transform.localScale;
+            pack.transform.localScale = new Vector3(scale.x * target.size.x / drawn.size.x, scale.y * target.size.y / drawn.size.y, scale.z * target.size.z / drawn.size.z);
+            LocalBounds(pack, piece, out drawn);
+            pack.transform.localPosition += target.center - drawn.center;
+            foreach (Collider collider in pack.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(collider);
+            foreach (Transform t in pack.GetComponentsInChildren<Transform>(true)) t.gameObject.isStatic = true;
+            pack.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            return true;
+        }
+
+        /// <summary>The bounds of everything <paramref name="go"/> draws at full detail, in <paramref name="frame"/>'s space.</summary>
+        private static bool LocalBounds(GameObject go, Transform frame, out Bounds bounds)
+        {
+            bounds = default;
+            bool any = false;
+            LODGroup lods = go.GetComponentInChildren<LODGroup>();
+            IEnumerable<Renderer> renderers = lods != null && lods.lodCount > 0 ? lods.GetLODs()[0].renderers : go.GetComponentsInChildren<Renderer>();
+            foreach (Renderer renderer in renderers)
+            {
+                if (!(renderer is MeshRenderer) || !renderer.TryGetComponent(out MeshFilter filter) || filter.sharedMesh == null) continue;
+                Bounds mesh = filter.sharedMesh.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var corner = new Vector3((i & 1) == 0 ? mesh.min.x : mesh.max.x, (i & 2) == 0 ? mesh.min.y : mesh.max.y, (i & 4) == 0 ? mesh.min.z : mesh.max.z);
+                    Vector3 local = frame.InverseTransformPoint(renderer.transform.TransformPoint(corner));
+                    if (!any) bounds = new Bounds(local, Vector3.zero);
+                    else bounds.Encapsulate(local);
+                    any = true;
+                }
+            }
+            return any;
+        }
+
+        /// <summary>
+        /// The tool's own cut stone boxes are unit cubes scaled to size, so a texture would stretch over them: each gets
+        /// a box mesh whose UVs are its size in metres over <see cref="STONE_TILE"/>. The meshes live in the scene.
+        /// </summary>
+        private static void Retile(Transform root, Material cut, float tile)
+        {
+            if (root == null) return;
+            var cache = new Dictionary<Vector3Int, Mesh>();
+            foreach (MeshFilter filter in root.GetComponentsInChildren<MeshFilter>())
+            {
+                if (!filter.TryGetComponent(out MeshRenderer renderer) || renderer.sharedMaterial != cut || !filter.TryGetComponent(out BoxCollider _)) continue;
+                Vector3 size = filter.transform.lossyScale;
+                var key = new Vector3Int(Mathf.RoundToInt(size.x * 100f), Mathf.RoundToInt(size.y * 100f), Mathf.RoundToInt(size.z * 100f));
+                if (!cache.TryGetValue(key, out Mesh mesh)) cache[key] = mesh = TiledBox(size, tile);
+                filter.sharedMesh = mesh;
+            }
+        }
+
+        private static Mesh TiledBox(Vector3 size, float tile)
+        {
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+            void Face(Vector3 normal, Vector3 u, Vector3 v, float w, float h)
+            {
+                int at = vertices.Count;
+                Vector3 centre = normal * 0.5f;
+                foreach ((float a, float b) in new[] { (-0.5f, -0.5f), (0.5f, -0.5f), (0.5f, 0.5f), (-0.5f, 0.5f) })
+                {
+                    vertices.Add(centre + u * a + v * b);
+                    normals.Add(normal);
+                    uvs.Add(new Vector2((a + 0.5f) * w / tile, (b + 0.5f) * h / tile));
+                }
+                bool flip = Vector3.Dot(Vector3.Cross(u, v), normal) < 0f;
+                triangles.AddRange(flip ? new[] { at, at + 2, at + 1, at, at + 3, at + 2 } : new[] { at, at + 1, at + 2, at, at + 2, at + 3 });
+            }
+            Face(Vector3.right, Vector3.forward, Vector3.up, size.z, size.y);
+            Face(Vector3.left, Vector3.forward, Vector3.up, size.z, size.y);
+            Face(Vector3.up, Vector3.right, Vector3.forward, size.x, size.z);
+            Face(Vector3.down, Vector3.right, Vector3.forward, size.x, size.z);
+            Face(Vector3.forward, Vector3.right, Vector3.up, size.x, size.y);
+            Face(Vector3.back, Vector3.right, Vector3.up, size.x, size.y);
+            var mesh = new Mesh { name = $"CutBox_{size.x:0.##}x{size.y:0.##}x{size.z:0.##}" };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+            return mesh;
+        }
+
         /// <summary>The shell model at the mouth (its frame is world metres less the mouth's x and z), with a collider on the rock.</summary>
         private static void PlaceShell(GameObject model, Vector2 mouth, Material caveRock, Material water, Transform root)
         {
@@ -178,6 +468,13 @@ namespace Game.Editor.World
             shell.transform.SetPositionAndRotation(new Vector3(mouth.x, 0f, mouth.y), Quaternion.identity);
             foreach (MeshRenderer renderer in shell.GetComponentsInChildren<MeshRenderer>())
             {
+                if (renderer.name != SHELL && renderer.name != "Water")
+                {
+                    // A model built for a parts file holds every piece's mesh on the origin: without the file only
+                    // the shell and its water are placed (a part of a prefab instance can't be destroyed).
+                    renderer.gameObject.SetActive(false);
+                    continue;
+                }
                 bool isWater = renderer.name == "Water";
                 renderer.sharedMaterial = isWater ? water : caveRock;
                 renderer.gameObject.isStatic = true;
@@ -220,11 +517,12 @@ namespace Game.Editor.World
         }
 
         /// <summary>
+        /// Without <paramref name="withBlock"/> the block itself is left to the model's piece.
         /// The ancient part: a cut block standing out of the chamber's north wall, the tall slot through it (its front edge
         /// is the ledge the player drops from; its face under the ledge is upright, so no jump climbs it), then the
         /// chimney: a level stub, the ramp with a rope and timber steps, and cut blocks either side of its open top.
         /// </summary>
-        private static void BuildAncient(Area1WildsRules.Cave cave, Terrain terrain, Material ancient, Material timber, Transform root)
+        private static void BuildAncient(Area1WildsRules.Cave cave, Terrain terrain, Material ancient, Material timber, Transform root, bool withBlock = true)
         {
             Area1WildsRules.Box c = cave.Chamber, l = cave.Ledge;
             float north = c.Z + c.D * 0.5f, front = north - cave.BlockFront, back = north + SHELL_BITE;
@@ -232,7 +530,8 @@ namespace Game.Editor.World
             float blockHalf = Mathf.Max(cave.BlockWidth, l.W + WALL * 2f) * 0.5f;
 
             Transform ledge = Group("Ledge", root);
-            if (cave.BlockFront > 0f)
+            if (cave.BlockFront > 0f && !withBlock) { }   // the block is a piece of the model (SLOT_BLOCK): the passage starts at its back
+            else if (cave.BlockFront > 0f)
             {
                 Slab("CutFace", ledge, ancient, l.X - blockHalf, l.X + blockHalf, c.Floor - WALL, l.Floor, front, back);
                 Slab("Block_W", ledge, ancient, l.X - blockHalf, slotW, l.Floor, slotTop + WALL, front, back);
