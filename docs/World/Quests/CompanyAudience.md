@@ -1,0 +1,60 @@
+# Quest Spec — CompanyAudience
+
+> Template version: 1.1
+> Status: `implemented`
+> Spec path: `docs/World/Quests/CompanyAudience.md`
+> Built by `spec-faction-7-join-the-company` (player faction system, story 7). Check with `/quests:audit CompanyAudience`.
+
+The Company's binding act (`faction-rules.md` → Slice-1 data). Once the player has earned Osgar Pruitt's trust chain
+(`ManagersBottle` → `WarehouseInventory` → `WarehouseCellar`) and finished Reeve Pell's `TitheBarnShortfall` (any ending of
+each), Warden Voss offers a place as a Company **Runner**. He warns what joining closes; the player can back out and come
+back any time. Accepting makes the player a member (rank 1) and gives the entry armor. The quest is tagged as the
+Company's join chain, so an exclusive rival join (the gang, story 8) closes it.
+
+---
+
+## Metadata
+
+| Field | Value |
+|---|---|
+| `questId` | `CompanyAudience` (asset `Data/Quests/CompanyAudience/Quest_CompanyAudience`) |
+| `title` | A Place in the Company |
+| `description` | Warden Voss asked Osgar and Reeve Pell about me, and now he has a use for a runner. Joining the Company closes other doors, and he made sure I knew which ones. |
+| `joinChainOf` | `Faction_Company` |
+| `joinChainClosedEntry` | I gave my word to another crew. The Company's door is shut to me now. |
+
+## Parts
+
+| Part | Fact | Entry |
+|---|---|---|
+| Start | `DialogueFact_Warden_Audience_Heard` (both answers of `Choice_Warden_Audience`) | Voss offered me a place as a Company runner and told me what it would cost. The offer stands until he strikes it out. |
+| Completed | `DialogueFact_Warden_Audience_Joined` ("I'll serve.", `extraFacts`) | I took the Company's offer. I'm a runner now, and the armor that goes with it is mine. |
+| Failed | `KilledFact_Warden` | Voss is dead. Nobody is left to take me into the Company. |
+| (tag) | Company join chain closed | the `joinChainClosedEntry` above |
+
+No steps. `QuestFact_CompanyAudience_Started` / `_Completed` / `_Failed` in `Data/Facts/`.
+
+## Gate
+
+`QuestFact_ManagersBottle_Completed`, `QuestFact_WarehouseInventory_Completed`, `QuestFact_WarehouseCellar_Completed`,
+`QuestFact_TitheBarnShortfall_Completed`, all true. Any completion outcome counts (the honest or the lying inventory
+report, the cellar by key or by lockpick, Venn or Pim blamed): Quest Explorer reports this as V21 Info, intended.
+
+## NPCs
+
+| NPC | Memory | Topic | Notes |
+|---|---|---|---|
+| Voss | `Mem_Warden_Audience` (gate; invalidated by `_Joined`, `QuestFact_CompanyAudience_Failed`) | "I hear you asked after me." (repeatable) | Accept: `[Join Company]` (first rank, Runner). Not shown while the Company shuns the player |
+| Pell | `Mem_FarmReeve_AudiencePointer` (gate; invalidated by its fact, `_Heard`, `QuestFact_CompanyAudience_Failed`) | "Anything else, Reeve?" (one-shot) | Points to Voss |
+| Osgar | `Mem_WarehouseManager_AudiencePointer` (same) | "How are the books, Osgar?" (one-shot) | Points to Voss. Voss's, Osgar's and Pell's lines are all worded for both inventory endings |
+
+## Known limits
+
+- A failed gate quest (Osgar, Pell, the Barn Guard or Voss killed first) keeps the audience shut for good, with no
+  log entry: deferred (`deferred-work.md`, spec-faction-7 review).
+- Voss killed before the offer shows the quest in the log's Failed tab, as other Voss quests do: deferred.
+
+## Rewards
+
+`PlayerReward_CompanyAudience_Completed` (Quest, IsCompleted): `Armor_CompanyGrunt` ×1, given, not equipped. No XP. The
+join act is on the choice, not the reward, so a refused join disables the choice instead of being a warning.

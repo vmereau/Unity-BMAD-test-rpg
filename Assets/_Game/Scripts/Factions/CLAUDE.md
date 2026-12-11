@@ -19,6 +19,7 @@
 | Faction facts (`ScriptableObjects/Facts/FactionFact` + `FactionMemberFact` / `FactionRankFact` / `FactionStandingFact`) | Computed facts any reader can gate on — `Data/Facts/CLAUDE.md`. |
 | `ShunnedRules` (static, pure) | What a faction that shuns the player refuses: which NPCs shun, kept topics, brush-off line, area factions, fine topic visibility — see **Shunned** below. `ShunnedBehaviorTests`. |
 | `MurderRules` (static, pure) | Which of a murder victim's factions a witness belongs to, and the gold a choice's `PayFine` acts cost — see **Murder and fine**. `MurderFineTests`. |
+| `IsAuthorityDead(f)` | Read-only: the faction's authority NPC's `KilledFact` is set (the Faction screen's fix line then says no one takes the fine). |
 | `ShunnersOf(f)` | The held memberships `f` shuns now (catalog order) — the causes of its derived shunning, read by the Faction screen (`Scripts/UI/Factions/CLAUDE.md`). Read-only, same live read as `IsDerivedShunned`. |
 | `OnPlayerFactionChanged` (`GameEventSO_Faction`) | Raised once per faction whose record changed, after every record of a `Leave` cascade changed. Never by `Restore` and not by a relation-switch fact flipping (derived values are pull-only): listeners that cache faction state must re-read it on `OnLoadFinished`. `WorldStateManager` also raises `OnFactChanged` with key `Faction.{factionId}` (`FactionFact.KeyFor`) for each one, so quest parts / the quest log re-check faction facts. A relation fact flip already raises its own `OnFactChanged` (the any-key readers re-check derived shunning then). |
 
@@ -103,3 +104,14 @@
   `SetEarnedShunned(f, false)` also zeroes the count.
 - **Authority NPC dead** → no fallback: the Shunned stays (one Info log at the murder). Company: Voss
   (`Data/NPCs/Warden/CLAUDE.md`). Quest Explorer **V31** checks the wiring (`Editor/QuestExplorer/CLAUDE.md`).
+
+## Company content (spec-faction-7-join-the-company)
+
+- `Faction_Company`: known from the start, one rank `runner` "Runner" (armor `Armor_CompanyGrunt`, reference data), three
+  lore entries ("Runners" unlocks on `DialogueFact_Warden_Audience_Joined`, a stored fact: never key lore on a faction
+  fact), authority Voss, fine 50 + 25. No emblem yet (empty well).
+- **Joining:** Voss's audience (`Data/NPCs/Warden/CLAUDE.md`, quest `CompanyAudience`, `docs/World/Quests/CompanyAudience.md`):
+  `[Join Company]` on the accept choice, the armor from the quest's completion reward. Faction armor is never in normal shop
+  stock: `Armor_CompanyGrunt` was taken out of the StartingTown Storekeeper's stock (the Sandbox merchant is a test scene).
+- Membership makes every Company NPC Friendly: the Friendly rules that assumed one personal friend (kill credit, pickpocket)
+  now read range / the per-NPC override (`Scripts/AI/RELATIONS.md`).

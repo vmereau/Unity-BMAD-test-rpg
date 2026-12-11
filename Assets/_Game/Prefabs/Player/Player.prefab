@@ -870,6 +870,7 @@ MonoBehaviour:
   _onQuestStepRewarded: {fileID: 11400000, guid: 17ece08e4bef31e4cad5b9ca81f4026e, type: 2}
   _rewards:
   - {fileID: 11400000, guid: abcc43408fb7d4848a323285fc7e4181, type: 2}
+  - {fileID: 11400000, guid: e0e969fdb7ae57d4ebb2ec890be32bc2, type: 2}
   - {fileID: 11400000, guid: 6b694612f6d2c074484601aa57190f37, type: 2}
   - {fileID: 11400000, guid: 618ebcba102d6004a9b3a893b79106ef, type: 2}
   - {fileID: 11400000, guid: a83cf0195568a954fa7567bd553fb734, type: 2}
@@ -894,6 +895,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f9372dc91b62d4f4fb229cc842839740, type: 2}
   - {fileID: 11400000, guid: 6194ed15579041947a7d4e2e709d854d, type: 2}
   - {fileID: 11400000, guid: 7317683d950c38d42bc51c20d4d364ef, type: 2}
+  - {fileID: 11400000, guid: 24c9471a2cd5fe043afbb369d50b1e65, type: 2}
   - {fileID: 11400000, guid: 0b82abc101cf69f40a04bc09b77f3f12, type: 2}
   - {fileID: 11400000, guid: 46c414d9017581243886f84afd7e4919, type: 2}
   - {fileID: 11400000, guid: 5cb60ac0afdc45c4ba4eb8c4b4b809a2, type: 2}

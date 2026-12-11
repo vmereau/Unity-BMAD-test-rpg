@@ -17,7 +17,9 @@
   `PersistentID.RegisterKnockout()` → one-time knockout XP per NPC (`Scripts/Player/Progression/CLAUDE.md`);
   an uncredited one leaves the claim free.
 - **Player credit (`KillCredit`):** resolved by `EntityHealth` at death / knockout from the
-  killing blow's `GameObject` (execute = the executor): player → Friendly NPC (`PlayerRelationship.Of`) → assist
+  killing blow's `GameObject` (execute = the executor): player → Friendly NPC (`PlayerRelationship.Of`) **within
+  `CombatConfigSO.friendlyAssistRange` of the player** (spec-faction-7: membership makes a whole faction Friendly, so a
+  guard's kill across the map pays nothing; no config → no Friendly credit; `KillCredit.FriendlyInRange`) → assist
   (`EntityHealth.PlayerDamaged`: the player landed damage since `OnEnable`) → none. Unknown source → assist only. The kill
   fact is always recorded (`RegisterDeath(credited)`); only kill / knockout XP depends on it. Pure `Evaluate` (`KillCreditTests`).
 - `EntityHealth` (needs `_combatConfig`, wired on `Entity_base` + any non-prefab scene NPC — null = always lethal):

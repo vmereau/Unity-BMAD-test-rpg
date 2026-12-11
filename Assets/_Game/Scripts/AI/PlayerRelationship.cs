@@ -37,6 +37,26 @@ namespace Game.AI
         }
 
         /// <summary>
+        /// True when <paramref name="npc"/> is Friendly to the player through its own active <see cref="NPCEntity"/>
+        /// override (Tam once fed), not through the player's standing with its faction
+        /// (spec-faction-7-join-the-company): personal leniency, such as letting a caught pickpocket go, reads this.
+        /// </summary>
+        public static bool IsFriendlyByOverride(FactionMember npc)
+        {
+            FactionMember player = TargetRegistry.Player;
+            if (npc == null || player == null || npc == player || npc.Faction == null || player.Faction == null)
+                return false;
+            if (!(npc.Entity is NPCEntity entity) || entity.PlayerRelationship != PlayerRelationshipOverride.Friendly)
+                return false;
+            bool hostile = AreHostile(npc.Faction, player.Faction, player.Faction, CurrentState);
+            return IsFriendlyByOverride(hostile, entity.PlayerRelationship, AnyFactTrue(entity.RelationshipConditions));
+        }
+
+        /// <summary>Pure rule (PlayerRelationshipTests): an active Friendly override on a non-hostile NPC.</summary>
+        public static bool IsFriendlyByOverride(bool hostile, PlayerRelationshipOverride ov, bool conditionMet) =>
+            !hostile && conditionMet && ov == PlayerRelationshipOverride.Friendly;
+
+        /// <summary>
         /// Directional hostility (replaces <c>self.IsHostileTo(other)</c> wherever <paramref name="other"/> or
         /// <paramref name="self"/> can be the player's faction). Reads the registered player and the live faction state.
         /// </summary>

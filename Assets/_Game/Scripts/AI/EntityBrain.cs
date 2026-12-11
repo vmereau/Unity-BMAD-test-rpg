@@ -1373,7 +1373,8 @@ namespace Game.AI
             PerceptionActive && _perception.CanWitness && IsLive(thief) && _perception.CanSeeTheft(thief);
 
         /// <summary>
-        /// The player was caught pickpocketing this NPC (nothing taken). Friendly: a warning bark, nothing recorded.
+        /// The player was caught pickpocketing this NPC (nothing taken). Friendly through its own override (Tam): a warning
+        /// bark, nothing recorded; Friendly from standing doesn't count.
         /// Otherwise the catch is recorded; a sleeper wakes (<see cref="WakeByPlayer"/>), an awake mark scolds and glares.
         /// A catch while an earlier one is still inside <see cref="PickpocketConfigSO.repeatWindowHours"/> starts a brawl
         /// when this NPC can fight. Runtime only, like <see cref="TheftsWitnessed"/>.
@@ -1391,7 +1392,9 @@ namespace Game.AI
                 if (_perception != null) _perception.ResetPerception();
                 ResumeNonCombat();
             }
-            if (PlayerRelationship.Of(_selfFactionMember) == RelationshipTier.Friendly)
+            // Only a personal friend lets it go (spec-faction-7): Friendly from the player's standing (a fellow member)
+            // reacts like anyone else.
+            if (PlayerRelationship.IsFriendlyByOverride(_selfFactionMember))
             {
                 CombatConfigSO combat = _entityHealth.CombatConfig;
                 if (combat != null) RaiseRelationshipBark(combat.friendlyWarnBarks, ref _lastWarnBarkIndex);

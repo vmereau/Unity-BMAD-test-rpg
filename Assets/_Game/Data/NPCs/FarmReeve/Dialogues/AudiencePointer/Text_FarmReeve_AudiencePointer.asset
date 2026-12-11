@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_FarmReeve_AudiencePointer
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: One thing, and I'll give it to you exactly as it was given to me. The Warden asked after you by name, twice, and he does not ask once about a newcomer. I told him you found my thief. Go and see him, and don't make him wait.
+  nextNode: {fileID: 0}
+  _id: a3a276180531f6e4f90b380f382dde4d

@@ -57,7 +57,7 @@ NPC brush the player off while that faction shuns them, without changing its com
 `Faction_Neutral` worker in fights). `_brushOffBarks` overrides the faction's brush-off lines (`FactionSO._brushOffBarks`,
 e.g. `Barks/Barks_Company_BrushOff`). Mark the topics that must stay reachable while shunned on their start node
 (`shunnedAccess`: StoryCritical / QuestInProgress + quest / FineTopic); everything else is hidden. Rules:
-`Scripts/Factions/CLAUDE.md` → Shunned. No existing NPC has a service faction or a mark yet (content: stories 5, 7, 8).
+`Scripts/Factions/CLAUDE.md` → Shunned. No NPC has a service faction yet; the only mark is Voss's fine topic (`FineTopic`, story 5).
 
 Every `NPC_<Name>.asset` also references its own `KilledFact` in `_killedFact` — the **same** asset as the scene
 NPC's `PersistentID` (`PersistentID.Awake` warns on a mismatch). Objects owned by the NPC (`Ownership`) become free to

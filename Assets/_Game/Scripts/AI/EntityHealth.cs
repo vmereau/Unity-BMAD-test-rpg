@@ -59,6 +59,9 @@ namespace Game.AI
         /// <summary>Shared combat tunables (null = knockouts disabled). Also read by the brain (knockout loot).</summary>
         public CombatConfigSO CombatConfig => _combatConfig;
 
+        // A Friendly NPC's kill / knockout credits the player only within this range of them (KillCredit). No config = never.
+        private float FriendlyCreditRange => _combatConfig != null ? _combatConfig.friendlyAssistRange : 0f;
+
         /// <summary>True during the get-up clip at the end of a knockout (still <see cref="IsUnconscious"/>).</summary>
         public bool IsGettingUp => IsUnconscious && _gettingUp;
 
@@ -282,7 +285,7 @@ namespace Game.AI
             _animationDriver?.SetUnconscious(true);
             KnockedOut?.Invoke();
 
-            KillCreditKind credit = KillCredit.Resolve(attacker, _playerDamaged);
+            KillCreditKind credit = KillCredit.Resolve(attacker, _playerDamaged, FriendlyCreditRange);
             GameLog.Info(TAG, $"{gameObject.name} knockout — player credit: {credit}");
             if (credit != KillCreditKind.None) _persistentID?.RegisterKnockout();
         }
@@ -372,7 +375,7 @@ namespace Game.AI
                 // ragdoll fallback (no bodies cached) would then play on the corpse.
                 if (!ragdollNow) _animationDriver?.SetUnconscious(false);
             }
-            KillCreditKind credit = KillCredit.Resolve(killer, _playerDamaged);
+            KillCreditKind credit = KillCredit.Resolve(killer, _playerDamaged, FriendlyCreditRange);
             GameLog.Info(TAG, $"{gameObject.name} died — registering kill (player credit: {credit})");
 
             // Stop NavMeshAgent so it doesn't thrash during death animation

@@ -21,7 +21,8 @@
   cause, a rank title not held, a promotion condition, any number but the fine. A Former member shows no rank (nothing
   stores the ranks once held), Hostile has no cause line.
 - **Shunned blocks**: earned first — "Murder witnessed." (unpaid murders > 0) else "You have been cast out.", then
-  "Pay the fine ({GetFine}g) to {AuthorityNpc.entityName}." or "No one will take your fine."; then one derived block per
+  "Pay the fine ({GetFine}g) to {AuthorityNpc.entityName}." or "No one will take your fine." (no authority, or a dead one:
+  `PlayerFactionState.IsAuthorityDead`, spec-faction-7); then one derived block per
   held membership the faction shuns now (`PlayerFactionState.ShunnersOf`): "They shun members of {A}." / "Leaving {A}
   lifts it."
 - **Refresh** (while open, coalesced in `LateUpdate`): `OnPlayerFactionChanged`, `OnWorldFactChanged` (reveal, lore and

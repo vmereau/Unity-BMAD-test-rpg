@@ -24,6 +24,23 @@ public class PlayerRelationshipTests
         Assert.AreEqual(expected, PlayerRelationship.Resolve(hostile, allied, ov, conditionMet));
     }
 
+    // spec-faction-7-join-the-company: only a personal (override) friend lets a pickpocket go, never standing alone.
+    [TestCase(false, PlayerRelationshipOverride.Friendly, true, true)]   // Tam fed
+    [TestCase(false, PlayerRelationshipOverride.Friendly, false, false)] // Tam not fed yet
+    [TestCase(false, PlayerRelationshipOverride.Faction, false, false)]  // a fellow member: Friendly from standing only
+    [TestCase(false, PlayerRelationshipOverride.Neutral, true, false)]
+    [TestCase(true, PlayerRelationshipOverride.Friendly, true, false)]   // hostile beats the override
+    public void IsFriendlyByOverride_Matrix(bool hostile, PlayerRelationshipOverride ov, bool conditionMet, bool expected)
+    {
+        Assert.AreEqual(expected, PlayerRelationship.IsFriendlyByOverride(hostile, ov, conditionMet));
+    }
+
+    [Test]
+    public void IsFriendlyByOverride_NullMember_False()
+    {
+        Assert.IsFalse(PlayerRelationship.IsFriendlyByOverride(null));
+    }
+
     [Test]
     public void Of_NullMember_IsNeutral()
     {

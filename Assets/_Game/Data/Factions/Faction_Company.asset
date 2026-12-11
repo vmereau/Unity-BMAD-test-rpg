@@ -20,12 +20,30 @@ MonoBehaviour:
   _membersDefendEachOther: 1
   _factionId: company
   _emblem: {fileID: 0}
-  _knownFromStart: 0
+  _knownFromStart: 1
   _revealFact: {fileID: 0}
   _initialStanding: 2
   _parentFaction: {fileID: 0}
-  _ranks: []
-  _lore: []
+  _ranks:
+  - rankId: runner
+    title: Runner
+    previousRankId: 
+    armor:
+    - {fileID: 11400000, guid: 4c08e7fe9db54a14f85a348d04db5015, type: 2}
+    stock: []
+    quests: []
+    trainers: []
+    areaIds: []
+  _lore:
+  - title: The Company
+    text: A trading house with a royal charter and a long memory for debts. It owns the barges, the warehouse, the farm and the quarry, and most of the people who work them.
+    unlockFact: {fileID: 0}
+  - title: Alderath Camp
+    text: The Company's camp on the river, run by Warden Voss. Workers come in on the carts with a debt already written against their names, and work it off one day at a time.
+    unlockFact: {fileID: 0}
+  - title: Runners
+    text: 'The lowest rank the Company gives: a pair of legs that carries what the Warden sends, where he sends it. Runners wear the Company''s armor, and the guards count them as their own.'
+    unlockFact: {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
   _authorityNpc: {fileID: 11400000, guid: b45b6317fc9d94f4093b0fdd8059fe75, type: 2}
   _fineGold: 50
   _fineGoldPerExtraMurder: 25

@@ -134,12 +134,13 @@ namespace Game.UI
             return card;
         }
 
-        /// <summary>The earned Shunned cause and fix: the murder count decides the cause, the authority NPC the fix.</summary>
+        /// <summary>The earned Shunned cause and fix: the murder count decides the cause, the (living) authority NPC the fix.</summary>
         public static ShunnedBlock EarnedBlock(PlayerFactionState state, FactionSO faction)
         {
             string cause = state.GetUnpaidMurders(faction) > 0 ? CAUSE_MURDER : CAUSE_CAST_OUT;
             var authority = faction.AuthorityNpc;
-            string fix = authority == null ? FIX_NO_AUTHORITY
+            // A dead authority takes no fine (spec-faction-7): the same line as no authority at all.
+            string fix = authority == null || state.IsAuthorityDead(faction) ? FIX_NO_AUTHORITY
                 : !string.IsNullOrEmpty(authority.entityName)
                     ? $"Pay the fine ({state.GetFine(faction)}g) to {authority.entityName}."
                     : $"Pay the fine ({state.GetFine(faction)}g)."; // never the NPC's asset name

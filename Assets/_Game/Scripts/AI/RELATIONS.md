@@ -18,6 +18,10 @@
   `NPCEntity` override (`_playerRelationship` Neutral / Friendly, active while **any** `_relationshipConditions` fact is
   true; empty = always; no `WorldStateManager` = inactive) beats a Neutral or Friendly tier, **never Hostile**. No player →
   Neutral. Only Tam has an override today (Friendly once fed — `Data/NPCs/BeatenWorker/CLAUDE.md`).
+- **Personal vs standing Friendly** (spec-faction-7-join-the-company): `IsFriendlyByOverride(npc)` = Friendly through the
+  NPC's own active override (never Hostile). Personal leniency reads it, not the tier: only such an NPC lets a caught
+  pickpocket go (`PERCEPTION.md`). A Friendly kill credits the player only within `friendlyAssistRange` (`KNOCKOUT.md`).
+  Still on the tier, and deferred: colleagues staying out of a player-vs-member brawl, and assist in a brawl the player started.
 - **Hostility with the player** = `PlayerRelationship.IsHostileTo(self, other)` (one-way) / `AreHostile(a, b)` (either
   way): when exactly one side is the player's faction (`TargetRegistry.Player.Faction`, read per call) and the other is in
   the catalog → that faction's effective standing == Hostile; otherwise `FactionSO.IsHostileTo` (lists). No player, no

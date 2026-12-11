@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Warden_Audience
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: 'Pell has a name for his thief, and the clerk has his count. Your name came up in both, which is more than I can say for the rest of that cart. The Company has use for a runner: one who carries what I send, where I send it, and keeps his mouth shut.'
+  nextNode: {fileID: 11400000, guid: 8c784b1e4dcc43f4fb6c4e01def1bcf4, type: 2}
+  _id: f12da6411974e724a967e47b0ede93c4

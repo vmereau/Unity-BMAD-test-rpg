@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Warden_Audience
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Answer me now. You serve the Company, or you go back to your shovel.
+  nextNode: {fileID: 0}
+  _id: 87d798be71b96a7469ead249c2bcc227
+  choices:
+  - text: I'll serve.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 4dedd6eac16cdc149b2c33fcbaafcf96, type: 2}
+    dialogueFact: {fileID: 11400000, guid: b1f4dc43b7b75e34e97a761c26060408, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs:
+    - kind: 0
+      faction: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
+      rankId: 
+      standing: 0
+  - text: Not yet.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: b283196fd7d342248a9837afc5e2ecc3, type: 2}
+    dialogueFact: {fileID: 11400000, guid: b1f4dc43b7b75e34e97a761c26060408, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

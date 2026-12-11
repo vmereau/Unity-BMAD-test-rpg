@@ -75,4 +75,4 @@ gate a "you let me down" topic on it together with the quest's IsStarted fact. O
 `questId` must match the filename suffix and be unique across all quests (used as the key in `QuestFact.ToString()`).
 
 Per-quest flows (start / completion facts, optional steps): `docs/World/Quests/<QuestId>.md` (`WardensErrand`,
-`HiddenStash`, `SealedPassage`, `TitheBarnShortfall`).
+`HiddenStash`, `SealedPassage`, `TitheBarnShortfall`, `CompanyAudience` (the Company join chain)).

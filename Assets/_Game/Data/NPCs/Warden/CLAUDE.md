@@ -75,3 +75,11 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
   repeatable) via `Mem_Warden_Fine` (no conditions: the mark shows it only while a fine is owed) → `Choice_Warden_Fine`:
   "I'll pay the fine." (`[PayFine Company]`, the fine shows as the gold cost) → `Text_Warden_Fine_Paid`, or "Not now." →
   `Text_Warden_Fine_Later`. If he dies there is no other way to pay.
+- Company join (spec-faction-7-join-the-company, quest `CompanyAudience`, `docs/World/Quests/CompanyAudience.md`): repeatable
+  topic `Dialogues/Audience/Start_Warden_Audience` ("I hear you asked after me.") via `Mem_Warden_Audience`, unlocked once
+  `ManagersBottle`, `WarehouseInventory`, `WarehouseCellar` and `TitheBarnShortfall` are completed (any ending), invalidated by
+  `DialogueFact_Warden_Audience_Joined` or `QuestFact_CompanyAudience_Failed` (closed join chain). The offer and the cost
+  (`Text_Warden_Audience` → `_2`: no gang work, a murdered Company man means out for good, the debt stays) →
+  `Choice_Warden_Audience`: "I'll serve." (`[Join Company]`, `_Heard` + `_Joined`) → `Text_Warden_Audience_Joined`, or
+  "Not yet." (`_Heard`) → `Text_Warden_Audience_Later`; the topic stays. Not marked for shunned access: a shunned player
+  pays the fine first. Never reopens after `_Joined` (an expelled member stays out).

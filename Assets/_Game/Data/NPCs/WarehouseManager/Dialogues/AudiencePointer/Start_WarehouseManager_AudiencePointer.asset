@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_WarehouseManager_AudiencePointer
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: How are the books, Osgar?
+  nextNode: {fileID: 11400000, guid: efccade0a8aa30b49b34abd55a6303cd, type: 2}
+  _id: 716889e48ea83e84faf82e89578af55a
+  dialogueFact: {fileID: 11400000, guid: 5f64b6c0eedd49348b7ec908735fc568, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

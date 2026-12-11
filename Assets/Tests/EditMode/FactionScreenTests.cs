@@ -216,6 +216,20 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void MurderShunned_DeadAuthority_NoOneTakesTheFine()
+        {
+            var killed = Make<KilledFact>().Init("voss-dead");
+            typeof(NPCEntity).GetField("_killedFact", System.Reflection.BindingFlags.Instance |
+                System.Reflection.BindingFlags.NonPublic).SetValue(_voss, killed);
+            _state.RecordWitnessedMurder(new[] { _company });
+            Assert.AreEqual("Pay the fine (50g) to Voss.", Card(_company).shunnedBlocks.Single().fix, "alive");
+
+            _trueFacts.Add(killed);
+            Assert.IsTrue(_state.IsAuthorityDead(_company));
+            Assert.AreEqual("No one will take your fine.", Card(_company).shunnedBlocks.Single().fix);
+        }
+
+        [Test]
         public void ExpelledMember_FormerRankGone_ShunnedWithFine()
         {
             Join(_company, "r2");

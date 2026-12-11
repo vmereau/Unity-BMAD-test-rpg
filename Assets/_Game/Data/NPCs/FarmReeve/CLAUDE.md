@@ -66,6 +66,9 @@ The barn-theft quest `TitheBarnShortfall` (`Data/Quests/TitheBarnShortfall/`) st
 - `Dialogues/ShortfallReport/` — open from quest start; name Venn by handing over `Item_BrannsTally`, the no-proof Venn
   line gated on `Mem_FarmReeve_GateCaught` sets `NeedProof`, Pim gated on `Mem_FarmReeve_GateDeal`.
 - `Dialogues/ShortfallAfter/` — one repeatable aftermath per ending.
+- `Dialogues/AudiencePointer/` — one-shot "Anything else, Reeve?" (`Mem_FarmReeve_AudiencePointer`): the Warden asked
+  after the player. Same gate as Voss's audience (`Data/NPCs/Warden/CLAUDE.md`), closed by its own fact, by
+  `DialogueFact_Warden_Audience_Heard` or by `QuestFact_CompanyAudience_Failed` (Voss dead, chain closed).
 
 ---
 

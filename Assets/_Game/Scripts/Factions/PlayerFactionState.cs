@@ -135,6 +135,16 @@ namespace Game.Factions
             return list;
         }
 
+        /// <summary>
+        /// True when <paramref name="faction"/>'s authority NPC is dead (its <c>KilledFact</c> is set), so no one can take
+        /// the fine (spec-faction-7, Faction screen fix line). Read-only; false without an authority or a killed fact.
+        /// </summary>
+        public bool IsAuthorityDead(FactionSO faction)
+        {
+            var authority = faction != null ? faction.AuthorityNpc : null;
+            return authority != null && authority.KilledFact != null && _guardedRead(authority.KilledFact);
+        }
+
         /// <summary>The worse of the earned standing and the derived shunning (Hostile &lt; Shunned &lt; the rest).</summary>
         public FactionStanding GetEffective(FactionSO faction)
         {

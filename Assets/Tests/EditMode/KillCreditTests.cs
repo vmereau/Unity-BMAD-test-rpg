@@ -70,8 +70,26 @@ namespace Tests.EditMode
         [Test]
         public void Resolve_UnknownKiller_CreditsOnlyAnAssist()
         {
-            Assert.AreEqual(KillCreditKind.None, KillCredit.Resolve(null, false));
-            Assert.AreEqual(KillCreditKind.Assist, KillCredit.Resolve(null, true));
+            Assert.AreEqual(KillCreditKind.None, KillCredit.Resolve(null, false, 12f));
+            Assert.AreEqual(KillCreditKind.Assist, KillCredit.Resolve(null, true, 12f));
+        }
+
+        // spec-faction-7-join-the-company: a Friendly kill pays only near the player.
+        [TestCase(5f, 12f, true)]
+        [TestCase(12f, 12f, true)]
+        [TestCase(30f, 12f, false)]
+        [TestCase(0f, 0f, false)]
+        public void FriendlyInRange_OnlyNearThePlayer(float distance, float range, bool expected)
+        {
+            Assert.AreEqual(expected, KillCredit.FriendlyInRange(distance * distance, range));
+        }
+
+        [Test]
+        public void Evaluate_FriendlyOutOfRange_FallsBackToAssist()
+        {
+            bool friendly = KillCredit.FriendlyInRange(30f * 30f, 12f);
+            Assert.AreEqual(KillCreditKind.None, KillCredit.Evaluate(false, friendly, false));
+            Assert.AreEqual(KillCreditKind.Assist, KillCredit.Evaluate(false, friendly, true));
         }
 
         // ── Kill event ────────────────────────────────────────────────────────

@@ -61,17 +61,18 @@ MonoBehaviour:
   nightState: 2
   prefab: {fileID: 0}
   memories:
+  - {fileID: 11400000, guid: dc648cd6dea902d47b01eaea8bae900f, type: 2}
   - {fileID: 11400000, guid: 570749b55e42a254586247d36b61b587, type: 2}
   - {fileID: 11400000, guid: aab5d39ad73657e4e8d47960110be472, type: 2}
   - {fileID: 11400000, guid: 7060a5fd5de356240896b9917ccce84f, type: 2}
   - {fileID: 11400000, guid: c1a1d8ee04d209e4a8f69955d0c31c78, type: 2}
+  - {fileID: 11400000, guid: fc2c435e9c9147149bfcbf83a8a2472f, type: 2}
   - {fileID: 11400000, guid: f775b4bbdede7bf4d9a06793d1361891, type: 2}
   - {fileID: 11400000, guid: ee0a14e8dcb254e4983596b4241e67f1, type: 2}
   - {fileID: 11400000, guid: 3f3b2cdf43e142c47890fc64f0bc2fb5, type: 2}
   - {fileID: 11400000, guid: d7a3a0841f905be47b70560b949682b4, type: 2}
   - {fileID: 11400000, guid: e1bfd102713504646b96a9676394beeb, type: 2}
   - {fileID: 11400000, guid: 3567d0bc9f37ebf4987f29c3fd80b7fc, type: 2}
-  - {fileID: 11400000, guid: fc2c435e9c9147149bfcbf83a8a2472f, type: 2}
   _killedFact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
   _head: {fileID: 11400000, guid: 2b01b57ff14812d48b563211a19b543e, type: 2}
   _skinTone: {fileID: 0}

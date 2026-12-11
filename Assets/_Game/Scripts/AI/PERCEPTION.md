@@ -79,8 +79,9 @@
   (items → its `InventorySystem`, gold → its `GoldSystem` purse), the rest stays with the catcher as before (gold as
   `knockoutLootGold` coins). The same split applies when a knockout winner recovers refused goods
   (`RecoverRefusedGoods`). A destroyed owner → the catcher keeps them. `GetPickpocketMarkState` (Alert = reacting / glaring) / `SeesTheftBy`
-  back the pickpocket intent. **`HandlePickpocketCaught(thief, config)`**: Friendly → `friendlyWarnBarks` bubble (asleep → wake), nothing
-  recorded; else the catch is recorded (runtime `_pickpocketCatches` + game time, expiring after
+  back the pickpocket intent. **`HandlePickpocketCaught(thief, config)`**: Friendly **through its own `NPCEntity` override**
+  (`PlayerRelationship.IsFriendlyByOverride`, Tam fed; spec-faction-7) → `friendlyWarnBarks` bubble (asleep → wake), nothing
+  recorded (Friendly from the player's standing, a fellow member, reacts like anyone else); else the catch is recorded (runtime `_pickpocketCatches` + game time, expiring after
   `PickpocketConfigSO.repeatWindowHours` 24 with `RestrictedAreaRules.ActiveWarnings`). A sleeper gets up first
   (`ExitSleepPose` + quiet wait, **not** `WakeByPlayer`, so no trespass response doubles the escalation) and then reacts
   awake. A catch with an earlier one still active → `StartBrawl` (passive → scold only); otherwise a
