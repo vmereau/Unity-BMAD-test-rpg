@@ -40,6 +40,12 @@
   body Animator's Chest bone (fallback Hips, then root). `Execute(executor)` → `Die(ragdollNow: true)`: a normal death
   (`RegisterDeath`, kill XP, lootable corpse) but straight to ragdoll — the standing death clip would lift the lying body.
   Player side: `Scripts/Combat/EXECUTE.md`.
+- **Murder** (spec-faction-5-witnessed-murder-and-fine): an execute by the player is the only murder (a knockout, a kill by
+  anyone else, a fall or an unknown source never is). Before `Die`, `CollectWitnessedMurder` takes the victim's catalog
+  factions (combat + `NPCEntity.ServiceFaction`) and asks `EntityBrain.CollectMurderWitnessFactions` who sees it now
+  (`PERCEPTION.md` → Murder witnesses); after `Die`, `RecordMurder` hands the factions a witness belongs to to
+  `PlayerFactionState.RecordWitnessedMurder` (listeners see a dead victim) (earned Shunned, expulsion of a member, the fine grows —
+  `Scripts/Factions/CLAUDE.md` → Murder and fine). No report step and no witness reaction.
 
 ---
 

@@ -1253,6 +1253,43 @@ namespace Game.AI
             return false;
         }
 
+        // --- Murder witness (spec-faction-5-witnessed-murder-and-fine) ---
+
+        /// <summary>
+        /// True when this brain sees <paramref name="killer"/> murder <paramref name="victim"/> right now: not the victim,
+        /// set up, alive, conscious, not staggered / knocked down, an active witness perception (awake) and the theft sight
+        /// geometry (<see cref="EntityPerception.CanSeeTheft"/>). Unlike a theft, any state counts, combat included.
+        /// </summary>
+        public bool WouldWitnessMurder(FactionMember killer, EntityHealth victim)
+        {
+            if (!_started || _entityHealth == null || _selfFactionMember == null) return false;
+            if (_entityHealth == victim || _entityHealth.IsDead || _entityHealth.IsUnconscious) return false;
+            if (_stance != null && _stance.IsIncapacitated) return false;
+            if (!IsLive(killer)) return false;
+            return PerceptionActive && _perception.CanWitness && _perception.CanSeeTheft(killer);
+        }
+
+        /// <summary>
+        /// Adds to <paramref name="into"/> the factions (combat + service) of every enabled brain that witnesses the murder
+        /// (<see cref="WouldWitnessMurder"/>). Returns the number of witnesses.
+        /// </summary>
+        public static int CollectMurderWitnessFactions(FactionMember killer, EntityHealth victim, HashSet<FactionSO> into)
+        {
+            int witnesses = 0;
+            if (into == null) return 0;
+            for (int i = 0; i < _active.Count; i++)
+            {
+                EntityBrain brain = _active[i];
+                if (brain == null || !brain.WouldWitnessMurder(killer, victim)) continue;
+                witnesses++;
+                if (brain._selfFactionMember.Faction != null) into.Add(brain._selfFactionMember.Faction);
+                if (brain._persistentID != null && brain._persistentID.Entity is NPCEntity npc && npc.ServiceFaction != null)
+                    into.Add(npc.ServiceFaction);
+                GameLog.Info(TAG, $"{brain.gameObject.name} witnessed the murder of {(victim != null ? victim.name : "?")}");
+            }
+            return witnesses;
+        }
+
         private void StartPursuitTimers(FactionMember thief, TheftCommittedData data, RestrictedArea area)
         {
             _currentTarget = thief;

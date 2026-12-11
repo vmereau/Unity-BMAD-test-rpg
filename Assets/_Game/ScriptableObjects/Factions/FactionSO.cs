@@ -41,6 +41,10 @@ namespace Game.Factions
         [SerializeField] private List<FactionLoreEntry> _lore = new();
         [Tooltip("NPC whose fine topic clears an earned Shunned (optional).")]
         [SerializeField] private NPCEntity _authorityNpc;
+        [Tooltip("Fine for one unpaid witnessed murder, paid to the authority NPC (spec-faction-5-witnessed-murder-and-fine).")]
+        [Min(0)] [SerializeField] private int _fineGold;
+        [Tooltip("Added to the fine for each unpaid witnessed murder after the first.")]
+        [Min(0)] [SerializeField] private int _fineGoldPerExtraMurder;
         [Tooltip("Lines this faction's NPCs say while it shuns the player (spec-faction-4-shunned-behavior). An NPC's own " +
                  "brush-off barks win.")]
         [SerializeField] private Game.Dialogue.BarkSetSO _brushOffBarks;
@@ -66,6 +70,18 @@ namespace Game.Factions
         public IReadOnlyList<FactionRank> Ranks => _ranks;
         public IReadOnlyList<FactionLoreEntry> Lore => _lore;
         public NPCEntity AuthorityNpc => _authorityNpc;
+        public int FineGold => _fineGold;
+        public int FineGoldPerExtraMurder => _fineGoldPerExtraMurder;
+
+        /// <summary>
+        /// Fine owed for <paramref name="unpaidMurders"/> witnessed murders: the base fine plus the per-murder step for each
+        /// murder after the first. Never below the base fine (0 unpaid → the base, used by previews).
+        /// </summary>
+        public int FineFor(int unpaidMurders)
+        {
+            int extra = Mathf.Max(0, unpaidMurders - 1);
+            return Mathf.Max(0, _fineGold) + Mathf.Max(0, _fineGoldPerExtraMurder) * extra;
+        }
         public Game.Dialogue.BarkSetSO BrushOffBarks => _brushOffBarks;
 
         /// <summary>The rank with <paramref name="rankId"/>, or null.</summary>
@@ -170,6 +186,15 @@ namespace Game.Factions
             return this;
         }
 
+        // Test-only setup of the authority NPC and the fine.
+        public FactionSO InitFineForTest(NPCEntity authority, int fineGold, int perExtraMurder = 0)
+        {
+            _authorityNpc = authority;
+            _fineGold = fineGold;
+            _fineGoldPerExtraMurder = perExtraMurder;
+            return this;
+        }
+
         private void OnValidate()
         {
             ValidatePlayerFactionData();
@@ -191,6 +216,8 @@ namespace Game.Factions
 
         private void ValidatePlayerFactionData()
         {
+            if (_fineGold < 0 || _fineGoldPerExtraMurder < 0)
+                GameLog.Warn(TAG, $"'{name}': a fine value is negative (read as 0).");
             if (_initialStanding != FactionStanding.Neutral && _initialStanding != FactionStanding.Hostile &&
                 _initialStanding != FactionStanding.Friendly)
                 GameLog.Warn(TAG, $"'{name}': initialStanding {_initialStanding} — only Hostile, Neutral or Friendly can be initial (read as Neutral).");

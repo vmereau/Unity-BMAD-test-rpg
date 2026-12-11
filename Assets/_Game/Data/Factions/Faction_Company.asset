@@ -26,5 +26,7 @@ MonoBehaviour:
   _parentFaction: {fileID: 0}
   _ranks: []
   _lore: []
-  _authorityNpc: {fileID: 0}
+  _authorityNpc: {fileID: 11400000, guid: b45b6317fc9d94f4093b0fdd8059fe75, type: 2}
+  _fineGold: 50
+  _fineGoldPerExtraMurder: 25
   _brushOffBarks: {fileID: 11400000, guid: 0124b84f71bbb544ab438274b9ac916d, type: 2}

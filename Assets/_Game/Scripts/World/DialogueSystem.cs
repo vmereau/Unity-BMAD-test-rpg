@@ -440,12 +440,14 @@ namespace Game.World
                 GameLog.Warn(TAG, $"Choice '{choice.text}' needs {choice.requiredItem.itemName} — the player doesn't have it");
                 return false;
             }
-            // Gold checked before a worn item is unequipped: a refused choice leaves the equipment alone.
-            if (!CanAffordGold(choice.goldCost)) return false;
+            // Gold checked before a worn item is unequipped: a refused choice leaves the equipment alone. The cost includes
+            // the fines of PayFine acts, read now: ApplyChoice runs the acts afterwards, which resets the unpaid count.
+            int gold = EffectiveGoldCost(choice);
+            if (!CanAffordGold(gold)) return false;
             if (choice.requiredItem != null && !HandOverChoiceItem(choice)) return false;
             // Item before gold (as CompleteGiveChoice): a failed hand-over must not cost the player gold. PayChoiceGold
             // can't fail after CanAffordGold.
-            if (choice.goldCost > 0) PayChoiceGold(choice.goldCost);
+            if (gold > 0) PayChoiceGold(gold);
             return ApplyChoice(choice, node);
         }
 
@@ -466,10 +468,11 @@ namespace Game.World
                 return false;
             }
             if (!CanApplyFactionActs(choice)) return false;
-            if (!CanAffordGold(choice.goldCost)) return false;
+            int gold = EffectiveGoldCost(choice);
+            if (!CanAffordGold(gold)) return false;
             // Item before gold: a failed hand-over must not cost the player gold (PayChoiceGold can't fail after the check).
             if (!GiveItemToNpc(item)) return false;
-            if (choice.goldCost > 0) PayChoiceGold(choice.goldCost);
+            if (gold > 0) PayChoiceGold(gold);
             if (!ApplyChoice(choice, node)) return false;
             if (choice.nextNode == null && IsOpen && _dialogueUI != null)
                 _dialogueUI.RestoreTopics();
@@ -485,7 +488,7 @@ namespace Game.World
                 GameLog.Warn(TAG, $"Choice '{choice.text}' needs a {choice.requiredCategory} item — the player has none");
                 return false;
             }
-            if (!CanAffordGold(choice.goldCost)) return false;
+            if (!CanAffordGold(EffectiveGoldCost(choice))) return false;
             if (_giveItemUI == null)
             {
                 GameLog.Error(TAG, $"Choice '{choice.text}' needs the Give window but _giveItemUI is not assigned — choice refused");
@@ -625,6 +628,17 @@ namespace Game.World
             return WorldStateManager.Instance != null && WorldStateManager.Instance.Factions.CanApply(choice.factionActs);
         }
 
+        /// <summary>
+        /// Gold the choice costs now: its <c>goldCost</c> plus the current fine of each of its PayFine faction acts
+        /// (spec-faction-5-witnessed-murder-and-fine). Teaching choices ignore faction acts.
+        /// </summary>
+        public int EffectiveGoldCost(ChoiceOption choice)
+        {
+            if (choice == null) return 0;
+            if (choice is TeachChoiceOption || !choice.HasFactionActs) return choice.goldCost;
+            return choice.goldCost + Game.Factions.MurderRules.FineCost(choice.factionActs, CurrentFactionState());
+        }
+
         /// <summary>True when the player has at least <paramref name="amount"/> gold (a ChoiceOption.goldCost).</summary>
         public bool CanAffordGold(int amount) => amount <= 0 || (_goldSystem != null && _goldSystem.Gold >= amount);
 
@@ -709,8 +723,9 @@ namespace Game.World
             if (_currentGraph == null) return System.Array.Empty<StartDialogueNode>();
             StartDialogueNode[] nodes = _currentGraph.GetAvailableStartNodes(_currentNPCMemory);
             // While a faction of this NPC shuns the player, only the marked topics stay (read live: a choice may have
-            // just changed the standing).
-            if (CurrentShunningFaction() == null) return nodes;
+            // just changed the standing). Otherwise a fine topic shows only while a fine is owed (spec-faction-5).
+            if (CurrentShunningFaction() == null)
+                return ShunnedRules.TopicsWhenNotShunned(nodes, _currentNpcEntity, CurrentFactionState());
             return ShunnedRules.KeptTopics(nodes, _currentNpcEntity, CurrentFactionState());
         }
 

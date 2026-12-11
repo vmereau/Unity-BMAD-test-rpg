@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using _Game.ScriptableObjects.Entities;
 using Game.Animations;
 using Game.Audio;
 using Game.Combat;
 using Game.Core;
+using Game.Factions;
 using Game.NPC;
 using Game.World;
 using UnityEngine;
@@ -293,10 +295,68 @@ namespace Game.AI
         {
             if (!CanBeExecuted) return false;
             GameLog.Info(TAG, $"{gameObject.name} executed by {(executor != null ? executor.name : "unknown")}");
+            // Witnesses are read at the moment of the execute, the murder recorded once the death is done: faction
+            // listeners then see a dead victim, and a throwing listener can't leave it alive.
+            List<FactionSO> witnessed = CollectWitnessedMurder(executor);
             CurrentHealth = 0f;
             HealthChanged?.Invoke(CurrentHealth, MaxHealth);
             Die(executor, ragdollNow: true);
+            RecordMurder(witnessed);
             return true;
+        }
+
+        // Witnessed murder (spec-faction-5-witnessed-murder-and-fine): an execute by the player is the only murder. Every
+        // brain that sees it at this moment (any state, combat included) counts; each of the victim's factions (combat +
+        // service, catalog only) that a witness belongs to earned-shuns the player, expels a member, and grows the fine
+        // (RecordMurder, after the death). No report step: killing the witness afterwards changes nothing.
+        // Returns the offended factions, or null when nothing is to be recorded.
+        private List<FactionSO> CollectWitnessedMurder(GameObject executor)
+        {
+            FactionMember killer = FactionMember.Of(executor);
+            if (killer == null || !killer.IsPlayer) return null;
+            PlayerFactionState state = WorldStateManager.Instance != null ? WorldStateManager.Instance.Factions : null;
+            if (state == null)
+            {
+                GameLog.Info(TAG, $"{gameObject.name} murdered — no faction state (no WorldStateManager), no consequence");
+                return null;
+            }
+
+            var victimFactions = new List<FactionSO>(2);
+            NPCEntity victimNpc = _persistentID != null ? _persistentID.Entity as NPCEntity : null;
+            if (victimNpc != null) ShunnedRules.AddNpcFactions(victimNpc, victimFactions);
+            else if (_factionMember != null && _factionMember.Faction != null) victimFactions.Add(_factionMember.Faction);
+            victimFactions.RemoveAll(f => !state.IsListed(f));
+            if (victimFactions.Count == 0)
+            {
+                GameLog.Info(TAG, $"{gameObject.name} murdered — it belongs to no catalog faction, no consequence");
+                return null;
+            }
+
+            var seenBy = new HashSet<FactionSO>();
+            int witnesses = EntityBrain.CollectMurderWitnessFactions(killer, this, seenBy);
+            List<FactionSO> witnessed = MurderRules.WitnessedFactions(victimFactions, seenBy);
+            if (witnessed.Count == 0)
+            {
+                GameLog.Info(TAG, $"{gameObject.name} murdered unseen by its faction ({witnesses} other witness(es)) — no consequence");
+                return null;
+            }
+            return witnessed;
+        }
+
+        private void RecordMurder(List<FactionSO> witnessed)
+        {
+            if (witnessed == null || witnessed.Count == 0) return;
+            PlayerFactionState state = WorldStateManager.Instance != null ? WorldStateManager.Instance.Factions : null;
+            if (state == null) return;
+            NPCEntity victimNpc = _persistentID != null ? _persistentID.Entity as NPCEntity : null;
+            foreach (FactionSO faction in state.RecordWitnessedMurder(witnessed))
+            {
+                NPCEntity authority = faction.AuthorityNpc;
+                bool authorityDead = authority != null && (authority == victimNpc ||
+                    (authority.KilledFact != null && WorldStateManager.Instance.IsKilled(authority.KilledFact)));
+                if (authority == null || authorityDead)
+                    GameLog.Info(TAG, $"'{faction.name}' shuns the player for the murder of {gameObject.name}, and no living authority NPC can take the fine");
+            }
         }
 
         // killer = the killing blow's source (null = unknown) — decides the player's kill credit.

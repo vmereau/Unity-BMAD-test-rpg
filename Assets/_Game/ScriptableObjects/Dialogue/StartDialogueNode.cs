@@ -14,7 +14,8 @@ namespace Game.Dialogue
         [Header("While shunned (spec-faction-4-shunned-behavior)")]
         [Tooltip("Whether this topic stays reachable while a faction of the NPC shuns the player. Hidden = brushed off " +
                  "with the rest; StoryCritical = always; QuestInProgress = while Shunned Quest is in progress (not a " +
-                 "rival's join chain); FineTopic = only on the shunning faction's authority NPC.")]
+                 "rival's join chain); FineTopic = only on the authority NPC of a faction the player owes a fine " +
+                 "to (earned Shunned), and hidden from everyone otherwise.")]
         public ShunnedAccess shunnedAccess = ShunnedAccess.Hidden;
 
         [Tooltip("QuestInProgress only: the quest this topic belongs to.")]

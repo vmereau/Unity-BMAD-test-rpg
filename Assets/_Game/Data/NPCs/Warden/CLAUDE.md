@@ -70,3 +70,8 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
   `Text_Warden_Smuggling_Shared` → `_2`); `Dialogues/SmugglingReport/` ("About the cargo.": full report / route only / Brann's
   cover story, gated by `Mem_Warden_GateAllNamed` / `_GateRoute` / `_GateJoined`). The two reports trigger
   `SmugglersTunnel/Seizure` and pay 40 / 20 (`PlayerReward_SmugglersTunnel_ReportedAll` / `_Reported`).
+- Company authority NPC (spec-faction-5-witnessed-murder-and-fine): `Faction_Company._authorityNpc`, fine 50 + 25 per extra
+  unpaid murder (placeholders). Fine topic `Dialogues/Fine/Start_Warden_Fine` ("I've come about the fine.", `FineTopic`,
+  repeatable) via `Mem_Warden_Fine` (no conditions: the mark shows it only while a fine is owed) → `Choice_Warden_Fine`:
+  "I'll pay the fine." (`[PayFine Company]`, the fine shows as the gold cost) → `Text_Warden_Fine_Paid`, or "Not now." →
+  `Text_Warden_Fine_Later`. If he dies there is no other way to pay.

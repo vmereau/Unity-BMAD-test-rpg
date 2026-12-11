@@ -87,21 +87,50 @@ namespace Game.Factions
                     // A rival's join chain: tagged with a faction that isn't this NPC's.
                     return quest.joinChainOf == null || IsNpcFaction(npc, quest.joinChainOf);
                 case ShunnedAccess.FineTopic:
-                    return IsAuthorityOfShunningFaction(npc, state);
+                    return OwesFineTo(npc, state);
                 default:
                     return false;
             }
         }
 
-        /// <summary>True when the NPC is the authority NPC of a catalog faction that shuns the player.</summary>
-        public static bool IsAuthorityOfShunningFaction(NPCEntity npc, PlayerFactionState state)
+        /// <summary>
+        /// True when the NPC is the authority NPC of a catalog faction that earned-shuns the player: there is a fine to pay
+        /// it (spec-faction-5-witnessed-murder-and-fine). A derived shunning has no fine. <c>FineTopic</c> topics show only
+        /// then, whether or not the NPC shuns the player.
+        /// </summary>
+        public static bool OwesFineTo(NPCEntity npc, PlayerFactionState state)
         {
             if (npc == null || state == null || state.Catalog == null) return false;
             IReadOnlyList<FactionSO> factions = state.Catalog.Factions;
             for (int i = 0; i < factions.Count; i++)
-                if (factions[i] != null && factions[i].AuthorityNpc == npc && Shuns(factions[i], state))
+                if (factions[i] != null && factions[i].AuthorityNpc == npc && state.IsListed(factions[i]) &&
+                    state.IsEarnedShunned(factions[i]))
                     return true;
             return false;
+        }
+
+        /// <summary>
+        /// Whether <paramref name="node"/> shows in the topic list when the NPC doesn't shun the player: every topic except
+        /// a <c>FineTopic</c> with no fine owed to this NPC.
+        /// </summary>
+        public static bool ShowsWhenNotShunned(StartDialogueNode node, NPCEntity npc, PlayerFactionState state) =>
+            node != null && (node.shunnedAccess != ShunnedAccess.FineTopic || OwesFineTo(npc, state));
+
+        /// <summary>
+        /// <paramref name="topics"/> without the fine topics that owe nothing (<see cref="ShowsWhenNotShunned"/>), order
+        /// kept. Returns the same array when nothing is removed.
+        /// </summary>
+        public static StartDialogueNode[] TopicsWhenNotShunned(StartDialogueNode[] topics, NPCEntity npc,
+            PlayerFactionState state)
+        {
+            if (topics == null || topics.Length == 0) return topics ?? Array.Empty<StartDialogueNode>();
+            bool all = true;
+            for (int i = 0; i < topics.Length && all; i++) all = ShowsWhenNotShunned(topics[i], npc, state);
+            if (all) return topics;
+            var shown = new List<StartDialogueNode>(topics.Length);
+            for (int i = 0; i < topics.Length; i++)
+                if (ShowsWhenNotShunned(topics[i], npc, state)) shown.Add(topics[i]);
+            return shown.ToArray();
         }
 
         /// <summary>The topics of <paramref name="topics"/> this NPC keeps while it shuns the player (order kept).</summary>

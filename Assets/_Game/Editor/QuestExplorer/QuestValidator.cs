@@ -364,7 +364,7 @@ namespace Game.Editor.QuestExplorer
             foreach (var faction in catalog.Factions)
                 if (faction != null && faction.AuthorityNpc == owner) return;
             Add(issues, "V30", IssueSeverity.Warning,
-                $"{memory.name}: start topic '{start.name}' is a FineTopic, but {QuestReferenceIndex.NpcDisplayName(owner)} is no catalog faction's authority NPC — hidden while shunned",
+                $"{memory.name}: start topic '{start.name}' is a FineTopic, but {QuestReferenceIndex.NpcDisplayName(owner)} is no catalog faction's authority NPC — never shown",
                 memory, null);
         }
 
@@ -602,6 +602,7 @@ namespace Game.Editor.QuestExplorer
                 if (problem != null)
                     Add(issues, "V28", IssueSeverity.Error, $"Quest '{quest.name}' join-chain tag: {problem}", quest, null);
             }
+            AddFineIssues(index, catalog, issues);
             // V30: a service faction outside the catalog never shuns the player (spec-faction-4-shunned-behavior).
             foreach (var npc in index.Npcs)
             {
@@ -612,6 +613,54 @@ namespace Game.Editor.QuestExplorer
                     npc, null);
             }
             return issues;
+        }
+
+        // V31 (Warning, audit — spec-faction-5-witnessed-murder-and-fine): the fine can't be paid as authored.
+        private static void AddFineIssues(QuestReferenceIndex index, Game.Factions.FactionCatalogSO catalog,
+            List<ValidationIssue> issues)
+        {
+            // A PayFine choice on an NPC that isn't that faction's authority: its fine topic never shows there.
+            foreach (var binding in index.FactionActs)
+            {
+                var act = binding.Act;
+                if (act == null || act.kind != Game.Factions.FactionActKind.PayFine || act.faction == null) continue;
+                if (binding.Source != FactLinkSource.FactionChoiceAct || binding.Npc == null) continue;
+                if (act.faction.AuthorityNpc == binding.Npc) continue;
+                Add(issues, "V31", IssueSeverity.Warning,
+                    $"{binding.Label}: {QuestReferenceIndex.NpcDisplayName(binding.Npc)} isn't the authority NPC of '{act.faction.name}' — the fine can't be paid there",
+                    binding.Owner, null);
+            }
+            if (catalog == null) return;
+            foreach (var faction in catalog.Factions)
+            {
+                if (faction == null) continue;
+                var authority = faction.AuthorityNpc;
+                if (authority == null)
+                {
+                    // Optional (faction-rules: "may name an authority NPC"), but a witnessed murder then shuns for good.
+                    Add(issues, "V31", IssueSeverity.Info,
+                        $"'{faction.name}' has no authority NPC — a witnessed murder's Shunned can never be paid off",
+                        faction, null);
+                    continue;
+                }
+                bool hasFineTopic = authority.memories != null && authority.memories.Any(m =>
+                    m != null && m.effects?.startdialog != null && m.effects.startdialog.shunnedAccess == ShunnedAccess.FineTopic);
+                if (!hasFineTopic)
+                    Add(issues, "V31", IssueSeverity.Warning,
+                        $"'{faction.name}': its authority NPC {QuestReferenceIndex.NpcDisplayName(authority)} has no FineTopic topic — a murder's Shunned can't be paid off",
+                        faction, null);
+                // The fine topic shows for any faction this NPC is authority of: each needs its own PayFine choice there.
+                bool paysThisFaction = index.FactionActs.Any(b => b.Act != null && b.Act.kind == Game.Factions.FactionActKind.PayFine
+                    && b.Act.faction == faction && b.Source == FactLinkSource.FactionChoiceAct && b.Npc == authority);
+                if (!paysThisFaction)
+                    Add(issues, "V31", IssueSeverity.Warning,
+                        $"'{faction.name}': no dialogue choice of {QuestReferenceIndex.NpcDisplayName(authority)} pays its fine ([PayFine {faction.name}])",
+                        faction, null);
+                if (faction.FineGold <= 0)
+                    Add(issues, "V31", IssueSeverity.Warning,
+                        $"'{faction.name}': has an authority NPC but a fine of 0 — paying costs nothing",
+                        faction, null);
+            }
         }
 
         private static string OutsideCatalog(Game.Factions.FactionSO faction, Game.Factions.FactionCatalogSO catalog)

@@ -122,6 +122,8 @@ namespace Game.Core
         public string rankId;
         /// <summary>An exclusive join closed this faction's join-chain quests (spec-faction-3). Older saves: false.</summary>
         public bool joinChainClosed;
+        /// <summary>Witnessed murders not yet paid for (spec-faction-5): the fine grows with it. Older saves: 0.</summary>
+        public int unpaidMurders;
     }
 
     /// <summary>Player faction state. Derived shunning and discovery are computed (facts), never saved.</summary>

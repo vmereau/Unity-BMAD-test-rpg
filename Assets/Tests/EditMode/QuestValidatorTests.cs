@@ -1255,6 +1255,83 @@ namespace Tests.EditMode
             Assert.IsFalse(AllMemoryIssues().Any(i => i.Rule == "V30"), "its own faction's chain");
         }
 
+        // ── Fines (spec-faction-5-witnessed-murder-and-fine) ─────────────────────
+
+        private ChoiceDialogueNode PayFineChoice(Game.Factions.FactionSO faction)
+        {
+            var node = Make<ChoiceDialogueNode>("Choice_Fine");
+            node.choices = new[]
+            {
+                new ChoiceOption { text = "Pay", factionActs = new[] { new Game.Factions.FactionAct(Game.Factions.FactionActKind.PayFine, faction) } }
+            };
+            _acceptNode.nextNode = node; // reached from the guard's offer memory: the guard owns the choice
+            _sources.DialogueNodes = new DialogueNode[] { node };
+            return node;
+        }
+
+        private List<ValidationIssue> FactionIssues() => QuestValidator.ValidateFactions(QuestReferenceIndex.Build(_sources));
+
+        [Test]
+        public void V31_PayFineOnNonAuthority_IsWarning()
+        {
+            var company = ListedFaction("company");
+            var node = PayFineChoice(company);
+            var issue = Single(FactionIssues(), "V31", IssueSeverity.Warning);
+            Assert.AreSame(node, issue.Context);
+            StringAssert.Contains("isn't the authority", issue.Message);
+        }
+
+        [Test]
+        public void V31_AuthorityWithFineTopicAndFine_IsClean()
+        {
+            var company = ListedFaction("company").InitFineForTest(_npc, 50, 25);
+            PayFineChoice(company);
+            _acceptNode.shunnedAccess = ShunnedAccess.FineTopic;
+            var issues = FactionIssues();
+            Assert.IsFalse(issues.Any(i => i.Rule == "V31"), string.Join(" | ", issues));
+        }
+
+        [Test]
+        public void V31_AuthorityWithoutFineTopicPayChoiceOrFine_IsWarning()
+        {
+            var company = ListedFaction("company").InitFineForTest(_npc, 0);
+            var issues = FactionIssues().Where(i => i.Rule == "V31").ToList();
+            Assert.AreEqual(3, issues.Count, string.Join(" | ", issues));
+            Assert.IsTrue(issues.All(i => i.Severity == IssueSeverity.Warning && i.Context == company));
+            Assert.IsTrue(issues.Any(i => i.Message.Contains("no FineTopic")));
+            Assert.IsTrue(issues.Any(i => i.Message.Contains("pays its fine")));
+            Assert.IsTrue(issues.Any(i => i.Message.Contains("fine of 0")));
+        }
+
+        [Test]
+        public void V31_PayChoiceForAnotherFaction_IsWarning()
+        {
+            var company = ListedFaction("company").InitFineForTest(_npc, 50);
+            var sub = Faction("company_sub");
+            _sources.FactionCatalog.Init(new List<Game.Factions.FactionSO> { company, sub });
+            sub.InitFineForTest(_npc, 20);
+            PayFineChoice(company);
+            _acceptNode.shunnedAccess = ShunnedAccess.FineTopic;
+            var issue = Single(FactionIssues(), "V31", IssueSeverity.Warning);
+            Assert.AreSame(sub, issue.Context);
+        }
+
+        [Test]
+        public void V31_FactionWithoutAuthority_IsInfo()
+        {
+            var company = ListedFaction("company");
+            Assert.AreSame(company, Single(FactionIssues(), "V31", IssueSeverity.Info).Context);
+        }
+
+        [Test]
+        public void V31_RewardPardon_IsNotTiedToTheAuthority()
+        {
+            var company = ListedFaction("company");
+            var reward = Reward(RewardFactType.Quest, "_questFact", MakeQuestFact(QuestState.IsCompleted));
+            SetRewardActs(reward, new Game.Factions.FactionAct(Game.Factions.FactionActKind.PayFine, company));
+            Assert.IsFalse(FactionIssues().Any(i => i.Rule == "V31" && i.Severity == IssueSeverity.Warning));
+        }
+
         [Test]
         public void V30_ServiceFactionOutsideCatalog_IsWarning()
         {

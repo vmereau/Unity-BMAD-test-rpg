@@ -9,7 +9,10 @@ namespace Game.Factions
         Join,
         Leave,
         SetRank,
-        SetStanding
+        SetStanding,
+        /// <summary>Clears the earned Shunned and the unpaid murders (spec-faction-5). In a dialogue choice the faction's
+        /// fine is added to the choice's gold cost; in a reward it is a pardon (no gold).</summary>
+        PayFine
     }
 
     /// <summary>
@@ -32,7 +35,8 @@ namespace Game.Factions
     public class FactionAct
     {
         [Tooltip("Join (optional rank), Leave (→ Former member, with its sub-factions), SetRank (a member only), " +
-                 "SetStanding (Hostile / Neutral / Friendly, not while a member).")]
+                 "SetStanding (Hostile / Neutral / Friendly, not while a member), PayFine (clears an earned Shunned; " +
+                 "a choice charges the faction's fine, a reward pardons for free).")]
         public FactionActKind kind;
         [Tooltip("Faction of the faction catalog the act changes.")]
         public FactionSO faction;
@@ -99,6 +103,7 @@ namespace Game.Factions
                 FactionActKind.Join => string.IsNullOrEmpty(rankId) ? $"Join {target}" : $"Join {target} at {rankId}",
                 FactionActKind.SetRank => $"Rank {rankId} in {target}",
                 FactionActKind.SetStanding => $"Standing {Standing} with {target}",
+                FactionActKind.PayFine => $"Pay fine to {target}",
                 _ => $"Leave {target}"
             };
         }

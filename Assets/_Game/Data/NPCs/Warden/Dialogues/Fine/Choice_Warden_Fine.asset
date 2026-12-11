@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Warden_Fine
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: A Company man is dead, and Company eyes saw whose hand did it. The ledger has a column for that, and a price beside it. Pay it, or stay away from what is ours.
+  nextNode: {fileID: 0}
+  _id: 451e4f3f7edbf6d41aa9a0887654dec7
+  choices:
+  - text: I'll pay the fine.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: aa6ce3be49e6ef04e8844fd11eb4e29d, type: 2}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs:
+    - kind: 4
+      faction: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
+      rankId: 
+      standing: 0
+  - text: Not now.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 2809d3457a0161f48b4d3987c9650372, type: 2}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

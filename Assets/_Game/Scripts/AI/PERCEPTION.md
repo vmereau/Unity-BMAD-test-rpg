@@ -65,6 +65,12 @@
   Confronting triggers the normal combat reaction. Known gap: the player can still talk to a chasing NPC normally —
   it scolds right after. The guard set lives in public **`WouldWitnessTheft(thief)`**, shared with the player's witness
   eye (static `AnyWitnessSees(thief)` over the enabled brains, `PlayerWitnessSense`).
+- **Murder witnesses** (spec-faction-5-witnessed-murder-and-fine): `WouldWitnessMurder(killer, victim)` = not the victim,
+  set up, alive, conscious, not staggered / knocked down, active witness perception (`CanWitness`, awake) and
+  `CanSeeTheft(killer)` (the theft sight geometry) **in any state, combat with the player included** — unlike
+  `PolicesTheftNow`. Static `CollectMurderWitnessFactions` pools every witness's combat + service faction for
+  `EntityHealth.CollectWitnessedMurder` (`KNOCKOUT.md` → Murder). Checked once, at the execute: no report, no reaction (no bark,
+  chase or hostility — Ask First), and bodies found later are ignored.
 - **Pickpocketing (spec-pickpocket-core, flow in `Scripts/World/INTERACTION.md` → Pickpocketing):** `TheftKind.Pickpocket`
   incidents are ignored by the brain whose `NPCEntity` owns them (the mark never notices a clean take); bystanders treat
   them like item thefts (`ItemTheftScoldBarks`). The mark is matched per instance (`TheftCommittedData.ownerObject`,

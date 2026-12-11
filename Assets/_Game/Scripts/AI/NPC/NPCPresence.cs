@@ -230,6 +230,8 @@ namespace Game.AI
                     GameLog.Info(TAG, $"{gameObject.name}: opener '{opener.topic.name}' held back — the player is shunned");
                     continue;
                 }
+                // A fine topic with no fine owed is hidden from the topic list: its opener waits too (spec-faction-5).
+                if (!shunned && !ShunnedRules.ShowsWhenNotShunned(opener.topic, npc, wsm.Factions)) continue;
                 if (!RaiseDialogueRequest(opener.topic, thenTopics: true)) return false;
                 if (CursorManager.IsLocked)
                 {

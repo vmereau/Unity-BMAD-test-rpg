@@ -548,7 +548,9 @@ namespace Game.UI
             DialogueOptionTag tag = DialogueOptionFormat.Classify(choice.nextNode);
             bool seen = tag == DialogueOptionTag.None && _dialogueSystem != null && _dialogueSystem.IsChoiceSeen(node, choice);
             // A paid choice the player can't afford is shown disabled and dimmed, with its cost in red (like teach rows).
-            bool canAfford = choice.goldCost <= 0 || (_dialogueSystem != null && _dialogueSystem.CanAffordGold(choice.goldCost));
+            // The cost includes the fine of a PayFine faction act (spec-faction-5).
+            int goldCost = _dialogueSystem != null ? _dialogueSystem.EffectiveGoldCost(choice) : choice.goldCost;
+            bool canAfford = goldCost <= 0 || (_dialogueSystem != null && _dialogueSystem.CanAffordGold(goldCost));
             // A choice that hands over an item (or an item of a category) is disabled the same way while the player
             // doesn't hold one.
             bool hasItem = _dialogueSystem != null && _dialogueSystem.HasChoiceGoods(choice);
@@ -564,7 +566,7 @@ namespace Game.UI
                         RestoreTopics();
                 };
             AddOptionButton(choice.text, slot, action, tag, seen || !canPick,
-                DialogueOptionFormat.ChoiceCostLabel(choice.goldCost, canAfford,
+                DialogueOptionFormat.ChoiceCostLabel(goldCost, canAfford,
                     DialogueOptionFormat.ChoiceGoodsName(choice), hasItem));
         }
 

@@ -28,7 +28,7 @@ QuestReferenceIndex.Build()     pure: Fact → setters / readers, dialogue node 
         │                        choices (MemoryGateLink), memory ownership, quest → involved memories
         │                        (reads / sets quest facts), static EvaluateMemory. UI-agnostic
         ▼                        (reuse it for a future graph view)
-QuestValidator.Validate()       pure rules V1–V25, V27, V29, V30 (+ V26: ValidatePockets, V28 / V30: ValidateFactions) → ValidationIssue (sorted Error → Warning → Info).
+QuestValidator.Validate()       pure rules V1–V25, V27, V29, V30 (+ V26: ValidatePockets, V28 / V30 / V31: ValidateFactions) → ValidationIssue (sorted Error → Warning → Info).
                                 V14–V17 are memory rules, scoped to memories involved in the quest;
                                 V20–V24 are outcome-logic rules (ValidateOutcomes);
                                 V26 is global (ValidatePockets), like ValidateAllMemories
@@ -157,8 +157,13 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   under the quest header.
 - **V30** (spec-faction-4-shunned-behavior): in the memory rules, a start topic marked `QuestInProgress` with no
   `shunnedQuest` (Error), or whose quest is the join chain of a faction that isn't the owner's combat / service faction
-  (Warning, never kept), or `FineTopic` on an NPC that is no catalog faction's `AuthorityNpc` (Warning) — hidden while shunned; in `ValidateFactions`, an NPC whose `ServiceFaction` is outside the catalog
+  (Warning, never kept), or `FineTopic` on an NPC that is no catalog faction's `AuthorityNpc` (Warning, never shown); in `ValidateFactions`, an NPC whose `ServiceFaction` is outside the catalog
   (Warning, over `index.Npcs`). The report prints a non-Hidden mark as "While shunned: …" in the memory body.
+- **V31** (Warning, audit, `ValidateFactions` — spec-faction-5-witnessed-murder-and-fine): a `PayFine` choice act on an NPC
+  that isn't that faction's `AuthorityNpc` (a reward `PayFine` is a pardon, not checked); a catalog faction whose authority
+  NPC has no `FineTopic` memory, no choice with `[PayFine]` for **that** faction (the topic shows for any faction the NPC is
+  authority of), or whose `_fineGold` is 0. Info: a catalog faction with no authority NPC (a witnessed murder then shuns
+  for good). The audit's faction section prints each authority's fine formula and every `PayFine` act.
 - `ChoiceOption.requiredMemory` must be in the **owning NPC's** `memories` list (runtime checks only that
   NPC's active memories), or the choice never shows (V17).
 - Memory condition rows capture array indices: after an edit the row is disabled until the debounced

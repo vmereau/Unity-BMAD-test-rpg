@@ -50,6 +50,12 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
   gold, seen, fact or signal). `DialogueUI` shows it **disabled** (no line). The acts run first in `ApplyChoice`, so the
   choice's facts / quests already see the new state. No `WorldStateManager` = refused. Teaching choices ignore them. Gate
   binding acts with memory conditions (faction facts) so the refusal stays a safety net.
+- **Fines** (spec-faction-5-witnessed-murder-and-fine): a `PayFine` act adds the faction's current fine
+  (`MurderRules.FineCost`, once per faction) to the choice's gold cost. `DialogueSystem.EffectiveGoldCost(choice)` is what
+  `SelectChoice` / `CompleteGiveChoice` / `OpenGiveWindow` check and pay and what `DialogueUI` shows (red when unaffordable),
+  read before `ApplyChoice` runs the act (which resets the unpaid count). Teaching choices ignore it. A `FineTopic` start
+  node shows only while the player owes that NPC a fine (`ShunnedRules.OwesFineTo`), shunned or not
+  (`GetCurrentStartNodes` → `TopicsWhenNotShunned`; a talk opener on it waits too).
 
 ---
 

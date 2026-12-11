@@ -90,13 +90,35 @@ namespace Game.Editor.QuestExplorer
             AppendIssues(sb, pocketIssues);
             var factionIssues = QuestValidator.ValidateFactions(index);
             errors += Count(factionIssues, IssueSeverity.Error);
+            warnings += Count(factionIssues, IssueSeverity.Warning);
+            infos += Count(factionIssues, IssueSeverity.Info);
             sb.AppendLine().AppendLine($"## Faction acts and facts — {index.FactionActs.Count} act(s) " +
                                        $"({factionIssues.Count} issue(s))");
+            AppendFines(sb, index);
             AppendIssues(sb, factionIssues);
             sb.AppendLine().AppendLine($"**Total:** {errors} error(s), {warnings} warning(s), {infos} info. " +
                                        "Quest sections may repeat memory issues listed again in the memory section.");
             return sb.ToString();
         }
+
+        // Fines (spec-faction-5): each catalog faction's authority NPC and fine formula, then every PayFine act.
+        private static void AppendFines(StringBuilder sb, QuestReferenceIndex index)
+        {
+            var catalog = index.FactionCatalog;
+            if (catalog != null)
+                foreach (var faction in catalog.Factions)
+                    if (faction != null && faction.AuthorityNpc != null)
+                        sb.AppendLine($"- Fine of `{faction.name}`: paid to {QuestReferenceIndex.NpcDisplayName(faction.AuthorityNpc)}, " +
+                                      $"{FineFormula(faction)}");
+            foreach (var binding in index.FactionActs)
+                if (binding.Act != null && binding.Act.kind == Game.Factions.FactionActKind.PayFine)
+                    sb.AppendLine($"- {binding.Label}" + (binding.Act.faction != null
+                        ? (binding.Source == FactLinkSource.FactionRewardAct ? " (pardon, no gold)" : $" (charges {FineFormula(binding.Act.faction)})")
+                        : string.Empty));
+        }
+
+        private static string FineFormula(Game.Factions.FactionSO faction) =>
+            $"{faction.FineGold}g + {faction.FineGoldPerExtraMurder}g per extra unpaid murder";
 
         private static void AppendPockets(StringBuilder sb, QuestReferenceIndex index)
         {

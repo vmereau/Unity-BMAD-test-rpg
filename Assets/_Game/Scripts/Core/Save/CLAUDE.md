@@ -33,7 +33,8 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
 - Fact times: optional `SaveData.factSetTimes` (fact key → game seconds it turned true; null in older saves → every true
   fact counts as long elapsed), restored with the facts in `BeginLoad`, cleared on a failed start-menu load.
 - Player factions: optional `SaveData.factions` (`FactionStateSaveData`: per faction id, base standing name, earned-Shunned
-  flag, rank id; null in older saves → fresh state), captured in `BuildSaveData`, restored with the facts in `BeginLoad`
+  flag, rank id, closed join chain, unpaid murders (spec-faction-5; 0 in older saves, dropped when not earned-Shunned);
+  null in older saves → fresh state), captured in `BuildSaveData`, restored with the facts in `BeginLoad`
   (`WorldStateManager.RestoreFactions`, no events), reset in `FailLoad`. Derived shunning and discovery are not saved
   (computed from facts). Rules: `Scripts/Factions/CLAUDE.md`.
 - Status effects: `PlayerSaveData.statusEffects` (`StatusEffectSaveData`: effectId, absolute appliedAt / expiresAt,

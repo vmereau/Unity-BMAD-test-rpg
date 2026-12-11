@@ -20,6 +20,7 @@ namespace Game.Factions
             public bool earnedShunned;
             public string rankId; // null = not a member
             public bool joinChainClosed; // an exclusive join closed this faction's join-chain quests (never reopens)
+            public int unpaidMurders; // witnessed murders since the last fine (spec-faction-5): the fine grows with it
 
             public Record Clone() => (Record)MemberwiseClone();
         }
@@ -84,6 +85,13 @@ namespace Game.Factions
 
         public bool IsEarnedShunned(FactionSO faction) =>
             faction != null && _records.TryGetValue(faction, out var r) && r.earnedShunned;
+
+        /// <summary>Witnessed murders against <paramref name="faction"/> not yet paid for (spec-faction-5).</summary>
+        public int GetUnpaidMurders(FactionSO faction) =>
+            faction != null && _records.TryGetValue(faction, out var r) ? r.unpaidMurders : 0;
+
+        /// <summary>The fine <paramref name="faction"/>'s authority asks now (<see cref="FactionSO.FineFor"/>); 0 for null.</summary>
+        public int GetFine(FactionSO faction) => faction != null ? faction.FineFor(GetUnpaidMurders(faction)) : 0;
 
         /// <summary>
         /// True once joining a faction exclusive with <paramref name="faction"/> closed its join chain: quests tagged
@@ -183,6 +191,15 @@ namespace Game.Factions
             if (!IsMember(faction)) return false;
 
             // Every record changes first, then the events: a listener never sees a half-done cascade.
+            var left = new List<FactionSO>();
+            LeaveRecords(faction, left);
+            foreach (var f in left) Notify(f);
+            return true;
+        }
+
+        // Leave without events: the faction and its held sub-factions become Former member, each added to `changed`.
+        private void LeaveRecords(FactionSO faction, List<FactionSO> changed)
+        {
             var left = new List<FactionSO> { faction };
             foreach (var held in Memberships())
                 if (held != faction && FactionSO.IsAncestorOf(faction, held)) left.Add(held);
@@ -192,9 +209,8 @@ namespace Game.Factions
                 record.rankId = null;
                 record.baseStanding = FactionStanding.FormerMember;
                 Log($"left '{f.name}' → Former member");
+                if (!changed.Contains(f)) changed.Add(f);
             }
-            foreach (var f in left) Notify(f);
-            return true;
         }
 
         /// <summary>Grants <paramref name="rankId"/> of a faction the player is a member of.</summary>
@@ -236,9 +252,61 @@ namespace Game.Factions
         {
             if (!IsListed(faction, out var reason)) { Refuse("SetShunned", faction, reason); return; }
             if (IsEarnedShunned(faction) == shunned) return;
-            GetOrCreate(faction).earnedShunned = shunned;
+            var record = GetOrCreate(faction);
+            record.earnedShunned = shunned;
+            if (!shunned) record.unpaidMurders = 0; // nothing left to pay for
             Log($"'{faction.name}' earned Shunned → {shunned}");
             Notify(faction);
+        }
+
+        // ── Witnessed murder and fine (spec-faction-5-witnessed-murder-and-fine) ──
+
+        /// <summary>
+        /// A murder seen by a witness of each of <paramref name="factions"/> (catalog factions only; others and duplicates
+        /// are skipped): a member is expelled first (<see cref="Leave"/>, sub-factions included), then the faction is
+        /// earned-Shunned and its unpaid murders grow by one. One change per changed faction, after every record changed.
+        /// Returns the factions that now shun the player for it.
+        /// </summary>
+        public List<FactionSO> RecordWitnessedMurder(IReadOnlyList<FactionSO> factions)
+        {
+            var shunning = new List<FactionSO>();
+            var changed = new List<FactionSO>();
+            if (factions == null) return shunning;
+            for (int i = 0; i < factions.Count; i++)
+            {
+                var faction = factions[i];
+                if (!IsListed(faction) || shunning.Contains(faction)) continue;
+                if (IsMember(faction))
+                {
+                    Log($"murder of a fellow member — expelled from '{faction.name}'");
+                    LeaveRecords(faction, changed);
+                }
+                var record = GetOrCreate(faction);
+                record.earnedShunned = true;
+                record.unpaidMurders++;
+                Log($"'{faction.name}' witnessed a murder → earned Shunned, unpaid murders {record.unpaidMurders}");
+                shunning.Add(faction);
+                if (!changed.Contains(faction)) changed.Add(faction);
+            }
+            foreach (var f in changed) Notify(f);
+            return shunning;
+        }
+
+        /// <summary>
+        /// Pays the fine: clears the earned Shunned and the unpaid murders. Refused when the player isn't earned-Shunned
+        /// by the faction (a derived shunning has no fine). Never restores a membership. Gold is the caller's business.
+        /// </summary>
+        public bool TryPayFine(FactionSO faction, out string reason)
+        {
+            reason = null;
+            if (!IsListed(faction, out reason)) return Refuse("PayFine", faction, reason);
+            if (!IsEarnedShunned(faction)) return Refuse("PayFine", faction, reason = "no fine owed (not earned-Shunned)");
+            var record = _records[faction];
+            record.earnedShunned = false;
+            record.unpaidMurders = 0;
+            Log($"fine paid to '{faction.name}' → earned Shunned cleared");
+            Notify(faction);
+            return true;
         }
 
         // ── Authored act lists (dialogue choices, rewards) ─────────────────────
@@ -318,6 +386,8 @@ namespace Game.Factions
                     return TrySetRank(act.faction, act.rankId, out reason);
                 case FactionActKind.SetStanding:
                     return TrySetBaseStanding(act.faction, act.Standing, out reason);
+                case FactionActKind.PayFine:
+                    return TryPayFine(act.faction, out reason);
                 default:
                     reason = $"unknown act kind {act.kind}";
                     return false;
@@ -338,7 +408,8 @@ namespace Game.Factions
                     baseStanding = pair.Value.baseStanding.ToString(),
                     earnedShunned = pair.Value.earnedShunned,
                     rankId = pair.Value.rankId,
-                    joinChainClosed = pair.Value.joinChainClosed
+                    joinChainClosed = pair.Value.joinChainClosed,
+                    unpaidMurders = pair.Value.unpaidMurders
                 });
             }
             return data;
@@ -368,7 +439,9 @@ namespace Game.Factions
 
                 var record = new Record
                 {
-                    earnedShunned = saved.earnedShunned, joinChainClosed = saved.joinChainClosed, baseStanding = InitialOf(faction)
+                    earnedShunned = saved.earnedShunned, joinChainClosed = saved.joinChainClosed, baseStanding = InitialOf(faction),
+                    // Unpaid murders only count while earned-Shunned (paying clears both); older saves read 0.
+                    unpaidMurders = saved.earnedShunned ? Math.Max(0, saved.unpaidMurders) : 0
                 };
                 if (Enum.TryParse(saved.baseStanding, out FactionStanding parsed) &&
                     (parsed == FactionStanding.Hostile || parsed == FactionStanding.Neutral ||
