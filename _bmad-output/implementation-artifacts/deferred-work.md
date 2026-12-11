@@ -2320,7 +2320,7 @@ Friendly, so settle these before a join ships:
   `WarehouseCellar` and `TitheBarnShortfall` completed; each can fail (Osgar, the Barn Guard, Pell or Voss killed), and
   the audience is the only Company join. No log entry or line tells the player. Decide a second way in (or a failure
   line) when the Company's later ranks are designed.
-- **An unoffered join quest shows as Failed** — `QuestSO.IsFailed` ignores `IsStarted`, and `QuestListPanelUI` lists a
+- ~~**An unoffered join quest shows as Failed**~~ *Done 2026-12-11: the Failed tab lists only started quests.* — `QuestSO.IsFailed` ignores `IsStarted`, and `QuestListPanelUI` lists a
   failed quest unless its chain is closed: killing Voss on day 1 shows "A Place in the Company" in the Failed tab.
   `WardensErrand` / `WarehouseCellar` / `SmugglersTunnel` do the same. Hide never-started failed quests if it reads wrong. *Story 8: `CrewLedger` does the same when Brann dies first.*
 - **`WarehouseCellar` completes without being taken** — `IsCompleted` has no started check, and the cellar-end trigger

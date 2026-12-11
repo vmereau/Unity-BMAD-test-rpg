@@ -405,6 +405,23 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void QuestLog_FailedTab_HidesAnyQuestFailedBeforeItStarted()
+        {
+            var (wsm, _) = BuildWsm();
+            var start = Make<WorldFact>().Init("plain.start");
+            var fail = Make<WorldFact>().Init("plain.fail");
+            var quest = Make<QuestSO>();
+            quest.questId = "Plain";
+            quest.startPart = new QuestPart { fact = start, entry = "start" };
+            quest.failedParts.Add(new QuestPart { fact = fail, entry = "giver dead" });
+            wsm.SetFact(fail, true);
+            Assert.IsTrue(quest.IsFailed);
+            Assert.IsFalse(Game.UI.QuestListPanelUI.IsInTab(quest, Game.UI.QuestTab.Failed), "never offered: not in the log");
+            wsm.SetFact(start, true);
+            Assert.IsTrue(Game.UI.QuestListPanelUI.IsInTab(quest, Game.UI.QuestTab.Failed));
+        }
+
+        [Test]
         public void Dialogue_AllowedActs_JoinThenRecordTheChoiceFact()
         {
             var (wsm, _) = BuildWsm();

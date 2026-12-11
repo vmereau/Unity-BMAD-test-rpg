@@ -52,7 +52,7 @@ report, the cellar by key or by lockpick, Venn or Pim blamed): Quest Explorer re
 
 - A failed gate quest (Osgar, Pell, the Barn Guard or Voss killed first) keeps the audience shut for good, with no
   log entry: deferred (`deferred-work.md`, spec-faction-7 review).
-- Voss killed before the offer shows the quest in the log's Failed tab, as other Voss quests do: deferred.
+- Voss killed before the offer keeps the quest out of the log (the Failed tab lists only started quests).
 
 ## Rewards
 

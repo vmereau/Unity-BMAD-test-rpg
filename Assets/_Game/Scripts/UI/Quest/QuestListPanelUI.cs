@@ -132,8 +132,8 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Tab filter. A join-chain quest failed by a closed chain before it started is never listed (its offer just
-        /// closes, spec-faction-3-authoring-surface).
+        /// Tab filter. A quest that failed before it started is never listed: its offer just closed (a closed join
+        /// chain, a dead quest giver, a side the player took against it).
         /// </summary>
         public static bool IsInTab(QuestSO quest, QuestTab tab)
         {
@@ -142,7 +142,7 @@ namespace Game.UI
             {
                 QuestTab.Started   => quest.IsStarted && !quest.IsCompleted && !quest.IsFailed,
                 QuestTab.Completed => quest.IsCompleted,
-                QuestTab.Failed    => quest.IsFailed && (quest.IsStarted || !quest.IsJoinChainClosed),
+                QuestTab.Failed    => quest.IsFailed && quest.IsStarted,
                 _                  => false
             };
         }

@@ -46,7 +46,7 @@ to joining that faction; `joinChainClosedEntry` is its quest-log failure text. O
 closes the chain (`PlayerFactionState.IsJoinChainClosed`, stored, never reopens), `IsFailed` is true — started or not —
 unless already completed. In progress → `Failed` event + the entry under "Quest failed". Not started → never reported, so
 **hide its offer**: put the quest's IsFailed `QuestFact` in the offering memory's invalidations (validator V29) — the
-quest log's Failed tab skips it too (`QuestListPanelUI.IsInTab`). That IsFailed fact is therefore true **before the start**:
+quest log's Failed tab skips it too, as it skips every quest that failed before it started (`QuestListPanelUI.IsInTab`). That IsFailed fact is therefore true **before the start**:
 gate a "you let me down" topic on it together with the quest's IsStarted fact. Only the binding acts carry the tag
 (faction-rules.md); a tagged quest with no `joinChainClosedEntry` is V29 Info.
 

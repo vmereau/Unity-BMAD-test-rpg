@@ -61,7 +61,7 @@ the clean `GatePayment` ending opens the run, so the chain can only complete thr
 
 ## Known limits
 
-- Killing Brann before the offer shows the quest in the log's Failed tab (as `CompanyAudience`): deferred.
+- Killing Brann before the offer keeps the quest out of the log (the Failed tab lists only started quests).
 - A gang member can still report the tunnel to Voss (the betrayal facts then close Brann's topics, the membership
   stays): deferred.
 
