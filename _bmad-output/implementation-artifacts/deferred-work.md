@@ -2243,3 +2243,20 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 - **`BuildShore` rock lean** assumes the pack prefab has bounds (a prefab without a renderer gives a zero reach).
   `LakeShoreTests` keeps its own rise height (1.1) in its test data.
 - **No Play walk as the player** was done by Claude: the walks were proven with the edit-mode harness and NavMesh paths.
+
+## From spec-faction-2-relationship-tiers-from-standing (2026-12-11 review)
+
+Friendly-tier rules were written when only Tam was Friendly. Membership (story 7) makes every member of a faction
+Friendly, so settle these before a join ships:
+
+- **Kill credit from any Friendly NPC** — `KillCredit` credits the player with kill / knockout XP for a kill by any
+  Friendly NPC, with no distance or assist check: a member's faction killing a spider across the map pays the player.
+  Limit it to an NPC assisting the player (or in range of them).
+- **Members let pickpockets go** — a Friendly NPC catching the player pickpocketing glares and lets it go
+  (`EntityBrain` ~1357), and Friendly colleagues stay out of a fight between their colleague and the player
+  (`FindMemberOpponent`): a member can rob or brawl fellow members with no group response.
+- **Friendly assist in a brawl the player started** — `TryAssistPlayer` joins any fight where an NPC fights the player,
+  including a worker hitting back after the player punched them: members gang up on the innocent.
+- **Sub-faction standing** — `PlayerRelationship` reads the exact faction's standing: Hostile with parent P leaves its
+  sub-faction S at its own (Neutral) standing, and a sub-faction outside the catalog under a listed parent keeps its
+  lists. Decide whether a sub-faction inherits the parent's Hostile when sub-faction content arrives.
