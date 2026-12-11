@@ -2310,7 +2310,9 @@ Friendly, so settle these before a join ships:
 - **An undiscovered faction can shun the player** — a witnessed murder of an undiscovered faction's member (or a Hostile
   base) leaves its card at "? ? ?": the player is brushed off with no cause or fix. Discovery is only known / reveal fact /
   joined; author a reveal fact on every faction whose NPCs the player can meet, or count an earned standing as discovery.
-  *Resolved for the Company by story 7 (`knownFromStart`); kept open for the gang (story 8) and later factions.*
+  *Resolved for the Company by story 7 (`knownFromStart`). Done for every faction by story 8
+  (spec-faction-8-join-the-crew): an earned Shunned or act-set Hostile latches discovery (`discoveredByStanding`), and the
+  gang has four reveal facts.*
 
 ## From spec-faction-7-join-the-company (2026-12-11 review)
 
@@ -2320,13 +2322,33 @@ Friendly, so settle these before a join ships:
   line) when the Company's later ranks are designed.
 - **An unoffered join quest shows as Failed** — `QuestSO.IsFailed` ignores `IsStarted`, and `QuestListPanelUI` lists a
   failed quest unless its chain is closed: killing Voss on day 1 shows "A Place in the Company" in the Failed tab.
-  `WardensErrand` / `WarehouseCellar` / `SmugglersTunnel` do the same. Hide never-started failed quests if it reads wrong.
+  `WardensErrand` / `WarehouseCellar` / `SmugglersTunnel` do the same. Hide never-started failed quests if it reads wrong. *Story 8: `CrewLedger` does the same when Brann dies first.*
 - **`WarehouseCellar` completes without being taken** — `IsCompleted` has no started check, and the cellar-end trigger
   completes it from the gang tunnel or a picked lock, which also satisfies the Company gate. Pre-existing.
 - **Joining after Voss dies mid-dialogue** — nothing closes a dialogue when its NPC dies, and `TryJoin` doesn't check
-  the authority: "I'll serve." still joins and pays the armor. Pre-existing dialogue behaviour.
+  the authority: "I'll serve." still joins and pays the armor. Pre-existing dialogue behaviour. *Story 8: same with Brann's "Write it."*
 - **More Friendly-tier rules apply to every member** — `EntityBrain.TryFriendlyWarn` (first hit = a warning and a grace
   window) and `TryStartLooting` (a Friendly NPC never robs a knocked-out player) still read the tier, so every Company
   NPC applies Tam's leniency to a member. Settle with the two brawl items above.
 - **Friendly credit is measured from the player** — a Friendly guard that chased an enemy (or an archer shooting) more
   than `friendlyAssistRange` from the player earns them nothing (assist only). By design in story 7; revisit if it reads wrong.
+
+## From spec-faction-8-join-the-crew (2026-12-11)
+
+- **A gang member can still report the tunnel to Voss** — joining the gang before `SmugglersTunnel` ends leaves Voss's
+  report choices open. Reporting seizes Brann's goods and the betrayal facts close Brann's topics, but the player stays a
+  Carrier. Decide whether a report expels (a `Leave` act on Voss's report choices) or is hidden from gang members (a
+  membership condition on the choices). User decision 2026-12-11: deferred.
+- **Former members can't cross over** — the exclusive join closes the rival's join chain for good (engine rule); an
+  expelled Company man keeps Brann's work (live member fact) but never the ledger, and the reverse. Re-admission is
+  authored content for later ranks / switch offers.
+- **A gang quest failed by Company membership un-fails on leaving** (review) — the member fact is live: an expelled
+  Company man sees `CompanyPaper` / `GatePayment` / `GangNightRun` go from Failed back to Started, with no event (events
+  only raise false → true) and the failed entry gone. Accepted by the spec (offers come back); no story beat covers it.
+- **The gang basement stays legal for a Company member** (review) — `RA_GangBasement`, `GangRun/RunCrate` and `GangRun/DropCrate` legal windows
+  (StartingTown scene, `_legalUntil`) list the SmugglersTunnel betrayal facts, not `FactionMemberFact_Company`: a runner who
+  joins the Company mid-run keeps legal basement / crate access while Brann's topics and the quest close. Story 8 changed
+  no scene; add the member fact to both `_legalUntil` lists if it matters.
+- **Pre-existing failing EditMode tests** — `LakeShoreTests.Inlet_OnlyCuts_WidensAndDeepensTowardTheLake` and
+  `Shore_ShapesTheBank_AndLeavesTheRestAlone` failed in the story-8 full run, with no lake-shore code or test changed since
+  `8569a7a3`; unrelated to factions.
