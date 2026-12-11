@@ -127,6 +127,8 @@ A second run joins the gang through Brann instead, and Voss's audience is closed
 
 ## Open Questions
 
-- What are the gang's rank-1 title, its entry armor and its exact binding act?
-- Who is the gang's authority NPC for fines (Brann by default)?
-- Which beat introduces the player to the gang and reveals it on the Faction screen: Brann's first dialogue, the start of `CompanyPaper`, or another?
+Answered by story 8 (spec-faction-8-join-the-crew):
+
+- Rank 1 is "Carrier", the entry armor is `Armor_GangLeathers` "Reinforced Work Clothes", and the binding act is Brann's ledger ("Write it.").
+- Brann is the gang's authority NPC (fine 40 + 20).
+- Any of four beats reveals the gang: accepting Brann's first errand, the start of `SmugglersTunnel`, or taking either of Brann's tallies.

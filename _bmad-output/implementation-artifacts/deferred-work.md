@@ -2273,7 +2273,7 @@ Friendly, so settle these before a join ships:
   Decide whether a Hostile service faction counts as Shunned for service (not hostility) once a service NPC exists.
 - **Owner legal windows inside a shunned area** — the area's legal window closes while its faction shuns the player, but
   `Ownership._legalWhile` / `_legalUntil` on containers and doors inside it stay open (Ownership was Ask First): the
-  player trespasses yet takes the owner's goods legally. Close them too when Company areas get legal windows.
+  player trespasses yet takes the owner's goods legally. Close them too when Company areas get legal windows. *Done by story 9 (spec-faction-9-close-slice-1): `Ownership` ignores its legal window while the owner NPC's combat or service faction shuns the player.*
 - **Shunned UI hints** — rows that lead to a refused shop keep the `[Trade]` tag, and a teach node in a kept topic still
   teaches. Story 6 (UI) should tag / dim them; decide whether trainers refuse while shunned. *Kept deferred by story 6
   (spec-faction-6-faction-screen-and-stats-line): dialogue UI, not the Faction screen.*
@@ -2319,7 +2319,7 @@ Friendly, so settle these before a join ships:
 - **A failed gate quest shuts the Company for good** — the audience needs `ManagersBottle`, `WarehouseInventory`,
   `WarehouseCellar` and `TitheBarnShortfall` completed; each can fail (Osgar, the Barn Guard, Pell or Voss killed), and
   the audience is the only Company join. No log entry or line tells the player. Decide a second way in (or a failure
-  line) when the Company's later ranks are designed.
+  line) when the Company's later ranks are designed. *Done by story 9: a failed gate quest fails `CompanyAudience`, and Voss says so once (`Mem_Warden_AudienceClosed`). Still no second way in.*
 - ~~**An unoffered join quest shows as Failed**~~ *Done 2026-12-11: the Failed tab lists only started quests.* — `QuestSO.IsFailed` ignores `IsStarted`, and `QuestListPanelUI` lists a
   failed quest unless its chain is closed: killing Voss on day 1 shows "A Place in the Company" in the Failed tab.
   `WardensErrand` / `WarehouseCellar` / `SmugglersTunnel` do the same. Hide never-started failed quests if it reads wrong. *Story 8: `CrewLedger` does the same when Brann dies first.*
@@ -2331,24 +2331,51 @@ Friendly, so settle these before a join ships:
   window) and `TryStartLooting` (a Friendly NPC never robs a knocked-out player) still read the tier, so every Company
   NPC applies Tam's leniency to a member. Settle with the two brawl items above.
 - **Friendly credit is measured from the player** — a Friendly guard that chased an enemy (or an archer shooting) more
-  than `friendlyAssistRange` from the player earns them nothing (assist only). By design in story 7; revisit if it reads wrong.
+  than `friendlyAssistRange` from the player earns them nothing (assist only). By design in story 7; revisit if it reads wrong. *Dropped by story 9 triage (2026-12-11): works as designed.*
 
 ## From spec-faction-8-join-the-crew (2026-12-11)
 
 - **A gang member can still report the tunnel to Voss** — joining the gang before `SmugglersTunnel` ends leaves Voss's
   report choices open. Reporting seizes Brann's goods and the betrayal facts close Brann's topics, but the player stays a
   Carrier. Decide whether a report expels (a `Leave` act on Voss's report choices) or is hidden from gang members (a
-  membership condition on the choices). User decision 2026-12-11: deferred.
+  membership condition on the choices). User decision 2026-12-11: deferred. *Done by story 9: `FactionMemberFact_Gang` hides Voss's two report choices and Brann's "I'm with the Warden." from a Carrier.*
 - **Former members can't cross over** — the exclusive join closes the rival's join chain for good (engine rule); an
   expelled Company man keeps Brann's work (live member fact) but never the ledger, and the reverse. Re-admission is
   authored content for later ranks / switch offers.
 - **A gang quest failed by Company membership un-fails on leaving** (review) — the member fact is live: an expelled
   Company man sees `CompanyPaper` / `GatePayment` / `GangNightRun` go from Failed back to Started, with no event (events
-  only raise false → true) and the failed entry gone. Accepted by the spec (offers come back); no story beat covers it.
+  only raise false → true) and the failed entry gone. Accepted by the spec (offers come back); no story beat covers it. *Done by story 9: latched by the stored `DialogueFact_Warden_Audience_Joined` beside the member fact; an expelled runner never gets Brann's work back.*
 - **The gang basement stays legal for a Company member** (review) — `RA_GangBasement`, `GangRun/RunCrate` and `GangRun/DropCrate` legal windows
   (StartingTown scene, `_legalUntil`) list the SmugglersTunnel betrayal facts, not `FactionMemberFact_Company`: a runner who
   joins the Company mid-run keeps legal basement / crate access while Brann's topics and the quest close. Story 8 changed
-  no scene; add the member fact to both `_legalUntil` lists if it matters.
+  no scene; add the member fact to both `_legalUntil` lists if it matters. *Done by story 9: `DialogueFact_Warden_Audience_Joined` added to the three `_legalUntil` lists.*
 - **Pre-existing failing EditMode tests** — `LakeShoreTests.Inlet_OnlyCuts_WidensAndDeepensTowardTheLake` and
   `Shore_ShapesTheBank_AndLeavesTheRestAlone` failed in the story-8 full run, with no lake-shore code or test changed since
   `8569a7a3`; unrelated to factions.
+
+## From spec-faction-9-close-slice-1 (2026-12-11)
+
+- **Success signal verified** in Core before the story: both runs (Company join, then a fresh gang join), F5 / F9 at the
+  joined, shunned and paid states. No failure; the story closed the triaged deferred items.
+- **Gang NPCs fight for the gang** (found by that check, done in story 9): Brann and Ketch were `Faction_Neutral` fighters
+  serving the gang, so a Carrier never had Friendly gang NPCs (CAP-4). Their combat faction is now `Faction_Gang`. Mutual
+  defense is unchanged (neither `Faction_Neutral` nor `Faction_Gang` defends its members, no aid group). Side effect on
+  friendly assist: a worker Friendly to the player no longer skips Brann / Ketch as "same faction" when they fight the
+  player, and Brann / Ketch, Friendly to a Carrier, can assist against a worker (`EntityBrain` assist scan).
+- **Friendly leniency now reaches a Carrier's crimes against the gang** (review, story 9): a Carrier is Friendly to Brann
+  and Ketch, so the Friendly rules apply as they do for a runner and the Company: no loot after a knockout (the refused
+  stolen goods are cleared), the first hit absorbed, a theft witness reset on assist (`EntityBrain` `TryStartLooting`,
+  `TryFriendlyWarn`, `TryAssistPlayer`). The Carrier rank grants no area, so a Carrier in `RA_GangBasement` outside its
+  window is chased by Ketch and then let off. Decide whether members are exempt from their own faction's areas, and
+  whether the Friendly leniency should skip theft and trespass.
+- **A Carrier's fights pull Brann / Ketch in** (review, story 9): gang and Company are a knockout pair, so a Company guard
+  chasing a Carrier draws Brann or Ketch into a brawl, and the Company guards defend each other. Intended assist (CAP-4);
+  watch it in play.
+- **Voss's "audience closed" line can reach a stranger** (review, story 9): `Mem_Warden_AudienceClosed` unlocks on
+  `QuestFact_CompanyAudience_Failed` alone, and a gate quest fails whoever kills Osgar / Pell / Venn, even before the
+  player started it. There is no "any of" fact to require "touched the chain"; the topic is player-asked and the line
+  stands for anyone Voss has on his books.
+- **Expelling a Carrier reopens the betrayal choices** (review, story 9): `FactionMemberFact_Gang` is live, so a Carrier
+  struck out for a murder gets Voss's reports and "I'm with the Warden." back. Not latched (unlike the Company side):
+  decide whether a struck-out Carrier may turn the tunnel in (latch on `DialogueFact_StashOwner_Ledger_Joined` if not).
+
