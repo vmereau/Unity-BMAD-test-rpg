@@ -130,7 +130,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 | Combat | `Scripts/Combat/CLAUDE.md` (+ `PLAYER_COMBO.md`, `BOW.md`, `EXECUTE.md`) | `WeaponHitbox`, hit resolution, hitbox binding, draw/sheathe; topic files: player combo, bow aim/arrows, execute stomp |
 | Player | `Scripts/Player/CLAUDE.md` (+ `PLAYER_STATES.md`, `CAMERA.md`) | `PlayerStateManager` gates, `IsAirborne`, animation driver, lock-on; topic files: sneak / swim / stamina / stance / unconscious, Cinemachine OTS camera |
 | Progression | `Scripts/Player/Progression/CLAUDE.md` | XP / level / LP / skills event chain |
-| Factions | `Scripts/Factions/CLAUDE.md` | Player faction standing core: `PlayerFactionState` (standings, memberships, ranks, save), `FactionCatalogSO` pair relations, fact-driven switches, ranks / lore data |
+| Factions | `Scripts/Factions/CLAUDE.md` | Player faction standing core: `PlayerFactionState` (standings, memberships, ranks, save), `FactionCatalogSO` pair relations, fact-driven switches, ranks / lore data, all-or-nothing faction act lists (dialogue choices, rewards), join-chain closing |
 | Inventory | `Scripts/Inventory/CLAUDE.md` | Inventory, equipment, action bar, pickups |
 | World | `Scripts/World/CLAUDE.md` (+ `INTERACTION.md`, `DIALOGUE_SYSTEM.md`, `FACT_OBJECTS.md`) | Interaction, dialogue, containers, doors/locks, `PersistentID` / `SaveableObject`; topic files: interaction / theft / trespass / doors / beds, dialogue flow, fact- and clock-driven world objects |
 | Story sequences | `Scripts/World/Story/CLAUDE.md` | `ArrivalSequence` (event-001); story sequences may drive components directly |

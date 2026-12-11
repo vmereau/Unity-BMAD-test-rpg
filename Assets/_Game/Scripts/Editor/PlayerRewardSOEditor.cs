@@ -38,6 +38,10 @@ namespace Game.Editor
             // Dialogue facts are raised on every replay of their node — an item there can be farmed.
             if (itemRewardsProp.arraySize > 0 && (RewardFactType)factTypeProp.intValue == RewardFactType.Dialogue)
                 EditorGUILayout.HelpBox("Dialogue rewards fire every time the node plays — item rewards here can be granted repeatedly. Prefer a Quest reward.", MessageType.Warning);
+            var factionActsProp = serializedObject.FindProperty("_factionActs");
+            EditorGUILayout.PropertyField(factionActsProp, true);
+            if (factionActsProp.arraySize > 0 && (RewardFactType)factTypeProp.intValue == RewardFactType.Dialogue)
+                EditorGUILayout.HelpBox("Dialogue rewards fire every time the node plays — these faction acts run again each time (a repeated join is refused with a warning). Prefer a Quest reward.", MessageType.Warning);
 
             serializedObject.ApplyModifiedProperties();
         }

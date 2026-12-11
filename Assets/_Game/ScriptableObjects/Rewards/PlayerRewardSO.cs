@@ -38,6 +38,9 @@ namespace Game.Progression
         [SerializeField] private int _goldReward;
         [SerializeField] private List<StatReward> _statRewards = new List<StatReward>();
         [SerializeField] private List<ItemReward> _itemRewards = new List<ItemReward>();
+        [Tooltip("Faction acts applied with the reward (join / leave / grant a rank / set a standing), in order, all or " +
+                 "nothing: a refused list applies no act (warning), the other rewards still pay.")]
+        [SerializeField] private List<Game.Factions.FactionAct> _factionActs = new List<Game.Factions.FactionAct>();
 
         public RewardFactType           FactType     => _factType;
         public Game.Core.KilledFact   KilledFact   => _killedFact;
@@ -48,6 +51,7 @@ namespace Game.Progression
         public int GoldReward => _goldReward;
         public IReadOnlyList<StatReward> StatRewards => _statRewards;
         public IReadOnlyList<ItemReward> ItemRewards => _itemRewards;
+        public IReadOnlyList<Game.Factions.FactionAct> FactionActs => _factionActs;
 
         /// <summary>Toast text for a reward item, e.g. "Received: Trout ×3" ("×N" only when N > 1).</summary>
         public static string FormatItemReceived(string itemName, int count) =>

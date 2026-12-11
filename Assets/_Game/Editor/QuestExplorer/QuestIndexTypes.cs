@@ -57,6 +57,23 @@ namespace Game.Editor.QuestExplorer
         Pickpocket,
         /// <summary><c>ArrivalSequenceSO.completedFact</c>: set when the story sequence ends (or is dev-skipped).</summary>
         StorySequence,
+        /// <summary>A dialogue choice's faction act (<c>ChoiceOption.factionActs</c>) changes the faction a faction fact reads.</summary>
+        FactionChoiceAct,
+        /// <summary>A <c>PlayerRewardSO</c>'s faction act changes the faction a faction fact reads.</summary>
+        FactionRewardAct,
+    }
+
+    /// <summary>One authored faction act (dialogue choice or reward) with where it lives (spec-faction-3, V28).</summary>
+    public sealed class FactionActBinding
+    {
+        public Game.Factions.FactionAct Act;
+        /// <summary><see cref="FactLinkSource.FactionChoiceAct"/> or <see cref="FactLinkSource.FactionRewardAct"/>.</summary>
+        public FactLinkSource Source;
+        /// <summary>The choice node or the reward asset.</summary>
+        public UnityEngine.Object Owner;
+        public NPCEntity Npc;
+        public NPCMemoryEntrySO Memory;
+        public string Label;
     }
 
     /// <summary>One edge between a <see cref="Fact"/> and the asset / scene object that sets or reads it.</summary>
@@ -234,5 +251,7 @@ namespace Game.Editor.QuestExplorer
         public List<NpcDoorKey> NpcDoorKeys = new List<NpcDoorKey>();
         /// <summary>ContainerPutFact goods (V26 "quest item": the fact is read by a quest part).</summary>
         public List<ItemFactFeed> ItemPuts = new List<ItemFactFeed>();
+        /// <summary>The faction catalog (V28: acts and faction facts must name a listed faction). Null = not checked.</summary>
+        public Game.Factions.FactionCatalogSO FactionCatalog;
     }
 }

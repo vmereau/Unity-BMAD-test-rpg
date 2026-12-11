@@ -87,6 +87,18 @@ namespace Game.Factions
         /// <summary>Rank N: depth of <paramref name="rankId"/> in the ladder (a first rank = 1). 0 when unknown or in a cycle.</summary>
         public int RankTier(string rankId) => RanksHeld(rankId).Count;
 
+        /// <summary>The deepest rank N of the ladder (0 = no valid rank).</summary>
+        public int MaxRankTier
+        {
+            get
+            {
+                int max = 0;
+                foreach (var rank in _ranks)
+                    if (rank != null) max = Mathf.Max(max, RankTier(rank.rankId));
+                return max;
+            }
+        }
+
         /// <summary>
         /// The ranks from a first rank down to <paramref name="rankId"/> (the ranks held on the way). Empty when the
         /// rank is unknown, its chain names an unknown rank, or the chain loops.

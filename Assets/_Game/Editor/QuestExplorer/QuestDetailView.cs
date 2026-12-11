@@ -778,6 +778,8 @@ namespace Game.Editor.QuestExplorer
             FactLinkSource.AreaLegalUntil => "[Area legal until]",
             FactLinkSource.Pickpocket => "[Pickpocket]",
             FactLinkSource.StorySequence => "[Story]",
+            FactLinkSource.FactionChoiceAct => "[Faction act]",
+            FactLinkSource.FactionRewardAct => "[Reward act]",
             _ => source.ToString()
         };
     }
@@ -864,6 +866,9 @@ namespace Game.Editor.QuestExplorer
             MealEatenFact => "Meal Eaten",
             CraftedFact => "Crafted",
             NpcLacksItemFact => "NPC Lacks Item",
+            FactionMemberFact => "Faction Member",
+            FactionRankFact => "Faction Rank",
+            FactionStandingFact => "Faction Standing",
             null => "-",
             _ => fact.GetType().Name
         };

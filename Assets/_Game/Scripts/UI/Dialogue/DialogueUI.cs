@@ -552,7 +552,9 @@ namespace Game.UI
             // A choice that hands over an item (or an item of a category) is disabled the same way while the player
             // doesn't hold one.
             bool hasItem = _dialogueSystem != null && _dialogueSystem.HasChoiceGoods(choice);
-            bool canPick = canAfford && hasItem;
+            // A choice whose faction acts would be refused (e.g. an exclusive membership) is disabled too, with no line.
+            bool actsOk = _dialogueSystem != null && _dialogueSystem.CanApplyFactionActs(choice);
+            bool canPick = canAfford && hasItem && actsOk;
             System.Action action = null;
             if (canPick)
                 action = () =>

@@ -108,6 +108,10 @@ namespace Game.Factions
         {
             if (factSwitch != null && factSwitch.FactHasNoEffect)
                 GameLog.Warn(TAG, $"'{name}': relation {index} '{label}' has a fact that can't change it (same value as the base) — tick or untick 'Fact Turns Off'.");
+            // A faction fact reads the standing, which reads these switches: a standing fact here recurses without end.
+            if (factSwitch != null && factSwitch.Fact is FactionFact)
+                GameLog.Warn(TAG, $"'{name}': relation {index} '{label}' is driven by faction fact '{factSwitch.Fact.name}' — " +
+                                  "relation switches must use story facts (World / Dialogue / Quest); a faction fact can loop forever.");
         }
 #endif
     }

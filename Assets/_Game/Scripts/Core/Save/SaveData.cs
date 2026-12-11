@@ -120,6 +120,8 @@ namespace Game.Core
         public bool earnedShunned;
         /// <summary>Held rank id; null = not a member.</summary>
         public string rankId;
+        /// <summary>An exclusive join closed this faction's join-chain quests (spec-faction-3). Older saves: false.</summary>
+        public bool joinChainClosed;
     }
 
     /// <summary>Player faction state. Derived shunning and discovery are computed (facts), never saved.</summary>

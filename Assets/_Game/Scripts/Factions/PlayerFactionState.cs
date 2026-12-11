@@ -19,12 +19,19 @@ namespace Game.Factions
             public FactionStanding baseStanding;
             public bool earnedShunned;
             public string rankId; // null = not a member
+            public bool joinChainClosed; // an exclusive join closed this faction's join-chain quests (never reopens)
+
+            public Record Clone() => (Record)MemberwiseClone();
         }
 
         private readonly FactionCatalogSO _catalog;
         private readonly Func<Fact, bool> _readFact;
         private readonly Action<FactionSO> _changed;
-        private readonly Dictionary<FactionSO, Record> _records = new Dictionary<FactionSO, Record>();
+        private Dictionary<FactionSO, Record> _records = new Dictionary<FactionSO, Record>();
+        // While a batch runs (TryApply / CanApply): changed factions held back until it succeeds. Null = raise at once.
+        private List<FactionSO> _heldChanges;
+        // Dry run (CanApply): refusals and changes are not logged.
+        private bool _quiet;
 
         public FactionCatalogSO Catalog => _catalog;
 
@@ -72,6 +79,13 @@ namespace Game.Factions
         public bool IsEarnedShunned(FactionSO faction) =>
             faction != null && _records.TryGetValue(faction, out var r) && r.earnedShunned;
 
+        /// <summary>
+        /// True once joining a faction exclusive with <paramref name="faction"/> closed its join chain: quests tagged
+        /// <c>QuestSO.joinChainOf</c> = it count as failed (spec-faction-3-authoring-surface). Never reopens by itself.
+        /// </summary>
+        public bool IsJoinChainClosed(FactionSO faction) =>
+            faction != null && _records.TryGetValue(faction, out var r) && r.joinChainClosed;
+
         /// <summary>The standing earned by authored acts (no derived shunning).</summary>
         public FactionStanding GetEarned(FactionSO faction)
         {
@@ -88,7 +102,7 @@ namespace Game.Factions
         {
             if (faction == null || _catalog == null) return false;
             foreach (var pair in _records)
-                if (pair.Value.rankId != null && pair.Key != faction && _catalog.Shuns(faction, pair.Key, _readFact))
+                if (pair.Value.rankId != null && pair.Key != faction && _catalog.Shuns(faction, pair.Key, GuardedRead))
                     return true;
             return false;
         }
@@ -142,13 +156,15 @@ namespace Game.Factions
             foreach (var held in Memberships())
             {
                 if (FactionSO.IsAncestorOf(held, faction) || FactionSO.IsAncestorOf(faction, held)) continue;
-                if (_catalog.IsExclusive(faction, held, _readFact))
+                if (_catalog.IsExclusive(faction, held, GuardedRead))
                     return Refuse("Join", faction, reason = $"membership is exclusive with '{held.name}'");
             }
 
             GetOrCreate(faction).rankId = rank.rankId;
-            GameLog.Info(TAG, $"joined '{faction.name}' at rank '{rank.rankId}'");
-            _changed?.Invoke(faction);
+            Log($"joined '{faction.name}' at rank '{rank.rankId}'");
+            var closed = CloseExclusiveJoinChains(faction);
+            Notify(faction);
+            foreach (var f in closed) Notify(f);
             return true;
         }
 
@@ -169,9 +185,9 @@ namespace Game.Factions
                 var record = _records[f];
                 record.rankId = null;
                 record.baseStanding = FactionStanding.FormerMember;
-                GameLog.Info(TAG, $"left '{f.name}' → Former member");
+                Log($"left '{f.name}' → Former member");
             }
-            foreach (var f in left) _changed?.Invoke(f);
+            foreach (var f in left) Notify(f);
             return true;
         }
 
@@ -184,8 +200,8 @@ namespace Game.Factions
             var record = _records[faction];
             if (record.rankId == rankId) return true;
             record.rankId = rankId;
-            GameLog.Info(TAG, $"'{faction.name}' rank → '{rankId}'");
-            _changed?.Invoke(faction);
+            Log($"'{faction.name}' rank → '{rankId}'");
+            Notify(faction);
             return true;
         }
 
@@ -204,8 +220,8 @@ namespace Game.Factions
             if (_records.TryGetValue(faction, out var existing) && existing.baseStanding == standing) return true;
             if (existing == null && InitialOf(faction) == standing) return true;
             GetOrCreate(faction).baseStanding = standing;
-            GameLog.Info(TAG, $"'{faction.name}' base standing → {standing}");
-            _changed?.Invoke(faction);
+            Log($"'{faction.name}' base standing → {standing}");
+            Notify(faction);
             return true;
         }
 
@@ -215,8 +231,91 @@ namespace Game.Factions
             if (!IsListed(faction, out var reason)) { Refuse("SetShunned", faction, reason); return; }
             if (IsEarnedShunned(faction) == shunned) return;
             GetOrCreate(faction).earnedShunned = shunned;
-            GameLog.Info(TAG, $"'{faction.name}' earned Shunned → {shunned}");
-            _changed?.Invoke(faction);
+            Log($"'{faction.name}' earned Shunned → {shunned}");
+            Notify(faction);
+        }
+
+        // ── Authored act lists (dialogue choices, rewards) ─────────────────────
+
+        /// <summary>
+        /// Applies <paramref name="acts"/> in order, all or nothing: on the first refusal every record is put back and
+        /// nothing is raised; on success one change per changed faction is raised, after every act. Leave of a faction
+        /// the player isn't a member of is a refusal here. An empty / null list succeeds and changes nothing.
+        /// </summary>
+        public bool TryApply(IReadOnlyList<FactionAct> acts, out string reason) => RunBatch(acts, dryRun: false, out reason);
+
+        /// <summary>True when <see cref="TryApply"/> would succeed now. Changes nothing, raises and logs nothing.</summary>
+        public bool CanApply(IReadOnlyList<FactionAct> acts, out string reason) => RunBatch(acts, dryRun: true, out reason);
+
+        public bool CanApply(IReadOnlyList<FactionAct> acts) => CanApply(acts, out _);
+
+        private bool RunBatch(IReadOnlyList<FactionAct> acts, bool dryRun, out string reason)
+        {
+            reason = null;
+            if (acts == null || acts.Count == 0) return true;
+            if (_heldChanges != null) { reason = "a faction act list is already running"; return false; }
+
+            var snapshot = new Dictionary<FactionSO, Record>(_records.Count);
+            foreach (var pair in _records) snapshot[pair.Key] = pair.Value.Clone();
+            var held = new List<FactionSO>();
+            bool wasQuiet = _quiet;
+            _heldChanges = held;
+            _quiet = dryRun || wasQuiet;
+            bool ok = false; // stays false if an act throws: the finally block then rolls back too
+            try
+            {
+                for (int i = 0; i < acts.Count; i++)
+                {
+                    ok = false;
+                    bool applied = ApplyOne(acts[i], out reason);
+                    if (!applied)
+                    {
+                        reason = $"act {i + 1} ({(acts[i] != null ? acts[i].ToString() : "empty")}): {reason}";
+                        break;
+                    }
+                    ok = true;
+                }
+            }
+            finally
+            {
+                _heldChanges = null;
+                _quiet = wasQuiet;
+                if (!ok || dryRun) _records = snapshot;
+            }
+            if (!ok)
+            {
+                if (!dryRun) GameLog.Info(TAG, $"act list refused, nothing applied — {reason}");
+                return false;
+            }
+            if (!dryRun) foreach (var f in held) _changed?.Invoke(f);
+            return true;
+        }
+
+        private bool ApplyOne(FactionAct act, out string reason)
+        {
+            reason = null;
+            if (act == null) { reason = "empty act"; return false; }
+            switch (act.kind)
+            {
+                case FactionActKind.Join:
+                    return TryJoin(act.faction, string.IsNullOrEmpty(act.rankId) ? null : act.rankId, out reason);
+                case FactionActKind.Leave:
+                    if (!IsListed(act.faction, out reason)) return false;
+                    if (Leave(act.faction)) return true;
+                    // Already left by an earlier act of this list (a parent's Leave cascades to its sub-factions): done.
+                    if (_heldChanges != null && _heldChanges.Contains(act.faction) && GetEarned(act.faction) != FactionStanding.Member
+                        && _records.TryGetValue(act.faction, out var left) && left.baseStanding == FactionStanding.FormerMember)
+                        return true;
+                    reason = "not a member";
+                    return false;
+                case FactionActKind.SetRank:
+                    return TrySetRank(act.faction, act.rankId, out reason);
+                case FactionActKind.SetStanding:
+                    return TrySetBaseStanding(act.faction, act.Standing, out reason);
+                default:
+                    reason = $"unknown act kind {act.kind}";
+                    return false;
+            }
         }
 
         // ── Save / load ────────────────────────────────────────────────────────
@@ -232,7 +331,8 @@ namespace Game.Factions
                     factionId = pair.Key.FactionId,
                     baseStanding = pair.Value.baseStanding.ToString(),
                     earnedShunned = pair.Value.earnedShunned,
-                    rankId = pair.Value.rankId
+                    rankId = pair.Value.rankId,
+                    joinChainClosed = pair.Value.joinChainClosed
                 });
             }
             return data;
@@ -260,7 +360,10 @@ namespace Game.Factions
                 if (_records.ContainsKey(faction))
                     GameLog.Warn(TAG, $"Restore: duplicate record for '{saved.factionId}' — the last one wins");
 
-                var record = new Record { earnedShunned = saved.earnedShunned, baseStanding = InitialOf(faction) };
+                var record = new Record
+                {
+                    earnedShunned = saved.earnedShunned, joinChainClosed = saved.joinChainClosed, baseStanding = InitialOf(faction)
+                };
                 if (Enum.TryParse(saved.baseStanding, out FactionStanding parsed) &&
                     (parsed == FactionStanding.Hostile || parsed == FactionStanding.Neutral ||
                      parsed == FactionStanding.Friendly || parsed == FactionStanding.FormerMember))
@@ -310,7 +413,28 @@ namespace Game.Factions
 
         // ── Internal ───────────────────────────────────────────────────────────
 
-        private bool ReadFact(Fact fact) => _readFact != null && _readFact(fact);
+        private bool ReadFact(Fact fact) => GuardedRead(fact);
+
+        // Relation switches and discovery read facts; a faction fact used as a switch fact would read the standing again
+        // without end (FactionCatalogSO warns). Past MAX_READ_DEPTH nested reads the fact counts as false, logged once.
+        private const int MAX_READ_DEPTH = 8;
+        private int _readDepth;
+        private bool _warnedReadLoop;
+
+        private bool GuardedRead(Fact fact)
+        {
+            if (_readFact == null || fact == null) return false;
+            if (_readDepth >= MAX_READ_DEPTH)
+            {
+                if (!_warnedReadLoop)
+                    GameLog.Error(TAG, $"fact '{fact.name}' read in a loop through the faction state (a faction fact drives a relation switch?) — read as false");
+                _warnedReadLoop = true;
+                return false;
+            }
+            _readDepth++;
+            try { return _readFact(fact); }
+            finally { _readDepth--; }
+        }
 
         private static FactionStanding InitialOf(FactionSO faction)
         {
@@ -338,10 +462,40 @@ namespace Game.Factions
             return reason == null;
         }
 
-        private static bool Refuse(string action, FactionSO faction, string reason)
+        private bool Refuse(string action, FactionSO faction, string reason)
         {
-            GameLog.Info(TAG, $"{action} '{(faction != null ? faction.name : "null")}' refused: {reason}");
+            if (!_quiet) GameLog.Info(TAG, $"{action} '{(faction != null ? faction.name : "null")}' refused: {reason}");
             return false;
+        }
+
+        private void Log(string message)
+        {
+            if (!_quiet) GameLog.Info(TAG, message);
+        }
+
+        // One change notification: held back while a batch runs (each faction once, in order), else raised at once.
+        private void Notify(FactionSO faction)
+        {
+            if (_heldChanges != null) { if (!_heldChanges.Contains(faction)) _heldChanges.Add(faction); }
+            else _changed?.Invoke(faction);
+        }
+
+        // An exclusive join closes the join chain of every listed faction exclusive with the joined one now (pairs inside
+        // one parent chain excluded, as for the join refusal). Stored: it never reopens by itself.
+        private List<FactionSO> CloseExclusiveJoinChains(FactionSO joined)
+        {
+            var closed = new List<FactionSO>();
+            if (_catalog == null) return closed;
+            foreach (var other in _catalog.Factions)
+            {
+                if (other == null || other == joined || !IsListed(other, out _)) continue;
+                if (FactionSO.IsAncestorOf(other, joined) || FactionSO.IsAncestorOf(joined, other)) continue;
+                if (!_catalog.IsExclusive(joined, other, GuardedRead) || IsJoinChainClosed(other)) continue;
+                GetOrCreate(other).joinChainClosed = true;
+                Log($"'{other.name}' join chain closed (exclusive with '{joined.name}')");
+                closed.Add(other);
+            }
+            return closed;
         }
     }
 }

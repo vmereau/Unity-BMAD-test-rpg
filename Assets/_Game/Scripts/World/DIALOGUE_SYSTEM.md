@@ -44,6 +44,12 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
   recorded in `ApplyChoice` right after `dialogueFact` (so on `SelectChoice` and `CompleteGiveChoice`, never on a
   refused choice). An empty / Missing slot is skipped with a warning. Teaching choices inherit the field but don't
   apply it (nor their `dialogueFact`).
+- `ChoiceOption.factionActs` (spec-faction-3-authoring-surface): join / leave / grant a rank / set a standing, applied
+  in order, all or nothing (`PlayerFactionState.TryApply`, `Scripts/Factions/CLAUDE.md`). `CanApplyFactionActs` is checked
+  first in `SelectChoice` and `CompleteGiveChoice` (before item and gold): refused → the choice applies nothing (no item,
+  gold, seen, fact or signal). `DialogueUI` shows it **disabled** (no line). The acts run first in `ApplyChoice`, so the
+  choice's facts / quests already see the new state. No `WorldStateManager` = refused. Teaching choices ignore them. Gate
+  binding acts with memory conditions (faction facts) so the refusal stays a safety net.
 
 ---
 

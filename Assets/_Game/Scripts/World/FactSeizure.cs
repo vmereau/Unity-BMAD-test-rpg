@@ -105,7 +105,7 @@ namespace Game.World
         {
             if (!_started) return;
             for (int i = 0; i < _facts.Length; i++)
-                if (_facts[i] != null && data.key == _facts[i].ToString())
+                if (FactKeys.Matches(_facts[i], data.key))
                 {
                     // The seizure lands on the next Update: refuse saves until then (autosave / F5 in this frame).
                     if (data.value && !_blockingSave)

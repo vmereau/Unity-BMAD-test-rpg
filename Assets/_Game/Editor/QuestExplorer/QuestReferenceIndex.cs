@@ -46,6 +46,8 @@ namespace Game.Editor.QuestExplorer
         private readonly List<PocketBinding> _pockets = new List<PocketBinding>();
         private readonly Dictionary<Game.Inventory.ItemSO, List<string>> _doorKeys = new Dictionary<Game.Inventory.ItemSO, List<string>>();
         private readonly Dictionary<Game.Inventory.ItemSO, List<ItemFactFeed>> _itemFeeds = new Dictionary<Game.Inventory.ItemSO, List<ItemFactFeed>>();
+        private readonly List<FactionActBinding> _factionActs = new List<FactionActBinding>();
+        private readonly Game.Factions.FactionCatalogSO _factionCatalog;
 
         public IReadOnlyList<QuestSO> Quests => _quests;
         public IReadOnlyList<Fact> AllFacts => _allFacts;
@@ -53,6 +55,10 @@ namespace Game.Editor.QuestExplorer
         public IReadOnlyList<NPCMemoryEntrySO> AllMemories => _allMemories;
         /// <summary>Every <c>PickpocketPockets</c> entry found (loaded scenes + prefabs), for V26.</summary>
         public IReadOnlyList<PocketBinding> Pockets => _pockets;
+        /// <summary>Every faction act on a dialogue choice (teaching choices excluded) or a reward, for V28.</summary>
+        public IReadOnlyList<FactionActBinding> FactionActs => _factionActs;
+        /// <summary>The faction catalog found by the collector, or null.</summary>
+        public Game.Factions.FactionCatalogSO FactionCatalog => _factionCatalog;
 
         private QuestReferenceIndex(IndexSources s)
         {
@@ -60,6 +66,7 @@ namespace Game.Editor.QuestExplorer
             _allFacts = NonNull(s.AllFacts);
             _eventsManagerQuests = s.EventsManagerQuests ?? new HashSet<QuestSO>();
             _questLogQuests = s.QuestLogQuests ?? new HashSet<QuestSO>();
+            _factionCatalog = s.FactionCatalog;
         }
 
         public static QuestReferenceIndex Build(IndexSources s)
@@ -71,6 +78,8 @@ namespace Game.Editor.QuestExplorer
             index.MapKilledSetters(s.KilledBindings, s.ClosedSceneRefs);
             index.MapRecipeSetters(s.Recipes);
             index.MapComputedFactSetters(s.AllFacts, s.Recipes);
+            index.MapRewardActs(s.Rewards);
+            index.MapFactionFactSetters();
             if (s.AssetFactSetters != null)
                 foreach (var link in s.AssetFactSetters)
                     if (link != null && link.Fact != null) AddLink(index._setters, link);
@@ -360,6 +369,14 @@ namespace Game.Editor.QuestExplorer
                             Fact = option.dialogueFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.ChoiceOption,
                             Owner = node, Npc = owner?.npc, Memory = owner?.memory, Label = label
                         });
+                    // Faction acts: applied by DialogueSystem.ApplyChoice; teaching choices never apply them.
+                    if (option.factionActs != null && !(node is TeachChoiceDialogueNode))
+                        foreach (var act in option.factionActs)
+                            _factionActs.Add(new FactionActBinding
+                            {
+                                Act = act, Source = FactLinkSource.FactionChoiceAct, Owner = node,
+                                Npc = owner?.npc, Memory = owner?.memory, Label = $"{label} › {act}"
+                            });
                     // extraFacts: recorded with dialogueFact by DialogueSystem.ApplyChoice, so the same choice sets them,
                     // once each. Teaching choices never apply them (ApplyTeachChoice), so they set nothing there.
                     if (option.extraFacts == null || node is TeachChoiceDialogueNode) continue;
@@ -612,6 +629,49 @@ namespace Game.Editor.QuestExplorer
                             Owner = recipe, Label = $"Recipe {recipe.name} (first cooked / forged)"
                         });
                     }
+            }
+        }
+
+        private void MapRewardActs(PlayerRewardSO[] rewards)
+        {
+            if (rewards == null) return;
+            foreach (var reward in rewards)
+            {
+                if (reward == null || reward.FactionActs == null) continue;
+                foreach (var act in reward.FactionActs)
+                    _factionActs.Add(new FactionActBinding
+                    {
+                        Act = act, Source = FactLinkSource.FactionRewardAct, Owner = reward,
+                        Label = $"Reward {reward.name} › {act}"
+                    });
+            }
+        }
+
+        /// <summary>
+        /// A faction fact is "set" by every act on its faction, and by a Leave of one of its parents (the leave cascades to
+        /// held sub-factions). Effects on other factions (derived shunning, a closed join chain) aren't listed.
+        /// </summary>
+        private void MapFactionFactSetters()
+        {
+            if (_factionActs.Count == 0) return;
+            foreach (var fact in _allFacts)
+            {
+                if (!(fact is FactionFact factionFact) || factionFact.Faction == null) continue;
+                var owners = new HashSet<UnityEngine.Object>(); // several acts of one choice / reward = one setter
+                foreach (var binding in _factionActs)
+                {
+                    var act = binding.Act;
+                    if (act == null || act.faction == null) continue;
+                    bool targets = act.faction == factionFact.Faction ||
+                                   (act.kind == Game.Factions.FactionActKind.Leave &&
+                                    Game.Factions.FactionSO.IsAncestorOf(act.faction, factionFact.Faction));
+                    if (!targets || !owners.Add(binding.Owner)) continue;
+                    AddLink(_setters, new FactLink
+                    {
+                        Fact = fact, Kind = FactLinkKind.Setter, Source = binding.Source, Owner = binding.Owner,
+                        Npc = binding.Npc, Memory = binding.Memory, Label = binding.Label
+                    });
+                }
             }
         }
 

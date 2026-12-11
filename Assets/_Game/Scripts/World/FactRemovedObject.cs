@@ -106,10 +106,10 @@ namespace Game.World
 
         private bool IsWatched(string key)
         {
-            if (key == _fact.ToString()) return true;
+            if (FactKeys.Matches(_fact, key)) return true;
             if (_anyOfFacts == null) return false;
             for (int i = 0; i < _anyOfFacts.Length; i++)
-                if (_anyOfFacts[i] != null && key == _anyOfFacts[i].ToString()) return true;
+                if (FactKeys.Matches(_anyOfFacts[i], key)) return true;
             return false;
         }
 

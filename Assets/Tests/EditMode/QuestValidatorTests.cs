@@ -1103,5 +1103,110 @@ namespace Tests.EditMode
             Assert.AreEqual(FactLinkSource.Pickpocket, setter.Source);
             StringAssert.Contains("Guard", setter.Label);
         }
+
+        // ── Faction authoring (spec-faction-3-authoring-surface) ─────────────────
+
+        private Game.Factions.FactionSO Faction(string id)
+        {
+            var f = Make<Game.Factions.FactionSO>("Faction_" + id).InitPlayerFactionForTest(id,
+                new List<Game.Factions.FactionRank> { new Game.Factions.FactionRank { rankId = "r1", title = "r1" } });
+            return f;
+        }
+
+        private Game.Factions.FactionSO ListedFaction(string id)
+        {
+            var f = Faction(id);
+            _sources.FactionCatalog = Make<Game.Factions.FactionCatalogSO>().Init(new List<Game.Factions.FactionSO> { f });
+            return f;
+        }
+
+        private static void SetRewardActs(PlayerRewardSO reward, params Game.Factions.FactionAct[] acts) =>
+            typeof(PlayerRewardSO).GetField("_factionActs", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .SetValue(reward, new List<Game.Factions.FactionAct>(acts));
+
+        [Test]
+        public void V29_TaggedQuestOfferNotInvalidatedByFailed_IsWarning()
+        {
+            _quest.joinChainOf = ListedFaction("gang");
+            var issue = Single(Validate(), "V29", IssueSeverity.Warning);
+            Assert.AreSame(_offer, issue.Context);
+        }
+
+        [Test]
+        public void V29_OfferInvalidatedByFailed_IsFine_AndNoV22()
+        {
+            _quest.joinChainOf = ListedFaction("gang");
+            _quest.joinChainClosedEntry = "You joined their rivals.";
+            _offer.invalidationConditions = new Fact[] { MakeQuestFact(QuestState.IsFailed) };
+            var issues = Validate();
+            Assert.IsFalse(issues.Any(i => i.Rule == "V29" || i.Rule == "V22"), string.Join(" | ", issues));
+        }
+
+        [Test]
+        public void V29_TaggedQuestWithoutClosedEntry_IsInfo()
+        {
+            _quest.joinChainOf = ListedFaction("gang");
+            StringAssert.Contains("no closed-chain entry", Single(Validate(), "V29", IssueSeverity.Info).Message);
+        }
+
+        [Test]
+        public void V22_TaggedQuest_FailedFactRead_IsFine()
+        {
+            _quest.joinChainOf = ListedFaction("gang");
+            MemoryUnlockedBy(MakeQuestFact(QuestState.IsFailed));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V22"));
+        }
+
+        [Test]
+        public void V19_FactionRankFactAboveLadder_IsError()
+        {
+            var rank = Make<FactionRankFact>("FactionRankFact_Gang_5").Init(ListedFaction("gang"), 5);
+            _quest.steps[0].parts.Add(Part(rank));
+            StringAssert.Contains("ranks go to 1", Single(Validate(), "V19", IssueSeverity.Error).Message);
+        }
+
+        [Test]
+        public void V28_BadActsFactsAndTags_AreErrors()
+        {
+            var listed = ListedFaction("company");
+            var outside = Faction("gang");
+            var reward = Reward(RewardFactType.Quest, "_questFact", MakeQuestFact(QuestState.IsCompleted));
+            SetRewardActs(reward,
+                new Game.Factions.FactionAct(Game.Factions.FactionActKind.Join, listed, "nope"),
+                new Game.Factions.FactionAct(Game.Factions.FactionActKind.Join, listed));
+            var outsideFact = Make<FactionMemberFact>("FactionMemberFact_Gang").Init(outside);
+            _sources.AllFacts = _sources.AllFacts.Append(outsideFact).ToArray();
+            _quest.joinChainOf = outside;
+
+            var issues = QuestValidator.ValidateFactions(QuestReferenceIndex.Build(_sources));
+            Assert.AreEqual(3, issues.Count(i => i.Rule == "V28" && i.Severity == IssueSeverity.Error), string.Join(" | ", issues));
+            Assert.IsTrue(issues.Any(i => i.Message.Contains("nope")));
+        }
+
+        [Test]
+        public void FactionActs_AreSettersOfFactsOnTheirFaction()
+        {
+            var faction = ListedFaction("company");
+            var other = Faction("gang");
+            var member = Make<FactionMemberFact>("FactionMemberFact_Company").Init(faction);
+            var otherFact = Make<FactionMemberFact>("FactionMemberFact_Gang").Init(other);
+            _sources.AllFacts = _sources.AllFacts.Append(member).Append(otherFact).ToArray();
+
+            var node = Make<ChoiceDialogueNode>("Choice_Join");
+            node.choices = new[]
+            {
+                new ChoiceOption { text = "I'll join", factionActs = new[] { new Game.Factions.FactionAct(Game.Factions.FactionActKind.Join, faction) } }
+            };
+            _sources.DialogueNodes = new DialogueNode[] { node };
+            var reward = Reward(RewardFactType.Quest, "_questFact", MakeQuestFact(QuestState.IsCompleted));
+            SetRewardActs(reward, new Game.Factions.FactionAct(Game.Factions.FactionActKind.SetRank, faction, "r1"));
+
+            var index = QuestReferenceIndex.Build(_sources);
+            var setters = index.GetSetters(member);
+            Assert.IsTrue(setters.Any(l => l.Source == FactLinkSource.FactionChoiceAct && l.Owner == node));
+            Assert.IsTrue(setters.Any(l => l.Source == FactLinkSource.FactionRewardAct && l.Owner == reward));
+            Assert.IsEmpty(index.GetSetters(otherFact));
+            Assert.AreEqual(2, index.FactionActs.Count);
+        }
     }
 }

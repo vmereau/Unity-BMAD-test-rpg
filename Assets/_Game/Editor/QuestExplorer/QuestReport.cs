@@ -16,7 +16,7 @@ namespace Game.Editor.QuestExplorer
     public static class QuestReport
     {
         public const string USAGE =
-            "Targets: 'list' (all quests), 'audit' (every quest + every NPC memory + pickpocket entries), a quest (questId, asset name " +
+            "Targets: 'list' (all quests), 'audit' (every quest + every NPC memory + pickpocket entries + faction acts / facts), a quest (questId, asset name " +
             "or title), a fact asset name, or a memory asset name. Case-insensitive.";
 
         /// <summary>Collects the project data (AssetDatabase, loaded scenes, prefabs) and reports on <paramref name="target"/>.</summary>
@@ -58,7 +58,7 @@ namespace Game.Editor.QuestExplorer
         }
 
         /// <summary>Every quest's issues, then V14–V17 over every memory (including ones tied to no quest), then V26 over
-        /// every pickpocket entry.</summary>
+        /// every pickpocket entry, then V28 over every faction act / fact.</summary>
         public static string Audit(QuestReferenceIndex index)
         {
             var sb = new StringBuilder();
@@ -88,6 +88,11 @@ namespace Game.Editor.QuestExplorer
                                        $"in loaded scenes and prefabs ({pocketIssues.Count} issue(s))");
             AppendPockets(sb, index);
             AppendIssues(sb, pocketIssues);
+            var factionIssues = QuestValidator.ValidateFactions(index);
+            errors += Count(factionIssues, IssueSeverity.Error);
+            sb.AppendLine().AppendLine($"## Faction acts and facts — {index.FactionActs.Count} act(s) " +
+                                       $"({factionIssues.Count} issue(s))");
+            AppendIssues(sb, factionIssues);
             sb.AppendLine().AppendLine($"**Total:** {errors} error(s), {warnings} warning(s), {infos} info. " +
                                        "Quest sections may repeat memory issues listed again in the memory section.");
             return sb.ToString();
@@ -117,6 +122,9 @@ namespace Game.Editor.QuestExplorer
             sb.AppendLine($"# Quest: {QuestReferenceIndex.QuestDisplayName(quest)} ({quest.name})");
             sb.AppendLine($"questId: `{quest.questId}` · QuestEventsManager: {YesNo(index.IsInEventsManager(quest))} · " +
                           $"QuestLogUI: {YesNo(index.IsInQuestLog(quest))}");
+            if (quest.joinChainOf != null)
+                sb.AppendLine($"Join chain of **{quest.joinChainOf.name}** — fails once an exclusive join closes it" +
+                              (string.IsNullOrEmpty(quest.joinChainClosedEntry) ? " (no failure text)" : $": \"{OneLine(quest.joinChainClosedEntry)}\""));
             if (!string.IsNullOrEmpty(quest.description)) sb.AppendLine().AppendLine($"> {OneLine(quest.description)}");
 
             sb.AppendLine().AppendLine("## Issues");

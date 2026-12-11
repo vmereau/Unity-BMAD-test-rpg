@@ -50,6 +50,7 @@ namespace Game.Editor.QuestExplorer
                 AllFacts = LoadAll<Fact>("t:Fact")
             };
             s.QuestFacts = s.AllFacts.OfType<QuestFact>().ToArray();
+            s.FactionCatalog = LoadAll<Game.Factions.FactionCatalogSO>("t:FactionCatalogSO").FirstOrDefault();
 
             var loadedScenePaths = CollectLoadedScenes(s.KilledBindings);
             for (int i = 0; i < SceneManager.sceneCount; i++)

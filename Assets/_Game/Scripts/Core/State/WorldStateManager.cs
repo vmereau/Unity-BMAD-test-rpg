@@ -43,7 +43,15 @@ namespace Game.Core
         /// first use, so it also exists when <c>Awake</c> never ran (EditMode tests adding the component).
         /// </summary>
         public PlayerFactionState Factions =>
-            _factions ??= new PlayerFactionState(_factionCatalog, GetFact, faction => _onPlayerFactionChanged?.Raise(faction));
+            _factions ??= new PlayerFactionState(_factionCatalog, GetFact, HandleFactionChanged);
+
+        // Every faction change also reaches fact readers (quest parts, quest log, talk openers) through OnFactChanged,
+        // keyed per faction (FactionFact.KeyFor): the computed faction facts have no stored key of their own.
+        private void HandleFactionChanged(FactionSO faction)
+        {
+            _onPlayerFactionChanged?.Raise(faction);
+            _onFactChanged?.Raise(new FactData(FactionFact.KeyFor(faction), true));
+        }
 
         private readonly Dictionary<string, bool> _worldFacts = new Dictionary<string, bool>();
         /// <summary>Times each recipe was cooked, keyed by its <see cref="RecipeFact"/> key. Kept apart so facts stay bool-only.</summary>
@@ -133,6 +141,7 @@ namespace Game.Core
                 NpcLacksItemFact nf => nf.IsTrueNow(),
                 MealEatenFact mf => mf.Meal != null && IsMealBonusClaimed(mf.Meal),
                 CraftedFact cf => GetRecipeCraftCount(cf.Recipe) > 0,
+                FactionFact ff => ff.Evaluate(Factions),
                 _             => _worldFacts.TryGetValue(fact.ToString(), out var v) && v
             };
             return result;
@@ -148,9 +157,9 @@ namespace Game.Core
         public void SetFact(Fact fact, bool value)
         {
             if (fact == null) { GameLog.Warn(TAG, "SetFact called with null fact"); return; }
-            if (fact is MealEatenFact || fact is CraftedFact || fact is NpcLacksItemFact)
+            if (fact is MealEatenFact || fact is CraftedFact || fact is NpcLacksItemFact || fact is FactionFact)
             {
-                GameLog.Warn(TAG, $"SetFact called with computed fact '{fact.name}' — it can't be written (eat the meal / cook the recipe / take the NPC's item)");
+                GameLog.Warn(TAG, $"SetFact called with computed fact '{fact.name}' — it can't be written (eat the meal / cook the recipe / take the NPC's item / a faction act)");
                 return;
             }
             

@@ -15,6 +15,7 @@ namespace Game.Core
         Meal,
         Knockout,
         Crafted,
-        Ration
+        Ration,
+        Faction
     }
 }

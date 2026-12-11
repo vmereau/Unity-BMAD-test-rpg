@@ -12,7 +12,7 @@ namespace Game.Editor.Mcp
     /// </summary>
     [McpForUnityTool("quest_report",
         Description = "Quest Explorer data as Markdown: quests, their parts and facts, who sets/reads each fact, " +
-                      "involved NPC memories, gated choices and validator issues (V1-V26, V26 = pickpocket consequences in audit). " + QuestReport.USAGE)]
+                      "involved NPC memories, gated choices and validator issues (V1-V29; audit adds V26 pickpocket consequences and V28 faction acts / facts). " + QuestReport.USAGE)]
     public static class QuestReportTool
     {
         public class Parameters

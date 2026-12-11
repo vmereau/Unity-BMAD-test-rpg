@@ -131,14 +131,18 @@ namespace Game.UI
             }
         }
 
-        private static bool IsInTab(QuestSO quest, QuestTab tab)
+        /// <summary>
+        /// Tab filter. A join-chain quest failed by a closed chain before it started is never listed (its offer just
+        /// closes, spec-faction-3-authoring-surface).
+        /// </summary>
+        public static bool IsInTab(QuestSO quest, QuestTab tab)
         {
             if (quest == null) return false;
             return tab switch
             {
                 QuestTab.Started   => quest.IsStarted && !quest.IsCompleted && !quest.IsFailed,
                 QuestTab.Completed => quest.IsCompleted,
-                QuestTab.Failed    => quest.IsFailed,
+                QuestTab.Failed    => quest.IsFailed && (quest.IsStarted || !quest.IsJoinChainClosed),
                 _                  => false
             };
         }

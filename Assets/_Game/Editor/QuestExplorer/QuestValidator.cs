@@ -17,7 +17,7 @@ namespace Game.Editor.QuestExplorer
         public UnityEngine.Object Context;
         /// <summary>Part / step row to scroll to when the issue is clicked. May be null.</summary>
         public QuestPartLocation? Location;
-        /// <summary>Rule id (V1..V27) — for tests and tooling.</summary>
+        /// <summary>Rule id (V1..V29) — for tests and tooling.</summary>
         public string Rule;
 
         public override string ToString() => $"{Severity} {Rule}: {Message}";
@@ -52,6 +52,7 @@ namespace Game.Editor.QuestExplorer
             ValidateOutcomes(quest, index, issues);
             ValidateProgressLabels(quest, issues);
             ValidatePullOnlyParts(quest, issues);
+            ValidateJoinChain(quest, index, issues);
 
             return issues.OrderBy(i => (int)i.Severity).ToList(); // OrderBy is stable
         }
@@ -367,7 +368,8 @@ namespace Game.Editor.QuestExplorer
         private static void ValidateOutcomes(QuestSO quest, QuestReferenceIndex index, List<ValidationIssue> issues)
         {
             int completedCount = quest.completedParts?.Where(p => p.fact != null).Select(p => p.fact).Distinct().Count() ?? 0;
-            bool hasFailedParts = quest.failedParts?.Any(p => p.fact != null) ?? false;
+            // A join-chain tag fails the quest too, once an exclusive join closes the chain (spec-faction-3).
+            bool hasFailedParts = (quest.failedParts?.Any(p => p.fact != null) ?? false) || quest.joinChainOf != null;
 
             foreach (var qf in index.GetQuestFactsTargeting(quest))
             {
@@ -503,8 +505,77 @@ namespace Game.Editor.QuestExplorer
             MealEatenFact meal => MealEatenFact.Problem(meal.Meal),
             CraftedFact crafted => CraftedFact.Problem(crafted.Recipe),
             NpcLacksItemFact lacks => NpcLacksItemFact.Problem(lacks.Npc, lacks.Item),
+            FactionFact faction => faction.Problem(),
             _ => null
         };
+
+        // V29 — a join-chain-tagged quest (QuestSO.joinChainOf) counts as failed once its chain closes, started or not.
+        // Its offer must close too: every memory whose dialogue sets the start fact needs the quest's IsFailed QuestFact
+        // among its invalidations, or the offer stays and a later start shows the quest failed at once.
+        private static void ValidateJoinChain(QuestSO quest, QuestReferenceIndex index, List<ValidationIssue> issues)
+        {
+            if (quest.joinChainOf == null) return;
+            if (string.IsNullOrWhiteSpace(quest.joinChainClosedEntry))
+                Add(issues, "V29", IssueSeverity.Info,
+                    $"Join-chain quest has no closed-chain entry — once {quest.joinChainOf.name}'s chain closes, the log shows it failed with no reason",
+                    quest, null);
+            if (quest.startPart.fact == null) return;
+            var failedFacts = index.GetQuestFactsTargeting(quest)
+                .Where(qf => qf != null && !qf.IsStepState && qf.QuestState == QuestState.IsFailed).ToList();
+            var offerMemories = index.GetSetters(quest.startPart.fact)
+                .Where(l => l.Memory != null &&
+                            (l.Source == FactLinkSource.StartDialogueNode || l.Source == FactLinkSource.ChoiceOption))
+                .Select(l => l.Memory).Distinct();
+            foreach (var memory in offerMemories)
+            {
+                var invalidations = memory.invalidationConditions ?? System.Array.Empty<Fact>();
+                if (failedFacts.Any(qf => System.Array.IndexOf(invalidations, qf) >= 0)) continue;
+                Add(issues, "V29", IssueSeverity.Warning,
+                    $"'{memory.name}' offers this {quest.joinChainOf.name} join-chain quest but isn't invalidated by its IsFailed " +
+                    "QuestFact — the offer stays after the chain closes" +
+                    (failedFacts.Count == 0 ? " (create the IsFailed QuestFact)" : ""),
+                    memory, QuestPartLocation.Start);
+            }
+        }
+
+        /// <summary>
+        /// V28 (Error, audit) over every faction act, every faction fact and every join-chain tag in the index
+        /// (spec-faction-3-authoring-surface): no faction, a faction outside the faction catalog, an unknown rank or a
+        /// standing that can't be set — the act is always refused / the fact never true.
+        /// </summary>
+        public static List<ValidationIssue> ValidateFactions(QuestReferenceIndex index)
+        {
+            var issues = new List<ValidationIssue>();
+            if (index == null) return issues;
+            var catalog = index.FactionCatalog;
+            foreach (var binding in index.FactionActs)
+            {
+                string problem = Game.Factions.FactionAct.Problem(binding.Act, catalog);
+                if (problem != null)
+                    Add(issues, "V28", IssueSeverity.Error, $"{binding.Label}: the act {problem} — always refused", binding.Owner, null);
+            }
+            foreach (var fact in index.AllFacts.OfType<FactionFact>())
+            {
+                // Only the faction itself: a rank / standing set that can never be true is V19 where the fact is read.
+                string problem = fact.Faction == null ? "names no faction — always false" : OutsideCatalog(fact.Faction, catalog);
+                if (problem != null) Add(issues, "V28", IssueSeverity.Error, $"'{fact.name}' {problem}", fact, null);
+            }
+            foreach (var quest in index.Quests)
+            {
+                string problem = quest != null ? OutsideCatalog(quest.joinChainOf, catalog) : null;
+                if (problem != null)
+                    Add(issues, "V28", IssueSeverity.Error, $"Quest '{quest.name}' join-chain tag: {problem}", quest, null);
+            }
+            return issues;
+        }
+
+        private static string OutsideCatalog(Game.Factions.FactionSO faction, Game.Factions.FactionCatalogSO catalog)
+        {
+            if (faction == null || catalog == null) return null;
+            return catalog.FindById(faction.FactionId) == faction
+                ? null
+                : $"names '{faction.name}', which is not in the faction catalog — never changes";
+        }
 
         /// <summary>Why an <see cref="ElapsedFact"/> is misconfigured, or null when it is fine.</summary>
         public static string ElapsedFactProblem(ElapsedFact fact)

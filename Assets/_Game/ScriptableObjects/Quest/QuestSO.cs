@@ -66,6 +66,16 @@ namespace Game.Quest
         [Tooltip("When ANY part's fact is true, the quest is considered failed. Empty = never failed.")]
         public List<QuestPart> failedParts = new List<QuestPart>();
 
+        [Header("Faction join chain")]
+        [Tooltip("Set when this quest leads to joining this faction (spec-faction-3-authoring-surface). Joining a faction " +
+                 "exclusive with it closes the chain: the quest then counts as failed (completion still wins). Hide its offer " +
+                 "with its IsFailed QuestFact in the offering memory's invalidations (validator V29).")]
+        public Game.Factions.FactionSO joinChainOf;
+
+        [Tooltip("Quest log text shown when the quest failed because its join chain closed.")]
+        [TextArea(1, 3)]
+        public string joinChainClosedEntry;
+
         [Header("Quest Steps")]
         [Tooltip("Optional sub-goals. Each step is completed when all its parts' facts are true.")]
         public List<QuestStep> steps = new List<QuestStep>();
@@ -100,15 +110,25 @@ namespace Game.Quest
         }
 
         /// <summary>
-        /// True if any failedParts' fact is true and the quest is not completed (completion wins, e.g. the
-        /// giver dying after the report). Returns false if list is empty.
+        /// True when the quest is tagged as a faction's join chain (<see cref="joinChainOf"/>) and an exclusive join
+        /// closed that chain (<see cref="Game.Factions.PlayerFactionState.IsJoinChainClosed"/>). Started or not.
+        /// </summary>
+        public bool IsJoinChainClosed =>
+            joinChainOf != null && WorldStateManager.Instance != null &&
+            WorldStateManager.Instance.Factions.IsJoinChainClosed(joinChainOf);
+
+        /// <summary>
+        /// True if any failedParts' fact is true, or its join chain is closed, and the quest is not completed
+        /// (completion wins, e.g. the giver dying after the report). False with no failed part and no closed chain.
         /// </summary>
         public bool IsFailed
         {
             get
             {
-                if (failedParts == null || WorldStateManager.Instance == null) return false;
+                if (WorldStateManager.Instance == null) return false;
                 if (IsCompleted) return false;
+                if (IsJoinChainClosed) return true;
+                if (failedParts == null) return false;
                 foreach (var p in failedParts)
                     if (p.fact != null && WorldStateManager.Instance.GetFact(p.fact)) return true;
                 return false;

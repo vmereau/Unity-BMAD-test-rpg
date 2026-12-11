@@ -37,6 +37,13 @@ namespace Game.Dialogue
         [Tooltip("Raised on OnDialogueSignal when this choice is picked (after the gold is paid), for gameplay systems " +
                  "reacting to the answer. Null = none.")]
         public DialogueSignalSO signal;
+        [Tooltip("Faction acts this answer performs (join / leave / grant a rank / set a standing), in order, all or " +
+                 "nothing (spec-faction-3-authoring-surface). The button is disabled while any act would be refused, and " +
+                 "then nothing of the choice applies. Gate the choice with memory conditions so a refusal stays a safety " +
+                 "net. Not applied on teaching choices.")]
+        public Game.Factions.FactionAct[] factionActs = System.Array.Empty<Game.Factions.FactionAct>();
+
+        public bool HasFactionActs => factionActs != null && factionActs.Length > 0;
     }
 
     [CreateAssetMenu(menuName = "Game/Dialogue/Choice Node", fileName = "Choice_")]

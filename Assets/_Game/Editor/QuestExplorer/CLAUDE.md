@@ -28,7 +28,7 @@ QuestReferenceIndex.Build()     pure: Fact → setters / readers, dialogue node 
         │                        choices (MemoryGateLink), memory ownership, quest → involved memories
         │                        (reads / sets quest facts), static EvaluateMemory. UI-agnostic
         ▼                        (reuse it for a future graph view)
-QuestValidator.Validate()       pure rules V1–V25, V27 (+ V26: ValidatePockets) → ValidationIssue (sorted Error → Warning → Info).
+QuestValidator.Validate()       pure rules V1–V25, V27, V29 (+ V26: ValidatePockets, V28: ValidateFactions) → ValidationIssue (sorted Error → Warning → Info).
                                 V14–V17 are memory rules, scoped to memories involved in the quest;
                                 V20–V24 are outcome-logic rules (ValidateOutcomes);
                                 V26 is global (ValidatePockets), like ValidateAllMemories
@@ -143,6 +143,18 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   report prints it in the step header (`· progress "…"`). Known: HiddenStash's optional step (hint + taken).
 - A choice's `extraFacts` are indexed as `ChoiceOption` setters with the same owner / NPC / memory / label as its
   `dialogueFact` (a slot repeating `dialogueFact` is not a second setter), so V3 / V23 count them like it.
+- **Faction authoring** (spec-faction-3-authoring-surface): every `ChoiceOption.factionActs` entry (not on teaching choices)
+  and `PlayerRewardSO` faction act is collected as a `FactionActBinding` (`index.FactionActs`) and listed as a setter of
+  every faction fact (`FactionMemberFact` / `FactionRankFact` / `FactionStandingFact`) on its faction — tags `[Faction act]`
+  (`FactionChoiceAct`) / `[Reward act]` (`FactionRewardAct`); a Leave also sets its sub-factions' facts. Effects on other
+  factions (derived shunning, a closed join chain) are not listed. **V19** covers faction facts that can never be true (no
+  faction / id, `minRank` < 1 or above the ladder, empty standing set). **V28** (Error, audit, `ValidateFactions`): an act
+  that is always refused (no faction, a faction outside `IndexSources.FactionCatalog`, unknown rank, a non-settable
+  standing), a faction fact or a `joinChainOf` tag on a faction outside the catalog. **V29** (Warning, per quest): a
+  `joinChainOf` quest whose offering memory (sets the start fact through its dialogue) lacks the quest's IsFailed
+  `QuestFact` among its invalidations (Info when it has no `joinChainClosedEntry`). Several acts of one choice / reward on the
+  same faction make one setter. **V22** treats a tagged quest as having failed parts. The report prints the tag
+  under the quest header.
 - `ChoiceOption.requiredMemory` must be in the **owning NPC's** `memories` list (runtime checks only that
   NPC's active memories), or the choice never shows (V17).
 - Memory condition rows capture array indices: after an edit the row is disabled until the debounced

@@ -199,6 +199,8 @@ namespace Game.Progression
             if (_inventory != null)
                 ApplyItemRewards(reward);
 
+            ApplyFactionActs(reward);
+
             if (_playerStats != null)
             {
                 foreach (var statReward in reward.StatRewards)
@@ -207,6 +209,19 @@ namespace Game.Progression
                         _playerStats.UpgradeStat(statReward.statType, statReward.points);
                 }
             }
+        }
+
+        // All or nothing (spec-faction-3-authoring-surface): a refused list changes no faction record; the rest still pays.
+        private static void ApplyFactionActs(PlayerRewardSO reward)
+        {
+            if (reward.FactionActs == null || reward.FactionActs.Count == 0) return;
+            if (WorldStateManager.Instance == null)
+            {
+                GameLog.Warn(TAG, $"{reward.name}: faction acts not applied — no WorldStateManager");
+                return;
+            }
+            if (!WorldStateManager.Instance.Factions.TryApply(reward.FactionActs, out string reason))
+                GameLog.Warn(TAG, $"{reward.name}: faction acts refused, none applied — {reason}");
         }
 
         private void ApplyItemRewards(PlayerRewardSO reward)

@@ -151,6 +151,9 @@ namespace Game.UI
             else if (quest.IsFailed)
             {
                 var parts = QuestSO.GetActiveParts(quest.failedParts);
+                // Failed because an exclusive join closed its faction join chain (spec-faction-3-authoring-surface).
+                if (quest.IsJoinChainClosed && !string.IsNullOrEmpty(quest.joinChainClosedEntry))
+                    parts.Add(new QuestPart { entry = quest.joinChainClosedEntry });
                 if (parts.Count > 0)
                     SpawnBlock()?.BindSection(_failedSectionLabel, _failedColor, parts, showDivider: true);
             }

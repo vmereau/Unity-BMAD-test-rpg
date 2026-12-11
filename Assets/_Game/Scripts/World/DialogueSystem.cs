@@ -400,6 +400,12 @@ namespace Game.World
         public bool SelectChoice(ChoiceOption choice, ChoiceDialogueNode node = null)
         {
             if (choice == null) return false;
+            // Faction acts first: a refused act list applies nothing of the choice (no item, gold, fact or signal).
+            if (!CanApplyFactionActs(choice))
+            {
+                GameLog.Warn(TAG, $"Choice '{choice.text}': its faction acts would be refused — nothing applied");
+                return false;
+            }
             if (choice.requiredItem == null && choice.requiredCategory != GiveItemCategory.None)
                 return OpenGiveWindow(choice, node);
             // Item first: a missing item must not cost the player gold.
@@ -414,8 +420,7 @@ namespace Game.World
             // Item before gold (as CompleteGiveChoice): a failed hand-over must not cost the player gold. PayChoiceGold
             // can't fail after CanAffordGold.
             if (choice.goldCost > 0) PayChoiceGold(choice.goldCost);
-            ApplyChoice(choice, node);
-            return true;
+            return ApplyChoice(choice, node);
         }
 
         /// <summary>
@@ -434,11 +439,12 @@ namespace Game.World
                 GameLog.Warn(TAG, $"Choice '{choice.text}': {itemName} can't be given for {choice.requiredCategory}");
                 return false;
             }
+            if (!CanApplyFactionActs(choice)) return false;
             if (!CanAffordGold(choice.goldCost)) return false;
             // Item before gold: a failed hand-over must not cost the player gold (PayChoiceGold can't fail after the check).
             if (!GiveItemToNpc(item)) return false;
             if (choice.goldCost > 0) PayChoiceGold(choice.goldCost);
-            ApplyChoice(choice, node);
+            if (!ApplyChoice(choice, node)) return false;
             if (choice.nextNode == null && IsOpen && _dialogueUI != null)
                 _dialogueUI.RestoreTopics();
             return true;
@@ -465,8 +471,23 @@ namespace Game.World
         }
 
         // Shared tail of a picked choice: seen state, dialogueFact, extraFacts, signal, then the next node (or topic completion).
-        private void ApplyChoice(ChoiceOption choice, ChoiceDialogueNode node)
+        private bool ApplyChoice(ChoiceOption choice, ChoiceDialogueNode node)
         {
+            // Checked by every entry point just before (same frame); acts first, so facts and quests reading the faction
+            // state see it already changed.
+            // The item / gold hand-over ran in between: if something it triggered made the acts refusable, the rest of the
+            // choice (seen, facts, signal, next node) is not applied either.
+            if (choice.HasFactionActs)
+            {
+                string actReason = "no WorldStateManager";
+                if (WorldStateManager.Instance == null
+                    || !WorldStateManager.Instance.Factions.TryApply(choice.factionActs, out actReason))
+                {
+                    GameLog.Warn(TAG, $"Choice '{choice.text}': faction acts refused after the check — choice not applied ({actReason})");
+                    return false;
+                }
+            }
+
             if (node != null)
                 MarkSeen(node, node.ChoiceSeenId(choice));
 
@@ -490,6 +511,7 @@ namespace Game.World
                 AdvanceToNode(choice.nextNode);
             else
                 NotifyTopicCompleted();
+            return true;
         }
 
         // ChoiceOption.extraFacts: more facts the same answer establishes. An empty / Missing slot is skipped with a warning;
@@ -563,6 +585,18 @@ namespace Game.World
             }
             GameLog.Info(TAG, $"Player gave {item.itemName} to {_currentNPCName}");
             return true;
+        }
+
+        /// <summary>
+        /// True when <paramref name="choice"/> has no faction acts, or every one of them would apply now
+        /// (<see cref="Game.Factions.PlayerFactionState.CanApply"/>). No <c>WorldStateManager</c> = refused. DialogueUI
+        /// disables the button otherwise.
+        /// </summary>
+        public bool CanApplyFactionActs(ChoiceOption choice)
+        {
+            if (choice == null || !choice.HasFactionActs) return true;
+            // Quiet: DialogueUI asks for every choice on every redraw. No Core → refused.
+            return WorldStateManager.Instance != null && WorldStateManager.Instance.Factions.CanApply(choice.factionActs);
         }
 
         /// <summary>True when the player has at least <paramref name="amount"/> gold (a ChoiceOption.goldCost).</summary>
