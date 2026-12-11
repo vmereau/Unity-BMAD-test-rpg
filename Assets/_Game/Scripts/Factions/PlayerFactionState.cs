@@ -8,7 +8,8 @@ namespace Game.Factions
     /// The player's standings, memberships and ranks with every catalog faction (spec-faction-1-data-and-standing-core,
     /// faction-rules.md). Pure C#: owned by <c>WorldStateManager.Factions</c>, which passes its fact reader and raises
     /// <c>OnPlayerFactionChanged</c> from the changed callback. Stored per faction: base standing, earned-Shunned flag,
-    /// held rank. Derived shunning, effective standing and discovery are computed on every read, never stored.
+    /// held rank, and whether a standing revealed the faction (spec-faction-8). Derived shunning, effective standing and the
+    /// fact-based discovery are computed on every read, never stored.
     /// </summary>
     public class PlayerFactionState
     {
@@ -21,6 +22,9 @@ namespace Game.Factions
             public string rankId; // null = not a member
             public bool joinChainClosed; // an exclusive join closed this faction's join-chain quests (never reopens)
             public int unpaidMurders; // witnessed murders since the last fine (spec-faction-5): the fine grows with it
+            // An earned Shunned or an act-set Hostile revealed the faction (spec-faction-8): latched, so paying the fine
+            // never hides the card again.
+            public bool discoveredByStanding;
 
             public Record Clone() => (Record)MemberwiseClone();
         }
@@ -153,14 +157,22 @@ namespace Game.Factions
             return IsDerivedShunned(faction) ? FactionStanding.Shunned : earned;
         }
 
-        /// <summary>Known from the start, revealed by its fact, or joined (now or before: Former member).</summary>
+        /// <summary>
+        /// Known from the start, revealed by any of its reveal facts, joined (now or before: Former member), or revealed by
+        /// an earned Shunned / an act-set Hostile (spec-faction-8: a faction that shuns the player is never "? ? ?").
+        /// </summary>
         public bool IsDiscovered(FactionSO faction)
         {
             if (faction == null) return false;
             if (faction.KnownFromStart) return true;
-            if (_records.TryGetValue(faction, out var r) && (r.rankId != null || r.baseStanding == FactionStanding.FormerMember))
+            if (_records.TryGetValue(faction, out var r) &&
+                (r.rankId != null || r.baseStanding == FactionStanding.FormerMember || r.discoveredByStanding))
                 return true;
-            return faction.RevealFact != null && ReadFact(faction.RevealFact);
+            var reveal = faction.RevealFacts;
+            if (reveal == null) return false;
+            for (int i = 0; i < reveal.Count; i++)
+                if (reveal[i] != null && ReadFact(reveal[i])) return true;
+            return false;
         }
 
         /// <summary>The faction is discovered and the entry's unlock fact (if any) is true.</summary>
@@ -265,7 +277,11 @@ namespace Game.Factions
 
             if (_records.TryGetValue(faction, out var existing) && existing.baseStanding == standing) return true;
             if (existing == null && InitialOf(faction) == standing) return true;
-            GetOrCreate(faction).baseStanding = standing;
+            var changedRecord = GetOrCreate(faction);
+            changedRecord.baseStanding = standing;
+            // Only an act that makes a faction Hostile against its nature reveals it (built-in enmity never does).
+            if (standing == FactionStanding.Hostile && InitialOf(faction) != FactionStanding.Hostile)
+                changedRecord.discoveredByStanding = true;
             Log($"'{faction.name}' base standing → {standing}");
             Notify(faction);
             return true;
@@ -278,6 +294,7 @@ namespace Game.Factions
             if (IsEarnedShunned(faction) == shunned) return;
             var record = GetOrCreate(faction);
             record.earnedShunned = shunned;
+            if (shunned) record.discoveredByStanding = true;
             if (!shunned) record.unpaidMurders = 0; // nothing left to pay for
             Log($"'{faction.name}' earned Shunned → {shunned}");
             Notify(faction);
@@ -307,6 +324,7 @@ namespace Game.Factions
                 }
                 var record = GetOrCreate(faction);
                 record.earnedShunned = true;
+                record.discoveredByStanding = true;
                 record.unpaidMurders++;
                 Log($"'{faction.name}' witnessed a murder → earned Shunned, unpaid murders {record.unpaidMurders}");
                 shunning.Add(faction);
@@ -433,7 +451,8 @@ namespace Game.Factions
                     earnedShunned = pair.Value.earnedShunned,
                     rankId = pair.Value.rankId,
                     joinChainClosed = pair.Value.joinChainClosed,
-                    unpaidMurders = pair.Value.unpaidMurders
+                    unpaidMurders = pair.Value.unpaidMurders,
+                    discoveredByStanding = pair.Value.discoveredByStanding
                 });
             }
             return data;
@@ -464,6 +483,8 @@ namespace Game.Factions
                 var record = new Record
                 {
                     earnedShunned = saved.earnedShunned, joinChainClosed = saved.joinChainClosed, baseStanding = InitialOf(faction),
+                    // Older saves have no flag: a saved earned Shunned still reveals (the act-set Hostile case below).
+                    discoveredByStanding = saved.discoveredByStanding || saved.earnedShunned,
                     // Unpaid murders only count while earned-Shunned (paying clears both); older saves read 0.
                     unpaidMurders = saved.earnedShunned ? Math.Max(0, saved.unpaidMurders) : 0
                 };
@@ -473,6 +494,9 @@ namespace Game.Factions
                     record.baseStanding = parsed;
                 else
                     GameLog.Warn(TAG, $"Restore: '{faction.name}' has invalid base standing '{saved.baseStanding}' — using its initial standing");
+                // An older save's act-set Hostile (a base differing from the initial one) still reveals the faction.
+                if (record.baseStanding == FactionStanding.Hostile && InitialOf(faction) != FactionStanding.Hostile)
+                    record.discoveredByStanding = true;
 
                 if (!string.IsNullOrEmpty(saved.rankId))
                 {

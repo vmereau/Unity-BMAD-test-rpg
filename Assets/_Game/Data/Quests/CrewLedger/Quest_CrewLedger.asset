@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_CrewLedger
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: CrewLedger
+  title: Ink, Not Chalk
+  description: 'Brann keeps his men''s names in his ledger in ink, and everyone else''s in chalk. He offered to write mine in ink, and made sure I knew what it would close.'
+  startPart:
+    fact: {fileID: 11400000, guid: 3e87d550e0a04b2a9bf40b0b94fd6b20, type: 2}
+    entry: 'Brann offered to write my name in his ledger, in ink. Voss''s door would shut for good. The offer stands while he remembers my name.'
+  completedParts:
+  - fact: {fileID: 11400000, guid: 232d95ce991f45a390d23dd48efaee6a, type: 2}
+    entry: 'My name is in Brann''s ledger now. I''m a carrier for his crew, and the clothes that go with it are mine.'
+  failedParts:
+  - fact: {fileID: 11400000, guid: 99aa20bd89baf0e408d019125d85bdb2, type: 2}
+    entry: 'Brann is dead. Nobody is left to write my name in ink.'
+  - fact: {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
+    entry: 'I showed Voss the tunnel. Brann won''t have my name in his book now.'
+  - fact: {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
+    entry: 'I showed Voss the tunnel. Brann won''t have my name in his book now.'
+  - fact: {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+    entry: 'I told Brann I''m with the Warden. There''s no ink for me.'
+  joinChainOf: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
+  joinChainClosedEntry: 'I gave my word to the Company. Brann''s ledger is shut to me now.'
+  steps: []
+  notes: []

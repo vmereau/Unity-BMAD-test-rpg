@@ -14,4 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Factions.FactionCatalogSO
   _factions:
   - {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
-  _relations: []
+  - {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
+  _relations:
+  - factionA: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
+    factionB: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
+    exclusive:
+      _baseValue: 1
+      _fact: {fileID: 0}
+      _factTurnsOff: 0
+    aShunsBMembers:
+      _baseValue: 0
+      _fact: {fileID: 0}
+      _factTurnsOff: 0
+    bShunsAMembers:
+      _baseValue: 0
+      _fact: {fileID: 0}
+      _factTurnsOff: 0
+    hostile:
+      _baseValue: 0
+      _fact: {fileID: 0}
+      _factTurnsOff: 0

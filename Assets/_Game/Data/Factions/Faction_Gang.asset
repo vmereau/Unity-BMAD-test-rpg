@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 104458dea31e4414593470b8351653c2, type: 3}
+  m_Name: Faction_Gang
+  m_EditorClassIdentifier: Game::Game.Factions.FactionSO
+  factionName: Brann's Crew
+  _hostileFactions: []
+  _alliedFactions: []
+  _membersDefendEachOther: 0
+  _factionId: gang
+  _emblem: {fileID: 0}
+  _knownFromStart: 0
+  _revealFacts:
+  - {fileID: 11400000, guid: af01dfd565408fe4c8bb2cad6959d513, type: 2}
+  - {fileID: 11400000, guid: d9d05cc2f37133044b9c1b760ad4c836, type: 2}
+  - {fileID: 11400000, guid: 0f6517e2926a3a74584df5eca8ccb8ab, type: 2}
+  - {fileID: 11400000, guid: 0d0da8e6fa8ec1d44b891929f5dc5e61, type: 2}
+  _initialStanding: 2
+  _parentFaction: {fileID: 0}
+  _ranks:
+  - rankId: carrier
+    title: Carrier
+    previousRankId:
+    armor:
+    - {fileID: 11400000, guid: a3c0fe32e292478b83d1f02f089a05a1, type: 2}
+    stock: []
+    quests: []
+    trainers: []
+    areaIds: []
+  _lore:
+  - title: Brann's Crew
+    text: 'The men who answer to Brann: a few workers with leverage, a doorman, and whoever owes him. They don''t call themselves anything. The camp calls them Brann''s crew, quietly.'
+    unlockFact: {fileID: 0}
+  - title: The Gang House
+    text: 'A timber house on the lake shore, with its own short dock. The Company lets the crew keep a real roof. What the crew keeps under it is its own business.'
+    unlockFact: {fileID: 0}
+  - title: Carriers
+    text: 'The first name Brann writes in ink: someone who carries what he gives them, by night, and takes a share. A carrier who kills one of the crew is struck out, and no coin writes the name back.'
+    unlockFact: {fileID: 11400000, guid: 232d95ce991f45a390d23dd48efaee6a, type: 2}
+  _authorityNpc: {fileID: 11400000, guid: c1931e18067590344a7c4cbecaef29a8, type: 2}
+  _fineGold: 40
+  _fineGoldPerExtraMurder: 20
+  _brushOffBarks: {fileID: 11400000, guid: b9eab9914986419fae8ed43841f86ec0, type: 2}

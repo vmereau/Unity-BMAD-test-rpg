@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_StashOwner_Ledger
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 4b4d73847af979a4dba48ca11cb20990, type: 2}
+  - {fileID: 11400000, guid: ae37d2ab9dc5a01419173c898eff769d, type: 2}
+  - {fileID: 11400000, guid: 7f0c4f26149f3204f972fc0f10793409, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 232d95ce991f45a390d23dd48efaee6a, type: 2}
+  - {fileID: 11400000, guid: bc32faf74a12469d8abbe5fee8403f72, type: 2}
+  - {fileID: 11400000, guid: e12257c5c4714e19a4be41ef233dd2bf, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 21c2fe40a0b6450ebd6936d200648311, type: 2}

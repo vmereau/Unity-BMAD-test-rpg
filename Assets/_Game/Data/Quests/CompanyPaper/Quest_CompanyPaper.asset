@@ -28,6 +28,8 @@ MonoBehaviour:
     entry: I showed Voss the tunnel. Brann won't take anything from my hands now.
   - fact: {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
     entry: I told Brann I'm with the Warden. The errand is off.
+  - fact: {fileID: 11400000, guid: e12257c5c4714e19a4be41ef233dd2bf, type: 2}
+    entry: 'I joined the Company. Brann won''t take paper from a Company man''s hands.'
   - fact: {fileID: 11400000, guid: 99aa20bd89baf0e408d019125d85bdb2, type: 2}
     entry: Brann is dead. Nobody wants Osgar's paper now.
   steps: []

@@ -21,7 +21,7 @@ MonoBehaviour:
   _factionId: company
   _emblem: {fileID: 0}
   _knownFromStart: 1
-  _revealFact: {fileID: 0}
+  _revealFacts: []
   _initialStanding: 2
   _parentFaction: {fileID: 0}
   _ranks:

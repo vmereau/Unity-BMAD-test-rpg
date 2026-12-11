@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_StashOwner_Ledger
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: 'So. Ink, or chalk?'
+  nextNode: {fileID: 0}
+  _id: 1a44e4effb614cfeb331f841c7959b95
+  choices:
+  - text: 'Write it.'
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: e524b47c60d344a6aa17e5db4240c12f, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 3e87d550e0a04b2a9bf40b0b94fd6b20, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 232d95ce991f45a390d23dd48efaee6a, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs:
+    - kind: 0
+      faction: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
+      rankId: 
+      standing: 0
+  - text: 'Not yet.'
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: e122c466f3664ab4861d0c7650f4742a, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 3e87d550e0a04b2a9bf40b0b94fd6b20, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

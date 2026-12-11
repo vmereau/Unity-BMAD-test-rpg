@@ -61,12 +61,14 @@ MonoBehaviour:
   nightState: 2
   prefab: {fileID: 7999054167717068420, guid: 6e36d857e371618449c425aa4f35c816, type: 3}
   memories:
+  - {fileID: 11400000, guid: 23625eb141374988a25cd09f8e5bfe8c, type: 2}
   - {fileID: 11400000, guid: ca90a4e80ffc1e846bd38c7955c7ba30, type: 2}
   - {fileID: 11400000, guid: bf50bdeb807b64f43b9cd4707c3c71d6, type: 2}
   - {fileID: 11400000, guid: bef31aa71af09fc4bb709ae4da16928e, type: 2}
   - {fileID: 11400000, guid: 0d8ad22ff18a96c42988cec48e216213, type: 2}
   - {fileID: 11400000, guid: e312fe5ddec204d43ab5617c29e8d76a, type: 2}
   - {fileID: 11400000, guid: 1738e37e721dd3740b2b8dd005f3974e, type: 2}
+  - {fileID: 11400000, guid: 20c67ba943a347b2b5b36e23bc35f602, type: 2}
   - {fileID: 11400000, guid: 915470133c565174381de317640c4fd6, type: 2}
   - {fileID: 11400000, guid: dbb719b44bd114a4a99e984e6778aedc, type: 2}
   - {fileID: 11400000, guid: 1988bfb1af8d902459793e79681643b0, type: 2}
@@ -84,6 +86,8 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _serviceFaction: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
+  _brushOffBarks: {fileID: 0}
   _startingEquipment: []
   _xpOnKnockout: 25
   _canBeExecuted: 1

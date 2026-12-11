@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_StashOwner_Fine
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: 'You put one of mine in the ground, and one of mine saw you do it. That''s a debt, newcomer, and I keep my debts in ink. Pay it, or keep off my deck and out of my business.'
+  nextNode: {fileID: 0}
+  _id: 6d7d7cb3194d49cfa5914adad808af1c
+  choices:
+  - text: 'I''ll pay.'
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 746e1cc12de946239de2728cbeb4306f, type: 2}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs:
+    - kind: 4
+      faction: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
+      rankId: 
+      standing: 0
+  - text: 'Not now.'
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 8e97a51781fc459ca8f76937d15d9c34, type: 2}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

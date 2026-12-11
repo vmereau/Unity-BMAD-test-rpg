@@ -345,6 +345,78 @@ namespace Tests.EditMode
             Assert.IsTrue(_state.IsDiscovered(_c)); // a Former member stays discovered
         }
 
+        [Test]
+        public void Discovery_AnyRevealFactReveals()
+        {
+            var second = Make<WorldFact>().Init("RevealTwo");
+            var hidden = Make<FactionSO>().InitPlayerFactionForTest("hidden", Ladder())
+                .InitRevealFactsForTest(_flipFact, null, second);
+            Assert.IsFalse(_state.IsDiscovered(hidden));
+            _trueFacts.Add(second);
+            Assert.IsTrue(_state.IsDiscovered(hidden), "the second beat reveals it; a null entry is skipped");
+        }
+
+        [Test]
+        public void Discovery_EarnedShunned_Latched_SurvivesTheFine()
+        {
+            Assert.IsFalse(_state.IsDiscovered(_c));
+            _state.RecordWitnessedMurder(new List<FactionSO> { _c });
+            Assert.IsTrue(_state.IsDiscovered(_c), "a faction that shuns the player is never '? ? ?'");
+            Assert.IsTrue(_state.TryPayFine(_c, out _));
+            Assert.IsTrue(_state.IsDiscovered(_c), "paying the fine doesn't hide the card again");
+
+            _state.SetEarnedShunned(_b, true);
+            _state.SetEarnedShunned(_b, false);
+            Assert.IsTrue(_state.IsDiscovered(_b));
+        }
+
+        [Test]
+        public void Discovery_ActSetHostile_Reveals_BuiltInHostileDoesNot()
+        {
+            Assert.IsFalse(_state.IsDiscovered(_hostile), "enmity built into the faction reveals nothing");
+            Assert.IsTrue(_state.TrySetBaseStanding(_c, FactionStanding.Hostile, out _));
+            Assert.IsTrue(_state.IsDiscovered(_c));
+            Assert.IsTrue(_state.TrySetBaseStanding(_c, FactionStanding.Neutral, out _));
+            Assert.IsTrue(_state.IsDiscovered(_c), "latched");
+            Assert.IsTrue(_state.TrySetBaseStanding(_a, FactionStanding.Friendly, out _));
+            Assert.IsFalse(_state.IsDiscovered(_a), "only Hostile reveals");
+
+            Assert.IsTrue(_state.TrySetBaseStanding(_hostile, FactionStanding.Neutral, out _));
+            Assert.IsTrue(_state.TrySetBaseStanding(_hostile, FactionStanding.Hostile, out _));
+            Assert.IsFalse(_state.IsDiscovered(_hostile), "back to its built-in enmity reveals nothing");
+        }
+
+        [Test]
+        public void Discovery_ByStanding_SavedAndRestored()
+        {
+            _state.SetEarnedShunned(_c, true);
+            Assert.IsTrue(_state.TryPayFine(_c, out var reason), reason);
+            Assert.IsFalse(_state.IsEarnedShunned(_c));
+            var restored = new PlayerFactionState(_catalog, Read);
+            restored.Restore(_state.Capture());
+            Assert.IsTrue(restored.IsDiscovered(_c), "the latch survives the fine and the save");
+
+            var paid = _state.Capture();
+            paid.records.ForEach(r => r.discoveredByStanding = false); // an older save, fine already paid
+            var older = new PlayerFactionState(_catalog, Read);
+            older.Restore(paid);
+            Assert.IsFalse(older.IsDiscovered(_c), "nothing left in an older save to tell");
+        }
+
+        [Test]
+        public void Discovery_OlderSave_UnpaidShunOrActHostile_StillReveals()
+        {
+            _state.SetEarnedShunned(_c, true);
+            Assert.IsTrue(_state.TrySetBaseStanding(_b, FactionStanding.Hostile, out _));
+            var data = _state.Capture();
+            data.records.ForEach(r => r.discoveredByStanding = false); // saved before the flag existed
+            var older = new PlayerFactionState(_catalog, Read);
+            older.Restore(data);
+            Assert.IsTrue(older.IsDiscovered(_c), "an unpaid fine is never '? ? ?'");
+            Assert.IsTrue(older.IsDiscovered(_b), "an act-set Hostile still reveals");
+            Assert.IsFalse(older.IsDiscovered(_hostile), "built-in enmity reveals nothing");
+        }
+
         // ── Save / load ────────────────────────────────────────────────────────
 
         [Test]

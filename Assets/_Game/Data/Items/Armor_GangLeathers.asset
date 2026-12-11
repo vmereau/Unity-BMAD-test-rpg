@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de73bc04aa74f70428f8f5bfc8180de1, type: 3}
+  m_Name: Armor_GangLeathers
+  m_EditorClassIdentifier: Game::Game.Inventory.ArmorSO
+  itemId: a5a55cd376e0472ab318e2a41d5d50ec
+  itemName: Reinforced Work Clothes
+  description: A worker's jacket and breeches with thick leather sewn over the shoulders, the forearms and the ribs. Nothing on it says Company, which is the point.
+  icon: {fileID: 21300000, guid: df66c6289bf18ca4aa0b200f0d2bf570, type: 3}
+  maxStacks: 1
+  worldItemPrefab: {fileID: 7470631476087896926, guid: 3da8f2f42c43c344c9014ffa57f2ca4f, type: 3}
+  buyValue: 50
+  sellValue: 25
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  equipVisualPrefab: {fileID: 5092115071275473251, guid: c327469848d64b049baa48519ccc40ca, type: 3}
+  strengthBonus: 0
+  dexterityBonus: 1
+  enduranceBonus: 0
+  intelligenceBonus: 0
+  defense:
+    slash: 8
+    blunt: 8
+    pierce: 8
+  slot: 2

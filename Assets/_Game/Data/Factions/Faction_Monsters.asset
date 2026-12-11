@@ -23,7 +23,7 @@ MonoBehaviour:
   _factionId: monsters
   _emblem: {fileID: 0}
   _knownFromStart: 0
-  _revealFact: {fileID: 0}
+  _revealFacts: []
   _initialStanding: 0
   _parentFaction: {fileID: 0}
   _ranks: []

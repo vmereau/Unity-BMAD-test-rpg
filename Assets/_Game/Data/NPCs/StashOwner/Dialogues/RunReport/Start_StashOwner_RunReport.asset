@@ -16,3 +16,5 @@ MonoBehaviour:
   nextNode: {fileID: 11400000, guid: 6df90569ef65c3c40b9cdec999e3780e, type: 2}
   _id: 986ba830d62a12945b13ba11b349250b
   dialogueFact: {fileID: 11400000, guid: ec160559f9757b944a194cbad1ec480a, type: 2}
+  shunnedAccess: 2
+  shunnedQuest: {fileID: 11400000, guid: 4eb8c22c35d337d4ca2a3967d2a1ed4c, type: 2}

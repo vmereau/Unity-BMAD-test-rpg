@@ -28,8 +28,9 @@ namespace Game.Factions
         [SerializeField] private Sprite _emblem;
         [Tooltip("Discovered from the start of a new game (shown on the Faction screen).")]
         [SerializeField] private bool _knownFromStart;
-        [Tooltip("Reveals the faction while true (when not known from the start).")]
-        [SerializeField] private Fact _revealFact;
+        [Tooltip("Any of these facts true reveals the faction (when not known from the start). Several beats may reveal one " +
+                 "faction (spec-faction-8-join-the-crew).")]
+        [SerializeField] private List<Fact> _revealFacts = new();
         [Tooltip("The player's standing before any authored act: Neutral, or Hostile / Friendly for enmity or " +
                  "friendship built into the faction.")]
         [SerializeField] private FactionStanding _initialStanding = FactionStanding.Neutral;
@@ -64,7 +65,7 @@ namespace Game.Factions
         public string FactionId => _factionId;
         public Sprite Emblem => _emblem;
         public bool KnownFromStart => _knownFromStart;
-        public Fact RevealFact => _revealFact;
+        public IReadOnlyList<Fact> RevealFacts => _revealFacts;
         public FactionStanding InitialStanding => _initialStanding;
         public FactionSO ParentFaction => _parentFaction;
         public IReadOnlyList<FactionRank> Ranks => _ranks;
@@ -181,8 +182,15 @@ namespace Game.Factions
             _parentFaction = parent;
             _initialStanding = initialStanding;
             _knownFromStart = knownFromStart;
-            _revealFact = revealFact;
+            _revealFacts = revealFact != null ? new List<Fact> { revealFact } : new List<Fact>();
             _lore = lore ?? new List<FactionLoreEntry>();
+            return this;
+        }
+
+        // Test-only: several reveal facts (any one reveals the faction).
+        public FactionSO InitRevealFactsForTest(params Fact[] revealFacts)
+        {
+            _revealFacts = new List<Fact>(revealFacts);
             return this;
         }
 

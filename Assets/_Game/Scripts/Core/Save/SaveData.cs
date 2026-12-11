@@ -124,9 +124,12 @@ namespace Game.Core
         public bool joinChainClosed;
         /// <summary>Witnessed murders not yet paid for (spec-faction-5): the fine grows with it. Older saves: 0.</summary>
         public int unpaidMurders;
+        /// <summary>An earned Shunned or act-set Hostile revealed the faction (spec-faction-8). Older saves: false.</summary>
+        public bool discoveredByStanding;
     }
 
-    /// <summary>Player faction state. Derived shunning and discovery are computed (facts), never saved.</summary>
+    /// <summary>Player faction state. Derived shunning and fact-based discovery are computed, never saved; discovery by
+    /// standing is saved per record (<c>discoveredByStanding</c>).</summary>
     public class FactionStateSaveData
     {
         public List<FactionRecordSaveData> records = new List<FactionRecordSaveData>();

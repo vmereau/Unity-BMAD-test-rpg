@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_StashOwner_Ledger_2
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: 'Know what ink costs. Voss''s door shuts, and it stays shut: the Company doesn''t take a man who''s in my book. Kill one of mine and you''re struck out, and no coin writes you back in. Osgar''s errands and Pell''s barn are your own business. I don''t care who you fetch for, so long as it isn''t Voss.'
+  nextNode: {fileID: 11400000, guid: 1a44e4effb614cfeb331f841c7959b95, type: 2}
+  _id: d6142985867f4399a19cfa5ee32f7662

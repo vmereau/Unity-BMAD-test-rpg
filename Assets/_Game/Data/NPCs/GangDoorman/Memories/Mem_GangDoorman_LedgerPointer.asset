@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_GangDoorman_LedgerPointer
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 4b4d73847af979a4dba48ca11cb20990, type: 2}
+  - {fileID: 11400000, guid: ae37d2ab9dc5a01419173c898eff769d, type: 2}
+  - {fileID: 11400000, guid: 7f0c4f26149f3204f972fc0f10793409, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 38583647b3294a8dad747e48b5f59c76, type: 2}
+  - {fileID: 11400000, guid: 3e87d550e0a04b2a9bf40b0b94fd6b20, type: 2}
+  - {fileID: 11400000, guid: bc32faf74a12469d8abbe5fee8403f72, type: 2}
+  - {fileID: 11400000, guid: e12257c5c4714e19a4be41ef233dd2bf, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 92c23df501a247a6b4e3a701ab3b7980, type: 2}

@@ -21,7 +21,7 @@ MonoBehaviour:
   _factionId: neutral
   _emblem: {fileID: 0}
   _knownFromStart: 0
-  _revealFact: {fileID: 0}
+  _revealFacts: []
   _initialStanding: 2
   _parentFaction: {fileID: 0}
   _ranks: []

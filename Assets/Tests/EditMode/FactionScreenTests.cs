@@ -134,6 +134,20 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void ShunnedBeforeReveal_NamesTheCardWithCauseAndFix()
+        {
+            var brann = Make<NPCEntity>("NPC_StashOwner");
+            brann.entityName = "Brann";
+            _gang.InitFineForTest(brann, 40, 20);
+            _state.RecordWitnessedMurder(new List<FactionSO> { _gang }); // no reveal fact true
+            var card = Card(_gang);
+            Assert.IsTrue(card.discovered, "spec-faction-8: a faction that shuns the player is never '? ? ?'");
+            Assert.AreEqual("Gang", card.name);
+            Assert.AreEqual("Shunned", card.standingLabel);
+            Assert.AreEqual("Pay the fine (40g) to Brann.", card.shunnedBlocks.Single().fix);
+        }
+
+        [Test]
         public void Discovered_ShowsEmblem()
         {
             var sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), Vector2.zero);

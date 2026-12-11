@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_GangDoorman_LedgerPointer
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: 'Anything for me?'
+  nextNode: {fileID: 11400000, guid: b81b27fb627941ce945b7183dcdff6eb, type: 2}
+  _id: 92c23df501a247a6b4e3a701ab3b7980
+  dialogueFact: {fileID: 11400000, guid: 38583647b3294a8dad747e48b5f59c76, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

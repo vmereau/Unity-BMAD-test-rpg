@@ -65,6 +65,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ff90fb49596379e4282e41e4a0d5dd97, type: 2}
   - {fileID: 11400000, guid: 530274622b2a2904e9921e3ee4466cce, type: 2}
   - {fileID: 11400000, guid: 0c398d0557cbb17489d49f2a4190b501, type: 2}
+  - {fileID: 11400000, guid: 979c966c7c1c44df904a0a30b159e30f, type: 2}
   - {fileID: 11400000, guid: bf27c73f8a38c774783401aa014a8f39, type: 2}
   - {fileID: 11400000, guid: beb753662e919ff409b9faf24d85d732, type: 2}
   _killedFact: {fileID: 11400000, guid: 58d3399dbf0e78d4b83b2c807b3a1c95, type: 2}
@@ -73,6 +74,8 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _serviceFaction: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
+  _brushOffBarks: {fileID: 0}
   _startingEquipment:
   - {fileID: 11400000, guid: 30eed6afdc731f44ea31077331d8ce3f, type: 2}
   _xpOnKnockout: 25

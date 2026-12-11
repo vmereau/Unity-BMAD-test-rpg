@@ -14,7 +14,7 @@
 | **Name** | Ketch (one name only, like the gang's other men) |
 | **Nickname / Known As** | Ketch; "the door" in Brann's dock tally |
 | **Profession** | Brann's doorman: keeps the gang house deck, the hidden door behind the nets and the basement |
-| **Faction / Affiliation** | Brann's gang (`Faction_Neutral`, like Brann) |
+| **Faction / Affiliation** | Brann's Crew (`Faction_Gang`, service faction; combat faction stays `Faction_Neutral`, like Brann) |
 | **Location** | Gang house deck by the hidden door 06–21; gang basement 02–03 (count with the Dock Guard); sleeps in a Mafia zone hut (`worker-hut-28`) |
 | **Age** | Early 30s |
 
@@ -68,3 +68,5 @@ Dock Guard's coin for the tunnel the same way he takes Brann's: without thinking
 | Quest role | SmugglersTunnel accomplice "the door": memories `Mem_GangDoorman_Greeting`, `_Smuggling`, `_GateTally`, `_GateMeeting`; fact `DialogueFact_GangDoorman_Smuggling_Named` (also set by Brann's "I'll carry it." through `extraFacts`: accepting the run names him). GangNightRun: `Dialogues/Run/` ("Brann sent me.", `Mem_GangDoorman_Run`, from `DialogueFact_StashOwner_Run_Accepted` until the quest ends); `Run_Accepted` also closes his "What's behind the nets?" topic (`Mem_GangDoorman_Smuggling`) and swaps his greeting: `Mem_GangDoorman_Greeting` closes, `Mem_GangDoorman_Greeting_Run` (`Dialogues/Greeting/Start_GangDoorman_Greeting_Run`, "Nets. Drying. You know what's behind them. Don't say it out loud.") opens. He never blocks the hidden door (he stands 0.8 m from its hinge; it opens with `Key_GangBasement`) and sleeps through the run window (21–02). His brain is in `MeetingTrigger._extraRequiredNpcs` and `NPC_GangDoorman` in `RA_GangBasement`'s owners (`Scenes/STARTING_TOWN.md` → Smuggling route holders) |
 | Scene | `StartingTown.unity` → scene-root `GangDoorman` (`NPC_base Variant` + `NpcRoutine`, no night torch). Routine: 06–21 Stand `NpcRoutineSpots/Spot_GangDoorman_Deck` (label `Deck`), 02–03 Stand `SmugglersTunnel/Spot_SmugglingMeeting` (label `Meeting`), 21–02 / 03–06 Sleep in `SmugglersTunnel/KetchBed` (owned by him, in `MafiaZone/worker-hut-28`) |
 | KilledFact | `Assets/_Game/Data/Enemies/StartingTown/Generic/KilledFact_GangDoorman.asset` (also `NPC_GangDoorman._killedFact`) |
+| Ledger pointer (spec-faction-8-join-the-crew) | `Dialogues/LedgerPointer/` ("Anything for me?" → "Brann wants you. Ledger. Don't make him wait."), `Mem_GangDoorman_LedgerPointer`: same gate as Brann's ledger (the three gang quests completed), one-shot (`DialogueFact_GangDoorman_LedgerPointer`), also closed by `DialogueFact_StashOwner_Ledger_Heard` / `QuestFact_CrewLedger_Failed` |
+| Shunned access (spec-faction-8) | Ketch serves `Faction_Gang`: while it shuns the player only `Run` (GangNightRun) and `Smuggling` (SmugglersTunnel) stay, as QuestInProgress hand-ins |
