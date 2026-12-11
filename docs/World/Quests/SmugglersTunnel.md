@@ -118,8 +118,8 @@ Fails only if Voss dies ("Voss is dead. Whatever the gang moves now, nobody's as
 | `DialogueFact_GateGuard_Smuggling_Named` | `DialogueFact` | Any evidence choice in `Choice_GateGuard_Smuggling` |
 | `DialogueFact_GangDoorman_Smuggling_Named` | `DialogueFact` | Any evidence choice in `Choice_GangDoorman_Smuggling`; Brann's "I'll carry it." in `Choice_StashOwner_Run` (`extraFacts`, GangNightRun: accepting the run names Ketch) |
 | `DialogueFact_StashOwner_Smuggling_Joined` | `DialogueFact` | "I'm with you." in `Choice_StashOwner_Tunnel` |
-| `DialogueFact_StashOwner_Smuggling_Refused` | `DialogueFact` | "I'm with the Warden." in `Choice_StashOwner_Tunnel` |
-| `DialogueFact_Warden_Smuggling_ReportedAll` | `DialogueFact` | Full report choice (route + three names) in `Choice_Warden_SmugglingReport` |
+| `DialogueFact_StashOwner_Smuggling_Refused` | `DialogueFact` | "I'm with the Warden." in `Choice_StashOwner_Tunnel` (in `RunSide`, hidden from a Carrier: `Mem_StashOwner_WardenSide`, spec-faction-9) |
+| `DialogueFact_Warden_Smuggling_ReportedAll` | `DialogueFact` | Full report choice (route + three names) in `Choice_Warden_SmugglingReport` (both reports hidden from a Carrier: `FactionMemberFact_Gang`, spec-faction-9) |
 | `DialogueFact_Warden_Smuggling_Reported` | `DialogueFact` | Route-only report choice |
 | `DialogueFact_Warden_Smuggling_CoverStory` | `DialogueFact` | Brann's cover story choice (gated on `Joined`) |
 | `DialogueFact_StashOwner_SmugglingAfter_Paid` | `DialogueFact` | Start node `Start_StashOwner_SmugglingAfter_Joined` (Brann pays the player's share, 40 gold) |

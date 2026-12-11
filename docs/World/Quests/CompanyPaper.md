@@ -15,9 +15,10 @@ Company paper is how. Available from the start of the game (Brann's work topic n
 **Side rule (whole chain, decided 2026-11-30, migrated by spec-faction-8-join-the-crew).** Two closers, both data:
 
 - **Company membership** (faction rule): `FactionMemberFact_Company` closes every gang offer topic and fails the gang
-  quest in progress; a completed one stays completed. It's a live fact: a player who leaves or is expelled from the
-  Company gets the offers back, and a gang quest it failed returns to in progress (no event, its failed entry gone), but
-  never Brann's ledger (the gang's join chain closed at the Company join).
+  quest in progress; a completed one stays completed. **Latched** (spec-faction-9-close-slice-1): the stored
+  `DialogueFact_Warden_Audience_Joined` (set with the membership, never unset) sits beside the member fact in every offer
+  memory and replaces it in the quests' failed parts (one entry, true for a member and an expelled one alike), so a
+  player who leaves or is expelled from the Company never gets the offers back, nor Brann's ledger. The same fact closes the gang basement and run crate legal windows (`GangNightRun.md`).
 - **Siding with the Company in `SmugglersTunnel`** (story rule, Brann knows who betrayed him): `Reported` /
   `ReportedAll`, or "I'm with the Warden." to Brann (`Refused`), close the same topics and fail the same quests, with or
   without membership.
@@ -83,7 +84,7 @@ failedParts:        # completed wins once it is true (QuestSO.IsFailed returns f
     entry: "I showed Voss the tunnel. Brann won't take anything from my hands now."
   - fact:  DialogueFact_StashOwner_Smuggling_Refused
     entry: "I told Brann I'm with the Warden. The errand is off."
-  - fact:  FactionMemberFact_Company        # added by spec-faction-8 (membership rule)
+  - fact:  DialogueFact_Warden_Audience_Joined   # spec-faction-8 membership rule, latched by spec-faction-9
     entry: "I joined the Company. Brann won't take paper from a Company man's hands."
   - fact:  KilledFact_StashOwner
     entry: "Brann is dead. Nobody wants Osgar's paper now."

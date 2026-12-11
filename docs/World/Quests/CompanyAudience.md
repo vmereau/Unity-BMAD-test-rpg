@@ -30,6 +30,7 @@ Company's join chain, so an exclusive rival join (the gang, story 8) closes it.
 | Start | `DialogueFact_Warden_Audience_Heard` (both answers of `Choice_Warden_Audience`) | Voss offered me a place as a Company runner and told me what it would cost. The offer stands until he strikes it out. |
 | Completed | `DialogueFact_Warden_Audience_Joined` ("I'll serve.", `extraFacts`) | I took the Company's offer. I'm a runner now, and the armor that goes with it is mine. |
 | Failed | `KilledFact_Warden` | Voss is dead. Nobody is left to take me into the Company. |
+| Failed | `QuestFact_ManagersBottle_Failed` / `_WarehouseInventory_Failed` / `_WarehouseCellar_Failed` / `_TitheBarnShortfall_Failed` (spec-faction-9) | One line per gate quest ("Osgar's errand came to nothing. …") |
 | (tag) | Company join chain closed | the `joinChainClosedEntry` above |
 
 No steps. `QuestFact_CompanyAudience_Started` / `_Completed` / `_Failed` in `Data/Facts/`.
@@ -50,8 +51,9 @@ report, the cellar by key or by lockpick, Venn or Pim blamed): Quest Explorer re
 
 ## Known limits
 
-- A failed gate quest (Osgar, Pell, the Barn Guard or Voss killed first) keeps the audience shut for good, with no
-  log entry: deferred (`deferred-work.md`, spec-faction-7 review).
+- A failed gate quest (Osgar, Pell, the Barn Guard or Voss killed first) keeps the audience shut for good: it fails
+  `CompanyAudience` (never started, so not in the log), and Voss says so once (`Mem_Warden_AudienceClosed`, "Is there
+  still a place for me in the Company?", spec-faction-9). There is no second way in yet.
 - Voss killed before the offer keeps the quest out of the log (the Failed tab lists only started quests).
 
 ## Rewards

@@ -310,6 +310,36 @@ namespace Tests.EditMode
             Assert.IsFalse(area.IsRestrictedNow);
         }
 
+        // ── Owned objects (spec-faction-9-close-slice-1) ──────────────────────
+
+        [Test]
+        public void Ownership_OwnerFactionShuns_IgnoresItsLegalWindow()
+        {
+            BuildWsm(out var wsm);
+            var legal = Make<WorldFact>().Init("shunned.owned.legal");
+            var go = new GameObject("Owned_Shunned");
+            go.SetActive(false);
+            _created.Add(go);
+            var owned = go.AddComponent<Ownership>();
+            Set(owned, typeof(Ownership), "_owner", Npc(_outside, _a));
+            Set(owned, typeof(Ownership), "_legalWhile", new Fact[] { legal });
+            Assert.IsTrue(owned.IsIllegal, "window closed: theft");
+            wsm.SetFact(legal, true);
+            Assert.IsFalse(owned.IsIllegal, "window open");
+            wsm.Factions.SetEarnedShunned(_b, true);
+            Assert.IsFalse(owned.IsIllegal, "another faction's shun changes nothing");
+            wsm.Factions.SetEarnedShunned(_a, true);
+            Assert.IsTrue(owned.IsIllegal, "the owner's service faction shuns the player: no permission");
+            wsm.Factions.SetEarnedShunned(_a, false);
+            Assert.IsFalse(owned.IsIllegal, "lifted");
+
+            // Brann's case: the owner fights for the shunning faction (combat faction, no service faction).
+            Set(owned, typeof(Ownership), "_owner", Npc(_a));
+            Assert.IsFalse(owned.IsIllegal, "combat-faction owner, window open");
+            wsm.Factions.SetEarnedShunned(_a, true);
+            Assert.IsTrue(owned.IsIllegal, "the owner's combat faction shuns the player: no permission");
+        }
+
         // ── Toll exemption ────────────────────────────────────────────────────
 
         [Test]

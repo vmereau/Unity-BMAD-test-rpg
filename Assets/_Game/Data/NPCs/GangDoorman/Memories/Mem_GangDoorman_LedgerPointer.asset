@@ -21,5 +21,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3e87d550e0a04b2a9bf40b0b94fd6b20, type: 2}
   - {fileID: 11400000, guid: bc32faf74a12469d8abbe5fee8403f72, type: 2}
   - {fileID: 11400000, guid: e12257c5c4714e19a4be41ef233dd2bf, type: 2}
+  - {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
   effects:
     startdialog: {fileID: 11400000, guid: 92c23df501a247a6b4e3a701ab3b7980, type: 2}

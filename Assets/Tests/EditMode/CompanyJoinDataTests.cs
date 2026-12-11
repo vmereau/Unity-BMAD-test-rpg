@@ -100,6 +100,40 @@ namespace Tests.EditMode
                 .Any(f => f.Quest == quest && f.QuestState == QuestState.IsFailed), "never sends the player to a dead Warden");
         }
 
+        // spec-faction-9-close-slice-1: a failed gate quest fails the audience, and Voss says so once.
+        [Test]
+        public void Quest_FailsWhenAGateQuestFails()
+        {
+            var quest = Load<QuestSO>(QUEST);
+            foreach (var id in s_gateQuests)
+                Assert.IsTrue(quest.failedParts.Any(p => p.fact is QuestFact f && f.Quest != null && f.Quest.questId == id &&
+                    f.QuestState == QuestState.IsFailed && !string.IsNullOrEmpty(p.entry)), id);
+        }
+
+        [Test]
+        public void AudienceClosed_OneShotVossLine_OnAFailedAudience_NeverForACarrier()
+        {
+            var memory = Load<NPCMemoryEntrySO>(WARDEN + "Memories/Mem_Warden_AudienceClosed.asset");
+            var start = memory.effects.startdialog;
+            Assert.IsNotNull(start);
+            Assert.IsNotNull(start.dialogueFact, "one-shot");
+            Assert.IsNotEmpty(start.Id);
+            Assert.IsInstanceOf<TextDialogueNode>(start.nextNode);
+            Assert.IsNull(start.nextNode.nextNode);
+            Assert.IsNotEmpty(start.nextNode.Id);
+            Assert.IsFalse(start.nextNode.text.Contains("—"), "no em-dash in dialogue");
+            Assert.LessOrEqual(start.nextNode.text.Length, 300, "fits one node");
+
+            var unlock = memory.unlockConditions.Single() as QuestFact;
+            Assert.IsNotNull(unlock);
+            Assert.AreSame(Load<QuestSO>(QUEST), unlock.Quest);
+            Assert.AreEqual(QuestState.IsFailed, unlock.QuestState);
+            Assert.That(memory.invalidationConditions, Has.Member(start.dialogueFact));
+            Assert.That(memory.invalidationConditions,
+                Has.Member(Load<DialogueFact>("Assets/_Game/Data/Facts/DialogueFact_StashOwner_Ledger_Joined.asset")));
+            Assert.That(Load<NPCEntity>(WARDEN + "NPC_Warden.asset").memories, Has.Member(memory));
+        }
+
         [Test]
         public void AudienceChoice_AcceptJoinsTheCompany_BackOutOnlyHears()
         {

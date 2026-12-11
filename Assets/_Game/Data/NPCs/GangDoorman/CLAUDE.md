@@ -14,7 +14,7 @@
 | **Name** | Ketch (one name only, like the gang's other men) |
 | **Nickname / Known As** | Ketch; "the door" in Brann's dock tally |
 | **Profession** | Brann's doorman: keeps the gang house deck, the hidden door behind the nets and the basement |
-| **Faction / Affiliation** | Brann's Crew (`Faction_Gang`, service faction; combat faction stays `Faction_Neutral`, like Brann) |
+| **Faction / Affiliation** | Brann's Crew (`Faction_Gang`, combat and service faction since spec-faction-9, like Brann) |
 | **Location** | Gang house deck by the hidden door 06–21; gang basement 02–03 (count with the Dock Guard); sleeps in a Mafia zone hut (`worker-hut-28`) |
 | **Age** | Early 30s |
 

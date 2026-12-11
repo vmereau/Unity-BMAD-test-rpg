@@ -20,29 +20,35 @@ MonoBehaviour:
     requiredMemory: {fileID: 11400000, guid: e312fe5ddec204d43ab5617c29e8d76a, type: 2}
     nextNode: {fileID: 11400000, guid: de48fb2c79a80be4685fc16f3d92a8a8, type: 2}
     dialogueFact: {fileID: 11400000, guid: d3274d811c8ced743b00e3c5ea608ec2, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I'm with the Warden.
-    requiredMemory: {fileID: 11400000, guid: e312fe5ddec204d43ab5617c29e8d76a, type: 2}
+    requiredMemory: {fileID: 11400000, guid: 1d2111268157c614fa377ace06024ee3, type: 2}
     nextNode: {fileID: 11400000, guid: 03170468baf11944490a50b3966cbc34, type: 2}
     dialogueFact: {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I told you already. I'm with you.
     requiredMemory: {fileID: 11400000, guid: bf50bdeb807b64f43b9cd4707c3c71d6, type: 2}
     nextNode: {fileID: 11400000, guid: 6dbc15d7017d17e418de23c4f6f6b381, type: 2}
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []

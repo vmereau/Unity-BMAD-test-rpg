@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NPC_GangDoorman
   m_EditorClassIdentifier: Game::Game.NPC.NPCDataSO
   entityName: Ketch
-  _faction: {fileID: 11400000, guid: 1f977c38df2937c41a88dcecaebfd255, type: 2}
+  _faction: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
   _aidGroup: {fileID: 0}
   _level: 8
   _defense:

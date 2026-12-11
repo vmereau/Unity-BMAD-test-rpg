@@ -18,6 +18,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 332572146a19a2a41ad097d395d1e813, type: 2}
   - {fileID: 11400000, guid: 1f977c38df2937c41a88dcecaebfd255, type: 2}
   - {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
+  - {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
   _alliedFactions: []
   _membersDefendEachOther: 1
   _factionId: bandits
@@ -29,3 +30,6 @@ MonoBehaviour:
   _ranks: []
   _lore: []
   _authorityNpc: {fileID: 0}
+  _fineGold: 0
+  _fineGoldPerExtraMurder: 0
+  _brushOffBarks: {fileID: 0}

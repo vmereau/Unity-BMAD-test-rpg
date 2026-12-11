@@ -118088,6 +118088,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
   - {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
   - {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+  - {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
 --- !u!65 &452449625
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -118169,6 +118170,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
   - {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
   - {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+  - {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
   _warningsBeforeFight: 1
 --- !u!1 &453135725
 GameObject:
@@ -415713,6 +415715,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
   - {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
   - {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
+  - {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
 --- !u!65 &1589858361
 BoxCollider:
   m_ObjectHideFlags: 0

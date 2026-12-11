@@ -57,7 +57,7 @@ NPC brush the player off while that faction shuns them, without changing its com
 `Faction_Neutral` worker in fights). `_brushOffBarks` overrides the faction's brush-off lines (`FactionSO._brushOffBarks`,
 e.g. `Barks/Barks_Company_BrushOff`). Mark the topics that must stay reachable while shunned on their start node
 (`shunnedAccess`: StoryCritical / QuestInProgress + quest / FineTopic); everything else is hidden. Rules:
-`Scripts/Factions/CLAUDE.md` → Shunned. Service factions so far: Brann and Ketch serve `Faction_Gang` (story 8). Fine topics (`FineTopic`): Voss (Company, story 5)
+`Scripts/Factions/CLAUDE.md` → Shunned. Service factions so far: Brann and Ketch serve `Faction_Gang` (story 8), and fight for it too (story 9). Fine topics (`FineTopic`): Voss (Company, story 5)
 and Brann (gang, story 8).
 
 Every `NPC_<Name>.asset` also references its own `KilledFact` in `_killedFact` — the **same** asset as the scene

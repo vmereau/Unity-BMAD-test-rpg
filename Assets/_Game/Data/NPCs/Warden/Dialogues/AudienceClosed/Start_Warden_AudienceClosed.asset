@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_Warden_AudienceClosed
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: Is there still a place for me in the Company?
+  nextNode: {fileID: 11400000, guid: 1f96a5516e45d8642aa4bb12ae2dbff7, type: 2}
+  _id: ff9ce3906b45a9842a2b4aa72fa0bffc
+  dialogueFact: {fileID: 11400000, guid: 83fad21a321f18c4b96846e38e3bae96, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

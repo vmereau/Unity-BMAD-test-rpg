@@ -68,7 +68,8 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
 - SmugglersTunnel (quest giver and turn-in): `Dialogues/Smuggling/` ("Pell said you wanted to see me.", one version per
   Counted Twice ending: `Mem_Warden_Smuggling_Venn` / `_Pim`, both set `DialogueFact_Warden_Smuggling_Assigned`, shared tail
   `Text_Warden_Smuggling_Shared` → `_2`); `Dialogues/SmugglingReport/` ("About the cargo.": full report / route only / Brann's
-  cover story, gated by `Mem_Warden_GateAllNamed` / `_GateRoute` / `_GateJoined`). The two reports trigger
+  cover story, gated by `Mem_Warden_GateAllNamed` / `_GateRoute` / `_GateJoined`; the two report gates also close on
+  `FactionMemberFact_Gang`, so a Carrier can't report the tunnel, spec-faction-9). The two reports trigger
   `SmugglersTunnel/Seizure` and pay 40 / 20 (`PlayerReward_SmugglersTunnel_ReportedAll` / `_Reported`).
 - Company authority NPC (spec-faction-5-witnessed-murder-and-fine): `Faction_Company._authorityNpc`, fine 50 + 25 per extra
   unpaid murder (placeholders). Fine topic `Dialogues/Fine/Start_Warden_Fine` ("I've come about the fine.", `FineTopic`,
@@ -83,3 +84,7 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
   `Choice_Warden_Audience`: "I'll serve." (`[Join Company]`, `_Heard` + `_Joined`) → `Text_Warden_Audience_Joined`, or
   "Not yet." (`_Heard`) → `Text_Warden_Audience_Later`; the topic stays. Not marked for shunned access: a shunned player
   pays the fine first. Never reopens after `_Joined` (an expelled member stays out).
+- Audience closed (spec-faction-9-close-slice-1): one-shot `Dialogues/AudienceClosed/` ("Is there still a place for me in the
+  Company?" → the half-written line), `Mem_Warden_AudienceClosed`: unlocked by `QuestFact_CompanyAudience_Failed` (a gate quest
+  failed, or the chain closed), invalidated by its own `DialogueFact_Warden_AudienceClosed` and `DialogueFact_StashOwner_Ledger_Joined`
+  (Voss doesn't know of the ledger). The only word the player gets: `CompanyAudience` is never started, so not in the log.

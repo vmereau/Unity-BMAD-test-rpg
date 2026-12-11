@@ -660,7 +660,8 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   `NPC_base Variant` + `NpcRoutine`, killed facts `KilledFact_GateGuard` / `_GangDoorman` (`Data/Enemies/StartingTown/Generic/`).
   Spots under `NpcRoutineSpots`: `Spot_GateGuard_Night` (the gateway's camp side, 2 m west of Harl's post),
   `Spot_GateGuard_Yard` (garrison yard by the well), `Spot_GangDoorman_Deck` (deck, beside the hidden door, facing the lake).
-  `RA_GangBasement` is owned by `NPC_StashOwner` and `NPC_GangDoorman`.
+  `RA_GangBasement` is owned by `NPC_StashOwner` and `NPC_GangDoorman`. Its legal window and the `Quests/GangRun/RunCrate` /
+  `DropCrate` windows also close on `DialogueFact_Warden_Audience_Joined` (anyone who ever joined the Company, spec-faction-9).
 - Keys elsewhere: `Key_WarehouseCellar` in `WarehouseGuard`'s starting items, `Key_GangTunnel` + `Key_GangBasement` in
   `GangDoorman`'s, `Key_GangBasement` in `DockGuard`'s
   (his way into the meeting, spec-npc-door-traversal), `Key_GangTunnel` + `Key_GangBasement` in

@@ -62,7 +62,12 @@ namespace Game.World
         private bool IsLegalWindowNow()
         {
             if (_owner == null || ((_legalWhile?.Length ?? 0) + (_legalUntil?.Length ?? 0)) == 0) return false;
-            return WorldStateManager.Instance != null && IsLegalWindowOpen(_legalWhile, _legalUntil, s_getFact);
+            WorldStateManager wsm = WorldStateManager.Instance;
+            if (wsm == null) return false;
+            // An owner whose faction shuns the player grants no permission, as a restricted area's
+            // (spec-faction-9-close-slice-1).
+            if (Game.Factions.ShunnedRules.ShunningFaction(_owner, wsm.Factions) != null) return false;
+            return IsLegalWindowOpen(_legalWhile, _legalUntil, s_getFact);
         }
 
         private static bool HasEmptySlot(Fact[] facts)

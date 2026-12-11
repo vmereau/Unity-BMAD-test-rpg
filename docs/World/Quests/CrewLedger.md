@@ -56,14 +56,14 @@ the clean `GatePayment` ending opens the run, so the chain can only complete thr
 - Joining the gang closes the Company's join chain: `CompanyAudience` fails with its closed-chain entry, and Voss's
   audience and the Pell / Osgar pointers close (they read `QuestFact_CompanyAudience_Failed`).
 - Joining the Company closes this quest (the ledger and the pointer read `QuestFact_CrewLedger_Failed`) and, through
-  `FactionMemberFact_Company`, every gang offer (`CompanyPaper.md` → Side rule).
+  `FactionMemberFact_Company` (latched by `DialogueFact_Warden_Audience_Joined`), every gang offer (`CompanyPaper.md` → Side rule).
 - A Former member of either side can't join the other: the join chain closed at the join and never reopens.
 
 ## Known limits
 
 - Killing Brann before the offer keeps the quest out of the log (the Failed tab lists only started quests).
-- A gang member can still report the tunnel to Voss (the betrayal facts then close Brann's topics, the membership
-  stays): deferred.
+- A Carrier can't betray the tunnel (spec-faction-9): `FactionMemberFact_Gang` closes Voss's two report choices and
+  Brann's "I'm with the Warden." (`Mem_StashOwner_WardenSide`); "I'm with you." then opens Voss's cover story.
 
 ## Rewards
 

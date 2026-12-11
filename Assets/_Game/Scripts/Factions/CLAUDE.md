@@ -87,7 +87,9 @@
 - `IsListed(faction)` (public overload) builds no reason string and `GuardedRead` is one cached delegate: both are read on
   perception paths (restricted areas), so keep them allocation-free. Flow in `Scripts/World/DIALOGUE_SYSTEM.md`.
 - **Restricted areas**: an area whose owner factions, or an owner NPC's combat / service faction, shun the player ignores its
-  legal window (`RestrictedArea.AreaFactions`); the hours window still applies (`Scripts/World/INTERACTION.md`).
+  legal window (`RestrictedArea.AreaFactions`); the hours window still applies (`Scripts/World/INTERACTION.md`). An
+  owned object (`Ownership`) whose owner NPC's combat or service faction shuns the player ignores its legal window too
+  (spec-faction-9-close-slice-1).
 - Shunned never makes an NPC hostile and is never a partial flag: closing only some topics stays a per-topic condition on
   membership.
 
@@ -126,9 +128,18 @@
   (Brann's first errand), `QuestFact_SmugglersTunnel_Started` (Voss's hunch), `WorldFact_GangStash_TallyTaken` (Brann's grain
   tally), `WorldFact_Smuggling_DockTallyTaken` (Brann's dock tally). One rank `carrier` "Carrier" (armor `Armor_GangLeathers`),
   three lore entries ("Carriers" on `DialogueFact_StashOwner_Ledger_Joined`), authority Brann, fine 40 + 20,
-  `Barks_Gang_BrushOff`. No emblem yet. Its NPCs (Brann, Ketch) hold it as **service faction**; their combat faction stays `Faction_Neutral`.
+  `Barks_Gang_BrushOff`. No emblem yet. Its NPCs (Brann, Ketch) hold it as **combat and service faction** (story 9: the tier
+  reads the combat faction, so a Carrier gets Friendly gang NPCs and their assist). Combat lists mirror `Faction_Neutral`:
+  hostile to Monsters and Bandits, both listing it back; not hostile to the Company.
 - **Catalog pair:** Company ↔ gang, Exclusive on (no fact), no shunning, not hostile.
 - **Joining:** Brann's ledger (`Data/NPCs/StashOwner/CLAUDE.md`, quest `CrewLedger`, `docs/World/Quests/CrewLedger.md`).
 - **Per-topic closing, no partial flag:** Company membership closes the gang's offers through
   `Data/Facts/Factions/FactionMemberFact_Company` in each offer memory's invalidation and the gang quests' failed parts
-  (`docs/World/Quests/CompanyPaper.md` → Side rule). Live: leaving the Company reopens the offers, never the ledger.
+  (`docs/World/Quests/CompanyPaper.md` → Side rule), **latched** (spec-faction-9-close-slice-1) by the stored
+  `DialogueFact_Warden_Audience_Joined`: beside the member fact in the memories, in its place in the quests' failed parts
+  (both true at once would list two Failed entries). An expelled runner never gets Brann's work back. To latch a closing on a
+  past membership, use the join choice's stored fact, never a faction fact (membership is live). The same fact closes the
+  gang basement / run crate legal windows (StartingTown). `FactionMemberFact_Gang` hides the betrayal choices from a
+  Carrier (Voss's report, Brann's "I'm with the Warden.").
+- **A failed gate quest** fails `CompanyAudience` (its failed parts read the four gate quests' `_Failed` QuestFacts), and
+  Voss says so once (`Data/NPCs/Warden/CLAUDE.md`). No second way in yet.

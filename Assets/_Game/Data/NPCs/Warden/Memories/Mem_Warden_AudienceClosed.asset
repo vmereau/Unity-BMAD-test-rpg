@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_Warden_AudienceClosed
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 57cd61de20e9e2844b3aedf0f0301c03, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 83fad21a321f18c4b96846e38e3bae96, type: 2}
+  - {fileID: 11400000, guid: 232d95ce991f45a390d23dd48efaee6a, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: ff9ce3906b45a9842a2b4aa72fa0bffc, type: 2}

@@ -36,6 +36,8 @@ namespace Tests.EditMode
         private const string JOINED = DATA + "Facts/DialogueFact_StashOwner_Ledger_Joined.asset";
         private const string REFUSED = DATA + "Facts/DialogueFact_StashOwner_Smuggling_Refused.asset";
         private const string COMPANY_MEMBER = DATA + "Facts/Factions/FactionMemberFact_Company.asset";
+        private const string GANG_MEMBER = DATA + "Facts/Factions/FactionMemberFact_Gang.asset";
+        private const string AUDIENCE_JOINED = DATA + "Facts/DialogueFact_Warden_Audience_Joined.asset";
 
         private static readonly string[] s_gateQuests = { "CompanyPaper", "GatePayment", "GangNightRun" };
 
@@ -102,11 +104,24 @@ namespace Tests.EditMode
 
         [TestCase(BRANN + "NPC_StashOwner.asset")]
         [TestCase(DATA + "NPCs/GangDoorman/NPC_GangDoorman.asset")]
-        public void GangNpcs_ServeTheGang_KeepTheirCombatFaction(string path)
+        public void GangNpcs_ServeAndFightForTheGang(string path)
         {
+            // spec-faction-9-close-slice-1: the combat faction drives the tier, so a Carrier gets Friendly gang NPCs.
             var npc = Load<NPCEntity>(path);
             Assert.AreSame(Load<FactionSO>(GANG), npc.ServiceFaction);
-            Assert.AreEqual("Faction_Neutral", npc.Faction != null ? npc.Faction.name : null);
+            Assert.AreSame(Load<FactionSO>(GANG), npc.Faction);
+        }
+
+        [Test]
+        public void GangCombatLists_MirrorTheWorkers()
+        {
+            var gang = Load<FactionSO>(GANG);
+            var bandits = Load<FactionSO>(DATA + "Factions/Faction_Bandits.asset");
+            var monsters = Load<FactionSO>(DATA + "Factions/Faction_Monsters.asset");
+            var company = Load<FactionSO>(COMPANY);
+            Assert.IsTrue(gang.IsHostileTo(bandits) && gang.IsHostileTo(monsters));
+            Assert.IsTrue(bandits.IsHostileTo(gang) && monsters.IsHostileTo(gang));
+            Assert.IsFalse(gang.IsHostileTo(company) || company.IsHostileTo(gang));
         }
 
         [Test]
@@ -212,14 +227,76 @@ namespace Tests.EditMode
                 memories++;
                 Assert.That(memory.invalidationConditions, Has.Member(member), memory.name);
             }
-            Assert.AreEqual(11, memories, "the gang offers the SmugglersTunnel betrayal closes");
+            Assert.AreEqual(12, memories, "the gang offers the SmugglersTunnel betrayal closes (+ WardenSide, story 9)");
 
             foreach (var id in s_gateQuests)
             {
                 var quest = Load<QuestSO>($"{DATA}Quests/{id}/Quest_{id}.asset");
                 Assert.IsTrue(quest.failedParts.Any(p => p.fact == refused), id + " keeps the betrayal rule");
-                Assert.IsTrue(quest.failedParts.Any(p => p.fact == member && !string.IsNullOrEmpty(p.entry)), id);
+                // Story 9 moved the membership part onto the latch fact (Voss's accept, set with the membership): one entry.
+                Assert.IsTrue(quest.failedParts.Any(p => p.fact == Load<DialogueFact>(AUDIENCE_JOINED) && !string.IsNullOrEmpty(p.entry)), id);
             }
+        }
+
+        // spec-faction-9-close-slice-1: leaving the Company never reopens Brann's work (latched on Voss's accept fact).
+        [Test]
+        public void Latch_EveryCompanyMemberClosingAlsoReadsTheStoredJoin()
+        {
+            var member = Load<FactionMemberFact>(COMPANY_MEMBER);
+            var joined = Load<DialogueFact>(AUDIENCE_JOINED);
+            int memories = 0;
+            foreach (var guid in AssetDatabase.FindAssets("t:NPCMemoryEntrySO", new[] { DATA.TrimEnd('/') }))
+            {
+                var memory = AssetDatabase.LoadAssetAtPath<NPCMemoryEntrySO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (!memory.invalidationConditions.Contains(member)) continue;
+                memories++;
+                Assert.That(memory.invalidationConditions, Has.Member(joined), memory.name);
+            }
+            Assert.AreEqual(14, memories, "Brann's 12 + Ketch's pointer + WardenSide, nowhere else");
+
+            foreach (var id in s_gateQuests)
+            {
+                var quest = Load<QuestSO>($"{DATA}Quests/{id}/Quest_{id}.asset");
+                Assert.IsFalse(quest.failedParts.Any(p => p.fact == member), id + ": the live member part would show a second entry");
+                Assert.IsTrue(quest.failedParts.Any(p => p.fact == joined && !string.IsNullOrEmpty(p.entry)), id);
+            }
+        }
+
+        [TestCase(DATA + "NPCs/Warden/Memories/Mem_Warden_GateAllNamed.asset")]
+        [TestCase(DATA + "NPCs/Warden/Memories/Mem_Warden_GateRoute.asset")]
+        public void VossReportChoices_HiddenFromGangMembers(string path)
+        {
+            var gangMember = Load<FactionMemberFact>(GANG_MEMBER);
+            Assert.AreSame(Load<FactionSO>(GANG), gangMember.Faction);
+            Assert.That(Load<NPCMemoryEntrySO>(path).invalidationConditions, Has.Member(gangMember));
+        }
+
+        [Test]
+        public void BrannWardenSide_HiddenFromGangMembers_WithYouUnchanged()
+        {
+            var choice = Load<ChoiceDialogueNode>(BRANN + "Dialogues/RunSide/Choice_StashOwner_RunSide.asset");
+            var undecided = Load<NPCMemoryEntrySO>(BRANN + "Memories/Mem_StashOwner_GateUndecided.asset");
+            var wardenSide = Load<NPCMemoryEntrySO>(BRANN + "Memories/Mem_StashOwner_WardenSide.asset");
+            Assert.AreSame(undecided, choice.choices.Single(c => c.text == "I'm with you.").requiredMemory);
+            Assert.AreSame(wardenSide, choice.choices.Single(c => c.text == "I'm with the Warden.").requiredMemory);
+            CollectionAssert.AreEqual(undecided.unlockConditions, wardenSide.unlockConditions);
+            CollectionAssert.IsSubsetOf(undecided.invalidationConditions, wardenSide.invalidationConditions);
+            Assert.That(wardenSide.invalidationConditions, Has.Member(Load<FactionMemberFact>(GANG_MEMBER)));
+            Assert.That(Load<NPCEntity>(BRANN + "NPC_StashOwner.asset").memories, Has.Member(wardenSide));
+        }
+
+        [Test]
+        public void GangBasementAndCrates_LegalWindowsCloseForAnEverRunner()
+        {
+            // RA_GangBasement, GangRun/RunCrate and GangRun/DropCrate: the three legal windows that list the betrayal.
+            string scene = File.ReadAllText("Assets/_Game/Scenes/StartingTown.unity");
+            string refused = AssetDatabase.AssetPathToGUID(REFUSED);
+            string joined = AssetDatabase.AssetPathToGUID(AUDIENCE_JOINED);
+            var lists = scene.Split(new[] { "_legalUntil:" }, System.StringSplitOptions.None).Skip(1)
+                .Select(chunk => string.Join("\n", chunk.Split('\n').Skip(1).TakeWhile(l => l.TrimStart().StartsWith("- {"))))
+                .Where(list => list.Contains(refused)).ToList();
+            Assert.AreEqual(3, lists.Count);
+            foreach (var list in lists) StringAssert.Contains(joined, list);
         }
 
         [TestCase(LEDGER_MEMORY)]

@@ -6,7 +6,9 @@
 > Design with `/quests:design`, build with `/quests:implement GangNightRun`, check with `/quests:audit GangNightRun`.
 > **Company membership (spec-faction-8-join-the-crew):** every Brann memory and quest failed part below that lists `Reported` /
 > `ReportedAll` / `Refused` also lists `FactionMemberFact_Company` (failed entry: "I joined the Company. Brann's run is no work for a Company man."). See
-> `CompanyPaper.md` → Side rule. Scene legal windows (`RA_GangBasement`, run crates) are unchanged (deferred).
+> `CompanyPaper.md` → Side rule. Latched by `DialogueFact_Warden_Audience_Joined` (spec-faction-9: beside it in the memories,
+> in its place in the quest's failed part, same entry), which also
+> closes the `RA_GangBasement` and run crate legal windows (StartingTown) for anyone who ever joined the Company.
 
 Third and last gang trust quest (chain: `CompanyPaper` → `GatePayment` → `GangNightRun`), the gang side's answer to
 Osgar lending the cellar key. Only a player who carried Edwy's coin honestly (`DialogueFact_StashOwner_Gate_Clean`)

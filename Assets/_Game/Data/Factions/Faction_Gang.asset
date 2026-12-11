@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Faction_Gang
   m_EditorClassIdentifier: Game::Game.Factions.FactionSO
   factionName: Brann's Crew
-  _hostileFactions: []
+  _hostileFactions:
+  - {fileID: 11400000, guid: 332572146a19a2a41ad097d395d1e813, type: 2}
+  - {fileID: 11400000, guid: 3efbb85c3945ebf498611238461fb66e, type: 2}
   _alliedFactions: []
   _membersDefendEachOther: 0
   _factionId: gang
@@ -29,7 +31,7 @@ MonoBehaviour:
   _ranks:
   - rankId: carrier
     title: Carrier
-    previousRankId:
+    previousRankId: 
     armor:
     - {fileID: 11400000, guid: a3c0fe32e292478b83d1f02f089a05a1, type: 2}
     stock: []
@@ -41,7 +43,7 @@ MonoBehaviour:
     text: 'The men who answer to Brann: a few workers with leverage, a doorman, and whoever owes him. They don''t call themselves anything. The camp calls them Brann''s crew, quietly.'
     unlockFact: {fileID: 0}
   - title: The Gang House
-    text: 'A timber house on the lake shore, with its own short dock. The Company lets the crew keep a real roof. What the crew keeps under it is its own business.'
+    text: A timber house on the lake shore, with its own short dock. The Company lets the crew keep a real roof. What the crew keeps under it is its own business.
     unlockFact: {fileID: 0}
   - title: Carriers
     text: 'The first name Brann writes in ink: someone who carries what he gives them, by night, and takes a share. A carrier who kills one of the crew is struck out, and no coin writes the name back.'

@@ -24,6 +24,14 @@ MonoBehaviour:
   failedParts:
   - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
     entry: Voss is dead. Nobody is left to take me into the Company.
+  - fact: {fileID: 11400000, guid: b90fe94f04cd6d548aa13e3132908055, type: 2}
+    entry: Osgar's errand came to nothing. The man who would have spoken for me to Voss won't now.
+  - fact: {fileID: 11400000, guid: c6bcfec4a12229645a6cf2ade0a63aba, type: 2}
+    entry: The warehouse count came to nothing. Osgar won't put my name before Voss now.
+  - fact: {fileID: 11400000, guid: 2bdaface76cb97c46babfd7d81dfb36f, type: 2}
+    entry: The cellar came to nothing. Osgar has nothing good to tell Voss about me.
+  - fact: {fileID: 11400000, guid: af152cb5a55a14e44bb6389758575f7c, type: 2}
+    entry: Pell's shortfall came to nothing. The Reeve won't speak for me to Voss now.
   joinChainOf: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
   joinChainClosedEntry: I gave my word to another crew. The Company's door is shut to me now.
   steps: []

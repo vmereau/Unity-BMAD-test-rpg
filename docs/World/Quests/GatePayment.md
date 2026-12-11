@@ -6,7 +6,9 @@
 > Design with `/quests:design`, build with `/quests:implement GatePayment`, check with `/quests:audit GatePayment`.
 > **Company membership (spec-faction-8-join-the-crew):** every Brann memory and quest failed part below that lists `Reported` /
 > `ReportedAll` / `Refused` also lists `FactionMemberFact_Company` (failed entry: "I joined the Company. Brann won't trust a Company man with Edwy's coin."). See
-> `CompanyPaper.md` → Side rule. Scene legal windows (`RA_GangBasement`, run crates) are unchanged (deferred).
+> `CompanyPaper.md` → Side rule. Latched by `DialogueFact_Warden_Audience_Joined` (spec-faction-9: beside it in the memories,
+> in its place in the quest's failed part, same entry), which also
+> closes the `RA_GangBasement` and run crate legal windows (StartingTown) for anyone who ever joined the Company.
 
 Second gang trust quest (chain: `CompanyPaper` → `GatePayment` → `GangNightRun`). Paper was a test of the player's
 hands; this one tests their pockets. Brann gives the newcomer ten coin to carry to Edwy Marl (`GateGuard`), the night

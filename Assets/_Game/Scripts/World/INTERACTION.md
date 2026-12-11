@@ -72,7 +72,8 @@ while ALL of `_legalWhile` are true and NONE of `_legalUntil` are; legal then me
 loosens it; `Awake` warns); no `WorldStateManager` → closed. Read at every `IsIllegal` (focus scan and E press), so the
 prompt flips in place when the quest starts or ends. The window sits beside the other rules (owner killed, open door,
 latch), it never makes an interaction illegal. Pure `IsLegalWindowOpen` + `IsIllegalInteraction(..., legalWindow)`
-(`OwnershipTests`). Not indexed by the Quest Explorer. A container's legality is decided at the E press only: if the
+(`OwnershipTests`). **Shunned** (spec-faction-9-close-slice-1): while the owner NPC's combat or service faction shuns the
+player (`ShunnedRules.ShunningFaction`, live), the window counts as closed, as a restricted area's (`ShunnedBehaviorTests`). Not indexed by the Quest Explorer. A container's legality is decided at the E press only: if the
 window closes while its loot window is open (quest completes / fails meanwhile), the rest of that visit's takes stay
 legal, and a theft raised before the window opened keeps tracking takes until another container opens.
 
