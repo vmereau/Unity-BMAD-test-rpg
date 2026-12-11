@@ -2260,3 +2260,19 @@ Friendly, so settle these before a join ships:
 - **Sub-faction standing** — `PlayerRelationship` reads the exact faction's standing: Hostile with parent P leaves its
   sub-faction S at its own (Neutral) standing, and a sub-faction outside the catalog under a listed parent keeps its
   lists. Decide whether a sub-faction inherits the parent's Hostile when sub-faction content arrives.
+
+## From spec-faction-4-shunned-behavior (2026-12-11 review)
+
+- **Hostile service faction still serves** — `ShunnedRules.ShunningFaction` only matches Shunned, and NPC hostility
+  (`PlayerRelationship`) reads the combat faction only: an NPC whose *service* faction is Hostile with the player (combat
+  faction `Faction_Neutral`) talks, trades and shows every topic, and its restricted areas keep their legal window.
+  Decide whether a Hostile service faction counts as Shunned for service (not hostility) once a service NPC exists.
+- **Owner legal windows inside a shunned area** — the area's legal window closes while its faction shuns the player, but
+  `Ownership._legalWhile` / `_legalUntil` on containers and doors inside it stay open (Ownership was Ask First): the
+  player trespasses yet takes the owner's goods legally. Close them too when Company areas get legal windows.
+- **Shunned UI hints** — rows that lead to a refused shop keep the `[Trade]` tag, and a teach node in a kept topic still
+  teaches. Story 6 (UI) should tag / dim them; decide whether trainers refuse while shunned.
+- **Escape during the brush-off line** — with kept topics the line plays as a normal text node, so Escape doesn't close
+  it (it does in the no-topic case, a forced line). Harmless; align when dialogue input is next touched.
+- **Held-back openers can go stale** — an opener skipped while shunned stays pending with no expiry and plays when the
+  shun lifts, possibly long after its moment. Give such openers an expiry if one turns up in content.
