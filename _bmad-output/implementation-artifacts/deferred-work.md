@@ -815,7 +815,7 @@ During mafia-zone traversal checks, the direct baked-corner route to the existin
 ## From spec-kill-xp-credit-assist review (2026-11-16)
 
 - `EntityHealth.TakeDamage` / `OnEnable` dereference `_persistentID.Entity` without a null guard (the `Awake` check reads `_persistentID.Entity` before testing `_persistentID == null`) — an entity without a `PersistentID` throws instead of logging. Pre-existing.
-- Kill-credit tuning ideas, not requested: Friendly credit has no distance / presence limit (dormant today — no faction alliances, Tam is passive); assist never expires within a region visit; stance-only hits (stagger / knockdown with no HP loss) give no assist.
+- Kill-credit tuning ideas, not requested: ~~Friendly credit has no distance / presence limit~~ (*done by spec-faction-7-join-the-company: `friendlyAssistRange`*); assist never expires within a region visit; stance-only hits (stagger / knockdown with no HP loss) give no assist.
 
 ## From spec-remove-spider-quest (2026-11-16 review)
 
@@ -2251,12 +2251,16 @@ Friendly, so settle these before a join ships:
 
 - **Kill credit from any Friendly NPC** — `KillCredit` credits the player with kill / knockout XP for a kill by any
   Friendly NPC, with no distance or assist check: a member's faction killing a spider across the map pays the player.
-  Limit it to an NPC assisting the player (or in range of them).
+  Limit it to an NPC assisting the player (or in range of them). *Done by story 7 (spec-faction-7-join-the-company): a Friendly kill credits
+  the player only within `CombatConfigSO.friendlyAssistRange` of them (`KillCredit.FriendlyInRange`).*
 - **Members let pickpockets go** — a Friendly NPC catching the player pickpocketing glares and lets it go
   (`EntityBrain` ~1357), and Friendly colleagues stay out of a fight between their colleague and the player
-  (`FindMemberOpponent`): a member can rob or brawl fellow members with no group response.
+  (`FindMemberOpponent`): a member can rob or brawl fellow members with no group response. *Pickpocket half done by
+  story 7: only an NPC Friendly through its own override lets it go (`PlayerRelationship.IsFriendlyByOverride`). The
+  brawl half (`FindMemberOpponent`) kept deferred by story 7: no member brawl content yet.*
 - **Friendly assist in a brawl the player started** — `TryAssistPlayer` joins any fight where an NPC fights the player,
-  including a worker hitting back after the player punched them: members gang up on the innocent.
+  including a worker hitting back after the player punched them: members gang up on the innocent. *Kept deferred by
+  story 7: needs a "who started it" record the brawl code doesn't keep.*
 - **Sub-faction standing** — `PlayerRelationship` reads the exact faction's standing: Hostile with parent P leaves its
   sub-faction S at its own (Neutral) standing, and a sub-faction outside the catalog under a listed parent keeps its
   lists. Decide whether a sub-faction inherits the parent's Hostile when sub-faction content arrives.
@@ -2301,7 +2305,28 @@ Friendly, so settle these before a join ships:
 
 - **The fix names a dead authority** — the Faction screen says "Pay the fine (Ng) to {authority}" even when that NPC is
   dead (the murder may have been of Voss himself), and story 5 gives no fallback. Show "No one will take your fine."
-  once the screen can read the authority's death, or decide a fallback authority.
+  once the screen can read the authority's death, or decide a fallback authority. *Done by story 7 (spec-faction-7-join-the-company):
+  `PlayerFactionState.IsAuthorityDead` → "No one will take your fine."*
 - **An undiscovered faction can shun the player** — a witnessed murder of an undiscovered faction's member (or a Hostile
   base) leaves its card at "? ? ?": the player is brushed off with no cause or fix. Discovery is only known / reveal fact /
   joined; author a reveal fact on every faction whose NPCs the player can meet, or count an earned standing as discovery.
+  *Resolved for the Company by story 7 (`knownFromStart`); kept open for the gang (story 8) and later factions.*
+
+## From spec-faction-7-join-the-company (2026-12-11 review)
+
+- **A failed gate quest shuts the Company for good** — the audience needs `ManagersBottle`, `WarehouseInventory`,
+  `WarehouseCellar` and `TitheBarnShortfall` completed; each can fail (Osgar, the Barn Guard, Pell or Voss killed), and
+  the audience is the only Company join. No log entry or line tells the player. Decide a second way in (or a failure
+  line) when the Company's later ranks are designed.
+- **An unoffered join quest shows as Failed** — `QuestSO.IsFailed` ignores `IsStarted`, and `QuestListPanelUI` lists a
+  failed quest unless its chain is closed: killing Voss on day 1 shows "A Place in the Company" in the Failed tab.
+  `WardensErrand` / `WarehouseCellar` / `SmugglersTunnel` do the same. Hide never-started failed quests if it reads wrong.
+- **`WarehouseCellar` completes without being taken** — `IsCompleted` has no started check, and the cellar-end trigger
+  completes it from the gang tunnel or a picked lock, which also satisfies the Company gate. Pre-existing.
+- **Joining after Voss dies mid-dialogue** — nothing closes a dialogue when its NPC dies, and `TryJoin` doesn't check
+  the authority: "I'll serve." still joins and pays the armor. Pre-existing dialogue behaviour.
+- **More Friendly-tier rules apply to every member** — `EntityBrain.TryFriendlyWarn` (first hit = a warning and a grace
+  window) and `TryStartLooting` (a Friendly NPC never robs a knocked-out player) still read the tier, so every Company
+  NPC applies Tam's leniency to a member. Settle with the two brawl items above.
+- **Friendly credit is measured from the player** — a Friendly guard that chased an enemy (or an archer shooting) more
+  than `friendlyAssistRange` from the player earns them nothing (assist only). By design in story 7; revisit if it reads wrong.
