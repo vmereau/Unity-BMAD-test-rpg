@@ -16,5 +16,6 @@ namespace Game.Core
         public Game.Dialogue.StartDialogueNode forcedStartNode; // non-null → NPC-initiated topic: opens straight into it (full graph context)
         public bool forcedTopicThenTopics;      // with forcedStartNode: the chain's end shows the NPC's normal topic list instead of closing
         public NPCPresence requester;           // the NPC that raised the request — only its close request closes this dialogue
+        public Game.NPC.NPCEntity npcEntity;    // the NPC's data: its factions decide whether it shuns the player (spec-faction-4-shunned-behavior); null = never shuns
     }
 }

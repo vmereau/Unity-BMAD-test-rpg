@@ -110,7 +110,8 @@
   `_pursuitOwnGoods` is set at adoption from `TheftCommittedData.owner`; not saved, so a reload mid-chase keeps the opener. So an NPC never later says "someone went through my things" about a theft it saw, while a
   witnessed opening with nothing taken leaves the line for a later unseen theft. Openers aren't tied to a specific incident:
   any own-goods chase spends every flagged opener whose condition is true. Pure `TalkOpenerRules` (`TalkOpenerRulesTests`).
-  Hobb's suspicion line (`Dialogues/Suspicion`) is the first user.
+  Hobb's suspicion line (`Dialogues/Suspicion`) is the first user. While a faction of the NPC shuns the player, an opener
+  whose topic isn't kept (`ShunnedRules.KeepsTopic`, `Scripts/Factions/CLAUDE.md` → Shunned) is skipped and stays pending.
 - **`NPCPresence.RequestDialogueClose()`** (`_onDialogueCloseRequested` → `OnDialogueCloseRequested`, wired on `NPC_base Variant`
   and any non-prefab scene NPC): closes the dialogue this NPC opened (forced topic or the player's Talk); ignored for another NPC's.
   `TollGate` calls it when Harl is disturbed mid-talk, `ArrivalSequence` on region unload mid speech / briefing.
@@ -138,7 +139,8 @@
   routine spot), `_paidFact` (`WorldFact`), hours, `_racket` (`TollRacketSO`: shared deferred / beaten facts, forced openers,
   pay / defer / refuse `DialogueSignalSO`s, talk distance, duty radius, timeouts), `_onDialogueSignal`.
 - Flow: player in zone + `CanCollect` (in hours, gate unpaid, racket not beaten, gate **armed**, collector on duty = on its
-  routine, conscious, within `dutyRadius` of the post) → `EntityBrain.BeginIntercept` → **Intercepting** (non-combat walk at
+  routine, conscious, within `dutyRadius` of the post, player not exempt — `TollRacketSO.exemptWhile`, any fact true, e.g. a
+  faction member fact; empty slots never exempt, warned; not indexed by the Quest Explorer, like the rest of the racket) → `EntityBrain.BeginIntercept` → **Intercepting** (non-combat walk at
   `EngageSpeed`, waits for a locked cursor, stops facing the player) → `Reached` → `NPCPresence.RequestForcedTopic` (the
   "other gate paid" opener when any sibling gate of the same racket is paid) → dialogue closes → last signal: pay → paid fact,
   defer → racket deferred fact, none / refuse → `EntityBrain.StartBrawl` (aggro + `ForceAware` + Engaging, same mechanism as

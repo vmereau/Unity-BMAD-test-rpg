@@ -54,6 +54,17 @@ namespace Game.NPC
         public PlayerRelationshipOverride PlayerRelationship => _playerRelationship;
         public IReadOnlyList<Fact> RelationshipConditions => _relationshipConditions;
 
+        [Header("Faction service (spec-faction-4-shunned-behavior)")]
+        [Tooltip("Optional: a catalog faction this NPC serves without fighting for it (e.g. a Company storekeeper who is a " +
+                 "Neutral worker in combat). While it — or the combat faction — shuns the player, this NPC brushes them " +
+                 "off, refuses trade and hides its topics except the marked ones.")]
+        [SerializeField] private Game.Factions.FactionSO _serviceFaction;
+        [Tooltip("Optional: this NPC's own brush-off lines while shunned. Empty = the shunning faction's.")]
+        [SerializeField] private Game.Dialogue.BarkSetSO _brushOffBarks;
+
+        public Game.Factions.FactionSO ServiceFaction => _serviceFaction;
+        public Game.Dialogue.BarkSetSO BrushOffBarks => _brushOffBarks;
+
         [Header("Loadout")]
         [Tooltip("Equipped when the NPC spawns (NpcArmament): armor is worn, a weapon is wielded in every fight unless the " +
                  "caller asks for fists. Empty = unarmed. Needs EquipmentSystem + EquipmentVisuals + NpcArmament on the NPC.")]

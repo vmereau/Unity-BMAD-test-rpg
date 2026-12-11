@@ -52,6 +52,13 @@ Every `NPC_<Name>.asset` references `WitnessProfile_Humanoid` in `_witnessProfil
 auto-assigned by `NPCEntity.Reset()` from the Create menu, **not** when created through MCP / `CreateInstance` — set
 it explicitly). Swap to another `WitnessProfile_*` to make one NPC react differently; null = never reacts.
 
+**Shunned service** (spec-faction-4-shunned-behavior): `NPCEntity._serviceFaction` (optional, a catalog faction) makes an
+NPC brush the player off while that faction shuns them, without changing its combat faction (a Company storekeeper stays a
+`Faction_Neutral` worker in fights). `_brushOffBarks` overrides the faction's brush-off lines (`FactionSO._brushOffBarks`,
+e.g. `Barks/Barks_Company_BrushOff`). Mark the topics that must stay reachable while shunned on their start node
+(`shunnedAccess`: StoryCritical / QuestInProgress + quest / FineTopic); everything else is hidden. Rules:
+`Scripts/Factions/CLAUDE.md` → Shunned. No existing NPC has a service faction or a mark yet (content: stories 5, 7, 8).
+
 Every `NPC_<Name>.asset` also references its own `KilledFact` in `_killedFact` — the **same** asset as the scene
 NPC's `PersistentID` (`PersistentID.Awake` warns on a mismatch). Objects owned by the NPC (`Ownership`) become free to
 take once that fact is set; a missing fact keeps them owned forever.

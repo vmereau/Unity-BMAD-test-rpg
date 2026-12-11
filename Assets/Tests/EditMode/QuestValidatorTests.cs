@@ -1208,5 +1208,60 @@ namespace Tests.EditMode
             Assert.IsEmpty(index.GetSetters(otherFact));
             Assert.AreEqual(2, index.FactionActs.Count);
         }
+
+        // ── Shunned access (spec-faction-4-shunned-behavior) ─────────────────────
+
+        private const System.Reflection.BindingFlags PrivateField =
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+
+        private static void SetField(object target, System.Type type, string name, object value) =>
+            type.GetField(name, PrivateField).SetValue(target, value);
+
+        private List<ValidationIssue> AllMemoryIssues() =>
+            QuestValidator.ValidateAllMemories(QuestReferenceIndex.Build(_sources));
+
+        [Test]
+        public void V30_QuestInProgressWithoutQuest_IsError()
+        {
+            _acceptNode.shunnedAccess = ShunnedAccess.QuestInProgress;
+            var issue = Single(AllMemoryIssues(), "V30", IssueSeverity.Error);
+            Assert.AreSame(_offer, issue.Context);
+            _acceptNode.shunnedQuest = _quest;
+            Assert.IsFalse(AllMemoryIssues().Any(i => i.Rule == "V30"));
+        }
+
+        [Test]
+        public void V30_FineTopicOnNonAuthority_IsWarning_FineOnAnAuthority()
+        {
+            var company = ListedFaction("company");
+            _acceptNode.shunnedAccess = ShunnedAccess.FineTopic;
+            Single(AllMemoryIssues(), "V30", IssueSeverity.Warning);
+
+            SetField(company, typeof(Game.Factions.FactionSO), "_authorityNpc", _npc);
+            Assert.IsFalse(AllMemoryIssues().Any(i => i.Rule == "V30"));
+        }
+
+        [Test]
+        public void V30_QuestInProgressOnARivalsJoinChain_IsWarning()
+        {
+            var company = ListedFaction("company");
+            _acceptNode.shunnedAccess = ShunnedAccess.QuestInProgress;
+            _acceptNode.shunnedQuest = _quest;
+            _quest.joinChainOf = Faction("gang");
+            StringAssert.Contains("rival", Single(AllMemoryIssues(), "V30", IssueSeverity.Warning).Message);
+
+            _quest.joinChainOf = company;
+            SetField(_npc, typeof(NPCEntity), "_serviceFaction", company);
+            Assert.IsFalse(AllMemoryIssues().Any(i => i.Rule == "V30"), "its own faction's chain");
+        }
+
+        [Test]
+        public void V30_ServiceFactionOutsideCatalog_IsWarning()
+        {
+            ListedFaction("company");
+            SetField(_npc, typeof(NPCEntity), "_serviceFaction", Faction("gang"));
+            var issue = Single(QuestValidator.ValidateFactions(QuestReferenceIndex.Build(_sources)), "V30", IssueSeverity.Warning);
+            Assert.AreSame(_npc, issue.Context);
+        }
     }
 }

@@ -17,6 +17,7 @@
 | `FactSwitch` | Base value, optional fact, and `Fact Turns Off` (unticked = ON while the fact is true). Stored that way so a zero-filled list entry added in the Inspector works with just a fact. Read live: setting the fact flips Exclusive / Shuns / Hostile at once. The catalog warns when a fact can't change its switch. |
 | `FactionAct` (`ScriptableObjects/Factions/`) | Authored change: Join (optional `rankId`, empty = first rank) / Leave / SetRank / SetStanding (Hostile / Neutral / Friendly). Carried by `ChoiceOption.factionActs` (`Scripts/World/DIALOGUE_SYSTEM.md`) and `PlayerRewardSO._factionActs` (applied in `PlayerRewards.ApplyRewards`, a refusal = warning, the other rewards still pay). `FactionAct.Problem(act, catalog)` = Quest Explorer V28. |
 | Faction facts (`ScriptableObjects/Facts/FactionFact` + `FactionMemberFact` / `FactionRankFact` / `FactionStandingFact`) | Computed facts any reader can gate on — `Data/Facts/CLAUDE.md`. |
+| `ShunnedRules` (static, pure) | What a faction that shuns the player refuses: which NPCs shun, kept topics, brush-off line, area factions — see **Shunned** below. `ShunnedBehaviorTests`. |
 | `OnPlayerFactionChanged` (`GameEventSO_Faction`) | Raised once per faction whose record changed, after every record of a `Leave` cascade changed. Never by `Restore` and not by a relation-switch fact flipping (derived values are pull-only): listeners that cache faction state must re-read it on `OnLoadFinished`. `WorldStateManager` also raises `OnFactChanged` with key `Faction.{factionId}` (`FactionFact.KeyFor`) for each one, so quest parts / the quest log re-check faction facts. A relation fact flip already raises its own `OnFactChanged` (the any-key readers re-check derived shunning then). |
 
 ## Rules
@@ -60,3 +61,24 @@
 - **Never drive a relation switch with a faction fact**, directly or through an `ElapsedFact` / a quest whose parts read
   one (`FactionCatalogSO.OnValidate` warns for the direct case): a standing fact reads the switches. Runtime guard: past 8
   nested fact reads through the state, the fact counts as false and one `GameLog.Error` names it.
+
+## Shunned (spec-faction-4-shunned-behavior)
+
+`ShunnedRules` (static, pure, live reads; null state = nobody shuns) owns what a faction that shuns the player refuses:
+
+- **An NPC's factions** = its combat faction (`Entity.Faction`) + the optional `NPCEntity.ServiceFaction` (a catalog faction it
+  serves without fighting for it, e.g. a Company storekeeper who is a `Faction_Neutral` worker). `ShunningFaction(npc, state)`
+  = the first of them (service first) whose **effective** standing is Shunned. Earned and derived Shunned behave the same;
+  lifting either needs no cleanup. Hostile is not Shunned (the NPC has no dialogue at all then).
+- **Topics** (`StartDialogueNode.shunnedAccess`, `KeepsTopic`): every topic is hidden unless marked — `StoryCritical`;
+  `QuestInProgress` + `shunnedQuest` (started, not completed, not failed, and not tagged `joinChainOf` a faction that isn't
+  the NPC's); `FineTopic` (only on the `AuthorityNpc` of a catalog faction that shuns the player, whether or not the NPC belongs to
+  it — story 5 authors the fine). "No new quest offers" needs no flag: offers are unmarked topics.
+- **Brush-off line** (`BrushOffLine`): `NPCEntity.BrushOffBarks`, else the shunning faction's `FactionSO.BrushOffBarks`
+  (`Data/NPCs/Barks/Barks_Company_BrushOff`), else `FALLBACK_BRUSH_OFF` + one warning per NPC.
+- `IsListed(faction)` (public overload) builds no reason string and `GuardedRead` is one cached delegate: both are read on
+  perception paths (restricted areas), so keep them allocation-free. Flow in `Scripts/World/DIALOGUE_SYSTEM.md`.
+- **Restricted areas**: an area whose owner factions, or an owner NPC's combat / service faction, shun the player ignores its
+  legal window (`RestrictedArea.AreaFactions`); the hours window still applies (`Scripts/World/INTERACTION.md`).
+- Shunned never makes an NPC hostile and is never a partial flag: closing only some topics stays a per-topic condition on
+  membership.

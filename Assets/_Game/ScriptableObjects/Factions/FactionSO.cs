@@ -41,6 +41,9 @@ namespace Game.Factions
         [SerializeField] private List<FactionLoreEntry> _lore = new();
         [Tooltip("NPC whose fine topic clears an earned Shunned (optional).")]
         [SerializeField] private NPCEntity _authorityNpc;
+        [Tooltip("Lines this faction's NPCs say while it shuns the player (spec-faction-4-shunned-behavior). An NPC's own " +
+                 "brush-off barks win.")]
+        [SerializeField] private Game.Dialogue.BarkSetSO _brushOffBarks;
 
         /// <summary>Structural guard for walking parent-faction chains (a loop is a data error).</summary>
         public const int MAX_PARENT_DEPTH = 16;
@@ -63,6 +66,7 @@ namespace Game.Factions
         public IReadOnlyList<FactionRank> Ranks => _ranks;
         public IReadOnlyList<FactionLoreEntry> Lore => _lore;
         public NPCEntity AuthorityNpc => _authorityNpc;
+        public Game.Dialogue.BarkSetSO BrushOffBarks => _brushOffBarks;
 
         /// <summary>The rank with <paramref name="rankId"/>, or null.</summary>
         public FactionRank FindRank(string rankId)

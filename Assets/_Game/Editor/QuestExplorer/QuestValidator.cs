@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Game.Core;
+using Game.Dialogue;
 using Game.NPC;
 using Game.Quest;
 
@@ -330,6 +331,41 @@ namespace Game.Editor.QuestExplorer
                     $"{gate.Label} requires {memory.name}, which {QuestReferenceIndex.NpcDisplayName(gate.Npc)} doesn't have — the choice never shows",
                     memory, null);
             }
+
+            AddShunnedAccessIssue(memory, index, issues);
+        }
+
+        // V30 (spec-faction-4-shunned-behavior): a start topic marked to stay reachable while shunned that never can.
+        private static void AddShunnedAccessIssue(NPCMemoryEntrySO memory, QuestReferenceIndex index, List<ValidationIssue> issues)
+        {
+            var start = memory.effects?.startdialog;
+            if (start == null) return;
+            if (start.shunnedAccess == ShunnedAccess.QuestInProgress && start.shunnedQuest == null)
+            {
+                Add(issues, "V30", IssueSeverity.Error,
+                    $"{memory.name}: start topic '{start.name}' is marked QuestInProgress with no quest — hidden while shunned",
+                    memory, null);
+                return;
+            }
+            var owner = index.GetMemoryOwner(memory);
+            if (start.shunnedAccess == ShunnedAccess.QuestInProgress)
+            {
+                // A rival's join chain for this NPC: KeepsTopic never keeps it.
+                var chain = start.shunnedQuest.joinChainOf;
+                if (owner != null && chain != null && owner.Faction != chain && owner.ServiceFaction != chain)
+                    Add(issues, "V30", IssueSeverity.Warning,
+                        $"{memory.name}: start topic '{start.name}' keeps quest '{start.shunnedQuest.name}', the join chain of '{chain.name}', which isn't {QuestReferenceIndex.NpcDisplayName(owner)}'s faction — a rival's chain, never kept while shunned",
+                        memory, null);
+                return;
+            }
+            if (start.shunnedAccess != ShunnedAccess.FineTopic) return;
+            var catalog = index.FactionCatalog;
+            if (owner == null || catalog == null) return; // V16 / no catalog: nothing to check against
+            foreach (var faction in catalog.Factions)
+                if (faction != null && faction.AuthorityNpc == owner) return;
+            Add(issues, "V30", IssueSeverity.Warning,
+                $"{memory.name}: start topic '{start.name}' is a FineTopic, but {QuestReferenceIndex.NpcDisplayName(owner)} is no catalog faction's authority NPC — hidden while shunned",
+                memory, null);
         }
 
         // Progression order: Start (0) → step i (1 + i) → Completed / Failed (1 + stepCount). Notes are skipped by V12.
@@ -565,6 +601,15 @@ namespace Game.Editor.QuestExplorer
                 string problem = quest != null ? OutsideCatalog(quest.joinChainOf, catalog) : null;
                 if (problem != null)
                     Add(issues, "V28", IssueSeverity.Error, $"Quest '{quest.name}' join-chain tag: {problem}", quest, null);
+            }
+            // V30: a service faction outside the catalog never shuns the player (spec-faction-4-shunned-behavior).
+            foreach (var npc in index.Npcs)
+            {
+                if (npc == null || npc.ServiceFaction == null || catalog == null) continue;
+                if (catalog.FindById(npc.ServiceFaction.FactionId) == npc.ServiceFaction) continue;
+                Add(issues, "V30", IssueSeverity.Warning,
+                    $"{QuestReferenceIndex.NpcDisplayName(npc)}: service faction '{npc.ServiceFaction.name}' is not in the faction catalog — it never shuns the player",
+                    npc, null);
             }
             return issues;
         }

@@ -62,6 +62,9 @@ namespace Game.AI
 
         private Transform Post => _post != null ? _post : transform;
 
+        // Cached reader (no per-frame delegate allocation); only called while a WorldStateManager exists.
+        private static readonly System.Func<Fact, bool> s_getFact = fact => WorldStateManager.Instance.GetFact(fact);
+
         private void Awake()
         {
             _boxes = GetComponentsInChildren<BoxCollider>(true);
@@ -75,6 +78,8 @@ namespace Game.AI
                      _paidFact != null && _onDialogueSignal != null && _racket.firstStart != null;
             if (!_valid)
                 GameLog.Error(TAG, $"{name}: needs a racket (with firstStart), a collector with EntityHealth + NPCPresence, a paid fact and _onDialogueSignal — gate disabled");
+            else if (_racket.exemptWhile != null && System.Array.Exists(_racket.exemptWhile, f => f == null)) // Unity null: broken refs too
+                GameLog.Warn(TAG, $"{name}: racket '{_racket.name}' has an empty exempt-while slot — it never exempts anyone");
         }
 
         private void OnEnable()
@@ -135,7 +140,8 @@ namespace Game.AI
             GameClock clock = GameClock.Active;
             bool inHours = TollGateRules.IsCollectingHour(clock != null, clock != null ? clock.Hour : 0, _startHour, _endHour);
             bool beaten = _racket.beatenFact != null && wsm.GetFact(_racket.beatenFact);
-            if (!TollGateRules.CanCollect(inHours, wsm.GetFact(_paidFact), beaten, _armed, IsCollectorOnDuty())) return;
+            bool exempt = TollGateRules.IsExempt(_racket.exemptWhile, s_getFact);
+            if (!TollGateRules.CanCollect(inHours, wsm.GetFact(_paidFact), beaten, _armed, IsCollectorOnDuty(), exempt)) return;
 
             if (!_collector.BeginIntercept(player, _racket.talkDistance, _racket.interceptTimeout)) return;
             _phase = Phase.Approaching;

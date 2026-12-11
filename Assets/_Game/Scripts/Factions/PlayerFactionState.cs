@@ -32,6 +32,8 @@ namespace Game.Factions
         private List<FactionSO> _heldChanges;
         // Dry run (CanApply): refusals and changes are not logged.
         private bool _quiet;
+        // GuardedRead as one delegate (relation switches are read on perception / dialogue paths: no per-call allocation).
+        private readonly Func<Fact, bool> _guardedRead;
 
         public FactionCatalogSO Catalog => _catalog;
 
@@ -43,6 +45,7 @@ namespace Game.Factions
             _catalog = catalog;
             _readFact = readFact;
             _changed = changed;
+            _guardedRead = GuardedRead;
         }
 
         // ── Reads ──────────────────────────────────────────────────────────────
@@ -51,7 +54,10 @@ namespace Game.Factions
         /// True when <paramref name="faction"/> is in the catalog (with its factionId): the player holds a standing with
         /// it. Factions outside the catalog keep the combat lists (spec-faction-2-relationship-tiers-from-standing).
         /// </summary>
-        public bool IsListed(FactionSO faction) => IsListed(faction, out _);
+        public bool IsListed(FactionSO faction) =>
+            // No reason string: read on perception / dialogue paths (spec-faction-4-shunned-behavior review).
+            faction != null && _catalog != null && !string.IsNullOrEmpty(faction.FactionId) &&
+            _catalog.FindById(faction.FactionId) == faction;
 
         public bool IsMember(FactionSO faction) =>
             faction != null && _records.TryGetValue(faction, out var r) && r.rankId != null;
@@ -102,7 +108,7 @@ namespace Game.Factions
         {
             if (faction == null || _catalog == null) return false;
             foreach (var pair in _records)
-                if (pair.Value.rankId != null && pair.Key != faction && _catalog.Shuns(faction, pair.Key, GuardedRead))
+                if (pair.Value.rankId != null && pair.Key != faction && _catalog.Shuns(faction, pair.Key, _guardedRead))
                     return true;
             return false;
         }
@@ -156,7 +162,7 @@ namespace Game.Factions
             foreach (var held in Memberships())
             {
                 if (FactionSO.IsAncestorOf(held, faction) || FactionSO.IsAncestorOf(faction, held)) continue;
-                if (_catalog.IsExclusive(faction, held, GuardedRead))
+                if (_catalog.IsExclusive(faction, held, _guardedRead))
                     return Refuse("Join", faction, reason = $"membership is exclusive with '{held.name}'");
             }
 
@@ -490,7 +496,7 @@ namespace Game.Factions
             {
                 if (other == null || other == joined || !IsListed(other, out _)) continue;
                 if (FactionSO.IsAncestorOf(other, joined) || FactionSO.IsAncestorOf(joined, other)) continue;
-                if (!_catalog.IsExclusive(joined, other, GuardedRead) || IsJoinChainClosed(other)) continue;
+                if (!_catalog.IsExclusive(joined, other, _guardedRead) || IsJoinChainClosed(other)) continue;
                 GetOrCreate(other).joinChainClosed = true;
                 Log($"'{other.name}' join chain closed (exclusive with '{joined.name}')");
                 closed.Add(other);

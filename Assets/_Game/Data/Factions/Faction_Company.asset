@@ -27,3 +27,4 @@ MonoBehaviour:
   _ranks: []
   _lore: []
   _authorityNpc: {fileID: 0}
+  _brushOffBarks: {fileID: 11400000, guid: 0124b84f71bbb544ab438274b9ac916d, type: 2}

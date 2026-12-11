@@ -211,6 +211,9 @@ namespace Game.AI
             WorldStateManager wsm = WorldStateManager.Instance;
             if (wsm == null || _talkOpeners.Count == 0) return false;
             bool chasingThief = _brain != null && _brain.IsChasingThief;
+            // While a faction of this NPC shuns the player, only openers on kept topics play; the others stay pending.
+            NPCEntity npc = Data as NPCEntity;
+            bool shunned = ShunnedRules.ShunningFaction(npc, wsm.Factions) != null;
             for (int i = 0; i < _talkOpeners.Count; i++)
             {
                 NpcTalkOpener opener = _talkOpeners[i];
@@ -222,6 +225,11 @@ namespace Game.AI
                 }
                 if (!TalkOpenerRules.IsPending(true, wsm.GetFact(opener.condition), wsm.GetFact(opener.played), chasingThief))
                     continue;
+                if (shunned && !ShunnedRules.KeepsTopic(opener.topic, npc, wsm.Factions))
+                {
+                    GameLog.Info(TAG, $"{gameObject.name}: opener '{opener.topic.name}' held back — the player is shunned");
+                    continue;
+                }
                 if (!RaiseDialogueRequest(opener.topic, thenTopics: true)) return false;
                 if (CursorManager.IsLocked)
                 {
@@ -323,6 +331,7 @@ namespace Game.AI
                 forcedTopicThenTopics = thenTopics,
                 forcedLine      = forcedStartNode != null ? openingLine : null,
                 requester       = this,
+                npcEntity       = Data as NPCEntity,
             });
             return true;
         }

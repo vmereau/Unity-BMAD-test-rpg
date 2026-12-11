@@ -59,10 +59,14 @@ namespace Game.Editor.QuestExplorer
         public IReadOnlyList<FactionActBinding> FactionActs => _factionActs;
         /// <summary>The faction catalog found by the collector, or null.</summary>
         public Game.Factions.FactionCatalogSO FactionCatalog => _factionCatalog;
+        /// <summary>Every NPC asset found by the collector (V30: service faction).</summary>
+        public IReadOnlyList<NPCEntity> Npcs => _npcs;
+        private readonly List<NPCEntity> _npcs;
 
         private QuestReferenceIndex(IndexSources s)
         {
             _quests = NonNull(s.Quests);
+            _npcs = NonNull(s.Npcs);
             _allFacts = NonNull(s.AllFacts);
             _eventsManagerQuests = s.EventsManagerQuests ?? new HashSet<QuestSO>();
             _questLogQuests = s.QuestLogQuests ?? new HashSet<QuestSO>();

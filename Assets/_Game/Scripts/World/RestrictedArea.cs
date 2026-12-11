@@ -54,6 +54,7 @@ namespace Game.World
         }
 
         private BoxCollider[] _boxes = System.Array.Empty<BoxCollider>();
+        private List<FactionSO> _areaFactions; // owner factions + owner NPCs' factions (built once, on first need)
         private float _graceUntil = float.NegativeInfinity;
         private int _warnings;
         private double _lastWarningAt;
@@ -91,7 +92,28 @@ namespace Game.World
         private bool IsLegalWindowNow()
         {
             if (((_legalWhile?.Length ?? 0) + (_legalUntil?.Length ?? 0)) == 0) return false;
-            return WorldStateManager.Instance != null && Ownership.IsLegalWindowOpen(_legalWhile, _legalUntil, s_getFact);
+            WorldStateManager wsm = WorldStateManager.Instance;
+            if (wsm == null) return false;
+            // A faction that shuns the player never grants permission (spec-faction-4-shunned-behavior).
+            _areaFactions ??= AreaFactions(_ownerEntities, _ownerFactions);
+            if (ShunnedRules.AnyShuns(_areaFactions, wsm.Factions)) return false;
+            return Ownership.IsLegalWindowOpen(_legalWhile, _legalUntil, s_getFact);
+        }
+
+        /// <summary>
+        /// The factions this area belongs to: its owner factions, plus each owner NPC's combat and service faction. Only
+        /// catalog factions ever shun the player, so the others are harmless here.
+        /// </summary>
+        public static List<FactionSO> AreaFactions(IReadOnlyList<NPCEntity> ownerEntities, IReadOnlyList<FactionSO> ownerFactions)
+        {
+            var factions = new List<FactionSO>();
+            if (ownerFactions != null)
+                foreach (FactionSO faction in ownerFactions)
+                    if (faction != null && !factions.Contains(faction)) factions.Add(faction);
+            if (ownerEntities != null)
+                foreach (NPCEntity owner in ownerEntities)
+                    ShunnedRules.AddNpcFactions(owner, factions);
+            return factions;
         }
 
         private static bool HasEmptySlot(Fact[] facts)
@@ -105,6 +127,7 @@ namespace Game.World
         private void Awake()
         {
             DebugName = gameObject.name;
+            _areaFactions ??= AreaFactions(_ownerEntities, _ownerFactions);
             _boxes = GetComponentsInChildren<BoxCollider>(true);
             if (_boxes.Length == 0)
                 GameLog.Warn(TAG, $"{DebugName}: no BoxCollider shape — the area contains nothing");

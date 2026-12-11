@@ -225,6 +225,11 @@ namespace Game.Editor.QuestExplorer
             sb.AppendLine(start == null
                 ? "- Start dialogue: none"
                 : $"- Start dialogue: `{start.name}`{(start.dialogueFact != null ? $" (sets `{start.dialogueFact.name}`)" : string.Empty)}");
+            if (start != null && start.shunnedAccess != Game.Dialogue.ShunnedAccess.Hidden)
+                sb.AppendLine($"- While shunned: {start.shunnedAccess}" +
+                              (start.shunnedAccess == Game.Dialogue.ShunnedAccess.QuestInProgress
+                                  ? $" (`{(start.shunnedQuest != null ? start.shunnedQuest.name : "no quest")}`)"
+                                  : string.Empty));
             var gates = index.GetGates(memory);
             sb.AppendLine($"- Gates choices: {(gates.Count == 0 ? "none" : string.Empty)}");
             foreach (var gate in gates) sb.AppendLine($"  - {gate.Label}");

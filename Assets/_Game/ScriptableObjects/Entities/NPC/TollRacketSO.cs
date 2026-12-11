@@ -17,6 +17,9 @@ namespace Game.NPC
         public WorldFact deferredFact;
         [Tooltip("Set when the player knocks the collector out in a fight with him — no gate of this racket collects again.")]
         public WorldFact beatenFact;
+        [Tooltip("No gate of this racket stops the player while ANY of these is true (any Fact, e.g. a faction member " +
+                 "fact). Empty slots never exempt.")]
+        public Fact[] exemptWhile = System.Array.Empty<Fact>();
 
         [Header("Forced topics")]
         [Tooltip("Opener when no gate of this racket has been paid yet.")]

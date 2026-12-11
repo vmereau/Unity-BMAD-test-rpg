@@ -28,7 +28,7 @@ QuestReferenceIndex.Build()     pure: Fact → setters / readers, dialogue node 
         │                        choices (MemoryGateLink), memory ownership, quest → involved memories
         │                        (reads / sets quest facts), static EvaluateMemory. UI-agnostic
         ▼                        (reuse it for a future graph view)
-QuestValidator.Validate()       pure rules V1–V25, V27, V29 (+ V26: ValidatePockets, V28: ValidateFactions) → ValidationIssue (sorted Error → Warning → Info).
+QuestValidator.Validate()       pure rules V1–V25, V27, V29, V30 (+ V26: ValidatePockets, V28 / V30: ValidateFactions) → ValidationIssue (sorted Error → Warning → Info).
                                 V14–V17 are memory rules, scoped to memories involved in the quest;
                                 V20–V24 are outcome-logic rules (ValidateOutcomes);
                                 V26 is global (ValidatePockets), like ValidateAllMemories
@@ -155,6 +155,10 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   `QuestFact` among its invalidations (Info when it has no `joinChainClosedEntry`). Several acts of one choice / reward on the
   same faction make one setter. **V22** treats a tagged quest as having failed parts. The report prints the tag
   under the quest header.
+- **V30** (spec-faction-4-shunned-behavior): in the memory rules, a start topic marked `QuestInProgress` with no
+  `shunnedQuest` (Error), or whose quest is the join chain of a faction that isn't the owner's combat / service faction
+  (Warning, never kept), or `FineTopic` on an NPC that is no catalog faction's `AuthorityNpc` (Warning) — hidden while shunned; in `ValidateFactions`, an NPC whose `ServiceFaction` is outside the catalog
+  (Warning, over `index.Npcs`). The report prints a non-Hidden mark as "While shunned: …" in the memory body.
 - `ChoiceOption.requiredMemory` must be in the **owning NPC's** `memories` list (runtime checks only that
   NPC's active memories), or the choice never shows (V17).
 - Memory condition rows capture array indices: after an edit the row is disabled until the debounced

@@ -19,10 +19,23 @@ namespace Game.AI
 
         /// <summary>
         /// The gate stops the player: in hours, this gate unpaid, the collector never beaten, re-armed since the last
-        /// encounter (the player left the zone) and the collector on duty at the post.
+        /// encounter (the player left the zone), the collector on duty at the post, and the player not exempt from the
+        /// racket (<see cref="IsExempt"/>).
         /// </summary>
-        public static bool CanCollect(bool inHours, bool paid, bool beaten, bool armed, bool onDuty) =>
-            inHours && !paid && !beaten && armed && onDuty;
+        public static bool CanCollect(bool inHours, bool paid, bool beaten, bool armed, bool onDuty, bool exempt = false) =>
+            inHours && !paid && !beaten && armed && onDuty && !exempt;
+
+        /// <summary>
+        /// The racket leaves the player alone while ANY of <paramref name="exemptWhile"/> is true (e.g. a faction member
+        /// fact; spec-faction-4-shunned-behavior). Empty slots never exempt. Null list / reader = not exempt.
+        /// </summary>
+        public static bool IsExempt(Fact[] exemptWhile, System.Func<Fact, bool> readFact)
+        {
+            if (exemptWhile == null || readFact == null) return false;
+            foreach (Fact fact in exemptWhile)
+                if (fact != null && readFact(fact)) return true;
+            return false;
+        }
 
         /// <summary>The mocking "already paid over there" opener when any other gate of the racket was paid.</summary>
         public static bool UseOtherGateOpener(bool anyOtherGatePaid) => anyOtherGatePaid;

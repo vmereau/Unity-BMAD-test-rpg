@@ -171,7 +171,9 @@ check. Both lists empty = unchanged; `_legalUntil` filled alone = legal from the
 keeps the window closed (warned in `Awake`). Facts are read only inside the hours window, and `TryFindTrespassedArea`
 reads them only once the point is inside. A window set as a prefab-instance override (hut areas) is indexed by the Quest
 Explorer only while the scene is loaded. Opening the window doesn't stop a brawl already running, and warnings given
-before it still count once it closes. Tests: `RestrictedAreaLegalWindowTests`. Quest Explorer readers `[Area legal]` / `[Area legal until]` (the latter is a closer, like
+before it still count once it closes. **Shunned** (spec-faction-4-shunned-behavior): while a faction of the area — an
+`_ownerFactions` entry, or an `_ownerEntities` NPC's combat or service faction (`AreaFactions`, built once) — shuns the
+player, the legal window counts as closed (read live); the hours window still applies. Tests: `RestrictedAreaLegalWindowTests`, `ShunnedBehaviorTests`. Quest Explorer readers `[Area legal]` / `[Area legal until]` (the latter is a closer, like
 `[Legal until]`).
 
 - Static active list + `TryFindTrespassedArea(point, entity, faction, out area)` (owned, restricted now, contains).

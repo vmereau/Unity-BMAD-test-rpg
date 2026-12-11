@@ -53,6 +53,23 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
 
 ---
 
+## Shunned NPCs (spec-faction-4-shunned-behavior)
+
+- The request carries `NPCDialogueRequestData.npcEntity`; `DialogueSystem` reads `ShunnedRules.ShunningFaction` **live** on
+  every topic build (`GetCurrentStartNodes`, so `RestoreTopics` too) and on every shop node. Rules: `Scripts/Factions/CLAUDE.md`
+  → Shunned.
+- **Talk while shunned:** no kept topic → `OpenLine` with the brush-off line (closes; the requester's close request still
+  closes it). Kept topics → `Open(kept)` + the line through the runtime line node (no next) → its end shows the filtered list
+  (+ Farewell). The line is outside any topic: `_lineWithoutTopic` makes `NotifyTopicCompleted` record nothing.
+- **Shop node while shunned** (reached from a kept chain, a forced topic included — trade is refused everywhere): the
+  brush-off line instead of trade, ending the topic as usual (its `dialogueFact` is recorded, so quest progress through it
+  never stalls).
+- A choice that makes the NPC shun the player mid-talk filters the next topic list. NPC-initiated dialogue (forced lines,
+  forced topics, toll stops) is unchanged; a `thenTopics` forced topic ends on the filtered list.
+- Talk openers on topics that aren't kept stay pending (`NPCPresence.TryPlayTalkOpener`, not spent).
+
+---
+
 ## Daily ration topic
 
 - `DailyRationDialogueNode : StartDialogueNode` (Create → Game/Dialogue/Daily Ration Node): `item`, `perDay`, `noneLeftLine`,

@@ -2,6 +2,7 @@ using Game.AI;
 using Game.Core;
 using Game.Dialogue;
 using Game.Economy;
+using Game.Factions;
 using Game.Inventory;
 using Game.NPC;
 using Game.Player;
@@ -59,6 +60,9 @@ namespace Game.World
         private StartDialogueNode _currentStartNode;
         private string _currentNPCName;
         private NPCPresence _currentRequester; // the NPC whose request opened this dialogue (null: forced line, none)
+        private NPCEntity _currentNpcEntity;   // its factions decide whether it shuns the player (read live)
+        private bool _lineWithoutTopic;        // a brush-off line is shown outside any topic: its end records nothing
+        private int _brushOffLastIndex = -1;
         private readonly System.Collections.Generic.HashSet<DialogueNode> _warnedNoId = new();
         private readonly System.Collections.Generic.HashSet<DailyRationDialogueNode> _warnedNoWakeHour = new();
 
@@ -147,6 +151,8 @@ namespace Game.World
             _currentNPCGoldSystem = data.npcGoldSystem;
             _currentNPCName = data.npcName;
             _currentRequester = data.requester;
+            _currentNpcEntity = data.npcEntity;
+            _lineWithoutTopic = false;
 
             // NPC-initiated topic (e.g. a toll collector stopping the player): straight into the chain, no topic list.
             if (data.forcedStartNode != null)
@@ -176,9 +182,14 @@ namespace Game.World
                 return;
             }
 
-            StartDialogueNode[] startNodes = _currentGraph != null
-                ? _currentGraph.GetAvailableStartNodes(_currentNPCMemory)
-                : System.Array.Empty<StartDialogueNode>();
+            // Shunned: only the kept topics, after a brush-off line (spec-faction-4-shunned-behavior).
+            StartDialogueNode[] startNodes = GetCurrentStartNodes();
+            Game.Factions.FactionSO shunning = CurrentShunningFaction();
+            if (shunning != null)
+            {
+                OpenBrushOff(data, shunning, startNodes);
+                return;
+            }
 
             _dialogueUI.Open(data.npcName, startNodes);
             IsOpen = true;
@@ -207,7 +218,16 @@ namespace Game.World
                     break;
 
                 case ShopDialogueNode shopNode:
-                    if (_currentNPCInventory == null)
+                    Game.Factions.FactionSO shunningTrader = CurrentShunningFaction();
+                    if (shunningTrader != null)
+                    {
+                        // No trade while shunned: the brush-off line ends the topic as the trade would have (its
+                        // dialogueFact is still recorded, so quest progress through it never stalls), then the topic list.
+                        GameLog.Info(TAG, $"{_currentNPCName} refuses to trade — the player is shunned by {shunningTrader.name}");
+                        AdvanceToNode(GetOpeningLineNode(
+                            ShunnedRules.BrushOffLine(_currentNpcEntity, shunningTrader, ref _brushOffLastIndex), null));
+                    }
+                    else if (_currentNPCInventory == null)
                     {
                         GameLog.Warn(TAG, "ShopDialogueNode reached but NPC has no InventorySystem — treating as regular text");
                         _dialogueUI.ShowTextNode(shopNode);
@@ -259,6 +279,7 @@ namespace Game.World
         public void StartTopic(StartDialogueNode startNode)
         {
             _currentStartNode = startNode;
+            _lineWithoutTopic = false;
             if (startNode == null) return;
             // A daily ration is a service the player comes back for: never marked seen, so never dimmed / sorted down.
             if (!(startNode is DailyRationDialogueNode))
@@ -367,6 +388,11 @@ namespace Game.World
         /// </summary>
         public void NotifyTopicCompleted()
         {
+            if (_currentStartNode == null && _lineWithoutTopic)
+            {
+                _lineWithoutTopic = false; // a brush-off line ended: no topic to record
+                return;
+            }
             if (_currentStartNode == null)
             {
                 GameLog.Warn(TAG, "NotifyTopicCompleted called but no active start node — played state not recorded");
@@ -681,7 +707,53 @@ namespace Game.World
         public StartDialogueNode[] GetCurrentStartNodes()
         {
             if (_currentGraph == null) return System.Array.Empty<StartDialogueNode>();
-            return _currentGraph.GetAvailableStartNodes(_currentNPCMemory);
+            StartDialogueNode[] nodes = _currentGraph.GetAvailableStartNodes(_currentNPCMemory);
+            // While a faction of this NPC shuns the player, only the marked topics stay (read live: a choice may have
+            // just changed the standing).
+            if (CurrentShunningFaction() == null) return nodes;
+            return ShunnedRules.KeptTopics(nodes, _currentNpcEntity, CurrentFactionState());
+        }
+
+        // ── Shunned (spec-faction-4-shunned-behavior) ─────────────────────────
+
+        private static Game.Factions.PlayerFactionState CurrentFactionState()
+        {
+            WorldStateManager wsm = WorldStateManager.Instance;
+            return wsm != null ? wsm.Factions : null;
+        }
+
+        /// <summary>The current NPC's faction that shuns the player now, or null.</summary>
+        private Game.Factions.FactionSO CurrentShunningFaction() =>
+            ShunnedRules.ShunningFaction(_currentNpcEntity, CurrentFactionState());
+
+        // Talk while shunned: a brush-off line. No kept topic → a forced line that closes the dialogue; otherwise the
+        // line, then the kept topics (+ Farewell).
+        private void OpenBrushOff(NPCDialogueRequestData data, Game.Factions.FactionSO shunning, StartDialogueNode[] keptTopics)
+        {
+            string line = ShunnedRules.BrushOffLine(_currentNpcEntity, shunning, ref _brushOffLastIndex);
+            IsOpen = true;
+            if (_playerStateManager != null)
+                _playerStateManager.SetInDialogue(true);
+            CursorManager.Unlock();
+            if (keptTopics.Length == 0)
+            {
+                ClearContext();
+                _currentRequester = data.requester; // its close request still closes the line
+                _dialogueUI.OpenLine(data.npcName, line);
+                GameLog.Info(TAG, $"{data.npcName} brushes the player off (shunned by {shunning.name})");
+                return;
+            }
+            _dialogueUI.Open(data.npcName, keptTopics);
+            ShowLineWithoutTopic(line);
+            GameLog.Info(TAG, $"{data.npcName} brushes the player off (shunned by {shunning.name}) — {keptTopics.Length} topic(s) kept");
+        }
+
+        // A line outside any topic: its end shows the topic list and records nothing.
+        private void ShowLineWithoutTopic(string line)
+        {
+            _currentStartNode = null;
+            _lineWithoutTopic = true;
+            AdvanceToNode(GetOpeningLineNode(line, null));
         }
 
         /// <summary>
@@ -867,6 +939,8 @@ namespace Game.World
             _currentStartNode = null;
             _currentNPCName = null;
             _currentRequester = null;
+            _currentNpcEntity = null;
+            _lineWithoutTopic = false;
         }
 
         private TeachChoiceOption[] FilterLearnedSkillChoices(TeachChoiceOption[] choices)
