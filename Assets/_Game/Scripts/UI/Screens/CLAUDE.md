@@ -2,7 +2,7 @@
 
 > Screen management contract, full-screen tab panels, the Esc Game Menu (save / load / options / quit), death screen
 > and loading overlay.
-> The Skills tab panel lives in `Scripts/UI/Skills/`. `IScreenPanel` contract, cursor and input lifecycle: `Scripts/UI/CLAUDE.md`.
+> The Skills tab panel lives in `Scripts/UI/Skills/`, the Factions tab in `Scripts/UI/Factions/`. `IScreenPanel` contract, cursor and input lifecycle: `Scripts/UI/CLAUDE.md`.
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Script | Purpose |
 |--------|---------|
-| `UIScreenManager` | Opens/closes full-screen tabs. Owns `InputSystem_Actions`; listens to `InventoryToggle` (I), `QuestLogToggle` (J), `CharacterStatsToggle` (P) and `SkillsToggle` (K) input actions. Reads `PlayerStateManager` (never writes it) to refuse `OpenTab` while `IsInDialogue` / `IsDead` / `IsIncapacitated` / `IsExecuting`; wires the tab buttons. |
+| `UIScreenManager` | Opens/closes full-screen tabs. Owns `InputSystem_Actions`; listens to `InventoryToggle` (I), `QuestLogToggle` (J), `CharacterStatsToggle` (P), `SkillsToggle` (K) and `FactionsToggle` (O) input actions. `OpenFactions(faction)` opens the Factions tab with that faction selected (stats-screen rank line). Reads `PlayerStateManager` (never writes it) to refuse `OpenTab` while `IsInDialogue` / `IsDead` / `IsIncapacitated` / `IsExecuting`; wires the tab buttons. |
 | `IScreenPanel` | Interface every full-screen tab panel implements — contract in `Scripts/UI/CLAUDE.md` → IScreenPanel Contract. |
-| `CharacterStatsUI` | Character stats screen. Shows level, XP, LP, HP, stamina, and all base stats. Implements `IScreenPanel`. |
+| `CharacterStatsUI` | Character stats screen. Shows level, XP, LP, HP, stamina, all base stats, and one rank line per faction membership (`Section_Factions`, hidden when unaligned; a click opens the Factions tab). Implements `IScreenPanel`. |
 | `OptionsUI` | Game Menu sub-panel (not a tab), implements `IScreenPanel` (the Game Menu owns the cursor). `MusicVolumeRow` / `SfxVolumeRow` sliders → `MusicVolumeSettings.Set` / `SfxVolumeSettings.Set` live; `OnScreenOpen` syncs the slider without notify, `OnScreenClose` flushes PlayerPrefs. Add new settings as rows that are siblings of `Title` under `OptionsUI`. |
 | `GameMenuUI` | Esc menu: Resume / Save Game / Load Game / Options / Quit (confirm). Pauses (`timeScale = 0`) + unlocks cursor; Close restores both. Save button disabled with `SaveSystem.CanSave` reason. Hides (without touching timeScale / cursor) on `OnLoadStarted`. |
 | `SaveSlotListUI` / `SaveSlotEntryUI` | Slot list sub-panel (`Prefabs/UI/SaveSlotList.prefab`, shared by the Game Menu and the start menu). Save mode: manual slots only, overwrite confirm. Load mode: all slots, valid rows clickable, load confirm. `Show(mode, onLoad)`: with `onLoad` (start menu) a confirmed load row calls it with the slot id instead of `SaveSystem.Load`. Delete on every existing row. Static `FormatSlotLabel` / `FormatDetails` / `FormatTimestamp` / `FormatPlaytime` (tested by `SaveSlotListFormatTests`). |
@@ -31,7 +31,12 @@
   indexed by it and must have the same length, ordered by `ScreenTab` value — a mismatch causes
   `IndexOutOfRangeException` at runtime.
 - Adding a new tab requires: new enum value + new entry in both arrays (on `UICanvas.prefab`) + a `TabButton_*` in
-  `TabBar.prefab`. Inserting before an existing value shifts it — reorder both arrays in the same change.
+  `TabBar.prefab`. Inserting before an existing value shifts it — reorder both arrays in the same change. Values today:
+  Inventory 0, QuestLog 1, CharacterStats 2, Skills 3, Factions 4.
+- `UICanvas` overrides each tab button's width on its `TabBar` instance (the layout group doesn't drive widths): a
+  width change must be made on the `UICanvas` instance, not only in `TabBar.prefab`. Five buttons, 200 × 100.
+- `Menus` is a **zero-size** rect: a tab root with stretch anchors needs `sizeDelta` 1920 × 1080 (as `QuestLogUI` and
+  `FactionScreenUI` have), or its top-left-anchored panels end up around the screen centre.
 
 ---
 
@@ -49,6 +54,10 @@
 
 - Holds direct MonoBehaviour refs (`LevelSystem`, `XPSystem`, etc.) — intentional prototype shortcut; no dedicated event channel exposes all needed values yet.
 - Refreshes all labels in `OnScreenOpen()` rather than subscribing to per-stat events.
+- **Faction rank lines** (spec-faction-6): `_factionLinesRoot` = `Section_Factions`, `_factionLineTemplate` = an inactive
+  Button + TMP child cloned per membership (text from `FactionScreenModel.StatsLines`), `_screenManager` for the click.
+  Rebuilt on enable, `OnPlayerFactionChanged`, and `OnLoadFinished` (which re-reads every label: a load raises no stat
+  event). All optional: missing → one warning, no lines.
 - Subscribes to `GameEventSO_Int _onLevelUp`, `_onLPChanged`, and `GameEventSO_Float _onPlayerHealthChanged` in `OnEnable` for live updates while open.
 
 ---

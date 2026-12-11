@@ -121,6 +121,20 @@ namespace Game.Factions
             return false;
         }
 
+        /// <summary>
+        /// The held memberships <paramref name="faction"/> shuns now, in catalog order: the causes of its derived
+        /// shunning (spec-faction-6, Faction screen). Same live read as <see cref="IsDerivedShunned"/>; empty when none.
+        /// </summary>
+        public List<FactionSO> ShunnersOf(FactionSO faction)
+        {
+            var list = new List<FactionSO>();
+            if (faction == null || _catalog == null) return list;
+            foreach (var held in _catalog.Factions)
+                if (held != null && held != faction && IsMember(held) && _catalog.Shuns(faction, held, _guardedRead))
+                    list.Add(held);
+            return list;
+        }
+
         /// <summary>The worse of the earned standing and the derived shunning (Hostile &lt; Shunned &lt; the rest).</summary>
         public FactionStanding GetEffective(FactionSO faction)
         {

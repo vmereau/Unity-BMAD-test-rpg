@@ -19,6 +19,7 @@
 | Faction facts (`ScriptableObjects/Facts/FactionFact` + `FactionMemberFact` / `FactionRankFact` / `FactionStandingFact`) | Computed facts any reader can gate on — `Data/Facts/CLAUDE.md`. |
 | `ShunnedRules` (static, pure) | What a faction that shuns the player refuses: which NPCs shun, kept topics, brush-off line, area factions, fine topic visibility — see **Shunned** below. `ShunnedBehaviorTests`. |
 | `MurderRules` (static, pure) | Which of a murder victim's factions a witness belongs to, and the gold a choice's `PayFine` acts cost — see **Murder and fine**. `MurderFineTests`. |
+| `ShunnersOf(f)` | The held memberships `f` shuns now (catalog order) — the causes of its derived shunning, read by the Faction screen (`Scripts/UI/Factions/CLAUDE.md`). Read-only, same live read as `IsDerivedShunned`. |
 | `OnPlayerFactionChanged` (`GameEventSO_Faction`) | Raised once per faction whose record changed, after every record of a `Leave` cascade changed. Never by `Restore` and not by a relation-switch fact flipping (derived values are pull-only): listeners that cache faction state must re-read it on `OnLoadFinished`. `WorldStateManager` also raises `OnFactChanged` with key `Faction.{factionId}` (`FactionFact.KeyFor`) for each one, so quest parts / the quest log re-check faction facts. A relation fact flip already raises its own `OnFactChanged` (the any-key readers re-check derived shunning then). |
 
 ## Rules

@@ -1,4 +1,5 @@
 using Game.Core;
+using Game.Factions;
 using Game.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,10 +7,10 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    public enum ScreenTab { Inventory = 0, QuestLog = 1, CharacterStats = 2, Skills = 3 }
+    public enum ScreenTab { Inventory = 0, QuestLog = 1, CharacterStats = 2, Skills = 3, Factions = 4 }
 
     /// <summary>
-    /// Opens / closes the character tabs (I / J / C / K, tab buttons) and routes Esc:
+    /// Opens / closes the character tabs (I / J / P / K / O, tab buttons) and routes Esc:
     /// open tab → close it; Game Menu open → <see cref="GameMenuUI.HandleBack"/>; plain gameplay → open the Game Menu.
     /// "Plain gameplay" is sampled in LateUpdate (previous frame), so the Esc press that closes a dialogue /
     /// container / trade window (whose own Cancel handlers re-lock the cursor this frame) never also opens the menu.
@@ -52,6 +53,7 @@ namespace Game.UI
             _input.Player.CharacterStatsToggle.performed += HandleCharacterStatsToggle;
             _input.Player.QuestLogToggle.performed += HandleQuestLogToggle;
             _input.Player.SkillsToggle.performed += HandleSkillsToggle;
+            _input.Player.FactionsToggle.performed += HandleFactionsToggle;
             _input.UI.Cancel.performed += HandleCancel;
             WireTabButtons();
             _onLoadStarted?.AddListener(HandleLoadStarted);
@@ -66,6 +68,7 @@ namespace Game.UI
             _input.Player.CharacterStatsToggle.performed -= HandleCharacterStatsToggle;
             _input.Player.QuestLogToggle.performed -= HandleQuestLogToggle;
             _input.Player.SkillsToggle.performed -= HandleSkillsToggle;
+            _input.Player.FactionsToggle.performed -= HandleFactionsToggle;
             _input.UI.Cancel.performed -= HandleCancel;
             _input.Player.Disable();
             _input.UI.Disable();
@@ -104,18 +107,19 @@ namespace Game.UI
                 OpenTab(tab);
         }
 
-        public void OpenTab(ScreenTab tab)
+        /// <summary>Opens <paramref name="tab"/>; false when refused. True when it is already the open tab.</summary>
+        public bool OpenTab(ScreenTab tab)
         {
             // Incapacitated: an equip change mid-stagger would swap the animator controller and cut the reaction clip.
             if (_playerStateManager != null && (_playerStateManager.IsInDialogue || _playerStateManager.IsDead
-                                                || _playerStateManager.IsIncapacitated || _playerStateManager.IsExecuting)) return;
-            if (IsGameMenuOpen) return;
-            if (_activeTab == tab) return;
+                                                || _playerStateManager.IsIncapacitated || _playerStateManager.IsExecuting)) return false;
+            if (IsGameMenuOpen) return false;
+            if (_activeTab == tab) return true;
             // No tab open but the cursor is unlocked → a world screen (container, cooking, sleep, trade) owns it.
             if (!_activeTab.HasValue && !CursorManager.IsLocked)
             {
                 GameLog.Info(TAG, $"OpenTab({tab}) ignored — cursor unlocked by another screen");
-                return;
+                return false;
             }
 
             // Close current tab content if switching
@@ -141,6 +145,23 @@ namespace Game.UI
 
             CursorManager.Unlock();
             GameLog.Info(TAG, $"Opened tab: {tab}");
+            return true;
+        }
+
+        /// <summary>
+        /// Opens the Factions tab with <paramref name="faction"/> selected (the stats-screen rank line,
+        /// spec-faction-6-faction-screen-and-stats-line). Refused like <see cref="OpenTab"/>; a refusal leaves the
+        /// tab's own selection untouched.
+        /// </summary>
+        public void OpenFactions(FactionSO faction)
+        {
+            if (!OpenTab(ScreenTab.Factions)) return;
+            int idx = (int)ScreenTab.Factions;
+            var panel = _tabPanelRoots != null && idx < _tabPanelRoots.Length && _tabPanelRoots[idx] != null
+                ? _tabPanelRoots[idx].GetComponent<FactionScreenUI>()
+                : null;
+            if (panel == null) GameLog.Warn(TAG, "No FactionScreenUI on the Factions tab root — no faction selected");
+            else panel.Select(faction);
         }
 
         public void CloseAll()
@@ -206,6 +227,14 @@ namespace Game.UI
                 CloseAll();
             else
                 OpenTab(ScreenTab.Skills);
+        }
+
+        private void HandleFactionsToggle(InputAction.CallbackContext ctx)
+        {
+            if (_activeTab == ScreenTab.Factions)
+                CloseAll();
+            else
+                OpenTab(ScreenTab.Factions);
         }
 
         private void HandleCancel(InputAction.CallbackContext ctx)

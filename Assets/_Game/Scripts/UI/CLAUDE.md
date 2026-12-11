@@ -1,7 +1,7 @@
 # CLAUDE.md — Assets/_Game/Scripts/UI
 
 > Loaded when Claude accesses files in this folder. Project rules shared by all UI scripts.
-> Sub-folder CLAUDE.md files (`HUD/`, `Inventory/`, `Crafting/`, `Quest/`, `Skills/`, `Dialogue/`, `Screens/`) cover
+> Sub-folder CLAUDE.md files (`HUD/`, `Inventory/`, `Crafting/`, `Quest/`, `Skills/`, `Factions/`, `Dialogue/`, `Screens/`) cover
 > each UI subsystem; the `UICanvas` hierarchy is in `Prefabs/UI/CLAUDE.md`.
 
 ---
@@ -15,6 +15,7 @@
 | `Crafting/` | Cooking / smithing screen (`CookingUI` Experiment / Recipes tabs, smithing = Recipes only, ingredient reference slots, recipe rows, recipe item card + `CookingRecipeActions`, inventory-grid adapter) — see `Scripts/UI/Crafting/CLAUDE.md` |
 | `Quest/` | Quest log screen, quest list / info panels |
 | `Skills/` | Skills tab: skill list, skill detail panel + formatter |
+| `Factions/` | Factions tab (O): faction list + details, pure card model (`FactionScreenModel`) also used for the stats-screen rank lines |
 | `Dialogue/` | NPC dialogue panel, topic / choice display, keyboard shortcuts |
 | `Screens/` | `UIScreenManager`, `IScreenPanel` contract, character stats, Game Menu (save / load / options), death screen, loading overlay |
 

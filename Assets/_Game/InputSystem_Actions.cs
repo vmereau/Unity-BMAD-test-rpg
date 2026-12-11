@@ -300,6 +300,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""FactionsToggle"",
+                    ""type"": ""Button"",
+                    ""id"": ""fac70001-fac7-4fac-8fac-fac70001fac7"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""QuickSave"",
                     ""type"": ""Button"",
                     ""id"": ""5a7e0001-5a7e-4a7e-8a7e-5a7e00015a7e"",
@@ -851,6 +860,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""SkillsToggle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fac70002-fac7-4fac-8fac-fac70002fac7"",
+                    ""path"": ""<Keyboard>/o"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""FactionsToggle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1809,6 +1829,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_CharacterStatsToggle = m_Player.FindAction("CharacterStatsToggle", throwIfNotFound: true);
         m_Player_QuestLogToggle = m_Player.FindAction("QuestLogToggle", throwIfNotFound: true);
         m_Player_SkillsToggle = m_Player.FindAction("SkillsToggle", throwIfNotFound: true);
+        m_Player_FactionsToggle = m_Player.FindAction("FactionsToggle", throwIfNotFound: true);
         m_Player_QuickSave = m_Player.FindAction("QuickSave", throwIfNotFound: true);
         m_Player_QuickLoad = m_Player.FindAction("QuickLoad", throwIfNotFound: true);
         m_Player_ToggleStealthDebug = m_Player.FindAction("ToggleStealthDebug", throwIfNotFound: true);
@@ -1942,6 +1963,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_CharacterStatsToggle;
     private readonly InputAction m_Player_QuestLogToggle;
     private readonly InputAction m_Player_SkillsToggle;
+    private readonly InputAction m_Player_FactionsToggle;
     private readonly InputAction m_Player_QuickSave;
     private readonly InputAction m_Player_QuickLoad;
     private readonly InputAction m_Player_ToggleStealthDebug;
@@ -2021,6 +2043,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         public InputAction @QuestLogToggle => m_Wrapper.m_Player_QuestLogToggle;
         /// <summary>Provides access to the underlying input action "Player/SkillsToggle".</summary>
         public InputAction @SkillsToggle => m_Wrapper.m_Player_SkillsToggle;
+        /// <summary>Provides access to the underlying input action "Player/FactionsToggle".</summary>
+        public InputAction @FactionsToggle => m_Wrapper.m_Player_FactionsToggle;
         /// <summary>Provides access to the underlying input action "Player/QuickSave".</summary>
         public InputAction @QuickSave => m_Wrapper.m_Player_QuickSave;
         /// <summary>Provides access to the underlying input action "Player/QuickLoad".</summary>

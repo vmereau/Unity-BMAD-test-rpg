@@ -17,7 +17,7 @@ Re-measure with `UILayoutCapture.Measure` after any layout change and update thi
 | HUD | Action bar | 758, 996, 404×64 | 6 slots 64×64, gap 4, icon 52, key label font 10, stack font 12 |
 | HUD | Interaction prompt | centre, ~147×61 | Auto-width card above target, key badge 32×32 |
 | HUD | Toast stack | full width, y 236, h 100 | Upper third |
-| Menus | Tab bar | 460, 31, 1000×100 | 4 tabs 243×100, font 40 |
+| Menus | Tab bar | 440, 31, 1040×100 | 5 tabs 200×100, gap 10, font 40 (spec-faction-6, not re-measured) |
 | Inventory | Equipment paper doll | 40, 140, 496×800 | Header 72,164 (font 18) + divider 72,196 432×2; silhouette 158,214 260×700; 7 slots 88×88 (frame 4, icon 84 %, caption 17 under, empty label 15): left x 72 Helmet y200 · Armor 370 · Weapon 540 · Ring1 710, right x 416 Necklace 286 · Offhand 540 · Ring2 710; dashed leader lines 2 px (3 px selected / valid). Measured 2026-11-26 (spec-inventory-equipment-paper-doll) |
 | Inventory | Item grid panel | 576, 140, 768×800 | Filter strip 591,154 738×52 (9 tabs 52×52, gap 6); grid 591,216, cells 80×80, gap 5 → 8 columns; Gold footer 591,902 h30 font 24 |
 | Inventory | Item detail | 1440, 140, 384×800 | Header 96 (icon + name + category), price row, action buttons (Drop / Use / Equip) |
@@ -26,6 +26,8 @@ Re-measure with `UILayoutCapture.Measure` after any layout change and update thi
 | Quest log | Info | 672, 140, 1152×800 | Header 160 |
 | Character | Panel | 660, 140, 600×800 | Single centred column |
 | Skills | Panel | 660, 190, 600×700 | List 220 wide · detail 332 wide |
+| Factions | List | 96, 140, 480×800 | Title 70 + divider; rows 96 tall, gap 6: emblem well 80 (`SlotWell`, multiplier 32), name 28, standing 22 |
+| Factions | Info | 672, 140, 1152×800 | Emblem well 128 at 24,16; name 40; standing 26; divider at 160; details scroll (text 25) |
 | Dialogue | Panel | 410, 618, 1100×300 | Bottom band (bottom edge y 918); content column ~1034; name font 28 (torch), text 25 (parchment), advance button 36 tall |
 | Game menu | Window | 460, 80, 1000×920 | Centred column of 5 buttons 420×72 |
 | Death screen | Column | centred | Title font 96, 4 buttons 420×72, gap 18 |
@@ -47,8 +49,9 @@ re-check the owning file before relying on a count.
 | **Container / loot** | E | Two grids + detail with Take / Put (Put hidden for corpse loot) (`Inventory/`) | `Panel`, `SlotWell`, `Button` |
 | **Trade** | dialogue | Merchant + player grids, detail with Price / Sells for, Buy / Sell (`Inventory/`) | `Panel`, `SlotWell`, `Button` |
 | **Quest log** | J | Started / Completed / Failed tabs, quest list, quest info (`Quest/`) | `Panel`, `Tab`, `Button` |
-| **Character** | P | Level, XP, learning points, HP, stamina, base stats (`Screens/`) | `Panel` |
+| **Character** | P | Level, XP, learning points, HP, stamina, base stats, faction rank lines (`Screens/`) | `Panel` |
 | **Skills** | K | Skill list rows, detail panel with requirement rows (`Skills/`) | `Panel`, `Button`, `SlotWell` |
+| **Factions** | O | Faction rows (emblem, name, standing; "? ? ?" when undiscovered), details with emblem, rank lines, Shunned cause / fix, lore (`Factions/`) | `Panel`, `SlotWell` |
 | **Dialogue** | — | NPC name, response text, Continue / End / Trade button, numbered topics (1–9, 0), choices (`Dialogue/`) | `Panel`, `Button` |
 | **Game menu** | Esc | Resume / Save / Load / Options / Quit, save-slot list, confirm dialog (`Screens/`) | `Panel`, `Button` |
 | **Death screen** | — | Title, Load last save / Load quicksave / Restart / Quit (`Screens/`) | `Button` |

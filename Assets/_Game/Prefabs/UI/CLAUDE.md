@@ -15,7 +15,7 @@ UICanvas                 (Canvas + GraphicRaycaster + UIScreenManager — NO Can
 ├── EventSystem          (EventSystem + InputSystemUIInputModule, plain Transform)
 ├── Menus                (tab-based screen panels)
 │   ├── TabBar           (TabBarUI)
-│   └── InventoryUI / QuestLogUI / CharacterStatsUI / SkillsUI   (inactive by default)
+│   └── InventoryUI / QuestLogUI / CharacterStatsUI / SkillsUI / FactionScreenUI   (inactive by default; FactionScreenUI → FactionListPanel (rows = Prefabs/UI/Factions/FactionRow.prefab) / FactionInfoPanel)
 ├── Game                 (HUD — CanvasGroup + HudVisibilityUI; drawn AFTER Menus, i.e. on top of tabs)
 │   ├── AimSpreadRing    (own Canvas, AimSpreadRingGraphic + AimSpreadUI — bow accuracy ring, centred, before Crosshair; _playerCombat is a Player.prefab override)
 │   ├── Crosshair        (Image, raycastTarget off — it sat over the inventory grid)

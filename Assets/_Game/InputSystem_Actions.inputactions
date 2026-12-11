@@ -213,6 +213,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "FactionsToggle",
+                    "type": "Button",
+                    "id": "fac70001-fac7-4fac-8fac-fac70001fac7",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "QuickSave",
                     "type": "Button",
                     "id": "5a7e0001-5a7e-4a7e-8a7e-5a7e00015a7e",
@@ -764,6 +773,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "SkillsToggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fac70002-fac7-4fac-8fac-fac70002fac7",
+                    "path": "<Keyboard>/o",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "FactionsToggle",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
