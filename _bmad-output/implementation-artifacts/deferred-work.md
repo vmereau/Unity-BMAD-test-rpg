@@ -2271,7 +2271,8 @@ Friendly, so settle these before a join ships:
   `Ownership._legalWhile` / `_legalUntil` on containers and doors inside it stay open (Ownership was Ask First): the
   player trespasses yet takes the owner's goods legally. Close them too when Company areas get legal windows.
 - **Shunned UI hints** — rows that lead to a refused shop keep the `[Trade]` tag, and a teach node in a kept topic still
-  teaches. Story 6 (UI) should tag / dim them; decide whether trainers refuse while shunned.
+  teaches. Story 6 (UI) should tag / dim them; decide whether trainers refuse while shunned. *Kept deferred by story 6
+  (spec-faction-6-faction-screen-and-stats-line): dialogue UI, not the Faction screen.*
 - **Escape during the brush-off line** — with kept topics the line plays as a normal text node, so Escape doesn't close
   it (it does in the no-topic case, a forced line). Harmless; align when dialogue input is next touched.
 - **Held-back openers can go stale** — an opener skipped while shunned stays pending with no expiry and plays when the
@@ -2291,6 +2292,16 @@ Friendly, so settle these before a join ships:
   the murder count, so a future act that sets earned Shunned for another reason could be bought off for the base fine (and
   Voss's text speaks of a dead Company man). No such act exists yet; gate on `unpaidMurders > 0` if one is added.
 - **A second fine shows the pay choice as seen** — the repeatable fine topic and its "I'll pay the fine." choice keep their
-  seen (dimmed) state after the first payment. Story 6 (UI) or a per-choice "repeatable" flag.
+  seen (dimmed) state after the first payment. Story 6 (UI) or a per-choice "repeatable" flag. *Kept deferred by story 6:
+  needs a per-choice flag in the dialogue system.*
 - **Murder witness rows only code-checked** — witness fighting / asleep / no line of sight / fellow member / service
   faction were verified by reading `WouldWitnessMurder`, not played; the play check covered witnessed → shunned → pay.
+
+## From spec-faction-6-faction-screen-and-stats-line (2026-12-11 review)
+
+- **The fix names a dead authority** — the Faction screen says "Pay the fine (Ng) to {authority}" even when that NPC is
+  dead (the murder may have been of Voss himself), and story 5 gives no fallback. Show "No one will take your fine."
+  once the screen can read the authority's death, or decide a fallback authority.
+- **An undiscovered faction can shun the player** — a witnessed murder of an undiscovered faction's member (or a Hostile
+  base) leaves its card at "? ? ?": the player is brushed off with no cause or fix. Discovery is only known / reveal fact /
+  joined; author a reveal fact on every faction whose NPCs the player can meet, or count an earned standing as discovery.
