@@ -20,7 +20,12 @@
 ## Rules
 
 - **No faction, rank or relation identity in code.** All of it is data.
-- **No reputation number.** The player keeps `Faction_Player` as combat faction.
+- **No reputation number.** The player keeps `Faction_Player` as combat faction. NPC tiers and hostility with the player
+  follow the effective standing for catalog factions (`PlayerRelationship`, `Scripts/AI/RELATIONS.md`); a faction outside
+  the catalog (Monsters, Bandits, `Faction_Neutral` workers) keeps its combat lists. Listing a faction in the catalog is
+  what puts it on the standing system — list entries between it and `Faction_Player` (its own naming the player, the
+  player's naming it, hostile and allied) are then ignored. Without a player, a `WorldStateManager` or a catalog (a
+  region played without Core) the lists apply, so keep a catalog faction's lists consistent with its initial standing.
 - **Earned** = Hostile base → Hostile; else the earned-Shunned flag → Shunned; else member → Member; else the base.
   **Effective** = earned Hostile stays Hostile; else derived shunning (a held membership another faction shuns) → Shunned; else earned.
   Derived shunning, effective standing, discovery and lore unlocks are computed, never stored.

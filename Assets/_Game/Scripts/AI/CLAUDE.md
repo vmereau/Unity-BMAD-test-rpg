@@ -21,7 +21,7 @@
 | `TargetRegistry` | **Static** registry of live `FactionMember`s — use it instead of `FindGameObjectWithTag` — see **Factions & registries**. |
 | `TheftPursuitRegistry` | **Static** claim set of theft ids (reset on play). `TryClaim(id)` — first catcher wins; `IsClaimed(id)` tells the other pursuers to give up. `TheftPursuitRegistryTests`. |
 | `FactionSO.Defends` / `AidGroupSO` | Who defends whom in a fight — `RELATIONS.md` → Mutual defense. |
-| `PlayerRelationship` | Static tier query `Of(npc)` → `RelationshipTier` Hostile / Neutral / Friendly. Pure `Resolve` (`PlayerRelationshipTests`) — `RELATIONS.md`. |
+| `PlayerRelationship` | Static tier query `Of(npc)` → `RelationshipTier` Hostile / Neutral / Friendly, and the standing-aware hostility check `IsHostileTo` / `AreHostile` for any pair that can include the player (catalog factions read the player's standing). Pure `TierOf` / `TierFor` / `Resolve` (`PlayerRelationshipTests`) — `RELATIONS.md`. |
 | `ICombatStateProvider` | Read-only "in combat?". Implemented by `EntityBrain`, polled by `NPCPresence`. |
 | `EntityMeleeAttacker` | Entity-side owner of named `WeaponHitbox`es — `COMBAT.md`. |
 | `AttackComboPlan` | Pure combo bookkeeping (`Begin`, `TryAdvance`, `Reset`) for `EntityMeleeAttacker`. `AttackComboPlanTests`. |
@@ -74,7 +74,8 @@ in **Rules** below.
   when absent; a second one is ignored with a warning, promoted if the first unregisters) — how non-player systems
   (`NPCPresence`) get the player's faction; Player-side systems (`LockOnSystem`, `SleepSystem`) read their own same-GO
   `FactionMember`, the same component. `NPCPresence` warns once if it is null. `FindClosestHostile(..., skipStealthTargets)` /
-  `FindClosestHostileStealthTarget` / `FindClosestNonHostileStealthTarget` (witnesses).
+  `FindClosestHostileStealthTarget` / `FindClosestNonHostileStealthTarget` (witnesses). Hostility in every scan goes through
+  `PlayerRelationship.IsHostileTo` (the player's standing with a catalog faction replaces the lists — `RELATIONS.md`).
 
 ---
 
@@ -155,3 +156,4 @@ shows its world-space `EntityUI` on hover. `NameTag` is null-guarded (`""` witho
 | MEDIUM | Hitbox GO under a ragdoll bone carrying a `Rigidbody` — drivers collect every child Rigidbody for the ragdoll |
 | MEDIUM | Clip event id (`HitboxEnable("Bite")`) not matching a registered `_hitboxes` id — one warning, then silent misses |
 | MEDIUM | `_onLootRequested` unwired on a prefab that has its own `EntityPresence` / `NPCPresence` — corpse never opens |
+| MEDIUM | Raw `FactionSO.IsHostileTo` / `FactionSO.AreHostile` where one side can be the player — bypasses the player's faction standing; use `PlayerRelationship.IsHostileTo` / `AreHostile` (`RELATIONS.md`) |

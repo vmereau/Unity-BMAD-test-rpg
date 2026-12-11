@@ -134,7 +134,7 @@ namespace Game.Player
             if (_playerMember == null) return false;
             var member = health.GetComponentInParent<FactionMember>();
             if (member == null) return false;
-            bool factionHostile = FactionSO.AreHostile(_playerMember.Faction, member.Faction);
+            bool factionHostile = PlayerRelationship.AreHostile(_playerMember.Faction, member.Faction);
             var brain = factionHostile ? null : health.GetComponentInParent<EntityBrain>();
             return IsLockable(factionHostile, brain != null && brain.IsFightingOrEngaging(_playerMember));
         }

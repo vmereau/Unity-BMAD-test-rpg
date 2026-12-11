@@ -59,7 +59,7 @@ namespace Game.AI
                     }
                     return false;
                 }
-                return _factionMember != null && FactionSO.AreHostile(_factionMember.Faction, player.Faction);
+                return _factionMember != null && PlayerRelationship.AreHostile(_factionMember.Faction, player.Faction);
             }
         }
 

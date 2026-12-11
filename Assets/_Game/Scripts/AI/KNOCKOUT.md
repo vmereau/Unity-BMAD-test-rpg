@@ -12,7 +12,7 @@
 - **Who decides:** the victim. Hits go through `IDamageable.TakeDamage(amount, attacker, damageType)` (`PlayerCombat.ResolveHit`,
   `EntityMeleeAttacker.HandleHit`); `TakeDamage(amount)` = unknown source = lethal. A 0-HP blow is a **knockout** when
   `FactionMember.IsKnockoutPair(attacker, victim)`: both `IsHumanoid` (`IsPlayer` or `Entity is NPCEntity`) and not
-  `FactionSO.AreHostile` (pure rule `Game.Combat.KnockoutRules`, `KnockoutRulesTests`). Monsters / hostiles / unknown
+  `PlayerRelationship.AreHostile` (standing-aware with the player, `RELATIONS.md`) (pure rule `Game.Combat.KnockoutRules`, `KnockoutRulesTests`). Monsters / hostiles / unknown
   always kill, even a downed target. No `RegisterDeath`, no kill, no kill XP. A knockout **credited to the player** calls
   `PersistentID.RegisterKnockout()` → one-time knockout XP per NPC (`Scripts/Player/Progression/CLAUDE.md`);
   an uncredited one leaves the claim free.

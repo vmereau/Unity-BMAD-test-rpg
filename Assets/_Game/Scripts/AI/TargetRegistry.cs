@@ -87,6 +87,9 @@ namespace Game.AI
             bool wantHostile)
         {
             if (myFaction == null) return null;
+            // Standing-aware hostility with the player (PlayerRelationship), resolved once per scan.
+            FactionSO playerFaction = PlayerRelationship.PlayerFaction;
+            PlayerFactionState state = playerFaction != null ? PlayerRelationship.CurrentState : null;
             float bestSqr = maxRange * maxRange;
             FactionMember best = null;
             foreach (var m in _members)
@@ -96,7 +99,7 @@ namespace Game.AI
                 bool isStealthTarget = m.StealthTarget != null;
                 if (filter == StealthFilter.Exclude && isStealthTarget) continue;
                 if (filter == StealthFilter.Only && !isStealthTarget) continue;
-                if (myFaction.IsHostileTo(m.Faction) != wantHostile) continue;
+                if (PlayerRelationship.IsHostileTo(myFaction, m.Faction, playerFaction, state) != wantHostile) continue;
                 // m.Damageable is an interface ref — cast to Object so the null check honors Unity's
                 // destroyed-object semantics (a destroyed health component is not C#-null but is Unity-null).
                 if (m.Damageable == null || (Object)m.Damageable == null || m.Damageable.IsDead) continue;

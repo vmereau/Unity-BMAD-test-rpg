@@ -11,7 +11,7 @@
 
 | File | Role |
 |------|------|
-| `NPCPresence` | `: EntityPresence` — adds dialogue. Alive **and hostile to the player** (`FactionSO.AreHostile(own, TargetRegistry.Player.Faction)`, read live; no player → not hostile) → no prompt, `CanInteract` false (bandits); corpse loot unchanged. |
+| `NPCPresence` | `: EntityPresence` — adds dialogue. Alive **and hostile to the player** (`PlayerRelationship.AreHostile(own, TargetRegistry.Player.Faction)` — a catalog faction's Hostile standing, else the lists; read live; no player → not hostile) → no prompt, `CanInteract` false (bandits); corpse loot unchanged. |
 | `NPCMemoryComponent`, `NPCDialogueGraphComponent` | An NPC's active memory set; resolve available dialogue start nodes / choices. |
 | `NpcTalkOpener` | Data for `NPCPresence._talkOpeners` — see **NPCPresence** below. |
 | `TollGate`, `TollGateRules` | Exit toll — see **Toll gates** below. `TollGateRules` is pure (`TollGateRulesTests`). Racket data: `Game.NPC.TollRacketSO` (`ScriptableObjects/Entities/NPC/`). |

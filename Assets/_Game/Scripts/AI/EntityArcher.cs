@@ -90,7 +90,8 @@ namespace Game.AI
             BowSO bow = _armament.CarriedBow;
             if (bow == null || _inventory == null) return false;
             FactionMember self = FactionMember.Of(gameObject);
-            bool hostile = self != null && self.Faction != null && target.Faction != null && self.Faction.IsHostileTo(target.Faction);
+            bool hostile = self != null && self.Faction != null && target.Faction != null &&
+                           PlayerRelationship.IsHostileTo(self.Faction, target.Faction);
             return CombatTacticsRules.CanUseRanged(bow.IsConfigured && bow.equipVisualPrefab != null,
                 _inventory.CountOf(bow.ammoItem), hostile, _armament.FistsRequested);
         }

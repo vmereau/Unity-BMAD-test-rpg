@@ -40,6 +40,12 @@ namespace Game.Factions
 
         // ── Reads ──────────────────────────────────────────────────────────────
 
+        /// <summary>
+        /// True when <paramref name="faction"/> is in the catalog (with its factionId): the player holds a standing with
+        /// it. Factions outside the catalog keep the combat lists (spec-faction-2-relationship-tiers-from-standing).
+        /// </summary>
+        public bool IsListed(FactionSO faction) => IsListed(faction, out _);
+
         public bool IsMember(FactionSO faction) =>
             faction != null && _records.TryGetValue(faction, out var r) && r.rankId != null;
 

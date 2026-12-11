@@ -68,7 +68,7 @@ namespace Game.AI
         {
             if (attacker == null || victim == null || attacker.Faction == null || victim.Faction == null) return false;
             return KnockoutRules.IsNonLethal(attacker.IsHumanoid, victim.IsHumanoid,
-                FactionSO.AreHostile(attacker.Faction, victim.Faction));
+                PlayerRelationship.AreHostile(attacker.Faction, victim.Faction));
         }
 
         /// <summary>The FactionMember of <paramref name="go"/> (same GO, else a parent). Null-safe.</summary>

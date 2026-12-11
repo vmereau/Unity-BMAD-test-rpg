@@ -1223,7 +1223,7 @@ namespace Game.AI
             if (!IsLive(thief)) return false;
             // Hostiles don't police theft (their own hostile behaviour already applies).
             if (_selfFactionMember.Faction != null && thief.Faction != null &&
-                _selfFactionMember.Faction.IsHostileTo(thief.Faction)) return false;
+                PlayerRelationship.IsHostileTo(_selfFactionMember.Faction, thief.Faction)) return false;
             return _perception.CanSeeTheft(thief);
         }
 
@@ -2278,7 +2278,7 @@ namespace Game.AI
                     }
                     if (friendlyToPlayer) continue; // stays out of a fight between its colleague and the player
                 }
-                bool opponentHostile = own != null && own.IsHostileTo(opponent.Faction); // no faction: aid group only, brawl
+                bool opponentHostile = own != null && PlayerRelationship.IsHostileTo(own, opponent.Faction); // no faction: aid group only, brawl
                 if (!opponentHostile && !FactionMember.IsKnockoutPair(_selfFactionMember, opponent)) continue;
                 bestSqr = sqr;
                 best = opponent;
@@ -2306,7 +2306,7 @@ namespace Game.AI
                 if (member.Faction == own || own.IsAlliedWith(member.Faction) || member.Faction.IsAlliedWith(own)) continue;
                 float sqr = (member.Transform.position - transform.position).sqrMagnitude;
                 if (sqr > bestSqr) continue;
-                bool memberHostile = own.IsHostileTo(member.Faction);
+                bool memberHostile = PlayerRelationship.IsHostileTo(own, member.Faction);
                 if (!memberHostile && !FactionMember.IsKnockoutPair(_selfFactionMember, member)) continue;
                 if (PlayerRelationship.Of(member) == RelationshipTier.Friendly) continue; // never against another friendly
                 bestSqr = sqr;
@@ -2524,7 +2524,7 @@ namespace Game.AI
             {
                 // Known attacker: fight back only if it is hostile — never redirect onto a bystander.
                 if (!IsLive(attacker) || attacker.Faction == null) return;
-                if (!faction.IsHostileTo(attacker.Faction))
+                if (!PlayerRelationship.IsHostileTo(faction, attacker.Faction))
                 {
                     // Brawl (spec-unconscious-knockout): a humanoid fights back a non-hostile humanoid attacker, with it
                     // as melee aggro target (the faction filter would skip it). Knockouts end it, never kills.

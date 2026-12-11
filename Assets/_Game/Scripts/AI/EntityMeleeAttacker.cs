@@ -408,7 +408,7 @@ namespace Game.AI
             if (member == null) return false;
             if (AggroTarget != null && member == AggroTarget) return true;
             if (_selfFactionMember == null || _selfFactionMember.Faction == null) return true;
-            return _selfFactionMember.Faction.IsHostileTo(member.Faction);
+            return PlayerRelationship.IsHostileTo(_selfFactionMember.Faction, member.Faction);
         }
 
 #if UNITY_EDITOR
