@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using _Game.ScriptableObjects.Entities;
+using Game.Factions;
 using Game.Inventory;
 using Game.Player;
 using Game.Progression;
@@ -29,6 +30,21 @@ namespace Game.Core
         [SerializeField] private PlayerSkills _playerSkills;
         [SerializeField] private PlayerStats _playerStats;
 
+        [Header("Player factions")]
+        [Tooltip("Factions the player can stand with + pair relations (Data/Factions/FactionCatalog).")]
+        [SerializeField] private FactionCatalogSO _factionCatalog;
+        [Tooltip("Raised when the player's standing, membership or rank with a faction changes (never on load).")]
+        [SerializeField] private GameEventSO_Faction _onPlayerFactionChanged;
+
+        private PlayerFactionState _factions;
+
+        /// <summary>
+        /// The player's faction standings, memberships and ranks (spec-faction-1-data-and-standing-core). Created on
+        /// first use, so it also exists when <c>Awake</c> never ran (EditMode tests adding the component).
+        /// </summary>
+        public PlayerFactionState Factions =>
+            _factions ??= new PlayerFactionState(_factionCatalog, GetFact, faction => _onPlayerFactionChanged?.Raise(faction));
+
         private readonly Dictionary<string, bool> _worldFacts = new Dictionary<string, bool>();
         /// <summary>Times each recipe was cooked, keyed by its <see cref="RecipeFact"/> key. Kept apart so facts stay bool-only.</summary>
         private readonly Dictionary<string, int> _recipeCrafts = new Dictionary<string, int>();
@@ -57,6 +73,8 @@ namespace Game.Core
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            if (_factionCatalog == null) GameLog.Warn(TAG, "FactionCatalog not assigned — every faction change will be refused");
         }
 
         // ── Kill tracking ──────────────────────────────────────────────────────
@@ -430,6 +448,12 @@ namespace Game.Core
                 foreach (var pair in rations)
                     if (!string.IsNullOrEmpty(pair.Key) && pair.Value.taken > 0) _dailyRations[pair.Key] = pair.Value;
         }
+
+        /// <summary>Snapshot of the player's faction state (derived shunning and discovery are computed, not saved).</summary>
+        public FactionStateSaveData CaptureFactions() => Factions.Capture();
+
+        /// <summary>Replaces the player's faction state (null → fresh state, e.g. older saves). Raises no events.</summary>
+        public void RestoreFactions(FactionStateSaveData data) => Factions.Restore(data);
 
         // ── Internal ──────────────────────────────────────────────────────────
 

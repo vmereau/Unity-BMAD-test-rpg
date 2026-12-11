@@ -110,6 +110,24 @@ namespace Game.Core
         public SQuaternion rotation;
     }
 
+    /// <summary>The player's record with one faction. Only factions touched by an authored act are written.</summary>
+    public class FactionRecordSaveData
+    {
+        public string factionId;
+        /// <summary><c>FactionStanding</c> name (Hostile / Neutral / Friendly / FormerMember).</summary>
+        public string baseStanding;
+        /// <summary>Earned Shunned (crime, quest outcome) — cleared by the faction's fine.</summary>
+        public bool earnedShunned;
+        /// <summary>Held rank id; null = not a member.</summary>
+        public string rankId;
+    }
+
+    /// <summary>Player faction state. Derived shunning and discovery are computed (facts), never saved.</summary>
+    public class FactionStateSaveData
+    {
+        public List<FactionRecordSaveData> records = new List<FactionRecordSaveData>();
+    }
+
     public class SaveData
     {
         public int version;
@@ -128,6 +146,8 @@ namespace Game.Core
         public Dictionary<string, double> factSetTimes;
         /// <summary>GameClock world time (game seconds). Optional: null in saves made before the clock existed (= new-game start).</summary>
         public double? worldTimeSeconds;
+        /// <summary>Player faction standings and memberships. Optional: null in saves made before it existed (= fresh state).</summary>
+        public FactionStateSaveData factions;
         public PlayerSaveData player;
         public Dictionary<string, ObjectSaveData> objects = new Dictionary<string, ObjectSaveData>();
         /// <summary>Save keys of scene-authored objects removed from the world (e.g. picked-up items).</summary>

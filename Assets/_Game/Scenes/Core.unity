@@ -241,6 +241,8 @@ MonoBehaviour:
   _onDialoguePlayed: {fileID: 11400000, guid: a7162e7af5d3c39498dbe23bb751bfb2, type: 2}
   _playerSkills: {fileID: 1467251765}
   _playerStats: {fileID: 1467251766}
+  _factionCatalog: {fileID: 11400000, guid: 7bc6d7f46fe9dc544bc0dc85d7f6f663, type: 2}
+  _onPlayerFactionChanged: {fileID: 11400000, guid: 78f657997dedf45439efd97ddb8a584c, type: 2}
 --- !u!114 &114000016
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -18,3 +18,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3efbb85c3945ebf498611238461fb66e, type: 2}
   _alliedFactions: []
   _membersDefendEachOther: 1
+  _factionId: company
+  _emblem: {fileID: 0}
+  _knownFromStart: 0
+  _revealFact: {fileID: 0}
+  _initialStanding: 2
+  _parentFaction: {fileID: 0}
+  _ranks: []
+  _lore: []
+  _authorityNpc: {fileID: 0}

@@ -253,6 +253,9 @@ namespace Game.Core
                     ? WorldStateManager.Instance.CaptureFactSetTimes()
                     : new Dictionary<string, double>(),
                 worldTimeSeconds = _gameClock != null ? _gameClock.Now : (double?)null,
+                factions = WorldStateManager.Instance != null
+                    ? WorldStateManager.Instance.CaptureFactions()
+                    : new FactionStateSaveData(),
                 player = player,
                 objects = new Dictionary<string, ObjectSaveData>(_objectStates),
                 consumedObjects = new List<string>(_consumed),
@@ -448,6 +451,7 @@ namespace Game.Core
             WorldStateManager.Instance?.RestoreRecipeCrafts(data.recipeCrafts);
             WorldStateManager.Instance?.RestoreDailyRations(data.dailyRations);
             WorldStateManager.Instance?.RestoreFactSetTimes(data.factSetTimes);
+            WorldStateManager.Instance?.RestoreFactions(data.factions);
             if (_gameClock != null) _gameClock.Restore(data.worldTimeSeconds);
             // Copies: later captures must never mutate the loaded data (the new-game snapshot is reused).
             _objectStates = new Dictionary<string, ObjectSaveData>(data.objects ?? new Dictionary<string, ObjectSaveData>());
@@ -476,6 +480,7 @@ namespace Game.Core
                 WorldStateManager.Instance?.RestoreRecipeCrafts(null);
                 WorldStateManager.Instance?.RestoreDailyRations(null);
                 WorldStateManager.Instance?.RestoreFactSetTimes(null);
+                WorldStateManager.Instance?.RestoreFactions(null);
                 if (_gameClock != null) _gameClock.Restore(null);
                 _objectStates.Clear();
                 _consumed.Clear();

@@ -20,3 +20,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
   _alliedFactions: []
   _membersDefendEachOther: 1
+  _factionId: bandits
+  _emblem: {fileID: 0}
+  _knownFromStart: 0
+  _revealFact: {fileID: 0}
+  _initialStanding: 0
+  _parentFaction: {fileID: 0}
+  _ranks: []
+  _lore: []
+  _authorityNpc: {fileID: 0}

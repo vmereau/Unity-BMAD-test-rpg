@@ -17,6 +17,13 @@ namespace Tests.EditMode
             worldFacts = new Dictionary<string, bool> { { "Killed.abc", true }, { "World.gate", false } },
             recipeCrafts = new Dictionary<string, int> { { "Recipe.Known.Sandwich", 2 } },
             worldTimeSeconds = 2 * 86400d + 6 * 3600d,
+            factions = new FactionStateSaveData
+            {
+                records = new List<FactionRecordSaveData>
+                {
+                    new FactionRecordSaveData { factionId = "company", baseStanding = "Neutral", earnedShunned = true, rankId = "runner" }
+                }
+            },
             player = new PlayerSaveData
             {
                 position = SVector3.From(new Vector3(1f, 2f, 3f)),
@@ -58,6 +65,22 @@ namespace Tests.EditMode
             Assert.AreEqual(2 * 86400d + 6 * 3600d, copy.worldTimeSeconds);
             Assert.AreEqual("grunt_armor", copy.objects["guard"].equipped["Armor"]);
             Assert.AreEqual("sword", copy.objects["guard"].droppedWeaponId);
+            Assert.AreEqual("company", copy.factions.records[0].factionId);
+            Assert.AreEqual("Neutral", copy.factions.records[0].baseStanding);
+            Assert.AreEqual("runner", copy.factions.records[0].rankId);
+            Assert.IsTrue(copy.factions.records[0].earnedShunned);
+        }
+
+        [Test]
+        public void OlderSave_WithoutFactions_LoadsNull()
+        {
+            var obj = JObject.FromObject(BuildFull());
+            Assert.IsTrue(obj.Remove("factions"));
+
+            var copy = JsonConvert.DeserializeObject<SaveData>(obj.ToString());
+
+            Assert.IsNull(copy.factions);
+            Assert.AreEqual(true, copy.worldFacts["Killed.abc"]);
         }
 
         [Test]
