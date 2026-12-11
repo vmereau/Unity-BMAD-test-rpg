@@ -2276,3 +2276,21 @@ Friendly, so settle these before a join ships:
   it (it does in the no-topic case, a forced line). Harmless; align when dialogue input is next touched.
 - **Held-back openers can go stale** — an opener skipped while shunned stays pending with no expiry and plays when the
   shun lifts, possibly long after its moment. Give such openers an expiry if one turns up in content.
+
+## From spec-faction-5-witnessed-murder-and-fine (2026-12-11 review)
+
+- **The fine can be looted back** — `PayChoiceGold` puts the fine into the authority NPC's inventory as coins. Pay Voss,
+  knock him out unseen, loot it back: the fine costs nothing. Any paid choice has this; decide whether fines should leave
+  the world (or go to a Company chest) when the fine is tuned.
+- **Witnesses ignore the faction hierarchy** — `MurderRules.WitnessedFactions` matches factions exactly: a parent-faction
+  guard seeing the murder of a sub-faction member (or the reverse) offends nobody. Decide when sub-faction content exists.
+- **Fines pile up under a Hostile base standing** — `RecordWitnessedMurder` sets earned Shunned and grows the count even
+  when the base standing is Hostile (masked, unpayable: no dialogue). Reachable only through a victim's service faction
+  (knockouts need non-hostile combat factions). Decide with the deferred "Hostile service faction still serves" item.
+- **Earned Shunned from a quest outcome would be payable** — the fine topic and `PayFine` read the earned-Shunned flag, not
+  the murder count, so a future act that sets earned Shunned for another reason could be bought off for the base fine (and
+  Voss's text speaks of a dead Company man). No such act exists yet; gate on `unpaidMurders > 0` if one is added.
+- **A second fine shows the pay choice as seen** — the repeatable fine topic and its "I'll pay the fine." choice keep their
+  seen (dimmed) state after the first payment. Story 6 (UI) or a per-choice "repeatable" flag.
+- **Murder witness rows only code-checked** — witness fighting / asleep / no line of sight / fellow member / service
+  faction were verified by reading `WouldWitnessMurder`, not played; the play check covered witnessed → shunned → pay.
