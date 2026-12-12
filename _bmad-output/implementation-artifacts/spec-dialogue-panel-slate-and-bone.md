@@ -2,7 +2,7 @@
 title: 'Dialogue panel in the Slate & Bone look (8A band)'
 type: 'feature'
 created: '2026-12-12'
-status: 'in-review'
+status: 'done'
 baseline_commit: '45e47fe6d8a98002340c960323afa51e196d9ed3'
 context:
   - '{project-root}/_bmad-output/planning-artifacts/ux-designs/ux-Unity-BMAD-test-rpg-2026-12-11/.decision-log.md'
