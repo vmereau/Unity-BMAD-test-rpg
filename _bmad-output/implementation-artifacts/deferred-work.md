@@ -2387,3 +2387,18 @@ Friendly, so settle these before a join ships:
   visible behind the scrim.
 - **Dead overrides on the inactive `InventoryPanel` instance in `InventoryUI.prefab`** (review, same spec): padding,
   hidden `header`, `GoldFooter` from the old grid layout. Remove the instance once container / trade are redesigned.
+
+## From spec-two-list-screens-slate-and-bone (2026-12-12 review)
+
+- **Out of scope, left as they were:** search and sorting in the lists, multi-select, junk marking, comparison lines
+  against the equipped item, the context menu's look, drop onto an empty list area (drop works on rows only), a clearer
+  disabled state for the detail buttons (shared with the Inventory tab), and the crafting screen (still on
+  `ItemSlot.prefab`, which stays until `CookingUI` gets the look).
+- **Long NPC names in a column title** (edge-case review): "Give to <NPC>" and the trader's name are 26 pt condensed caps
+  with no width cap, so a name over ~30 letters runs past the hairline into the card lane. Today's names are short; cap
+  the title (ellipsis) if a longer one appears.
+- **Fixed 1920-wide layout** (acceptance review): columns and card are anchored top-left at fixed x, like the Inventory
+  tab; on another width the right list leaves the screen edge. Matches the project's no-CanvasScaler 1920×1080 rule;
+  revisit with any resolution work.
+- **`DetailCardFollowerUI.TopOf` has no automated test** (review): only `ItemRowRules.CardTop` is covered; a row in
+  either list was checked in play (container right list, trade scrolled list).
