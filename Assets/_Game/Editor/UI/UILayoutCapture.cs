@@ -40,7 +40,7 @@ namespace Game.Editor
 
         private static readonly Dictionary<string, ScreenDef> Screens = new(StringComparer.OrdinalIgnoreCase)
         {
-            { "HUD", new ScreenDef { Roots = new[] { "Game" } } },
+            { "HUD", new ScreenDef { Roots = new[] { "Game" }, Flat = true } },
             { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/Column/FilterMenu" }, Flat = true } },
             { "QuestLog", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestInfoPanel/EmptyState" } } },
             { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" } } },
@@ -96,6 +96,7 @@ namespace Game.Editor
                 FillEmptyItemGrids(root.transform);
                 FillInventoryList(root.transform);
                 FillTwoListScreens(root.transform);
+                FillHudFeedback(root.transform);
                 BuildFilterTabs(root.transform);
                 RebuildLayout(root);
 
@@ -152,6 +153,7 @@ namespace Game.Editor
                 FillEmptyItemGrids(root.transform);
                 FillInventoryList(root.transform);
                 FillTwoListScreens(root.transform);
+                FillHudFeedback(root.transform);
                 BuildFilterTabs(root.transform);
                 RebuildLayout(root);
 
@@ -277,6 +279,37 @@ namespace Game.Editor
             if (detail != null) detail.Show(first.Item);
             Canvas.ForceUpdateCanvases();
             inventory.PlaceCard(); // LateUpdate never runs here. No selection exists in InventoryUI, so the card takes its fixed top (y 150)
+        }
+
+        /// <summary>HUD: a sample toast card pair and a bark subtitle (they only exist at runtime), spec-hud-slate-and-bone.</summary>
+        private static void FillHudFeedback(Transform root)
+        {
+            var toasts = root.GetComponentInChildren<Game.UI.NotificationToastUI>(false);
+            var barks = root.GetComponentInChildren<Game.UI.SpeechBubbleUI>(false);
+            if (toasts == null || barks == null) return;
+            var toastSo = new SerializedObject(toasts);
+            if (toastSo.FindProperty("_cardPrefab").objectReferenceValue is Game.UI.QuestProgressToastUI card)
+            {
+                var received = UnityEngine.Object.Instantiate(card, toasts.transform, false);
+                received.SetTexts(Game.UI.ToastRules.Heading(Game.UI.ToastKind.Received), "Iron Ingot\nHealing Draught");
+                received.SetXp(string.Empty);
+                var quest = UnityEngine.Object.Instantiate(card, toasts.transform, false);
+                quest.SetTexts("The Dock Tally", "Crates checked: 2/4");
+                quest.SetXp("+40 XP");
+                var refused = UnityEngine.Object.Instantiate(card, toasts.transform, false);
+                refused.SetTexts(Game.UI.ToastRules.Heading(Game.UI.ToastKind.Refused), "You need the Smithing skill");
+                refused.SetXp(string.Empty);
+                refused.SetWarning(true);
+            }
+            var barkSo = new SerializedObject(barks);
+            var stack = barkSo.FindProperty("_container").objectReferenceValue as Transform;
+            if (stack != null && barkSo.FindProperty("_entryPrefab").objectReferenceValue is Game.UI.SpeechBubbleEntryUI entry)
+            {
+                var line = UnityEngine.Object.Instantiate(entry, stack, false);
+                line.SetText("Dock Guard", "Hands off. That's Company property.");
+                line.SetVisible(true);
+                line.SetAlpha(1f);
+            }
         }
 
         /// <summary>

@@ -119,9 +119,11 @@ spec-inventory-slate-and-bone-proof: the first screen in the game-wide UI direct
   shows it while the panel is active and places it in `LateUpdate` with `ItemRowRules.CardTop` (beside the selected row,
   clamped to the list and the screen; y 150 for an equipped item). The panel's colours and heading font are applied in
   code (`ItemDetailPanelUI.ApplySlateSkin`, called from `InventoryUI.Awake`) because hosts may only override its root.
-- While the tab is open the HUD is hidden (`HudVisibilityUI.AddHider`) and the quick bar is docked in the column
-  (`ActionBarDockUI`, at the marker `Column/QuickBarDock` so it follows the column at any screen size); both are
-  released in `OnScreenClose` and `OnDisable`. `_hud` / `_quickBarDock` are `UICanvas` overrides.
+- While the tab is open the HUD is hidden (`HudVisibilityUI.AddHider`), the quick bar is docked in the column
+  (`HudDockUI`, at the marker `Column/QuickBarDock` so it follows the column at any screen size) and the vitals under
+  the paper doll (`_vitalsDock` at the `VitalsDock` marker, 1474,1060 bottom-left); all are released in
+  `OnScreenClose` and `OnDisable`. `_hud` / `_quickBarDock` / `_vitalsDock` are `UICanvas` overrides. The quest banner,
+  toasts and bark subtitles still show over the open tab (spec-hud-slate-and-bone).
 - `EquipmentUI._gridDropArea` is `Column/List/Viewport`: an equipped item released on the list unequips; released on
   the quick bar, the tab strip or the title it does nothing.
 - The context-menu blocker sits just above the `Menus` branch (below `Game`), so the docked quick bar stays clickable

@@ -544,12 +544,12 @@ namespace Game.Editor
                 Ref(so, "_detailCard", card);
                 Ref(so, "_listViewport", viewport);
                 Ref(so, "_headingFont", heading);
-                // Quick bar centred in the column, top edge at y 960 (slots 64 tall). The bar's pivot is its
-                // bottom-centre, so the marker sits 56 px above the column's bottom edge.
+                // Quick bar centred in the column, top edge at y 960 (slots HudSlateLayoutBuilder.SlotSize tall). The bar's
+                // pivot is its bottom-centre, so the marker sits that far above the column's bottom edge.
                 var dockPoint = Child(column, "QuickBarDock");
                 dockPoint.anchorMin = dockPoint.anchorMax = dockPoint.pivot = new Vector2(0.5f, 0f);
                 dockPoint.sizeDelta = Vector2.zero;
-                dockPoint.anchoredPosition = new Vector2(0f, 1080f - 960f - 64f);
+                dockPoint.anchoredPosition = new Vector2(0f, 1080f - 960f - HudSlateLayoutBuilder.SlotSize);
                 Ref(so, "_quickBarDockPoint", dockPoint);
                 so.ApplyModifiedPropertiesWithoutUndo();
 
@@ -651,7 +651,7 @@ namespace Game.Editor
             EditPrefab(ActionBarPrefab, null, root =>
             {
                 Get<CanvasGroup>(root.transform);
-                Get<ActionBarDockUI>(root.transform);
+                Get<HudDockUI>(root.transform);
             });
         }
 
@@ -667,10 +667,11 @@ namespace Game.Editor
                 var tabBar = menus != null ? menus.Find("TabBar") as RectTransform : null;
                 var inv = menus != null ? menus.GetComponentInChildren<InventoryUI>(true) : null;
                 var hud = game != null ? game.GetComponent<HudVisibilityUI>() : null;
-                var dock = game != null ? game.GetComponentInChildren<ActionBarDockUI>(true) : null;
+                var bar = game != null ? game.GetComponentInChildren<ActionBarUI>(true) : null;
+                var dock = bar != null ? bar.GetComponent<HudDockUI>() : null; // the vitals have a dock too
                 if (tabBar == null || inv == null || hud == null || dock == null)
                 {
-                    error = "UICanvas: Menus/TabBar, InventoryUI, Game HudVisibilityUI or ActionBarDockUI not found";
+                    error = "UICanvas: Menus/TabBar, InventoryUI, Game HudVisibilityUI or the ActionBar's HudDockUI not found";
                     return;
                 }
                 // Menus is a plain Transform at the screen centre: positions are centre-relative.

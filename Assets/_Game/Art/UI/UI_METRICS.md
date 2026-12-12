@@ -11,12 +11,14 @@ Re-measure with `UILayoutCapture.Measure` after any layout change and update thi
 
 | Screen | Element | Rect (x, y, w×h) | Notes |
 |--------|---------|------------------|-------|
-| HUD | Health bar | 768, 928, 384×22 | Bottom-centre stack, 20 % of screen width |
-| HUD | Stamina bar | 768, 961, 384×22 | |
-| HUD | XP bar | 768, 988, 384×6 | No label |
-| HUD | Action bar | 758, 996, 404×64 | 6 slots 64×64, gap 4, icon 52, key label font 10, stack font 12 |
-| HUD | Interaction prompt | centre, ~147×61 | Auto-width card above target, key badge 32×32 |
-| HUD | Toast stack | full width, y 236, h 100 | Upper third |
+| HUD | Vitals | 60, 912, 340×113 | Slate & Bone 7A, bottom-left (spec-hud-slate-and-bone, `HudSlateLayoutBuilder`): status row 60,912 340×64 (cells 64, wells 40, icon 32, time 18 under, stack 18); HP 60,984 340×14; stamina 60,1002 340×14; XP 60,1020 340×5. Docked under the paper doll at 1474, bottom 1060 while the Inventory tab is open |
+| HUD | Quick bar | 1470, 976, 390×60 | Bottom-right, 6 wells 60×60, gap 6, icon 48, bone key tab 18×18 (Barlow 16), stack count 18 bold |
+| HUD | Interaction prompt | above target, ~223×133 with the execute row | Slate 90 % card, padding 12/18/10/10, key wells 32 (Barlow 20), verb 20, name / reason 18 |
+| HUD | Clock | 1746, 24, 150×100 | Slate 85 %, 1 px bone edge, time Barlow 26 |
+| HUD | Toast cards | 1480, 300, 380×640 | Right edge, max 4 cards, gap 6; heading Barlow 18, lines 18, 3 px bone bar on the right |
+| HUD | Bark subtitles | 460, 530, 1000×420 (bottom edge 950) | Bottom-centre column, max 3; name Barlow 20 torch, line 25, wraps at 964 |
+| HUD | Quest banner | 460, 70, 1000×170 | Label Barlow 22 at top 22, flat bar 240×4 at 60, title Barlow 46 at 72 |
+| HUD | Pickpocket meter | 770, 620, 380×100 | Title Barlow 18, flat track 340×8, notches 3×20, labels 18 |
 | Menus | Tab bar | 96, 36, 798×52 | Slate & Bone strip inside the inventory column, drawn over the tab panels: 5 tabs 158×52, gap 2 on a bone plate, Barlow Condensed 24 caps (spec-inventory-slate-and-bone-proof) |
 | Inventory | Equipment paper doll | 1396, 150, 496×800 | Unframed over the world. Header 1396,108 496×34 (Barlow Condensed 26 caps, centred); silhouette 260×700 at panel-local 118,74; 7 flat wells 88×88 (`UI_SlateWell`, 2 px edge, icon 84 %, caption 18 under, empty label 18 condensed) at the 2026-11-26 panel-local positions; dashed leader lines 2 px (3 px selected / valid) |
 | Inventory | Column + item list | 70, 0, 850×1080 | Slate column (2 px bone edges). Screen tabs as words at 126,44 (font 26, height 54, gap 38, 4 px bone bar under the open one, hairline 754 wide at y 98); column header 126,122 754×30 (TYPE heading at x 450 = the filter: chevron, or the picked type + torch cross); type menu 260 wide at 566,156, rows 38; list 126,154 754×750, rows 46 (icon well 42 at x 16 · name 66 w 370 · type 450 w 200 · value 694 w 52, all font 18); footer line 908, gold 914 (no stack count); quick bar docked centred at y 960 |
@@ -34,7 +36,7 @@ Re-measure with `UILayoutCapture.Measure` after any layout change and update thi
 | Death screen | Column | centred | Title font 96, 4 buttons 420×72, gap 18 |
 | Confirm dialog | Window | 600, 380, 720×320 | Message font 32, Yes / No 220×72 |
 
-Typography scale in use: HUD 10–12, body 25–32, headers 30–40, title 96.
+Typography scale in use: HUD 18–26 (Slate & Bone: nothing under 18 except the 16 px key digits), body 25–32, headers 30–40, title 96.
 
 ---
 
@@ -45,7 +47,7 @@ re-check the owning file before relying on a count.
 
 | Screen | Key | Elements (owning doc) | Sprites |
 |--------|-----|-----------------------|---------|
-| **HUD** | — | Health / stamina / XP bars, action bar of **6** slots (key labels 1–6, stack counts), interaction prompt card `[E] <verb> <name>`, toast stack, speech bubbles (`HUD/`) | `BarTrack`, `BarFill`, `SlotWell`, `KeyBadge`, `Card` |
+| **HUD** | — | Vitals (status icons, health / stamina / XP bars), quick bar of **6** slots (key labels 1–6, stack counts), interaction prompt card `[E] <verb> <name>`, clock, toast cards, bark subtitles, quest banner, pickpocket meter, witness eye (`HUD/`) | Slate & Bone: `SlateWell`, `OutlineFrame`, flat colours (no generated sprites) |
 | **Inventory** | I | Item grid, item detail panel, equipment paper doll (**7** slots around a silhouette: weapon, offhand, helmet, armor, ring ×2, necklace), context menu, tab bar (`Inventory/`) | `Panel`, `SlotWell`, `Button`, `Tab`, `EquipmentSilhouette` |
 | **Container / loot** | E | Two grids + detail with Take / Put (Put hidden for corpse loot) (`Inventory/`) | `Panel`, `SlotWell`, `Button` |
 | **Trade** | dialogue | Merchant + player grids, detail with Price / Sells for, Buy / Sell (`Inventory/`) | `Panel`, `SlotWell`, `Button` |

@@ -258,7 +258,8 @@ namespace Tests.EditMode
         [Test]
         public void Toast_Text()
         {
-            Assert.AreEqual("Permanent bonus: +5 Max HP", NotificationToastUI.FormatMealBonus("+5 Max HP"));
+            // Grouped cards (spec-hud-slate-and-bone): the heading says it, the line is the bonus text itself.
+            Assert.AreEqual("Permanent bonus", ToastRules.Heading(ToastKind.Bonus));
         }
 
         [Test]

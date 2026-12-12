@@ -133,6 +133,11 @@ namespace Game.World
 
         private void Update()
         {
+            // Menus show the world behind them (Slate & Bone screens): no name labels while the cursor is free. Every
+            // frame, not throttled — the scan timer runs on scaled time, which pausing menus stop.
+            bool cursorLocked = CursorManager.IsLocked;
+            if (!cursorLocked) HideNameTags();
+
             _scanTimer += Time.deltaTime;
             if (_scanTimer < _config.scanInterval) return;
             _scanTimer = 0f;
@@ -181,7 +186,8 @@ namespace Game.World
                                                  _focusedReason, best, verb, targetName, illegal, reason))
                 ApplyFocus(best, verb, targetName, illegal, reason, ownership);
 
-            // 2. Name-range scan (Show World-Space UI)
+            // 2. Name-range scan (Show World-Space UI) — none while a menu has the cursor (hidden above).
+            if (!cursorLocked) return;
             _uiToHide.Clear();
             foreach (var ui in _activeUIs) _uiToHide.Add(ui);
             _activeUIs.Clear();
@@ -218,6 +224,14 @@ namespace Game.World
             {
                 if (ui != null) ui.Show(false);
             }
+        }
+
+        private void HideNameTags()
+        {
+            if (_activeUIs.Count == 0) return;
+            foreach (var ui in _activeUIs)
+                if (ui != null) ui.Show(false);
+            _activeUIs.Clear();
         }
 
         private void LateUpdate()

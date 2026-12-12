@@ -163,7 +163,7 @@ namespace Game.Progression
         private void HandleQuestStepCompleted(QuestStepData data)
         {
             // Announce the step's XP before paying it: the quest progress toast shows it and skips the generic
-            // "Experience +N" toasts this pays (spec-quest-progress-toast).
+            // Experience card lines this pays (spec-quest-progress-toast).
             int xp = 0;
             foreach (var reward in _rewards)
                 if (reward != null && reward.MatchesQuestStep(data.quest, data.stepIndex) && reward.XpReward > 0)

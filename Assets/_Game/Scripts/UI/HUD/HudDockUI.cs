@@ -3,22 +3,22 @@ using UnityEngine;
 namespace Game.UI
 {
     /// <summary>
-    /// Lets a screen borrow the quick bar while the rest of the HUD is hidden (spec-inventory-slate-and-bone-proof):
-    /// <see cref="Dock"/> moves the bar, makes it ignore the hidden HUD group and raises the stack counts to 18 px, <see cref="Undock"/> puts it back.
-    /// Lives on <c>ActionBar</c>; the Inventory tab docks it inside its column so it stays a drag target.
+    /// Lets a screen borrow a HUD group while the rest of the HUD is hidden (spec-inventory-slate-and-bone-proof,
+    /// spec-hud-slate-and-bone): <see cref="Dock"/> moves the group's pivot to a marker and makes it ignore the hidden
+    /// HUD group, <see cref="Undock"/> puts both back. On <c>ActionBar</c> (the Inventory tab docks it in its column, where
+    /// it stays a drag target) and on <c>Vitals</c> (docked under the paper doll, so damage and effects stay visible).
     /// </summary>
     [RequireComponent(typeof(CanvasGroup))]
-    public class ActionBarDockUI : MonoBehaviour
+    public class HudDockUI : MonoBehaviour
     {
         private CanvasGroup _group;
         private RectTransform _rect;
         private Vector2 _homePosition;
         private bool _homeIgnoreParentGroups;
-        private ActionBarSlotUI[] _slots;
 
         public bool IsDocked { get; private set; }
 
-        /// <param name="worldPosition">Where the bar's pivot goes (a marker's <c>position</c> in the borrowing screen).</param>
+        /// <param name="worldPosition">Where the group's pivot goes (a marker's <c>position</c> in the borrowing screen).</param>
         public void Dock(Vector3 worldPosition)
         {
             Cache();
@@ -30,7 +30,6 @@ namespace Game.UI
             IsDocked = true;
             _rect.position = worldPosition;
             _group.ignoreParentGroups = true;
-            SetLargeStackCounts(true);
         }
 
         public void Undock()
@@ -40,13 +39,6 @@ namespace Game.UI
             IsDocked = false;
             _rect.anchoredPosition = _homePosition;
             _group.ignoreParentGroups = _homeIgnoreParentGroups;
-            SetLargeStackCounts(false);
-        }
-
-        private void SetLargeStackCounts(bool large)
-        {
-            if (_slots == null) _slots = GetComponentsInChildren<ActionBarSlotUI>(true);
-            foreach (var slot in _slots) slot.SetLargeStackCount(large);
         }
 
         // Dock can be called before this object's Awake (the HUD is a sibling canvas branch).

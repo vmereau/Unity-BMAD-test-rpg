@@ -64,5 +64,18 @@ namespace Tests.EditMode
 
         [Test] public void IsExpired_AtLifetime_IsTrue() =>
             Assert.That(SpeechBubbleRules.IsExpired(3.6f, DURATION, FADE_IN, FADE_OUT), Is.True);
+
+        // Bark subtitles (spec-hud-slate-and-bone): range, pause and dialogue; no camera-facing test.
+        [Test] public void Subtitle_InRange_IsVisible() =>
+            Assert.That(SpeechBubbleRules.IsSubtitleVisible(10f * 10f, 25f * 25f, false, false), Is.True);
+
+        [Test] public void Subtitle_OutOfRange_IsHidden() =>
+            Assert.That(SpeechBubbleRules.IsSubtitleVisible(30f * 30f, 25f * 25f, false, false), Is.False);
+
+        [Test] public void Subtitle_Paused_IsHidden() =>
+            Assert.That(SpeechBubbleRules.IsSubtitleVisible(1f, 25f * 25f, true, false), Is.False);
+
+        [Test] public void Subtitle_InDialogue_IsHidden() =>
+            Assert.That(SpeechBubbleRules.IsSubtitleVisible(1f, 25f * 25f, false, true), Is.False);
     }
 }

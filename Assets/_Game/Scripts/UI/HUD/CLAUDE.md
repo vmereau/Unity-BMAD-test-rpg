@@ -5,26 +5,46 @@
 
 ---
 
+## Slate & Bone HUD (spec-hud-slate-and-bone)
+
+Layout 7A (decision log): vitals bottom-left, quick bar bottom-right, clock top-right, toasts right edge, banner top
+centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`Editor/UI/HudSlateLayoutBuilder`**
+(`Tools/UI/Build Slate HUD`, idempotent — re-run it, never hand-edit the HUD prefabs; numbers in its constants and in
+`Art/UI/UI_METRICS.md`). It skins `HealthBar` / `StaminaBar` / `ExperienceBar` / `StatusEffectIcon` / `ActionBarSlot` /
+`ActionBar` / `InteractionPrompt` / `QuestProgressToast` / `SpeechBubble` / `QuestBanner`, lays out `UICanvas`, wires
+`InventoryUI` (vitals dock) and `Player.prefab` (`SpeechBubbleUI._playerState`), and restyles `EntityUI` on
+`Entity_base` (name Barlow 26 bone with the `BarlowCondensed-SemiBold SDF Shadow` material, HP bar as a well track).
+
+- **Vitals** = `Game/Vitals` (CanvasGroup + `HudDockUI`, 340×113 at 60 px from the bottom-left): `StatusEffectBar`
+  (64 cells, wells 40) over HP 14 px / stamina 14 px / XP 5 px, flat `UiSlate` fills (`HealthFill`, `HealthPending`,
+  `StaminaFill`, XP bone) in `UI_SlateWell` tracks.
+- **Quick bar**: 6 wells 60×60, gap 6, bottom-right; bone key tab (Barlow 16 slate digit) top-left, stack count 18 bold
+  bottom-right always; edge TextSecond, hover bone, equipped torch.
+- **Inventory tab** docks both `ActionBar` and `Vitals` (`HudDockUI`) and lets the feedback layers through: the quest
+  banner, toasts and subtitles have `ignoreParentGroups`, so they show over the open inventory (the game keeps running).
+
+---
+
 ## Scripts
 
 | Script | Purpose |
 |--------|---------|
 | `HealthBarUI` | Horizontal fill bar showing player current/max HP. Subscribes to `GameEventSO_Float _onPlayerHealthChanged`; reads max from `_playerHealth.MaxHealth` (base + first-meal bonuses; wired as a `Player.prefab` override), falling back to `CombatConfigSO.baseHealth`. `PendingFill` (dark red, sibling **before** `Fill` so it draws behind) previews `min(current + StatusEffectHost.PendingHeal, max)`; repainted on health changes and `OnStatusEffectsChanged` (`_statusEffects` is a `Player.prefab` override). |
-| `StatusEffectBarUI` | `UICanvas/Game/StatusEffectBar` (HorizontalLayoutGroup, anchored on top of the HealthBar). One pooled `StatusEffectIcon.prefab` (`StatusEffectIconUI`: tinted icon, "×N" stack label, remaining game time via `StatusEffectMath.FormatRemaining`) per effect type, longest expiry shown. Rebuilt on `OnStatusEffectsChanged`; a 0.5 s unscaled timer only refreshes the countdown labels while something is shown. `_host` is a `Player.prefab` override. |
+| `StatusEffectBarUI` | `UICanvas/Game/Vitals/StatusEffectBar` (HorizontalLayoutGroup LowerLeft, above the health bar). One pooled `StatusEffectIcon.prefab` (`StatusEffectIconUI`: tinted icon, "×N" stack label, remaining game time via `StatusEffectMath.FormatRemaining`) per effect type, longest expiry shown. Rebuilt on `OnStatusEffectsChanged`; a 0.5 s unscaled timer only refreshes the countdown labels while something is shown. `_host` is a `Player.prefab` override. |
 | `StaminaBarUI` | Horizontal fill bar showing player stamina. Subscribes to `GameEventSO_Float _onPlayerStaminaChanged` (value is already a normalized 0–1 ratio — no config reference needed). |
-| `ExperienceBarUI` | Thin bar (`ExperienceBar.prefab`, anchors y 0.08–0.086) under the StaminaBar showing progress toward the next level. Subscribes to `GameEventSO_Float _onPlayerXPProgressChanged` (normalized 0–1 within the current level, raised by `LevelSystem`). Fill is authored at `localScale.x = 0` because the bar starts empty. No text label. |
+| `ExperienceBarUI` | Thin bar (`ExperienceBar.prefab`, 5 px, in `Vitals`) under the StaminaBar showing progress toward the next level. Subscribes to `GameEventSO_Float _onPlayerXPProgressChanged` (normalized 0–1 within the current level, raised by `LevelSystem`). Fill is authored at `localScale.x = 0` because the bar starts empty. No text label. |
 | `ActionBarUI` | Manages 6 `ActionBarSlotUI` children. Refreshes on `GameEventSO_Int _onActionBarUsed` and `GameEventSO_Void _onInventoryChanged` (`OnPlayerInventoryChanged` — catches non-UI changes like a lockpick consumed by `DoorSystem` / `ContainerSystem`) and `_onEquipmentChanged` (`OnEquipmentChanged` — equipped-slot highlight). Requires exactly 6 slots wired in Inspector. |
 | `ActionBarSlotUI` | Individual action-bar slot. Supports drag-and-drop between inventory and action bar, hover highlight, key-label display, and stack count. A slot whose item is equipped (`ActionBarSystem.IsSlotEquipped`, `InventoryIndex` -1) takes `_equippedColor`; hover wins, reset in `OnDisable`. Such a slot is never dropped as a cooking ingredient. |
 | `InteractionPromptUI` | `[E]` + verb + target prompt card above the focused target, plus the `[F] Execute` row — see InteractionPromptUI below |
-| `SpeechBubbleUI` | Pooled world-anchored speech bubbles for `OnSpeechBubbleRequested` — see SpeechBubbleUI below |
+| `SpeechBubbleUI` | Bark subtitles (speaker name + line, bottom centre) for `OnSpeechBubbleRequested` — see Bark subtitles below |
 | `AimSpreadUI` | Bow accuracy ring (`UICanvas/Game/AimSpreadRing`). **Polls** `PlayerCombat.TryGetAimSpread` in `LateUpdate` (continuous value — the accepted exception to "no polling", like `InteractionPromptUI`); hidden unless aiming a bow. Diameter = max(`_minDiameter` 18, 2 × `BowSpreadMath.ScreenRadius(angle, fov, pixelHeight)` ÷ canvas `scaleFactor`) using `PlayerCombat.AimCamera` — the same camera the shot is cast from — so it tracks the aim zoom. Resizes only past 0.25 px; own nested Canvas (per-frame resize while shrinking rebatches only the ring). Drawn by `AimSpreadRingGraphic` (`MaskableGraphic` ring mesh, constant 2 px stroke + 1 px feather, no texture — a scaled ring sprite would thicken as it grows). `_playerCombat` is a `Player.prefab` override. |
-| `HudClockUI` / `HudClockMath` | Time of day (`UICanvas/Game/Clock`, top-right, own Canvas + `CanvasGroup`, placeholder built-in sprites). **Polls** `GameClock.Active` in `LateUpdate` (UICanvas can't reference Core; same accepted exception as `ClockNightLight`) and repaints only when the shown minute changes: `HH:MM` label + sun (day) or moon (night) on a half-circle of `_radius` (46 px) from the `Dial` base, using `DayNightMath.DayProgress` / `NightProgress` with `DayNightConfigSO` sunrise / sunset — the same hours as the lighting. Pure `HudClockMath.DialPosition` (`HudClockMathTests`). No clock → alpha 0 (warns once). |
-| `HudVisibilityUI` / `HudHiderSet` | On `UICanvas/Game` (+ `CanvasGroup`). Hides the whole HUD (alpha 0, no raycasts / interaction) while ≥ 1 hider is registered (`AddHider` / `RemoveHider`, counted by the pure `HudHiderSet`, `HudHiderSetTests`). HUD components keep running while hidden — never `SetActive(false)` the HUD (they'd miss event raises). `NotificationContainer` has a `CanvasGroup` with `ignoreParentGroups` so toasts stay visible. |
-| `HideHudWhileOpen` | On the root of each world screen that toggles its own GameObject (`ContainerUI`, `NPCTradeUI`, `CookingUI`; `_hud` → `Game`): registers in `OnEnable`, unregisters in `OnDisable`. **A new world screen opts in by adding this component** — no screen-type references in the HUD. The Stats / Quests / Skills / Factions tabs don't hide the HUD; the Inventory tab does, through `InventoryUI` (`AddHider` on open), and keeps the action bar as a drag target with `ActionBarDockUI`. |
-| `ActionBarDockUI` | On `ActionBar` (+ `CanvasGroup`). `Dock(worldPosition)` moves the bar's pivot to a marker and sets `ignoreParentGroups` so it stays visible and clickable while the HUD group is hidden, and raises each slot's stack count to 18 px (`ActionBarSlotUI.SetLargeStackCount`; 12 px in play); `Undock()` restores all three. Used by the Inventory tab (bar centred in its column). |
-| `NotificationToastUI` | Transient toast stack (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages, plus quest progress entries — see Notification toasts below |
-| `QuestProgressToastUI` | Text refs (quest / reason / XP) of one `QuestProgressToast.prefab` entry, filled by `NotificationToastUI` — see Quest progress toasts below |
-| `WitnessEyeUI` | Witness eye under the crosshair (spec-pickpocket-core): shown only while sneaking; open + torch when `PlayerWitnessSense.IsSeen`, shut + dim brass otherwise. **Polls** the sense in `LateUpdate` (continuous state, same exception as `AimSpreadUI`); hidden while the cursor is unlocked. `_sense` is a `Player.prefab` override. |
+| `HudClockUI` / `HudClockMath` | Time of day (`UICanvas/Game/Clock`, top-right, own Canvas + `CanvasGroup`; slate 85 % plate, 1 px bone edge, bone horizon, torch sun, bone moon, Barlow 26 time). **Polls** `GameClock.Active` in `LateUpdate` (UICanvas can't reference Core; same accepted exception as `ClockNightLight`) and repaints only when the shown minute changes: `HH:MM` label + sun (day) or moon (night) on a half-circle of `_radius` (46 px) from the `Dial` base, using `DayNightMath.DayProgress` / `NightProgress` with `DayNightConfigSO` sunrise / sunset — the same hours as the lighting. Pure `HudClockMath.DialPosition` (`HudClockMathTests`). No clock → alpha 0 (warns once). |
+| `HudVisibilityUI` / `HudHiderSet` | On `UICanvas/Game` (+ `CanvasGroup`). Hides the whole HUD (alpha 0, no raycasts / interaction) while ≥ 1 hider is registered (`AddHider` / `RemoveHider`, counted by the pure `HudHiderSet`, `HudHiderSetTests`). HUD components keep running while hidden — never `SetActive(false)` the HUD (they'd miss event raises). `NotificationContainer`, `QuestBanner` and `SpeechBubbleLayer` have a `CanvasGroup` with `ignoreParentGroups` so feedback stays visible. |
+| `HideHudWhileOpen` | On the root of each world screen that toggles its own GameObject (`ContainerUI`, `NPCTradeUI`, `CookingUI`; `_hud` → `Game`): registers in `OnEnable`, unregisters in `OnDisable`. **A new world screen opts in by adding this component** — no screen-type references in the HUD. The Stats / Quests / Skills / Factions tabs don't hide the HUD; the Inventory tab does, through `InventoryUI` (`AddHider` on open), and keeps the action bar (drag target) and the vitals on screen with `HudDockUI`. |
+| `HudDockUI` | On `ActionBar` and `Vitals` (+ `CanvasGroup`; was `ActionBarDockUI`, same GUID). `Dock(worldPosition)` moves the rect's pivot to a marker and sets `ignoreParentGroups` so it stays visible and clickable while the HUD group is hidden; `Undock()` restores both. The Inventory tab docks the bar at `Column/QuickBarDock` and the vitals at `VitalsDock` (under the paper doll). Find the bar's dock via `ActionBarUI`, not `GetComponentInChildren<HudDockUI>` (two exist). |
+| `NotificationToastUI` / `ToastRules` | Grouped toast cards (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages, plus quest progress entries — see Notification toasts below |
+| `QuestProgressToastUI` | The one toast card (`QuestProgressToast.prefab`): heading / body / XP texts + `SetWarning` (danger heading), filled by `NotificationToastUI` |
+| `WitnessEyeUI` | Witness eye under the crosshair (spec-pickpocket-core): shown only while sneaking; open + torch when `PlayerWitnessSense.IsSeen`, shut + TextSecond 75 % otherwise. **Polls** the sense in `LateUpdate` (continuous state, same exception as `AimSpreadUI`); hidden while the cursor is unlocked. `_sense` is a `Player.prefab` override. |
 | `PickpocketMeterUI` | Pickpocket reach meter in the quest-toast look — see Pickpocket meter below |
 | `QuestBannerUI` / `QuestBannerRules` | Centred quest started / completed / failed banner (`UICanvas/Game/QuestBanner`) with a sound per kind — see Quest banner below |
 
@@ -88,41 +108,46 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 
 ---
 
-## SpeechBubbleUI
+## Bark subtitles (SpeechBubbleUI)
 
-- Generic speech bubbles (`UICanvas/Game/SpeechBubbleLayer`, own Canvas, before `InteractionPrompt` so the prompt draws
-  on top). Subscribes to `OnSpeechBubbleRequested`.
-- Pool of `SpeechBubble.prefab` entries (`SpeechBubbleEntryUI`: black 60 % card, white 18 pt TMP, hugs short lines,
-  wraps past 320 px), prewarmed 4, max 6 (oldest recycled).
-- One bubble per `speaker` transform: a request with equal / higher priority replaces the text in place
-  (`SpeechBubbleRules.RestartElapsed` keeps the current alpha — a fading-out bubble fades back in), lower is ignored.
-- Anchor = `speaker.position + up × anchorHeight`, pivot bottom-centre + 8 px, clamped with
-  `InteractionPromptUI.ClampToScreen`.
-- Fade in / hold / fade out via pure `SpeechBubbleRules` (`SpeechBubbleRulesTests`), scaled time (pauses with the game).
-  Hidden (alpha 0) behind the camera, beyond 25 m or while the cursor is unlocked; released when the speaker is
-  destroyed / inactive.
+- Layout 9C. `UICanvas/Game/SpeechBubbleLayer` (own Canvas, `overrideSorting` 40, `CanvasGroup` `ignoreParentGroups`, no
+  raycasts) → `Stack` (bottom centre, 1000×420, bottom edge 130 px above the screen bottom, `VerticalLayoutGroup`
+  LowerCenter, spacing 6). Subscribes to `OnSpeechBubbleRequested`.
+- Pool of `SpeechBubble.prefab` entries (`SpeechBubbleEntryUI`: well 85 % card, `Name` Barlow 20 torch over the line,
+  25 px bone, centred, wraps past `_maxTextWidth` 964), prewarmed 3, max 3 (oldest recycled). The newest line goes
+  last (bottom). Name = the speaker's `IInteractable.NameTag` (`GetComponentInParent`); none → the name row hides.
+- One line per `speaker` transform: a request with equal / higher priority replaces the text in place
+  (`SpeechBubbleRules.RestartElapsed`), lower is ignored.
+- Visible by `SpeechBubbleRules.IsSubtitleVisible`: within 25 m of the camera, not paused (`timeScale` 0, so the Game
+  Menu hides them), not in dialogue (`_playerState.IsInDialogue`, a `Player.prefab` override). A hidden entry is
+  inactive (no gap in the stack) but its timer runs. Not hidden by an open inventory or world screen.
+- Fade in / hold / fade out via pure `SpeechBubbleRules` (`SpeechBubbleRulesTests`), scaled time; released when the
+  speaker is destroyed / inactive.
 - **Make anything say something:** raise a `SpeechBubbleRequest` on `OnSpeechBubbleRequested` (lines usually from a
-  `BarkSetSO`).
+  `BarkSetSO`). `anchorHeight` is unused by subtitles (kept in the payload).
 
 ---
 
 ## Notification toasts
 
-- `NotificationToastUI` subscribes to `OnXPGained`, `OnLevelUp`, `OnLockUnlocked` and formats a short message per event
-  (`"Experience +N"`, `"Level up!"`, `"Door/Chest unlocked!"`); `OnSaveNotification` (from `SaveSystem`) and
-  `OnLockpickFailed` (from `DoorSystem` / `ContainerSystem`) are shown verbatim.
-- Reward toasts from `PlayerRewards`: `OnRewardGoldGained` → `FormatGold` ("Gold +N") and `OnRewardItemReceived`
-  (verbatim "Received: …"). `_onRecipeLearned` → "Recipe learned: X", `_onMealBonusGained` → `FormatMealBonus`
-  ("Permanent bonus: …"); `_onSleepRefused` (`SleepSystem`), `_onCombatNotification` (`PlayerCombat`) and
-  `_onCraftingRefused` (`CookingSystem`) are shown verbatim. Channels wired on `UICanvas.prefab`.
-- `NotificationContainer` has its own Canvas (override sorting 50) so toasts draw above the Game Menu.
-- Instantiates `NotificationToast.prefab` entries under a `VerticalLayoutGroup`; max 5 visible (FIFO eviction), each
-  fades in → holds `_holdSeconds` (3) → fades out via `CanvasGroup.alpha`.
-- **Dedup:** a message equal to the newest visible toast restarts that toast's hold (no new entry) — applies to every
-  channel, so identical XP gains within the hold merge.
-- The hold is a per-toast unscaled timer loop, never a shared cached `WaitForSecondsRealtime` (its deadline would be
-  shared by concurrent toasts and survive a restart).
-- Errors+disables if `_container`/`_toastEntryPrefab` unassigned; warns (continues) on a missing channel.
+- Layout 10B. `NotificationToastUI` shows **cards grouped by kind**: each card = small heading (Barlow 18 caps,
+  TextSecond; danger for refusals) + body lines (18 px bone) + an optional XP line (torch), slate 90 % with a 3 px bone
+  bar on the right. Cards stack under the clock on the right (`NotificationContainer` 380×640 at 60 px from the right,
+  y 300; `VerticalLayoutGroup` UpperRight, spacing 6, controls child size), max 4 (`ToastRules.MAX_CARDS`; the card
+  updated longest ago goes first, a joined card keeps its place in the stack). An empty line with no XP shows nothing.
+  On `OnLoadStarted` quest cards are dropped and the other cards finish their hold without taking new lines.
+- Kinds (pure `ToastRules` / `ToastCardModel`, `ToastRulesTests`): Experience ("+N experience" summed on one line kept
+  first, "Level up!" below), Received (reward items without the "Received: " prefix, `FormatGold` "Gold +N"),
+  Unlocked (Door / Chest), Game (save / load), Recipe learned, Permanent bonus, Not possible (lockpick, sleep, combat,
+  crafting refusals — warning heading). A message of a kind whose card is on screen adds a line (max 4, oldest non-XP
+  line dropped; the same line as the newest is not repeated) and restarts its hold.
+- Each card fades in → holds `_holdSeconds` (3) → fades out, unscaled per-card timer loop (never a shared cached
+  `WaitForSecondsRealtime`: its deadline would survive a restart). `NotificationContainer` has its own Canvas
+  (override sorting 50) so toasts draw above the Game Menu, and `ignoreParentGroups`.
+- Channels wired on `UICanvas.prefab`: `OnXPGained`, `OnLevelUp`, `OnLockUnlocked`, `OnSaveNotification`,
+  `OnLockpickFailed`, `OnRewardGoldGained` / `OnRewardItemReceived` (`PlayerRewards`), `_onRecipeLearned`,
+  `_onMealBonusGained`, `_onSleepRefused`, `_onCombatNotification`, `_onCraftingRefused`.
+- Errors+disables if `_container` / `_cardPrefab` unassigned; warns (continues) on a missing channel.
 
 ---
 
@@ -133,10 +158,9 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
   Counted parts exclude the quest's start fact and its own `QuestFact`s. Raised for an open step whose count went up
   (≥ 2 counted parts, not on the start evaluation) and for each completed step, right before `OnQuestStepCompleted`;
   nothing while the quest is not started, ends this evaluation or has ended (the banner covers those).
-- `NotificationToastUI` spawns `_questToastPrefab` (`Prefabs/UI/QuestProgressToast.prefab`, 80 px row) in the same stack
-  (FIFO, fades, cap): a sober flat panel (plain `Image`, dark 60 %, hugs its texts via `ContentSizeFitter`) with the
-  quest title (14 pt brass caps), the reason (22 pt parchment: "Crates checked: 2/4", "<label>: n/n" or
-  "<step title> — done") and an XP line (16 pt torch, hidden when empty). No sound, no banner art.
+- `NotificationToastUI` spawns a `_cardPrefab` card per quest step (`ToastRules.QuestKey(questId, step)`) in the same
+  stack: heading = quest title, body = the reason ("Crates checked: 2/4", "<label>: n/n" or "<step title> — done"),
+  XP line torch (hidden when empty). No sound, no banner art.
 - A progress event for a quest step still on screen updates that entry in place and restarts its hold (an open-step
   update clears its XP line). Counts are high-water marks (`QuestProgressRules.HighWater`): a part that turns false and
   true again doesn't toast twice. An open step with every counted part true but an uncounted part pending shows nothing
@@ -144,28 +168,24 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 - **Step XP:** `PlayerRewards` raises `OnQuestStepRewarded` (summed step XP) **before** paying it. With a visible entry
   for that step **showing it done** (`ActiveToast.StepDone`), the entry shows "+N XP" and the same frame's `OnXPGained`
   toasts are skipped up to that amount (`QuestProgressRules.TryConsumeXp`). No done entry (quest ending — an older
-  "k/n" entry never takes the XP — or missing wiring) → the generic "Experience +N" stays.
+  "k/n" entry never takes the XP — or missing wiring) → the generic Experience card line stays.
 - `OnLoadStarted` drops the visible quest entries; quest progress events are ignored until `OnLoadFinished`.
-- Plain toasts (`NotificationToast.prefab`) are a fixed 40 px row (top-stretch anchors, pivot top, like the quest
-  toast): the container's `VerticalLayoutGroup` doesn't control child height, so an entry's own rect height is its
-  row. A message that wraps to two lines overflows its row.
-
 ---
 
 ## Pickpocket meter
 
-- spec-pickpocket-core. `UICanvas/Game/PickpocketMeter` (own Canvas, `CanvasGroup` fades in only while
+- spec-pickpocket-core, restyled by spec-hud-slate-and-bone. `UICanvas/Game/PickpocketMeter` (own Canvas, `CanvasGroup` fades in only while
   `PlayerPickpocket.IsAttempting` and the cursor is locked; **polls** the player component in `LateUpdate`).
 - The track's length is the time until the mark notices (`NoticeTime`), so nothing is hidden: the torch fill is
-  `HoldTime / NoticeTime` (`Fill` anchorMax.x inside `FillArea`, the span between the `UI_ReachTrack` rules), and each
+  `HoldTime / NoticeTime` (`Fill` anchorMax.x inside `FillArea`, the full 340×8 flat well track), and each
   step's notch + label (Coins / Pouch / Deep) sits where that layer is reached (`StepTime × (i+1) / NoticeTime`), laid out
-  once per attempt; a notch past the notice is hidden (out of reach this time). Reached notch → torch; the twitch tints
-  fill, notches and track dried blood (the quest-failed colour).
-- Title "PICKPOCKET · NAME" (14 pt brass caps, spacing 6). Texts use **Truncate**: LiberationSans has no ellipsis glyph
+  once per attempt; a notch past the notice is hidden (out of reach this time). Notches are flat 3×20 bone bars, labels
+  18 px; reached notch → torch; the twitch tints fill, notches and track danger.
+- Title "PICKPOCKET · NAME" (Barlow 18 caps) on a slate 90 % panel with a bone edge. Texts use **Truncate**: LiberationSans has no ellipsis glyph
   (Ellipsis logs a warning and falls back).
 - `InteractionPromptUI` fades its card out while `PickpocketGate.AttemptActive`.
 - Results reach the toast stack through **`OnTitledToast`** (`GameEventSO_TitledToast`: title + body): `NotificationToastUI`
-  spawns `_questToastPrefab` with the XP line hidden (not a quest entry; same dedup as plain toasts). Any system can use it
+  adds the body as a line to the card keyed `ToastRules.TitledKey(title)` (heading = title, XP line hidden). Any system can use it
   for a two-line toast in the quest-progress look.
 
 ---
@@ -175,11 +195,11 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 - `QuestBannerUI` (spec-quest-banner) on `QuestBanner.prefab`, nested in `UICanvas/Game` before `NotificationContainer`:
   top-centre (pivot top, y −70, 1000×170), own Canvas sort 45 (under the toasts' 50), `CanvasGroup`
   `ignoreParentGroups` so it shows while `HudVisibilityUI` hides the HUD. Children: `Backdrop` (`UI_QuestBackdrop`),
-  `Label` (22 pt bold caps, spacing 12), `Title` (46 pt parchment, no wrap, ellipsis), `Divider` (`UI_QuestDivider`,
-  680×64).
+  `Label` (Barlow 22 caps, spacing 12, top 22), `Divider` (flat 240×4 bar, no sprite — the `UI_QuestDivider` lozenge
+  is banned by the Slate & Bone rules), `Title` (Barlow 46 bone, spacing 4, no wrap, ellipsis).
 - Listens to `OnQuestStarted` / `OnQuestCompleted` / `OnQuestFailed` (raised by `QuestEventsManager`; nothing on
-  load — `ReseedState` is silent). Label "QUEST STARTED / COMPLETED / FAILED"; label + divider tinted brass / torch /
-  dried blood (`_startedColor` …). Title = `QuestSO.title`, else `questId`, else hidden (warns).
+  load — `ReseedState` is silent). Label "QUEST STARTED / COMPLETED / FAILED"; label + divider tinted bone / torch /
+  danger (`_startedColor` …). Title = `QuestSO.title`, else `questId`, else hidden (warns).
 - One banner at a time: queue of (kind, quest), a duplicate of the showing or a queued entry is dropped, max 4 queued
   (oldest dropped), a destroyed quest is skipped; 0.3 s gap between banners. Fade-in 0.45 s (title scale 1.06 → 1,
   divider width 0 → 1), hold 4 s, fade-out 0.8 s — all in pure `QuestBannerRules` (`QuestBannerRulesTests`),

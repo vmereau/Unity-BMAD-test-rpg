@@ -119,7 +119,7 @@ namespace Game.Quest
 
         /// <summary>
         /// Spends <paramref name="amount"/> from the XP already shown on a quest toast. True = that XP gain is covered
-        /// (skip its generic "Experience +N" toast). A gain larger than what is left is not covered.
+        /// (skip its generic Experience card line). A gain larger than what is left is not covered.
         /// </summary>
         public static bool TryConsumeXp(ref int budget, int amount)
         {

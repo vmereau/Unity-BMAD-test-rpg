@@ -69,10 +69,10 @@ Made locally, not AI-generated (spec-inventory-equipment-paper-doll):
 |--------|------|-----|
 | `EquipmentSilhouette` | Paper-doll hero figure, 520×1400 (2× its 260×700 `Image`), fill `#352B21` + 2 px `#5E4C38` outline baked in, transparent | `Tools/Blender/make_equipment_silhouette.py` (base hero canonical head + body, ortho front, arms lowered until the hands sit ±100 px from the centre line). Sprite, no mipmaps, Simple `Image`, white tint |
 | `LeaderDash` | 11×4 white dash (columns 0–5 opaque, 6–10 clear) | Written once from a `Texture2D` (`EncodeToPNG`); Wrap **Repeat**, Point, no mipmaps; `Image` **Tiled** = 6 px dash / 5 px gap on screen, colour = line state |
-| `QuestDivider` | Quest banner ornament (spec-quest-banner): centre lozenge, dots, tapered rules, end curls; 2048×192 warm near-white, transparent, imported at 1024 | `Tools/Blender/make_quest_banner_sprites.py` (round-bevelled curves, ortho top render, Workbench studio). Sprite, no mipmaps, Clamp, Simple `Image` + `preserveAspect`, **tinted per banner kind** |
-| `EyeOpen` / `EyeClosed` | Witness eye (spec-pickpocket-core): almond with corner curls, iris ring, lozenge pupil / the shut lid with three lashes; 256×160 warm near-white, transparent | `Tools/Blender/make_pickpocket_sprites.py` (the banner script's vocabulary; strokes sized for ~4× downscale). Sprite, no mipmaps, Clamp, Simple `Image` + `preserveAspect` (64×40), tinted torch (seen) / dim brass (unseen) |
-| `ReachTrack` | Pickpocket meter track: two thin parallel rules with an end curl each side, 1024×96; the fill runs between the rules (inner span x 52–972 px) | Same script. Simple `Image` 340×32, tinted brass (dried blood on the twitch) |
-| `ReachNotch` | Small lozenge (outline + raised core), 64×64 — one per pocket layer on the track | Same script. Simple `Image` + `preserveAspect` 16×16, tinted brass / torch / dried blood |
+| `QuestDivider` | **Unused since spec-hud-slate-and-bone** (lozenge banned; the banner has a flat bar). Quest banner ornament (spec-quest-banner): centre lozenge, dots, tapered rules, end curls; 2048×192 warm near-white, transparent, imported at 1024 | `Tools/Blender/make_quest_banner_sprites.py` (round-bevelled curves, ortho top render, Workbench studio). Sprite, no mipmaps, Clamp, Simple `Image` + `preserveAspect`, **tinted per banner kind** |
+| `EyeOpen` / `EyeClosed` | Witness eye (spec-pickpocket-core): almond with corner curls, iris ring, lozenge pupil / the shut lid with three lashes; 256×160 warm near-white, transparent | `Tools/Blender/make_pickpocket_sprites.py` (the banner script's vocabulary; strokes sized for ~4× downscale). Sprite, no mipmaps, Clamp, Simple `Image` + `preserveAspect` (64×40), tinted torch (seen) / TextSecond 75 % (unseen) |
+| `ReachTrack` | **Unused since spec-hud-slate-and-bone** (flat well track). Pickpocket meter track: two thin parallel rules with an end curl each side, 1024×96; the fill runs between the rules (inner span x 52–972 px) | Same script. Simple `Image` 340×32, tinted brass (dried blood on the twitch) |
+| `ReachNotch` | **Unused since spec-hud-slate-and-bone** (flat 3×20 bars). Small lozenge (outline + raised core), 64×64 — one per pocket layer on the track | Same script. Simple `Image` + `preserveAspect` 16×16, tinted brass / torch / dried blood |
 | `QuestBackdrop` | Soft dark elliptical alpha gradient behind the banner texts, 1024×256 | Same script (numpy). Simple `Image`, white tint |
 | `SlateWell` | 16×16, 2 px white edge around a near-black centre (Slate & Bone flat well) | Created by `InventorySlateLayoutBuilder.EnsureWellSprite`; Sliced, Point, no mipmaps. The `Image` tint colours the edge (bone / torch / moss), the centre stays dark. Used by the paper-doll slots, list icon wells, filter lozenges and the inventory detail buttons |
 | `OutlineFrame` | 9×9 white, border 3 | Created by `InventoryEquipmentLayoutBuilder`; Sliced with `fillCenter` off = the 3 px outer ring of a selected / valid equipment slot |
@@ -89,7 +89,8 @@ Sprites not worth generating: crosshair (8×8), dividers / hairlines (use a 1-px
 
 `BarlowCondensed-SemiBold.ttf` (SIL OFL, licence beside it) + `BarlowCondensed-SemiBold SDF.asset` (dynamic TMP asset
 pre-filled with ASCII, built by `InventorySlateLayoutBuilder.EnsureHeadingFont`): the Slate & Bone heading face, always
-in capitals. Body text stays `LiberationSans SDF`, which has no ❖ ◆ ◊ ▲ ● ✕ glyphs: draw such marks as a rotated
+in capitals. `BarlowCondensed-SemiBold SDF Shadow.mat` (made by `HudSlateLayoutBuilder.EnsureShadowMaterial`: the same
+atlas with a black 85 % underlay) is for heading text over the open world (`EntityUI` names). Body text stays `LiberationSans SDF`, which has no ❖ ◆ ◊ ▲ ● ✕ glyphs: draw such marks as a rotated
 `Image`, not as text. Both faces are placeholders until the UX spec settles the fonts.
 
 ---

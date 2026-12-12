@@ -2,17 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using Game.Core;
 using Game.Quest;
-using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Game.UI
 {
     /// <summary>
-    /// HUD toast/notification controller. Subscribes to gameplay event channels, formats a short
-    /// message per event, and shows a vertical stack of fading toasts (FIFO, capped at _maxVisible).
-    /// Lives on the UICanvas Game/HUD layer alongside HealthBarUI / StaminaBarUI.
-    /// Each toast fades in, holds for _holdSeconds, then fades out and is destroyed.
-    /// A message identical to the newest visible toast restarts that toast's hold instead of stacking a new one.
+    /// HUD toast controller (grouped cards, spec-hud-slate-and-bone pick 10B). Subscribes to gameplay event channels and
+    /// shows a stack of fading cards on the right edge (FIFO, capped at _maxVisible). Each card has a small heading and
+    /// one or more lines: events of one <see cref="ToastKind"/> join the visible card of that kind, a quest step has its
+    /// own card (updated in place), a titled toast joins the card with its title. Joining restarts the card's hold; a line
+    /// equal to the card's newest line only restarts it. Each card fades in, holds _holdSeconds, fades out, is destroyed.
     /// </summary>
     public class NotificationToastUI : MonoBehaviour
     {
@@ -38,17 +38,17 @@ namespace Game.UI
         [Tooltip("Quest progress events between these two are ignored (a region reload can set facts before the reseed).")]
         [SerializeField] private GameEventSO_Void _onLoadStarted;
         [SerializeField] private GameEventSO_Void _onLoadFinished;
-        [Tooltip("Entry prefab with a QuestProgressToastUI (quest title, reason, XP line).")]
-        [SerializeField] private QuestProgressToastUI _questToastPrefab;
-        [Tooltip("Two-line toasts (title + body) in the quest progress look, e.g. pickpocket results. Uses _questToastPrefab.")]
+        [Tooltip("Titled toasts (title + body), e.g. pickpocket results: a card headed by the title.")]
         [SerializeField] private GameEventSO_TitledToast _onTitledToast;
 
         [Header("UI References")]
         [SerializeField] private RectTransform _container;
-        [SerializeField] private GameObject _toastEntryPrefab;
+        [Tooltip("The one card prefab (QuestProgressToast.prefab): heading, body lines, XP line.")]
+        [FormerlySerializedAs("_questToastPrefab")]
+        [SerializeField] private QuestProgressToastUI _cardPrefab;
 
         [Header("Behaviour")]
-        [SerializeField] private int _maxVisible = 5;
+        [SerializeField] private int _maxVisible = ToastRules.MAX_CARDS;
         [SerializeField] private float _holdSeconds = 3f;
         [SerializeField] private float _fadeInSeconds = 0.15f;
         [SerializeField] private float _fadeOutSeconds = 0.3f;
@@ -56,7 +56,7 @@ namespace Game.UI
         private readonly List<ActiveToast> _active = new List<ActiveToast>();
 
         private bool _loading;
-        // XP shown on a quest toast this frame: the matching generic "Experience +N" toasts are skipped.
+        // XP shown on a quest toast this frame: the matching generic Experience card lines are skipped.
         private int _xpShownBudget;
         private int _xpShownFrame = -1;
 
@@ -64,10 +64,11 @@ namespace Game.UI
         {
             public GameObject Go;
             public Coroutine Routine;
-            public string Message;
+            public string Key; // ToastRules.KindKey / QuestKey / TitledKey
             public CanvasGroup Group;
-            public QuestProgressToastUI Quest; // quest progress entries only
-            public QuestSO QuestSO;
+            public QuestProgressToastUI Card;
+            public ToastCardModel Model; // plain and titled cards; null for quest cards (one reason line)
+            public QuestSO QuestSO;      // quest progress cards only
             public int StepIndex = -1;
             public bool StepDone; // shows the step completed — the only state the step XP attaches to
         }
@@ -84,9 +85,9 @@ namespace Game.UI
                 enabled = false;
                 return;
             }
-            if (_toastEntryPrefab == null)
+            if (_cardPrefab == null)
             {
-                GameLog.Error(TAG, "NotificationToastUI: _toastEntryPrefab not assigned");
+                GameLog.Error(TAG, "NotificationToastUI: _cardPrefab not assigned");
                 enabled = false;
                 return;
             }
@@ -114,8 +115,8 @@ namespace Game.UI
                 GameLog.Warn(TAG, "NotificationToastUI: _onCombatNotification not assigned — combat toasts (out of arrows) disabled");
             if (_onCraftingRefused == null)
                 GameLog.Warn(TAG, "NotificationToastUI: _onCraftingRefused not assigned — station refusal toasts (missing skill) disabled");
-            if (_onQuestProgressed == null || _questToastPrefab == null)
-                GameLog.Warn(TAG, "NotificationToastUI: _onQuestProgressed or _questToastPrefab not assigned — quest progress toasts disabled");
+            if (_onQuestProgressed == null)
+                GameLog.Warn(TAG, "NotificationToastUI: _onQuestProgressed not assigned — quest progress toasts disabled");
             if (_onQuestStepRewarded == null)
                 GameLog.Warn(TAG, "NotificationToastUI: _onQuestStepRewarded not assigned — step XP shows as a generic XP toast");
             if (_onLoadStarted == null || _onLoadFinished == null)
@@ -130,15 +131,15 @@ namespace Game.UI
             _onXPGained?.AddListener(HandleXPGained);
             _onLevelUp?.AddListener(HandleLevelUp);
             _onLockUnlocked?.AddListener(HandleUnlocked);
-            _onSaveNotification?.AddListener(Show);
-            _onLockpickFailed?.AddListener(Show);
+            _onSaveNotification?.AddListener(HandleSaveNotification);
+            _onLockpickFailed?.AddListener(HandleRefused);
             _onRecipeLearned?.AddListener(HandleRecipeLearned);
             _onMealBonusGained?.AddListener(HandleMealBonusGained);
             _onRewardGoldGained?.AddListener(HandleRewardGoldGained);
-            _onRewardItemReceived?.AddListener(Show);
-            _onSleepRefused?.AddListener(Show);
-            _onCombatNotification?.AddListener(Show);
-            _onCraftingRefused?.AddListener(Show);
+            _onRewardItemReceived?.AddListener(HandleRewardItemReceived);
+            _onSleepRefused?.AddListener(HandleRefused);
+            _onCombatNotification?.AddListener(HandleRefused);
+            _onCraftingRefused?.AddListener(HandleRefused);
             _onQuestProgressed?.AddListener(HandleQuestProgressed);
             _onTitledToast?.AddListener(HandleTitledToast);
             _onQuestStepRewarded?.AddListener(HandleQuestStepRewarded);
@@ -151,15 +152,15 @@ namespace Game.UI
             _onXPGained?.RemoveListener(HandleXPGained);
             _onLevelUp?.RemoveListener(HandleLevelUp);
             _onLockUnlocked?.RemoveListener(HandleUnlocked);
-            _onSaveNotification?.RemoveListener(Show);
-            _onLockpickFailed?.RemoveListener(Show);
+            _onSaveNotification?.RemoveListener(HandleSaveNotification);
+            _onLockpickFailed?.RemoveListener(HandleRefused);
             _onRecipeLearned?.RemoveListener(HandleRecipeLearned);
             _onMealBonusGained?.RemoveListener(HandleMealBonusGained);
             _onRewardGoldGained?.RemoveListener(HandleRewardGoldGained);
-            _onRewardItemReceived?.RemoveListener(Show);
-            _onSleepRefused?.RemoveListener(Show);
-            _onCombatNotification?.RemoveListener(Show);
-            _onCraftingRefused?.RemoveListener(Show);
+            _onRewardItemReceived?.RemoveListener(HandleRewardItemReceived);
+            _onSleepRefused?.RemoveListener(HandleRefused);
+            _onCombatNotification?.RemoveListener(HandleRefused);
+            _onCraftingRefused?.RemoveListener(HandleRefused);
             _onQuestProgressed?.RemoveListener(HandleQuestProgressed);
             _onTitledToast?.RemoveListener(HandleTitledToast);
             _onQuestStepRewarded?.RemoveListener(HandleQuestStepRewarded);
@@ -179,17 +180,18 @@ namespace Game.UI
         {
             // Step XP already shown on its quest toast (same frame) — no generic toast for it.
             if (_xpShownFrame == Time.frameCount && QuestProgressRules.TryConsumeXp(ref _xpShownBudget, amount)) return;
-            Show($"Experience +{amount}");
+            AddToKind(ToastKind.Experience, null, amount);
         }
 
         private void HandleLoadStarted(bool _)
         {
             _loading = true;
-            // Progress toasts from before the load describe the old game: drop them (like QuestBannerUI).
+            // Progress toasts from before the load describe the old game: drop them (like QuestBannerUI). Other cards
+            // finish their hold but take no new line (no XP summed across a load).
             for (int i = _active.Count - 1; i >= 0; i--)
             {
                 var toast = _active[i];
-                if (toast.Quest == null) continue;
+                if (toast.QuestSO == null) { toast.Key = null; continue; }
                 if (toast.Routine != null) StopCoroutine(toast.Routine);
                 if (toast.Go != null) Destroy(toast.Go);
                 _active.RemoveAt(i);
@@ -200,7 +202,7 @@ namespace Game.UI
 
         private void HandleQuestProgressed(QuestProgressData data)
         {
-            if (_loading || _questToastPrefab == null || !gameObject.activeInHierarchy) return;
+            if (_loading || !gameObject.activeInHierarchy) return;
             QuestSO quest = data.quest;
             if (quest == null || quest.steps == null || data.stepIndex < 0 || data.stepIndex >= quest.steps.Count) return;
 
@@ -213,21 +215,18 @@ namespace Game.UI
             ActiveToast existing = FindQuestToast(quest, data.stepIndex);
             if (existing != null)
             {
-                existing.Quest.SetTexts(header, reason);
-                if (!data.stepCompleted) existing.Quest.SetXp(string.Empty);
+                existing.Card.SetTexts(header, reason);
+                if (!data.stepCompleted) existing.Card.SetXp(string.Empty);
                 existing.StepDone = data.stepCompleted;
-                existing.Message = header + "\n" + reason;
                 Restart(existing);
                 return;
             }
 
-            var toast = Spawn(_questToastPrefab.gameObject, header + "\n" + reason);
-            toast.Quest = toast.Go.GetComponent<QuestProgressToastUI>();
+            var toast = Spawn(ToastRules.QuestKey(string.IsNullOrEmpty(quest.questId) ? quest.name : quest.questId, data.stepIndex));
             toast.QuestSO = quest;
             toast.StepIndex = data.stepIndex;
             toast.StepDone = data.stepCompleted;
-            toast.Quest.SetTexts(header, reason);
-            toast.Quest.SetXp(string.Empty);
+            toast.Card.SetTexts(header, reason);
         }
 
         private void HandleQuestStepRewarded(QuestStepRewardData data)
@@ -237,91 +236,97 @@ namespace Game.UI
             // Only a "done" entry takes the XP: an older "k/n" entry still on screen when the step completes with the
             // quest (no done entry is raised then) must not — the generic XP toast stays, as for any quest ending.
             if (toast == null || !toast.StepDone) return;
-            toast.Quest.SetXp(QuestProgressRules.FormatXp(data.xp));
+            toast.Card.SetXp(QuestProgressRules.FormatXp(data.xp));
             Restart(toast);
             if (_xpShownFrame != Time.frameCount) _xpShownBudget = 0;
             _xpShownFrame = Time.frameCount;
             _xpShownBudget += data.xp;
         }
 
-        // Title + body in the quest progress entry (XP line hidden); not a quest entry (Quest stays null). Same dedup as
-        // plain toasts: equal to the newest visible entry → restart its hold.
+        // A card headed by the toast's title; a later toast with the same title joins it (same line → restart only).
         private void HandleTitledToast(TitledToast data)
         {
-            if (_questToastPrefab == null || !gameObject.activeInHierarchy) return;
-            if (_questToastPrefab.GetComponent<QuestProgressToastUI>() == null) return; // never spawn a textless entry
-            string message = data.title + "\n" + data.body;
-            if (_active.Count > 0)
-            {
-                ActiveToast newest = _active[_active.Count - 1];
-                if (newest.Go != null && newest.Message == message)
-                {
-                    Restart(newest);
-                    return;
-                }
-            }
-            var toast = Spawn(_questToastPrefab.gameObject, message);
-            var entry = toast.Go.GetComponent<QuestProgressToastUI>();
-            if (entry == null) return;
-            entry.SetTexts(data.title, data.body);
-            entry.SetXp(string.Empty);
+            if (!gameObject.activeInHierarchy || string.IsNullOrEmpty(data.body)) return;
+            AddLine(ToastRules.TitledKey(data.title), data.title, false, data.body);
         }
 
         private ActiveToast FindQuestToast(QuestSO quest, int stepIndex)
         {
             if (quest == null) return null;
             foreach (var toast in _active)
-                if (toast.Go != null && toast.Quest != null && toast.QuestSO == quest && toast.StepIndex == stepIndex)
+                if (toast.Go != null && toast.QuestSO == quest && toast.StepIndex == stepIndex)
                     return toast;
             return null;
         }
 
-        private void HandleLevelUp(int _) => Show("Level up!");
+        private void HandleLevelUp(int _) => AddToKind(ToastKind.Experience, "Level up!", 0);
 
-        private void HandleUnlocked(string noun) => Show($"{noun} unlocked!");
+        private void HandleUnlocked(string noun) => AddToKind(ToastKind.Unlocked, noun, 0);
 
-        private void HandleRecipeLearned(string dishName) => Show($"Recipe learned: {dishName}");
+        private void HandleSaveNotification(string message) => AddToKind(ToastKind.Game, message, 0);
 
-        private void HandleMealBonusGained(string bonusText) => Show(FormatMealBonus(bonusText));
+        private void HandleRefused(string message) => AddToKind(ToastKind.Refused, message, 0);
 
-        private void HandleRewardGoldGained(int amount) => Show(FormatGold(amount));
+        private void HandleRecipeLearned(string dishName) => AddToKind(ToastKind.Recipe, dishName, 0);
 
-        /// <summary>Toast text for reward gold, e.g. "Gold +100".</summary>
+        private void HandleMealBonusGained(string bonusText) => AddToKind(ToastKind.Bonus, bonusText, 0);
+
+        private void HandleRewardGoldGained(int amount) => AddToKind(ToastKind.Received, FormatGold(amount), 0);
+
+        private void HandleRewardItemReceived(string message) => AddToKind(ToastKind.Received, ToastRules.ItemLine(message), 0);
+
+        /// <summary>Toast line for reward gold, e.g. "Gold +100".</summary>
         public static string FormatGold(int amount) => $"Gold +{amount}";
 
-        /// <summary>Toast text for a first-meal bonus, e.g. "Permanent bonus: +5 Max HP".</summary>
-        public static string FormatMealBonus(string bonusText) => $"Permanent bonus: {bonusText}";
-
-        private void Show(string message)
+        // Joins the visible card of this kind (or spawns one): adds the line and / or the experience.
+        private void AddToKind(ToastKind kind, string line, int xp)
         {
             // Coroutines silently stop while inactive — don't queue toasts we can't animate.
             if (!gameObject.activeInHierarchy) return;
+            if (string.IsNullOrEmpty(line) && xp <= 0) return; // nothing to show: no heading-only card
+            ActiveToast toast = AddLine(ToastRules.KindKey(kind), ToastRules.Heading(kind), ToastRules.IsWarning(kind), line);
+            if (toast == null || xp <= 0) return;
+            toast.Model.AddXp(xp);
+            toast.Card.SetTexts(ToastRules.Heading(kind), toast.Model.Body);
+        }
 
-            // Dedup: same text as the newest visible toast → keep it on screen and restart its hold.
-            if (_active.Count > 0)
+        // Finds or spawns the card with this key, adds the line (may be empty) and restarts / starts its hold.
+        private ActiveToast AddLine(string key, string heading, bool warning, string line)
+        {
+            ActiveToast toast = FindByKey(key);
+            if (toast == null)
             {
-                ActiveToast newest = _active[_active.Count - 1];
-                if (newest.Go != null && newest.Message == message)
-                {
-                    Restart(newest);
-                    return;
-                }
+                toast = Spawn(key);
+                toast.Card.SetWarning(warning);
             }
+            else
+            {
+                Restart(toast);
+            }
+            if (toast.Model == null) toast.Model = new ToastCardModel();
+            toast.Model.AddLine(line);
+            toast.Card.SetTexts(heading, toast.Model.Body);
+            return toast;
+        }
 
-            var toast = Spawn(_toastEntryPrefab, message);
-            var label = toast.Go.GetComponentInChildren<TMP_Text>();
-            if (label != null) label.text = message;
+        private ActiveToast FindByKey(string key)
+        {
+            foreach (var toast in _active)
+                if (toast.Go != null && toast.Key == key) return toast;
+            return null;
         }
 
         private void Restart(ActiveToast toast)
         {
+            // A card that takes a new line is the newest for the FIFO cap (it keeps its place in the stack).
+            if (_active.Remove(toast)) _active.Add(toast);
             if (toast.Routine != null) StopCoroutine(toast.Routine);
             if (toast.Group != null) toast.Group.alpha = 1f;
             toast.Routine = StartCoroutine(RunToast(toast, toast.Group, skipFadeIn: true));
         }
 
-        // Instantiates an entry (after FIFO eviction) and starts its fade; the caller fills its texts.
-        private ActiveToast Spawn(GameObject prefab, string message)
+        // Instantiates a card (after FIFO eviction) and starts its fade; the caller fills its texts.
+        private ActiveToast Spawn(string key)
         {
             // FIFO eviction: drop the oldest toast immediately when at capacity.
             while (_active.Count >= _maxVisible)
@@ -332,12 +337,13 @@ namespace Game.UI
                 if (oldest.Go != null) Destroy(oldest.Go);
             }
 
-            GameObject go = Instantiate(prefab, _container, false);
+            QuestProgressToastUI card = Instantiate(_cardPrefab, _container, false);
+            card.SetXp(string.Empty);
 
-            var canvasGroup = go.GetComponent<CanvasGroup>();
+            var canvasGroup = card.GetComponent<CanvasGroup>();
             if (canvasGroup != null) canvasGroup.alpha = 0f;
 
-            var toast = new ActiveToast { Go = go, Message = message, Group = canvasGroup };
+            var toast = new ActiveToast { Go = card.gameObject, Key = key, Group = canvasGroup, Card = card };
             _active.Add(toast);
             toast.Routine = StartCoroutine(RunToast(toast, canvasGroup, skipFadeIn: false));
             return toast;

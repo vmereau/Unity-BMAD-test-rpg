@@ -1,16 +1,19 @@
 using System.Collections.Generic;
 using Game.Core;
+using Game.Player;
+using Game.World;
 using UnityEngine;
 
 namespace Game.UI
 {
     /// <summary>
-    /// Generic screen-space speech bubbles (<c>UICanvas/Game/SpeechBubbleLayer</c>). Any system raises a
+    /// Barks as subtitles (<c>UICanvas/Game/SpeechBubbleLayer</c>, spec-hud-slate-and-bone pick 9C). Any system raises a
     /// <see cref="SpeechBubbleRequest"/> on <c>OnSpeechBubbleRequested</c>; this layer shows a pooled
-    /// <see cref="SpeechBubbleEntryUI"/> above the speaker (constant pixel size), fades it in / holds / fades it out.
-    /// One bubble per speaker: a new request replaces it in place unless its priority is lower. Hidden behind the
-    /// camera, beyond <c>_maxVisibleDistance</c> or while the cursor is unlocked (menus); released when the speaker
-    /// is destroyed / disabled. No allocation per request or per frame once the pool is warm.
+    /// <see cref="SpeechBubbleEntryUI"/> (speaker's name over the line) in a stack at the bottom centre, newest at the
+    /// bottom, and fades it in / holds / fades it out. Nothing is drawn over the speaker, so a bark from behind the camera
+    /// is still read. One entry per speaker: a new request replaces it in place unless its priority is lower. Hidden beyond
+    /// <c>_maxVisibleDistance</c>, during dialogue and while the game is paused; shown over the world screens and the
+    /// Inventory tab (its CanvasGroup ignores the hidden HUD). Released when the speaker is destroyed / disabled.
     /// </summary>
     public class SpeechBubbleUI : MonoBehaviour
     {
@@ -21,9 +24,10 @@ namespace Game.UI
 
         [Header("Pool")]
         [SerializeField] private SpeechBubbleEntryUI _entryPrefab;
+        [Tooltip("The bottom-centre stack (VerticalLayoutGroup); entries are its children, newest last.")]
         [SerializeField] private RectTransform _container;
-        [SerializeField] private int _prewarmCount = 4;
-        [SerializeField] private int _maxBubbles = 6;
+        [SerializeField] private int _prewarmCount = 3;
+        [SerializeField] private int _maxBubbles = 3;
 
         [Header("Timing")]
         [Tooltip("Hold time when a request has duration ≤ 0.")]
@@ -31,12 +35,11 @@ namespace Game.UI
         [SerializeField] private float _fadeInTime = 0.15f;
         [SerializeField] private float _fadeOutTime = 0.4f;
 
-        [Header("Layout")]
-        [Tooltip("Pixel offset from the anchor's screen point. The entry pivot is bottom-centre, so it grows upward.")]
-        [SerializeField] private Vector2 _screenOffset = new Vector2(0f, 8f);
-        [SerializeField] private float _screenMargin = 16f;
-        [Tooltip("Bubbles farther than this from the camera (m) are hidden.")]
+        [Header("Visibility")]
+        [Tooltip("Barks farther than this from the camera (m) are hidden.")]
         [SerializeField] private float _maxVisibleDistance = 25f;
+        [Tooltip("Hides the subtitles while the player is in a dialogue (its band takes the bottom centre). Player.prefab override.")]
+        [SerializeField] private PlayerStateManager _playerState;
 
         private class ActiveBubble
         {
@@ -80,6 +83,8 @@ namespace Game.UI
 
             if (_onSpeechBubbleRequested == null)
                 GameLog.Warn(TAG, "SpeechBubbleUI: _onSpeechBubbleRequested not assigned — bubbles will never show");
+            if (_playerState == null)
+                GameLog.Warn(TAG, "SpeechBubbleUI: _playerState not assigned — subtitles also show during dialogue");
         }
 
         private void OnEnable()
@@ -112,7 +117,7 @@ namespace Game.UI
                 bubble.Priority = request.priority;
                 bubble.Duration = duration;
                 bubble.AnchorHeight = request.anchorHeight;
-                bubble.Entry.SetText(request.text);
+                bubble.Entry.SetText(ResolveName(request.speaker), request.text);
                 return;
             }
 
@@ -126,17 +131,18 @@ namespace Game.UI
             record.Duration = duration;
             record.Priority = request.priority;
             record.Entry.SetAlpha(0f);
+            record.Entry.transform.SetAsLastSibling(); // newest at the bottom of the stack
             record.Entry.SetVisible(true);
-            record.Entry.SetText(request.text);
+            record.Entry.SetText(ResolveName(request.speaker), request.text);
             _active.Add(record);
         }
 
         private void LateUpdate()
         {
-            Vector2 screenSize = new Vector2(Screen.width, Screen.height);
             float maxDistSqr = _maxVisibleDistance * _maxVisibleDistance;
             Vector3 cameraPos = _camera.transform.position;
-            bool cursorLocked = CursorManager.IsLocked;
+            bool paused = Time.timeScale <= 0f;
+            bool inDialogue = _playerState != null && _playerState.IsInDialogue;
 
             for (int i = _active.Count - 1; i >= 0; i--)
             {
@@ -147,30 +153,23 @@ namespace Game.UI
                     Release(i);
                     continue;
                 }
-                bubble.Elapsed += Time.deltaTime; // bubbles pause with the game
+                bubble.Elapsed += Time.deltaTime; // subtitles pause with the game
 
                 Vector3 anchor = bubble.Speaker.position + Vector3.up * bubble.AnchorHeight;
-                Vector3 screen = _camera.WorldToScreenPoint(anchor);
-                bool visible = cursorLocked && screen.z > 0f && (anchor - cameraPos).sqrMagnitude <= maxDistSqr;
-
-                if (visible) Place(bubble.Entry.Rect, screen, screenSize);
-                bubble.Entry.SetAlpha(visible
-                    ? SpeechBubbleRules.Alpha(bubble.Elapsed, bubble.Duration, _fadeInTime, _fadeOutTime)
-                    : 0f);
+                bool visible = SpeechBubbleRules.IsSubtitleVisible((anchor - cameraPos).sqrMagnitude, maxDistSqr,
+                                                                   paused, inDialogue);
+                // Inactive while hidden, so a far speaker leaves no gap in the stack.
+                bubble.Entry.SetVisible(visible);
+                if (visible)
+                    bubble.Entry.SetAlpha(SpeechBubbleRules.Alpha(bubble.Elapsed, bubble.Duration, _fadeInTime, _fadeOutTime));
             }
         }
 
-        private void Place(RectTransform rect, Vector3 screen, Vector2 screenSize)
+        // Request-time only (never per frame): the speaker's focus name, or none (the line shows alone).
+        private static string ResolveName(Transform speaker)
         {
-            Vector2 pos = InteractionPromptUI.ClampToScreen((Vector2)screen + _screenOffset, rect.rect.size, rect.pivot,
-                                                            screenSize, _screenMargin);
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_container, pos, null, out Vector2 local)) return;
-            // local is relative to the container's pivot; anchoredPosition is relative to the entry's anchor.
-            Rect parent = _container.rect;
-            Vector2 anchorRef = parent.min + Vector2.Scale(parent.size, rect.anchorMin);
-            Vector2 anchored = local - anchorRef;
-            if ((anchored - rect.anchoredPosition).sqrMagnitude > 0.25f)
-                rect.anchoredPosition = anchored;
+            var interactable = speaker != null ? speaker.GetComponentInParent<IInteractable>() : null;
+            return interactable != null ? interactable.NameTag : string.Empty;
         }
 
         private SpeechBubbleEntryUI CreateEntry()

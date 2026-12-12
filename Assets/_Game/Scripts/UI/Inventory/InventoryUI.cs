@@ -48,9 +48,13 @@ namespace Game.UI
         [Tooltip("UICanvas/Game. The HUD is hidden while this tab is open (UICanvas override).")]
         [SerializeField] private HudVisibilityUI _hud;
         [Tooltip("UICanvas/Game/ActionBar. Docked inside the column while this tab is open (UICanvas override).")]
-        [SerializeField] private ActionBarDockUI _quickBarDock;
+        [SerializeField] private HudDockUI _quickBarDock;
         [Tooltip("Column/QuickBarDock: where the quick bar's pivot (bottom-centre) sits while docked. A marker, not a constant, so the bar follows the column at any screen size.")]
         [SerializeField] private RectTransform _quickBarDockPoint;
+        [Tooltip("UICanvas/Game/Vitals (bars + status icons). Docked under the paper doll while this tab is open, so damage and effects stay visible (UICanvas override).")]
+        [SerializeField] private HudDockUI _vitalsDock;
+        [Tooltip("VitalsDock marker: where the vitals group's pivot (bottom-left) sits while docked.")]
+        [SerializeField] private RectTransform _vitalsDockPoint;
 
         private GameObject _activeContextMenu;
         private GameObject _contextMenuBlocker;
@@ -111,12 +115,14 @@ namespace Game.UI
         {
             if (_hud != null) _hud.AddHider(this);
             if (_quickBarDock != null && _quickBarDockPoint != null) _quickBarDock.Dock(_quickBarDockPoint.position);
+            if (_vitalsDock != null && _vitalsDockPoint != null) _vitalsDock.Dock(_vitalsDockPoint.position);
         }
 
         private void ReleaseHud()
         {
             if (_hud != null) _hud.RemoveHider(this);
             if (_quickBarDock != null) _quickBarDock.Undock();
+            if (_vitalsDock != null) _vitalsDock.Undock();
         }
 
         // Layout follow, not game-state polling: the card tracks the selected row through scrolling and repaints.

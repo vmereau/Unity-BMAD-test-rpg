@@ -3,8 +3,8 @@ using UnityEngine;
 namespace Game.UI
 {
     /// <summary>
-    /// Pure speech-bubble rules used by <see cref="SpeechBubbleUI"/>: replacement priority and the
-    /// fade-in / hold / fade-out timeline. Unit-tested in <c>SpeechBubbleRulesTests</c>.
+    /// Pure bark rules used by <see cref="SpeechBubbleUI"/>: replacement priority, the fade-in / hold /
+    /// fade-out timeline and subtitle visibility. Unit-tested in <c>SpeechBubbleRulesTests</c>.
     /// </summary>
     public static class SpeechBubbleRules
     {
@@ -45,6 +45,13 @@ namespace Game.UI
             if (elapsed <= fadeIn + duration) return Mathf.Min(elapsed, fadeIn);
             return Alpha(elapsed, duration, fadeIn, fadeOut) * fadeIn;
         }
+
+        /// <summary>
+        /// A bark subtitle shows when its speaker is within range, the game is not paused and no dialogue is open
+        /// (spec-hud-slate-and-bone). It does not depend on the camera facing the speaker.
+        /// </summary>
+        public static bool IsSubtitleVisible(float distanceSqr, float maxDistanceSqr, bool paused, bool inDialogue) =>
+            !paused && !inDialogue && distanceSqr <= maxDistanceSqr;
 
         public static bool IsExpired(float elapsed, float duration, float fadeIn, float fadeOut) =>
             elapsed >= Lifetime(duration, fadeIn, fadeOut);

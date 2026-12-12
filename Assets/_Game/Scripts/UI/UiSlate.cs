@@ -19,6 +19,11 @@ namespace Game.UI
         public static readonly Color Danger = new Color32(0xC9, 0x6A, 0x5E, 0xFF);
         public static readonly Color Scrim = new Color32(0x0B, 0x0D, 0x12, 0xFF);
 
+        // HUD bar fills (spec-hud-slate-and-bone, mockup B_CSS HUD).
+        public static readonly Color HealthFill = new Color32(0xB4, 0x48, 0x3D, 0xFF);
+        public static readonly Color HealthPending = new Color32(0x6E, 0x2C, 0x26, 0xFF);
+        public static readonly Color StaminaFill = new Color32(0xC9, 0xA2, 0x4A, 0xFF);
+
         /// <summary>Smallest body text size on a slate screen, in pixels at 1080p.</summary>
         public const float MIN_TEXT_SIZE = 18f;
 
