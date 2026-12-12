@@ -2,7 +2,7 @@
 title: 'Container, trade and give screens in the Slate & Bone look'
 type: 'feature'
 created: '2026-12-12'
-status: 'in-review'
+status: 'done'
 baseline_commit: '534119b720c4348f067b603bf0f27e093d6ef9ff'
 context:
   - '{project-root}/_bmad-output/planning-artifacts/ux-designs/ux-Unity-BMAD-test-rpg-2026-12-11/.decision-log.md'
