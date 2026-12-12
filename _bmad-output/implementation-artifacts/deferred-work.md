@@ -2420,3 +2420,18 @@ Friendly, so settle these before a join ships:
 - **EditMode failures not caused by this spec** (seen in its run): `GoldLootTests.SuccessfulContainerTakeCreditsAndEmitsSourceItemNotification`
   (gold 10, expected 11; `ContainerUI` take path, last changed by the two-list Slate & Bone commit 7ebb5bad) and
   `LakeShoreTests` ×2 (`Inlet_OnlyCuts_…`, `Shore_ShapesTheBank_…`; terrain lake shore). Investigate separately.
+
+## From spec-dialogue-panel-slate-and-bone (2026-12-12)
+
+- **Kept as today, not the mockup:** the unaffordable reason keeps the game's wording ("(10g, Notice for Dace)", missing
+  parts in danger) rather than the mockup's "(50 gold · you have 12)" (user's pick). A faction-act refusal still greys
+  the row with no reason shown.
+- **Hover is mouse-only:** the number keys pick at once, so nothing previews a row from the keyboard.
+- **Long lines are cut, not scrolled:** a text-node line over 10 lines (a choice prompt over 4) ends in an ellipsis
+  so the band's top stays below y 500; no authored line is that long today.
+- **Give window over the band** was checked by opening `GiveItemUI` directly in the Sandbox (no NPC there has a give
+  choice); a real give choice (Tam's food) is still to be judged in StartingTown.
+- **Still pre-Slate:** Game Menu, death screen, confirm dialog, quest log, character / skills / factions tabs, crafting.
+- **Escape hint during a Give window from a forced topic** (edge-case review): `[ESC] LEAVE` stays shown while the Give
+  window owns Escape (`IsGiveWindowOpenOrJustClosed`). Rare (a forced topic with a give choice); hide the hint while the
+  window is open if it shows up.
