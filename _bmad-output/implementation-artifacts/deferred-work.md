@@ -2379,3 +2379,11 @@ Friendly, so settle these before a join ships:
   struck out for a murder gets Voss's reports and "I'm with the Warden." back. Not latched (unlike the Company side):
   decide whether a struck-out Carrier may turn the tunnel in (latch on `DialogueFact_StashOwner_Ledger_Joined` if not).
 
+- **HUD feedback is unseen while the Inventory tab is open** (review, spec-inventory-slate-and-bone-proof): the tab
+  hides the whole `Game` group and the game does not pause, so a quest banner, a bark subtitle, the health bar or a
+  status effect that fires meanwhile plays out unseen (toasts still show). Decide in the UX spec: pause, or let
+  chosen HUD parts ignore the hide.
+- **World-space NPC name / health labels show through the open inventory** (play test, same spec): the world is now
+  visible behind the scrim.
+- **Dead overrides on the inactive `InventoryPanel` instance in `InventoryUI.prefab`** (review, same spec): padding,
+  hidden `header`, `GoldFooter` from the old grid layout. Remove the instance once container / trade are redesigned.
