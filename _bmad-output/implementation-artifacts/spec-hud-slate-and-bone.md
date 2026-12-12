@@ -2,7 +2,7 @@
 title: 'In-play HUD and its feedback in the Slate & Bone look'
 type: 'feature'
 created: '2026-12-12'
-status: 'in-review'
+status: 'done'
 baseline_commit: '7a4341bb9d299505421ba8dc6c045a4a228f6f2b'
 context:
   - '{project-root}/_bmad-output/planning-artifacts/ux-designs/ux-Unity-BMAD-test-rpg-2026-12-11/.decision-log.md'
