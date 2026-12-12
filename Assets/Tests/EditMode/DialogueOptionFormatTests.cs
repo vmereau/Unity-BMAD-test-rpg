@@ -75,35 +75,59 @@ namespace Tests.EditMode
             Assert.That(DialogueOptionFormat.Classify(node), Is.EqualTo(DialogueOptionTag.None));
         }
 
-        // ── Label ─────────────────────────────────────────────────────────────
+        // ── Label / key / tag / state (Slate & Bone rows) ────────────────────
 
         [Test]
-        public void Label_KeyTagAndEscapedText()
+        public void Label_EscapesText_NoKeyNoTag()
         {
-            string label = DialogueOptionFormat.Label("1", "Show me <b>wares</b>", DialogueOptionTag.Trade, false);
-            Assert.That(label, Does.StartWith("<color=#B8A988>1.</color> "));
-            Assert.That(label, Does.Contain("[Trade]</color> "));
-            Assert.That(label, Does.Contain("<noparse>Show me <b>wares</b></noparse>"));
-        }
-
-        [Test]
-        public void Label_NoKey_NoTag_NotSeen_IsPlainEscapedText()
-        {
-            Assert.That(DialogueOptionFormat.Label(null, "Hello", DialogueOptionTag.None, false), Is.EqualTo("<noparse>Hello</noparse>"));
-        }
-
-        [Test]
-        public void Label_Seen_IsDimmed()
-        {
-            string label = DialogueOptionFormat.Label("2", "Hello", DialogueOptionTag.None, true);
-            Assert.That(label, Does.Contain("<color=#B8A98899><noparse>Hello</noparse></color>"));
+            Assert.That(DialogueOptionFormat.Label("Show me <b>wares</b>"), Is.EqualTo("<noparse>Show me <b>wares</b></noparse>"));
         }
 
         [Test]
         public void Label_RichSuffix_AppendedUnescaped()
         {
-            string label = DialogueOptionFormat.Label("3", "Train", DialogueOptionTag.None, false, " (<color=#A8473B>5g</color>)");
-            Assert.That(label, Does.EndWith("</noparse> (<color=#A8473B>5g</color>)"));
+            string label = DialogueOptionFormat.Label("Train", " (<color=#C96A5E>5g</color>)");
+            Assert.That(label, Is.EqualTo("<noparse>Train</noparse> (<color=#C96A5E>5g</color>)"));
+        }
+
+        [Test]
+        public void Label_Null_IsEmptyNoparse()
+        {
+            Assert.That(DialogueOptionFormat.Label(null), Is.EqualTo("<noparse></noparse>"));
+        }
+
+        [TestCase(1, "1")]
+        [TestCase(9, "9")]
+        [TestCase(10, "0")]
+        [TestCase(11, null)]
+        [TestCase(0, null)]
+        public void KeyLabel_KeysOneToNineThenZero_NoneAfter(int slot, string expected)
+        {
+            Assert.That(DialogueOptionFormat.KeyLabel(slot), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void TagText_TradeTeach_NoneIsNull()
+        {
+            Assert.That(DialogueOptionFormat.TagText(DialogueOptionTag.Trade), Is.EqualTo("Trade"));
+            Assert.That(DialogueOptionFormat.TagText(DialogueOptionTag.Teach), Is.EqualTo("Teach"));
+            Assert.That(DialogueOptionFormat.TagText(DialogueOptionTag.None), Is.Null);
+        }
+
+        [TestCase(false, true, DialogueOptionState.Normal)]
+        [TestCase(true, true, DialogueOptionState.Asked)]
+        [TestCase(false, false, DialogueOptionState.Unavailable)]
+        [TestCase(true, false, DialogueOptionState.Unavailable)]
+        public void State_UnpickableWinsOverSeen(bool seen, bool pickable, DialogueOptionState expected)
+        {
+            Assert.That(DialogueOptionFormat.State(seen, pickable), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void ShortfallHex_IsSlateDanger()
+        {
+            Assert.That(DialogueOptionFormat.ShortfallHex, Is.EqualTo("C96A5E"));
+            Assert.That(DialogueOptionFormat.GoldCostLabel(10, false), Is.EqualTo(" (<color=#C96A5E>10g</color>)"));
         }
 
         // ── CostLabel ─────────────────────────────────────────────────────────
@@ -113,7 +137,7 @@ namespace Tests.EditMode
         {
             var choice = new TeachChoiceOption { statPoints = 10, goldCost = 50 };
             Assert.That(DialogueOptionFormat.CostLabel(choice, TeachCostShortfall.Gold),
-                Is.EqualTo(" (10 LP, <color=#A8473B>50g</color>)"));
+                Is.EqualTo(" (10 LP, <color=#C96A5E>50g</color>)"));
         }
 
         [Test]

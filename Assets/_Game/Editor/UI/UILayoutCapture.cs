@@ -49,7 +49,8 @@ namespace Game.Editor
             { "Trade", new ScreenDef { Roots = new[] { "NPCTradeUI" }, Flat = true } },
             { "Give", new ScreenDef { Roots = new[] { "GiveItemUI" }, Hidden = new[] { "GiveItemUI/DetailCard/EmptyHint" }, Flat = true } },
             { "Crafting", new ScreenDef { Roots = new[] { "CookingUI" }, Hidden = new[] { "CookingUI/StationSide/StationPanel/ExperimentPanel", "CookingUI/StationSide/StationPanel/RecipesPanel/RecipeList/NoRecipesText", "CookingUI/StationSide/StationPanel/RecipesPanel/RecipeDetail/ItemDetailPanel/PriceSection" } } },
-            { "Dialogue", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/ResponseWrapper" } } },
+            { "Dialogue", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/ResponseWrapper", "DialoguePanel/ContentArea/TopicsScrollView/Scrollbar" }, Flat = true } },
+            { "DialogueLine", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/TopicsScrollView", "DialoguePanel/Header/EscapeHint" }, Flat = true } },
             { "GameMenu", new ScreenDef { Roots = new[] { "GameMenu" }, Hidden = new[] { "GameMenu/Panel/Window/MainButtons/SaveBlockedText", "GameMenu/Panel/Window/SaveSlotList", "GameMenu/Panel/Window/OptionsUI", "GameMenu/Panel/Window/BackButton" } } },
             { "DeathScreen", new ScreenDef { Roots = new[] { "DeathScreen" } } },
             { "ConfirmDialog", new ScreenDef { Roots = new[] { "ConfirmDialog" } } },
@@ -97,6 +98,7 @@ namespace Game.Editor
                 FillInventoryList(root.transform);
                 FillTwoListScreens(root.transform);
                 FillHudFeedback(root.transform);
+                FillDialogue(root.transform);
                 BuildFilterTabs(root.transform);
                 RebuildLayout(root);
 
@@ -154,6 +156,7 @@ namespace Game.Editor
                 FillInventoryList(root.transform);
                 FillTwoListScreens(root.transform);
                 FillHudFeedback(root.transform);
+                FillDialogue(root.transform);
                 BuildFilterTabs(root.transform);
                 RebuildLayout(root);
 
@@ -279,6 +282,53 @@ namespace Game.Editor
             if (detail != null) detail.Show(first.Item);
             Canvas.ForceUpdateCanvases();
             inventory.PlaceCard(); // LateUpdate never runs here. No selection exists in InventoryUI, so the card takes its fixed top (y 150)
+        }
+
+        /// <summary>
+        /// Dialogue band (spec-dialogue-panel-slate-and-bone): the speaker's name and, when the option list is shown, the
+        /// 8A sample rows (hovered new topic, Trade, Teach, unaffordable, asked, Farewell); otherwise a line + Continue.
+        /// </summary>
+        private static void FillDialogue(Transform root)
+        {
+            var dialogue = root.GetComponentInChildren<Game.UI.DialogueUI>(false);
+            if (dialogue == null) return;
+            var so = new SerializedObject(dialogue);
+            if (so.FindProperty("_npcNameText").objectReferenceValue is TMPro.TMP_Text npcName) npcName.text = "Brann";
+            if (so.FindProperty("_responseText").objectReferenceValue is TMPro.TMP_Text line)
+                line.text = "You again. Make it quick, the foreman is watching.";
+            if (so.FindProperty("_nextNodeLabel").objectReferenceValue is TMPro.TMP_Text next) next.text = "Continue";
+
+            var scroll = so.FindProperty("_topicsScrollView").objectReferenceValue as GameObject;
+            var rows = so.FindProperty("_topicsContainer").objectReferenceValue as Transform;
+            var prefab = so.FindProperty("_topicButtonPrefab").objectReferenceValue as GameObject;
+            if (scroll == null || !scroll.activeInHierarchy || rows == null || prefab == null) return;
+            var samples = new (string text, Game.UI.DialogueOptionTag tag, Game.UI.DialogueOptionState state, string suffix)[]
+            {
+                ("The dock tally", Game.UI.DialogueOptionTag.None, Game.UI.DialogueOptionState.Normal, null),
+                ("Show me your goods", Game.UI.DialogueOptionTag.Trade, Game.UI.DialogueOptionState.Normal, null),
+                ("Teach me to pick locks", Game.UI.DialogueOptionTag.Teach, Game.UI.DialogueOptionState.Normal, null),
+                ("Let me through", Game.UI.DialogueOptionTag.None, Game.UI.DialogueOptionState.Unavailable,
+                    Game.UI.DialogueOptionFormat.ChoiceCostLabel(50, false, null, true)),
+                ("Who runs this camp?", Game.UI.DialogueOptionTag.None, Game.UI.DialogueOptionState.Asked, null),
+                ("Farewell", Game.UI.DialogueOptionTag.None, Game.UI.DialogueOptionState.Normal, null),
+            };
+            for (int i = 0; i < samples.Length; i++)
+            {
+                var row = UnityEngine.Object.Instantiate(prefab, rows, false).GetComponent<Game.UI.DialogueOptionRowUI>();
+                if (row == null) return;
+                var sample = samples[i];
+                row.Bind(Game.UI.DialogueOptionFormat.KeyLabel(i + 1), Game.UI.DialogueOptionFormat.Label(sample.text, sample.suffix),
+                    sample.tag, sample.state);
+                if (i == 0) row.OnPointerEnter(null);
+            }
+            // Same rule as DialogueUI.SetState: the rows' laid-out height (top padding included), capped.
+            if (scroll.TryGetComponent(out LayoutElement listLayout))
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)dialogue.transform);
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)rows);
+                listLayout.preferredHeight = Mathf.Min(LayoutUtility.GetPreferredHeight((RectTransform)rows),
+                    so.FindProperty("_optionsInset").floatValue + so.FindProperty("_maxOptionsHeight").floatValue);
+            }
         }
 
         /// <summary>HUD: a sample toast card pair and a bark subtitle (they only exist at runtime), spec-hud-slate-and-bone.</summary>

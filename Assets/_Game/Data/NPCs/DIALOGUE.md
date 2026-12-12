@@ -176,12 +176,12 @@ Shows its `text` (NPC line), then opens the trade window on the NPC's `Inventory
   asset had a GUID): set `_id` to the asset GUID through `SerializedObject`, then save.
   A node with no id is never tracked (`DialogueSystem` warns once).
 - **Seen:** picking a topic or a choice marks it seen (persisted with the save, no fact event). Seen options are
-  drawn dimmed; seen topics sort below unseen ones (`[Farewell]` stays last). A choice is keyed by
+  greyed with the word ASKED; seen topics sort below unseen ones (Farewell stays last). A choice is keyed by
   `{nodeId}.{index}` — **reordering a node's `choices` moves their seen state** to whatever lands on that index.
-- **Tags:** an option whose chain reaches a `ShopDialogueNode` shows `[Trade]`, a `TeachChoiceDialogueNode`
-  `[Teach]` (walk follows `nextNode` through text nodes, stops at a choice node). Tagged options are never dimmed
+- **Tags:** an option whose chain reaches a `ShopDialogueNode` shows a TRADE tag, a `TeachChoiceDialogueNode`
+  a TEACH tag (outlined words; walk follows `nextNode` through text nodes, stops at a choice node). Tagged options are never ASKED
   — they are services the player returns to. There is no quest tag.
-- Teach costs: the part the player can't pay (LP / gold / stat requirements) is shown in red.
+- Teach costs: the part the player can't pay (LP / gold / stat requirements) is shown in the danger colour and the row is greyed (not pickable).
 
 ## NPC-Initiated Topics (forced)
 

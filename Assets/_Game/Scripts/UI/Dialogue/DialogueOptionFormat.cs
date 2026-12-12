@@ -1,29 +1,34 @@
 using System.Collections.Generic;
 using System.Text;
 using Game.Dialogue;
+using UnityEngine;
 
 namespace Game.UI
 {
-    /// <summary>What an option leads to, shown as a coloured prefix tag.</summary>
+    /// <summary>What an option leads to, shown as an outlined word before its text.</summary>
     public enum DialogueOptionTag { None, Trade, Teach }
 
     /// <summary>
-    /// Pure formatting rules for <see cref="DialogueUI"/> option rows: Trade / Teach classification, the rich-text
-    /// label (dim number key, tag, dimmed seen text), teach cost labels with unpayable parts in red, and the
-    /// unseen-first topic order. EditMode-tested.
+    /// How an option row is drawn: <c>Normal</c> (bone, hover highlight), <c>Asked</c> (already picked: second colour +
+    /// the word ASKED), <c>Unavailable</c> (can't be paid / picked: second colour, no hover, does nothing).
+    /// </summary>
+    public enum DialogueOptionState { Normal, Asked, Unavailable }
+
+    /// <summary>
+    /// Pure formatting rules for <see cref="DialogueUI"/> option rows (Slate &amp; Bone, spec-dialogue-panel-slate-and-bone):
+    /// Trade / Teach classification, the key cap and tag texts, the row state, the escaped label with its cost suffix
+    /// (unpayable parts in <see cref="UiSlate.Danger"/>), and the unseen-first topic order. EditMode-tested.
     /// </summary>
     public static class DialogueOptionFormat
     {
         /// <summary>Nodes walked along <c>nextNode</c> before giving up — also stops authored loops.</summary>
         public const int MAX_CLASSIFY_STEPS = 32;
 
-        // Art/ART_DIRECTION.md palette: dim parchment (number key, seen text), lightened brass (Trade),
-        // mossy green (Teach), lightened dried blood (unpayable cost — the raw #7A2A22 is unreadable on the band).
-        private const string KEY_HEX = "B8A988";
-        private const string SEEN_HEX = "B8A98899";
-        private const string TRADE_HEX = "B89A5E";
-        private const string TEACH_HEX = "8A9466";
-        private const string SHORTFALL_HEX = "A8473B";
+        /// <summary>Number keys exist for slots 1–10 (key 0 = slot 10).</summary>
+        public const int MAX_KEYED_SLOTS = 10;
+
+        /// <summary>Hex (no '#') of unpayable cost parts: <see cref="UiSlate.Danger"/>.</summary>
+        public static readonly string ShortfallHex = ColorUtility.ToHtmlStringRGB(UiSlate.Danger);
 
         private static readonly StringBuilder _sb = new();
 
@@ -47,22 +52,36 @@ namespace Game.UI
             return DialogueOptionTag.None;
         }
 
+        /// <summary>Key cap text for an option slot: "1"–"9", "0" for slot 10, null past it (click-only row).</summary>
+        public static string KeyLabel(int slot)
+        {
+            if (slot < 1 || slot > MAX_KEYED_SLOTS) return null;
+            return slot == MAX_KEYED_SLOTS ? "0" : slot.ToString();
+        }
+
+        /// <summary>Outlined tag word: "Trade" / "Teach"; null for <see cref="DialogueOptionTag.None"/>.</summary>
+        public static string TagText(DialogueOptionTag tag) => tag switch
+        {
+            DialogueOptionTag.Trade => "Trade",
+            DialogueOptionTag.Teach => "Teach",
+            _ => null,
+        };
+
+        /// <summary>Row state: an option that can't be picked is Unavailable (even if seen); else seen = Asked.</summary>
+        public static DialogueOptionState State(bool seen, bool pickable)
+        {
+            if (!pickable) return DialogueOptionState.Unavailable;
+            return seen ? DialogueOptionState.Asked : DialogueOptionState.Normal;
+        }
+
         /// <summary>
-        /// Row label: "<c>1.</c> [Trade] text". <paramref name="keyLabel"/> null / empty = no number key (past slot 10).
-        /// <paramref name="seen"/> draws the text in faded dim parchment. Authored text is wrapped in &lt;noparse&gt;;
-        /// <paramref name="richSuffix"/> (e.g. a <see cref="CostLabel"/>) is appended as-is.
+        /// Row label text: the authored text wrapped in &lt;noparse&gt;, then <paramref name="richSuffix"/> (e.g. a
+        /// <see cref="CostLabel"/>) as-is. The key cap and tag are separate elements of the row, not part of the label.
         /// </summary>
-        public static string Label(string keyLabel, string text, DialogueOptionTag tag, bool seen, string richSuffix = null)
+        public static string Label(string text, string richSuffix = null)
         {
             _sb.Clear();
-            if (!string.IsNullOrEmpty(keyLabel))
-                _sb.Append("<color=#").Append(KEY_HEX).Append('>').Append(keyLabel).Append(".</color> ");
-            if (tag != DialogueOptionTag.None)
-                _sb.Append("<color=#").Append(tag == DialogueOptionTag.Trade ? TRADE_HEX : TEACH_HEX).Append(">[")
-                   .Append(tag).Append("]</color> ");
-            if (seen) _sb.Append("<color=#").Append(SEEN_HEX).Append('>');
             _sb.Append("<noparse>").Append(text ?? string.Empty).Append("</noparse>");
-            if (seen) _sb.Append("</color>");
             if (!string.IsNullOrEmpty(richSuffix)) _sb.Append(richSuffix);
             return _sb.ToString();
         }
@@ -145,7 +164,7 @@ namespace Game.UI
         {
             if (!first) _sb.Append(", ");
             first = false;
-            if (unpayable) _sb.Append("<color=#").Append(SHORTFALL_HEX).Append('>').Append(part).Append("</color>");
+            if (unpayable) _sb.Append("<color=#").Append(ShortfallHex).Append('>').Append(part).Append("</color>");
             else _sb.Append(part);
         }
     }

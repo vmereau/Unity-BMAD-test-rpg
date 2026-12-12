@@ -182,7 +182,7 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   runtime-toggled panels are shown, every `Image` rect is outlined. A **preview of the implemented UI**, not
   a generation input.
 - Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `QuestLog`, `Character`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
-  tab, item card without its runtime-hidden price row), `Dialogue`, `GameMenu`, `DeathScreen`,
+  tab, item card without its runtime-hidden price row), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `DeathScreen`,
   `ConfirmDialog`, `Loading` (`UILayoutCapture.Screens` — update it when the
   hierarchy changes). Menu: `Tools/UI/Capture All Layout Previews`. MCP: `execute_code` →
   `return Game.Editor.UILayoutCapture.Capture("Inventory");`.

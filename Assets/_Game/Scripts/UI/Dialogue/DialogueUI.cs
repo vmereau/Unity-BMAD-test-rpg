@@ -16,7 +16,7 @@ namespace Game.UI
         private const string LABEL_CONTINUE = "Continue";
         private const string LABEL_END = "End";
         private const string LABEL_TRADE = "Trade";
-        private const int MAX_SLOTS = 10;
+        private const int MAX_SLOTS = DialogueOptionFormat.MAX_KEYED_SLOTS;
 
         [SerializeField] private GameObject _panel;
         [SerializeField] private TMP_Text _npcNameText;
@@ -37,6 +37,20 @@ namespace Game.UI
         [Tooltip("Seconds after new content appears during which keys / clicks are ignored (Escape excepted).")]
         [SerializeField, Min(0f)] private float _inputGrace = 0.2f;
 
+        [Header("Slate band (set by Tools/UI/Build Slate Dialogue)")]
+        [Tooltip("\"[ESC] LEAVE\" hint: shown only while Escape closes the dialogue (topic list, forced line / topic).")]
+        [SerializeField] private GameObject _escapeHint;
+        [Tooltip("Top padding of TopicsContent (the gap under the hairline above the rows); the list cap allows for it.")]
+        [SerializeField, Min(0f)] private float _optionsInset = 10f;
+        [Tooltip("Tallest the option list gets (rows only, about 6 rows); longer lists scroll.")]
+        [SerializeField, Min(40f)] private float _maxOptionsHeight = 250f;
+        [Tooltip("Width the line and the choice prompt wrap at (band width minus padding), used to cap their height.")]
+        [SerializeField, Min(100f)] private float _textWidth = 976f;
+        [Tooltip("Lines of a text-node line shown before it is cut with an ellipsis.")]
+        [SerializeField, Min(1)] private int _maxLineLines = 10;
+        [Tooltip("Lines of a choice prompt shown before it is cut with an ellipsis.")]
+        [SerializeField, Min(1)] private int _maxPromptLines = 4;
+
         private InputSystem_Actions _input;
         private InputAction[] _slotActions; // [0..9] = keys 1-9, [9] = key 0
 
@@ -55,6 +69,7 @@ namespace Game.UI
         private TMP_Text _revealText; // ResponseText (Text state) or Choice Text (Choices state prompt)
         private CanvasGroup _optionsGroup; // on _topicsScrollView: hides the option rows while a choice prompt reveals
         private ScrollRect _optionsScroll;
+        private LayoutElement _optionsLayout; // on _topicsScrollView: its height follows the rows, capped
         private float _revealStart;
         private int _revealTotal;
 
@@ -83,6 +98,7 @@ namespace Game.UI
                 if (!_topicsScrollView.TryGetComponent(out _optionsGroup))
                     _optionsGroup = _topicsScrollView.AddComponent<CanvasGroup>();
                 _topicsScrollView.TryGetComponent(out _optionsScroll);
+                _topicsScrollView.TryGetComponent(out _optionsLayout);
             }
             if (_panel != null)
                 _panel.SetActive(false);
@@ -323,7 +339,7 @@ namespace Game.UI
             // works on the topic list).
             if (slot == 1)
             {
-                GameLog.Warn(TAG, $"Choice node '{node.name}' has no available choice — adding [Leave]");
+                GameLog.Warn(TAG, $"Choice node '{node.name}' has no available choice — adding Leave");
                 AddLeaveButton(null, slot);
             }
 
@@ -384,10 +400,18 @@ namespace Game.UI
             if (showTopics && _optionsScroll != null && _optionsScroll.content != null)
             {
                 _optionsScroll.StopMovement();
-                // Fresh bounds now, so the auto-hide scrollbar doesn't flash for a frame after a longer list.
+                // Fresh bounds now, so the auto-hide scrollbar doesn't flash for a frame after a longer list. The scroll
+                // view first: it widens the viewport back when the bar hides, so rows are measured at their real width.
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)_optionsScroll.transform);
                 LayoutRebuilder.ForceRebuildLayoutImmediate(_optionsScroll.content);
                 _optionsScroll.content.anchoredPosition = new Vector2(_optionsScroll.content.anchoredPosition.x, 0f);
+                // The band hugs its content: the list is as tall as its rows, up to about six of them, then scrolls.
+                if (_optionsLayout != null)
+                    _optionsLayout.preferredHeight =
+                        Mathf.Min(LayoutUtility.GetPreferredHeight(_optionsScroll.content), _optionsInset + _maxOptionsHeight);
             }
+            if (_escapeHint != null)
+                _escapeHint.SetActive(state == DisplayState.Topics || _forcedLine || _forcedTopic);
             MarkShown();
         }
 
@@ -398,7 +422,7 @@ namespace Game.UI
                 _nextNodeLabel.text = advanceLabel;
 
             SetState(DisplayState.Text);
-            StartReveal(_responseText, line);
+            StartReveal(_responseText, line, _maxLineLines);
         }
 
         /// <summary>
@@ -411,16 +435,20 @@ namespace Game.UI
             bool hasText = !string.IsNullOrEmpty(text);
             _choiceNodeText.gameObject.SetActive(hasText);
             if (hasText)
-                StartReveal(_choiceNodeText, text);
+                StartReveal(_choiceNodeText, text, _maxPromptLines);
             else
                 _choiceNodeText.text = string.Empty;
         }
 
-        private void StartReveal(TMP_Text target, string line)
+        private void StartReveal(TMP_Text target, string line, int maxLines)
         {
             if (target == null) return;
             _revealText = target;
             target.text = line ?? string.Empty;
+            CapHeight(target, maxLines);
+            // Lay the band out at the new height before counting: the text cuts with an ellipsis, so a mesh built in
+            // the previous line's (shorter) rect would count only the characters that fitted there.
+            if (_panel != null) LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)_panel.transform);
             target.maxVisibleCharacters = 0;
             target.ForceMeshUpdate(true);
             _revealTotal = target.textInfo.characterCount;
@@ -431,6 +459,22 @@ namespace Game.UI
             else
                 CompleteReveal();
         }
+
+        /// <summary>
+        /// The band grows with its text: the line's layout height is its wrapped height, capped at
+        /// <paramref name="maxLines"/> lines (the rest is cut by the text's ellipsis), so the band never climbs too high.
+        /// </summary>
+        private void CapHeight(TMP_Text target, int maxLines)
+        {
+            if (!target.TryGetComponent(out LayoutElement layout)) return;
+            float capped = target.GetPreferredValues(LinesSample(maxLines), _textWidth, 0f).y;
+            float full = target.GetPreferredValues(target.text, _textWidth, 0f).y;
+            layout.preferredHeight = Mathf.Min(full, capped);
+        }
+
+        /// <summary>"A\nA\n…" with <paramref name="lines"/> lines: its height includes the line spacing between them.</summary>
+        private static string LinesSample(int lines) =>
+            lines <= 1 ? "A" : new System.Text.StringBuilder().Insert(0, "A\n", lines - 1).Append('A').ToString();
 
         private void CompleteReveal()
         {
@@ -481,9 +525,9 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Instantiates an option button labelled with its number key (none past slot 10), its Trade / Teach tag and,
-        /// when <paramref name="seen"/>, dimmed text; wires the click and, when a key exists, the slot.
-        /// Null <paramref name="action"/> = disabled button. <paramref name="richSuffix"/> is appended unescaped.
+        /// Instantiates an option row: key cap (none past slot 10), Trade / Teach tag, label, and ASKED when
+        /// <paramref name="seen"/>; wires the click and, when a key exists, the slot. Null <paramref name="action"/> =
+        /// unavailable row (greyed, no hover, does nothing). <paramref name="richSuffix"/> is appended unescaped.
         /// </summary>
         private void AddOptionButton(string text, int slot, System.Action action,
             DialogueOptionTag tag = DialogueOptionTag.None, bool seen = false, string richSuffix = null)
@@ -491,9 +535,12 @@ namespace Game.UI
             if (_topicsContainer == null || _topicButtonPrefab == null) return;
 
             var btnGO = Instantiate(_topicButtonPrefab, _topicsContainer);
-            var label = btnGO.GetComponentInChildren<TMP_Text>();
-            if (label != null)
-                label.text = DialogueOptionFormat.Label(slot <= MAX_SLOTS ? SlotLabel(slot) : null, text, tag, seen, richSuffix);
+            var row = btnGO.GetComponent<DialogueOptionRowUI>();
+            if (row != null)
+                row.Bind(DialogueOptionFormat.KeyLabel(slot), DialogueOptionFormat.Label(text, richSuffix), tag,
+                    DialogueOptionFormat.State(seen, action != null));
+            else
+                GameLog.Warn(TAG, "Topic button prefab has no DialogueOptionRowUI — run Tools/UI/Build Slate Dialogue");
 
             var btn = btnGO.GetComponent<Button>();
             if (btn != null)
@@ -526,7 +573,7 @@ namespace Game.UI
             }, tag, IsTopicDimmed(node));
         }
 
-        // Trade / Teach topics are services the player comes back for: never dimmed or sorted down.
+        // Trade / Teach topics are services the player comes back for: never marked asked or sorted down.
         private bool IsTopicDimmed(StartDialogueNode node) =>
             node != null && _dialogueSystem != null
             && DialogueOptionFormat.Classify(node) == DialogueOptionTag.None
@@ -535,7 +582,7 @@ namespace Game.UI
         // Always added (even past slot 10, then without a number key) so the player can never be trapped.
         private void AddFarewellButton(int slot)
         {
-            AddOptionButton("[Farewell]", slot, () =>
+            AddOptionButton("Farewell", slot, () =>
             {
                 if (_dialogueSystem != null)
                     _dialogueSystem.Close();
@@ -547,7 +594,7 @@ namespace Game.UI
             var captured = choice;
             DialogueOptionTag tag = DialogueOptionFormat.Classify(choice.nextNode);
             bool seen = tag == DialogueOptionTag.None && _dialogueSystem != null && _dialogueSystem.IsChoiceSeen(node, choice);
-            // A paid choice the player can't afford is shown disabled and dimmed, with its cost in red (like teach rows).
+            // A paid choice the player can't afford is an unavailable row (greyed, no action), its cost in the danger colour.
             // The cost includes the fine of a PayFine faction act (spec-faction-5).
             int goldCost = _dialogueSystem != null ? _dialogueSystem.EffectiveGoldCost(choice) : choice.goldCost;
             bool canAfford = goldCost <= 0 || (_dialogueSystem != null && _dialogueSystem.CanAffordGold(goldCost));
@@ -556,7 +603,7 @@ namespace Game.UI
             bool hasItem = _dialogueSystem != null && _dialogueSystem.HasChoiceGoods(choice);
             // A choice whose faction acts would be refused (e.g. an exclusive membership) is disabled too, with no line.
             bool actsOk = _dialogueSystem != null && _dialogueSystem.CanApplyFactionActs(choice);
-            bool canPick = canAfford && hasItem && actsOk;
+            bool canPick = canAfford && hasItem && actsOk; // false = unavailable row (no action)
             System.Action action = null;
             if (canPick)
                 action = () =>
@@ -565,7 +612,7 @@ namespace Game.UI
                     if (captured.nextNode == null)
                         RestoreTopics();
                 };
-            AddOptionButton(choice.text, slot, action, tag, seen || !canPick,
+            AddOptionButton(choice.text, slot, action, tag, seen,
                 DialogueOptionFormat.ChoiceCostLabel(goldCost, canAfford,
                     DialogueOptionFormat.ChoiceGoodsName(choice), hasItem));
         }
@@ -588,9 +635,9 @@ namespace Game.UI
                     _dialogueSystem.ApplyTeachChoice(captured);
                 };
             }
-            // Teach choices are repeatable purchases: never dimmed as seen. An unaffordable one is drawn dimmed (the
-            // row has no disabled tint) with the unpayable cost parts in red.
-            AddOptionButton(choice.text, slot, action, seen: !canAfford,
+            // Teach choices are repeatable purchases: never marked as asked. An unaffordable one is unavailable (no
+            // action: greyed) with the unpayable cost parts in the danger colour.
+            AddOptionButton(choice.text, slot, action,
                 richSuffix: DialogueOptionFormat.CostLabel(choice, shortfall));
         }
 
@@ -598,7 +645,7 @@ namespace Game.UI
         // node's own nextNode, e.g. "Come back when you're ready" — when set, otherwise ends the topic.
         private void AddLeaveButton(DialogueNode exitNode, int slot)
         {
-            AddOptionButton("[Leave]", slot, () =>
+            AddOptionButton("Leave", slot, () =>
             {
                 if (_dialogueSystem == null) return;
                 if (exitNode != null)
@@ -641,6 +688,5 @@ namespace Game.UI
             }
         }
 
-        private static string SlotLabel(int slot) => slot == MAX_SLOTS ? "0" : slot.ToString();
     }
 }

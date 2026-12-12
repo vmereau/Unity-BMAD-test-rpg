@@ -31,7 +31,7 @@ Re-measure with `UILayoutCapture.Measure` after any layout change and update thi
 | Skills | Panel | 660, 190, 600×700 | List 220 wide · detail 332 wide |
 | Factions | List | 96, 140, 480×800 | Title 70 + divider; rows 96 tall, gap 6: emblem well 80 (`SlotWell`, multiplier 32), name 28, standing 22 |
 | Factions | Info | 672, 140, 1152×800 | Emblem well 128 at 24,16; name 40; standing 26; divider at 160; details scroll (text 25) |
-| Dialogue | Panel | 410, 618, 1100×300 | Bottom band (bottom edge y 918); content column ~1034; name font 28 (torch), text 25 (parchment), advance button 36 tall |
+| Dialogue | Band | 440, bottom edge 1036, 1040 wide, height hugs content (top ≥ 500) | Slate & Bone 8A (spec-dialogue-panel-slate-and-bone, `DialogueSlateLayoutBuilder`): slate 95 % + 2 px bone edge + hairline 6 px out; padding 32/32/20/18; header 34 (name Barlow 26 torch, `[ESC] LEAVE` 18 at the right); line / prompt 24 bone wrapping at 976 (10 / 4 lines max); options under a 38 % bone hairline, rows ≥ 40 (key cap 30, tag Barlow 18 torch outline, text 20, ASKED Barlow 18), gap 2, list ≤ 250 then scrolls; `[SPACE] CONTINUE` (Barlow 20) bottom right on a line |
 | Game menu | Window | 460, 80, 1000×920 | Centred column of 5 buttons 420×72 |
 | Death screen | Column | centred | Title font 96, 4 buttons 420×72, gap 18 |
 | Confirm dialog | Window | 600, 380, 720×320 | Message font 32, Yes / No 220×72 |
@@ -55,7 +55,7 @@ re-check the owning file before relying on a count.
 | **Character** | P | Level, XP, learning points, HP, stamina, base stats, faction rank lines (`Screens/`) | `Panel` |
 | **Skills** | K | Skill list rows, detail panel with requirement rows (`Skills/`) | `Panel`, `Button`, `SlotWell` |
 | **Factions** | O | Faction rows (emblem, name, standing; "? ? ?" when undiscovered), details with emblem, rank lines, Shunned cause / fix, lore (`Factions/`) | `Panel`, `SlotWell` |
-| **Dialogue** | — | NPC name, response text, Continue / End / Trade button, numbered topics (1–9, 0), choices (`Dialogue/`) | `Panel`, `Button` |
+| **Dialogue** | — | Slate band: NPC name, Escape hint, response text, `[SPACE]` Continue / End / Trade, option rows with key caps (1–9, 0), Trade / Teach tags, ASKED (`Dialogue/`) | Slate & Bone: `SlateWell`, `OutlineFrame`, flat colours |
 | **Game menu** | Esc | Resume / Save / Load / Options / Quit, save-slot list, confirm dialog (`Screens/`) | `Panel`, `Button` |
 | **Death screen** | — | Title, Load last save / Load quicksave / Restart / Quit (`Screens/`) | `Button` |
 | **Loading** | — | Black overlay "Loading…" (`Screens/`) | none |

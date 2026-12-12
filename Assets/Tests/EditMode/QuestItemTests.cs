@@ -120,11 +120,11 @@ namespace Tests.EditMode
 
         [Test]
         public void ChoiceCostLabel_MissingItem_Red() =>
-            Assert.AreEqual(" (<color=#A8473B>Notice</color>)", DialogueOptionFormat.ChoiceCostLabel(0, true, "Notice", false));
+            Assert.AreEqual(" (<color=#C96A5E>Notice</color>)", DialogueOptionFormat.ChoiceCostLabel(0, true, "Notice", false));
 
         [Test]
         public void ChoiceCostLabel_GoldAndItem_BothParts() =>
-            Assert.AreEqual(" (<color=#A8473B>10g</color>, Notice)",
+            Assert.AreEqual(" (<color=#C96A5E>10g</color>, Notice)",
                 DialogueOptionFormat.ChoiceCostLabel(10, false, "Notice", true));
 
         [Test]

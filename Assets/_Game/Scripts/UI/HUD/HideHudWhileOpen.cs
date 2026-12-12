@@ -5,7 +5,7 @@ namespace Game.UI
 {
     /// <summary>
     /// Put on the root of a world screen that toggles its own GameObject in Open / Close
-    /// (ContainerUI, NPCTradeUI, CookingUI): the HUD is hidden while this GameObject is active.
+    /// (ContainerUI, NPCTradeUI, CookingUI, GiveItemUI, DialoguePanel): the HUD is hidden while this GameObject is active.
     /// </summary>
     public class HideHudWhileOpen : MonoBehaviour
     {

@@ -106,7 +106,7 @@ namespace Tests.EditMode
 
         [Test]
         public void CostLabel_MissingCategory_IsRed() =>
-            Assert.AreEqual(" (<color=#A8473B>Meal</color>)", DialogueOptionFormat.ChoiceCostLabel(0, true, "Meal", false));
+            Assert.AreEqual(" (<color=#C96A5E>Meal</color>)", DialogueOptionFormat.ChoiceCostLabel(0, true, "Meal", false));
 
         // ── DialogueSystem category choice ───────────────────────────────────
 
