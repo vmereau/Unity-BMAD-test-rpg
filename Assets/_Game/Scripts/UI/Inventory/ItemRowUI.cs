@@ -41,6 +41,12 @@ namespace Game.UI
             if (_badgeText != null) _badgeText.text = badge;
         }
 
+        /// <summary>Value column shows the buy price instead of the sell value (trader's list). Call after Bind.</summary>
+        public void ShowBuyValue()
+        {
+            if (_valueText != null) _valueText.text = ItemRowRules.BuyValue(Item);
+        }
+
         public override void SetSelected(bool selected)
         {
             _selected = selected;

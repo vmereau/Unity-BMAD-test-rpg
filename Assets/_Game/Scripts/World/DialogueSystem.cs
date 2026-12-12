@@ -238,8 +238,9 @@ namespace Game.World
                         {
                             InventorySystem inv = _currentNPCInventory;
                             GoldSystem npcGold = _currentNPCGoldSystem;
+                            string npcName = _currentNPCName; // Close() may clear it
                             Close();
-                            if (_tradeUI != null) _tradeUI.Open(inv, npcGold);
+                            if (_tradeUI != null) _tradeUI.Open(inv, npcGold, npcName);
                         });
                     }
                     break;

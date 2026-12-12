@@ -1,4 +1,5 @@
 using Game.Core;
+using Game.Economy;
 using Game.Inventory;
 using TMPro;
 using UnityEngine;
@@ -10,6 +11,8 @@ namespace Game.UI
     public class ContainerUI : MonoBehaviour, IScreenPanel
     {
         private const string TAG = "[ContainerUI]";
+        private const float TAKE_ALL_DISABLED_ALPHA = 0.4f;
+        private const string NO_GOLD = "-"; // no gold system wired: never a made-up "0g"
 
         [SerializeField] private InventorySystem _playerInventory;
         [SerializeField] private GameEventSO_ContainerItemTaken _onItemTaken;
@@ -37,6 +40,17 @@ namespace Game.UI
         // Closes when the looted body stops being lootable (a knocked-out NPC getting up) — matched by inventory.
         [SerializeField] private GameEventSO_Inventory _onLootSourceLost;
 
+        [Header("Slate layout (spec-two-list-screens-slate-and-bone)")]
+        [Tooltip("Places the framed card level with the picked row; null = the panel stays where the prefab puts it.")]
+        [SerializeField] private DetailCardFollowerUI _cardFollower;
+        [SerializeField] private RectTransform _containerViewport;
+        [SerializeField] private RectTransform _playerViewport;
+        [SerializeField] private TMP_FontAsset _headingFont;
+        [Tooltip("Player's gold, shown under the player's list (none under the container's: gold lies in it as an item).")]
+        [SerializeField] private GoldSystem _goldSystem;
+        [SerializeField] private GameEventSO_Int _onGoldChanged;
+        [SerializeField] private TMP_Text _goldText;
+
         private GameObject _activeContextMenu;
         private GameObject _contextMenuBlocker;
         private int _contextMenuSlotIndex = -1;
@@ -54,6 +68,7 @@ namespace Game.UI
             _input = new InputSystem_Actions();
             if (_takeAllButton != null) _takeAllButton.onClick.AddListener(TakeAll);
             else GameLog.Warn(TAG, "Take All button is not assigned");
+            if (_cardFollower != null && _detailPanelUI != null) _detailPanelUI.ApplySlateSkin(_headingFont);
         }
 
         // Shift / R are polled (not callbacks) so the Take All close runs after the Player map's R (DrawWeapon)
@@ -78,6 +93,7 @@ namespace Game.UI
             _onPlayerDied?.AddListener(HandlePlayerDied);
             _onPlayerKnockedOut?.AddListener(HandlePlayerDied);
             _onLootSourceLost?.AddListener(HandleLootSourceLost);
+            _onGoldChanged?.AddListener(HandleGoldChanged);
         }
 
         private void OnDisable()
@@ -88,6 +104,14 @@ namespace Game.UI
             _onPlayerDied?.RemoveListener(HandlePlayerDied);
             _onPlayerKnockedOut?.RemoveListener(HandlePlayerDied);
             _onLootSourceLost?.RemoveListener(HandleLootSourceLost);
+            _onGoldChanged?.RemoveListener(HandleGoldChanged);
+        }
+
+        private void HandleGoldChanged(int _) => UpdateGoldDisplay();
+
+        private void UpdateGoldDisplay()
+        {
+            if (_goldText != null) _goldText.text = _goldSystem != null ? $"{_goldSystem.Gold}g" : NO_GOLD;
         }
 
         private void OnDestroy()
@@ -132,8 +156,11 @@ namespace Game.UI
 
         public void OnScreenOpen()
         {
+            ResetScroll(_containerContentRoot);
+            ResetScroll(_playerContentRoot);
             RefreshGrids();
             _detailPanelUI?.Hide();
+            UpdateGoldDisplay();
             CursorManager.Unlock();
             IsOpen = true;
             GameLog.Info(TAG, "Container UI opened");
@@ -143,6 +170,7 @@ namespace Game.UI
         {
             HideContextMenu();
             ClearSelection();
+            if (_cardFollower != null) _cardFollower.HideCard();
             CursorManager.Lock();
             IsOpen = false;
             GameLog.Info(TAG, "Container UI closed");
@@ -154,11 +182,16 @@ namespace Game.UI
             if (inv == null || index < 0 || index >= inv.Count) return;
 
             Transform root = (side == ContainerSide.Container) ? _containerContentRoot : _playerContentRoot;
+            if (root == null) return;
+            if (index >= root.childCount) { RefreshGrids(); return; } // the inventory changed under the rows
             _selectedSlotUI?.SetSelected(false);
             _selectedSlotUI = root.GetChild(index).GetComponent<ItemSlotUI>();
             _selectedSlotUI?.SetSelected(true);
             _selectedSide = side;
             _selectedIndex = index;
+            if (_selectedSlotUI != null)
+                if (_cardFollower != null) _cardFollower.Follow((RectTransform)_selectedSlotUI.transform,
+                                      side == ContainerSide.Container ? _containerViewport : _playerViewport);
 
             UpdateDetailPanel(inv.Items[index].Item, index, side);
         }
@@ -196,13 +229,15 @@ namespace Game.UI
             ItemSO item = _containerInventory.Items[index].Item;
             if (item == null) return;
             int taken = 0;
-            while (taken < quantity && index < _containerInventory.Count &&
+            // IsOpen: a listener of the take event may close the window (loot source lost) mid-batch.
+            while (IsOpen && taken < quantity && index < _containerInventory.Count &&
                    _containerInventory.Items[index].Item == item && TakeUnit(index, item))
                 taken++;
             if (taken == 0) return;
+            GameLog.Info(TAG, $"Took {taken} x {item.itemName} from container");
+            if (!IsOpen) return;
             RefreshGrids();
             RefreshDetailPanelAfterAction(item, index, ContainerSide.Container);
-            GameLog.Info(TAG, $"Took {taken} x {item.itemName} from container");
         }
 
         /// <summary>Moves every unit to the player (R / Take All button), then closes once the container is empty.</summary>
@@ -347,15 +382,37 @@ namespace Game.UI
             RefreshGrid(_containerContentRoot, _containerInventory);
             RefreshGrid(_playerContentRoot, _playerInventory);
             if (_takeAllButton != null)
-                _takeAllButton.interactable = _containerInventory != null && _containerInventory.Count > 0;
+            {
+                bool any = _containerInventory != null && _containerInventory.Count > 0;
+                _takeAllButton.interactable = any;
+                var group = _takeAllButton.GetComponent<CanvasGroup>(); // slate layout: the key well dims with the word
+                if (group != null) group.alpha = any ? 1f : TAKE_ALL_DISABLED_ALPHA;
+            }
+            if (_cardFollower != null) _cardFollower.Clear(); // the followed row is gone; OnSlotSelected follows its replacement
+        }
+
+        /// <summary>List back to the top, any scroll inertia stopped.</summary>
+        private static void ResetScroll(Transform contentRoot)
+        {
+            if (!(contentRoot is RectTransform content)) return;
+            var scroll = content.GetComponentInParent<ScrollRect>(true);
+            if (scroll != null) scroll.StopMovement();
+            content.anchoredPosition = Vector2.zero;
         }
 
         private void RefreshGrid(Transform root, InventorySystem inv)
         {
             if (root == null) return;
 
-            foreach (Transform child in root)
+            // Detach before Destroy (deferred to the end of the frame): OnSlotSelected right after a take / put
+            // reads root.GetChild(index) and must get the new row, not the dying one.
+            for (int c = root.childCount - 1; c >= 0; c--)
+            {
+                var child = root.GetChild(c);
+                child.gameObject.SetActive(false);
+                child.SetParent(null, false);
                 Destroy(child.gameObject);
+            }
 
             if (inv == null) return;
 
@@ -374,11 +431,13 @@ namespace Game.UI
             _selectedSlotUI = null;
             _selectedIndex = -1;
             _detailPanelUI?.Hide();
+            if (_cardFollower != null) _cardFollower.Clear();
         }
 
         private void UpdateDetailPanel(ItemSO item, int slotIndex, ContainerSide side)
         {
             _detailPanelUI?.Show(item);
+            if (_cardFollower != null) _cardFollower.MarkLayoutDirty(); // the card's height follows its content
             _containerActions?.Bind(this, slotIndex, item, side, _takeOnly, BatchSize(slotIndex, side));
         }
 

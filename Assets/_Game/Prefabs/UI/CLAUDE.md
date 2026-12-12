@@ -27,9 +27,9 @@ UICanvas                 (Canvas + GraphicRaycaster + UIScreenManager — NO Can
 │   ├── Clock            (own Canvas + CanvasGroup, HudClockUI — top-right time dial: Dial/{Horizon, Sun, Moon} + TimeText; before NotificationContainer)
 │   ├── QuestBanner      (QuestBanner.prefab: own Canvas sort 45, CanvasGroup ignoreParentGroups, QuestBannerUI — top-centre; before NotificationContainer)
 │   └── HealthBar (Fill + PendingFill) / StatusEffectBar / StaminaBar / ExperienceBar / NotificationContainer (own Canvas, sort 50; CanvasGroup ignoreParentGroups)
-├── CookingUI / NPCTradeUI / ContainerUI   (nested prefabs, inactive by default, AFTER Game so they win over the HUD; each root has HideHudWhileOpen → Game; CookingUI._playerInventory is a Player.prefab override)
+├── CookingUI / NPCTradeUI / ContainerUI   (nested prefabs, inactive by default, AFTER Game so they win over the HUD; each root has HideHudWhileOpen → Game; CookingUI._playerInventory and ContainerUI._goldSystem are Player.prefab overrides. NPCTradeUI / ContainerUI roots are full screen, built by Tools/UI/Build Slate Two-List Screens)
 ├── DialoguePanel        (nested Prefabs/UI/Dialogue/DialoguePanel.prefab)
-├── GiveItemUI           (nested Prefabs/UI/Give/GiveItemUI.prefab, inactive — AFTER DialoguePanel so it covers it; HideHudWhileOpen → Game is a Player.prefab override)
+├── GiveItemUI           (nested Prefabs/UI/Give/GiveItemUI.prefab, inactive — AFTER DialoguePanel so it covers it; HideHudWhileOpen → Game is a Player.prefab override; full screen, slate layout from the same builder)
 ├── GameMenu             (GameMenuUI, always active) → Panel (toggled) → Window → MainButtons / SaveSlotList (nested Prefabs/UI/SaveSlotList.prefab) / OptionsUI / BackButton
 ├── DeathScreen          (DeathScreenUI, always active) → Panel (toggled)
 ├── ConfirmDialog        (nested Prefabs/UI/ConfirmDialog.prefab, inactive — shared Yes/No)

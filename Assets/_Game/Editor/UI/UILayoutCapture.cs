@@ -41,12 +41,13 @@ namespace Game.Editor
         private static readonly Dictionary<string, ScreenDef> Screens = new(StringComparer.OrdinalIgnoreCase)
         {
             { "HUD", new ScreenDef { Roots = new[] { "Game" } } },
-            { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/InventoryPanel", "Menus/InventoryUI/Column/FilterMenu" }, Flat = true } },
+            { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/Column/FilterMenu" }, Flat = true } },
             { "QuestLog", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestInfoPanel/EmptyState" } } },
             { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" } } },
             { "Skills", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/SkillsUI" } } },
-            { "Container", new ScreenDef { Roots = new[] { "ContainerUI" } } },
-            { "Trade", new ScreenDef { Roots = new[] { "NPCTradeUI" } } },
+            { "Container", new ScreenDef { Roots = new[] { "ContainerUI" }, Flat = true } },
+            { "Trade", new ScreenDef { Roots = new[] { "NPCTradeUI" }, Flat = true } },
+            { "Give", new ScreenDef { Roots = new[] { "GiveItemUI" }, Hidden = new[] { "GiveItemUI/DetailCard/EmptyHint" }, Flat = true } },
             { "Crafting", new ScreenDef { Roots = new[] { "CookingUI" }, Hidden = new[] { "CookingUI/StationSide/StationPanel/ExperimentPanel", "CookingUI/StationSide/StationPanel/RecipesPanel/RecipeList/NoRecipesText", "CookingUI/StationSide/StationPanel/RecipesPanel/RecipeDetail/ItemDetailPanel/PriceSection" } } },
             { "Dialogue", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/ResponseWrapper" } } },
             { "GameMenu", new ScreenDef { Roots = new[] { "GameMenu" }, Hidden = new[] { "GameMenu/Panel/Window/MainButtons/SaveBlockedText", "GameMenu/Panel/Window/SaveSlotList", "GameMenu/Panel/Window/OptionsUI", "GameMenu/Panel/Window/BackButton" } } },
@@ -94,6 +95,7 @@ namespace Game.Editor
 
                 FillEmptyItemGrids(root.transform);
                 FillInventoryList(root.transform);
+                FillTwoListScreens(root.transform);
                 BuildFilterTabs(root.transform);
                 RebuildLayout(root);
 
@@ -149,6 +151,7 @@ namespace Game.Editor
                 if (error != null) return error;
                 FillEmptyItemGrids(root.transform);
                 FillInventoryList(root.transform);
+                FillTwoListScreens(root.transform);
                 BuildFilterTabs(root.transform);
                 RebuildLayout(root);
 
@@ -274,6 +277,64 @@ namespace Game.Editor
             if (detail != null) detail.Show(first.Item);
             Canvas.ForceUpdateCanvases();
             inventory.PlaceCard(); // LateUpdate never runs here. No selection exists in InventoryUI, so the card takes its fixed top (y 150)
+        }
+
+        /// <summary>
+        /// The container / trade / give lists are spawned at runtime — bind real items into their rows, pick the third
+        /// row of the first list and place the card beside it, as the screens do in play (spec-two-list-screens-slate-and-bone).
+        /// </summary>
+        private static void FillTwoListScreens(Transform root)
+        {
+            var items = new List<Game.Inventory.ItemSO>();
+            foreach (string guid in AssetDatabase.FindAssets("t:ItemSO", new[] { "Assets/_Game" }))
+            {
+                var item = AssetDatabase.LoadAssetAtPath<Game.Inventory.ItemSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (item != null && item.icon != null) items.Add(item);
+            }
+            if (items.Count == 0) return;
+            items.Sort((a, b) => string.CompareOrdinal(a.GetType().Name + a.itemName, b.GetType().Name + b.itemName));
+
+            foreach (var host in root.GetComponentsInChildren<MonoBehaviour>(false))
+            {
+                string[] lists, viewports;
+                if (host is Game.UI.ContainerUI) { lists = new[] { "_containerContentRoot", "_playerContentRoot" }; viewports = new[] { "_containerViewport", "_playerViewport" }; }
+                else if (host is Game.UI.NPCTradeUI) { lists = new[] { "_npcContentRoot", "_playerContentRoot" }; viewports = new[] { "_npcViewport", "_playerViewport" }; }
+                else if (host is Game.UI.GiveItemUI) { lists = new[] { "_contentRoot" }; viewports = new[] { "_listViewport" }; }
+                else continue;
+
+                var so = new SerializedObject(host);
+                var rowPrefab = so.FindProperty("_itemSlotPrefab").objectReferenceValue as GameObject;
+                var follower = so.FindProperty("_cardFollower").objectReferenceValue as Game.UI.DetailCardFollowerUI;
+                var detail = so.FindProperty("_detailPanelUI").objectReferenceValue as Game.UI.ItemDetailPanelUI;
+                var font = so.FindProperty("_headingFont").objectReferenceValue as TMPro.TMP_FontAsset;
+                if (rowPrefab == null || rowPrefab.GetComponent<Game.UI.ItemRowUI>() == null || follower == null) continue;
+
+                Game.UI.ItemRowUI picked = null;
+                for (int l = 0; l < lists.Length; l++)
+                {
+                    var content = so.FindProperty(lists[l]).objectReferenceValue as Transform;
+                    if (content == null) continue;
+                    int count = l == 0 ? 6 : 10, step = Mathf.Max(1, items.Count / count);
+                    for (int i = 0; i < count; i++)
+                    {
+                        var item = items[(i * step + l * 3) % items.Count];
+                        var row = UnityEngine.Object.Instantiate(rowPrefab, content).GetComponent<Game.UI.ItemRowUI>();
+                        row.Bind(item, i, item.IsStackable ? 3 : 1);
+                        if (host is Game.UI.NPCTradeUI && l == 0) row.ShowBuyValue();
+                        if (l == 0 && i == 2)
+                        {
+                            picked = row;
+                            follower.Follow((RectTransform)row.transform, so.FindProperty(viewports[0]).objectReferenceValue as RectTransform);
+                        }
+                    }
+                }
+                if (picked == null || detail == null) continue;
+                picked.SetSelected(true);
+                detail.ApplySlateSkin(font);
+                detail.Show(picked.Item, host is Game.UI.GiveItemUI ? Game.UI.ItemPriceContext.None : Game.UI.ItemPriceContext.Value);
+                Canvas.ForceUpdateCanvases();
+                follower.Place(); // LateUpdate never runs here
+            }
         }
 
         /// <summary>Inventory filter tabs are spawned in Awake, which never runs here — build them the same way.</summary>

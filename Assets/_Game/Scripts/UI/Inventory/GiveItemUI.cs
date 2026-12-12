@@ -31,6 +31,12 @@ namespace Game.UI
         [SerializeField] private Button _giveButton;
         [SerializeField] private Button _cancelButton;
 
+        [Header("Slate layout (spec-two-list-screens-slate-and-bone)")]
+        [Tooltip("Keeps the framed card (panel or hint + Give / Cancel) level with the picked row; null = prefab layout.")]
+        [SerializeField] private DetailCardFollowerUI _cardFollower;
+        [SerializeField] private RectTransform _listViewport;
+        [SerializeField] private TMP_FontAsset _headingFont;
+
         private InventorySystem _playerInventory;
         private GiveItemCategory _category;
         private Action<ItemSO> _onGive;
@@ -53,6 +59,7 @@ namespace Game.UI
             if (_giveButton != null) _giveButton.onClick.AddListener(Give);
             else GameLog.Warn(TAG, "_giveButton not assigned — the window can only be cancelled");
             if (_cancelButton != null) _cancelButton.onClick.AddListener(Close);
+            if (_cardFollower != null && _detailPanelUI != null) _detailPanelUI.ApplySlateSkin(_headingFont);
         }
 
         private void OnEnable()
@@ -90,6 +97,12 @@ namespace Game.UI
             if (_titleText != null)
                 _titleText.text = string.IsNullOrEmpty(npcName) ? "Give" : $"Give to {npcName}";
             gameObject.SetActive(true);
+            if (_contentRoot is RectTransform content) // list back to the top, inertia stopped
+            {
+                var scroll = content.GetComponentInParent<ScrollRect>(true);
+                if (scroll != null) scroll.StopMovement();
+                content.anchoredPosition = Vector2.zero;
+            }
             RefreshGrid();
             ClearSelection();
             GameLog.Info(TAG, $"Opened for {category}");
@@ -121,9 +134,15 @@ namespace Game.UI
                 GameLog.Warn(TAG, "RefreshGrid: _contentRoot or _itemSlotPrefab not assigned");
                 return;
             }
-            foreach (Transform child in _contentRoot)
+            for (int c = _contentRoot.childCount - 1; c >= 0; c--)
+            {
+                var child = _contentRoot.GetChild(c);
+                child.gameObject.SetActive(false);
+                child.SetParent(null, false); // Destroy is deferred: SelectSlot must never find the dying rows
                 Destroy(child.gameObject);
+            }
             _selectedSlotUI = null;
+            if (_cardFollower != null) _cardFollower.Clear();
 
             var items = _playerInventory.Items;
             for (int i = 0; i < items.Count; i++)
@@ -140,8 +159,11 @@ namespace Game.UI
             _selectedSlotUI = null;
             _selectedItem = null;
             _detailPanelUI?.Hide();
+            // In the slate card the hint takes the panel's place: a hidden panel must not keep its height.
+            if (_cardFollower != null && _detailPanelUI != null) _detailPanelUI.gameObject.SetActive(false);
             if (_emptyHintText != null) _emptyHintText.gameObject.SetActive(true);
             if (_giveButton != null) _giveButton.interactable = false;
+            if (_cardFollower != null) _cardFollower.Clear();
         }
 
         // ── IItemSlotContainer (slot index = inventory index) ─────────────────
@@ -168,7 +190,9 @@ namespace Game.UI
             _selectedSlotUI = clicked;
             _selectedSlotUI.SetSelected(true);
             _selectedItem = item;
+            if (_cardFollower != null && _detailPanelUI != null) _detailPanelUI.gameObject.SetActive(true);
             _detailPanelUI?.Show(item, ItemPriceContext.None);
+            if (_cardFollower != null) _cardFollower.Follow((RectTransform)clicked.transform, _listViewport);
             if (_emptyHintText != null) _emptyHintText.gameObject.SetActive(false);
             if (_giveButton != null) _giveButton.interactable = true;
         }

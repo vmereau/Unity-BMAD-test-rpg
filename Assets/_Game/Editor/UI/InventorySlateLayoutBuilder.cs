@@ -18,15 +18,15 @@ namespace Game.Editor
     public static class InventorySlateLayoutBuilder
     {
         private const string InventoryPrefab = "Assets/_Game/Prefabs/UI/Inventory/InventoryUI.prefab";
-        private const string RowPrefab = "Assets/_Game/Prefabs/UI/Inventory/InventoryRow.prefab";
+        internal const string RowPrefab = "Assets/_Game/Prefabs/UI/Inventory/InventoryRow.prefab";
         private const string FilterTabPrefab = "Assets/_Game/Prefabs/UI/Inventory/InventoryFilterTab.prefab";
         private const string DetailActionsPrefab = "Assets/_Game/Prefabs/UI/Inventory/InventoryDetailActions.prefab";
         private const string TabBarPrefab = "Assets/_Game/Prefabs/UI/TabBar.prefab";
         private const string ActionBarPrefab = "Assets/_Game/Prefabs/UI/ActionBar/ActionBar.prefab";
         private const string CanvasPrefab = "Assets/_Game/Prefabs/UI/UICanvas.prefab";
-        private const string FrameSprite = "Assets/_Game/Art/UI/Sprites/UI_OutlineFrame.png";
+        internal const string FrameSprite = "Assets/_Game/Art/UI/Sprites/UI_OutlineFrame.png";
         public const string WellSprite = "Assets/_Game/Art/UI/Sprites/UI_SlateWell.png";
-        private const string BodyFont = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
+        internal const string BodyFont = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
         private const string HeadingTtf = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold.ttf";
         public const string HeadingFont = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold SDF.asset";
 
@@ -39,7 +39,7 @@ namespace Game.Editor
         private const float CardX = 944f, CardW = 430f;
         private const float TabH = 54f, TabGap = 38f, TabTop = 44f, TabFont = 26f;
         private const float MenuW = 260f, MenuRowH = 38f;
-        private const float Body = 18f;
+        internal const float Body = 18f;
 
         [MenuItem("Tools/UI/Build Slate Inventory")]
         public static string Build()
@@ -164,7 +164,12 @@ namespace Game.Editor
                 iconImg.preserveAspect = true;
                 iconImg.raycastTarget = false;
 
-                var nameCell = Cell(rt, "NameCell", NameX, NameW);
+                var nameCell = Child(rt, "NameCell"); // stretches: 66 px from the left to the type column
+                nameCell.anchorMin = new Vector2(0f, 0f);
+                nameCell.anchorMax = new Vector2(1f, 1f);
+                nameCell.pivot = new Vector2(0f, 0.5f);
+                nameCell.offsetMin = new Vector2(NameX, 0f);
+                nameCell.offsetMax = new Vector2(-(ListW - NameX - NameW), 0f);
                 var hlg = Get<HorizontalLayoutGroup>(nameCell);
                 hlg.spacing = 10f;
                 hlg.childAlignment = TextAnchor.MiddleLeft;
@@ -195,11 +200,11 @@ namespace Game.Editor
                 badgeText.overflowMode = TextOverflowModes.Overflow;
                 Get<LayoutElement>(badge).minWidth = 70f;
 
-                var typeText = BodyText(Cell(rt, "Type", TypeX, TypeW), UiSlate.TextSecond, TextAlignmentOptions.MidlineLeft);
+                var typeText = BodyText(RightCell(rt, "Type", ListW - TypeX - TypeW, TypeW), UiSlate.TextSecond, TextAlignmentOptions.MidlineLeft);
                 typeText.text = "Type";
                 var oldStat = rt.Find("Stat"); // key stat column, removed on the user's call (2026-12-12)
                 if (oldStat != null) UnityEngine.Object.DestroyImmediate(oldStat.gameObject);
-                var valueText = BodyText(Cell(rt, "Value", ValueX, ValueW), UiSlate.Bone, TextAlignmentOptions.MidlineRight);
+                var valueText = BodyText(RightCell(rt, "Value", ListW - ValueX - ValueW, ValueW), UiSlate.Bone, TextAlignmentOptions.MidlineRight);
                 valueText.text = "0";
 
                 var row = Get<ItemRowUI>(rt);
@@ -263,45 +268,48 @@ namespace Game.Editor
 
         private static void BuildDetailActionsPrefab()
         {
-            EditPrefab(DetailActionsPrefab, null, root =>
+            EditPrefab(DetailActionsPrefab, null, root => SkinActionButtons(root));
+        }
+
+        /// <summary>Slate well buttons (bone edge, bone label, torch when pressed), 120×40, under <paramref name="root"/>.</summary>
+        internal static void SkinActionButtons(GameObject root)
+        {
+            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BodyFont);
+            var group = root.GetComponent<HorizontalLayoutGroup>();
+            if (group != null) group.spacing = 8f;
+            foreach (var button in root.GetComponentsInChildren<Button>(true))
             {
-                var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BodyFont);
-                var group = root.GetComponent<HorizontalLayoutGroup>();
-                if (group != null) group.spacing = 8f;
-                foreach (var button in root.GetComponentsInChildren<Button>(true))
+                var image = button.GetComponent<Image>();
+                if (image != null)
                 {
-                    var image = button.GetComponent<Image>();
-                    if (image != null)
-                    {
-                        image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(WellSprite);
-                        image.type = Image.Type.Sliced;
-                        image.pixelsPerUnitMultiplier = 1.33f;
-                        image.color = Color.white;
-                    }
-                    button.transition = Selectable.Transition.ColorTint;
-                    var colors = button.colors;
-                    colors.normalColor = UiSlate.Bone;
-                    colors.highlightedColor = Color.white;
-                    colors.pressedColor = UiSlate.Torch;
-                    colors.selectedColor = UiSlate.Bone;
-                    colors.disabledColor = UiSlate.WithAlpha(UiSlate.TextSecond, 0.5f);
-                    colors.colorMultiplier = 1f;
-                    colors.fadeDuration = 0.05f;
-                    button.colors = colors;
-                    var layout = button.GetComponent<LayoutElement>();
-                    if (layout != null)
-                    {
-                        layout.preferredHeight = layout.minHeight = 40f;
-                        layout.preferredWidth = layout.minWidth = 120f; // three fit the 386 px card body
-                    }
-                    foreach (var text in button.GetComponentsInChildren<TMP_Text>(true))
-                    {
-                        text.font = font;
-                        text.fontSize = Body;
-                        text.color = UiSlate.Bone;
-                    }
+                    image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(WellSprite);
+                    image.type = Image.Type.Sliced;
+                    image.pixelsPerUnitMultiplier = 1.33f;
+                    image.color = Color.white;
                 }
-            });
+                button.transition = Selectable.Transition.ColorTint;
+                var colors = button.colors;
+                colors.normalColor = UiSlate.Bone;
+                colors.highlightedColor = Color.white;
+                colors.pressedColor = UiSlate.Torch;
+                colors.selectedColor = UiSlate.Bone;
+                colors.disabledColor = UiSlate.WithAlpha(UiSlate.TextSecond, 0.5f);
+                colors.colorMultiplier = 1f;
+                colors.fadeDuration = 0.05f;
+                button.colors = colors;
+                var layout = button.GetComponent<LayoutElement>();
+                if (layout != null)
+                {
+                    layout.preferredHeight = layout.minHeight = 40f;
+                    layout.preferredWidth = layout.minWidth = 120f; // three fit the 386 px card body
+                }
+                foreach (var text in button.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    text.font = font;
+                    text.fontSize = Body;
+                    text.color = UiSlate.Bone;
+                }
+            }
         }
 
         // ── InventoryUI.prefab ──────────────────────────────────────────────────
@@ -684,7 +692,7 @@ namespace Game.Editor
         // ── Helpers ─────────────────────────────────────────────────────────────
 
         /// <summary>Loads (or creates, when <paramref name="newName"/> is given) a prefab, edits it and saves it.</summary>
-        private static void EditPrefab(string path, string newName, Action<GameObject> edit)
+        internal static void EditPrefab(string path, string newName, Action<GameObject> edit)
         {
             bool exists = AssetDatabase.LoadAssetAtPath<GameObject>(path) != null;
             if (!exists && newName == null) throw new InvalidOperationException($"{path} not found");
@@ -702,14 +710,14 @@ namespace Game.Editor
             }
         }
 
-        private static void Ref(SerializedObject so, string field, UnityEngine.Object value)
+        internal static void Ref(SerializedObject so, string field, UnityEngine.Object value)
         {
             var prop = so.FindProperty(field);
             if (prop == null) throw new InvalidOperationException($"{so.targetObject.GetType().Name}.{field} not found");
             prop.objectReferenceValue = value;
         }
 
-        private static RectTransform Child(Transform parent, string name)
+        internal static RectTransform Child(Transform parent, string name)
         {
             var t = parent.Find(name);
             if (t != null) return (RectTransform)t;
@@ -719,10 +727,10 @@ namespace Game.Editor
             return (RectTransform)go.transform;
         }
 
-        private static T Get<T>(Component c) where T : Component =>
+        internal static T Get<T>(Component c) where T : Component =>
             c.GetComponent<T>() != null ? c.GetComponent<T>() : c.gameObject.AddComponent<T>();
 
-        private static Image Flat(RectTransform rt, Color color)
+        internal static Image Flat(RectTransform rt, Color color)
         {
             var image = Get<Image>(rt);
             image.sprite = null;
@@ -732,7 +740,7 @@ namespace Game.Editor
         }
 
         /// <summary>Row cell: fixed x and width, full row height.</summary>
-        private static RectTransform Cell(RectTransform row, string name, float x, float width)
+        internal static RectTransform Cell(RectTransform row, string name, float x, float width)
         {
             var rt = Child(row, name);
             rt.anchorMin = new Vector2(0f, 0f);
@@ -743,7 +751,23 @@ namespace Game.Editor
             return rt;
         }
 
-        private static void VLine(RectTransform parent, string name, float x, float width, Color color)
+        /// <summary>Row cell anchored to the right edge: <paramref name="rightInset"/> from it, fixed width, full height.</summary>
+        internal static RectTransform RightCell(RectTransform row, string name, float rightInset, float width)
+        {
+            var rt = Child(row, name);
+            rt.anchorMin = new Vector2(1f, 0f);
+            rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(1f, 0.5f);
+            rt.anchoredPosition = new Vector2(-rightInset, 0f);
+            rt.sizeDelta = new Vector2(width, 0f);
+            return rt;
+        }
+
+        /// <summary>Row geometry of <c>InventoryRow.prefab</c>, for the column headers of other lists.</summary>
+        internal const float RowNameX = NameX, RowTypeRight = ListW - TypeX - TypeW, RowTypeW = TypeW,
+                             RowValueRight = ListW - ValueX - ValueW, RowValueW = ValueW, RowListW = ListW;
+
+        internal static void VLine(RectTransform parent, string name, float x, float width, Color color)
         {
             var rt = Child(parent, name);
             rt.anchorMin = new Vector2(0f, 0f);
@@ -766,7 +790,7 @@ namespace Game.Editor
         }
 
         /// <summary>Outline around <paramref name="parent"/>, outside its layout group; multiplier 1.5 = 2 px, 3 = 1 px.</summary>
-        private static void Frame(RectTransform parent, string name, Sprite sprite, float inset, float multiplier, Color color)
+        internal static void Frame(RectTransform parent, string name, Sprite sprite, float inset, float multiplier, Color color)
         {
             var rt = Child(parent, name);
             Get<LayoutElement>(rt).ignoreLayout = true;
@@ -780,14 +804,14 @@ namespace Game.Editor
             image.raycastTarget = false;
         }
 
-        private static void HeadLabel(RectTransform head, string name, string label, float x, float width, TextAlignmentOptions align)
+        internal static void HeadLabel(RectTransform head, string name, string label, float x, float width, TextAlignmentOptions align)
         {
             var text = BodyText(Cell(head, name, x, width), UiSlate.TextSecond, align);
             text.text = label;
             text.characterSpacing = 6f;
         }
 
-        private static TMP_Text BodyText(RectTransform rt, Color color, TextAlignmentOptions align)
+        internal static TMP_Text BodyText(RectTransform rt, Color color, TextAlignmentOptions align)
         {
             var text = Get<TextMeshProUGUI>(rt);
             text.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BodyFont);
@@ -815,7 +839,7 @@ namespace Game.Editor
             return text;
         }
 
-        private static void Stretch(RectTransform rt, float inset)
+        internal static void Stretch(RectTransform rt, float inset)
         {
             rt.anchorMin = Vector2.zero;
             rt.anchorMax = Vector2.one;
@@ -827,7 +851,7 @@ namespace Game.Editor
         }
 
         /// <summary>Top-left anchored rect at a parent-local top-left position (y down).</summary>
-        private static void TopLeft(RectTransform rt, Vector2 pos, Vector2 size)
+        internal static void TopLeft(RectTransform rt, Vector2 pos, Vector2 size)
         {
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0f, 1f);

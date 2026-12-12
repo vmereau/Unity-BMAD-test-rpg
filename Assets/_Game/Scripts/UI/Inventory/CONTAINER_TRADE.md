@@ -5,6 +5,28 @@
 
 ---
 
+## Slate & Bone layout (container, trade, give)
+
+spec-two-list-screens-slate-and-bone, UX pick 13A "Centre lane" (decision log entries 12–13). Built by
+`Editor/UI/TwoListSlateLayoutBuilder` (`Tools/UI/Build Slate Two-List Screens`, idempotent; runs the inventory builder
+first for the shared row, then retires `InventoryPanel.prefab`). Change a constant there and rebuild; don't hand-edit.
+
+- Each side object (`ContainerSide` / `PlayerSide`, `NpcSide` / `PlayerSide`, Give's `PlayerSide`) **is** its slate
+  column, so the rows still report to its side component. Lists are `List/Viewport/Content` scroll views of
+  `InventoryRow` rows; the trader's rows show the buy price (heading PRICE).
+- `DetailCard` wraps the shared `ItemDetailPanel` (root `Image` cleared, skin applied in each host's `Awake` through
+  `ItemDetailPanelUI.ApplySlateSkin`); `DetailCardFollowerUI` on the root keeps it level with the picked row of
+  either list. Give: hint, panel and Give / Cancel all live in the card, shown with nothing picked; the panel GO is
+  turned off while the hint shows so its height doesn't stay.
+- Titles: "Container" / "Inventory"; the trader's name (`NPCTradeUI.Open(inv, gold, npcName)`, from `DialogueSystem`,
+  "Trader" when empty); "Give to <NPC>". Gold: under the player's list (container, trade) and the trader's list;
+  none under a container's list (gold lies in it as a row) and none in Give.
+- Take All is the `TakeAll` button in the container's title line ("R" key well + "TAKE ALL"); R is the only key.
+- Not done (deferred): the context menu's look, search / sort, drop onto an empty list area (drop works on rows only,
+  as before), a clearer disabled state for the detail buttons (shared with the Inventory tab).
+
+---
+
 ## ContainerUI Take-Only (Loot) Mode
 
 - `ContainerUI.TakeItem` validates destination/source and adds successfully before removing one source item, then raises `OnContainerItemTaken` with source inventory and item. The channel is wired on `Prefabs/UI/Container/ContainerUI.prefab`; quest listeners filter the source. Opening and restoring inventories never raise it.

@@ -3173,6 +3173,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6497418583278793278, guid: fecf1b9961f90f4438b2243f61aa9d18, type: 3}
+      propertyPath: _goldSystem
+      value: 
+      objectReference: {fileID: 8568453877098799715}
+    - target: {fileID: 6497418583278793278, guid: fecf1b9961f90f4438b2243f61aa9d18, type: 3}
       propertyPath: _playerInventory
       value: 
       objectReference: {fileID: 1994668802294238475}

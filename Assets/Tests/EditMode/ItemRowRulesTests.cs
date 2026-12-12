@@ -48,6 +48,27 @@ namespace Tests.EditMode
             Assert.AreEqual("4", ItemRowRules.Value(trout));
         }
 
+        // spec-two-list-screens-slate-and-bone: the trader's list shows what the player pays.
+        [Test]
+        public void TraderRow_ShowsBuyPrice_PlayerRowShowsSellValue()
+        {
+            var shield = Create<ItemSO>("Round Wood Shield", 20);
+            shield.buyValue = 40;
+
+            Assert.AreEqual("40", ItemRowRules.BuyValue(shield));
+            Assert.AreEqual("20", ItemRowRules.Value(shield));
+            Assert.AreEqual(string.Empty, ItemRowRules.BuyValue(null));
+        }
+
+        // Two-list screens: the same placement for a row of either list (list 154–904, card 380 tall).
+        [TestCase(200f, 200f)]   // row in view: card level with it
+        [TestCase(60f, 154f)]    // scrolled above the list: top end of that list
+        [TestCase(1000f, 680f)]  // scrolled below: bottom end, then clamped so the card ends at y 1060
+        public void CardTop_FollowsARowOfEitherList(float rowTop, float expected)
+        {
+            Assert.AreEqual(expected, ItemRowRules.CardTop(rowTop, 380f, 154f, 904f, 20f, 1060f), 0.001f);
+        }
+
         [Test]
         public void NullItem_GivesEmptyTexts()
         {

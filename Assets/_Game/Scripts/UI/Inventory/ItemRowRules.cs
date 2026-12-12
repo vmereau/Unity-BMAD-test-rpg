@@ -23,6 +23,9 @@ namespace Game.UI
         /// <summary>Unit sell value, whatever the stack size.</summary>
         public static string Value(ItemSO item) => item == null ? string.Empty : item.sellValue.ToString();
 
+        /// <summary>Unit buy price: the trader's list shows what the player pays (spec-two-list-screens-slate-and-bone).</summary>
+        public static string BuyValue(ItemSO item) => item == null ? string.Empty : item.buyValue.ToString();
+
         /// <summary>State word shown after the name with a lozenge glyph; empty = no badge.</summary>
         public static string Badge(ItemSO item) => item != null && item.isQuestItem ? QUEST_BADGE : string.Empty;
 

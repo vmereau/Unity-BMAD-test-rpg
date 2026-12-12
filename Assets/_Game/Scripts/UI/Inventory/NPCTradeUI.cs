@@ -45,6 +45,18 @@ namespace Game.UI
         [Tooltip("An NPC asks to close its dialogue (OnDialogueCloseRequested): the trade window closes when it trades with that NPC (e.g. the NPC leaves the world). Listened to while open.")]
         [SerializeField] private GameEventSO_DialogueCloseRequest _onDialogueCloseRequested;
 
+        [Header("Slate layout (spec-two-list-screens-slate-and-bone)")]
+        [Tooltip("Places the framed card level with the picked row; null = the panel stays where the prefab puts it.")]
+        [SerializeField] private DetailCardFollowerUI _cardFollower;
+        [SerializeField] private RectTransform _npcViewport;
+        [SerializeField] private RectTransform _playerViewport;
+        [SerializeField] private TMP_FontAsset _headingFont;
+        [Tooltip("Title of the trader's column: the trader's name.")]
+        [SerializeField] private TMP_Text _npcTitleText;
+
+        private const string DEFAULT_TRADER_TITLE = "Trader";
+        private const string NO_GOLD = "-";
+
         private GoldSystem _npcGoldSystem;
 
         private GameObject _activeContextMenu;
@@ -61,6 +73,7 @@ namespace Game.UI
         private void Awake()
         {
             _input = new InputSystem_Actions();
+            if (_cardFollower != null && _detailPanelUI != null) _detailPanelUI.ApplySlateSkin(_headingFont);
         }
 
         private void OnEnable()
@@ -122,11 +135,13 @@ namespace Game.UI
                 Close();
         }
 
-        /// <summary>Opens the trade UI with the given NPC inventory and gold system.</summary>
-        public void Open(InventorySystem npcInventory, GoldSystem npcGoldSystem)
+        /// <summary>Opens the trade UI with the given NPC inventory and gold system; the trader's name titles its list.</summary>
+        public void Open(InventorySystem npcInventory, GoldSystem npcGoldSystem, string npcName = null)
         {
             _npcInventory = npcInventory;
             _npcGoldSystem = npcGoldSystem;
+            if (_npcTitleText != null)
+                _npcTitleText.text = string.IsNullOrEmpty(npcName) ? DEFAULT_TRADER_TITLE : npcName;
             gameObject.SetActive(true); // enables the UI map (OnEnable)
             _bulkHeld = _input != null && _input.UI.BulkModifier.IsPressed();
             OnScreenOpen();
@@ -145,6 +160,8 @@ namespace Game.UI
 
         public void OnScreenOpen()
         {
+            ResetScroll(_npcContentRoot);
+            ResetScroll(_playerContentRoot);
             RefreshGrids();
             _detailPanelUI?.Hide();
             UpdateGoldDisplay();
@@ -156,16 +173,18 @@ namespace Game.UI
         {
             HideContextMenu();
             ClearSelection();
+            if (_cardFollower != null) _cardFollower.HideCard();
             CursorManager.Lock();
             GameLog.Info(TAG, "Trade UI closed");
         }
 
         private void UpdateGoldDisplay()
         {
-            if (_goldText != null && _goldSystem != null)
-                _goldText.text = $"Gold: {_goldSystem.Gold}g";
-            if (_npcGoldText != null && _npcGoldSystem != null)
-                _npcGoldText.text = $"Gold: {_npcGoldSystem.Gold}g";
+            // A trader without a gold system shows a dash, never the previous trader's amount.
+            if (_goldText != null)
+                _goldText.text = _goldSystem != null ? $"{_goldSystem.Gold}g" : NO_GOLD;
+            if (_npcGoldText != null)
+                _npcGoldText.text = _npcGoldSystem != null ? $"{_npcGoldSystem.Gold}g" : NO_GOLD;
         }
 
         public void OnSlotSelected(int index, TradeSide side)
@@ -174,11 +193,16 @@ namespace Game.UI
             if (inv == null || index < 0 || index >= inv.Count) return;
 
             Transform root = (side == TradeSide.NPC) ? _npcContentRoot : _playerContentRoot;
+            if (root == null) return;
+            if (index >= root.childCount) { RefreshGrids(); return; } // the inventory changed under the rows
             _selectedSlotUI?.SetSelected(false);
             _selectedSlotUI = root.GetChild(index).GetComponent<ItemSlotUI>();
             _selectedSlotUI?.SetSelected(true);
             _selectedIndex = index;
             _selectedSide = side;
+            if (_selectedSlotUI != null)
+                if (_cardFollower != null) _cardFollower.Follow((RectTransform)_selectedSlotUI.transform,
+                                      side == TradeSide.NPC ? _npcViewport : _playerViewport);
 
             UpdateDetailPanel(inv.Items[index].Item, index, side);
         }
@@ -219,6 +243,7 @@ namespace Game.UI
             if (_detailPanelUI == null) return;
             int qty = BatchSize(slotIndex, side);
             _detailPanelUI.Show(item, side == TradeSide.NPC ? ItemPriceContext.Buy : ItemPriceContext.Sell, qty);
+            if (_cardFollower != null) _cardFollower.MarkLayoutDirty(); // the card's height follows its content
             _tradeActions?.Bind(this, slotIndex, item, side, _goldSystem, _npcGoldSystem, qty);
         }
 
@@ -237,22 +262,40 @@ namespace Game.UI
             _selectedSlotUI = null;
             _selectedIndex = -1;
             _detailPanelUI?.Hide();
+            if (_cardFollower != null) _cardFollower.Clear();
         }
 
         private void RefreshGrids()
         {
             _selectedSlotUI = null;
             _selectedIndex = -1;
-            RefreshGrid(_npcContentRoot, _npcInventory);
-            RefreshGrid(_playerContentRoot, _playerInventory);
+            RefreshGrid(_npcContentRoot, _npcInventory, true);
+            RefreshGrid(_playerContentRoot, _playerInventory, false);
+            if (_cardFollower != null) _cardFollower.Clear(); // the followed row is gone; OnSlotSelected follows its replacement
         }
 
-        private void RefreshGrid(Transform root, InventorySystem inv)
+        /// <summary>List back to the top, any scroll inertia stopped.</summary>
+        private static void ResetScroll(Transform contentRoot)
+        {
+            if (!(contentRoot is RectTransform content)) return;
+            var scroll = content.GetComponentInParent<ScrollRect>(true);
+            if (scroll != null) scroll.StopMovement();
+            content.anchoredPosition = Vector2.zero;
+        }
+
+        private void RefreshGrid(Transform root, InventorySystem inv, bool traderSide)
         {
             if (root == null) return;
 
-            foreach (Transform child in root)
+            // Detach before Destroy (deferred to the end of the frame): OnSlotSelected right after a trade reads
+            // root.GetChild(index) and must get the new row, not the dying one.
+            for (int c = root.childCount - 1; c >= 0; c--)
+            {
+                var child = root.GetChild(c);
+                child.gameObject.SetActive(false);
+                child.SetParent(null, false);
                 Destroy(child.gameObject);
+            }
 
             if (inv == null) return;
 
@@ -262,6 +305,7 @@ namespace Game.UI
                 var go = Instantiate(_itemSlotPrefab, root);
                 var slotUI = go.GetComponent<ItemSlotUI>();
                 slotUI.Bind(items[i].Item, i, items[i].Count);
+                if (traderSide && slotUI is ItemRowUI row) row.ShowBuyValue(); // the trader's list shows what you pay
             }
         }
 
