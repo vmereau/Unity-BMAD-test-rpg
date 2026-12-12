@@ -1,0 +1,27 @@
+using UnityEngine;
+
+namespace Game.UI
+{
+    /// <summary>
+    /// Colour tokens of the "Slate &amp; Bone" UI direction (UX decision log 2026-12-11). The one source for
+    /// scripts and editor builders; proved on the Inventory tab first (spec-inventory-slate-and-bone-proof).
+    /// </summary>
+    public static class UiSlate
+    {
+        public static readonly Color Slate = new Color32(0x17, 0x1B, 0x24, 0xFF);
+        public static readonly Color Raised = new Color32(0x23, 0x29, 0x36, 0xFF);
+        public static readonly Color RowSelected = new Color32(0x2C, 0x33, 0x42, 0xFF);
+        public static readonly Color Well = new Color32(0x0E, 0x11, 0x18, 0xFF);
+        public static readonly Color Bone = new Color32(0xE4, 0xDC, 0xC8, 0xFF);
+        public static readonly Color TextSecond = new Color32(0xA7, 0xA9, 0xAC, 0xFF);
+        public static readonly Color Torch = new Color32(0xE0, 0xA3, 0x5A, 0xFF);
+        public static readonly Color Moss = new Color32(0x8F, 0xA0, 0x6A, 0xFF);
+        public static readonly Color Danger = new Color32(0xC9, 0x6A, 0x5E, 0xFF);
+        public static readonly Color Scrim = new Color32(0x0B, 0x0D, 0x12, 0xFF);
+
+        /// <summary>Smallest body text size on a slate screen, in pixels at 1080p.</summary>
+        public const float MIN_TEXT_SIZE = 18f;
+
+        public static Color WithAlpha(Color c, float a) => new Color(c.r, c.g, c.b, a);
+    }
+}

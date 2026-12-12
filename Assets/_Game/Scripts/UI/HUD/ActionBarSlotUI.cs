@@ -32,6 +32,10 @@ namespace Game.UI
         private GameObject _ghostImage;
         private bool _dropHandled;
         private bool _hovered;
+        private bool _stackHomeCached;
+        private float _stackHomeFontSize;
+        private Vector2 _stackHomeSize;
+        private static readonly Vector2 LargeStackCountSize = new Vector2(44f, 24f);
 
         private void Awake()
         {
@@ -65,6 +69,22 @@ namespace Game.UI
                 _stackCountText.text = stackCount.ToString();
                 _stackCountText.gameObject.SetActive(stackCount > 1);
             }
+        }
+
+        /// <summary>
+        /// Stack count at the body-text floor while a menu borrows the bar (it is read at rest there, not at a glance).
+        /// </summary>
+        public void SetLargeStackCount(bool large)
+        {
+            if (_stackCountText == null) return;
+            if (!_stackHomeCached)
+            {
+                _stackHomeCached = true;
+                _stackHomeFontSize = _stackCountText.fontSize;
+                _stackHomeSize = _stackCountText.rectTransform.sizeDelta;
+            }
+            _stackCountText.fontSize = large ? UiSlate.MIN_TEXT_SIZE : _stackHomeFontSize;
+            _stackCountText.rectTransform.sizeDelta = large ? LargeStackCountSize : _stackHomeSize;
         }
 
         public void BindEmpty(int slotIndex)

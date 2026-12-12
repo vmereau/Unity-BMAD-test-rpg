@@ -50,13 +50,59 @@ namespace Game.UI
         private readonly List<ItemStatRowUI> _rows = new();
         private CanvasGroup _canvasGroup;
         private bool _warnedMissingRowRefs;
+        private bool _skinned;
+        private Color _rowLabelColor;
 
         private void Awake()
         {
             _canvasGroup = GetComponent<CanvasGroup>();
         }
 
+        /// <summary>
+        /// Recolours this instance for a slate screen (spec-inventory-slate-and-bone-proof): host prefabs may only
+        /// override the panel's root, so the look is applied in code. Hosts that never call it keep the prefab look.
+        /// </summary>
+        public void ApplySlateSkin(TMP_FontAsset headingFont)
+        {
+            _skinned = true;
+            _rowLabelColor = UiSlate.TextSecond;
+            _neutralColor = UiSlate.Bone;
+            _positiveColor = UiSlate.Moss;
+            _negativeColor = UiSlate.Danger;
+            _mutedColor = UiSlate.TextSecond;
+            _priceColor = UiSlate.Bone;
+
+            if (_nameText != null)
+            {
+                if (headingFont != null) _nameText.font = headingFont;
+                _nameText.fontStyle = FontStyles.UpperCase;
+                _nameText.fontSize = 28f;
+                _nameText.characterSpacing = 4f;
+                _nameText.color = UiSlate.Bone;
+            }
+            SkinText(_categoryText, UiSlate.TextSecond);
+            SkinText(_skillDescriptionText, UiSlate.TextSecond);
+            SkinText(_descriptionText, UiSlate.TextSecond);
+            SkinText(_priceLabelText, UiSlate.TextSecond);
+            SkinText(_priceValueText, UiSlate.Bone);
+
+            foreach (var image in GetComponentsInChildren<Image>(true))
+                if (image.name == "Divider") image.color = UiSlate.WithAlpha(UiSlate.Bone, 0.38f);
+            foreach (var row in _rows)
+                row.SetLabelColor(_rowLabelColor);
+        }
+
+        private static void SkinText(TMP_Text text, Color color)
+        {
+            if (text == null) return;
+            text.color = color;
+            if (text.fontSize < UiSlate.MIN_TEXT_SIZE) text.fontSize = UiSlate.MIN_TEXT_SIZE;
+        }
+
         /// <param name="quantity">Units the price row totals (Shift bulk trade); 1 = unit price.</param>
+        /// <summary>True between <see cref="Show"/> and <see cref="Hide"/>, whichever way the panel hides (group alpha or inactive).</summary>
+        public bool IsShown { get; private set; }
+
         public void Show(ItemSO item, ItemPriceContext priceContext = ItemPriceContext.Value, int quantity = 1)
         {
             if (item == null)
@@ -77,10 +123,12 @@ namespace Game.UI
                 _canvasGroup.blocksRaycasts = true;
             }
             gameObject.SetActive(true);
+            IsShown = true;
         }
 
         public void Hide()
         {
+            IsShown = false;
             if (_canvasGroup != null)
             {
                 _canvasGroup.alpha = 0f;
@@ -126,7 +174,11 @@ namespace Game.UI
             ItemDetailFormatter.BuildStatLines(item, _lines, hasCore ? RecipeKnownCheck : null, hasCore ? MealBonusClaimedCheck : null);
 
             while (_rows.Count < _lines.Count)
-                _rows.Add(Instantiate(_statRowPrefab, _statRowsRoot));
+            {
+                var row = Instantiate(_statRowPrefab, _statRowsRoot);
+                if (_skinned) row.SetLabelColor(_rowLabelColor);
+                _rows.Add(row);
+            }
 
             for (int i = 0; i < _rows.Count; i++)
             {

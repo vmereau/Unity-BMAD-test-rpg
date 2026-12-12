@@ -34,12 +34,14 @@ namespace Game.Editor
             public string[] Roots;
             /// <summary>UICanvas paths hidden again — alternate states that would overlap the default view.</summary>
             public string[] Hidden = Array.Empty<string>();
+            /// <summary>Flat-colour screens (Slate &amp; Bone): unskinned rects are the design, so no outlines are drawn.</summary>
+            public bool Flat;
         }
 
         private static readonly Dictionary<string, ScreenDef> Screens = new(StringComparer.OrdinalIgnoreCase)
         {
             { "HUD", new ScreenDef { Roots = new[] { "Game" } } },
-            { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/InventoryPanel/header" } } },
+            { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/InventoryPanel", "Menus/InventoryUI/Column/FilterMenu" }, Flat = true } },
             { "QuestLog", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestInfoPanel/EmptyState" } } },
             { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" } } },
             { "Skills", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/SkillsUI" } } },
@@ -91,6 +93,7 @@ namespace Game.Editor
                 if (error != null) return error;
 
                 FillEmptyItemGrids(root.transform);
+                FillInventoryList(root.transform);
                 BuildFilterTabs(root.transform);
                 RebuildLayout(root);
 
@@ -101,7 +104,7 @@ namespace Game.Editor
                 texture.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
                 RenderTexture.active = previous;
 
-                DrawOutlines(texture, root.transform);
+                if (!def.Flat) DrawOutlines(texture, root.transform);
                 texture.Apply();
 
                 Directory.CreateDirectory(OutputFolder);
@@ -145,6 +148,7 @@ namespace Game.Editor
                 string error = ShowOnly(root.transform, def);
                 if (error != null) return error;
                 FillEmptyItemGrids(root.transform);
+                FillInventoryList(root.transform);
                 BuildFilterTabs(root.transform);
                 RebuildLayout(root);
 
@@ -233,6 +237,43 @@ namespace Game.Editor
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// The slate inventory list is spawned at runtime — bind real items into its rows, select the first and
+        /// paint the detail card with it, as <c>InventoryUI</c> does in play.
+        /// </summary>
+        private static void FillInventoryList(Transform root)
+        {
+            var inventory = root.GetComponentInChildren<Game.UI.InventoryUI>(false);
+            if (inventory == null) return;
+            var so = new SerializedObject(inventory);
+            var content = so.FindProperty("_contentRoot").objectReferenceValue as Transform;
+            var rowPrefab = so.FindProperty("_itemSlotPrefab").objectReferenceValue as GameObject;
+            if (content == null || rowPrefab == null || rowPrefab.GetComponent<Game.UI.ItemRowUI>() == null) return;
+
+            var items = new List<Game.Inventory.ItemSO>();
+            foreach (string guid in AssetDatabase.FindAssets("t:ItemSO", new[] { "Assets/_Game" }))
+            {
+                var item = AssetDatabase.LoadAssetAtPath<Game.Inventory.ItemSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (item != null && item.icon != null) items.Add(item);
+            }
+            items.Sort((a, b) => string.CompareOrdinal(a.GetType().Name + a.itemName, b.GetType().Name + b.itemName));
+            int step = Mathf.Max(1, items.Count / 12); // a spread of item types rather than the first twelve
+            Game.UI.ItemRowUI first = null;
+            for (int i = 0, shown = 0; i < items.Count && shown < 12; i += step, shown++)
+            {
+                var row = UnityEngine.Object.Instantiate(rowPrefab, content).GetComponent<Game.UI.ItemRowUI>();
+                row.Bind(items[i], shown, items[i].IsStackable ? 3 : 1);
+                if (first == null) first = row;
+            }
+            if (first == null) return;
+            first.SetSelected(true);
+            inventory.ApplyCardSkin();
+            var detail = so.FindProperty("_detailPanelUI").objectReferenceValue as Game.UI.ItemDetailPanelUI;
+            if (detail != null) detail.Show(first.Item);
+            Canvas.ForceUpdateCanvases();
+            inventory.PlaceCard(); // LateUpdate never runs here. No selection exists in InventoryUI, so the card takes its fixed top (y 150)
         }
 
         /// <summary>Inventory filter tabs are spawned in Awake, which never runs here — build them the same way.</summary>

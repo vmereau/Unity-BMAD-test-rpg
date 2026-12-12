@@ -122,10 +122,11 @@ namespace Tests.EditMode
         public void Matches_OtherCategory_IsFalse() => Assert.IsFalse(ItemFilterRules.Matches(Create<SwordSO>(), ItemFilter.Armor));
 
         [Test]
-        public void TooltipText_FormatsLabelAndCount()
+        public void HeaderText_NamesThePickedType_OrJustTheColumn()
         {
-            Assert.AreEqual("Weapons (3)", ItemFilterRules.TooltipText(ItemFilter.Weapons, 3));
-            Assert.AreEqual("Books & Recipes (0)", ItemFilterRules.TooltipText(ItemFilter.BooksAndRecipes, 0));
+            Assert.AreEqual("TYPE", ItemFilterRules.HeaderText(ItemFilter.All));
+            Assert.AreEqual("MEALS", ItemFilterRules.HeaderText(ItemFilter.Meals));
+            Assert.AreEqual("BOOKS & RECIPES", ItemFilterRules.HeaderText(ItemFilter.BooksAndRecipes));
         }
     }
 }

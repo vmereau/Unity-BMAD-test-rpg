@@ -74,6 +74,7 @@ Made locally, not AI-generated (spec-inventory-equipment-paper-doll):
 | `ReachTrack` | Pickpocket meter track: two thin parallel rules with an end curl each side, 1024×96; the fill runs between the rules (inner span x 52–972 px) | Same script. Simple `Image` 340×32, tinted brass (dried blood on the twitch) |
 | `ReachNotch` | Small lozenge (outline + raised core), 64×64 — one per pocket layer on the track | Same script. Simple `Image` + `preserveAspect` 16×16, tinted brass / torch / dried blood |
 | `QuestBackdrop` | Soft dark elliptical alpha gradient behind the banner texts, 1024×256 | Same script (numpy). Simple `Image`, white tint |
+| `SlateWell` | 16×16, 2 px white edge around a near-black centre (Slate & Bone flat well) | Created by `InventorySlateLayoutBuilder.EnsureWellSprite`; Sliced, Point, no mipmaps. The `Image` tint colours the edge (bone / torch / moss), the centre stays dark. Used by the paper-doll slots, list icon wells, filter lozenges and the inventory detail buttons |
 | `OutlineFrame` | 9×9 white, border 3 | Created by `InventoryEquipmentLayoutBuilder`; Sliced with `fillCenter` off = the 3 px outer ring of a selected / valid equipment slot |
 
 Not 9-slice sprites — **filter glyph icons** `Inventory/UI_Filter_<Name>.png` (inventory filter tabs): own
@@ -81,6 +82,15 @@ prompt and import in `Inventory/CLAUDE.md`.
 
 Sprites not worth generating: crosshair (8×8), dividers / hairlines (use a 1-px tinted `Image`), scrollbars
 (tinted `Panel` / `Button` at small size).
+
+---
+
+## Fonts (`Fonts/`)
+
+`BarlowCondensed-SemiBold.ttf` (SIL OFL, licence beside it) + `BarlowCondensed-SemiBold SDF.asset` (dynamic TMP asset
+pre-filled with ASCII, built by `InventorySlateLayoutBuilder.EnsureHeadingFont`): the Slate & Bone heading face, always
+in capitals. Body text stays `LiberationSans SDF`, which has no ❖ ◆ ◊ ▲ ● ✕ glyphs: draw such marks as a rotated
+`Image`, not as text. Both faces are placeholders until the UX spec settles the fonts.
 
 ---
 

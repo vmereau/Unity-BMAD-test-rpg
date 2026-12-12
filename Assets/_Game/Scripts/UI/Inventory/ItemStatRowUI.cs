@@ -9,6 +9,12 @@ namespace Game.UI
         [SerializeField] private TMP_Text _label;
         [SerializeField] private TMP_Text _value;
 
+        /// <summary>Label colour of a skinned host (slate inventory card); the prefab colour otherwise.</summary>
+        public void SetLabelColor(Color color)
+        {
+            if (_label != null) _label.color = color;
+        }
+
         public void Set(string label, string value, Color valueColor)
         {
             if (_label != null) _label.text = label;

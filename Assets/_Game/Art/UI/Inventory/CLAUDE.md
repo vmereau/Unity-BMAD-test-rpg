@@ -1,5 +1,6 @@
 # CLAUDE.md — Assets/_Game/Art/UI/Inventory
 
+> **Unused since 2026-12-12**: the Inventory tab filters from its TYPE column heading (text menu), no glyphs. Kept for a possible reuse.
 > Loaded when Claude accesses files in this folder. Inventory filter-tab glyph icons (not 9-slice sprites):
 > their prompt and import. Art direction: `Art/ART_DIRECTION.md`; shared UI sprite rules: `../CLAUDE.md`.
 

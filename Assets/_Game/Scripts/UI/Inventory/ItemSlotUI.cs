@@ -15,6 +15,10 @@ namespace Game.UI
         [SerializeField] private Color _selectedColor = new Color(0.4f, 0.6f, 1f, 0.9f);
         [SerializeField] private TMP_Text _stackCountText;
 
+        /// <summary>For subclasses (list row): the name label and the slot / row background.</summary>
+        protected TMP_Text NameText => _nameText;
+        protected Image Background => _backgroundImage;
+
         public int SlotIndex { get; set; }
         public ItemSO Item { get; private set; }
 
@@ -43,7 +47,7 @@ namespace Game.UI
             (_container as IItemDragListener)?.OnItemDragEnd();
         }
 
-        public void Bind(ItemSO item, int index, int stackCount = 1)
+        public virtual void Bind(ItemSO item, int index, int stackCount = 1)
         {
             Item = item;
             SlotIndex = index;
@@ -79,19 +83,19 @@ namespace Game.UI
             }
         }
 
-        public void SetSelected(bool selected)
+        public virtual void SetSelected(bool selected)
         {
             if (_backgroundImage != null)
                 _backgroundImage.color = selected ? _selectedColor : _normalColor;
         }
 
-        public void OnPointerEnter(PointerEventData eventData)
+        public virtual void OnPointerEnter(PointerEventData eventData)
         {
             if (Item != null)
                 _nameText.gameObject.SetActive(true);
         }
 
-        public void OnPointerExit(PointerEventData eventData)
+        public virtual void OnPointerExit(PointerEventData eventData)
         {
             _nameText.gameObject.SetActive(false);
         }

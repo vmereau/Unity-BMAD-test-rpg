@@ -17,10 +17,10 @@ Re-measure with `UILayoutCapture.Measure` after any layout change and update thi
 | HUD | Action bar | 758, 996, 404×64 | 6 slots 64×64, gap 4, icon 52, key label font 10, stack font 12 |
 | HUD | Interaction prompt | centre, ~147×61 | Auto-width card above target, key badge 32×32 |
 | HUD | Toast stack | full width, y 236, h 100 | Upper third |
-| Menus | Tab bar | 440, 31, 1040×100 | 5 tabs 200×100, gap 10, font 40 (spec-faction-6, not re-measured) |
-| Inventory | Equipment paper doll | 40, 140, 496×800 | Header 72,164 (font 18) + divider 72,196 432×2; silhouette 158,214 260×700; 7 slots 88×88 (frame 4, icon 84 %, caption 17 under, empty label 15): left x 72 Helmet y200 · Armor 370 · Weapon 540 · Ring1 710, right x 416 Necklace 286 · Offhand 540 · Ring2 710; dashed leader lines 2 px (3 px selected / valid). Measured 2026-11-26 (spec-inventory-equipment-paper-doll) |
-| Inventory | Item grid panel | 576, 140, 768×800 | Filter strip 591,154 738×52 (9 tabs 52×52, gap 6); grid 591,216, cells 80×80, gap 5 → 8 columns; Gold footer 591,902 h30 font 24 |
-| Inventory | Item detail | 1440, 140, 384×800 | Header 96 (icon + name + category), price row, action buttons (Drop / Use / Equip) |
+| Menus | Tab bar | 96, 36, 798×52 | Slate & Bone strip inside the inventory column, drawn over the tab panels: 5 tabs 158×52, gap 2 on a bone plate, Barlow Condensed 24 caps (spec-inventory-slate-and-bone-proof) |
+| Inventory | Equipment paper doll | 1396, 150, 496×800 | Unframed over the world. Header 1396,108 496×34 (Barlow Condensed 26 caps, centred); silhouette 260×700 at panel-local 118,74; 7 flat wells 88×88 (`UI_SlateWell`, 2 px edge, icon 84 %, caption 18 under, empty label 18 condensed) at the 2026-11-26 panel-local positions; dashed leader lines 2 px (3 px selected / valid) |
+| Inventory | Column + item list | 70, 0, 850×1080 | Slate column (2 px bone edges). Screen tabs as words at 126,44 (font 26, height 54, gap 38, 4 px bone bar under the open one, hairline 754 wide at y 98); column header 126,122 754×30 (TYPE heading at x 450 = the filter: chevron, or the picked type + torch cross); type menu 260 wide at 566,156, rows 38; list 126,154 754×750, rows 46 (icon well 42 at x 16 · name 66 w 370 · type 450 w 200 · value 694 w 52, all font 18); footer line 908, gold 914 (no stack count); quick bar docked centred at y 960 |
+| Inventory | Detail card | 944, beside the selected row, 430 wide | Height hugs its content; top = the selected row's top, kept inside y 20–1060; y 150 for an equipped item. 2 px bone edge + 1 px hairline 6 px out |
 | Container / Trade | 3 columns | x 30 / 660 / 1290, y 30, each 600×1020 | Grid · detail · grid; side headers 40 tall font 30; grids 6 columns |
 | Quest log | List | 96, 140, 480×800 | Started / Completed / Failed tabs 80 tall |
 | Quest log | Info | 672, 140, 1152×800 | Header 160 |

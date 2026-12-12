@@ -60,7 +60,13 @@ namespace Game.UI
             _ => "Misc"
         };
 
-        /// <summary>"Weapons (3)" — tab tooltip text.</summary>
-        public static string TooltipText(ItemFilter filter, int count) => $"{Label(filter)} ({count})";
+        public const string HEADER = "TYPE";
+
+        /// <summary>
+        /// Text of the list's type heading: "TYPE", or the picked type ("MEALS"). No "TYPE:" prefix: the longest
+        /// label would run into the VALUE heading.
+        /// </summary>
+        public static string HeaderText(ItemFilter filter) =>
+            filter == ItemFilter.All ? HEADER : Label(filter).ToUpperInvariant();
     }
 }

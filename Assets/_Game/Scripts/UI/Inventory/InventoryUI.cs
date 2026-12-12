@@ -35,6 +35,23 @@ namespace Game.UI
         [SerializeField] private GameEventSO_Void _onEquipmentChanged;
         [SerializeField] private InventoryFilterBarUI _filterBar;
 
+        [Header("Slate layout (spec-inventory-slate-and-bone-proof)")]
+        [Tooltip("Card that wraps the detail panel. Shown beside the selected row; null = the panel stays where the prefab puts it.")]
+        [SerializeField] private RectTransform _detailCard;
+        [Tooltip("Visible area of the item list: a row scrolled out of it keeps the card at the nearest end.")]
+        [SerializeField] private RectTransform _listViewport;
+        [SerializeField] private TMP_FontAsset _headingFont;
+        [Tooltip("Card top (px from the top of the screen) while an equipped item is selected.")]
+        [SerializeField] private float _cardEquipmentTop = 150f;
+        [SerializeField] private float _cardMinTop = 20f;
+        [SerializeField] private float _cardMaxBottom = 1060f;
+        [Tooltip("UICanvas/Game. The HUD is hidden while this tab is open (UICanvas override).")]
+        [SerializeField] private HudVisibilityUI _hud;
+        [Tooltip("UICanvas/Game/ActionBar. Docked inside the column while this tab is open (UICanvas override).")]
+        [SerializeField] private ActionBarDockUI _quickBarDock;
+        [Tooltip("Column/QuickBarDock: where the quick bar's pivot (bottom-centre) sits while docked. A marker, not a constant, so the bar follows the column at any screen size.")]
+        [SerializeField] private RectTransform _quickBarDockPoint;
+
         private GameObject _activeContextMenu;
         private GameObject _contextMenuBlocker;
         private int _contextMenuSlotIndex = -1;
@@ -43,10 +60,12 @@ namespace Game.UI
         private ItemSlotUI _selectedSlotUI = null;
         private ItemSO _selectedItem = null; // selection follows the item, not the index
         private bool _isOpen;
+        private bool _cardLayoutDirty; // rows or card content changed: lay them out before reading their rects
         private readonly System.Collections.Generic.List<Transform> _staleSlots = new System.Collections.Generic.List<Transform>();
         // Inventory index → its grid slot, null when the active filter hides it. Never use _contentRoot.GetChild(index).
         private readonly System.Collections.Generic.List<ItemSlotUI> _slotViews = new System.Collections.Generic.List<ItemSlotUI>();
         private readonly int[] _filterCounts = new int[ItemFilterRules.COUNT];
+        private readonly Vector3[] _corners = new Vector3[4];
 
         private void Awake()
         {
@@ -55,6 +74,7 @@ namespace Game.UI
             panelClickHandler.callback = (_) => HideContextMenu();
 
             _equipmentUI?.SetOwner(this);
+            ApplyCardSkin();
 
             if (_onInventoryChanged == null)
                 GameLog.Warn(TAG, "_onInventoryChanged not assigned — grid won't repaint on inventory changes");
@@ -68,6 +88,7 @@ namespace Game.UI
             _onInventoryChanged?.AddListener(HandleInventoryChanged);
             if (_filterBar != null) _filterBar.FilterChanged += HandleFilterChanged;
             UpdateGoldDisplay();
+            if (_isOpen) BorrowHud(); // re-enabled while still the open tab (OnDisable released the HUD)
         }
 
         private void OnDisable()
@@ -77,6 +98,77 @@ namespace Game.UI
             _onGoldChanged?.RemoveListener(HandleGoldChanged);
             _onInventoryChanged?.RemoveListener(HandleInventoryChanged);
             if (_filterBar != null) _filterBar.FilterChanged -= HandleFilterChanged;
+            ReleaseHud(); // a tab closed by deactivation (load, death) must not leave the HUD hidden
+        }
+
+        /// <summary>Slate look of the shared detail panel; public so the layout preview can apply it in edit mode.</summary>
+        public void ApplyCardSkin()
+        {
+            if (_detailCard != null && _detailPanelUI != null) _detailPanelUI.ApplySlateSkin(_headingFont);
+        }
+
+        private void BorrowHud()
+        {
+            if (_hud != null) _hud.AddHider(this);
+            if (_quickBarDock != null && _quickBarDockPoint != null) _quickBarDock.Dock(_quickBarDockPoint.position);
+        }
+
+        private void ReleaseHud()
+        {
+            if (_hud != null) _hud.RemoveHider(this);
+            if (_quickBarDock != null) _quickBarDock.Undock();
+        }
+
+        // Layout follow, not game-state polling: the card tracks the selected row through scrolling and repaints.
+        private void LateUpdate()
+        {
+            if (_isOpen) PlaceCard();
+        }
+
+        /// <summary>Shows / hides the detail card and puts it beside the selected row; public for the layout preview.</summary>
+        public void PlaceCard()
+        {
+            if (_detailCard == null || _detailPanelUI == null) return;
+
+            bool show = _detailPanelUI.IsShown;
+            if (_detailCard.gameObject.activeSelf != show)
+            {
+                _detailCard.gameObject.SetActive(show);
+                _cardLayoutDirty = true;
+            }
+            if (!show) return;
+
+            // LateUpdate runs before the canvas layout pass: new rows still sit at their prefab position and the
+            // card still has its previous height, so lay both out now or the card jumps for one frame.
+            if (_cardLayoutDirty)
+            {
+                _cardLayoutDirty = false;
+                if (_contentRoot is RectTransform content) LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(_detailCard);
+            }
+
+            float top = _cardEquipmentTop;
+            if (_selectedSlotUI != null && _listViewport != null)
+            {
+                float rowTop = TopOf((RectTransform)_selectedSlotUI.transform, out _);
+                float listTop = TopOf(_listViewport, out float listBottom);
+                top = ItemRowRules.CardTop(rowTop, _detailCard.rect.height, listTop, listBottom, _cardMinTop, _cardMaxBottom);
+            }
+            else
+            {
+                top = ItemRowRules.CardTop(top, _detailCard.rect.height, top, top, _cardMinTop, _cardMaxBottom);
+            }
+            _detailCard.anchoredPosition = new Vector2(_detailCard.anchoredPosition.x, -top);
+        }
+
+        /// <summary>Top (and bottom) edge of a rect in pixels down from the top of this screen's 1920×1080 root.</summary>
+        private float TopOf(RectTransform rect, out float bottom)
+        {
+            var root = (RectTransform)transform;
+            rect.GetWorldCorners(_corners); // 0 = bottom-left, 1 = top-left
+            float rootTop = root.rect.yMax;
+            bottom = rootTop - root.InverseTransformPoint(_corners[0]).y;
+            return rootTop - root.InverseTransformPoint(_corners[1]).y;
         }
 
         private void HandleGoldChanged(int newGold) => UpdateGoldDisplay();
@@ -85,10 +177,12 @@ namespace Game.UI
         {
             _isOpen = true;
             _filterBar?.ResetToAll();
+            if (_contentRoot is RectTransform content) content.anchoredPosition = Vector2.zero; // list back to the top
             RefreshSlots();
             _equipmentUI?.gameObject.SetActive(true);
             _equipmentUI?.Refresh();
             UpdateGoldDisplay();
+            BorrowHud();
             GameLog.Info(TAG, "Inventory opened");
         }
 
@@ -99,6 +193,8 @@ namespace Game.UI
             ClearSelection();
             _equipmentUI?.ClearAll();
             _equipmentUI?.gameObject.SetActive(false);
+            if (_detailCard != null) _detailCard.gameObject.SetActive(false);
+            ReleaseHud();
             GameLog.Info(TAG, "Inventory closed");
         }
 
@@ -322,11 +418,8 @@ namespace Game.UI
             // _canvas is the serialized canvas root; all context menu GOs are parented here
             var canvas = _canvas;
 
-            // Blocker — full-screen transparent overlay positioned BELOW _panelRoot so that
-            // clicks on inventory slots still reach their IPointerClickHandler.
-            // Any click on the blocker (i.e. outside the inventory panel) dismisses the menu.
-            // INVARIANT: _panelRoot must be a direct child of canvas.transform for the
-            // sibling-index placement to produce the correct z-order.
+            // Blocker — full-screen transparent overlay just above the Menus branch and below the HUD branch:
+            // any click on the menu screens dismisses the context menu, the docked quick bar stays usable.
             _contextMenuBlocker = new GameObject("ContextMenuBlocker");
             _contextMenuBlocker.transform.SetParent(canvas.transform, false);
             var blockerImg = _contextMenuBlocker.AddComponent<Image>();
@@ -336,7 +429,7 @@ namespace Game.UI
             blockerRect.anchorMin = Vector2.zero;
             blockerRect.anchorMax = Vector2.one;
             blockerRect.sizeDelta = Vector2.zero;
-            _contextMenuBlocker.transform.SetSiblingIndex(_panelRoot.transform.GetSiblingIndex());
+            _contextMenuBlocker.transform.SetSiblingIndex(BlockerSiblingIndex(canvas.transform));
             var blockerListener = _contextMenuBlocker.AddComponent<AnyButtonClickListener>();
             blockerListener.callback = (_) => HideContextMenu();
 
@@ -382,6 +475,7 @@ namespace Game.UI
         private void UpdateDetailPanel(ItemSO item, int slotIndex)
         {
             _detailPanelUI.Show(item);
+            _cardLayoutDirty = true;
             _invActions?.Bind(this, slotIndex, item, _equipmentSystem);
         }
 
@@ -421,6 +515,7 @@ namespace Game.UI
         private void ShowEquippedDetail(EquipmentSlot slot, ItemSO item)
         {
             _detailPanelUI?.Show(item);
+            _cardLayoutDirty = true;
             _invActions?.BindForEquipmentSlot(this, slot, item, _equipmentSystem);
         }
 
@@ -493,6 +588,7 @@ namespace Game.UI
                 _slotViews.Add(slotUI);
             }
             _filterBar?.SetCounts(_filterCounts);
+            _cardLayoutDirty = true;
 
             // Selection follows its item: same index if it still holds it, else the first shown slot holding it, else cleared.
             int newIndex = FindSelectedItemIndex(items);
@@ -519,6 +615,14 @@ namespace Game.UI
             // refresh action bar if any item was binded to it.
             if (!refreshActionBar) return;
             _actionBarUI?.Refresh();
+        }
+
+        /// <summary>Just above the canvas branch that holds this screen (Menus), so the HUD branch and the docked quick bar stay clickable.</summary>
+        private int BlockerSiblingIndex(Transform canvasRoot)
+        {
+            Transform branch = transform;
+            while (branch.parent != null && branch.parent != canvasRoot) branch = branch.parent;
+            return branch.parent == canvasRoot ? branch.GetSiblingIndex() + 1 : 0;
         }
 
         private int FindSelectedItemIndex(System.Collections.Generic.IReadOnlyList<InventorySlot> items)

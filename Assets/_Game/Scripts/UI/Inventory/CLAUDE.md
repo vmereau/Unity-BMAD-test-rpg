@@ -10,9 +10,10 @@
 | Script | Purpose |
 |--------|---------|
 | `InventoryUI` | Root inventory panel. Reads `InventorySystem.Items`; calls `UseItem` / `DropItem`. Spawns `ItemSlotUI` from prefab, manages context menu, selection state, and wires `EquipmentUI` + `ActionBarUI`. Implements `IScreenPanel`. Repaints on `_onInventoryChanged` / action-bar / equipment events **only while open**. Selection follows its **item** (`_selectedItem`): same index if it still holds it, else the first slot holding it, else cleared. Spawns only the slots matching `_filterBar.Active`; `_slotViews[inventoryIndex]` → its `ItemSlotUI` or null when filtered out — **never `_contentRoot.GetChild(index)`** (grid order ≠ inventory index). Selection hidden by the filter is cleared. |
-| `InventoryFilterBarUI` / `InventoryFilterTabUI` | Icon filter tabs at the top of the inventory grid panel (`InventoryFilterTab.prefab`, built from the bar's `_entries` in `Awake`). Shared hover tooltip "Weapons (3)" (slot counts pushed by `InventoryUI.RefreshSlots`), active = brass tint, empty category = dimmed icon. `ResetToAll()` on every `OnScreenOpen` (no event); `FilterChanged` → `InventoryUI` closes the context menu and repaints. |
-| `ItemFilter` / `ItemFilterRules` | Pure tab logic: `Classify` (same precedence as `ItemDetailFormatter.GetCategory` — keep the two in sync), `Matches`, `Label`, `TooltipText`. Covered by `ItemFilterRulesTests`. |
+| `InventoryFilterBarUI` / `InventoryFilterTabUI` | Type filter of the list (UX pick 12C). The bar (on `Column/FilterBar`) owns `Active`; the **TYPE column heading** (`ColumnHeader/HeadTypeFilter`) opens `Column/FilterMenu` (click catcher + panel), whose rows (`InventoryFilterTab.prefab`: label + count, bone bar on the picked one) are spawned in `Awake` from the `ItemFilter` values. A type with no slot is dimmed and ignores clicks. While a type is picked the heading shows its name in bone (`ItemFilterRules.HeaderText`) and a torch cross that clears it. `ResetToAll()` on every `OnScreenOpen` (no event, closes the menu); `FilterChanged` → `InventoryUI` closes the context menu and repaints. The chevron and cross are rotated `Image` strokes (the body font has no such glyphs). The filter glyph sprites in `Art/UI/Inventory/` are no longer used by this screen. |
+| `ItemFilter` / `ItemFilterRules` | Pure tab logic: `Classify` (same precedence as `ItemDetailFormatter.GetCategory` — keep the two in sync), `Matches`, `Label`, `HeaderText`. Covered by `ItemFilterRulesTests`. |
 | `ItemSlotUI` | Single inventory slot. Supports drag-and-drop, hover highlight, selection, stack count display. Notifies parent `InventoryUI` on click/drag events. |
+| `ItemRowUI` / `ItemRowRules` | List row of the Inventory tab (`InventoryRow.prefab`, an `ItemSlotUI` subclass: same click / drag / drop): name with "×N" and a lozenge + "quest" badge, type (the category line), unit value (no key-stat column: removed on the user's call, stats live in the detail card); selected = 6 px bone bar + `UiSlate.RowSelected` fill (hover = `Raised`). `ItemRowRules` is pure (texts + `CardTop`), covered by `ItemRowRulesTests`. Container / trade / give / cooking still use `ItemSlot.prefab`. |
 | `ItemDetailPanelUI` | Shared display-only detail panel: paints an `ItemSO` (category, stat rows, description, price) from `ItemDetailFormatter`. Call `Show(ItemSO, ItemPriceContext = Value, int quantity = 1)` / `Hide()` (quantity > 1 totals the price row). Paints only. |
 | `ItemDetailFormatter` | Pure static display logic for the panel: category line, stat rows, skill description (tome: taught skill's description + effect text), price label/value. Player-dependent rows get their state injected (`BuildStatLines(item, into, isRecipeKnown, isMealBonusClaimed)` → recipe "Status: Already known / Not learned", food "First meal: +5 Max HP" / Muted "… (gained)"; the panel passes `WorldStateManager` checks) so it stays pure. Covered by `ItemDetailFormatterTests`. |
 | `ItemStatRowUI` | One label/value stat row (`ItemStatRow.prefab`). Hides the value for tag rows (empty value). |
@@ -26,7 +27,7 @@
 | `BulkTransferRules` | Pure Shift ×10 batch-size + label rules (`BulkTransferRulesTests`) — `CONTAINER_TRADE.md` |
 | `IItemSlotContainer` | Interface `ItemSlotUI` reports to (`SelectSlot`, `ShowContextMenu`, `PrimaryAction`, `SwapSlots`) — decouples slots from their host |
 | `EquipmentUI` | Paper-doll equipment section (spec-inventory-equipment-paper-doll; UX `planning-artifacts/ux-designs/ux-…-2026-11-26/`). Owns the equipment-side selection, the valid-target highlight (grid selection via `SetHeldItem`, grid drag via `SetGridDragItem`, equipment drag = `CanSwap` targets) and the Offhand ghost; turns slot events into `EquipmentSystem` calls (`Equip(index, slot)`, `SwapEquipped`, `Unequip`). Reports selection / context-menu requests to its owner `InventoryUI` (`SetOwner` in `InventoryUI.Awake`). Slot dragged and released over `_gridDropArea` (the `InventoryPanel` rect, an `InventoryUI.prefab` override) = unequip. Repaints on `_onEquipmentChanged` and in `OnEnable`. |
-| `EquipmentSlotUI` | One 88×88 `UI_SlotWell` slot: icon, empty-well label, caption, outer ring, leader line (an `Image` under `EquipmentPanel/LeaderLines`). Paints the state `EquipmentUI` gives it (`SetState`) and forwards click / double-click (own 0.3 s timer) / right-click / drag / drop; no equip logic. Drag ghost like `ItemSlotUI` (root canvas, `raycastTarget` off, cleared in `OnDisable`). |
+| `EquipmentSlotUI` | One 88×88 `UI_SlateWell` slot: icon, empty-well label, caption, outer ring, leader line (an `Image` under `EquipmentPanel/LeaderLines`). Paints the state `EquipmentUI` gives it (`SetState`) and forwards click / double-click (own 0.3 s timer) / right-click / drag / drop; no equip logic. Drag ghost like `ItemSlotUI` (root canvas, `raycastTarget` off, cleared in `OnDisable`). |
 | `EquipmentPanelRules` | Pure paper-doll rules (`EquipmentPaperDollTests`): `IsValidTarget` (= `EquipmentRules.FitsSlot`), `IsValidSwapTarget`, `ShowsOffhandGhost`, `ActionSlot` (ghost → Weapon), `ResolveFrame` (valid-hover > valid > selected > hover), captions / empty labels. |
 | `IItemDragListener` | Optional host interface `ItemSlotUI` calls on drag begin / end (`InventoryUI` → equipment highlight). Container / trade hosts don't implement it. |
 
@@ -76,7 +77,7 @@ InventoryUI  (IScreenPanel)
   (`OnEquipmentSelected`) clears the grid one without hiding the detail; an empty-slot click clears both and the detail.
   `RefreshSlots` re-shows the equipment detail when the grid has no selection, so `HandleEquipmentSlotsChange` refreshes
   `EquipmentUI` **first** (listener order isn't fixed). An equipment selection drops when its slot's item changes.
-- Frame tints multiply `UI_SlotWell` like `ItemSlotUI` (normal 0.85, hover warm, selected brass) plus valid / valid-hover
+- Frame tints multiply `UI_SlateWell` (normal bone, hover white, selected torch; set by the equipment builder) plus valid / valid-hover
   moss tints; selected and valid also turn on the outer ring, widen the leader line to 3 px and brighten the caption.
 - Layout lives in `EquipmentPanel.prefab` / `EquipmentSlot.prefab`, built by `Editor/UI/InventoryEquipmentLayoutBuilder`
   (`Tools/UI/Build Equipment Paper Doll`, idempotent). Change positions / line ends there and rebuild; it also reverts the
@@ -101,6 +102,37 @@ InventoryUI  (IScreenPanel)
 
 ---
 
+## Slate & Bone layout (Inventory tab only)
+
+spec-inventory-slate-and-bone-proof: the first screen in the game-wide UI direction (UX decision log
+`planning-artifacts/ux-designs/ux-…-2026-12-11/`). Colours come from `Scripts/UI/UiSlate.cs`.
+
+- Built by `Editor/UI/InventorySlateLayoutBuilder` (`Tools/UI/Build Slate Inventory`, idempotent): heading font asset,
+  `InventoryRow.prefab`, the type-menu row, `Scrim` / `Column` / `DetailCard` in `InventoryUI.prefab`, the tab words, the quick-bar dock,
+  and the `UICanvas` wiring. The paper doll keeps its own builder (`Tools/UI/Build Equipment Paper Doll`), now at
+  1396,150 with no frame. Change a constant there and rebuild; don't hand-edit the prefab.
+- `Column` holds the column header (its TYPE heading is the filter), the filter's component host `FilterBar` and
+  its `FilterMenu` (last sibling), no title: the screen tabs sit above as words, `List/Viewport/Content` (`_contentRoot`,
+  a `ScrollRect`) and, under the list, the gold (where the stack count was until 2026-12-12). The shared `InventoryPanel` instance stays in the prefab, **inactive**.
+- `DetailCard` (`_detailCard`) wraps the shared `ItemDetailPanel` (reparented, root `Image` cleared). `InventoryUI`
+  shows it while the panel is active and places it in `LateUpdate` with `ItemRowRules.CardTop` (beside the selected row,
+  clamped to the list and the screen; y 150 for an equipped item). The panel's colours and heading font are applied in
+  code (`ItemDetailPanelUI.ApplySlateSkin`, called from `InventoryUI.Awake`) because hosts may only override its root.
+- While the tab is open the HUD is hidden (`HudVisibilityUI.AddHider`) and the quick bar is docked in the column
+  (`ActionBarDockUI`, at the marker `Column/QuickBarDock` so it follows the column at any screen size); both are
+  released in `OnScreenClose` and `OnDisable`. `_hud` / `_quickBarDock` are `UICanvas` overrides.
+- `EquipmentUI._gridDropArea` is `Column/List/Viewport`: an equipped item released on the list unequips; released on
+  the quick bar, the tab strip or the title it does nothing.
+- The context-menu blocker sits just above the `Menus` branch (below `Game`), so the docked quick bar stays clickable
+  while a menu is open.
+- The card is placed by `InventoryUI.PlaceCard` (from `LateUpdate`): it forces the list and card layout when rows or
+  the card content changed, because `LateUpdate` runs before the canvas layout pass. It shows the card from
+  `ItemDetailPanelUI.IsShown`, not from the panel's active state.
+- Not done yet (deferred by the spec): search, sortable columns, multi-select, junk marking, comparison lines,
+  stolen / new badges, the context menu's look.
+
+---
+
 ## Topic files
 
 | File | Read when |
@@ -111,7 +143,8 @@ InventoryUI  (IScreenPanel)
 
 ## Gotchas
 
-- `InventoryPanel.prefab` is shared with `ContainerUI` and `NPCTradeUI`. The inventory-only parts (`FilterBar`, `FilterTooltip`, `GoldFooter`, top padding 76, `header` hidden) are **overrides on the instance in `InventoryUI.prefab`** — never add them to `InventoryPanel.prefab`. `InventoryUI._goldText` → `GoldFooter`.
+- `InventoryPanel.prefab` is shared with `ContainerUI` and `NPCTradeUI`; its instance in `InventoryUI.prefab` is inactive since the slate layout (the list lives in `Column`). Never add inventory-only parts to `InventoryPanel.prefab`. `InventoryUI._goldText` → `Column/GoldValue`.
+- `ItemSlotUI.Bind` / `SetSelected` / pointer enter-exit are `virtual` for `ItemRowUI`. A subclass must not declare its own `OnDisable` (Unity would stop calling the base one, which drops the drag ghost).
 - `EquipmentSlotUI` does **not** subscribe to events — `EquipmentUI.Refresh` calls `Bind(item, ghost)` + `SetState` on each slot after `_onEquipmentChanged` fires.
 - `EquipmentPanel` starts inactive: its slots are initialized in `EquipmentUI.Awake` on the first open, so anything painted before activation is lost — `EquipmentUI.OnEnable` repaints.
 - `InventoryUI` adds an `AnyButtonClickListener` component to `_panelRoot` at runtime in `Awake` — do not add it manually in the prefab.

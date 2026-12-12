@@ -5,41 +5,32 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    /// <summary>One icon tab of <see cref="InventoryFilterBarUI"/>. View only: click / hover are forwarded to the bar.</summary>
+    /// <summary>
+    /// One row of the type menu of <see cref="InventoryFilterBarUI"/> (<c>InventoryFilterTab.prefab</c>): label and
+    /// count; the picked type carries the bone bar of a selected list row; a type with no item is dimmed and
+    /// ignores clicks. View only: the click is forwarded to the bar.
+    /// </summary>
     public class InventoryFilterTabUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         [SerializeField] private Image _backgroundImage;
-        [SerializeField] private Image _iconImage;
-        [Tooltip("Shown instead of the icon when the entry has no sprite.")]
-        [SerializeField] private TMP_Text _fallbackLabel;
-        [SerializeField] private Color _normalColor = new Color(0.85f, 0.85f, 0.85f, 1f);
-        [SerializeField] private Color _hoverColor = new Color(1f, 0.95f, 0.85f, 1f);
-        [SerializeField] private Color _activeColor = new Color(1f, 0.82f, 0.5f, 1f);
-        [Tooltip("Icon alpha when the category holds no slot.")]
-        [SerializeField, Range(0f, 1f)] private float _emptyAlpha = 0.35f;
+        [SerializeField] private TMP_Text _label;
+        [SerializeField] private TMP_Text _countText;
+        [SerializeField] private GameObject _selectedBar;
+        [Tooltip("Text alpha when the type holds no slot.")]
+        [SerializeField, Range(0f, 1f)] private float _emptyAlpha = 0.42f;
 
         public ItemFilter Filter { get; private set; }
-        public RectTransform Rect => (RectTransform)transform;
 
         private InventoryFilterBarUI _bar;
         private bool _isActive;
         private bool _isHovered;
+        private bool _isEmpty;
 
-        public void Init(InventoryFilterBarUI bar, ItemFilter filter, Sprite icon)
+        public void Init(InventoryFilterBarUI bar, ItemFilter filter)
         {
             _bar = bar;
             Filter = filter;
-            bool hasIcon = icon != null;
-            if (_iconImage != null)
-            {
-                _iconImage.sprite = icon;
-                _iconImage.gameObject.SetActive(hasIcon);
-            }
-            if (_fallbackLabel != null)
-            {
-                _fallbackLabel.text = ItemFilterRules.Label(filter);
-                _fallbackLabel.gameObject.SetActive(!hasIcon);
-            }
+            if (_label != null) _label.text = ItemFilterRules.Label(filter);
             Repaint();
         }
 
@@ -51,18 +42,25 @@ namespace Game.UI
 
         public void SetCount(int count)
         {
-            float alpha = count > 0 || Filter == ItemFilter.All ? 1f : _emptyAlpha;
-            if (_iconImage != null) _iconImage.color = new Color(1f, 1f, 1f, alpha);
-            if (_fallbackLabel != null) _fallbackLabel.alpha = alpha;
+            _isEmpty = count <= 0 && Filter != ItemFilter.All;
+            float alpha = _isEmpty ? _emptyAlpha : 1f;
+            if (_label != null) _label.alpha = alpha;
+            if (_countText != null)
+            {
+                _countText.text = count.ToString();
+                _countText.alpha = alpha;
+            }
+            Repaint();
         }
 
         private void Repaint()
         {
-            if (_backgroundImage == null) return;
-            _backgroundImage.color = _isActive ? _activeColor : _isHovered ? _hoverColor : _normalColor;
+            if (_backgroundImage != null)
+                _backgroundImage.color = _isActive ? UiSlate.RowSelected : _isHovered && !_isEmpty ? UiSlate.Raised : Color.clear;
+            if (_selectedBar != null) _selectedBar.SetActive(_isActive);
         }
 
-        // Leaving the screen never delivers OnPointerExit — drop the hover state here.
+        // Closing the menu never delivers OnPointerExit — drop the hover state here.
         private void OnDisable()
         {
             _isHovered = false;
@@ -73,19 +71,17 @@ namespace Game.UI
         {
             _isHovered = true;
             Repaint();
-            _bar?.ShowTooltip(this);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             _isHovered = false;
             Repaint();
-            _bar?.HideTooltip();
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left) return;
+            if (eventData.button != PointerEventData.InputButton.Left || _isEmpty) return;
             _bar?.Select(Filter);
         }
     }

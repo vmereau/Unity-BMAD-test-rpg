@@ -3,85 +3,84 @@ using System.Collections.Generic;
 using Game.Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.UI
 {
     /// <summary>
-    /// Row of icon tabs filtering the inventory grid by <see cref="ItemFilter"/>, with one shared hover tooltip
-    /// ("Weapons (3)"). View only: <see cref="InventoryUI"/> reads <see cref="Active"/> and pushes the counts.
+    /// Type filter of the inventory list (UX pick 12C): the TYPE column heading opens a short menu of
+    /// <see cref="ItemFilter"/> rows with counts; while a type is picked the heading names it and shows a cross
+    /// that clears it. View only: <see cref="InventoryUI"/> reads <see cref="Active"/> and pushes the counts.
     /// </summary>
     public class InventoryFilterBarUI : MonoBehaviour
     {
         private const string TAG = "[InventoryFilterBar]";
 
-        [Serializable]
-        private struct Entry
-        {
-            public ItemFilter filter;
-            public Sprite icon;
-        }
-
-        [SerializeField] private InventoryFilterTabUI _tabPrefab;
-        [SerializeField] private Transform _tabsRoot;
-        [SerializeField] private List<Entry> _entries = new List<Entry>();
-        [Tooltip("Lives under the grid panel (last sibling) so it draws over the slots. Not a raycast target.")]
-        [SerializeField] private RectTransform _tooltipRoot;
-        [SerializeField] private TMP_Text _tooltipText;
-        [SerializeField] private Vector2 _tooltipOffset = new Vector2(0f, -6f);
+        [SerializeField] private InventoryFilterTabUI _rowPrefab;
+        [Tooltip("Menu panel the rows are spawned into.")]
+        [SerializeField] private Transform _rowsRoot;
+        [Tooltip("Menu root (blocker + panel), inactive while closed.")]
+        [SerializeField] private GameObject _menuRoot;
+        [SerializeField] private Button _headerButton;
+        [SerializeField] private TMP_Text _headerText;
+        [Tooltip("Shown beside the heading while no type is picked.")]
+        [SerializeField] private GameObject _chevron;
+        [Tooltip("Cross beside the heading, shown while a type is picked; clears it.")]
+        [SerializeField] private Button _clearButton;
+        [Tooltip("Full-screen click catcher behind the menu panel.")]
+        [SerializeField] private Button _blockerButton;
 
         public ItemFilter Active { get; private set; } = ItemFilter.All;
         public event Action<ItemFilter> FilterChanged;
 
-        private readonly List<InventoryFilterTabUI> _tabs = new List<InventoryFilterTabUI>();
+        private readonly List<InventoryFilterTabUI> _rows = new List<InventoryFilterTabUI>();
         private readonly int[] _counts = new int[ItemFilterRules.COUNT];
-        private readonly Vector3[] _corners = new Vector3[4];
-        private InventoryFilterTabUI _hoveredTab;
 
         private void Awake()
         {
             BuildTabs();
-            HideTooltip();
+            if (_headerButton != null) _headerButton.onClick.AddListener(ToggleMenu);
+            if (_clearButton != null) _clearButton.onClick.AddListener(Clear);
+            if (_blockerButton != null) _blockerButton.onClick.AddListener(CloseMenu);
+            CloseMenu();
+            Repaint();
         }
 
-        private void OnDisable() => HideTooltip();
+        private void OnDisable() => CloseMenu();
 
+        // Name kept: UILayoutCapture calls it by reflection (Awake never runs in the offscreen preview).
         private void BuildTabs()
         {
-            if (_tabs.Count > 0) return; // already built
-            if (_tabPrefab == null || _tabsRoot == null)
+            if (_rows.Count > 0) return; // already built
+            if (_rowPrefab == null || _rowsRoot == null)
             {
-                GameLog.Warn(TAG, "_tabPrefab or _tabsRoot not assigned — no filter tabs");
+                GameLog.Warn(TAG, "_rowPrefab or _rowsRoot not assigned — no type filter");
                 return;
             }
-            foreach (var entry in _entries)
+            for (int i = 0; i < ItemFilterRules.COUNT; i++)
             {
-                if ((int)entry.filter < 0 || (int)entry.filter >= ItemFilterRules.COUNT)
-                {
-                    GameLog.Warn(TAG, $"Entry with invalid filter value {(int)entry.filter} skipped");
-                    continue;
-                }
-                if (entry.icon == null)
-                    GameLog.Warn(TAG, $"No icon for '{entry.filter}' — the tab shows its label");
-                var tab = Instantiate(_tabPrefab, _tabsRoot);
-                tab.name = $"Tab_{entry.filter}";
-                tab.Init(this, entry.filter, entry.icon);
-                _tabs.Add(tab);
+                var row = Instantiate(_rowPrefab, _rowsRoot);
+                row.name = $"Row_{(ItemFilter)i}";
+                row.Init(this, (ItemFilter)i);
+                row.SetCount(_counts[i]);
+                _rows.Add(row);
             }
-            RepaintTabs();
         }
 
         /// <summary>Back to All without raising <see cref="FilterChanged"/> (the caller repaints anyway).</summary>
         public void ResetToAll()
         {
             Active = ItemFilter.All;
-            RepaintTabs();
+            CloseMenu();
+            Repaint();
         }
 
         public void Select(ItemFilter filter)
         {
+            CloseMenu();
             if (filter == Active) return;
             Active = filter;
-            RepaintTabs();
+            Repaint();
             FilterChanged?.Invoke(filter);
         }
 
@@ -90,36 +89,34 @@ namespace Game.UI
         {
             if (counts == null) return;
             Array.Copy(counts, _counts, Mathf.Min(counts.Length, _counts.Length));
-            foreach (var tab in _tabs)
-                tab.SetCount(_counts[(int)tab.Filter]);
-            // The inventory can change under the cursor (action-bar hotkey, loot) — keep the open tooltip current.
-            if (_hoveredTab != null && _tooltipText != null)
-                _tooltipText.text = ItemFilterRules.TooltipText(_hoveredTab.Filter, _counts[(int)_hoveredTab.Filter]);
+            foreach (var row in _rows)
+                row.SetCount(_counts[(int)row.Filter]);
         }
 
-        public void ShowTooltip(InventoryFilterTabUI tab)
+        public void CloseMenu()
         {
-            if (_tooltipRoot == null || _tooltipText == null || tab == null) return;
-            _hoveredTab = tab;
-            _tooltipText.text = ItemFilterRules.TooltipText(tab.Filter, _counts[(int)tab.Filter]);
-            _tooltipRoot.gameObject.SetActive(true);
-            _tooltipRoot.SetAsLastSibling();
-
-            // Centred under the tab: tooltip pivot is expected at top-centre (0.5, 1).
-            tab.Rect.GetWorldCorners(_corners); // 0 = bottom-left, 3 = bottom-right
-            _tooltipRoot.position = (_corners[0] + _corners[3]) * 0.5f + (Vector3)_tooltipOffset;
+            if (_menuRoot != null) _menuRoot.SetActive(false);
         }
 
-        public void HideTooltip()
+        private void ToggleMenu()
         {
-            _hoveredTab = null;
-            if (_tooltipRoot != null) _tooltipRoot.gameObject.SetActive(false);
+            if (_menuRoot != null) _menuRoot.SetActive(!_menuRoot.activeSelf);
         }
 
-        private void RepaintTabs()
+        private void Clear() => Select(ItemFilter.All);
+
+        private void Repaint()
         {
-            foreach (var tab in _tabs)
-                tab.SetActive(tab.Filter == Active);
+            bool filtered = Active != ItemFilter.All;
+            if (_headerText != null)
+            {
+                _headerText.text = ItemFilterRules.HeaderText(Active);
+                _headerText.color = filtered ? UiSlate.Bone : UiSlate.TextSecond;
+            }
+            if (_chevron != null) _chevron.SetActive(!filtered);
+            if (_clearButton != null) _clearButton.gameObject.SetActive(filtered);
+            foreach (var row in _rows)
+                row.SetActive(row.Filter == Active);
         }
     }
 }

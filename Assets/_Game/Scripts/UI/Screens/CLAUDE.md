@@ -34,8 +34,8 @@
   `TabBar.prefab`. Inserting before an existing value shifts it — reorder both arrays in the same change. Values today:
   Inventory 0, QuestLog 1, CharacterStats 2, Skills 3, Factions 4.
 - `UICanvas` overrides each tab button's width on its `TabBar` instance (the layout group doesn't drive widths): a
-  width change must be made on the `UICanvas` instance, not only in `TabBar.prefab`. Five buttons, 200 × 100.
-- `Menus` is a **zero-size** rect: a tab root with stretch anchors needs `sizeDelta` 1920 × 1080 (as `QuestLogUI` and
+  width change must be made on the `UICanvas` instance, not only in `TabBar.prefab`. Five buttons as plain words (UX pick 11A, built by `InventorySlateLayoutBuilder`): each as wide as its word, height 54, gap 38, on a hairline. The button tints its **label** (grey, bone on hover, bone when disabled = the open tab); `UpdateTabButtonStates` shows the open tab's `ActiveBar` child. `Player.prefab` overrides the strip's `sizeDelta` on its nested `UICanvas`: the strip keeps a `ContentSizeFitter` and a left pivot so nothing depends on that size.
+- `Menus` is a **zero-size** rect at the screen centre (its children's positions are centre-relative): a tab root with stretch anchors needs `sizeDelta` 1920 × 1080 (as `QuestLogUI` and
   `FactionScreenUI` have), or its top-left-anchored panels end up around the screen centre.
 
 ---

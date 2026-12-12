@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// One paper-doll equipment slot (spec-inventory-equipment-paper-doll): a <c>UI_SlotWell</c> with the item icon, the
+    /// One paper-doll equipment slot (spec-inventory-equipment-paper-doll): a <c>UI_SlateWell</c> with the item icon, the
     /// empty-well label, a caption, an outer ring and a dashed leader line. Paints the state <see cref="EquipmentUI"/> gives it
     /// and forwards pointer / drag / drop events to it; it holds no equip logic.
     /// </summary>
@@ -24,7 +24,7 @@ namespace Game.UI
         [SerializeField] private Image _outerRing;
         [SerializeField] private Image _leaderLine;
 
-        [Header("Frame tints (multiply UI_SlotWell)")]
+        [Header("Frame tints (multiply UI_SlateWell)")]
         [SerializeField] private Color _normalColor = new Color(0.85f, 0.85f, 0.85f, 1f);
         [SerializeField] private Color _hoverColor = new Color(1f, 0.95f, 0.85f, 1f);
         [SerializeField] private Color _selectedColor = new Color(1f, 0.82f, 0.5f, 1f);

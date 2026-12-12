@@ -20,18 +20,20 @@ namespace Game.Editor
         private const string SlotPrefab = "Assets/_Game/Prefabs/UI/Equipment/EquipmentSlot.prefab";
         private const string PanelPrefab = "Assets/_Game/Prefabs/UI/Equipment/EquipmentPanel.prefab";
         private const string InventoryPrefab = "Assets/_Game/Prefabs/UI/Inventory/InventoryUI.prefab";
-        private const string SlotWellSprite = "Assets/_Game/Art/UI/Sprites/UI_SlotWell.png";
+        private const string SlotWellSprite = InventorySlateLayoutBuilder.WellSprite; // built by Tools/UI/Build Slate Inventory
         private const string SilhouetteSprite = "Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png";
         private const string DashSprite = "Assets/_Game/Art/UI/Sprites/UI_LeaderDash.png";
         private const string FrameSprite = "Assets/_Game/Art/UI/Sprites/UI_OutlineFrame.png";
         private const string FontAsset = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
 
-        // DESIGN.md colours
-        private static readonly Color Panel = Hex(0x2B2118), PanelEdge = Hex(0x4A3828), Ink = Hex(0x6B5440);
-        private static readonly Color TextMuted = Hex(0x807C74), EmptyLabel = Hex(0x4D4840);
+        // Slate & Bone (spec-inventory-slate-and-bone-proof): unframed over the world, tokens from UiSlate.
+        private static readonly Color Ink = UiSlate.WithAlpha(UiSlate.Bone, 0.56f);
+        private static readonly Color TextMuted = UiSlate.Bone, EmptyLabel = UiSlate.TextSecond;
 
-        // Panel at screen (40, 140), 496×800; everything below is panel-local, top-left, y down.
-        private static readonly Vector2 PanelPos = new Vector2(40, 140);
+        // The slot / line coordinates below were authored for a panel at screen (40, 140); AuthoredPos turns them
+        // panel-local. The panel itself now sits at PanelPos (right of the list), 496×800.
+        private static readonly Vector2 AuthoredPos = new Vector2(40, 140);
+        private static readonly Vector2 PanelPos = new Vector2(1396, 150);
         private const float SlotSize = 88f;
 
         private struct SlotSpec
@@ -57,6 +59,7 @@ namespace Game.Editor
         public static string Build()
         {
             EnsureFrameSprite();
+            InventorySlateLayoutBuilder.EnsureWellSprite();
             BuildSlotPrefab();
             BuildPanelPrefab();
             BuildInventoryInstance();
@@ -111,8 +114,8 @@ namespace Game.Editor
                 var well = root.GetComponent<Image>();
                 well.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SlotWellSprite);
                 well.type = Image.Type.Sliced;
-                well.pixelsPerUnitMultiplier = 32f; // same as ItemSlot: 4 px frame
-                well.color = new Color(0.85f, 0.85f, 0.85f, 1f);
+                well.pixelsPerUnitMultiplier = 1f; // flat well, 2 px edge tinted by the state colour
+                well.color = UiSlate.Bone;
                 well.raycastTarget = true;
 
                 var ring = Child(root.transform, "OuterRing");
@@ -136,7 +139,11 @@ namespace Game.Editor
 
                 var label = Child(root.transform, "EmptyLabel");
                 Stretch(label, 2f);
-                var labelText = Text(label, 15f, EmptyLabel, 0f); // DESIGN 0.5 px spacing overflows "OFFHAND" in this font
+                // Condensed heading face: "OFFHAND" at 18 px overflows the 84 px well in the body font.
+                var labelText = Text(label, 18f, EmptyLabel, 2f);
+                var labelFont = InventorySlateLayoutBuilder.EnsureHeadingFont(); // made here if the slate builder never ran
+                if (labelFont != null) labelText.font = labelFont;
+                labelText.enableAutoSizing = false; // never under the 18 px floor
                 labelText.text = "SLOT";
 
                 var caption = Child(root.transform, "Caption");
@@ -145,7 +152,7 @@ namespace Game.Editor
                 caption.pivot = new Vector2(0.5f, 1f);
                 caption.anchoredPosition = new Vector2(0f, -4f);
                 caption.sizeDelta = new Vector2(0f, 22f);
-                var captionText = Text(caption, 17f, TextMuted, 0f);
+                var captionText = Text(caption, 18f, TextMuted, 0f);
                 captionText.text = "Slot";
 
                 var slotUI = root.GetComponent<EquipmentSlotUI>();
@@ -155,6 +162,19 @@ namespace Game.Editor
                 so.FindProperty("_emptyLabel").objectReferenceValue = labelText;
                 so.FindProperty("_caption").objectReferenceValue = captionText;
                 so.FindProperty("_outerRing").objectReferenceValue = ringImg;
+                // State colours tint the white edge of the flat well (the centre stays near-black).
+                so.FindProperty("_normalColor").colorValue = UiSlate.Bone;
+                so.FindProperty("_hoverColor").colorValue = Color.white;
+                so.FindProperty("_selectedColor").colorValue = UiSlate.Torch;
+                so.FindProperty("_validColor").colorValue = UiSlate.Moss;
+                so.FindProperty("_validHoverColor").colorValue = Color.Lerp(UiSlate.Moss, Color.white, 0.4f);
+                so.FindProperty("_selectedRingColor").colorValue = UiSlate.Torch;
+                so.FindProperty("_validRingColor").colorValue = UiSlate.Moss;
+                so.FindProperty("_lineColor").colorValue = Ink;
+                so.FindProperty("_lineSelectedColor").colorValue = UiSlate.Torch;
+                so.FindProperty("_lineValidColor").colorValue = UiSlate.Moss;
+                so.FindProperty("_captionColor").colorValue = UiSlate.Bone;
+                so.FindProperty("_captionHighlightColor").colorValue = Color.white;
                 so.ApplyModifiedPropertiesWithoutUndo();
 
                 PrefabUtility.SaveAsPrefabAsset(root, SlotPrefab);
@@ -175,37 +195,40 @@ namespace Game.Editor
                 var rootRt = (RectTransform)root.transform;
                 TopLeft(rootRt, PanelPos, new Vector2(496, 800));
 
-                // Panel: edge colour on the root, surface inset 4 px. Not raycast: clicks fall through to the context-menu blocker.
+                // Unframed (pick 6A): the root and surface images stay but draw nothing. Not raycast: clicks fall
+                // through to the context-menu blocker.
                 var edge = Get<Image>(rootRt);
                 edge.sprite = null;
-                edge.color = PanelEdge;
+                edge.color = Color.clear;
                 edge.raycastTarget = false;
                 var surface = Child(rootRt, "Surface");
                 Stretch(surface, 4f);
                 var surfaceImg = Get<Image>(surface);
-                surfaceImg.color = Panel;
+                surfaceImg.color = Color.clear;
                 surfaceImg.raycastTarget = false;
                 surface.SetSiblingIndex(0);
 
+                // Heading above the figure, centred, in the heading font.
                 var header = Child(rootRt, "Header");
-                TopLeftLocal(header, new Vector2(32, 22), new Vector2(432, 26));
-                var headerText = Text(header, 18f, TextMuted, 11f);
-                headerText.alignment = TextAlignmentOptions.BottomLeft;
-                headerText.text = "EQUIPMENT";
+                TopLeftLocal(header, new Vector2(0, -42), new Vector2(496, 34));
+                var headerText = Text(header, 26f, UiSlate.Bone, 6f);
+                headerText.alignment = TextAlignmentOptions.Center;
+                headerText.fontStyle = FontStyles.UpperCase;
+                headerText.text = "Equipment";
                 header.SetSiblingIndex(1);
 
                 var divider = Child(rootRt, "Divider");
                 TopLeftLocal(divider, new Vector2(32, 56), new Vector2(432, 2));
                 var dividerImg = Get<Image>(divider);
-                dividerImg.color = Ink;
+                dividerImg.color = Color.clear;
                 dividerImg.raycastTarget = false;
                 divider.SetSiblingIndex(2);
 
                 var silhouette = Child(rootRt, "Silhouette");
-                TopLeftLocal(silhouette, new Vector2(158, 214) - PanelPos, new Vector2(260, 700));
+                TopLeftLocal(silhouette, new Vector2(158, 214) - AuthoredPos, new Vector2(260, 700));
                 var silImg = Get<Image>(silhouette);
                 silImg.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SilhouetteSprite);
-                silImg.color = Color.white;
+                silImg.color = new Color(0.5f, 0.5f, 0.5f, 0.9f); // dimmed: it sits over the world now
                 silImg.raycastTarget = false;
                 silhouette.SetSiblingIndex(3);
 
@@ -222,7 +245,7 @@ namespace Game.Editor
                 foreach (var spec in Slots)
                 {
                     var line = Child(lines, "Line_" + spec.Name.Substring(4));
-                    LayoutLine(line, spec.LineFrom - PanelPos, spec.LineTo - PanelPos);
+                    LayoutLine(line, spec.LineFrom - AuthoredPos, spec.LineTo - AuthoredPos);
                     var lineImg = Get<Image>(line);
                     lineImg.sprite = dash;
                     lineImg.type = Image.Type.Tiled;
@@ -231,11 +254,11 @@ namespace Game.Editor
 
                     var slotGo = EnsureSlotInstance(rootRt, spec.Name, slotAsset);
                     var slotRt = (RectTransform)slotGo.transform;
-                    TopLeftLocal(slotRt, spec.Pos - PanelPos, new Vector2(SlotSize, SlotSize));
+                    TopLeftLocal(slotRt, spec.Pos - AuthoredPos, new Vector2(SlotSize, SlotSize));
                     slotRt.SetSiblingIndex(sibling++);
                     slotRt.Find("Caption").GetComponent<TMP_Text>().text = EquipmentPanelRules.Caption(spec.Slot);
                     slotRt.Find("EmptyLabel").GetComponent<TMP_Text>().text = EquipmentPanelRules.EmptyLabel(spec.Slot);
-                    foreach (var t in slotGo.GetComponentsInChildren<TMP_Text>(true)) t.font = font;
+                    slotRt.Find("Caption").GetComponent<TMP_Text>().font = font; // the empty label keeps the slot prefab's heading face
 
                     var slotUI = slotGo.GetComponent<EquipmentSlotUI>();
                     var slotSo = new SerializedObject(slotUI);
@@ -244,7 +267,8 @@ namespace Game.Editor
 
                     eqSo.FindProperty(FieldFor(spec.Slot)).objectReferenceValue = slotUI;
                 }
-                headerText.font = font;
+                var headingFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(InventorySlateLayoutBuilder.HeadingFont);
+                headerText.font = headingFont != null ? headingFont : font;
                 eqSo.ApplyModifiedPropertiesWithoutUndo();
 
                 PrefabUtility.SaveAsPrefabAsset(root, PanelPrefab);
@@ -280,7 +304,9 @@ namespace Game.Editor
                 TopLeft(panel, PanelPos, new Vector2(496, 800));
                 var eq = panel.GetComponent<EquipmentUI>();
                 var so = new SerializedObject(eq);
-                so.FindProperty("_gridDropArea").objectReferenceValue = root.transform.Find("InventoryPanel") as RectTransform;
+                // The slate list when it exists (Tools/UI/Build Slate Inventory), else the old grid panel.
+                so.FindProperty("_gridDropArea").objectReferenceValue =
+                    (root.transform.Find("Column/List/Viewport") ?? root.transform.Find("InventoryPanel")) as RectTransform;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 // The old column's VerticalLayoutGroup left driven slot rects as overrides here: the panel prefab owns them now.
                 foreach (var rt in panel.GetComponentsInChildren<RectTransform>(true))

@@ -188,12 +188,31 @@ namespace Game.UI
             }
         }
 
+        private const string TAB_ACTIVE_BAR = "ActiveBar";
+        private Transform[] _tabActiveBars;
+
+        // Bone bar under the open screen's word (TabBar.prefab); absent on a tab without one.
+        private Transform TabActiveBar(int index)
+        {
+            if (_tabActiveBars == null)
+            {
+                _tabActiveBars = new Transform[_tabButtons.Length];
+                for (int i = 0; i < _tabButtons.Length; i++)
+                    if (_tabButtons[i] != null) _tabActiveBars[i] = _tabButtons[i].transform.Find(TAB_ACTIVE_BAR);
+            }
+            return _tabActiveBars[index];
+        }
+
         private void UpdateTabButtonStates()
         {
             for (int i = 0; i < _tabButtons.Length; i++)
             {
                 // Visual feedback: interactable=false on the active tab button
-                _tabButtons[i].interactable = !(_activeTab.HasValue && (int)_activeTab.Value == i);
+                bool active = _activeTab.HasValue && (int)_activeTab.Value == i;
+                _tabButtons[i].interactable = !active;
+                // Slate tab words: the open screen's word is bone (the button's disabled tint) over a bone bar.
+                var bar = TabActiveBar(i);
+                if (bar != null) bar.gameObject.SetActive(active);
             }
         }
 
