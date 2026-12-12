@@ -222,8 +222,8 @@ Trade, container and crafting screens (and the shared `ItemDetailPanel`):
   16–17 pt grey; aim for ≥ 18 pt and less italic body text at 1080p.
 - **Colour coding** — keep gold price `#E6C25C` and green / red stat polarity; apply green / red have / missing to the
   recipe "Requires 2/2" ingredient lines (currently plain grey) and tint the header gold amounts with the price gold.
-- **Inventory tab** — the HUD `StatusEffectBar` (y 173–213 @1080p) overlaps the inventory `GoldFooter` (y 148–178)
-  when effects are active; move one of them.
+- ~~**Inventory tab** — the HUD `StatusEffectBar` overlaps the inventory `GoldFooter`~~ Resolved 2026-12-12
+  (spec-hud-slate-and-bone): the status icons sit in `Vitals`, docked under the paper doll while the tab is open.
 - **HUD hidden under attack** (review) — world screens don't pause, so HP loss while looting / crafting is invisible
   until death. Consider closing the world screen (or re-showing the HUD) when the player takes damage.
 - **Action-bar hotkeys live behind world screens** (pre-existing) — `ActionBarSystem` hotkeys 1–6 aren't gated on
@@ -2379,12 +2379,15 @@ Friendly, so settle these before a join ships:
   struck out for a murder gets Voss's reports and "I'm with the Warden." back. Not latched (unlike the Company side):
   decide whether a struck-out Carrier may turn the tunnel in (latch on `DialogueFact_StashOwner_Ledger_Joined` if not).
 
-- **HUD feedback is unseen while the Inventory tab is open** (review, spec-inventory-slate-and-bone-proof): the tab
+- ~~**HUD feedback is unseen while the Inventory tab is open**~~ Resolved 2026-12-12 (spec-hud-slate-and-bone): the
+  banner, toasts and bark subtitles ignore the hide, and the vitals dock under the paper doll; no pause. (review,
+  spec-inventory-slate-and-bone-proof): the tab
   hides the whole `Game` group and the game does not pause, so a quest banner, a bark subtitle, the health bar or a
   status effect that fires meanwhile plays out unseen (toasts still show). Decide in the UX spec: pause, or let
   chosen HUD parts ignore the hide.
-- **World-space NPC name / health labels show through the open inventory** (play test, same spec): the world is now
-  visible behind the scrim.
+- ~~**World-space NPC name / health labels show through the open inventory**~~ Resolved 2026-12-12
+  (spec-hud-slate-and-bone): `InteractionSystem` hides every label while the cursor is unlocked. (play test, same
+  spec): the world is now visible behind the scrim.
 - **Dead overrides on the inactive `InventoryPanel` instance in `InventoryUI.prefab`** (review, same spec): padding,
   hidden `header`, `GoldFooter` from the old grid layout. Remove the instance once container / trade are redesigned.
 
@@ -2402,3 +2405,18 @@ Friendly, so settle these before a join ships:
   revisit with any resolution work.
 - **`DetailCardFollowerUI.TopOf` has no automated test** (review): only `ItemRowRules.CardTop` is covered; a row in
   either list was checked in play (container right list, trade scrolled list).
+
+## From spec-hud-slate-and-bone (2026-12-12)
+
+- **Old banner / meter sprites unused:** `UI_QuestDivider`, `UI_ReachTrack`, `UI_ReachNotch` (and their Blender scripts)
+  are no longer referenced by the HUD. Delete them once the user has judged the new look in game.
+- **`SpeechBubbleRequest.anchorHeight` is unused** now that barks are subtitles; kept so emitters and assets don't
+  change. Drop it if no world-anchored bubble comes back.
+- **Subtitles and toasts over world screens:** they ignore the HUD hide, so a bark subtitle also shows over an open
+  container / trade / crafting screen (bottom centre, ~3 s). Accepted in the spec; revisit if it covers buttons.
+- **Status icon placeholder:** `SE_WellFed` is still the amber square (older item above); the 40 px well makes it read
+  as a flat block.
+- **Game Menu, dialogue panel, death screen** still in the pre-Slate look (out of scope: Ask First).
+- **EditMode failures not caused by this spec** (seen in its run): `GoldLootTests.SuccessfulContainerTakeCreditsAndEmitsSourceItemNotification`
+  (gold 10, expected 11; `ContainerUI` take path, last changed by the two-list Slate & Bone commit 7ebb5bad) and
+  `LakeShoreTests` ×2 (`Inlet_OnlyCuts_…`, `Shore_ShapesTheBank_…`; terrain lake shore). Investigate separately.
