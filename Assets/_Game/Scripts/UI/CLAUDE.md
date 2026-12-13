@@ -12,7 +12,7 @@
 |--------|--------------|
 | `HUD/` | Health / stamina / XP bars, action bar, interaction prompt card, notification toasts |
 | `Inventory/` | Inventory grid, item detail panel + formatter, equipment, container (incl. loot) and trade screens |
-| `Crafting/` | Cooking / smithing screen (`CookingUI` Experiment / Recipes tabs, smithing = Recipes only, ingredient reference slots, recipe rows, recipe item card + `CookingRecipeActions`, inventory-grid adapter) — see `Scripts/UI/Crafting/CLAUDE.md` |
+| `Crafting/` | Cooking / smithing screen in the two-list Slate & Bone layout (`CookingUI` Experiment / Recipes words, smithing = Recipes only, three pot wells, CAN MAKE / MISSING recipe rows, card with NEEDS + quantity stepper, materials list adapter, `CraftingScreenRules`) — see `Scripts/UI/Crafting/CLAUDE.md` |
 | `Quest/` | Journal tab (J): quest column, diary page, NEW ENTRY seen counts |
 | `Skills/` | Skills tab (K): rows grouped by skill line, skill card, formatter |
 | `Factions/` | Factions tab (O): faction rows + page, pure card model (`FactionScreenModel`) also used for the stats-screen rank lines |

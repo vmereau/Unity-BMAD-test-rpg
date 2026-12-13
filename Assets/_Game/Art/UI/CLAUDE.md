@@ -54,7 +54,7 @@ the border thickness wanted in game; the import step converts it.
 
 | Sprite | Used by (prefab → `Image`) | In-game sizes | On-screen border | Image type | States |
 |--------|---------------------------|---------------|------------------|------------|--------|
-| `SlotWell` ✅ | `ActionBarSlot` background, `ItemSlot` and `EquipmentSlot` backgrounds (border 128/134 src px) | 64×64, 80×80, 88×88 | 6 (action bar, icon 52), 4 (item / equipment slot, multiplier 32) | Sliced | Tint — `_normalColor` 0.85 gray, `_hoverColor` warm (1, .95, .85), `_selectedColor` brass (1, .82, .5); optional `SlotWell_Selected` |
+| `SlotWell` ✅ | `ActionBarSlot` background (formerly `ItemSlot` and `EquipmentSlot` too) (border 128/134 src px) | 64×64, 80×80, 88×88 | 6 (action bar, icon 52), 4 (item / equipment slot, multiplier 32) | Sliced | Tint — `_normalColor` 0.85 gray, `_hoverColor` warm (1, .95, .85), `_selectedColor` brass (1, .82, .5); optional `SlotWell_Selected` |
 | `Panel` | Inventory / detail / quest / skills / stats panels, container & trade columns, dialogue band, game-menu window, confirm window | 384×800 … 1100×300 | 16 | Sliced | — |
 | `Card` | Interaction prompt card, notification toast, speech bubble | ~147×61, toast rows | 6 | Sliced | — |
 | `Button` | `Common/ActionButton` (menus, death screen, confirm, detail actions) | 420×72, 220×72, 160×80 | 8 | Sliced | Tint (`ActionButton` uses Color Tint) |
@@ -75,6 +75,7 @@ Made locally, not AI-generated (spec-inventory-equipment-paper-doll):
 | `ReachNotch` | **Unused since spec-hud-slate-and-bone** (flat 3×20 bars). Small lozenge (outline + raised core), 64×64 — one per pocket layer on the track | Same script. Simple `Image` + `preserveAspect` 16×16, tinted brass / torch / dried blood |
 | `QuestBackdrop` | Soft dark elliptical alpha gradient behind the banner texts, 1024×256 | Same script (numpy). Simple `Image`, white tint |
 | `SlateWell` | 16×16, 2 px white edge around a near-black centre (Slate & Bone flat well) | Created by `InventorySlateLayoutBuilder.EnsureWellSprite`; Sliced, Point, no mipmaps. The `Image` tint colours the edge (bone / torch / moss), the centre stays dark. Used by the paper-doll slots, list icon wells, filter lozenges and the inventory detail buttons |
+| `SlateWellDashed` | 16×16, 2 px white edge in 4 px dashes, clear centre | Created by `CraftingSlateLayoutBuilder.EnsureDashedWellSprite`; border 4, `Image` **Tiled**, Point, no mipmaps, tinted bone at 45 % alpha: the edge of an empty crafting-pot well (22A) |
 | `OutlineFrame` | 9×9 white, border 3 | Created by `InventoryEquipmentLayoutBuilder`; Sliced with `fillCenter` off = the 3 px outer ring of a selected / valid equipment slot |
 
 Not 9-slice sprites — **filter glyph icons** `Inventory/UI_Filter_<Name>.png` (inventory filter tabs): own
@@ -103,7 +104,7 @@ Both are built by `SlateFonts` (`Editor/UI/`), whose `Tools/UI/Apply Slate Body 
 the body face in the Slate & Bone prefabs and `UICanvas` subtrees (idempotent; the builders' body constant points to
 it). A shared prefab that non-Slate screens also use (`Common/ActionButton`) stays on Liberation; its instances inside
 Slate prefabs carry the body font as an override. A new Slate prefab with body text goes into `SlateFonts.ScopePrefabs`.
-Screens not yet reskinned (crafting, Esc menu, death, confirm, sleep, loading) keep
+Screens not yet reskinned (Esc menu, death, confirm, sleep, loading) keep
 `LiberationSans SDF`, still the TMP default font. No face has ❖ ◆ ◊ ▲ ● ✕ ✓: draw such marks as a rotated `Image`,
 not as text.
 
@@ -177,7 +178,7 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 3. **`Image`:** assign the sprite, set the type from the catalog. The importer scales pixels-per-unit with
    the downscale (100 → 25 at 256), so on-screen border = **source border ÷ `pixelsPerUnitMultiplier`** →
    multiplier = `source border / on-screen border` (`SlotWell`: 128 / 6 = 21.33 in `ActionBarSlot`,
-   128 / 4 = 32 in `ItemSlot`).
+   128 / 4 = 32 in the retired `ItemSlot`).
 4. **States:** keep the existing tint (`Image.color`, Button Color Tint). Tints **multiply** the sprite, so
    the old near-black placeholder colors (`_normalColor` ≈ 0.15–0.2 gray) hide it — set normal to ~0.85 gray
    (leaves room for a brighter hover) and use warm / brass tints for hover / selected, both on the script
@@ -192,8 +193,7 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 - `UILayoutCapture.Measure("<Screen>", depth)` — the screen's rects at 1920×1080 (x,y top-left, w×h, grid
   cells, font sizes). Use it to refresh `UI_METRICS.md` and to read the in-game size of an element.
 - `UILayoutCapture.Capture("<Screen>")` — renders the screen of `UICanvas.prefab` offscreen (edit mode, no
-  scene change) to `Previews/UI_<Screen>_Preview.png`; empty item grids get `ItemSlot` placeholders,
-  runtime-toggled panels are shown, every `Image` rect is outlined. A **preview of the implemented UI**, not
+  scene change) to `Previews/UI_<Screen>_Preview.png`; runtime-toggled panels are shown, every `Image` rect is outlined. A **preview of the implemented UI**, not
   a generation input.
 - `UILayoutCapture.Capture(screen, width, height, textScale, hudScale)` — the same at a resolution (the canvas's
   `CanvasScaler` factor) and a text size / HUD scale, to `Temp/UiScaleCaptures/UI_<Screen>_<w>x<h>_t<pct>_h<pct>.png`.
@@ -204,7 +204,8 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   `Temp/UiScaleCaptures/matrix.txt` and a 4K 200 % capture per screen. Must report 0 issues. It takes ~2 min: over MCP
   the call can drop while Unity keeps running — wait for `matrix.txt`.
 - Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Glossary` (every person met, Aldric Sorn's page), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
-  tab, item card without its runtime-hidden price row), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen`,
+  view: real cooking recipes, first one picked, its materials "in use", NEEDS + stepper), `CraftingExperiment` (two
+  ingredients in the pot, the bread row picked with "Add to the pot"), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen`,
   `ConfirmDialog`, `Loading` (`UILayoutCapture.Screens` — update it when the
   hierarchy changes). Menu: `Tools/UI/Capture All Layout Previews`. MCP: `execute_code` →
   `return Game.Editor.UILayoutCapture.Capture("Inventory");`.

@@ -29,7 +29,7 @@ UICanvas                 (Canvas + CanvasScaler 1920×1080 Expand + GraphicRayca
 │   ├── Vitals           (CanvasGroup + HudDockUI, bottom-left 340×113 → StatusEffectBar / HealthBar (Fill + PendingFill) / StaminaBar / ExperienceBar; the Inventory tab docks it under the paper doll)
 │   └── NotificationContainer (own Canvas, sort 50; CanvasGroup ignoreParentGroups; toast cards, right edge under the clock)
     Layout and skins: Tools/UI/Build Slate HUD (Editor/UI/HudSlateLayoutBuilder) — re-run it, don't hand-edit (Scripts/UI/HUD/CLAUDE.md)
-├── CookingUI / NPCTradeUI / ContainerUI   (nested prefabs, inactive by default, AFTER Game so they win over the HUD; each root has HideHudWhileOpen → Game; CookingUI._playerInventory and ContainerUI._goldSystem are Player.prefab overrides. NPCTradeUI / ContainerUI roots are full screen, built by Tools/UI/Build Slate Two-List Screens)
+├── CookingUI / NPCTradeUI / ContainerUI   (nested prefabs, inactive by default, AFTER Game so they win over the HUD; each root has HideHudWhileOpen → Game; CookingUI._playerInventory and ContainerUI._goldSystem are Player.prefab overrides. NPCTradeUI / ContainerUI roots are full screen, built by Tools/UI/Build Slate Two-List Screens; the CookingUI root is full screen too, built by Tools/UI/Build Slate Crafting)
 ├── DialoguePanel        (nested Prefabs/UI/Dialogue/DialoguePanel.prefab)
 ├── GiveItemUI           (nested Prefabs/UI/Give/GiveItemUI.prefab, inactive — AFTER DialoguePanel so it covers it; HideHudWhileOpen → Game is a Player.prefab override; full screen, slate layout from the same builder)
 ├── GameMenu             (GameMenuUI, always active) → Panel (toggled) → Window → MainButtons / SaveSlotList (nested Prefabs/UI/SaveSlotList.prefab) / OptionsUI / BackButton
