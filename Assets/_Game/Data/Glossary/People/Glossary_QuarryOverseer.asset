@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_QuarryOverseer
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Overseer Dace
+  _group: The Company
+  _role: overseer of the quarry
+  _npc: {fileID: 11400000, guid: 1262fcbea5fb0a947aa274f23dfd73e9, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He runs the quarry for the Company. He was a mason once, and he still looks at the stone before he looks at you.
+  _laterNote: His men opened the crack in the south face, then the Company put a door on it. He calls it Company business and says nothing more.
+  _laterNoteFact: {fileID: 11400000, guid: ca5e108bd56096c4999f3564d71bd81d, type: 2}
+  _appearsIn:
+  - {fileID: 11400000, guid: 91f8069d228f06f4caa6cedbc6c1dcf5, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

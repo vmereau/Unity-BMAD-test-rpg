@@ -1,16 +1,17 @@
 using Game.Core;
 using Game.Factions;
 using Game.Player;
+using Game.Quest;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace Game.UI
 {
-    public enum ScreenTab { Inventory = 0, QuestLog = 1, CharacterStats = 2, Skills = 3, Factions = 4 }
+    public enum ScreenTab { Inventory = 0, QuestLog = 1, CharacterStats = 2, Skills = 3, Factions = 4, Glossary = 5 }
 
     /// <summary>
-    /// Opens / closes the character tabs (I / J / P / K / O, tab buttons) and routes Esc:
+    /// Opens / closes the character tabs (I / J / G / P / K / O, tab buttons) and routes Esc:
     /// open tab → close it; Game Menu open → <see cref="GameMenuUI.HandleBack"/>; plain gameplay → open the Game Menu.
     /// "Plain gameplay" is sampled in LateUpdate (previous frame), so the Esc press that closes a dialogue /
     /// container / trade window (whose own Cancel handlers re-lock the cursor this frame) never also opens the menu.
@@ -54,6 +55,7 @@ namespace Game.UI
             _input.Player.QuestLogToggle.performed += HandleQuestLogToggle;
             _input.Player.SkillsToggle.performed += HandleSkillsToggle;
             _input.Player.FactionsToggle.performed += HandleFactionsToggle;
+            _input.Player.GlossaryToggle.performed += HandleGlossaryToggle;
             _input.UI.Cancel.performed += HandleCancel;
             WireTabButtons();
             _onLoadStarted?.AddListener(HandleLoadStarted);
@@ -69,6 +71,7 @@ namespace Game.UI
             _input.Player.QuestLogToggle.performed -= HandleQuestLogToggle;
             _input.Player.SkillsToggle.performed -= HandleSkillsToggle;
             _input.Player.FactionsToggle.performed -= HandleFactionsToggle;
+            _input.Player.GlossaryToggle.performed -= HandleGlossaryToggle;
             _input.UI.Cancel.performed -= HandleCancel;
             _input.Player.Disable();
             _input.UI.Disable();
@@ -164,6 +167,21 @@ namespace Game.UI
             else panel.Select(faction);
         }
 
+        /// <summary>
+        /// Opens the Journal on <paramref name="quest"/> (a Glossary page's "Appears in" line, spec-glossary-tab), switching
+        /// its word to the one that lists the quest. Refused like <see cref="OpenTab"/>.
+        /// </summary>
+        public void OpenJournal(QuestSO quest)
+        {
+            if (!OpenTab(ScreenTab.QuestLog)) return;
+            int idx = (int)ScreenTab.QuestLog;
+            var panel = _tabPanelRoots != null && idx < _tabPanelRoots.Length && _tabPanelRoots[idx] != null
+                ? _tabPanelRoots[idx].GetComponent<QuestLogUI>()
+                : null;
+            if (panel == null) GameLog.Warn(TAG, "No QuestLogUI on the Journal tab root — no quest shown");
+            else panel.ShowQuest(quest);
+        }
+
         public void CloseAll()
         {
             if (!_activeTab.HasValue) return;
@@ -254,6 +272,14 @@ namespace Game.UI
                 CloseAll();
             else
                 OpenTab(ScreenTab.Factions);
+        }
+
+        private void HandleGlossaryToggle(InputAction.CallbackContext ctx)
+        {
+            if (_activeTab == ScreenTab.Glossary)
+                CloseAll();
+            else
+                OpenTab(ScreenTab.Glossary);
         }
 
         private void HandleCancel(InputAction.CallbackContext ctx)

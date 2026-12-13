@@ -27,6 +27,12 @@ namespace Game.NPC
 
         public KilledFact KilledFact => _killedFact;
 
+        [Tooltip("Set the first time a conversation with this NPC opens (NPCPresence); lists the NPC in the Glossary " +
+                 "(spec-glossary-tab). WorldFact_Met_{NpcFolder}, created by Tools/Glossary/Refresh Glossary.")]
+        [SerializeField] private WorldFact _metFact;
+
+        public WorldFact MetFact => _metFact;
+
         [Header("Appearance")]
         [Tooltip("Face of this NPC (NpcHeadAppearance swaps the Head SMR at spawn). Empty = the base-hero head.")]
         [SerializeField] private HeadAppearanceSO _head;

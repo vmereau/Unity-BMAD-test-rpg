@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_GangHouse
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 1
+  _displayName: Gang house
+  _group: The camp
+  _role: 
+  _npc: {fileID: 0}
+  _foundFact: {fileID: 11400000, guid: 9e7c583245d10ec4eba5d0bfbd7bd78e, type: 2}
+  _introducedBy: []
+  _note: The gang's lodge on the lake shore, raised on rubble, with its own deck and pier. Nobody goes in without being asked.
+  _laterNote: 
+  _laterNoteFact: {fileID: 0}
+  _appearsIn: []
+  _isTrainer: 0
+  _isTrader: 0

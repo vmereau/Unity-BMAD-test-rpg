@@ -70,6 +70,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 630181b458fd65b41a011364d934e01e, type: 2}
   - {fileID: 11400000, guid: e6a35caa4418a9d4b92372c9fcfda3c9, type: 2}
   _killedFact: {fileID: 11400000, guid: 35c8370b8d9b2954fa9dae179d541021, type: 2}
+  _metFact: {fileID: 11400000, guid: f4205f19fdaa36d44bffbc6b404649fd, type: 2}
   _head: {fileID: 11400000, guid: 6846c7c9c8e1d944a9bbc616d31f545f, type: 2}
   _skinTone: {fileID: 11400000, guid: 757a3676542f40b44a7b7a066980daf0, type: 2}
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
@@ -77,6 +78,8 @@ MonoBehaviour:
   _relationshipConditions:
   - {fileID: 11400000, guid: fd03526f28e9bdc42adce7684f3636ac, type: 2}
   - {fileID: 11400000, guid: af6aba729f8d36a4ba040005ebcff2cb, type: 2}
+  _serviceFaction: {fileID: 0}
+  _brushOffBarks: {fileID: 0}
   _startingEquipment: []
   _xpOnKnockout: 25
   _canBeExecuted: 1

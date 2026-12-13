@@ -64,6 +64,13 @@ Every `NPC_<Name>.asset` also references its own `KilledFact` in `_killedFact` â
 NPC's `PersistentID` (`PersistentID.Awake` warns on a mismatch). Objects owned by the NPC (`Ownership`) become free to
 take once that fact is set; a missing fact keeps them owned forever.
 
+`NPCEntity._metFact` (`WorldFact_Met_{Folder}` in `<Npc>/Facts/`) is set by `NPCPresence` the first time the NPC's
+dialogue really opens; the Glossary lists the person from then on. Each named NPC of the cast has a Glossary entry
+(combat-only NPCs and nameless guards have none)
+(`Data/Glossary/People/Glossary_<Folder>.asset`: group, role, a note in the hero's voice, an optional later note with its
+fact). After adding an NPC, or changing its quests or its teach / shop topics, run `Tools/Glossary/Refresh Glossary`
+(creates the met fact, bakes "Appears in" and the TRAINER / TRADER words): `Scripts/UI/Glossary/CLAUDE.md`.
+
 `NPCEntity.memories` is **auto-synced** from `<NPCName>/Memories/**` by `NPCMemoriesAutoSync`
 (menu fallback `Game/Dev/Sync All NPC Memories`) â€” never edit the list by hand; a memory saved
 elsewhere belongs to no NPC (Quest Explorer V16). The auto-sync doesn't reliably fire for memories created

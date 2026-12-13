@@ -44,6 +44,7 @@ namespace Game.Editor
             { "HUD", new ScreenDef { Roots = new[] { "Game" }, Flat = true } },
             { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/Column/FilterMenu" }, Flat = true } },
             { "Journal", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestListPanel/EmptyLine" }, Flat = true } },
+            { "Glossary", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/GlossaryUI" }, Hidden = new[] { "Menus/GlossaryUI/GlossaryColumn/EmptyLine" }, Flat = true } },
             { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" } } },
             { "Skills", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/SkillsUI" } } },
             { "Factions", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/FactionScreenUI" } } },
@@ -168,6 +169,7 @@ namespace Game.Editor
             FillHudFeedback(root.transform);
             FillDialogue(root.transform);
             FillJournal(root.transform);
+            FillGlossary(root.transform);
             BuildFilterTabs(root.transform);
 
             ApplyScales(root.transform, textScale, hudScale);
@@ -245,6 +247,7 @@ namespace Game.Editor
             }
             FitDialogueList(root);
             TrimToasts(root);
+            foreach (var page in root.GetComponentsInChildren<Game.UI.GlossaryPageUI>(false)) page.FitHeight();
             // ScrollRect clamps in LateUpdate, which never runs here: a list taller than its viewport starts at the top.
             foreach (var scroll in root.GetComponentsInChildren<ScrollRect>(false)) scroll.verticalNormalizedPosition = 1f;
         }
@@ -646,6 +649,61 @@ namespace Game.Editor
             SetText(pageSo, "_paragraphsText", string.Join("\n", paragraphs));
             if (pageSo.FindProperty("_nextBlock").objectReferenceValue is GameObject next) next.SetActive(true);
             SetText(pageSo, "_nextLeadText", quest.steps[2].description);
+        }
+
+        /// <summary>
+        /// Glossary (spec-glossary-tab, 16B): every person of the catalog as met (no one dead, no later note), grouped under
+        /// the three headings, with Aldric Sorn picked and his page shown with every baked quest in Appears in.
+        /// </summary>
+        private static void FillGlossary(Transform root)
+        {
+            var glossary = root.GetComponentInChildren<Game.UI.GlossaryUI>(false);
+            if (glossary == null) return;
+            var so = new SerializedObject(glossary);
+            var catalog = so.FindProperty("_catalog").objectReferenceValue as Game.Glossary.GlossaryCatalogSO;
+            var content = so.FindProperty("_contentRoot").objectReferenceValue as Transform;
+            var rowPrefab = so.FindProperty("_rowPrefab").objectReferenceValue as Game.UI.GlossaryRowUI;
+            var headingPrefab = so.FindProperty("_headingPrefab").objectReferenceValue as GameObject;
+            var page = so.FindProperty("_page").objectReferenceValue as Game.UI.GlossaryPageUI;
+            if (catalog == null || content == null || rowPrefab == null || headingPrefab == null || page == null) return;
+
+            foreach (var (word, isOpen) in new[] { ("_wordPeople", true), ("_wordPlaces", false) })
+            {
+                if (!(so.FindProperty(word).objectReferenceValue is UnityEngine.UI.Button button)) continue;
+                button.interactable = !isOpen;
+                var bar = button.transform.Find("ActiveBar");
+                if (bar != null) bar.gameObject.SetActive(isOpen);
+            }
+            if (root.Find("Menus/TabBar") is Transform strip)
+                foreach (var tab in strip.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+                {
+                    bool isOpen = tab.name == "TabButton_Glossary";
+                    tab.interactable = !isOpen;
+                    var bar = tab.transform.Find("ActiveBar");
+                    if (bar != null) bar.gameObject.SetActive(isOpen);
+                }
+
+            Func<Game.Core.Fact, bool> getFact = f => f != null &&
+                (f.name.StartsWith("WorldFact_Met_", StringComparison.Ordinal) || f.name == "WorldFact_Arrival_Done");
+            var groups = new List<Game.UI.GlossaryGroup>();
+            Game.UI.GlossaryModel.Groups(catalog.People, getFact, groups);
+            Game.Glossary.GlossaryEntrySO picked = null;
+            foreach (var group in groups)
+            {
+                var heading = UnityEngine.Object.Instantiate(headingPrefab, content);
+                var label = heading.GetComponentInChildren<TMP_Text>(true);
+                if (label != null) label.text = group.Heading;
+                foreach (var entry in group.Entries)
+                {
+                    var row = UnityEngine.Object.Instantiate(rowPrefab, content);
+                    row.Bind(entry, Game.UI.GlossaryModel.RowWord(false, entry.IsTrainer, entry.IsTrader), null);
+                    bool isPicked = entry.DisplayName == "Aldric Sorn";
+                    row.SetSelected(isPicked);
+                    if (isPicked) picked = entry;
+                }
+            }
+            if (picked == null) { Debug.LogWarning("[UILayoutCapture] Aldric Sorn not in the glossary catalog: no page"); return; }
+            page.Show(picked, getFact, _ => true, null);
         }
 
         private static void SetText(SerializedObject so, string field, string value)

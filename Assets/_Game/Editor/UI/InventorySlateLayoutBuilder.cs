@@ -46,8 +46,15 @@ namespace Game.Editor
         /// <summary>Greyed words of screens that do not exist yet: no Button, no ScreenTab. Placed after the named tab.</summary>
         private static readonly (string name, string label, string after)[] GreyedTabWords =
         {
-            ("TabWord_Glossary", "Glossary", "TabButton_QuestLog"),
             ("TabWord_Map", "Map", "TabButton_Factions"),
+        };
+        /// <summary>
+        /// Tab buttons made by cloning <c>TabButton_QuestLog</c> (screens added after the strip was first built), placed
+        /// after the named word. GLOSSARY (spec-glossary-tab) replaced its greyed word <c>TabWord_Glossary</c>.
+        /// </summary>
+        private static readonly (string name, string label, string after, string replaces)[] ClonedTabButtons =
+        {
+            ("TabButton_Glossary", "Glossary", "TabButton_QuestLog", "TabWord_Glossary"),
         };
         private const float MenuW = 260f, MenuRowH = 38f;
         internal const float Body = 18f;
@@ -627,6 +634,25 @@ namespace Game.Editor
                 if (journalLabel != null) journalLabel.text = "Journal";
                 else Debug.LogWarning("[InventorySlateLayoutBuilder] TabButton_QuestLog not found in TabBar.prefab");
 
+                foreach (var (name, label, after, replaces) in ClonedTabButtons)
+                {
+                    var template = rt.Find("TabButton_QuestLog");
+                    var clone = rt.Find(name);
+                    if (clone == null && template != null)
+                    {
+                        clone = UnityEngine.Object.Instantiate(template.gameObject, rt).transform;
+                        clone.name = name;
+                    }
+                    // The greyed word goes only once its button exists, so a missing template never loses the word.
+                    if (clone == null) { Debug.LogWarning($"[InventorySlateLayoutBuilder] TabButton_QuestLog not found: no {name}"); continue; }
+                    var old = rt.Find(replaces);
+                    if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+                    var cloneLabel = clone.GetComponentInChildren<TMP_Text>(true);
+                    if (cloneLabel != null) cloneLabel.text = label;
+                    var anchor = rt.Find(after);
+                    if (anchor != null) clone.SetSiblingIndex(anchor.GetSiblingIndex() + 1);
+                }
+
                 foreach (var button in root.GetComponentsInChildren<Button>(true))
                 {
                     var image = button.GetComponent<Image>();
@@ -669,7 +695,7 @@ namespace Game.Editor
                     bar.gameObject.SetActive(false);
                 }
 
-                // GLOSSARY and MAP: greyed words that do nothing until their screens exist.
+                // MAP: a greyed word that does nothing until its screen exists.
                 foreach (var (name, label, after) in GreyedTabWords)
                 {
                     var word = Child(rt, name);

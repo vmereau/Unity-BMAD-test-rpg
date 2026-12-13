@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_GangDoorman
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Ketch
+  _group: Brann's Crew
+  _role: Brann's doorman
+  _npc: {fileID: 11400000, guid: eaa002852c6c4fe9918fb77b1e016401, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: A big man who stands on the gang house deck and doesn't ask why. Brann put him there.
+  _laterNote: He keeps the hidden door behind the nets, the one that leads down to the tunnel.
+  _laterNoteFact: {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}
+  _appearsIn:
+  - {fileID: 11400000, guid: 2254fa05d76ef664e9a5d8a4ca0d0c23, type: 2}
+  - {fileID: 11400000, guid: 4eb8c22c35d337d4ca2a3967d2a1ed4c, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

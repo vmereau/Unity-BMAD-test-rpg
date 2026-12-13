@@ -240,7 +240,7 @@ namespace Game.Editor
         }
 
         /// <summary>One sub-word: a clear button sized by its label (tinted grey / bone on hover / bone when open) + ActiveBar.</summary>
-        private static (Button, TMP_Text) Word(RectTransform parent, string name, string label, TMP_FontAsset heading)
+        internal static (Button, TMP_Text) Word(RectTransform parent, string name, string label, TMP_FontAsset heading)
         {
             var rt = B.Child(parent, name);
             var image = B.Get<Image>(rt);
@@ -392,14 +392,14 @@ namespace Game.Editor
             if (t != null) Object.DestroyImmediate(t.gameObject);
         }
 
-        private static void Gap(RectTransform parent, string name, float height)
+        internal static void Gap(RectTransform parent, string name, float height)
         {
             var rt = B.Child(parent, name);
             var layout = B.Get<LayoutElement>(rt);
             layout.minHeight = layout.preferredHeight = height;
         }
 
-        private static TMP_Text BodyText(RectTransform rt, TMP_FontAsset font, float size, Color color, TextAlignmentOptions align)
+        internal static TMP_Text BodyText(RectTransform rt, TMP_FontAsset font, float size, Color color, TextAlignmentOptions align)
         {
             var text = B.Get<TextMeshProUGUI>(rt);
             text.font = font;
@@ -416,7 +416,7 @@ namespace Game.Editor
             return text;
         }
 
-        private static TMP_Text HeadingText(RectTransform rt, TMP_FontAsset font, float size, Color color, TextAlignmentOptions align)
+        internal static TMP_Text HeadingText(RectTransform rt, TMP_FontAsset font, float size, Color color, TextAlignmentOptions align)
         {
             var text = B.Get<TextMeshProUGUI>(rt);
             text.font = font;

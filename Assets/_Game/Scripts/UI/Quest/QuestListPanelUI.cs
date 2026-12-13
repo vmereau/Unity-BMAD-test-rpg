@@ -82,6 +82,29 @@ namespace Game.UI
             ApplySelection();
         }
 
+        /// <summary>
+        /// Switches to the word that lists <paramref name="quest"/> and selects it. A quest no word lists (not started) is
+        /// ignored with a warning.
+        /// </summary>
+        public void Reveal(QuestSO quest)
+        {
+            if (quest == null) return;
+            QuestTab? tab = IsInTab(quest, QuestTab.Started) ? QuestTab.Started
+                : IsInTab(quest, QuestTab.Completed) ? QuestTab.Completed
+                : IsInTab(quest, QuestTab.Failed) ? QuestTab.Failed
+                : (QuestTab?)null;
+            // Not listed (taken out of _allQuests, a stale Glossary bake): Select would ignore it and the word's first quest
+            // would show instead, so stop with a warning.
+            if (tab == null || _allQuests == null || !_allQuests.Contains(quest))
+            {
+                GameLog.Warn(TAG, $"Reveal: '{quest.name}' is not in the journal.");
+                return;
+            }
+            if (tab.Value != _activeTab) SwitchTab(tab.Value);
+            Select(quest);
+            if (_selected != quest) GameLog.Warn(TAG, $"Reveal: '{quest.name}' has no row in the journal.");
+        }
+
         private void SwitchTab(QuestTab tab)
         {
             _activeTab = tab;

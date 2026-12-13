@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_FieldHand
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Pim
+  _group: The camp
+  _role: field hand
+  _npc: {fileID: 11400000, guid: 7794240492f12714cb767070d86da62c, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He came in on a debt cart and works the farm strips because he was too slight for the quarry. Easy to overlook.
+  _laterNote: I gave Pell his name for Venn's sacks. He'll pay for what he didn't do.
+  _laterNoteFact: {fileID: 11400000, guid: cae7dd430b7513a4cb9f63344d8049ff, type: 2}
+  _appearsIn:
+  - {fileID: 11400000, guid: a17d292038ce07447aa24379d7fc89f9, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

@@ -67,6 +67,15 @@ the tunnel's gang half from the leg under the gateway to the landing; legal for 
 are child boxes rebuilt by `Tools/World/Place Warehouse Cellar`. Guards' waypoints live under `NpcPatrolRoutes/<NPC>`; routine spots under `NpcRoutineSpots`.
 Keep all three out of `Area1_Blockout` (tool-rebuilt).
 
+### GlossaryPlaces (spec-glossary-tab)
+
+Hand-owned root: one `Found_<Place>` per Glossary place (`WorldFactTrigger` → `WorldFact_Found_<Place>`, poll 0.5 s,
+child `Shape` box on Ignore Raycast), placed at its `docs/World/Areas/area-001/spatial.json` point on the terrain:
+ground − 4 m to ground + 12 m, landmarks up to their height + 6 (the fort tower, the Tooth); `Found_WretchesPerch` only
+around the perch (y 4–10) so the shelves below don't count. Two moved off their point: `Found_Lake` stands on the shore
+east of the fight pit (67, 30; the lake point is mid-water) and the boxes are wide for open places (quarry 50 m, lake
+shore 14 × 24, hut 6). A moved site: move its trigger with it. Not on Core, no save data of its own (the fact is saved).
+
 ---
 
 ## Camp edge

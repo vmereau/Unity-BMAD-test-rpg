@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_LeadHunter
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Corvin Ash
+  _group: The Company
+  _role: lead hunter
+  _npc: {fileID: 11400000, guid: 8aeb354f0bbf66843bed6e65444aa319, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He runs the hunting camp and keeps the Company in meat, so the Company mostly leaves him alone. He likes it that way.
+  _laterNote: Something takes his snares, stakes and all, and leaves no tracks he knows. It bothers him more than he lets on.
+  _laterNoteFact: {fileID: 11400000, guid: 056808f2671bc034eb4fa16d3b247f7e, type: 2}
+  _appearsIn:
+  - {fileID: 11400000, guid: 91f8069d228f06f4caa6cedbc6c1dcf5, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

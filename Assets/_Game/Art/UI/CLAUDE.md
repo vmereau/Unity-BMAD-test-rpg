@@ -203,7 +203,7 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   Matrix`) runs every screen × 100 / 140 / 200 % × 1280×720 / 2560×1440 / 3840×2160 (HUD × 75 / 100 / 150 %), writes
   `Temp/UiScaleCaptures/matrix.txt` and a 4K 200 % capture per screen. Must report 0 issues. It takes ~2 min: over MCP
   the call can drop while Unity keeps running — wait for `matrix.txt`.
-- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
+- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Glossary` (every person met, Aldric Sorn's page), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
   tab, item card without its runtime-hidden price row), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen`,
   `ConfirmDialog`, `Loading` (`UILayoutCapture.Screens` — update it when the
   hierarchy changes). Menu: `Tools/UI/Capture All Layout Previews`. MCP: `execute_code` →
@@ -220,4 +220,4 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 - **Stat polarity colors** (`StatPolarity`) and the **illegal (theft) prompt red** are text tints — use the
   palette's muted green / dried-blood red, never saturated.
 - Tab strip words: **Inventory · Journal · Glossary · Stats · Skills · Factions · Map** (keys I · J · G · P · K · O · M;
-  Glossary and Map greyed until their screens exist).
+  Map greyed until its screen exists).

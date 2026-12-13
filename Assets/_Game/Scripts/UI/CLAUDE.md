@@ -1,7 +1,7 @@
 # CLAUDE.md — Assets/_Game/Scripts/UI
 
 > Loaded when Claude accesses files in this folder. Project rules shared by all UI scripts.
-> Sub-folder CLAUDE.md files (`HUD/`, `Inventory/`, `Crafting/`, `Quest/`, `Skills/`, `Factions/`, `Dialogue/`, `Screens/`) cover
+> Sub-folder CLAUDE.md files (`HUD/`, `Inventory/`, `Crafting/`, `Quest/`, `Skills/`, `Factions/`, `Glossary/`, `Dialogue/`, `Screens/`) cover
 > each UI subsystem; the `UICanvas` hierarchy is in `Prefabs/UI/CLAUDE.md`.
 
 ---
@@ -16,6 +16,7 @@
 | `Quest/` | Journal tab (J): quest column, diary page, NEW ENTRY seen counts |
 | `Skills/` | Skills tab: skill list, skill detail panel + formatter |
 | `Factions/` | Factions tab (O): faction list + details, pure card model (`FactionScreenModel`) also used for the stats-screen rank lines |
+| `Glossary/` | Glossary tab (G): People · Places in the hero's voice, rows under group headings, page with "Appears in" quest links (`GlossaryModel` rules) |
 | `Dialogue/` | NPC dialogue panel, topic / choice display, keyboard shortcuts |
 | `Screens/` | `UIScreenManager`, `IScreenPanel` contract, character stats, Game Menu (save / load / options), death screen, loading overlay |
 

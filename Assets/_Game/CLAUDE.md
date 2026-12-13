@@ -33,8 +33,8 @@ If you only edit `.inputactions`, the runtime `FindAction("Block", throwIfNotFou
 
 - **Player:** Move, Look, Attack, Interact, Crouch (C — sneak toggle, `PlayerSneak`), Jump, Previous, Next,
   Sprint, Block, Dodge, InventoryToggle, LockOn, ActionBar1–6, DrawWeapon (R), CharacterStatsToggle (P),
-  QuestLogToggle (J, the Journal tab), SkillsToggle (K), FactionsToggle (O, Factions tab), GlossaryToggle (G) and
-  MapToggle (M) (no listener yet: the hub's greyed GLOSSARY / MAP words), QuickSave (F5), QuickLoad (F9), ToggleStealthDebug (F3,
+  QuestLogToggle (J, the Journal tab), SkillsToggle (K), FactionsToggle (O, Factions tab), GlossaryToggle (G, Glossary
+  tab) and MapToggle (M) (no listener yet: the hub's greyed MAP word), QuickSave (F5), QuickLoad (F9), ToggleStealthDebug (F3,
   `StealthDebugOverlay`), Execute (F, `PlayerExecution`) — **no Cancel action**. `IPlayerActions` only has callbacks up to
   Sprint — every action from Block onward has none; read them through `_input.Player.<Action>`.
 - **UI:** Navigate, Submit, **Cancel** (Escape), Point, **Click** (left mouse), RightClick, MiddleClick,

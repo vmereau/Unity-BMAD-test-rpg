@@ -197,5 +197,6 @@ After each asset creation, check Unity console for errors (`read_console`).
 
 After all assets are created/modified:
 - Confirm no Unity compilation or import errors in the console
+- Run `Tools/Glossary/Refresh Glossary` (MCP: `return Game.Editor.Glossary.GlossaryDataBuilder.Refresh();`): the Glossary's TRAINER / TRADER row words are baked from the teach / shop topics.
 - List every asset created or modified with its path
 - Note any fields the user may want to review in the Inspector (e.g. memory unlock conditions, the one-shot `dialogueFact` + matching memory `invalidationConditions`, `SkillSO` reference)

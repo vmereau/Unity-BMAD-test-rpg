@@ -56,6 +56,7 @@ MonoBehaviour:
   _attackStanceDamage: 15
   _attackCanKnockDown: 0
   _animatorOverride: {fileID: 22100000, guid: 5582759c03586e746b2165e476ac0dc9, type: 2}
+  _combatStyle: {fileID: 0}
   dayState: 1
   nightState: 2
   prefab: {fileID: 7999054167717068420, guid: 6e36d857e371618449c425aa4f35c816, type: 3}
@@ -63,11 +64,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1fccb6a027097564694aaacc7f639fe1, type: 2}
   - {fileID: 11400000, guid: 4c5e040738c057b4b90db36f912afa39, type: 2}
   _killedFact: {fileID: 11400000, guid: d0037d673719f334ea6e0d807776b8f8, type: 2}
+  _metFact: {fileID: 11400000, guid: 66f2bbd1215ff3f4ebd9a604b9dfcb2f, type: 2}
   _head: {fileID: 11400000, guid: 2f20714bb3bc59d47a5e5cda570eaf56, type: 2}
   _skinTone: {fileID: 11400000, guid: 757a3676542f40b44a7b7a066980daf0, type: 2}
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _serviceFaction: {fileID: 0}
+  _brushOffBarks: {fileID: 0}
   _startingEquipment: []
   _xpOnKnockout: 25
   _canBeExecuted: 1

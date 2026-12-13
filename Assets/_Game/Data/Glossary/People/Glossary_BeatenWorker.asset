@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_BeatenWorker
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Tam
+  _group: The camp
+  _role: worker by the fire
+  _npc: {fileID: 11400000, guid: b1c51d3807d1f584cad80ff91bb0c2c2, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He sits by the campfire, bruised and worn out. Kind to anyone who is kind to him, and he hears everything.
+  _laterNote: When I came back from Brann's chest, he sent me straight to Aldric. A tired worker by the fire doesn't know the cook's business like that.
+  _laterNoteFact: {fileID: 11400000, guid: e303787570d7e6041ab9691f1314b40a, type: 2}
+  _appearsIn:
+  - {fileID: 11400000, guid: 718c2d235a98afe4d9d8e0db801cce29, type: 2}
+  - {fileID: 11400000, guid: a17d292038ce07447aa24379d7fc89f9, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

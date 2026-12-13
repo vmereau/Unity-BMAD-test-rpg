@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_WarehouseManager
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Osgar Pruitt
+  _group: The Company
+  _role: warehouse clerk
+  _npc: {fileID: 11400000, guid: 5f298fd4db71dec4bb33fe385cc4030c, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He keeps the Company's counts at the dock warehouse and signs for every barge. An exact man, once his hands are still.
+  _laterNote: His hands shake in the mornings, and a beer from the canteen is what steadies them. He'd rather nobody knew.
+  _laterNoteFact: {fileID: 11400000, guid: 4cf950aba2f10df4cb523dfb805ab858, type: 2}
+  _appearsIn:
+  - {fileID: 11400000, guid: 721b96937fd01cd498f4f4712086dfe4, type: 2}
+  - {fileID: 11400000, guid: c71452d28ee3d3244bd3f1f7e40b5c22, type: 2}
+  - {fileID: 11400000, guid: a578f6347e2db35488269295e400e35e, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

@@ -321,6 +321,7 @@ namespace Game.AI
             var graphComponent = GetComponent<NPCDialogueGraphComponent>();
             var invComponent   = GetComponent<InventorySystem>();
             var goldComponent  = GetComponent<GoldSystem>();
+            bool cursorWasLocked = CursorManager.IsLocked; // unlocked = a dialogue (or screen) is already open
 
             _onDialogueRequested.Raise(new NPCDialogueRequestData
             {
@@ -335,7 +336,20 @@ namespace Game.AI
                 requester       = this,
                 npcEntity       = Data as NPCEntity,
             });
+            if (cursorWasLocked && !CursorManager.IsLocked) MarkMet();
             return true;
+        }
+
+        // Glossary (spec-glossary-tab): the NPC counts as met once a conversation with it really opened. DialogueSystem
+        // unlocks the cursor synchronously when it opens and ignores a request while another dialogue is open, so "locked
+        // before the request, unlocked after" means this request opened it (a refused one leaves the cursor as it was).
+        private void MarkMet()
+        {
+            WorldFact met = (Data as NPCEntity)?.MetFact;
+            WorldStateManager wsm = WorldStateManager.Instance;
+            if (met == null || wsm == null || wsm.GetFact(met)) return;
+            wsm.SetFact(met, true);
+            GameLog.Info(TAG, $"{gameObject.name}: met ({met.name})");
         }
     }
 }

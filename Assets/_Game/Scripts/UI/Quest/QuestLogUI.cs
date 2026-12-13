@@ -89,6 +89,13 @@ namespace Game.UI
             _listPanel.Select(quest);
         }
 
+        /// <summary>Shows <paramref name="quest"/>: switches to the word that lists it, then picks it (Glossary "Appears in").</summary>
+        public void ShowQuest(QuestSO quest)
+        {
+            if (_listPanel == null) { GameLog.Warn(TAG, "_listPanel is not assigned."); return; }
+            _listPanel.Reveal(quest);
+        }
+
         // Coalesces bursts of fact / quest events (e.g. several kills in one frame) into one rebuild
         private void LateUpdate()
         {

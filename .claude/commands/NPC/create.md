@@ -200,6 +200,10 @@ Created:
   docs/World/world-index.md                             ← updated
 
 Next steps:
+  - Glossary (named characters the hero can meet; not nameless guards or combat-only NPCs): ask the user for the NPC's group, role and a first-person note (newcomer's view, secrets in a later note
+    unlocked by a fact), create `Data/Glossary/People/Glossary_<NPCName>.asset`, add it to `GlossaryCatalog` under its
+    group, then run `Tools/Glossary/Refresh Glossary` (MCP: `return Game.Editor.Glossary.GlossaryDataBuilder.Refresh();`)
+    — it creates `WorldFact_Met_<NPCName>` (the folder name) and wires `NPCEntity._metFact`. Rules: `Assets/_Game/Scripts/UI/Glossary/CLAUDE.md`
   - Use /NPC:dialogue to create the first dialogue topic for <DisplayName>
   - Add a prefab reference in NPC_<NPCName>.asset once the prefab exists
   - Fill any blank fields in CLAUDE.md and the world design doc as the character develops

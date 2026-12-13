@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_Cook
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Aldric Sorn
+  _group: The camp
+  _role: cook at the canteen
+  _npc: {fileID: 11400000, guid: e2e8bdfae6b16de438bf2988dad1f97b, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: The canteen is his, though Tob does most of the cooking. Aldric pours, serves and listens. He hears what sells in the camp after dark.
+  _laterNote: He has a use for quick hands, and he'll teach them. The canteen is the least of his trades.
+  _laterNoteFact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
+  _appearsIn:
+  - {fileID: 11400000, guid: a17d292038ce07447aa24379d7fc89f9, type: 2}
+  - {fileID: 11400000, guid: d3ea0a5c6e19bfe459c1b22531b2c162, type: 2}
+  _isTrainer: 1
+  _isTrader: 1

@@ -166,6 +166,9 @@ Set (serialized names):
    - every stored part fact has a setter (no `NEVER SET`), each memory's reasons and gated choices match the spec;
    - **no Error or Warning**. Fix each one, or explain it to the user (e.g. a WorldFact waiting for a setter).
 3. `quest_report audit` — no new issues on other quests or NPC memories.
+4. Run `Tools/Glossary/Refresh Glossary` (MCP: `return Game.Editor.Glossary.GlossaryDataBuilder.Refresh();`) so the
+   Glossary's "Appears in" lists the quest under its NPCs; a quest that reveals a secret about a person may unlock that
+   person's later note (`Glossary_<Npc>._laterNoteFact`) — ask the user before writing one.
 
 ---
 

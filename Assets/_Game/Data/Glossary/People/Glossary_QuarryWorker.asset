@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_QuarryWorker
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Bren
+  _group: The camp
+  _role: quarryman
+  _npc: {fileID: 11400000, guid: 9343674e15e328843bea1f2e801cf4fa, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He cuts stone at the quarry. The young workers call him old Bren, and he looks after them.
+  _laterNote: His lad Odo slipped through the crack in the south face the night before the Company sealed it. Bren thinks the boy was walled in.
+  _laterNoteFact: {fileID: 11400000, guid: ca5e108bd56096c4999f3564d71bd81d, type: 2}
+  _appearsIn:
+  - {fileID: 11400000, guid: 91f8069d228f06f4caa6cedbc6c1dcf5, type: 2}
+  - {fileID: 11400000, guid: 71698268bdb0585458c485c6257c5d4f, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

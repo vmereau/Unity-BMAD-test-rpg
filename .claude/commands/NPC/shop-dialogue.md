@@ -137,6 +137,7 @@ After each step, check `read_console` for errors.
 ## Step 6 — Verify
 
 - No new console errors.
+- Run `Tools/Glossary/Refresh Glossary` (MCP: `return Game.Editor.Glossary.GlossaryDataBuilder.Refresh();`): the Glossary's TRAINER / TRADER row words are baked from the teach / shop topics.
 - `DescribeStock` output matches the requested stock.
 - Run `quest_report` (or Quest Explorer validator) for the NPC's memories — no new issues.
 - List every asset created / modified, and restate when the shop topic is visible.

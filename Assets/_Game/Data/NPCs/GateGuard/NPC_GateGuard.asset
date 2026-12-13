@@ -70,11 +70,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 41f1d7ba48267b943b401e542dac9f39, type: 2}
   - {fileID: 11400000, guid: cdc24aa7e3257dc45bb7f3c973b50b2f, type: 2}
   _killedFact: {fileID: 11400000, guid: a3890d46ac2815743a00625e32ca7ae8, type: 2}
+  _metFact: {fileID: 11400000, guid: d78123be861e4344eb795b6bd515f423, type: 2}
   _head: {fileID: 0}
   _skinTone: {fileID: 0}
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _serviceFaction: {fileID: 0}
+  _brushOffBarks: {fileID: 0}
   _startingEquipment:
   - {fileID: 11400000, guid: 4c08e7fe9db54a14f85a348d04db5015, type: 2}
   - {fileID: 11400000, guid: 1ea9fe10628f3ef479ceb5b0d0b44ce8, type: 2}

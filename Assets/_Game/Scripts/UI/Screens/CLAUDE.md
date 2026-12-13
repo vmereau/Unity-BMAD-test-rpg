@@ -32,21 +32,27 @@
   `IndexOutOfRangeException` at runtime.
 - Adding a new tab requires: new enum value + new entry in both arrays (on `UICanvas.prefab`) + a `TabButton_*` in
   `TabBar.prefab`. Inserting before an existing value shifts it — reorder both arrays in the same change. Values today:
-  Inventory 0, QuestLog 1, CharacterStats 2, Skills 3, Factions 4.
+  Inventory 0, QuestLog 1, CharacterStats 2, Skills 3, Factions 4, Glossary 5 (appended, so its strip position comes from
+  sibling order, not the value).
 - `UICanvas` overrides each tab button's width on its `TabBar` instance (the layout group doesn't drive widths): a
   width change must be made on the `UICanvas` instance, not only in `TabBar.prefab`. **Seven words** INVENTORY · JOURNAL ·
   GLOSSARY · STATS · SKILLS · FACTIONS · MAP (UX picks 11A / 17C, entries 22 / 30; built by `InventorySlateLayoutBuilder`,
   also run by `JournalSlateLayoutBuilder` through `BuildTabStrip`): heading 24 px, each as wide as its word, height 54,
-  gap 26, on a hairline (677 of the 754 px column). `TabWord_Glossary` / `TabWord_Map` are plain labels in
-  `UiSlate.Disabled` — no `Button`, no `ScreenTab`, sized in the same `UICanvas` width pass (`GreyedTabWords`); their
-  actions `GlossaryToggle` (G) / `MapToggle` (M) exist but nothing listens yet. Turning one into a tab: a real
-  `TabButton_*`, a `ScreenTab` value, and its removal from `GreyedTabWords`. The button tints its **label** (grey, bone on hover, bone when disabled = the open tab); `UpdateTabButtonStates` shows the open tab's `ActiveBar` child. `Player.prefab` overrides the strip's `sizeDelta` on its nested `UICanvas`: the strip keeps a `ContentSizeFitter` and a left pivot so nothing depends on that size.
+  gap 26, on a hairline. `TabWord_Map` is a plain label in `UiSlate.Disabled` — no `Button`, no `ScreenTab`, sized in
+  the same `UICanvas` width pass (`GreyedTabWords`); its action `MapToggle` (M) exists but nothing listens yet. Turning
+  it into a tab: an entry in `InventorySlateLayoutBuilder.ClonedTabButtons` (clones `TabButton_QuestLog`, deletes the
+  greyed word it replaces; how `TabButton_Glossary` was made), a `ScreenTab` value, its removal from `GreyedTabWords`,
+  and the tab root wired at the new index (the screen's own builder, as `GlossarySlateLayoutBuilder.WireCanvas`). The button tints its **label** (grey, bone on hover, bone when disabled = the open tab); `UpdateTabButtonStates` shows the open tab's `ActiveBar` child. `Player.prefab` overrides the strip's `sizeDelta` on its nested `UICanvas`: the strip keeps a `ContentSizeFitter` and a left pivot so nothing depends on that size.
 - `Menus` is a **zero-size** rect at the screen centre (its children's positions are centre-relative): a tab root with stretch anchors needs `sizeDelta` 1920 × 1080 (as `QuestLogUI` and
   `FactionScreenUI` have), or its top-left-anchored panels end up around the screen centre.
 
 ---
 
 ## UIScreenManager — Open/Close Flow
+
+`OpenJournal(QuestSO)` opens the Journal tab on one quest (`QuestLogUI.ShowQuest` → `QuestListPanelUI.Reveal`: switches
+to the word holding it, then selects it); the Glossary's "Appears in" links use it. `OpenFactions(faction)` is the same
+pattern for the stats screen's rank lines.
 
 1. Input action fires (or tab button clicked).
 2. If the requested tab is already active → close it (toggle).
