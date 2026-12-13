@@ -2,7 +2,7 @@
 title: 'Slate & Bone final colours and body font'
 type: 'feature'
 created: '2026-12-13'
-status: 'in-review'
+status: 'done'
 baseline_commit: '7d8932a334f7d5a69f9107c64dc929f225e42144'
 context:
   - '{project-root}/_bmad-output/planning-artifacts/ux-designs/ux-Unity-BMAD-test-rpg-2026-12-11/DESIGN.md'
@@ -99,6 +99,7 @@ context:
   gains `‘ ’ “ ” … – —` (198 glyphs, GUID kept — the in-place path, proved) and the Liberation fallback; doc lists the
   factions tab and sleep screen as still on Liberation. Deferred: the static atlases stay CPU-readable (4 MB + 1 MB).
   Rejected: the new `.cs.meta` files are minimal, as Unity 6.6 writes every script meta in this repo.
+- **Skills rows (Valentin, 2026-12-13):** the Skills tab's stat rows keep Source Sans 3 through the shared `ItemStatRow`.
 
 ## Design Notes
 
