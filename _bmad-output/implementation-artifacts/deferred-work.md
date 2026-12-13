@@ -2530,8 +2530,32 @@ Friendly, so settle these before a join ships:
 - **Main-menu Options can't be heard:** the copy of `OptionsUI` stores the volumes (applied when Core loads), but
   `MainMenu.unity` has no `AudioMixerVolumes` and plays no music or SFX, so "live" can't be heard there. Add menu music
   and the mixer if the start menu gets sound.
-- **The main menu's `OptionsUI` is copied once from `UICanvas`:** later changes to the Esc menu's options don't reach it
+- ~~**The main menu's `OptionsUI` is copied once from `UICanvas`:**~~ Resolved by spec-options-screen (one
+  `BuildOptions` method builds both).
+  Was: later changes to the Esc menu's options don't reach it
   (`MenusSlateLayoutBuilder.CopyOptions` reuses the existing copy). Delete `MainMenuCanvas/Column/OptionsUI` and rerun
   `Tools/UI/Build Slate Menus` after adding an options row, or build the rows in the builder.
 - **Play scenario snapshot survives Quit to main menu** (editor only): with Test Sandbox, New game after the return loads
   Sandbox again; with Arrival, the arrival override applies again. Kept on purpose (the scenario is what Play starts).
+
+## From spec-options-screen (2026-12-13 split)
+
+- **Key remapping (Options → Controls), the next spec** — the Controls category ships read-only in spec-options-screen
+  (every keyboard action with its key). Still to build (UX EXPERIENCE.md → Input Schemes → Remapping): picking a row
+  waits for a key; a key already taken is named, with swap or cancel; Restore defaults per category; Input System
+  binding overrides saved and loaded (`SaveBindingOverridesAsJson`, PlayerPrefs). `InputSystem_Actions` is created
+  separately in 24 scripts, so the overrides need one factory / registry that applies them to every instance (and to
+  the open ones on a rebind); key-cap prompts ([E] Talk, hub key hints) must follow the bindings.
+- **Control key names follow the keyboard layout** (`GetBindingDisplayString`): on a French layout the Controls rows read
+  "MAJ", "ESPACE", "LEFT MOUSE · ENTREE" and the quick bar "& – -", while Move is a fixed "W A S D · Arrows". Decide in
+  the remapping spec whether key caps show the layout's labels everywhere (and Move from its bindings too).
+- **Two EditMode suites fail before this spec** (seen in its run, untouched by it): `GoldLootTests.SuccessfulContainer
+  TakeCreditsAndEmitsSourceItemNotification` (gold 10, expected 11) and `LakeShoreTests` Inlet / Shore (terrain shapes).
+- **A visible bark can block a story line from the same speaker** (`SpeechBubbleUI`: one entry per speaker, a lower
+  priority request is ignored): an `EntityBrain.Say` line at priority 0 is dropped while a higher-priority bark from that
+  NPC is on screen, though `Say` returns true. Pre-existing (review of spec-options-screen). Let a story line win, or
+  queue it.
+- **`MenuPause` hardening (review of spec-options-screen, not reachable today):** it does not re-evaluate when the
+  option flips while a screen holds it, and writes 1 on its last release without checking that `timeScale` is still its
+  0. Options only opens from the Esc / main menu (no holder can be open), so neither happens now; revisit if a screen
+  that holds the pause can ever open Options or another `timeScale` writer.
