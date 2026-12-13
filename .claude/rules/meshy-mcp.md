@@ -115,6 +115,11 @@ unexpectedly. Prompt rules and the per-clip prompt log for combat clips:
 - Six create calls sent together all ran and finished in under 30 s (east court T2–T7). A loose sheet between two
   buildings ("a tarp hangs across a narrow gap") was painted flat on the nearest wall, and an overview added a
   second copy of a named prop (a chopping block) outside the site: in a top-down view, give each prop's place.
+- **Key art repaint (main menu, 2026-12-13): the composition was not kept.** A capture taken from a high rock looking
+  down on the camp came back as a ground-level view from the river bank (same elements: river, palisade, tower, two
+  mountain flanks), with the log tower given crenellations. "The left third stays calm and darker for menu text" was
+  painted as a **hard-edged dark rectangle** over the left third: ask for "darker forest on the left" as scene content,
+  never for a darker region of the image. A flat band can be undone locally (multiply back, blend the seam).
 - **The look-setting view's mistakes are copied by the views that take it as reference** (Wretches' shelves W4): a
   fire ring and two flags the model invented in W1 came back in the overview, though that prompt said "only one
   fire ring" and "no flags". Regenerate a look-setting view that holds invented objects, or name each of them in the

@@ -194,9 +194,13 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 ## Main menu key art (`MainMenu/`)
 
 - `MainMenu/MainMenu_KeyArt.png` (1920 × 1080): the full-screen picture behind the start menu's bare words (UX 29B), on
-  `MainMenuCanvas/KeyArt` (envelope 16:9, a 45 % slate scrim over it). Today a **placeholder game capture** of
-  StartingTown from vista V6 "Tooth top" (`docs/World/Areas/area-001/spatial.json`), looking west over the camp to the fort
-  tower: `Tools/UI/Capture Main Menu Key Art` (`Editor/UI/MainMenuKeyArtCapture`; MCP
+  `MainMenuCanvas/KeyArt` (envelope 16:9, a 45 % slate scrim over it). Today a **Meshy repaint** (2026-12-13,
+  `image_to_image` nano-banana-pro, task `01a2716c-48ce-7415-94a8-693efd0dcdc2`, 9 credits; output 1376 × 768 scaled to
+  1920 × 1080): river valley, log palisade and tower on the right, dark forest under the menu words. It came back with a
+  hard-edged dark band over the left third, removed locally (the band was a flat ×0.62 darkening: the pixels left of
+  x 340 multiplied back by ~1.6, seam blended). Its source was a game capture of StartingTown from vista V6 "Tooth top"
+  (`docs/World/Areas/area-001/spatial.json`) made by `Tools/UI/Capture Main Menu Key Art`
+  (`Editor/UI/MainMenuKeyArtCapture`) — **running that tool again overwrites the painting** with a new capture (MCP
   `return Game.Editor.MainMenuKeyArtCapture.Capture();`, edit mode). It opens Core + StartingTown additively and makes
   Core active while rendering (its sun, sky and fog). Over MCP the call times out while StartingTown loads, but finishes:
   wait, then check the PNG.
