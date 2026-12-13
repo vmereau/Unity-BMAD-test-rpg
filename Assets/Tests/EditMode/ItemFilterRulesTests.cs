@@ -95,6 +95,12 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Classify_Map_IsMisc()
+        {
+            Assert.AreEqual(ItemFilter.Misc, ItemFilterRules.Classify(Create<MapItemSO>()));
+        }
+
+        [Test]
         public void Classify_IngredientFlag_WinsOverCraftingFlag()
         {
             var item = Create<ItemSO>();

@@ -18,9 +18,11 @@ namespace Game.UI
         public static readonly Color Moss = new Color32(0x91, 0xA2, 0x6D, 0xFF);
         public static readonly Color Danger = new Color32(0xD4, 0x88, 0x7E, 0xFF);
         public static readonly Color Scrim = new Color32(0x0B, 0x0D, 0x12, 0xFF);
-        /// <summary>Greyed words that cannot be used (the hub's GLOSSARY / MAP until their screens exist). Below 4.5:1 on
-        /// purpose: disabled controls are exempt (DESIGN.md → Colors).</summary>
+        /// <summary>Greyed words that cannot be used (the hub's MAP while no map is carried). Below 4.5:1 on purpose:
+        /// disabled controls are exempt (DESIGN.md → Colors).</summary>
         public static readonly Color Disabled = new Color32(0x5F, 0x63, 0x6B, 0xFF);
+        /// <summary>The map's paper (DESIGN.md parchment-map): the frame's fill under the map art. The map only.</summary>
+        public static readonly Color Parchment = new Color32(0xD8, 0xC7, 0xA0, 0xFF);
 
         // HUD bar fills (spec-hud-slate-and-bone, mockup B_CSS HUD).
         public static readonly Color HealthFill = new Color32(0xB4, 0x48, 0x3D, 0xFF);

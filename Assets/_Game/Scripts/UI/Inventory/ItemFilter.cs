@@ -29,6 +29,7 @@ namespace Game.UI
             null => ItemFilter.Misc,
             { isQuestItem: true } => ItemFilter.Misc,
             KeyItemSO => ItemFilter.Misc,
+            MapItemSO => ItemFilter.Misc,
             { isIngredient: true } => ItemFilter.Ingredients,
             { isCraftingMaterial: true } => ItemFilter.CraftingMaterials,
             // Sold, never used: Misc, whatever the class (same precedence as the "Trinket" detail category).

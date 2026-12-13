@@ -49,6 +49,8 @@ namespace Game.Editor
             // Stats / Skills / Factions tabs
             "Stats/CharacterStatsUI.prefab", "Stats/StatsRow.prefab", "Skills/SkillsUI.prefab", "Skills/SkillRow.prefab",
             "Factions/FactionRow.prefab",
+            // Map tab (spec-map-tab)
+            "Map/MapUI.prefab",
             // Crafting (spec-crafting-slate-and-bone)
             "Cooking/CookingUI.prefab", "Cooking/CookingRecipeRow.prefab", "Cooking/CookingRecipeActions.prefab",
         };

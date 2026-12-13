@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a881b0238b55444d9a3f3f2a35a6dec, type: 3}
+  m_Name: Item_MapOfTheValley
+  m_EditorClassIdentifier: Game::Game.Inventory.MapItemSO
+  itemId: 65e53b1d14d640b7a1b0bfc4f1012734
+  itemName: Map of the Valley
+  description: 'Ink on parchment: the camp and its fort, the river and the lake, the quarry, the old tracks to the passes.'
+  icon: {fileID: 21300000, guid: 8071ab199d0bd5c4db0a9a3227d789be, type: 3}
+  maxStacks: 1
+  worldItemPrefab: {fileID: 481400837071074004, guid: d855b56755c77cb4e9b7a6eae9b2b021, type: 3}
+  buyValue: 60
+  sellValue: 15
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTrinket: 0
+  _mapArt: {fileID: 21300000, guid: dc59ae4a6fb01c84bae1e63a1b558b92, type: 3}

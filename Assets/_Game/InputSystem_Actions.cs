@@ -1170,6 +1170,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MapHome"",
+                    ""type"": ""Button"",
+                    ""id"": ""4a9b0000-4a9b-4a9b-4a9b-4a9b4a9b4a9b"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -1777,6 +1786,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""action"": ""TakeAll"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4a9bb001-4a9b-4a9b-4a9b-4a9b4a9bb001"",
+                    ""path"": ""<Keyboard>/home"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""MapHome"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -1901,6 +1921,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_UI_DialogueAdvance = m_UI.FindAction("DialogueAdvance", throwIfNotFound: true);
         m_UI_BulkModifier = m_UI.FindAction("BulkModifier", throwIfNotFound: true);
         m_UI_TakeAll = m_UI.FindAction("TakeAll", throwIfNotFound: true);
+        m_UI_MapHome = m_UI.FindAction("MapHome", throwIfNotFound: true);
     }
 
     ~@InputSystem_Actions()
@@ -2252,6 +2273,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_UI_DialogueAdvance;
     private readonly InputAction m_UI_BulkModifier;
     private readonly InputAction m_UI_TakeAll;
+    private readonly InputAction m_UI_MapHome;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI".
     /// </summary>
@@ -2319,6 +2341,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         public InputAction @BulkModifier => m_Wrapper.m_UI_BulkModifier;
         /// <summary>Provides access to the underlying input action "UI/TakeAll" (R, hand-added, no IUIActions callback).</summary>
         public InputAction @TakeAll => m_Wrapper.m_UI_TakeAll;
+        /// <summary>Provides access to the underlying input action "UI/MapHome" (Home: the whole map in the Map tab, hand-added, no IUIActions callback).</summary>
+        public InputAction @MapHome => m_Wrapper.m_UI_MapHome;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>

@@ -45,6 +45,7 @@ namespace Game.Editor
             { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/Column/FilterMenu" }, Flat = true } },
             { "Journal", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestListPanel/EmptyLine" }, Flat = true } },
             { "Glossary", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/GlossaryUI" }, Hidden = new[] { "Menus/GlossaryUI/GlossaryColumn/EmptyLine" }, Flat = true } },
+            { "Map", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/MapUI" }, Flat = true } },
             { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" }, Flat = true } },
             { "Skills", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/SkillsUI" }, Flat = true } },
             { "Factions", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/FactionScreenUI" }, Flat = true,
@@ -174,6 +175,7 @@ namespace Game.Editor
             FillDialogue(root.transform);
             FillJournal(root.transform);
             FillGlossary(root.transform);
+            FillMap(root.transform);
             FillStats(root.transform);
             FillSkills(root.transform);
             FillFactions(root.transform);
@@ -623,6 +625,26 @@ namespace Game.Editor
             SetText(pageSo, "_paragraphsText", string.Join("\n", paragraphs));
             if (pageSo.FindProperty("_nextBlock").objectReferenceValue is GameObject next) next.SetActive(true);
             SetText(pageSo, "_nextLeadText", quest.steps[2].description);
+        }
+
+        /// <summary>
+        /// Map (spec-map-tab, 24A): MAP open in the strip, the Area 1 map listed and picked, shown whole in its frame.
+        /// </summary>
+        private static void FillMap(Transform root)
+        {
+            var map = root.GetComponentInChildren<Game.UI.MapScreenUI>(false);
+            if (map == null) return;
+            var item = AssetDatabase.LoadAssetAtPath<Game.Inventory.MapItemSO>("Assets/_Game/Data/Items/Item_MapOfTheValley.asset");
+            if (item == null) { Debug.LogWarning("[UILayoutCapture] Item_MapOfTheValley.asset not found: the Map preview lists nothing"); return; }
+            if (root.Find("Menus/TabBar") is Transform strip)
+                foreach (var tab in strip.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+                {
+                    bool isOpen = tab.name == "TabButton_Map";
+                    tab.interactable = !isOpen;
+                    var bar = tab.transform.Find("ActiveBar");
+                    if (bar != null) bar.gameObject.SetActive(isOpen);
+                }
+            map.Paint(new[] { item }, item);
         }
 
         /// <summary>

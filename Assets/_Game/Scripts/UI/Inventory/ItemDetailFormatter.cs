@@ -33,6 +33,7 @@ namespace Game.UI
         private const string CATEGORY_MISC = "Miscellaneous";
         private const string CATEGORY_QUEST_ITEM = "Quest Item";
         private const string CATEGORY_KEY = "Key";
+        private const string CATEGORY_MAP = "Map";
         private const string CATEGORY_CURRENCY = "Currency";
         private const string LABEL_GOLD = "Gold on pickup";
 
@@ -70,6 +71,7 @@ namespace Game.UI
             null => "",
             { isQuestItem: true } => CATEGORY_QUEST_ITEM,
             KeyItemSO => CATEGORY_KEY,
+            MapItemSO => CATEGORY_MAP, // before the flags, as ItemFilter classes it
             // Any item type can be a cooking ingredient (raw food is a PotionItemSO): the flag wins over the class.
             { isIngredient: true } => CATEGORY_INGREDIENT,
             { isCraftingMaterial: true } => CATEGORY_CRAFTING_MATERIAL,

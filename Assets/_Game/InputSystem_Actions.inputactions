@@ -1083,6 +1083,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "MapHome",
+                    "type": "Button",
+                    "id": "4a9b0000-4a9b-4a9b-4a9b-4a9b4a9b4a9b",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1688,6 +1697,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "TakeAll",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4a9bb001-4a9b-4a9b-4a9b-4a9b4a9bb001",
+                    "path": "<Keyboard>/home",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "MapHome",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

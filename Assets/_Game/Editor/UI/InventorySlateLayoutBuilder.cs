@@ -43,18 +43,20 @@ namespace Game.Editor
         internal const float TypeMaxGrow = 40f, ValueMaxGrow = 48f;
         // The hub strip: seven words at 24 px, gap 26 (spec-journal-tab-and-seven-tab-hub; UX entries 16, 22, 30).
         private const float TabH = 54f, TabGap = 26f, TabTop = 44f, TabFont = 24f;
-        /// <summary>Greyed words of screens that do not exist yet: no Button, no ScreenTab. Placed after the named tab.</summary>
-        private static readonly (string name, string label, string after)[] GreyedTabWords =
-        {
-            ("TabWord_Map", "Map", "TabButton_Factions"),
-        };
+        /// <summary>
+        /// Greyed words of screens that do not exist yet: no Button, no ScreenTab. Placed after the named tab. Empty since
+        /// MAP became a tab (spec-map-tab); kept for the next screen announced before it is built.
+        /// </summary>
+        private static readonly (string name, string label, string after)[] GreyedTabWords = { };
         /// <summary>
         /// Tab buttons made by cloning <c>TabButton_QuestLog</c> (screens added after the strip was first built), placed
-        /// after the named word. GLOSSARY (spec-glossary-tab) replaced its greyed word <c>TabWord_Glossary</c>.
+        /// after the named word. GLOSSARY (spec-glossary-tab) and MAP (spec-map-tab) replaced their greyed words. MAP is
+        /// greyed at runtime while no map is carried (<c>UIScreenManager</c>, <c>ITabGate</c>).
         /// </summary>
         private static readonly (string name, string label, string after, string replaces)[] ClonedTabButtons =
         {
             ("TabButton_Glossary", "Glossary", "TabButton_QuestLog", "TabWord_Glossary"),
+            ("TabButton_Map", "Map", "TabButton_Factions", "TabWord_Map"),
         };
         private const float MenuW = 260f, MenuRowH = 38f;
         internal const float Body = 18f;
@@ -696,7 +698,7 @@ namespace Game.Editor
                     bar.gameObject.SetActive(false);
                 }
 
-                // MAP: a greyed word that does nothing until its screen exists.
+                // Greyed words of screens not built yet (none today).
                 foreach (var (name, label, after) in GreyedTabWords)
                 {
                     var word = Child(rt, name);

@@ -8,14 +8,15 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    public enum ScreenTab { Inventory = 0, QuestLog = 1, CharacterStats = 2, Skills = 3, Factions = 4, Glossary = 5 }
+    public enum ScreenTab { Inventory = 0, QuestLog = 1, CharacterStats = 2, Skills = 3, Factions = 4, Glossary = 5, Map = 6 }
 
     /// <summary>
-    /// Opens / closes the character tabs (I / J / G / P / K / O, tab buttons) and routes Esc:
+    /// Opens / closes the character tabs (I / J / G / P / K / O / M, tab buttons) and routes Esc:
     /// open tab → close it; Game Menu open → <see cref="GameMenuUI.HandleBack"/>; plain gameplay → open the Game Menu.
     /// "Plain gameplay" is sampled in LateUpdate (previous frame), so the Esc press that closes a dialogue /
     /// container / trade window (whose own Cancel handlers re-lock the cursor this frame) never also opens the menu.
     /// Closes every tab when a load starts or the player dies. Tabs never open over a world screen (cursor already unlocked).
+    /// A tab root with an <see cref="ITabGate"/> (the Map) may refuse: its refusal is toasted and its word greyed.
     /// </summary>
     public class UIScreenManager : MonoBehaviour
     {
@@ -32,6 +33,12 @@ namespace Game.UI
         [SerializeField] private GameEventSO_Void _onPlayerDied;
         [Tooltip("Player knocked out (OnPlayerKnockedOut): closes like a death.")]
         [SerializeField] private GameEventSO_Void _onPlayerKnockedOut;
+        [Tooltip("Refusal toast of a gated tab (OnTabRefused): \"I have no map.\"")]
+        [SerializeField] private GameEventSO_String _onTabRefused;
+        [Tooltip("The player's inventory changed (OnPlayerInventoryChanged): re-check the gated tabs' words.")]
+        [SerializeField] private GameEventSO_Void _onInventoryChanged;
+        [Tooltip("A load finished (OnLoadFinished): re-check the gated tabs' words.")]
+        [SerializeField] private GameEventSO_Void _onLoadFinished;
 
         private InputSystem_Actions _input;
         private ScreenTab? _activeTab = null;
@@ -56,11 +63,15 @@ namespace Game.UI
             _input.Player.SkillsToggle.performed += HandleSkillsToggle;
             _input.Player.FactionsToggle.performed += HandleFactionsToggle;
             _input.Player.GlossaryToggle.performed += HandleGlossaryToggle;
+            _input.Player.MapToggle.performed += HandleMapToggle;
             _input.UI.Cancel.performed += HandleCancel;
             WireTabButtons();
             _onLoadStarted?.AddListener(HandleLoadStarted);
             _onPlayerDied?.AddListener(HandlePlayerDied);
             _onPlayerKnockedOut?.AddListener(HandlePlayerDied);
+            _onInventoryChanged?.AddListener(HandleGateInputsChanged);
+            _onLoadFinished?.AddListener(HandleGateInputsChanged);
+            RefreshTabGates();
         }
 
         private void OnDisable()
@@ -72,12 +83,15 @@ namespace Game.UI
             _input.Player.SkillsToggle.performed -= HandleSkillsToggle;
             _input.Player.FactionsToggle.performed -= HandleFactionsToggle;
             _input.Player.GlossaryToggle.performed -= HandleGlossaryToggle;
+            _input.Player.MapToggle.performed -= HandleMapToggle;
             _input.UI.Cancel.performed -= HandleCancel;
             _input.Player.Disable();
             _input.UI.Disable();
             _onLoadStarted?.RemoveListener(HandleLoadStarted);
             _onPlayerDied?.RemoveListener(HandlePlayerDied);
             _onPlayerKnockedOut?.RemoveListener(HandlePlayerDied);
+            _onInventoryChanged?.RemoveListener(HandleGateInputsChanged);
+            _onLoadFinished?.RemoveListener(HandleGateInputsChanged);
         }
 
         private void LateUpdate()
@@ -86,6 +100,9 @@ namespace Game.UI
                 && (_playerStateManager == null || !_playerStateManager.IsDead)
                 && (SaveSystem.Instance == null || !SaveSystem.Instance.IsLoading);
         }
+
+        // Starting items raise no inventory event, and every Awake has run by now.
+        private void Start() => RefreshTabGates();
 
         private void OnDestroy()
         {
@@ -122,6 +139,14 @@ namespace Game.UI
             if (!_activeTab.HasValue && !CursorManager.IsLocked)
             {
                 GameLog.Info(TAG, $"OpenTab({tab}) ignored — cursor unlocked by another screen");
+                return false;
+            }
+
+            // A gated tab (the Map with no map carried) refuses with a toast; the open tab stays.
+            if (!PassesGate(tab, out string refusal))
+            {
+                if (!string.IsNullOrEmpty(refusal)) _onTabRefused?.Raise(refusal);
+                GameLog.Info(TAG, $"OpenTab({tab}) refused: {refusal}");
                 return false;
             }
 
@@ -232,6 +257,7 @@ namespace Game.UI
                 var bar = TabActiveBar(i);
                 if (bar != null) bar.gameObject.SetActive(active);
             }
+            RefreshTabGates(); // the strip shows: its gated words are current even if an event was missed
         }
 
         private void HandleInventoryToggle(InputAction.CallbackContext ctx)
@@ -280,6 +306,66 @@ namespace Game.UI
                 CloseAll();
             else
                 OpenTab(ScreenTab.Glossary);
+        }
+
+        private void HandleMapToggle(InputAction.CallbackContext ctx)
+        {
+            if (_activeTab == ScreenTab.Map)
+                CloseAll();
+            else
+                OpenTab(ScreenTab.Map);
+        }
+
+        // ── Gated tabs (ITabGate) ───────────────────────────────────────────────
+
+        private ColorBlock[] _tabColors; // each button's own colours (as the strip builder set them)
+
+        private ITabGate Gate(int index)
+        {
+            var root = _tabPanelRoots != null && index < _tabPanelRoots.Length ? _tabPanelRoots[index] : null;
+            return root != null ? root.GetComponent<ITabGate>() : null;
+        }
+
+        private bool PassesGate(ScreenTab tab, out string refusal)
+        {
+            refusal = null;
+            var gate = Gate((int)tab);
+            return gate == null || gate.CanOpen(out refusal);
+        }
+
+        private void HandleGateInputsChanged(bool changed)
+        {
+            RefreshTabGates();
+            // The open tab's gate now refuses (its last map sold, dropped or taken while open): close it, no toast.
+            if (_activeTab.HasValue && !PassesGate(_activeTab.Value, out _))
+            {
+                GameLog.Info(TAG, $"{_activeTab.Value} tab closed: its gate refuses now");
+                CloseAll();
+            }
+        }
+
+        /// <summary>
+        /// Greys the word of every gated tab that would refuse now (UX: MAP is greyed while no map is carried). The button
+        /// stays clickable (a click toasts the refusal) and keeps its open look: non-interactable means "open" in the strip.
+        /// </summary>
+        private void RefreshTabGates()
+        {
+            if (_tabButtons == null) return;
+            if (_tabColors == null)
+            {
+                _tabColors = new ColorBlock[_tabButtons.Length];
+                for (int i = 0; i < _tabButtons.Length; i++)
+                    if (_tabButtons[i] != null) _tabColors[i] = _tabButtons[i].colors;
+            }
+            for (int i = 0; i < _tabButtons.Length; i++)
+            {
+                var gate = Gate(i);
+                if (gate == null || _tabButtons[i] == null) continue;
+                var colors = _tabColors[i];
+                if (!gate.CanOpen(out _))
+                    colors.normalColor = colors.highlightedColor = colors.pressedColor = colors.selectedColor = UiSlate.Disabled;
+                _tabButtons[i].colors = colors;
+            }
         }
 
         private void HandleCancel(InputAction.CallbackContext ctx)

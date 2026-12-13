@@ -266,6 +266,12 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Map_CategoryIsMap()
+        {
+            Assert.AreEqual("Map", ItemDetailFormatter.GetCategory(Create<MapItemSO>()));
+        }
+
+        [Test]
         public void Trinket_QuestFlagWins()
         {
             var item = Create<ItemSO>();
