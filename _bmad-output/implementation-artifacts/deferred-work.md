@@ -2469,3 +2469,15 @@ Friendly, so settle these before a join ships:
 - **Auto-size above 100 %:** every grown non-cut text auto-sizes (a search per mesh rebuild). Fine in profiling terms so
   far; if a frequently changing HUD text shows up in the profiler at 200 %, turn auto-size off for texts whose height a
   layout drives.
+
+## From spec-journal-tab-and-seven-tab-hub (2026-12-13)
+
+- **NEW ENTRY compares counts, not text:** a paragraph swapped for another (a pull-only `NpcLacksItemFact` note turning
+  false while another part turns true, or a failed-then-completed quest trading its failed entries for completed ones)
+  keeps the count and shows no mark; a count that dropped and was stored on close marks already-read text as new when
+  it rises again. Fix if it bites: store a hash per paragraph (or the seen set) instead of a count.
+- **Seen counts are stored only on close:** an F5 QuickSave while the Journal is open writes the counts from before
+  that open, so after loading it the entries just read show NEW ENTRY again. Mark seen in `BuildSaveData` too (when the
+  Journal is open) if players notice.
+- **Glossary / Map actions have no listener:** `GlossaryToggle` (G) / `MapToggle` (M) exist and the strip words are
+  greyed labels; their specs add the `ScreenTab` value, the real `TabButton_*` and the `UIScreenManager` toggle.
