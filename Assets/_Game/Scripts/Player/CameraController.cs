@@ -163,7 +163,9 @@ namespace Game.Player
         {
             Vector2 lookDelta = _input.Player.Look.ReadValue<Vector2>();
             float aimMultiplier = _combatConfig != null ? _combatConfig.aimSensitivityMultiplier : 1f;
-            float sensitivity = _mouseSensitivity * Mathf.Lerp(1f, aimMultiplier, _aimBlend);
+            // Options → Game: mouse sensitivity (25–200 %) and invert Y (CameraSettings caches both).
+            float sensitivity = _mouseSensitivity * CameraSettings.Sensitivity * Mathf.Lerp(1f, aimMultiplier, _aimBlend);
+            if (CameraSettings.InvertY) lookDelta.y = -lookDelta.y;
 
             _yaw   += lookDelta.x * sensitivity;
             _yaw   %= 360f; // Prevent float precision loss over extended play sessions

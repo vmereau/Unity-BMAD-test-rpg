@@ -21,6 +21,11 @@ namespace Game.UI
         [SerializeField] private LayoutElement _textLayout;
         [Tooltip("Lines wider than this (px) wrap onto several lines; shorter lines hug the text.")]
         [SerializeField] private float _maxTextWidth = 964f;
+        [Tooltip("The well backing (root image): its alpha follows the subtitle background setting.")]
+        [SerializeField] private Image _backing;
+
+        private string _speakerName = string.Empty;
+        private bool _showName = true;
 
         public RectTransform Rect => _rect;
 
@@ -36,15 +41,42 @@ namespace Game.UI
         public void SetText(string speakerName, string text)
         {
             if (_text == null || _textLayout == null || _rect == null) return;
+            _speakerName = speakerName ?? string.Empty;
             if (_nameText != null)
             {
-                _nameText.text = speakerName;
-                _nameText.gameObject.SetActive(!string.IsNullOrEmpty(speakerName));
+                _nameText.text = _speakerName;
+                _nameText.gameObject.SetActive(_showName && _speakerName.Length > 0);
             }
             _text.text = text;
             _textLayout.preferredWidth = Mathf.Min(_text.GetPreferredValues(text).x, _maxTextWidth);
             // Resize now (request-time only) so the subtitle stack lays out with the new size this frame.
             LayoutRebuilder.ForceRebuildLayoutImmediate(_rect);
+        }
+
+        /// <summary>Applies the current <see cref="SubtitleSettings"/> (size, backing, speaker names).</summary>
+        public void ApplySettings()
+        {
+            float line = SubtitleSettings.LineSize(SubtitleSettings.Size);
+            ApplyStyle(line, SubtitleSettings.NameSize(line), SubtitleSettings.Background, SubtitleSettings.SpeakerNames);
+        }
+
+        /// <summary>
+        /// Line / name sizes (px), backing alpha (0–1) and name visibility; re-lays the current text. The subtitle layer
+        /// ignores the text-size setting (<see cref="UiTextScaleIgnore"/>), so the sizes are written raw.
+        /// </summary>
+        public void ApplyStyle(float lineSize, float nameSize, float backingAlpha, bool showName)
+        {
+            if (_text == null) return;
+            _showName = showName;
+            _text.fontSize = lineSize;
+            if (_nameText != null) _nameText.fontSize = nameSize;
+            if (_backing != null)
+            {
+                Color c = _backing.color;
+                c.a = Mathf.Clamp01(backingAlpha);
+                _backing.color = c;
+            }
+            SetText(_speakerName, _text.text ?? string.Empty);
         }
 
         public void SetAlpha(float alpha)

@@ -5,7 +5,8 @@
         "UnityEditor.TestRunner",
         "Game",
         "Game.Editor",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [
         "Editor"

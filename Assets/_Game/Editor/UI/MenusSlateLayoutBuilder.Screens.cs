@@ -340,9 +340,16 @@ namespace Game.Editor
             list.transform.SetParent(column, false);
             PlaceBlock((RectTransform)list.transform);
             list.gameObject.SetActive(false);
-            var optionsPanel = column.GetComponentInChildren<OptionsUI>(true) ?? CopyOptions(column);
-            if (optionsPanel == null) return "WARNING: UICanvas OptionsUI not found to copy";
-            StyleOptions((RectTransform)optionsPanel.transform);
+            // Built here like the Esc menu's (spec-options-screen): the old one-time copy is rebuilt in place.
+            var optionsPanel = column.GetComponentInChildren<OptionsUI>(true);
+            if (optionsPanel == null)
+            {
+                var go = new GameObject("OptionsUI", typeof(RectTransform));
+                go.layer = column.gameObject.layer;
+                go.transform.SetParent(column, false);
+                optionsPanel = go.AddComponent<OptionsUI>();
+            }
+            BuildOptions((RectTransform)optionsPanel.transform, confirm);
             optionsPanel.gameObject.SetActive(false);
             var back = MenuRow(column, "BackButton", "Back", "Esc");
             B.TopLeft((RectTransform)back.transform, new Vector2(BlockX, BackY), new Vector2(BlockW, MenuRowH));
@@ -423,24 +430,6 @@ namespace Game.Editor
             var button = MenuRow(parent, name, label, null, BareRowH, BareFont, BareW, BareInset);
             B.Get<LayoutElement>(button.transform).preferredWidth = BareW;
             return button;
-        }
-
-        /// <summary>The main menu's Options: a copy of the Esc menu's block (music / SFX), made once.</summary>
-        private static OptionsUI CopyOptions(RectTransform column)
-        {
-            var source = PrefabUtility.LoadPrefabContents(CanvasPrefab);
-            try
-            {
-                var options = source.GetComponentInChildren<OptionsUI>(true);
-                if (options == null) return null;
-                var copy = Object.Instantiate(options.gameObject, column, false);
-                copy.name = "OptionsUI";
-                return copy.GetComponent<OptionsUI>();
-            }
-            finally
-            {
-                PrefabUtility.UnloadPrefabContents(source);
-            }
         }
 
         /// <summary>30B: NEW GAME rows in the column (x 124, y 52) and the picked origin as a page (x 968, y 60).</summary>

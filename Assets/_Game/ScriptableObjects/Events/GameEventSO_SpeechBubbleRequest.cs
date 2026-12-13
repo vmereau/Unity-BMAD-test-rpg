@@ -20,6 +20,11 @@ namespace Game.Core
         public int priority;
         /// <summary>Extra metres above <c>speaker.position</c> (default 0).</summary>
         public float anchorHeight;
+        /// <summary>
+        /// A scripted story line (<c>EntityBrain.Say</c>, story sequences): still shown when the player turns ambient barks
+        /// off (Options → Accessibility → Show barks). False for ambient barks (warnings, theft alerts, taunts).
+        /// </summary>
+        public bool story;
     }
 
     [CreateAssetMenu(menuName = "Game/Events/Speech Bubble Request", fileName = "NewSpeechBubbleRequestEvent")]

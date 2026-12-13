@@ -14,6 +14,8 @@ namespace Game.UI
     /// is still read. One entry per speaker: a new request replaces it in place unless its priority is lower. Hidden beyond
     /// <c>_maxVisibleDistance</c>, during dialogue and while the game is paused; shown over the world screens and the
     /// Inventory tab (its CanvasGroup ignores the hidden HUD). Released when the speaker is destroyed / disabled.
+    /// Follows <see cref="SubtitleSettings"/> live (spec-options-screen): size, backing, speaker names, subtitles off,
+    /// ambient barks off (story lines stay).
     /// </summary>
     public class SpeechBubbleUI : MonoBehaviour
     {
@@ -49,6 +51,7 @@ namespace Game.UI
             public float Elapsed;
             public float Duration;
             public int Priority;
+            public bool Story;
         }
 
         private readonly List<ActiveBubble> _active = new List<ActiveBubble>();
@@ -90,11 +93,14 @@ namespace Game.UI
         private void OnEnable()
         {
             if (_onSpeechBubbleRequested != null) _onSpeechBubbleRequested.AddListener(HandleSpeechBubbleRequested);
+            SubtitleSettings.Changed += HandleSubtitleSettingsChanged;
+            HandleSubtitleSettingsChanged();
         }
 
         private void OnDisable()
         {
             if (_onSpeechBubbleRequested != null) _onSpeechBubbleRequested.RemoveListener(HandleSpeechBubbleRequested);
+            SubtitleSettings.Changed -= HandleSubtitleSettingsChanged;
             for (int i = _active.Count - 1; i >= 0; i--) Release(i);
         }
 
@@ -105,6 +111,9 @@ namespace Game.UI
                 GameLog.Warn(TAG, "SpeechBubbleUI: request with a null speaker or empty text — ignored");
                 return;
             }
+
+            // A line the settings hide is dropped here, so a hidden bark never replaces a story line on screen.
+            if (!SpeechBubbleRules.IsShownBySettings(SubtitleSettings.Enabled, SubtitleSettings.ShowBarks, request.story)) return;
 
             float duration = SpeechBubbleRules.ResolveDuration(request.duration, _defaultDuration);
             int existing = IndexOf(request.speaker);
@@ -117,6 +126,7 @@ namespace Game.UI
                 bubble.Priority = request.priority;
                 bubble.Duration = duration;
                 bubble.AnchorHeight = request.anchorHeight;
+                bubble.Story = request.story;
                 bubble.Entry.SetText(ResolveName(request.speaker), request.text);
                 return;
             }
@@ -130,6 +140,7 @@ namespace Game.UI
             record.Elapsed = 0f;
             record.Duration = duration;
             record.Priority = request.priority;
+            record.Story = request.story;
             record.Entry.SetAlpha(0f);
             record.Entry.transform.SetAsLastSibling(); // newest at the bottom of the stack
             record.Entry.SetVisible(true);
@@ -143,6 +154,7 @@ namespace Game.UI
             Vector3 cameraPos = _camera.transform.position;
             bool paused = Time.timeScale <= 0f;
             bool inDialogue = _playerState != null && _playerState.IsInDialogue;
+            bool subtitlesOn = SubtitleSettings.Enabled, showBarks = SubtitleSettings.ShowBarks;
 
             for (int i = _active.Count - 1; i >= 0; i--)
             {
@@ -157,7 +169,8 @@ namespace Game.UI
 
                 Vector3 anchor = bubble.Speaker.position + Vector3.up * bubble.AnchorHeight;
                 bool visible = SpeechBubbleRules.IsSubtitleVisible((anchor - cameraPos).sqrMagnitude, maxDistSqr,
-                                                                   paused, inDialogue);
+                                                                   paused, inDialogue)
+                               && SpeechBubbleRules.IsShownBySettings(subtitlesOn, showBarks, bubble.Story);
                 // Inactive while hidden, so a far speaker leaves no gap in the stack.
                 bubble.Entry.SetVisible(visible);
                 if (visible)
@@ -175,9 +188,19 @@ namespace Game.UI
         private SpeechBubbleEntryUI CreateEntry()
         {
             SpeechBubbleEntryUI entry = Instantiate(_entryPrefab, _container);
+            entry.ApplySettings();
             entry.SetAlpha(0f);
             entry.SetVisible(false);
             return entry;
+        }
+
+        // Size, backing and speaker names apply to every entry, shown or pooled, at once.
+        private void HandleSubtitleSettingsChanged()
+        {
+            foreach (var bubble in _active)
+                if (bubble.Entry != null) bubble.Entry.ApplySettings();
+            foreach (var entry in _pool)
+                if (entry != null) entry.ApplySettings();
         }
 
         private int IndexOf(Transform speaker)

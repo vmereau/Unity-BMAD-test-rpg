@@ -34,7 +34,7 @@ namespace Game.Editor
             "Dialogue/TopicButtonPrefab.prefab", "Items/ItemStatRow.prefab",
             "QuestLog/QuestLogButton.prefab", "SaveSlotEntry.prefab",
             "Glossary/GlossaryRow.prefab", "Glossary/GlossaryHeading.prefab", "Glossary/GlossaryQuestLink.prefab",
-            "Stats/StatsRow.prefab", "Skills/SkillRow.prefab", "Factions/FactionRow.prefab",
+            "Stats/StatsRow.prefab", "Skills/SkillRow.prefab", "Factions/FactionRow.prefab", "OptionRow.prefab",
         };
 
         /// <summary>

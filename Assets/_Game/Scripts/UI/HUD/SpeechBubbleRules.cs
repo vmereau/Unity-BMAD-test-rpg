@@ -53,6 +53,13 @@ namespace Game.UI
         public static bool IsSubtitleVisible(float distanceSqr, float maxDistanceSqr, bool paused, bool inDialogue) =>
             !paused && !inDialogue && distanceSqr <= maxDistanceSqr;
 
+        /// <summary>
+        /// Subtitle settings (Options → Accessibility, spec-options-screen): nothing shows with subtitles off; with barks
+        /// off only story lines (<c>SpeechBubbleRequest.story</c>, raised by <c>EntityBrain.Say</c>) still show.
+        /// </summary>
+        public static bool IsShownBySettings(bool subtitlesOn, bool showBarks, bool story) =>
+            subtitlesOn && (story || showBarks);
+
         public static bool IsExpired(float elapsed, float duration, float fadeIn, float fadeOut) =>
             elapsed >= Lifetime(duration, fadeIn, fadeOut);
     }

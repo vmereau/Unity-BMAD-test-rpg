@@ -81,6 +81,7 @@ namespace Game.Editor
             BuildListPrefab(catalog);
             BuildConfirmPrefab();
             BuildOriginRowPrefab();
+            BuildOptionRowPrefab();
             string canvas = BuildGameMenu() ?? BuildCanvasScreens(catalog);
             if (canvas != null) return "ERROR: " + canvas;
             AssetDatabase.SaveAssets();
@@ -465,7 +466,9 @@ namespace Game.Editor
                 var listRt = (RectTransform)list.transform;
                 PlaceBlock(listRt);
                 listRt.gameObject.SetActive(false);
-                StyleOptions((RectTransform)options.transform);
+                var menuConfirm = new SerializedObject(menu).FindProperty("_confirmDialog").objectReferenceValue as ConfirmDialogUI;
+                if (menuConfirm == null) Debug.LogWarning("[MenusSlateLayoutBuilder] GameMenuUI._confirmDialog not set — Options' Restore won't ask first");
+                BuildOptions((RectTransform)options.transform, menuConfirm);
                 options.gameObject.SetActive(false);
 
                 var back = MenuRow(column, "BackButton", "Back", "Esc");
@@ -573,54 +576,6 @@ namespace Game.Editor
             text.text = "Can't save during a conversation";
             rt.gameObject.SetActive(false);
             return text;
-        }
-
-        /// <summary>Options in the column: its title as a column title, the existing rows recoloured (content is its own spec).</summary>
-        private static void StyleOptions(RectTransform options)
-        {
-            PlaceBlock(options);
-            var image = options.GetComponent<Image>();
-            if (image != null)
-            {
-                image.sprite = null;
-                image.color = Color.clear;
-                image.raycastTarget = false;
-            }
-            TitleWord(options, "Title", "Options");
-
-            int index = 0;
-            foreach (Transform child in options)
-            {
-                var slider = child.GetComponentInChildren<Slider>(true);
-                if (slider == null) continue;
-                var rowRt = (RectTransform)child;
-                B.TopLeft(rowRt, new Vector2(0f, ContentTop + index * MenuRowH), new Vector2(BlockW, MenuRowH));
-                index++;
-                var label = child.Find("Label");
-                if (label != null)
-                {
-                    var t = J.BodyText((RectTransform)label, _body, 20f, UiSlate.Bone, TextAlignmentOptions.MidlineLeft);
-                    t.margin = new Vector4(WordInset, 0f, 0f, 0f);
-                }
-                var value = child.Find("Value");
-                if (value != null) J.BodyText((RectTransform)value, _body, 20f, UiSlate.Bone, TextAlignmentOptions.MidlineRight);
-                StyleSlider(slider);
-            }
-        }
-
-        private static void StyleSlider(Slider slider)
-        {
-            var background = slider.transform.Find("Background");
-            if (background != null) WellImage((RectTransform)background, UiSlate.WithAlpha(UiSlate.Bone, 0.55f), 1.33f);
-            if (slider.fillRect != null) B.Flat(slider.fillRect, UiSlate.Bone);
-            if (slider.handleRect != null)
-            {
-                var handle = B.Flat(slider.handleRect, UiSlate.Bone);
-                handle.raycastTarget = true;
-                slider.handleRect.sizeDelta = new Vector2(10f, slider.handleRect.sizeDelta.y);
-                slider.targetGraphic = handle;
-            }
-            slider.transition = Selectable.Transition.None;
         }
 
         // ── Shared parts ────────────────────────────────────────────────────────

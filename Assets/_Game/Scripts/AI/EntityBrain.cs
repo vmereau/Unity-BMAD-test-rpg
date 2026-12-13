@@ -1171,11 +1171,11 @@ namespace Game.AI
         public bool Say(string line, float duration, int priority = 0)
         {
             if (string.IsNullOrEmpty(line) || _onSpeechBubbleRequested == null) return false;
-            RaiseSpeechBubble(line, duration, priority);
+            RaiseSpeechBubble(line, duration, priority, story: true);
             return true;
         }
 
-        private void RaiseSpeechBubble(string line, float duration, int priority)
+        private void RaiseSpeechBubble(string line, float duration, int priority, bool story = false)
         {
             _onSpeechBubbleRequested.Raise(new SpeechBubbleRequest
             {
@@ -1184,6 +1184,7 @@ namespace Game.AI
                 duration = duration,
                 priority = priority,
                 anchorHeight = _speechAnchor != null ? 0f : _speechAnchorFallbackHeight,
+                story = story,
             });
         }
 

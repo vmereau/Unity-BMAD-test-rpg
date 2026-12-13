@@ -14,6 +14,7 @@ namespace Game.UI
 
         private Camera _mainCam;
         private EntityHealth _health;
+        private bool _wanted; // the last Show request, re-applied when the Focus names switch changes
 
         private void Awake()
         {
@@ -25,6 +26,7 @@ namespace Game.UI
 
         private void OnEnable()
         {
+            HudElementSettings.Changed += HandleHudElementChanged;
             if (_health == null) return;
             _health.HealthChanged += OnHealthChanged;
             // Seed the bar: HealthChanged may have already fired during EntityHealth's
@@ -34,6 +36,7 @@ namespace Game.UI
 
         private void OnDisable()
         {
+            HudElementSettings.Changed -= HandleHudElementChanged;
             if (_health == null) return; // Guard: Awake may find no EntityHealth
             _health.HealthChanged -= OnHealthChanged;
         }
@@ -54,10 +57,18 @@ namespace Game.UI
                 _healthFill.fillAmount = current / max;
         }
 
+        /// <summary>Shows / hides the name and health bar; never shown while Focus names is off (Options → Interface).</summary>
         public void Show(bool visible)
         {
+            _wanted = visible;
+            visible &= HudElementSettings.IsOn(HudElement.FocusNames);
             if (_canvas != null && _canvas.enabled != visible)
                 _canvas.enabled = visible;
+        }
+
+        private void HandleHudElementChanged(HudElement element, bool on)
+        {
+            if (element == HudElement.FocusNames) Show(_wanted);
         }
 
         private void LateUpdate()

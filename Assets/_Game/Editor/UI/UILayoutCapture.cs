@@ -43,6 +43,9 @@ namespace Game.Editor
             public bool Flat;
             /// <summary>Root object of <see cref="MainMenuScene"/> to copy instead of loading UICanvas (start-menu screens).</summary>
             public string SceneCanvas;
+            /// <summary>Options screens (spec-options-screen): the category shown and the picked row.</summary>
+            public Game.UI.OptionsCategory OptionsCategory = Game.UI.OptionsCategory.Accessibility;
+            public int OptionsPick = 1;
         }
 
         private const string MainMenuScene = "Assets/_Game/Scenes/MainMenu.unity";
@@ -78,6 +81,12 @@ namespace Game.Editor
                 Hidden = new[] { MenuColumn + "/MainButtons", MenuColumn + "/OptionsUI" } } },
             { "Options", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,
                 Hidden = new[] { MenuColumn + "/MainButtons", MenuColumn + "/SaveSlotList" } } },
+            { "OptionsControls", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,
+                Hidden = new[] { MenuColumn + "/MainButtons", MenuColumn + "/SaveSlotList" },
+                OptionsCategory = Game.UI.OptionsCategory.Controls, OptionsPick = 12 } },
+            { "OptionsDisplay", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,
+                Hidden = new[] { MenuColumn + "/MainButtons", MenuColumn + "/SaveSlotList" },
+                OptionsCategory = Game.UI.OptionsCategory.Display, OptionsPick = 2 } },
             { "Sleep", new ScreenDef { Roots = new[] { "SleepScreen" }, Hidden = new[] { "SleepScreen/Fade" }, Flat = true } },
             { "DeathScreen", new ScreenDef { Roots = new[] { "DeathScreen" }, Hidden = new[] { DeathRows + "/RestartButton" }, Flat = true } },
             { "DeathNoSave", new ScreenDef { Roots = new[] { "DeathScreen" }, Flat = true,
@@ -202,6 +211,7 @@ namespace Game.Editor
             FillMap(root.transform);
             FillMenus(root.transform);
             FillStartMenu(root.transform);
+            FillOptions(root.transform, def, textScale);
             FillStats(root.transform);
             FillSkills(root.transform);
             FillFactions(root.transform);
@@ -211,7 +221,15 @@ namespace Game.Editor
             RebuildLayout(root);
             AfterScale(root.transform, textScale);
             RebuildLayout(root);
+            FillOptions(root.transform, def, textScale); // again, laid out: the card follows the picked row
             return null;
+        }
+
+        /// <summary>Options (spec-options-screen): the screen's category with its picked row and the card beside it.</summary>
+        private static void FillOptions(Transform root, ScreenDef def, float textScale)
+        {
+            foreach (var options in root.GetComponentsInChildren<Game.UI.OptionsUI>(false))
+                options.Paint(def.OptionsCategory, def.OptionsPick, textScale);
         }
 
         /// <summary>The scale factor <paramref name="scaler"/> gives at a screen size (Scale With Screen Size; 1 without a scaler).</summary>

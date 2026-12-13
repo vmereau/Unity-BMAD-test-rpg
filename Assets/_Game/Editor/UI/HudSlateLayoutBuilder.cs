@@ -452,13 +452,15 @@ namespace Game.Editor
 
             var name = B.Child(rt, "Name");
             name.SetAsFirstSibling();
-            Heading(name, 20f, UiSlate.Torch, TextAlignmentOptions.Center);
+            Heading(name, SubtitleSettings.NAME_AT_LARGE, UiSlate.Torch, TextAlignmentOptions.Center);
             var text = rt.Find("Text") as RectTransform;
-            if (text != null) Body(text, 25f, UiSlate.Bone, TextAlignmentOptions.Center, true);
+            // Default subtitle size Large (UX 37B): line 32, name 26; SubtitleSettings resizes them at runtime.
+            if (text != null) Body(text, SubtitleSettings.LineSize(SubtitleSettings.DEFAULT_SIZE), UiSlate.Bone, TextAlignmentOptions.Center, true);
 
             var entry = root.GetComponent<SpeechBubbleEntryUI>();
             var so = new SerializedObject(entry);
             B.Ref(so, "_nameText", name.GetComponent<TMP_Text>());
+            B.Ref(so, "_backing", rt.GetComponent<Image>());
             so.FindProperty("_maxTextWidth").floatValue = SubtitleW - 36f;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -625,7 +627,74 @@ namespace Game.Editor
             var invSo = new SerializedObject(inv);
             B.Ref(invSo, "_vitalsDock", vitalsDock);
             invSo.ApplyModifiedPropertiesWithoutUndo();
+
+            // Options → Interface switches (spec-options-screen): each element hides by its own nested canvas.
+            // Vitals = the three bars, not the group: the status icons inside it have their own switch.
+            RemoveHudToggle(vitals);
+            SetHudToggle((RectTransform)health.transform, HudElement.Vitals, raycaster: false);
+            SetHudToggle((RectTransform)stamina.transform, HudElement.Vitals, raycaster: false);
+            SetHudToggle((RectTransform)xp.transform, HudElement.Vitals, raycaster: false);
+            SetHudToggle(barRt, HudElement.QuickBar, raycaster: true); // drag and drop onto the slots
+            SetHudToggle(toastRt, HudElement.Toasts, raycaster: false);
+            SetHudToggle((RectTransform)prompt.transform, HudElement.Prompts, raycaster: false);
+            SetHudToggle((RectTransform)banner.transform, HudElement.QuestBanner, raycaster: false);
+            SetHudToggle((RectTransform)status.transform, HudElement.StatusIcons, raycaster: true); // hover captions
+            SetHudToggle((RectTransform)clock.transform, HudElement.Clock, raycaster: false);
+
+            AddMenuPause(root);
             return null;
+        }
+
+        /// <summary>
+        /// A <see cref="HudElementToggle"/> on <paramref name="rt"/> with its canvas. An element without a canvas gets a
+        /// nested one (no sorting override: it draws where it did) and, when it takes clicks, a <c>GraphicRaycaster</c>.
+        /// </summary>
+        private static void SetHudToggle(RectTransform rt, HudElement element, bool raycaster)
+        {
+            var canvas = rt.GetComponent<Canvas>();
+            if (canvas == null)
+            {
+                canvas = rt.gameObject.AddComponent<Canvas>();
+                canvas.overrideSorting = false;
+            }
+            if (raycaster) B.Get<GraphicRaycaster>(rt);
+            var toggle = B.Get<HudElementToggle>(rt);
+            var so = new SerializedObject(toggle);
+            so.FindProperty("_element").enumValueIndex = (int)element;
+            B.Ref(so, "_canvas", canvas);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Removes a switch and the canvas it brought (an earlier build put the Vitals switch on the group).</summary>
+        private static void RemoveHudToggle(RectTransform rt)
+        {
+            var toggle = rt.GetComponent<HudElementToggle>();
+            if (toggle == null) return;
+            UnityEngine.Object.DestroyImmediate(toggle);
+            var raycaster = rt.GetComponent<GraphicRaycaster>();
+            if (raycaster != null) UnityEngine.Object.DestroyImmediate(raycaster);
+            var canvas = rt.GetComponent<Canvas>();
+            if (canvas != null) UnityEngine.Object.DestroyImmediate(canvas);
+        }
+
+        /// <summary>
+        /// "Pause while menus are open" (UX 42C, spec-options-screen): <see cref="PauseWhileOpen"/> on every hub tab root
+        /// and on the container, trade, give and crafting screens. Never on dialogue, the sleep card or the death screen.
+        /// </summary>
+        private static void AddMenuPause(GameObject root)
+        {
+            var manager = root.GetComponentInChildren<UIScreenManager>(true);
+            if (manager != null)
+            {
+                var tabs = new SerializedObject(manager).FindProperty("_tabPanelRoots");
+                for (int i = 0; i < tabs.arraySize; i++)
+                    if (tabs.GetArrayElementAtIndex(i).objectReferenceValue is GameObject tab) B.Get<PauseWhileOpen>(tab.transform);
+            }
+            else Debug.LogWarning("[HudSlateLayoutBuilder] UIScreenManager not found — tabs won't pause with the menu-pause option");
+            foreach (var screen in root.GetComponentsInChildren<ContainerUI>(true)) B.Get<PauseWhileOpen>(screen);
+            foreach (var screen in root.GetComponentsInChildren<NPCTradeUI>(true)) B.Get<PauseWhileOpen>(screen);
+            foreach (var screen in root.GetComponentsInChildren<GiveItemUI>(true)) B.Get<PauseWhileOpen>(screen);
+            foreach (var screen in root.GetComponentsInChildren<CookingUI>(true)) B.Get<PauseWhileOpen>(screen);
         }
 
         private static void Place(Transform t, RectTransform parent, float top, float height)
