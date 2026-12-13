@@ -2435,3 +2435,19 @@ Friendly, so settle these before a join ships:
 - **Escape hint during a Give window from a forced topic** (edge-case review): `[ESC] LEAVE` stays shown while the Give
   window owns Escape (`IsGiveWindowOpenOrJustClosed`). Rare (a forced topic with a give choice); hide the hint while the
   window is open if it shows up.
+
+## From spec-slate-and-bone-final-colours-and-body-font (2026-12-13)
+
+- **Tab widths are not idempotent:** re-running `Tools/UI/Build Slate Inventory` measures each Barlow tab word again
+  and narrows three `TabBar` instance widths in `UICanvas` (Inventory 116 → 111, Quests 78 → 71, Stats 65 → 55), which
+  shifts the tabs left. The committed widths are stale, likely measured while the dynamic Barlow atlas lacked glyphs.
+  Kept as they were (layout out of scope); accept the new widths on the next inventory rebuild, or make the Barlow
+  atlas static like the body font.
+- **Barlow heading atlas is dynamic:** `BarlowCondensed-SemiBold SDF.asset` changes in git whenever new glyphs are
+  drawn (tens of thousands of diff lines today, left uncommitted). Make it static the way `SlateFonts` builds the body font.
+- **Shared `ActionButton` stays on Liberation:** the Esc menu, confirm, death, save slot, main menu and crafting
+  buttons keep the placeholder face until those screens are reskinned; then add the prefab to `SlateFonts` and drop
+  the overrides in `InventoryDetailActions` / `TradeDetailActions`.
+- **Static atlases stay CPU-readable:** `SourceSans3-Regular SDF` (2048² Alpha8) and `IMFellEnglish-Italic SDF` keep
+  `m_IsReadable: 1` from their dynamic build, so a player keeps a CPU copy (~4 MB + 1 MB). Making them non-readable may
+  stop `SlateFonts` from completing them in place later; check TMP's behaviour before changing it.

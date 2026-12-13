@@ -220,8 +220,8 @@ markers, no position on the map.
 
 **Contrast (measured, WCAG, entry 27):** bone 9.26:1 and grey 5.37:1 at their worst (on a picked row); torch 5.76:1.
 `danger` and `moss` were lightened (36A) from `#C96A5E` and `#8FA06A` so that they pass 4.5:1 on slate, on a picked row
-and on the column over a bright sky (4.59:1 and 4.58:1 at worst). `UiSlate.Danger` / `UiSlate.Moss` still hold the old
-values until the code catches up. `disabled` stays below 4.5:1: disabled controls are exempt, and nothing disabled is
+and on the column over a bright sky (4.59:1 and 4.58:1 at worst); `UiSlate` holds the new
+values (spec-slate-and-bone-final-colours-and-body-font). `disabled` stays below 4.5:1: disabled controls are exempt, and nothing disabled is
 ever shown without a word that says why. No colour carries a meaning alone: every coloured state has a word or a sign
 (+4, −2, MISSING 1, SHUNNED).
 
