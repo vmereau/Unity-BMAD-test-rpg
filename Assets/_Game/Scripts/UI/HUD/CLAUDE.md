@@ -181,8 +181,8 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
   step's notch + label (Coins / Pouch / Deep) sits where that layer is reached (`StepTime × (i+1) / NoticeTime`), laid out
   once per attempt; a notch past the notice is hidden (out of reach this time). Notches are flat 3×20 bone bars, labels
   18 px; reached notch → torch; the twitch tints fill, notches and track danger.
-- Title "PICKPOCKET · NAME" (Barlow 18 caps) on a slate 90 % panel with a bone edge. Texts use **Truncate**: LiberationSans has no ellipsis glyph
-  (Ellipsis logs a warning and falls back).
+- Title "PICKPOCKET · NAME" (Barlow 18 caps) on a slate 90 % panel with a bone edge. Texts use **Truncate** (chosen when the body face was
+  LiberationSans, which has no ellipsis glyph; Source Sans 3 has one).
 - `InteractionPromptUI` fades its card out while `PickpocketGate.AttemptActive`.
 - Results reach the toast stack through **`OnTitledToast`** (`GameEventSO_TitledToast`: title + body): `NotificationToastUI`
   adds the body as a line to the card keyed `ToastRules.TitledKey(title)` (heading = title, XP line hidden). Any system can use it

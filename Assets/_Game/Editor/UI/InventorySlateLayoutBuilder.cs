@@ -26,7 +26,7 @@ namespace Game.Editor
         private const string CanvasPrefab = "Assets/_Game/Prefabs/UI/UICanvas.prefab";
         internal const string FrameSprite = "Assets/_Game/Art/UI/Sprites/UI_OutlineFrame.png";
         public const string WellSprite = "Assets/_Game/Art/UI/Sprites/UI_SlateWell.png";
-        internal const string BodyFont = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
+        internal const string BodyFont = SlateFonts.BodyFont; // Source Sans 3 (built by Tools/UI/Apply Slate Body Font)
         private const string HeadingTtf = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold.ttf";
         public const string HeadingFont = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold SDF.asset";
 

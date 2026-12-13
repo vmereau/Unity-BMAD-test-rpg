@@ -73,6 +73,10 @@ Action names (Cancel, Click, DialogueOption*, toggles): `Assets/_Game/CLAUDE.md`
   drop target) and destroyed by whichever of `OnEndDrag` / `OnDrop` runs, null-guarded — **and in the slot's `OnDisable`**
   (`OnEndDrag` never reaches a slot disabled / destroyed mid-drag, so the ghost would leak).
 - Text is `TMP_Text` only.
+- `UiSlate` is the one source of Slate & Bone colours in code, but the `Editor/UI/*SlateLayoutBuilder`s **bake** them
+  into serialized prefab fields (`InteractionPrompt._illegalColor`, `QuestBanner._failedColor`, `EquipmentSlot` valid
+  colours, the pickpocket `_twitchColor`…). After changing a token, re-run the builders, then grep prefabs for the old
+  float values.
 
 ---
 

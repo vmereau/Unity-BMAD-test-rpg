@@ -455,7 +455,7 @@ MonoBehaviour:
   _dividerImage: {fileID: 6475108185994459710}
   _startedColor: {r: 0.89411765, g: 0.8627451, b: 0.78431374, a: 1}
   _completedColor: {r: 0.8784314, g: 0.6392157, b: 0.3529412, a: 1}
-  _failedColor: {r: 0.7882353, g: 0.41568628, b: 0.36862746, a: 1}
+  _failedColor: {r: 0.83137256, g: 0.53333336, b: 0.49411765, a: 1}
 --- !u!1 &8479970288519712439
 GameObject:
   m_ObjectHideFlags: 0

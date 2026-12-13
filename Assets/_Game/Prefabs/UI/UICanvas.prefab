@@ -531,8 +531,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Pouch
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
+  m_sharedMaterial: {fileID: 5753959678911341096, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3166,7 +3166,7 @@ MonoBehaviour:
   _fillColor: {r: 0.8784314, g: 0.6392157, b: 0.3529412, a: 1}
   _notchColor: {r: 0.89411765, g: 0.8627451, b: 0.78431374, a: 1}
   _notchReachedColor: {r: 0.8784314, g: 0.6392157, b: 0.3529412, a: 1}
-  _twitchColor: {r: 0.7882353, g: 0.41568628, b: 0.36862746, a: 1}
+  _twitchColor: {r: 0.83137256, g: 0.53333336, b: 0.49411765, a: 1}
   _coinsLabel: Coins
   _lightLabel: Pouch
   _heavyLabel: Deep
@@ -8187,8 +8187,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Deep
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
+  m_sharedMaterial: {fileID: 5753959678911341096, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8324,8 +8324,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Coins
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
+  m_sharedMaterial: {fileID: 5753959678911341096, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

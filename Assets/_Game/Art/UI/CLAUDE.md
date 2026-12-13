@@ -90,8 +90,22 @@ Sprites not worth generating: crosshair (8×8), dividers / hairlines (use a 1-px
 `BarlowCondensed-SemiBold.ttf` (SIL OFL, licence beside it) + `BarlowCondensed-SemiBold SDF.asset` (dynamic TMP asset
 pre-filled with ASCII, built by `InventorySlateLayoutBuilder.EnsureHeadingFont`): the Slate & Bone heading face, always
 in capitals. `BarlowCondensed-SemiBold SDF Shadow.mat` (made by `HudSlateLayoutBuilder.EnsureShadowMaterial`: the same
-atlas with a black 85 % underlay) is for heading text over the open world (`EntityUI` names). Body text stays `LiberationSans SDF`, which has no ❖ ◆ ◊ ▲ ● ✕ glyphs: draw such marks as a rotated
-`Image`, not as text. Both faces are placeholders until the UX spec settles the fonts.
+atlas with a black 85 % underlay) is for heading text over the open world (`EntityUI` names).
+
+`SourceSans3-Regular.ttf` (+ `SourceSans3-OFL.txt`) → `SourceSans3-Regular SDF.asset`: the body face of every Slate &
+Bone screen and the HUD (UX DESIGN.md → Typography). A **static** atlas (2048², sampling 90, so play never rewrites the
+asset in git) holding ASCII, Latin-1, Latin Extended-A and `– — ‘ ’ “ ” • … − × ± ≈ ≤ ≥ ° → ← ↑ ↓ ↔`; anything else
+falls back to `LiberationSans SDF`. A character added to UI strings outside that set: add it to `SlateFonts.BodyExtras`
+and rerun the tool, which completes the atlas in place. **Never delete the asset to rebuild it**: every Slate text
+points at its GUID, and a new asset gets a new one. `IMFellEnglish-Italic SDF.asset` (static, 1024², ASCII + Latin-1 +
+`‘ ’ “ ” … – —`, Liberation fallback) is the parchment map's hand only.
+Both are built by `SlateFonts` (`Editor/UI/`), whose `Tools/UI/Apply Slate Body Font` also swaps Liberation Sans for
+the body face in the Slate & Bone prefabs and `UICanvas` subtrees (idempotent; the builders' body constant points to
+it). A shared prefab that non-Slate screens also use (`Common/ActionButton`) stays on Liberation; its instances inside
+Slate prefabs carry the body font as an override. A new Slate prefab with body text goes into `SlateFonts.ScopePrefabs`.
+Screens not yet reskinned (quest log, stats, skills, factions, crafting, Esc menu, death, confirm, sleep, loading) keep
+`LiberationSans SDF`, still the TMP default font. No face has ❖ ◆ ◊ ▲ ● ✕ ✓: draw such marks as a rotated `Image`,
+not as text.
 
 ---
 

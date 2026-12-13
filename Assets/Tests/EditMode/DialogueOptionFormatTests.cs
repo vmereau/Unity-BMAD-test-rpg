@@ -86,8 +86,8 @@ namespace Tests.EditMode
         [Test]
         public void Label_RichSuffix_AppendedUnescaped()
         {
-            string label = DialogueOptionFormat.Label("Train", " (<color=#C96A5E>5g</color>)");
-            Assert.That(label, Is.EqualTo("<noparse>Train</noparse> (<color=#C96A5E>5g</color>)"));
+            string label = DialogueOptionFormat.Label("Train", " (<color=#D4887E>5g</color>)");
+            Assert.That(label, Is.EqualTo("<noparse>Train</noparse> (<color=#D4887E>5g</color>)"));
         }
 
         [Test]
@@ -126,8 +126,8 @@ namespace Tests.EditMode
         [Test]
         public void ShortfallHex_IsSlateDanger()
         {
-            Assert.That(DialogueOptionFormat.ShortfallHex, Is.EqualTo("C96A5E"));
-            Assert.That(DialogueOptionFormat.GoldCostLabel(10, false), Is.EqualTo(" (<color=#C96A5E>10g</color>)"));
+            Assert.That(DialogueOptionFormat.ShortfallHex, Is.EqualTo("D4887E"));
+            Assert.That(DialogueOptionFormat.GoldCostLabel(10, false), Is.EqualTo(" (<color=#D4887E>10g</color>)"));
         }
 
         // ── CostLabel ─────────────────────────────────────────────────────────
@@ -137,7 +137,7 @@ namespace Tests.EditMode
         {
             var choice = new TeachChoiceOption { statPoints = 10, goldCost = 50 };
             Assert.That(DialogueOptionFormat.CostLabel(choice, TeachCostShortfall.Gold),
-                Is.EqualTo(" (10 LP, <color=#C96A5E>50g</color>)"));
+                Is.EqualTo(" (10 LP, <color=#D4887E>50g</color>)"));
         }
 
         [Test]

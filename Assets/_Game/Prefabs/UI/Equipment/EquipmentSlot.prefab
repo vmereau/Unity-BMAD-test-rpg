@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Slot
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
+  m_sharedMaterial: {fileID: 5753959678911341096, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -525,13 +525,13 @@ MonoBehaviour:
   _normalColor: {r: 0.89411765, g: 0.8627451, b: 0.78431374, a: 1}
   _hoverColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 0.8784314, g: 0.6392157, b: 0.3529412, a: 1}
-  _validColor: {r: 0.56078434, g: 0.627451, b: 0.41568628, a: 1}
-  _validHoverColor: {r: 0.7364706, g: 0.7764706, b: 0.6494118, a: 1}
+  _validColor: {r: 0.5686275, g: 0.63529414, b: 0.42745098, a: 1}
+  _validHoverColor: {r: 0.7411765, g: 0.7811765, b: 0.6564706, a: 1}
   _selectedRingColor: {r: 0.8784314, g: 0.6392157, b: 0.3529412, a: 1}
-  _validRingColor: {r: 0.56078434, g: 0.627451, b: 0.41568628, a: 1}
+  _validRingColor: {r: 0.5686275, g: 0.63529414, b: 0.42745098, a: 1}
   _lineColor: {r: 0.89411765, g: 0.8627451, b: 0.78431374, a: 0.56}
   _lineSelectedColor: {r: 0.8784314, g: 0.6392157, b: 0.3529412, a: 1}
-  _lineValidColor: {r: 0.56078434, g: 0.627451, b: 0.41568628, a: 1}
+  _lineValidColor: {r: 0.5686275, g: 0.63529414, b: 0.42745098, a: 1}
   _lineWidth: 2
   _lineHighlightWidth: 3
   _captionColor: {r: 0.89411765, g: 0.8627451, b: 0.78431374, a: 1}

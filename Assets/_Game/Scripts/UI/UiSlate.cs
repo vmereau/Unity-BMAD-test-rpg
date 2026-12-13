@@ -15,8 +15,8 @@ namespace Game.UI
         public static readonly Color Bone = new Color32(0xE4, 0xDC, 0xC8, 0xFF);
         public static readonly Color TextSecond = new Color32(0xA7, 0xA9, 0xAC, 0xFF);
         public static readonly Color Torch = new Color32(0xE0, 0xA3, 0x5A, 0xFF);
-        public static readonly Color Moss = new Color32(0x8F, 0xA0, 0x6A, 0xFF);
-        public static readonly Color Danger = new Color32(0xC9, 0x6A, 0x5E, 0xFF);
+        public static readonly Color Moss = new Color32(0x91, 0xA2, 0x6D, 0xFF);
+        public static readonly Color Danger = new Color32(0xD4, 0x88, 0x7E, 0xFF);
         public static readonly Color Scrim = new Color32(0x0B, 0x0D, 0x12, 0xFF);
 
         // HUD bar fills (spec-hud-slate-and-bone, mockup B_CSS HUD).

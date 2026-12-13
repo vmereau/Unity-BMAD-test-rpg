@@ -24,7 +24,7 @@ namespace Game.Editor
         private const string SilhouetteSprite = "Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png";
         private const string DashSprite = "Assets/_Game/Art/UI/Sprites/UI_LeaderDash.png";
         private const string FrameSprite = "Assets/_Game/Art/UI/Sprites/UI_OutlineFrame.png";
-        private const string FontAsset = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
+        private const string FontAsset = SlateFonts.BodyFont;
 
         // Slate & Bone (spec-inventory-slate-and-bone-proof): unframed over the world, tokens from UiSlate.
         private static readonly Color Ink = UiSlate.WithAlpha(UiSlate.Bone, 0.56f);
