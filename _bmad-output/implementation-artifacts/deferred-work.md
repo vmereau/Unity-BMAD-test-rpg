@@ -2540,7 +2540,7 @@ Friendly, so settle these before a join ships:
 
 ## From spec-options-screen (2026-12-13 split)
 
-- **Key remapping (Options → Controls), the next spec** — the Controls category ships read-only in spec-options-screen
+- **Key remapping (Options → Controls), deferred (user, 2026-12-14): not the next spec, no date** — the Controls category ships read-only in spec-options-screen
   (every keyboard action with its key). Still to build (UX EXPERIENCE.md → Input Schemes → Remapping): picking a row
   waits for a key; a key already taken is named, with swap or cancel; Restore defaults per category; Input System
   binding overrides saved and loaded (`SaveBindingOverridesAsJson`, PlayerPrefs). `InputSystem_Actions` is created
