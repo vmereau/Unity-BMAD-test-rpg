@@ -245,6 +245,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4043119749052839600}
   - component: {fileID: 2135756167343836152}
+  - component: {fileID: 5378162634685147822}
   m_Layer: 5
   m_Name: SaveSlotList
   m_TagString: Untagged
@@ -289,6 +290,20 @@ MonoBehaviour:
   _rowContainer: {fileID: 1531417906136468313}
   _rowPrefab: {fileID: 453316875547904295, guid: d936344627138cd409cf4086d4a78517, type: 3}
   _confirmDialog: {fileID: 0}
+--- !u!114 &5378162634685147822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6988743496078752109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &7389482966499946903
 GameObject:
   m_ObjectHideFlags: 0

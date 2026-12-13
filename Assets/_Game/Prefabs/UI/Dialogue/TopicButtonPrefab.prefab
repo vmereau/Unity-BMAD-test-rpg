@@ -389,6 +389,7 @@ GameObject:
   - component: {fileID: 934046554572198889}
   - component: {fileID: 1648237764015472164}
   - component: {fileID: 1026571645216390143}
+  - component: {fileID: 5621998588993278964}
   m_Layer: 0
   m_Name: TopicButtonPrefab
   m_TagString: Untagged
@@ -571,6 +572,20 @@ MonoBehaviour:
   _tagText: {fileID: 5456017425117252634}
   _label: {fileID: 3945776950370858673}
   _askedWord: {fileID: 6907145961844989717}
+--- !u!114 &5621998588993278964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459530989016116475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 1
+  _maxWidth: 0
 --- !u!1 &3630522948977686215
 GameObject:
   m_ObjectHideFlags: 0

@@ -175,6 +175,7 @@ GameObject:
   - component: {fileID: 1451182383601146289}
   - component: {fileID: 8592544241184337728}
   - component: {fileID: 5017557824697646869}
+  - component: {fileID: 2597468302332567371}
   m_Layer: 5
   m_Name: CookingRecipeRow
   m_TagString: Untagged
@@ -352,6 +353,20 @@ MonoBehaviour:
   _normalColor: {r: 0, g: 0, b: 0, a: 0.25}
   _selectedColor: {r: 0.85, g: 0.65, b: 0.3, a: 0.45}
   _unavailableTextColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+--- !u!114 &2597468302332567371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5045566897118092894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 1
+  _maxWidth: 0
 --- !u!1 &7269161265946044571
 GameObject:
   m_ObjectHideFlags: 0

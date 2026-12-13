@@ -287,6 +287,7 @@ GameObject:
   - component: {fileID: 6950605929589133729}
   - component: {fileID: 7373530451964208737}
   - component: {fileID: 7888598720539444714}
+  - component: {fileID: 2079698793141152823}
   m_Layer: 0
   m_Name: StatusEffectIcon
   m_TagString: Untagged
@@ -392,6 +393,20 @@ MonoBehaviour:
   _icon: {fileID: 689908139197502828}
   _timeLabel: {fileID: 4030991553837420029}
   _stackLabel: {fileID: 3365460252597903796}
+--- !u!114 &2079698793141152823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6230693053470261916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &7430886755018345358
 GameObject:
   m_ObjectHideFlags: 0

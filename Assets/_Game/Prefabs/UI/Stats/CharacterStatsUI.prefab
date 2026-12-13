@@ -1408,6 +1408,7 @@ GameObject:
   - component: {fileID: 2154272635099682140}
   - component: {fileID: 2574537885025167069}
   - component: {fileID: 2286991205460424344}
+  - component: {fileID: 5847739706771829020}
   m_Layer: 0
   m_Name: CharacterStatsUI
   m_TagString: Untagged
@@ -1478,6 +1479,25 @@ MonoBehaviour:
   _onPlayerStaminaChanged: {fileID: 11400000, guid: 1523c4c1ba30dfe4a8a9ae8fcd8f9921, type: 2}
   _onStatsChanged: {fileID: 11400000, guid: 8f13c981f3628ed46b9663ddf753556c, type: 2}
   _onXPGained: {fileID: 11400000, guid: 387e2bcb26e7a7748b746e85c754c376, type: 2}
+  _factionLinesRoot: {fileID: 0}
+  _factionLineTemplate: {fileID: 0}
+  _screenManager: {fileID: 0}
+  _onPlayerFactionChanged: {fileID: 0}
+  _onLoadFinished: {fileID: 0}
+--- !u!114 &5847739706771829020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4941319140095992896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &6453991462232084452
 GameObject:
   m_ObjectHideFlags: 0
@@ -1489,6 +1509,8 @@ GameObject:
   - component: {fileID: 6519243124802535399}
   - component: {fileID: 8198134090112663785}
   - component: {fileID: 2878755394428957959}
+  - component: {fileID: 296796544921612674}
+  - component: {fileID: 7152907147569104206}
   m_Layer: 0
   m_Name: Panel_BG
   m_TagString: Untagged
@@ -1554,6 +1576,50 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &296796544921612674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6453991462232084452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
+--- !u!114 &7152907147569104206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6453991462232084452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
+  m_Content: {fileID: 4006865126778232573}
+  m_Horizontal: 0
+  m_Vertical: 1
+  m_MovementType: 2
+  m_Elasticity: 0.1
+  m_Inertia: 1
+  m_DecelerationRate: 0.135
+  m_ScrollSensitivity: 30
+  m_Viewport: {fileID: 6519243124802535399}
+  m_HorizontalScrollbar: {fileID: 0}
+  m_VerticalScrollbar: {fileID: 0}
+  m_HorizontalScrollbarVisibility: 0
+  m_VerticalScrollbarVisibility: 0
+  m_HorizontalScrollbarSpacing: 0
+  m_VerticalScrollbarSpacing: 0
+  m_OnValueChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7233013740858734575
 GameObject:
   m_ObjectHideFlags: 0

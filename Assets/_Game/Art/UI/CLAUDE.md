@@ -195,8 +195,16 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   scene change) to `Previews/UI_<Screen>_Preview.png`; empty item grids get `ItemSlot` placeholders,
   runtime-toggled panels are shown, every `Image` rect is outlined. A **preview of the implemented UI**, not
   a generation input.
-- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `QuestLog`, `Character`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
-  tab, item card without its runtime-hidden price row), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `DeathScreen`,
+- `UILayoutCapture.Capture(screen, width, height, textScale, hudScale)` — the same at a resolution (the canvas's
+  `CanvasScaler` factor) and a text size / HUD scale, to `Temp/UiScaleCaptures/UI_<Screen>_<w>x<h>_t<pct>_h<pct>.png`.
+- `UILayoutCapture.Check(screen, width, height, textScale, hudScale)` — list of problems: text past its box (15 % of
+  its size), a cut label showing nothing but "…", a button label cut, a graphic leaving the screen (masks counted), HUD
+  corner groups overlapping each other / the subtitles / the dialogue band. **`CheckMatrix()`** (`Tools/UI/Check UI Scale
+  Matrix`) runs every screen × 100 / 140 / 200 % × 1280×720 / 2560×1440 / 3840×2160 (HUD × 75 / 100 / 150 %), writes
+  `Temp/UiScaleCaptures/matrix.txt` and a 4K 200 % capture per screen. Must report 0 issues. It takes ~2 min: over MCP
+  the call can drop while Unity keeps running — wait for `matrix.txt`.
+- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `QuestLog`, `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
+  tab, item card without its runtime-hidden price row), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen`,
   `ConfirmDialog`, `Loading` (`UILayoutCapture.Screens` — update it when the
   hierarchy changes). Menu: `Tools/UI/Capture All Layout Previews`. MCP: `execute_code` →
   `return Game.Editor.UILayoutCapture.Capture("Inventory");`.
@@ -205,7 +213,8 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 
 ## Constraints From the Implementation
 
-- **1920×1080 reference, fixed pixel sizes** — `UICanvas` is Screen Space Overlay with no `CanvasScaler`.
+- **1920×1080 reference** — `UICanvas` is Screen Space Overlay with a `CanvasScaler` (Scale With Screen Size,
+  1920×1080, Expand): sizes are 1080p pixels at every resolution. Text grows with the text-size setting (up to 200 %).
 - **Item icons are square with a flat mid-gray background baked in** (`Items/CLAUDE.md`) — the `SlotWell`
   centre must read well around a gray square: dark and plain.
 - **Stat polarity colors** (`StatPolarity`) and the **illegal (theft) prompt red** are text tints — use the

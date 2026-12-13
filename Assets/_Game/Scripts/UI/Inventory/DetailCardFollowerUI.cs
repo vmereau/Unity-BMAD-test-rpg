@@ -46,6 +46,19 @@ namespace Game.UI
 
         public void MarkLayoutDirty() => _dirty = true;
 
+        private void OnEnable()
+        {
+            UiScaleSettings.TextScaleChanged += HandleTextScaleChanged;
+            _dirty = true;
+        }
+
+        private void OnDisable()
+        {
+            UiScaleSettings.TextScaleChanged -= HandleTextScaleChanged;
+        }
+
+        private void HandleTextScaleChanged(float scale) => _dirty = true;
+
         /// <summary>Hides the card at once (screen closing), whatever the panel state.</summary>
         public void HideCard()
         {
@@ -74,7 +87,8 @@ namespace Game.UI
             {
                 _dirty = false;
                 if (_row != null && _row.parent is RectTransform content) LayoutRebuilder.ForceRebuildLayoutImmediate(content);
-                LayoutRebuilder.ForceRebuildLayoutImmediate(_card);
+                // Lays the card out; at a large text size, steps its text down (never under 100 %) until it fits.
+                UiTextScaleGroup.FitTreeToHeight(_card, _maxBottom - _minTop);
             }
 
             float height = _card.rect.height;

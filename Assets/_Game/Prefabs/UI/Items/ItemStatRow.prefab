@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8589723311616002923}
   - component: {fileID: 2729243595132488019}
   - component: {fileID: 2313186386723559800}
+  - component: {fileID: 7528773089774873148}
   m_Layer: 0
   m_Name: ItemStatRow
   m_TagString: Untagged
@@ -102,6 +103,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.UI.ItemStatRowUI
   _label: {fileID: 5809670378514363050}
   _value: {fileID: 2921107935065188663}
+--- !u!114 &7528773089774873148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2058291753946734079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 1
+  _maxWidth: 0
 --- !u!1 &6879780022460447325
 GameObject:
   m_ObjectHideFlags: 0

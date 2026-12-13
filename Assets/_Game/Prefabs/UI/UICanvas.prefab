@@ -230,6 +230,7 @@ GameObject:
   - component: {fileID: 3223178421401054722}
   - component: {fileID: 1827770374772705127}
   - component: {fileID: 4304684416026347168}
+  - component: {fileID: 8608315065940875618}
   m_Layer: 0
   m_Name: Clock
   m_TagString: Untagged
@@ -351,6 +352,20 @@ MonoBehaviour:
   _moonIcon: {fileID: 506915774878446742}
   _timeText: {fileID: 5828292635923158216}
   _radius: 46
+--- !u!114 &8608315065940875618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 102040581648219084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d53ca5a0da3bac14b8ad21e138a0ee42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.HudScaleUI
+  _corner: {x: 1, y: 1}
+  _keepWidth: 0
 --- !u!1 &129145895287564954
 GameObject:
   m_ObjectHideFlags: 0
@@ -1717,6 +1732,7 @@ GameObject:
   - component: {fileID: 5387183705386780388}
   - component: {fileID: 2841957487410636658}
   - component: {fileID: 6140108162663996083}
+  - component: {fileID: 9026734055435770531}
   m_Layer: 5
   m_Name: Vitals
   m_TagString: Untagged
@@ -1771,6 +1787,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe7f312ac1ad0c44c995bc95deb5a9e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.UI.HudDockUI
+--- !u!114 &9026734055435770531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280634601762956558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d53ca5a0da3bac14b8ad21e138a0ee42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.HudScaleUI
+  _corner: {x: 0, y: 0}
+  _keepWidth: 0
 --- !u!1 &1285463493539018887
 GameObject:
   m_ObjectHideFlags: 0
@@ -2695,6 +2725,7 @@ GameObject:
   - component: {fileID: 4348843928657181494}
   - component: {fileID: 7288943514674511700}
   - component: {fileID: 4617715369595959969}
+  - component: {fileID: 6023846926639165551}
   m_Layer: 5
   m_Name: SpeechBubbleLayer
   m_TagString: Untagged
@@ -2780,6 +2811,18 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 1
+--- !u!114 &6023846926639165551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2474854164428480224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8460984f4536e5e439e927bc5c4e02f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleIgnore
 --- !u!1 &2562956899083622671
 GameObject:
   m_ObjectHideFlags: 0
@@ -5912,6 +5955,7 @@ GameObject:
   - component: {fileID: 8931477126896054597}
   - component: {fileID: 7554861268619305414}
   - component: {fileID: 6484993418532524696}
+  - component: {fileID: 4767621135392283213}
   m_Layer: 5
   m_Name: NotificationContainer
   m_TagString: Untagged
@@ -6035,6 +6079,20 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 1
+--- !u!114 &4767621135392283213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5656354241791465631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d53ca5a0da3bac14b8ad21e138a0ee42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.HudScaleUI
+  _corner: {x: 1, y: 1}
+  _keepWidth: 1
 --- !u!1 &5678550641871471827
 GameObject:
   m_ObjectHideFlags: 0
@@ -7283,6 +7341,8 @@ GameObject:
   - component: {fileID: 7402360993085326698}
   - component: {fileID: 8045043646823514201}
   - component: {fileID: 784549950727652734}
+  - component: {fileID: 2846961747690626293}
+  - component: {fileID: 3601028162561666040}
   m_Layer: 5
   m_Name: UICanvas
   m_TagString: Untagged
@@ -7393,6 +7453,43 @@ MonoBehaviour:
   _onLoadStarted: {fileID: 11400000, guid: 1ff9a30a7364fed40ae365d87646d6a7, type: 2}
   _onPlayerDied: {fileID: 11400000, guid: cdfd40fa21998884ba086a3430342c99, type: 2}
   _onPlayerKnockedOut: {fileID: 11400000, guid: e95f69b49a889ac408a3b4d3ee346dfd, type: 2}
+--- !u!114 &2846961747690626293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7125228962140372625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
+--- !u!114 &3601028162561666040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7125228962140372625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 1
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
 --- !u!1 &7138416080532084853
 GameObject:
   m_ObjectHideFlags: 0
@@ -9877,14 +9974,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7612439421780340795, guid: 475ecd1f79c4ce449a0b539c1c4ecfed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1327347172528453267}
   m_SourcePrefab: {fileID: 100100000, guid: 475ecd1f79c4ce449a0b539c1c4ecfed, type: 3}
 --- !u!114 &67349770398529940 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1943719749694398090, guid: 475ecd1f79c4ce449a0b539c1c4ecfed, type: 3}
   m_PrefabInstance: {fileID: 1879756492290975518}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 8336987270621517605}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe7f312ac1ad0c44c995bc95deb5a9e0, type: 3}
@@ -9900,12 +10000,31 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6292792226064063791, guid: 475ecd1f79c4ce449a0b539c1c4ecfed, type: 3}
   m_PrefabInstance: {fileID: 1879756492290975518}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 8336987270621517605}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c2572e2e97263e4f9d0831b73f65503, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.UI.ActionBarUI
+--- !u!1 &8336987270621517605 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7612439421780340795, guid: 475ecd1f79c4ce449a0b539c1c4ecfed, type: 3}
+  m_PrefabInstance: {fileID: 1879756492290975518}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1327347172528453267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8336987270621517605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d53ca5a0da3bac14b8ad21e138a0ee42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.HudScaleUI
+  _corner: {x: 1, y: 0}
+  _keepWidth: 0
 --- !u!1001 &2738270511600062047
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14314,7 +14433,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2431767226805184188, guid: 4e47aa8a95df7124d961079a9af71f3a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 116
+      value: 111
       objectReference: {fileID: 0}
     - target: {fileID: 2431767226805184188, guid: 4e47aa8a95df7124d961079a9af71f3a, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -14338,7 +14457,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5590053365683813746, guid: 4e47aa8a95df7124d961079a9af71f3a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 65
+      value: 55
       objectReference: {fileID: 0}
     - target: {fileID: 5590053365683813746, guid: 4e47aa8a95df7124d961079a9af71f3a, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -14382,7 +14501,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6858274619998931081, guid: 4e47aa8a95df7124d961079a9af71f3a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 78
+      value: 71
       objectReference: {fileID: 0}
     - target: {fileID: 6858274619998931081, guid: 4e47aa8a95df7124d961079a9af71f3a, type: 3}
       propertyPath: m_AnchoredPosition.x

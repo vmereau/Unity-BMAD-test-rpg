@@ -173,6 +173,7 @@ GameObject:
   - component: {fileID: 1784036555826587661}
   - component: {fileID: 3421032713206456063}
   - component: {fileID: 1926594177192770280}
+  - component: {fileID: 5325302489975352472}
   m_Layer: 0
   m_Name: CookingRecipeActions
   m_TagString: Untagged
@@ -246,6 +247,20 @@ MonoBehaviour:
   _craftCountText: {fileID: 5438202318910161444}
   _craftButton: {fileID: 3035150482223437858}
   _craftLabel: {fileID: 3444600560070619816}
+--- !u!114 &5325302489975352472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1834596973899904100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &3848646418972466546
 GameObject:
   m_ObjectHideFlags: 0

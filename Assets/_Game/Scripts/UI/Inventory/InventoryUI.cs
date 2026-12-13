@@ -91,6 +91,7 @@ namespace Game.UI
             _onGoldChanged?.AddListener(HandleGoldChanged);
             _onInventoryChanged?.AddListener(HandleInventoryChanged);
             if (_filterBar != null) _filterBar.FilterChanged += HandleFilterChanged;
+            UiScaleSettings.TextScaleChanged += HandleTextScaleChanged;
             UpdateGoldDisplay();
             if (_isOpen) BorrowHud(); // re-enabled while still the open tab (OnDisable released the HUD)
         }
@@ -102,7 +103,14 @@ namespace Game.UI
             _onGoldChanged?.RemoveListener(HandleGoldChanged);
             _onInventoryChanged?.RemoveListener(HandleInventoryChanged);
             if (_filterBar != null) _filterBar.FilterChanged -= HandleFilterChanged;
+            UiScaleSettings.TextScaleChanged -= HandleTextScaleChanged;
             ReleaseHud(); // a tab closed by deactivation (load, death) must not leave the HUD hidden
+        }
+
+        // Rows and card re-lay at the new text size: fit the card again on the next placement.
+        private void HandleTextScaleChanged(float scale)
+        {
+            _cardLayoutDirty = true;
         }
 
         /// <summary>Slate look of the shared detail panel; public so the layout preview can apply it in edit mode.</summary>
@@ -150,7 +158,8 @@ namespace Game.UI
             {
                 _cardLayoutDirty = false;
                 if (_contentRoot is RectTransform content) LayoutRebuilder.ForceRebuildLayoutImmediate(content);
-                LayoutRebuilder.ForceRebuildLayoutImmediate(_detailCard);
+                // Lays the card out; at a large text size, steps its text down (never under 100 %) until it fits.
+                UiTextScaleGroup.FitTreeToHeight(_detailCard, _cardMaxBottom - _cardMinTop);
             }
 
             float top = _cardEquipmentTop;

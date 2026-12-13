@@ -11,7 +11,7 @@ Nested inside `Player.prefab`. Edit `UICanvas.prefab` directly for layout; Playe
 on `Player.prefab`.
 
 ```
-UICanvas                 (Canvas + GraphicRaycaster + UIScreenManager — NO CanvasScaler)
+UICanvas                 (Canvas + CanvasScaler 1920×1080 Expand + GraphicRaycaster + UIScreenManager)
 ├── EventSystem          (EventSystem + InputSystemUIInputModule, plain Transform)
 ├── Menus                (tab-based screen panels; a plain Transform at the screen centre)
 │   ├── InventoryUI / QuestLogUI / CharacterStatsUI / SkillsUI / FactionScreenUI   (inactive by default; FactionScreenUI → FactionListPanel (rows = Prefabs/UI/Factions/FactionRow.prefab) / FactionInfoPanel)
@@ -43,7 +43,11 @@ UICanvas                 (Canvas + GraphicRaycaster + UIScreenManager — NO Can
 
 ## Rules
 
-- **No `CanvasScaler`**: HUD elements use fixed pixel sizes.
+- **`CanvasScaler`** Scale With Screen Size, 1920×1080, Expand: author in 1080p pixels (`Scripts/UI/CLAUDE.md` → Canvas).
+  Every UI prefab with text carries a `UiTextScaleGroup` on its root, list rows with `_growHeight` (re-run
+  `Tools/UI/Apply UI Scale Setup` after adding one; `Scripts/UI/CLAUDE.md` → UI scale settings).
+- **A scroll view needs a working mask**: a `Mask` with no Graphic clips nothing (the quest log viewports had one,
+  replaced by `RectMask2D`); `UiScaleSetup` fixes such viewports. Larger text makes content outgrow its view.
 - **A prefab whose root has a `Canvas`** (nested-canvas HUD pieces like `QuestBanner`): saved on its own
   (`SaveAsPrefabAsset` of an unparented GO), Unity treats it as a root canvas and writes **`m_LocalScale` 0**, anchors /
   pivot / size 0 and drops `m_OverrideSorting`. The nested instance only overrides what was set while nested, so the

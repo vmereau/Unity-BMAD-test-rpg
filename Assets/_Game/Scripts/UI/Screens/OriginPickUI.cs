@@ -56,9 +56,9 @@ namespace Game.UI
                 {
                     label.text = origin.displayName;
                     // Three buttons share the row: shrink long names instead of clipping them.
-                    label.enableAutoSizing = true;
-                    label.fontSizeMin = 16f;
-                    label.fontSizeMax = label.fontSize;
+                    // Through the text-size group, which owns the label's sizes (the button prefab has one).
+                    float size = UiTextScaleGroup.GetBaseSize(label);
+                    UiTextScaleGroup.SetBaseAutoSize(label, Mathf.Min(UiSlate.MIN_TEXT_SIZE, size), size);
                 }
                 var captured = origin;
                 button.onClick.AddListener(() => Select(captured));

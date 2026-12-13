@@ -871,6 +871,7 @@ GameObject:
   - component: {fileID: 3932340078369889212}
   - component: {fileID: 4673072882628614354}
   - component: {fileID: 4607842356007206220}
+  - component: {fileID: 3755026896757153837}
   m_Layer: 0
   m_Name: DetailCard
   m_TagString: Untagged
@@ -980,6 +981,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &3755026896757153837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3056038712827422425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 445
 --- !u!1 &3109023240158615371
 GameObject:
   m_ObjectHideFlags: 0
@@ -1969,6 +1984,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8181133240242037746}
+  - component: {fileID: 4435615338906275046}
   m_Layer: 0
   m_Name: ColumnHeader
   m_TagString: Untagged
@@ -1998,6 +2014,28 @@ RectTransform:
   m_AnchoredPosition: {x: 28, y: -122}
   m_SizeDelta: {x: 634, y: 30}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &4435615338906275046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7097343117915644343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a99e5349b08510f4aa7e17b9129500e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiRowColumns
+  _columns:
+  - Cell: {fileID: 2479143649445639460}
+    GrowBase: 52
+    MaxGrow: 48
+  - Cell: {fileID: 6720142956862860053}
+    GrowBase: 200
+    MaxGrow: 40
+  - Cell: {fileID: 1129303043648532182}
+    GrowBase: 0
+    MaxGrow: 0
 --- !u!1 &7108957181961997043
 GameObject:
   m_ObjectHideFlags: 0
@@ -2444,6 +2482,7 @@ GameObject:
   - component: {fileID: 4639911119566946275}
   - component: {fileID: 951930436658663643}
   - component: {fileID: 3689721063312422794}
+  - component: {fileID: 7672851868472862345}
   m_Layer: 0
   m_Name: GiveItemUI
   m_TagString: Untagged
@@ -2550,6 +2589,20 @@ MonoBehaviour:
   _restViewport: {fileID: 7366909373665036337}
   _minTop: 20
   _maxBottom: 1060
+--- !u!114 &7672851868472862345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8256153902783850566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &8522463048846691081
 GameObject:
   m_ObjectHideFlags: 0

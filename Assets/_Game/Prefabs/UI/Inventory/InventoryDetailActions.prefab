@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6079105443483314118}
   - component: {fileID: 2861226386320871561}
   - component: {fileID: 4381181647793279332}
+  - component: {fileID: 1999220266932346954}
   m_Layer: 0
   m_Name: InventoryDetailActions
   m_TagString: Untagged
@@ -96,6 +97,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 2
   m_VerticalFit: 2
+--- !u!114 &1999220266932346954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6805226909736822805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1001 &3383300072748276519
 PrefabInstance:
   m_ObjectHideFlags: 0

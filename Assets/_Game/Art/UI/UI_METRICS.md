@@ -7,7 +7,10 @@
 
 ## UI Metrics (1920×1080, origin top-left — measured 2026-10-22)
 
-Re-measure with `UILayoutCapture.Measure` after any layout change and update this table.
+Re-measure with `UILayoutCapture.Measure` after any layout change and update this table. Sizes are 1080p canvas pixels:
+the `UICanvas` `CanvasScaler` (Scale With Screen Size, 1920×1080, Expand) keeps them at every resolution. Measured at
+100 % text size; at a larger text size (up to 200 %) texts grow, list rows get taller, cards / columns widen to their caps
+and the toast stack drops its oldest cards when it outgrows its area (`Scripts/UI/CLAUDE.md` → UI scale settings).
 
 | Screen | Element | Rect (x, y, w×h) | Notes |
 |--------|---------|------------------|-------|

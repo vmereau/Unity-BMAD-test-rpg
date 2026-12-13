@@ -37,6 +37,10 @@ namespace Game.Editor
         private const float RowH = 46f, RowPad = 8f;
         private const float NameX = 66f, NameW = 370f, TypeX = 450f, TypeW = 200f, ValueX = 694f, ValueW = 52f;
         private const float CardX = 944f, CardW = 430f;
+        // Text size (spec-ui-scale-text-size-hud-scale): the card widens up to the gap before the paper doll (1396, hairline
+        // 6 px out, 10 px air); type and value columns widen by at most these many pixels at 200 %.
+        private const float CardMaxW = 1396f - CardX - 6f - 10f;
+        internal const float TypeMaxGrow = 40f, ValueMaxGrow = 48f;
         private const float TabH = 54f, TabGap = 38f, TabTop = 44f, TabFont = 26f;
         private const float MenuW = 260f, MenuRowH = 38f;
         internal const float Body = 18f;
@@ -207,6 +211,8 @@ namespace Game.Editor
                 var valueText = BodyText(RightCell(rt, "Value", ListW - ValueX - ValueW, ValueW), UiSlate.Bone, TextAlignmentOptions.MidlineRight);
                 valueText.text = "0";
 
+                SetColumns(rt, rt.Find("Value"), ValueW, rt.Find("Type"), TypeW, nameCell);
+
                 var row = Get<ItemRowUI>(rt);
                 var so = new SerializedObject(row);
                 Ref(so, "_iconImage", iconImg);
@@ -365,6 +371,7 @@ namespace Game.Editor
                 var oldHeadStat = head.Find("HeadStat");
                 if (oldHeadStat != null) UnityEngine.Object.DestroyImmediate(oldHeadStat.gameObject);
                 HeadLabel(head, "HeadValue", "VALUE", ValueX - 40f, ValueW + 40f, TextAlignmentOptions.MidlineRight);
+                // Header columns follow the row's (UiRowColumns below, once the type filter heading exists).
                 var headLine = Child(column, "HeaderLine");
                 TopLeft(headLine, new Vector2(ListX, ListTop - 1f), new Vector2(ListW, 1f));
                 Flat(headLine, UiSlate.WithAlpha(UiSlate.Bone, 0.38f));
@@ -422,6 +429,7 @@ namespace Game.Editor
 
                     // Heading: text + chevron (no type picked) or cross (clears the picked type).
                     var headType = Cell(head, "HeadTypeFilter", TypeX, TypeW + 30f);
+                    SetColumns(head, head.Find("HeadValue"), ValueW, headType, TypeW, head.Find("HeadName"));
                     var headImg = Get<Image>(headType);
                     headImg.sprite = null;
                     headImg.color = Color.clear;
@@ -517,6 +525,7 @@ namespace Game.Editor
                 var cardFitter = Get<ContentSizeFitter>(card);
                 cardFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
                 cardFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+                SetCardMaxWidth(card, CardMaxW);
                 Frame(card, "Edge", frame, 0f, 1.5f, UiSlate.Bone);                             // 2 px
                 Frame(card, "Hair", frame, -6f, 3f, UiSlate.WithAlpha(UiSlate.Bone, 0.31f));    // 1 px, 6 px out
                 var detail = root.GetComponentInChildren<ItemDetailPanelUI>(true);
@@ -767,6 +776,40 @@ namespace Game.Editor
         /// <summary>Row geometry of <c>InventoryRow.prefab</c>, for the column headers of other lists.</summary>
         internal const float RowNameX = NameX, RowTypeRight = ListW - TypeX - TypeW, RowTypeW = TypeW,
                              RowValueRight = ListW - ValueX - ValueW, RowValueW = ValueW, RowListW = ListW;
+
+        /// <summary>
+        /// Text-size columns (<see cref="UiRowColumns"/>) on a row or a column header: value and type widen with the text,
+        /// the name gives way. Headers use the row's widths as growth bases so both stay aligned.
+        /// </summary>
+        internal static void SetColumns(RectTransform owner, Transform value, float valueW, Transform type, float typeW, Transform name)
+        {
+            if (value == null || type == null || name == null)
+                throw new InvalidOperationException($"{owner.name}: Value / Type / Name cell missing for UiRowColumns");
+            var columns = Get<UiRowColumns>(owner);
+            var so = new SerializedObject(columns);
+            var list = so.FindProperty("_columns");
+            list.arraySize = 3;
+            SetColumn(list.GetArrayElementAtIndex(0), value, valueW, ValueMaxGrow);
+            SetColumn(list.GetArrayElementAtIndex(1), type, typeW, TypeMaxGrow);
+            SetColumn(list.GetArrayElementAtIndex(2), name, 0f, 0f);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void SetColumn(SerializedProperty column, Transform cell, float growBase, float maxGrow)
+        {
+            column.FindPropertyRelative("Cell").objectReferenceValue = cell;
+            column.FindPropertyRelative("GrowBase").floatValue = growBase;
+            column.FindPropertyRelative("MaxGrow").floatValue = maxGrow;
+        }
+
+        /// <summary>Text-size card width cap (<see cref="UiTextScaleGroup"/> <c>_maxWidth</c>) on a detail card.</summary>
+        internal static void SetCardMaxWidth(RectTransform card, float maxWidth)
+        {
+            var group = Get<UiTextScaleGroup>(card);
+            var so = new SerializedObject(group);
+            so.FindProperty("_maxWidth").floatValue = maxWidth;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         internal static void VLine(RectTransform parent, string name, float x, float width, Color color)
         {

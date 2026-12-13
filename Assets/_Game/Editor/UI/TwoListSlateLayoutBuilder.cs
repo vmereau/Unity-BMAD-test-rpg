@@ -36,6 +36,7 @@ namespace Game.Editor
         private const float TitleTop = 44f, TitleH = 54f, TitleFont = 26f;
         private const float HeaderTop = 122f, ListTop = 154f, ListBottom = 904f, FootTop = 908f, GoldTop = 914f;
         private const float CardX = 745f, CardW = 430f;
+        private const float CardMaxW = 1200f - CardX - 6f - 4f; // text size: up to the right column (hairline 6 px out)
         private const float TakeAllW = 170f;
 
         private struct Column
@@ -301,6 +302,7 @@ namespace Game.Editor
             HeadRight(head, "HeadType", "TYPE", B.RowTypeRight, B.RowTypeW, TextAlignmentOptions.MidlineLeft);
             HeadRight(head, "HeadValue", valueHeading.ToUpperInvariant(), B.RowValueRight, B.RowValueW + 60f,
                       TextAlignmentOptions.MidlineRight);
+            B.SetColumns(head, head.Find("HeadValue"), B.RowValueW, head.Find("HeadType"), B.RowTypeW, head.Find("HeadName"));
             var headLine = B.Child(col, "HeaderLine");
             B.TopLeft(headLine, new Vector2(Pad, ListTop - 1f), new Vector2(ListW, 1f));
             B.Flat(headLine, UiSlate.WithAlpha(UiSlate.Bone, 0.38f));
@@ -435,6 +437,7 @@ namespace Game.Editor
             var frame = AssetDatabase.LoadAssetAtPath<Sprite>(B.FrameSprite);
             var card = B.Child(root, "DetailCard");
             B.TopLeft(card, new Vector2(CardX, ListTop), new Vector2(CardW, 400f));
+            B.SetCardMaxWidth(card, CardMaxW);
             var image = B.Get<Image>(card);
             image.sprite = null;
             image.color = UiSlate.Slate;

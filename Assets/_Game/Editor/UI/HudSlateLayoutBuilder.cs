@@ -545,6 +545,7 @@ namespace Game.Editor
             if (health.transform.parent == game) vitals.SetSiblingIndex(health.transform.GetSiblingIndex()); // first build only
             B.Get<CanvasGroup>(vitals);
             var vitalsDock = B.Get<HudDockUI>(vitals);
+            SetHudCorner(vitals, new Vector2(0f, 0f));
             Place(status.transform, vitals, StatusTop, StatusH);
             Place(health.transform, vitals, HpTop, BarH);
             Place(stamina.transform, vitals, StaTop, BarH);
@@ -567,12 +568,14 @@ namespace Game.Editor
             barRt.pivot = new Vector2(0.5f, 0f);
             barRt.anchoredPosition = new Vector2(-Margin - QuickBarW * 0.5f, 1080f - QuickBarTop - SlotSize);
             SkinActionBar(bar.gameObject);
+            SetHudCorner(barRt, new Vector2(1f, 0f)); // HUD scale keeps the bar's right edge at 1860
 
             // Toast cards (10B), right edge.
             var toastRt = (RectTransform)toasts.transform;
             toastRt.anchorMin = toastRt.anchorMax = toastRt.pivot = new Vector2(1f, 1f);
             toastRt.anchoredPosition = new Vector2(-Margin, -ToastTop);
             toastRt.sizeDelta = new Vector2(ToastW, ToastH);
+            SetHudCorner(toastRt, new Vector2(1f, 1f), keepWidth: true); // the cards grow, the lane beside the dialogue band stays 380
             var toastLayout = toasts.GetComponent<VerticalLayoutGroup>();
             toastLayout.childAlignment = TextAnchor.UpperRight;
             toastLayout.spacing = 6f;
@@ -613,6 +616,7 @@ namespace Game.Editor
             SkinPrompt(prompt.gameObject);
             SkinBanner(banner.gameObject);
             SkinClock(clock);
+            SetHudCorner((RectTransform)clock.transform, new Vector2(1f, 1f));
             SkinMeter(meter);
             SkinEye(eye);
             if (game.Find("Crosshair") is RectTransform cross)
@@ -628,6 +632,16 @@ namespace Game.Editor
         {
             t.SetParent(parent, false);
             B.TopLeft((RectTransform)t, new Vector2(0f, top), new Vector2(VitalsW, height));
+        }
+
+        /// <summary>HUD scale (spec-ui-scale-text-size-hud-scale): the group scales toward <paramref name="corner"/> of its bounds.</summary>
+        private static void SetHudCorner(RectTransform rt, Vector2 corner, bool keepWidth = false)
+        {
+            var scale = B.Get<HudScaleUI>(rt);
+            var so = new SerializedObject(scale);
+            so.FindProperty("_corner").vector2Value = corner;
+            so.FindProperty("_keepWidth").boolValue = keepWidth;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void SkinClock(HudClockUI clock)

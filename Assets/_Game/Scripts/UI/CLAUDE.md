@@ -25,11 +25,43 @@
 
 ## Canvas
 
-- `UICanvas` (nested in `Player.prefab`) is **Screen Space - Overlay with no `CanvasScaler`** — HUD and menu
-  elements use fixed pixel sizes. World Space only for diegetic UI (`EntityUI`).
+- `UICanvas` (nested in `Player.prefab`) is **Screen Space - Overlay with a `CanvasScaler`**: Scale With Screen Size,
+  reference **1920×1080**, match **Expand** (spec-ui-scale-text-size-hud-scale; the MainMenu canvases too). Layouts are
+  authored in 1080p pixels and keep their proportions at 720p / 1440p / 4K. World Space only for diegetic UI (`EntityUI`).
+  Set up by `Editor/UI/UiScaleSetup` (`Tools/UI/Apply UI Scale Setup`, idempotent).
 - Frequently changing elements get their **own nested Canvas** (e.g. `InteractionPrompt`) so they don't
   rebuild the whole `UICanvas`.
 - Creating a Canvas via MCP: see the `renderMode` quirk in the root `CLAUDE.md`.
+
+---
+
+## UI scale settings (text size, HUD scale)
+
+- **`UiScaleSettings`** (device settings, PlayerPrefs `settings.textScale` 1–2 / `settings.hudScale` 0.75–1.5, default
+  1): `Get*` / `Set*` (clamp, NaN → default, raise `TextScaleChanged` / `HudScaleChanged`, applied live) + `Save()` when
+  an edit ends. No Options rows yet; dev menus `Tools/UI/Text Size/…` and `Tools/UI/HUD Scale/…` (live in Play; in edit
+  mode they only store the value).
+- **Text size** only grows text: **`UiTextScaleGroup`** on the root of every `Prefabs/UI` prefab with a TMP text
+  (added by `UiScaleSetup`; nested groups own their own texts; **`UiTextScaleIgnore`** opts a subtree out — the bark
+  subtitles). At 100 % authored values are restored exactly; above, `fontSize` = base × s with auto-size [base, base × s]
+  (an authored auto-size range keeps its min). Ellipsis / Truncate texts (list names) get no auto-size: they grow and cut,
+  capped by one line of their box; **button labels** (parent is a `Selectable`) always auto-size, never cut.
+  `_growHeight` (list rows, `UiScaleSetup.RowPrefabs`) adds `UiScaleMath.RowHeightGrowth` to the row and its
+  LayoutElement; `_maxWidth` widens a card up to a cap. Icons, wells and frames never scale.
+- **Code that sets a font size at runtime** must use `UiTextScaleGroup.SetBaseSize` / `SetBaseAutoSize` (the group keeps
+  the 100 % size in a hidden `UiTextBase`; a raw `fontSize` write is overwritten on the next apply). Code that adds texts
+  under a group after `OnEnable` calls `group.Refresh()`. A text never scaled is not touched at 100 %. **Never
+  `Instantiate` a scaled in-scene group as a template**: its row height / card width / column bases are read again
+  from the grown rect (only text sizes travel, in `UiTextBase`) — clone the prefab asset. Fixed-height cards fit with `UiTextScaleGroup.FitTreeToHeight`
+  (steps the scale down until the card fits; the inventory / two-list detail cards).
+- **`UiRowColumns`** (inventory rows + column headers): fixed right-hand columns (value, type) widen up to `MaxGrow`,
+  the flexible name column gives up the width. Built by the Slate layout builders.
+- A fixed panel whose content outgrows it at 200 % becomes a clamped vertical scroll (`UiScaleSetup.OverflowPanels`:
+  `CharacterStatsUI/Panel_BG`); add a panel there rather than shrinking text.
+- **HUD scale**: `HUD/HudScaleUI` on the four corner groups (vitals, quick bar, toasts, clock) — see `HUD/CLAUDE.md`.
+- **Body text is never under 18 px at 100 %** (`UiSlate.MIN_TEXT_SIZE`; auto-size minimums too) — only the quick-bar key
+  digits are smaller (`UiScaleSetup.IsSmallTextAllowed`, test `UiScaleTests`).
+- **Check** after any layout change: `UILayoutCapture.CheckMatrix()` (`Art/UI/CLAUDE.md` → Layout Tools).
 
 ---
 
@@ -88,7 +120,8 @@ Action names (Cancel, Click, DialogueOption*, toggles): `Assets/_Game/CLAUDE.md`
 | HIGH | `_input` used in `OnEnable` / `OnDisable` without the null guard |
 | HIGH | Drag ghost missing `raycastTarget = false` |
 | MEDIUM | `_input.Dispose()` in `OnDisable` instead of `OnDestroy` — input dead after the first re-enable |
-| MEDIUM | `CanvasScaler` added to `UICanvas` — every fixed-pixel HUD layout would rescale |
+| MEDIUM | `fontSize` written at runtime on a text under a `UiTextScaleGroup` — use `UiTextScaleGroup.SetBaseSize` (the next text-size apply undoes a raw write) |
+| MEDIUM | New `Prefabs/UI` prefab with TMP text and no `UiTextScaleGroup` on its root — re-run `Tools/UI/Apply UI Scale Setup` |
 | MEDIUM | `GetComponent*` in `Update` — cache in `Awake` |
 | MEDIUM | Game-state polling in `Update` instead of a `GameEventSO` subscription |
 | LOW | `new WaitForSeconds()` inside fade coroutines — cache per instance only, never in a `static` / shared field (concurrent coroutines would share one deadline — see `HUD/CLAUDE.md` toasts) |

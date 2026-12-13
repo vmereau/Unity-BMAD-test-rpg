@@ -665,6 +665,7 @@ GameObject:
   - component: {fileID: 7836878817093377824}
   - component: {fileID: 9218988694342056152}
   - component: {fileID: 5663619832223957979}
+  - component: {fileID: 7450264874783244182}
   m_Layer: 0
   m_Name: InventoryContextMenu
   m_TagString: Untagged
@@ -758,6 +759,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &7450264874783244182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7581732013569071410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &8599661421030619371
 GameObject:
   m_ObjectHideFlags: 0

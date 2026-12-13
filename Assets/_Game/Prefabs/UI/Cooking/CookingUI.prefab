@@ -3188,6 +3188,7 @@ GameObject:
   - component: {fileID: 8179754844260271781}
   - component: {fileID: 9099447940003885073}
   - component: {fileID: 1683689824655198617}
+  - component: {fileID: 7635320129019606993}
   m_Layer: 5
   m_Name: CookingUI
   m_TagString: Untagged
@@ -3282,6 +3283,20 @@ MonoBehaviour:
   _onPlayerDied: {fileID: 11400000, guid: cdfd40fa21998884ba086a3430342c99, type: 2}
   _onPlayerKnockedOut: {fileID: 11400000, guid: e95f69b49a889ac408a3b4d3ee346dfd, type: 2}
   _onActionBarUsed: {fileID: 11400000, guid: d33d89798b722c2429f69c5af4824e7d, type: 2}
+--- !u!114 &7635320129019606993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8749048344796993095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &8870941244133701824
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4674529578098465384}
   - component: {fileID: 7506859833599481962}
   - component: {fileID: 6531019699142154294}
+  - component: {fileID: 3236061163725827944}
   m_Layer: 0
   m_Name: SkillSlot
   m_TagString: Untagged
@@ -196,6 +197,20 @@ MonoBehaviour:
   _unlearnedTextColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _iconPlaceholderColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _unlearnedIconAlpha: 0.4
+--- !u!114 &3236061163725827944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2611445461918771511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 1
+  _maxWidth: 0
 --- !u!1 &3431275267515370322
 GameObject:
   m_ObjectHideFlags: 0

@@ -42,6 +42,7 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 | `HudVisibilityUI` / `HudHiderSet` | On `UICanvas/Game` (+ `CanvasGroup`). Hides the whole HUD (alpha 0, no raycasts / interaction) while ≥ 1 hider is registered (`AddHider` / `RemoveHider`, counted by the pure `HudHiderSet`, `HudHiderSetTests`). HUD components keep running while hidden — never `SetActive(false)` the HUD (they'd miss event raises). `NotificationContainer`, `QuestBanner` and `SpeechBubbleLayer` have a `CanvasGroup` with `ignoreParentGroups` so feedback stays visible. |
 | `HideHudWhileOpen` | On the root of each world screen that toggles its own GameObject (`ContainerUI`, `NPCTradeUI`, `CookingUI`, `GiveItemUI`, and `DialoguePanel` since spec-dialogue-panel-slate-and-bone; `_hud` → `Game`): registers in `OnEnable`, unregisters in `OnDisable`. **A new world screen opts in by adding this component** — no screen-type references in the HUD. The Stats / Quests / Skills / Factions tabs don't hide the HUD; the Inventory tab does, through `InventoryUI` (`AddHider` on open), and keeps the action bar (drag target) and the vitals on screen with `HudDockUI`. |
 | `HudDockUI` | On `ActionBar` and `Vitals` (+ `CanvasGroup`; was `ActionBarDockUI`, same GUID). `Dock(worldPosition)` moves the rect's pivot to a marker and sets `ignoreParentGroups` so it stays visible and clickable while the HUD group is hidden; `Undock()` restores both. The Inventory tab docks the bar at `Column/QuickBarDock` and the vitals at `VitalsDock` (under the paper doll). Find the bar's dock via `ActionBarUI`, not `GetComponentInChildren<HudDockUI>` (two exist). |
+| `HudScaleUI` | HUD scale setting (`UiScaleSettings` 75–150 %) on the four HUD corner groups (`Vitals` corner 0,0 · `ActionBar` 1,0 · `Clock` 1,1 · `NotificationContainer` 1,1 with `_keepWidth`), added by `HudSlateLayoutBuilder.SetHudCorner`. Scales `localScale` around its screen corner (anchoredPosition shifted so the corner stays). `_keepWidth` divides the width by the scale so toast cards stay in their lane, under the clock, off the dialogue band. Off (scale 1) while `HudDockUI.IsDocked` (inventory); `HudDockUI` calls `EnsureCaptured` before docking and `Refresh` after. Prompt, banner, subtitles, pickpocket meter and witness eye are not scaled. |
 | `NotificationToastUI` / `ToastRules` | Grouped toast cards (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages, plus quest progress entries — see Notification toasts below |
 | `QuestProgressToastUI` | The one toast card (`QuestProgressToast.prefab`): heading / body / XP texts + `SetWarning` (danger heading), filled by `NotificationToastUI` |
 | `WitnessEyeUI` | Witness eye under the crosshair (spec-pickpocket-core): shown only while sneaking; open + torch when `PlayerWitnessSense.IsSeen`, shut + TextSecond 75 % otherwise. **Polls** the sense in `LateUpdate` (continuous state, same exception as `AimSpreadUI`); hidden while the cursor is unlocked. `_sense` is a `Player.prefab` override. |
@@ -90,7 +91,7 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 - `LateUpdate` anchors the card (pivot bottom-center) above the target collider's top via `WorldToScreenPoint`, clamps it
   inside `_screenMargin` (16 px, static `ClampToScreen`, tested by `InteractionPromptUITests`), and fades
   `CanvasGroup.alpha`. Hidden while `CursorManager.IsLocked` is false (menus) or the target is behind the camera /
-  destroyed. Fixed pixel sizes (UICanvas has no CanvasScaler). The `E` key label is authored text.
+  destroyed. Sizes are 1080p canvas pixels (the `CanvasScaler` scales them). The `E` key label is authored text.
 - `data.illegal` (theft) tints verb + name `_illegalColor` (defaults cached from the texts in `Awake`); the key label
   keeps its colour.
 - **Rows:** `Card` (VerticalLayoutGroup) = `PrimaryRow` (`[E]` badge + verb / name / `ReasonText`) + `ExecuteRow`
@@ -148,6 +149,8 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
   `OnLockpickFailed`, `OnRewardGoldGained` / `OnRewardItemReceived` (`PlayerRewards`), `_onRecipeLearned`,
   `_onMealBonusGained`, `_onSleepRefused`, `_onCombatNotification`, `_onCraftingRefused`.
 - Errors+disables if `_container` / `_cardPrefab` unassigned; warns (continues) on a missing channel.
+- **Height trim** (UI scale): after a spawn / restart, `LateUpdate` drops the oldest cards while the stack is taller
+  than the container (larger text or HUD scale), always keeping the newest.
 
 ---
 

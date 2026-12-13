@@ -45,6 +45,7 @@ namespace Game.Editor
             { "QuestLog", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestInfoPanel/EmptyState" } } },
             { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" } } },
             { "Skills", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/SkillsUI" } } },
+            { "Factions", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/FactionScreenUI" } } },
             { "Container", new ScreenDef { Roots = new[] { "ContainerUI" }, Flat = true } },
             { "Trade", new ScreenDef { Roots = new[] { "NPCTradeUI" }, Flat = true } },
             { "Give", new ScreenDef { Roots = new[] { "GiveItemUI" }, Hidden = new[] { "GiveItemUI/DetailCard/EmptyHint" }, Flat = true } },
@@ -52,6 +53,8 @@ namespace Game.Editor
             { "Dialogue", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/ResponseWrapper", "DialoguePanel/ContentArea/TopicsScrollView/Scrollbar" }, Flat = true } },
             { "DialogueLine", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/TopicsScrollView", "DialoguePanel/Header/EscapeHint" }, Flat = true } },
             { "GameMenu", new ScreenDef { Roots = new[] { "GameMenu" }, Hidden = new[] { "GameMenu/Panel/Window/MainButtons/SaveBlockedText", "GameMenu/Panel/Window/SaveSlotList", "GameMenu/Panel/Window/OptionsUI", "GameMenu/Panel/Window/BackButton" } } },
+            { "Options", new ScreenDef { Roots = new[] { "GameMenu" }, Hidden = new[] { "GameMenu/Panel/Window/MainButtons", "GameMenu/Panel/Window/SaveSlotList" } } },
+            { "Sleep", new ScreenDef { Roots = new[] { "SleepScreen" }, Hidden = new[] { "SleepScreen/Fade" } } },
             { "DeathScreen", new ScreenDef { Roots = new[] { "DeathScreen" } } },
             { "ConfirmDialog", new ScreenDef { Roots = new[] { "ConfirmDialog" } } },
             { "Loading", new ScreenDef { Roots = new[] { "LoadingOverlay" } } },
@@ -69,54 +72,50 @@ namespace Game.Editor
         /// <summary>Captures <paramref name="screen"/> to Art/UI/Previews/UI_&lt;Screen&gt;_Preview.png. Returns the asset path or an "ERROR: …" string.</summary>
         public static string Capture(string screen)
         {
+            return Capture(screen, Width, Height, 1f, 1f, OutputFolder);
+        }
+
+        /// <summary>
+        /// Captures <paramref name="screen"/> at a screen resolution (the canvas follows its <c>CanvasScaler</c>) with a
+        /// text size and a HUD scale (spec-ui-scale-text-size-hud-scale), into <paramref name="folder"/> (default
+        /// <see cref="ScaleCaptureFolder"/>, outside Assets). Returns the file path or an "ERROR: …" string.
+        /// </summary>
+        public static string Capture(string screen, int width, int height, float textScale, float hudScale, string folder = null)
+        {
             if (!Screens.TryGetValue(screen, out ScreenDef def))
                 return $"ERROR: unknown screen '{screen}'. Known: {string.Join(", ", Screens.Keys)}";
 
+            bool preview = folder == OutputFolder;
+            folder ??= ScaleCaptureFolder;
             GameObject root = PrefabUtility.LoadPrefabContents(CanvasPrefabPath);
             RenderTexture renderTexture = null;
             Texture2D texture = null;
             try
             {
-                var camera = new GameObject("UILayoutCaptureCamera").AddComponent<Camera>();
-                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camera.gameObject, root.scene);
-                camera.scene = root.scene;
-                camera.clearFlags = CameraClearFlags.SolidColor;
-                camera.backgroundColor = BackgroundColor;
-                camera.orthographic = true;
-                renderTexture = new RenderTexture(Width, Height, 24);
-                camera.targetTexture = renderTexture;
-
-                var canvas = root.GetComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceCamera;
-                canvas.worldCamera = camera;
-                canvas.planeDistance = 10f;
-
-                string error = ShowOnly(root.transform, def);
+                string error = Prepare(root, def, width, height, textScale, hudScale, out Camera camera, out renderTexture);
                 if (error != null) return error;
 
-                FillEmptyItemGrids(root.transform);
-                FillInventoryList(root.transform);
-                FillTwoListScreens(root.transform);
-                FillHudFeedback(root.transform);
-                FillDialogue(root.transform);
-                BuildFilterTabs(root.transform);
-                RebuildLayout(root);
-
+                // Runs the RectMask2D culling (ClipperRegistry) the player loop would run before drawing.
+                Canvas.ForceUpdateCanvases();
                 camera.Render();
                 RenderTexture previous = RenderTexture.active;
                 RenderTexture.active = renderTexture;
-                texture = new Texture2D(Width, Height, TextureFormat.RGB24, false);
-                texture.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
+                texture = new Texture2D(width, height, TextureFormat.RGB24, false);
+                texture.ReadPixels(new Rect(0, 0, width, height), 0, 0);
                 RenderTexture.active = previous;
 
                 if (!def.Flat) DrawOutlines(texture, root.transform);
                 texture.Apply();
 
-                Directory.CreateDirectory(OutputFolder);
-                string assetPath = $"{OutputFolder}/UI_{CanonicalName(screen)}_Preview.png";
-                File.WriteAllBytes(assetPath, texture.EncodeToPNG());
-                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceSynchronousImport);
-                return assetPath;
+                Directory.CreateDirectory(folder);
+                string name = preview
+                    ? $"UI_{CanonicalName(screen)}_Preview.png"
+                    : $"UI_{CanonicalName(screen)}_{width}x{height}_t{Mathf.RoundToInt(textScale * 100f)}_h{Mathf.RoundToInt(hudScale * 100f)}.png";
+                string path = $"{folder}/{name}";
+                File.WriteAllBytes(path, texture.EncodeToPNG());
+                if (path.StartsWith("Assets/", StringComparison.Ordinal))
+                    AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                return path;
             }
             catch (Exception e)
             {
@@ -128,6 +127,124 @@ namespace Game.Editor
                 if (renderTexture != null) UnityEngine.Object.DestroyImmediate(renderTexture);
                 if (texture != null) UnityEngine.Object.DestroyImmediate(texture);
             }
+        }
+
+        /// <summary>Where the scale captures and the matrix check write (project Temp folder, never committed).</summary>
+        public const string ScaleCaptureFolder = "Temp/UiScaleCaptures";
+
+        /// <summary>
+        /// Shows <paramref name="def"/> on a screen-space-camera canvas rendering into a <paramref name="width"/> ×
+        /// <paramref name="height"/> texture, scaled by the canvas's own <c>CanvasScaler</c>, fills the runtime lists, then
+        /// applies the text size and HUD scale as the runtime components do.
+        /// </summary>
+        private static string Prepare(GameObject root, ScreenDef def, int width, int height, float textScale, float hudScale,
+                                      out Camera camera, out RenderTexture renderTexture)
+        {
+            camera = new GameObject("UILayoutCaptureCamera").AddComponent<Camera>();
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camera.gameObject, root.scene);
+            camera.scene = root.scene;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = BackgroundColor;
+            camera.orthographic = true;
+            renderTexture = new RenderTexture(width, height, 24);
+            camera.targetTexture = renderTexture;
+
+            var canvas = root.GetComponent<Canvas>();
+            var scaler = root.GetComponent<CanvasScaler>();
+            float factor = ScaleFactor(scaler, width, height);
+            if (scaler != null) scaler.enabled = false; // its OnDisable resets the factor: set it after
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = camera;
+            canvas.planeDistance = 10f;
+            canvas.scaleFactor = factor;
+
+            string error = ShowOnly(root.transform, def);
+            if (error != null) return error;
+
+            FillEmptyItemGrids(root.transform);
+            FillInventoryList(root.transform);
+            FillTwoListScreens(root.transform);
+            FillHudFeedback(root.transform);
+            FillDialogue(root.transform);
+            BuildFilterTabs(root.transform);
+
+            ApplyScales(root.transform, textScale, hudScale);
+            RebuildLayout(root);
+            AfterScale(root.transform, textScale);
+            RebuildLayout(root);
+            return null;
+        }
+
+        /// <summary>The scale factor <paramref name="scaler"/> gives at a screen size (Scale With Screen Size; 1 without a scaler).</summary>
+        public static float ScaleFactor(CanvasScaler scaler, int width, int height)
+        {
+            if (scaler == null || scaler.uiScaleMode == CanvasScaler.ScaleMode.ConstantPixelSize)
+                return scaler != null ? scaler.scaleFactor : 1f;
+            if (scaler.uiScaleMode != CanvasScaler.ScaleMode.ScaleWithScreenSize) return 1f;
+            Vector2 reference = scaler.referenceResolution;
+            float wr = width / reference.x, hr = height / reference.y;
+            switch (scaler.screenMatchMode)
+            {
+                case CanvasScaler.ScreenMatchMode.Expand: return Mathf.Min(wr, hr);
+                case CanvasScaler.ScreenMatchMode.Shrink: return Mathf.Max(wr, hr);
+                default:
+                    float log = Mathf.Lerp(Mathf.Log(wr, 2f), Mathf.Log(hr, 2f), scaler.matchWidthOrHeight);
+                    return Mathf.Pow(2f, log);
+            }
+        }
+
+        // NotificationToastUI.TrimToHeight for the preview cards (they are not in its active list): oldest first.
+        private static void TrimToasts(Transform root)
+        {
+            foreach (var toasts in root.GetComponentsInChildren<Game.UI.NotificationToastUI>(false))
+            {
+                var container = new SerializedObject(toasts).FindProperty("_container").objectReferenceValue as RectTransform;
+                if (container == null) container = (RectTransform)toasts.transform;
+                float scale = container.localScale.y > 0f ? container.localScale.y : 1f;
+                float max = container.rect.height / scale;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(container);
+                for (int i = 0; i < container.childCount - 1 && LayoutUtility.GetPreferredHeight(container) > max; i++)
+                {
+                    container.GetChild(i).gameObject.SetActive(false);
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(container);
+                }
+            }
+        }
+
+        // The card fit the hosts do when they place a dirty card (runtime reads the setting; here the preview's size).
+        private static void FitCard(MonoBehaviour host, RectTransform card, string minTopField, string maxBottomField, float textScale)
+        {
+            if (card == null || !card.gameObject.activeInHierarchy) return;
+            var so = new SerializedObject(host);
+            float max = so.FindProperty(maxBottomField).floatValue - so.FindProperty(minTopField).floatValue;
+            Game.UI.UiTextScaleGroup.FitTreeToHeight(card, max, textScale);
+        }
+
+        private static void ApplyScales(Transform root, float textScale, float hudScale)
+        {
+            Game.UI.UiTextScaleGroup.ApplyTree(root, textScale);
+            foreach (var columns in root.GetComponentsInChildren<Game.UI.UiRowColumns>(true)) columns.Apply(textScale);
+            foreach (var hud in root.GetComponentsInChildren<Game.UI.HudScaleUI>(true)) hud.Apply(hudScale);
+        }
+
+        // Layout that depends on the scaled rows: the card beside the picked row, the dialogue list height.
+        private static void AfterScale(Transform root, float textScale)
+        {
+            foreach (var follower in root.GetComponentsInChildren<Game.UI.DetailCardFollowerUI>(false))
+            {
+                FitCard(follower, follower.Card, "_minTop", "_maxBottom", textScale);
+                follower.Place();
+            }
+            foreach (var inventory in root.GetComponentsInChildren<Game.UI.InventoryUI>(false))
+            {
+                var card = new SerializedObject(inventory).FindProperty("_detailCard").objectReferenceValue as RectTransform;
+                FitCard(inventory, card, "_cardMinTop", "_cardMaxBottom", textScale);
+                inventory.PlaceCard();
+            }
+            FitDialogueList(root);
+            TrimToasts(root);
+            // ScrollRect clamps in LateUpdate, which never runs here: a list taller than its viewport starts at the top.
+            foreach (var scroll in root.GetComponentsInChildren<ScrollRect>(false)) scroll.verticalNormalizedPosition = 1f;
         }
 
         /// <summary>
@@ -168,6 +285,213 @@ namespace Game.Editor
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
+        }
+
+        // ── UI scale checks (spec-ui-scale-text-size-hud-scale) ─────────────────
+
+        public static readonly Vector2Int[] MatrixResolutions = { new(1280, 720), new(2560, 1440), new(3840, 2160) };
+        public static readonly float[] MatrixTextScales = { 1f, 1.4f, 2f };
+        public static readonly float[] MatrixHudScales = { 0.75f, 1f, 1.5f };
+
+        [MenuItem("Tools/UI/Check UI Scale Matrix")]
+        private static void CheckMatrixMenu()
+        {
+            string report = CheckMatrix();
+            Debug.Log($"[UILayoutCapture] {report}");
+        }
+
+        /// <summary>
+        /// Every screen (or <paramref name="onlyScreen"/>) × text 100 / 140 / 200 % × 1280×720, 2560×1440, 3840×2160 (the HUD
+        /// also × HUD 75 / 100 / 150 %): texts overflowing their box and graphics leaving the screen. Issues that repeat at
+        /// several resolutions are listed once. With <paramref name="captures"/>, also writes the 200 % captures at 3840×2160
+        /// to <see cref="ScaleCaptureFolder"/>. The report is saved there as <c>matrix.txt</c>.
+        /// </summary>
+        public static string CheckMatrix(string onlyScreen = null, bool captures = true)
+        {
+            var issues = new SortedDictionary<string, SortedSet<string>>(StringComparer.Ordinal);
+            int runs = 0;
+            var capturePaths = new List<string>();
+            foreach (string screen in Screens.Keys)
+            {
+                if (onlyScreen != null && !string.Equals(screen, onlyScreen, StringComparison.OrdinalIgnoreCase)) continue;
+                float[] hudScales = string.Equals(screen, "HUD", StringComparison.OrdinalIgnoreCase) ? MatrixHudScales : new[] { 1f };
+                foreach (float hud in hudScales)
+                foreach (float text in MatrixTextScales)
+                foreach (Vector2Int res in MatrixResolutions)
+                {
+                    runs++;
+                    foreach (string issue in Check(screen, res.x, res.y, text, hud))
+                    {
+                        string key = $"{screen} t{Mathf.RoundToInt(text * 100f)} h{Mathf.RoundToInt(hud * 100f)}: {issue}";
+                        if (!issues.TryGetValue(key, out SortedSet<string> resolutions)) issues[key] = resolutions = new SortedSet<string>();
+                        resolutions.Add($"{res.x}x{res.y}");
+                    }
+                }
+                if (captures)
+                    capturePaths.Add(Capture(screen, 3840, 2160, 2f, hudScales[hudScales.Length - 1]));
+            }
+
+            var sb = new StringBuilder($"UI scale matrix: {runs} runs, {issues.Count} issue(s)\n");
+            foreach (var pair in issues) sb.AppendLine($"  {pair.Key}  [{string.Join(", ", pair.Value)}]");
+            foreach (string path in capturePaths) sb.AppendLine($"  capture: {path}");
+            Directory.CreateDirectory(ScaleCaptureFolder);
+            File.WriteAllText($"{ScaleCaptureFolder}/matrix{(onlyScreen != null ? "_" + onlyScreen : "")}.txt", sb.ToString());
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Lays out <paramref name="screen"/> as <see cref="Capture(string,int,int,float,float,string)"/> does and returns its
+        /// problems: a text whose glyphs leave its box by more than 15 % of its size (2 px at least) (ellipsis / truncate texts are cut on purpose:
+        /// only reported when nothing but the ellipsis is left), and a visible graphic (clipped by its masks) that leaves the screen by more than 1 px.
+        /// </summary>
+        public static List<string> Check(string screen, int width, int height, float textScale, float hudScale)
+        {
+            var issues = new List<string>();
+            if (!Screens.TryGetValue(screen, out ScreenDef def))
+            {
+                issues.Add($"ERROR: unknown screen '{screen}'");
+                return issues;
+            }
+
+            GameObject root = PrefabUtility.LoadPrefabContents(CanvasPrefabPath);
+            RenderTexture renderTexture = null;
+            try
+            {
+                string error = Prepare(root, def, width, height, textScale, hudScale, out _, out renderTexture);
+                if (error != null) { issues.Add(error); return issues; }
+                var canvasRect = (RectTransform)root.transform;
+                Rect screenRect = new(0f, 0f, canvasRect.rect.width, canvasRect.rect.height);
+
+                foreach (var text in root.GetComponentsInChildren<TMPro.TMP_Text>(false))
+                {
+                    if (!text.enabled || string.IsNullOrEmpty(text.text) || text.color.a <= 0.01f) continue;
+                    text.ForceMeshUpdate();
+                    if (text.textInfo == null || text.textInfo.characterCount == 0) continue;
+                    if (Game.UI.UiTextScaleGroup.IsCutOnPurpose(text))
+                    {
+                        // Cut on purpose is fine, cut away is not: a label showing nothing, or only the ellipsis.
+                        int visible = 0;
+                        for (int c = 0; c < text.textInfo.characterCount; c++)
+                            if (text.textInfo.characterInfo[c].isVisible) visible++;
+                        if (visible <= 1 && text.text.Trim().Length > 1)
+                            issues.Add($"text cut away {PathOf(text.transform, root.transform)} (font {text.fontSize:0}, box {text.rectTransform.rect.height:0} high)");
+                        else if (Game.UI.UiTextScaleGroup.IsButtonLabel(text) && text.isTextTruncated)
+                            issues.Add($"button label cut {PathOf(text.transform, root.transform)} (font {text.fontSize:0})");
+                        continue;
+                    }
+                    Bounds b = text.textBounds;
+                    Rect r = text.rectTransform.rect;
+                    float dx = Mathf.Max(r.xMin - b.min.x, b.max.x - r.xMax);
+                    float dy = Mathf.Max(r.yMin - b.min.y, b.max.y - r.yMax);
+                    // Glyph bounds vs the line box differ by a few pixels with the font size: tolerate 15 % of it.
+                    float tolerance = Mathf.Max(2f, text.fontSize * 0.15f);
+                    if (dx > tolerance || dy > tolerance)
+                        issues.Add($"text overflows {PathOf(text.transform, root.transform)} by {Mathf.Max(0f, dx):0}x{Mathf.Max(0f, dy):0} (font {text.fontSize:0})");
+                }
+
+                foreach (var graphic in root.GetComponentsInChildren<Graphic>(false))
+                {
+                    if (!graphic.enabled || graphic.color.a <= 0.01f) continue;
+                    Rect r = ToCanvasPixels(graphic.rectTransform, canvasRect);
+                    if (r.width <= 0f || r.height <= 0f) continue;
+                    if (!ClipByMasks(graphic.transform, canvasRect, ref r)) continue;
+                    float outside = Mathf.Max(Mathf.Max(screenRect.xMin - r.xMin, r.xMax - screenRect.xMax),
+                                              Mathf.Max(screenRect.yMin - r.yMin, r.yMax - screenRect.yMax));
+                    if (outside > 1f)
+                        issues.Add($"leaves the screen {PathOf(graphic.transform, root.transform)} by {outside:0} px");
+                }
+                if (string.Equals(screen, "HUD", StringComparison.OrdinalIgnoreCase)) CheckHudOverlaps(root.transform, canvasRect, issues);
+                return issues;
+            }
+            catch (Exception e)
+            {
+                issues.Add($"ERROR: {e.Message}");
+                return issues;
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+                if (renderTexture != null) UnityEngine.Object.DestroyImmediate(renderTexture);
+            }
+        }
+
+        /// <summary>Dialogue band zone (UX DESIGN.md): its x range, from its bottom edge y 1036 up to y 500 (top-left coordinates).</summary>
+        private const float BandTopY = 500f, BandBottomY = 1036f;
+
+        // The four HUD corners (HudScaleUI groups, visible graphics only) must not overlap each other, the bark subtitle line
+        // (shown over the HUD) or, for the groups still shown during dialogue (toasts), the dialogue band zone.
+        private static void CheckHudOverlaps(Transform root, RectTransform canvasRect, List<string> issues)
+        {
+            var zones = new List<(string name, Rect rect)>();
+            var inDialogue = new List<bool>(); // shown while the dialogue hides the HUD (CanvasGroup ignoreParentGroups: toasts)
+            foreach (var hud in root.GetComponentsInChildren<Game.UI.HudScaleUI>(false))
+            {
+                if (!TryVisibleBounds(hud.transform, canvasRect, out Rect bounds)) continue;
+                zones.Add((hud.name, bounds));
+                inDialogue.Add(hud.TryGetComponent(out CanvasGroup group) && group.ignoreParentGroups);
+            }
+            int corners = zones.Count;
+            int bandIndex = -1;
+
+            Transform band = root.Find("DialoguePanel");
+            if (band != null)
+            {
+                Rect b = ToCanvasPixels((RectTransform)band, canvasRect);
+                float h = canvasRect.rect.height;
+                bandIndex = zones.Count;
+                zones.Add(("dialogue band zone", Rect.MinMaxRect(b.xMin, h - BandBottomY, b.xMax, h - BandTopY)));
+            }
+            var barks = root.GetComponentInChildren<Game.UI.SpeechBubbleUI>(false);
+            var stack = barks != null ? new SerializedObject(barks).FindProperty("_container").objectReferenceValue as RectTransform : null;
+            if (stack != null && TryVisibleBounds(stack, canvasRect, out Rect lines)) zones.Add(("subtitle line", lines));
+
+            for (int i = 0; i < corners; i++)
+            for (int j = i + 1; j < zones.Count; j++)
+            {
+                if (j == bandIndex && !inDialogue[i]) continue; // hidden with the rest of the HUD during dialogue
+                Rect a = zones[i].rect, c = zones[j].rect;
+                float w = Mathf.Min(a.xMax, c.xMax) - Mathf.Max(a.xMin, c.xMin);
+                float h = Mathf.Min(a.yMax, c.yMax) - Mathf.Max(a.yMin, c.yMin);
+                if (w > 1f && h > 1f) issues.Add($"HUD overlap: {zones[i].name} and {zones[j].name} ({w:0}x{h:0} px)");
+            }
+        }
+
+        private static bool TryVisibleBounds(Transform group, RectTransform canvasRect, out Rect bounds)
+        {
+            bounds = default;
+            bool any = false;
+            foreach (var graphic in group.GetComponentsInChildren<Graphic>(false))
+            {
+                if (!graphic.enabled || graphic.color.a <= 0.01f) continue;
+                Rect r = ToCanvasPixels(graphic.rectTransform, canvasRect);
+                if (r.width <= 0f || r.height <= 0f) continue;
+                bounds = any ? Rect.MinMaxRect(Mathf.Min(bounds.xMin, r.xMin), Mathf.Min(bounds.yMin, r.yMin),
+                                               Mathf.Max(bounds.xMax, r.xMax), Mathf.Max(bounds.yMax, r.yMax)) : r;
+                any = true;
+            }
+            return any;
+        }
+
+        // Intersects r with every RectMask2D / Mask (with a Graphic: one without clips nothing) above the graphic; false when nothing stays visible.
+        private static bool ClipByMasks(Transform t, RectTransform canvasRect, ref Rect r)
+        {
+            for (Transform p = t.parent; p != null && p != canvasRect; p = p.parent)
+            {
+                if (!(p.TryGetComponent(out RectMask2D rm) && rm.enabled) && !(p.TryGetComponent(out Mask m) && m.enabled && m.graphic != null)) continue;
+                Rect clip = ToCanvasPixels((RectTransform)p, canvasRect);
+                float xMin = Mathf.Max(r.xMin, clip.xMin), yMin = Mathf.Max(r.yMin, clip.yMin);
+                float xMax = Mathf.Min(r.xMax, clip.xMax), yMax = Mathf.Min(r.yMax, clip.yMax);
+                if (xMax <= xMin || yMax <= yMin) return false;
+                r = Rect.MinMaxRect(xMin, yMin, xMax, yMax);
+            }
+            return true;
+        }
+
+        private static string PathOf(Transform t, Transform root)
+        {
+            var sb = new StringBuilder(t.name);
+            for (Transform p = t.parent; p != null && p != root; p = p.parent) sb.Insert(0, p.name + "/");
+            return sb.ToString();
         }
 
         private static string CanonicalName(string screen)
@@ -321,7 +645,18 @@ namespace Game.Editor
                     sample.tag, sample.state);
                 if (i == 0) row.OnPointerEnter(null);
             }
-            // Same rule as DialogueUI.SetState: the rows' laid-out height (top padding included), capped.
+            FitDialogueList(root);
+        }
+
+        // Same rule as DialogueUI.SetState: the rows' laid-out height (top padding included), capped.
+        private static void FitDialogueList(Transform root)
+        {
+            var dialogue = root.GetComponentInChildren<Game.UI.DialogueUI>(false);
+            if (dialogue == null) return;
+            var so = new SerializedObject(dialogue);
+            var scroll = so.FindProperty("_topicsScrollView").objectReferenceValue as GameObject;
+            var rows = so.FindProperty("_topicsContainer").objectReferenceValue as Transform;
+            if (scroll == null || !scroll.activeInHierarchy || rows == null) return;
             if (scroll.TryGetComponent(out LayoutElement listLayout))
             {
                 LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)dialogue.transform);
@@ -464,8 +799,10 @@ namespace Game.Editor
             {
                 if (image.sprite != null || image.color.a <= 0f) continue; // outlines only mark visible, unskinned rects
                 Rect r = ToCanvasPixels(image.rectTransform, canvasRect);
-                if (r.width >= Width - 1 && r.height >= Height - 1) continue; // full-screen backdrops
-                DrawRect(texture, r, OutlineColor);
+                Rect canvas = canvasRect.rect;
+                if (r.width >= canvas.width - 1 && r.height >= canvas.height - 1) continue; // full-screen backdrops
+                float k = texture.width / canvas.width; // canvas units → texture pixels (CanvasScaler factor)
+                DrawRect(texture, new Rect(r.x * k, r.y * k, r.width * k, r.height * k), OutlineColor);
             }
         }
 
@@ -482,10 +819,11 @@ namespace Game.Editor
 
         private static void DrawRect(Texture2D texture, Rect r, Color color)
         {
-            int xMin = Mathf.Clamp(Mathf.RoundToInt(r.xMin), 0, Width - 1);
-            int xMax = Mathf.Clamp(Mathf.RoundToInt(r.xMax) - 1, 0, Width - 1);
-            int yMin = Mathf.Clamp(Mathf.RoundToInt(r.yMin), 0, Height - 1);
-            int yMax = Mathf.Clamp(Mathf.RoundToInt(r.yMax) - 1, 0, Height - 1);
+            int w = texture.width, h = texture.height;
+            int xMin = Mathf.Clamp(Mathf.RoundToInt(r.xMin), 0, w - 1);
+            int xMax = Mathf.Clamp(Mathf.RoundToInt(r.xMax) - 1, 0, w - 1);
+            int yMin = Mathf.Clamp(Mathf.RoundToInt(r.yMin), 0, h - 1);
+            int yMax = Mathf.Clamp(Mathf.RoundToInt(r.yMax) - 1, 0, h - 1);
             if (xMax <= xMin || yMax <= yMin) return;
 
             for (int x = xMin; x <= xMax; x++)

@@ -76,7 +76,7 @@ namespace Game.UI
             {
                 if (headingFont != null) _nameText.font = headingFont;
                 _nameText.fontStyle = FontStyles.UpperCase;
-                _nameText.fontSize = 28f;
+                UiTextScaleGroup.SetBaseSize(_nameText, 28f); // never fontSize directly: text size scales it
                 _nameText.characterSpacing = 4f;
                 _nameText.color = UiSlate.Bone;
             }
@@ -96,7 +96,7 @@ namespace Game.UI
         {
             if (text == null) return;
             text.color = color;
-            if (text.fontSize < UiSlate.MIN_TEXT_SIZE) text.fontSize = UiSlate.MIN_TEXT_SIZE;
+            if (UiTextScaleGroup.GetBaseSize(text) < UiSlate.MIN_TEXT_SIZE) UiTextScaleGroup.SetBaseSize(text, UiSlate.MIN_TEXT_SIZE);
         }
 
         /// <param name="quantity">Units the price row totals (Shift bulk trade); 1 = unit price.</param>

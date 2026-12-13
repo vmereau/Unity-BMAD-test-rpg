@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4610396559980555377}
   - component: {fileID: 6356221628427833568}
   - component: {fileID: 4579417953555430875}
+  - component: {fileID: 8393203123786930208}
   m_Layer: 0
   m_Name: EquipmentPanel
   m_TagString: Untagged
@@ -110,6 +111,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8393203123786930208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326274358658689256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &549982506128985771
 GameObject:
   m_ObjectHideFlags: 0

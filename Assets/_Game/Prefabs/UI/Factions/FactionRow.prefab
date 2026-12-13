@@ -227,6 +227,7 @@ GameObject:
   - component: {fileID: 4165228257252471243}
   - component: {fileID: 4476468351398236212}
   - component: {fileID: 6497701447803057709}
+  - component: {fileID: 3321114706198288795}
   m_Layer: 5
   m_Name: FactionRow
   m_TagString: Untagged
@@ -380,6 +381,20 @@ MonoBehaviour:
   _normalColor: {r: 0.15, g: 0.15, b: 0.15, a: 0.8}
   _hoverColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.9}
   _selectedColor: {r: 0.35, g: 0.3, b: 0.18, a: 0.95}
+--- !u!114 &3321114706198288795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4920736750541084727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 1
+  _maxWidth: 0
 --- !u!1 &7780277151035762942
 GameObject:
   m_ObjectHideFlags: 0

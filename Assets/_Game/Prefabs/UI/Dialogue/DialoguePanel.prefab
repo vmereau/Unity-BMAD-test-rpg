@@ -1044,6 +1044,7 @@ GameObject:
   - component: {fileID: 5606297921564549679}
   - component: {fileID: 8335605955104789772}
   - component: {fileID: 7230538423557034525}
+  - component: {fileID: 5072972403612619126}
   m_Layer: 0
   m_Name: DialoguePanel
   m_TagString: Untagged
@@ -1159,6 +1160,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.UI.HideHudWhileOpen
   _hud: {fileID: 0}
+--- !u!114 &5072972403612619126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3051495122593222561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &3221543310815991945
 GameObject:
   m_ObjectHideFlags: 0

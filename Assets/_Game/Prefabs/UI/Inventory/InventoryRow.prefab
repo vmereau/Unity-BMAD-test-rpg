@@ -437,6 +437,8 @@ GameObject:
   - component: {fileID: 7997429698928144502}
   - component: {fileID: 2914557619931821313}
   - component: {fileID: 1700344482791510537}
+  - component: {fileID: 1202348541952814229}
+  - component: {fileID: 8699712620576243523}
   m_Layer: 5
   m_Name: InventoryRow
   m_TagString: Untagged
@@ -529,6 +531,42 @@ MonoBehaviour:
   _badgeRoot: {fileID: 4667152098961298826}
   _badgeText: {fileID: 4969382934820994534}
   _selectedBar: {fileID: 6948693634353451194}
+--- !u!114 &1202348541952814229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137833388273031552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 1
+  _maxWidth: 0
+--- !u!114 &8699712620576243523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137833388273031552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a99e5349b08510f4aa7e17b9129500e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiRowColumns
+  _columns:
+  - Cell: {fileID: 1632519750389290614}
+    GrowBase: 52
+    MaxGrow: 48
+  - Cell: {fileID: 4648824611975950113}
+    GrowBase: 200
+    MaxGrow: 40
+  - Cell: {fileID: 3700999944491804008}
+    GrowBase: 0
+    MaxGrow: 0
 --- !u!1 &2231915282033285425
 GameObject:
   m_ObjectHideFlags: 0

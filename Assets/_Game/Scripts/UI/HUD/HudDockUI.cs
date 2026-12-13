@@ -13,6 +13,7 @@ namespace Game.UI
     {
         private CanvasGroup _group;
         private RectTransform _rect;
+        private HudScaleUI _hudScale;
         private Vector2 _homePosition;
         private bool _homeIgnoreParentGroups;
 
@@ -22,6 +23,7 @@ namespace Game.UI
         public void Dock(Vector3 worldPosition)
         {
             Cache();
+            if (_hudScale != null) _hudScale.EnsureCaptured(); // before the first move: its home is the HUD position
             if (!IsDocked)
             {
                 _homePosition = _rect.anchoredPosition;
@@ -30,6 +32,7 @@ namespace Game.UI
             IsDocked = true;
             _rect.position = worldPosition;
             _group.ignoreParentGroups = true;
+            if (_hudScale != null) _hudScale.Refresh(); // docked groups show at 100 % (spec-ui-scale-text-size-hud-scale)
         }
 
         public void Undock()
@@ -39,6 +42,7 @@ namespace Game.UI
             IsDocked = false;
             _rect.anchoredPosition = _homePosition;
             _group.ignoreParentGroups = _homeIgnoreParentGroups;
+            if (_hudScale != null) _hudScale.Refresh();
         }
 
         // Dock can be called before this object's Awake (the HUD is a sibling canvas branch).
@@ -46,6 +50,7 @@ namespace Game.UI
         {
             if (_group == null) _group = GetComponent<CanvasGroup>();
             if (_rect == null) _rect = (RectTransform)transform;
+            if (_hudScale == null) TryGetComponent(out _hudScale);
         }
     }
 }

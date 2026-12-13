@@ -115,7 +115,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 4054542829286437108}
   - component: {fileID: 8888923120385262921}
   - component: {fileID: 2234411428014163038}
+  - component: {fileID: 1687504003552149430}
   m_Layer: 0
   m_Name: QuestLogButton
   m_TagString: Untagged
@@ -276,3 +277,18 @@ MonoBehaviour:
   _backgroundImage: {fileID: 4054542829286437108}
   _normalColor: {r: 0.15, g: 0.15, b: 0.15, a: 0.8}
   _hoverColor: {r: 0.3, g: 0.3, b: 0.3, a: 0.9}
+  _selectedColor: {r: 0.35, g: 0.3, b: 0.18, a: 0.95}
+--- !u!114 &1687504003552149430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6184290974913721812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 1
+  _maxWidth: 0

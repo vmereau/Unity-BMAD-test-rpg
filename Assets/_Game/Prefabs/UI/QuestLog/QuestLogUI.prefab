@@ -635,7 +635,7 @@ MonoBehaviour:
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 16
+  m_fontSizeMin: 18
   m_fontSizeMax: 26
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -686,7 +686,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1138333170612005916}
   - component: {fileID: 2644394952315730542}
-  - component: {fileID: 4310878734684258880}
+  - component: {fileID: 8256122123195520129}
   m_Layer: 0
   m_Name: Viewport
   m_TagString: Untagged
@@ -722,7 +722,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2821986549558157370}
   m_CullTransparentMesh: 1
---- !u!114 &4310878734684258880
+--- !u!114 &8256122123195520129
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -731,10 +731,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2821986549558157370}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Mask
-  m_ShowMaskGraphic: 1
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &3020254471696933826
 GameObject:
   m_ObjectHideFlags: 0
@@ -911,7 +912,7 @@ MonoBehaviour:
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 16
+  m_fontSizeMin: 18
   m_fontSizeMax: 26
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -962,7 +963,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7074897360426962320}
   - component: {fileID: 3824766047262400621}
-  - component: {fileID: 8070389267023217245}
+  - component: {fileID: 7395986312378825140}
   m_Layer: 0
   m_Name: Viewport
   m_TagString: Untagged
@@ -998,7 +999,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3370303848742128432}
   m_CullTransparentMesh: 1
---- !u!114 &8070389267023217245
+--- !u!114 &7395986312378825140
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1007,10 +1008,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3370303848742128432}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Mask
-  m_ShowMaskGraphic: 1
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &3626622373609467092
 GameObject:
   m_ObjectHideFlags: 0
@@ -1402,6 +1404,7 @@ GameObject:
   - component: {fileID: 1226854737273274403}
   - component: {fileID: 426920387299008721}
   - component: {fileID: 1773163268840291600}
+  - component: {fileID: 7169887416138515596}
   m_Layer: 0
   m_Name: QuestLogUI
   m_TagString: Untagged
@@ -1474,6 +1477,20 @@ MonoBehaviour:
   _onQuestCompleted: {fileID: 11400000, guid: daa28683af9d08841ace38e079c87b14, type: 2}
   _onQuestFailed: {fileID: 11400000, guid: 156b32b9f2ddd4d42b33411f9ed4532e, type: 2}
   _onFactChanged: {fileID: 11400000, guid: 6bf707fa813f5d244a06a1e7a879c09b, type: 2}
+--- !u!114 &7169887416138515596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6770938773673353905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &6971115892718087952
 GameObject:
   m_ObjectHideFlags: 0
@@ -2049,7 +2066,7 @@ MonoBehaviour:
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 16
+  m_fontSizeMin: 18
   m_fontSizeMax: 26
   m_fontStyle: 0
   m_HorizontalAlignment: 2

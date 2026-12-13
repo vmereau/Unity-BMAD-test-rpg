@@ -4,6 +4,7 @@ using Game.Core;
 using Game.Quest;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 namespace Game.UI
 {
@@ -56,6 +57,7 @@ namespace Game.UI
         private readonly List<ActiveToast> _active = new List<ActiveToast>();
 
         private bool _loading;
+        private bool _trimPending;
         // XP shown on a quest toast this frame: the matching generic Experience card lines are skipped.
         private int _xpShownBudget;
         private int _xpShownFrame = -1;
@@ -71,6 +73,7 @@ namespace Game.UI
             public QuestSO QuestSO;      // quest progress cards only
             public int StepIndex = -1;
             public bool StepDone; // shows the step completed — the only state the step XP attaches to
+            public int Frame;     // frame of the last spawn / restart: the height trim never drops a card of this frame
         }
 
         private void Awake()
@@ -145,10 +148,20 @@ namespace Game.UI
             _onQuestStepRewarded?.AddListener(HandleQuestStepRewarded);
             _onLoadStarted?.AddListener(HandleLoadStarted);
             _onLoadFinished?.AddListener(HandleLoadFinished);
+            UiScaleSettings.TextScaleChanged += HandleScaleChanged;
+            UiScaleSettings.HudScaleChanged += HandleScaleChanged;
+        }
+
+        // A larger text size or HUD scale can make the stack outgrow its area: trim on the next LateUpdate.
+        private void HandleScaleChanged(float scale)
+        {
+            _trimPending = true;
         }
 
         private void OnDisable()
         {
+            UiScaleSettings.TextScaleChanged -= HandleScaleChanged;
+            UiScaleSettings.HudScaleChanged -= HandleScaleChanged;
             _onXPGained?.RemoveListener(HandleXPGained);
             _onLevelUp?.RemoveListener(HandleLevelUp);
             _onLockUnlocked?.RemoveListener(HandleUnlocked);
@@ -318,6 +331,8 @@ namespace Game.UI
 
         private void Restart(ActiveToast toast)
         {
+            _trimPending = true;
+            toast.Frame = Time.frameCount;
             // A card that takes a new line is the newest for the FIFO cap (it keeps its place in the stack).
             if (_active.Remove(toast)) _active.Add(toast);
             if (toast.Routine != null) StopCoroutine(toast.Routine);
@@ -337,16 +352,51 @@ namespace Game.UI
                 if (oldest.Go != null) Destroy(oldest.Go);
             }
 
+            _trimPending = true;
             QuestProgressToastUI card = Instantiate(_cardPrefab, _container, false);
             card.SetXp(string.Empty);
 
             var canvasGroup = card.GetComponent<CanvasGroup>();
             if (canvasGroup != null) canvasGroup.alpha = 0f;
 
-            var toast = new ActiveToast { Go = card.gameObject, Key = key, Group = canvasGroup, Card = card };
+            var toast = new ActiveToast { Go = card.gameObject, Key = key, Group = canvasGroup, Card = card, Frame = Time.frameCount };
             _active.Add(toast);
             toast.Routine = StartCoroutine(RunToast(toast, canvasGroup, skipFadeIn: false));
             return toast;
+        }
+
+        // Layout follow, not game-state polling: after a card was added or changed, keep the stack inside its area.
+        private void LateUpdate()
+        {
+            if (!_trimPending) return;
+            _trimPending = false;
+            TrimToHeight();
+        }
+
+        /// <summary>
+        /// At a large text size or HUD scale the stack can outgrow the area under the clock (the 100 % container height on
+        /// screen, spec-ui-scale-text-size-hud-scale): drop the card updated longest ago until it fits. Cards spawned or updated
+        /// this frame are kept (a quest card and its XP card arrive together), even if they overflow until the next trim.
+        /// </summary>
+        private void TrimToHeight()
+        {
+            if (_container == null) return;
+            float scale = _container.localScale.y > 0f ? _container.localScale.y : 1f;
+            float maxHeight = _container.rect.height / scale;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_container);
+            while (_active.Count > 1 && _active[0].Frame != Time.frameCount
+                   && LayoutUtility.GetPreferredHeight(_container) > maxHeight)
+            {
+                ActiveToast oldest = _active[0];
+                _active.RemoveAt(0);
+                if (oldest.Routine != null) StopCoroutine(oldest.Routine);
+                if (oldest.Go != null)
+                {
+                    oldest.Go.SetActive(false); // out of the layout now; Destroy is deferred
+                    Destroy(oldest.Go);
+                }
+                LayoutRebuilder.ForceRebuildLayoutImmediate(_container);
+            }
         }
 
         private IEnumerator RunToast(ActiveToast toast, CanvasGroup canvasGroup, bool skipFadeIn)

@@ -553,6 +553,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1816759623253852856}
+  - component: {fileID: 5543486598969758952}
   m_Layer: 0
   m_Name: ColumnHeader
   m_TagString: Untagged
@@ -582,6 +583,28 @@ RectTransform:
   m_AnchoredPosition: {x: 56, y: -122}
   m_SizeDelta: {x: 754, y: 30}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &5543486598969758952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1256653750249856863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a99e5349b08510f4aa7e17b9129500e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiRowColumns
+  _columns:
+  - Cell: {fileID: 8192662693463612183}
+    GrowBase: 52
+    MaxGrow: 48
+  - Cell: {fileID: 995854997885223197}
+    GrowBase: 200
+    MaxGrow: 40
+  - Cell: {fileID: 4088231406466388256}
+    GrowBase: 0
+    MaxGrow: 0
 --- !u!1 &1794404826788869291
 GameObject:
   m_ObjectHideFlags: 0
@@ -2459,6 +2482,7 @@ GameObject:
   - component: {fileID: 2332800778499534531}
   - component: {fileID: 396384282930957519}
   - component: {fileID: 7209135163853408840}
+  - component: {fileID: 2242978606650208213}
   m_Layer: 0
   m_Name: DetailCard
   m_TagString: Untagged
@@ -2566,6 +2590,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &2242978606650208213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6819511949142116073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 436
 --- !u!1 &6901021967811865546
 GameObject:
   m_ObjectHideFlags: 0
@@ -3036,6 +3074,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2159069825679130551}
   - component: {fileID: 3884717086104697830}
+  - component: {fileID: 68181375994360976}
   m_Layer: 0
   m_Name: InventoryUI
   m_TagString: Untagged
@@ -3109,6 +3148,20 @@ MonoBehaviour:
   _quickBarDockPoint: {fileID: 2244052728655286499}
   _vitalsDock: {fileID: 0}
   _vitalsDockPoint: {fileID: 4806458193325569450}
+--- !u!114 &68181375994360976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7598839064865832887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &7662133122578972888
 GameObject:
   m_ObjectHideFlags: 0

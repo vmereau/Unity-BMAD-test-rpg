@@ -362,6 +362,7 @@ GameObject:
   - component: {fileID: 9119174355755652680}
   - component: {fileID: 5125008358166491443}
   - component: {fileID: 6048372081621051132}
+  - component: {fileID: 1316964947723555018}
   m_Layer: 0
   m_Name: InventoryFilterTab
   m_TagString: Untagged
@@ -468,3 +469,17 @@ MonoBehaviour:
   _countText: {fileID: 8779626449239939753}
   _selectedBar: {fileID: 3821231019989752980}
   _emptyAlpha: 0.35
+--- !u!114 &1316964947723555018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7028565581611240961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 1
+  _maxWidth: 0

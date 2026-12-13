@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 300}
   - component: {fileID: 400}
   - component: {fileID: 500}
+  - component: {fileID: 1239422898969887534}
   m_Layer: 0
   m_Name: QuestStepPrefab
   m_TagString: Untagged
@@ -108,6 +109,20 @@ MonoBehaviour:
   _completedTitleColor: {r: 0.502, g: 0.486, b: 0.455, a: 1}
   _inProgressMarkerColor: {r: 0.549, g: 0.451, b: 0.263, a: 1}
   _completedMarkerColor: {r: 0.478, g: 0.529, b: 0.357, a: 1}
+--- !u!114 &1239422898969887534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d91f08927d35044ad4cbf5b50ea7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.UI.UiTextScaleGroup
+  _growHeight: 0
+  _maxWidth: 0
 --- !u!1 &700
 GameObject:
   m_ObjectHideFlags: 0
