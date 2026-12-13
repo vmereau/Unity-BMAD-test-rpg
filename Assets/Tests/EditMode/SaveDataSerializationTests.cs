@@ -12,7 +12,7 @@ namespace Tests.EditMode
         private static SaveData BuildFull() => new SaveData
         {
             version = GameConstants.SAVE_FORMAT_VERSION,
-            meta = new SaveMeta { slotId = "slot_1", savedAtUtc = "2026-10-07T12:34:56.0000000Z", region = "StartingTown", playerLevel = 3, playtimeSeconds = 123.5f },
+            meta = new SaveMeta { slotId = "slot_1", savedAtUtc = "2026-10-07T12:34:56.0000000Z", region = "StartingTown", regionName = "Alderath Camp", playerLevel = 3, playtimeSeconds = 123.5f, thumbnail = "AAEC" },
             region = "StartingTown",
             worldFacts = new Dictionary<string, bool> { { "Killed.abc", true }, { "World.gate", false } },
             recipeCrafts = new Dictionary<string, int> { { "Recipe.Known.Sandwich", 2 } },
@@ -81,6 +81,21 @@ namespace Tests.EditMode
 
             Assert.IsNull(copy.factions);
             Assert.AreEqual(true, copy.worldFacts["Killed.abc"]);
+        }
+
+        [Test]
+        public void OlderSave_WithoutRegionNameAndThumbnail_LoadsNull()
+        {
+            var obj = JObject.FromObject(BuildFull());
+            var meta = (JObject)obj["meta"];
+            Assert.IsTrue(meta.Remove("regionName"));
+            Assert.IsTrue(meta.Remove("thumbnail"));
+
+            var copy = JsonConvert.DeserializeObject<SaveData>(obj.ToString());
+
+            Assert.IsNull(copy.meta.regionName);
+            Assert.IsNull(copy.meta.thumbnail);
+            Assert.AreEqual("StartingTown", copy.meta.region);
         }
 
         [Test]

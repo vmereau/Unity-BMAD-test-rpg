@@ -7,8 +7,10 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Esc Game Menu (Resume / Save Game / Load Game / Options / Quit). Opened and routed by
-    /// <see cref="UIScreenManager"/> (Esc closes the confirm dialog, then a sub-panel, then the menu).
+    /// Esc Game Menu (Slate &amp; Bone 26A): a slate column on the left over the dimmed, paused world, PAUSED top right;
+    /// Resume · Save game · Load game · Options · Quit as word rows (<see cref="SlateMenuRowUI"/>). Save / load and
+    /// Options open in the same column. Opened and routed by <see cref="UIScreenManager"/> (Esc closes the confirm card,
+    /// then a sub-panel, then the menu). Layout: <c>Editor/UI/MenusSlateLayoutBuilder</c>.
     /// Pauses the world (<c>Time.timeScale = 0</c>) and unlocks the cursor while open; Close restores both.
     /// The component sits on an always-active root and toggles <c>_panel</c>, so it hears the load-started event:
     /// a load hides the menu without touching timeScale / cursor (SaveSystem.FinishLoad restores them).
@@ -157,7 +159,11 @@ namespace Game.UI
         {
             string reason = "Saving is unavailable";
             bool canSave = SaveSystem.Instance != null && SaveSystem.Instance.CanSave(out reason);
-            if (_saveButton != null) _saveButton.interactable = canSave;
+            if (_saveButton != null)
+            {
+                if (_saveButton.TryGetComponent<SlateMenuRowUI>(out var row)) row.SetInteractable(canSave);
+                else _saveButton.interactable = canSave;
+            }
             if (_saveBlockedText != null)
             {
                 _saveBlockedText.gameObject.SetActive(!canSave);
@@ -167,7 +173,9 @@ namespace Game.UI
 
         private void HandleQuitClicked()
         {
-            if (_confirmDialog != null) _confirmDialog.Show("Quit without saving?", QuitGame);
+            // A permanent loss: the card shows no Enter cap and Enter does nothing.
+            if (_confirmDialog != null)
+                _confirmDialog.Show("Quit without saving?", "Quit", QuitGame, null, permanent: true);
             else QuitGame();
         }
 

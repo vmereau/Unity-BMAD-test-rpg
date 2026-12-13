@@ -29,6 +29,8 @@ namespace Game.Editor
         private static readonly Color BackgroundColor = new(0.18f, 0.18f, 0.17f, 1f);
         private static readonly Color OutlineColor = new(0.85f, 0.8f, 0.69f, 1f);
 
+        private const string MenuColumn = "GameMenu/Panel/Column";
+
         private sealed class ScreenDef
         {
             /// <summary>UICanvas child paths shown with their whole subtree (runtime-toggled panels included).</summary>
@@ -59,11 +61,16 @@ namespace Game.Editor
                 Hidden = new[] { "CookingUI/StationSide/RecipesView", "CookingUI/StationSide/ExperimentView/Message", "CookingUI/PlayerSide/NoMaterialsText" } } },
             { "Dialogue", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/ResponseWrapper", "DialoguePanel/ContentArea/TopicsScrollView/Scrollbar" }, Flat = true } },
             { "DialogueLine", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/TopicsScrollView", "DialoguePanel/Header/EscapeHint" }, Flat = true } },
-            { "GameMenu", new ScreenDef { Roots = new[] { "GameMenu" }, Hidden = new[] { "GameMenu/Panel/Window/MainButtons/SaveBlockedText", "GameMenu/Panel/Window/SaveSlotList", "GameMenu/Panel/Window/OptionsUI", "GameMenu/Panel/Window/BackButton" } } },
-            { "Options", new ScreenDef { Roots = new[] { "GameMenu" }, Hidden = new[] { "GameMenu/Panel/Window/MainButtons", "GameMenu/Panel/Window/SaveSlotList" } } },
+            { "GameMenu", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,
+                Hidden = new[] { MenuColumn + "/MainButtons/Rows/SaveBlockedText", MenuColumn + "/SaveSlotList", MenuColumn + "/OptionsUI", MenuColumn + "/BackButton" } } },
+            { "SaveLoad", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,
+                Hidden = new[] { MenuColumn + "/MainButtons", MenuColumn + "/OptionsUI" } } },
+            { "Options", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,
+                Hidden = new[] { MenuColumn + "/MainButtons", MenuColumn + "/SaveSlotList" } } },
             { "Sleep", new ScreenDef { Roots = new[] { "SleepScreen" }, Hidden = new[] { "SleepScreen/Fade" } } },
             { "DeathScreen", new ScreenDef { Roots = new[] { "DeathScreen" } } },
-            { "ConfirmDialog", new ScreenDef { Roots = new[] { "ConfirmDialog" } } },
+            { "ConfirmDialog", new ScreenDef { Roots = new[] { "GameMenu", "ConfirmDialog" }, Flat = true,
+                Hidden = new[] { MenuColumn + "/MainButtons/Rows/SaveBlockedText", MenuColumn + "/MainButtons", MenuColumn + "/OptionsUI", MenuColumn + "/BackButton" } } },
             { "Loading", new ScreenDef { Roots = new[] { "LoadingOverlay" } } },
         };
 
@@ -176,6 +183,7 @@ namespace Game.Editor
             FillJournal(root.transform);
             FillGlossary(root.transform);
             FillMap(root.transform);
+            FillMenus(root.transform);
             FillStats(root.transform);
             FillSkills(root.transform);
             FillFactions(root.transform);
@@ -645,6 +653,92 @@ namespace Game.Editor
                     if (bar != null) bar.gameObject.SetActive(isOpen);
                 }
             map.Paint(new[] { item }, item);
+        }
+
+        /// <summary>
+        /// Esc menu, save / load and confirm card (spec-esc-menu-save-load-slate-and-bone; 26A, 27C, confirm card): menu rows
+        /// unlit except Resume (hover look), the Load list with five sample rows (Slot 1 picked, a placeholder picture in
+        /// each saved row) and the confirm card asking to overwrite Slot 1. Written straight into the parts (Awake never runs).
+        /// </summary>
+        private static void FillMenus(Transform root)
+        {
+            var menu = root.Find("GameMenu");
+            if (menu == null || !menu.gameObject.activeInHierarchy) return;
+
+            foreach (var row in menu.GetComponentsInChildren<Game.UI.SlateMenuRowUI>(false))
+            {
+                var so = new SerializedObject(row);
+                bool lit = row.name == "ResumeButton";
+                if (so.FindProperty("_bar").objectReferenceValue is GameObject bar) bar.SetActive(lit);
+                if (so.FindProperty("_fill").objectReferenceValue is UnityEngine.UI.Image fill) fill.color = lit ? Game.UI.UiSlate.RowSelected : Color.clear;
+                if (so.FindProperty("_label").objectReferenceValue is TMPro.TMP_Text label)
+                    label.color = lit ? Game.UI.UiSlate.Bone : Game.UI.UiSlate.WithAlpha(Game.UI.UiSlate.Bone, 0.85f);
+            }
+
+            var list = menu.GetComponentInChildren<Game.UI.SaveSlotListUI>(false);
+            if (list != null)
+            {
+                var so = new SerializedObject(list);
+                if (so.FindProperty("_titleText").objectReferenceValue is TMPro.TMP_Text title) title.text = "Load game";
+                foreach (var (word, open) in new[] { ("_saveWord", false), ("_loadWord", true) })
+                {
+                    if (!(so.FindProperty(word).objectReferenceValue is UnityEngine.UI.Button button)) continue;
+                    button.interactable = !open;
+                    var bar = button.transform.Find("ActiveBar");
+                    if (bar != null) bar.gameObject.SetActive(open);
+                }
+                var content = so.FindProperty("_rowContainer").objectReferenceValue as Transform;
+                var prefab = so.FindProperty("_rowPrefab").objectReferenceValue as Game.UI.SaveSlotEntryUI;
+                if (content != null && prefab != null)
+                {
+                    for (int i = content.childCount - 1; i >= 0; i--) UnityEngine.Object.DestroyImmediate(content.GetChild(i).gameObject);
+                    var picture = PlaceholderPicture();
+                    var rows = new (string label, string details)[]
+                    {
+                        ("Quicksave", "Alderath Camp · Level 4 · 12/12/2026 21:14 · played 6:42"),
+                        ("Autosave", "Alderath Camp · Level 4 · 12/12/2026 21:02 · played 6:30"),
+                        ("Slot 1", "Alderath Camp · Level 4 · 12/12/2026 20:51 · played 6:19"),
+                        ("Slot 2", "Alderath Camp · Level 2 · 11/12/2026 23:40 · played 2:05"),
+                        ("Slot 3", "Empty"),
+                    };
+                    for (int i = 0; i < rows.Length; i++)
+                    {
+                        var row = UnityEngine.Object.Instantiate(prefab, content, false);
+                        bool empty = rows[i].details == "Empty";
+                        row.Bind("slot", rows[i].label, rows[i].details, empty, empty ? null : picture,
+                            empty ? null : "Load", !empty, null, null, null);
+                        row.SetPicked(i == 2);
+                    }
+                }
+            }
+
+            var confirm = root.Find("ConfirmDialog");
+            if (confirm != null && confirm.gameObject.activeInHierarchy && confirm.GetComponent<Game.UI.ConfirmDialogUI>() is Game.UI.ConfirmDialogUI card)
+            {
+                var so = new SerializedObject(card);
+                if (so.FindProperty("_messageText").objectReferenceValue is TMPro.TMP_Text message)
+                    message.text = "Overwrite Slot 1? The game saved there will be lost.";
+                if (so.FindProperty("_yesLabel").objectReferenceValue is TMPro.TMP_Text verb) verb.text = "Overwrite";
+            }
+        }
+
+        private static Texture2D _placeholderPicture;
+
+        /// <summary>A dusk-valley gradient standing in for a save picture (the mockup's .thumb).</summary>
+        private static Texture2D PlaceholderPicture()
+        {
+            if (_placeholderPicture != null) return _placeholderPicture;
+            const int w = 224, h = 126;
+            _placeholderPicture = new Texture2D(w, h, TextureFormat.RGB24, false) { hideFlags = HideFlags.HideAndDontSave };
+            Color sky = new Color32(0x4a, 0x55, 0x60, 0xFF), mid = new Color32(0x2a, 0x30, 0x36, 0xFF), ground = new Color32(0x3a, 0x32, 0x26, 0xFF);
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float t = Mathf.Clamp01((x / (float)w) * 0.35f + (1f - y / (float)h) * 0.65f);
+                    _placeholderPicture.SetPixel(x, y, t < 0.5f ? Color.Lerp(sky, mid, t * 2f) : Color.Lerp(mid, ground, (t - 0.5f) * 2f));
+                }
+            _placeholderPicture.Apply();
+            return _placeholderPicture;
         }
 
         /// <summary>

@@ -46,6 +46,10 @@ namespace Game.Core
         [Tooltip("WorldFact_Origin_HadBelongings — set when the applied origin had belongings.")]
         [SerializeField] private WorldFact _hadBelongingsFact;
 
+        [Header("Save Rows")]
+        [Tooltip("Region display names written into each save (the slot list never shows a scene name).")]
+        [SerializeField] private RegionCatalogSO _regionCatalog;
+
         [Header("Event Channels")]
         [SerializeField] private GameEventSO_Quest _onQuestCompleted;
         [SerializeField] private GameEventSO_String _onSaveNotification;
@@ -61,6 +65,7 @@ namespace Game.Core
         private bool _startMenuLoad; // the running load is Core's first one (Continue / Load Game from the start menu)
 
         private InputSystem_Actions _input;
+        private Camera _captureCamera; // the gameplay camera for save pictures, re-resolved when lost
 
         public ItemCatalogSO Catalog => _catalog;
         public bool IsLoading { get; private set; }
@@ -101,6 +106,7 @@ namespace Game.Core
             if (_onSaveNotification == null) GameLog.Warn(TAG, "OnSaveNotification not assigned — save feedback will only be logged");
             if (_gameClock == null) GameLog.Warn(TAG, "GameClock not assigned — world time is not saved");
             if (_sleepUI == null) GameLog.Warn(TAG, "SleepUI not assigned — saving / loading isn't blocked while sleeping");
+            if (_regionCatalog == null) GameLog.Warn(TAG, "RegionCatalog not assigned — saves show \"Unknown place\"");
 
             _input = new InputSystem_Actions();
         }
@@ -236,8 +242,11 @@ namespace Game.Core
                     slotId = slotId,
                     savedAtUtc = DateTime.UtcNow.ToString("o"),
                     region = region,
+                    regionName = StoredRegionName(_regionCatalog, region),
                     playerLevel = player.level,
-                    playtimeSeconds = PlaytimeSeconds
+                    playtimeSeconds = PlaytimeSeconds,
+                    // The in-memory new-game snapshot is never listed: no picture for it.
+                    thumbnail = slotId == NEW_GAME_SLOT ? null : CaptureThumbnail()
                 },
                 region = region,
                 worldFacts = WorldStateManager.Instance != null
@@ -265,6 +274,28 @@ namespace Game.Core
                 consumedObjects = new List<string>(_consumed),
                 droppedItems = new List<DroppedItemSaveData>(_dropped)
             };
+        }
+
+        /// <summary>
+        /// The region name written into a save: null when the catalog does not know the scene, so the list can still
+        /// name it once the catalog gains the row (a stored "Unknown place" would stick).
+        /// </summary>
+        public static string StoredRegionName(RegionCatalogSO catalog, string scene)
+        {
+            string name = RegionCatalogSO.DisplayName(catalog, scene);
+            return name == RegionCatalogSO.UNKNOWN_PLACE ? null : name;
+        }
+
+        private string CaptureThumbnail()
+        {
+            // Looked up again when lost (scene / player reload) or no longer the live camera.
+            if (_captureCamera == null || !_captureCamera.isActiveAndEnabled) _captureCamera = Camera.main;
+            if (_captureCamera == null)
+            {
+                GameLog.Warn(TAG, "No main camera — the save has no picture");
+                return null;
+            }
+            return SaveThumbnail.Capture(_captureCamera);
         }
 
         /// <summary>Records that a scene-authored saveable object was removed from the world (e.g. picked up).</summary>

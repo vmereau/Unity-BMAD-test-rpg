@@ -1,16 +1,19 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Game.Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.UI
 {
     /// <summary>
-    /// Game Menu sub-panel listing the save slots (one <see cref="SaveSlotEntryUI"/> row per slot, rebuilt on every
-    /// <see cref="Show"/>). Save mode lists the manual slots only (quick / auto are written by F5 / autosave) and
-    /// confirms overwrites; Load mode lists every slot, valid rows only are clickable and confirm before loading.
-    /// Every existing row can be deleted after confirmation.
+    /// Save / load list (Slate &amp; Bone 27C; <c>SaveSlotList.prefab</c>, shared by the Game Menu and the start menu): a
+    /// title, the Save · Load words that switch the mode, then one <see cref="SaveSlotEntryUI"/> row per slot with the
+    /// capture of the moment of saving. Picking a row shows its verbs on it: Load (valid saves) or Save, plus Delete on
+    /// existing slots. Save mode lists the manual slots only (quick / auto are written by F5 / autosave). In game, load
+    /// and overwrite ask through the confirm card (Enter allowed); Delete asks as a permanent loss (Enter ignored).
     /// </summary>
     public class SaveSlotListUI : MonoBehaviour
     {
@@ -19,30 +22,69 @@ namespace Game.UI
         public enum Mode { Save, Load }
 
         [SerializeField] private TMP_Text _titleText;
+        [Header("Mode words")]
+        [SerializeField] private Button _saveWord;
+        [SerializeField] private GameObject _saveWordBar;
+        [SerializeField] private Button _loadWord;
+        [SerializeField] private GameObject _loadWordBar;
+        [Header("Rows")]
         [SerializeField] private Transform _rowContainer;
         [SerializeField] private SaveSlotEntryUI _rowPrefab;
         [SerializeField] private ConfirmDialogUI _confirmDialog;
+        [Tooltip("Region names for saves made before the name was stored in them.")]
+        [SerializeField] private RegionCatalogSO _regionCatalog;
 
         private Mode _mode;
         private Action<string> _onLoad;
+        private string _pickedSlot;
+        private readonly List<SaveSlotEntryUI> _rows = new();
+        private readonly List<Texture2D> _thumbnails = new();
+
+        public Mode CurrentMode => _mode;
+
+        private void Awake()
+        {
+            if (_saveWord != null) _saveWord.onClick.AddListener(() => SwitchMode(Mode.Save));
+            if (_loadWord != null) _loadWord.onClick.AddListener(() => SwitchMode(Mode.Load));
+        }
+
+        private void OnDestroy() => ReleaseThumbnails();
 
         /// <summary>
-        /// Shows the list. With <paramref name="onLoad"/> (start menu), a confirmed Load row calls it with the slot id
-        /// instead of <see cref="SaveSystem.Load"/> (there's no running game to lose).
+        /// Shows the list. With <paramref name="onLoad"/> (start menu), Load calls it with the slot id at once instead of
+        /// confirming and calling <see cref="SaveSystem.Load"/> (there's no running game to lose); the Save word is hidden.
         /// </summary>
         public void Show(Mode mode, Action<string> onLoad = null)
         {
-            _mode = mode;
+            _mode = onLoad != null ? Mode.Load : mode;
             _onLoad = onLoad;
+            _pickedSlot = null;
             gameObject.SetActive(true);
-            if (_titleText != null) _titleText.text = mode == Mode.Save ? "Save Game" : "Load Game";
             Refresh();
         }
 
-        public void Hide() => gameObject.SetActive(false);
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+            ReleaseThumbnails();
+        }
+
+        private void SwitchMode(Mode mode)
+        {
+            if (mode == _mode) return;
+            if (mode == Mode.Save && !CanSave()) return;
+            _mode = mode;
+            _pickedSlot = null;
+            Refresh();
+        }
+
+        private static bool CanSave() => SaveSystem.Instance != null && SaveSystem.Instance.CanSave(out _);
 
         private void Refresh()
         {
+            if (_titleText != null) _titleText.text = _mode == Mode.Save ? "Save game" : "Load game";
+            PaintModeWords();
+
             if (_rowContainer == null || _rowPrefab == null)
             {
                 GameLog.Error(TAG, "_rowContainer or _rowPrefab not assigned — slot list can't be built");
@@ -51,6 +93,8 @@ namespace Game.UI
 
             for (int i = _rowContainer.childCount - 1; i >= 0; i--)
                 Destroy(_rowContainer.GetChild(i).gameObject);
+            _rows.Clear();
+            ReleaseThumbnails();
 
             foreach (var slot in SaveFileStore.ListSlots())
             {
@@ -58,41 +102,80 @@ namespace Game.UI
                 if (_mode == Mode.Save && !isManual) continue;
 
                 var row = Instantiate(_rowPrefab, _rowContainer, false);
-                bool clickable = _mode == Mode.Save || slot.isValid;
                 string slotId = slot.slotId;
                 bool exists = slot.exists;
-                row.Bind(FormatSlotLabel(slotId), FormatDetails(slot), clickable, exists,
-                    () => HandleRowClicked(slotId, exists),
+                Texture2D picture = slot.isValid && slot.meta != null ? SaveThumbnail.Decode(slot.meta.thumbnail) : null;
+                if (picture != null) _thumbnails.Add(picture);
+                string verb = _mode == Mode.Save ? "Save" : slot.isValid ? "Load" : null;
+
+                row.Bind(slotId, FormatSlotLabel(slotId), FormatDetails(slot, _regionCatalog), !slot.isValid, picture,
+                    verb, exists,
+                    () => Pick(slotId),
+                    () => HandlePrimary(slotId, exists),
                     () => HandleDeleteClicked(slotId));
+                row.SetPicked(slotId == _pickedSlot);
+                _rows.Add(row);
             }
         }
 
-        private void HandleRowClicked(string slotId, bool exists)
+        private void PaintModeWords()
         {
+            bool inMenu = _onLoad == null;
+            if (_saveWord != null)
+            {
+                _saveWord.gameObject.SetActive(inMenu);
+                bool canSave = inMenu && CanSave();
+                PaintWord(_saveWord, _saveWordBar, _mode == Mode.Save, canSave);
+            }
+            if (_loadWord != null) PaintWord(_loadWord, _loadWordBar, _mode == Mode.Load, true);
+        }
+
+        // Active word: bone over its bar, not clickable. Idle: grey, bone on hover. Unavailable: greyed, not clickable.
+        private static void PaintWord(Button word, GameObject bar, bool active, bool available)
+        {
+            var colors = word.colors;
+            colors.normalColor = UiSlate.TextSecond;
+            colors.highlightedColor = UiSlate.Bone;
+            colors.pressedColor = UiSlate.Bone;
+            colors.selectedColor = UiSlate.TextSecond;
+            colors.disabledColor = active ? UiSlate.Bone : UiSlate.Disabled;
+            word.colors = colors;
+            word.interactable = !active && available;
+            if (bar != null) bar.SetActive(active);
+        }
+
+        private void Pick(string slotId)
+        {
+            _pickedSlot = slotId;
+            foreach (var row in _rows) row.SetPicked(row.SlotId == slotId);
+        }
+
+        private void HandlePrimary(string slotId, bool exists)
+        {
+            string label = FormatSlotLabel(slotId);
             if (_mode == Mode.Save)
             {
-                if (exists) Confirm($"Overwrite {FormatSlotLabel(slotId)}?", () => SaveTo(slotId));
+                if (exists) Confirm($"Overwrite {label}? The game saved there will be lost.", "Overwrite", () => SaveTo(slotId));
                 else SaveTo(slotId);
             }
             else if (_onLoad != null)
             {
-                var onLoad = _onLoad;
-                Confirm("Load this save?", () => onLoad(slotId));
+                _onLoad(slotId);
             }
             else
             {
-                Confirm("Load this save? Unsaved progress will be lost.", () => SaveSystem.Instance?.Load(slotId));
+                Confirm($"Load {label}? Unsaved progress will be lost.", "Load", () => SaveSystem.Instance?.Load(slotId));
             }
         }
 
         private void HandleDeleteClicked(string slotId)
         {
-            Confirm($"Delete {FormatSlotLabel(slotId)}?", () =>
+            Confirm($"Delete {FormatSlotLabel(slotId)}? It cannot be undone.", "Delete", () =>
             {
                 if (!SaveFileStore.TryDelete(slotId, out var error))
                     GameLog.Warn(TAG, $"Delete '{slotId}' failed: {error}");
                 Refresh();
-            });
+            }, permanent: true);
         }
 
         private void SaveTo(string slotId)
@@ -106,10 +189,16 @@ namespace Game.UI
             Refresh();
         }
 
-        private void Confirm(string message, Action onYes)
+        private void Confirm(string message, string verb, Action onYes, bool permanent = false)
         {
-            if (_confirmDialog != null) _confirmDialog.Show(message, onYes);
+            if (_confirmDialog != null) _confirmDialog.Show(message, verb, onYes, null, permanent);
             else onYes();
+        }
+
+        private void ReleaseThumbnails()
+        {
+            foreach (var texture in _thumbnails) SaveThumbnail.DestroyTexture(texture);
+            _thumbnails.Clear();
         }
 
         // ── Formatting (static for tests) ─────────────────────────────────────
@@ -124,14 +213,22 @@ namespace Game.UI
             return slotId;
         }
 
-        /// <summary>"{region} — Level {n} — {local date/time} — {h:mm}", "Empty" or "Corrupted — {error}".</summary>
-        public static string FormatDetails(SlotInfo slot)
+        /// <summary>The region the player reads: the name stored in the save, else the catalog's name for its scene.</summary>
+        public static string RegionName(SaveMeta meta, RegionCatalogSO catalog)
+        {
+            if (meta == null) return RegionCatalogSO.UNKNOWN_PLACE;
+            bool stored = !string.IsNullOrEmpty(meta.regionName) && meta.regionName != RegionCatalogSO.UNKNOWN_PLACE;
+            return stored ? meta.regionName : RegionCatalogSO.DisplayName(catalog, meta.region);
+        }
+
+        /// <summary>"{region} · Level {n} · {local date/time} · played {h:mm}", "Empty" or "Corrupted — {error}".</summary>
+        public static string FormatDetails(SlotInfo slot, RegionCatalogSO catalog)
         {
             if (!slot.exists) return "Empty";
             if (!slot.isValid || slot.meta == null) return $"Corrupted — {slot.error}";
 
             var meta = slot.meta;
-            return $"{meta.region} — Level {meta.playerLevel} — {FormatTimestamp(meta.savedAtUtc)} — {FormatPlaytime(meta.playtimeSeconds)}";
+            return $"{RegionName(meta, catalog)} · Level {meta.playerLevel} · {FormatTimestamp(meta.savedAtUtc)} · played {FormatPlaytime(meta.playtimeSeconds)}";
         }
 
         public static string FormatTimestamp(string savedAtUtc)

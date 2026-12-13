@@ -1451,15 +1451,15 @@ PrefabInstance:
       objectReference: {fileID: 1799598111}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_Pivot.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_Pivot.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1471,15 +1471,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -80
+      value: 880
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_SizeDelta.y
-      value: -150
+      value: 760
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1511,11 +1511,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 45
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 4043119749052839600, guid: f99c9d63b6b46e340b7ad0cf5d8afac1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1789,6 +1789,7 @@ MonoBehaviour:
   _saveSlotList: {fileID: 1644549892}
   _backButton: {fileID: 1569923255}
   _confirmDialog: {fileID: 1799598111}
+  _regionCatalog: {fileID: 11400000, guid: be951422b6bc9de46a565dc832a3f137, type: 2}
   _originPick: {fileID: 1755250669}
 --- !u!114 &1746680127
 MonoBehaviour:

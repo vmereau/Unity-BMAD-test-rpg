@@ -28,6 +28,8 @@ namespace Game.UI
         [SerializeField] private SaveSlotListUI _saveSlotList;
         [SerializeField] private Button _backButton;
         [SerializeField] private ConfirmDialogUI _confirmDialog;
+        [Tooltip("Region names for the Continue line of saves made before the name was stored in them.")]
+        [SerializeField] private RegionCatalogSO _regionCatalog;
 
         [Header("New Game")]
         [SerializeField] private OriginPickUI _originPick;
@@ -108,7 +110,7 @@ namespace Game.UI
             if (_continueButton != null) _continueButton.interactable = newest != null;
             if (_continueDetailsText != null)
                 _continueDetailsText.text = newest != null
-                    ? $"{SaveSlotListUI.FormatSlotLabel(newest.Value.slotId)} — {SaveSlotListUI.FormatDetails(newest.Value)}"
+                    ? $"{SaveSlotListUI.FormatSlotLabel(newest.Value.slotId)} · {SaveSlotListUI.FormatDetails(newest.Value, _regionCatalog)}"
                     : NO_SAVE_TEXT;
         }
 

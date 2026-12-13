@@ -52,9 +52,14 @@ namespace Game.Core
         public string slotId;
         /// <summary>UTC, ISO 8601 round-trip format ("o").</summary>
         public string savedAtUtc;
+        /// <summary>Region scene name (never shown: the list shows <see cref="regionName"/>).</summary>
         public string region;
+        /// <summary>The region's display name at save time (<c>RegionCatalogSO</c>). Null in older saves → looked up by <see cref="region"/>.</summary>
+        public string regionName;
         public int playerLevel;
         public float playtimeSeconds;
+        /// <summary>Base64 JPEG of the moment of saving (<see cref="SaveThumbnail"/>). Null in older saves or when the capture failed → empty well.</summary>
+        public string thumbnail;
     }
 
     public class PlayerSaveData
