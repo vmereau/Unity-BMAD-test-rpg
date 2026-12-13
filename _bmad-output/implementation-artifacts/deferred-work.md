@@ -2481,3 +2481,21 @@ Friendly, so settle these before a join ships:
   Journal is open) if players notice.
 - **Glossary / Map actions have no listener:** `GlossaryToggle` (G) / `MapToggle` (M) exist and the strip words are
   greyed labels; their specs add the `ScreenTab` value, the real `TabButton_*` and the `UIScreenManager` toggle.
+  (Glossary done in spec-glossary-tab; Map remains.)
+
+## From spec-glossary-tab (2026-12-13)
+
+- **Saves made before the Glossary list no one as met:** no `WorldFact_Met_*` exists in them and nothing derives one
+  on load, so People shows only Voss until each NPC is spoken to again. If old saves matter, derive the met facts once
+  on load from facts proving a past conversation (a `DialogueFact` of the NPC's own dialogue).
+- **A dialogue that opens over a world screen doesn't mark the NPC met:** `NPCPresence` counts "cursor locked before
+  the request, unlocked after"; with a container / trade screen already holding the cursor it stays unlocked. Exact
+  fix: expose the open dialogue's requester on `DialogueSystem` and compare it.
+- **Computed facts in `_introducedBy` / `_laterNoteFact` don't refresh an open tab** (no `OnFactChanged` for
+  `ElapsedFact`, `HourWindowFact`, skill / stat facts…); they show on the next open. No entry uses one today; restrict
+  the fields to stored facts or also refresh on clock / faction events if one ever does.
+- **Met fact keyed on the NPC asset's direct parent folder:** an `NPCEntity` one level deeper, or two in one folder,
+  would get a wrong or shared `WorldFact_Met_*` (`GlossaryDataBuilder`). Every NPC sits in its own folder today; take
+  the folder under `Data/NPCs/` and warn on clashes if that changes.
+- **Data warnings once per session:** `GlossaryUI.WarnProblems` logs each broken entry on the first open only (the
+  spec's "one warning per entry on open" read as once).
