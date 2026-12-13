@@ -294,9 +294,13 @@ unlock abilities, or raise crafting skill tiers.
 | Steal (pickpocket / container) | F (when near NPC or container) |
 | Toggle Crouch (Stealth) | C |
 | Open Inventory | I |
-| Open Quest Log | J |
+| Open Journal (quest log) | J |
+| Open Glossary | G |
+| Open Stats | P |
+| Open Skills | K |
+| Open Factions | O |
 | Open Map | M |
-| Open Crafting | K (at crafting station) |
+| Craft | E at a crafting station (no key — stations only) |
 | Quick consumable | Q |
 | Pause / Menu | Escape |
 
@@ -313,8 +317,10 @@ lost momentum.
 
 #### Accessibility Controls
 
-Key rebinding via options menu. No additional accessibility features planned
-for this prototype.
+Key rebinding via the options menu is deferred: the Controls page lists the keys
+read-only. The options screen's Accessibility category covers subtitles (on / off,
+size, background), speaker names, barks, and "Pause while menus are open" (off by
+default; dialogue never pauses).
 
 ---
 
@@ -355,9 +361,12 @@ Stats increase / Skills unlocked / Crafting tiers raised
 ### Inventory & Equipment
 
 **Item Types:**
-- **Weapons:** Melee weapons (swords, axes, hammers, etc.)
-- **Armor:** Full sets (helmet, chest, legs, boots, gloves)
-- **Accessories:** Two ring slots + one necklace slot
+- **Weapons:** Melee weapons (swords, axes, hammers, etc.), plus an offhand slot
+- **Armor:** A helmet and one body armour per outfit (Gothic lineage) — no separate
+  chest / legs / boots / gloves pieces
+- **Accessories:** Two ring slots + one neck slot
+
+**Equipment slots (seven):** Helmet, Armor, Neck, Weapon, Offhand, Ring, Ring.
 
 **No rarity system.** Items are defined entirely by their stats. A sword found
 in a dungeon is better or worse based on its numbers, not its color or label.
