@@ -45,6 +45,15 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
 - Status effects: `PlayerSaveData.statusEffects` (`StatusEffectSaveData`: effectId, absolute appliedAt / expiresAt,
   total, paid; missing in older saves → none), restored by `PlayerSaveAdapter` after `RestoreHealth` via
   `StatusEffectHost.Restore` — they resume from the clock restored in `BeginLoad`. See `Scripts/StatusEffects/CLAUDE.md`.
+- Save rows (spec-esc-menu-save-load-slate-and-bone): optional `SaveMeta.regionName` (display name from
+  `_regionCatalog` = `Data/World/RegionCatalog`, `RegionCatalogSO.DisplayName`: unknown scene → "Unknown place") and
+  `SaveMeta.thumbnail` (base64 JPEG 224×126, `SaveThumbnail.Capture(Camera.main)`; skipped for the new-game save). Both
+  null in older saves → the list falls back to the catalog name and shows an empty well. The picture is rendered from
+  the camera into its own RenderTexture with the UI layer culled and world-space canvases (entity labels, on the
+  Default layer) disabled for the render, so neither the menus, the HUD nor labels are in it; a failed
+  capture logs a warning and saves without one. Decode with `SaveThumbnail.Decode`, free with `DestroyTexture`. Adding a
+  region scene: add its row to the region list in `MenusSlateLayoutBuilder` and re-run it (the builder rewrites the
+  catalog, so a row added only to the asset is lost).
 - `SaveData` — plain classes, no Unity types (`SVector3` / `SQuaternion`); Newtonsoft Json.
 - **Restore without events:** restore methods set state directly and raise only value-changed events — never
   `_onLevelUp`, `_onSkillLearned`, `_onXPGained`, `RegisterKill` / `RegisterDeath` (they grant LP / XP / toasts).

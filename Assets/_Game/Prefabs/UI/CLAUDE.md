@@ -32,9 +32,9 @@ UICanvas                 (Canvas + CanvasScaler 1920×1080 Expand + GraphicRayca
 ├── CookingUI / NPCTradeUI / ContainerUI   (nested prefabs, inactive by default, AFTER Game so they win over the HUD; each root has HideHudWhileOpen → Game; CookingUI._playerInventory and ContainerUI._goldSystem are Player.prefab overrides. NPCTradeUI / ContainerUI roots are full screen, built by Tools/UI/Build Slate Two-List Screens; the CookingUI root is full screen too, built by Tools/UI/Build Slate Crafting)
 ├── DialoguePanel        (nested Prefabs/UI/Dialogue/DialoguePanel.prefab)
 ├── GiveItemUI           (nested Prefabs/UI/Give/GiveItemUI.prefab, inactive — AFTER DialoguePanel so it covers it; HideHudWhileOpen → Game is a Player.prefab override; full screen, slate layout from the same builder)
-├── GameMenu             (GameMenuUI, always active) → Panel (toggled) → Window → MainButtons / SaveSlotList (nested Prefabs/UI/SaveSlotList.prefab) / OptionsUI / BackButton
+├── GameMenu             (GameMenuUI, always active) → Panel (toggled, scrim + HideHudWhileOpen) → Column (slate) → MainButtons (Title, Rows: Resume / Save / SaveBlockedText / Load / Options / Quit) / SaveSlotList (nested Prefabs/UI/SaveSlotList.prefab) / OptionsUI / BackButton; Panel → Paused
 ├── DeathScreen          (DeathScreenUI, always active) → Panel (toggled)
-├── ConfirmDialog        (nested Prefabs/UI/ConfirmDialog.prefab, inactive — shared Yes/No)
+├── ConfirmDialog        (nested Prefabs/UI/ConfirmDialog.prefab, inactive — shared confirm card: Card → Message, Buttons (YesButton + Enter cap, NoButton + Esc cap))
 ├── SleepScreen          (SleepUI, always active) → Panel (toggled: Window → Buttons: Title, TimeText, PickerRow (MinusButton / TargetText / PlusButton), SleepButton, CancelButton) + Fade (own Canvas sort 90, black CanvasGroup)
 └── LoadingOverlay       (LoadingOverlayUI, own Canvas sort 100) → Panel (toggled)
 ```
@@ -59,7 +59,7 @@ UICanvas                 (Canvas + CanvasScaler 1920×1080 Expand + GraphicRayca
   are cross-wired via **Player.prefab** overrides — don't try to wire them inside `UICanvas.prefab` alone.
 - Screens that must hear events while hidden (`GameMenu`, `DeathScreen`, `LoadingOverlay`) keep their component on an
   always-active root and toggle a `Panel` child. `DeathScreenUI._playerStateManager` is wired as a Player.prefab override.
-  Save-slot rows are `Prefabs/UI/SaveSlotEntry.prefab` (`SaveSlotEntryUI`); menu buttons are `Common/ActionButton` instances.
+  Save-slot rows are `Prefabs/UI/SaveSlotEntry.prefab` (`SaveSlotEntryUI`). The Esc menu is built by `Editor/UI/MenusSlateLayoutBuilder` — change it there, not by hand.
 - `SaveSlotList.prefab` and `ConfirmDialog.prefab` are shared with the start menu (`Scenes/MainMenu.unity`). Their
   `_confirmDialog` / `_saveSlotList` cross-refs are instance overrides in each host (UICanvas, MainMenu): wire them there.
 - `ItemDetailPanel` nesting rules (host prefabs override only the root, `ActionsContainer` never recreated):
