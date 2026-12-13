@@ -2506,3 +2506,13 @@ Friendly, so settle these before a join ships:
   another source while it is open (theft hand-over, a reward) leaves its rows, CAN MAKE words and NEEDS stale until the
   next repaint; cooking itself stays safe (it reads the live inventory). Pre-existing (the old grid had the same
   listener); no such change is known to happen while the screen is open. Subscribe to `_onInventoryChanged` if one does.
+
+## From spec-esc-menu-save-load-slate-and-bone (2026-12-13 review)
+
+- **Keyboard / gamepad in the menus:** save rows can't be picked with Up / Down (EXPERIENCE: "Up / Down in lists"), and
+  the confirm card clears the EventSystem selection without restoring it, so after Cancel no menu row is selected. A
+  restore must wait a frame (the Enter that closed the card would otherwise click the restored row through uGUI Submit).
+- **F5 while the Load list is open** leaves the Quicksave row's details and picture stale until the list reopens
+  (pre-existing: `SaveSlotListUI` refreshes on Show / mode switch / its own save and delete only).
+- **Failed-load toast shows a scene name** (`SaveSystem`: "Save region '{scene}' can't be loaded"), against "never a
+  scene name on screen"; pre-existing. Use `RegionCatalogSO.DisplayName` there.
