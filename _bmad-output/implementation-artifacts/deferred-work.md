@@ -2516,3 +2516,22 @@ Friendly, so settle these before a join ships:
   (pre-existing: `SaveSlotListUI` refreshes on Show / mode switch / its own save and delete only).
 - **Failed-load toast shows a scene name** (`SaveSystem`: "Save region '{scene}' can't be loaded"), against "never a
   scene name on screen"; pre-existing. Use `RegionCatalogSO.DisplayName` there.
+
+## From spec-death-main-menu-origin-sleep-loading-slate-and-bone (2026-12-13 review)
+
+- **Death screen offers the same save twice when the newest valid save is the quicksave:** "Load last save" and "Load
+  quicksave" both load `quick`, and the line reads "Last save: Quicksave · …". Pre-existing (the two buttons were already
+  there). Hide the quick row when `_lastValidSlotId == SAVE_SLOT_QUICK`.
+- **Quick bar leaves the screen at HUD 150 %** (`CheckMatrix`: `Game/ActionBar/ActionBarSlot` by 23 px and its
+  `StackCountText` by 17 px, every resolution, text 100 / 140 / 200 %). Not caused by this spec (HUD untouched).
+- **Region unload warnings:** a sleeping NPC's `EntityBrain.OnDisable` → `ExitSleepPose` warns "could not warp out of
+  bed" and "Failed to create agent because there is no valid NavMesh" when the region unloads (seen on Quit to main menu;
+  any region change does it). Harmless; skip the warp while the scene is unloading.
+- **Main-menu Options can't be heard:** the copy of `OptionsUI` stores the volumes (applied when Core loads), but
+  `MainMenu.unity` has no `AudioMixerVolumes` and plays no music or SFX, so "live" can't be heard there. Add menu music
+  and the mixer if the start menu gets sound.
+- **The main menu's `OptionsUI` is copied once from `UICanvas`:** later changes to the Esc menu's options don't reach it
+  (`MenusSlateLayoutBuilder.CopyOptions` reuses the existing copy). Delete `MainMenuCanvas/Column/OptionsUI` and rerun
+  `Tools/UI/Build Slate Menus` after adding an options row, or build the rows in the builder.
+- **Play scenario snapshot survives Quit to main menu** (editor only): with Test Sandbox, New game after the return loads
+  Sandbox again; with Arrival, the arrival override applies again. Kept on purpose (the scenario is what Play starts).
