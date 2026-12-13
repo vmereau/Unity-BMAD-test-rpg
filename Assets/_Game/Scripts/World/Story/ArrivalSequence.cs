@@ -560,12 +560,15 @@ namespace Game.World
 
         private void Release(bool snap)
         {
+            // First: on a region unload any of the objects below may already be destroyed, and saving must not stay blocked.
+            SaveSystem.UnblockSaving(this);
             EndChase();
             // A timed-out / skipped / interrupted beating: the Warden stops hitting the worker and goes back to his routine.
-            if (_victimMember != null) _warden.EndBrawl(_victimMember);
+            if (_victimMember != null && _warden != null) _warden.EndBrawl(_victimMember);
             if (_playerState != null) _playerState.SetScriptedHold(false);
-            foreach (NpcRoutine routine in _routines) routine.Resume(snap); // no-op on the already resumed stage cast
-            SaveSystem.UnblockSaving(this);
+            // No-op on the already resumed stage cast; NPCs destroyed by a region unload are skipped.
+            foreach (NpcRoutine routine in _routines)
+                if (routine != null) routine.Resume(snap);
         }
 
         // Editor and development builds only (project rule: runtime debug tools gate on Debug.isDebugBuild).

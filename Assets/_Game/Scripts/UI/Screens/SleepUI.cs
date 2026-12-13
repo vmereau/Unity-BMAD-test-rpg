@@ -11,9 +11,9 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Bed sleep panel (GO <c>SleepScreen</c> under UICanvas, always active so the fade coroutine can run): an hour
-    /// picker window (<see cref="_panel"/>, header "Day N, HH:MM", − / "Sleep until HH:00 (N h)" / +, Sleep, Cancel —
-    /// arrow keys / A-D step the hour) and a full-screen black fade.
+    /// Bed sleep panel (GO <c>SleepScreen</c> under UICanvas, always active so the fade coroutine can run): the Slate
+    /// &amp; Bone sleep card (<see cref="_panel"/>: "Day N · HH:MM", − / SLEEP UNTIL HH:00 with "N hours" under it / +,
+    /// [ENTER] Sleep, [ESC] Get up — arrow keys / A-D step the hour) and a full-screen black fade.
     /// Opened by <see cref="SleepSystem"/>; Esc / Cancel / player death close it. <see cref="IsOpen"/> stays true for the
     /// whole fade so save / load and gameplay input stay blocked (cursor unlocked = player busy).
     /// </summary>
@@ -25,6 +25,8 @@ namespace Game.UI
         [SerializeField] private GameObject _panel;
         [SerializeField] private TMP_Text _headerText;
         [SerializeField] private TMP_Text _targetText;
+        [Tooltip("\"7 hours\" under the target (\"1 hour\", \"under an hour\").")]
+        [SerializeField] private TMP_Text _hoursText;
         [SerializeField] private Button _minusButton;
         [SerializeField] private Button _plusButton;
         [SerializeField] private Button _sleepButton;
@@ -127,7 +129,7 @@ namespace Game.UI
 
         /// <summary>
         /// Shows the hour picker on <paramref name="defaultHour"/>. <paramref name="onConfirm"/> runs with the picked hour
-        /// when Sleep is clicked. <paramref name="clock"/> feeds the header and the "(N h)" count.
+        /// when Sleep is clicked. <paramref name="clock"/> feeds the header and the hour count.
         /// </summary>
         public void Open(GameClock clock, int defaultHour, Action<int> onConfirm)
         {
@@ -251,13 +253,14 @@ namespace Game.UI
             if (minute != _shownMinute)
             {
                 _shownMinute = minute;
-                if (_headerText != null) _headerText.text = GameTime.Format(now);
+                if (_headerText != null) _headerText.text = GameTime.FormatCard(now);
             }
             int hours = SleepRules.HoursUntil(_targetHour, now); // 0 = under an hour
             if (_targetHour == _shownTarget && hours == _shownHours) return;
             _shownTarget = _targetHour;
             _shownHours = hours;
-            if (_targetText != null) _targetText.text = $"Sleep until {_targetHour:00}:00 ({SleepRules.FormatHours(hours)})";
+            if (_targetText != null) _targetText.text = $"Sleep until {_targetHour:00}:00";
+            if (_hoursText != null) _hoursText.text = SleepRules.FormatHours(hours);
         }
     }
 }

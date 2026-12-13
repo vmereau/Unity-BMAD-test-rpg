@@ -8,21 +8,33 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Start menu (MainMenu scene): New Game (origin pick) / Continue (newest valid save) / Load Game (shared slot list) / Quit.
-    /// New Game opens <see cref="OriginPickUI"/>; Begin hands the origin to Core through <see cref="GameSession"/>.
-    /// Continue and Load Game hand the slot the same way. Esc: confirm dialog → slot list / origin pick → nothing.
+    /// Start menu (MainMenu scene, Slate &amp; Bone 29B): the game's name and bare words on the key art — Continue (newest
+    /// valid save, its line under it) / New game (origin pick) / Load game (shared slot list) / Options (music / SFX) /
+    /// Quit. The sub-screens open in a slate column with a Back row. New game opens <see cref="OriginPickUI"/>; Begin
+    /// hands the origin to Core through <see cref="GameSession"/>. Continue and Load game hand the slot the same way.
+    /// Esc: confirm dialog → sub-screen → nothing.
     /// </summary>
     public class MainMenuUI : MonoBehaviour
     {
         private const string TAG = "[MainMenu]";
-        private const string NO_SAVE_TEXT = "No saved game";
+        private const string NO_SAVE_TEXT = SaveSlotListUI.NO_SAVE_LINE;
 
         [SerializeField] private GameObject _mainButtons;
         [SerializeField] private Button _newGameButton;
         [SerializeField] private Button _continueButton;
+        [Tooltip("Continue's word row: greyed (with \"No saved game\" under it) when there is no save.")]
+        [SerializeField] private SlateMenuRowUI _continueRow;
         [SerializeField] private TMP_Text _continueDetailsText;
         [SerializeField] private Button _loadButton;
+        [SerializeField] private Button _optionsButton;
         [SerializeField] private Button _quitButton;
+        [Tooltip("Full-screen key art; without a sprite the background is plain slate.")]
+        [SerializeField] private Image _keyArt;
+        [Tooltip("Slate column behind the sub-screens (load list, options, origin rows) and the Back row.")]
+        [SerializeField] private GameObject _column;
+
+        [Header("Options")]
+        [SerializeField] private OptionsUI _optionsPanel;
 
         [Header("Load Game")]
         [SerializeField] private SaveSlotListUI _saveSlotList;
@@ -43,6 +55,7 @@ namespace Game.UI
             GameMenuUI.Wire(_newGameButton, ShowOriginPick);
             GameMenuUI.Wire(_continueButton, HandleContinue);
             GameMenuUI.Wire(_loadButton, ShowLoadList);
+            GameMenuUI.Wire(_optionsButton, ShowOptions);
             GameMenuUI.Wire(_quitButton, GameMenuUI.QuitGame);
             GameMenuUI.Wire(_backButton, ShowMain);
             _input = new InputSystem_Actions();
@@ -69,7 +82,18 @@ namespace Game.UI
             Time.timeScale = 1f; // never inherit a paused scale
             CursorManager.Unlock();
             if (_confirmDialog != null) _confirmDialog.Hide();
+            CheckKeyArt();
             ShowMain();
+        }
+
+        // A missing key art leaves a plain slate background: the words stay readable.
+        private void CheckKeyArt()
+        {
+            if (_keyArt != null && _keyArt.sprite != null) return;
+            GameLog.Warn(TAG, "Key art missing — plain background");
+            if (_keyArt == null) return;
+            _keyArt.sprite = null;
+            _keyArt.color = UiSlate.Slate;
         }
 
         private void ShowMain()
@@ -77,17 +101,45 @@ namespace Game.UI
             if (_confirmDialog != null) _confirmDialog.Hide();
             if (_saveSlotList != null) _saveSlotList.Hide();
             if (_originPick != null) _originPick.Hide();
+            HideOptions();
+            if (_column != null) _column.SetActive(false);
             if (_mainButtons != null) _mainButtons.SetActive(true);
             if (_backButton != null) _backButton.gameObject.SetActive(false);
             RefreshContinue();
         }
 
+        // The words give way to the slate column and its Back row.
+        private void ShowSubScreen()
+        {
+            if (_mainButtons != null) _mainButtons.SetActive(false);
+            if (_column != null) _column.SetActive(true);
+            if (_backButton != null) _backButton.gameObject.SetActive(true);
+        }
+
         private void ShowLoadList()
         {
             if (_saveSlotList == null) return;
-            if (_mainButtons != null) _mainButtons.SetActive(false);
-            if (_backButton != null) _backButton.gameObject.SetActive(true);
+            ShowSubScreen();
             _saveSlotList.Show(SaveSlotListUI.Mode.Load, LoadSlot);
+        }
+
+        private void ShowOptions()
+        {
+            if (_optionsPanel == null)
+            {
+                GameLog.Warn(TAG, "OptionsUI not assigned — Options does nothing");
+                return;
+            }
+            ShowSubScreen();
+            _optionsPanel.gameObject.SetActive(true);
+            _optionsPanel.OnScreenOpen();
+        }
+
+        private void HideOptions()
+        {
+            if (_optionsPanel == null || !_optionsPanel.gameObject.activeSelf) return;
+            _optionsPanel.OnScreenClose(); // flushes the volumes to PlayerPrefs
+            _optionsPanel.gameObject.SetActive(false);
         }
 
         private void ShowOriginPick()
@@ -98,8 +150,7 @@ namespace Game.UI
                 StartNewGame(null);
                 return;
             }
-            if (_mainButtons != null) _mainButtons.SetActive(false);
-            if (_backButton != null) _backButton.gameObject.SetActive(true);
+            ShowSubScreen();
             _originPick.Show(StartNewGame);
         }
 
@@ -107,7 +158,8 @@ namespace Game.UI
         {
             var newest = SaveFileStore.MostRecentValid();
             _continueSlot = newest?.slotId;
-            if (_continueButton != null) _continueButton.interactable = newest != null;
+            if (_continueRow != null) _continueRow.SetInteractable(newest != null);
+            else if (_continueButton != null) _continueButton.interactable = newest != null;
             if (_continueDetailsText != null)
                 _continueDetailsText.text = newest != null
                     ? $"{SaveSlotListUI.FormatSlotLabel(newest.Value.slotId)} · {SaveSlotListUI.FormatDetails(newest.Value, _regionCatalog)}"
@@ -143,6 +195,7 @@ namespace Game.UI
             if (_confirmDialog != null && _confirmDialog.IsOpen) _confirmDialog.Cancel();
             else if (_saveSlotList != null && _saveSlotList.gameObject.activeSelf) ShowMain();
             else if (_originPick != null && _originPick.gameObject.activeSelf) ShowMain();
+            else if (_optionsPanel != null && _optionsPanel.gameObject.activeSelf) ShowMain();
         }
     }
 }

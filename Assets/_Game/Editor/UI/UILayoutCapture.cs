@@ -5,13 +5,15 @@ using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Editor
 {
     /// <summary>
-    /// Renders one screen of UICanvas.prefab offscreen at the 1920×1080 reference resolution, as a preview of
+    /// Renders one screen of UICanvas.prefab (or of a MainMenu scene canvas copy, <see cref="ScreenDef.SceneCanvas"/>)
+    /// offscreen at the 1920×1080 reference resolution, as a preview of
     /// the implemented UI (e.g. after wiring /ui:create sprites). Runtime-filled item grids get ItemSlot
     /// placeholders with real item icons, and every Image without a sprite is outlined so unskinned panels
     /// stay visible. Also measures rects for
@@ -39,7 +41,16 @@ namespace Game.Editor
             public string[] Hidden = Array.Empty<string>();
             /// <summary>Flat-colour screens (Slate &amp; Bone): unskinned rects are the design, so no outlines are drawn.</summary>
             public bool Flat;
+            /// <summary>Root object of <see cref="MainMenuScene"/> to copy instead of loading UICanvas (start-menu screens).</summary>
+            public string SceneCanvas;
         }
+
+        private const string MainMenuScene = "Assets/_Game/Scenes/MainMenu.unity";
+        private const string MainMenuCanvas = "MainMenuCanvas";
+        private const string DeathRows = "DeathScreen/Panel/Column/Content";
+
+        // Copies of scene canvases (start-menu screens) live in their own preview scene; prefab roots are unloaded.
+        private static readonly HashSet<GameObject> SceneRoots = new();
 
         private static readonly Dictionary<string, ScreenDef> Screens = new(StringComparer.OrdinalIgnoreCase)
         {
@@ -67,11 +78,16 @@ namespace Game.Editor
                 Hidden = new[] { MenuColumn + "/MainButtons", MenuColumn + "/OptionsUI" } } },
             { "Options", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,
                 Hidden = new[] { MenuColumn + "/MainButtons", MenuColumn + "/SaveSlotList" } } },
-            { "Sleep", new ScreenDef { Roots = new[] { "SleepScreen" }, Hidden = new[] { "SleepScreen/Fade" } } },
-            { "DeathScreen", new ScreenDef { Roots = new[] { "DeathScreen" } } },
+            { "Sleep", new ScreenDef { Roots = new[] { "SleepScreen" }, Hidden = new[] { "SleepScreen/Fade" }, Flat = true } },
+            { "DeathScreen", new ScreenDef { Roots = new[] { "DeathScreen" }, Hidden = new[] { DeathRows + "/RestartButton" }, Flat = true } },
+            { "DeathNoSave", new ScreenDef { Roots = new[] { "DeathScreen" }, Flat = true,
+                Hidden = new[] { DeathRows + "/LoadLastButton", DeathRows + "/LoadQuickButton" } } },
+            { "MainMenu", new ScreenDef { SceneCanvas = MainMenuCanvas, Roots = new[] { "KeyArt", "KeyArtScrim", "MainButtons" }, Flat = true } },
+            { "OriginPick", new ScreenDef { SceneCanvas = MainMenuCanvas, Roots = new[] { "KeyArt", "KeyArtScrim", "Column", "OriginPick" }, Flat = true,
+                Hidden = new[] { "Column/SaveSlotList", "Column/OptionsUI" } } },
             { "ConfirmDialog", new ScreenDef { Roots = new[] { "GameMenu", "ConfirmDialog" }, Flat = true,
                 Hidden = new[] { MenuColumn + "/MainButtons/Rows/SaveBlockedText", MenuColumn + "/MainButtons", MenuColumn + "/OptionsUI", MenuColumn + "/BackButton" } } },
-            { "Loading", new ScreenDef { Roots = new[] { "LoadingOverlay" } } },
+            { "Loading", new ScreenDef { Roots = new[] { "LoadingOverlay" }, Flat = true } },
         };
 
         public static IEnumerable<string> ScreenNames => Screens.Keys;
@@ -101,7 +117,8 @@ namespace Game.Editor
 
             bool preview = folder == OutputFolder;
             folder ??= ScaleCaptureFolder;
-            GameObject root = PrefabUtility.LoadPrefabContents(CanvasPrefabPath);
+            GameObject root = LoadRoot(def, out string loadError);
+            if (root == null) return loadError;
             RenderTexture renderTexture = null;
             Texture2D texture = null;
             try
@@ -137,7 +154,7 @@ namespace Game.Editor
             }
             finally
             {
-                PrefabUtility.UnloadPrefabContents(root);
+                UnloadRoot(root);
                 if (renderTexture != null) UnityEngine.Object.DestroyImmediate(renderTexture);
                 if (texture != null) UnityEngine.Object.DestroyImmediate(texture);
             }
@@ -184,6 +201,7 @@ namespace Game.Editor
             FillGlossary(root.transform);
             FillMap(root.transform);
             FillMenus(root.transform);
+            FillStartMenu(root.transform);
             FillStats(root.transform);
             FillSkills(root.transform);
             FillFactions(root.transform);
@@ -282,7 +300,8 @@ namespace Game.Editor
             if (!Screens.TryGetValue(screen, out ScreenDef def))
                 return $"ERROR: unknown screen '{screen}'. Known: {string.Join(", ", Screens.Keys)}";
 
-            GameObject root = PrefabUtility.LoadPrefabContents(CanvasPrefabPath);
+            GameObject root = LoadRoot(def, out string loadError);
+            if (root == null) return loadError;
             try
             {
                 var canvas = root.GetComponent<Canvas>();
@@ -309,7 +328,7 @@ namespace Game.Editor
             }
             finally
             {
-                PrefabUtility.UnloadPrefabContents(root);
+                UnloadRoot(root);
             }
         }
 
@@ -379,7 +398,8 @@ namespace Game.Editor
                 return issues;
             }
 
-            GameObject root = PrefabUtility.LoadPrefabContents(CanvasPrefabPath);
+            GameObject root = LoadRoot(def, out string loadError);
+            if (root == null) { issues.Add(loadError); return issues; }
             RenderTexture renderTexture = null;
             try
             {
@@ -436,7 +456,7 @@ namespace Game.Editor
             }
             finally
             {
-                PrefabUtility.UnloadPrefabContents(root);
+                UnloadRoot(root);
                 if (renderTexture != null) UnityEngine.Object.DestroyImmediate(renderTexture);
             }
         }
@@ -518,6 +538,64 @@ namespace Game.Editor
             var sb = new StringBuilder(t.name);
             for (Transform p = t.parent; p != null && p != root; p = p.parent) sb.Insert(0, p.name + "/");
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// UICanvas.prefab contents, or a copy of a MainMenu scene canvas in its own preview scene (MainMenu is opened
+        /// additively for the copy and put back as it was). Null with an "ERROR: …" in <paramref name="error"/> on failure.
+        /// </summary>
+        private static GameObject LoadRoot(ScreenDef def, out string error)
+        {
+            error = null;
+            if (def.SceneCanvas == null) return PrefabUtility.LoadPrefabContents(CanvasPrefabPath);
+            var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(MainMenuScene);
+            bool inHierarchy = scene.IsValid(), wasLoaded = inHierarchy && scene.isLoaded;
+            if (!wasLoaded && EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                error = $"ERROR: {def.SceneCanvas} previews need {MainMenuScene} open in Play mode";
+                return null;
+            }
+            UnityEngine.SceneManagement.Scene preview = default;
+            try
+            {
+                if (!wasLoaded) scene = EditorSceneManager.OpenScene(MainMenuScene, OpenSceneMode.Additive);
+                GameObject source = scene.GetRootGameObjects().FirstOrDefault(g => g.name == def.SceneCanvas);
+                if (source == null)
+                {
+                    error = $"ERROR: {def.SceneCanvas} not found in {MainMenuScene} — run Tools/UI/Build Slate Menus";
+                    return null;
+                }
+                preview = EditorSceneManager.NewPreviewScene();
+                GameObject copy = UnityEngine.Object.Instantiate(source);
+                copy.name = source.name;
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(copy, preview);
+                SceneRoots.Add(copy);
+                return copy;
+            }
+            catch (Exception e)
+            {
+                if (preview.IsValid()) EditorSceneManager.ClosePreviewScene(preview);
+                error = $"ERROR: {e.Message}";
+                return null;
+            }
+            finally
+            {
+                // Put MainMenu back as it was: closed, or listed but unloaded.
+                if (!wasLoaded && scene.IsValid()) EditorSceneManager.CloseScene(scene, removeScene: !inHierarchy);
+            }
+        }
+
+        private static void UnloadRoot(GameObject root)
+        {
+            if (root == null) return;
+            if (!SceneRoots.Remove(root))
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+                return;
+            }
+            var preview = root.scene;
+            UnityEngine.Object.DestroyImmediate(root);
+            EditorSceneManager.ClosePreviewScene(preview);
         }
 
         private static string CanonicalName(string screen)
@@ -653,6 +731,39 @@ namespace Game.Editor
                     if (bar != null) bar.gameObject.SetActive(isOpen);
                 }
             map.Paint(new[] { item }, item);
+        }
+
+        /// <summary>
+        /// Start-menu screens and the death screen (spec-death-main-menu-origin-sleep-loading-slate-and-bone): the first
+        /// word row lit as if hovered; the origin pick's rows built from the catalog with the Joiner picked (its Awake
+        /// never runs in edit mode).
+        /// </summary>
+        private static void FillStartMenu(Transform root)
+        {
+            // Every row painted as at runtime (ShowOnly switched their bars on), the first one lit.
+            foreach (var parent in new[] { "MainButtons", "Column", DeathRows })
+            {
+                var block = root.Find(parent);
+                if (block == null || !block.gameObject.activeInHierarchy) continue;
+                foreach (var slate in block.GetComponentsInChildren<Game.UI.SlateMenuRowUI>(false))
+                    slate.SetPicked(slate.name == "ContinueButton" || slate.name == "LoadLastButton");
+            }
+            var noSave = root.Find(DeathRows + "/RestartButton");
+            if (noSave != null && noSave.gameObject.activeInHierarchy && root.Find(DeathRows + "/LastSave") is Transform line
+                && line.GetComponent<TMP_Text>() is TMP_Text lineText)
+            {
+                lineText.text = Game.UI.SaveSlotListUI.NO_SAVE_LINE;
+                noSave.GetComponent<Game.UI.SlateMenuRowUI>()?.SetPicked(true);
+            }
+
+            var pick = root.GetComponentInChildren<Game.UI.OriginPickUI>(false);
+            if (pick == null) return;
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            typeof(Game.UI.OriginPickUI).GetMethod("BuildRows", flags)?.Invoke(pick, null);
+            var catalog = new SerializedObject(pick).FindProperty("_catalog").objectReferenceValue as Game.Player.OriginCatalogSO;
+            Game.Player.OriginSO joiner = catalog != null ? catalog.origins.FirstOrDefault(o => o != null && o.originId != null && o.originId.Contains("Joiner")) : null;
+            if (joiner == null && catalog != null) joiner = catalog.DefaultOrFirst;
+            typeof(Game.UI.OriginPickUI).GetMethod("Select", flags)?.Invoke(pick, new object[] { joiner });
         }
 
         /// <summary>

@@ -1,15 +1,17 @@
 using System.Collections;
 using Game.Core;
 using Game.Player;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.UI
 {
     /// <summary>
-    /// "You died" overlay. Listens to OnPlayerDied and, after a realtime delay, pauses the world, unlocks the
-    /// cursor and offers Load last save (newest valid slot) / Load quicksave / Restart (only without any valid
-    /// save — restores the in-memory start-of-session snapshot) / Quit.
+    /// Death screen (Slate &amp; Bone 28A: dark red wash, the column with YOU ARE DEAD and the last-save line). Listens
+    /// to OnPlayerDied and, after a realtime delay, pauses the world, unlocks the cursor and offers Load last save
+    /// (newest valid slot) / Load quicksave / Restart (only without any valid save — restores the in-memory
+    /// start-of-session snapshot) / Quit to main menu (<see cref="MainMenuReturn"/>).
     /// The component sits on an always-active root and toggles <c>_panel</c>. Hides on load started; if a load
     /// finishes with the player still dead (failed load), it shows again.
     /// </summary>
@@ -22,6 +24,10 @@ namespace Game.UI
         [SerializeField] private Button _loadQuickButton;
         [SerializeField] private Button _restartButton;
         [SerializeField] private Button _quitButton;
+        [Tooltip("\"Last save: Slot 1 · Alderath Camp · 4 minutes ago\" or \"No saved game\".")]
+        [SerializeField] private TMP_Text _lastSaveText;
+        [Tooltip("Region names for saves made before the name was stored in them.")]
+        [SerializeField] private RegionCatalogSO _regionCatalog;
         [SerializeField] private float _showDelaySeconds = 2f;
 
         // TODO(save-load prototype exception): cross-system ref to re-check death after a failed load.
@@ -53,7 +59,7 @@ namespace Game.UI
             GameMenuUI.Wire(_loadLastButton, HandleLoadLast);
             GameMenuUI.Wire(_loadQuickButton, HandleLoadQuick);
             GameMenuUI.Wire(_restartButton, HandleRestart);
-            GameMenuUI.Wire(_quitButton, GameMenuUI.QuitGame);
+            GameMenuUI.Wire(_quitButton, MainMenuReturn.Go);
 
             _panel.SetActive(false);
         }
@@ -90,6 +96,8 @@ namespace Game.UI
         {
             var mostRecent = SaveFileStore.MostRecentValid();
             _lastValidSlotId = mostRecent?.slotId;
+            if (_lastSaveText != null)
+                _lastSaveText.text = SaveSlotListUI.FormatLastSave(mostRecent, _regionCatalog, System.DateTime.UtcNow);
 
             bool hasQuick = false;
             foreach (var slot in SaveFileStore.ListSlots())

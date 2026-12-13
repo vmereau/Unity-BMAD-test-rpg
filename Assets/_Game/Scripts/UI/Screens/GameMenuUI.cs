@@ -100,7 +100,7 @@ namespace Game.UI
             else GameLog.Warn(TAG, $"Button for '{action.Method.Name}' not assigned");
         }
 
-        /// <summary>Quits the game (stops Play Mode in the editor). Shared with the death screen.</summary>
+        /// <summary>Quits the game (stops Play Mode in the editor). Shared with the start menu.</summary>
         internal static void QuitGame()
         {
             GameLog.Info(TAG, "Quit requested");

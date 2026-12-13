@@ -73,7 +73,7 @@ namespace Game.World
                 return;
             }
             // The wake time is fixed at the click: the clock keeps running during the fade, and recomputing it at the black
-            // could cross the target hour and turn "06:00 (under 1 h)" into a full day.
+            // could cross the target hour and turn "06:00, under an hour" into a full day.
             double wake = SleepRules.WakeTime(targetHour, _gameClock.Now);
             if (_sleepUI != null) _sleepUI.PlaySleep(() => ApplySleep(targetHour, wake));
         }

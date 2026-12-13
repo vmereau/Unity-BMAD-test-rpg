@@ -238,6 +238,40 @@ namespace Game.UI
                 : "?";
         }
 
+        /// <summary>
+        /// How long ago a save was made: "just now" (under a minute, or a clock set back), "1 minute ago", "N minutes
+        /// ago", "1 hour ago", "N hours ago", "1 day ago", "N days ago". Null when the timestamp can't be read.
+        /// </summary>
+        public static string FormatAge(string savedAtUtc, DateTime nowUtc)
+        {
+            // A timestamp without "Z" / offset is read as UTC, as FormatTimestamp reads it.
+            if (!DateTime.TryParse(savedAtUtc, CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var saved))
+                return null;
+            TimeSpan age = nowUtc.ToUniversalTime() - saved;
+            if (age.TotalMinutes < 1d) return "just now";
+            if (age.TotalHours < 1d) return Plural((int)age.TotalMinutes, "minute");
+            if (age.TotalDays < 1d) return Plural((int)age.TotalHours, "hour");
+            return Plural((int)age.TotalDays, "day");
+        }
+
+        private static string Plural(int count, string unit) => count == 1 ? $"1 {unit} ago" : $"{count} {unit}s ago";
+
+        /// <summary>
+        /// Death screen line: "Last save: Slot 1 · Alderath Camp · 4 minutes ago" (the age left out when the timestamp
+        /// can't be read), or <see cref="NO_SAVE_LINE"/> when <paramref name="slot"/> is not a valid save.
+        /// </summary>
+        public static string FormatLastSave(SlotInfo? slot, RegionCatalogSO catalog, DateTime nowUtc)
+        {
+            if (slot == null || !slot.Value.isValid || slot.Value.meta == null) return NO_SAVE_LINE;
+            var info = slot.Value;
+            string line = $"Last save: {FormatSlotLabel(info.slotId)} · {RegionName(info.meta, catalog)}";
+            string age = FormatAge(info.meta.savedAtUtc, nowUtc);
+            return age != null ? $"{line} · {age}" : line;
+        }
+
+        public const string NO_SAVE_LINE = "No saved game";
+
         /// <summary>Playtime as h:mm (e.g. 3725 s → "1:02").</summary>
         public static string FormatPlaytime(float seconds)
         {

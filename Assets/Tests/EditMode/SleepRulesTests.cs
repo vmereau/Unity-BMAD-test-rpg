@@ -78,8 +78,9 @@ namespace Tests.EditMode
         [Test]
         public void FormatHours_UnderAnHourAndWhole()
         {
-            Assert.AreEqual("under 1 h", SleepRules.FormatHours(0));
-            Assert.AreEqual("3 h", SleepRules.FormatHours(3));
+            Assert.AreEqual("under an hour", SleepRules.FormatHours(0));
+            Assert.AreEqual("1 hour", SleepRules.FormatHours(1));
+            Assert.AreEqual("7 hours", SleepRules.FormatHours(7));
         }
 
         [Test]

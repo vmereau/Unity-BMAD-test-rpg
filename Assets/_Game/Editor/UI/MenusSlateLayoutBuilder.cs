@@ -15,7 +15,8 @@ namespace Game.Editor
     /// <summary>
     /// Builds the Esc menu, the save / load list and the confirm card in the "Slate &amp; Bone" look
     /// (spec-esc-menu-save-load-slate-and-bone; UX picks 26A, 27C and the confirm card, decision log entry 24, mockup
-    /// b-compare-9):
+    /// b-compare-9), and the death screen, sleep card, loading screen, origin pick and main menu (the
+    /// <c>MenusSlateLayoutBuilder.Screens.cs</c> part, spec-death-main-menu-origin-sleep-loading-slate-and-bone):
     /// <list type="bullet">
     /// <item><c>UICanvas/GameMenu</c>: scrim over the world, PAUSED top right, slate column at x 70 (850 wide) holding the
     /// GAME MENU word rows, the save list and Options in the same place, a Back row at the bottom.</item>
@@ -28,7 +29,7 @@ namespace Game.Editor
     /// Idempotent: run it again after changing a constant here.
     /// MCP: <c>return Game.Editor.MenusSlateLayoutBuilder.Build();</c>
     /// </summary>
-    public static class MenusSlateLayoutBuilder
+    public static partial class MenusSlateLayoutBuilder
     {
         private const string CanvasPrefab = "Assets/_Game/Prefabs/UI/UICanvas.prefab";
         private const string ListPrefab = "Assets/_Game/Prefabs/UI/SaveSlotList.prefab";
@@ -79,14 +80,15 @@ namespace Game.Editor
             BuildEntryPrefab();
             BuildListPrefab(catalog);
             BuildConfirmPrefab();
-            string canvas = BuildGameMenu();
+            BuildOriginRowPrefab();
+            string canvas = BuildGameMenu() ?? BuildCanvasScreens(catalog);
             if (canvas != null) return "ERROR: " + canvas;
             AssetDatabase.SaveAssets();
 
             string core = EditScene(CoreScene, scene => WireSaveSystem(scene, catalog));
             string menu = EditScene(MainMenuScene, scene => WireMainMenu(scene, catalog));
             string scale = UiScaleSetup.Apply();
-            return $"Slate menus built (game menu, save list, save row, confirm card, region catalog); {core}; {menu}; scale setup: {scale.Split('\n')[0]}";
+            return $"Slate menus built (game menu, save list, save row, confirm card, death, sleep, loading, origin row, region catalog); {core}; {menu}; scale setup: {scale.Split('\n')[0]}";
         }
 
         // ── Data ────────────────────────────────────────────────────────────────
@@ -503,12 +505,18 @@ namespace Game.Editor
             B.TopLeft(block, new Vector2(BlockX, BlockY), new Vector2(BlockW, BlockH));
 
         /// <summary>One menu word row: 56 tall, heading 26, hover / focus = picked-row fill + 6 px bone bar, optional key cap.</summary>
-        private static Button MenuRow(RectTransform parent, string name, string label, string key)
+        private static Button MenuRow(RectTransform parent, string name, string label, string key,
+                                      float height = MenuRowH, float font = MenuFont, float width = BlockW, float inset = WordInset)
         {
-            var rt = B.Child(parent, name);
-            rt.sizeDelta = new Vector2(BlockW, MenuRowH);
+            return StyleMenuRow(B.Child(parent, name), label, key, height, font, width, inset);
+        }
+
+        /// <summary>Makes <paramref name="rt"/> a word row (also a prefab root: the origin pick's rows).</summary>
+        private static Button StyleMenuRow(RectTransform rt, string label, string key, float height, float font, float width, float inset)
+        {
+            rt.sizeDelta = new Vector2(width, height);
             var layout = B.Get<LayoutElement>(rt);
-            layout.minHeight = layout.preferredHeight = MenuRowH;
+            layout.minHeight = layout.preferredHeight = height;
             var fill = B.Get<Image>(rt);
             fill.sprite = null;
             fill.color = Color.clear;
@@ -529,9 +537,9 @@ namespace Game.Editor
 
             var labelRt = B.Child(rt, "Label");
             B.Stretch(labelRt, 0f);
-            labelRt.offsetMin = new Vector2(WordInset, 0f);
+            labelRt.offsetMin = new Vector2(inset, 0f);
             labelRt.offsetMax = new Vector2(key != null ? -110f : -16f, 0f);
-            var text = J.HeadingText(labelRt, _heading, MenuFont, UiSlate.WithAlpha(UiSlate.Bone, 0.85f), TextAlignmentOptions.MidlineLeft);
+            var text = J.HeadingText(labelRt, _heading, font, UiSlate.WithAlpha(UiSlate.Bone, 0.85f), TextAlignmentOptions.MidlineLeft);
             text.text = label;
 
             if (key != null)
@@ -783,20 +791,7 @@ namespace Game.Editor
                         changes.Add("MainMenuUI._regionCatalog wired");
                     }
                 }
-                var list = go.GetComponentInChildren<SaveSlotListUI>(true);
-                if (list != null)
-                {
-                    // Inside the start menu's 1000 × 920 window, above its Back button (the main menu is its own spec).
-                    var rt = (RectTransform)list.transform;
-                    var wantPos = new Vector2(60f, -40f);
-                    var wantSize = new Vector2(880f, 760f);
-                    if (rt.anchorMin != new Vector2(0f, 1f) || rt.anchorMax != new Vector2(0f, 1f) || rt.pivot != new Vector2(0f, 1f)
-                        || rt.anchoredPosition != wantPos || rt.sizeDelta != wantSize)
-                    {
-                        B.TopLeft(rt, new Vector2(wantPos.x, -wantPos.y), wantSize);
-                        changes.Add("SaveSlotList placed in the window");
-                    }
-                }
+                if (menu != null) changes.Add(BuildMainMenu(menu, catalog));
             }
             return changes.Count == 0 ? null : string.Join(", ", changes);
         }

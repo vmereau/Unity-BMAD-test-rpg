@@ -68,6 +68,10 @@ namespace Game.Core
             return target <= now ? target + SECONDS_PER_DAY : target;
         }
 
+        /// <summary>Sleep card header: "Day 4 · 06:00".</summary>
+        public static string FormatCard(double worldSeconds) =>
+            $"Day {DayOf(worldSeconds)} · {HourOf(worldSeconds):00}:{MinuteOf(worldSeconds):00}";
+
         /// <summary>"Day 4, 06:00".</summary>
         public static string Format(double worldSeconds) =>
             $"Day {DayOf(worldSeconds)}, {HourOf(worldSeconds):00}:{MinuteOf(worldSeconds):00}";

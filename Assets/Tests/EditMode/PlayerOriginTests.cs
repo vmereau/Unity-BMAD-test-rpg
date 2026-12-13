@@ -97,14 +97,14 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void FormatDetails_SkipsBonusesThatAreNeverApplied()
+        public void FormatBonus_SkipsBonusesThatAreNeverApplied()
         {
             var origin = SO<OriginSO>().Init("Odd", "Odd", new List<OriginSO.StatBonus>
             {
                 new OriginSO.StatBonus { stat = StatType.Defense, points = 2 },
                 new OriginSO.StatBonus { stat = StatType.Strength, points = 0 }
             });
-            StringAssert.Contains("Bonus: none", OriginPickUI.FormatDetails(origin));
+            Assert.AreEqual(OriginPickUI.NONE, OriginPickUI.FormatBonus(origin));
         }
 
         // ── Silent grants ─────────────────────────────────────────────────────
@@ -177,7 +177,7 @@ namespace Tests.EditMode
         // ── Pick-screen text ──────────────────────────────────────────────────
 
         [Test]
-        public void FormatDetails_WithBelongings_ListsBonusSkillItemsAndGold()
+        public void PageText_WithBelongings_ListsBonusSkillItemsAndGold()
         {
             var origin = SO<OriginSO>().Init("Blacksmith", "Blacksmith's Apprentice",
                 new List<OriginSO.StatBonus>
@@ -187,27 +187,22 @@ namespace Tests.EditMode
                 },
                 Skill("smithing", "Smithing"), true, new List<string> { "Smith's hammer" }, 30);
 
-            string text = OriginPickUI.FormatDetails(origin);
-
-            StringAssert.Contains("Bonus: Strength +1, Endurance +1", text);
-            StringAssert.Contains("Skill: Smithing", text);
-            StringAssert.Contains(OriginPickUI.BELONGINGS_HEADER, text);
-            StringAssert.Contains("- Smith's hammer", text);
-            StringAssert.Contains("- 30 gold", text);
+            Assert.AreEqual("Strength +1, Endurance +1", OriginPickUI.FormatBonus(origin));
+            Assert.AreEqual("Smithing", OriginPickUI.FormatSkill(origin));
+            CollectionAssert.AreEqual(new[] { "Smith's hammer", "30 gold" }, OriginPickUI.BelongingLines(origin));
         }
 
         [Test]
-        public void FormatDetails_NoBelongings_SaysNothing()
+        public void PageText_NoBelongings_SaysNone()
         {
             var origin = SO<OriginSO>().Init("Wretch", "Wretch");
 
-            string text = OriginPickUI.FormatDetails(origin);
-
-            StringAssert.Contains("Bonus: none", text);
-            StringAssert.Contains("Skill: none", text);
-            StringAssert.Contains(OriginPickUI.NO_BELONGINGS_TEXT, text);
-            StringAssert.DoesNotContain(OriginPickUI.BELONGINGS_HEADER, text);
-            Assert.AreEqual(string.Empty, OriginPickUI.FormatDetails(null));
+            Assert.AreEqual(OriginPickUI.NONE, OriginPickUI.FormatBonus(origin));
+            Assert.AreEqual(OriginPickUI.NONE, OriginPickUI.FormatSkill(origin));
+            Assert.IsEmpty(OriginPickUI.BelongingLines(origin));
+            Assert.AreEqual(string.Empty, OriginPickUI.FormatBonus(null));
+            Assert.AreEqual(string.Empty, OriginPickUI.FormatSkill(null));
+            Assert.IsEmpty(OriginPickUI.BelongingLines(null));
         }
 
         [Test]

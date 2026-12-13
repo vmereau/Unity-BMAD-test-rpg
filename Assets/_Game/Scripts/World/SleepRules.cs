@@ -25,8 +25,8 @@ namespace Game.World
             return gapHours < 1d ? 0 : (int)Math.Ceiling(gapHours - 1e-9);
         }
 
-        /// <summary>Picker label for <see cref="HoursUntil"/>: "3 h", or "under 1 h" for 0.</summary>
-        public static string FormatHours(int hours) => hours <= 0 ? "under 1 h" : $"{hours} h";
+        /// <summary>Sleep card line for <see cref="HoursUntil"/>: "7 hours", "1 hour", or "under an hour" for 0.</summary>
+        public static string FormatHours(int hours) => hours <= 0 ? "under an hour" : hours == 1 ? "1 hour" : $"{hours} hours";
 
         /// <summary>Steps <paramref name="hour"/> by <paramref name="delta"/>, wrapping inside 0–23.</summary>
         public static int StepHour(int hour, int delta) => WrapHour(hour + delta);

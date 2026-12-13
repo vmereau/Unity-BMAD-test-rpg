@@ -55,13 +55,15 @@ namespace Game.Editor
             "Cooking/CookingUI.prefab", "Cooking/CookingRecipeRow.prefab", "Cooking/CookingRecipeActions.prefab",
             // Esc menu, save / load, confirm (spec-esc-menu-save-load-slate-and-bone)
             "SaveSlotList.prefab", "SaveSlotEntry.prefab", "ConfirmDialog.prefab",
+            // Origin pick rows (spec-death-main-menu-origin-sleep-loading-slate-and-bone)
+            "SlateMenuRow.prefab",
         };
 
         /// <summary>UICanvas subtrees that are Slate &amp; Bone (the flat screens of UILayoutCapture).</summary>
         private static readonly string[] CanvasRoots =
             {
                 "Game", "Menus/TabBar", "Menus/InventoryUI", "ContainerUI", "NPCTradeUI", "GiveItemUI", "DialoguePanel",
-                "Menus/FactionScreenUI", "CookingUI", "GameMenu",
+                "Menus/FactionScreenUI", "CookingUI", "GameMenu", "DeathScreen", "SleepScreen", "LoadingOverlay",
             };
 
         /// <summary>Non-Latin-1 marks the UI strings use, plus typographic quotes.</summary>

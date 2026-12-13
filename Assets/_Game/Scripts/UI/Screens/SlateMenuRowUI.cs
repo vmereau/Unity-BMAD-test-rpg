@@ -8,7 +8,8 @@ namespace Game.UI
     /// <summary>
     /// One word row of a Slate &amp; Bone menu column (Esc menu 26A): hover and keyboard focus look the same, the row
     /// fill turns <see cref="UiSlate.RowSelected"/> and a 6 px bone bar shows on its left. A disabled row keeps its word
-    /// in <see cref="UiSlate.Disabled"/> (the reason sits under it). Sits beside the row's <see cref="Button"/>, whose
+    /// in <see cref="UiSlate.Disabled"/> (the reason sits under it). A picked row (<see cref="SetPicked"/>, the origin
+    /// pick's list) stays lit. Sits beside the row's <see cref="Button"/>, whose
     /// own transition is None.
     /// </summary>
     [RequireComponent(typeof(Button))]
@@ -21,6 +22,7 @@ namespace Game.UI
         private Button _button;
         private bool _hovered;
         private bool _focused;
+        private bool _picked;
 
         private void Awake()
         {
@@ -49,6 +51,13 @@ namespace Game.UI
             Paint();
         }
 
+        /// <summary>Keeps the row lit while it is the picked entry of a list (the origin pick).</summary>
+        public void SetPicked(bool picked)
+        {
+            _picked = picked;
+            Paint();
+        }
+
         public void OnPointerEnter(PointerEventData eventData) { _hovered = true; Paint(); }
         public void OnPointerExit(PointerEventData eventData) { _hovered = false; Paint(); }
         public void OnSelect(BaseEventData eventData) { _focused = true; Paint(); }
@@ -57,7 +66,7 @@ namespace Game.UI
         private void Paint()
         {
             bool interactable = _button == null || _button.interactable;
-            bool lit = interactable && (_hovered || _focused);
+            bool lit = interactable && (_hovered || _focused || _picked);
             if (_fill != null) _fill.color = lit ? UiSlate.RowSelected : Color.clear;
             if (_bar != null) _bar.SetActive(lit);
             if (_label != null) _label.color = interactable ? (lit ? UiSlate.Bone : UiSlate.WithAlpha(UiSlate.Bone, 0.85f)) : UiSlate.Disabled;

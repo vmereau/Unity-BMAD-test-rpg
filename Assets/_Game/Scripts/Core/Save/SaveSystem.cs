@@ -75,8 +75,12 @@ namespace Game.Core
         // Story sequences (e.g. the arrival) that can't be saved mid-way. Static: region-scene owners can't reference Core.
         private static readonly HashSet<object> s_saveBlockers = new HashSet<object>();
 
+        /// <summary>Forgets every save blocker (play-mode enter, return to the main menu).</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetSaveBlockers() => s_saveBlockers.Clear();
+        internal static void ClearSaveBlockers() => s_saveBlockers.Clear();
+
+        /// <summary>True while any owner refuses saving (<see cref="BlockSaving"/>).</summary>
+        internal static bool HasSaveBlockers => s_saveBlockers.Count > 0;
 
         /// <summary>Refuses saving (manual, quick and auto) until the same <paramref name="owner"/> calls <see cref="UnblockSaving"/>.</summary>
         public static void BlockSaving(object owner)
