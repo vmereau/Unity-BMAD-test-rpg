@@ -17,8 +17,11 @@
 ## Boot flow (MainMenu → Core)
 
 Build order: `MainMenu` (0), `Core` (1), `StartingTown` (2), `Sandbox` (3, test region, reached only through the Test Sandbox scenario). `MainMenu.unity` holds only a camera (solid near-black,
-culling mask Nothing), an `EventSystem` (`InputSystemUIInputModule`) and `MainMenuCanvas` (`MainMenuUI`, `Window` with
-`MainButtons` / `SaveSlotList` / `OriginPick` (`OriginPickUI`, inactive until New Game) / `BackButton`, `ConfirmDialog`).
+culling mask Nothing), an `EventSystem` (`InputSystemUIInputModule`) and `MainMenuCanvas` (`MainMenuUI`: `KeyArt`
+(`Art/UI/MainMenu/MainMenu_KeyArt.png`, envelope 16:9) + `KeyArtScrim`, `MainButtons` (bare words), `Column` (slate:
+`SaveSlotList`, `OptionsUI`, `BackButton`), `OriginPick` (`OriginPickUI`, inactive until New Game), `ConfirmDialog`), all
+built by `Tools/UI/Build Slate Menus`. The key art is a placeholder capture of vista V6 (`Tools/UI/Capture Main Menu Key
+Art`, `Editor/UI/MainMenuKeyArtCapture`, opens Core + StartingTown); a repaint replaces the PNG in place.
 
 - New Game opens the origin pick; Begin = `GameSession.SetOrigin(id)` + `LoadScene(Core, Single)`, so `SceneLoader` loads
   the startup region as before.
@@ -28,7 +31,8 @@ culling mask Nothing), an `EventSystem` (`InputSystemUIInputModule`) and `MainMe
 - **Pressing Play with `Core` open skips the menu** (no request = today's flow, default origin Wretch).
 - The origin is applied by `SaveSystem.HandleRegionLoaded` on the startup (new-game) region, before the new-game snapshot
   (spec-player-origins).
-- There's no way back to the menu from a running game yet (`SaveSystem` / `WorldStateManager` are `DontDestroyOnLoad`).
+- The way back is the death screen's Quit to main menu: `MainMenuReturn.Go` destroys the two `DontDestroyOnLoad`
+  managers and resets the session statics before loading `MainMenu` (`Scripts/UI/Screens/CLAUDE.md` → Back to the main menu).
 
 **Editor play scenarios (spec-play-scenarios):** a `Game/Play Scenario` dropdown on the main toolbar (and `Tools/Play
 Scenario/...`; `Editor/PlayScenarios/PlayScenarioToolbar`) picks what Play starts, saved per machine in EditorPrefs:

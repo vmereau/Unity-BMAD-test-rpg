@@ -1,7 +1,7 @@
 # CLAUDE.md — Assets/_Game/Scripts/UI/Screens
 
-> Screen management contract, full-screen tab panels, the Esc Game Menu (save / load / options / quit), death screen
-> and loading overlay.
+> Screen management contract, full-screen tab panels, the Esc Game Menu (save / load / options / quit), death screen,
+> start menu and origin pick, sleep card and loading overlay.
 > The Skills tab panel lives in `Scripts/UI/Skills/`, the Factions tab in `Scripts/UI/Factions/`, the Map tab in `Scripts/UI/Map/`. `IScreenPanel` contract, cursor and input lifecycle: `Scripts/UI/CLAUDE.md`.
 
 ---
@@ -17,24 +17,42 @@
 | `StatsScreenModel` (static, pure) | Row texts (`Experience`, `Pair`, `Total` — Defense shows its lowest value), the attribute card (`Card`: "does" text, Trained / From equipment / Total, or for Defense Trained 0 + Slash / Blunt / Pierce) and Asked for by (unlearned catalog skills needing the stat, then carried / worn weapons scaling with it). Tested by `StatsScreenModelTests`. |
 | `OptionsUI` | Game Menu sub-panel (not a tab), implements `IScreenPanel` (the Game Menu owns the cursor). `MusicVolumeRow` / `SfxVolumeRow` sliders → `MusicVolumeSettings.Set` / `SfxVolumeSettings.Set` live; `OnScreenOpen` syncs the slider without notify, `OnScreenClose` flushes PlayerPrefs. Add new settings as rows that are siblings of `Title` under `OptionsUI`. |
 | `GameMenuUI` | Esc menu (UX 26A: slate column on the left, PAUSED top right, word rows with `SlateMenuRowUI`, Esc key cap on Resume and Back; save / load and Options open in the same column): Resume / Save Game / Load Game / Options / Quit (confirm, `permanent`). Pauses (`timeScale = 0`) + unlocks cursor; Close restores both. Save button disabled with `SaveSystem.CanSave` reason. Hides (without touching timeScale / cursor) on `OnLoadStarted`. |
-| `SaveSlotListUI` / `SaveSlotEntryUI` | Slot list sub-panel (UX 27C, `Prefabs/UI/SaveSlotList.prefab`, shared by the Game Menu and the start menu). Save · Load words on a hairline (Save refused while `!CanSave`); rows = picture well, slot name, "region · Level n · date · played h:mm". A click picks a row; the picked row shows its verbs (Save / Load, Delete in danger colour); double-click runs the verb. Save mode: manual slots, overwrite confirm. Load mode: all slots, in-game load confirm. `Show(mode, onLoad)`: with `onLoad` (start menu) the list is Load only and a load runs at once with the slot id. Delete confirm is `permanent`. Thumbnails are decoded per refresh and destroyed on refresh / hide. Static `FormatSlotLabel` / `RegionName` / `FormatDetails(slot, catalog)` / `FormatTimestamp` / `FormatPlaytime` (tested by `SaveSlotListFormatTests`). |
-| `SlateMenuRowUI` | One Esc-menu word row: lit (fill + bar, bone label) on hover / select, idle bone 85 %, `SetInteractable(false)` greys the label (Save blocked). |
-| `MainMenuUI` | Start menu on `MainMenuCanvas` in `Scenes/MainMenu.unity`: New Game / Continue (newest valid slot via `SaveFileStore.MostRecentValid`, detail line under it, disabled with "No saved game") / Load Game (shared `SaveSlotList` with `onLoad`) / Quit. New Game opens `OriginPickUI`; Begin calls `GameSession.SetOrigin(id)` then loads `Core` (Single); Continue / Load call `GameSession.RequestLoad(slot)` first. Esc: confirm → list → nothing. Sets `timeScale = 1` and unlocks the cursor on start. |
-| `OriginPickUI` | New Game origin pick (`Window/OriginPick` in `MainMenu.unity`): one `ActionButton` per `OriginCatalogSO` origin (built in `Awake`, label auto-sized, selected one tinted), the origin's artwork (`Artwork` Image left of `Details`, `OriginSO.artwork`, hidden when null; images in `Art/UI/Origins/`), name + detail text (`FormatDetails`: description, bonuses, skill, belongings "Sent ahead with the Company baggage cart:" or "You arrive with nothing.", tested by `PlayerOriginTests`), Begin. `Show(onBegin)` selects the default origin; `MainMenuUI` hides it in `ShowMain` (Back / Esc). |
+| `SaveSlotListUI` / `SaveSlotEntryUI` | Slot list sub-panel (UX 27C, `Prefabs/UI/SaveSlotList.prefab`, shared by the Game Menu and the start menu). Save · Load words on a hairline (Save refused while `!CanSave`); rows = picture well, slot name, "region · Level n · date · played h:mm". A click picks a row; the picked row shows its verbs (Save / Load, Delete in danger colour); double-click runs the verb. Save mode: manual slots, overwrite confirm. Load mode: all slots, in-game load confirm. `Show(mode, onLoad)`: with `onLoad` (start menu) the list is Load only and a load runs at once with the slot id. Delete confirm is `permanent`. Thumbnails are decoded per refresh and destroyed on refresh / hide. Static `FormatSlotLabel` / `RegionName` / `FormatDetails(slot, catalog)` / `FormatTimestamp` / `FormatPlaytime`, and the death screen's `FormatAge` ("just now" / "N minutes ago" / hours / days, null on a bad timestamp) / `FormatLastSave` (tested by `SaveSlotListFormatTests`). |
+| `SlateMenuRowUI` | One word row (Esc menu, death column, start menu, origin rows): lit (fill + bar, bone label) on hover / select / `SetPicked(true)` (the picked origin), idle bone 85 %, `SetInteractable(false)` greys the label (Save blocked, Continue with no save). Origin rows are `Prefabs/UI/SlateMenuRow.prefab`. |
+| `MainMenuUI` | Start menu on `MainMenuCanvas` in `Scenes/MainMenu.unity` (UX 29B): the game's name and bare word rows on the key art, no panel — Continue (newest valid slot via `SaveFileStore.MostRecentValid`, its line under it, greyed with "No saved game") · New game · Load game · Options · Quit. Load game and Options open in a slate `Column` (shared `SaveSlotList` with `onLoad`; a copy of the Esc menu's `OptionsUI`, flushed on close) with a Back row. New game opens `OriginPickUI`; Begin calls `GameSession.SetOrigin(id)` then loads `Core` (Single); Continue / Load call `GameSession.RequestLoad(slot)` first. Esc: confirm → Options / list / origin pick → nothing. A missing key art sprite warns once and leaves the slate colour. Sets `timeScale = 1` and unlocks the cursor on start. |
+| `OriginPickUI` | New Game origin pick (UX 30B, `MainMenuCanvas/OriginPick`): a `Rows` column titled "New game" with one `SlateMenuRow` per `OriginCatalogSO` origin (built in `Awake`, the picked one lit with `SetPicked`), and a framed `Page`: the origin's painting (`OriginSO.artwork`, hidden when null; `Art/UI/Origins/`), name, description, Bonus / Skill lines, belongings under "Sent ahead with the Company baggage cart:" (one "• item" line each, gold last) or italic "You arrive with nothing.", Begin. Statics `FormatBonus` / `FormatSkill` / `BelongingLines` (tested by `PlayerOriginTests`). `Show(onBegin)` picks the default origin; `MainMenuUI` hides it in `ShowMain` (Back / Esc). |
 | `ConfirmDialogUI` | Shared confirm card (`Prefabs/UI/ConfirmDialog.prefab`): `Show(message, verb, onYes, onNo, permanent)`, `Cancel`, `Hide`, `IsOpen`. The verb is the Yes label (Overwrite, Load, Delete, Quit); No is Cancel with an Esc cap. Owns its own `InputSystem_Actions` `UI.Submit`: Enter confirms unless `permanent` (`EnterConfirms`), and then the Enter cap is hidden — a permanent loss (Delete save, Quit without saving) needs a click. `Show` clears the EventSystem selection and the buttons have Navigation None, so Enter never re-clicks a selected button. Esc reaches it through the host's Back routing. `SaveSystem` ignores F9 while it's open. |
-| `DeathScreenUI` | On `OnPlayerDied` waits 2 s (realtime), pauses, unlocks the cursor: Load last save (newest valid slot) / Load quicksave (if valid) / Restart (only with no valid save → `SaveSystem.RestartNewGame`) / Quit. Re-shows if a load finishes with the player still dead. |
-| `SleepUI` | Bed sleep panel (`SleepScreen`, always active): hour picker + sleep fade — see SleepUI below |
-| `LoadingOverlayUI` | Black "Loading…" panel on its own Canvas (sort 100), driven by `OnLoadStarted` / `OnLoadFinished`. |
+| `DeathScreenUI` | UX 28A: dark red wash (`UiSlate.DeathWash` 65 %) over the frozen world, HUD hidden (`HideHudWhileOpen`), slate column with YOU ARE DEAD, the "Last save: Slot 1 · Alderath Camp · 4 minutes ago" line (`SaveSlotListUI.FormatLastSave`; "No saved game"), then Load last save / Load quicksave (if valid) / Restart (only with no valid save → `SaveSystem.RestartNewGame`) / Quit to main menu (`MainMenuReturn.Go`). On `OnPlayerDied` waits 2 s (realtime), pauses, unlocks the cursor. Re-shows if a load finishes with the player still dead. |
+| `SleepUI` | Bed sleep card (`SleepScreen`, always active): hour picker + sleep fade — see SleepUI below |
+| `LoadingOverlayUI` | Black panel on its own Canvas (sort 100) with "Loading…" bottom right (heading 28 grey, UX 31A), nothing else; driven by `OnLoadStarted` / `OnLoadFinished`. |
 
 ---
 
-## Esc menu layout (`Editor/UI/MenusSlateLayoutBuilder`)
+## Menu layouts (`Editor/UI/MenusSlateLayoutBuilder` + `.Screens.cs`)
 
 `Tools/UI/Build Slate Menus` (idempotent; MCP `return Game.Editor.MenusSlateLayoutBuilder.Build();`) builds the
-Game Menu column in `UICanvas`, `SaveSlotEntry` / `SaveSlotList` / `ConfirmDialog` prefabs, the region catalog, and
-wires `SaveSystem._regionCatalog` (Core) and `MainMenuUI._regionCatalog` + the list's place in the start-menu window
-(MainMenu). The Game Menu `Panel` carries a `HideHudWhileOpen` (the HUD clock would cover PAUSED). Previews:
-`GameMenu`, `SaveLoad`, `ConfirmDialog`, `Options`.
+Game Menu column in `UICanvas`, `SaveSlotEntry` / `SaveSlotList` / `ConfirmDialog` / `SlateMenuRow` prefabs, the region
+catalog, wires `SaveSystem._regionCatalog` (Core), and (spec-death-main-menu-origin-sleep-loading-slate-and-bone) the `DeathScreen`, `SleepScreen` and
+`LoadingOverlay` of `UICanvas` and the whole `MainMenuCanvas` (key art, bare words, column with the list / options copy,
+origin pick). It destroys the old hand-made children it replaces (death `Column`, sleep `Window`, menu `Window`) on the
+first run only. The Game Menu `Panel` carries a `HideHudWhileOpen` (the HUD clock would cover PAUSED). Previews:
+`GameMenu`, `SaveLoad`, `ConfirmDialog`, `Options`, `DeathScreen`, `DeathNoSave`, `Sleep`, `Loading`, and `MainMenu` /
+`OriginPick` (copied from the MainMenu scene, `UILayoutCapture.ScreenDef.SceneCanvas`).
+
+- A heading text reused from an old layout keeps its TMP font features: clear `fontFeatures` (the dynamic Barlow kern
+  pairs spaced "LOADING…" unevenly).
+- Lines that can grow at 200 % text (death "Last save", the Continue line, origin Bonus / Skill) wrap with
+  `LayoutElement.preferredHeight = -1` and a minimum height, rather than cutting with an ellipsis.
+
+## Back to the main menu (`Core/MainMenuReturn`)
+
+`MainMenuReturn.Go()` (death screen Quit) destroys the `DontDestroyOnLoad` `SaveSystem` and `WorldStateManager`, resets
+the play-session statics (`ResetSession`: save blockers, `GameSession`, `StolenGoodsLedger`, `AttackTokenRegistry`,
+`TheftPursuitRegistry`; id counters and warn-once sets keep running) **after** `MainMenu` has loaded (a one-shot
+`sceneLoaded`), so the region's `OnDisable` still finds the managers and anything it writes is cleared too; the next Core
+boot makes exactly one of each. A second call in the same frame is ignored. A new static holding play-session state must
+be added to `ResetSession` by hand (`MainMenuReturnTests` checks the listed ones only). The Esc menu's Quit still quits
+the application. Editor: the Play scenario snapshot is kept, so New game after the return starts what the scenario starts.
 
 ---
 
@@ -129,8 +147,10 @@ pattern for the stats screen's rank lines.
   is a PassThrough Vector2 that performs on every value change) step the target with `SleepRules.StepHour`.
 - The panel buttons have Navigation None and `SleepButton` is re-selected on open and after each step, so Enter / Space
   always confirm.
-- `TargetText` "Sleep until HH:00 (N h)" ("under 1 h" for a sub-hour gap) and the "Day N, HH:MM" header refresh in
-  `Update` only when the minute / target / hour count changes (the clock runs while open); Sleep → `onConfirm(targetHour)`.
+- Framed card (UX sleep card): `Header` "Day N · HH:MM" (`GameTime.FormatCard`), drawn − / + wells around `TargetText`
+  "SLEEP UNTIL HH:00" with `HoursText` under it (`SleepRules.FormatHours`: "under an hour" / "1 hour" / "N hours"), then
+  `[ENTER] Sleep` / `[ESC] Get up`. They refresh in `Update` only when the minute / target / hour count changes (the clock
+  runs while open); Sleep → `onConfirm(targetHour)`.
 - `PlaySleep(atBlack)` (unscaled fade out → callback → fade in → `Close`), `Cancel` (Esc, ignored mid-fade), closes on
   `OnPlayerDied` / `OnPlayerKnockedOut`. `IsOpen` covers the fade (save / load blocked).
 

@@ -33,10 +33,11 @@ UICanvas                 (Canvas + CanvasScaler 1920×1080 Expand + GraphicRayca
 ├── DialoguePanel        (nested Prefabs/UI/Dialogue/DialoguePanel.prefab)
 ├── GiveItemUI           (nested Prefabs/UI/Give/GiveItemUI.prefab, inactive — AFTER DialoguePanel so it covers it; HideHudWhileOpen → Game is a Player.prefab override; full screen, slate layout from the same builder)
 ├── GameMenu             (GameMenuUI, always active) → Panel (toggled, scrim + HideHudWhileOpen) → Column (slate) → MainButtons (Title, Rows: Resume / Save / SaveBlockedText / Load / Options / Quit) / SaveSlotList (nested Prefabs/UI/SaveSlotList.prefab) / OptionsUI / BackButton; Panel → Paused
-├── DeathScreen          (DeathScreenUI, always active) → Panel (toggled)
+├── DeathScreen          (DeathScreenUI, always active) → Panel (toggled: wash + HideHudWhileOpen) → Column (slate) → Content (Title, LastSave, LoadLastButton / LoadQuickButton / RestartButton / QuitButton)
 ├── ConfirmDialog        (nested Prefabs/UI/ConfirmDialog.prefab, inactive — shared confirm card: Card → Message, Buttons (YesButton + Enter cap, NoButton + Esc cap))
-├── SleepScreen          (SleepUI, always active) → Panel (toggled: Window → Buttons: Title, TimeText, PickerRow (MinusButton / TargetText / PlusButton), SleepButton, CancelButton) + Fade (own Canvas sort 90, black CanvasGroup)
-└── LoadingOverlay       (LoadingOverlayUI, own Canvas sort 100) → Panel (toggled)
+├── SleepScreen          (SleepUI, always active) → Panel (toggled: scrim → Card → Header, Picker (MinusButton / Target (TargetText, HoursText) / PlusButton), Buttons (SleepButton, CancelButton)) + Fade (own Canvas sort 90, black CanvasGroup)
+└── LoadingOverlay       (LoadingOverlayUI, own Canvas sort 100) → Panel (toggled, black → Text bottom right)
+    Death / sleep / loading layouts: Tools/UI/Build Slate Menus (MenusSlateLayoutBuilder.Screens) — re-run it, don't hand-edit
 ```
 
 ---

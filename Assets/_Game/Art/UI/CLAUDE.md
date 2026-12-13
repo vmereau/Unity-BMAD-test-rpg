@@ -2,7 +2,8 @@
 
 > Loaded when Claude accesses files in this folder. UI art: AI-generated **UI sprites** (`Sprites/`), layout
 > previews (`Previews/`), item icons (`Items/`, own CLAUDE.md), inventory filter glyphs (`Inventory/`, own CLAUDE.md) and
-> the parchment map art (`Maps/`, drawn by `Tools/UI/build_map_art.py` — `Scripts/UI/Map/CLAUDE.md`).
+> the parchment map art (`Maps/`, drawn by `Tools/UI/build_map_art.py` — `Scripts/UI/Map/CLAUDE.md`) and the main menu
+> key art (`MainMenu/`, see Main menu key art below).
 > Covers the sprite catalog, the sprite prompt template and the Unity import recipe. Use `/ui:create <element|screen>` to get ready-to-use prompts. Art direction (palette, materials,
 > banned words): `Art/ART_DIRECTION.md`. UI **code** rules: `Scripts/UI/CLAUDE.md`; `UICanvas` hierarchy:
 > `Prefabs/UI/CLAUDE.md`.
@@ -105,8 +106,9 @@ Both are built by `SlateFonts` (`Editor/UI/`), whose `Tools/UI/Apply Slate Body 
 the body face in the Slate & Bone prefabs and `UICanvas` subtrees (idempotent; the builders' body constant points to
 it). A shared prefab that non-Slate screens also use (`Common/ActionButton`) stays on Liberation; its instances inside
 Slate prefabs carry the body font as an override. A new Slate prefab with body text goes into `SlateFonts.ScopePrefabs`.
-Screens not yet reskinned (death, sleep, loading) keep
-`LiberationSans SDF`, still the TMP default font. No face has ❖ ◆ ◊ ▲ ● ✕ ✓: draw such marks as a rotated `Image`,
+Every screen is on the Slate faces now (death, sleep, loading and the start menu since
+spec-death-main-menu-origin-sleep-loading-slate-and-bone); `LiberationSans SDF` is still the TMP default font and the
+fallback. No face has ❖ ◆ ◊ ▲ ● ✕ ✓: draw such marks as a rotated `Image`,
 not as text.
 
 ---
@@ -189,12 +191,28 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 
 ---
 
+## Main menu key art (`MainMenu/`)
+
+- `MainMenu/MainMenu_KeyArt.png` (1920 × 1080): the full-screen picture behind the start menu's bare words (UX 29B), on
+  `MainMenuCanvas/KeyArt` (envelope 16:9, a 45 % slate scrim over it). Today a **placeholder game capture** of
+  StartingTown from vista V6 "Tooth top" (`docs/World/Areas/area-001/spatial.json`), looking west over the camp to the fort
+  tower: `Tools/UI/Capture Main Menu Key Art` (`Editor/UI/MainMenuKeyArtCapture`; MCP
+  `return Game.Editor.MainMenuKeyArtCapture.Capture();`, edit mode). It opens Core + StartingTown additively and makes
+  Core active while rendering (its sun, sky and fog). Over MCP the call times out while StartingTown loads, but finishes:
+  wait, then check the PNG.
+- Import: Sprite (Single), no mipmaps, max size 2048, compressed HQ (set by the tool).
+- A painted version replaces the PNG in place (same path, same GUID: nothing to rewire). It is a Meshy
+  `image_to_image` repaint of the capture, run **only after the user approves the prompt and its cost**
+  (`.claude/rules/meshy-mcp.md`); never `generate_image` / OpenRouter.
+- With no sprite, `MainMenuUI` warns once and shows the slate colour.
+
 ## Layout Tools (`Editor/UI/UILayoutCapture`)
 
 - `UILayoutCapture.Measure("<Screen>", depth)` — the screen's rects at 1920×1080 (x,y top-left, w×h, grid
   cells, font sizes). Use it to refresh `UI_METRICS.md` and to read the in-game size of an element.
-- `UILayoutCapture.Capture("<Screen>")` — renders the screen of `UICanvas.prefab` offscreen (edit mode, no
-  scene change) to `Previews/UI_<Screen>_Preview.png`; runtime-toggled panels are shown, every `Image` rect is outlined. A **preview of the implemented UI**, not
+- `UILayoutCapture.Capture("<Screen>")` — renders the screen of `UICanvas.prefab` (or, for `MainMenu` / `OriginPick`,
+  a copy of `MainMenuCanvas` in a preview scene, MainMenu opened additively for the copy and put back) offscreen (edit
+  mode; those two need MainMenu open in Play mode) to `Previews/UI_<Screen>_Preview.png`; runtime-toggled panels are shown, every `Image` rect is outlined. A **preview of the implemented UI**, not
   a generation input.
 - `UILayoutCapture.Capture(screen, width, height, textScale, hudScale)` — the same at a resolution (the canvas's
   `CanvasScaler` factor) and a text size / HUD scale, to `Temp/UiScaleCaptures/UI_<Screen>_<w>x<h>_t<pct>_h<pct>.png`.
@@ -206,7 +224,8 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   the call can drop while Unity keeps running — wait for `matrix.txt`.
 - Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Glossary` (every person met, Aldric Sorn's page), `Map` (Map of the Valley listed, picked and shown whole), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
   view: real cooking recipes, first one picked, its materials "in use", NEEDS + stepper), `CraftingExperiment` (two
-  ingredients in the pot, the bread row picked with "Add to the pot"), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `SaveLoad` (sample Load rows, Slot 1 picked), `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen`,
+  ingredients in the pot, the bread row picked with "Add to the pot"), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `SaveLoad` (sample Load rows, Slot 1 picked), `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen` (a last-save
+  line, Restart hidden), `DeathNoSave` ("No saved game", Restart + Quit), `MainMenu`, `OriginPick` (the Joiner picked),
   `ConfirmDialog`, `Loading` (`UILayoutCapture.Screens` — update it when the
   hierarchy changes). Menu: `Tools/UI/Capture All Layout Previews`. MCP: `execute_code` →
   `return Game.Editor.UILayoutCapture.Capture("Inventory");`.

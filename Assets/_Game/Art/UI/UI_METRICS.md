@@ -39,10 +39,14 @@ and the toast stack drops its oldest cards when it outgrows its area (`Scripts/U
 | Factions | Page | 968, 60, 880 × 240–960 | Fits its content then scrolls. Padding 44; title 40, standing 18 capitals (danger for Hostile / Shunned), headed paragraphs (heading 18 grey capitals, 14 above; prose 20, line spacing 25) |
 | Dialogue | Band | 440, bottom edge 1036, 1040 wide, height hugs content (top ≥ 500) | Slate & Bone 8A (spec-dialogue-panel-slate-and-bone, `DialogueSlateLayoutBuilder`): slate 95 % + 2 px bone edge + hairline 6 px out; padding 32/32/20/18; header 34 (name Barlow 26 torch, `[ESC] LEAVE` 18 at the right); line / prompt 24 bone wrapping at 976 (10 / 4 lines max); options under a 38 % bone hairline, rows ≥ 40 (key cap 30, tag Barlow 18 torch outline, text 20, ASKED Barlow 18), gap 2, list ≤ 250 then scrolls; `[SPACE] CONTINUE` (Barlow 20) bottom right on a line |
 | Game menu | Window | 460, 80, 1000×920 | Centred column of 5 buttons 420×72 |
-| Death screen | Column | centred | Title font 96, 4 buttons 420×72, gap 18 |
+| Death screen | Column | 70, 0, 850×1080 over a `DeathWash` 65 % wash | Content at 54, 122: title heading 64 capitals, last-save line body 18 grey (wraps), word rows 56 tall (font 26) |
+| Main menu | Bare words | 110, 220, 520 wide | Title heading 72, rows 64 tall (font 34, inset 28), Continue line body 18 grey under Continue; key art full screen + 45 % scrim |
+| Origin pick | Rows / Page | rows 124, 52 (column 70, 0, 850×1080); page 968, 60, 880×960 | Rows column titled "New game"; page slate 95 % framed, padding 44, painting 320 wide, name 40, prose 20, Bonus / Skill 18–20, belongings under a hairline, Begin |
+| Sleep card | Card | centred, 520 wide | Header body 18 grey, − / + wells 52, target heading 34, hours body 18 grey, `[ENTER] Sleep` / `[ESC] Get up` |
+| Loading | Text | right 80, bottom 70 | "Loading…" heading 28 grey on black |
 | Confirm dialog | Window | 600, 380, 720×320 | Message font 32, Yes / No 220×72 |
 
-Typography scale in use: HUD 18–26 (Slate & Bone: nothing under 18 except the 16 px key digits), body 25–32, headers 30–40, title 96.
+Typography scale in use: HUD 18–26 (Slate & Bone: nothing under 18 except the 16 px key digits), body 25–32, headers 30–40, titles 64 (death) / 72 (main menu).
 
 ---
 
@@ -65,10 +69,10 @@ re-check the owning file before relying on a count.
 | **Factions** | O | Rows (emblem well, name, standing word; greyed "? ? ?" when undiscovered), page with standing, rank lines, Shunned blocks, lore (`Factions/`) | `SlateWell` |
 | **Dialogue** | — | Slate band: NPC name, Escape hint, response text, `[SPACE]` Continue / End / Trade, option rows with key caps (1–9, 0), Trade / Teach tags, ASKED (`Dialogue/`) | Slate & Bone: `SlateWell`, `OutlineFrame`, flat colours |
 | **Game menu** | Esc | Resume / Save / Load / Options / Quit, save-slot list, confirm dialog (`Screens/`) | `Panel`, `Button` |
-| **Death screen** | — | Title, Load last save / Load quicksave / Restart / Quit (`Screens/`) | `Button` |
-| **Loading** | — | Black overlay "Loading…" (`Screens/`) | none |
+| **Death screen** | — | YOU ARE DEAD, last-save line, Load last save / Load quicksave / Restart (no save only) / Quit to main menu (`Screens/`) | flat Slate & Bone (no sprite) |
+| **Loading** | — | Black, "Loading…" bottom right (`Screens/`) | none |
 | **Crafting** (cooking / smithing) | E on a station | `CookingUI`, two-list Slate & Bone layout (spec-crafting-slate-and-bone): station column (title + Experiment · Recipes words; 46 px recipe rows with a 190 px right word; or three 128 px wells at y 160, gap 26, RESULT 340, hint 392, Cook 460), materials column (`InventoryRow`), card in the lane with NEEDS + 36 px − / + stepper + 200 px button (`Scripts/UI/Crafting/CLAUDE.md`; systems: `Scripts/Crafting/CLAUDE.md`). `UILayoutCapture` keys `Crafting`, `CraftingExperiment` | `SlateWell`, `SlateWellDashed` (made locally) |
-| **Main menu** | — | New Game / Continue / Load Game / Quit, shared save-slot list, confirm (`MainMenuUI`, `Scenes/MainMenu.unity`; `Screens/`) | not catalogued |
-| **Origin pick** | New Game | One button per origin, artwork, name + details, Begin (`OriginPickUI`; `Screens/`, art `Origins/`) | not catalogued |
+| **Main menu** | — | Game name, Continue (+ newest save line) / New game / Load game / Options / Quit as bare words on the key art; slate column for the save list / options (`MainMenuUI`, `Scenes/MainMenu.unity`; `Screens/`) | key art (`Art/UI/MainMenu/`) + flat Slate & Bone |
+| **Origin pick** | New Game | Origin rows in the column, the picked one as a page: painting, name, description, Bonus / Skill, belongings, Begin (`OriginPickUI`; `Screens/`, art `Origins/`) | flat Slate & Bone + the origin paintings |
 | **Options** | Game menu | Music / SFX volume slider rows (`OptionsUI`, Game Menu sub-panel; `Screens/`) | not catalogued |
-| **Sleep** | E on a bed | "Day N, HH:MM" header, hour picker (− / +), "Sleep until HH:00 (N h)", Sleep button, fade (`SleepUI`; `Screens/`) | not catalogued |
+| **Sleep** | E on a bed | Framed card: "Day N · HH:MM", − SLEEP UNTIL HH:00 + with the hour count, Sleep / Get up, fade (`SleepUI`; `Screens/`) | flat Slate & Bone (no sprite) |
