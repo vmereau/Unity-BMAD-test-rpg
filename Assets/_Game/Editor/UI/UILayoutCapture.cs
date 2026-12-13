@@ -23,7 +23,6 @@ namespace Game.Editor
         public const int Height = 1080;
 
         private const string CanvasPrefabPath = "Assets/_Game/Prefabs/UI/UICanvas.prefab";
-        private const string ItemSlotPrefabPath = "Assets/_Game/Prefabs/UI/Items/ItemSlot.prefab";
         private const string ItemIconsFolder = "Assets/_Game/Art/UI/Items";
         private const string OutputFolder = "Assets/_Game/Art/UI/Previews";
 
@@ -53,7 +52,10 @@ namespace Game.Editor
             { "Container", new ScreenDef { Roots = new[] { "ContainerUI" }, Flat = true } },
             { "Trade", new ScreenDef { Roots = new[] { "NPCTradeUI" }, Flat = true } },
             { "Give", new ScreenDef { Roots = new[] { "GiveItemUI" }, Hidden = new[] { "GiveItemUI/DetailCard/EmptyHint" }, Flat = true } },
-            { "Crafting", new ScreenDef { Roots = new[] { "CookingUI" }, Hidden = new[] { "CookingUI/StationSide/StationPanel/ExperimentPanel", "CookingUI/StationSide/StationPanel/RecipesPanel/RecipeList/NoRecipesText", "CookingUI/StationSide/StationPanel/RecipesPanel/RecipeDetail/ItemDetailPanel/PriceSection" } } },
+            { "Crafting", new ScreenDef { Roots = new[] { "CookingUI" }, Flat = true,
+                Hidden = new[] { "CookingUI/StationSide/ExperimentView", "CookingUI/StationSide/RecipesView/NoRecipesText", "CookingUI/PlayerSide/NoMaterialsText" } } },
+            { "CraftingExperiment", new ScreenDef { Roots = new[] { "CookingUI" }, Flat = true,
+                Hidden = new[] { "CookingUI/StationSide/RecipesView", "CookingUI/StationSide/ExperimentView/Message", "CookingUI/PlayerSide/NoMaterialsText" } } },
             { "Dialogue", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/ResponseWrapper", "DialoguePanel/ContentArea/TopicsScrollView/Scrollbar" }, Flat = true } },
             { "DialogueLine", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/TopicsScrollView", "DialoguePanel/Header/EscapeHint" }, Flat = true } },
             { "GameMenu", new ScreenDef { Roots = new[] { "GameMenu" }, Hidden = new[] { "GameMenu/Panel/Window/MainButtons/SaveBlockedText", "GameMenu/Panel/Window/SaveSlotList", "GameMenu/Panel/Window/OptionsUI", "GameMenu/Panel/Window/BackButton" } } },
@@ -165,9 +167,9 @@ namespace Game.Editor
             string error = ShowOnly(root.transform, def);
             if (error != null) return error;
 
-            FillEmptyItemGrids(root.transform);
             FillInventoryList(root.transform);
             FillTwoListScreens(root.transform);
+            FillCrafting(root.transform);
             FillHudFeedback(root.transform);
             FillDialogue(root.transform);
             FillJournal(root.transform);
@@ -283,9 +285,9 @@ namespace Game.Editor
 
                 string error = ShowOnly(root.transform, def);
                 if (error != null) return error;
-                FillEmptyItemGrids(root.transform);
                 FillInventoryList(root.transform);
                 FillTwoListScreens(root.transform);
+                FillCrafting(root.transform);
                 FillHudFeedback(root.transform);
                 FillDialogue(root.transform);
                 BuildFilterTabs(root.transform);
@@ -546,43 +548,6 @@ namespace Game.Editor
                     hidden.gameObject.SetActive(false);
             }
             return null;
-        }
-
-        /// <summary>Item grids are spawned at runtime — fill each empty GridLayoutGroup with ItemSlot placeholders up to its panel's height.</summary>
-        private static void FillEmptyItemGrids(Transform root)
-        {
-            var slotPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ItemSlotPrefabPath);
-            if (slotPrefab == null)
-            {
-                Debug.LogWarning($"[UILayoutCapture] {ItemSlotPrefabPath} not found — item grids stay empty.");
-                return;
-            }
-
-            List<Sprite> icons = LoadItemIcons();
-            RebuildLayout(root.gameObject); // grid widths must be settled before counting columns
-            foreach (var grid in root.GetComponentsInChildren<GridLayoutGroup>(false))
-            {
-                if (grid.transform.childCount > 0) continue;
-                var content = (RectTransform)grid.transform;
-                var panel = content.parent as RectTransform;
-                if (panel == null) continue;
-
-                float step = grid.cellSize.x + grid.spacing.x;
-                float rowStep = grid.cellSize.y + grid.spacing.y;
-                int columns = Mathf.Max(1, Mathf.FloorToInt((content.rect.width - grid.padding.horizontal + grid.spacing.x) / step));
-                int rows = Mathf.Max(1, Mathf.FloorToInt((panel.rect.height - grid.padding.vertical + grid.spacing.y) / rowStep) - 1);
-                for (int i = 0; i < columns * rows; i++)
-                {
-                    GameObject slot = UnityEngine.Object.Instantiate(slotPrefab, content);
-                    // Runtime grids only hold slots for owned items — show a real icon like ItemSlotUI.Bind does.
-                    Transform icon = slot.transform.Find("Icon");
-                    if (icon != null && icon.TryGetComponent(out Image iconImage) && icons.Count > 0)
-                    {
-                        iconImage.sprite = icons[i % icons.Count];
-                        iconImage.color = Color.white;
-                    }
-                }
-            }
         }
 
         /// <summary>
@@ -1024,6 +989,107 @@ namespace Game.Editor
                 Canvas.ForceUpdateCanvases();
                 follower.Place(); // LateUpdate never runs here
             }
+        }
+
+        /// <summary>
+        /// Crafting (spec-crafting-slate-and-bone, 21A / 22A): real cooking recipes and their ingredients as rows. Recipes view
+        /// = the first recipe picked, its materials "in use", its card with NEEDS and the stepper (the last ingredient is not
+        /// held, so a recipe needing it reads MISSING and it gets no row, as in game); Experiment view = the first two
+        /// ingredients in the pot, the second one's row picked with "Add to the pot". Rows are bound directly (their Awake
+        /// never runs here).
+        /// </summary>
+        private static void FillCrafting(Transform root)
+        {
+            var host = root.GetComponentInChildren<Game.UI.CookingUI>(false);
+            if (host == null) return;
+            var so = new SerializedObject(host);
+            var rowPrefab = so.FindProperty("_itemSlotPrefab").objectReferenceValue as GameObject;
+            var recipeRowPrefab = so.FindProperty("_recipeRowPrefab").objectReferenceValue as Game.UI.CookingRecipeRowUI;
+            var materials = so.FindProperty("_playerContentRoot").objectReferenceValue as Transform;
+            var recipeList = so.FindProperty("_recipeListRoot").objectReferenceValue as Transform;
+            var detail = so.FindProperty("_recipeItemPanel").objectReferenceValue as Game.UI.ItemDetailPanelUI;
+            var actions = so.FindProperty("_recipeActions").objectReferenceValue as Game.UI.CookingRecipeActions;
+            var follower = so.FindProperty("_cardFollower").objectReferenceValue as Game.UI.DetailCardFollowerUI;
+            var font = so.FindProperty("_headingFont").objectReferenceValue as TMPro.TMP_FontAsset;
+            var experimentPanel = so.FindProperty("_experimentPanel").objectReferenceValue as GameObject;
+            if (rowPrefab == null || rowPrefab.GetComponent<Game.UI.ItemRowUI>() == null || recipeRowPrefab == null || materials == null || recipeList == null || detail == null
+                || actions == null || follower == null) return;
+            bool experiment = experimentPanel != null && experimentPanel.activeInHierarchy;
+
+            var recipes = new List<Game.Crafting.RecipeSO>();
+            foreach (string guid in AssetDatabase.FindAssets("t:RecipeSO", new[] { "Assets/_Game/Data" }))
+            {
+                var recipe = AssetDatabase.LoadAssetAtPath<Game.Crafting.RecipeSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (recipe != null && recipe.IsComplete && Array.TrueForAll(recipe.ingredients, i => i != null && i.isIngredient))
+                    recipes.Add(recipe);
+            }
+            if (recipes.Count == 0) { Debug.LogWarning("[UILayoutCapture] No cooking recipe found: crafting preview stays empty"); return; }
+            recipes.Sort((a, b) => string.CompareOrdinal(a.name, b.name));
+            var ingredients = new List<Game.Inventory.ItemSO>();
+            foreach (var recipe in recipes)
+                foreach (var item in recipe.ingredients)
+                    if (!ingredients.Contains(item)) ingredients.Add(item);
+            Func<Game.Inventory.ItemSO, int> countOf = item => ingredients.Count > 2 && ingredients.IndexOf(item) == ingredients.Count - 1 ? 0 : 3;
+
+            foreach (var (word, isOpen) in new[] { ("_experimentWord", experiment), ("_recipesWord", !experiment) })
+            {
+                if (!(so.FindProperty(word).objectReferenceValue is UnityEngine.UI.Button button)) continue;
+                button.interactable = !isOpen;
+                var bar = button.transform.Find("ActiveBar");
+                if (bar != null) bar.gameObject.SetActive(isOpen);
+            }
+            if (so.FindProperty("_titleText").objectReferenceValue is TMP_Text title) title.text = "Cooking fire";
+            if (so.FindProperty("_materialsTitleText").objectReferenceValue is TMP_Text materialsTitle) materialsTitle.text = "Ingredients";
+
+            var pot = experiment ? new[] { ingredients[0], ingredients.Count > 1 ? ingredients[1] : null, null } : null;
+            var materialRows = new List<Game.UI.ItemRowUI>();
+            for (int i = 0; i < ingredients.Count; i++)
+            {
+                if (countOf(ingredients[i]) <= 0) continue; // the list only holds what the player carries
+                var row = UnityEngine.Object.Instantiate(rowPrefab, materials).GetComponent<Game.UI.ItemRowUI>();
+                row.Bind(ingredients[i], i, countOf(ingredients[i]));
+                row.SetInUse(experiment ? Array.IndexOf(pot, ingredients[i]) >= 0
+                                        : Game.Crafting.CookingRules.CountIn(recipes[0].ingredients, ingredients[i]) > 0);
+                materialRows.Add(row);
+            }
+            detail.ApplySlateSkin(font);
+
+            if (experiment)
+            {
+                var wells = so.FindProperty("_ingredientSlots");
+                for (int i = 0; i < wells.arraySize; i++)
+                    (wells.GetArrayElementAtIndex(i).objectReferenceValue as Game.UI.CookingIngredientSlotUI)?.Bind(i < pot.Length ? pot[i] : null);
+                if (so.FindProperty("_resultValueText").objectReferenceValue is TMP_Text result)
+                {
+                    result.text = "Unknown result";
+                    result.fontStyle = TMPro.FontStyles.Italic;
+                }
+                var picked = materialRows[Mathf.Min(1, materialRows.Count - 1)];
+                picked.SetSelected(true);
+                detail.Show(picked.Item, Game.UI.ItemPriceContext.None);
+                actions.ShowButtonOnly(Game.UI.CraftingScreenRules.ADD_TO_POT, true);
+                follower.Follow((RectTransform)picked.transform, so.FindProperty("_playerViewport").objectReferenceValue as RectTransform);
+            }
+            else
+            {
+                Game.UI.CookingRecipeRowUI first = null;
+                foreach (var recipe in recipes)
+                {
+                    var row = UnityEngine.Object.Instantiate(recipeRowPrefab, recipeList);
+                    int missing = Game.Crafting.CookingRules.MissingUnits(recipe.ingredients, countOf);
+                    row.Bind(recipe, first == null,
+                        Game.UI.CraftingScreenRules.RecipeWord(Game.Crafting.CookingRules.MaxCrafts(recipe.ingredients, countOf), missing), missing > 0);
+                    if (first == null) first = row;
+                }
+                var needs = new List<Game.UI.CraftingNeed>();
+                Game.UI.CraftingScreenRules.Needs(recipes[0].ingredients, countOf, needs);
+                int max = Game.Crafting.CookingRules.MaxCrafts(recipes[0].ingredients, countOf);
+                detail.Show(recipes[0].output, Game.UI.ItemPriceContext.None);
+                actions.ShowRecipe(needs, Mathf.Min(2, Mathf.Max(1, max)), max, Game.UI.CookingUI.FormatCraftCount(2), "Cook", max > 0);
+                follower.Follow((RectTransform)first.transform, so.FindProperty("_recipeViewport").objectReferenceValue as RectTransform);
+            }
+            Canvas.ForceUpdateCanvases();
+            follower.Place(); // LateUpdate never runs here
         }
 
         /// <summary>Inventory filter tabs are spawned in Awake, which never runs here — build them the same way.</summary>

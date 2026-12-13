@@ -530,6 +530,7 @@ MonoBehaviour:
   _valueText: {fileID: 2252113010341026209}
   _badgeRoot: {fileID: 4667152098961298826}
   _badgeText: {fileID: 4969382934820994534}
+  _badgeGlyph: {fileID: 4924833361985123940}
   _selectedBar: {fileID: 6948693634353451194}
 --- !u!114 &1202348541952814229
 MonoBehaviour:

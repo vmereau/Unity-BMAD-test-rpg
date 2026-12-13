@@ -31,15 +31,16 @@ namespace Game.Editor
         private const string GoldChangedEventGuid = "8e355bdf2d2bd8d48b8e53c8b37ce0e3"; // OnGoldChanged channel
 
         // Layout at 1920×1080 (mockup .working/build_two_list_cards.py, option 13A).
-        private const float LeftX = 30f, RightX = 1200f, ColumnW = 690f, Pad = 28f;
-        private const float ListW = ColumnW - 2f * Pad; // 634
-        private const float TitleTop = 44f, TitleH = 54f, TitleFont = 26f;
-        private const float HeaderTop = 122f, ListTop = 154f, ListBottom = 904f, FootTop = 908f, GoldTop = 914f;
-        private const float CardX = 745f, CardW = 430f;
+        // Shared with CraftingSlateLayoutBuilder (the crafting screen uses the same two-list frame).
+        internal const float LeftX = 30f, RightX = 1200f, ColumnW = 690f, Pad = 28f;
+        internal const float ListW = ColumnW - 2f * Pad; // 634
+        internal const float TitleTop = 44f, TitleH = 54f, TitleFont = 26f;
+        internal const float HeaderTop = 122f, ListTop = 154f, ListBottom = 904f, FootTop = 908f, GoldTop = 914f;
+        internal const float CardX = 745f, CardW = 430f;
         private const float CardMaxW = 1200f - CardX - 6f - 4f; // text size: up to the right column (hairline 6 px out)
         private const float TakeAllW = 170f;
 
-        private struct Column
+        internal struct Column
         {
             public RectTransform Root, Content, Viewport;
             public TMP_Text Title, Gold;
@@ -223,7 +224,7 @@ namespace Game.Editor
         // ── Parts ───────────────────────────────────────────────────────────────
 
         /// <summary>Full-screen root without its old row layout; a flat scrim behind everything when asked.</summary>
-        private static RectTransform PrepareRoot(GameObject root, bool scrim)
+        internal static RectTransform PrepareRoot(GameObject root, bool scrim)
         {
             var rt = (RectTransform)root.transform;
             foreach (var group in root.GetComponents<LayoutGroup>()) Object.DestroyImmediate(group);
@@ -242,8 +243,9 @@ namespace Game.Editor
         /// Turns a side object (it keeps its side component, which the rows report to) into a slate column: title word
         /// on a hairline, NAME / TYPE / value heading, scrolling list, footer line and, when asked, the gold.
         /// </summary>
-        private static Column BuildColumn(RectTransform col, float x, TMP_FontAsset heading, string title,
-                                          string valueHeading, bool withGold)
+        internal static Column BuildColumn(RectTransform col, float x, TMP_FontAsset heading, string title,
+                                           string valueHeading, bool withGold, string nameHeading = "NAME",
+                                           string typeHeading = "TYPE")
         {
             foreach (var group in col.GetComponents<LayoutGroup>()) Object.DestroyImmediate(group);
             var oldLayout = col.GetComponent<LayoutElement>();
@@ -298,8 +300,8 @@ namespace Game.Editor
             // Column header, aligned with the row cells (name from the left, type and value from the right).
             var head = B.Child(col, "ColumnHeader");
             B.TopLeft(head, new Vector2(Pad, HeaderTop), new Vector2(ListW, 30f));
-            B.HeadLabel(head, "HeadName", "NAME", B.RowNameX, 240f, TextAlignmentOptions.MidlineLeft);
-            HeadRight(head, "HeadType", "TYPE", B.RowTypeRight, B.RowTypeW, TextAlignmentOptions.MidlineLeft);
+            B.HeadLabel(head, "HeadName", nameHeading, B.RowNameX, 240f, TextAlignmentOptions.MidlineLeft);
+            HeadRight(head, "HeadType", typeHeading, B.RowTypeRight, B.RowTypeW, TextAlignmentOptions.MidlineLeft);
             HeadRight(head, "HeadValue", valueHeading.ToUpperInvariant(), B.RowValueRight, B.RowValueW + 60f,
                       TextAlignmentOptions.MidlineRight);
             B.SetColumns(head, head.Find("HeadValue"), B.RowValueW, head.Find("HeadType"), B.RowTypeW, head.Find("HeadName"));
@@ -432,7 +434,7 @@ namespace Game.Editor
         }
 
         /// <summary>Framed card centred in the lane, wrapping the shared detail panel (only its root is overridden).</summary>
-        private static RectTransform BuildCard(RectTransform root, ItemDetailPanelUI detail)
+        internal static RectTransform BuildCard(RectTransform root, ItemDetailPanelUI detail)
         {
             var frame = AssetDatabase.LoadAssetAtPath<Sprite>(B.FrameSprite);
             var card = B.Child(root, "DetailCard");
@@ -464,7 +466,7 @@ namespace Game.Editor
             return card;
         }
 
-        private static DetailCardFollowerUI BuildFollower(RectTransform root, RectTransform card, ItemDetailPanelUI detail,
+        internal static DetailCardFollowerUI BuildFollower(RectTransform root, RectTransform card, ItemDetailPanelUI detail,
                                                           bool alwaysShown, RectTransform restViewport)
         {
             var follower = B.Get<DetailCardFollowerUI>(root);
@@ -477,7 +479,7 @@ namespace Game.Editor
             return follower;
         }
 
-        private static Button BuildButton(RectTransform parent, string name, string label)
+        internal static Button BuildButton(RectTransform parent, string name, string label)
         {
             var rt = B.Child(parent, name);
             B.Get<Image>(rt);
@@ -490,7 +492,7 @@ namespace Game.Editor
             return button;
         }
 
-        private static void RemoveChild(Transform parent, string name)
+        internal static void RemoveChild(Transform parent, string name)
         {
             var t = parent.Find(name);
             if (t != null) Object.DestroyImmediate(t.gameObject);

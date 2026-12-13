@@ -7,15 +7,22 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// One of the cooking screen's Experiment ingredient slots (<see cref="_slotIndex"/>). Holds a <b>reference</b> to an inventory item (like an action bar slot):
-    /// dropping an inventory <see cref="ItemSlotUI"/> sets it; right-click, double-click or dragging it out clears it. Nothing is
-    /// moved out of the inventory — <see cref="CookingUI"/> consumes on Cook.
+    /// One of the three 128 px wells of the crafting pot (<see cref="_slotIndex"/>, spec-crafting-slate-and-bone, UX 22A).
+    /// Holds a <b>reference</b> to an inventory item (like an action bar slot): dropping an inventory <see cref="ItemSlotUI"/>
+    /// sets it; a click (left or right) or dragging it out clears it. Filled: the icon, a solid edge and the item's name
+    /// under the well; empty: a dashed edge and EMPTY. Nothing is moved out of the inventory — <see cref="CookingUI"/>
+    /// consumes on Cook.
     /// </summary>
     public class CookingIngredientSlotUI : MonoBehaviour,
         IDropHandler, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField] private Image _iconImage;
-        [SerializeField] private TMP_Text _countText;
+        [Tooltip("Name under the well (EMPTY when empty).")]
+        [SerializeField] private TMP_Text _caption;
+        [Tooltip("Solid bone edge, shown while filled.")]
+        [SerializeField] private GameObject _filledEdge;
+        [Tooltip("Dashed edge, shown while empty.")]
+        [SerializeField] private GameObject _emptyEdge;
         [Tooltip("Index in CookingUI's experiment slots (0-based).")]
         [SerializeField] private int _slotIndex;
 
@@ -32,7 +39,7 @@ namespace Game.UI
             _canvas = canvas != null ? canvas.rootCanvas : null;
         }
 
-        /// <summary>Shows the icon only: a cook uses one unit per slot, so the stack count would mislead.</summary>
+        /// <summary>Shows the icon and name only: a cook uses one unit per well, so a stack count would mislead.</summary>
         public void Bind(ItemSO item)
         {
             Item = item;
@@ -42,7 +49,9 @@ namespace Game.UI
                 _iconImage.color = item != null && item.icon == null ? Color.gray : Color.white; // like ItemSlotUI
                 _iconImage.enabled = item != null;
             }
-            if (_countText != null) _countText.gameObject.SetActive(false);
+            if (_caption != null) _caption.text = item != null ? item.itemName : CraftingScreenRules.EMPTY_WELL;
+            if (_filledEdge != null) _filledEdge.SetActive(item != null);
+            if (_emptyEdge != null) _emptyEdge.SetActive(item == null);
         }
 
         public void OnDrop(PointerEventData eventData)
@@ -77,10 +86,11 @@ namespace Game.UI
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (Item == null) return;
-            bool rightClick = eventData.button == PointerEventData.InputButton.Right;
-            bool doubleClick = eventData.button == PointerEventData.InputButton.Left && eventData.clickCount >= 2;
-            if (rightClick || doubleClick)
+            // uGUI still sends the click when a drag ends over the well it started from (press and drag targets are
+            // the same object): letting go of a dragged well over itself must not empty it.
+            if (Item == null || eventData.dragging) return;
+            // A filled well empties back on any click (left, double or right).
+            if (eventData.button == PointerEventData.InputButton.Left || eventData.button == PointerEventData.InputButton.Right)
                 _owner?.ClearIngredient(_slotIndex);
         }
 

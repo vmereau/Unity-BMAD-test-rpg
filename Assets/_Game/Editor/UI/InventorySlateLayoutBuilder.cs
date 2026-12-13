@@ -249,6 +249,7 @@ namespace Game.Editor
                 Ref(so, "_valueText", valueText);
                 Ref(so, "_badgeRoot", badge.gameObject);
                 Ref(so, "_badgeText", badgeText);
+                Ref(so, "_badgeGlyph", glyphBox.gameObject);
                 Ref(so, "_selectedBar", bar.gameObject);
                 so.ApplyModifiedPropertiesWithoutUndo();
             });

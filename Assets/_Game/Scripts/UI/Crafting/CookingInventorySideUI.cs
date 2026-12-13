@@ -3,8 +3,9 @@ using UnityEngine;
 namespace Game.UI
 {
     /// <summary>
-    /// <see cref="IItemSlotContainer"/> adapter for the cooking screen's player grid: double-click fills the first empty Experiment slot;
-    /// selection, context menu and reorder are not used here.
+    /// <see cref="IItemSlotContainer"/> adapter on the crafting screen's materials column (<c>PlayerSide</c>): a click picks the
+    /// row (its card in the lane), a double-click fills the first empty well of the pot (Experiment only); no context menu,
+    /// no reorder.
     /// </summary>
     public class CookingInventorySideUI : MonoBehaviour, IItemSlotContainer
     {
@@ -15,7 +16,7 @@ namespace Game.UI
             _owner = GetComponentInParent<CookingUI>();
         }
 
-        public void SelectSlot(int slotIndex, IItemSlotContainer source) { }
+        public void SelectSlot(int slotIndex, IItemSlotContainer source) => _owner?.SelectMaterial(slotIndex);
 
         public void ShowContextMenu(int slotIndex, Vector2 screenPos, IItemSlotContainer source) { }
 

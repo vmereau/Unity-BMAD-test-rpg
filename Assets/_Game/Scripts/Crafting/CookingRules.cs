@@ -60,6 +60,44 @@ namespace Game.Crafting
         }
 
         /// <summary>
+        /// How many times <paramref name="needs"/> can be crafted from what <paramref name="countOf"/> holds: the lowest
+        /// owned / needed ratio over its distinct items (duplicates counted). 0 for an empty or null list.
+        /// </summary>
+        public static int MaxCrafts(IReadOnlyList<ItemSO> needs, Func<ItemSO, int> countOf)
+        {
+            if (needs == null || countOf == null) return 0;
+            int max = int.MaxValue;
+            for (int i = 0; i < needs.Count; i++)
+            {
+                ItemSO item = needs[i];
+                if (item == null) continue;
+                max = Math.Min(max, Math.Max(0, countOf(item)) / CountIn(needs, item));
+            }
+            return max == int.MaxValue ? 0 : max;
+        }
+
+        /// <summary>Units short of one craft of <paramref name="needs"/>, summed over its distinct items (0 = it can be made).</summary>
+        public static int MissingUnits(IReadOnlyList<ItemSO> needs, Func<ItemSO, int> countOf)
+        {
+            if (needs == null || countOf == null) return 0;
+            int missing = 0;
+            for (int i = 0; i < needs.Count; i++)
+            {
+                ItemSO item = needs[i];
+                if (item == null || IndexOf(needs, item) != i) continue; // first occurrence only
+                missing += Math.Max(0, CountIn(needs, item) - Math.Max(0, countOf(item)));
+            }
+            return missing;
+        }
+
+        private static int IndexOf(IReadOnlyList<ItemSO> list, ItemSO item)
+        {
+            for (int i = 0; i < list.Count; i++)
+                if (list[i] == item) return i;
+            return -1;
+        }
+
+        /// <summary>
         /// Experiment state: <see cref="ExperimentState.Empty"/> when no slot is filled,
         /// <see cref="ExperimentState.NotEnough"/> when the slots ask for more units than owned, otherwise Ready.
         /// </summary>

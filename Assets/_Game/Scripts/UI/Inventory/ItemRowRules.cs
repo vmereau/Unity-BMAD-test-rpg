@@ -11,6 +11,8 @@ namespace Game.UI
     public static class ItemRowRules
     {
         public const string QUEST_BADGE = "quest";
+        /// <summary>Word after the name of a row a crafting recipe uses or that lies in the pot.</summary>
+        public const string IN_USE_WORD = "in use";
 
         public static string Name(ItemSO item, int count)
         {

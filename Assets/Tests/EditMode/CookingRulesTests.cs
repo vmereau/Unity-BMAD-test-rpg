@@ -129,6 +129,38 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void MaxCrafts_LowestRatioOverDistinctItems()
+        {
+            _owned[_apple] = 3;
+            _owned[_bread] = 2;
+            _owned[_mushroom] = 5;
+            Assert.AreEqual(2, CookingRules.MaxCrafts(_sandwichRecipe.ingredients, CountOf));
+            _owned[_mushroom] = 0;
+            Assert.AreEqual(0, CookingRules.MaxCrafts(_sandwichRecipe.ingredients, CountOf));
+        }
+
+        [Test]
+        public void MaxCrafts_CountsDuplicates()
+        {
+            _owned[_apple] = 5;
+            Assert.AreEqual(2, CookingRules.MaxCrafts(new[] { _apple, _apple }, CountOf));
+            Assert.AreEqual(0, CookingRules.MaxCrafts(new ItemSO[0], CountOf));
+            Assert.AreEqual(0, CookingRules.MaxCrafts(null, CountOf));
+        }
+
+        [Test]
+        public void MissingUnits_SumsUnitsShort()
+        {
+            _owned[_apple] = 1;
+            _owned[_bread] = 1;
+            Assert.AreEqual(1, CookingRules.MissingUnits(_sandwichRecipe.ingredients, CountOf));
+            Assert.AreEqual(1, CookingRules.MissingUnits(new[] { _apple, _apple }, CountOf));
+            Assert.AreEqual(3, CookingRules.MissingUnits(new[] { _mushroom, _mushroom, _mushroom }, CountOf));
+            _owned[_mushroom] = 1;
+            Assert.AreEqual(0, CookingRules.MissingUnits(_sandwichRecipe.ingredients, CountOf));
+        }
+
+        [Test]
         public void EvaluateExperiment_States()
         {
             _owned[_apple] = 1;

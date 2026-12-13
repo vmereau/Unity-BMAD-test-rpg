@@ -49,13 +49,15 @@ namespace Game.Editor
             // Stats / Skills / Factions tabs
             "Stats/CharacterStatsUI.prefab", "Stats/StatsRow.prefab", "Skills/SkillsUI.prefab", "Skills/SkillRow.prefab",
             "Factions/FactionRow.prefab",
+            // Crafting (spec-crafting-slate-and-bone)
+            "Cooking/CookingUI.prefab", "Cooking/CookingRecipeRow.prefab", "Cooking/CookingRecipeActions.prefab",
         };
 
         /// <summary>UICanvas subtrees that are Slate &amp; Bone (the flat screens of UILayoutCapture).</summary>
         private static readonly string[] CanvasRoots =
             {
                 "Game", "Menus/TabBar", "Menus/InventoryUI", "ContainerUI", "NPCTradeUI", "GiveItemUI", "DialoguePanel",
-                "Menus/FactionScreenUI",
+                "Menus/FactionScreenUI", "CookingUI",
             };
 
         /// <summary>Non-Latin-1 marks the UI strings use, plus typographic quotes.</summary>
