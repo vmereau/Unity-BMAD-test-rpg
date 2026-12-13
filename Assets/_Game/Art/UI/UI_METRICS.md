@@ -32,10 +32,9 @@ and the toast stack drops its oldest cards when it outgrows its area (`Scripts/U
 | Journal | Page | 968, 60, 880×960 | Padding 44; title 40, state line 20, prose 20, NEXT 18 |
 | Glossary | Column | 70, 0, 850×1080 | People / Places words at y 122 (gap 26), list 126,160 754×744: group headings 52 (18 px grey capitals over a hairline), rows 46 (name 20 at x 24, row word 18 grey capitals right, 220 wide) |
 | Glossary | Page | 968, 60, 880 × 240–960 | Fits its content (min 240, max 960, then scrolls). Padding 44; title 40, group · role line 20 grey, note 20, APPEARS IN 18 over a hairline, quest links 40 high |
-| Character | Panel | 660, 140, 600×800 | Single centred column |
-| Skills | Panel | 660, 190, 600×700 | List 220 wide · detail 332 wide |
-| Factions | List | 96, 140, 480×800 | Title 70 + divider; rows 96 tall, gap 6: emblem well 80 (`SlotWell`, multiplier 32), name 28, standing 22 |
-| Factions | Info | 672, 140, 1152×800 | Emblem well 128 at 24,16; name 40; standing 26; divider at 160; details scroll (text 25) |
+| Character / Skills / Factions | Column | 70, 0, 850×1080 | `HubTabsSlateLayoutBuilder` (spec-stats-skills-factions-slate-and-bone): list 126,122 754 wide (to y 1040; Skills to 904), group headings 52 (Glossary heading prefab), rows 46: name 20 at x 24, right value body 20 (Stats) or word 18 grey capitals 240 wide (Skills, Factions); Factions rows: emblem well 42 at x 16, name at x 72. Skills: "Learning points" 18 grey + value bold at 134, 914 |
+| Character / Skills | Card | 944, level with the picked row, 430 wide (600 at large text) | Hugs its content, kept inside y 20–1060 (`DetailCardFollowerUI`); padding 20: title 28 capitals, sub line 18 grey, italic 18 grey, body 18 bone, label / value lines 18, closing section over a 38 % hairline (heading 18 grey capitals) |
+| Factions | Page | 968, 60, 880 × 240–960 | Fits its content then scrolls. Padding 44; title 40, standing 18 capitals (danger for Hostile / Shunned), headed paragraphs (heading 18 grey capitals, 14 above; prose 20, line spacing 25) |
 | Dialogue | Band | 440, bottom edge 1036, 1040 wide, height hugs content (top ≥ 500) | Slate & Bone 8A (spec-dialogue-panel-slate-and-bone, `DialogueSlateLayoutBuilder`): slate 95 % + 2 px bone edge + hairline 6 px out; padding 32/32/20/18; header 34 (name Barlow 26 torch, `[ESC] LEAVE` 18 at the right); line / prompt 24 bone wrapping at 976 (10 / 4 lines max); options under a 38 % bone hairline, rows ≥ 40 (key cap 30, tag Barlow 18 torch outline, text 20, ASKED Barlow 18), gap 2, list ≤ 250 then scrolls; `[SPACE] CONTINUE` (Barlow 20) bottom right on a line |
 | Game menu | Window | 460, 80, 1000×920 | Centred column of 5 buttons 420×72 |
 | Death screen | Column | centred | Title font 96, 4 buttons 420×72, gap 18 |
@@ -58,9 +57,9 @@ re-check the owning file before relying on a count.
 | **Trade** | dialogue | Merchant + player grids, detail with Price / Sells for, Buy / Sell (`Inventory/`) | `Panel`, `SlotWell`, `Button` |
 | **Journal** | J | In progress / Done / Failed words, quest rows, diary page (`Quest/`) | flat Slate & Bone (no sprite) |
 | **Glossary** | G | People / Places words, group headings, rows with TRAINER / TRADER / DEAD words, page with Appears in links (`Glossary/`) | flat Slate & Bone (no sprite) |
-| **Character** | P | Level, XP, learning points, HP, stamina, base stats, faction rank lines (`Screens/`) | `Panel` |
-| **Skills** | K | Skill list rows, detail panel with requirement rows (`Skills/`) | `Panel`, `Button`, `SlotWell` |
-| **Factions** | O | Faction rows (emblem, name, standing; "? ? ?" when undiscovered), details with emblem, rank lines, Shunned cause / fix, lore (`Factions/`) | `Panel`, `SlotWell` |
+| **Character** | P | Progression / Vitals / Attributes / Factions rows, attribute card (does, Trained / From equipment / Total, Asked for by) (`Screens/`) | flat Slate & Bone (no sprite) |
+| **Skills** | K | Rows grouped by line with LEARNED / n LP / OUT OF REACH, skill card with Needs, learning points footer (`Skills/`) | flat Slate & Bone (no sprite) |
+| **Factions** | O | Rows (emblem well, name, standing word; greyed "? ? ?" when undiscovered), page with standing, rank lines, Shunned blocks, lore (`Factions/`) | `SlateWell` |
 | **Dialogue** | — | Slate band: NPC name, Escape hint, response text, `[SPACE]` Continue / End / Trade, option rows with key caps (1–9, 0), Trade / Teach tags, ASKED (`Dialogue/`) | Slate & Bone: `SlateWell`, `OutlineFrame`, flat colours |
 | **Game menu** | Esc | Resume / Save / Load / Options / Quit, save-slot list, confirm dialog (`Screens/`) | `Panel`, `Button` |
 | **Death screen** | — | Title, Load last save / Load quicksave / Restart / Quit (`Screens/`) | `Button` |

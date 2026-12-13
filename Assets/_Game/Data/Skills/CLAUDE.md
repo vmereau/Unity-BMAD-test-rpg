@@ -19,6 +19,7 @@
 | `lpCost` | `_lpCost` | Learning Points consumed on learn — read by `PlayerSkills.LearnSkill()` and displayed by the teach UI |
 | `statsRequirements` | `_statsRequirements` | `List<StatRequirement>` — checked before allowing the skill to be learned |
 | `skillRequirements` | `_skillRequirements` | `List<SkillSO>` — prerequisite skills; all must be learned first |
+| `line` | `_line` | Display only: the Skills-tab group heading ("Thievery", "Crafting"). Groups follow the catalog's first-seen order; blank → "Other" with a warning. Lockpicking ×2 and Pickpocketing ×2 = Thievery, Smithing = Crafting |
 
 **Folder convention:** group skills by category in subfolders, e.g. `Skills/Lockpicking/`, `Skills/Combat/`.
 

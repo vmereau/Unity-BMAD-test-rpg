@@ -10,9 +10,9 @@
 
 | Script | Purpose |
 |--------|---------|
-| `FactionScreenModel` (static, pure) | Builds a `FactionCardModel` per catalog faction (catalog order) from `PlayerFactionState` only: undiscovered → "? ? ?" and nothing else; discovered → name (`factionName`, else asset name), emblem, effective standing label, rank lines (member only), Shunned blocks, unlocked lore. `DetailsText(card)` = the details pane's rich text; `StatsLines(state)` = "{faction} — {rank title}" per membership. Tested by `FactionScreenTests`. |
-| `FactionScreenUI` (`IScreenPanel`) | Root of `Menus/FactionScreenUI` on `UICanvas`: list rows on the left, details on the right (quest-log rects). Reads `WorldStateManager.Instance.Factions` live, never caches state. `Select(faction)` keeps the selection for the next open. |
-| `FactionRowUI` | One list row (`Prefabs/UI/Factions/FactionRow.prefab`): emblem well, name, standing; hover / selected tint like `QuestButtonUI`. `Bind(card, onSelect)`: rows are reused across refreshes. |
+| `FactionScreenModel` (static, pure) | Builds a `FactionCardModel` per catalog faction (catalog order) from `PlayerFactionState` only: undiscovered → "? ? ?" and nothing else; discovered → name (`factionName`, else asset name), emblem, effective standing label, rank lines (member only), Shunned blocks, unlocked lore. `PageBlocks(card, into)` = the page's headed paragraphs (rank lines, no heading → SHUNNED blocks "cause\nfix", danger → lore under its title); `IsDanger(standing)` = Hostile / Shunned; `StatsLines(state)` = "{faction} — {rank title}" per membership. Tested by `FactionScreenTests`. |
+| `FactionScreenUI` (`IScreenPanel`) | Root of `Menus/FactionScreenUI` on `UICanvas` (Slate & Bone pick 20B, `HubTabsSlateLayoutBuilder`): `HubListRowUI` rows in the slate column (`Prefabs/UI/Factions/FactionRow.prefab`: emblem well, name, standing word), the `FactionPageUI` on the right. Reads `WorldStateManager.Instance.Factions` live, never caches state. `Select(faction)` keeps the selection for the next open; public `Paint(cards)` for the edit-mode preview. |
+| `FactionPageUI` | The 880 px page: title (greyed when undiscovered), standing word (danger for Hostile / Shunned, always a word), then the blocks cloned in heading / paragraph pairs from two inactive templates under `Blocks`. Fits its content up to 960, then scrolls; `FitHeight` is public for the preview. |
 
 ## Rules
 
@@ -28,5 +28,6 @@
 - **Refresh** (while open, coalesced in `LateUpdate`): `OnPlayerFactionChanged`, `OnWorldFactChanged` (reveal, lore and
   relation facts — a relation flip raises no faction event) and `OnLoadFinished` (`Restore` raises nothing); plus on open.
 - **Stats lines** live in `CharacterStatsUI` (`Screens/CLAUDE.md`); a click calls `UIScreenManager.OpenFactions(faction)`.
-- Emblem slots are a `SlotWell` frame with an `Emblem` Image hidden when the sprite is null (missing emblem or
-  undiscovered). No faction-specific art lives here.
+- Emblem wells are a 42 px `SlateWell`; the `Icon` Image is hidden when the sprite is null (no faction has an emblem
+  yet; undiscovered rows never show one). Undiscovered rows show a greyed "? ? ?" and no word. No faction-specific art
+  lives here.

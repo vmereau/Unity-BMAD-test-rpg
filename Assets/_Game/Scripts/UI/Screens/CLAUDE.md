@@ -12,7 +12,8 @@
 |--------|---------|
 | `UIScreenManager` | Opens/closes full-screen tabs. Owns `InputSystem_Actions`; listens to `InventoryToggle` (I), `QuestLogToggle` (J, the Journal), `CharacterStatsToggle` (P), `SkillsToggle` (K) and `FactionsToggle` (O) input actions. `OpenFactions(faction)` opens the Factions tab with that faction selected (stats-screen rank line). Reads `PlayerStateManager` (never writes it) to refuse `OpenTab` while `IsInDialogue` / `IsDead` / `IsIncapacitated` / `IsExecuting`; wires the tab buttons. |
 | `IScreenPanel` | Interface every full-screen tab panel implements — contract in `Scripts/UI/CLAUDE.md` → IScreenPanel Contract. |
-| `CharacterStatsUI` | Character stats screen. Shows level, XP, LP, HP, stamina, all base stats, and one rank line per faction membership (`Section_Factions`, hidden when unaligned; a click opens the Factions tab). Implements `IScreenPanel`. |
+| `CharacterStatsUI` | Stats tab (P, Slate & Bone pick 18B): Progression / Vitals / Attributes / Factions name–value rows; attribute rows are pickable and fill the card beside them; one rank row per faction membership (heading hidden when unaligned; a click opens the Factions tab). Text from the pure `StatsScreenModel`. Implements `IScreenPanel`. |
+| `StatsScreenModel` (static, pure) | Row texts (`Experience`, `Pair`, `Total` — Defense shows its lowest value), the attribute card (`Card`: "does" text, Trained / From equipment / Total, or for Defense Trained 0 + Slash / Blunt / Pierce) and Asked for by (unlearned catalog skills needing the stat, then carried / worn weapons scaling with it). Tested by `StatsScreenModelTests`. |
 | `OptionsUI` | Game Menu sub-panel (not a tab), implements `IScreenPanel` (the Game Menu owns the cursor). `MusicVolumeRow` / `SfxVolumeRow` sliders → `MusicVolumeSettings.Set` / `SfxVolumeSettings.Set` live; `OnScreenOpen` syncs the slider without notify, `OnScreenClose` flushes PlayerPrefs. Add new settings as rows that are siblings of `Title` under `OptionsUI`. |
 | `GameMenuUI` | Esc menu: Resume / Save Game / Load Game / Options / Quit (confirm). Pauses (`timeScale = 0`) + unlocks cursor; Close restores both. Save button disabled with `SaveSystem.CanSave` reason. Hides (without touching timeScale / cursor) on `OnLoadStarted`. |
 | `SaveSlotListUI` / `SaveSlotEntryUI` | Slot list sub-panel (`Prefabs/UI/SaveSlotList.prefab`, shared by the Game Menu and the start menu). Save mode: manual slots only, overwrite confirm. Load mode: all slots, valid rows clickable, load confirm. `Show(mode, onLoad)`: with `onLoad` (start menu) a confirmed load row calls it with the slot id instead of `SaveSystem.Load`. Delete on every existing row. Static `FormatSlotLabel` / `FormatDetails` / `FormatTimestamp` / `FormatPlaytime` (tested by `SaveSlotListFormatTests`). |
@@ -64,13 +65,17 @@ pattern for the stats screen's rank lines.
 
 ## CharacterStatsUI Notes
 
-- Holds direct MonoBehaviour refs (`LevelSystem`, `XPSystem`, etc.) — intentional prototype shortcut; no dedicated event channel exposes all needed values yet.
-- Refreshes all labels in `OnScreenOpen()` rather than subscribing to per-stat events.
-- **Faction rank lines** (spec-faction-6): `_factionLinesRoot` = `Section_Factions`, `_factionLineTemplate` = an inactive
-  Button + TMP child cloned per membership (text from `FactionScreenModel.StatsLines`), `_screenManager` for the click.
-  Rebuilt on enable, `OnPlayerFactionChanged`, and `OnLoadFinished` (which re-reads every label: a load raises no stat
-  event). All optional: missing → one warning, no lines.
-- Subscribes to `GameEventSO_Int _onLevelUp`, `_onLPChanged`, and `GameEventSO_Float _onPlayerHealthChanged` in `OnEnable` for live updates while open.
+- Holds direct MonoBehaviour refs (`LevelSystem`, `XPSystem`, etc.) — intentional prototype shortcut; no dedicated event
+  channel exposes all needed values yet. They are **`Player.prefab` overrides**; the newer `_inventory`, `_equipment`,
+  `_playerSkills` fall back to `GetComponent` on `_playerStats` (all on the Player root). Worn items come from
+  `EquipmentSystem.Equipped` (equipping removes an item from the inventory).
+- Repaints on open and, coalesced in `LateUpdate`, on `_onLevelUp`, `_onLPChanged`, `_onXPGained`, health / stamina,
+  `_onStatsChanged`, `_onPlayerFactionChanged` and `_onLoadFinished` (a load raises no stat event).
+- Layout (`HubTabsSlateLayoutBuilder`): `HubListPool` rows in the slate column (`Prefabs/UI/Stats/StatsRow.prefab`,
+  Glossary heading prefab), `HubCardUI` card at x 944 kept level with the picked row by `DetailCardFollowerUI`. The first
+  open picks Strength; rank rows call `_screenManager.OpenFactions(faction)` (`_screenManager` is wired on the
+  `UICanvas` instance). Public `Paint(StatsSnapshot)` / `Select(stat)` for the edit-mode preview.
+- `static FormatDefense` is kept for `DamageDefenseTests`.
 
 ---
 

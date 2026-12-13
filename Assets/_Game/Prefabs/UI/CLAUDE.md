@@ -14,7 +14,7 @@ on `Player.prefab`.
 UICanvas                 (Canvas + CanvasScaler 1920×1080 Expand + GraphicRaycaster + UIScreenManager)
 ├── EventSystem          (EventSystem + InputSystemUIInputModule, plain Transform)
 ├── Menus                (tab-based screen panels; a plain Transform at the screen centre)
-│   ├── InventoryUI / QuestLogUI / CharacterStatsUI / SkillsUI / FactionScreenUI / GlossaryUI   (inactive by default; GlossaryUI = nested Prefabs/UI/Glossary/GlossaryUI.prefab (GlossarySlateLayoutBuilder); FactionScreenUI → FactionListPanel (rows = Prefabs/UI/Factions/FactionRow.prefab) / FactionInfoPanel)
+│   ├── InventoryUI / QuestLogUI / CharacterStatsUI / SkillsUI / FactionScreenUI / GlossaryUI   (inactive by default; GlossaryUI = nested Prefabs/UI/Glossary/GlossaryUI.prefab (GlossarySlateLayoutBuilder); FactionScreenUI → FactionsColumn (rows = Prefabs/UI/Factions/FactionRow.prefab) / FactionPage; CharacterStatsUI / SkillsUI → column + DetailCard; all built by HubTabsSlateLayoutBuilder)
 │   └── TabBar           (last sibling: drawn over the tab panels, words on a hairline inside the inventory's slate column at 126,44)
 ├── Game                 (HUD — CanvasGroup + HudVisibilityUI; drawn AFTER Menus, i.e. on top of tabs)
 │   ├── AimSpreadRing    (own Canvas, AimSpreadRingGraphic + AimSpreadUI — bow accuracy ring, centred, before Crosshair; _playerCombat is a Player.prefab override)

@@ -14,13 +14,21 @@
 | `Inventory/` | Inventory grid, item detail panel + formatter, equipment, container (incl. loot) and trade screens |
 | `Crafting/` | Cooking / smithing screen (`CookingUI` Experiment / Recipes tabs, smithing = Recipes only, ingredient reference slots, recipe rows, recipe item card + `CookingRecipeActions`, inventory-grid adapter) — see `Scripts/UI/Crafting/CLAUDE.md` |
 | `Quest/` | Journal tab (J): quest column, diary page, NEW ENTRY seen counts |
-| `Skills/` | Skills tab: skill list, skill detail panel + formatter |
-| `Factions/` | Factions tab (O): faction list + details, pure card model (`FactionScreenModel`) also used for the stats-screen rank lines |
+| `Skills/` | Skills tab (K): rows grouped by skill line, skill card, formatter |
+| `Factions/` | Factions tab (O): faction rows + page, pure card model (`FactionScreenModel`) also used for the stats-screen rank lines |
 | `Glossary/` | Glossary tab (G): People · Places in the hero's voice, rows under group headings, page with "Appears in" quest links (`GlossaryModel` rules) |
 | `Dialogue/` | NPC dialogue panel, topic / choice display, keyboard shortcuts |
 | `Screens/` | `UIScreenManager`, `IScreenPanel` contract, character stats, Game Menu (save / load / options), death screen, loading overlay |
 
 `EntityUI` (this folder) is the world-space name / HP display shown when an entity is hovered.
+
+**Hub list pieces** (this folder, spec-stats-skills-factions-slate-and-bone; used by the Stats, Skills and Factions tabs):
+`HubListRowUI` (one 46 px row: optional emblem, name, right value / word; pickable only when bound with a pick
+callback), `HubListPool` (pools group headings and rows under a list root, ordered by sibling index, so a repaint
+never destroys anything: the edit-mode previews call the tabs' public `Paint`), `HubCardUI` (the framed card's body:
+title, sub line, italic, body, label / value lines, a closing section with a heading and an empty line; `ColorFor`
+maps `StatPolarity` to moss / danger / grey / bone). Layout: `Editor/UI/HubTabsSlateLayoutBuilder`
+(`Tools/UI/Build Slate Stats Skills Factions`, idempotent, edits the tab roots in place).
 
 ---
 
@@ -57,8 +65,8 @@
   (steps the scale down until the card fits; the inventory / two-list detail cards).
 - **`UiRowColumns`** (inventory rows + column headers): fixed right-hand columns (value, type) widen up to `MaxGrow`,
   the flexible name column gives up the width. Built by the Slate layout builders.
-- A fixed panel whose content outgrows it at 200 % becomes a clamped vertical scroll (`UiScaleSetup.OverflowPanels`:
-  `CharacterStatsUI/Panel_BG`); add a panel there rather than shrinking text.
+- A fixed panel whose content outgrows it at 200 % becomes a clamped vertical scroll (`UiScaleSetup.OverflowPanels`,
+  empty since the Stats tab got its scrolling list); add a panel there rather than shrinking text.
 - **HUD scale**: `HUD/HudScaleUI` on the four corner groups (vitals, quick bar, toasts, clock) — see `HUD/CLAUDE.md`.
 - **Body text is never under 18 px at 100 %** (`UiSlate.MIN_TEXT_SIZE`; auto-size minimums too) — only the quick-bar key
   digits are smaller (`UiScaleSetup.IsSmallTextAllowed`, test `UiScaleTests`).

@@ -103,7 +103,7 @@ Both are built by `SlateFonts` (`Editor/UI/`), whose `Tools/UI/Apply Slate Body 
 the body face in the Slate & Bone prefabs and `UICanvas` subtrees (idempotent; the builders' body constant points to
 it). A shared prefab that non-Slate screens also use (`Common/ActionButton`) stays on Liberation; its instances inside
 Slate prefabs carry the body font as an override. A new Slate prefab with body text goes into `SlateFonts.ScopePrefabs`.
-Screens not yet reskinned (stats, skills, factions, crafting, Esc menu, death, confirm, sleep, loading) keep
+Screens not yet reskinned (crafting, Esc menu, death, confirm, sleep, loading) keep
 `LiberationSans SDF`, still the TMP default font. No face has ❖ ◆ ◊ ▲ ● ✕ ✓: draw such marks as a rotated `Image`,
 not as text.
 
