@@ -31,6 +31,22 @@ namespace Game.UI
         }
     }
 
+    /// <summary>One headed paragraph of the Faction page; <see cref="heading"/> null = no heading.</summary>
+    public readonly struct FactionPageBlock
+    {
+        public readonly string heading;
+        public readonly string text;
+        /// <summary>A Shunned block: its heading is shown in danger.</summary>
+        public readonly bool danger;
+
+        public FactionPageBlock(string heading, string text, bool danger)
+        {
+            this.heading = heading;
+            this.text = text;
+            this.danger = danger;
+        }
+    }
+
     /// <summary>
     /// What one Faction screen card shows. An undiscovered card carries only <see cref="faction"/> (for selection) and
     /// <see cref="discovered"/> = false: no name, emblem, standing or details.
@@ -65,6 +81,7 @@ namespace Game.UI
         public const string FIX_NO_AUTHORITY = "No one will take your fine.";
         /// <summary>Shown for a faction with no <c>factionName</c>: never an asset name in player text.</summary>
         public const string UNNAMED_FACTION = "an unnamed faction";
+        public const string SHUNNED_HEADING = "Shunned";
 
         /// <summary>The player-facing name of a standing.</summary>
         public static string StandingLabel(FactionStanding standing) => standing switch
@@ -165,28 +182,34 @@ namespace Game.UI
             return lines;
         }
 
-        /// <summary>The details text of a card (rank lines, Shunned blocks, lore), as rich text for one TMP label.</summary>
-        public static string DetailsText(FactionCardModel card)
+        /// <summary>
+        /// The page body of a card as headed paragraphs (UX pick 20B): the rank lines (no heading), one SHUNNED block per
+        /// cause (cause line, fix line; danger), then each unlocked lore entry under its title. Undiscovered: one paragraph,
+        /// <see cref="UNDISCOVERED_DETAILS"/>. Clears <paramref name="into"/> first.
+        /// </summary>
+        public static void PageBlocks(FactionCardModel card, List<FactionPageBlock> into)
         {
-            if (card == null) return string.Empty;
-            if (!card.discovered) return UNDISCOVERED_DETAILS;
-
-            var sb = new StringBuilder();
-            foreach (var line in card.rankLines) sb.AppendLine(line);
-            foreach (var block in card.shunnedBlocks)
+            if (into == null) return;
+            into.Clear();
+            if (card == null) return;
+            if (!card.discovered)
             {
-                if (sb.Length > 0) sb.AppendLine();
-                sb.AppendLine(block.cause);
-                sb.AppendLine(block.fix);
+                into.Add(new FactionPageBlock(null, UNDISCOVERED_DETAILS, false));
+                return;
             }
+            if (card.rankLines.Count > 0) into.Add(new FactionPageBlock(null, string.Join("\n", card.rankLines), false));
+            foreach (var block in card.shunnedBlocks)
+                into.Add(new FactionPageBlock(SHUNNED_HEADING, $"{block.cause}\n{block.fix}", true));
             foreach (var entry in card.lore)
             {
-                if (sb.Length > 0) sb.AppendLine();
-                if (!string.IsNullOrEmpty(entry.title)) sb.AppendLine($"<b>{entry.title}</b>");
-                if (!string.IsNullOrEmpty(entry.text)) sb.AppendLine(entry.text);
+                if (string.IsNullOrEmpty(entry.title) && string.IsNullOrEmpty(entry.text)) continue;
+                into.Add(new FactionPageBlock(string.IsNullOrEmpty(entry.title) ? null : entry.title, entry.text ?? string.Empty, false));
             }
-            return sb.ToString().TrimEnd();
         }
+
+        /// <summary>Hostile and Shunned are bad news: their word is shown in danger (always with the word).</summary>
+        public static bool IsDanger(FactionStanding standing) =>
+            standing == FactionStanding.Hostile || standing == FactionStanding.Shunned;
 
         /// <summary>The faction's display name; never its asset name (an unnamed faction is a data error).</summary>
         public static string NameOf(FactionSO faction) =>

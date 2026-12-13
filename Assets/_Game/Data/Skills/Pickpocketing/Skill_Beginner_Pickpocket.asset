@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Progression.SkillSO
   _skillId: beginner_pickpocket
   _displayName: Beginner Pickpocketing
+  _line: Thievery
   _description: 'Light fingers and a steady breath: lifting a purse from someone who isn''t looking.'
   _effectDescription: Lets you pickpocket coins and light items while sneaking behind someone.
   _lpCost: 10

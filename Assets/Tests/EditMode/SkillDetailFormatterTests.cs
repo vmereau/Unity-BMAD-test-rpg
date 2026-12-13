@@ -89,15 +89,7 @@ namespace Tests.EditMode
             Assert.AreEqual(polarity, line.Polarity);
         }
 
-        // ---------- Status / text ----------
-
-        [Test]
-        public void GetStatus_ReturnsLearnedOrNotLearned()
-        {
-            Assert.AreEqual("Learned", SkillDetailFormatter.GetStatus(true));
-            Assert.AreEqual("Not learned", SkillDetailFormatter.GetStatus(false));
-        }
-
+        // ---------- Text ----------
         // AC 7
         [Test]
         public void GetDescriptionAndEffect_ReturnTrimmedText()
@@ -137,128 +129,137 @@ namespace Tests.EditMode
             Assert.AreEqual("Defense", SkillDetailFormatter.GetStatLabel(StatType.Defense));
         }
 
-        // ---------- BuildDetailLines ----------
+        private static void SetLine(SkillSO skill, string line) => SetSerialized(skill, "_line", p => p.stringValue = line);
 
-        // AC 7
+        // ---------- Groups / row word (UX pick 19A) ----------
+
         [Test]
-        public void BuildDetailLines_LpCostFirst_ThenStatsInAuthoredOrder()
+        public void Groups_ByLine_FirstSeenOrder_CatalogOrderInside_BlankIsOther()
         {
-            var skill = CreateSkill("power_strike", "Power Strike", 2);
-            AddStatRequirement(skill, StatType.Strength, 8);
-            AddStatRequirement(skill, StatType.Endurance, 5);
+            var a = CreateSkill("a", "A", 1); SetLine(a, "Thievery");
+            var b = CreateSkill("b", "B", 1); SetLine(b, "Crafting");
+            var c = CreateSkill("c", "C", 1); SetLine(c, " Thievery ");
+            var d = CreateSkill("d", "D", 1); SetLine(d, "  ");
+            var groups = new List<SkillGroup>();
 
-            SkillDetailFormatter.BuildDetailLines(skill, false, Stats(str: 10, end: 10), _ => false, _lines);
+            SkillDetailFormatter.Groups(new[] { a, null, b, c, d }, groups);
 
-            Assert.AreEqual(3, _lines.Count);
-            AssertLine(_lines[0], "LP Cost", "2", StatPolarity.Neutral);
-            AssertLine(_lines[1], "Strength", "8", StatPolarity.Positive);
-            AssertLine(_lines[2], "Endurance", "5", StatPolarity.Positive);
-        }
-
-        // AC 8
-        [Test]
-        public void BuildDetailLines_Unlearned_MetIsPositive_UnmetIsNegative()
-        {
-            var skill = CreateSkill("power_strike", "Power Strike", 2);
-            AddStatRequirement(skill, StatType.Strength, 8);
-            AddStatRequirement(skill, StatType.Endurance, 5);
-
-            SkillDetailFormatter.BuildDetailLines(skill, false, Stats(str: 7, end: 5), _ => false, _lines);
-
-            AssertLine(_lines[1], "Strength", "8", StatPolarity.Negative);
-            AssertLine(_lines[2], "Endurance", "5", StatPolarity.Positive); // equal value meets (>=)
+            Assert.AreEqual(3, groups.Count);
+            Assert.AreEqual("Thievery", groups[0].line);
+            CollectionAssert.AreEqual(new[] { a, c }, groups[0].skills);
+            Assert.AreEqual("Crafting", groups[1].line);
+            Assert.AreEqual(SkillDetailFormatter.DEFAULT_LINE, groups[2].line);
+            CollectionAssert.AreEqual(new[] { d }, groups[2].skills);
         }
 
         [Test]
-        public void BuildDetailLines_NullGetStat_StatRowsNeutral()
+        public void CategoryLine_LineAndCost()
         {
-            var skill = CreateSkill("s", "S", 1);
-            AddStatRequirement(skill, StatType.Dexterity, 5);
-
-            SkillDetailFormatter.BuildDetailLines(skill, false, null, _ => false, _lines);
-
-            AssertLine(_lines[1], "Dexterity", "5", StatPolarity.Neutral);
+            var skill = CreateSkill("expert_lockpicking", "Expert Lockpicking", 15);
+            SetLine(skill, "Thievery");
+            Assert.AreEqual("Thievery · 15 LP", SkillDetailFormatter.CategoryLine(skill));
         }
 
-        // AC 9
         [Test]
-        public void BuildDetailLines_Prerequisite_RedUntilLearned_ThenGreen()
+        public void State_LearnedFirst_ThenUnmetStatOrSkill_IsOutOfReach_ElseLpWord()
         {
-            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 3);
-            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 5);
-            AddStatRequirement(expert, StatType.Dexterity, 10);
+            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 10);
+            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 15);
+            AddStatRequirement(expert, StatType.Dexterity, 30);
             AddPrerequisite(expert, beginner);
 
-            SkillDetailFormatter.BuildDetailLines(expert, false, Stats(dex: 10), _ => false, _lines);
-            Assert.AreEqual(3, _lines.Count);
-            AssertLine(_lines[2], "Requires", "Beginner Lockpicking", StatPolarity.Negative);
+            Assert.AreEqual(SkillRowState.OutOfReach, SkillDetailFormatter.State(expert, Stats(dex: 18), id => id == "beginner_lockpicking"));
+            Assert.AreEqual(SkillRowState.OutOfReach, SkillDetailFormatter.State(expert, Stats(dex: 30), _ => false));
+            Assert.AreEqual(SkillRowState.Learnable, SkillDetailFormatter.State(expert, Stats(dex: 30), id => id == "beginner_lockpicking"));
+            Assert.AreEqual(SkillRowState.Learned, SkillDetailFormatter.State(expert, Stats(dex: 0), _ => true));
+            Assert.AreEqual(SkillRowState.Learnable, SkillDetailFormatter.State(expert, null, null),
+                "null delegates never block (a stat and a skill requirement)");
 
-            SkillDetailFormatter.BuildDetailLines(expert, false, Stats(dex: 10), id => id == "beginner_lockpicking", _lines);
-            AssertLine(_lines[2], "Requires", "Beginner Lockpicking", StatPolarity.Positive);
+            Assert.AreEqual("Learned", SkillDetailFormatter.RowWord(expert, SkillRowState.Learned));
+            Assert.AreEqual("Out of reach", SkillDetailFormatter.RowWord(expert, SkillRowState.OutOfReach));
+            Assert.AreEqual("15 LP", SkillDetailFormatter.RowWord(expert, SkillRowState.Learnable));
         }
 
+        // ---------- BuildNeedLines ----------
+
         [Test]
-        public void BuildDetailLines_NullHasSkill_PrerequisiteNeutral()
+        public void NeedLines_OutOfReach_YouHave_AndMet()
         {
-            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 3);
-            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 5);
+            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 10);
+            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 15);
+            AddStatRequirement(expert, StatType.Dexterity, 30);
             AddPrerequisite(expert, beginner);
 
-            SkillDetailFormatter.BuildDetailLines(expert, false, Stats(), null, _lines);
+            SkillDetailFormatter.BuildNeedLines(expert, false, Stats(dex: 18), id => id == "beginner_lockpicking", _lines);
 
-            AssertLine(_lines[1], "Requires", "Beginner Lockpicking", StatPolarity.Neutral);
+            Assert.AreEqual(2, _lines.Count);
+            AssertLine(_lines[0], "Dexterity 30", "you have 18", StatPolarity.Negative);
+            AssertLine(_lines[1], "Beginner Lockpicking", "met", StatPolarity.Positive);
         }
 
-        // AC 10
         [Test]
-        public void BuildDetailLines_Learned_AllRequirementRowsNeutral()
+        public void NeedLines_EqualValueMeets_UnlearnedPrerequisiteSaysSo()
         {
-            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 3);
-            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 5);
-            AddStatRequirement(expert, StatType.Dexterity, 10);
-            AddPrerequisite(expert, beginner);
-
-            SkillDetailFormatter.BuildDetailLines(expert, true, Stats(dex: 0), _ => false, _lines);
-
-            AssertLine(_lines[0], "LP Cost", "5", StatPolarity.Neutral);
-            AssertLine(_lines[1], "Dexterity", "10", StatPolarity.Neutral);
-            AssertLine(_lines[2], "Requires", "Beginner Lockpicking", StatPolarity.Neutral);
-        }
-
-        // AC 12
-        [Test]
-        public void BuildDetailLines_NullPrerequisiteEntry_Skipped()
-        {
-            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 3);
-            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 5);
+            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 10);
+            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 15);
+            AddStatRequirement(expert, StatType.Dexterity, 30);
             AddPrerequisite(expert, null);
             AddPrerequisite(expert, beginner);
 
-            SkillDetailFormatter.BuildDetailLines(expert, false, Stats(), _ => true, _lines);
+            SkillDetailFormatter.BuildNeedLines(expert, false, Stats(dex: 30), _ => false, _lines);
 
             Assert.AreEqual(2, _lines.Count);
-            AssertLine(_lines[1], "Requires", "Beginner Lockpicking", StatPolarity.Positive);
+            AssertLine(_lines[0], "Dexterity 30", "met", StatPolarity.Positive);
+            AssertLine(_lines[1], "Beginner Lockpicking", "not learned", StatPolarity.Negative);
         }
 
-        // AC 12
         [Test]
-        public void BuildDetailLines_NullSkill_ClearsList()
+        public void NeedLines_Learned_AllMetInGrey()
+        {
+            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 10);
+            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 15);
+            AddStatRequirement(expert, StatType.Dexterity, 30);
+            AddPrerequisite(expert, beginner);
+
+            SkillDetailFormatter.BuildNeedLines(expert, true, Stats(dex: 0), _ => false, _lines);
+
+            AssertLine(_lines[0], "Dexterity 30", "met", StatPolarity.Muted);
+            AssertLine(_lines[1], "Beginner Lockpicking", "met", StatPolarity.Muted);
+        }
+
+        [Test]
+        public void NeedLines_NullDelegates_EmptyValues()
+        {
+            var beginner = CreateSkill("beginner_lockpicking", "Beginner Lockpicking", 10);
+            var expert = CreateSkill("expert_lockpicking", "Expert Lockpicking", 15);
+            AddStatRequirement(expert, StatType.Dexterity, 30);
+            AddPrerequisite(expert, beginner);
+
+            SkillDetailFormatter.BuildNeedLines(expert, false, null, null, _lines);
+
+            AssertLine(_lines[0], "Dexterity 30", "", StatPolarity.Neutral);
+            AssertLine(_lines[1], "Beginner Lockpicking", "", StatPolarity.Neutral);
+        }
+
+        [Test]
+        public void NeedLines_NoRequirement_OrNullSkill_Empty()
         {
             _lines.Add(new ItemStatLine("stale", "row"));
+            SkillDetailFormatter.BuildNeedLines(CreateSkill("smithing", "Smithing", 10), false, Stats(), _ => false, _lines);
+            Assert.AreEqual(0, _lines.Count);
 
-            SkillDetailFormatter.BuildDetailLines(null, false, Stats(), _ => false, _lines);
-
+            _lines.Add(new ItemStatLine("stale", "row"));
+            SkillDetailFormatter.BuildNeedLines(null, false, Stats(), _ => false, _lines);
             Assert.AreEqual(0, _lines.Count);
         }
 
-        // AC 12
         [Test]
-        public void BuildDetailLines_NullList_WarnsAndDoesNotThrow()
+        public void NeedLines_NullList_WarnsAndDoesNotThrow()
         {
             var skill = CreateSkill("s", "S", 1);
             LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("target list is null"));
 
-            Assert.DoesNotThrow(() => SkillDetailFormatter.BuildDetailLines(skill, false, Stats(), _ => false, null));
+            Assert.DoesNotThrow(() => SkillDetailFormatter.BuildNeedLines(skill, false, Stats(), _ => false, null));
         }
     }
 }

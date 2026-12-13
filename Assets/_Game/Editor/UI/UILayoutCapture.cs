@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEditor;
@@ -45,9 +46,10 @@ namespace Game.Editor
             { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/Column/FilterMenu" }, Flat = true } },
             { "Journal", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestListPanel/EmptyLine" }, Flat = true } },
             { "Glossary", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/GlossaryUI" }, Hidden = new[] { "Menus/GlossaryUI/GlossaryColumn/EmptyLine" }, Flat = true } },
-            { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" } } },
-            { "Skills", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/SkillsUI" } } },
-            { "Factions", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/FactionScreenUI" } } },
+            { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" }, Flat = true } },
+            { "Skills", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/SkillsUI" }, Flat = true } },
+            { "Factions", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/FactionScreenUI" }, Flat = true,
+                Hidden = new[] { FactionBlocks + "/HeadingTemplate", FactionBlocks + "/ParagraphTemplate" } } },
             { "Container", new ScreenDef { Roots = new[] { "ContainerUI" }, Flat = true } },
             { "Trade", new ScreenDef { Roots = new[] { "NPCTradeUI" }, Flat = true } },
             { "Give", new ScreenDef { Roots = new[] { "GiveItemUI" }, Hidden = new[] { "GiveItemUI/DetailCard/EmptyHint" }, Flat = true } },
@@ -170,6 +172,9 @@ namespace Game.Editor
             FillDialogue(root.transform);
             FillJournal(root.transform);
             FillGlossary(root.transform);
+            FillStats(root.transform);
+            FillSkills(root.transform);
+            FillFactions(root.transform);
             BuildFilterTabs(root.transform);
 
             ApplyScales(root.transform, textScale, hudScale);
@@ -236,6 +241,9 @@ namespace Game.Editor
         {
             foreach (var follower in root.GetComponentsInChildren<Game.UI.DetailCardFollowerUI>(false))
             {
+                // A card picked in the fill is still dirty: its first Place fits it at the stored setting (100 % in edit
+                // mode), so place first, then fit at the preview's size, then place the fitted card.
+                follower.Place();
                 FitCard(follower, follower.Card, "_minTop", "_maxBottom", textScale);
                 follower.Place();
             }
@@ -248,6 +256,7 @@ namespace Game.Editor
             FitDialogueList(root);
             TrimToasts(root);
             foreach (var page in root.GetComponentsInChildren<Game.UI.GlossaryPageUI>(false)) page.FitHeight();
+            foreach (var page in root.GetComponentsInChildren<Game.UI.FactionPageUI>(false)) page.FitHeight();
             // ScrollRect clamps in LateUpdate, which never runs here: a list taller than its viewport starts at the top.
             foreach (var scroll in root.GetComponentsInChildren<ScrollRect>(false)) scroll.verticalNormalizedPosition = 1f;
         }
@@ -704,6 +713,128 @@ namespace Game.Editor
             }
             if (picked == null) { Debug.LogWarning("[UILayoutCapture] Aldric Sorn not in the glossary catalog: no page"); return; }
             page.Show(picked, getFact, _ => true, null);
+        }
+
+        /// <summary>The strip as the tab manager leaves it with <paramref name="openTab"/> open (bone word over its bar).</summary>
+        private static void ShowOpenTab(Transform root, string openTab)
+        {
+            if (!(root.Find("Menus/TabBar") is Transform strip)) return;
+            foreach (var tab in strip.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+            {
+                bool isOpen = tab.name == openTab;
+                tab.interactable = !isOpen;
+                var bar = tab.transform.Find("ActiveBar");
+                if (bar != null) bar.gameObject.SetActive(isOpen);
+            }
+        }
+
+        private static Game.Factions.FactionSO _previewUnknownFaction;
+        private const string FactionBlocks = "Menus/FactionScreenUI/FactionPage/Body/Viewport/Content/Blocks";
+        private const string PreviewBow = "Assets/_Game/Data/Items/Weapons/Bow/Weapon_HuntingBow.asset";
+        private const string PreviewSkillCatalog = "Assets/_Game/Data/Skills/SkillCatalog.asset";
+        private const string PreviewFactionCatalog = "Assets/_Game/Data/Factions/FactionCatalog.asset";
+
+        /// <summary>Stats (18B): a sample hero, Dexterity picked (mockup b-compare-6).</summary>
+        private static void FillStats(Transform root)
+        {
+            var stats = root.GetComponentInChildren<Game.UI.CharacterStatsUI>(false);
+            if (stats == null) return;
+            ShowOpenTab(root, "TabButton_CharacterStats");
+            var s = new Game.UI.StatsSnapshot
+            {
+                level = 4, xp = 1240, xpNext = 1500, learningPoints = 12, health = 96, maxHealth = 120, stamina = 80,
+                maxStamina = 100, staminaPerEndurance = 5f, defense = new Game.Combat.DamageDefense(slash: 16, blunt: 18, pierce: 16),
+            };
+            void Stat(Game.Player.StatType stat, int trained, int gear) { s.trained[stat] = trained; s.fromEquipment[stat] = gear; }
+            Stat(Game.Player.StatType.Strength, 20, 4);
+            Stat(Game.Player.StatType.Dexterity, 18, 0);
+            Stat(Game.Player.StatType.Endurance, 19, 1);
+            Stat(Game.Player.StatType.Intelligence, 12, 0);
+            var catalog = AssetDatabase.LoadAssetAtPath<Game.Progression.SkillCatalogSO>(PreviewSkillCatalog);
+            if (catalog != null) s.skills = catalog.skills;
+            s.hasSkill = id => id == "beginner_lockpicking";
+            var bow = AssetDatabase.LoadAssetAtPath<Game.Inventory.ItemSO>(PreviewBow);
+            if (bow != null) s.items.Add(bow);
+            var factions = AssetDatabase.LoadAssetAtPath<Game.Factions.FactionCatalogSO>(PreviewFactionCatalog);
+            var company = factions != null ? factions.Factions.FirstOrDefault(f => f != null && f.factionName == "Company") : null;
+            if (company != null) s.factionLines.Add((company, "Company — Runner"));
+            stats.Paint(s);
+            stats.Select(Game.Player.StatType.Dexterity);
+        }
+
+        /// <summary>Skills (19A): Beginner Lockpicking learned, DEX 18, 12 LP, Expert Lockpicking picked.</summary>
+        private static void FillSkills(Transform root)
+        {
+            var skills = root.GetComponentInChildren<Game.UI.SkillsUI>(false);
+            var catalog = AssetDatabase.LoadAssetAtPath<Game.Progression.SkillCatalogSO>(PreviewSkillCatalog);
+            if (skills == null || catalog == null) return;
+            ShowOpenTab(root, "TabButton_Skills");
+            skills.Paint(catalog.skills, id => id == "beginner_lockpicking",
+                stat => stat == Game.Player.StatType.Dexterity ? 18 : 12, 12);
+            var expert = catalog.skills.FirstOrDefault(k => k != null && k.skillId == "expert_lockpicking");
+            if (expert != null) skills.Select(expert);
+        }
+
+        /// <summary>Factions (20B): Company member, Brann's Crew shunning the Company runner (picked), the rest as listed.</summary>
+        private static void FillFactions(Transform root)
+        {
+            var screen = root.GetComponentInChildren<Game.UI.FactionScreenUI>(false);
+            var catalog = AssetDatabase.LoadAssetAtPath<Game.Factions.FactionCatalogSO>(PreviewFactionCatalog);
+            if (screen == null || catalog == null) return;
+            ShowOpenTab(root, "TabButton_Factions");
+            var cards = new List<Game.UI.FactionCardModel>();
+            Game.UI.FactionCardModel picked = null;
+            foreach (var faction in catalog.Factions)
+            {
+                if (faction == null) continue;
+                var card = new Game.UI.FactionCardModel { faction = faction };
+                switch (faction.factionName)
+                {
+                    case "Company":
+                        Discover(card, Game.Factions.FactionStanding.Member);
+                        card.rankLines.Add("Member — Runner");
+                        card.rankLines.Add("Ranks held: Runner");
+                        break;
+                    case "Brann's Crew":
+                        Discover(card, Game.Factions.FactionStanding.Shunned);
+                        card.shunnedBlocks.Add(new Game.UI.ShunnedBlock("They shun members of Company.", "Leaving Company lifts it."));
+                        foreach (var entry in faction.Lore)
+                            if (entry != null) card.lore.Add(new Game.UI.LoreLine(entry.title, entry.text));
+                        picked = card;
+                        break;
+                    case "Bandits":
+                        Discover(card, Game.Factions.FactionStanding.Hostile);
+                        break;
+                    default:
+                        card.name = Game.UI.FactionScreenModel.UNDISCOVERED_NAME;
+                        break;
+                }
+                cards.Add(card);
+            }
+            // The catalog holds no undiscovered faction today: a stand-in shows the greyed "? ? ?" row.
+            // A domain reload drops the static but not the HideAndDontSave object: find it again before making one.
+            if (_previewUnknownFaction == null)
+                _previewUnknownFaction = Resources.FindObjectsOfTypeAll<Game.Factions.FactionSO>()
+                    .FirstOrDefault(f => f.name == "PreviewUndiscovered");
+            if (_previewUnknownFaction == null)
+            {
+                _previewUnknownFaction = ScriptableObject.CreateInstance<Game.Factions.FactionSO>();
+                _previewUnknownFaction.name = "PreviewUndiscovered";
+                _previewUnknownFaction.hideFlags = HideFlags.HideAndDontSave;
+            }
+            cards.Add(new Game.UI.FactionCardModel
+                { faction = _previewUnknownFaction, name = Game.UI.FactionScreenModel.UNDISCOVERED_NAME });
+            screen.Paint(cards);
+            if (picked != null) screen.Select(picked.faction);
+
+            void Discover(Game.UI.FactionCardModel card, Game.Factions.FactionStanding standing)
+            {
+                card.discovered = true;
+                card.name = Game.UI.FactionScreenModel.NameOf(card.faction);
+                card.emblem = card.faction.Emblem;
+                card.standing = standing;
+                card.standingLabel = Game.UI.FactionScreenModel.StandingLabel(standing);
+            }
         }
 
         private static void SetText(SerializedObject so, string field, string value)

@@ -31,9 +31,10 @@ namespace Game.Editor
         public static readonly string[] RowPrefabs =
         {
             "Inventory/InventoryRow.prefab", "Inventory/InventoryFilterTab.prefab", "Cooking/CookingRecipeRow.prefab",
-            "Dialogue/TopicButtonPrefab.prefab", "Factions/FactionRow.prefab", "Items/ItemStatRow.prefab",
-            "QuestLog/QuestLogButton.prefab", "SaveSlotEntry.prefab", "Skills/SkillSlot.prefab",
+            "Dialogue/TopicButtonPrefab.prefab", "Items/ItemStatRow.prefab",
+            "QuestLog/QuestLogButton.prefab", "SaveSlotEntry.prefab",
             "Glossary/GlossaryRow.prefab", "Glossary/GlossaryHeading.prefab", "Glossary/GlossaryQuestLink.prefab",
+            "Stats/StatsRow.prefab", "Skills/SkillRow.prefab", "Factions/FactionRow.prefab",
         };
 
         /// <summary>
@@ -42,7 +43,7 @@ namespace Game.Editor
         /// </summary>
         public static readonly Dictionary<string, string> OverflowPanels = new()
         {
-            { "Stats/CharacterStatsUI.prefab", "Panel_BG" },
+            // None today: the hub tabs scroll their own lists (spec-stats-skills-factions-slate-and-bone).
         };
 
         private static void MakePanelScroll(Transform root, string panelPath, List<string> changes)

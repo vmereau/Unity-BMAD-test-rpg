@@ -14,6 +14,8 @@ namespace Game.Progression
     {
         [SerializeField] private string _skillId;
         [SerializeField] private string _displayName;
+        [Tooltip("Skill line the Skills tab groups it under (Thievery, Crafting…). Display only; blank → \"Other\".")]
+        [SerializeField] private string _line;
         [TextArea] [SerializeField] private string _description;
         [TextArea] [SerializeField] private string _effectDescription;
         [Min(1)] [SerializeField] private int _lpCost = 1;
@@ -22,6 +24,7 @@ namespace Game.Progression
 
         public string skillId => _skillId;
         public string displayName => _displayName;
+        public string line => _line;
         public string description => _description;
         public string effectDescription => _effectDescription;
         public int lpCost => _lpCost;

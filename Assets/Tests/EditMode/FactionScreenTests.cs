@@ -90,8 +90,15 @@ namespace Tests.EditMode
 
         private FactionCardModel Card(FactionSO f) => FactionScreenModel.BuildCard(_state, f);
 
+        private static string PageText(FactionCardModel card)
+        {
+            var blocks = new List<FactionPageBlock>();
+            FactionScreenModel.PageBlocks(card, blocks);
+            return string.Join("\n", blocks.SelectMany(b => new[] { b.heading, b.text }).Where(s => !string.IsNullOrEmpty(s)));
+        }
+
         private static string AllText(FactionCardModel card) =>
-            string.Join("\n", new[] { card.name, card.standingLabel, FactionScreenModel.DetailsText(card) }
+            string.Join("\n", new[] { card.name, card.standingLabel, PageText(card) }
                 .Where(s => !string.IsNullOrEmpty(s)));
 
         private void Join(FactionSO f, string rankId = null) => Assert.IsTrue(_state.TryJoin(f, rankId, out var r), r);
@@ -119,7 +126,7 @@ namespace Tests.EditMode
             Assert.IsEmpty(card.rankLines);
             Assert.IsEmpty(card.shunnedBlocks);
             Assert.IsEmpty(card.lore);
-            Assert.AreEqual(FactionScreenModel.UNDISCOVERED_DETAILS, FactionScreenModel.DetailsText(card));
+            Assert.AreEqual(FactionScreenModel.UNDISCOVERED_DETAILS, PageText(card));
             StringAssert.DoesNotContain("Gang", AllText(card));
         }
 
@@ -162,7 +169,7 @@ namespace Tests.EditMode
             CollectionAssert.AreEqual(new[] { "Charter", "Founding" }, Card(_company).lore.Select(l => l.title).ToArray());
             _trueFacts.Add(_loreFact);
             CollectionAssert.AreEqual(new[] { "Charter", "Ledger", "Founding" }, Card(_company).lore.Select(l => l.title).ToArray());
-            StringAssert.Contains("<b>Ledger</b>\nEvery crate is counted.", FactionScreenModel.DetailsText(Card(_company)).Replace("\r", ""));
+            StringAssert.Contains("Ledger\nEvery crate is counted.", PageText(Card(_company)).Replace("\r", ""));
         }
 
         [Test]
@@ -374,6 +381,55 @@ namespace Tests.EditMode
             Assert.AreEqual("Pay the fine (50g).", card.shunnedBlocks.Single().fix);
             StringAssert.DoesNotContain("Faction_company", AllText(card));
             StringAssert.DoesNotContain("NPC_Warden", AllText(card));
+        }
+
+        // ── Page blocks (spec-stats-skills-factions-slate-and-bone, UX pick 20B) ──
+
+        [Test]
+        public void PageBlocks_RankLines_ThenShunnedBlocks_ThenLoreUnderItsTitle()
+        {
+            _companyGang.bShunsAMembers = new FactSwitch(true);
+            _trueFacts.Add(_revealFact);
+            Join(_company, "r2");
+            var blocks = new List<FactionPageBlock>();
+            FactionScreenModel.PageBlocks(Card(_company), blocks);
+            Assert.IsNull(blocks[0].heading);
+            Assert.AreEqual("Member — Title_r2\nRanks held: Title_r1, Title_r2", blocks[0].text.Replace("\r", ""));
+            Assert.AreEqual(new[] { "Charter", "Founding" }, blocks.Skip(1).Select(b => b.heading).ToArray());
+            Assert.IsFalse(blocks.Any(b => b.danger));
+
+            FactionScreenModel.PageBlocks(Card(_gang), blocks);
+            var shunned = blocks.Single(b => b.danger);
+            Assert.AreEqual(FactionScreenModel.SHUNNED_HEADING, shunned.heading);
+            Assert.AreEqual("They shun members of Company.\nLeaving Company lifts it.", shunned.text.Replace("\r", ""));
+        }
+
+        [Test]
+        public void PageBlocks_Order_IsRankLines_ShunnedBlocks_ThenLore()
+        {
+            var card = new FactionCardModel { discovered = true };
+            card.rankLines.Add("Member — Runner");
+            card.shunnedBlocks.Add(new ShunnedBlock("Cause.", "Fix."));
+            card.lore.Add(new LoreLine("Title", "Text."));
+            card.lore.Add(new LoreLine(null, "Untitled."));
+            var blocks = new List<FactionPageBlock>();
+            FactionScreenModel.PageBlocks(card, blocks);
+
+            Assert.AreEqual(new string[] { null, FactionScreenModel.SHUNNED_HEADING, "Title", null },
+                blocks.Select(b => b.heading).ToArray());
+            Assert.AreEqual(new[] { false, true, false, false }, blocks.Select(b => b.danger).ToArray());
+            Assert.AreEqual("Cause.\nFix.", blocks[1].text.Replace("\r", ""));
+            Assert.AreEqual("Untitled.", blocks[3].text);
+        }
+
+        [Test]
+        public void IsDanger_OnlyHostileAndShunned()
+        {
+            Assert.IsTrue(FactionScreenModel.IsDanger(FactionStanding.Hostile));
+            Assert.IsTrue(FactionScreenModel.IsDanger(FactionStanding.Shunned));
+            Assert.IsFalse(FactionScreenModel.IsDanger(FactionStanding.Neutral));
+            Assert.IsFalse(FactionScreenModel.IsDanger(FactionStanding.Member));
+            Assert.IsFalse(FactionScreenModel.IsDanger(FactionStanding.FormerMember));
         }
 
         // ── Stats line ──────────────────────────────────────────────────────────

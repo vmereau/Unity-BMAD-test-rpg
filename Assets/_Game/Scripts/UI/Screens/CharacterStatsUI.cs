@@ -1,41 +1,42 @@
-using System.Collections.Generic;
+using System;
 using Game.Combat;
 using Game.Core;
 using Game.Factions;
+using Game.Inventory;
 using Game.Player;
 using Game.Progression;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Game.UI
 {
+    /// <summary>
+    /// The Stats tab (P; spec-stats-skills-factions-slate-and-bone, UX pick 18B): PROGRESSION / VITALS / ATTRIBUTES /
+    /// FACTIONS as name–value rows under small headings in the slate column. An attribute row is pickable: the card beside
+    /// it shows what the attribute does, Trained / From equipment / Total, and what asks for it. A rank row opens the
+    /// Factions tab on that faction. Rules: <see cref="StatsScreenModel"/>.
+    /// </summary>
     public class CharacterStatsUI : MonoBehaviour, IScreenPanel
     {
         private const string TAG = "[UI]";
 
-        // TMP Labels — wire in Inspector
-        [SerializeField] private TMP_Text _levelLabel;
-        [SerializeField] private TMP_Text _xpLabel;
-        [SerializeField] private TMP_Text _lpLabel;
-        [SerializeField] private TMP_Text _healthLabel;
-        [SerializeField] private TMP_Text _staminaLabel;
-        [SerializeField] private TMP_Text _strengthLabel;
-        [SerializeField] private TMP_Text _dexterityLabel;
-        [SerializeField] private TMP_Text _enduranceLabel;
-        [SerializeField] private TMP_Text _intelligenceLabel;
-        [SerializeField] private TMP_Text _defenseLabel;
-
         // Config SO
         [SerializeField] private ProgressionConfigSO _progressionConfig;
 
-        // Cross-system MonoBehaviour refs (prototype: no event channel exposes all needed values)
+        // Cross-system MonoBehaviour refs (prototype: no event channel exposes all needed values).
+        // Wired as Player.prefab overrides on the nested UICanvas.
         [SerializeField] private LevelSystem _levelSystem;
         [SerializeField] private LearningPointSystem _lpSystem;
         [SerializeField] private XPSystem _xpSystem;
         [SerializeField] private PlayerHealth _playerHealth;
         [SerializeField] private StaminaSystem _staminaSystem;
         [SerializeField] private PlayerStats _playerStats;
+        [Tooltip("Optional: taken from the PlayerStats object when empty. Carried weapons for \"Asked for by\".")]
+        [SerializeField] private InventorySystem _inventory;
+        [Tooltip("Optional: taken from the PlayerStats object when empty. Worn weapons for \"Asked for by\" (equipping takes an item out of the inventory).")]
+        [SerializeField] private EquipmentSystem _equipment;
+        [Tooltip("Optional: taken from the PlayerStats object when empty. Learned skills drop out of \"Asked for by\".")]
+        [SerializeField] private PlayerSkills _playerSkills;
+        [SerializeField] private SkillCatalogSO _skillCatalog;
 
         // Event SOs
         [SerializeField] private GameEventSO_Int _onLevelUp;
@@ -44,180 +45,250 @@ namespace Game.UI
         [SerializeField] private GameEventSO_Float _onPlayerStaminaChanged; // ratio — used as trigger only
         [SerializeField] private GameEventSO_Void _onStatsChanged;
         [SerializeField] private GameEventSO_Int _onXPGained;
-
-        [Header("Faction rank lines (spec-faction-6-faction-screen-and-stats-line, optional)")]
-        [Tooltip("Parent of the rank lines (one per membership); hidden when unaligned.")]
-        [SerializeField] private RectTransform _factionLinesRoot;
-        [Tooltip("Inactive line template under the root: a Button with a TMP_Text child. Cloned per membership.")]
-        [SerializeField] private Button _factionLineTemplate;
-        [Tooltip("Opens the Factions tab when a line is clicked.")]
-        [SerializeField] private UIScreenManager _screenManager;
         [SerializeField] private GameEventSO_Faction _onPlayerFactionChanged;
-        [Tooltip("OnLoadFinished: Restore raises no faction event.")]
+        [Tooltip("OnLoadFinished: a load restores every stat without raising their events.")]
         [SerializeField] private GameEventSO_Void _onLoadFinished;
 
-        private readonly List<Button> _factionLines = new();
-        private bool _factionLinesUsable;
+        [Header("Column and card (built by HubTabsSlateLayoutBuilder)")]
+        [Tooltip("Opens the Factions tab when a rank row is clicked.")]
+        [SerializeField] private UIScreenManager _screenManager;
+        [SerializeField] private Transform _contentRoot;
+        [SerializeField] private HubListRowUI _rowPrefab;
+        [SerializeField] private GameObject _headingPrefab;
+        [SerializeField] private RectTransform _listViewport;
+        [SerializeField] private HubCardUI _card;
+        [SerializeField] private DetailCardFollowerUI _cardFollower;
+        [SerializeField] private UiTextScaleGroup _textScaleGroup;
+
+        private HubListPool _pool;
+        private StatType? _selected;
+        private StatsSnapshot _snapshot;
+        private bool _refreshPending;
+        private bool _vitalsPending;
+        private HubListRowUI _healthRow, _staminaRow;
         private bool _warnedNoFactionState;
+        private Action<HubListRowUI> _onPick;
+        private readonly HubCardContent _cardContent = new();
 
         private void Awake()
         {
-            bool missingRequired = _levelLabel == null || _xpLabel == null || _lpLabel == null ||
-                                   _healthLabel == null || _staminaLabel == null ||
-                                   _strengthLabel == null || _dexterityLabel == null ||
-                                   _enduranceLabel == null || _intelligenceLabel == null ||
-                                   _defenseLabel == null || _progressionConfig == null ||
-                                   _levelSystem == null || _lpSystem == null || _xpSystem == null ||
-                                   _playerHealth == null || _staminaSystem == null || _playerStats == null;
-
+            bool missingRequired = _progressionConfig == null || _levelSystem == null || _lpSystem == null ||
+                                   _xpSystem == null || _playerHealth == null || _staminaSystem == null ||
+                                   _playerStats == null;
             if (missingRequired)
             {
                 GameLog.Error(TAG, "CharacterStatsUI: missing required reference — disabled");
                 enabled = false;
                 return;
             }
-
-            if (_onLevelUp == null)            GameLog.Warn(TAG, "CharacterStatsUI: _onLevelUp not assigned — level updates won't be live");
-            if (_onLPChanged == null)           GameLog.Warn(TAG, "CharacterStatsUI: _onLPChanged not assigned — LP updates won't be live");
-            if (_onPlayerHealthChanged == null) GameLog.Warn(TAG, "CharacterStatsUI: _onPlayerHealthChanged not assigned — HP updates won't be live");
-            if (_onPlayerStaminaChanged == null) GameLog.Warn(TAG, "CharacterStatsUI: _onPlayerStaminaChanged not assigned — stamina updates won't be live");
-            if (_onStatsChanged == null)        GameLog.Warn(TAG, "CharacterStatsUI: _onStatsChanged not assigned — stat updates won't be live");
-            if (_onXPGained == null)            GameLog.Warn(TAG, "CharacterStatsUI: _onXPGained not assigned — XP updates won't be live");
-
-            _factionLinesUsable = _factionLinesRoot != null && _factionLineTemplate != null
-                                  && _factionLineTemplate.GetComponentInChildren<TMP_Text>(true) != null;
-            if (!_factionLinesUsable)
-                GameLog.Warn(TAG, "CharacterStatsUI: faction line root / template (Button + TMP_Text) not assigned — no rank lines");
-            else
-                _factionLineTemplate.gameObject.SetActive(false);
-            if (_factionLinesUsable && _screenManager == null)
-                GameLog.Warn(TAG, "CharacterStatsUI: _screenManager not assigned — rank lines won't open the Factions tab");
+            if (_inventory == null) _inventory = _playerStats.GetComponent<InventorySystem>();
+            if (_equipment == null) _equipment = _playerStats.GetComponent<EquipmentSystem>();
+            if (_playerSkills == null) _playerSkills = _playerStats.GetComponent<PlayerSkills>();
+            if (_contentRoot == null || _rowPrefab == null)
+                GameLog.Warn(TAG, "CharacterStatsUI: _contentRoot / _rowPrefab not assigned — no rows");
+            if (_card == null || _cardFollower == null)
+                GameLog.Warn(TAG, "CharacterStatsUI: _card / _cardFollower not assigned — no attribute card");
+            if (_skillCatalog == null)
+                GameLog.Warn(TAG, "CharacterStatsUI: _skillCatalog not assigned — no skills in \"Asked for by\"");
+            if (_onStatsChanged == null) GameLog.Warn(TAG, "CharacterStatsUI: _onStatsChanged not assigned — stat updates won't be live");
         }
 
         private void OnEnable()
         {
-            _onLevelUp?.AddListener(HandleLevelUp);
-            _onLPChanged?.AddListener(HandleLPChanged);
-            _onPlayerHealthChanged?.AddListener(HandleHealthChanged);
-            _onPlayerStaminaChanged?.AddListener(HandleStaminaChanged);
-            _onStatsChanged?.AddListener(HandleStatsChanged);
-            _onXPGained?.AddListener(HandleXPGained);
+            _onLevelUp?.AddListener(HandleIntChanged);
+            _onLPChanged?.AddListener(HandleIntChanged);
+            _onPlayerHealthChanged?.AddListener(HandleFloatChanged);
+            _onPlayerStaminaChanged?.AddListener(HandleFloatChanged);
+            _onStatsChanged?.AddListener(HandleBoolChanged);
+            _onXPGained?.AddListener(HandleIntChanged);
             _onPlayerFactionChanged?.AddListener(HandleFactionChanged);
-            _onLoadFinished?.AddListener(HandleLoadFinished);
+            _onLoadFinished?.AddListener(HandleBoolChanged);
             Refresh();
         }
 
         private void OnDisable()
         {
-            _onLevelUp?.RemoveListener(HandleLevelUp);
-            _onLPChanged?.RemoveListener(HandleLPChanged);
-            _onPlayerHealthChanged?.RemoveListener(HandleHealthChanged);
-            _onPlayerStaminaChanged?.RemoveListener(HandleStaminaChanged);
-            _onStatsChanged?.RemoveListener(HandleStatsChanged);
-            _onXPGained?.RemoveListener(HandleXPGained);
+            _onLevelUp?.RemoveListener(HandleIntChanged);
+            _onLPChanged?.RemoveListener(HandleIntChanged);
+            _onPlayerHealthChanged?.RemoveListener(HandleFloatChanged);
+            _onPlayerStaminaChanged?.RemoveListener(HandleFloatChanged);
+            _onStatsChanged?.RemoveListener(HandleBoolChanged);
+            _onXPGained?.RemoveListener(HandleIntChanged);
             _onPlayerFactionChanged?.RemoveListener(HandleFactionChanged);
-            _onLoadFinished?.RemoveListener(HandleLoadFinished);
+            _onLoadFinished?.RemoveListener(HandleBoolChanged);
+            _refreshPending = false;
+            _vitalsPending = false;
         }
 
-        // IScreenPanel
+        // IScreenPanel — the cursor is handled by UIScreenManager; OnEnable already refreshes.
         public void OnScreenOpen()  => GameLog.Info(TAG, "Character Stats opened");
         public void OnScreenClose() => GameLog.Info(TAG, "Character Stats closed");
 
-        // Event handlers
-        private void HandleLevelUp(int _)        { RefreshLevel(); RefreshXP(); }
-        private void HandleLPChanged(int _)       => RefreshLP();
-        private void HandleHealthChanged(float _) => RefreshHealth();
-        private void HandleStaminaChanged(float _) => RefreshStamina();
-        private void HandleStatsChanged(bool _)   => RefreshStats();
-        private void HandleXPGained(int _)        => RefreshXP();
-        private void HandleFactionChanged(FactionSO _) => RefreshFactionLines();
-        // A load restores every stat without raising their events: re-read all of it.
-        private void HandleLoadFinished(bool _)   => Refresh();
+        // Several stat events can fire in one frame (a level-up raises level, XP and LP): repaint once.
+        private void HandleIntChanged(int _) => _refreshPending = true;
+        // Health / stamina change every frame during regen or a sprint: only their two values are rewritten.
+        private void HandleFloatChanged(float _) => _vitalsPending = true;
+        private void HandleBoolChanged(bool _) => _refreshPending = true;
+        private void HandleFactionChanged(FactionSO _) => _refreshPending = true;
+
+        private void LateUpdate()
+        {
+            if (_refreshPending) Refresh();
+            else if (_vitalsPending) RefreshVitals();
+        }
+
+        private void RefreshVitals()
+        {
+            _vitalsPending = false;
+            if (!enabled) return;
+            if (_healthRow == null || _staminaRow == null) { Refresh(); return; }
+            _healthRow.SetValue(StatsScreenModel.Pair(_playerHealth.CurrentHealth, _playerHealth.MaxHealth));
+            _staminaRow.SetValue(StatsScreenModel.Pair(_staminaSystem.CurrentStamina, _staminaSystem.MaxStamina));
+        }
 
         private void Refresh()
         {
-            RefreshLevel();
-            RefreshXP();
-            RefreshLP();
-            RefreshHealth();
-            RefreshStamina();
-            RefreshStats();
-            RefreshFactionLines();
+            _refreshPending = false;
+            _vitalsPending = false;
+            if (!enabled) return;
+            Paint(Snapshot());
+            // Place the card now: the follower's own LateUpdate may already have run this frame (no execution order).
+            if (_cardFollower != null) _cardFollower.Place();
         }
 
-        /// <summary>One "{faction} — {rank title}" line per membership; the root is hidden when unaligned.</summary>
-        private void RefreshFactionLines()
+        /// <summary>Reads the player's systems into one snapshot.</summary>
+        private StatsSnapshot Snapshot()
         {
-            if (!_factionLinesUsable) return;
+            var s = new StatsSnapshot();
+            s.level = _levelSystem.CurrentLevel;
+            s.xp = _xpSystem.CurrentXP;
+            int index = s.level - 1;
+            var thresholds = _progressionConfig.xpPerLevel;
+            s.xpNext = s.level >= _levelSystem.MaxLevel || thresholds == null || index < 0 || index >= thresholds.Length
+                ? null : thresholds[index];
+            s.learningPoints = _lpSystem.CurrentLP;
+            s.health = _playerHealth.CurrentHealth;
+            s.maxHealth = _playerHealth.MaxHealth;
+            s.stamina = _staminaSystem.CurrentStamina;
+            s.maxStamina = _staminaSystem.MaxStamina;
+            foreach (var stat in StatsScreenModel.Attributes)
+            {
+                if (stat == StatType.Defense) continue;
+                int trained = _playerStats.GetBaseStat(stat);
+                s.trained[stat] = trained;
+                s.fromEquipment[stat] = _playerStats.GetStat(stat) - trained;
+            }
+            s.defense = _playerStats.Defense;
+            s.staminaPerEndurance = _progressionConfig.staminaPerEndurance;
+
             var state = WorldStateManager.Instance != null ? WorldStateManager.Instance.Factions : null;
             if (state?.Catalog == null && !_warnedNoFactionState)
             {
                 _warnedNoFactionState = true;
-                GameLog.Warn(TAG, "CharacterStatsUI: no WorldStateManager or faction catalog — no rank lines");
+                GameLog.Warn(TAG, "CharacterStatsUI: no WorldStateManager or faction catalog — no rank rows");
             }
-            var lines = FactionScreenModel.StatsLines(state);
+            s.factionLines.AddRange(FactionScreenModel.StatsLines(state));
 
-            while (_factionLines.Count < lines.Count)
+            if (_skillCatalog != null) s.skills = _skillCatalog.skills;
+            if (_playerSkills != null) s.hasSkill = _playerSkills.HasSkill;
+            if (_inventory != null)
+                foreach (var slot in _inventory.Items)
+                    if (slot.Item != null) s.items.Add(slot.Item);
+            if (_equipment != null)
+                foreach (var worn in _equipment.Equipped.Values)
+                    if (worn != null) s.items.Add(worn);
+            return s;
+        }
+
+        /// <summary>Fills the column and the card from <paramref name="s"/>; public for the editor layout preview.</summary>
+        public void Paint(StatsSnapshot s)
+        {
+            if (s == null) return;
+            _snapshot = s;
+            _onPick ??= HandlePick;
+            _pool ??= new HubListPool(_contentRoot, _headingPrefab, _rowPrefab);
+            if (!_pool.IsUsable) return;
+
+            Color name = UiSlate.TextSecond, value = UiSlate.Bone;
+            _pool.Begin();
+            _pool.Heading(StatsScreenModel.HEADING_PROGRESSION);
+            Line(StatsScreenModel.ROW_LEVEL, StatsScreenModel.Number(s.level));
+            Line(StatsScreenModel.ROW_EXPERIENCE, StatsScreenModel.Experience(s.xp, s.xpNext));
+            Line(StatsScreenModel.ROW_LEARNING_POINTS, StatsScreenModel.Number(s.learningPoints));
+            _pool.Heading(StatsScreenModel.HEADING_VITALS);
+            _healthRow = Line(StatsScreenModel.ROW_HEALTH, StatsScreenModel.Pair(s.health, s.maxHealth));
+            _staminaRow = Line(StatsScreenModel.ROW_STAMINA, StatsScreenModel.Pair(s.stamina, s.maxStamina));
+            _pool.Heading(StatsScreenModel.HEADING_ATTRIBUTES);
+            foreach (var stat in StatsScreenModel.Attributes)
+                _pool.Row()?.Bind(stat, SkillDetailFormatter.GetStatLabel(stat),
+                    StatsScreenModel.Number(StatsScreenModel.Total(s, stat)), name, value, _onPick);
+            if (s.factionLines.Count > 0)
             {
-                var line = Instantiate(_factionLineTemplate, _factionLinesRoot);
-                line.onClick.RemoveAllListeners(); // runtime listeners only: keep the template free of Inspector (persistent) listeners
-                _factionLines.Add(line);
+                _pool.Heading(StatsScreenModel.HEADING_FACTIONS);
+                foreach (var (faction, text) in s.factionLines)
+                    _pool.Row()?.Bind(faction, text, null, UiSlate.Bone, value, _onPick);
             }
+            _pool.End();
+            if (_pool.MadeNew && _textScaleGroup != null) _textScaleGroup.Refresh();
 
-            for (int i = 0; i < _factionLines.Count; i++)
+            _selected ??= StatType.Strength;
+            ApplySelection();
+
+            HubListRowUI Line(string label, string text)
             {
-                var line = _factionLines[i];
-                bool used = i < lines.Count;
-                line.gameObject.SetActive(used);
-                if (!used) continue;
-                var faction = lines[i].faction;
-                line.GetComponentInChildren<TMP_Text>(true).SetText(lines[i].text);
-                line.onClick.RemoveAllListeners();
-                line.onClick.AddListener(() => HandleFactionLineClicked(faction));
+                var row = _pool.Row();
+                return row != null && row.Bind(null, label, text, name, value, null) ? row : null;
             }
-            _factionLinesRoot.gameObject.SetActive(lines.Count > 0);
         }
 
-        private void HandleFactionLineClicked(FactionSO faction)
+        /// <summary>Picks the attribute <paramref name="stat"/> (kept for the next open).</summary>
+        public void Select(StatType stat)
         {
-            if (_screenManager != null) _screenManager.OpenFactions(faction);
+            _selected = stat;
+            if (_snapshot != null) ApplySelection();
         }
 
-        private void RefreshLevel()
+        private void HandlePick(HubListRowUI row)
         {
-            _levelLabel.SetText($"Level: {_levelSystem.CurrentLevel}");
+            if (row == null) return;
+            if (row.Key is StatType stat) Select(stat);
+            else if (row.Key is FactionSO faction && _screenManager != null) _screenManager.OpenFactions(faction);
         }
 
-        private void RefreshXP()
+        private void ApplySelection()
         {
-            int lvl = _levelSystem.CurrentLevel;
-            int max = _levelSystem.MaxLevel;
-            string threshold = lvl >= max ? "MAX" : _progressionConfig.xpPerLevel[lvl - 1].ToString();
-            _xpLabel.SetText($"XP: {_xpSystem.CurrentXP} / {threshold}");
-        }
+            HubListRowUI picked = null;
+            foreach (var row in _pool.Rows)
+            {
+                bool isPicked = row.Key is StatType stat && stat == _selected;
+                row.SetSelected(isPicked);
+                if (isPicked) picked = row;
+            }
+            if (_card == null) return;
+            if (picked == null || !_selected.HasValue)
+            {
+                _card.Hide();
+                if (_cardFollower != null) _cardFollower.Clear();
+                return;
+            }
 
-        private void RefreshLP()
-        {
-            _lpLabel.SetText($"Learning Points: {_lpSystem.CurrentLP}");
-        }
-
-        private void RefreshHealth()
-        {
-            _healthLabel.SetText($"HP: {_playerHealth.CurrentHealth:F0} / {_playerHealth.MaxHealth:F0}");
-        }
-
-        private void RefreshStamina()
-        {
-            _staminaLabel.SetText($"STA: {_staminaSystem.CurrentStamina:F0} / {_staminaSystem.MaxStamina:F0}");
-        }
-
-        private void RefreshStats()
-        {
-            _strengthLabel.SetText($"STR: {_playerStats.Strength}");
-            _dexterityLabel.SetText($"DEX: {_playerStats.Dexterity}");
-            _enduranceLabel.SetText($"END: {_playerStats.Endurance}");
-            _intelligenceLabel.SetText($"INT: {_playerStats.Intelligence}");
-            _defenseLabel.SetText(FormatDefense(_playerStats.Defense));
+            var model = StatsScreenModel.Card(_snapshot, _selected.Value);
+            _cardContent.title = model.title;
+            _cardContent.subLine = null;
+            _cardContent.italic = model.does;
+            _cardContent.body = null;
+            _cardContent.lines.Clear();
+            _cardContent.lines.AddRange(model.values);
+            _cardContent.sectionHeading = StatsScreenModel.HEADING_ASKED_FOR;
+            _cardContent.sectionLines.Clear();
+            _cardContent.sectionLines.AddRange(model.askedFor);
+            _cardContent.sectionEmpty = StatsScreenModel.NOTHING_ASKS;
+            _card.Show(_cardContent);
+            if (_cardFollower != null)
+            {
+                _cardFollower.Follow(picked.Rect, _listViewport);
+                _cardFollower.MarkLayoutDirty();
+            }
         }
 
         /// <summary>Defence per damage type on one line: <c>DEF: S8 B8 P8</c> (Slash / Blunt / Pierce — spec-damage-type-defense).</summary>

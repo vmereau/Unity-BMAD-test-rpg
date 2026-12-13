@@ -1,15 +1,15 @@
+using System;
 using System.Collections.Generic;
 using Game.Core;
 using Game.Factions;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Game.UI
 {
     /// <summary>
-    /// Factions tab (spec-faction-6-faction-screen-and-stats-line): one list row per catalog faction on the left, the
-    /// selected card's details on the right. Cards come from <see cref="FactionScreenModel"/>, read live from
+    /// The Factions tab (O; spec-stats-skills-factions-slate-and-bone, UX pick 20B): one row per catalog faction in the
+    /// slate column (emblem well, name, standing word — Shunned / Hostile in danger; undiscovered "? ? ?" greyed), the
+    /// picked one as a page on the right. Cards come from <see cref="FactionScreenModel"/>, read live from
     /// <c>WorldStateManager.Factions</c>. Refreshes on open and, while open, on faction changes, any fact change (reveal /
     /// lore / relation facts) and a finished load (Restore raises nothing), coalesced to once per frame.
     /// </summary>
@@ -17,18 +17,11 @@ namespace Game.UI
     {
         private const string TAG = "[FactionScreenUI]";
 
-        [Header("List")]
+        [Header("Column and page (built by HubTabsSlateLayoutBuilder)")]
         [SerializeField] private Transform _listRoot;
-        [SerializeField] private FactionRowUI _rowPrefab;
-
-        [Header("Details")]
-        [Tooltip("Emblem inside the SlotWell frame; hidden when the faction has none or is undiscovered.")]
-        [SerializeField] private Image _emblemImage;
-        [SerializeField] private TMP_Text _nameText;
-        [SerializeField] private TMP_Text _standingText;
-        [Tooltip("Rank lines, Shunned cause / fix and lore entries (rich text).")]
-        [SerializeField] private TMP_Text _detailsText;
-        [SerializeField] private ScrollRect _detailsScroll;
+        [SerializeField] private HubListRowUI _rowPrefab;
+        [SerializeField] private FactionPageUI _page;
+        [SerializeField] private UiTextScaleGroup _textScaleGroup;
 
         [Header("Event Channels")]
         [SerializeField] private GameEventSO_Faction _onPlayerFactionChanged;
@@ -37,12 +30,13 @@ namespace Game.UI
         [Tooltip("OnLoadFinished: Restore raises no faction event.")]
         [SerializeField] private GameEventSO_Void _onLoadFinished;
 
-        private readonly List<FactionRowUI> _rows = new();
+        private HubListPool _pool;
         private List<FactionCardModel> _cards = new();
         private FactionSO _selected;
         private bool _refreshPending;
         private bool _warnedNoState;
         private bool _warnedNoList;
+        private Action<HubListRowUI> _onPick;
 
         private void OnEnable()
         {
@@ -62,7 +56,7 @@ namespace Game.UI
         {
             CursorManager.Unlock();
             Refresh();
-            if (_detailsScroll != null) _detailsScroll.verticalNormalizedPosition = 1f;
+            if (_page != null) _page.ScrollToTop(); // every open starts at the top of the page, as before
             GameLog.Info(TAG, "Factions opened");
         }
 
@@ -76,11 +70,9 @@ namespace Game.UI
         /// <summary>Selects <paramref name="faction"/> (kept for the next open when the tab is closed).</summary>
         public void Select(FactionSO faction)
         {
-            bool changed = _selected != faction;
             _selected = faction;
-            if (!isActiveAndEnabled) return;
-            ApplySelection();
-            if (changed && _detailsScroll != null) _detailsScroll.verticalNormalizedPosition = 1f;
+            if (_pool != null) ApplySelection(); // before the first paint it is only stored; every open repaints
+
         }
 
         private void LateUpdate()
@@ -101,55 +93,57 @@ namespace Game.UI
                 _warnedNoState = true;
                 GameLog.Warn(TAG, "No WorldStateManager or faction catalog — the Factions tab is empty");
             }
-
-            _cards = FactionScreenModel.Build(state);
-            RebuildRows();
-            ApplySelection();
+            Paint(FactionScreenModel.Build(state));
         }
 
-        private void RebuildRows()
+        /// <summary>Fills the column and the page from <paramref name="cards"/>; public for the editor layout preview.</summary>
+        public void Paint(List<FactionCardModel> cards)
         {
-            if (_listRoot == null || _rowPrefab == null)
+            _cards = cards ?? new List<FactionCardModel>();
+            _onPick ??= HandlePick;
+            _pool ??= new HubListPool(_listRoot, null, _rowPrefab);
+            if (!_pool.IsUsable)
             {
                 if (!_warnedNoList) GameLog.Warn(TAG, "_listRoot / _rowPrefab not assigned — no faction list");
                 _warnedNoList = true;
-                return;
             }
-
-            // Reuse rows: a refresh while open must not churn GameObjects.
-            while (_rows.Count < _cards.Count)
-                _rows.Add(Instantiate(_rowPrefab, _listRoot));
-            for (int i = 0; i < _rows.Count; i++)
+            else
             {
-                bool used = i < _cards.Count && _rows[i].Bind(_cards[i], Select);
-                _rows[i].gameObject.SetActive(used);
+                _pool.Begin();
+                foreach (var card in _cards)
+                {
+                    if (card == null) continue;
+                    Color name = card.discovered ? UiSlate.Bone : UiSlate.Disabled;
+                    Color word = FactionScreenModel.IsDanger(card.standing) ? UiSlate.Danger : UiSlate.TextSecond;
+                    _pool.Row()?.Bind(card.faction, card.name, card.discovered ? card.standingLabel : null, name, word,
+                        _onPick, card.discovered ? card.emblem : null);
+                }
+                _pool.End();
+                if (_pool.MadeNew && _textScaleGroup != null) _textScaleGroup.Refresh();
             }
+            ApplySelection();
+        }
+
+        private void HandlePick(HubListRowUI row)
+        {
+            if (row != null && row.Key is FactionSO faction) Select(faction);
         }
 
         private void ApplySelection()
         {
             FactionCardModel shown = null;
             foreach (var card in _cards)
-                if (card.faction == _selected) { shown = card; break; }
-            if (shown == null && _cards.Count > 0) shown = _cards[0];
+                if (card != null && card.faction == _selected) { shown = card; break; }
+            if (shown == null) shown = _cards.Find(c => c != null);
             _selected = shown?.faction;
 
-            for (int i = 0; i < _rows.Count && i < _cards.Count; i++)
-                _rows[i].SetSelected(_cards[i] == shown);
+            if (_pool != null)
+                foreach (var row in _pool.Rows)
+                    row.SetSelected(shown != null && ReferenceEquals(row.Key, shown.faction));
 
-            ShowDetails(shown);
-        }
-
-        private void ShowDetails(FactionCardModel card)
-        {
-            if (_nameText != null) _nameText.text = card?.name ?? string.Empty;
-            if (_standingText != null) _standingText.text = card != null && card.discovered ? card.standingLabel : string.Empty;
-            if (_detailsText != null) _detailsText.text = FactionScreenModel.DetailsText(card);
-            if (_emblemImage != null)
-            {
-                _emblemImage.sprite = card != null && card.discovered ? card.emblem : null;
-                _emblemImage.enabled = _emblemImage.sprite != null;
-            }
+            if (_page == null) return;
+            if (shown != null) _page.Show(shown);
+            else _page.Hide();
         }
     }
 }

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Progression.SkillSO
   _skillId: smithing
   _displayName: Smithing
+  _line: Crafting
   _description: Working hot iron on the anvil into something worth carrying.
   _effectDescription: Forge weapons at an anvil from known recipes.
   _lpCost: 10

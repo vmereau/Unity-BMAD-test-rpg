@@ -8,13 +8,16 @@ namespace Game.UI
     /// spec-two-list-screens-slate-and-bone) level with the picked row of either list. Lives on the screen root
     /// (full screen, so it keeps running while the card is hidden). The host calls <see cref="Follow"/> when a row
     /// is picked, <see cref="Clear"/> when the selection goes, and <see cref="MarkLayoutDirty"/> after it rebuilt
-    /// rows or repainted the card. <c>InventoryUI</c> keeps its own placement (it also places equipped items).
+    /// rows or repainted the card. <c>InventoryUI</c> keeps its own placement (it also places equipped items). The Stats and
+    /// Skills tabs follow a <see cref="HubCardUI"/> the same way (spec-stats-skills-factions-slate-and-bone).
     /// </summary>
     public class DetailCardFollowerUI : MonoBehaviour
     {
         [Tooltip("The card that wraps the detail panel (its x is set by the layout builder; only its y moves).")]
         [SerializeField] private RectTransform _card;
         [SerializeField] private ItemDetailPanelUI _panel;
+        [Tooltip("Hub tabs (Stats, Skills): the card is shown while this card is (instead of an item panel).")]
+        [SerializeField] private HubCardUI _hubCard;
         [Tooltip("Give window: the card stays up with nothing picked (it then holds the hint) at the top of the list.")]
         [SerializeField] private bool _alwaysShown;
         [Tooltip("Visible list area the card sits at the top of when nothing is followed (always-shown card only).")]
@@ -73,7 +76,7 @@ namespace Game.UI
         public void Place()
         {
             if (_card == null) return;
-            bool show = _alwaysShown || (_panel != null && _panel.IsShown);
+            bool show = _alwaysShown || (_panel != null && _panel.IsShown) || (_hubCard != null && _hubCard.IsShown);
             if (_card.gameObject.activeSelf != show)
             {
                 _card.gameObject.SetActive(show);

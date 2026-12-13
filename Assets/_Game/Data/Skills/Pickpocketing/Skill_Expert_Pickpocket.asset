@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Progression.SkillSO
   _skillId: expert_pickpocket
   _displayName: Expert Pickpocketing
+  _line: Thievery
   _description: A thief's touch that reaches the bottom of a pocket before its owner feels a thing.
   _effectDescription: Lets you also take heavy items (keys, papers). You reach faster and feel the mark stir sooner.
   _lpCost: 15

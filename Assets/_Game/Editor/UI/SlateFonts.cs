@@ -46,11 +46,17 @@ namespace Game.Editor
             "Trade/TradeContextMenu.prefab", "Give/GiveItemUI.prefab",
             // Dialogue
             "Dialogue/DialoguePanel.prefab", "Dialogue/TopicButtonPrefab.prefab",
+            // Stats / Skills / Factions tabs
+            "Stats/CharacterStatsUI.prefab", "Stats/StatsRow.prefab", "Skills/SkillsUI.prefab", "Skills/SkillRow.prefab",
+            "Factions/FactionRow.prefab",
         };
 
         /// <summary>UICanvas subtrees that are Slate &amp; Bone (the flat screens of UILayoutCapture).</summary>
         private static readonly string[] CanvasRoots =
-            { "Game", "Menus/TabBar", "Menus/InventoryUI", "ContainerUI", "NPCTradeUI", "GiveItemUI", "DialoguePanel" };
+            {
+                "Game", "Menus/TabBar", "Menus/InventoryUI", "ContainerUI", "NPCTradeUI", "GiveItemUI", "DialoguePanel",
+                "Menus/FactionScreenUI",
+            };
 
         /// <summary>Non-Latin-1 marks the UI strings use, plus typographic quotes.</summary>
         private const string BodyExtras = "–—‘’“”•…−×±≈≤≥°→←↑↓↔";
