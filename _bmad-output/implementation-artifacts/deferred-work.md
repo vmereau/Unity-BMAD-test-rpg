@@ -2438,7 +2438,8 @@ Friendly, so settle these before a join ships:
 
 ## From spec-slate-and-bone-final-colours-and-body-font (2026-12-13)
 
-- **Tab widths are not idempotent:** re-running `Tools/UI/Build Slate Inventory` measures each Barlow tab word again
+- ~~**Tab widths are not idempotent**~~ — new widths accepted by spec-ui-scale-text-size-hud-scale (its builder re-runs,
+  2026-12-13). Was: re-running `Tools/UI/Build Slate Inventory` measures each Barlow tab word again
   and narrows three `TabBar` instance widths in `UICanvas` (Inventory 116 → 111, Quests 78 → 71, Stats 65 → 55), which
   shifts the tabs left. The committed widths are stale, likely measured while the dynamic Barlow atlas lacked glyphs.
   Kept as they were (layout out of scope); accept the new widths on the next inventory rebuild, or make the Barlow
@@ -2451,3 +2452,20 @@ Friendly, so settle these before a join ships:
 - **Static atlases stay CPU-readable:** `SourceSans3-Regular SDF` (2048² Alpha8) and `IMFellEnglish-Italic SDF` keep
   `m_IsReadable: 1` from their dynamic build, so a player keeps a CPU copy (~4 MB + 1 MB). Making them non-readable may
   stop `SlateFonts` from completing them in place later; check TMP's behaviour before changing it.
+
+## From spec-ui-scale-text-size-hud-scale (2026-12-13)
+
+- **Cloning a scaled in-scene group compounds its rect:** `UiTextScaleGroup` row height / card width and `UiRowColumns`
+  bases are private, read again in the clone's `Awake` from the grown rect (only text sizes travel, in `UiTextBase`).
+  Nothing clones a live scaled group today (rows come from prefab assets; `CharacterStatsUI._factionLineTemplate` has
+  no height / width group); documented in `Scripts/UI/CLAUDE.md`. Store the bases in a serialized sibling if a pool
+  ever clones a live row.
+- **MainMenu (origin pick) is not in the check matrix:** `UILayoutCapture.Screens` only covers `UICanvas.prefab`; the
+  MainMenu canvases got the scaler and a group but no automated overflow check.
+- **Bark subtitles vs quick bar at HUD 150 %:** a long two-line bark can come within a few pixels of the scaled quick
+  bar (subtitles are not HUD-scaled and are excluded from text size until their own setting, UX 37B).
+- **Capture tool draws one quest-log accent bar past its RectMask2D** (offscreen render only; `hasRectClipping` is set,
+  the check counts the mask). Cosmetic in the captures.
+- **Auto-size above 100 %:** every grown non-cut text auto-sizes (a search per mesh rebuild). Fine in profiling terms so
+  far; if a frequently changing HUD text shows up in the profiler at 200 %, turn auto-size off for texts whose height a
+  layout drives.
