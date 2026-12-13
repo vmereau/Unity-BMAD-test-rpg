@@ -2499,3 +2499,10 @@ Friendly, so settle these before a join ships:
   the folder under `Data/NPCs/` and warn on clashes if that changes.
 - **Data warnings once per session:** `GlossaryUI.WarnProblems` logs each broken entry on the first open only (the
   spec's "one warning per entry on open" read as once).
+
+## From spec-crafting-slate-and-bone (2026-12-13)
+
+- **The crafting screen refreshes only on `OnActionBarUsed`, not on `OnInventoryChanged`:** an inventory change from
+  another source while it is open (theft hand-over, a reward) leaves its rows, CAN MAKE words and NEEDS stale until the
+  next repaint; cooking itself stays safe (it reads the live inventory). Pre-existing (the old grid had the same
+  listener); no such change is known to happen while the screen is open. Subscribe to `_onInventoryChanged` if one does.
