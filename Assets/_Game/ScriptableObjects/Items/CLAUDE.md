@@ -34,6 +34,7 @@ ItemSO                              (base — any item in the inventory)
     ├── ShieldSO                    (occupies Offhand; blockStaminaCost, perfectBlockWindow, heldPose / backPose — armor = `defense` per damage type)
     └── TorchSO                     (occupies Offhand; light source, no stats; heldPose / stowPose — see TorchSO below)
 KeyItemSO                           (ItemSO: a key a Lockable names as its _keyItem — see KeyItemSO below)
+MapItemSO                           (ItemSO: a map shown in the Map tab — see MapItemSO below)
 
 WeaponArchetypeSO                   (weapon family preset — Weapons/WeaponArchetypeSO.cs)
   + WeaponPose (struct), WeaponSheathSocket (Hip/Back), WeaponHand (Right/Left), SignedAxis, WeaponGripMath (static) — all in Weapons/
@@ -103,6 +104,15 @@ shield must set it too. `Item_Torch` sets `TorchHold`.
 Create via **Assets → Create → Items → Item**.
 
 Keep `description` as flavour text; numeric effects are shown by the detail panel's stat rows (`ItemDetailFormatter`) — add a row there when a new item type gains a numeric field.
+
+---
+
+## MapItemSO (concrete) — spec-map-tab
+
+`Assets/_Game/ScriptableObjects/Items/MapItemSO.cs`, menu **Items → Map**. One field, `_mapArt` (`Sprite`, `MapArt`):
+the drawn map the Map tab (M) frames on parchment. A plain item otherwise (bought, sold, dropped, stored); detail
+category **Map**, Misc filter. Carrying one enables the Map tab (`Scripts/UI/Map/CLAUDE.md`). Asset:
+`Data/Items/Item_MapOfTheValley.asset` (placeholder art from `Tools/UI/build_map_art.py`).
 
 ---
 

@@ -2,7 +2,7 @@
 
 > Screen management contract, full-screen tab panels, the Esc Game Menu (save / load / options / quit), death screen
 > and loading overlay.
-> The Skills tab panel lives in `Scripts/UI/Skills/`, the Factions tab in `Scripts/UI/Factions/`. `IScreenPanel` contract, cursor and input lifecycle: `Scripts/UI/CLAUDE.md`.
+> The Skills tab panel lives in `Scripts/UI/Skills/`, the Factions tab in `Scripts/UI/Factions/`, the Map tab in `Scripts/UI/Map/`. `IScreenPanel` contract, cursor and input lifecycle: `Scripts/UI/CLAUDE.md`.
 
 ---
 
@@ -10,8 +10,9 @@
 
 | Script | Purpose |
 |--------|---------|
-| `UIScreenManager` | Opens/closes full-screen tabs. Owns `InputSystem_Actions`; listens to `InventoryToggle` (I), `QuestLogToggle` (J, the Journal), `CharacterStatsToggle` (P), `SkillsToggle` (K) and `FactionsToggle` (O) input actions. `OpenFactions(faction)` opens the Factions tab with that faction selected (stats-screen rank line). Reads `PlayerStateManager` (never writes it) to refuse `OpenTab` while `IsInDialogue` / `IsDead` / `IsIncapacitated` / `IsExecuting`; wires the tab buttons. |
+| `UIScreenManager` | Opens/closes full-screen tabs. Owns `InputSystem_Actions`; listens to `InventoryToggle` (I), `QuestLogToggle` (J, the Journal), `CharacterStatsToggle` (P), `SkillsToggle` (K), `FactionsToggle` (O), `GlossaryToggle` (G) and `MapToggle` (M) input actions. `OpenFactions(faction)` opens the Factions tab with that faction selected (stats-screen rank line). Reads `PlayerStateManager` (never writes it) to refuse `OpenTab` while `IsInDialogue` / `IsDead` / `IsIncapacitated` / `IsExecuting`; wires the tab buttons. |
 | `IScreenPanel` | Interface every full-screen tab panel implements — contract in `Scripts/UI/CLAUDE.md` → IScreenPanel Contract. |
+| `ITabGate` | Optional on a tab root (spec-map-tab): `CanOpen(out refusal)`. See Gated tabs below. |
 | `CharacterStatsUI` | Stats tab (P, Slate & Bone pick 18B): Progression / Vitals / Attributes / Factions name–value rows; attribute rows are pickable and fill the card beside them; one rank row per faction membership (heading hidden when unaligned; a click opens the Factions tab). Text from the pure `StatsScreenModel`. Implements `IScreenPanel`. |
 | `StatsScreenModel` (static, pure) | Row texts (`Experience`, `Pair`, `Total` — Defense shows its lowest value), the attribute card (`Card`: "does" text, Trained / From equipment / Total, or for Defense Trained 0 + Slash / Blunt / Pierce) and Asked for by (unlearned catalog skills needing the stat, then carried / worn weapons scaling with it). Tested by `StatsScreenModelTests`. |
 | `OptionsUI` | Game Menu sub-panel (not a tab), implements `IScreenPanel` (the Game Menu owns the cursor). `MusicVolumeRow` / `SfxVolumeRow` sliders → `MusicVolumeSettings.Set` / `SfxVolumeSettings.Set` live; `OnScreenOpen` syncs the slider without notify, `OnScreenClose` flushes PlayerPrefs. Add new settings as rows that are siblings of `Title` under `OptionsUI`. |
@@ -33,19 +34,35 @@
   `IndexOutOfRangeException` at runtime.
 - Adding a new tab requires: new enum value + new entry in both arrays (on `UICanvas.prefab`) + a `TabButton_*` in
   `TabBar.prefab`. Inserting before an existing value shifts it — reorder both arrays in the same change. Values today:
-  Inventory 0, QuestLog 1, CharacterStats 2, Skills 3, Factions 4, Glossary 5 (appended, so its strip position comes from
-  sibling order, not the value).
+  Inventory 0, QuestLog 1, CharacterStats 2, Skills 3, Factions 4, Glossary 5, Map 6 (Glossary and Map appended, so their
+  strip positions come from sibling order, not the value).
 - `UICanvas` overrides each tab button's width on its `TabBar` instance (the layout group doesn't drive widths): a
   width change must be made on the `UICanvas` instance, not only in `TabBar.prefab`. **Seven words** INVENTORY · JOURNAL ·
   GLOSSARY · STATS · SKILLS · FACTIONS · MAP (UX picks 11A / 17C, entries 22 / 30; built by `InventorySlateLayoutBuilder`,
   also run by `JournalSlateLayoutBuilder` through `BuildTabStrip`): heading 24 px, each as wide as its word, height 54,
-  gap 26, on a hairline. `TabWord_Map` is a plain label in `UiSlate.Disabled` — no `Button`, no `ScreenTab`, sized in
-  the same `UICanvas` width pass (`GreyedTabWords`); its action `MapToggle` (M) exists but nothing listens yet. Turning
-  it into a tab: an entry in `InventorySlateLayoutBuilder.ClonedTabButtons` (clones `TabButton_QuestLog`, deletes the
-  greyed word it replaces; how `TabButton_Glossary` was made), a `ScreenTab` value, its removal from `GreyedTabWords`,
-  and the tab root wired at the new index (the screen's own builder, as `GlossarySlateLayoutBuilder.WireCanvas`). The button tints its **label** (grey, bone on hover, bone when disabled = the open tab); `UpdateTabButtonStates` shows the open tab's `ActiveBar` child. `Player.prefab` overrides the strip's `sizeDelta` on its nested `UICanvas`: the strip keeps a `ContentSizeFitter` and a left pivot so nothing depends on that size.
+  gap 26, on a hairline. A screen announced before it exists is a greyed label in `GreyedTabWords` (no `Button`, no
+  `ScreenTab`; empty since MAP became a tab). Turning one into a tab: an entry in
+  `InventorySlateLayoutBuilder.ClonedTabButtons` (clones `TabButton_QuestLog`, deletes the greyed word it replaces; how
+  `TabButton_Glossary` and `TabButton_Map` were made), a `ScreenTab` value, its removal from `GreyedTabWords`, and the
+  tab root wired at the new index (the screen's own builder, as `GlossarySlateLayoutBuilder.WireCanvas`). The button tints its **label** (grey, bone on hover, bone when disabled = the open tab); `UpdateTabButtonStates` shows the open tab's `ActiveBar` child. `Player.prefab` overrides the strip's `sizeDelta` on its nested `UICanvas`: the strip keeps a `ContentSizeFitter` and a left pivot so nothing depends on that size.
 - `Menus` is a **zero-size** rect at the screen centre (its children's positions are centre-relative): a tab root with stretch anchors needs `sizeDelta` 1920 × 1080 (as `QuestLogUI` and
   `FactionScreenUI` have), or its top-left-anchored panels end up around the screen centre.
+
+---
+
+## Gated tabs (`ITabGate`, spec-map-tab)
+
+- A tab root with an `ITabGate` (today only `MapScreenUI`: no map carried) may refuse. `OpenTab` asks it **after** the
+  dialogue / dead / Game Menu / world-screen refusals (no toast there), raises the refusal on `_onTabRefused`
+  (`Data/Events/OnTabRefused`, a NOT POSSIBLE toast through `NotificationToastUI`) and returns false; the open tab stays.
+- The gated word is greyed by swapping the button's `ColorBlock` (normal / highlighted / pressed / selected →
+  `UiSlate.Disabled`; the builder's own colours are kept from the first refresh). It stays interactable: a click toasts
+  the refusal, and non-interactable means "open" in the strip. Refreshed on `_onInventoryChanged`
+  (`OnPlayerInventoryChanged`), `_onLoadFinished`, `OnEnable`, `Start` (starting items raise no event) and every
+  `UpdateTabButtonStates`.
+- The gate is read while the tab root is **inactive** (before opening) and while it is open (strip refresh): never
+  depend on its `Awake` / `OnEnable`. When the open tab's gate starts refusing (the last map sold while M is open),
+  `HandleGateInputsChanged` closes it without a toast.
 
 ---
 

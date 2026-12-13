@@ -783,3 +783,5 @@ event-001, `spec-area-1-arrival-escort-beating` + `spec-area-1-arrival-hut-brief
 | `GateGuard` (Edwy) | 18 | — | `Key_GangTunnel` (a copy; `GateGuardChest` keeps its own) |
 
 Shop purses (they never refill): `Storekeeper` 200, `Blacksmith` 150, `Cook` 120, `KitchenHand` 40.
+The Storekeeper's stock holds the one Area 1 map, `Item_MapOfTheValley` ×1 (60 gold; spec-map-tab): the only way to get
+the Map tab in StartingTown.

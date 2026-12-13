@@ -1,7 +1,7 @@
 # CLAUDE.md — Assets/_Game/Scripts/UI
 
 > Loaded when Claude accesses files in this folder. Project rules shared by all UI scripts.
-> Sub-folder CLAUDE.md files (`HUD/`, `Inventory/`, `Crafting/`, `Quest/`, `Skills/`, `Factions/`, `Glossary/`, `Dialogue/`, `Screens/`) cover
+> Sub-folder CLAUDE.md files (`HUD/`, `Inventory/`, `Crafting/`, `Quest/`, `Skills/`, `Factions/`, `Glossary/`, `Map/`, `Dialogue/`, `Screens/`) cover
 > each UI subsystem; the `UICanvas` hierarchy is in `Prefabs/UI/CLAUDE.md`.
 
 ---
@@ -17,6 +17,7 @@
 | `Skills/` | Skills tab (K): rows grouped by skill line, skill card, formatter |
 | `Factions/` | Factions tab (O): faction rows + page, pure card model (`FactionScreenModel`) also used for the stats-screen rank lines |
 | `Glossary/` | Glossary tab (G): People · Places in the hero's voice, rows under group headings, page with "Appears in" quest links (`GlossaryModel` rules) |
+| `Map/` | Map tab (M): "Maps I carry" rows, the picked map on parchment with wheel zoom / drag / Home, refused with "I have no map." while none is carried (`MapScreenModel` rules) |
 | `Dialogue/` | NPC dialogue panel, topic / choice display, keyboard shortcuts |
 | `Screens/` | `UIScreenManager`, `IScreenPanel` contract, character stats, Game Menu (save / load / options), death screen, loading overlay |
 
@@ -28,7 +29,7 @@ callback), `HubListPool` (pools group headings and rows under a list root, order
 never destroys anything: the edit-mode previews call the tabs' public `Paint`), `HubCardUI` (the framed card's body:
 title, sub line, italic, body, label / value lines, a closing section with a heading and an empty line; `ColorFor`
 maps `StatPolarity` to moss / danger / grey / bone). Layout: `Editor/UI/HubTabsSlateLayoutBuilder`
-(`Tools/UI/Build Slate Stats Skills Factions`, idempotent, edits the tab roots in place).
+(`Tools/UI/Build Slate Stats Skills Factions`, idempotent, edits the tab roots in place). The Map tab's column uses them too.
 
 ---
 
@@ -95,7 +96,7 @@ implement it too.
 ## Input
 
 UI scripts that own an `InputSystem_Actions` (`UIScreenManager`, `MainMenuUI`, `SleepUI`, `DialogueUI`,
-`ContainerUI`, `NPCTradeUI`, `GiveItemUI`, `CookingUI`) follow one lifecycle:
+`ContainerUI`, `NPCTradeUI`, `GiveItemUI`, `CookingUI`, `MapScreenUI`) follow one lifecycle:
 
 - create it in `Awake`; enable maps + subscribe in `OnEnable`; unsubscribe in `OnDisable`;
   **`Dispose()` in `OnDestroy`** so input survives disable/re-enable cycles;

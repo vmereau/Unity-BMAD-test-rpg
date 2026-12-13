@@ -16,6 +16,8 @@
   lower-case `Item_darkness_spider_head_Icon.png` / `Item_darkness_spider_leg_Icon.png`.
 - Icons are 1024² sources on a flat neutral gray background (no alpha: the slot shows the gray square, as every
   existing icon does), imported with Max Size 256. Texture Type: Sprite (2D and UI).
+- `Item_MapOfTheValley_Icon.png` is drawn by `Tools/UI/build_map_art.py` from the map art (a folded sheet on the same
+  grey), not generated: re-run the script when the map art changes.
 
 ---
 

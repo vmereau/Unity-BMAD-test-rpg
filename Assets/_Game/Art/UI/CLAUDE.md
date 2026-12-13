@@ -1,7 +1,8 @@
 # CLAUDE.md — Art/UI
 
 > Loaded when Claude accesses files in this folder. UI art: AI-generated **UI sprites** (`Sprites/`), layout
-> previews (`Previews/`), item icons (`Items/`, own CLAUDE.md) and inventory filter glyphs (`Inventory/`, own CLAUDE.md).
+> previews (`Previews/`), item icons (`Items/`, own CLAUDE.md), inventory filter glyphs (`Inventory/`, own CLAUDE.md) and
+> the parchment map art (`Maps/`, drawn by `Tools/UI/build_map_art.py` — `Scripts/UI/Map/CLAUDE.md`).
 > Covers the sprite catalog, the sprite prompt template and the Unity import recipe. Use `/ui:create <element|screen>` to get ready-to-use prompts. Art direction (palette, materials,
 > banned words): `Art/ART_DIRECTION.md`. UI **code** rules: `Scripts/UI/CLAUDE.md`; `UICanvas` hierarchy:
 > `Prefabs/UI/CLAUDE.md`.
@@ -203,7 +204,7 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   Matrix`) runs every screen × 100 / 140 / 200 % × 1280×720 / 2560×1440 / 3840×2160 (HUD × 75 / 100 / 150 %), writes
   `Temp/UiScaleCaptures/matrix.txt` and a 4K 200 % capture per screen. Must report 0 issues. It takes ~2 min: over MCP
   the call can drop while Unity keeps running — wait for `matrix.txt`.
-- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Glossary` (every person met, Aldric Sorn's page), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
+- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Glossary` (every person met, Aldric Sorn's page), `Map` (Map of the Valley listed, picked and shown whole), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
   view: real cooking recipes, first one picked, its materials "in use", NEEDS + stepper), `CraftingExperiment` (two
   ingredients in the pot, the bread row picked with "Add to the pot"), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen`,
   `ConfirmDialog`, `Loading` (`UILayoutCapture.Screens` — update it when the
@@ -221,4 +222,4 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 - **Stat polarity colors** (`StatPolarity`) and the **illegal (theft) prompt red** are text tints — use the
   palette's muted green / dried-blood red, never saturated.
 - Tab strip words: **Inventory · Journal · Glossary · Stats · Skills · Factions · Map** (keys I · J · G · P · K · O · M;
-  Map greyed until its screen exists).
+  Map greyed at runtime while no map is carried).

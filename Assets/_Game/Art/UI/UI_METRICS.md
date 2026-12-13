@@ -32,6 +32,8 @@ and the toast stack drops its oldest cards when it outgrows its area (`Scripts/U
 | Journal | Page | 968, 60, 880×960 | Padding 44; title 40, state line 20, prose 20, NEXT 18 |
 | Glossary | Column | 70, 0, 850×1080 | People / Places words at y 122 (gap 26), list 126,160 754×744: group headings 52 (18 px grey capitals over a hairline), rows 46 (name 20 at x 24, row word 18 grey capitals right, 220 wide) |
 | Glossary | Page | 968, 60, 880 × 240–960 | Fits its content (min 240, max 960, then scrolls). Padding 44; title 40, group · role line 20 grey, note 20, APPEARS IN 18 over a hairline, quest links 40 high |
+| Map | Column | 70, 0, 850×1080 | `MapSlateLayoutBuilder` (spec-map-tab): list 126,122 754 wide, MAPS I CARRY heading 52 + rows 46 (`StatsRow`); hairline at y 980, key hints at 132,992 (caps 30 high, Barlow 18; words body 18 grey; fixed widths) |
+| Map | Frame | 968, 120, 904 × 714 | Slate fill, 2 px bone edge, hairline 6 px out; viewport 880 × 690 inset 12 (parchment fill, mask), map art fitted whole, zoom 1–3× |
 | Character / Skills / Factions | Column | 70, 0, 850×1080 | `HubTabsSlateLayoutBuilder` (spec-stats-skills-factions-slate-and-bone): list 126,122 754 wide (to y 1040; Skills to 904), group headings 52 (Glossary heading prefab), rows 46: name 20 at x 24, right value body 20 (Stats) or word 18 grey capitals 240 wide (Skills, Factions); Factions rows: emblem well 42 at x 16, name at x 72. Skills: "Learning points" 18 grey + value bold at 134, 914 |
 | Character / Skills | Card | 944, level with the picked row, 430 wide (600 at large text) | Hugs its content, kept inside y 20–1060 (`DetailCardFollowerUI`); padding 20: title 28 capitals, sub line 18 grey, italic 18 grey, body 18 bone, label / value lines 18, closing section over a 38 % hairline (heading 18 grey capitals) |
 | Factions | Page | 968, 60, 880 × 240–960 | Fits its content then scrolls. Padding 44; title 40, standing 18 capitals (danger for Hostile / Shunned), headed paragraphs (heading 18 grey capitals, 14 above; prose 20, line spacing 25) |
@@ -57,6 +59,7 @@ re-check the owning file before relying on a count.
 | **Trade** | dialogue | Merchant + player grids, detail with Price / Sells for, Buy / Sell (`Inventory/`) | `Panel`, `SlotWell`, `Button` |
 | **Journal** | J | In progress / Done / Failed words, quest rows, diary page (`Quest/`) | flat Slate & Bone (no sprite) |
 | **Glossary** | G | People / Places words, group headings, rows with TRAINER / TRADER / DEAD words, page with Appears in links (`Glossary/`) | flat Slate & Bone (no sprite) |
+| **Map** | M | "Maps I carry" rows, key hints, the picked map framed on parchment (wheel zoom, drag, Home) (`Map/`) | flat Slate & Bone + the map art (`Art/UI/Maps/`) |
 | **Character** | P | Progression / Vitals / Attributes / Factions rows, attribute card (does, Trained / From equipment / Total, Asked for by) (`Screens/`) | flat Slate & Bone (no sprite) |
 | **Skills** | K | Rows grouped by line with LEARNED / n LP / OUT OF REACH, skill card with Needs, learning points footer (`Skills/`) | flat Slate & Bone (no sprite) |
 | **Factions** | O | Rows (emblem well, name, standing word; greyed "? ? ?" when undiscovered), page with standing, rank lines, Shunned blocks, lore (`Factions/`) | `SlateWell` |
