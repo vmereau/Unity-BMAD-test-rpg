@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: TitheBarnShortfall
   title: Counted Twice
+  giver: Reeve Pell
   description: Reeve Pell counts the tithe barn at dusk and again at dawn, and every week the dawn count comes up short. The lock is never forced. Pell wants the thief's name, and until he has it, everyone new is on his list.
   startPart:
     fact: {fileID: 11400000, guid: c8c9ac901c412a54b961d69fc50dfbe6, type: 2}
@@ -28,6 +29,8 @@ MonoBehaviour:
     entry: Venn is dead. Whatever he knew about the barn went into the ground with him.
   - fact: {fileID: 11400000, guid: a0908207631af5f4eb40ac9ab4b0aa3e, type: 2}
     entry: Pell is dead. Nobody's counting the barn now.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
   steps:
   - title: Ask around the farm
     description: Pell wants me to ask the field gang, who work next to the barn every day, and Venn, the guard on the fields gate.
@@ -63,3 +66,4 @@ MonoBehaviour:
     parts:
     - fact: {fileID: 11400000, guid: 0f6517e2926a3a74584df5eca8ccb8ab, type: 2}
       entry: 'I took Brann''s grain tally from his stash. Every week the same line: O.V., three sacks, twelve coin.'
+  notes: []

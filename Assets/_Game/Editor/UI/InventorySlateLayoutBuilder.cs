@@ -41,9 +41,28 @@ namespace Game.Editor
         // 6 px out, 10 px air); type and value columns widen by at most these many pixels at 200 %.
         private const float CardMaxW = 1396f - CardX - 6f - 10f;
         internal const float TypeMaxGrow = 40f, ValueMaxGrow = 48f;
-        private const float TabH = 54f, TabGap = 38f, TabTop = 44f, TabFont = 26f;
+        // The hub strip: seven words at 24 px, gap 26 (spec-journal-tab-and-seven-tab-hub; UX entries 16, 22, 30).
+        private const float TabH = 54f, TabGap = 26f, TabTop = 44f, TabFont = 24f;
+        /// <summary>Greyed words of screens that do not exist yet: no Button, no ScreenTab. Placed after the named tab.</summary>
+        private static readonly (string name, string label, string after)[] GreyedTabWords =
+        {
+            ("TabWord_Glossary", "Glossary", "TabButton_QuestLog"),
+            ("TabWord_Map", "Map", "TabButton_Factions"),
+        };
         private const float MenuW = 260f, MenuRowH = 38f;
         internal const float Body = 18f;
+
+        /// <summary>
+        /// The hub strip only (<c>TabBar.prefab</c> + its place and widths in <c>UICanvas</c>), for the other tab builders.
+        /// Null, or an error message.
+        /// </summary>
+        internal static string BuildTabStrip()
+        {
+            var heading = EnsureHeadingFont();
+            if (heading == null) return "heading font asset could not be created";
+            BuildTabBarPrefab(heading);
+            return BuildCanvasPrefab();
+        }
 
         [MenuItem("Tools/UI/Build Slate Inventory")]
         public static string Build()
@@ -603,6 +622,11 @@ namespace Game.Editor
                 Flat(line, UiSlate.WithAlpha(UiSlate.Bone, 0.38f));
                 line.SetSiblingIndex(0);
 
+                // The quest tab is the Journal (UX pick 17C); its key is J.
+                var journalLabel = rt.Find("TabButton_QuestLog")?.GetComponentInChildren<TMP_Text>(true);
+                if (journalLabel != null) journalLabel.text = "Journal";
+                else Debug.LogWarning("[InventorySlateLayoutBuilder] TabButton_QuestLog not found in TabBar.prefab");
+
                 foreach (var button in root.GetComponentsInChildren<Button>(true))
                 {
                     var image = button.GetComponent<Image>();
@@ -643,6 +667,19 @@ namespace Game.Editor
                     bar.sizeDelta = new Vector2(0f, 4f);
                     Flat(bar, UiSlate.Bone);
                     bar.gameObject.SetActive(false);
+                }
+
+                // GLOSSARY and MAP: greyed words that do nothing until their screens exist.
+                foreach (var (name, label, after) in GreyedTabWords)
+                {
+                    var word = Child(rt, name);
+                    var text = HeadingText(word, heading, TabFont, UiSlate.Disabled);
+                    text.text = label;
+                    text.overflowMode = TextOverflowModes.Overflow;
+                    word.sizeDelta = new Vector2(TabWidth(text), TabH);
+                    var anchor = rt.Find(after);
+                    if (anchor != null) word.SetSiblingIndex(anchor.GetSiblingIndex() + 1);
+                    else Debug.LogWarning($"[InventorySlateLayoutBuilder] {after} not found: {name} stays where it is");
                 }
             });
         }
@@ -689,6 +726,9 @@ namespace Game.Editor
                 tabBar.anchoredPosition = new Vector2(ColumnX + ListX - 960f, 540f - (TabTop + TabH * 0.5f));
                 foreach (var button in tabBar.GetComponentsInChildren<Button>(true)) // widths are overridden here
                     ((RectTransform)button.transform).sizeDelta = new Vector2(TabWidth(button.GetComponentInChildren<TMP_Text>(true)), TabH);
+                foreach (var (name, _, _) in GreyedTabWords)
+                    if (tabBar.Find(name) is RectTransform word)
+                        word.sizeDelta = new Vector2(TabWidth(word.GetComponent<TMP_Text>()), TabH);
                 tabBar.SetAsLastSibling();
 
                 var so = new SerializedObject(inv);

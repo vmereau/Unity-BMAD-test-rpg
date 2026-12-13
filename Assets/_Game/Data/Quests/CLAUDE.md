@@ -18,14 +18,15 @@ A quest has **no mutable state**. All status is derived at runtime by reading `W
 ```
 QuestSO
 ├── questId          string — unique key, used by QuestFact and in log keys
-├── title / description
+├── title / description   — description = authoring summary (Quest Explorer); the Journal page does not show it
+├── giver            string — display name of who gives it (NPC `entityName`), journal "giver · state" line; empty = state only
 │
 ├── startPart        QuestPart { Fact, entry }   — quest is started when fact is true
 ├── completedParts[] QuestPart list              — completed when ANY fact is true
 ├── failedParts[]    QuestPart list              — failed when ANY fact is true
 ├── notes[]          QuestPart list              — journal notes: shown while started + fact true; no progress
 └── steps[]          QuestStep list
-      ├── title / description
+      ├── title / description   — description = the step's lead, shown under NEXT in the Journal while it is the first open step
       ├── progressLabel string — progress toast counter ("Crates checked: 2/4"); empty = step title
       └── parts[]    QuestPart list              — step active if ANY true; done if ALL true
 ```
@@ -35,7 +36,11 @@ QuestSO
 own `QuestFact`s are not counted. Give each player action its own part fact, and a `progressLabel` to every step with
 2+ counted parts (Quest Explorer V25). Rules: `Scripts/UI/HUD/CLAUDE.md` → Quest progress toasts.
 
-**Notes** (spec-pickpocket-consequence-notes): `QuestSO.notes` entries show under *Notes* in the quest log while the
+**Journal page** (spec-journal-tab-and-seven-tab-hub): the entries the player has reached read as one diary in the
+hero's voice (first person, past tense): start entry, step part entries, notes, outcome entry, with no step titles.
+Write each `entry` so it reads on from the one before, and each step `description` as the next thing to do.
+
+**Notes** (spec-pickpocket-consequence-notes): `QuestSO.notes` entries show as journal paragraphs while the
 quest is started and the note's fact is true (a fact set before the start shows once the quest starts). They never
 complete a step, never complete / fail the quest, raise no quest event and no toast. Main use: the consequence of an
 NPC losing a key / quest item (pickpocketed, looted), read through an `NpcLacksItemFact` (NPC + item, pull-only, the
@@ -46,11 +51,11 @@ to joining that faction; `joinChainClosedEntry` is its quest-log failure text. O
 closes the chain (`PlayerFactionState.IsJoinChainClosed`, stored, never reopens), `IsFailed` is true — started or not —
 unless already completed. In progress → `Failed` event + the entry under "Quest failed". Not started → never reported, so
 **hide its offer**: put the quest's IsFailed `QuestFact` in the offering memory's invalidations (validator V29) — the
-quest log's Failed tab skips it too, as it skips every quest that failed before it started (`QuestListPanelUI.IsInTab`). That IsFailed fact is therefore true **before the start**:
+Journal's Failed word skips it too, as it skips every quest that failed before it started (`QuestListPanelUI.IsInTab`). That IsFailed fact is therefore true **before the start**:
 gate a "you let me down" topic on it together with the quest's IsStarted fact. Only the binding acts carry the tag
 (faction-rules.md); a tagged quest with no `joinChainClosedEntry` is V29 Info.
 
-`QuestPart.entry` is the text shown in the Quest Log for that condition. It may be empty on step parts
+`QuestPart.entry` is the paragraph the Journal page shows for that condition. It may be empty on step parts
 (the validator only reports that as Info); keep it filled on start / completed / failed parts.
 
 ---

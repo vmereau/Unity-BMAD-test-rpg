@@ -222,6 +222,24 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "GlossaryToggle",
+                    "type": "Button",
+                    "id": "91055a01-9105-4105-8105-91055a019105",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "MapToggle",
+                    "type": "Button",
+                    "id": "3a9a0001-3a9a-4a9a-8a9a-3a9a00013a9a",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "QuickSave",
                     "type": "Button",
                     "id": "5a7e0001-5a7e-4a7e-8a7e-5a7e00015a7e",
@@ -784,6 +802,28 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "FactionsToggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "91055a02-9105-4105-8105-91055a029105",
+                    "path": "<Keyboard>/g",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "GlossaryToggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3a9a0002-3a9a-4a9a-8a9a-3a9a00023a9a",
+                    "path": "<Keyboard>/m",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "MapToggle",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

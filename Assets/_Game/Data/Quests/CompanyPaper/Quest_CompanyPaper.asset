@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: CompanyPaper
   title: Company Paper
+  giver: Brann
   description: 'Brann doesn''t hand out work that matters to strangers. First he wants a few blank bills of lading from Osgar Pruitt''s desk in the warehouse tally room: the Company''s mark at the top, nothing written under it, and nobody the wiser.'
   startPart:
     fact: {fileID: 11400000, guid: af01dfd565408fe4c8bb2cad6959d513, type: 2}

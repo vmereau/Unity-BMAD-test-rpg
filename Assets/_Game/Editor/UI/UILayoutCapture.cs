@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -42,7 +43,7 @@ namespace Game.Editor
         {
             { "HUD", new ScreenDef { Roots = new[] { "Game" }, Flat = true } },
             { "Inventory", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/InventoryUI" }, Hidden = new[] { "Menus/InventoryUI/Column/FilterMenu" }, Flat = true } },
-            { "QuestLog", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestInfoPanel/EmptyState" } } },
+            { "Journal", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/QuestLogUI" }, Hidden = new[] { "Menus/QuestLogUI/QuestListPanel/EmptyLine" }, Flat = true } },
             { "Character", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/CharacterStatsUI" } } },
             { "Skills", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/SkillsUI" } } },
             { "Factions", new ScreenDef { Roots = new[] { "Menus/TabBar", "Menus/FactionScreenUI" } } },
@@ -166,6 +167,7 @@ namespace Game.Editor
             FillTwoListScreens(root.transform);
             FillHudFeedback(root.transform);
             FillDialogue(root.transform);
+            FillJournal(root.transform);
             BuildFilterTabs(root.transform);
 
             ApplyScales(root.transform, textScale, hudScale);
@@ -569,6 +571,86 @@ namespace Game.Editor
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Journal (spec-journal-tab-and-seven-tab-hub, 14A / 15A): sample rows from the quest assets (the first picked, two
+        /// marked NEW ENTRY) and the page of <i>Counted Twice</i> two steps in, written straight into the texts (no world
+        /// state in edit mode, and the rows' Awake never runs, so <c>Bind</c> is not used).
+        /// </summary>
+        private static void FillJournal(Transform root)
+        {
+            var log = root.GetComponentInChildren<Game.UI.QuestLogUI>(false);
+            if (log == null) return;
+            var list = log.GetComponentInChildren<Game.UI.QuestListPanelUI>(true);
+            var page = log.GetComponentInChildren<Game.UI.QuestInfoPanelUI>(true);
+            if (list == null || page == null) return;
+            var listSo = new SerializedObject(list);
+            var content = listSo.FindProperty("_contentRoot").objectReferenceValue as Transform;
+            var rowPrefab = listSo.FindProperty("_questButtonPrefab").objectReferenceValue as GameObject;
+            if (content == null || rowPrefab == null) return;
+
+            SetText(listSo, "_tabStartedLabel", "In progress (5)");
+            SetText(listSo, "_tabCompletedLabel", "Done (2)");
+            SetText(listSo, "_tabFailedLabel", "Failed (1)");
+            foreach (string word in new[] { "_tabStarted", "_tabCompleted", "_tabFailed" })
+            {
+                if (!(listSo.FindProperty(word).objectReferenceValue is UnityEngine.UI.Button button)) continue;
+                bool isOpen = word == "_tabStarted";
+                button.interactable = !isOpen;
+                var bar = button.transform.Find("ActiveBar");
+                if (bar != null) bar.gameObject.SetActive(isOpen);
+            }
+
+            // The strip as at runtime: only the open tab's bar (the capture shows every runtime-toggled object).
+            if (root.Find("Menus/TabBar") is Transform strip)
+                foreach (var tab in strip.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+                {
+                    bool isOpen = tab.name == "TabButton_QuestLog";
+                    tab.interactable = !isOpen;
+                    var bar = tab.transform.Find("ActiveBar");
+                    if (bar != null) bar.gameObject.SetActive(isOpen);
+                }
+
+            const string countedTwice = "Assets/_Game/Data/Quests/TitheBarnShortfall/Quest_TitheBarnShortfall.asset";
+            var quest = AssetDatabase.LoadAssetAtPath<Game.Quest.QuestSO>(countedTwice);
+            string[] titles = { quest != null ? quest.title : "Counted Twice", "A Place in the Company", "Something New",
+                                "The Sealed Passage", "Five a Boat" };
+            for (int i = 0; i < titles.Length; i++)
+            {
+                var row = UnityEngine.Object.Instantiate(rowPrefab, content).GetComponent<Game.UI.QuestButtonUI>();
+                var so = new SerializedObject(row);
+                if (so.FindProperty("_titleText").objectReferenceValue is TMP_Text title) title.text = titles[i];
+                if (so.FindProperty("_newEntryMark").objectReferenceValue is GameObject mark) mark.SetActive(i == 0 || i == 2);
+                if (so.FindProperty("_selectedBar").objectReferenceValue is GameObject selBar) selBar.SetActive(i == 0);
+                if (i == 0 && so.FindProperty("_backgroundImage").objectReferenceValue is UnityEngine.UI.Image fill)
+                    fill.color = so.FindProperty("_selectedColor").colorValue;
+            }
+
+            if (quest == null || quest.steps == null || quest.steps.Count < 3)
+            {
+                Debug.LogWarning($"[UILayoutCapture] {countedTwice} not found or under 3 steps: Journal preview without a page");
+                return;
+            }
+            var pageSo = new SerializedObject(page);
+            if (pageSo.FindProperty("_page").objectReferenceValue is GameObject pageGo) pageGo.SetActive(true);
+            SetText(pageSo, "_titleText", quest.title);
+            SetText(pageSo, "_stateLineText", Game.UI.JournalPageModel.StateLine(quest.giver, Game.UI.JournalPageModel.InProgressWord));
+            // As JournalPageModel.Paragraphs would give with the start fact and steps 0–1 true (blank entries skipped).
+            var paragraphs = new List<string>();
+            if (!string.IsNullOrWhiteSpace(quest.startPart.entry)) paragraphs.Add(quest.startPart.entry.Trim());
+            for (int s = 0; s < 2; s++)
+                if (quest.steps[s].parts != null)
+                    foreach (var part in quest.steps[s].parts)
+                        if (!string.IsNullOrWhiteSpace(part.entry)) paragraphs.Add(part.entry.Trim());
+            SetText(pageSo, "_paragraphsText", string.Join("\n", paragraphs));
+            if (pageSo.FindProperty("_nextBlock").objectReferenceValue is GameObject next) next.SetActive(true);
+            SetText(pageSo, "_nextLeadText", quest.steps[2].description);
+        }
+
+        private static void SetText(SerializedObject so, string field, string value)
+        {
+            if (so.FindProperty(field)?.objectReferenceValue is TMP_Text text) text.text = value;
         }
 
         /// <summary>

@@ -15,16 +15,20 @@ namespace Game.UI
 
         [SerializeField] private Transform _contentRoot;
         [SerializeField] private GameObject _questButtonPrefab;
+        [Tooltip("Grey line shown when the picked word lists no quest (\"I have not written anything yet.\").")]
+        [SerializeField] private GameObject _emptyLine;
+
+        [Header("Words (In progress / Done / Failed): the open one is non-interactable and shows its ActiveBar child")]
         [SerializeField] private Button _tabStarted;
         [SerializeField] private Button _tabCompleted;
         [SerializeField] private Button _tabFailed;
 
-        [Header("Tab labels (count appended)")]
+        [Header("Word labels (count appended)")]
         [SerializeField] private TMP_Text _tabStartedLabel;
         [SerializeField] private TMP_Text _tabCompletedLabel;
         [SerializeField] private TMP_Text _tabFailedLabel;
-        [SerializeField] private string _startedLabel   = "Started";
-        [SerializeField] private string _completedLabel = "Completed";
+        [SerializeField] private string _startedLabel   = "In progress";
+        [SerializeField] private string _completedLabel = "Done";
         [SerializeField] private string _failedLabel    = "Failed";
 
         /// <summary>Raised after every refresh / tab switch / click with the selected quest (null = none visible).</summary>
@@ -34,6 +38,7 @@ namespace Game.UI
         private QuestTab _activeTab = QuestTab.Started;
         private QuestSO _selected;
         private readonly List<QuestButtonUI> _buttons = new List<QuestButtonUI>();
+        private readonly List<string> _paragraphs = new List<string>();
 
         private UnityAction _onTabStarted;
         private UnityAction _onTabCompleted;
@@ -112,7 +117,7 @@ namespace Game.UI
                 Destroy(child.gameObject);
             }
 
-            if (_allQuests == null) return;
+            if (_allQuests == null) { UpdateEmptyLine(); return; }
 
             foreach (var quest in _allQuests)
             {
@@ -126,9 +131,24 @@ namespace Game.UI
                     Destroy(go);
                     continue;
                 }
-                if (!btn.Bind(quest)) { Destroy(go); continue; }
+                if (!btn.Bind(quest, HasNewEntry(quest))) { Destroy(go); continue; }
                 _buttons.Add(btn);
             }
+            UpdateEmptyLine();
+        }
+
+        private void UpdateEmptyLine()
+        {
+            if (_emptyLine != null) _emptyLine.SetActive(_buttons.Count == 0);
+        }
+
+        // NEW ENTRY: more paragraphs than the player had seen when the journal was last closed.
+        private bool HasNewEntry(QuestSO quest)
+        {
+            var wsm = WorldStateManager.Instance;
+            if (wsm == null || string.IsNullOrEmpty(quest.questId)) return false;
+            JournalPageModel.Paragraphs(quest, _paragraphs);
+            return JournalPageModel.HasNewEntry(_paragraphs.Count, wsm.GetJournalSeen(quest.questId));
         }
 
         /// <summary>
@@ -166,9 +186,18 @@ namespace Game.UI
 
         private void UpdateTabStyles()
         {
-            if (_tabStarted   != null) _tabStarted.interactable   = _activeTab != QuestTab.Started;
-            if (_tabCompleted != null) _tabCompleted.interactable = _activeTab != QuestTab.Completed;
-            if (_tabFailed    != null) _tabFailed.interactable    = _activeTab != QuestTab.Failed;
+            SetWordOpen(_tabStarted,   _activeTab == QuestTab.Started);
+            SetWordOpen(_tabCompleted, _activeTab == QuestTab.Completed);
+            SetWordOpen(_tabFailed,    _activeTab == QuestTab.Failed);
+        }
+
+        // The open word is the non-interactable one (bone through the button's disabled tint) over its 3 px bar.
+        private static void SetWordOpen(Button word, bool open)
+        {
+            if (word == null) return;
+            word.interactable = !open;
+            var bar = word.transform.Find("ActiveBar");
+            if (bar != null) bar.gameObject.SetActive(open);
         }
     }
 }

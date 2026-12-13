@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: WarehouseInventory
   title: Counted Once More
+  giver: Osgar Pruitt
   description: A shipment has just come in for the Company, and Osgar Pruitt has the bill of lading that says what's in it. He wants a second pair of eyes on the four crates before he signs for it. Open them, check them against the list, and tell him what you found.
   startPart:
     fact: {fileID: 11400000, guid: 8bf5677b075bdd94a811a8ca3ba978c7, type: 2}
@@ -28,6 +29,8 @@ MonoBehaviour:
   failedParts:
   - fact: {fileID: 11400000, guid: b3fe3b3bc106dc84baaa22b0f665bda4, type: 2}
     entry: Osgar is dead. Nobody will sign for that shipment now.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
   steps:
   - title: Check the crates
     description: Four crates on the warehouse floor, one list. Open each and see that it matches.
@@ -41,3 +44,4 @@ MonoBehaviour:
       entry: Onions, six.
     - fact: {fileID: 11400000, guid: 5ec2200600c8f6147ad9156a4aa14882, type: 2}
       entry: Iron, four ingots.
+  notes: []

@@ -59,6 +59,11 @@ namespace Game.Core
         /// <summary>Daily ration state, keyed <c>Ration.{rationId}</c> (a <c>DailyRationDialogueNode</c> id). Saved apart from the facts.</summary>
         private readonly Dictionary<string, DailyRationState> _dailyRations = new Dictionary<string, DailyRationState>();
         /// <summary>
+        /// Journal paragraphs the player has seen per quest, keyed by <c>QuestSO.questId</c> (spec-journal-tab-and-seven-tab-hub):
+        /// the Journal marks NEW ENTRY on a quest with more paragraphs than this. Saved apart from the facts.
+        /// </summary>
+        private readonly Dictionary<string, int> _journalSeen = new Dictionary<string, int>();
+        /// <summary>
         /// Game time (<see cref="GameClock.Now"/>) at which each stored fact last turned false → true, keyed like
         /// <see cref="_worldFacts"/>. Read by <see cref="ElapsedFact"/>. No entry = set before timing existed or without a clock.
         /// </summary>
@@ -444,6 +449,48 @@ namespace Game.Core
             if (crafts != null)
                 foreach (var pair in crafts)
                     if (pair.Value > 0) _recipeCrafts[pair.Key] = pair.Value;
+        }
+
+        /// <summary>
+        /// True after a restore from a save made before the journal kept its seen counts: the Journal then takes the
+        /// current counts as seen on its next open (<see cref="MarkJournalSeen"/> clears it), so an old save shows no marks.
+        /// </summary>
+        public bool JournalSeenUnknown { get; private set; }
+
+        /// <summary>Journal paragraphs of quest <paramref name="questId"/> the player has seen (0 = none / unknown id).</summary>
+        public int GetJournalSeen(string questId)
+        {
+            if (string.IsNullOrEmpty(questId)) return 0;
+            return _journalSeen.TryGetValue(questId, out int count) ? count : 0;
+        }
+
+        /// <summary>Stores how many journal paragraphs of quest <paramref name="questId"/> the player has seen. Raises no event.</summary>
+        public void MarkJournalSeen(string questId, int count)
+        {
+            JournalSeenUnknown = false;
+            if (string.IsNullOrEmpty(questId)) { GameLog.Warn(TAG, "MarkJournalSeen called with an empty quest id"); return; }
+            if (count > 0) _journalSeen[questId] = count;
+            else _journalSeen.Remove(questId);
+        }
+
+        /// <summary>
+        /// Copy of every journal seen count; null while <see cref="JournalSeenUnknown"/> (an old save loaded and the
+        /// Journal not opened since), so saving again keeps "take a baseline on the next open" instead of "nothing seen".
+        /// </summary>
+        public Dictionary<string, int> CaptureJournalSeen() =>
+            JournalSeenUnknown ? null : new Dictionary<string, int>(_journalSeen);
+
+        /// <summary>
+        /// Replaces every journal seen count. Null (a save made before the field existed) → empty and
+        /// <see cref="JournalSeenUnknown"/>; an empty dictionary (new game) → nothing seen. Raises no events.
+        /// </summary>
+        public void RestoreJournalSeen(Dictionary<string, int> seen)
+        {
+            _journalSeen.Clear();
+            JournalSeenUnknown = seen == null;
+            if (seen == null) return;
+            foreach (var pair in seen)
+                if (!string.IsNullOrEmpty(pair.Key) && pair.Value > 0) _journalSeen[pair.Key] = pair.Value;
         }
 
         /// <summary>Copy of every daily ration state.</summary>

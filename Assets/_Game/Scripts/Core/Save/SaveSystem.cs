@@ -249,6 +249,10 @@ namespace Game.Core
                 dailyRations = WorldStateManager.Instance != null
                     ? WorldStateManager.Instance.CaptureDailyRations()
                     : new Dictionary<string, DailyRationState>(),
+                // Null while still unknown (old save, journal not opened since): see CaptureJournalSeen.
+                journalSeen = WorldStateManager.Instance != null
+                    ? WorldStateManager.Instance.CaptureJournalSeen()
+                    : new Dictionary<string, int>(),
                 factSetTimes = WorldStateManager.Instance != null
                     ? WorldStateManager.Instance.CaptureFactSetTimes()
                     : new Dictionary<string, double>(),
@@ -450,6 +454,7 @@ namespace Game.Core
             WorldStateManager.Instance?.RestoreFacts(data.worldFacts);
             WorldStateManager.Instance?.RestoreRecipeCrafts(data.recipeCrafts);
             WorldStateManager.Instance?.RestoreDailyRations(data.dailyRations);
+            WorldStateManager.Instance?.RestoreJournalSeen(data.journalSeen);
             WorldStateManager.Instance?.RestoreFactSetTimes(data.factSetTimes);
             WorldStateManager.Instance?.RestoreFactions(data.factions);
             if (_gameClock != null) _gameClock.Restore(data.worldTimeSeconds);
@@ -479,6 +484,7 @@ namespace Game.Core
                 WorldStateManager.Instance?.RestoreFacts(null);
                 WorldStateManager.Instance?.RestoreRecipeCrafts(null);
                 WorldStateManager.Instance?.RestoreDailyRations(null);
+                WorldStateManager.Instance?.RestoreJournalSeen(new Dictionary<string, int>()); // a new game: nothing seen
                 WorldStateManager.Instance?.RestoreFactSetTimes(null);
                 WorldStateManager.Instance?.RestoreFactions(null);
                 if (_gameClock != null) _gameClock.Restore(null);

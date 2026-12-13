@@ -13,7 +13,7 @@
 | `HUD/` | Health / stamina / XP bars, action bar, interaction prompt card, notification toasts |
 | `Inventory/` | Inventory grid, item detail panel + formatter, equipment, container (incl. loot) and trade screens |
 | `Crafting/` | Cooking / smithing screen (`CookingUI` Experiment / Recipes tabs, smithing = Recipes only, ingredient reference slots, recipe rows, recipe item card + `CookingRecipeActions`, inventory-grid adapter) — see `Scripts/UI/Crafting/CLAUDE.md` |
-| `Quest/` | Quest log screen, quest list / info panels |
+| `Quest/` | Journal tab (J): quest column, diary page, NEW ENTRY seen counts |
 | `Skills/` | Skills tab: skill list, skill detail panel + formatter |
 | `Factions/` | Factions tab (O): faction list + details, pure card model (`FactionScreenModel`) also used for the stats-screen rank lines |
 | `Dialogue/` | NPC dialogue panel, topic / choice display, keyboard shortcuts |

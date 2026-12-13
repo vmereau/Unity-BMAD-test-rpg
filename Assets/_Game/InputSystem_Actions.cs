@@ -309,6 +309,24 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""GlossaryToggle"",
+                    ""type"": ""Button"",
+                    ""id"": ""91055a01-9105-4105-8105-91055a019105"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MapToggle"",
+                    ""type"": ""Button"",
+                    ""id"": ""3a9a0001-3a9a-4a9a-8a9a-3a9a00013a9a"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""QuickSave"",
                     ""type"": ""Button"",
                     ""id"": ""5a7e0001-5a7e-4a7e-8a7e-5a7e00015a7e"",
@@ -871,6 +889,28 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""FactionsToggle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""91055a02-9105-4105-8105-91055a029105"",
+                    ""path"": ""<Keyboard>/g"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""GlossaryToggle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3a9a0002-3a9a-4a9a-8a9a-3a9a00023a9a"",
+                    ""path"": ""<Keyboard>/m"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""MapToggle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1830,6 +1870,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_QuestLogToggle = m_Player.FindAction("QuestLogToggle", throwIfNotFound: true);
         m_Player_SkillsToggle = m_Player.FindAction("SkillsToggle", throwIfNotFound: true);
         m_Player_FactionsToggle = m_Player.FindAction("FactionsToggle", throwIfNotFound: true);
+        m_Player_GlossaryToggle = m_Player.FindAction("GlossaryToggle", throwIfNotFound: true);
+        m_Player_MapToggle = m_Player.FindAction("MapToggle", throwIfNotFound: true);
         m_Player_QuickSave = m_Player.FindAction("QuickSave", throwIfNotFound: true);
         m_Player_QuickLoad = m_Player.FindAction("QuickLoad", throwIfNotFound: true);
         m_Player_ToggleStealthDebug = m_Player.FindAction("ToggleStealthDebug", throwIfNotFound: true);
@@ -1964,6 +2006,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_QuestLogToggle;
     private readonly InputAction m_Player_SkillsToggle;
     private readonly InputAction m_Player_FactionsToggle;
+    private readonly InputAction m_Player_GlossaryToggle;
+    private readonly InputAction m_Player_MapToggle;
     private readonly InputAction m_Player_QuickSave;
     private readonly InputAction m_Player_QuickLoad;
     private readonly InputAction m_Player_ToggleStealthDebug;
@@ -2045,6 +2089,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         public InputAction @SkillsToggle => m_Wrapper.m_Player_SkillsToggle;
         /// <summary>Provides access to the underlying input action "Player/FactionsToggle".</summary>
         public InputAction @FactionsToggle => m_Wrapper.m_Player_FactionsToggle;
+        /// <summary>Provides access to the underlying input action "Player/GlossaryToggle".</summary>
+        public InputAction @GlossaryToggle => m_Wrapper.m_Player_GlossaryToggle;
+        /// <summary>Provides access to the underlying input action "Player/MapToggle".</summary>
+        public InputAction @MapToggle => m_Wrapper.m_Player_MapToggle;
         /// <summary>Provides access to the underlying input action "Player/QuickSave".</summary>
         public InputAction @QuickSave => m_Wrapper.m_Player_QuickSave;
         /// <summary>Provides access to the underlying input action "Player/QuickLoad".</summary>

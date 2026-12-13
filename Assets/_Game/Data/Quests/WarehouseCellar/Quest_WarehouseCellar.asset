@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: WarehouseCellar
   title: A Look in the Cellar
+  giver: Warden Voss
   description: The Company's cargo leaves from the warehouse, and Warden Voss wants to know what's under it. Get into the warehouse cellar and look around. Osgar Pruitt keeps the key, if he trusts you enough to lend it.
   startPart:
     fact: {fileID: 11400000, guid: ce4b4f6eda1dcc148b9fecd9d4a321b9, type: 2}
@@ -24,9 +25,13 @@ MonoBehaviour:
   failedParts:
   - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
     entry: Voss is dead. Nobody's waiting to hear what's under the warehouse.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
   steps:
   - title: Into the cellar
     description: Osgar has the key. Without it, there are other ways through a lock.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 9e841b8555f9ae842ac709e670bb5f9c, type: 2}
       entry: 'I''m in the warehouse cellar: casks, crates, sacks, all the Company''s.'
+  notes: []

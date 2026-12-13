@@ -37,6 +37,11 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   null in older saves → fresh state), captured in `BuildSaveData`, restored with the facts in `BeginLoad`
   (`WorldStateManager.RestoreFactions`, no events), reset in `FailLoad`. Derived shunning and discovery are not saved
   (computed from facts). Rules: `Scripts/Factions/CLAUDE.md`.
+- Journal seen counts: optional `SaveData.journalSeen` (quest id → paragraphs seen, for NEW ENTRY;
+  spec-journal-tab-and-seven-tab-hub), captured in `BuildSaveData`, restored in `BeginLoad`. **Null ≠ empty**: null (older
+  saves) → `WorldStateManager.JournalSeenUnknown`, the Journal takes the current counts as seen on its next open (and a
+  save made meanwhile writes null again); `FailLoad`
+  restores an empty dictionary (new game: nothing seen). Rules: `Scripts/UI/Quest/CLAUDE.md`.
 - Status effects: `PlayerSaveData.statusEffects` (`StatusEffectSaveData`: effectId, absolute appliedAt / expiresAt,
   total, paid; missing in older saves → none), restored by `PlayerSaveAdapter` after `RestoreHealth` via
   `StatusEffectHost.Restore` — they resume from the clock restored in `BeginLoad`. See `Scripts/StatusEffects/CLAUDE.md`.

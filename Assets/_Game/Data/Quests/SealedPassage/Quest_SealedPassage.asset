@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: SealedPassage
   title: The Sealed Passage
+  giver: Bren
   description: The Company sealed the crack in the quarry's south face with a locked door overnight, without warning. Bren believes his lad Odo slipped in the night before and was walled in. The lock is simple, and Dace keeps the key in his hut. There is also an old goat track over the rock from the wilderness, but nobody goes out there. Get inside and find out what became of Odo.
   startPart:
     fact: {fileID: 11400000, guid: ca5e108bd56096c4999f3564d71bd81d, type: 2}
@@ -28,14 +29,19 @@ MonoBehaviour:
   failedParts:
   - fact: {fileID: 11400000, guid: bcff5b9fad839f848a4cd3870b5462f7, type: 2}
     entry: Bren is dead. There is no one left to tell.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
   steps:
   - title: Past the sealed crack
     description: The crack is shut behind a Company door. I could pick its lock, take the key from Dace's hut, or brave the old goat track from the wilderness.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: a92f0664bf4836e4ab22ed0a20df8e45, type: 2}
       entry: I made it past the sealed crack.
   - title: Find Odo
     description: Search the new cut and the old stones beyond it.
+    progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 3c06312fefa99b34f8a00ce94795b7a6, type: 2}
       entry: I found Odo, and took the ring from his hand.
+  notes: []

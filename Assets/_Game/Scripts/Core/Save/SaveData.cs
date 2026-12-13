@@ -147,6 +147,11 @@ namespace Game.Core
         /// <summary>Daily ration key → ration day + count taken. Optional: null in saves made before it existed (= every ration full).</summary>
         public Dictionary<string, DailyRationState> dailyRations;
         /// <summary>
+        /// Quest id → journal paragraphs the player has seen (NEW ENTRY marks). Optional: null in saves made before it
+        /// existed (= the next journal open takes the current counts as seen).
+        /// </summary>
+        public Dictionary<string, int> journalSeen;
+        /// <summary>
         /// Fact key → game time it turned true (for <c>ElapsedFact</c>). Optional: null in saves made before it existed
         /// (= every true fact counts as set long ago).
         /// </summary>

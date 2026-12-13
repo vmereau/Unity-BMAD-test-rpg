@@ -32,7 +32,7 @@ namespace Game.Editor
         {
             "Inventory/InventoryRow.prefab", "Inventory/InventoryFilterTab.prefab", "Cooking/CookingRecipeRow.prefab",
             "Dialogue/TopicButtonPrefab.prefab", "Factions/FactionRow.prefab", "Items/ItemStatRow.prefab",
-            "QuestLog/QuestLogButton.prefab", "QuestLog/QuestPartPrefab.prefab", "SaveSlotEntry.prefab", "Skills/SkillSlot.prefab",
+            "QuestLog/QuestLogButton.prefab", "SaveSlotEntry.prefab", "Skills/SkillSlot.prefab",
         };
 
         /// <summary>

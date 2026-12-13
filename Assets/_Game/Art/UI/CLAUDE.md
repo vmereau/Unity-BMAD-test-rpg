@@ -58,7 +58,7 @@ the border thickness wanted in game; the import step converts it.
 | `Panel` | Inventory / detail / quest / skills / stats panels, container & trade columns, dialogue band, game-menu window, confirm window | 384×800 … 1100×300 | 16 | Sliced | — |
 | `Card` | Interaction prompt card, notification toast, speech bubble | ~147×61, toast rows | 6 | Sliced | — |
 | `Button` | `Common/ActionButton` (menus, death screen, confirm, detail actions) | 420×72, 220×72, 160×80 | 8 | Sliced | Tint (`ActionButton` uses Color Tint) |
-| `Tab` | `TabBar` buttons, quest-log Started / Completed / Failed | 243×100, 160×80 | 8 | Sliced | Tint; optional `Tab_Active` |
+| `Tab` | Unused since the Slate & Bone strip (tabs and the Journal words are plain words on a hairline) | 243×100, 160×80 | 8 | Sliced | Tint; optional `Tab_Active` |
 | `KeyBadge` | Interaction prompt `KeyBadge`, action-bar key label backing | 32×32, 20×16 | 4 | Sliced | — |
 | `BarTrack` | Health / stamina / XP bar background | 384×22, 384×6 | 3 (XP: 1) | Sliced | — |
 | `BarFill` | Health / stamina / XP fill — **one neutral sprite tinted per bar** (dull red, ochre, brass) | 384×22 inset 2 | none | Health: **Filled** horizontal (`fillAmount`); stamina / XP: Simple (scaled by `localScale.x`) | — |
@@ -103,7 +103,7 @@ Both are built by `SlateFonts` (`Editor/UI/`), whose `Tools/UI/Apply Slate Body 
 the body face in the Slate & Bone prefabs and `UICanvas` subtrees (idempotent; the builders' body constant points to
 it). A shared prefab that non-Slate screens also use (`Common/ActionButton`) stays on Liberation; its instances inside
 Slate prefabs carry the body font as an override. A new Slate prefab with body text goes into `SlateFonts.ScopePrefabs`.
-Screens not yet reskinned (quest log, stats, skills, factions, crafting, Esc menu, death, confirm, sleep, loading) keep
+Screens not yet reskinned (stats, skills, factions, crafting, Esc menu, death, confirm, sleep, loading) keep
 `LiberationSans SDF`, still the TMP default font. No face has ❖ ◆ ◊ ▲ ● ✕ ✓: draw such marks as a rotated `Image`,
 not as text.
 
@@ -203,7 +203,7 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   Matrix`) runs every screen × 100 / 140 / 200 % × 1280×720 / 2560×1440 / 3840×2160 (HUD × 75 / 100 / 150 %), writes
   `Temp/UiScaleCaptures/matrix.txt` and a 4K 200 % capture per screen. Must report 0 issues. It takes ~2 min: over MCP
   the call can drop while Unity keeps running — wait for `matrix.txt`.
-- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `QuestLog`, `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
+- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
   tab, item card without its runtime-hidden price row), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen`,
   `ConfirmDialog`, `Loading` (`UILayoutCapture.Screens` — update it when the
   hierarchy changes). Menu: `Tools/UI/Capture All Layout Previews`. MCP: `execute_code` →
@@ -219,4 +219,5 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   centre must read well around a gray square: dark and plain.
 - **Stat polarity colors** (`StatPolarity`) and the **illegal (theft) prompt red** are text tints — use the
   palette's muted green / dried-blood red, never saturated.
-- Tab bar labels: **"Inventory" · "Quests" · "Stats" · "Skills"** (keys I · J · P · K).
+- Tab strip words: **Inventory · Journal · Glossary · Stats · Skills · Factions · Map** (keys I · J · G · P · K · O · M;
+  Glossary and Map greyed until their screens exist).

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: GangNightRun
   title: Before the Count
+  giver: Brann
   description: Brann's goods leave the camp as Company cargo. Tonight a run of them goes from the gang house basement, through the tunnel, into the crate in the warehouse cellar's side room, between nine and the second hour, before the count. Brann has given me the keys.
   startPart:
     fact: {fileID: 11400000, guid: 81aa2b88bacdd3c42ac4321db8bc6043, type: 2}

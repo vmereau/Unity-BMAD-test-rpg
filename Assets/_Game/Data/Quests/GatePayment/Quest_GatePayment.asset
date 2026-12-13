@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: GatePayment
   title: Five a Boat
+  giver: Brann
   description: Brann will trust anyone with paper. Coin is another matter. He's given me ten to carry to Edwy Marl, the night guard of the wilderness gate, who watches the road while the gang's boats go by on the lake. Hand it over after dark, then tell Brann it's done.
   startPart:
     fact: {fileID: 11400000, guid: ea28b258c211a4b4293c8f1d3ff4f995, type: 2}

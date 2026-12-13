@@ -5,6 +5,11 @@ using UnityEngine;
 
 namespace Game.UI
 {
+    /// <summary>
+    /// The Journal tab (J; spec-journal-tab-and-seven-tab-hub): the column of quests under In progress / Done / Failed and
+    /// the diary page of the picked quest. Closing it stores every quest's paragraph count as seen
+    /// (<see cref="WorldStateManager.MarkJournalSeen"/>), which clears the NEW ENTRY marks.
+    /// </summary>
     public class QuestLogUI : MonoBehaviour, IScreenPanel
     {
         private const string TAG = "[QuestLogUI]";
@@ -21,6 +26,7 @@ namespace Game.UI
         [SerializeField] private GameEventSO_Fact _onFactChanged;
 
         private bool _refreshPending;
+        private bool _warnedEmptyId;
 
         private void OnEnable()
         {
@@ -45,15 +51,36 @@ namespace Game.UI
             if (_listPanel == null) { GameLog.Warn(TAG, "_listPanel is not assigned."); return; }
             if (_infoPanel == null) { GameLog.Warn(TAG, "_infoPanel is not assigned."); return; }
             CursorManager.Unlock();
+            // A save made before the seen counts existed: take what is written now as seen (no marks after the load).
+            if (WorldStateManager.Instance != null && WorldStateManager.Instance.JournalSeenUnknown) MarkAllSeen();
             RefreshList(); // auto-selects → HandleSelectionChanged shows the quest or the empty state
-            GameLog.Info(TAG, "Quest Log opened");
+            GameLog.Info(TAG, "Journal opened");
         }
 
         public void OnScreenClose()
         {
+            MarkAllSeen();
             if (_infoPanel != null) _infoPanel.Hide();
             CursorManager.Lock();
-            GameLog.Info(TAG, "Quest Log closed");
+            GameLog.Info(TAG, "Journal closed");
+        }
+
+        // Every quest's paragraphs count as read once the journal closes (NEW ENTRY = gained since then).
+        private void MarkAllSeen()
+        {
+            var wsm = WorldStateManager.Instance;
+            if (wsm == null || _allQuests == null) return;
+            foreach (var quest in _allQuests)
+            {
+                if (quest == null) continue;
+                if (string.IsNullOrEmpty(quest.questId))
+                {
+                    if (!_warnedEmptyId) GameLog.Warn(TAG, $"Quest '{quest.name}' has no questId — it is never marked NEW ENTRY.");
+                    _warnedEmptyId = true;
+                    continue;
+                }
+                wsm.MarkJournalSeen(quest.questId, JournalPageModel.ParagraphCount(quest));
+            }
         }
 
         public void SelectQuest(QuestSO quest)

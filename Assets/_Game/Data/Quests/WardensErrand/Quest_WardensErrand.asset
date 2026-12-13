@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: WardensErrand
   title: The Warden's Errand
+  giver: Warden Voss
   description: Warden Voss puts every newcomer to work. He has me carry the Company's notices to the four work-site managers.
   startPart:
     fact: {fileID: 11400000, guid: 422824fa208b3a141a51cd803d410b49, type: 2}
@@ -24,6 +25,8 @@ MonoBehaviour:
   failedParts:
   - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
     entry: Voss is dead. There's no one to report to.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
   steps:
   - title: Deliver the Warden's notices
     description: Hand each manager their notice in person.
@@ -47,3 +50,4 @@ MonoBehaviour:
       entry: All four notices are delivered. I should report back to Voss.
     - fact: {fileID: 11400000, guid: 544887acd4574594fa336a0184c07167, type: 2}
       entry: Reported back to Voss.
+  notes: []

@@ -8,6 +8,10 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
+    /// <summary>
+    /// One quest row of the Journal column (Slate list row): the title, NEW ENTRY in torch when the quest gained a
+    /// paragraph since the journal was last closed. Hover = raised, picked = row-selected + the bone bar on the left.
+    /// </summary>
     public class QuestButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         private const string TAG = "[QuestButtonUI]";
@@ -15,9 +19,13 @@ namespace Game.UI
         [SerializeField] private TMP_Text _titleText;
         [SerializeField] private Button _button;
         [SerializeField] private Image _backgroundImage;
-        [SerializeField] private Color _normalColor = new Color(0.15f, 0.15f, 0.15f, 0.8f);
-        [SerializeField] private Color _hoverColor  = new Color(0.30f, 0.30f, 0.30f, 0.9f);
-        [SerializeField] private Color _selectedColor = new Color(0.35f, 0.30f, 0.18f, 0.95f);
+        [Tooltip("The 6 px bone bar on the left of the picked row.")]
+        [SerializeField] private GameObject _selectedBar;
+        [Tooltip("NEW ENTRY word (torch), shown while the quest has unseen paragraphs.")]
+        [SerializeField] private GameObject _newEntryMark;
+        [SerializeField] private Color _normalColor = new Color(0f, 0f, 0f, 0f);
+        [SerializeField] private Color _hoverColor  = UiSlate.Raised;
+        [SerializeField] private Color _selectedColor = UiSlate.RowSelected;
 
         private QuestSO _quest;
         private QuestLogUI _parent;
@@ -35,7 +43,7 @@ namespace Game.UI
         }
 
         /// <summary>Returns false when the row could not be bound (missing references) — the caller discards it.</summary>
-        public bool Bind(QuestSO quest)
+        public bool Bind(QuestSO quest, bool hasNewEntry)
         {
             if (_titleText == null) { GameLog.Warn(TAG, "_titleText is not assigned."); return false; }
             if (_button == null)    { GameLog.Warn(TAG, "_button is not assigned."); return false; }
@@ -43,6 +51,7 @@ namespace Game.UI
 
             _quest = quest;
             _titleText.text = quest.title;
+            if (_newEntryMark != null) _newEntryMark.SetActive(hasNewEntry);
 
             if (_selectAction != null) _button.onClick.RemoveListener(_selectAction);
             _selectAction = () => _parent.SelectQuest(_quest);
@@ -65,6 +74,7 @@ namespace Game.UI
 
         private void UpdateColor()
         {
+            if (_selectedBar != null) _selectedBar.SetActive(_selected);
             if (_backgroundImage == null) return;
             _backgroundImage.color = _selected ? _selectedColor : _hovered ? _hoverColor : _normalColor;
         }

@@ -65,7 +65,13 @@ setter exists in code, V3). Confirm with the user before proceeding.
 
 `QuestEditActions.CreateQuest(id, title, description)` → `Data/Quests/{QuestId}/Quest_{QuestId}.asset`, already
 added to QuestLogUI. Then add the steps (`AddStep`, `SetStepTitle`, `SetStepDescription`) and the parts
-(`AddPart`) — empty for now. Check `read_console`.
+(`AddPart`) — empty for now. Set `QuestSO.giver` to the giver NPC's `entityName` (e.g. "Reeve Pell"; a
+`SerializedObject` write, then `AssetDatabase.SaveAssets`): the Journal page shows it as "giver · state". Check
+`read_console`.
+
+**Journal page** (spec-journal-tab-and-seven-tab-hub): the player reads the entries reached so far as one diary
+(start entry, step part entries, notes, outcome entry; no step titles) and the first open step's `description` under
+NEXT. Write entries in the hero's voice so they read on from each other; each step description is the next thing to do.
 
 **Progress toasts** (spec-quest-progress-toast) come for free from the parts: when a started quest's step gains a true
 part, the HUD shows a quest toast "<label>: k/n"; when the step completes, "<label>: n/n" or "<step title> — done",

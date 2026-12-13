@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: SmugglersTunnel
   title: Bigger Than It Looks
+  giver: Warden Voss
   description: Warden Voss thinks Venn's grain was the small end of something. The Company's cargo leaves the camp clean and counted, and yet the gang never runs short of what it sells. Voss is short of men he can trust, so he wants the new face to find out how it's done. Ask around, earn a friend or two, and see where it leads.
   startPart:
     fact: {fileID: 11400000, guid: 8dd7c39e53ec07b48b86b0050ba7c73f, type: 2}
@@ -28,6 +29,8 @@ MonoBehaviour:
   failedParts:
   - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
     entry: Voss is dead. Whatever the gang moves now, nobody's asking.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
   steps:
   - title: The cellar's other door
     description: Whatever the gang sells leaves the camp somehow, and the Company's cargo leaves from the warehouse.
