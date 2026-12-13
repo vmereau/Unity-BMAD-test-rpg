@@ -1,0 +1,807 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Slate & Bone — comparison 1</title>
+<style>
+*{box-sizing:border-box}html{font-size:calc(100vw / 19.2)}
+body{margin:0;background:#141312;color:#cfc8b8;font:16PX/1.5 "Segoe UI",system-ui,sans-serif}
+.doc{padding:28PX 40PX;max-width:1100PX}.doc h1{font-size:26PX;margin:0 0 6PX}.doc p{margin:6PX 0;color:#b9b2a2}
+.nav a{color:#E0A35A;margin-right:18PX;text-decoration:none;font-weight:600}.nav a.here{color:#fff;border-bottom:2PX solid #E0A35A}
+.sw{display:flex;gap:8PX;flex-wrap:wrap;margin:12PX 0}.sw span{width:92PX;height:54PX;font-size:11PX;padding:4PX 6PX;display:flex;align-items:flex-end;border:1PX solid #0006}
+.cap0{padding:14PX 40PX 6PX;font-weight:600;color:#E0A35A;font-size:15PX}
+.stage{width:19.2rem;height:10.8rem;position:relative;overflow:hidden;font-size:0.18rem;line-height:1.35}
+.stage *{position:relative}.stage img{display:block}
+.an{position:absolute!important;font:600 0.13rem/1.3 Consolas,monospace;color:#8fd0e6;border:1PX dashed #8fd0e6;background:#06202bcc;padding:0.04rem 0.08rem;z-index:50;max-width:3.3rem}
+.row{display:grid;align-items:center}.row .ic img{width:100%;height:100%}.ic{display:block}
+.ql{position:absolute!important;right:0;bottom:0;font-style:normal}
+.q{font-style:normal;margin-left:0.08rem}.bd{font-weight:400;margin-left:0.1rem;white-space:nowrap}
+.wt,.vl{text-align:right}
+.doll{width:4.96rem;height:8rem}.doll>*{position:absolute}.sil{left:1.18rem;top:0.74rem;width:2.6rem;height:7rem}
+.slot{width:0.88rem;height:0.88rem;display:flex;align-items:center;justify-content:center}.slot img{width:84%;height:84%}
+.slot em{font-style:normal;font-size:0.15rem;letter-spacing:.0.05rem}
+.cap{width:0.88rem;text-align:center;font-size:0.17rem}.lead{height:0;transform-origin:0 0}
+.sr,.pr{display:grid}.acts{display:flex}.btn{text-align:center}
+.qs{display:inline-flex;align-items:center;justify-content:center}.qs img{width:81%;height:81%}
+.qs kbd{position:absolute;left:0.03rem;top:0.01rem;z-index:3;text-shadow:0 0 0.03rem #000,0 0 0.03rem #000}.qs i{position:absolute;right:0.04rem;bottom:0.01rem;font-style:normal}
+kbd{font-family:inherit}
+.ctx{position:absolute!important;z-index:20;display:flex;flex-direction:column}
+/* HUD scene shared */
+.world,.ground,.npc,.focus,.prompt,.cross,.bars,.qbar,.toasts,.subs{position:absolute!important}
+.world{inset:0;background:
+ radial-gradient(ellipse 9rem 3rem at 62% 46%,#c98a4a55,transparent 70%),
+ linear-gradient(#27303f 0,#4c5560 30%,#8d7a5e 47%,#3d3a2c 48%,#2c2e22 62%,#1c1d17 100%)}
+.ground{left:0;right:0;top:3.3rem;height:2.1rem;background:
+ conic-gradient(from 150deg at 12% 100%,#171c17 0 60deg,transparent 0),conic-gradient(from 150deg at 30% 100%,#1b211b 0 60deg,transparent 0),
+ conic-gradient(from 150deg at 80% 100%,#171c17 0 60deg,transparent 0),conic-gradient(from 150deg at 94% 100%,#1b211b 0 60deg,transparent 0)}
+.npc{left:10.1rem;top:3.3rem;width:1.9rem;height:5.12rem;filter:brightness(.55)}
+.focus{left:9.55rem;top:2.68rem;width:3rem;text-align:center}
+.prompt{left:10.4rem;top:5.6rem;display:flex;align-items:center;gap:0.1rem}
+.cross{left:9.57rem;top:5.37rem;width:0.06rem;height:0.06rem;background:#D8CCB0aa}
+.bar{overflow:hidden}.bar i{display:block;height:100%}.bar span{position:absolute!important;inset:0;text-align:center}
+.toasts{display:flex;flex-direction:column}.toast{display:flex;align-items:center}
+.subs{left:4.6rem;width:10rem;top:8rem;text-align:center}.subs span{display:inline-block}
+
+.B{font-family:"Segoe UI",system-ui,sans-serif;color:#E4DCC8}
+.B .disp,.B .tab,.B .ttl,.B .dn,.B .ph{font-family:Bahnschrift,"Arial Narrow",sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.015rem}
+.B .scrim{position:absolute;inset:0;background:linear-gradient(90deg,#0b0d12 0,#0b0d12aa 48%,#0b0d1255 70%,#0b0d12cc 100%)}
+.B .col{position:absolute;left:0.7rem;top:0;width:8.5rem;height:10.8rem;background:#171B24f2;border-left:0.02rem solid #E4DCC8;border-right:0.02rem solid #E4DCC8;box-shadow:inset 0.06rem 0 0 #171B24,inset 0.07rem 0 0 #E4DCC850,inset -0.06rem 0 0 #171B24,inset -0.07rem 0 0 #E4DCC850}
+.B .tabs{display:flex;margin:0.36rem 0.26rem 0;border:0.02rem solid #E4DCC8;clip-path:polygon(0.18rem 0,calc(100% - 0.18rem) 0,100% 50%,calc(100% - 0.18rem) 100%,0.18rem 100%,0 50%);background:#E4DCC8;gap:0.02rem;padding:0 0.2rem}
+.B .tab{flex:1;height:0.52rem;display:flex;align-items:center;justify-content:center;gap:0.08rem;font-size:0.23rem;background:#171B24;color:#A7A9AC}
+.B .tab.on{background:#E4DCC8;color:#171B24}.B .tab kbd{display:none}
+.B kbd{font:700 0.14rem "Segoe UI";border:0.015rem solid #E4DCC8;padding:0.01rem 0.06rem;min-width:0.24rem;text-align:center;color:#E4DCC8;letter-spacing:0}
+.B .ttl{text-align:center;font-size:0.4rem;margin-top:0.22rem;line-height:1}
+.B .rule{margin:0.1rem 0.9rem 0;height:0.14rem;border-top:0.02rem solid #E4DCC8}.B .rule:after{content:"";position:absolute;left:50%;top:-0.09rem;width:0.14rem;height:0.14rem;margin-left:-0.07rem;border:0.02rem solid #E4DCC8;background:#171B24;transform:rotate(45deg)}
+.B .sum{display:flex;justify-content:space-between;margin:0 0.9rem;color:#A7A9AC}.B .sum b{color:#E4DCC8;font-weight:600}
+.B .rail{position:absolute;left:-0.3rem;top:2.32rem;display:flex;flex-direction:column;gap:0.22rem}
+.B .fg{width:0.46rem;height:0.46rem;background:#171B24;border:0.02rem solid #E4DCC8;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.B .fg img{width:0.3rem;height:0.3rem;transform:rotate(-45deg);filter:grayscale(1) brightness(1.5)}
+.B .fg.on{background:#E0A35A;border-color:#E0A35A}.B .fg.on img{filter:brightness(.15)}
+.B .tools{margin:0.16rem 0.56rem 0.06rem 0.64rem}.B .search{display:block;height:0.42rem;border:0;border-bottom:0.02rem solid #A7A9AC;color:#A7A9AC;padding:0.08rem 0.04rem}
+.B .list{margin:0 0.4rem 0 0.56rem}
+.B .row{grid-template-columns:0.48rem 1fr 1.18rem 1.2rem 0.62rem 0.58rem;gap:0.1rem;height:0.46rem;padding:0 0.08rem}
+.B .row .ic{width:0.42rem;height:0.42rem;background:#0E1118;border:0.015rem solid #E4DCC870}
+.B .row.head{height:0.32rem;font-size:0.14rem;letter-spacing:0.015rem;text-transform:uppercase;color:#A7A9AC;border-bottom:1PX solid #E4DCC860}.B .row.head u{text-decoration:none;color:#E0A35A}
+.B .row.sel{background:#E4DCC8;color:#171B24}.B .row.sel .ty,.B .row.sel .wt,.B .row.sel .bd{color:#3a3f4a}.B .row.sel .ic{border-color:#171B24}
+.B .row.hov{background:#232936}.B .row.junk{color:#A7A9AC}
+.B .ty,.B .wt{color:#A7A9AC}
+.B .ql{font:700 0.11rem "Segoe UI";background:#E4DCC8;color:#171B24;padding:0 0.03rem}
+.B .bd{font-size:0.14rem;color:#A7A9AC;text-transform:uppercase;letter-spacing:.0.05rem}.B .bd-stolen{color:#C96A5E}.B .bd-new{color:#E0A35A}.B .bd-worn{color:#8FA06A}
+.B .foot{position:absolute;left:0.64rem;right:0.48rem;top:9.08rem;display:flex;justify-content:space-between;color:#A7A9AC;border-top:1PX solid #E4DCC860;padding-top:0.08rem}.B .foot b{color:#E4DCC8}
+.B .qb{position:absolute;left:0;right:0;top:9.6rem;text-align:center}
+.B .qs{width:0.6rem;height:0.6rem;background:#0E1118;border:0.015rem solid #E4DCC8;margin:0 0.03rem}
+.B .qs kbd{border:0;padding:0;min-width:0;background:#E4DCC8;color:#171B24;width:0.16rem;left:0;top:0;font-size:0.12rem}.B .qs i{font-size:0.14rem;font-weight:600}
+.B .when{position:absolute;left:0;right:0;top:10.36rem;text-align:center;color:#A7A9AC;font-size:0.16rem}
+.B .card{position:absolute;left:9.44rem;top:3.16rem;width:4.3rem;background:#171B24;border:0.02rem solid #E4DCC8;box-shadow:0 0 0 0.05rem #171B24,0 0 0 0.06rem #E4DCC850;padding:0.2rem 0.22rem}
+.B .dh{display:block;text-align:center}.B .dh .ic{display:none}.B .dn{font-size:0.34rem;line-height:1.1}.B .dc{color:#A7A9AC;font-size:0.17rem}
+.B .cmp{margin-top:0.12rem;text-align:center;font-size:0.16rem;color:#A7A9AC;border-top:0.02rem solid #E4DCC8;padding-top:0.1rem}.B .cmp b{color:#E4DCC8}
+.B .sr{grid-template-columns:1fr 0.6rem 1.32rem;padding:0.05rem 0}.B .sr span:nth-child(2),.B .sr span:nth-child(3){text-align:right;font-weight:600}
+.B .sr.req{background:#0E1118;margin:0.08rem -0.22rem 0;padding:0.08rem 0.22rem}
+.B .up{color:#8FA06A}.B .dn2{color:#C96A5E}
+.B .note2{margin-top:0.1rem;font-size:0.16rem;color:#E0A35A}.B .desc{color:#A7A9AC;font-style:italic;font-size:0.17rem;margin:0.1rem 0}
+.B .pr{grid-template-columns:1fr auto;font-size:0.17rem;color:#A7A9AC}.B .pr span:last-child{color:#E4DCC8}
+.B .acts{gap:0.06rem;margin-top:0.14rem}.B .btn{flex:1;border:0.015rem solid #E4DCC8;padding:0.08rem 0;font-size:0.16rem}.B .btn.pri{background:#E4DCC8;color:#171B24;font-weight:700}
+.B .hint{margin-top:0.1rem;font-size:0.15rem;color:#A7A9AC;text-align:center}
+.B .dollw{position:absolute;left:13.96rem;top:1.5rem}
+.B .ph{position:absolute;left:13.96rem;top:1.08rem;width:4.96rem;text-align:center;font-size:0.26rem}
+.B .sil{filter:brightness(.5);opacity:.9}
+.B .slot{background:#0E1118e6;border:0.02rem solid #E4DCC8}.B .slot.valid{border-color:#8FA06A;outline:0.03rem solid #8FA06A;outline-offset:0.02rem}
+.B .slot em{color:#A7A9AC}.B .cap{color:#E4DCC8;font-size:0.16rem;text-shadow:0 0.01rem 0.03rem #000}
+.B .lead{border-top:0.02rem dashed #E4DCC890}.B .lead.valid{border-top:0.03rem dashed #8FA06A}
+.B .ctx{left:10.4rem;top:8.2rem;width:2.3rem;background:#171B24;border:0.02rem solid #E4DCC8}.B .ctx span{padding:0.07rem 0.14rem}.B .ctx .on{background:#E4DCC8;color:#171B24}
+/* HUD */
+.B .focus b{font:600 0.24rem Bahnschrift,"Arial Narrow",sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.02rem;text-shadow:0 0 0.04rem #000,0 0.01rem 0 #000}
+.B .prompt{font-size:0.2rem;text-shadow:0 0 0.04rem #000,0 0.01rem 0 #000}.B .prompt kbd{font-size:0.17rem;background:#171B24}
+.B .bars{left:0.6rem;top:9.84rem;width:3.4rem}.B .bar{height:0.12rem;background:#0E1118cc;border:0.015rem solid #E4DCC8;margin-bottom:0.06rem}
+.B .bar.hp i{background:#b4483d}.B .bar.sta i{background:#c9a24a}.B .bar.xp{height:0.05rem;border-width:0.01rem;width:3.4rem}.B .bar.xp i{background:#E4DCC8}
+.B .bar span{display:none}
+.B .qbar{right:0.6rem;top:9.76rem}
+.B .toasts{right:0.6rem;top:3rem;width:3.8rem;gap:0.04rem;align-items:flex-end}
+.B .toast{background:#171B24e6;border-right:0.03rem solid #E4DCC8;padding:0.07rem 0.14rem;gap:0.1rem;font-size:0.18rem}
+.B .toast img{width:0.32rem;height:0.32rem}.B .toast em{font-style:normal;color:#E0A35A}.B .toast b{font-weight:600}
+.B .subs b{display:block;font:600 0.19rem Bahnschrift,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.02rem;color:#E0A35A}
+.B .subs span{background:#0E1118d9;padding:0.06rem 0.18rem;font-size:0.25rem}
+
+.V .wt{display:none}.V .row{grid-template-columns:0.48rem 1fr 1.5rem 1.5rem 0.7rem}.an{display:none}
+.crop{position:relative;overflow:hidden;border:1PX solid #E4DCC840}.shift{position:absolute}
+.opts{display:flex;flex-wrap:wrap;gap:0.24rem 0.2rem;padding:0 0.2rem 0.3rem}.ol{font-size:15PX;color:#b9b2a2;margin:0 0 6PX}.ol b{color:#E0A35A;font-size:17PX;margin-right:6PX}
+.doc{padding-bottom:6PX}.nav a{font-size:14PX}
+/* headings: serif small caps */
+.hserif .disp,.hserif .tab,.hserif .ttl,.hserif .dn,.hserif .ph{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-stretch:normal;text-transform:none;font-variant:small-caps;letter-spacing:0.02rem}
+.hserif .tab{font-size:0.21rem}
+/* body: serif */
+.bserif{font-family:Georgia,Cambria,serif}
+/* selected row: torch outline */
+.selout .row.sel{background:#E0A35A22;color:#E4DCC8;box-shadow:inset 0.04rem 0 0 #E0A35A,inset 0 0 0 1PX #E0A35A}
+.selout .row.sel .ty,.selout .row.sel .bd{color:#A7A9AC}.selout .row.sel .bd-new{color:#E0A35A}.selout .row.sel .ic{border-color:#E4DCC870}
+/* selected row: bone bar + lift */
+.selbar .row.sel{background:#2c3342;color:#E4DCC8;box-shadow:inset 0.06rem 0 0 #E4DCC8}
+.selbar .row.sel .ty,.selbar .row.sel .bd{color:#A7A9AC}.selbar .row.sel .bd-new{color:#E0A35A}.selbar .row.sel .ic{border-color:#E4DCC8}
+/* paper doll: framed panel on the right */
+.dframe .dollw{background:#171B24f2;border:0.02rem solid #E4DCC8;box-shadow:inset 0 0 0 0.05rem #171B24,inset 0 0 0 0.06rem #E4DCC850;top:1.2rem}
+.dframe .ph{top:1.36rem;z-index:5}.dframe .sil{filter:brightness(1.15)}
+/* paper doll: at its 2026-11-26 place (left), list in the middle, detail fixed on the right */
+.dspec .dollw{left:0.4rem;top:1.4rem;background:#171B24f2;border:0.02rem solid #E4DCC8;box-shadow:inset 0 0 0 0.05rem #171B24,inset 0 0 0 0.06rem #E4DCC850}
+.dspec .ph{left:0.4rem;top:1.56rem;z-index:5}.dspec .sil{filter:brightness(1.15)}
+.dspec .col{left:5.9rem;width:8.3rem}.dspec .card{left:14.52rem;top:1.5rem!important;width:4.28rem}
+.dspec .scrim{background:#0b0d12b0}
+/* HUD layouts */
+.h2 .bars{left:7.9rem;top:9.36rem}.h2 .qbar{left:0;right:0;top:9.9rem;text-align:center}.h2 .toasts{top:0.6rem}
+.h3 .qbar{left:0;right:0;top:9.9rem;text-align:center}
+.h3 .toasts{left:0.6rem;right:auto;top:auto;bottom:1.2rem;align-items:flex-start}.h3 .toast{border-right:0;border-left:0.03rem solid #E4DCC8}
+</style></head><body>
+<div class="doc"><div class="nav"><a href="#q2">2. Headings</a><a href="#q3">3. Body text</a><a href="#q4">4. Selected row</a><a href="#q5">5. Detail</a><a href="#q6">6. Paper doll</a><a href="#q7">7. HUD</a></div><h1>Slate &amp; Bone — comparison sheet</h1>
+<p>Blue night slate is settled. Each section below changes one thing only, side by side. Answer with the labels (for example "2A, 3A, 4C, 5B, 6B, 7C").</p></div>
+<div class="doc" id="q2"><h1>2. Headings</h1><p>Tabs, screen title, item name and panel titles. Everything else is identical.</p></div><div class="opts"><div class="opt"><div class="ol"><b>2A</b> Condensed capitals (as in B1)</div><div class="crop" style="width:9.17rem;height:3.92rem"><div style="zoom:0.7"><div class="shift" style="left:-0.7rem;top:0rem"><div class="stage B V "><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>2B</b> Serif small caps</div><div class="crop" style="width:9.17rem;height:3.92rem"><div style="zoom:0.7"><div class="shift" style="left:-0.7rem;top:0rem"><div class="stage B V hserif"><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div></div><div class="doc" id="q3"><h1>3. Body text</h1><p>Item rows, stat rows, descriptions. Headings stay condensed in both.</p></div><div class="opts"><div class="opt"><div class="ol"><b>3A</b> Sans (as in B1)</div><div class="crop" style="width:9.17rem;height:3.92rem"><div style="zoom:0.7"><div class="shift" style="left:-0.7rem;top:-2.8rem"><div class="stage B V "><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>3B</b> Serif</div><div class="crop" style="width:9.17rem;height:3.92rem"><div style="zoom:0.7"><div class="shift" style="left:-0.7rem;top:-2.8rem"><div class="stage B V bserif"><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div></div><div class="doc" id="q4"><h1>4. Selected row</h1><p>Flamberge is selected; Kite Wood Shield is under the mouse.</p></div><div class="opts"><div class="opt"><div class="ol"><b>4A</b> Inverted: bone fill, dark text (as in B1)</div><div class="crop" style="width:6rem;height:1.95rem"><div style="zoom:0.75"><div class="shift" style="left:-1.1rem;top:-3rem"><div class="stage B V "><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>4B</b> Torch outline, row stays dark</div><div class="crop" style="width:6rem;height:1.95rem"><div style="zoom:0.75"><div class="shift" style="left:-1.1rem;top:-3rem"><div class="stage B V selout"><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>4C</b> Bone bar on the left, row slightly raised</div><div class="crop" style="width:6rem;height:1.95rem"><div style="zoom:0.75"><div class="shift" style="left:-1.1rem;top:-3rem"><div class="stage B V selbar"><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div></div><div class="doc" id="q5"><h1>5. Where the detail sits</h1><p>Each option shown twice: Flamberge selected (second row), then Healing Draught (tenth row).</p><p><i>5B is what the research recommends: the same place on inventory, container, trade and crafting.</i></p></div><div class="opts"><div class="opt"><div class="ol"><b>5A</b> Card follows the selected row — first selection</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V "><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>5A</b> …second selection: the card has moved down</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V "><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:6rem">
+<div class="dh"><div><div class="dn">Healing Draught</div><div class="dc">Potion · you carry 3</div></div></div>
+<div class="cmp">Restores over time</div>
+<div class="sr"><span>Health</span><span>+40</span><span></span></div>
+<div class="sr"><span>Over</span><span>8 s</span><span></span></div>
+<p class="desc">A bitter red brew from the camp healer. It works slowly: drink it before the fight, not during.</p>
+<div class="pr"><span>Value</span><span>25 gold</span></div>
+<div class="acts"><span class="btn pri">Use</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>5B</b> Card at one fixed place — first selection</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V "><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:1.5rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>5B</b> …second selection: same place</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V "><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:1.5rem">
+<div class="dh"><div><div class="dn">Healing Draught</div><div class="dc">Potion · you carry 3</div></div></div>
+<div class="cmp">Restores over time</div>
+<div class="sr"><span>Health</span><span>+40</span><span></span></div>
+<div class="sr"><span>Over</span><span>8 s</span><span></span></div>
+<p class="desc">A bitter red brew from the camp healer. It works slowly: drink it before the fight, not during.</p>
+<div class="pr"><span>Value</span><span>25 gold</span></div>
+<div class="acts"><span class="btn pri">Use</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div></div><div class="doc" id="q6"><h1>6. Where the paper doll sits</h1><p>Same seven slots, silhouette and leader lines in all three.</p><p><i>6C keeps the finalized paper-doll layout untouched and covers most of the world.</i></p></div><div class="opts"><div class="opt"><div class="ol"><b>6A</b> Unframed on the right, over the world (as in B1)</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V "><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>6B</b> On the right, in its own slate panel</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V dframe"><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div><div class="opt"><div class="ol"><b>6C</b> On the left at its 2026-11-26 position; list in the middle; detail fixed on the right</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V dspec"><div class="world"></div><div class="ground"></div><div class="scrim"></div>
+ <div class="col"><div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div><div class="ttl">All items</div><div class="rule"></div>
+  <div class="sum"><span>Gold <b>312</b></span><span>17 kinds</span></div><div class="rail"><span class="fg on"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_All.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Weapons.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Armor.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Potions.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Meals.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Ingredients.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Crafting.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_BooksRecipes.png"></span><span class="fg"><img src="../../../../../Assets/_Game/Art/UI/Inventory/UI_Filter_Misc.png"></span></div>
+  <div class="tools"><span class="search">Search…</span></div>
+  <div class="list"><div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div></div>
+  <div class="foot"><span>12 of 17 kinds</span><span>Junk: 2 · worth <b>14</b></span><span><kbd>Q</kbd> <kbd>E</kbd> next tab</span></div>
+  <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div><div class="when">Day 12 · 16:13</div></div>
+ <div class="card" style="top:3.16rem">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+ <div class="ph">Equipment</div><div class="dollw"><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div></div></div></div></div></div></div><div class="doc" id="q7"><h1>7. HUD layout</h1><p>Bars, quick bar and toasts. Focus name, prompt and subtitles do not move.</p></div><div class="opts"><div class="opt"><div class="ol"><b>7A</b> Split corners: bars bottom left, quick bar bottom right, toasts right edge (as in B1)</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V ">
+<div class="world"></div><div class="ground"></div>
+<img class="npc" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<div class="focus"><b>Brann</b></div>
+<div class="prompt"><kbd>E</kbd> Talk</div>
+<div class="cross"></div>
+<div class="bars"><div class="bar hp"><i style="width:62%"></i><span>50 / 80</span></div>
+  <div class="bar sta"><i style="width:85%"></i></div><div class="bar xp"><i style="width:40%"></i></div></div>
+<div class="qbar"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div>
+<div class="toasts">
+  <div class="toast"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_IronIngot_Icon.png"><span>Iron Ingot <i>×2</i></span></div>
+  <div class="toast"><em>❖</em><span>Diary updated: <b>The Dock Tally</b></span></div>
+  <div class="toast"><em>◆</em><span>40 experience</span></div>
+</div>
+<div class="subs"><b>Brann</b><span>Carry the tally to the warehouse,<br>and keep your mouth shut about it.</span></div></div></div></div></div></div><div class="opt"><div class="ol"><b>7B</b> Centre stack: bars and quick bar bottom centre (as the game today), toasts top right</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V h2">
+<div class="world"></div><div class="ground"></div>
+<img class="npc" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<div class="focus"><b>Brann</b></div>
+<div class="prompt"><kbd>E</kbd> Talk</div>
+<div class="cross"></div>
+<div class="bars"><div class="bar hp"><i style="width:62%"></i><span>50 / 80</span></div>
+  <div class="bar sta"><i style="width:85%"></i></div><div class="bar xp"><i style="width:40%"></i></div></div>
+<div class="qbar"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div>
+<div class="toasts">
+  <div class="toast"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_IronIngot_Icon.png"><span>Iron Ingot <i>×2</i></span></div>
+  <div class="toast"><em>❖</em><span>Diary updated: <b>The Dock Tally</b></span></div>
+  <div class="toast"><em>◆</em><span>40 experience</span></div>
+</div>
+<div class="subs"><b>Brann</b><span>Carry the tally to the warehouse,<br>and keep your mouth shut about it.</span></div></div></div></div></div></div><div class="opt"><div class="ol"><b>7C</b> Left cluster: bars bottom left with toasts stacking above them, quick bar bottom centre</div><div class="crop" style="width:9.1776rem;height:5.1624rem"><div style="zoom:0.478"><div class="shift" style="left:0rem;top:0rem"><div class="stage B V h3">
+<div class="world"></div><div class="ground"></div>
+<img class="npc" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<div class="focus"><b>Brann</b></div>
+<div class="prompt"><kbd>E</kbd> Talk</div>
+<div class="cross"></div>
+<div class="bars"><div class="bar hp"><i style="width:62%"></i><span>50 / 80</span></div>
+  <div class="bar sta"><i style="width:85%"></i></div><div class="bar xp"><i style="width:40%"></i></div></div>
+<div class="qbar"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div>
+<div class="toasts">
+  <div class="toast"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_IronIngot_Icon.png"><span>Iron Ingot <i>×2</i></span></div>
+  <div class="toast"><em>❖</em><span>Diary updated: <b>The Dock Tally</b></span></div>
+  <div class="toast"><em>◆</em><span>40 experience</span></div>
+</div>
+<div class="subs"><b>Brann</b><span>Carry the tally to the warehouse,<br>and keep your mouth shut about it.</span></div></div></div></div></div></div></div></body></html>

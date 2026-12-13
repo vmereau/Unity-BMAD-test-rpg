@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Direction C — Ledger & Ink</title>
+<style>
+*{box-sizing:border-box}html{font-size:calc(100vw / 19.2)}
+body{margin:0;background:#141312;color:#cfc8b8;font:16PX/1.5 "Segoe UI",system-ui,sans-serif}
+.doc{padding:28PX 40PX;max-width:1100PX}.doc h1{font-size:26PX;margin:0 0 6PX}.doc p{margin:6PX 0;color:#b9b2a2}
+.nav a{color:#E0A35A;margin-right:18PX;text-decoration:none;font-weight:600}.nav a.here{color:#fff;border-bottom:2PX solid #E0A35A}
+.sw{display:flex;gap:8PX;flex-wrap:wrap;margin:12PX 0}.sw span{width:92PX;height:54PX;font-size:11PX;padding:4PX 6PX;display:flex;align-items:flex-end;border:1PX solid #0006}
+.cap0{padding:14PX 40PX 6PX;font-weight:600;color:#E0A35A;font-size:15PX}
+.stage{width:19.2rem;height:10.8rem;position:relative;overflow:hidden;font-size:0.18rem;line-height:1.35}
+.stage *{position:relative}.stage img{display:block}
+.an{position:absolute!important;font:600 0.13rem/1.3 Consolas,monospace;color:#8fd0e6;border:1PX dashed #8fd0e6;background:#06202bcc;padding:0.04rem 0.08rem;z-index:50;max-width:3.3rem}
+.row{display:grid;align-items:center}.row .ic img{width:100%;height:100%}.ic{display:block}
+.ql{position:absolute!important;right:0;bottom:0;font-style:normal}
+.q{font-style:normal;margin-left:0.08rem}.bd{font-weight:400;margin-left:0.1rem;white-space:nowrap}
+.wt,.vl{text-align:right}
+.doll{width:4.96rem;height:8rem}.doll>*{position:absolute}.sil{left:1.18rem;top:0.74rem;width:2.6rem;height:7rem}
+.slot{width:0.88rem;height:0.88rem;display:flex;align-items:center;justify-content:center}.slot img{width:84%;height:84%}
+.slot em{font-style:normal;font-size:0.15rem;letter-spacing:.0.05rem}
+.cap{width:0.88rem;text-align:center;font-size:0.17rem}.lead{height:0;transform-origin:0 0}
+.sr,.pr{display:grid}.acts{display:flex}.btn{text-align:center}
+.qs{display:inline-flex;align-items:center;justify-content:center}.qs img{width:81%;height:81%}
+.qs kbd{position:absolute;left:0.03rem;top:0.01rem;z-index:3;text-shadow:0 0 0.03rem #000,0 0 0.03rem #000}.qs i{position:absolute;right:0.04rem;bottom:0.01rem;font-style:normal}
+kbd{font-family:inherit}
+.ctx{position:absolute!important;z-index:20;display:flex;flex-direction:column}
+/* HUD scene shared */
+.world,.ground,.npc,.focus,.prompt,.cross,.bars,.qbar,.toasts,.subs{position:absolute!important}
+.world{inset:0;background:
+ radial-gradient(ellipse 9rem 3rem at 62% 46%,#c98a4a55,transparent 70%),
+ linear-gradient(#27303f 0,#4c5560 30%,#8d7a5e 47%,#3d3a2c 48%,#2c2e22 62%,#1c1d17 100%)}
+.ground{left:0;right:0;top:3.3rem;height:2.1rem;background:
+ conic-gradient(from 150deg at 12% 100%,#171c17 0 60deg,transparent 0),conic-gradient(from 150deg at 30% 100%,#1b211b 0 60deg,transparent 0),
+ conic-gradient(from 150deg at 80% 100%,#171c17 0 60deg,transparent 0),conic-gradient(from 150deg at 94% 100%,#1b211b 0 60deg,transparent 0)}
+.npc{left:10.1rem;top:3.3rem;width:1.9rem;height:5.12rem;filter:brightness(.55)}
+.focus{left:9.55rem;top:2.68rem;width:3rem;text-align:center}
+.prompt{left:10.4rem;top:5.6rem;display:flex;align-items:center;gap:0.1rem}
+.cross{left:9.57rem;top:5.37rem;width:0.06rem;height:0.06rem;background:#D8CCB0aa}
+.bar{overflow:hidden}.bar i{display:block;height:100%}.bar span{position:absolute!important;inset:0;text-align:center}
+.toasts{display:flex;flex-direction:column}.toast{display:flex;align-items:center}
+.subs{left:4.6rem;width:10rem;top:8rem;text-align:center}.subs span{display:inline-block}
+
+.C{background:#1C1611;font-family:Cambria,Georgia,serif;color:#2A1F16;font-size:0.19rem}
+.C .disp,.C .ph,.C .dn,.C .ttl{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-style:italic}
+.C .desk{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#1C1611 0 1.8rem,#211a14 1.8rem 1.84rem,#1a140f 1.84rem 4.2rem)}
+.C .tabs{position:absolute;left:1.1rem;top:0.4rem;display:flex;gap:0.06rem}
+.C .tab{height:0.66rem;padding:0 0.26rem;display:flex;align-items:center;gap:0.1rem;font:italic 0.26rem "Palatino Linotype",Georgia,serif;background:#3B2C20;color:#D3C5A3;border:0.02rem solid #5A4632;border-bottom:0}
+.C .tab.on{background:#D3C5A3;color:#2A1F16;border-color:#D3C5A3;height:0.72rem;margin-top:-0.06rem}
+.C kbd{font:700 0.14rem "Segoe UI",sans-serif;border:0.015rem solid currentColor;padding:0.01rem 0.06rem;min-width:0.24rem;text-align:center;font-style:normal}
+.C .sheet{position:absolute;left:0.7rem;top:1.06rem;width:17.8rem;height:8.5rem;background:#D3C5A3;border:0.02rem solid #8a7a58;box-shadow:inset 0 0 0 0.1rem #D3C5A3,inset 0 0 0 0.11rem #2A1F1640}
+.C .c1{position:absolute;left:0.24rem;top:0.2rem;width:4.96rem;height:8.1rem}
+.C .c2{position:absolute;left:5.44rem;top:0.2rem;width:7.8rem;height:8.1rem;border-left:0.02rem solid #2A1F16;border-right:0.02rem solid #2A1F16;padding:0 0.22rem}
+.C .c3{position:absolute;left:13.46rem;top:0.2rem;width:4.1rem;height:8.1rem}
+.C .ph{font-size:0.3rem;text-align:center;border-bottom:0.03rem double #2A1F16;padding-bottom:0.04rem;margin:0 0.3rem}
+.C .doll{margin-top:-0.3rem}.C .sil{filter:sepia(1) brightness(1.9);opacity:.55}
+.C .slot{background:#C4B48F;border:0.02rem solid #2A1F16}.C .slot.valid{outline:0.03rem solid #46592E;outline-offset:0.02rem;border-color:#46592E}
+.C .slot em{color:#5A4632}.C .cap{color:#2A1F16;font-style:italic}
+.C .lead{border-top:0.02rem dashed #5A4632}.C .lead.valid{border-top:0.03rem dashed #46592E}
+.C .tools{display:flex;gap:0.16rem;align-items:baseline;flex-wrap:wrap;margin-top:0.02rem}
+.C .ft{color:#5A4632;font-size:0.18rem}.C .ft.on{color:#2A1F16;font-weight:700;border-bottom:0.03rem solid #7A2A22}
+.C .search{display:block;margin:0.08rem 0 0.04rem;border-bottom:0.015rem solid #5A4632;color:#5A4632;font-style:italic;padding:0.04rem 0.02rem}
+.C .row{grid-template-columns:0.22rem 0.36rem 1fr 1.12rem 1.18rem 0.62rem 0.56rem;gap:0.1rem;height:0.37rem;border-bottom:1PX solid #2A1F1655}
+.C .row:before{content:"";width:0.16rem;height:0.16rem;border:0.015rem solid #5A4632}
+.C .row.head:before{border:0}
+.C .row.multi:before{content:"✕";line-height:0.13rem;text-align:center;font-size:0.15rem;color:#7A2A22;border-color:#7A2A22}
+.C .row .ic{width:0.33rem;height:0.33rem;border:0.015rem solid #2A1F16}.C .row .ic img{filter:sepia(.35)}
+.C .row.head{height:0.34rem;font-style:italic;color:#5A4632;border-bottom:0.02rem solid #2A1F16}.C .row.head u{text-decoration:none;color:#7A2A22}
+.C .row.sel{background:#8C734355;box-shadow:inset 0 0.02rem 0 #2A1F16,inset 0 -0.02rem 0 #2A1F16}
+.C .row.hov{background:#C4B48F}.C .row.junk .nm{text-decoration:line-through;text-decoration-color:#5A463290}
+.C .ty,.C .wt{color:#5A4632}
+.C .ql{font:700 0.11rem Cambria;background:#2A1F16;color:#D3C5A3;padding:0 0.03rem}
+.C .bd{font-size:0.16rem;font-style:italic;color:#5A4632}.C .bd-stolen{color:#7A2A22;font-weight:700}.C .bd-new{color:#7A2A22}.C .bd-worn{color:#46592E}
+.C .foot{position:absolute;left:0.22rem;right:0.22rem;bottom:0;display:flex;justify-content:space-between;border-top:0.03rem double #2A1F16;padding-top:0.08rem;font-style:italic}.C .foot b{font-style:normal}
+.C .dh{display:flex;gap:0.14rem;align-items:center}.C .dh .ic{width:0.8rem;height:0.8rem;border:0.02rem solid #2A1F16;flex:none}.C .dh img{width:100%;filter:sepia(.35)}
+.C .dn{font-size:0.36rem;line-height:1.05}.C .dc{color:#5A4632;font-style:italic}
+.C .cmp{margin-top:0.14rem;border-top:0.03rem double #2A1F16;padding-top:0.08rem;font-style:italic;color:#5A4632}.C .cmp b{color:#2A1F16}
+.C .sr{grid-template-columns:1fr 0.6rem 1.36rem;padding:0.06rem 0;border-bottom:1PX dotted #2A1F16}.C .sr span:nth-child(2),.C .sr span:nth-child(3){text-align:right}
+.C .up{color:#46592E;font-weight:700}.C .dn2{color:#7A2A22;font-weight:700}
+.C .note2{margin-top:0.1rem;font-size:0.17rem;color:#7A2A22}.C .desc{font-style:italic;color:#5A4632;margin:0.12rem 0}
+.C .pr{grid-template-columns:1fr auto;padding:0.03rem 0}
+.C .acts{gap:0.08rem;margin-top:0.14rem}.C .btn{flex:1;border:0.02rem solid #2A1F16;padding:0.09rem 0;font-size:0.17rem}.C .btn.pri{background:#2A1F16;color:#D3C5A3}
+.C .hint{margin-top:0.1rem;font-size:0.16rem;color:#5A4632}
+.C .qb{position:absolute;left:0;right:0;top:9.74rem;text-align:center}
+.C .qs{width:0.64rem;height:0.64rem;background:#D3C5A3;border:0.02rem solid #8a7a58;margin:0 0.03rem;color:#2A1F16}
+.C .qs kbd{border:0;padding:0 0.03rem;min-width:0;font-size:0.13rem;background:#D3C5A3;text-shadow:none;left:0;top:0}.C .qs i{font-size:0.15rem;font-weight:700}
+.C .keys{position:absolute;left:0;right:0;top:10.46rem;text-align:center;color:#C4B48F;font-size:0.16rem}
+.C .selbar{position:absolute;left:5.66rem;top:7.38rem;width:7.36rem;background:#2A1F16;color:#D3C5A3;padding:0.07rem 0.14rem;display:flex;justify-content:space-between;font-size:0.17rem}
+/* HUD */
+.C .focus b{font:italic 0.28rem "Palatino Linotype",Georgia,serif;color:#EDE3C8;text-shadow:0 0 0.05rem #000,0 0.01rem 0 #000}
+.C .prompt{background:#D3C5A3;color:#2A1F16;border:0.02rem solid #8a7a58;padding:0.06rem 0.16rem 0.06rem 0.08rem;font-size:0.2rem}
+.C .bars{left:0.6rem;top:0.54rem;width:3.6rem}.C .bar{height:0.14rem;background:#1C1611cc;border:0.015rem solid #D3C5A3;margin-bottom:0.06rem}
+.C .bar.hp i{background:#8f3229}.C .bar.sta{width:3rem}.C .bar.sta i{background:#a8802f}.C .bar.xp{display:none}.C .bar span{display:none}
+.C .qbar{left:0;right:0;top:9.84rem;text-align:center}.C .qbar .qs{background:#D3C5A3e6}
+.C .toasts{left:0.6rem;top:1.2rem;width:4.2rem;gap:0.06rem;align-items:flex-start}
+.C .toast{background:#D3C5A3;color:#2A1F16;border:0.015rem solid #8a7a58;padding:0.06rem 0.14rem;gap:0.1rem;font-size:0.19rem}
+.C .toast img{width:0.32rem;height:0.32rem;filter:sepia(.35)}.C .toast em{font-style:normal;color:#7A2A22}.C .toast b{font-style:italic}
+.C .subs b{display:block;font:italic 0.22rem "Palatino Linotype",Georgia,serif;color:#E0C690}
+.C .subs span{background:#1C1611d9;color:#EDE3C8;padding:0.06rem 0.18rem;font-size:0.26rem}
+</style></head><body>
+<div class="doc"><div class="nav"><a class="" href="direction-a-oak-and-brass.html">A — Oak & Brass</a><a class="" href="direction-b-slate-and-bone.html">B — Slate & Bone</a><a class="here" href="direction-c-ledger-and-ink.html">C — Ledger & Ink</a></div><h1>C — Ledger & Ink</h1><p>A quartermaster's ledger: one sheet of aged parchment on a dark desk, dark ink on light, columns separated by ruled ink lines instead of frames. The period feel comes from type and layout (as in Kingdom Come and The Witcher 3's journal), not from wood and iron. It is the brightest and the easiest to read at length, and the furthest from the current dark panels.</p><p><b>Type.</b> Display: an old-style italic (Palatino italic here; an IM Fell / Cormorant-like face in game). Body: a book serif (Cambria here; a Crimson / Alegreya-like face in game) at 19–20.</p>
+<div class="sw"><span style="background:#D3C5A3;color:#111">#D3C5A3<br>parchment</span><span style="background:#C4B48F;color:#111">#C4B48F<br>parchment shade</span><span style="background:#2A1F16;color:#eee">#2A1F16<br>ink</span><span style="background:#5A4632;color:#eee">#5A4632<br>faded ink</span><span style="background:#7A2A22;color:#eee">#7A2A22<br>red ink</span><span style="background:#46592E;color:#eee">#46592E<br>green ink</span><span style="background:#8C7343;color:#eee">#8C7343<br>brass marker</span><span style="background:#1C1611;color:#eee">#1C1611<br>desk</span><span style="background:#3B2C20;color:#eee">#3B2C20<br>leather</span></div>
+<p style="font-size:13PX">Mockup at 1920 × 1080, scaled to the window. Item icons are the game's own. Blue dashed notes are comments, not UI. Weight, quality numerals (I, II) and the six-tab hub are shown so you can judge them; they are still open questions.</p></div>
+
+<div class="cap0">Inventory — two junk items ticked for a batch action, Flamberge selected</div>
+<div class="stage C"><div class="desk"></div>
+ <div class="tabs"><span class="tab on">Inventory<kbd>I</kbd></span><span class="tab">Diary<kbd>J</kbd></span><span class="tab">Map<kbd>M</kbd></span><span class="tab">Character<kbd>P</kbd></span><span class="tab">Skills<kbd>K</kbd></span><span class="tab">Factions<kbd>O</kbd></span></div>
+ <div class="sheet">
+  <div class="c1"><div class="ph">Equipment</div><div class="doll"><img class="sil" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<i class="lead " style="left:1.2rem;top:1.04rem;width:0.96rem;transform:rotate(8deg)"></i>
+<div class="slot " style="left:0.32rem;top:0.6rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Armor_TestHelmet_Icon.png"></div><span class="cap " style="left:0.32rem;top:1.52rem">Helmet</span>
+<i class="lead " style="left:1.2rem;top:2.74rem;width:0.92rem;transform:rotate(-6deg)"></i>
+<div class="slot " style="left:0.32rem;top:2.3rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"></div><span class="cap " style="left:0.32rem;top:3.22rem">Armor</span>
+<i class="lead valid" style="left:1.2rem;top:4.44rem;width:0.44rem;transform:rotate(12deg)"></i>
+<div class="slot valid" style="left:0.32rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"></div><span class="cap valid" style="left:0.32rem;top:4.92rem">Weapon</span>
+<i class="lead " style="left:1.2rem;top:5.9rem;width:0.4rem;transform:rotate(-50deg)"></i>
+<div class="slot " style="left:0.32rem;top:5.7rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></div><span class="cap " style="left:0.32rem;top:6.62rem">Ring</span>
+<i class="lead " style="left:2.62rem;top:1.86rem;width:1.14rem;transform:rotate(-4deg)"></i>
+<div class="slot " style="left:3.76rem;top:1.46rem"><em>NECK</em></div><span class="cap " style="left:3.76rem;top:2.38rem">Necklace</span>
+<i class="lead " style="left:3.34rem;top:4.52rem;width:0.44rem;transform:rotate(-12deg)"></i>
+<div class="slot " style="left:3.76rem;top:4rem"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"></div><span class="cap " style="left:3.76rem;top:4.92rem">Offhand</span>
+<i class="lead " style="left:3.38rem;top:5.6rem;width:0.4rem;transform:rotate(50deg)"></i>
+<div class="slot " style="left:3.76rem;top:5.7rem"><em>RING</em></div><span class="cap " style="left:3.76rem;top:6.62rem">Ring</span></div></div>
+  <div class="c2"><div class="tools"><span class="ft on">All</span><span class="ft">Weapons</span><span class="ft">Armor</span><span class="ft">Potions</span><span class="ft">Meals</span><span class="ft">Ingredients</span><span class="ft">Crafting</span><span class="ft">Writings</span><span class="ft">Misc</span></div><span class="search">Search…</span>
+    <div class="row head"><span class="ic"></span><span class="nm">Name <u>▲</u></span><span class="ty">Type</span><span class="st">Key stat</span><span class="wt">Weight</span><span class="vl">Value</span></div><div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><b class="ql">I</b></span><span class="nm">Sword<b class="bd bd-worn">◆ worn</b></span><span class="ty">One-handed</span><span class="st">Damage 18</span><span class="wt">1.8</span><span class="vl">45</span></div>
+<div class="row sel"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"><b class="ql">II</b></span><span class="nm">Flamberge<b class="bd bd-new">● new</b></span><span class="ty">Two-handed</span><span class="st">Damage 48</span><span class="wt">4.5</span><span class="vl">120</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Axe_Icon.png"><b class="ql">I</b></span><span class="nm">Axe</span><span class="ty">One-handed</span><span class="st">Damage 22</span><span class="wt">2.4</span><span class="vl">38</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_HuntingBow_Icon.png"><b class="ql">II</b></span><span class="nm">Hunting Bow</span><span class="ty">Bow</span><span class="st">Damage 26</span><span class="wt">1.2</span><span class="vl">60</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Arrow_Icon.png"></span><span class="nm">Arrow<i class="q">×46</i></span><span class="ty">Ammunition</span><span class="st">Damage +4</span><span class="wt">0.1</span><span class="vl">1</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_RoundWoodShield_Icon.png"><b class="ql">I</b></span><span class="nm">Round Wood Shield<b class="bd bd-worn">◆ worn</b></span><span class="ty">Shield</span><span class="st">Block 9</span><span class="wt">3.0</span><span class="vl">30</span></div>
+<div class="row hov"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Shield_KiteWoodShield_Icon.png"><b class="ql">II</b></span><span class="nm">Kite Wood Shield</span><span class="ty">Shield</span><span class="st">Block 14</span><span class="wt">4.2</span><span class="vl">75</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_LeatherArmor_Icon.png"><b class="ql">I</b></span><span class="nm">Leather Armor<b class="bd bd-worn">◆ worn</b></span><span class="ty">Armor</span><span class="st">Armor 12</span><span class="wt">6.0</span><span class="vl">90</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_OdoRing_Icon.png"></span><span class="nm">Odo's Ring<b class="bd bd-stolen">▲ stolen</b></span><span class="ty">Ring</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">150</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"></span><span class="nm">Healing Draught<i class="q">×3</i></span><span class="ty">Potion</span><span class="st">Health +40</span><span class="wt">0.3</span><span class="vl">25</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"></span><span class="nm">Worker's Sandwich<i class="q">×3</i></span><span class="ty">Meal</span><span class="st">Health +18</span><span class="wt">0.4</span><span class="vl">6</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Trout_Icon.png"></span><span class="nm">Trout<i class="q">×2</i></span><span class="ty">Ingredient</span><span class="st">—</span><span class="wt">0.5</span><span class="vl">4</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_BrannsTally_Icon.png"></span><span class="nm">Brann's Tally<b class="bd bd-quest">❖ quest</b></span><span class="ty">Document</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">0</span></div>
+<div class="row"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_IronIngot_Icon.png"></span><span class="nm">Iron Ingot<i class="q">×5</i></span><span class="ty">Crafting</span><span class="st">—</span><span class="wt">1.0</span><span class="vl">12</span></div>
+<div class="row multi junk"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_BoneDice_Icon.png"></span><span class="nm">Bone Dice<b class="bd bd-junk">▽ junk</b></span><span class="ty">Misc</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">5</span></div>
+<div class="row multi junk"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_ClayPipe_Icon.png"></span><span class="nm">Clay Pipe<b class="bd bd-junk">▽ junk</b></span><span class="ty">Misc</span><span class="st">—</span><span class="wt">0.1</span><span class="vl">9</span></div>
+    <div class="foot"><span>16 of 17 kinds</span><span>Weight <b>38.4</b> / 60</span><span>Gold <b>312</b></span></div></div>
+  <div class="c3">
+<div class="dh"><span class="ic"><img src="../../../../../Assets/_Game/Art/UI/Items/Weapon_Flamberge_Icon.png"><b class="ql">II</b></span>
+  <div><div class="dn">Flamberge</div><div class="dc">Two-handed sword · quality II</div></div></div>
+<div class="cmp">Compared with <b>Sword</b> (worn)</div>
+<div class="sr"><span>Damage</span><span>48</span><span class="up">▲ +30</span></div>
+<div class="sr"><span>Reach</span><span>Long</span><span class="up">▲ longer</span></div>
+<div class="sr"><span>Swing</span><span>Slow</span><span class="dn2">▼ slower</span></div>
+<div class="sr req"><span>Requires Strength</span><span>30</span><span class="dn2">✕ you have 24</span></div>
+<div class="note2">Two-handed. Wearing it sends the Round Wood Shield back to the pack.</div>
+<p class="desc">A wave-bladed greatsword from a mercenary's kit. Too long for a dock brawl, about right for whatever lives in the quarry.</p>
+<div class="pr"><span>Value</span><span>120 gold</span></div>
+<div class="pr"><span>Weight</span><span>4.5</span></div>
+<div class="acts"><span class="btn pri">Equip</span><span class="btn">Drop</span><span class="btn">Mark as junk</span></div>
+<div class="hint"><kbd>Alt</kbd> hold for more detail &nbsp; <kbd>T</kbd> examine</div></div>
+  <div class="selbar"><span>2 ticked · worth 14 gold</span><span>Drop &nbsp;·&nbsp; Unmark junk &nbsp;·&nbsp; Clear</span></div>
+ </div>
+ <div class="qb"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div>
+ <div class="keys"><kbd>RMB</kbd> menu &nbsp;·&nbsp; <kbd>Shift</kbd> tick several &nbsp;·&nbsp; <kbd>J</kbd> mark as junk &nbsp;·&nbsp; <kbd>A</kbd> <kbd>D</kbd> next tab &nbsp;·&nbsp; <kbd>Esc</kbd> close</div>
+</div>
+<div class="cap0">HUD — talking range, just after a hit (bars showing)</div>
+<div class="stage C">
+<div class="world"></div><div class="ground"></div>
+<img class="npc" src="../../../../../Assets/_Game/Art/UI/Sprites/UI_EquipmentSilhouette.png">
+<div class="focus"><b>Brann</b></div>
+<div class="prompt"><kbd>E</kbd> Talk</div>
+<div class="cross"></div>
+<div class="bars"><div class="bar hp"><i style="width:62%"></i><span>50 / 80</span></div>
+  <div class="bar sta"><i style="width:85%"></i></div><div class="bar xp"><i style="width:40%"></i></div></div>
+<div class="qbar"><span class="qs"><kbd>1</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/sword.png"><i></i></span><span class="qs"><kbd>2</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/health%20potion.png"><i>3</i></span><span class="qs"><kbd>3</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_WorkersSandwich_Icon.png"><i>3</i></span><span class="qs"><kbd>4</kbd><img src="../../../../../Assets/_Game/Art/UI/Items/Item_Torch_Icon.png"><i>2</i></span><span class="qs"><kbd>5</kbd><i></i></span><span class="qs"><kbd>6</kbd><i></i></span></div>
+<div class="toasts">
+  <div class="toast"><img src="../../../../../Assets/_Game/Art/UI/Items/Item_IronIngot_Icon.png"><span>Iron Ingot <i>×2</i></span></div>
+  <div class="toast"><em>❖</em><span>Diary updated: <b>The Dock Tally</b></span></div>
+  <div class="toast"><em>◆</em><span>40 experience</span></div>
+</div>
+<div class="subs"><b>Brann</b><span>Carry the tally to the warehouse,<br>and keep your mouth shut about it.</span></div>
+ <div class="an" style="left:5rem;top:0.54rem">Bars: top left. Toasts: paper slips stacked under them</div>
+ <div class="an" style="left:11.8rem;top:9.9rem">Quick bar: bottom centre, alone</div>
+</div>
+</body></html>
