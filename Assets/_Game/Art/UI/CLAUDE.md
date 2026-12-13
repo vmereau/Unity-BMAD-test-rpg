@@ -228,7 +228,7 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
   the call can drop while Unity keeps running — wait for `matrix.txt`.
 - Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Glossary` (every person met, Aldric Sorn's page), `Map` (Map of the Valley listed, picked and shown whole), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
   view: real cooking recipes, first one picked, its materials "in use", NEEDS + stepper), `CraftingExperiment` (two
-  ingredients in the pot, the bread row picked with "Add to the pot"), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `SaveLoad` (sample Load rows, Slot 1 picked), `Options` (Game Menu options sub-panel), `Sleep`, `DeathScreen` (a last-save
+  ingredients in the pot, the bread row picked with "Add to the pot"), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `SaveLoad` (sample Load rows, Slot 1 picked), `Options` / `OptionsControls` / `OptionsDisplay` (Game Menu Options: Accessibility with Subtitle size picked, Controls with Interact picked, Display with Text size picked; `ScreenDef.OptionsCategory` / `OptionsPick`), `Sleep`, `DeathScreen` (a last-save
   line, Restart hidden), `DeathNoSave` ("No saved game", Restart + Quit), `MainMenu`, `OriginPick` (the Joiner picked),
   `ConfirmDialog`, `Loading` (`UILayoutCapture.Screens` — update it when the
   hierarchy changes). Menu: `Tools/UI/Capture All Layout Previews`. MCP: `execute_code` →

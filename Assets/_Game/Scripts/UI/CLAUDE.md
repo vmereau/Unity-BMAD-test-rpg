@@ -49,8 +49,13 @@ maps `StatPolarity` to moss / danger / grey / bone). Layout: `Editor/UI/HubTabsS
 
 - **`UiScaleSettings`** (device settings, PlayerPrefs `settings.textScale` 1–2 / `settings.hudScale` 0.75–1.5, default
   1): `Get*` / `Set*` (clamp, NaN → default, raise `TextScaleChanged` / `HudScaleChanged`, applied live) + `Save()` when
-  an edit ends. No Options rows yet; dev menus `Tools/UI/Text Size/…` and `Tools/UI/HUD Scale/…` (live in Play; in edit
+  an edit ends. Options → Display rows; dev menus `Tools/UI/Text Size/…` and `Tools/UI/HUD Scale/…` (live in Play; in edit
   mode they only store the value).
+- **Other device settings** (spec-options-screen; same pattern: static Get / Set with clamp + event, PlayerPrefs
+  `settings.*`, `ResetStatics` at SubsystemRegistration): `SubtitleSettings`, `HudElementSettings` (one switch per
+  `HudElement`), `DisplaySettings` (resolution / window mode, applied by `Screen.SetResolution`, real only in a build),
+  `MenuPauseSettings`, and `Player/CameraSettings` (mouse sensitivity × the controller's own, invert Y). Never in save
+  files. The Options rows that edit them: `Screens/OptionsCatalog`.
 - **Text size** only grows text: **`UiTextScaleGroup`** on the root of every `Prefabs/UI` prefab with a TMP text
   (added by `UiScaleSetup`; nested groups own their own texts; **`UiTextScaleIgnore`** opts a subtree out — the bark
   subtitles). At 100 % authored values are restored exactly; above, `fontSize` = base × s with auto-size [base, base × s]

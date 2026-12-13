@@ -43,6 +43,7 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 | `HideHudWhileOpen` | On the root of each world screen that toggles its own GameObject (`ContainerUI`, `NPCTradeUI`, `CookingUI`, `GiveItemUI`, and `DialoguePanel` since spec-dialogue-panel-slate-and-bone; `_hud` → `Game`): registers in `OnEnable`, unregisters in `OnDisable`. **A new world screen opts in by adding this component** — no screen-type references in the HUD. The Stats / Quests / Skills / Factions tabs don't hide the HUD; the Inventory tab does, through `InventoryUI` (`AddHider` on open), and keeps the action bar (drag target) and the vitals on screen with `HudDockUI`. |
 | `HudDockUI` | On `ActionBar` and `Vitals` (+ `CanvasGroup`; was `ActionBarDockUI`, same GUID). `Dock(worldPosition)` moves the rect's pivot to a marker and sets `ignoreParentGroups` so it stays visible and clickable while the HUD group is hidden; `Undock()` restores both. The Inventory tab docks the bar at `Column/QuickBarDock` and the vitals at `VitalsDock` (under the paper doll). Find the bar's dock via `ActionBarUI`, not `GetComponentInChildren<HudDockUI>` (two exist). |
 | `HudScaleUI` | HUD scale setting (`UiScaleSettings` 75–150 %) on the four HUD corner groups (`Vitals` corner 0,0 · `ActionBar` 1,0 · `Clock` 1,1 · `NotificationContainer` 1,1 with `_keepWidth`), added by `HudSlateLayoutBuilder.SetHudCorner`. Scales `localScale` around its screen corner (anchoredPosition shifted so the corner stays). `_keepWidth` divides the width by the scale so toast cards stay in their lane, under the clock, off the dialogue band. Off (scale 1) while `HudDockUI.IsDocked` (inventory); `HudDockUI` calls `EnsureCaptured` before docking and `Refresh` after. Prompt, banner, subtitles, pickpocket meter and witness eye are not scaled. |
+| `HudElementToggle` | Options → Interface switch (`HudElementSettings`) on Vitals, ActionBar, NotificationContainer, InteractionPrompt, QuestBanner, StatusEffectBar, Clock: hides the element through **its own nested `Canvas.enabled`** (+ a `GraphicRaycaster` where it takes clicks), never `SetActive` and never the element's `CanvasGroup` (which its script fades). Focus names are a check in `EntityUI.Show`. Added by `HudSlateLayoutBuilder.SetHudToggle`. |
 | `NotificationToastUI` / `ToastRules` | Grouped toast cards (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages, plus quest progress entries — see Notification toasts below |
 | `QuestProgressToastUI` | The one toast card (`QuestProgressToast.prefab`): heading / body / XP texts + `SetWarning` (danger heading), filled by `NotificationToastUI` |
 | `WitnessEyeUI` | Witness eye under the crosshair (spec-pickpocket-core): shown only while sneaking; open + torch when `PlayerWitnessSense.IsSeen`, shut + TextSecond 75 % otherwise. **Polls** the sense in `LateUpdate` (continuous state, same exception as `AimSpreadUI`); hidden while the cursor is unlocked. `_sense` is a `Player.prefab` override. |
@@ -115,14 +116,19 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 - Layout 9C. `UICanvas/Game/SpeechBubbleLayer` (own Canvas, `overrideSorting` 40, `CanvasGroup` `ignoreParentGroups`, no
   raycasts) → `Stack` (bottom centre, 1000×420, bottom edge 130 px above the screen bottom, `VerticalLayoutGroup`
   LowerCenter, spacing 6). Subscribes to `OnSpeechBubbleRequested`.
-- Pool of `SpeechBubble.prefab` entries (`SpeechBubbleEntryUI`: well 85 % card, `Name` Barlow 20 torch over the line,
-  25 px bone, centred, wraps past `_maxTextWidth` 964), prewarmed 3, max 3 (oldest recycled). The newest line goes
+- Pool of `SpeechBubble.prefab` entries (`SpeechBubbleEntryUI`: well card, `Name` Barlow torch over the line, bone,
+  centred, wraps past `_maxTextWidth` 964). Size, backing alpha and the name row follow `SubtitleSettings` (default
+  Large: line 32, name 26, backing 85 %; `ApplyStyle` writes raw font sizes, the layer being `UiTextScaleIgnore`), prewarmed 3, max 3 (oldest recycled). The newest line goes
   last (bottom). Name = the speaker's `IInteractable.NameTag` (`GetComponentInParent`); none → the name row hides.
 - One line per `speaker` transform: a request with equal / higher priority replaces the text in place
   (`SpeechBubbleRules.RestartElapsed`), lower is ignored.
 - Visible by `SpeechBubbleRules.IsSubtitleVisible`: within 25 m of the camera, not paused (`timeScale` 0, so the Game
   Menu hides them), not in dialogue (`_playerState.IsInDialogue`, a `Player.prefab` override). A hidden entry is
   inactive (no gap in the stack) but its timer runs. Not hidden by an open inventory or world screen.
+  Settings (`IsShownBySettings`): Subtitles Off hides every line; Show barks Off hides only barks. A line raised by
+  `EntityBrain.Say` (story) carries `SpeechBubbleRequest.story = true` and stays; ambient barks leave it false.
+  A request the settings hide is dropped on arrival (it never replaces a line on screen). With "Pause while menus are
+  open" on, tabs and world screens pause the game, so the `timeScale` 0 rule hides barks behind them too.
 - Fade in / hold / fade out via pure `SpeechBubbleRules` (`SpeechBubbleRulesTests`), scaled time; released when the
   speaker is destroyed / inactive.
 - **Make anything say something:** raise a `SpeechBubbleRequest` on `OnSpeechBubbleRequested` (lines usually from a

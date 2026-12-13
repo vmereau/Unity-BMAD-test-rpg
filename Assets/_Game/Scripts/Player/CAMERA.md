@@ -57,6 +57,9 @@ Working OTS configuration (spec-third-person-camera-spring-arm):
 
 `CameraController.cs` owns all mouse input and writes to `CameraTarget.rotation`.
 Cinemachine reads `CameraTarget` passively — it never takes direct input.
+Player settings (Options → Game, `CameraSettings`): `RotateCamera` multiplies its `_mouseSensitivity` by
+`CameraSettings.Sensitivity` (0.25–2, default 1) and flips the look Y when `InvertY` is on. Tune feel on the serialized
+field; the setting stays a multiplier around 1.
 
 ---
 
