@@ -39,6 +39,7 @@ namespace Game.Editor
         internal const float CardX = 745f, CardW = 430f;
         private const float CardMaxW = 1200f - CardX - 6f - 4f; // text size: up to the right column (hairline 6 px out)
         private const float TakeAllW = 170f;
+        private const float SellAllW = 360f; // right of "Gold 1234g"
 
         internal struct Column
         {
@@ -159,6 +160,9 @@ namespace Game.Editor
                 B.Ref(so, "_playerViewport", right.Viewport);
                 B.Ref(so, "_headingFont", heading);
                 B.Ref(so, "_npcTitleText", left.Title);
+                var (sellAll, sellAllLabel) = BuildSellAll(right.Root, heading);
+                B.Ref(so, "_sellAllButton", sellAll);
+                B.Ref(so, "_sellAllLabel", sellAllLabel);
                 so.ApplyModifiedPropertiesWithoutUndo();
             });
         }
@@ -431,6 +435,50 @@ namespace Game.Editor
             colors.fadeDuration = 0.05f;
             button.colors = colors;
             return button;
+        }
+
+        /// <summary>
+        /// "Sell all trade goods (Ng)" in the player's trade column footer, right of the gold (spec-inventory-context-menu):
+        /// heading capitals tinted by the button, like Take All without a key. <c>NPCTradeUI</c> hides it with no trade goods.
+        /// </summary>
+        internal static (Button, TMP_Text) BuildSellAll(RectTransform column, TMP_FontAsset heading)
+        {
+            var rt = B.Child(column, "SellAllTradeGoods");
+            B.TopLeft(rt, new Vector2(Pad + ListW - SellAllW, GoldTop - 6f), new Vector2(SellAllW, 38f));
+            var hit = B.Get<Image>(rt);
+            hit.sprite = null;
+            hit.color = Color.clear;
+            hit.raycastTarget = true;
+
+            var labelRt = B.Child(rt, "Label");
+            B.Stretch(labelRt, 0f);
+            var label = B.Get<TextMeshProUGUI>(labelRt);
+            label.font = heading;
+            label.fontSize = 20f;
+            label.fontStyle = FontStyles.UpperCase;
+            label.characterSpacing = 4f;
+            label.color = Color.white; // tinted by the button
+            label.alignment = TextAlignmentOptions.MidlineRight;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.overflowMode = TextOverflowModes.Overflow;
+            label.raycastTarget = false;
+            label.text = "Sell all trade goods (0g)";
+
+            var button = B.Get<Button>(rt);
+            button.targetGraphic = label;
+            button.transition = Selectable.Transition.ColorTint;
+            var colors = button.colors;
+            colors.normalColor = UiSlate.TextSecond;
+            colors.highlightedColor = UiSlate.Bone;
+            colors.pressedColor = UiSlate.Torch;
+            colors.selectedColor = UiSlate.TextSecond;
+            colors.disabledColor = UiSlate.Disabled;
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.05f;
+            button.colors = colors;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            rt.gameObject.SetActive(false); // shown by NPCTradeUI while trade goods are carried
+            return (button, label);
         }
 
         /// <summary>Framed card centred in the lane, wrapping the shared detail panel (only its root is overridden).</summary>

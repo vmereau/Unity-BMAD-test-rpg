@@ -21,7 +21,10 @@ namespace Game.UI
         [SerializeField] private Canvas _canvas;
         [SerializeField] private Transform _playerTransform;
 
-        [SerializeField] private GameObject _contextMenuPrefab;
+        [Tooltip("ItemContextMenu.prefab (UX 34C, spec-inventory-context-menu): list rows and paper-doll slots.")]
+        [SerializeField] private ItemContextMenuUI _contextMenuPrefab;
+        [Tooltip("SplitStackCard.prefab: the count card of \"Split stack\".")]
+        [SerializeField] private SplitStackCardUI _splitCardPrefab;
 
         [SerializeField] private ItemDetailPanelUI _detailPanelUI;
         [SerializeField] private InventoryDetailActions _invActions;
@@ -56,8 +59,8 @@ namespace Game.UI
         [Tooltip("VitalsDock marker: where the vitals group's pivot (bottom-left) sits while docked.")]
         [SerializeField] private RectTransform _vitalsDockPoint;
 
-        private GameObject _activeContextMenu;
-        private GameObject _contextMenuBlocker;
+        private ItemContextMenuUI _activeContextMenu;
+        private SplitStackCardUI _activeSplitCard;
         private int _contextMenuSlotIndex = -1;
 
         private int _selectedSlotIndex = -1;
@@ -349,6 +352,7 @@ namespace Game.UI
             RefreshIfUnwired();
         }
 
+        // UX 34C: Equip / Use · Put on quick bar | Split stack | Drop. A quest note has no row: no menu opens.
         public void ShowContextMenu(int slotIndex, Vector2 screenPos, IItemSlotContainer source)
         {
             // Same slot already showing — do nothing
@@ -356,116 +360,108 @@ namespace Game.UI
                 return;
 
             HideContextMenu();
-            _contextMenuSlotIndex = slotIndex;
-            OpenContextMenu(screenPos);
+            if (_inventorySystem == null || _canvas == null || _contextMenuPrefab == null) return;
+            if (slotIndex < 0 || slotIndex >= _inventorySystem.Count) return;
+            var slot = _inventorySystem.Items[slotIndex];
+            var item = slot.Item;
+            if (item == null) return;
 
-            var item = _inventorySystem.Items[slotIndex].Item;
-
-            // Wire drop button by name
-            var dropBtn = _activeContextMenu.transform.Find("DropButton").GetComponent<Button>();
-            dropBtn.gameObject.SetActive(ItemSO.CanPlayerPart(item)); // quest items can't be dropped
-            dropBtn.onClick.AddListener(() => { DropItem(_contextMenuSlotIndex); HideContextMenu(); });
-
-            // Use button — shown only for UsableItemSO; disabled when the use would be rejected (e.g. recipe known)
-            var useBtn = _activeContextMenu.transform.Find("UseButton").GetComponent<Button>();
-            if (item is UsableItemSO usable)
+            var facts = new ContextMenuFacts
             {
-                useBtn.gameObject.SetActive(true);
-                useBtn.interactable = usable.CanUse();
-                useBtn.onClick.AddListener(() => { UseItem(_contextMenuSlotIndex); HideContextMenu(); });
-            }
-            else
-            {
-                useBtn.gameObject.SetActive(false);
-            }
+                Item = item,
+                Count = slot.Count,
+                CanEquip = _equipmentSystem != null && _equipmentSystem.IsEquippable(item) && !_equipmentSystem.IsEquipped(item),
+                UseEnabled = item is UsableItemSO usable && usable.CanUse(),
+            };
+            var model = ItemContextMenuRules.Build(ContextMenuHost.InventoryList, facts);
+            _activeContextMenu = ItemContextMenuUI.Open(_contextMenuPrefab, _canvas, screenPos, model, Holdings(),
+                action => HandleMenuPick(action, slotIndex, item, screenPos),
+                bar => AssignQuickBar(bar, slotIndex, item),
+                () => _contextMenuSlotIndex = -1,
+                BlockerSiblingIndex(_canvas.transform));
+            if (_activeContextMenu != null) _contextMenuSlotIndex = slotIndex;
+        }
 
-            // Equip button — visible only when item is equippable and not yet equipped
-            var equipBtnTransform = _activeContextMenu.transform.Find("EquipButton");
-            if (_equipmentSystem != null)
+        private string[] Holdings() => _actionBarUI != null ? _actionBarUI.SlotHoldings() : null;
+
+        private void HandleMenuPick(ContextMenuAction action, int index, ItemSO item, Vector2 screenPos)
+        {
+            if (index < 0 || index >= _inventorySystem.Count || _inventorySystem.Items[index].Item != item) return; // list moved
+            switch (action)
             {
-                if (equipBtnTransform == null)
-                {
-                    GameLog.Warn(TAG, "ShowContextMenu: 'EquipButton' not found in context menu prefab");
-                }
-                else
-                {
-                    var equipBtn = equipBtnTransform.GetComponent<Button>();
-                    bool canEquip = _equipmentSystem.IsEquippable(item) && !_equipmentSystem.IsEquipped(item);
-                    equipBtnTransform.gameObject.SetActive(canEquip);
-                    if (canEquip)
-                        equipBtn.onClick.AddListener(() => { _equipmentSystem.Equip(_contextMenuSlotIndex); RefreshIfUnwired(); HideContextMenu(); });
-                }
+                case ContextMenuAction.Equip:
+                    if (_equipmentSystem == null) return;
+                    _equipmentSystem.Equip(index);
+                    RefreshIfUnwired();
+                    break;
+                case ContextMenuAction.Use:
+                    UseItem(index);
+                    break;
+                case ContextMenuAction.Split:
+                    CloseSplitCard();
+                    _activeSplitCard = SplitStackCardUI.Open(_splitCardPrefab, _canvas, screenPos, item.itemName,
+                        _inventorySystem.Items[index].Count, count => SplitStack(index, item, count));
+                    break;
+                case ContextMenuAction.Drop:
+                    DropItem(index);
+                    break;
             }
+        }
+
+        // The card was open while the game ran: split only if the slot still holds the item, never the whole stack.
+        private void SplitStack(int index, ItemSO item, int count)
+        {
+            if (index < 0 || index >= _inventorySystem.Count) return;
+            var slot = _inventorySystem.Items[index];
+            if (slot.Item != item || slot.Count < 2) return;
+            if (_inventorySystem.SplitStack(index, Mathf.Min(count, slot.Count - 1))) RefreshIfUnwired();
+        }
+
+        private void AssignQuickBar(int barSlot, int index, ItemSO item)
+        {
+            if (_actionBarUI == null) return;
+            if (index < 0 || index >= _inventorySystem.Count || _inventorySystem.Items[index].Item != item) return;
+            _actionBarUI.AssignFromMenu(barSlot, index, item);
         }
 
         /// <summary>
-        /// Right-click on an occupied paper-doll slot: the same context-menu prefab with only "Unequip" (its EquipButton
-        /// relabelled). <paramref name="slot"/> is already the action slot (the Offhand ghost passes Weapon).
+        /// Right-click on an occupied paper-doll slot: Unequip · Put on quick bar | Drop (UX 34C).
+        /// <paramref name="slot"/> is already the action slot (the Offhand ghost passes Weapon).
         /// </summary>
         public void ShowEquipmentContextMenu(EquipmentSlot slot, Vector2 screenPos)
         {
-            if (_equipmentSystem == null || _equipmentSystem.GetEquipped(slot) == null) return;
+            if (_equipmentSystem == null || _canvas == null || _contextMenuPrefab == null) return;
+            var item = _equipmentSystem.GetEquipped(slot);
+            if (item == null) return;
             HideContextMenu();
-            OpenContextMenu(screenPos);
-
-            var menu = _activeContextMenu.transform;
-            var dropBtn = menu.Find("DropButton");
-            if (dropBtn != null) dropBtn.gameObject.SetActive(false);
-            var useBtn = menu.Find("UseButton");
-            if (useBtn != null) useBtn.gameObject.SetActive(false);
-
-            var equipBtnTransform = menu.Find("EquipButton");
-            var unequipBtn = equipBtnTransform != null ? equipBtnTransform.GetComponent<Button>() : null;
-            if (unequipBtn == null)
-            {
-                GameLog.Warn(TAG, "ShowEquipmentContextMenu: 'EquipButton' with a Button not found in context menu prefab");
-                HideContextMenu();
-                return;
-            }
-            equipBtnTransform.gameObject.SetActive(true);
-            var label = equipBtnTransform.GetComponentInChildren<TMP_Text>();
-            if (label != null) label.text = "Unequip";
-            unequipBtn.onClick.AddListener(() => { _equipmentSystem.Unequip(slot); HideContextMenu(); });
+            var model = ItemContextMenuRules.Build(ContextMenuHost.PaperDoll, new ContextMenuFacts { Item = item, Count = 1 });
+            _activeContextMenu = ItemContextMenuUI.Open(_contextMenuPrefab, _canvas, screenPos, model, Holdings(),
+                action => HandleEquipmentMenuPick(action, slot, item),
+                bar => { if (_actionBarUI != null && _equipmentSystem.GetEquipped(slot) == item)
+                             _actionBarUI.AssignFromMenu(bar, ActionBarSystem.EQUIPPED_INDEX, item); },
+                null,
+                BlockerSiblingIndex(_canvas.transform));
         }
 
-        private void OpenContextMenu(Vector2 screenPos)
+        private void HandleEquipmentMenuPick(ContextMenuAction action, EquipmentSlot slot, ItemSO item)
         {
-            // _canvas is the serialized canvas root; all context menu GOs are parented here
-            var canvas = _canvas;
-
-            // Blocker — full-screen transparent overlay just above the Menus branch and below the HUD branch:
-            // any click on the menu screens dismisses the context menu, the docked quick bar stays usable.
-            _contextMenuBlocker = new GameObject("ContextMenuBlocker");
-            _contextMenuBlocker.transform.SetParent(canvas.transform, false);
-            var blockerImg = _contextMenuBlocker.AddComponent<Image>();
-            blockerImg.color = Color.clear;
-            blockerImg.raycastTarget = true;
-            var blockerRect = _contextMenuBlocker.GetComponent<RectTransform>();
-            blockerRect.anchorMin = Vector2.zero;
-            blockerRect.anchorMax = Vector2.one;
-            blockerRect.sizeDelta = Vector2.zero;
-            _contextMenuBlocker.transform.SetSiblingIndex(BlockerSiblingIndex(canvas.transform));
-            var blockerListener = _contextMenuBlocker.AddComponent<AnyButtonClickListener>();
-            blockerListener.callback = (_) => HideContextMenu();
-
-            // Menu panel (topmost)
-            _activeContextMenu = Instantiate(_contextMenuPrefab, canvas.transform);
-            _activeContextMenu.transform.SetAsLastSibling();
-
-            // Position + clamp to screen bounds
-            var rt = _activeContextMenu.GetComponent<RectTransform>();
-            rt.position = screenPos;
-            var pos = rt.position;
-            pos.x = Mathf.Clamp(pos.x, 0, Screen.width - rt.rect.width);
-            pos.y = Mathf.Clamp(pos.y, rt.rect.height, Screen.height);
-            rt.position = pos;
+            if (_equipmentSystem == null || _equipmentSystem.GetEquipped(slot) != item) return; // worn item changed
+            if (action == ContextMenuAction.Unequip) _equipmentSystem.Unequip(slot);
+            else if (action == ContextMenuAction.Drop) DropEquipped(slot);
         }
 
         public void HideContextMenu()
         {
-            if (_activeContextMenu != null) { Destroy(_activeContextMenu); _activeContextMenu = null; }
-            if (_contextMenuBlocker != null) { Destroy(_contextMenuBlocker); _contextMenuBlocker = null; }
+            if (_activeContextMenu != null) _activeContextMenu.Close();
+            _activeContextMenu = null;
             _contextMenuSlotIndex = -1;
+            CloseSplitCard();
+        }
+
+        private void CloseSplitCard()
+        {
+            if (_activeSplitCard != null) _activeSplitCard.Close();
+            _activeSplitCard = null;
         }
 
         public void SelectSlot(int slotIndex, IItemSlotContainer source)
@@ -538,7 +534,7 @@ namespace Game.UI
         /// <summary>Detail-panel Drop on an equipped item: unequip it, then drop it from the inventory.</summary>
         public void DropEquipped(EquipmentSlot slot)
         {
-            if (_equipmentSystem == null) return;
+            if (_equipmentSystem == null || _canvas == null || _contextMenuPrefab == null) return;
             var item = _equipmentSystem.GetEquipped(slot);
             if (item == null) return;
             if (!ItemSO.CanPlayerPart(item) || item.worldItemPrefab == null)

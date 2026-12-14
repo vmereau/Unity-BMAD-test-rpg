@@ -34,8 +34,12 @@ namespace Game.UI
         [Tooltip("Container pane button: takes every unit, then closes the window (also R).")]
         [SerializeField] private Button _takeAllButton;
 
-        [SerializeField] private GameObject _contextMenuPrefab;
+        [Header("Context Menu (UX 34C, spec-inventory-context-menu)")]
+        [SerializeField] private ItemContextMenuUI _contextMenuPrefab;
+        [SerializeField] private SplitStackCardUI _splitCardPrefab;
         [SerializeField] private Canvas _canvas;
+        [Tooltip("UICanvas/Game/ActionBar: \"Put on quick bar\" from the player's list (UICanvas override).")]
+        [SerializeField] private ActionBarUI _actionBarUI;
 
         // Closes on death: an open loot window would block loading and its Esc would re-lock the death screen's cursor.
         [SerializeField] private GameEventSO_Void _onPlayerDied;
@@ -55,9 +59,8 @@ namespace Game.UI
         [SerializeField] private GameEventSO_Int _onGoldChanged;
         [SerializeField] private TMP_Text _goldText;
 
-        private GameObject _activeContextMenu;
-        private GameObject _contextMenuBlocker;
-        private int _contextMenuSlotIndex = -1;
+        private ItemContextMenuUI _activeContextMenu;
+        private SplitStackCardUI _activeSplitCard;
 
         private ItemSlotUI _selectedSlotUI;
         private ContainerSide _selectedSide;
@@ -141,6 +144,7 @@ namespace Game.UI
 
         private void HandleCancel(InputAction.CallbackContext ctx)
         {
+            if (UiCancelGuard.Blocks) return; // Esc closes the open context menu / split card, not the window
             if (gameObject.activeInHierarchy)
                 Close();
         }
@@ -325,74 +329,94 @@ namespace Game.UI
             RefreshDetailPanelAfterAction(item, index, ContainerSide.Player);
         }
 
+        // UX 34C: the container's list = Take ×N; the player's list = Put ×N (not in loot) | Equip · Put on quick bar |
+        // Split stack. The batch is captured at open: the label is what the click does.
         private void ShowContextMenu(int slotIndex, Vector2 screenPos, ContainerSide side)
         {
             HideContextMenu();
-            _contextMenuSlotIndex = slotIndex;
-
-            if (side == ContainerSide.Player && _takeOnly) return; // loot: cannot deposit into a corpse
-
             InventorySystem inv = (side == ContainerSide.Container) ? _containerInventory : _playerInventory;
             if (inv == null || slotIndex < 0 || slotIndex >= inv.Count) return;
+            ItemSO item = inv.Items[slotIndex].Item;
+            if (item == null) return;
 
-            _contextMenuBlocker = new GameObject("ContextMenuBlocker");
-            _contextMenuBlocker.transform.SetParent(_canvas.transform, false);
-            var blockerImg = _contextMenuBlocker.AddComponent<Image>();
-            blockerImg.color = Color.clear;
-            blockerImg.raycastTarget = true;
-            var blockerRect = _contextMenuBlocker.GetComponent<RectTransform>();
-            blockerRect.anchorMin = Vector2.zero;
-            blockerRect.anchorMax = Vector2.one;
-            blockerRect.sizeDelta = Vector2.zero;
-            _contextMenuBlocker.AddComponent<AnyButtonClickListener>().callback = (_) => HideContextMenu();
-
-            _activeContextMenu = Instantiate(_contextMenuPrefab, _canvas.transform);
-            _activeContextMenu.transform.SetAsLastSibling();
-            var rt = _activeContextMenu.GetComponent<RectTransform>();
-            rt.position = screenPos;
-
-            var takeBtn = _activeContextMenu.transform.Find("TakeButton")?.GetComponent<Button>();
-            var putBtn = _activeContextMenu.transform.Find("PutButton")?.GetComponent<Button>();
-
-            if (takeBtn == null) GameLog.Warn(TAG, "ShowContextMenu: 'TakeButton' not found in context menu prefab");
-            if (putBtn == null) GameLog.Warn(TAG, "ShowContextMenu: 'PutButton' not found in context menu prefab");
-
-            int qty = BatchSize(slotIndex, side); // captured at open: the label is what the click does
+            int qty = BatchSize(slotIndex, side);
+            var facts = new ContextMenuFacts { Item = item, Count = inv.Items[slotIndex].Count, TransferEnabled = true };
+            ContextMenuHost host;
             if (side == ContainerSide.Container)
             {
-                if (takeBtn != null)
-                {
-                    takeBtn.gameObject.SetActive(true);
-                    SetButtonLabel(takeBtn, BulkTransferRules.ActionLabel("Take", qty));
-                    takeBtn.onClick.AddListener(() => { TakeItems(_contextMenuSlotIndex, qty); HideContextMenu(); });
-                }
-                putBtn?.gameObject.SetActive(false);
+                host = ContextMenuHost.OtherList;
+                facts.TransferLabel = BulkTransferRules.ActionLabel("Take", qty);
             }
             else
             {
-                if (putBtn != null && !ItemSO.CanPlayerPart(inv.Items[slotIndex].Item))
-                    putBtn.gameObject.SetActive(false); // quest items stay with the player
-                else if (putBtn != null)
-                {
-                    putBtn.gameObject.SetActive(true);
-                    SetButtonLabel(putBtn, BulkTransferRules.ActionLabel("Put", qty));
-                    putBtn.onClick.AddListener(() => { PutItems(_contextMenuSlotIndex, qty); HideContextMenu(); });
-                }
-                takeBtn?.gameObject.SetActive(false);
+                host = ContextMenuHost.PlayerList;
+                // Loot can't be deposited into a corpse; quest items stay with the player.
+                if (!_takeOnly && ItemSO.CanPlayerPart(item)) facts.TransferLabel = BulkTransferRules.ActionLabel("Put", qty);
+                facts.CanEquip = _equipmentSystem != null && _equipmentSystem.IsEquippable(item) && !_equipmentSystem.IsEquipped(item);
+            }
+
+            var model = ItemContextMenuRules.Build(host, facts);
+            string[] holdings = _actionBarUI != null ? _actionBarUI.SlotHoldings() : null;
+            _activeContextMenu = ItemContextMenuUI.Open(_contextMenuPrefab, _canvas, screenPos, model, holdings,
+                action => HandleMenuPick(action, slotIndex, item, side, qty, screenPos),
+                slot => AssignQuickBar(slot, slotIndex, item));
+        }
+
+        private void HandleMenuPick(ContextMenuAction action, int index, ItemSO item, ContainerSide side, int qty, Vector2 screenPos)
+        {
+            InventorySystem inv = side == ContainerSide.Container ? _containerInventory : _playerInventory;
+            if (inv == null || index < 0 || index >= inv.Count || inv.Items[index].Item != item) return; // the list moved
+            switch (action)
+            {
+                case ContextMenuAction.Transfer:
+                    if (side == ContainerSide.Container) TakeItems(index, qty);
+                    else PutItems(index, qty);
+                    break;
+                case ContextMenuAction.Equip:
+                    if (_equipmentSystem != null) _equipmentSystem.Equip(index); // OnEquipmentChanged repaints the lists
+                    break;
+                case ContextMenuAction.Split:
+                    OpenSplitCard(index, item, screenPos);
+                    break;
             }
         }
 
-        private static void SetButtonLabel(Button button, string text)
+        private void AssignQuickBar(int slot, int index, ItemSO item)
         {
-            var label = button.GetComponentInChildren<TMP_Text>(true);
-            if (label != null) label.text = text;
+            if (_actionBarUI == null || _playerInventory == null) return;
+            if (index < 0 || index >= _playerInventory.Count || _playerInventory.Items[index].Item != item) return;
+            _actionBarUI.AssignFromMenu(slot, index, item);
+        }
+
+        private void OpenSplitCard(int index, ItemSO item, Vector2 screenPos)
+        {
+            CloseSplitCard();
+            _activeSplitCard = SplitStackCardUI.Open(_splitCardPrefab, _canvas, screenPos, item.itemName,
+                _playerInventory.Items[index].Count, count => SplitStack(index, item, count));
+        }
+
+        // The card was open while the game ran: split only if the slot still holds the item, never the whole stack.
+        private void SplitStack(int index, ItemSO item, int count)
+        {
+            if (_playerInventory == null || index < 0 || index >= _playerInventory.Count) return;
+            var slot = _playerInventory.Items[index];
+            if (slot.Item != item || slot.Count < 2) return;
+            if (!_playerInventory.SplitStack(index, Mathf.Min(count, slot.Count - 1))) return;
+            RefreshGrids();
+            RefreshDetailPanelAfterAction(item, index, ContainerSide.Player);
         }
 
         private void HideContextMenu()
         {
-            if (_activeContextMenu != null) { Destroy(_activeContextMenu); _activeContextMenu = null; }
-            if (_contextMenuBlocker != null) { Destroy(_contextMenuBlocker); _contextMenuBlocker = null; }
-            _contextMenuSlotIndex = -1;
+            if (_activeContextMenu != null) _activeContextMenu.Close();
+            _activeContextMenu = null;
+            CloseSplitCard();
+        }
+
+        private void CloseSplitCard()
+        {
+            if (_activeSplitCard != null) _activeSplitCard.Close();
+            _activeSplitCard = null;
         }
 
         private void RefreshGrids()

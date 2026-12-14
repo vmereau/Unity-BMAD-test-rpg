@@ -370,6 +370,7 @@ namespace Game.UI
 
         private void HandleCancel(InputAction.CallbackContext ctx)
         {
+            if (UiCancelGuard.Blocks) return; // an item context menu / split card takes this Esc
             if (_activeTab.HasValue)
                 CloseAll();
             else if (IsGameMenuOpen)

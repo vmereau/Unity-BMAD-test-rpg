@@ -3888,8 +3888,10 @@ MonoBehaviour:
   _detailPanelUI: {fileID: 8525910066641873871}
   _containerActions: {fileID: 4912593227203832945}
   _takeAllButton: {fileID: 9214725160796066780}
-  _contextMenuPrefab: {fileID: 1111111111111111111, guid: c9d8487016dc8a141b636991fa649b74, type: 3}
+  _contextMenuPrefab: {fileID: 1920980873936183508, guid: 6de2f5c5b8931ce43b5c68ab609a7964, type: 3}
+  _splitCardPrefab: {fileID: 2283375305310817857, guid: 5cf1673c37ae74e4299f61c2472ec862, type: 3}
   _canvas: {fileID: 0}
+  _actionBarUI: {fileID: 0}
   _onPlayerDied: {fileID: 11400000, guid: cdfd40fa21998884ba086a3430342c99, type: 2}
   _onPlayerKnockedOut: {fileID: 11400000, guid: e95f69b49a889ac408a3b4d3ee346dfd, type: 2}
   _onLootSourceLost: {fileID: 11400000, guid: 128fa3e78090af04db514e51ce1692b7, type: 2}

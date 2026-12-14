@@ -24,9 +24,10 @@ namespace Game.Inventory
         [Tooltip("Quest item: can't be sold, dropped, stored in a container or bound to the action bar — it only leaves " +
                  "the player through dialogue (ChoiceOption.requiredItem).")]
         public bool isQuestItem;
-        [Tooltip("Trinket: no use of its own, carried to be sold (dice, a pipe, a whittled figure). Detail category " +
-                 "Trinket, Misc filter tab.")]
-        public bool isTrinket;
+        [Tooltip("Trade good: no use of its own, carried to be sold (dice, a pipe, monster parts, precious loot). Detail " +
+                 "category Trade Good, Trade Goods filter type, sold by the trade screen's Sell all trade goods.")]
+        [UnityEngine.Serialization.FormerlySerializedAs("isTrinket")]
+        public bool isTradeGood;
 
         /// <summary>
         /// True when the item may leave the player's inventory through trade, drop, container or action bar
@@ -41,10 +42,10 @@ namespace Game.Inventory
             if (isQuestItem && (isIngredient || isCraftingMaterial || this is UsableItemSO || this is EquipableItemSO))
                 Game.Core.GameLog.Warn(TAG, $"{name}: isQuestItem combined with an ingredient / material / usable / " +
                                                    "equipable item — only the inventory UI guards it, cooking skips it");
-            // A trinket exists to be sold: a quest item can't be, and any other role would hide its category.
-            if (isTrinket && (isQuestItem || isIngredient || isCraftingMaterial || this is UsableItemSO || this is EquipableItemSO))
-                Game.Core.GameLog.Warn(TAG, $"{name}: isTrinket combined with a quest / ingredient / material / usable / " +
-                                                   "equipable item — a trinket has no use but its sale value");
+            // A trade good exists to be sold: a quest item can't be, and any other role would hide its category.
+            if (isTradeGood && (isQuestItem || isIngredient || isCraftingMaterial || this is UsableItemSO || this is EquipableItemSO))
+                Game.Core.GameLog.Warn(TAG, $"{name}: isTradeGood combined with a quest / ingredient / material / usable / " +
+                                                   "equipable item — a trade good has no use but its sale value");
             if (!string.IsNullOrEmpty(itemId)) return;
             itemId = System.Guid.NewGuid().ToString("N");
             UnityEditor.EditorUtility.SetDirty(this);

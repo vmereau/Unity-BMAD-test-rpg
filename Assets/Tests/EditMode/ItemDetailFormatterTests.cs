@@ -257,12 +257,12 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void Trinket_CategoryIsTrinket()
+        public void TradeGood_CategoryIsTradeGood()
         {
             var dice = Create<ItemSO>();
-            dice.isTrinket = true;
+            dice.isTradeGood = true;
 
-            Assert.AreEqual("Trinket", ItemDetailFormatter.GetCategory(dice));
+            Assert.AreEqual("Trade Good", ItemDetailFormatter.GetCategory(dice));
         }
 
         [Test]
@@ -272,10 +272,10 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void Trinket_QuestFlagWins()
+        public void TradeGood_QuestFlagWins()
         {
             var item = Create<ItemSO>();
-            item.isTrinket = true;
+            item.isTradeGood = true;
             item.isQuestItem = true;
 
             Assert.AreEqual("Quest Item", ItemDetailFormatter.GetCategory(item));

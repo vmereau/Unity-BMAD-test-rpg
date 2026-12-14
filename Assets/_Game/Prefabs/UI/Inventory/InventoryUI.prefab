@@ -3126,7 +3126,8 @@ MonoBehaviour:
   _itemSlotPrefab: {fileID: 2137833388273031552, guid: 6f5cf4e510f20fb499bc3d56a914ae36, type: 3}
   _canvas: {fileID: 0}
   _playerTransform: {fileID: 0}
-  _contextMenuPrefab: {fileID: 7581732013569071410, guid: 53786f3ce59f6954d9f45749b5407671, type: 3}
+  _contextMenuPrefab: {fileID: 1920980873936183508, guid: 6de2f5c5b8931ce43b5c68ab609a7964, type: 3}
+  _splitCardPrefab: {fileID: 2283375305310817857, guid: 5cf1673c37ae74e4299f61c2472ec862, type: 3}
   _detailPanelUI: {fileID: 5905112853055029648}
   _invActions: {fileID: 3315191502158824214}
   _actionBarUI: {fileID: 0}

@@ -13,6 +13,7 @@ namespace Game.UI
         Ingredients,
         CraftingMaterials,
         BooksAndRecipes,
+        TradeGoods,
         Misc
     }
 
@@ -32,8 +33,8 @@ namespace Game.UI
             MapItemSO => ItemFilter.Misc,
             { isIngredient: true } => ItemFilter.Ingredients,
             { isCraftingMaterial: true } => ItemFilter.CraftingMaterials,
-            // Sold, never used: Misc, whatever the class (same precedence as the "Trinket" detail category).
-            { isTrinket: true } => ItemFilter.Misc,
+            // Sold, never used: Trade Goods, whatever the class (same precedence as the "Trade Good" detail category).
+            { isTradeGood: true } => ItemFilter.TradeGoods,
             WeaponSO => ItemFilter.Weapons,
             ArmorSO => ItemFilter.Armor,
             ShieldSO => ItemFilter.Armor,
@@ -58,6 +59,7 @@ namespace Game.UI
             ItemFilter.Ingredients => "Ingredients",
             ItemFilter.CraftingMaterials => "Crafting Materials",
             ItemFilter.BooksAndRecipes => "Books & Recipes",
+            ItemFilter.TradeGoods => "Trade Goods",
             _ => "Misc"
         };
 

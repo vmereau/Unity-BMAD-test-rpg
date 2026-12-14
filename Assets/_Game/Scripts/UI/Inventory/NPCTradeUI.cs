@@ -32,9 +32,20 @@ namespace Game.UI
         [SerializeField] private ItemDetailPanelUI _detailPanelUI;
         [SerializeField] private TradeDetailActions _tradeActions;
 
-        [Header("Context Menu")]
-        [SerializeField] private GameObject _contextMenuPrefab;
+        [Header("Context Menu (UX 34C, spec-inventory-context-menu)")]
+        [SerializeField] private ItemContextMenuUI _contextMenuPrefab;
+        [SerializeField] private SplitStackCardUI _splitCardPrefab;
         [SerializeField] private Canvas _canvas;
+        [Tooltip("UICanvas/Game/ActionBar: \"Put on quick bar\" from the player's list (UICanvas override).")]
+        [SerializeField] private ActionBarUI _actionBarUI;
+
+        [Header("Sell all trade goods")]
+        [SerializeField] private Button _sellAllButton;
+        [SerializeField] private TMP_Text _sellAllLabel;
+        [Tooltip("OnTitledToast: \"SOLD\" — \"5 trade goods for 42g\".")]
+        [SerializeField] private GameEventSO_TitledToast _onTitledToast;
+        [Tooltip("OnTradeRefused: Not possible toast when the trader can pay for none.")]
+        [SerializeField] private GameEventSO_String _onTradeRefused;
 
         [Header("Economy")]
         [SerializeField] private GoldSystem _goldSystem;
@@ -63,9 +74,8 @@ namespace Game.UI
 
         private GoldSystem _npcGoldSystem;
 
-        private GameObject _activeContextMenu;
-        private GameObject _contextMenuBlocker;
-        private int _contextMenuSlotIndex = -1;
+        private ItemContextMenuUI _activeContextMenu;
+        private SplitStackCardUI _activeSplitCard;
 
         private ItemSlotUI _selectedSlotUI;
         private int _selectedIndex = -1;
@@ -79,6 +89,7 @@ namespace Game.UI
         {
             _input = new InputSystem_Actions();
             if (_cardFollower != null && _detailPanelUI != null) _detailPanelUI.ApplySlateSkin(_headingFont);
+            if (_sellAllButton != null) _sellAllButton.onClick.AddListener(SellAllTradeGoods);
         }
 
         private void OnEnable()
@@ -138,6 +149,7 @@ namespace Game.UI
 
         private void HandleCancel(UnityEngine.InputSystem.InputAction.CallbackContext context)
         {
+            if (UiCancelGuard.Blocks) return; // Esc closes the open context menu / split card, not the window
             if (gameObject.activeInHierarchy)
                 Close();
         }
@@ -295,6 +307,7 @@ namespace Game.UI
             _selectedIndex = -1;
             RefreshGrid(_npcContentRoot, _npcInventory, true);
             RefreshGrid(_playerContentRoot, _playerInventory, false);
+            UpdateSellAll();
             if (_cardFollower != null) _cardFollower.Clear(); // the followed row is gone; OnSlotSelected follows its replacement
         }
 
@@ -333,70 +346,164 @@ namespace Game.UI
             }
         }
 
+        // UX 34C: the trader's list = Buy ×N (Ng); the player's list = Sell ×N (Ng) | Equip · Put on quick bar | Split
+        // stack. The batch is captured at open: the label is what the click does.
         private void ShowContextMenu(int slotIndex, Vector2 screenPos, TradeSide side)
         {
             HideContextMenu();
-            _contextMenuSlotIndex = slotIndex;
-
             InventorySystem inv = (side == TradeSide.NPC) ? _npcInventory : _playerInventory;
             if (inv == null || slotIndex < 0 || slotIndex >= inv.Count) return;
             ItemSO item = inv.Items[slotIndex].Item;
+            if (item == null) return;
 
-            _contextMenuBlocker = new GameObject("ContextMenuBlocker");
-            _contextMenuBlocker.transform.SetParent(_canvas.transform, false);
-            var blockerImg = _contextMenuBlocker.AddComponent<Image>();
-            blockerImg.color = Color.clear;
-            blockerImg.raycastTarget = true;
-            var blockerRect = _contextMenuBlocker.GetComponent<RectTransform>();
-            blockerRect.anchorMin = Vector2.zero;
-            blockerRect.anchorMax = Vector2.one;
-            blockerRect.sizeDelta = Vector2.zero;
-            _contextMenuBlocker.AddComponent<AnyButtonClickListener>().callback = (_) => HideContextMenu();
-
-            _activeContextMenu = Instantiate(_contextMenuPrefab, _canvas.transform);
-            _activeContextMenu.transform.SetAsLastSibling();
-            var rt = _activeContextMenu.GetComponent<RectTransform>();
-            rt.position = screenPos;
-
-            var buyBtn = _activeContextMenu.transform.Find("BuyButton")?.GetComponent<Button>();
-            var sellBtn = _activeContextMenu.transform.Find("SellButton")?.GetComponent<Button>();
-
-            if (buyBtn == null) GameLog.Warn(TAG, "ShowContextMenu: 'BuyButton' not found in context menu prefab");
-            if (sellBtn == null) GameLog.Warn(TAG, "ShowContextMenu: 'SellButton' not found in context menu prefab");
-
-            int qty = BatchSize(slotIndex, side); // captured at open: the label is what the click does
+            int qty = BatchSize(slotIndex, side);
+            var facts = new ContextMenuFacts { Item = item, Count = inv.Items[slotIndex].Count };
+            ContextMenuHost host;
             if (side == TradeSide.NPC)
             {
-                if (buyBtn != null)
-                {
-                    int total = item.buyValue * qty;
-                    buyBtn.gameObject.SetActive(true);
-                    buyBtn.GetComponentInChildren<TMP_Text>().text = $"{BulkTransferRules.ActionLabel("Buy", qty)} ({total}g)";
-                    buyBtn.interactable = _goldSystem != null && _goldSystem.Gold >= total;
-                    buyBtn.onClick.AddListener(() => { BuyItems(_contextMenuSlotIndex, qty); HideContextMenu(); });
-                }
-                sellBtn?.gameObject.SetActive(false);
+                host = ContextMenuHost.OtherList;
+                int total = item.buyValue * qty;
+                facts.TransferLabel = $"{BulkTransferRules.ActionLabel("Buy", qty)} ({total}g)";
+                facts.TransferEnabled = item.buyValue > 0 && _goldSystem != null && _goldSystem.Gold >= total; // 0g can't be paid (TrySpend)
             }
             else
             {
-                if (sellBtn != null && !ItemSO.CanPlayerPart(item))
-                    sellBtn.gameObject.SetActive(false); // quest items can't be sold
-                else if (sellBtn != null)
+                host = ContextMenuHost.PlayerList;
+                if (ItemSO.CanPlayerPart(item)) // quest items can't be sold
                 {
                     int total = item.sellValue * qty;
-                    sellBtn.gameObject.SetActive(true);
-                    sellBtn.GetComponentInChildren<TMP_Text>().text = $"{BulkTransferRules.ActionLabel("Sell", qty)} ({total}g)";
-                    sellBtn.interactable = _npcGoldSystem != null && _npcGoldSystem.Gold >= total;
-                    sellBtn.onClick.AddListener(() => { SellItems(_contextMenuSlotIndex, qty); HideContextMenu(); });
+                    facts.TransferLabel = $"{BulkTransferRules.ActionLabel("Sell", qty)} ({total}g)";
+                    facts.TransferEnabled = item.sellValue > 0 && _npcGoldSystem != null && _npcGoldSystem.Gold >= total;
                 }
-                buyBtn?.gameObject.SetActive(false);
+                facts.CanEquip = _equipmentSystem != null && _equipmentSystem.IsEquippable(item) && !_equipmentSystem.IsEquipped(item);
             }
+
+            var model = ItemContextMenuRules.Build(host, facts);
+            string[] holdings = _actionBarUI != null ? _actionBarUI.SlotHoldings() : null;
+            _activeContextMenu = ItemContextMenuUI.Open(_contextMenuPrefab, _canvas, screenPos, model, holdings,
+                action => HandleMenuPick(action, slotIndex, item, side, qty, screenPos),
+                slot => AssignQuickBar(slot, slotIndex, item));
+        }
+
+        private void HandleMenuPick(ContextMenuAction action, int index, ItemSO item, TradeSide side, int qty, Vector2 screenPos)
+        {
+            InventorySystem inv = side == TradeSide.NPC ? _npcInventory : _playerInventory;
+            if (inv == null || index < 0 || index >= inv.Count || inv.Items[index].Item != item) return; // the list moved
+            switch (action)
+            {
+                case ContextMenuAction.Transfer:
+                    if (side == TradeSide.NPC) BuyItems(index, qty);
+                    else SellItems(index, qty);
+                    break;
+                case ContextMenuAction.Equip:
+                    if (_equipmentSystem != null) _equipmentSystem.Equip(index); // OnEquipmentChanged repaints the lists
+                    break;
+                case ContextMenuAction.Split:
+                    OpenSplitCard(index, item, screenPos);
+                    break;
+            }
+        }
+
+        private void AssignQuickBar(int slot, int index, ItemSO item)
+        {
+            if (_actionBarUI == null || _playerInventory == null) return;
+            if (index < 0 || index >= _playerInventory.Count || _playerInventory.Items[index].Item != item) return;
+            _actionBarUI.AssignFromMenu(slot, index, item);
+        }
+
+        private void OpenSplitCard(int index, ItemSO item, Vector2 screenPos)
+        {
+            CloseSplitCard();
+            _activeSplitCard = SplitStackCardUI.Open(_splitCardPrefab, _canvas, screenPos, item.itemName,
+                _playerInventory.Items[index].Count, count => SplitStack(index, item, count));
+        }
+
+        // The card was open while the game ran: split only if the slot still holds the item, never the whole stack.
+        private void SplitStack(int index, ItemSO item, int count)
+        {
+            if (_playerInventory == null || index < 0 || index >= _playerInventory.Count) return;
+            var slot = _playerInventory.Items[index];
+            if (slot.Item != item || slot.Count < 2) return;
+            if (!_playerInventory.SplitStack(index, Mathf.Min(count, slot.Count - 1))) return;
+            RefreshGrids();
+            RefreshDetailPanelAfterTrade(item, index, TradeSide.Player);
         }
 
         private void HideContextMenu()
         {
-            if (_activeContextMenu != null) { Destroy(_activeContextMenu); _activeContextMenu = null; }
-            if (_contextMenuBlocker != null) { Destroy(_contextMenuBlocker); _contextMenuBlocker = null; }
+            if (_activeContextMenu != null) _activeContextMenu.Close();
+            _activeContextMenu = null;
+            CloseSplitCard();
+        }
+
+        private void CloseSplitCard()
+        {
+            if (_activeSplitCard != null) _activeSplitCard.Close();
+            _activeSplitCard = null;
+        }
+
+        // ── Sell all trade goods ─────────────────────────────────────────────
+
+        private void UpdateSellAll()
+        {
+            if (_sellAllButton == null) return;
+            int total = _playerInventory != null ? TradeGoodsSale.TotalValue(_playerInventory.Items) : 0;
+            _sellAllButton.gameObject.SetActive(total > 0);
+            if (_sellAllLabel != null) _sellAllLabel.text = TradeGoodsSale.ButtonLabel(total);
+        }
+
+        /// <summary>
+        /// Sells every trade good the player carries as planned by <see cref="TradeGoodsSale.Plan"/>, through the one-unit sell rule,
+        /// while the trader can pay. One log line and one toast (or a Not possible toast when nothing sold).
+        /// </summary>
+        public void SellAllTradeGoods()
+        {
+            if (_playerInventory == null) return;
+            HideContextMenu();
+            int carried = TradeGoodsSale.Units(_playerInventory.Items);
+            if (carried == 0) return;
+            int sold = 0, gold = 0;
+            if (_npcGoldSystem != null)
+            {
+                var plan = TradeGoodsSale.Plan(_playerInventory.Items, _npcGoldSystem.Gold);
+                for (int p = plan.Count - 1; p >= 0; p--) // from the last stack back: earlier indices stay valid
+                {
+                    var (index, planned) = plan[p];
+                    ItemSO item = _playerInventory.Items[index].Item;
+                    int units = TradeUnits(_playerInventory, _npcInventory, _npcGoldSystem, _goldSystem, item, index,
+                                           item.sellValue, planned);
+                    sold += units;
+                    gold += units * item.sellValue;
+                }
+            }
+            if (sold == 0)
+            {
+                GameLog.Warn(TAG, $"Sell all trade goods refused: the trader can't pay ({carried} carried)");
+                _onTradeRefused?.Raise(TradeGoodsSale.REFUSED);
+                return;
+            }
+            string line = TradeGoodsSale.ResultLine(sold, carried, gold);
+            _onTitledToast?.Raise(new TitledToast { title = TradeGoodsSale.TOAST_TITLE.ToUpperInvariant(), body = line });
+            ItemSO selected = _selectedItem;
+            int selectedIndex = _selectedIndex;
+            TradeSide selectedSide = _selectedSide;
+            RefreshGrids();
+            UpdateGoldDisplay();
+            // Stacks before the picked row may be gone: follow the picked item, not its old index.
+            if (selectedIndex >= 0 && selectedSide == TradeSide.Player && selected != null)
+                selectedIndex = IndexOf(_playerInventory, selected, selectedIndex);
+            if (selectedIndex >= 0) RefreshDetailPanelAfterTrade(selected, selectedIndex, selectedSide);
+            else ClearSelection();
+            GameLog.Info(TAG, $"Sold all trade goods: {line}");
+        }
+
+        /// <summary>The slot holding <paramref name="item"/>: <paramref name="hint"/> if it still does, else the first one, else -1.</summary>
+        private static int IndexOf(InventorySystem inv, ItemSO item, int hint)
+        {
+            if (hint >= 0 && hint < inv.Count && inv.Items[hint].Item == item) return hint;
+            for (int i = 0; i < inv.Count; i++)
+                if (inv.Items[i].Item == item) return i;
+            return -1;
         }
 
         public void BuyItem(int index) => BuyItems(index, 1);

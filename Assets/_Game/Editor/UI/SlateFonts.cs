@@ -39,11 +39,10 @@ namespace Game.Editor
             "StatusEffectIcon.prefab",
             // Inventory
             "Inventory/InventoryUI.prefab", "Inventory/InventoryRow.prefab", "Inventory/InventoryFilterTab.prefab",
-            "Inventory/InventoryContextMenu.prefab", "Items/ItemDetailPanel.prefab", "Items/ItemStatRow.prefab",
+            "Inventory/ItemContextMenu.prefab", "Inventory/SplitStackCard.prefab", "Items/ItemDetailPanel.prefab", "Items/ItemStatRow.prefab",
             "Equipment/EquipmentSlot.prefab", "Inventory/InventoryDetailActions.prefab", "Trade/TradeDetailActions.prefab",
             // Container / trade / give
-            "Container/ContainerUI.prefab", "Container/ContainerContextMenu.prefab", "Trade/NPCTradeUI.prefab",
-            "Trade/TradeContextMenu.prefab", "Give/GiveItemUI.prefab",
+            "Container/ContainerUI.prefab", "Trade/NPCTradeUI.prefab", "Give/GiveItemUI.prefab",
             // Dialogue
             "Dialogue/DialoguePanel.prefab", "Dialogue/TopicButtonPrefab.prefab",
             // Stats / Skills / Factions tabs

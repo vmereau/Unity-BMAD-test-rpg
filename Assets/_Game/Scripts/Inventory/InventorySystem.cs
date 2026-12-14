@@ -259,6 +259,30 @@ namespace Game.Inventory
             RaiseChanged();
         }
 
+        /// <summary>
+        /// Splits <paramref name="count"/> units off the stack at <paramref name="index"/> into a new stack inserted right
+        /// after it (the original keeps the rest). Refused unless 1 ≤ count &lt; the stack's count. One change event.
+        /// </summary>
+        public bool SplitStack(int index, int count)
+        {
+            if (index < 0 || index >= _slots.Count)
+            {
+                GameLog.Warn(TAG, $"SplitStack: index out of range ({index}, count={_slots.Count})");
+                return false;
+            }
+            var existing = _slots[index];
+            if (count < 1 || count >= existing.Count)
+            {
+                GameLog.Warn(TAG, $"SplitStack: {count} can't be split off {existing.Item.itemName} ×{existing.Count}");
+                return false;
+            }
+            _slots[index] = new InventorySlot(existing.Item, existing.Count - count);
+            _slots.Insert(index + 1, new InventorySlot(existing.Item, count));
+            GameLog.Info(TAG, $"Split {existing.Item.itemName}: ×{existing.Count - count} + ×{count} (slot {index + 1})");
+            RaiseChanged();
+            return true;
+        }
+
         public void MoveItem(int fromIndex, int toIndex)
         {
             if (fromIndex < 0 || fromIndex >= _slots.Count || toIndex < 0 || toIndex >= _slots.Count)

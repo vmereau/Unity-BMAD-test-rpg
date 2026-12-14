@@ -20,3 +20,7 @@ MonoBehaviour:
   worldItemPrefab: {fileID: 1030972012, guid: abc00000000013741201486591237417, type: 3}
   buyValue: 5
   sellValue: 1
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 1

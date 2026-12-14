@@ -34,6 +34,8 @@ namespace Game.UI
         [SerializeField] private GameEventSO_String _onCraftingRefused;
         [Tooltip("A hub tab refused to open (OnTabRefused, UIScreenManager): \"I have no map.\"")]
         [SerializeField] private GameEventSO_String _onTabRefused;
+        [Tooltip("A trade refused (OnTradeRefused, NPCTradeUI Sell all trade goods): \"The trader can't pay for them.\"")]
+        [SerializeField] private GameEventSO_String _onTradeRefused;
 
         [Header("Quest progress (spec-quest-progress-toast)")]
         [SerializeField] private GameEventSO_QuestProgress _onQuestProgressed;
@@ -146,6 +148,7 @@ namespace Game.UI
             _onCombatNotification?.AddListener(HandleRefused);
             _onCraftingRefused?.AddListener(HandleRefused);
             _onTabRefused?.AddListener(HandleRefused);
+            _onTradeRefused?.AddListener(HandleRefused);
             _onQuestProgressed?.AddListener(HandleQuestProgressed);
             _onTitledToast?.AddListener(HandleTitledToast);
             _onQuestStepRewarded?.AddListener(HandleQuestStepRewarded);
@@ -178,6 +181,7 @@ namespace Game.UI
             _onCombatNotification?.RemoveListener(HandleRefused);
             _onCraftingRefused?.RemoveListener(HandleRefused);
             _onTabRefused?.RemoveListener(HandleRefused);
+            _onTradeRefused?.RemoveListener(HandleRefused);
             _onQuestProgressed?.RemoveListener(HandleQuestProgressed);
             _onTitledToast?.RemoveListener(HandleTitledToast);
             _onQuestStepRewarded?.RemoveListener(HandleQuestStepRewarded);

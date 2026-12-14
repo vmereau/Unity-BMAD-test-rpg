@@ -12820,6 +12820,7 @@ MonoBehaviour:
   _onCombatNotification: {fileID: 11400000, guid: 9378fcbf7485c534dabd2a7076b500fc, type: 2}
   _onCraftingRefused: {fileID: 11400000, guid: 63aaf589b59f002448c2868a38e375a0, type: 2}
   _onTabRefused: {fileID: 11400000, guid: aea7d696730926049a623ed9567ff25c, type: 2}
+  _onTradeRefused: {fileID: 11400000, guid: cafbe92afcb34644682b6f683483b310, type: 2}
   _onQuestProgressed: {fileID: 11400000, guid: 1906c078032652049af1153913de913e, type: 2}
   _onQuestStepRewarded: {fileID: 11400000, guid: 17ece08e4bef31e4cad5b9ca81f4026e, type: 2}
   _onLoadStarted: {fileID: 11400000, guid: 1ff9a30a7364fed40ae365d87646d6a7, type: 2}
@@ -21109,6 +21110,10 @@ PrefabInstance:
       propertyPath: _canvas
       value: 
       objectReference: {fileID: 7402360993085326698}
+    - target: {fileID: 8947312444343319649, guid: 19eab14dbd1f96d42b633ffc539ecd2b, type: 3}
+      propertyPath: _actionBarUI
+      value: 
+      objectReference: {fileID: 5567084254982027825}
     - target: {fileID: 8966780817992147295, guid: 19eab14dbd1f96d42b633ffc539ecd2b, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -22011,6 +22016,10 @@ PrefabInstance:
       propertyPath: _canvas
       value: 
       objectReference: {fileID: 7402360993085326698}
+    - target: {fileID: 8351964982637085957, guid: d0dbef3b260943641b37e46cdbf05970, type: 3}
+      propertyPath: _actionBarUI
+      value: 
+      objectReference: {fileID: 5567084254982027825}
     - target: {fileID: 8351964982637085957, guid: d0dbef3b260943641b37e46cdbf05970, type: 3}
       propertyPath: _onDialogueCloseRequested
       value: 

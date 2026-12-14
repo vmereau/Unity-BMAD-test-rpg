@@ -102,6 +102,31 @@ namespace Game.UI
             Refresh();
         }
 
+        /// <summary>
+        /// Context menu "Put on quick bar" (spec-inventory-context-menu): binds <paramref name="item"/> to the slot,
+        /// replacing what it held. <paramref name="inventoryIndex"/> = <see cref="ActionBarSystem.EQUIPPED_INDEX"/> for a
+        /// worn item (paper doll).
+        /// </summary>
+        public void AssignFromMenu(int actionBarSlotIndex, int inventoryIndex, Game.Inventory.ItemSO item)
+        {
+            if (_actionBarSystem == null || item == null) return;
+            _actionBarSystem.Assign(actionBarSlotIndex, inventoryIndex, item);
+            _actionBarSystem.ValidateSlots(); // a worn item keeps EQUIPPED_INDEX, a listed one its first index
+            Refresh();
+        }
+
+        /// <summary>What each of the six slots holds, for the context menu's submenu ("empty" when nothing).</summary>
+        public string[] SlotHoldings()
+        {
+            var holdings = new string[ItemContextMenuRules.QUICK_BAR_SLOTS];
+            for (int i = 0; i < holdings.Length; i++)
+            {
+                var data = _actionBarSystem != null ? _actionBarSystem.GetSlot(i) : null;
+                holdings[i] = ItemContextMenuRules.SlotHolding(data.HasValue ? data.Value.Item : null);
+            }
+            return holdings;
+        }
+
         public void OnActionBarSlotSwap(int fromSlot, int toSlot)
         {
             var fromData = _actionBarSystem.GetSlot(fromSlot);

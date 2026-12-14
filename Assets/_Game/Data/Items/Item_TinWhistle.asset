@@ -23,4 +23,4 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
-  isTrinket: 1
+  isTradeGood: 1

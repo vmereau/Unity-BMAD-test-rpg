@@ -252,7 +252,7 @@ namespace Game.Editor
         }
 
         /// <summary>36 px well button with a sign; the sign is the tinted graphic (grey while disabled).</summary>
-        private static Button StepButton(RectTransform parent, string name, string sign)
+        internal static Button StepButton(RectTransform parent, string name, string sign)
         {
             var rt = B.Child(parent, name);
             var image = B.Get<Image>(rt);

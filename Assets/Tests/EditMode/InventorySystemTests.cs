@@ -555,5 +555,51 @@ namespace Tests.EditMode
             });
             Assert.AreEqual(0, _inventory.Count);
         }
+
+        [Test]
+        public void SplitStack_InsertsTheNewStackRightAfter()
+        {
+            var onion = CreateTestPotion("Onion");
+            var other = CreateTestItem("Dice");
+            for (int i = 0; i < 5; i++) _inventory.AddItem(onion);
+            _inventory.AddItem(other);
+            WireChangedChannel();
+
+            Assert.IsTrue(_inventory.SplitStack(0, 2));
+
+            Assert.AreEqual(3, _inventory.Count);
+            Assert.AreEqual(onion, _inventory.Items[0].Item);
+            Assert.AreEqual(3, _inventory.Items[0].Count);
+            Assert.AreEqual(onion, _inventory.Items[1].Item);
+            Assert.AreEqual(2, _inventory.Items[1].Count);
+            Assert.AreEqual(other, _inventory.Items[2].Item);
+            Assert.AreEqual(1, _raiseCount);
+        }
+
+        [Test]
+        public void SplitStack_RefusesZeroWholeStackAndBadIndex()
+        {
+            var onion = CreateTestPotion("Onion");
+            for (int i = 0; i < 2; i++) _inventory.AddItem(onion);
+
+            Assert.IsFalse(_inventory.SplitStack(0, 0));
+            Assert.IsFalse(_inventory.SplitStack(0, 2));
+            Assert.IsFalse(_inventory.SplitStack(1, 1));
+            Assert.AreEqual(1, _inventory.Count);
+            Assert.AreEqual(2, _inventory.Items[0].Count);
+        }
+
+        [Test]
+        public void SplitStack_LaterPickupGoesToTheFirstStackWithRoom()
+        {
+            var onion = CreateTestPotion("Onion");
+            for (int i = 0; i < 4; i++) _inventory.AddItem(onion);
+            _inventory.SplitStack(0, 2);
+
+            _inventory.AddItem(onion);
+
+            Assert.AreEqual(3, _inventory.Items[0].Count);
+            Assert.AreEqual(2, _inventory.Items[1].Count);
+        }
     }
 }

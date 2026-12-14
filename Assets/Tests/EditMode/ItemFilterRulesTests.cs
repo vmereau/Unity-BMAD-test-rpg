@@ -84,14 +84,21 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void Classify_Trinket_IsMiscWhateverTheClass()
+        public void Classify_TradeGood_IsTradeGoodsWhateverTheClass()
         {
             var pipe = Create<ItemSO>();
-            pipe.isTrinket = true;
-            var usableTrinket = Create<PotionItemSO>(); // a potion would be Potions without the flag
-            usableTrinket.isTrinket = true;
-            Assert.AreEqual(ItemFilter.Misc, ItemFilterRules.Classify(pipe));
-            Assert.AreEqual(ItemFilter.Misc, ItemFilterRules.Classify(usableTrinket));
+            pipe.isTradeGood = true;
+            var usableTradeGood = Create<PotionItemSO>(); // a potion would be Potions without the flag
+            usableTradeGood.isTradeGood = true;
+            Assert.AreEqual(ItemFilter.TradeGoods, ItemFilterRules.Classify(pipe));
+            Assert.AreEqual(ItemFilter.TradeGoods, ItemFilterRules.Classify(usableTradeGood));
+            Assert.AreEqual("Trade Goods", ItemFilterRules.Label(ItemFilter.TradeGoods));
+        }
+
+        [Test]
+        public void TradeGoods_ComesJustBeforeMisc()
+        {
+            Assert.AreEqual((int)ItemFilter.Misc - 1, (int)ItemFilter.TradeGoods);
         }
 
         [Test]
