@@ -63,6 +63,47 @@ namespace Game.Player
         }
 
         /// <summary>
+        /// Highest shoulder height (ShoulderOffset.y) the ceiling allows: the clearance above the camera target
+        /// minus the headroom kept above the hand for the downward-look orbit, clamped between
+        /// <paramref name="minHeight"/> and <paramref name="defaultHeight"/>. No ceiling (infinite or NaN
+        /// clearance) = the default height. Never above the default: this only lowers the rig.
+        /// </summary>
+        public static float CeilingShoulderCap(float clearance, float headroom, float minHeight, float defaultHeight)
+        {
+            float max = Mathf.Max(minHeight, defaultHeight);
+            if (float.IsNaN(clearance) || float.IsInfinity(clearance)) return max;
+            return Mathf.Clamp(clearance - headroom, minHeight, max);
+        }
+
+        /// <summary>
+        /// <see cref="EaseZoom"/> with one speed going down (<paramref name="lowerSpeed"/>) and another going
+        /// up (<paramref name="raiseSpeed"/>): a low ceiling is answered fast, its end slowly (no pop under a lintel).
+        /// </summary>
+        public static float EaseAsymmetric(float current, float target, float lowerSpeed, float raiseSpeed, float deltaTime)
+            => EaseZoom(current, target, target < current ? lowerSpeed : raiseSpeed, deltaTime);
+
+        /// <summary>
+        /// How much to widen the lens (0..1) when the obstacles hold the arm shorter than asked:
+        /// 0 while the achieved arm is at least min(<paramref name="startArm"/>, requested), 1 at
+        /// <paramref name="fullArm"/> or shorter. When the requested arm is already at or under the full arm
+        /// (a close zoom looking up), any forced shortening is full width.
+        /// </summary>
+        public static float TightSpaceWeight(float achievedArm, float requestedArm, float startArm, float fullArm)
+        {
+            float start = Mathf.Min(startArm, requestedArm);
+            if (achievedArm >= start) return 0f;
+            if (start <= fullArm) return 1f;
+            return Mathf.InverseLerp(start, fullArm, achievedArm);
+        }
+
+        /// <summary>
+        /// Player model hide with hysteresis: hidden once the camera comes nearer than
+        /// <paramref name="hideDistance"/> to the head, shown again only beyond <paramref name="showDistance"/>.
+        /// </summary>
+        public static bool NextBodyHidden(bool hidden, float cameraToHead, float hideDistance, float showDistance)
+            => hidden ? cameraToHead <= Mathf.Max(hideDistance, showDistance) : cameraToHead < hideDistance;
+
+        /// <summary>
         /// Blends the resting rig towards the bow aim offset. <paramref name="aimOffset"/> uses the
         /// follow-offset convention: x, y = shoulder offset, -z = arm distance.
         /// </summary>

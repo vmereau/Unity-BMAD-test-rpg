@@ -4,7 +4,8 @@ session: 2026-12-14
 recorded: 2026-12-14T21:20:06
 type: improvement
 system: player
-status: open
+status: done
+spec: spec-adaptive-interior-camera.md
 title: Third-person camera hugs the walls in confined interiors
 ---
 

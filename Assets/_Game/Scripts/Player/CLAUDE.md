@@ -119,7 +119,8 @@ dead / incapacitated / scripted hold / executing) and moves purse + items. `Play
 
 ## Camera
 
-`CameraController`, Cinemachine OTS rig, look-up / swim / aim rig writes, teleport warp and cursor lock: `CAMERA.md`.
+`CameraController`, Cinemachine OTS rig, look-up / swim / aim rig writes, the tight-interior adaptation (low-ceiling
+shoulder cap, tight-space FOV, player model hide), teleport warp and cursor lock: `CAMERA.md`.
 
 ---
 

@@ -32,7 +32,7 @@ Player.prefab
 ├── CameraTarget         (pure Transform pivot, local Y 1.6 — Cinemachine Follow/LookAt target)
 ├── Virtual Camera       (CinemachineCamera + CinemachineThirdPersonFollow + CinemachineRotateWithFollowTarget + CinemachineImpulseListener — no Deoccluder / Decollider, see Scripts/Player/CAMERA.md)
 ├── Camera               (Camera + CinemachineBrain + AudioListener + UniversalAdditionalCameraData — Post Processing on since spec-perfect-parry-moment: renders the parry pulse, the base look of `PC_RPAsset`'s `SampleSceneProfile` and any scene Volume)
-├── Character            (nested Mixamo FBX prefab, Humanoid rig)
+├── Character            (nested Mixamo FBX prefab, Humanoid rig; `CameraController._bodyRoot` — its renderers get `forceRenderingOff` while the camera is in the head, CAMERA.md → Tight interiors)
 │   ├── base_hero                     (Body SMR below the neck — mesh `base_hero_body_baked`; hidden while armor is worn)
 │   ├── Head                          (added SMR, `base_hero_head_baked`, same canonical bones / skin material; includes inset, closed neck below the garment — always visible)
 │   ├── …/RightHand/WeaponSocket      (right hand — drawn weapon, default)

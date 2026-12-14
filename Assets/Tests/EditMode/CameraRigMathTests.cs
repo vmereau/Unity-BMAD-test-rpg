@@ -148,4 +148,84 @@ public class CameraRigMathTests
     [Test]
     public void EaseZoom_ZeroDeltaTime_Unchanged()
         => Assert.That(CameraRigMath.EaseZoom(4.5f, 4.0f, 10f, 0f), Is.EqualTo(4.5f).Within(EPS));
+
+    // --- Adaptive interior rig (spec-adaptive-interior-camera) ---
+
+    [Test]
+    public void CeilingShoulderCap_NoCeiling_IsDefault()
+        => Assert.That(CameraRigMath.CeilingShoulderCap(float.PositiveInfinity, 0.6f, 0f, 0.5f), Is.EqualTo(0.5f).Within(EPS));
+
+    [Test]
+    public void CeilingShoulderCap_NaN_IsDefault()
+        => Assert.That(CameraRigMath.CeilingShoulderCap(float.NaN, 0.6f, 0f, 0.5f), Is.EqualTo(0.5f).Within(EPS));
+
+    [Test]
+    public void CeilingShoulderCap_SmugglingTunnel_ClampsToMin()
+        => Assert.That(CameraRigMath.CeilingShoulderCap(0.54f, 0.6f, 0f, 0.5f), Is.EqualTo(0f).Within(EPS));
+
+    [Test]
+    public void CeilingShoulderCap_SideRoom_JustUnderDefault()
+        => Assert.That(CameraRigMath.CeilingShoulderCap(1.09f, 0.6f, 0f, 0.5f), Is.EqualTo(0.49f).Within(EPS));
+
+    [Test]
+    public void CeilingShoulderCap_HighCeiling_NeverAboveDefault()
+        => Assert.That(CameraRigMath.CeilingShoulderCap(3f, 0.6f, 0f, 0.5f), Is.EqualTo(0.5f).Within(EPS));
+
+    [Test]
+    public void CeilingShoulderCap_ZeroClearance_ClampsToMin()
+        => Assert.That(CameraRigMath.CeilingShoulderCap(0f, 0.6f, 0f, 0.5f), Is.EqualTo(0f).Within(EPS));
+
+    [Test]
+    public void EaseAsymmetric_LowersFasterThanItRaises()
+    {
+        float down = CameraRigMath.EaseAsymmetric(0.5f, 0f, 12f, 3f, 0.016f);
+        float up = CameraRigMath.EaseAsymmetric(0f, 0.5f, 12f, 3f, 0.016f);
+        Assert.That(0.5f - down, Is.GreaterThan(up - 0f));
+    }
+
+    [Test]
+    public void EaseAsymmetric_NeverOvershoots()
+    {
+        Assert.That(CameraRigMath.EaseAsymmetric(0.5f, 0f, 12f, 3f, 10f), Is.GreaterThanOrEqualTo(0f));
+        Assert.That(CameraRigMath.EaseAsymmetric(0f, 0.5f, 12f, 3f, 10f), Is.LessThanOrEqualTo(0.5f));
+    }
+
+    [Test]
+    public void TightSpaceWeight_FreeArm_IsZero()
+        => Assert.That(CameraRigMath.TightSpaceWeight(4.5f, 4.5f, 2f, 0.8f), Is.EqualTo(0f).Within(EPS));
+
+    [Test]
+    public void TightSpaceWeight_ForcedToOneMetre_IsMostlyWide()
+        => Assert.That(CameraRigMath.TightSpaceWeight(1.0f, 4.5f, 2f, 0.8f), Is.EqualTo(0.8333f).Within(EPS));
+
+    [Test]
+    public void TightSpaceWeight_AtOrBelowFullArm_IsOne()
+    {
+        Assert.That(CameraRigMath.TightSpaceWeight(0.8f, 4.5f, 2f, 0.8f), Is.EqualTo(1f).Within(EPS));
+        Assert.That(CameraRigMath.TightSpaceWeight(0.1f, 4.5f, 2f, 0.8f), Is.EqualTo(1f).Within(EPS));
+    }
+
+    [Test]
+    public void TightSpaceWeight_UserZoomReached_IsZero()
+        => Assert.That(CameraRigMath.TightSpaceWeight(1.5f, 1.5f, 2f, 0.8f), Is.EqualTo(0f).Within(EPS));
+
+    [Test]
+    public void TightSpaceWeight_UserZoomForcedShorter_StartsFromRequestedArm()
+        => Assert.That(CameraRigMath.TightSpaceWeight(1.15f, 1.5f, 2f, 0.8f), Is.EqualTo(0.5f).Within(EPS));
+
+    [Test]
+    public void TightSpaceWeight_RequestedUnderFullArm_ForcedShorter_IsOne()
+        => Assert.That(CameraRigMath.TightSpaceWeight(0.3f, 0.75f, 2f, 0.8f), Is.EqualTo(1f).Within(EPS));
+
+    [Test]
+    public void TightSpaceWeight_RequestedUnderFullArm_Reached_IsZero()
+        => Assert.That(CameraRigMath.TightSpaceWeight(0.75f, 0.75f, 2f, 0.8f), Is.EqualTo(0f).Within(EPS));
+
+    [TestCase(false, 0.3f, true)]
+    [TestCase(false, 0.55f, false)]
+    [TestCase(true, 0.6f, true)]   // inside the hysteresis band: stays hidden
+    [TestCase(true, 0.7f, false)]  // beyond the show distance: shown
+    [TestCase(false, 0.6f, false)] // inside the band from shown: stays shown
+    public void NextBodyHidden_Hysteresis(bool hidden, float distance, bool expected)
+        => Assert.That(CameraRigMath.NextBodyHidden(hidden, distance, 0.5f, 0.65f), Is.EqualTo(expected));
 }

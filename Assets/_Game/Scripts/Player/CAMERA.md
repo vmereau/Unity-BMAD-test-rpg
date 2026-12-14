@@ -15,7 +15,8 @@ Working OTS configuration (spec-third-person-camera-spring-arm):
   shoulder = target + yaw-heading × `ShoulderOffset (0.3, 0.5, 0)`, camera = shoulder − targetForward ×
   `CameraDistance 4.5`, `CameraSide 1`, `VerticalArmLength 0`, `Damping (0.1, 0.25, 0.15)`.
   - **Collision = its `AvoidObstacles` only:** `CollisionFilter` = **Default + Interactable** (257 — closed doors and
-    containers have solid Interactable colliders), `IgnoreTag Player`, radius 0.2, `DampingIntoCollision 0` (instant
+    containers have solid Interactable colliders), `IgnoreTag Player`, radius 0.15 (lens near clip 0.05, so the lens
+    never shows the inside of a log), `DampingIntoCollision 0` (instant
     pull-in, never clips), `DampingFromCollision 0.5` (slow ease-out). Characters, Harvestable, Water never move the
     camera. Small props still block, but only when they sit on the pivot→camera arm (by design).
   - The orbit puts the camera metres behind the player, so anything that measures a distance along the camera ray
@@ -40,6 +41,33 @@ Working OTS configuration (spec-third-person-camera-spring-arm):
   `_swimPitchEaseSpeed`, pushing `_pitch` up with it every frame (menus open too). Base shoulder / distance are read
   from the component in `Awake` (the prefab `CameraDistance` is only the zoom's starting arm) — tune them on the
   prefab; play-mode edits on the component are overwritten each frame.
+- **Tight interiors (spec-adaptive-interior-camera)** — `CameraController` adapts to measured geometry, never to pitch:
+  - **Why:** `AvoidObstacles` pulls the camera back *along the hand→camera arm*. Under a ceiling just above the hand
+    (smuggling tunnel: 2.30 m over a 2.10 m hand), any look-down orbit hits it and the arm collapses onto the hand
+    (0.02 m, player out of frame).
+  - **Ceiling cap:** a sphere cast up from `CameraTarget` (radius `CameraRadius × 1.05`, the rig's own filter and
+    `IgnoreTag`, via `RuntimeUtility.SphereCastIgnoreTag`, reach default shoulder + `_ceilingHeadroom` 0.6) caps the
+    shoulder height at clearance − headroom, clamped [`_minShoulderHeight` 0, default] (`CameraRigMath.CeilingShoulderCap`),
+    eased down fast / up slow (`EaseAsymmetric` 12 / 3) and snapped on a warp. Applied as `min(cap, shoulder y)` after
+    the bow aim blend. **Off while swimming** (Water isn't a collider: a lowered camera under a deck would go underwater),
+    rising at the fast speed then. **Never lowered while `IsAirborne`** (a jump lifts `CameraTarget` towards an ordinary
+    ceiling). Known limit: the probe only looks above the head, not along the arm (`deferred-work.md`).
+  - **Tight-space FOV:** achieved arm = last frame's `CinemachineCamera.State.RawPosition` to the collided hand
+    (`GetRigPositions`) vs the `CameraDistance` asked; `TightSpaceWeight` (0 at ≥ min(2.0, asked), 1 at ≤ 0.8; a close
+    arm the player asked for and got never widens) eases (2) the lens 40° → `_wideFieldOfView` 55°. Measured **only while
+    `CurrentObstacle != null`** (the rig's own damping and collision ease-out also shorten the arm: the lens breathed
+    without it) and only once `PreviousStateIsValid` (first frame's State is the default); a warp skips a frame and then
+    takes the weight without easing. `UpdateLens` is the **single lens writer** (tight FOV, then the aim FOV on top by
+    `_aimBlend`) and writes only on change. `OnDisable` gives back the prefab shoulder height and FOV.
+  - **Model hide** (decided in `CinemachineCore.CameraUpdatedEvent`, after the Brain placed the camera this frame — from
+    `LateUpdate` it read last frame's pose and the head showed for a frame when the arm snapped in; shown again while
+    the rig camera is not live): camera within 0.5 m of `CameraTarget` → every renderer under `_bodyRoot` (`Character`) gets
+    `forceRenderingOff` (re-applied each frame while hidden, so equipment spawned meanwhile hides too); shown again
+    beyond 0.65 m, and on `OnDisable`. Only `forceRenderingOff`: `EquipmentVisuals` owns `Renderer.enabled` and copies
+    the body's `shadowCastingMode` onto armor.
+  - Measured (head height walls / ceiling above the floor / arm): tunnel 1.5 m wide / 2.30 / 1.6 m at a 20° look-down
+    (was 0.03); side room 1.95 × 3.45 m / 2.85; gang basement / 2.45; Hut15 3 × 3 m / 3.33 / 1.2 (lens ≈ 50°);
+    cookhouse kitchen / 4.07; main cellar / 4.25. Recorded spots: `docs/Playtest/2026-12-14/011-2-*.md`.
 - **Teleports:** `CameraController.DetectWarp` calls `CinemachineCore.OnTargetObjectWarped` when `CameraTarget` jumps
   more than `_warpDistance` (3 m) in a frame — otherwise the rig damping sweeps the camera across the map after a
   load / spawn / story teleport. Teleport code doesn't need to notify the camera.

@@ -2621,3 +2621,14 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - NPC damage (`EntityHealth`) ignores worn armor (`Entity.Defense` + shield only): grunt and worker clothes are cosmetic
   on NPCs.
 
+
+## From spec-adaptive-interior-camera (2026-12-14 review)
+
+- **The ceiling probe only looks straight up above `CameraTarget`**, not over the hand (0.3 m to the side) or along the
+  arm. Under a sloped roof / beam beside the head the cap misses it, and backing out of the smuggling tunnel with the
+  camera still inside it raises the cap while the camera is under the 2.30 m ceiling (the arm collapses again for
+  ~1 s). If playtests show it: also cast from `CameraTarget` towards the raw hand, and hold the cap while the last
+  `State.RawPosition` is itself under a low ceiling.
+- **The model hide removes the player's shadow** (`forceRenderingOff`) while the camera is within 0.5 m of the head —
+  accepted in the spec. A `ShadowsOnly` switch would keep it but must remember each renderer's mode, because
+  `EquipmentVisuals` copies the body's `shadowCastingMode` onto armor.

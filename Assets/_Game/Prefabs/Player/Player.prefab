@@ -618,11 +618,22 @@ MonoBehaviour:
   _zoomMaxDistance: 6
   _zoomStep: 0.5
   _zoomEaseSpeed: 10
+  _ceilingHeadroom: 0.6
+  _minShoulderHeight: 0
+  _shoulderLowerSpeed: 12
+  _shoulderRaiseSpeed: 3
+  _wideFieldOfView: 55
+  _wideStartArm: 2
+  _wideFullArm: 0.8
+  _wideEaseSpeed: 2
+  _hideBodyDistance: 0.5
+  _showBodyDistance: 0.65
   _thirdPersonFollow: {fileID: 2919052011232395846}
   _lockOnSystem: {fileID: 8613668570026627261}
   _combatConfig: {fileID: 11400000, guid: 86463aac9796a76438a3015ed78aacb8, type: 2}
   _stateManager: {fileID: 212298241250081144}
   _cinemachineCamera: {fileID: 5643702231325100526}
+  _bodyRoot: {fileID: 8961347627551948845}
 --- !u!114 &8924309687103124940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2211,7 +2222,7 @@ MonoBehaviour:
   Lens:
     FieldOfView: 40
     OrthographicSize: 10
-    NearClipPlane: 0.1
+    NearClipPlane: 0.05
     FarClipPlane: 5000
     Dutch: 0
     ModeOverride: 0
@@ -2264,7 +2275,7 @@ MonoBehaviour:
       serializedVersion: 2
       m_Bits: 257
     IgnoreTag: Player
-    CameraRadius: 0.2
+    CameraRadius: 0.15
     DampingIntoCollision: 0
     DampingFromCollision: 0.5
 --- !u!114 &6324280709526829036

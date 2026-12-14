@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using Game.Combat;
 using Game.Core;
@@ -9,7 +10,8 @@ namespace Game.Player
     /// Reads mouse Look input and drives the CameraTarget pivot rotation (yaw + pitch).
     /// Cinemachine (CinemachineThirdPersonFollow) orbits the camera around CameraTarget and owns
     /// obstacle collision. This script does NOT move the camera directly: it only sets the rig
-    /// shoulder offset and arm distance (mouse-wheel zoom, look-up shortening, bow aim).
+    /// shoulder offset and arm distance (mouse-wheel zoom, look-up shortening, bow aim, low-ceiling shoulder cap),
+    /// the lens FOV (bow aim, tight-space widening) and hides the player model when the camera is in the head.
     /// Cursor is locked on start; Escape unlocks, left-click re-locks.
     /// </summary>
     public class CameraController : MonoBehaviour
@@ -39,6 +41,28 @@ namespace Game.Player
         [SerializeField, Min(0.05f)] private float _zoomStep = 0.5f;
         [Tooltip("Exponential ease sharpness of the arm towards the zoom target (higher = faster).")]
         [SerializeField, Min(0.1f)] private float _zoomEaseSpeed = 10f;
+        [Header("Tight interiors")]
+        [Tooltip("Room kept above the rig's hand under a low ceiling, so looking down can still orbit the camera up " +
+                 "(the shoulder height is capped at ceiling clearance minus this).")]
+        [SerializeField, Min(0f)] private float _ceilingHeadroom = 0.6f;
+        [Tooltip("Lowest shoulder height (ShoulderOffset.y) the ceiling cap may reach. 0 = hand at CameraTarget height.")]
+        [SerializeField, Min(0f)] private float _minShoulderHeight = 0f;
+        [Tooltip("Ease sharpness of the shoulder going down under a low ceiling (fast: the camera must not hit it).")]
+        [SerializeField, Min(0.1f)] private float _shoulderLowerSpeed = 12f;
+        [Tooltip("Ease sharpness of the shoulder going back up once the ceiling is gone (slow: no pop under a lintel).")]
+        [SerializeField, Min(0.1f)] private float _shoulderRaiseSpeed = 3f;
+        [Tooltip("Vertical FOV when obstacles hold the arm at Wide Full Arm or shorter.")]
+        [SerializeField, Range(20f, 90f)] private float _wideFieldOfView = 55f;
+        [Tooltip("Achieved arm under which the lens starts to widen (or the requested arm, if shorter).")]
+        [SerializeField, Min(0.1f)] private float _wideStartArm = 2f;
+        [Tooltip("Achieved arm at which the lens is fully widened.")]
+        [SerializeField, Min(0.05f)] private float _wideFullArm = 0.8f;
+        [Tooltip("Ease sharpness of the tight-space widening (slow, so passing posts doesn't make the lens breathe).")]
+        [SerializeField, Min(0.1f)] private float _wideEaseSpeed = 2f;
+        [Tooltip("The player model stops rendering when the camera comes nearer than this to CameraTarget.")]
+        [SerializeField, Min(0f)] private float _hideBodyDistance = 0.5f;
+        [Tooltip("The hidden player model renders again only once the camera is farther than this from CameraTarget.")]
+        [SerializeField, Min(0f)] private float _showBodyDistance = 0.65f;
         [Header("References")]
         [SerializeField] private CinemachineThirdPersonFollow _thirdPersonFollow;
         [SerializeField] private LockOnSystem _lockOnSystem;
@@ -47,6 +71,9 @@ namespace Game.Player
         [SerializeField] private PlayerStateManager _stateManager;
         [Tooltip("Lens owner for the bow aim FOV. Optional — no FOV change without it.")]
         [SerializeField] private CinemachineCamera _cinemachineCamera;
+        [Tooltip("Root of the player model (the prefab's Character child): its renderers are hidden while the camera " +
+                 "is in the head. Optional — no hide without it.")]
+        [SerializeField] private Transform _bodyRoot;
 
         private InputSystem_Actions _input;
         private float _yaw;
@@ -59,6 +86,13 @@ namespace Game.Player
         private float _zoomDistance; // eased towards _zoomTarget
         private float _aimBlend; // 0 = normal camera, 1 = full bow aim (blended at CombatConfigSO.aimBlendSpeed)
         private Vector3 _lastTargetPosition;
+        private float _shoulderCap;       // eased highest shoulder height the ceiling allows
+        private float _tightWeight;       // eased tight-space lens widening, 0..1
+        private float _lastLensFieldOfView; // last FOV this script wrote (no write while unchanged)
+        private bool _bodyHidden;
+        private bool _snapTightWeight = true; // first valid frame / after a warp: take the weight without easing
+        private bool _rigInitialized;         // Awake completed: OnDisable may write the defaults back
+        private readonly List<Renderer> _bodyRenderers = new List<Renderer>();
 
         private void Awake()
         {
@@ -91,15 +125,32 @@ namespace Game.Player
                 _defaultShoulderOffset = _thirdPersonFollow.ShoulderOffset;
                 _defaultCameraDistance = _thirdPersonFollow.CameraDistance;
             }
+            _shoulderCap = _defaultShoulderOffset.y;
             InitZoom();
             if (_cinemachineCamera != null)
                 _defaultFieldOfView = _cinemachineCamera.Lens.FieldOfView;
+            else
+                GameLog.Warn(TAG, "CameraController: _cinemachineCamera not assigned — no aim / tight-space FOV, no model hide");
+            _lastLensFieldOfView = _defaultFieldOfView;
             if (_stateManager == null)
                 GameLog.Warn(TAG, "CameraController: _stateManager not assigned — no bow aim zoom or swim pitch limit");
+            if (_bodyRoot == null)
+                GameLog.Warn(TAG, "CameraController: _bodyRoot not assigned — the player model is not hidden when the camera is in the head");
+            if (_wideFullArm >= _wideStartArm)
+            {
+                GameLog.Warn(TAG, $"CameraController: wide full arm {_wideFullArm} >= wide start arm {_wideStartArm} — swapped");
+                (_wideFullArm, _wideStartArm) = (_wideStartArm, _wideFullArm);
+            }
+            if (_showBodyDistance < _hideBodyDistance)
+                GameLog.Warn(TAG, $"CameraController: show body distance {_showBodyDistance} < hide distance {_hideBodyDistance} — the hide distance is used for both");
+            _rigInitialized = true;
         }
 
         private void OnEnable()
         {
+            // The model hide is decided after the Brain has placed the camera this frame (no one-frame peek
+            // inside the head when the arm snaps in).
+            CinemachineCore.CameraUpdatedEvent.AddListener(HandleCameraUpdated);
             _input = new InputSystem_Actions();
             _input.Player.Enable();
             _input.UI.Enable();
@@ -107,6 +158,9 @@ namespace Game.Player
 
         private void OnDisable()
         {
+            CinemachineCore.CameraUpdatedEvent.RemoveListener(HandleCameraUpdated);
+            if (_bodyHidden) SetBodyHidden(false); // never leave the model invisible behind a disabled camera
+            RestoreRigDefaults();
             if (_input == null) return; // Guard: Awake may disable component before OnEnable runs
             _input.UI.Disable();
             _input.Player.Disable();
@@ -115,7 +169,7 @@ namespace Game.Player
 
         private void LateUpdate()
         {
-            DetectWarp();
+            bool warped = DetectWarp();
             UpdateAimBlend();
             UpdatePitchFloor();
 
@@ -129,7 +183,10 @@ namespace Game.Player
             }
 
             UpdateZoom();
+            UpdateCeilingCap(warped);
+            UpdateTightSpace(warped); // before ApplyRig: compares last frame's achieved arm with the arm it asked for
             ApplyRig();
+            UpdateLens();
         }
 
         // Validates the zoom limits and starts the zoom at the prefab arm (clamped into the limits).
@@ -197,13 +254,137 @@ namespace Game.Player
 
         // Teleports (load, spawn, story sequences) move the player in one frame: tell Cinemachine, so the rig
         // damping doesn't sweep the camera across the whole distance (and through the geometry on the way).
-        private void DetectWarp()
+        private bool DetectWarp()
         {
             Vector3 position = _cameraTarget.position;
             Vector3 delta = position - _lastTargetPosition;
             _lastTargetPosition = position;
-            if (delta.sqrMagnitude > _warpDistance * _warpDistance)
-                CinemachineCore.OnTargetObjectWarped(_cameraTarget, delta);
+            if (delta.sqrMagnitude <= _warpDistance * _warpDistance) return false;
+            CinemachineCore.OnTargetObjectWarped(_cameraTarget, delta);
+            return true;
+        }
+
+        // Low ceilings: caps the shoulder height so the hand keeps headroom for the downward-look orbit (the tunnel
+        // case: a 2.3 m ceiling over a 2.1 m hand collapsed the arm onto the hand). Only ever lowers the rig.
+        // Off while swimming: Water is not a collider, a lowered camera under a deck would go underwater.
+        private void UpdateCeilingCap(bool warped)
+        {
+            if (_thirdPersonFollow == null) return;
+            float defaultHeight = _defaultShoulderOffset.y;
+            bool swimming = _stateManager != null && _stateManager.IsSwimming;
+            float target = swimming
+                ? Mathf.Max(_minShoulderHeight, defaultHeight)
+                : CameraRigMath.CeilingShoulderCap(ProbeCeilingClearance(defaultHeight), _ceilingHeadroom,
+                    _minShoulderHeight, defaultHeight);
+            // A jump lifts CameraTarget towards the ceiling of an ordinary room: never lower the rig mid-air.
+            if (!warped && !swimming && _stateManager != null && _stateManager.IsAirborne)
+                target = Mathf.Max(target, _shoulderCap);
+            // Entering water under a low deck: rise at the fast speed, the camera must clear the surface.
+            float raiseSpeed = swimming ? _shoulderLowerSpeed : _shoulderRaiseSpeed;
+            _shoulderCap = warped
+                ? target // a teleport lands in a new space: no easing across it
+                : CameraRigMath.EaseAsymmetric(_shoulderCap, target, _shoulderLowerSpeed, raiseSpeed,
+                    Time.unscaledDeltaTime);
+        }
+
+        // Clearance straight above CameraTarget for a sphere the size of the rig's hand probe, on the rig's own
+        // collision layers (same query as CinemachineThirdPersonFollow). Infinity = nothing within reach.
+        private float ProbeCeilingClearance(float defaultHeight)
+        {
+            var avoid = _thirdPersonFollow.AvoidObstacles;
+            if (!avoid.Enabled || avoid.CollisionFilter.value == 0) return float.PositiveInfinity;
+            float reach = defaultHeight + _ceilingHeadroom;
+            if (reach <= 0f) return float.PositiveInfinity;
+            if (RuntimeUtility.SphereCastIgnoreTag(new Ray(_cameraTarget.position, Vector3.up),
+                    avoid.CameraRadius * 1.05f, out RaycastHit hit, reach, avoid.CollisionFilter,
+                    avoid.IgnoreTag ?? string.Empty))
+                return Mathf.Max(0f, hit.distance);
+            return float.PositiveInfinity;
+        }
+
+        // Widening weight from how much shorter than asked the obstacles held the arm last frame. Only while
+        // the rig reports an obstacle: its own position damping and collision ease-out also shorten the arm.
+        private void UpdateTightSpace(bool warped)
+        {
+            if (warped) _snapTightWeight = true; // the state is from before the cut: measure next frame, no easing
+            if (_thirdPersonFollow == null || _cinemachineCamera == null) return;
+            if (warped || !_cinemachineCamera.PreviousStateIsValid) return; // no Brain update yet: State is not real
+
+            float target = 0f;
+            if (_thirdPersonFollow.CurrentObstacle != null)
+            {
+                _thirdPersonFollow.GetRigPositions(out _, out _, out Vector3 hand);
+                float achieved = Vector3.Distance(_cinemachineCamera.State.RawPosition, hand);
+                target = CameraRigMath.TightSpaceWeight(achieved, _thirdPersonFollow.CameraDistance,
+                    _wideStartArm, _wideFullArm);
+            }
+            _tightWeight = _snapTightWeight
+                ? target
+                : CameraRigMath.EaseZoom(_tightWeight, target, _wideEaseSpeed, Time.unscaledDeltaTime);
+            _snapTightWeight = false;
+        }
+
+        // The single lens writer: tight-space widening, then the bow aim FOV on top. Writes only on change, so at
+        // rest (default FOV) the lens is left alone.
+        private void UpdateLens()
+        {
+            if (_cinemachineCamera == null) return;
+            float fov = Mathf.Lerp(_defaultFieldOfView, _wideFieldOfView, _tightWeight);
+            if (_combatConfig != null)
+                fov = Mathf.Lerp(fov, _combatConfig.aimFieldOfView, _aimBlend);
+            if (Mathf.Approximately(fov, _lastLensFieldOfView)) return;
+            LensSettings lens = _cinemachineCamera.Lens;
+            lens.FieldOfView = fov;
+            _cinemachineCamera.Lens = lens;
+            _lastLensFieldOfView = fov;
+        }
+
+        // After the Brain placed the camera this frame: stops rendering the player model while the camera is in the
+        // head (hysteresis in CameraRigMath). forceRenderingOff only: EquipmentVisuals owns Renderer.enabled and
+        // copies the body's shadow mode onto armor.
+        private void HandleCameraUpdated(CinemachineBrain brain)
+        {
+            if (_bodyRoot == null || _cinemachineCamera == null || _cameraTarget == null) return;
+            if (!CinemachineCore.IsLive(_cinemachineCamera))
+            {
+                if (_bodyHidden) SetBodyHidden(false); // another camera shows the player: never leave it hidden
+                return;
+            }
+            float toHead = Vector3.Distance(_cinemachineCamera.State.GetFinalPosition(), _cameraTarget.position);
+            bool hide = CameraRigMath.NextBodyHidden(_bodyHidden, toHead, _hideBodyDistance, _showBodyDistance);
+            if (hide) SetBodyHidden(true); // every frame while hidden: equipment spawned meanwhile is hidden too
+            else if (_bodyHidden) SetBodyHidden(false);
+        }
+
+        private void SetBodyHidden(bool hidden)
+        {
+            _bodyHidden = hidden;
+            if (_bodyRoot == null) return;
+            _bodyRoot.GetComponentsInChildren(true, _bodyRenderers);
+            for (int i = 0; i < _bodyRenderers.Count; i++)
+                _bodyRenderers[i].forceRenderingOff = hidden;
+        }
+
+        // Disabled mid-adaptation: give the rig back its prefab shoulder height and lens (re-adapted on enable).
+        private void RestoreRigDefaults()
+        {
+            if (!_rigInitialized) return;
+            if (_thirdPersonFollow != null)
+            {
+                Vector3 shoulder = _thirdPersonFollow.ShoulderOffset;
+                shoulder.y = _defaultShoulderOffset.y;
+                _thirdPersonFollow.ShoulderOffset = shoulder;
+                _shoulderCap = _defaultShoulderOffset.y;
+            }
+            if (_cinemachineCamera != null && !Mathf.Approximately(_lastLensFieldOfView, _defaultFieldOfView))
+            {
+                LensSettings lens = _cinemachineCamera.Lens;
+                lens.FieldOfView = _defaultFieldOfView;
+                _cinemachineCamera.Lens = lens;
+                _lastLensFieldOfView = _defaultFieldOfView;
+            }
+            _tightWeight = 0f;
+            _snapTightWeight = true;
         }
 
         // Eases the upward pitch limit to the swim limit (and back) and keeps the pitch above it — also while a
@@ -219,7 +400,8 @@ namespace Game.Player
         }
 
         // Sets the ThirdPersonFollow shoulder / distance: from the eased wheel zoom, the bow aim blend, then the
-        // look-up shortening (floored at MinArmDistance so a close zoom looking up never enters the head).
+        // look-up shortening (floored at MinArmDistance so a close zoom looking up never enters the head), and the
+        // shoulder height capped by a low ceiling.
         private void ApplyRig()
         {
             if (_thirdPersonFollow == null) return;
@@ -233,25 +415,18 @@ namespace Game.Player
             distance = Mathf.Max(CameraRigMath.MinArmDistance,
                 distance * CameraRigMath.RigDistanceScale(_pitch, _pitchMin, _lookUpDistanceScale, _aimBlend));
 
+            shoulder.y = Mathf.Min(shoulder.y, _shoulderCap);
             _thirdPersonFollow.ShoulderOffset = shoulder;
             _thirdPersonFollow.CameraDistance = distance;
         }
 
-        // Eases _aimBlend towards IsAiming and applies the aim FOV.
+        // Eases _aimBlend towards IsAiming (the aim FOV is applied by UpdateLens).
         private void UpdateAimBlend()
         {
             bool aiming = _stateManager != null && _stateManager.IsAiming;
             float speed = _combatConfig != null ? _combatConfig.aimBlendSpeed : 8f;
-            float previous = _aimBlend;
             // Unscaled: the game menu / death screen set timeScale = 0 and the zoom must still ease out behind them.
             _aimBlend = Mathf.MoveTowards(_aimBlend, aiming ? 1f : 0f, speed * Time.unscaledDeltaTime);
-
-            // Only touch the lens while blending or zoomed, so other lens writers keep control at rest.
-            if (_aimBlend <= 0f && previous <= 0f) return;
-            if (_cinemachineCamera == null || _combatConfig == null) return;
-            LensSettings lens = _cinemachineCamera.Lens;
-            lens.FieldOfView = Mathf.Lerp(_defaultFieldOfView, _combatConfig.aimFieldOfView, _aimBlend);
-            _cinemachineCamera.Lens = lens;
         }
     }
 }
