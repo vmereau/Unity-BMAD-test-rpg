@@ -10,9 +10,9 @@ namespace Game.UI
 {
     /// <summary>
     /// Shared confirm card (Game Menu quit, slot overwrite / load / delete; Slate &amp; Bone, decision log entry 24): the
-    /// message in the body face, then the verb and Cancel buttons with [ENTER] / [ESC] key caps. Enter confirms, Esc
-    /// (routed by the screen that opened it, through <see cref="Cancel"/>) cancels. A permanent loss (Delete save, Quit
-    /// without saving) shows no Enter cap and Enter does nothing.
+    /// message in the body face, then the verb and Cancel buttons (words only, no key caps). Enter confirms, Esc
+    /// (routed by the screen that opened it, through <see cref="Cancel"/>) cancels. On a permanent loss (Delete save,
+    /// Quit without saving) Enter does nothing: it needs a click.
     /// Lives on its own GameObject drawn above the Game Menu and death screen; inactive when hidden.
     /// Doesn't touch the cursor or timeScale — the screen that opens it already owns both.
     /// </summary>
@@ -23,8 +23,6 @@ namespace Game.UI
         [SerializeField] private TMP_Text _messageText;
         [SerializeField] private Button _yesButton;
         [SerializeField] private TMP_Text _yesLabel;
-        [Tooltip("The [ENTER] key cap on the verb button; hidden for a permanent loss.")]
-        [SerializeField] private GameObject _yesKeyCap;
         [SerializeField] private Button _noButton;
 
         private Action _onYes;
@@ -64,7 +62,7 @@ namespace Game.UI
 
         /// <summary>
         /// Shows the card. <paramref name="verb"/> is the confirm button's word (Overwrite, Load, Delete, Quit);
-        /// <paramref name="permanent"/> hides its Enter cap and ignores Enter. <paramref name="onYes"/> runs after the card hides.
+        /// <paramref name="permanent"/> ignores Enter. <paramref name="onYes"/> runs after the card hides.
         /// </summary>
         public void Show(string message, string verb, Action onYes, Action onNo = null, bool permanent = false)
         {
@@ -73,7 +71,6 @@ namespace Game.UI
             _permanent = permanent;
             if (_messageText != null) _messageText.text = message;
             if (_yesLabel != null) _yesLabel.text = string.IsNullOrEmpty(verb) ? "Yes" : verb;
-            if (_yesKeyCap != null) _yesKeyCap.SetActive(EnterConfirms(permanent));
             gameObject.SetActive(true);
             // Enter is read here, never as uGUI Submit on a selected button: a button selected by the click that opened
             // the card (Delete, Load…) must not be clicked again by Enter.

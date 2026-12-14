@@ -173,7 +173,7 @@ namespace Game.UI
 
         private void HandleQuitClicked()
         {
-            // A permanent loss: the card shows no Enter cap and Enter does nothing.
+            // A permanent loss: Enter does nothing, the player must click Quit.
             if (_confirmDialog != null)
                 _confirmDialog.Show("Quit without saving?", "Quit", QuitGame, null, permanent: true);
             else QuitGame();

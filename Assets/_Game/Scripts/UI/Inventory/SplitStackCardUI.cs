@@ -10,7 +10,7 @@ namespace Game.UI
 {
     /// <summary>
     /// "Split stack" count card (spec-inventory-context-menu): the item's name in grey capitals, − count + (Shift ±10,
-    /// <see cref="SplitStackRules"/>: starts at half, 1 … count − 1) and Split [ENTER] / Cancel [ESC], in the crafting
+    /// <see cref="SplitStackRules"/>: starts at half, 1 … count − 1) and Split / Cancel (Enter / Esc, no key caps), in the crafting
     /// stepper's look. <c>SplitStackCard.prefab</c> (built by <c>Tools/UI/Build Item Context Menu</c>) is instantiated by
     /// <see cref="Open"/> at the menu's place and destroyed when it closes. A click outside the card cancels. Esc is
     /// owned through <see cref="UiCancelGuard"/>, so it closes nothing else.

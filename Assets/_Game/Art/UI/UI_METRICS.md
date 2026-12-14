@@ -42,7 +42,7 @@ and the toast stack drops its oldest cards when it outgrows its area (`Scripts/U
 | Death screen | Column | 70, 0, 850×1080 over a `DeathWash` 65 % wash | Content at 54, 122: title heading 64 capitals, last-save line body 18 grey (wraps), word rows 56 tall (font 26) |
 | Main menu | Bare words | 110, 220, 520 wide | Title heading 72, rows 64 tall (font 34, inset 28), Continue line body 18 grey under Continue; key art full screen + 45 % scrim |
 | Origin pick | Rows / Page | rows 124, 52 (column 70, 0, 850×1080); page 968, 60, 880×960 | Rows column titled "New game"; page slate 95 % framed, padding 44, painting 320 wide, name 40, prose 20, Bonus / Skill 18–20, belongings under a hairline, Begin |
-| Sleep card | Card | centred, 520 wide | Header body 18 grey, − / + wells 52, target heading 34, hours body 18 grey, `[ENTER] Sleep` / `[ESC] Get up` |
+| Sleep card | Card | centred, 520 wide | Header body 18 grey, − / + wells 52, target heading 34, hours body 18 grey, `Sleep` / `Get up` buttons (no key caps) |
 | Loading | Text | right 80, bottom 70 | "Loading…" heading 28 grey on black |
 | Confirm dialog | Window | 600, 380, 720×320 | Message font 32, Yes / No 220×72 |
 

@@ -72,7 +72,7 @@ namespace Tests.EditMode
 
         [TestCase(true)]
         [TestCase(false)]
-        public void ConfirmCardPrefab_EnterCapAndEnter_FollowPermanent(bool permanent)
+        public void ConfirmCardPrefab_NoKeyCaps_EnterFollowsPermanent(bool permanent)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/UI/ConfirmDialog.prefab");
             Assert.IsNotNull(prefab, "ConfirmDialog prefab");
@@ -83,9 +83,11 @@ namespace Tests.EditMode
                 bool confirmed = false;
                 card.Show("Delete Slot 1? It cannot be undone.", "Delete", () => confirmed = true, null, permanent);
 
-                var keyCap = root.transform.Find("Card/Buttons/YesButton/Key");
-                Assert.IsNotNull(keyCap, "Enter key cap");
-                Assert.AreEqual(!permanent, keyCap.gameObject.activeSelf, "the Enter cap shows only when Enter confirms");
+                // Playtest 2026-12-14 note 10-2: the buttons carry their word only.
+                Assert.IsNotNull(root.transform.Find("Card/Buttons/YesButton"), "YesButton");
+                Assert.IsNotNull(root.transform.Find("Card/Buttons/NoButton"), "NoButton");
+                Assert.IsNull(root.transform.Find("Card/Buttons/YesButton/Key"), "no Enter key cap on the verb button");
+                Assert.IsNull(root.transform.Find("Card/Buttons/NoButton/Key"), "no Esc key cap on Cancel");
 
                 // Press Enter: the card's own UI.Submit handler.
                 var submit = typeof(ConfirmDialogUI).GetMethod("HandleSubmit",

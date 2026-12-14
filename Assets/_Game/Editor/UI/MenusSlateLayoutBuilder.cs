@@ -22,7 +22,7 @@ namespace Game.Editor
     /// GAME MENU word rows, the save list and Options in the same place, a Back row at the bottom.</item>
     /// <item><c>SaveSlotList.prefab</c>: title, Save · Load words, scrolling rows; <c>SaveSlotEntry.prefab</c>: 84 px row
     /// with the 112 × 63 picture well, slot name, details, verbs on the picked row.</item>
-    /// <item><c>ConfirmDialog.prefab</c>: framed card, message, verb / Cancel buttons with [ENTER] / [ESC] key caps.</item>
+    /// <item><c>ConfirmDialog.prefab</c>: framed card, message, verb / Cancel buttons (no key caps).</item>
     /// <item><c>Data/World/RegionCatalog.asset</c> and its refs on <c>SaveSystem</c> (Core.unity), the slot list and
     /// <c>MainMenuUI</c>; the main menu's list rect.</item>
     /// </list>
@@ -384,15 +384,14 @@ namespace Game.Editor
                 var rowLayout = B.Get<LayoutElement>(buttons);
                 rowLayout.minHeight = rowLayout.preferredHeight = ButtonH;
 
-                var (yes, yesLabel) = VerbButton(buttons, "YesButton", "Overwrite", UiSlate.Bone, ButtonH, ButtonMinW, "Enter");
-                var (no, _) = VerbButton(buttons, "NoButton", "Cancel", UiSlate.Bone, ButtonH, ButtonMinW, "Esc");
+                var (yes, yesLabel) = VerbButton(buttons, "YesButton", "Overwrite", UiSlate.Bone, ButtonH, ButtonMinW);
+                var (no, _) = VerbButton(buttons, "NoButton", "Cancel", UiSlate.Bone, ButtonH, ButtonMinW);
 
                 var ui = B.Get<ConfirmDialogUI>(rt);
                 var so = new SerializedObject(ui);
                 B.Ref(so, "_messageText", message);
                 B.Ref(so, "_yesButton", yes);
                 B.Ref(so, "_yesLabel", yesLabel);
-                B.Ref(so, "_yesKeyCap", yes.transform.Find("Key").gameObject);
                 B.Ref(so, "_noButton", no);
                 so.ApplyModifiedPropertiesWithoutUndo();
                 root.SetActive(false);
@@ -454,7 +453,7 @@ namespace Game.Editor
                 rowsLayout.childControlWidth = rowsLayout.childControlHeight = true;
                 rowsLayout.childForceExpandWidth = true;
                 rowsLayout.childForceExpandHeight = false;
-                var resume = MenuRow(rows, "ResumeButton", "Resume", "Esc");
+                var resume = MenuRow(rows, "ResumeButton", "Resume", null);
                 var save = MenuRow(rows, "SaveButton", "Save game", null);
                 var blocked = SaveBlockedLine(rows);
                 var load = MenuRow(rows, "LoadButton", "Load game", null);
@@ -471,7 +470,7 @@ namespace Game.Editor
                 BuildOptions((RectTransform)options.transform, menuConfirm);
                 options.gameObject.SetActive(false);
 
-                var back = MenuRow(column, "BackButton", "Back", "Esc");
+                var back = MenuRow(column, "BackButton", "Back", null);
                 B.TopLeft((RectTransform)back.transform, new Vector2(BlockX, BackY), new Vector2(BlockW, MenuRowH));
                 back.gameObject.SetActive(false);
 
@@ -555,6 +554,7 @@ namespace Game.Editor
                 capFit.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
                 cap.sizeDelta = new Vector2(cap.sizeDelta.x, KeyH);
             }
+            else TwoListSlateLayoutBuilder.RemoveChild(rt, "Key"); // a rebuild drops a cap from an older layout
 
             var row = B.Get<SlateMenuRowUI>(rt);
             var so = new SerializedObject(row);

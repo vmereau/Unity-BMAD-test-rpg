@@ -17,7 +17,7 @@ namespace Game.Editor
     /// heading capitals, a 42 px row template (picked-row hover), a hairline separator template and the quick-bar
     /// submenu (same frame) with its own row template.</item>
     /// <item><c>Inventory/SplitStackCard.prefab</c>: transparent full-screen root (a click outside cancels), the card
-    /// with the item name, − count + (the crafting stepper) and Split [ENTER] / Cancel [ESC].</item>
+    /// with the item name, − count + (the crafting stepper) and Split / Cancel (no key caps).</item>
     /// <item>The hosts (<c>InventoryUI</c>, <c>ContainerUI</c>, <c>NPCTradeUI</c> prefabs), the trade screen's Sell all
     /// trade goods button and toasts, the quick bar on the two-list screens and the <c>OnTradeRefused</c> toast
     /// (<c>UICanvas</c> overrides).</item>
@@ -39,7 +39,7 @@ namespace Game.Editor
         private const float MenuW = 300f, SubmenuW = 330f, RowH = 42f, TitleH = 38f, SeparatorH = 9f;
         private const float RowPadLeft = 22f, RowPadRight = 16f, BarW = 6f, Chevron = 12f;
         private const float FillAlpha = 0.97f, SeparatorAlpha = 0.25f, HairlineAlpha = 0.31f;
-        private const float CardW = 380f, KeyH = 30f, ButtonH = 44f; // two key-cap buttons side by side
+        private const float CardW = 380f, ButtonH = 44f; // two verb buttons side by side
 
         private static Sprite _frame;
         private static TMP_FontAsset _heading;
@@ -339,8 +339,8 @@ namespace Game.Editor
                 row.childControlWidth = row.childControlHeight = true;
                 row.childForceExpandWidth = row.childForceExpandHeight = false;
                 Height(buttons, ButtonH);
-                var confirm = VerbButton(buttons, "SplitButton", "Split", "Enter");
-                var cancel = VerbButton(buttons, "CancelButton", "Cancel", "Esc");
+                var confirm = VerbButton(buttons, "SplitButton", "Split");
+                var cancel = VerbButton(buttons, "CancelButton", "Cancel");
                 buttons.SetSiblingIndex(4);
 
                 B.Get<UiTextScaleGroup>(rt);
@@ -357,8 +357,8 @@ namespace Game.Editor
             });
         }
 
-        /// <summary>Well button with a 1.5 px bone edge: [KEY] cap, then the verb (the confirm card's buttons).</summary>
-        private static Button VerbButton(RectTransform parent, string name, string verb, string key)
+        /// <summary>Well button with a 1.5 px bone edge and the verb alone, no key cap (the split card's buttons).</summary>
+        private static Button VerbButton(RectTransform parent, string name, string verb)
         {
             var rt = B.Child(parent, name);
             var layout = B.Get<LayoutElement>(rt);
@@ -366,29 +366,12 @@ namespace Game.Editor
             layout.minWidth = 116f;
             Well(rt).raycastTarget = true;
             var row = B.Get<HorizontalLayoutGroup>(rt);
-            row.padding = new RectOffset(7, 14, 0, 0);
+            row.padding = new RectOffset(14, 14, 0, 0);
             row.spacing = 8f;
             row.childAlignment = TextAnchor.MiddleCenter;
             row.childControlWidth = row.childControlHeight = true;
             row.childForceExpandWidth = row.childForceExpandHeight = false;
-
-            var cap = B.Child(rt, "Key");
-            var capLayout = B.Get<LayoutElement>(cap);
-            capLayout.minWidth = KeyH;
-            capLayout.minHeight = capLayout.preferredHeight = KeyH;
-            var capRow = B.Get<HorizontalLayoutGroup>(cap);
-            capRow.padding = new RectOffset(7, 7, 0, 0);
-            capRow.childAlignment = TextAnchor.MiddleCenter;
-            capRow.childControlWidth = capRow.childControlHeight = true;
-            capRow.childForceExpandWidth = false;
-            capRow.childForceExpandHeight = true;
-            Well(cap);
-            var capText = Heading(B.Child(cap, "Text"), UiSlate.Bone);
-            capText.characterSpacing = 2f;
-            capText.alignment = TextAlignmentOptions.Center;
-            capText.overflowMode = TextOverflowModes.Overflow;
-            capText.text = key;
-            cap.SetSiblingIndex(0);
+            T.RemoveChild(rt, "Key"); // a rebuild drops the cap of an older layout
 
             var labelRt = B.Child(rt, "Label");
             var label = B.BodyText(labelRt, Color.white, TextAlignmentOptions.Center);
@@ -396,7 +379,7 @@ namespace Game.Editor
             label.fontSize = 20f;
             label.overflowMode = TextOverflowModes.Overflow; // a button label never cuts (sized by the row)
             label.text = verb;
-            labelRt.SetSiblingIndex(1);
+            labelRt.SetSiblingIndex(0);
 
             var button = B.Get<Button>(rt);
             button.targetGraphic = label;

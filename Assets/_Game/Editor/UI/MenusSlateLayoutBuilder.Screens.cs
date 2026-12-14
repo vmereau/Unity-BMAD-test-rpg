@@ -204,8 +204,8 @@ namespace Game.Editor
             buttonsRow.childForceExpandWidth = buttonsRow.childForceExpandHeight = false;
             var buttonsLayout = B.Get<LayoutElement>(buttons);
             buttonsLayout.minHeight = buttonsLayout.preferredHeight = ButtonH;
-            var (sleep, _) = VerbButton(buttons, "SleepButton", "Sleep", UiSlate.Bone, ButtonH, ButtonMinW, "Enter");
-            var (getUp, _) = VerbButton(buttons, "CancelButton", "Get up", UiSlate.Bone, ButtonH, ButtonMinW, "Esc");
+            var (sleep, _) = VerbButton(buttons, "SleepButton", "Sleep", UiSlate.Bone, ButtonH, ButtonMinW);
+            var (getUp, _) = VerbButton(buttons, "CancelButton", "Get up", UiSlate.Bone, ButtonH, ButtonMinW);
             headerRt.SetSiblingIndex(0);
             picker.SetSiblingIndex(1);
             buttons.SetSiblingIndex(2);
@@ -351,7 +351,7 @@ namespace Game.Editor
             }
             BuildOptions((RectTransform)optionsPanel.transform, confirm);
             optionsPanel.gameObject.SetActive(false);
-            var back = MenuRow(column, "BackButton", "Back", "Esc");
+            var back = MenuRow(column, "BackButton", "Back", null);
             B.TopLeft((RectTransform)back.transform, new Vector2(BlockX, BackY), new Vector2(BlockW, MenuRowH));
             back.gameObject.SetActive(false);
             column.gameObject.SetActive(false);
