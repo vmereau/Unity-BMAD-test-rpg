@@ -258,7 +258,9 @@ item as equipped **before** `RemoveItem`, so the bar's inventory-changed `Valida
 
 ## Blocking (spec-shield-offhand-blocking, spec-unshielded-blocking)
 
-Right click blocks in every melee mode — fists, one-hander, two-hander; a bow aims instead. Values come from the pure
+Right click blocks in every melee mode — fists, one-hander, two-hander; a bow aims instead. A refused press
+(`CanBlock()`) is silent when the player is busy or sheathed, else warns the first failing condition (`BlockRefusalReason`,
+pure, `BlockRefusalReasonTests`; same rule as `AttackRefusalReason`) — keep it in step with `CanBlock`. Values come from the pure
 `PlayerCombat.ResolveBlockValues(shield, config)` (`PlayerBlockValuesTests`): a shield **in hand**
 (`EquipmentVisuals.ShieldInHand` = a `ShieldSO` in the Offhand slot and a drawn weapon visual — fists never draw it) gives
 `ShieldSO.blockStaminaCost` / `perfectBlockWindow`; no shield gives `CombatConfigSO.unshieldedBlockStaminaCost` (25) /

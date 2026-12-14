@@ -351,7 +351,11 @@ namespace Game.Combat
 
             if (!_stateManager.CanBlock())
             {
-                GameLog.Warn(TAG, "Cannot block — airborne, dodging, drawing / sheathing, or weapon sheathed");
+                // Right clicks in a menu / dialogue or with the weapon sheathed are expected: refused silently.
+                string reason = BlockRefusalReason(_stateManager.IsBusy, _stateManager.IsInCombat,
+                    _stateManager.IsSwimming, _stateManager.IsDrinking, _stateManager.IsAirborne, _stateManager.IsDodging,
+                    _stateManager.IsSwitchingWeapon);
+                if (reason != null) GameLog.Warn(TAG, $"Cannot block — {reason}");
                 return;
             }
 
@@ -441,6 +445,23 @@ namespace Game.Combat
             if (drinking) return "drinking";
             if (airborne) return "airborne";
             if (blocking) return "blocking";
+            if (dodging) return "dodging";
+            if (switchingWeapon) return "drawing / sheathing";
+            return null;
+        }
+
+        /// <summary>
+        /// Why a refused block press is worth a warning, same rule as <see cref="AttackRefusalReason"/>: null when the press
+        /// was expected (player busy or weapon sheathed), else the first failing condition of
+        /// <c>PlayerStateManager.CanBlock</c>; null when none fails. Does not gate anything.
+        /// </summary>
+        public static string BlockRefusalReason(bool busy, bool inCombat, bool swimming, bool drinking, bool airborne,
+            bool dodging, bool switchingWeapon)
+        {
+            if (busy || !inCombat) return null;
+            if (swimming) return "swimming";
+            if (drinking) return "drinking";
+            if (airborne) return "airborne";
             if (dodging) return "dodging";
             if (switchingWeapon) return "drawing / sheathing";
             return null;

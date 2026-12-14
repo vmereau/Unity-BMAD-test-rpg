@@ -2602,7 +2602,7 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - **"Cannot block" has the same noisy shape** — `PlayerCombat.OnBlockStarted` warns `Cannot block — airborne, dodging,
   drawing / sheathing, or weapon sheathed` on every right click refused by `CanBlock()`, including with a menu open
   (cursor unlocked) or the weapon sheathed. Not seen in the 2026-12-14 playtest logs; if it shows up, give it the same
-  treatment (silent when busy / sheathed, name the real reason otherwise).
+  treatment (silent when busy / sheathed, name the real reason otherwise). **Done 2026-12-14** (`spec-quiet-refused-block-warning`).
 
 ## From spec-styled-text-ellipsis-warning (2026-12-14 review)
 
