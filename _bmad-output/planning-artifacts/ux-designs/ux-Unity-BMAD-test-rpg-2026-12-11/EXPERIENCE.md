@@ -107,8 +107,11 @@ Visual specs are in DESIGN.md → Components. Behaviour:
 - **Comparison:** "Compared with <item> (equipped)" whenever the item would replace something worn. Nothing equipped in
   that slot: no comparison line.
 - **Context menu** (34C): opens at the cursor on right-click; the item name on top; groups Equip / Use · Put on quick bar
-  (submenu: slots 1–6 with what each holds; picking a held slot replaces it) | Mark as junk · Split stack (stacks only) |
-  Drop. Esc or a click outside closes it. Split stack asks for the count.
+  (submenu: slots 1–6 with what each holds; picking a held slot replaces it) | Split stack (stacks only) | Drop. Esc or a
+  click outside closes it. Split stack asks for the count (default half; the new stack goes on the next row). On the
+  two-list screens the same menu leads with Take / Put / Buy / Sell. Junk marking was replaced by the **Trade Goods**
+  item type (items with no use, sold for little or much) and the trader's **Sell all trade goods (Ng)** button, which
+  does not ask first.
 - **Captions instead of tooltips** (32C): hovering or focusing a quick-bar slot, a paper-doll slot or a status icon writes
   its name in a caption (above the quick bar, under the slot, under the icon). There are no floating tooltips anywhere.
 - **Tab strip:** clicking a word switches; the tab's key toggles it; Esc closes the hub.
@@ -248,7 +251,7 @@ Tomas plays long sessions and cares about speed.
 2. He presses R: everything moves to his list; the toast card RECEIVED lists what he took.
 3. At the trader, he sorts by TYPE (Weapon) and picks a sword. The card says *Compared with Woodcutter's Axe (equipped)*:
    Slash damage 22 +4. He buys it; the trader's gold and his own update under each list.
-4. Right-click on the old axe → Mark as junk; later he sells all junk at once.
+4. His pockets hold a clay pipe and two spider legs (TYPE: Trade Goods); he presses *Sell all trade goods (14g)* once.
 5. **Climax:** back in play he presses 1: the new sword is already on his quick bar, put there from the context menu's
    submenu. He never paused, and never saw a weight or a quality tier.
 
@@ -265,7 +268,7 @@ Ana needs large text.
 ## Inspiration & Anti-patterns
 
 - **Kept from the lineage:** no markers, map as an object, hero's diary, the world goes on behind the inventory (Gothic
-  1–2); quality-of-life from the research (quick bar in and out of the inventory, Take All on its own key, junk marking,
+  1–2); quality-of-life from the research (quick bar in and out of the inventory, Take All on its own key, sell-all for trade goods,
   named comparisons).
 - **Avoided:** the Gothic Remake inventory's boxed tab strip, lozenge rail and centred ornamented titles (too close, entry
   10); floating tooltips; grids with stack counts; colour-only states.
@@ -282,5 +285,5 @@ Data and code the decisions above need, for the specs that build them:
 - Map (new): owned map items, map art on parchment, the M key.
 - Save: a screenshot in each save and a display name per region.
 - Options: the six categories, subtitle settings, per-HUD-element toggles, remapping, Pause while menus are open.
-- Inventory: Mark as junk, Split stack, the quick-bar submenu, the comparison line.
+- Inventory: Split stack, the quick-bar submenu, the Trade Goods type with Sell all (built), the comparison line.
 - GDD corrections: K is Skills and crafting has no key; armour is the seven current slots.

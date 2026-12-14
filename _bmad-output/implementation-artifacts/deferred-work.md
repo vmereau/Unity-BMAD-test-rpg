@@ -2565,11 +2565,22 @@ Friendly, so settle these before a join ships:
 Deferred inventory features, split from one request (UX `ux-…-2026-12-11/`: EXPERIENCE.md → Component Patterns,
 DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next specs, in this order, same session:
 
-- **Context menu 34C + junk + split stack** — opens at the cursor on right-click: item name on top in grey capitals;
-  groups Equip / Use · Put on quick bar (submenu: slots 1–6 with what each holds; picking a held slot replaces it) |
-  Mark as junk · Split stack (stacks only; asks how many) | Drop last in `danger`; Esc or a click outside closes it;
-  42px items, hover = picked-row look, slate frame (DESIGN.md → context-menu). Same menu on the two-list screens where
-  the verbs apply (replaces `InventoryContextMenu` / `ContainerContextMenu` / `TradeContextMenu`). Mark as junk: a
-  "junk" badge (word + torch lozenge) on the row, saved; "Sell all junk" at traders.
+- ~~**Context menu 34C + junk + split stack**~~ — resolved by spec-inventory-context-menu (2026-12-14); junk marking
+  was replaced by the Trade Goods item type and "Sell all trade goods" at traders.
 - **Captions instead of tooltips 32C** — hovering or focusing a quick-bar slot, a paper-doll slot or a HUD status icon
   writes its name in a caption (above the quick bar, under the slot, under the icon). No floating tooltips anywhere.
+
+## From spec-inventory-context-menu (2026-12-14 review)
+
+- **Quick-bar count after a split** — `ActionBarSystem.ValidateSlots` binds a slot to the *first* stack holding the item
+  and `ActionBarUI` shows only that stack's count: 10 potions split 5 + 5 show ×5 until the first stack runs out.
+  Already true past `maxStacks`; Split makes it one click away. Sum the item's stacks for the label.
+- **Drop shown for items with no `worldItemPrefab`** — the menu offers Drop whenever `CanPlayerPart`; `DropItem` /
+  `DropEquipped` then only warn. Add the prefab check to the Drop rule (or give every item a world prefab).
+- **Trade screen stays open on player death** — `NPCTradeUI` closes on knockout and dialogue close but has no
+  `_onPlayerDied` listener (`ContainerUI` has one); an open context menu would keep `UiCancelGuard` pushed over the
+  death screen.
+- **Quick-bar submenu labels are a snapshot** — taken when the menu opens; rearranging the docked bar while the menu
+  is open leaves stale "Slot N / holding" labels (the assignment itself is right).
+- **Context menu at 200 % text** — rows have a fixed 42 px height and the menu group has no `_growHeight`: check the
+  look in Play at 200 % and widen / grow rows if labels shrink.
