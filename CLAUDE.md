@@ -26,6 +26,7 @@
 | **Area spatial design (landmarks, vistas, sightlines)** | `docs/World/Areas/area-001/spatial-design.md` + `spatial.json`; checks: `python3 Tools/World/area_views.py check` |
 | **Obsolete plan (history only)** | `_bmad-output/epics.md`, `implementation-artifacts/sprint-status.yaml` |
 | **Ideas inbox (notes / ideas / suggestions for later)** | `docs/IDEAS.md` — see rule below |
+| **Playtest notes (bugs / improvements from F8 voice notes)** | `docs/Playtest/<date>/` — written by `perso:playtest-triage` |
 | **Story files + tech specs** | `_bmad-output/implementation-artifacts/*.md` |
 | **Superseded proposals / archived specs** | `_bmad-output/archive/` |
 | **All game source code** | `Assets/_Game/` |
@@ -83,6 +84,7 @@ The `bmad-cis-*` skills were added by hand and are not managed by the installer.
 | `characters:meshy-head [NPC]` | Give an NPC a Meshy 3D head from its portrait pair: generation (30 credits, asks first), trim, landmarks, ear fit, bake onto the canonical head, verify and assign |
 | `world:design-area <region> [phase]` | Design a region of the valley at area scale: brief and spatial program (landmarks, vistas, routes and loops, height layers, danger), terrain and forest brief, then terrain and massing checked from every vista (`Tools/World/area_views.py`), ending in a queue of sites for `world:build-site`; two pauses |
 | `world:build-site <site> [phase]` | Take one graybox site of a designed area to final look: site survey and program, concept pack (massing captures, image-to-image prompts, build brief), user's artworks and verdict, then the build (dresser / generated prefab / tool-assembled kit) and its ground (terrain paint, grass, clutter, decals from `camp-ground.json`) with two pauses; builds are split into pieces the user can move by hand |
+| `perso:playtest-triage [session]` | After a playtest recorded with **F8** in game (voice note + screenshot + context, `Scripts/Debug/CLAUDE.md`): transcribe the clips locally (faster-whisper) and file one typed markdown per remark (`bug` / `improvement` / `suggestion` / `idea` / `unclear`) in `docs/Playtest/<date>/` |
 | `perso:what-next [focus]` | Read recent specs, GDD aims, `docs/IDEAS.md` and `deferred-work.md`, then recommend ranked next steps (read-only) |
 | `perso:commit` | Stage, commit, and push changes |
 | `perso:wrap-up` | End of session — record learned patterns in the owning folder CLAUDE.md / rule file |

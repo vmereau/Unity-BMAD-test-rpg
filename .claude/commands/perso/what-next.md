@@ -18,6 +18,7 @@ Optional focus from the user: `$ARGUMENTS` (empty → no focus, consider everyth
 | Recent work | `_bmad-output/implementation-artifacts/spec-*.md` | Frontmatter (`title`, `type`, `created`, `status`) + the `## Intent` section |
 | Design handoffs | `docs/World/world-index.md`, `docs/World/**/*.md` | Design work done away from Unity (often on mobile) and waiting for a desktop implementation session. Read each doc's status line and the `Status` columns of `world-index.md` |
 | Ideas inbox | `docs/IDEAS.md` | Quick ideas captured for later. Read every entry above `## Archived`; note its domain and `Status` (`brut` / `à designer`) |
+| Playtest notes | `docs/Playtest/<date>/*.md` | Remarks from voice-noted playtests (`perso:playtest-triage`). Read each session's `README.md` index; only notes with `status: open` count. `bug` notes are fix candidates, `improvement` / `suggestion` are spec candidates, `idea` notes are already mirrored in `docs/IDEAS.md` |
 | Backlog | `_bmad-output/implementation-artifacts/deferred-work.md` | Every `## From <spec> (<date>)` section; a struck-through item (`~~…~~`) is **resolved** — ignore it |
 | What shipped | `git log` | Confirms what actually landed, and when |
 

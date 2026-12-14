@@ -24,6 +24,35 @@ a summary panel. Allocation-free: numbers are formatted by hand into a cached `S
 
 ---
 
+## PlaytestNoteRecorder (F8) — playtest voice notes
+
+`PlaytestNoteRecorder` (GO in **`Core.unity`**, child `PlaytestNoteCanvas` sort 510 with a top-right REC label) — the
+`PlaytestNote` action (F8) toggles a note: the first press takes a screenshot (end of frame, before the REC label
+shows), writes a `PlaytestNoteContext` JSON and starts the microphone; the second press (or `_maxClipSeconds`, 120)
+saves `note-NNN.wav / .jpg / .json` in `PlaytestSessions/<yyyy-MM-dd>/` — project root in the editor (gitignored),
+`persistentDataPath` in builds. Gated by `Debug.isDebugBuild`. Only the `PlaytestNote` action of its own
+`InputSystem_Actions` is enabled. File rules (numbering, PCM16 WAV, downmix, peak) are the pure `PlaytestNoteFiles`
+(`PlaytestNoteFilesTests`). Dev tool: reads `QuestLogUI.AllQuests`, `DialogueSystem.CurrentNpcName`,
+`InteractionSystem.CurrentInteractable`, `GameMenuUI.IsOpen` directly (event-channel rule waived), each lookup in its
+own try (failures go to `contextErrors`).
+
+- **Ask `Microphone.Start` for 16 kHz even when `GetDeviceCaps` says 48000–48000**: Unity resamples (the Realtek mic
+  reports only 48 kHz and records a 16 kHz clip fine). Don't clamp to the caps.
+- **`Microphone.IsRecording` false before the cap = the mic stopped** (unplugged, taken): save up to the last
+  `GetPosition` seen in `Update`, not `_clip.samples` (that's the full, zero-padded buffer). A clip under 0.3 s (double
+  tap) is dropped — the note is a marker. The label says NO MIC / MIC SILENT when no samples arrive.
+- JPG / WAV encoding, the peak check and file writes run in `Task.Run` (`ImageConversion.EncodeArrayToJPG` and
+  `JsonUtility` are thread-safe); only the save from `OnDisable` writes inline, so teardown doesn't lose it. The REC
+  label toggles `Canvas.enabled`, not the GameObject (SetActive on a child is refused during the parent's deactivation).
+- `recentLogs` = warnings / errors since the previous note (queue cleared at each save, `[Playtest]` lines skipped), from
+  `Application.logMessageReceivedThreaded` (any thread: no Unity API in the handler). JSON fields are read by
+  `perso:playtest-triage`: rename both together.
+- Transcription: `Tools/Playtest/transcribe.py` (faster-whisper, CPU) from the gitignored venv `Tools/Playtest/.venv`
+  (`uv run --with` fails intermittently here), run through `perso:playtest-triage`, which files one markdown per remark
+  in `docs/Playtest/<date>/`.
+
+---
+
 ## Test Scaffolding — EnemyRespawner
 
 `EnemyRespawner.cs` (namespace `Game.DevTools`) is attached to `ProgressionSystem` in TestScene. It re-enables dead entities after a configurable delay (default 5s). `EntityHealth.OnEnable()` resets `IsDead` and `CurrentHealth` on reactivation.
