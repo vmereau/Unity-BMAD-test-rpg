@@ -17,7 +17,7 @@
 | `Skills/` | Skills tab (K): rows grouped by skill line, skill card, formatter |
 | `Factions/` | Factions tab (O): faction rows + page, pure card model (`FactionScreenModel`) also used for the stats-screen rank lines |
 | `Glossary/` | Glossary tab (G): People · Places in the hero's voice, rows under group headings, page with "Appears in" quest links (`GlossaryModel` rules) |
-| `Map/` | Map tab (M): "Maps I carry" rows, the picked map on parchment with wheel zoom / drag / Home, refused with "I have no map." while none is carried (`MapScreenModel` rules) |
+| `Map/` | Map tab (M): one row per carried map, the picked map on parchment with wheel zoom / drag / Home, refused with "I have no map." while none is carried (`MapScreenModel` rules) |
 | `Dialogue/` | NPC dialogue panel, topic / choice display, keyboard shortcuts |
 | `Screens/` | `UIScreenManager`, `IScreenPanel` contract, character stats, Game Menu (save / load / options), death screen, loading overlay |
 

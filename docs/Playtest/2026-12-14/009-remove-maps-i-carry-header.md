@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: 2026-12-14T17:05:14
 type: improvement
 system: ui
-status: planned
+status: done
 spec: spec-map-tab-drop-heading.md
 title: Remove the redundant "Maps I carry" header in the Map tab
 ---

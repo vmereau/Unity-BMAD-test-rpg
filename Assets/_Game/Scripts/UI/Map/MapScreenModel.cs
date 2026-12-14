@@ -11,7 +11,6 @@ namespace Game.UI
     /// </summary>
     public static class MapScreenModel
     {
-        public const string Heading = "Maps I carry";
         /// <summary>The refusal toast line when M is pressed with no map carried (EXPERIENCE.md → Voice and Tone).</summary>
         public const string NoMapLine = "I have no map.";
         /// <summary>Most zoom, as a multiple of the whole-map scale.</summary>

@@ -2384,7 +2384,6 @@ MonoBehaviour:
   _view: {fileID: 181098227152804224}
   _onInventoryChanged: {fileID: 11400000, guid: 7dd357d00fe84c4a9633e30300ef0bb0, type: 2}
   _listRoot: {fileID: 3963653278993216627}
-  _headingPrefab: {fileID: 7151506980913138397, guid: e50246b3ccb4cb54e8cef2790a0f9398, type: 3}
   _rowPrefab: {fileID: 3006553261379006206, guid: f754ca8b2559e404facd0f8d1db05a80, type: 3}
   _textScaleGroup: {fileID: 195919000631564354}
 --- !u!1 &6494787046192127611

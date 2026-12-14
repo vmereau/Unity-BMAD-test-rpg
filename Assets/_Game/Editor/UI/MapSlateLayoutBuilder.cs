@@ -11,9 +11,9 @@ namespace Game.Editor
 {
     /// <summary>
     /// Builds the Map tab in the "Slate &amp; Bone" look (spec-map-tab; UX picks 23A, 24A, 25A, mockup b-compare-8): the
-    /// slate column holds MAPS I CARRY with one row per carried map and the key hints at the bottom; the map sits in a
+    /// slate column holds one row per carried map (no heading) and the key hints at the bottom; the map sits in a
     /// framed parchment window on the right over the world (x 968, y 120, an 880 × 690 map inside a 12 px frame).
-    /// Creates <c>MapUI.prefab</c> (rows: the shared <c>StatsRow</c> and Glossary heading), nests it under
+    /// Creates <c>MapUI.prefab</c> (rows: the shared <c>StatsRow</c>), nests it under
     /// <c>UICanvas/Menus</c>, wires <c>UIScreenManager</c> (<see cref="ScreenTab.Map"/>, the refusal toast and its
     /// refresh channels) and <c>NotificationToastUI</c>, imports the map art and rebuilds the hub strip (MAP becomes a tab).
     /// Idempotent: run it again after changing a constant here.
@@ -24,7 +24,6 @@ namespace Game.Editor
         private const string Folder = "Assets/_Game/Prefabs/UI/Map";
         internal const string MapPrefab = Folder + "/MapUI.prefab";
         private const string RowPrefab = "Assets/_Game/Prefabs/UI/Stats/StatsRow.prefab";
-        private const string HeadingPrefab = "Assets/_Game/Prefabs/UI/Glossary/GlossaryHeading.prefab";
         private const string CanvasPrefab = "Assets/_Game/Prefabs/UI/UICanvas.prefab";
         internal const string MapArt = "Assets/_Game/Art/UI/Maps/Map_Area1_Valley.png";
         private const string RefusedChannel = "Assets/_Game/Data/Events/OnTabRefused.asset";
@@ -48,7 +47,6 @@ namespace Game.Editor
             var body = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(B.BodyFont);
             if (body == null) return $"ERROR: body font {B.BodyFont} not found";
             if (AssetDatabase.LoadAssetAtPath<HubListRowUI>(RowPrefab) == null) return $"ERROR: {RowPrefab} not found (run Tools/UI/Build Slate Stats Skills Factions)";
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(HeadingPrefab) == null) return $"ERROR: {HeadingPrefab} not found (run Tools/UI/Build Slate Glossary)";
             string art = ImportMapArt();
             if (art != null) return "ERROR: " + art;
             var refused = EnsureRefusedChannel();
@@ -119,7 +117,6 @@ namespace Game.Editor
                 var so = new SerializedObject(ui);
                 B.Ref(so, "_view", view);
                 B.Ref(so, "_listRoot", content);
-                B.Ref(so, "_headingPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(HeadingPrefab));
                 B.Ref(so, "_rowPrefab", AssetDatabase.LoadAssetAtPath<HubListRowUI>(RowPrefab));
                 B.Ref(so, "_textScaleGroup", group);
                 B.Ref(so, "_onInventoryChanged", AssetDatabase.LoadAssetAtPath<GameEventSO_Void>(InventoryChannel));
@@ -140,7 +137,7 @@ namespace Game.Editor
             B.VLine(column, "HairL", 7f, 1f, UiSlate.WithAlpha(UiSlate.Bone, 0.31f));
             B.VLine(column, "HairR", ColumnW - 8f, 1f, UiSlate.WithAlpha(UiSlate.Bone, 0.31f));
 
-            // MAPS I CARRY and the rows: a plain top-down list (few maps; no scroll).
+            // The map rows, no heading: a plain top-down list (few maps; no scroll).
             var list = B.Child(column, "List");
             B.TopLeft(list, new Vector2(ListX, ListTop), new Vector2(ListW, ListBottom - ListTop));
             var content = B.Child(list, "Content");

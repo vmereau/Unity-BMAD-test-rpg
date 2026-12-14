@@ -12,7 +12,7 @@ Session of 2026-12-14 (16:58–17:05, StartingTown, arrival sequence to The Ward
 | [6](006-crafting-screens-inventory-on-the-left.md) | improvement | ui | All crafting screens should put the player's items on the left | done |
 | [7](007-silent-marker-near-graybox-hut.md) | unclear | scenes | Silent marker near a graybox building | dropped |
 | [8](008-tiered-stat-training-costs.md) | suggestion | progression | Tiered cost curve for training base stats, overridable per trainer | open |
-| [9](009-remove-maps-i-carry-header.md) | improvement | ui | Remove the redundant "Maps I carry" header in the Map tab | planned |
+| [9](009-remove-maps-i-carry-header.md) | improvement | ui | Remove the redundant "Maps I carry" header in the Map tab | done |
 | [10](010-menu-clicks-trigger-attack-attempts.md) | bug | combat | Clicks in open menus reach the attack input | done |
 | [11](011-recorder-menuopen-false-with-tab-open.md) | bug | editor | Playtest recorder writes menuOpen false while a Game Menu tab is open | done |
 | [12](012-sourcesans-missing-ellipsis-glyph.md) | bug | ui | SourceSans3-Regular SDF has no ellipsis glyph | done |

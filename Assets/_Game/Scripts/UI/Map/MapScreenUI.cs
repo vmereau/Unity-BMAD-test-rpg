@@ -8,10 +8,11 @@ using UnityEngine.InputSystem;
 namespace Game.UI
 {
     /// <summary>
-    /// The Map tab (M; spec-map-tab, UX 23A / 24A / 25A): the column lists "Maps I carry" (owned maps only, one row per
-    /// map) above the key hints; the picked map is framed on the right over the world (<see cref="MapViewUI"/>). Opening
-    /// the tab or picking a map shows the whole map; Home does too. Refuses to open while no map is carried
-    /// (<see cref="ITabGate"/>: "I have no map."). The map shows no position and nothing on it changes with play.
+    /// The Map tab (M; spec-map-tab, UX 23A / 24A / 25A): the column lists the carried maps (one row per map, no heading:
+    /// spec-map-tab-drop-heading) above the key hints; the picked map is framed on the right over the world
+    /// (<see cref="MapViewUI"/>). Opening the tab or picking a map shows the whole map; Home does too. Refuses to open
+    /// while no map is carried (<see cref="ITabGate"/>: "I have no map."). The map shows no position and nothing on it
+    /// changes with play.
     /// </summary>
     public class MapScreenUI : MonoBehaviour, IScreenPanel, ITabGate
     {
@@ -25,8 +26,6 @@ namespace Game.UI
 
         [Header("Column")]
         [SerializeField] private Transform _listRoot;
-        [Tooltip("Group heading prefab (the shared Glossary heading).")]
-        [SerializeField] private GameObject _headingPrefab;
         [SerializeField] private HubListRowUI _rowPrefab;
         [SerializeField] private UiTextScaleGroup _textScaleGroup;
 
@@ -113,11 +112,10 @@ namespace Game.UI
         /// </summary>
         public void Paint(IReadOnlyList<MapItemSO> maps, MapItemSO pick)
         {
-            _pool ??= new HubListPool(_listRoot, _headingPrefab, _rowPrefab);
+            _pool ??= new HubListPool(_listRoot, null, _rowPrefab); // rows only: no group heading
             _onPick ??= row => Pick(row.Key as MapItemSO); // here, not in Awake: the edit-mode preview paints before Awake
             if (!_pool.IsUsable) GameLog.Warn(TAG, "_listRoot or _rowPrefab is not assigned.");
             _pool.Begin();
-            _pool.Heading(MapScreenModel.Heading);
             if (maps != null)
                 foreach (var map in maps)
                 {

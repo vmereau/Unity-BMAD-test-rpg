@@ -2,7 +2,8 @@
 title: 'Map tab: drop the "Maps I carry" heading'
 type: 'chore'
 created: '2026-12-14'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: 'e8516eb6595c2c3dc997dbf9f3fd9f3d038927fe'
 context: ['{project-root}/Assets/_Game/Scripts/UI/Map/CLAUDE.md']
 ---
 
@@ -38,9 +39,9 @@ at the top of the list.
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Assets/_Game/Scripts/UI/Map/MapScreenUI.cs` -- remove the `Heading` call; drop `_headingPrefab` only if `HubListPool` accepts none (else keep it, unused heading path) -- no heading painted
-- [ ] `Assets/_Game/Scripts/UI/Map/MapScreenModel.cs` -- remove `Heading`; grep `Assets/Tests/` and `Editor/` for it and fix
-- [ ] `MapSlateLayoutBuilder.cs`, `MapItemSO.cs`, `Scripts/UI/Map/CLAUDE.md` -- update the wording
+- [x] `Assets/_Game/Scripts/UI/Map/MapScreenUI.cs` -- remove the `Heading` call; drop `_headingPrefab` only if `HubListPool` accepts none (else keep it, unused heading path) -- no heading painted
+- [x] `Assets/_Game/Scripts/UI/Map/MapScreenModel.cs` -- remove `Heading`; grep `Assets/Tests/` and `Editor/` for it and fix
+- [x] `MapSlateLayoutBuilder.cs`, `MapItemSO.cs`, `Scripts/UI/Map/CLAUDE.md` -- update the wording
 
 **Acceptance Criteria:**
 - Given a map carried, when the Map tab opens, then the column shows the map rows with no heading above them.
@@ -53,3 +54,31 @@ at the top of the list.
 
 **Manual checks (if no CLI):**
 - `UILayoutCapture` Map preview: first row at the top of the list.
+
+## Suggested Review Order
+
+**No heading in the column**
+
+- Entry point: the pool gets no heading prefab and `Paint` only fills rows.
+  [`MapScreenUI.cs:115`](../../Assets/_Game/Scripts/UI/Map/MapScreenUI.cs#L115)
+
+- `_headingPrefab` dropped: `HubListPool` accepts a null heading prefab.
+  [`MapScreenUI.cs:27`](../../Assets/_Game/Scripts/UI/Map/MapScreenUI.cs#L27)
+
+- The `Heading` constant is gone; nothing else read it.
+  [`MapScreenModel.cs:12`](../../Assets/_Game/Scripts/UI/Map/MapScreenModel.cs#L12)
+
+**Builder and prefab**
+
+- The builder no longer requires or wires the Glossary heading prefab.
+  [`MapSlateLayoutBuilder.cs:117`](../../Assets/_Game/Editor/UI/MapSlateLayoutBuilder.cs#L117)
+
+- Stale serialized `_headingPrefab` line removed from the prefab.
+  [`MapUI.prefab:2386`](../../Assets/_Game/Prefabs/UI/Map/MapUI.prefab#L2386)
+
+**Wording**
+
+- Item summary, folder docs and UI metrics no longer mention the heading.
+  [`MapItemSO.cs:6`](../../Assets/_Game/ScriptableObjects/Items/MapItemSO.cs#L6)
+  [`CLAUDE.md:14`](../../Assets/_Game/Scripts/UI/Map/CLAUDE.md#L14)
+  [`UI_METRICS.md:35`](../../Assets/_Game/Art/UI/UI_METRICS.md#L35)
