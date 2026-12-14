@@ -321,7 +321,7 @@ namespace Game.Editor
                 var quantity = B.Child(stepper, "Quantity");
                 var quantityText = B.BodyText(quantity, UiSlate.Bone, TextAlignmentOptions.Center);
                 quantityText.fontSize = 20f;
-                quantityText.fontStyle = FontStyles.Bold;
+                B.Style(quantityText, FontStyles.Bold);
                 quantityText.text = "2";
                 var quantityLayout = B.Get<LayoutElement>(quantity);
                 quantityLayout.preferredWidth = quantityLayout.minWidth = 56f;

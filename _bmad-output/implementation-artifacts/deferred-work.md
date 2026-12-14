@@ -2603,3 +2603,10 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   drawing / sheathing, or weapon sheathed` on every right click refused by `CanBlock()`, including with a menu open
   (cursor unlocked) or the weapon sheathed. Not seen in the 2026-12-14 playtest logs; if it shows up, give it the same
   treatment (silent when busy / sheathed, name the real reason otherwise).
+
+## From spec-styled-text-ellipsis-warning (2026-12-14 review)
+
+- **Slate builders drift from their built prefabs** — rerunning `Build Slate Two-List Screens` / `Build Slate Crafting`
+  also changed `TabBar.prefab` (a tab word 87 → 84 px wide, mirrored in `UICanvas`), added `_hubCard: {fileID: 0}` to
+  `GiveItemUI`'s `DetailCardFollowerUI`, and rewrote `BarlowCondensed-SemiBold SDF.asset` (dynamic atlas). Reverted
+  here; the next deliberate rebuild should take or explain them.

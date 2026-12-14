@@ -206,7 +206,7 @@ namespace Game.Editor
                 var quantity = B.Child(stepper, "Quantity");
                 var quantityText = B.BodyText(quantity, UiSlate.Bone, TextAlignmentOptions.Center);
                 quantityText.fontSize = 20f;
-                quantityText.fontStyle = FontStyles.Bold;
+                B.Style(quantityText, FontStyles.Bold);
                 quantityText.text = "1";
                 var quantityLayout = B.Get<LayoutElement>(quantity);
                 quantityLayout.preferredWidth = quantityLayout.minWidth = 56f;
@@ -216,7 +216,7 @@ namespace Game.Editor
 
                 var count = B.Child(rt, "CraftCountText");
                 var countText = B.BodyText(count, UiSlate.TextSecond, TextAlignmentOptions.Center);
-                countText.fontStyle = FontStyles.Italic;
+                B.Style(countText, FontStyles.Italic);
                 countText.text = "Never cooked";
                 var countLayout = B.Get<LayoutElement>(count);
                 countLayout.preferredHeight = countLayout.minHeight = 28f;
@@ -266,7 +266,7 @@ namespace Game.Editor
             var text = B.BodyText(B.Child(rt, "Text"), Color.white, TextAlignmentOptions.Center);
             B.Stretch((RectTransform)text.transform, 0f);
             text.fontSize = 22f;
-            text.fontStyle = FontStyles.Bold;
+            B.Style(text, FontStyles.Bold);
             text.text = sign;
             var button = B.Get<Button>(rt);
             button.targetGraphic = text;
@@ -370,7 +370,7 @@ namespace Game.Editor
             var rt = B.Child(parent, name);
             B.TopLeft(rt, new Vector2(T.Pad + 16f, T.ListTop + 8f), new Vector2(T.ListW - 32f, 40f));
             var text = B.BodyText(rt, UiSlate.TextSecond, TextAlignmentOptions.MidlineLeft);
-            text.fontStyle = FontStyles.Italic;
+            B.Style(text, FontStyles.Italic);
             text.text = line;
             rt.gameObject.SetActive(false);
             return text;
@@ -460,7 +460,7 @@ namespace Game.Editor
             B.TopLeft(value, new Vector2(170f, 1f), new Vector2(T.ListW - 178f, ResultH - 1f));
             var valueText = B.BodyText(value, UiSlate.TextSecond, TextAlignmentOptions.MidlineRight);
             valueText.fontSize = 20f;
-            valueText.fontStyle = FontStyles.Italic;
+            B.Style(valueText, FontStyles.Italic);
             valueText.text = "Unknown result";
 
             var hint = B.Child(view, "Hint");

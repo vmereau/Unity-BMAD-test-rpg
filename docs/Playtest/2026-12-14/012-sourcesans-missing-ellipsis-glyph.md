@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: triage
 type: bug
 system: ui
-status: planned
+status: done
 spec: spec-styled-text-ellipsis-warning.md
 title: SourceSans3-Regular SDF has no ellipsis glyph
 ---

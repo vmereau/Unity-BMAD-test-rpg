@@ -613,6 +613,7 @@ namespace Game.UI
                     _ => preview != null ? preview.itemName : UNKNOWN_RESULT_HINT
                 };
                 _resultValueText.fontStyle = preview != null ? FontStyles.Normal : FontStyles.Italic;
+                _resultValueText.overflowMode = UiSlate.EllipsisCut(_resultValueText); // "…" only when upright
                 _resultValueText.color = preview != null ? UiSlate.Bone : UiSlate.TextSecond;
             }
             if (_cookButton != null) _cookButton.interactable = state == ExperimentState.Ready && (match != null || _failedDish != null);

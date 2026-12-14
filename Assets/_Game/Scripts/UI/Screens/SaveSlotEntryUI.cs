@@ -59,6 +59,7 @@ namespace Game.UI
             {
                 _detailsText.text = details;
                 _detailsText.fontStyle = detailsMuted ? FontStyles.Italic : FontStyles.Normal;
+                _detailsText.overflowMode = UiSlate.EllipsisCut(_detailsText); // "…" only when upright
             }
             if (_thumbnail != null)
             {

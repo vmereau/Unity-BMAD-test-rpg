@@ -1,10 +1,12 @@
+using TMPro;
 using UnityEngine;
 
 namespace Game.UI
 {
     /// <summary>
     /// Colour tokens of the "Slate &amp; Bone" UI direction (UX decision log 2026-12-11). The one source for
-    /// scripts and editor builders; proved on the Inventory tab first (spec-inventory-slate-and-bone-proof).
+    /// scripts and editor builders; proved on the Inventory tab first (spec-inventory-slate-and-bone-proof). Also the
+    /// "…" cut rule for styled texts (<see cref="EllipsisCut"/>).
     /// </summary>
     public static class UiSlate
     {
@@ -35,5 +37,16 @@ namespace Game.UI
         public const float MIN_TEXT_SIZE = 18f;
 
         public static Color WithAlpha(Color c, float a) => new Color(c.r, c.g, c.b, a);
+
+        /// <summary>
+        /// The cut of a one-line text meant to end in "…": Ellipsis for a regular text, Truncate for an italic or bold
+        /// one. TMP looks the "…" up with the text's style, and for a styled text it only searches the font weight
+        /// table (empty on the Slate faces), so a styled Ellipsis text warns and truncates anyway.
+        /// </summary>
+        public static TextOverflowModes EllipsisCut(TMP_Text text)
+        {
+            bool styled = (text.fontStyle & (FontStyles.Italic | FontStyles.Bold)) != 0 || text.fontWeight != FontWeight.Regular;
+            return styled ? TextOverflowModes.Truncate : TextOverflowModes.Ellipsis;
+        }
     }
 }

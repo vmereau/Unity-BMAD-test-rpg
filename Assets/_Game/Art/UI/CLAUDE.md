@@ -110,6 +110,12 @@ Every screen is on the Slate faces now (death, sleep, loading and the start menu
 spec-death-main-menu-origin-sleep-loading-slate-and-bone); `LiberationSans SDF` is still the TMP default font and the
 fallback. No face has ❖ ◆ ◊ ▲ ● ✕ ✓: draw such marks as a rotated `Image`,
 not as text.
+**An italic or bold text never uses Ellipsis.** TMP looks the "…" up with the text's style and, for a styled text,
+searches only the font weight table (empty; filling it with the regular asset would draw italic upright), so it logs
+"The character used for Ellipsis is not available" and truncates anyway. Builders set a style with
+`InventorySlateLayoutBuilder.Style` (Truncate for a styled Ellipsis text); code that switches a text's style at runtime
+sets `overflowMode = UiSlate.EllipsisCut(text)` beside it (`CookingUI` result line, `SaveSlotEntryUI` details). Test:
+`UiSlateTextTests`.
 
 ---
 

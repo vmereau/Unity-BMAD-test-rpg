@@ -400,7 +400,7 @@ namespace Game.Editor
                 var gold = Child(column, "GoldValue");
                 TopLeft(gold, new Vector2(ListX + 58f, GoldTop), new Vector2(200f, 26f));
                 var goldText = BodyText(gold, UiSlate.Bone, TextAlignmentOptions.MidlineLeft);
-                goldText.fontStyle = FontStyles.Bold;
+                Style(goldText, FontStyles.Bold);
                 goldText.text = "0g";
 
                 // Column header.
@@ -948,6 +948,13 @@ namespace Game.Editor
             text.overflowMode = TextOverflowModes.Ellipsis;
             text.raycastTarget = false;
             return text;
+        }
+
+        /// <summary>Sets a text's style; an italic / bold one cut with "…" is truncated instead (UiSlate.EllipsisCut).</summary>
+        internal static void Style(TMP_Text text, FontStyles style)
+        {
+            text.fontStyle = style;
+            if (text.overflowMode == TextOverflowModes.Ellipsis) text.overflowMode = UiSlate.EllipsisCut(text);
         }
 
         private static TMP_Text HeadingText(RectTransform rt, TMP_FontAsset font, float size, Color color)

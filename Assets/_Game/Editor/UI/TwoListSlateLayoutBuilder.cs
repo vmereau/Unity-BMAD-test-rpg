@@ -360,7 +360,7 @@ namespace Game.Editor
                 var gold = B.Child(col, "GoldValue");
                 B.TopLeft(gold, new Vector2(Pad + 58f, GoldTop), new Vector2(200f, 26f));
                 goldText = B.BodyText(gold, UiSlate.Bone, TextAlignmentOptions.MidlineLeft);
-                goldText.fontStyle = FontStyles.Bold;
+                B.Style(goldText, FontStyles.Bold);
                 goldText.text = "0g";
             }
             else
@@ -406,7 +406,7 @@ namespace Game.Editor
             keyImage.raycastTarget = false;
             var keyText = B.BodyText(B.Child(key, "Text"), UiSlate.Bone, TextAlignmentOptions.Center);
             B.Stretch((RectTransform)keyText.transform, 0f);
-            keyText.fontStyle = FontStyles.Bold;
+            B.Style(keyText, FontStyles.Bold);
             keyText.text = "R";
 
             var label = B.Get<TextMeshProUGUI>(B.Child(rt, "Label"));
