@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: triage
 type: bug
 system: combat
-status: planned
+status: done
 spec: spec-quiet-refused-attack-warning.md
 title: Clicks in open menus reach the attack input
 ---

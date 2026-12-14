@@ -2596,3 +2596,10 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   (would need a per-container record of what the player stored).
 - **A still-new item consumed then given back** (crafting `Refund`, dialogue give-back when the NPC refuses) loses its
   mark: the last unit leaving drops it, and `ReturnItem` doesn't restore it. Rare failure paths.
+
+## From spec-quiet-refused-attack-warning (2026-12-14 review)
+
+- **"Cannot block" has the same noisy shape** — `PlayerCombat.OnBlockStarted` warns `Cannot block — airborne, dodging,
+  drawing / sheathing, or weapon sheathed` on every right click refused by `CanBlock()`, including with a menu open
+  (cursor unlocked) or the weapon sheathed. Not seen in the 2026-12-14 playtest logs; if it shows up, give it the same
+  treatment (silent when busy / sheathed, name the real reason otherwise).

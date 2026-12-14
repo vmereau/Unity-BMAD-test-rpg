@@ -427,11 +427,34 @@ namespace Game.Combat
             return _equipmentSystem.EquippedShield;
         }
 
+        /// <summary>
+        /// Why a refused attack press is worth a warning (spec-quiet-refused-attack-warning): null when the press was an
+        /// expected non-attack (player busy — cursor unlocked, dialogue, scripted hold, down, executing — or weapon
+        /// sheathed), else the first failing condition of <c>PlayerStateManager.CanAttack</c>; null when none fails.
+        /// Does not gate anything: <c>CanAttack()</c> stays the only gate.
+        /// </summary>
+        public static string AttackRefusalReason(bool busy, bool inCombat, bool swimming, bool drinking, bool airborne,
+            bool blocking, bool dodging, bool switchingWeapon)
+        {
+            if (busy || !inCombat) return null;
+            if (swimming) return "swimming";
+            if (drinking) return "drinking";
+            if (airborne) return "airborne";
+            if (blocking) return "blocking";
+            if (dodging) return "dodging";
+            if (switchingWeapon) return "drawing / sheathing";
+            return null;
+        }
+
         private void TryAttack()
         {
             if (!_stateManager.CanAttack())
             {
-                GameLog.Warn(TAG, "Cannot attack — airborne, blocking or drawing / sheathing");
+                // Clicks in a menu / dialogue or with the weapon sheathed are expected: refused silently.
+                string reason = AttackRefusalReason(_stateManager.IsBusy, _stateManager.IsInCombat,
+                    _stateManager.IsSwimming, _stateManager.IsDrinking, _stateManager.IsAirborne, _stateManager.IsBlocking,
+                    _stateManager.IsDodging, _stateManager.IsSwitchingWeapon);
+                if (reason != null) GameLog.Warn(TAG, $"Cannot attack — {reason}");
                 return;
             }
 

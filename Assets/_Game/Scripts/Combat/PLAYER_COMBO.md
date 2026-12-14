@@ -47,7 +47,9 @@ Attack input → TryAttack() → ExecuteAttack() (SetAttacking + animator trigge
 
 ## Gates in `TryAttack()`
 
-1. `PlayerStateManager.CanAttack()` (requires `IsInCombat`).
+1. `PlayerStateManager.CanAttack()` (requires `IsInCombat`). A refusal is **silent** when the player is busy (menu,
+   dialogue, scripted hold, down, executing) or sheathed — expected clicks; otherwise it warns the first failing
+   condition, picked by `AttackRefusalReason` (pure, `AttackRefusalReasonTests`). Keep it in step with `CanAttack`.
 2. `IsMaxCombo()` — max steps = `_currentWeaponSO.ResolvedComboSteps`, or `CombatConfigSO.unarmedComboSteps`
    (3: lead jab → hook → uppercut finisher) when unarmed. Not `WeaponSO.DEFAULT_COMBO_STEPS` (2), which is only the
    fallback for weapons without an archetype.

@@ -2,7 +2,8 @@
 title: 'Stop the "Cannot attack" warning spam from menu clicks and sheathed clicks'
 type: 'bugfix'
 created: '2026-12-14'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '18de41946c6e589765e68b5f41e7bf7ebd128ab3'
 context: ['{project-root}/Assets/_Game/Scripts/Player/CLAUDE.md', '{project-root}/Assets/_Game/Scripts/Combat/CLAUDE.md']
 ---
 
@@ -50,8 +51,8 @@ reason is picked by a pure static function (testable). The warning message names
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Assets/_Game/Scripts/Combat/PlayerCombat.cs` -- add `public static string AttackRefusalReason(bool busy, bool inCombat, bool swimming, bool drinking, bool airborne, bool blocking, bool dodging, bool switchingWeapon)`: null when busy or not in combat (silent), else the first failing condition's word ("swimming", "drinking", "airborne", "blocking", "dodging", "drawing / sheathing"), or null when none fails; `TryAttack` calls it when `CanAttack()` is false and warns `Cannot attack — {reason}` only when non-null -- quiet expected refusals, accurate real ones
-- [ ] `Assets/Tests/EditMode/` -- tests for the matrix rows through `AttackRefusalReason`
+- [x] `Assets/_Game/Scripts/Combat/PlayerCombat.cs` -- add `public static string AttackRefusalReason(bool busy, bool inCombat, bool swimming, bool drinking, bool airborne, bool blocking, bool dodging, bool switchingWeapon)`: null when busy or not in combat (silent), else the first failing condition's word ("swimming", "drinking", "airborne", "blocking", "dodging", "drawing / sheathing"), or null when none fails; `TryAttack` calls it when `CanAttack()` is false and warns `Cannot attack — {reason}` only when non-null -- quiet expected refusals, accurate real ones
+- [x] `Assets/Tests/EditMode/` -- tests for the matrix rows through `AttackRefusalReason`
 
 **Acceptance Criteria:**
 - Given the Inventory open, when the player clicks 10 times, then no `[Combat]` warning is logged.
@@ -61,3 +62,21 @@ reason is picked by a pure static function (testable). The warning message names
 
 **Commands:**
 - Unity `run_tests` EditMode -- expected: all pass, no `error CS` in the console
+
+## Suggested Review Order
+
+**Quiet refusal**
+
+- Entry point: the refused branch now asks why, and warns only for a real reason.
+  [`PlayerCombat.cs:454`](../../Assets/_Game/Scripts/Combat/PlayerCombat.cs#L454)
+
+- Pure reason picker: busy / sheathed first (silent), then `CanAttack`'s order.
+  [`PlayerCombat.cs:436`](../../Assets/_Game/Scripts/Combat/PlayerCombat.cs#L436)
+
+**Peripherals**
+
+- Matrix rows plus first-failing-condition order.
+  [`AttackRefusalReasonTests.cs:15`](../../Assets/Tests/EditMode/AttackRefusalReasonTests.cs#L15)
+
+- Gate doc notes the silent refusal and the sync with `CanAttack`.
+  [`PLAYER_COMBO.md:50`](../../Assets/_Game/Scripts/Combat/PLAYER_COMBO.md#L50)
