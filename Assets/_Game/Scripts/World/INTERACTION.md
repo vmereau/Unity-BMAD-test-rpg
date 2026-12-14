@@ -149,7 +149,7 @@ today (disabled Pickpocket); the HUD's execute row uses the same look (`Scripts/
 - Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`).
 - **Content** (spec-pickpocket-teaching-and-marks): Aldric teaches both tiers (`Data/NPCs/Cook/CLAUDE.md` → Teaching).
   Heavy: Ketch's two gang keys, Edwy's tunnel key copy (notes in SmugglersTunnel). Light: the five workers'
-  food, Tam's lockpick and the trinkets (`ItemSO.isTrinket`), listed in `Scenes/STARTING_TOWN.md` → Pickpocket marks.
+  food, Tam's lockpick and the trinkets (trade goods, `ItemSO.isTradeGood`), listed in `Scenes/STARTING_TOWN.md` → Pickpocket marks.
   Shop purses: Storekeeper 200, Blacksmith 150, Cook 120, KitchenHand 40 (no refill: shop gold only comes back
   when the player buys).
 

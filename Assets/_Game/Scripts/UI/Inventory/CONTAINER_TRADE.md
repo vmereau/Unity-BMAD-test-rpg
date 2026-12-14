@@ -22,8 +22,11 @@ first for the shared row, then retires `InventoryPanel.prefab`). Change a consta
   "Trader" when empty); "Give to <NPC>". Gold: under the player's list (container, trade) and the trader's list;
   none under a container's list (gold lies in it as a row) and none in Give.
 - Take All is the `TakeAll` button in the container's title line ("R" key well + "TAKE ALL"); R is the only key.
-- Not done (deferred): the context menu's look, search / sort, drop onto an empty list area (drop works on rows only,
-  as before), a clearer disabled state for the detail buttons (shared with the Inventory tab).
+- Right-click opens the shared item context menu (34C, `CLAUDE.md` → Context Menu): on the container / trader list only
+  Take / Buy (its total, disabled when the player can't pay); on the player's list Put / Sell, then Equip · Put on quick
+  bar, then Split stack. Esc closes the menu first (`UiCancelGuard`), the window on the next press.
+- Not done (deferred): search / sort, drop onto an empty list area (drop works on rows only, as before), a clearer
+  disabled state for the detail buttons (shared with the Inventory tab).
 
 ---
 
@@ -32,7 +35,7 @@ first for the shared row, then retires `InventoryPanel.prefab`). Change a consta
 - `ContainerUI.TakeItem` validates destination/source and adds successfully before removing one source item, then raises `OnContainerItemTaken` with source inventory and item. The channel is wired on `Prefabs/UI/Container/ContainerUI.prefab`; quest listeners filter the source. Opening and restoring inventories never raise it.
 - `ContainerUI.Open(InventorySystem containerInventory, bool takeOnly = false)` — the two-pane take/put screen. `takeOnly = true` is **corpse loot**: the player can take from the container side but cannot deposit. World containers pass `false` (full take/put).
 - The flag arrives via `ContainerOpenRequestData.takeOnly` (raised by `ContainerInteractable` = its serialized `_takeOnly`, default `false`; the WarehouseInventory crates set it so the player can't put goods in and take them back, by `EntityPresence`/`NPCPresence` corpse loot = `true`), forwarded through `ContainerSystem.HandleContainerOpenRequested` → `ContainerUI.Open(inv, takeOnly)`.
-- In take-only mode all four player→container Put paths are suppressed: double-click (`OnSlotDoubleClicked`), context menu (`ShowContextMenu` early-returns for the player side), the `PutItems` backstop guard (behind `PutItem` / `PutBatch`), and the detail-action Put button (`ContainerDetailActions.Bind(..., takeOnly)` hides it). Take paths stay fully functional; the player grid stays visible (you see your own inventory while looting).
+- In take-only mode all four player→container Put paths are suppressed: double-click (`OnSlotDoubleClicked`), context menu (no Put entry on the player side; Equip, quick bar and Split stay), the `PutItems` backstop guard (behind `PutItem` / `PutBatch`), and the detail-action Put button (`ContainerDetailActions.Bind(..., takeOnly)` hides it). Take paths stay fully functional; the player grid stays visible (you see your own inventory while looting).
 - Auto-close: `_onPlayerDied` always; `_onLootSourceLost` (`GameEventSO_Inventory`) when the raised inventory is the open
   one — a knocked-out NPC starting to get up.
 - `_takeOnly` is reset on **every** `Open`, so a corpse open never leaks take-only state into a later world-container open (and vice-versa).
@@ -56,9 +59,22 @@ first for the shared row, then retires `InventoryPanel.prefab`). Change a consta
 
 ---
 
+## Sell all trade goods (spec-inventory-context-menu)
+
+- `NPCTradeUI._sellAllButton` (`PlayerSide/SellAllTradeGoods`, built by `TwoListSlateLayoutBuilder.BuildSellAll`, right of
+  the player's gold) reads "Sell all trade goods (Ng)" (`TradeGoodsSale.ButtonLabel`, N = full sell value) and is hidden
+  when the player carries none (`ItemSO.isTradeGood`, can part, sell value > 0). No confirmation (user's call).
+- `SellAllTradeGoods` sells stack by stack through the one-unit trade rules (`TradeUnits`), so the trader's gold caps it:
+  a stack the trader can't pay in full is partly sold and the cheaper stacks after it are still tried. One titled toast
+  ("SOLD" + `TradeGoodsSale.ResultLine`: "5 trade goods for 42g" / "3 of 5 trade goods for 30g") on `_onTitledToast`, one
+  log line. Nothing sold → refusal toast "The trader can't pay for them." on `_onTradeRefused` (`OnTradeRefused`,
+  listened to by `NotificationToastUI`).
+
+---
+
 ## Trade Window Close Paths
 
-- `NPCTradeUI` closes on Escape (`UI.Cancel`), on `OnPlayerKnockedOut`, and on `OnDialogueCloseRequested`
+- `NPCTradeUI` closes on Escape (`UI.Cancel`, unless `UiCancelGuard.Blocks`: a context menu or split card takes it), on `OnPlayerKnockedOut`, and on `OnDialogueCloseRequested`
   (`GameEventSO_DialogueCloseRequest`, wired on `UICanvas.prefab`) when the requesting `NPCPresence`'s own
   `InventorySystem` is the one being traded with, e.g. an NPC leaving the world through `FactRemovedObject`
   (`Scripts/World/FACT_OBJECTS.md`). All three are listened to only while the window is open (`OnEnable` / `OnDisable`).

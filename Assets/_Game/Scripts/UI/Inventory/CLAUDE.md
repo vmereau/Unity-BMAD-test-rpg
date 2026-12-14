@@ -9,8 +9,10 @@
 
 | Script | Purpose |
 |--------|---------|
-| `InventoryUI` | Root inventory panel. Reads `InventorySystem.Items`; calls `UseItem` / `DropItem`. Spawns `ItemSlotUI` from prefab, manages context menu, selection state, and wires `EquipmentUI` + `ActionBarUI`. Implements `IScreenPanel`. Repaints on `_onInventoryChanged` / action-bar / equipment events **only while open**. Selection follows its **item** (`_selectedItem`): same index if it still holds it, else the first slot holding it, else cleared. Spawns only the slots matching `_filterBar.Active`; `_slotViews[inventoryIndex]` → its `ItemSlotUI` or null when filtered out — **never `_contentRoot.GetChild(index)`** (grid order ≠ inventory index). Selection hidden by the filter is cleared. |
+| `InventoryUI` | Root inventory panel. Reads `InventorySystem.Items`; calls `UseItem` / `DropItem` / `SplitStack`. Spawns `ItemSlotUI` from prefab, opens the context menu (list + paper doll), selection state, and wires `EquipmentUI` + `ActionBarUI`. Implements `IScreenPanel`. Repaints on `_onInventoryChanged` / action-bar / equipment events **only while open**. Selection follows its **item** (`_selectedItem`): same index if it still holds it, else the first slot holding it, else cleared. Spawns only the slots matching `_filterBar.Active`; `_slotViews[inventoryIndex]` → its `ItemSlotUI` or null when filtered out — **never `_contentRoot.GetChild(index)`** (grid order ≠ inventory index). Selection hidden by the filter is cleared. |
 | `InventoryFilterBarUI` / `InventoryFilterTabUI` | Type filter of the list (UX pick 12C). The bar (on `Column/FilterBar`) owns `Active`; the **TYPE column heading** (`ColumnHeader/HeadTypeFilter`) opens `Column/FilterMenu` (click catcher + panel), whose rows (`InventoryFilterTab.prefab`: label + count, bone bar on the picked one) are spawned in `Awake` from the `ItemFilter` values. A type with no slot is dimmed and ignores clicks. While a type is picked the heading shows its name in bone (`ItemFilterRules.HeaderText`) and a torch cross that clears it. `ResetToAll()` on every `OnScreenOpen` (no event, closes the menu); `FilterChanged` → `InventoryUI` closes the context menu and repaints. The chevron and cross are rotated `Image` strokes (the body font has no such glyphs). The filter glyph sprites in `Art/UI/Inventory/` are no longer used by this screen. |
+| `ItemContextMenuUI` / `ContextMenuRowUI` / `ItemContextMenuRules` | The item context menu (34C) — see Context Menu below. `ItemContextMenuRules.cs` also holds `SplitStackRules` and `TradeGoodsSale` (Sell all trade goods, `CONTAINER_TRADE.md`). |
+| `SplitStackCardUI` | Split stack count card — see Context Menu below |
 | `ItemFilter` / `ItemFilterRules` | Pure tab logic: `Classify` (same precedence as `ItemDetailFormatter.GetCategory` — keep the two in sync), `Matches`, `Label`, `HeaderText`. Covered by `ItemFilterRulesTests`. |
 | `ItemSlotUI` | Single inventory slot. Supports drag-and-drop, hover highlight, selection, stack count display. Notifies parent `InventoryUI` on click/drag events. |
 | `ItemRowUI` / `ItemRowRules` | List row of the Inventory tab (`InventoryRow.prefab`, an `ItemSlotUI` subclass: same click / drag / drop): name with "×N" and a lozenge + "quest" badge (or the plain word "in use", no lozenge, after `SetInUse(true)`: the crafting screen's materials of the picked recipe / in the pot, with the `Raised` fill; reset by `Bind`; `_badgeGlyph` = the lozenge box), type (the category line), unit value (no key-stat column: removed on the user's call, stats live in the detail card); selected = 6 px bone bar + `UiSlate.RowSelected` fill (hover = `Raised`). `ItemRowRules` is pure (texts + `CardTop`), covered by `ItemRowRulesTests`. Also the row of the container / trade / give lists (`ShowBuyValue()` after `Bind` = the trader's buy price); cells after the name are anchored to the row's right edge, so the row fits any list width. `CookingUI` uses it too (the materials list). |
@@ -57,21 +59,35 @@ InventoryUI  (IScreenPanel)
 
 ---
 
-## Context Menu
+## Context Menu (34C, spec-inventory-context-menu)
 
-- `InventoryUI` instantiates a context-menu prefab on right-click, with a blocker overlay behind it.
-- Context menu and blocker are both destroyed when the panel closes or the player clicks elsewhere.
-- `_contextMenuSlotIndex` tracks which slot opened the menu; reset to -1 on close.
-- The **Equip** button in `InventoryUI.ShowContextMenu()` appears automatically — it checks
-  `_equipmentSystem.IsEquippable(item) && !_equipmentSystem.IsEquipped(item)`, which resolves to true for any
-  `EquipableItemSO` not yet equipped.
-- **Unequip path:** right-click on an occupied paper-doll slot → `InventoryUI.ShowEquipmentContextMenu(slot)`: the same
-  prefab and blocker (`OpenContextMenu`), Drop / Use hidden, `EquipButton` relabelled "Unequip". The Offhand ghost passes
-  the Weapon slot.
-- The **Equip/Unequip** detail button is handled by `InventoryDetailActions`: `Bind` for grid items, `BindForEquipmentSlot`
-  for a selected equipped item (Drop = `InventoryUI.DropEquipped`: unequip, then drop the copy that came back; Unequip).
-
----
+- **One menu everywhere:** `ItemContextMenuUI.Open(prefab, canvas, screenPos, model, quickBarHoldings, onPick,
+  onQuickBarSlot, onClosed, blockerSiblingIndex)` on the Inventory list, the paper doll (Unequip menu) and the container /
+  trade lists. Prefab `Prefabs/UI/Inventory/ItemContextMenu.prefab` (`_contextMenuPrefab` on the three hosts), built by
+  `Editor/UI/ItemContextMenuLayoutBuilder` (`Tools/UI/Build Item Context Menu`, idempotent; also builds the split card,
+  the trade screen's Sell all button and the wiring). The old Inventory / Container / Trade context-menu prefabs are gone.
+- **What it lists** = pure `ItemContextMenuRules.Build(ContextMenuHost, ContextMenuFacts)` (`ItemContextMenuRulesTests`):
+  groups split by hairlines; Inventory list `Equip · Use · Put on quick bar | Split stack | Drop` (Drop danger, last);
+  paper doll `Unequip · Put on quick bar | Drop`; other list = the transfer verb only (Take / Buy with its total);
+  player list on a two-list screen = `Put / Sell | Equip · Put on quick bar | Split stack` (no Use / Drop there).
+  Quest / key items (`!CanPlayerPart`) get no Drop / quick bar / transfer; an empty model opens **no** menu (right-click never
+  changes the pick). Use shows disabled when `UsableItemSO.CanUse()` is false.
+- **Quick-bar submenu:** six rows "Slot N" + what each holds (`ActionBarUI.SlotHoldings()`, "empty"); opens on hover or
+  click, flips left at the screen edge. Picking a slot = `ActionBarUI.AssignFromMenu(slot, index, item)` (replaces what it
+  held; an equipped item passes `ActionBarSystem.EQUIPPED_INDEX`). Container / trade reach the bar through `_actionBarUI`
+  (a `UICanvas` override).
+- **Every pick revalidates**: the host checks the captured slot index still holds the item before acting (the list may
+  have changed while the menu was open). The menu closes **before** the callback runs.
+- **Split stack** = `SplitStackCardUI` (`SplitStackCard.prefab`, `_splitCardPrefab`): − count + (Shift ×10), Enter
+  confirms, Esc / a click outside cancels. `SplitStackRules`: default half, range 1…count−1. Confirm →
+  `InventorySystem.SplitStack(index, count)`: the new stack goes on the row right after; a later pickup stacks into the
+  first stack with room.
+- **Esc ownership:** `Scripts/UI/UiCancelGuard` (static Push / Pop) — the menu and the split card push while open; every
+  other Cancel listener (`UIScreenManager`, `ContainerUI`, `NPCTradeUI`) returns while `UiCancelGuard.Blocks` (open, or
+  released this frame — all Cancel listeners fire on the same press in no fixed order).
+- Blocker: a transparent full-screen `Image` + `AnyButtonClickListener` made by the menu (Inventory: just above the
+  `Menus` branch, so the docked quick bar stays clickable). The chevron is two `Image` strokes (the body font has no "›").
+- `ContextMenuRowUI`: 42 px row, hover = `UiSlate.RowSelected` fill + 6 px bone bar, label bone / danger / disabled.
 
 ## Paper Doll (Equipment)
 
@@ -133,8 +149,8 @@ spec-inventory-slate-and-bone-proof: the first screen in the game-wide UI direct
 - The card is placed by `InventoryUI.PlaceCard` (from `LateUpdate`): it forces the list and card layout when rows or
   the card content changed, because `LateUpdate` runs before the canvas layout pass. It shows the card from
   `ItemDetailPanelUI.IsShown`, not from the panel's active state.
-- Not done yet (deferred by the spec): search, sortable columns, multi-select, junk marking,
-  stolen / new badges, the context menu's look (comparison lines: spec-item-card-comparison).
+- Not done yet (deferred): search, sortable columns, multi-select, stolen / new badges, captions instead of tooltips
+  (32C). Junk marking was dropped for the **Trade Goods** type (`ItemSO.isTradeGood`, spec-inventory-context-menu).
 
 ---
 

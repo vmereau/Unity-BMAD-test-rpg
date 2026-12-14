@@ -63,7 +63,7 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 - `GameEventSO_Int` — `OnXPGained` / `OnLevelUp` (consumed by `NotificationToastUI` for toasts)
 - `GameEventSO_InteractionFocus` — `OnInteractionFocusChanged` (raised by `InteractionSystem` on focus or verb/name/legality/disabled-reason change; payload `target` is a runtime scene `Component` ref, null = no focus; `illegal` = theft → red prompt; `disabledReason` non-empty = verb shown disabled — consumed by `InteractionPromptUI`, `PlayerExecution`)
 - `GameEventSO_TheftCommitted` — `OnTheftCommitted` (raised by `InteractionSystem` before an illegal interaction and by `PlayerPickpocket` per taken stack; consumed by `EntityBrain` witnesses — not by the HUD; theft alerts reach the HUD as speech bubbles)
-- `GameEventSO_TitledToast` — `OnTitledToast` (title + body; raised by `PlayerPickpocket`; consumed by `NotificationToastUI` → quest-progress-look entry)
+- `GameEventSO_TitledToast` — `OnTitledToast` (title + body; raised by `PlayerPickpocket` and `NPCTradeUI` Sell all trade goods; consumed by `NotificationToastUI` → quest-progress-look entry)
 - `GameEventSO_PickpocketRequest` — `OnPickpocketRequested` (raised by `NPCPresence` on the Pickpocket prompt; consumed by `PlayerPickpocket` — not by the HUD)
 - `GameEventSO_SpeechBubbleRequest` — `OnSpeechBubbleRequested` (payload `speaker` runtime Transform + `text`, `duration` (≤ 0 = default 3 s), `priority`, `anchorHeight`; raised by `EntityBrain` witness warnings, theft alerts and knockout-loot taunts — consumed by `SpeechBubbleUI`)
 - `GameEventSO_String` — `OnLockUnlocked` (payload is the noun `"Door"`/`"Chest"`; raised by `DoorSystem` after `Unlock()`, and by `ContainerSystem` only on the **locked-container success path** — never for an already-unlocked container)
@@ -71,6 +71,7 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 - `GameEventSO_String` — `OnCombatNotification` (verbatim toast text, e.g. "Out of arrows"; raised by `PlayerCombat` — wired on `Player.prefab` and `UICanvas.prefab`)
 - `GameEventSO_String` — `OnRecipeLearned` (dish name, raised by recipe items) / `OnMealBonusGained` (bonus text, raised by food items) — consumed by `NotificationToastUI`
 - `GameEventSO_String` — `OnTabRefused` (`UIScreenManager` when a gated hub tab refuses: "I have no map."; wired on `UICanvas.prefab` by `MapSlateLayoutBuilder`) — refusal toast, consumed by `NotificationToastUI`
+- `GameEventSO_String` — `OnTradeRefused` (`NPCTradeUI` when Sell all trade goods sells nothing: "The trader can't pay for them."; wired on `UICanvas.prefab` by `ItemContextMenuLayoutBuilder`) — refusal toast, consumed by `NotificationToastUI`
 - `GameEventSO_String` — `OnSleepRefused` (`SleepSystem`) / `OnCraftingRefused` (`CookingSystem` when a station's required skill is missing, e.g. "You need the Smithing skill"; wired on `Player.prefab` and `UICanvas.prefab`) — verbatim refusal toasts, consumed by `NotificationToastUI`
 - `GameEventSO_String` — `OnLockpickFailed` (payload is the full toast text from `LockpickRules.FailureMessage`; raised by `DoorSystem` / `ContainerSystem` when a locked attempt lacks the skill or a lockpick)
 
@@ -146,7 +147,7 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
   On `OnLoadStarted` quest cards are dropped and the other cards finish their hold without taking new lines.
 - Kinds (pure `ToastRules` / `ToastCardModel`, `ToastRulesTests`): Experience ("+N experience" summed on one line kept
   first, "Level up!" below), Received (reward items without the "Received: " prefix, `FormatGold` "Gold +N"),
-  Unlocked (Door / Chest), Game (save / load), Recipe learned, Permanent bonus, Not possible (lockpick, sleep, combat,
+  Unlocked (Door / Chest), Game (save / load), Recipe learned, Permanent bonus, Not possible (lockpick, sleep, combat, trade,
   crafting refusals — warning heading). A message of a kind whose card is on screen adds a line (max 4, oldest non-XP
   line dropped; the same line as the newest is not repeated) and restarts its hold.
 - Each card fades in → holds `_holdSeconds` (3) → fades out, unscaled per-card timer loop (never a shared cached
@@ -154,7 +155,7 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
   (override sorting 50) so toasts draw above the Game Menu, and `ignoreParentGroups`.
 - Channels wired on `UICanvas.prefab`: `OnXPGained`, `OnLevelUp`, `OnLockUnlocked`, `OnSaveNotification`,
   `OnLockpickFailed`, `OnRewardGoldGained` / `OnRewardItemReceived` (`PlayerRewards`), `_onRecipeLearned`,
-  `_onMealBonusGained`, `_onSleepRefused`, `_onCombatNotification`, `_onCraftingRefused`.
+  `_onMealBonusGained`, `_onSleepRefused`, `_onCombatNotification`, `_onCraftingRefused`, `_onTabRefused`, `_onTradeRefused`.
 - Errors+disables if `_container` / `_cardPrefab` unassigned; warns (continues) on a missing channel.
 - **Height trim** (UI scale): after a spawn / restart, `LateUpdate` drops the oldest cards while the stack is taller
   than the container (larger text or HUD scale), always keeping the newest.
