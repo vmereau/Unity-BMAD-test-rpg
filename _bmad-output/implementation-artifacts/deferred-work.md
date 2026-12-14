@@ -2559,3 +2559,17 @@ Friendly, so settle these before a join ships:
   option flips while a screen holds it, and writes 1 on its last release without checking that `timeScale` is still its
   0. Options only opens from the Esc / main menu (no holder can be open), so neither happens now; revisit if a screen
   that holds the pause can ever open Options or another `timeScale` writer.
+
+## From spec-item-card-comparison (2026-12-14 split)
+
+Deferred inventory features, split from one request (UX `ux-…-2026-12-11/`: EXPERIENCE.md → Component Patterns,
+DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next specs, in this order, same session:
+
+- **Context menu 34C + junk + split stack** — opens at the cursor on right-click: item name on top in grey capitals;
+  groups Equip / Use · Put on quick bar (submenu: slots 1–6 with what each holds; picking a held slot replaces it) |
+  Mark as junk · Split stack (stacks only; asks how many) | Drop last in `danger`; Esc or a click outside closes it;
+  42px items, hover = picked-row look, slate frame (DESIGN.md → context-menu). Same menu on the two-list screens where
+  the verbs apply (replaces `InventoryContextMenu` / `ContainerContextMenu` / `TradeContextMenu`). Mark as junk: a
+  "junk" badge (word + torch lozenge) on the row, saved; "Sell all junk" at traders.
+- **Captions instead of tooltips 32C** — hovering or focusing a quick-bar slot, a paper-doll slot or a HUD status icon
+  writes its name in a caption (above the quick bar, under the slot, under the icon). No floating tooltips anywhere.
