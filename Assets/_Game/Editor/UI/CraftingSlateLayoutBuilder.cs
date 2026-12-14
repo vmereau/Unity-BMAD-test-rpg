@@ -13,8 +13,9 @@ namespace Game.Editor
 {
     /// <summary>
     /// Builds the crafting screen (cooking fire, anvil) in the "Slate &amp; Bone" look (spec-crafting-slate-and-bone; UX
-    /// 21A Recipes, 22A Experiment): the two-list frame of the container screen — the station column on the left with
-    /// the Experiment · Recipes words, the materials column on the right, the framed card in the lane — the 46 px recipe
+    /// 21A Recipes, 22A Experiment): the two-list frame of the container screen — the player's materials column on the
+    /// left (where the Inventory tab keeps the player's things, spec-crafting-player-side-left), the station column on
+    /// the right with the Experiment · Recipes words, the framed card in the lane — the 46 px recipe
     /// row, the card's NEEDS / stepper / button block and the three 128 px wells of the pot. Edits the prefabs in place
     /// (the ingredient wells and the item panel are kept, so their references survive), then retires
     /// <c>ItemSlot.prefab</c> once nothing uses it. Idempotent.
@@ -314,8 +315,10 @@ namespace Game.Editor
                     if (t != null) t.SetParent(station, false);
                 }
 
-                var left = T.BuildColumn(station, T.LeftX, heading, "Cooking fire", "", false, "RECIPE", "");
-                var right = T.BuildColumn(player, T.RightX, heading, "Ingredients", "Value", false);
+                // The player's materials on the left, as in the Inventory tab; the station on the right. Every station
+                // part below (words, wells, result, Cook) is placed in column pixels, so it moves with its column.
+                var stationCol = T.BuildColumn(station, T.RightX, heading, "Cooking fire", "", false, "RECIPE", "");
+                var playerCol = T.BuildColumn(player, T.LeftX, heading, "Ingredients", "Value", false);
 
                 B.Stretch(recipes, 0f);
                 foreach (string part in new[] { "ColumnHeader", "HeaderLine", "List" })
@@ -336,10 +339,10 @@ namespace Game.Editor
                 card.SetAsLastSibling();
 
                 var so = new SerializedObject(root.GetComponent<CookingUI>());
-                B.Ref(so, "_playerContentRoot", right.Content);
+                B.Ref(so, "_playerContentRoot", playerCol.Content);
                 B.Ref(so, "_itemSlotPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(B.RowPrefab));
-                B.Ref(so, "_titleText", left.Title);
-                B.Ref(so, "_materialsTitleText", right.Title);
+                B.Ref(so, "_titleText", stationCol.Title);
+                B.Ref(so, "_materialsTitleText", playerCol.Title);
                 B.Ref(so, "_noMaterialsText", noMaterials);
                 B.Ref(so, "_experimentWord", experimentWord);
                 B.Ref(so, "_recipesWord", recipesWord);
@@ -351,14 +354,14 @@ namespace Game.Editor
                 B.Ref(so, "_resultValueText", resultValue);
                 B.Ref(so, "_cookButton", cook);
                 B.Ref(so, "_messageText", message);
-                B.Ref(so, "_recipeListRoot", left.Content);
+                B.Ref(so, "_recipeListRoot", stationCol.Content);
                 B.Ref(so, "_recipeRowPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(RecipeRowPrefab).GetComponent<CookingRecipeRowUI>());
                 B.Ref(so, "_noRecipesText", noRecipes);
                 B.Ref(so, "_recipeItemPanel", detail);
                 B.Ref(so, "_recipeActions", root.GetComponentInChildren<CookingRecipeActions>(true));
                 B.Ref(so, "_cardFollower", follower);
-                B.Ref(so, "_recipeViewport", left.Viewport);
-                B.Ref(so, "_playerViewport", right.Viewport);
+                B.Ref(so, "_recipeViewport", stationCol.Viewport);
+                B.Ref(so, "_playerViewport", playerCol.Viewport);
                 B.Ref(so, "_headingFont", heading);
                 so.ApplyModifiedPropertiesWithoutUndo();
             });

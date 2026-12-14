@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: 2026-12-14T17:01:41
 type: improvement
 system: ui
-status: planned
+status: done
 spec: spec-crafting-player-side-left.md
 title: Cooking screen should put the player's ingredients on the left
 ---

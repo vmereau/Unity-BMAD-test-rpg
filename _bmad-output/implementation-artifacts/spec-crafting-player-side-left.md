@@ -2,7 +2,8 @@
 title: 'Crafting screens: player''s materials on the left, station on the right'
 type: 'feature'
 created: '2026-12-14'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '96ffde3a1a23c2f6a3ecbd857044dbfce96880c5'
 context: ['{project-root}/Assets/_Game/Scripts/UI/Crafting/CLAUDE.md']
 ---
 
@@ -50,9 +51,9 @@ it is on.
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Assets/_Game/Editor/UI/CraftingSlateLayoutBuilder.cs` -- swap the X of the two columns; check every child placed in root (not column) coordinates moves with its column; update the class summary
-- [ ] Prefabs -- rerun `CraftingSlateLayoutBuilder.Build()`; capture `Crafting` and `CraftingExperiment` previews and look at them
-- [ ] `Assets/_Game/Scripts/UI/Crafting/CLAUDE.md` -- Layout: player column left, station right
+- [x] `Assets/_Game/Editor/UI/CraftingSlateLayoutBuilder.cs` -- swap the X of the two columns; check every child placed in root (not column) coordinates moves with its column; update the class summary
+- [x] Prefabs -- rerun `CraftingSlateLayoutBuilder.Build()`; capture `Crafting` and `CraftingExperiment` previews and look at them
+- [x] `Assets/_Game/Scripts/UI/Crafting/CLAUDE.md` -- Layout: player column left, station right
 
 **Acceptance Criteria:**
 - Given the cooking fire, when the screen opens, then Ingredients is the left column and the Cooking fire panel the
@@ -66,3 +67,27 @@ it is on.
 
 **Manual checks (if no CLI):**
 - `UILayoutCapture` previews `Crafting` / `CraftingExperiment`: columns swapped, card in the lane.
+
+## Suggested Review Order
+
+**Column swap**
+
+- Entry point: the station column now built at `RightX`, the player's materials at `LeftX`.
+  [`CraftingSlateLayoutBuilder.cs:320`](../../Assets/_Game/Editor/UI/CraftingSlateLayoutBuilder.cs#L320)
+
+- References follow the renamed columns; viewports feed the side-agnostic card follower.
+  [`CraftingSlateLayoutBuilder.cs:363`](../../Assets/_Game/Editor/UI/CraftingSlateLayoutBuilder.cs#L363)
+
+- Rebuilt prefab: only the two column `m_AnchoredPosition.x` values changed (30 ↔ 1200).
+  [`CookingUI.prefab`](../../Assets/_Game/Prefabs/UI/Cooking/CookingUI.prefab)
+
+**Docs and previews**
+
+- Folder doc layout: player left, station right, column-pixel note.
+  [`CLAUDE.md:12`](../../Assets/_Game/Scripts/UI/Crafting/CLAUDE.md#L12)
+
+- Class summary of the builder and of `CookingUI` (comments and tooltip only).
+  [`CraftingSlateLayoutBuilder.cs:15`](../../Assets/_Game/Editor/UI/CraftingSlateLayoutBuilder.cs#L15)
+
+- UI metrics row names the sides; previews recaptured.
+  [`UI_METRICS.md:74`](../../Assets/_Game/Art/UI/UI_METRICS.md#L74)

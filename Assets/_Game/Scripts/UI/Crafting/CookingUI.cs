@@ -12,8 +12,9 @@ namespace Game.UI
 {
     /// <summary>
     /// Crafting screen opened by <see cref="CookingSystem"/>, in the Slate &amp; Bone two-list layout
-    /// (spec-crafting-slate-and-bone, UX 21A / 22A): the station column on the left ("Cooking fire" / "Anvil", with the
-    /// Experiment · Recipes words), the player's materials for this station on the right, the card in the lane between,
+    /// (spec-crafting-slate-and-bone, UX 21A / 22A; spec-crafting-player-side-left): the player's materials for this
+    /// station on the left, the station column on the right ("Cooking fire" / "Anvil", with the Experiment · Recipes
+    /// words), the card in the lane between,
     /// level with the picked row of either list. A <see cref="CraftingKind.Smithing"/> station (anvil) has Recipes only.
     /// <b>Experiment</b>: three wells holding ingredient references; Cook gives the matching station recipe's output (and
     /// teaches the recipe the first time, via its <see cref="RecipeFact"/>) or the failed dish.
@@ -36,7 +37,7 @@ namespace Game.UI
         private enum CardMode { None, Recipe, Material, Ingredient }
 
         [SerializeField] private InventorySystem _playerInventory;
-        [Tooltip("Content of the materials list (right column).")]
+        [Tooltip("Content of the materials list (left column).")]
         [SerializeField] private Transform _playerContentRoot;
         [Tooltip("Prefabs/UI/Inventory/InventoryRow.prefab.")]
         [SerializeField] private GameObject _itemSlotPrefab;

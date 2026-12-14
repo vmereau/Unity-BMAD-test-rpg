@@ -9,11 +9,14 @@
 ## Layout (Slate & Bone, spec-crafting-slate-and-bone; UX 21A Recipes / 22A Experiment)
 
 - The **two-list frame of the container screen** (`Inventory/CONTAINER_TRADE.md`): `CookingUI` is a full-screen `UICanvas`
-  child with a scrim. Left `StationSide` column titled by kind ("Cooking fire" / "Anvil", `CraftingScreenRules.StationTitle`;
-  the station's own name is only logged), with **Experiment · Recipes** as words beside the title (open word = bar, not
-  interactable; smithing hides both words: Recipes only). Right `PlayerSide` column = the player's materials for this
-  station ("Ingredients" / "Materials"), shared `InventoryRow` rows. The framed item card sits in the centre lane, kept
-  level with the picked row by `DetailCardFollowerUI` (`_cardFollower`).
+  child with a scrim. **Left `PlayerSide`** column = the player's materials for this station ("Ingredients" /
+  "Materials"), shared `InventoryRow` rows — the player's things are on the left as in the Inventory tab
+  (spec-crafting-player-side-left; container / trade still put the player on the right). **Right `StationSide`** column
+  titled by kind ("Cooking fire" / "Anvil", `CraftingScreenRules.StationTitle`; the station's own name is only logged),
+  with **Experiment · Recipes** as words beside the title (open word = bar, not interactable; smithing hides both words:
+  Recipes only). Everything in a column is placed in column pixels, so swapping the two `BuildColumn` x values moves it
+  all. The framed item card sits in the centre lane, kept level with the picked row (either side) by
+  `DetailCardFollowerUI` (`_cardFollower`).
 - Built by **`Editor/UI/CraftingSlateLayoutBuilder`** (`Tools/UI/Build Slate Crafting`; MCP
   `return Game.Editor.CraftingSlateLayoutBuilder.Build();`). Idempotent; it runs `InventorySlateLayoutBuilder.Build` first
   (the shared row), reuses `TwoListSlateLayoutBuilder`'s internal column / card / follower / button helpers, keeps the

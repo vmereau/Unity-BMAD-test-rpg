@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: 2026-12-14T17:02:39
 type: improvement
 system: ui
-status: planned
+status: done
 spec: spec-crafting-player-side-left.md
 title: All crafting screens should put the player's items on the left
 ---
