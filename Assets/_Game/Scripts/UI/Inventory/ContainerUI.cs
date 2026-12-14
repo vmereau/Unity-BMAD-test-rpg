@@ -15,6 +15,10 @@ namespace Game.UI
         private const string NO_GOLD = "-"; // no gold system wired: never a made-up "0g"
 
         [SerializeField] private InventorySystem _playerInventory;
+        [Tooltip("The player's equipment: the card compares a picked item with what it would replace (UX 33A). Player.prefab override; null = no comparison.")]
+        [SerializeField] private EquipmentSystem _equipmentSystem;
+        [Tooltip("OnEquipmentChanged: a quick-bar equip while the screen is open repaints the lists and the card's comparison.")]
+        [SerializeField] private GameEventSO_Void _onEquipmentChanged;
         [SerializeField] private GameEventSO_ContainerItemTaken _onItemTaken;
         [Tooltip("Raised once per successful put (units put), read by ContainerPutFact.")]
         [SerializeField] private GameEventSO_ContainerItemPut _onItemPut;
@@ -58,6 +62,7 @@ namespace Game.UI
         private ItemSlotUI _selectedSlotUI;
         private ContainerSide _selectedSide;
         private int _selectedIndex = -1;
+        private ItemSO _selectedItem; // the carded item, to reselect it after an outside change
         private bool _bulkHeld; // Shift: actions move up to BulkTransferRules.BulkSize units
         private InputSystem_Actions _input;
 
@@ -94,6 +99,7 @@ namespace Game.UI
             _onPlayerKnockedOut?.AddListener(HandlePlayerDied);
             _onLootSourceLost?.AddListener(HandleLootSourceLost);
             _onGoldChanged?.AddListener(HandleGoldChanged);
+            _onEquipmentChanged?.AddListener(HandleEquipmentChanged);
         }
 
         private void OnDisable()
@@ -105,9 +111,23 @@ namespace Game.UI
             _onPlayerKnockedOut?.RemoveListener(HandlePlayerDied);
             _onLootSourceLost?.RemoveListener(HandleLootSourceLost);
             _onGoldChanged?.RemoveListener(HandleGoldChanged);
+            _onEquipmentChanged?.RemoveListener(HandleEquipmentChanged);
         }
 
         private void HandleGoldChanged(int _) => UpdateGoldDisplay();
+
+        // The quick bar still equips while this screen is open: the equipped item left the player's list and the card's
+        // comparison changed. Same reselect rule as after a take / put (same item at the same index, else cleared).
+        private void HandleEquipmentChanged(bool _)
+        {
+            ItemSO item = _selectedItem;
+            int index = _selectedIndex;
+            ContainerSide side = _selectedSide;
+            HideContextMenu();
+            RefreshGrids();
+            if (index >= 0) RefreshDetailPanelAfterAction(item, index, side);
+            else ClearSelection();
+        }
 
         private void UpdateGoldDisplay()
         {
@@ -436,7 +456,8 @@ namespace Game.UI
 
         private void UpdateDetailPanel(ItemSO item, int slotIndex, ContainerSide side)
         {
-            _detailPanelUI?.Show(item);
+            _selectedItem = item;
+            _detailPanelUI?.Show(item, ItemPriceContext.Value, 1, _equipmentSystem != null ? _equipmentSystem.Equipped : null);
             if (_cardFollower != null) _cardFollower.MarkLayoutDirty(); // the card's height follows its content
             _containerActions?.Bind(this, slotIndex, item, side, _takeOnly, BatchSize(slotIndex, side));
         }

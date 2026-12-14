@@ -17,6 +17,10 @@ namespace Game.UI
 
         [Header("Inventories")]
         [SerializeField] private InventorySystem _playerInventory;
+        [Tooltip("The player's equipment: the card compares a picked item with what it would replace (UX 33A). Player.prefab override; null = no comparison.")]
+        [SerializeField] private EquipmentSystem _equipmentSystem;
+        [Tooltip("OnEquipmentChanged: a quick-bar equip while the screen is open repaints the lists and the card's comparison.")]
+        [SerializeField] private GameEventSO_Void _onEquipmentChanged;
         private InventorySystem _npcInventory;
 
         [Header("Grids")]
@@ -65,6 +69,7 @@ namespace Game.UI
 
         private ItemSlotUI _selectedSlotUI;
         private int _selectedIndex = -1;
+        private ItemSO _selectedItem; // the carded item, to reselect it after an outside change
         private TradeSide _selectedSide;
         private bool _bulkHeld; // Shift: buy / sell up to BulkTransferRules.BulkSize affordable units
 
@@ -84,6 +89,7 @@ namespace Game.UI
             _input.UI.Enable();
             _input.UI.Cancel.performed += HandleCancel;
             _onGoldChanged?.AddListener(HandleGoldChanged);
+            _onEquipmentChanged?.AddListener(HandleEquipmentChanged);
         }
 
         private void OnDisable()
@@ -94,6 +100,7 @@ namespace Game.UI
             _input.UI.Cancel.performed -= HandleCancel;
             _input.UI.Disable();
             _onGoldChanged?.RemoveListener(HandleGoldChanged);
+            _onEquipmentChanged?.RemoveListener(HandleEquipmentChanged);
         }
 
         private void OnDestroy()
@@ -238,11 +245,28 @@ namespace Game.UI
         public void BuyBatch(int index) => BuyItems(index, BatchSize(index, TradeSide.NPC));
         public void SellBatch(int index) => SellItems(index, BatchSize(index, TradeSide.Player));
 
+        private System.Collections.Generic.IReadOnlyDictionary<EquipmentSlot, ItemSO> Worn =>
+            _equipmentSystem != null ? _equipmentSystem.Equipped : null;
+
+        // The quick bar still equips while this screen is open: the equipped item left the player's list and the card's
+        // comparison changed. Same reselect rule as after a trade (same item at the same index, else cleared).
+        private void HandleEquipmentChanged(bool _)
+        {
+            ItemSO item = _selectedItem;
+            int index = _selectedIndex;
+            TradeSide side = _selectedSide;
+            HideContextMenu();
+            RefreshGrids();
+            if (index >= 0) RefreshDetailPanelAfterTrade(item, index, side);
+            else ClearSelection();
+        }
+
         private void UpdateDetailPanel(ItemSO item, int slotIndex, TradeSide side)
         {
+            _selectedItem = item;
             if (_detailPanelUI == null) return;
             int qty = BatchSize(slotIndex, side);
-            _detailPanelUI.Show(item, side == TradeSide.NPC ? ItemPriceContext.Buy : ItemPriceContext.Sell, qty);
+            _detailPanelUI.Show(item, side == TradeSide.NPC ? ItemPriceContext.Buy : ItemPriceContext.Sell, qty, Worn);
             if (_cardFollower != null) _cardFollower.MarkLayoutDirty(); // the card's height follows its content
             _tradeActions?.Bind(this, slotIndex, item, side, _goldSystem, _npcGoldSystem, qty);
         }

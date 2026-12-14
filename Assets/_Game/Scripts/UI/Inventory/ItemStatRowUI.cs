@@ -15,7 +15,9 @@ namespace Game.UI
             if (_label != null) _label.color = color;
         }
 
-        public void Set(string label, string value, Color valueColor)
+        /// <param name="diff">Difference with the worn item ("+4", "was Strength"), drawn after the value in
+        /// <paramref name="diffColor"/> as a rich-text run; null / empty = the value alone.</param>
+        public void Set(string label, string value, Color valueColor, string diff = null, Color diffColor = default)
         {
             if (_label != null) _label.text = label;
             if (_value == null) return;
@@ -23,7 +25,9 @@ namespace Game.UI
             bool hasValue = !string.IsNullOrEmpty(value);
             _value.gameObject.SetActive(hasValue); // tag rows (e.g. "Consumable") have no value
             if (!hasValue) return;
-            _value.text = value;
+            _value.text = string.IsNullOrEmpty(diff)
+                ? value
+                : $"{value} <color=#{ColorUtility.ToHtmlStringRGB(diffColor)}>{diff}</color>";
             _value.color = valueColor;
         }
     }

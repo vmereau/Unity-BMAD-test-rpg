@@ -3878,6 +3878,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.UI.ContainerUI
   _playerInventory: {fileID: 0}
+  _equipmentSystem: {fileID: 0}
+  _onEquipmentChanged: {fileID: 11400000, guid: 410fc705fdbc7954b94bc1acbf6282b2, type: 2}
   _onItemTaken: {fileID: 11400000, guid: fbb9f92f003ffcc40876982947e237ee, type: 2}
   _onItemPut: {fileID: 11400000, guid: 9e98456bfc427254995e84f5af3c48d4, type: 2}
   _containerContentRoot: {fileID: 5742780150905725912}
@@ -3912,6 +3914,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.UI.DetailCardFollowerUI
   _card: {fileID: 7673096324959445311}
   _panel: {fileID: 8525910066641873871}
+  _hubCard: {fileID: 0}
   _alwaysShown: 0
   _restViewport: {fileID: 0}
   _minTop: 20

@@ -21,6 +21,8 @@ namespace Game.UI
         [SerializeField] private Image _icon;
         [SerializeField] private TMP_Text _nameText;
         [SerializeField] private TMP_Text _categoryText;
+        [Tooltip("\"Compared with <item> (equipped)\" under the header (UX 33A); hidden when nothing is compared.")]
+        [SerializeField] private TMP_Text _comparisonText;
 
         [Header("Stats")]
         [SerializeField] private GameObject _statsSection;
@@ -48,6 +50,9 @@ namespace Game.UI
 
         private readonly List<ItemStatLine> _lines = new();
         private readonly List<ItemStatRowUI> _rows = new();
+        private readonly List<ItemSO> _compared = new();
+        private readonly List<ItemStatLine> _comparedLines = new();
+        private readonly List<ItemStatLine> _scratchLines = new();
         private CanvasGroup _canvasGroup;
         private bool _warnedMissingRowRefs;
         private bool _skinned;
@@ -81,6 +86,7 @@ namespace Game.UI
                 _nameText.color = UiSlate.Bone;
             }
             SkinText(_categoryText, UiSlate.TextSecond);
+            SkinText(_comparisonText, UiSlate.TextSecond);
             SkinText(_skillDescriptionText, UiSlate.TextSecond);
             SkinText(_descriptionText, UiSlate.TextSecond);
             SkinText(_priceLabelText, UiSlate.TextSecond);
@@ -99,11 +105,14 @@ namespace Game.UI
             if (UiTextScaleGroup.GetBaseSize(text) < UiSlate.MIN_TEXT_SIZE) UiTextScaleGroup.SetBaseSize(text, UiSlate.MIN_TEXT_SIZE);
         }
 
-        /// <param name="quantity">Units the price row totals (Shift bulk trade); 1 = unit price.</param>
         /// <summary>True between <see cref="Show"/> and <see cref="Hide"/>, whichever way the panel hides (group alpha or inactive).</summary>
         public bool IsShown { get; private set; }
 
-        public void Show(ItemSO item, ItemPriceContext priceContext = ItemPriceContext.Value, int quantity = 1)
+        /// <param name="quantity">Units the price row totals (Shift bulk trade); 1 = unit price.</param>
+        /// <param name="worn">The player's equipped items: the card compares <paramref name="item"/> with what equipping it
+        /// would push out (<see cref="ItemComparison"/>). Null = no comparison (worn item's own card, give, crafting).</param>
+        public void Show(ItemSO item, ItemPriceContext priceContext = ItemPriceContext.Value, int quantity = 1,
+            IReadOnlyDictionary<EquipmentSlot, ItemSO> worn = null)
         {
             if (item == null)
             {
@@ -113,6 +122,7 @@ namespace Game.UI
             }
 
             PaintHeader(item);
+            PaintComparison(item, worn);
             PaintStats(item);
             PaintDescription(item);
             PaintPrice(item, priceContext, quantity);
@@ -156,6 +166,16 @@ namespace Game.UI
             if (hasCategory) _categoryText.text = category;
         }
 
+        // Fills _compared (read by PaintStats) and the line under the header.
+        private void PaintComparison(ItemSO item, IReadOnlyDictionary<EquipmentSlot, ItemSO> worn)
+        {
+            ItemComparison.ComparedItems(item, worn, _compared);
+            if (_comparisonText == null) return;
+            string line = ItemComparison.Line(_compared);
+            _comparisonText.gameObject.SetActive(line != null);
+            if (line != null) _comparisonText.text = line;
+        }
+
         private void PaintStats(ItemSO item)
         {
             if (_statRowPrefab == null || _statRowsRoot == null)
@@ -171,7 +191,19 @@ namespace Game.UI
 
             // No WorldStateManager (Core not loaded) → no status row rather than a wrong "Not learned".
             bool hasCore = WorldStateManager.Instance != null;
-            ItemDetailFormatter.BuildStatLines(item, _lines, hasCore ? RecipeKnownCheck : null, hasCore ? MealBonusClaimedCheck : null);
+            var recipeKnown = hasCore ? RecipeKnownCheck : null;
+            var mealClaimed = hasCore ? MealBonusClaimedCheck : null;
+            ItemDetailFormatter.BuildStatLines(item, _lines, recipeKnown, mealClaimed);
+            if (_compared.Count > 0)
+            {
+                _comparedLines.Clear();
+                foreach (var worn in _compared)
+                {
+                    ItemDetailFormatter.BuildStatLines(worn, _scratchLines, recipeKnown, mealClaimed);
+                    _comparedLines.AddRange(_scratchLines);
+                }
+                ItemComparison.Apply(_lines, _comparedLines);
+            }
 
             while (_rows.Count < _lines.Count)
             {
@@ -184,7 +216,8 @@ namespace Game.UI
             {
                 bool used = i < _lines.Count;
                 _rows[i].gameObject.SetActive(used);
-                if (used) _rows[i].Set(_lines[i].Label, _lines[i].Value, ColorFor(_lines[i].Polarity));
+                if (used) _rows[i].Set(_lines[i].Label, _lines[i].Value, ColorFor(_lines[i].Polarity),
+                    _lines[i].Diff, ColorFor(_lines[i].DiffPolarity));
             }
 
             string skillDesc = ItemDetailFormatter.GetSkillDescription(item);

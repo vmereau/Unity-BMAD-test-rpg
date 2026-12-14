@@ -61,6 +61,7 @@ namespace Game.UI
         private const string LABEL_REUSABLE = "Reusable";
         private const string LABEL_STACK = "Stack";
         private const string STACK_PREFIX = "up to ";
+        private const string SECONDS_UNIT = " s";
 
         private const string PRICE_LABEL_VALUE = "Value";
         private const string PRICE_LABEL_BUY = "Price";
@@ -118,8 +119,12 @@ namespace Game.UI
                     break;
                 case ShieldSO shield:
                     // Stamina per absorbed hit (lower is better) and the perfect-block window (spec-shield-offhand-blocking).
-                    into.Add(new ItemStatLine(LABEL_BLOCK_STAMINA, Mathf.RoundToInt(shield.blockStaminaCost).ToString()));
-                    into.Add(new ItemStatLine(LABEL_PERFECT_BLOCK, shield.perfectBlockWindow.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " s"));
+                    int blockCost = Mathf.RoundToInt(shield.blockStaminaCost);
+                    into.Add(ItemStatLine.Numeric(LABEL_BLOCK_STAMINA, blockCost.ToString(), blockCost, lowerIsBetter: true));
+                    // The number is read back from the shown text, so the value keeps its old rounding and the diff matches it.
+                    string window = shield.perfectBlockWindow.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+                    into.Add(ItemStatLine.Numeric(LABEL_PERFECT_BLOCK, window + SECONDS_UNIT,
+                        float.Parse(window, System.Globalization.CultureInfo.InvariantCulture), decimals: 2, unit: SECONDS_UNIT));
                     break;
                 case PotionItemSO potion when Mathf.RoundToInt(potion.HealAmount) > 0:
                     int heal = Mathf.RoundToInt(potion.HealAmount);
@@ -213,7 +218,7 @@ namespace Game.UI
         private static void AddBonus(List<ItemStatLine> into, string label, int value)
         {
             if (value == 0) return;
-            into.Add(new ItemStatLine(label, Signed(value), Polarity(value)));
+            into.Add(ItemStatLine.Numeric(label, Signed(value), value, Polarity(value)));
         }
 
         private static string ArmorSlotName(EquipmentSlot slot) => slot switch

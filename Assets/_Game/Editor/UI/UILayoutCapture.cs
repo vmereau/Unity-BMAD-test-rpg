@@ -1053,6 +1053,26 @@ namespace Game.Editor
         }
 
         /// <summary>
+        /// A worn set for the preview card's comparison line (UX 33A): another item of <paramref name="carded"/>'s slot, as
+        /// if it were equipped. Null when no other item fits that slot (the card then shows no comparison).
+        /// </summary>
+        private static Dictionary<Game.Inventory.EquipmentSlot, Game.Inventory.ItemSO> PreviewWorn(Game.Inventory.ItemSO carded,
+            List<Game.Inventory.ItemSO> items)
+        {
+            var none = new Dictionary<Game.Inventory.EquipmentSlot, Game.Inventory.ItemSO>();
+            if (!Game.Inventory.EquipmentRules.TryGetTargetSlot(carded, none, out var slot)) return null;
+            foreach (var item in items)
+            {
+                if (item == carded || !Game.Inventory.EquipmentRules.FitsSlot(item, slot)) continue;
+                var worn = new Dictionary<Game.Inventory.EquipmentSlot, Game.Inventory.ItemSO> { [slot] = item };
+                // A ring only replaces one when both ring slots are taken: fill the second too.
+                if (slot == Game.Inventory.EquipmentSlot.Ring1) worn[Game.Inventory.EquipmentSlot.Ring2] = item;
+                return worn;
+            }
+            return null;
+        }
+
+        /// <summary>
         /// The slate inventory list is spawned at runtime — bind real items into its rows, select the first and
         /// paint the detail card with it, as <c>InventoryUI</c> does in play.
         /// </summary>
@@ -1084,7 +1104,7 @@ namespace Game.Editor
             first.SetSelected(true);
             inventory.ApplyCardSkin();
             var detail = so.FindProperty("_detailPanelUI").objectReferenceValue as Game.UI.ItemDetailPanelUI;
-            if (detail != null) detail.Show(first.Item);
+            if (detail != null) detail.Show(first.Item, Game.UI.ItemPriceContext.Value, 1, PreviewWorn(first.Item, items));
             Canvas.ForceUpdateCanvases();
             inventory.PlaceCard(); // LateUpdate never runs here. No selection exists in InventoryUI, so the card takes its fixed top (y 150)
         }

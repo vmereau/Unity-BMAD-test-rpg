@@ -3877,6 +3877,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.UI.NPCTradeUI
   _playerInventory: {fileID: 0}
+  _equipmentSystem: {fileID: 0}
+  _onEquipmentChanged: {fileID: 11400000, guid: 410fc705fdbc7954b94bc1acbf6282b2, type: 2}
   _npcContentRoot: {fileID: 4924963141489042177}
   _playerContentRoot: {fileID: 3111127558743910673}
   _itemSlotPrefab: {fileID: 2137833388273031552, guid: 6f5cf4e510f20fb499bc3d56a914ae36, type: 3}
@@ -3909,6 +3911,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.UI.DetailCardFollowerUI
   _card: {fileID: 6892920180414017650}
   _panel: {fileID: 8525910066641873871}
+  _hubCard: {fileID: 0}
   _alwaysShown: 0
   _restViewport: {fileID: 0}
   _minTop: 20

@@ -489,7 +489,8 @@ namespace Game.UI
 
         private void UpdateDetailPanel(ItemSO item, int slotIndex)
         {
-            _detailPanelUI.Show(item);
+            // A list pick compares with what it would replace (UX 33A); the paper doll's own card never does.
+            _detailPanelUI.Show(item, ItemPriceContext.Value, 1, _equipmentSystem != null ? _equipmentSystem.Equipped : null);
             _cardLayoutDirty = true;
             _invActions?.Bind(this, slotIndex, item, _equipmentSystem);
         }
