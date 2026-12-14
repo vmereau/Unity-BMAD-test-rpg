@@ -212,6 +212,7 @@ namespace Game.Editor
                 var page = B.Child(rootRt, "GlossaryPage");
                 column.SetSiblingIndex(0);
                 page.SetSiblingIndex(1);
+                B.EnsureTabScrim(rootRt); // the world darkened behind the tab, as the Inventory's
                 BuildColumn(column, ui, group, heading, body, catalog);
                 BuildPage(page, group, heading, body);
 

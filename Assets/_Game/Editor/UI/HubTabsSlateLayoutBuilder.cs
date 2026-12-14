@@ -176,6 +176,7 @@ namespace Game.Editor
                 var follower = Follower(rootRt, card, hubCard);
                 column.SetSiblingIndex(0);
                 card.SetAsLastSibling();
+                B.EnsureTabScrim(rootRt); // the world darkened behind the tab, as the Inventory's
 
                 var ui = root.GetComponent<CharacterStatsUI>();
                 var so = new SerializedObject(ui);
@@ -216,6 +217,7 @@ namespace Game.Editor
                 var follower = Follower(rootRt, card, hubCard);
                 column.SetSiblingIndex(0);
                 card.SetAsLastSibling();
+                B.EnsureTabScrim(rootRt); // the world darkened behind the tab, as the Inventory's
 
                 var ui = root.GetComponent<SkillsUI>();
                 var so = new SerializedObject(ui);
@@ -254,6 +256,7 @@ namespace Game.Editor
                 var page = BuildPage(rootRt, group, heading, body);
                 column.SetSiblingIndex(0);
                 page.transform.SetAsLastSibling();
+                B.EnsureTabScrim(rootRt); // the world darkened behind the tab, as the Inventory's
 
                 var so = new SerializedObject(ui);
                 B.Ref(so, "_listRoot", content);

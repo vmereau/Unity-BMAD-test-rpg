@@ -137,6 +137,7 @@ namespace Game.Editor
                 BuildPage((RectTransform)pageUi.transform, pageUi, heading, body);
                 listUi.transform.SetSiblingIndex(0);
                 pageUi.transform.SetSiblingIndex(1);
+                B.EnsureTabScrim(rootRt); // the world darkened behind the tab, as the Inventory's
 
                 var so = new SerializedObject(logUi);
                 B.Ref(so, "_listPanel", listUi);

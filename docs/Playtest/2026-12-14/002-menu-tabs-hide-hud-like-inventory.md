@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: 2026-12-14T16:58:35
 type: improvement
 system: ui
-status: planned
+status: done
 spec: spec-menu-tabs-hide-hud-and-scrim.md
 title: Every menu tab should hide the HUD and use the Inventory's tinted background
 ---

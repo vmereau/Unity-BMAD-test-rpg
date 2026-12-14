@@ -112,6 +112,7 @@ namespace Game.Editor
                 var frame = B.Child(rootRt, "MapFrame");
                 column.SetSiblingIndex(0);
                 frame.SetSiblingIndex(1);
+                B.EnsureTabScrim(rootRt); // the world darkened behind the tab, as the Inventory's
                 var content = BuildColumn(column, heading, body);
                 var view = BuildFrame(frame);
 

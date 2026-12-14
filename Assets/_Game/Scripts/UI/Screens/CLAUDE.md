@@ -109,6 +109,11 @@ pattern for the stats screen's rank lines.
 3. Otherwise → close current tab, open new tab.
 4. `OnScreenOpen()` / `OnScreenClose()` are called on the panel's `IScreenPanel` implementation.
 5. No player state is set — `OpenTab` only reads `PlayerStateManager` (`IsInDialogue` / `IsDead` / `IsIncapacitated` / `IsExecuting` → refuse).
+6. **HUD and scrim** (spec-menu-tabs-hide-hud-and-scrim): while any tab is open, `UIScreenManager` is a `HudVisibilityUI`
+   hider (`_hud` → `UICanvas/Game`, wired by `InventorySlateLayoutBuilder.BuildTabStrip`): added in `OpenTab`, removed
+   in `CloseAll` (Esc, toggle, load, death / knockout, gate) and `OnDisable`. Every tab root's first child is a
+   full-screen `Scrim` (`UiSlate.Scrim` 55 %, no raycasts), made by `InventorySlateLayoutBuilder.EnsureTabScrim` from
+   each tab's builder, called after the builder's own sibling moves. A new tab calls it too.
 
 ---
 

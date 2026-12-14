@@ -369,11 +369,7 @@ namespace Game.Editor
                 var frame = AssetDatabase.LoadAssetAtPath<Sprite>(FrameSprite);
                 var oldPanel = rootRt.Find("InventoryPanel");
 
-                // Scrim: the world stays visible behind the menu, darkened.
-                var scrim = Child(rootRt, "Scrim");
-                Stretch(scrim, 0f);
-                Flat(scrim, UiSlate.WithAlpha(UiSlate.Scrim, 0.55f));
-                scrim.SetSiblingIndex(0);
+                EnsureTabScrim(rootRt);
 
                 // Column.
                 var column = Child(rootRt, "Column");
@@ -776,6 +772,15 @@ namespace Game.Editor
                 Ref(so, "_hud", hud);
                 Ref(so, "_quickBarDock", dock);
                 so.ApplyModifiedPropertiesWithoutUndo();
+
+                // Every tab hides the HUD (spec-menu-tabs-hide-hud-and-scrim).
+                var manager = root.GetComponent<UIScreenManager>();
+                if (manager != null)
+                {
+                    var managerSo = new SerializedObject(manager);
+                    Ref(managerSo, "_hud", hud);
+                    managerSo.ApplyModifiedPropertiesWithoutUndo();
+                }
             });
             return error;
         }
@@ -806,6 +811,23 @@ namespace Game.Editor
             var prop = so.FindProperty(field);
             if (prop == null) throw new InvalidOperationException($"{so.targetObject.GetType().Name}.{field} not found");
             prop.objectReferenceValue = value;
+        }
+
+        /// <summary>Alpha of the scrim behind every hub tab.</summary>
+        internal const float TabScrimAlpha = 0.55f;
+
+        /// <summary>
+        /// The world stays visible behind a hub tab, darkened: a full-screen flat <c>Scrim</c> (no raycasts), first child
+        /// of the tab root so it draws under everything (spec-menu-tabs-hide-hud-and-scrim). Finds an existing one.
+        /// Call it after the builder's own sibling moves.
+        /// </summary>
+        internal static RectTransform EnsureTabScrim(RectTransform tabRoot)
+        {
+            var scrim = Child(tabRoot, "Scrim");
+            Stretch(scrim, 0f);
+            Flat(scrim, UiSlate.WithAlpha(UiSlate.Scrim, TabScrimAlpha));
+            scrim.SetSiblingIndex(0);
+            return scrim;
         }
 
         internal static RectTransform Child(Transform parent, string name)

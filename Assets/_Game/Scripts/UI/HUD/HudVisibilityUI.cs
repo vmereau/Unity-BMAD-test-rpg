@@ -5,8 +5,8 @@ namespace Game.UI
 {
     /// <summary>
     /// Hides the whole HUD (<c>UICanvas/Game</c>) through its CanvasGroup while at least one world screen
-    /// (trade, container, crafting) is open — see <see cref="HideHudWhileOpen"/>. HUD components keep running
-    /// (they still receive their event channels); only alpha and raycasts are cut.
+    /// (trade, container, crafting — see <see cref="HideHudWhileOpen"/>) or character tab (<see cref="UIScreenManager"/>)
+    /// is open. HUD components keep running (they still receive their event channels); only alpha and raycasts are cut.
     /// Toasts stay visible because <c>NotificationContainer</c> has a CanvasGroup with <c>ignoreParentGroups</c>.
     /// Owns the <c>Game</c> CanvasGroup: no other system should write its alpha.
     /// </summary>

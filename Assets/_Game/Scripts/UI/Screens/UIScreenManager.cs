@@ -17,6 +17,7 @@ namespace Game.UI
     /// container / trade window (whose own Cancel handlers re-lock the cursor this frame) never also opens the menu.
     /// Closes every tab when a load starts or the player dies. Tabs never open over a world screen (cursor already unlocked).
     /// A tab root with an <see cref="ITabGate"/> (the Map) may refuse: its refusal is toasted and its word greyed.
+    /// While any tab is open the HUD is hidden (<see cref="HudVisibilityUI.AddHider"/>), released on every close path.
     /// </summary>
     public class UIScreenManager : MonoBehaviour
     {
@@ -27,6 +28,8 @@ namespace Game.UI
         [SerializeField] private Button[] _tabButtons;        // indexed by ScreenTab
         [SerializeField] private PlayerStateManager _playerStateManager;
         [SerializeField] private GameMenuUI _gameMenu;
+        [Tooltip("UICanvas/Game: hidden while any tab is open.")]
+        [SerializeField] private HudVisibilityUI _hud;
 
         [Header("Event Channels")]
         [SerializeField] private GameEventSO_Void _onLoadStarted;
@@ -53,10 +56,12 @@ namespace Game.UI
         {
             _input = new InputSystem_Actions();
             if (_gameMenu == null) GameLog.Warn(TAG, "_gameMenu not assigned — Esc won't open the Game Menu");
+            if (_hud == null) GameLog.Warn(TAG, "_hud not assigned — the HUD stays visible over the tabs");
         }
 
         private void OnEnable()
         {
+            if (_activeTab.HasValue && _hud != null) _hud.AddHider(this); // re-enabled with a tab still open
             if (_input == null) return;
             _input.Player.Enable();
             _input.UI.Enable();
@@ -79,6 +84,7 @@ namespace Game.UI
 
         private void OnDisable()
         {
+            if (_hud != null) _hud.RemoveHider(this);
             if (_input == null) return;
             _input.Player.InventoryToggle.performed -= HandleInventoryToggle;
             _input.Player.CharacterStatsToggle.performed -= HandleCharacterStatsToggle;
@@ -158,6 +164,7 @@ namespace Game.UI
                 CloseTabContent(_activeTab.Value);
 
             _activeTab = tab;
+            if (_hud != null) _hud.AddHider(this); // one hider for every tab (a set: switching tabs adds nothing)
 
             // Show tab bar
             _tabBar.SetActive(true);
@@ -218,6 +225,7 @@ namespace Game.UI
             _activeTab = null;
             _tabBar.SetActive(false);
             UpdateTabButtonStates();
+            if (_hud != null) _hud.RemoveHider(this);
 
             CursorManager.Lock();
             GameLog.Info(TAG, "All screens closed");
