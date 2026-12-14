@@ -46,6 +46,9 @@ namespace Game.UI
 
         private bool IsGameMenuOpen => _gameMenu != null && _gameMenu.IsOpen;
 
+        /// <summary>The open tab, null when none (read by the F8 playtest recorder).</summary>
+        public ScreenTab? ActiveTab => _activeTab;
+
         private void Awake()
         {
             _input = new InputSystem_Actions();

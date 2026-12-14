@@ -320,7 +320,10 @@ namespace Game.DevTools
             Try(c, "menu", () =>
             {
                 var menu = FindAnyObjectByType<GameMenuUI>(FindObjectsInactive.Include);
-                c.menuOpen = menu != null && menu.IsOpen;
+                var screens = FindAnyObjectByType<UIScreenManager>(FindObjectsInactive.Include);
+                c.menuTab = PlaytestNoteContext.MenuTabName(menu != null && menu.IsOpen,
+                    screens != null ? screens.ActiveTab : null);
+                c.menuOpen = c.menuTab.Length > 0;
             });
             return c;
         }

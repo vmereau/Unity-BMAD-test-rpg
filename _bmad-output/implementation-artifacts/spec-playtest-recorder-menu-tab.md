@@ -2,7 +2,8 @@
 title: 'Playtest recorder: report the open menu tab'
 type: 'bugfix'
 created: '2026-12-14'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '56eb83da33d7345b0321f99885f6cd2aa14f78f1'
 context: ['{project-root}/Assets/_Game/Scripts/Debug/CLAUDE.md']
 ---
 
@@ -49,11 +50,11 @@ menu, `""` for none).
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Assets/_Game/Scripts/UI/Screens/UIScreenManager.cs` -- add `public ScreenTab? ActiveTab => _activeTab;` -- read-only access for the recorder
-- [ ] `Assets/_Game/Scripts/Debug/PlaytestNoteContext.cs` -- add `public string menuTab;` after `menuOpen`, and a pure `public static string MenuTabName(bool gameMenuOpen, ScreenTab? tab)` ("GameMenu" wins, else the tab name, else "")
-- [ ] `Assets/_Game/Scripts/Debug/PlaytestNoteRecorder.cs` -- in the "menu" lookup also find `UIScreenManager`; `menuTab = MenuTabName(...)`, `menuOpen = menuTab != ""`
-- [ ] `Assets/Tests/EditMode/` -- tests for `MenuTabName` (the matrix rows)
-- [ ] `.claude/commands/perso/playtest-triage.md` + `Assets/_Game/Scripts/Debug/CLAUDE.md` -- list `menuTab`
+- [x] `Assets/_Game/Scripts/UI/Screens/UIScreenManager.cs` -- add `public ScreenTab? ActiveTab => _activeTab;` -- read-only access for the recorder
+- [x] `Assets/_Game/Scripts/Debug/PlaytestNoteContext.cs` -- add `public string menuTab;` after `menuOpen`, and a pure `public static string MenuTabName(bool gameMenuOpen, ScreenTab? tab)` ("GameMenu" wins, else the tab name, else "")
+- [x] `Assets/_Game/Scripts/Debug/PlaytestNoteRecorder.cs` -- in the "menu" lookup also find `UIScreenManager`; `menuTab = MenuTabName(...)`, `menuOpen = menuTab != ""`
+- [x] `Assets/Tests/EditMode/` -- tests for `MenuTabName` (the matrix rows)
+- [x] `.claude/commands/perso/playtest-triage.md` + `Assets/_Game/Scripts/Debug/CLAUDE.md` -- list `menuTab`
 
 **Acceptance Criteria:**
 - Given the Inventory tab open, when F8 is pressed, then `note-NNN.json` has `menuOpen: true` and `menuTab: "Inventory"`.
@@ -63,3 +64,30 @@ menu, `""` for none).
 
 **Commands:**
 - Unity `run_tests` EditMode -- expected: all pass, no `error CS`
+
+## Suggested Review Order
+
+**Menu lookup in the recorder**
+
+- Entry point: the "menu" lookup now reads both the Esc menu and the open tab.
+  [`PlaytestNoteRecorder.cs:320`](../../Assets/_Game/Scripts/Debug/PlaytestNoteRecorder.cs#L320)
+
+- Pure rule: Esc menu wins, else the tab's enum name, else empty.
+  [`PlaytestNoteContext.cs:46`](../../Assets/_Game/Scripts/Debug/PlaytestNoteContext.cs#L46)
+
+- New JSON field next to `menuOpen`, whose meaning widens to any menu screen.
+  [`PlaytestNoteContext.cs:31`](../../Assets/_Game/Scripts/Debug/PlaytestNoteContext.cs#L31)
+
+- Read-only accessor; tab open / close flow untouched.
+  [`UIScreenManager.cs:50`](../../Assets/_Game/Scripts/UI/Screens/UIScreenManager.cs#L50)
+
+**Peripherals**
+
+- The I/O matrix rows as EditMode tests.
+  [`PlaytestNoteContextTests.cs:7`](../../Assets/Tests/EditMode/PlaytestNoteContextTests.cs#L7)
+
+- Triage command field list, with the caveat for older notes.
+  [`playtest-triage.md:20`](../../.claude/commands/perso/playtest-triage.md#L20)
+
+- Folder doc for the recorder.
+  [`CLAUDE.md:36`](../../Assets/_Game/Scripts/Debug/CLAUDE.md#L36)

@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: triage
 type: bug
 system: editor
-status: planned
+status: done
 spec: spec-playtest-recorder-menu-tab.md
 title: Playtest recorder writes menuOpen false while a Game Menu tab is open
 ---

@@ -33,8 +33,10 @@ saves `note-NNN.wav / .jpg / .json` in `PlaytestSessions/<yyyy-MM-dd>/` — proj
 `persistentDataPath` in builds. Gated by `Debug.isDebugBuild`. Only the `PlaytestNote` action of its own
 `InputSystem_Actions` is enabled. File rules (numbering, PCM16 WAV, downmix, peak) are the pure `PlaytestNoteFiles`
 (`PlaytestNoteFilesTests`). Dev tool: reads `QuestLogUI.AllQuests`, `DialogueSystem.CurrentNpcName`,
-`InteractionSystem.CurrentInteractable`, `GameMenuUI.IsOpen` directly (event-channel rule waived), each lookup in its
-own try (failures go to `contextErrors`).
+`InteractionSystem.CurrentInteractable`, `GameMenuUI.IsOpen`, `UIScreenManager.ActiveTab` directly (event-channel rule
+waived), each lookup in its own try (failures go to `contextErrors`). `menuTab` = `PlaytestNoteContext.MenuTabName`
+(`GameMenu` wins, else the `ScreenTab` name, else ""); `menuOpen` = any of them (crafting / container / trade screens are
+not reported: `cursorUnlocked` covers them).
 
 - **Ask `Microphone.Start` for 16 kHz even when `GetDeviceCaps` says 48000–48000**: Unity resamples (the Realtek mic
   reports only 48 kHz and records a 16 kHz clip fine). Don't clamp to the caps.
