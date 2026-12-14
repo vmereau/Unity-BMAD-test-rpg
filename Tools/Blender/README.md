@@ -297,7 +297,12 @@ source means a new 30-credit generation. Same chain as the grunt above, plus: te
 pinned to Hand, a capped cloth Hand weight and tapered cuffs at the wrist, a linen remap of the chest slit, a narrow
 head cut, and the neck sleeve's UV layer renamed before the join (else its UVs collapse to (0, 0)). Details:
 `Assets/_Game/Art/Characters/Humanoids/PIPELINE.md` → *Company worker clothes*.
-`verify_company_worker.cs` is the same preview body as `verify_company_grunt.cs` (output `Temp/CompanyWorkerAudit`).
+`run()` ends with `measure()`: clearance of the fitted FBX against the canonical body (back / front per 5 cm of
+height, nape, shoulder tops, shirt vertices inside the body, sharp folds at the shoulders). Call `["measure"]()` alone
+to re-read an existing FBX; `run(keep_fitted=path)` keeps the stage before the collar rebuild. The torso fit (forward
+lean, back slide, yoke conform) and its constants are described in `PIPELINE.md`.
+`verify_company_worker.cs` is the same preview body as `verify_company_grunt.cs` (output `Temp/CompanyWorkerAudit`,
+file prefix set by `prefix`; `closeups = true` for the neck set).
 
 ## Base hero v2 body
 

@@ -45,6 +45,28 @@ NECK_AXIS_Y = .03            # the generated head sits behind the origin: cut ar
 HEAD_REMNANT_M = 1.63        # nothing of the shirt is this high inside the shoulders: ear / skull leftovers go
 COLLAR_CUT_M = 1.53          # rebuilt collar band starts here (leather default 1.49 rebuilds the whole upper chest)
 COLLAR_CUT_RADIUS_M = .095
+# Torso fit (spec-worker-clothes-fit-pass): the source leans back from the waist up and stands hunched. Unfitted, its
+# chest was 0.5-1.4 cm inside the canonical body, its back 3-4.6 cm off it and the cloth behind the neck 9-16 cm above
+# the shoulder line. Three moves, in order: shear the torso forward (LEAN_*), slide the back panel forward by a
+# smooth amount per height (BACK_*: folds, belt and relief move as they are), conform the yoke (nape, shoulder tops)
+# to the body (YOKE_*). Conforming the whole back instead printed the body's shape into the cloth and crushed the belt.
+LEAN_FROM_Z = 1.10           # the belt line: nothing moves under it
+LEAN_PER_M = .07             # forward shift per metre of height above it (1.75 cm at the chest, 2.5 at the shoulders)...
+LEAN_MAX = .03               # ...capped at the sleeves' own shift
+BACK_CLEARANCE = .013        # the back panel is slid until its mid-strip median clearance at each height is this
+BACK_BANDS = (1.00, 1.50, .05)   # heights measured (from, to, step); the slide fades out to HEM_Z[0] and BACK_TOP_Z
+BACK_TOP_Z = 1.58
+BACK_MAX = .04               # a larger slide would fold the back over itself (the y weight's slope)
+HEM_Z = (.93, 1.03)          # nothing moves under .93 (the shirt hem); full effect from 1.03
+YOKE_Z = (1.40, 1.48)        # the yoke: conformed above this...
+YOKE_X = (.10, .26)          # ...fading out toward the armholes (reaching further leaves a ledge at the sleeve)
+YOKE_CLEARANCE = .012        # yoke cloth this close to the body is left alone
+YOKE_KEEP = .25              # share of the extra clearance kept
+YOKE_PASSES = 3              # smoothing dilutes each pass: repeat
+YOKE_SMOOTH = 12             # neighbour-averaging iterations of the displacement per pass
+EASE_MIN = .004              # cloth nearer than this (or inside the body) is eased out toward it...
+EASE_X = (.10, .14)          # ...only this close to the midline: nearer the shoulders, pushing it out creased it
+EASE_TOP_Z = (1.44, 1.50)    # ...and under the collar, which sits on the neck by design
 
 
 def clamp01(x):
@@ -164,6 +186,175 @@ def _fit_arms(world, skin):
             if ax > .22:
                 p.x = side*(.22+(ax-.22)*k)
     return report
+
+
+def _smoothstep(a, b, x):
+    t = clamp01((x-a)/(b-a))
+    return t*t*(3-2*t)
+
+
+def _surface_tree(objects, scale):
+    positions, triangles = [], []
+    for obj in objects:
+        obj.data.calc_loop_triangles()
+        base = len(positions)
+        positions += [(obj.matrix_world@v.co)*scale for v in obj.data.vertices]
+        triangles += [tuple(base+i for i in t.vertices) for t in obj.data.loop_triangles]
+    return BVHTree.FromPolygons(positions, triangles, all_triangles=True)
+
+
+def _signed_clearance(tree, p):
+    """(distance to the body surface, negative inside; unit direction pointing out of the body)."""
+    hit, normal, _, distance = tree.find_nearest(p)
+    if hit is None:
+        raise ValueError(f'No body surface near {tuple(p)}')
+    if distance < 1e-7:
+        return 0., normal
+    away = (p-hit)/distance
+    return (distance, away) if away.dot(normal) >= 0 else (-distance, -away)
+
+
+def _lean(z):
+    return min(LEAN_MAX, max(0., z-LEAN_FROM_Z)*LEAN_PER_M)
+
+
+def _straighten_torso(world):
+    """Shear the torso forward above the belt; the sleeves already moved by SLEEVE_FORWARD_Y in _fit_arms."""
+    for p in world:
+        p.y -= _lean(p.z)*(1-clamp01((abs(p.x)-.17)/.10))
+
+
+def _slide_back(world, tree):
+    """Slide the back panel forward so its median clearance per height is BACK_CLEARANCE (positions in metres).
+
+    One amount per height, interpolated and applied to everything behind the spine line: a smooth move, so the
+    cloth keeps its own shape instead of taking the body's. Returns {height: slide} for the report.
+    """
+    low, high, step = BACK_BANDS
+    centres = np.arange(low+step/2, high, step)
+    samples = [[] for _ in centres]
+    for p in world:
+        k = int((p.z-low)//step)
+        if 0 <= k < len(centres) and abs(p.x) < .12 and p.y > .03:
+            clearance, out = _signed_clearance(tree, p)
+            if out.y > .5:
+                samples[k].append(clearance)
+    known = [k for k, v in enumerate(samples) if len(v) >= 10]
+    if not known:
+        raise ValueError('No back cloth found to measure the slide on')
+    # A sparse band takes its neighbours' value: a zero there would dent the back at that height.
+    slide = np.interp(centres, centres[known], [float(np.median(samples[k]))-BACK_CLEARANCE for k in known])
+    slide = np.clip(slide, 0., BACK_MAX)
+    padded = np.concatenate([slide[:1], slide, slide[-1:]])
+    slide = padded[:-2]*.25+padded[1:-1]*.5+padded[2:]*.25
+    heights = np.concatenate([[HEM_Z[0]], centres, [high, BACK_TOP_Z]])
+    amounts = np.concatenate([[0.], slide, [slide[-1], 0.]])
+    if not np.all(np.diff(heights) > 0):
+        raise ValueError('HEM_Z / BACK_BANDS / BACK_TOP_Z must be increasing heights')
+    for p in world:
+        amount = float(np.interp(p.z, heights, amounts))
+        if amount > 0:
+            p.y -= amount*_smoothstep(-.02, .06, p.y)*(1-clamp01((abs(p.x)-.17)/.10))
+    return {f'{c:.3f}': round(float(a), 4) for c, a in zip(centres, slide)}
+
+
+def _conform_yoke(mesh, world, tree):
+    """Pull the nape and the shoulder tops down to the canonical body, ease the chest out of it (metres).
+
+    Yoke cloth lying behind or above its nearest body point has its clearance above YOKE_CLEARANCE scaled by
+    YOKE_KEEP; cloth inside the body near the midline is eased out to EASE_MIN. The displacement is averaged over
+    mesh neighbours so folds move as a whole. Runs after the head cut: the generated neck would pin the nape.
+    """
+    count = len(world)
+    edges = np.array([e.vertices[:] for e in mesh.edges], np.int64)
+    degree = np.bincount(edges.ravel(), minlength=count).astype(np.float32)[:, None]
+
+    def yoke(p):
+        return _smoothstep(*YOKE_Z, p.z)*(1-_smoothstep(*YOKE_X, abs(p.x)))
+
+    def middle(p):
+        return _smoothstep(*HEM_Z, p.z)*(1-_smoothstep(*EASE_X, abs(p.x)))*(1-_smoothstep(*EASE_TOP_Z, p.z))
+
+    largest = 0.
+    for _ in range(YOKE_PASSES):
+        move = np.zeros((count, 3), np.float32)
+        for i, p in enumerate(world):
+            if p.z < HEM_Z[0] or abs(p.x) > YOKE_X[1]:
+                continue
+            clearance, out = _signed_clearance(tree, p)
+            if clearance < EASE_MIN:
+                pull = (clearance-EASE_MIN)*middle(p)  # negative: outward, on every side
+            elif clearance > YOKE_CLEARANCE:
+                behind = _smoothstep(0, .4, max(out.y, out.z))
+                pull = (clearance-YOKE_CLEARANCE)*(1-YOKE_KEEP)*behind*yoke(p)
+            else:
+                continue
+            move[i] = (-out.x*pull, -out.y*pull, -out.z*pull)
+        for _ in range(YOKE_SMOOTH):
+            total = move.copy()
+            np.add.at(total, edges[:, 0], move[edges[:, 1]])
+            np.add.at(total, edges[:, 1], move[edges[:, 0]])
+            move = total/(1+degree)
+        largest = max(largest, float(np.linalg.norm(move, axis=1).max()))
+        for p, m in zip(world, move):
+            p.x += float(m[0])
+            p.y += float(m[1])
+            p.z += float(m[2])
+    pushed = 0
+    for p in world:
+        if middle(p) < .999:
+            continue
+        clearance, out = _signed_clearance(tree, p)
+        if clearance < 0:  # what the smoothed passes left inside the body: out to its surface, plus a hair
+            p += out*(.001-clearance)
+            pushed += 1
+    return {'largest_pass_move_m': round(largest, 4), 'left_inside_pushed_out': pushed}
+
+
+def _open_collar_pinches(mesh, skin):
+    """Delete the faces around vertices where the collar opening would touch itself.
+
+    prepare_armor_neck removes the faces above COLLAR_CUT_M inside COLLAR_CUT_RADIUS_M and walks the opening left
+    behind as one loop; a vertex with more than two boundary edges there ("branched") stops it. Moving the cloth
+    changes where that cut lands, so the same cut is simulated here and its pinch points are opened beforehand.
+    Returns (faces removed, skin flags of the remaining vertices).
+    """
+    def cut(face):
+        c = face.calc_center_median()
+        return c.z > COLLAR_CUT_M/100 and math.hypot(c.x, c.y) < COLLAR_CUT_RADIUS_M/100
+
+    removed = 0
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(mesh)
+        layer = bm.verts.layers.int.new('_skin')
+        for vertex in bm.verts:
+            vertex[layer] = int(skin[vertex.index])
+        for _ in range(20):
+            gone = {f for f in bm.faces if cut(f)}
+            ends = {}
+            for edge in bm.edges:
+                if sum(f not in gone for f in edge.link_faces) == 1:
+                    for vertex in edge.verts:
+                        ends[vertex] = ends.get(vertex, 0)+1
+            # Only where the cut itself passes: a bow-tie elsewhere on the mesh is not this step's business.
+            pinched = [v for v, n in ends.items() if n > 2 and v.co.z > (COLLAR_CUT_M-.02)/100
+                       and any(f in gone for f in v.link_faces)]
+            if not pinched:
+                break
+            faces = {f for v in pinched for f in v.link_faces if f not in gone}
+            removed += len(faces)
+            bmesh.ops.delete(bm, geom=list(faces), context='FACES')
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+        else:
+            raise ValueError('Collar opening still pinched after 20 passes')
+        bm.verts.index_update()
+        skin = [bool(v[layer]) for v in bm.verts]
+        bm.verts.layers.int.remove(layer)
+        bm.to_mesh(mesh)
+    finally:
+        bm.free()
+    return removed, skin
 
 
 def _transfer_weights(armor, body, skin):
@@ -348,7 +539,8 @@ def conforming_neck(source, profile, destination):
         bpy.data.scenes.remove(scene)
 
 
-def run():
+def run(keep_fitted=None):
+    """Fit and export. keep_fitted: optional path that receives the stage before the collar rebuild (debugging)."""
     if not SOURCE.exists():
         raise FileNotFoundError(f'{SOURCE} is missing: download Meshy task 01a275cb-5d7d-7728-94b5-948e98301c0e '
                                 '(FBX + textures) into Tools/Blender/sources/company_worker/')
@@ -409,6 +601,17 @@ def run():
             bm.to_mesh(armor.data)
         finally:
             bm.free()
+        # Straighten and conform what is left (the generated head is gone: it would drag the nape with it), in metres.
+        head = next(o for o in before if o.type == 'MESH' and '_head' in o.name)
+        world = [v.co*100 for v in armor.data.vertices]
+        _straighten_torso(world)
+        tree = _surface_tree([body, head], 100)
+        back_slide = _slide_back(world, tree)
+        conform = _conform_yoke(armor.data, world, tree)
+        conform['back_slide_m'] = back_slide
+        for vertex, p in zip(armor.data.vertices, world):
+            vertex.co = p/100
+        conform['collar_pinch_faces_removed'], skin = _open_collar_pinches(armor.data, skin)
         capped = _transfer_weights(armor, body, skin)
         armor.parent = rig
         armor.matrix_world = Matrix.Identity(4)
@@ -426,6 +629,9 @@ def run():
             bpy.ops.export_scene.fbx(filepath=str(fitted), use_selection=True,
                 object_types={'ARMATURE', 'MESH'}, add_leaf_bones=False, bake_anim=False,
                 use_mesh_modifiers=False, mesh_smooth_type='OFF', path_mode='STRIP')
+            if keep_fitted:
+                Path(keep_fitted).parent.mkdir(parents=True, exist_ok=True)
+                Path(keep_fitted).write_bytes(fitted.read_bytes())
             config = json.loads((ROOT/'Tools/Blender/configs/leather_neck.json').read_text(encoding='utf-8-sig'))
             config.update(outfit_name=NAME, collar_cut_m=COLLAR_CUT_M, collar_cut_radius_m=COLLAR_CUT_RADIUS_M, collar_uv_origin=COLLAR_UV_ORIGIN,
                           collar_uv_span=COLLAR_UV_SPAN, concentric_collar_openings=True)
@@ -435,9 +641,94 @@ def run():
             report['with_conforming_sleeve_vertices'] = conforming_neck(finished, PROFILE, staged_final)
             FOLDER.mkdir(parents=True, exist_ok=True)
             os.replace(staged_final, OUTPUT)
-        return {'output': str(OUTPUT), 'source_vertices': source_vertices,
-                'decimated_vertices': decimated_vertices, 'skin_vertices': sum(skin),
-                'cloth_hand_capped': capped, 'chest_skin_faces_covered': covered, 'arms': arms, 'collar': report}
+        summary = {'output': str(OUTPUT), 'source_vertices': source_vertices,
+                   'decimated_vertices': decimated_vertices, 'skin_vertices': sum(skin),
+                   'cloth_hand_capped': capped, 'chest_skin_faces_covered': covered, 'arms': arms,
+                   'conform': conform, 'collar': report}
+    finally:
+        bpy.context.window.scene = previous
+        for obj in list(scene.objects):
+            bpy.data.objects.remove(obj, do_unlink=True)
+        bpy.data.scenes.remove(scene)
+    try:
+        summary['fit'] = measure()['summary']
+    except Exception as error:  # the FBX is already written: keep the report
+        summary['fit'] = {'error': str(error)}
+    return summary
+
+
+def _sharp_edges(cloth, degrees=45.):
+    """Edges folded past `degrees` around the shoulders and armpits (|x| .15-.42, above 1.30 m): creases the
+    regression guard for the torso fit (3 before it existed, 6 with it; a first version reached 27)."""
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(cloth.data)
+        bm.transform(cloth.matrix_world)
+        bm.normal_update()
+        count = 0
+        for edge in bm.edges:
+            if len(edge.link_faces) != 2:
+                continue
+            middle = (edge.verts[0].co+edge.verts[1].co)*50
+            if .15 < abs(middle.x) < .42 and middle.z > 1.30 and edge.calc_face_angle(0) > math.radians(degrees):
+                count += 1
+        return count
+    finally:
+        bm.free()
+
+
+def measure(path=None):
+    """Clearance of a fitted FBX against the canonical body + head, in metres (bind pose).
+
+    'bands': per 5 cm of height, [count, median, 90th percentile, max] for the back (y > .03) and the front
+    (y < -.03) of the torso (|x| < .20), the rebuilt collar left out. 'summary' holds the numbers the fit is judged
+    on; 'shirt_inside_body' counts only the strip the fit eases out (|x| < EASE_X[0], 1.05-1.47 m).
+    """
+    path = path or OUTPUT
+    previous = bpy.context.window.scene
+    scene = bpy.data.scenes.new('CompanyWorkerMeasure')
+    bpy.context.window.scene = scene
+    try:
+        bpy.ops.import_scene.fbx(filepath=str(CANONICAL))
+        reference = [o for o in scene.objects if o.type == 'MESH' and ('_body' in o.name or '_head' in o.name)]
+        before = set(scene.objects)
+        bpy.ops.import_scene.fbx(filepath=str(path))
+        cloth = next(o for o in scene.objects if o not in before and o.type == 'MESH')
+        for obj in scene.objects:
+            if obj.type == 'ARMATURE':
+                obj.data.pose_position = 'REST'
+        bpy.context.view_layer.update()
+        tree = _surface_tree(reference, 100)
+        points = [(cloth.matrix_world@v.co)*100 for v in cloth.data.vertices]
+        signed = np.array([_signed_clearance(tree, p)[0] for p in points])
+        xyz = np.array([p[:] for p in points])
+        x, y, z = np.abs(xyz[:, 0]), xyz[:, 1], xyz[:, 2]
+
+        def stats(mask):
+            values = signed[mask]
+            if not len(values):
+                return None
+            return [int(len(values)), round(float(np.median(values)), 4),
+                    round(float(np.percentile(values, 90)), 4), round(float(values.max()), 4)]
+
+        # The rebuilt collar, its lining and the neck sleeve sit on / inside the neck by design: not shirt fit.
+        collar = (z > 1.47) & (np.hypot(xyz[:, 0], y) < COLLAR_CUT_RADIUS_M+.005)
+        bands = {}
+        for low in np.arange(.95, 1.65, .05):
+            band = (z >= low) & (z < low+.05) & (x < .20) & ~collar
+            bands[f'{low:.2f}'] = {'back': stats(band & (y > .03)), 'front': stats(band & (y < -.03))}
+        torso = (z >= 1.) & (z < 1.6) & (x < .20) & ~collar
+        nape = (x < .06) & (y > .06) & (z > 1.45) & ~collar
+        shoulders = (x > .08) & (x < .20) & (z > 1.45) & (np.abs(y) < .06) & ~collar
+        # Above 1.47 the collar lining and the neck sleeve are inside / on the neck by design; under 1.05 the shirt
+        # hem hides the trousers' waistband; toward the shoulders nothing is eased out.
+        shirt = (z >= 1.05) & (z < 1.47) & (x < EASE_X[0])
+        summary = {'back': stats(torso & (y > .03)), 'front': stats(torso & (y < -.03)),
+                   'nape': stats(nape), 'shoulder_tops': stats(shoulders),
+                   'shirt_inside_body': int((shirt & (signed < 0)).sum()),
+                   'shirt_deepest_m': round(float(signed[shirt].min()), 4) if shirt.any() else None,
+                   'shoulder_sharp_edges': _sharp_edges(cloth)}
+        return {'vertices': len(points), 'summary': summary, 'bands': bands}
     finally:
         bpy.context.window.scene = previous
         for obj in list(scene.objects):

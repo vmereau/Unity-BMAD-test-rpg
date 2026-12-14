@@ -111,8 +111,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.35066777, y: 0.23073302, z: 0.54730815}
-  m_Center: {x: -0.00007216856, y: 0.012324588, z: 0.020223917}
+  m_Size: {x: 0.35066384, y: 0.2304584, z: 0.54730815}
+  m_Center: {x: -0.00007413476, y: 0.012187269, z: 0.020223917}
 --- !u!1 &6604592295828523565
 GameObject:
   m_ObjectHideFlags: 0

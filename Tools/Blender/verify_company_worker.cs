@@ -1,6 +1,7 @@
 // Unity MCP execute_code method body (spec-company-worker-clothes; copy of verify_company_grunt.cs for the worker clothes).
 // Runs in an isolated preview scene; does not modify prefabs, clips or materials.
 bool closeups = false;
+string prefix = "final"; // file prefix: change it to keep an earlier set for comparison ("refit" = spec-worker-clothes-fit-pass)
 bool bare = false;
 bool alternateHead = false;
 bool neutral = false;
@@ -114,7 +115,7 @@ for(int view=0;view<4;view++){
 camera.transform.position=target+offsets[view];camera.transform.LookAt(target);camera.Render();
 var old=RenderTexture.active;try{RenderTexture.active=rt;sheet.ReadPixels(new Rect(0,0,320,320),frame*320,(3-view)*320);}finally{RenderTexture.active=old;}
 }}
-sheet.Apply();System.IO.File.WriteAllBytes(folder+(closeups ? "/final_neck_" : "/final_full_")+System.IO.Path.GetFileNameWithoutExtension(clipPath)+".png",sheet.EncodeToPNG());
+sheet.Apply();System.IO.File.WriteAllBytes(folder+"/"+prefix+(closeups ? "_neck_" : "_full_")+System.IO.Path.GetFileNameWithoutExtension(clipPath)+".png",sheet.EncodeToPNG());
 }finally{UnityEngine.Object.DestroyImmediate(sheet);}
 }finally{graph.Destroy();}
 }return folder;

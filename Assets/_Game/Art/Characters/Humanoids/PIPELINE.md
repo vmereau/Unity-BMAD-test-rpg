@@ -165,6 +165,27 @@ What differs from the grunt fit:
 - **Open neckline.** The chest slit's skin-textured faces are remapped to a linen patch, the collar cut is higher and
   narrower than the leather default (1.53 m, r 0.095), the head cut is a narrow cylinder about y 0.03 (r 0.11) so the
   shoulder tops survive, then the ear / back-of-skull remnants above 1.63 m are deleted.
+- **Torso fit (spec-worker-clothes-fit-pass).** The source stands hunched and leans back from the waist: unfitted, its
+  chest was 0.5–1.4 cm inside the canonical body, its back 3–4.6 cm off it, and the cloth behind the neck rose 9–16 cm
+  above the shoulder line (a hump at the nape, a bulky back in profile). After the head cut, three moves in metres:
+  `_straighten_torso` shears the torso forward above the belt (`LEAN_*`, 1.75 cm at the chest, 2.5 cm at the shoulders;
+  the sleeves already get 3 cm from `SLEEVE_FORWARD_Y`), `_slide_back` slides the back panel forward by one smooth
+  amount per height (one pass, aimed at a `BACK_CLEARANCE` 1.3 cm median on the mid strip; the back of the belt moves
+  with it), `_conform_yoke` pulls the nape and shoulder tops down to the body (`YOKE_*`, smoothed displacement) and
+  eases cloth near the midline, under the collar, out of the body. Result (`measure()`, rebuilt collar left out): back
+  clearance median 3.7 → 1.4 cm and 90th percentile 4.8 → 2.5 cm, cloth behind the neck 5.3 → 1.2 cm (max 6.6 → 2.0),
+  chest 0.3 → 0.8 cm. What did not work:
+  - Conforming the **whole back** by nearest-surface distance printed the body's shape (spine, shoulder blades) into
+    the cloth and crushed the belt: only the yoke is conformed, the rest moves as a block per height.
+  - The yoke reaching far along the sleeves (`YOKE_X` to 0.40) pulled the shoulder below the sleeve cap and left a
+    ledge at the armhole, visible as a crease when the arm drops; `(.10, .26)` keeps it a soft seam.
+  - A hard, unsmoothed push of every vertex found inside the body creased the front of the shoulders: easing out is
+    smoothed and kept near the midline (`EASE_X`); only the few vertices the smoothed passes leave inside there (24)
+    get a last direct push. The body is hidden under the shirt, so cloth inside it elsewhere does not show.
+  - Moving the cloth moves the collar cut: `prepare_armor_neck` stopped on "Exterior neck opening is branched" (a
+    vertex where the opening touches itself). `_open_collar_pinches` simulates the cut and opens such points first.
+  `measure()` also counts sharp folds around the shoulders (`shoulder_sharp_edges`, 3 before the torso fit, 6 after):
+  check it, and a grey render of the back and shoulders, before trusting clearance numbers alone.
 - **Join drops UVs on a layer-name mismatch.** The conforming neck sleeve copied from the canonical head came out with
   every UV at (0, 0) (a flat pink band) until its UV layer was renamed to the garment's before `join()`. Check
   for (0, 0)-UV faces after any join of meshes from different sources.
