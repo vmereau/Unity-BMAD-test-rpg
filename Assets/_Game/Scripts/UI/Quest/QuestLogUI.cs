@@ -18,6 +18,9 @@ namespace Game.UI
         [SerializeField] private QuestListPanelUI _listPanel;
         [SerializeField] private QuestInfoPanelUI _infoPanel;
 
+        /// <summary>Every quest the journal lists (read by the playtest note recorder).</summary>
+        public IReadOnlyList<QuestSO> AllQuests => _allQuests;
+
         [Header("Event Channels (optional — for live refresh)")]
         [SerializeField] private GameEventSO_Quest _onQuestStarted;
         [SerializeField] private GameEventSO_Quest _onQuestCompleted;

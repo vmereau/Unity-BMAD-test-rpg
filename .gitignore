@@ -68,3 +68,7 @@ Tools/Blender/sources/base_hero_v2/
 
 # Python bytecode caches (Blender build scripts)
 __pycache__/
+
+# Playtest voice notes (F8 in game, PlaytestNoteRecorder) — triaged into docs/Playtest/
+/PlaytestSessions
+/Tools/Playtest/.venv

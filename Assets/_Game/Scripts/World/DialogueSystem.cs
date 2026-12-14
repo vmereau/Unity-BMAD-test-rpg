@@ -45,6 +45,9 @@ namespace Game.World
 
         public bool IsOpen { get; private set; }
 
+        /// <summary>The NPC speaking in the open dialogue; null when closed (read by the playtest note recorder).</summary>
+        public string CurrentNpcName => IsOpen ? _currentNPCName : null;
+
         private TextDialogueNode _openingLineNode; // runtime node for NPCDialogueRequestData.forcedLine + forcedStartNode
 
         /// <summary>True while the Give window of a category choice is open over the dialogue (DialogueUI ignores input).</summary>

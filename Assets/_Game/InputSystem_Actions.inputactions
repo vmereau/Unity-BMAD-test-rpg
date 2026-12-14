@@ -267,6 +267,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "PlaytestNote",
+                    "type": "Button",
+                    "id": "9a7e0801-9a7e-48a7-88a7-9a7e08019a7e",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Execute",
                     "type": "Button",
                     "id": "e4ec0701-e4ec-47e4-87e4-e4ec0701e4ec",
@@ -857,6 +866,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "ToggleStealthDebug",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9a7e0802-9a7e-48a7-88a7-9a7e08029a7e",
+                    "path": "<Keyboard>/f8",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "PlaytestNote",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
