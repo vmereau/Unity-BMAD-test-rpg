@@ -78,6 +78,12 @@ context:
 - Builder logs vertex / bone counts and passes bind-space, neck-UV and extent checks.
 - Play from Core: player dressed at start; unequip / re-equip / drop / pick up; a laborer dressed, the guards unchanged. Four-sided pose captures (`verify_company_grunt.cs` pattern, `forceMatrixRecalculationPerRender`).
 
+## Accepted Limits
+
+- 2026-12-14: in deep bends (dodge roll, overhead attack) thin gaps open between the stand collar and the neck
+  (idle / walk / run clean). Accepted by the user as a prototype limit, like the grunt's collar edge (AC1 "no neck
+  hole" waived for these poses).
+
 ## Suggested Review Order
 
 **Wearing the clothes at a new game**

@@ -176,7 +176,7 @@ toast. Loads keep the saved equipment, so a save made bare stays bare. Laborers 
 and gangs are not dressed by it.
 
 Known limits: in deep bends (dodge roll, overhead attack) thin slivers open between the stand collar and the neck,
-like the grunt's collar edge; idle and walk read clean. The 2K maps were downsampled from Meshy's 4K
+like the grunt's collar edge; idle and walk read clean (accepted as a prototype limit, 2026-12-14). The 2K maps were downsampled from Meshy's 4K
 (`fit_company_worker.export_textures`).
 
 Preview gotcha: after sampling an animation in an isolated edit-mode scene, set
