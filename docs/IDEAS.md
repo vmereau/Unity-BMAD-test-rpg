@@ -108,6 +108,14 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   within `ART_DIRECTION.md` (magic is rare and physical, no glowing particle effects), and whether it frees the
   hand that holds a torch.
 
+## UI / UX
+
+### Hint that new items are waiting in the inventory
+- **Date:** 2026-12-14 · **Status:** brut
+- **Idea:** the inventory rows show a "new" badge until looked at (spec-inventory-new-item-badge); nothing outside the
+  list says so. A torch mark on the "Inventory" tab word (or a small HUD cue) while any item is new.
+- **To explore:** HUD cue vs tab word only; does it clear on opening the tab or only once every row is seen.
+
 ## Archived
 
 ### Vol à la tire (pickpocket) sur les NPC

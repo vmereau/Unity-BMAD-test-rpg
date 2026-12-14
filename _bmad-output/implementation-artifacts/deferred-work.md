@@ -2584,3 +2584,15 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   is open leaves stale "Slot N / holding" labels (the assignment itself is right).
 - **Context menu at 200 % text** — rows have a fixed 42 px height and the menu group has no `_growHeight`: check the
   look in Play at 200 % and widen / grow rows if labels shrink.
+
+## Deferred from: spec-inventory-new-item-badge (2026-12-14)
+
+- **`GoldLootTests.SuccessfulContainerTakeCreditsAndEmitsSourceItemNotification` fails** (pre-existing, not from this
+  spec): `ContainerUI.TakeItems` now requires `IsOpen`, and the test calls `TakeItem(0)` without opening the screen
+  (gold stays 10, expected 11). Open the UI in the test or drop the gate for direct calls.
+- **`LakeShoreTests` (Inlet / Shore) fail** in the full EditMode run — unrelated terrain tests, seen while verifying.
+- **Own items come back "new"** (by the spec's rule, every acquisition marks): an item put in a chest and taken back,
+  or sold and bought back, shows the badge again. If it annoys in play, use `ReturnItem` for items the player put there
+  (would need a per-container record of what the player stored).
+- **A still-new item consumed then given back** (crafting `Refund`, dialogue give-back when the NPC refuses) loses its
+  mark: the last unit leaving drops it, and `ReturnItem` doesn't restore it. Rare failure paths.
