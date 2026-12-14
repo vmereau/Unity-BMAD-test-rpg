@@ -287,6 +287,18 @@ can otherwise retain stale skin matrices even while bone transforms and baked me
 an apparently motionless sleeve is not proof of incorrect weights. Preview samples are finite,
 not a guarantee for every possible pose or external head/rig.
 
+## Company worker clothes
+
+Run `runpy.run_path(root + "Tools/Blender/fit_company_worker.py")["run"]()` in connected Blender (and
+`["export_textures"]()` once to write the 2K base colour / normal maps from the 4K source), then
+`Game.Editor.Characters.CompanyWorkerClothesBuilder.Build()` through Unity MCP. The raw Meshy download (FBX + 4K maps)
+lives in `Tools/Blender/sources/company_worker/`, gitignored like `sources/base_hero_v2/`: keep a local copy, a lost
+source means a new 30-credit generation. Same chain as the grunt above, plus: texture-saturation hand-skin detection
+pinned to Hand, a capped cloth Hand weight and tapered cuffs at the wrist, a linen remap of the chest slit, a narrow
+head cut, and the neck sleeve's UV layer renamed before the join (else its UVs collapse to (0, 0)). Details:
+`Assets/_Game/Art/Characters/Humanoids/PIPELINE.md` → *Company worker clothes*.
+`verify_company_worker.cs` is the same preview body as `verify_company_grunt.cs` (output `Temp/CompanyWorkerAudit`).
+
 ## Base hero v2 body
 
 `fit_base_body.py` + `configs/base_body_v2.json` rebuild the player / NPC body from the raw Meshy download in

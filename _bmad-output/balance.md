@@ -77,6 +77,7 @@ town guard early should be a mistake, as in Gothic.
 | Big Sword | 30 | STR |
 | Flamberge | 40 | STR |
 | Hunting Bow | 12 | DEX |
+| Company Work Clothes (player at new game; laborers wear it for looks only, NPC damage ignores worn armor) | 3 | — |
 | Company Grunt armor | 8 | — |
 | Test Helmet / Test Armor | 5 / 15 | — |
 

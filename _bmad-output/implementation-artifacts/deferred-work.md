@@ -2610,3 +2610,14 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   also changed `TabBar.prefab` (a tab word 87 → 84 px wide, mirrored in `UICanvas`), added `_hubCard: {fileID: 0}` to
   `GiveItemUI`'s `DetailCardFollowerUI`, and rewrote `BarlowCondensed-SemiBold SDF.asset` (dynamic atlas). Reverted
   here; the next deliberate rebuild should take or explain them.
+
+## From spec-company-worker-clothes (2026-12-14)
+
+- `CompanyGruntArmorBuilder.Build()` copies `defense` (15) and prices from `Armor_TestArmor` onto `Armor_CompanyGrunt`,
+  whose asset now says 8: re-running *Build Company Armor* would silently reset the grunt armor to 15. Give the grunt
+  its own constant like the worker builder does.
+- No test pins the new-game gate order in `SaveSystem.HandleRegionLoaded` (`ApplyNewGameOrigin` →
+  `ApplyNewGameEquipment` → `BuildSaveData`): swapping the last two would make Restart drop the starting clothes.
+- NPC damage (`EntityHealth`) ignores worn armor (`Entity.Defense` + shield only): grunt and worker clothes are cosmetic
+  on NPCs.
+

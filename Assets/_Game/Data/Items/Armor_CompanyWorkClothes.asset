@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de73bc04aa74f70428f8f5bfc8180de1, type: 3}
+  m_Name: Armor_CompanyWorkClothes
+  m_EditorClassIdentifier: Game::Game.Inventory.ArmorSO
+  itemId: 46653ddc39dd4448980bb859b0121423
+  itemName: Company Work Clothes
+  description: The undyed linen shirt, wool trousers and ankle boots the Company hands every worker it ships in. They keep off the wind, and little else.
+  icon: {fileID: 21300000, guid: 82700b6d5a67cd945b23feed598480c7, type: 3}
+  maxStacks: 1
+  worldItemPrefab: {fileID: 561369632707499980, guid: 31f2c29b8a91b474196b6532b3da62a1, type: 3}
+  buyValue: 10
+  sellValue: 5
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 0
+  equipVisualPrefab: {fileID: 6857013960523027166, guid: 94295382f0d2d2e4185428d1f89e10f8, type: 3}
+  strengthBonus: 0
+  dexterityBonus: 0
+  enduranceBonus: 0
+  intelligenceBonus: 0
+  defense:
+    slash: 3
+    blunt: 3
+    pierce: 3
+  offhandArmPose: 0
+  slot: 2

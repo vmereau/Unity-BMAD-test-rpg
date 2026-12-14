@@ -20,6 +20,8 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   `_originCatalog` (`Data/Origins/OriginCatalog`, unknown / none → Wretch) and calls `PlayerSaveAdapter.ApplyOrigin`
   (`PlayerStats.AddBaseStat`, `PlayerSkills.GrantSkillSilently`, `WorldFact_Origin_<Id>` + `_hadBelongingsFact`) **before**
   `BuildSaveData` — so Restart keeps it. This one gate covers menu New Game, Play in Core, failed menu loads and dev skips.
+  Right after, `PlayerSaveAdapter.ApplyNewGameEquipment()` wears `_newGameEquipment` (Player prefab: the Company work
+  clothes) through `EquipmentSystem.RestoreEquipped` — no inventory add, no toast, never over an occupied slot.
 - `SaveSystem.BlockSaving(owner)` / `UnblockSaving(owner)` (static, reset on play): `CanSave` refuses ("Can't save right
   now") while any owner holds a block — for region-scene story sequences that can't be saved mid-way (`ArrivalSequence`).
   Loading stays allowed; the owner must unblock from `OnDisable` too.

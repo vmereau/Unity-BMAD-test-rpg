@@ -18,7 +18,53 @@ namespace Game.Editor.Characters
 
         public static string Build()
         {
-            string model = Folder + "CompanyGrunt_Fitted.fbx";
+            var mesh = BakeOutfit(Folder + "CompanyGrunt_Fitted.fbx", "CompanyGrunt_baked", Folder + "CompanyGrunt_baked.asset",
+                out var names, out var target);
+
+            string materialPath = Folder + "M_CompanyGrunt.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
+            if (material == null) { material = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(material,materialPath); }
+            var normalImporter = (TextureImporter)AssetImporter.GetAtPath(Folder + TextureStem + "_normal.png");
+            normalImporter.textureType = TextureImporterType.NormalMap;
+            normalImporter.SaveAndReimport();
+            material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + TextureStem + ".png"));
+            material.SetColor("_BaseColor", Color.white);
+            material.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + TextureStem + "_normal.png"));
+            material.SetFloat("_BumpScale", .65f);
+            material.EnableKeyword("_NORMALMAP");
+            material.SetFloat("_Metallic", 0);
+            material.SetFloat("_Smoothness", .15f);
+            EditorUtility.SetDirty(material);
+            var leather = AssetDatabase.LoadAssetAtPath<ArmorSO>("Assets/_Game/Data/Items/Armor_TestArmor.asset");
+            var visual = SaveVisual(leather, mesh, material, names, target.rootBone.name, "CompanyGruntArmor_Visual", VisualPath);
+            var item = AssetDatabase.LoadAssetAtPath<ArmorSO>(ItemPath);
+            if (item == null) { item = ScriptableObject.CreateInstance<ArmorSO>(); AssetDatabase.CreateAsset(item, ItemPath); }
+            item.itemName = "Company Guard Armor";
+            item.description = "An issued leather breastpiece over a charcoal padded jack, marked with the Company's barred passage. Faded ochre shoulders identify its wearer at every gate.";
+            item.maxStacks = 1;
+            item.slot = EquipmentSlot.Armor;
+            item.defense = leather.defense;
+            item.enduranceBonus = leather.enduranceBonus;
+            item.buyValue = leather.buyValue;
+            item.sellValue = leather.sellValue;
+            item.equipVisualPrefab = visual;
+            item.icon = CropIcon(Folder + "grunt armor.png", Folder + "CompanyGrunt_Icon.png", .405f, .405f, .20f, .43f);
+            item.worldItemPrefab = SaveWorld(leather, item, mesh, material, "CompanyGruntArmor_World", "Folded Company Jack",
+                WorldPath, Folder + "CompanyGrunt_Pickup.asset");
+            EditorUtility.SetDirty(item);
+            AssetDatabase.SaveAssets();
+            Game.Editor.Save.ItemCatalogAutoSync.SyncItemCatalog();
+            return $"Built Company armor: {mesh.vertexCount} vertices, {mesh.bindposes.Length} v2 bones (v2 hands grafted). Leather-equivalent provisional stats/prices.";
+        }
+
+        /// <summary>
+        /// Imports a fitted canonical-rig outfit FBX, bakes it into the base body's mesh space, validates bind space,
+        /// neck UVs, extents and shading frames, grafts the v2 hands and saves the mesh at <paramref name="bakedPath"/>.
+        /// Shared by the Company outfits (grunt armor, worker clothes). <paramref name="names"/> = v2 bone names.
+        /// </summary>
+        internal static Mesh BakeOutfit(string model, string bakedName, string bakedPath, out string[] names,
+            out SkinnedMeshRenderer target)
+        {
             AssetDatabase.ImportAsset(model, ImportAssetOptions.ForceUpdate);
             var importer = (ModelImporter)AssetImporter.GetAtPath(model);
             importer.globalScale = 100;
@@ -28,13 +74,13 @@ namespace Game.Editor.Characters
             importer.importNormals = ModelImporterNormals.Calculate;
             importer.importTangents = ModelImporterTangents.CalculateMikk;
             importer.SaveAndReimport();
-            var target = AssetDatabase.LoadAssetAtPath<GameObject>(
+            target = AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/_Game/Art/Characters/Humanoids/models/test base hero/rigged test hero with textures.fbx")
                 .GetComponentInChildren<SkinnedMeshRenderer>();
             var source = AssetDatabase.LoadAssetAtPath<GameObject>(model).GetComponentInChildren<SkinnedMeshRenderer>();
-            var mesh = SkinnedMeshBaker.Bake(source, target, null, "CompanyGrunt_baked", out string error);
+            var mesh = SkinnedMeshBaker.Bake(source, target, null, bakedName, out string error);
             if (mesh == null) throw new InvalidOperationException(error);
-            var names = Array.ConvertAll(target.bones, b => b.name);
+            names = Array.ConvertAll(target.bones, b => b.name);
             var report = SkinnedNeckValidator.ValidateBindSpace(mesh, names, target.sharedMesh, names);
             if (!report.IsValid) { UnityEngine.Object.DestroyImmediate(mesh); throw new InvalidOperationException(string.Join("; ", report.Errors)); }
             // Calculate at canonical scale before UV repair duplicates corners;
@@ -69,76 +115,55 @@ namespace Game.Editor.Characters
                 UnityEngine.Object.DestroyImmediate(mesh);
                 throw;
             }
-            mesh = SkinnedMeshBaker.SaveMesh(mesh, Folder + "CompanyGrunt_baked.asset");
+            return SkinnedMeshBaker.SaveMesh(mesh, bakedPath);
+        }
 
-            string materialPath = Folder + "M_CompanyGrunt.mat";
-            var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
-            if (material == null) { material = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(material,materialPath); }
-            var normalImporter = (TextureImporter)AssetImporter.GetAtPath(Folder + TextureStem + "_normal.png");
-            normalImporter.textureType = TextureImporterType.NormalMap;
-            normalImporter.SaveAndReimport();
-            material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + TextureStem + ".png"));
-            material.SetColor("_BaseColor", Color.white);
-            material.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + TextureStem + "_normal.png"));
-            material.SetFloat("_BumpScale", .65f);
-            material.EnableKeyword("_NORMALMAP");
-            material.SetFloat("_Metallic", 0);
-            material.SetFloat("_Smoothness", .15f);
-            EditorUtility.SetDirty(material);
-            var leather = AssetDatabase.LoadAssetAtPath<ArmorSO>("Assets/_Game/Data/Items/Armor_TestArmor.asset");
-            GameObject visual;
+        /// <summary>Saves an outfit visual prefab cloned from the leather armor's (skinned body part, outfit + hand materials).</summary>
+        internal static GameObject SaveVisual(ArmorSO leather, Mesh mesh, Material material, string[] names, string rootBone,
+            string name, string path)
+        {
             var template = UnityEngine.Object.Instantiate(leather.equipVisualPrefab);
             try
             {
-                template.name = "CompanyGruntArmor_Visual";
+                template.name = name;
                 var renderer = template.GetComponent<SkinnedMeshRenderer>();
                 renderer.sharedMesh = mesh;
                 renderer.sharedMaterials = new[] { material, OutfitHandGraft.HandMaterial };
-                template.GetComponent<SkinnedBodyPart>().EditorSetup(renderer,names,target.rootBone.name);
+                template.GetComponent<SkinnedBodyPart>().EditorSetup(renderer,names,rootBone);
                 // The leather template carries conservative root-space bounds.
                 // Setting localBounds on an intentionally skeleton-less SMR
                 // asks Unity to evaluate absent bones and logs a bind error.
-                visual = PrefabUtility.SaveAsPrefabAsset(template,VisualPath);
+                return PrefabUtility.SaveAsPrefabAsset(template,path);
             }
             finally { UnityEngine.Object.DestroyImmediate(template); }
-            var item = AssetDatabase.LoadAssetAtPath<ArmorSO>(ItemPath);
-            if (item == null) { item = ScriptableObject.CreateInstance<ArmorSO>(); AssetDatabase.CreateAsset(item, ItemPath); }
-            item.itemName = "Company Guard Armor";
-            item.description = "An issued leather breastpiece over a charcoal padded jack, marked with the Company's barred passage. Faded ochre shoulders identify its wearer at every gate.";
-            item.maxStacks = 1;
-            item.slot = EquipmentSlot.Armor;
-            item.defense = leather.defense;
-            item.enduranceBonus = leather.enduranceBonus;
-            item.buyValue = leather.buyValue;
-            item.sellValue = leather.sellValue;
-            item.equipVisualPrefab = visual;
-            item.icon = MakeIcon();
+        }
+
+        /// <summary>Saves a world pickup cloned from the leather armor's, showing the outfit's own textured torso.</summary>
+        internal static GameObject SaveWorld(ArmorSO leather, ArmorSO item, Mesh mesh, Material material, string name,
+            string garmentName, string path, string pickupMeshPath)
+        {
             var world = UnityEngine.Object.Instantiate(leather.worldItemPrefab);
             try
             {
-                world.name = "CompanyGruntArmor_World";
+                world.name = name;
                 world.GetComponent<ItemPickup>().Configure(item);
                 // Keep the known pickup components, but use this outfit's actual
                 // textured torso rather than applying its atlas to leather UVs.
                 foreach (var renderer in world.GetComponentsInChildren<Renderer>()) UnityEngine.Object.DestroyImmediate(renderer.gameObject);
-                var garment = new GameObject("Folded Company Jack");
+                var garment = new GameObject(garmentName);
                 garment.transform.SetParent(world.transform,false);
                 garment.transform.localRotation = Quaternion.Euler(90,0,0);
                 garment.transform.localScale = Vector3.one*.65f;
-                garment.AddComponent<MeshFilter>().sharedMesh = MakePickupMesh(mesh);
+                garment.AddComponent<MeshFilter>().sharedMesh = MakePickupMesh(mesh, pickupMeshPath);
                 garment.AddComponent<MeshRenderer>().sharedMaterial = material;
                 foreach (var collider in world.GetComponents<Collider>()) UnityEngine.Object.DestroyImmediate(collider);
                 var bounds = garment.GetComponent<Renderer>().bounds;
                 var box = world.AddComponent<BoxCollider>();
                 box.center = bounds.center-world.transform.position;
                 box.size = bounds.size;
-                item.worldItemPrefab = PrefabUtility.SaveAsPrefabAsset(world,WorldPath);
+                return PrefabUtility.SaveAsPrefabAsset(world,path);
             }
             finally { UnityEngine.Object.DestroyImmediate(world); }
-            EditorUtility.SetDirty(item);
-            AssetDatabase.SaveAssets();
-            Game.Editor.Save.ItemCatalogAutoSync.SyncItemCatalog();
-            return $"Built Company armor: {mesh.vertexCount} vertices, {mesh.bindposes.Length} v2 bones (v2 hands grafted). Leather-equivalent provisional stats/prices.";
         }
 
         private static void ValidateShadingFrames(Mesh mesh)
@@ -188,7 +213,7 @@ namespace Game.Editor.Characters
 
         private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
 
-        private static Mesh MakePickupMesh(Mesh source)
+        private static Mesh MakePickupMesh(Mesh source, string path)
         {
             var vertices = source.vertices;
             var triangles = source.triangles;
@@ -221,24 +246,24 @@ namespace Game.Editor.Characters
                 }
                 kept[i]=mapped;
             }
-            var mesh = new Mesh { name="CompanyGrunt_Pickup",indexFormat=source.indexFormat };
+            var mesh = new Mesh { name=Path.GetFileNameWithoutExtension(path),indexFormat=source.indexFormat };
             mesh.SetVertices(positions); mesh.SetNormals(normals); mesh.SetTangents(tangents); mesh.SetUVs(0,uvs);
             mesh.triangles=kept.ToArray();
             MeshUtility.Optimize(mesh);
             mesh.RecalculateBounds();
-            return SkinnedMeshBaker.SaveMesh(mesh,Folder+"CompanyGrunt_Pickup.asset");
+            return SkinnedMeshBaker.SaveMesh(mesh,path);
         }
 
-        private static Sprite MakeIcon()
+        /// <summary>Crops an icon from a concept image (normalized rect, origin bottom-left) and imports it as a sprite.</summary>
+        internal static Sprite CropIcon(string concept, string path, float nx, float ny, float nw, float nh)
         {
-            string path = Folder + "CompanyGrunt_Icon.png";
             var texture = new Texture2D(2,2);
             try
             {
-                ImageConversion.LoadImage(texture,File.ReadAllBytes(Folder + "grunt armor.png"));
-                // Torso crop from the supplied 1380x768 concept; normalized for reproducibility.
-                int x = Mathf.RoundToInt(texture.width*.405f), y = Mathf.RoundToInt(texture.height*.405f);
-                int w = Mathf.RoundToInt(texture.width*.20f), h = Mathf.RoundToInt(texture.height*.43f);
+                ImageConversion.LoadImage(texture,File.ReadAllBytes(concept));
+                // Normalized crop of the supplied concept, for reproducibility.
+                int x = Mathf.RoundToInt(texture.width*nx), y = Mathf.RoundToInt(texture.height*ny);
+                int w = Mathf.RoundToInt(texture.width*nw), h = Mathf.RoundToInt(texture.height*nh);
                 var crop = new Texture2D(w,h);
                 try { crop.SetPixels(texture.GetPixels(x,y,w,h)); crop.Apply(); File.WriteAllBytes(path,crop.EncodeToPNG()); }
                 finally { UnityEngine.Object.DestroyImmediate(crop); }

@@ -73,7 +73,8 @@ MonoBehaviour:
   _relationshipConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
-  _startingEquipment: []
+  _startingEquipment:
+  - {fileID: 11400000, guid: c0014f3752cdfd644a65300fd1bae37d, type: 2}
   _xpOnKnockout: 25
   _canBeExecuted: 1
   _finisherStanceMultiplier: 1.5

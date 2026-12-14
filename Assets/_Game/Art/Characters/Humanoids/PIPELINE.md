@@ -1,7 +1,7 @@
 # Character Pipeline — Meshy → Mixamo → Unity, player body, NPC model, neck split
 
 > Read when importing a Meshy character model, swapping the player body, editing the NPC model prefab, the
-> head / body split and neck interface, or the Company grunt armor. Prompt templates: `CLAUDE.md` (this folder);
+> head / body split and neck interface, or the Company grunt armor / worker clothes. Prompt templates: `CLAUDE.md` (this folder);
 > NPC faces and skin tones: `HEADS_SKIN.md`.
 
 ---
@@ -147,6 +147,37 @@ rebuilds tangents after UV repair and validates finite usable frames and
 area-weighted agreement with triangle faces before saving. The pickup copies these
 corrected frames. Do not compensate with brighter textures or scene lighting, or
 apply this repair to the head's deliberately matched seam normals.
+
+## Company worker clothes (spec-company-worker-clothes)
+
+The starting outfit worn by the player (every origin) and the neutral laborers. Same chain as the grunt:
+Meshy image-to-3D of `models/Company/Worker clothes/worker clothes front.png` (meshy-7.1 + meshy-7, 4K, PBR; raw
+download kept out of git in `Tools/Blender/sources/company_worker/`), `Tools/Blender/fit_company_worker.py` →
+`CompanyWorker_Fitted.fbx`, then `Game.Editor.Characters.CompanyWorkerClothesBuilder.Build()`
+(`Tools/Characters/Build Company Worker Clothes`) → `Data/Items/Armor_CompanyWorkClothes.asset` (defense 3, buy 10 /
+sell 5), `CompanyWorkerClothes_Visual` / `_World` prefabs, baked mesh, material, icon. The builder reuses the grunt
+builder's helpers (`BakeOutfit`, `SaveVisual`, `SaveWorld`, `CropIcon`).
+
+What differs from the grunt fit:
+- **Bare hands under long sleeves.** Hand skin is found by texture saturation (`SKIN_SATURATION`, neighbour-majority
+  smoothed) and pinned 100 % to Hand; cloth past the wrist keeps at most 30 % Hand (rest ForeArm) and the cuff is
+  tapered, so the `OutfitHandGraft` cut at |x| 0.70 lands on skin and the cuff doesn't stretch with the wrist.
+- **Open neckline.** The chest slit's skin-textured faces are remapped to a linen patch, the collar cut is higher and
+  narrower than the leather default (1.53 m, r 0.095), the head cut is a narrow cylinder about y 0.03 (r 0.11) so the
+  shoulder tops survive, then the ear / back-of-skull remnants above 1.63 m are deleted.
+- **Join drops UVs on a layer-name mismatch.** The conforming neck sleeve copied from the canonical head came out with
+  every UV at (0, 0) (a flat pink band) until its UV layer was renamed to the garment's before `join()`. Check
+  for (0, 0)-UV faces after any join of meshes from different sources.
+
+Wearing: `PlayerSaveAdapter._newGameEquipment` (Player prefab) is put on by `ApplyNewGameEquipment()` through
+`EquipmentSystem.RestoreEquipped` in the new-game gate (`SaveSystem`, before the Restart snapshot): no inventory add, no
+toast. Loads keep the saved equipment, so a save made bare stays bare. Laborers get it from `NPCEntity._startingEquipment`
+(BarnWorker, BeatenWorker, FieldHand, KitchenHand, QuarryWorker, TentMate, TimberBoss); guards, trades, Company staff
+and gangs are not dressed by it.
+
+Known limits: in deep bends (dodge roll, overhead attack) thin slivers open between the stand collar and the neck,
+like the grunt's collar edge; idle and walk read clean. The 2K maps were downsampled from Meshy's 4K
+(`fit_company_worker.export_textures`).
 
 Preview gotcha: after sampling an animation in an isolated edit-mode scene, set
 `SkinnedMeshRenderer.forceMatrixRecalculationPerRender = true` on every renderer before rendering.

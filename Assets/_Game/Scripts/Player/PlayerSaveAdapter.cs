@@ -39,6 +39,11 @@ namespace Game.Player
         [SerializeField] private StatusEffectHost _statusEffects;
         [SerializeField] private PlayerStance _stance;
 
+        [Header("New game")]
+        [Tooltip("Worn from the start of every new game, whatever the origin (spec-company-worker-clothes): equipped " +
+                 "through the save path, never added to the inventory. Never applied on a load.")]
+        [SerializeField] private List<EquipableItemSO> _newGameEquipment = new List<EquipableItemSO>();
+
         private void Awake()
         {
             Fallback(ref _stats);
@@ -211,6 +216,58 @@ namespace Game.Player
                 }
             }
             GameLog.Info(TAG, $"Origin applied: {origin.displayName}");
+        }
+
+        /// <summary>
+        /// New-game boot only (called by SaveSystem before the new-game snapshot, so Restart keeps it): puts
+        /// <c>_newGameEquipment</c> on through <see cref="EquipmentSystem.RestoreEquipped"/> — no inventory add, no toast,
+        /// no "new" mark; visuals and stat bonuses refresh. Null, unwearable or slot-taken entries are skipped with a warning.
+        /// Returns the number of items worn.
+        /// </summary>
+        public int ApplyNewGameEquipment()
+        {
+            if (_newGameEquipment == null || _newGameEquipment.Count == 0)
+            {
+                GameLog.Warn(TAG, "ApplyNewGameEquipment: no new-game equipment assigned — the game starts bare");
+                return 0;
+            }
+            if (_equipment == null)
+            {
+                GameLog.Warn(TAG, "ApplyNewGameEquipment: no EquipmentSystem — the starting clothes are not worn");
+                return 0;
+            }
+            var equipped = new Dictionary<EquipmentSlot, ItemSO>();
+            foreach (var pair in _equipment.Equipped) equipped[pair.Key] = pair.Value;
+            int worn = 0;
+            foreach (var item in _newGameEquipment)
+            {
+                if (item == null)
+                {
+                    GameLog.Warn(TAG, "ApplyNewGameEquipment: empty new-game equipment entry — skipped");
+                    continue;
+                }
+                if (!EquipmentRules.TryGetTargetSlot(item, equipped, out EquipmentSlot slot))
+                {
+                    GameLog.Warn(TAG, $"ApplyNewGameEquipment: {item.itemName} cannot be worn — skipped");
+                    continue;
+                }
+                // RestoreEquipped does not hand a replaced item back to the inventory: never overwrite one.
+                if (equipped.TryGetValue(slot, out var current) && current != null)
+                {
+                    GameLog.Warn(TAG, $"ApplyNewGameEquipment: {slot} already holds {current.itemName} — {item.itemName} skipped");
+                    continue;
+                }
+                // Nor push out the other hand's item (a two-hander next to a shield): it would land in the inventory.
+                if (EquipmentRules.TryGetConflictingSlot(item, equipped, out EquipmentSlot conflict))
+                {
+                    GameLog.Warn(TAG, $"ApplyNewGameEquipment: {item.itemName} conflicts with {conflict} — skipped");
+                    continue;
+                }
+                equipped[slot] = item;
+                worn++;
+            }
+            if (worn > 0) _equipment.RestoreEquipped(equipped);
+            return worn;
         }
 
         private static List<(int slot, int invIndex, ItemSO item)> ResolveActionBar(List<ActionBarSlotSaveData> saved, ItemCatalogSO catalog)

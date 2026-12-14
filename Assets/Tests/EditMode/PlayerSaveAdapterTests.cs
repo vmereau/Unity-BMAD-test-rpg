@@ -292,5 +292,68 @@ namespace Tests.EditMode
             p.State.SetDead(false);
             Assert.IsFalse(p.State.IsDead);
         }
+
+        // ── New-game equipment (spec-company-worker-clothes) ──────────────────────
+
+        private ArmorSO Clothes(string id = "work_clothes", int defense = 3)
+        {
+            var armor = SO<ArmorSO>();
+            armor.itemName = armor.name = id;
+            armor.itemId = id;
+            armor.maxStacks = 1;
+            armor.slot = EquipmentSlot.Armor;
+            armor.defense = DamageDefense.Uniform(defense);
+            return armor;
+        }
+
+        [Test]
+        public void ApplyNewGameEquipment_WearsItem_WithoutTouchingInventory()
+        {
+            var p = CreatePlayer();
+            var clothes = Clothes();
+            Set(p.Adapter, "_newGameEquipment", new List<EquipableItemSO> { clothes });
+
+            int worn = p.Adapter.ApplyNewGameEquipment();
+
+            Assert.AreEqual(1, worn);
+            Assert.AreSame(clothes, p.Equipment.GetEquipped(EquipmentSlot.Armor));
+            Assert.AreEqual(0, p.Inventory.Count, "worn through the save path, never added to the inventory");
+        }
+
+        [Test]
+        public void ApplyNewGameEquipment_NullEntry_IsSkippedWithWarning()
+        {
+            var p = CreatePlayer();
+            var clothes = Clothes();
+            Set(p.Adapter, "_newGameEquipment", new List<EquipableItemSO> { null, clothes });
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Warning,
+                new System.Text.RegularExpressions.Regex("empty new-game equipment entry"));
+
+            Assert.AreEqual(1, p.Adapter.ApplyNewGameEquipment());
+            Assert.AreSame(clothes, p.Equipment.GetEquipped(EquipmentSlot.Armor));
+        }
+
+        [Test]
+        public void ApplyNewGameEquipment_OccupiedSlot_KeepsTheWornItem()
+        {
+            var p = CreatePlayer();
+            var worn = Clothes("guard_armor", 8);
+            p.Equipment.RestoreEquipped(new Dictionary<EquipmentSlot, ItemSO> { [EquipmentSlot.Armor] = worn });
+            Set(p.Adapter, "_newGameEquipment", new List<EquipableItemSO> { Clothes() });
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("already holds"));
+
+            Assert.AreEqual(0, p.Adapter.ApplyNewGameEquipment());
+            Assert.AreSame(worn, p.Equipment.GetEquipped(EquipmentSlot.Armor));
+        }
+
+        [Test]
+        public void ApplyNewGameEquipment_EmptyList_WarnsAndChangesNothing()
+        {
+            var p = CreatePlayer();
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("starts bare"));
+
+            Assert.AreEqual(0, p.Adapter.ApplyNewGameEquipment());
+            Assert.IsNull(p.Equipment.GetEquipped(EquipmentSlot.Armor));
+        }
     }
 }

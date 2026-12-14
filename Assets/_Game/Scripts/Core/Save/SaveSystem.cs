@@ -391,9 +391,10 @@ namespace Game.Core
 
             if (isStartup)
             {
-                // The single new-game gate (menu New Game, Play in Core, failed menu load, dev skips): the origin goes
-                // in before the snapshot so Restart keeps it. Loads never get here (IsLoading).
+                // The single new-game gate (menu New Game, Play in Core, failed menu load, dev skips): the origin and the
+                // starting clothes go in before the snapshot so Restart keeps them. Loads never get here (IsLoading).
                 ApplyNewGameOrigin(originId);
+                _player.ApplyNewGameEquipment(); // the Company work clothes, for every origin
                 _newGameSnapshot = BuildSaveData(NEW_GAME_SLOT); // in memory only, never written
             }
             else

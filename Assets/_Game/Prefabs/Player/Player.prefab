@@ -1130,6 +1130,8 @@ MonoBehaviour:
   _equipmentVisuals: {fileID: 3975145126963483010}
   _statusEffects: {fileID: 4294196649070488938}
   _stance: {fileID: 2172086601274250965}
+  _newGameEquipment:
+  - {fileID: 11400000, guid: c0014f3752cdfd644a65300fd1bae37d, type: 2}
 --- !u!114 &464579833497779598
 MonoBehaviour:
   m_ObjectHideFlags: 0
