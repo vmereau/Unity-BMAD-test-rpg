@@ -149,8 +149,23 @@ spec-inventory-slate-and-bone-proof: the first screen in the game-wide UI direct
 - The card is placed by `InventoryUI.PlaceCard` (from `LateUpdate`): it forces the list and card layout when rows or
   the card content changed, because `LateUpdate` runs before the canvas layout pass. It shows the card from
   `ItemDetailPanelUI.IsShown`, not from the panel's active state.
-- Not done yet (deferred): search, sortable columns, multi-select, stolen / new badges, captions instead of tooltips
+- Not done yet (deferred): search, sortable columns, multi-select, stolen badge, captions instead of tooltips
   (32C). Junk marking was dropped for the **Trade Goods** type (`ItemSO.isTradeGood`, spec-inventory-context-menu).
+
+---
+
+## "New" badge (spec-inventory-new-item-badge)
+
+- Row name cell = `Name` · `NewBadge` (torch lozenge + "new" in `text-second`, like every badge word; built inactive) · `Badge` (quest / "in use").
+  Both badges can show at once.
+- **Inventory tab only:** `InventoryUI.RefreshSlots` calls `ItemRowUI.SetNew(_inventorySystem.IsNew(item), handler)` after
+  `Bind`; `Bind` resets it, so the container / trade / give / crafting lists never show it.
+- Acknowledged per item kind: the first hover **with pointer movement** (enter or `IPointerMoveHandler`; a row scrolled or
+  rebuilt under a still cursor gets a zero-delta enter and does not count) calls the handler (`InventorySystem.MarkSeen`,
+  other rows of the item hide at once) and the hovered row keeps its badge until the pointer leaves; `SelectSlot` (also
+  a click on the already-picked row) and the context menu mark seen and hide at once. The reselect in `RefreshSlots` is
+  not a pick: a stack grown while picked shows its badge again. `MarkSeen` raises **no** `_onInventoryChanged`.
+- The marks themselves (what marks, `ReturnItem`, save): `Scripts/Inventory/CLAUDE.md`.
 
 ---
 
