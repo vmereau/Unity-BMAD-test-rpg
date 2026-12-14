@@ -127,6 +127,7 @@ namespace Game.AI
             if (!inCombat && _meleeAttacker != null && _meleeAttacker.AggroTarget != null) _meleeAttacker.SetAggroTarget(null);
             if (!inCombat) EndRefusalBrawl();
             if (!inCombat) EndTrespassFight();
+            if (!inCombat) _soloFightTarget = null; // a solo brawl ends with the fight (disengage, looting, death)
             if (IsInCombat == inCombat) return;
             IsInCombat = inCombat;
             if (!inCombat && _drinker != null)
@@ -205,6 +206,8 @@ namespace Game.AI
         private EntityHealth _entityHealth;
         private FactionMember _selfFactionMember; // same-GO FactionMember, resolved in Awake
         private FactionMember _currentTarget;
+        // Target of a solo brawl (StartBrawl solo: true): while it is still _currentTarget, no one joins the fight.
+        private FactionMember _soloFightTarget;
         private float _targetScanTimer;
 
         private EntityState _state = EntityState.Idle;
@@ -2302,6 +2305,7 @@ namespace Game.AI
                     (brain._state != EntityState.Engaging && brain._state != EntityState.Attacking)) continue;
                 FactionMember member = brain._selfFactionMember;
                 FactionMember opponent = brain._currentTarget;
+                if (IsSoloFight(brain._soloFightTarget, opponent)) continue; // scripted fight, closed to defenders
                 if (!IsLive(member) || member.Damageable.IsUnconscious) continue;
                 if (!IsLive(opponent) || opponent.Damageable.IsUnconscious || opponent.Faction == null) continue;
                 if (opponent == _selfFactionMember) continue;
@@ -2431,9 +2435,10 @@ namespace Game.AI
         /// Starts a non-lethal brawl with a non-hostile humanoid (melee aggro target + forced awareness + Engaging), like an
         /// trespass escalation fight. Ends any intercept. False when it can't fight (passive, no attacker, down, dead,
         /// target not live / conscious). An equipped NPC fights with its weapon unless <paramref name="useFists"/> (until
-        /// this fight ends).
+        /// this fight ends). <paramref name="solo"/>: closed to defenders (mutual defense skips it) while
+        /// <paramref name="target"/> stays this brain's target — a scripted beat (see <see cref="IsSoloFight"/>).
         /// </summary>
-        public bool StartBrawl(FactionMember target, bool useFists = false)
+        public bool StartBrawl(FactionMember target, bool useFists = false, bool solo = false)
         {
             if (!_started || !isActiveAndEnabled || _state == EntityState.Dead) return false;
             if (_entityHealth.IsDead || _entityHealth.IsUnconscious) return false;
@@ -2445,9 +2450,10 @@ namespace Game.AI
             StopLooting();
             if (_armament != null) _armament.SetFists(useFists);
             _currentTarget = target;
+            _soloFightTarget = solo ? target : null;
             _meleeAttacker.SetAggroTarget(target);
             if (PerceptionActive && target.StealthTarget != null) _perception.ForceAware(target);
-            GameLog.Info(TAG, $"{gameObject.name} starts a brawl with {target.Transform.name}");
+            GameLog.Info(TAG, $"{gameObject.name} starts a {(solo ? "solo " : string.Empty)}brawl with {target.Transform.name}");
             if (_stance != null && _stance.IsIncapacitated)
             {
                 // Mid-reaction: already in combat (leaves Intercepting); the agent moves once recovered.
@@ -3228,6 +3234,13 @@ namespace Game.AI
         {
             if (_meleeAttacker != null) _meleeAttacker.TakeKnockedOutVictim();
         }
+
+        /// <summary>
+        /// A brain's fight is solo (closed to defenders) while its solo brawl target is still its current target: a
+        /// retarget (e.g. the player hits it) reopens it. Pure.
+        /// </summary>
+        internal static bool IsSoloFight(object soloTarget, object currentTarget) =>
+            soloTarget != null && ReferenceEquals(soloTarget, currentTarget);
 
         private void DisengageFromCombat()
         {

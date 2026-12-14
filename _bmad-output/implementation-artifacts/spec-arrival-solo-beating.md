@@ -2,7 +2,8 @@
 title: 'Guards stay out of the Warden''s scripted beating of Tam'
 type: 'bugfix'
 created: '2026-12-14'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: 'ba198fdffd2976588b355809f9c01193fa45c990'
 context: ['{project-root}/Assets/_Game/Scripts/AI/RELATIONS.md', '{project-root}/Assets/_Game/Scripts/World/Story/CLAUDE.md']
 ---
 
@@ -52,10 +53,10 @@ sequence starts the Warden's beating as solo.
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Assets/_Game/Scripts/AI/EntityBrain.cs` -- add `bool solo = false` to `StartBrawl`; store a `_soloFightTarget` (target when solo, else null); clear it in `DisengageFromCombat`; add a pure `internal static bool IsSoloFight(object soloTarget, object currentTarget)` (non-null and same reference); in `FindMemberOpponent` skip a brain where `IsSoloFight(brain._soloFightTarget, brain._currentTarget)` -- closes the scripted fight to defenders
-- [ ] `Assets/_Game/Scripts/World/Story/ArrivalSequence.cs` -- `StartBeating` passes `solo: true` -- the beat is scripted
-- [ ] `Assets/Tests/EditMode/` -- test `IsSoloFight`: same target → true; different target → false; null solo target → false
-- [ ] `Assets/_Game/Scripts/AI/RELATIONS.md` + `Scripts/World/Story/CLAUDE.md` -- one line each on solo brawls
+- [x] `Assets/_Game/Scripts/AI/EntityBrain.cs` -- add `bool solo = false` to `StartBrawl`; store a `_soloFightTarget` (target when solo, else null); clear it in `DisengageFromCombat`; add a pure `internal static bool IsSoloFight(object soloTarget, object currentTarget)` (non-null and same reference); in `FindMemberOpponent` skip a brain where `IsSoloFight(brain._soloFightTarget, brain._currentTarget)` -- closes the scripted fight to defenders
+- [x] `Assets/_Game/Scripts/World/Story/ArrivalSequence.cs` -- `StartBeating` passes `solo: true` -- the beat is scripted
+- [x] `Assets/Tests/EditMode/` -- test `IsSoloFight`: same target → true; different target → false; null solo target → false
+- [x] `Assets/_Game/Scripts/AI/RELATIONS.md` + `Scripts/World/Story/CLAUDE.md` -- one line each on solo brawls
 
 **Acceptance Criteria:**
 - Given a fresh arrival, when the Warden beats Tam on the stage, then no guard logs "defends Warden…" and only the
@@ -69,3 +70,42 @@ sequence starts the Warden's beating as solo.
 
 **Manual checks (if no CLI):**
 - Play the arrival (play scenario with the arrival on): guards stand by during the beating.
+
+## Implementation Notes
+
+- The solo mark is cleared in `SetCombatState(false)` (which `DisengageFromCombat` calls), so it also ends on death,
+  looting and every other way out of combat, not only a disengage.
+- EditMode: 3365 run, 3362 passed; the 3 failures (`GoldLootTests.SuccessfulContainerTake…`, `LakeShoreTests` Inlet /
+  Shore) are pre-existing and already in `deferred-work.md`.
+
+## Suggested Review Order
+
+**Closing the fight to defenders**
+
+- Entry point: mutual defense skips a brain whose current fight is its solo fight.
+  [`EntityBrain.cs:2308`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L2308)
+
+- Pure rule: solo only while the solo target is still the current target.
+  [`EntityBrain.cs:3242`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L3242)
+
+- New optional `solo` flag; default keeps every other brawl open to defenders.
+  [`EntityBrain.cs:2441`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L2441)
+
+- Mark set (or cleared) on every brawl start.
+  [`EntityBrain.cs:2453`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L2453)
+
+- Mark dropped whenever the brain leaves combat.
+  [`EntityBrain.cs:130`](../../Assets/_Game/Scripts/AI/EntityBrain.cs#L130)
+
+**Arrival sequence**
+
+- The Warden's beating of Tam is the only solo brawl.
+  [`ArrivalSequence.cs:447`](../../Assets/_Game/Scripts/World/Story/ArrivalSequence.cs#L447)
+
+**Peripherals**
+
+- `IsSoloFight` tests: same, different, null and cleared targets.
+  [`EntityBrainSoloFightTests.cs:13`](../../Assets/Tests/EditMode/EntityBrainSoloFightTests.cs#L13)
+
+- Docs: mutual-defense skip and the arrival note.
+  [`RELATIONS.md:77`](../../Assets/_Game/Scripts/AI/RELATIONS.md#L77)

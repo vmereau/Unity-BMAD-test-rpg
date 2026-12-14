@@ -40,6 +40,8 @@ fact set, guards / Hobb routines resumed. No hut wiring → warning, the arrival
   chasing guard drags their centre).
 - The hold is only applied while the player is calm (not fighting, not down); the speech timeout only counts while it
   could open.
+- The beating is a **solo** brawl (`StartBrawl(Tam, useFists: true, solo: true)`): the Company guards' mutual defense
+  stays out of it (`Scripts/AI/RELATIONS.md` → Mutual defense). Making another scripted fight solo: ask first.
 - `Release` ends the Warden's brawl (`EntityBrain.EndBrawl`). `OnDisable` (region unload) mid speech / briefing
   requests the speaker's dialogue close (`NPCPresence.RequestDialogueClose`) before `Release`.
 - Dev: `_devStart` (None / SkipAll / SkipToHutEscort, Editor / `Debug.isDebugBuild`; an editor play scenario other

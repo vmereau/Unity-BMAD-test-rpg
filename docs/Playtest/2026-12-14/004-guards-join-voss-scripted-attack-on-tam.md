@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: 2026-12-14T16:59:42
 type: bug
 system: ai
-status: planned
+status: done
 spec: spec-arrival-solo-beating.md
 title: Guards join Warden Voss's scripted attack on Tam in the arrival sequence
 ---
