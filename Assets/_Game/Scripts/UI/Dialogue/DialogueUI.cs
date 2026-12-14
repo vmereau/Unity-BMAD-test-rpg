@@ -38,8 +38,6 @@ namespace Game.UI
         [SerializeField, Min(0f)] private float _inputGrace = 0.2f;
 
         [Header("Slate band (set by Tools/UI/Build Slate Dialogue)")]
-        [Tooltip("\"[ESC] LEAVE\" hint: shown only while Escape closes the dialogue (topic list, forced line / topic).")]
-        [SerializeField] private GameObject _escapeHint;
         [Tooltip("Top padding of TopicsContent (the gap under the hairline above the rows); the list cap allows for it.")]
         [SerializeField, Min(0f)] private float _optionsInset = 10f;
         [Tooltip("Tallest the option list gets (rows only, about 6 rows); longer lists scroll.")]
@@ -410,8 +408,6 @@ namespace Game.UI
                     _optionsLayout.preferredHeight =
                         Mathf.Min(LayoutUtility.GetPreferredHeight(_optionsScroll.content), _optionsInset + _maxOptionsHeight);
             }
-            if (_escapeHint != null)
-                _escapeHint.SetActive(state == DisplayState.Topics || _forcedLine || _forcedTopic);
             MarkShown();
         }
 

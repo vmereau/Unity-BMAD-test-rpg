@@ -4,7 +4,7 @@ session: 2026-12-14
 recorded: 2026-12-14T16:59:15
 type: improvement
 system: ui
-status: planned
+status: done
 spec: spec-remove-dialogue-escape-hint.md
 title: Remove the "ESC Leave" hint from the dialogue box
 ---

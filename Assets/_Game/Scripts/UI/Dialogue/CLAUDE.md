@@ -30,7 +30,6 @@
 - **Option rows:** every row goes through `DialogueOptionRowUI.Bind` with `DialogueOptionFormat.Label` / `KeyLabel` / `State`; a null action = Unavailable (greyed, no hover, key does nothing). Topics are ordered unseen → seen (`OrderUnseenFirst`), numbered in display order; choices keep authored order. Seen = `DialogueSystem.IsTopicSeen` / `IsChoiceSeen` (persisted, set on **pick** in `StartTopic` / `SelectChoice(choice, node)` — always pass the node). Trade / Teach-tagged options and teach choices are never ASKED. Teach rows use `GetTeachCostShortfall` for the cost parts in the danger colour.
 - **Row prefab** `TopicButtonPrefab` (built by the slate builder): `HorizontalLayoutGroup` padding 12/12/5/5, gap 14, min height 40, so rows grow with wrapped text: `HoverBar` (ignores layout), `Key` (30 tall well), `Tag` (torch 2 px outline + Barlow 18), `Label` (20, preferred width 0 + flexible 1 so it wraps), `Asked` (Barlow 18, second colour). `TopicsContent` VLG spacing 2.
 - **Advance label** `_nextNodeLabel`: "Continue" (more nodes), "End" (last node / forced line), "Trade" (shop node), shown in capitals after a `[SPACE]` key cap at the band's bottom right (`ResponseWrapper/AdvanceRow/NextNodeButtonPrefab`, Color Tint bone → torch on the word).
-- **Escape hint** `_escapeHint` (`Header/EscapeHint`, "[ESC] LEAVE"): `SetState` shows it only while Escape closes the dialogue (topic list, forced line, forced topic).
 - Farewell / Leave read "Farewell" / "Leave" (no brackets since the slate band).
 - **Teach Leave** plays the teach node's `nextNode` when set, else completes the topic.
 - **Forced topic** (`OpenForcedTopic(npcName, thenTopics)`, then `DialogueSystem.StartTopic`): no topic list; `_forcedTopic` lets Escape close
@@ -54,7 +53,7 @@
 - `DialoguePanel` root = the band: anchored bottom centre, pivot bottom, x 440, 1040 wide, bottom edge y 1036;
   `VerticalLayoutGroup` (padding 32/32/20/18) + `ContentSizeFitter` (vertical preferred), so it grows upward with its
   content. Children: `Background` (slate 95 %, the click target that advances a line), `Edge` / `Hair` (framed card),
-  `Header` (`NPCNameText` Barlow 26 torch + `EscapeHint`), `ContentArea` (VLG spacing 14: `Choice Text`,
+  `Header` (`NPCNameText` Barlow 26 torch, full width), `ContentArea` (VLG spacing 14: `Choice Text`,
   `TopicsScrollView` with a 38 % bone `Rule` on top, `ResponseWrapper`).
 - `HideHudWhileOpen` on the root (`_hud` = `UICanvas/Game`, a `UICanvas` override): vitals and quick bar hide while
   talking; toasts, banner and subtitles stay (they ignore the HUD group).

@@ -2,7 +2,8 @@
 title: 'Remove the "[ESC] LEAVE" hint from the dialogue box'
 type: 'chore'
 created: '2026-12-14'
-status: 'ready-for-dev'
+status: 'done'
+baseline_commit: '0db83d12e26d932642251c842f520e73a245cf30'
 context: ['{project-root}/Assets/_Game/Scripts/UI/Dialogue/CLAUDE.md']
 ---
 
@@ -39,11 +40,11 @@ builder stays idempotent: a rerun deletes a leftover `Header/EscapeHint`.
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Assets/_Game/Scripts/UI/Dialogue/DialogueUI.cs` -- delete `_escapeHint` and its `SetActive` block
-- [ ] `Assets/_Game/Editor/UI/DialogueSlateLayoutBuilder.cs` -- drop `BuildEscapeHint` and its wiring; destroy an existing `Header/EscapeHint` on rebuild
-- [ ] `DialoguePanel.prefab` -- rerun the dialogue builder (or delete the child) so the hint is gone
-- [ ] `Assets/_Game/Editor/UI/UILayoutCapture.cs` -- remove the hidden path
-- [ ] `Assets/_Game/Scripts/UI/Dialogue/CLAUDE.md` -- remove the bullet and the header mention
+- [x] `Assets/_Game/Scripts/UI/Dialogue/DialogueUI.cs` -- delete `_escapeHint` and its `SetActive` block
+- [x] `Assets/_Game/Editor/UI/DialogueSlateLayoutBuilder.cs` -- drop `BuildEscapeHint` and its wiring; destroy an existing `Header/EscapeHint` on rebuild
+- [x] `DialoguePanel.prefab` -- rerun the dialogue builder (or delete the child) so the hint is gone
+- [x] `Assets/_Game/Editor/UI/UILayoutCapture.cs` -- remove the hidden path
+- [x] `Assets/_Game/Scripts/UI/Dialogue/CLAUDE.md` -- remove the bullet and the header mention
 
 **Acceptance Criteria:**
 - Given a dialogue open on the topic list, when looking at the header, then only the NPC name is shown, and Escape
@@ -57,3 +58,32 @@ builder stays idempotent: a rerun deletes a leftover `Header/EscapeHint`.
 
 **Manual checks (if no CLI):**
 - `DialogueLine` / topic-list layout preview: no hint in the header.
+
+## Suggested Review Order
+
+**Builder: the header holds only the name**
+
+- Rerun deletes a leftover hint, so the builder stays idempotent; the name now spans the header.
+  [`DialogueSlateLayoutBuilder.cs:209`](../../Assets/_Game/Editor/UI/DialogueSlateLayoutBuilder.cs#L209)
+
+- Built prefab: `Header/EscapeHint` subtree and the `_escapeHint` key gone, name inset 220 → 0.
+  [`DialoguePanel.prefab`](../../Assets/_Game/Prefabs/UI/Dialogue/DialoguePanel.prefab)
+
+**Runtime: field and toggle removed, Escape unchanged**
+
+- `SetState` no longer toggles a hint; nothing else changed in it.
+  [`DialogueUI.cs:388`](../../Assets/_Game/Scripts/UI/Dialogue/DialogueUI.cs#L388)
+
+- Escape still closes on the topic list, a forced line and a forced topic.
+  [`DialogueUI.cs:173`](../../Assets/_Game/Scripts/UI/Dialogue/DialogueUI.cs#L173)
+
+**Previews and docs**
+
+- `DialogueLine` preview no longer hides a removed path.
+  [`UILayoutCapture.cs:77`](../../Assets/_Game/Editor/UI/UILayoutCapture.cs#L77)
+
+- Dialogue band row and screen catalog drop the hint.
+  [`UI_METRICS.md:40`](../../Assets/_Game/Art/UI/UI_METRICS.md#L40)
+
+- Escape hint bullet removed, header line updated.
+  [`CLAUDE.md:56`](../../Assets/_Game/Scripts/UI/Dialogue/CLAUDE.md#L56)

@@ -74,7 +74,7 @@ namespace Game.Editor
             { "CraftingExperiment", new ScreenDef { Roots = new[] { "CookingUI" }, Flat = true,
                 Hidden = new[] { "CookingUI/StationSide/RecipesView", "CookingUI/StationSide/ExperimentView/Message", "CookingUI/PlayerSide/NoMaterialsText" } } },
             { "Dialogue", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/ResponseWrapper", "DialoguePanel/ContentArea/TopicsScrollView/Scrollbar" }, Flat = true } },
-            { "DialogueLine", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/TopicsScrollView", "DialoguePanel/Header/EscapeHint" }, Flat = true } },
+            { "DialogueLine", new ScreenDef { Roots = new[] { "DialoguePanel" }, Hidden = new[] { "DialoguePanel/ContentArea/Choice Text", "DialoguePanel/ContentArea/TopicsScrollView" }, Flat = true } },
             { "GameMenu", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,
                 Hidden = new[] { MenuColumn + "/MainButtons/Rows/SaveBlockedText", MenuColumn + "/SaveSlotList", MenuColumn + "/OptionsUI", MenuColumn + "/BackButton" } } },
             { "SaveLoad", new ScreenDef { Roots = new[] { "GameMenu" }, Flat = true,

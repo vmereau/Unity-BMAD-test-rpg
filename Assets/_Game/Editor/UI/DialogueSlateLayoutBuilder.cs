@@ -9,7 +9,7 @@ namespace Game.Editor
 {
     /// <summary>
     /// Builds the dialogue panel in the "Slate &amp; Bone" look, UX pick 8A (spec-dialogue-panel-slate-and-bone): one framed
-    /// slate band at the bottom centre that hugs its content (name + Escape hint, line or prompt, option rows with key
+    /// slate band at the bottom centre that hugs its content (speaker's name, line or prompt, option rows with key
     /// caps, the advance key), the option row prefab, and the <c>UICanvas</c> instance (place, HUD hider).
     /// Idempotent: run it again after changing a constant here.
     /// MCP: <c>return Game.Editor.DialogueSlateLayoutBuilder.Build();</c>
@@ -23,7 +23,7 @@ namespace Game.Editor
         // Band at 1920×1080: x 440, 1040 wide, bottom edge at y 1036 (44 above the screen bottom); grows upward.
         private const float BandW = 1040f, BandBottom = 44f;
         private const int PadX = 32, PadTop = 20, PadBottom = 18;
-        private const float HeaderH = 34f, NameSize = 26f, LineSize = 24f, OptionSize = 20f, HintW = 220f;
+        private const float HeaderH = 34f, NameSize = 26f, LineSize = 24f, OptionSize = 20f;
         private const float RowMinH = 40f, RowGap = 2f, KeyH = 30f, RuleInset = 10f;
         private const int MaxRows = 6;
         private const float MaxListH = MaxRows * RowMinH + (MaxRows - 1) * RowGap; // 250
@@ -55,7 +55,7 @@ namespace Game.Editor
             if (error != null) return "ERROR: " + error;
 
             AssetDatabase.SaveAssets();
-            return "Slate dialogue built: band, option row, advance key, Escape hint, UICanvas place + HUD hider.";
+            return "Slate dialogue built: band, option row, advance key, UICanvas place + HUD hider.";
         }
 
         private static string Preflight()
@@ -206,17 +206,16 @@ namespace Game.Editor
             rt.Find("Edge").SetSiblingIndex(1);
             rt.Find("Hair").SetSiblingIndex(2);
 
-            // Header: speaker's name on the left, "[ESC] LEAVE" on the right.
+            // Header: the speaker's name alone (the "[ESC] LEAVE" hint was removed; drop one left by an older build).
             var header = B.Child(rt, "Header");
+            if (header.Find("EscapeHint") is Transform oldHint) Object.DestroyImmediate(oldHint.gameObject, true);
             header.SetSiblingIndex(3);
             var headerLayout = B.Get<LayoutElement>(header);
             headerLayout.minHeight = headerLayout.preferredHeight = HeaderH;
             name.SetParent(header, false);
             var nameRt = (RectTransform)name;
             B.Stretch(nameRt, 0f);
-            nameRt.offsetMax = new Vector2(-HintW, 0f);
             Heading(nameRt, NameSize, UiSlate.Torch, TextAlignmentOptions.MidlineLeft).overflowMode = TextOverflowModes.Ellipsis;
-            var hint = BuildEscapeHint(header);
 
             // Content: prompt / options / line; 14 px between them.
             content.SetSiblingIndex(4);
@@ -233,7 +232,6 @@ namespace Game.Editor
             BuildLine(wrapper, line, next);
 
             var so = new SerializedObject(ui);
-            B.Ref(so, "_escapeHint", hint.gameObject);
             so.FindProperty("_optionsInset").floatValue = RuleInset;
             so.FindProperty("_maxOptionsHeight").floatValue = MaxListH;
             so.FindProperty("_textWidth").floatValue = TextW;
@@ -253,27 +251,6 @@ namespace Game.Editor
             rt.sizeDelta = new Vector2(BandW, rt.sizeDelta.y > 0f ? rt.sizeDelta.y : 300f);
             rt.localRotation = Quaternion.identity;
             rt.localScale = Vector3.one;
-        }
-
-        private static RectTransform BuildEscapeHint(RectTransform header)
-        {
-            var hint = B.Child(header, "EscapeHint");
-            hint.anchorMin = new Vector2(1f, 0f);
-            hint.anchorMax = new Vector2(1f, 1f);
-            hint.pivot = new Vector2(1f, 0.5f);
-            hint.anchoredPosition = Vector2.zero;
-            hint.sizeDelta = new Vector2(HintW, 0f);
-            var layout = B.Get<HorizontalLayoutGroup>(hint);
-            layout.spacing = 8f;
-            layout.childAlignment = TextAnchor.MiddleRight;
-            layout.childControlWidth = layout.childControlHeight = true;
-            layout.childForceExpandWidth = layout.childForceExpandHeight = false;
-            KeyCap(hint, "Key", "Esc", UiSlate.TextSecond);
-            var word = Heading(B.Child(hint, "Word"), UiSlate.MIN_TEXT_SIZE, UiSlate.TextSecond, TextAlignmentOptions.MidlineRight);
-            word.characterSpacing = 4f;
-            word.text = "Leave";
-            hint.Find("Word").SetAsLastSibling();
-            return hint;
         }
 
         /// <summary>Option list: a bone hairline on top, rows under it, thin bone scrollbar. Height set by DialogueUI.</summary>
@@ -430,9 +407,9 @@ namespace Game.Editor
         // ── Helpers ─────────────────────────────────────────────────────────────
 
         /// <summary>Key cap: 30 tall, at least 30 wide, 1.5 px edge on a well, Barlow 18 capitals.</summary>
-        private static RectTransform KeyCap(RectTransform parent, string name, string key, Color? tint = null)
+        private static RectTransform KeyCap(RectTransform parent, string name, string key)
         {
-            Color color = tint ?? UiSlate.Bone;
+            Color color = UiSlate.Bone;
             var rt = B.Child(parent, name);
             var layout = B.Get<LayoutElement>(rt);
             layout.minWidth = KeyH;
