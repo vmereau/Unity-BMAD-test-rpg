@@ -123,21 +123,21 @@ namespace Game.Inventory
 
         private void EquipInto(int inventoryIndex, ItemSO item, EquipmentSlot targetSlot)
         {
-            // Return displaced items to the inventory first (AddItem before RemoveItem: appending never shifts the index).
+            // Return displaced items to the inventory first (ReturnItem, so not marked new, before RemoveItem: appending never shifts the index).
             // A two-handed weapon / bow and a shield exclude each other (spec-shield-offhand-blocking).
-            // Each displaced item leaves _equipped before AddItem, so inventory listeners never see it in both places.
+            // Each displaced item leaves _equipped before ReturnItem, so inventory listeners never see it in both places.
             // (InventorySystem has no capacity limit: AddItem only refuses null / gold, never an equipped item.)
             if (EquipmentRules.TryGetConflictingSlot(item, _equipped, out EquipmentSlot conflictSlot)
                 && _equipped.TryGetValue(conflictSlot, out var conflicting))
             {
                 _equipped.Remove(conflictSlot);
-                _inventorySystem.AddItem(conflicting);
+                _inventorySystem.ReturnItem(conflicting);
                 GameLog.Info(TAG, $"Unequipped {conflicting.itemName} from {conflictSlot} — {item.itemName} needs it free");
             }
             if (_equipped.TryGetValue(targetSlot, out var oldItem))
             {
                 _equipped.Remove(targetSlot);
-                _inventorySystem.AddItem(oldItem);
+                _inventorySystem.ReturnItem(oldItem);
                 GameLog.Info(TAG, $"Unequipped {oldItem.itemName} from {targetSlot}");
             }
 
@@ -159,7 +159,7 @@ namespace Game.Inventory
                 return;
             }
 
-            _inventorySystem.AddItem(item);
+            _inventorySystem.ReturnItem(item);
             _equipped.Remove(slot);
             GameLog.Info(TAG, $"Unequipped {item.itemName} from {slot}");
             _onEquipmentChanged?.Raise(true);
@@ -196,7 +196,7 @@ namespace Game.Inventory
                     GameLog.Warn(TAG, $"RestoreEquipped: {offhand.itemName} cannot be held next to " +
                                       $"{_equipped[EquipmentSlot.Weapon].itemName} (both hands) — moved to the inventory");
                     _equipped.Remove(EquipmentSlot.Offhand);
-                    _inventorySystem.AddItem(offhand);
+                    _inventorySystem.ReturnItem(offhand);
                 }
             }
             _onEquipmentChanged?.Raise(true);

@@ -11,7 +11,7 @@ namespace Game.UI
     /// type, value. Click, double-click, right-click and drag come from <see cref="ItemSlotUI"/>;
     /// this class only fills the columns (<see cref="ItemRowRules"/>) and paints the selected / hover state.
     /// </summary>
-    public class ItemRowUI : ItemSlotUI
+    public class ItemRowUI : ItemSlotUI, IPointerMoveHandler
     {
         [SerializeField] private TMP_Text _typeText;
         [SerializeField] private TMP_Text _valueText;
@@ -20,16 +20,24 @@ namespace Game.UI
         [SerializeField] private TMP_Text _badgeText;
         [Tooltip("The lozenge box of the badge; hidden while the row shows the plain \"in use\" word (crafting).")]
         [SerializeField] private GameObject _badgeGlyph;
+        [Tooltip("Lozenge + \"new\" before the badge: an item not yet looked at. Only the Inventory tab turns it on (SetNew).")]
+        [SerializeField] private GameObject _newBadgeRoot;
         [Tooltip("6 px bone bar on the row's left edge, shown while selected.")]
         [SerializeField] private GameObject _selectedBar;
 
         private bool _selected;
         private bool _hovered;
         private bool _inUse;
+        private bool _new;
+        private bool _hideNewOnExit;
+        private System.Action<ItemRowUI> _onNewAcknowledged;
 
         public override void Bind(ItemSO item, int index, int stackCount = 1)
         {
             _inUse = false; // before base.Bind, which repaints through SetSelected
+            _new = false;
+            _hideNewOnExit = false;
+            _onNewAcknowledged = null;
             base.Bind(item, index, stackCount);
 
             if (NameText != null)
@@ -41,6 +49,24 @@ namespace Game.UI
             if (_valueText != null) _valueText.text = ItemRowRules.Value(item);
 
             PaintBadge();
+            PaintNew();
+        }
+
+        /// <summary>
+        /// Inventory tab: shows the "new" badge. The first hover calls <paramref name="onAcknowledged"/> (the host marks the
+        /// item seen) and the badge hides when the pointer leaves; selecting the row hides it at once. Call after Bind.
+        /// </summary>
+        public void SetNew(bool isNew, System.Action<ItemRowUI> onAcknowledged = null)
+        {
+            _new = isNew;
+            _hideNewOnExit = false;
+            _onNewAcknowledged = onAcknowledged;
+            PaintNew();
+        }
+
+        private void PaintNew()
+        {
+            if (_newBadgeRoot != null) _newBadgeRoot.SetActive(_new);
         }
 
         /// <summary>
@@ -71,18 +97,44 @@ namespace Game.UI
         public override void SetSelected(bool selected)
         {
             _selected = selected;
+            if (selected && _new)
+            {
+                _new = false;
+                _hideNewOnExit = false;
+                PaintNew();
+            }
             Paint();
         }
 
         public override void OnPointerEnter(PointerEventData eventData)
         {
             _hovered = true;
+            // A row scrolled or rebuilt under a still cursor gets a zero-delta enter: that is not a look.
+            if (eventData.delta.sqrMagnitude > 0f) AcknowledgeNew();
             Paint();
+        }
+
+        public void OnPointerMove(PointerEventData eventData)
+        {
+            if (_hovered && eventData.delta.sqrMagnitude > 0f) AcknowledgeNew();
+        }
+
+        private void AcknowledgeNew()
+        {
+            if (!_new || _hideNewOnExit) return;
+            _hideNewOnExit = true; // still shown while the pointer is on the row, so it can be read
+            _onNewAcknowledged?.Invoke(this);
         }
 
         public override void OnPointerExit(PointerEventData eventData)
         {
             _hovered = false;
+            if (_hideNewOnExit)
+            {
+                _new = false;
+                _hideNewOnExit = false;
+                PaintNew();
+            }
             Paint();
         }
 

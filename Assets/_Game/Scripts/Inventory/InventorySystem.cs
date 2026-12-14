@@ -69,6 +69,10 @@ namespace Game.Inventory
 
         private readonly List<InventorySlot> _slots = new List<InventorySlot>();
 
+        // spec-inventory-new-item-badge: item kinds acquired and not yet looked at in the Inventory tab. Marked by every
+        // AddItem / AddItems (not starting items, not ReturnItem), dropped when the last unit leaves. Never raises a change event.
+        private readonly HashSet<ItemSO> _newItems = new HashSet<ItemSO>();
+
         public IReadOnlyList<InventorySlot> Items => _slots;
 
         public int Count => _slots.Count;
@@ -106,6 +110,45 @@ namespace Game.Inventory
         public bool AddItem(ItemSO item) => AddItemCore(item, log: true);
 
         /// <summary>
+        /// Adds an item the player already had (unequipped, displaced by an equip, handed back, refunded): same rules as
+        /// <see cref="AddItem"/> but it is not marked new.
+        /// </summary>
+        public bool ReturnItem(ItemSO item) => AddItemCore(item, log: true, markNew: false);
+
+        /// <summary>True while the item kind was acquired and not yet looked at (Inventory tab "new" badge).</summary>
+        public bool IsNew(ItemSO item) => item != null && _newItems.Contains(item);
+
+        /// <summary>The player looked at the item: clears its "new" mark. Raises no change event.</summary>
+        public void MarkSeen(ItemSO item)
+        {
+            if (item != null) _newItems.Remove(item);
+        }
+
+        /// <summary>Save capture: item ids of the kinds still new (items without an id are skipped).</summary>
+        public List<string> CaptureNewItemIds()
+        {
+            var ids = new List<string>(_newItems.Count);
+            foreach (var item in _newItems)
+                if (item != null && !string.IsNullOrEmpty(item.itemId)) ids.Add(item.itemId);
+            ids.Sort(System.StringComparer.Ordinal); // stable save files
+            return ids;
+        }
+
+        /// <summary>Save restore (after <see cref="RestoreSlots"/>): replaces the marks, keeping only items still held.</summary>
+        public void RestoreNewItems(IEnumerable<ItemSO> items)
+        {
+            _newItems.Clear();
+            if (items == null) return;
+            foreach (var item in items)
+                if (item != null && CountOf(item) > 0) _newItems.Add(item);
+        }
+
+        private void DropMarkIfGone(ItemSO item)
+        {
+            if (item != null && CountOf(item) == 0) _newItems.Remove(item);
+        }
+
+        /// <summary>
         /// Adds <paramref name="count"/> units one by one (same stacking / gold rules as <see cref="AddItem"/>) with a
         /// single log line. Stops at the first refused unit; returns how many were added.
         /// </summary>
@@ -118,7 +161,7 @@ namespace Game.Inventory
             return added;
         }
 
-        private bool AddItemCore(ItemSO item, bool log)
+        private bool AddItemCore(ItemSO item, bool log, bool markNew = true)
         {
             if (item == null)
             {
@@ -154,6 +197,7 @@ namespace Game.Inventory
                     {
                         _slots[i] = new InventorySlot(item, _slots[i].Count + 1);
                         if (log) GameLog.Info(TAG, $"Stacked: {item.itemName} (slot {i}, count={_slots[i].Count})");
+                        MarkNew(item, markNew);
                         RaiseChanged();
                         return true;
                     }
@@ -162,8 +206,14 @@ namespace Game.Inventory
 
             _slots.Add(new InventorySlot(item, 1));
             if (log) GameLog.Info(TAG, $"Picked up: {item.itemName} (total slots: {_slots.Count})");
+            MarkNew(item, markNew);
             RaiseChanged();
             return true;
+        }
+
+        private void MarkNew(ItemSO item, bool markNew)
+        {
+            if (markNew && !_isInitializing) _newItems.Add(item);
         }
 
         /// <summary>
@@ -181,6 +231,7 @@ namespace Game.Inventory
             var item = _slots[index].Item;
             _slots.RemoveAt(index);
             GameLog.Info(TAG, $"Removed slot: {item.itemName} (total slots: {_slots.Count})");
+            DropMarkIfGone(item);
             RaiseChanged();
             return item;
         }
@@ -208,6 +259,7 @@ namespace Game.Inventory
             {
                 _slots.RemoveAt(index);
                 GameLog.Info(TAG, $"Consumed last: {existing.Item.itemName} (total slots: {_slots.Count})");
+                DropMarkIfGone(existing.Item);
             }
 
             RaiseChanged();
@@ -243,11 +295,13 @@ namespace Game.Inventory
         /// <summary>
         /// Save/load: replaces every slot, one slot per entry in order (no re-stacking, so indices the
         /// action bar relies on are preserved). Counts are clamped to [1, item.maxStacks]; null items skipped.
-        /// Runs after Awake, so starting items are overwritten.
+        /// Runs after Awake, so starting items are overwritten. Clears every "new" mark: restore them with
+        /// <see cref="RestoreNewItems"/> afterwards.
         /// </summary>
         public void RestoreSlots(IEnumerable<(ItemSO item, int count)> slots)
         {
             _slots.Clear();
+            _newItems.Clear(); // marks come back through RestoreNewItems
             if (slots != null)
             {
                 foreach (var (item, count) in slots)

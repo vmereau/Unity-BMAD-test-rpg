@@ -365,6 +365,7 @@ namespace Game.UI
             var slot = _inventorySystem.Items[slotIndex];
             var item = slot.Item;
             if (item == null) return;
+            MarkSeen(item, null);
 
             var facts = new ContextMenuFacts
             {
@@ -466,7 +467,12 @@ namespace Game.UI
 
         public void SelectSlot(int slotIndex, IItemSlotContainer source)
         {
-            if (slotIndex == _selectedSlotIndex) return;
+            if (slotIndex == _selectedSlotIndex)
+            {
+                // A click on the picked row whose stack grew (badge shown again) acknowledges it.
+                if (slotIndex >= 0 && slotIndex < _inventorySystem.Count) MarkSeen(_inventorySystem.Items[slotIndex].Item, null);
+                return;
+            }
             var newSlot = GetSlotView(slotIndex);
             if (newSlot == null)
             {
@@ -478,9 +484,29 @@ namespace Game.UI
             _selectedSlotIndex = slotIndex;
             _selectedSlotUI = newSlot;
             _selectedItem = _inventorySystem.Items[slotIndex].Item;
+            MarkSeen(_selectedItem, null);
             _equipmentUI?.ClearSelection(); // one selection across grid + equipment
             _equipmentUI?.SetHeldItem(_selectedItem);
             UpdateDetailPanel(_inventorySystem.Items[slotIndex].Item, slotIndex);
+        }
+
+        // ── "New" badge (spec-inventory-new-item-badge) ──────────────────────────
+
+        private System.Action<ItemRowUI> _onNewAcknowledged;
+
+        // First hover of a new row: the item is seen; the hovered row keeps its badge until the pointer leaves.
+        private void HandleNewAcknowledged(ItemRowUI row)
+        {
+            if (row != null) MarkSeen(row.Item, row);
+        }
+
+        // Clears the item's mark and hides its badge on every shown row but `keep` — no inventory change event.
+        private void MarkSeen(ItemSO item, ItemRowUI keep)
+        {
+            if (item == null || _inventorySystem == null || !_inventorySystem.IsNew(item)) return;
+            _inventorySystem.MarkSeen(item);
+            foreach (var view in _slotViews)
+                if (view is ItemRowUI row && row != keep && row.Item == item) row.SetNew(false);
         }
 
         private void UpdateDetailPanel(ItemSO item, int slotIndex)
@@ -597,6 +623,7 @@ namespace Game.UI
                 var go = Instantiate(_itemSlotPrefab, _contentRoot);
                 var slotUI = go.GetComponent<ItemSlotUI>();
                 slotUI.Bind(item, i, items[i].Count);
+                if (slotUI is ItemRowUI row) row.SetNew(_inventorySystem.IsNew(item), _onNewAcknowledged ??= HandleNewAcknowledged);
                 _slotViews.Add(slotUI);
             }
             _filterBar?.SetCounts(_filterCounts);
@@ -610,6 +637,9 @@ namespace Game.UI
                 var slot = _slotViews[newIndex];
                 _selectedSlotUI = slot;
                 slot.SetSelected(true);
+                // Not a pick by the player: a stack grown while picked keeps its badge (SetSelected hid it).
+                if (slot is ItemRowUI picked && _inventorySystem.IsNew(items[newIndex].Item))
+                    picked.SetNew(true, _onNewAcknowledged);
                 UpdateDetailPanel(items[newIndex].Item, newIndex);
             }
             else

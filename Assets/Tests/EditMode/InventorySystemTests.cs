@@ -601,5 +601,76 @@ namespace Tests.EditMode
             Assert.AreEqual(3, _inventory.Items[0].Count);
             Assert.AreEqual(2, _inventory.Items[1].Count);
         }
+
+        // ── spec-inventory-new-item-badge ──
+
+        [Test]
+        public void NewMark_AddItemMarks_ReturnItemDoesNot()
+        {
+            var found = CreateTestItem("Found");
+            var returned = CreateTestItem("Returned");
+
+            _inventory.AddItem(found);
+            _inventory.ReturnItem(returned);
+
+            Assert.IsTrue(_inventory.IsNew(found));
+            Assert.IsFalse(_inventory.IsNew(returned));
+            Assert.AreEqual(2, _inventory.Count, "ReturnItem adds like AddItem");
+        }
+
+        [Test]
+        public void NewMark_MarkSeenClears_WithoutChangeEvent_AndStackingMarksAgain()
+        {
+            var onion = CreateTestPotion("Onion");
+            _inventory.AddItems(onion, 2);
+            Assert.IsTrue(_inventory.IsNew(onion), "AddItems marks too");
+            WireChangedChannel();
+
+            _inventory.MarkSeen(onion);
+            Assert.IsFalse(_inventory.IsNew(onion));
+            Assert.AreEqual(0, _raiseCount);
+
+            _inventory.AddItem(onion);
+            Assert.IsTrue(_inventory.IsNew(onion));
+        }
+
+        [Test]
+        public void NewMark_SplitAndMoveKeepIt_LastUnitLeavingDropsIt()
+        {
+            var onion = CreateTestPotion("Onion");
+            var stone = CreateTestItem("Stone");
+            _inventory.AddItems(onion, 4);
+            _inventory.AddItem(stone);
+            _inventory.SplitStack(0, 2);   // onion ×2, onion ×2, stone
+            _inventory.MoveItem(0, 2);     // stone, onion ×2, onion ×2
+            Assert.IsTrue(_inventory.IsNew(onion));
+
+            _inventory.RemoveItem(2);      // stone, onion ×2
+            Assert.IsTrue(_inventory.IsNew(onion), "a stack is still held");
+            _inventory.DecrementStack(1);
+            Assert.IsTrue(_inventory.IsNew(onion), "one unit is still held");
+            _inventory.DecrementStack(1);
+            Assert.IsFalse(_inventory.IsNew(onion));
+            _inventory.RemoveItem(0);
+            Assert.IsFalse(_inventory.IsNew(stone));
+
+            _inventory.ReturnItem(onion);
+            Assert.IsFalse(_inventory.IsNew(onion), "a dropped mark doesn't come back with a return");
+        }
+
+        [Test]
+        public void NewMark_RestoreSlotsClears_RestoreNewItemsKeepsOnlyHeldItems()
+        {
+            var held = CreateTestItem("Held");
+            var gone = CreateTestItem("Gone");
+            _inventory.AddItem(held);
+
+            _inventory.RestoreSlots(new List<(ItemSO, int)> { (held, 1) });
+            Assert.IsFalse(_inventory.IsNew(held));
+
+            _inventory.RestoreNewItems(new[] { held, gone, null });
+            Assert.IsTrue(_inventory.IsNew(held));
+            Assert.IsFalse(_inventory.IsNew(gone));
+        }
     }
 }

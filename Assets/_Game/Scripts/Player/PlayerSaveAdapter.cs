@@ -95,7 +95,11 @@ namespace Game.Player
             if (_level != null) d.level = _level.CurrentLevel;
             if (_learningPoints != null) d.learningPoints = _learningPoints.CurrentLP;
             if (_skills != null) d.skills = _skills.GetLearnedSkillIds();
-            if (_inventory != null) d.inventory = ItemStackConverter.ToSave(_inventory.Items);
+            if (_inventory != null)
+            {
+                d.inventory = ItemStackConverter.ToSave(_inventory.Items);
+                d.newItems = _inventory.CaptureNewItemIds();
+            }
             if (_equipment != null) d.equipped = EquipmentSaveConverter.ToSave(_equipment.Equipped);
             if (_actionBar != null)
             {
@@ -114,6 +118,20 @@ namespace Game.Player
             if (_gold != null) d.gold = _gold.Gold;
             if (_statusEffects != null) d.statusEffects = _statusEffects.Capture();
             return d;
+        }
+
+        /// <summary>Saved "new" item ids → items. Null (older save) → none; unknown ids skipped with a warning.</summary>
+        public static List<ItemSO> ResolveNewItems(List<string> ids, ItemCatalogSO catalog)
+        {
+            var result = new List<ItemSO>();
+            if (ids == null || catalog == null) return result;
+            foreach (var id in ids)
+            {
+                var item = catalog.FindById(id);
+                if (item == null) GameLog.Warn(TAG, $"Unknown new itemId '{id}' in save — skipped");
+                else result.Add(item);
+            }
+            return result;
         }
 
         /// <summary>
@@ -135,6 +153,7 @@ namespace Game.Player
             _level?.RestoreLevel(d.level);
             _learningPoints?.RestoreLP(d.learningPoints);
             _inventory?.RestoreSlots(ItemStackConverter.FromSave(d.inventory, catalog));
+            _inventory?.RestoreNewItems(ResolveNewItems(d.newItems, catalog));
             _equipment?.RestoreEquipped(EquipmentSaveConverter.FromSave(d.equipped, catalog));
             _actionBar?.RestoreSlots(ResolveActionBar(d.actionBar, catalog));
             _gold?.RestoreGold(d.gold);

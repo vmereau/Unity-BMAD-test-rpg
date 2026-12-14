@@ -76,6 +76,8 @@ namespace Game.Core
         public int learningPoints;
         public List<string> skills = new List<string>();
         public List<ItemStackSaveData> inventory = new List<ItemStackSaveData>();
+        /// <summary>itemIds of the inventory items not yet looked at ("new" badge). Missing in older saves → none new.</summary>
+        public List<string> newItems;
         /// <summary>EquipmentSlot name → itemId.</summary>
         public Dictionary<string, string> equipped = new Dictionary<string, string>();
         public List<ActionBarSlotSaveData> actionBar = new List<ActionBarSlotSaveData>();

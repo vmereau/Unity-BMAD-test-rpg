@@ -609,7 +609,7 @@ namespace Game.World
                 GameLog.Warn(TAG, $"{_currentNPCName} has no InventorySystem — {item.itemName} is consumed");
             else if (!_currentNPCInventory.AddItem(item))
             {
-                _playerInventory.AddItem(item); // the NPC can't take it: give it back, nothing applied
+                _playerInventory.ReturnItem(item); // the NPC can't take it: give it back, nothing applied
                 GameLog.Warn(TAG, $"{_currentNPCName}'s inventory refused {item.itemName} — returned to the player");
                 return false;
             }

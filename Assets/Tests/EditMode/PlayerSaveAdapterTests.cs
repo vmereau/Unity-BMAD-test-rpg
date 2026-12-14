@@ -186,6 +186,37 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void CaptureThenRestore_KeepsNewMarks_OldSaveHasNone()
+        {
+            var p = CreatePlayer();
+            var potion = Item("potion", maxStacks: 5);
+            var key = Item("key");
+            var catalog = Catalog(potion, key);
+            p.Inventory.RestoreSlots(new List<(ItemSO, int)> { (key, 1) });
+            p.Inventory.AddItem(potion);
+
+            var saved = p.Adapter.Capture();
+            CollectionAssert.AreEquivalent(new[] { "potion" }, saved.newItems);
+
+            p.Inventory.MarkSeen(potion);
+            p.Adapter.Restore(saved, catalog);
+            Assert.IsTrue(p.Inventory.IsNew(potion));
+            Assert.IsFalse(p.Inventory.IsNew(key));
+
+            saved.newItems = null; // a save from before the field
+            p.Adapter.Restore(saved, catalog);
+            Assert.IsFalse(p.Inventory.IsNew(potion));
+        }
+
+        [Test]
+        public void ResolveNewItems_SkipsUnknownIds()
+        {
+            var potion = Item("potion");
+            var items = PlayerSaveAdapter.ResolveNewItems(new List<string> { "potion", "missing" }, Catalog(potion));
+            CollectionAssert.AreEqual(new[] { potion }, items);
+        }
+
+        [Test]
         public void Restore_RevivesDeadPlayer()
         {
             var p = CreatePlayer();

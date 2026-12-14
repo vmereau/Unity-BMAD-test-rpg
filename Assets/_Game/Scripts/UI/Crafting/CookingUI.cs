@@ -452,7 +452,7 @@ namespace Game.UI
         private void Refund()
         {
             foreach (ItemSO item in _consumed)
-                if (!_playerInventory.AddItem(item))
+                if (!_playerInventory.ReturnItem(item))
                     GameLog.Error(TAG, $"Refund failed — {item.itemName} lost");
             _consumed.Clear();
             NotifyInventoryChanged(); // consume + re-add may reorder slots → the HUD bar re-validates too
