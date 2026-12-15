@@ -24,6 +24,8 @@ namespace Game.World
         [SerializeField] private GoldSystem _goldSystem;
         [SerializeField] private LearningPointSystem _lpSystem;
         [SerializeField] private PlayerSkills _playerSkills;
+        [Tooltip("Holds the default stat training curve, used by stat teach choices with no override.")]
+        [SerializeField] private ProgressionConfigSO _progressionConfig;
         [SerializeField] private NPCTradeUI _tradeUI;
         [Tooltip("Give window opened by a ChoiceOption.requiredCategory choice (the player picks the item to hand over).")]
         [SerializeField] private GiveItemUI _giveItemUI;
@@ -783,24 +785,71 @@ namespace Game.World
         public bool CanAffordTeachChoice(TeachChoiceOption choice) =>
             choice != null && GetTeachCostShortfall(choice) == TeachCostShortfall.None;
 
-        /// <summary>Which of the choice's costs (gold / LP / stat requirements) the player can't currently meet.</summary>
-        public TeachCostShortfall GetTeachCostShortfall(TeachChoiceOption choice)
+        /// <summary>
+        /// What the choice gives and costs right now (spec-tiered-stat-training-costs): a skill's own price, or the stat
+        /// points priced by the choice's training curve (else ProgressionConfig's) at the current base stat. Used for the
+        /// label, the affordability check and the payment, so the price shown is the price paid.
+        /// </summary>
+        public TeachQuote GetTeachQuote(TeachChoiceOption choice)
+        {
+            if (choice == null) return TeachQuote.Invalid;
+            if (choice.IsSkill)
+            {
+                if (choice.skill != null) return TeachQuote.Skill(choice.skill.lpCost, choice.goldCost);
+                GameLog.Error(TAG, $"GetTeachQuote: '{choice.text}' is SkillBased with no skill assigned — choice unavailable");
+                return TeachQuote.Invalid;
+            }
+
+            if (choice.statToUpgrade == StatType.Defense)
+            {
+                GameLog.Error(TAG, $"GetTeachQuote: '{choice.text}' trains Defense, which has no base value — choice unavailable");
+                return TeachQuote.Invalid;
+            }
+            if (_playerStats == null)
+            {
+                GameLog.Error(TAG, "GetTeachQuote: PlayerStats not assigned — stat training unavailable");
+                return TeachQuote.Invalid;
+            }
+
+            StatTrainingCurveSO curve = choice.trainingCurveOverride;
+            if (curve == null && _progressionConfig == null)
+                GameLog.Error(TAG, "GetTeachQuote: ProgressionConfigSO not assigned on DialogueSystem — no default training curve");
+            else if (curve == null)
+                curve = _progressionConfig.statTrainingCurve;
+
+            TeachQuote quote = StatTraining.Quote(
+                curve, _playerStats.GetBaseStat(choice.statToUpgrade), choice.statPoints, choice.limitStat);
+            if (!quote.IsValid)
+                GameLog.Error(TAG, $"GetTeachQuote: no usable training curve for '{choice.text}' " +
+                    $"({(curve != null ? curve.name + " has no bands" : "no default curve")}) — training unavailable");
+            return quote;
+        }
+
+        /// <summary>Which of the choice's costs (gold / LP / stat and skill requirements) the player can't currently meet.</summary>
+        public TeachCostShortfall GetTeachCostShortfall(TeachChoiceOption choice) =>
+            GetTeachCostShortfall(choice, GetTeachQuote(choice));
+
+        /// <summary>Same, for a quote already taken from <see cref="GetTeachQuote"/>. An invalid quote is never payable.</summary>
+        public TeachCostShortfall GetTeachCostShortfall(TeachChoiceOption choice, TeachQuote quote)
         {
             var shortfall = TeachCostShortfall.None;
             if (choice == null) return shortfall;
+            if (!quote.IsValid) return TeachCostShortfall.Gold | TeachCostShortfall.LearningPoints;
 
-            if (choice.goldCost > 0 && (_goldSystem == null || _goldSystem.Gold < choice.goldCost))
+            if (quote.Gold > 0 && (_goldSystem == null || _goldSystem.Gold < quote.Gold))
                 shortfall |= TeachCostShortfall.Gold;
 
-            int effectiveLpCost = choice.skill != null ? choice.skill.lpCost : choice.statPoints;
-            if (effectiveLpCost > 0 && (_lpSystem == null || _lpSystem.CurrentLP < effectiveLpCost))
+            if (quote.Lp > 0 && (_lpSystem == null || _lpSystem.CurrentLP < quote.Lp))
                 shortfall |= TeachCostShortfall.LearningPoints;
 
-            // Stat requirements only apply to skill choices (stat path has no prerequisites).
-            if (choice.skill != null && choice.skill.statsRequirements.Count > 0)
+            // Requirements only apply to skill choices (stat path has no prerequisites).
+            if (choice.IsSkill)
             {
-                if (_playerStats == null || !_playerStats.ValidateStats(choice.skill.statsRequirements))
+                if (choice.skill.statsRequirements.Count > 0 &&
+                    (_playerStats == null || !_playerStats.ValidateStats(choice.skill.statsRequirements)))
                     shortfall |= TeachCostShortfall.Stats;
+                if (_playerSkills != null && !_playerSkills.HasRequiredSkills(choice.skill))
+                    shortfall |= TeachCostShortfall.Skills;
             }
 
             return shortfall;
@@ -837,16 +886,18 @@ namespace Game.World
         }
 
         /// <summary>
-        /// Deducts gold cost, then delegates to LearnSkill() (skill path) or TrySpendLP+UpgradeStat (stat path).
-        /// Must only be called after CanAffordTeachChoice() returned true.
+        /// Sells the choice at its <see cref="GetTeachQuote"/> price: LearnSkill() (skill) or UpgradeStat() (stat).
+        /// Nothing is spent when any cost can't be met.
         /// Advances to choice.confirmNextNode on success (null = close dialogue), or denyNextNode when stat is at cap.
         /// </summary>
         public void ApplyTeachChoice(TeachChoiceOption choice)
         {
             if (choice == null) return;
 
-            // ── Skill path ───────────────────────────────────────────────────────────
-            if (choice.skill != null)
+            TeachQuote quote = GetTeachQuote(choice);
+            if (!quote.IsValid) return; // GetTeachQuote logged why; nothing spent
+
+            if (choice.IsSkill)
             {
                 if (_playerSkills == null)
                 {
@@ -855,76 +906,47 @@ namespace Game.World
                     return;
                 }
 
-                // Guard: skill already learned (author omitted requiredMemory gate).
-                // Check BEFORE spending gold so no currency is lost.
+                // Guard: skill already learned (author omitted requiredMemory gate): nothing is spent.
                 if (_playerSkills.HasSkill(choice.skill.skillId))
                 {
                     GameLog.Warn(TAG, $"ApplyTeachChoice: skill '{choice.skill.displayName}' already learned — requiredMemory gate missing on this TeachChoiceOption");
                     AdvanceToNode(choice.confirmNextNode);
                     return;
                 }
-
-                // Spend gold first, then let LearnSkill() handle LP deduction.
-                if (choice.goldCost > 0)
-                {
-                    if (_goldSystem == null)
-                        GameLog.Warn(TAG, "ApplyTeachChoice: GoldSystem not assigned — gold cost skipped");
-                    else if (!_goldSystem.TrySpend(choice.goldCost))
-                    {
-                        GameLog.Error(TAG, $"ApplyTeachChoice: TrySpend({choice.goldCost}) failed — insufficient funds at apply time");
-                        return;
-                    }
-                }
-
-                if (!_playerSkills.LearnSkill(choice.skill))
-                    GameLog.Error(TAG, $"ApplyTeachChoice: LearnSkill({choice.skill.displayName}) failed unexpectedly");
             }
-            // ── Stat path ────────────────────────────────────────────────────────────
-            else
+            else if (quote.IsAtCap)
             {
-                // Stat cap check — no resources consumed if at or above limit
-                if (choice.limitStat > 0)
-                {
-                    if (_playerStats == null)
-                    {
-                        GameLog.Warn(TAG, "ApplyTeachChoice: PlayerStats not assigned — cannot evaluate limitStat; proceeding without cap check");
-                    }
-                    else
-                    {
-                        int baseStat = _playerStats.GetBaseStat(choice.statToUpgrade);
-                        if (baseStat >= choice.limitStat)
-                        {
-                            if (choice.denyNextNode == null)
-                                GameLog.Warn(TAG, $"ApplyTeachChoice: {choice.statToUpgrade} at cap ({baseStat}/{choice.limitStat}) but denyNextNode is null — closing dialogue");
-                            else
-                                GameLog.Info(TAG, $"ApplyTeachChoice: {choice.statToUpgrade} at cap ({baseStat}/{choice.limitStat}) — routing to denyNextNode");
-                            AdvanceToNode(choice.denyNextNode);
-                            return;
-                        }
-                    }
-                }
+                if (choice.denyNextNode == null)
+                    GameLog.Warn(TAG, $"ApplyTeachChoice: {choice.statToUpgrade} at cap ({choice.limitStat}) but denyNextNode is null — closing dialogue");
+                else
+                    GameLog.Info(TAG, $"ApplyTeachChoice: {choice.statToUpgrade} at cap ({choice.limitStat}) — routing to denyNextNode");
+                AdvanceToNode(choice.denyNextNode);
+                return;
+            }
 
-                if (choice.goldCost > 0)
-                {
-                    if (_goldSystem == null)
-                        GameLog.Warn(TAG, "ApplyTeachChoice: GoldSystem not assigned — gold cost skipped");
-                    else if (!_goldSystem.TrySpend(choice.goldCost))
-                    {
-                        GameLog.Error(TAG, $"ApplyTeachChoice: TrySpend({choice.goldCost}) failed — insufficient funds at apply time");
-                        return;
-                    }
-                }
+            // All or nothing: every cost is checked before anything is spent.
+            TeachCostShortfall shortfall = GetTeachCostShortfall(choice, quote);
+            if (shortfall != TeachCostShortfall.None)
+            {
+                GameLog.Error(TAG, $"ApplyTeachChoice: '{choice.text}' refused, short on {shortfall} — nothing spent");
+                return;
+            }
 
-                if (!_lpSystem.TrySpendLP(choice.statPoints))
+            if (choice.IsSkill)
+            {
+                // LearnSkill() spends the LP itself; the gold is taken only once the skill is granted.
+                if (!_playerSkills.LearnSkill(choice.skill))
                 {
-                    GameLog.Error(TAG, $"ApplyTeachChoice: TrySpendLP({choice.statPoints}) failed — insufficient LP at apply time");
+                    GameLog.Error(TAG, $"ApplyTeachChoice: LearnSkill({choice.skill.displayName}) failed unexpectedly — nothing spent");
                     return;
                 }
-
-                if (_playerStats == null)
-                    GameLog.Warn(TAG, "ApplyTeachChoice: PlayerStats not assigned — stat not upgraded");
-                else
-                    _playerStats.UpgradeStat(choice.statToUpgrade, choice.statPoints);
+                if (quote.Gold > 0) _goldSystem.TrySpend(quote.Gold);
+            }
+            else
+            {
+                _lpSystem.TrySpendLP(quote.Lp); // always > 0: training always costs LP
+                if (quote.Gold > 0) _goldSystem.TrySpend(quote.Gold);
+                _playerStats.UpgradeStat(choice.statToUpgrade, quote.Points);
             }
 
             AdvanceToNode(choice.confirmNextNode);

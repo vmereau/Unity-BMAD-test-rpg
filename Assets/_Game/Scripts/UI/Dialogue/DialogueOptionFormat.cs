@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Game.Dialogue;
+using Game.Progression;
 using UnityEngine;
 
 namespace Game.UI
@@ -120,20 +121,26 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// " (10 LP, 50g, Strength: 30)" — each part the player can't pay (<paramref name="shortfall"/>) in red.
-        /// Empty when the choice is free and has no stat requirement.
+        /// " (10 LP, 50g, Strength: 30)" — the price of <paramref name="quote"/> (<c>DialogueSystem.GetTeachQuote</c>), each
+        /// part the player can't pay (<paramref name="shortfall"/>) in red. A stat choice cut short by the trainer's cap
+        /// starts with what is really sold: " (only +3, 6 LP, 75g)". Empty when there is nothing to pay (stat at the cap,
+        /// free choice with no stat requirement). The skills it builds on are named, in red, only while one is missing.
         /// </summary>
-        public static string CostLabel(TeachChoiceOption choice, TeachCostShortfall shortfall)
+        public static string CostLabel(TeachChoiceOption choice, TeachQuote quote, TeachCostShortfall shortfall)
         {
             if (choice == null) return string.Empty;
-            int lpCost = choice.skill != null ? choice.skill.lpCost : choice.statPoints;
-            int gold = choice.goldCost;
-            bool hasStatReqs = choice.skill != null && choice.skill.statsRequirements.Count > 0;
-            if (lpCost <= 0 && gold <= 0 && !hasStatReqs) return string.Empty;
+            int lpCost = quote.Lp;
+            int gold = quote.Gold;
+            SkillSO skill = choice.IsSkill ? choice.skill : null;
+            bool hasStatReqs = skill != null && skill.statsRequirements.Count > 0;
+            bool skillsShort = skill != null && (shortfall & TeachCostShortfall.Skills) != 0;
+            if (lpCost <= 0 && gold <= 0 && !hasStatReqs && !skillsShort) return string.Empty;
 
             _sb.Clear();
             _sb.Append(" (");
             bool first = true;
+            if (quote.IsReduced)
+                AppendPart(ref first, $"only +{quote.Points}", false);
             if (lpCost > 0)
                 AppendPart(ref first, $"{lpCost} LP", (shortfall & TeachCostShortfall.LearningPoints) != 0);
             if (gold > 0)
@@ -141,9 +148,12 @@ namespace Game.UI
             if (hasStatReqs)
             {
                 bool statsShort = (shortfall & TeachCostShortfall.Stats) != 0;
-                foreach (var req in choice.skill.statsRequirements)
+                foreach (var req in skill.statsRequirements)
                     AppendPart(ref first, $"{req.statType}: {req.value}", statsShort);
             }
+            if (skillsShort)
+                foreach (SkillSO required in skill.skillRequirements)
+                    if (required != null) AppendPart(ref first, required.displayName, true);
             _sb.Append(')');
             return _sb.ToString();
         }

@@ -32,6 +32,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: Expert Lockpicking
@@ -50,6 +51,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: Beginner Pickpocketing
@@ -68,6 +70,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: Expert Pickpocketing
@@ -86,6 +89,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: Smithing
@@ -104,6 +108,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: +1 Strength
@@ -111,7 +116,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 10
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -122,6 +127,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 11400000, guid: 5d76ae4f3a8e44718b123d8a15487ce4, type: 2}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: +5 Strength
@@ -129,7 +135,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 50
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -140,6 +146,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 5
     limitStat: 0
+    trainingCurveOverride: {fileID: 11400000, guid: 5d76ae4f3a8e44718b123d8a15487ce4, type: 2}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: +1 Dexterity
@@ -147,7 +154,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 10
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -158,6 +165,7 @@ MonoBehaviour:
     statToUpgrade: 1
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 11400000, guid: 5d76ae4f3a8e44718b123d8a15487ce4, type: 2}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: +5 Dexterity
@@ -165,7 +173,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 50
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -176,6 +184,7 @@ MonoBehaviour:
     statToUpgrade: 1
     statPoints: 5
     limitStat: 0
+    trainingCurveOverride: {fileID: 11400000, guid: 5d76ae4f3a8e44718b123d8a15487ce4, type: 2}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: +1 Endurance
@@ -183,7 +192,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 10
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -194,6 +203,7 @@ MonoBehaviour:
     statToUpgrade: 2
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 11400000, guid: 5d76ae4f3a8e44718b123d8a15487ce4, type: 2}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: +5 Endurance
@@ -201,7 +211,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 50
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -212,6 +222,7 @@ MonoBehaviour:
     statToUpgrade: 2
     statPoints: 5
     limitStat: 0
+    trainingCurveOverride: {fileID: 11400000, guid: 5d76ae4f3a8e44718b123d8a15487ce4, type: 2}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: +1 Intelligence
@@ -219,7 +230,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 10
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -230,6 +241,7 @@ MonoBehaviour:
     statToUpgrade: 3
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 11400000, guid: 5d76ae4f3a8e44718b123d8a15487ce4, type: 2}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}
   - text: +5 Intelligence
@@ -237,7 +249,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 50
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -248,5 +260,6 @@ MonoBehaviour:
     statToUpgrade: 3
     statPoints: 5
     limitStat: 0
+    trainingCurveOverride: {fileID: 11400000, guid: 5d76ae4f3a8e44718b123d8a15487ce4, type: 2}
     confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
     denyNextNode: {fileID: 0}

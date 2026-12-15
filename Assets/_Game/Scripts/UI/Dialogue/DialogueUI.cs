@@ -1,5 +1,6 @@
 using Game.Core;
 using Game.Dialogue;
+using Game.Progression;
 using Game.World;
 using TMPro;
 using UnityEngine;
@@ -615,8 +616,9 @@ namespace Game.UI
 
         private void AddTeachChoiceButton(TeachChoiceOption choice, int slot)
         {
+            TeachQuote quote = _dialogueSystem != null ? _dialogueSystem.GetTeachQuote(choice) : TeachQuote.Invalid;
             TeachCostShortfall shortfall = _dialogueSystem != null
-                ? _dialogueSystem.GetTeachCostShortfall(choice)
+                ? _dialogueSystem.GetTeachCostShortfall(choice, quote)
                 : TeachCostShortfall.Gold | TeachCostShortfall.LearningPoints | TeachCostShortfall.Stats;
             bool canAfford = shortfall == TeachCostShortfall.None;
 
@@ -634,7 +636,7 @@ namespace Game.UI
             // Teach choices are repeatable purchases: never marked as asked. An unaffordable one is unavailable (no
             // action: greyed) with the unpayable cost parts in the danger colour.
             AddOptionButton(choice.text, slot, action,
-                richSuffix: DialogueOptionFormat.CostLabel(choice, shortfall));
+                richSuffix: DialogueOptionFormat.CostLabel(choice, quote, shortfall));
         }
 
         // Teach nodes (always, even past slot 10) and choice nodes left with no option. Plays exitNode — the teach

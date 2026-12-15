@@ -12,12 +12,15 @@ namespace Game.Editor
         private const float SPACING = 2f; // EditorGUIUtility.standardVerticalSpacing
         private const float STEP = LINE + SPACING;
 
-        // Fields always visible: text, requiredMemory, teachingType, goldCost, confirmNextNode
+        // Fields always visible: text, requiredMemory, teachingType, confirmNextNode
         // The leading LINE + already accounts for the foldout header row — do not count it here.
-        private const int ALWAYS_LINES = 5;
+        private const int ALWAYS_LINES = 4;
 
-        // StatBased extras: statToUpgrade, statPoints, limitStat, denyNextNode  →  4
-        // SkillBased extras: skill  →  1
+        // StatBased extras: statToUpgrade, statPoints, limitStat, trainingCurveOverride, denyNextNode
+        // (no goldCost: the training curve prices stats)
+        private const int STAT_LINES = 5;
+        // SkillBased extras: skill, goldCost
+        private const int SKILL_LINES = 2;
 
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
         {
@@ -44,7 +47,6 @@ namespace Game.Editor
                 y = DrawField(position, y, property, "text");
                 y = DrawField(position, y, property, "requiredMemory");
                 y = DrawField(position, y, property, "teachingType");
-                y = DrawField(position, y, property, "goldCost");
                 y = DrawField(position, y, property, "confirmNextNode");
 
                 var typeProp = property.FindPropertyRelative("teachingType");
@@ -53,12 +55,14 @@ namespace Game.Editor
                 if (isSkillBased)
                 {
                     y = DrawField(position, y, property, "skill");
+                    y = DrawField(position, y, property, "goldCost");
                 }
                 else // StatBased
                 {
                     y = DrawField(position, y, property, "statToUpgrade");
                     y = DrawField(position, y, property, "statPoints");
                     y = DrawField(position, y, property, "limitStat");
+                    y = DrawField(position, y, property, "trainingCurveOverride");
                     y = DrawField(position, y, property, "denyNextNode");
                 }
 
@@ -83,7 +87,7 @@ namespace Game.Editor
         {
             var typeProp = property.FindPropertyRelative("teachingType");
             if (typeProp == null) return 0;
-            return typeProp.enumValueIndex == (int)TeachingType.SkillBased ? 1 : 4;
+            return typeProp.enumValueIndex == (int)TeachingType.SkillBased ? SKILL_LINES : STAT_LINES;
         }
     }
 }

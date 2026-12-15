@@ -4,7 +4,8 @@ session: 2026-12-14
 recorded: 2026-12-14T17:03:23
 type: suggestion
 system: progression
-status: open
+status: done
+spec: spec-tiered-stat-training-costs.md
 title: Tiered cost curve for training base stats, overridable per trainer
 ---
 

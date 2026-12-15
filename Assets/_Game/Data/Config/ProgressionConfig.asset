@@ -19,4 +19,5 @@ MonoBehaviour:
   baseDexterity: 10
   baseEndurance: 10
   baseIntelligence: 10
+  statTrainingCurve: {fileID: 11400000, guid: b2a94a07466a4ead812af419f6df8357, type: 2}
   staminaPerEndurance: 5

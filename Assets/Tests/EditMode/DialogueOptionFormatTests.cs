@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Game.Dialogue;
+using Game.Progression;
 using Game.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -135,24 +136,24 @@ namespace Tests.EditMode
         [Test]
         public void CostLabel_OnlyShortGoldIsRed()
         {
-            var choice = new TeachChoiceOption { statPoints = 10, goldCost = 50 };
-            Assert.That(DialogueOptionFormat.CostLabel(choice, TeachCostShortfall.Gold),
+            Assert.That(DialogueOptionFormat.CostLabel(new TeachChoiceOption(), TeachQuote.Stat(10, false, 10, 50), TeachCostShortfall.Gold),
                 Is.EqualTo(" (10 LP, <color=#D4887E>50g</color>)"));
         }
 
         [Test]
         public void CostLabel_Affordable_HasNoColour()
         {
-            var choice = new TeachChoiceOption { statPoints = 2, goldCost = 0 };
-            Assert.That(DialogueOptionFormat.CostLabel(choice, TeachCostShortfall.None), Is.EqualTo(" (2 LP)"));
+            Assert.That(DialogueOptionFormat.CostLabel(new TeachChoiceOption(), TeachQuote.Stat(2, false, 2, 0), TeachCostShortfall.None), Is.EqualTo(" (2 LP)"));
         }
 
         [Test]
-        public void CostLabel_FreeChoice_IsEmpty()
-        {
-            var choice = new TeachChoiceOption { statPoints = 0, goldCost = 0 };
-            Assert.That(DialogueOptionFormat.CostLabel(choice, TeachCostShortfall.None), Is.Empty);
-        }
+        public void CostLabel_AtCap_IsEmpty() =>
+            Assert.That(DialogueOptionFormat.CostLabel(new TeachChoiceOption(), TeachQuote.AtCap, TeachCostShortfall.None), Is.Empty);
+
+        [Test]
+        public void CostLabel_CutShortByTheCap_SaysWhatIsSold() =>
+            Assert.That(DialogueOptionFormat.CostLabel(new TeachChoiceOption(), TeachQuote.Stat(3, true, 6, 75), TeachCostShortfall.Gold),
+                Is.EqualTo(" (only +3, 6 LP, <color=#D4887E>75g</color>)"));
 
         // ── OrderUnseenFirst ──────────────────────────────────────────────────
 

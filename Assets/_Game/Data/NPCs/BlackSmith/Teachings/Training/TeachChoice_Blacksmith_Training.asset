@@ -20,7 +20,7 @@ MonoBehaviour:
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
-    goldCost: 50
+    goldCost: 0
     requiredItem: {fileID: 0}
     requiredCategory: 0
     hideWhenMissing: 0
@@ -30,6 +30,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 1
     limitStat: 30
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 39cf917287e497d43b62022063c4ed0d, type: 2}
     denyNextNode: {fileID: 11400000, guid: 5f9018e3a5fda4c4e818d2bbb0522e4c, type: 2}
   - text: Smithing
@@ -46,5 +47,6 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 1
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 8288341ce076bb742a5e7e25a3534663, type: 2}
     denyNextNode: {fileID: 0}

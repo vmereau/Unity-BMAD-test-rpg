@@ -1039,6 +1039,7 @@ MonoBehaviour:
   _goldSystem: {fileID: 8568453877098799715}
   _lpSystem: {fileID: 7805096736339071647}
   _playerSkills: {fileID: 660869248586365014}
+  _progressionConfig: {fileID: 11400000, guid: a563ac841fe0eba4299dd3728d472f34, type: 2}
   _tradeUI: {fileID: 32427112177887266}
   _giveItemUI: {fileID: 395777248026035747}
   _playerInventory: {fileID: 1994668802294238475}

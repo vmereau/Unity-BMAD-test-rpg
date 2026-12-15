@@ -28,6 +28,10 @@ namespace Game.Progression
         public int baseEndurance = 10;
         public int baseIntelligence = 10;
 
+        [Header("Stat Training — spec-tiered-stat-training-costs")]
+        [Tooltip("LP and gold per trained base stat point, by band: the default for every trainer. A teach choice can override it.")]
+        public StatTrainingCurveSO statTrainingCurve;
+
         [Header("Stat Combat Effects — Story 3.6 (weapon damage scales 1:1 with WeaponSO.scalingStat)")]
         [Tooltip("Flat stamina pool added per Endurance point above base.")]
         public float staminaPerEndurance = 5f;

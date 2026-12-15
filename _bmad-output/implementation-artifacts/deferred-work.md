@@ -1922,7 +1922,7 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
   kind path, mocking him or his death closes the reveal, and with it all of Aldric's teaching (Dexterity, lockpicking,
   pickpocketing) and the lockpick routes of SealedPassage / SmugglersTunnel. Valentin plans more roads: each adds its
   own copy of `Mem_Cook_ThiefSide` with its fact, plus that fact on `Mem_Cook_FreeTime`'s invalidations.
-- **Teach at-cap line unreachable while unaffordable.** A stat row's cap is checked only on apply, but the UI disables
+- ~~**Teach at-cap line unreachable while unaffordable.**~~ Resolved 2026-12-15 (spec-tiered-stat-training-costs): a capped row costs nothing and stays pickable. A stat row's cap is checked only on apply, but the UI disables
   the row first when LP or gold are short, so a capped player without the cost never hears the at-cap line (any
   StatBased row: Aldric's Dexterity, Edric's Strength).
 - ~~**Tam refers the player to a dead Aldric.**~~ Resolved 2026-12-09 (quick wins): `KilledFact_Cook` closes `Mem_BeatenWorker_StashReported`; `Mem_BeatenWorker_StashReported_AldricDead` plays the chain without the Aldric line. `Text_BeatenWorker_StashReported_2` always plays; nothing checks

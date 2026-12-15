@@ -22,6 +22,7 @@
 | Kill XP | `level × 10` (`_xpOnKill` −1); an explicit value ≥ 0 overrides | `Entity.XpOnKill` |
 | Level curve | cumulative `100·n(n+1)/2` → 100, 300, 600, 1000, 1500 … 46 500 (30 levels) | `ProgressionConfig.xpPerLevel` |
 | Per level-up | +10 max HP, +10 LP | `ProgressionConfig` |
+| Training a base stat | each point priced by its band (*Stat training cost* below) | `StatTraining.Quote`, `StatTrainingCurve_Default` |
 
 Weapons choose their stat with `WeaponSO.scalingStat` (swords / axes / two-handed: Strength, bows: Dexterity).
 The armor floor (10 %) is what keeps late trash harmless but not zero, and bosses killable even with low damage.
@@ -33,9 +34,26 @@ arrows Pierce). Every value below is the same for all three types; the Armor and
 | | Start | Notes |
 |---|---|---|
 | Health | 40 | +10 per level → ~330 at level 30 |
-| STR / DEX / END / INT | 10 | 1 LP per point at trainers (Blacksmith STR cap 30) |
+| STR / DEX / END / INT | 10 | Trained at 1 LP per point and up (*Stat training cost*); Blacksmith STR and Cook DEX cap 30 |
 | LP | 10 per level | Skills cost 10–15 LP |
 | Origins | Blacksmith STR+5 END+5 · Joiner DEX+10 | ≈ one level of LP |
+
+## Stat training cost
+
+Default curve for every trainer (`Data/Config/StatTrainingCurve_Default`, spec-tiered-stat-training-costs; it replaces the
+flat 1 LP per point of spec-stat-scaling-balance). The band is read from the base stat **before** the point is bought:
+equipment is excluded, origin, meal and reward points count. A +5 sums five single points.
+
+| Base stat | LP per point | Gold per point | Total from 10, at the end of the band |
+|---|---|---|---|
+| 10 → 15 | 1 | 0 | 5 LP, 0 g |
+| 15 → 25 | 1 | 15 | 15 LP, 150 g |
+| 25 → 40 | 2 | 25 | 45 LP, 525 g |
+| 40 → 60 | 3 | 40 | 105 LP, 1,325 g |
+| 60 and up | 4 | 60 | 185 LP, 2,525 g at 80 |
+
+Reaching the current trainer cap (30) costs 25 LP + 275 g. Training always costs at least 1 LP per point; a special
+trainer may ask no gold, through a curve override on its teach choice (`Data/NPCs/TEACHING.md`).
 
 ## Tier bands
 
@@ -94,10 +112,10 @@ town guard early should be a mistake, as in Gothic.
 - **Fresh start fistfight vs a civilian (80 HP, armor 10):** fists (10 + STR 10) × 1 / 1 / 1.5 = 20 / 20 / 30 raw →
   10 / 10 / 20 per punch → 6 punches (2 combos). Hard but winnable; a guard (armor 25) stays out of reach.
 - **Level 10, STR 30, Flamberge (40), 30 armor:** 70 raw vs Guard → 45 per hit (4 hits); the guard's ~37 raw → 7.
-- **Level 25, STR 80, 60-dmg weapon, 70 armor, ~290 HP:** a wolf dies in 1 hit and bites for 1.8. Overpowered.
+- **Level 25, STR 80 (185 of ~240 LP when trained from 10), 60-dmg weapon, 70 armor, ~290 HP:** a wolf dies in 1 hit and bites for 1.8. Overpowered.
   A T4 boss (armor 110, raw 150): 30 per hit, 80 per bite → still a real fight.
 
 ## Out of scope (future)
 
-Damage types (edge / blunt / missile), NPC armor from worn `ArmorSO`, rising LP cost per stat point, Endurance → max
+Damage types (edge / blunt / missile), NPC armor from worn `ArmorSO`, Endurance → max
 health, knockout XP (`NPCEntity.XpOnKnockout`, still a flat 25).

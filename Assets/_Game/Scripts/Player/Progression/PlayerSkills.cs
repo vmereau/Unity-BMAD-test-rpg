@@ -90,19 +90,20 @@ namespace Game.Progression
                 }
             }
 
-            if (skill.skillRequirements.Count > 0)
+            if (!HasRequiredSkills(skill))
             {
-                foreach (SkillSO required in skill.skillRequirements)
-                {
-                    if (required == null) continue;
-                    if (!HasSkill(required.skillId))
-                    {
-                        GameLog.Warn(TAG, $"Skill requirement not met for {skill.displayName}: need {required.displayName}");
-                        return false;
-                    }
-                }
+                GameLog.Warn(TAG, $"Skill requirements not met for {skill.displayName}");
+                return false;
             }
 
+            return true;
+        }
+
+        /// <summary>True when every skill <paramref name="skill"/> builds on is already learned (empty slots skipped).</summary>
+        public bool HasRequiredSkills(SkillSO skill)
+        {
+            foreach (SkillSO required in skill.skillRequirements)
+                if (required != null && !HasSkill(required.skillId)) return false;
             return true;
         }
 

@@ -75,12 +75,12 @@ For each **teaching option**, collect:
 |-------|-------------|
 | Effect type | Skill or stat upgrade? |
 | **Skill choice** | Which `SkillSO` asset? (name / path). The LP cost is read from `SkillSO.lpCost` — do not ask for it separately |
-| **Stat choice** | Which `StatType`? (`Strength`, `Dexterity`, `Endurance`, `Intelligence`, `Defense`) and how many `statPoints`? and what `lpCost`? |
-| `goldCost` | Gold deducted on selection (0 = free) |
+| **Stat choice** | Which `StatType`? (`Strength`, `Dexterity`, `Endurance`, `Intelligence`, `Defense`) and how many `statPoints`? What cap (`limitStat`, 0 = none)? LP and gold come from the default training curve: do not ask for them. Only if the user wants special prices for this trainer, ask which `StatTrainingCurveSO` to set as `trainingCurveOverride` (`TEACHING.md` → Stat Price; LP is never below 1 per point) |
+| `goldCost` | **Skill choices only:** gold deducted on selection (0 = free) |
 | `requiredMemory` | Is this option memory-gated? (Null = always shown). Gate memories using `SkillFact` conditions are the standard way to show/hide options based on learned skills — see `Assets/_Game/Data/Skills/CLAUDE.md`. Gate memories must be in the owning NPC's `NPCEntity.memories` to function (save them under that NPC's `Memories/` folder). |
 
 **Stat Defense warning:** If the user requests a Defense stat upgrade, warn them:
-> "Defense has no base value in the stat system — a Defense upgrade logs a warning and does nothing at runtime. Are you sure you want to include it?"
+> "Defense has no base value in the stat system — a Defense choice is always unavailable at runtime. Which other stat should it train?"
 
 For **EDIT**, you need:
 - Which specific nodes, options, or fields to change
@@ -136,7 +136,7 @@ Assets to create:
   - Start_<NPC>_<Topic>.asset       (dialogueFact: <none = repeatable / DialogueFact_<NPC>_<Name> = one-shot>, text: "<label>")
   - Text_<NPC>_<Topic>.asset        ("<intro text...>")   ← if intro text provided
   - TeachChoice_<NPC>_<Topic>.asset
-      choices[0]: "+2 Strength" — StatBased, LP: 1, Gold: 30    ← text field value in quotes
+      choices[0]: "+2 Strength" — StatBased, default training curve, cap 30    ← text field value in quotes
       choices[1]: "Sword Mastery" — SkillBased, LP: 3, Gold: 50
       ...
   - Text_<NPC>_<Topic>_Confirm.asset ("<confirmation...>")  ← if confirmation text provided
@@ -179,15 +179,15 @@ For each `TeachChoiceOption`, set fields exactly as follows based on effect type
 - `skill` = reference to `SkillSO` asset
 - `statToUpgrade` = leave at default (0 / `Strength` — will be ignored at runtime)
 - `statPoints` = leave at default (1 — will be ignored at runtime)
-- `lpCost` = leave at default (0 — will be ignored at runtime; LP cost comes from `SkillSO.lpCost`)
-- `goldCost` = as specified
+- `goldCost` = as specified (the LP cost comes from `SkillSO.lpCost`)
 
 **Stat choice:**
 - `skill` = null (leave empty)
 - `statToUpgrade` = the chosen `StatType`
 - `statPoints` = as specified (min 1)
-- `lpCost` = as specified
-- `goldCost` = as specified
+- `limitStat` = as specified (0 = no cap); when > 0, also set `denyNextNode` to an at-cap text node
+- `trainingCurveOverride` = null for the default prices, else the chosen `StatTrainingCurveSO`
+- `goldCost` = 0 (ignored: the training curve prices stats)
 
 After each asset creation, check Unity console for errors (`read_console`).
 

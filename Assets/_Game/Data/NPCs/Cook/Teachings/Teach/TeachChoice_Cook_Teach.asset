@@ -21,7 +21,7 @@ MonoBehaviour:
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
     extraFacts: []
-    goldCost: 50
+    goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
@@ -32,6 +32,7 @@ MonoBehaviour:
     statToUpgrade: 1
     statPoints: 1
     limitStat: 30
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 2d3c9b8bfc76f464f8e18bccb9654260, type: 2}
     denyNextNode: {fileID: 11400000, guid: fdd3ff43467f9364981ba0ebef965dcb, type: 2}
   - text: Beginner Lockpicking
@@ -50,6 +51,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 0
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 7acc57b1404406049bd659ec0d7d6253, type: 2}
     denyNextNode: {fileID: 0}
   - text: Expert Lockpicking
@@ -68,6 +70,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 0
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: e3afbd85b346cc5408d5cbad41c767e8, type: 2}
     denyNextNode: {fileID: 0}
   - text: Beginner Pickpocketing
@@ -86,6 +89,7 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 0
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: c9a62e46e059ed24f818d7ef5928b9bb, type: 2}
     denyNextNode: {fileID: 0}
   - text: Expert Pickpocketing
@@ -104,5 +108,6 @@ MonoBehaviour:
     statToUpgrade: 0
     statPoints: 0
     limitStat: 0
+    trainingCurveOverride: {fileID: 0}
     confirmNextNode: {fileID: 11400000, guid: 14660510fe2ddd84384944292d245d4e, type: 2}
     denyNextNode: {fileID: 0}
