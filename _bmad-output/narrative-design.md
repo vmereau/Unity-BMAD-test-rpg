@@ -879,7 +879,7 @@ Music approach heavily inspired by **Kai Rosenkranz's Gothic 3 soundtrack** — 
 
 **Voice Elements:**
 
-Voice acting used for dialogue and environmental presence:
+Voices are used for environmental presence first (scope: Production Planning → Voice Acting):
 
 - **NPC Barks:** Short reactive lines from NPCs in the world (guards calling out, workers complaining, background chatter).
 - **Ambient Dialogue:** Overheard conversations that provide world-building and context without direct interaction.
@@ -1095,9 +1095,9 @@ High. Five ending paths, faction-driven quest branches, and NPC-scale consequenc
 
 ### Voice Acting
 
-**Approach:** Not planned at this stage
+**Approach:** Partial. NPC barks and shared dialogue lines are voiced with generated ElevenLabs voices: a dedicated voice for each named NPC, a small pool for nameless ones. A character can have its own version of any bark; otherwise it says the shared text in its own voice. Decisions: `_bmad-output/forge/generic-npc-voices/forged-idea.md`.
 
-**Future consideration:** Voice acting scope — full, partial, or barks only — will be designed in a later production pass once writing scope is better defined and budget is known.
+**Later pass:** Each character's own topics, in the same voice, once the quest text is final. Real actors are out of scope for now.
 
 ---
 

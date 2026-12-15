@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge report: NPC voices</title>
+<style>
+:root{--bg:#17130f;--panel:#211b15;--line:#3d3226;--ink:#e9dfcf;--dim:#ab9c86;--gold:#d0a052}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:920px;margin:0 auto;padding:48px 24px 72px}
+header{display:flex;gap:32px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:28px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:21px;color:var(--gold);margin:40px 0 12px}
+p{margin:0 0 10px}.dim{color:var(--dim)}svg{flex:none;width:200px;height:200px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{width:27%;font-weight:bold}th{color:var(--dim);font-weight:normal}
+li{margin:6px 0}ul,ol{padding-left:22px;margin:0}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cast div{background:var(--panel);border:1px solid var(--line);padding:12px 14px}.cast b{display:block}.cast span{color:var(--dim);font-size:14.5px}
+@media(max-width:640px){header{flex-direction:column-reverse;align-items:flex-start}svg{width:150px;height:150px}}
+</style></head><body><main>
+<header><div><h1>Voices for the NPCs of the camp</h1>
+<p>Barks and shared dialogue lines get a voice: a dedicated one for each named character, a small pool for nameless ones.</p>
+<p class="dim">Idea forge, 15 December 2026. Brief for the build: <code>forged-idea.md</code></p></div>
+<svg viewBox="0 0 200 200" role="img" aria-label="Wax seal: HARDENED">
+<path d="M100 6c14 0 20 9 33 13s25 3 33 14 5 22 12 34 17 19 16 33-12 20-16 33-2 25-13 34-22 7-34 13-18 15-31 14-20-10-33-14-25-2-33-13-6-22-13-34S5 114 6 100s12-19 16-32 3-25 13-33 22-6 33-12S87 6 100 6z" fill="#8e1f1a"/>
+<circle cx="100" cy="100" r="72" fill="#a52a22" stroke="#6d1410" stroke-width="4"/>
+<circle cx="100" cy="100" r="62" fill="none" stroke="#d9786c" stroke-width="1.5" stroke-dasharray="3 4"/>
+<g transform="rotate(-10 100 100)" fill="#f6ded2" text-anchor="middle" font-family="Georgia,serif">
+<path d="M82 62h36l-4 9h-9v7h12v7H83v-7h12v-7h-9z"/>
+<text x="100" y="112" font-size="20" font-weight="bold" textLength="112" lengthAdjust="spacingAndGlyphs">HARDENED</text>
+<text x="100" y="132" font-size="11">15 XII 2026</text></g></svg></header>
+
+<h2>Locked decisions</h2>
+<table>
+<tr><td>What is voiced now</td><td>All barks, and the shared lines shown in the dialogue window. Each character's own topics come later.</td></tr>
+<tr><td>Who gets which voice</td><td>Each of the 22 named NPCs gets a dedicated voice. Nameless NPCs use Wyatt or Sawyer. A named NPC borrows one of these two until it is cast.</td></tr>
+<tr><td>Recording</td><td>Every bark exists once per voice. The voice is set by hand on each NPC.</td></tr>
+<tr><td>Own lines</td><td>A character can have its own text for a bark; otherwise it says the shared text in its own voice.</td></tr>
+<tr><td>Missing clip</td><td>Subtitle only, with a console warning. Never a clip from another voice.</td></tr>
+<tr><td>Changed text</td><td>Punctuation only: the clip keeps playing and is listed for review. Any word: the clip is muted until regenerated.</td></tr>
+<tr><td>Several NPCs at once</td><td>The nearest speaks first, two more follow a moment later, three at most. The same clip never plays twice in a burst.</td></tr>
+<tr><td>Sound</td><td>In 3D, following the speaker. Voices have their own volume slider.</td></tr>
+<tr><td>Release</td><td>Licensed ElevenLabs voices from a paid plan, declared on Steam. A check blocks any clip made on the Free plan.</td></tr>
+</table>
+
+<h2>Order of work</h2>
+<ol><li>Rewrite the shared barks, with first own lines for Voss and Ketch.</li><li>Build the voice system.</li><li>Record Wyatt and Sawyer on the Free plan.</li><li>Playtest in the camp.</li><li>Take the paid plan, regenerate both voices, then cast the 22 named NPCs.</li></ol>
+
+<h2>Rejected, and why</h2>
+<table>
+<tr><td>One pool for everyone</td><td>Named characters need a voice of their own.</td></tr>
+<tr><td>Voicing all dialogue now</td><td>Quest text still changes, and a take can't be reproduced exactly.</td></tr>
+<tr><td>Filling gaps with another voice</td><td>A character would speak with two voices.</td></tr>
+<tr><td>Real actors</td><td>Out of scope. Clips can still be replaced one voice at a time later.</td></tr>
+</table>
+
+<h2>Weak points that remain</h2>
+<ul><li><b>Enough voices?</b> Nobody has checked that 22 distinct Infinity voices exist that fit these characters and can shout.</li>
+<li><b>Player reaction.</b> AI voices on named characters carry a risk with Steam players. The evidence is thin, and the risk is accepted.</li>
+<li><b>Voiced, then silent.</b> Until the later pass, NPCs are heard in barks but not on their own topics.</li></ul>
+
+<h2>Who tested it</h2>
+<div class="cast">
+<div><b>🎲 Samus Shepard, game designer</b><span>Wanted the whole camp voiced.</span></div>
+<div><b>📋 John, product manager</b><span>Asked what "voiced" really covers.</span></div>
+<div><b>🎮 Indie, solo dev</b><span>Refused to wait for casting before hearing anything.</span></div>
+<div><b>📚 Paige, technical writer</b><span>Caught Voss saying "thank you" against his own sheet.</span></div>
+<div><b>🏛️ Cloud Dragonborn, game architect</b><span>Asked for an identity on every line.</span></div>
+<div><b>😤 Grumbal, the adversary</b><span>Found the same clip playing twice at once.</span></div>
+<div><b>📏 Level, claim checker</b><span>Separated the Steam rule from the guesswork.</span></div>
+<div><b>🕹️ Link Freeman, game developer</b><span>Pushed to start on the Free plan.</span></div>
+<div><b>🎬 Odile Marchetti, casting director *</b><span>Pointed out that "generic" NPCs barely exist.</span></div>
+<div><b>🎧 Teun Baksh, voice director *</b><span>Named rewriting, not money, as the blocker.</span></div>
+<div><b>🎭 Perpetua Lindqvist, continuity supervisor *</b><span>Wanted every stand-in voice marked.</span></div>
+<div><b>🗡️ Bertil Okonkwo, RPG modder *</b><span>Objected to 22 voices sharing one script.</span></div>
+<div><b>🔍 Ines Falk, localization tester *</b><span>Preferred silence to wrong words.</span></div>
+<div><b>🎚️ Solveig Arnarson, game audio mixer *</b><span>Staggered the crowd.</span></div>
+<div><b>🎟️ Hadrien Moss, Steam reviewer *</b><span>Spoke for players who dislike AI voices.</span></div>
+<div><b>⚖️ Amadou Reyes, licensing lawyer *</b><span>Required Free clips to be marked.</span></div>
+</div><p class="dim" style="margin-top:12px">* Invented for this session.</p>
+</main></body></html>

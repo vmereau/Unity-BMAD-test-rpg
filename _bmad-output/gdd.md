@@ -682,8 +682,12 @@ block has a crunch, every perfect block has a distinct sharp ring. Stamina
 depletion is audible — labored breathing signals exhaustion. Environmental
 audio is rich: wind, water, fire, distant creature sounds.
 
-**Voice/Dialogue:** No voice acting for this prototype. Text-based dialogue
-with ambient vocal reactions (grunts, acknowledgment sounds) for interactions.
+**Voice/Dialogue:** NPC barks and shared dialogue lines (theft scolds, brush-offs)
+are voiced; each character's own topics stay text for now and are voiced in a
+later pass. Every named NPC has a dedicated voice; nameless NPCs share a small
+pool. Voices are generated with ElevenLabs on a paid plan, declared on Steam,
+heard from the NPC that speaks, and have their own volume slider. A line without
+a clip shows its subtitle only. Grunts remain for pain and effort.
 
 **Aesthetic Goals (Audio):**
 - Ambient world sounds carry more weight than music
@@ -852,7 +856,7 @@ The following features are explicitly not included in the prototype (v1.0):
 
 - **Multiplayer** — Solo experience only
 - **Console / Mobile ports** — PC via Steam exclusively
-- **Full voice acting** — Text dialogue with ambient vocal reactions only
+- **Full voice acting** — Only barks and shared dialogue lines are voiced; character topics stay text until a later pass
 - **Mod support** — No modding tools or hooks planned
 - **Companion system** — Solo player throughout
 - **Sound-based stealth** — Visibility cones only; audio detection deferred
@@ -895,7 +899,7 @@ The following features are explicitly not included in the prototype (v1.0):
 ## Document Information
 
 **Document:** Echoes of the Fallen - Game Design Document
-**Version:** 1.1
+**Version:** 1.2
 **Created:** 2026-02-28
 **Author:** Valentin
 **Status:** Complete
@@ -906,3 +910,4 @@ The following features are explicitly not included in the prototype (v1.0):
 |---|---|---|
 | 1.0 | 2026-02-28 | Initial GDD complete |
 | 1.1 | 2026-12-04 | Art Style: Gothic 1 Remake replaces A Plague Tale as a look reference, Of Ash and Steel added as a cautionary one; new In-Engine Look (grade, fog, night, per-zone exposure, screen effects, effects) from the look research |
+| 1.2 | 2026-12-15 | Voice/Dialogue: NPC barks and shared lines are voiced (dedicated voice per named NPC, pool for nameless ones); Out of Scope entry narrowed to character topics. From `forge/generic-npc-voices/forged-idea.md` |

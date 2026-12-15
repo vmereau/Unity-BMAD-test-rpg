@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ElevenLabs for generic NPC voices</title><style>
+:root{--bg:#fbfaf7;--fg:#1f1d1a;--muted:#6b665e;--card:#fff;--line:#e4e0d8;--accent:#8a4b1c;
+--ok:#2f6b3a;--okbg:#e3f1e5;--warn:#8a5a00;--warnbg:#fff1d0;--bad:#9b1c1c;--badbg:#fde2e2}
+@media (prefers-color-scheme:dark){:root{--bg:#17161a;--fg:#e9e6e0;--muted:#a39d93;--card:#211f25;--line:#3a3740;
+--accent:#e0a16b;--ok:#9fd8a8;--okbg:#1f3424;--warn:#f2c46b;--warnbg:#3a2f14;--bad:#f5a3a3;--badbg:#3f1d1d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:2rem 1.25rem 1rem;max-width:1100px;margin:auto}header h1{margin:.2rem 0;font-size:1.7rem}
+.meta{color:var(--muted);font-size:.92rem}.meta b{color:var(--fg)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;max-width:1100px;margin:auto;padding:0 1.25rem 3rem}
+nav{position:sticky;top:1rem;align-self:start;font-size:.9rem}nav a{display:block;color:var(--muted);text-decoration:none;padding:.2rem 0}
+nav a:hover{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.4rem;margin-bottom:1.2rem}
+.summary{border-left:5px solid var(--accent)}
+h2{margin-top:.2rem;font-size:1.3rem}h3{font-size:1.08rem;margin-top:1.4rem}
+a{color:var(--accent)}a.cite{text-decoration:none;font-size:.82em;vertical-align:super}
+code{background:var(--bg);padding:0 .25rem;border-radius:4px;font-size:.9em}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.6rem 0}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}th{background:var(--bg)}
+.badge{display:inline-block;padding:0 .45rem;border-radius:999px;font-size:.78rem;font-weight:600;border:1px solid}
+.badge.unverified{color:var(--warn);background:var(--warnbg);border-color:var(--warn)}
+.badge.low,.badge.disputed{color:var(--bad);background:var(--badbg);border-color:var(--bad)}
+.badge.verified{color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.legend{font-size:.85rem;color:var(--muted)}
+details summary{cursor:pointer;color:var(--accent)}
+ul,ol{padding-left:1.3rem}li{margin:.15rem 0}
+@media (max-width:820px){.layout{grid-template-columns:1fr}nav{position:static}}
+</style></head><body><header><div class="meta">Technical research · 2026-12-15</div>
+<h1>ElevenLabs for generic NPC voices</h1><div class="meta"><b>Decision:</b> which feature, model, plan and production method to use<br>
+<b>Depth:</b> standard · <b>Verification:</b> normal · <b>Claims:</b> <span class="badge verified">4 verified</span> <span class="badge unverified">9 unverified</span> <span class="badge disputed">1 disputed</span></div>
+<p class="legend">“Vendor only” means ElevenLabs is the only possible source; the sentence was read on its official page. Confidence for the other sources is in the source table.</p></header>
+<div class="layout"><nav><a href="#executive-summary">Executive summary</a><a href="#listening-test-result-2026-12-15">Listening test result (2026-12-15)</a><a href="#1-making-and-keeping-the-voices">1. Making and keeping the voices</a><a href="#2-model-and-acting">2. Model and acting</a><a href="#3-batch-production">3. Batch production</a><a href="#4-cost-and-rights">4. Cost and rights</a><a href="#cross-dimension-insights">Cross-dimension insights</a><a href="#recommendations">Recommendations</a><a href="#open-questions">Open questions</a><a href="#sources">Sources</a><a href="#verification-and-staleness-map">Verification and staleness map</a></nav><main><section id="executive-summary" class="card summary"><h2>Executive summary</h2><p><strong>What the evidence says to do:</strong> prototype on the Free plan now, pick voices by ear, then buy one paid month and regenerate everything that ships.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Recommendation</th>
+<th>Runner-up, and when it wins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voice source</td>
+<td><strong>Infinity voices (∞)</strong> from the Voice Library first</td>
+<td><strong>Voice Design</strong>, when no Infinity voice fits the character or a designed one wins the listening test</td>
+</tr>
+<tr>
+<td>Model</td>
+<td><strong>Eleven v4</strong> (<code>eleven_v4</code>)</td>
+<td><strong>Eleven v3</strong> (<code>eleven_v3</code>), if a designed voice sounds better on it</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td><strong>Free</strong> to test, then <strong>Creator</strong> for one month ($11 first month, then $22)</td>
+<td><strong>Starter</strong> ($6), if lines are made by hand on the website</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Website for auditions, then a <strong>small API script with a manifest</strong> for the batch</td>
+<td>Website only, for a batch small enough to click through</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three findings drive this:</p>
+<ol>
+<li><strong>Nothing generated on Free can ship, even after upgrading.</strong> Every shipped line must be generated during a paid subscription; those clips then stay licensed after cancelling <a class="cite" href="#src-4">[4]</a> <span class="badge unverified">unverified: vendor only</span><a class="cite" href="#src-5">[5]</a> <span class="badge unverified">unverified: vendor only</span>.</li>
+<li><strong>The vendor itself ranks designed voices below library voices</strong> and warns they may sound weaker on its current model <a class="cite" href="#src-10">[10]</a> <span class="badge unverified">unverified: vendor only</span><a class="cite" href="#src-12">[12]</a>. Infinity voices avoid the usual library risk of an owner withdrawing the voice <a class="cite" href="#src-13">[13]</a> <span class="badge unverified">unverified: vendor only</span>.</li>
+<li><strong>The job is small.</strong> The project's 73 shared and faction barks total 2,267 characters, so four voices with five takes each cost about 61,000 credits at most.</li>
+</ol>
+<p><strong>Biggest caveat:</strong> no source tested shouting on short game barks, or compared designed and library voices for game characters. A listening test has to settle voice and model.</p></section><section id="listening-test-result-2026-12-15" class="card"><h2>Listening test result (2026-12-15)</h2><p>Valentin listened to two Infinity voices on Eleven v4 (Free plan, website) and <strong>kept both</strong>. No designed voice and no v3 version was tested: the recommended option was good enough.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Game voice</th>
+<th>ElevenLabs voice</th>
+<th>Voice ID</th>
+<th>Normal / shouted pitch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>male_voice_1</code></td>
+<td>Wyatt - Seasoned Mentor</td>
+<td><code>FrS6cKLB1wg4WYgPa9GW</code></td>
+<td>118 / 321 Hz</td>
+</tr>
+<tr>
+<td><code>male_voice_2</code></td>
+<td>Sawyer - Midnight Storyteller</td>
+<td><code>8dEUmyPMdDdK91vboYih</code></td>
+<td>101 / 263 Hz</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Settings: <code>eleven_v4</code>, stability 50, similarity 75, English, MP3 44.1 kHz 128 kbps. Tags used: <code>[shouting]</code>, <code>[low, threatening]</code>, <code>[whispering]</code>.</li>
+<li>Pitch was measured on the clips. It rises more than 2.5 times on the shouted line, so the tag gives a real shout.</li>
+<li>The whisper peaks 12 to 15 dB below the first shout: the build needs a levelling rule per kind of line.</li>
+<li>Both voices are low and similar in pace. A third male voice should contrast with them (younger or rougher).</li>
+<li>Test clips: <code>Assets/_Game/Art/Sounds/humanoids/VoiceTest_Wyatt/</code> and <code>VoiceTest_Sawyer/</code>. Made on Free, so <strong>they cannot ship</strong>: regenerate on a paid plan.</li>
+</ul></section><section id="1-making-and-keeping-the-voices" class="card"><h2>1. Making and keeping the voices</h2><p><strong>Voice Design</strong> turns a text description into three candidate voices. You pay once, for the preview text (100 to 1,000 characters), and saving one uses a voice slot <a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-37">[37]</a>.</p>
+<ul>
+<li>ElevenLabs calls it "still experimental" and recommends a professional library voice instead when one fits <a class="cite" href="#src-12">[12]</a>.</li>
+<li>On Eleven v4, designed voices "may not be as performative or sound as good as with earlier models" <a class="cite" href="#src-10">[10]</a> <span class="badge unverified">unverified: vendor only</span>.</li>
+<li>Slots: Free 3, Starter 10, Creator 30. Voices taken from the library use none <a class="cite" href="#src-13">[13]</a> <span class="badge unverified">unverified: vendor only</span><a class="cite" href="#src-15">[15]</a>.</li>
+<li>After a downgrade, voices are kept but only as many as the plan allows are accessible. That page is written about cloned voices <a class="cite" href="#src-31">[31]</a>.</li>
+<li>No page promises that a designed voice is permanent, and none says it expires.</li>
+</ul>
+<p><strong>Voice Library</strong> voices come from other people or from ElevenLabs.</p>
+<ul>
+<li>If the owner set no notice period, "you'll lose access to the voice immediately" when they withdraw it <a class="cite" href="#src-13">[13]</a>. Clips already generated stay usable <a class="cite" href="#src-29">[29]</a>.</li>
+<li><strong>Infinity voices (∞)</strong> are made by ElevenLabs, "have an infinite notice period" and "will remain available" <a class="cite" href="#src-13">[13]</a>.</li>
+<li>On Free, library voices cannot be used through the API, and some are paid-only on the website too <a class="cite" href="#src-13">[13]</a>.</li>
+<li>Anyone can use them, so another game may have the same voice. For unnamed guards that is probably acceptable (our judgement).</li>
+</ul>
+<p><strong>Avoid the Default voices</strong> (George, Callum, Harry, Brian and others): they "will expire on December 31, 2026" <a class="cite" href="#src-14">[14]</a> <span class="badge unverified">unverified: vendor only</span>.</p>
+<p><strong>Other routes.</strong> Voice Remixing makes variations of a designed or Infinity voice, which could turn one good guard into several. Voice Changer converts a recording of you acting the line into the target voice <a class="cite" href="#src-35">[35]</a>.</p>
+<p><strong>Prompting a designed voice</strong> <a class="cite" href="#src-12">[12]</a>: state accent, age, gender, tone and pacing; put the accent first; avoid effect words such as "reverb"; use a paragraph as preview text, because short phrases "can sometimes sound abrupt or inconsistent"; keep guidance low for performance. The official examples include "An angry old pirate, loud and boisterous".</p></section><section id="2-model-and-acting" class="card"><h2>2. Model and acting</h2><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Status</th>
+<th>Fit for barks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eleven_v4</code></td>
+<td>Flagship since 28 September 2026, no beta label seen</td>
+<td>First choice. Documented for "gaming and animation" <a class="cite" href="#src-9">[9]</a> <span class="badge verified">verified</span><a class="cite" href="#src-11">[11]</a></td>
+</tr>
+<tr>
+<td><code>eleven_v3</code></td>
+<td>Generally available since 2 February 2026, now "previous generation" <a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-9">[9]</a></td>
+<td>Fallback, mainly for designed voices</td>
+</tr>
+<tr>
+<td><code>eleven_multilingual_v2</code></td>
+<td>Previous generation, still the API default <a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-17">[17]</a></td>
+<td>No acting tags; stable for long narration</td>
+</tr>
+<tr>
+<td>Flash v2.5</td>
+<td>Current, half price <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-9">[9]</a></td>
+<td>No acting tags</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Consistency.</strong> A seed does not guarantee the same take <a class="cite" href="#src-17">[17]</a>. One project got the same take from different seeds, and treats the saved file as "the only exact copy" of an approved one <a class="cite" href="#src-19">[19]</a><a class="cite" href="#src-36">[36]</a>. v4 may also "shift over time" <a class="cite" href="#src-10">[10]</a> <span class="badge unverified">unverified: vendor only</span>. <strong>Generate each voice's full set in one go, and archive the files.</strong></li>
+<li><strong>Voice choice matters most.</strong> That project shipped 9,517 short clips on v4 at stability 0.5 and similarity 0.75. It rejected one fully generated voice only after hearing it in game <a class="cite" href="#src-18">[18]</a> <span class="badge unverified">unverified: one project</span><a class="cite" href="#src-19">[19]</a>.</li>
+<li><strong>Shouting and whispering.</strong> Tags such as <code>[shouting]</code> and <code>[whispers]</code> work on v3 and v4 only. They work best when the voice already speaks that way: "A meditative voice shouldn't shout" <a class="cite" href="#src-16">[16]</a>. An older help page says designed voices tend to be "more tempered and less emotional" than clones <a class="cite" href="#src-34">[34]</a> <span class="badge low">low</span>.</li>
+<li><strong>Very short lines.</strong> During the v3 alpha, ElevenLabs warned that very short prompts give inconsistent results <a class="cite" href="#src-33">[33]</a> <span class="badge low">low</span>. The warning is gone from today's docs. Two projects use v4 for clips of a few words and report no invented words <a class="cite" href="#src-19">[19]</a><a class="cite" href="#src-20">[20]</a> <span class="badge verified">verified</span>.</li>
+<li><strong><code>next_text</code> cuts clips short on v4.</strong> In one project's test, 30 of 40 clips made with it were still at speech level in their last 10 ms, against none without it <a class="cite" href="#src-18">[18]</a>.</li>
+<li><strong>v4 and v3 differ in loudness.</strong> One reviewer measured v3 dialogue about 12 dB louder <a class="cite" href="#src-24">[24]</a> <span class="badge low">low</span>. Don't mix models without levelling.</li>
+<li><strong>Grunts.</strong> The Sound Effects page offers no voice selection, so a grunt made there won't match the character <a class="cite" href="#src-30">[30]</a>. Tags cover laughs, sighs and gulps; none is documented for pain or effort <a class="cite" href="#src-16">[16]</a>.</li>
+</ul></section><section id="3-batch-production" class="card"><h2>3. Batch production</h2><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Good for</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website</td>
+<td>Auditions, hand-picked takes</td>
+<td>Two free regenerations per line, website only, within two hours <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-23">[23]</a>. No tool found that takes a list and returns one file per line</td>
+</tr>
+<tr>
+<td>Hosted MCP server</td>
+<td>Designing and auditioning from Claude</td>
+<td>Links expire after about two hours; each retry is charged <a class="cite" href="#src-22">[22]</a></td>
+</tr>
+<tr>
+<td>API script</td>
+<td>The real batch, redoing single lines</td>
+<td>No free regenerations <a class="cite" href="#src-23">[23]</a></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The local <code>elevenlabs-mcp</code> server is deprecated</strong> in favour of the hosted one <a class="cite" href="#src-21">[21]</a> <span class="badge unverified">unverified: vendor only</span>. Older tutorials still point to it.</li>
+<li><strong>File quality depends on the plan:</strong> 128 kbps MP3 by default, 192 kbps from Creator, 44.1 kHz WAV from Pro <a class="cite" href="#src-17">[17]</a>. 128 kbps should be enough for mono barks (our judgement; check in the listening test).</li>
+<li><strong>The pattern that works in practice</strong> <a class="cite" href="#src-20">[20]</a> <span class="badge verified">verified</span><a class="cite" href="#src-36">[36]</a>: a text file of lines, a manifest recording text, voice, model and settings for each clip, a dry run that prints the cost, and regeneration of only the lines that changed. Keep the original files.</li>
+<li><strong>Post-processing</strong> <a class="cite" href="#src-36">[36]</a>: trim silence at both ends and apply one fixed gain per clip. Level whispers, speech and shouts as separate groups.</li>
+<li><strong>Free plan and VPNs:</strong> a VPN or shared connection can get Free usage disabled <a class="cite" href="#src-32">[32]</a>.</li>
+</ul></section><section id="4-cost-and-rights" class="card"><h2>4. Cost and rights</h2><p><strong>Plans</strong> <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-3">[3]</a></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price per month</th>
+<th>Credits</th>
+<th>Commercial licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>$0</td>
+<td>10,000</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Starter</td>
+<td>$6 (first month $1, offer ends 29 December)</td>
+<td>30,000</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Creator</td>
+<td>$22 (first month $11)</td>
+<td>121,000</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>$99</td>
+<td>600,000</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>v4, v3 and Multilingual v2 cost one credit per character <a class="cite" href="#src-1">[1]</a>.</p>
+<p><strong>Estimate for this project.</strong> The 73 lines in the shared bark folder (including the Company and Gang brush-offs) hold 2,267 characters. Adding an 11-character tag to each makes about 3,070 per voice. Tags are billed on v3 by one reseller <a class="cite" href="#src-25">[25]</a>; v4 is assumed to do the same.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Four voices, all 73 lines (292 clips)</th>
+<th>Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One take each</td>
+<td>about 12,300</td>
+</tr>
+<tr>
+<td>Three takes each, all charged</td>
+<td>about 36,800</td>
+</tr>
+<tr>
+<td>Five takes each, all charged</td>
+<td>about 61,400</td>
+</tr>
+<tr>
+<td>Website, up to three takes using free regenerations</td>
+<td>about 12,300</td>
+</tr>
+</tbody>
+</table></div>
+<p>Creator covers every row in one month. Starter covers the website route. Its API allowance is unclear: one official page implies 30,000 characters and another says 75,000 <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a> <span class="badge disputed">disputed</span>.</p>
+<p><strong>Rights</strong></p>
+<ul>
+<li>Free is for non-commercial use only <a class="cite" href="#src-6">[6]</a>. "Content created outside of a paid subscription (before or after) cannot be used commercially" <a class="cite" href="#src-4">[4]</a> <span class="badge unverified">unverified: vendor only</span>.</li>
+<li>Clips made while paying keep their commercial licence "forever" <a class="cite" href="#src-5">[5]</a> <span class="badge unverified">unverified: vendor only</span>.</li>
+<li><strong>A voice designed on Free is a grey area.</strong> No page says whether it can be used for paid clips after upgrading. The likely reading is that you keep the voice and regenerate the lines. Infinity voices avoid the question.</li>
+<li><strong>Beta services cannot be used commercially</strong> <a class="cite" href="#src-7">[7]</a> <span class="badge unverified">unverified: vendor only</span>. Neither v3 nor v4 carries a beta label today. Voice Design is called "experimental" <a class="cite" href="#src-12">[12]</a>, and whether that counts as beta is not addressed.</li>
+<li>No revenue cap, unit cap or ban on games was found in the terms.</li>
+</ul>
+<p><strong>Steam</strong></p>
+<ul>
+<li>AI-generated content that ships and is consumed by players, including "sound", must be declared in the Content Survey <a class="cite" href="#src-26">[26]</a> <span class="badge verified">verified</span>. The notice appears on the store page <a class="cite" href="#src-27">[27]</a>.</li>
+<li>Reaction is a real risk: a solo developer replaced AI voice lines with actors and offered refunds after a backlash in October 2026 <a class="cite" href="#src-28">[28]</a>. That game satirised AI, which sharpened the reaction.</li>
+</ul></section><section id="cross-dimension-insights" class="card"><h2>Cross-dimension insights</h2><ul>
+<li><strong>Infinity voices win on three separate points:</strong> they suit the current model, they have no owner who can withdraw them, and they avoid the question of voices designed on Free. Their cost is that Free cannot reach them through the API, so test them on the website.</li>
+<li><strong>Finalise the text before paying.</strong> Clips cannot be reproduced exactly and later additions may sound different, so a text change after recording costs more than credits. <code>deferred-work.md</code> already notes that the shared barks use an older writing style.</li>
+<li><strong>The rights rule reaches existing sounds.</strong> The project's current ElevenLabs sound effects fall under the same rule. Any made on the Free plan must be regenerated on a paid plan before release.</li>
+<li><strong>The Steam notice may not be an extra cost.</strong> The project already uses AI-generated art and sound, so a disclosure is probably needed anyway. Voices are simply the most audible part of it.</li>
+</ul></section><section id="recommendations" class="card"><h2>Recommendations</h2><ol>
+<li><strong>Run the listening test on Free, on the website</strong> (about 3,500 of the 10,000 monthly credits):
+   - Two Infinity voices that already sound rough or loud, and two designed ones.
+   - The same five barks for each: one shout, one threat, one whisper, one plain line, and one of one to three words.
+   - Every voice on both v4 and v3. Listen blind, then in game with distance and footsteps.
+   - Confidence: high that a test is needed, because public evidence is missing.</li>
+<li><strong>Settle the design with <code>bmad-forge-idea</code>.</strong> Open decisions: number of voices, how an NPC gets one, whether each voice records every line, what happens when text changes, and the GDD line that excludes voice acting.</li>
+<li><strong>Revise the bark text before any paid generation.</strong> Confidence: high.</li>
+<li><strong>Build with <code>gds-quick-dev</code>, barks first.</strong> Constraints for the spec: stable line ids, a voice id separate from the ElevenLabs id, a manifest, archived original files, no <code>next_text</code>, one model per voice. Confidence: medium, from two open-source projects.</li>
+<li><strong>Pay only when text, voices and playback are ready.</strong> Take one Creator month, generate everything, download the originals, then cancel if nothing else needs it. Confidence: high on rights; check prices on the day.</li>
+<li><strong>Ask ElevenLabs support before shipping a designed voice:</strong> can one created on Free be used for commercial clips after upgrading, and is Voice Design a Beta Service?</li>
+</ol></section><section id="open-questions" class="card"><h2>Open questions</h2><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>How to answer it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do designed or Infinity voices shout better on short barks?</td>
+<td>The listening test</td>
+</tr>
+<tr>
+<td>Can a voice designed on Free be used commercially later?</td>
+<td>ElevenLabs support</td>
+</tr>
+<tr>
+<td>Does v4 bill audio tags, and how much API use does Starter include?</td>
+<td>Watch the credit counter on the first calls</td>
+</tr>
+<tr>
+<td>Are 48 kHz WAV files available below Pro?</td>
+<td>One test API call</td>
+</tr>
+<tr>
+<td>What do game developers say on Reddit?</td>
+<td>Not readable from here; a manual look at r/ElevenLabs</td>
+</tr>
+</tbody>
+</table></div></section><section id="sources" class="card"><h2>Sources</h2><details><summary>Show the 37 sources</summary><div class="tablewrap"><table class="sources"><tbody><tr id="src-1"><td>[1]</td><td>Plans, credits per character, free regenerations</td><td><a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">ElevenLabs pricing</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-2"><td>[2]</td><td>API character allowances</td><td><a href="https://elevenlabs.io/pricing/api" target="_blank" rel="noopener">ElevenLabs API pricing</a></td><td>undated</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-3"><td>[3]</td><td>Starter price change in April 2026</td><td><a href="https://pricingsaas.com/companies/elevenlabs/diffs/2026W17" target="_blank" rel="noopener">PricingSaaS</a></td><td>2026-04-21</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-4"><td>[4]</td><td>Free content never commercial</td><td><a href="https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform.md" target="_blank" rel="noopener">ElevenLabs Help Center</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-5"><td>[5]</td><td>Licence kept after cancelling</td><td><a href="https://elevenlabs.io/docs/help-center/account/general/what-happens-to-my-content-after-my-subscription-ends.md" target="_blank" rel="noopener">ElevenLabs Help Center</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-6"><td>[6]</td><td>Free users: non-commercial only</td><td><a href="https://elevenlabs.io/terms-of-use" target="_blank" rel="noopener">ElevenLabs Terms</a></td><td>2026-10-09</td><td>2026-12-15</td><td>high</td></tr><tr id="src-7"><td>[7]</td><td>Beta services barred from commercial use</td><td><a href="https://elevenlabs.io/bsa" target="_blank" rel="noopener">ElevenLabs Beta Services Addendum</a></td><td>2024-11-13</td><td>2026-12-15</td><td>high</td></tr><tr id="src-8"><td>[8]</td><td>v3 generally available</td><td><a href="https://elevenlabs.io/blog/eleven-v3-is-now-generally-available" target="_blank" rel="noopener">ElevenLabs blog</a></td><td>2026-02-02</td><td>2026-12-15</td><td>high</td></tr><tr id="src-9"><td>[9]</td><td>Model list and status</td><td><a href="https://elevenlabs.io/docs/overview/models" target="_blank" rel="noopener">ElevenLabs docs</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-10"><td>[10]</td><td>v4 behaviour, warning on designed voices</td><td><a href="https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4" target="_blank" rel="noopener">ElevenLabs docs</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-11"><td>[11]</td><td>v4 launch date</td><td><a href="https://elevenlabs.io/docs/changelog" target="_blank" rel="noopener">ElevenLabs changelog</a></td><td>2026-09-28</td><td>2026-12-15</td><td>high</td></tr><tr id="src-12"><td>[12]</td><td>Voice Design process, prompting, &quot;experimental&quot;</td><td><a href="https://elevenlabs.io/docs/eleven-creative/voices/voice-design" target="_blank" rel="noopener">ElevenLabs docs</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-13"><td>[13]</td><td>Library notice periods, Infinity voices, Free limits</td><td><a href="https://elevenlabs.io/docs/eleven-creative/voices/voice-library" target="_blank" rel="noopener">ElevenLabs docs</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-14"><td>[14]</td><td>Default voices expire</td><td><a href="https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices" target="_blank" rel="noopener">ElevenLabs Help Center</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-15"><td>[15]</td><td>Voice slots per plan</td><td><a href="https://elevenlabs.io/docs/help-center/account/general/how-many-voice-slots-do-i-get-per-tier-and-how-can-i-increase-it" target="_blank" rel="noopener">ElevenLabs Help Center</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-16"><td>[16]</td><td>Audio tags, shouting depends on the voice</td><td><a href="https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices" target="_blank" rel="noopener">ElevenLabs docs</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-17"><td>[17]</td><td>Output formats, seed, default model</td><td><a href="https://elevenlabs.io/docs/api-reference/text-to-speech/convert" target="_blank" rel="noopener">ElevenLabs API reference</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-18"><td>[18]</td><td>v4 settings and `next_text` measurements</td><td><a href="https://github.com/iracedeck/iracedeck/blob/master/docs/superpowers/specs/2026-11-06-issue-1643-default-engineer-new-model.md" target="_blank" rel="noopener">iRaceDeck spec</a></td><td>2026-11</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-19"><td>[19]</td><td>9,517 short clips on v4, seed test</td><td><a href="https://github.com/iracedeck/iracedeck/pull/1712" target="_blank" rel="noopener">iRaceDeck PR 1712</a></td><td>2026-11-16</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-20"><td>[20]</td><td>Short clips on v4, manifest workflow</td><td><a href="https://github.com/kadmon76/flip/pull/73" target="_blank" rel="noopener">FLIP PR 73</a></td><td>2026-10-21</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-21"><td>[21]</td><td>Local MCP server deprecated</td><td><a href="https://github.com/elevenlabs/elevenlabs-mcp" target="_blank" rel="noopener">ElevenLabs on GitHub</a></td><td>2026-08-20</td><td>2026-12-15</td><td>high</td></tr><tr id="src-22"><td>[22]</td><td>Hosted MCP tools and limits</td><td><a href="https://elevenlabs.io/docs/eleven-creative/mcp" target="_blank" rel="noopener">ElevenLabs docs</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-23"><td>[23]</td><td>Free regenerations: website only</td><td><a href="https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/is-there-a-way-to-preview-audio-without-losing-quota-before-downloading" target="_blank" rel="noopener">ElevenLabs Help Center</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-24"><td>[24]</td><td>v3 louder than v4</td><td><a href="https://flick.art/blog/eleven-v4-guide" target="_blank" rel="noopener">Flick</a></td><td>2026</td><td>2026-12-15</td><td>low</td></tr><tr id="src-25"><td>[25]</td><td>Tags billed as characters on v3</td><td><a href="https://vercel.com/ai-gateway/models/elevenlabs/eleven-v3" target="_blank" rel="noopener">Vercel AI Gateway</a></td><td>undated</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-26"><td>[26]</td><td>AI content survey covers sound</td><td><a href="https://partner.steamgames.com/doc/gettingstarted/contentsurvey" target="_blank" rel="noopener">Steamworks</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-27"><td>[27]</td><td>Disclosure shown on the store page</td><td><a href="https://www.videogameschronicle.com/news/valve-has-significantly-rewritten-steams-rules-for-how-developers-much-disclose-ai-use/" target="_blank" rel="noopener">Video Games Chronicle</a></td><td>2026-01-17</td><td>2026-12-15</td><td>high</td></tr><tr id="src-28"><td>[28]</td><td>Solo developer replaced AI voices</td><td><a href="https://www.pcgamer.com/gaming-industry/game-development/i-drank-from-the-chalice-of-blood-indie-dev-scrubs-his-game-of-ai-generated-voice-lines-having-previously-described-the-technology-as-anti-human-and-anti-art/" target="_blank" rel="noopener">PC Gamer</a></td><td>2026-10-24</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-29"><td>[29]</td><td>Clips survive a voice&#x27;s withdrawal</td><td><a href="https://elevenlabs.io/vla" target="_blank" rel="noopener">ElevenLabs Voice Library Addendum</a></td><td>2026-03-06</td><td>2026-12-15</td><td>high</td></tr><tr id="src-30"><td>[30]</td><td>Sound Effects takes a text prompt only</td><td><a href="https://elevenlabs.io/docs/overview/capabilities/sound-effects" target="_blank" rel="noopener">ElevenLabs docs</a></td><td>undated</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-31"><td>[31]</td><td>Voices after a downgrade</td><td><a href="https://elevenlabs.io/docs/help-center/account/general/what-happens-to-my-cloned-voices-when-i-downgrade-the-tier" target="_blank" rel="noopener">ElevenLabs Help Center</a></td><td>undated</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-32"><td>[32]</td><td>Free usage disabled over VPN</td><td><a href="https://elevenlabs.io/docs/help-center/account/general/what-does-unusual-activity-detected-free-tier-usage-disabled-if-you-are-using-proxy-vpn-you-might-need-to-purchase-a-paid-plan-to-not-trigger-our-abuse-detectors-mean" target="_blank" rel="noopener">ElevenLabs Help Center</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-33"><td>[33]</td><td>Short-prompt warning, v3 alpha</td><td><a href="https://web.archive.org/web/20251017011110/https://elevenlabs.io/docs/best-practices/prompting/eleven-v3" target="_blank" rel="noopener">ElevenLabs docs, archived</a></td><td>2025-10-17</td><td>2026-12-15</td><td>low</td></tr><tr id="src-34"><td>[34]</td><td>Designed voices less emotional than clones</td><td><a href="https://elevenlabs.io/docs/help-center/troubleshooting/why-is-my-voice-monotonous-too-chaotic-doesnt-sound-similar-etc" target="_blank" rel="noopener">ElevenLabs Help Center</a></td><td>undated</td><td>2026-12-15</td><td>low</td></tr><tr id="src-35"><td>[35]</td><td>Remixing; Voice Changer is documented at /capabilities/voice-changer</td><td><a href="https://elevenlabs.io/docs/overview/capabilities/voice-remixing" target="_blank" rel="noopener">ElevenLabs docs</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr><tr id="src-36"><td>[36]</td><td>Manifest, trimming, loudness in practice</td><td><a href="https://github.com/iracedeck/iracedeck/blob/master/packages/audio-assets/CLAUDE.md" target="_blank" rel="noopener">iRaceDeck audio notes</a></td><td>2026-11-16</td><td>2026-12-15</td><td>medium</td></tr><tr id="src-37"><td>[37]</td><td>Preview text limits, design models</td><td><a href="https://elevenlabs.io/docs/api-reference/text-to-voice/design" target="_blank" rel="noopener">ElevenLabs API reference</a></td><td>undated</td><td>2026-12-15</td><td>high</td></tr></tbody></table></div></details></section><section id="verification-and-staleness-map" class="card"><h2>Verification and staleness map</h2><p>14 load-bearing claims were logged: 4 confirmed by an independent publisher, 9 resting on one source, 1 disputed (the Starter API allowance). Seven of the nine are ElevenLabs' own rules or statements, where no independent source exists; their decisive sentences were read on the official pages. The other two are measurements by one project or reviewer (<code>next_text</code>, loudness).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Re-check by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v4 is the current model with no beta label; Default voices retired</td>
+<td>2027-01-01</td>
+</tr>
+<tr>
+<td><code>next_text</code> cuts v4 clips short</td>
+<td>2027-02-01</td>
+</tr>
+<tr>
+<td>Plan prices, credits, Starter API allowance; designed voices weaker on v4</td>
+<td>2027-03-01</td>
+</tr>
+<tr>
+<td>Commercial rights; Steam disclosure rule</td>
+<td>2027-06-01, and again just before paying and before release</td>
+</tr>
+</tbody>
+</table></div>
+<p>Earliest re-check: <strong>2027-01-01</strong>.</p></section></main></div></body></html>
