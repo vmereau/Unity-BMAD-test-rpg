@@ -1,0 +1,579 @@
+{
+    "voice": "Voice_Male1_Wyatt",
+    "date": "2026-12-15",
+    "origin": {
+        "vendorVoice": "Wyatt - Seasoned Mentor",
+        "vendorVoiceId": "FrS6cKLB1wg4WYgPa9GW",
+        "foundIn": "Voice Library (Infinity)",
+        "model": "eleven_v4",
+        "settings": "stability 50, similarity 75, English"
+    },
+    "recordings": [
+        {
+            "file": "ElevenLabs_2026-12-15T18_52_50_Wyatt - Seasoned Mentor_pvc_s50_sim75_v4.mp3",
+            "plan": "Free"
+        }
+    ],
+    "lines": [
+        {
+            "source": "0124b84f71bbb544ab438274b9ac916d",
+            "sourceName": "Barks_Company_BrushOff",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "I can't be seen talking to you. Go on."
+        },
+        {
+            "source": "0124b84f71bbb544ab438274b9ac916d",
+            "sourceName": "Barks_Company_BrushOff",
+            "lineId": 3,
+            "delivery": "Plain",
+            "text": "I've orders not to deal with you, so don't ask."
+        },
+        {
+            "source": "5f5779fa985546d42b163c8747cd18bc",
+            "sourceName": "Barks_FriendlyAssist",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "I'm with you!"
+        },
+        {
+            "source": "5f5779fa985546d42b163c8747cd18bc",
+            "sourceName": "Barks_FriendlyAssist",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "Hold on, I'm coming!"
+        },
+        {
+            "source": "5f5779fa985546d42b163c8747cd18bc",
+            "sourceName": "Barks_FriendlyAssist",
+            "lineId": 3,
+            "delivery": "Shout",
+            "text": "You're not alone in this!"
+        },
+        {
+            "source": "a9325c13e116923429d66ccc668cd14c",
+            "sourceName": "Barks_FriendlyDisappointed",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "I thought better of you than this."
+        },
+        {
+            "source": "a9325c13e116923429d66ccc668cd14c",
+            "sourceName": "Barks_FriendlyDisappointed",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "Why did you make me do that?"
+        },
+        {
+            "source": "a9325c13e116923429d66ccc668cd14c",
+            "sourceName": "Barks_FriendlyDisappointed",
+            "lineId": 3,
+            "delivery": "Plain",
+            "text": "Sleep it off, and think about what you did."
+        },
+        {
+            "source": "d0d03148437593047a3be89fec9e968f",
+            "sourceName": "Barks_FriendlyWarn",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "Are you mad? It's me!"
+        },
+        {
+            "source": "d0d03148437593047a3be89fec9e968f",
+            "sourceName": "Barks_FriendlyWarn",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "Hey! I'm on your side!"
+        },
+        {
+            "source": "d0d03148437593047a3be89fec9e968f",
+            "sourceName": "Barks_FriendlyWarn",
+            "lineId": 3,
+            "delivery": "Shout",
+            "text": "Stop that! What's got into you?"
+        },
+        {
+            "source": "b9eab9914986419fae8ed43841f86ec0",
+            "sourceName": "Barks_Gang_BrushOff",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "Keep walking. There's nothing here for you."
+        },
+        {
+            "source": "b9eab9914986419fae8ed43841f86ec0",
+            "sourceName": "Barks_Gang_BrushOff",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "Brann says you're not to be dealt with. So you're not."
+        },
+        {
+            "source": "b9eab9914986419fae8ed43841f86ec0",
+            "sourceName": "Barks_Gang_BrushOff",
+            "lineId": 3,
+            "delivery": "Plain",
+            "text": "Not you. Come back when you're welcome."
+        },
+        {
+            "source": "7ebb3f0755ff3154ea2504cc7e5e652b",
+            "sourceName": "Barks_HostileSight",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "You! You're dead!"
+        },
+        {
+            "source": "7ebb3f0755ff3154ea2504cc7e5e652b",
+            "sourceName": "Barks_HostileSight",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "Look what's come my way! This won't take long!"
+        },
+        {
+            "source": "7ebb3f0755ff3154ea2504cc7e5e652b",
+            "sourceName": "Barks_HostileSight",
+            "lineId": 3,
+            "delivery": "Threat",
+            "text": "You've come to the wrong place, friend."
+        },
+        {
+            "source": "1ca1aa327e86edf4f9c820bb0ac98d18",
+            "sourceName": "Barks_KnockoutPoor",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "That's it? You're poorer than a quarry rat."
+        },
+        {
+            "source": "1ca1aa327e86edf4f9c820bb0ac98d18",
+            "sourceName": "Barks_KnockoutPoor",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "All that trouble for this? Pathetic."
+        },
+        {
+            "source": "1ca1aa327e86edf4f9c820bb0ac98d18",
+            "sourceName": "Barks_KnockoutPoor",
+            "lineId": 3,
+            "delivery": "Plain",
+            "text": "Light pockets, empty head."
+        },
+        {
+            "source": "1ca1aa327e86edf4f9c820bb0ac98d18",
+            "sourceName": "Barks_KnockoutPoor",
+            "lineId": 4,
+            "delivery": "Plain",
+            "text": "Hardly worth the bruises, that."
+        },
+        {
+            "source": "93211b7e511405b4f949b5903205c6c4",
+            "sourceName": "Barks_KnockoutTaunt",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "Let's see what you've got on you."
+        },
+        {
+            "source": "93211b7e511405b4f949b5903205c6c4",
+            "sourceName": "Barks_KnockoutTaunt",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "You won't mind if I help myself."
+        },
+        {
+            "source": "93211b7e511405b4f949b5903205c6c4",
+            "sourceName": "Barks_KnockoutTaunt",
+            "lineId": 3,
+            "delivery": "Threat",
+            "text": "Stay down. Your purse is mine now."
+        },
+        {
+            "source": "93211b7e511405b4f949b5903205c6c4",
+            "sourceName": "Barks_KnockoutTaunt",
+            "lineId": 4,
+            "delivery": "Plain",
+            "text": "Don't mind me, just collecting my winnings."
+        },
+        {
+            "source": "2f1589398f412d644ae9b2a578c11d89",
+            "sourceName": "Barks_KnockoutThanks",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "That'll come in handy. Very kind of you."
+        },
+        {
+            "source": "2f1589398f412d644ae9b2a578c11d89",
+            "sourceName": "Barks_KnockoutThanks",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "Not a bad purse at all. Pleasure doing business."
+        },
+        {
+            "source": "2f1589398f412d644ae9b2a578c11d89",
+            "sourceName": "Barks_KnockoutThanks",
+            "lineId": 3,
+            "delivery": "Plain",
+            "text": "That'll buy a few rounds. Cheers, friend."
+        },
+        {
+            "source": "2f1589398f412d644ae9b2a578c11d89",
+            "sourceName": "Barks_KnockoutThanks",
+            "lineId": 4,
+            "delivery": "Plain",
+            "text": "Much obliged. We should do this more often."
+        },
+        {
+            "source": "4fabbef54c114dc98e1ca2a2ee8d3114",
+            "sourceName": "Barks_MemberDefend",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "Hey! Get away from them!"
+        },
+        {
+            "source": "4fabbef54c114dc98e1ca2a2ee8d3114",
+            "sourceName": "Barks_MemberDefend",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "You want a fight? Take it up with me!"
+        },
+        {
+            "source": "4fabbef54c114dc98e1ca2a2ee8d3114",
+            "sourceName": "Barks_MemberDefend",
+            "lineId": 3,
+            "delivery": "Shout",
+            "text": "Touch one of us and you answer to all of us!"
+        },
+        {
+            "source": "b15f8f435e1796f46bd9fc78b7fa9779",
+            "sourceName": "Barks_PickpocketScold",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "Get your hand out of my pocket!"
+        },
+        {
+            "source": "b15f8f435e1796f46bd9fc78b7fa9779",
+            "sourceName": "Barks_PickpocketScold",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "Thief! Keep your fingers to yourself!"
+        },
+        {
+            "source": "b15f8f435e1796f46bd9fc78b7fa9779",
+            "sourceName": "Barks_PickpocketScold",
+            "lineId": 3,
+            "delivery": "Shout",
+            "text": "Hey! Find anything you like in there?"
+        },
+        {
+            "source": "b15f8f435e1796f46bd9fc78b7fa9779",
+            "sourceName": "Barks_PickpocketScold",
+            "lineId": 4,
+            "delivery": "Threat",
+            "text": "Did you think I wouldn't feel that?"
+        },
+        {
+            "source": "b15f8f435e1796f46bd9fc78b7fa9779",
+            "sourceName": "Barks_PickpocketScold",
+            "lineId": 5,
+            "delivery": "Threat",
+            "text": "You'll lose that hand for this."
+        },
+        {
+            "source": "b2f50313ad0f1cf468c55805e8450099",
+            "sourceName": "Barks_SneakWarning",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "What are you creeping about for?"
+        },
+        {
+            "source": "b2f50313ad0f1cf468c55805e8450099",
+            "sourceName": "Barks_SneakWarning",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "You can stand up, you know. I can see you."
+        },
+        {
+            "source": "61bed8b396de8604e935438049584205",
+            "sourceName": "Barks_TheftAlert",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "Hey! I saw that!"
+        },
+        {
+            "source": "61bed8b396de8604e935438049584205",
+            "sourceName": "Barks_TheftAlert",
+            "lineId": 3,
+            "delivery": "Shout",
+            "text": "Stop right there!"
+        },
+        {
+            "source": "9a9fc741d81a3f84988be10284f6b571",
+            "sourceName": "Barks_TheftScold",
+            "lineId": 1,
+            "delivery": "Threat",
+            "text": "I saw you with your hands in there. Don't bother denying it."
+        },
+        {
+            "source": "9a9fc741d81a3f84988be10284f6b571",
+            "sourceName": "Barks_TheftScold",
+            "lineId": 2,
+            "delivery": "Threat",
+            "text": "That wasn't yours to go through, and you know it."
+        },
+        {
+            "source": "9a9fc741d81a3f84988be10284f6b571",
+            "sourceName": "Barks_TheftScold",
+            "lineId": 3,
+            "delivery": "Threat",
+            "text": "Keep your hands out of what isn't yours."
+        },
+        {
+            "source": "e57344993bef6694b8e9d374469da4da",
+            "sourceName": "Barks_TheftScold_Item",
+            "lineId": 1,
+            "delivery": "Threat",
+            "text": "You took that right in front of me. That was stupid."
+        },
+        {
+            "source": "e57344993bef6694b8e9d374469da4da",
+            "sourceName": "Barks_TheftScold_Item",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "Did you think nobody was looking?"
+        },
+        {
+            "source": "e57344993bef6694b8e9d374469da4da",
+            "sourceName": "Barks_TheftScold_Item",
+            "lineId": 3,
+            "delivery": "Threat",
+            "text": "Light fingers, have you? Not around here."
+        },
+        {
+            "source": "5e5434062eb4b084582f0c5154c152e1",
+            "sourceName": "Barks_TrespassAlert",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "You! Get out!"
+        },
+        {
+            "source": "5e5434062eb4b084582f0c5154c152e1",
+            "sourceName": "Barks_TrespassAlert",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "Who let you in here?!"
+        },
+        {
+            "source": "60451f7330a348859c80b81e28fd48d1",
+            "sourceName": "Barks_TrespassFled",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "That's it, off you go!"
+        },
+        {
+            "source": "60451f7330a348859c80b81e28fd48d1",
+            "sourceName": "Barks_TrespassFled",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "Keep going, and don't come back!"
+        },
+        {
+            "source": "60451f7330a348859c80b81e28fd48d1",
+            "sourceName": "Barks_TrespassFled",
+            "lineId": 3,
+            "delivery": "Shout",
+            "text": "And stay out!"
+        },
+        {
+            "source": "60451f7330a348859c80b81e28fd48d1",
+            "sourceName": "Barks_TrespassFled",
+            "lineId": 4,
+            "delivery": "Shout",
+            "text": "Don't let me catch you in there again!"
+        },
+        {
+            "source": "f94fbbc89ba144efb8d551ce915a9fb0",
+            "sourceName": "Barks_TrespassPunish",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "I warned you!"
+        },
+        {
+            "source": "f94fbbc89ba144efb8d551ce915a9fb0",
+            "sourceName": "Barks_TrespassPunish",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "You were told to stay out!"
+        },
+        {
+            "source": "f94fbbc89ba144efb8d551ce915a9fb0",
+            "sourceName": "Barks_TrespassPunish",
+            "lineId": 3,
+            "delivery": "Shout",
+            "text": "Back again? You'll pay for it this time!"
+        },
+        {
+            "source": "72d1f13918da4424d9cc3663de14de4d",
+            "sourceName": "Barks_TrespassScold",
+            "lineId": 1,
+            "delivery": "Threat",
+            "text": "You've no business here, and you know that. Out."
+        },
+        {
+            "source": "72d1f13918da4424d9cc3663de14de4d",
+            "sourceName": "Barks_TrespassScold",
+            "lineId": 2,
+            "delivery": "Threat",
+            "text": "This place is off-limits. I'm telling you once."
+        },
+        {
+            "source": "72d1f13918da4424d9cc3663de14de4d",
+            "sourceName": "Barks_TrespassScold",
+            "lineId": 3,
+            "delivery": "Threat",
+            "text": "Come back here and you'll be sorry for it."
+        },
+        {
+            "source": "507b379972a6415584ca503d7899fac9",
+            "sourceName": "Barks_TrespassWatch",
+            "lineId": 1,
+            "delivery": "Threat",
+            "text": "Keep walking. I'm right behind you."
+        },
+        {
+            "source": "507b379972a6415584ca503d7899fac9",
+            "sourceName": "Barks_TrespassWatch",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "Go on, out. I'll see you off myself."
+        },
+        {
+            "source": "507b379972a6415584ca503d7899fac9",
+            "sourceName": "Barks_TrespassWatch",
+            "lineId": 3,
+            "delivery": "Plain",
+            "text": "I'm not going anywhere until you do."
+        },
+        {
+            "source": "507b379972a6415584ca503d7899fac9",
+            "sourceName": "Barks_TrespassWatch",
+            "lineId": 4,
+            "delivery": "Plain",
+            "text": "Out the way you came, and don't dawdle."
+        },
+        {
+            "source": "507b379972a6415584ca503d7899fac9",
+            "sourceName": "Barks_TrespassWatch",
+            "lineId": 5,
+            "delivery": "Threat",
+            "text": "Not one step further in. Turn round."
+        },
+        {
+            "source": "fdd6d4a1af169f0498a00211e369acec",
+            "sourceName": "Barks_Woken",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "Do you have to stomp about like that? Some of us have work to get up for."
+        },
+        {
+            "source": "fdd6d4a1af169f0498a00211e369acec",
+            "sourceName": "Barks_Woken",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "I was asleep, you know. Was, mind you."
+        },
+        {
+            "source": "fdd6d4a1af169f0498a00211e369acec",
+            "sourceName": "Barks_Woken",
+            "lineId": 3,
+            "delivery": "Plain",
+            "text": "Walk softer, will you? I've a shift ahead of me and you've just cost me an hour's sleep."
+        },
+        {
+            "source": "fdd6d4a1af169f0498a00211e369acec",
+            "sourceName": "Barks_Woken",
+            "lineId": 4,
+            "delivery": "Plain",
+            "text": "What is it? Nothing? Then let a man sleep."
+        },
+        {
+            "source": "fdd6d4a1af169f0498a00211e369acec",
+            "sourceName": "Barks_Woken",
+            "lineId": 5,
+            "delivery": "Plain",
+            "text": "Can't anyone get a decent sleep in this camp?"
+        },
+        {
+            "source": "97e5a8586bc703c4095e7f5c730d0e53",
+            "sourceName": "Barks_Arrival_Move",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "Move. Down the lane, and keep your hands where I can see them."
+        },
+        {
+            "source": "97e5a8586bc703c4095e7f5c730d0e53",
+            "sourceName": "Barks_Arrival_Move",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "Walk, new meat. You're on Company time now."
+        },
+        {
+            "source": "a005b30f085284d47a1a957d205b883c",
+            "sourceName": "Barks_Arrival_Stray",
+            "lineId": 1,
+            "delivery": "Shout",
+            "text": "Wrong way. Back in line, now."
+        },
+        {
+            "source": "a005b30f085284d47a1a957d205b883c",
+            "sourceName": "Barks_Arrival_Stray",
+            "lineId": 2,
+            "delivery": "Shout",
+            "text": "Get back here. Now."
+        },
+        {
+            "source": "a005b30f085284d47a1a957d205b883c",
+            "sourceName": "Barks_Arrival_Stray",
+            "lineId": 3,
+            "delivery": "Shout",
+            "text": "Nowhere to run out there. Back in line."
+        },
+        {
+            "source": "21ba771939daf6346ba773db6f8b9d73",
+            "sourceName": "Barks_Arrival_Wait",
+            "lineId": 1,
+            "delivery": "Plain",
+            "text": "Keep up."
+        },
+        {
+            "source": "21ba771939daf6346ba773db6f8b9d73",
+            "sourceName": "Barks_Arrival_Wait",
+            "lineId": 2,
+            "delivery": "Plain",
+            "text": "Pick up your feet."
+        },
+        {
+            "source": "21ba771939daf6346ba773db6f8b9d73",
+            "sourceName": "Barks_Arrival_Wait",
+            "lineId": 3,
+            "delivery": "Plain",
+            "text": "Don't make me come back for you."
+        },
+        {
+            "source": "72c83db9ce0ce6948ad44d0030a39681",
+            "sourceName": "Choice_TheftReturn",
+            "lineId": 0,
+            "delivery": "Threat",
+            "text": "Hand it over. All of it, now, and maybe I'll forget I ever saw your face."
+        },
+        {
+            "source": "743a0d53893948d458cc2f09087ee02f",
+            "sourceName": "Text_TheftReturn_Given",
+            "lineId": 0,
+            "delivery": "Threat",
+            "text": "Good. Now get out of my sight, before I change my mind about letting you walk away."
+        },
+        {
+            "source": "724fa6ed38e8e6c47a271f94616b85c3",
+            "sourceName": "Text_TheftReturn_Refused",
+            "lineId": 0,
+            "delivery": "Threat",
+            "text": "Have it your way, thief. Then I'll take it off you myself."
+        }
+    ]
+}
