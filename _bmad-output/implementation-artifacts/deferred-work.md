@@ -2632,3 +2632,17 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - **The model hide removes the player's shadow** (`forceRenderingOff`) while the camera is within 0.5 m of the head —
   accepted in the spec. A `ShadowsOnly` switch would keep it but must remember each renderer's mode, because
   `EquipmentVisuals` copies the body's `shadowCastingMode` onto armor.
+
+
+## From spec-area-1-fort-walls (2026-12-15)
+
+- **Fort interior pass:** the keep (two shut board doors, no rooms), the tower decks (ladders are shapes), the bailey
+  and its buildings, and the hill's ground (no zone of `camp-ground.json` covers it: paint, grass, clutter, decals).
+- **The tree in the east wall-walk** (`CompanyCliff/SM_LeafTree_01_2`, hand-owned) blocks it beside the postern; agents
+  reach the east walk and the north-east tower only once it is moved and the NavMesh rebaked.
+- **Long wall stretches still show a faint repeat** of their stones; a second masonry tile or a
+  world-space tint variation would break it.
+- **The gate's leaves are static shapes** standing open: a working gate (and a guard, a toll or a restricted area on
+  the hill) belongs to the fort's gameplay spec. The inner rails are cleared by a held jump.
+- **No adversarial review was run** on this spec (the three-reviewer step of `gds-quick-dev`): `gds-code-review` on
+  `FortWallsBuilder.cs`, the two builder edits and the tests is still worth doing.

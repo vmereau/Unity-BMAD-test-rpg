@@ -2353,6 +2353,102 @@
       ]
     },
     {
+      "path": "GangHouse/Goods/BasementStores/SM_Crate_B_01",
+      "pos": [
+        3.9,
+        -2.65,
+        -5.9
+      ],
+      "rot": [
+        0.0,
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "built": [
+        4.05,
+        -2.65,
+        -3.55
+      ]
+    },
+    {
+      "path": "GangHouse/Goods/BasementStores/SM_Crate_B_01[1]",
+      "pos": [
+        -2.5,
+        -2.65,
+        1.0
+      ],
+      "rot": [
+        0.0,
+        0.0436,
+        0.0,
+        0.999
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "built": [
+        4.0,
+        -1.99,
+        -3.53
+      ]
+    },
+    {
+      "path": "GangHouse/Goods/BasementStores/SM_Crate_B_01[2]",
+      "pos": [
+        -1.7,
+        -2.65,
+        1.02
+      ],
+      "rot": [
+        0.0,
+        -0.1045,
+        0.0,
+        0.9945
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ],
+      "built": [
+        3.9,
+        -2.65,
+        -5.9
+      ]
+    },
+    {
+      "path": "GangHouse/Goods/BasementStores/SM_Crate_B_01[3]",
+      "pos": [
+        -2.25,
+        -1.99,
+        1.0
+      ],
+      "rot": [
+        0.0,
+        0.1736,
+        0.0,
+        0.9848
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "built": [
+        -2.5,
+        -2.65,
+        1.0
+      ]
+    },
+    {
       "path": "GangHouse/Ramp",
       "pos": [
         -2.0,
@@ -7308,6 +7404,8 @@
     "CampEdge/BrokenStretch/NotWalkable",
     "CampEdge/outer-fence/Panel_001",
     "CampEdge/outer-fence/Panel_002",
+    "GangHouse/Goods/BasementStores/SM_Crate_B_01[4]",
+    "GangHouse/Goods/BasementStores/SM_Crate_B_01[5]",
     "Garrison/WorkersGraves",
     "GuardPost/Post_0",
     "Walkways/walkway-canteen/Board_000",

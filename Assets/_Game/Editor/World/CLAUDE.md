@@ -37,6 +37,7 @@
 | `Build Cookhouse Prefab`, `Place Area 1 Canteen` | `CookhouseBuilder` | `Prefabs/World/Cookhouse/Cookhouse.prefab` from the cookhouse model and its parts file, then the canteen in the scene: levelled ground, the instance, `Canteen/Dressing`, moved gameplay objects, `RestrictedAreas/RA_CookhouseStore` (pipeline: that folder's `CLAUDE.md`); capture the sculpt and rebake afterwards |
 | `Build East Court Prefab`, `Place Area 1 East Court` | `EastCourtBuilder` | `Prefabs/World/EastCourt/EastCourt.prefab` from the east court model and its parts file, then the court in the hand-owned `TentCamp/PlayersZone`: ten graybox huts, a tarp and a fire removed, two `Camp/WallRun` logs removed for the gateway, the instance, its goods and floor beds, the door of `worker-hut-13` (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
+| `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
 Sites, river, lake, ford, roads and site features are read from `docs/World/Areas/area-001/layout.json`
@@ -233,6 +234,8 @@ asset's internal name stale). The `.meta` GUID then changes in git, which is exp
 - **A gap is an edge.** A stair whose first step stands 15 cm off a deck's edge is cut off from the deck (both sides
   are eroded by the agent's radius): overlap steps and edges. Anything hanging under 1.8 m over a walk closes it, and heights are
   rounded to the bake's voxel: keep 1.95 m (a lintel 1.84 m over a floor closed a mouth in one bake, not in the next).
+- **A beam right under a walked deck must be ignored, not Not Walkable**: a Not Walkable modifier on the joists cut the
+  deck's NavMesh above them (fort walls: the keep gallery, the postern bridge). Give such meshes `ignoreFromBuild`.
 - Sparse meshes with box colliders (e.g. barricades) leave NavMesh inside them; close it with a Not Walkable volume.
 - **Every door cuts its doorway:** `Door Base/NavCut` (Not Walkable volume over the closed leaf). NPCs cross a doorway only
   by the runtime `NavMeshLink` that `DoorNavLink` builds (`Scripts/World/INTERACTION.md` → NPCs and doors). A door whose
@@ -427,6 +430,9 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   props placed where the parts file's `goods` says). `GangDock` then holds the boat alone: the deck and the pier
   are the prefab's. `WildernessGate` is a Sites root too, an instance of the generated gateway at the layout's
   optional `wilderness-gate` (a point with a `yaw`); without that prefab no gate is built.
+- `Fort` is a Sites root holding an **instance of the generated fort walls prefab** in movable pieces, seated only
+  while the layout's four wall lines, `fort-tower` and `fort-cart-gate` are where the model was built
+  (`FortWallsBuilder.CanSeat`); otherwise Sites logs an error and builds the graybox fort.
 - Sites never touches the hand-built `CampBridge`, `CompanyCliff`, `FightPit` or the root `SM_Barricade_*`. In `Docks`
   it replaces only its own parts, by name (`DeckFloor_*`, `Boat`, `MooringPost`, `MooringRope`; never rebuild
   `Walkway_*`).
@@ -444,6 +450,8 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - Each line in `FenceIds` has its own seeded jitter, so changing one leaves the others' heights alone.
 - The numbers on `Panel_NNN` count across lines, so adding length to an early line shifts every later name, and saved
   `hand-edits.json` paths must move with them. A new line goes **last** in `FenceIds` for that reason (`gang-fence`).
+- `hill-palisade` is stone now: while the fort walls are seated (`FortWallsBuilder.CanSeat`), Camp Edge counts its
+  panels (082–113) without building them, so every later `Panel_NNN` keeps its name. Its jitter is still drawn.
 - A line can be buried less deep than the others (`LineBury`): `gang-fence` panels reach 0.4 m under their lowest
   ground, not 1.5 m, because the smuggling tunnel passes under them (`Prefabs/World/GangHouse/CLAUDE.md` → Tunnel).
 

@@ -495,7 +495,16 @@ namespace Game.Editor.World
             BuildCleftBlocker(line, terrain, timber, stone, fact, factEvent, quarry);
             BuildRuinsRing(line, ruins2, ReadGoatTrack(features, out float goatHalfGap), goatHalfGap, quarry);
 
-            BuildFort(features, terrain, stone, timber, NewRoot(root.transform, FORT));
+            // The fort root is the generated prefab (FortWallsBuilder): stone walls, keep, towers, gatehouse, in movable
+            // pieces. Without the prefab, or with a layout that moved a wall line, the graybox walls.
+            bool fortSeated = FortWallsBuilder.CanSeat(features, out FortWallsBuilder.Facts fortFacts, out string fortProblem);
+            if (fortSeated)
+                FortWallsBuilder.Seat(NewRoot(root.transform, FORT, AssetDatabase.LoadAssetAtPath<GameObject>(FortWallsBuilder.PREFAB_PATH)), fortFacts);
+            else
+            {
+                GameLog.Error(TAG, $"{fortProblem}: built the graybox fort instead.");
+                BuildFort(features, terrain, stone, timber, NewRoot(root.transform, FORT));
+            }
             JObject rampGate = features[RAMP_GATE_FEATURE];
             Transform rampGates = NewRoot(root.transform, RAMP_GATE);
             Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(rampGate), (float)rampGate["width"], terrain, timber, rampGates, (float)rampGate["yaw"], guardPost: false); // rocks on one side, the road on the other
@@ -672,6 +681,7 @@ namespace Game.Editor.World
             // A generated prefab's root stands where its parts file says, never where an edit saved for the graybox post put it.
             if (postSeated) GuardPostBuilder.Seat(root.transform.Find(GUARD_POST), postFacts);
             if (fisherySeated) FisheryBuilder.Seat(root.transform.Find(STAGING_YARD), fisheryFacts);
+            if (fortSeated) FortWallsBuilder.Seat(root.transform.Find(FORT), fortFacts);
             if (workerPlots.Count > 0) Area1WorkerSettlement.Build(workerPlots, root.transform.Find(Area1TentCamp.TENT_CAMP), terrain, timber, canvas);
             EditorSceneManager.MarkSceneDirty(root.scene);
             GameLog.Info(TAG, "Done. Rebake the NavMesh.");

@@ -106,7 +106,7 @@ How the general level-design ideas apply to this valley. Each pass checks its si
 
 | Id | Landmark | Where | Status | Role |
 |----|----------|-------|--------|------|
-| L1 | Fort tower | (0.8, −31), top 26.6 | exists | Primary. The Company's eye; seen from the camp, the farm, the arrival |
+| L1 | Fort tower | (0.8, −31), top 26.6 | built (stone keep, `spec-area-1-fort-walls`, 2026-12-15; three wall towers stay under y 18.5) | Primary. The Company's eye; seen from the camp, the farm, the arrival |
 | L2 | Ruins arch and tower | (127, 148), lip 35 | exists | Primary. The old world; seen from the tents, the west pass, the wood camp, the quarry floor |
 | L3 | East waterfall | river source at the east wall (≈ 410, 74), 30 m | candidate | Primary. The valley's east end; seen from the square, the docks, the ford, the arrival road |
 | L4 | Hunter's fire | (−24, 109) | exists | Night. Freedom across the river (docks, gang house, broken stretch) |

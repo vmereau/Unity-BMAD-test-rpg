@@ -142,9 +142,17 @@ The plateau at y 10 is the fort, about 50 × 37 m.
 - Stone (`fort-wall-*`, Sites) faces the camp and the ramp: from the junction with `outer-fence-5` at (39, −37.7) along
   the north rim, through the ruin pillars and the tower, down the west rim to the cart gate. It must not reach down into
   the chamber around (−3, −44).
-- Timber (`hill-palisade`, Camp Edge) closes the back, from the cart gate round the south and east rims to that junction.
-- `outer-fence-stub` runs from `RampGate` to the west wall, so the only ways onto the plateau are the ruin pillars at
-  (23.3, −34.6) and `Fort/CartGate` at (9.2, −66.2).
+- The back (`hill-palisade`: from the cart gate round the south and east rims to that junction) is stone too since
+  `spec-area-1-fort-walls`, the same masonry and base as the rest. The whole circuit is one generated prefab in movable pieces under
+  `Fort/Pieces` (`Prefabs/World/FortWalls/CLAUDE.md`): keep at (0.8, −31) (top 26.6), three low towers on the back,
+  the cart gatehouse, a timber bridge over the ruin pillars, a wall-walk at y 14.5 all round reached by two stairs
+  in the bailey (west wall, south wall), and a breach under repair on the east wall at (48.8, −43) that the player
+  can leave by (a 6 m bank outside). Without the prefab, or with a moved layout line, the graybox fort and the
+  timber palisade come back.
+- The hand-placed tree `CompanyCliff/SM_LeafTree_01_2` at (29.2, −32.8) stands in the east wall-walk beside the
+  postern and blocks it.
+- `outer-fence-stub` runs from `RampGate` to the west wall, so the ways onto the plateau are the ruin pillars at
+  (23.3, −34.6), the cart gate at (9.2, −66.2) (`Fort/Pieces/Gatehouse`) and, for the player only, the breach.
 - `ramp-gate` and `fort-cart-gate` have a `yaw`, and `BuildGate` turns everything with it. Keep a gate square to its
   road, because the leaves swing back along local +X and stand in the lane at an angle. `RampGate` has no lean-to: there
   are rocks on the camp side and the road on the other.

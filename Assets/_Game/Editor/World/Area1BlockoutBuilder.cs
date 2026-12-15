@@ -193,6 +193,9 @@ namespace Game.Editor.World
             JObject warehouse = features[WAREHOUSE_FEATURE];
             Vector2 warehouseAt = Position(warehouse);
             var warehouseSize = new Vector2((float)warehouse["w"], (float)warehouse["d"]);
+            // The fort's stone wall stands on one palisade line (FortWallsBuilder): that line's panels are still counted, so
+            // every later Panel_NNN keeps its name, but none is built. Without the fort's prefab the palisade is built as before.
+            string stoneLine = FortWallsBuilder.CanSeat(features, out FortWallsBuilder.Facts fort, out _) ? fort.ReplacedPalisade : null;
             foreach (string id in FenceIds)
             {
                 var group = new GameObject(id).transform;
@@ -209,6 +212,12 @@ namespace Game.Editor.World
                     inLine++;
                     if (!Area1TerrainMath.ClipOutsideRect(ref a, ref b, warehouseAt, warehouseSize)) // its walls are the fence here
                     {
+                        canRunOn = false;
+                        continue;
+                    }
+                    if (id == stoneLine)
+                    {
+                        count++;
                         canRunOn = false;
                         continue;
                     }
