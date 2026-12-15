@@ -62,11 +62,17 @@ MonoBehaviour:
   prefab: {fileID: 0}
   memories: []
   _killedFact: {fileID: 11400000, guid: d110c30c11113d34fb9ef2708c4e5384, type: 2}
+  _metFact: {fileID: 0}
   _head: {fileID: 11400000, guid: fcc5dd6d6bc8ad44686681862d0e7d54, type: 2}
   _skinTone: {fileID: 11400000, guid: 4fea1e9d165162544b080b2656d6a09c, type: 2}
+  _voice: {fileID: 11400000, guid: ff8d58391427a264ba5782feef0855ce, type: 2}
+  _voiceIsTemporary: 0
+  _ownBarks: []
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _serviceFaction: {fileID: 0}
+  _brushOffBarks: {fileID: 0}
   _startingEquipment:
   - {fileID: 11400000, guid: 88f9924126aeb7947b9873e31de58fab, type: 2}
   - {fileID: 11400000, guid: 30eed6afdc731f44ea31077331d8ce3f, type: 2}

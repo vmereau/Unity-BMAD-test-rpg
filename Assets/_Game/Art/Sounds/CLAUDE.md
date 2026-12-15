@@ -8,7 +8,9 @@
 
 ## Layout & naming
 
-- `MainMixer.mixer` — Master → Music, SFX (exposed `MusicVolume`, `SfxVolume`).
+- `MainMixer.mixer` — Master → Music, SFX, Voice (exposed `MusicVolume`, `SfxVolume`, `VoiceVolume`).
+- `humanoids/VoiceTest_<Voice>/` — 5 test lines per pool voice, referenced by `Data/Audio/Voices/` (not cues; clip 2 is the
+  outdated-text case on purpose). Replaced when the real recordings come.
 - `SFX/Cue_<Name>.asset` — one `SoundCueSO` per sound; drag the clips into its `clips` array.
 - Clips: `<category>/SFX_<Name>_<N>.<ext>` — lowercase category folders: `humanoids/` (footsteps, hurt voice),
   `humanoids/combat/` (swings, hits, blocks, draw / sheathe), `ui/quest/` (quest banner stings), e.g. `humanoids/combat/SFX_HitFlesh_1.mp3`, no spaces.

@@ -77,7 +77,6 @@ namespace Game.World
         private float _lastWaitBarkTime = float.NegativeInfinity;
         private bool _strayWarned;
         private float _strayWarnTime;
-        private int _barkIndex = -1;
         private bool _valid;
         private bool _hutValid;
         private EntityBrain _chaser; // guard walking after a straying player (Intercepting), until it reaches them
@@ -699,9 +698,7 @@ namespace Game.World
 
         private bool SayLine(EntityBrain speaker, Dialogue.BarkSetSO barks)
         {
-            if (speaker == null || barks == null) return false;
-            string line = barks.GetRandomLine(ref _barkIndex);
-            return speaker.Say(line, _config.bubbleDuration);
+            return speaker != null && speaker.Say(barks, _config.bubbleDuration);
         }
 
         // CharacterController overrides transform writes while enabled — disable around the move.

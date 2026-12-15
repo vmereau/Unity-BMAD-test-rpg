@@ -44,9 +44,17 @@ line when a caught thief still carries stolen goods — `Scripts/AI/PERCEPTION.m
 so Quest Explorer may list it as unattributed.
 
 Shared, non-NPC-specific data: `Barks/` holds `BarkSetSO` assets (menu `Game/Dialogue/Bark Set`, name
-`Barks_<Purpose>`) — one-liners said in speech bubbles (sneak warning, theft / trespass alerts and scolds, woken
+`Barks_<Purpose>`) — one-liners said out loud with a subtitle (sneak warning, theft / trespass alerts and scolds, woken
 sleeper, knockout, player-relationship lines…). Which code reads which set is in the SOs that reference them
 (`Data/Entities/WitnessProfile_Humanoid`, `CombatConfig` — see `Scripts/AI/PERCEPTION.md` and `Scripts/AI/RELATIONS.md`). Lines never repeat twice in a row.
+Each line has a delivery (plain / shout / threat / whisper: how far it carries and how it is recorded) and a hidden id its
+recordings follow: **edit, reorder or insert lines freely in the Inspector, but changing a word mutes its recording**. In YAML,
+never copy an id or lower `_nextId`.
+
+**Voice** (spec-npc-voice-system): `NPCEntity._voice` (`Data/Audio/Voices/`) is set by hand for every NPC (the sandbox ones
+have none, `NpcVoiceDataTests`). `Voice_Male1_Wyatt` and `Voice_Male2_Sawyer` are the pool for nameless NPCs; a named NPC
+borrows one with `_voiceIsTemporary` ticked until its own voice is recorded. `_ownBarks` gives an NPC its own set for a
+situation (`BarkKind`), in `<Npc>/Barks/Barks_<Folder>_<Kind>` (Warden, GangDoorman); unlisted = shared lines in its own voice.
 
 Every `NPC_<Name>.asset` references `WitnessProfile_Humanoid` in `_witnessProfile` (reaction to a sneaking player;
 auto-assigned by `NPCEntity.Reset()` from the Create menu, **not** when created through MCP / `CreateInstance` — set

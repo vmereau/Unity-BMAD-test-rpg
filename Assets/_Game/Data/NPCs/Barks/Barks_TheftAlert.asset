@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_TheftAlert
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Thief!
-  - Hey! I saw that!
-  - Stop right there!
+  _entries:
+  - id: 1
+    text: "Thief!"
+    delivery: 1
+  - id: 2
+    text: "Hey! I saw that!"
+    delivery: 1
+  - id: 3
+    text: "Stop right there!"
+    delivery: 1
+  _nextId: 4

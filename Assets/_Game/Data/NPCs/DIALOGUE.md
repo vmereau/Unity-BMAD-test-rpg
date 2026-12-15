@@ -198,6 +198,9 @@ The panel opens straight into the chain (no topic list), Escape closes it at any
 dialogue. The start node's `text` is never shown. Such topics are not exposed through a memory (Quest Explorer may flag them
 as unattributed). Example: `RacketGuard/Dialogues/Toll/` (Harl's exit toll, `TollRacket_Harl`).
 
+**Voiced nodes:** `_voiced` (+ `_delivery`) on a node marks a shared line recorded per voice (today only the three
+`Shared/Dialogues/TheftReturn/` nodes). Leave it off for character topics: they aren't recorded yet and would only log warnings.
+
 ## Shop Topics
 
 Use **`/NPC:shop-dialogue`** to create or edit a shop (topic, stock, conditions).

@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_TrespassPunish
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - I warned you!
-  - You were told to stay out!
-  - Back again? You'll pay for it this time!
+  _entries:
+  - id: 1
+    text: "I warned you!"
+    delivery: 1
+  - id: 2
+    text: "You were told to stay out!"
+    delivery: 1
+  - id: 3
+    text: "Back again? You'll pay for it this time!"
+    delivery: 1
+  _nextId: 4

@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_Warden_ArrivalClosing
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Output is owed. Remember that.
-  - Get him out of my square.
-  - That's what short quotas cost.
+  _entries:
+  - id: 1
+    text: "Output is owed. Remember that."
+    delivery: 0
+  - id: 2
+    text: "Get him out of my square."
+    delivery: 0
+  - id: 3
+    text: "That's what short quotas cost."
+    delivery: 0
+  _nextId: 4

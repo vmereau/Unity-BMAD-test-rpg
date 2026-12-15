@@ -33,6 +33,8 @@ Create the following in order:
      asset only if the user wants this NPC to react differently.
    - `_killedFact`: once the NPC is placed in a scene with a `PersistentID`, set it to the **same** `KilledFact` as that
      `PersistentID` (ownership liveness; `PersistentID.Awake` warns on a mismatch). Leave empty until then.
+   - Set `_voice` to a voice of `Assets/_Game/Data/Audio/Voices/` (ask which; `NpcVoiceDataTests` fails without one). A named
+     NPC borrowing a pool voice (`Voice_Male1_Wyatt`, `Voice_Male2_Sawyer`) also gets `_voiceIsTemporary` ticked.
    - Leave other fields (`dayState`, `nightState`, `walkSpeed`, `prefab`, `memories`) at defaults for now
 
 After creation, check Unity console for errors (`read_console`).

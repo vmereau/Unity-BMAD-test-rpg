@@ -141,8 +141,11 @@ shows its world-space `EntityUI` on hover. `NameTag` is null-guarded (`""` witho
 - **`EntityBrain.IsAnyFighting(member)`** (static, over `_active`): some brain `IsFighting` that member — backs the player's `PlayerStateManager.IsAggroed` (aggro run / jump stamina costs, `Scripts/Player/PLAYER_STATES.md` → Aggro movement costs).
 - **`EntityBrain.EndBrawl(target)`**: disengages a fight with that target back to the routine (story sequences calling off a
   scripted brawl); no-op otherwise.
-- **`EntityBrain.Say(line, duration, priority)`**: scripted speech bubble over the NPC (story sequences); false without a
-  line or `_onSpeechBubbleRequested`.
+- **Anything an NPC says** goes through `RaiseBark(BarkKind, shared set, duration, priority)` → `OnSpeechRequested`
+  (`Scripts/Audio/CLAUDE.md` → NPC voices). It resolves the NPC's own set first (`NPCEntity.ResolveBarks`). A new bark
+  situation = a new `BarkKind` value (append, the numbers are serialized). Only dialogue-window scolds pick their line here.
+- **`EntityBrain.Say(barkSet, duration, priority)`**: a scripted line of the NPC (story sequences), never lost in a group
+  reaction; false without lines or `_onSpeechRequested`.
 
 ---
 

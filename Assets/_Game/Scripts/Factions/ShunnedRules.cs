@@ -158,17 +158,17 @@ namespace Game.Factions
 
         /// <summary>A brush-off line (never the same twice in a row through <paramref name="lastIndex"/>); the fallback
         /// line, warned once, when no bark set holds one.</summary>
-        public static string BrushOffLine(NPCEntity npc, FactionSO shunningFaction, ref int lastIndex)
+        public static SpokenLine BrushOffLine(NPCEntity npc, FactionSO shunningFaction, ref int lastIndex)
         {
             BarkSetSO barks = BrushOffBarks(npc, shunningFaction);
-            string line = barks != null ? barks.GetRandomLine(ref lastIndex) : null;
-            if (!string.IsNullOrEmpty(line)) return line;
+            SpokenLine line = barks != null ? barks.GetRandomLine(ref lastIndex) : default;
+            if (line.HasText) return line;
             if (npc == null || s_noBarksWarned.Add(npc))
             {
                 GameLog.Warn(TAG, $"No brush-off barks on {(npc != null ? npc.name : "the NPC")} or " +
                                   $"{(shunningFaction != null ? shunningFaction.name : "its faction")} — using the fallback line");
             }
-            return FALLBACK_BRUSH_OFF;
+            return SpokenLine.Unvoiced(FALLBACK_BRUSH_OFF);
         }
     }
 }

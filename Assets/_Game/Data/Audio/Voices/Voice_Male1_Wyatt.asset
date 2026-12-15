@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88fca17a051b50c4cbfff85405ac9e17, type: 3}
+  m_Name: Voice_Male1_Wyatt
+  m_EditorClassIdentifier: Game::Game.Audio.NpcVoiceSO
+  _clips:
+  - source: {fileID: 11400000, guid: 5e5434062eb4b084582f0c5154c152e1, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: eb70867bb35d6f544bdda4d606391870, type: 3}
+    recordedText: Hey! You can't be in here!
+  - source: {fileID: 11400000, guid: 72d1f13918da4424d9cc3663de14de4d, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: dfa5fc3c50bd7b44aa93ac84a054dd63, type: 3}
+    recordedText: I see you here again, you'll regret it.
+  - source: {fileID: 11400000, guid: b2f50313ad0f1cf468c55805e8450099, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: d3458df63ad75364f9fece46f7413f0b, type: 3}
+    recordedText: I've got my eye on you.
+  - source: {fileID: 11400000, guid: 0124b84f71bbb544ab438274b9ac916d, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 74668541e1fd08f4eaee533c9d0205f2, type: 3}
+    recordedText: Move along. The Company has no business with you.
+  - source: {fileID: 11400000, guid: 61bed8b396de8604e935438049584205, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: c8dbc9a3bd586754187a42eda96f5648, type: 3}
+    recordedText: Thief!

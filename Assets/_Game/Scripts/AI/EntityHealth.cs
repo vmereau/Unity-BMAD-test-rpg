@@ -38,6 +38,8 @@ namespace Game.AI
         [Tooltip("Hurt grunt on a hit that leaves the entity alive and conscious (humanoid NPCs: Cue_NpcHurt). Empty = silent (monsters).")]
         [SerializeField] private SoundCueSO _hurtCue;
         [SerializeField] private GameEventSO_SfxRequest _onSfxRequested;
+        [Tooltip("Cuts the NPC's voice when it is hit, knocked out or killed (OnSpeechCut). Empty = it keeps talking.")]
+        [SerializeField] private GameEventSO_SpeechCut _onSpeechCut;
 
         [Header("Hit effects")]
         [Tooltip("Tint of the flesh hit effects on this body (Blood_Human, Blood_SpiderIchor). Empty = the set's default red.")]
@@ -212,6 +214,8 @@ namespace Game.AI
             CurrentHealth -= effective;
             CurrentHealth = Mathf.Max(CurrentHealth, 0f);
             GameLog.Info(TAG, $"{gameObject.name} took {effective:F1} damage (raw {amount:F1} {type?.ToString() ?? "untyped"} - armor {armor:F0}) — HP: {CurrentHealth:F0}/{MaxHealth:F0}");
+            // Before HealthChanged: a bark the hit itself triggers (a friend's warning) must not be cut by it.
+            if (CurrentHealth > 0f) CutSpeech(SpeechCutKind.Voice);
             HealthChanged?.Invoke(CurrentHealth, MaxHealth);
 
             if (CurrentHealth <= 0f)
@@ -269,6 +273,12 @@ namespace Game.AI
             _animationDriver?.EnableRagdoll();
         }
 
+        private void CutSpeech(SpeechCutKind kind)
+        {
+            if (_onSpeechCut != null && _persistentID != null && _persistentID.Entity is NPCEntity)
+                _onSpeechCut.Raise(new SpeechCut(kind, transform));
+        }
+
         // Non-lethal blow at zero health: down on the ground, the brain pauses (KnockedOut). No kill registered; a
         // knockout credited to the player (own blow, Friendly blow or assist — spec-kill-xp-credit-assist) registers the
         // one-time knockout reward (spec-knockout-xp-reward). An uncredited one leaves the claim free.
@@ -279,6 +289,7 @@ namespace Game.AI
             _gettingUp = false;
             _unconsciousElapsed = 0f;
             GameLog.Info(TAG, $"{gameObject.name} knocked out");
+            CutSpeech(SpeechCutKind.Everything);
 
             _animationDriver?.SetWarning(false);
             _animationDriver?.SetInCombat(false);
@@ -366,6 +377,7 @@ namespace Game.AI
         private void Die(GameObject killer, bool ragdollNow = false)
         {
             IsDead = true;
+            CutSpeech(SpeechCutKind.Everything);
             if (IsUnconscious)
             {
                 // Killed on the ground (monster / hostile hit): the death clip replaces the held knockdown.

@@ -36,7 +36,7 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 | `ActionBarUI` | Manages 6 `ActionBarSlotUI` children. Refreshes on `GameEventSO_Int _onActionBarUsed` and `GameEventSO_Void _onInventoryChanged` (`OnPlayerInventoryChanged` — catches non-UI changes like a lockpick consumed by `DoorSystem` / `ContainerSystem`) and `_onEquipmentChanged` (`OnEquipmentChanged` — equipped-slot highlight). Requires exactly 6 slots wired in Inspector. |
 | `ActionBarSlotUI` | Individual action-bar slot. Supports drag-and-drop between inventory and action bar, hover highlight, key-label display, and stack count. A slot whose item is equipped (`ActionBarSystem.IsSlotEquipped`, `InventoryIndex` -1) takes `_equippedColor`; hover wins, reset in `OnDisable`. Such a slot is never dropped as a cooking ingredient. |
 | `InteractionPromptUI` | `[E]` + verb + target prompt card above the focused target, plus the `[F] Execute` row — see InteractionPromptUI below |
-| `SpeechBubbleUI` | Bark subtitles (speaker name + line, bottom centre) for `OnSpeechBubbleRequested` — see Bark subtitles below |
+| `SpeechBubbleUI` | Bark subtitles (speaker name + line, bottom centre) for `OnSpeechBubbleRequested` / `OnSpeechCut` — see Bark subtitles below |
 | `AimSpreadUI` | Bow accuracy ring (`UICanvas/Game/AimSpreadRing`). **Polls** `PlayerCombat.TryGetAimSpread` in `LateUpdate` (continuous value — the accepted exception to "no polling", like `InteractionPromptUI`); hidden unless aiming a bow. Diameter = max(`_minDiameter` 18, 2 × `BowSpreadMath.ScreenRadius(angle, fov, pixelHeight)` ÷ canvas `scaleFactor`) using `PlayerCombat.AimCamera` — the same camera the shot is cast from — so it tracks the aim zoom. Resizes only past 0.25 px; own nested Canvas (per-frame resize while shrinking rebatches only the ring). Drawn by `AimSpreadRingGraphic` (`MaskableGraphic` ring mesh, constant 2 px stroke + 1 px feather, no texture — a scaled ring sprite would thicken as it grows). `_playerCombat` is a `Player.prefab` override. |
 | `HudClockUI` / `HudClockMath` | Time of day (`UICanvas/Game/Clock`, top-right, own Canvas + `CanvasGroup`; slate 85 % plate, 1 px bone edge, bone horizon, torch sun, bone moon, Barlow 26 time). **Polls** `GameClock.Active` in `LateUpdate` (UICanvas can't reference Core; same accepted exception as `ClockNightLight`) and repaints only when the shown minute changes: `HH:MM` label + sun (day) or moon (night) on a half-circle of `_radius` (46 px) from the `Dial` base, using `DayNightMath.DayProgress` / `NightProgress` with `DayNightConfigSO` sunrise / sunset — the same hours as the lighting. Pure `HudClockMath.DialPosition` (`HudClockMathTests`). No clock → alpha 0 (warns once). |
 | `HudVisibilityUI` / `HudHiderSet` | On `UICanvas/Game` (+ `CanvasGroup`). Hides the whole HUD (alpha 0, no raycasts / interaction) while ≥ 1 hider is registered (`AddHider` / `RemoveHider`, counted by the pure `HudHiderSet`, `HudHiderSetTests`). HUD components keep running while hidden — never `SetActive(false)` the HUD (they'd miss event raises). `NotificationContainer`, `QuestBanner` and `SpeechBubbleLayer` have a `CanvasGroup` with `ignoreParentGroups` so feedback stays visible. |
@@ -65,7 +65,7 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 - `GameEventSO_TheftCommitted` — `OnTheftCommitted` (raised by `InteractionSystem` before an illegal interaction and by `PlayerPickpocket` per taken stack; consumed by `EntityBrain` witnesses — not by the HUD; theft alerts reach the HUD as speech bubbles)
 - `GameEventSO_TitledToast` — `OnTitledToast` (title + body; raised by `PlayerPickpocket` and `NPCTradeUI` Sell all trade goods; consumed by `NotificationToastUI` → quest-progress-look entry)
 - `GameEventSO_PickpocketRequest` — `OnPickpocketRequested` (raised by `NPCPresence` on the Pickpocket prompt; consumed by `PlayerPickpocket` — not by the HUD)
-- `GameEventSO_SpeechBubbleRequest` — `OnSpeechBubbleRequested` (payload `speaker` runtime Transform + `text`, `duration` (≤ 0 = default 3 s), `priority`, `anchorHeight`; raised by `EntityBrain` witness warnings, theft alerts and knockout-loot taunts — consumed by `SpeechBubbleUI`)
+- `GameEventSO_SpeechBubbleRequest` — `OnSpeechBubbleRequested` (payload `speaker` runtime Transform + `text`, `duration` (≤ 0 = default 3 s), `anchorHeight`, `story`; raised **only** by `NpcVoicePlayer` as a line starts — consumed by `SpeechBubbleUI`)
 - `GameEventSO_String` — `OnLockUnlocked` (payload is the noun `"Door"`/`"Chest"`; raised by `DoorSystem` after `Unlock()`, and by `ContainerSystem` only on the **locked-container success path** — never for an already-unlocked container)
 - `GameEventSO_Int` / `GameEventSO_String` — `OnRewardGoldGained` / `OnRewardItemReceived` (raised by `PlayerRewards` when a `PlayerRewardSO` grants gold / items; reward-only — other gold changes have no toast)
 - `GameEventSO_String` — `OnCombatNotification` (verbatim toast text, e.g. "Out of arrows"; raised by `PlayerCombat` — wired on `Player.prefab` and `UICanvas.prefab`)
@@ -116,13 +116,14 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
 
 - Layout 9C. `UICanvas/Game/SpeechBubbleLayer` (own Canvas, `overrideSorting` 40, `CanvasGroup` `ignoreParentGroups`, no
   raycasts) → `Stack` (bottom centre, 1000×420, bottom edge 130 px above the screen bottom, `VerticalLayoutGroup`
-  LowerCenter, spacing 6). Subscribes to `OnSpeechBubbleRequested`.
+  LowerCenter, spacing 6). Subscribes to `OnSpeechBubbleRequested` and `OnSpeechCut` (knockout / death removes that speaker's
+  line, an opening dialogue removes the ambient ones).
 - Pool of `SpeechBubble.prefab` entries (`SpeechBubbleEntryUI`: well card, `Name` Barlow torch over the line, bone,
   centred, wraps past `_maxTextWidth` 964). Size, backing alpha and the name row follow `SubtitleSettings` (default
   Large: line 32, name 26, backing 85 %; `ApplyStyle` writes raw font sizes, the layer being `UiTextScaleIgnore`), prewarmed 3, max 3 (oldest recycled). The newest line goes
   last (bottom). Name = the speaker's `IInteractable.NameTag` (`GetComponentInParent`); none → the name row hides.
-- One line per `speaker` transform: a request with equal / higher priority replaces the text in place
-  (`SpeechBubbleRules.RestartElapsed`), lower is ignored.
+- One line per `speaker` transform: a new request replaces the text in place
+  (`SpeechBubbleRules.RestartElapsed`). Priorities are settled before, by `NpcVoicePlayer`.
 - Visible by `SpeechBubbleRules.IsSubtitleVisible`: within 25 m of the camera, not paused (`timeScale` 0, so the Game
   Menu hides them), not in dialogue (`_playerState.IsInDialogue`, a `Player.prefab` override). A hidden entry is
   inactive (no gap in the stack) but its timer runs. Not hidden by an open inventory or world screen.
@@ -132,8 +133,8 @@ Ghost rules (root Canvas, `raycastTarget = false`, destroy paths incl. `OnDisabl
   open" on, tabs and world screens pause the game, so the `timeScale` 0 rule hides barks behind them too.
 - Fade in / hold / fade out via pure `SpeechBubbleRules` (`SpeechBubbleRulesTests`), scaled time; released when the
   speaker is destroyed / inactive.
-- **Make anything say something:** raise a `SpeechBubbleRequest` on `OnSpeechBubbleRequested` (lines usually from a
-  `BarkSetSO`). `anchorHeight` is unused by subtitles (kept in the payload).
+- **Make anything say something:** raise a `SpeechRequest` on `OnSpeechRequested` (`speaker`, `npc`, a `BarkSetSO`), never the subtitle
+  channel directly (`Scripts/Audio/CLAUDE.md` → NPC voices). `anchorHeight` is unused by subtitles (kept in the payload).
 
 ---
 

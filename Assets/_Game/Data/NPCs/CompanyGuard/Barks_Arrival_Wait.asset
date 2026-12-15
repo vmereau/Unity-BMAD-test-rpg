@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_Arrival_Wait
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Keep up.
-  - Pick up your feet.
-  - Don't make me come back for you.
+  _entries:
+  - id: 1
+    text: "Keep up."
+    delivery: 0
+  - id: 2
+    text: "Pick up your feet."
+    delivery: 0
+  - id: 3
+    text: "Don't make me come back for you."
+    delivery: 0
+  _nextId: 4

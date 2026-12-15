@@ -160,9 +160,9 @@ namespace Game.AI
         [SerializeField] private StealthConfigSO _stealthConfig;
 
         [Header("Witness")]
-        [Tooltip("Raised when a non-hostile witness warns the player (speech bubble).")]
-        [SerializeField] private GameEventSO_SpeechBubbleRequest _onSpeechBubbleRequested;
-        [Tooltip("Point the speech bubble anchors to (above the name tag).")]
+        [Tooltip("Raised for everything this NPC says in the world (OnSpeechRequested → NpcVoicePlayer: voice + subtitle).")]
+        [SerializeField] private GameEventSO_SpeechRequest _onSpeechRequested;
+        [Tooltip("Point the voice comes from (above the name tag).")]
         [SerializeField] private Transform _speechAnchor;
         [Tooltip("Height above the root used when _speechAnchor is unassigned.")]
         [SerializeField] private float _speechAnchorFallbackHeight = 2.8f;
@@ -194,7 +194,6 @@ namespace Game.AI
         private bool _lootClipStarted;
         private float _lootTimer; // seconds since the pick-up clip started
         private float _lootWait;  // seconds waiting for the clip to start after arrival
-        private int _lastLootBarkIndex = -1;
         private bool _warnedLootSetup;
         private InterceptStatus _interceptStatus;
         private FactionMember _lastHitBy;
@@ -258,13 +257,11 @@ namespace Game.AI
         private bool _sleepWaitQuiet;
         private float _sleepQuietTime;
         private bool _warnedBedTaken;
-        private int _lastWokenBarkIndex = -1;
         private bool _agentUpdatesOffForSleep; // left off by a death in bed; restored on disable (respawn)
         private bool _started; // Start completed — routine requests before that (or after a failed setup) are stored only
 
         private float _watchLostTimer;
         private float _lastWarnTime = float.NegativeInfinity;
-        private int _lastBarkIndex = -1;
         private bool _warnedMissingBark;
 
         /// <summary>Warnings given to the player by this witness (runtime only, not saved) — hook for escalation.</summary>
@@ -291,11 +288,8 @@ namespace Game.AI
         private Vector3 _pursuitLastSeen;
         private float _confrontTimer;
         private bool _confrontOpened;
-        private int _lastAlertBarkIndex = -1;
-        private int _lastFledBarkIndex = -1;
-        private int _lastWatchBarkIndex = -1;
         private bool _watchHolding; // KeepingWatch: stopped facing the trespasser (walks again past the resume margin)
-        private int _lastScoldBarkIndex = -1;
+        private int _lastScoldBarkIndex = -1; // dialogue-window scolds; world barks are picked by NpcVoicePlayer
         private bool _warnedMissingScold;
 
         /// <summary>Thefts this NPC saw and chased (runtime only, not saved) — hook for future consequences.</summary>
@@ -321,16 +315,11 @@ namespace Game.AI
         private float _friendlyWarnTime = float.NegativeInfinity;
         private float _lastHostileBarkTime = float.NegativeInfinity;
         private float _lastAssistBarkTime = float.NegativeInfinity;
-        private int _lastHostileBarkIndex = -1;
-        private int _lastWarnBarkIndex = -1;
-        private int _lastAssistBarkIndex = -1;
-        private int _lastDisappointedBarkIndex = -1;
         private bool _warnedRelationshipBark;
 
         // Mutual defense (spec-faction-mutual-defense).
         private float _defendScanTimer;
         private float _lastDefendBarkTime = float.NegativeInfinity;
-        private int _lastDefendBarkIndex = -1;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetActiveBrains() => _active.Clear();
@@ -1067,7 +1056,8 @@ namespace Game.AI
                 if (StartBrawl(trespasser)) // armed; ForceAware tracks at DisengageRange, not the witness range
                 {
                     _trespassFightArea = area;
-                    RaiseAlertBark(profile == null ? null : repeat ? profile.TrespassPunishBarks : profile.TrespassAlertBarks);
+                    RaiseAlertBark(repeat ? BarkKind.TrespassPunish : BarkKind.TrespassAlert,
+                        profile == null ? null : repeat ? profile.TrespassPunishBarks : profile.TrespassAlertBarks);
                     GameLog.Info(TAG, $"{gameObject.name} attacks trespasser {trespasser.Transform.name} in {area.DebugName}" +
                         (repeat ? " (already warned)" : ""));
                     return;
@@ -1150,46 +1140,53 @@ namespace Game.AI
             _lastWarnTime = Time.time;
 
             WitnessProfileSO profile = _persistentID.Entity.WitnessProfile;
-            BarkSetSO barks = profile != null ? profile.Barks : null;
-            string line = barks != null ? barks.GetRandomLine(ref _lastBarkIndex) : null;
-            if (string.IsNullOrEmpty(line) || _onSpeechBubbleRequested == null)
+            if (!RaiseBark(BarkKind.SneakWarning, profile != null ? profile.Barks : null,
+                    StealthConfig.witnessBubbleDuration, StealthConfig.witnessBubblePriority))
             {
                 if (!_warnedMissingBark)
                 {
                     _warnedMissingBark = true;
-                    GameLog.Warn(TAG, $"{gameObject.name}: witness warning has no bark line or no speech bubble channel — watching silently");
+                    GameLog.Warn(TAG, $"{gameObject.name}: witness warning has no bark line or no speech channel — watching silently");
                 }
                 return;
             }
 
-            WarnedCount++; // only warnings the player actually saw count toward escalation
-            RaiseSpeechBubble(line, StealthConfig.witnessBubbleDuration, StealthConfig.witnessBubblePriority);
+            WarnedCount++; // a warning lost in a group reaction (NpcVoicePlayer) still counts
             GameLog.Info(TAG, $"{gameObject.name} warns the player (#{WarnedCount})");
         }
 
         /// <summary>
-        /// Scripted line over this NPC's head (story sequences). <paramref name="duration"/> ≤ 0 = the bubble's default.
-        /// False when there is no line or no speech bubble channel.
+        /// Scripted line of this NPC (story sequences), picked from <paramref name="barks"/>: never lost in a group reaction.
+        /// <paramref name="duration"/> ≤ 0 = the default. False when there is no line or no speech channel.
         /// </summary>
-        public bool Say(string line, float duration, int priority = 0)
-        {
-            if (string.IsNullOrEmpty(line) || _onSpeechBubbleRequested == null) return false;
-            RaiseSpeechBubble(line, duration, priority, story: true);
-            return true;
-        }
+        public bool Say(BarkSetSO barks, float duration, int priority = 0) =>
+            RaiseSpeech(barks, default, duration, priority, story: true);
 
-        private void RaiseSpeechBubble(string line, float duration, int priority, bool story = false)
+        // Every ambient bark: this NPC's own lines for the situation, else the shared ones. False when nothing can be said.
+        private bool RaiseBark(BarkKind kind, BarkSetSO shared, float duration, int priority) =>
+            RaiseSpeech(NPCEntity.ResolveBarks(_persistentID != null ? _persistentID.Entity : null, kind, shared),
+                default, duration, priority);
+
+        // One line: a random one of barks (picked by NpcVoicePlayer), or the given line when barks is null.
+        private bool RaiseSpeech(BarkSetSO barks, SpokenLine line, float duration, int priority, bool story = false)
         {
-            _onSpeechBubbleRequested.Raise(new SpeechBubbleRequest
+            if (_onSpeechRequested == null || (barks != null ? barks.Count == 0 : !line.HasText)) return false;
+            _onSpeechRequested.Raise(new SpeechRequest
             {
-                speaker = _speechAnchor != null ? _speechAnchor : transform,
-                text = line,
+                speaker = SpeechSource,
+                npc = _persistentID != null ? _persistentID.Entity as NPCEntity : null,
+                barks = barks,
+                line = line,
                 duration = duration,
                 priority = priority,
                 anchorHeight = _speechAnchor != null ? 0f : _speechAnchorFallbackHeight,
                 story = story,
             });
+            return true;
         }
+
+        /// <summary>Where this NPC's voice comes from.</summary>
+        public Transform SpeechSource => _speechAnchor != null ? _speechAnchor : transform;
 
         // --- Theft ---
 
@@ -1330,27 +1327,17 @@ namespace Game.AI
             WitnessProfileSO profile = _persistentID.Entity.WitnessProfile;
             bool trespass = data.kind == TheftKind.Trespass;
             if (!trespass) TheftsWitnessed++;
-            RaiseAlertBark(profile == null ? null : trespass ? profile.TrespassAlertBarks : profile.TheftAlertBarks);
+            RaiseAlertBark(trespass ? BarkKind.TrespassAlert : BarkKind.TheftAlert,
+                profile == null ? null : trespass ? profile.TrespassAlertBarks : profile.TheftAlertBarks);
 
             GameLog.Info(TAG, trespass
                 ? $"{gameObject.name} chases the trespasser (incident #{data.theftId})"
                 : $"{gameObject.name} saw theft #{data.theftId} — chasing (#{TheftsWitnessed})");
         }
 
-        private void RaiseAlertBark(BarkSetSO barks)
-        {
-            string line = barks != null ? barks.GetRandomLine(ref _lastAlertBarkIndex) : null;
-            if (!string.IsNullOrEmpty(line) && _onSpeechBubbleRequested != null)
-                RaiseSpeechBubble(line, StealthConfig.theftBubbleDuration, StealthConfig.theftAlertBubblePriority);
-        }
-
-        // Give-up line when a trespasser leaves; own no-repeat index (a different set from the alert barks).
-        private void RaiseFledBark(BarkSetSO barks)
-        {
-            string line = barks != null ? barks.GetRandomLine(ref _lastFledBarkIndex) : null;
-            if (!string.IsNullOrEmpty(line) && _onSpeechBubbleRequested != null)
-                RaiseSpeechBubble(line, StealthConfig.theftBubbleDuration, StealthConfig.theftAlertBubblePriority);
-        }
+        // Theft and trespass lines. No line = silent.
+        private void RaiseAlertBark(BarkKind kind, BarkSetSO shared) =>
+            RaiseBark(kind, shared, StealthConfig.theftBubbleDuration, StealthConfig.theftAlertBubblePriority);
 
         // --- Pickpocketing (spec-pickpocket-core) ---
 
@@ -1401,7 +1388,7 @@ namespace Game.AI
             if (PlayerRelationship.IsFriendlyByOverride(_selfFactionMember))
             {
                 CombatConfigSO combat = _entityHealth.CombatConfig;
-                if (combat != null) RaiseRelationshipBark(combat.friendlyWarnBarks, ref _lastWarnBarkIndex);
+                if (combat != null) RaiseRelationshipBark(BarkKind.FriendlyWarn, combat.friendlyWarnBarks);
                 StartPickpocketGlare(thief, config);
                 GameLog.Info(TAG, $"{gameObject.name} (friendly) caught the player pickpocketing — let off");
                 return;
@@ -1431,12 +1418,10 @@ namespace Game.AI
         {
             WitnessProfileSO profile = _persistentID != null && _persistentID.Entity != null
                 ? _persistentID.Entity.WitnessProfile : null;
-            BarkSetSO set = profile != null ? profile.PickpocketScoldBarks : null;
-            string line = set != null ? set.GetRandomLine(ref _lastScoldBarkIndex) : null;
-            if (string.IsNullOrEmpty(line)) line = DEFAULT_SCOLD_LINE;
-            if (_onSpeechBubbleRequested == null) return;
             float duration = config != null ? config.scoldBubbleDuration : StealthConfig.theftBubbleDuration;
-            RaiseSpeechBubble(line, duration, StealthConfig.theftAlertBubblePriority);
+            int priority = StealthConfig.theftAlertBubblePriority;
+            if (!RaiseBark(BarkKind.PickpocketScold, profile != null ? profile.PickpocketScoldBarks : null, duration, priority))
+                RaiseSpeech(null, SpokenLine.Unvoiced(DEFAULT_SCOLD_LINE), duration, priority);
         }
 
         private void StartPickpocketGlare(FactionMember thief, PickpocketConfigSO config)
@@ -1502,7 +1487,7 @@ namespace Game.AI
                 if (TheftDetection.ShouldStopTrespassChase(true, true, restricted, inside))
                 {
                     WitnessProfileSO profile = _persistentID.Entity.WitnessProfile;
-                    RaiseFledBark(profile != null ? profile.TrespassFledBarks : null);
+                    RaiseAlertBark(BarkKind.TrespassFled, profile != null ? profile.TrespassFledBarks : null);
                     EndPursuit(inside
                         ? $"{_pursuitArea.DebugName} is no longer restricted"
                         : $"trespasser left {_pursuitArea.DebugName}");
@@ -1569,22 +1554,27 @@ namespace Game.AI
             _confrontOpened = false;
 
             WitnessProfileSO profile = _persistentID.Entity.WitnessProfile;
-            BarkSetSO set = null;
-            if (profile != null)
-                set = _pursuitKind == TheftKind.Trespass ? profile.TrespassScoldBarks
-                    : (_pursuitKind == TheftKind.Item || _pursuitKind == TheftKind.Pickpocket) &&
-                      profile.ItemTheftScoldBarks != null
-                        ? profile.ItemTheftScoldBarks
-                        : profile.TheftScoldBarks;
-            string line = set != null ? set.GetRandomLine(ref _lastScoldBarkIndex) : null;
-            if (string.IsNullOrEmpty(line))
+            Entity self = _persistentID.Entity;
+            BarkSetSO set;
+            if (_pursuitKind == TheftKind.Trespass)
+                set = NPCEntity.ResolveBarks(self, BarkKind.TrespassScold, profile != null ? profile.TrespassScoldBarks : null);
+            else
+            {
+                set = _pursuitKind == TheftKind.Item || _pursuitKind == TheftKind.Pickpocket
+                    ? NPCEntity.ResolveBarks(self, BarkKind.ItemTheftScold, profile != null ? profile.ItemTheftScoldBarks : null)
+                    : null;
+                if (set == null)
+                    set = NPCEntity.ResolveBarks(self, BarkKind.TheftScold, profile != null ? profile.TheftScoldBarks : null);
+            }
+            SpokenLine line = set != null ? set.GetRandomLine(ref _lastScoldBarkIndex) : default;
+            if (!line.HasText)
             {
                 if (!_warnedMissingScold)
                 {
                     _warnedMissingScold = true;
                     GameLog.Warn(TAG, $"{gameObject.name}: no theft scold line on the witness profile — using the default line");
                 }
-                line = DEFAULT_SCOLD_LINE;
+                line = SpokenLine.Unvoiced(DEFAULT_SCOLD_LINE);
             }
 
             // Grace from the catch on: no other owner re-detects during the scold (held while it is open, restarted when
@@ -1607,6 +1597,8 @@ namespace Game.AI
             {
                 npcName = _persistentID.Entity.entityName,
                 forcedLine = line,
+                npcEntity = self as NPCEntity,
+                speaker = SpeechSource,
             });
         }
 
@@ -1695,10 +1687,7 @@ namespace Game.AI
             _agent.stoppingDistance = StealthConfig.trespassWatchFollowDistance;
 
             WitnessProfileSO profile = _persistentID.Entity.WitnessProfile;
-            BarkSetSO barks = profile != null ? profile.TrespassWatchBarks : null;
-            string line = barks != null ? barks.GetRandomLine(ref _lastWatchBarkIndex) : null;
-            if (!string.IsNullOrEmpty(line) && _onSpeechBubbleRequested != null)
-                RaiseSpeechBubble(line, StealthConfig.theftBubbleDuration, StealthConfig.theftAlertBubblePriority);
+            RaiseAlertBark(BarkKind.TrespassWatch, profile != null ? profile.TrespassWatchBarks : null);
             GameLog.Info(TAG, $"{gameObject.name} keeps watch over {_currentTarget.Transform.name} in {_pursuitArea.DebugName}");
         }
 
@@ -1807,7 +1796,7 @@ namespace Game.AI
 
         // The thief still carries goods from the thefts of this chase: the scold line opens the shared give-back / refuse
         // topic instead of a lone line. False = no goods left / not set up → the caller scolds as before.
-        private bool TryOfferReturn(string scoldLine)
+        private bool TryOfferReturn(SpokenLine scoldLine)
         {
             // Incidents another NPC is already brawling the thief over are its business, not this catcher's.
             _pursuitTheftIds.RemoveAll(StolenGoodsLedger.IsRefused);
@@ -1998,8 +1987,8 @@ namespace Game.AI
             if (PlayerRelationship.Of(_selfFactionMember) == RelationshipTier.Friendly)
             {
                 CombatConfigSO friendlyConfig = _entityHealth.CombatConfig;
-                RaiseRelationshipBark(friendlyConfig != null ? friendlyConfig.friendlyDisappointedBarks : null,
-                    ref _lastDisappointedBarkIndex);
+                RaiseRelationshipBark(BarkKind.FriendlyDisappointed,
+                    friendlyConfig != null ? friendlyConfig.friendlyDisappointedBarks : null);
                 GameLog.Info(TAG, $"{gameObject.name} (friendly) knocked the player out — disappointed, not looting");
                 StolenGoodsLedger.ClearRefused(); // nobody recovers them
                 DisengageFromCombat(); // handled here: the caller would log a misleading "target lost" warning
@@ -2037,7 +2026,7 @@ namespace Game.AI
                 _agent.isStopped = false;
                 _agent.SetDestination(victim.Transform.position); // the body doesn't move: one path is enough
             }
-            RaiseLootBark(config.knockoutLootTauntBarks);
+            RaiseLootBark(BarkKind.KnockoutTaunt, config.knockoutLootTauntBarks);
             GameLog.Info(TAG, $"{gameObject.name} knocked out {victim.Transform.name} — going to loot the body");
             return true;
         }
@@ -2146,7 +2135,8 @@ namespace Game.AI
             if (request.Taken > 0) _inventory.AddItems(config.knockoutLootGold, request.Taken);
 
             bool enough = request.Taken > 0 && request.GoldBefore >= config.knockoutLootBaseGold;
-            RaiseLootBark(enough ? config.knockoutLootThanksBarks : config.knockoutLootPoorBarks);
+            RaiseLootBark(enough ? BarkKind.KnockoutThanks : BarkKind.KnockoutPoor,
+                enough ? config.knockoutLootThanksBarks : config.knockoutLootPoorBarks);
             GameLog.Info(TAG, $"{gameObject.name} took {request.Taken} gold from the player (had {request.GoldBefore})");
         }
 
@@ -2170,13 +2160,11 @@ namespace Game.AI
             _lootVictim = null;
         }
 
-        // Works without perception / stealth config (default bubble duration and priority then).
-        private void RaiseLootBark(BarkSetSO barks)
+        // Works without perception / stealth config (default subtitle duration and priority then).
+        private bool RaiseLootBark(BarkKind kind, BarkSetSO shared)
         {
-            string line = barks != null ? barks.GetRandomLine(ref _lastLootBarkIndex) : null;
-            if (string.IsNullOrEmpty(line) || _onSpeechBubbleRequested == null) return;
             StealthConfigSO config = _stealthConfig != null ? _stealthConfig : _perception != null ? _perception.Config : null;
-            RaiseSpeechBubble(line, config != null ? config.theftBubbleDuration : 0f,
+            return RaiseBark(kind, shared, config != null ? config.theftBubbleDuration : 0f,
                 config != null ? config.theftAlertBubblePriority : 0);
         }
 
@@ -2190,7 +2178,7 @@ namespace Game.AI
             if (config == null || Time.time - _lastHostileBarkTime < config.relationshipBarkCooldown) return;
             if (PlayerRelationship.Of(_selfFactionMember) != RelationshipTier.Hostile) return;
             _lastHostileBarkTime = Time.time;
-            RaiseRelationshipBark(config.hostileSightBarks, ref _lastHostileBarkIndex);
+            RaiseRelationshipBark(BarkKind.HostileSight, config.hostileSightBarks);
         }
 
         // Friendly + hit by the player outside a grace window → warn and open one. Hits within friendlyWarnLockout of the
@@ -2211,7 +2199,7 @@ namespace Game.AI
             }
             _friendlyWarnTime = Time.time;
             _friendlyGraceUntil = Time.time + config.friendlyGraceDuration;
-            RaiseRelationshipBark(config.friendlyWarnBarks, ref _lastWarnBarkIndex);
+            RaiseRelationshipBark(BarkKind.FriendlyWarn, config.friendlyWarnBarks);
             GameLog.Info(TAG, $"{gameObject.name} (friendly) hit by the player — warning, {config.friendlyGraceDuration}s grace");
             return true;
         }
@@ -2241,7 +2229,7 @@ namespace Game.AI
             if (Time.time - _lastAssistBarkTime >= config.relationshipBarkCooldown)
             {
                 _lastAssistBarkTime = Time.time;
-                RaiseRelationshipBark(config.friendlyAssistBarks, ref _lastAssistBarkIndex);
+                RaiseRelationshipBark(BarkKind.FriendlyAssist, config.friendlyAssistBarks);
             }
             GameLog.Info(TAG, $"{gameObject.name} (friendly) joins the player's fight against {opponent.Transform.name}");
             TransitionToEngaging();
@@ -2278,7 +2266,7 @@ namespace Game.AI
             if (_persistentID.Entity is NPCEntity && Time.time - _lastDefendBarkTime >= config.relationshipBarkCooldown)
             {
                 _lastDefendBarkTime = Time.time;
-                RaiseRelationshipBark(config.memberDefendBarks, ref _lastDefendBarkIndex);
+                RaiseRelationshipBark(BarkKind.MemberDefend, config.memberDefendBarks);
             }
             GameLog.Info(TAG, $"{gameObject.name} defends {defended.name} against {opponent.Transform.name}" +
                               (hostile ? string.Empty : " (brawl)"));
@@ -2361,23 +2349,12 @@ namespace Game.AI
             return best;
         }
 
-        // Works without perception / stealth config (default bubble duration and priority then). Each set keeps its own
-        // no-repeat index. Missing line or channel → silent, one warning.
-        private void RaiseRelationshipBark(BarkSetSO barks, ref int lastIndex)
+        // Same subtitle time and priority as a loot bark. Missing line or channel → silent, one warning.
+        private void RaiseRelationshipBark(BarkKind kind, BarkSetSO shared)
         {
-            string line = barks != null ? barks.GetRandomLine(ref lastIndex) : null;
-            if (string.IsNullOrEmpty(line) || _onSpeechBubbleRequested == null)
-            {
-                if (!_warnedRelationshipBark)
-                {
-                    _warnedRelationshipBark = true;
-                    GameLog.Warn(TAG, $"{gameObject.name}: relationship bark has no line or no speech bubble channel — silent");
-                }
-                return;
-            }
-            StealthConfigSO config = _stealthConfig != null ? _stealthConfig : _perception != null ? _perception.Config : null;
-            RaiseSpeechBubble(line, config != null ? config.theftBubbleDuration : 0f,
-                config != null ? config.theftAlertBubblePriority : 0);
+            if (RaiseLootBark(kind, shared) || _warnedRelationshipBark) return;
+            _warnedRelationshipBark = true;
+            GameLog.Warn(TAG, $"{gameObject.name}: relationship bark has no line or no speech channel — silent");
         }
 
         // --- Intercept (spec-racket-guard-exit-toll) ---
@@ -3041,10 +3018,8 @@ namespace Game.AI
         private void WakeGrumbling()
         {
             WitnessProfileSO profile = _persistentID.Entity.WitnessProfile;
-            BarkSetSO barks = profile != null ? profile.WokenBarks : null;
-            string line = barks != null ? barks.GetRandomLine(ref _lastWokenBarkIndex) : null;
-            if (!string.IsNullOrEmpty(line) && _onSpeechBubbleRequested != null)
-                RaiseSpeechBubble(line, StealthConfig.wokenBubbleDuration, StealthConfig.wokenBubblePriority);
+            RaiseBark(BarkKind.Woken, profile != null ? profile.WokenBarks : null,
+                StealthConfig.wokenBubbleDuration, StealthConfig.wokenBubblePriority);
             _currentTarget = null;
             if (_perception != null) _perception.ResetPerception();
             ResumeNonCombat();

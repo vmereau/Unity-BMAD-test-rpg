@@ -1049,6 +1049,9 @@ MonoBehaviour:
   _onPlayerKnockedOut: {fileID: 11400000, guid: e95f69b49a889ac408a3b4d3ee346dfd, type: 2}
   _onDialogueCloseRequested: {fileID: 11400000, guid: 8a2b5e40d7331bf418092e0a81a0e36c, type: 2}
   _onItemReceived: {fileID: 11400000, guid: 5689a6c213f1f124987a0efe2fd69f55, type: 2}
+  _onSpeechRequested: {fileID: 11400000, guid: d16a48bd7565011468ae8bff9b8557b7, type: 2}
+  _onSpeechCut: {fileID: 11400000, guid: 912d9249989c1784d8acf1abf8252abe, type: 2}
+  _onPlayerDied: {fileID: 11400000, guid: cdfd40fa21998884ba086a3430342c99, type: 2}
 --- !u!114 &6376491736541447869
 MonoBehaviour:
   m_ObjectHideFlags: 0

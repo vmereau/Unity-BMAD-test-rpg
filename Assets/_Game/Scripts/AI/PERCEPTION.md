@@ -36,9 +36,9 @@
   `engaged = true` → tracks 360° within `WitnessWatchRange` even if the player stands up), a hostile one to
   Warning / Engaging. Exit: flat distance > `WitnessWatchRange`, no LOS for `witnessLoseSightTime`, or a hostile
   found by the throttled radius scan (→ normal reaction) → perception reset + `ResumeNonCombat()`. Being hit
-  while Watching fights back like Idle; an unknown-source hit never picks the witnessed (non-hostile) target. Entry raises one speech bubble (`OnSpeechBubbleRequested`, anchored on the
+  while Watching fights back like Idle; an unknown-source hit never picks the witnessed (non-hostile) target. Entry raises one bark (`OnSpeechRequested`, from the
   `SpeechAnchor` child of `Entity_base`, y 2.8 — above `EntityUICanvas`) unless inside `witnessWarnCooldown`;
-  `WarnedCount` (runtime only, not saved; counts only bubbles actually raised) is the hook for future escalation.
+  `WarnedCount` (runtime only, not saved; a warning silenced by a group reaction still counts) is the hook for future escalation.
   Opening a dialogue stands the player up, so a witness never starts watching mid-conversation. Watching is **not combat**
   (`IsInCombat` false → dialogue still opens) and **not unaware** (no sneak-attack bonus). Passive NPCs still
   never fight back (`HandleHealthChanged` early return) and never reach Warning / Searching.
@@ -120,7 +120,7 @@
     gives no grace. A theft while chasing a trespasser keeps `_pursuitArea` (the scold still starts its grace).
     **Leaving the area ends the chase:** every Pursuing tick, `TheftDetection.ShouldStopTrespassChase` (trespass kind +
     area, and the player outside every box or the area no longer `IsRestrictedNow`) → one `TrespassFledBarks` bubble
-    (`Barks_TrespassFled`, own no-repeat index; null = silent) + `EndPursuit` → patrol / routine. Crossing into another
+    (`Barks_TrespassFled`; null = silent) + `EndPursuit` → patrol / routine. Crossing into another
     area the owner also owns (`TryFindTrespassedArea`) hands the chase over to it instead. No LOS needed, no grace — walking back in
     refills the meter from 0. A theft seen mid-chase switches `_pursuitKind`, so that chase follows the theft rules.
     `IsTrespassTarget` re-checks `TrespassArea.IsRestrictedNow` (grace / hours can change between perception scans).
@@ -128,7 +128,7 @@
     player still inside the area (and the area restricted apart from the grace — `RestrictedArea.IsRestrictedIgnoringGrace`),
     the catcher goes **KeepingWatch** instead of `EndPursuit` (not with a 0 s grace); the other owners keep ignoring the area during the grace.
     Non-combat (dialogue opens, `PolicesTheftNow`, hit reaction and time-skip snap drop like Pursuing / Watching), not
-    unaware. One `TrespassWatchBarks` bubble (`Barks_TrespassWatch`, own no-repeat index; null = silent). Follows at
+    unaware. One `TrespassWatchBarks` bubble (`Barks_TrespassWatch`; null = silent). Follows at
     `trespassWatchFollowDistance` (3.5 m, `BaseSpeed`, `EngageSpeed` past `trespassWatchRunDistance` 8 m; restarts `trespassWatchResumeMargin`
     1 m past the stop distance), faces the player when stopped (also when its path ends short of that: player on a crate). **Own LOS check** (pursuit LOS timer, ≤ `theftChaseMaxDistance`):
     during the grace the perception isn't in trespass mode, so no hearing. Decisions in pure

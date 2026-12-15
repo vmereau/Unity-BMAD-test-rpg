@@ -7,11 +7,11 @@ using UnityEngine;
 namespace Game.UI
 {
     /// <summary>
-    /// Barks as subtitles (<c>UICanvas/Game/SpeechBubbleLayer</c>, spec-hud-slate-and-bone pick 9C). Any system raises a
-    /// <see cref="SpeechBubbleRequest"/> on <c>OnSpeechBubbleRequested</c>; this layer shows a pooled
+    /// Barks as subtitles (<c>UICanvas/Game/SpeechBubbleLayer</c>, spec-hud-slate-and-bone pick 9C). <c>NpcVoicePlayer</c>
+    /// raises a <see cref="SpeechBubbleRequest"/> on <c>OnSpeechBubbleRequested</c> as each line starts; this layer shows a pooled
     /// <see cref="SpeechBubbleEntryUI"/> (speaker's name over the line) in a stack at the bottom centre, newest at the
     /// bottom, and fades it in / holds / fades it out. Nothing is drawn over the speaker, so a bark from behind the camera
-    /// is still read. One entry per speaker: a new request replaces it in place unless its priority is lower. Hidden beyond
+    /// is still read. One entry per speaker: a new request replaces it in place (the player already refused lower-priority lines). Hidden beyond
     /// <c>_maxVisibleDistance</c>, during dialogue and while the game is paused; shown over the world screens and the
     /// Inventory tab (its CanvasGroup ignores the hidden HUD). Released when the speaker is destroyed / disabled.
     /// Follows <see cref="SubtitleSettings"/> live (spec-options-screen): size, backing, speaker names, subtitles off,
@@ -23,6 +23,8 @@ namespace Game.UI
 
         [Header("Event Channels")]
         [SerializeField] private GameEventSO_SpeechBubbleRequest _onSpeechBubbleRequested;
+        [Tooltip("Removes the line of a speaker knocked out or killed, and ambient barks when a dialogue opens (OnSpeechCut).")]
+        [SerializeField] private GameEventSO_SpeechCut _onSpeechCut;
 
         [Header("Pool")]
         [SerializeField] private SpeechBubbleEntryUI _entryPrefab;
@@ -50,7 +52,6 @@ namespace Game.UI
             public float AnchorHeight;
             public float Elapsed;
             public float Duration;
-            public int Priority;
             public bool Story;
         }
 
@@ -93,6 +94,7 @@ namespace Game.UI
         private void OnEnable()
         {
             if (_onSpeechBubbleRequested != null) _onSpeechBubbleRequested.AddListener(HandleSpeechBubbleRequested);
+            if (_onSpeechCut != null) _onSpeechCut.AddListener(HandleSpeechCut);
             SubtitleSettings.Changed += HandleSubtitleSettingsChanged;
             HandleSubtitleSettingsChanged();
         }
@@ -100,6 +102,7 @@ namespace Game.UI
         private void OnDisable()
         {
             if (_onSpeechBubbleRequested != null) _onSpeechBubbleRequested.RemoveListener(HandleSpeechBubbleRequested);
+            if (_onSpeechCut != null) _onSpeechCut.RemoveListener(HandleSpeechCut);
             SubtitleSettings.Changed -= HandleSubtitleSettingsChanged;
             for (int i = _active.Count - 1; i >= 0; i--) Release(i);
         }
@@ -120,10 +123,8 @@ namespace Game.UI
             if (existing >= 0)
             {
                 ActiveBubble bubble = _active[existing];
-                if (!SpeechBubbleRules.ShouldReplace(true, bubble.Priority, request.priority)) return;
                 // Restart from the current alpha (computed with the old duration) so the bubble never flashes.
                 bubble.Elapsed = SpeechBubbleRules.RestartElapsed(bubble.Elapsed, bubble.Duration, _fadeInTime, _fadeOutTime);
-                bubble.Priority = request.priority;
                 bubble.Duration = duration;
                 bubble.AnchorHeight = request.anchorHeight;
                 bubble.Story = request.story;
@@ -139,13 +140,19 @@ namespace Game.UI
             record.AnchorHeight = request.anchorHeight;
             record.Elapsed = 0f;
             record.Duration = duration;
-            record.Priority = request.priority;
             record.Story = request.story;
             record.Entry.SetAlpha(0f);
             record.Entry.transform.SetAsLastSibling(); // newest at the bottom of the stack
             record.Entry.SetVisible(true);
             record.Entry.SetText(ResolveName(request.speaker), request.text);
             _active.Add(record);
+        }
+
+        private void HandleSpeechCut(SpeechCut cut)
+        {
+            for (int i = _active.Count - 1; i >= 0; i--)
+                if ((cut.kind == SpeechCutKind.Everything && cut.Concerns(_active[i].Speaker)) ||
+                    (cut.kind == SpeechCutKind.DialogueOpened && !_active[i].Story)) Release(i);
         }
 
         private void LateUpdate()

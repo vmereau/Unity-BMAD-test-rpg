@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_Gang_BrushOff
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Keep walking. There's nothing here for you.
-  - Brann says you're not to be dealt with. So you're not.
-  - Not you. Come back when you're welcome.
+  _entries:
+  - id: 1
+    text: "Keep walking. There's nothing here for you."
+    delivery: 0
+  - id: 2
+    text: "Brann says you're not to be dealt with. So you're not."
+    delivery: 0
+  - id: 3
+    text: "Not you. Come back when you're welcome."
+    delivery: 0
+  _nextId: 4

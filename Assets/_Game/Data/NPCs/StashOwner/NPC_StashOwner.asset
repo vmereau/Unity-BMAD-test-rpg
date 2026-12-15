@@ -85,6 +85,9 @@ MonoBehaviour:
   _metFact: {fileID: 11400000, guid: 146a1eea036104f4382b1c4060ec7591, type: 2}
   _head: {fileID: 11400000, guid: f945cd031e6b7314c93d9e36897eaee6, type: 2}
   _skinTone: {fileID: 11400000, guid: cae8b7adcc50da74198893873c272014, type: 2}
+  _voice: {fileID: 11400000, guid: 0239ddc21ff95554a8c3ced724608f16, type: 2}
+  _voiceIsTemporary: 1
+  _ownBarks: []
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []

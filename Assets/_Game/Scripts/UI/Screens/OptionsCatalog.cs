@@ -242,6 +242,8 @@ namespace Game.UI
                 MusicVolumeSettings.Get, MusicVolumeSettings.Set, MusicVolumeSettings.DEFAULT_VOLUME),
             Slider("Effects", "Volume of the sound effects: steps, blows, doors, the interface.", 0f, 1f, 0.05f,
                 SfxVolumeSettings.Get, SfxVolumeSettings.Set, SfxVolumeSettings.DEFAULT_VOLUME),
+            Slider("Voices", "Volume of what people say. At 0 their lines are only written, as subtitles.", 0f, 1f, 0.05f,
+                VoiceVolumeSettings.Get, VoiceVolumeSettings.Set, VoiceVolumeSettings.DEFAULT_VOLUME),
         };
 
         /// <summary>Interface rows, in <see cref="HudElementSettings.All"/> order.</summary>

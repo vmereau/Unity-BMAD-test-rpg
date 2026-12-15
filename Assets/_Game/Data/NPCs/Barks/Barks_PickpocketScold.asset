@@ -12,9 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_PickpocketScold
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Get your hand out of my pocket!
-  - Thief! Keep your fingers to yourself!
-  - Hey! Find anything you like in there?
-  - Did you think I wouldn't feel that?
-  - You'll lose that hand for this.
+  _entries:
+  - id: 1
+    text: "Get your hand out of my pocket!"
+    delivery: 1
+  - id: 2
+    text: "Thief! Keep your fingers to yourself!"
+    delivery: 1
+  - id: 3
+    text: "Hey! Find anything you like in there?"
+    delivery: 1
+  - id: 4
+    text: "Did you think I wouldn't feel that?"
+    delivery: 2
+  - id: 5
+    text: "You'll lose that hand for this."
+    delivery: 2
+  _nextId: 6

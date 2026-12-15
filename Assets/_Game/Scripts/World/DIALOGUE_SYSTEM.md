@@ -17,7 +17,10 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
 
 ## Forced lines and topics (NPC-initiated)
 
-- `NPCDialogueRequestData.forcedLine` non-empty → NPC-initiated dialogue: `DialogueUI.OpenLine(npcName, line)` (no
+- **Voice:** `forcedLine`, brush-offs and nodes with `_voiced` ticked are also raised on `OnSpeechRequested` (`dialogue = true`)
+  with the request's `npcEntity` and `speaker`: set both on any new request. Advancing or closing cuts the line
+  (`OnSpeechCut`). Daily-ration lines are unvoiced.
+- `NPCDialogueRequestData.forcedLine` (a `SpokenLine`) with text → NPC-initiated dialogue: `DialogueUI.OpenLine(npcName, line)` (no
   topics; any advance / Escape closes) — used by theft confrontations (`EntityBrain` Confronting).
 - `forcedStartNode` non-null → NPC-initiated topic (`DialogueUI.OpenForcedTopic` + `StartTopic`, full graph context);
   with `forcedTopicThenTopics` the chain ends on the NPC's topic list instead of closing.

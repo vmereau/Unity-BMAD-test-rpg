@@ -12,8 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_KnockoutPoor
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - That's it? You're poorer than a quarry rat.
-  - All that trouble for this? Pathetic.
-  - Light pockets, empty head.
-  - Hardly worth the bruises, that.
+  _entries:
+  - id: 1
+    text: "That's it? You're poorer than a quarry rat."
+    delivery: 0
+  - id: 2
+    text: "All that trouble for this? Pathetic."
+    delivery: 0
+  - id: 3
+    text: "Light pockets, empty head."
+    delivery: 0
+  - id: 4
+    text: "Hardly worth the bruises, that."
+    delivery: 0
+  _nextId: 5

@@ -74,7 +74,9 @@ namespace Tests.EditMode
         private BarkSetSO Barks(params string[] lines)
         {
             var barks = Make<BarkSetSO>();
-            Set(barks, typeof(BarkSetSO), "_lines", lines);
+            var entries = new BarkLine[lines.Length];
+            for (int i = 0; i < lines.Length; i++) entries[i] = new BarkLine { id = i + 1, text = lines[i] };
+            Set(barks, typeof(BarkSetSO), "_entries", entries);
             return barks;
         }
 
@@ -250,11 +252,11 @@ namespace Tests.EditMode
         {
             var npc = Npc(_a);
             int last = -1;
-            Assert.AreEqual(ShunnedRules.FALLBACK_BRUSH_OFF, ShunnedRules.BrushOffLine(npc, _a, ref last));
+            Assert.AreEqual(ShunnedRules.FALLBACK_BRUSH_OFF, ShunnedRules.BrushOffLine(npc, _a, ref last).Text);
             Set(_a, typeof(FactionSO), "_brushOffBarks", Barks("Faction line"));
-            Assert.AreEqual("Faction line", ShunnedRules.BrushOffLine(npc, _a, ref last));
+            Assert.AreEqual("Faction line", ShunnedRules.BrushOffLine(npc, _a, ref last).Text);
             Set(npc, typeof(NPCEntity), "_brushOffBarks", Barks("Own line"));
-            Assert.AreEqual("Own line", ShunnedRules.BrushOffLine(npc, _a, ref last));
+            Assert.AreEqual("Own line", ShunnedRules.BrushOffLine(npc, _a, ref last).Text);
         }
 
         // ── Restricted areas ──────────────────────────────────────────────────

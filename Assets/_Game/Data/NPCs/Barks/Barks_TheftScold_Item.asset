@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_TheftScold_Item
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - You took that right in front of me. That was stupid.
-  - Did you think nobody was looking?
-  - Light fingers, have you? Not around here.
+  _entries:
+  - id: 1
+    text: "You took that right in front of me. That was stupid."
+    delivery: 2
+  - id: 2
+    text: "Did you think nobody was looking?"
+    delivery: 0
+  - id: 3
+    text: "Light fingers, have you? Not around here."
+    delivery: 2
+  _nextId: 4

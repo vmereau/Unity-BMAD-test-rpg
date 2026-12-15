@@ -12,9 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_Woken
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Do you have to stomp about like that? Some of us have work to get up for.
-  - I was asleep, you know. Was, mind you.
-  - Walk softer, will you? I've a shift ahead of me and you've just cost me an hour's sleep.
-  - What is it? Nothing? Then let a man sleep.
-  - Can't anyone get a decent sleep in this camp?
+  _entries:
+  - id: 1
+    text: "Do you have to stomp about like that? Some of us have work to get up for."
+    delivery: 0
+  - id: 2
+    text: "I was asleep, you know. Was, mind you."
+    delivery: 0
+  - id: 3
+    text: "Walk softer, will you? I've a shift ahead of me and you've just cost me an hour's sleep."
+    delivery: 0
+  - id: 4
+    text: "What is it? Nothing? Then let a man sleep."
+    delivery: 0
+  - id: 5
+    text: "Can't anyone get a decent sleep in this camp?"
+    delivery: 0
+  _nextId: 6

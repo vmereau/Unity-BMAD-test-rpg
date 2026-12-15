@@ -37,7 +37,7 @@
 - Tunables + barks: `CombatConfigSO` "Player relationship" (`friendlyAssistRange` 12, `friendlyGraceDuration` 8,
   `friendlyWarnLockout` 2, `relationshipBarkCooldown` 30, `Barks_HostileSight` /
   `_FriendlyAssist` / `_FriendlyWarn` / `_FriendlyDisappointed`), read through `EntityHealth.CombatConfig`. No config →
-  none of the reactions below. Bubbles use the theft bubble duration / priority; each set keeps its own no-repeat index;
+  none of the reactions below. Bubbles use the theft bubble duration / priority; each situation is a `BarkKind` the NPC can override;
   missing line / channel → silent, one warning (`RaiseRelationshipBark`).
 - **Hostile:** `RespondToDetectedTarget` on the player → one `hostileSightBarks` bubble per cooldown (NPCs only, never
   monsters). Hit-triggered engages don't bark.

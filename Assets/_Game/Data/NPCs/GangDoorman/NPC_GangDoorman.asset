@@ -72,6 +72,35 @@ MonoBehaviour:
   _metFact: {fileID: 11400000, guid: d7e0d4f980bb4ee40b5784b1c93a1c82, type: 2}
   _head: {fileID: 0}
   _skinTone: {fileID: 0}
+  _voice: {fileID: 11400000, guid: ff8d58391427a264ba5782feef0855ce, type: 2}
+  _voiceIsTemporary: 1
+  _ownBarks:
+  - kind: 1
+    barks: {fileID: 11400000, guid: 7cded6bc18c741f4b962ebefec3a5955, type: 2}
+  - kind: 4
+    barks: {fileID: 11400000, guid: 28aa9667273817741b3f16b9d1b9754a, type: 2}
+  - kind: 5
+    barks: {fileID: 11400000, guid: 56097dacc34ae144cae9f75c9c019f3d, type: 2}
+  - kind: 6
+    barks: {fileID: 11400000, guid: aa3c8881f67f62f4889b6a8ba493b68c, type: 2}
+  - kind: 7
+    barks: {fileID: 11400000, guid: f7328af44177a6747a8f7553b8b8090a, type: 2}
+  - kind: 8
+    barks: {fileID: 11400000, guid: 9878c0260191ad14fafc5c74c0dc2593, type: 2}
+  - kind: 10
+    barks: {fileID: 11400000, guid: fbafacad288ffd248bd66e4c0af14969, type: 2}
+  - kind: 11
+    barks: {fileID: 11400000, guid: a75ee2065adeb824c92362f8556ba05b, type: 2}
+  - kind: 12
+    barks: {fileID: 11400000, guid: 407c923389afe73408d40908e865c276, type: 2}
+  - kind: 13
+    barks: {fileID: 11400000, guid: 473d6f27f045871439cd95ec7755505f, type: 2}
+  - kind: 15
+    barks: {fileID: 11400000, guid: cbe3c2993204e514284cfe3d0b08c7d8, type: 2}
+  - kind: 16
+    barks: {fileID: 11400000, guid: e503ca696db40204ab77f5c11db608f1, type: 2}
+  - kind: 17
+    barks: {fileID: 11400000, guid: 90d92ca2944306b47a62b51494b3ed82, type: 2}
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []

@@ -60,6 +60,8 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
 
 - event-001: snapped to `ArrivalSequence/WardenStageSpot` for the arrival; forced topic `Dialogues/Arrival/Start_Warden_ArrivalSpeech`,
   then beats Tam; closing bubble `Barks_Warden_ArrivalClosing`. His routine resumes afterwards.
+- Own barks (spec-npc-voice-system): 9 sets in `Barks/` through `_ownBarks` + `Barks_Warden_BrushOff` (`_brushOffBarks`), texts
+  in `_bmad-output/forge/generic-npc-voices/bark-lines.md` part 2. Voice borrowed: `Voice_Male1_Wyatt`.
 - `_engageStoppingDistance` 0.9 / `_attackRange` 1.1 (not the humanoid 1.3 / 1.5): at the default range his unarmed punches
   whiffed (known humanoid reach gap, `deferred-work.md`).
 - Stripped beat (spec-player-origins): one-shot topic `Dialogues/Belongings/Start_Warden_Belongings` ("Where are my

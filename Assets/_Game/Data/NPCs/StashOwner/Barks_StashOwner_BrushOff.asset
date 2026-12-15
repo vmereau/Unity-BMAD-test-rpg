@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_StashOwner_BrushOff
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - My door's shut to you, newcomer, and it stays shut until I say otherwise.
-  - My goods, my house and my time, and you're not getting any of them.
-  - You know what stands between us. Until it's settled, keep off what's mine.
+  _entries:
+  - id: 1
+    text: "My door's shut to you, newcomer, and it stays shut until I say otherwise."
+    delivery: 2
+  - id: 2
+    text: "My goods, my house and my time, and you're not getting any of them."
+    delivery: 0
+  - id: 3
+    text: "You know what stands between us. Until it's settled, keep off what's mine."
+    delivery: 2
+  _nextId: 4

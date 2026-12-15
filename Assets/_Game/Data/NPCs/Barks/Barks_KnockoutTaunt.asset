@@ -12,8 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_KnockoutTaunt
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Let's see what you've got on you.
-  - You won't mind if I help myself.
-  - Stay down. Your purse is mine now.
-  - Don't mind me, just collecting my winnings.
+  _entries:
+  - id: 1
+    text: "Let's see what you've got on you."
+    delivery: 0
+  - id: 2
+    text: "You won't mind if I help myself."
+    delivery: 0
+  - id: 3
+    text: "Stay down. Your purse is mine now."
+    delivery: 2
+  - id: 4
+    text: "Don't mind me, just collecting my winnings."
+    delivery: 0
+  _nextId: 5

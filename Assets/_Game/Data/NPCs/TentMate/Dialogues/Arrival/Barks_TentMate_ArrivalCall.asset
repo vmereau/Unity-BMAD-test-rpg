@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_TentMate_ArrivalCall
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Over here. This one's yours.
-  - Here, new one. Not there.
-  - Come on. I won't bite.
+  _entries:
+  - id: 1
+    text: "Over here. This one's yours."
+    delivery: 0
+  - id: 2
+    text: "Here, new one. Not there."
+    delivery: 0
+  - id: 3
+    text: "Come on. I won't bite."
+    delivery: 0
+  _nextId: 4

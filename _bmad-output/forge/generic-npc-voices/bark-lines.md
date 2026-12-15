@@ -1,9 +1,9 @@
 # Bark text pass
 
-Step 1 of `forged-idea.md` → Order. **Status: approved by Valentin on 2026-12-15. Parts 1 and 3 are in the assets; part 2 waits for the voice system.**
+Step 1 of `forged-idea.md` → Order. **Status: approved by Valentin on 2026-12-15. All three parts are in the assets.**
 
 - Part 1: the 73 shared lines in `Data/NPCs/Barks/`. Applied. Same number and order of lines per set.
-- Part 2: own lines for Voss and Ketch. They wait for the voice system.
+- Part 2: own lines for Voss and Ketch. Applied with the voice system (`spec-npc-voice-system.md`).
 - Part 3: a brush-off set for Brann. Applied.
 
 **Delivery:** *shout* = carries across the camp. *threat* = low and close. *plain* = normal speaking voice. *whisper* = none of these lines needs one.

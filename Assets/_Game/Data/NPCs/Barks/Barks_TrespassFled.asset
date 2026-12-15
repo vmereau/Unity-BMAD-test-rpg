@@ -12,8 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_TrespassFled
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - That's it, off you go!
-  - Keep going, and don't come back!
-  - And stay out!
-  - Don't let me catch you in there again!
+  _entries:
+  - id: 1
+    text: "That's it, off you go!"
+    delivery: 1
+  - id: 2
+    text: "Keep going, and don't come back!"
+    delivery: 1
+  - id: 3
+    text: "And stay out!"
+    delivery: 1
+  - id: 4
+    text: "Don't let me catch you in there again!"
+    delivery: 1
+  _nextId: 5

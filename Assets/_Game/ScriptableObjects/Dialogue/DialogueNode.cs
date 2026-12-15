@@ -12,6 +12,15 @@ namespace Game.Dialogue
         [Tooltip("Next node in the chain. Null = end of dialogue. Not used by ChoiceDialogueNode.")]
         public DialogueNode nextNode;
 
+        [Header("Voice (spec-npc-voice-system)")]
+        [Tooltip("The NPC says this line in its own voice. Only for lines shared by many NPCs; character topics stay silent for now.")]
+        [SerializeField] private bool _voiced;
+        [Tooltip("How the line is said (used when voiced).")]
+        [SerializeField] private BarkDelivery _delivery;
+
+        /// <summary>This node's line, tied to its voice clips when it is voiced.</summary>
+        public SpokenLine Spoken => _voiced ? new SpokenLine(this, 0, text, _delivery) : SpokenLine.Unvoiced(text);
+
         [Tooltip("Stable id (the asset GUID, synced in the editor). Keys the persisted 'seen' state of this node and its choices.")]
         [SerializeField] private string _id;
 

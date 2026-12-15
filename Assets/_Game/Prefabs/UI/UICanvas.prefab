@@ -5609,6 +5609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.UI.SpeechBubbleUI
   _onSpeechBubbleRequested: {fileID: 11400000, guid: 47221ad18d0b95f4c95a6572f2df5034, type: 2}
+  _onSpeechCut: {fileID: 11400000, guid: 912d9249989c1784d8acf1abf8252abe, type: 2}
   _entryPrefab: {fileID: 906989878471016814, guid: bc24861bf527b6a41a5563da5e241213, type: 3}
   _container: {fileID: 573044063779375911}
   _prewarmCount: 3

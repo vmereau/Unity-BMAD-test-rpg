@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_SneakWarning
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - What are you creeping about for?
-  - You can stand up, you know. I can see you.
-  - I've got my eye on you.
+  _entries:
+  - id: 1
+    text: "What are you creeping about for?"
+    delivery: 0
+  - id: 2
+    text: "You can stand up, you know. I can see you."
+    delivery: 0
+  - id: 3
+    text: "I've got my eye on you."
+    delivery: 2
+  _nextId: 4

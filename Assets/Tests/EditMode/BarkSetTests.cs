@@ -48,5 +48,28 @@ namespace Tests.EditMode
                 Assert.That(BarkSetSO.PickIndex(3, last, 1f), Is.EqualTo(2));
             }
         }
+
+        [Test]
+        public void GetRandomLine_CarriesTheLineIdentity_AndNeverRepeats()
+        {
+            var set = UnityEngine.ScriptableObject.CreateInstance<BarkSetSO>();
+            typeof(BarkSetSO).GetField("_entries", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .SetValue(set, new[]
+                {
+                    new BarkLine { id = 4, text = "A", delivery = BarkDelivery.Shout },
+                    new BarkLine { id = 2, text = "B", delivery = BarkDelivery.Threat },
+                });
+            int last = -1, previousId = 0;
+            for (int i = 0; i < 10; i++)
+            {
+                SpokenLine line = set.GetRandomLine(ref last);
+                Assert.AreSame(set, line.Source);
+                Assert.AreNotEqual(previousId, line.Id);
+                Assert.AreEqual(line.Id == 4 ? "A" : "B", line.Text);
+                Assert.AreEqual(line.Id == 4 ? BarkDelivery.Shout : BarkDelivery.Threat, line.Delivery);
+                previousId = line.Id;
+            }
+            UnityEngine.Object.DestroyImmediate(set);
+        }
     }
 }

@@ -2,7 +2,10 @@ using UnityEngine;
 
 namespace Game.Core
 {
-    /// <summary>Request to show a speech bubble above a speaker (consumed by <c>SpeechBubbleUI</c>).</summary>
+    /// <summary>
+    /// The subtitle of a line that starts now (consumed by <c>SpeechBubbleUI</c>). Raised only by <c>NpcVoicePlayer</c>: to
+    /// make an NPC say something, raise a <see cref="SpeechRequest"/> instead.
+    /// </summary>
     [System.Serializable]
     public struct SpeechBubbleRequest
     {
@@ -16,8 +19,6 @@ namespace Game.Core
         public string text;
         /// <summary>Seconds the bubble is fully visible (excluding fades). ≤ 0 → the UI default.</summary>
         public float duration;
-        /// <summary>Higher wins: a lower-priority request never replaces a visible bubble of the same speaker.</summary>
-        public int priority;
         /// <summary>Extra metres above <c>speaker.position</c> (default 0).</summary>
         public float anchorHeight;
         /// <summary>

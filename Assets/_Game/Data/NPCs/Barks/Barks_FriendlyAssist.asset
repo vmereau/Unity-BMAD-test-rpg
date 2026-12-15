@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_FriendlyAssist
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - I'm with you!
-  - Hold on, I'm coming!
-  - You're not alone in this!
+  _entries:
+  - id: 1
+    text: "I'm with you!"
+    delivery: 1
+  - id: 2
+    text: "Hold on, I'm coming!"
+    delivery: 1
+  - id: 3
+    text: "You're not alone in this!"
+    delivery: 1
+  _nextId: 4

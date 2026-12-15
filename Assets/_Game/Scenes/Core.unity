@@ -182,6 +182,7 @@ GameObject:
   - component: {fileID: 400000018}
   - component: {fileID: 400000021}
   - component: {fileID: 400000020}
+  - component: {fileID: 400000022}
   m_Layer: 0
   m_Name: AudioManager
   m_TagString: Untagged
@@ -717,6 +718,24 @@ MonoBehaviour:
   _onSfxRequested: {fileID: 11400000, guid: b7b813ab25833634dba988ae2c4d8bb7, type: 2}
   _sfxGroup: {fileID: -5586781934770028939, guid: afcc8b7847c72f84094411302ce5903b, type: 2}
   _poolSize: 24
+--- !u!114 &400000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0379959d4aa15a049aa4e5cc6059d686, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Audio.NpcVoicePlayer
+  _config: {fileID: 11400000, guid: d157b0f4e4d680c47b2a26bfbcc18202, type: 2}
+  _voiceGroup: {fileID: 8727012867444620832, guid: afcc8b7847c72f84094411302ce5903b, type: 2}
+  _poolSize: 8
+  _onSpeechRequested: {fileID: 11400000, guid: d16a48bd7565011468ae8bff9b8557b7, type: 2}
+  _onSpeechCut: {fileID: 11400000, guid: 912d9249989c1784d8acf1abf8252abe, type: 2}
+  _onSpeechBubbleRequested: {fileID: 11400000, guid: 47221ad18d0b95f4c95a6572f2df5034, type: 2}
 --- !u!1 &439643454
 GameObject:
   m_ObjectHideFlags: 0

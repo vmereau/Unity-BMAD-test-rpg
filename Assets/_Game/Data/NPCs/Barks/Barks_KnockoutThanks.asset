@@ -12,8 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_KnockoutThanks
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - That'll come in handy. Very kind of you.
-  - Not a bad purse at all. Pleasure doing business.
-  - That'll buy a few rounds. Cheers, friend.
-  - Much obliged. We should do this more often.
+  _entries:
+  - id: 1
+    text: "That'll come in handy. Very kind of you."
+    delivery: 0
+  - id: 2
+    text: "Not a bad purse at all. Pleasure doing business."
+    delivery: 0
+  - id: 3
+    text: "That'll buy a few rounds. Cheers, friend."
+    delivery: 0
+  - id: 4
+    text: "Much obliged. We should do this more often."
+    delivery: 0
+  _nextId: 5

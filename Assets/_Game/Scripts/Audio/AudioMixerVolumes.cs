@@ -5,7 +5,7 @@ using UnityEngine.Audio;
 namespace Game.Audio
 {
     /// <summary>
-    /// Applies the music and SFX volume settings to the main mixer's exposed parameters (GO <c>AudioManager</c> in
+    /// Applies the music, SFX and voice volume settings to the main mixer's exposed parameters (GO <c>AudioManager</c> in
     /// Core.unity). Applied in Start (AudioMixer.SetFloat is ignored in Awake) and on every settings change.
     /// </summary>
     public class AudioMixerVolumes : MonoBehaviour
@@ -13,6 +13,7 @@ namespace Game.Audio
         private const string TAG = "[AudioMixerVolumes]";
         public const string MUSIC_PARAM = "MusicVolume";
         public const string SFX_PARAM = "SfxVolume";
+        public const string VOICE_PARAM = "VoiceVolume";
         public const float MIN_DECIBELS = -80f;
 
         [SerializeField] private AudioMixer _mixer;
@@ -21,12 +22,14 @@ namespace Game.Audio
         {
             MusicVolumeSettings.Changed += HandleMusicChanged;
             SfxVolumeSettings.Changed += HandleSfxChanged;
+            VoiceVolumeSettings.Changed += HandleVoiceChanged;
         }
 
         private void OnDisable()
         {
             MusicVolumeSettings.Changed -= HandleMusicChanged;
             SfxVolumeSettings.Changed -= HandleSfxChanged;
+            VoiceVolumeSettings.Changed -= HandleVoiceChanged;
         }
 
         private void Start()
@@ -39,11 +42,14 @@ namespace Game.Audio
             }
             HandleMusicChanged(MusicVolumeSettings.Get());
             HandleSfxChanged(SfxVolumeSettings.Get());
+            HandleVoiceChanged(VoiceVolumeSettings.Get());
         }
 
         private void HandleMusicChanged(float volume) => Apply(MUSIC_PARAM, volume);
 
         private void HandleSfxChanged(float volume) => Apply(SFX_PARAM, volume);
+
+        private void HandleVoiceChanged(float volume) => Apply(VOICE_PARAM, volume);
 
         private void Apply(string parameter, float volume)
         {

@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_FriendlyDisappointed
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - I thought better of you than this.
-  - Why did you make me do that?
-  - Sleep it off, and think about what you did.
+  _entries:
+  - id: 1
+    text: "I thought better of you than this."
+    delivery: 0
+  - id: 2
+    text: "Why did you make me do that?"
+    delivery: 0
+  - id: 3
+    text: "Sleep it off, and think about what you did."
+    delivery: 0
+  _nextId: 4

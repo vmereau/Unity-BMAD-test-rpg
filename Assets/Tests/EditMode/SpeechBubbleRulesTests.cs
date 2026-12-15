@@ -14,13 +14,6 @@ namespace Tests.EditMode
         private static float Alpha(float elapsed, float fadeIn = FADE_IN, float fadeOut = FADE_OUT) =>
             SpeechBubbleRules.Alpha(elapsed, DURATION, fadeIn, fadeOut);
 
-        // --- ShouldReplace ---
-
-        [Test] public void ShouldReplace_NoActive_IsTrue() => Assert.That(SpeechBubbleRules.ShouldReplace(false, 5, 0), Is.True);
-        [Test] public void ShouldReplace_LowerPriority_IsFalse() => Assert.That(SpeechBubbleRules.ShouldReplace(true, 1, 0), Is.False);
-        [Test] public void ShouldReplace_EqualPriority_IsTrue() => Assert.That(SpeechBubbleRules.ShouldReplace(true, 1, 1), Is.True);
-        [Test] public void ShouldReplace_HigherPriority_IsTrue() => Assert.That(SpeechBubbleRules.ShouldReplace(true, 1, 2), Is.True);
-
         // --- ResolveDuration ---
 
         [Test] public void ResolveDuration_Zero_UsesDefault() => Assert.That(SpeechBubbleRules.ResolveDuration(0f, 3f), Is.EqualTo(3f));

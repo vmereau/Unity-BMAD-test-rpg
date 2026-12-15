@@ -44,6 +44,39 @@ namespace Game.NPC
 
         public SkinToneSO SkinTone => _skinTone;
 
+        [Header("Voice (spec-npc-voice-system)")]
+        [Tooltip("The voice this NPC speaks with. Set by hand: one asset is one person. Empty = subtitles only.")]
+        [SerializeField] private Game.Audio.NpcVoiceSO _voice;
+        [Tooltip("A named NPC borrowing a pool voice until its own voice is recorded in full.")]
+        [SerializeField] private bool _voiceIsTemporary;
+        [Tooltip("This NPC's own lines, per situation. A situation not listed uses the shared lines, in this NPC's voice. " +
+                 "Brush-offs have their own field below.")]
+        [SerializeField] private List<OwnBarks> _ownBarks = new();
+
+        /// <summary>One situation this NPC has its own lines for.</summary>
+        [System.Serializable]
+        public struct OwnBarks
+        {
+            public Game.Dialogue.BarkKind kind;
+            public Game.Dialogue.BarkSetSO barks;
+        }
+
+        public Game.Audio.NpcVoiceSO Voice => _voice;
+        public bool VoiceIsTemporary => _voiceIsTemporary;
+        public IReadOnlyList<OwnBarks> OwnBarkSets => _ownBarks;
+
+        /// <summary>
+        /// The set <paramref name="entity"/> uses for <paramref name="kind"/>: its own when it has one with lines, else
+        /// <paramref name="shared"/>. Every bark call site goes through here.
+        /// </summary>
+        public static Game.Dialogue.BarkSetSO ResolveBarks(Entity entity, Game.Dialogue.BarkKind kind, Game.Dialogue.BarkSetSO shared)
+        {
+            if (entity is NPCEntity npc && npc._ownBarks != null)
+                foreach (OwnBarks own in npc._ownBarks)
+                    if (own.kind == kind && own.barks != null && own.barks.Count > 0) return own.barks;
+            return shared;
+        }
+
         [Header("Witness")]
         [Tooltip("Reaction to a sneaking, non-hostile player (WitnessProfile_Humanoid for every humanoid). Swap the profile to tune one NPC. Null = never reacts.")]
         [SerializeField] private WitnessProfileSO _witnessProfile;

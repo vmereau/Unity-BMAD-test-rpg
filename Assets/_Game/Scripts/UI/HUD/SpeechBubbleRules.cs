@@ -3,16 +3,12 @@ using UnityEngine;
 namespace Game.UI
 {
     /// <summary>
-    /// Pure bark rules used by <see cref="SpeechBubbleUI"/>: replacement priority, the fade-in / hold /
+    /// Pure bark rules used by <see cref="SpeechBubbleUI"/>: the fade-in / hold /
     /// fade-out timeline and subtitle visibility. Unit-tested in <c>SpeechBubbleRulesTests</c>.
     /// </summary>
     public static class SpeechBubbleRules
     {
         private const float MIN_DURATION = 0.1f;
-
-        /// <summary>A new request replaces the speaker's visible bubble when its priority is equal or higher.</summary>
-        public static bool ShouldReplace(bool hasActive, int activePriority, int newPriority) =>
-            !hasActive || newPriority >= activePriority;
 
         /// <summary>Requested duration, or <paramref name="defaultDuration"/> when ≤ 0; never below 0.1 s.</summary>
         public static float ResolveDuration(float requested, float defaultDuration) =>

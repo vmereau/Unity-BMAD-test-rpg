@@ -499,6 +499,7 @@ MonoBehaviour:
   _combatConfig: {fileID: 11400000, guid: 86463aac9796a76438a3015ed78aacb8, type: 2}
   _hurtCue: {fileID: 0}
   _onSfxRequested: {fileID: 0}
+  _onSpeechCut: {fileID: 11400000, guid: 912d9249989c1784d8acf1abf8252abe, type: 2}
   _blood: {fileID: 11400000, guid: 82f70621a6a42a94bb1c04901bcb6aa0, type: 2}
 --- !u!114 &6892060459904109189
 MonoBehaviour:
@@ -519,7 +520,7 @@ MonoBehaviour:
   _targetScanInterval: 0.25
   _perception: {fileID: 2190632274172687002}
   _stealthConfig: {fileID: 11400000, guid: 8aac64038e94dd3449a649763e165653, type: 2}
-  _onSpeechBubbleRequested: {fileID: 11400000, guid: 47221ad18d0b95f4c95a6572f2df5034, type: 2}
+  _onSpeechRequested: {fileID: 11400000, guid: d16a48bd7565011468ae8bff9b8557b7, type: 2}
   _speechAnchor: {fileID: 1252270631210325721}
   _speechAnchorFallbackHeight: 2.8
   _onTheftCommitted: {fileID: 11400000, guid: 1aee6a9c3167ca8489f9d05b1e0d66a4, type: 2}

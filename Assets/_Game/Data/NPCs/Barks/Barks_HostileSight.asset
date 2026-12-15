@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_HostileSight
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - You! You're dead!
-  - Look what's come my way! This won't take long!
-  - You've come to the wrong place, friend.
+  _entries:
+  - id: 1
+    text: "You! You're dead!"
+    delivery: 1
+  - id: 2
+    text: "Look what's come my way! This won't take long!"
+    delivery: 1
+  - id: 3
+    text: "You've come to the wrong place, friend."
+    delivery: 2
+  _nextId: 4

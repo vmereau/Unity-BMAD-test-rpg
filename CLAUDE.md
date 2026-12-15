@@ -139,7 +139,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 | Crafting | `Scripts/Crafting/CLAUDE.md` | `RecipeSO`, `CookingStation` → `CookingSystem`, `CookingRules`, smithing |
 | Crafting UI | `Scripts/UI/Crafting/CLAUDE.md` | `CookingUI` (cooking / smithing screen), recipe card, craft count |
 | Status effects | `Scripts/StatusEffects/CLAUDE.md` | `StatusEffectSO` / catalog, clock-driven `StatusEffectHost` (food heal over time), payout math |
-| Audio | `Scripts/Audio/CLAUDE.md` | `MusicPlayer`, `SfxPlayer` (pooled one-shots via `OnSfxRequested`), `SoundCueSO`, `MainMixer` + volume settings, footsteps |
+| Audio | `Scripts/Audio/CLAUDE.md` | `MusicPlayer`, `SfxPlayer` (pooled one-shots via `OnSfxRequested`), NPC voices (`NpcVoicePlayer`: line + voice → clip, subtitles, group reactions), `SoundCueSO`, `MainMixer` + volume settings, footsteps |
 | Sound clips | `Art/Sounds/CLAUDE.md` | SFX naming / import recipe, cue assets, ElevenLabs prompt table |
 | Stealth | `Scripts/Stealth/CLAUDE.md` | `IStealthTarget`, `StealthDetection` formula, `StealthConfigSO`, detection gizmos + F3 overlay |
 | Rendering | `Scripts/Rendering/CLAUDE.md` | `InteractionOutlineFeature` (URP RenderGraph), `Outline` rendering layer, outline shaders |

@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_Company_BrushOff
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Move along. The Company has no business with you.
-  - I can't be seen talking to you. Go on.
-  - I've orders not to deal with you, so don't ask.
+  _entries:
+  - id: 1
+    text: "Move along. The Company has no business with you."
+    delivery: 0
+  - id: 2
+    text: "I can't be seen talking to you. Go on."
+    delivery: 0
+  - id: 3
+    text: "I've orders not to deal with you, so don't ask."
+    delivery: 0
+  _nextId: 4

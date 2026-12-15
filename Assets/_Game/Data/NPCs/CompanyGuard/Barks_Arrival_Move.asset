@@ -12,6 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_Arrival_Move
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Move. Down the lane, and keep your hands where I can see them.
-  - Walk, new meat. You're on Company time now.
+  _entries:
+  - id: 1
+    text: "Move. Down the lane, and keep your hands where I can see them."
+    delivery: 0
+  - id: 2
+    text: "Walk, new meat. You're on Company time now."
+    delivery: 0
+  _nextId: 3

@@ -45,11 +45,20 @@ namespace Game.World
         [Tooltip("\"Received: …\" toast raised when a daily ration topic gives the player its item (OnRewardItemReceived). Null = no toast.")]
         [SerializeField] private GameEventSO_String _onItemReceived;
 
+        [Header("Voice (spec-npc-voice-system)")]
+        [Tooltip("Voiced lines (scolds, brush-offs, theft return) are raised here: OnSpeechRequested. Null = silent dialogue.")]
+        [SerializeField] private GameEventSO_SpeechRequest _onSpeechRequested;
+        [Tooltip("Stops barks when a dialogue opens and a line's voice when it is advanced or closed: OnSpeechCut.")]
+        [SerializeField] private GameEventSO_SpeechCut _onSpeechCut;
+        [Tooltip("A player killed in mid-dialogue closes it (OnPlayerDied), or the line and the barks' silence would go on.")]
+        [SerializeField] private GameEventSO_Void _onPlayerDied;
+
         public bool IsOpen { get; private set; }
 
         /// <summary>The NPC speaking in the open dialogue; null when closed (read by the playtest note recorder).</summary>
         public string CurrentNpcName => IsOpen ? _currentNPCName : null;
 
+        private SpokenLine _openingLine; // what _openingLineNode says, with the identity its voice clips follow
         private TextDialogueNode _openingLineNode; // runtime node for NPCDialogueRequestData.forcedLine + forcedStartNode
 
         /// <summary>True while the Give window of a category choice is open over the dialogue (DialogueUI ignores input).</summary>
@@ -65,6 +74,7 @@ namespace Game.World
         private StartDialogueNode _currentStartNode;
         private string _currentNPCName;
         private NPCPresence _currentRequester; // the NPC whose request opened this dialogue (null: forced line, none)
+        private Transform _currentSpeaker;     // where the NPC's voice comes from
         private NPCEntity _currentNpcEntity;   // its factions decide whether it shuns the player (read live)
         private bool _lineWithoutTopic;        // a brush-off line is shown outside any topic: its end records nothing
         private int _brushOffLastIndex = -1;
@@ -79,23 +89,25 @@ namespace Game.World
                 return;
             }
             _onDialogueRequested.AddListener(HandleDialogueRequested);
-            if (_onPlayerKnockedOut != null) _onPlayerKnockedOut.AddListener(HandlePlayerKnockedOut);
+            if (_onPlayerKnockedOut != null) _onPlayerKnockedOut.AddListener(HandlePlayerDown);
+            if (_onPlayerDied != null) _onPlayerDied.AddListener(HandlePlayerDown);
             if (_onDialogueCloseRequested != null) _onDialogueCloseRequested.AddListener(HandleDialogueCloseRequested);
             else GameLog.Warn(TAG, "OnDialogueCloseRequested not assigned — NPCs can't close the dialogue they opened");
         }
 
         private void OnDisable()
         {
-            if (_onPlayerKnockedOut != null) _onPlayerKnockedOut.RemoveListener(HandlePlayerKnockedOut);
+            if (_onPlayerKnockedOut != null) _onPlayerKnockedOut.RemoveListener(HandlePlayerDown);
+            if (_onPlayerDied != null) _onPlayerDied.RemoveListener(HandlePlayerDown);
             if (_onDialogueCloseRequested != null) _onDialogueCloseRequested.RemoveListener(HandleDialogueCloseRequested);
             if (_onDialogueRequested == null) return;
             _onDialogueRequested.RemoveListener(HandleDialogueRequested);
         }
 
-        private void HandlePlayerKnockedOut(bool _)
+        private void HandlePlayerDown(bool _)
         {
             if (!IsOpen) return;
-            GameLog.Info(TAG, "Player knocked out — closing the dialogue");
+            GameLog.Info(TAG, "Player knocked out or killed — closing the dialogue");
             Close();
         }
 
@@ -133,7 +145,7 @@ namespace Game.World
 
             // NPC-initiated (e.g. a witness scolding a thief): one line, no topics, the player closes it.
             // With a forced start node too, the line instead opens that topic (see below).
-            if (!string.IsNullOrEmpty(data.forcedLine) && data.forcedStartNode == null)
+            if (data.forcedLine.HasText && data.forcedStartNode == null)
             {
                 _currentNPCMemory = null;
                 _currentGraph = null;
@@ -141,11 +153,9 @@ namespace Game.World
                 _currentNPCGoldSystem = null;
                 _currentStartNode = null;
                 _currentRequester = null;
-                _dialogueUI.OpenLine(data.npcName, data.forcedLine);
-                IsOpen = true;
-                if (_playerStateManager != null)
-                    _playerStateManager.SetInDialogue(true);
-                CursorManager.Unlock();
+                _dialogueUI.OpenLine(data.npcName, data.forcedLine.Text);
+                EnterDialogue();
+                SpeakLine(data.forcedLine, data.npcEntity, data.speaker);
                 GameLog.Info(TAG, $"{data.npcName} confronts the player");
                 return;
             }
@@ -157,6 +167,7 @@ namespace Game.World
             _currentNPCName = data.npcName;
             _currentRequester = data.requester;
             _currentNpcEntity = data.npcEntity;
+            _currentSpeaker = data.speaker;
             _lineWithoutTopic = false;
 
             // NPC-initiated topic (e.g. a toll collector stopping the player): straight into the chain, no topic list.
@@ -169,13 +180,10 @@ namespace Game.World
                     return;
                 }
                 _dialogueUI.OpenForcedTopic(data.npcName, data.forcedTopicThenTopics);
-                IsOpen = true;
-                if (_playerStateManager != null)
-                    _playerStateManager.SetInDialogue(true);
-                CursorManager.Unlock();
+                EnterDialogue();
                 GameLog.Info(TAG, $"{data.npcName} forces topic '{data.forcedStartNode.name}' on the player");
                 // A daily ration must go through its checks: its opening line is dropped.
-                if (string.IsNullOrEmpty(data.forcedLine) || data.forcedStartNode is DailyRationDialogueNode)
+                if (!data.forcedLine.HasText || data.forcedStartNode is DailyRationDialogueNode)
                 {
                     StartTopic(data.forcedStartNode);
                     return;
@@ -197,11 +205,30 @@ namespace Game.World
             }
 
             _dialogueUI.Open(data.npcName, startNodes);
+            EnterDialogue();
+            GameLog.Info(TAG, $"Opened dialogue with {data.npcName} — {startNodes.Length} topic(s) available");
+        }
+
+        // Every way a dialogue opens: the player is in dialogue, the cursor is free, barks go quiet.
+        private void EnterDialogue()
+        {
             IsOpen = true;
             if (_playerStateManager != null)
                 _playerStateManager.SetInDialogue(true);
             CursorManager.Unlock();
-            GameLog.Info(TAG, $"Opened dialogue with {data.npcName} — {startNodes.Length} topic(s) available");
+            if (_onSpeechCut != null) _onSpeechCut.Raise(new SpeechCut(SpeechCutKind.DialogueOpened));
+        }
+
+        // The window shows the text; NpcVoicePlayer plays the line in the NPC's voice (nothing for an unvoiced line).
+        private void SpeakLine(SpokenLine line, NPCEntity npc, Transform speaker)
+        {
+            if (_onSpeechRequested == null || !line.IsVoiced || speaker == null) return;
+            _onSpeechRequested.Raise(new SpeechRequest { speaker = speaker, npc = npc, line = line, dialogue = true });
+        }
+
+        private void CutLineVoice()
+        {
+            if (_onSpeechCut != null) _onSpeechCut.Raise(new SpeechCut(SpeechCutKind.DialogueLine));
         }
 
         /// <summary>
@@ -215,6 +242,9 @@ namespace Game.World
                 Close();
                 return;
             }
+
+            CutLineVoice();
+            SpeakLine(ReferenceEquals(node, _openingLineNode) ? _openingLine : node.Spoken, _currentNpcEntity, _currentSpeaker);
 
             switch (node)
             {
@@ -330,12 +360,12 @@ namespace Game.World
             }
             if (IsRequesterInSleepBlock())
             {
-                AdvanceToNode(GetOpeningLineNode(ration.notNowLine, null));
+                AdvanceToNode(GetOpeningLineNode(SpokenLine.Unvoiced(ration.notNowLine), null));
                 return;
             }
             if (RationsLeft(ration) <= 0)
             {
-                AdvanceToNode(GetOpeningLineNode(ration.noneLeftLine, null));
+                AdvanceToNode(GetOpeningLineNode(SpokenLine.Unvoiced(ration.noneLeftLine), null));
                 return;
             }
             if (ration.item == null || _playerInventory == null)
@@ -348,7 +378,7 @@ namespace Game.World
             if (!_playerInventory.AddItem(ration.item))
             {
                 GameLog.Warn(TAG, $"Daily ration '{ration.name}': {ration.item.itemName} refused by the player's inventory — nothing counted");
-                AdvanceToNode(GetOpeningLineNode(ration.inventoryFullLine, null));
+                AdvanceToNode(GetOpeningLineNode(SpokenLine.Unvoiced(ration.inventoryFullLine), null));
                 return;
             }
             world.TakeDailyRation(ration.Id, WakeHourFor(ration));
@@ -394,6 +424,7 @@ namespace Game.World
         /// </summary>
         public void NotifyTopicCompleted()
         {
+            CutLineVoice(); // back to the topic list
             if (_currentStartNode == null && _lineWithoutTopic)
             {
                 _lineWithoutTopic = false; // a brush-off line ended: no topic to record
@@ -751,16 +782,14 @@ namespace Game.World
         // line, then the kept topics (+ Farewell).
         private void OpenBrushOff(NPCDialogueRequestData data, Game.Factions.FactionSO shunning, StartDialogueNode[] keptTopics)
         {
-            string line = ShunnedRules.BrushOffLine(_currentNpcEntity, shunning, ref _brushOffLastIndex);
-            IsOpen = true;
-            if (_playerStateManager != null)
-                _playerStateManager.SetInDialogue(true);
-            CursorManager.Unlock();
+            SpokenLine line = ShunnedRules.BrushOffLine(_currentNpcEntity, shunning, ref _brushOffLastIndex);
+            EnterDialogue();
             if (keptTopics.Length == 0)
             {
                 ClearContext();
                 _currentRequester = data.requester; // its close request still closes the line
-                _dialogueUI.OpenLine(data.npcName, line);
+                _dialogueUI.OpenLine(data.npcName, line.Text);
+                SpeakLine(line, data.npcEntity, data.speaker);
                 GameLog.Info(TAG, $"{data.npcName} brushes the player off (shunned by {shunning.name})");
                 return;
             }
@@ -770,7 +799,7 @@ namespace Game.World
         }
 
         // A line outside any topic: its end shows the topic list and records nothing.
-        private void ShowLineWithoutTopic(string line)
+        private void ShowLineWithoutTopic(SpokenLine line)
         {
             _currentStartNode = null;
             _lineWithoutTopic = true;
@@ -953,7 +982,7 @@ namespace Game.World
         }
 
         // One runtime text node reused for every opening line (never an asset: no id, no seen state).
-        private TextDialogueNode GetOpeningLineNode(string line, DialogueNode next)
+        private TextDialogueNode GetOpeningLineNode(SpokenLine line, DialogueNode next)
         {
             if (_openingLineNode == null)
             {
@@ -961,7 +990,8 @@ namespace Game.World
                 _openingLineNode.name = "RuntimeOpeningLine";
                 _openingLineNode.hideFlags = HideFlags.DontSave;
             }
-            _openingLineNode.text = line;
+            _openingLine = line;
+            _openingLineNode.text = line.Text;
             _openingLineNode.nextNode = next;
             return _openingLineNode;
         }
@@ -981,6 +1011,7 @@ namespace Game.World
             _currentNPCName = null;
             _currentRequester = null;
             _currentNpcEntity = null;
+            _currentSpeaker = null;
             _lineWithoutTopic = false;
         }
 
@@ -1007,6 +1038,7 @@ namespace Game.World
             if (_playerStateManager != null)
                 _playerStateManager.SetInDialogue(false);
             ClearContext();
+            if (_onSpeechCut != null) _onSpeechCut.Raise(new SpeechCut(SpeechCutKind.DialogueClosed));
             CursorManager.Lock();
             GameLog.Info(TAG, "Closed dialogue");
         }

@@ -12,9 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a2998ef7acf0143a8fe0e00d8fd780, type: 3}
   m_Name: Barks_TrespassWatch
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
-  _lines:
-  - Keep walking. I'm right behind you.
-  - Go on, out. I'll see you off myself.
-  - I'm not going anywhere until you do.
-  - Out the way you came, and don't dawdle.
-  - Not one step further in. Turn round.
+  _entries:
+  - id: 1
+    text: "Keep walking. I'm right behind you."
+    delivery: 2
+  - id: 2
+    text: "Go on, out. I'll see you off myself."
+    delivery: 0
+  - id: 3
+    text: "I'm not going anywhere until you do."
+    delivery: 0
+  - id: 4
+    text: "Out the way you came, and don't dawdle."
+    delivery: 0
+  - id: 5
+    text: "Not one step further in. Turn round."
+    delivery: 2
+  _nextId: 6
