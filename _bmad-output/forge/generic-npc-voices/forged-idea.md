@@ -27,8 +27,8 @@ Input for `gds-quick-dev`. Vendor facts: `_bmad-output/planning-artifacts/resear
 ## Order
 
 1. **Done 2026-12-15** (`bark-lines.md`). Text pass: 73 shared barks, own lines for Voss and Ketch (their sheets contradict the shared ones), and "Brann says you're not to be dealt with", which Brann can say himself.
-2. **Runtime done 2026-12-15** (`spec-npc-voice-system.md`). Still to build: clip import, the report of missing / outdated / borrowed / Free clips, the release check.
-3. Wyatt and Sawyer on Free, through the website (Free blocks library voices in the API), about 6,100 credits for one take.
+2. **Done 2026-12-15.** Runtime: `spec-npc-voice-system.md`. Clip import, report, release check and voice list: `spec-voice-clip-tools.md` (`Tools/Audio/NPC Voices`).
+3. Wyatt and Sawyer on Free, through the website (Free blocks library voices in the API), about 7,800 credits for one take (84 lines each: the barks, 3 theft lines, 8 arrival guard lines).
 4. Playtest in the camp.
 5. Paid plan: regenerate both, then cast the 22 through MCP; bulk recording by script.
 

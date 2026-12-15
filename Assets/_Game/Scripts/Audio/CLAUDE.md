@@ -17,7 +17,7 @@
 | `CombatAudioSO` (`ScriptableObjects/Audio/`) | `Data/Audio/CombatAudio.asset`: unarmed swing, hit flesh, block, perfect block, draw, sheathe, player hurt. Read by `PlayerCombat`, `EntityMeleeAttacker`, `PlayerHealth`. `ForHit(HitResult)` maps the outcome → cue (Dodged = none). |
 | `NpcVoicePlayer` | On `AudioManager`. Every line an NPC says out loud: see **NPC voices** below. |
 | `SpeechBurst`, `SpokenTextRules` (pure) | Group reactions (order, gaps, limit, no line twice, replace rule); "same words?" between a recording and the current text. `SpeechBurstTests`, `SpokenTextRulesTests`. |
-| `NpcVoiceSO` / `NpcVoiceConfigSO` (`ScriptableObjects/Audio/`) | One person's clips (`Data/Audio/Voices/`), `Find(line)` → Found / Missing / Outdated; volume and range per delivery + group limits (`Data/Config/NpcVoiceConfig`). `NpcVoiceTests`, `NpcVoiceDataTests` (shipped assets). |
+| `NpcVoiceSO` / `NpcVoiceConfigSO` (`ScriptableObjects/Audio/`) | One person's clips (`Data/Audio/Voices/`), its ElevenLabs origin, and how each clip was made (plan, settings, source file), `Find(line)` → Found / Missing / Outdated; volume and range per delivery + group limits (`Data/Config/NpcVoiceConfig`). `NpcVoiceTests`, `NpcVoiceDataTests` (shipped assets). |
 | `AudioOnsetMath` | Pure lead-in trim rule for generated clips (5 ms envelope; event = first window ≥ 25 % of peak, walked back while ≥ 3 %; 10 ms pre-roll; fade-in). Used by the editor tool `Tools/Audio/Trim Clip Onsets` (`Editor/Audio/AudioOnsetTrimmer`, workflow in `Art/Sounds/CLAUDE.md`). `AudioOnsetMathTests`. |
 | `FootstepEmitter` + pure `FootstepStride` | Player root. Distance-based steps from grounded horizontal travel (walk 1.4 m / run 1.9 m, run ≥ 4.5 m/s). `isGrounded` gets a 0.15 s grace (it drops out on slopes / step edges); teleport (> 2 m/frame) or longer airtime resets; < 0.5 m/s only pauses. An optional `IFootstepGate` on the same GO (`PlayerStateManager.SuppressFootsteps`: dead, dodging, attacking, staggered / knocked down, swimming, executing) mutes and resets. |
 
@@ -59,8 +59,24 @@ speaker every frame) and raises `OnSpeechBubbleRequested` on the same frame. It 
   `Everything` (knockout, death: waiting lines too), `DialogueOpened` / `DialogueLine` / `DialogueClosed` (`DialogueSystem`).
   Barks raised while a dialogue is open are dropped.
 - "Subtitles" / "Show barks" hide text only: voices follow the Voices volume. Voices pause at `timeScale` 0.
-- **Add a clip:** entry in the voice asset (source set or node, line id, clip, recorded text). Line ids are hidden in the
-  Inspector (Debug mode shows them). No import tool, missing-clip report or release check yet.
+- **Add clips:** `Tools/Audio/NPC Voices` (below), never by hand.
+
+### Voice clip tools (spec-voice-clip-tools, `Editor/Audio/Voices/`)
+
+Recording workflow and folders: `Art/Sounds/CLAUDE.md` → *NPC voices*.
+
+| Script | Purpose |
+|--------|---------|
+| `NpcVoicesWindow` | `Tools/Audio/NPC Voices`: state of every line, write the script, import the recording, Keep / Record again. |
+| `VoiceLineCatalog` | Which lines a voice needs. Shared = `Data/NPCs/Barks/` + voiced nodes of `Data/NPCs/Shared/`; a set or voiced node in an NPC's folder belongs to the NPCs of that folder. Pool voice = shared + own lines of the NPCs that keep it; voice with `_castFor` = that NPC's own lines + the shared ones it doesn't replace. Borrowers' own lines are never requested. `SharedBarks` mirrors the call sites of `EntityBrain`: **a new `BarkKind` needs a line there.** |
+| `VoiceReport` | Ok / Review / Missing / Outdated per line, orphans, clips not requested, borrowers and their own lines, ready to switch. Must agree with `NpcVoiceSO.Find` (tested). MCP: `VoiceReport.Everything()`. |
+| `VoiceScript`, `VoiceRecordingImporter` | Script with the acting tags; recording → clips + `VoiceRecording` data in the voice asset. Refuses a recording without a plan. The script keeps the voice's origin and the plan of each recording; `WhyNotStored` = which takes never replace another. |
+| `VoiceWordAligner`, `VoiceCutter` (pure) | Script ↔ heard words (starting a line costs a little, or a skipped line takes a word it shares with its neighbour); cut at the quiet around the words, trim, one gain per clip to the loudness of its delivery. `VoiceRecordingCutTests`. |
+| `VoiceReleaseCheck` | Build preprocessor: a non-Development build fails while any clip isn't `VoicePlan.Paid`. Menu `Tools/Audio/Check Voices For Release`. |
+| `VoicesListFile` | Generates `Art/Sounds/voices/VOICES.md`. `VoiceReportTests` fails when it is out of date (an NPC changed voice): press **Update VOICES.md**. |
+
+`Tools/Voices/recognise.py` finds the words with the playtest environment (`Tools/Playtest/.venv`). An import run through MCP
+can outlive the tool's reply: read the console, don't start it again.
 
 ## Rules
 

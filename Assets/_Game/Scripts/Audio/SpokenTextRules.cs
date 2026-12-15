@@ -2,6 +2,16 @@ using System.Text;
 
 namespace Game.Audio
 {
+    /// <summary>What changed between a recording and the line's text.</summary>
+    public enum SpokenTextChange
+    {
+        None,
+        /// <summary>Punctuation or capitals: the clip still plays, but the acting may no longer fit.</summary>
+        PunctuationOnly,
+        /// <summary>A word: the clip is muted until the line is recorded again.</summary>
+        Words,
+    }
+
     /// <summary>
     /// Pure comparison of a line with the text its clip was recorded from (spec-npc-voice-system): punctuation and capitals
     /// may change, a word may not. Tested by <c>SpokenTextRulesTests</c>.
@@ -11,6 +21,14 @@ namespace Game.Audio
         /// <summary>Same words in the same order. Apostrophes inside a word count ("we're" is not "were").</summary>
         public static bool SameWords(string recorded, string current) =>
             string.Equals(Words(recorded), Words(current), System.StringComparison.Ordinal);
+
+        public static SpokenTextChange Compare(string recorded, string current)
+        {
+            if (!SameWords(recorded, current)) return SpokenTextChange.Words;
+            return string.Equals(recorded, current, System.StringComparison.Ordinal)
+                ? SpokenTextChange.None
+                : SpokenTextChange.PunctuationOnly;
+        }
 
         /// <summary>Lower-case words separated by single spaces, without punctuation.</summary>
         public static string Words(string text)

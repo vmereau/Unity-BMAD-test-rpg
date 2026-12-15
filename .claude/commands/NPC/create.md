@@ -35,6 +35,7 @@ Create the following in order:
      `PersistentID` (ownership liveness; `PersistentID.Awake` warns on a mismatch). Leave empty until then.
    - Set `_voice` to a voice of `Assets/_Game/Data/Audio/Voices/` (ask which; `NpcVoiceDataTests` fails without one). A named
      NPC borrowing a pool voice (`Voice_Male1_Wyatt`, `Voice_Male2_Sawyer`) also gets `_voiceIsTemporary` ticked.
+     Then update the voice list: `Game.Editor.Audio.VoicesListFile.Write()` (`VoiceReportTests` fails otherwise).
    - Leave other fields (`dayState`, `nightState`, `walkSpeed`, `prefab`, `memories`) at defaults for now
 
 After creation, check Unity console for errors (`read_console`).

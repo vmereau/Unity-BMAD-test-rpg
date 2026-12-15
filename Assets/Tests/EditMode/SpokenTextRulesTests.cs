@@ -25,5 +25,12 @@ namespace Tests.EditMode
         [TestCase(null, "Thief!")]
         public void SameWords_AnyWordChanged_IsFalse(string recorded, string current) =>
             Assert.IsFalse(SpokenTextRules.SameWords(recorded, current));
+
+        [TestCase("Thief!", "Thief!", SpokenTextChange.None)]
+        [TestCase("Thief!", "Thief.", SpokenTextChange.PunctuationOnly)]
+        [TestCase("Thief!", "thief!", SpokenTextChange.PunctuationOnly)]
+        [TestCase("Thief!", "Thieves!", SpokenTextChange.Words)]
+        public void Compare_SeparatesPunctuationFromWords(string recorded, string current, SpokenTextChange expected) =>
+            Assert.AreEqual(expected, SpokenTextRules.Compare(recorded, current));
     }
 }

@@ -14,6 +14,53 @@ namespace Game.Audio
         Outdated,
     }
 
+    /// <summary>ElevenLabs plan a clip was made on. Only Paid clips may ship (<c>VoiceReleaseCheck</c>). Serialized by value.</summary>
+    public enum VoicePlan
+    {
+        Unknown = 0,
+        Free = 1,
+        Paid = 2,
+    }
+
+    /// <summary>Where a voice comes from: enough to find it again and record more lines with it (spec-voice-clip-tools).</summary>
+    [Serializable]
+    public class VoiceOrigin
+    {
+        [Tooltip("Name on ElevenLabs, e.g. 'Wyatt - Seasoned Mentor'.")]
+        public string vendorVoice;
+        [Tooltip("ElevenLabs voice ID.")]
+        public string vendorVoiceId;
+        [Tooltip("Where it was found, e.g. 'Voice Library (Infinity)' or 'Voice Design'.")]
+        public string foundIn;
+        [Tooltip("Model the lines are recorded with, e.g. 'eleven_v4'.")]
+        public string model;
+        [Tooltip("e.g. 'stability 50, similarity 75, English'.")]
+        public string settings;
+
+        public bool IsKnown => !string.IsNullOrWhiteSpace(vendorVoice) && !string.IsNullOrWhiteSpace(vendorVoiceId);
+    }
+
+    /// <summary>How one clip was made. Written by the voice clip tools; the game doesn't read it.</summary>
+    [Serializable]
+    public class VoiceRecording
+    {
+        [Tooltip("Only Paid clips may ship.")]
+        public VoicePlan plan;
+        [Tooltip("The delivery the clip was recorded and levelled for.")]
+        public BarkDelivery delivery;
+        public string vendorVoice;
+        public string vendorVoiceId;
+        public string model;
+        public string settings;
+        public string date;
+        [Tooltip("The original file this clip was cut from (project path).")]
+        public string sourceFile;
+        [Tooltip("Why someone should listen to this clip. Empty = nothing to check.")]
+        [TextArea] public string review;
+        [Tooltip("The last review someone cleared with Keep: cutting the same recording again doesn't bring it back.")]
+        [HideInInspector] public string keptReview;
+    }
+
     /// <summary>One recorded line of a voice.</summary>
     [Serializable]
     public class VoiceClip
@@ -25,17 +72,23 @@ namespace Game.Audio
         public AudioClip clip;
         [Tooltip("Exactly what the clip says. A line whose words differ from it no longer plays this clip.")]
         [TextArea] public string recordedText;
+        public VoiceRecording recording = new();
     }
 
     /// <summary>
     /// One voice (spec-npc-voice-system): the clips recorded with it, tied to a line, never to a list position. Assigned
-    /// by hand on <c>NPCEntity</c>. Assets in <c>Data/Audio/Voices/</c>.
+    /// by hand on <c>NPCEntity</c>. Assets in <c>Data/Audio/Voices/</c>, filled by <c>Tools/Audio/NPC Voices</c>.
     /// </summary>
     [CreateAssetMenu(menuName = "Game/Audio/NPC Voice", fileName = "Voice_")]
     public class NpcVoiceSO : ScriptableObject
     {
+        [SerializeField] private VoiceOrigin _origin = new();
+        [Tooltip("The one NPC this voice is recorded for. Empty = a pool voice, for nameless NPCs.")]
+        [SerializeField] private Game.NPC.NPCEntity _castFor;
         [SerializeField] private List<VoiceClip> _clips = new();
 
+        public VoiceOrigin Origin => _origin;
+        public Game.NPC.NPCEntity CastFor => _castFor;
         public IReadOnlyList<VoiceClip> Clips => _clips;
 
         /// <summary>The clip of <paramref name="line"/>, usable only when the status is <see cref="VoiceClipStatus.Found"/>.</summary>
@@ -56,5 +109,21 @@ namespace Game.Audio
             }
             return status;
         }
+
+#if UNITY_EDITOR
+        /// <summary>Stores a new take, in place of any other take of the same line.</summary>
+        public void SetClip(VoiceClip take)
+        {
+            int index = _clips.FindIndex(c => c != null && c.source == take.source && c.lineId == take.lineId);
+            _clips.RemoveAll(c => c == null || (c.source == take.source && c.lineId == take.lineId));
+            _clips.Insert(index < 0 || index > _clips.Count ? _clips.Count : index, take);
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+
+        public void RemoveClip(VoiceClip take)
+        {
+            if (_clips.Remove(take)) UnityEditor.EditorUtility.SetDirty(this);
+        }
+#endif
     }
 }

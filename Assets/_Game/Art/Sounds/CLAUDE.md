@@ -11,11 +11,34 @@
 - `MainMixer.mixer` — Master → Music, SFX, Voice (exposed `MusicVolume`, `SfxVolume`, `VoiceVolume`).
 - `humanoids/VoiceTest_<Voice>/` — 5 test lines per pool voice, referenced by `Data/Audio/Voices/` (not cues; clip 2 is the
   outdated-text case on purpose). Replaced when the real recordings come.
+- `voices/<Voice asset>/<Set>_<line id>.wav` — NPC voice clips, written by the import. Never edit or add one by hand.
+- `voices/VOICES.md` — **which ElevenLabs voice each NPC voice comes from** (name, ID, settings), who uses it, Free / Paid
+  clip counts. Generated: edit the voice asset (`Data/Audio/Voices/`), not the file.
 - `SFX/Cue_<Name>.asset` — one `SoundCueSO` per sound; drag the clips into its `clips` array.
 - Clips: `<category>/SFX_<Name>_<N>.<ext>` — lowercase category folders: `humanoids/` (footsteps, hurt voice),
   `humanoids/combat/` (swings, hits, blocks, draw / sheathe), `ui/quest/` (quest banner stings), e.g. `humanoids/combat/SFX_HitFlesh_1.mp3`, no spaces.
   The file name doesn't have to match the cue (`SFX_Male_hurt_N` → `Cue_PlayerHurt`). Aim for 3–4 takes per cue (some have fewer, e.g. Draw 1, Sheathe 2) — the cue picks one at random, never the same twice
   in a row. Commit each clip with its `.meta` (let Unity import before committing).
+
+## NPC voices (spec-voice-clip-tools)
+
+`Tools/Audio/NPC Voices`, for each voice:
+
+1. **Write script and copy it.** Takes the missing and outdated lines, plus those ticked *Record*; on a paid plan also tick
+   *Include Free clips*. Paste it in one go into ElevenLabs (website, v4) with the voice and settings shown in the window.
+2. **Import:** pick the script and the downloaded file, choose the plan (Free clips can never ship), *Cut and import*.
+3. Read the result: lines not heard stay missing. Listen to the *Review* ones, then *Keep* or *Record*. "Sound without
+   recognised words" = the clip may hold a second line: listen to it to the end.
+
+- The originals stay in `Tools/Voices/recordings/<Voice>/<date>/` (script, recording in LFS, recognised words). Commit them:
+  a take can't be generated again, and importing the same folder again gives the same clips and keeps what was accepted.
+- An import never replaces a newer take, or a Paid clip that still plays by a Free one: the result names those lines. A
+  recording once imported as Free is refused as Paid, unless you tick that Free was a mistake.
+- Loudness targets per delivery are in `VoiceCutter.TargetLoudness`; after changing one, import the recordings again (any order).
+- A clip whose line was deleted (*Orphan*) or is no longer asked of this voice (*Extra*) still blocks a release while it is
+  Free: **Remove** at the end of the window's list.
+- Clip import: Vorbis, Compressed In Memory (every clip of a voice is loaded with its NPC).
+- Windows speech can read a script for a test without credits (a 76-line file cut correctly).
 
 ## Import recipe (short SFX)
 

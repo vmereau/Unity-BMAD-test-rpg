@@ -53,7 +53,8 @@ never copy an id or lower `_nextId`.
 
 **Voice** (spec-npc-voice-system): `NPCEntity._voice` (`Data/Audio/Voices/`) is set by hand for every NPC (the sandbox ones
 have none, `NpcVoiceDataTests`). `Voice_Male1_Wyatt` and `Voice_Male2_Sawyer` are the pool for nameless NPCs; a named NPC
-borrows one with `_voiceIsTemporary` ticked until its own voice is recorded. `_ownBarks` gives an NPC its own set for a
+borrows one with `_voiceIsTemporary` ticked until its own voice is recorded (a voice asset with `_castFor` = the NPC; the
+report says when it is complete). After changing a voice: `Tools/Audio/NPC Voices` → **Update VOICES.md** (tested). `_ownBarks` gives an NPC its own set for a
 situation (`BarkKind`), in `<Npc>/Barks/Barks_<Folder>_<Kind>` (Warden, GangDoorman); unlisted = shared lines in its own voice.
 
 Every `NPC_<Name>.asset` references `WitnessProfile_Humanoid` in `_witnessProfile` (reaction to a sneaking player;
