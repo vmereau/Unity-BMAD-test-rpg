@@ -105,6 +105,7 @@ namespace Game.Editor.Audio
         private void DrawState()
         {
             VoiceOrigin origin = Voice.Origin;
+            EditorGUILayout.LabelField("Sounds like", string.IsNullOrWhiteSpace(Voice.SoundsLike) ? "not filled in" : Voice.SoundsLike);
             using (new EditorGUILayout.HorizontalScope())
             {
                 EditorGUILayout.LabelField("ElevenLabs voice", origin.IsKnown

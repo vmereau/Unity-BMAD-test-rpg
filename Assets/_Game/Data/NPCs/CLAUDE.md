@@ -56,7 +56,7 @@ have none, `NpcVoiceDataTests`). It is the only link: several NPCs can share a v
 The tool asks a voice for the shared lines its NPCs can say and for the own lines of each NPC that keeps it, so linking another
 NPC can add lines to record. `_voiceIsTemporary` = a stand-in (most named NPCs, on Wyatt or Sawyer): its own lines wait for
 another voice. A linked voice without clips is silent (subtitles only): record the shared lines before linking (a voice no NPC
-uses is asked for all of them), then link the NPC and record its own. **Voicing an NPC's dialogues:** tick
+uses is asked for all of them), then link the NPC and record its own. `/NPC:voice <NPC>` does all of it. **Voicing an NPC's dialogues:** tick
 `_voiced` (and the delivery) on its text nodes: the tool then asks its voice for them (Old Hobb, `Voice_OldMale1_Finley`, is the first). After changing a voice: `Tools/Audio/NPC Voices` → **Update VOICES.md** (tested). `_ownBarks` gives an NPC its own set for a
 situation (`BarkKind`), in `<Npc>/Barks/Barks_<Folder>_<Kind>` (Warden, GangDoorman); unlisted = shared lines in its own voice.
 

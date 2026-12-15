@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88fca17a051b50c4cbfff85405ac9e17, type: 3}
   m_Name: Voice_Male1_Wyatt
   m_EditorClassIdentifier: Game::Game.Audio.NpcVoiceSO
+  _soundsLike: Man, middle-aged, American. Deep, measured, thoughtful, experienced
   _origin:
     vendorVoice: Wyatt - Seasoned Mentor
     vendorVoiceId: FrS6cKLB1wg4WYgPa9GW

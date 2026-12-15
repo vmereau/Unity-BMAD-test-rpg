@@ -89,6 +89,10 @@ namespace Game.Editor.Audio
             return LinesOf(sources.Concat(SharedNodes)).ToList();
         }
 
+        /// <summary>Everything one NPC can say, whatever its voice.</summary>
+        public List<SpokenLine> LinesOfNpc(NPCEntity npc) =>
+            LinesOf(SharedSets.Where(s => CanSay(npc, s)).Cast<ScriptableObject>().Concat(SharedNodes).Concat(Own(npc))).ToList();
+
         /// <summary>Own lines of an NPC. Never requested from a voice it only has for now: they are recorded later, with the
         /// one it gets.</summary>
         public List<SpokenLine> OwnLines(NPCEntity npc) => LinesOf(Own(npc)).ToList();

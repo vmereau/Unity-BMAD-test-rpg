@@ -215,6 +215,25 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void NpcNotLinkedYet_KnowsWhatTheVoiceStillHasToRecordForIt()
+        {
+            BarkSetSO shared = Barks("Barks_Shared", "Thief!", "Stop!"), own = Barks("Barks_Own", "Mine.");
+            var voice = Make<NpcVoiceSO>("Voice_A");
+            voice.SetClip(Take(shared, 1, "Thief!"));
+            NPCEntity npc = Npc("Npc", Make<NpcVoiceSO>("Voice_ForNow"), true);
+            VoiceLineCatalog catalog = Catalog(shared);
+            catalog.Npcs.Add(npc);
+            catalog.AddOwn(npc, own);
+            CollectionAssert.AreEqual(new[] { "Stop!", "Mine." }, VoiceCasting.LinesToRecord(voice, npc, catalog).Select(l => l.Text));
+        }
+
+        [Test]
+        public void ShippedVoices_SayWhoTheySoundLike()
+        {
+            foreach (NpcVoiceSO voice in VoiceLineCatalog.AllVoices()) Assert.IsNotEmpty(voice.SoundsLike, voice.name);
+        }
+
+        [Test]
         public void VoiceWithoutNpc_NeedsEverySharedLine()
         {
             var voice = Make<NpcVoiceSO>("Voice_New");

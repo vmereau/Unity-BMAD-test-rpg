@@ -82,9 +82,12 @@ namespace Game.Audio
     [CreateAssetMenu(menuName = "Game/Audio/NPC Voice", fileName = "Voice_")]
     public class NpcVoiceSO : ScriptableObject
     {
+        [Tooltip("Who it sounds like, to judge which NPCs it fits: sex, age, accent, timbre, manner.")]
+        [SerializeField, TextArea] private string _soundsLike;
         [SerializeField] private VoiceOrigin _origin = new();
         [SerializeField] private List<VoiceClip> _clips = new();
 
+        public string SoundsLike => _soundsLike;
         public VoiceOrigin Origin => _origin;
         public IReadOnlyList<VoiceClip> Clips => _clips;
 
@@ -108,6 +111,13 @@ namespace Game.Audio
         }
 
 #if UNITY_EDITOR
+        public void SetSource(string soundsLike, VoiceOrigin origin)
+        {
+            _soundsLike = soundsLike;
+            _origin = origin;
+            UnityEditor.EditorUtility.SetDirty(this);
+        }
+
         /// <summary>Stores a new take, in place of any other take of the same line.</summary>
         public void SetClip(VoiceClip take)
         {
