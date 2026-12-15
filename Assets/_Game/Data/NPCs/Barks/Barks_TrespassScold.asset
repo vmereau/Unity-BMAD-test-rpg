@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_TrespassScold
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - You don't belong here. Out!
-  - This area is off-limits.
-  - I see you here again, you'll regret it.
+  - You've no business here, and you know that. Out.
+  - This place is off-limits. I'm telling you once.
+  - Come back here and you'll be sorry for it.

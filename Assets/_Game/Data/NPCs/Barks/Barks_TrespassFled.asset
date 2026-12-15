@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Barks_TrespassFled
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - You better flee!
-  - I hope to never see you again here.
+  - That's it, off you go!
+  - Keep going, and don't come back!
   - And stay out!
-  - Don't let me catch you here again.
+  - Don't let me catch you in there again!

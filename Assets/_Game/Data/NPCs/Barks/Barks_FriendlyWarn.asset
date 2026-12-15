@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_FriendlyWarn
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - What are you doing?!
-  - Hey! It's me!
-  - Stop that! What's gotten into you?
+  - Are you mad? It's me!
+  - Hey! I'm on your side!
+  - Stop that! What's got into you?

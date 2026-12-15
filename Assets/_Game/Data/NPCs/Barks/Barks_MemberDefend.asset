@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_MemberDefend
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - Hey! Leave them alone!
+  - Hey! Get away from them!
   - You want a fight? Take it up with me!
-  - Back off! You're dealing with all of us now!
+  - Touch one of us and you answer to all of us!

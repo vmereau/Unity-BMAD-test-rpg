@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_TheftScold_Item
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - Give it back!
-  - Hey, that's mine!
-  - Put that back, thief!
+  - You took that right in front of me. That was stupid.
+  - Did you think nobody was looking?
+  - Light fingers, have you? Not around here.

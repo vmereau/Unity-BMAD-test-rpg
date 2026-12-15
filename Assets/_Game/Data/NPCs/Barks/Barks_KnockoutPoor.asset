@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
   - That's it? You're poorer than a quarry rat.
-  - Barely enough for a crust of bread. Pathetic.
-  - Empty pockets, empty head.
-  - Not even worth the bruises. Get a job.
+  - All that trouble for this? Pathetic.
+  - Light pockets, empty head.
+  - Hardly worth the bruises, that.

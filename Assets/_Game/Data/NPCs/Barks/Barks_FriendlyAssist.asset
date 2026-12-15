@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_FriendlyAssist
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - A fight! I'm with you!
+  - I'm with you!
   - Hold on, I'm coming!
-  - Not alone, you're not!
+  - You're not alone in this!

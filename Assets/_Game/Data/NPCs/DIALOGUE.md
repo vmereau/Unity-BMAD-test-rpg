@@ -55,6 +55,14 @@ pauses, one-line punches like "It's nobody's.") made every NPC sound the same; a
 Example (Bren, quarryman, "campfire storyteller"): "Night watch on the quarry is one guard and a brazier, and the
 guard's usually asleep before the brazier is, so it wouldn't have been hard for him."
 
+**Shared barks** (`Barks/`) must be true for everyone who can say them, every time they play:
+
+- Theft lines are said by any witness, not only the owner: never "that's mine".
+- The pickpocket set also plays as the fight starts (second catch): no "try that again".
+- Not everyone sleeps at night (Edwy sleeps 06-14): no "shift in the morning".
+- Every line has a delivery (shout / threat / whisper / plain), and no two lines share the same words. Current list:
+  `_bmad-output/forge/generic-npc-voices/bark-lines.md`.
+
 ---
 
 ## Node Types

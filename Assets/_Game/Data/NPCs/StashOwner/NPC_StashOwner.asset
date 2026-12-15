@@ -89,7 +89,7 @@ MonoBehaviour:
   _playerRelationship: 0
   _relationshipConditions: []
   _serviceFaction: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
-  _brushOffBarks: {fileID: 0}
+  _brushOffBarks: {fileID: 11400000, guid: 8df2d3df9078dca45a12856a1b6679b4, type: 2}
   _startingEquipment: []
   _xpOnKnockout: 25
   _canBeExecuted: 1

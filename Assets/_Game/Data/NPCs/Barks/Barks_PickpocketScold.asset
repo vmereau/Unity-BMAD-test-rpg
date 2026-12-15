@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
   - Get your hand out of my pocket!
-  - Thief! Keep your fingers to yourself.
-  - Hey! What are you rummaging for?
-  - You think I wouldn't feel that?
-  - Try that again and you'll lose the hand.
+  - Thief! Keep your fingers to yourself!
+  - Hey! Find anything you like in there?
+  - Did you think I wouldn't feel that?
+  - You'll lose that hand for this.

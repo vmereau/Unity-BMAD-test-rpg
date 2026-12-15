@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Barks_KnockoutThanks
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - Nice, that will come in handy. Thank you.
-  - Heavy purse. Pleasure doing business.
+  - That'll come in handy. Very kind of you.
+  - Not a bad purse at all. Pleasure doing business.
   - That'll buy a few rounds. Cheers, friend.
-  - Much obliged. Come pick a fight again sometime.
+  - Much obliged. We should do this more often.

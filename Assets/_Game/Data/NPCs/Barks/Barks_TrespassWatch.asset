@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
   - Keep walking. I'm right behind you.
-  - Go on, out. I'll see you to the edge.
-  - Move along. I'm watching you.
-  - That way out. Don't dawdle.
-  - Not a step further in. Out.
+  - Go on, out. I'll see you off myself.
+  - I'm not going anywhere until you do.
+  - Out the way you came, and don't dawdle.
+  - Not one step further in. Turn round.

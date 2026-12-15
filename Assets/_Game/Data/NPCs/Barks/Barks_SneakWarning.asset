@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_SneakWarning
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - What are you doing here?
-  - Why are you sneaking around?
+  - What are you creeping about for?
+  - You can stand up, you know. I can see you.
   - I've got my eye on you.

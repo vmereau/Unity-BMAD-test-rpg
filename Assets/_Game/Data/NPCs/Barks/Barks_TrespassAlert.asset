@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_TrespassAlert
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - Get out of there!
-  - What are you doing here?!
+  - You! Get out!
+  - Who let you in here?!
   - Hey! You can't be in here!

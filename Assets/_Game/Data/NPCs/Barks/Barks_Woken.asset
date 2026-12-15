@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Barks_Woken
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - Do you have to stomp about like that? Some of us start work at dawn.
+  - Do you have to stomp about like that? Some of us have work to get up for.
   - I was asleep, you know. Was, mind you.
-  - Walk softer, will you? I've a shift in the morning and you've just cost me an hour of it.
+  - Walk softer, will you? I've a shift ahead of me and you've just cost me an hour's sleep.
   - What is it? Nothing? Then let a man sleep.
-  - Can't anyone get a whole night's rest in this camp?
+  - Can't anyone get a decent sleep in this camp?

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_TheftScold
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - What are you doing?
-  - That's not yours!
-  - Hands off my things!
+  - I saw you with your hands in there. Don't bother denying it.
+  - That wasn't yours to go through, and you know it.
+  - Keep your hands out of what isn't yours.

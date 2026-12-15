@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
   - Move along. The Company has no business with you.
-  - Not you. Go on, get out of my sight.
-  - I've been told not to deal with you. Leave.
+  - I can't be seen talking to you. Go on.
+  - I've orders not to deal with you, so don't ask.

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_FriendlyDisappointed
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - ...I thought better of you.
+  - I thought better of you than this.
   - Why did you make me do that?
-  - Get up. And think about what you did.
+  - Sleep it off, and think about what you did.

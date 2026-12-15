@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Barks_HostileSight
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - You there?! Die!
-  - Look who wandered in. Cut them down!
-  - Wrong place, friend. Your last mistake.
+  - You! You're dead!
+  - Look what's come my way! This won't take long!
+  - You've come to the wrong place, friend.

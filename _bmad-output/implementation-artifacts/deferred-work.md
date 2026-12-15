@@ -1057,8 +1057,7 @@ Built on the `CombatStyleSO` + `EntityCombatTactics` utility layer of that spec;
 
 ## From spec-npc-voice-pass (2026-11-19, review)
 
-- **Shared barks still use the old clipped register.** `Barks_*` were out of scope (shouted one-liners); a few read
-  oddly ("I hope to never see you again here.", "You there?! Die!"). Give them a light pass of their own.
+- ~~**Shared barks still use the old clipped register**~~ — resolved by the bark text pass (2026-12-15, `forge/generic-npc-voices/bark-lines.md`).
 
 ## From spec-area-1-home-yard-beauty-corner (2026-11-19)
 

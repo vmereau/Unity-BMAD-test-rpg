@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Barks_KnockoutTaunt
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _lines:
-  - Let's see what you have.
-  - I'm gonna help myself to your stuff.
+  - Let's see what you've got on you.
+  - You won't mind if I help myself.
   - Stay down. Your purse is mine now.
   - Don't mind me, just collecting my winnings.
