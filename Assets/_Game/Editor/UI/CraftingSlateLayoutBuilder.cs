@@ -44,7 +44,7 @@ namespace Game.Editor
             string missing = Check();
             if (missing != null) return "ERROR: " + missing;
 
-            string inventory = B.Build(); // the shared InventoryRow (its "in use" badge glyph ref), the well sprite
+            string inventory = B.Build(); // the shared InventoryRow (its "in use" words), the well sprite
             if (inventory.StartsWith("ERROR")) return inventory;
             EnsureDashedWellSprite();
             BuildRecipeRow();

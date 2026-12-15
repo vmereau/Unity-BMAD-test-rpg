@@ -10,8 +10,8 @@ namespace Game.UI
     public enum DialogueOptionTag { None, Trade, Teach }
 
     /// <summary>
-    /// How an option row is drawn: <c>Normal</c> (bone, hover highlight), <c>Asked</c> (already picked: second colour +
-    /// the word ASKED), <c>Unavailable</c> (can't be paid / picked: second colour, no hover, does nothing).
+    /// How an option row is drawn: <c>Normal</c> (bone, hover highlight), <c>Asked</c> (already picked: second
+    /// colour, still pickable), <c>Unavailable</c> (can't be paid / picked: second colour, no hover, does nothing).
     /// </summary>
     public enum DialogueOptionState { Normal, Asked, Unavailable }
 

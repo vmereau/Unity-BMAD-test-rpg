@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// One row of the inventory list (<c>InventoryRow.prefab</c>): icon, name with stack count and state badge,
+    /// One row of the inventory list (<c>InventoryRow.prefab</c>): icon, name with stack count and state word,
     /// type, value. Click, double-click, right-click and drag come from <see cref="ItemSlotUI"/>;
     /// this class only fills the columns (<see cref="ItemRowRules"/>) and paints the selected / hover state.
     /// </summary>
@@ -15,12 +15,9 @@ namespace Game.UI
     {
         [SerializeField] private TMP_Text _typeText;
         [SerializeField] private TMP_Text _valueText;
-        [Tooltip("Lozenge glyph + word shown after the name (quest item). Hidden when the item has no badge.")]
-        [SerializeField] private GameObject _badgeRoot;
-        [SerializeField] private TMP_Text _badgeText;
-        [Tooltip("The lozenge box of the badge; hidden while the row shows the plain \"in use\" word (crafting).")]
-        [SerializeField] private GameObject _badgeGlyph;
-        [Tooltip("Lozenge + \"new\" before the badge: an item not yet looked at. Only the Inventory tab turns it on (SetNew).")]
+        [Tooltip("The plain words \"in use\" after the name, shown by SetInUse only (crafting).")]
+        [SerializeField] private GameObject _inUseRoot;
+        [Tooltip("Lozenge + \"new\" after the name: an item not yet looked at. Only the Inventory tab turns it on (SetNew).")]
         [SerializeField] private GameObject _newBadgeRoot;
         [Tooltip("6 px bone bar on the row's left edge, shown while selected.")]
         [SerializeField] private GameObject _selectedBar;
@@ -48,7 +45,7 @@ namespace Game.UI
             if (_typeText != null) _typeText.text = ItemRowRules.Type(item);
             if (_valueText != null) _valueText.text = ItemRowRules.Value(item);
 
-            PaintBadge();
+            PaintInUse();
             PaintNew();
         }
 
@@ -70,22 +67,19 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Crafting: the row is used by the picked recipe or lies in the pot — raised fill and the word "in use"
-        /// in place of the badge (no lozenge). Call after Bind (Bind clears it).
+        /// Crafting: the row is used by the picked recipe or lies in the pot — raised fill and the words "in use"
+        /// after the name. Call after Bind (Bind clears it).
         /// </summary>
         public void SetInUse(bool inUse)
         {
             _inUse = inUse;
-            PaintBadge();
+            PaintInUse();
             Paint();
         }
 
-        private void PaintBadge()
+        private void PaintInUse()
         {
-            string badge = _inUse ? ItemRowRules.IN_USE_WORD : ItemRowRules.Badge(Item);
-            if (_badgeRoot != null) _badgeRoot.SetActive(badge.Length > 0);
-            if (_badgeText != null) _badgeText.text = badge;
-            if (_badgeGlyph != null) _badgeGlyph.SetActive(!_inUse);
+            if (_inUseRoot != null) _inUseRoot.SetActive(_inUse);
         }
 
         /// <summary>Value column shows the buy price instead of the sell value (trader's list). Call after Bind.</summary>

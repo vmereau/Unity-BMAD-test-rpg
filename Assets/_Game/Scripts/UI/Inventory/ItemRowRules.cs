@@ -10,7 +10,6 @@ namespace Game.UI
     /// </summary>
     public static class ItemRowRules
     {
-        public const string QUEST_BADGE = "quest";
         /// <summary>Badge word of an item not yet looked at (Inventory tab only, spec-inventory-new-item-badge).</summary>
         public const string NEW_BADGE = "new";
         /// <summary>Word after the name of a row a crafting recipe uses or that lies in the pot.</summary>
@@ -29,9 +28,6 @@ namespace Game.UI
 
         /// <summary>Unit buy price: the trader's list shows what the player pays (spec-two-list-screens-slate-and-bone).</summary>
         public static string BuyValue(ItemSO item) => item == null ? string.Empty : item.buyValue.ToString();
-
-        /// <summary>State word shown after the name with a lozenge glyph; empty = no badge.</summary>
-        public static string Badge(ItemSO item) => item != null && item.isQuestItem ? QUEST_BADGE : string.Empty;
 
         /// <summary>
         /// Top edge of the detail card, in pixels down from the top of the screen. The card starts level with

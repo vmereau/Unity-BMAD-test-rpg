@@ -75,17 +75,19 @@ namespace Tests.EditMode
             Assert.AreEqual(string.Empty, ItemRowRules.Name(null, 3));
             Assert.AreEqual(string.Empty, ItemRowRules.Type(null));
             Assert.AreEqual(string.Empty, ItemRowRules.Value(null));
-            Assert.AreEqual(string.Empty, ItemRowRules.Badge(null));
         }
 
+        // The row has no quest badge: the type column is the only thing that marks a quest item, whatever its class.
         [Test]
-        public void QuestItem_HasTheQuestBadge_OthersNone()
+        public void QuestItem_TypeColumnSaysSo()
         {
             var tally = Create<ItemSO>("Brann's Tally");
             tally.isQuestItem = true;
+            var key = Create<KeyItemSO>("Tunnel Key");
+            key.isQuestItem = true;
 
-            Assert.AreEqual(ItemRowRules.QUEST_BADGE, ItemRowRules.Badge(tally));
-            Assert.AreEqual(string.Empty, ItemRowRules.Badge(Create<ItemSO>("Clay Pipe")));
+            Assert.AreEqual("Quest Item", ItemRowRules.Type(tally));
+            Assert.AreEqual("Quest Item", ItemRowRules.Type(key));
         }
 
         // CardTop(rowTop, cardHeight, listTop, listBottom, minTop, maxBottom)

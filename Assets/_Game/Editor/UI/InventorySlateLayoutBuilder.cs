@@ -210,9 +210,9 @@ namespace Game.Editor
                 var nameText = BodyText(Child(nameCell, "Name"), UiSlate.Bone, TextAlignmentOptions.MidlineLeft);
                 nameText.text = "Item name";
 
-                // A badge = torch lozenge + word (DESIGN.md). A long name gives way, never a badge: the name
+                // A badge = torch lozenge + word (DESIGN.md); "in use" is the plain words only. A long name gives way, never a badge: the name
                 // ellipsises, each badge keeps its width.
-                RectTransform BuildBadge(string name, string word, Color wordColor, float minWidth, out TMP_Text text, out RectTransform glyph)
+                RectTransform BuildBadge(string name, string word, float minWidth, bool withGlyph)
                 {
                     var root = Child(nameCell, name);
                     var badgeHlg = Get<HorizontalLayoutGroup>(root);
@@ -220,16 +220,19 @@ namespace Game.Editor
                     badgeHlg.childAlignment = TextAnchor.MiddleLeft;
                     badgeHlg.childControlWidth = badgeHlg.childControlHeight = true;
                     badgeHlg.childForceExpandWidth = badgeHlg.childForceExpandHeight = false;
-                    glyph = Child(root, "Glyph");
-                    var glyphLayout = Get<LayoutElement>(glyph);
-                    glyphLayout.preferredWidth = glyphLayout.preferredHeight = 12f;
-                    var lozenge = Child(glyph, "Lozenge");
-                    lozenge.anchorMin = lozenge.anchorMax = lozenge.pivot = new Vector2(0.5f, 0.5f);
-                    lozenge.anchoredPosition = Vector2.zero;
-                    lozenge.sizeDelta = new Vector2(8f, 8f);
-                    lozenge.localRotation = Quaternion.Euler(0f, 0f, 45f);
-                    Flat(lozenge, UiSlate.Torch);
-                    text = BodyText(Child(root, "Text"), wordColor, TextAlignmentOptions.MidlineLeft);
+                    if (withGlyph)
+                    {
+                        var glyph = Child(root, "Glyph");
+                        var glyphLayout = Get<LayoutElement>(glyph);
+                        glyphLayout.preferredWidth = glyphLayout.preferredHeight = 12f;
+                        var lozenge = Child(glyph, "Lozenge");
+                        lozenge.anchorMin = lozenge.anchorMax = lozenge.pivot = new Vector2(0.5f, 0.5f);
+                        lozenge.anchoredPosition = Vector2.zero;
+                        lozenge.sizeDelta = new Vector2(8f, 8f);
+                        lozenge.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                        Flat(lozenge, UiSlate.Torch);
+                    }
+                    var text = BodyText(Child(root, "Text"), UiSlate.TextSecond, TextAlignmentOptions.MidlineLeft);
                     text.text = word;
                     text.textWrappingMode = TextWrappingModes.NoWrap;
                     text.overflowMode = TextOverflowModes.Overflow;
@@ -237,9 +240,14 @@ namespace Game.Editor
                     return root;
                 }
 
-                var badge = BuildBadge("Badge", ItemRowRules.QUEST_BADGE, UiSlate.TextSecond, 70f, out var badgeText, out var glyphBox);
-                // "new" before the quest badge (spec-inventory-new-item-badge); hidden until InventoryUI turns it on.
-                var newBadge = BuildBadge("NewBadge", ItemRowRules.NEW_BADGE, UiSlate.TextSecond, 56f, out _, out _);
+                // The quest badge is gone (playtest 2026-12-15): the type column says "Quest Item".
+                var oldBadge = nameCell.Find("Badge");
+                if (oldBadge != null) UnityEngine.Object.DestroyImmediate(oldBadge.gameObject);
+                // Plain words, no lozenge; hidden until CookingUI turns them on.
+                var inUse = BuildBadge("InUse", ItemRowRules.IN_USE_WORD, 70f, withGlyph: false);
+                inUse.gameObject.SetActive(false);
+                // "new" after the name (spec-inventory-new-item-badge); hidden until InventoryUI turns it on.
+                var newBadge = BuildBadge("NewBadge", ItemRowRules.NEW_BADGE, 56f, withGlyph: true);
                 newBadge.SetSiblingIndex(nameText.transform.GetSiblingIndex() + 1);
                 newBadge.gameObject.SetActive(false);
 
@@ -260,9 +268,7 @@ namespace Game.Editor
                 Ref(so, "_stackCountText", null);
                 Ref(so, "_typeText", typeText);
                 Ref(so, "_valueText", valueText);
-                Ref(so, "_badgeRoot", badge.gameObject);
-                Ref(so, "_badgeText", badgeText);
-                Ref(so, "_badgeGlyph", glyphBox.gameObject);
+                Ref(so, "_inUseRoot", inUse.gameObject);
                 Ref(so, "_newBadgeRoot", newBadge.gameObject);
                 Ref(so, "_selectedBar", bar.gameObject);
                 so.ApplyModifiedPropertiesWithoutUndo();

@@ -13,7 +13,7 @@ namespace Game.UI
     /// <summary>
     /// Bed sleep panel (GO <c>SleepScreen</c> under UICanvas, always active so the fade coroutine can run): the Slate
     /// &amp; Bone sleep card (<see cref="_panel"/>: "Day N · HH:MM", − / SLEEP UNTIL HH:00 with "N hours" under it / +,
-    /// Sleep / Get up buttons (Enter / Esc, no key caps) — arrow keys / A-D step the hour) and a full-screen black fade.
+    /// Sleep / Cancel buttons (Enter / Esc, no key caps) — arrow keys / A-D step the hour) and a full-screen black fade.
     /// Opened by <see cref="SleepSystem"/>; Esc / Cancel / player death close it. <see cref="IsOpen"/> stays true for the
     /// whole fade so save / load and gameplay input stay blocked (cursor unlocked = player busy).
     /// </summary>

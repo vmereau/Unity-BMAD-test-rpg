@@ -522,8 +522,8 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Instantiates an option row: key cap (none past slot 10), Trade / Teach tag, label, and ASKED when
-        /// <paramref name="seen"/>; wires the click and, when a key exists, the slot. Null <paramref name="action"/> =
+        /// Instantiates an option row: key cap (none past slot 10), Trade / Teach tag, label (greyed when
+        /// <paramref name="seen"/>); wires the click and, when a key exists, the slot. Null <paramref name="action"/> =
         /// unavailable row (greyed, no hover, does nothing). <paramref name="richSuffix"/> is appended unescaped.
         /// </summary>
         private void AddOptionButton(string text, int slot, System.Action action,

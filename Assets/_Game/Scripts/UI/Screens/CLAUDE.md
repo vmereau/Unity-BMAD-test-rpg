@@ -157,7 +157,7 @@ pattern for the stats screen's rank lines.
   always confirm.
 - Framed card (UX sleep card): `Header` "Day N · HH:MM" (`GameTime.FormatCard`), drawn − / + wells around `TargetText`
   "SLEEP UNTIL HH:00" with `HoursText` under it (`SleepRules.FormatHours`: "under an hour" / "1 hour" / "N hours"), then
-  `Sleep` / `Get up` (words only, no key caps; Enter / Esc still work). They refresh in `Update` only when the minute / target / hour count changes (the clock
+  `Sleep` / `Cancel` (words only, no key caps; Enter / Esc still work). They refresh in `Update` only when the minute / target / hour count changes (the clock
   runs while open); Sleep → `onConfirm(targetHour)`.
 - `PlaySleep(atBlack)` (unscaled fade out → callback → fade in → `Close`), `Cancel` (Esc, ignored mid-fade), closes on
   `OnPlayerDied` / `OnPlayerKnockedOut`. `IsOpen` covers the fade (save / load blocked).

@@ -7,7 +7,7 @@ namespace Game.UI
 {
     /// <summary>
     /// One option row of the dialogue band (<c>TopicButtonPrefab</c>, spec-dialogue-panel-slate-and-bone): key cap,
-    /// outlined Trade / Teach tag, label, and the word ASKED. Paints the row state (<see cref="DialogueOptionState"/>)
+    /// outlined Trade / Teach tag, and label. Paints the row state (<see cref="DialogueOptionState"/>)
     /// and the hover look (6 px bone bar + <see cref="UiSlate.RowSelected"/> fill) on pickable rows. The click itself
     /// is the <see cref="Button"/>, wired by <see cref="DialogueUI"/>.
     /// </summary>
@@ -24,7 +24,6 @@ namespace Game.UI
         [SerializeField] private GameObject _tagRoot;
         [SerializeField] private TMP_Text _tagText;
         [SerializeField] private TMP_Text _label;
-        [SerializeField] private GameObject _askedWord;
 
         private DialogueOptionState _state;
         private bool _hovered;
@@ -48,7 +47,6 @@ namespace Game.UI
                 _label.text = label ?? string.Empty;
                 _label.color = state == DialogueOptionState.Normal ? UiSlate.Bone : UiSlate.TextSecond;
             }
-            if (_askedWord != null) _askedWord.SetActive(state == DialogueOptionState.Asked);
             if (_button != null) _button.interactable = state != DialogueOptionState.Unavailable;
             Paint();
         }

@@ -87,8 +87,8 @@ band bottom centre, focus name and prompt near the target. Nothing else is on sc
 - **Glossary notes are the hero's opinion**, not encyclopaedia text.
 - **Refusals speak as the hero, short:** "I have no map.", "Not here." (save refused with its reason). The toast heading
   NOT POSSIBLE names the kind; the line names the reason.
-- **Labels are plain words, in the game's terms:** Take, Put, Buy, Sell, Give, Cook, Forge, Learn, Sleep, Get up, Load.
-  Numbers carry signs (+4, −2), states carry words (MISSING 1, OUT OF REACH, SHUNNED, ASKED, in use).
+- **Labels are plain words, in the game's terms:** Take, Put, Buy, Sell, Give, Cook, Forge, Learn, Sleep, Cancel, Load.
+  Numbers carry signs (+4, −2), states carry words (MISSING 1, OUT OF REACH, SHUNNED, in use).
 - **Never a system word on screen:** no "slot 3 of 7", no IDs, no scene names (the save shows a region's display name).
 - **Death is short and dry:** YOU ARE DEAD, then where the last save was.
 
@@ -125,11 +125,11 @@ Visual specs are in DESIGN.md → Components. Behaviour:
 - **Save row:** picking shows Load / Delete on the row; Delete asks through the confirm card. Saving over a slot asks too.
 - **Confirm card:** message, then the verbs on buttons; Enter confirms, Esc cancels. The destructive verb is never the
   Enter default when the loss is permanent (Delete save, Quit without saving).
-- **Sleep card:** − / + change the hour to wake (SLEEP UNTIL HH:00 with the hour count); Sleep starts it; Get up closes.
+- **Sleep card:** − / + change the hour to wake (SLEEP UNTIL HH:00 with the hour count); Sleep starts it; Cancel closes.
 - **Options row:** sliders move with Left / Right and drag; choices cycle with the arrows; a change applies at once;
   Restore defaults per category asks first.
-- **Dialogue band** (8A): options are rows with a number key cap; 1–9 or a click picks one; ASKED marks topics already
-  asked; TRADE / TEACH tags open the trade or teach screens.
+- **Dialogue band** (8A): options are rows with a number key cap; 1–9 or a click picks one; topics already asked are
+  greyed; TRADE / TEACH tags open the trade or teach screens.
 
 ## State Patterns
 
@@ -210,7 +210,8 @@ UI feedback stays quiet and short:
 - **Body text ≥ 18 px at 100 %**, quick-bar key digits excepted.
 - **Contrast ≥ 4.5:1** for every text colour on slate, on a picked row and on the column over a bright sky (measured; danger
   and moss lightened, 36A). Disabled text is exempt and always comes with a word.
-- **No colour-only signals:** every coloured state has a word or a sign.
+- **No colour-only signals:** every coloured state has a word or a sign, except a dialogue option already asked (grey only,
+  decision-log entry 34).
 - **Subtitles** on by default: Size Small 20 · Medium 25 · **Large 32 (default)** · Huge 40; Background 0–100 % (85 %
   default); Speaker names On / Off; Show barks On / Off (37B).
 - **Pause while menus are open** (Accessibility, off by default): also pauses tabs and world screens (42C). Dialogue never

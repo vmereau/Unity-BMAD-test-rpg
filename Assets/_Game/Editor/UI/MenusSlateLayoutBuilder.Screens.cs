@@ -205,7 +205,7 @@ namespace Game.Editor
             var buttonsLayout = B.Get<LayoutElement>(buttons);
             buttonsLayout.minHeight = buttonsLayout.preferredHeight = ButtonH;
             var (sleep, _) = VerbButton(buttons, "SleepButton", "Sleep", UiSlate.Bone, ButtonH, ButtonMinW);
-            var (getUp, _) = VerbButton(buttons, "CancelButton", "Get up", UiSlate.Bone, ButtonH, ButtonMinW);
+            var (cancel, _) = VerbButton(buttons, "CancelButton", "Cancel", UiSlate.Bone, ButtonH, ButtonMinW);
             headerRt.SetSiblingIndex(0);
             picker.SetSiblingIndex(1);
             buttons.SetSiblingIndex(2);
@@ -218,7 +218,7 @@ namespace Game.Editor
             B.Ref(so, "_minusButton", minus);
             B.Ref(so, "_plusButton", plus);
             B.Ref(so, "_sleepButton", sleep);
-            B.Ref(so, "_cancelButton", getUp);
+            B.Ref(so, "_cancelButton", cancel);
             so.ApplyModifiedPropertiesWithoutUndo();
             panel.gameObject.SetActive(false);
             return null;

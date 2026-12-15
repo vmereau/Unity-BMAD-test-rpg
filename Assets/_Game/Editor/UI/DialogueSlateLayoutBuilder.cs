@@ -140,12 +140,8 @@ namespace Game.Editor
             labelLayout.preferredWidth = 0f; // takes the row's free width (flexible), wraps inside it
             labelLayout.flexibleWidth = 1f;
 
-            var asked = B.Child(rt, "Asked");
-            asked.SetAsLastSibling();
-            var askedText = Heading(asked, UiSlate.MIN_TEXT_SIZE, UiSlate.TextSecond, TextAlignmentOptions.MidlineRight);
-            askedText.characterSpacing = 4f;
-            askedText.text = "Asked";
-            asked.gameObject.SetActive(false);
+            // The ASKED word is gone (playtest 2026-12-15): the greyed label says it.
+            if (rt.Find("Asked") is Transform oldAsked) Object.DestroyImmediate(oldAsked.gameObject, true);
 
             var ui = B.Get<DialogueOptionRowUI>(rt);
             var so = new SerializedObject(ui);
@@ -157,7 +153,6 @@ namespace Game.Editor
             B.Ref(so, "_tagRoot", tag.gameObject);
             B.Ref(so, "_tagText", tagText);
             B.Ref(so, "_label", labelText);
-            B.Ref(so, "_askedWord", asked.gameObject);
             so.ApplyModifiedPropertiesWithoutUndo();
             return null;
         }
@@ -324,7 +319,7 @@ namespace Game.Editor
             rowLayout.childControlWidth = rowLayout.childControlHeight = true;
             rowLayout.childForceExpandWidth = rowLayout.childForceExpandHeight = false;
             // The advance button was saved as an instance of the option row prefab: unpack it and strip the row parts,
-            // so the row's tag / ASKED word / row component never reach it.
+            // so the row's tag / row component never reach it.
             if (PrefabUtility.IsAnyPrefabInstanceRoot(next.gameObject))
                 PrefabUtility.UnpackPrefabInstance(next.gameObject, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             var rowUi = next.GetComponent<DialogueOptionRowUI>();

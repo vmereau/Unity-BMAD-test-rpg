@@ -210,7 +210,7 @@ markers, no position on the map.
 | `scrim` | `#0B0D12` | Dims the world behind two-list screens, the Esc menu, options | Tabs (the world stays clear) |
 | `bone` | `#E4DCC8` | Main text, edges, the selected bar, bar edges | — |
 | `text-second` | `#A7A9AC` | Secondary text, column headings, idle tab words | — |
-| `torch` | `#E0A35A` | Speaker names, NEXT label, NEW ENTRY mark, tags, the quest badge | Body text in quantity |
+| `torch` | `#E0A35A` | Speaker names, NEXT label, NEW ENTRY mark, tags, the "new" badge | Body text in quantity |
 | `moss` | `#91A26D` | Gains, met requirements, + differences | Anything that is not good news |
 | `danger` | `#D4887E` | Refusals, MISSING, OUT OF REACH, Shunned / Hostile, Drop, − differences | Decoration |
 | `disabled` | `#5F636B` | Greyed verbs, undiscovered "? ? ?" | Text that must be read (it always comes with a word) |
@@ -223,7 +223,7 @@ markers, no position on the map.
 and on the column over a bright sky (4.59:1 and 4.58:1 at worst); `UiSlate` holds the new
 values (spec-slate-and-bone-final-colours-and-body-font). `disabled` stays below 4.5:1: disabled controls are exempt, and nothing disabled is
 ever shown without a word that says why. No colour carries a meaning alone: every coloured state has a word or a sign
-(+4, −2, MISSING 1, SHUNNED).
+(+4, −2, MISSING 1, SHUNNED). One exception: a dialogue option already asked is only greyed (decision-log entry 34).
 
 ## Typography
 
@@ -303,13 +303,13 @@ Wells are squares with a bone edge. The only shapes that are not rectangles are 
 - **Buttons and key caps**: `well` fill, 1.5px bone edge, square. Key caps show the key in heading capitals: [E], [1],
   [ENTER], [ESC], [SPACE].
 - **Tag word** (TRADE, TEACH): heading capitals in torch with a 2px torch edge.
-- **Badge**: a torch square turned 45° and a word ("quest", "equipped"); the word carries the meaning.
+- **Badge**: a torch square turned 45° and a word ("new", "equipped"); the word carries the meaning.
 - **Toast card** (10B): slate 90 %, a 3px bone bar on the right edge, a small heading (EXPERIENCE, RECEIVED, NOT
   POSSIBLE in danger, or the quest title), one to four 18px lines, an optional torch XP line.
 - **Subtitle / bark** (9C): the speaker's name in torch capitals over the line on a `well` backing (85 % by default), at
   the bottom centre. Nothing is drawn over a speaker's head.
 - **Dialogue band** (8A): framed slate band; speaker name torch 26; the line 24 bone; options under a hairline as rows
-  with a key cap, an optional tag word, the text 20, and ASKED at the right end in grey.
+  with a key cap, an optional tag word and the text 20; an option already asked is greyed, with no word.
 - **Vitals**: health and stamina 14px bars with a 2px bone edge on a well track; experience a 5px bone bar; no numbers
   on the bars. Status icons are 40px wells above the bars with an 18px time under each.
 - **Quick bar**: six 60px wells, the key digit on a small bone tab in the top-left corner. The hovered slot's name is a
@@ -335,7 +335,7 @@ Wells are squares with a bone edge. The only shapes that are not rectangles are 
 ## Do's and Don'ts
 
 - Do keep the world visible behind the hub tabs; dim it (scrim) only for two-list screens and the Esc menu.
-- Do put a word with every coloured state, and a sign with every difference.
+- Do put a word with every coloured state, and a sign with every difference (except a dialogue option already asked: grey only).
 - Do draw marks as images; never rely on a glyph the face may lack.
 - Do keep every text ≥ 18px at 100 % (quick-bar key digits excepted).
 - Do keep the parchment warm and everything else cold: the map is the only object-made surface.
