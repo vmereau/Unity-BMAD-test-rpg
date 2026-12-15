@@ -12,43 +12,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_BeatenWorker_Feed
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: 'For me? Let''s see what you''ve got, then. You didn''t have to, you know.'
+  text: For me? Let's see what you've got, then. You didn't have to, you know.
   nextNode: {fileID: 0}
+  _voiced: 1
+  _delivery: 0
   _id: 1dc829f3089fb754faeb83c3ffad25af
   choices:
   - text: Here, this should help.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: 074b72610b985594d916fa9df7b791ec, type: 2}
     dialogueFact: {fileID: 11400000, guid: fd03526f28e9bdc42adce7684f3636ac, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
+    giveToNpc: 0
     requiredCategory: 1
     hideWhenMissing: 0
     signal: {fileID: 0}
-  - text: 'Here, I''ve got something even better than you hoped for.'
+    factionActs: []
+  - text: Here, I've got something even better than you hoped for.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: fbe452dda2e92084baac1b6a998b2595, type: 2}
     dialogueFact: {fileID: 11400000, guid: af6aba729f8d36a4ba040005ebcff2cb, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
+    giveToNpc: 0
     requiredCategory: 2
     hideWhenMissing: 1
     signal: {fileID: 0}
+    factionActs: []
   - text: Not yet.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: e6200922954909a4997caa34447b0782, type: 2}
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
+    giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I don't have any money for food.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: acba6f261c5727748b73f46becd6956c, type: 2}
     dialogueFact: {fileID: 11400000, guid: 5f34ce168f54de643ba99ea684ac6c2a, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
+    giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []

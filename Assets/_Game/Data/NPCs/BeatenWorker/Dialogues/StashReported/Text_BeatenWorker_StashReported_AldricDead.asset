@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: You really did it. Keep whatever you took out of sight, though, because Brann counts everything he thinks is his. I don't want you getting hurt over me.
   nextNode: {fileID: 0}
+  _voiced: 1
+  _delivery: 0
   _id: 20d67cc4e45515e4ea16cee24a9f4b09

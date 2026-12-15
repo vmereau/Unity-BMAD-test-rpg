@@ -1,0 +1,1372 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88fca17a051b50c4cbfff85405ac9e17, type: 3}
+  m_Name: Voice_Male3_Philip
+  m_EditorClassIdentifier: Game::Game.Audio.NpcVoiceSO
+  _soundsLike: Man, middle-aged, Northern English (Manchester). Soft, calm, warm, natural
+  _origin:
+    vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+    vendorVoiceId: BB8ZSacwi9799JnYuwJx
+    foundIn: Voice Library (2 years' notice)
+    model: eleven_v4
+    settings: stability 50, similarity 75, English
+  _clips:
+  - source: {fileID: 11400000, guid: 5f5779fa985546d42b163c8747cd18bc, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 4cce6548a0516794ab1f84bf717fc22c, type: 3}
+    recordedText: I'm with you!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5f5779fa985546d42b163c8747cd18bc, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 39226cef4b334ca4884ccf2dcae71686, type: 3}
+    recordedText: Hold on, I'm coming!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5f5779fa985546d42b163c8747cd18bc, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 62dc39092f36b38478d2593843722678, type: 3}
+    recordedText: You're not alone in this!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: a9325c13e116923429d66ccc668cd14c, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 9f757fd5dac4f124b8b4fc79a8c90535, type: 3}
+    recordedText: I thought better of you than this.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: a9325c13e116923429d66ccc668cd14c, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 25ee251e25c9e234cb537c5c18077e8a, type: 3}
+    recordedText: Why did you make me do that?
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: a9325c13e116923429d66ccc668cd14c, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 71eee20c1198b6045b46923f140de004, type: 3}
+    recordedText: Sleep it off, and think about what you did.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: d0d03148437593047a3be89fec9e968f, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: cad8156323c80c3458032da2f9c43323, type: 3}
+    recordedText: Are you mad? It's me!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: d0d03148437593047a3be89fec9e968f, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 9d09266004cfa204ebde5f87a4c9d1f6, type: 3}
+    recordedText: Hey! I'm on your side!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: d0d03148437593047a3be89fec9e968f, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 0794b07259b41834baf54859e8516426, type: 3}
+    recordedText: Stop that! What's got into you?
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 7ebb3f0755ff3154ea2504cc7e5e652b, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: eec07971086836f4fb731b666e99d861, type: 3}
+    recordedText: You! You're dead!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 7ebb3f0755ff3154ea2504cc7e5e652b, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 1112f836f6e7af44e9f2918a5fbc1fd7, type: 3}
+    recordedText: Look what's come my way! This won't take long!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 7ebb3f0755ff3154ea2504cc7e5e652b, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: b6feafaa4dce6e34491ed08155e4ad7e, type: 3}
+    recordedText: You've come to the wrong place, friend.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ca1aa327e86edf4f9c820bb0ac98d18, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: b8390217c78c2a4419b6d8e709725cbe, type: 3}
+    recordedText: That's it? You're poorer than a quarry rat.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ca1aa327e86edf4f9c820bb0ac98d18, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 1bb809885175ddd43a0d68d21d6f88fd, type: 3}
+    recordedText: All that trouble for this? Pathetic.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ca1aa327e86edf4f9c820bb0ac98d18, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: e5263ca8980c2ce4b8d95d6eaf6549f6, type: 3}
+    recordedText: Light pockets, empty head.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ca1aa327e86edf4f9c820bb0ac98d18, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 7eeac1fdd5fbbe442aa2d5eee768f484, type: 3}
+    recordedText: Hardly worth the bruises, that.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 93211b7e511405b4f949b5903205c6c4, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: ce4fef30743172044823f4c66a63493a, type: 3}
+    recordedText: Let's see what you've got on you.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 93211b7e511405b4f949b5903205c6c4, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: f288d1f587299de459312d4b1391e85a, type: 3}
+    recordedText: You won't mind if I help myself.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 93211b7e511405b4f949b5903205c6c4, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: f82218e1b5cc22f4997ad1383be111de, type: 3}
+    recordedText: Stay down. Your purse is mine now.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 93211b7e511405b4f949b5903205c6c4, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 579ea431a08fb3342ae03e49b29fecf5, type: 3}
+    recordedText: Don't mind me, just collecting my winnings.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 2f1589398f412d644ae9b2a578c11d89, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: c9e1bd087fb358f4aaa60904a29853cd, type: 3}
+    recordedText: That'll come in handy. Very kind of you.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 2f1589398f412d644ae9b2a578c11d89, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 77c6febdb32e40243bdd1505ae58d202, type: 3}
+    recordedText: Not a bad purse at all. Pleasure doing business.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 2f1589398f412d644ae9b2a578c11d89, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: e898002de2da04547b9485de982b303e, type: 3}
+    recordedText: That'll buy a few rounds. Cheers, friend.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 2f1589398f412d644ae9b2a578c11d89, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 286cf611faf929945b4f765653a28e04, type: 3}
+    recordedText: Much obliged. We should do this more often.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 1adf633d63fc80241871d73818f4bfd1, type: 3}
+    recordedText: Get your hand out of my pocket!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 497c4cfd83dabe040b1f3727c4108d58, type: 3}
+    recordedText: Thief! Keep your fingers to yourself!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: bc4d51b4b9b41864f858a35715171bae, type: 3}
+    recordedText: Hey! Find anything you like in there?
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 250a0e4008ac73e4383d689dfd5c0c9e, type: 3}
+    recordedText: Did you think I wouldn't feel that?
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 5
+    clip: {fileID: 8300000, guid: 986fe438fb7fee542b2556e85a32d706, type: 3}
+    recordedText: You'll lose that hand for this.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b2f50313ad0f1cf468c55805e8450099, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 5b4eae5df23b25f47860f65568e8777c, type: 3}
+    recordedText: What are you creeping about for?
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b2f50313ad0f1cf468c55805e8450099, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 5acf1298dff4a854685b573d54188659, type: 3}
+    recordedText: You can stand up, you know. I can see you.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b2f50313ad0f1cf468c55805e8450099, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 083d13a0b1ca4dc48a16cbebbaa4365e, type: 3}
+    recordedText: I've got my eye on you.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 61bed8b396de8604e935438049584205, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: b81685e0863d52b4ca5d9660d4519fd8, type: 3}
+    recordedText: Thief!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 61bed8b396de8604e935438049584205, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 2e38c8c64f6f8dc45935af10c1ef82ea, type: 3}
+    recordedText: Hey! I saw that!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 61bed8b396de8604e935438049584205, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 6e91f7fc7652c264389e3f9efe60f74b, type: 3}
+    recordedText: Stop right there!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 9a9fc741d81a3f84988be10284f6b571, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: f3ba7975e00ccd24bb5cd3917aeade08, type: 3}
+    recordedText: I saw you with your hands in there. Don't bother denying it.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 9a9fc741d81a3f84988be10284f6b571, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: d26b1523a726b164088a19375cdedd7b, type: 3}
+    recordedText: That wasn't yours to go through, and you know it.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 9a9fc741d81a3f84988be10284f6b571, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 37491d2d8eeebf24f8d00afc5d471fe1, type: 3}
+    recordedText: Keep your hands out of what isn't yours.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: e57344993bef6694b8e9d374469da4da, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 8ba3c8c8cf25c2a4eb0f5e3c40f8b5b5, type: 3}
+    recordedText: You took that right in front of me. That was stupid.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: e57344993bef6694b8e9d374469da4da, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 0728e0373646ba64da4aa860b22d1120, type: 3}
+    recordedText: Did you think nobody was looking?
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "Did you think nobody was looking? walking."
+      keptReview: 
+  - source: {fileID: 11400000, guid: e57344993bef6694b8e9d374469da4da, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: c3519d868496b6b4b97b6f9cb75bac6d, type: 3}
+    recordedText: Light fingers, have you? Not around here.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "Like fingers, have you? Not around here."
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5e5434062eb4b084582f0c5154c152e1, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 90c43b3b58a5d8d48842a10f4b473161, type: 3}
+    recordedText: You! Get out!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5e5434062eb4b084582f0c5154c152e1, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: af928e8a7ac67354c9c373065a020ec4, type: 3}
+    recordedText: Who let you in here?!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5e5434062eb4b084582f0c5154c152e1, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 00b4a2c4f59c64f40a03b9b4377f5b75, type: 3}
+    recordedText: Hey! You can't be in here!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 60451f7330a348859c80b81e28fd48d1, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 386b55faa6823a9428be45b1c062dbe2, type: 3}
+    recordedText: That's it, off you go!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 60451f7330a348859c80b81e28fd48d1, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: abc8ff98b47dc144cb4802b89305e56c, type: 3}
+    recordedText: Keep going, and don't come back!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 60451f7330a348859c80b81e28fd48d1, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: db66a55239610494b8460eb0cf8997a7, type: 3}
+    recordedText: And stay out!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 60451f7330a348859c80b81e28fd48d1, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 1a4da2e1f7f902a4c81d68659281323e, type: 3}
+    recordedText: Don't let me catch you in there again!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: f94fbbc89ba144efb8d551ce915a9fb0, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: d43ea3973cffe5f4fb082033e12cbd21, type: 3}
+    recordedText: I warned you!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: f94fbbc89ba144efb8d551ce915a9fb0, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 4190b380a43fc8b4baab1c9004ff360b, type: 3}
+    recordedText: You were told to stay out!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: f94fbbc89ba144efb8d551ce915a9fb0, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 4462b83f0a300694ea71bc43d4cc2f9b, type: 3}
+    recordedText: Back again? You'll pay for it this time!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 72d1f13918da4424d9cc3663de14de4d, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 670a6f81fa198e948b9bd24fa4039032, type: 3}
+    recordedText: You've no business here, and you know that. Out.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 72d1f13918da4424d9cc3663de14de4d, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: d14de1926820b584f8cbc79190350bff, type: 3}
+    recordedText: This place is off-limits. I'm telling you once.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 72d1f13918da4424d9cc3663de14de4d, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: ee3d6f9b113b14d47822561c7eb8e1a0, type: 3}
+    recordedText: Come back here and you'll be sorry for it.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 7c7050bb6a50ab842bffbed37cd1714e, type: 3}
+    recordedText: Keep walking. I'm right behind you.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 5506a72b983c2814da64049028fd5051, type: 3}
+    recordedText: Go on, out. I'll see you off myself.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: bfb32c60e5eb92c41a2bd22929de0220, type: 3}
+    recordedText: I'm not going anywhere until you do.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 985aefdd1c127df4d96457c151a090e4, type: 3}
+    recordedText: Out the way you came, and don't dawdle.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 5
+    clip: {fileID: 8300000, guid: 817dfb1977fbc8843a2954c48edf52a9, type: 3}
+    recordedText: Not one step further in. Turn round.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "Not one step further in. Term round."
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: a82d9c091ab6e984dbe57abae1955ffd, type: 3}
+    recordedText: Do you have to stomp about like that? Some of us have work to get up for.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "Do you have to stomp about like that? Some of us have worked to get up for."
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 90ce50f8c160da14f822d4c19277f3b6, type: 3}
+    recordedText: I was asleep, you know. Was, mind you.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: e63110cd5c3ac1a4b9785faf9b77a57a, type: 3}
+    recordedText: Walk softer, will you? I've a shift ahead of me and you've just cost me an hour's sleep.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "Walk softer, will you? I have a shift ahead of me and you've just cost me an hour's sleep."
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 8fad16f0326f3b542be89edba6802c48, type: 3}
+    recordedText: What is it? Nothing? Then let a man sleep.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "What is it? Nothing. And let a man sleep."
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 5
+    clip: {fileID: 8300000, guid: 50c6ba78b456fb6409fbdfeaa32af9f9, type: 3}
+    recordedText: Can't anyone get a decent sleep in this camp?
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 72c83db9ce0ce6948ad44d0030a39681, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 39b72d4d350cba6488c5a228de50c766, type: 3}
+    recordedText: Hand it over. All of it, now, and maybe I'll forget I ever saw your face.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 743a0d53893948d458cc2f09087ee02f, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 10160a9b0e13e374684964d88c71f4fc, type: 3}
+    recordedText: Good. Now get out of my sight, before I change my mind about letting you walk away.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 724fa6ed38e8e6c47a271f94616b85c3, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: fd9af43ab7128f64194d766c83943550, type: 3}
+    recordedText: Have it your way, thief. Then I'll take it off you myself.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 6db38554b7833784bb59d42e63c3f053, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 58454889eb22f57478d52e3d29fc8bfc, type: 3}
+    recordedText: Grain? That'll be Brann, then. Everything in this camp that's sold after dark goes through his hands. And he's careful with it, counts it all twice like your reeve does, and chalks every sack on a little slip so nobody can cheat him.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "Grain? That'll be Bran, then. Everything in this camp that's sold after dark goes through his hands, and he's careful with it. Counts it all twice like your Reeve does, and chalks every sack on a little slip so nobody can cheat him."
+      keptReview: 
+  - source: {fileID: 11400000, guid: b76a8e15f2c1ff54fb028a3419fa9a16, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 13bfa85d1f9e408418dee22ba47e45ec, type: 3}
+    recordedText: He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. Hands off it, if you like your fingers. Brann's careful with what's his, and he's not gentle with anyone who isn't.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "He keeps those slips in the chest in the ganghouse with his bread. I'm not saying go near it mind Hands off it if you like your fingers Brands careful with what's his and he's not gentle with anyone who isn't"
+      keptReview: 
+  - source: {fileID: 11400000, guid: d30fd6fa0063f964f932939c955a1f72, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: f8bf89c1462b60043b156fce66f0dc34, type: 3}
+    recordedText: Voss, first. He hurts people in public so the rest of us remember, and once is usually enough to remember it. Harl takes whatever he can carry and calls it protection. And keep away from the nice tents up top. I'd rather not see you up on that stage next.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "Voss first he hurts people in public So the rest of us remember and once is usually enough to remember it Harle takes whatever he can carry and calls it protection and keep away from the nice tents up top I'd rather not see you up on that stage next."
+      keptReview: 
+  - source: {fileID: 11400000, guid: 6c431eb1eaa0dfe448254e2aa0aa2047, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 1a6377197fa9850489960db1285336cc, type: 3}
+    recordedText: ...Not really, no. I'm tired. Leave me be.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1dc829f3089fb754faeb83c3ffad25af, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 300afd424a7d01641bff9c97d92b329c, type: 3}
+    recordedText: For me? Let's see what you've got, then. You didn't have to, you know.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 074b72610b985594d916fa9df7b791ec, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 9bb78465835b10e46abeea6776c21a1f, type: 3}
+    recordedText: Food. Real food, and you're just handing it to me. I can't remember the last time anyone here shared something with me that wasn't a cough.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fc1019d6d07531c4184b158d89d37606, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 8ec2c1c1c2dfafb4fba968fc93224690, type: 3}
+    recordedText: Thank you, truly. I'll eat it slow so it lasts.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fbe452dda2e92084baac1b6a998b2595, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 4003cbdbc2df3fe4fb721a984a8dd919, type: 3}
+    recordedText: A cooked meal? Out here? Somebody stood over a pot for this, and then you carried it all the way over to me.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5e734055f50b7b3439017039c7a96af2, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: a36ec4176e93da64d8b0220204b2f2f9, type: 3}
+    recordedText: I don't know what to say. Nobody's done something like this for me in years, and I'd stopped expecting it. I won't forget it, I promise you that.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: e6200922954909a4997caa34447b0782, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 96ae16046ef71ad4bb3b1d264f3f79b9, type: 3}
+    recordedText: That's alright. I've waited longer for less, believe me.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ece443ac43f36640ae2247fdf072e3d, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 8550cab9bb0602942899a4ffa069fddd, type: 3}
+    recordedText: Tam. And yes, that was the Warden. It's not the first time and I doubt it'll be the last, so don't fret over me. I'll be fine, I just need to sit a while and let the ground stop moving.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 05d8158be52026845a29ffecf95b4b1c, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 5798f2e0dd6515848b98ba200f6800da, type: 3}
+    recordedText: That's kind of you, really it is. But you've only just got here, and there's not much anyone can do for me today.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: bc8f32111d8edb64186d94887d4e6dcd, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 2e1c7ffe02c511641b48d8bf130705a0, type: 3}
+    recordedText: Just be careful who you offer that to. Not everyone here is like you, and some of them will take more than you give and then come back for the rest.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 30914580ee0961343bd6ae0cd3963821, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 8146bb488af698c4c8bd479d12fd3c14, type: 3}
+    recordedText: Thank you. I'll just sit here a while and get my breath back. Come by later, if you like. I'm easy enough to find.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: de502dc10f158dd4d9e7f8f36b6e0fd4, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 334c7e52b7254934ab6f655d02373fc1, type: 3}
+    recordedText: ...Maybe. I'm too tired to argue with you, and I don't think it would change much if I did.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 58e288db9d82972428dfa80885fc0000, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: a7da8bb8b0c774143bf72e0be84df647, type: 3}
+    recordedText: So if you come across something to eat, I'd be grateful. I'm not picky, I'm not in much of a state to be.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b2f635164cd424d469a19b7faa54f97a, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 79e47c14eac26684397f7b33c5c4bc87, type: 3}
+    recordedText: You're kind, you know that? Alright, then. I'm hungry, that's the truth of it. I haven't eaten since yesterday, and yesterday wasn't much.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "You're kind. You know that? Alright then. I'm hungry. That's the truth of it. But I haven't eaten since yesterday, and yesterday wasn't much."
+      keptReview: 
+  - source: {fileID: 11400000, guid: acba6f261c5727748b73f46becd6956c, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 09561a132af752b4fa04365e5531d2b4, type: 3}
+    recordedText: Brann keeps bread and apples in a chest in the gang house, down by the lake. He sits on it all day like a hen on her eggs, but after six he goes off to the gang fire.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "Bran keeps bread and apples in a chest in the ganghouse, down by the lake. He sits on it all day like a hen on her eggs, but after six he goes off to the gangfire."
+      keptReview: 
+  - source: {fileID: 11400000, guid: a9b58137a480b5846aeb326a230357c8, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 81a0931e23cb2074fb380be13793a928, type: 3}
+    recordedText: I'm not asking you to steal, you understand. But nobody misses that food except him. Be careful, and if he catches you, please don't mention my name.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1da065f081cc82543ab3fab919b080d5, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: c4e35934f3b0d5140935f191365dc17e, type: 3}
+    recordedText: Thank you. I'll be here. I'm not going anywhere, as you can see.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: a535521497a74844aa2a8d6d63eb27f8, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 89282524f8229084195343bba24480a1, type: 3}
+    recordedText: You really did it. Keep whatever you took out of sight, though, because Brann counts everything he thinks is his. I don't want you getting hurt over me.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "You really did it! Keep whatever you took out of sight though, because Bran counts everything he thinks is his. I don't want you getting hurt over me."
+      keptReview: 
+  - source: {fileID: 11400000, guid: 04a03286469212c4bb8d7fa53952915b, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: a45aa8d9855e1b049a3f263674bee69d, type: 3}
+    recordedText: And if that sort of work comes easy to you, you might go and have a word with Aldric at the canteen. He likes folk who are quick with their hands, and he'll hear about you from me before you get there.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "And if that sort of work comes easy to you, you might go and have a word with Aldrick at the canteen. He likes folk who are quick with their hands, and he'll hear about you from me before you get there."
+      keptReview: 
+  - source: {fileID: 11400000, guid: 20d67cc4e45515e4ea16cee24a9f4b09, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 78bf8be6346267b4f8c2fc21efa9aac7, type: 3}
+    recordedText: You really did it. Keep whatever you took out of sight, though, because Brann counts everything he thinks is his. I don't want you getting hurt over me.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: "Philip \u2014 Warm Northern British Narrator"
+      vendorVoiceId: BB8ZSacwi9799JnYuwJx
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_Male3_Philip/2026-12-15_2210/recording.mp3
+      review: heard "You really did it! Keep whatever you took out of sight though, because Bran counts everything he thinks is his. I don't want you getting hurt over me."
+      keptReview: 

@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. Hands off it, if you like your fingers. Brann's careful with what's his, and he's not gentle with anyone who isn't.
   nextNode: {fileID: 0}
+  _voiced: 1
+  _delivery: 0
   _id: b76a8e15f2c1ff54fb028a3419fa9a16

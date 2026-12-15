@@ -73,6 +73,14 @@ Tam has been in the camp for years and looks simply worn out. The beatings took 
 
 ---
 
+## Asset Reference
+
+| Asset | Path |
+|-------|------|
+| Voice | `Data/Audio/Voices/Voice_Male3_Philip`: the barks he can say + every dialogue text (`_voiced` ticked: **tick it on any new text node**, and record a changed text again, it is muted until then). ElevenLabs Philip (2 years' notice if withdrawn), recorded 2026-12-15 on a paid plan. Northern English, soft, calm, warm: his tired kindness, and far from Hobb's old, deep voice. All dialogue on Plain delivery, the chest hint too |
+
+---
+
 ## Gameplay Notes (event-001)
 
 - Beaten unconscious by the Warden on the stage during the arrival (`ArrivalSequence`). Not talkable until

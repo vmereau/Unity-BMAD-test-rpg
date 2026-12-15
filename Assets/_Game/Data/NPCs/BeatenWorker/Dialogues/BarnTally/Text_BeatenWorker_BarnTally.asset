@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Grain? That'll be Brann, then. Everything in this camp that's sold after dark goes through his hands. And he's careful with it, counts it all twice like your reeve does, and chalks every sack on a little slip so nobody can cheat him.
   nextNode: {fileID: 11400000, guid: b76a8e15f2c1ff54fb028a3419fa9a16, type: 2}
+  _voiced: 1
+  _delivery: 0
   _id: 6db38554b7833784bb59d42e63c3f053
