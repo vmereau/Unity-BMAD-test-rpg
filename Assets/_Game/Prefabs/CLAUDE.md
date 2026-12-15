@@ -29,6 +29,7 @@
 | `World/WretchesShelves/` | The Area 1 Wretches' Shelves (deck on the bank, hovels, perch, burrow in a terrain hole): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/Fishery/` | The Area 1 Company fishery and its pier: generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/FortWalls/` | The Area 1 fort walls (stone curtain wall with a wall-walk, keep, towers, gatehouse, postern bridge, stairs, breach): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
+| `World/FortSideEntrance/` | The Area 1 fort side entrance (kit-rock cliff, treadwheel crane and stage, wall hoist, foot path dressing, sentry corner, drop zone): generated prefab in movable pieces round a script-built Blender model and a rock plan (own `CLAUDE.md`) |
 | `World/Water_Volume` | Lakes, rivers: swimmable water — contract below |
 | `World/Containers/` | `Base_Container` |
 | `World/Doors/` | `Door Base`, `Simple door`, `Poor small door` |

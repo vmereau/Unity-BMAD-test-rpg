@@ -1657,6 +1657,30 @@
       ]
     },
     {
+      "path": "CampEdge/outer-fence-5/Panel_080",
+      "pos": [
+        42.03,
+        10.917,
+        -34.11
+      ],
+      "rot": [
+        0.0,
+        0.9991,
+        0.0,
+        0.0421
+      ],
+      "scale": [
+        0.6,
+        6.5167,
+        3.4127
+      ],
+      "built": [
+        41.1375,
+        10.917,
+        -34.0625
+      ]
+    },
+    {
       "path": "CampEdge/outer-fence/Panel_009",
       "pos": [
         -35.125,
@@ -7402,6 +7426,7 @@
     "CampCentre/Stage/Step_2",
     "CampCentre/Stage/Step_3",
     "CampEdge/BrokenStretch/NotWalkable",
+    "CampEdge/outer-fence-5/Panel_081",
     "CampEdge/outer-fence/Panel_001",
     "CampEdge/outer-fence/Panel_002",
     "GangHouse/Goods/BasementStores/SM_Crate_B_01[4]",

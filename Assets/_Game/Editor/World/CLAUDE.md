@@ -38,6 +38,7 @@
 | `Build East Court Prefab`, `Place Area 1 East Court` | `EastCourtBuilder` | `Prefabs/World/EastCourt/EastCourt.prefab` from the east court model and its parts file, then the court in the hand-owned `TentCamp/PlayersZone`: ten graybox huts, a tarp and a fire removed, two `Camp/WallRun` logs removed for the gateway, the instance, its goods and floor beds, the door of `worker-hut-13` (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
+| `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
 Sites, river, lake, ford, roads and site features are read from `docs/World/Areas/area-001/layout.json`
@@ -231,6 +232,8 @@ asset's internal name stale). The `.meta` GUID then changes in git, which is exp
 - **A bake collects the terrain without its holes.** A room in a hole under flat ground bakes (the phantom ground is
   a ceiling); one dug into a bank's face does not: sink the terrain corners that touch only hole cells
   (`Prefabs/World/WretchesShelves/CLAUDE.md` → The holes and the terrain; a thin diagonal bank may have none).
+- **A lane beside a Not Walkable frame needs about 1.4 m clear**: the 1.0 m lanes beside the side entrance's crane
+  baked to nothing (the frame's mesh and the rail are each eroded by the agent's radius).
 - **A gap is an edge.** A stair whose first step stands 15 cm off a deck's edge is cut off from the deck (both sides
   are eroded by the agent's radius): overlap steps and edges. Anything hanging under 1.8 m over a walk closes it, and heights are
   rounded to the bake's voxel: keep 1.95 m (a lintel 1.84 m over a floor closed a mouth in one bake, not in the next).
@@ -433,6 +436,9 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - `Fort` is a Sites root holding an **instance of the generated fort walls prefab** in movable pieces, seated only
   while the layout's four wall lines, `fort-tower` and `fort-cart-gate` are where the model was built
   (`FortWallsBuilder.CanSeat`); otherwise Sites logs an error and builds the graybox fort.
+- `Area1_Blockout/FortSideEntrance` is **hand-owned** (placed by `Place Area 1 Fort Side Entrance`, never replaced by a
+  run). While its prefab exists, Sites builds no `WorkshopYard/Hoists` (`FortSideEntranceBuilder.Stands`); that
+  skip has not been through a Sites run yet.
 - Sites never touches the hand-built `CampBridge`, `CompanyCliff`, `FightPit` or the root `SM_Barricade_*`. In `Docks`
   it replaces only its own parts, by name (`DeckFloor_*`, `Boat`, `MooringPost`, `MooringRope`; never rebuild
   `Walkway_*`).
@@ -677,6 +683,11 @@ These author hand-owned geometry once; they are not part of the run order.
   It opens the holes and sinks the corners that touch only hole cells (a height edit: capture the sculpt), refuses
   when a rim has moved since the ground capture or when a hole cell lies under a `CampEdge` panel's box, never
   saves, never bakes. Contract: `Prefabs/World/WretchesShelves/CLAUDE.md`.
+
+- **`Tools/World/Place Area 1 Fort Side Entrance`** (`FortSideEntranceBuilder.Place`) creates the hand-owned
+  `Area1_Blockout/FortSideEntrance` on the world's origin and deletes `WorkshopYard/Hoists`, so it uses
+  `GameObject.Find`. Rerunnable: an existing root and pieces moved by hand stay. Never saves, never bakes. Contract:
+  `Prefabs/World/FortSideEntrance/CLAUDE.md`.
 
 Site facts for all of them: `Scenes/STARTING_TOWN.md` → Mafia buildings / Home yard art pass / Hut rollout.
 

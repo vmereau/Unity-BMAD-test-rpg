@@ -159,6 +159,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 | Wretches' Shelves prefab | `Prefabs/World/WretchesShelves/CLAUDE.md` | Generated Area 1 Wretches' Shelves (plank deck on the bank, rooms built into the rock, alcoves, burrow, enterable hovels, perch, log stair, plank ramp) in movable pieces: pipeline, the terrain holes and the bake, walk rules, known limits |
 | East court prefab | `Prefabs/World/EastCourt/CLAUDE.md` | Generated Area 1 east court (bunkhouse, twin hut, long hut, sleeping shed, yard fire, gateway, hidden passage) in movable pieces: pipeline, the place command (real beds and door, removed huts, opened wall) and known limits |
 | Fort walls prefab | `Prefabs/World/FortWalls/CLAUDE.md` | Generated Area 1 fort walls (stone curtain wall with a wall-walk, keep, three low towers, cart gatehouse, postern bridge, two stairs, a breach) in movable pieces: pipeline, seating by Sites and the skipped hill palisade, contract and known limits |
+| Fort side entrance prefab | `Prefabs/World/FortSideEntrance/CLAUDE.md` | Generated Area 1 fort side entrance (cliff clad in kit rocks, treadwheel crane and stage, wall hoist, dressed foot path, sentry corner, drop zone) in movable pieces: pipeline, the rock plan, contract, moving pieces by hand and known limits |
 | Item prefabs | `Prefabs/Items/CLAUDE.md` | World-item (drop / pickup) requirements |
 | Weapon prefabs | `Prefabs/Items/Weapons/CLAUDE.md` (+ `WEAPON_TOOLS.md`) | `_World` / `_Visual` convention, sockets, grip; topic file: Weapon Creator / Pose Tuner |
 | Items data | `ScriptableObjects/Items/CLAUDE.md` (+ `ADDING_ITEM_TYPES.md`) | `ItemSO` family, fields, `Resolved*` rules; topic file: adding an item type |
@@ -193,6 +194,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
   (`EditorSceneManager.OpenScene`). A compile error in the test assembly does not fail the run: it uses the last
   assembly that compiled, so new tests are silently absent. Read the console for `error CS` before trusting a pass. A
   compile error anywhere also keeps `manage_editor(play)` from entering Play while it answers "Entered play mode".
+- A test run can also save `Core.unity` with font-override noise: check `git status` afterwards and restore it.
 - The scene-loading quirk (`manage_scene(load)` can't reach sub-folder scenes) lives in `Scenes/CLAUDE.md`.
 
 ---

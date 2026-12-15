@@ -158,7 +158,14 @@ The plateau at y 10 is the fort, about 50 × 37 m.
   are rocks on the camp side and the road on the other.
 - The ramp's lower half is outside the palisade on purpose, with `RampRail` on its outer edge, so the cart gate is the
   real defence.
-- The hill's rim notch keeps the stone line at z ≈ −37, with the hoist's rim frame at (33, −33) outside the wall.
+- The hill's rim notch keeps the stone line at z ≈ −37.
+- **Side entrance** (`spec-area-1-fort-side-entrance`, hand-owned `Area1_Blockout/FortSideEntrance`, contract in
+  `Prefabs/World/FortSideEntrance/CLAUDE.md`): the north cliff (x 20..42, z −37..−20) is clad in kit rocks; a
+  treadwheel crane stands on a plank stage on the promontory (x 22.2..26.7, z −29.6..−24.1, deck y 9.26), its jib
+  over the drop zone at (24.7, −19.8); a wall hoist hangs over the gully at (35.1, −35.9); the foot path (22, −21) →
+  (13, −26.3) → (22.5, −33.8) has log risers, a rail and two lantern posts; a sentry lean-to stands against the wall
+  end by the postern. Keep the path lines and the stage's west lane clear. The bench, cairn, brazier and lime
+  corner stand where the user moved them, and the user raised the ground a little at x 24..27, z −33.5..−29.5.
 - The old inner fort walls are gone, so `House` and the big building stand in an open bailey until the interior is
   designed.
 - `path-fort-ramp` is both paint and a sculpt: the hill is hand-sculpted, so a generated ramp would add to those edits
@@ -220,9 +227,9 @@ The yard inside the quarry opening keeps the root name `WorkshopYard`; Sites bui
   over.
 - The tool store, weighing beam and sledge are laid out from `masons-row`, and the trough and tally board from
   `tally-post`.
-- `fort-hoist` lists four points in order: foot crane, its rim frame, outcrop crane, its rim frame. The second crane
-  stands on the outcrop, as in the art. The hoists are scenery, but keep the ground round the foot crane clear, as a
-  later route may use it.
+- `fort-hoist` lists four points (foot crane, its rim frame, outcrop crane, its rim frame) for the graybox hoists,
+  which Sites builds only while the fort side entrance prefab is missing: the cranes are that site's now
+  (**Fort hill** → Side entrance).
 - `path-sledge` is paint only, so moving it needs a terrain run.
 - The pen's rails are too thin for a bake, so `NotWalkable_Pen` closes it.
 

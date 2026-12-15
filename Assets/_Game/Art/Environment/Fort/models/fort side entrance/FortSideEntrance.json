@@ -1,0 +1,2935 @@
+{
+ "version": 1,
+ "triangles": {
+  "Stage_Deck": 672,
+  "Stage_Timber": 1884,
+  "Stage_Joists": 72,
+  "Stage_Goods": 132,
+  "Stage_Stone": 72,
+  "Crane_Timber": 828,
+  "Crane_Rope": 212,
+  "Crane_Iron": 64,
+  "Crane_Stone": 12,
+  "WallHoist_Scenery": 132,
+  "WallHoist_Rope": 104,
+  "WallHoist_Iron": 104,
+  "Risers_Lower_Risers": 216,
+  "Risers_Upper_Risers": 192,
+  "PathRail_Timber": 344,
+  "RailLantern_Timber": 62,
+  "Bench_Timber": 76,
+  "Cairn_Stone": 96,
+  "BendLantern_Timber": 62,
+  "LeanTo_Timber": 472,
+  "Brazier_Iron": 396,
+  "Brazier_Goods": 84,
+  "LimeCorner_Goods": 252,
+  "LimeCorner_Iron": 400,
+  "LimeCorner_Cloth": 64,
+  "DropZone_Timber": 116,
+  "DropZone_Stone": 264,
+  "DropZone_Rope": 392,
+  "RockProps_Scenery": 150,
+  "Ladder_Scenery": 256
+ },
+ "total": 8182,
+ "rockTriangles": 70748,
+ "rockCount": 61,
+ "pieces": [
+  {
+   "name": "Stage",
+   "position": [
+    24.45,
+    9.26,
+    -26.85
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Deck_Walk",
+     "group": "",
+     "centre": [
+      0.0,
+      -0.1,
+      0.0
+     ],
+     "size": [
+      4.5,
+      0.2,
+      5.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Lip_Walk",
+     "group": "",
+     "centre": [
+      0.0,
+      -0.3227,
+      -3.15
+     ],
+     "size": [
+      4.3,
+      0.2,
+      1.0156
+     ],
+     "euler": [
+      -29.104,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Rail_0",
+     "group": "",
+     "centre": [
+      -2.19,
+      0.55,
+      0.12
+     ],
+     "size": [
+      0.12,
+      1.1,
+      5.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_1",
+     "group": "",
+     "centre": [
+      2.19,
+      0.55,
+      0.12
+     ],
+     "size": [
+      0.12,
+      1.1,
+      5.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_2",
+     "group": "",
+     "centre": [
+      -1.545,
+      0.55,
+      2.69
+     ],
+     "size": [
+      1.41,
+      1.1,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_3",
+     "group": "",
+     "centre": [
+      1.545,
+      0.55,
+      2.69
+     ],
+     "size": [
+      1.41,
+      1.1,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Blocks_0",
+     "group": "",
+     "centre": [
+      1.7,
+      0.6,
+      -2.0
+     ],
+     "size": [
+      0.9,
+      1.2,
+      0.66
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Blocks_1",
+     "group": "",
+     "centre": [
+      1.75,
+      0.4,
+      -1.0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.66
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Sled",
+     "group": "",
+     "centre": [
+      -1.6,
+      0.29,
+      1.8
+     ],
+     "size": [
+      0.84,
+      0.58,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "Stage_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "Stage_Timber",
+     "part": "Timber",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Stage_Joists",
+     "part": "Joists",
+     "nav": "ignore"
+    },
+    {
+     "object": "Stage_Goods",
+     "part": "Goods",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Stage_Stone",
+     "part": "Stone",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Crane",
+   "position": [
+    24.7,
+    9.26,
+    -26.6
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Load",
+     "group": "",
+     "centre": [
+      0.0,
+      -8.265,
+      6.8
+     ],
+     "size": [
+      0.9,
+      0.5,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Frame",
+     "group": "",
+     "centre": [
+      0.0,
+      1.775,
+      -0.125
+     ],
+     "size": [
+      1.74,
+      3.55,
+      2.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Mast",
+     "group": "",
+     "centre": [
+      0.0,
+      1.2,
+      1.925
+     ],
+     "size": [
+      0.6,
+      2.4,
+      0.75
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Frame_Nav",
+     "group": "",
+     "centre": [
+      0.0,
+      1.775,
+      -0.125
+     ],
+     "size": [
+      1.94,
+      3.55,
+      3.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Mast_Nav",
+     "group": "",
+     "centre": [
+      0.0,
+      1.2,
+      1.925
+     ],
+     "size": [
+      0.8,
+      2.4,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [
+    {
+     "name": "Lantern_Jib",
+     "position": [
+      0.0,
+      2.005,
+      3.447
+     ],
+     "out": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "Crane_Timber",
+     "part": "Timber",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Crane_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "Crane_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "Crane_Stone",
+     "part": "Stone",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "WallHoist",
+   "position": [
+    35.056,
+    11.5,
+    -35.878
+   ],
+   "yaw": 20.556,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "WallHoist_Scenery",
+     "part": "Scenery",
+     "nav": "ignore"
+    },
+    {
+     "object": "WallHoist_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "WallHoist_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Risers_Lower",
+   "position": [
+    22.0,
+    0.843,
+    -21.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "Risers_Lower_Risers",
+     "part": "Risers",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Risers_Upper",
+   "position": [
+    12.6,
+    5.7852,
+    -27.2
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "Risers_Upper_Risers",
+     "part": "Risers",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "PathRail",
+   "position": [
+    13.9785,
+    5.927,
+    -27.3103
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Span_0",
+     "group": "",
+     "centre": [
+      0.6014,
+      1.0604,
+      -0.4701
+     ],
+     "size": [
+      0.12,
+      1.05,
+      1.9239
+     ],
+     "euler": [
+      -37.485,
+      128.013,
+      0.0
+     ]
+    },
+    {
+     "name": "Span_1",
+     "group": "",
+     "centre": [
+      1.9857,
+      1.8326,
+      -1.4784
+     ],
+     "size": [
+      0.12,
+      1.05,
+      1.9364
+     ],
+     "euler": [
+      -11.121,
+      124.509,
+      0.0
+     ]
+    },
+    {
+     "name": "Span_2",
+     "group": "",
+     "centre": [
+      3.5506,
+      2.4065,
+      -2.5426
+     ],
+     "size": [
+      0.12,
+      1.05,
+      2.0378
+     ],
+     "euler": [
+      -22.332,
+      123.923,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Span_0_Nav",
+     "group": "",
+     "centre": [
+      0.6014,
+      1.0604,
+      -0.4701
+     ],
+     "size": [
+      0.4,
+      1.4,
+      1.9239
+     ],
+     "euler": [
+      -37.485,
+      128.013,
+      0.0
+     ]
+    },
+    {
+     "name": "Span_1_Nav",
+     "group": "",
+     "centre": [
+      1.9857,
+      1.8326,
+      -1.4784
+     ],
+     "size": [
+      0.4,
+      1.4,
+      1.9364
+     ],
+     "euler": [
+      -11.121,
+      124.509,
+      0.0
+     ]
+    },
+    {
+     "name": "Span_2_Nav",
+     "group": "",
+     "centre": [
+      3.5506,
+      2.4065,
+      -2.5426
+     ],
+     "size": [
+      0.4,
+      1.4,
+      2.0378
+     ],
+     "euler": [
+      -22.332,
+      123.923,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "PathRail_Timber",
+     "part": "Timber",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "RailLantern",
+   "position": [
+    18.5612,
+    8.1233,
+    -30.0788
+   ],
+   "yaw": 45.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post",
+     "group": "",
+     "centre": [
+      0.0,
+      1.05,
+      0.0
+     ],
+     "size": [
+      0.14,
+      2.1,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_Nav",
+     "group": "",
+     "centre": [
+      0.0,
+      1.05,
+      0.0
+     ],
+     "size": [
+      0.39,
+      2.1,
+      0.39
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [
+    {
+     "name": "Lantern",
+     "position": [
+      0.0,
+      1.86,
+      0.45
+     ],
+     "out": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "RailLantern_Timber",
+     "part": "Timber",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Bench",
+   "position": [
+    11.2,
+    5.8883,
+    -27.6
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Bench",
+     "group": "",
+     "centre": [
+      0.0,
+      0.25,
+      0.0
+     ],
+     "size": [
+      1.74,
+      0.5,
+      0.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Bench_Nav",
+     "group": "",
+     "centre": [
+      0.0,
+      0.25,
+      0.0
+     ],
+     "size": [
+      1.94,
+      1.2,
+      0.54
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "Bench_Timber",
+     "part": "Timber",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Cairn",
+   "position": [
+    11.6,
+    4.5164,
+    -25.4
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Cairn",
+     "group": "",
+     "centre": [
+      0.0,
+      0.6302,
+      0.0
+     ],
+     "size": [
+      0.8,
+      1.2603,
+      0.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Cairn_Nav",
+     "group": "",
+     "centre": [
+      0.0,
+      0.6302,
+      0.0
+     ],
+     "size": [
+      0.95,
+      1.2603,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "Cairn_Stone",
+     "part": "Stone",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "BendLantern",
+   "position": [
+    13.9,
+    5.7811,
+    -27.2
+   ],
+   "yaw": -100.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post",
+     "group": "",
+     "centre": [
+      0.0,
+      1.15,
+      0.0
+     ],
+     "size": [
+      0.14,
+      2.3,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_Nav",
+     "group": "",
+     "centre": [
+      0.0,
+      1.15,
+      0.0
+     ],
+     "size": [
+      0.39,
+      2.3,
+      0.39
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [
+    {
+     "name": "Lantern",
+     "position": [
+      0.0,
+      2.06,
+      0.45
+     ],
+     "out": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "BendLantern_Timber",
+     "part": "Timber",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LeanTo",
+   "position": [
+    26.93,
+    9.9885,
+    -32.11
+   ],
+   "yaw": -20.925,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Side",
+     "group": "",
+     "centre": [
+      0.93,
+      0.7242,
+      0.675
+     ],
+     "size": [
+      0.1,
+      3.1915,
+      1.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench",
+     "group": "",
+     "centre": [
+      0.05,
+      -0.2058,
+      0.35
+     ],
+     "size": [
+      1.3,
+      1.3315,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_0",
+     "group": "",
+     "centre": [
+      -0.72,
+      0.5542,
+      1.22
+     ],
+     "size": [
+      0.16,
+      2.8515,
+      0.16
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "group": "",
+     "centre": [
+      0.92,
+      0.5542,
+      1.22
+     ],
+     "size": [
+      0.16,
+      2.8515,
+      0.16
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Floor_Nav",
+     "group": "",
+     "centre": [
+      0.1,
+      0.8,
+      0.65
+     ],
+     "size": [
+      1.9,
+      1.6,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "LeanTo_Timber",
+     "part": "Timber",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Brazier",
+   "position": [
+    25.51,
+    9.1569,
+    -32.17
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Basket",
+     "group": "",
+     "centre": [
+      0.0,
+      0.425,
+      0.0
+     ],
+     "size": [
+      0.54,
+      0.85,
+      0.54
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Basket_Nav",
+     "group": "",
+     "centre": [
+      0.0,
+      0.425,
+      0.0
+     ],
+     "size": [
+      0.74,
+      1.2,
+      0.74
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "Fire",
+     "position": [
+      0.0,
+      0.95,
+      0.0
+     ]
+    }
+   ],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "Brazier_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "Brazier_Goods",
+     "part": "Goods",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LimeCorner",
+   "position": [
+    29.12,
+    9.993,
+    -31.27
+   ],
+   "yaw": -20.925,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Barrel_0",
+     "group": "",
+     "centre": [
+      -0.75,
+      0.38,
+      0.34
+     ],
+     "size": [
+      0.58,
+      0.82,
+      0.58
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Barrel_1",
+     "group": "",
+     "centre": [
+      -0.15,
+      0.36,
+      0.32
+     ],
+     "size": [
+      0.54,
+      0.78,
+      0.54
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Tub",
+     "group": "",
+     "centre": [
+      0.42,
+      0.13,
+      0.42
+     ],
+     "size": [
+      0.72,
+      0.32,
+      0.72
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Sacks",
+     "group": "",
+     "centre": [
+      -1.0,
+      0.18,
+      0.9
+     ],
+     "size": [
+      0.64,
+      0.36,
+      0.48
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Barrel_0_Nav",
+     "group": "",
+     "centre": [
+      -0.75,
+      0.38,
+      0.34
+     ],
+     "size": [
+      0.73,
+      1.2,
+      0.73
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Barrel_1_Nav",
+     "group": "",
+     "centre": [
+      -0.15,
+      0.36,
+      0.32
+     ],
+     "size": [
+      0.69,
+      1.2,
+      0.69
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Tub_Nav",
+     "group": "",
+     "centre": [
+      0.42,
+      0.13,
+      0.42
+     ],
+     "size": [
+      0.87,
+      1.2,
+      0.87
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Sacks_Nav",
+     "group": "",
+     "centre": [
+      -1.0,
+      0.18,
+      0.9
+     ],
+     "size": [
+      0.79,
+      1.2,
+      0.63
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "LimeCorner_Goods",
+     "part": "Goods",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "LimeCorner_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "LimeCorner_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "DropZone",
+   "position": [
+    24.7,
+    -0.005,
+    -19.8
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Blocks_0",
+     "group": "",
+     "centre": [
+      2.9,
+      0.412,
+      1.3
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Blocks_1",
+     "group": "",
+     "centre": [
+      3.9,
+      0.2476,
+      1.0
+     ],
+     "size": [
+      0.9,
+      0.4,
+      0.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Blocks_2",
+     "group": "",
+     "centre": [
+      3.2,
+      0.3514,
+      2.3
+     ],
+     "size": [
+      0.9,
+      0.4,
+      0.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cracked",
+     "group": "",
+     "centre": [
+      -1.9,
+      0.3429,
+      0.625
+     ],
+     "size": [
+      1.0,
+      0.4,
+      0.65
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_0",
+     "group": "",
+     "centre": [
+      -2.6,
+      0.475,
+      2.4
+     ],
+     "size": [
+      0.12,
+      0.95,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "group": "",
+     "centre": [
+      -1.0,
+      0.475,
+      2.75
+     ],
+     "size": [
+      0.12,
+      0.95,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "group": "",
+     "centre": [
+      0.7,
+      0.4983,
+      2.95
+     ],
+     "size": [
+      0.12,
+      0.95,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "group": "",
+     "centre": [
+      2.3,
+      0.8162,
+      3.0
+     ],
+     "size": [
+      0.12,
+      0.95,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Blocks_0_Nav",
+     "group": "",
+     "centre": [
+      2.9,
+      0.412,
+      1.3
+     ],
+     "size": [
+      1.05,
+      1.2,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Blocks_1_Nav",
+     "group": "",
+     "centre": [
+      3.9,
+      0.2476,
+      1.0
+     ],
+     "size": [
+      1.05,
+      1.2,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Blocks_2_Nav",
+     "group": "",
+     "centre": [
+      3.2,
+      0.3514,
+      2.3
+     ],
+     "size": [
+      1.05,
+      1.2,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cracked_Nav",
+     "group": "",
+     "centre": [
+      -1.9,
+      0.3429,
+      0.625
+     ],
+     "size": [
+      1.15,
+      1.2,
+      0.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Line_Nav",
+     "group": "",
+     "centre": [
+      -0.15,
+      0.6,
+      2.75
+     ],
+     "size": [
+      4.9,
+      1.2,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      -7.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "DropZone_Timber",
+     "part": "Timber",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "DropZone_Stone",
+     "part": "Stone",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "DropZone_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "RockProps",
+   "position": [
+    29.0,
+    -0.005,
+    -26.1
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "RockProps_Scenery",
+     "part": "Scenery",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Ladder",
+   "position": [
+    23.1,
+    0.7087,
+    -20.9
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "Ladder_Scenery",
+     "part": "Scenery",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Cliff_Gully",
+   "position": [
+    38.26,
+    5.03,
+    -32.39
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      -3.396,
+      -2.078,
+      -0.257
+     ],
+     "rotation": [
+      0.47808,
+      0.73484,
+      0.45862,
+      -0.14531
+     ],
+     "scale": [
+      1.139,
+      0.962,
+      1.139
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      -2.304,
+      -1.87,
+      -1.186
+     ],
+     "rotation": [
+      0.3773,
+      0.59886,
+      0.44789,
+      0.54627
+     ],
+     "scale": [
+      0.992,
+      0.835,
+      0.992
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -2.259,
+      0.283,
+      -2.326
+     ],
+     "rotation": [
+      0.22387,
+      0.72059,
+      0.57683,
+      0.3129
+     ],
+     "scale": [
+      1.16,
+      1.058,
+      1.16
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -2.239,
+      2.734,
+      -2.845
+     ],
+     "rotation": [
+      0.65803,
+      -0.07749,
+      -0.04204,
+      0.74781
+     ],
+     "scale": [
+      1.297,
+      1.205,
+      1.297
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -2.236,
+      3.383,
+      -2.914
+     ],
+     "rotation": [
+      -0.01701,
+      0.78064,
+      0.62467,
+      0.00955
+     ],
+     "scale": [
+      1.126,
+      0.951,
+      1.126
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -1.637,
+      -2.344,
+      1.198
+     ],
+     "rotation": [
+      0.03215,
+      0.17196,
+      0.47646,
+      0.86162
+     ],
+     "scale": [
+      1.226,
+      1.029,
+      1.226
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      -0.08,
+      -0.09,
+      0.777
+     ],
+     "rotation": [
+      -0.36046,
+      0.84703,
+      0.24947,
+      0.30062
+     ],
+     "scale": [
+      1.083,
+      0.921,
+      1.083
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      1.469,
+      1.748,
+      0.357
+     ],
+     "rotation": [
+      -0.10021,
+      0.38777,
+      0.49247,
+      0.7727
+     ],
+     "scale": [
+      1.062,
+      0.913,
+      1.062
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      0.312,
+      0.965,
+      -1.43
+     ],
+     "rotation": [
+      0.42984,
+      0.35678,
+      0.33606,
+      0.75829
+     ],
+     "scale": [
+      1.255,
+      1.073,
+      1.255
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      0.733,
+      3.032,
+      -3.277
+     ],
+     "rotation": [
+      0.28802,
+      0.59958,
+      0.49983,
+      0.55473
+     ],
+     "scale": [
+      1.228,
+      1.059,
+      1.228
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      0.761,
+      3.406,
+      -3.402
+     ],
+     "rotation": [
+      -0.34935,
+      0.73696,
+      0.35276,
+      -0.4587
+     ],
+     "scale": [
+      0.983,
+      0.848,
+      0.983
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      0.814,
+      -3.622,
+      4.942
+     ],
+     "rotation": [
+      0.33422,
+      0.70495,
+      0.39701,
+      0.48346
+     ],
+     "scale": [
+      0.984,
+      0.804,
+      0.984
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      0.728,
+      -1.166,
+      4.065
+     ],
+     "rotation": [
+      0.38171,
+      -0.54886,
+      -0.41256,
+      0.61875
+     ],
+     "scale": [
+      1.121,
+      0.939,
+      1.121
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      3.603,
+      -3.669,
+      2.402
+     ],
+     "rotation": [
+      0.11108,
+      -0.26759,
+      -0.6061,
+      0.74074
+     ],
+     "scale": [
+      1.158,
+      0.938,
+      1.158
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      3.107,
+      -1.437,
+      2.113
+     ],
+     "rotation": [
+      0.55526,
+      0.35186,
+      -0.34706,
+      0.6689
+     ],
+     "scale": [
+      1.14,
+      1.001,
+      1.14
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      2.571,
+      0.728,
+      1.8
+     ],
+     "rotation": [
+      0.21112,
+      -0.1503,
+      -0.62191,
+      0.73897
+     ],
+     "scale": [
+      1.17,
+      1.021,
+      1.17
+     ]
+    }
+   ],
+   "meshes": []
+  },
+  {
+   "name": "Cliff_Promontory",
+   "position": [
+    24.66,
+    4.81,
+    -25.73
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      -4.276,
+      1.01,
+      -2.781
+     ],
+     "rotation": [
+      0.419,
+      -0.3603,
+      0.36664,
+      0.74847
+     ],
+     "scale": [
+      1.116,
+      1.041,
+      1.116
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -2.709,
+      2.802,
+      -3.449
+     ],
+     "rotation": [
+      -0.41514,
+      0.84115,
+      0.29456,
+      0.18264
+     ],
+     "scale": [
+      1.063,
+      0.899,
+      1.063
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -4.242,
+      -1.399,
+      -0.394
+     ],
+     "rotation": [
+      -0.33409,
+      0.52579,
+      0.44927,
+      0.64037
+     ],
+     "scale": [
+      1.292,
+      1.106,
+      1.292
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      -3.316,
+      0.714,
+      -0.438
+     ],
+     "rotation": [
+      0.37809,
+      -0.6082,
+      0.34316,
+      0.60777
+     ],
+     "scale": [
+      1.041,
+      0.852,
+      1.041
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -2.141,
+      2.652,
+      -0.495
+     ],
+     "rotation": [
+      0.21912,
+      -0.28894,
+      0.51305,
+      0.778
+     ],
+     "scale": [
+      1.15,
+      1.043,
+      1.15
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      -2.532,
+      -2.944,
+      2.389
+     ],
+     "rotation": [
+      -0.5526,
+      0.73265,
+      0.37732,
+      -0.12443
+     ],
+     "scale": [
+      0.981,
+      0.87,
+      0.981
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -2.066,
+      -0.895,
+      1.939
+     ],
+     "rotation": [
+      -0.29566,
+      0.74701,
+      0.54621,
+      0.2371
+     ],
+     "scale": [
+      0.97,
+      0.794,
+      0.97
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -1.922,
+      1.53,
+      1.801
+     ],
+     "rotation": [
+      -0.59832,
+      0.69186,
+      0.17311,
+      -0.36521
+     ],
+     "scale": [
+      1.071,
+      0.905,
+      1.071
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      -1.759,
+      2.425,
+      1.643
+     ],
+     "rotation": [
+      -0.38403,
+      0.72946,
+      0.54796,
+      0.14194
+     ],
+     "scale": [
+      0.99,
+      0.867,
+      0.99
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      1.056,
+      -4.166,
+      3.649
+     ],
+     "rotation": [
+      -0.14573,
+      0.63521,
+      0.64684,
+      -0.39607
+     ],
+     "scale": [
+      1.023,
+      0.953,
+      1.023
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      0.729,
+      -1.913,
+      2.711
+     ],
+     "rotation": [
+      0.36568,
+      0.75839,
+      0.47929,
+      0.24779
+     ],
+     "scale": [
+      1.161,
+      1.027,
+      1.161
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      0.707,
+      0.343,
+      2.648
+     ],
+     "rotation": [
+      -0.21101,
+      0.58854,
+      0.63499,
+      -0.45374
+     ],
+     "scale": [
+      1.139,
+      1.046,
+      1.139
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      0.597,
+      2.875,
+      2.335
+     ],
+     "rotation": [
+      0.65271,
+      0.08451,
+      -0.14731,
+      0.73832
+     ],
+     "scale": [
+      1.158,
+      0.96,
+      1.158
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      2.223,
+      0.25,
+      -3.648
+     ],
+     "rotation": [
+      0.57636,
+      -0.05661,
+      0.04128,
+      0.81419
+     ],
+     "scale": [
+      1.104,
+      0.893,
+      1.104
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      2.294,
+      2.606,
+      -4.144
+     ],
+     "rotation": [
+      0.60476,
+      0.05761,
+      0.13163,
+      0.78334
+     ],
+     "scale": [
+      1.016,
+      0.852,
+      1.016
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      2.869,
+      -4.09,
+      -2.0
+     ],
+     "rotation": [
+      0.60315,
+      0.75915,
+      0.12905,
+      -0.20794
+     ],
+     "scale": [
+      0.982,
+      0.796,
+      0.982
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      2.259,
+      -2.016,
+      -1.965
+     ],
+     "rotation": [
+      0.596,
+      0.65652,
+      0.28661,
+      -0.36278
+     ],
+     "scale": [
+      0.981,
+      0.927,
+      0.981
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      2.023,
+      0.491,
+      -1.952
+     ],
+     "rotation": [
+      -0.43347,
+      -0.51723,
+      -0.44205,
+      0.5909
+     ],
+     "scale": [
+      1.055,
+      0.92,
+      1.055
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      2.115,
+      2.327,
+      -1.957
+     ],
+     "rotation": [
+      0.60043,
+      0.73054,
+      0.18313,
+      -0.26883
+     ],
+     "scale": [
+      1.008,
+      0.85,
+      1.008
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      2.201,
+      -3.893,
+      1.027
+     ],
+     "rotation": [
+      0.63829,
+      0.71374,
+      0.2008,
+      -0.20699
+     ],
+     "scale": [
+      1.221,
+      1.024,
+      1.221
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      2.231,
+      -1.651,
+      1.028
+     ],
+     "rotation": [
+      -0.17598,
+      -0.21584,
+      -0.63748,
+      0.71838
+     ],
+     "scale": [
+      1.01,
+      0.919,
+      1.01
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      1.983,
+      0.257,
+      1.022
+     ],
+     "rotation": [
+      0.6691,
+      0.74278,
+      -0.00603,
+      0.02343
+     ],
+     "scale": [
+      1.297,
+      1.205,
+      1.297
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      1.771,
+      2.59,
+      1.017
+     ],
+     "rotation": [
+      0.52985,
+      0.64426,
+      -0.34003,
+      0.43425
+     ],
+     "scale": [
+      1.258,
+      1.012,
+      1.258
+     ]
+    }
+   ],
+   "meshes": []
+  },
+  {
+   "name": "Cliff_Rim",
+   "position": [
+    31.46,
+    5.63,
+    -30.91
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -4.365,
+      1.786,
+      0.042
+     ],
+     "rotation": [
+      0.24543,
+      0.6785,
+      0.54146,
+      0.43154
+     ],
+     "scale": [
+      1.23,
+      1.075,
+      1.23
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -1.319,
+      -4.866,
+      2.452
+     ],
+     "rotation": [
+      0.59057,
+      -0.04874,
+      -0.10357,
+      0.79883
+     ],
+     "scale": [
+      1.021,
+      0.949,
+      1.021
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      -1.402,
+      -2.481,
+      1.722
+     ],
+     "rotation": [
+      0.33984,
+      0.69321,
+      0.54131,
+      0.3331
+     ],
+     "scale": [
+      1.169,
+      1.026,
+      1.169
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -1.44,
+      -0.522,
+      1.388
+     ],
+     "rotation": [
+      0.18052,
+      0.75748,
+      0.61317,
+      0.13286
+     ],
+     "scale": [
+      0.986,
+      0.932,
+      0.986
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      -1.5,
+      1.516,
+      0.857
+     ],
+     "rotation": [
+      -0.27003,
+      0.65351,
+      0.58604,
+      -0.39569
+     ],
+     "scale": [
+      0.984,
+      0.933,
+      0.984
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -1.568,
+      3.485,
+      0.252
+     ],
+     "rotation": [
+      0.39634,
+      -0.53461,
+      -0.44102,
+      0.60217
+     ],
+     "scale": [
+      1.136,
+      1.075,
+      1.136
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      1.702,
+      -4.134,
+      1.158
+     ],
+     "rotation": [
+      0.25965,
+      -0.39688,
+      -0.57301,
+      0.66837
+     ],
+     "scale": [
+      1.135,
+      1.034,
+      1.135
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      1.202,
+      -2.132,
+      0.442
+     ],
+     "rotation": [
+      0.10093,
+      -0.55118,
+      -0.63542,
+      0.53127
+     ],
+     "scale": [
+      1.193,
+      1.093,
+      1.193
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      1.073,
+      -0.227,
+      0.258
+     ],
+     "rotation": [
+      0.64317,
+      0.29423,
+      -0.13599,
+      0.69374
+     ],
+     "scale": [
+      1.124,
+      0.988,
+      1.124
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      0.719,
+      1.65,
+      -0.249
+     ],
+     "rotation": [
+      0.62456,
+      0.19501,
+      -0.22493,
+      0.72201
+     ],
+     "scale": [
+      1.188,
+      0.98,
+      1.188
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      0.345,
+      3.142,
+      -0.785
+     ],
+     "rotation": [
+      0.19462,
+      -0.46754,
+      -0.6036,
+      0.61579
+     ],
+     "scale": [
+      1.193,
+      1.037,
+      1.193
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      2.637,
+      -0.77,
+      -2.228
+     ],
+     "rotation": [
+      0.54617,
+      0.28792,
+      -0.37841,
+      0.68964
+     ],
+     "scale": [
+      1.05,
+      0.849,
+      1.05
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      2.293,
+      1.683,
+      -2.448
+     ],
+     "rotation": [
+      0.56268,
+      0.49986,
+      -0.19292,
+      0.62953
+     ],
+     "scale": [
+      1.214,
+      1.062,
+      1.214
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      1.65,
+      1.932,
+      -2.86
+     ],
+     "rotation": [
+      0.31543,
+      -0.05117,
+      -0.57527,
+      0.75296
+     ],
+     "scale": [
+      1.126,
+      0.96,
+      1.126
+     ]
+    }
+   ],
+   "meshes": []
+  },
+  {
+   "name": "Cliff_Scree",
+   "position": [
+    32.75,
+    1.96,
+    -27.64
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "rocks": [
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      -3.15,
+      -1.477,
+      4.04
+     ],
+     "rotation": [
+      -0.02551,
+      0.34197,
+      0.00617,
+      0.93934
+     ],
+     "scale": [
+      0.7,
+      0.7,
+      0.7
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      -1.25,
+      -1.135,
+      0.64
+     ],
+     "rotation": [
+      -0.07734,
+      0.81747,
+      -0.02578,
+      0.57017
+     ],
+     "scale": [
+      0.75,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      0.25,
+      -1.144,
+      0.04
+     ],
+     "rotation": [
+      0.01524,
+      0.9815,
+      0.08068,
+      -0.17298
+     ],
+     "scale": [
+      0.6,
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      3.65,
+      -0.201,
+      -0.36
+     ],
+     "rotation": [
+      0.02547,
+      -0.49959,
+      0.02048,
+      0.86564
+     ],
+     "scale": [
+      0.65,
+      0.65,
+      0.65
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      2.75,
+      -0.277,
+      -2.36
+     ],
+     "rotation": [
+      -0.07971,
+      0.17286,
+      0.01668,
+      0.98157
+     ],
+     "scale": [
+      0.7,
+      0.7,
+      0.7
+     ]
+    },
+    {
+     "kit": "SM_Rock_07",
+     "position": [
+      4.25,
+      1.512,
+      -3.86
+     ],
+     "rotation": [
+      -0.02227,
+      0.96543,
+      -0.01891,
+      0.25903
+     ],
+     "scale": [
+      0.7,
+      0.7,
+      0.7
+     ]
+    },
+    {
+     "kit": "SM_Rock_09",
+     "position": [
+      5.85,
+      3.243,
+      -2.56
+     ],
+     "rotation": [
+      0.03019,
+      -0.81891,
+      -0.00913,
+      0.57305
+     ],
+     "scale": [
+      0.6,
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "kit": "SM_Rock_08",
+     "position": [
+      -12.35,
+      -0.515,
+      4.44
+     ],
+     "rotation": [
+      -0.06593,
+      0.57293,
+      -0.05598,
+      0.81503
+     ],
+     "scale": [
+      0.6,
+      0.6,
+      0.6
+     ]
+    }
+   ],
+   "meshes": []
+  }
+ ],
+ "anchors": {
+  "stage": [
+   22.2,
+   26.7,
+   -29.6,
+   -24.1,
+   9.26
+  ],
+  "craneTop": [
+   15.71
+  ],
+  "jibTip": [
+   24.7,
+   15.56,
+   -19.8
+  ],
+  "wallHoist": [
+   35.864,
+   17.5,
+   -33.724
+  ],
+  "railFrom": [
+   13.979,
+   -27.31
+  ],
+  "railTo": [
+   18.311,
+   -30.379
+  ],
+  "cairnTop": [
+   1.26
+  ],
+  "leanToHead": [
+   1.88
+  ],
+  "dropZone": [
+   24.7,
+   -19.8
+  ],
+  "path": [
+   [
+    22.0,
+    -21.0
+   ],
+   [
+    17.5,
+    -23.6
+   ],
+   [
+    13.0,
+    -26.3
+   ],
+   [
+    12.6,
+    -27.2
+   ],
+   [
+    13.4,
+    -28.3
+   ],
+   [
+    16.6,
+    -30.5
+   ],
+   [
+    19.9,
+    -32.7
+   ],
+   [
+    22.5,
+    -33.8
+   ],
+   [
+    23.0,
+    -33.8
+   ],
+   [
+    23.9,
+    -31.8
+   ],
+   [
+    24.2,
+    -30.3
+   ]
+  ],
+  "parapetTop": [
+   16.3
+  ]
+ }
+}

@@ -27,6 +27,11 @@ file and hand-edit rules: `Editor/World/CLAUDE.md` → Camp ground. Captures of 
 **As built, differs from the artworks:** no ruts or ash rings (added by the decals pass below); the worn paths are darker
 earth, not wetter; the alphamap is 1 m per texel, so path edges are soft.
 
+**Fort foot, 2026-12-15** (`spec-area-1-fort-side-entrance`): a new zone `fort-foot` under the fort's north cliff
+(grass, three trodden path lines, stony drop zone, gully and postern threshold, a seep, litter at the cliff foot,
+boot prints on the path, sledge ruts to the drop zone). Since this pass the stone and pebble caps are reached
+camp-wide. Details: `FORT_SIDE_ENTRANCE_CONCEPTS.md` → As built.
+
 **Grass tufts, 2026-12-02** (`spec-area-1-camp-ground-follow-ups`): from high up (G6) the bank's clumps read as planted
 rows, evenly spaced and of one size. The meadow now gathers into tufts with bare gaps (a ~2 m noise), and clump sizes
 vary more, with the bank's clump count kept (about 1,260 in the zones). In `built/`: `G5` / `G6 … built.png` after,

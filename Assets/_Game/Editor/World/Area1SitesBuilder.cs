@@ -627,7 +627,8 @@ namespace Game.Editor.World
             Area1Stoneworks.BuildLodge(Area1BlockoutBuilder.Position(features[STONE_LODGE_FEATURE]), terrain, timber, stone, stoneworks);
             Area1Stoneworks.BuildMasonsRow(Area1BlockoutBuilder.Position(features[MASONS_ROW_FEATURE]), terrain, timber, stone, stoneworks);
             Area1Stoneworks.BuildTallyPost(Area1BlockoutBuilder.Position(features[TALLY_POST_FEATURE]), terrain, timber, stone, stoneworks);
-            Area1Stoneworks.BuildHoists(Area1BlockoutBuilder.Points(fortHoist), terrain, timber, stone, stoneworks);
+            // The cranes belong to the generated fort side entrance (hand-owned, FortSideEntranceBuilder) once its prefab exists.
+            if (!FortSideEntranceBuilder.Stands) Area1Stoneworks.BuildHoists(Area1BlockoutBuilder.Points(fortHoist), terrain, timber, stone, stoneworks);
             Area1Stoneworks.BuildOxPen(Area1BlockoutBuilder.Position(features[OX_PEN_FEATURE]), (float)features[OX_PEN_FEATURE]["yaw"], terrain, timber, stone, stoneworks);
             Area1Stoneworks.BuildRubble(Area1BlockoutBuilder.Position(features[RUBBLE_TIP_FEATURE]), terrain, stone, stoneworks);
             // The gang house root is the generated prefab (GangHouseBuilder), which brings its own deck and pier: the dock

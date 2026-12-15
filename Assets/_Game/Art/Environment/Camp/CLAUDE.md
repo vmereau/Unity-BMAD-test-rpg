@@ -27,6 +27,9 @@
 > Stone for it is generated (`Art/Environment/Fort/Source~/make_fort_textures.py`): the CastleOfEternalMists
 > `T_Brick_*` textures are atlases, not tileable, and on a long wall any tone wider than a stone or two in a tiling
 > texture shows as a repeating pattern.
+> The cliff under the fort's north wall, the cranes and the foot path to the postern (captures, prompts, build
+> brief, as built): `FORT_SIDE_ENTRANCE_CONCEPTS.md`; its model, rock plan and prefab pipeline:
+> `Prefabs/World/FortSideEntrance/CLAUDE.md`.
 
 ---
 
