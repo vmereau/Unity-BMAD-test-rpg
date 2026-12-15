@@ -16,5 +16,5 @@ Session of 2026-12-14 (16:58–17:05, StartingTown, arrival sequence to The Ward
 | [10](010-menu-clicks-trigger-attack-attempts.md) | bug | combat | Clicks in open menus reach the attack input | done |
 | [10-2](010-2-drop-esc-cap-from-cancel-buttons.md) | improvement | ui | Drop the Esc key cap from the confirm dialog's Cancel button | done |
 | [11](011-recorder-menuopen-false-with-tab-open.md) | bug | editor | Playtest recorder writes menuOpen false while a Game Menu tab is open | done |
-| [11-2](011-2-camera-too-close-to-walls-indoors.md) | improvement | player | Third-person camera hugs the walls in confined interiors | open |
+| [11-2](011-2-camera-too-close-to-walls-indoors.md) | improvement | player | Third-person camera hugs the walls in confined interiors | done |
 | [12](012-sourcesans-missing-ellipsis-glyph.md) | bug | ui | SourceSans3-Regular SDF has no ellipsis glyph | done |
