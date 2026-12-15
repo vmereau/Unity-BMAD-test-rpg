@@ -45,14 +45,6 @@ namespace Tests.EditMode
                 Assert.AreEqual(npc.name.Contains("Sandbox"), npc.Voice == null, npc.name);
         }
 
-        [Test]
-        public void OnlyNamelessNpcs_KeepTheirPoolVoice()
-        {
-            string[] permanent = All<NPCEntity>("Assets/_Game/Data/NPCs").Where(n => n.Voice != null && !n.VoiceIsTemporary)
-                .Select(n => n.name).OrderBy(n => n).ToArray();
-            CollectionAssert.AreEqual(new[] { "NPC_Bandit", "NPC_CompanyGuard_ArrivalLeft", "NPC_CompanyGuard_ArrivalRight" }, permanent);
-        }
-
         [TestCase("Barks_TheftAlert", 0, BarkDelivery.Shout)]
         [TestCase("Barks_SneakWarning", 0, BarkDelivery.Plain)]
         [TestCase("Barks_SneakWarning", 2, BarkDelivery.Threat)]

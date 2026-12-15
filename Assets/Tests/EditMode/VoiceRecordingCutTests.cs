@@ -112,14 +112,14 @@ namespace Tests.EditMode
             Assert.AreEqual(0.70f, Seconds(takes[0]), 0.1f);
         }
 
-        /// <summary>The real pool script, with one, two or three lines in a row left out by the voice: no other line may lose,
+        /// <summary>A real script, with one, two or three lines in a row left out by the voice: no other line may lose,
         /// gain or misplace a word.</summary>
         [TestCase(1)]
         [TestCase(2)]
         [TestCase(3)]
         public void RealScript_WithLinesSkipped_KeepsEveryOtherLineWhole(int skipped)
         {
-            NpcVoiceSO voice = VoiceLineCatalog.AllVoices().First(v => v.CastFor == null);
+            NpcVoiceSO voice = VoiceLineCatalog.AllVoices().First();
             string[] all = VoiceLineCatalog.Load().NeededLines(voice).Select(l => l.Text).ToArray();
             const int AROUND = 4; // neighbours are enough, and the whole script each time would be slow
             for (int skip = 0; skip + skipped <= all.Length; skip++)

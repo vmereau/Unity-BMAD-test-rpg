@@ -13,7 +13,8 @@ namespace Game.Dialogue
         public DialogueNode nextNode;
 
         [Header("Voice (spec-npc-voice-system)")]
-        [Tooltip("The NPC says this line in its own voice. Only for lines shared by many NPCs; character topics stay silent for now.")]
+        [Tooltip("The NPC says this line in its own voice. For lines shared by many NPCs, and the topics of an NPC with its own voice " +
+                 "(Tools/Audio/NPC Voices then asks for them).")]
         [SerializeField] private bool _voiced;
         [Tooltip("How the line is said (used when voiced).")]
         [SerializeField] private BarkDelivery _delivery;

@@ -136,6 +136,13 @@ Loudness tolerance: a clip up to 0.5 dB under its target is not listed (not audi
 - EditMode: 3574 of 3577; the 3 failures are the known ones (`GoldLootTests` ×1, `LakeShoreTests` ×2).
 - Window: drawn and its actions run from code; not clicked through by hand. Clips were measured, not listened to.
 
+## Changed after delivery (2026-12-15, asked by the user)
+
+- A voice can be shared by several NPCs. `NPCEntity._voice` is the only link: `NpcVoiceSO._castFor` and "ready to switch" are
+  gone, and the window lists the NPCs of the selected voice. This replaces "voice cast for one NPC" in the rules above.
+- A voice needs the shared lines its NPCs can say + the own lines of those that keep it; every shared line while no NPC uses it.
+- `recognise.py` listens again to sound left without words (two lines of Hobb's recording had been skipped).
+
 ## Suggested Review Order
 
 **Entry point**

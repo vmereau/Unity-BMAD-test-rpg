@@ -67,15 +67,17 @@ Recording workflow and folders: `Art/Sounds/CLAUDE.md` → *NPC voices*.
 
 | Script | Purpose |
 |--------|---------|
-| `NpcVoicesWindow` | `Tools/Audio/NPC Voices`: state of every line, write the script, import the recording, Keep / Record again. |
-| `VoiceLineCatalog` | Which lines a voice needs. Shared = `Data/NPCs/Barks/` + voiced nodes of `Data/NPCs/Shared/`; a set or voiced node in an NPC's folder belongs to the NPCs of that folder. Pool voice = shared + own lines of the NPCs that keep it; voice with `_castFor` = that NPC's own lines + the shared ones it doesn't replace. Borrowers' own lines are never requested. `SharedBarks` mirrors the call sites of `EntityBrain`: **a new `BarkKind` needs a line there.** |
-| `VoiceReport` | Ok / Review / Missing / Outdated per line, orphans, clips not requested, borrowers and their own lines, ready to switch. Must agree with `NpcVoiceSO.Find` (tested). MCP: `VoiceReport.Everything()`. |
+| `NpcVoicesWindow` | `Tools/Audio/NPC Voices`: the NPCs using the voice (click = select), state of every line, write the script, import the recording, Keep / Record again. |
+| `VoiceLineCatalog` | Which lines a voice needs. Shared = `Data/NPCs/Barks/` + voiced nodes of `Data/NPCs/Shared/`; a set or voiced node in an NPC's folder belongs to the NPCs of that folder. The only link is `NPCEntity._voice`: any number of NPCs per voice. A voice needs the shared lines at least one of its NPCs can say (not replaced by an own set; a brush-off only from its own factions; member-defend lines only with someone to defend) + the own lines of the NPCs that keep it; those of an NPC with `_voiceIsTemporary` are never requested. No NPC yet = every shared line. `SharedBarks` mirrors the call sites of `EntityBrain`: **a new `BarkKind` needs a line there.** |
+| `VoiceReport` | Ok / Review / Missing / Outdated per line, orphans, clips no NPC of the voice says, its NPCs and how far their own lines are. Must agree with `NpcVoiceSO.Find` (tested). MCP: `VoiceReport.Everything()`. |
 | `VoiceScript`, `VoiceRecordingImporter` | Script with the acting tags; recording → clips + `VoiceRecording` data in the voice asset. Refuses a recording without a plan. The script keeps the voice's origin and the plan of each recording; `WhyNotStored` = which takes never replace another. |
 | `VoiceWordAligner`, `VoiceCutter` (pure) | Script ↔ heard words (starting a line costs a little, or a skipped line takes a word it shares with its neighbour); cut at the quiet around the words, trim, one gain per clip to the loudness of its delivery. `VoiceRecordingCutTests`. |
 | `VoiceReleaseCheck` | Build preprocessor: a non-Development build fails while any clip isn't `VoicePlan.Paid`. Menu `Tools/Audio/Check Voices For Release`. |
 | `VoicesListFile` | Generates `Art/Sounds/voices/VOICES.md`. `VoiceReportTests` fails when it is out of date (an NPC changed voice): press **Update VOICES.md**. |
 
-`Tools/Voices/recognise.py` finds the words with the playtest environment (`Tools/Playtest/.venv`). An import run through MCP
+`Tools/Voices/recognise.py` finds the words with the playtest environment (`Tools/Playtest/.venv`); it listens
+again to sound left without words (the model skips lines on the edges of its 30 s windows). A line "not recognised" beside
+"sound in no line" is usually there: check it before recording it again. An import run through MCP
 can outlive the tool's reply: read the console, don't start it again.
 
 ## Rules

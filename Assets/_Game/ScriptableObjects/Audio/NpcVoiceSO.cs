@@ -76,19 +76,16 @@ namespace Game.Audio
     }
 
     /// <summary>
-    /// One voice (spec-npc-voice-system): the clips recorded with it, tied to a line, never to a list position. Assigned
-    /// by hand on <c>NPCEntity</c>. Assets in <c>Data/Audio/Voices/</c>, filled by <c>Tools/Audio/NPC Voices</c>.
+    /// One voice (spec-npc-voice-system): the clips recorded with it, tied to a line, never to a list position. Any
+    /// number of NPCs can use it: the link is <c>NPCEntity.Voice</c>, set by hand, and only there. Assets in <c>Data/Audio/Voices/</c>, filled by <c>Tools/Audio/NPC Voices</c>.
     /// </summary>
     [CreateAssetMenu(menuName = "Game/Audio/NPC Voice", fileName = "Voice_")]
     public class NpcVoiceSO : ScriptableObject
     {
         [SerializeField] private VoiceOrigin _origin = new();
-        [Tooltip("The one NPC this voice is recorded for. Empty = a pool voice, for nameless NPCs.")]
-        [SerializeField] private Game.NPC.NPCEntity _castFor;
         [SerializeField] private List<VoiceClip> _clips = new();
 
         public VoiceOrigin Origin => _origin;
-        public Game.NPC.NPCEntity CastFor => _castFor;
         public IReadOnlyList<VoiceClip> Clips => _clips;
 
         /// <summary>The clip of <paramref name="line"/>, usable only when the status is <see cref="VoiceClipStatus.Found"/>.</summary>

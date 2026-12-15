@@ -1,0 +1,1176 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88fca17a051b50c4cbfff85405ac9e17, type: 3}
+  m_Name: Voice_OldMale1_Finley
+  m_EditorClassIdentifier: Game::Game.Audio.NpcVoiceSO
+  _origin:
+    vendorVoice: Finley - Articulate Anchor
+    vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+    foundIn: Voice Library
+    model: eleven_v4
+    settings: stability 50, similarity 75, English
+  _clips:
+  - source: {fileID: 11400000, guid: 5f5779fa985546d42b163c8747cd18bc, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: b09b7036ed6251643a2c329a5ed29dac, type: 3}
+    recordedText: I'm with you!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5f5779fa985546d42b163c8747cd18bc, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: f6d8c1e2e98de294ca3702fa0d058854, type: 3}
+    recordedText: Hold on, I'm coming!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5f5779fa985546d42b163c8747cd18bc, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 5d792c8541efbdd4eb6e763ddb45faef, type: 3}
+    recordedText: You're not alone in this!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: a9325c13e116923429d66ccc668cd14c, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: fe997528c2eac4d439e192d0b3920648, type: 3}
+    recordedText: I thought better of you than this.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 0,5 dB quieter than its delivery should be
+      keptReview: 
+  - source: {fileID: 11400000, guid: a9325c13e116923429d66ccc668cd14c, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 8b77b80ac7584f44c8d6115c1ee66414, type: 3}
+    recordedText: Why did you make me do that?
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: a9325c13e116923429d66ccc668cd14c, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 988e641e531032c4f8064facbb197474, type: 3}
+    recordedText: Sleep it off, and think about what you did.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: d0d03148437593047a3be89fec9e968f, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: bed183aae049fe9478fb50b5f0a76c30, type: 3}
+    recordedText: Are you mad? It's me!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: d0d03148437593047a3be89fec9e968f, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 7a0cb2d11fe334a489700c47b03a630a, type: 3}
+    recordedText: Hey! I'm on your side!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: d0d03148437593047a3be89fec9e968f, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 2b011565a39ad634fadbf309f3902313, type: 3}
+    recordedText: Stop that! What's got into you?
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 0,7 dB quieter than its delivery should be
+      keptReview: 
+  - source: {fileID: 11400000, guid: 7ebb3f0755ff3154ea2504cc7e5e652b, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: a5645607a87bf7b4fa088ddf5e1c3fb4, type: 3}
+    recordedText: You! You're dead!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 7ebb3f0755ff3154ea2504cc7e5e652b, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 1d04a6f5ddb2b4d4a91a778d7b22ef1c, type: 3}
+    recordedText: Look what's come my way! This won't take long!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 7ebb3f0755ff3154ea2504cc7e5e652b, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 2d498b3e4b873aa429cc0c2c13e9de0f, type: 3}
+    recordedText: You've come to the wrong place, friend.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ca1aa327e86edf4f9c820bb0ac98d18, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: b6955a3025d09934197ee53074dbe777, type: 3}
+    recordedText: That's it? You're poorer than a quarry rat.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ca1aa327e86edf4f9c820bb0ac98d18, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: f16fab4857ae1df4ea1f11e0e7b10724, type: 3}
+    recordedText: All that trouble for this? Pathetic.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ca1aa327e86edf4f9c820bb0ac98d18, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 93768fb37bdc8c54abde8bd9b0f74001, type: 3}
+    recordedText: Light pockets, empty head.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 1ca1aa327e86edf4f9c820bb0ac98d18, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 6a98a153caf02354d8a3ae01b2d99c7d, type: 3}
+    recordedText: Hardly worth the bruises, that.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 93211b7e511405b4f949b5903205c6c4, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 5ca657a1b6d1c68448330bc9a600bdbd, type: 3}
+    recordedText: Let's see what you've got on you.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 93211b7e511405b4f949b5903205c6c4, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: ef794370be08f054897392899b55efb6, type: 3}
+    recordedText: You won't mind if I help myself.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 93211b7e511405b4f949b5903205c6c4, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 505f91cf1f92cde4e8c59ed3235a333e, type: 3}
+    recordedText: Stay down. Your purse is mine now.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 93211b7e511405b4f949b5903205c6c4, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: b3aa6a7da948daa4997a13f290bbb840, type: 3}
+    recordedText: Don't mind me, just collecting my winnings.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 2f1589398f412d644ae9b2a578c11d89, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 617a43fcb0285ff44aa6c0fbced3ed7f, type: 3}
+    recordedText: That'll come in handy. Very kind of you.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 2f1589398f412d644ae9b2a578c11d89, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: b622e275e1083c245b129522db5918fd, type: 3}
+    recordedText: Not a bad purse at all. Pleasure doing business.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 2f1589398f412d644ae9b2a578c11d89, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: f2f8e3ea07134d44aa1c96d9ded3135e, type: 3}
+    recordedText: That'll buy a few rounds. Cheers, friend.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 02a3556d36359434faef7e45e9b5f0ae, type: 3}
+    recordedText: Thief! Keep your fingers to yourself!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 6061df926c12285408732e6279770993, type: 3}
+    recordedText: Hey! Find anything you like in there?
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: f225ee914a9f1264d9564701c36f73eb, type: 3}
+    recordedText: Did you think I wouldn't feel that?
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 5
+    clip: {fileID: 8300000, guid: aec8aff3b0f09d24ba4f9f1483322075, type: 3}
+    recordedText: You'll lose that hand for this.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b2f50313ad0f1cf468c55805e8450099, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 6cbf43286c40b504ab48828fcdd10400, type: 3}
+    recordedText: What are you creeping about for?
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b2f50313ad0f1cf468c55805e8450099, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 925a4db6ba524df4b8ab8a4e90ee721f, type: 3}
+    recordedText: You can stand up, you know. I can see you.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b2f50313ad0f1cf468c55805e8450099, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: e8b5298fd48123a439fa0d898a3885ac, type: 3}
+    recordedText: I've got my eye on you.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 61bed8b396de8604e935438049584205, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 6f2f30f1c3c044a4caa6709b7b00b995, type: 3}
+    recordedText: Thief!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 61bed8b396de8604e935438049584205, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 5ca9db3872aed4e49b4e55fe9267928b, type: 3}
+    recordedText: Hey! I saw that!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 61bed8b396de8604e935438049584205, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: ae030b143cca81845b42419f88fed4c8, type: 3}
+    recordedText: Stop right there!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 9a9fc741d81a3f84988be10284f6b571, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: edecac89738504a4dad091cb01425942, type: 3}
+    recordedText: I saw you with your hands in there. Don't bother denying it.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 9a9fc741d81a3f84988be10284f6b571, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: f2efad64fb5493349a18fae8dde6e44d, type: 3}
+    recordedText: That wasn't yours to go through, and you know it.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 9a9fc741d81a3f84988be10284f6b571, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 47f315a4a24336b4ab2954c2ef4323aa, type: 3}
+    recordedText: Keep your hands out of what isn't yours.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: e57344993bef6694b8e9d374469da4da, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 430d9923eebef7b4482f4be3c3e05f18, type: 3}
+    recordedText: You took that right in front of me. That was stupid.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: e57344993bef6694b8e9d374469da4da, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 4918db3883145da49a3d7d631425db22, type: 3}
+    recordedText: Did you think nobody was looking?
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: e57344993bef6694b8e9d374469da4da, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 313677be2be7d50449ea457558ec41b3, type: 3}
+    recordedText: Light fingers, have you? Not around here.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5e5434062eb4b084582f0c5154c152e1, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: a2301eda833c17a498387ba300a667b4, type: 3}
+    recordedText: You! Get out!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5e5434062eb4b084582f0c5154c152e1, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 96acac46893017746980c84451e30875, type: 3}
+    recordedText: Who let you in here?!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 5e5434062eb4b084582f0c5154c152e1, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: f57217762d4b9a847b206845c8c59cce, type: 3}
+    recordedText: Hey! You can't be in here!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 60451f7330a348859c80b81e28fd48d1, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 9cf5a71d7cabf7743aa0edb4bfd96e16, type: 3}
+    recordedText: That's it, off you go!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 60451f7330a348859c80b81e28fd48d1, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: b94b7a6ac35fca142bd3def3d81b8c41, type: 3}
+    recordedText: Keep going, and don't come back!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 60451f7330a348859c80b81e28fd48d1, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: e01849bb524cab54a8f646d00ec3b7a4, type: 3}
+    recordedText: And stay out!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 60451f7330a348859c80b81e28fd48d1, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 8d87ccf8276fbbd4a97980e226ee4362, type: 3}
+    recordedText: Don't let me catch you in there again!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: f94fbbc89ba144efb8d551ce915a9fb0, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 853e057669ebda941b500515b056c866, type: 3}
+    recordedText: I warned you!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: f94fbbc89ba144efb8d551ce915a9fb0, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 374e2a53a8d10354e9280c6dce6eddcf, type: 3}
+    recordedText: You were told to stay out!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: f94fbbc89ba144efb8d551ce915a9fb0, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: a051af4585355004e9166f783a35fbd6, type: 3}
+    recordedText: Back again? You'll pay for it this time!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 72d1f13918da4424d9cc3663de14de4d, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 24725508bfa9ccd44825dcefd8bddf59, type: 3}
+    recordedText: You've no business here, and you know that. Out.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 72d1f13918da4424d9cc3663de14de4d, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 4f7c207bc2baf504e827867e6169e5b5, type: 3}
+    recordedText: This place is off-limits. I'm telling you once.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 72d1f13918da4424d9cc3663de14de4d, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 5c7e58670285d2949894a010f821e188, type: 3}
+    recordedText: Come back here and you'll be sorry for it.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: b5967566fcd91f04ea0f285ff86785f0, type: 3}
+    recordedText: Keep walking. I'm right behind you.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 69ce19e9415a2b54694eb57f309e8bc1, type: 3}
+    recordedText: Go on, out. I'll see you off myself.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: dc0cf77f925f9a34b93280a7045c2d49, type: 3}
+    recordedText: I'm not going anywhere until you do.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 4abb6c854e2371e4a83a9430ca6e3f97, type: 3}
+    recordedText: Out the way you came, and don't dawdle.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 507b379972a6415584ca503d7899fac9, type: 2}
+    lineId: 5
+    clip: {fileID: 8300000, guid: 3be7cd637a641124794c6c9128c8304f, type: 3}
+    recordedText: Not one step further in. Turn round.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 88b34fe97d8abc7489dfa965de45bf4d, type: 3}
+    recordedText: Do you have to stomp about like that? Some of us have work to get up for.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: 533d729046e52cb40aa6d53f605222d9, type: 3}
+    recordedText: I was asleep, you know. Was, mind you.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 643a5ada5e78ab6409a3f1b60b1287d6, type: 3}
+    recordedText: Walk softer, will you? I've a shift ahead of me and you've just cost me an hour's sleep.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: f241a00db1012334caaf7f7fd7a8e524, type: 3}
+    recordedText: What is it? Nothing? Then let a man sleep.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fdd6d4a1af169f0498a00211e369acec, type: 2}
+    lineId: 5
+    clip: {fileID: 8300000, guid: 5d4b10050b9356949a90c5d402c8eea0, type: 3}
+    recordedText: Can't anyone get a decent sleep in this camp?
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 40bc30643530f784e8ac413d23ed7363, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 5807c4326858cb64285466818caf4cee, type: 3}
+    recordedText: Over here. This one's yours.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 40bc30643530f784e8ac413d23ed7363, type: 2}
+    lineId: 2
+    clip: {fileID: 8300000, guid: d31d024bee362ee4f82e4c2791a64ff9, type: 3}
+    recordedText: Here, new one. Not there.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 40bc30643530f784e8ac413d23ed7363, type: 2}
+    lineId: 3
+    clip: {fileID: 8300000, guid: 80311bbecccb4ad4f94322afc8a052ea, type: 3}
+    recordedText: Come on. I won't bite.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fc5569bf229cd5142844d5e391edc8d0, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 09e45f26b65d93d41a43b923e8c6cd03, type: 3}
+    recordedText: Alderath Camp. Company land, all of it, the tent, the bed and the boots you'll be owing for by the end of the week. They'll tell you it's a frontier posting. It's a ledger with a fence round it.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: fa52432c501a58149be128da1f87ca44, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: ebe7c16ed62e23346abf3ff564b225d5, type: 3}
+    recordedText: Easy, now. They've had their show for today. I'm Hobb, and the next hut over is mine, so you'll be hearing me snore.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: heard "Easy now. They've had their show for today. I'm Hob and the next hut over is mine, so you'll be hearing me snore."
+      keptReview: 
+  - source: {fileID: 11400000, guid: 6f616def895dd6c459fb680bc3e77b83, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 101a9d7565ff8b94a88069cefaace7ee, type: 3}
+    recordedText: This one's yours. The bed's against the back wall, and don't sleep anywhere else, they count. The Corner behind us is where they put the ones who stopped working, so you'll want to keep working.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: cc4aa5d540ebc4346bbcc6cd58c04a6a, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 67808330e9f1a2245bedfacf6769b420, type: 3}
+    recordedText: Come first light, go and see Voss at the centre. He hands out the work. Don't make him come looking for you, because he will, and he won't come alone.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: heard "Come first light, go and see Vos at the centre. He hands out the work. Don't make him come looking for you, because he will, and he won't come alone."
+      keptReview: 
+  - source: {fileID: 11400000, guid: 35856bd21dd0e7745b2dae69f69c99d0, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: cea4bf19cc752114c853500006fc0025, type: 3}
+    recordedText: Still here. You're the new one. Keep your head down and your bowl close, and you'll do better than most who came off that cart.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 7d30c0e3f1c18de49aa07677bf7214fd, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 694e02ed5c1bad5498c3bed7faa436e0, type: 3}
+    recordedText: Somebody's been through my box. Not much gone, but the timing doesn't sit right with me. I'd like to think it wasn't you. I'll be keeping an eye on you all the same.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: bb5b3a29370018343b67ab3bd76b2ff0, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 6fcdbebd958be0e41a49ddf7929cbd57, type: 3}
+    recordedText: Whatever they tell me, same as you'll be doing. I've been here long enough to know where everything is, and how little of it is ours. Ask me where and I'll tell you. Ask me why and you'll want Tam.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 72c83db9ce0ce6948ad44d0030a39681, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: c04797228a934eb4582dd20c68364b68, type: 3}
+    recordedText: Hand it over. All of it, now, and maybe I'll forget I ever saw your face.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 743a0d53893948d458cc2f09087ee02f, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 99260590cc23b0843a2bcd28dd5673c3, type: 3}
+    recordedText: Good. Now get out of my sight, before I change my mind about letting you walk away.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 724fa6ed38e8e6c47a271f94616b85c3, type: 2}
+    lineId: 0
+    clip: {fileID: 8300000, guid: 50d072d5380d95e4182cb4cc7007e9d0, type: 3}
+    recordedText: Have it your way, thief. Then I'll take it off you myself.
+    recording:
+      plan: 2
+      delivery: 2
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: 2f1589398f412d644ae9b2a578c11d89, type: 2}
+    lineId: 4
+    clip: {fileID: 8300000, guid: 8b999cc6d2cf5bb4eb0e473cb3a8018f, type: 3}
+    recordedText: Much obliged. We should do this more often.
+    recording:
+      plan: 2
+      delivery: 0
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 
+  - source: {fileID: 11400000, guid: b15f8f435e1796f46bd9fc78b7fa9779, type: 2}
+    lineId: 1
+    clip: {fileID: 8300000, guid: 6f9470f9eca87d947b73f04dacc673b1, type: 3}
+    recordedText: Get your hand out of my pocket!
+    recording:
+      plan: 2
+      delivery: 1
+      vendorVoice: Finley - Articulate Anchor
+      vendorVoiceId: fnYMz3F5gMEDGMWcH1ex
+      model: eleven_v4
+      settings: stability 50, similarity 75, English
+      date: 2026-12-15
+      sourceFile: Tools/Voices/recordings/Voice_OldMale1_Finley/2026-12-15_2050/recording.mp3
+      review: 
+      keptReview: 

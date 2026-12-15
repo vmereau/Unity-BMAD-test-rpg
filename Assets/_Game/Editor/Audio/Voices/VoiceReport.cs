@@ -36,20 +36,19 @@ namespace Game.Editor.Audio
     /// </summary>
     public class VoiceReport
     {
+        public const string NO_USER = "Used by no NPC yet: every shared line is requested. Set it in the Voice field of an NPC.";
+
         public NpcVoiceSO Voice;
         public readonly List<VoiceLineRow> Rows = new();
         /// <summary>Clips whose line no longer exists.</summary>
         public readonly List<VoiceClip> Orphans = new();
         /// <summary>Clips of existing lines this voice isn't asked for (any more).</summary>
         public readonly List<VoiceClip> NotRequested = new();
-        /// <summary>NPCs speaking with this voice until theirs is recorded.</summary>
-        public List<NPCEntity> Borrowers;
-        /// <summary>Their own lines: not requested from this voice.</summary>
-        public readonly List<(NPCEntity npc, List<SpokenLine> lines)> BorrowersOwnLines = new();
+        /// <summary>Every NPC speaking with this voice, with its own lines. They are requested from this voice unless the NPC
+        /// only has it for now (<c>VoiceIsTemporary</c>).</summary>
+        public List<(NPCEntity npc, List<SpokenLine> ownLines)> Users;
         /// <summary>Every clip of the voice that may not ship, needed or not.</summary>
         public List<VoiceClip> NotShippable;
-        /// <summary>The NPC this voice is cast for can stop borrowing: every line it needs plays.</summary>
-        public bool ReadyToSwitch;
 
         public int Count(VoiceLineState state) => Rows.Count(r => r.State == state);
 
@@ -58,25 +57,27 @@ namespace Game.Editor.Audio
             var report = new VoiceReport
             {
                 Voice = voice,
-                Borrowers = catalog.Borrowers(voice).ToList(),
+                Users = catalog.Users(voice).Select(n => (n, catalog.OwnLines(n)))
+                    .OrderBy(u => u.n.VoiceIsTemporary).ThenBy(u => VoicesListFile.NpcName(u.n), System.StringComparer.Ordinal).ToList(),
                 NotShippable = VoiceReleaseCheck.NotShippable(voice).ToList(),
             };
             foreach (SpokenLine line in catalog.NeededLines(voice)) report.Rows.Add(RowFor(voice, line));
-            foreach (NPCEntity borrower in report.Borrowers)
-            {
-                List<SpokenLine> own = catalog.OwnLines(borrower);
-                if (own.Count > 0) report.BorrowersOwnLines.Add((borrower, own));
-            }
             foreach (VoiceClip take in voice.Clips.Where(c => c != null))
             {
                 if (!VoiceLineCatalog.FindLine(take.source, take.lineId).HasText) report.Orphans.Add(take);
                 else if (!report.Rows.Any(r => r.Line.Source == take.source && r.Line.Id == take.lineId)) report.NotRequested.Add(take);
             }
-
-            NPCEntity npc = voice.CastFor;
-            report.ReadyToSwitch = npc != null && report.Rows.Count > 0 && report.Rows.All(r => r.Plays) &&
-                                   (npc.Voice != voice || npc.VoiceIsTemporary);
             return report;
+        }
+
+        /// <summary>"7 own lines, 2 don't play yet": how far an NPC's own lines are in this voice.</summary>
+        public string OwnLinesState(NPCEntity npc, List<SpokenLine> ownLines)
+        {
+            if (ownLines.Count == 0) return npc.VoiceIsTemporary ? "for now, shared lines only" : "shared lines only";
+            string count = ownLines.Count == 1 ? "1 own line" : $"{ownLines.Count} own lines";
+            if (npc.VoiceIsTemporary) return $"for now: its {count} will be recorded with another voice";
+            int silent = ownLines.Count(l => !RowFor(Voice, l).Plays);
+            return silent == 0 ? $"{count}, all recorded" : $"{count}, {silent} to record";
         }
 
         public static VoiceLineRow RowFor(NpcVoiceSO voice, SpokenLine line)
@@ -135,12 +136,11 @@ namespace Game.Editor.Audio
         public string ToText()
         {
             var text = new StringBuilder();
-            text.AppendLine($"## {Voice.name}" + (Voice.CastFor != null ? $" (cast for {Voice.CastFor.name})" : " (pool voice)"));
+            text.AppendLine($"## {Voice.name}");
             text.AppendLine(Summary());
-            if (ReadyToSwitch)
-                text.AppendLine($"READY TO SWITCH: {Voice.CastFor.name} can use this voice now (set Voice, untick Voice Is Temporary).");
-            if (Borrowers.Count > 0)
-                text.AppendLine($"Borrowed by {Borrowers.Count}: {string.Join(", ", Borrowers.Select(VoicesListFile.NpcName))}");
+            text.AppendLine(Users.Count == 0 ? NO_USER : $"Used by {Users.Count}:");
+            foreach ((NPCEntity npc, List<SpokenLine> ownLines) in Users)
+                text.AppendLine($"  {VoicesListFile.NpcName(npc)}: {OwnLinesState(npc, ownLines)}");
             foreach (VoiceLineState state in new[] { VoiceLineState.Outdated, VoiceLineState.Review, VoiceLineState.Missing })
             {
                 if (Count(state) == 0) continue;
@@ -154,15 +154,15 @@ namespace Game.Editor.Audio
                     });
             }
             AppendClips("Orphans (their line is gone; remove them in the window)", Orphans);
-            AppendClips("Not requested from this voice (removable in the window)", NotRequested);
+            AppendClips("Not needed: no NPC of this voice says them (removable in the window)", NotRequested);
             if (NotShippable.Count > 0)
             {
                 text.AppendLine("Can't ship (Free or no plan):");
                 foreach (VoiceClip take in NotShippable) text.AppendLine($"  {VoiceReleaseCheck.Describe(take)}");
             }
-            foreach ((NPCEntity npc, List<SpokenLine> lines) in BorrowersOwnLines)
+            foreach ((NPCEntity npc, List<SpokenLine> lines) in Users.Where(u => u.npc.VoiceIsTemporary && u.ownLines.Count > 0))
             {
-                text.AppendLine($"Waiting for {VoicesListFile.NpcName(npc)}'s own voice, not requested here ({lines.Count}):");
+                text.AppendLine($"Waiting for {VoicesListFile.NpcName(npc)}'s next voice, not requested here ({lines.Count}):");
                 foreach (SpokenLine line in lines) text.AppendLine($"  {line.Source.name} #{line.Id}: \"{line.Text}\"");
             }
             return text.ToString();

@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Somebody's been through my box. Not much gone, but the timing doesn't sit right with me. I'd like to think it wasn't you. I'll be keeping an eye on you all the same.
   nextNode: {fileID: 0}
+  _voiced: 1
+  _delivery: 0
   _id: 7d30c0e3f1c18de49aa07677bf7214fd

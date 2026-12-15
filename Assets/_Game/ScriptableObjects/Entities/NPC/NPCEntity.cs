@@ -45,9 +45,9 @@ namespace Game.NPC
         public SkinToneSO SkinTone => _skinTone;
 
         [Header("Voice (spec-npc-voice-system)")]
-        [Tooltip("The voice this NPC speaks with. Set by hand: one asset is one person. Empty = subtitles only.")]
+        [Tooltip("The voice this NPC speaks with, set by hand. Several NPCs can share one; Tools > Audio > NPC Voices shows who uses it. Empty = subtitles only.")]
         [SerializeField] private Game.Audio.NpcVoiceSO _voice;
-        [Tooltip("A named NPC borrowing a pool voice until its own voice is recorded in full.")]
+        [Tooltip("Ticked: this voice is a stand-in until the NPC gets another one, so its own lines are not recorded with it.")]
         [SerializeField] private bool _voiceIsTemporary;
         [Tooltip("This NPC's own lines, per situation. A situation not listed uses the shared lines, in this NPC's voice. " +
                  "Brush-offs have their own field below.")]

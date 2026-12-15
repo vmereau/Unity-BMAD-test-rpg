@@ -6,6 +6,7 @@ using System.Reflection;
 using Game.Audio;
 using Game.Dialogue;
 using Game.Editor.Audio;
+using Game.Factions;
 using Game.NPC;
 using NUnit.Framework;
 using UnityEditor.Build;
@@ -176,7 +177,7 @@ namespace Tests.EditMode
         // ── Which lines a voice needs ───────────────────────────────────────
 
         [Test]
-        public void PoolVoice_NeedsSharedLines_AndThoseOfItsOwnNpcs_NotOfBorrowers()
+        public void Voice_NeedsSharedLines_AndThoseOfTheNpcsThatKeepIt_NotOfTemporaryOnes()
         {
             BarkSetSO shared = Barks("Barks_Shared", "Thief!"), guard = Barks("Barks_Guard", "Keep up."), warden = Barks("Barks_Warden", "Enough.");
             var voice = Make<NpcVoiceSO>("Voice_Pool");
@@ -186,21 +187,52 @@ namespace Tests.EditMode
             catalog.AddOwn(left, guard);
             catalog.AddOwn(boss, warden);
             CollectionAssert.AreEquivalent(new[] { "Thief!", "Keep up." }, catalog.NeededLines(voice).Select(l => l.Text));
-            CollectionAssert.AreEqual(new[] { "Enough." }, VoiceReport.Build(voice, catalog).BorrowersOwnLines.SelectMany(b => b.lines).Select(l => l.Text));
+            VoiceReport report = VoiceReport.Build(voice, catalog);
+            CollectionAssert.AreEqual(new[] { "Guard", "Warden" }, report.Users.Select(u => u.npc.name));
+            StringAssert.Contains("Guard: 1 own line, 1 to record", report.ToText());
+            StringAssert.Contains("Warden: for now: its 1 own line will be recorded with another voice", report.ToText());
+            voice.SetClip(Take(guard, 1, "Keep up."));
+            StringAssert.Contains("Guard: 1 own line, all recorded", VoiceReport.Build(voice, catalog).ToText());
         }
 
         [Test]
-        public void CastVoice_NeedsItsNpcsLines_AndTheSharedOnesItDoesNotReplace_ThenIsReady()
+        public void SharedVoice_NeedsWhatAnyOfItsNpcsCanSay()
+        {
+            BarkSetSO sneak = Barks("Barks_Sneak", "I see you."), theft = Barks("Barks_Theft", "Thief!"),
+                ownTheft = Barks("Barks_Own_Theft", "Put it back, lad.");
+            var voice = Make<NpcVoiceSO>("Voice_OldMan");
+            NPCEntity hobb = Npc("Hobb", voice, false), other = Npc("OtherOldMan", null, false);
+            Set(hobb, "_ownBarks", new List<NPCEntity.OwnBarks> { new() { kind = BarkKind.TheftAlert, barks = ownTheft } });
+            VoiceLineCatalog catalog = Catalog(sneak, theft);
+            catalog.SharedFor = (_, kind) => kind == BarkKind.TheftAlert ? theft : kind == BarkKind.SneakWarning ? sneak : null;
+            catalog.Npcs.AddRange(new[] { hobb, other });
+            catalog.AddOwn(hobb, ownTheft);
+            CollectionAssert.AreEquivalent(new[] { "I see you.", "Put it back, lad." }, catalog.NeededLines(voice).Select(l => l.Text));
+
+            Set(other, "_voice", voice);
+            CollectionAssert.AreEquivalent(new[] { "I see you.", "Put it back, lad.", "Thief!" }, catalog.NeededLines(voice).Select(l => l.Text));
+            StringAssert.Contains("OtherOldMan: shared lines only", VoiceReport.Build(voice, catalog).ToText());
+        }
+
+        [Test]
+        public void VoiceWithoutNpc_NeedsEverySharedLine()
+        {
+            var voice = Make<NpcVoiceSO>("Voice_New");
+            VoiceReport report = VoiceReport.Build(voice, Catalog(Barks("Barks_A", "Thief!"), Barks("Barks_B", "Stop!")));
+            Assert.AreEqual(2, report.Rows.Count);
+            StringAssert.Contains(VoiceReport.NO_USER, report.ToText());
+        }
+
+        [Test]
+        public void Voice_IsNotAskedForSharedLinesItsNpcReplaces()
         {
             BarkSetSO theft = Barks("Barks_Theft", "Thief!"), sneak = Barks("Barks_Sneak", "I see you."),
                 brushOff = Barks("Barks_BrushOff", "Go away."), ownTheft = Barks("Barks_Own_Theft", "That goes on your debt."),
                 ownBrushOff = Barks("Barks_Own_BrushOff", "The door is shut.");
-            var pool = Make<NpcVoiceSO>("Voice_Pool");
             var cast = Make<NpcVoiceSO>("Voice_Cast");
-            NPCEntity boss = Npc("Warden", pool, true);
+            NPCEntity boss = Npc("Warden", cast, false);
             Set(boss, "_ownBarks", new List<NPCEntity.OwnBarks> { new() { kind = BarkKind.TheftAlert, barks = ownTheft } });
             Set(boss, "_brushOffBarks", ownBrushOff);
-            Set(cast, "_castFor", boss);
             VoiceLineCatalog catalog = Catalog(theft, sneak, brushOff);
             catalog.BrushOffSets.Add(brushOff);
             catalog.SharedFor = (_, kind) => kind == BarkKind.TheftAlert ? theft : kind == BarkKind.SneakWarning ? sneak : null;
@@ -210,17 +242,29 @@ namespace Tests.EditMode
 
             CollectionAssert.AreEquivalent(new[] { "I see you.", "That goes on your debt.", "The door is shut." },
                 catalog.NeededLines(cast).Select(l => l.Text));
-            cast.SetClip(Take(sneak, 1, "I see you."));
-            cast.SetClip(Take(ownTheft, 1, "That goes on your debt."));
-            Assert.IsFalse(VoiceReport.Build(cast, catalog).ReadyToSwitch, "one line left");
-            cast.SetClip(Take(ownBrushOff, 1, "The door is shut."));
-            VoiceReport report = VoiceReport.Build(cast, catalog);
-            Assert.IsTrue(report.ReadyToSwitch);
-            StringAssert.Contains("READY TO SWITCH: Warden", report.ToText());
+        }
 
-            Set(boss, "_voice", cast);
-            Set(boss, "_voiceIsTemporary", false);
-            Assert.IsFalse(VoiceReport.Build(cast, catalog).ReadyToSwitch, "already switched");
+        [Test]
+        public void Voice_IsNotAskedForLinesItsNpcCanNeverSay()
+        {
+            BarkSetSO company = Barks("Barks_Company", "Company says no."), gang = Barks("Barks_Gang", "Brann says no."),
+                defend = Barks("Barks_Defend", "Touch one of us!");
+            FactionSO loner = Make<FactionSO>("Loner"), companyFaction = Make<FactionSO>("Company").InitForTest(null, defendMembers: true);
+            Set(companyFaction, "_brushOffBarks", company);
+            var cast = Make<NpcVoiceSO>("Voice_Cast");
+            NPCEntity npc = Npc("Npc", cast, false);
+            VoiceLineCatalog catalog = Catalog(company, gang, defend);
+            catalog.Npcs.Add(npc);
+            catalog.BrushOffSets.Add(company);
+            catalog.BrushOffSets.Add(gang);
+            catalog.SharedFor = (_, kind) => kind == BarkKind.MemberDefend ? defend : null;
+
+            Set(typeof(_Game.ScriptableObjects.Entities.Entity), npc, "_faction", loner);
+            CollectionAssert.IsEmpty(catalog.NeededLines(cast));
+            Set(npc, "_serviceFaction", companyFaction);
+            CollectionAssert.AreEqual(new[] { "Company says no." }, catalog.NeededLines(cast).Select(l => l.Text));
+            Set(typeof(_Game.ScriptableObjects.Entities.Entity), npc, "_faction", companyFaction);
+            CollectionAssert.AreEquivalent(new[] { "Company says no.", "Touch one of us!" }, catalog.NeededLines(cast).Select(l => l.Text));
         }
 
         [Test]
@@ -228,10 +272,10 @@ namespace Tests.EditMode
         {
             BarkSetSO theft = Barks("Barks_Theft", "Thief!"), own = Barks("Barks_Own", "Mine.");
             var cast = Make<NpcVoiceSO>("Voice_Cast");
-            NPCEntity npc = Npc("Npc", null, false);
+            NPCEntity npc = Npc("Npc", cast, false);
             Set(npc, "_ownBarks", new List<NPCEntity.OwnBarks> { new() { kind = BarkKind.TheftAlert, barks = own } });
-            Set(cast, "_castFor", npc);
             VoiceLineCatalog catalog = Catalog(theft);
+            catalog.Npcs.Add(npc);
             catalog.SharedFor = (_, kind) => kind is BarkKind.TheftAlert or BarkKind.TrespassAlert ? theft : null;
             Assert.IsTrue(catalog.NeededLines(cast).Any(l => l.Text == "Thief!"));
         }
@@ -243,8 +287,7 @@ namespace Tests.EditMode
             node.text = "Mine to say.";
             Set(typeof(DialogueNode), node, "_voiced", true);
             var cast = Make<NpcVoiceSO>("Voice_Cast");
-            NPCEntity npc = Npc("Npc", null, false);
-            Set(cast, "_castFor", npc);
+            NPCEntity npc = Npc("Npc", cast, false);
             var catalog = new VoiceLineCatalog();
             catalog.Npcs.Add(npc);
             catalog.AddOwn(npc, node);
@@ -366,7 +409,7 @@ namespace Tests.EditMode
         {
             foreach (NpcVoiceSO voice in VoiceLineCatalog.AllVoices())
             {
-                Assert.IsTrue(voice.Origin.IsKnown, voice.name);
+                if (voice.Clips.Count > 0) Assert.IsTrue(voice.Origin.IsKnown, voice.name); // before that, still being cast
                 foreach (VoiceClip take in voice.Clips)
                 {
                     Assert.AreNotEqual(VoicePlan.Unknown, take.recording.plan, $"{voice.name}: {take.clip.name}");
@@ -381,34 +424,57 @@ namespace Tests.EditMode
             CollectionAssert.IsEmpty(VoiceLineCatalog.Load().Unowned.Select(s => s.name));
 
         [Test]
-        public void PoolVoices_NeedEverySharedLine_AndListTheLinesOfTheirBorrowersApart()
+        public void EveryVoice_ListsItsNpcs_AndNeedsTheOwnLinesOfThoseThatKeepIt()
         {
             VoiceLineCatalog catalog = VoiceLineCatalog.Load();
-            int borrowers = 0;
-            foreach (NpcVoiceSO voice in VoiceLineCatalog.AllVoices().Where(v => v.CastFor == null))
+            int users = 0;
+            foreach (NpcVoiceSO voice in VoiceLineCatalog.AllVoices())
             {
                 VoiceReport report = VoiceReport.Build(voice, catalog);
-                string[] sources = report.Rows.Select(r => r.Line.Source.name).Distinct().ToArray();
-                CollectionAssert.IsSubsetOf(catalog.SharedSets.Select(s => s.name), sources);
-                CollectionAssert.IsSubsetOf(new[] { "Choice_TheftReturn", "Barks_Arrival_Move" }, sources);
-                Assert.IsNotEmpty(report.BorrowersOwnLines);
-                CollectionAssert.IsEmpty(report.BorrowersOwnLines.SelectMany(b => b.lines).Select(l => l.Source.name).Intersect(sources));
+                ScriptableObject[] sources = report.Rows.Select(r => r.Line.Source).Distinct().ToArray();
+                Assert.IsTrue(sources.Any(s => s.name == "Choice_TheftReturn"), voice.name);
+                foreach ((NPCEntity npc, List<SpokenLine> ownLines) in report.Users)
+                    foreach (SpokenLine line in ownLines)
+                        Assert.AreEqual(!npc.VoiceIsTemporary, sources.Contains(line.Source), $"{voice.name}, {npc.name}: {line.Source.name}");
                 Assert.IsEmpty(report.Orphans, voice.name);
-                borrowers += report.Borrowers.Count;
+                users += report.Users.Count;
             }
-            Assert.AreEqual(catalog.Npcs.Count(n => n.VoiceIsTemporary), borrowers);
+            Assert.AreEqual(catalog.Npcs.Count(n => n.Voice != null), users);
         }
 
         [Test]
-        public void CastingVoss_KeepsHisLines_AndDropsTheSharedOnesHeReplaces()
+        public void GivingVossHisOwnVoice_KeepsHisLines_AndDropsTheSharedOnesHeReplaces()
         {
             VoiceLineCatalog catalog = VoiceLineCatalog.Load();
             var cast = Make<NpcVoiceSO>("Voice_Voss");
-            Set(cast, "_castFor", catalog.Npcs.Single(n => n.name == "NPC_Warden"));
+            // A copy: the real asset must not change.
+            NPCEntity real = catalog.Npcs.Single(n => n.name == "NPC_Warden"), voss = Object.Instantiate(real);
+            _created.Add(voss);
+            Set(voss, "_voice", cast);
+            Set(voss, "_voiceIsTemporary", false);
+            catalog.Npcs.Add(voss);
+            catalog.OwnSources[voss] = catalog.OwnSources[real];
             string[] sets = catalog.NeededLines(cast).Select(l => l.Source.name).Distinct().ToArray();
             CollectionAssert.IsSupersetOf(sets, new[] { "Barks_Warden_TheftAlert", "Barks_Warden_BrushOff", "Barks_SneakWarning", "Choice_TheftReturn" });
             CollectionAssert.IsNotSubsetOf(new[] { "Barks_TheftAlert" }, sets);
             CollectionAssert.IsNotSubsetOf(new[] { "Barks_Company_BrushOff" }, sets);
+        }
+
+        [Test]
+        public void HobbsVoice_NeedsHisDialogues_AndOnlyTheBarksHeCanSay()
+        {
+            NpcVoiceSO voice = VoiceLineCatalog.AllVoices().Single(v => v.name == "Voice_OldMale1_Finley");
+            VoiceLineCatalog catalog = VoiceLineCatalog.Load();
+            NPCEntity hobb = catalog.Npcs.Single(n => n.name == "NPC_TentMate");
+            Assert.AreEqual(voice, hobb.Voice);
+            Assert.IsFalse(hobb.VoiceIsTemporary);
+            catalog.Npcs.RemoveAll(n => n != hobb); // other NPCs may share his voice
+            string[] sources = catalog.NeededLines(voice).Select(l => l.Source.name).Distinct().ToArray();
+            string[] dialogues = VoiceLineCatalog.All<TextDialogueNode>("Assets/_Game/Data/NPCs/TentMate").Select(n => n.name).ToArray();
+            CollectionAssert.IsNotEmpty(dialogues);
+            CollectionAssert.IsSubsetOf(dialogues, sources, "a line of his dialogues isn't ticked Voiced");
+            CollectionAssert.IsSubsetOf(new[] { "Barks_TentMate_ArrivalCall", "Barks_Woken", "Choice_TheftReturn" }, sources);
+            CollectionAssert.IsEmpty(sources.Intersect(new[] { "Barks_Company_BrushOff", "Barks_Gang_BrushOff" }));
         }
 
         [Test]

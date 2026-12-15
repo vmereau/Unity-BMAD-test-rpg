@@ -52,9 +52,12 @@ recordings follow: **edit, reorder or insert lines freely in the Inspector, but 
 never copy an id or lower `_nextId`.
 
 **Voice** (spec-npc-voice-system): `NPCEntity._voice` (`Data/Audio/Voices/`) is set by hand for every NPC (the sandbox ones
-have none, `NpcVoiceDataTests`). `Voice_Male1_Wyatt` and `Voice_Male2_Sawyer` are the pool for nameless NPCs; a named NPC
-borrows one with `_voiceIsTemporary` ticked until its own voice is recorded (a voice asset with `_castFor` = the NPC; the
-report says when it is complete). After changing a voice: `Tools/Audio/NPC Voices` → **Update VOICES.md** (tested). `_ownBarks` gives an NPC its own set for a
+have none, `NpcVoiceDataTests`). It is the only link: several NPCs can share a voice, and `Tools/Audio/NPC Voices` lists them.
+The tool asks a voice for the shared lines its NPCs can say and for the own lines of each NPC that keeps it, so linking another
+NPC can add lines to record. `_voiceIsTemporary` = a stand-in (most named NPCs, on Wyatt or Sawyer): its own lines wait for
+another voice. A linked voice without clips is silent (subtitles only): record the shared lines before linking (a voice no NPC
+uses is asked for all of them), then link the NPC and record its own. **Voicing an NPC's dialogues:** tick
+`_voiced` (and the delivery) on its text nodes: the tool then asks its voice for them (Old Hobb, `Voice_OldMale1_Finley`, is the first). After changing a voice: `Tools/Audio/NPC Voices` → **Update VOICES.md** (tested). `_ownBarks` gives an NPC its own set for a
 situation (`BarkKind`), in `<Npc>/Barks/Barks_<Folder>_<Kind>` (Warden, GangDoorman); unlisted = shared lines in its own voice.
 
 Every `NPC_<Name>.asset` references `WitnessProfile_Humanoid` in `_witnessProfile` (reaction to a sneaking player;

@@ -4,9 +4,10 @@ Input for `gds-quick-dev`. Vendor facts: `_bmad-output/planning-artifacts/resear
 
 ## Decided
 
-- **Scope:** shared lines only: all barks, plus shared lines in the dialogue window (theft scolds, `TheftReturn`, brush-offs). Character topics are voiced later, in the same voice, without a rebuild.
+- **Scope:** shared lines only: all barks, plus shared lines in the dialogue window (theft scolds, `TheftReturn`, brush-offs). Character topics are voiced NPC by NPC, in the same voice: Old Hobb first (done 2026-12-15, Finley, Starter plan).
 - **Voices:** every named NPC (22) gets a dedicated voice. Nameless NPCs use the pool: `male_voice_1` = Wyatt, `male_voice_2` = Sawyer.
 - **Until cast,** a named NPC borrows a pool voice, marked temporary. It switches only when its dedicated bark set is complete.
+- **Voices can be shared (decided 2026-12-15):** the NPC is linked to a voice, never the reverse, so another old man can use Hobb's voice for the barks while Hobb keeps his own lines in it. A dedicated voice per named NPC is no longer a rule.
 - **Assignment:** a field set by hand on `NPCEntity`. No random pick: one asset is one person.
 - **Recording:** every bark once per voice.
 - **Text:** a character can have its own set for any bark; where absent, the shared text in its own voice. Knockout, friendly, hostile and defend barks are global in `CombatConfigSO` today and must become overridable.

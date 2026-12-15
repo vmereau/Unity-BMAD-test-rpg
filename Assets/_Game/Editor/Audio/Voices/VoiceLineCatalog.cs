@@ -79,38 +79,42 @@ namespace Game.Editor.Audio
             if (!sources.Contains(source)) sources.Add(source);
         }
 
-        /// <summary>The lines <paramref name="voice"/> must record: a pool voice, every shared line and the own lines of the
-        /// NPCs that keep it; a voice cast for one NPC, its own lines and the shared ones it doesn't replace.</summary>
+        /// <summary>The lines <paramref name="voice"/> must record: the shared ones its NPCs can say, and the own lines of those
+        /// that keep it. Every shared line while no NPC uses it, so that it can be recorded first.</summary>
         public List<SpokenLine> NeededLines(NpcVoiceSO voice)
         {
-            NPCEntity castFor = voice.CastFor;
-            var sources = SharedSets.Where(s => castFor == null || !Replaces(castFor, s)).Cast<ScriptableObject>().ToList();
-            foreach (NPCEntity npc in Npcs.Where(n => n == castFor || (n.Voice == voice && !n.VoiceIsTemporary)))
-                sources.AddRange(Own(npc));
+            List<NPCEntity> users = Users(voice).ToList();
+            var sources = SharedSets.Where(s => users.Count == 0 || users.Any(n => CanSay(n, s))).Cast<ScriptableObject>().ToList();
+            foreach (NPCEntity npc in users.Where(n => !n.VoiceIsTemporary)) sources.AddRange(Own(npc));
             return LinesOf(sources.Concat(SharedNodes)).ToList();
         }
 
-        /// <summary>Own lines of an NPC. While it only borrows a voice they are never requested: they are recorded later, in
-        /// its own voice.</summary>
+        /// <summary>Own lines of an NPC. Never requested from a voice it only has for now: they are recorded later, with the
+        /// one it gets.</summary>
         public List<SpokenLine> OwnLines(NPCEntity npc) => LinesOf(Own(npc)).ToList();
 
-        public IEnumerable<NPCEntity> Borrowers(NpcVoiceSO voice) => Npcs.Where(n => n.Voice == voice && n.VoiceIsTemporary);
+        /// <summary>Every NPC speaking with this voice, for good or for now (<c>VoiceIsTemporary</c>).</summary>
+        public IEnumerable<NPCEntity> Users(NpcVoiceSO voice) => Npcs.Where(n => n.Voice == voice);
 
-        public IEnumerable<NPCEntity> Owners(NpcVoiceSO voice) => Npcs.Where(n => n.Voice == voice && !n.VoiceIsTemporary);
-
-        // A shared set the NPC never says: it has its own set in every situation that uses it.
-        private bool Replaces(NPCEntity npc, BarkSetSO shared)
+        // False for a shared set the NPC never says: it has its own set in every situation that uses it, or it never gets
+        // into one. A set used by no known situation stays needed.
+        private bool CanSay(NPCEntity npc, BarkSetSO shared)
         {
-            if (BrushOffSets.Contains(shared)) return npc.BrushOffBarks != null && npc.BrushOffBarks.Count > 0;
-            bool replaced = false;
+            if (BrushOffSets.Contains(shared))
+                return ShunnedRules.BrushOffBarks(npc, npc.ServiceFaction) == shared || ShunnedRules.BrushOffBarks(npc, npc.Faction) == shared;
+            bool used = false;
             foreach (BarkKind kind in KINDS)
             {
                 if (SharedFor(npc, kind) != shared) continue;
-                if (NPCEntity.ResolveBarks(npc, kind, shared) == shared) return false;
-                replaced = true;
+                if (GetsInto(npc, kind) && NPCEntity.ResolveBarks(npc, kind, shared) == shared) return true;
+                used = true;
             }
-            return replaced;
+            return !used;
         }
+
+        // Only an NPC with someone to defend says the member lines (FactionSO.Defends).
+        private static bool GetsInto(NPCEntity npc, BarkKind kind) =>
+            kind != BarkKind.MemberDefend || npc.AidGroup != null || (npc.Faction != null && npc.Faction.MembersDefendEachOther);
 
         private IEnumerable<ScriptableObject> Own(NPCEntity npc) =>
             OwnSources.TryGetValue(npc, out List<ScriptableObject> sources) ? sources : Enumerable.Empty<ScriptableObject>();

@@ -30,6 +30,12 @@
 3. Read the result: lines not heard stay missing. Listen to the *Review* ones, then *Keep* or *Record*. "Sound without
    recognised words" = the clip may hold a second line: listen to it to the end.
 
+- Claude can generate the recording through the ElevenLabs MCP (user's plan credits, about half a credit per character with
+  v4: ask first). `creative_generate_speech` with the script text, `generations_count` 1 (default 2, both charged), then
+  download the MP3 and import it. Never call it again to retry: poll `creative_get_flow_run_status`.
+- **Name a voice after who it sounds like, not after an NPC** (several can share it): `Voice_<Type><N>_<ElevenLabs name>`.
+  Renaming one = the asset and its clip folder (in Unity), its folder in `Tools/Voices/recordings/` with `voice` in each
+  `script.json`, and `sourceFile` of every clip.
 - The originals stay in `Tools/Voices/recordings/<Voice>/<date>/` (script, recording in LFS, recognised words). Commit them:
   a take can't be generated again, and importing the same folder again gives the same clips and keeps what was accepted.
 - An import never replaces a newer take, or a Paid clip that still plays by a Free one: the result names those lines. A

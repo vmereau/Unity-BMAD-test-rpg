@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Arrival_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'This one''s yours. The bed''s against the back wall, and don''t sleep anywhere else, they count. The Corner behind us is where they put the ones who stopped working, so you''ll want to keep working.'
+  text: This one's yours. The bed's against the back wall, and don't sleep anywhere else, they count. The Corner behind us is where they put the ones who stopped working, so you'll want to keep working.
   nextNode: {fileID: 11400000, guid: cc4aa5d540ebc4346bbcc6cd58c04a6a, type: 2}
+  _voiced: 1
+  _delivery: 0
   _id: 6f616def895dd6c459fb680bc3e77b83

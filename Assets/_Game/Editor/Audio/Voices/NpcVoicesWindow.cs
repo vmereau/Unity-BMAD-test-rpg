@@ -5,13 +5,14 @@ using System.Linq;
 using Game.Audio;
 using Game.Core;
 using Game.Dialogue;
+using Game.NPC;
 using UnityEditor;
 using UnityEngine;
 
 namespace Game.Editor.Audio
 {
     /// <summary>
-    /// <c>Tools/Audio/NPC Voices</c>: what each voice still has to record, the script to paste into ElevenLabs, and the
+    /// <c>Tools/Audio/NPC Voices</c>: which NPCs use each voice, what it still has to record, the script to paste into ElevenLabs, and the
     /// import of the recording (spec-voice-clip-tools). Every action is also a static call: <see cref="VoiceReport"/>,
     /// <see cref="VoiceScript"/>, <see cref="VoiceRecordingImporter"/>, <see cref="VoicesListFile"/>.
     /// </summary>
@@ -34,6 +35,8 @@ namespace Game.Editor.Audio
         private string _result;
         private MessageType _resultType;
         private Vector2 _scroll;
+        private Vector2 _usersScroll;
+        private bool _showUsers = true;
 
         private NpcVoiceSO Voice => _voiceIndex < _voices.Count ? _voices[_voiceIndex] : null;
 
@@ -57,6 +60,7 @@ namespace Game.Editor.Audio
         private void SelectVoice(int index)
         {
             _voiceIndex = index;
+            _usersScroll = Vector2.zero;
             _again.Clear();
             _result = null;
             Reload();
@@ -109,11 +113,7 @@ namespace Game.Editor.Audio
                 if (GUILayout.Button("Open asset", GUILayout.Width(90f))) Selection.activeObject = Voice;
             }
             EditorGUILayout.HelpBox(_report.Summary(), _report.NotShippable.Count > 0 ? MessageType.Warning : MessageType.Info);
-            if (_report.ReadyToSwitch)
-                EditorGUILayout.HelpBox($"{Voice.CastFor.name} can switch to this voice: every line it needs is recorded.", MessageType.Info);
-            if (_report.Borrowers.Count > 0)
-                EditorGUILayout.LabelField($"Borrowed by: {string.Join(", ", _report.Borrowers.Select(VoicesListFile.NpcName))}",
-                    EditorStyles.wordWrappedMiniLabel);
+            DrawUsers();
             using (new EditorGUILayout.HorizontalScope())
             {
                 if (GUILayout.Button("Copy full report"))
@@ -123,6 +123,33 @@ namespace Game.Editor.Audio
                 }
                 if (GUILayout.Button("Update VOICES.md")) Show($"Written: {VoicesListFile.Write()}", MessageType.Info);
             }
+        }
+
+        private void DrawUsers()
+        {
+            if (_report.Users.Count == 0)
+            {
+                EditorGUILayout.HelpBox(VoiceReport.NO_USER, MessageType.Info);
+                return;
+            }
+            _showUsers = EditorGUILayout.Foldout(_showUsers,
+                _report.Users.Count == 1 ? "Used by 1 NPC" : $"Used by {_report.Users.Count} NPCs", true);
+            if (!_showUsers) return;
+            const float ROW = 20f;
+            const int SHOWN = 6; // the rest scrolls: the lines below need the room
+            _usersScroll = EditorGUILayout.BeginScrollView(_usersScroll, GUILayout.Height(ROW * Mathf.Min(SHOWN, _report.Users.Count) + 4f));
+            foreach ((NPCEntity npc, List<SpokenLine> ownLines) in _report.Users)
+                using (new EditorGUILayout.HorizontalScope(GUILayout.Height(ROW - 2f)))
+                {
+                    // Its Voice field is in the Inspector.
+                    if (GUILayout.Button(VoicesListFile.NpcName(npc), EditorStyles.miniButton, GUILayout.Width(280f)))
+                    {
+                        Selection.activeObject = npc;
+                        EditorGUIUtility.PingObject(npc);
+                    }
+                    GUILayout.Label(_report.OwnLinesState(npc, ownLines), EditorStyles.miniLabel);
+                }
+            EditorGUILayout.EndScrollView();
         }
 
         private void DrawScript()
@@ -227,7 +254,7 @@ namespace Game.Editor.Audio
                 bool orphan = _report.Orphans.Contains(take);
                 GUILayout.Label(orphan ? "Orphan" : "Extra", GUILayout.Width(74f));
                 GUILayout.Label(orphan ? $"{take.recordedText}\n→ its line no longer exists"
-                    : $"{take.recordedText}\n→ not requested from this voice", EditorStyles.wordWrappedLabel);
+                    : $"{take.recordedText}\n→ no NPC using this voice says it", EditorStyles.wordWrappedLabel);
                 using (new EditorGUI.DisabledScope(take.clip == null))
                     if (GUILayout.Button("Clip", GUILayout.Width(44f))) Selection.activeObject = take.clip;
                 if (!GUILayout.Button("Remove", GUILayout.Width(64f))) return;
