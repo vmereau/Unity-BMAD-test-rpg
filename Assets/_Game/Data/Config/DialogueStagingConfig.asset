@@ -34,3 +34,4 @@ MonoBehaviour:
   thirdPersonYawTime: 0.25
   npcTurnSpeed: 200
   playerTurnSpeed: 270
+  gestures: {fileID: 11400000, guid: 9cf14cf3efa46994f957ab7fa082ea97, type: 2}

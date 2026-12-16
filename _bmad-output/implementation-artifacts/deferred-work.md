@@ -2648,16 +2648,10 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 ## From spec-dialogue-staging-camera-and-facing (2026-12-16, split by Valentin)
 
-- **Talking gestures per dialogue line** (second half of the dialogue staging request, next spec): the speaking NPC plays a
-  body gesture chosen per line (neutral, explain, angry, afraid, refuse), with a default so the existing nodes (232 text,
-  49 choice, 5 shop, 3 teach) work without edits.
-  - **Clips:** Mixamo, downloaded by Valentin (decided 2026-12-16; none in the project). Give him the exact clip list and
-    export settings first.
-  - **Data:** one per-line mood on `DialogueNode`, default value = neutral. The later facial animation / lip sync prototype
-    reuses the same mood; don't build the face part there.
-  - **Reads:** `DialogueStage` (who is talking) from the staging spec. Layer choice is open: a seated, torch-holding or armed
-    NPC must not break (`Humanoid_Template` layers built by editor tools are never hand-edited).
-  - Optional: turn-in-place clips, so an NPC turning to the player doesn't slide its feet.
+- ~~**Talking gestures per dialogue line**~~ Done 2026-12-16: `spec-dialogue-talking-gestures.md`.
+- **Turn-in-place clips** (own spec, decided by Valentin 2026-12-16): an NPC turning to the player slides its feet. Needs
+  Mixamo turn clips (left / right, 90° / 180°) on the Base layer and the turn speed matched to them
+  (`EntityBrain.FaceConversationPartner`).
 
 ### From its review (2026-12-16)
 

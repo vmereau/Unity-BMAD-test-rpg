@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: You'll have seen it, then. Everyone has, and everyone walks past it like it isn't there. Best way to keep your back in one piece around here is not to ask about things the Company builds overnight.
   nextNode: {fileID: 11400000, guid: 7dd03dc32b778644f97ef35f1f9a16b7, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 4
   _id: e5523a37067453c499ea1f011b36dfe4

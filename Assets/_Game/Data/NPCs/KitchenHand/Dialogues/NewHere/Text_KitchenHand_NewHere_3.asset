@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Eat the first one hot. You'll feel it, I promise.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 6
   _id: 585b47bcf42de734783ae80d02f221bb

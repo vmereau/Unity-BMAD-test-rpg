@@ -156,7 +156,9 @@ namespace Tests.EditMode
         {
             AnimatorStateMachine upper = LoadController().layers[1].stateMachine;
             foreach (ChildAnimatorState child in upper.states)
-                Assert.That(UpperBodyStates.Contains(child.state.name), $"unexpected UpperBody state '{child.state.name}'");
+                Assert.That(UpperBodyStates.Contains(child.state.name)
+                            || child.state.name.StartsWith(Game.Dialogue.DialogueGestureSetSO.STATE_PREFIX), // DialogueGestureTests
+                    $"unexpected UpperBody state '{child.state.name}'");
         }
 
         [Test]

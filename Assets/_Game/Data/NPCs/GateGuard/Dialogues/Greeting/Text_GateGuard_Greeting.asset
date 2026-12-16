@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Gate's shut till dawn. I'm sorry, I don't make the hours. Back to the tents, please.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 4
   _id: 2122ae5a243b9a24f82c2a0164cb89e3

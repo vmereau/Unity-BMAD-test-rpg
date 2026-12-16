@@ -164,6 +164,46 @@ namespace Game.Animations
         public bool IsUpperBodyAction => IsAnimatorLive && UpperBodyLayer >= 0
             && DestinationHasTag(UpperBodyLayer, UpperBodyWeight.UPPER_BODY_ACTION_TAG);
 
+        /// <summary>True while the UpperBody layer plays (or heads into) a dialogue gesture; false once it blends out.</summary>
+        public bool IsUpperBodyGesture => IsAnimatorLive && UpperBodyLayer >= 0
+            && DestinationHasTag(UpperBodyLayer, UpperBodyWeight.GESTURE_TAG);
+
+        /// <summary>Seconds of clip left in the running dialogue gesture; 0 without one.</summary>
+        public float GestureTimeLeft
+        {
+            get
+            {
+                if (!IsUpperBodyGesture) return 0f;
+                AnimatorStateInfo state = _animator.IsInTransition(UpperBodyLayer)
+                    ? _animator.GetNextAnimatorStateInfo(UpperBodyLayer)
+                    : _animator.GetCurrentAnimatorStateInfo(UpperBodyLayer);
+                return Mathf.Max(0f, 1f - state.normalizedTime) * state.length;
+            }
+        }
+
+        /// <summary>True while the Base Layer blends between two states.</summary>
+        public bool IsBaseInTransition => IsAnimatorLive && _animator.IsInTransition(0);
+
+        /// <summary>
+        /// Plays a dialogue gesture state (spec-dialogue-talking-gestures) from its start: at once while the layer is hidden
+        /// (its weight then fades the gesture in), else crossfaded over what the layer shows. It leaves by itself at the end
+        /// of its clip. False without the state (controller not built).
+        /// </summary>
+        public bool PlayGesture(int stateHash, float crossfadeTime)
+        {
+            if (!IsAnimatorLive || UpperBodyLayer < 0 || !_animator.HasState(UpperBodyLayer, stateHash)) return false;
+            if (_animator.GetLayerWeight(UpperBodyLayer) < 0.01f) _animator.Play(stateHash, UpperBodyLayer, 0f);
+            else _animator.CrossFadeInFixedTime(stateHash, crossfadeTime, UpperBodyLayer, 0f);
+            return true;
+        }
+
+        /// <summary>Sends the UpperBody layer back to locomotion, whose tag drops the layer's weight. Only during a gesture.</summary>
+        public void StopGesture(float crossfadeTime)
+        {
+            if (!IsUpperBodyGesture) return;
+            _animator.CrossFadeInFixedTime(LockOnLocomotionHash, crossfadeTime, UpperBodyLayer);
+        }
+
         /// <summary>Weight of the masked UpperBody layer (drivers step it with <see cref="UpperBodyWeight"/>). No-op without the layer.</summary>
         public void SetUpperBodyWeight(float weight)
         {

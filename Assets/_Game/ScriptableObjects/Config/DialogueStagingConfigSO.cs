@@ -64,6 +64,10 @@ namespace Game.Core
         [Tooltip("Degrees per second the player turns to the speaking NPC.")]
         [Min(1f)] public float playerTurnSpeed = 270f;
 
+        [Header("Gestures (spec-dialogue-talking-gestures)")]
+        [Tooltip("What the speaking NPC plays per line mood. None = NPCs talk without gestures.")]
+        public Game.Dialogue.DialogueGestureSetSO gestures;
+
         private void OnValidate()
         {
             if (maxFieldOfView < minFieldOfView) maxFieldOfView = minFieldOfView;

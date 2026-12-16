@@ -65,6 +65,7 @@ For **CREATE**, you need at minimum:
 - Topic label (the `StartDialogueNode.text` — shown as the button in the topic list)
 - Whether this topic is one-shot — there is no `isRepeatable` flag: a one-shot topic sets `StartDialogueNode.dialogueFact` and adds that same fact to the memory's `invalidationConditions` (`Data/NPCs/DIALOGUE.md`); repeatable = `dialogueFact` null. Default repeatable, ask if not obvious
 - The NPC's speech lines (one or more, honoring the 300-character limit per `TextDialogueNode`)
+- The mood of each line that carries a feeling (`_mood`: Explain, Angry, Afraid, Refuse, Sad, Warm; default Neutral) — it picks the gesture the NPC makes. Propose it from the text, do not ask
 - Whether the chain includes player choices (`ChoiceDialogueNode`) — if unclear, ask
 
 For **EDIT**, you need:

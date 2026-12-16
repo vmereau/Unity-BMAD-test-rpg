@@ -198,6 +198,10 @@ The panel opens straight into the chain (no topic list), Escape closes it at any
 dialogue. The start node's `text` is never shown. Such topics are not exposed through a memory (Quest Explorer may flag them
 as unattributed). Example: `RacketGuard/Dialogues/Toll/` (Harl's exit toll, `TollRacket_Harl`).
 
+**Line mood:** `_mood` on any node with a text picks the gesture the NPC makes while saying it (Explain, Angry, Afraid,
+Refuse, Sad, Warm). Set it on the lines that carry a feeling; the default Neutral nods or makes a small hand gesture. How it
+relates to `_delivery`: `Scripts/World/DIALOGUE_SYSTEM.md` → *Line mood and gestures*.
+
 **Voiced nodes:** `_voiced` (+ `_delivery`) on a node marks a shared line recorded per voice (today only the three
 `Shared/Dialogues/TheftReturn/` nodes). Leave it off for character topics: they aren't recorded yet and would only log warnings.
 

@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: 'Gone up to the fort, they told us. Better work, better food. Funny thing, though: I carry stone up to that fort every week, and I''ve never once seen any of them up there.'
   nextNode: {fileID: 11400000, guid: 6b7c71c8d44c28745b4caba957a919f1, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
   _id: 3c21608ec1605184fac90bfdb20472b7

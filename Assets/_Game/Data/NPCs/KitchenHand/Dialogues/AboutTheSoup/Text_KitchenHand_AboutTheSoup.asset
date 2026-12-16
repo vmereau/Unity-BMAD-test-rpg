@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Well? Feel that? That's the first bowl doing its work.
   nextNode: {fileID: 11400000, guid: 2b07cda0f63940c418e0b36982ce7dbc, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 6
   _id: 8c9b127ff43bb5140bdc9816f337a3fa

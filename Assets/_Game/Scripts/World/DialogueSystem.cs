@@ -302,15 +302,20 @@ namespace Game.World
             if (_onSpeechCut != null) _onSpeechCut.Raise(new SpeechCut(SpeechCutKind.DialogueOpened));
         }
 
-        // The window shows the text; NpcVoicePlayer plays the line in the NPC's voice (nothing for an unvoiced line).
+        // The window shows the text; the speaking NPC gestures from DialogueStage (voiced or not); NpcVoicePlayer plays the
+        // line in the NPC's voice (nothing for an unvoiced line).
         private void SpeakLine(SpokenLine line, NPCEntity npc, Transform speaker)
         {
+            if (line.HasText) DialogueStage.SayLine(DialogueMoodRules.Resolve(line.Mood, line.Delivery));
+            else DialogueStage.ClearLine(); // a choice without a text: nobody speaks
             if (_onSpeechRequested == null || !line.IsVoiced || speaker == null) return;
             _onSpeechRequested.Raise(new SpeechRequest { speaker = speaker, npc = npc, line = line, dialogue = true });
         }
 
-        private void CutLineVoice()
+        // The line on screen is over: the next one, or the topic list.
+        private void EndLine()
         {
+            DialogueStage.ClearLine();
             if (_onSpeechCut != null) _onSpeechCut.Raise(new SpeechCut(SpeechCutKind.DialogueLine));
         }
 
@@ -326,7 +331,7 @@ namespace Game.World
                 return;
             }
 
-            CutLineVoice();
+            EndLine();
             SpeakLine(ReferenceEquals(node, _openingLineNode) ? _openingLine : node.Spoken, _currentNpcEntity, _currentSpeaker);
 
             switch (node)
@@ -510,7 +515,7 @@ namespace Game.World
         /// </summary>
         public void NotifyTopicCompleted()
         {
-            CutLineVoice(); // back to the topic list
+            EndLine(); // back to the topic list
             if (_currentStartNode == null && _lineWithoutTopic)
             {
                 _lineWithoutTopic = false; // a brush-off line ended: no topic to record

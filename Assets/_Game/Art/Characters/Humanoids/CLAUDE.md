@@ -16,6 +16,25 @@
 
 ---
 
+## Talking gesture clips (`Animations/Gestures/`)
+
+Mixamo clips, one gesture per line mood (spec-dialogue-talking-gestures). To add one:
+
+1. Download: FBX for Unity, **Without Skin**, 30 fps, no keyframe reduction, on X Bot. A download without skin imports fine:
+   the avatar is copied from `Animations/Idle.fbx`.
+2. Name it `<mood> <what it does>.fbx`: **the first word is the mood** (`neutral`, `explain`, `angry`, `afraid`, `refuse`,
+   `sad`, `warm`). Several clips per mood = variety; two is the minimum that avoids a loop.
+3. Trim in the importer to one gesture of roughly 2–7 s that starts and ends with the arms low; the builder keeps the frame range.
+4. `Tools/Characters/Build Dialogue Gestures`, then look at it **in the dialogue camera on two outfits**: the hands that pass
+   on the thin X Bot can sink into our wider chests (`warm thankful`), and a strong bend makes the camera follow the head
+   (`sad rejected`).
+5. A clip that is right except for one joint goes into the builder's `Fixes` table (muscle prefix → share of the movement
+   kept); it writes a corrected copy in `Gestures/Fixed/`. Never edit that copy.
+
+Fingers come from the hand layers: a pointing clip reads as a relaxed hand. Below ~0.95 m the text box hides the hands.
+
+---
+
 ## Character Concept Prompt (image → Meshy image-to-3D)
 
 The concept image is the input for Meshy image-to-3D, so it is written for **geometry and rigging**,

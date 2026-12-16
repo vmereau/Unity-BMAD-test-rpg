@@ -52,6 +52,11 @@ namespace Game.Animations
 
         /// <summary>The pick-up clip is playing (or blending in). Default false — callers fall back to a timeout.</summary>
         public virtual bool IsPickingUp => false;
+        /// <summary>
+        /// This NPC is (not) the one talking to the player, and the flat way to them (zero = unknown): the gesture of the line on screen
+        /// follows (spec-dialogue-talking-gestures). Pushed every frame. Default no-op (monsters don't talk).
+        /// </summary>
+        public virtual void SetSpeaking(bool speaking, Vector3 toPlayer) { }
         public virtual void TriggerDeath() { }
         public virtual void EnableRagdoll() { }
         public virtual void SetWarning(bool active) { }

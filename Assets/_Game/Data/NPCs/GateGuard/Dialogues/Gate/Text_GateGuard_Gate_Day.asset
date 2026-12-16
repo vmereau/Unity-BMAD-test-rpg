@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Not here, please. Not with the sergeant across the yard. At the gate, after dark.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 3
   _id: b155e4b8f12254a43a24b8ec8c08ed12

@@ -39,6 +39,10 @@ namespace Game.Animations
         private bool _isInCombat;
         private float _upperBodyWeight;
         private float _combatLocomotion;
+        private DialogueGesturePlayer _gestures;
+        private bool _speaking;
+        private Vector3 _toPlayer;
+        private bool _gestureFade; // the layer's weight still belongs to a gesture (blending in, playing or blending out)
         private const float MAX_LINK_STEP_SQ = 0.5f * 0.5f; // m² per frame
         private Vector3 _lastPos;
         private bool _hasLastPos;
@@ -82,9 +86,14 @@ namespace Game.Animations
         private void Update()
         {
             if (_bridge == null || _ragdollActive) return;
-            float target = UpperBodyWeight.Target(_bridge.IsBaseFullBody, _bridge.IsUpperBodyAction, _isInCombat,
-                _bridge.IsFullBodyCombatLocomotion);
-            _upperBodyWeight = UpperBodyWeight.Step(_upperBodyWeight, target, Time.deltaTime, _upperBodyBlendTime);
+            _gestures ??= new DialogueGesturePlayer(_bridge, transform);
+            _gestures.Tick(_speaking, _toPlayer, _isInCombat, Time.deltaTime);
+            bool gesture = _bridge.IsUpperBodyGesture, fullBody = _bridge.IsBaseFullBody, action = _bridge.IsUpperBodyAction;
+            float target = UpperBodyWeight.Target(fullBody, action, _isInCombat, _bridge.IsFullBodyCombatLocomotion, gesture);
+            // A gesture fades slower than the combat poses, unless a reaction or a fight takes the body over.
+            _gestureFade = (gesture || (_gestureFade && _upperBodyWeight > 0f)) && !fullBody && !action && !_isInCombat;
+            _upperBodyWeight = UpperBodyWeight.Step(_upperBodyWeight, target, Time.deltaTime,
+                _gestureFade ? _gestures.BlendTime : _upperBodyBlendTime);
             _bridge.SetUpperBodyWeight(_upperBodyWeight);
             // Base locomotion: free tree ⇄ combat tree (spec-sword-shield-pack-locomotion), same blend time.
             _combatLocomotion = UpperBodyWeight.Step(_combatLocomotion, _isInCombat ? 1f : 0f, Time.deltaTime, _upperBodyBlendTime);
@@ -112,6 +121,12 @@ namespace Game.Animations
             _bridge.SetRising(false);
         }
 
+        public override void SetSpeaking(bool speaking, Vector3 toPlayer)
+        {
+            _speaking = speaking;
+            _toPlayer = toPlayer;
+        }
+
         public override int MaxComboSteps => MAX_COMBO_STEPS;
 
         public override void TriggerAttack()
@@ -135,7 +150,11 @@ namespace Game.Animations
             _bridge.ResetAttackTriggers();
         }
 
-        public override void TriggerGetHit() => _bridge?.TriggerGetHit();
+        public override void TriggerGetHit()
+        {
+            _gestures?.Interrupt(_isInCombat);
+            _bridge?.TriggerGetHit();
+        }
         public override void TriggerDeath()  => _bridge?.TriggerDeath();
         public override void TriggerStagger(int variant) => _bridge?.PlayStagger(variant);
         public override void TriggerKnockDown() => _bridge?.PlayKnockDown();

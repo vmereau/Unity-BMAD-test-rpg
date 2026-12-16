@@ -80,6 +80,19 @@ Symmetric on both sides: bridge + driver.
   frame by `HandPoseDriver` (the one component that reads `EquipmentVisuals`); `IsFullBodyCombatLocomotion` adds "Base heads
   into `LockOn Locomotion`" (state name, not a tag). Without a `HandPoseDriver` the flag stays false (carry pose as before).
   `HumanoidAnimationBridge.TriggerGetHit` is skipped while `IsBaseFullBody` (GetHit has no clip and must not latch).
+- **Talking gestures (spec-dialogue-talking-gestures, NPCs only).** `EntityBrain.PushSpeaking` → `SetSpeaking(speaking,
+  toPlayer)` every frame → `HumanoidAIAnimationDriver` ticks a `DialogueGesturePlayer`, which polls `DialogueStage` and
+  asks the pure `DialogueGestureRules.Next` (Wait / Keep / Start / Release). No started / ended event: whatever clears the
+  line releases the gesture, and a state left alone ends by itself.
+  - Same mood while one plays → it continues (fast skipping never restarts it), unless it has under `minTimeLeft` 1 s left:
+    the line then gets its own as it ends. One gesture per line, even a long one.
+  - Waits for the Base blend and the turn to the player (`facingAngle` 35°, at most 0.5 s), then picks with
+    `DialogueGestureSetSO.Pick`: never the last one again, never one that reaches into a counter (`lowReach` vs the room in
+    the 0.35 m band under `counterHeight` 1.05 m) or a wall (`reach` vs the band above it); none left = idle. The probe looks
+    **toward the player**, not along the forward (the body may still be turning), and skips the NPC's own ragdoll bones.
+  - **A hit must call `Interrupt()`** (`TriggerGetHit`): a passive NPC keeps talking when struck and GetHit has no full-body
+    state, so nothing else would stop the gesture. A fight leaves through the state's own `IsInCombat` transition.
+  - The gesture's weight fades with the set's `blendTime` (0.3 s), not `_upperBodyBlendTime`, until the weight is back at 0.
 - **Hand poses: one driver for the Player and NPCs** (spec-hand-pose-layer). `HandPoseDriver` (on `Player` and `NPC_base
   Variant`, beside the bridge and `EquipmentVisuals`) runs the pure `HandPoseRule` every frame and writes the result with
   `HumanoidAnimationBridge.SetHandPoses` (ints, written on change). Inputs: weapon in hand = `EquipmentVisuals.IsDrawn &&

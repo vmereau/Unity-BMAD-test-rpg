@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Odo, the lad I've looked after since we came off the same cart, couldn't leave it alone. He swore you could hear something through that crack at night, slow, like breathing. I told him it was the wind in the rock. He didn't believe me, and I'm not sure I did either.
   nextNode: {fileID: 11400000, guid: cc55b4a53e557d04fb7fdbd05cf58ce8, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 5
   _id: 69290a930be86674e9a3f1f2de029097

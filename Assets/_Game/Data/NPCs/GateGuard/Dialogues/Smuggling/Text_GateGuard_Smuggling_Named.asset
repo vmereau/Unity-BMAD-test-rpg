@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Five coin. You know what a healer back in the kingdom asks for a fever? More than the Company pays me in a month. I don't carry anything, I don't touch anything. I look at the road when the boats go by. That's all. Please. That's all it is.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 3
   _id: d830711418839ff4bb93661fb9cb4fbf

@@ -14,55 +14,68 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
   text: Boats? I watch the road, not the water. There's nothing on the lake at night but fog.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 4
   _id: f2ad0d67dc8357547b07ad3f06d94d03
   choices:
   - text: Brann's tally says the gate let the second boat through, for five extra.
     requiredMemory: {fileID: 11400000, guid: 40aaeeedf4a159a45b2e2c4eef5d987b, type: 2}
     nextNode: {fileID: 11400000, guid: d830711418839ff4bb93661fb9cb4fbf, type: 2}
     dialogueFact: {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: There's a gang key in the chest by your bed.
     requiredMemory: {fileID: 11400000, guid: 86e97bf8bf70f1e48bcc37eceaf7fe0f, type: 2}
     nextNode: {fileID: 11400000, guid: d830711418839ff4bb93661fb9cb4fbf, type: 2}
     dialogueFact: {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I handed you Brann's coin myself.
     requiredMemory: {fileID: 11400000, guid: ce77ccd34c56f0f429aaef6d392ca48f, type: 2}
     nextNode: {fileID: 11400000, guid: d830711418839ff4bb93661fb9cb4fbf, type: 2}
     dialogueFact: {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I handed you Brann's coin myself.
     requiredMemory: {fileID: 11400000, guid: 39f1513dd34dada40aec4621f836a95b, type: 2}
     nextNode: {fileID: 11400000, guid: d830711418839ff4bb93661fb9cb4fbf, type: 2}
     dialogueFact: {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: Nothing.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []

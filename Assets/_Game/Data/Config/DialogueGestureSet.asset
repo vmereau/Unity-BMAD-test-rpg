@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea38a654a31df774a80f77736a2dfd55, type: 3}
+  m_Name: DialogueGestureSet
+  m_EditorClassIdentifier: Game::Game.Dialogue.DialogueGestureSetSO
+  gestures:
+  - mood: 3
+    clip: {fileID: -203655887218126122, guid: c4698ad8016660a4385c6b1598abb3d4, type: 3}
+    reach: 0.37
+    lowReach: 0.36
+  - mood: 3
+    clip: {fileID: -203655887218126122, guid: 54caee0be92958d418828fa666c3615e, type: 3}
+    reach: 0.42
+    lowReach: 0.36
+  - mood: 2
+    clip: {fileID: -203655887218126122, guid: 01ac139b5b0635f438f3376550242f90, type: 3}
+    reach: 0.82
+    lowReach: 0.67
+  - mood: 2
+    clip: {fileID: -203655887218126122, guid: ca2ed3d779ce7484dbfa08928776a387, type: 3}
+    reach: 0.14
+    lowReach: 0.14
+  - mood: 2
+    clip: {fileID: -203655887218126122, guid: d306736b2c305a14d8592163f8068f41, type: 3}
+    reach: 0.61
+    lowReach: 0.48
+  - mood: 1
+    clip: {fileID: -203655887218126122, guid: 52241cdf0fd38cd49af1353aebbd0b82, type: 3}
+    reach: 0.55
+    lowReach: 0.52
+  - mood: 1
+    clip: {fileID: -203655887218126122, guid: 547f8872fc88ac746b0df7f853e52ccd, type: 3}
+    reach: 0.49
+    lowReach: 0.48
+  - mood: 1
+    clip: {fileID: -203655887218126122, guid: 0cf5da522a1a31e4a92caf14dd6be5c9, type: 3}
+    reach: 0.5
+    lowReach: 0.35
+  - mood: 0
+    clip: {fileID: -203655887218126122, guid: a582f51b0586da24dad15d88a5afab46, type: 3}
+    reach: 0.08
+    lowReach: 0.08
+  - mood: 0
+    clip: {fileID: -203655887218126122, guid: 20d0c95c179470845a1ec03309506018, type: 3}
+    reach: 0.56
+    lowReach: 0.51
+  - mood: 0
+    clip: {fileID: -203655887218126122, guid: ea9247ba1ddd7b7459b539e2ca46f938, type: 3}
+    reach: 0.12
+    lowReach: 0.12
+  - mood: 0
+    clip: {fileID: -203655887218126122, guid: 885af17758faecb4c90be471735ea320, type: 3}
+    reach: 0.58
+    lowReach: 0.46
+  - mood: 4
+    clip: {fileID: -203655887218126122, guid: 7d6470671c6b6d349a3e618ff0e852f1, type: 3}
+    reach: 0.47
+    lowReach: 0.42
+  - mood: 4
+    clip: {fileID: -203655887218126122, guid: 3b156f1de77218746839727290110f5c, type: 3}
+    reach: 0.73
+    lowReach: 0.68
+  - mood: 4
+    clip: {fileID: -203655887218126122, guid: 77a592d06896efc429e2008d2fd4c360, type: 3}
+    reach: 0.08
+    lowReach: 0.08
+  - mood: 5
+    clip: {fileID: -203655887218126122, guid: c9435bf0694789b448a2c4dad2ee867f, type: 3}
+    reach: 0.15
+    lowReach: 0.15
+  - mood: 5
+    clip: {fileID: 7400000, guid: 5527e5a02ab45b142a3e15ad444e92d7, type: 2}
+    reach: 0.38
+    lowReach: 0.38
+  - mood: 6
+    clip: {fileID: -203655887218126122, guid: 38141d020ce2f594994c625aaf6168fb, type: 3}
+    reach: 0.56
+    lowReach: 0.56
+  - mood: 6
+    clip: {fileID: 7400000, guid: a931ad8d57b5a25408e9e8f541565f9f, type: 2}
+    reach: 0.41
+    lowReach: 0.41
+  blendTime: 0.3
+  crossfadeTime: 0.25
+  minTimeLeft: 1
+  facingAngle: 35
+  maxTurnWait: 0.5
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 257
+  counterHeight: 1.05
+  probeBand: 0.35
+  probeRadius: 0.08

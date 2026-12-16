@@ -29,6 +29,18 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
 - Every new way to open a dialogue goes through `EnterDialogue(speaker)`: set `NPCDialogueRequestData.speaker`, or the
   conversation has no staging.
 
+### Line mood and gestures (spec-dialogue-talking-gestures)
+
+- **`DialogueNode._mood`** (`DialogueMood`: Neutral default, Explain, Angry, Afraid, Refuse, Sad, Warm) = what the body shows;
+  **`_delivery`** = how the voice sounds. Two fields because they differ ("whispered, afraid"), but never fill both for the same
+  thing: a Neutral line delivered as Shout / Threat already plays as Angry (`DialogueMoodRules.Resolve`). The later
+  facial animation reads the same mood.
+- **The line on screen** is part of the polled state: `DialogueStage.HasLine`, `LineMood`, `LineSerial` (+1 per line). Set by
+  `DialogueSystem.SpeakLine` for voiced and unvoiced lines alike; cleared by the topic list, an empty choice text, the trade
+  window and the close. `IsStaged` alone doesn't mean somebody is talking.
+- Who plays them: `DialogueGesturePlayer` (`Scripts/Core/Animations/CLAUDE.md`). Lines without a mood nod or make a small
+  hand gesture; only the lines that carry a feeling need one.
+
 ---
 
 ## Forced lines and topics (NPC-initiated)

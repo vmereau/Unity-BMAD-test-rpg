@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Same gruel every day and the body forgets how to be strong. Eat something new and it remembers.
   nextNode: {fileID: 11400000, guid: cd2e61ad2e538064584ae45f33449ff4, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
   _id: 2b07cda0f63940c418e0b36982ce7dbc

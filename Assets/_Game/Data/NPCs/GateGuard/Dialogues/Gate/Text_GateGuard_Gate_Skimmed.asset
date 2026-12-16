@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Five? It's five a boat, and there were two... No. I'm sorry, I'm not calling you a liar. I'll take it. I'll ask him myself.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 5
   _id: 1e8eac754f87e7546b2a4c78aa241569

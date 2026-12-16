@@ -19,7 +19,7 @@ retarget), the two-handed override maps it to `2hand blocking` too); the two-han
   blend, below; sneak states) **and every full-body action** — `Attack_1/2/3_State` (AnyState → `Attack_1`), jump/fall/land,
   dodge, `Stagger_1/2`, `KnockedDown → GettingUp`, `Death`, `GetHit`. **`UpperBody`** (index 1, `UpperBodyMask`, Override,
   default weight **0**) holds only `LockOn Locomotion` (default), `CombatIdle` (the weapon carry pose, IsInCombat),
-  AnyState → `Block_State` / `Draw_State` / `Sheathe_State`, and the bow aim states. No twins: **a new Base state needs
+  AnyState → `Block_State` / `Draw_State` / `Sheathe_State`, the bow aim states and the NPCs' `Gesture_*` states. No twins: **a new Base state needs
   nothing on UpperBody** — tag it instead (below).
 - **UpperBody weight** is not authored: `PlayerAnimationDriver` / `HumanoidAIAnimationDriver` step it every frame with
   `UpperBodyWeight` (`Scripts/Core/Animations/`) from the Animator's **state tags**, read on each layer's destination
@@ -28,7 +28,9 @@ retarget), the two-handed override maps it to `2hand blocking` too); the two-han
   full-body combat locomotion archetype while Base heads into `LockOn Locomotion` (below) → 0; else 0 (blend `PlayerConfigSO.upperBodyBlendTime` / the NPC driver's `_upperBodyBlendTime`, 0.15 s).
   Tags: `Attack` = the three attack states; `FullBody` = JumpRise, Falling, Dodging, Dodge back, Stagger_1/2,
   KnockedDown, GettingUp, Death, Dead, Unconscious, Sleeping, Swim Locomotion, PickUp, Execute (not Landing: a block / draw
-  pressed on landing must show); `UpperBodyAction` = Block, Draw, Sheathe, Drink, BowDrawArrow/Aim/Fire. **A new
+  pressed on landing must show); `UpperBodyAction` = Block, Draw, Sheathe, Drink, BowDrawArrow/Aim/Fire; `Gesture` = the talking
+  gestures (weight 1 unless Base is full-body, and the `LeftArm` layer keeps the torch arm up, which `UpperBodyAction`
+  would release). **A new
   full-body Base state must get the `FullBody` tag** or the carry pose plays over it in combat.
 - **Hand layers** (spec-hand-pose-layer): **`LeftHand`** (index 2) / **`RightHand`** (index 3), Override, weight **1**,
   finger-only masks (`Animations/HandPoses/HandMask_Left/Right`). They always replace the clips' fingers: one state per
@@ -241,6 +243,12 @@ interrupt cleanup (hitbox and `IsAttacking` stay on).
   (5 s; lowest point / grab at 1.75 s), root rotation / Y / XZ baked into pose. Timings mirrored in `CombatConfigSO`
   `knockoutLootGrabTime` / `knockoutLootClipDuration` — re-measure both if the trim changes. Written only through
   `HumanoidAnimationBridge.PlayPickUp()` (NPC knockout loot; the player doesn't use it yet).
+- **Talking gestures** (spec-dialogue-talking-gestures, NPCs only): **UpperBody** `Gesture_<clip>`, one state per clip of
+  `Animations/Gestures/`, tag `Gesture`, no incoming transition (`HumanoidAnimationBridge.PlayGesture` crossfades to the
+  state); exits: end of clip → `LockOn Locomotion`, `IsInCombat` → `CombatIdle`. **Built by `Tools/Characters/Build Dialogue
+  Gestures`** (`Editor/Characters/DialogueGestureBuilder.cs`), never by hand: it imports the clips, makes the corrected
+  copies, rebuilds the states, measures the reaches and fills `Data/Config/DialogueGestureSet.asset`. Adding a clip:
+  `Art/Characters/Humanoids/CLAUDE.md` → *Talking gesture clips*.
 - **Drink** (spec-potion-drink-animation, player + NPCs): **UpperBody** `Drink_State` (tag `UpperBodyAction`, speed 1.5),
   AnyState → it on `IsDrinking` (0.2 s, no self-transition); exit on `IsDrinking == false` → `LockOn Locomotion` /
   `CombatIdle` by `IsInCombat` (0.25 s, like `Block_State`). Legs keep walking. Clip `Animations/drink potion.fbx` trimmed to

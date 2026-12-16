@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Ten. Thank you. That's two boats. Tell him the road was clear. It always is.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 6
   _id: 1172497f3de8a1f4299ad52321dca66e

@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: Last season the lads on the south face broke into a crack wide enough for a man, and the rock opens up behind it. So Dace starts a new cut in there. Not with the likes of us, mind you. He took his best cutters, men he trusts, and told the rest of us to stay at our own benches.
   nextNode: {fileID: 11400000, guid: 69290a930be86674e9a3f1f2de029097, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
   _id: 7dd03dc32b778644f97ef35f1f9a16b7

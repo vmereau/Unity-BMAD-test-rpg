@@ -16,11 +16,15 @@ namespace Game.Dialogue
         [Tooltip("The NPC says this line in its own voice. For lines shared by many NPCs, and the topics of an NPC with its own voice " +
                  "(Tools/Audio/NPC Voices then asks for them).")]
         [SerializeField] private bool _voiced;
-        [Tooltip("How the line is said (used when voiced).")]
+        [Tooltip("How the line is said: the voice only. Shout / Threat also make a Neutral line's gesture an Angry one.")]
         [SerializeField] private BarkDelivery _delivery;
 
-        /// <summary>This node's line, tied to its voice clips when it is voiced.</summary>
-        public SpokenLine Spoken => _voiced ? new SpokenLine(this, 0, text, _delivery) : SpokenLine.Unvoiced(text);
+        [Header("Body (spec-dialogue-talking-gestures)")]
+        [Tooltip("What the speaking NPC's body shows while it says the line. Neutral needs no thought: leave it for ordinary lines.")]
+        [SerializeField] private DialogueMood _mood;
+
+        /// <summary>This node's line, tied to its voice clips when it is voiced (an unvoiced one keeps its delivery for the gesture).</summary>
+        public SpokenLine Spoken => new(_voiced ? this : null, 0, text, _delivery, _mood);
 
         [Tooltip("Stable id (the asset GUID, synced in the editor). Keys the persisted 'seen' state of this node and its choices.")]
         [SerializeField] private string _id;

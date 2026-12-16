@@ -14,55 +14,68 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
   text: He went in the night before, I'm sure of it, and they shut him in. I can't go and look myself. If Dace catches me near that door I'll be hauling till I drop, and I'm too old to run from his guards.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 5
   _id: 6b7c71c8d44c28745b4caba957a919f1
   choices:
   - text: What happened to the men who worked in there?
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: 3c21608ec1605184fac90bfdb20472b7, type: 2}
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: How would I get in?
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: 5e0509a31331a3e4d896de1ff308fb53, type: 2}
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I'll find out what happened to him.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: e91e9bc7907b7c342be9f8beca3228d0, type: 2}
     dialogueFact: {fileID: 11400000, guid: ca5e108bd56096c4999f3564d71bd81d, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: Not my business.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: b4be72ee4cd54db4ab5f4599996b80c4, type: 2}
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I've been behind that door already. I found him.
     requiredMemory: {fileID: 11400000, guid: 8197a36b733c00d4d907b72ae9521a57, type: 2}
     nextNode: {fileID: 11400000, guid: 3bba7a562350f8a43ad198b0ac7ceecb, type: 2}
     dialogueFact: {fileID: 11400000, guid: ca5e108bd56096c4999f3564d71bd81d, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []

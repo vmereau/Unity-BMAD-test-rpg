@@ -13,13 +13,17 @@ namespace Game.Dialogue
         public readonly int Id;
         public readonly string Text;
         public readonly BarkDelivery Delivery;
+        /// <summary>What the speaker's body shows (dialogue only; barks have none). Never changes the voice.</summary>
+        public readonly DialogueMood Mood;
 
-        public SpokenLine(ScriptableObject source, int id, string text, BarkDelivery delivery)
+        public SpokenLine(ScriptableObject source, int id, string text, BarkDelivery delivery,
+            DialogueMood mood = DialogueMood.Neutral)
         {
             Source = source;
             Id = id;
             Text = text;
             Delivery = delivery;
+            Mood = mood;
         }
 
         public bool HasText => !string.IsNullOrEmpty(Text);

@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
   text: New face! You look like you've been eating dust.
   nextNode: {fileID: 11400000, guid: a8d01970d94dffe42af2d992fa62a545, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 6
   _id: 86cf09b346fd5c144aa4842b2279f8e2

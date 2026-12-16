@@ -426,6 +426,7 @@ namespace Game.AI
         private void OnDisable()
         {
             _active.Remove(this);
+            if (_animationDriver != null) _animationDriver.SetSpeaking(false, Vector3.zero);
             if (_state == EntityState.Sleeping) ExitSleepPose(true); // unload / respawn: OnEnable re-applies the routine
             RestoreAgentUpdates(); // died in bed: a respawned body must move with its agent again
             EndTactics(); // brain disabled alone: no token or disabled agent rotation left behind
@@ -511,6 +512,8 @@ namespace Game.AI
 
         private void Update()
         {
+            PushSpeaking();
+
             // Any exit from an own-goods chase spends the openers — including the ones that bypass EndPursuit
             // (a hit or knockout mid-chase, a hostile taking over).
             if (_pursuitOwnGoods && !IsChasingThief) SpendWitnessedOpeners();
@@ -1436,6 +1439,18 @@ namespace Game.AI
 
         /// <summary>This NPC is the one the player talks to (or trades with) right now.</summary>
         private bool IsSpeakerInDialogue => DialogueStage.IsStaged && DialogueStage.Speaker == SpeechSource;
+
+        // Every state talks (toll, scold, pursuit held by the talk): the gesture of the line on screen follows from here.
+        private void PushSpeaking()
+        {
+            if (_animationDriver == null) return;
+            bool speaking = IsSpeakerInDialogue;
+            Vector3 toPlayer = Vector3.zero;
+            FactionMember player = speaking ? TargetRegistry.Player : null;
+            if (player != null) toPlayer = player.Transform.position - transform.position;
+            toPlayer.y = 0f;
+            _animationDriver.SetSpeaking(speaking, toPlayer);
+        }
 
         // Idle / Patrolling while the player talks to it (spec-dialogue-staging-camera-and-facing): stand and turn to the
         // player; the route, the wait at a waypoint or the spot resumes afterwards. A detection ends it at once. True while
