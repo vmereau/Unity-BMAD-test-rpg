@@ -13,13 +13,16 @@
   behaviour, no Suspicious / Searching. With it active, stealth targets (`FactionMember.StealthTarget != null`
   — the player) are skipped by the radius scan and acquired only through awareness; NPC-vs-NPC keeps the radius.
 - Idle/Patrol: full awareness → `RespondToDetectedTarget()` (Warning/Engaging rules unchanged); awareness ≥
-  `suspicionThreshold` → **Suspicious** (stopped, turns to `LastSeenPosition`, back to the same waypoint when
+  `suspicionThreshold` → **Suspicious** (stopped, turns to `LastSeenPosition` once 30° off it, back to the same waypoint when
   awareness drains to 0). Alerted states tick perception with `engaged = true`: 360° tracking within
   `DisengageRange`, awareness held at 1.
 - Warning/Engaging/Attacking: `TimeSinceSeen >= Entity.LoseSightTime` → **Searching** (walk to last seen,
   rotate in place `SearchDuration`, then resume). Engaging chases `LastSeenPosition` while out of sight.
   Re-sighted during search → Engaging with no warning. `CancelWarning`, `DisengageFromCombat` and death reset
   perception (otherwise the held awareness of 1 re-detects instantly).
+- **NPCs turn with stepping clips** in Suspicious / Watching / Confronting / KeepingWatch (`EntityBrain.TurnTo`,
+  `Scripts/Core/Animations/CLAUDE.md` → Turn in place); `suspiciousTurnSpeed` / `witnessTurnSpeed` only serve bodies without
+  the clips (monsters). While the player talks to that NPC it steps from 10° instead. Keep `trackAngle` (30°) under half the view angle (55°), or a waiting NPC loses sight of the player.
 - **Damage reaction:** every damage source (`PlayerCombat`, `EntityMeleeAttacker`) calls
   `ISneakAttackTarget.NotifyHitBy(attacker)` right before `TakeDamage`; `EntityHealth.HealthChanged` (same GO)
   then engages **that attacker** if it is hostile (never a bystander), while Idle/Patrolling/Suspicious/
@@ -32,7 +35,7 @@
   counts while the target **sneaks** (walking drains awareness); sight range = profile `WitnessRange` (no sneak
   multiplier), proximity = the sneaking one. The bandit references the same profile harmlessly — the player is
   hostile to it, so the hostile branch always wins. Brain: `RespondToDetectedTarget` routes a witnessed target
-  (`IsWitnessTarget()`) to **Watching** (agent stopped, faces the player at `witnessTurnSpeed`, ticked with
+  (`IsWitnessTarget()`) to **Watching** (agent stopped, steps round to the player once 30° off them, ticked with
   `engaged = true` → tracks 360° within `WitnessWatchRange` even if the player stands up), a hostile one to
   Warning / Engaging. Exit: flat distance > `WitnessWatchRange`, no LOS for `witnessLoseSightTime`, or a hostile
   found by the throttled radius scan (→ normal reaction) → perception reset + `ResumeNonCombat()`. Being hit

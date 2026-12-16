@@ -31,6 +31,13 @@ namespace Game.Animations
             return best;
         }
 
+        /// <summary>
+        /// Degrees off its goal at which a standing NPC starts a turn: <c>minAngle</c>, or <c>trackAngle</c> for a goal that moves
+        /// about (it would shuffle without a stop).
+        /// </summary>
+        public static float StartAngle(TurnInPlaceSetSO set, bool tracking) =>
+            tracking ? Mathf.Max(set.minAngle, set.trackAngle) : set.minAngle;
+
         /// <summary>How much of the clip plays over its copy that steps on the spot (0..1).</summary>
         public static float Amount(float angle, float clipAngle) =>
             Mathf.Approximately(clipAngle, 0f) ? 0f : Mathf.Clamp01(Mathf.Abs(angle / clipAngle));

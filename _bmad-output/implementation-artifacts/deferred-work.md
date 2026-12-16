@@ -2660,7 +2660,9 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 ## From spec-dialogue-turn-in-place (2026-12-16)
 
-- **Other NPC turns on the spot still slide the feet** (outside that spec): back to the spot's facing after a talk
-  (`EntityBrain.HandleRoutineArrival`), a toll or theft scold (`HandleIntercepting`, `HandleConfronting`), suspicious /
-  watching / keeping watch (`HandleSuspicious`, `HandleWatching`, `HandleKeepingWatch`). An NPC that turns suspicious
-  mid-talk drops its turn clip and slides the rest. The turn clips can serve them through `AIAnimationDriver.TryTurnInPlace`.
+- ~~**Other NPC turns on the spot still slide the feet**~~ Done 2026-12-16: `spec-npc-turn-in-place-outside-dialogue.md`.
+
+## From spec-npc-turn-in-place-outside-dialogue (2026-12-16)
+
+- **A searching NPC still slides its feet** while it looks around (`EntityBrain.HandleSearching`, a steady 90°/s): left out of
+  that spec. It needs a look-around clip, or a few stepped turns with pauses; also the non-combat trespass search.

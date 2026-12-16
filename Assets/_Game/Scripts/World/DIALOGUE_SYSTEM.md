@@ -26,8 +26,8 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
   took damage (`PlayerHealth.DamageRevision`), or the speaker is destroyed, inactive, down or `IsInCombat`. A speaker hit
   without entering combat (passive NPC) keeps talking. **Player hit** during a toll or a theft return = refusal, like Escape. **Speaker drawn into a fight**:
   the toll aborts (collector disturbed) and a theft return ends unanswered (no refusal brawl; the thief keeps the goods).
-- **The speaker steps round to the player** (spec-dialogue-turn-in-place): under 10° off it stays as it stands. Not in the
-  states that face the player themselves (a toll or scold: plain rotation), nor on the way back to its spot facing.
+- **The speaker steps round to the player** (spec-dialogue-turn-in-place): under 10° off it stays as it stands. A
+  toll or a scold, and the way back to its spot facing, step the same way.
   Details: `Scripts/Core/Animations/CLAUDE.md` → Turn in place.
 - Every new way to open a dialogue goes through `EnterDialogue(speaker)`: set `NPCDialogueRequestData.speaker`, or the
   conversation has no staging.

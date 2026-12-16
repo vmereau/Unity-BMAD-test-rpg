@@ -41,7 +41,7 @@
   none left → stands (one warning). Applied at once while Idle /
   Patrolling, else on the next non-combat return (`ResumeNonCombat`, `CancelWarning`, `DisengageFromCombat`) — so combat
   / witness / theft flows need no routine checks. Idle on a stand target walks there, stops within
-  `WaypointArrivalThreshold`, then turns to the spot's yaw.
+  `WaypointArrivalThreshold`, then steps round to the spot's yaw (under 10° off it stays as it stands).
 - Walking changes wait while `CursorManager.IsLocked` is false (dialogue / trade / menus — the NPC never walks off
   mid-conversation); snaps don't. A snap while Suspicious / Watching / KeepingWatch drops the flow (perception reset, watched area cleared) and warps;
   combat / Pursuing / Confronting keep the target for their exit (walk). Requests before `Start` completed, on a disabled
@@ -121,7 +121,7 @@
   stepping clip that leads the root (`Scripts/Core/Animations/CLAUDE.md` → Turn in place); `npcTurnSpeed` is the fallback without clips.
   Noticing a trespass or theft mid-talk starts the chase, held in place until the talk closes (`HandlePursuing`).
   An NPC crossing a door finishes the crossing (`NpcDoorUser` moves it), then stops and turns.
-  States that already face the player (Intercepting, Confronting) are untouched. Stage rules: `Scripts/World/DIALOGUE_SYSTEM.md` → Staging.
+  States that already face the player (Intercepting, Confronting) keep their own handler. Stage rules: `Scripts/World/DIALOGUE_SYSTEM.md` → Staging.
 - **`NPCPresence`** overrides `Interact()`: dead / unconscious → `base.Interact()` (loot, never dialogue); alive and out of
   combat → raises `_onDialogueRequested`; in combat → blocked. Prompt `"Loot"` / `"Talk"` / `""`;
   `CanInteract => IsLootable || IsExecutable || (IsAliveAndOutOfCombat && !IsHostileToPlayer && (IsAvailable || IsAsleep ||

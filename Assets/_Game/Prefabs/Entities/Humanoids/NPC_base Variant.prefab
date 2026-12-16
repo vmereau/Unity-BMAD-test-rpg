@@ -550,6 +550,7 @@ MonoBehaviour:
   - {fileID: 5512345678901234562}
   - {fileID: 795781026889436326}
   _upperBodyBlendTime: 0.15
+  _turnSet: {fileID: 11400000, guid: 75a584a7b85db3f4ea2a9388bea5d5f8, type: 2}
 --- !u!114 &2207314383247992086
 MonoBehaviour:
   m_ObjectHideFlags: 0

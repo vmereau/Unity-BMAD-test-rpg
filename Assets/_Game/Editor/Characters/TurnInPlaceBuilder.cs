@@ -27,7 +27,7 @@ namespace Game.Editor.Characters
         public const string FOLDER = "Assets/_Game/Art/Characters/Humanoids/Animations/Turning";
         public const string SET_PATH = "Assets/_Game/Data/Config/TurnInPlaceSet.asset";
         private const string STEP_FOLDER = FOLDER + "/Steps";
-        private const string STAGING_PATH = "Assets/_Game/Data/Config/DialogueStagingConfig.asset";
+        public const string NPC_PREFAB_PATH = "Assets/_Game/Prefabs/Entities/Humanoids/NPC_base Variant.prefab";
         private const string REST_STATE = "LockOn Locomotion";
         private const float COMBAT_EXIT_SECONDS = 0.15f;
         private const float MEASURE_STEP = 1f / 60f;
@@ -44,7 +44,6 @@ namespace Game.Editor.Characters
         public static string Build()
         {
             var controller = Load<AnimatorController>(HandPoseBuilder.CONTROLLER_PATH);
-            var staging = Load<DialogueStagingConfigSO>(STAGING_PATH);
             var body = Load<GameObject>(DialogueGestureBuilder.AVATAR_PATH);
             Avatar avatar = AssetDatabase.LoadAllAssetsAtPath(DialogueGestureBuilder.AVATAR_PATH).OfType<Avatar>().FirstOrDefault();
             if (avatar == null) throw new InvalidOperationException($"no avatar in {DialogueGestureBuilder.AVATAR_PATH}");
@@ -67,14 +66,23 @@ namespace Game.Editor.Characters
             if (turns.Count == 0) throw new InvalidOperationException($"no clip in {FOLDER}");
             set.turns = turns.ToArray();
             EditorUtility.SetDirty(set);
-            if (staging.turns == null)
-            {
-                staging.turns = set;
-                EditorUtility.SetDirty(staging);
-            }
             BuildStates(controller, set);
             AssetDatabase.SaveAssets();
+            AssignSet(set);
             return "built " + string.Join(", ", turns.Select(t => $"{t.clip.name} ({t.angle:F0}°, {t.clip.length:F2} s)"));
+        }
+
+        /// <summary>Gives the set to the driver every NPC inherits (<see cref="NPC_PREFAB_PATH"/>).</summary>
+        public static void AssignSet(TurnInPlaceSetSO set)
+        {
+            var driver = Load<GameObject>(NPC_PREFAB_PATH).GetComponent<HumanoidAIAnimationDriver>();
+            if (driver == null) throw new InvalidOperationException($"no HumanoidAIAnimationDriver on {NPC_PREFAB_PATH}");
+            var serialized = new SerializedObject(driver);
+            SerializedProperty field = serialized.FindProperty("_turnSet");
+            if (field.objectReferenceValue == set) return;
+            field.objectReferenceValue = set;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SavePrefabAsset(driver.gameObject);
         }
 
         private static void ConfigureImport(string path, string name, Avatar avatar)

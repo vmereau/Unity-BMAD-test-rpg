@@ -61,13 +61,20 @@ namespace Game.Animations
         /// <summary>
         /// Asked every frame while this NPC should face a point <paramref name="angle"/> degrees to its right (- = left):
         /// steps there (spec-dialogue-turn-in-place). True = turn the root by <paramref name="yaw"/> degrees this frame and no
-        /// more; not asking any longer ends the turn. Default false: no turn clips (monsters), the caller turns the root.
+        /// more; not asking any longer ends the turn. <paramref name="tracking"/>: the point moves about, so it stands still
+        /// until the point is well off its facing. Default false: no turn clips (monsters), the caller turns the root.
         /// </summary>
-        public virtual bool TryTurnInPlace(float angle, out float yaw)
+        public virtual bool TryTurnInPlace(float angle, bool tracking, out float yaw)
         {
             yaw = 0f;
             return false;
         }
+
+        /// <summary>It should face something else now: a running turn blends out, the next request starts anew. Default no-op.</summary>
+        public virtual void EndTurn() { }
+
+        /// <summary>A turn clip leads the root right now: nothing else may move or turn it. Default false.</summary>
+        public virtual bool IsTurning => false;
         public virtual void TriggerDeath() { }
         public virtual void EnableRagdoll() { }
         public virtual void SetWarning(bool active) { }

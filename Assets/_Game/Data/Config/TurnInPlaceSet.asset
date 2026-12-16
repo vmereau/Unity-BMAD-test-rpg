@@ -2854,6 +2854,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   minAngle: 10
+  trackAngle: 30
   speed: 1.2
   smallTurnLift: 0.8
   blendInTime: 0.12

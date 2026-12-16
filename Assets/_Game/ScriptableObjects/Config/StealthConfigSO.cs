@@ -63,13 +63,13 @@ namespace Game.Stealth
         public float sneakingVisibilityHeight = 0.9f;
 
         [Header("Behaviour")]
-        [Tooltip("Degrees/second a suspicious entity turns toward the last seen point.")]
+        [Tooltip("Degrees/second a suspicious entity turns toward the last seen point. Bodies with turn clips (NPCs) step round instead.")]
         public float suspiciousTurnSpeed = 180f;
         [Tooltip("Degrees/second a searching entity rotates in place at the last seen point.")]
         public float searchTurnSpeed = 90f;
 
         [Header("Witness (non-hostile NPCs)")]
-        [Tooltip("Degrees/second a watching witness turns to face the player.")]
+        [Tooltip("Degrees/second a watching witness turns to face the player. Bodies with turn clips (NPCs) step round instead.")]
         public float witnessTurnSpeed = 240f;
         [Tooltip("Seconds without line of sight before a watching witness gives up and resumes its routine.")]
         public float witnessLoseSightTime = 1.5f;

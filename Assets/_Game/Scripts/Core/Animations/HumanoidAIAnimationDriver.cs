@@ -1,4 +1,5 @@
 using Game.Core;
+using Game.Dialogue;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -32,6 +33,9 @@ namespace Game.Animations
 
         [Tooltip("Seconds for a full 0↔1 fade of the UpperBody layer weight (combat carry pose in / out, attack start / end).")]
         [Min(0.01f)] [SerializeField] private float _upperBodyBlendTime = 0.15f;
+
+        [Tooltip("Clips it steps with while it turns on the spot (spec-dialogue-turn-in-place). Assigned by Tools/Characters/Build Turn In Place. None = its root turns while the idle plays.")]
+        [SerializeField] private TurnInPlaceSetSO _turnSet;
 
         private Rigidbody[] _ragdollBodies;
         private bool _ragdollActive;
@@ -131,13 +135,17 @@ namespace Game.Animations
             _toPlayer = toPlayer;
         }
 
-        public override bool TryTurnInPlace(float angle, out float yaw)
+        public override bool TryTurnInPlace(float angle, bool tracking, out float yaw)
         {
             yaw = 0f;
             if (_bridge == null || !isActiveAndEnabled || _ragdollActive) return false;
-            _turns ??= new TurnInPlacePlayer(_bridge, transform);
-            return _turns.Request(angle, _walkSpeed, Time.deltaTime, Time.frameCount, out yaw);
+            _turns ??= new TurnInPlacePlayer(_bridge, transform, _turnSet);
+            return _turns.Request(angle, tracking, _walkSpeed, Time.deltaTime, Time.frameCount, out yaw);
         }
+
+        public override void EndTurn() => _turns?.End();
+
+        public override bool IsTurning => _turns != null && _turns.IsTurning;
 
         public override int MaxComboSteps => MAX_COMBO_STEPS;
 

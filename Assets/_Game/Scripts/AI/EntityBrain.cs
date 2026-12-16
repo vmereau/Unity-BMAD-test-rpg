@@ -303,6 +303,7 @@ namespace Game.AI
         private FactionMember _pickpocketGlareTarget;
         private float _pickpocketGlareUntil;
         private bool _conversing; // stopped by TickConversation: the agent must be released
+        private Transform _turnGoal; // what TurnTo last faced: its spot (or itself = the spawn facing), or a target
 
         /// <summary>Trespassers this owner spotted in its restricted areas (runtime only, not saved) — escalation hook.</summary>
         public int TrespassersSpotted { get; private set; }
@@ -702,8 +703,7 @@ namespace Game.AI
             if (_routineBed != null && _routineBed.IsNpcBed && HandleBedArrival()) return;
             Quaternion facing = _routineSpot != null ? _routineSpot.rotation : _spawnRotation;
             facing = Quaternion.Euler(0f, facing.eulerAngles.y, 0f);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, facing,
-                _persistentID.Entity.WarningTurnSpeed * Time.deltaTime);
+            TurnTo(facing * Vector3.forward, _routineSpot != null ? _routineSpot : transform, false, _persistentID.Entity.WarningTurnSpeed);
         }
 
         private void HandlePatrol()
@@ -751,7 +751,11 @@ namespace Game.AI
                 return;
             }
             if (_perception.HasLastSeenPosition)
-                FacePoint(_perception.LastSeenPosition, StealthConfig.suspiciousTurnSpeed);
+            {
+                // Out of scan range the target is dropped, its last seen spot isn't: still the same goal.
+                Transform goal = _perception.Target != null ? _perception.Target.Transform : _turnGoal;
+                TurnTo(_perception.LastSeenPosition - transform.position, goal, true, StealthConfig.suspiciousTurnSpeed);
+            }
         }
 
         // Owner that heard a trespasser: records the last in-area spot it sensed them at; once they are neither seen nor
@@ -793,6 +797,43 @@ namespace Game.AI
         // so NavMeshAgent auto-rotation does not apply.
         private void FaceTarget() =>
             FacePoint(_currentTarget.Transform.position, _persistentID.Entity.WarningTurnSpeed);
+
+        // Turns on the spot, out of combat (spec-npc-turn-in-place-outside-dialogue): asked every frame, it steps round with a
+        // turn clip and the root follows the feet. Without clips (monsters) the root turns at degPerSecond. goal = the thing
+        // faced: another one drops a running turn. tracking = it moves about: the NPC waits until it is well off its facing.
+        private void TurnTo(Vector3 direction, Transform goal, bool tracking, float degPerSecond)
+        {
+            // NpcDoorUser walks it out of the doorway and turns it: it faces its goal on the far side.
+            if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnOffMeshLink) return;
+            if (goal != _turnGoal) EndTurn();
+            _turnGoal = goal;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f) return;
+            if (_animationDriver != null && _animationDriver.TryTurnInPlace(
+                    Vector3.SignedAngle(transform.forward, direction, Vector3.up), tracking && !IsSpeakerInDialogue, out float yaw))
+            {
+                if (_animationDriver.IsTurning) StopCoasting();
+                if (yaw != 0f) transform.Rotate(0f, yaw, 0f, Space.World);
+                return;
+            }
+            FacePoint(transform.position + direction, degPerSecond);
+        }
+
+        // A stopped agent still coasts for ~0.15 s and turns the root along that drift: added to a clip measured at its start,
+        // the NPC ended up to 11° past its goal.
+        private void StopCoasting()
+        {
+            if (!_agent.isActiveAndEnabled || !_agent.isOnNavMesh || !_agent.isStopped) return;
+            if (_agent.velocity.sqrMagnitude < PURSUIT_MIN_SPEED * PURSUIT_MIN_SPEED) _agent.velocity = Vector3.zero;
+        }
+
+        private void TurnToTarget(FactionMember target, bool tracking, float degPerSecond) =>
+            TurnTo(target.Transform.position - transform.position, target.Transform, tracking, degPerSecond);
+
+        private void EndTurn()
+        {
+            if (_animationDriver != null) _animationDriver.EndTurn();
+        }
 
         private void FacePoint(Vector3 point, float degPerSecond)
         {
@@ -1129,7 +1170,7 @@ namespace Game.AI
                 _watchLostTimer += Time.deltaTime;
                 if (_watchLostTimer >= StealthConfig.witnessLoseSightTime) { EndWatching(); return; }
             }
-            FacePoint(_currentTarget.Transform.position, StealthConfig.witnessTurnSpeed);
+            TurnToTarget(_currentTarget, true, StealthConfig.witnessTurnSpeed);
         }
 
         private void EndWatching()
@@ -1475,19 +1516,8 @@ namespace Game.AI
         {
             FactionMember player = TargetRegistry.Player;
             if (player == null) return;
-            // NpcDoorUser walks it out of the doorway and turns it: it stops and faces the player on the far side.
-            if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnOffMeshLink) return;
-            Vector3 toPlayer = player.Transform.position - transform.position;
-            toPlayer.y = 0f;
-            // It steps round with a turn clip and the root follows the feet; without clips (monsters) the root just turns.
-            if (_animationDriver != null && toPlayer.sqrMagnitude >= 0.0001f
-                && _animationDriver.TryTurnInPlace(Vector3.SignedAngle(transform.forward, toPlayer, Vector3.up), out float yaw))
-            {
-                if (yaw != 0f) transform.Rotate(0f, yaw, 0f, Space.World);
-                return;
-            }
             DialogueStagingConfigSO config = DialogueStage.Config;
-            FacePoint(player.Transform.position, config != null ? config.npcTurnSpeed : _persistentID.Entity.WarningTurnSpeed);
+            TurnToTarget(player, false, config != null ? config.npcTurnSpeed : _persistentID.Entity.WarningTurnSpeed);
         }
 
         // Idle / Patrolling after a pickpocket catch: stand and face the thief until the glare ends. A detection (hostile,
@@ -1509,7 +1539,7 @@ namespace Game.AI
                 return true; // the detection handled this tick
             }
             if (agentLive) _agent.isStopped = true;
-            FacePoint(_pickpocketGlareTarget.Transform.position);
+            TurnToTarget(_pickpocketGlareTarget, true, _persistentID.Entity.WarningTurnSpeed);
             return true;
         }
 
@@ -1679,7 +1709,7 @@ namespace Game.AI
         {
             if (!IsLive(_currentTarget)) { EndPursuit("thief lost"); return; }
             if (!_confrontOpened && _currentTarget.Damageable.IsUnconscious) { EndPursuit("thief knocked out"); return; }
-            FacePoint(_currentTarget.Transform.position, StealthConfig.witnessTurnSpeed);
+            TurnToTarget(_currentTarget, false, StealthConfig.witnessTurnSpeed);
             _confrontTimer += Time.deltaTime;
             if (_pursuitArea != null) _pursuitArea.HoldGrace(StealthConfig.trespassGraceDuration);
             if (!CursorManager.IsLocked)
@@ -1832,7 +1862,7 @@ namespace Game.AI
             {
                 _watchHolding = true;
                 if (_agent.isOnNavMesh) _agent.isStopped = true;
-                FacePoint(targetPos, config.witnessTurnSpeed);
+                TurnToTarget(_currentTarget, true, config.witnessTurnSpeed);
                 return;
             }
             _watchHolding = false;
@@ -1848,9 +1878,11 @@ namespace Game.AI
                 : _persistentID.Entity.BaseSpeed;
             _agent.stoppingDistance = sensed ? follow : 0f;
             if (sensed || (_agent.destination - destination).sqrMagnitude > 0.01f) _agent.SetDestination(destination);
-            // The path ends short of the follow distance (player on a crate / ledge, avoidance): still face them.
-            if (sensed && _agent.velocity.sqrMagnitude < PURSUIT_MIN_SPEED * PURSUIT_MIN_SPEED)
-                FacePoint(targetPos, config.witnessTurnSpeed);
+            // The path ends short of the follow distance (player on a crate / ledge): still face them. Not while it sets off
+            // after them: a turn would start just to be dropped.
+            if (sensed && !_agent.pathPending && _agent.remainingDistance <= follow + _persistentID.Entity.WaypointArrivalThreshold
+                && _agent.velocity.sqrMagnitude < PURSUIT_MIN_SPEED * PURSUIT_MIN_SPEED)
+                TurnToTarget(_currentTarget, true, config.witnessTurnSpeed);
         }
 
         private void EndKeepingWatch(string reason)
@@ -2544,7 +2576,7 @@ namespace Game.AI
 
             if (_interceptStatus == InterceptStatus.Reached)
             {
-                FacePoint(target.Transform.position, _persistentID.Entity.WarningTurnSpeed);
+                TurnToTarget(target, false, _persistentID.Entity.WarningTurnSpeed);
                 return;
             }
 
@@ -2944,6 +2976,7 @@ namespace Game.AI
                 GameLog.Warn(TAG, $"{gameObject.name}: could not warp to its routine target {position} — walking instead");
                 return;
             }
+            EndTurn(); // the warp sets the facing: a running turn would add to it
             if (routeWaypoint != null)
             {
                 // Warped onto the nearest waypoint: the loop continues with the following one.
@@ -2994,7 +3027,7 @@ namespace Game.AI
                 {
                     // Still grumpy: keeps an eye on the player until lying down again.
                     if (absent) return false;
-                    FacePoint(player.Transform.position);
+                    TurnToTarget(player, true, _persistentID.Entity.WarningTurnSpeed);
                     return true;
                 }
             }
@@ -3136,15 +3169,6 @@ namespace Game.AI
             _agentUpdatesOffForSleep = false;
             _agent.updatePosition = true;
             _agent.updateRotation = true;
-        }
-
-        private void FacePoint(Vector3 point)
-        {
-            Vector3 direction = point - transform.position;
-            direction.y = 0f;
-            if (direction.sqrMagnitude < 0.0001f) return;
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(direction),
-                _persistentID.Entity.WarningTurnSpeed * Time.deltaTime);
         }
 
         // --- State transitions ---

@@ -93,14 +93,24 @@ Symmetric on both sides: bridge + driver.
   - **A hit must call `Interrupt()`** (`TriggerGetHit`): a passive NPC keeps talking when struck and GetHit has no full-body
     state, so nothing else would stop the gesture. A fight leaves through the state's own `IsInCombat` transition.
   - The gesture's weight fades with the set's `blendTime` (0.3 s), not `_upperBodyBlendTime`, until the weight is back at 0.
-- **Turn in place (spec-dialogue-turn-in-place, NPCs only).** `EntityBrain.FaceConversationPartner` asks
-  `AIAnimationDriver.TryTurnInPlace(angle, out yaw)` every frame → `TurnInPlacePlayer` (pure `TurnInPlaceRules`, data
-  `TurnInPlaceSetSO` on `DialogueStagingConfigSO.turns`). **The clip leads:** the brain rotates the root by the returned `yaw`
-  and by nothing else, or the planted foot slides. False (monsters, states missing, in combat) = the caller rotates at `npcTurnSpeed`.
+- **Turn in place (spec-dialogue-turn-in-place, spec-npc-turn-in-place-outside-dialogue, NPCs only).** Every turn of a standing
+  NPC out of combat goes through `EntityBrain.TurnTo` / `TurnToTarget`, which asks `AIAnimationDriver.TryTurnInPlace(angle,
+  tracking, out yaw)` every frame → `TurnInPlacePlayer` (pure `TurnInPlaceRules`, data `TurnInPlaceSetSO`, serialized on the
+  driver of `NPC_base Variant`). **The clip leads:** the brain rotates the root by the returned `yaw` and by nothing else, or
+  the planted foot slides. False (monsters, states missing, in combat) = the root rotates at the speed the call site gives.
+  - **Fixed goal** (post facing, talk, toll, scold): steps from `minAngle` (10°). **`tracking`** (suspicious, watching, keeping
+    watch, pickpocket glare, woken sleeper): stands still up to `trackAngle` (30°; 10° while the
+    player talks to it), or it would shuffle without a stop.
+  - `TurnTo` remembers the **thing faced** (spot or target transform, not the brain state): another one calls `EndTurn`, so
+    a talk closed mid-turn turns back at once, and Suspicious → Watching → talk keeps one turn going.
+  - **A stopped NavMeshAgent still coasts ~0.15 s and rotates the root along that drift**: the turn ended up to 11° past its
+    goal. `StopCoasting` zeroes the velocity under 0.2 m/s while a clip plays (`IsTurning`), and only then: a standing NPC must
+    still give way when others push it. No turn at all on an off-mesh link (`NpcDoorUser` moves and turns the root).
+  - Kept plain on purpose: combat (`FaceTarget`), looting (the pick-up clip holds Base: a request would never turn it), search.
   - Polled like the gestures: a turn lives while it is asked for; `Tick` blends it out once two frames pass without a request
     (one can be missed when the brain changes state; the two `Update` orders are not fixed).
   - Starts only from settled Base locomotion and under `maxWalkSpeed` (an NPC pushed around waits 1 s at most). The angle is
-    fixed at the start and never exceeds the clip's own (`Reach`); a rest above `minAngle` (10°) starts another turn.
+    fixed at the start and never exceeds the clip's own (`Reach`); a rest above the start angle starts another turn.
   - **A reaction must call `Cut()` before its trigger** (stagger, knockdown, unconscious, death: done in the driver). AnyState
     can't interrupt a `CrossFade` started from code: the reaction waited up to 0.2 s for the blend to end.
   - The root uses the clip time the Animator is **about to** show (`NextTime`): it evaluates after `Update`.

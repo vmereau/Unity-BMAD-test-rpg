@@ -1,7 +1,7 @@
 using System.Linq;
 using Game.Animations;
-using Game.Core;
 using Game.Dialogue;
+using Game.Editor.Characters;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -13,7 +13,6 @@ namespace Tests.EditMode
     public class TurnInPlaceTests
     {
         private const string CONTROLLER_PATH = "Assets/_Game/Art/Characters/Humanoids/Controllers/Humanoid_Template.controller";
-        private const string STAGING_PATH = "Assets/_Game/Data/Config/DialogueStagingConfig.asset";
 
         private TurnInPlaceSetSO _set;
 
@@ -36,7 +35,7 @@ namespace Tests.EditMode
         }
 
         private static TurnInPlaceSetSO BuiltSet =>
-            AssetDatabase.LoadAssetAtPath<DialogueStagingConfigSO>(STAGING_PATH).turns;
+            AssetDatabase.LoadAssetAtPath<TurnInPlaceSetSO>(TurnInPlaceBuilder.SET_PATH);
 
         // ── Which clip ────────────────────────────────────────────────────────
 
@@ -72,6 +71,15 @@ namespace Tests.EditMode
         public void Reach_StopsAtTheClipsOwnAngle(float angle, float clipAngle, float expected)
             => Assert.That(TurnInPlaceRules.Reach(angle, clipAngle), Is.EqualTo(expected));
 
+        [TestCase(30f, false, 10f)]
+        [TestCase(30f, true, 30f)]
+        [TestCase(0f, true, 10f)] // never under the smallest turn there is
+        public void StartAngle_IsLargerForAGoalThatMoves(float trackAngle, bool tracking, float expected)
+        {
+            _set.trackAngle = trackAngle;
+            Assert.That(TurnInPlaceRules.StartAngle(_set, tracking), Is.EqualTo(expected));
+        }
+
         // ── How much of it, and where in it ───────────────────────────────────
 
         [TestCase(45f, 90f, 0.5f)]
@@ -96,7 +104,7 @@ namespace Tests.EditMode
         public void BuiltSet_HasBothSides_AndItsProgressGoesFromNothingToAll()
         {
             TurnInPlaceSetSO set = BuiltSet;
-            Assert.That(set, Is.Not.Null, "DialogueStagingConfig.turns");
+            Assert.That(set, Is.Not.Null, TurnInPlaceBuilder.SET_PATH);
             foreach (float angle in new[] { 45f, -45f, 90f, -90f, 180f, -180f })
                 Assert.That(TurnInPlaceRules.Pick(set, angle), Is.GreaterThanOrEqualTo(0), $"a clip for {angle}°");
             foreach (TurnInPlaceSetSO.Turn turn in set.turns)
@@ -109,6 +117,15 @@ namespace Tests.EditMode
                     Assert.That(turn.progress.Evaluate(t), Is.GreaterThanOrEqualTo(turn.progress.Evaluate(t - 0.05f) - 0.01f),
                         $"{turn.clip.name} turns back at {t:F2}");
             }
+        }
+
+        /// <summary>The set comes from the NPC itself: turns outside a conversation must not depend on one having been staged.</summary>
+        [Test]
+        public void EveryNpc_InheritsTheSet()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TurnInPlaceBuilder.NPC_PREFAB_PATH);
+            var driver = new SerializedObject(prefab.GetComponent<HumanoidAIAnimationDriver>());
+            Assert.That(driver.FindProperty("_turnSet").objectReferenceValue, Is.SameAs(BuiltSet));
         }
 
         /// <summary>Root rotation baked into the pose = the feet swing with the body; "Original" = they creep in each blend.</summary>
@@ -169,7 +186,7 @@ namespace Tests.EditMode
             var monster = new GameObject("monster");
             monster.SetActive(false); // no bridge set up: the base answer only
             AIAnimationDriver driver = monster.AddComponent<MonsterAnimationDriver>();
-            Assert.That(driver.TryTurnInPlace(90f, out float yaw), Is.False);
+            Assert.That(driver.TryTurnInPlace(90f, false, out float yaw), Is.False);
             Assert.That(yaw, Is.Zero);
             Object.DestroyImmediate(monster);
         }
@@ -199,16 +216,15 @@ namespace Tests.EditMode
                 _ = Bridge.Animator; // resolves it
                 Animator.SetBool("IsGrounded", true);
                 for (int i = 0; i < 30; i++) Animator.Update(DT);
-                Player = new TurnInPlacePlayer(Bridge, _root.transform);
-                DialogueStage.Begin(_root.transform, AssetDatabase.LoadAssetAtPath<DialogueStagingConfigSO>(STAGING_PATH));
+                Player = new TurnInPlacePlayer(Bridge, _root.transform, BuiltSet);
             }
 
             /// <summary>One frame: the brain asks (or not), the driver ticks, the Animator evaluates.</summary>
-            public bool Step(float wanted, bool ask = true, float walkSpeed = 0f)
+            public bool Step(float wanted, bool ask = true, float walkSpeed = 0f, bool tracking = false)
             {
                 Frame++;
                 float yaw = 0f;
-                bool handled = ask && Player.Request(wanted - Yaw, walkSpeed, DT, Frame, out yaw);
+                bool handled = ask && Player.Request(wanted - Yaw, tracking, walkSpeed, DT, Frame, out yaw);
                 Yaw += yaw;
                 Player.Tick(Frame);
                 Animator.Update(DT);
@@ -220,11 +236,7 @@ namespace Tests.EditMode
 
             private static int[] TurnInPlaceTurnHashes => BuiltSet.turns.Select(t => t.StateHash).ToArray();
 
-            public void Dispose()
-            {
-                DialogueStage.End();
-                Object.DestroyImmediate(_root);
-            }
+            public void Dispose() => Object.DestroyImmediate(_root);
         }
 
         private static AnimatorController Controller => AssetDatabase.LoadAssetAtPath<AnimatorController>(CONTROLLER_PATH);
@@ -257,6 +269,65 @@ namespace Tests.EditMode
             for (int i = 0; i < 30; i++) npc.Step(180f, ask: false);
             Assert.That(npc.Yaw, Is.EqualTo(yaw));
             Assert.That(npc.InTurn, Is.False);
+        }
+
+        [TestCase(1f)]
+        [TestCase(-1f)]
+        public void ATrackedPlayer_IsFollowedOnlyPastTheTrackAngle(float side)
+        {
+            using var npc = new Npc(Controller);
+            float near = BuiltSet.trackAngle - 1f, far = BuiltSet.trackAngle + 5f;
+            for (int i = 0; i < 60; i++) Assert.That(npc.Step(side * near, tracking: true), Is.True, "handled: the caller must not turn it");
+            Assert.That(npc.Yaw, Is.Zero);
+            Assert.That(npc.InTurn, Is.False);
+            for (int i = 0; i < 120; i++) npc.Step(side * far, tracking: true);
+            Assert.That(npc.Yaw, Is.EqualTo(side * far).Within(0.5f), "then all the way");
+        }
+
+        [TestCase(1)] // just asked for
+        [TestCase(5)] // blending in
+        [TestCase(30)]
+        public void AnEndedTurn_StopsThere_ThenTheNextGoalGetsItsOwn(int frames)
+        {
+            using var npc = new Npc(Controller);
+            for (int i = 0; i < frames; i++) npc.Step(180f);
+            float yaw = npc.Yaw;
+            npc.Player.End();
+            npc.Step(-120f);
+            Assert.That(npc.Yaw, Is.EqualTo(yaw), "waits for the blend out");
+            for (int i = 0; i < 240; i++)
+            {
+                npc.Step(-120f);
+                Assert.That(npc.Yaw, Is.LessThanOrEqualTo(yaw + 1e-3f), "never on towards the old goal");
+            }
+            Assert.That(npc.Yaw, Is.EqualTo(-120f).Within(BuiltSet.minAngle));
+            Assert.That(npc.InTurn, Is.False);
+        }
+
+        [Test]
+        public void ATurnEndedInTheFrameItStarted_NeverPlays()
+        {
+            using var npc = new Npc(Controller);
+            npc.Player.Request(180f, false, 0f, DT, npc.Frame, out _);
+            Assert.That(npc.Player.IsTurning, Is.True);
+            npc.Player.End(); // before the Animator evaluates
+            Assert.That(npc.Player.IsTurning, Is.False);
+            for (int i = 0; i < 30; i++)
+            {
+                npc.Step(0f, ask: false);
+                Assert.That(npc.InTurn, Is.False, "frame " + i);
+            }
+            Assert.That(npc.Bridge.IsBaseLocomotion, Is.True);
+        }
+
+        [Test]
+        public void EndingNothing_IsHarmless()
+        {
+            using var npc = new Npc(Controller);
+            npc.Player.End();
+            for (int i = 0; i < 120; i++) npc.Step(90f);
+            npc.Player.End();
+            Assert.That(npc.Yaw, Is.EqualTo(90f).Within(0.5f));
         }
 
         [TestCase(2)] // blending in

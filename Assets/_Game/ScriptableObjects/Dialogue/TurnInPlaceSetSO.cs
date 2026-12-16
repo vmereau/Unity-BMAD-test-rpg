@@ -4,9 +4,9 @@ using UnityEngine;
 namespace Game.Dialogue
 {
     /// <summary>
-    /// The clips an NPC steps with while it turns to the player (spec-dialogue-turn-in-place). Filled, with one
+    /// The clips an NPC steps with while it turns on the spot (spec-dialogue-turn-in-place). Filled, with one
     /// <c>Humanoid_Template</c> Base state per clip, by <c>Tools/Characters/Build Turn In Place</c>. Assigned on
-    /// <c>DialogueStagingConfigSO.turns</c>. Read by <c>Game.Animations.TurnInPlaceRules</c>.
+    /// <c>HumanoidAIAnimationDriver</c> (<c>NPC_base Variant</c>) by that builder. Read by <c>Game.Animations.TurnInPlaceRules</c>.
     /// </summary>
     [CreateAssetMenu(menuName = "Config/Turn In Place Set", fileName = "TurnInPlaceSet")]
     public class TurnInPlaceSetSO : ScriptableObject
@@ -33,8 +33,10 @@ namespace Game.Dialogue
         [Tooltip("Filled by the builder from the clips in Animations/Turning.")]
         public Turn[] turns = Array.Empty<Turn>();
 
-        [Tooltip("Degrees off the player under which the NPC stays as it stands. Also how far past its own angle a clip is stretched before the next larger one is used.")]
+        [Tooltip("Degrees off its goal under which the NPC stays as it stands. Also how far past its own angle a clip is stretched before the next larger one is used.")]
         [Range(0f, 45f)] public float minAngle = 10f;
+        [Tooltip("Degrees off a goal that moves about (a player it is suspicious of, or watches) before the NPC steps round. Keep it under half its view angle (55°), or it loses sight of the player by waiting.")]
+        [Range(0f, 90f)] public float trackAngle = 30f;
         [Tooltip("Playback speed of the turn clips (1 = as recorded: 0.93 s for 90°, 1.63 s for 180°). The root follows.")]
         [Min(0.1f)] public float speed = 1.2f;
         [Tooltip("How high the feet step in the smallest turns, as a share of the full clip's step. Rebuild after a change.")]

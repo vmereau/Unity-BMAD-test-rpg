@@ -241,10 +241,13 @@ namespace Game.Animations
             return true;
         }
 
-        /// <summary>Blends a turn cut short back to locomotion. Only while Base is in (or heading into) it.</summary>
-        public void StopTurn(int stateHash, float crossfadeTime)
+        /// <summary>
+        /// Blends a turn cut short back to locomotion. Only while Base is in (or heading into) it, or it was asked for and the
+        /// Animator hasn't evaluated since (<paramref name="notShownYet"/>): its crossfade would still start.
+        /// </summary>
+        public void StopTurn(int stateHash, float crossfadeTime, bool notShownYet = false)
         {
-            if (!IsAnimatorLive || !DestinationIs(0, stateHash, stateHash)) return;
+            if (!IsAnimatorLive || (!notShownYet && !DestinationIs(0, stateHash, stateHash))) return;
             _animator.CrossFadeInFixedTime(LockOnLocomotionHash, crossfadeTime, 0);
         }
 
