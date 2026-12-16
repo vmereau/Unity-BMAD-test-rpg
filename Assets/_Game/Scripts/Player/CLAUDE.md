@@ -8,7 +8,7 @@
 | File | Read when |
 |------|-----------|
 | `PLAYER_STATES.md` | Touching `PlayerPotionDrinker`, `PlayerSneak`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage` / `MovementStaminaRules`, `PlayerStance`, or the unconscious flow in `PlayerHealth` |
-| `CAMERA.md` | Touching `CameraController`, `CameraRigMath` or the `CinemachineCamera` setup on the Player prefab |
+| `CAMERA.md` | Touching `CameraController`, `CameraRigMath`, `DialogueCamera` or the `CinemachineCamera` setup on the Player prefab |
 
 ---
 

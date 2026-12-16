@@ -170,8 +170,13 @@ namespace Game.Player
 
             Vector3 moveDir = Vector3.zero;
 
+            // --- Conversation: turn to the speaking NPC (ahead of lock-on; movement is already gated by CanMove) ---
+            if (DialogueStage.IsStaged)
+            {
+                FaceSpeaker(turnDelta);
+            }
             // --- Lock-on movement branch ---
-            if (_lockOnSystem != null && _lockOnSystem.IsLockedOn)
+            else if (_lockOnSystem != null && _lockOnSystem.IsLockedOn)
             {
                 Vector3 toTarget = _lockOnSystem.LockedTarget.position - transform.position;
                 toTarget.y = 0f;
@@ -249,6 +254,19 @@ namespace Game.Player
                 currentSpeed = isSprinting ? _config.runSpeed : _config.walkSpeed;
             Vector3 velocity = moveDir * (currentSpeed * hitStopFactor) + Vector3.up * _verticalVelocity;
             _characterController.Move(velocity * Time.deltaTime);
+        }
+
+        private void FaceSpeaker(float turnDelta)
+        {
+            // Staggered / knocked down / out: the clip owns the body.
+            if (_stateManager != null && (_stateManager.IsIncapacitated || _stateManager.IsExecuting)) return;
+            DialogueStagingConfigSO staging = DialogueStage.Config;
+            if (staging == null) return;
+            Vector3 toSpeaker = DialogueStage.Speaker.position - transform.position;
+            toSpeaker.y = 0f;
+            if (toSpeaker.sqrMagnitude <= 0.0001f) return;
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(toSpeaker),
+                staging.playerTurnSpeed * turnDelta);
         }
     }
 }

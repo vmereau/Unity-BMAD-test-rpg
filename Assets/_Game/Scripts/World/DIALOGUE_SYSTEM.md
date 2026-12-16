@@ -10,8 +10,24 @@
 Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph components.
 
 - Requests arriving while a dialogue is open are **ignored** (warning).
-- Closes on `OnPlayerKnockedOut`.
+- Closes on `OnPlayerKnockedOut` and `OnPlayerDied`, and when the conversation is interrupted (→ Staging).
 - `NotifyTopicCompleted` is silent for topics without a `dialogueFact`.
+
+---
+
+## Staging (spec-dialogue-staging-camera-and-facing)
+
+- **`DialogueStage`** (`Scripts/Core/DialogueStage.cs`, static): the speaker (`EntityBrain.SpeechSource`), `IsStaged`, the
+  `DialogueStagingConfigSO`. **Written only by `DialogueSystem`, polled every frame** by `DialogueCamera`, `CameraController`,
+  `PlayerController` and the speaker's `EntityBrain`. Never add a started / ended event for it: a missed end is how a camera or
+  an NPC gets stuck. A destroyed speaker reads as not staged.
+- Staged = dialogue open, or the trade window opened from it still open (`DialogueStageRules.ShouldStage`).
+- **Interrupted** (`DialogueStageRules.IsInterrupted`, checked in `Update`) → `Close()`, or the trade window closes: the player
+  took damage (`PlayerHealth.DamageRevision`), or the speaker is destroyed, inactive, down or `IsInCombat`. A speaker hit
+  without entering combat (passive NPC) keeps talking. **Player hit** during a toll or a theft return = refusal, like Escape. **Speaker drawn into a fight**:
+  the toll aborts (collector disturbed) and a theft return ends unanswered (no refusal brawl; the thief keeps the goods).
+- Every new way to open a dialogue goes through `EnterDialogue(speaker)`: set `NPCDialogueRequestData.speaker`, or the
+  conversation has no staging.
 
 ---
 
@@ -104,4 +120,5 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
   (`NPCDialogueRequestData.requester`, matched with `ReferenceEquals` — `ShouldCloseFor`,
   `DialogueCloseRequestTests`); forced lines have no requester.
 - A trade window opened from a shop node outlives the dialogue (it closes before the trade opens); `NPCTradeUI`
-  listens to the same close request itself and closes when it trades with the requester's `InventorySystem`.
+  listens to the same close request itself and closes when it trades with the requester's `InventorySystem`. Staging also
+  closes it when the player is hit or dies, or its trader is gone, down or fighting.

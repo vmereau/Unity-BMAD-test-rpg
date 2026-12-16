@@ -2645,3 +2645,23 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   the hill) belongs to the fort's gameplay spec. The inner rails are cleared by a held jump.
 - **No adversarial review was run** on this spec (the three-reviewer step of `gds-quick-dev`): `gds-code-review` on
   `FortWallsBuilder.cs`, the two builder edits and the tests is still worth doing.
+
+## From spec-dialogue-staging-camera-and-facing (2026-12-16, split by Valentin)
+
+- **Talking gestures per dialogue line** (second half of the dialogue staging request, next spec): the speaking NPC plays a
+  body gesture chosen per line (neutral, explain, angry, afraid, refuse), with a default so the existing nodes (232 text,
+  49 choice, 5 shop, 3 teach) work without edits.
+  - **Clips:** Mixamo, downloaded by Valentin (decided 2026-12-16; none in the project). Give him the exact clip list and
+    export settings first.
+  - **Data:** one per-line mood on `DialogueNode`, default value = neutral. The later facial animation / lip sync prototype
+    reuses the same mood; don't build the face part there.
+  - **Reads:** `DialogueStage` (who is talking) from the staging spec. Layer choice is open: a seated, torch-holding or armed
+    NPC must not break (`Humanoid_Template` layers built by editor tools are never hand-edited).
+  - Optional: turn-in-place clips, so an NPC turning to the player doesn't slide its feet.
+
+### From its review (2026-12-16)
+
+- **An NPC still looting after its grab resolved doesn't turn to the player** who talks to it (`EntityBrain.HandleLooting`).
+- **Saving and loading aren't refused while a trade window is open**: `SaveSystem` tests `IsInDialogue`, false during a trade.
+- **A hit right after a paid choice loses the answer** (the cook's barn tip): the choice fact is recorded before the answer is
+  read and hides the topic. Escape did the same before; a hit can now do it too.

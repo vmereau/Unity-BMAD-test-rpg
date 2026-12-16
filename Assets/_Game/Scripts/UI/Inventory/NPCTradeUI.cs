@@ -74,6 +74,9 @@ namespace Game.UI
 
         private GoldSystem _npcGoldSystem;
 
+        /// <summary>The trade window is on screen (read by DialogueSystem: the conversation stays staged meanwhile).</summary>
+        public bool IsOpen => gameObject.activeInHierarchy;
+
         private ItemContextMenuUI _activeContextMenu;
         private SplitStackCardUI _activeSplitCard;
 

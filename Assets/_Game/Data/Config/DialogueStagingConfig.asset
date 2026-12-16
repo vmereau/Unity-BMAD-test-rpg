@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b92b9809dec3bd0448bf3ac06b3a5a7c, type: 3}
+  m_Name: DialogueStagingConfig
+  m_EditorClassIdentifier: Game::Game.Core.DialogueStagingConfigSO
+  faceScreenX: 0.54
+  faceScreenFromTop: 0.35
+  faceHeightOffset: 0.08
+  fallbackFaceHeight: 1.6
+  shoulderSide: 0.58
+  shoulderBack: 1
+  shoulderRaise: 0.1
+  minShoulderArm: 0.75
+  closeDistance: 1.2
+  closeMinFromPlayer: 0.3
+  minCloseDistance: 0.8
+  closeRaise: 0
+  visibleHeight: 1.25
+  minFieldOfView: 18
+  maxFieldOfView: 46
+  sightRadius: 0.04
+  blockedRepickTime: 0.8
+  faceSmoothTime: 0.35
+  armEaseSpeed: 8
+  thirdPersonYawTime: 0.25
+  npcTurnSpeed: 200
+  playerTurnSpeed: 270

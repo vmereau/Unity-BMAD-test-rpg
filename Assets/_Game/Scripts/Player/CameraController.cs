@@ -74,10 +74,14 @@ namespace Game.Player
         [Tooltip("Root of the player model (the prefab's Character child): its renderers are hidden while the camera " +
                  "is in the head. Optional — no hide without it.")]
         [SerializeField] private Transform _bodyRoot;
+        [Tooltip("Frames the NPC during a dialogue; this rig holds its rotation meanwhile. Optional — without it the " +
+                 "third-person view turns to the NPC instead.")]
+        [SerializeField] private DialogueCamera _dialogueCamera;
 
         private InputSystem_Actions _input;
         private float _yaw;
         private float _pitch;
+        private float _dialogueYawVelocity;
         private float _pitchFloor; // current most-upward pitch (eases between _pitchMin and the swim limit)
         private Vector3 _defaultShoulderOffset;
         private float _defaultCameraDistance;
@@ -173,9 +177,14 @@ namespace Game.Player
             UpdateAimBlend();
             UpdatePitchFloor();
 
-            // Only rotate camera when cursor is locked (the rig still eases back from aim while a menu is open)
-            if (CursorManager.IsLocked)
+            if (DialogueStage.IsStaged)
             {
+                HoldForDialogue();
+            }
+            // Only rotate camera when cursor is locked (the rig still eases back from aim while a menu is open)
+            else if (CursorManager.IsLocked)
+            {
+                _dialogueYawVelocity = 0f;
                 if (_lockOnSystem != null && _lockOnSystem.IsLockedOn)
                     TrackLockedTarget();
                 else
@@ -249,6 +258,27 @@ namespace Game.Player
             _yaw   = Mathf.LerpAngle(_yaw,   desiredYaw,   lerpSpeed * Time.deltaTime);
             _pitch = Mathf.Lerp(_pitch,       desiredPitch, lerpSpeed * Time.deltaTime);
 
+            _cameraTarget.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
+        }
+
+        // Dialogue (DialogueStage): the rotation is rewritten every frame, or the turning player would drag CameraTarget
+        // along. While the dialogue camera alone has the view, the yaw turns to the NPC unseen, so the view comes back
+        // facing it; with no dialogue framing (too tight, swimming) this view eases round to the NPC instead. The yaw
+        // stays put during the blend in: turning the blend's source too makes the picture jolt.
+        private void HoldForDialogue()
+        {
+            float yawToSpeaker = DialogueFramingMath.YawTo(_cameraTarget.position, DialogueStage.Speaker.position, _yaw);
+            if (_dialogueCamera == null || !_dialogueCamera.IsFraming)
+            {
+                DialogueStagingConfigSO config = DialogueStage.Config;
+                if (config != null)
+                    _yaw = DialogueFramingMath.EaseYaw(_yaw, yawToSpeaker, ref _dialogueYawVelocity,
+                        config.thirdPersonYawTime, Time.unscaledDeltaTime);
+            }
+            else if (_dialogueCamera.IsFullyLive)
+            {
+                _yaw = yawToSpeaker;
+            }
             _cameraTarget.rotation = Quaternion.Euler(_pitch, _yaw, 0f);
         }
 

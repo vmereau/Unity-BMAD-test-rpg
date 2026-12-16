@@ -53,6 +53,10 @@ namespace Game.World
         [Tooltip("A player killed in mid-dialogue closes it (OnPlayerDied), or the line and the barks' silence would go on.")]
         [SerializeField] private GameEventSO_Void _onPlayerDied;
 
+        [Header("Staging (spec-dialogue-staging-camera-and-facing)")]
+        [Tooltip("Framing and turn speeds, published with the speaker in DialogueStage. Null = no dialogue camera.")]
+        [SerializeField] private DialogueStagingConfigSO _stagingConfig;
+
         public bool IsOpen { get; private set; }
 
         /// <summary>The NPC speaking in the open dialogue; null when closed (read by the playtest note recorder).</summary>
@@ -78,8 +82,23 @@ namespace Game.World
         private NPCEntity _currentNpcEntity;   // its factions decide whether it shuns the player (read live)
         private bool _lineWithoutTopic;        // a brush-off line is shown outside any topic: its end records nothing
         private int _brushOffLastIndex = -1;
+        private PlayerHealth _playerHealth;    // a hit ends the conversation
+        private bool _staging;                 // a conversation is staged (dialogue, or the trade window opened from it)
+        private bool _stagedTrade;             // ... and it is the trade window
+        private bool _stageHadSpeaker;
+        private Transform _stageSpeaker;       // kept through the trade, unlike _currentSpeaker
+        private EntityBrain _stageBrain;
+        private EntityHealth _stageHealth;
+        private uint _stageDamageRevision;
         private readonly System.Collections.Generic.HashSet<DialogueNode> _warnedNoId = new();
         private readonly System.Collections.Generic.HashSet<DailyRationDialogueNode> _warnedNoWakeHour = new();
+
+        private void Awake()
+        {
+            _playerHealth = GetComponent<PlayerHealth>();
+            if (_playerHealth == null) GameLog.Warn(TAG, "PlayerHealth not found — a hit won't close the dialogue");
+            if (_stagingConfig == null) GameLog.Warn(TAG, "No DialogueStagingConfig assigned — no dialogue camera");
+        }
 
         private void OnEnable()
         {
@@ -90,15 +109,16 @@ namespace Game.World
             }
             _onDialogueRequested.AddListener(HandleDialogueRequested);
             if (_onPlayerKnockedOut != null) _onPlayerKnockedOut.AddListener(HandlePlayerDown);
-            if (_onPlayerDied != null) _onPlayerDied.AddListener(HandlePlayerDown);
+            if (_onPlayerDied != null) _onPlayerDied.AddListener(HandlePlayerDied);
             if (_onDialogueCloseRequested != null) _onDialogueCloseRequested.AddListener(HandleDialogueCloseRequested);
             else GameLog.Warn(TAG, "OnDialogueCloseRequested not assigned — NPCs can't close the dialogue they opened");
         }
 
         private void OnDisable()
         {
+            EndStage();
             if (_onPlayerKnockedOut != null) _onPlayerKnockedOut.RemoveListener(HandlePlayerDown);
-            if (_onPlayerDied != null) _onPlayerDied.RemoveListener(HandlePlayerDown);
+            if (_onPlayerDied != null) _onPlayerDied.RemoveListener(HandlePlayerDied);
             if (_onDialogueCloseRequested != null) _onDialogueCloseRequested.RemoveListener(HandleDialogueCloseRequested);
             if (_onDialogueRequested == null) return;
             _onDialogueRequested.RemoveListener(HandleDialogueRequested);
@@ -109,6 +129,68 @@ namespace Game.World
             if (!IsOpen) return;
             GameLog.Info(TAG, "Player knocked out or killed — closing the dialogue");
             Close();
+        }
+
+        // Death also ends a trade opened from a dialogue, and the view cuts back to the falling player instead of blending.
+        private void HandlePlayerDied(bool _)
+        {
+            bool staged = _staging;
+            HandlePlayerDown(_);
+            if (_stagedTrade) CloseStagedTrade();
+            if (staged) DialogueStage.End(cut: true);
+        }
+
+        // ── Staging ───────────────────────────────────────────────────────────
+
+        // Re-evaluated every frame: whatever ended the conversation, nothing stays staged.
+        private void Update()
+        {
+            if (!_staging) return;
+            if (!DialogueStageRules.ShouldStage(IsOpen, _stagedTrade, _tradeUI != null && _tradeUI.IsOpen))
+            {
+                EndStage();
+                return;
+            }
+            bool present = _stageSpeaker != null && _stageSpeaker.gameObject.activeInHierarchy;
+            bool down = _stageHealth != null && (_stageHealth.IsDead || _stageHealth.IsUnconscious);
+            bool fighting = _stageBrain != null && _stageBrain.IsInCombat;
+            if (!DialogueStageRules.IsInterrupted(_stageHadSpeaker, present, down, fighting, _stageDamageRevision,
+                    CurrentDamageRevision())) return;
+
+            GameLog.Info(TAG, "Conversation interrupted (hit, fight, or the speaker is gone) — closing it");
+            if (_stagedTrade) CloseStagedTrade();
+            else Close();
+        }
+
+        private uint CurrentDamageRevision() => _playerHealth != null ? _playerHealth.DamageRevision : 0u;
+
+        private void BeginStage(Transform speaker, bool trade)
+        {
+            _staging = true;
+            _stagedTrade = trade;
+            _stageSpeaker = speaker;
+            _stageHadSpeaker = speaker != null;
+            _stageBrain = _stageHadSpeaker ? speaker.GetComponentInParent<EntityBrain>() : null;
+            _stageHealth = _stageHadSpeaker ? speaker.GetComponentInParent<EntityHealth>() : null;
+            _stageDamageRevision = CurrentDamageRevision();
+            DialogueStage.Begin(speaker, _stagingConfig);
+        }
+
+        private void EndStage()
+        {
+            if (!_staging) return;
+            _staging = false;
+            _stagedTrade = false;
+            _stageSpeaker = null;
+            _stageBrain = null;
+            _stageHealth = null;
+            DialogueStage.End();
+        }
+
+        private void CloseStagedTrade()
+        {
+            EndStage(); // first: the window's Close() may call back into Close()
+            if (_tradeUI != null && _tradeUI.IsOpen) _tradeUI.Close();
         }
 
         private void HandleDialogueCloseRequested(NPCPresence requester)
@@ -154,7 +236,7 @@ namespace Game.World
                 _currentStartNode = null;
                 _currentRequester = null;
                 _dialogueUI.OpenLine(data.npcName, data.forcedLine.Text);
-                EnterDialogue();
+                EnterDialogue(data.speaker);
                 SpeakLine(data.forcedLine, data.npcEntity, data.speaker);
                 GameLog.Info(TAG, $"{data.npcName} confronts the player");
                 return;
@@ -180,7 +262,7 @@ namespace Game.World
                     return;
                 }
                 _dialogueUI.OpenForcedTopic(data.npcName, data.forcedTopicThenTopics);
-                EnterDialogue();
+                EnterDialogue(data.speaker);
                 GameLog.Info(TAG, $"{data.npcName} forces topic '{data.forcedStartNode.name}' on the player");
                 // A daily ration must go through its checks: its opening line is dropped.
                 if (!data.forcedLine.HasText || data.forcedStartNode is DailyRationDialogueNode)
@@ -205,14 +287,15 @@ namespace Game.World
             }
 
             _dialogueUI.Open(data.npcName, startNodes);
-            EnterDialogue();
+            EnterDialogue(data.speaker);
             GameLog.Info(TAG, $"Opened dialogue with {data.npcName} — {startNodes.Length} topic(s) available");
         }
 
-        // Every way a dialogue opens: the player is in dialogue, the cursor is free, barks go quiet.
-        private void EnterDialogue()
+        // Every way a dialogue opens: the player is in dialogue, the cursor is free, barks go quiet, the talk is staged.
+        private void EnterDialogue(Transform speaker)
         {
             IsOpen = true;
+            BeginStage(speaker, false);
             if (_playerStateManager != null)
                 _playerStateManager.SetInDialogue(true);
             CursorManager.Unlock();
@@ -274,8 +357,11 @@ namespace Game.World
                             InventorySystem inv = _currentNPCInventory;
                             GoldSystem npcGold = _currentNPCGoldSystem;
                             string npcName = _currentNPCName; // Close() may clear it
+                            Transform speaker = _stageSpeaker;
                             Close();
-                            if (_tradeUI != null) _tradeUI.Open(inv, npcGold, npcName);
+                            if (_tradeUI == null) return;
+                            _tradeUI.Open(inv, npcGold, npcName);
+                            BeginStage(speaker, true); // same frame: the staging holds through the trade
                         });
                     }
                     break;
@@ -783,7 +869,7 @@ namespace Game.World
         private void OpenBrushOff(NPCDialogueRequestData data, Game.Factions.FactionSO shunning, StartDialogueNode[] keptTopics)
         {
             SpokenLine line = ShunnedRules.BrushOffLine(_currentNpcEntity, shunning, ref _brushOffLastIndex);
-            EnterDialogue();
+            EnterDialogue(data.speaker);
             if (keptTopics.Length == 0)
             {
                 ClearContext();
@@ -1035,6 +1121,7 @@ namespace Game.World
             if (_dialogueUI == null) return;
             _dialogueUI.Close();
             IsOpen = false;
+            EndStage();
             if (_playerStateManager != null)
                 _playerStateManager.SetInDialogue(false);
             ClearContext();

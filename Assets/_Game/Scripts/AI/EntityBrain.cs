@@ -302,6 +302,7 @@ namespace Game.AI
         private const int PICKPOCKET_CATCHES_BEFORE_FIGHT = 1; // the second catch inside the window starts the brawl
         private FactionMember _pickpocketGlareTarget;
         private float _pickpocketGlareUntil;
+        private bool _conversing; // stopped by TickConversation: the agent must be released
 
         /// <summary>Trespassers this owner spotted in its restricted areas (runtime only, not saved) — escalation hook.</summary>
         public int TrespassersSpotted { get; private set; }
@@ -547,10 +548,12 @@ namespace Game.AI
             // A glare cut short by another state (theft chase, fight, sleep...) is dropped; that state drives the agent.
             if (_pickpocketGlareTarget != null && _state != EntityState.Idle && _state != EntityState.Patrolling)
                 _pickpocketGlareTarget = null;
+            // Same for a conversation: the state that took over drives the agent.
+            if (_state != EntityState.Idle && _state != EntityState.Patrolling) _conversing = false;
             switch (_state)
             {
-                case EntityState.Idle:       if (!TickPickpocketGlare()) HandleIdle();   break;
-                case EntityState.Patrolling: if (!TickPickpocketGlare()) HandlePatrol(); break;
+                case EntityState.Idle:       if (!TickConversation() && !TickPickpocketGlare()) HandleIdle();   break;
+                case EntityState.Patrolling: if (!TickConversation() && !TickPickpocketGlare()) HandlePatrol(); break;
                 case EntityState.Suspicious: HandleSuspicious(); break;
                 case EntityState.Warning:    HandleWarning();    break;
                 case EntityState.Engaging:   HandleEngage();     break;
@@ -999,6 +1002,7 @@ namespace Game.AI
                 {
                     // Talking to it / a menu open: wait where it stands, the search resumes afterwards.
                     if (_agent.isOnNavMesh) _agent.isStopped = true;
+                    if (IsSpeakerInDialogue) FaceConversationPartner();
                     return;
                 }
                 if (!_searchArrived && _agent.isOnNavMesh) _agent.isStopped = false;
@@ -1430,6 +1434,38 @@ namespace Game.AI
             _pickpocketGlareUntil = Time.time + (config != null ? config.scoldBubbleDuration : StealthConfig.theftBubbleDuration);
         }
 
+        /// <summary>This NPC is the one the player talks to (or trades with) right now.</summary>
+        private bool IsSpeakerInDialogue => DialogueStage.IsStaged && DialogueStage.Speaker == SpeechSource;
+
+        // Idle / Patrolling while the player talks to it (spec-dialogue-staging-camera-and-facing): stand and turn to the
+        // player; the route, the wait at a waypoint or the spot resumes afterwards. A detection ends it at once. True while
+        // talking (the routine handler is skipped).
+        private bool TickConversation()
+        {
+            bool talking = IsSpeakerInDialogue;
+            if (!talking && !_conversing) return false;
+            bool agentLive = _agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh;
+            // Release the agent first, as the glare does: the routine, or a state a detection switches to, starts moving.
+            if (agentLive) _agent.isStopped = false;
+            _conversing = false;
+            if (!talking) return false;
+            if (TryDetectFromNonCombat()) return true; // the detection handled this tick
+            _conversing = true;
+            if (agentLive) _agent.isStopped = true;
+            FaceConversationPartner();
+            return true;
+        }
+
+        private void FaceConversationPartner()
+        {
+            FactionMember player = TargetRegistry.Player;
+            if (player == null) return;
+            // NpcDoorUser walks it out of the doorway and turns it: it stops and faces the player on the far side.
+            if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnOffMeshLink) return;
+            DialogueStagingConfigSO config = DialogueStage.Config;
+            FacePoint(player.Transform.position, config != null ? config.npcTurnSpeed : _persistentID.Entity.WarningTurnSpeed);
+        }
+
         // Idle / Patrolling after a pickpocket catch: stand and face the thief until the glare ends. A detection (hostile,
         // witness) ends it at once. True while glaring (the routine handler is skipped).
         private bool TickPickpocketGlare()
@@ -1494,6 +1530,17 @@ namespace Game.AI
                     return;
                 }
             }
+
+            // It noticed the theft or trespass while the player talks to it: no catch can happen before the talk closes, so it
+            // stands and faces the player (timers held) instead of running around its own conversation.
+            bool agentLive = _agent.isActiveAndEnabled && _agent.isOnNavMesh;
+            if (IsSpeakerInDialogue)
+            {
+                if (agentLive) _agent.isStopped = true;
+                FaceConversationPartner();
+                return;
+            }
+            if (agentLive && _agent.isStopped) _agent.isStopped = false;
 
             StealthConfigSO config = StealthConfig;
             float dt = Time.deltaTime;
@@ -1832,7 +1879,8 @@ namespace Game.AI
         // Give-back / refuse choice picked in the theft-return topic this NPC opened.
         private void HandleDialogueSignal(DialogueSignalData data)
         {
-            // Not gated on Confronting: a hit mid-dialogue changes the state, but the open offer still stands.
+            // Not gated on Confronting: a hit that starts a fight closes the dialogue (DialogueSystem staging), but a choice
+            // picked before it closes still counts.
             if (!_confrontReturnOffered || _confrontResolved || data.signal == null) return;
             if (_persistentID == null || _persistentID.Entity == null || data.npcName != _persistentID.Entity.entityName) return;
             StealthConfigSO config = StealthConfig;

@@ -98,7 +98,8 @@
   coins) into its own inventory, incidents cleared. Dialogue closed without the return signal (refuse choice, Escape) →
   `RefuseReturn`: `StolenGoodsLedger.MarkRefused` + `StartBrawl(player)` (armed); can't fight (passive) → cleared, routine;
   thief knocked out mid-dialogue by someone else → marked refused, no brawl. A never-opened dialogue (timeout) is no
-  refusal. The give-back signal is honoured even if a hit took the catcher out of Confronting (`_confrontThief`).
+  refusal. A catcher hit into a fight mid-dialogue closes it: no give-back, no refusal, the thief keeps the goods
+  (decided 2026-12-16; `World/DIALOGUE_SYSTEM.md` → Staging). A give-back picked before that still counts (`_confrontThief`).
   Leaving combat (`SetCombatState(false)` → `EndRefusalBrawl`) or disabling clears its refused incidents unless the player
   lies unconscious — then **any** knockout winner recovers them at the grab (`RecoverRefusedGoods`, after the usual gold
   cut). Every looting exit and the no-loot branches (Friendly winner, missing setup) call `ClearRefused`. A catcher skips

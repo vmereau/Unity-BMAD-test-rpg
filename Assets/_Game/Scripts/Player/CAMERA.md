@@ -1,6 +1,6 @@
 # Camera — CameraController + Cinemachine 3.x OTS rig
 
-> Read when touching `CameraController`, `CameraRigMath` or the `CinemachineCamera` setup on the Player prefab.
+> Read when touching `CameraController`, `CameraRigMath`, `DialogueCamera` or the `CinemachineCamera` setup on the Player prefab.
 
 ---
 
@@ -88,6 +88,34 @@ Cinemachine reads `CameraTarget` passively — it never takes direct input.
 Player settings (Options → Game, `CameraSettings`): `RotateCamera` multiplies its `_mouseSensitivity` by
 `CameraSettings.Sensitivity` (0.25–2, default 1) and flips the look Y when `InvertY` is on. Tune feel on the serialized
 field; the setting stays a multiplier around 1.
+
+---
+
+## Dialogue camera (spec-dialogue-staging-camera-and-facing)
+
+While `DialogueStage.IsStaged` (`Scripts/World/DIALOGUE_SYSTEM.md` → Staging), `DialogueCamera` (Player root) frames the
+speaker with a second `CinemachineCamera`, the `Dialogue Camera` child: no Follow, LookAt or procedural component, its
+transform **is** the pose. It is only enabled while framing (priority 10) and the Brain blends (default blend 0.6 s).
+
+- **Framing:** right shoulder → left shoulder → close shot between the two (`DialogueFramingMath.PickOrder`). Valid = the arm
+  from `CameraTarget` is long enough and the lens sees the Head bone, tested with **this rig's** `CollisionFilter`, radius and
+  `IgnoreTag` (the speaker's own colliders never block the line of sight, though they can shorten the arm). Re-picked only after the view stayed blocked for `blockedRepickTime`.
+  The rotation puts the face at (`faceScreenX`, `faceScreenFromTop`); the lens keeps `visibleHeight` metres at the face, clamped
+  to the FOV limits (a speaker across the arrival square, 13 m off, sits at the 18° minimum and shows full length).
+- **No valid framing, or swimming:** the third-person camera stays and only its **yaw** eases to the NPC. The pitch is left alone.
+- **Update order:** `DialogueCamera` (−10) → `CameraController` (0) → `CinemachineBrain` (100), all in `LateUpdate`, so the
+  pose is never a frame late.
+- `CameraController.HoldForDialogue` rewrites the held rotation every frame while staged (the turning player would drag
+  `CameraTarget`), and takes the NPC's yaw once the dialogue camera is fully live: the view comes back facing the NPC. A talk
+  closed during the 0.6 s blend in returns to the old view: easing the yaw during that blend made the picture jolt (tried).
+- **Blend hint Freeze When Blending Out** on the Dialogue Camera is required: it is a child of the Player and Cinemachine keeps
+  reading a disabled outgoing camera, so without it the view swings with the player who runs off after a talk.
+- A conversation opened while the view still blends back from the last one is framed once that blend is over (no jump).
+- The Brain ignores the time scale while staged: a trade opened mid-blend with "Pause while menus are open" on would freeze it.
+- **Death cuts:** `DialogueStage.EndedWithCut` sets the Brain's default blend to Cut for one update, then puts it back.
+- Tuning: `Data/Config/DialogueStagingConfig.asset` (live in play mode). Rules: `DialogueFramingMathTests`.
+- Measured at 1920×1080, face centre at y 378: band top at y 648 with six options and a one-line prompt, 616 with a
+  two-line prompt.
 
 ---
 

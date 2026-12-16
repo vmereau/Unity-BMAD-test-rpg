@@ -115,6 +115,12 @@
 - **`NPCPresence.RequestDialogueClose()`** (`_onDialogueCloseRequested` → `OnDialogueCloseRequested`, wired on `NPC_base Variant`
   and any non-prefab scene NPC): closes the dialogue this NPC opened (forced topic or the player's Talk); ignored for another NPC's.
   `TollGate` calls it when Harl is disturbed mid-talk, `ArrivalSequence` on region unload mid speech / briefing.
+- **The speaking NPC stops and turns to the player** (`EntityBrain.TickConversation`, Idle / Patrolling; also while a search
+  waits): the brain recognises itself by `DialogueStage.Speaker == SpeechSource`. The agent is released first each tick, so a
+  detection, the route, a waypoint wait or the spot facing resumes by itself. Turn speed: `DialogueStagingConfigSO.npcTurnSpeed`.
+  Noticing a trespass or theft mid-talk starts the chase, held in place until the talk closes (`HandlePursuing`).
+  An NPC crossing a door finishes the crossing (`NpcDoorUser` moves it), then stops and turns.
+  States that already face the player (Intercepting, Confronting) are untouched. Stage rules: `Scripts/World/DIALOGUE_SYSTEM.md` → Staging.
 - **`NPCPresence`** overrides `Interact()`: dead / unconscious → `base.Interact()` (loot, never dialogue); alive and out of
   combat → raises `_onDialogueRequested`; in combat → blocked. Prompt `"Loot"` / `"Talk"` / `""`;
   `CanInteract => IsLootable || IsExecutable || (IsAliveAndOutOfCombat && !IsHostileToPlayer && (IsAvailable || IsAsleep ||
