@@ -1477,6 +1477,15 @@ namespace Game.AI
             if (player == null) return;
             // NpcDoorUser walks it out of the doorway and turns it: it stops and faces the player on the far side.
             if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnOffMeshLink) return;
+            Vector3 toPlayer = player.Transform.position - transform.position;
+            toPlayer.y = 0f;
+            // It steps round with a turn clip and the root follows the feet; without clips (monsters) the root just turns.
+            if (_animationDriver != null && toPlayer.sqrMagnitude >= 0.0001f
+                && _animationDriver.TryTurnInPlace(Vector3.SignedAngle(transform.forward, toPlayer, Vector3.up), out float yaw))
+            {
+                if (yaw != 0f) transform.Rotate(0f, yaw, 0f, Space.World);
+                return;
+            }
             DialogueStagingConfigSO config = DialogueStage.Config;
             FacePoint(player.Transform.position, config != null ? config.npcTurnSpeed : _persistentID.Entity.WarningTurnSpeed);
         }

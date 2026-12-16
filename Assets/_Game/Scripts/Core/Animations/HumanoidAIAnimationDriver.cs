@@ -40,6 +40,8 @@ namespace Game.Animations
         private float _upperBodyWeight;
         private float _combatLocomotion;
         private DialogueGesturePlayer _gestures;
+        private TurnInPlacePlayer _turns;
+        private float _walkSpeed; // m/s, from the last DriveLocomotion
         private bool _speaking;
         private Vector3 _toPlayer;
         private bool _gestureFade; // the layer's weight still belongs to a gesture (blending in, playing or blending out)
@@ -86,6 +88,7 @@ namespace Game.Animations
         private void Update()
         {
             if (_bridge == null || _ragdollActive) return;
+            _turns?.Tick(Time.frameCount);
             _gestures ??= new DialogueGesturePlayer(_bridge, transform);
             _gestures.Tick(_speaking, _toPlayer, _isInCombat, Time.deltaTime);
             bool gesture = _bridge.IsUpperBodyGesture, fullBody = _bridge.IsBaseFullBody, action = _bridge.IsUpperBodyAction;
@@ -113,6 +116,7 @@ namespace Game.Animations
             _lastPos = pos;
             _hasLastPos = true;
             Vector3 worldHoriz = new Vector3(velocity.x, 0f, velocity.z);
+            _walkSpeed = worldHoriz.magnitude;
             Vector3 localVelocity = transform.InverseTransformDirection(worldHoriz);
             float normX = Mathf.Clamp(localVelocity.x / _runSpeed, -1f, 1f);
             float normZ = Mathf.Clamp(localVelocity.z / _runSpeed, -1f, 1f);
@@ -125,6 +129,14 @@ namespace Game.Animations
         {
             _speaking = speaking;
             _toPlayer = toPlayer;
+        }
+
+        public override bool TryTurnInPlace(float angle, out float yaw)
+        {
+            yaw = 0f;
+            if (_bridge == null || !isActiveAndEnabled || _ragdollActive) return false;
+            _turns ??= new TurnInPlacePlayer(_bridge, transform);
+            return _turns.Request(angle, _walkSpeed, Time.deltaTime, Time.frameCount, out yaw);
         }
 
         public override int MaxComboSteps => MAX_COMBO_STEPS;
@@ -155,10 +167,27 @@ namespace Game.Animations
             _gestures?.Interrupt(_isInCombat);
             _bridge?.TriggerGetHit();
         }
-        public override void TriggerDeath()  => _bridge?.TriggerDeath();
-        public override void TriggerStagger(int variant) => _bridge?.PlayStagger(variant);
-        public override void TriggerKnockDown() => _bridge?.PlayKnockDown();
-        public override void SetUnconscious(bool down) => _bridge?.SetUnconscious(down);
+        public override void TriggerDeath()
+        {
+            CutTurn();
+            _bridge?.TriggerDeath();
+        }
+        public override void TriggerStagger(int variant)
+        {
+            CutTurn();
+            _bridge?.PlayStagger(variant);
+        }
+        public override void TriggerKnockDown()
+        {
+            CutTurn();
+            _bridge?.PlayKnockDown();
+        }
+        public override void SetUnconscious(bool down)
+        {
+            if (down) CutTurn();
+            _bridge?.SetUnconscious(down);
+        }
+        private void CutTurn() => _turns?.Cut(Time.frameCount);
         public override void SetSleeping(bool asleep) => _bridge?.SetSleeping(asleep);
         public override void SetBlocking(bool blocking, bool shieldInHand) => _bridge?.SetBlocking(blocking, shieldInHand);
         public override void SetDrinking(bool drinking) => _bridge?.SetDrinking(drinking);

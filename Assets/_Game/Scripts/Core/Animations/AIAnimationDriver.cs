@@ -57,6 +57,17 @@ namespace Game.Animations
         /// follows (spec-dialogue-talking-gestures). Pushed every frame. Default no-op (monsters don't talk).
         /// </summary>
         public virtual void SetSpeaking(bool speaking, Vector3 toPlayer) { }
+
+        /// <summary>
+        /// Asked every frame while this NPC should face a point <paramref name="angle"/> degrees to its right (- = left):
+        /// steps there (spec-dialogue-turn-in-place). True = turn the root by <paramref name="yaw"/> degrees this frame and no
+        /// more; not asking any longer ends the turn. Default false: no turn clips (monsters), the caller turns the root.
+        /// </summary>
+        public virtual bool TryTurnInPlace(float angle, out float yaw)
+        {
+            yaw = 0f;
+            return false;
+        }
         public virtual void TriggerDeath() { }
         public virtual void EnableRagdoll() { }
         public virtual void SetWarning(bool active) { }

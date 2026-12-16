@@ -2649,9 +2649,7 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 ## From spec-dialogue-staging-camera-and-facing (2026-12-16, split by Valentin)
 
 - ~~**Talking gestures per dialogue line**~~ Done 2026-12-16: `spec-dialogue-talking-gestures.md`.
-- **Turn-in-place clips** (own spec, decided by Valentin 2026-12-16): an NPC turning to the player slides its feet. Needs
-  Mixamo turn clips (left / right, 90° / 180°) on the Base layer and the turn speed matched to them
-  (`EntityBrain.FaceConversationPartner`).
+- ~~**Turn-in-place clips**~~ Done 2026-12-16: `spec-dialogue-turn-in-place.md`.
 
 ### From its review (2026-12-16)
 
@@ -2659,3 +2657,10 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - **Saving and loading aren't refused while a trade window is open**: `SaveSystem` tests `IsInDialogue`, false during a trade.
 - **A hit right after a paid choice loses the answer** (the cook's barn tip): the choice fact is recorded before the answer is
   read and hides the topic. Escape did the same before; a hit can now do it too.
+
+## From spec-dialogue-turn-in-place (2026-12-16)
+
+- **Other NPC turns on the spot still slide the feet** (outside that spec): back to the spot's facing after a talk
+  (`EntityBrain.HandleRoutineArrival`), a toll or theft scold (`HandleIntercepting`, `HandleConfronting`), suspicious /
+  watching / keeping watch (`HandleSuspicious`, `HandleWatching`, `HandleKeepingWatch`). An NPC that turns suspicious
+  mid-talk drops its turn clip and slides the rest. The turn clips can serve them through `AIAnimationDriver.TryTurnInPlace`.

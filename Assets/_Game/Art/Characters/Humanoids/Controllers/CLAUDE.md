@@ -249,6 +249,13 @@ interrupt cleanup (hitbox and `IsAttacking` stay on).
   Gestures`** (`Editor/Characters/DialogueGestureBuilder.cs`), never by hand: it imports the clips, makes the corrected
   copies, rebuilds the states, measures the reaches and fills `Data/Config/DialogueGestureSet.asset`. Adding a clip:
   `Art/Characters/Humanoids/CLAUDE.md` → *Talking gesture clips*.
+- **Turns in place** (spec-dialogue-turn-in-place, NPCs only): **Base** `Turn_<clip>`, one state per clip of
+  `Animations/Turning/`, **no tag**, no incoming transition (`HumanoidAnimationBridge.PlayTurn` crossfades to it: the player
+  shares the controller and must never enter one). Motion = 1D tree on `TurnAmount`: the clip's copy that steps on the spot
+  (0) → the clip (1); speed × `TurnSpeed`; Foot IK on. Exits → `LockOn Locomotion`: end of clip, `IsInCombat`. Never blend a
+  90° clip with a 180° one: they start on opposite feet. **Built by `Tools/Characters/Build Turn In Place`**
+  (`Editor/Characters/TurnInPlaceBuilder.cs`), never by hand; it also fills `Data/Config/TurnInPlaceSet.asset` (measured angle
+  and progress). Adding a clip: `Art/Characters/Humanoids/CLAUDE.md` → *Turn clips*.
 - **Drink** (spec-potion-drink-animation, player + NPCs): **UpperBody** `Drink_State` (tag `UpperBodyAction`, speed 1.5),
   AnyState → it on `IsDrinking` (0.2 s, no self-transition); exit on `IsDrinking == false` → `LockOn Locomotion` /
   `CombatIdle` by `IsInCombat` (0.25 s, like `Block_State`). Legs keep walking. Clip `Animations/drink potion.fbx` trimmed to

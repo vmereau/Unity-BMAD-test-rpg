@@ -117,7 +117,8 @@
   `TollGate` calls it when Harl is disturbed mid-talk, `ArrivalSequence` on region unload mid speech / briefing.
 - **The speaking NPC stops and turns to the player** (`EntityBrain.TickConversation`, Idle / Patrolling; also while a search
   waits): the brain recognises itself by `DialogueStage.Speaker == SpeechSource`. The agent is released first each tick, so a
-  detection, the route, a waypoint wait or the spot facing resumes by itself. Turn speed: `DialogueStagingConfigSO.npcTurnSpeed`.
+  detection, the route, a waypoint wait or the spot facing resumes by itself. It turns with a
+  stepping clip that leads the root (`Scripts/Core/Animations/CLAUDE.md` → Turn in place); `npcTurnSpeed` is the fallback without clips.
   Noticing a trespass or theft mid-talk starts the chase, held in place until the talk closes (`HandlePursuing`).
   An NPC crossing a door finishes the crossing (`NpcDoorUser` moves it), then stops and turns.
   States that already face the player (Intercepting, Confronting) are untouched. Stage rules: `Scripts/World/DIALOGUE_SYSTEM.md` → Staging.

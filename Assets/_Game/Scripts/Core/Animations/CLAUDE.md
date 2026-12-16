@@ -93,6 +93,18 @@ Symmetric on both sides: bridge + driver.
   - **A hit must call `Interrupt()`** (`TriggerGetHit`): a passive NPC keeps talking when struck and GetHit has no full-body
     state, so nothing else would stop the gesture. A fight leaves through the state's own `IsInCombat` transition.
   - The gesture's weight fades with the set's `blendTime` (0.3 s), not `_upperBodyBlendTime`, until the weight is back at 0.
+- **Turn in place (spec-dialogue-turn-in-place, NPCs only).** `EntityBrain.FaceConversationPartner` asks
+  `AIAnimationDriver.TryTurnInPlace(angle, out yaw)` every frame → `TurnInPlacePlayer` (pure `TurnInPlaceRules`, data
+  `TurnInPlaceSetSO` on `DialogueStagingConfigSO.turns`). **The clip leads:** the brain rotates the root by the returned `yaw`
+  and by nothing else, or the planted foot slides. False (monsters, states missing, in combat) = the caller rotates at `npcTurnSpeed`.
+  - Polled like the gestures: a turn lives while it is asked for; `Tick` blends it out once two frames pass without a request
+    (one can be missed when the brain changes state; the two `Update` orders are not fixed).
+  - Starts only from settled Base locomotion and under `maxWalkSpeed` (an NPC pushed around waits 1 s at most). The angle is
+    fixed at the start and never exceeds the clip's own (`Reach`); a rest above `minAngle` (10°) starts another turn.
+  - **A reaction must call `Cut()` before its trigger** (stagger, knockdown, unconscious, death: done in the driver). AnyState
+    can't interrupt a `CrossFade` started from code: the reaction waited up to 0.2 s for the blend to end.
+  - The root uses the clip time the Animator is **about to** show (`NextTime`): it evaluates after `Update`.
+  - The turn states have **no tag** on purpose: `FullBody` would drop the torch arm and block the gestures.
 - **Hand poses: one driver for the Player and NPCs** (spec-hand-pose-layer). `HandPoseDriver` (on `Player` and `NPC_base
   Variant`, beside the bridge and `EquipmentVisuals`) runs the pure `HandPoseRule` every frame and writes the result with
   `HumanoidAnimationBridge.SetHandPoses` (ints, written on change). Inputs: weapon in hand = `EquipmentVisuals.IsDrawn &&

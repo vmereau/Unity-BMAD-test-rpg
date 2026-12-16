@@ -32,6 +32,7 @@ MonoBehaviour:
   faceSmoothTime: 0.35
   armEaseSpeed: 8
   thirdPersonYawTime: 0.25
+  turns: {fileID: 11400000, guid: 75a584a7b85db3f4ea2a9388bea5d5f8, type: 2}
   npcTurnSpeed: 200
   playerTurnSpeed: 270
   gestures: {fileID: 11400000, guid: 9cf14cf3efa46994f957ab7fa082ea97, type: 2}

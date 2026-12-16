@@ -61,6 +61,13 @@ namespace Game.Animations
         private static readonly int DeadStateHash = Animator.StringToHash("Dead");
         private static readonly int GettingUpStateHash = Animator.StringToHash("GettingUp");
 
+        /// <summary>Float 0..1: how much of a turn clip plays over its copy that steps on the spot (spec-dialogue-turn-in-place).</summary>
+        public const string TURN_AMOUNT_PARAM = "TurnAmount";
+        /// <summary>Float: playback speed of the turn states.</summary>
+        public const string TURN_SPEED_PARAM = "TurnSpeed";
+        private static readonly int TurnAmountHash = Animator.StringToHash(TURN_AMOUNT_PARAM);
+        private static readonly int TurnSpeedHash = Animator.StringToHash(TURN_SPEED_PARAM);
+
         private const string UPPER_BODY_LAYER = "UpperBody";
         private static readonly int LockOnLocomotionHash = Animator.StringToHash("LockOn Locomotion");
 
@@ -202,6 +209,55 @@ namespace Game.Animations
         {
             if (!IsUpperBodyGesture) return;
             _animator.CrossFadeInFixedTime(LockOnLocomotionHash, crossfadeTime, UpperBodyLayer);
+        }
+
+        /// <summary>
+        /// Crossfades Base into a turn-in-place state (spec-dialogue-turn-in-place). It leaves by itself at the end of its clip
+        /// and for a fight; nothing else enters it. False without the state (controller not built). Call it only once Base is
+        /// settled in locomotion: a turn still blending out reads the same parameters.
+        /// </summary>
+        public bool PlayTurn(int stateHash, float amount, float speed, float crossfadeTime)
+        {
+            if (!IsAnimatorLive || !_animator.HasState(0, stateHash)) return false;
+            _animator.SetFloat(TurnAmountHash, amount);
+            _animator.SetFloat(TurnSpeedHash, speed);
+            _animator.CrossFadeInFixedTime(stateHash, crossfadeTime, 0, 0f);
+            return true;
+        }
+
+        /// <summary>The Animator answers questions about its states (active, with a controller).</summary>
+        public bool IsBaseLive => IsAnimatorLive;
+
+        public bool HasBaseState(int stateHash) => IsAnimatorLive && _animator.HasState(0, stateHash);
+
+        /// <summary>Normalized clip time of a turn state; false once Base is not in it (or leaves it).</summary>
+        public bool TryGetTurnTime(int stateHash, out float normalizedTime)
+        {
+            normalizedTime = 0f;
+            if (!IsAnimatorLive || !DestinationIs(0, stateHash, stateHash)) return false;
+            normalizedTime = (_animator.IsInTransition(0)
+                ? _animator.GetNextAnimatorStateInfo(0)
+                : _animator.GetCurrentAnimatorStateInfo(0)).normalizedTime;
+            return true;
+        }
+
+        /// <summary>Blends a turn cut short back to locomotion. Only while Base is in (or heading into) it.</summary>
+        public void StopTurn(int stateHash, float crossfadeTime)
+        {
+            if (!IsAnimatorLive || !DestinationIs(0, stateHash, stateHash)) return;
+            _animator.CrossFadeInFixedTime(LockOnLocomotionHash, crossfadeTime, 0);
+        }
+
+        /// <summary>
+        /// Ends a blend into or out of a turn at once, before a reaction's trigger: a crossfade started from code can't be
+        /// interrupted, so AnyState would wait for its end (measured: the stagger came up to 0.2 s late).
+        /// </summary>
+        public void DropTurnBlend(int stateHash)
+        {
+            if (!IsAnimatorLive || !_animator.IsInTransition(0)) return;
+            if (_animator.GetCurrentAnimatorStateInfo(0).shortNameHash != stateHash
+                && _animator.GetNextAnimatorStateInfo(0).shortNameHash != stateHash) return;
+            _animator.Play(LockOnLocomotionHash, 0);
         }
 
         /// <summary>Weight of the masked UpperBody layer (drivers step it with <see cref="UpperBodyWeight"/>). No-op without the layer.</summary>

@@ -35,6 +35,19 @@ Fingers come from the hand layers: a pointing clip reads as a relaxed hand. Belo
 
 ---
 
+## Turn clips (`Animations/Turning/`)
+
+Four Mixamo clips (`turn left / right 90 / 180`, same relaxed idle family: motions 117800907, 117800908, 117800901, 117800902),
+downloaded like the gestures. After adding or replacing one: `Tools/Characters/Build Turn In Place`.
+
+- Import (set by the builder): root rotation **not** baked into the pose, Y and XZ baked, rotation **based upon Body
+  Orientation**. "Original" left the stance up to 7° off `Idle.fbx` and both feet crept 4 cm in every blend.
+- `Turning/Steps/*.anim` are generated (first frame held + the clip's foot lift): never edit them. Blending a clip with a plain
+  held frame flattens its steps, and a 45° turn skims the ground.
+- Check a new clip against `Idle.fbx`: same feet at its first and last frame, and which foot leads.
+
+---
+
 ## Character Concept Prompt (image → Meshy image-to-3D)
 
 The concept image is the input for Meshy image-to-3D, so it is written for **geometry and rigging**,

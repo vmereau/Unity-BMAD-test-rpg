@@ -59,7 +59,9 @@ namespace Game.Core
         [Min(0.05f)] public float thirdPersonYawTime = 0.25f;
 
         [Header("Turning to each other")]
-        [Tooltip("Degrees per second the speaking NPC turns to the player.")]
+        [Tooltip("Clips the speaking NPC steps with while it turns to the player (spec-dialogue-turn-in-place). None = it turns at npcTurnSpeed.")]
+        public Game.Dialogue.TurnInPlaceSetSO turns;
+        [Tooltip("Degrees per second a speaker without turn clips (a monster, or a controller without the turn states) turns to the player.")]
         [Min(1f)] public float npcTurnSpeed = 200f;
         [Tooltip("Degrees per second the player turns to the speaking NPC.")]
         [Min(1f)] public float playerTurnSpeed = 270f;
