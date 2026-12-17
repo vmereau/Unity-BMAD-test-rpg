@@ -384,6 +384,32 @@ namespace Tests.EditMode
             Assert.That(swaps[0].time / clip.length, Is.EqualTo(normalizedTime).Within(0.005f));
         }
 
+        // spec-get-up-clip-rest-pose: back on idle before the brain / player gets control back (getUpDuration).
+        [Test]
+        public void GettingUp_IsBackOnIdleBeforeControlReturns()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<Game.Combat.CombatConfigSO>("Assets/_Game/Data/Config/CombatConfig.asset");
+            AnimatorState state = FindState(LoadController().layers[0].stateMachine, "GettingUp");
+            AnimatorStateTransition exit = state.transitions.Single(t => t.destinationState.name == "LockOn Locomotion");
+            Assert.That(exit.hasExitTime && exit.hasFixedDuration, Is.True);
+            float end = exit.exitTime * ((UnityEngine.AnimationClip)state.motion).length + exit.duration;
+            Assert.That(end, Is.LessThan(config.getUpDuration - 0.1f));
+            Assert.That(exit.duration, Is.GreaterThanOrEqualTo(0.4f), "a short blend snaps out of the ready stance");
+            Assert.That(exit.interruptionSource, Is.EqualTo(TransitionInterruptionSource.Destination), "None blocks a knockdown mid-blend");
+        }
+
+        // These files have no skin: an avatar built on the first frame reads every spine muscle as 0 there and bends the whole
+        // clip (chest pushed out once standing). BAKE_RECIPES.md → Mixamo "without skin" avatars.
+        [TestCase("getting up.fbx")]
+        [TestCase("knocked down.fbx")]
+        public void DownClips_AreReadThroughTheRestPose_NotTheFirstFrame(string file)
+        {
+            var clip = AssetDatabase.LoadAllAssetsAtPath(COMBAT + file).OfType<UnityEngine.AnimationClip>()
+                .First(c => !c.name.StartsWith("__preview"));
+            EditorCurveBinding chest = AnimationUtility.GetCurveBindings(clip).Single(b => b.propertyName == "UpperChest Front-Back");
+            Assert.That(Mathf.Abs(AnimationUtility.GetEditorCurve(clip, chest).Evaluate(0f)), Is.GreaterThan(0.1f));
+        }
+
         private static Dictionary<string, string> Overrides(string path)
         {
             var oc = AssetDatabase.LoadAssetAtPath<UnityEngine.AnimatorOverrideController>(path);

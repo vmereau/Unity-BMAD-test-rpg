@@ -2666,3 +2666,9 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 - **A searching NPC still slides its feet** while it looks around (`EntityBrain.HandleSearching`, a steady 90°/s): left out of
   that spec. It needs a look-around clip, or a few stepped turns with pauses; also the non-combat trespass search.
+
+## From spec-get-up-clip-rest-pose (2026-12-17)
+
+- **The body slides about 1 m when the get-up starts**: `getting up` begins with the hips at the root while `knocked down` ends with
+  them 1.1 m behind it (XZ baked into the pose), so the 0.1 s blend drags the body forward. Pre-existing. It needs the two clips
+  lined up (a root offset on one of them), or root motion on the fall.

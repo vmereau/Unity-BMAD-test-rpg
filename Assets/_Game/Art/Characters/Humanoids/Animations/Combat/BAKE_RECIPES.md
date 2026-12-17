@@ -256,6 +256,10 @@ and write it as the importer's explicit skeleton.
 3. `Tools/Blender/mixamo_feet_measure.cs`: both feet should show the same pitch in stance, toes at or above the ground.
 - **The sword idle, block idle and the fitted attacks keep first-frame avatars on purpose**: their stances were matched to
   each other through those avatars (`sword and shield idle (4)` frame 0 equals hit 1's start to 0.01 cm). Don't "fix" one alone.
+- **`getting up` and `knocked down` got the same fix** (spec-get-up-clip-rest-pose): `getting up` starts crouched on the ground, so
+  its first-frame avatar read that crouch as "straight": once standing, the chest was pushed out and the arms bent behind, and the
+  feet sank 19 cm. `knocked down` (also the `Unconscious` pose) kept a leg raised while lying. Signature: every spine muscle is 0 on frame 0. To look at such a clip outside Play, bake the skinned meshes
+  (`SkinnedMeshRenderer.BakeMesh`) for each frame: a plain preview render draws a stale, rigid body.
 - The 12–21° of foot yaw left in run back, walk back and three strafes is the mocap's own footwork.
 
 ## Shield low ready (`OffhandPoses/Shield Low Ready.anim`, spec-sword-drawn-animation-polish)

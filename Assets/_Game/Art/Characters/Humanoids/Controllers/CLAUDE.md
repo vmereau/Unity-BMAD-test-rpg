@@ -231,7 +231,9 @@ interrupt cleanup (hitbox and `IsAttacking` stay on).
   (`KnockDown`), `Stagger_1/2` (`Stagger` + `StaggerIndex` 0/1), all listed before AnyState → `Attack_1`; exit →
   `LockOn Locomotion`. Clips: `Combat/Unarmed/stagger 1/2.fbx` (placeholder for every weapon), `Combat/knocked
   down.fbx` → `Combat/getting up.fbx` — Humanoid, root rotation / Y / XZ baked into pose (NPC Animators have
-  `applyRootMotion` off; so does the Player). The Player sets them through `PlayerStance` → `PlayerStateManager` →
+  `applyRootMotion` off; so does the Player). Both read through a rest-pose avatar (`Combat/BAKE_RECIPES.md` → *Mixamo "without
+  skin" avatars*). `GettingUp → LockOn Locomotion`: exit 0.75, 0.5 s, so idle is reached at 2.53 s, before `getUpDuration`
+  (2.7 s) gives control back; interruption `Destination`, or a knockdown waits out the blend. The Player sets them through `PlayerStance` → `PlayerStateManager` →
   `PlayerAnimationDriver` (`Scripts/Player/PLAYER_STATES.md` → Stance).
 - **Unconscious** (spec-unconscious-knockout): AnyState → `Unconscious` (`KnockDown` + `IsUnconscious`, listed just before
   AnyState → `KnockedDown`, which now requires `IsUnconscious == false`). `Unconscious` plays the same `Knocked Down` clip
