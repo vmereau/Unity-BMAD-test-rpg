@@ -36,6 +36,17 @@
   `EndAttack`; stops off-mesh; never brings the bodies within `_contactMargin` of `AttackTarget` (agent radius + target
   NavMeshAgent / CharacterController / CapsuleCollider radius; target passed to `BeginAttack(damage, hits, target)`). The
   index comes from `SMB_EntityAttackState.attackIndex` (1/2/3 on `Humanoid_Template` Attack_1/2/3_State; 0 on `EntityBase` = no step).
+- **Kick tool (spec-arena-fights-1-kick):** `EntityBrain.TryKick()` (in a fight, Engaging / Attacking, within `AttackRange`,
+  melee mode, no swing / guard / drink / stance reaction) → `EntityMeleeAttacker.BeginKick(damage, target)` → driver
+  `TriggerKick()` (`Kick_State`). Needs `_combatConfig` and a `Kick` hitbox (`Hitbox_Kick` under the right foot on
+  `NPC_base Variant`); else it refuses. Damage = `AttackDamage` × `kickDamageMultiplier` (no weapon bonus). The `Kick`
+  hitbox opens only during a kick: `OpenWindow("")` (weapon clips) skips it. Step: `kickStep`'s scripted values (forward
+  only — the NPC ends the kick ~0.2 m ahead, the player returns). On contact,
+  `KickRules`: landed → health + full `kickStanceDamage` (can knock down); regular block → the full stance, no health;
+  both drain `kickStaminaDrain` from a target with `StaminaSystem` (the player, after the block's own cost); a perfect
+  block is the usual parry. Counts as a swing (sets the cooldown, keeps the token) but ignores the attack cooldown; it has its own: `BeginKick`
+  refuses within `kickCooldown` (3 s, `Time.time`) of the last kick's start. **When** to kick is the caller's decision — nothing in
+  the brain kicks on its own yet (fighter AI: story 3). Dev: `Tools/Combat/Dev/Selected NPC Kicks` (play mode).
 
 ---
 

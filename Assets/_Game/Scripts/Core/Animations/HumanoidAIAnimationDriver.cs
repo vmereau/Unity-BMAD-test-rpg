@@ -156,6 +156,13 @@ namespace Game.Animations
             _bridge.PlayAttack(_bridge.AttackTriggerHash(1));
         }
 
+        public override void TriggerKick()
+        {
+            if (_bridge == null) return;
+            _bridge.ResetAttackTriggers();
+            _bridge.PlayAttack(HumanoidAnimationBridge.KickHash);
+        }
+
         public override void TriggerComboStep(int step)
         {
             if (_bridge == null || step < 2 || step > MAX_COMBO_STEPS) return;

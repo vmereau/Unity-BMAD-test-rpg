@@ -218,6 +218,30 @@ script — `applyRootMotion` stays off in the prefab and nothing moves unless th
 
 ---
 
+## Kick (Q — spec-arena-fights-1-kick)
+
+A standalone kick in every drawn mode (fists, any weapon, the bow — a bow aim stops first), once `PlayerSkills` has
+`CombatConfigSO.kickSkillId` (`Data/Skills/Combat/Skill_Kick`; unlearned → info log, nothing happens).
+
+- `TryKick()` gates: `kickCooldown` (3 s from the last kick's start, on `AttackClock`; `KickCooldownRemaining` for the
+  HUD), `CanAttack()` (same refusal reasons as an attack), not mid-swing unless the swing's recovery is open
+  (then `CancelAttack()` first, like the recovery restart), stamina `kickStaminaCost`. Sets `_isKick`, plays the `Kick`
+  trigger (AnyState → `Kick_State`, `attackIndex` = `CombatConfigSO.KICK_ATTACK_INDEX` 10) and presses the tracker like a
+  fresh attack. `_isKick` is cleared by `EndAttack()`.
+- **Foot hitbox:** `_kickHitbox` (`KickHitbox` under `mixamorig:RightFoot`), bound once in `OnEnable` (`SetOwner`,
+  `OnHit` → `OnKickHit`), never rebound by equipment. `OnHitboxEnable` opens it instead of `_activeHitbox` while `_isKick`;
+  `CloseHitWindows()` always closes it too.
+- **Hit:** damage (`unarmedDamage` + STR) × `kickDamageMultiplier`, stance `kickStanceDamage` + STR × `stancePerStrength`,
+  can knock down. `ResolveHit(..., kick: true)`: a **regular block** takes the full stance (`ApplyStanceDamage(full, true)`,
+  not `ApplyBlockedStanceDamage`) and no health damage; a perfect block parries as usual. Rule: `KickRules` (`KickTests`).
+- The clip has no `ComboWindowOpen`: a kick never chains. Its `ComboWindowClose` opens the recovery, where Q (AnyState →
+  `Kick_State` can transition to itself — only once `kickCooldown` is below the ~1.4 s recovery start), LMB (not with a bow: LMB aims) or move cancel it (`Kick_State` has the
+  `Attack_N` cancel exits). An attack press during the kick before that is dropped.
+- Movement: `kickStep` with `rootMotionScale` 1 (the clip's 0.24 m lunge and back); NPCs use its scripted values.
+- Dev: `Tools/Combat/Dev/Learn Kick` (play mode).
+
+---
+
 ## Keeping the Hitbox Closed
 
 Every way an attack can end must leave `_activeHitbox` disabled. `ExitAttack()` disables it;

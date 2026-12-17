@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.TeachChoiceDialogueNode
   text: 
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 7cdeb942c934fe34699fbd1bd64061f5
   choices:
   - text: Beginner Lockpicking
@@ -27,6 +30,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 0
     skill: {fileID: 11400000, guid: 8a125a0c91ecb0a4c95d294630e0ac88, type: 2}
     statToUpgrade: 0
@@ -46,6 +50,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 0
     skill: {fileID: 11400000, guid: 1b56a468c41c5454c81bdaef796e52e8, type: 2}
     statToUpgrade: 0
@@ -65,6 +70,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 0
     skill: {fileID: 11400000, guid: 6225c0630d75db54dadfd7e28468069e, type: 2}
     statToUpgrade: 0
@@ -84,6 +90,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 0
     skill: {fileID: 11400000, guid: 32e20b0d6937cfc409208b28544c9f50, type: 2}
     statToUpgrade: 0
@@ -103,8 +110,29 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 0
     skill: {fileID: 11400000, guid: 63169c475aa67ed4a83be60965166a91, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    trainingCurveOverride: {fileID: 0}
+    confirmNextNode: {fileID: 11400000, guid: 53d1deccd2eb49845ab20f5e419de17a, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: Kick
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 25
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+    teachingType: 0
+    skill: {fileID: 11400000, guid: 806b85800978a364683bb0bf86c65a80, type: 2}
     statToUpgrade: 0
     statPoints: 1
     limitStat: 0
@@ -122,6 +150,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 1
     skill: {fileID: 0}
     statToUpgrade: 0
@@ -141,6 +170,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 1
     skill: {fileID: 0}
     statToUpgrade: 0
@@ -160,6 +190,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 1
     skill: {fileID: 0}
     statToUpgrade: 1
@@ -179,6 +210,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 1
     skill: {fileID: 0}
     statToUpgrade: 1
@@ -198,6 +230,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 1
     skill: {fileID: 0}
     statToUpgrade: 2
@@ -217,6 +250,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 1
     skill: {fileID: 0}
     statToUpgrade: 2
@@ -236,6 +270,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 1
     skill: {fileID: 0}
     statToUpgrade: 3
@@ -255,6 +290,7 @@ MonoBehaviour:
     requiredCategory: 0
     hideWhenMissing: 0
     signal: {fileID: 0}
+    factionActs: []
     teachingType: 1
     skill: {fileID: 0}
     statToUpgrade: 3

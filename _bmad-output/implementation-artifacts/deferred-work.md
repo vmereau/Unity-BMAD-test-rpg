@@ -2719,3 +2719,9 @@ pause, build in movable pieces, ground, pause. World (x, z).
   clutter caps add up to 898 of the 900 allowed; no ground zone covers the pit or the lakeside (`east-shore` covers the shore only). No NPC, spot or quest uses the place. The gang boss's house and stand (`BossCompound`) are not touched.
 - **From the shore pass:** the user took the thief's log out, so the boss garden has no second way in: ask whether the pit should give it
   another. `EastBank/Garden_North/SM_Large_Rock_D_01` shows a flat underside from the pit floor: hide it with the lining or stones.
+
+## spec-arena-fights-1-kick (2026-12-18 review)
+
+- LMB and Q pressed in the same input update while an attack blends out with its recovery open: `TryAttack` spends the
+  attack's stamina and sets `Attack_1`, then `TryKick` passes its gate (`IsAttackBlendingOut`), cancels it and spends the
+  kick's — both costs paid, only the kick plays. Rare (same frame); fix by refusing Q when `TryAttack` ran this frame.

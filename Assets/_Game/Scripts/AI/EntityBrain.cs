@@ -2811,6 +2811,35 @@ namespace Game.AI
 
         // --- Combat ---
 
+        /// <summary>
+        /// NPC kick tool (spec-arena-fights-1-kick): kicks the current target now — in a fight (Engaging / Attacking), within
+        /// <c>AttackRange</c>, in melee mode, not mid-swing, guarding, drinking or reacting to a hit. Counts as a swing (cooldown,
+        /// attack token) but does not wait for the cooldown: when to kick is the caller's decision (fighter AI, dev tools).
+        /// Damage = <c>Entity.AttackDamage</c> × <c>kickDamageMultiplier</c> (no weapon bonus: the kick is the same in every
+        /// mode). False = nothing started.
+        /// </summary>
+        public bool TryKick()
+        {
+            if (!IsInCombat || _currentTarget == null || _meleeAttacker == null || _persistentID == null ||
+                _persistentID.Entity == null) return false;
+            if (_state != EntityState.Engaging && _state != EntityState.Attacking) return false;
+            if (_stance != null && _stance.IsIncapacitated) return false;
+            if (_meleeAttacker.IsInSwing || _meleeAttacker.IsInAttackState) return false;
+            if (_armament != null && (_armament.IsSwitchingWeapon || _armament.IsRanged)) return false;
+            if (_guard != null && _guard.IsRaised) return false;
+            if (_drinker != null && _drinker.IsDrinking) return false;
+            if (Vector3.Distance(transform.position, _currentTarget.Transform.position) > _persistentID.Entity.AttackRange)
+                return false;
+
+            Entity entity = _persistentID.Entity;
+            if (!_meleeAttacker.BeginKick(entity.AttackDamage, _currentTarget.Transform)) return false;
+            if (_state != EntityState.Attacking) TransitionToAttacking();
+            _attackCooldownTimer = entity.AttackCooldown;
+            _tacticsSwingStarted = HoldsAttackToken();
+            GameLog.Info(TAG, $"{gameObject.name} kicks {_currentTarget.Transform.name}");
+            return true;
+        }
+
         // Range check only starts the attack — damage is resolved by EntityMeleeAttacker when the
         // clip's hit window overlaps a hostile hurtbox.
         private void ExecuteAttack()

@@ -370,6 +370,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Kick"",
+                    ""type"": ""Button"",
+                    ""id"": ""4b1c0701-4b1c-47e4-87e4-4b1c07014b1c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -975,6 +984,17 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""Execute"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4b1c0702-4b1c-47e4-87e4-4b1c07024b1c"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Kick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1917,6 +1937,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_ToggleStealthDebug = m_Player.FindAction("ToggleStealthDebug", throwIfNotFound: true);
         m_Player_PlaytestNote = m_Player.FindAction("PlaytestNote", throwIfNotFound: true);
         m_Player_Execute = m_Player.FindAction("Execute", throwIfNotFound: true);
+        m_Player_Kick = m_Player.FindAction("Kick", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -2055,6 +2076,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_ToggleStealthDebug;
     private readonly InputAction m_Player_PlaytestNote;
     private readonly InputAction m_Player_Execute;
+    private readonly InputAction m_Player_Kick;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -2146,6 +2168,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         public InputAction @PlaytestNote => m_Wrapper.m_Player_PlaytestNote;
         /// <summary>Provides access to the underlying input action "Player/Execute".</summary>
         public InputAction @Execute => m_Wrapper.m_Player_Execute;
+        /// <summary>Provides access to the underlying input action "Player/Kick".</summary>
+        public InputAction @Kick => m_Wrapper.m_Player_Kick;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>

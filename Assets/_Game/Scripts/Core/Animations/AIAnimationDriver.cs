@@ -95,6 +95,9 @@ namespace Game.Animations
         /// <summary>Plays combo step 2..<see cref="MaxComboSteps"/>; step 1 is <see cref="TriggerAttack"/>.</summary>
         public virtual void TriggerComboStep(int step) { }
 
+        /// <summary>Plays the kick (humanoids, <c>Kick_State</c>); other drivers have none. Clears pending attack triggers.</summary>
+        public virtual void TriggerKick() { }
+
         /// <summary>Drops any queued attack/combo trigger so an ended attack can't replay later.</summary>
         public virtual void CancelAttack() { }
     }

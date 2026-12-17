@@ -103,6 +103,21 @@ namespace Game.Combat
             return true;
         }
 
+        /// <summary>
+        /// Stamina taken by an outside blow (a kick, spec-arena-fights-1-kick): unlike <see cref="Consume"/> it never fails —
+        /// it takes what is left down to 0 — and restarts the regen delay. Returns the amount actually taken.
+        /// </summary>
+        public float Drain(float amount)
+        {
+            if (amount <= 0f || _config == null) return 0f;
+            float taken = Mathf.Min(amount, _currentStamina);
+            _currentStamina -= taken;
+            _regenCooldown = _config.staminaRegenDelay;
+            GameLog.Info(TAG, $"Stamina drained: -{taken:F1}. Remaining: {_currentStamina:F1}");
+            RaiseStaminaChanged();
+            return taken;
+        }
+
         /// <summary>Save/load: fills the pool to the current MaxStamina (restore stats first).</summary>
         public void RefillToMax()
         {

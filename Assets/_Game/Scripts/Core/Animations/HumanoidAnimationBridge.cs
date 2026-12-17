@@ -49,6 +49,8 @@ namespace Game.Animations
         private static readonly int IsDrinkingHash = Animator.StringToHash("IsDrinking");
         private static readonly int IsSleepingHash = Animator.StringToHash("IsSleeping");
         private static readonly int AttackCancelHash = Animator.StringToHash("AttackCancel");
+        /// <summary><c>Kick</c> trigger → Base <c>Kick_State</c> (spec-arena-fights-1-kick), player and NPCs.</summary>
+        public static readonly int KickHash = Animator.StringToHash("Kick");
         private static readonly int LeftHandPoseHash = Animator.StringToHash("LeftHandPose");
         private static readonly int RightHandPoseHash = Animator.StringToHash("RightHandPose");
         private static readonly int OffhandArmPoseHash = Animator.StringToHash(OffhandArmRule.POSE_PARAM);
@@ -427,13 +429,14 @@ namespace Game.Animations
             }
         }
 
-        /// <summary>Clears pending Attack_1/2/3 triggers so a stale one can't auto-chain the next attack.</summary>
+        /// <summary>Clears pending Attack_1/2/3 and Kick triggers so a stale one can't auto-chain the next attack.</summary>
         public void ResetAttackTriggers()
         {
             if (_animator == null) return;
             _animator.ResetTrigger(Attack1Hash);
             _animator.ResetTrigger(Attack2Hash);
             _animator.ResetTrigger(Attack3Hash);
+            _animator.ResetTrigger(KickHash);
         }
 
         /// <summary>Plays the draw (true) or sheathe (false) clip at <paramref name="speed"/> (WeaponSwitchSpeed).</summary>

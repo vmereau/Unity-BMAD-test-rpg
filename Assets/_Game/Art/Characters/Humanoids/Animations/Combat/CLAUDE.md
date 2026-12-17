@@ -33,6 +33,7 @@ Combat/
 │                 Blender leg edits, unreferenced, kept for a revert; untouched sources in `old/`), draw unarmed, sheath unarmed, stagger 1/2,
 │                 Unarmed Idle (source) → baked `Unarmed Idle Guard.anim` (the CombatIdle clip, see below)
 │                 → baked `Unarmed Block Guard.anim` (Block_State, high guard; `refs/` = the pose reference pictures)
+│                 thrust kick (Kick_State, see Unarmed → Kick); cross punch (story 2 of the arena fights, not imported yet)
 ├── Block Idle.fbx — shield guard: `Block_State` blend child at `ShieldInHand` 1 (sword + shield in hand)
 ├── dodge roll.fbx
 ├── Dodge back.fbx
@@ -255,6 +256,14 @@ Mixamo sources are in `Unarmed/old/` — recipe, per-clip foot plan and gotchas 
 **Guard poses:** `CombatIdle` plays the baked `Unarmed Idle Guard.anim` (from `Unarmed Idle.fbx`, kept as the bake
 source) and `Block_State` plays `Unarmed Block Guard.anim` (baked from the idle guard) — offsets and re-bake recipe in
 `BAKE_RECIPES.md`.
+
+**Kick (`thrust kick.fbx`, spec-arena-fights-1-kick):** Mixamo "Male Thrust Kick With The Rear Foot", With Skin, 30 fps,
+own Humanoid avatar, frames 0–64 (2.13 s), no loop. Root rotation + Y baked (Original), root XZ **not** baked: the player
+moves by the clip (`kickStep.rootMotionScale` 1). Measured (muscle curves): the right leg chambers at f21–22, is fully
+extended at f29–30, retracts by f36 and is back in the stance by f40–41; the root lunges 0.24 m forward (f32–36) and
+returns to 0 by f60 (net travel ≈ 0). Events (normalized): `HitboxEnable("Kick")` 0.375 (f24), `HitboxDisable("Kick")`
+0.5 (f32), `ComboWindowClose` 0.656 (f42, recovery) — no `ComboWindowOpen`. Check the window in play with
+`Tools/Combat/Show Hitbox Sweeps`. Not mapped by any override.
 
 ---
 

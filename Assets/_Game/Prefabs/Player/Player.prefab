@@ -806,6 +806,7 @@ MonoBehaviour:
   _onVisualsRefreshed: {fileID: 11400000, guid: 2360a371ed2298b42981d2b6ed275384, type: 2}
   _unarmedHitbox: {fileID: 2908738489711061366}
   _unarmedHitboxLeft: {fileID: 871430441418265580}
+  _kickHitbox: {fileID: 5323585527863442475}
   _inventory: {fileID: 1994668802294238475}
   _onCombatNotification: {fileID: 11400000, guid: 9378fcbf7485c534dabd2a7076b500fc, type: 2}
   _onEquipSwapRequested: {fileID: 11400000, guid: c95dd7368e0190643bec813c66e54953, type: 2}
@@ -1964,6 +1965,81 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5350447110619992762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5323585527863442475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4152265069847788965}
+  - component: {fileID: 1570960551122165370}
+  - component: {fileID: 209803002117766229}
+  m_Layer: 0
+  m_Name: KickHitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4152265069847788965
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5323585527863442475}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8333508852844183994}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1570960551122165370
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5323585527863442475}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Radius: 0.14999993
+  m_Center: {x: -0.0000000018626451, y: 0.097151935, z: -0.000000022351742}
+--- !u!114 &209803002117766229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5323585527863442475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3698d187bb02ff4f9d9218ca603f3fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Combat.WeaponHitbox
+  _targetLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  _reachPadding: 0.1
+  _verticalReach: 0.6
+  _verticalReachRadius: 0.25
+  _maxStepDistance: 0.1
+  _maxSubSteps: 8
+  _damageType: 0
 --- !u!1 &5511403479750423775
 GameObject:
   m_ObjectHideFlags: 0
@@ -4864,6 +4940,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5465940246521907071, guid: c8b34f9ea53f7de42be4a5f6fbef6c71, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7150962812496113435}
+    - targetCorrespondingSourceObject: {fileID: 608321761475470972, guid: c8b34f9ea53f7de42be4a5f6fbef6c71, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4152265069847788965}
     - targetCorrespondingSourceObject: {fileID: 366175167995203695, guid: c8b34f9ea53f7de42be4a5f6fbef6c71, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5393251620080455624}

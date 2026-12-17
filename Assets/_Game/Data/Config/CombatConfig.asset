@@ -116,6 +116,17 @@ MonoBehaviour:
     hand: 1
     damageMultiplier: 1.5
     stanceMultiplier: 2
+  kickSkillId: kick
+  kickStaminaCost: 35
+  kickCooldown: 3
+  kickDamageMultiplier: 1
+  kickStanceDamage: 60
+  kickStaminaDrain: 30
+  kickStep:
+    distance: 0.2
+    startTime: 0.4
+    duration: 0.45
+    rootMotionScale: 1
   weaponSwitchAnimSpeed: 1.5
   weaponSwitchTimeout: 2.5
   aimFieldOfView: 30

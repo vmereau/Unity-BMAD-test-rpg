@@ -227,6 +227,7 @@ namespace Game.Combat
         /// </summary>
         public AttackStep ResolveAttackStep(WeaponSO weapon, int attackIndex)
         {
+            if (attackIndex == KICK_ATTACK_INDEX) return kickStep; // the kick is the same in every mode
             if (weapon != null) return weapon.ResolveAttackStep(attackIndex, defaultAttackStep);
             return UnarmedAttack.Resolve(unarmedAttacks, attackIndex, UnarmedAttack.Fallback(defaultAttackStep)).step;
         }
@@ -247,6 +248,32 @@ namespace Game.Combat
             }
         }
 #endif
+
+        /// <summary>
+        /// <c>attackIndex</c> of the kick state (<c>Kick_State</c>'s <c>SMB_AttackState</c> / <c>SMB_EntityAttackState</c>), out
+        /// of the combo's 1..N range so a longer combo never collides with it.
+        /// </summary>
+        public const int KICK_ATTACK_INDEX = 10;
+
+        [Header("Kick (spec-arena-fights-1-kick)")]
+        [Tooltip("SkillSO.skillId the player needs before Q kicks (Data/Skills/Combat/Skill_Kick).")]
+        public string kickSkillId = "kick";
+        [Tooltip("Stamina the player spends per kick (a punch costs attackStaminaCost).")]
+        [Min(0f)] public float kickStaminaCost = 35f;
+        [Tooltip("Seconds from the start of a kick before the next one (player and NPCs). The clip's recovery opens ~1.4 s " +
+                 "in, so below that it changes nothing.")]
+        [Min(0f)] public float kickCooldown = 3f;
+        [Tooltip("Health damage of a landed kick: player (unarmedDamage + Strength) ×, NPC Entity.AttackDamage ×.")]
+        [Min(0f)] public float kickDamageMultiplier = 1f;
+        [Tooltip("Stance damage of a kick, landed or on a regular block (full amount, can knock down). Player kicks add " +
+                 "Strength × stancePerStrength.")]
+        [Min(0f)] public float kickStanceDamage = 60f;
+        [Tooltip("Stamina a kick takes from the player it hits (landed or regular block; the block's own cost is paid too).")]
+        [Min(0f)] public float kickStaminaDrain = 30f;
+        [Tooltip("Forward step of the kick. The player moves by the clip (rootMotionScale 1: 0.24 m lunge, peak at 1.07–1.2 s, " +
+                 "back to 0 by 2 s); NPCs use the scripted distance / start / duration (seconds): forward only, so they " +
+                 "lunge into the hit window (0.8–1.07 s) and stay there.")]
+        public AttackStep kickStep = new AttackStep(0.2f, 0.4f, 0.45f, 1f);
 
         [Header("Draw / Sheathe")]
         [Tooltip("Playback speed of the draw / sheathe clips (Humanoid_Template WeaponSwitchSpeed).")]

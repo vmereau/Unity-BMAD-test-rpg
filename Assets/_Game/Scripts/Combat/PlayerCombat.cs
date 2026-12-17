@@ -33,6 +33,7 @@ namespace Game.Combat
         private static readonly int Attack1Hash = Animator.StringToHash("Attack_1");
         private static readonly int Attack2Hash = Animator.StringToHash("Attack_2");
         private static readonly int Attack3Hash = Animator.StringToHash("Attack_3");
+        private static readonly int KickHash = Animator.StringToHash("Kick");
 
         [SerializeField] private CombatConfigSO _config;
 
@@ -53,6 +54,9 @@ namespace Game.Combat
         [Tooltip("Left-hand unarmed hitbox (spec-unarmed-combo-rework). The hand of each unarmed step comes from " +
                  "CombatConfigSO.unarmedAttacks; _unarmedHitbox is the right hand.")]
         [SerializeField] private GameObject _unarmedHitboxLeft;
+        [Tooltip("Kick hitbox on the kicking (right) foot (spec-arena-fights-1-kick). Bound once, in every mode: the kick " +
+                 "is the same with fists, a weapon or a bow.")]
+        [SerializeField] private GameObject _kickHitbox;
 
         // TODO(Epic7-tech-debt): Cross-system direct ref (Game.Combat → Game.Inventory) — bow ammo is consumed from the
         // player inventory. Same prototype exception as _equipmentSystem.
@@ -132,6 +136,12 @@ namespace Game.Combat
         private bool _unarmedBound;
         private bool _warnedMissingHand;
         private int _currentAttackIndex;       // attack state the Animator last entered (1..3), 0 = none yet
+        // The kick (spec-arena-fights-1-kick): its foot hitbox, bound in OnEnable whatever the weapon, and whether the
+        // attack in progress is a kick (set on Q, cleared by EndAttack) — decides which window opens and how a hit resolves.
+        private WeaponHitbox _kick;
+        private bool _isKick;
+        private float _lastKickTime = float.NegativeInfinity; // AttackClock at the last kick's start (kickCooldown)
+        private PlayerSkills _skills;          // the kick needs CombatConfigSO.kickSkillId learned (optional: none = no kick)
 
         // Draw / sheathe in flight (PlayerStateManager.IsSwitchingWeapon): direction and start time for the watchdog
         private bool _pendingDraw;
@@ -204,6 +214,13 @@ namespace Game.Combat
                 GameLog.Warn(TAG, "PlayerStance not found — NPC parries cost the player no stance");
             _hitStop = GetComponent<HitStopBody>(); // optional: without it the attack timers run on Time.time
 
+            _skills = GetComponent<PlayerSkills>();
+            if (_skills == null)
+                GameLog.Warn(TAG, "PlayerSkills not found — the kick can never be used");
+            if (_kickHitbox != null) _kick = _kickHitbox.GetComponent<WeaponHitbox>();
+            if (_kick == null)
+                GameLog.Warn(TAG, "Kick hitbox not assigned (or has no WeaponHitbox) — kicks cannot hit");
+
             _input = new InputSystem_Actions();
         }
 
@@ -216,6 +233,13 @@ namespace Game.Combat
             _input.Player.Block.started += OnBlockStarted;
             _input.Player.Block.canceled += OnBlockCanceled;
             _input.Player.DrawWeapon.started += OnDrawWeaponStarted;
+            _input.Player.Kick.started += OnKickStarted;
+            if (_kick != null)
+            {
+                _kick.SetOwner(transform);
+                _kick.OnHit -= OnKickHit; // never twice
+                _kick.OnHit += OnKickHit;
+            }
             // Story 7.9: subscribe to OnVisualsRefreshed SO — raised at the END of
             // EquipmentVisuals.Refresh(), so ActiveWeaponGO is valid when HandleVisualsRefreshed runs.
             _onVisualsRefreshed?.AddListener(HandleVisualsRefreshed);
@@ -232,11 +256,17 @@ namespace Game.Combat
             CompleteWeaponSwitch(); // no Update watchdog while disabled
             StopAim();
             UnbindWeaponHitbox();
+            if (_kick != null)
+            {
+                _kick.Disable();
+                _kick.OnHit -= OnKickHit;
+            }
             if (_input == null) return; // Guard: Awake may disable before OnEnable runs
             _input.Player.Attack.started -= OnAttackStarted;
             _input.Player.Block.started -= OnBlockStarted;
             _input.Player.Block.canceled -= OnBlockCanceled;
             _input.Player.DrawWeapon.started -= OnDrawWeaponStarted;
+            _input.Player.Kick.started -= OnKickStarted;
             _input.Player.Disable();
             _input.Dispose();
             _input = null;
@@ -323,6 +353,64 @@ namespace Game.Combat
         private void OnAttackStarted(InputAction.CallbackContext ctx)
         {
             TryAttack();
+        }
+
+        private void OnKickStarted(InputAction.CallbackContext ctx)
+        {
+            TryKick();
+        }
+
+        /// <summary>
+        /// Q (spec-arena-fights-1-kick): a standalone kick in any drawn mode — fists, any weapon, the bow (the aim stops).
+        /// Unlearned it does nothing. Same gates as an attack; refused mid-swing until the swing's recovery opens, where it
+        /// cancels the swing like the recovery restart. Costs <c>CombatConfigSO.kickStaminaCost</c>.
+        /// </summary>
+        private void TryKick()
+        {
+            if (_skills == null || !_skills.HasSkill(_config.kickSkillId))
+            {
+                GameLog.Info(TAG, "Kick input ignored — kick not learned");
+                return;
+            }
+            float cooldown = KickCooldownRemaining;
+            if (cooldown > 0f)
+            {
+                GameLog.Info(TAG, $"Kick input ignored — cooldown {cooldown:F1} s");
+                return;
+            }
+            if (!_stateManager.CanAttack())
+            {
+                string reason = AttackRefusalReason(_stateManager.IsBusy, _stateManager.IsInCombat,
+                    _stateManager.IsSwimming, _stateManager.IsDrinking, _stateManager.IsAirborne, _stateManager.IsBlocking,
+                    _stateManager.IsDodging, _stateManager.IsSwitchingWeapon);
+                if (reason != null) GameLog.Warn(TAG, $"Cannot kick — {reason}");
+                return;
+            }
+            if (_stateManager.IsAttacking && !_attackTracker.IsRecoveryOpen && !_stateManager.IsAttackBlendingOut)
+            {
+                GameLog.Info(TAG, "Kick input ignored — a swing is playing (kick from its recovery)");
+                return;
+            }
+            if (!_staminaSystem.HasEnough(_config.kickStaminaCost))
+            {
+                GameLog.Warn(TAG, "Cannot kick: insufficient stamina");
+                return;
+            }
+            if (!_staminaSystem.Consume(_config.kickStaminaCost))
+            {
+                GameLog.Error(TAG, "Consume() returned false after HasEnough() passed — StaminaSystem inconsistency");
+                return;
+            }
+
+            StopAim(); // bow: the kick replaces the aim (no-op otherwise)
+            // From a swing's recovery: full reset of that swing first. Its state still plays, so the press counts as a chain
+            // step and the outgoing exit can't end the kick. AnyState → Kick_State takes the Base Layer.
+            if (_stateManager.IsAttacking) CancelAttack();
+            _isKick = true;
+            _lastKickTime = AttackClock;
+            _stateManager.SetAttacking(true, KickHash);
+            _attackTracker.Press(AttackClock, isChainStep: _attackTracker.ActiveStates > 0);
+            GameLog.Info(TAG, "Kick");
         }
 
         // R: flips IsInCombat now and plays the draw / sheathe clip; the weapon visual moves at the clip's WeaponSwap
@@ -508,6 +596,12 @@ namespace Game.Combat
             // IsAttacking is true from SetAttacking(true) until SetAttacking(false) or animation exit.
             // Recovery (window closed): a press restarts the combo at Attack_1 instead of being ignored.
             bool isRecoveryRestart = _stateManager.IsAttacking && _attackTracker.IsRecoveryOpen;
+            // The kick chains into nothing: a press before its recovery is dropped (it has no combo window to buffer for).
+            if (_isKick && _stateManager.IsAttacking && !isRecoveryRestart && !_stateManager.IsAttackBlendingOut)
+            {
+                GameLog.Info(TAG, "Attack input ignored — kicking");
+                return;
+            }
             // Already blending out at exit time: Attack_N's own transitions (the restart) are no longer evaluated. End the
             // swing now and take the fresh-press path instead — AnyState → Attack_1 interrupts the blend-out.
             if (isRecoveryRestart && _stateManager.IsAttackBlendingOut)
@@ -631,6 +725,7 @@ namespace Game.Combat
             ExitAttack();
             // No step is playing: a stale hit from a clip still blending out must not use the last step's multipliers.
             _currentAttackIndex = 0;
+            _isKick = false;
         }
 
         /// <summary>
@@ -783,6 +878,7 @@ namespace Game.Combat
         private void CloseHitWindows()
         {
             if (_activeHitbox != null) _activeHitbox.Disable();
+            if (_kick != null) _kick.Disable();
             if (!_unarmedBound) return;
             if (_unarmedRight != null) _unarmedRight.Disable();
             if (_unarmedLeft != null) _unarmedLeft.Disable();
@@ -815,6 +911,20 @@ namespace Game.Combat
             _activeHitbox = wanted;
         }
 
+        // The foot hitbox only opens on a kick; the kick's damage, stance and rule (KickRules) are the same in every mode.
+        private void OnKickHit(IDamageable target, HitboxContact contact)
+        {
+            if (!_isKick) return;
+            float damage = DamageMath.WeaponRaw(_config.unarmedDamage, ScalingStatValue(StatType.Strength))
+                           * Mathf.Max(0f, _config.kickDamageMultiplier);
+            float strengthDelta = _playerStats != null && _progressionConfig != null
+                ? _playerStats.Strength - _progressionConfig.baseStrength : 0f;
+            float stance = StanceMath.ComputeMeleeStanceDamage(_config.kickStanceDamage, strengthDelta,
+                _config.stancePerStrength, 1f);
+            ResolveHit(target, contact.Point, damage, stance, canKnockDown: true, melee: true, contact.DamageType,
+                contact.Velocity, kick: true);
+        }
+
         private void OnWeaponHit(IDamageable target, HitboxContact contact)
         {
             float damage = ComputeEffectiveDamage();
@@ -827,13 +937,26 @@ namespace Game.Combat
         // The hit effect is raised with the hit sound (spec-combat-hit-effects); velocity = the hitbox's (melee) or the
         // arrow's flight velocity (arrows).
         private void ResolveHit(IDamageable target, Vector3 hitPoint, float damage, float stanceDamage, bool canKnockDown,
-            bool melee, DamageType damageType, Vector3 velocity)
+            bool melee, DamageType damageType, Vector3 velocity, bool kick = false)
         {
             if (this == null) return; // arrow landing after the player was destroyed
             if (target == null || target.IsDead) return;
             HitResult result = target.TryReceiveHit(gameObject);
             PlayHitSound(result, hitPoint);
             HitEffectRaiser.Raise(_onHitEffectRequested, result, damageType, gameObject, target, hitPoint, velocity);
+            // A kick on a regular block (spec-arena-fights-1-kick): no health damage, but the full stance damage, knockdown
+            // included — the kick breaks the guard. Parries and dodges go the usual way below.
+            if (kick && result == HitResult.Blocked)
+            {
+                StanceReaction blockedReaction = StanceReaction.None;
+                if (KickRules.Resolve(result).DealsStanceDamage && target is Component kickedBlocker &&
+                    kickedBlocker.TryGetComponent(out IStanceTarget kickedStance))
+                    blockedReaction = kickedStance.ApplyStanceDamage(stanceDamage, canKnockDown);
+                RaiseImpact(target, result,
+                    blockedReaction != StanceReaction.None ? CombatImpactFlags.Stagger : CombatImpactFlags.None);
+                GameLog.Info(TAG, $"Kick through the guard at {hitPoint} — stance reaction {blockedReaction}");
+                return;
+            }
             if (result != HitResult.NotBlocked)
             {
                 if (melee) RaiseImpact(target, result, CombatImpactFlags.None);
@@ -927,7 +1050,14 @@ namespace Game.Combat
         }
 
         /// <summary><see cref="IMeleeThreat"/>: a melee swing (never a bow shot) an NPC guard can read.</summary>
-        public bool IsMeleeAttacking => _stateManager != null && _stateManager.IsAttacking && EquippedBow == null;
+        /// <summary>
+        /// Seconds before Q can kick again (<c>CombatConfigSO.kickCooldown</c> from the last kick's start, on
+        /// <see cref="AttackClock"/>); 0 = ready. Read by the HUD.
+        /// </summary>
+        public float KickCooldownRemaining => _config == null ? 0f
+            : KickRules.CooldownRemaining(AttackClock, _lastKickTime, _config.kickCooldown);
+
+        public bool IsMeleeAttacking => _stateManager != null && _stateManager.IsAttacking && (EquippedBow == null || _isKick);
 
         /// <summary><see cref="IMeleeThreat"/>: the current step's hit window opened (re-opens per combo step).</summary>
         public bool IsMeleeCommitted => _stateManager != null && _stateManager.IsAttackCommitted;
@@ -1157,7 +1287,11 @@ namespace Game.Combat
             // reopen the hit window (phantom hits during the dodge).
             if (!_stateManager.IsAttacking) return;
             _stateManager.SetAttackCommitted(true); // the swing is committed: wind-up steering ends
-            if (_activeHitbox != null) _activeHitbox.Enable();
+            if (_isKick)
+            {
+                if (_kick != null) _kick.Enable();
+            }
+            else if (_activeHitbox != null) _activeHitbox.Enable();
             PlaySfx(SwingCue(), transform.position);
         }
 

@@ -174,6 +174,16 @@ old clip: `state.motion` and the YAML look right, but at runtime the state repor
 `GetCurrentAnimatorClipInfo`, and the clip is missing from `ctrl.animationClips`. Reimporting the FBX or the controller
 doesn't fix it. Reassigning `state.motion` (null → clip) or restarting the editor does.
 
+### Kick_State (Base Layer — player and NPCs, spec-arena-fights-1-kick)
+
+`thrust kick` (Mixamo "Male Thrust Kick With The Rear Foot", `Animations/Combat/Unarmed/thrust kick.fbx`, 64 frames, root
+XZ not baked). Entered from AnyState on the `Kick` trigger (and `AttackCancel` off; can transition to itself — a kick from
+the kick's recovery), tag `Attack`, both SMBs with
+`attackIndex` 10 (`CombatConfigSO.KICK_ATTACK_INDEX`). Exits like `Attack_N_State`: `IsBlocking`, `AttackCancel` + `Attack_1`,
+`AttackCancel`, and exit time 0.9. Clip events (normalized): `HitboxEnable("Kick")` 0.375, `HitboxDisable("Kick")` 0.5,
+`ComboWindowClose` 0.656 — no `ComboWindowOpen`. No weapon override maps the clip: the kick is the same in every mode.
+`HumanoidAnimationBridge.ResetAttackTriggers` also resets `Kick`.
+
 ---
 
 ## Weapon switch leg step (spec-sword-drawn-animation-polish)

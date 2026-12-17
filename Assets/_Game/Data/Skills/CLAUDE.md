@@ -28,6 +28,9 @@ DEX 15) and `Skill_Expert_Pickpocket` (`expert_pickpocket`, 15 LP, DEX 30, requi
 `PickpocketConfigSO.beginnerSkillId` / `expertSkillId` — rename both together. Taught by Aldric (`Data/NPCs/Cook/Teachings/Teach/`, 50 / 120 g), gated by
 `Data/Player/SkillFact_BeginnerPickpocket_Learned` / `_ExpertPickpocket_Learned` (spec-pickpocket-teaching-and-marks).
 
+**Kick** (`Combat/Skill_Kick`, spec-arena-fights-1-kick): `kick`, 10 LP, line "Combat". The id is read through
+`CombatConfigSO.kickSkillId`; its effect text quotes `kickStaminaCost` (35) and `kickCooldown` (3 s) — keep them in step. No story teacher yet (story 5); the Sandbox Trainer teaches it for tests.
+
 ---
 
 ## SkillCatalogSO

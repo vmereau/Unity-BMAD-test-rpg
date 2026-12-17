@@ -174,11 +174,13 @@ public class NpcModelPrefabTests
         Assert.AreEqual(_character.GetComponent<Animator>(), ReadRef(bridge, "_animator"));
 
         var attacker = _root.GetComponent<EntityMeleeAttacker>();
-        Assert.AreEqual(2, attacker.Hitboxes.Count);
+        Assert.AreEqual(3, attacker.Hitboxes.Count);
         Assert.AreEqual("Unarmed", attacker.Hitboxes[0].Id);
         Assert.AreEqual(FindDeep(_character, "UnarmedHitbox").GetComponent<WeaponHitbox>(), attacker.Hitboxes[0].Hitbox);
         Assert.AreEqual("UnarmedLeft", attacker.Hitboxes[1].Id);
         Assert.AreEqual(FindDeep(_character, "UnarmedHitbox_L").GetComponent<WeaponHitbox>(), attacker.Hitboxes[1].Hitbox);
+        Assert.AreEqual(EntityMeleeAttacker.KICK_HITBOX_ID, attacker.Hitboxes[2].Id); // spec-arena-fights-1-kick
+        Assert.AreEqual(FindDeep(_character, "Hitbox_Kick").GetComponent<WeaponHitbox>(), attacker.Hitboxes[2].Hitbox);
 
         var driver = _root.GetComponent<Game.Animations.HumanoidAIAnimationDriver>();
         var pins = new SerializedObject(driver).FindProperty("_transformsToPinToHips");

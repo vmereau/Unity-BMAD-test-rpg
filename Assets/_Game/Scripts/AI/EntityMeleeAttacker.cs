@@ -48,6 +48,9 @@ namespace Game.AI
         [SerializeField] private List<NamedHitbox> _hitboxes = new();
         [Tooltip("Plays attack/combo steps. Auto-resolved on the same GO if null.")]
         [SerializeField] private AIAnimationDriver _animationDriver;
+        [Tooltip("Kick values (CombatConfigSO [Kick]: damage ×, stance, the player's stamina drain). Empty = this entity " +
+                 "can't kick (BeginKick refuses).")]
+        [SerializeField] private CombatConfigSO _combatConfig;
 
         [Header("Audio")]
         [Tooltip("Shared combat cues (hit / block / perfect block at the contact point). Empty = silent.")]
@@ -68,6 +71,7 @@ namespace Game.AI
         public bool IsInAttackState => _activeAttackStates > 0;
         public int ComboStep => _combo.CurrentStep;
         public int ComboHits => _combo.TotalHits;
+
 
         /// <summary>
         /// True once a hit window opened in the current attack state — the swing is committed, the brain stops turning toward
@@ -125,6 +129,9 @@ namespace Game.AI
         private int _activeAttackStates;
         private EntityAttackStep _attackStep; // optional (humanoids) — forward step of each attack state
         private float _swingEventTime = float.NegativeInfinity; // Time.time of the last BeginAttack / attack-state enter
+        private bool _isKick; // the attack in progress is a kick: its hits resolve through KickRules
+        private bool _warnedCannotKick;
+        private float _lastKickTime = float.NegativeInfinity; // Time.time at the last kick's start (kickCooldown)
 
         private void Awake()
         {
@@ -208,6 +215,7 @@ namespace Game.AI
             CloseAllWindows();
             CurrentDamage = damage;
             IsAttacking = true;
+            _isKick = false;
             IsAttackCommitted = false;
             AttackTarget = target;
             _swingEventTime = Time.time;
@@ -215,6 +223,35 @@ namespace Game.AI
             _knockedOutVictim = null; // a new swing means the brain saw a valid target: an old knockout is stale
             _combo.Begin(comboHits, _animationDriver != null ? _animationDriver.MaxComboSteps : 1);
         }
+
+        /// <summary>
+        /// The NPC kick tool (spec-arena-fights-1-kick): one kick at <paramref name="target"/> — <c>Kick_State</c>, the foot
+        /// hitbox <c>Kick</c> opened by the clip, health damage <paramref name="baseDamage"/> × <c>kickDamageMultiplier</c>,
+        /// and <see cref="KickRules"/> on contact (a regular block takes the full stance damage). When to kick is the
+        /// caller's decision (<c>EntityBrain.TryKick</c>). False (nothing started) without a config or a kick hitbox, or
+        /// within <c>kickCooldown</c> of the last kick's start.
+        /// </summary>
+        public bool BeginKick(float baseDamage, Transform target)
+        {
+            if (_combatConfig == null || !HasHitbox(KICK_HITBOX_ID))
+            {
+                if (!_warnedCannotKick)
+                {
+                    _warnedCannotKick = true;
+                    GameLog.Warn(TAG, $"{gameObject.name}: cannot kick — no CombatConfigSO or no '{KICK_HITBOX_ID}' hitbox");
+                }
+                return false;
+            }
+            if (KickRules.CooldownRemaining(Time.time, _lastKickTime, _combatConfig.kickCooldown) > 0f) return false;
+            BeginAttack(baseDamage * Mathf.Max(0f, _combatConfig.kickDamageMultiplier), 1, target);
+            _isKick = true;
+            _lastKickTime = Time.time;
+            if (_animationDriver != null) _animationDriver.TriggerKick();
+            return true;
+        }
+
+        /// <summary>Hitbox id the kick clip's events open (the kicking foot, <c>Hitbox_Kick</c> on humanoids).</summary>
+        public const string KICK_HITBOX_ID = "Kick";
 
         /// <summary>
         /// Attack over or interrupted (last state exit, death, disengage) — closes every window, clears the
@@ -225,6 +262,7 @@ namespace Game.AI
         {
             CloseAllWindows();
             IsAttacking = false;
+            _isKick = false;
             IsAttackCommitted = false;
             AttackTarget = null;
             _combo.Reset();
@@ -270,18 +308,22 @@ namespace Game.AI
             if (_activeAttackStates == 0) EndAttack();
         }
 
-        /// <summary>Opens the hitbox with <paramref name="id"/>; null/empty = all. Ignored outside an attack.</summary>
+        /// <summary>
+        /// Opens the hitbox with <paramref name="id"/>; null/empty = all but the kick foot (weapon clips send <c>""</c>).
+        /// The <c>Kick</c> hitbox opens only during a kick (<see cref="BeginKick"/>). Ignored outside an attack.
+        /// </summary>
         public void OpenWindow(string id)
         {
             if (!IsAttacking) return;
             if (string.IsNullOrEmpty(id))
             {
                 foreach (NamedHitbox entry in _hitboxes)
-                    if (entry.Hitbox != null) entry.Hitbox.Enable();
+                    if (entry.Hitbox != null && entry.Id != KICK_HITBOX_ID) entry.Hitbox.Enable();
                 IsAttackCommitted = true; // the swing is locked in: no more turning toward the target this state
                 return;
             }
 
+            if (id == KICK_HITBOX_ID && !_isKick) return; // the kick clip played without BeginKick: no kick damage
             int index = IndexOf(id);
             if (index < 0)
             {
@@ -329,6 +371,11 @@ namespace Game.AI
             PlayHitSound(result, hitPoint);
             PlayHitEffect(result, contact.DamageType, target, hitPoint, contact.Velocity);
             RaiseImpact(target, result);
+            if (_isKick && result != HitResult.PerfectBlock)
+            {
+                HandleKickHit(target, result, contact);
+                return;
+            }
             switch (result)
             {
                 case HitResult.PerfectBlock:
@@ -361,6 +408,29 @@ namespace Game.AI
                         stanceTarget.ApplyStanceDamage(ResolveStanceDamage(out bool canKnockDown), canKnockDown);
                     break;
             }
+        }
+
+        // A kick that landed or met a regular block (KickRules): health only when landed; the full kick stance with knockdown
+        // either way, and the target's stamina (the player) drained. A parry goes through the usual PerfectBlock branch.
+        private void HandleKickHit(IDamageable target, HitResult result, HitboxContact contact)
+        {
+            KickOutcome kick = KickRules.Resolve(result);
+            if (kick.DealsHealthDamage)
+            {
+                if (target is Component targetComponent && targetComponent.TryGetComponent(out ISneakAttackTarget victim))
+                    victim.NotifyHitBy(gameObject);
+                bool wasUnconscious = target.IsUnconscious;
+                target.TakeDamage(CurrentDamage, gameObject, contact.DamageType);
+                if (!wasUnconscious && target.IsUnconscious && target is Component knockedOut)
+                    _knockedOutVictim = FactionMember.Of(knockedOut.gameObject);
+            }
+            if (kick.DealsStanceDamage && !target.IsDead && !target.IsUnconscious &&
+                TryGetStanceTarget(target, out IStanceTarget stanceTarget))
+                stanceTarget.ApplyStanceDamage(_combatConfig.kickStanceDamage, true);
+            if (kick.DrainsStamina && target is Component staminaOwner && staminaOwner != null &&
+                staminaOwner.TryGetComponent(out StaminaSystem stamina))
+                stamina.Drain(_combatConfig.kickStaminaDrain);
+            GameLog.Info(TAG, $"{gameObject.name} kick {result} at {contact.Point}");
         }
 
         // Hit-stop / camera impulse (melee only: arrows go through EntityArcher). Dodged raises nothing.
