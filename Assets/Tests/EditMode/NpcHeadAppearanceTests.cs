@@ -17,16 +17,22 @@ public class NpcHeadAppearanceTests
 
     private static readonly (string npc, string head)[] Assigned =
     {
-        ("Warden/NPC_Warden", "WardenTalking"), ("Cook/NPC_Cook", "Cook"),
-        ("BlackSmith/NPC_Blacksmith", "Blacksmith"), ("TentMate/NPC_TentMate", "TentMateTalking"),
+        ("Warden/NPC_Warden", "WardenTalking"), ("Cook/NPC_Cook", "CookTalking"),
+        ("BlackSmith/NPC_Blacksmith", "BlacksmithTalking"), ("TentMate/NPC_TentMate", "TentMateTalking"),
         // spec-npc-faces-second-batch
-        ("BeatenWorker/NPC_BeatenWorker", "TamTalking"), ("StashOwner/NPC_StashOwner", "Brann"),
-        ("Storekeeper/NPC_Storekeeper", "StorekeeperTalking"), ("RacketGuard/NPC_RacketGuard", "Harl"),
-        ("DockGuard/NPC_DockGuard", "DockGuard"), ("CompanyGuard/NPC_CompanyGuard_ArrivalLeft", "GuardLeft"),
-        ("CompanyGuard/NPC_CompanyGuard_ArrivalRight", "GuardRight"),
-        ("WarehouseGuard/NPC_WarehouseGuard", "WarehouseGuard"), ("Bandit/NPC_Bandit", "Bandit"),
+        ("BeatenWorker/NPC_BeatenWorker", "TamTalking"), ("StashOwner/NPC_StashOwner", "BrannTalking"),
+        ("Storekeeper/NPC_Storekeeper", "StorekeeperTalking"), ("RacketGuard/NPC_RacketGuard", "HarlTalking"),
+        ("DockGuard/NPC_DockGuard", "DockGuardTalking"), ("CompanyGuard/NPC_CompanyGuard_ArrivalLeft", "GuardLeftTalking"),
+        ("CompanyGuard/NPC_CompanyGuard_ArrivalRight", "GuardRightTalking"),
+        ("WarehouseGuard/NPC_WarehouseGuard", "WarehouseGuardTalking"), ("Bandit/NPC_Bandit", "BanditTalking"),
         // spec-npc-talking-heads-batch-1: Warden, TentMate and Storekeeper moved to their talking heads (above).
-        ("KitchenHand/NPC_KitchenHand", "Tob"),
+        ("KitchenHand/NPC_KitchenHand", "TobTalking"),
+        // spec-npc-talking-heads-batch-2: every other painted / portrait head moved to its talking one; the site leads and
+        // sandbox NPCs wear the head of the man they shared a painted one with.
+        ("FarmReeve/NPC_FarmReeve", "WarehouseGuardTalking"), ("LeadHunter/NPC_LeadHunter", "DockGuardTalking"),
+        ("QuarryOverseer/NPC_QuarryOverseer", "BanditTalking"), ("TimberBoss/NPC_TimberBoss", "GuardRightTalking"),
+        ("SandboxMark/NPC_SandboxMark", "BlacksmithTalking"), ("SandboxMerchant/NPC_SandboxMerchant", "BlacksmithTalking"),
+        ("SandboxTrainer/NPC_SandboxTrainer", "BlacksmithTalking"),
     };
 
     private GameObject _root;

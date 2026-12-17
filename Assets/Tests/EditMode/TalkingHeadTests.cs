@@ -7,7 +7,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>spec-npc-talking-head-prototype, spec-npc-talking-heads-batch-1: blend shapes survive the bakes; every talking head
+/// <summary>spec-npc-talking-head-prototype, spec-npc-talking-heads-batch-1, -2: blend shapes survive the bakes; every talking head
 /// and the lines of every NPC that wears one are complete.</summary>
 public class TalkingHeadTests
 {
@@ -112,7 +112,7 @@ public class TalkingHeadTests
             CollectionAssert.IsEmpty(BlendShapeBaker.ShapesBelow(head.Mesh, 1.585f + 1e-4f), $"{head.name}: the neck ring must not move");
             Assert.AreSame(normal, head.Material.GetTexture("_BumpMap"), $"{head.name}: the shared normal map");
         }
-        Assert.Greater(found, 0);
+        Assert.GreaterOrEqual(found, 14, "the 4 heads with a Meshy source and the 10 made from the shipped head");
     }
 
     [Test]
@@ -132,7 +132,7 @@ public class TalkingHeadTests
             }
             if (takes > 0) found++;
         }
-        Assert.GreaterOrEqual(found, 4, "Tam, the Warden, the TentMate and the Storekeeper");
+        Assert.GreaterOrEqual(found, 18, "the 14 men with a talking head of their own and the 4 site leads who borrow one");
     }
 
     [Test]

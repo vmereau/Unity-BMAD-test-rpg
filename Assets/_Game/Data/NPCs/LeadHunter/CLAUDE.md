@@ -60,4 +60,4 @@ independent path (with npc-004, the hunter across the river).
 |-------|------|
 | Scene | Instance under the hand-owned `WorkSiteManagers` root; stands all day at `WorkSiteManagers/LeadHunter_Spot` |
 | Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Hunting`), `Dialogues/Work/` (repeatable) |
-| Head | Placeholder copy of the DockGuard mesh (`HeadAppearance_LeadHunter`) until `/characters:portrait-face` |
+| Head | Borrows the DockGuard's talking head (`HeadAppearance_DockGuardTalking`) until `/characters:portrait-face`; `HeadAppearance_LeadHunter` is the old, still one |

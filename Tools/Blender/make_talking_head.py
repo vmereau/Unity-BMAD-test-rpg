@@ -1,14 +1,15 @@
 """Speech-ready NPC head (spec-npc-talking-head-prototype): the CC0 MakeHuman head (mouth interior, teeth, tongue,
-eyeballs) joined to our canonical neck, fitted to an NPC's Meshy source, with blend shapes.
+eyeballs) joined to our canonical neck, fitted to an NPC's Meshy source or to the head they wear today, with blend shapes.
 
     blender -b --factory-startup -P Tools/Blender/make_talking_head.py -- <config.json> [--export] [--shared-normal]
 
 Renders go to Temp/TalkingHead/<Name>/ (`_neutral.png` and `_poses.png` are the sheets to look at). A config can start from
 another one with `"extends": "tamtalking.json"` and hold only what differs.
 
-Input: the NPC's existing *meshy* head config (`base_config`: its source, texture, landmarks and ear moves are reused
-through make_head_variant.py, which is imported and never changed), `sources/makehuman/` and the landmarks of the
-MakeHuman head. Output: models/heads/<Name>/ like any head variant. Every talking head uses the same normal map,
+Input: the NPC's existing head config (`base_config`, read through make_head_variant.py, which is imported and never changed),
+`sources/makehuman/` and the landmarks of the MakeHuman head. A *meshy* config gives its source, texture, landmarks and ear moves. One
+without a `meshy` block (painted variant, portrait) makes the shipped head itself the source (spec-npc-talking-heads-batch-2).
+Output: models/heads/<Name>/ like any head variant. Every talking head uses the same normal map,
 models/heads/T_TalkingHead_Normal.png (`--shared-normal` writes it): flat, except for the neck texels the heads keep.
 
 Coordinates are game metres in the rest pose: +X = character's left, -Y = facing direction, +Z = up.
@@ -23,7 +24,7 @@ Steps:
   4. Shapes: each offset goes through the same warp, faded to 0 toward the neck.
   5. UVs: the kept faces keep the body-atlas texels, every other face gets its own islands in the free space.
   6. Colours: nearest point on the Meshy source (same colour treatment as the Meshy heads), the shipped head's texture
-     near the neck; eyes, teeth, tongue and mouth are painted.
+     near the neck (everywhere when it is the source); eyes, teeth, tongue and mouth are painted.
 """
 import importlib.util
 import json
@@ -226,19 +227,31 @@ def world_normals(obj):
 
 
 class Today:
-    """The NPC's shipped Meshy head, rebuilt by make_head_variant's own functions (same numbers), and its sources."""
+    """The NPC's shipped head, rebuilt by make_head_variant's own functions (same numbers), and the source of the new one:
+    his Meshy head if the base config has one, else the shipped head itself (`self.meshy` is None: painted variants, portraits)."""
 
     def __init__(self, base_config):
         self.config = json.loads((PROJECT / base_config).read_text(encoding="utf-8-sig"))
-        self.meshy = hv._meshy_inputs(self.config)
+        self.meshy, portrait = hv._meshy_inputs(self.config), hv._portrait_inputs(self.config)
+        if self.meshy and portrait:
+            raise ValueError(f"{base_config}: a head has one face source, 'portrait' or 'meshy', not both")
         self.scene, self.rig, self.head, self.body, self.unit = hv._load()
         self.base_pos = hv._positions(self.head, self.unit)
         self.normals = world_normals(self.head)
-        self.freeze = hv._freeze_weights(self.base_pos, hv.SEAM_TOL_M)
-        warp, self.report, (self.bvh, self.src_pos, self.src_tris, self.src_uv) = hv._meshy_fit(
-            self.meshy, self.head, self.base_pos, self.freeze, self.unit)
-        self.pos = hv._deform(warp(self.base_pos, self.freeze), self.freeze, self.config.get("deforms", []))
+        self.freeze = hv._freeze_weights(self.base_pos, hv.SEAM_TOL_M if self.meshy or portrait else 0.0)  # as make_head_variant.run
+        start = self.base_pos
+        if self.meshy:
+            warp, _, (self.bvh, self.src_pos, self.src_tris, self.src_uv) = hv._meshy_fit(
+                self.meshy, self.head, self.base_pos, self.freeze, self.unit)
+            start = warp(self.base_pos, self.freeze)
+        elif portrait:
+            start = hv._portrait_fit(portrait, self.head, self.base_pos, self.freeze)[0](self.base_pos, self.freeze)
+        self.pos = hv._deform(start, self.freeze, self.config.get("deforms", []))
         ring = self.base_pos[:, 2] <= SEAM + hv.SEAM_TOL_M
+        if not self.meshy:
+            self._check_shipped()
+            if np.abs(self.pos[ring] - self.base_pos[ring]).max() < 1e-5:  # two painted heads shipped with it 4-6 um off
+                self.pos[ring] = self.base_pos[ring]
         if np.abs(self.pos[ring] - self.base_pos[ring]).max() > 1e-6:
             raise RuntimeError("the neck ring moved")
         me = self.head.data
@@ -250,12 +263,6 @@ class Today:
         for v in me.vertices:
             for g in v.groups:
                 self.weights[v.index, g.group] = g.weight
-        # Meshy landmark pixels -> game metres, with the alignment _meshy_fit used.
-        ref, base = np.array(self.meshy["ref"]["front"]["points"]), np.array(self.meshy["base"]["front"]["points"])
-        sx, sz = hv._frame_px(self.meshy["frame"]["front"], ref[:, 0], ref[:, 1])
-        bx, bz = hv._ortho_to_game("front", base[:, 0], base[:, 1])
-        s, rot, t = hv._similarity(np.stack([sx, sz], 1)[hv.MP_ALIGN], np.stack([bx, bz], 1)[hv.MP_ALIGN])
-        self.landmarks = (s * (rot @ np.stack([sx, sz], 1).T)).T + t
         # Neck target: today's head above the ring, the body below (the kept stump is inset under the body).
         z = self.pos[:, 2]
         above = [f for f in self.faces if max(z[v] for v in f) > SEAM + 1e-3]
@@ -266,6 +273,49 @@ class Today:
         self.neck_faces = above + body_faces
         self.neck_bvh = bvh_of(self.neck_pos, self.neck_faces)
         self.bvh_today = bvh_of(self.pos, above)
+        if self.meshy:
+            self.landmarks = self._meshy_landmarks()
+        else:
+            self.bvh, self.src_pos = self.bvh_today, self.pos
+            self.landmarks = self._carried_landmarks(above)
+
+    def _meshy_landmarks(self):
+        """Meshy landmark pixels -> game metres (x, z), with the alignment _meshy_fit used."""
+        ref, base = np.array(self.meshy["ref"]["front"]["points"]), np.array(self.meshy["base"]["front"]["points"])
+        sx, sz = hv._frame_px(self.meshy["frame"]["front"], ref[:, 0], ref[:, 1])
+        bx, bz = hv._ortho_to_game("front", base[:, 0], base[:, 1])
+        s, rot, t = hv._similarity(np.stack([sx, sz], 1)[hv.MP_ALIGN], np.stack([bx, bz], 1)[hv.MP_ALIGN])
+        return (s * (rot @ np.stack([sx, sz], 1).T)).T + t
+
+    def _carried_landmarks(self, faces):
+        """The base head's landmarks (x, z), each carried by the triangle it lies on: a shipped head is the base head reshaped."""
+        px = np.array(json.loads(hv.BASE_LANDMARKS.read_text(encoding="utf-8-sig"))["front"]["points"])
+        tris = [[f[c] for c in t] for f in faces for t in _triangles(self.base_pos, f)]
+        tree = bvh_of(self.base_pos, tris)
+        out = np.stack(hv._ortho_to_game("front", px[:, 0], px[:, 1]), 1)
+        for k, (x, z) in enumerate(out):
+            loc, _, i, _ = tree.ray_cast(Vector((x, -1.0, z)), Vector((0, 1, 0)))
+            if loc is None:  # beside the base head: no surface to follow, it stays where it is (none today)
+                continue
+            corners = np.vstack([self.base_pos[tris[i]].T, np.ones(3)])
+            w = np.linalg.lstsq(corners, np.append(np.array(loc), 1), rcond=None)[0]
+            out[k] = (w @ self.pos[tris[i]])[[0, 2]]
+        return out
+
+    def _check_shipped(self):
+        """The rebuilt shape must be the one in the game: a config edited after its export would give another man."""
+        name = self.config["name"]
+        path, before = hv.HEADS_DIR / name / f"Head_{name}.fbx", hv._id_snapshot()
+        try:
+            bpy.ops.import_scene.fbx(filepath=str(path))
+            mesh = next(o for o in set(bpy.data.objects) - before["objects"] if o.type == 'MESH')
+            rig = next(o for o in set(bpy.data.objects) - before["objects"] if o.type == 'ARMATURE')
+            shipped = hv._positions(mesh, rig.matrix_world.to_scale().x)
+        finally:
+            hv._remove_new_ids(before)
+        gap = np.abs(shipped - self.pos).max() if shipped.shape == self.pos.shape else float("inf")
+        if gap > 2e-5:
+            raise RuntimeError(f"{path.name} is not what its config gives today ({gap * 1000:.3f} mm apart): export it again first")
 
 
 def reserved_uv(today):
@@ -313,6 +363,35 @@ def _ear_points(pos, side, depth=0.010):
     return rim[pick]
 
 
+# The same eight points around the ear's outline, as (y, z) seen from the side: base head, MakeHuman head. From the front of
+# the rim over the top and the back to the lobe and its front.
+EAR_OUTLINE = (((-0.014, 1.738), (-0.017, 1.7235)), ((0.0, 1.7405), (-0.006, 1.7265)), ((0.011, 1.7345), (0.0035, 1.7205)),
+               ((0.0162, 1.720), (0.0085, 1.707)), ((0.0128, 1.699), (0.004, 1.691)), ((0.003, 1.6858), (-0.004, 1.6775)),
+               ((-0.008, 1.6795), (-0.0145, 1.6695)), ((-0.0165, 1.6835), (-0.0205, 1.677)))
+
+# The config's ear zone ends on the lobe: the shrinkwrap and the jaw pull its tip into a fold. Out of their reach, then rounded
+# (the MakeHuman lobe ends in one sharp corner).
+EAR_LOBE = {"center": [0.085, -0.008, 1.682], "radius": [0.015, 0.022, 0.024], "inner": 0.7, "mirror_x": True}
+EAR_LOBE_ROUND = {"center": [0.084, -0.009, 1.676], "radius": [0.016, 0.020, 0.016], "inner": 0.5, "mirror_x": True}
+EAR_LOBE_ROUNDS = 4
+
+# Sides and back of the neck, behind the jaw: kept this far inside the shipped surface (the Company collar clears that one by
+# very little), and let go over z_out, above any collar.
+NECK_TUCK = {"z_out": [1.64, 1.69], "let_go_m": 0.004, "y_front": -0.045, "inside_m": 0.0002, "samples": 4, "rounds": 12}
+
+
+def _outline_points(pos, side, which):
+    """Indices of the EAR_OUTLINE points on a head: the outermost vertex within 3 mm of each, seen from the side."""
+    x = pos[:, 0] * side
+    out = []
+    for pair in EAR_OUTLINE:
+        near = np.where((np.linalg.norm(pos[:, 1:] - np.array(pair[which]), axis=1) < 0.003) & (x > 0.06))[0]
+        if not len(near):
+            raise RuntimeError(f"no ear vertex near {pair[which]}: the base or the MakeHuman head changed")
+        out.append(near[x[near].argmax()])
+    return np.array(out)
+
+
 def fit(today, mh, cfg):
     """Fitted positions, the RBF (for the shapes) and the per-vertex shrinkwrap offset."""
     pos0 = mh["pos"]
@@ -322,7 +401,7 @@ def fit(today, mh, cfg):
     src, dst, lam = [], [], []
     # "today": ears and the back of the skull follow today's head, not the Meshy source (hair over the ears, a dent in the
     # Warden's crown: today's head already bridges both).
-    from_today = {"source": False, "today": True}[cfg.get("skull_from", "source")]
+    from_today = {"source": False, "today": True}[cfg.get("skull_from", "source")] or not today.meshy
 
     def anchor(a, b, smooth):
         src.append(a); dst.append(b); lam.append(smooth)
@@ -366,7 +445,13 @@ def fit(today, mh, cfg):
                 anchor(np.array(a[0]), np.array(b[0]), cfg["smooth_scalp"])
     # 4. Ears. Hair that bulges over the source's ears hides their top, so "today" takes today's ears (whole, already at the
     # source's height), found on the base head where no hair bulges.
+    # A shipped head as source: matched outline points. The extremes miss the MakeHuman lobe, which stays out as a spike.
     for side in (1, -1):
+        if not today.meshy:
+            ear = today.pos[_outline_points(today.base_pos, side, 0)]
+            for a, b in zip(pos0[skin_v][_outline_points(pos0[skin_v], side, 1)], ear):
+                anchor(a, b, cfg["smooth_face"])
+            continue
         if from_today:
             ear = today.pos[_ear_points(today.base_pos, side)]
         else:
@@ -381,7 +466,7 @@ def fit(today, mh, cfg):
     normals = vertex_normals(warped, skin_f)
     rims = [v for loop in _part_rims(mh) for v in loop]
     near_rim = _smooth(ring_distance(warped, rims, 1.0), cfg["rim_m"][0], cfg["rim_m"][1])
-    ear = hv._ellipsoids_weight(warped, cfg["ears"])
+    ear = hv._ellipsoids_weight(warped, cfg["ears"] if today.meshy else cfg["ears"] + [EAR_LOBE])
     fade = _smooth(ring_distance(warped, np.where(np.abs(warped[:, 2] - SEAM) < 0.004)[0], 1.0), 0.02, 0.05)
     disp, known = np.zeros_like(pos0), np.zeros(len(pos0), dtype=bool)
     ray = cfg["ray_m"]
@@ -437,6 +522,11 @@ def fit(today, mh, cfg):
                 fitted[i] += jaw[i] * (np.array(hit[0]) - fitted[i])
     for _ in range(2):
         fitted = np.where(jaw[:, None] > 0, fitted + 0.5 * jaw[:, None] * (average(fitted) - fitted), fitted)
+
+    if not today.meshy:
+        lobe = (hv._ellipsoids_weight(warped, [EAR_LOBE_ROUND]) * free)[:, None]
+        for _ in range(EAR_LOBE_ROUNDS):
+            fitted = np.where(lobe > 0, fitted + 0.5 * lobe * (average(fitted) - fitted), fitted)
 
     # ---- eyeballs: rigid, centred by the mean move of the lid rims, scaled like the area around them.
     eyes_info = {}
@@ -666,9 +756,41 @@ def join(today, mh, fitted, cfg):
                 "strip_triangles": len(strip),
                 "strip_max_edge_mm": float(max(np.linalg.norm(h.pos[a] - h.pos[b]) for t in strip for a, b in
                                                ((t[0], t[1]), (t[1], t[2]), (t[2], t[0]))) * 1000)}
+    if not today.meshy:
+        h.report["neck_outside_mm"] = _tuck_neck(today, h, fixed, cfg["fit"]["ears"])
     _weights(today, h)
     _normals(today, h)
     return h
+
+
+def _tuck_neck(today, h, fixed, ears):
+    """Hold the sides and back of the neck inside the shipped one: its curve is hollow and the MakeHuman faces are large, so they
+    bridge it and come out through a tight collar. Returns the worst bulge before and after (mm)."""
+    k = NECK_TUCK
+    free = 1 - hv._ellipsoids_weight(h.pos, ears + [EAR_LOBE])
+    free[sorted(fixed)] = 0
+    tris = [t for t, p in zip(h.tris, h.part) if p in ("skin", "strip") and free[t].any()
+            and min(h.pos[v][2] for v in t) < k["z_out"][1] and max(h.pos[v][1] for v in t) > k["y_front"]]
+    n = k["samples"]
+    mixes = [np.array([i, j, n - i - j]) / n for i in range(n + 1) for j in range(n + 1 - i)]
+    worst = []
+    for step in range(k["rounds"] + 1):
+        out = 0.0
+        for t in tris:
+            for w in mixes:
+                q = w @ h.pos[t]
+                if q[2] > k["z_out"][1] or q[1] < k["y_front"]:
+                    continue
+                loc, nrm, _, _ = today.bvh_today.find_nearest(Vector(q))
+                over = float((q - np.array(loc)) @ np.array(nrm))
+                if q[2] < k["z_out"][0]:
+                    out = max(out, over)
+                over += k["inside_m"] - k["let_go_m"] * float(_smooth(q[2], *k["z_out"]))
+                pull = w * free[t]
+                if over > 0 and step < k["rounds"] and pull.any():
+                    h.pos[t] -= np.outer(pull / (pull @ pull + 0.1), np.array(nrm)) * over * 0.5
+        worst.append(out)
+    return [round(worst[0] * 1000, 2), round(worst[-1] * 1000, 2)]
 
 
 def _weights(today, h):
@@ -925,6 +1047,18 @@ def _fill_from(p, good, bad, values, k=24, step=3):
     return out
 
 
+def _meshy_colours(today, p, n, c, s):
+    """Colour and skin weight of the skin texels from the Meshy source (make_head_variant's own colour treatment)."""
+    base_rgb = _image(hv.BASE_TEX)[..., :3]
+    v_uv = np.zeros((len(today.base_pos), 2))
+    v_uv[np.concatenate([np.array(f) for f in today.faces])] = today.uv[np.concatenate([np.array(l) for l in today.loops])]
+    patch = hv._ellipsoids_weight(today.base_pos, [dict(e, inner=0.99) for e in today.meshy["skin_patches"]]) > 0.5
+    ref = hv._linear_to_srgb(hv._srgb_to_linear(_sample(base_rgb, v_uv[patch])).mean(0))
+    mc = dict(today.meshy, eye_front_scale=0)
+    return hv._project_meshy(mc, lambda q, fw: q, (today.bvh, today.src_pos, today.src_tris, today.src_uv), [],
+                             p, n, c, np.tile(ref, (len(p), 1)), s, today.base_pos)
+
+
 def paint(today, h, eyes, cfg, blink=None):
     """Base colour and skin mask of the head (SIZE x SIZE, row 0 = v 0)."""
     pc = cfg["paint"]
@@ -942,7 +1076,7 @@ def paint(today, h, eyes, cfg, blink=None):
     c, s = np.zeros((len(p), 3)), np.zeros(len(p))
     skin = np.isin(part, ["skin", "strip"])
 
-    # ---- skin: shipped head near the neck, Meshy source above (make_head_variant's own colour treatment).
+    # ---- skin: the shipped head's colours; with a Meshy source, its own above the neck.
     tris_, uvs = [], []
     for f, l in zip(today.faces, today.loops):
         if max(today.pos[v][2] for v in f) > SEAM + 1e-3:
@@ -953,14 +1087,9 @@ def paint(today, h, eyes, cfg, blink=None):
     sk = np.where(skin)[0]
     old_uv = _surface_uv(tree, today.pos, tris_, uvs, p[sk])
     c_sk, s_sk = _sample(old_rgb[..., :3], old_uv), _sample(old_mask[..., :1], old_uv)[:, 0]
-    base_rgb = _image(hv.BASE_TEX)[..., :3]
-    v_uv = np.zeros((len(today.base_pos), 2))
-    v_uv[np.concatenate([np.array(f) for f in today.faces])] = today.uv[np.concatenate([np.array(l) for l in today.loops])]
-    patch = hv._ellipsoids_weight(today.base_pos, [dict(e, inner=0.99) for e in today.meshy["skin_patches"]]) > 0.5
-    ref = hv._linear_to_srgb(hv._srgb_to_linear(_sample(base_rgb, v_uv[patch])).mean(0))
-    mc = dict(today.meshy, eye_front_scale=0)
-    c_sk, s_sk, rep = hv._project_meshy(mc, lambda q, fw: q, (today.bvh, today.src_pos, today.src_tris, today.src_uv), [],
-                                        p[sk], n[sk], c_sk, np.tile(ref, (len(sk), 1)), s_sk, today.base_pos)
+    rep = {}
+    if today.meshy:
+        c_sk, s_sk, rep = _meshy_colours(today, p[sk], n[sk], c_sk, s_sk)
     # Texels that land on the source's painted eyeball or lip line take the colour of the skin / lip beside them.
     ps = p[sk]
     front = ps[:, 1] < -0.05
@@ -974,6 +1103,15 @@ def paint(today, h, eyes, cfg, blink=None):
         near = front & (np.abs(ps[:, 0] - poly[:, 0].mean()) < 0.03) & (np.abs(ps[:, 2] - poly[:, 1].mean()) < 0.02)
         k = np.where(near)[0]
         bad[k] = hv._poly_inside_dist(ps[k][:, [0, 2]], poly) > -pc["lid_clear_m"]
+    if not today.meshy:
+        # The shipped skin mask leaves a whole oval around each painted eye untoned, wider than the new lids: pale
+        # crescents on a toned face. The oval is the base head's, so it is looked up in the base head's own position.
+        k = np.where(front & (_point_distance(ps, np.concatenate(list(lid_rims.values())), 0.02) < 0.02))[0]
+        rest = _surface_uv(tree, today.pos, tris_, [today.base_pos[f][:, [0, 2]] for f in tris_], ps[k])
+        for e in json.loads(hv.SKIN_MASKS_CONFIG.read_text(encoding="utf-8-sig"))["base"]["head"]["eyes"]:
+            d = np.stack([np.abs(rest[:, 0]) - e["center"][0], rest[:, 1] - e["center"][2]], 1)
+            oval = np.linalg.norm(d / (np.array(e["radius"])[[0, 2]] + 0.001), axis=1) < 1
+            bad[k[oval & (s_sk[k] < 0.97)]] = True
     bad |= d_lid < pc["lid_clear_m"]
     bad |= d_lip < pc["lip_clear_m"]
     near_bad = (d_lid < 0.006) | (d_lip < 0.006) | bad
@@ -1021,7 +1159,6 @@ def paint(today, h, eyes, cfg, blink=None):
         s[ids] = v[:, 3] * (1 - t[:, 0])
 
     # ---- eyeballs.
-    src_rgb = hv._load_rgb(today.meshy["paths"]["texture"])
     eye_rep = {}
     for key, mp_c, mp_ring in (("eyeR", 468, range(469, 473)), ("eyeL", 473, range(474, 478))):
         e = eyes[key]
@@ -1234,6 +1371,7 @@ VIEWS = {"front": (0, 85, (0, -0.02, 1.70), 0.95), "34": (40, 85, (0, -0.02, 1.7
          "side": (90, 85, (0, 0.0, 1.69), 0.95), "back": (180, 85, (0, 0.0, 1.66), 0.95),
          "face": (0, 150, (0, -0.08, 1.675), 0.95), "face34": (35, 150, (0, -0.06, 1.675), 0.95),
          "eyes": (0, 260, (0, -0.08, 1.722), 0.95), "mouth": (0, 260, (0, -0.09, 1.640), 0.95),
+         "ear": (65, 260, (0.06, 0.0, 1.705), 0.95), "ear_side": (90, 260, (0.06, 0.0, 1.705), 0.95),
          "neckback": (150, 150, (0.0, 0.03, 1.60), 0.95), "neck": (60, 150, (0.0, 0.0, 1.60), 0.95)}
 
 

@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "WarehouseGuardTalking",
+    "note": "Speech-ready WarehouseGuard (Tone_Deep) (spec-npc-talking-heads-batch-2): MakeHuman head fitted to the shipped head itself (no Meshy source). Iris from the iris layer of warehouseguard.json, lightened: below ~0.15 the pupil no longer shows",
+    "base_config": "Tools/Blender/configs/heads/warehouseguard.json",
+    "paint": {
+        "iris": [
+            0.2,
+            0.13,
+            0.075
+        ],
+        "iris_inner": [
+            0.235,
+            0.15,
+            0.08
+        ]
+    }
+}

@@ -61,4 +61,4 @@ falls (a later quest).
 |-------|------|
 | Scene | Instance under the hand-owned `WorkSiteManagers` root; stands all day at `WorkSiteManagers/TimberBoss_Spot` |
 | Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Timber`), `Dialogues/Work/` (repeatable) |
-| Head | Placeholder copy of the GuardRight mesh (`HeadAppearance_TimberBoss`) until `/characters:portrait-face` |
+| Head | Borrows the GuardRight's talking head (`HeadAppearance_GuardRightTalking`) until `/characters:portrait-face`; `HeadAppearance_TimberBoss` is the old, still one |

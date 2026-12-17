@@ -62,4 +62,4 @@ npc-009).
 |-------|------|
 | Scene | Instance under the hand-owned `WorkSiteManagers` root; stands all day at `WorkSiteManagers/QuarryOverseer_Spot` |
 | Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Quarry`), `Dialogues/Work/` (repeatable) |
-| Head | Placeholder copy of the Bandit mesh (`HeadAppearance_QuarryOverseer`) until `/characters:portrait-face` |
+| Head | Borrows the Bandit's talking head (`HeadAppearance_BanditTalking`) until `/characters:portrait-face`; `HeadAppearance_QuarryOverseer` is the old, still one |

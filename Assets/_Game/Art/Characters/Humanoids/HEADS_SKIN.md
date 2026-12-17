@@ -41,8 +41,7 @@ Landmarks (game metres, face toward −Y in Blender): seam 1.585, chin underside
 iris centres x ±0.0353 / z 1.7197 (r ≈ 3 mm), brows z 1.735, crown 1.86; side of the neck x ≈ 0.062 at y 0–0.03,
 z 1.60–1.64 (the Company collar hides everything below z ≈ 1.615 from the side: keep a neck decal above it).
 Shipped heads: the `HeadAppearanceSO` assets in `Data/Characters/Heads/` (who uses which: `NPCEntity.Head` / `_head`).
-Several NPCs can share a head's mesh / material (17 assets, 13 distinct meshes — e.g. a placeholder copy until
-`/characters:portrait-face`). Company brand only on the rank-and-file guards' heads, not on the Warden (officer).
+Several NPCs can wear the same head (the four site leads and the sandbox NPCs borrow one). Company brand only on the rank-and-file guards' heads, not on the Warden (officer).
 
 Gotchas:
 - Frozen = within 12 mm of any vertex at or below the seam (distance-based; the chin overhangs the neck).
@@ -180,13 +179,16 @@ Gotchas:
 
 ---
 
-## NPC talking heads (spec-npc-talking-head-prototype, spec-npc-talking-heads-batch-1)
+## NPC talking heads (spec-npc-talking-head-prototype, spec-npc-talking-heads-batch-1, -2)
 
-Shipped: `TamTalking` (NPC_BeatenWorker), `WardenTalking`, `TentMateTalking`, `StorekeeperTalking`. Their `*Meshy` heads stay as shape
-and colour source, and to go back (`_head` on the NPC). The other heads share a closed mesh with a painted mouth and lids,
-so they can't talk: this is **another base head** (MakeHuman, CC0: mouth interior, teeth, tongue, eyeballs) on the same neck ring.
+Shipped, all 14 NPC heads: `TamTalking` (NPC_BeatenWorker), `WardenTalking`, `TentMateTalking`, `StorekeeperTalking` from their Meshy
+sources; `Cook`, `Blacksmith` (+ the sandbox NPCs), `Brann` (NPC_StashOwner), `Harl` (NPC_RacketGuard), `DockGuard` (+ LeadHunter),
+`GuardLeft`, `GuardRight` (+ TimberBoss), `WarehouseGuard` (+ FarmReeve), `Bandit` (+ QuarryOverseer), `Tob` (NPC_KitchenHand) + `Talking` from the
+head they wore. The older heads stay as shape and colour source, and to go back (`_head` on the NPC): they share a closed
+mesh with a painted mouth and lids, so they can't talk. This is **another base head** (MakeHuman, CC0: mouth interior, teeth, tongue, eyeballs) on the same neck ring.
 
-1. Config `configs/heads/<npc>talking.json`: `"extends": "tamtalking.json"`, `name` (`<Npc>Talking`, the `<Name>` below), `base_config` = the NPC's *meshy* config,
+1. Config `configs/heads/<npc>talking.json`: `"extends": "tamtalking.json"`, `name` (`<Npc>Talking`, the `<Name>` below), `base_config` = the NPC's *meshy* config
+   (none: see the shipped-head route below),
    `fit.skull_from: "today"`, and his own `paint.iris` / `iris_inner` (and `sclera`): match the eyes of the head he wears today.
 2. `blender -b --factory-startup -P Tools/Blender/make_talking_head.py -- Tools/Blender/configs/heads/<npc>talking.json` (~2.5 min,
    several at once are fine) → `Temp/TalkingHead/<Name>/_neutral.png` (today above, new below) and `_poses.png`. Show the user
@@ -214,17 +216,24 @@ so they can't talk: this is **another base head** (MakeHuman, CC0: mouth interio
 - **Imported corner normals are in the object's axes** (the FBX rotation): use `world_normals()` when comparing with the neck.
 - Beard and lips are painted from the closed mouth; the mouth interior has UVs of its own: no smearing at full opening.
 
-### The ten heads left: use the shipped head as source, no Meshy purchase
+### A head without a Meshy source: the shipped head as source
 
-Cook, Blacksmith, Brann, Harl, DockGuard, GuardLeft, GuardRight, WarehouseGuard, Bandit (painted variants) and Tob (portrait) have
-no Meshy source. Tested on Cook and Tob (2026-12-17, renders only): both stay recognisable, talk, blink and smile. So the next batch
-teaches the script this route; a Meshy head (30 credits) is only worth it for a man who should look **sharper** than today, since
-the new face is as soft as the painted one. `make_talking_head.py` doesn't do it yet. What the test did:
+For a painted variant or a portrait head (`base_config` without a `meshy` block), no purchase needed: the script takes shape, landmarks,
+colours and skin mask from the shipped head. The new face is as soft as the old one; buy a Meshy head (30 credits) only for a man
+who should look **sharper**. A new portrait head (`/characters:portrait-face`) gets its talking version the same way.
 
-- Shape = the shipped config's own result (`_portrait_fit` if it has a portrait, then `_deform`), used as source **and** as today's head.
-- Landmarks = the base head's (`hv.BASE_LANDMARKS`), each put on the triangle it hits and carried along as that mesh is reshaped.
-- Skin colours and mask = the shipped head's own textures, so `_project_meshy` is skipped; `skull_from: "today"`.
-- Left to solve: **pointed ear lobes**, and one eye colour per man.
+- Config: `extends`, `name`, `base_config` and `paint.iris` / `iris_inner`; `skull_from` has no effect here. A painted head states its eye
+  colour in its `iris` paint layer. A very dark iris hides the pupil: lighten it a little (WarehouseGuard, Tob).
+- The script rebuilds the shipped shape from its config and refuses to go on if it isn't the one in the shipped FBX (a config
+  edited after its export would give another man): export that head again first.
+- **Ear lobes:** the ear is matched on eight outline points (`EAR_OUTLINE`), not on its extremes, which miss the MakeHuman lobe and leave it as
+  a spike; `EAR_LOBE` keeps the shrinkwrap and the jaw off it.
+- **Neck and collars:** the MakeHuman faces are large and bridge the hollow of the neck, up to 4 mm outside the shipped surface: skin came out
+  through the Company collar. `NECK_TUCK` holds the sides and back inside it (`mesh.neck_outside_mm` in the report: before, after;
+  the second must be about 0; the front, under the jaw, is neither held nor measured). The Meshy route doesn't do it.
+  Check every head someone wears with a collar on the **dressed** columns of the Unity sheets, from the back and the side.
+- **Eyelids:** the shipped mask leaves an untoned oval around the painted eyes, which showed as pale crescents on a blink of a toned
+  man: the script fills it from the skin beside it.
 
 ## NPC skin tones (spec-npc-skin-tones)
 

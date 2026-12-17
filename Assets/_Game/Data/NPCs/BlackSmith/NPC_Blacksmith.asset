@@ -69,7 +69,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9391a4d8662e3d748b2b8aa3213924b8, type: 2}
   _killedFact: {fileID: 11400000, guid: f7d32f87c84865448aa2d57d1602c517, type: 2}
   _metFact: {fileID: 11400000, guid: 4a2811941cb2e2b44a6533e605d6afb3, type: 2}
-  _head: {fileID: 11400000, guid: ac1a05ab34e818949ab6d03585c440f5, type: 2}
+  _head: {fileID: 11400000, guid: f0ff3931a6e7a4949bfe01b9d46f38d1, type: 2}
   _skinTone: {fileID: 0}
   _voice: {fileID: 11400000, guid: 0239ddc21ff95554a8c3ced724608f16, type: 2}
   _voiceIsTemporary: 1

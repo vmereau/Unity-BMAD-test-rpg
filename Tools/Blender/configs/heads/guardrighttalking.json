@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "GuardRightTalking",
+    "note": "Speech-ready GuardRight (Tone_Olive) (spec-npc-talking-heads-batch-2): MakeHuman head fitted to the shipped head itself (no Meshy source). Iris from the iris layer of guardright.json",
+    "base_config": "Tools/Blender/configs/heads/guardright.json",
+    "paint": {
+        "iris": [
+            0.2,
+            0.13,
+            0.07
+        ],
+        "iris_inner": [
+            0.23,
+            0.146,
+            0.07
+        ]
+    }
+}

@@ -78,4 +78,4 @@ The barn-theft quest `TitheBarnShortfall` (`Data/Quests/TitheBarnShortfall/`) st
 |-------|------|
 | Scene | Instance under the hand-owned `WorkSiteManagers` root; stands all day at `WorkSiteManagers/FarmReeve_Spot` |
 | Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Farm`), `Dialogues/Work/` (repeatable), quest topics above |
-| Head | Placeholder copy of the WarehouseGuard mesh (`HeadAppearance_FarmReeve`) until `/characters:portrait-face` |
+| Head | Borrows the WarehouseGuard's talking head (`HeadAppearance_WarehouseGuardTalking`) until `/characters:portrait-face`; `HeadAppearance_FarmReeve` is the old, still one |

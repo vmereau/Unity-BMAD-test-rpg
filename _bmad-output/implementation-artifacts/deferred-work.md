@@ -678,8 +678,8 @@ During mafia-zone traversal checks, the direct baked-corner route to the existin
   Ash (snares taken whole), Pell (tithe barn short every week). Each manager only plants the hook today.
 - ~~**Work shifts** — the `DialogueFact_Warden_Errand_Work*` choice is recorded but nothing reads it yet.~~ — resolved by
   spec-wardens-errand-no-work-choice (2026-11-16): no work-site choice by design, every site is open.
-- **Portrait faces for the managers** — `HeadAppearance_QuarryOverseer` / `_TimberBoss` / `_LeadHunter` / `_FarmReeve`
-  reuse the Bandit / GuardRight / DockGuard / WarehouseGuard meshes (lookalikes) until `/characters:portrait-face`.
+- **Portrait faces for the managers** — QuarryOverseer / TimberBoss / LeadHunter / FarmReeve wear the Bandit / GuardRight /
+  DockGuard / WarehouseGuard talking heads (lookalikes) until `/characters:portrait-face`.
 - **Placeholder notice icon** — the four notices reuse the trout-recipe icon; needs an `items:icon-prompt` icon.
 - **Managers have no night routine** — one all-day Stand block; they stand at their site through the night.
 - **No inventory tab for quest items** — notices sit in Misc; add a Quest filter tab if quest items multiply.
@@ -2685,8 +2685,19 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 ## From spec-npc-talking-heads-batch-1 (2026-12-17)
 
 - **The Warden's neck shows through the Company collar at the back and sides** (pre-existing, `WardenMeshy` does it too): his neck is
-  wider than the collar. Slim it under z 1.63 in his config, or widen the collar.
+  wider than the collar. Slim it under z 1.63 in his config, or widen the collar. `make_talking_head.py` can now hold a neck inside the
+  shipped one (`NECK_TUCK`, shipped-head route only, spec-npc-talking-heads-batch-2), but his shipped one is already too wide.
 - **The Storekeeper's irises look flat**, almost without a pupil, next to `StorekeeperMeshy`'s (accepted on the review sheets): the
   paint adds a constant to a very dark iris (`make_talking_head.py`, `paint`).
 - **Bare body: small dark and white marks at the base of the neck and a torn-looking patch on the shoulder** (pre-existing, in the
   body texture: still there with the head hidden). Visible on the bare-chested Storekeeper.
+
+## From spec-npc-talking-heads-batch-2 (2026-12-17, its review)
+
+- **Harl's brow scar ends 2-3 mm higher than on his old head**, above the open lid: the eyelid fill of `make_talking_head.py` (`paint`)
+  can't tell the untoned eye oval from a painted layer. Seen on the accepted sheet. A scar that crosses the eyelid would be cut the same
+  way: skip the texels a paint layer covers.
+- **The ear-lobe zones (`EAR_LOBE`, `EAR_LOBE_ROUND`) are fixed positions.** Fine for the ten heads (ears within a few mm of each
+  other); a man whose ears sit 10 mm elsewhere needs them centred on his own lobe points.
+- **`_base_landmarks.json` is read without a size check for a painted head** (`_carried_landmarks`): regenerated at another render size,
+  it would give wrong anchors without an error.

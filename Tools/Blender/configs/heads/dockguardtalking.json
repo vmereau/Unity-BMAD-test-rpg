@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "DockGuardTalking",
+    "note": "Speech-ready DockGuard (Tone_Fair) (spec-npc-talking-heads-batch-2): MakeHuman head fitted to the shipped head itself (no Meshy source). Iris from the iris layer of dockguard.json",
+    "base_config": "Tools/Blender/configs/heads/dockguard.json",
+    "paint": {
+        "iris": [
+            0.3,
+            0.36,
+            0.4
+        ],
+        "iris_inner": [
+            0.345,
+            0.403,
+            0.4
+        ]
+    }
+}
