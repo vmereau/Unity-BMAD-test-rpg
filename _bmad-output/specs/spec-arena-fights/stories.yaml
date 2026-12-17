@@ -1,0 +1,66 @@
+- id: "1"
+  title: The kick
+  description: >-
+    A one-tier kick skill: the Mixamo clip, its stamina cost, full stance damage through a raised guard and
+    knockdown at zero stance, for the player and as a tool NPCs can use (SPEC CAP-1).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-arena-fights/ (SPEC.md + fight-rules.md + fighters.md + brownfield.md). Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped. Nothing fighter-specific in code: all data. Kick clip: Mixamo "Male Thrust Kick With The Rear Foot".
+- id: "2"
+  title: Fistfighting tiers and the fourth hit
+  description: >-
+    Fistfighting skill tiers (cheaper stamina, more damage) and a fourth unarmed combo hit from Mixamo, plus a
+    playtested comparison of a shorter recovery against a faster clip (SPEC CAP-2).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-arena-fights/ (SPEC.md + fight-rules.md + fighters.md + brownfield.md). Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped. Nothing fighter-specific in code: all data. Fourth hit: Mixamo "Cross Punch". Every step of the unarmed chain must stay clip-driven. Use a state speed parameter, not animator.speed.
+- id: "3"
+  title: Fighter AI
+  description: >-
+    NPC fighters that kick a blocking player, use the four-hit combo and consumables, and press a player who backs
+    off or heals, each configured by data per fighter (SPEC CAP-4, fighters.md).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-arena-fights/ (SPEC.md + fight-rules.md + fighters.md + brownfield.md). Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped. Nothing fighter-specific in code: all data.
+- id: "4"
+  title: One complete arena fight
+  description: >-
+    The organiser, the 19:00-23:00 window, the fee, the walk-in, the armor and weapon check, and the win, loss,
+    forfeit and kill endings, played end to end against the first fighter (SPEC CAP-5, CAP-6, CAP-7, fight-rules.md).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-arena-fights/ (SPEC.md + fight-rules.md + fighters.md + brownfield.md). Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped. Nothing fighter-specific in code: all data. Keep the player's friends out as well as the fighter's (StartBrawl solo covers only mutual defense).
+    Block saving during a fight. NPCs via the NPC:create and NPC:dialogue commands.
+- id: "5"
+  title: The Arena Fighter as trainer
+  description: >-
+    The Arena Fighter teaches the kick and the fistfighting tiers near the arena, once the player has won his
+    first fight (SPEC CAP-3).
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-arena-fights/ (SPEC.md + fight-rules.md + fighters.md + brownfield.md). Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped. Nothing fighter-specific in code: all data. Teaching per Data/NPCs/TEACHING.md; NPC through NPC:create and NPC:teach-dialogue.
+- id: "6"
+  title: The full ladder
+  description: >-
+    Fighters 2 and 3 and the champion, one quest per fight, the chain's progress and save, and skipping a man who
+    is already dead (SPEC CAP-8, fighters.md).
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-arena-fights/ (SPEC.md + fight-rules.md + fighters.md + brownfield.md). Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped. Nothing fighter-specific in code: all data. Quests through quests:design, quests:implement and quests:audit.
+- id: "7"
+  title: The crowd
+  description: >-
+    Selected nearby NPCs take places in the stands during a fight, watch with animations and comment with barks,
+    then return to their routines (SPEC CAP-9).
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-arena-fights/ (SPEC.md + fight-rules.md + fighters.md + brownfield.md). Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped. Nothing fighter-specific in code: all data. Every routine Suspend needs its Resume, also on forfeit, load and disable. No spectator may join a fight.
+- id: "8"
+  title: The camp acknowledges the champion
+  description: >-
+    After the last win, at least three camp NPCs have a line about the new champion (SPEC CAP-10).
+  invoke_dev_with: >-
+    Contract: _bmad-output/specs/spec-arena-fights/ (SPEC.md + fight-rules.md + fighters.md + brownfield.md). Work as a gds-quick-dev spec in _bmad-output/implementation-artifacts/, status done when shipped. Nothing fighter-specific in code: all data. Dialogue through NPC:dialogue.
