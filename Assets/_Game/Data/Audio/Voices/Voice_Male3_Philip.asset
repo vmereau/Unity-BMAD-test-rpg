@@ -24,6 +24,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 4cce6548a0516794ab1f84bf717fc22c, type: 3}
     recordedText: I'm with you!
+    mouth:
+      _data: 0000000300031000021700065d0000y
     recording:
       plan: 2
       delivery: 1
@@ -39,6 +41,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 39226cef4b334ca4884ccf2dcae71686, type: 3}
     recordedText: Hold on, I'm coming!
+    mouth:
+      _data: 0000000300050d00061400021b00043000034300024a00015000036a0001720002880000y
     recording:
       plan: 2
       delivery: 1
@@ -54,6 +58,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: 62dc39092f36b38478d2593843722678, type: 3}
     recordedText: You're not alone in this!
+    mouth:
+      _data: 0000000300060f00031600041d00022400033900054700028d0000y
     recording:
       plan: 2
       delivery: 1
@@ -69,6 +75,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 9f757fd5dac4f124b8b4fc79a8c90535, type: 3}
     recordedText: I thought better of you than this.
+    mouth:
+      _data: 0000000300021000051700022500012d00033100023500054a00035100075800066d00029e0000y
     recording:
       plan: 2
       delivery: 0
@@ -84,6 +92,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 25ee251e25c9e234cb537c5c18077e8a, type: 3}
     recordedText: Why did you make me do that?
+    mouth:
+      _data: 0000000300060700030b00021900062700012f0003340002380001400002470006700002930000y
     recording:
       plan: 2
       delivery: 0
@@ -99,6 +109,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: 71eee20c1198b6045b46923f140de004, type: 3}
     recordedText: Sleep it off, and think about what you did.
+    mouth:
+      _data: 0000000300021b00012300022b00054000074e00035c00028600018e0003940002a10006bd0002e00000y
     recording:
       plan: 2
       delivery: 0
@@ -114,6 +126,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: cad8156323c80c3458032da2f9c43323, type: 3}
     recordedText: Are you mad? It's me!
+    mouth:
+      _data: 0000000300062900043000023700034500025300006500027a00048100039d0002ab0000y
     recording:
       plan: 2
       delivery: 1
@@ -129,6 +143,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 9d09266004cfa204ebde5f87a4c9d1f6, type: 3}
     recordedText: Hey! I'm on your side!
+    mouth:
+      _data: 0000000300031900023700033c00014400044b00035f0005740002820004900002a50000y
     recording:
       plan: 2
       delivery: 1
@@ -144,6 +160,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: 0794b07259b41834baf54859e8516426, type: 3}
     recordedText: Stop that! What's got into you?
+    mouth:
+      _data: 0000000300021400041e00032200012d0002330003380002600006660002880006c00000y
     recording:
       plan: 2
       delivery: 1
@@ -159,6 +177,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: eec07971086836f4fb731b666e99d861, type: 3}
     recordedText: You! You're dead!
+    mouth:
+      _data: 0000000300063700004600065a0002610003760002920000y
     recording:
       plan: 2
       delivery: 1
@@ -174,6 +194,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 1112f836f6e7af44e9f2918a5fbc1fd7, type: 3}
     recordedText: Look what's come my way! This won't take long!
+    mouth:
+      _data: 0000000300061600021d00062400022b00034000014d00035500025c00066a00037800027f0000920002a00006a70005ae0006b50002bc0003c30005f40000y
     recording:
       plan: 2
       delivery: 1
@@ -189,6 +211,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: b6feafaa4dce6e34491ed08155e4ad7e, type: 3}
     recordedText: You've come to the wrong place, friend.
+    mouth:
+      _data: 0000000300060a00071000031e00012600063400023b00034200055e00016600087d0002920007a00003ae0002c30000y
     recording:
       plan: 2
       delivery: 2
@@ -204,6 +228,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: b8390217c78c2a4419b6d8e709725cbe, type: 3}
     recordedText: That's it? You're poorer than a quarry rat.
+    mouth:
+      _data: 0000000300023e00005900065d0001650006870002950003a30002b80005bf0002f70000y
     recording:
       plan: 2
       delivery: 0
@@ -219,6 +245,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 1bb809885175ddd43a0d68d21d6f88fd, type: 3}
     recordedText: All that trouble for this? Pathetic.
+    mouth:
+      _data: 0000000400051200023500013e00024c00055a0002980001a40003ae0002f40000y
     recording:
       plan: 2
       delivery: 0
@@ -234,6 +262,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: e5263ca8980c2ce4b8d95d6eaf6549f6, type: 3}
     recordedText: Light pockets, empty head.
+    mouth:
+      _data: 0000000300081200021900012100042d00034200026e00037200017a00029500039c0002b10000y
     recording:
       plan: 2
       delivery: 0
@@ -249,6 +279,8 @@ MonoBehaviour:
     lineId: 4
     clip: {fileID: 8300000, guid: 7eeac1fdd5fbbe442aa2d5eee768f484, type: 3}
     recordedText: Hardly worth the bruises, that.
+    mouth:
+      _data: 0000000300040900021c00062300052a0002310001390006540002700003770002930000y
     recording:
       plan: 2
       delivery: 0
@@ -264,6 +296,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: ce4fef30743172044823f4c66a63493a, type: 3}
     recordedText: Let's see what you've got on you.
+    mouth:
+      _data: 0000000300021d0006390004520005590006710000y
     recording:
       plan: 2
       delivery: 0
@@ -279,6 +313,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: f288d1f587299de459312d4b1391e85a, type: 3}
     recordedText: You won't mind if I help myself.
+    mouth:
+      _data: 0000000300061800012100032500023700073e00024500035300015e00036400027000037e00088c0000y
     recording:
       plan: 2
       delivery: 0
@@ -294,6 +330,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: f82218e1b5cc22f4997ad1383be111de, type: 3}
     recordedText: Stay down. Your purse is mine now.
+    mouth:
+      _data: 0000000300021800032600022d00033b00054900035700026d00067500017d00059e0002b30001c40003cd0002d40003f00005fe0000y
     recording:
       plan: 2
       delivery: 2
@@ -309,6 +347,8 @@ MonoBehaviour:
     lineId: 4
     clip: {fileID: 8300000, guid: 579ea431a08fb3342ae03e49b29fecf5, type: 3}
     recordedText: Don't mind me, just collecting my winnings.
+    mouth:
+      _data: 0000020400050800060f00011700031d00022300012b00024a00035100026d00037b00088200029700019f0003a40002a90006b00002da0000y
     recording:
       plan: 2
       delivery: 0
@@ -324,6 +364,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: c9e1bd087fb358f4aaa60904a29853cd, type: 3}
     recordedText: That'll come in handy. Very kind of you.
+    mouth:
+      _data: 0000000300020800032100012900023000033e00027900038000028700039c0002b10006c60000y
     recording:
       plan: 2
       delivery: 0
@@ -339,6 +381,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 77c6febdb32e40243bdd1505ae58d202, type: 3}
     recordedText: Not a bad purse at all. Pleasure doing business.
+    mouth:
+      _data: 0000000300020800030c00011400031d00022400012c00054100024f00057200038400019000089b0003a20002a90006b70002be0001c60002d80003e60002fb0000y
     recording:
       plan: 2
       delivery: 0
@@ -354,6 +398,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: e898002de2da04547b9485de982b303e, type: 3}
     recordedText: That'll buy a few rounds. Cheers, friend.
+    mouth:
+      _data: 0000000300020e00011600032300022a00073800064600024d00035400055b00036200027000008d0002aa0007b10002b80003bf0002cd0000y
     recording:
       plan: 2
       delivery: 0
@@ -369,6 +415,8 @@ MonoBehaviour:
     lineId: 4
     clip: {fileID: 8300000, guid: 286cf611faf929945b4f765653a28e04, type: 3}
     recordedText: Much obliged. We should do this more often.
+    mouth:
+      _data: 0000000100010600030b00021000011800082b00033200026a00067000027c00069100029f0001a70005bb0007c90003d70000y
     recording:
       plan: 2
       delivery: 0
@@ -384,6 +432,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 1adf633d63fc80241871d73818f4bfd1, type: 3}
     recordedText: Get your hand out of my pocket!
+    mouth:
+      _data: 0000030b00062000022700033500023c00034300025100015800035f00016500047e00038c0002a10000y
     recording:
       plan: 2
       delivery: 1
@@ -399,6 +449,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 497c4cfd83dabe040b1f3727c4108d58, type: 3}
     recordedText: Thief! Keep your fingers to yourself!
+    mouth:
+      _data: 0000000b00021200032000022700004000025500015f0003640005750007790002920006a00003a70005ae0002bc0003ca0008d80000y
     recording:
       plan: 2
       delivery: 1
@@ -414,6 +466,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: bc4d51b4b9b41864f858a35715171bae, type: 3}
     recordedText: Hey! Find anything you like in there?
+    mouth:
+      _data: 0000000300031b00024200074b00035200025900036000027500067f00058300088a0003910002ad0003b40002c20000y
     recording:
       plan: 2
       delivery: 1
@@ -429,6 +483,8 @@ MonoBehaviour:
     lineId: 4
     clip: {fileID: 8300000, guid: 250a0e4008ac73e4383d689dfd5c0c9e, type: 3}
     recordedText: Did you think I wouldn't feel that?
+    mouth:
+      _data: 0000020400061600022b00033900024000064e0002630007710002a90000y
     recording:
       plan: 2
       delivery: 2
@@ -444,6 +500,8 @@ MonoBehaviour:
     lineId: 5
     clip: {fileID: 8300000, guid: 986fe438fb7fee542b2556e85a32d706, type: 3}
     recordedText: You'll lose that hand for this.
+    mouth:
+      _data: 0000000300063400023b00035e0002a40000y
     recording:
       plan: 2
       delivery: 2
@@ -459,6 +517,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 5b4eae5df23b25f47860f65568e8777c, type: 3}
     recordedText: What are you creeping about for?
+    mouth:
+      _data: 0000000700061f00023400013c00024800015000035f00026d0007740005890000y
     recording:
       plan: 2
       delivery: 0
@@ -474,6 +534,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 5acf1298dff4a854685b573d54188659, type: 3}
     recordedText: You can stand up, you know. I can see you.
+    mouth:
+      _data: 0000000300022600033400023b00034200014a00065b00036200057000067700028a0003900002c60006db0000y
     recording:
       plan: 2
       delivery: 0
@@ -489,6 +551,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: 083d13a0b1ca4dc48a16cbebbaa4365e, type: 3}
     recordedText: I've got my eye on you.
+    mouth:
+      _data: 0000000300030900020f00041d00022400012e00033500023e0001460004500002570005650006880000y
     recording:
       plan: 2
       delivery: 2
@@ -504,6 +568,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: b81685e0863d52b4ca5d9660d4519fd8, type: 3}
     recordedText: Thief!
+    mouth:
+      _data: 0000000d0002260000y
     recording:
       plan: 2
       delivery: 1
@@ -519,6 +585,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 2e38c8c64f6f8dc45935af10c1ef82ea, type: 3}
     recordedText: Hey! I saw that!
+    mouth:
+      _data: 000000030003150002310003360002500005650002880000y
     recording:
       plan: 2
       delivery: 1
@@ -534,6 +602,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: 6e91f7fc7652c264389e3f9efe60f74b, type: 3}
     recordedText: Stop right there!
+    mouth:
+      _data: 0000000300021400041e00032200012d00024d00035b0002690000y
     recording:
       plan: 2
       delivery: 1
@@ -549,6 +619,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: f3ba7975e00ccd24bb5cd3917aeade08, type: 3}
     recordedText: I saw you with your hands in there. Don't bother denying it.
+    mouth:
+      _data: 0000000300030700022000052e00064300024a00065800025f00036d0002bc0006c30001cb0004da0002f600030401022e0100y
     recording:
       plan: 2
       delivery: 2
@@ -564,6 +636,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: d26b1523a726b164088a19375cdedd7b, type: 3}
     recordedText: That wasn't yours to go through, and you know it.
+    mouth:
+      _data: 0000000300021100061800022d00033400053b0006500005650006930002980006bf0005cd0006d40002e90000y
     recording:
       plan: 2
       delivery: 2
@@ -579,6 +653,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: 37491d2d8eeebf24f8d00afc5d471fe1, type: 3}
     recordedText: Keep your hands out of what isn't yours.
+    mouth:
+      _data: 0000021000011b00032000052400022b00034700026a0007710006780002a20003b00005cc0002da0000y
     recording:
       plan: 2
       delivery: 2
@@ -594,6 +670,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 8ba3c8c8cf25c2a4eb0f5e3c40f8b5b5, type: 3}
     recordedText: You took that right in front of me. That was stupid.
+    mouth:
+      _data: 0000000400062100022f00033600027500077c0002910007980001a00002c60006d80002f400060201010a0102230100y
     recording:
       plan: 2
       delivery: 2
@@ -609,6 +687,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 0728e0373646ba64da4aa860b22d1120, type: 3}
     recordedText: Did you think nobody was looking?
+    mouth:
+      _data: 0000061400022900033000013800024500064c00027d0000y
     recording:
       plan: 2
       delivery: 0
@@ -624,6 +704,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: c3519d868496b6b4b97b6f9cb75bac6d, type: 3}
     recordedText: Light fingers, have you? Not around here.
+    mouth:
+      _data: 0000000300080b00021900072700024a00035800028800038c0004900002970005a50003ac0005b30002d60000y
     recording:
       plan: 2
       delivery: 2
@@ -639,6 +721,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 90c43b3b58a5d8d48842a10f4b473161, type: 3}
     recordedText: You! Get out!
+    mouth:
+      _data: 0000000300062500003100034300024a00035f00027b0000y
     recording:
       plan: 2
       delivery: 1
@@ -654,6 +738,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: af928e8a7ac67354c9c373065a020ec4, type: 3}
     recordedText: Who let you in here?!
+    mouth:
+      _data: 0000000300061200031900063500025f0000y
     recording:
       plan: 2
       delivery: 1
@@ -669,6 +755,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: 00b4a2c4f59c64f40a03b9b4377f5b75, type: 3}
     recordedText: Hey! You can't be in here!
+    mouth:
+      _data: 0000000300020a00031100023300063c00035800016000029d0000y
     recording:
       plan: 2
       delivery: 1
@@ -684,6 +772,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 386b55faa6823a9428be45b1c062dbe2, type: 3}
     recordedText: That's it, off you go!
+    mouth:
+      _data: 0000000300020700030b00024300055400075b00066200057e00068c0000y
     recording:
       plan: 2
       delivery: 1
@@ -699,6 +789,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: abc8ff98b47dc144cb4802b89305e56c, type: 3}
     recordedText: Keep going, and don't come back!
+    mouth:
+      _data: 0000020b00011300052800062f00023600034b00025900056700038300018b00039e0002b30000y
     recording:
       plan: 2
       delivery: 1
@@ -714,6 +806,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: db66a55239610494b8460eb0cf8997a7, type: 3}
     recordedText: And stay out!
+    mouth:
+      _data: 0000000400022b00033900024000034700026a0000y
     recording:
       plan: 2
       delivery: 1
@@ -729,6 +823,8 @@ MonoBehaviour:
     lineId: 4
     clip: {fileID: 8300000, guid: 1a4da2e1f7f902a4c81d68659281323e, type: 3}
     recordedText: Don't let me catch you in there again!
+    mouth:
+      _data: 0000020600050b00061200022000012800022f00034b00065900026700036e0002750003a60000y
     recording:
       plan: 2
       delivery: 1
@@ -744,6 +840,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: d43ea3973cffe5f4fb082033e12cbd21, type: 3}
     recordedText: I warned you!
+    mouth:
+      _data: 0000000300030c00021300062100052f0006590000y
     recording:
       plan: 2
       delivery: 1
@@ -759,6 +857,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 4190b380a43fc8b4baab1c9004ff360b, type: 3}
     recordedText: You were told to stay out!
+    mouth:
+      _data: 0000000300061700053300065600025d0003720002790003800002a30000y
     recording:
       plan: 2
       delivery: 1
@@ -774,6 +874,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: 4462b83f0a300694ea71bc43d4cc2f9b, type: 3}
     recordedText: Back again? You'll pay for it this time!
+    mouth:
+      _data: 0000010300034e00005f00066800017000038400028b0007920005990002bc0003d10002d80001e20000y
     recording:
       plan: 2
       delivery: 1
@@ -789,6 +891,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 670a6f81fa198e948b9bd24fa4039032, type: 3}
     recordedText: You've no business here, and you know that. Out.
+    mouth:
+      _data: 0000000300060d00071400032200052900013100025a0003680002810006940005990003ab0005b20006b90002f70003fd00021f0100y
     recording:
       plan: 2
       delivery: 2
@@ -804,6 +908,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: d14de1926820b584f8cbc79190350bff, type: 3}
     recordedText: This place is off-limits. I'm telling you once.
+    mouth:
+      _data: 0000000500020900011100082100032800024400055200076000026700016f00028e00009a0002a10001a80002ad0003c00002c70006ea0003f800020d0100y
     recording:
       plan: 2
       delivery: 2
@@ -819,6 +925,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: ee3d6f9b113b14d47822561c7eb8e1a0, type: 3}
     recordedText: Come back here and you'll be sorry for it.
+    mouth:
+      _data: 0000020e00011600032500025000065c0001640002820004890002970007a50005b30002c80000y
     recording:
       plan: 2
       delivery: 2
@@ -834,6 +942,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: 7c7050bb6a50ab842bffbed37cd1714e, type: 3}
     recordedText: Keep walking. I'm right behind you.
+    mouth:
+      _data: 0000021000011d00062900024c00006500026d00017e00028b00019300029b0003a90002b00006cc0000y
     recording:
       plan: 2
       delivery: 2
@@ -849,6 +959,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 5506a72b983c2814da64049028fd5051, type: 3}
     recordedText: Go on, out. I'll see you off myself.
+    mouth:
+      _data: 0000050b00061200051900032700023e00034600026200007a0002960006a40005ab0007b20001ba0003c10002ce0003dc0008e30007f10000y
     recording:
       plan: 2
       delivery: 0
@@ -864,6 +976,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: bfb32c60e5eb92c41a2bd22929de0220, type: 3}
     recordedText: I'm not going anywhere until you do.
+    mouth:
+      _data: 0000000100020600010b00041100021700052500022c00034100025600065d0003640002800006b10000y
     recording:
       plan: 2
       delivery: 0
@@ -879,6 +993,8 @@ MonoBehaviour:
     lineId: 4
     clip: {fileID: 8300000, guid: 985aefdd1c127df4d96457c151a090e4, type: 3}
     recordedText: Out the way you came, and don't dawdle.
+    mouth:
+      _data: 0000000300030a00021e00062500032c00063300034f00025600015e00036b00028000058e00069500029c0005aa0002c60000y
     recording:
       plan: 2
       delivery: 0
@@ -894,6 +1010,8 @@ MonoBehaviour:
     lineId: 5
     clip: {fileID: 8300000, guid: 817dfb1977fbc8843a2954c48edf52a9, type: 3}
     recordedText: Not one step further in. Turn round.
+    mouth:
+      _data: 0000000700030b00021f00063200053700034900025e0003650001730007830005910002980005a60002c20000dd0002e60005fb00030201020901031001051701031e01022c0100y
     recording:
       plan: 2
       delivery: 2
@@ -909,6 +1027,8 @@ MonoBehaviour:
     lineId: 1
     clip: {fileID: 8300000, guid: a82d9c091ab6e984dbe57abae1955ffd, type: 3}
     recordedText: Do you have to stomp about like that? Some of us have work to get up for.
+    mouth:
+      _data: 0000000300060f00032400072b00064700025500045c00016200036800017000037900028000088e0003950002bf0000d60002e40001ec0002f10007f50003fc00020301030a01071801062601052d01064201024901035001015a0107630105780100y
     recording:
       plan: 2
       delivery: 0
@@ -924,6 +1044,8 @@ MonoBehaviour:
     lineId: 2
     clip: {fileID: 8300000, guid: 90ce50f8c160da14f822d4c19277f3b6, type: 3}
     recordedText: I was asleep, you know. Was, mind you.
+    mouth:
+      _data: 0000000400060a00023900014100065400035b00056900067000009400069d0004ab0002c00001ca0003cf0002d40006f00000y
     recording:
       plan: 2
       delivery: 0
@@ -939,6 +1061,8 @@ MonoBehaviour:
     lineId: 3
     clip: {fileID: 8300000, guid: e63110cd5c3ac1a4b9785faf9b77a57a, type: 3}
     recordedText: Walk softer, will you? I've a shift ahead of me and you've just cost me an hour's sleep.
+    mouth:
+      _data: 0000000300060b00022e00053500073c00024a00055800068200009b0002a20007a80002cb0003e00002e70007ee0001f60002ff00030601061401071b01022901033001023701054c01025301015b01025f01037801057f0103860102a90101b10100y
     recording:
       plan: 2
       delivery: 0
@@ -954,6 +1078,8 @@ MonoBehaviour:
     lineId: 4
     clip: {fileID: 8300000, guid: 8fad16f0326f3b542be89edba6802c48, type: 3}
     recordedText: What is it? Nothing? Then let a man sleep.
+    mouth:
+      _data: 0000000300023100005600036300027f0000a00002a70008b40002bb0003c20001ca0003dc0002ff0001080100y
     recording:
       plan: 2
       delivery: 0
@@ -969,6 +1095,8 @@ MonoBehaviour:
     lineId: 5
     clip: {fileID: 8300000, guid: 50c6ba78b456fb6409fbdfeaa32af9f9, type: 3}
     recordedText: Can't anyone get a decent sleep in this camp?
+    mouth:
+      _data: 0000002100035000025e00066500037300027a0003810002b90001c10002d80003f40001040100y
     recording:
       plan: 2
       delivery: 0
@@ -984,6 +1112,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 39b72d4d350cba6488c5a228de50c766, type: 3}
     recordedText: Hand it over. All of it, now, and maybe I'll forget I ever saw your face.
+    mouth:
+      _data: 0000000300031100022600052d00063400074200054900006f00058100038800078f00029d0003ab0004c70005d80002e60001ee0003f60001fe00021501071c01032a01023101033f01024601034d01075401026901057701068501079a0103a10102bd0100y
     recording:
       plan: 2
       delivery: 2
@@ -999,6 +1129,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 10160a9b0e13e374684964d88c71f4fc, type: 3}
     recordedText: Good. Now get out of my sight, before I change my mind about letting you walk away.
+    mouth:
+      _data: 0000061600022400004300035100025f00036d00027b0001830003880002a10003a80001b00002b80007bf0005c60003cd0002e20003e90002f80001fd00030101020501011501031901022401012c01033701084501025301066f01057601038b0106920103a00102a70100y
     recording:
       plan: 2
       delivery: 2
@@ -1014,6 +1146,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: fd9af43ab7128f64194d766c83943550, type: 3}
     recordedText: Have it your way, thief. Then I'll take it off you myself.
+    mouth:
+      _data: 0000000300031100021f00032d00053b00064200034900027300078100009600029e0001a50002ae0003c30002d10005d80007e60006ed0001f50003fa00020d01031b0108220107300100y
     recording:
       plan: 2
       delivery: 2
@@ -1029,6 +1163,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 58454889eb22f57478d52e3d29fc8bfc, type: 3}
     recordedText: Grain? That'll be Brann, then. Everything in this camp that's sold after dark goes through his hands. And he's careful with it, counts it all twice like your reeve does, and chalks every sack on a little slip so nobody can cheat him.
+    mouth:
+      _data: 0000020e00031500022a00005400025f00016700027000017c0002880003b20002cd0003da00020b01032701013101024901055001065701025e01036501076c01027a01048f0105a40106c00102dc0103f80102ff01002102023402034902025002075702025e02066502028502039c0202b10205bf0202cd0206db0202f00208f70205fe02060c03022f03034403025203036703027c03058303038a0302910303980307a60302bb0303c20305d70303e503021604012004022e04033c04054304014b04029404019e0400y
     recording:
       plan: 2
       delivery: 0
@@ -1044,6 +1180,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 13bfa85d1f9e408418dee22ba47e45ec, type: 3}
     recordedText: He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. Hands off it, if you like your fingers. Brann's careful with what's his, and he's not gentle with anyone who isn't.
+    mouth:
+      _data: 0000000300021500011e00022b00063900024700014f00027b00038200029e0003cf0005d60002eb0006f200020001010e01021601031d01022b01004b01025201015801035c01026e01037501027c01058a0106910102bb0101c40103cb0102f101030b02021202051902072702023c02074302064a02085102035802066d02077402027b0205900202b50201c40202c90203f702020c03061303022103062803023603034b03027e03038503048c0302a10303bd0308c40302d20303e00302ee0306f50303fc0306110402340400y
     recording:
       plan: 2
       delivery: 0
@@ -1059,6 +1197,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: f8bf89c1462b60043b156fce66f0dc34, type: 3}
     recordedText: Voss, first. He hurts people in public so the rest of us remember, and once is usually enough to remember it. Harl takes whatever he can carry and calls it protection. And keep away from the nice tents up top. I'd rather not see you up on that stage next.
+    mouth:
+      _data: 0000000300070f00051d00023a00074000055400026900008d0002990003a70002ae0001b60002be0001c60002d60001de0003eb0001f300021301051a01022101032801022f01033601024401074b01035201026701016f0103770101800105920103ae0102be0106c50103cc0102ef0106fd01020b02031202022002032e02073502064302024a02015202035a0201620205790203950205bf0202c60203d40202e20206e90203f702021a03033d03025203056e03027c03018a0302930303a80302b60303cb0300ee03020404010c04031804061f04032604023404013c04024204035604026404037204028004038704018f0402940405a60401cf0402e20403e90402f70404fe04021a05062805013005043e05034205025c05037105027f0503940502a90500y
     recording:
       plan: 2
       delivery: 0
@@ -1074,6 +1214,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 1a6377197fa9850489960db1285336cc, type: 3}
     recordedText: ...Not really, no. I'm tired. Leave me be.
+    mouth:
+      _data: 0000000300040900024700035500055c00066a00027800008b0002920001990002a00003b50002d10000e80002f50001fc00020301010a0102230100y
     recording:
       plan: 2
       delivery: 0
@@ -1089,6 +1231,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 300afd424a7d01641bff9c97d92b329c, type: 3}
     recordedText: For me? Let's see what you've got, then. You didn't have to, you know.
+    mouth:
+      _data: 0000000300070800020d00011500022a00005700027700068c00049a0002a80003bd0000e40002fa00031601071d01064701055501065c0100y
     recording:
       plan: 2
       delivery: 0
@@ -1104,6 +1248,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 9bb78465835b10e46abeea6776c21a1f, type: 3}
     recordedText: Food. Real food, and you're just handing it to me. I can't remember the last time anyone here shared something with me that wasn't a cough.
+    mouth:
+      _data: 0000001200021a00012e00005d0002880007960006b90002ce0006e00002ee00030a01022601064201014a01025701007001027e01039301019b0102a30101ab0103b30101bc0102c30103ca0108d10103d80102e60103f40101fc01030c02021a02062102032802025202035902026702036e02017602028702068e02029502019d0202ac0206ba0202c80203d60205f20207070300y
     recording:
       plan: 2
       delivery: 0
@@ -1119,6 +1265,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 8ec2c1c1c2dfafb4fba968fc93224690, type: 3}
     recordedText: Thank you, truly. I'll eat it slow so it lasts.
+    mouth:
+      _data: 0000000300020a00031800063d00024700066300027800009c0003a10002d60005e40006eb0002f900050001020701081501032301023f0100y
     recording:
       plan: 2
       delivery: 0
@@ -1134,6 +1282,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 4003cbdbc2df3fe4fb721a984a8dd919, type: 3}
     recordedText: A cooked meal? Out here? Somebody stood over a pot for this, and then you carried it all the way over to me.
+    mouth:
+      _data: 0000000300030800022100062800023600014300027d0003870002bf0000e70002f60001fe00021901062701022e01053501063c01074301054a01035101016a01046e01027901078001058e0102b40103ba0102c60103d40106e20103fe01021a02053602033d02064402034b02025202055902076002056702067c02018402028c0200y
     recording:
       plan: 2
       delivery: 0
@@ -1149,6 +1299,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: a36ec4176e93da64d8b0220204b2f2f9, type: 3}
     recordedText: I don't know what to say. Nobody's done something like this for me in years, and I'd stopped expecting it. I won't forget it, I promise you that.
+    mouth:
+      _data: 0000000400020900050e00061500031c00063f0002540003620002690000940005990001a10002ba0003c80002d60001de0002e70003ee0008f500021101071801021f01012901024701036a0102860100970102b40104bb0101c30102db0101e30103f101021402004002024702064e02055502065c02076302037802029a0203a20201b80202bd0201c50202cb0206df0203e60202f40200y
     recording:
       plan: 2
       delivery: 0
@@ -1164,6 +1316,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 96ae16046ef71ad4bb3b1d264f3f79b9, type: 3}
     recordedText: That's alright. I've waited longer for less, believe me.
+    mouth:
+      _data: 0000000300021600052400032b00024e00035500025c00076300066a0002780005a20007a90003b00008be0003c50002da0001e20002ff00070601010e01021b0100y
     recording:
       plan: 2
       delivery: 0
@@ -1179,6 +1333,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 8550cab9bb0602942899a4ffa069fddd, type: 3}
     recordedText: Tam. And yes, that was the Warden. It's not the first time and I doubt it'll be the last, so don't fret over me. I'll be fine, I just need to sit a while and let the ground stop moving.
+    mouth:
+      _data: 0000031500012600004f00035500025b0003700002a10006af0004b60002cb0003d20006d90005e70002fc00002001022b01033201024001034701074e01055c01026a01037801027f01018901038e01029301039a0102a10103b60102cb0101d30102e60103ed0108f401030202022f02053602064402075202025902056e02067502057c0201840202900200aa0202b20201ba0202c50207d30203da0202f90203ff02022003062e03024303035103065803035f03027403088203029e0303a50305ac0302c10304c80301da0306e30307ea0302f80300y
     recording:
       plan: 2
       delivery: 0
@@ -1194,6 +1350,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 5798f2e0dd6515848b98ba200f6800da, type: 3}
     recordedText: That's kind of you, really it is. But you've only just got here, and there's not much anyone can do for me today.
+    mouth:
+      _data: 0000000300020f00032400023200073900064e00027100087800037f0002a90000c40002cb0006d20007d90006e000020301041101025501045c01026301016b01037601027d0103840102920106a00102ae0106ca0107d10101d90102ea0103ff0102060200y
     recording:
       plan: 2
       delivery: 0
@@ -1209,6 +1367,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 2e1c7ffe02c511641b48d8bf130705a0, type: 3}
     recordedText: Just be careful who you offer that to. Not everyone here is like you, and some of them will take more than you give and then come back for the rest.
+    mouth:
+      _data: 0000000500020900011100021700033100023800073f00024600066900057000077700028c0006af0002d10004d70002dc0003ea0007f10002f80006ff00023001083701033e01066101006f01028401038b0101930102a00103a70101af0106b30102b70103cc0102d30101dd0105ef0102f601060402022002073502024a02035102025f02016702037b02028202078902029002039702029e0203ac0202c10200y
     recording:
       plan: 2
       delivery: 0
@@ -1224,6 +1384,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 8146bb488af698c4c8bd479d12fd3c14, type: 3}
     recordedText: Thank you. I'll just sit here a while and get my breath back. Come by later, if you like. I'm easy enough to find.
+    mouth:
+      _data: 0000000300020800030c00062f00004900027700038c00029a0006a10003a80002bd0003c40002cb0001d20003d80001e50002ea0003ee0002f50001fd00030c01023301034501014d01035a01086101036801057d01028401078b0106920108990103a00102d10103d50102d90101e101020002030e02061c02072a02033102024d0200y
     recording:
       plan: 2
       delivery: 0
@@ -1239,6 +1401,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 334c7e52b7254934ab6f655d02373fc1, type: 3}
     recordedText: ...Maybe. I'm too tired to argue with you, and I don't think it would change much if I did.
+    mouth:
+      _data: 0000000300010800031000011800023700006600026d00017300068b0002a00003a70002ae0005b50006ca0004d10006ed0002f400060d01051401032c01023301033a01024101054f01025d01036b0102a30101ab0103b50102c30107ca0102fb0100y
     recording:
       plan: 2
       delivery: 0
@@ -1254,6 +1418,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: a7da8bb8b0c774143bf72e0be84df647, type: 3}
     recordedText: So if you come across something to eat, I'd be grateful. I'm not picky, I'm not in much of a state to be.
+    mouth:
+      _data: 0000000300021000051e00062500022c00073a00034800015000056900027700017f0002850006990002d10003d80001e100020001070701023c01034401014c01045101025601015e01028c0103a80102af0101b70104bd0102d00101d80103df01020102030f02061d02012502023a0200y
     recording:
       plan: 2
       delivery: 0
@@ -1269,6 +1435,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 79e47c14eac26684397f7b33c5c4bc87, type: 3}
     recordedText: You're kind, you know that? Alright, then. I'm hungry, that's the truth of it. I haven't eaten since yesterday, and yesterday wasn't much.
+    mouth:
+      _data: 0000000300060f00032400026200066e00057500067c0002910000c50005d60002eb0003f900023a01034001014801035f0102820103900102ac0106cf0102e40103eb01020e02032302027002037e02029a0203af0202c40203d70202ec0203fa02020103060803021d0301270303320302470300y
     recording:
       plan: 2
       delivery: 0
@@ -1284,6 +1452,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 09561a132af752b4fa04365e5531d2b4, type: 3}
     recordedText: Brann keeps bread and apples in a chest in the gang house, down by the lake. He sits on it all day like a hen on her eggs, but after six he goes off to the gang fire.
+    mouth:
+      _data: 0000010600020d00031300022a00012c00023400014400024c00035300026100036f00017700038d0002a20003b00002be0003c50002e800031901052001023501034301014b01035701025e01036501086c0103730102880100a90102cc0104d30102e10105ef0108f601020402031202022002082702032e02023502035802055f02036602057b0203890202a50201ad0203b40202c70203d702021d03052b03063203023903054003065303055803037803078603038d0302a20300y
     recording:
       plan: 2
       delivery: 0
@@ -1299,6 +1469,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 81a0931e23cb2074fb380be13793a928, type: 3}
     recordedText: I'm not asking you to steal, you understand. But nobody misses that food except him. Be careful, and if he catches you, please don't mention my name.
+    mouth:
+      _data: 0000000100020600010a00030f00041400032900023700066100027d00089500059a0006a40002c00003ce0002f600010501021301032101052801013001024401014c01026a01037101027f01078601068d0102b00101b80102d30101e20100fa01010602020c02032602022d02073402033b02085c02036a02027f0207860203a90202b70206e40201fc02021903052703062e03013603034603025403015c03036103026503037303027a0301850300y
     recording:
       plan: 2
       delivery: 0
@@ -1314,6 +1486,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: c4e35934f3b0d5140935f191365dc17e, type: 3}
     recordedText: Thank you. I'll be here. I'm not going anywhere, as you can see.
+    mouth:
+      _data: 0000000600020c00031100062d00005f00026300016b0002b90001c10004c70002cc0005e10002e80003f600020401030b01022301032901026e0100y
     recording:
       plan: 2
       delivery: 0
@@ -1329,6 +1503,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 89282524f8229084195343bba24480a1, type: 3}
     recordedText: You really did it. Keep whatever you took out of sight, though, because Brann counts everything he thinks is his. I don't want you getting hurt over me.
+    mouth:
+      _data: 0000000400061800024200035000026c00008600029d0001a90002af0003bc0002c30006df0003ed0002fb00070201021001031701022c01053a01064701014f01036101017001027701039a0102b50103bf0107c60102fe01030502026702036c02027002057e02068502058c02069a0203a80202b60205e00206e70207ee0205f50201fd0202100300y
     recording:
       plan: 2
       delivery: 0
@@ -1344,6 +1520,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: a45aa8d9855e1b049a3f263674bee69d, type: 3}
     recordedText: And if that sort of work comes easy to you, you might go and have a word with Aldric at the canteen. He likes folk who are quick with their hands, and he'll hear about you from me before you get there.
+    mouth:
+      _data: 0000000300021900052700022e00013600023e00074500055300036800017000029a0006cb0003d20006e00001e80002ef0005fc00060301020a01031f01062d0102490105570102810103960102c70100ea0102f10108ff01030602020d02071402051b02063702024502064c02026802036f0202760203920202b10203ba0202e40201ec0203f802060d03071403021b03012803023103013903024403074b03055903036e0302910300y
     recording:
       plan: 2
       delivery: 0
@@ -1359,6 +1537,8 @@ MonoBehaviour:
     lineId: 0
     clip: {fileID: 8300000, guid: 78bf8be6346267b4f8c2fc21efa9aac7, type: 3}
     recordedText: You really did it. Keep whatever you took out of sight, though, because Brann counts everything he thinks is his. I don't want you getting hurt over me.
+    mouth:
+      _data: 0000000300061800024200035000026c00008600029d0001a90002af0003bb0007c20006de0003ec0002fa00070101020f01031601022b01053901064701014f01036101017001027701039a0102b50103bf0107c60102fe01030502024402006802036c02027002057e02068502058c0202b60205d20202d90205e00206e70207ee0205f50201fd02020d0300y
     recording:
       plan: 2
       delivery: 0

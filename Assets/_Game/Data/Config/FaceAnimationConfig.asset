@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9114ff24899652e47a8bac9f8bb9ec6c, type: 3}
+  m_Name: FaceAnimationConfig
+  m_EditorClassIdentifier: Game::Game.Core.FaceAnimationConfigSO
+  mouthStrength: 0.85
+  mouthBlend: 0.08
+  mouthLead: 0.04
+  mouthRelease: 0.1
+  blinkEveryMin: 2
+  blinkEveryMax: 5.5
+  blinkClose: 0.07
+  blinkHold: 0.04
+  blinkOpen: 0.13
+  eyesShut: 0.3
+  playerEyeHeight: 1.65
+  lookSideDegrees: 15
+  lookUpDegrees: 10
+  lookDownDegrees: 11.5
+  giveUpAngle: 55
+  gazeSpeed: 120
+  smile: 0.9
+  sad: 1
+  moodWhileSpeaking: 0.7
+  moodBlend: 0.5
+  maxDistance: 12

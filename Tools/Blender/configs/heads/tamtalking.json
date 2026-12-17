@@ -1,0 +1,351 @@
+{
+    "name": "TamTalking",
+    "note": "Speech-ready Tam (spec-npc-talking-head-prototype): MakeHuman head fitted to the Meshy source of TamMeshy. Built by make_talking_head.py, not make_head_variant.py",
+    "base_config": "Tools/Blender/configs/heads/tammeshy.json",
+    "fit": {
+        "smooth_eye": 0.0005,
+        "smooth_face": 0.002,
+        "smooth_scalp": 0.01,
+        "rim_m": [
+            0.002,
+            0.008
+        ],
+        "ears": [
+            {
+                "center": [
+                    0.087,
+                    0.006,
+                    1.706
+                ],
+                "radius": [
+                    0.022,
+                    0.045,
+                    0.055
+                ],
+                "inner": 0.6,
+                "mirror_x": true
+            }
+        ],
+        "ray_m": 0.02,
+        "max_m": 0.012,
+        "smooth_iters": 4,
+        "eye_scale": 1.0,
+        "eye_back_m": 0.0,
+        "jaw": {
+            "z_in": [
+                1.588,
+                1.6
+            ],
+            "z_out": [
+                1.69,
+                1.712
+            ],
+            "x_in": [
+                0.015,
+                0.032
+            ],
+            "y_in": [
+                -0.085,
+                -0.06
+            ],
+            "y_out": [
+                0.02,
+                0.045
+            ],
+            "rounds": 4,
+            "relax": 6
+        }
+    },
+    "neck_gap_m": 0.004,
+    "part_scale": {
+        "eyeL": 2.2,
+        "eyeR": 2.2,
+        "teethU": 1.6,
+        "teethL": 1.6,
+        "tongue": 1.2,
+        "mouth": 0.8,
+        "socketL": 0.5,
+        "socketR": 0.5
+    },
+    "paint": {
+        "lid_clear_m": 0.0012,
+        "lip_clear_m": 0.001,
+        "lash_m": 0.0012,
+        "lash_dark": 0.6,
+        "lip_line_m": 0.0008,
+        "lip_line_dark": 0.25,
+        "mouth_fade_m": [
+            0.001,
+            0.009
+        ],
+        "mouth_deep": [
+            0.2,
+            0.06,
+            0.055
+        ],
+        "socket_fade_m": [
+            0.0005,
+            0.004
+        ],
+        "socket_deep": [
+            0.3,
+            0.14,
+            0.12
+        ],
+        "iris": [
+            0.25,
+            0.25,
+            0.19
+        ],
+        "iris_inner": [
+            0.27,
+            0.22,
+            0.14
+        ],
+        "iris_scale": 0.94,
+        "pupil": 0.42,
+        "sclera": [
+            0.66,
+            0.6,
+            0.55
+        ],
+        "teeth": [
+            0.84,
+            0.76,
+            0.64
+        ],
+        "tooth_deg": 17,
+        "gum": [
+            0.62,
+            0.78
+        ],
+        "gums": [
+            0.52,
+            0.24,
+            0.22
+        ],
+        "tongue": [
+            0.58,
+            0.27,
+            0.25
+        ],
+        "lid_shadow": 0.45,
+        "lid_stretch_m": [
+            0.0012,
+            0.0035
+        ],
+        "lid_blur_m": 0.0016
+    },
+    "strip_relax": 5,
+    "shape_fade_m": 0.03,
+    "lid_clear_m": 0.0004,
+    "shapes": {
+        "Mouth_A": {
+            "viseme_PP": 1.0
+        },
+        "Mouth_B": {
+            "viseme_SS": 1.0
+        },
+        "Mouth_C": {
+            "viseme_E": 1.0,
+            "jawOpen": 0.12,
+            "mouthUpperUpLeft": 0.15,
+            "mouthUpperUpRight": 0.15
+        },
+        "Mouth_D": {
+            "viseme_aa": 1.0,
+            "mouthUpperUpLeft": 0.3,
+            "mouthUpperUpRight": 0.3
+        },
+        "Mouth_E": {
+            "viseme_O": 1.0
+        },
+        "Mouth_F": {
+            "viseme_U": 1.0
+        },
+        "Mouth_G": {
+            "viseme_FF": 1.0
+        },
+        "Mouth_H": {
+            "viseme_nn": 1.0
+        },
+        "Blink": {
+            "eyeBlinkLeft": 0.88,
+            "eyeBlinkRight": 0.88
+        },
+        "LookLeft": {
+            "eyeLookOutLeft": 1.0,
+            "eyeLookInRight": 1.0
+        },
+        "LookRight": {
+            "eyeLookOutRight": 1.0,
+            "eyeLookInLeft": 1.0
+        },
+        "LookUp": {
+            "eyeLookUpLeft": 1.0,
+            "eyeLookUpRight": 1.0
+        },
+        "LookDown": {
+            "eyeLookDownLeft": 1.0,
+            "eyeLookDownRight": 1.0
+        },
+        "Smile": {
+            "mouthSmileLeft": 0.42,
+            "mouthSmileRight": 0.42,
+            "cheekSquintLeft": 0.5,
+            "cheekSquintRight": 0.5,
+            "eyeSquintLeft": 0.35,
+            "eyeSquintRight": 0.35
+        },
+        "Sad": {
+            "mouthFrownLeft": 0.9,
+            "mouthFrownRight": 0.9,
+            "browInnerUp": 1.0
+        }
+    },
+    "poses": {
+        "A": {
+            "mix": {
+                "Mouth_A": 1
+            },
+            "views": [
+                "mouth"
+            ]
+        },
+        "B": {
+            "mix": {
+                "Mouth_B": 1
+            },
+            "views": [
+                "mouth"
+            ]
+        },
+        "C": {
+            "mix": {
+                "Mouth_C": 1
+            },
+            "views": [
+                "mouth"
+            ]
+        },
+        "D": {
+            "mix": {
+                "Mouth_D": 1
+            },
+            "views": [
+                "mouth",
+                "face",
+                "34"
+            ]
+        },
+        "E": {
+            "mix": {
+                "Mouth_E": 1
+            },
+            "views": [
+                "mouth"
+            ]
+        },
+        "F": {
+            "mix": {
+                "Mouth_F": 1
+            },
+            "views": [
+                "mouth"
+            ]
+        },
+        "G": {
+            "mix": {
+                "Mouth_G": 1
+            },
+            "views": [
+                "mouth"
+            ]
+        },
+        "H": {
+            "mix": {
+                "Mouth_H": 1
+            },
+            "views": [
+                "mouth"
+            ]
+        },
+        "Blink": {
+            "mix": {
+                "Blink": 1
+            },
+            "views": [
+                "eyes",
+                "face",
+                "34"
+            ]
+        },
+        "Half": {
+            "mix": {
+                "Blink": 0.5
+            },
+            "views": [
+                "eyes"
+            ]
+        },
+        "Smile": {
+            "mix": {
+                "Smile": 1
+            },
+            "views": [
+                "face",
+                "34",
+                "mouth"
+            ]
+        },
+        "Sad": {
+            "mix": {
+                "Sad": 1
+            },
+            "views": [
+                "face"
+            ]
+        },
+        "LookLeft": {
+            "mix": {
+                "LookLeft": 1
+            },
+            "views": [
+                "eyes"
+            ]
+        },
+        "LookRight": {
+            "mix": {
+                "LookRight": 1
+            },
+            "views": [
+                "eyes"
+            ]
+        },
+        "LookUp": {
+            "mix": {
+                "LookUp": 1
+            },
+            "views": [
+                "eyes"
+            ]
+        },
+        "LookDown": {
+            "mix": {
+                "LookDown": 1
+            },
+            "views": [
+                "eyes"
+            ]
+        },
+        "SmileD": {
+            "mix": {
+                "Smile": 1,
+                "Mouth_D": 1
+            },
+            "views": [
+                "face"
+            ]
+        }
+    }
+}

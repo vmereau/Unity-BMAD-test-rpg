@@ -20,12 +20,12 @@ public class NpcHeadAppearanceTests
         ("Warden/NPC_Warden", "WardenMeshy"), ("Cook/NPC_Cook", "Cook"),
         ("BlackSmith/NPC_Blacksmith", "Blacksmith"), ("TentMate/NPC_TentMate", "TentMateMeshy"),
         // spec-npc-faces-second-batch
-        ("BeatenWorker/NPC_BeatenWorker", "TamMeshy"), ("StashOwner/NPC_StashOwner", "Brann"),
+        ("BeatenWorker/NPC_BeatenWorker", "TamTalking"), ("StashOwner/NPC_StashOwner", "Brann"),
         ("Storekeeper/NPC_Storekeeper", "StorekeeperMeshy"), ("RacketGuard/NPC_RacketGuard", "Harl"),
         ("DockGuard/NPC_DockGuard", "DockGuard"), ("CompanyGuard/NPC_CompanyGuard_ArrivalLeft", "GuardLeft"),
         ("CompanyGuard/NPC_CompanyGuard_ArrivalRight", "GuardRight"),
         ("WarehouseGuard/NPC_WarehouseGuard", "WarehouseGuard"), ("Bandit/NPC_Bandit", "Bandit"),
-        // spec-npc-meshy-heads: Warden, TentMate, BeatenWorker and Storekeeper moved to their Meshy heads (above).
+        // spec-npc-meshy-heads: Warden, TentMate and Storekeeper moved to their Meshy heads (above).
         ("KitchenHand/NPC_KitchenHand", "Tob"),
     };
 

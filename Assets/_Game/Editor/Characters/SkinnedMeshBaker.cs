@@ -13,6 +13,7 @@ namespace Game.Editor.Characters
     /// so it can be bound to the player skeleton by bone name at runtime (<see cref="SkinnedMeshRebinder"/>).
     /// Absorbs the axis / scale / bone-orientation drift between Mixamo, Blender and Unity imports: vertices are
     /// re-expressed through one bind-pose transform (most-weighted shared bone), refused unless every weighted shared bone agrees with it, weights are remapped by bone name.
+    /// Blend shapes are refused unless the caller asks to keep them (talking heads, <see cref="BlendShapeBaker"/>).
     /// </summary>
     public static class SkinnedMeshBaker
     {
@@ -27,7 +28,8 @@ namespace Game.Editor.Characters
         /// Returns the baked mesh, or null with <paramref name="error"/> set. <paramref name="reference"/> (optional) is the
         /// mesh whose vertical extent the result must match within <see cref="SizeTolerance"/> (e.g. the baked base body for an armor).
         /// </summary>
-        public static Mesh Bake(SkinnedMeshRenderer source, SkinnedMeshRenderer target, Mesh reference, string meshName, out string error)
+        public static Mesh Bake(SkinnedMeshRenderer source, SkinnedMeshRenderer target, Mesh reference, string meshName, out string error,
+            bool keepShapes = false)
         {
             error = null;
             if (source == null || source.sharedMesh == null || target == null || target.sharedMesh == null)
@@ -42,9 +44,10 @@ namespace Game.Editor.Characters
                 error = $"Bone / bind-pose count mismatch (source {source.bones.Length}/{src.bindposes.Length}, target {target.bones.Length}/{tgt.bindposes.Length}).";
                 return null;
             }
-            if (src.blendShapeCount > 0)
+
+            if (src.blendShapeCount > 0 && !keepShapes)
             {
-                error = $"Source has {src.blendShapeCount} blend shapes — not supported by the baker.";
+                error = $"Source has {src.blendShapeCount} blend shapes — only talking heads keep them.";
                 return null;
             }
 
@@ -180,6 +183,7 @@ namespace Game.Editor.Characters
             newCounts.Dispose();
             weightArray.Dispose();
             outMesh.bindposes = tgt.bindposes;
+            BlendShapeBaker.Transfer(src, outMesh, m);
             outMesh.RecalculateBounds();
 
             if (reference != null)
@@ -233,6 +237,8 @@ namespace Game.Editor.Characters
             for (int s = 0; s < src.subMeshCount; s++) dst.SetIndices(src.GetIndices(s), src.GetTopology(s), s);
             dst.SetBoneWeights(src.GetBonesPerVertex(), src.GetAllBoneWeights());
             dst.bindposes = src.bindposes;
+            dst.ClearBlendShapes();
+            BlendShapeBaker.Copy(src, dst);
             dst.bounds = src.bounds;
         }
 

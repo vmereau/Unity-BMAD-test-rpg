@@ -286,7 +286,8 @@ namespace Game.Audio
             if (!line.HasText) return;
             if (!request.dialogue) EndSpeechOf(request.speaker); // a replacing line cuts the previous one
 
-            AudioClip clip = FindClip(request.npc, line);
+            VoiceClip take = FindTake(request.npc, line);
+            AudioClip clip = take?.clip;
             float duration = request.duration > 0f ? request.duration : _config.defaultDuration;
             if (clip != null) duration = Mathf.Max(duration, clip.length);
 
@@ -300,7 +301,7 @@ namespace Game.Audio
                 Story = request.story,
             };
             // A story line raised behind an open dialogue keeps its (hidden) subtitle but doesn't talk over it.
-            if (clip != null && (request.dialogue || !_inDialogue)) Play(speech, clip, _config.For(line.Delivery));
+            if (clip != null && (request.dialogue || !_inDialogue)) Play(speech, take, _config.For(line.Delivery));
             _speeches.Add(speech);
 
             if (request.dialogue) return; // the window shows the text
@@ -314,7 +315,7 @@ namespace Game.Audio
             });
         }
 
-        private AudioClip FindClip(NPCEntity npc, in SpokenLine line)
+        private VoiceClip FindTake(NPCEntity npc, in SpokenLine line)
         {
             if (!line.IsVoiced) return null;
             NpcVoiceSO voice = npc != null ? npc.Voice : null;
@@ -323,28 +324,29 @@ namespace Game.Audio
                 if (npc != null && _warnedNoVoice.Add(npc)) GameLog.Warn(TAG, $"'{npc.name}' has no voice — subtitles only");
                 return null;
             }
-            VoiceClipStatus status = voice.Find(line, out AudioClip clip);
+            VoiceClipStatus status = voice.FindTake(line, out VoiceClip take);
             if (status != VoiceClipStatus.Found && _warnedLines.Add((voice, line.Source, line.Id)))
             {
                 string reason = status == VoiceClipStatus.Outdated ? "clip outdated, its words changed" : "no clip";
                 GameLog.Warn(TAG, $"{voice.name}: {reason} for {line.Source.name} #{line.Id} \"{line.Text}\" — subtitle only");
             }
-            return clip;
+            return take;
         }
 
-        private void Play(Speech speech, AudioClip clip, DeliveryProfile profile)
+        private void Play(Speech speech, VoiceClip take, DeliveryProfile profile)
         {
             if (_freeSources.Count == 0) ReleaseOldestSource();
             if (_freeSources.Count == 0) return;
             AudioSource source = _freeSources.Pop();
             source.transform.position = speech.Speaker.position;
-            source.clip = clip;
+            source.clip = take.clip;
             source.volume = profile.volume;
             source.minDistance = profile.minDistance;
             source.maxDistance = Mathf.Max(profile.minDistance + 0.1f, profile.maxDistance);
             source.Play();
             if (_paused) source.Pause();
             speech.Source = source;
+            SpeechPlayback.Begin(speech.Speaker, source, take.mouth);
         }
 
         private void ReleaseOldestSource()
@@ -358,6 +360,7 @@ namespace Game.Audio
         private void ReleaseSource(Speech speech)
         {
             if (speech.Source == null) return;
+            SpeechPlayback.End(speech.Source);
             speech.Source.Stop();
             speech.Source.clip = null;
             _freeSources.Push(speech.Source);

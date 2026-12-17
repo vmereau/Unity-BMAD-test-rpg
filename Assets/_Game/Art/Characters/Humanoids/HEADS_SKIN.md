@@ -140,7 +140,7 @@ Run it end to end with `/characters:meshy-head [NPC]` (cost → generate → tri
 A Meshy multi-image-to-3D head, made from the NPC's existing `refs/` front + side portraits, is used as a **shape +
 texture source only**: never rigged, never shipped as a mesh. The canonical head is shrinkwrapped onto it (neck frozen)
 and its colours are baked into the canonical UVs, so the export, `Bake Head Variants`, skin mask, tones and verify
-scripts are those of every other head. Shipped: `StorekeeperMeshy` (NPC_Storekeeper), `TamMeshy` (NPC_BeatenWorker),
+scripts are those of every other head. Shipped: `StorekeeperMeshy` (NPC_Storekeeper), `TamMeshy` (NPC_BeatenWorker until `TamTalking`),
 `TentMateMeshy` (NPC_TentMate), `WardenMeshy` (NPC_Warden); configs `configs/heads/<name>meshy.json`. The portrait
 heads they replaced stay shipped, unused.
 
@@ -179,6 +179,33 @@ Gotchas:
   227/255) that a second pass shows as 0: re-check per head before blaming a mask.
 
 ---
+
+## NPC talking heads (spec-npc-talking-head-prototype)
+
+Prototype on one NPC: `TamTalking` (NPC_BeatenWorker; `TamMeshy` stays as its shape and colour source). The other heads
+share a closed mesh with a painted mouth and lids, so they can't talk: this is **another base head** (MakeHuman, CC0:
+mouth interior, teeth, tongue, eyeballs) on the same neck ring.
+
+1. `blender -b --factory-startup -P Tools/Blender/make_talking_head.py -- Tools/Blender/configs/heads/<name>.json`:
+   renders to `Temp/TalkingHead/`. The config points at the NPC's *meshy* config (`base_config`). `--export` writes the files.
+2. `Tools/Characters/Bake Head Variants`, or `SkinnedHeadVariantBaker.BakeOne("<Name>")` for that head alone.
+3. `HeadAppearance_<Name>`: set `_face` to `FaceAnimationConfig` (blend shapes and `_face` go together, tested).
+4. `Tools/Audio/Make Lip Sync Data` on the NPC's voice (`Scripts/Audio/CLAUDE.md` → Lip sync).
+
+- Shapes: `Mouth_A`–`Mouth_H` (Rhubarb's letters), `Blink`, `LookLeft/Right/Up/Down` (the character's own left / right),
+  `Smile`, `Sad`. 100 = the intended maximum. The baker refuses a shape that moves anything at or below the neck ring.
+- Cost: 11,044 triangles and 2.1 MB of mesh (Meshy heads: 6,380 and 0.9 MB), plus its own normal map (~5.3 MB on the GPU).
+  Frame cost about that of a still head (40 on screen, in the editor: within the noise); `NpcFace` ~1 µs, no allocation.
+- **Before converting more heads:** (1) share one normal map: it is flat except for the kept neck's texels. The other heads
+  use the base hero's, which doesn't fit the new UVs. (2) `base_config` must be a *meshy* config. `WardenMeshy`, `TentMateMeshy` and
+  `StorekeeperMeshy` have one; the ten portrait heads in use (Cook, Blacksmith, Brann, Harl, DockGuard, GuardLeft, GuardRight,
+  WarehouseGuard, Bandit, Tob) need a Meshy head first (30 credits each), or the script taught to use a shipped head as
+  its surface (untested).
+- Decision: **go** (Valentin, 2026-12-17). The other heads are not converted yet.
+- **The jaw:** MakeHuman's jaw edge sits higher than ours and reads as a mask over the face. `fit.jaw` relaxes that zone
+  and projects it back on today's head; check the three-quarter view first.
+- **Imported corner normals are in the object's axes** (the FBX rotation): use `world_normals()` when comparing with the neck.
+- Beard and lips are painted from the closed mouth; the mouth interior has UVs of its own: no smearing at full opening.
 
 ## NPC skin tones (spec-npc-skin-tones)
 

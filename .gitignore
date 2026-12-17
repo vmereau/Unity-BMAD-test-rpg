@@ -73,3 +73,6 @@ __pycache__/
 # Playtest voice notes (F8 in game, PlaytestNoteRecorder) — triaged into docs/Playtest/
 /PlaytestSessions
 /Tools/Playtest/.venv
+
+# Rhubarb Lip Sync executable (lip sync data, Tools/Audio/Make Lip Sync Data); see Assets/_Game/Scripts/Audio/CLAUDE.md
+/Tools/Voices/rhubarb/

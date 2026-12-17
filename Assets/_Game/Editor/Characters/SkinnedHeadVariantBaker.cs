@@ -20,6 +20,8 @@ namespace Game.Editor.Characters
     /// with the variant texture and its skin mask <c>T_SkinMask_Head_&lt;Name&gt;.png</c>, spec-npc-faces-second-batch) and
     /// <c>Data/Characters/Heads/HeadAppearance_&lt;Name&gt;.asset</c>. A failed save restores or deletes every output
     /// already written.
+    /// A head whose FBX holds blend shapes (<c>Tools/Blender/make_talking_head.py</c>) keeps them, refused if one touches the
+    /// neck ring, and uses its own <c>T_Head_&lt;Name&gt;_Normal.png</c> (its UVs are not the base hero's).
     /// </summary>
     public static class SkinnedHeadVariantBaker
     {
@@ -34,6 +36,7 @@ namespace Game.Editor.Characters
         private const string BASE_MATERIAL = MODELS + "test base hero/M_TestBaseHero.mat";
         // Canonical neck interface (Humanoids/CLAUDE.md): exposed skin seam, hidden stump bottom, neck-UV check top, radius.
         private const float SEAM = 1.585f;
+        private const float SEAM_TOLERANCE = .0001f;
         private const float STUMP_BOTTOM = 1.48f;
         private const float NECK_UV_TOP = 1.62f;
         private const float NECK_RADIUS = .17f;
@@ -43,6 +46,7 @@ namespace Game.Editor.Characters
             public string Name, Folder;
             public Mesh Mesh;
             public Texture2D Texture;
+            public Texture2D Normal; // null = the base hero's normal map (heads on the base hero's UVs)
             public Texture2D Mask; // null = legacy head without a mask: keeps its own skin when toned
         }
 
@@ -53,7 +57,17 @@ namespace Game.Editor.Characters
             catch (Exception exception) { GameLog.Error(TAG, exception.ToString()); }
         }
 
-        public static string BakeAll()
+        public static string BakeAll() => Bake(null);
+
+        /// <summary>Bakes one head folder and leaves every other head's files alone.</summary>
+        public static string BakeOne(string headName)
+        {
+            if (string.IsNullOrEmpty(headName) || !AssetDatabase.IsValidFolder($"{HEADS}/{headName}"))
+                throw new ArgumentException($"No head folder '{headName}' in {HEADS}.");
+            return Bake(headName);
+        }
+
+        private static string Bake(string only)
         {
             if (!AssetDatabase.IsValidFolder(HEADS)) throw new InvalidOperationException($"No head folder at {HEADS}.");
             var target = AssetDatabase.LoadAssetAtPath<GameObject>(TARGET)?.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -77,6 +91,7 @@ namespace Game.Editor.Characters
                 foreach (string folder in AssetDatabase.GetSubFolders(HEADS))
                 {
                     string name = Path.GetFileName(folder);
+                    if (only != null && name != only) continue;
                     string fbx = $"{folder}/Head_{name}.fbx";
                     if (AssetDatabase.LoadMainAssetAtPath(fbx) == null)
                     {
@@ -89,18 +104,22 @@ namespace Game.Editor.Characters
                     string maskPath = $"{folder}/T_SkinMask_Head_{name}.png";
                     var mask = ConfigureMask(maskPath);
                     if (mask == null) GameLog.Warn(TAG, $"{name}: no {maskPath} - its material gets no skin mask (not toneable)");
+                    var normal = ConfigureNormalMap($"{folder}/T_Head_{name}_Normal.png");
                     ConfigureModel(fbx);
                     var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
                     var source = model != null ? model.GetComponentInChildren<SkinnedMeshRenderer>() : null;
                     if (source == null) throw new InvalidOperationException($"{name}: {fbx} has no SkinnedMeshRenderer.");
-                    var mesh = SkinnedMeshBaker.Bake(source, target, null, $"Head_{name}_baked", out string error);
+                    var mesh = SkinnedMeshBaker.Bake(source, target, null, $"Head_{name}_baked", out string error, keepShapes: true);
                     if (mesh == null) throw new InvalidOperationException($"{name}: {error}");
-                    heads.Add(new Head { Name = name, Folder = folder, Mesh = mesh, Texture = texture, Mask = mask });
+                    heads.Add(new Head { Name = name, Folder = folder, Mesh = mesh, Texture = texture, Normal = normal, Mask = mask });
                     SkinnedNeckBaker.RepairNeckUV(mesh, STUMP_BOTTOM, SEAM - .0001f, NECK_RADIUS);
                     SkinnedNeckBaker.AlignSeamTangents(mesh, body, SEAM);
                     Require(name, SkinnedNeckValidator.ValidateExactJoin(mesh, names, body, names, SEAM));
                     Require(name, SkinnedNeckValidator.ValidateNeckUV(mesh, STUMP_BOTTOM, NECK_UV_TOP, NECK_RADIUS));
                     Require(name, SkinnedNeckValidator.ValidateBindSpace(mesh, names, target.sharedMesh, names));
+                    var touching = BlendShapeBaker.ShapesBelow(mesh, SEAM + SEAM_TOLERANCE);
+                    if (touching.Count > 0)
+                        throw new InvalidOperationException($"{name}: shapes move the neck ring: {string.Join(", ", touching)}.");
                 }
                 if (heads.Count == 0) return "No head variants found.";
                 Save(heads, baseMaterial);
@@ -135,8 +154,32 @@ namespace Game.Editor.Characters
             Set(importer.materialImportMode, ModelImporterMaterialImportMode.None, v => importer.materialImportMode = v);
             Set(importer.importCameras, false, v => importer.importCameras = v);
             Set(importer.importLights, false, v => importer.importLights = v);
-            Set(importer.importBlendShapes, false, v => importer.importBlendShapes = v);
+            bool shapes = HasBlendShapes(path);
+            Set(importer.importBlendShapes, shapes, v => importer.importBlendShapes = v);
+            // Computed by BlendShapeBaker on the baked mesh instead.
+            if (shapes) Set(importer.importBlendShapeNormals, ModelImporterNormals.None, v => importer.importBlendShapeNormals = v);
             if (dirty) importer.SaveAndReimport();
+        }
+
+        // Read from the file, not from the imported mesh: once the importer drops the shapes the mesh can't tell any more.
+        private static bool HasBlendShapes(string path)
+        {
+            return System.Text.Encoding.ASCII.GetString(File.ReadAllBytes(path)).Contains("BlendShapeChannel");
+        }
+
+        /// <summary>The head's own normal map, imported as one. Returns null when absent.</summary>
+        private static Texture2D ConfigureNormalMap(string path)
+        {
+            if (!File.Exists(path)) return null;
+            if (AssetImporter.GetAtPath(path) == null) AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            if (!(AssetImporter.GetAtPath(path) is TextureImporter importer))
+                throw new InvalidOperationException($"{path} exists but is not imported as a texture.");
+            if (importer.textureType != TextureImporterType.NormalMap)
+            {
+                importer.textureType = TextureImporterType.NormalMap;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
         /// <summary>
@@ -191,7 +234,7 @@ namespace Game.Editor.Characters
                     var saved = SkinnedMeshBaker.SaveMesh(head.Mesh, meshPath);
                     head.Mesh = null; // SaveMesh transfers ownership or destroys the temporary
                     heads[i] = head;
-                    var material = BuildMaterial(materialPath, head.Texture, head.Mask, baseMaterial);
+                    var material = BuildMaterial(materialPath, head, baseMaterial);
                     BuildAppearance(appearancePath, saved, material);
                 }
                 AssetDatabase.SaveAssets();
@@ -240,7 +283,7 @@ namespace Game.Editor.Characters
             EditorUtility.SetDirty(current);
         }
 
-        private static Material BuildMaterial(string path, Texture2D texture, Texture2D mask, Material baseMaterial)
+        private static Material BuildMaterial(string path, Head head, Material baseMaterial)
         {
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
@@ -253,12 +296,13 @@ namespace Game.Editor.Characters
                 material.shader = baseMaterial.shader; // CopyPropertiesFromMaterial keeps the old shader
                 material.CopyPropertiesFromMaterial(baseMaterial);
             }
-            if (material.HasProperty("_BaseMap")) material.SetTexture("_BaseMap", texture);
-            if (material.HasProperty("_MainTex")) material.SetTexture("_MainTex", texture);
+            if (material.HasProperty("_BaseMap")) material.SetTexture("_BaseMap", head.Texture);
+            if (material.HasProperty("_MainTex")) material.SetTexture("_MainTex", head.Texture);
+            if (head.Normal != null && material.HasProperty("_BumpMap")) material.SetTexture("_BumpMap", head.Normal);
             // Never the base hero's mask (copied above): it matches the base hair, not the variant's repainted hair / beard.
             // The variant's own mask, or none. _SkinRefLuminance stays the base hero's, so the tone transform is
             // identical on both sides of the neck seam (spec-npc-faces-second-batch).
-            if (material.HasProperty("_SkinMask")) material.SetTexture("_SkinMask", mask);
+            if (material.HasProperty("_SkinMask")) material.SetTexture("_SkinMask", head.Mask);
             if (material.HasProperty("_SkinToneStrength")) material.SetFloat("_SkinToneStrength", 0f);
             EditorUtility.SetDirty(material);
             return material;

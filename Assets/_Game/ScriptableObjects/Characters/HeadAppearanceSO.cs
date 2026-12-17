@@ -16,8 +16,12 @@ namespace Game.NPC
         [Tooltip("Skin material for this head (M_Head_<Name>). Empty = keep the renderer's material.")]
         [SerializeField] private Material _material;
 
+        [Tooltip("How this head's face moves. Only for heads with blend shapes; empty = a still face.")]
+        [SerializeField] private Game.Core.FaceAnimationConfigSO _face;
+
         public Mesh Mesh => _mesh;
         public Material Material => _material;
+        public Game.Core.FaceAnimationConfigSO Face => _face;
 
 #if UNITY_EDITOR
         /// <summary>Editor-only setter used by the head baker.</summary>

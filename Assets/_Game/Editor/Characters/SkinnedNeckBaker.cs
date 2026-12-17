@@ -130,7 +130,6 @@ namespace Game.Editor.Characters
             if (float.IsNaN(minY) || float.IsInfinity(minY) || float.IsNaN(maxY) || float.IsInfinity(maxY) ||
                 float.IsNaN(radius) || float.IsInfinity(radius) || minY >= maxY || radius <= 0)
                 throw new ArgumentException("Provide finite ordered heights and a positive radius.");
-            if (mesh.blendShapeCount != 0) throw new NotSupportedException("UV repair requires a generated mesh without blend shapes.");
             int originalCount = mesh.vertexCount;
             var vertices = new List<Vector3>(mesh.vertices);
             var normals = new List<Vector3>(mesh.normals);
@@ -157,6 +156,7 @@ namespace Game.Editor.Characters
                 for (int j = 0; j < counts[i]; j++) newWeights.Add(allWeights[cursor++]);
             }
             var indices = new int[mesh.subMeshCount][];
+            var copiedFrom = new List<int>(); // source of each added vertex, for the blend shapes
             int repaired = 0;
             for (int submesh = 0; submesh < mesh.subMeshCount; submesh++)
             {
@@ -179,6 +179,7 @@ namespace Game.Editor.Characters
                     foreach (int source in new[] { a, b, c })
                     {
                         vertices.Add(vertices[source]);
+                        copiedFrom.Add(source);
                         normals.Add(normals[source]);
                         if (colors.Count > 0) colors.Add(colors[source]);
                         foreach (var channel in channels) if (channel.Count > 0) channel.Add(channel[source]);
@@ -197,6 +198,7 @@ namespace Game.Editor.Characters
                 }
             }
             if (repaired == 0) return 0;
+            var shapes = BlendShapeBaker.Detach(mesh);
             if (vertices.Count > 65535) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
             mesh.subMeshCount = indices.Length;
             mesh.SetVertices(vertices);
@@ -218,6 +220,7 @@ namespace Game.Editor.Characters
                 Array.Copy(oldTangents, tangents, originalCount);
                 mesh.tangents = tangents;
             }
+            BlendShapeBaker.Attach(mesh, shapes, copiedFrom);
             return repaired;
         }
 

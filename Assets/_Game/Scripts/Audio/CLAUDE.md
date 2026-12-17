@@ -61,6 +61,18 @@ speaker every frame) and raises `OnSpeechBubbleRequested` on the same frame. It 
 - "Subtitles" / "Show barks" hide text only: voices follow the Voices volume. Voices pause at `timeScale` 0.
 - **Add clips:** `Tools/Audio/NPC Voices` (below), never by hand.
 
+### Lip sync (spec-npc-talking-head-prototype)
+
+- `NpcVoicePlayer` publishes each clip it starts in `Game.Core.SpeechPlayback` (static: speaker → clip, mouth track, playback
+  time) and removes it wherever it stops the source. Faces poll it: `Play` and `ReleaseSource` are the only two
+  places that may start / stop a voice source.
+- `VoiceClip.mouth` (`MouthTrack`, ~70 bytes a clip) holds the mouth positions **of that take**: a new recording starts empty,
+  so run `Tools/Audio/Make Lip Sync Data` on the voice asset again (only fills the empty ones). Without it the lips stay
+  closed (one warning per clip), and `TalkingHeadTests` fails for NPCs with a talking head.
+- `LipSyncBaker` runs Rhubarb Lip Sync (MIT) with the recorded words, several clips at a time (90 clips ≈ 1 min). It is
+  not in git: unzip the 1.14.0 Windows release (github.com/DanielSWolf/rhubarb-lip-sync) so that
+  `Tools/Voices/rhubarb/rhubarb.exe` exists, with its `res/` folder.
+
 ### Voice clip tools (spec-voice-clip-tools, `Editor/Audio/Voices/`)
 
 Recording workflow and folders: `Art/Sounds/CLAUDE.md` → *NPC voices*.

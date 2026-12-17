@@ -72,6 +72,8 @@ namespace Game.Audio
         public AudioClip clip;
         [Tooltip("Exactly what the clip says. A line whose words differ from it no longer plays this clip.")]
         [TextArea] public string recordedText;
+        [Tooltip("Lip sync of this take (Tools/Audio/Make Lip Sync Data). Empty = lips stay closed. A new take starts empty.")]
+        public MouthTrack mouth = new();
         public VoiceRecording recording = new();
     }
 
@@ -94,7 +96,15 @@ namespace Game.Audio
         /// <summary>The clip of <paramref name="line"/>, usable only when the status is <see cref="VoiceClipStatus.Found"/>.</summary>
         public VoiceClipStatus Find(in SpokenLine line, out AudioClip clip)
         {
-            clip = null;
+            VoiceClipStatus status = FindTake(line, out VoiceClip take);
+            clip = take?.clip;
+            return status;
+        }
+
+        /// <summary>The take of <paramref name="line"/>, null unless the status is <see cref="VoiceClipStatus.Found"/>.</summary>
+        public VoiceClipStatus FindTake(in SpokenLine line, out VoiceClip take)
+        {
+            take = null;
             if (!line.IsVoiced || _clips == null) return VoiceClipStatus.Missing;
             VoiceClipStatus status = VoiceClipStatus.Missing;
             foreach (VoiceClip entry in _clips)
@@ -102,7 +112,7 @@ namespace Game.Audio
                 if (entry == null || entry.clip == null || entry.source != line.Source || entry.lineId != line.Id) continue;
                 if (SpokenTextRules.SameWords(entry.recordedText, line.Text))
                 {
-                    clip = entry.clip;
+                    take = entry;
                     return VoiceClipStatus.Found;
                 }
                 status = VoiceClipStatus.Outdated; // keep looking: a newer take may follow

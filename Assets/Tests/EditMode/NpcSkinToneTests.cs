@@ -251,7 +251,7 @@ public class NpcSkinToneTests
             Assert.AreEqual(baseRef, head.GetFloat("_SkinRefLuminance"), 1e-6f, $"{head.name}: base ref luminance (same tone transform at the neck)");
             Assert.AreEqual(0f, head.GetFloat("_SkinToneStrength"), 1e-6f, $"{head.name}: untoned by default");
         }
-        Assert.AreEqual(18, heads, "shipped head materials (14 painted / portrait + 4 Meshy: spec-npc-meshy-heads)");
+        Assert.AreEqual(19, heads, "shipped head materials (14 painted / portrait + 4 Meshy: spec-npc-meshy-heads + 1 talking: spec-npc-talking-head-prototype)");
     }
 
     [Test]

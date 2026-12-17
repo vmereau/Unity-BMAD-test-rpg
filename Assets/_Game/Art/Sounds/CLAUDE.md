@@ -40,6 +40,8 @@
   a take can't be generated again, and importing the same folder again gives the same clips and keeps what was accepted.
 - An import never replaces a newer take, or a Paid clip that still plays by a Free one: the result names those lines. A
   recording once imported as Free is refused as Paid, unless you tick that Free was a mistake.
+- An import clears the lip sync of the lines it stores (the result says so). For a voice used by a talking head, run
+  `Tools/Audio/Make Lip Sync Data` afterwards (`Scripts/Audio/CLAUDE.md` → Lip sync).
 - Loudness targets per delivery are in `VoiceCutter.TargetLoudness`; after changing one, import the recordings again (any order).
 - A clip whose line was deleted (*Orphan*) or is no longer asked of this voice (*Extra*) still blocks a release while it is
   Free: **Remove** at the end of the window's list.

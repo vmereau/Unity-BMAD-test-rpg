@@ -122,6 +122,8 @@ nothing changes in the game.
    (`safety_checks: false`.) Wait for the file.
 6. Lines not recognised: they are often in the recording all the same (see `Scripts/Audio/CLAUDE.md`, `recognise.py`). Look
    before proposing to record them again, and ask before paying for it.
+7. Only if an NPC of this voice has a talking head (`HeadAppearanceSO` with a `_face`): `LipSyncBaker.Bake(v)` (about 1 minute
+   for 90 clips). An import clears the lip sync of the lines it stores.
 
 ## Step 7 — Link and check
 

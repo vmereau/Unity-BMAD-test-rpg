@@ -50,6 +50,8 @@ namespace Game.Editor.Audio
             public string Problem;
             /// <summary>Imported, but the line's text has changed since the script.</summary>
             public bool TextChanged;
+            /// <summary>It replaced a take that had lip sync data, which belongs to that take.</summary>
+            public bool LipSyncCleared;
         }
 
         /// <summary>
@@ -241,6 +243,7 @@ namespace Game.Editor.Audio
                         string path = ClipPath(voice, folder, source, take.Entry);
                         WriteClip(path, take.Cut.Samples, rate);
                         clip.clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                        take.LipSyncCleared = old?.mouth != null && !old.mouth.IsEmpty;
                         voice.SetClip(clip);
                     }
                     catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -352,6 +355,8 @@ namespace Game.Editor.Audio
                 text.AppendLine($"Review: \"{take.Entry.text}\" ({take.Review})");
             foreach (Take take in takes.Where(t => t.Problem == null && t.TextChanged))
                 text.AppendLine($"Text changed since the script, won't play: \"{take.Entry.text}\"");
+            int cleared = takes.Count(t => t.Problem == null && t.LipSyncCleared);
+            if (cleared > 0) text.AppendLine($"Lip sync cleared on {cleared} lines: run Tools/Audio/Make Lip Sync Data on this voice.");
             foreach (Vector2 sound in unused)
                 text.AppendLine($"Sound in no line, left out: {sound.x:F1}–{sound.y:F1} s");
             return text.ToString().TrimEnd();

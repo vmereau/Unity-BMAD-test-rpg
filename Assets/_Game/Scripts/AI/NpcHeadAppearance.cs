@@ -44,6 +44,13 @@ namespace Game.AI
             }
             _headRenderer.sharedMesh = head.Mesh;
             if (head.Material != null) _headRenderer.sharedMaterial = head.Material;
+            // A still head costs nothing: the face component only exists on heads that can move.
+            if (head.Face != null && head.Mesh.blendShapeCount > 0)
+            {
+                if (!TryGetComponent(out NpcFace face)) face = gameObject.AddComponent<NpcFace>();
+                face.Setup(head.Face, _headRenderer);
+            }
+            else if (TryGetComponent(out NpcFace previous)) previous.enabled = false;
             return true;
         }
 
