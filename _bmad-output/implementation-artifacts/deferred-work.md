@@ -2725,3 +2725,12 @@ pause, build in movable pieces, ground, pause. World (x, z).
 - LMB and Q pressed in the same input update while an attack blends out with its recovery open: `TryAttack` spends the
   attack's stamina and sets `Attack_1`, then `TryKick` passes its gate (`IsAttackBlendingOut`), cancels it and spends the
   kick's — both costs paid, only the kick plays. Rare (same frame); fix by refusing Q when `TryAttack` ran this frame.
+
+## Deferred from: spec-hud-kick-cooldown-icon (2026-12-18 review)
+
+- **The kick slot shows only the cooldown:** with the cooldown over but too little stamina (< `kickStaminaCost`) or a state
+  that refuses Q (`CanAttack` false: swimming, airborne, blocking, dodging), the glyph still reads ready. A "blocked" tint
+  needs a refusal query on `PlayerCombat` (a `CanKick` / refusal reason) — kick session's file.
+- **Docked vitals sit 24 px right of centre once an ability slot shows:** `DockedVitalsX` centres the 340 px bars under the
+  paper doll; with the kick slot the group is 388 px and its right edge reaches x 1862 (margin 1860). Centre on the full
+  width when a second ability slot lands.

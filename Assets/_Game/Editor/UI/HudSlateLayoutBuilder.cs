@@ -1,4 +1,5 @@
 using System;
+using Game.Combat;
 using Game.Player;
 using Game.UI;
 using TMPro;
@@ -34,6 +35,8 @@ namespace Game.Editor
         private const string PlayerPrefab = "Assets/_Game/Prefabs/Player/Player.prefab";
         private const string EntityPrefab = "Assets/_Game/Prefabs/Entities/Entity_base.prefab";
         public const string ShadowMaterial = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold SDF Shadow.mat";
+        public const string KickGlyph = "Assets/_Game/Art/UI/Sprites/UI_AbilityKick.png";
+        public const string KickSlotName = "KickCooldown";
 
         // Layout at 1920×1080 (mockup build_directions.py B_CSS HUD, build_b_compare2.py).
         private const float Margin = 60f;
@@ -41,6 +44,8 @@ namespace Game.Editor
         private const float VitalsW = 340f, VitalsTop = 912f, VitalsH = 113f;
         private const float StatusTop = 0f, StatusH = 64f, HpTop = 72f, StaTop = 90f, BarH = 14f, XpTop = 108f, XpH = 5f;
         private const float IconCell = 64f, IconWell = 40f;
+        // Ability cooldown slots (spec-hud-kick-cooldown-icon): 40 px wells right of the bars, from the HP row's top.
+        public const float AbilityWell = 40f, AbilityGap = 8f, AbilityStep = AbilityWell + 6f, AbilityGlyphInset = 5f;
         // Quick bar: 6 wells of 60, gap 6, right edge at 1860, top at 976.
         public const float SlotSize = 60f, SlotGap = 6f, QuickBarTop = 976f;
         private const float QuickBarW = 6f * SlotSize + 5f * SlotGap; // 390
@@ -63,6 +68,8 @@ namespace Game.Editor
             _frame = AssetDatabase.LoadAssetAtPath<Sprite>(B.FrameSprite);
             if (_heading == null || _body == null || _well == null || _frame == null)
                 return "ERROR: heading / body font or UI_SlateWell / UI_OutlineFrame sprite missing (run Tools/UI/Build Slate Inventory first)";
+            var kickGlyph = EnsureGlyphSprite(KickGlyph);
+            if (kickGlyph == null) return "ERROR: " + KickGlyph + " not found (run Tools/UI/make_ability_glyphs.py)";
             foreach (var path in new[] { CanvasPrefab, HealthBarPrefab, StaminaBarPrefab, XpBarPrefab, StatusIconPrefab, ActionBarPrefab,
                                          ActionSlotPrefab, PromptPrefab, CardPrefab, SubtitlePrefab, BannerPrefab, InventoryPrefab,
                                          PlayerPrefab, EntityPrefab })
@@ -85,7 +92,7 @@ namespace Game.Editor
             B.EditPrefab(InventoryPrefab, null, root => BuildVitalsDockPoint(root));
 
             string error = null;
-            B.EditPrefab(CanvasPrefab, null, root => error = BuildCanvas(root));
+            B.EditPrefab(CanvasPrefab, null, root => error = BuildCanvas(root, kickGlyph));
             if (error != null) return "ERROR: " + error;
 
             B.EditPrefab(PlayerPrefab, null, root =>
@@ -96,6 +103,7 @@ namespace Game.Editor
                 var so = new SerializedObject(bark);
                 B.Ref(so, "_playerState", state);
                 so.ApplyModifiedPropertiesWithoutUndo();
+                error = WireKickSource(root);
             });
             if (error != null) return "ERROR: " + error;
 
@@ -104,7 +112,7 @@ namespace Game.Editor
 
             AssetDatabase.SaveAssets();
             return "Slate HUD built: vitals, quick bar, prompt, toast cards, bark subtitles, banner, clock, pickpocket meter, " +
-                   "witness eye, inventory vitals dock, EntityUI.";
+                   "witness eye, kick cooldown slot, inventory vitals dock, EntityUI.";
         }
 
         // ── Shared bits ─────────────────────────────────────────────────────────
@@ -518,7 +526,7 @@ namespace Game.Editor
 
         // ── UICanvas ────────────────────────────────────────────────────────────
 
-        private static string BuildCanvas(GameObject root)
+        private static string BuildCanvas(GameObject root, Sprite kickGlyph)
         {
             var game = root.transform.Find("Game") as RectTransform;
             if (game == null) return "UICanvas/Game not found";
@@ -555,6 +563,7 @@ namespace Game.Editor
             SkinBar(health.gameObject, UiSlate.HealthFill, UiSlate.HealthPending, BarH);
             SkinBar(stamina.gameObject, UiSlate.StaminaFill, null, BarH);
             SkinBar(xp.gameObject, UiSlate.Bone, null, XpH);
+            BuildAbilitySlot(vitals, KickSlotName, kickGlyph, 0);
             var statusLayout = status.GetComponent<HorizontalLayoutGroup>();
             if (statusLayout != null)
             {
@@ -695,6 +704,121 @@ namespace Game.Editor
             foreach (var screen in root.GetComponentsInChildren<NPCTradeUI>(true)) B.Get<PauseWhileOpen>(screen);
             foreach (var screen in root.GetComponentsInChildren<GiveItemUI>(true)) B.Get<PauseWhileOpen>(screen);
             foreach (var screen in root.GetComponentsInChildren<CookingUI>(true)) B.Get<PauseWhileOpen>(screen);
+        }
+
+        // ── Ability cooldown slots ──────────────────────────────────────────────
+
+        /// <summary>
+        /// One ability cooldown slot (spec-hud-kick-cooldown-icon) in <c>Vitals</c>, right of the bars: a 40 px bone-edged
+        /// well, the glyph dim underneath, a radial copy that refills (bone when ready), the whole seconds in the middle.
+        /// A child of Vitals so it scales, docks and hides with it; its own canvas carries the Vitals switch. Slot
+        /// <paramref name="index"/> 0 is the first right of the bars, the next ones follow.
+        /// </summary>
+        private static AbilityCooldownSlotUI BuildAbilitySlot(RectTransform vitals, string name, Sprite glyph, int index)
+        {
+            var rt = B.Child(vitals, name);
+            B.TopLeft(rt, new Vector2(VitalsW + AbilityGap + index * AbilityStep, HpTop), new Vector2(AbilityWell, AbilityWell));
+            Well(rt, UiSlate.Bone, 1.33f).raycastTarget = false;
+            var group = B.Get<CanvasGroup>(rt);
+            group.alpha = 0f; // hidden until the ability is learned (the slot fades it)
+            group.blocksRaycasts = false;
+            group.interactable = false;
+
+            var baseGlyph = B.Child(rt, "Glyph");
+            B.Stretch(baseGlyph, AbilityGlyphInset);
+            var baseImage = GlyphImage(baseGlyph, glyph, UiSlate.WithAlpha(UiSlate.TextSecond, 0.3f));
+            baseImage.type = Image.Type.Simple;
+
+            var fill = B.Child(rt, "Fill");
+            B.Stretch(fill, AbilityGlyphInset);
+            var fillImage = GlyphImage(fill, glyph, UiSlate.Bone);
+            fillImage.type = Image.Type.Filled;
+            fillImage.fillMethod = Image.FillMethod.Radial360;
+            fillImage.fillOrigin = (int)Image.Origin360.Top;
+            fillImage.fillClockwise = true;
+            fillImage.fillAmount = 1f;
+
+            var label = B.Child(rt, "Seconds");
+            B.Stretch(label, 0f);
+            var text = Body(label, 22f, UiSlate.Bone, TextAlignmentOptions.Center, false, FontStyles.Bold);
+            text.text = string.Empty;
+            label.SetAsLastSibling();
+
+            SetHudToggle(rt, HudElement.Vitals, raycaster: false);
+
+            var slot = B.Get<AbilityCooldownSlotUI>(rt);
+            var so = new SerializedObject(slot);
+            B.Ref(so, "_group", group);
+            B.Ref(so, "_fillGlyph", fillImage);
+            B.Ref(so, "_label", text);
+            so.FindProperty("_readyColor").colorValue = UiSlate.Bone;
+            so.FindProperty("_coolingColor").colorValue = UiSlate.WithAlpha(UiSlate.TextSecond, 0.6f);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return slot;
+        }
+
+        private static Image GlyphImage(RectTransform rt, Sprite glyph, Color color)
+        {
+            var image = B.Get<Image>(rt);
+            image.sprite = glyph;
+            image.preserveAspect = true;
+            image.color = color;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        /// <summary>Imports a white-on-transparent glyph PNG as a sprite (no mipmaps, Clamp, bilinear) and returns it.</summary>
+        private static Sprite EnsureGlyphSprite(string path)
+        {
+            if (AssetImporter.GetAtPath(path) == null && System.IO.File.Exists(path))
+                AssetDatabase.ImportAsset(path); // written by the script, not imported yet
+            if (AssetImporter.GetAtPath(path) is not TextureImporter ti) return null;
+            bool dirty = ti.textureType != TextureImporterType.Sprite || ti.spriteImportMode != SpriteImportMode.Single ||
+                         ti.mipmapEnabled || ti.wrapMode != TextureWrapMode.Clamp || !ti.alphaIsTransparency ||
+                         ti.maxTextureSize != 256 || ti.filterMode != FilterMode.Bilinear;
+            if (dirty)
+            {
+                ti.textureType = TextureImporterType.Sprite;
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.mipmapEnabled = false;
+                ti.wrapMode = TextureWrapMode.Clamp;
+                ti.alphaIsTransparency = true;
+                ti.maxTextureSize = 256;
+                ti.filterMode = FilterMode.Bilinear;
+                ti.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        /// <summary>
+        /// <see cref="KickCooldownSource"/> beside <see cref="PlayerCombat"/> on <c>Player.prefab</c>, and the kick slot's
+        /// <c>_source</c> (an override on the nested UICanvas). The source reads the same <c>CombatConfigSO</c> as
+        /// <see cref="PlayerCombat"/>, so the refill's duration is the cooldown the kick counts.
+        /// </summary>
+        private static string WireKickSource(GameObject root)
+        {
+            var combat = root.GetComponentInChildren<PlayerCombat>(true);
+            if (combat == null) return "Player.prefab: PlayerCombat not found";
+            var config = new SerializedObject(combat).FindProperty("_config").objectReferenceValue as CombatConfigSO;
+            if (config == null) return "Player.prefab: PlayerCombat._config not set";
+            var skills = root.GetComponentInChildren<Game.Progression.PlayerSkills>(true);
+            if (skills == null) return "Player.prefab: PlayerSkills not found";
+            AbilityCooldownSlotUI slot = null;
+            foreach (var s in root.GetComponentsInChildren<AbilityCooldownSlotUI>(true))
+                if (s.name == KickSlotName) slot = s;
+            if (slot == null) return "Player.prefab: Vitals/" + KickSlotName + " not found";
+
+            var source = B.Get<KickCooldownSource>(combat);
+            var so = new SerializedObject(source);
+            B.Ref(so, "_combat", combat);
+            B.Ref(so, "_skills", skills);
+            B.Ref(so, "_config", config);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var slotSo = new SerializedObject(slot);
+            B.Ref(slotSo, "_source", source);
+            slotSo.ApplyModifiedPropertiesWithoutUndo();
+            return null;
         }
 
         private static void Place(Transform t, RectTransform parent, float top, float height)

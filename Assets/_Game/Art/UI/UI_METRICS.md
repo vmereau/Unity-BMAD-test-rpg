@@ -14,7 +14,7 @@ and the toast stack drops its oldest cards when it outgrows its area (`Scripts/U
 
 | Screen | Element | Rect (x, y, w×h) | Notes |
 |--------|---------|------------------|-------|
-| HUD | Vitals | 60, 912, 340×113 | Slate & Bone 7A, bottom-left (spec-hud-slate-and-bone, `HudSlateLayoutBuilder`): status row 60,912 340×64 (cells 64, wells 40, icon 32, time 18 under, stack 18); HP 60,984 340×14; stamina 60,1002 340×14; XP 60,1020 340×5. Docked under the paper doll at 1474, bottom 1060 while the Inventory tab is open |
+| HUD | Vitals | 60, 912, 340×113 | Slate & Bone 7A, bottom-left (spec-hud-slate-and-bone, `HudSlateLayoutBuilder`): status row 60,912 340×64 (cells 64, wells 40, icon 32, time 18 under, stack 18); HP 60,984 340×14; stamina 60,1002 340×14; XP 60,1020 340×5; ability cooldown slots right of the bars from 408,984, wells 40, step 46 (kick first; seconds Body 22 bold). Docked under the paper doll at 1474, bottom 1060 while the Inventory tab is open |
 | HUD | Quick bar | 1470, 976, 390×60 | Bottom-right, 6 wells 60×60, gap 6, icon 48, bone key tab 18×18 (Barlow 16), stack count 18 bold |
 | HUD | Interaction prompt | above target, ~223×133 with the execute row | Slate 90 % card, padding 12/18/10/10, key wells 32 (Barlow 20), verb 20, name / reason 18 |
 | HUD | Clock | 1746, 24, 150×100 | Slate 85 %, 1 px bone edge, time Barlow 26 |

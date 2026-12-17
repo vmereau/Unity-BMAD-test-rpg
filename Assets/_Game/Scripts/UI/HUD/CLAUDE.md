@@ -12,12 +12,14 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 (`Tools/UI/Build Slate HUD`, idempotent — re-run it, never hand-edit the HUD prefabs; numbers in its constants and in
 `Art/UI/UI_METRICS.md`). It skins `HealthBar` / `StaminaBar` / `ExperienceBar` / `StatusEffectIcon` / `ActionBarSlot` /
 `ActionBar` / `InteractionPrompt` / `QuestProgressToast` / `SpeechBubble` / `QuestBanner`, lays out `UICanvas`, wires
-`InventoryUI` (vitals dock) and `Player.prefab` (`SpeechBubbleUI._playerState`), and restyles `EntityUI` on
+`InventoryUI` (vitals dock) and `Player.prefab` (`SpeechBubbleUI._playerState`, `KickCooldownSource` + the kick slot's
+`_source`), and restyles `EntityUI` on
 `Entity_base` (name Barlow 26 bone with the `BarlowCondensed-SemiBold SDF Shadow` material, HP bar as a well track).
 
 - **Vitals** = `Game/Vitals` (CanvasGroup + `HudDockUI`, 340×113 at 60 px from the bottom-left): `StatusEffectBar`
   (64 cells, wells 40) over HP 14 px / stamina 14 px / XP 5 px, flat `UiSlate` fills (`HealthFill`, `HealthPending`,
-  `StaminaFill`, XP bone) in `UI_SlateWell` tracks.
+  `StaminaFill`, XP bone) in `UI_SlateWell` tracks. **Ability cooldown slots** sit right of the bars inside the group
+  (`Vitals/KickCooldown`: 40 px well at local 348, 72; the next ability at +46), so they scale, dock and hide with it.
 - **Quick bar**: 6 wells 60×60, gap 6, bottom-right; bone key tab (Barlow 16 slate digit) top-left, stack count 18 bold
   bottom-right always; edge TextSecond, hover bone, equipped torch.
 - **Inventory tab** docks both `ActionBar` and `Vitals` (`HudDockUI`) and lets the feedback layers through: the quest
@@ -46,6 +48,7 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 | `HudElementToggle` | Options → Interface switch (`HudElementSettings`) on Vitals, ActionBar, NotificationContainer, InteractionPrompt, QuestBanner, StatusEffectBar, Clock: hides the element through **its own nested `Canvas.enabled`** (+ a `GraphicRaycaster` where it takes clicks), never `SetActive` and never the element's `CanvasGroup` (which its script fades). Focus names are a check in `EntityUI.Show`. Added by `HudSlateLayoutBuilder.SetHudToggle`. |
 | `NotificationToastUI` / `ToastRules` | Grouped toast cards (`UICanvas/Game/NotificationContainer`) for XP, level, unlock, reward, refusal and save messages, plus quest progress entries — see Notification toasts below |
 | `QuestProgressToastUI` | The one toast card (`QuestProgressToast.prefab`): heading / body / XP texts + `SetWarning` (danger heading), filled by `NotificationToastUI` |
+| `AbilityCooldownSlotUI` / `AbilityCooldownSource` / `AbilityCooldownRules` | Ability cooldown slot (spec-hud-kick-cooldown-icon), `Vitals/KickCooldown`: dim glyph + radial copy that refills clockwise (TextSecond 60 % while cooling, bone when ready) + whole seconds (Body 22 bold, `ceil`). Alpha 0 while the ability is not learned. **Polls** its `_source` in `LateUpdate` (continuous value, same exception as `AimSpreadUI`); writes the label only when the whole seconds change. Own Canvas + `HudElementToggle` on the **Vitals** switch, `CanvasGroup` it fades. `_source` = an `AbilityCooldownSource` subclass on the player (a `Player.prefab` override): `Combat/KickCooldownSource` (learned = `PlayerSkills.HasSkill(kickSkillId)`, remaining = `PlayerCombat.KickCooldownRemaining` on the attack clock, duration = `CombatConfigSO.kickCooldown`). **A new ability** = a source subclass + `HudSlateLayoutBuilder.BuildAbilitySlot(vitals, name, glyph, nextIndex)` + its wiring in the Player step + a glyph in `Tools/UI/make_ability_glyphs.py`. Pure rule tested by `AbilityCooldownTests` (with the builder wiring). |
 | `WitnessEyeUI` | Witness eye under the crosshair (spec-pickpocket-core): shown only while sneaking; open + torch when `PlayerWitnessSense.IsSeen`, shut + TextSecond 75 % otherwise. **Polls** the sense in `LateUpdate` (continuous state, same exception as `AimSpreadUI`); hidden while the cursor is unlocked. `_sense` is a `Player.prefab` override. |
 | `PickpocketMeterUI` | Pickpocket reach meter in the quest-toast look — see Pickpocket meter below |
 | `QuestBannerUI` / `QuestBannerRules` | Centred quest started / completed / failed banner (`UICanvas/Game/QuestBanner`) with a sound per kind — see Quest banner below |

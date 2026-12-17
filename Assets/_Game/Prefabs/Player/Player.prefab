@@ -567,6 +567,7 @@ GameObject:
   - component: {fileID: 5957570088680874721}
   - component: {fileID: 6653586635552602641}
   - component: {fileID: 6329339934521678921}
+  - component: {fileID: 8288899860052205725}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -1646,6 +1647,21 @@ MonoBehaviour:
   _brain: {fileID: 7470410291233737237}
   _cameraTarget: {fileID: 5583596062054240376}
   _stateManager: {fileID: 212298241250081144}
+--- !u!114 &8288899860052205725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caa0ff00deeaf1941bce400e9717b74a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Combat.KickCooldownSource
+  _combat: {fileID: 8895864641979124537}
+  _skills: {fileID: 660869248586365014}
+  _config: {fileID: 11400000, guid: 86463aac9796a76438a3015ed78aacb8, type: 2}
 --- !u!1 &2908738489711061366
 GameObject:
   m_ObjectHideFlags: 0
@@ -3005,6 +3021,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2002552326585867850, guid: fecf1b9961f90f4438b2243f61aa9d18, type: 3}
+      propertyPath: _source
+      value: 
+      objectReference: {fileID: 8288899860052205725}
     - target: {fileID: 2200581305010058964, guid: fecf1b9961f90f4438b2243f61aa9d18, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
