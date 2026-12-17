@@ -118,6 +118,10 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
   lashed bark poles instead (`roof pole`), two per slope, parallel to the ridge.
 - **Weight.** A few kit props have no LOD and a film-size mesh: `SM_Jar_Var1_UV` and `SM_WoodWaterBucket_UV` are about
   95,000 triangles each (the `_UV` pack). Count a prop's triangles before placing it in numbers.
+- **Black rock.** `SM_Rock_06` (TheMessengerMountain) has a solid black colour texture, so it reads as a black column
+  anywhere. Use the Medieval Docks rocks (`SM_Large_Rock_D`, `SM_Rock_Large_A`, `SM_RockCliff_*`, `SM_Small_Rock_*`; the
+  small ones have no collider), or, where its shape must stay, `M_Camp_RockTall`: its own normal map with a stone
+  detail texture in the tone of the rocks round it. `SM_RockCliff_*` end in an overhang: put a low rock under a bare end.
 - **Scale.** Several props are oversized for a poor camp: crates are 1.05 m cubes (use 0.45–0.7), buckets 0.55, the
   chopping trunk 0.7. Check bounds before placing.
 - **Kit lights.** Some props bring an always-on light with a missing HDRP script (`SM_FireCamp_01b`, `PF_Firecamp01a`),

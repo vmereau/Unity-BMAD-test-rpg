@@ -1,0 +1,103 @@
+{
+ "_about": "The Area 1 east shore (spec-area-1-east-shore-rocks), read by Tools/World/Place Area 1 East Shore (EastShoreBuilder, EastShoreRules). World metres (x, z), heights are world y, angles are degrees. plot: nothing outside it has its ground changed. bank: the edge of the level ground as [x, z, run] points from the north-west to the south-east (the lake on the left); the ground falls from top at the edge to the water over run metres and goes on at that grade until it meets the old bed; both ends ease into the old ground over ease metres. shelf: the gravel shelf of the washing place, level inside half (x along the shore once turned by yaw), cut out of the bank at side degrees, its apron falling into the water at apron degrees down to apronTo (deep enough to swim). ramp: the way down, from the bank (top) to the shelf, level across half metres either side, 30 degrees at most. groups: the kit rocks (Medieval Docks), at = the middle of the mesh, top = the height of its highest point, tilt about x and z before the yaw. walls: invisible upright boxes that close the boss garden; none stands between Box_West and Box_East, where the boss's balcony deck over the rock closes it. plot: new ground eases out over its last 3 metres. The rocks and the ground are laid once (marker Environment/Rocks/EastBank/Layout_EastShore): a change here reaches the scene only if the marker, the groups and the new ground are taken back first.",
+ "version": 1,
+ "water": -2.0,
+ "plot": {"x": [56, 74], "z": [17, 38]},
+ "bank": {
+  "top": 0.5,
+  "ease": 1.6,
+  "line": [
+   [58.6, 35.4, 2.6],
+   [60.6, 34.0, 1.8],
+   [62.0, 32.6, 2.8],
+   [63.4, 30.8, 2.2],
+   [64.4, 28.9, 2.2],
+   [65.6, 27.2, 3.2],
+   [67.2, 25.5, 1.9],
+   [68.4, 24.4, 3.0],
+   [69.2, 22.8, 2.1],
+   [69.7, 20.2, 2.8]
+  ]
+ },
+ "shelf": {"centre": [65.2, 31.2], "half": [1.6, 1.35], "yaw": 54, "level": -1.5, "side": 55, "apron": 27, "apronTo": -3.4},
+ "ramp": {"from": [64.8, 24.2], "to": [65.0, 29.6], "half": 1.4, "top": 0.5, "side": 55},
+ "groups": [
+  {
+   "name": "Shore_North",
+   "rocks": [
+    {"prefab": "SM_Large_Rock_D", "at": [60.9, 35.4], "top": 0.7, "yaw": 200, "tilt": [0, 0], "scale": 0.75},
+    {"prefab": "SM_Small_Rock_E", "at": [59.0, 36.2], "top": -0.9, "yaw": 40, "tilt": [0, 0], "scale": 1.3},
+    {"prefab": "SM_Large_Rock_D", "at": [62.6, 34.4], "top": -0.6, "yaw": 75, "tilt": [0, 8], "scale": 0.55},
+    {"prefab": "SM_Small_Rock_D", "at": [58.6, 35.0], "top": 0.15, "yaw": 110, "tilt": [0, 0], "scale": 1.1}
+   ]
+  },
+  {
+   "name": "Shore_Shelf",
+   "rocks": [
+    {"prefab": "SM_Large_Rock_D", "at": [62.9, 32.2], "top": 0.95, "yaw": 320, "tilt": [0, 0], "scale": 0.6},
+    {"prefab": "SM_Small_Rock_B", "at": [64.0, 33.4], "top": -1.2, "yaw": 15, "tilt": [0, 0], "scale": 1.1},
+    {"prefab": "SM_Small_Rock_A", "at": [67.4, 31.8], "top": -1.6, "yaw": 250, "tilt": [0, 0], "scale": 1.4}
+   ]
+  },
+  {
+   "name": "Shore_Point",
+   "rocks": [
+    {"prefab": "SM_Rock_Large_A", "at": [68.9, 27.5], "top": 0.95, "yaw": 215, "tilt": [0, 0], "scale": 0.55},
+    {"prefab": "SM_Large_Rock_D", "at": [67.3, 28.9], "top": -0.7, "yaw": 160, "tilt": [6, 0], "scale": 0.55},
+    {"prefab": "SM_Small_Rock_E", "at": [70.6, 28.4], "top": -1.6, "yaw": 300, "tilt": [0, 0], "scale": 1.5},
+    {"prefab": "SM_Small_Rock_D", "at": [66.7, 26.0], "top": 0.95, "yaw": 60, "tilt": [0, 0], "scale": 1.0}
+   ]
+  },
+  {
+   "name": "Shore_South",
+   "rocks": [
+    {"prefab": "SM_Large_Rock_D", "at": [70.9, 23.8], "top": 0.9, "yaw": 110, "tilt": [0, -6], "scale": 0.85},
+    {"prefab": "SM_Large_Rock_D", "at": [71.6, 21.9], "top": -0.2, "yaw": 250, "tilt": [0, 0], "scale": 0.6},
+    {"prefab": "SM_Small_Rock_B", "at": [69.4, 23.6], "top": 0.75, "yaw": 190, "tilt": [0, 0], "scale": 0.9},
+    {"prefab": "SM_Small_Rock_A", "at": [73.0, 23.2], "top": -1.5, "yaw": 80, "tilt": [0, 0], "scale": 1.5}
+   ]
+  },
+  {
+   "name": "Garden_North",
+   "rocks": [
+    {"prefab": "SM_RockCliff_02", "at": [52.0, 17.1], "top": 4.35, "yaw": 92, "tilt": [0, 0], "scale": 0.9},
+    {"prefab": "SM_Large_Rock_D", "at": [55.7, 18.3], "top": 4.9, "yaw": 20, "tilt": [0, 0], "scale": 1.05},
+    {"prefab": "SM_RockCliff_01", "at": [60.0, 17.95], "top": 4.5, "yaw": 76, "tilt": [0, 0], "scale": 0.62},
+    {"prefab": "SM_Large_Rock_D", "at": [55.4, 18.4], "top": 2.2, "yaw": 130, "tilt": [0, 0], "scale": 0.6},
+    {"prefab": "SM_Large_Rock_D", "at": [63.0, 19.2], "top": 2.2, "yaw": 285, "tilt": [0, 0], "scale": 0.6}
+   ]
+  },
+  {
+   "name": "Garden_East",
+   "rocks": [
+    {"prefab": "SM_Large_Rock_D", "at": [63.6, 16.15], "top": 4.45, "yaw": 40, "tilt": [0, 0], "scale": 0.7},
+    {"prefab": "SM_RockCliff_02", "at": [65.2, 12.6], "top": 5.2, "yaw": -12, "tilt": [0, 0], "scale": 0.9},
+    {"prefab": "SM_Small_Rock_E", "at": [65.6, 16.1], "top": 1.5, "yaw": 200, "tilt": [0, 0], "scale": 1.2},
+    {"prefab": "SM_Large_Rock_D", "at": [64.1, 16.9], "top": 2.5, "yaw": 170, "tilt": [0, 0], "scale": 0.6},
+    {"prefab": "SM_Large_Rock_D", "at": [66.2, 10.9], "top": 3.0, "yaw": 60, "tilt": [0, 0], "scale": 0.8},
+    {"prefab": "SM_Small_Rock_D", "at": [67.1, 9.2], "top": 1.35, "yaw": 20, "tilt": [0, 0], "scale": 1.3}
+   ]
+  },
+  {
+   "name": "Garden_South",
+   "rocks": [
+    {"prefab": "SM_RockCliff_01", "at": [62.6, 9.4], "top": 4.9, "yaw": 40, "tilt": [0, 0], "scale": 0.85},
+    {"prefab": "SM_Large_Rock_D", "at": [58.9, 6.9], "top": 4.6, "yaw": 250, "tilt": [0, 0], "scale": 1.0},
+    {"prefab": "SM_Large_Rock_D", "at": [61.4, 6.6], "top": 2.4, "yaw": 100, "tilt": [0, 0], "scale": 0.7}
+   ]
+  }
+ ],
+ "walls": [
+  {"name": "Box_West", "from": [49.4, 15.2], "to": [49.4, 19.1], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "Box_East", "from": [54.65, 19.1], "to": [54.65, 17.0], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "North_1", "from": [54.6, 17.1], "to": [57.8, 17.3], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "North_2", "from": [57.7, 17.3], "to": [60.8, 17.9], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "North_3", "from": [60.7, 17.9], "to": [64.3, 17.8], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "North_4", "from": [64.2, 17.8], "to": [64.55, 16.4], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "East_1", "from": [64.5, 16.5], "to": [65.4, 14.2], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "East_2", "from": [65.4, 14.3], "to": [65.2, 11.6], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "South_1", "from": [65.2, 11.7], "to": [62.8, 9.2], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "South_2", "from": [62.9, 9.3], "to": [59.6, 7.2], "bottom": -2.0, "top": 9.0, "thickness": 0.3},
+  {"name": "South_3", "from": [59.7, 7.25], "to": [56.4, 7.3], "bottom": -2.0, "top": 9.0, "thickness": 0.3}
+ ]
+}

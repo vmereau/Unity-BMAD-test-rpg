@@ -39,6 +39,7 @@
 | `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
 | `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
+| `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks and garden walls of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
 Sites, river, lake, ford, roads and site features are read from `docs/World/Areas/area-001/layout.json`
@@ -688,6 +689,21 @@ These author hand-owned geometry once; they are not part of the run order.
   `Area1_Blockout/FortSideEntrance` on the world's origin and deletes `WorkshopYard/Hoists`, so it uses
   `GameObject.Find`. Rerunnable: an existing root and pieces moved by hand stay. Never saves, never bakes. Contract:
   `Prefabs/World/FortSideEntrance/CLAUDE.md`.
+
+- **`Tools/World/Place Area 1 East Shore`** (`EastShoreBuilder.Place`) edits the hand-owned `Environment/Rocks` by
+  design, so it uses `GameObject.Find`. The rocks and the bank's new heights are laid once, while
+  `EastBank/Layout_EastShore` is missing: after that a change to a rock, the bank, the shelf or the ramp in the plan
+  does not reach the scene. Move the rock by hand and write its new place in the plan. `GardenWalls` is
+  rebuilt when deleted as a whole (not one missing box). It refuses on a bad plan, a missing asset, uncaptured
+  heights, or rock groups standing without the marker; never saves, never bakes.
+  New ground must ease out before the plot's border (`PLOT_EASE`), or a sheer step stays in the lake bed.
+  Measure the ramp on the terrain, not in the plan: samples lie
+  about 1 m apart, and a plan of 24° came out at 37° where the shelf cut into the ramp. Tests: `EastShoreRulesTests`.
+- **A new stony zone takes clutter from the rest of the camp**: stones and pebbles already sit at their caps, so each
+  new one drops a cell piece elsewhere. The caps add up to 898 of the 900 `CampClutterRules.MAX_TOTAL` allows: raising
+  one means lowering another or the guard. Beside big rocks it also gets wall-foot straw and grass (a rock's collider
+  counts as a wall): delete those and capture. Rock-layer paint left from an old cliff stays through a repaint
+  (`CampGroundRules.Weights` keeps it): paint it over, then capture.
 
 Site facts for all of them: `Scenes/STARTING_TOWN.md` → Mafia buildings / Home yard art pass / Hut rollout.
 

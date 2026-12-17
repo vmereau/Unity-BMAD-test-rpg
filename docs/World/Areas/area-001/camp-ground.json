@@ -11,7 +11,8 @@
     { "id": "pit-west-bank", "min": [37, 10], "max": [46.5, 28], "ground": "grass", "edge": 2 },
     { "id": "east-court", "min": [8.5, 9.5], "max": [25, 26.5], "ground": "packed", "edge": 1.5 },
     { "id": "wretches-corner", "min": [-32, 30], "max": [-14, 51], "ground": "packed", "edge": 3 },
-    { "id": "fort-foot", "min": [8, -35], "max": [42, -19], "ground": "grass", "edge": 2 }
+    { "id": "fort-foot", "min": [8, -35], "max": [42, -19], "ground": "grass", "edge": 2 },
+    { "id": "east-shore", "min": [63.5, 24], "max": [73, 35.5], "ground": "stony", "edge": 4 }
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -88,7 +89,7 @@
     "version": 1,
     "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): small kit pieces scattered by Tools/World/Scatter Area 1 Camp Clutter. cells: expected pieces per 1 m cell (stony: times the Stony weight; rockFoot: at a camp rock or cliff foot; wallFoot: at a wall foot, times the Stony weight). recipes: pieces round an anchor. caps: most pieces per kind.",
     "seed": 7,
-    "caps": { "stone": 260, "pebble": 400, "rubble": 25, "chips": 30, "bark": 30, "straw": 40, "charcoal": 40, "ash": 30 },
+    "caps": { "stone": 310, "pebble": 455, "rubble": 20, "chips": 22, "bark": 28, "straw": 18, "charcoal": 22, "ash": 23 },
     "cells": {
       "stony": { "stone": 0.6, "pebble": 1.1 },
       "rockFoot": { "stone": 0.9, "pebble": 1.0, "rubble": 0.12 },
@@ -115,7 +116,6 @@
       { "id": "fishery-chopping-block", "recipe": "wood", "path": "Area1_Blockout/StagingYard/Pieces/ChoppingBlock", "footprint": 0.4, "radius": 1.0 },
       { "id": "fishery-barrels", "recipe": "goods", "path": "Area1_Blockout/StagingYard/Pieces/BarrelStack", "footprint": 0.9, "radius": 1.3 },
       { "id": "boss-firewood", "recipe": "wood", "path": "Area1_Blockout/TentCamp/MafiaZone/BossCompound/Pieces/Firewood", "footprint": 0.8, "radius": 1.3 },
-      { "id": "boss-mushroom-logs", "recipe": "wood", "path": "Area1_Blockout/TentCamp/MafiaZone/BossCompound/Pieces/MushroomLogs", "footprint": 0.9, "radius": 1.4 },
       { "id": "boss-rain-barrel", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/BossCompound/Pieces/RainBarrel", "footprint": 0.5, "radius": 0.9 },
       { "id": "east-court-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Fire", "footprint": 0.8, "radius": 0.75 },
       { "id": "east-court-woodpile", "recipe": "wood", "path": "Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Woodpile", "footprint": 0.8, "radius": 1.3 },

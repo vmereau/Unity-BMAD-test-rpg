@@ -304,6 +304,13 @@ show it, and B1, B2 and B7 say what is **not** there (an empty pit floor, bare p
 redone with it and came out clean. B1's redo invented a second staircase and B7 was not redone: their first
 versions stand, read without the plants under the landing (B1) and without anything on the pit floor (B7).
 
+### Changed by the user on 2026-12-17
+
+- **No thief's log and no mushroom logs.** The log was built with the east shore and taken out again ("not right in my
+  view"), so the garden has no second way in. `Pieces/MushroomLogs` is removed from the scene's instance only: the prefab
+  and its script still hold it, so placing the compound afresh brings it back.
+- **The bench** (`Pieces/GardenBench`) stands at (61.8, 15.8), turned 46°, and the ground behind it was raised to y 3.9.
+
 ### Decided by the user on 2026-12-03
 
 - **Look:** as B3, B8, B5, B4 and the second B2: horizontal weathered planks on squared posts, vertical boards in

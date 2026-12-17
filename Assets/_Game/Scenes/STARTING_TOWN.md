@@ -210,6 +210,19 @@ The camp's east side is open.
   the bank 0.9 m west of the gang house and into the lake about 1 m deep (the player can swim round it). The five
   hand-placed barricades of the old opening are gone; `TollGates/TollGate_Wilderness` stands in the gateway and
   the racket guard's post (`Spot_RacketGuard_WildernessGate`, (33, 49)) is 3 m inside it. The bridge is outside.
+- **East shore** (`spec-area-1-east-shore-rocks`; plan: `docs/World/Areas/area-001/east-shore.json`; command and
+  ownership: `Editor/World/CLAUDE.md` → One-shot authoring commands). `Environment/Rocks/EastBank` holds 29 Medieval
+  Docks rocks in seven groups (`Shore_*`, `Garden_*`), nine older rocks and `GardenWalls`. The bank from
+  (59, 35) to (70, 20) falls to the water over 2–3 m; a ramp from (64.8, 24.2) goes down to a gravel shelf at
+  (65.2, 31.2), y −1.5, kept empty for a washing place and also reached by swimming.
+- **The boss garden is closed** from (50, 17) round to (56.4, 7.3) by the upright boxes of `GardenWalls` (y −2 to 9, on
+  Ignore Raycast): any rock can be climbed by holding jump. There is no way in over the rocks: the thief's log was built
+  and removed by the user (2026-12-17), so the garden is reached through the compound only. After moving a wall or a
+  garden rock, rerun the held-jump walk (`Editor/World/CLAUDE.md` → Play tests). No box stands under the boss's balcony (x 49.4–54.65): its deck over the rock closes that stretch, so
+  moving the deck or the rock there opens the garden.
+- **East path:** at z 14.5–16.5 the barricade `SM_Barricade_Var5 (5)` at (68.6, 15.4) fills most of it. The free lane
+  for the player is east of it, from x 70; keep rocks off x 66.5–68 west of it, where the NavMesh path runs.
+- The nine black `SM_Rock_06` of `Environment/Rocks/WarehouseShore` draw with `M_Camp_RockTall` as a scene override.
 - `lakeside` is open ground with no trees and no tents (`Area1TentCamp.TryRead` keeps points off it); nothing is built
   there yet.
 
