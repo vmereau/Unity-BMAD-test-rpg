@@ -21,7 +21,8 @@ namespace Game.Editor.Characters
     /// <c>Data/Characters/Heads/HeadAppearance_&lt;Name&gt;.asset</c>. A failed save restores or deletes every output
     /// already written.
     /// A head whose FBX holds blend shapes (<c>Tools/Blender/make_talking_head.py</c>) keeps them, refused if one touches the
-    /// neck ring, and uses its own <c>T_Head_&lt;Name&gt;_Normal.png</c> (its UVs are not the base hero's).
+    /// neck ring, and uses <see cref="TALKING_NORMAL"/> (its UVs are not the base hero's, but every talking head keeps the neck
+    /// at the same place: spec-npc-talking-heads-batch-1).
     /// </summary>
     public static class SkinnedHeadVariantBaker
     {
@@ -29,6 +30,8 @@ namespace Game.Editor.Characters
         private const string MODELS = "Assets/_Game/Art/Characters/Humanoids/models/";
         public const string HEADS = MODELS + "heads";
         public const string APPEARANCES = "Assets/_Game/Data/Characters/Heads";
+        /// <summary>The one normal map of every talking head, written by <c>make_talking_head.py --shared-normal</c>.</summary>
+        public const string TALKING_NORMAL = HEADS + "/T_TalkingHead_Normal.png";
         private const string TARGET = MODELS + "test base hero/rigged test hero with textures.fbx";
         // The canonical body is the head-join reference (baked in memory: base_hero_body_baked is the v2 body, in another
         // bone order, since spec-base-body-regen; its seam matches the canonical ring, see BaseHeroV2Applier).
@@ -104,7 +107,7 @@ namespace Game.Editor.Characters
                     string maskPath = $"{folder}/T_SkinMask_Head_{name}.png";
                     var mask = ConfigureMask(maskPath);
                     if (mask == null) GameLog.Warn(TAG, $"{name}: no {maskPath} - its material gets no skin mask (not toneable)");
-                    var normal = ConfigureNormalMap($"{folder}/T_Head_{name}_Normal.png");
+                    var normal = HasBlendShapes(fbx) ? ConfigureNormalMap(TALKING_NORMAL) : null;
                     ConfigureModel(fbx);
                     var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
                     var source = model != null ? model.GetComponentInChildren<SkinnedMeshRenderer>() : null;
@@ -167,10 +170,11 @@ namespace Game.Editor.Characters
             return System.Text.Encoding.ASCII.GetString(File.ReadAllBytes(path)).Contains("BlendShapeChannel");
         }
 
-        /// <summary>The head's own normal map, imported as one. Returns null when absent.</summary>
+        /// <summary>The texture, imported as a normal map. Refused when absent: the base hero's would shade the wrong places.</summary>
         private static Texture2D ConfigureNormalMap(string path)
         {
-            if (!File.Exists(path)) return null;
+            if (!File.Exists(path))
+                throw new InvalidOperationException($"Missing {path}: run make_talking_head.py with --shared-normal.");
             if (AssetImporter.GetAtPath(path) == null) AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
             if (!(AssetImporter.GetAtPath(path) is TextureImporter importer))
                 throw new InvalidOperationException($"{path} exists but is not imported as a texture.");

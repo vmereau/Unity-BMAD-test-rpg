@@ -1,0 +1,21 @@
+{
+    "extends": "tamtalking.json",
+    "name": "WardenTalking",
+    "note": "Speech-ready Warden (untoned) (spec-npc-talking-heads-batch-1): MakeHuman head fitted to the Meshy source of WardenMeshy. Iris from refs/warden_front.png",
+    "base_config": "Tools/Blender/configs/heads/wardenmeshy.json",
+    "fit": {
+        "skull_from": "today"
+    },
+    "paint": {
+        "iris": [
+            0.21,
+            0.225,
+            0.205
+        ],
+        "iris_inner": [
+            0.24,
+            0.235,
+            0.19
+        ]
+    }
+}

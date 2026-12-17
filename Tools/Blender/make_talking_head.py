@@ -1,11 +1,15 @@
 """Speech-ready NPC head (spec-npc-talking-head-prototype): the CC0 MakeHuman head (mouth interior, teeth, tongue,
 eyeballs) joined to our canonical neck, fitted to an NPC's Meshy source, with blend shapes.
 
-    blender -b --factory-startup -P Tools/Blender/make_talking_head.py -- <config.json> [--export]
+    blender -b --factory-startup -P Tools/Blender/make_talking_head.py -- <config.json> [--export] [--shared-normal]
+
+Renders go to Temp/TalkingHead/<Name>/ (`_neutral.png` and `_poses.png` are the sheets to look at). A config can start from
+another one with `"extends": "tamtalking.json"` and hold only what differs.
 
 Input: the NPC's existing *meshy* head config (`base_config`: its source, texture, landmarks and ear moves are reused
 through make_head_variant.py, which is imported and never changed), `sources/makehuman/` and the landmarks of the
-MakeHuman head. Output: models/heads/<Name>/ like any head variant, plus T_Head_<Name>_Normal.png.
+MakeHuman head. Output: models/heads/<Name>/ like any head variant. Every talking head uses the same normal map,
+models/heads/T_TalkingHead_Normal.png (`--shared-normal` writes it): flat, except for the neck texels the heads keep.
 
 Coordinates are game metres in the rest pose: +X = character's left, -Y = facing direction, +Z = up.
 
@@ -46,6 +50,10 @@ PARTS = {"helper-l-eye": "eyeL", "helper-r-eye": "eyeR", "helper-upper-teeth": "
          "helper-tongue": "tongue"}
 SEAM = hv.FREEZE["seam_m"]
 SIZE = 2048
+NECK_TOP = SEAM + 0.045  # no head keeps faces of the canonical neck above this height
+NECK_PAD = 8  # pixels of padding around the neck area of the shared normal map
+SHARED_NORMAL = hv.HEADS_DIR / "T_TalkingHead_Normal.png"
+LANDMARK_DEPTH_M = 0.04  # a landmark that moves further than this front to back has missed the face
 
 
 def _smooth(x, a, b):
@@ -260,6 +268,24 @@ class Today:
         self.bvh_today = bvh_of(self.pos, above)
 
 
+def reserved_uv(today):
+    """UV triangles of every face a head may keep (the same for all heads): the neck area of the shared normal map."""
+    z = today.base_pos[:, 2]
+    return np.array([today.uv[[l[c] for c in t]] for f, l in zip(today.faces, today.loops) if all(z[v] < NECK_TOP for v in f)
+                     for t in _triangles(today.pos, f)])
+
+
+def shared_normal(today):
+    """The normal map of all talking heads (row 0 = v 0): the base hero's in the neck area and its padding, else flat."""
+    base = _image(hv.BASE_NRM)
+    if base.shape[0] != SIZE:
+        raise RuntimeError(f"expected a {SIZE} px normal map, got {base.shape}")
+    out = np.tile(np.array([0.5, 0.5, 1.0]), (SIZE, SIZE, 1))
+    neck = _dilate_bool(_raster(reserved_uv(today), SIZE)[0] >= 0, NECK_PAD)
+    out[neck] = base[neck][:, :3]
+    return out
+
+
 def kept_faces(today):
     """Stump + the one row of faces touching the ring from above: their ring UVs are the body's."""
     z = today.base_pos[:, 2]
@@ -278,13 +304,13 @@ def _front_hit(bvh, x, z):
 
 
 def _ear_points(pos, side, depth=0.010):
-    """Top, bottom, back, front and outermost points of the ear's outer rim (the last `depth` metres in x)."""
+    """Indices of the top, bottom, back, front and outermost points of the ear's outer rim (the last `depth` metres in x)."""
     x = pos[:, 0] * side
     band = (pos[:, 2] > 1.66) & (pos[:, 2] < 1.77) & (pos[:, 1] > -0.04) & (pos[:, 1] < 0.07)
     rim = np.where(band & (x > x[band].max() - depth))[0]
     p = pos[rim]
     pick = [p[:, 2].argmax(), p[:, 2].argmin(), p[:, 1].argmax(), p[:, 1].argmin(), x[rim].argmax()]
-    return np.array([p[k] for k in pick])
+    return rim[pick]
 
 
 def fit(today, mh, cfg):
@@ -294,6 +320,9 @@ def fit(today, mh, cfg):
     skin_v = np.array(sorted({v for f in skin_f for v in f}))
     mbvh = bvh_of(pos0, skin_f)
     src, dst, lam = [], [], []
+    # "today": ears and the back of the skull follow today's head, not the Meshy source (hair over the ears, a dent in the
+    # Warden's crown: today's head already bridges both).
+    from_today = {"source": False, "today": True}[cfg.get("skull_from", "source")]
 
     def anchor(a, b, smooth):
         src.append(a); dst.append(b); lam.append(smooth)
@@ -302,11 +331,14 @@ def fit(today, mh, cfg):
     mhl = np.array(json.loads(MH_LANDMARKS.read_text(encoding="utf-8"))["front"]["points"])
     mx, mz = hv._ortho_to_game("front", mhl[:, 0], mhl[:, 1])
     eyes = set(hv.MP_EYE_L + hv.MP_EYE_R)
-    used = 0
+    used, skipped = 0, []
     for k in range(468):
         a, an = _front_hit(mbvh, mx[k], mz[k])
         b, bn = _front_hit(today.bvh, *today.landmarks[k])
         if a is None or b is None or an[1] > -0.35 or bn[1] > -0.35:
+            continue
+        if abs(b[1] - a[1]) > LANDMARK_DEPTH_M:  # past the jaw's edge, on the neck: it folds the jaw when the mouth opens
+            skipped.append(int(k))
             continue
         anchor(a, b, cfg["smooth_eye"] if k in eyes else cfg["smooth_face"])
         used += 1
@@ -319,7 +351,7 @@ def fit(today, mh, cfg):
             side = abs(math.sin(a_)) > 0.8 and el < 15
             if (d.y < -0.35 and el < 40) or side:  # the face has landmarks, the ears their own anchors
                 continue
-            a, b = mbvh.ray_cast(centre, d), today.bvh.ray_cast(centre, d)
+            a, b = mbvh.ray_cast(centre, d), (today.bvh_today if from_today else today.bvh).ray_cast(centre, d)
             if a[0] is not None and b[0] is not None:
                 anchor(np.array(a[0]), np.array(b[0]), cfg["smooth_scalp"])
     for z in (1.545, 1.57, 1.59, 1.61):
@@ -332,9 +364,14 @@ def fit(today, mh, cfg):
             a, b = mbvh.ray_cast(o, d), today.neck_bvh.ray_cast(o, d)
             if a[0] is not None and b[0] is not None:
                 anchor(np.array(a[0]), np.array(b[0]), cfg["smooth_scalp"])
-    # 4. Ears.
+    # 4. Ears. Hair that bulges over the source's ears hides their top, so "today" takes today's ears (whole, already at the
+    # source's height), found on the base head where no hair bulges.
     for side in (1, -1):
-        for a, b in zip(_ear_points(pos0[skin_v], side), _ear_points(today.src_pos, side)):
+        if from_today:
+            ear = today.pos[_ear_points(today.base_pos, side)]
+        else:
+            ear = today.src_pos[_ear_points(today.src_pos, side)]
+        for a, b in zip(pos0[skin_v][_ear_points(pos0[skin_v], side)], ear):
             anchor(a, b, cfg["smooth_face"])
     src, dst, lam = np.array(src), np.array(dst), np.array(lam)
     rbf = Rbf(src, dst, lam)
@@ -352,6 +389,8 @@ def fit(today, mh, cfg):
         p, n = Vector(warped[i]), Vector(normals[i])
         # Near the neck the target is today's head (it already blends into the body), above it the Meshy source.
         tree = today.bvh if warped[i, 2] > 1.625 or (fade[i] > 0.99 and warped[i, 1] < -0.05) else today.neck_bvh
+        if from_today and warped[i, 2] > 1.625 and warped[i, 1] > -0.03:
+            tree = today.bvh_today
         best = None
         for d in (n, -n):
             hit = tree.ray_cast(p, d, ray)
@@ -411,7 +450,7 @@ def fit(today, mh, cfg):
         fitted[ids] = c + (pos0[ids] - c0) * scale
         eyes_info[part] = {"centre": c, "scale": scale, "radius": float((pos0[ids][:, 2].max() - pos0[ids][:, 2].min()) / 2 * scale),
                            "ids": ids}
-    report = {"landmarks": used, "anchors": len(src), "anchor_error_mm": float(np.linalg.norm(rbf(src) - dst, axis=1).mean() * 1000),
+    report = {"landmarks": used, "landmarks_skipped": skipped, "anchors": len(src), "anchor_error_mm": float(np.linalg.norm(rbf(src) - dst, axis=1).mean() * 1000),
               "shrink_mean_mm": float(length[skin_v].mean() * 1000), "shrink_max_mm": float(length[skin_v].max() * 1000),
               "clamped": int(over.sum()), "missed": int((free & ~known).sum()),
               "eyes": {k: (v["centre"].round(4).tolist(), round(v["scale"], 3), round(v["radius"], 4)) for k, v in eyes_info.items()}}
@@ -529,7 +568,7 @@ def _widen_band(today, mh, fitted, stay, low, band, gap):
     def outside(v):  # nearest to the cut line itself, not to the inside of the part that stays
         hit = tree.find_nearest(Vector(today.pos[v]))
         return hit[3] > gap and np.linalg.norm(cut - np.array(hit[0]), axis=1).min() < 0.0007
-    free = {v for v in range(len(z)) if v in fixed or (SEAM < today.pos[v][2] < SEAM + 0.045 and outside(v))}
+    free = {v for v in range(len(z)) if v in fixed or (SEAM < today.pos[v][2] < NECK_TOP and z[v] < NECK_TOP and outside(v))}
     low_set, base = set(low), set(band)
     keep = set(band)
     while True:  # only what touches the band already kept
@@ -774,7 +813,7 @@ def unwrap(today, h, cfg):
     ratio = cfg["part_scale"]
     grid = 512
     kept = [t for t in range(len(h.tris)) if h.part[t] == "kept"]
-    blocked = _dilate_bool(_cover(uv[kept], grid), 3)
+    blocked = _dilate_bool(_cover(uv[kept], grid), 3) | _cover(reserved_uv(today), grid)
     islands.sort(key=lambda i: -np.ptp(uv[i].reshape(-1, 2), axis=0).prod() * ratio.get(h.part[i[0]], 1) ** 2)
     for scale in np.arange(1.7, 0.5, -0.04):
         placed = _pack(uv, islands, [scale * ratio.get(h.part[i[0]], 1) for i in islands], blocked.copy(), grid)
@@ -783,6 +822,13 @@ def unwrap(today, h, cfg):
     else:
         raise RuntimeError("the UV islands don't fit")
     h.uv = placed
+    # The shared normal map holds only if every head keeps its own islands out of the neck area and its padding, and its neck inside it.
+    neck = _raster(reserved_uv(today), SIZE)[0] >= 0
+    owner = _raster(h.uv, SIZE)[0]
+    mine = np.zeros_like(neck)
+    mine[owner >= 0] = h.part[owner[owner >= 0]] != "kept"
+    if (mine & _dilate_bool(neck, NECK_PAD)).any() or ((owner >= 0) & ~mine & ~neck).any():
+        raise RuntimeError("the UV layout doesn't fit the shared normal map")
     h.report["uv_scale"] = round(float(scale), 2)
     h.report["px_per_mm"] = round(density * scale * SIZE / 1000, 2)
     h.report["islands"] = len(islands)
@@ -880,12 +926,11 @@ def _fill_from(p, good, bad, values, k=24, step=3):
 
 
 def paint(today, h, eyes, cfg, blink=None):
-    """Base colour, skin mask and normal map of the head (SIZE x SIZE, row 0 = v 0)."""
+    """Base colour and skin mask of the head (SIZE x SIZE, row 0 = v 0)."""
     pc = cfg["paint"]
     name = today.config["name"]
     folder = hv.HEADS_DIR / name
     old_rgb, old_mask = _image(folder / f"T_Head_{name}_BaseColor.png"), _image(folder / f"T_SkinMask_Head_{name}.png")
-    base_nrm = _image(hv.BASE_NRM)
     owner, bary = _raster(h.uv, SIZE)
     yx = np.where(owner >= 0)
     tri = owner[yx]
@@ -1027,25 +1072,24 @@ def paint(today, h, eyes, cfg, blink=None):
 
     # ---- write; kept texels are copied from the shipped head.
     rgb, mask = old_rgb[..., :3].copy(), np.zeros((SIZE, SIZE))
-    normal = np.tile(np.array([0.5, 0.5, 1.0]), (SIZE, SIZE, 1))
-    if old_rgb.shape[0] != SIZE or base_nrm.shape[0] != SIZE:
-        raise RuntimeError(f"expected {SIZE} px textures, got {old_rgb.shape} / {base_nrm.shape}")
+    if old_rgb.shape[0] != SIZE:
+        raise RuntimeError(f"expected {SIZE} px textures, got {old_rgb.shape}")
     rgb[:] = (0.45, 0.33, 0.27)
     new = part != "kept"
     idx = (yx[0][new], yx[1][new])
     rgb[idx], mask[idx] = np.clip(c[new], 0, 1), np.clip(s[new], 0, 1)
     k = (yx[0][~new], yx[1][~new])
-    rgb[k], mask[k], normal[k] = old_rgb[k][:, :3], old_mask[k][:, 0], base_nrm[k][:, :3]
+    rgb[k], mask[k] = old_rgb[k][:, :3], old_mask[k][:, 0]
     flat = _grow(owner, 8)
     have = flat >= 0
     sy, sx = flat[have] // SIZE, flat[have] % SIZE
-    for img in (rgb, mask, normal):
+    for img in (rgb, mask):
         img[have] = img[sy, sx]
     # Padding of the kept texels comes from the shipped textures themselves, so the neck filters as before.
     pad = have & (owner < 0) & (h.part[owner.ravel()[np.maximum(flat, 0)].reshape(SIZE, SIZE)] == "kept")
-    rgb[pad], mask[pad], normal[pad] = old_rgb[pad][:, :3], old_mask[pad][:, 0], base_nrm[pad][:, :3]
+    rgb[pad], mask[pad] = old_rgb[pad][:, :3], old_mask[pad][:, 0]
     rep.update(eye_rep, filled=int(bad.sum()))
-    return rgb, mask, normal, rep
+    return rgb, mask, rep
 
 
 def _rim_points(h, part):
@@ -1201,9 +1245,10 @@ class Stage:
         bpy.context.window.scene = scene
         name = today.config["name"]
         folder = hv.HEADS_DIR / name
-        rgb, mask, normal = tex
+        rgb, mask = tex
         base_n = _image(hv.BASE_NRM)
-        old = hv._toned(_image(folder / f"T_Head_{name}_BaseColor.png"), _image(folder / f"T_SkinMask_Head_{name}.png")[..., 0], tone)
+        toned = lambda px, m: hv._toned(px, m, tone) if tone else px  # no preview_tone = an untoned NPC
+        old = toned(_image(folder / f"T_Head_{name}_BaseColor.png"), _image(folder / f"T_SkinMask_Head_{name}.png")[..., 0])
         me = today.body.data
         body = _Plain(hv._positions(today.body, today.unit), [list(p.vertices) for p in me.polygons],
                       [list(p.loop_indices) for p in me.polygons], np.array([l.uv[:] for l in me.uv_layers.active.data]),
@@ -1219,7 +1264,7 @@ class Stage:
         m_old = _material("old", old, base_n)
         self.old.data.materials.append(m_old)
         body_o.data.materials.append(m_old)
-        self.new.data.materials.append(_material("new", hv._toned(np.dstack([rgb, np.ones(rgb.shape[:2])]), mask, tone), normal))
+        self.new.data.materials.append(_material("new", toned(np.dstack([rgb, np.ones(rgb.shape[:2])]), mask), shared_normal(today)))
         target = Vector((0, -0.02, 1.68))
         for loc, energy in (((0.8, -1.2, 2.1), 24), ((-1.0, -0.9, 1.8), 11), ((0.0, 1.2, 2.2), 9)):
             ld = bpy.data.lights.new("l", 'AREA'); ld.energy = energy; ld.size = 0.6
@@ -1249,21 +1294,36 @@ class Stage:
         bpy.ops.render.render(write_still=True)
 
 
+def _save_png(data, path, space):
+    """(H, W, 3), row 0 = v 0."""
+    img = bpy.data.images.new("out", data.shape[1], data.shape[0], alpha=False)
+    img.colorspace_settings.name = space
+    px = np.ones((*data.shape[:2], 4), dtype=np.float32)
+    px[..., :3] = data
+    img.pixels.foreach_set(px.ravel())
+    img.filepath_raw = str(path)
+    img.file_format = 'PNG'
+    img.save()
+
+
+def sheet(path, rows):
+    """One image of several renders (lists of file paths, one list per row)."""
+    cells = [[_image(p)[..., :3] for p in row] for row in rows]
+    size, width = cells[0][0].shape[0], max(len(r) for r in cells)
+    out = np.zeros((size * len(cells), size * width, 3), dtype=np.float32)
+    for y, row in enumerate(reversed(cells)):  # row 0 = bottom
+        for x, cell in enumerate(row):
+            out[y * size:(y + 1) * size, x * size:(x + 1) * size] = cell
+    _save_png(out, path, 'sRGB')
+
+
 def export(today, h, offsets, tex, name):
-    """FBX (skeleton + head with shapes, same transform as the other heads), textures, mask."""
+    """FBX (skeleton + head with shapes, same transform as the other heads), base colour, mask."""
     folder = hv.HEADS_DIR / name
     folder.mkdir(parents=True, exist_ok=True)
-    rgb, mask, normal = tex
+    rgb, mask = tex
     hv._save_mask(mask, folder / f"T_SkinMask_Head_{name}.png")
-    for data, label, space in ((rgb, "BaseColor", 'sRGB'), (normal, "Normal", 'Non-Color')):
-        img = bpy.data.images.new("out" + label, SIZE, SIZE, alpha=False)
-        img.colorspace_settings.name = space
-        px = np.ones((SIZE, SIZE, 4), dtype=np.float32)
-        px[..., :3] = data
-        img.pixels.foreach_set(px.ravel())
-        img.filepath_raw = str(folder / f"T_Head_{name}_{label}.png")
-        img.file_format = 'PNG'
-        img.save()
+    _save_png(rgb, folder / f"T_Head_{name}_BaseColor.png", 'sRGB')
     bpy.context.window.scene = today.scene
     inv = today.head.matrix_world.inverted()
 
@@ -1291,34 +1351,60 @@ def export(today, h, offsets, tex, name):
     return str(path)
 
 
+def load_config(path):
+    """The config, over the one it `extends` (same folder; objects are merged, anything else replaced).
+    `name` and `base_config` are never inherited: the export would overwrite the other man's head."""
+    def merge(a, b):
+        return {k: merge(a[k], b[k]) if isinstance(a.get(k), dict) and isinstance(b.get(k), dict) else b.get(k, a.get(k))
+                for k in {**a, **b}}
+    path = Path(path)
+    cfg = json.loads(path.read_text(encoding="utf-8-sig"))
+    missing = {"name", "base_config"} - cfg.keys()
+    if missing:
+        raise RuntimeError(f"{path.name} must set {sorted(missing)} itself")
+    return merge(load_config(path.parent / cfg["extends"]), cfg) if "extends" in cfg else cfg
+
+
 def build(config_path, want_shapes=True):
-    cfg = json.loads(Path(config_path).read_text(encoding="utf-8-sig"))
+    cfg = load_config(config_path)
     mh, today = load_makehuman(), Today(cfg["base_config"])
     fitted, rbf, _, eyes, fit_report = fit(today, mh, cfg["fit"])
     h = join(today, mh, fitted, cfg)
     unwrap(today, h, cfg)
     offsets = shapes(mh, h, rbf, eyes, cfg) if want_shapes and cfg.get("shapes") else {}
-    rgb, mask, normal, paint_report = paint(today, h, eyes, cfg, offsets.get("Blink"))
+    rgb, mask, paint_report = paint(today, h, eyes, cfg, offsets.get("Blink"))
     n = len(h.kept_v)
     if any(np.abs(o[:n]).max() > 0 for o in offsets.values()):
         raise RuntimeError("a shape moves the kept neck")
     report = {"fit": fit_report, "mesh": h.report, "paint": paint_report,
               "shapes_max_mm": {k: round(float(np.linalg.norm(o, axis=1).max() * 1000), 1) for k, o in offsets.items()}}
-    return cfg, today, h, offsets, (rgb, mask, normal), report
+    return cfg, today, h, offsets, (rgb, mask), report
 
 
 if __name__ == "__main__" and "--" in sys.argv:
     argv = sys.argv[sys.argv.index("--") + 1:]
     cfg_, today_, h_, offsets_, tex_, report_ = build(argv[0])
-    out_ = PROJECT / "Temp/TalkingHead"
+    out_ = PROJECT / "Temp/TalkingHead" / cfg_["name"]
     out_.mkdir(parents=True, exist_ok=True)
-    stage_ = Stage(today_, h_, tex_, offsets_, today_.config["preview_tone"])
+    stage_ = Stage(today_, h_, tex_, offsets_, today_.config.get("preview_tone"))
     for view_ in VIEWS:
         for which_ in ("old", "new"):
             stage_.shot(out_ / f"{which_}_{view_}.png", view_, which_)
+    poses_ = []
     for label_, pose_ in cfg_.get("poses", {}).items():
         for view_ in pose_["views"]:
-            stage_.shot(out_ / f"pose_{label_}_{view_}.png", view_, "new", pose_["mix"])
+            poses_.append(out_ / f"pose_{label_}_{view_}.png")
+            stage_.shot(poses_[-1], view_, "new", pose_["mix"])
+    sheet(out_ / "_neutral.png", [[out_ / f"{w}_{v}.png" for v in ("34", "34r", "front", "side", "back", "neck")] for w in ("old", "new")])
+    if poses_:
+        sheet(out_ / "_poses.png", [poses_[i:i + 6] for i in range(0, len(poses_), 6)])
+    if "--shared-normal" in argv:
+        _save_png(shared_normal(today_), SHARED_NORMAL, 'Non-Color')
+        report_["shared_normal"] = str(SHARED_NORMAL)
     if "--export" in argv:
+        if not offsets_:
+            raise RuntimeError("no shapes: Unity would give this head the base hero's normal map")
+        if not SHARED_NORMAL.exists() or np.abs(_image(SHARED_NORMAL)[..., :3] - shared_normal(today_)).max() > 1.01 / 255:
+            raise RuntimeError(f"{SHARED_NORMAL.name} is missing or out of date: add --shared-normal, then rebuild every talking head")
         report_["exported"] = export(today_, h_, offsets_, tex_, cfg_["name"])
     print("REPORT " + json.dumps(report_))

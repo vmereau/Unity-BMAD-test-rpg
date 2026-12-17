@@ -84,7 +84,7 @@ in **Rules** below.
 - `NpcHeadAppearance`: in `Awake` swaps the model's Head SMR mesh + material to `NPCEntity.Head` (`HeadAppearanceSO`). An
   incompatible mesh (bind-pose count / values, bone indices) → warning, default head kept. Asset pipeline:
   `Art/Characters/Humanoids/HEADS_SKIN.md` → NPC head variants.
-- `NpcFace` (spec-npc-talking-head-prototype; only Tam so far): added by `NpcHeadAppearance` when the head has a
+- `NpcFace` (spec-npc-talking-head-prototype; so far Tam, Warden, TentMate, Storekeeper): added by `NpcHeadAppearance` when the head has a
   `FaceAnimationConfigSO` (`Data/Config/FaceAnimationConfig`). Drives the head's blend shapes: lips from
   `SpeechPlayback` (`Scripts/Audio/CLAUDE.md` → Lip sync), blinks, gaze at the player in a dialogue, smile / sad for
   Warm / Sad lines, eyes shut when down or asleep. It **polls everything** (no "line ended" event), holds while paused,

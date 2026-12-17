@@ -7,7 +7,8 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>spec-npc-talking-head-prototype: blend shapes survive the bakes; the talking head and Tam's lines are complete.</summary>
+/// <summary>spec-npc-talking-head-prototype, spec-npc-talking-heads-batch-1: blend shapes survive the bakes; every talking head
+/// and the lines of every NPC that wears one are complete.</summary>
 public class TalkingHeadTests
 {
     private const string HEADS = "Assets/_Game/Data/Characters/Heads/";
@@ -99,6 +100,8 @@ public class TalkingHeadTests
     public void TalkingHeads_HaveEveryShape_AndLeaveTheNeckStill()
     {
         int found = 0;
+        var normal = AssetDatabase.LoadAssetAtPath<Texture2D>(SkinnedHeadVariantBaker.TALKING_NORMAL);
+        Assert.IsTrue(normal != null, $"Missing {SkinnedHeadVariantBaker.TALKING_NORMAL}");
         foreach (string guid in AssetDatabase.FindAssets("t:HeadAppearanceSO", new[] { HEADS.TrimEnd('/') }))
         {
             var head = AssetDatabase.LoadAssetAtPath<HeadAppearanceSO>(AssetDatabase.GUIDToAssetPath(guid));
@@ -107,17 +110,29 @@ public class TalkingHeadTests
             found++;
             foreach (string shape in Shapes) Assert.GreaterOrEqual(head.Mesh.GetBlendShapeIndex(shape), 0, $"{head.name}: {shape}");
             CollectionAssert.IsEmpty(BlendShapeBaker.ShapesBelow(head.Mesh, 1.585f + 1e-4f), $"{head.name}: the neck ring must not move");
+            Assert.AreSame(normal, head.Material.GetTexture("_BumpMap"), $"{head.name}: the shared normal map");
         }
         Assert.Greater(found, 0);
     }
 
     [Test]
-    public void TalkingNpc_HasMouthDataForEveryClip()
+    public void TalkingNpcs_HaveMouthDataForEveryClip()
     {
-        var npc = AssetDatabase.LoadAssetAtPath<NPCEntity>("Assets/_Game/Data/NPCs/BeatenWorker/NPC_BeatenWorker.asset");
-        Assert.IsTrue(npc.Head.Face != null);
-        foreach (VoiceClip take in npc.Voice.Clips)
-            if (take.clip != null) Assert.IsFalse(take.mouth.IsEmpty, $"{take.clip.name}: run Tools/Audio/Make Lip Sync Data on {npc.Voice.name}");
+        int found = 0;
+        foreach (string guid in AssetDatabase.FindAssets("t:NPCEntity", new[] { "Assets/_Game/Data/NPCs" }))
+        {
+            var npc = AssetDatabase.LoadAssetAtPath<NPCEntity>(AssetDatabase.GUIDToAssetPath(guid));
+            if (npc.Head == null || npc.Head.Face == null || npc.Voice == null) continue;
+            int takes = 0;
+            foreach (VoiceClip take in npc.Voice.Clips)
+            {
+                if (take.clip == null) continue;
+                takes++;
+                Assert.IsFalse(take.mouth.IsEmpty, $"{take.clip.name}: run Tools/Audio/Make Lip Sync Data on {npc.Voice.name}");
+            }
+            if (takes > 0) found++;
+        }
+        Assert.GreaterOrEqual(found, 4, "Tam, the Warden, the TentMate and the Storekeeper");
     }
 
     [Test]

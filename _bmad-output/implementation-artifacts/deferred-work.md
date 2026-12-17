@@ -2681,3 +2681,12 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   the picked row the card jumps to a later item and the next Sell click sells that one. Capture `_selectedItem`, index and side before
   the loop; `SellAllTradeGoodsTests` doesn't wire `_onGoldChanged`, so it can't see it.
 - **The Oilcloth Bundle (0g, not a quest item) still shows an enabled Sell** that does nothing: see *Free items can't be traded* above.
+
+## From spec-npc-talking-heads-batch-1 (2026-12-17)
+
+- **The Warden's neck shows through the Company collar at the back and sides** (pre-existing, `WardenMeshy` does it too): his neck is
+  wider than the collar. Slim it under z 1.63 in his config, or widen the collar.
+- **The Storekeeper's irises look flat**, almost without a pupil, next to `StorekeeperMeshy`'s (accepted on the review sheets): the
+  paint adds a constant to a very dark iris (`make_talking_head.py`, `paint`).
+- **Bare body: small dark and white marks at the base of the neck and a torn-looking patch on the shoulder** (pre-existing, in the
+  body texture: still there with the head hidden). Visible on the bare-chested Storekeeper.

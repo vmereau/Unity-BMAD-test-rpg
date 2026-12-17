@@ -140,8 +140,8 @@ Run it end to end with `/characters:meshy-head [NPC]` (cost → generate → tri
 A Meshy multi-image-to-3D head, made from the NPC's existing `refs/` front + side portraits, is used as a **shape +
 texture source only**: never rigged, never shipped as a mesh. The canonical head is shrinkwrapped onto it (neck frozen)
 and its colours are baked into the canonical UVs, so the export, `Bake Head Variants`, skin mask, tones and verify
-scripts are those of every other head. Shipped: `StorekeeperMeshy` (NPC_Storekeeper), `TamMeshy` (NPC_BeatenWorker until `TamTalking`),
-`TentMateMeshy` (NPC_TentMate), `WardenMeshy` (NPC_Warden); configs `configs/heads/<name>meshy.json`. The portrait
+scripts are those of every other head. `StorekeeperMeshy`, `TamMeshy`,
+`TentMateMeshy`, `WardenMeshy`: no longer worn, they are the sources of the talking heads (below); configs `configs/heads/<name>meshy.json`. The portrait
 heads they replaced stay shipped, unused.
 
 1. **Generate:** `meshy_multi_image_to_3d` with `[<name>_front, <name>_side]`, `meshy-7.1` + texture `meshy-7` 4K,
@@ -180,32 +180,51 @@ Gotchas:
 
 ---
 
-## NPC talking heads (spec-npc-talking-head-prototype)
+## NPC talking heads (spec-npc-talking-head-prototype, spec-npc-talking-heads-batch-1)
 
-Prototype on one NPC: `TamTalking` (NPC_BeatenWorker; `TamMeshy` stays as its shape and colour source). The other heads
-share a closed mesh with a painted mouth and lids, so they can't talk: this is **another base head** (MakeHuman, CC0:
-mouth interior, teeth, tongue, eyeballs) on the same neck ring.
+Shipped: `TamTalking` (NPC_BeatenWorker), `WardenTalking`, `TentMateTalking`, `StorekeeperTalking`. Their `*Meshy` heads stay as shape
+and colour source, and to go back (`_head` on the NPC). The other heads share a closed mesh with a painted mouth and lids,
+so they can't talk: this is **another base head** (MakeHuman, CC0: mouth interior, teeth, tongue, eyeballs) on the same neck ring.
 
-1. `blender -b --factory-startup -P Tools/Blender/make_talking_head.py -- Tools/Blender/configs/heads/<name>.json`:
-   renders to `Temp/TalkingHead/`. The config points at the NPC's *meshy* config (`base_config`). `--export` writes the files.
-2. `Tools/Characters/Bake Head Variants`, or `SkinnedHeadVariantBaker.BakeOne("<Name>")` for that head alone.
-3. `HeadAppearance_<Name>`: set `_face` to `FaceAnimationConfig` (blend shapes and `_face` go together, tested).
-4. `Tools/Audio/Make Lip Sync Data` on the NPC's voice (`Scripts/Audio/CLAUDE.md` → Lip sync).
+1. Config `configs/heads/<npc>talking.json`: `"extends": "tamtalking.json"`, `name` (`<Npc>Talking`, the `<Name>` below), `base_config` = the NPC's *meshy* config,
+   `fit.skull_from: "today"`, and his own `paint.iris` / `iris_inner` (and `sclera`): match the eyes of the head he wears today.
+2. `blender -b --factory-startup -P Tools/Blender/make_talking_head.py -- Tools/Blender/configs/heads/<npc>talking.json` (~2.5 min,
+   several at once are fine) → `Temp/TalkingHead/<Name>/_neutral.png` (today above, new below) and `_poses.png`. Show the user
+   both before Unity. `--export` writes the files.
+3. `SkinnedHeadVariantBaker.BakeOne("<Name>")`, or `Tools/Characters/Bake Head Variants` for all. Refresh Unity first, or a re-exported
+   FBX bakes as it was before. The bake saves every unsaved asset.
+4. `HeadAppearance_<Name>`: set `_face` to `FaceAnimationConfig` (blend shapes and `_face` go together, tested); `_head` on the NPC.
+5. `Tools/Audio/Make Lip Sync Data` on the NPC's voice (`Scripts/Audio/CLAUDE.md` → Lip sync).
+6. Tests: the NPC's head in `NpcHeadAppearanceTests`, the material count in `NpcSkinToneTests`.
 
 - Shapes: `Mouth_A`–`Mouth_H` (Rhubarb's letters), `Blink`, `LookLeft/Right/Up/Down` (the character's own left / right),
   `Smile`, `Sad`. 100 = the intended maximum. The baker refuses a shape that moves anything at or below the neck ring.
-- Cost: 11,044 triangles and 2.1 MB of mesh (Meshy heads: 6,380 and 0.9 MB), plus its own normal map (~5.3 MB on the GPU).
-  Frame cost about that of a still head (40 on screen, in the editor: within the noise); `NpcFace` ~1 µs, no allocation.
-- **Before converting more heads:** (1) share one normal map: it is flat except for the kept neck's texels. The other heads
-  use the base hero's, which doesn't fit the new UVs. (2) `base_config` must be a *meshy* config. `WardenMeshy`, `TentMateMeshy` and
-  `StorekeeperMeshy` have one; the ten portrait heads in use (Cook, Blacksmith, Brann, Harl, DockGuard, GuardLeft, GuardRight,
-  WarehouseGuard, Bandit, Tob) need a Meshy head first (30 credits each), or the script taught to use a shipped head as
-  its surface (untested).
-- Decision: **go** (Valentin, 2026-12-17). The other heads are not converted yet.
+- **One normal map for all:** `heads/T_TalkingHead_Normal.png` (2048, ~5.3 MB on the GPU), flat except for the neck, whose texels
+  sit at the same place in every head. The script keeps each head's own UV islands out of that area and refuses a layout that
+  touches it; the baker refuses to bake without the map. If the base hero's neck or its normal map changes, rewrite it
+  with `--shared-normal` and rebuild **every** talking head (`--export` refuses an out-of-date map).
+- Cost: 11,044 triangles and 2.1 MB of mesh (Meshy heads: 6,380 and 0.9 MB). Frame cost about that of a still head (40 on
+  screen, in the editor: within the noise); `NpcFace` ~1 µs, no allocation.
+- **Ears and skull:** hair that bulges over a Meshy ear hides its top (torn or pointed ears), and the Warden's source has a dent in
+  the crown. `skull_from: "today"` takes both from the head worn today, which already bridges them. Tam keeps `"source"`.
+- **Jaw folds when the mouth opens:** a landmark at the jaw's edge can miss the face and land on the neck (TentMate: 47 and
+  69 mm back). The fit skips any landmark that moves more than `LANDMARK_DEPTH_M` front to back: check `_poses.png` there.
 - **The jaw:** MakeHuman's jaw edge sits higher than ours and reads as a mask over the face. `fit.jaw` relaxes that zone
   and projects it back on today's head; check the three-quarter view first.
 - **Imported corner normals are in the object's axes** (the FBX rotation): use `world_normals()` when comparing with the neck.
 - Beard and lips are painted from the closed mouth; the mouth interior has UVs of its own: no smearing at full opening.
+
+### The ten heads left: use the shipped head as source, no Meshy purchase
+
+Cook, Blacksmith, Brann, Harl, DockGuard, GuardLeft, GuardRight, WarehouseGuard, Bandit (painted variants) and Tob (portrait) have
+no Meshy source. Tested on Cook and Tob (2026-12-17, renders only): both stay recognisable, talk, blink and smile. So the next batch
+teaches the script this route; a Meshy head (30 credits) is only worth it for a man who should look **sharper** than today, since
+the new face is as soft as the painted one. `make_talking_head.py` doesn't do it yet. What the test did:
+
+- Shape = the shipped config's own result (`_portrait_fit` if it has a portrait, then `_deform`), used as source **and** as today's head.
+- Landmarks = the base head's (`hv.BASE_LANDMARKS`), each put on the triangle it hits and carried along as that mesh is reshaped.
+- Skin colours and mask = the shipped head's own textures, so `_project_meshy` is skipped; `skull_from: "today"`.
+- Left to solve: **pointed ear lobes**, and one eye colour per man.
 
 ## NPC skin tones (spec-npc-skin-tones)
 

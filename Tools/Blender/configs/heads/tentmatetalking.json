@@ -1,0 +1,21 @@
+{
+    "extends": "tamtalking.json",
+    "name": "TentMateTalking",
+    "note": "Speech-ready TentMate (untoned) (spec-npc-talking-heads-batch-1): MakeHuman head fitted to the Meshy source of TentMateMeshy. Iris from refs/tentmate_front.png",
+    "base_config": "Tools/Blender/configs/heads/tentmatemeshy.json",
+    "fit": {
+        "skull_from": "today"
+    },
+    "paint": {
+        "iris": [
+            0.26,
+            0.285,
+            0.27
+        ],
+        "iris_inner": [
+            0.3,
+            0.3,
+            0.26
+        ]
+    }
+}
