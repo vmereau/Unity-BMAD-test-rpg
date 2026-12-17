@@ -315,12 +315,16 @@ itself is hostile. Provides early combat and survival motivation.
 
 #### The Arena Kingpin
 
-**Role:** Organizes underground fights between workers for profit.
+**Role:** Organizes the pit fights between workers for profit. The fights are held at dusk, after work hours. The
+Company frowns on them but tolerates them as a way for the workers to vent, as long as the men can work the next day.
 **Description:** Exploits workers' desperation for his own entertainment and income.
 **Goals:** Money and control over an informal power structure within the camp.
 **Function:** Ties into the arena system and the Arena Fighter supporting character.
 An early antagonist who may become a more complex relationship depending on player
 choices.
+**His men (decided 2026-12-17):** an **organiser** who works for him takes the fees and watches from the arena's
+entrance, while the Kingpin stays in his box. The **champion** is close to him: a gang member and an arrogant
+asshole, the last of the four fighters the player must beat.
 
 #### The Debt Manager
 
@@ -411,7 +415,8 @@ Traveling merchants bring outside news and goods.
 
 #### The Arena Fighter *(Unexpected Kindness)*
 
-**Role:** Veteran underground fighter.
+**Role:** Veteran pit fighter, still active: the third opponent on the ladder, not the champion. Near the arena he
+trains the player in the kick and fistfighting, perhaps once the player has won a first fight (decided 2026-12-17).
 **Personality:** Appears brutish. Is not. Respects strength and integrity when
 he finds it.
 **Relationship:** Antagonistic first encounter (possibly in the arena). Turns to

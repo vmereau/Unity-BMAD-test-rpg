@@ -103,8 +103,8 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
 | Player's Zone | The middle, round the Company Road. Neutral. Worn but not destitute: standard tents with crates. The player's tent is at (10, 40), with the tent mate's tent next door, the tool repair trunk between them, and the campfire and card game in front. The tent's back opening faces the hunter's fire, which shows through the broken palisade. A second group of tents shares a fire between the square and the inner fence. |
 | Wretches' Corner | The north-west, between the arrival lane and the latrine. Poorest workers: low lean-tos with bedrolls round one shared fire pit. Social bottom of the camp. |
 | Mafia Zone | The east, past a drainage ditch with plank crossings, in line with the dock spur (x 24.5). Workers with leverage or muscle: wall tents on plank platforms with awnings, round the gang's fire. The black market is its gang-run tent at the north end, on the night path towards the gang house. Stash owner's territory, run from the gang house. |
-| Fight Pit | About (52.5, 24), by the lake: a round sunken floor inside a raised earth bank, with a gap to the north. A placeholder until the detailed pit is designed: mostly out of sight from the fort, but no secret. Runs at night. See **The Company's Tolerance**. |
-| Lakeside | The open ground between the tents and the shore. No tents for now; the night crowd, the gang and the fishing pass through it. |
+| Fight Pit | About (52.5, 24), by the lake: a round sunken floor inside a raised earth bank, with a gap to the north. A placeholder until the detailed pit is designed: mostly out of sight from the fort, but no secret. Runs at dusk, after work hours. See **The Company's Tolerance**. |
+| Lakeside | The open ground between the tents and the shore. No tents for now; the evening crowd, the gang and the fishing pass through it. |
 
 ### Exits
 | Exit | Direction | Status | Notes |
@@ -118,7 +118,9 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
 
 **By day:** Grim and functional. Workers move in silence. Guards visible. Company flags everywhere. The elevated company house watches over everything. Ruins visible on a distant hillside.
 
-**By night:** The camp breathes. Fewer guards, some asleep. Illegal fishing on the far side of the lake. Fights in the pit, with guards among the bettors. Across the river — a warm light in the treeline. The independent hunter's fire.
+**At dusk:** Work stops and the pit fills. The workers shout, drink and bet on the fights, with off-duty guards among them.
+
+**By night:** The camp breathes. Fewer guards, some asleep. Illegal fishing on the far side of the lake. Across the river — a warm light in the treeline. The independent hunter's fire.
 
 **Tone:** Oppressive but not hopeless. The injustice is immediate and personal. Freedom is visible — literally — across the river.
 
@@ -126,7 +128,9 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
 
 ### The Company's Tolerance
 
-The fights are illegal in name only. The Company knows about the pit and lets it run: as long as the workers can work, a little "entertainment" costs it nothing. The pit stays tucked out of sight, so nobody has to look at it, and some guards take bets on the fights.
+The fights are not illegal. The Company frowns on them and tolerates them: the pit lets the workers vent and keeps them occupied after work hours. The one condition is that the men can still work the next day. As long as they can, the Company does not intervene. The pit stays tucked out of sight, so nobody has to look at it, and some guards even bet on the outcomes.
+
+*(Decided 2026-12-17. Replaces the earlier "illegal in name only", night-time version.)*
 
 ---
 
@@ -222,7 +226,7 @@ The fights are illegal in name only. The Company knows about the pit and lets it
 | Activity | Time | Location | Notes |
 |----------|------|----------|-------|
 | Illegal fishing | Night | Far side of the lake (spot TBD) | Out of the Company's sight. Black market outlet. |
-| Fight club | Night | Fight Pit | Out of sight from the fort, tolerated by the Company. Some guards take bets. |
+| Fight club | Dusk, after work hours | Fight Pit | Not illegal: frowned upon but tolerated by the Company, as long as the men can work the next day. Some guards bet. |
 | Hunter's fire visible | Night | Across river | First contact incentive for independent path. |
 | Black market | Night | Gang tent at the Mafia Zone's north end | Different inventory than official shop. Run by the gang. |
 | Theft / sneaking | Night | Camp-wide | Reduced guard coverage. Some guards asleep. |
@@ -257,7 +261,7 @@ No hard resource gate. Endings become available when player's actions and comple
 - **Gang house stash** — where npc-003 keeps it and how quest-001 gets in
 - **Lakeside** — what the open ground is for, and where the field gang sleeps
 - **Camp official shop/trader** — who runs it, company employee or worker?
-- **Fight club design** — rules, opponent roster, reward structure, reputation effects, which guards take bets and where the Company's tolerance ends
+- **Fight club design** — rules, opponent roster, reward structure, reputation effects, which guards bet, and what the Company does when a fighter can't work the next day
 - **NPC roster completion** — names for all stub NPCs, full dialogue seeds
 - **Wood camp quest details** — beyond basic flavor
 - **Field gang** — the farm's workers have no roster yet (the reeve is Wendel Pell)
