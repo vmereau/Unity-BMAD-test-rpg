@@ -1,11 +1,12 @@
 ---
-description: Give an NPC a portrait-matched face — write the front + side portrait prompts, then (once the images exist) fit, project, bake and assign the head
+description: Give an NPC a portrait-matched face — write the front + side portrait prompts, then (once the images exist) fit, project and bake the head, build its talking version and assign that one
 argument-hint: <NPC or head name, e.g. "Cook"> (empty = pick from the NPCs without a portrait face)
 ---
 
 Your task is to give one NPC its own face with the **portrait-face pipeline** (spec-npc-portrait-faces): the user
 generates a front portrait and a side profile from your prompts, then MediaPipe landmarks reshape the head and both
-images are projected onto it. Work through the steps in order and **stop at every HALT**.
+images are projected onto it. The portrait head can't talk: it is the **source** of the talking head the NPC wears (Step 8).
+Work through the steps in order and **stop at every HALT**.
 
 **Never** call `generate_image` / OpenRouter: give the prompts and the save paths, the user generates the images.
 
@@ -14,15 +15,17 @@ images are projected onto it. Work through the steps in order and **stop at ever
 Read in full, they are the source of truth (never restate them from memory):
 - `Assets/_Game/Art/ART_DIRECTION.md` (banned words, character direction)
 - `Assets/_Game/Art/Characters/Humanoids/CLAUDE.md`: *Face Portrait Prompt*
-- `Assets/_Game/Art/Characters/Humanoids/HEADS_SKIN.md`: *NPC head variants*, *NPC portrait faces*, *NPC skin tones*
-  (recipe, landmarks, gotchas)
+- `Assets/_Game/Art/Characters/Humanoids/HEADS_SKIN.md`: *NPC head variants*, *NPC portrait faces*, *NPC talking heads*
+  (with *A head without a Meshy source*), *NPC skin tones* (recipe, landmarks, gotchas)
 - `Tools/Blender/README.md` and `Tools/Blender/configs/heads/refs/PROMPTS.md` (the `{FACE}` lines already used)
 
 ## Step 1 — Pick the NPC
 
 Build the candidate list:
-- head ↔ NPC asset pairs: the shipped list in `Assets/Tests/EditMode/NpcHeadAppearanceTests.cs` (top of the class);
+- head ↔ NPC asset pairs: the shipped list in `Assets/Tests/EditMode/NpcHeadAppearanceTests.cs` (top of the class). They are the
+  `<Name>Talking` heads: the source is `base_config` in `configs/heads/<name>talking.json`;
 - a head **already has a portrait face** if `Tools/Blender/configs/heads/<name>.json` has a `"portrait"` block;
+- NPCs wearing another man's talking head (a head listed for several NPCs) are candidates: they need a head of their own;
 - NPCs under `Assets/_Game/Data/NPCs/*/NPC_*.asset` with no `_head` at all are candidates too (they need a new head).
 
 If `$ARGUMENTS` names an NPC or head, use it (if it already has a portrait face, say so and ask whether to redo it).
@@ -91,31 +94,40 @@ render the man's **right** side too (the default renders only show his left). Re
 forehead or jaw). Remember the Blender lights wash out Fair / Olive tones. **HALT** for approval or tweaks; loop on
 tweaks.
 
-## Step 7 — Export, bake, assign
+## Step 7 — Export and bake the source
 
 1. `run(config, export=True, render=False)` twice: the PNG hashes must match (reproducible).
 2. Unity: `refresh_unity(mode="if_dirty")`, then `execute_code`:
    `try { Game.Editor.Characters.SkinnedHeadVariantBaker.BakeAll(); return "baked"; } catch (System.Exception e) { return "FAIL: " + e.Message; }`
    (not in play mode). A failure → read the message (exact-join / neck UV / bind space), fix, re-export.
-3. **New head only:** assign `Data/Characters/Heads/HeadAppearance_<Name>.asset` to the NPC's `NPCEntity._head`, add the
-   pair to the shipped lists in `NpcHeadAppearanceTests.cs` / `NpcSkinToneTests.cs` (head count). `Humanoids/HEADS_SKIN.md`
-   keeps no per-NPC list (it points to `Data/Characters/Heads/`): don't add one.
+3. **Don't assign `HeadAppearance_<Name>`:** it is a still head.
 
-## Step 8 — Verify (HALT)
+## Step 8 — Talking head (HALT)
 
+Follow `HEADS_SKIN.md` → *NPC talking heads*, steps 1 to 6, with *A head without a Meshy source* (no credits):
+- config `configs/heads/<name>talking.json` (copy `tobtalking.json`): `base_config` = this head's config, iris colours read on
+  `refs/<name>_front.png`. It exists already → the source changed: keep it, rebuild.
+- build, then show `Temp/TalkingHead/<Name>Talking/_neutral.png` (portrait head above, new below) and `_poses.png` (mouth open,
+  blink, gaze, smile). **HALT** for approval before `--export` and Unity; loop on tweaks.
+- assign `HeadAppearance_<Name>Talking` to the NPC's `NPCEntity._head`, set its `_face`, make the voice's mouth data, update the tests and the
+  *Shipped* line of that section.
+
+## Step 9 — Verify (HALT)
+
+On the **talking** head:
 - `Tools/Blender/verify_head_variants.cs` (read the file, pass its contents to `execute_code`): this head's max posed
   join gap must stay ≤ 0.02 mm.
 - `Tools/Blender/verify_head_tones.cs` with `PLAN` limited to this NPC (head + tone, armored if it wears Company
   armor; an untoned NPC uses its plain materials): untoned diff must be 0/255. If the PNG write fails with an IO error,
   delete the old sheet first (an open viewer locks it).
+- In Play mode: the NPC blinks, looks at the player in a dialogue and moves their lips on a voiced line (no voice: mouth still).
 - Show the sheet. **HALT** for approval.
 
-## Step 9 — Wrap up
+## Step 10 — Wrap up
 
 - Run EditMode tests (`run_tests`) — all must pass.
-- Docs: remove the NPC from the
-  "Portrait faces for the other NPCs" entry in `_bmad-output/implementation-artifacts/deferred-work.md`. Record any new
-  gotcha in `HEADS_SKIN.md` → *NPC portrait faces* → *Gotchas*.
+- Docs: remove the NPC from the portrait-face entries of `_bmad-output/implementation-artifacts/deferred-work.md`, update the **Head** row of
+  the NPC's `CLAUDE.md` if there is one. Record any new gotcha in `HEADS_SKIN.md` → *NPC portrait faces* → *Gotchas*, or *NPC talking heads*.
 - Summarize (deform, checks, files changed) and offer to commit with `/perso:commit`
   (scope `npc`, e.g. `feat(npc): give the cook a portrait-matched face`). Commit the refs (images, landmark JSON,
   PROMPTS.md) with the head; the `_debug_*` overlays are gitignored.

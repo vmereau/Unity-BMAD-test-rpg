@@ -36,6 +36,7 @@ Create the following in order:
    - Set `_voice` to a voice of `Assets/_Game/Data/Audio/Voices/` (ask which; `NpcVoiceDataTests` fails without one). A named
      NPC borrowing a pool voice (`Voice_Male1_Wyatt`, `Voice_Male2_Sawyer`) also gets `_voiceIsTemporary` ticked.
      Then update the voice list: `Game.Editor.Audio.VoicesListFile.Write()` (`VoiceReportTests` fails otherwise).
+   - `_head` / `_skinTone`: chosen in Round E below.
    - Leave other fields (`dayState`, `nightState`, `walkSpeed`, `prefab`, `memories`) at defaults for now
 
 After creation, check Unity console for errors (`read_console`).
@@ -84,6 +85,25 @@ Ask as a single open question:
 
 > "Give a short background (2–4 sentences): origin, the key event that shaped them, and their current situation."
 
+### Round E — Face and skin
+Every new NPC wears a **talking head** (blinks, looks at the player, moves their lips); without a `_head` they keep the default one, which
+doesn't move. Read `Assets/_Game/Art/Characters/Humanoids/HEADS_SKIN.md` → *NPC talking heads* for the list, then propose the 2 or 3 heads that fit the age
+and look from the rounds above (looks: `note` in `Tools/Blender/configs/heads/<name>.json`) and ask:
+
+> "Which face and skin?
+>
+> 1. **Borrow a talking head** (free, right away): <the 2 or 3 proposals, each with its look and who already wears it>
+> 2. **A face of their own** (named characters): made afterwards with `/characters:portrait-face`; they borrow one until then
+> 3. **Skin tone:** Fair, Olive, Weathered or Deep"
+
+- Harl, DockGuard, GuardLeft, GuardRight and WarehouseGuard have the Company brand on the neck: for Company people only.
+- Avoid a head already seen in the same place: two men with the same face side by side.
+- Set `_head` to `Assets/_Game/Data/Characters/Heads/HeadAppearance_<Name>Talking.asset` (never one without `Talking`: those are still) and
+  `_skinTone` to `Assets/_Game/Data/Characters/SkinTones/Tone_<Tone>.asset`, then `AssetDatabase.SaveAssets()`.
+- Make the mouth data of their voice: `return Game.Editor.Audio.LipSyncBaker.Bake(<the NpcVoiceSO>);` (fills only the missing clips, no
+  credits; `TalkingHeadTests` fails without it).
+- Add the pair to `Assigned` in `Assets/Tests/EditMode/NpcHeadAppearanceTests.cs`.
+
 ### Round G — NPC-specific dialogue rules (optional)
 Ask:
 
@@ -100,7 +120,7 @@ Using the answers collected, generate the `CLAUDE.md` for this NPC by filling in
 - Replace `<NPC_NAME>` in the heading with the display name
 - Fill every table row and section with the user's answers
 - For fields the user left blank, keep the comment placeholder text so it is clear what belongs there
-- Fill the Asset Reference table with NPC-specific rows only (scene path, routine, shop, quest role, non-default prefab) — the default folder layout / prefab is stated in `Data/NPCs/CLAUDE.md`
+- Fill the Asset Reference table with NPC-specific rows only (scene path, routine, shop, quest role, non-default prefab, a **Head** row when the head is borrowed: whose, and until when) — the default folder layout / prefab is stated in `Data/NPCs/CLAUDE.md`
 - Save as `Assets/_Game/Data/NPCs/<NPCName>/CLAUDE.md`
 
 ---
@@ -207,6 +227,7 @@ Next steps:
     unlocked by a fact), create `Data/Glossary/People/Glossary_<NPCName>.asset`, add it to `GlossaryCatalog` under its
     group, then run `Tools/Glossary/Refresh Glossary` (MCP: `return Game.Editor.Glossary.GlossaryDataBuilder.Refresh();`)
     — it creates `WorldFact_Met_<NPCName>` (the folder name) and wires `NPCEntity._metFact`. Rules: `Assets/_Game/Scripts/UI/Glossary/CLAUDE.md`
+  - A face of their own (if chosen in Round E): /characters:portrait-face <NPCName>
   - Use /NPC:dialogue to create the first dialogue topic for <DisplayName>
   - Add a prefab reference in NPC_<NPCName>.asset once the prefab exists
   - Fill any blank fields in CLAUDE.md and the world design doc as the character develops

@@ -128,7 +128,8 @@ nothing changes in the game.
 ## Step 7 — Link and check
 
 1. `VoiceCasting.Link("<NPC>", "<Voice>")`. It refuses while the NPC would be silent on some lines: fix that first. Pass
-   `true` only if the user accepts the silent lines. It also updates `VOICES.md`.
+   `true` only if the user accepts the silent lines. It also updates `VOICES.md`. If the NPC has a talking head, run
+   `LipSyncBaker.Bake(v)` on the linked voice even when nothing was recorded (it fills only the missing clips).
 2. Update the NPC's `CLAUDE.md`: a **Voice** row in *Asset Reference* (voice, what is recorded, why it fits; see
    `TentMate/CLAUDE.md`), and remove any mention of a borrowed voice.
 3. Run the EditMode tests `Tests.EditMode.VoiceReportTests` and `Tests.EditMode.NpcVoiceDataTests`, then reopen the scenes

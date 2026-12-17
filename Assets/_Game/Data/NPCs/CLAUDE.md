@@ -60,6 +60,12 @@ uses is asked for all of them), then link the NPC and record its own. `/NPC:voic
 `_voiced` (and the delivery) on its text nodes: the tool then asks its voice for them (Old Hobb, `Voice_OldMale1_Finley`, is the first). After changing a voice: `Tools/Audio/NPC Voices` → **Update VOICES.md** (tested). `_ownBarks` gives an NPC its own set for a
 situation (`BarkKind`), in `<Npc>/Barks/Barks_<Folder>_<Kind>` (Warden, GangDoorman); unlisted = shared lines in its own voice.
 
+**Head:** every new NPC gets a **talking head** in `NPCEntity._head` (`Data/Characters/Heads/HeadAppearance_<Name>Talking`: blinks, looks at the
+player, lip sync) and a `_skinTone`. Borrow one that fits, or give a named character their own with `/characters:portrait-face` (sharper, with
+Meshy credits: `/characters:meshy-head`). Never assign a head without `Talking` (still, only a source); an empty `_head` is the
+default still head (some older nameless NPCs). The voice needs its mouth data (`Tools/Audio/Make Lip Sync Data`). List and recipe:
+`Art/Characters/Humanoids/HEADS_SKIN.md` → *NPC talking heads*.
+
 Every `NPC_<Name>.asset` references `WitnessProfile_Humanoid` in `_witnessProfile` (reaction to a sneaking player;
 auto-assigned by `NPCEntity.Reset()` from the Create menu, **not** when created through MCP / `CreateInstance` — set
 it explicitly). Swap to another `WitnessProfile_*` to make one NPC react differently; null = never reacts.
@@ -124,12 +130,13 @@ Use the command `/NPC:create` — it handles the full scaffold interactively:
 1. Asks for the NPC name
 2. Creates `<NPCName>/` folder
 3. Creates `NPC_<NPCName>.asset` (type: `Game/NPC/NPC Data`)
-4. Walks through `NPC_IDENTITY_TEMPLATE.md` fields and creates `<NPCName>/CLAUDE.md` with the filled identity
+4. Walks through `NPC_IDENTITY_TEMPLATE.md` fields and creates `<NPCName>/CLAUDE.md` with the filled identity; asks for the talking head and
+   skin tone
 5. Creates `Dialogues/` and `Memories/` subfolders
 
 Manual path (if not using the command):
 1. Create `<NPCName>/` folder under `Assets/_Game/Data/NPCs/`
-2. Create `NPC_<NPCName>.asset` inside it
+2. Create `NPC_<NPCName>.asset` inside it, with its voice, talking head and skin tone (above)
 3. Copy `NPC_IDENTITY_TEMPLATE.md`, fill all fields, save as `<NPCName>/CLAUDE.md`
 4. Create `Dialogues/` and `Memories/` subfolders
 

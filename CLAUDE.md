@@ -73,7 +73,7 @@ The `bmad-cis-*` skills were added by hand and are not managed by the installer.
 |-----------------|-------------|
 | `gds-quick-dev` | Spec and implement a feature (current default flow) |
 | `gds-code-review` | Adversarial review after a feature is complete |
-| `NPC:create`, `NPC:dialogue`, `NPC:teach-dialogue` | NPC data + dialogue authoring |
+| `NPC:create`, `NPC:dialogue`, `NPC:teach-dialogue` | NPC data (incl. voice, talking head, skin tone) + dialogue authoring |
 | `NPC:shop-dialogue` | Create / edit an NPC shop: topic, stock (scene `InventorySystem` via `Editor/NPCs/NpcShopEditor`), visibility conditions |
 | `NPC:voice <NPC>` | Give an NPC a voice: design → an existing voice that fits, or candidates on ElevenLabs (free to listen to) → voice asset → its lines recorded with the user's credits (asks first) → link. Editor side: `VoiceCasting` |
 | `quests:design` → `quests:implement` → `quests:audit` | Quest spec, Unity assets, then validation (all use the MCP `quest_report` tool) |
@@ -81,8 +81,8 @@ The `bmad-cis-*` skills were added by hand and are not managed by the installer.
 | `items:icon-prompt <item>` | Build a Gothic-style icon prompt + Meshy `text_to_image` call from the `Art/UI/Items` template |
 | `ui:create <element\|screen> [state]` | Build prompts for implementable UI sprites (full-bleed, 9-slice, shared across screens) from the `Art/UI` sprite catalog, with `generate_image` calls and Unity import settings |
 | `characters:concept-prompt <outfit>` | Build a T-pose character concept prompt (base hero + outfit) for Meshy image-to-3D, from the `Art/Characters/Humanoids` template |
-| `characters:portrait-face [NPC]` | Give an NPC a portrait-matched face: front + side portrait prompts, then MediaPipe fit, projection, bake and assign (asks which NPC when none is given) |
-| `characters:meshy-head [NPC]` | Give an NPC a Meshy 3D head from its portrait pair: generation (30 credits, asks first), trim, landmarks, ear fit, bake onto the canonical head, verify and assign |
+| `characters:portrait-face [NPC]` | Give an NPC a portrait-matched face: front + side portrait prompts, then MediaPipe fit, projection, bake, and the **talking head** built from it, which is the one assigned (asks which NPC when none is given) |
+| `characters:meshy-head [NPC]` | Give an NPC a sharper face from a Meshy 3D head of its portrait pair: generation (30 credits, asks first), trim, landmarks, ear fit, bake onto the canonical head, then the **talking head** built from it, verified and assigned |
 | `world:design-area <region> [phase]` | Design a region of the valley at area scale: brief and spatial program (landmarks, vistas, routes and loops, height layers, danger), terrain and forest brief, then terrain and massing checked from every vista (`Tools/World/area_views.py`), ending in a queue of sites for `world:build-site`; two pauses |
 | `world:build-site <site> [phase]` | Take one graybox site of a designed area to final look: site survey and program, concept pack (massing captures, image-to-image prompts, build brief), user's artworks and verdict, then the build (dresser / generated prefab / tool-assembled kit) and its ground (terrain paint, grass, clutter, decals from `camp-ground.json`) with two pauses; builds are split into pieces the user can move by hand |
 | `perso:playtest-triage [session]` | After a playtest recorded with **F8** in game (voice note + screenshot + context, `Scripts/Debug/CLAUDE.md`): transcribe the clips locally (faster-whisper) and file one typed markdown per remark (`bug` / `improvement` / `suggestion` / `idea` / `unclear`) in `docs/Playtest/<date>/` |
@@ -175,7 +175,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 | Quest / skill data | `Data/Quests/CLAUDE.md`, `Data/Skills/CLAUDE.md` | Quest and skill assets |
 | Facts | `Data/Facts/CLAUDE.md` | Fact types, keys, who sets / reads them, naming |
 | Quest Explorer | `Editor/QuestExplorer/CLAUDE.md` | `Tools/Quests/Quest Explorer`: reference index, validator, editing; `QuestReport` + MCP `quest_report` for Claude |
-| Character models | `Art/Characters/Humanoids/CLAUDE.md` (+ `PIPELINE.md`, `HEADS_SKIN.md`) | Character concept + face portrait prompt templates, talking gesture clips (Mixamo download, trim, fixes), turn-in-place clips; topic files: Meshy → Mixamo → Unity pipeline, body swap, head/body split; NPC heads, portrait faces, Meshy heads, skin tones |
+| Character models | `Art/Characters/Humanoids/CLAUDE.md` (+ `PIPELINE.md`, `HEADS_SKIN.md`) | Character concept + face portrait prompt templates, talking gesture clips (Mixamo download, trim, fixes), turn-in-place clips; topic files: Meshy → Mixamo → Unity pipeline, body swap, head/body split; NPC heads (NPCs wear talking heads; portrait and Meshy heads are their sources), skin tones |
 | Combat animations | `Art/Characters/Humanoids/Animations/Combat/CLAUDE.md` (+ `BAKE_RECIPES.md`, `MESHY_PROMPTS.md`) | Attack clip events, per-clip hit/combo timings; topic file: Blender / `.anim` bake recipes |
 | Humanoid controller | `Art/Characters/Humanoids/Controllers/CLAUDE.md` | `Humanoid_Template` layers/params, SMB wiring, combo transition rules |
 

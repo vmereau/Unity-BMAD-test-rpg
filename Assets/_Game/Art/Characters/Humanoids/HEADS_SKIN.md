@@ -1,8 +1,8 @@
-# NPC Heads and Skin — head variants, portrait faces, Meshy heads, skin tones
+# NPC Heads and Skin — head variants, portrait faces, Meshy heads, talking heads, skin tones
 
-> Read when making or editing an NPC head (painted variant, portrait face or Meshy head), its skin mask, or skin tones
-> (`SG_SkinLit`, `SkinToneSO`). Run the portrait flow with `/characters:portrait-face`. Portrait prompt: `CLAUDE.md`
-> → *Face Portrait Prompt*; neck contract: `PIPELINE.md` → *Head / body split*.
+> Read when making or editing an NPC head (painted variant, portrait face, Meshy head or talking head), its skin mask, or skin tones
+> (`SG_SkinLit`, `SkinToneSO`). **NPCs wear talking heads** (*NPC talking heads* below): the other kinds are only their sources.
+> Run the portrait flow with `/characters:portrait-face`. Portrait prompt: `CLAUDE.md` → *Face Portrait Prompt*; neck contract: `PIPELINE.md` → *Head / body split*.
 
 ---
 
@@ -181,6 +181,10 @@ Gotchas:
 
 ## NPC talking heads (spec-npc-talking-head-prototype, spec-npc-talking-heads-batch-1, -2)
 
+**Rule: every head put on an NPC is a talking head** (it blinks, looks at the player, moves its lips). A painted, portrait or Meshy head is
+its source: exported and baked, never assigned. `/characters:portrait-face` and `/characters:meshy-head` end with the steps below.
+An NPC without a face of their own borrows one of the talking heads listed here.
+
 Shipped, all 14 NPC heads: `TamTalking` (NPC_BeatenWorker), `WardenTalking`, `TentMateTalking`, `StorekeeperTalking` from their Meshy
 sources; `Cook`, `Blacksmith` (+ the sandbox NPCs), `Brann` (NPC_StashOwner), `Harl` (NPC_RacketGuard), `DockGuard` (+ LeadHunter),
 `GuardLeft`, `GuardRight` (+ TimberBoss), `WarehouseGuard` (+ FarmReeve), `Bandit` (+ QuarryOverseer), `Tob` (NPC_KitchenHand) + `Talking` from the
@@ -197,7 +201,13 @@ mesh with a painted mouth and lids, so they can't talk. This is **another base h
    FBX bakes as it was before. The bake saves every unsaved asset.
 4. `HeadAppearance_<Name>`: set `_face` to `FaceAnimationConfig` (blend shapes and `_face` go together, tested); `_head` on the NPC.
 5. `Tools/Audio/Make Lip Sync Data` on the NPC's voice (`Scripts/Audio/CLAUDE.md` → Lip sync).
-6. Tests: the NPC's head in `NpcHeadAppearanceTests`, the material count in `NpcSkinToneTests`.
+6. Tests: the NPC's head in `NpcHeadAppearanceTests` (`Assigned`), the material count in `NpcSkinToneTests` (+1 per new `M_Head_*`: a new
+   source counts too).
+7. Checks: `verify_head_variants.cs` (posed join gap ≤ 0.02 mm), `verify_head_tones.cs` (untoned diff 0/255; old and new head in the NPC's
+   tone, dressed in what they wear, from the back and side), the EditMode tests, then a voiced line and a blink in game.
+
+**The source changed** (portrait redone, a Meshy head bought for someone who already talks): point `base_config` at the new source
+(for a *meshy* one add `fit.skull_from: "today"`), then redo steps 2, 3 and 7. `_head` stays: the talking head keeps its name.
 
 - Shapes: `Mouth_A`–`Mouth_H` (Rhubarb's letters), `Blink`, `LookLeft/Right/Up/Down` (the character's own left / right),
   `Smile`, `Sad`. 100 = the intended maximum. The baker refuses a shape that moves anything at or below the neck ring.

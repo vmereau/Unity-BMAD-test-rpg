@@ -1,13 +1,14 @@
 ---
-description: Give an NPC a Meshy-generated 3D head — multi-image-to-3D from its portrait pair, trim, landmarks, ear fit, bake onto the canonical head, verify and assign
+description: Give an NPC a Meshy-generated 3D head — multi-image-to-3D from its portrait pair, trim, landmarks, ear fit, bake onto the canonical head, then build its talking version, verify and assign that one
 argument-hint: <NPC or head name(s), e.g. "Cook" or "Cook, Blacksmith"> (empty = pick from the NPCs with a portrait pair)
 ---
 
 Your task is to give one or more NPCs a **Meshy head** (spec-npc-meshy-heads): a Meshy multi-image-to-3D generation of the
 NPC's front + side portraits is used as a **shape + texture source only**, shrinkwrapped and baked onto the canonical
-head, so the neck join, skin mask, tones, bake and verify contracts stay those of every other head. Work through the
-steps in order and **stop at every HALT**. Several NPCs: run each step for all of them before moving on (generations in
-parallel), but never skip a HALT.
+head, so the neck join, skin mask, tones, bake and verify contracts stay those of every other head. That head can't talk: it is the
+**source** of the talking head the NPC wears (Step 7). It costs credits and gives a **sharper** face; a portrait head alone already
+gives a talking one for free (`/characters:portrait-face`). Work through the steps in order and **stop at every HALT**.
+Several NPCs: run each step for all of them before moving on (generations in parallel), but never skip a HALT.
 
 **Never** call `generate_image` / OpenRouter, rig the Meshy mesh, or ship it as a mesh.
 
@@ -15,7 +16,7 @@ parallel), but never skip a HALT.
 
 Read in full, they are the source of truth (never restate them from memory):
 - `.claude/rules/meshy-mcp.md` (cost rules, multi-image head quirks)
-- `Assets/_Game/Art/Characters/Humanoids/HEADS_SKIN.md`: *NPC Meshy heads* (recipe, gotchas), *NPC skin tones*
+- `Assets/_Game/Art/Characters/Humanoids/HEADS_SKIN.md`: *NPC Meshy heads* (recipe, gotchas), *NPC talking heads*, *NPC skin tones*
 - the `meshy` section of `Tools/Blender/make_head_variant.py` (`MESHY_DEFAULTS` and the comments under it)
 - an existing config to copy: `Tools/Blender/configs/heads/storekeepermeshy.json`
 
@@ -24,8 +25,8 @@ Read in full, they are the source of truth (never restate them from memory):
 - Candidates need a portrait pair: `Tools/Blender/configs/heads/refs/<name>_front.png` + `<name>_side.png`. An NPC
   without one → run `/characters:portrait-face <NPC>` first for the prompts (stop at its Step 3 images), then come back.
 - A head already has a Meshy head if `Tools/Blender/configs/heads/<name>meshy.json` exists: say so and ask whether to redo it.
-- Map head → NPC: search `Assets/_Game/Data/NPCs/*/NPC_*.asset` for the head's `HeadAppearance_<Name>.asset` GUID
-  (a head can be used by an NPC with another name: the `Tam` head is on `NPC_BeatenWorker`). Read the NPC's `_skinTone`
+- Map head → NPC: search `Assets/_Game/Data/NPCs/*/NPC_*.asset` for the GUID of `HeadAppearance_<Name>Talking.asset`
+  (a head can be used by an NPC with another name: `TamTalking` is on `NPC_BeatenWorker`). Read the NPC's `_skinTone`
   (null = untoned).
 
 If `$ARGUMENTS` names NPCs or heads, use them; otherwise ask with `AskUserQuestion` (up to 4 candidates with a pair).
@@ -78,21 +79,31 @@ catastrophically wrong — minor defects are fixed in Blender / config). **HALT*
    on tweaks (`MESHY_DEFAULTS` overrides in the `meshy` block: `skin_patches` when hair or a mark covers the forehead /
    cheeks, `depth_band_m`, `eye_front_scale`).
 
-## Step 6 — Export, bake, assign
+## Step 6 — Export and bake the source
 
 1. `ns["run"](config, export=True, render=False)`.
 2. Unity: `refresh_unity(mode="if_dirty", wait_for_ready=true)`, then `execute_code`:
    `try { Game.Editor.Characters.SkinnedHeadVariantBaker.BakeAll(); return "baked"; } catch (System.Exception e) { return "FAIL: " + e.Message; }`
    (not in play mode). If the call returns nothing (MCP reconnect during import), wait for ready and run it again.
-3. Assign `Data/Characters/Heads/HeadAppearance_<Name>Meshy.asset` to the NPC's `NPCEntity._head` (SerializedObject on
-   `_head`, `AssetDatabase.SaveAssets()`); keep `_skinTone`. Check `git diff` on the NPC asset (an extra default line such
-   as `_combatStyle: {fileID: 0}` is Unity serializing a new field: harmless).
+3. **Don't assign `HeadAppearance_<Name>Meshy`:** it is a still head, and an NPC who already talks would stop.
+
+## Step 7 — Talking head (HALT)
+
+Follow `HEADS_SKIN.md` → *NPC talking heads*, steps 1 to 6:
+1. Config `configs/heads/<name>talking.json` (copy `wardentalking.json`): `base_config` = the `<name>meshy.json` of Step 4, his own iris. It
+   exists already (built from the painted or portrait head) → see *The source changed* there.
+2. Build, then show `Temp/TalkingHead/<Name>Talking/_neutral.png` (Meshy head above, new below) and `_poses.png` (mouth open, blink,
+   gaze, smile). Replacing a talking head → show the one worn today too. **HALT** for approval before `--export` and Unity.
+3. Assign `Data/Characters/Heads/HeadAppearance_<Name>Talking.asset` to the NPC's `NPCEntity._head` (SerializedObject on
+   `_head`, `AssetDatabase.SaveAssets()`), set its `_face`, make the voice's mouth data; keep `_skinTone`.
+   Check `git diff` on the NPC asset (an extra default line such as `_combatStyle: {fileID: 0}` is Unity serializing a new field: harmless).
 4. Tests that list shipped heads: update the NPC's row in `Assets/Tests/EditMode/NpcHeadAppearanceTests.cs` →
-   `Assigned` to the new head, and add 1 per new head to the head-material count in
+   `Assigned` to the talking head, and add 1 per new head (the Meshy source and the talking head both count) to the head-material count in
    `NpcSkinToneTests.SkinMaterials_UseSkinShader_BaseAndArmorHaveMasks` (`Assert.AreEqual(<n>, heads, ...)`).
 
-## Step 7 — Verify (HALT)
+## Step 8 — Verify (HALT)
 
+On the **talking** head(s):
 - Join gap: the posed exposed-join check of `Tools/Blender/verify_head_variants.cs` (5 clips × 8 poses) for the new
   head(s): ≤ 0.02 mm (shipped heads: 0.0002 mm).
 - Tones: `Tools/Blender/verify_head_tones.cs` logic with a `PLAN` of old head / new head / new head in Company armor per
@@ -100,15 +111,16 @@ catastrophically wrong — minor defects are fixed in Blender / config). **HALT*
   first render of a fresh preview scene can differ): must be 0/255 on every head. A Fair row is a good extra check for
   untoned texels. An IO error writing the PNG → write to a new file name (an open viewer locks it).
 - Run the EditMode tests (`run_tests`): all must pass.
+- In Play mode: the NPC blinks, looks at the player in a dialogue and moves their lips on a voiced line (no voice: mouth still).
 - Show the sheet. **HALT** for approval.
 
-## Step 8 — Wrap up
+## Step 9 — Wrap up
 
-- Docs: add the head to the *Shipped* line of `HEADS_SKIN.md` → *NPC Meshy heads*; record any new gotcha there, and any
+- Docs: add the talking head to the *Shipped* line of `HEADS_SKIN.md` → *NPC talking heads* and its source to *NPC Meshy heads*; record any new gotcha there, and any
   new Meshy behaviour in `.claude/rules/meshy-mcp.md`.
 - Byte-identity spot check: re-export one portrait head with `export=["texture","mask"], render=False` and confirm
   `git status` shows no change for it (only if `make_head_variant.py` changed this session).
 - Summarize (credits used, ear offsets, checks, files) and offer to commit with `/perso:commit` (scope `npc`, e.g.
   `feat(npc): give the cook a meshy-generated head`). Commit the trimmed sources (`sources/meshy_heads/<name>/`, LFS),
-  the refs renders / frame / landmarks, the config, the head folder and assets, the NPC asset and the test change; the
+  the refs renders / frame / landmarks, both configs, both head folders and assets, the NPC asset and the test change; the
   `_debug_*` overlays are gitignored and the raw GLB stays in the scratchpad.
