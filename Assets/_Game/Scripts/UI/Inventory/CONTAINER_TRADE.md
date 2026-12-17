@@ -25,8 +25,13 @@ first for the shared row, then retires `InventoryPanel.prefab`). Change a consta
 - Right-click opens the shared item context menu (34C, `CLAUDE.md` → Context Menu): on the container / trader list only
   Take / Buy (its total, disabled when the player can't pay); on the player's list Put / Sell, then Equip · Put on quick
   bar, then Split stack. Esc closes the menu first (`UiCancelGuard`), the window on the next press.
-- Not done (deferred): search / sort, drop onto an empty list area (drop works on rows only, as before), a clearer
-  disabled state for the detail buttons (shared with the Inventory tab).
+- Not done (deferred): search / sort, drop onto an empty list area (drop works on rows only, as before), the
+  unavailable look below for Give and the Inventory tab's Use (their word stays bone).
+- **Unavailable Buy / Sell** (spec-unavailable-button-look): `SlateButton.SetAvailable(button, label, available)` greys the
+  word (`UiSlate.Disabled`) with the outline (the prefab's disabled tint, written by `SkinActionButtons(root, greyDisabled:
+  true)`); a ColorTint button only tints its outline, so never set `interactable` alone on these. The card's price turns
+  danger when the buyer can't pay (`ItemDetailPanelUI.Show(…, affordable)`, `BulkTransferRules.CanPay`). A double click on
+  a row the player can't pay for → refusal toast `NPCTradeUI.NOT_ENOUGH_GOLD` on `_onTradeRefused`.
 
 ---
 

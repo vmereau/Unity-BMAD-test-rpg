@@ -70,7 +70,7 @@ namespace Game.UI
         private void SetButton(string label, bool interactable)
         {
             if (_craftLabel != null) _craftLabel.text = label;
-            if (_craftButton != null) _craftButton.interactable = interactable;
+            SlateButton.SetAvailable(_craftButton, _craftLabel, interactable);
         }
 
         private void PaintNeeds(IReadOnlyList<CraftingNeed> needs)

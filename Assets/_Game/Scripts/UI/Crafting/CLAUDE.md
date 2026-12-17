@@ -43,7 +43,7 @@
   known recipe is picked on open. The picked recipe's materials get the **"in use"** word and the raised fill
   (`ItemRowUI.SetInUse`). The card's `CookingRecipeActions`: NEEDS lines `have / need` (short ones in danger), the
   **− n + stepper** (1 … CAN MAKE, `CraftingScreenRules.ClampQuantity`; reset to 1 on a new recipe), the craft count, the
-  Cook / Forge button. Cook makes **n in one click**: n × `TryCraft`, stopping at the first failure; one notify after.
+  Cook / Forge button (like "Add to the pot" and the Experiment view's Cook: grey outline and word through `SlateButton.SetAvailable`). Cook makes **n in one click**: n × `TryCraft`, stopping at the first failure; one notify after.
   No double-click crafting.
 - **Experiment:** three 128 px `CookingIngredientSlotUI` wells (references, like action bar slots; reset on every open).
   Filled = item icon + name caption + bone edge; empty = dashed edge + "EMPTY". Filled by double-clicking a material row,

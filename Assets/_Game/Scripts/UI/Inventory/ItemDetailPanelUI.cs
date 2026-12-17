@@ -111,8 +111,9 @@ namespace Game.UI
         /// <param name="quantity">Units the price row totals (Shift bulk trade); 1 = unit price.</param>
         /// <param name="worn">The player's equipped items: the card compares <paramref name="item"/> with what equipping it
         /// would push out (<see cref="ItemComparison"/>). Null = no comparison (worn item's own card, give, crafting).</param>
+        /// <param name="affordable">False paints the price in the negative colour: the buyer can't pay it (trade).</param>
         public void Show(ItemSO item, ItemPriceContext priceContext = ItemPriceContext.Value, int quantity = 1,
-            IReadOnlyDictionary<EquipmentSlot, ItemSO> worn = null)
+            IReadOnlyDictionary<EquipmentSlot, ItemSO> worn = null, bool affordable = true)
         {
             if (item == null)
             {
@@ -125,7 +126,7 @@ namespace Game.UI
             PaintComparison(item, worn);
             PaintStats(item);
             PaintDescription(item);
-            PaintPrice(item, priceContext, quantity);
+            PaintPrice(item, priceContext, quantity, affordable);
 
             if (_canvasGroup != null)
             {
@@ -237,7 +238,7 @@ namespace Game.UI
             if (hasDescription && _descriptionText != null) _descriptionText.text = item.description;
         }
 
-        private void PaintPrice(ItemSO item, ItemPriceContext context, int quantity)
+        private void PaintPrice(ItemSO item, ItemPriceContext context, int quantity, bool affordable)
         {
             bool showPrice = ItemDetailFormatter.ShowsPrice(context);
             if (_priceSection != null) _priceSection.SetActive(showPrice);
@@ -252,7 +253,7 @@ namespace Game.UI
             if (_priceLabelText != null) _priceLabelText.text = ItemDetailFormatter.GetPriceLabel(context, quantity);
             if (_priceValueText == null) return;
             _priceValueText.text = $"{ItemDetailFormatter.GetPrice(item, context, quantity)}g";
-            _priceValueText.color = _priceColor;
+            _priceValueText.color = affordable ? _priceColor : _negativeColor;
         }
 
         private static readonly System.Func<RecipeFact, bool> RecipeKnownCheck = IsRecipeKnown;

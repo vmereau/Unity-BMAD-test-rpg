@@ -34,7 +34,7 @@ namespace Game.UI
         [SerializeField] private GameEventSO_String _onCraftingRefused;
         [Tooltip("A hub tab refused to open (OnTabRefused, UIScreenManager): \"I have no map.\"")]
         [SerializeField] private GameEventSO_String _onTabRefused;
-        [Tooltip("A trade refused (OnTradeRefused, NPCTradeUI Sell all trade goods): \"The trader can't pay for them.\"")]
+        [Tooltip("A trade refused (OnTradeRefused, NPCTradeUI): \"The trader can't pay for them.\", \"You don't have enough gold.\"")]
         [SerializeField] private GameEventSO_String _onTradeRefused;
 
         [Header("Quest progress (spec-quest-progress-toast)")]

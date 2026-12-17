@@ -62,7 +62,7 @@ namespace Game.Editor
             if (inventory.StartsWith("ERROR")) return inventory;
 
             BuildContainer(heading, goldChanged);
-            B.EditPrefab(TradeActionsPrefab, null, B.SkinActionButtons);
+            B.EditPrefab(TradeActionsPrefab, null, root => B.SkinActionButtons(root, greyDisabled: true));
             BuildTrade(heading);
             BuildGive(heading);
             string canvas = BuildCanvas();

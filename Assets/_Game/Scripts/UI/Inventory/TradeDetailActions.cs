@@ -47,7 +47,8 @@ namespace Game.UI
             _buyButton.gameObject.SetActive(true);
             if (_buyLabel == null) _buyLabel = _buyButton.GetComponentInChildren<TMP_Text>(true);
             if (_buyLabel != null) _buyLabel.text = BulkTransferRules.ActionLabel("Buy", quantity);
-            _buyButton.interactable = playerGold != null && playerGold.Gold >= item.buyValue * Mathf.Max(1, quantity);
+            SlateButton.SetAvailable(_buyButton, _buyLabel,
+                playerGold != null && BulkTransferRules.CanPay(item.buyValue, quantity, playerGold.Gold));
             _buyButton.onClick.AddListener(() => owner.BuyBatch(slotIndex));
         }
 
@@ -59,7 +60,8 @@ namespace Game.UI
             if (!canSell) return;
             if (_sellLabel == null) _sellLabel = _sellButton.GetComponentInChildren<TMP_Text>(true);
             if (_sellLabel != null) _sellLabel.text = BulkTransferRules.ActionLabel("Sell", quantity);
-            _sellButton.interactable = npcGold != null && npcGold.Gold >= item.sellValue * Mathf.Max(1, quantity);
+            SlateButton.SetAvailable(_sellButton, _sellLabel,
+                npcGold != null && BulkTransferRules.CanPay(item.sellValue, quantity, npcGold.Gold));
             _sellButton.onClick.AddListener(() => owner.SellBatch(slotIndex));
         }
     }

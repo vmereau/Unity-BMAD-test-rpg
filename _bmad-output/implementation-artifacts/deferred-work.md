@@ -215,8 +215,8 @@ Trade, container and crafting screens (and the shared `ItemDetailPanel`):
   alpha ~92 %.
 - **Default Unity buttons** — Buy / Sell / Take / Put / Cook / Craft and the Experiment / Recipes tabs use the white
   `Background` sprite with black 30 pt text: off-style against the dark Gothic panels and `UI_SlotWell`. Make a dark /
-  brass 9-slice button (`ui:create`) with light text and clear hover / pressed / disabled states; Buy should look
-  disabled when unaffordable.
+  brass 9-slice button (`ui:create`) with light text and clear hover / pressed / disabled states; ~~Buy should look
+  disabled when unaffordable~~ (done 2026-12-17, `spec-unavailable-button-look.md`).
 - **Active crafting tab not obvious** — reuse the brass active tint from the inventory filter tabs.
 - **Small / italic secondary text** — category line 16 pt `#A0A0A0` (borderline contrast) and italic descriptions
   16–17 pt grey; aim for ≥ 18 pt and less italic body text at 1080p.
@@ -2394,7 +2394,8 @@ Friendly, so settle these before a join ships:
 
 - **Out of scope, left as they were:** search and sorting in the lists, multi-select, junk marking, comparison lines
   against the equipped item, the context menu's look, drop onto an empty list area (drop works on rows only), a clearer
-  disabled state for the detail buttons (shared with the Inventory tab), and the crafting screen (still on
+  disabled state for the detail buttons (shared with the Inventory tab; Buy / Sell done 2026-12-17,
+  `spec-unavailable-button-look.md`, the Inventory tab's Use and Give left), and the crafting screen (still on
   `ItemSlot.prefab`, which stays until `CookingUI` gets the look).
 - **Long NPC names in a column title** (edge-case review): "Give to <NPC>" and the trader's name are 26 pt condensed caps
   with no width cap, so a name over ~30 letters runs past the hairline into the card lane. Today's names are short; cap
@@ -2672,3 +2673,11 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - **The body slides about 1 m when the get-up starts**: `getting up` begins with the hips at the root while `knocked down` ends with
   them 1.1 m behind it (XZ baked into the pose), so the 0.1 s blend drags the body forward. Pre-existing. It needs the two clips
   lined up (a root offset on one of them), or root motion on the fall.
+
+## From spec-unavailable-button-look (2026-12-17, its review)
+
+- **"Sell all trade goods" can move the selection to another item** (pre-existing, read in the code, not reproduced): the gold event
+  of each sale repaints the old row index (`NPCTradeUI.HandleGoldChanged` → `RepaintSelection`), so with two trade-good stacks before
+  the picked row the card jumps to a later item and the next Sell click sells that one. Capture `_selectedItem`, index and side before
+  the loop; `SellAllTradeGoodsTests` doesn't wire `_onGoldChanged`, so it can't see it.
+- **The Oilcloth Bundle (0g, not a quest item) still shows an enabled Sell** that does nothing: see *Free items can't be traded* above.

@@ -71,7 +71,7 @@ centre, bark subtitles bottom centre. No minimap, no quest markers. Built by **`
 - `GameEventSO_String` — `OnCombatNotification` (verbatim toast text, e.g. "Out of arrows"; raised by `PlayerCombat` — wired on `Player.prefab` and `UICanvas.prefab`)
 - `GameEventSO_String` — `OnRecipeLearned` (dish name, raised by recipe items) / `OnMealBonusGained` (bonus text, raised by food items) — consumed by `NotificationToastUI`
 - `GameEventSO_String` — `OnTabRefused` (`UIScreenManager` when a gated hub tab refuses: "I have no map."; wired on `UICanvas.prefab` by `MapSlateLayoutBuilder`) — refusal toast, consumed by `NotificationToastUI`
-- `GameEventSO_String` — `OnTradeRefused` (`NPCTradeUI` when Sell all trade goods sells nothing: "The trader can't pay for them."; wired on `UICanvas.prefab` by `ItemContextMenuLayoutBuilder`) — refusal toast, consumed by `NotificationToastUI`
+- `GameEventSO_String` — `OnTradeRefused` (`NPCTradeUI` when Sell all trade goods sells nothing: "The trader can't pay for them.", and on a purchase without the gold: "You don't have enough gold."; wired on `UICanvas.prefab` by `ItemContextMenuLayoutBuilder`) — refusal toast, consumed by `NotificationToastUI`
 - `GameEventSO_String` — `OnSleepRefused` (`SleepSystem`) / `OnCraftingRefused` (`CookingSystem` when a station's required skill is missing, e.g. "You need the Smithing skill"; wired on `Player.prefab` and `UICanvas.prefab`) — verbatim refusal toasts, consumed by `NotificationToastUI`
 - `GameEventSO_String` — `OnLockpickFailed` (payload is the full toast text from `LockpickRules.FailureMessage`; raised by `DoorSystem` / `ContainerSystem` when a locked attempt lacks the skill or a lockpick)
 

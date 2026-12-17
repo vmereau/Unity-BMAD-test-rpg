@@ -20,6 +20,16 @@ namespace Tests.EditMode
             Assert.AreEqual(expected, BulkTransferRules.Quantity(bulk, slotCount, unitPrice, budget));
         }
 
+        [TestCase(6, 1, 0, false, TestName = "CanPay_EmptyPurse")]
+        [TestCase(6, 1, 6, true, TestName = "CanPay_ExactPrice")]
+        [TestCase(6, 3, 17, false, TestName = "CanPay_WholeBatchCounts")]
+        [TestCase(6, 0, 5, false, TestName = "CanPay_ZeroQuantityIsOne")]
+        [TestCase(0, 1, 0, true, TestName = "CanPay_FreeItem")]
+        public void CanPay_ComparesTheBatchWithThePurse(int unitPrice, int quantity, int gold, bool expected)
+        {
+            Assert.AreEqual(expected, BulkTransferRules.CanPay(unitPrice, quantity, gold));
+        }
+
         [TestCase("Buy", 1, "Buy")]
         [TestCase("Buy", 0, "Buy")]
         [TestCase("Buy", 7, "Buy ×7")]

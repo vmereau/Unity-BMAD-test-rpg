@@ -44,7 +44,7 @@ namespace Game.UI
         [SerializeField] private TMP_Text _sellAllLabel;
         [Tooltip("OnTitledToast: \"SOLD\" — \"5 trade goods for 42g\".")]
         [SerializeField] private GameEventSO_TitledToast _onTitledToast;
-        [Tooltip("OnTradeRefused: Not possible toast when the trader can pay for none.")]
+        [Tooltip("OnTradeRefused: Not possible toast when the trader can pay for none, or the player can't pay for a purchase.")]
         [SerializeField] private GameEventSO_String _onTradeRefused;
 
         [Header("Economy")]
@@ -71,6 +71,8 @@ namespace Game.UI
 
         private const string DEFAULT_TRADER_TITLE = "Trader";
         private const string NO_GOLD = "-";
+        /// <summary>Refusal toast of a purchase the player can't pay for.</summary>
+        public const string NOT_ENOUGH_GOLD = "You don't have enough gold.";
 
         private GoldSystem _npcGoldSystem;
 
@@ -281,7 +283,10 @@ namespace Game.UI
             _selectedItem = item;
             if (_detailPanelUI == null) return;
             int qty = BatchSize(slotIndex, side);
-            _detailPanelUI.Show(item, side == TradeSide.NPC ? ItemPriceContext.Buy : ItemPriceContext.Sell, qty, Worn);
+            bool buying = side == TradeSide.NPC;
+            GoldSystem buyer = buying ? _goldSystem : _npcGoldSystem;
+            bool affordable = buyer != null && BulkTransferRules.CanPay(buying ? item.buyValue : item.sellValue, qty, buyer.Gold);
+            _detailPanelUI.Show(item, buying ? ItemPriceContext.Buy : ItemPriceContext.Sell, qty, Worn, affordable);
             if (_cardFollower != null) _cardFollower.MarkLayoutDirty(); // the card's height follows its content
             _tradeActions?.Bind(this, slotIndex, item, side, _goldSystem, _npcGoldSystem, qty);
         }
@@ -518,6 +523,12 @@ namespace Game.UI
             if (_npcInventory == null || _goldSystem == null || index < 0 || index >= _npcInventory.Count) return;
             ItemSO item = _npcInventory.Items[index].Item;
             if (item == null) return;
+            if (!BulkTransferRules.CanPay(item.buyValue, 1, _goldSystem.Gold)) // a double click on an unaffordable row
+            {
+                GameLog.Info(TAG, $"Buy refused: {item.itemName} costs {item.buyValue}g, player has {_goldSystem.Gold}g");
+                _onTradeRefused?.Raise(NOT_ENOUGH_GOLD);
+                return;
+            }
             int units = TradeUnits(_npcInventory, _playerInventory, _goldSystem, _npcGoldSystem, item, index,
                                    item.buyValue, quantity);
             if (units == 0) return;

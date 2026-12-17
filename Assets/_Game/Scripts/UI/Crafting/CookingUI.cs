@@ -58,6 +58,7 @@ namespace Game.UI
         [Tooltip("RESULT line value: state text, the known dish, or Unknown result.")]
         [SerializeField] private TMP_Text _resultValueText;
         [SerializeField] private Button _cookButton;
+        private TMP_Text _cookLabel; // the button's word, greyed with it
         [Tooltip("Last cook / refusal message, under Cook.")]
         [SerializeField] private TMP_Text _messageText;
         [Tooltip("Given when the experiment matches no station recipe.")]
@@ -617,7 +618,9 @@ namespace Game.UI
                 _resultValueText.overflowMode = UiSlate.EllipsisCut(_resultValueText); // "…" only when upright
                 _resultValueText.color = preview != null ? UiSlate.Bone : UiSlate.TextSecond;
             }
-            if (_cookButton != null) _cookButton.interactable = state == ExperimentState.Ready && (match != null || _failedDish != null);
+            if (_cookLabel == null && _cookButton != null) _cookLabel = _cookButton.GetComponentInChildren<TMP_Text>(true);
+            SlateButton.SetAvailable(_cookButton, _cookLabel,
+                state == ExperimentState.Ready && (match != null || _failedDish != null));
         }
 
         private void PaintCard()

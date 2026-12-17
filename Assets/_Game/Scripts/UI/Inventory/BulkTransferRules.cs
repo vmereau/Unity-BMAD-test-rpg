@@ -28,6 +28,11 @@ namespace Game.UI
             return qty < 1 ? 1 : qty;
         }
 
+        /// <summary>The purse covers the whole batch. Always true at 0g, where the trade itself is still refused
+        /// (<c>GoldSystem.TrySpend</c>).</summary>
+        public static bool CanPay(int unitPrice, int quantity, int gold) =>
+            gold >= unitPrice * (quantity < 1 ? 1 : quantity);
+
         /// <summary>"Buy" at ×1, "Buy ×7" above.</summary>
         public static string ActionLabel(string verb, int quantity) =>
             quantity > 1 ? $"{verb} ×{quantity}" : verb;

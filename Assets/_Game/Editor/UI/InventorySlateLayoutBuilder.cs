@@ -325,7 +325,9 @@ namespace Game.Editor
         }
 
         /// <summary>Slate well buttons (bone edge, bone label, torch when pressed), 120×40, under <paramref name="root"/>.</summary>
-        internal static void SkinActionButtons(GameObject root)
+        /// <param name="greyDisabled">The outline turns <see cref="UiSlate.Disabled"/> like the word (<see cref="SlateButton"/>:
+        /// trade and crafting); else the faded outline of the buttons whose word stays bone (inventory, container, give).</param>
+        internal static void SkinActionButtons(GameObject root, bool greyDisabled = false)
         {
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BodyFont);
             var group = root.GetComponent<HorizontalLayoutGroup>();
@@ -346,7 +348,7 @@ namespace Game.Editor
                 colors.highlightedColor = Color.white;
                 colors.pressedColor = UiSlate.Torch;
                 colors.selectedColor = UiSlate.Bone;
-                colors.disabledColor = UiSlate.WithAlpha(UiSlate.TextSecond, 0.5f);
+                colors.disabledColor = greyDisabled ? UiSlate.Disabled : UiSlate.WithAlpha(UiSlate.TextSecond, 0.5f);
                 colors.colorMultiplier = 1f;
                 colors.fadeDuration = 0.05f;
                 button.colors = colors;

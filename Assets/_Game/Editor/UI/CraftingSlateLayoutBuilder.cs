@@ -232,7 +232,7 @@ namespace Game.Editor
                 B.Get<LayoutElement>(buttonRow).preferredHeight = 54f;
                 if (craftButton == null) craftButton = T.BuildButton(buttonRow, "CraftButton", "Cook").transform;
                 craftButton.SetParent(buttonRow, false);
-                B.SkinActionButtons(buttonRow.gameObject);
+                B.SkinActionButtons(buttonRow.gameObject, greyDisabled: true);
                 var craftLayout = B.Get<LayoutElement>((RectTransform)craftButton);
                 craftLayout.preferredWidth = craftLayout.minWidth = 200f; // "Add to the pot" fits
                 buttonRow.SetSiblingIndex(3);
@@ -479,7 +479,7 @@ namespace Game.Editor
             cookRowLayout.childControlWidth = cookRowLayout.childControlHeight = true;
             cookRowLayout.childForceExpandWidth = cookRowLayout.childForceExpandHeight = false;
             var cook = T.BuildButton(cookRow, "CookButton", "Cook");
-            B.SkinActionButtons(cookRow.gameObject);
+            B.SkinActionButtons(cookRow.gameObject, greyDisabled: true);
             var cookLayout = B.Get<LayoutElement>((RectTransform)cook.transform);
             cookLayout.preferredWidth = cookLayout.minWidth = 160f;
 
