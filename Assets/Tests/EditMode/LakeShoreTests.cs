@@ -61,7 +61,10 @@ namespace Tests.EditMode
             Assert.AreEqual(PLAIN, shore.Height(new Vector2(109.6f, 7.9f), Bank), 1e-3f, "the plain behind the cut bank");
             Assert.AreEqual(PLAIN + 3f, shore.Height(new Vector2(120.5f, 10.2f), Bank), 1e-3f, "the headland's top");
             Assert.AreEqual(PLAIN + 3f, shore.Height(new Vector2(121.5f, 9.6f), Bank), 1e-3f, "level on its plateau");
-            Assert.AreEqual(Bank(new Vector2(120.5f, 14f)), shore.Height(new Vector2(120.5f, 14f), Bank), 1e-3f, "nothing past its foot");
+            // Past the headland's foot the ground is the shore's without it (the bank line's swing still moves it there).
+            Area1WildsRules.Shore bare = Read(SHORE);
+            bare.Headlands.Clear();
+            Assert.AreEqual(bare.Height(new Vector2(120.5f, 14f), Bank), shore.Height(new Vector2(120.5f, 14f), Bank), 1e-3f, "nothing past its foot");
             Assert.AreEqual(PLAIN + 1.1f, shore.Height(new Vector2(91.5f, 4f), Bank), 1e-3f, "the rise");
             Assert.AreEqual(-1.55f, shore.Height(new Vector2(89.5f, 13.5f), Bank), 0.25f, "the beach is cut to just over the water");
             Assert.Less(shore.Height(new Vector2(89.5f, 13.5f), Bank), PLAIN - 1f);
@@ -78,14 +81,17 @@ namespace Tests.EditMode
             Assert.AreEqual(-2.6f, shore.Height(new Vector2(104.8f, 13.2f), Bank), 0.05f, "5 m wide at its end");
             Assert.Less(shore.Height(new Vector2(99.6f, 8f), Bank), -2f, "under the lake's level along its line");
             Assert.AreEqual(PLAIN, shore.Height(new Vector2(98f, 0f), Bank), 1e-4f, "nothing behind its start (the stream's own bed)");
-            Assert.AreEqual(PLAIN, shore.Height(new Vector2(92f, 11f), Bank), 1e-4f, "nor past its banks");
+            // (92, 11) is also on the west beach: past the banks the ground is the shore's without the inlet.
+            Area1WildsRules.Shore bare = Read(SHORE);
+            bare.HasInlet = false;
+            Assert.AreEqual(bare.Height(new Vector2(92f, 11f), Bank), shore.Height(new Vector2(92f, 11f), Bank), 1e-4f, "nor past its banks");
             for (float x = 84f; x <= 140f; x += 0.5f)
                 for (float z = -4f; z <= 24f; z += 0.5f)
                 {
                     var p = new Vector2(x, z);
                     if (!shore.Inlet(p, out float away, out float half, out _) || away >= half + shore.InletBank) continue;
-                    if (shore.Shelves.Any(s => Area1WildsRules.Shore.ShelfDistance(s, p, out float run) < run)) continue;
-                    Assert.LessOrEqual(shore.Height(p, Bank), Mathf.Max(Bank(p), Bank(p + Vector2.up * 3f), Bank(p - Vector2.up * 3f)) + 1e-3f, $"the inlet never fills at {p}");
+                    // Against the shore without the inlet: the rise, the beach and the shelf it crosses stay theirs.
+                    Assert.LessOrEqual(shore.Height(p, Bank), bare.Height(p, Bank) + 1e-3f, $"the inlet never fills at {p}");
                 }
         }
 

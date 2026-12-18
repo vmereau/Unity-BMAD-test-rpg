@@ -20,6 +20,9 @@ namespace Tests.EditMode
         private static void Invoke(object target, string name) =>
             target.GetType().GetMethod(name, PRIVATE).Invoke(target, null);
 
+        /// <summary>Marks the window open (<see cref="ContainerUI.TakeItems"/> moves nothing while it is shut) without its UI setup.</summary>
+        private static void MarkOpen(ContainerUI ui) => typeof(ContainerUI).GetProperty(nameof(ContainerUI.IsOpen)).SetValue(ui, true);
+
         private GameObject Go()
         {
             var go = new GameObject("GoldLootTest");
@@ -203,6 +206,7 @@ namespace Tests.EditMode
             Set(ui, "_containerInventory", source);
             Set(ui, "_playerInventory", player.inventory);
             Set(ui, "_onItemTaken", taken);
+            MarkOpen(ui);
             ui.TakeItem(0);
             Assert.AreEqual(11, player.gold.Gold);
             Assert.AreEqual(0, player.inventory.Count);
@@ -227,6 +231,7 @@ namespace Tests.EditMode
             Set(ui, "_containerInventory", source);
             Set(ui, "_playerInventory", player.inventory);
             Set(ui, "_onItemTaken", taken);
+            MarkOpen(ui);
             ui.TakeItem(0);
             Assert.AreEqual(25, source.CountOf(coin));
             Assert.AreEqual(0, notifications);
