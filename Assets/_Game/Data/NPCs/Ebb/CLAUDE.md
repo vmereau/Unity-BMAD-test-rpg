@@ -14,7 +14,7 @@
 | **Faction / Affiliation** | Camp workers (`Faction_Neutral`); owes the gang's lender |
 | **Location** | Warehouse quay by day, the fight pit's fighters' corner in the evening (StartingTown) |
 | **Age** | Late 20s |
-| **Fighting tier** | Untrained (`CombatStyle_Untrained`, combo max 2): wild swings, rarely blocks, leaves openings — parry and punish |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`, combo max 2): wild swings, rarely blocks, leaves openings — parry and punish. HP 100, `_attackDamage` 7: a fresh player (40 HP, no armor) goes down on the sixth punch (user, 2026-12-18) |
 
 ---
 

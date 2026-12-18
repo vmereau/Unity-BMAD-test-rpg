@@ -21,7 +21,7 @@ MonoBehaviour:
     blunt: 10
     pierce: 10
   _baseHealth: 100
-  _attackDamage: 12
+  _attackDamage: 7
   _detectionRange: 8
   _disengageRange: 12
   _warningRange: 5
