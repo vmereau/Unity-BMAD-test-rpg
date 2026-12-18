@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f9a3ad43719f0e45a6caff71b3c83e9, type: 3}
+  m_Name: Skill_Fistfighting_Expert
+  m_EditorClassIdentifier: Game::Game.Progression.SkillSO
+  _skillId: fistfighting_expert
+  _displayName: Expert Fistfighting
+  _line: Combat
+  _description: A pit fighter's economy of movement, and the rear-hand cross that ends a man's evening.
+  _effectDescription: 'Punches cost 13 stamina and deal 30 % more damage. A fourth press ends the combo with a right cross, the hardest blow (twice the damage, more stance broken).'
+  _lpCost: 20
+  _statsRequirements:
+  - statType: 0
+    value: 30
+  _skillRequirements: 
+  - {fileID: 11400000, guid: c1d07405a1824497bbb5c277ae4199c7, type: 2}

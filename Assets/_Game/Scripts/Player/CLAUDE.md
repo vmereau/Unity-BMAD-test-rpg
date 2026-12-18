@@ -85,7 +85,7 @@ blends a free 2D Freeform Cartesian tree into a combat one on `CombatLocomotion`
 |--------------------------------|-------------|-----------------|
 | `SetBlocking(bool, bool shieldInHand)` | `HumanoidAnimationBridge.SetBlocking` | Sets `IsBlocking` bool; on a raise also the `ShieldInHand` float (block clip) |
 | `PlayAttack(int triggerHash)` | `HumanoidAnimationBridge.PlayAttack` | Fires the given attack trigger |
-| `ResetAttackTriggers()` | `HumanoidAnimationBridge.ResetAttackTriggers` | Clears `Attack_1/2/3` — called by `PlayerStateManager.SetAttacking(false)` so an untaken trigger can't stay latched |
+| `ResetAttackTriggers()` | `HumanoidAnimationBridge.ResetAttackTriggers` | Clears `Attack_1/2/3/4` and `Kick` — called by `PlayerStateManager.SetAttacking(false)` so an untaken trigger can't stay latched |
 | `PlayDodge(bool isBackward)` | `HumanoidAnimationBridge.PlayDodge` | Fires `IsDodging` or `IsDodgingBackwards` trigger |
 | `Update` (UpperBody weight) | `HumanoidAnimationBridge.SetUpperBodyWeight` | `UpperBodyWeight.Target(IsBaseFullBody, IsUpperBodyAction, IsInCombat, IsFullBodyCombatLocomotion)` stepped over `PlayerConfigSO.upperBodyBlendTime`, and `SetCombatLocomotion` stepped toward `IsInCombat` over the same time — same rule as NPCs (`Scripts/Core/Animations/CLAUDE.md`) |
 | `SetInCombat(bool)` | `HumanoidAnimationBridge.SetInCombat` | Sets `IsInCombat` bool (UpperBody layer: `LockOn Locomotion` ⇄ `CombatIdle`; in combat the drivers fade the layer to 1 — the weapon carry pose) |

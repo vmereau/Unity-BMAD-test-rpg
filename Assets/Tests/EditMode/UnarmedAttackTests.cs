@@ -78,11 +78,12 @@ public class UnarmedAttackTests
     }
 
     [Test]
-    public void Config_HasThreeSteps_LeftRightLeft()
+    public void Config_HasThreeSteps_LeftRightLeft_PlusTheExpertCross()
     {
         CombatConfigSO config = LoadConfig();
         Assert.That(config.unarmedComboSteps, Is.EqualTo(3));
-        Assert.That(config.unarmedAttacks.Length, Is.EqualTo(3));
+        Assert.That(config.unarmedAttacks.Length, Is.EqualTo(4)); // step 4 = cross punch, Fistfighting Expert only
+        Assert.That(config.unarmedAttacks[3].hand, Is.EqualTo(WeaponHand.Right), "cross punch");
         Assert.That(config.unarmedAttacks[0].hand, Is.EqualTo(WeaponHand.Left), "lead jab");
         Assert.That(config.unarmedAttacks[1].hand, Is.EqualTo(WeaponHand.Right), "hook");
         Assert.That(config.unarmedAttacks[2].hand, Is.EqualTo(WeaponHand.Left), "uppercut");

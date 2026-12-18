@@ -51,7 +51,8 @@ Attack input → TryAttack() → ExecuteAttack() (SetAttacking + animator trigge
    dialogue, scripted hold, down, executing) or sheathed — expected clicks; otherwise it warns the first failing
    condition, picked by `AttackRefusalReason` (pure, `AttackRefusalReasonTests`). Keep it in step with `CanAttack`.
 2. `IsMaxCombo()` — max steps = `_currentWeaponSO.ResolvedComboSteps`, or `CombatConfigSO.unarmedComboSteps`
-   (3: lead jab → hook → uppercut finisher) when unarmed. Not `WeaponSO.DEFAULT_COMBO_STEPS` (2), which is only the
+   (3: lead jab → hook → uppercut finisher) when unarmed; 4 with Expert Fistfighting (`FistfightingRules.ComboSteps`: the
+   cross punch becomes the finisher, so the finisher hit-stop moves to step 4). Not `WeaponSO.DEFAULT_COMBO_STEPS` (2), which is only the
    fallback for weapons without an archetype.
 3. `IsAttacking && !_comboWindowOpen` → **buffered** while an attack state is playing (below), else ignored (prevents
    re-triggering Attack_1 before the window opens).
@@ -130,16 +131,16 @@ The outgoing state's exit would otherwise tear down a chain in flight (crossfade
   - `AttackCancel` is a **bool**, not a trigger: a trigger set during an exit-time blend would latch and cut the next swing.
 - `HandleVisualsRefreshed` cancels any attack: `Refresh()` swaps the controller, which resets the Animator without an
   SMB exit (equip / load mid-swing would otherwise stay `IsAttacking`, rooted, until the stall watchdog).
-- `PlayerStateManager.SetAttacking(false)` clears the `Attack_1/2/3` triggers (latched triggers auto-chained).
+- `PlayerStateManager.SetAttacking(false)` clears the `Attack_1/2/3/4` (and `Kick`) triggers (latched triggers auto-chained).
 - Chain detection never uses `GetNextAnimatorStateInfo` in `OnStateExit` — `.claude/rules/attack-pipeline.md`.
 
 ---
 
 ## Unarmed Combo — per-step data (spec-unarmed-combo-rework)
 
-Lead jab (left) → hook (right) → uppercut (left, finisher). `CombatConfigSO.unarmedAttacks` holds one `UnarmedAttack`
+Lead jab (left) → hook (right) → uppercut (left, finisher), then with Expert Fistfighting the cross (right, finisher). `CombatConfigSO.unarmedAttacks` holds one `UnarmedAttack`
 per attack state: forward `step`, `hand`, `damageMultiplier`, `stanceMultiplier`. A missing entry = `defaultAttackStep`,
-right hand, × 1. `OnValidate` (editor) caps `unarmedComboSteps` at the entry count (skipped for an empty list) and turns
+right hand, × 1. `OnValidate` (editor) caps `unarmedComboSteps` and `fistExpertComboSteps` at the entry count (skipped for an empty list) and turns
 a 0 multiplier — a struct element just added in the Inspector — into 1.
 
 | Step | Clip | Hand | Step (m, start s, duration s) | Damage × | Stance × |
@@ -147,6 +148,7 @@ a 0 multiplier — a struct element just added in the Inspector — into 1.
 | 1 | `lead jab step` | Left | clip root motion (`rootMotionScale` 1, ≈ 0.40 m); scripted 0.40, 0.07, 0.43 for NPCs | 1 | 1 |
 | 2 | `hook step` | Right | clip root motion (scale 1, 0.33–0.40 m in a chain); scripted 0.37, 0.17, 0.50 for NPCs | 1 | 1 |
 | 3 | `uppercut step` | Left | clip root motion (scale 1, 0.45–0.52 m in a chain); scripted 0.48, 0.15, 0.50 for NPCs | 1.5 | 2 |
+| 4 | `cross punch` (Expert only) | Right | clip root motion (scale 1, a 0.13 m lunge and back, net ≈ 0); scripted 0.13, 0.03, 0.37 for NPCs | 2 | 2.5 |
 
 - **Hand:** `Player.prefab` has `UnarmedHitbox` (right, `_unarmedHitbox`) and `UnarmedHitbox_L` (left,
   `_unarmedHitboxLeft`). Unarmed binds both (owner + `OnHit`). `OnAttackStateEntered` closes the window, then
@@ -217,6 +219,32 @@ script — `applyRootMotion` stays off in the prefab and nothing moves unless th
   (`Art/.../Animations/Combat/CLAUDE.md` → Unarmed, `Tools/Blender/README.md` → *Meshy motion fit*).
 
 ---
+
+## Fistfighting tiers and punch pace (spec-arena-fights-2-fistfighting)
+
+Two skills, ids in `CombatConfigSO` (`fistBeginnerSkillId` / `fistExpertSkillId`); `PlayerCombat.CurrentFistTier` reads
+`PlayerSkills` (Expert wins). They change **punches only** (no weapon equipped, not the kick). Pure rules: `FistfightingRules`
+(`FistfightingTests`).
+
+| Tier | Stamina × (cost of 20) | Damage × | Combo |
+|------|------------------------|----------|-------|
+| None | 1 (20) | 1 | 3 |
+| Beginner | `fistBeginnerStaminaMultiplier` 0.8 (16) | `fistBeginnerDamageMultiplier` 1.15 | 3 |
+| Expert | `fistExpertStaminaMultiplier` 0.65 (13) | `fistExpertDamageMultiplier` 1.3 | `fistExpertComboSteps` 4 (capped by `unarmedAttacks`) |
+
+- Stamina: `MeleeAttackStaminaCost` (weapon archetype multiplier, else the tier's). Damage: `ComputeEffectiveDamage` (after
+  the step's `damageMultiplier`).
+- Step 4: `ExecuteAttack` plays `Attack_4` for any index ≥ 3; `Attack_3 → Attack_4` needs the uppercut's `ComboWindowOpen`
+  (at its `HitboxDisable`). Without Expert, `IsMaxCombo()` at step 3 drops the press in that window, as before.
+- **Punch pace (`unarmedSpeedMode`, shipped Recovery after a play test):** `ApplyPunchSpeed` writes the Animator float
+  `AttackSpeed` (the speed parameter of `Attack_1..4_State`) through state manager → driver → bridge, **never
+  `Animator.speed`** (owned by `HitStopBody`): `unarmedRecoverySpeed` 1.3 from `OnAttackStateEntered` and from
+  `OnHitboxDisable`, 1 from `OnHitboxEnable` (the strike keeps its real speed). Clip mode (× `unarmedClipSpeed` 1.12 the
+  whole punch) was tried and not kept; Off = 1. Weapons and the kick always write 1, and `EndAttack` resets it to 1.
+  One parameter drives both states of a crossfade (both are then in wind-up or recovery). Earliest four-hit chain: hits
+  0.52 / 0.48 / 0.55 s apart, over in 2.82 s (Off: 0.64 / 0.57 / 0.66, 3.36 s).
+- Dev (play mode): `Tools/Combat/Dev/Learn Fistfighting Beginner` / `Expert`, `Tools/Combat/Dev/Punch Speed/...` (writes
+  the config asset, applies on the next punch). The Sandbox Trainer teaches both tiers.
 
 ## Kick (Q — spec-arena-fights-1-kick)
 

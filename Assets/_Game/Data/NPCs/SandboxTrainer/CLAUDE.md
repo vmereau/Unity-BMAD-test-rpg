@@ -20,5 +20,5 @@ Plain and short. No story, no lore. No em-dashes.
 
 | Asset | Path |
 |-------|------|
-| Teaching | `Teachings/Train/` + `Memories/Mem_SandboxTrainer_Train` (always shown): the 6 skills (incl. the kick) at 25 g (LP from `SkillSO.lpCost`), +1 / +5 Strength, Dexterity, Endurance, Intelligence (flat 1 LP + 10 g per point, override `StatTrainingCurve_Sandbox`), no cap |
+| Teaching | `Teachings/Train/` + `Memories/Mem_SandboxTrainer_Train` (always shown): the 8 skills (incl. the kick and both fistfighting tiers) at 25 g (LP from `SkillSO.lpCost`), +1 / +5 Strength, Dexterity, Endurance, Intelligence (flat 1 LP + 10 g per point, override `StatTrainingCurve_Sandbox`), no cap |
 | KilledFact | `Data/Enemies/Sandbox/KilledFact_SandboxTrainer` |

@@ -116,6 +116,14 @@ MonoBehaviour:
     hand: 1
     damageMultiplier: 1.5
     stanceMultiplier: 2
+  - step:
+      distance: 0.13
+      startTime: 0.03
+      duration: 0.37
+      rootMotionScale: 1
+    hand: 0
+    damageMultiplier: 2
+    stanceMultiplier: 2.5
   kickSkillId: kick
   kickStaminaCost: 35
   kickCooldown: 3
@@ -127,6 +135,16 @@ MonoBehaviour:
     startTime: 0.4
     duration: 0.45
     rootMotionScale: 1
+  fistBeginnerSkillId: fistfighting_beginner
+  fistExpertSkillId: fistfighting_expert
+  fistBeginnerStaminaMultiplier: 0.8
+  fistBeginnerDamageMultiplier: 1.15
+  fistExpertStaminaMultiplier: 0.65
+  fistExpertDamageMultiplier: 1.3
+  fistExpertComboSteps: 4
+  unarmedSpeedMode: 1
+  unarmedRecoverySpeed: 1.3
+  unarmedClipSpeed: 1.12
   weaponSwitchAnimSpeed: 1.5
   weaponSwitchTimeout: 2.5
   aimFieldOfView: 30

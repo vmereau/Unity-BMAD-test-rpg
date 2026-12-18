@@ -33,7 +33,7 @@ Combat/
 │                 Blender leg edits, unreferenced, kept for a revert; untouched sources in `old/`), draw unarmed, sheath unarmed, stagger 1/2,
 │                 Unarmed Idle (source) → baked `Unarmed Idle Guard.anim` (the CombatIdle clip, see below)
 │                 → baked `Unarmed Block Guard.anim` (Block_State, high guard; `refs/` = the pose reference pictures)
-│                 thrust kick (Kick_State, see Unarmed → Kick); cross punch (story 2 of the arena fights, not imported yet)
+│                 thrust kick (Kick_State, see Unarmed → Kick); cross punch (Attack_4, Expert Fistfighting, see Unarmed → Cross punch)
 ├── Block Idle.fbx — shield guard: `Block_State` blend child at `ShieldInHand` 1 (sword + shield in hand)
 ├── dodge roll.fbx
 ├── Dodge back.fbx
@@ -171,7 +171,8 @@ Custom timings tuned to each arc (faster connect, different wind-up) — **never
 |------|-------|-------------|--------------|-----------------|-----------------|
 | `lead jab step.fbx` (`lead jab step`, 1.07 s, frames 1–33) | Attack_1 — left hand | 0.27 | 0.41 | 0.41 | 0.78 |
 | `hook step.fbx` (`hook step`, 1.63 s, frames 1–50) | Attack_2 — right hand | 0.288 (0.47 s) | 0.386 (0.63 s) | 0.386 | 0.704 (1.15 s) |
-| `uppercut step.fbx` (`uppercut step`, 1.07 s, frames 1–33) | Attack_3 — left hand, finisher | 0.375 (0.40 s) | 0.516 (0.55 s) | — | 0.703 (0.75 s) |
+| `uppercut step.fbx` (`uppercut step`, 1.07 s, frames 1–33) | Attack_3 — left hand, finisher (Expert: chains to the cross) | 0.375 (0.40 s) | 0.516 (0.55 s) | 0.516 | 0.703 (0.75 s) |
+| `cross punch.fbx` (`cross punch`, 1.60 s, frames 12–60) | Attack_4 — right hand, Expert finisher | 0.3125 (f27) | 0.5 (f36) | — | 0.667 (f44) |
 | `lead jab.fbx` (`lead jab`, 1.80 s, frames 1–55) | — (unreferenced since the root motion trial) | 0.185 (f11) | 0.315 (f18) | 0.315 | 0.741 (f41) |
 | `Hook.fbx` (`Hook`, 1.83 s, frames **11–66**) | — (unreferenced since spec-action-root-motion-unarmed-combo) | 0.309 (f28) | 0.436 (f35) | 0.436 | 0.764 (f53) |
 | `Uppercut.fbx` (`Uppercut`, 1.33 s, frames 1–41) | — (unreferenced, same spec) | 0.275 (f12) | 0.400 (f17) | — | 0.70 (f29) |
@@ -264,6 +265,15 @@ extended at f29–30, retracts by f36 and is back in the stance by f40–41; the
 returns to 0 by f60 (net travel ≈ 0). Events (normalized): `HitboxEnable("Kick")` 0.375 (f24), `HitboxDisable("Kick")`
 0.5 (f32), `ComboWindowClose` 0.656 (f42, recovery) — no `ComboWindowOpen`. Check the window in play with
 `Tools/Combat/Show Hitbox Sweeps`. Not mapped by any override.
+
+**Cross punch (`cross punch.fbx`, spec-arena-fights-2-fistfighting):** Mixamo "Cross Punch", With Skin, 30 fps, own Humanoid
+avatar, trimmed to frames 12–60 (the first 12 barely move), no loop, root rotation + Y baked (Original), root XZ **not**
+baked (`unarmedAttacks[3].step.rootMotionScale` 1). Orthodox right cross: the left foot leads and stays planted, the right
+heel lifts; the fist drives forward at ~6 m/s and is fully out 0.84 m ahead around f33–35 (in play: 0.69 m ahead of the root,
+1.36 m high). The hips lunge 0.13 m forward and come back (net ≈ 0). Hit events carry `Unarmed` (right hand, NPC id).
+Known: the uppercut → cross blend slides both feet ≈ 11 cm sideways (the cross stance starts 10 cm to the right of the
+uppercut's end); fitting it in Blender was left for a later pass. Not mapped by any override, so a weapon never reaches it
+(weapon chains stop at their own combo length).
 
 ---
 

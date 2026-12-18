@@ -33,6 +33,7 @@ namespace Game.Combat
         private static readonly int Attack1Hash = Animator.StringToHash("Attack_1");
         private static readonly int Attack2Hash = Animator.StringToHash("Attack_2");
         private static readonly int Attack3Hash = Animator.StringToHash("Attack_3");
+        private static readonly int Attack4Hash = Animator.StringToHash("Attack_4"); // cross punch, Fistfighting Expert
         private static readonly int KickHash = Animator.StringToHash("Kick");
 
         [SerializeField] private CombatConfigSO _config;
@@ -664,7 +665,9 @@ namespace Game.Combat
             {
                 0 => Attack1Hash,
                 1 => Attack2Hash,
-                _ => Attack3Hash,
+                2 => Attack3Hash,
+                // Attack_4 (the cross punch) is fists only: no weapon override maps it, so a weapon step past 3 re-fires Attack_3.
+                _ => IsUnarmed() ? Attack4Hash : Attack3Hash,
             };
             
             // SetAttacking(true, triggerHash) sets state and fires the animator trigger atomically.
@@ -683,7 +686,9 @@ namespace Game.Combat
         private bool IsMaxCombo()
         {
             // Story 7.10: query combo steps from equipped weapon SO (weapon > 0 overrides archetype); unarmed uses the config
-            int maxSteps = _currentWeaponSO != null ? _currentWeaponSO.ResolvedComboSteps : _config.unarmedComboSteps;
+            // Fists: 3, or 4 with Fistfighting Expert (the cross punch takes the finisher from the uppercut).
+            int maxSteps = _currentWeaponSO != null ? _currentWeaponSO.ResolvedComboSteps
+                : IsUnarmed() ? FistfightingRules.ComboSteps(_config, CurrentFistTier) : _config.unarmedComboSteps;
             return _comboStep == maxSteps;
         }
 
@@ -713,7 +718,7 @@ namespace Game.Combat
 
         private void ExitAttack()
         {
-            _stateManager.SetAttacking(false); // also clears pending Attack_1/2/3 triggers
+            _stateManager.SetAttacking(false); // also clears pending Attack_1/2/3/4 triggers
             CloseHitWindows();
         }
 
@@ -726,6 +731,7 @@ namespace Game.Combat
             // No step is playing: a stale hit from a clip still blending out must not use the last step's multipliers.
             _currentAttackIndex = 0;
             _isKick = false;
+            _stateManager.SetAttackSpeed(1f); // every end path: a quicker-punch trial speed must not reach the next swing
         }
 
         /// <summary>
@@ -1287,6 +1293,7 @@ namespace Game.Combat
             // reopen the hit window (phantom hits during the dodge).
             if (!_stateManager.IsAttacking) return;
             _stateManager.SetAttackCommitted(true); // the swing is committed: wind-up steering ends
+            ApplyPunchSpeed(PunchPhase.Strike);
             if (_isKick)
             {
                 if (_kick != null) _kick.Enable();
@@ -1299,6 +1306,21 @@ namespace Game.Combat
         {
             _attackTracker.Event(AttackClock);
             CloseHitWindows();
+            if (_stateManager != null && _stateManager.IsAttacking) ApplyPunchSpeed(PunchPhase.Recovery);
+        }
+
+        /// <summary>Fistfighting tier the player has learned (spec-arena-fights-2-fistfighting); None without PlayerSkills.</summary>
+        public FistTier CurrentFistTier => _skills == null || _config == null ? FistTier.None
+            : FistfightingRules.Tier(_skills.HasSkill(_config.fistBeginnerSkillId), _skills.HasSkill(_config.fistExpertSkillId));
+
+        // Quicker-punch trial: the Animator's AttackSpeed for this phase of an unarmed punch; 1 for weapons and the kick.
+        private void ApplyPunchSpeed(PunchPhase phase)
+        {
+            if (_stateManager == null || _config == null) return;
+            float speed = !_isKick && IsUnarmed()
+                ? FistfightingRules.AttackSpeed(_config.unarmedSpeedMode, phase, _config.unarmedRecoverySpeed, _config.unarmedClipSpeed)
+                : 1f;
+            _stateManager.SetAttackSpeed(speed);
         }
 
         /// <summary>
@@ -1320,6 +1342,7 @@ namespace Game.Combat
             SelectUnarmedHand(attackIndex); // window closed above, so the hand can change
             _stateManager.SetAttackCommitted(false);   // new combo step: its wind-up can steer again
             BeginAttackMovement(ResolveAttackStep(attackIndex));
+            ApplyPunchSpeed(PunchPhase.WindUp);
         }
 
         // One owner per attack state: the clip's root motion (step.rootMotionScale > 0) or the scripted step. Starting one
@@ -1543,7 +1566,8 @@ namespace Game.Combat
             return weapon != null
                 ? DamageMath.WeaponRaw(weapon.damageBonus, ScalingStatValue(weapon.scalingStat))
                 : DamageMath.WeaponRaw(_config.unarmedDamage, ScalingStatValue(StatType.Strength))
-                  * Mathf.Max(0f, ResolveUnarmedAttack(_currentAttackIndex).damageMultiplier);
+                  * Mathf.Max(0f, ResolveUnarmedAttack(_currentAttackIndex).damageMultiplier)
+                  * FistfightingRules.DamageMultiplier(_config, CurrentFistTier);
         }
 
         /// <summary>
@@ -1564,9 +1588,10 @@ namespace Game.Combat
                 IsMaxCombo(), _config.finisherStanceMultiplier);
         }
 
-        /// <summary>Melee swing cost: config cost × the equipped weapon's archetype multiplier (unarmed ×1).</summary>
+        /// <summary>Melee swing cost: config cost × the equipped weapon's archetype multiplier (fists: × the Fistfighting tier's).</summary>
         private float MeleeAttackStaminaCost() => _config.attackStaminaCost
-            * (_currentWeaponSO != null ? _currentWeaponSO.ResolvedAttackStaminaMultiplier : 1f);
+            * (_currentWeaponSO != null ? _currentWeaponSO.ResolvedAttackStaminaMultiplier
+                : IsUnarmed() ? FistfightingRules.StaminaMultiplier(_config, CurrentFistTier) : 1f);
 
         // Unarmed never knocks down.
         private bool MeleeCanKnockDown() => _currentWeaponSO != null && _currentWeaponSO.ResolvedCanKnockDown;

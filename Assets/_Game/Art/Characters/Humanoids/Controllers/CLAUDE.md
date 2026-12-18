@@ -16,7 +16,7 @@ retarget), the two-handed override maps it to `2hand blocking` too); the two-han
 `unarmed stagger 1/2`. The bow has no block entry (right click aims).
 
 - **Layers** (spec-full-body-attacks-root-motion): **`Base Layer`** holds locomotion (`LockOn Locomotion` free / combat
-  blend, below; sneak states) **and every full-body action** — `Attack_1/2/3_State` (AnyState → `Attack_1`), jump/fall/land,
+  blend, below; sneak states) **and every full-body action** — `Attack_1/2/3/4_State` (AnyState → `Attack_1`), jump/fall/land,
   dodge, `Stagger_1/2`, `KnockedDown → GettingUp`, `Death`, `GetHit`. **`UpperBody`** (index 1, `UpperBodyMask`, Override,
   default weight **0**) holds only `LockOn Locomotion` (default), `CombatIdle` (the weapon carry pose, IsInCombat),
   AnyState → `Block_State` / `Draw_State` / `Sheathe_State`, the bow aim states and the NPCs' `Gesture_*` states. No twins: **a new Base state needs
@@ -57,7 +57,8 @@ retarget), the two-handed override maps it to `2hand blocking` too); the two-han
   override: retiming one for the unarmed clips retimes the sword and two-handed combos too. Re-keying the weapon overrides after a base clip change: *Base attack
   clips and override keys* below.
 - **Parameters:** `VelocityX`, `VelocityZ`, `IsGrounded`, `IsRising`, `IsBlocking`, `IsDodging`,
-  `IsDodgingBackwards`, `IsInCombat`, `Attack_1/2/3`, `Attack` (trigger — unused by humanoid code; only
+  `IsDodgingBackwards`, `IsInCombat`, `Attack_1/2/3/4`, `AttackSpeed` (float, default 1: speed parameter of
+  `Attack_1..4_State` only, written by `PlayerCombat` for punches, `Scripts/Combat/PLAYER_COMBO.md` → Fistfighting), `Attack` (trigger — unused by humanoid code; only
   `MonsterAnimationBridge` sets an `Attack` trigger, on monster controllers), `GetHit`, `Death`, `IsSneaking`, `SneakToSprint`,
   `DrawWeapon`, `SheatheWeapon` (triggers), `WeaponSwitchSpeed` (float, default 1.5 — written from `CombatConfigSO`),
   `IsAiming` (bool), `BowFire` (trigger), `Stagger` / `KnockDown` (triggers), `StaggerIndex` (int 0/1), `IsSwimming` (bool),
@@ -174,6 +175,14 @@ old clip: `state.motion` and the YAML look right, but at runtime the state repor
 `GetCurrentAnimatorClipInfo`, and the clip is missing from `ctrl.animationClips`. Reimporting the FBX or the controller
 doesn't fix it. Reassigning `state.motion` (null → clip) or restarting the editor does.
 
+### Attack_4_State (Base Layer, spec-arena-fights-2-fistfighting)
+
+`cross punch`, the Expert Fistfighting finisher. Reached only from `Attack_3_State` on the `Attack_4` trigger (0.20 s fixed,
+no exit time, interruption `Destination`, listed before the uppercut's exit-time transition). Tag `Attack`, both SMBs
+`attackIndex` 4, Foot IK on, speed parameter `AttackSpeed`. Exits like `Attack_N_State`: `IsBlocking`, `AttackCancel` +
+`Attack_1`, `AttackCancel`, exit time 0.9. No weapon override maps `cross punch`, and NPCs never trigger it (their
+`MaxComboSteps` is 3).
+
 ### Kick_State (Base Layer — player and NPCs, spec-arena-fights-1-kick)
 
 `thrust kick` (Mixamo "Male Thrust Kick With The Rear Foot", `Animations/Combat/Unarmed/thrust kick.fbx`, 64 frames, root
@@ -202,7 +211,7 @@ second family with `fullBodyCombatLocomotion` needs its own clips (override keys
 
 ## SMB Wiring
 
-`Attack_1/2/3_State` each carry **`SMB_AttackState`** (player; `attackIndex` = 1/2/3, logging only —
+`Attack_1/2/3/4_State` each carry **`SMB_AttackState`** (player; `attackIndex` = 1/2/3/4, logging only —
 default 0 is harmless) **and `SMB_EntityAttackState`** (AI). SMBs are `!u!114` blocks appended to the
 `.controller` YAML and referenced from the state's `m_StateMachineBehaviours`
 (`SMB_AttackState` script GUID `be56e776511a4e3458f4511c065cbeac`). Missing SMB on an attack state = no
@@ -212,10 +221,10 @@ interrupt cleanup (hitbox and `IsAttacking` stay on).
 
 ## Transition Rules
 
-- **Combo blend = 0.20 s** (`Attack_1 → Attack_2`, `Attack_2 → Attack_3`, fixed duration; was 0.42 s until
+- **Combo blend = 0.20 s** (`Attack_1 → Attack_2`, `Attack_2 → Attack_3`, `Attack_3 → Attack_4`, fixed duration; was 0.42 s until
   spec-sword-combo-mocap-fit). Shared by every weapon and by NPCs. Older notes in these docs that say "the 0.42 s combo
   blend" describe measurements made before the change.
-- **Foot IK is on for `Attack_1/2/3_State` and `LockOn Locomotion`**, off on the other states. Off, Unity's Humanoid
+- **Foot IK is on for `Attack_1/2/3/4_State` and `LockOn Locomotion`**, off on the other states. Off, Unity's Humanoid
   retarget does not keep a Mixamo clip's feet where the source has them on the Player (the sword pack: stance 14 cm
   shorter, a planted foot wandering 5–9 cm); on, the feet land on the source's positions. A clip fitted in Blender
   space (`mixamo_motion_fit.py`) needs it on. The unarmed clips were tuned with it off and shift by up to 11 cm with it

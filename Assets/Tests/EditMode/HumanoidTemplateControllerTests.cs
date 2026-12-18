@@ -17,7 +17,7 @@ namespace Tests.EditMode
     {
         private const string CONTROLLER_PATH = "Assets/_Game/Art/Characters/Humanoids/Controllers/Humanoid_Template.controller";
 
-        private static readonly string[] AttackStates = { "Attack_1_State", "Attack_2_State", "Attack_3_State" };
+        private static readonly string[] AttackStates = { "Attack_1_State", "Attack_2_State", "Attack_3_State", "Attack_4_State" };
 
         private static readonly HashSet<string> UpperBodyStates = new()
         {

@@ -194,7 +194,8 @@ namespace Game.Combat
         public LayerMask executeOcclusionMask = 257;
 
         [Header("Unarmed Combo")]
-        [Tooltip("Player combo length with no weapon equipped (Humanoid_Template Attack_1..Attack_3). Capped by unarmedAttacks.")]
+        [Tooltip("Player combo length with no weapon equipped and no Fistfighting Expert (Humanoid_Template Attack_1..Attack_3). " +
+                 "Expert raises it to fistExpertComboSteps. Capped by unarmedAttacks.")]
         [Min(1)] public int unarmedComboSteps = 3;
         [Tooltip("Watchdog: seconds an attack may go without any attack state enter/exit or clip event before it is " +
                  "force-ended. Must exceed the longest gap between attack callbacks of any attack clip.")]
@@ -218,6 +219,8 @@ namespace Game.Combat
             new UnarmedAttack(new AttackStep(0.4f, 0.07f, 0.43f, 1f), WeaponHand.Left), // clip root motion (lead jab step)
             new UnarmedAttack(new AttackStep(0.37f, 0.17f, 0.5f, 1f), WeaponHand.Right),    // clip root motion (hook step)
             new UnarmedAttack(new AttackStep(0.48f, 0.15f, 0.5f, 1f), WeaponHand.Left, 1.5f, 2f), // clip root motion (uppercut step)
+            // clip root motion (cross punch, Expert): 0.13 m lunge from 0.03 s and back, net ≈ 0; scripted values for NPCs
+            new UnarmedAttack(new AttackStep(0.13f, 0.03f, 0.37f, 1f), WeaponHand.Right, 2f, 2.5f),
         };
 
         /// <summary>
@@ -239,6 +242,8 @@ namespace Game.Combat
             if (unarmedAttacks == null) return;
             if (unarmedAttacks.Length > 0 && unarmedComboSteps > unarmedAttacks.Length)
                 unarmedComboSteps = unarmedAttacks.Length;
+            if (unarmedAttacks.Length > 0 && fistExpertComboSteps > unarmedAttacks.Length)
+                fistExpertComboSteps = unarmedAttacks.Length;
             // An element added in the Inspector is zero-initialised (struct): a 0 multiplier would silently make
             // that step deal no damage. 0 is never a wanted value here, so it means "not authored" = x1.
             for (int i = 0; i < unarmedAttacks.Length; i++)
@@ -274,6 +279,29 @@ namespace Game.Combat
                  "back to 0 by 2 s); NPCs use the scripted distance / start / duration (seconds): forward only, so they " +
                  "lunge into the hit window (0.8–1.07 s) and stay there.")]
         public AttackStep kickStep = new AttackStep(0.2f, 0.4f, 0.45f, 1f);
+
+        [Header("Fistfighting (spec-arena-fights-2-fistfighting)")]
+        [Tooltip("SkillSO.skillId of Fistfighting Beginner (Data/Skills/Combat/Skill_Fistfighting_Beginner).")]
+        public string fistBeginnerSkillId = "fistfighting_beginner";
+        [Tooltip("SkillSO.skillId of Fistfighting Expert (Data/Skills/Combat/Skill_Fistfighting_Expert). Wins over Beginner.")]
+        public string fistExpertSkillId = "fistfighting_expert";
+        [Tooltip("Punch stamina cost x with Beginner (the kick and weapons are never affected).")]
+        [Min(0f)] public float fistBeginnerStaminaMultiplier = 0.8f;
+        [Tooltip("Punch health damage x with Beginner.")]
+        [Min(0f)] public float fistBeginnerDamageMultiplier = 1.15f;
+        [Tooltip("Punch stamina cost x with Expert.")]
+        [Min(0f)] public float fistExpertStaminaMultiplier = 0.65f;
+        [Tooltip("Punch health damage x with Expert.")]
+        [Min(0f)] public float fistExpertDamageMultiplier = 1.3f;
+        [Tooltip("Unarmed combo length with Expert (4 = the cross punch finisher). Capped by unarmedAttacks.")]
+        [Min(1)] public int fistExpertComboSteps = 4;
+        [Tooltip("Punch pace: Recovery (shipped: wind-up and recovery x unarmedRecoverySpeed, the strike x1), Off, or " +
+                 "Clip (the whole punch x unarmedClipSpeed, tried and not kept). Written to the Animator's AttackSpeed state parameter.")]
+        public UnarmedSpeedMode unarmedSpeedMode = UnarmedSpeedMode.Recovery;
+        [Tooltip("Recovery mode: speed of a punch before its HitboxEnable and after its HitboxDisable.")]
+        [Min(0.1f)] public float unarmedRecoverySpeed = 1.3f;
+        [Tooltip("Clip mode: speed of the whole punch.")]
+        [Min(0.1f)] public float unarmedClipSpeed = 1.12f;
 
         [Header("Draw / Sheathe")]
         [Tooltip("Playback speed of the draw / sheathe clips (Humanoid_Template WeaponSwitchSpeed).")]

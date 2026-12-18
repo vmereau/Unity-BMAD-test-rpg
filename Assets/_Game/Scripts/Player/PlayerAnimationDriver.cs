@@ -95,6 +95,7 @@ namespace Game.Player
         public void PlayAttack(int triggerHash) => Bridge.PlayAttack(triggerHash);
         public void ResetAttackTriggers() => Bridge.ResetAttackTriggers();
         public void SetAttackCancel(bool value) => Bridge.SetAttackCancel(value);
+        public void SetAttackSpeed(float value) => Bridge.SetAttackSpeed(value);
         public bool IsBaseLeavingAttack => Bridge.IsBaseLeavingAttack;
         public void PlayDodge(bool isBackwardRoll = false) => Bridge.PlayDodge(isBackwardRoll);
         public void SetInCombat(bool value) => Bridge.SetInCombat(value);

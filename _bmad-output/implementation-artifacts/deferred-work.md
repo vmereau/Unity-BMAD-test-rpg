@@ -2731,3 +2731,14 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - **Docked vitals sit 24 px right of centre once an ability slot shows:** `DockedVitalsX` centres the 340 px bars under the
   paper doll; with the kick slot the group is 388 px and its right edge reaches x 1862 (margin 1860). Centre on the full
   width when a second ability slot lands.
+
+## Deferred from: spec-arena-fights-2-fistfighting (2026-12-18 review)
+
+- **`IsMaxCombo` and `MeleeAttackStaminaCost` read the cached `_currentWeaponSO`**, set only by `OnVisualsRefreshed`; damage,
+  stance and the punch pace read the equipment itself. If `EquipmentVisuals.OnEnable` raises before `PlayerCombat`
+  subscribes (the startup race its `OnEnable` comment names) with a weapon equipped, a weapon swing takes the fist combo
+  length and stamina (now guarded by `IsUnarmed()` for the fistfighting values, but the 3-step unarmed length and the ×1 cost
+  still apply). Read `EquippedWeapon()` in both.
+- **The uppercut → cross blend slides both feet ≈ 11 cm sideways in 0.2 s** (the cross stance starts 10 cm to the right of
+  the uppercut's end). A Blender start match of `cross punch` (`meshy_motion_fit.py` `start_match` or a stance offset) would
+  remove it; not done here (a Blender fit was Ask First).

@@ -270,6 +270,15 @@ namespace Game.Player
             if (_playerAnimator != null) _playerAnimator.SetAttackCancel(value);
         }
 
+        /// <summary>
+        /// Speed of the attack states (<c>AttackSpeed</c>, spec-arena-fights-2-fistfighting): written by PlayerCombat per punch
+        /// phase, 1 for weapons, the kick and after every attack end.
+        /// </summary>
+        public void SetAttackSpeed(float value)
+        {
+            if (_playerAnimator != null) _playerAnimator.SetAttackSpeed(value);
+        }
+
         /// <summary>True while the Base Layer blends out of an attack state into a non-attack state.</summary>
         public bool IsAttackBlendingOut => _playerAnimator != null && _playerAnimator.IsBaseLeavingAttack;
 
