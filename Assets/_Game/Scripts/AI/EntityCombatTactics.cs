@@ -1,4 +1,5 @@
 using _Game.ScriptableObjects.Entities;
+using Game.Combat;
 using Game.Core;
 using Game.World;
 using UnityEngine;
@@ -39,6 +40,20 @@ namespace Game.AI
         private bool _drinkPending;          // backing off to drink
         private float _drinkBackOffElapsed;  // seconds backed off for the pending drink
         private bool _warnedNoConfig;
+
+        // Fighter tools (spec-arena-fights-3-fighter-ai): what the target shows, measured every tick.
+        private ICombatTells _tells;           // the target's guard / heal (none = never shows either)
+        private float _guardHeld;              // seconds the target's guard has been up
+        private float _openingSpeed;           // smoothed speed of the target away from this entity (m/s)
+        private float _retreatElapsed;         // seconds the target has been backing off
+        private Vector3 _lastTargetPosition;
+        private float _lastSampleTime;         // Time.time of the last sample: rates use the real time between samples
+        private bool _hasLastTargetPosition;
+        private bool _retreatLatched;          // backed off long enough since the last decision (a stop just before it still counts)
+        private bool _pressLogged;             // one log per press (reset when the target stops giving a reason)
+
+        /// <summary>Seconds the current target's guard has been up (fighter tools; 0 without a target).</summary>
+        public float GuardHeldTime => _guardHeld;
 
         /// <summary>Usable: enabled, with an agent and a combat style on the Entity SO.</summary>
         public bool IsAvailable => isActiveAndEnabled && _agent != null && Style != null;
@@ -90,6 +105,7 @@ namespace Game.AI
             if (style == null || _agent == null || target == null) return;
 
             if (!IsActive || target != _target) Begin(target, style);
+            ReadTells(style);
 
             // Drinking (spec-potion-drink-animation): stand still facing the target until the drink ends or is interrupted.
             if (CurrentAction == CombatAction.Drink)
@@ -162,6 +178,31 @@ namespace Game.AI
             if (!_agent.updateRotation) FaceTarget();
         }
 
+        /// <summary>
+        /// Kick instead of the combo on this tactical swing (spec-arena-fights-3-fighter-ai): the style kicks, the target's guard
+        /// has been up <c>kickGuardTime</c> and the <c>kickChance</c> roll passes. Rolled once per call: ask once per swing.
+        /// <paramref name="kickReady"/>: the entity can kick now (<see cref="EntityMeleeAttacker.KickReady"/>).
+        /// </summary>
+        public bool ShouldKick(bool kickReady)
+        {
+            CombatStyleSO style = Style;
+            // The guard must still be up now: a guard dropped since the last sample gets the combo.
+            if (!IsActive || style == null || style.kickGuardTime <= 0f || !TargetGuarding) return false;
+            return FighterRules.WantsKick(style.kickGuardTime, _guardHeld, kickReady, Random.value, style.kickChance);
+        }
+
+        /// <summary>
+        /// Keeps measuring the target's tells while the brain is Attacking (no <see cref="Tick"/> then): the guard held
+        /// through this entity's own combo counts, a guard dropped during it resets, and the backing-off speed never spans
+        /// a whole swing. No-op unless tactics drive a fight against <paramref name="target"/>.
+        /// </summary>
+        public void Observe(FactionMember target)
+        {
+            CombatStyleSO style = Style;
+            if (!IsActive || style == null || target == null || target != _target) return;
+            ReadTells(style);
+        }
+
         /// <summary>The swing ended: release the token and circle again for a fresh circle time.</summary>
         public void NotifySwingEnded()
         {
@@ -191,6 +232,7 @@ namespace Game.AI
             ReleaseDrinkHold();
             IsActive = false;
             _target = null;
+            ResetTells();
             _drinkPending = false;
             _drinkBackOffElapsed = 0f;
             CurrentAction = CombatAction.Approach;
@@ -206,6 +248,8 @@ namespace Game.AI
             _drinkPending = false;
             _drinkBackOffElapsed = 0f;
             _target = target;
+            ResetTells();
+            _tells = target.TryGetComponent(out ICombatTells tells) ? tells : null;
             IsActive = true;
             CurrentAction = CombatAction.Approach;
             _decisionTimer = 0f;
@@ -245,6 +289,8 @@ namespace Game.AI
             input.ShotReady = rangedMode && _archer != null && (input.HasToken || input.TokenAvailable)
                               && _archer.CanShootAt(_target);
             FillDrinkInput(ref input, style);
+            input.Press = WantsPress(style);
+            _retreatLatched = false; // consumed by this decision
 
             CombatAction action = CombatTacticsRules.Decide(input, Random.value);
             bool wantsDrink = CombatTacticsRules.WantsDrink(input);
@@ -267,9 +313,19 @@ namespace Game.AI
 
             if (action == CombatAction.Attack && !input.HasToken)
             {
-                if (AttackTokenRegistry.TryTake(_target, this, capacity)) _attackElapsed = 0f;
+                if (AttackTokenRegistry.TryTake(_target, this, capacity))
+                {
+                    _attackElapsed = 0f;
+                    if (input.Press && !_pressLogged)
+                    {
+                        _pressLogged = true;
+                        GameLog.Info(TAG, $"{gameObject.name} presses {_target.Transform.name} " +
+                                          $"({(TargetHealing ? "healing" : "backing off")})");
+                    }
+                }
                 else action = CombatAction.Circle;
             }
+            if (!input.Press) _pressLogged = false;
 
             if (action == CombatAction.Shoot)
             {
@@ -317,6 +373,50 @@ namespace Game.AI
             }
             return _armament.RangedRequested;
         }
+
+        // Measures the target's tells every tick (fighter tools): guard held, opening speed, time backing off.
+        // Measures the target's tells (fighter tools): guard held, opening speed, time backing off. Once per frame at most
+        // (Tick while Engaging, Observe while Attacking); rates over the real time since the last sample.
+        private void ReadTells(CombatStyleSO style)
+        {
+            float now = Time.time;
+            float dt = _hasLastTargetPosition ? now - _lastSampleTime : 0f;
+            if (_hasLastTargetPosition && dt <= 0f) return; // already sampled this frame (or paused)
+            _guardHeld = FighterRules.AdvanceGuardHeld(_guardHeld, TargetGuarding, dt);
+
+            Vector3 targetPosition = _target.Transform.position;
+            if (_hasLastTargetPosition)
+            {
+                float raw = FighterRules.OpeningSpeed(transform.position, _lastTargetPosition, targetPosition, dt);
+                _openingSpeed = FighterRules.SmoothSpeed(_openingSpeed, raw, dt);
+                _retreatElapsed = FighterRules.AdvanceRetreat(_retreatElapsed, _openingSpeed, style.retreatSpeed, dt);
+                if (FighterRules.WantsPress(true, _retreatElapsed, style.retreatTime, false, false)) _retreatLatched = true;
+            }
+            _lastTargetPosition = targetPosition;
+            _lastSampleTime = now;
+            _hasLastTargetPosition = true;
+        }
+
+        private void ResetTells()
+        {
+            _tells = null;
+            _guardHeld = 0f;
+            _openingSpeed = 0f;
+            _retreatElapsed = 0f;
+            _hasLastTargetPosition = false;
+            _retreatLatched = false;
+            _pressLogged = false;
+        }
+
+        // Interface reference: a destroyed / disabled component (fake null, stale flags) shows nothing.
+        private bool TellsLive => _tells is Behaviour behaviour && behaviour != null && behaviour.isActiveAndEnabled;
+        private bool TargetGuarding => TellsLive && _tells.IsGuarding;
+        private bool TargetHealing => TellsLive && _tells.IsHealing;
+
+        private bool WantsPress(CombatStyleSO style) =>
+            (style.pressRetreatingTarget && _retreatLatched)
+            || FighterRules.WantsPress(style.pressRetreatingTarget, _retreatElapsed, style.retreatTime,
+                style.pressHealingTarget, TargetHealing);
 
         // The drink rule alone (mid-shot check).
         private bool WantsDrinkNow(CombatStyleSO style)

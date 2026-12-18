@@ -57,7 +57,7 @@ beside it. Layout around the spawn (0, 0):
 | Root | Holds |
 |------|-------|
 | `Environment` | `Ground`, `PlayerSpawnPoint`, `LockedRoom` at (0, −12): `Door_BeginnerLock` + `Bed` inside |
-| `NPCs` | `SandboxMerchant` (−4, 6; whole catalog via `Tools/Sandbox/Restock Merchant`, purse 5000), `SandboxTrainer` (4, 6; every skill, +1 / +5 stats), `SandboxMark` (0, 14; faces away, purse 200 + `PickpocketPockets`) |
+| `NPCs` | `SandboxMerchant` (−4, 6; whole catalog via `Tools/Sandbox/Restock Merchant`, purse 5000), `SandboxTrainer` (4, 6; every skill, +1 / +5 stats), `SandboxMark` (0, 14; faces away, purse 200 + `PickpocketPockets`), `SandboxFighter` (6, 10; faces the spawn, fists, two health potions, fighter tier set by `Tools/Combat/Dev/Sandbox Fighter/<tier>`) |
 | `Props` | x = −10: `Crate_Supplies` (food + ingots), `Chest_BeginnerLock`, `Chest_ExpertLock`; x = 10: `CookingStation_Fireplace`, `SmithingStation_Anvil` |
 | `Enemies` | `Spider_1..6` (1 + 2 + 3) inside `Environment/SpiderPen` (x −18..18, z 25..39, 1.5 m walls, 4 m gate facing the spawn), `KilledFact_Sandbox_Spider_N` in `Data/Enemies/Sandbox/` |
 | `SandboxStarterKit` | `Game.DevTools.SandboxStarterKit`: 1000 gold, 100 LP, 10 lockpicks, 5 health potions on a new game |

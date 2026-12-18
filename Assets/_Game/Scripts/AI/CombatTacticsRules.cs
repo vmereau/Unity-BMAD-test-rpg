@@ -36,6 +36,9 @@ namespace Game.AI
         public float PreferredRange;        // CombatStyleSO.preferredRange — the ranged ring
         public float RangedBackOffDistance; // closer than this the bow user kites back out
         public bool ShotReady;              // bow in hand, nocking possible, shot cooldown over, ammo, clear line of fire
+
+        // Fighter tools (spec-arena-fights-3-fighter-ai)
+        public bool Press;                  // the target backs off or heals and the style presses it: attack at once
     }
 
     /// <summary>Inputs of the bow-or-melee choice (spec-ai-ranged-combat-style).</summary>
@@ -56,6 +59,7 @@ namespace Game.AI
     /// → Approach; circled long enough + ready + free token + aggression roll → Attack; too close → BackOff; else Circle.
     /// Ranged branch: a held token → Shoot; beyond the preferred range + approach margin → Approach; inside the ranged
     /// back-off distance → BackOff (kite); shot ready + free token → Shoot; else Circle on the preferred-range ring.
+    /// Melee pressing (spec-arena-fights-3-fighter-ai): <c>Press</c> + ready + free token → Attack, right after the held token.
     /// </summary>
     public static class CombatTacticsRules
     {
@@ -78,6 +82,9 @@ namespace Game.AI
             if (input.RangedMode) return DecideRanged(input);
 
             if (input.HasToken) return CombatAction.Attack;
+
+            // Pressing (spec-arena-fights-3-fighter-ai): no circle time, no aggression roll, even from beyond the ring.
+            if (input.Press && input.AttackReady && input.TokenAvailable) return CombatAction.Attack;
 
             float ring = RingRadius(input.AttackRange, input.RingMargin);
             if (input.Distance > ring + input.ApproachMargin) return CombatAction.Approach;

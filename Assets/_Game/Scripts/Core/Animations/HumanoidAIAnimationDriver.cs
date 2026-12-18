@@ -11,14 +11,16 @@ namespace Game.Animations
     /// against <c>_runSpeed</c>, and forwards <c>VelocityX</c>/<c>VelocityZ</c>/<c>IsGrounded</c>/<c>IsRising</c>
     /// to <see cref="HumanoidAnimationBridge"/>. Owns ragdoll-bone caching + death-component-disable
     /// lifecycle. Attacks play the unarmed combo full-body on the Base Layer:
-    /// <c>TriggerAttack</c> resets the Attack_1/2/3 triggers and sets <c>Attack_1</c>;
-    /// <c>TriggerComboStep(2|3)</c> sets <c>Attack_2|Attack_3</c>.
+    /// <c>TriggerAttack</c> resets the attack triggers and sets <c>Attack_1</c>;
+    /// <c>TriggerComboStep(2..4)</c> sets <c>Attack_2..Attack_4</c> (step 4, the cross punch, fists only).
     /// </summary>
     [RequireComponent(typeof(HumanoidAnimationBridge))]
     public class HumanoidAIAnimationDriver : AIAnimationDriver
     {
         private const string TAG = "[AI]";
-        private const int MAX_COMBO_STEPS = 3; // Humanoid_Template Base Layer: Attack_1 → Attack_2 → Attack_3
+        // Humanoid_Template Base Layer: Attack_1 → Attack_2 → Attack_3 → Attack_4 (the cross punch, fists only: EntityMeleeAttacker
+        // caps an armed combo at AttackComboPlan.ARMED_MAX_STEPS).
+        private const int MAX_COMBO_STEPS = 4;
 
         [SerializeField] private HumanoidAnimationBridge _bridge;
 

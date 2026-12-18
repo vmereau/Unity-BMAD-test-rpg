@@ -13,6 +13,11 @@ Health and damage rise with each rung. Tools are added, and each man teaches one
 
 **The champion's reactions:** he kicks a player who keeps blocking. He closes in and attacks when the player backs off or starts to heal.
 
+**Fighting tiers (spec-arena-fights-3-fighter-ai):** each man's style is a tier asset (`Data/Entities/CombatStyles/`):
+worker and quarryman **Untrained**, the Arena Fighter **Trained** (blocks, drinks, kicks a long-held guard), the champion
+**Expert** (all tools, presses retreat and heals). Health, damage, stance and combo length (champion 4, with fists) stay on
+each man's own NPC data.
+
 ## Characters
 
 - **The Arena Fighter** (`narrative-design.md`): veteran, still active. Looks brutish and is not. Rude, direct and cold at first, respectful once the player has proved himself. The Kingpin holds his winnings, so he cannot go home to his wife in the Kingdom. He is the **trainer** for the kick and fistfighting, the third opponent, and a later companion.

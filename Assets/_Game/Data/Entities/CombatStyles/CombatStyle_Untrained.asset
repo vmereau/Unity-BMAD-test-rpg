@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 195beb28362bc2d418c235421db12ce1, type: 3}
+  m_Name: CombatStyle_Untrained
+  m_EditorClassIdentifier: Game::Game.AI.CombatStyleSO
+  decisionInterval: 0.5
+  ringMargin: 1.2
+  approachMargin: 1.5
+  backOffFraction: 0.6
+  circleSpeed: 1.8
+  circleTimeMin: 0.5
+  circleTimeMax: 1.2
+  directionChangeChance: 0.05
+  aggression: 0.9
+  attackApproachFraction: 0.8
+  attackCommitTimeout: 2.5
+  navMeshSampleRadius: 1
+  backOffSpeed: 1.8
+  blockChance: 0.1
+  perfectBlockChance: 0
+  unshieldedPerfectBlockMultiplier: 0.5
+  reactionDelayMin: 0.3
+  reactionDelayMax: 0.6
+  guardHoldTime: 0.2
+  guardArcAngle: 60
+  guardThreatRange: 3.5
+  guardStanceMultiplier: 0.7
+  drinkHealthThreshold: 0
+  maxDrinksPerFight: 1
+  drinkCooldown: 10
+  drinkSafeDistance: 4.5
+  drinkBackOffMargin: 0.5
+  drinkBackOffMaxTime: 2.5
+  kickGuardTime: 0
+  kickChance: 0
+  pressRetreatingTarget: 0
+  pressHealingTarget: 0
+  retreatSpeed: 1.2
+  retreatTime: 0.5
+  preferredRange: 9
+  rangedBackOffDistance: 6
+  meleeSwitchDistance: 3.5
+  rangedSwitchDistance: 6.5
+  weaponSwitchCooldown: 4
+  shotCooldown: 2.5
+  aimTime: 0.6
+  shotSpreadAngle: 2.5
+  leadFactor: 0.6

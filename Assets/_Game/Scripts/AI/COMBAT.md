@@ -18,7 +18,9 @@
 - `BeginAttack(damage, comboHits)` / `EndAttack()` bracket an attack; `OpenWindow` is ignored while
   `!IsAttacking`. Hits are faction-filtered (target's `FactionMember` must be hostile; none → ignored), then
   `TryReceiveHit → TakeDamage(CurrentDamage, gameObject)` on `NotBlocked`.
-- **Combo:** `comboHits` is clamped to `AIAnimationDriver.MaxComboSteps` (no driver → 1).
+- **Combo:** `comboHits` is clamped to `AIAnimationDriver.MaxComboSteps` (no driver → 1; humanoids 4), and to
+  `AttackComboPlan.ARMED_MAX_STEPS` (3) with a wielded weapon: step 4 is the unarmed cross punch, which weapon overrides
+  don't map (`AttackComboPlan.MaxSteps`).
   `OnComboWindowOpen()` advances and calls `TriggerComboStep(next)`; each step's clip opens its own
   window → damage per hit.
 - **Attack-state counter:** SMB enter/exit count active attack states; reaching 0 calls `EndAttack()`.
@@ -45,8 +47,47 @@
   `KickRules`: landed → health + full `kickStanceDamage` (can knock down); regular block → the full stance, no health;
   both drain `kickStaminaDrain` from a target with `StaminaSystem` (the player, after the block's own cost); a perfect
   block is the usual parry. Counts as a swing (sets the cooldown, keeps the token) but ignores the attack cooldown; it has its own: `BeginKick`
-  refuses within `kickCooldown` (3 s, `Time.time`) of the last kick's start. **When** to kick is the caller's decision — nothing in
-  the brain kicks on its own yet (fighter AI: story 3). Dev: `Tools/Combat/Dev/Selected NPC Kicks` (play mode).
+  refuses within `kickCooldown` (3 s, `Time.time`) of the last kick's start. **When** to kick is the caller's decision: the fighter
+  tools below, or `Tools/Combat/Dev/Selected NPC Kicks` (play mode). `KickReady` = the same checks without the warning.
+
+---
+
+## Fighter tools and tiers (spec-arena-fights-3-fighter-ai)
+
+- **Opt-in by data**, `CombatStyleSO` "Fighter tools" — all off by default (guard / bandit styles have none):
+  - **Kick a held guard:** `kickGuardTime` (0 = never) + `kickChance`. `EntityCombatTactics` counts how long the target's
+    guard has been up (`FighterRules.AdvanceGuardHeld`, 0 the moment it drops); `HandleAttack`, on a **tactical** swing
+    (token held), asks `ShouldKick(KickReady)` — guard up **now**, one roll per swing — and calls `TryKick`; a refused kick
+    falls back to the combo. Decided at the swing, so a guard dropped meanwhile gets the combo.
+  - **Press:** `pressRetreatingTarget` (the target opens the distance at ≥ `retreatSpeed` for ≥ `retreatTime`) and
+    `pressHealingTarget` (drinking). Sets `CombatTacticsInput.Press`: `Decide` returns Attack right after the held-token
+    rule — no circle time, no aggression roll, even beyond the ring — when ready and a token is free; else the usual
+    decision. Opening speed = the target's **own** flat displacement along entity → target per second, smoothed
+    (`FighterRules.OpeningSpeed` / `SmoothSpeed`, 0.15 s): the entity's back-off never counts. A retreat that reached
+    `retreatTime` is latched until the next decision (a stop just before it is still pressed). One info log per press.
+  - **Sampling:** the tells are read once per frame over the real time since the last sample — by `Tick` while Engaging
+    and by `Observe` (called at the top of `HandleAttack`) while Attacking, so the guard held through the entity's own
+    combo counts and the retreat speed never spans a whole swing.
+  - **Four hits:** `ComboHitsMax` 4 on the Entity SO, fists only (above). The cross is then the finisher.
+  - **Potions:** the existing drink rule (style threshold + a potion in the inventory).
+- **Tells:** the target's `Game.Combat.ICombatTells` (`IsGuarding`, `IsHealing`; `PlayerCombat` = `IsBlocking` /
+  `IsDrinking`). A target without it never shows either; backing off works on any target. Read live-checked (a disabled
+  component shows nothing). Timers reset on retarget / `End`.
+- **Tiers are style assets, never code** (`Data/Entities/CombatStyles/`): an NPC can sit between tiers through its own style,
+  Entity SO or inventory.
+
+  | Tier | Asset | Plays |
+  |---|---|---|
+  | Untrained | `CombatStyle_Untrained` | Short circling, aggression 0.9, block 0.1, no perfect block, never drinks, no tools — predictable |
+  | Trained | `CombatStyle_Trained` | Patient, block 0.5, perfect 0.1, drinks at 35 %, kicks a guard held 2 s (× 0.5), no press |
+  | Expert | `CombatStyle_Expert` | Quick decisions and guard, block 0.45, perfect 0.2, drinks at 40 %, kicks a guard held 1.5 s (× 0.8), presses retreat and heals |
+
+  Unshielded perfect blocks are × 0.5 (fists). Arena ladder: worker and quarryman Untrained, Arena Fighter Trained,
+  champion Expert (`_bmad-output/specs/spec-arena-fights/fighters.md`). Combo length per tier (2 / 3 / 4) is set on the
+  NPC's Entity SO. The world's NPCs are not assigned a tier yet (follow-up).
+- **Dev:** Sandbox `SandboxFighter` (`Data/NPCs/SandboxFighter`); `Tools/Combat/Dev/Sandbox Fighter/<tier>` sets its style
+  and combo length; `Tools/Combat/Dev/Selected NPC Brawls Player` starts a solo fists brawl (play mode). Tests:
+  `FighterAiTests`.
 
 ---
 

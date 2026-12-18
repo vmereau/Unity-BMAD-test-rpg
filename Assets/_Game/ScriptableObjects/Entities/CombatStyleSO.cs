@@ -83,6 +83,21 @@ namespace Game.AI
         [Tooltip("Seconds backing off before drinking anyway (cornered, or the target follows).")]
         [Min(0f)] public float drinkBackOffMaxTime = 2.5f;
 
+        [Header("Fighter tools (spec-arena-fights-3-fighter-ai) — all off by default")]
+        [Tooltip("Seconds the target's guard must stay up before this entity's next tactical swing is a kick (needs a " +
+                 "'Kick' hitbox and the kick off cooldown). 0 = never kicks.")]
+        [Min(0f)] public float kickGuardTime = 0f;
+        [Tooltip("Chance, per tactical swing once the guard has been held kickGuardTime, to kick instead of the combo.")]
+        [Range(0f, 1f)] public float kickChance = 0f;
+        [Tooltip("Attack at once (no circling, no aggression roll, even from beyond the ring) when the target backs off.")]
+        public bool pressRetreatingTarget;
+        [Tooltip("Attack at once when the target starts to heal (drinks a potion).")]
+        public bool pressHealingTarget;
+        [Tooltip("The target counts as backing off when it opens the distance at this speed or more (m/s, its own movement).")]
+        [Min(0.1f)] public float retreatSpeed = 1.2f;
+        [Tooltip("Seconds the target must keep backing off before it is pressed.")]
+        [Min(0f)] public float retreatTime = 0.5f;
+
         [Header("Ranged (spec-ai-ranged-combat-style) — needs a BowSO in the loadout")]
         [Tooltip("With the bow: distance (m) kept from the target — the circling ring.")]
         [Min(1f)] public float preferredRange = 9f;

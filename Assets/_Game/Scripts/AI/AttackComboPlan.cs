@@ -14,6 +14,16 @@ namespace Game.AI
 
         public bool IsActive => TotalHits > 0;
 
+        /// <summary>
+        /// Longest combo a wielded weapon can play (spec-arena-fights-3-fighter-ai): weapon override controllers map
+        /// <c>Attack_1..3</c> only, so the fourth step (the unarmed cross punch) is fists-only.
+        /// </summary>
+        public const int ARMED_MAX_STEPS = 3;
+
+        /// <summary>Step cap for a combo: the driver's <paramref name="driverMaxSteps"/>, at most <see cref="ARMED_MAX_STEPS"/> when armed.</summary>
+        public static int MaxSteps(int driverMaxSteps, bool armed) =>
+            armed && driverMaxSteps > ARMED_MAX_STEPS ? ARMED_MAX_STEPS : driverMaxSteps;
+
         /// <summary>Starts a combo at step 1. <paramref name="maxSteps"/> &lt; 1 → 1; hits clamped to [1, maxSteps].</summary>
         public void Begin(int hits, int maxSteps)
         {

@@ -25,7 +25,7 @@ namespace Game.Combat
     /// </summary>
     [RequireComponent(typeof(StaminaSystem))]
     [RequireComponent(typeof(PlayerStateManager))]
-    public class PlayerCombat : MonoBehaviour, IMeleeThreat, IBowAimSource, IBlockGear
+    public class PlayerCombat : MonoBehaviour, IMeleeThreat, IBowAimSource, IBlockGear, ICombatTells
     {
         private const string TAG = "[Combat]";
 
@@ -1067,6 +1067,12 @@ namespace Game.Combat
 
         /// <summary><see cref="IMeleeThreat"/>: the current step's hit window opened (re-opens per combo step).</summary>
         public bool IsMeleeCommitted => _stateManager != null && _stateManager.IsAttackCommitted;
+
+        /// <summary><see cref="ICombatTells"/>: the guard is up (read by NPC fighters that kick a held guard).</summary>
+        public bool IsGuarding => _stateManager != null && _stateManager.IsBlocking;
+
+        /// <summary><see cref="ICombatTells"/>: a potion is being drunk (read by NPC fighters that press a healing target).</summary>
+        public bool IsHealing => _stateManager != null && _stateManager.IsDrinking;
 
         // Equipped bow — read from the equipment, not _currentWeaponSO (that cache is only set by OnVisualsRefreshed and
         // is null after a disable/enable). Null for melee / unarmed.

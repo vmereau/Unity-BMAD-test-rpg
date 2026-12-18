@@ -180,8 +180,8 @@ doesn't fix it. Reassigning `state.motion` (null → clip) or restarting the edi
 `cross punch`, the Expert Fistfighting finisher. Reached only from `Attack_3_State` on the `Attack_4` trigger (0.20 s fixed,
 no exit time, interruption `Destination`, listed before the uppercut's exit-time transition). Tag `Attack`, both SMBs
 `attackIndex` 4, Foot IK on, speed parameter `AttackSpeed`. Exits like `Attack_N_State`: `IsBlocking`, `AttackCancel` +
-`Attack_1`, `AttackCancel`, exit time 0.9. No weapon override maps `cross punch`, and NPCs never trigger it (their
-`MaxComboSteps` is 3).
+`Attack_1`, `AttackCancel`, exit time 0.9. No weapon override maps `cross punch`: NPCs reach it only with fists and `ComboHitsMax` 4
+(`MaxComboSteps` 4, an armed combo capped at 3 — spec-arena-fights-3-fighter-ai).
 
 ### Kick_State (Base Layer — player and NPCs, spec-arena-fights-1-kick)
 

@@ -280,6 +280,14 @@ Aim, nock, shot, `BowAimCorrection`, spread and `ArrowProjectile`: `BOW.md`.
 
 ---
 
+## Combat tells (ICombatTells)
+
+`Game.Combat.ICombatTells` (`IsGuarding`, `IsHealing`) is what a fighter shows between swings. `PlayerCombat` implements it
+(`IsBlocking` / `IsDrinking`); NPC fighters read it to kick a held guard and press a heal (`Scripts/AI/COMBAT.md` → Fighter
+tools and tiers). Like `IMeleeThreat`, it keeps `Game.AI` free of player types.
+
+---
+
 ## Execute stomp (F)
 
 `PlayerExecution` finishing off an unconscious NPC: `EXECUTE.md`.

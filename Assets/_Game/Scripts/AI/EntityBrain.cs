@@ -952,6 +952,9 @@ namespace Game.AI
                 return;
             }
 
+            // Fighter tools (spec-arena-fights-3-fighter-ai): keep reading the target's guard / retreat through the swing.
+            if (UsesTactics) _tactics.Observe(_currentTarget);
+
             // Mid-swing (spec-ai-attack-root-and-step): the player's rules — rooted until the last attack state exits (the
             // swing and its combo finish even if the target backs off; EntityAttackStep does the forward step), turning toward
             // the target only during the wind-up, until a hit window opens.
@@ -1012,6 +1015,14 @@ namespace Game.AI
             }
             if (_attackCooldownTimer > 0f) return;
             if (_guard != null && _guard.IsRaised) return; // guarding: swing once it lowers (IsBlocking cancels attacks)
+
+            // Fighter tools (spec-arena-fights-3-fighter-ai): a tactical swing at a guard held long enough is a kick when the
+            // style says so. A refused kick (cooldown, no hitbox) falls back to the combo.
+            if (HoldsAttackToken() && _meleeAttacker != null && _tactics.ShouldKick(_meleeAttacker.KickReady) && TryKick())
+            {
+                GameLog.Info(TAG, $"{gameObject.name}: the kick answers a guard held {_tactics.GuardHeldTime:0.0} s");
+                return;
+            }
 
             ExecuteAttack();
             _tacticsSwingStarted = HoldsAttackToken();
@@ -2845,7 +2856,11 @@ namespace Game.AI
         private void ExecuteAttack()
         {
             Entity entity = _persistentID.Entity;
-            int hits = Random.Range(entity.ComboHitsMin, entity.ComboHitsMax + 1);
+            // Rolled within what the attack can play (3 with a weapon: no Attack_4 mapping), so the spread stays uniform.
+            int cap = AttackComboPlan.MaxSteps(_animationDriver != null ? _animationDriver.MaxComboSteps : 1,
+                _meleeAttacker != null && _meleeAttacker.WieldedWeapon != null);
+            int maxHits = Mathf.Max(1, Mathf.Min(entity.ComboHitsMax, cap));
+            int hits = Random.Range(Mathf.Min(entity.ComboHitsMin, maxHits), maxHits + 1);
             // Armed NPC: + the wielded weapon's damage bonus (fists / monsters: 0).
             float damage = entity.AttackDamage + (_armament != null ? _armament.DamageBonus : 0f);
             if (_meleeAttacker != null) _meleeAttacker.BeginAttack(damage, hits, _currentTarget.Transform);

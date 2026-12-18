@@ -57,9 +57,10 @@ Symmetric on both sides: bridge + driver.
   before the agent reaches full speed.
 - **Combo seam:** `AIAnimationDriver.MaxComboSteps` (default 1) + `TriggerComboStep(int step)`
   (steps 2..Max; step 1 is `TriggerAttack`). `MonsterAnimationDriver` inherits 1 / no-op.
-  `HumanoidAIAnimationDriver`: `MaxComboSteps = 3`; `TriggerAttack` calls
+  `HumanoidAIAnimationDriver`: `MaxComboSteps = 4` (step 4 = the cross punch, fists only: `EntityMeleeAttacker` caps an
+  armed combo at `AttackComboPlan.ARMED_MAX_STEPS` 3); `TriggerAttack` calls
   `HumanoidAnimationBridge.ResetAttackTriggers()` then sets `Attack_1` (a stale `Attack_2/3` would
-  otherwise auto-chain the next attack); `TriggerComboStep(2|3)` sets `Attack_2|Attack_3`.
+  otherwise auto-chain the next attack); `TriggerComboStep(2..4)` sets `Attack_2..Attack_4`.
   `CancelAttack()` (called by `EntityMeleeAttacker.EndAttack`) resets the attack triggers — an
   `Attack_1` set before the Base Layer took it (disengage during the `IsInCombat`
   blend) would otherwise fire as a damage-less punch on the next combat entry. Monster: no-op.

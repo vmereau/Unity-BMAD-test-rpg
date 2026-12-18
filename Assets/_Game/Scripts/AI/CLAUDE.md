@@ -33,6 +33,7 @@
 | `SMB_EntityAttackState` | On attack states of `EntityBase.controller` and `Humanoid_Template`. Enter/exit → receiver → attacker counter. Receiver lookup cached; no-op on the Player. |
 | `SMB_DeathState` | On the death animator state. |
 | `EntityCombatTactics` + `CombatTacticsRules` + `AttackTokenRegistry` | Circling, attack tokens. Pure + tested (`CombatTacticsRulesTests`, `AttackTokenRegistryTests`). Profile: `CombatStyleSO` (`ScriptableObjects/Entities/`) — `COMBAT.md`. |
+| `FighterRules` | Pure fighter tools (spec-arena-fights-3-fighter-ai): kick a held guard, opening speed / retreat, press. Read by `EntityCombatTactics` (`FighterAiTests`) — `COMBAT.md` → Fighter tools and tiers. |
 | `EntityGuard` + `CombatBlockRules` / `GuardPlan` | NPC blocking. Rules pure + tested (`CombatBlockRulesTests`) — `COMBAT.md` → Blocking. |
 | `EntityArcher` | NPC bow shots. Decision in `CombatTacticsRules` (`CombatTacticsRangedTests`), lead math in `Game.Combat.RangedAimMath` (`RangedAimMathTests`) — `RANGED_EQUIPMENT.md`. |
 | `EntityPotionDrinker` | Tactical potion drinking. Decision in `CombatTacticsRules` (`CombatTacticsDrinkTests`), timing in `Game.Combat.DrinkTimeline` (`DrinkTimelineTests`) — `COMBAT.md` → Potions. |

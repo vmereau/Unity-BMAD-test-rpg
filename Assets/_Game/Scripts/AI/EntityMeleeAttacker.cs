@@ -208,7 +208,7 @@ namespace Game.AI
 
         /// <summary>
         /// Called by the brain when an attack starts: closes stale windows, stores the per-hit damage and
-        /// plans a combo of <paramref name="comboHits"/> (clamped to the driver's MaxComboSteps; no driver → 1).
+        /// plans a combo of <paramref name="comboHits"/> (clamped to the driver's MaxComboSteps, 3 with a weapon; no driver → 1).
         /// </summary>
         public void BeginAttack(float damage, int comboHits, Transform target = null)
         {
@@ -221,7 +221,9 @@ namespace Game.AI
             _swingEventTime = Time.time;
             if (_attackStep != null) _attackStep.Stop(); // a step of the previous attack must not run into this one
             _knockedOutVictim = null; // a new swing means the brain saw a valid target: an old knockout is stale
-            _combo.Begin(comboHits, _animationDriver != null ? _animationDriver.MaxComboSteps : 1);
+            // Step 4 (the cross punch) only with fists: weapon overrides don't map Attack_4 (spec-arena-fights-3-fighter-ai).
+            _combo.Begin(comboHits, AttackComboPlan.MaxSteps(_animationDriver != null ? _animationDriver.MaxComboSteps : 1,
+                WieldedWeapon != null));
         }
 
         /// <summary>
@@ -242,13 +244,20 @@ namespace Game.AI
                 }
                 return false;
             }
-            if (KickRules.CooldownRemaining(Time.time, _lastKickTime, _combatConfig.kickCooldown) > 0f) return false;
+            if (!KickReady) return false; // cooldown (same checks as the fighter tools read)
             BeginAttack(baseDamage * Mathf.Max(0f, _combatConfig.kickDamageMultiplier), 1, target);
             _isKick = true;
             _lastKickTime = Time.time;
             if (_animationDriver != null) _animationDriver.TriggerKick();
             return true;
         }
+
+        /// <summary>
+        /// A kick could start now (spec-arena-fights-3-fighter-ai): a config, a <c>Kick</c> hitbox and the kick off cooldown —
+        /// the same checks as <see cref="BeginKick"/>, without the warning.
+        /// </summary>
+        public bool KickReady => _combatConfig != null && HasHitbox(KICK_HITBOX_ID)
+                                 && KickRules.CooldownRemaining(Time.time, _lastKickTime, _combatConfig.kickCooldown) <= 0f;
 
         /// <summary>Hitbox id the kick clip's events open (the kicking foot, <c>Hitbox_Kick</c> on humanoids).</summary>
         public const string KICK_HITBOX_ID = "Kick";

@@ -2742,3 +2742,10 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - **The uppercut → cross blend slides both feet ≈ 11 cm sideways in 0.2 s** (the cross stance starts 10 cm to the right of
   the uppercut's end). A Blender start match of `cross punch` (`meshy_motion_fit.py` `start_match` or a stance offset) would
   remove it; not done here (a Blender fit was Ask First).
+
+## From spec-arena-fights-3-fighter-ai (2026-12-18 review)
+
+- **NPC kick cooldown on `Time.time`** (pre-existing, from spec-arena-fights-1-kick) — `EntityMeleeAttacker.BeginKick` /
+  `KickReady` time the 3 s `kickCooldown` on `Time.time`, against the attack-pipeline rule (hit-stop clock). Under a
+  hit-stop or `ParrySlowMotion` the cooldown drifts by the frozen time (≤ 0.2 s per freeze). Move it to a hit-stop-aware
+  clock (`HitStopBody.LocalTime` on the NPC) if kicks ever feel off-beat.
