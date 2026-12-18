@@ -34,7 +34,7 @@ arrows Pierce). Every value below is the same for all three types; the Armor and
 | | Start | Notes |
 |---|---|---|
 | Health | 40 | +10 per level → ~330 at level 30 |
-| STR / DEX / END / INT | 10 | Trained at 1 LP per point and up (*Stat training cost*); Blacksmith STR and Cook DEX cap 30 |
+| STR / DEX / END / INT | 10 | Trained at 1 LP per point and up (*Stat training cost*); Blacksmith STR and Cook DEX cap 30, Jean STR 40 (after the first arena win) |
 | LP | 10 per level | Skills cost 10–15 LP |
 | Origins | Blacksmith STR+5 END+5 · Joiner DEX+10 | ≈ one level of LP |
 
@@ -52,7 +52,7 @@ equipment is excluded, origin, meal and reward points count. A +5 sums five sing
 | 40 → 60 | 3 | 40 | 105 LP, 1,325 g |
 | 60 and up | 4 | 60 | 185 LP, 2,525 g at 80 |
 
-Reaching the current trainer cap (30) costs 25 LP + 275 g. Training always costs at least 1 LP per point; a special
+Reaching the usual trainer cap (30) costs 25 LP + 275 g; Jean's Strength cap (40) costs 45 LP + 525 g from 10. Training always costs at least 1 LP per point; a special
 trainer may ask no gold, through a curve override on its teach choice (`Data/NPCs/TEACHING.md`).
 
 ## Tier bands
@@ -103,6 +103,8 @@ town guard early should be a mistake, as in Gothic.
 |-------|----|--------------|
 | Beginner / Expert Lockpicking | 10 / 15 | DEX 15 / 30 |
 | Smithing | 10 | — |
+| Kick | 10 | — (Jean, 50 g) |
+| Beginner / Expert Fistfighting | 10 / 20 | STR 15 / 30, Expert needs Beginner (Jean, 50 / 120 g) |
 
 ## Worked examples
 

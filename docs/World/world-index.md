@@ -43,6 +43,7 @@
 | npc-023 | Osgar Pruitt (Warehouse Manager) | area-001 — dock warehouse tally room (06–21) / ramp top (10–11, 16–17) | Quest giver, Company trust quests (ManagersBottle, WarehouseInventory); cellar key | faction-001 | draft |
 | npc-024 | Ebb | area-001 — warehouse quay (06–19) / fight pit fighters' corner (19–23) | Arena fighter, rung 1 (spec-arena-fights) | none | draft |
 | npc-025 | Silas | area-001 — fight pit betting table (06–19) / gateway (19–23) | Arena organiser: sign-up, fees, purses | gang | draft |
+| npc-026 | Jean | area-001 — fight pit fighters' bench (06–23) / by the crowd's fire (23–06) | The Arena Fighter: rung 3, trainer for the kick, fistfighting and Strength (spec-arena-fights) | none | draft |
 
 ---
 

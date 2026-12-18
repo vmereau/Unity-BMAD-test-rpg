@@ -32,7 +32,9 @@ topics, the fighter's fight / not-ready topics).
    waits; started from his evening spot he lost sight of the player behind the lining and gave up):
    `StartBrawl(player, useFists: true, solo: true)`.
 3. **Fight:** `ArenaRules.Evaluate` each frame. **Win** = the fighter unconscious → `wonFact` (the purse topic unlocks: a
-   one-shot `DialogueFact` + `PlayerReward_Arena_Purse_<Fighter>`, synced to `Player.prefab`). **Loss** = the player knocked
+   one-shot `DialogueFact` + `PlayerReward_Arena_Purse_<Fighter>`, synced to `Player.prefab`; `WorldFact_Arena_Won_Ebb` also opens
+   the trainer Jean's Respect and Train topics and closes his brush-off, spec-arena-fights-5-trainer: change those three
+   memories with it). **Loss** = the player knocked
    out by him (he loots the player as any non-Friendly winner; no `EndBrawl`, which would cancel the looting). **Forfeit** =
    player outside `_ringRadius`, or standing (not jumping) above `_maxHeight`, or drawn with something in the Weapon slot
    (fists drawn are the fight), or armor / helmet / offhand put on (`BareHandedRules.ReadGear`) → `EndBrawl`.

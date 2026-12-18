@@ -36,6 +36,8 @@ public class NpcFightingTierTests
         ("LeadHunter/NPC_LeadHunter", "Trained", 3), ("Bandit/NPC_Bandit", "Trained", 3),
         // spec-arena-fights-4-one-fight: rung 1 of the arena and the gang's organiser.
         ("Ebb/NPC_Ebb", "Untrained", 2), ("Silas/NPC_Silas", "Trained", 3),
+        // spec-arena-fights-5-trainer: the Arena Fighter (rung 3, Trained per fighters.md).
+        ("Jean/NPC_Jean", "Trained", 3),
         ("Warden/NPC_Warden", "Expert", 4),
     };
 

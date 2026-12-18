@@ -98,7 +98,7 @@ On a new game, the player goes to the pit at dusk, pays the organiser, is turned
 ## Open Questions
 
 - **Amounts:** fee and bonus for fights 2, 3 and the champion. Rewards are mostly money for now.
-- **Names** for fighters 2, 3 and the champion?
+- **Names** for fighter 2 and the champion? (Fighter 3, the Arena Fighter, is **Jean**: Decisions → Trainer.)
 
 ## Decisions
 
@@ -110,5 +110,9 @@ On a new game, the player goes to the pit at dusk, pays the organiser, is turned
   new NPC.
 - **Armor (user, 2026-12-18):** "no armor" means nothing in the Armor or Helmet slot, work clothes included; rings and
   the necklace are allowed. "No weapon" means nothing in the Weapon or Offhand slot (bow, shield, torch).
+- **Trainer (user, 2026-12-18):** the Arena Fighter is **Jean**, Neutral, at the fighters' bench by day and by the
+  crowd's fire at night (no bed). Once the first fight is won he teaches the Kick for 50 g, Fistfighting Beginner for 50 g
+  and Expert for 120 g (LP from the skills), and +1 / +5 Strength on the default curve up to a base 40. Before the win he
+  brushes the player off.
 - **Payout (user, 2026-12-18):** the purse (fee + bonus) is paid by the organiser after the win, through a one-shot
   topic and a player reward, not by the fight itself.

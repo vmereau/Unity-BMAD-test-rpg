@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9fbbcd3ec0d509408d512213611c995, type: 3}
+  m_Name: TeachChoice_Jean_Train
+  m_EditorClassIdentifier: Game::Game.Dialogue.TeachChoiceDialogueNode
+  text: 
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: e26f7b2cc1688d343a6c887e13abf5a5
+  choices:
+  - text: Kick
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 50
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+    teachingType: 0
+    skill: {fileID: 11400000, guid: 806b85800978a364683bb0bf86c65a80, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    trainingCurveOverride: {fileID: 0}
+    confirmNextNode: {fileID: 11400000, guid: 0f8c2120c0d175e409864ea43d7cb37e, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: Beginner Fistfighting
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 50
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+    teachingType: 0
+    skill: {fileID: 11400000, guid: c1d07405a1824497bbb5c277ae4199c7, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    trainingCurveOverride: {fileID: 0}
+    confirmNextNode: {fileID: 11400000, guid: 0f8c2120c0d175e409864ea43d7cb37e, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: Expert Fistfighting
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 120
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+    teachingType: 0
+    skill: {fileID: 11400000, guid: 4cb91ad069b144fdb009693eef2377c3, type: 2}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 0
+    trainingCurveOverride: {fileID: 0}
+    confirmNextNode: {fileID: 11400000, guid: 0f8c2120c0d175e409864ea43d7cb37e, type: 2}
+    denyNextNode: {fileID: 0}
+  - text: +1 Strength
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 0
+    statPoints: 1
+    limitStat: 40
+    trainingCurveOverride: {fileID: 0}
+    confirmNextNode: {fileID: 11400000, guid: 0f8c2120c0d175e409864ea43d7cb37e, type: 2}
+    denyNextNode: {fileID: 11400000, guid: 76c87b0bed2f0c54a96187b2594dda43, type: 2}
+  - text: +5 Strength
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+    teachingType: 1
+    skill: {fileID: 0}
+    statToUpgrade: 0
+    statPoints: 5
+    limitStat: 40
+    trainingCurveOverride: {fileID: 0}
+    confirmNextNode: {fileID: 11400000, guid: 0f8c2120c0d175e409864ea43d7cb37e, type: 2}
+    denyNextNode: {fileID: 11400000, guid: 76c87b0bed2f0c54a96187b2594dda43, type: 2}

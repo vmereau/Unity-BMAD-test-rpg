@@ -35,6 +35,8 @@ public class NpcHeadAppearanceTests
         ("SandboxTrainer/NPC_SandboxTrainer", "BlacksmithTalking"),
         // spec-arena-fights-4-one-fight: the arena's first fighter and organiser borrow a head.
         ("Ebb/NPC_Ebb", "BanditTalking"), ("Silas/NPC_Silas", "StorekeeperTalking"),
+        // spec-arena-fights-5-trainer: the Arena Fighter, rung 3 and trainer.
+        ("Jean/NPC_Jean", "BlacksmithTalking"),
     };
 
     private GameObject _root;

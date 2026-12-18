@@ -2768,3 +2768,12 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   every rung so far has a routine; refuse such a fighter or restore the target when one is added.
 - **Knocked out before the challenge holds the save block** until 23:00 (the sign-up survives an ordinary brawl, and he
   can be challenged again once up). Consider releasing (fee lost) when the fighter goes down while signed up.
+
+## Deferred from: spec-arena-fights-5-trainer (2026-12-18)
+
+- **Jean's teaching opens on Ebb's won fact only** (`Mem_Jean_Train`, `Mem_Jean_Respect`, `Mem_Jean_Greeting` read
+  `WorldFact_Arena_Won_Ebb`). Ebb is the only rung today. When story 6 adds the ladder and skips a dead man, a player
+  whose Ebb died before his fight must still reach the trainer after his first win: gate on a "won any arena fight" fact
+  set by every rung, and swap it into the three memories (and `ArenaTrainerJeanDataTests`).
+  Until then the same lock happens today if Ebb is killed outside the pit before the player beats him there
+  (2026-12-18 review): Kick, both Fistfighting tiers and Strength 30→40 then have no teacher.

@@ -29,12 +29,12 @@ DEX 15) and `Skill_Expert_Pickpocket` (`expert_pickpocket`, 15 LP, DEX 30, requi
 `Data/Player/SkillFact_BeginnerPickpocket_Learned` / `_ExpertPickpocket_Learned` (spec-pickpocket-teaching-and-marks).
 
 **Kick** (`Combat/Skill_Kick`, spec-arena-fights-1-kick): `kick`, 10 LP, line "Combat". The id is read through
-`CombatConfigSO.kickSkillId`; its effect text quotes `kickStaminaCost` (35) and `kickCooldown` (3 s) — keep them in step. No story teacher yet (story 5); the Sandbox Trainer teaches it for tests.
+`CombatConfigSO.kickSkillId`; its effect text quotes `kickStaminaCost` (35) and `kickCooldown` (3 s) — keep them in step. Taught by Jean, the Arena Fighter, for 50 g once the first arena fight is won (`Data/NPCs/Jean/Teachings/Train/`, spec-arena-fights-5-trainer); the Sandbox Trainer teaches it for tests.
 
 **Fistfighting** (`Combat/Skill_Fistfighting_Beginner` / `_Expert`, spec-arena-fights-2-fistfighting): `fistfighting_beginner`
 10 LP, STR 15; `fistfighting_expert` 20 LP, STR 30, requires Beginner; line "Combat". Ids read through
 `CombatConfigSO.fistBeginnerSkillId` / `fistExpertSkillId`; the effect texts quote the stamina costs (16 / 13), the damage
-(+15 % / +30 %) and Expert's cross punch: keep them in step with the config. No story teacher yet; the Sandbox Trainer teaches both.
+(+15 % / +30 %) and Expert's cross punch: keep them in step with the config. Taught by Jean (50 / 120 g, same gate as the Kick); the Sandbox Trainer teaches both.
 
 ---
 

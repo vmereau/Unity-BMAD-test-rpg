@@ -64,4 +64,5 @@ Root at world (52.5, 0, 24), no turn: y is the world's. 31 pieces under `Ring/Pi
   from under that post. Moving the lining bares it.
 - Arena fights run here since spec-arena-fights-4-one-fight: `Area1_Blockout/FightPit/Arena` (`ArenaMatch`, ring centre, wait
   spot `Spot_Arena_Wait`), Silas at the betting table / outside the gateway, Ebb at the fighters' corner
-  (`Scripts/World/Arena/CLAUDE.md`). No bets, crowd or Arena Fighter yet.
+  (`Scripts/World/Arena/CLAUDE.md`). Jean, the Arena Fighter and trainer, stands in front of `FightersBench` by day
+  (`Spot_Jean_Bench`) and by `CrowdFire` at night (`Spot_Jean_Night`). No bets or crowd yet.

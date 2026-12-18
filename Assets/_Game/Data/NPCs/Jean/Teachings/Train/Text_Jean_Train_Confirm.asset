@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Jean_Train_Confirm
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Good. Now do it a hundred times until your body knows it without you. Anything else?
+  nextNode: {fileID: 11400000, guid: e26f7b2cc1688d343a6c887e13abf5a5, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 0f8c2120c0d175e409864ea43d7cb37e
