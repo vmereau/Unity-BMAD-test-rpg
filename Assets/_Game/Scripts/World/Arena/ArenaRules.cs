@@ -57,9 +57,11 @@ namespace Game.World
             flatDistance > radius || (grounded && heightAboveCentre > maxHeight);
 
         /// <summary>
-        /// The accepted challenge turns into the fight once the dialogue is closed and the player is inside the ring: the
-        /// fighter waits there, and a challenge made outside starts when the player walks in (never an instant forfeit).
+        /// The accepted challenge turns into the fight once the dialogue is closed and both men stand in the ring: a challenge
+        /// made outside starts when the player walks in (never an instant forfeit), and one made while the fighter is still
+        /// walking to the ring starts when he gets there (started from his evening spot he lost sight of the player and gave up).
         /// </summary>
-        public static bool CanStart(bool dialogueClosed, bool playerInRing) => dialogueClosed && playerInRing;
+        public static bool CanStart(bool dialogueClosed, bool playerInRing, bool fighterInRing) =>
+            dialogueClosed && playerInRing && fighterInRing;
     }
 }

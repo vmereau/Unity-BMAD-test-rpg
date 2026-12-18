@@ -56,11 +56,12 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void CanStart_OnlyWithDialogueClosed_AndPlayerInRing()
+        public void CanStart_OnlyWithDialogueClosed_AndBothInRing()
         {
-            Assert.IsTrue(ArenaRules.CanStart(true, true));
-            Assert.IsFalse(ArenaRules.CanStart(false, true), "dialogue still open");
-            Assert.IsFalse(ArenaRules.CanStart(true, false), "challenged outside: waits for him to walk in");
+            Assert.IsTrue(ArenaRules.CanStart(true, true, true));
+            Assert.IsFalse(ArenaRules.CanStart(false, true, true), "dialogue still open");
+            Assert.IsFalse(ArenaRules.CanStart(true, false, true), "challenged outside: waits for the player to walk in");
+            Assert.IsFalse(ArenaRules.CanStart(true, true, false), "the fighter is still walking to the ring");
         }
 
         [Test]

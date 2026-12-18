@@ -108,12 +108,12 @@ namespace Game.World
         }
 
         // The challenge was picked: start once the dialogue has closed (the brain stops and faces the player meanwhile)
-        // and the player stands in the ring, so a challenge made outside starts when he walks in.
+        // and both men stand in the ring, so a challenge made outside, or before the fighter got there, waits.
         private void TickChallenged(FactionMember player)
         {
             if (_fighterHealth.IsDead) { Release("fighter died before the fight"); return; }
             if (WindowClosed()) { Release("window closed before the fight — fee lost"); return; }
-            if (!ArenaRules.CanStart(CursorManager.IsLocked, !IsOutOfRing(player))) return;
+            if (!ArenaRules.CanStart(CursorManager.IsLocked, !IsOutOfRing(player), IsFighterInRing())) return;
             if (_fighter.StartBrawl(player, useFists: true, solo: true))
             {
                 _phase = Phase.Fighting;
@@ -225,6 +225,12 @@ namespace Game.World
         // The window is judged once the dialogue has closed: game time runs while talking, and the sign-up or the challenge
         // picked just before 23:00 must not vanish under the open dialogue.
         private bool WindowClosed() => _window != null && CursorManager.IsLocked && !_window.IsTrueNow();
+
+        private bool IsFighterInRing()
+        {
+            Vector3 offset = _fighter.transform.position - Centre.position;
+            return !ArenaRules.IsOutOfRing(new Vector2(offset.x, offset.z).magnitude, offset.y, true, _ringRadius, _maxHeight);
+        }
 
         private bool IsOutOfRing(FactionMember player)
         {

@@ -28,7 +28,8 @@ topics, the fighter's fight / not-ready topics).
    `_waitSpot` (`SetRoutineTarget`). A fighter not loaded (`PersistentID.TryGetActive`) = warning, fee lost.
 2. **Challenge:** the fighter's fight topic (unlock SignedUp + `BareHandedFact_Player`) raises `challengeSignal`; the not-ready
    topic (SignedUp, hidden while bare-handed) turns the player away. Once the dialogue closes (`CursorManager.IsLocked`)
-   **and the player stands in the ring** (`ArenaRules.CanStart`; a challenge made outside starts when he walks in):
+   **and both men stand in the ring** (`ArenaRules.CanStart`; a challenge made outside, or before the fighter got there,
+   waits; started from his evening spot he lost sight of the player behind the lining and gave up):
    `StartBrawl(player, useFists: true, solo: true)`.
 3. **Fight:** `ArenaRules.Evaluate` each frame. **Win** = the fighter unconscious → `wonFact` (the purse topic unlocks: a
    one-shot `DialogueFact` + `PlayerReward_Arena_Purse_<Fighter>`, synced to `Player.prefab`). **Loss** = the player knocked
