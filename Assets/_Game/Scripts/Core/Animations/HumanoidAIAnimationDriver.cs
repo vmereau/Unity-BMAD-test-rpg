@@ -51,6 +51,10 @@ namespace Game.Animations
         private bool _speaking;
         private Vector3 _toPlayer;
         private bool _gestureFade; // the layer's weight still belongs to a gesture (blending in, playing or blending out)
+        private bool _crowdClip;   // the running gesture is a crowd clip: the dialogue player leaves it alone
+        private bool _lastGestureCrowd; // the last gesture started was a crowd clip: its blend time fades the layer
+        private float _crowdBlend = 0.3f;
+        private int _crowdClipFrame;    // the animator shows the clip's state only after its next update
         private const float MAX_LINK_STEP_SQ = 0.5f * 0.5f; // m² per frame
         private Vector3 _lastPos;
         private bool _hasLastPos;
@@ -96,13 +100,17 @@ namespace Game.Animations
             if (_bridge == null || _ragdollActive) return;
             _turns?.Tick(Time.frameCount);
             _gestures ??= new DialogueGesturePlayer(_bridge, transform);
-            _gestures.Tick(_speaking, _toPlayer, _isInCombat, Time.deltaTime);
+            // A crowd clip (spec-arena-fights-7-crowd) lives until it ends or a dialogue line of this NPC takes the arms.
+            if (_crowdClip && ((!_bridge.IsUpperBodyGesture && Time.frameCount > _crowdClipFrame + 1)
+                               || (_speaking && DialogueStage.HasLine))) _crowdClip = false;
+            if (_speaking && DialogueStage.HasLine) _lastGestureCrowd = false;
+            if (!_crowdClip) _gestures.Tick(_speaking, _toPlayer, _isInCombat, Time.deltaTime);
             bool gesture = _bridge.IsUpperBodyGesture, fullBody = _bridge.IsBaseFullBody, action = _bridge.IsUpperBodyAction;
             float target = UpperBodyWeight.Target(fullBody, action, _isInCombat, _bridge.IsFullBodyCombatLocomotion, gesture);
             // A gesture fades slower than the combat poses, unless a reaction or a fight takes the body over.
             _gestureFade = (gesture || (_gestureFade && _upperBodyWeight > 0f)) && !fullBody && !action && !_isInCombat;
             _upperBodyWeight = UpperBodyWeight.Step(_upperBodyWeight, target, Time.deltaTime,
-                _gestureFade ? _gestures.BlendTime : _upperBodyBlendTime);
+                _gestureFade ? (_lastGestureCrowd ? _crowdBlend : _gestures.BlendTime) : _upperBodyBlendTime);
             _bridge.SetUpperBodyWeight(_upperBodyWeight);
             // Base locomotion: free tree ⇄ combat tree (spec-sword-shield-pack-locomotion), same blend time.
             _combatLocomotion = UpperBodyWeight.Step(_combatLocomotion, _isInCombat ? 1f : 0f, Time.deltaTime, _upperBodyBlendTime);
@@ -129,6 +137,18 @@ namespace Game.Animations
             _bridge.SetMovement(normX, normZ);
             _bridge.SetGrounded(true);
             _bridge.SetRising(false);
+        }
+
+        public override bool PlayCrowdClip(int stateHash, float blendTime)
+        {
+            if (_bridge == null || _ragdollActive || _isInCombat || _speaking) return false;
+            if (_bridge.IsBaseFullBody || _bridge.IsUpperBodyAction) return false;
+            if (!_bridge.PlayGesture(stateHash, blendTime)) return false;
+            _crowdClip = true;
+            _crowdClipFrame = Time.frameCount;
+            _lastGestureCrowd = true;
+            _crowdBlend = Mathf.Max(0.01f, blendTime);
+            return true;
         }
 
         public override void SetSpeaking(bool speaking, Vector3 toPlayer)

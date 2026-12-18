@@ -270,6 +270,11 @@ interrupt cleanup (hitbox and `IsAttacking` stay on).
   Gestures`** (`Editor/Characters/DialogueGestureBuilder.cs`), never by hand: it imports the clips, makes the corrected
   copies, rebuilds the states, measures the reaches and fills `Data/Config/DialogueGestureSet.asset`. Adding a clip:
   `Art/Characters/Humanoids/CLAUDE.md` → *Talking gesture clips*.
+- **Crowd clips** (spec-arena-fights-7-crowd, NPCs only): **UpperBody** `Crowd_<clip>`, one per clip of `Animations/Crowd/`,
+  tag `Gesture` (so `UpperBodyWeight` gives them the arms), same exits as the talking gestures. **Built by
+  `Tools/Characters/Build Crowd Clips`**, which removes only `Crowd_` states (the dialogue builder removes only `Gesture_`
+  ones: never give one the other's prefix). Played through `EntityBrain.PlayCrowdClip` → `HumanoidAIAnimationDriver`,
+  which keeps the dialogue gesture player from cutting a crowd clip short.
 - **Turns in place** (spec-dialogue-turn-in-place, NPCs only): **Base** `Turn_<clip>`, one state per clip of
   `Animations/Turning/`, **no tag**, no incoming transition (`HumanoidAnimationBridge.PlayTurn` crossfades to it: the player
   shares the controller and must never enter one). Motion = 1D tree on `TurnAmount`: the clip's copy that steps on the spot

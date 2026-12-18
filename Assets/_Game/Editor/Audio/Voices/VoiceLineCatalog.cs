@@ -6,6 +6,7 @@ using Game.Combat;
 using Game.Dialogue;
 using Game.Factions;
 using Game.NPC;
+using Game.World;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -43,10 +44,19 @@ namespace Game.Editor.Audio
             foreach (FactionSO faction in All<FactionSO>("Assets/_Game/Data"))
                 if (faction.BrushOffBarks != null) catalog.BrushOffSets.Add(faction.BrushOffBarks);
 
+            // An arena crowd's lines belong to its spectators, wherever the sets live (spec-arena-fights-7-crowd).
+            var crowdSets = new HashSet<BarkSetSO>();
+            foreach (ArenaCrowdSO crowd in All<ArenaCrowdSO>("Assets/_Game/Data"))
+                foreach (BarkSetSO set in (crowd.reactions ?? Array.Empty<ArenaCrowdSO.Reaction>()).Where(r => r != null && r.barks != null).Select(r => r.barks).Distinct())
+                {
+                    crowdSets.Add(set);
+                    foreach (NPCEntity npc in (crowd.spectators ?? Array.Empty<NPCEntity>()).Where(n => n != null).Distinct()) catalog.AddOwn(npc, set);
+                }
+
             foreach (BarkSetSO set in All<BarkSetSO>("Assets/_Game/Data"))
             {
                 if (AssetDatabase.GetAssetPath(set).StartsWith(SHARED_SETS + "/")) catalog.SharedSets.Add(set);
-                else catalog.AddToFolderOwners(set);
+                else if (!crowdSets.Contains(set)) catalog.AddToFolderOwners(set);
             }
             foreach (DialogueNode node in All<DialogueNode>("Assets/_Game/Data").Where(n => n.Spoken.IsVoiced))
             {

@@ -447,7 +447,8 @@ namespace Game.AI
         {
             if (_onCombatImpact == null || target is not Component victim || victim == null) return;
             if (!CombatImpact.TryKindOf(result, out CombatImpactKind kind)) return;
-            _onCombatImpact.Raise(new CombatImpact(gameObject, victim.gameObject, kind, CombatImpactFlags.None));
+            _onCombatImpact.Raise(new CombatImpact(gameObject, victim.gameObject, kind,
+                _isKick ? CombatImpactFlags.Kick : CombatImpactFlags.None));
         }
 
         // Stance damage of the combo step being played (Entity: monster fixed / humanoid base + wielded weapon + finisher).

@@ -99,7 +99,7 @@ namespace Game.Editor.Characters
             return "built " + string.Join(", ", gestures.Select(g => $"{g.clip.name} ({g.mood}, {g.clip.length:F1} s, reach {g.reach:F2} m, low {g.lowReach:F2} m)"));
         }
 
-        private static void ConfigureImport(string path, string name, Avatar avatar)
+        internal static void ConfigureImport(string path, string name, Avatar avatar)
         {
             var importer = (ModelImporter)AssetImporter.GetAtPath(path);
             ModelImporterClipAnimation[] clips = importer.clipAnimations;
@@ -223,11 +223,11 @@ namespace Game.Editor.Characters
             EditorUtility.SetDirty(controller);
         }
 
-        private static AnimatorState FindState(AnimatorStateMachine machine, string name) =>
+        internal static AnimatorState FindState(AnimatorStateMachine machine, string name) =>
             machine.states.Select(c => c.state).FirstOrDefault(s => s.name == name)
             ?? throw new InvalidOperationException($"no '{name}' state on {UPPER_BODY_LAYER}");
 
-        private static AnimationClip LoadClip(string path) =>
+        internal static AnimationClip LoadClip(string path) =>
             AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>().First(c => !c.name.StartsWith("__preview__"));
 
         private static T Load<T>(string path) where T : UnityEngine.Object =>

@@ -39,6 +39,9 @@ public class NpcHeadAppearanceTests
         ("Jean/NPC_Jean", "BlacksmithTalking"),
         // spec-arena-fights-6-full-ladder: rung 2 and the champion.
         ("Gorm/NPC_Gorm", "BrannTalking"), ("Cassius/NPC_Cassius", "WardenTalking"),
+        // spec-arena-fights-7-crowd: the nameless camp workers who watch the fights.
+        ("CampWorker/NPC_CampWorker_Quarry", "CookTalking"), ("CampWorker/NPC_CampWorker_Timber", "TobTalking"),
+        ("CampWorker/NPC_CampWorker_Field", "TamTalking"),
     };
 
     private GameObject _root;

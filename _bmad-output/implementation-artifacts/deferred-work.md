@@ -2798,3 +2798,15 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   champion a voice of his own with `/NPC:voice Cassius` (ElevenLabs credits, ask first).
 - **No check that an `ArenaRungReachedFact`'s ladder is the scene `ArenaMatch`'s ladder**: a mismatch offers a sign-up the
   match drops (now a warning, fee kept). One ladder exists today.
+
+## Deferred from: code review of spec-arena-fights-7-crowd (2026-12-18)
+
+- **The crowd's lines are unvoiced** (subtitles only): `VoiceLineCatalog` makes every `Barks_Crowd_<Event>` line an own line of
+  each of the 7 spectators, so recording a voice now includes them (×7 the crowd lines across the cast). Record with
+  `/NPC:voice` per man (ElevenLabs credits, ask first), or move the crowd to a few shared voices first.
+- **Routine-label gates go false while a man is in the stands**: a gathered spectator's routine is suspended, so a
+  `WorldFactTrigger` `InRoutineBlock` gate or a dialogue "in Sleep block" check on him fails from the sign-up to the end of
+  the linger. None reads the crowd's men today.
+- **No edit-time check that the scene's `ArenaCrowd._spots` matches the spectators**: only `Awake` refuses a mismatch (the
+  crowd is then off). Add a scene check if a second crowd ships.
+- **A clip still playing at dispersal finishes on the walk home** (≤ 6.6 s, arms only). Stop it in `DisperseNow` if it reads wrong.

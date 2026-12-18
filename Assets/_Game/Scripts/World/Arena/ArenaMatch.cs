@@ -16,7 +16,8 @@ namespace Game.World
     /// organiser pays the purse later), player knocked out by him = loss (he robs him through the normal knockout
     /// looting), player out of the ring or drawing with a weapon equipped = forfeit (the fight stops at once), the window
     /// closing before the fight = sign-up dropped. Every ending, and <c>OnDisable</c>, releases the save block, the
-    /// signed-up fact and the routine. Runtime state is not saved: saving is blocked whenever it is not Idle.
+    /// signed-up fact and the routine. Runtime state is not saved: saving is blocked whenever it is not Idle. An optional
+    /// <see cref="ArenaCrowd"/> watches from the stands (spec-arena-fights-7-crowd).
     /// </summary>
     public class ArenaMatch : MonoBehaviour
     {
@@ -42,6 +43,8 @@ namespace Game.World
         [SerializeField] private Transform _waitSpot;
         [Tooltip("Listened to: the sign-up and challenge choices (OnDialogueSignal).")]
         [SerializeField] private GameEventSO_DialogueSignal _onDialogueSignal;
+        [Tooltip("Optional: the stands' crowd (spec-arena-fights-7-crowd), gathered at the sign-up and sent home after the end.")]
+        [SerializeField] private ArenaCrowd _crowd;
 
         private Phase _phase = Phase.Idle;
         private ArenaFightSO _fight;
@@ -136,6 +139,7 @@ namespace Game.World
             {
                 _phase = Phase.Fighting;
                 _fighterFoughtPlayerLastFrame = true;
+                if (_crowd != null) _crowd.FightStarted(_fighter);
                 GameLog.Info(TAG, $"{_fight.name}: the fight starts");
                 return;
             }
@@ -154,6 +158,7 @@ namespace Game.World
                 case ArenaEnding.Ongoing:
                     return;
                 case ArenaEnding.Win:
+                    if (_crowd != null) _crowd.Ended(ArenaCrowdEvent.Win);
                     if (WorldStateManager.Instance != null)
                     {
                         WorldStateManager.Instance.SetWorldEvent(_fight.wonFact, true);
@@ -163,9 +168,11 @@ namespace Game.World
                     return;
                 case ArenaEnding.Loss:
                     // No EndBrawl: he may not have switched to looting yet this frame, and he robs the player as usual.
+                    if (_crowd != null) _crowd.Ended(ArenaCrowdEvent.Loss);
                     Release("player knocked out — fee lost");
                     return;
                 case ArenaEnding.Forfeit:
+                    if (_crowd != null) _crowd.Ended(ArenaCrowdEvent.Forfeit);
                     Release("player left the ring, drew a weapon or put gear on — forfeit, fee lost", stopFighter: true);
                     return;
                 default:
@@ -216,6 +223,9 @@ namespace Game.World
                 WorldStateManager.Instance.SetWorldEvent(_signedUpFact, true);
                 WorldStateManager.Instance.SetWorldEvent(fight.signedUpFact, true);
             }
+            // The crowd first: a sign-up during the last fight's linger sends that crowd home, and the new fighter may be in it
+            // (its Resume would undo the Suspend below).
+            if (_crowd != null) _crowd.Gather(fight);
             if (_fighterRoutine != null) _fighterRoutine.Suspend();
             // Stored while he is busy (down, fighting, talking): he walks in once free.
             _fighter.SetRoutineTarget(_waitSpot, null, false);
@@ -236,6 +246,8 @@ namespace Game.World
             FactionMember player = TargetRegistry.Player;
             if (stopFighter && _phase == Phase.Fighting && _fighter != null && player != null) _fighter.EndBrawl(player);
             if (_fighterRoutine != null) _fighterRoutine.Resume(false);
+            // A crowd that saw an ending lingers a while; any other release sends it home at once.
+            if (_crowd != null) _crowd.Disperse();
             GameLog.Info(TAG, $"{(_fight != null ? _fight.name : name)}: over — {reason}");
             _phase = Phase.Idle;
             _fight = null;

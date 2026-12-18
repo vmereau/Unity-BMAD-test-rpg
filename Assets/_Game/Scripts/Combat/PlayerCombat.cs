@@ -959,13 +959,14 @@ namespace Game.Combat
                     kickedBlocker.TryGetComponent(out IStanceTarget kickedStance))
                     blockedReaction = kickedStance.ApplyStanceDamage(stanceDamage, canKnockDown);
                 RaiseImpact(target, result,
-                    blockedReaction != StanceReaction.None ? CombatImpactFlags.Stagger : CombatImpactFlags.None);
+                    (blockedReaction != StanceReaction.None ? CombatImpactFlags.Stagger : CombatImpactFlags.None) |
+                    CombatImpactFlags.Kick);
                 GameLog.Info(TAG, $"Kick through the guard at {hitPoint} — stance reaction {blockedReaction}");
                 return;
             }
             if (result != HitResult.NotBlocked)
             {
-                if (melee) RaiseImpact(target, result, CombatImpactFlags.None);
+                if (melee) RaiseImpact(target, result, kick ? CombatImpactFlags.Kick : CombatImpactFlags.None);
                 GameLog.Info(TAG, $"Weapon hit {result} at {hitPoint}");
                 // An NPC guard (spec-ai-npc-blocking): a block costs the blocker stance, a parry costs ours.
                 if (result == HitResult.Blocked && target is Component blocker &&
@@ -996,7 +997,7 @@ namespace Game.Combat
                 stanceComponent.TryGetComponent(out IStanceTarget stanceTarget))
                 reaction = stanceTarget.ApplyStanceDamage(stanceDamage, canKnockDown);
             if (!melee) return;
-            CombatImpactFlags flags = CombatImpactFlags.None;
+            CombatImpactFlags flags = kick ? CombatImpactFlags.Kick : CombatImpactFlags.None;
             if (IsMaxCombo()) flags |= CombatImpactFlags.Finisher;
             if (reaction != StanceReaction.None) flags |= CombatImpactFlags.Stagger;
             if (target.IsDead || (!wasUnconscious && target.IsUnconscious)) flags |= CombatImpactFlags.Kill;

@@ -1221,6 +1221,25 @@ namespace Game.AI
         public bool Say(BarkSetSO barks, float duration, int priority = 0) =>
             RaiseSpeech(barks, default, duration, priority, story: true);
 
+        /// <summary>
+        /// An ambient line of this NPC from <paramref name="barks"/> (the arena crowd, spec-arena-fights-7-crowd): it goes
+        /// through the group rules of <c>NpcVoicePlayer</c> like any reaction, so it may be dropped. False without a line.
+        /// </summary>
+        public bool Bark(BarkSetSO barks, float duration, int priority = 0) =>
+            RaiseSpeech(barks, default, duration, priority);
+
+        /// <summary>
+        /// Plays a crowd clip (an UpperBody <c>Crowd_</c> state, spec-arena-fights-7-crowd) over the idle: only while
+        /// standing in a non-combat routine, awake and not talking to the player. False otherwise or without the state.
+        /// </summary>
+        public bool PlayCrowdClip(int stateHash, float blendTime)
+        {
+            if (!IsInNonCombatRoutine || _animationDriver == null) return false;
+            if (_entityHealth != null && (_entityHealth.IsDead || _entityHealth.IsUnconscious)) return false;
+            if (IsSpeakerInDialogue) return false;
+            return _animationDriver.PlayCrowdClip(stateHash, blendTime);
+        }
+
         // Every ambient bark: this NPC's own lines for the situation, else the shared ones. False when nothing can be said.
         private bool RaiseBark(BarkKind kind, BarkSetSO shared, float duration, int priority) =>
             RaiseSpeech(NPCEntity.ResolveBarks(_persistentID != null ? _persistentID.Entity : null, kind, shared),

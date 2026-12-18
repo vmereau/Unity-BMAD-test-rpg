@@ -88,6 +88,14 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Resolve_KickFlagAlone_IsALightLandedHit()
+        {
+            HitStopProfile p = HitStopRules.Resolve(_config, HitStopRole.PlayerAttacker, CombatImpactKind.Hit, CombatImpactFlags.Kick);
+            Assert.That(p.Duration, Is.EqualTo(0.06f).Within(TOLERANCE));
+            Assert.That(p.ImpulseForce, Is.EqualTo(0.04f).Within(TOLERANCE));
+        }
+
+        [Test]
         public void Resolve_HeavyDurationShorterThanLanded_KeepsLanded()
         {
             _config.staggerDuration = 0.02f;

@@ -62,7 +62,7 @@ namespace Game.Combat
                     if ((flags & CombatImpactFlags.Finisher) != 0) duration = Max(duration, config.finisherDuration);
                     if ((flags & CombatImpactFlags.Stagger) != 0) duration = Max(duration, config.staggerDuration);
                     if ((flags & CombatImpactFlags.Kill) != 0) duration = Max(duration, config.killDuration);
-                    force = flags != CombatImpactFlags.None ? config.heavyLandedHitForce : config.landedHitForce;
+                    force = (flags & CombatImpact.HeavyFlags) != 0 ? config.heavyLandedHitForce : config.landedHitForce;
                     break;
             }
 

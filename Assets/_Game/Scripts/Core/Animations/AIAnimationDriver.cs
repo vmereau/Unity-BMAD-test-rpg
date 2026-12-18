@@ -59,6 +59,12 @@ namespace Game.Animations
         public virtual void SetSpeaking(bool speaking, Vector3 toPlayer) { }
 
         /// <summary>
+        /// Plays a crowd clip (UpperBody state <paramref name="stateHash"/>, spec-arena-fights-7-crowd) over the idle, fading
+        /// in and out over <paramref name="blendTime"/>. False when the body is busy (fight, action, talk) or has no such state.
+        /// </summary>
+        public virtual bool PlayCrowdClip(int stateHash, float blendTime) => false;
+
+        /// <summary>
         /// Asked every frame while this NPC should face a point <paramref name="angle"/> degrees to its right (- = left):
         /// steps there (spec-dialogue-turn-in-place). True = turn the root by <paramref name="yaw"/> degrees this frame and no
         /// more; not asking any longer ends the turn. <paramref name="tracking"/>: the point moves about, so it stands still

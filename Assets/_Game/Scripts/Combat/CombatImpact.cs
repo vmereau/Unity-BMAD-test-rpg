@@ -5,7 +5,10 @@ namespace Game.Combat
     /// <summary>What a melee contact turned into, for hit feedback (<see cref="CombatImpactFeedback"/>).</summary>
     public enum CombatImpactKind { Hit, Block, PerfectBlock }
 
-    /// <summary>What made a landed hit heavy. Only the player's landed hits set them.</summary>
+    /// <summary>
+    /// What made a landed hit heavy (Finisher / Stagger / Kill: only the player's landed hits set them), and whether the
+    /// contact was a kick (any attacker, any kind; the arena crowd reads it, the hit-stop ignores it).
+    /// </summary>
     [System.Flags]
     public enum CombatImpactFlags
     {
@@ -13,6 +16,7 @@ namespace Game.Combat
         Finisher = 1,    // last step of the combo
         Stagger = 2,     // the hit staggered or knocked the target down
         Kill = 4,        // the hit killed or knocked the target out
+        Kick = 8,        // the contact was a kick (spec-arena-fights-7-crowd)
     }
 
     /// <summary>
@@ -23,6 +27,9 @@ namespace Game.Combat
     [System.Serializable]
     public struct CombatImpact
     {
+        /// <summary>The flags that make a landed hit heavy (hit-stop force and durations).</summary>
+        public const CombatImpactFlags HeavyFlags = CombatImpactFlags.Finisher | CombatImpactFlags.Stagger | CombatImpactFlags.Kill;
+
         public GameObject attacker;
         public GameObject victim;
         public CombatImpactKind kind;
