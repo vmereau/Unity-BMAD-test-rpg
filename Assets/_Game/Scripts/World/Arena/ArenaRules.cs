@@ -18,13 +18,35 @@ namespace Game.World
     public static class ArenaRules
     {
         /// <summary>Index of the first fight not won yet, or -1 when every fight is won (or there is none).</summary>
-        public static int NextFight(bool[] won)
+        public static int NextFight(bool[] won) => NextFight(won, null);
+
+        /// <summary>
+        /// Index of the first fight neither won nor with a dead fighter (spec-arena-fights-6-full-ladder), or -1 when none
+        /// is left: the ladder is climbed, or its last men are dead (a dead champion ends the chain). <paramref name="dead"/>
+        /// may be null or shorter (missing = alive).
+        /// </summary>
+        public static int NextFight(bool[] won, bool[] dead)
         {
             if (won == null) return -1;
             for (int i = 0; i < won.Length; i++)
-                if (!won[i]) return i;
+                if (!IsDone(i, won, dead)) return i;
             return -1;
         }
+
+        /// <summary>
+        /// The rung at <paramref name="index"/> is reached once every rung before it is won or its fighter dead. Stays true
+        /// after the rung itself is done. Out of range = false.
+        /// </summary>
+        public static bool IsReached(int index, bool[] won, bool[] dead)
+        {
+            if (won == null || index < 0 || index >= won.Length) return false;
+            for (int i = 0; i < index; i++)
+                if (!IsDone(i, won, dead)) return false;
+            return true;
+        }
+
+        private static bool IsDone(int i, bool[] won, bool[] dead) =>
+            won[i] || (dead != null && i < dead.Length && dead[i]);
 
         /// <summary>
         /// A running fight. A dead fighter breaks it off (the knockout comes first, so a stomp lands after the win); then the

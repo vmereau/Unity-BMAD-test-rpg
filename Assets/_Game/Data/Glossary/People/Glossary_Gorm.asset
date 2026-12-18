@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_Gorm
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Gorm
+  _group: The pit
+  _role: quarryman, pit fighter
+  _npc: {fileID: 11400000, guid: 10ca9e574b27424479bf2c26b653955f, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: A big quarryman who fights in the pit in the evening. Silas says his blows break a man's guard.
+  _laterNote: I put him down in the pit. He took it quietly, like a man who's used to losing to stone, not to men.
+  _laterNoteFact: {fileID: 11400000, guid: b53ff8bf759cc954daa83135a921dc61, type: 2}
+  _appearsIn: []
+  _isTrainer: 0
+  _isTrader: 0

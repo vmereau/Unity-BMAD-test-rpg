@@ -87,6 +87,15 @@ town guard early should be a mistake, as in Gothic.
 | Guards (Company ×2, Dock, Racket, Warehouse) | T2 | 10 | 150 | 25 + weapon | 25 | 100 |
 | Warden | T2 | 12 | 180 | 30 + weapon | 30 | 120 |
 
+**Arena ladder** (spec-arena-fights-6-full-ladder; fist fights, knockout wins, no kill XP involved):
+
+| Rung | Fighter | HP | Dmg | Stance dmg | Tier | Fee | Purse | Quest XP |
+|------|---------|----|-----|------------|------|-----|-------|----------|
+| 1 | Ebb | 100 | 7 | 15 | Untrained | 10 | 25 | 50 |
+| 2 | Gorm | 150 | 13 | 35 | Untrained | 20 | 50 | 100 |
+| 3 | Jean | 180 | 10 | 15 | Trained | 30 | 80 | 150 |
+| Champion | Cassius (2 healing potions) | 220 | 12 | 20 | Expert | 50 | 150 | 250 |
+
 | Item | Damage / Defense | Scales with |
 |------|------------------|-------------|
 | Test Sword | 8 | STR |

@@ -2771,7 +2771,9 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 ## Deferred from: spec-arena-fights-5-trainer (2026-12-18)
 
-- **Jean's teaching opens on Ebb's won fact only** (`Mem_Jean_Train`, `Mem_Jean_Respect`, `Mem_Jean_Greeting` read
+- ~~**Jean's teaching opens on Ebb's won fact only**~~ Done in spec-arena-fights-6-full-ladder: the three memories read
+  `WorldFact_Arena_FirstWin`, set on every win.
+  Was: **Jean's teaching opens on Ebb's won fact only** (`Mem_Jean_Train`, `Mem_Jean_Respect`, `Mem_Jean_Greeting` read
   `WorldFact_Arena_Won_Ebb`). Ebb is the only rung today. When story 6 adds the ladder and skips a dead man, a player
   whose Ebb died before his fight must still reach the trainer after his first win: gate on a "won any arena fight" fact
   set by every rung, and swap it into the three memories (and `ArenaTrainerJeanDataTests`).
@@ -2780,7 +2782,19 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 ## Deferred from: spec-arena-ebb-asks-for-his-fee (2026-12-18)
 
-- **Ebb's fight topics show again on a later sign-up** (pre-existing, review): `Mem_Ebb_Fight` / `Mem_Ebb_NotReady`
+- ~~**Ebb's fight topics show again on a later sign-up**~~ Done in spec-arena-fights-6-full-ladder: each rung has its
+  own `WorldFact_Arena_SignedUp_<Fighter>`, and every fighter's fight topics read only his own.
+  Was: **Ebb's fight topics show again on a later sign-up** (pre-existing, review): `Mem_Ebb_Fight` / `Mem_Ebb_NotReady`
   unlock on `WorldFact_Arena_SignedUp` (+ bare-handed), which is shared by every rung, and nothing invalidates them on
   `WorldFact_Arena_Won_Ebb`. When rung 2 ships, signing up for it puts "Ready?" back in Ebb's topic list (next to the
   grudge greeting). Add the won fact to their invalidation conditions with story 6.
+
+## Deferred from: code review of spec-arena-fights-6-full-ladder (2026-12-18)
+
+- **A save that beat Ebb before the ladder has no `ArenaEbb` quest**: the pay choice only now sets
+  `DialogueFact_Silas_SignUp_Ebb_Paid`, so such a save never starts the quest and never pays its 50 XP (the purse was
+  paid). Only saves from the day story 4 shipped; backfill the paid fact from the won fact if one turns up.
+- **Cassius borrows Ebb's pool voice** (`Voice_Male2_Sawyer`, temporary): rung 1 and the champion sound alike. Give the
+  champion a voice of his own with `/NPC:voice Cassius` (ElevenLabs credits, ask first).
+- **No check that an `ArenaRungReachedFact`'s ladder is the scene `ArenaMatch`'s ladder**: a mismatch offers a sign-up the
+  match drops (now a warning, fee kept). One ladder exists today.

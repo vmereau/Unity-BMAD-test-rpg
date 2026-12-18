@@ -97,8 +97,7 @@ On a new game, the player goes to the pit at dusk, pays the organiser, is turned
 
 ## Open Questions
 
-- **Amounts:** fee and bonus for fights 2, 3 and the champion. Rewards are mostly money for now.
-- **Names** for fighter 2 and the champion? (Fighter 3, the Arena Fighter, is **Jean**: Decisions → Trainer.)
+- None left for the ladder (amounts and names: Decisions → Ladder).
 
 ## Decisions
 
@@ -114,5 +113,10 @@ On a new game, the player goes to the pit at dusk, pays the organiser, is turned
   crowd's fire at night (no bed). Once the first fight is won he teaches the Kick for 50 g, Fistfighting Beginner for 50 g
   and Expert for 120 g (LP from the skills), and +1 / +5 Strength on the default curve up to a base 40. Before the win he
   brushes the player off.
+- **Ladder (user, 2026-12-18, story 6):** fighter 2 is **Gorm**, a Company quarryman; the champion is **Cassius**, the
+  Kingpin's man. Fee + bonus = purse: Ebb 10 + 15 = 25, Gorm 20 + 30 = 50, Jean 30 + 50 = 80, Cassius 50 + 100 = 150. Each
+  fight is its own quest given by Silas, started when the fee is paid, paying 50 / 100 / 150 / 250 XP once on the win. Gorm
+  and Cassius stand at their spots, no bed. A man dead before his fight is skipped (Silas says a line instead); the
+  trainer Jean opens on any arena win.
 - **Payout (user, 2026-12-18):** the purse (fee + bonus) is paid by the organiser after the win, through a one-shot
   topic and a player reward, not by the fight itself.

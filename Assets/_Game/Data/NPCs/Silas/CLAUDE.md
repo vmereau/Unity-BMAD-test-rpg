@@ -61,6 +61,6 @@ man who owes.
 | Asset | Path |
 |-------|------|
 | Scene | StartingTown `NPCs/Gang/Silas`; routine 06–19 Stand `Spot_Silas_BettingTable`, 19–23 Stand `Spot_Silas_Gateway`, 23–06 Stand `Spot_Silas_Night` by the gang's quarters (no free gang bed) (see `Scripts/AI/NPC/CLAUDE.md` → routine cast) |
-| Arena | Sign-up topic (fee = its choice `goldCost`, signal `Signal_Arena_SignUp_<Fighter>`), purse topic per fight (`PlayerReward_Arena_Purse_<Fighter>`) — `Scripts/World/Arena/CLAUDE.md` |
+| Arena | Sign-up topic (fee = its choice `goldCost`, signal `Signal_Arena_SignUp_<Fighter>`), purse topic per fight (`PlayerReward_Arena_Purse_<Fighter>`), a one-shot "What about X?" line per dead man (`Mem_Silas_Dead_<Fighter>`); gives the four fight quests `Arena<Fighter>` (his `KilledFact` fails them) — `Scripts/World/Arena/CLAUDE.md` |
 | Head | Borrows `HeadAppearance_StorekeeperTalking` until a face of his own |
 | Voice | Pool voice `Voice_Male1_Wyatt`, temporary |

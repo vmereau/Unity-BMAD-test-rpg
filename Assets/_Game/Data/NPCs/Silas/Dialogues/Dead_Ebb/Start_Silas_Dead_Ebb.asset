@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_Silas_Dead_Ebb
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: What about Ebb?
+  nextNode: {fileID: 11400000, guid: 21fc7041cc910904cb2f53380a3258fa, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 98ef94b1f0742f64699b3f10790bbac6
+  dialogueFact: {fileID: 11400000, guid: 1478b18d8bf729c46adef1cb18bc5ca2, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

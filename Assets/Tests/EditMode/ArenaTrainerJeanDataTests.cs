@@ -17,7 +17,7 @@ namespace Tests.EditMode
     {
         private const string JEAN = "Assets/_Game/Data/NPCs/Jean/";
         private const string SKILLS = "Assets/_Game/Data/Skills/Combat/";
-        private const string WON = "WorldFact_Arena_Won_Ebb";
+        private const string WON = "WorldFact_Arena_FirstWin"; // any arena win (spec-arena-fights-6-full-ladder)
 
         private static T Load<T>(string path) where T : UnityEngine.Object
         {
@@ -109,7 +109,7 @@ namespace Tests.EditMode
         public void Jean_OwnsEveryMemory_AndHasAKilledFact()
         {
             var npc = Load<NPCEntity>(JEAN + "NPC_Jean.asset");
-            CollectionAssert.AreEquivalent(new[] { "Mem_Jean_Greeting", "Mem_Jean_Respect", "Mem_Jean_Train" },
+            CollectionAssert.AreEquivalent(new[] { "Mem_Jean_Greeting", "Mem_Jean_Respect", "Mem_Jean_Train", "Mem_Jean_Fight", "Mem_Jean_NotReady" },
                 npc.memories.Select(m => m.name).ToArray());
             Assert.AreEqual("KilledFact_Jean", new SerializedObject(npc).FindProperty("_killedFact").objectReferenceValue?.name);
         }

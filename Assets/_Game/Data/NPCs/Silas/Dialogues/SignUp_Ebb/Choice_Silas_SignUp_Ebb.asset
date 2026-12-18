@@ -22,7 +22,7 @@ MonoBehaviour:
   - text: Here's ten.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: 4f6baa2471df2724bb2c83b4232ac506, type: 2}
-    dialogueFact: {fileID: 0}
+    dialogueFact: {fileID: 11400000, guid: b738e386515b3fe489790afa328f832c, type: 2}
     extraFacts: []
     goldCost: 10
     requiredItem: {fileID: 0}

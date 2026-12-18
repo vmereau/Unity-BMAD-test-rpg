@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_Cassius
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Cassius
+  _group: The pit
+  _role: the pit's champion
+  _npc: {fileID: 11400000, guid: fc025654e991b47419525e1515d10282, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: The Kingpin's champion. He has never lost in the pit, and he makes sure everyone knows it.
+  _laterNote: I beat him in front of the whole pit. The camp has a new champion, and it isn't him.
+  _laterNoteFact: {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
+  _appearsIn: []
+  _isTrainer: 0
+  _isTrader: 0

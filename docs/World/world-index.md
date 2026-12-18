@@ -44,6 +44,8 @@
 | npc-024 | Ebb | area-001 — warehouse quay (06–19) / fight pit fighters' corner (19–23) | Arena fighter, rung 1 (spec-arena-fights) | none | draft |
 | npc-025 | Silas | area-001 — fight pit betting table (06–19) / gateway (19–23) | Arena organiser: sign-up, fees, purses | gang | draft |
 | npc-026 | Jean | area-001 — fight pit fighters' bench (06–23) / by the crowd's fire (23–06) | The Arena Fighter: rung 3, trainer for the kick, fistfighting and Strength (spec-arena-fights) | none | draft |
+| npc-027 | Gorm | area-001 — work spot by day / the pit's fighters' corner (19–23) | Arena rung 2, the heavy quarryman (spec-arena-fights) | Company worker | draft |
+| npc-028 | Cassius | area-001 — by the gang house by day / by the pit (19–23) | The pit's champion, last rung (spec-arena-fights) | the gang | draft |
 
 ---
 

@@ -37,6 +37,8 @@ public class NpcHeadAppearanceTests
         ("Ebb/NPC_Ebb", "BanditTalking"), ("Silas/NPC_Silas", "StorekeeperTalking"),
         // spec-arena-fights-5-trainer: the Arena Fighter, rung 3 and trainer.
         ("Jean/NPC_Jean", "BlacksmithTalking"),
+        // spec-arena-fights-6-full-ladder: rung 2 and the champion.
+        ("Gorm/NPC_Gorm", "BrannTalking"), ("Cassius/NPC_Cassius", "WardenTalking"),
     };
 
     private GameObject _root;

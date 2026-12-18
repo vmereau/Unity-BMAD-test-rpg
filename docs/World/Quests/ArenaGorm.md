@@ -1,0 +1,127 @@
+# Quest Spec — ArenaGorm
+
+> Template version: 1.1
+> Status: `implemented`
+> Spec path: `docs/World/Quests/ArenaGorm.md`
+> Design with `/quests:design`, build with `/quests:implement ArenaGorm`, check with `/quests:audit ArenaGorm`.
+
+One fight of the arena ladder (spec-arena-fights-6-full-ladder; rules: `Assets/_Game/Scripts/World/Arena/CLAUDE.md`).
+Silas offers Gorm only once his rung is reached (`ArenaRungReachedFact_Gorm`) and only 19:00–23:00. The quest starts when the
+player pays the fee (20 g), completes on the knockout win (`WorldFact_Arena_Won_Gorm`, set by `ArenaMatch`), and pays
+100 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again. A man dead before his fight is
+never offered (Silas's one-shot `Mem_Silas_Dead_Gorm` line stands in for it), so his quest never starts; if he dies after
+the fee was paid, the quest fails. The purse (50 g) is Silas's one-shot topic `Mem_Silas_Purse_Gorm`, not a quest reward.
+No steps: the start entry tells the player what to do, and a step on the won fact would toast twice with the completion.
+
+---
+
+## Metadata
+
+| Field | Value |
+|---|---|
+| `questId` | `ArenaGorm` (asset `Quest_ArenaGorm`) |
+| `title` | Softer Than Stone |
+| `description` | Next in Silas's book is Gorm, a quarryman whose blows break a man's guard. I paid twenty to fight him. A win pays fifty. |
+| `giver` | Silas |
+
+---
+
+## Facts
+
+### To create
+
+None (created with the arena data of spec-arena-fights-6-full-ladder).
+
+### Already exists (reference only)
+
+| Asset name | Type | Where it lives |
+|---|---|---|
+| `DialogueFact_Silas_SignUp_Gorm_Paid` | `DialogueFact` | `Assets/_Game/Data/Facts/` — the pay choice of `Choice_Silas_SignUp_Gorm` |
+| `WorldFact_Arena_Won_Gorm` | `WorldFact` | `Assets/_Game/Data/Arena/` — set by `ArenaMatch` on the win |
+| `KilledFact_Gorm` | `KilledFact` | `Assets/_Game/Data/Enemies/StartingTown/Generic/` |
+| `KilledFact_Silas` | `KilledFact` | `Assets/_Game/Data/Enemies/StartingTown/Generic/` |
+
+---
+
+## Quest Conditions
+
+```
+startPart:
+  fact:  DialogueFact_Silas_SignUp_Gorm_Paid
+  entry: "I paid Silas twenty to fight Gorm, the quarryman. They say his blows go straight through a guard, so I'd better not stand there and block. Same rules: fists only, in the ring, between seven and eleven at night."
+
+completedParts:
+  - fact:  WorldFact_Arena_Won_Gorm
+    entry: "Gorm is down. I kept out of the way of his hands and he went over like a felled tree. Silas owes me fifty."
+
+failedParts:
+  - fact:  KilledFact_Gorm
+    entry: "Gorm is dead. Silas has closed his page."
+  - fact:  KilledFact_Silas
+    entry: "Silas is dead. No one is left to keep the book or pay the purse."
+```
+
+---
+
+## Steps
+
+None.
+
+---
+
+## Quest Dependencies
+
+```
+reads: []
+read_by:
+  - Mem_Silas_Purse_Gorm: unlocks on WorldFact_Arena_Won_Gorm (the purse)
+```
+
+---
+
+## NPC Involvement
+
+```
+npcs:
+  - npc: Silas
+    exists: true
+    folder: Assets/_Game/Data/NPCs/Silas/
+    memories:
+      - asset: Mem_Silas_SignUp_Gorm
+        unlock:     [HourWindowFact_Arena_19_23, ArenaRungReachedFact_Gorm]
+        invalidate: [WorldFact_Arena_SignedUp, WorldFact_Arena_Won_Gorm, KilledFact_Gorm]
+        dialogue_topic: SignUp_Gorm   # pay choice sets DialogueFact_Silas_SignUp_Gorm_Paid, goldCost 20
+      - asset: Mem_Silas_Purse_Gorm
+      - asset: Mem_Silas_Dead_Gorm
+  - npc: Gorm
+    exists: true
+    folder: Assets/_Game/Data/NPCs/Gorm/
+    memories:
+      - asset: Mem_Gorm_Fight      # unlock WorldFact_Arena_SignedUp_Gorm + BareHandedFact_Player
+      - asset: Mem_Gorm_NotReady   # unlock WorldFact_Arena_SignedUp_Gorm; invalidate BareHandedFact_Player
+```
+
+---
+
+## Rewards
+
+```
+rewards:
+  onStart: null
+  onStepCompleted: []
+  onCompleted:
+    xp: 100
+    lp: 0
+    gold: 0      # the purse is Silas's topic (PlayerReward_Arena_Purse_Gorm)
+    stats: []
+  onFailed: null
+```
+
+---
+
+## Implementation Checklist
+
+- [x] QuestSO created — `Assets/_Game/Data/Quests/ArenaGorm/Quest_ArenaGorm.asset` (giver Silas, no steps)
+- [x] PlayerRewardSO — `Assets/_Game/Data/Rewards/PlayerReward_ArenaGorm_Completed.asset` (`QuestFact_ArenaGorm_Completed`, synced to `Player.prefab`)
+- [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
+- [x] `quest_report ArenaGorm` shows no Error / Warning. The won fact's setter is listed as `[Arena]` (`ArenaFightSO`, Quest Explorer)

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_Silas_SignUp_Cassius
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 1107dbd983e886f4c854c8c574e539db, type: 2}
+  - {fileID: 11400000, guid: ab13f4b55e3d41141b88ade2ba636ee4, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 9332eb9e98963f0498398cb3bc203c40, type: 2}
+  - {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
+  - {fileID: 11400000, guid: 011ee20d8d1fa224b832c8ecf12f2177, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 089c3f40a4841ba42a77ca1723989ce3, type: 2}

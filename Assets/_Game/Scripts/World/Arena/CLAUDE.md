@@ -10,31 +10,48 @@
 | File | Role |
 |------|------|
 | `ArenaMatch` | Scene component (StartingTown `Area1_Blockout/FightPit/Arena`, at the ring centre): sign-up → challenge → fight → end, for the next fight of its ladder |
-| `ArenaRules` | **Static, pure.** Next fight, how a running fight ends, forfeit, ring limit (`ArenaRulesTests`) |
-| `ScriptableObjects/World/ArenaFightSO` | One rung: fighter (`NPCEntity`), sign-up signal, challenge signal, won fact (`Data/Arena/ArenaFight_<Fighter>`) |
+| `ArenaRules` | **Static, pure.** Next fight (dead men skipped), rung reached, how a running fight ends, forfeit, ring limit (`ArenaRulesTests`) |
+| `ScriptableObjects/World/ArenaFightSO` | One rung: fighter (`NPCEntity`, his `KilledFact` = `DeadFact`), sign-up signal, challenge signal, won fact, signed-up fact (`Data/Arena/ArenaFight_<Fighter>`) |
+| `ScriptableObjects/World/ArenaLadderSO` | The rungs in order (`Data/Arena/ArenaLadder_Area1`: Ebb, Gorm, Jean, Cassius); `ReadState` reads each rung's won / dead facts |
+| `ScriptableObjects/Facts/ArenaRungReachedFact` | Computed `Arena.Reached.<fight>`: every earlier rung of its ladder is won or its man dead. Pull-only (memory conditions only, V27); gates Silas's sign-up and dead-man topics |
 | `ScriptableObjects/Facts/BareHandedFact` | Computed `Player.BareHanded`: nothing in Armor / Helmet (work clothes count), Weapon or Offhand (rings, necklace allowed) |
 
-Nothing fighter-specific is in code: a new rung is data (an `ArenaFightSO` in `_fights`, the organiser's sign-up and purse
-topics, the fighter's fight / not-ready topics).
+Nothing fighter-specific is in code: a new rung is data (an `ArenaFightSO` in the ladder, its `WorldFact_Arena_Won_` /
+`_SignedUp_<Fighter>` facts, an `ArenaRungReachedFact`, the organiser's sign-up, purse and dead-man topics, the fighter's
+fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLadderDataTests` checks every rung.
+
+## Ladder (spec-arena-fights-6-full-ladder)
+
+- **Next fight** = first rung neither won nor its man dead (`ArenaRules.NextFight(won, dead)`); none left = the chain is
+  over (the champion beaten or dead).
+- **A dead man is skipped:** his sign-up topic is closed by his `KilledFact`, and Silas's one-shot `Mem_Silas_Dead_<Fighter>`
+  ("What about X?", unlock reached + dead, closed by the won fact) stands in for the fight. His quest never starts.
+- **One quest per fight** (`docs/World/Quests/Arena<Fighter>.md`): start = the paid choice's `DialogueFact_Silas_SignUp_<Fighter>_Paid`,
+  completed = the won fact, failed = his or Silas's `KilledFact`; no steps; XP 50 / 100 / 150 / 250 via
+  `PlayerReward_Arena<Fighter>_Completed`. A loss or forfeit leaves it open: signing up again pays the fee again.
+- **Per-fight signed-up fact:** `ArenaMatch` sets the shared `WorldFact_Arena_SignedUp` (closes every sign-up topic) and the
+  fight's own `signedUpFact` (opens only that man's fight topics), clears both on release.
+- **Any win:** `_anyWinFact` = `WorldFact_Arena_FirstWin`, set on every win (and once on the first frame after any load when an older save already holds a
+  won fact). Jean's Greeting / Respect / Train read it, so the trainer opens whoever the first win was against.
+- The Quest Explorer lists each fight's won / signed-up facts as set by `[Arena]` (`QuestIndexCollector.AddArenaFightSetters`).
 
 ---
 
 ## Flow
 
-1. **Sign-up:** the organiser's topic (Silas, `Mem_Silas_SignUp_<Fighter>`, unlocked by `HourWindowFact_Arena_19_23`) has a
+1. **Sign-up:** the organiser's topic (Silas, `Mem_Silas_SignUp_<Fighter>`, unlocked by `HourWindowFact_Arena_19_23` + the rung's `ArenaRungReachedFact`) has a
    choice with `goldCost` (the fee, paid before the signal) and `signal` = the fight's `signUpSignal`. `ArenaMatch` hears it on
-   `OnDialogueSignal` only for the **next** fight (first whose `wonFact` is false): blocks saving
-   (`SaveSystem.BlockSaving(this)`), sets `WorldFact_Arena_SignedUp`, suspends the fighter's `NpcRoutine` and sends him to
+   `OnDialogueSignal` only for the **next** fight (first neither won nor its man dead): blocks saving
+   (`SaveSystem.BlockSaving(this)`), sets `WorldFact_Arena_SignedUp` and the fight's `signedUpFact`, suspends the fighter's `NpcRoutine` and sends him to
    `_waitSpot` (`SetRoutineTarget`). A fighter not loaded (`PersistentID.TryGetActive`) = warning, fee lost.
-2. **Challenge:** the fighter's fight topic (unlock SignedUp + `BareHandedFact_Player`) raises `challengeSignal`; the not-ready
+2. **Challenge:** the fighter's fight topic (unlock his own `WorldFact_Arena_SignedUp_<Fighter>` + `BareHandedFact_Player`) raises `challengeSignal`; the not-ready
    topic (SignedUp, hidden while bare-handed) turns the player away. Once the dialogue closes (`CursorManager.IsLocked`)
    **and both men stand in the ring** (`ArenaRules.CanStart`; a challenge made outside, or before the fighter got there,
    waits; started from his evening spot he lost sight of the player behind the lining and gave up):
    `StartBrawl(player, useFists: true, solo: true)`.
 3. **Fight:** `ArenaRules.Evaluate` each frame. **Win** = the fighter unconscious → `wonFact` (the purse topic unlocks: a
-   one-shot `DialogueFact` + `PlayerReward_Arena_Purse_<Fighter>`, synced to `Player.prefab`; `WorldFact_Arena_Won_Ebb` also opens
-   the trainer Jean's Respect and Train topics and closes his brush-off, spec-arena-fights-5-trainer: change those three
-   memories with it). **Loss** = the player knocked
+   one-shot `DialogueFact` + `PlayerReward_Arena_Purse_<Fighter>`, synced to `Player.prefab`; every win also sets `WorldFact_Arena_FirstWin`, which opens
+   the trainer Jean's Respect and Train topics and closes his brush-off; the fight's quest completes on the won fact). **Loss** = the player knocked
    out by him (he loots the player as any non-Friendly winner; no `EndBrawl`, which would cancel the looting). **Forfeit** =
    player outside `_ringRadius`, or standing (not jumping) above `_maxHeight`, or drawn with something in the Weapon slot
    (fists drawn are the fight), or armor / helmet / offhand put on (`BareHandedRules.ReadGear`) → `EndBrawl`.

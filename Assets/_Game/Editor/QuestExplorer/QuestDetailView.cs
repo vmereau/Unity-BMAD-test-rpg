@@ -778,6 +778,7 @@ namespace Game.Editor.QuestExplorer
             FactLinkSource.AreaLegalUntil => "[Area legal until]",
             FactLinkSource.Pickpocket => "[Pickpocket]",
             FactLinkSource.StorySequence => "[Story]",
+            FactLinkSource.ArenaFight => "[Arena]",
             FactLinkSource.FactionChoiceAct => "[Faction act]",
             FactLinkSource.FactionRewardAct => "[Reward act]",
             _ => source.ToString()
@@ -867,6 +868,7 @@ namespace Game.Editor.QuestExplorer
             CraftedFact => "Crafted",
             NpcLacksItemFact => "NPC Lacks Item",
             BareHandedFact => "Bare Handed",
+            ArenaRungReachedFact => "Arena Rung Reached",
             FactionMemberFact => "Faction Member",
             FactionRankFact => "Faction Rank",
             FactionStandingFact => "Faction Standing",

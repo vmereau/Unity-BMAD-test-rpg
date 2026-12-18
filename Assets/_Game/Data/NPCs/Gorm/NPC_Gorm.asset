@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6497232981e61d42abf8ddcb4e1ea99, type: 3}
+  m_Name: NPC_Gorm
+  m_EditorClassIdentifier: Game::Game.NPC.NPCDataSO
+  entityName: Gorm
+  _faction: {fileID: 11400000, guid: 1f977c38df2937c41a88dcecaebfd255, type: 2}
+  _aidGroup: {fileID: 0}
+  _level: 10
+  _defense:
+    slash: 15
+    blunt: 15
+    pierce: 15
+  _baseHealth: 150
+  _attackDamage: 13
+  _detectionRange: 8
+  _disengageRange: 12
+  _warningRange: 5
+  _warningEngageTime: 3
+  _warningTurnSpeed: 540
+  _viewAngle: 110
+  _eyeHeight: 1.6
+  _proximityRadius: 2
+  _walkHearingRadius: 4
+  _runHearingRadius: 9
+  _awarenessFillTime: 1
+  _loseSightTime: 2
+  _searchDuration: 6
+  _engageStoppingDistance: 1.3
+  _baseSpeed: 2
+  _engageSpeed: 3.2
+  _xpOnKill: -1
+  _waypointArrivalThreshold: 0.5
+  _patrolWaitTime: 2
+  _attackRange: 1.5
+  _attackCooldown: 3
+  _comboHitsMin: 1
+  _comboHitsMax: 2
+  _maxStance: 150
+  _staggerThreshold: 0.5
+  _stanceRegenDelay: 2
+  _stanceRegenRate: 20
+  _attackStanceResistance: 0
+  _perfectBlockStanceDamage: 80
+  _staggerDuration: 1.1
+  _knockdownDuration: 4.6
+  _attackStanceDamage: 35
+  _attackCanKnockDown: 0
+  _animatorOverride: {fileID: 22100000, guid: 5582759c03586e746b2165e476ac0dc9, type: 2}
+  _combatStyle: {fileID: 11400000, guid: 242c375295204694ead673fa4d4631ad, type: 2}
+  dayState: 0
+  nightState: 3
+  prefab: {fileID: 0}
+  memories:
+  - {fileID: 11400000, guid: 9a2c3a512b2dbe141bbceed059aa4fac, type: 2}
+  - {fileID: 11400000, guid: 8afbc0a29da8a8f4c8734d6247f3002d, type: 2}
+  - {fileID: 11400000, guid: bef4cce0b3206884b8fe10c65a9afe0c, type: 2}
+  _killedFact: {fileID: 11400000, guid: 36271264b0cb7b74f85ebd620e9e46ca, type: 2}
+  _metFact: {fileID: 11400000, guid: 06890097902f70341a8c0e084786c1aa, type: 2}
+  _head: {fileID: 11400000, guid: dd14b3368197b1547bc9a106b877e960, type: 2}
+  _skinTone: {fileID: 11400000, guid: 4fea1e9d165162544b080b2656d6a09c, type: 2}
+  _voice: {fileID: 11400000, guid: e329685ca8e73734f80efdb7de2845ad, type: 2}
+  _voiceIsTemporary: 1
+  _ownBarks: []
+  _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
+  _playerRelationship: 0
+  _relationshipConditions: []
+  _serviceFaction: {fileID: 0}
+  _brushOffBarks: {fileID: 0}
+  _startingEquipment: []
+  _xpOnKnockout: 25
+  _canBeExecuted: 1
+  _finisherStanceMultiplier: 1.5

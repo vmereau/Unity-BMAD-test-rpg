@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f281aee56d5b6cf44a63654061d98bf4, type: 3}
+  m_Name: ArenaLadder_Area1
+  m_EditorClassIdentifier: Game::Game.World.ArenaLadderSO
+  fights:
+  - {fileID: 11400000, guid: 489043a983b44944298f7979409df75f, type: 2}
+  - {fileID: 11400000, guid: a66ddf01d98becb4199fbcf29e137f35, type: 2}
+  - {fileID: 11400000, guid: 5419da54750f31a41bf39d24b77e9ec0, type: 2}
+  - {fileID: 11400000, guid: 2df80136732768a448a82ff7a321f807, type: 2}

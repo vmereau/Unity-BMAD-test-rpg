@@ -1,0 +1,72 @@
+# NPC 027 — Gorm
+
+> id: npc-027
+> type: npc
+> name: Gorm
+> status: draft
+> location: area-001 — work spot by day, the pit's fighters' corner 19–23
+> faction: Company worker (`Faction_Neutral`)
+> role: arena rung 2, the heavy quarryman (spec-arena-fights)
+> personality: slow-spoken, proud, stubborn
+> unity-asset: Assets/_Game/Data/NPCs/Gorm/
+> quests-given: (none)
+> quests-involved: ArenaGorm (rung 2)
+> events: (TBD)
+> knows-of: the quarry, the pit's purses
+
+---
+
+## Identity
+
+Gorm came north on a Company contract to cut stone. The pit pays better than the quarry, and every purse goes into the
+passage money for his younger brother. He fights the way he works: one heavy blow after another.
+
+---
+
+## Role in Area
+
+A quarryman by day. In the evening he waits by the pit for anyone who signs up against him. He teaches the player to
+dodge rather than block: his hits break a guard.
+
+---
+
+## Personality
+
+**Tone:** slow, flat, a little proud
+**Vocabulary:** stone and tool words
+**Quirks:** short sentences; compares men to stone
+**Taboo topics:** his brother's debts
+**Sample line:** "I break stone all day. You're softer than stone."
+
+---
+
+## Relationships
+
+| NPC | Relationship |
+|-----|-------------|
+| Silas | Pays his purses |
+| Jean | Respects him; has never beaten him |
+
+---
+
+## State Changes
+
+| Condition | Change |
+|-----------|--------|
+| Signed up to fight him (`WorldFact_Arena_SignedUp_Gorm`) | "Ready?" topic (bare-handed) or the not-ready line |
+| Beaten in the pit (`WorldFact_Arena_Won_Gorm`) | Silas pays the purse; no greeting change yet |
+
+---
+
+## Dialogue Topics
+
+| Topic ID | Trigger | Summary |
+|----------|---------|---------|
+| Greeting | always | Short, proud |
+| Fight / NotReady | signed up for him | Challenge, or what to take off |
+
+---
+
+## Open Threads
+
+- A face and a voice of his own

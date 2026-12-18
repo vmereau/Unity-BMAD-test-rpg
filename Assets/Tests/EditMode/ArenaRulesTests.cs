@@ -22,6 +22,34 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void NextFight_SkipsDeadMen_ChainEndsWhenAllDone()
+        {
+            // spec-arena-fights-6-full-ladder: a man dead before his fight is skipped; the chain ends once every rung is
+            // won or dead (the champion's death ends it too).
+            var dead = new[] { false, true, false, false };
+            Assert.AreEqual(0, ArenaRules.NextFight(new[] { false, false, false, false }, dead));
+            Assert.AreEqual(2, ArenaRules.NextFight(new[] { true, false, false, false }, dead));
+            Assert.AreEqual(3, ArenaRules.NextFight(new[] { true, false, true, false }, dead));
+            Assert.AreEqual(-1, ArenaRules.NextFight(new[] { true, false, true, false }, new[] { false, true, false, true }),
+                "the champion is dead");
+            Assert.AreEqual(-1, ArenaRules.NextFight(new[] { true, true, true, true }, null));
+            Assert.AreEqual(1, ArenaRules.NextFight(new[] { true, false }, new[] { false }), "a short dead array counts as alive");
+        }
+
+        [Test]
+        public void IsReached_EveryEarlierRungWonOrDead()
+        {
+            var won = new[] { true, false, false, false };
+            var dead = new[] { false, true, false, false };
+            Assert.IsTrue(ArenaRules.IsReached(0, new[] { false, false, false, false }, null), "the first rung is always reached");
+            Assert.IsTrue(ArenaRules.IsReached(1, won, dead));
+            Assert.IsTrue(ArenaRules.IsReached(2, won, dead), "Gorm dead: Jean is next");
+            Assert.IsFalse(ArenaRules.IsReached(3, won, dead), "Jean not beaten yet");
+            Assert.IsFalse(ArenaRules.IsReached(4, won, dead), "out of range");
+            Assert.IsFalse(ArenaRules.IsReached(-1, won, dead));
+        }
+
+        [Test]
         public void Evaluate_Order_DeadThenKnockoutThenLossThenForfeitThenDisengage()
         {
             // A dead fighter breaks the fight off even when it is also down (the stomp after the knockout: the win came first).

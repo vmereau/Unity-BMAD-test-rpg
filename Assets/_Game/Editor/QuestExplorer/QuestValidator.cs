@@ -244,7 +244,7 @@ namespace Game.Editor.QuestExplorer
                     $"{who}, pickpocketable, and no quest note reads an NpcLacksItemFact for it — losing it leaves nothing in the journal; {fix} and add a note reading it to the related quest",
                     facts.Count > 0 ? facts[0] : pocket.Owner, null);
             }
-            foreach (var pullOnly in index.AllFacts.Where(f => f is NpcLacksItemFact || f is BareHandedFact))
+            foreach (var pullOnly in index.AllFacts.Where(f => f is NpcLacksItemFact || f is BareHandedFact || f is ArenaRungReachedFact))
                 foreach (var link in index.GetReaders(pullOnly).Where(l => EventDrivenReaders.Contains(l.Source)))
                     Add(issues, "V27", IssueSeverity.Warning,
                         $"{link.Label} ([{link.Source}]) reads '{pullOnly.name}', which raises no change event — it never reacts; use it in a note or a memory condition",
@@ -261,12 +261,12 @@ namespace Game.Editor.QuestExplorer
         private static string NpcFolderName(NPCEntity npc) =>
             npc.name.StartsWith("NPC_", System.StringComparison.Ordinal) ? npc.name.Substring(4) : npc.name;
 
-        // V27 — a pull-only fact (NpcLacksItemFact, BareHandedFact) in a quest part other than a note: no change event, so the quest never
+        // V27 — a pull-only fact (NpcLacksItemFact, BareHandedFact, ArenaRungReachedFact) in a quest part other than a note: no change event, so the quest never
         // reacts to it. Use it in a note or a memory condition.
         private static void ValidatePullOnlyParts(QuestSO quest, List<ValidationIssue> issues)
         {
             foreach (var (loc, part) in QuestReferenceIndex.EnumerateParts(quest))
-                if (loc.Slot != QuestPartSlot.Note && (part.fact is NpcLacksItemFact || part.fact is BareHandedFact))
+                if (loc.Slot != QuestPartSlot.Note && (part.fact is NpcLacksItemFact || part.fact is BareHandedFact || part.fact is ArenaRungReachedFact))
                     Add(issues, "V27", IssueSeverity.Warning,
                         $"{loc} reads '{part.fact.name}', which raises no change event — the quest never reacts to it; use it in a note or a memory condition",
                         part.fact, loc);
@@ -542,6 +542,7 @@ namespace Game.Editor.QuestExplorer
             CraftedFact crafted => CraftedFact.Problem(crafted.Recipe),
             NpcLacksItemFact lacks => NpcLacksItemFact.Problem(lacks.Npc, lacks.Item),
             FactionFact faction => faction.Problem(),
+            ArenaRungReachedFact reached => reached.Problem(),
             _ => null
         };
 

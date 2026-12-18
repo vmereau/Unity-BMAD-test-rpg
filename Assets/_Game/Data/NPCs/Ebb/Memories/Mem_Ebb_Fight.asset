@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mem_Ebb_Fight
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
   unlockConditions:
-  - {fileID: 11400000, guid: 9332eb9e98963f0498398cb3bc203c40, type: 2}
+  - {fileID: 11400000, guid: ad4701e0f7e7d894f842b67c54ef47e8, type: 2}
   - {fileID: 11400000, guid: d7d1dbdbd976ebc40bb753045bdde36f, type: 2}
   invalidationConditions: []
   effects:

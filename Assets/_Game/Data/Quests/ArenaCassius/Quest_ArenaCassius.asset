@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_ArenaCassius
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: ArenaCassius
+  title: The Champion
+  giver: Silas
+  description: 'One name is left in Silas''s book: Cassius, the Kingpin''s champion. I paid fifty to fight him. Beat him and the pit has a new champion, and Silas pays a hundred and fifty.'
+  startPart:
+    fact: {fileID: 11400000, guid: 12883df721791a64f8516d98e1b6918e, type: 2}
+    entry: I paid Silas fifty to fight Cassius, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose.
+  completedParts:
+  - fact: {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
+    entry: Cassius is on his back in the dirt and the whole pit saw it. I'm the champion now. Silas owes me a hundred and fifty.
+  failedParts:
+  - fact: {fileID: 11400000, guid: 011ee20d8d1fa224b832c8ecf12f2177, type: 2}
+    entry: Cassius is dead. The pit has no champion left to beat.
+  - fact: {fileID: 11400000, guid: 0e03aeef1df24ee4aba9ac0f49a59632, type: 2}
+    entry: Silas is dead. No one is left to keep the book or pay the purse.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps: []
+  notes: []

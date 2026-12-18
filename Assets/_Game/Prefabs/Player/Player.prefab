@@ -960,7 +960,14 @@ MonoBehaviour:
   _onRewardItemReceived: {fileID: 11400000, guid: 5689a6c213f1f124987a0efe2fd69f55, type: 2}
   _onQuestStepRewarded: {fileID: 11400000, guid: 17ece08e4bef31e4cad5b9ca81f4026e, type: 2}
   _rewards:
+  - {fileID: 11400000, guid: ef06f7350dc79624c92608d429ae3950, type: 2}
   - {fileID: 11400000, guid: 8c4a5cf132166504c8b5cfb34d4f2f20, type: 2}
+  - {fileID: 11400000, guid: 7228fb52332624d4ea29ebec4123f689, type: 2}
+  - {fileID: 11400000, guid: fc7ad99c819f74e4ca12a59ed4fd2aea, type: 2}
+  - {fileID: 11400000, guid: e958ca85969e6f441854e1739f0ecb5b, type: 2}
+  - {fileID: 11400000, guid: 57c4b82e740a8ae40bf0680893bc23e8, type: 2}
+  - {fileID: 11400000, guid: d024e45aee6370044b421dfb5e0d3cc8, type: 2}
+  - {fileID: 11400000, guid: a61251e38a7eba64da4e8bb644636d29, type: 2}
   - {fileID: 11400000, guid: abcc43408fb7d4848a323285fc7e4181, type: 2}
   - {fileID: 11400000, guid: e0e969fdb7ae57d4ebb2ec890be32bc2, type: 2}
   - {fileID: 11400000, guid: 6b694612f6d2c074484601aa57190f37, type: 2}

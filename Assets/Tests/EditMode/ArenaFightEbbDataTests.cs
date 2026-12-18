@@ -52,7 +52,8 @@ namespace Tests.EditMode
             Assert.AreSame(fight.signUpSignal, pay.signal);
 
             var memory = Load<NPCMemoryEntrySO>(SILAS + "Memories/Mem_Silas_SignUp_Ebb.asset");
-            CollectionAssert.AreEquivalent(new[] { "HourWindowFact_Arena_19_23" }, Names(memory.unlockConditions));
+            CollectionAssert.AreEquivalent(new[] { "HourWindowFact_Arena_19_23", "ArenaRungReachedFact_Ebb" },
+                Names(memory.unlockConditions));
             CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp", "WorldFact_Arena_Won_Ebb", "KilledFact_Ebb" },
                 Names(memory.invalidationConditions));
         }
@@ -66,11 +67,11 @@ namespace Tests.EditMode
             Assert.IsTrue(choice.choices.All(c => c.goldCost == 0));
 
             var fightMemory = Load<NPCMemoryEntrySO>(EBB + "Memories/Mem_Ebb_Fight.asset");
-            CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp", "BareHandedFact_Player" },
+            CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp_Ebb", "BareHandedFact_Player" },
                 Names(fightMemory.unlockConditions));
 
             var notReady = Load<NPCMemoryEntrySO>(EBB + "Memories/Mem_Ebb_NotReady.asset");
-            CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp" }, Names(notReady.unlockConditions));
+            CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp_Ebb" }, Names(notReady.unlockConditions));
             CollectionAssert.AreEquivalent(new[] { "BareHandedFact_Player" }, Names(notReady.invalidationConditions));
         }
 

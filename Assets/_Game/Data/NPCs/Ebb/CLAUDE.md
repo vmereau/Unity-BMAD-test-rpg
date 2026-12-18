@@ -64,7 +64,7 @@ like a man who can't afford to lose.
 | Asset | Path |
 |-------|------|
 | Scene | StartingTown `NPCs/Workers/Ebb`; routine 06–19 Stand `Spot_Ebb_Quay`, 19–23 Stand `Spot_Ebb_FightersCorner`, 23–06 Sleep in the east court sleeping shed's west `FloorBed` (NPC approach + anchor added in the scene) (see `Scripts/AI/NPC/CLAUDE.md` → routine cast) |
-| Arena | `Data/Arena/ArenaFight_Ebb` (rung 1); his "fight" / "not ready" topics read `WorldFact_Arena_SignedUp` and `BareHandedFact_Player` |
+| Arena | `Data/Arena/ArenaFight_Ebb` (rung 1); his "fight" / "not ready" topics read `WorldFact_Arena_SignedUp_Ebb` and `BareHandedFact_Player` |
 | Head | Borrows `HeadAppearance_BanditTalking` (the Quarry Overseer wears it too, at the quarry) until a face of his own |
 | After the loss | `NpcApproachTalk` on his scene instance: once `WorldFact_Arena_Won_Ebb` is true and he is up, he walks up when he sees the player within 8 m and opens `Dialogues/Coins` (played fact `Facts/WorldFact_Ebb_CoinsAsked`); `Mem_Ebb_Coins` (unlocked by that played fact, not the win) keeps the plea on Talk until answered. Pay (10 g) → `DialogueFact_Ebb_Repaid` = `_relationshipConditions` (Friendly); refuse → `DialogueFact_Ebb_ToldOff` swaps `Mem_Ebb_Greeting` for `Mem_Ebb_GreetingGrudge` |
 | Voice | Pool voice `Voice_Male2_Sawyer`, temporary |

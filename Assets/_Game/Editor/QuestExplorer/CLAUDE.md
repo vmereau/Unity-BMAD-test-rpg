@@ -134,9 +134,10 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   loaded scene instance of it exists, and reported once across a base prefab and its variants
   (`PocketBinding.SourceKey` = original prefab source). Notes are skipped by V12 / V21 / V22 / V23 (they gate nothing).
   `QuestValidator.PocketNeed` gives the reason text.
-- **V27** (Warning): an `NpcLacksItemFact` (pull-only, no change event) in a start / step / completed / failed part
+- **V27** (Warning): an `NpcLacksItemFact`, `ArenaRungReachedFact` or `BareHandedFact` (pull-only, no change event) in a start / step / completed / failed part
   (per quest), or read by a `FactRemovedObject` / `FactSeizure` / `FactStock` (audit, `ValidatePockets`; rewards can't key on it) — never fires. Allowed: notes, memory / choice
-  conditions. **V19** also covers an `NpcLacksItemFact` with no NPC / no item.
+  conditions. **V19** also covers an `NpcLacksItemFact` with no NPC / no item and an `ArenaRungReachedFact` whose fight is not in its ladder.
+- **Arena setters** (spec-arena-fights-6-full-ladder): every `ArenaFightSO`'s `wonFact` / `signedUpFact` is an `[Arena]` setter (`FactLinkSource.ArenaFight`, `IndexSources.AssetFactSetters`, owner = the fight asset), so the arena quests' won parts have a setter (V3).
 - **V25** (Info, spec-quest-progress-toast): a step with ≥ 2 counted parts (`QuestProgressRules.CountableTotals` — the
   start fact and the quest's own `QuestFact`s don't count) and no `progressLabel`: its progress toast reads
   "<step title>: k/n". Set one with `QuestEditActions.SetStepProgressLabel` or the step's *Progress label* field; the

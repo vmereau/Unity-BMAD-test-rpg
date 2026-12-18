@@ -57,6 +57,8 @@ namespace Game.Editor.QuestExplorer
         Pickpocket,
         /// <summary><c>ArrivalSequenceSO.completedFact</c>: set when the story sequence ends (or is dev-skipped).</summary>
         StorySequence,
+        /// <summary><c>ArenaFightSO.wonFact</c> / <c>signedUpFact</c>: set by the scene's <c>ArenaMatch</c> on the win / the sign-up (spec-arena-fights-6-full-ladder).</summary>
+        ArenaFight,
         /// <summary>A dialogue choice's faction act (<c>ChoiceOption.factionActs</c>) changes the faction a faction fact reads.</summary>
         FactionChoiceAct,
         /// <summary>A <c>PlayerRewardSO</c>'s faction act changes the faction a faction fact reads.</summary>

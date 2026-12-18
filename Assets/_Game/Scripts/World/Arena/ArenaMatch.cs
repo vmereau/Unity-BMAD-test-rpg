@@ -8,7 +8,8 @@ namespace Game.World
 {
     /// <summary>
     /// Runs the arena's fights at the fight pit (spec-arena-fights-4-one-fight, fight-rules.md). The next fight is the
-    /// first of <c>_fights</c> not won yet. The dialogue does the asking (memories on <c>_signedUpFact</c>, the hour
+    /// first rung of <c>_ladder</c> neither won nor with a dead fighter (spec-arena-fights-6-full-ladder): a dead man is
+    /// skipped, a dead or beaten champion ends the chain. The dialogue does the asking (memories on <c>_signedUpFact</c>, the hour
     /// window and <see cref="BareHandedFact"/>); this component reacts to the choice signals:
     /// sign-up (fee already paid) → saving blocked, the fighter's routine suspended, he walks to <c>_waitSpot</c>;
     /// challenge → once the dialogue closes, a solo fist brawl. Endings: fighter knocked out = win (won fact; the
@@ -23,8 +24,10 @@ namespace Game.World
 
         private enum Phase { Idle, SignedUp, Challenged, Fighting }
 
-        [Tooltip("The ladder, in order. The next fight is the first whose won fact is unset.")]
-        [SerializeField] private ArenaFightSO[] _fights = System.Array.Empty<ArenaFightSO>();
+        [Tooltip("The ladder (Data/Arena/ArenaLadder_*). The next fight is the first neither won nor with a dead fighter.")]
+        [SerializeField] private ArenaLadderSO _ladder;
+        [Tooltip("Set on every win, whatever the rung: the first win opens the trainer (spec-arena-fights-6-full-ladder).")]
+        [SerializeField] private WorldFact _anyWinFact;
         [Tooltip("Sign-up hours (19–23). A sign-up whose fight hasn't started is dropped when it ends. Null = no closing.")]
         [SerializeField] private HourWindowFact _window;
         [Tooltip("True from the sign-up to the end of the fight. Read by the organiser's and the fighter's memories.")]
@@ -47,24 +50,37 @@ namespace Game.World
         private NpcRoutine _fighterRoutine;
         private bool _fighterFoughtPlayerLastFrame;
         private bool _valid;
+        private bool _anyWinBackfilled;
 
         private Transform Centre => _ringCentre != null ? _ringCentre : transform;
 
         private void Awake()
         {
-            _valid = _signedUpFact != null && _waitSpot != null && _onDialogueSignal != null && _fights.Length > 0;
+            _valid = _ladder != null && _signedUpFact != null && _anyWinFact != null && _waitSpot != null &&
+                     _onDialogueSignal != null;
             if (!_valid)
             {
-                GameLog.Error(TAG, $"{name}: needs fights, a signed-up fact, a wait spot and _onDialogueSignal — arena disabled");
+                GameLog.Error(TAG, $"{name}: needs a ladder, a signed-up fact, an any-win fact, a wait spot and _onDialogueSignal — arena disabled");
                 return;
             }
-            foreach (ArenaFightSO fight in _fights)
-            {
-                string problem = fight == null ? "is empty" : fight.Problem();
-                if (problem == null) continue;
-                GameLog.Error(TAG, $"{name}: fight '{(fight != null ? fight.name : "slot")}' {problem} — arena disabled");
-                _valid = false;
-            }
+            string problem = _ladder.Problem();
+            if (problem == null) return;
+            GameLog.Error(TAG, $"{name}: ladder '{_ladder.name}' {problem} — arena disabled");
+            _valid = false;
+        }
+
+        // A save made before the any-win fact existed may hold a won rung without it: the trainer would stay shut.
+        // An older save holds a won fact but no any-win fact: set it once. Waits for the load to finish, since a fact set
+        // before QuestEventsManager.ReseedState would compare quests against the previous session's state (stale banners).
+        private void BackfillAnyWin()
+        {
+            if (_anyWinBackfilled) return;
+            if (SaveSystem.Instance != null && SaveSystem.Instance.IsLoading) return;
+            _anyWinBackfilled = true;
+            WorldStateManager wsm = WorldStateManager.Instance;
+            if (wsm == null || wsm.GetFact(_anyWinFact)) return;
+            _ladder.ReadState(wsm, out bool[] won, out _);
+            if (System.Array.IndexOf(won, true) >= 0) wsm.SetWorldEvent(_anyWinFact, true);
         }
 
         private void OnEnable()
@@ -81,6 +97,8 @@ namespace Game.World
 
         private void Update()
         {
+            if (!_valid) return;
+            BackfillAnyWin();
             if (_phase == Phase.Idle) return;
             FactionMember player = TargetRegistry.Player;
             if (player == null || player.Damageable == null || _fighter == null || _fighterHealth == null)
@@ -136,7 +154,11 @@ namespace Game.World
                 case ArenaEnding.Ongoing:
                     return;
                 case ArenaEnding.Win:
-                    if (WorldStateManager.Instance != null) WorldStateManager.Instance.SetWorldEvent(_fight.wonFact, true);
+                    if (WorldStateManager.Instance != null)
+                    {
+                        WorldStateManager.Instance.SetWorldEvent(_fight.wonFact, true);
+                        WorldStateManager.Instance.SetWorldEvent(_anyWinFact, true);
+                    }
                     Release("fighter knocked out — won, the purse is owed");
                     return;
                 case ArenaEnding.Loss:
@@ -161,7 +183,11 @@ namespace Game.World
             {
                 ArenaFightSO next = NextFight();
                 if (next != null && data.signal == next.signUpSignal) SignUp(next);
+                else if (System.Array.Exists(_ladder.fights, f => f != null && f.signUpSignal == data.signal))
+                    GameLog.Warn(TAG, $"{name}: sign-up '{data.signal.name}' is not for the next fight ('{(next != null ? next.name : "none")}') — fee kept, no fight");
             }
+            else if (System.Array.Exists(_ladder.fights, f => f != null && f.signUpSignal == data.signal))
+                GameLog.Warn(TAG, $"{name}: sign-up '{data.signal.name}' while a fight is already on — fee kept, no fight");
             else if (_phase == Phase.SignedUp && data.signal == _fight.challengeSignal)
             {
                 _phase = Phase.Challenged;
@@ -185,7 +211,11 @@ namespace Game.World
             _phase = Phase.SignedUp;
 
             SaveSystem.BlockSaving(this);
-            if (WorldStateManager.Instance != null) WorldStateManager.Instance.SetWorldEvent(_signedUpFact, true);
+            if (WorldStateManager.Instance != null)
+            {
+                WorldStateManager.Instance.SetWorldEvent(_signedUpFact, true);
+                WorldStateManager.Instance.SetWorldEvent(fight.signedUpFact, true);
+            }
             if (_fighterRoutine != null) _fighterRoutine.Suspend();
             // Stored while he is busy (down, fighting, talking): he walks in once free.
             _fighter.SetRoutineTarget(_waitSpot, null, false);
@@ -198,7 +228,11 @@ namespace Game.World
         private void Release(string reason, bool stopFighter = false)
         {
             SaveSystem.UnblockSaving(this);
-            if (WorldStateManager.Instance != null) WorldStateManager.Instance.SetWorldEvent(_signedUpFact, false);
+            if (WorldStateManager.Instance != null)
+            {
+                WorldStateManager.Instance.SetWorldEvent(_signedUpFact, false);
+                if (_fight != null) WorldStateManager.Instance.SetWorldEvent(_fight.signedUpFact, false);
+            }
             FactionMember player = TargetRegistry.Player;
             if (stopFighter && _phase == Phase.Fighting && _fighter != null && player != null) _fighter.EndBrawl(player);
             if (_fighterRoutine != null) _fighterRoutine.Resume(false);
@@ -216,10 +250,9 @@ namespace Game.World
         {
             WorldStateManager wsm = WorldStateManager.Instance;
             if (wsm == null) return null;
-            bool[] won = new bool[_fights.Length];
-            for (int i = 0; i < _fights.Length; i++) won[i] = wsm.GetFact(_fights[i].wonFact);
-            int index = ArenaRules.NextFight(won);
-            return index >= 0 ? _fights[index] : null;
+            _ladder.ReadState(wsm, out bool[] won, out bool[] dead);
+            int index = ArenaRules.NextFight(won, dead);
+            return index >= 0 ? _ladder.fights[index] : null;
         }
 
         // The window is judged once the dialogue has closed: game time runs while talking, and the sign-up or the challenge

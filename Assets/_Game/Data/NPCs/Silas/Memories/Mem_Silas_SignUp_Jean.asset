@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_Silas_SignUp_Jean
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 1107dbd983e886f4c854c8c574e539db, type: 2}
+  - {fileID: 11400000, guid: ff8461ca23f800c47ba52565d831f433, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 9332eb9e98963f0498398cb3bc203c40, type: 2}
+  - {fileID: 11400000, guid: 4d395e218245401488b5a330f6daf996, type: 2}
+  - {fileID: 11400000, guid: c2c6956b5c8dbd1459208fcf364e4b81, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 5ff107408d4521842956272d9c01f65d, type: 2}

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Silas_SignUp_Gorm
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Next in the book is Gorm, a quarryman. He swings like he's splitting rock, and a man who tries to stop it with his arms finds out why. Twenty in the box, friend. Beat him and I count you out fifty.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 6f305e0f7d1b79b4baa7c615c96849cc
+  choices:
+  - text: Here's twenty.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 9375167b3b3d0404f89f39d5f6ef118a, type: 2}
+    dialogueFact: {fileID: 11400000, guid: dac6aa21ef1223d47a6b5b41fd1f3407, type: 2}
+    extraFacts: []
+    goldCost: 20
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 11400000, guid: debff05044d3ae14b8e473bd8d0bf137, type: 2}
+    factionActs: []
+  - text: Not tonight.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

@@ -69,6 +69,11 @@ namespace Game.Editor.QuestExplorer
                         AddSceneSetter(s, setter, FactLinkSource.WorldFactTrigger, $"Fact trigger: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<DoorLatch>(true))
                         AddSceneSetter(s, setter, FactLinkSource.DoorLatch, $"Door latch: {setter.name}", "_unlatchedFact");
+                    foreach (var match in root.GetComponentsInChildren<ArenaMatch>(true))
+                    {
+                        AddSceneSetter(s, match, FactLinkSource.ArenaFight, $"Arena: any win ({match.name})", "_anyWinFact");
+                        AddSceneSetter(s, match, FactLinkSource.ArenaFight, $"Arena: signed up ({match.name})", "_signedUpFact");
+                    }
                     foreach (var reader in root.GetComponentsInChildren<FactRemovedObject>(true))
                     {
                         AddSceneReader(s, reader, FactLinkSource.FactRemovedObject, $"Removes object: {reader.name}");
@@ -104,6 +109,7 @@ namespace Game.Editor.QuestExplorer
             AddPrefabSetter<CookingUI>(s, COOKING_UI_PREFAB_PATH, "_mealDiscoveredFact", FactLinkSource.CookingDiscovery,
                 "Cooking: first meal discovered by experimenting (CookingUI)");
             AddStorySequenceSetters(s);
+            AddArenaFightSetters(s);
             return s;
         }
 
@@ -119,6 +125,29 @@ namespace Game.Editor.QuestExplorer
                     Fact = data.completedFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.StorySequence,
                     Owner = data, Label = $"Story sequence ends: {data.name}"
                 });
+            }
+        }
+
+        // ArenaFightSO.wonFact / signedUpFact: set by the scene's ArenaMatch on the win / while signed up. Owner = the fight asset.
+        private static void AddArenaFightSetters(IndexSources s)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:" + nameof(ArenaFightSO)))
+            {
+                var fight = AssetDatabase.LoadAssetAtPath<ArenaFightSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (fight == null) continue;
+                string who = fight.fighter != null ? fight.fighter.name : fight.name;
+                if (fight.wonFact != null)
+                    s.AssetFactSetters.Add(new FactLink
+                    {
+                        Fact = fight.wonFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.ArenaFight,
+                        Owner = fight, Label = $"Arena: {who} knocked out in the pit ({fight.name})"
+                    });
+                if (fight.signedUpFact != null)
+                    s.AssetFactSetters.Add(new FactLink
+                    {
+                        Fact = fight.signedUpFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.ArenaFight,
+                        Owner = fight, Label = $"Arena: signed up to fight {who} ({fight.name})"
+                    });
             }
         }
 
@@ -316,6 +345,8 @@ namespace Game.Editor.QuestExplorer
             if (!string.IsNullOrEmpty(seizureScriptGuid)) setterScripts[seizureScriptGuid] = (FactLinkSource.FactSeizure, "Seizure done", "_doneFact");
             string stockScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactStock.cs");
             if (!string.IsNullOrEmpty(stockScriptGuid)) setterScripts[stockScriptGuid] = (FactLinkSource.FactStock, "Stock added", "_doneFact");
+            string arenaScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/Arena/ArenaMatch.cs");
+            if (!string.IsNullOrEmpty(arenaScriptGuid)) setterScripts[arenaScriptGuid] = (FactLinkSource.ArenaFight, "Arena: any win", "_anyWinFact");
             var worldByGuid = s.AllFacts.OfType<WorldFact>().ToDictionary(
                 fact => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(fact)));
             // Scene components whose _fact (any Fact) is read: FactRemovedObject.

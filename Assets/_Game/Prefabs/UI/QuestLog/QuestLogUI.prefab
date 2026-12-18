@@ -2610,6 +2610,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d3ea0a5c6e19bfe459c1b22531b2c162, type: 2}
   - {fileID: 11400000, guid: a84787cd97ea2f747b3974e01a437768, type: 2}
   - {fileID: 11400000, guid: 66eaaa3f295d4794a0fe0deea465c2b0, type: 2}
+  - {fileID: 11400000, guid: 1ec4c9a74c7d8bc4990760ccb7598f0b, type: 2}
+  - {fileID: 11400000, guid: cb25ff6950979144cad975376f09fce7, type: 2}
+  - {fileID: 11400000, guid: afa996ea87699b5409d369a58bf65310, type: 2}
+  - {fileID: 11400000, guid: 3d05c1f987e53cd44bebd86336357190, type: 2}
   _listPanel: {fileID: 1334935607466577709}
   _infoPanel: {fileID: 1052129274159568305}
   _onQuestStarted: {fileID: 11400000, guid: 67aad4bc5c2e30b4aaed68fd09a6b30e, type: 2}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mem_Jean_Train
   m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
   unlockConditions:
-  - {fileID: 11400000, guid: c589a82f0c20d664188771539ebfa8eb, type: 2}
+  - {fileID: 11400000, guid: 67c1994ce55526c40b4a82b5dd1ac6b5, type: 2}
   - {fileID: 11400000, guid: 3169a5e186689434fbdc461f4854b9ea, type: 2}
   invalidationConditions: []
   effects:
