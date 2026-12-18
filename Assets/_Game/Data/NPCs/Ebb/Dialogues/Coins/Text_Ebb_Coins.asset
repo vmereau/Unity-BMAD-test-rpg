@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Ebb_Coins
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: No, I'm not here to go again. I came on a Company contract, good money on paper. On the quay it pays a third less, and the passage out here still had to be paid back.
+  nextNode: {fileID: 11400000, guid: 41d8d0998642a6349a88d962beb95751, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 5
+  _id: db378c1071144b04bb44cece332ecba4

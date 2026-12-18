@@ -112,6 +112,16 @@
   any own-goods chase spends every flagged opener whose condition is true. Pure `TalkOpenerRules` (`TalkOpenerRulesTests`).
   Hobb's suspicion line (`Dialogues/Suspicion`) is the first user. While a faction of the NPC shuns the player, an opener
   whose topic isn't kept (`ShunnedRules.KeepsTopic`, `Scripts/Factions/CLAUDE.md` → Shunned) is skipped and stays pending.
+- **`NpcApproachTalk`** (spec-arena-ebb-asks-for-his-fee; same GO as `EntityBrain`, `NPCPresence`, `EntityHealth`,
+  `FactionMember`, else error + disabled): the NPC walks up to the player **once** and opens a topic itself. While
+  `_condition` is true and `_played` false, the player within `_noticeRadius` (flat, ±3 m height) and seen
+  (`EntityBrain.SeesTheftBy`: the witness vision cone, so the NPC needs a witness profile), the NPC free
+  (`IsInNonCombatRoutine`, conscious; asleep / fighting = not free), the player in no fight (`EntityBrain.IsAnyFighting`), not hostile and the cursor locked →
+  `BeginIntercept` → `Reached` → `RequestForcedTopic` (chain end closes) → `_played` set only if it really opened. Aborted /
+  refused, or reached but a menu still open after `_timeout` (the brain's own timeout stops at Reached) → waits until the player leaves the radius. Pure gate `NpcApproachRules` (`NpcApproachRulesTests`). Expose the
+  same topic through a memory **unlocked by `_played`** (not the condition), so an Escape-closed plea stays reachable on
+  Talk and can't be answered before the walk-up forces it again. The Quest Explorer doesn't index it:
+  `_played` reads "never set". First user: Ebb after his arena loss (`Data/NPCs/Ebb/CLAUDE.md`).
 - **`NPCPresence.RequestDialogueClose()`** (`_onDialogueCloseRequested` → `OnDialogueCloseRequested`, wired on `NPC_base Variant`
   and any non-prefab scene NPC): closes the dialogue this NPC opened (forced topic or the player's Talk); ignored for another NPC's.
   `TollGate` calls it when Harl is disturbed mid-talk, `ArrivalSequence` on region unload mid speech / briefing.

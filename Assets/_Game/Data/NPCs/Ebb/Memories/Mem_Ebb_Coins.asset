@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_Ebb_Coins
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 6c69275e2bd0e8f49b103d97f5fb9233, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 4c958f4d1dbd6bd439c9e46d4e99282d, type: 2}
+  - {fileID: 11400000, guid: 05c25b51de2a5b74cbac4a3e4f77556f, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: a913e361129dd2b43ad3b3f0f73119dd, type: 2}

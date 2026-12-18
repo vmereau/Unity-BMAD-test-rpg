@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Ebb_Coins
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: I won't beg. But the ten I put down with Silas, if you gave them back, I'd remember it.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: d7a909aeba0e46c4182ad6a66c42126c
+  choices:
+  - text: Here, your ten.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 85813f986c639914488cee98fa828970, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 4c958f4d1dbd6bd439c9e46d4e99282d, type: 2}
+    extraFacts: []
+    goldCost: 10
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Fuck off, Ebb.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 0daeace99ff7e33469a12f8b32196044, type: 2}
+    dialogueFact: {fileID: 11400000, guid: 05c25b51de2a5b74cbac4a3e4f77556f, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

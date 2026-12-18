@@ -39,7 +39,7 @@
 | `EntityPotionDrinker` | Tactical potion drinking. Decision in `CombatTacticsRules` (`CombatTacticsDrinkTests`), timing in `Game.Combat.DrinkTimeline` (`DrinkTimelineTests`) — `COMBAT.md` → Potions. |
 | `EntityStance` | Hidden stance meter (`IStanceTarget`) — stagger / knockdown, `COMBAT.md` → Stance. |
 | `EntityPresence` (`Game.World`) | Base `IInteractable` for every entity — see **EntityPresence loot** below. |
-| `NPC/` | `NPCPresence`, memory / dialogue graph components, routines, sleep, toll gates — `NPC/CLAUDE.md`. |
+| `NPC/` | `NPCPresence`, memory / dialogue graph components, routines, sleep, toll gates, `NpcApproachTalk` (walks up once and opens a topic) — `NPC/CLAUDE.md`. |
 
 ---
 
@@ -59,7 +59,7 @@ in **Rules** below.
 | `RANGED_EQUIPMENT.md` | `EntityArcher`, NPC `BowAimCorrection`, `NpcArmament` (loadout, fists vs weapon, draw / sheathe, ranged switch, `WeaponSwap`, save) |
 | `KNOCKOUT.md` | `EntityHealth` death / knockout / execute, `KillCredit`, brawl retaliation, **Looting** state |
 | `RELATIONS.md` | `PlayerRelationship`, friendly assist / grace, relationship barks, `FactionSO.Defends` / `AidGroupSO`, `TryJoinNearbyFight` |
-| `NPC/CLAUDE.md` | **Idle / Patrolling** routine targets (`SetRoutineTarget`, `NpcRoutine`), **Sleeping**, **Intercepting** (`TollGate`), `NPCPresence` (forced topics, talk openers, dialogue close), StartingTown routine cast |
+| `NPC/CLAUDE.md` | **Idle / Patrolling** routine targets (`SetRoutineTarget`, `NpcRoutine`), **Sleeping**, **Intercepting** (`TollGate`, `NpcApproachTalk`), `NPCPresence` (forced topics, talk openers, dialogue close), StartingTown routine cast |
 
 ---
 

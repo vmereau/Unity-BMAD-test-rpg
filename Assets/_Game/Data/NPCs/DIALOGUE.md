@@ -195,8 +195,9 @@ Shows its `text` (NPC line), then opens the trade window on the NPC's `Inventory
 
 A system can open a topic on the player: `NPCPresence.RequestForcedTopic(startNode)` → `NPCDialogueRequestData.forcedStartNode`.
 The panel opens straight into the chain (no topic list), Escape closes it at any point, and the end of the chain closes the
-dialogue. The start node's `text` is never shown. Such topics are not exposed through a memory (Quest Explorer may flag them
-as unattributed). Example: `RacketGuard/Dialogues/Toll/` (Harl's exit toll, `TollRacket_Harl`).
+dialogue. The start node's `text` is never shown. Such topics are usually not exposed through a memory (Quest Explorer may flag them
+as unattributed); a walk-up plea that must stay reachable after Escape is (`NpcApproachTalk`, Ebb's `Coins`: memory
+unlocked by the walk-up's played fact). Example: `RacketGuard/Dialogues/Toll/` (Harl's exit toll, `TollRacket_Harl`).
 
 **Line mood:** `_mood` on any node with a text picks the gesture the NPC makes while saying it (Explain, Angry, Afraid,
 Refuse, Sad, Warm). Set it on the lines that carry a feeling; the default Neutral nods or makes a small hand gesture. How it

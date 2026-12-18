@@ -204328,6 +204328,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
       insertIndex: -1
       addedObject: {fileID: 773946979}
+    - targetCorrespondingSourceObject: {fileID: 2202085857188219662, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 773946980}
   m_SourcePrefab: {fileID: 100100000, guid: ea73572b6a4e79d4fbe41fdea8c1e693, type: 3}
 --- !u!4 &773946976 stripped
 Transform:
@@ -204389,6 +204392,24 @@ MonoBehaviour:
     bed: {fileID: 1166238873}
   _torchAtNight: 0
   _dayNight: {fileID: 0}
+--- !u!114 &773946980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 773946977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29e51768743102347a7c08e0e017425c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.AI.NpcApproachTalk
+  _condition: {fileID: 11400000, guid: c589a82f0c20d664188771539ebfa8eb, type: 2}
+  _played: {fileID: 11400000, guid: 6c69275e2bd0e8f49b103d97f5fb9233, type: 2}
+  _topic: {fileID: 11400000, guid: a913e361129dd2b43ad3b3f0f73119dd, type: 2}
+  _noticeRadius: 8
+  _talkDistance: 1.8
+  _timeout: 20
 --- !u!1 &774751742
 GameObject:
   m_ObjectHideFlags: 0

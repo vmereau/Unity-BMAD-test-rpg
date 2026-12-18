@@ -2777,3 +2777,10 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   set by every rung, and swap it into the three memories (and `ArenaTrainerJeanDataTests`).
   Until then the same lock happens today if Ebb is killed outside the pit before the player beats him there
   (2026-12-18 review): Kick, both Fistfighting tiers and Strength 30→40 then have no teacher.
+
+## Deferred from: spec-arena-ebb-asks-for-his-fee (2026-12-18)
+
+- **Ebb's fight topics show again on a later sign-up** (pre-existing, review): `Mem_Ebb_Fight` / `Mem_Ebb_NotReady`
+  unlock on `WorldFact_Arena_SignedUp` (+ bare-handed), which is shared by every rung, and nothing invalidates them on
+  `WorldFact_Arena_Won_Ebb`. When rung 2 ships, signing up for it puts "Ready?" back in Ebb's topic list (next to the
+  grudge greeting). Add the won fact to their invalidation conditions with story 6.
