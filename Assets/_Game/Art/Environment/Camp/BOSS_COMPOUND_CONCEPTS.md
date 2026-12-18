@@ -240,7 +240,7 @@ Constraints:
   can stand on may come within reach of it: the porch has a 2 m screen on its south side, the house's eaves stay
   out of reach from every deck and rail (the box's roof covers the house's north eave), no prop stands against the
   south wall. Prove it with a jump test in Play (run and jump from every rail, roof edge and bed toward z 9); if a
-  spot fails, close it with an invisible collider as at `Quarry/RuinsRing`.
+  spot fails, close it with something the player can see: no invisible walls in the game.
 - **Nothing stands on the pit floor** (y −0.8, x 47..58.5, z 17.5..30.5): the box hangs on braces, the stand's
   posts stop on the bank. `Area1_Blockout/FightPit` (rocks, gap posts) is not touched.
 - **The rim rocks decide the box's height**: its deck stays at y 4.65 and its underside clears y 4.5.

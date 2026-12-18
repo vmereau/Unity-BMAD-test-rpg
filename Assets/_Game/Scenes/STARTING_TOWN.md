@@ -111,7 +111,7 @@ Built by Camp Edge (`Editor/World/CLAUDE.md` → Camp Edge for the procedure).
 ## Camp sites
 
 `Fort`, `RampGate`, `Docks`, `BridgeRails`, `Barricades` and `HuntersFire` are built by Sites; the hand-built
-`CampBridge`, `CompanyCliff`, `FightPit` and the root `SM_Barricade_*` are not (ownership: `Editor/World/CLAUDE.md`).
+`CampBridge`, `CompanyCliff` and `FightPit` are not (ownership: `Editor/World/CLAUDE.md`).
 
 - **Docks:** the pier is part of the fishery prefab (`StagingYard/Pieces/Pier`): landing stage x −2.8..6.5 joining the
   quay at x 6.5 on the same deck level (y 0), finger to a T-head (x −5..6, z 73.5..76), a stair down to the float
@@ -181,14 +181,15 @@ The camp's east side is open.
 
 - `outer-fence-4` joins the inner fence's east end at a diagonal, and north of that the lake side has no palisade, only
   the hand-placed `SM_Rock_*`.
-- `ShoreRail` is knee-high and runs from the bank to the house only, because south of (56, 36) the bank reaches the water
-  and a rail would stand at the shoreline. It's cut into pieces of up to 3 m with every third one missing; its bars and
-  posts are too thin for a bake, so each piece has a Not Walkable volume.
+- The knee-high graybox `ShoreRail` was deleted from the scene by the user (2026-12-17). The blockout tool still builds it and
+  `hand-edits.json` still pins its parts: save it as removed in the Hand Edits window before a Camp Edge run.
 - **Fight pit:** the bank comes from the terrain tool (`fight-pit` feature; capture rule in `Editor/World/CLAUDE.md` →
-  Valley terrain), but the `FightPit` root (rocks and gap posts) is hand-owned: Sites doesn't build it, so edit it
-  freely. The bench, stone and log there are hand-placed. The crest is highest towards `fort-tower` and the gap faces
+  Valley terrain), but the `FightPit` root is hand-owned: Sites doesn't build it, so edit it
+  freely. `FightPit/Ring` is the generated pit in 31 movable pieces (`Prefabs/World/FightPit/CLAUDE.md`), with the lakeside's
+  fire, lean-to and betting table, the washing place and the lookout; seven old rocks (`Rock_04..08`) stay under it. The
+  user's own props go under `Camp/FightPit`. The crest is highest towards `fort-tower` and the gap faces
   north. The tower looks down into the bowl, so from a top eye at y 26.6 the bank alone hides only the near half of the
-  floor; the detailed pit will replace this placeholder.
+  floor.
 - **GangHouse** (`spec-area-1-gang-river-house`) is an instance of the generated
   `Prefabs/World/GangHouse/GangHouse.prefab` (contract, pipeline and known limits: that folder's `CLAUDE.md`; look:
   `Art/Environment/Camp/GANG_HOUSE_CONCEPTS.md`), at (43.5, 2.15, 53.5) turned 205°: one room on a rubble base, a
@@ -212,19 +213,17 @@ The camp's east side is open.
   the racket guard's post (`Spot_RacketGuard_WildernessGate`, (33, 49)) is 3 m inside it. The bridge is outside.
 - **East shore** (`spec-area-1-east-shore-rocks`; plan: `docs/World/Areas/area-001/east-shore.json`; command and
   ownership: `Editor/World/CLAUDE.md` → One-shot authoring commands). `Environment/Rocks/EastBank` holds 29 Medieval
-  Docks rocks in seven groups (`Shore_*`, `Garden_*`), nine older rocks and `GardenWalls`. The bank from
+  Docks rocks in seven groups (`Shore_*`, `Garden_*`), and nine older rocks. The bank from
   (59, 35) to (70, 20) falls to the water over 2–3 m; a ramp from (64.8, 24.2) goes down to a gravel shelf at
-  (65.2, 31.2), y −1.5, kept empty for a washing place and also reached by swimming.
-- **The boss garden is closed** from (50, 17) round to (56.4, 7.3) by the upright boxes of `GardenWalls` (y −2 to 9, on
-  Ignore Raycast): any rock can be climbed by holding jump. There is no way in over the rocks: the thief's log was built
-  and removed by the user (2026-12-17), so the garden is reached through the compound only. After moving a wall or a
-  garden rock, rerun the held-jump walk (`Editor/World/CLAUDE.md` → Play tests). No box stands under the boss's balcony (x 49.4–54.65): its deck over the rock closes that stretch, so
-  moving the deck or the rock there opens the garden.
-- **East path:** at z 14.5–16.5 the barricade `SM_Barricade_Var5 (5)` at (68.6, 15.4) fills most of it. The free lane
-  for the player is east of it, from x 70; keep rocks off x 66.5–68 west of it, where the NavMesh path runs.
+  (65.2, 31.2), y −1.5, with the fight pit's washing place on it, also reached by swimming.
+- **The boss garden can be climbed into:** no invisible wall closes it (the user deleted `GardenWalls`, 2026-12-17). Walking
+  never gets in; holding jump does, over the rocks from the pit's bank and the lake side. Every way in measured lands inside
+  `RA_BossCompound`, so it counts as trespass. The thief's log was built and removed by the user: don't add it again.
+- **East path:** open, with the pit's lookout beside it (`Ring/Pieces/LookoutBench`, `LookoutFence`, about (70, 18)). Keep
+  rocks off x 66.5–68, where the NavMesh path to the quarry opening runs.
 - The nine black `SM_Rock_06` of `Environment/Rocks/WarehouseShore` draw with `M_Camp_RockTall` as a scene override.
-- `lakeside` is open ground with no trees and no tents (`Area1TentCamp.TryRead` keeps points off it); nothing is built
-  there yet.
+- `lakeside` is open ground with no trees and no tents (`Area1TentCamp.TryRead` keeps points off it), with the pit crowd's
+  fire near (50, 40.5).
 
 ---
 

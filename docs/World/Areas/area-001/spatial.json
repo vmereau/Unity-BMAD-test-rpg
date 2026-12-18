@@ -252,6 +252,14 @@
       "z": 10.2,
       "eye": 1.7,
       "status": "exists"
+    },
+    {
+      "id": "O8",
+      "name": "Lake path lookout",
+      "x": 70.2,
+      "z": 18.2,
+      "eye": 1.7,
+      "status": "exists"
     }
   ],
   "targets": [

@@ -156,7 +156,7 @@ Relative `GameObject.Find("Parent/Child")` paths (e.g. `WorkSiteManagers/QuarryW
 | `Area1_Blockout/Quarry` | Cleft at (255, −125) | Site roots from `Tools/World/Build Area 1 Sites`; see `STARTING_TOWN.md` → Quarry and Ruins 2 |
 | `Area1_Blockout/Fort`, `RampGate`, `CampEdge/RampRail` | Fort hill, (0..50, −31..−71) | Same tool; see `STARTING_TOWN.md` → Fort hill |
 | `Area1_Blockout/Docks`, `BridgeRails`, `Barricades`, `HuntersFire` | Camp side | Same tool; see `STARTING_TOWN.md` → Camp sites |
-| `Area1_Blockout/FightPit` | Lake side | Hand-owned, no tool touches it; see `STARTING_TOWN.md` → Lakeside |
+| `Area1_Blockout/FightPit` | Lake side | Hand-owned; `Ring` is the generated pit in movable pieces (`Prefabs/World/FightPit/CLAUDE.md`); see `STARTING_TOWN.md` → Lakeside |
 | `Area1_Blockout/GangHouse`, `GangDock`, `WildernessGate`, `CampEdge/gang-fence`, `CampEdge/ShoreRail` | Lake side | Same tools; the gang house (with its basement and the smuggling tunnel to the warehouse cellar) and the wilderness gate are instances of generated prefabs (`Prefabs/World/GangHouse/CLAUDE.md`); see `STARTING_TOWN.md` → Lakeside |
 | `Area1_Blockout/InnerGate`, `Warehouse`, `DockGate`, `CompoundGate`, `StagingYard`, `GuardPost`, `WorkGangTents`, `Latrine`, `TimberYard`, `WorkshopYard`, `Garrison`, `Walkways` | Camp interior | Same tool; see `STARTING_TOWN.md` → Camp interior, Company compound, Stoneworks, Timberworks, Garrison quarter |
 | `Area1_Blockout/Farm` | Plain south of the fort hill, (−48..44, −50..−148) | Same tool; see `STARTING_TOWN.md` → Farm |

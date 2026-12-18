@@ -93,6 +93,8 @@ context:
   garden rocks stand, and the mushroom logs' 5.
 - **2026-12-17, rock off the leaf bed (user's yes).** `Garden_North/SM_Large_Rock_D_01` covered the back corner of `Bed_Leaf_2`: moved 1.2 m
   west and 1 m north, scene and plan together. Held jump again: 585 runs, none in; the steps from the box to the garden walk both ways.
+- 2026-12-17, later: the user deleted `GardenWalls` (no invisible walls in the game), so the closed-garden rule and its acceptance
+  criterion no longer hold; see `spec-area-1-fight-pit-lakeside`.
 
 ## Design Notes
 

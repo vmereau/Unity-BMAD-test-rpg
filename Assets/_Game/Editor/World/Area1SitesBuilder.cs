@@ -483,7 +483,7 @@ namespace Game.Editor.World
             bool fisherySeated = FisheryBuilder.CanSeat(Area1BlockoutBuilder.Position(features[STAGING_YARD_FEATURE]), out FisheryBuilder.Facts fisheryFacts, out string fisheryProblem);
             if ((!fisherySeated && !deckFound) || !bridgeFound || !barricadesFound)
             {
-                problem = $"Need {DECK_PREFIX}* twice under {DOCKS}, both rendered{(fisherySeated ? "" : $" (the generated fishery is not usable: {fisheryProblem})")}, {HAND_BRIDGE} and {BARRICADE_PREFIX}* barricades, each with a box collider; nothing changed.";
+                problem = $"Need {DECK_PREFIX}* twice under {DOCKS}, both rendered{(fisherySeated ? "" : $" (the generated fishery is not usable: {fisheryProblem})")}, {HAND_BRIDGE}, and a box collider on every {BARRICADE_PREFIX}* barricade; nothing changed.";
                 return false;
             }
 
@@ -1125,6 +1125,7 @@ namespace Game.Editor.World
             }
         }
 
+        /// <summary>The loose barricades at the scene's root; none is fine. False when one has no box collider.</summary>
         private static bool TryFindBarricades(GameObject root, out List<BoxCollider> found)
         {
             found = new List<BoxCollider>();
@@ -1135,7 +1136,7 @@ namespace Game.Editor.World
                 if (box == null) return false;
                 found.Add(box);
             }
-            return found.Count > 0;
+            return true;
         }
 
         /// <summary>

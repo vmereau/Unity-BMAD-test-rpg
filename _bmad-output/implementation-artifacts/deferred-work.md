@@ -2702,23 +2702,20 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - **`_base_landmarks.json` is read without a size check for a painted head** (`_carried_landmarks`): regenerated at another render size,
   it would give wrong anchors without an error.
 
-## Next spec: Area 1 fight pit and its spots (split from spec-area-1-east-shore-rocks, 2026-12-17)
+## Deferred from: spec-area-1-fight-pit-lakeside (2026-12-17)
 
-Plan agreed by the user on 2026-12-17 (`/world:build-site`), to start once the east shore rocks are in: survey again, then concept pack,
-pause, build in movable pieces, ground, pause. World (x, z).
-
-- **Pit** (52.5, 24): the 11 m floor stays clear; a timber and rubble lining about 1.2 m high holds the bank; scuffed mud, straw, old
-  stains. Replaces the 16 copies of `SM_Rock_07` and the two grey posts of `FightPit`. Mind the old snag at (45.82, 31.5).
-- **Gateway** in the north gap (50..55, 33): two posts, a heavy lintel, a hurdle gate, two fire baskets (`ClockNightLight`).
-- **Fighters' corner** near (46.8, 34.5): canvas lean-to, bench, practice clubs, water butt, bandage table. Later the Arena Fighter's spot.
-- **Betting table** near (58, 34.3): plank counter, tally board. **Cheap side**: log seats on the east bank, (61, 20..29).
-- **Washing place** on the gravel shelf the shore spec cuts near (65, 31): plank steps over its ramp, a bucket, a rag line.
-- **Crowd's fire** near (46.5, 41.5), a few seats; the rest of the lakeside stays open.
-- **Lookout** near (69, 17), in place of the loose barricades: a seat and a hurdle fence. The path round to the quarry opening stays open.
-- Limits found: 184 of 200 decals used in Area 1 (raise the cap or add almost none); 881 clutter pieces, and the
-  clutter caps add up to 898 of the 900 allowed; no ground zone covers the pit or the lakeside (`east-shore` covers the shore only). No NPC, spot or quest uses the place. The gang boss's house and stand (`BossCompound`) are not touched.
-- **From the shore pass:** the user took the thief's log out, so the boss garden has no second way in: ask whether the pit should give it
-  another. `EastBank/Garden_North/SM_Large_Rock_D_01` shows a flat underside from the pit floor: hide it with the lining or stones.
+- **Area 1's decals are at their cap** (200 of 200) and the clutter caps add up to 899 of 900: the next site has to raise
+  `CampDecalRules.MAX_DECALS` and `CampClutterRules.MAX_TOTAL`, or give some up elsewhere.
+- **Three older invisible walls remain:** `Quarry/RuinsRing`, the seals of `Quarry/CleftBlocker` and `PassBlocker`. The user wants none
+  in the game; each needs a visible replacement (or to go), and Sites / the blockout tool rebuild them.
+- **`CampEdge/ShoreRail` was deleted from the scene by the user**, but the blockout tool still builds it and `hand-edits.json` pins its
+  parts: save it as removed (Hand Edits window) or drop it from the layout before the next Camp Edge run.
+- **Stale rows in `hand-edits.json`:** no loose `SM_Barricade_*` is left, so `Barricades/NotWalkable_0..6` match nothing: untick them before the
+  next Sites run. Until then the scene's `NotWalkable_0` (30.5, 52.2) and `NotWalkable_1` (29.6, 54.7) still cut the NavMesh by the wilderness gate.
+- **Other generated prefabs can lose hand-moved pieces on a rebuild** (Unity renumbers objects that share a name; seen on the fight pit, which
+  now restores them in `FightPitBuilder.HandEdits`): move that into `GuardPostBuilder` for the guard post, boss compound, east court, gang house,
+  Shelves and fort side entrance.
+- **`StartingTown` has a missing script on `Point Light (9)`**, seen in Play.
 
 ## spec-arena-fights-1-kick (2026-12-18 review)
 

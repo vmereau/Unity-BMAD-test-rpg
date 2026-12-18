@@ -23,7 +23,6 @@ namespace Tests.EditMode
         {
             EastShoreRules.Plan plan = Plan();
             Assert.Greater(plan.RockCount, 0);
-            Assert.Greater(plan.Walls.Length, 0);
         }
 
         [Test]
@@ -41,7 +40,6 @@ namespace Tests.EditMode
         [TestCase("shelf")]
         [TestCase("ramp")]
         [TestCase("groups")]
-        [TestCase("walls")]
         public void MissingOrMalformedPart_IsRefusedByName(string part)
         {
             JObject without = File(), wrong = File();
@@ -128,7 +126,6 @@ namespace Tests.EditMode
         }
 
         [TestCase("Layout_EastShore")]
-        [TestCase("GardenWalls")]
         public void GroupWithAReservedName_IsRefused(string name)
         {
             JObject json = File();

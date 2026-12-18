@@ -29,7 +29,9 @@
 > texture shows as a repeating pattern.
 > The cliff under the fort's north wall, the cranes and the foot path to the postern (captures, prompts, build
 > brief, as built): `FORT_SIDE_ENTRANCE_CONCEPTS.md`; its model, rock plan and prefab pipeline:
-> `Prefabs/World/FortSideEntrance/CLAUDE.md`.
+> `Prefabs/World/FortSideEntrance/CLAUDE.md`. The fight pit under the boss's box and the spots round it (lining,
+> gateway, fighters' corner, betting table, washing place, lookout; captures, prompts, build brief, as built):
+> `FIGHT_PIT_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/FightPit/CLAUDE.md`.
 
 ---
 

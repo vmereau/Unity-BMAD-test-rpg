@@ -1,0 +1,3253 @@
+{
+ "version": 1,
+ "centre": [
+  52.5,
+  24.0
+ ],
+ "triangles": {
+  "Lining_E_Lining": 4368,
+  "Lining_E_Deck": 948,
+  "Lining_E_Rope": 4320,
+  "Lining_W_Lining": 4476,
+  "Lining_W_Deck": 1008,
+  "Lining_W_Rope": 4320,
+  "Gateway_Posts": 636,
+  "Gateway_Rope": 1424,
+  "Gateway_Cloth": 280,
+  "Gateway_Deck": 96,
+  "GateLeaf_Rails": 1640,
+  "GateLeaf_Rope": 320,
+  "Wing_W_Rails": 1588,
+  "Wing_E_Rails": 1636,
+  "FireBasket_W_Iron": 476,
+  "FireBasket_W_Props": 108,
+  "FireBasket_E_Iron": 476,
+  "FireBasket_E_Props": 108,
+  "LeanTo_Posts": 488,
+  "LeanTo_Rope": 576,
+  "LeanTo_Cloth": 1616,
+  "FightersBench_Props": 48,
+  "FightersBench_Cloth": 48,
+  "BandageTable_Props": 304,
+  "BandageTable_Cloth": 48,
+  "ClubRail_Props": 324,
+  "ClubRail_Rope": 288,
+  "WaterButt_Props": 208,
+  "BettingTable_Props": 1216,
+  "BettingTable_Iron": 24,
+  "BettingCask_Props": 180,
+  "CrowdFire_Props": 364,
+  "FireLog_W_Props": 164,
+  "FireLog_S_Props": 164,
+  "FireBench_Props": 48,
+  "FireCask_Props": 180,
+  "LogSeat_1_Props": 164,
+  "LogSeat_2_Props": 164,
+  "LogSeat_3_Props": 164,
+  "LogSeat_4_Props": 164,
+  "LogSeat_5_Props": 164,
+  "Stump_Props": 144,
+  "WashSteps_Deck": 192,
+  "WashSteps_Props": 192,
+  "WashPlace_Deck": 48,
+  "WashPlace_Props": 260,
+  "RagLine_Props": 120,
+  "RagLine_Rope": 96,
+  "RagLine_Cloth": 160,
+  "LookoutBench_Props": 48,
+  "LookoutFence_Rails": 3000
+ },
+ "total": 39596,
+ "pieces": [
+  {
+   "name": "Lining_E",
+   "position": [
+    6.0025,
+    -0.83,
+    1.5524
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Ledge_0_Walk",
+     "centre": [
+      -0.3325,
+      0.415,
+      -5.5133
+     ],
+     "size": [
+      1.467,
+      1.63,
+      1.8955
+     ],
+     "euler": [
+      0.0,
+      34.938,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_1_Walk",
+     "centre": [
+      0.4627,
+      0.415,
+      -4.0099
+     ],
+     "size": [
+      1.467,
+      1.63,
+      1.8955
+     ],
+     "euler": [
+      0.0,
+      20.812,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_2_Walk",
+     "centre": [
+      0.8669,
+      0.415,
+      -2.3579
+     ],
+     "size": [
+      1.467,
+      1.63,
+      1.8955
+     ],
+     "euler": [
+      0.0,
+      6.688,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_3_Walk",
+     "centre": [
+      0.8558,
+      0.415,
+      -0.6571
+     ],
+     "size": [
+      1.467,
+      1.63,
+      1.8955
+     ],
+     "euler": [
+      0.0,
+      -7.438,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_4_Walk",
+     "centre": [
+      0.4299,
+      0.415,
+      0.9895
+     ],
+     "size": [
+      1.467,
+      1.63,
+      1.8955
+     ],
+     "euler": [
+      0.0,
+      -21.562,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_5_Walk",
+     "centre": [
+      -0.3849,
+      0.415,
+      2.4824
+     ],
+     "size": [
+      1.467,
+      1.63,
+      1.8955
+     ],
+     "euler": [
+      0.0,
+      -35.688,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_6_Walk",
+     "centre": [
+      -1.5394,
+      0.415,
+      3.7314
+     ],
+     "size": [
+      1.467,
+      1.63,
+      1.8955
+     ],
+     "euler": [
+      0.0,
+      -49.812,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_7_Walk",
+     "centre": [
+      -2.9637,
+      0.415,
+      4.6608
+     ],
+     "size": [
+      1.467,
+      1.63,
+      1.8955
+     ],
+     "euler": [
+      0.0,
+      -63.938,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "WayIn",
+     "centre": [
+      -3.9425,
+      0.64,
+      5.8326
+     ],
+     "size": [
+      0.28,
+      1.88,
+      3.07
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Lining_E_Lining",
+     "part": "Lining",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lining_E_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "Lining_E_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Lining_W",
+   "position": [
+    -6.0861,
+    -0.83,
+    1.183
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Ledge_0_Walk",
+     "centre": [
+      3.0013,
+      0.415,
+      5.0041
+     ],
+     "size": [
+      1.473,
+      1.63,
+      2.0143
+     ],
+     "euler": [
+      0.0,
+      -116.5,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_1_Walk",
+     "centre": [
+      1.5051,
+      0.415,
+      3.9949
+     ],
+     "size": [
+      1.473,
+      1.63,
+      2.0143
+     ],
+     "euler": [
+      0.0,
+      -131.5,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_2_Walk",
+     "centre": [
+      0.321,
+      0.415,
+      2.6328
+     ],
+     "size": [
+      1.473,
+      1.63,
+      2.0143
+     ],
+     "euler": [
+      0.0,
+      -146.5,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_3_Walk",
+     "centre": [
+      -0.4701,
+      0.415,
+      1.0107
+     ],
+     "size": [
+      1.473,
+      1.63,
+      2.0143
+     ],
+     "euler": [
+      0.0,
+      -161.5,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_4_Walk",
+     "centre": [
+      -0.8145,
+      0.415,
+      -0.7609
+     ],
+     "size": [
+      1.473,
+      1.63,
+      2.0143
+     ],
+     "euler": [
+      0.0,
+      -176.5,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_5_Walk",
+     "centre": [
+      -0.6886,
+      0.415,
+      -2.5613
+     ],
+     "size": [
+      1.473,
+      1.63,
+      2.0143
+     ],
+     "euler": [
+      0.0,
+      -191.5,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_6_Walk",
+     "centre": [
+      -0.101,
+      0.415,
+      -4.2678
+     ],
+     "size": [
+      1.473,
+      1.63,
+      2.0143
+     ],
+     "euler": [
+      0.0,
+      -206.5,
+      0.0
+     ]
+    },
+    {
+     "name": "Ledge_7_Walk",
+     "centre": [
+      0.9082,
+      0.415,
+      -5.764
+     ],
+     "size": [
+      1.473,
+      1.63,
+      2.0143
+     ],
+     "euler": [
+      0.0,
+      -221.5,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "WayIn",
+     "centre": [
+      4.0261,
+      0.64,
+      6.202
+     ],
+     "size": [
+      0.28,
+      1.88,
+      3.07
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Lining_W_Lining",
+     "part": "Lining",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lining_W_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "Lining_W_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Gateway",
+   "position": [
+    0.0,
+    0.546,
+    9.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_W",
+     "centre": [
+      -1.4,
+      1.455,
+      0.0
+     ],
+     "size": [
+      0.361,
+      2.898,
+      0.361
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_E",
+     "centre": [
+      1.4,
+      1.4233,
+      0.0
+     ],
+     "size": [
+      0.361,
+      2.9614,
+      0.361
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Lintel",
+     "centre": [
+      0.0,
+      3.104,
+      0.0
+     ],
+     "size": [
+      4.0,
+      0.34,
+      0.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_W",
+     "centre": [
+      -1.4,
+      1.455,
+      0.0
+     ],
+     "size": [
+      0.461,
+      3.498,
+      0.461
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_E",
+     "centre": [
+      1.4,
+      1.4233,
+      0.0
+     ],
+     "size": [
+      0.461,
+      3.5614,
+      0.461
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Gateway_Posts",
+     "part": "Posts",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Gateway_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "Gateway_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    },
+    {
+     "object": "Gateway_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "GateLeaf",
+   "position": [
+    -1.4,
+    0.66,
+    8.72
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Leaf",
+     "centre": [
+      -0.12,
+      0.54,
+      -1.035
+     ],
+     "size": [
+      0.12,
+      1.2,
+      2.0839
+     ],
+     "euler": [
+      0.0,
+      -173.387,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Leaf",
+     "centre": [
+      -0.12,
+      0.54,
+      -1.035
+     ],
+     "size": [
+      0.32,
+      1.8,
+      2.2839
+     ],
+     "euler": [
+      0.0,
+      -173.387,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "GateLeaf_Rails",
+     "part": "Rails",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "GateLeaf_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wing_W",
+   "position": [
+    -1.64,
+    0.6052,
+    9.03
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wing_0",
+     "centre": [
+      -0.2575,
+      0.6101,
+      0.0213
+     ],
+     "size": [
+      0.12,
+      1.4202,
+      0.5168
+     ],
+     "euler": [
+      0.0,
+      -85.282,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_1",
+     "centre": [
+      -0.7725,
+      0.8505,
+      0.0638
+     ],
+     "size": [
+      0.12,
+      1.4202,
+      0.5168
+     ],
+     "euler": [
+      0.0,
+      -85.282,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_2",
+     "centre": [
+      -1.2875,
+      1.0909,
+      0.1063
+     ],
+     "size": [
+      0.12,
+      1.4202,
+      0.5168
+     ],
+     "euler": [
+      0.0,
+      -85.282,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_3",
+     "centre": [
+      -1.8025,
+      1.3312,
+      0.1488
+     ],
+     "size": [
+      0.12,
+      1.4202,
+      0.5168
+     ],
+     "euler": [
+      0.0,
+      -85.282,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wing_0",
+     "centre": [
+      -0.2575,
+      0.6101,
+      0.0213
+     ],
+     "size": [
+      0.32,
+      2.0202,
+      0.7168
+     ],
+     "euler": [
+      0.0,
+      -85.282,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_1",
+     "centre": [
+      -0.7725,
+      0.8505,
+      0.0638
+     ],
+     "size": [
+      0.32,
+      2.0202,
+      0.7168
+     ],
+     "euler": [
+      0.0,
+      -85.282,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_2",
+     "centre": [
+      -1.2875,
+      1.0909,
+      0.1063
+     ],
+     "size": [
+      0.32,
+      2.0202,
+      0.7168
+     ],
+     "euler": [
+      0.0,
+      -85.282,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_3",
+     "centre": [
+      -1.8025,
+      1.3312,
+      0.1488
+     ],
+     "size": [
+      0.32,
+      2.0202,
+      0.7168
+     ],
+     "euler": [
+      0.0,
+      -85.282,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Wing_W_Rails",
+     "part": "Rails",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Wing_E",
+   "position": [
+    1.64,
+    0.4784,
+    9.03
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wing_0",
+     "centre": [
+      0.2325,
+      0.5716,
+      0.0213
+     ],
+     "size": [
+      0.12,
+      1.3432,
+      0.4669
+     ],
+     "euler": [
+      0.0,
+      84.778,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_1",
+     "centre": [
+      0.6975,
+      0.658,
+      0.0638
+     ],
+     "size": [
+      0.12,
+      1.3432,
+      0.4669
+     ],
+     "euler": [
+      0.0,
+      84.778,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_2",
+     "centre": [
+      1.1625,
+      0.7443,
+      0.1063
+     ],
+     "size": [
+      0.12,
+      1.3432,
+      0.4669
+     ],
+     "euler": [
+      0.0,
+      84.778,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_3",
+     "centre": [
+      1.6275,
+      0.8306,
+      0.1488
+     ],
+     "size": [
+      0.12,
+      1.3432,
+      0.4669
+     ],
+     "euler": [
+      0.0,
+      84.778,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wing_0",
+     "centre": [
+      0.2325,
+      0.5716,
+      0.0213
+     ],
+     "size": [
+      0.32,
+      1.9432,
+      0.6669
+     ],
+     "euler": [
+      0.0,
+      84.778,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_1",
+     "centre": [
+      0.6975,
+      0.658,
+      0.0638
+     ],
+     "size": [
+      0.32,
+      1.9432,
+      0.6669
+     ],
+     "euler": [
+      0.0,
+      84.778,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_2",
+     "centre": [
+      1.1625,
+      0.7443,
+      0.1063
+     ],
+     "size": [
+      0.32,
+      1.9432,
+      0.6669
+     ],
+     "euler": [
+      0.0,
+      84.778,
+      0.0
+     ]
+    },
+    {
+     "name": "Wing_3",
+     "centre": [
+      1.6275,
+      0.8306,
+      0.1488
+     ],
+     "size": [
+      0.32,
+      1.9432,
+      0.6669
+     ],
+     "euler": [
+      0.0,
+      84.778,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Wing_E_Rails",
+     "part": "Rails",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "FireBasket_W",
+   "position": [
+    -2.35,
+    0.8393,
+    10.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Basket",
+     "centre": [
+      0.0,
+      0.71,
+      0.0
+     ],
+     "size": [
+      0.42,
+      1.42,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Basket",
+     "centre": [
+      0.0,
+      0.71,
+      0.0
+     ],
+     "size": [
+      0.52,
+      2.02,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "Fire",
+     "position": [
+      0.0,
+      1.62,
+      0.0
+     ]
+    }
+   ],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "FireBasket_W_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "FireBasket_W_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "FireBasket_E",
+   "position": [
+    2.35,
+    0.4035,
+    10.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Basket",
+     "centre": [
+      0.0,
+      0.71,
+      0.0
+     ],
+     "size": [
+      0.42,
+      1.42,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Basket",
+     "centre": [
+      0.0,
+      0.71,
+      0.0
+     ],
+     "size": [
+      0.52,
+      2.02,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "Fire",
+     "position": [
+      0.0,
+      1.62,
+      0.0
+     ]
+    }
+   ],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "FireBasket_E_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "FireBasket_E_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LeanTo",
+   "position": [
+    -6.1,
+    0.6772,
+    10.35
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_00",
+     "centre": [
+      -1.85,
+      0.7399,
+      -1.25
+     ],
+     "size": [
+      0.14,
+      1.5258,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_01",
+     "centre": [
+      -1.85,
+      1.0128,
+      1.15
+     ],
+     "size": [
+      0.14,
+      2.22,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_10",
+     "centre": [
+      1.85,
+      1.2034,
+      -1.25
+     ],
+     "size": [
+      0.14,
+      0.5987,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_11",
+     "centre": [
+      1.85,
+      1.038,
+      1.15
+     ],
+     "size": [
+      0.14,
+      2.1695,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Back",
+     "centre": [
+      0.0,
+      0.8514,
+      -1.33
+     ],
+     "size": [
+      4.0,
+      1.3428,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "West",
+     "centre": [
+      -1.92,
+      0.8514,
+      -0.15
+     ],
+     "size": [
+      0.1,
+      1.3428,
+      2.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Roof",
+     "centre": [
+      0.0,
+      1.8528,
+      0.0
+     ],
+     "size": [
+      4.0,
+      0.05,
+      2.7795
+     ],
+     "euler": [
+      -13.736,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_00",
+     "centre": [
+      -1.85,
+      0.7399,
+      -1.25
+     ],
+     "size": [
+      0.24,
+      2.1258,
+      0.24
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_01",
+     "centre": [
+      -1.85,
+      1.0128,
+      1.15
+     ],
+     "size": [
+      0.24,
+      2.82,
+      0.24
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_10",
+     "centre": [
+      1.85,
+      1.2034,
+      -1.25
+     ],
+     "size": [
+      0.24,
+      1.8,
+      0.24
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_11",
+     "centre": [
+      1.85,
+      1.038,
+      1.15
+     ],
+     "size": [
+      0.24,
+      2.7695,
+      0.24
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Back",
+     "centre": [
+      0.0,
+      0.8514,
+      -1.33
+     ],
+     "size": [
+      4.1,
+      1.9428,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "West",
+     "centre": [
+      -1.92,
+      0.8514,
+      -0.15
+     ],
+     "size": [
+      0.2,
+      1.9428,
+      2.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LeanTo_Posts",
+     "part": "Posts",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "LeanTo_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "LeanTo_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "FightersBench",
+   "position": [
+    -6.75,
+    0.7172,
+    9.75
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Bench",
+     "centre": [
+      0.0,
+      0.22,
+      0.0
+     ],
+     "size": [
+      1.8,
+      0.44,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Bench",
+     "centre": [
+      0.0,
+      0.22,
+      0.0
+     ],
+     "size": [
+      1.9,
+      1.8,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "FightersBench_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "FightersBench_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "BandageTable",
+   "position": [
+    -5.1,
+    0.9714,
+    10.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Table",
+     "centre": [
+      0.0,
+      0.385,
+      0.0
+     ],
+     "size": [
+      1.1,
+      0.77,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Table",
+     "centre": [
+      0.0,
+      0.385,
+      0.0
+     ],
+     "size": [
+      1.2,
+      1.8,
+      0.7
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "BandageTable_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "BandageTable_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "ClubRail",
+   "position": [
+    -3.45,
+    0.6298,
+    11.8
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Rail",
+     "centre": [
+      0.0,
+      0.525,
+      0.0
+     ],
+     "size": [
+      0.14,
+      1.05,
+      1.118
+     ],
+     "euler": [
+      0.0,
+      100.305,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Rail",
+     "centre": [
+      0.0,
+      0.525,
+      0.0
+     ],
+     "size": [
+      0.34,
+      1.8,
+      1.318
+     ],
+     "euler": [
+      0.0,
+      100.305,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "ClubRail_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "ClubRail_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "WaterButt",
+   "position": [
+    -8.65,
+    0.58,
+    11.4
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Butt",
+     "centre": [
+      0.0,
+      0.445,
+      0.0
+     ],
+     "size": [
+      0.72,
+      0.95,
+      0.72
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Butt",
+     "centre": [
+      0.0,
+      0.445,
+      0.0
+     ],
+     "size": [
+      0.82,
+      1.8,
+      0.82
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "WaterButt_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "BettingTable",
+   "position": [
+    1.9,
+    0.0558,
+    13.2
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Counter",
+     "centre": [
+      0.0,
+      0.4466,
+      0.0
+     ],
+     "size": [
+      0.7,
+      1.1482,
+      2.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Board_Planks",
+     "centre": [
+      1.08,
+      1.5807,
+      0.0
+     ],
+     "size": [
+      0.16,
+      0.88,
+      1.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Board_Post_0",
+     "centre": [
+      1.1,
+      0.9524,
+      -0.7
+     ],
+     "size": [
+      0.11,
+      2.4365,
+      0.11
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Board_Post_1",
+     "centre": [
+      1.1,
+      0.8512,
+      0.7
+     ],
+     "size": [
+      0.11,
+      2.6389,
+      0.11
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Stump",
+     "centre": [
+      0.6,
+      0.0977,
+      -0.45
+     ],
+     "size": [
+      0.306,
+      0.46,
+      0.306
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Counter",
+     "centre": [
+      0.0,
+      0.4466,
+      0.0
+     ],
+     "size": [
+      0.8,
+      1.8,
+      2.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Board",
+     "centre": [
+      1.08,
+      0.8262,
+      0.0
+     ],
+     "size": [
+      0.26,
+      3.1889,
+      1.7
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Stump",
+     "centre": [
+      0.6,
+      0.0977,
+      -0.45
+     ],
+     "size": [
+      0.406,
+      1.8,
+      0.406
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [
+    {
+     "name": "Lantern",
+     "position": [
+      0.83,
+      2.0807,
+      -0.7
+     ],
+     "out": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "BettingTable_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "BettingTable_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "BettingCask",
+   "position": [
+    2.52,
+    -0.2143,
+    13.75
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Cask",
+     "centre": [
+      0.0,
+      0.38,
+      0.0
+     ],
+     "size": [
+      0.56,
+      0.82,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Cask",
+     "centre": [
+      0.0,
+      0.38,
+      0.0
+     ],
+     "size": [
+      0.66,
+      1.8,
+      0.66
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "BettingCask_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "CrowdFire",
+   "position": [
+    -2.5,
+    0.616,
+    16.5
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Ring",
+     "centre": [
+      0.0,
+      0.09,
+      0.0
+     ],
+     "size": [
+      1.2,
+      0.18,
+      1.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Ring",
+     "centre": [
+      0.0,
+      0.09,
+      0.0
+     ],
+     "size": [
+      1.4,
+      1.8,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "Fire",
+     "position": [
+      0.0,
+      0.5,
+      0.0
+     ]
+    }
+   ],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "CrowdFire_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "FireLog_W",
+   "position": [
+    -4.1445,
+    0.5995,
+    15.9015
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.1631,
+      0.0
+     ],
+     "size": [
+      1.9,
+      0.38,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      70.0,
+      0.69
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.1631,
+      0.0
+     ],
+     "size": [
+      2.0,
+      1.8,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      70.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "FireLog_W_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "FireLog_S",
+   "position": [
+    -2.0471,
+    0.5959,
+    14.8096
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.1324,
+      -0.0
+     ],
+     "size": [
+      1.8,
+      0.38,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      -15.0,
+      -3.522
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.1324,
+      -0.0
+     ],
+     "size": [
+      1.9,
+      1.8,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      -15.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "FireLog_S_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "FireBench",
+   "position": [
+    -3.4,
+    0.5899,
+    18.1
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Bench",
+     "centre": [
+      0.0,
+      0.225,
+      0.0
+     ],
+     "size": [
+      1.6,
+      0.45,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      -28.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Bench",
+     "centre": [
+      0.0,
+      0.225,
+      0.0
+     ],
+     "size": [
+      1.7,
+      1.8,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      -28.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "FireBench_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "FireCask",
+   "position": [
+    -4.6,
+    0.581,
+    17.4
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Cask",
+     "centre": [
+      0.0,
+      0.38,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.82,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Cask",
+     "centre": [
+      0.0,
+      0.38,
+      0.0
+     ],
+     "size": [
+      0.7,
+      1.8,
+      0.7
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "FireCask_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LogSeat_1",
+   "position": [
+    7.2627,
+    1.3557,
+    -3.2336
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Log",
+     "centre": [
+      0.0,
+      0.2027,
+      -0.0
+     ],
+     "size": [
+      2.2,
+      0.399,
+      0.399
+     ],
+     "euler": [
+      0.0,
+      -66.0,
+      -2.73
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Log",
+     "centre": [
+      0.0,
+      0.2027,
+      -0.0
+     ],
+     "size": [
+      2.3,
+      1.8,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      -66.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LogSeat_1_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LogSeat_2",
+   "position": [
+    7.7995,
+    1.0339,
+    -0.8886
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.2878,
+      0.0
+     ],
+     "size": [
+      2.3,
+      0.399,
+      0.399
+     ],
+     "euler": [
+      0.0,
+      -83.5,
+      -4.865
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.2878,
+      0.0
+     ],
+     "size": [
+      2.4,
+      1.8,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      -83.5,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LogSeat_2_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LogSeat_3",
+   "position": [
+    7.6924,
+    0.9958,
+    1.565
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.1214,
+      -0.0
+     ],
+     "size": [
+      2.2,
+      0.399,
+      0.399
+     ],
+     "euler": [
+      0.0,
+      -101.5,
+      -3.242
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.1214,
+      -0.0
+     ],
+     "size": [
+      2.3,
+      1.8,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      -101.5,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LogSeat_3_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LogSeat_4",
+   "position": [
+    8.6933,
+    1.7518,
+    -2.3294
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.1998,
+      -0.0
+     ],
+     "size": [
+      2.0,
+      0.399,
+      0.399
+     ],
+     "euler": [
+      0.0,
+      -75.0,
+      -4.6
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Log",
+     "centre": [
+      -0.0,
+      0.1998,
+      -0.0
+     ],
+     "size": [
+      2.1,
+      1.8,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      -75.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LogSeat_4_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LogSeat_5",
+   "position": [
+    8.9781,
+    1.2358,
+    0.6278
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Log",
+     "centre": [
+      0.0,
+      0.2246,
+      -0.0
+     ],
+     "size": [
+      2.1,
+      0.399,
+      0.399
+     ],
+     "euler": [
+      0.0,
+      -94.0,
+      -8.277
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Log",
+     "centre": [
+      0.0,
+      0.2246,
+      -0.0
+     ],
+     "size": [
+      2.2,
+      1.8,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      -94.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LogSeat_5_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Stump",
+   "position": [
+    7.3753,
+    0.8704,
+    2.8311
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stump",
+     "centre": [
+      0.0,
+      0.225,
+      -0.0
+     ],
+     "size": [
+      0.396,
+      0.45,
+      0.396
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stump",
+     "centre": [
+      0.0,
+      0.225,
+      -0.0
+     ],
+     "size": [
+      0.496,
+      1.8,
+      0.496
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Stump_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "WashSteps",
+   "position": [
+    12.4,
+    -0.4455,
+    2.8
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Step_0_Walk",
+     "centre": [
+      -0.0418,
+      0.7944,
+      -2.3
+     ],
+     "size": [
+      1.44,
+      0.2,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_1_Walk",
+     "centre": [
+      -0.0256,
+      0.5466,
+      -1.64
+     ],
+     "size": [
+      1.44,
+      0.2,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_2_Walk",
+     "centre": [
+      -0.0161,
+      0.2991,
+      -0.98
+     ],
+     "size": [
+      1.44,
+      0.2,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_3_Walk",
+     "centre": [
+      -0.0529,
+      0.0658,
+      -0.32
+     ],
+     "size": [
+      1.44,
+      0.2,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_4_Walk",
+     "centre": [
+      -0.0273,
+      -0.1278,
+      0.34
+     ],
+     "size": [
+      1.44,
+      0.2,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_5_Walk",
+     "centre": [
+      0.0835,
+      -0.3583,
+      1.0
+     ],
+     "size": [
+      1.44,
+      0.2,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_6_Walk",
+     "centre": [
+      0.025,
+      -0.5582,
+      1.66
+     ],
+     "size": [
+      1.44,
+      0.2,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Step_7_Walk",
+     "centre": [
+      0.0679,
+      -0.7813,
+      2.32
+     ],
+     "size": [
+      1.44,
+      0.2,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "WashSteps_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "WashSteps_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "WashPlace",
+   "position": [
+    13.2,
+    -1.5345,
+    7.9
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Mat_Walk",
+     "centre": [
+      0.0,
+      0.0495,
+      0.0
+     ],
+     "size": [
+      1.5,
+      0.2,
+      1.2
+     ],
+     "euler": [
+      0.0,
+      54.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Stone",
+     "centre": [
+      0.75,
+      -0.015,
+      0.6
+     ],
+     "size": [
+      0.55,
+      0.46,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      -28.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stone",
+     "centre": [
+      0.75,
+      -0.015,
+      0.6
+     ],
+     "size": [
+      0.65,
+      1.8,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      -28.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "WashPlace_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "WashPlace_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "RagLine",
+   "position": [
+    14.15,
+    -1.5331,
+    6.1
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_W",
+     "centre": [
+      -0.6,
+      1.0533,
+      -0.8
+     ],
+     "size": [
+      0.12,
+      1.7596,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_E",
+     "centre": [
+      0.6,
+      0.8786,
+      0.8
+     ],
+     "size": [
+      0.12,
+      2.109,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_W",
+     "centre": [
+      -0.6,
+      1.0533,
+      -0.8
+     ],
+     "size": [
+      0.22,
+      2.3596,
+      0.22
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_E",
+     "centre": [
+      0.6,
+      0.8786,
+      0.8
+     ],
+     "size": [
+      0.22,
+      2.709,
+      0.22
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "RagLine_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "RagLine_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "RagLine_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "LookoutBench",
+   "position": [
+    17.75,
+    0.3878,
+    -6.2
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Bench",
+     "centre": [
+      0.0,
+      0.225,
+      0.0
+     ],
+     "size": [
+      1.5,
+      0.45,
+      0.34
+     ],
+     "euler": [
+      0.0,
+      68.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Bench",
+     "centre": [
+      0.0,
+      0.225,
+      0.0
+     ],
+     "size": [
+      1.6,
+      1.8,
+      0.44
+     ],
+     "euler": [
+      0.0,
+      68.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LookoutBench_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LookoutFence",
+   "position": [
+    18.2,
+    0.3434,
+    -5.5
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Hurdle_0",
+     "centre": [
+      0.4,
+      0.4074,
+      -1.0
+     ],
+     "size": [
+      0.12,
+      1.0148,
+      2.1541
+     ],
+     "euler": [
+      0.0,
+      -21.801,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_0",
+     "centre": [
+      -0.12,
+      0.4068,
+      0.18
+     ],
+     "size": [
+      0.12,
+      1.0136,
+      0.4327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_1",
+     "centre": [
+      -0.36,
+      0.4339,
+      0.54
+     ],
+     "size": [
+      0.12,
+      1.0136,
+      0.4327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_2",
+     "centre": [
+      -0.6,
+      0.461,
+      0.9
+     ],
+     "size": [
+      0.12,
+      1.0136,
+      0.4327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_3",
+     "centre": [
+      -0.84,
+      0.4881,
+      1.26
+     ],
+     "size": [
+      0.12,
+      1.0136,
+      0.4327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_4",
+     "centre": [
+      -1.08,
+      0.5153,
+      1.62
+     ],
+     "size": [
+      0.12,
+      1.0136,
+      0.4327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Hurdle_0",
+     "centre": [
+      0.4,
+      0.4074,
+      -1.0
+     ],
+     "size": [
+      0.32,
+      1.8,
+      2.3541
+     ],
+     "euler": [
+      0.0,
+      -21.801,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_0",
+     "centre": [
+      -0.12,
+      0.4068,
+      0.18
+     ],
+     "size": [
+      0.32,
+      1.8,
+      0.6327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_1",
+     "centre": [
+      -0.36,
+      0.4339,
+      0.54
+     ],
+     "size": [
+      0.32,
+      1.8,
+      0.6327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_2",
+     "centre": [
+      -0.6,
+      0.461,
+      0.9
+     ],
+     "size": [
+      0.32,
+      1.8,
+      0.6327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_3",
+     "centre": [
+      -0.84,
+      0.4881,
+      1.26
+     ],
+     "size": [
+      0.32,
+      1.8,
+      0.6327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    },
+    {
+     "name": "Hurdle_1_4",
+     "centre": [
+      -1.08,
+      0.5153,
+      1.62
+     ],
+     "size": [
+      0.32,
+      1.8,
+      0.6327
+     ],
+     "euler": [
+      0.0,
+      -33.69,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LookoutFence_Rails",
+     "part": "Rails",
+     "nav": "notWalkable"
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "floor": [
+   52.5,
+   24.0,
+   -0.83,
+   6.2
+  ],
+  "gate": [
+   51.1,
+   53.9,
+   33.0,
+   3.45
+  ],
+  "ledge": [
+   0.4,
+   6.2,
+   7.65
+  ]
+ }
+}

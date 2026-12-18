@@ -11,8 +11,9 @@ namespace Game.Editor.World
     /// <summary>
     /// The Area 1 east shore: the lake shore beside the fight pit and the rock wall of the boss garden over it. The
     /// place command stands the kit rocks of the plan (<see cref="EastShoreRules.FILE"/>) in <c>Environment/Rocks/EastBank</c>
-    /// for the black <c>SM_Rock_06</c> ones, gives the bank its new shape, closes the garden with invisible walls, and
-    /// gives the black rocks of <c>WarehouseShore</c> a stone material without moving them. Rocks and walls are hand-owned once they stand.
+    /// for the black <c>SM_Rock_06</c> ones, gives the bank its new shape, and
+    /// gives the black rocks of <c>WarehouseShore</c> a stone material without moving them. The rocks are hand-owned once they stand.
+    /// Nothing invisible closes the boss garden: the user wants no invisible walls in the game.
     /// </summary>
     public static class EastShoreBuilder
     {
@@ -20,7 +21,6 @@ namespace Game.Editor.World
         private const string KIT = "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/";
         private const string BLACK_ROCK = "Assets/Hivemind/HDRP/TheMessengerMountain/Art/Prefabs/SM_Rock_06.prefab";
         private const string STONE = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_RockTall.mat";
-        private const string BLOCKER_LAYER = "Ignore Raycast";
         private const int NOT_WALKABLE = 1;
 
         // Hand-owned scene objects the command edits (an authoring command, so found by rooted path).
@@ -28,7 +28,6 @@ namespace Game.Editor.World
         private const string WAREHOUSE_SHORE = "/Environment/Rocks/WarehouseShore";
         /// <summary>The marker of this layout: while it stands, the rocks and the ground are the user's.</summary>
         internal const string LAYOUT = "Layout_EastShore";
-        internal const string WALLS = "GardenWalls";
 
         private static string PlanPath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", EastShoreRules.FILE));
 
@@ -37,7 +36,7 @@ namespace Game.Editor.World
 
         /// <summary>
         /// First run: removes the black rocks of <c>EastBank</c>, reshapes the bank and stands the plan's rocks. Every
-        /// run: builds the garden's walls when they are missing, and sets the stone material on the black
+        /// run: sets the stone material on the black
         /// rocks of <c>WarehouseShore</c>. Everything is checked before anything changes; never saves, never bakes.
         /// </summary>
         internal static bool Place()
@@ -87,12 +86,10 @@ namespace Game.Editor.World
                 Child(bank.transform, LAYOUT);   // last: a run that failed on the way must not count as laid
                 if (removed == 0) GameLog.Warn(TAG, $"No linked copy of {black.name} directly under {EAST_BANK}: check that none is left black.");
             }
-            bool walls = bank.transform.Find(WALLS) == null;
-            if (walls) BuildWalls(bank.transform, plan);
             int stones = Clad(warehouse.transform, black, stone);
             EditorSceneManager.MarkSceneDirty(bank.scene);
             GameLog.Info(TAG, $"East shore: {(first ? $"{removed} black rocks removed, {plan.RockCount} rocks stood ({triangles} triangles), {samples} height samples changed (run Tools/World/Capture Area 1 Terrain Sculpt)" : "rocks and ground already laid, left as they stand")}; " +
-                              $"garden walls {(walls ? "built" : "left")}, {stones} warehouse rock(s) given {stone.name}. Rebake and save; then the ground (paint, scatter, decals).");
+                              $"{stones} warehouse rock(s) given {stone.name}. Rebake and save; then the ground (paint, scatter, decals).");
             return true;
         }
 
@@ -194,29 +191,6 @@ namespace Game.Editor.World
             var bounds = new Bounds(toWorld.MultiplyPoint3x4(vertices[0]), Vector3.zero);
             foreach (Vector3 vertex in vertices) bounds.Encapsulate(toWorld.MultiplyPoint3x4(vertex));
             return bounds;
-        }
-
-        /// <summary>
-        /// The invisible walls along the garden's rocks: upright boxes, because a player holding jump climbs any rock or
-        /// terrain face. On Ignore Raycast, so sight tests and the camera skip them.
-        /// </summary>
-        private static void BuildWalls(Transform bank, EastShoreRules.Plan plan)
-        {
-            Transform holder = Child(bank, WALLS);
-            foreach (EastShoreRules.Wall wall in plan.Walls)
-            {
-                Vector2 run = wall.To - wall.From, middle = (wall.From + wall.To) * 0.5f;
-                Box(holder, wall.Name, new Vector3(middle.x, (wall.Bottom + wall.Top) * 0.5f, middle.y), Mathf.Atan2(run.x, run.y) * Mathf.Rad2Deg,
-                    new Vector3(wall.Thickness, wall.Top - wall.Bottom, run.magnitude));
-            }
-        }
-
-        private static void Box(Transform parent, string name, Vector3 centre, float yaw, Vector3 size)
-        {
-            Transform box = Child(parent, name);
-            box.gameObject.layer = LayerMask.NameToLayer(BLOCKER_LAYER);
-            box.SetPositionAndRotation(centre, Quaternion.Euler(0f, yaw, 0f));
-            box.gameObject.AddComponent<BoxCollider>().size = size;
         }
 
         private static Transform Child(Transform parent, string name)

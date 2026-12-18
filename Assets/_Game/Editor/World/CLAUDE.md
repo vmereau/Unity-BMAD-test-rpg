@@ -39,7 +39,8 @@
 | `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
 | `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
-| `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks and garden walls of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
+| `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
+| `Dig Area 1 Fight Pit`, `Capture Fight Pit Ground`, `Build Fight Pit Prefab`, `Place Area 1 Fight Pit` | `FightPitBuilder` | The pit's wider floor (live terrain; capture the sculpt), the ground capture its model is fitted to, `Prefabs/World/FightPit/FightPit.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/FightPit/Ring` in movable pieces, with the graybox it replaces removed (pipeline: that folder's `CLAUDE.md`); rebake afterwards |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
 Sites, river, lake, ford, roads and site features are read from `docs/World/Areas/area-001/layout.json`
@@ -365,7 +366,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (200) in all.
+  `MAX_DECALS` (200) in all, **all used** since the fight pit: a new route or puddle needs a higher cap.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -445,6 +446,9 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   `Walkway_*`).
 - A run replaces its roots whole, with no undo, and hand edits only survive through a capture (**Hand edits**), so move
   any art out of a root and take that root out of the tool before rerunning.
+- **Rebuilding a generated prefab can drop the scene's hand-moved poses:** `SaveAsPrefabAsset` renumbers objects that share a name
+  (`Props`, `Colliders`). Compare the instance before and after a rebuild; `FightPitBuilder` restores them itself.
+- `Area1_Blockout/FightPit/Ring` is **hand-owned** too (placed by `Place Area 1 Fight Pit`, left as it stands by a rerun).
 - Hand-owned roots outside the builders (`WorkSiteManagers`, `SealedPassage`, `HiddenStashQuest`, `RestrictedAreas`,
   `NpcPatrolRoutes`, `NpcRoutineSpots`, `ArrivalSequence`, enemies) are never authored by running a builder.
 - **Keep `GameObject.Find` out of the builders:** `Run` takes its root, and anything a builder writes outside that root
@@ -615,7 +619,8 @@ Ruins 2) from its per-point `heights`.
   steepness, so holding jump walks up even the 16 m, ~86° goat-track pit face (measured: y 31 → 71). Only vertical box
   faces stop it.
 - `PlayerController` has no slope slide and allows jumps on steep ground, so a player holding jump can still climb any
-  cliff; invisible colliders (e.g. `Quarry/RuinsRing`) are what stop that.
+  cliff. **No new invisible walls** (the user's rule, 2026-12-17): close a place with something visible, or leave it open
+  and let a restricted area guard it. `Quarry/RuinsRing`, the seals of `Quarry/CleftBlocker` and `PassBlocker` are older.
 - Don't prove a player can't climb with a heightmap flood fill or slope checks: they gave a false pass here. Prove it with
   a `CharacterController` jump-climb run.
 - Ground slope, not path grade, decides what the player can climb, so check reachability against surface slope.
@@ -693,14 +698,13 @@ These author hand-owned geometry once; they are not part of the run order.
 - **`Tools/World/Place Area 1 East Shore`** (`EastShoreBuilder.Place`) edits the hand-owned `Environment/Rocks` by
   design, so it uses `GameObject.Find`. The rocks and the bank's new heights are laid once, while
   `EastBank/Layout_EastShore` is missing: after that a change to a rock, the bank, the shelf or the ramp in the plan
-  does not reach the scene. Move the rock by hand and write its new place in the plan. `GardenWalls` is
-  rebuilt when deleted as a whole (not one missing box). It refuses on a bad plan, a missing asset, uncaptured
+  does not reach the scene. Move the rock by hand and write its new place in the plan. It refuses on a bad plan, a missing asset, uncaptured
   heights, or rock groups standing without the marker; never saves, never bakes.
   New ground must ease out before the plot's border (`PLOT_EASE`), or a sheer step stays in the lake bed.
   Measure the ramp on the terrain, not in the plan: samples lie
   about 1 m apart, and a plan of 24° came out at 37° where the shelf cut into the ramp. Tests: `EastShoreRulesTests`.
 - **A new stony zone takes clutter from the rest of the camp**: stones and pebbles already sit at their caps, so each
-  new one drops a cell piece elsewhere. The caps add up to 898 of the 900 `CampClutterRules.MAX_TOTAL` allows: raising
+  new one drops a cell piece elsewhere. The caps add up to 899 of the 900 `CampClutterRules.MAX_TOTAL` allows: raising
   one means lowering another or the guard. Beside big rocks it also gets wall-foot straw and grass (a rock's collider
   counts as a wall): delete those and capture. Rock-layer paint left from an old cliff stays through a repaint
   (`CampGroundRules.Weights` keeps it): paint it over, then capture.

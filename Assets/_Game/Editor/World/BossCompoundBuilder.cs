@@ -88,7 +88,7 @@ namespace Game.Editor.World
         {
             ZONE + "/BossApproach", ZONE + "/BossHouse", ZONE + "/BossGarden", ZONE + "/BossOverlook", ZONE + "/ArenaSpectatorPlatforms", ZONE + "/" + ROOT,
             ZONE + "/" + FITTINGS, "/Outskirts/EastPaddock", "/Area1_Blockout/CampEdge", "/NPCs", "/CampGroundClutter", "/CampGroundDecals", "/Camp/" + ROOT,
-            HARVESTABLES,
+            HARVESTABLES, "/Area1_Blockout/FightPit/Ring", "/Camp/FightPit",
         };
 
         /// <summary>What the parts file says about where the compound stands and what the scene needs from it.</summary>

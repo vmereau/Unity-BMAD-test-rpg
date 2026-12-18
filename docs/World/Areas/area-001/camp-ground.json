@@ -12,7 +12,9 @@
     { "id": "east-court", "min": [8.5, 9.5], "max": [25, 26.5], "ground": "packed", "edge": 1.5 },
     { "id": "wretches-corner", "min": [-32, 30], "max": [-14, 51], "ground": "packed", "edge": 3 },
     { "id": "fort-foot", "min": [8, -35], "max": [42, -19], "ground": "grass", "edge": 2 },
-    { "id": "east-shore", "min": [63.5, 24], "max": [73, 35.5], "ground": "stony", "edge": 4 }
+    { "id": "east-shore", "min": [63.5, 24], "max": [73, 35.5], "ground": "stony", "edge": 4 },
+    { "id": "fight-pit", "min": [47, 20], "max": [58, 30.5], "ground": "grass", "edge": 1 },
+    { "id": "lakeside", "min": [43, 34], "max": [55, 44], "ground": "mud", "edge": 2 }
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -55,7 +57,11 @@
     { "id": "wretches-latrine", "ground": "trodden", "width": 1.2, "points": [[-8.0, 37.9], [-6.6, 41.0], [-7.4, 44.6], [-9.4, 47.0]] },
     { "id": "fort-path-lower", "ground": "trodden", "width": 1.6, "points": [[22, -21], [17.5, -23.6], [13, -26.3]] },
     { "id": "fort-path-upper", "ground": "trodden", "width": 1.6, "points": [[12.6, -27.2], [13.4, -28.3], [16.6, -30.5], [19.9, -32.7], [22.5, -33.8]] },
-    { "id": "fort-stage", "ground": "trodden", "width": 1.6, "points": [[23, -33.8], [23.9, -31.8], [24.2, -30.3]] }
+    { "id": "fort-stage", "ground": "trodden", "width": 1.6, "points": [[23, -33.8], [23.9, -31.8], [24.2, -30.3]] },
+    { "id": "pit-tents", "ground": "trodden", "width": 2.2, "points": [[43, 38], [48, 37], [52.5, 35.2], [52.5, 30]] },
+    { "id": "pit-crowd-fire", "ground": "trodden", "width": 2.0, "points": [[50.5, 39], [52.2, 36]] },
+    { "id": "pit-wash", "ground": "trodden", "width": 1.8, "points": [[64.6, 24.6], [65, 27], [65.2, 29.5], [65.5, 32.4]] },
+    { "id": "pit-round", "ground": "trodden", "width": 2.0, "points": [[53, 36], [56, 34.3], [59, 32.6], [60.8, 31], [61.9, 29], [62.3, 26], [62.8, 22.5], [65, 21.4]] }
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -81,7 +87,16 @@
     { "at": [37.5, -30.5], "radius": 2.0, "ground": "stony" },
     { "at": [23, -33.8], "radius": 1.5, "ground": "stony" },
     { "at": [12.4, -26.8], "radius": 1.8, "ground": "trodden" },
-    { "at": [31, -27.6], "radius": 1.0, "ground": "wet" }
+    { "at": [31, -27.6], "radius": 1.0, "ground": "wet" },
+    { "at": [52.5, 25], "radius": 7, "ground": "trodden" },
+    { "at": [52.5, 24.6], "radius": 7, "ground": "trodden" },
+    { "at": [52.5, 24], "radius": 5, "ground": "mud" },
+    { "at": [50, 40.5], "radius": 2.6, "ground": "trodden" },
+    { "at": [54.3, 38.2], "radius": 1.6, "ground": "trodden" },
+    { "at": [51, 22.4], "radius": 1.3, "ground": "wet" },
+    { "at": [54.6, 26.6], "radius": 1.0, "ground": "wet" },
+    { "at": [44.1, 36.2], "radius": 0.9, "ground": "wet" },
+    { "at": [65.4, 31.2], "radius": 0.9, "ground": "wet" }
   ],
   "waterlineTop": -1.0,
   "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },
@@ -89,7 +104,7 @@
     "version": 1,
     "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): small kit pieces scattered by Tools/World/Scatter Area 1 Camp Clutter. cells: expected pieces per 1 m cell (stony: times the Stony weight; rockFoot: at a camp rock or cliff foot; wallFoot: at a wall foot, times the Stony weight). recipes: pieces round an anchor. caps: most pieces per kind.",
     "seed": 7,
-    "caps": { "stone": 310, "pebble": 455, "rubble": 20, "chips": 22, "bark": 28, "straw": 18, "charcoal": 22, "ash": 23 },
+    "caps": { "stone": 312, "pebble": 444, "rubble": 19, "chips": 19, "bark": 26, "straw": 17, "charcoal": 31, "ash": 31 },
     "cells": {
       "stony": { "stone": 0.6, "pebble": 1.1 },
       "rockFoot": { "stone": 0.9, "pebble": 1.0, "rubble": 0.12 },
@@ -127,7 +142,11 @@
       { "id": "fort-brazier", "recipe": "basket", "path": "Area1_Blockout/FortSideEntrance/Pieces/Brazier", "footprint": 0.3, "radius": 0.7 },
       { "id": "fort-drop-zone", "recipe": "goods", "path": "Area1_Blockout/FortSideEntrance/Pieces/DropZone", "footprint": 1.3, "radius": 1.2 },
       { "id": "fort-lime-corner", "recipe": "goods", "path": "Area1_Blockout/FortSideEntrance/Pieces/LimeCorner", "footprint": 0.9, "radius": 0.6 },
-      { "id": "fort-bench", "recipe": "wood", "path": "Area1_Blockout/FortSideEntrance/Pieces/Bench", "footprint": 0.9, "radius": 0.7 }
+      { "id": "fort-bench", "recipe": "wood", "path": "Area1_Blockout/FortSideEntrance/Pieces/Bench", "footprint": 0.9, "radius": 0.7 },
+      { "id": "pit-crowd-fire-ring", "recipe": "fire", "path": "Area1_Blockout/FightPit/Ring/Pieces/CrowdFire", "footprint": 0.7, "radius": 0.9 },
+      { "id": "pit-basket-west", "recipe": "basket", "path": "Area1_Blockout/FightPit/Ring/Pieces/FireBasket_W", "footprint": 0.2, "radius": 0.6 },
+      { "id": "pit-basket-east", "recipe": "basket", "path": "Area1_Blockout/FightPit/Ring/Pieces/FireBasket_E", "footprint": 0.2, "radius": 0.6 },
+      { "id": "pit-casks", "recipe": "goods", "path": "Area1_Blockout/FightPit/Ring/Pieces/BettingCask", "footprint": 0.4, "radius": 0.7 }
     ],
     "areas": [
       { "id": "broken-stretch", "at": [2.8, 54.4], "radius": 3.6, "counts": { "stone": 16, "pebble": 18, "rubble": 2, "chips": 2, "bark": 4 } },
@@ -180,6 +199,8 @@
       { "id": "wretches-fire-ring", "kind": "prints", "width": 0.9, "tile": 2, "closed": true, "points": [[-8.50, 37.85], [-7.71, 37.59], [-7.22, 36.92], [-7.22, 36.08], [-7.71, 35.41], [-8.50, 35.15], [-9.29, 35.41], [-9.78, 36.08], [-9.78, 36.92], [-9.29, 37.59]] },
       { "line": "fort-path-lower", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "fort-path-upper", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "id": "pit-tents-walk", "points": [[45.2, 37.56], [48, 37], [52.5, 35.2], [52.5, 30]], "kind": "prints", "width": 1.0, "tile": 2 },
+      { "id": "pit-round-walk", "points": [[56, 34.3], [59, 32.6], [60.8, 31], [61.9, 29], [62.3, 26], [62.8, 22.5]], "kind": "prints", "width": 1.0, "tile": 2 },
       { "id": "fort-sledge", "kind": "ruts", "width": 1.6, "tile": 4, "points": [[37, -24], [33.2, -21.4], [29.4, -19.2], [26.6, -18.2]] }
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },

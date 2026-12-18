@@ -6,8 +6,8 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// The plan of the Area 1 east shore (<c>docs/World/Areas/area-001/east-shore.json</c>): the rocks of the lake shore
-    /// and of the boss garden's wall, the bank's new shape with its gravel shelf and ramp, and the garden's invisible
-    /// walls. Reads and checks the file, and works out heights; no scene, no asset.
+    /// and of the boss garden's wall, and the bank's new shape with its gravel shelf and ramp.
+    /// Reads and checks the file, and works out heights; no scene, no asset.
     /// </summary>
     public static class EastShoreRules
     {
@@ -17,7 +17,7 @@ namespace Game.Editor.World
         /// <summary>Metres inside the plot's border over which the new ground eases into the old.</summary>
         public const float PLOT_EASE = 3f;
         /// <summary>Names the place command gives its own children of EastBank: no group may take one.</summary>
-        internal static readonly string[] Reserved = { "Layout_EastShore", "GardenWalls" };
+        internal static readonly string[] Reserved = { "Layout_EastShore" };
 
         public struct Rock
         {
@@ -35,14 +35,6 @@ namespace Game.Editor.World
         {
             public string Name;
             public Rock[] Rocks;
-        }
-
-        /// <summary>An upright box from one point to another, on the world's x, z.</summary>
-        public struct Wall
-        {
-            public string Name;
-            public Vector2 From, To;
-            public float Bottom, Top, Thickness;
         }
 
         /// <summary>One point of the bank's edge: where the level ground ends, and how far out the slope meets the water.</summary>
@@ -64,7 +56,6 @@ namespace Game.Editor.World
             public Vector2 RampFrom, RampTo;
             public float RampHalf, RampTop, RampSide;
             public Group[] Groups;
-            public Wall[] Walls;
 
             public float RampDegrees => Mathf.Atan2(RampTop - ShelfLevel, (RampTo - RampFrom).magnitude) * Mathf.Rad2Deg;
 
@@ -119,7 +110,7 @@ namespace Game.Editor.World
             if (read.RampTop <= read.ShelfLevel || read.RampDegrees > MAX_RAMP_DEGREES)
                 return Fail(string.Format(System.Globalization.CultureInfo.InvariantCulture, "'ramp' climbs at {0:F1} degrees; at most {1}, and upward from the shelf", read.RampDegrees, MAX_RAMP_DEGREES), out problem);
 
-            if (!TryGroups(json["groups"], read, out problem) || !TryWalls(json["walls"], read, out problem)) return false;
+            if (!TryGroups(json["groups"], read, out problem)) return false;
 
             plan = read;
             problem = null;
@@ -149,24 +140,6 @@ namespace Game.Editor.World
                     stones[i] = stone;
                 }
                 read.Groups[g] = new Group { Name = name, Rocks = stones };
-            }
-            problem = null;
-            return true;
-        }
-
-        private static bool TryWalls(JToken token, Plan read, out string problem)
-        {
-            if (!(token is JArray walls) || walls.Count == 0) return Fail("no list 'walls'", out problem);
-            read.Walls = new Wall[walls.Count];
-            for (int i = 0; i < walls.Count; i++)
-            {
-                var wall = new Wall();
-                if (!(walls[i] is JObject box) || !Text(box["name"]) || !Pair(box["from"], out wall.From) || !Pair(box["to"], out wall.To) || !Number(box["bottom"], out wall.Bottom)
-                    || !Number(box["top"], out wall.Top) || !Number(box["thickness"], out wall.Thickness) || wall.Top <= wall.Bottom || wall.Thickness <= 0f
-                    || (wall.To - wall.From).sqrMagnitude < 0.01f)
-                    return Fail("every 'walls' entry needs name, from, to, bottom, top (over bottom) and thickness", out problem);
-                wall.Name = (string)box["name"];
-                read.Walls[i] = wall;
             }
             problem = null;
             return true;
