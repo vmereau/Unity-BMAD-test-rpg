@@ -17,6 +17,7 @@
 | **Faction / Affiliation** | Brann's Crew (`Faction_Gang`, combat and service faction since spec-faction-9, like Brann) |
 | **Location** | Gang house deck by the hidden door 06–21; gang basement 02–03 (count with the Dock Guard); sleeps in a Mafia zone hut (`worker-hut-28`) |
 | **Age** | Early 30s |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | Outside the east door of the manager's house, all day |
 | **Age** | Late 50s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

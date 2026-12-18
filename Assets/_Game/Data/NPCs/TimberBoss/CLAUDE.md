@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | None, a worker who runs the felling crew (`Faction_Neutral`) |
 | **Location** | By the eastern shelter of the wood camp, all day |
 | **Age** | Mid 40s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

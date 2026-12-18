@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | The Company |
 | **Location** | Company house on the outcrop; camp center by day |
 | **Age** | Late 40s |
+| **Fighting tier** | Expert (`CombatStyle_Expert`), combo up to 4 (3 with his sword; the cross only in a fists brawl) — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

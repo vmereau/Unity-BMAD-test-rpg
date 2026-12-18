@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | The Company (`Faction_Company`); secretly sells barn grain to the gang through Brann (npc-003) |
 | **Location** | Fields gate by day, barracks bunk at night, tithe barn door 00–03 |
 | **Age** | Mid-30s |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

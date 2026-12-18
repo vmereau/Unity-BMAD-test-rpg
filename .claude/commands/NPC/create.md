@@ -37,6 +37,11 @@ Create the following in order:
      NPC borrowing a pool voice (`Voice_Male1_Wyatt`, `Voice_Male2_Sawyer`) also gets `_voiceIsTemporary` ticked.
      Then update the voice list: `Game.Editor.Audio.VoicesListFile.Write()` (`VoiceReportTests` fails otherwise).
    - `_head` / `_skinTone`: chosen in Round E below.
+   - Fighting tier: set `_combatStyle` to `CombatStyle_Untrained` / `_Trained` / `_Expert` (`Data/Entities/CombatStyles/`)
+     and `_comboHitsMax` to 2 / 3 / 4. Propose one from how the NPC fights in its lore (workers, civilians, clerks and crew bosses
+     Untrained; guards, gang men, bandits and hunters Trained; veteran fighters who rule by force Expert —
+     `Data/NPCs/CLAUDE.md` → Fighting tier) and ask the user to confirm.
+     `NpcFightingTierTests` fails without one.
    - Leave other fields (`dayState`, `nightState`, `walkSpeed`, `prefab`, `memories`) at defaults for now
 
 After creation, check Unity console for errors (`read_console`).

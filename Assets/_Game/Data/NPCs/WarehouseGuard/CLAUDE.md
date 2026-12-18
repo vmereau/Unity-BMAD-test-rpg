@@ -17,6 +17,7 @@
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | Dock warehouse, built into the north palisade above the docks (npc-012) |
 | **Age** | <!-- TBD --> |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

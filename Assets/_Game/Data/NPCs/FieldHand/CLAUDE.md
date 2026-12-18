@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | None (`Faction_Neutral`) |
 | **Location** | Farm strips by day, tent-camp pallet near the north tarps at night |
 | **Age** | Young adult (around 19) |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2; passive (`DetectionRange` 0), never fights today — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

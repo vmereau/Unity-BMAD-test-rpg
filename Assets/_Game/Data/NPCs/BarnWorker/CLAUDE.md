@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | None (`Faction_Neutral`) |
 | **Location** | Threshing floor by day, tent-camp pallet near Pim at night |
 | **Age** | Early 60s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2; passive (`DetectionRange` 0), never fights today — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

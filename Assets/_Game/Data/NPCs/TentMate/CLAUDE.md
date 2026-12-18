@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | Unaffiliated |
 | **Location** | Player's Zone, his hut (`worker-mate`) next to the player's |
 | **Age** | Early 60s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

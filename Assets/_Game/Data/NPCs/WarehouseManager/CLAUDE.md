@@ -17,6 +17,7 @@
 | **Faction / Affiliation** | The Company (`Faction_Company`; co-owner of `RA_Warehouse`, restricted 21–06) |
 | **Location** | Dock warehouse: the tally desk 06–21, the dock end of the warehouse ramp's top 10–11 and 16–17 (watching the quay), sleeps in the tally room 21–06 |
 | **Age** | Early 50s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), single hits only (a weak clerk) — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

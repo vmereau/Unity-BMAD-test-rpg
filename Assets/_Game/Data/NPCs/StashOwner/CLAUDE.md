@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | Head of **Brann's Crew** (`Faction_Gang`, combat and service faction since spec-faction-9). Authority NPC of the gang: takes its fines |
 | **Location** | His gang house stash 06:00–18:00, then the gang fire until morning |
 | **Age** | Early 40s |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

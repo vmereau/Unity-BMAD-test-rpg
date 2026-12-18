@@ -84,7 +84,11 @@
 
   Unshielded perfect blocks are × 0.5 (fists). Arena ladder: worker and quarryman Untrained, Arena Fighter Trained,
   champion Expert (`_bmad-output/specs/spec-arena-fights/fighters.md`). Combo length per tier (2 / 3 / 4) is set on the
-  NPC's Entity SO. The world's NPCs are not assigned a tier yet (follow-up).
+  NPC's Entity SO (`_comboHitsMax`; the minimum stays 1 on world NPCs).
+- **World NPCs (spec-npc-fighting-tiers):** every NPC under `Data/NPCs/` except the Sandbox ones uses a tier style — workers
+  and civilians Untrained, guards / gang / bandit Trained, Voss Expert (4 hits: 3 armed, the cross in a fists brawl). Per-NPC
+  table and the rule for new NPCs: `Data/NPCs/CLAUDE.md` → Fighting tier. `NpcFightingTierTests` fails on an NPC without a
+  tier style or with a combo above its tier.
 - **Dev:** Sandbox `SandboxFighter` (`Data/NPCs/SandboxFighter`); `Tools/Combat/Dev/Sandbox Fighter/<tier>` sets its style
   and combo length; `Tools/Combat/Dev/Selected NPC Brawls Player` starts a solo fists brawl (play mode). Tests:
   `FighterAiTests`.
@@ -94,8 +98,9 @@
 ## Combat tactics (EntityCombatTactics)
 
 - **Opt-in by data:** `Entity._combatStyle` (`CombatStyleSO`, `Data/Entities/CombatStyles/`) + `EntityCombatTactics` on the
-  root (`NPC_base Variant`). No style / no component → the plain chase-and-swing (monsters). Styles: `CombatStyle_CompanyGuard`
-  (the seven Company guards, `BarnGuard` Venn included — patient, "competent but beatable") and `CombatStyle_Bandit` (pushier).
+  root (`NPC_base Variant`). No style / no component → the plain chase-and-swing (monsters). NPCs use the tier styles (Fighter tools and
+  tiers, above); `CombatStyle_CompanyGuard` (patient guard: Trained's pacing, block 0.4 / perfect 0.08, no kick) and `CombatStyle_Bandit` (pushier)
+  are kept but unused since spec-npc-fighting-tiers.
 - **Brain integration:** `HandleEngage` → `_tactics.Tick(target, distToTarget, IsAttackReady())` (the brain's **3D**
   distance — a flat one never matches the brain's range check on stairs) instead of the straight chase; enters Attacking
   only with a token on the **current** target (`HoldsAttackToken` → `WantsAttackOn(target)`) within `AttackRange`.
@@ -125,7 +130,7 @@
 
 ## Blocking (EntityGuard)
 
-- **Opt-in by data:** `CombatStyleSO` "Blocking" (`blockChance` 0 = never; guard 0.4, bandit 0.25) + `EntityGuard` on the root
+- **Opt-in by data:** `CombatStyleSO` "Blocking" (`blockChance` 0 = never; Untrained 0.1, Trained 0.5, Expert 0.45) + `EntityGuard` on the root
   (`NPC_base Variant`). A parallel check, not a `CombatAction`: `Block_State` is UpperBody-only, so the NPC keeps circling /
   backing off with its guard up. The raise passes `NpcArmament.ShieldInHand` (`AIAnimationDriver.SetBlocking(true, shield)`),
   which picks the shield guard or the weapon's own guard (spec-one-hand-braced-block).
@@ -174,7 +179,7 @@
 
 ## Potions (EntityPotionDrinker)
 
-- **Opt-in by data:** `CombatStyleSO` "Potions" (`drinkHealthThreshold` 0 = never; guard 0.35, bandit 0.25 but no potion) +
+- **Opt-in by data:** `CombatStyleSO` "Potions" (`drinkHealthThreshold` 0 = never; Untrained 0, Trained 0.35, Expert 0.4 — needs a potion in the inventory) +
   `EntityPotionDrinker` on the root (`NPC_base Variant`) + a drinkable `PotionItemSO` (`IsDrunk`: kind `Potion`, not an ingredient) in the NPC `InventorySystem`
   (six of the seven Company guards: one `Item_Health_Potion` each, scene `_startingItems` overrides in StartingTown;
   `BarnGuard` (Venn) has none). Meals / raw

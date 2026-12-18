@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | The Company in name only (`Faction_Company`); independent-minded |
 | **Location** | By the fire ring at the hunting camp, all day |
 | **Age** | Late 30s |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

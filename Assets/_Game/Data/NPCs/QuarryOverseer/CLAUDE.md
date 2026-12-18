@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | By the sledge on the quarry floor, all day |
 | **Age** | Early 50s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

@@ -17,6 +17,7 @@
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | Dock guard post by the compound gate (day); the docks (night) (npc-013) |
 | **Age** | Early 40s |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

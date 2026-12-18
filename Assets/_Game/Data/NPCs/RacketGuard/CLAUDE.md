@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | The Company |
 | **Location** | Camp exits and the Company yard |
 | **Age** | Mid-30s |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

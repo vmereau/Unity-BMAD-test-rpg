@@ -105,6 +105,24 @@ through MCP `execute_code` (`AssetDatabase.CreateAsset`) — afterwards run the 
 
 ---
 
+## Fighting tier
+
+Every NPC here (except the `Sandbox*` dev folders) fights with a tier style from `Data/Entities/CombatStyles/`, chosen by
+how it fights in its lore, not its rank (a crew boss or a gang head who is no trained fighter keeps his trade's tier) (spec-npc-fighting-tiers; what each tier does: `Scripts/AI/COMBAT.md` → Fighter tools and tiers). Set
+`_combatStyle` and `_comboHitsMax` together; `_comboHitsMin` stays 1.
+
+| Tier (`_combatStyle`) | Who | `_comboHitsMax` | NPCs |
+|---|---|---|---|
+| `CombatStyle_Untrained` | Workers, civilians, clerks and crew bosses | 2 | BarnWorker, BeatenWorker, FieldHand, KitchenHand, QuarryWorker (passive, `DetectionRange` 0: they never fight today; the tier is ready for the arena), TentMate, TimberBoss, BlackSmith, Cook, Storekeeper, FarmReeve, QuarryOverseer; WarehouseManager keeps 1 (a weak clerk) |
+| `CombatStyle_Trained` | Plain guards, gang men, bandits, hunters | 3 | BarnGuard, DockGuard, GateGuard, RacketGuard, WarehouseGuard, CompanyGuard (both), GangDoorman, StashOwner, LeadHunter, Bandit |
+| `CombatStyle_Expert` | Veteran fighters who rule by force (Voss) | 4 (fists; armed NPCs are clamped to 3 in code) | Warden |
+
+`NpcFightingTierTests` fails on an NPC with no tier style or a combo above its tier: a new NPC needs one (`/NPC:create`
+asks). A man between tiers gets his own style asset named `CombatStyle_<Tier>_<Who>` (the test reads the tier from the name),
+not a code change.
+
+---
+
 ## NPC Identity Check
 
 When entering any NPC subfolder, immediately check whether a `CLAUDE.md` exists inside it.

@@ -106,7 +106,10 @@ namespace Game.AI
         /// <summary>True while the fight is fought with fists (a <see cref="SetFists"/> request).</summary>
         public bool FistsRequested => _fistsRequested;
 
-        /// <summary>The bow this NPC carries — equipped, else the first one in its inventory (null = none, e.g. looted).</summary>
+        /// <summary>
+        /// The bow this NPC carries — equipped, else the first one of its own loadout in its inventory (null = none, e.g.
+        /// looted). A trader's stock bow never counts (<see cref="IsOwnWeapon"/>).
+        /// </summary>
         public BowSO CarriedBow
         {
             get
@@ -114,9 +117,20 @@ namespace Game.AI
                 if (!_ready) return null;
                 if (EquippedWeapon is BowSO equipped) return equipped;
                 for (int i = 0; i < _inventory.Count; i++)
-                    if (_inventory.Items[i].Item is BowSO bow) return bow;
+                    if (_inventory.Items[i].Item is BowSO bow && IsOwnWeapon(bow)) return bow;
                 return null;
             }
+        }
+
+        // The inventory also holds a trader's shop stock (the Storekeeper's bow and Flamberge): an NPC only takes up weapons
+        // of its own loadout (NPCEntity.StartingEquipment), never stock (spec-npc-fighting-tiers). Ammo is not filtered.
+        private bool IsOwnWeapon(WeaponSO weapon)
+        {
+            if (_persistentID == null || _persistentID.Entity is not NPCEntity npc || npc.StartingEquipment == null) return false;
+            IReadOnlyList<EquipableItemSO> loadout = npc.StartingEquipment;
+            for (int i = 0; i < loadout.Count; i++)
+                if (loadout[i] == weapon) return true;
+            return false;
         }
 
         /// <summary>Arrows (the carried bow's ammo item) left in the inventory.</summary>
@@ -323,8 +337,8 @@ namespace Game.AI
             if (!IsDown) AdvanceWeaponChange();
         }
 
-        // Weapon for the requested mode: the carried bow, else the melee weapon (equipped non-bow, or the first in the
-        // inventory; null = fists).
+        // Weapon for the requested mode: the carried bow, else the melee weapon (equipped non-bow, or the first of its own
+        // loadout in the inventory — never shop stock; null = fists).
         private WeaponSO DesiredWeapon()
         {
             if (_rangedRequested)
@@ -335,7 +349,7 @@ namespace Game.AI
             WeaponSO equipped = EquippedWeapon;
             if (equipped != null && equipped is not BowSO) return equipped;
             for (int i = 0; i < _inventory.Count; i++)
-                if (_inventory.Items[i].Item is WeaponSO weapon && weapon is not BowSO) return weapon;
+                if (_inventory.Items[i].Item is WeaponSO weapon && weapon is not BowSO && IsOwnWeapon(weapon)) return weapon;
             return null;
         }
 

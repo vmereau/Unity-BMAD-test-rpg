@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | Company worker (indentured, like the rest of the camp); works under Aldric Sorn (Cook) |
 | **Location** | The canteen cookhouse, Alderath Camp worker area (fireplace, kitchen garden) |
 | **Age** | Early twenties |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2; passive (`DetectionRange` 0), never fights today — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

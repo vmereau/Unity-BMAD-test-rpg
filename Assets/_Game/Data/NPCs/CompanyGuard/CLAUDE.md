@@ -17,6 +17,7 @@
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | Each side of the arrival gate, all day |
 | **Age** | Twenties to forties |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 (both arrival guards) — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

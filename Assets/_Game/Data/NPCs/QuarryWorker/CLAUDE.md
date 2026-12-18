@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | None (indentured worker, `Faction_Neutral`) |
 | **Location** | Stone Quarry floor by day (area-002), tent camp at night |
 | **Age** | Mid-40s, looks older |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2; passive (`DetectionRange` 0), never fights today — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

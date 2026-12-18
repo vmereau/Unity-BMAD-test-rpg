@@ -17,6 +17,7 @@
 | **Faction / Affiliation** | The Company (`Faction_Company`); secretly on the gang's payroll |
 | **Location** | Wilderness gate 21–06 (Harl holds it 14–21); sleeps by day in a garrison barracks bed |
 | **Age** | Late 20s |
+| **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

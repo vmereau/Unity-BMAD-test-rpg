@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | The Company (hired smith) |
 | **Location** | Timberworks forge, Company side, Alderath Camp |
 | **Age** | Mid-50s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

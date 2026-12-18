@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | Unaffiliated |
 | **Location** | Player's Zone, by the campfire |
 | **Age** | Late 30s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2; passive (`DetectionRange` 0), never fights today — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

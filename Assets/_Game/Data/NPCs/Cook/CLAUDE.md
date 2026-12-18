@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | Unaffiliated (covert contacts among merchants and criminals) |
 | **Location** | The canteen, Alderath Camp worker area |
 | **Age** | Late 40s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

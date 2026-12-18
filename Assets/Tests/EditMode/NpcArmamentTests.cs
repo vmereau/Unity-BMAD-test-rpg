@@ -257,5 +257,58 @@ namespace Tests.EditMode
             Assert.AreSame(shield, _equipment.EquippedShield);
             Assert.AreEqual(0, _inventory.Count);
         }
+
+        // --- spec-npc-fighting-tiers: shop stock (same inventory) is never taken up as a weapon; the own loadout is ---
+
+        private void OwnLoadout(params EquipableItemSO[] items)
+        {
+            var npc = Create<NPCEntity>("Npc");
+            Set(npc, "_startingEquipment", new List<EquipableItemSO>(items));
+            var pid = _go.AddComponent<Game.World.PersistentID>();
+            Set(pid, "entityType", npc);
+            Set(_armament, "_persistentID", pid);
+        }
+
+        private BowSO Bow(string name)
+        {
+            var bow = Create<BowSO>(name);
+            bow.itemName = name;
+            return bow;
+        }
+
+        [Test]
+        public void CarriedBow_StockBowInInventory_IsIgnored()
+        {
+            OwnLoadout();
+            _inventory.AddItem(Bow("StockBow"));
+            Assert.IsNull(_armament.CarriedBow);
+        }
+
+        [Test]
+        public void CarriedBow_LoadoutBowInInventory_IsCarried()
+        {
+            BowSO bow = Bow("Bow");
+            OwnLoadout(bow);
+            _inventory.AddItem(bow);
+            Assert.AreSame(bow, _armament.CarriedBow);
+        }
+
+        [Test]
+        public void OnWokeUp_WeaponLooted_NeverTakesStockWeapon()
+        {
+            SwordSO sword = Sword();
+            SwordSO stock = Sword();
+            OwnLoadout(sword);
+            GiveAndEquip(sword);
+            _inventory.AddItem(stock);
+            _armament.OnDowned();
+            for (int i = 0; i < _inventory.Count; i++) // the player loots its own sword only
+                if (_inventory.Items[i].Item == sword) { _inventory.RemoveItem(i); break; }
+
+            _armament.OnWokeUp();
+
+            Assert.IsNull(_equipment.GetEquipped(EquipmentSlot.Weapon), "the stock sword stays stock");
+            Assert.AreEqual(1, _inventory.CountOf(stock));
+        }
     }
 }

@@ -14,6 +14,7 @@
 | **Faction / Affiliation** | The Company |
 | **Location** | Company yard, at his table east of the Company store (he doesn't work inside it yet) |
 | **Age** | Mid-40s |
+| **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
 ---
 

@@ -56,7 +56,7 @@ MonoBehaviour:
   _attackStanceDamage: 15
   _attackCanKnockDown: 0
   _animatorOverride: {fileID: 0}
-  _combatStyle: {fileID: 0}
+  _combatStyle: {fileID: 11400000, guid: 242c375295204694ead673fa4d4631ad, type: 2}
   dayState: 1
   nightState: 2
   prefab: {fileID: 0}
