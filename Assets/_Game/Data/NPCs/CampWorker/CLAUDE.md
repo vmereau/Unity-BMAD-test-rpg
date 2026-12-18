@@ -12,8 +12,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Quarryman, Woodcutter, Field Hand (nameless) |
-| **Profession** | Camp workers: one at the quarry, one at the timber camp, one on the field strips |
+| **Name** | Worker (nameless; every generic Company worker shares it, playtest 2026-12-18 note 7) |
+| **Profession** | Camp workers: one at the quarry, one at the timber camp, one on the field strips (asset keys `Quarry` / `Timber` / `Field`) |
 | **Faction / Affiliation** | Neutral (no faction of their own) |
 | **Location** | Work site 06–19, round the fight pit's crowd fire 19–23, asleep 23–06 |
 | **Age** | Twenties to forties |

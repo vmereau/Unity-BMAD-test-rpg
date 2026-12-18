@@ -66,9 +66,11 @@ Root at world (52.5, 0, 24), no turn: y is the world's. 31 pieces under `Ring/Pi
   spot `Spot_Arena_Wait`), Silas at the betting table / outside the gateway, Ebb at the fighters' corner
   (`Scripts/World/Arena/CLAUDE.md`). Jean, the Arena Fighter and trainer, stands in front of `FightersBench` by day
   (`Spot_Jean_Bench`) and by `CrowdFire` at night (`Spot_Jean_Night`). Gorm waits at the fighters' corner (`Spot_Gorm_FightersCorner`) and Cassius by the betting table
-  (`Spot_Cassius_Pit`) 19–23 (spec-arena-fights-6-full-ladder). No bets yet.
+  19–23 (spec-arena-fights-6-full-ladder). Since playtest 2026-12-18: Silas spends the day by `CrowdFire` (`Spot_Silas_Fire`) and
+  Cassius the evening on the boss's box above the pit (`Spot_Cassius_Stand`, 45.3, 3.3, 26.4). No bets yet.
 - The crowd (spec-arena-fights-7-crowd) stands at `Arena/CrowdSpots/Spot_Crowd_1..7` on the rim, facing the ring centre,
-  one per spectator of `ArenaCrowd_Area1` in order: 1–4 on the east bank (56.8, 31.4) → (62.0, 25.7), 5–7 on the west bank
+  one per spectator of `ArenaCrowd_Area1` in order: 1–3 on the east bank (56.8, 31.4) → (61.4, 27.3), 4 (Cassius) on the boss's box
+  where he spends his evenings, 5–7 on the west bank
   north of the boss stand (46–47.7, 27.8–31.3). Each is on the NavMesh, reachable from the gateway and sees the ring centre
   at head height over the lining. Moving the lining or the props means checking that again; the evening spots of the
   three camp workers are round `CrowdFire` (`NpcRoutineSpots/Spot_CampWorker_<Key>_Evening`).
