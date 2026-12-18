@@ -2749,3 +2749,22 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   `KickReady` time the 3 s `kickCooldown` on `Time.time`, against the attack-pipeline rule (hit-stop clock). Under a
   hit-stop or `ParrySlowMotion` the cooldown drifts by the frozen time (≤ 0.2 s per freeze). Move it to a hit-stop-aware
   clock (`HitStopBody.LocalTime` on the NPC) if kicks ever feel off-beat.
+
+## Deferred from: spec-arena-fights-4-one-fight (2026-12-18 scope split)
+
+- **Camp work hours to 19:00, bedtime 23:00** (SPEC-arena-fights → Decisions → Work hours). Every StartingTown worker and
+  civilian routine: work blocks end at 19, a 19–23 evening block at a place of their own, Sleep blocks start at 23. Guards and
+  toll collectors keep their shifts. Must ship before story 7 (the crowd needs a free evening).
+
+## Deferred from: code review of spec-arena-fights-4-one-fight (2026-12-18)
+
+- **Fee lost with no feedback on a failed sign-up** (`ArenaMatch.SignUp`): the choice's `goldCost` is paid before the
+  signal, so a fighter not loaded, an invalid arena or a sign-up picked after 23:00 keeps the 10 gold and only logs. The
+  data gates make these rare (topic hidden when he is dead, window gate). A refund needs the fee known by the arena.
+- **A third party decides the result** (`ArenaMatch.TickFighting`): any knockout of the fighter is a win and any knockout
+  of the player while he fights is a loss, whoever dealt it. Only matters with a hostile inside the pit; credit the player
+  (`WasHitThisFrameBy` / KillCredit) when a later rung brings company.
+- **A fighter with no `NpcRoutine` keeps the wait spot for good** (`SetRoutineTarget` is never undone without a routine):
+  every rung so far has a routine; refuse such a fighter or restore the target when one is added.
+- **Knocked out before the challenge holds the save block** until 23:00 (the sign-up survives an ordinary brawl, and he
+  can be challenged again once up). Consider releasing (fee lost) when the fighter goes down while signed up.

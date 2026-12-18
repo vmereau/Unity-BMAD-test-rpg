@@ -136,6 +136,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 | Factions | `Scripts/Factions/CLAUDE.md` | Player faction standing core: `PlayerFactionState` (standings, memberships, ranks, save), `FactionCatalogSO` pair relations, fact-driven switches, ranks / lore data, all-or-nothing faction act lists (dialogue choices, rewards), join-chain closing |
 | Inventory | `Scripts/Inventory/CLAUDE.md` | Inventory, equipment, action bar, pickups |
 | World | `Scripts/World/CLAUDE.md` (+ `INTERACTION.md`, `DIALOGUE_SYSTEM.md`, `FACT_OBJECTS.md`) | Interaction, dialogue, containers, doors/locks, `PersistentID` / `SaveableObject`; topic files: interaction / theft / trespass / doors / beds, dialogue flow, fact- and clock-driven world objects |
+| Arena | `Scripts/World/Arena/CLAUDE.md` | `ArenaMatch` (sign-up → challenge → solo fist fight → end, save blocked meanwhile), `ArenaRules`, `ArenaFightSO` rungs, `BareHandedFact` |
 | Story sequences | `Scripts/World/Story/CLAUDE.md` | `ArrivalSequence` (event-001); story sequences may drive components directly |
 | Crafting | `Scripts/Crafting/CLAUDE.md` | `RecipeSO`, `CookingStation` → `CookingSystem`, `CookingRules`, smithing |
 | Crafting UI | `Scripts/UI/Crafting/CLAUDE.md` | `CookingUI` (cooking / smithing screen), recipe card, craft count |

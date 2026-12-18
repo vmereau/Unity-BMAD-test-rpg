@@ -45,6 +45,9 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
 
 ## Known limits
 
+- The shed's west bed (17.2, 10.9) is Ebb's NPC bed: its `NpcApproach` (north side, on the NavMesh) and `NpcSleepAnchor`
+  are scene children added by hand (spec-arena-fights-4-one-fight), copied from `KetchBed`. A rerun of the place command
+  that replaces the beds drops them: add them again.
 - `Hut15_Canvas` and `Hut14_Bark` stand at their huts' world poses from the script: they don't follow a moved hut.
 - The twin hut's east room opens north, onto the lane: the long hut stands before its south wall.
 - The gateway's clear way is about 2.2 m: `Flag_3`'s pole and the log crate stand in its south part.

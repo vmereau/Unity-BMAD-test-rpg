@@ -97,6 +97,18 @@ On a new game, the player goes to the pit at dusk, pays the organiser, is turned
 
 ## Open Questions
 
-- **Amounts:** fee and bonus for each of the four fights. Rewards are mostly money for now.
-- **Names** for the organiser, the four fighters and the champion?
-- **Work hours:** NPC days end at 21:00 today, before a 19:00 start. Do the fighters, the organiser and the spectators keep work hours, or end them early?
+- **Amounts:** fee and bonus for fights 2, 3 and the champion. Rewards are mostly money for now.
+- **Names** for fighters 2, 3 and the champion?
+
+## Decisions
+
+- **Work hours (user, 2026-12-18):** the camp's working day ends at 19:00 and its bedtime moves from 21:00 to 23:00, so
+  19:00–23:00 is a free evening. Workers and civilians only: guards and toll collectors keep their watch shifts. Story 4
+  applies it to its own cast (organiser, first fighter); the rest of the camp moves in a separate spec, before story 7.
+- **Fight 1 (user, 2026-12-18):** fee 10, bonus 15 (a win returns 25).
+- **Names (user, 2026-12-18):** the organiser is **Silas**, the first fighter (the worker who needs the money) **Ebb**, a
+  new NPC.
+- **Armor (user, 2026-12-18):** "no armor" means nothing in the Armor or Helmet slot, work clothes included; rings and
+  the necklace are allowed. "No weapon" means nothing in the Weapon or Offhand slot (bow, shield, torch).
+- **Payout (user, 2026-12-18):** the purse (fee + bonus) is paid by the organiser after the win, through a one-shot
+  topic and a player reward, not by the fight itself.

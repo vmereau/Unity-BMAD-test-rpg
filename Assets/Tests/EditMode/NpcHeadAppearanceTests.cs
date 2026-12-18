@@ -33,6 +33,8 @@ public class NpcHeadAppearanceTests
         ("QuarryOverseer/NPC_QuarryOverseer", "BanditTalking"), ("TimberBoss/NPC_TimberBoss", "GuardRightTalking"),
         ("SandboxMark/NPC_SandboxMark", "BlacksmithTalking"), ("SandboxMerchant/NPC_SandboxMerchant", "BlacksmithTalking"),
         ("SandboxTrainer/NPC_SandboxTrainer", "BlacksmithTalking"),
+        // spec-arena-fights-4-one-fight: the arena's first fighter and organiser borrow a head.
+        ("Ebb/NPC_Ebb", "BanditTalking"), ("Silas/NPC_Silas", "StorekeeperTalking"),
     };
 
     private GameObject _root;

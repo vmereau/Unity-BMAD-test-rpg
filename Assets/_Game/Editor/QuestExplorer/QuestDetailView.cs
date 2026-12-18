@@ -866,6 +866,7 @@ namespace Game.Editor.QuestExplorer
             MealEatenFact => "Meal Eaten",
             CraftedFact => "Crafted",
             NpcLacksItemFact => "NPC Lacks Item",
+            BareHandedFact => "Bare Handed",
             FactionMemberFact => "Faction Member",
             FactionRankFact => "Faction Rank",
             FactionStandingFact => "Faction Standing",

@@ -1,0 +1,66 @@
+# CLAUDE.md — Assets/_Game/Data/NPCs/Silas
+
+> Loaded when Claude accesses this NPC's data. Character sheet for Silas — read it before writing any dialogue, memory or behaviour for this NPC.
+
+---
+
+## Core Identity
+
+| Field | Value |
+|-------|-------|
+| **Name** | Silas |
+| **Nickname / Known As** | Silas, the tally-man |
+| **Profession** | The gang's arena organiser: takes the fees, pays the purses, keeps the book |
+| **Faction / Affiliation** | The gang (`Faction_Gang`); answers to the Kingpin |
+| **Location** | The fight pit: betting table by day, outside the gateway 19–23 (StartingTown) |
+| **Age** | 40s |
+| **Fighting tier** | Trained (`CombatStyle_Trained`, combo max 3) |
+
+---
+
+## Personality
+
+| Field | Value |
+|-------|-------|
+| **Alignment** | Loyal to coin and the Kingpin, to no one else |
+| **Traits** | Shrewd, smooth, cold, patient |
+| **Fears / Flaws** | Losing the Kingpin's trust; underestimates men he thinks are poor |
+| **Desires / Goals** | A full book and a pit that never stops paying |
+
+---
+
+## Speech Style
+
+| Field | Value |
+|-------|-------|
+| **Tone** | Polite on the surface, a threat underneath |
+| **Vocabulary** | Counting-house words: the book, the box, what's owed, the purse |
+| **Quirks** | Calls everyone "friend"; never raises his voice |
+| **Taboo Topics** | The Kingpin's business beyond the pit |
+
+**Sample line:**
+> Ten in the box, friend. The pit doesn't open its mouth for free.
+
+---
+
+## Background
+
+Silas kept accounts for a merchant house until a ledger went missing with him. The Kingpin found a use for a man who
+can count and keep quiet, and gave him the pit. He takes every fee, pays every purse to the copper, and remembers every
+man who owes.
+
+## Dialogue Writing Rules (NPC-specific)
+
+- Never threatens openly; the threat is in what he leaves unsaid.
+- Only men live in the camp: no wife, daughter or mother there (SPEC constraint).
+
+---
+
+## Asset Reference
+
+| Asset | Path |
+|-------|------|
+| Scene | StartingTown `NPCs/Gang/Silas`; routine 06–19 Stand `Spot_Silas_BettingTable`, 19–23 Stand `Spot_Silas_Gateway`, 23–06 Stand `Spot_Silas_Night` by the gang's quarters (no free gang bed) (see `Scripts/AI/NPC/CLAUDE.md` → routine cast) |
+| Arena | Sign-up topic (fee = its choice `goldCost`, signal `Signal_Arena_SignUp_<Fighter>`), purse topic per fight (`PlayerReward_Arena_Purse_<Fighter>`) — `Scripts/World/Arena/CLAUDE.md` |
+| Head | Borrows `HeadAppearance_StorekeeperTalking` until a face of his own |
+| Voice | Pool voice `Voice_Male1_Wyatt`, temporary |

@@ -34,6 +34,8 @@ public class NpcFightingTierTests
         ("CompanyGuard/NPC_CompanyGuard_ArrivalRight", "Trained", 3),
         ("GangDoorman/NPC_GangDoorman", "Trained", 3), ("StashOwner/NPC_StashOwner", "Trained", 3),
         ("LeadHunter/NPC_LeadHunter", "Trained", 3), ("Bandit/NPC_Bandit", "Trained", 3),
+        // spec-arena-fights-4-one-fight: rung 1 of the arena and the gang's organiser.
+        ("Ebb/NPC_Ebb", "Untrained", 2), ("Silas/NPC_Silas", "Trained", 3),
         ("Warden/NPC_Warden", "Expert", 4),
     };
 

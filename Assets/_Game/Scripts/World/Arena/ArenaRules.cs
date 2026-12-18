@@ -1,0 +1,65 @@
+namespace Game.World
+{
+    /// <summary>How an arena fight ended (or not yet).</summary>
+    public enum ArenaEnding
+    {
+        Ongoing,
+        /// <summary>The fighter was knocked out: the won fact is set, the purse is owed.</summary>
+        Win,
+        /// <summary>The player was knocked out by the fighter: the fee is lost, the fighter robs him as usual.</summary>
+        Loss,
+        /// <summary>The player drew a weapon or left the ring: the fight stops at once, the fee is lost.</summary>
+        Forfeit,
+        /// <summary>The fight broke off another way (the fighter dead or disengaged): the fee is lost.</summary>
+        BrokenOff
+    }
+
+    /// <summary>Pure rules of <see cref="ArenaMatch"/> (spec-arena-fights-4-one-fight). Tested by <c>ArenaRulesTests</c>.</summary>
+    public static class ArenaRules
+    {
+        /// <summary>Index of the first fight not won yet, or -1 when every fight is won (or there is none).</summary>
+        public static int NextFight(bool[] won)
+        {
+            if (won == null) return -1;
+            for (int i = 0; i < won.Length; i++)
+                if (!won[i]) return i;
+            return -1;
+        }
+
+        /// <summary>
+        /// A running fight. A dead fighter breaks it off (the knockout comes first, so a stomp lands after the win); then the
+        /// fighter down is a win, the player down (in this fight) a loss, a forfeit, and the fighter no longer fighting the
+        /// player breaks it off.
+        /// </summary>
+        public static ArenaEnding Evaluate(bool fighterDead, bool fighterUnconscious, bool playerKnockedOutByFighter,
+            bool forfeit, bool fighterFightingPlayer)
+        {
+            if (fighterDead) return ArenaEnding.BrokenOff;
+            if (fighterUnconscious) return ArenaEnding.Win;
+            if (playerKnockedOutByFighter) return ArenaEnding.Loss;
+            if (forfeit) return ArenaEnding.Forfeit;
+            return fighterFightingPlayer ? ArenaEnding.Ongoing : ArenaEnding.BrokenOff;
+        }
+
+        /// <summary>
+        /// A forfeit: the player stands outside the ring, has a weapon drawn (fists drawn are the fight; a sheathed weapon
+        /// isn't), or put on armor, a helmet or an offhand item (shield, torch) after the challenge, which checked he was bare-handed.
+        /// </summary>
+        public static bool IsForfeit(bool outOfRing, bool drawn, bool weaponEquipped, bool armorOrOffhandOn) =>
+            outOfRing || (drawn && weaponEquipped) || armorOrOffhandOn;
+
+        /// <summary>
+        /// Outside the ring: farther than <paramref name="radius"/> from the centre on the ground plane, or standing higher
+        /// than <paramref name="maxHeight"/> above it (on the lining or climbing out). The height counts only while
+        /// <paramref name="grounded"/>: a jump inside the ring goes higher than the lining. The limit is a rule, never a collider.
+        /// </summary>
+        public static bool IsOutOfRing(float flatDistance, float heightAboveCentre, bool grounded, float radius, float maxHeight) =>
+            flatDistance > radius || (grounded && heightAboveCentre > maxHeight);
+
+        /// <summary>
+        /// The accepted challenge turns into the fight once the dialogue is closed and the player is inside the ring: the
+        /// fighter waits there, and a challenge made outside starts when the player walks in (never an instant forfeit).
+        /// </summary>
+        public static bool CanStart(bool dialogueClosed, bool playerInRing) => dialogueClosed && playerInRing;
+    }
+}

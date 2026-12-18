@@ -1,0 +1,74 @@
+using Game.Core;
+using Game.World;
+using NUnit.Framework;
+
+namespace Tests.EditMode
+{
+    /// <summary>
+    /// spec-arena-fights-4-one-fight: the pure rules of <see cref="ArenaMatch"/> (next fight, how a running fight ends,
+    /// forfeit, the ring limit) and of <see cref="BareHandedFact"/> (no armor or helmet, nothing in the weapon or offhand slot).
+    /// </summary>
+    public class ArenaRulesTests
+    {
+        [Test]
+        public void NextFight_FirstNotWon_ElseNone()
+        {
+            Assert.AreEqual(0, ArenaRules.NextFight(new[] { false, false, false }));
+            Assert.AreEqual(1, ArenaRules.NextFight(new[] { true, false, false }));
+            Assert.AreEqual(2, ArenaRules.NextFight(new[] { true, true, false }));
+            Assert.AreEqual(-1, ArenaRules.NextFight(new[] { true, true, true }));
+            Assert.AreEqual(-1, ArenaRules.NextFight(new bool[0]));
+            Assert.AreEqual(-1, ArenaRules.NextFight(null));
+        }
+
+        [Test]
+        public void Evaluate_Order_DeadThenKnockoutThenLossThenForfeitThenDisengage()
+        {
+            // A dead fighter breaks the fight off even when it is also down (the stomp after the knockout: the win came first).
+            Assert.AreEqual(ArenaEnding.BrokenOff, ArenaRules.Evaluate(true, true, false, false, true));
+            Assert.AreEqual(ArenaEnding.Win, ArenaRules.Evaluate(false, true, true, true, false));
+            Assert.AreEqual(ArenaEnding.Loss, ArenaRules.Evaluate(false, false, true, true, true));
+            Assert.AreEqual(ArenaEnding.Forfeit, ArenaRules.Evaluate(false, false, false, true, true));
+            Assert.AreEqual(ArenaEnding.BrokenOff, ArenaRules.Evaluate(false, false, false, false, false));
+            Assert.AreEqual(ArenaEnding.Ongoing, ArenaRules.Evaluate(false, false, false, false, true));
+        }
+
+        [Test]
+        public void IsForfeit_OutOfRing_DrawnWithWeapon_OrGearPutOn()
+        {
+            Assert.IsTrue(ArenaRules.IsForfeit(true, false, false, false));
+            Assert.IsTrue(ArenaRules.IsForfeit(false, true, true, false));
+            Assert.IsTrue(ArenaRules.IsForfeit(false, false, false, true), "armor, helmet, shield or torch put on mid-fight");
+            Assert.IsFalse(ArenaRules.IsForfeit(false, true, false, false), "fists drawn are the fight");
+            Assert.IsFalse(ArenaRules.IsForfeit(false, false, true, false), "a sheathed weapon is no forfeit");
+            Assert.IsFalse(ArenaRules.IsForfeit(false, false, false, false));
+        }
+
+        [Test]
+        public void IsOutOfRing_TooFar_OrStandingTooHigh_NotJumping()
+        {
+            Assert.IsFalse(ArenaRules.IsOutOfRing(6.9f, 0.5f, true, 7f, 0.9f));
+            Assert.IsTrue(ArenaRules.IsOutOfRing(7.1f, 0f, true, 7f, 0.9f));
+            Assert.IsTrue(ArenaRules.IsOutOfRing(7.1f, 0f, false, 7f, 0.9f), "jumping out still leaves the ring");
+            Assert.IsTrue(ArenaRules.IsOutOfRing(2f, 1.2f, true, 7f, 0.9f), "standing on the lining");
+            Assert.IsFalse(ArenaRules.IsOutOfRing(2f, 1.27f, false, 7f, 0.9f), "a jump inside the ring");
+            Assert.IsFalse(ArenaRules.IsOutOfRing(7f, 0.9f, true, 7f, 0.9f), "the limit itself is inside");
+        }
+
+        [Test]
+        public void CanStart_OnlyWithDialogueClosed_AndPlayerInRing()
+        {
+            Assert.IsTrue(ArenaRules.CanStart(true, true));
+            Assert.IsFalse(ArenaRules.CanStart(false, true), "dialogue still open");
+            Assert.IsFalse(ArenaRules.CanStart(true, false), "challenged outside: waits for him to walk in");
+        }
+
+        [Test]
+        public void BareHanded_NoArmorNoWeapon()
+        {
+            Assert.IsTrue(BareHandedRules.IsTrue(false, false));
+            Assert.IsFalse(BareHandedRules.IsTrue(true, false), "armor or helmet, work clothes too");
+            Assert.IsFalse(BareHandedRules.IsTrue(false, true), "weapon or offhand (bow, shield, torch)");
+        }
+    }
+}

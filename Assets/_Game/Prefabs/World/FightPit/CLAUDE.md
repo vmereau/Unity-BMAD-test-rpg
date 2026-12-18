@@ -62,4 +62,6 @@ Root at world (52.5, 0, 24), no turn: y is the world's. 31 pieces under `Ring/Pi
   invisible walls in the game). Everyone who climbs in lands inside `RA_BossCompound`, so trespass still works there.
 - A stone under the foot of the boss stand's north post (45.7, 26.8) is part of `Lining_W`: the dig took the bank
   from under that post. Moving the lining bares it.
-- No Arena Fighter, NPC spot, bet or fight yet: the place is scenery.
+- Arena fights run here since spec-arena-fights-4-one-fight: `Area1_Blockout/FightPit/Arena` (`ArenaMatch`, ring centre, wait
+  spot `Spot_Arena_Wait`), Silas at the betting table / outside the gateway, Ebb at the fighters' corner
+  (`Scripts/World/Arena/CLAUDE.md`). No bets, crowd or Arena Fighter yet.

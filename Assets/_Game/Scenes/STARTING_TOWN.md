@@ -188,7 +188,8 @@ The camp's east side is open.
   freely. `FightPit/Ring` is the generated pit in 31 movable pieces (`Prefabs/World/FightPit/CLAUDE.md`), with the lakeside's
   fire, lean-to and betting table, the washing place and the lookout; seven old rocks (`Rock_04..08`) stay under it. The
   user's own props go under `Camp/FightPit`. The crest is highest towards `fort-tower` and the gap faces
-  north. The tower looks down into the bowl, so from a top eye at y 26.6 the bank alone hides only the near half of the
+  north. Arena fights: `FightPit/Arena` (`ArenaMatch`, at the ring centre (52.5, −0.83, 24), ring radius 7 as a rule, wait spot
+  2.5 m south of the centre); `Scripts/World/Arena/CLAUDE.md`. The tower looks down into the bowl, so from a top eye at y 26.6 the bank alone hides only the near half of the
   floor.
 - **GangHouse** (`spec-area-1-gang-river-house`) is an instance of the generated
   `Prefabs/World/GangHouse/GangHouse.prefab` (contract, pipeline and known limits: that folder's `CLAUDE.md`; look:

@@ -46,7 +46,8 @@
   brain in the static `EntityBrain._active` list (OnEnable / OnDisable, reset on `SubsystemRegistration`) with
   `IsFighting(player)` that it **can fight**: live, conscious, not its own / an allied faction, faction-hostile (one-way
   `IsHostileTo`, same rule as the melee filter) or a knockout pair, and **not Friendly** to the player (friendlies never
-  join against a friendly). Range = `min(friendlyAssistRange, 0.9 × DisengageRange)` — at 12 / 12 it would engage and
+  join against a friendly), and **not in a solo fight** with the player (`IsSoloFight`: the arena, a scripted brawl — no one joins on
+  either side; `TryDefendMember` skips them the same way). Range = `min(friendlyAssistRange, 0.9 × DisengageRange)` — at 12 / 12 it would engage and
   drop the fight at once, then re-assist every scan. Faction-hostile → plain engage; knockout pair → aggro target
   (brawl). `friendlyAssistBarks` once per cooldown, perception reset.
 - **Friendly grace:** `HandleHealthChanged`, before the passive early return: the player hits a Friendly NPC **not in

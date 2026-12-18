@@ -1,0 +1,74 @@
+# NPC 025 — Silas
+
+> id: npc-025
+> type: npc
+> name: Silas
+> status: draft
+> location: area-001 — fight pit betting table (06–19), outside the pit's gateway (19–23)
+> faction: the gang (`Faction_Gang`), answers to the Kingpin
+> role: arena organiser (spec-arena-fights): sign-up, fees, purses
+> personality: shrewd, smooth, cold
+> unity-asset: Assets/_Game/Data/NPCs/Silas/
+> quests-given: arena ladder (story 6)
+> quests-involved: arena fights
+> events: (TBD)
+> knows-of: every fighter's record and debts; the Kingpin's book
+
+---
+
+## Identity
+
+Silas kept accounts for a merchant house until a ledger went missing with him. The Kingpin found a use for a man who can
+count and keep quiet, and gave him the pit.
+
+---
+
+## Role in Area
+
+Between 19:00 and 23:00 he stands at the pit's gateway and signs the player up for the next fight on the ladder for a fee.
+After a win he pays the purse (the fee back plus a bonus). While the gang shuns the player he refuses him.
+
+---
+
+## Personality
+
+**Tone:** polite on the surface, a threat underneath
+**Vocabulary:** counting-house words: the book, the box, the purse
+**Quirks:** calls everyone "friend"; never raises his voice
+**Taboo topics:** the Kingpin's business beyond the pit
+**Sample line:** "Ten in the box, friend. The pit doesn't open its mouth for free."
+
+---
+
+## Relationships
+
+| NPC | Relationship |
+|-----|-------------|
+| The Kingpin | His master; Silas keeps his book |
+| Ebb | A fighter on his ladder who owes the gang |
+
+---
+
+## State Changes
+
+| Condition | Change |
+|-----------|--------|
+| 19:00–23:00 | Sign-up topic offered |
+| Player won a fight | Purse topic, once |
+| Gang shuns the player | Brush-off |
+
+---
+
+## Dialogue Topics (to be written)
+
+| Topic ID | Trigger | Summary |
+|----------|---------|---------|
+| Greeting | always | Who he is and what the pit is |
+| SignUp | 19–23, next fight open | Fee for the next man |
+| Purse_Ebb | won against Ebb | Pays 25 |
+
+---
+
+## Open Threads
+
+- A face and a voice of his own

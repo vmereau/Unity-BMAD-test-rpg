@@ -2319,8 +2319,8 @@ namespace Game.AI
             return true;
         }
 
-        // Friendly, non-passive and free: join against the closest live opponent of the player it can fight, within
-        // friendlyAssistRange (capped below its own DisengageRange so it doesn't engage and drop out at once). Throttled
+        // Friendly, non-passive and free: join against the closest live opponent of the player it can fight (never one in a
+        // solo fight with the player — arena, scripted beats), within friendlyAssistRange (capped below its own DisengageRange so it doesn't engage and drop out at once). Throttled
         // like the target scan. A non-hostile opponent is fought as a brawl (aggro target).
         private bool TryAssistPlayer()
         {
@@ -2449,6 +2449,7 @@ namespace Game.AI
             {
                 EntityBrain brain = _active[i];
                 if (brain == null || brain == this || !brain.IsFighting(player)) continue;
+                if (IsSoloFight(brain._soloFightTarget, player)) continue; // scripted fight (arena), closed to the player's friends too
                 FactionMember member = brain._selfFactionMember;
                 if (!IsLive(member) || member.Damageable.IsUnconscious || member.Faction == null) continue;
                 if (member.Faction == own || own.IsAlliedWith(member.Faction) || member.Faction.IsAlliedWith(own)) continue;

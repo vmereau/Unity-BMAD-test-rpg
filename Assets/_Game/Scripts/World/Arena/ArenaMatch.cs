@@ -1,0 +1,265 @@
+using Game.AI;
+using Game.Core;
+using Game.Inventory;
+using Game.Player;
+using UnityEngine;
+
+namespace Game.World
+{
+    /// <summary>
+    /// Runs the arena's fights at the fight pit (spec-arena-fights-4-one-fight, fight-rules.md). The next fight is the
+    /// first of <c>_fights</c> not won yet. The dialogue does the asking (memories on <c>_signedUpFact</c>, the hour
+    /// window and <see cref="BareHandedFact"/>); this component reacts to the choice signals:
+    /// sign-up (fee already paid) → saving blocked, the fighter's routine suspended, he walks to <c>_waitSpot</c>;
+    /// challenge → once the dialogue closes, a solo fist brawl. Endings: fighter knocked out = win (won fact; the
+    /// organiser pays the purse later), player knocked out by him = loss (he robs him through the normal knockout
+    /// looting), player out of the ring or drawing with a weapon equipped = forfeit (the fight stops at once), the window
+    /// closing before the fight = sign-up dropped. Every ending, and <c>OnDisable</c>, releases the save block, the
+    /// signed-up fact and the routine. Runtime state is not saved: saving is blocked whenever it is not Idle.
+    /// </summary>
+    public class ArenaMatch : MonoBehaviour
+    {
+        private const string TAG = "[Arena]";
+
+        private enum Phase { Idle, SignedUp, Challenged, Fighting }
+
+        [Tooltip("The ladder, in order. The next fight is the first whose won fact is unset.")]
+        [SerializeField] private ArenaFightSO[] _fights = System.Array.Empty<ArenaFightSO>();
+        [Tooltip("Sign-up hours (19–23). A sign-up whose fight hasn't started is dropped when it ends. Null = no closing.")]
+        [SerializeField] private HourWindowFact _window;
+        [Tooltip("True from the sign-up to the end of the fight. Read by the organiser's and the fighter's memories.")]
+        [SerializeField] private WorldFact _signedUpFact;
+        [Tooltip("Centre of the ring floor. Null = this transform.")]
+        [SerializeField] private Transform _ringCentre;
+        [Tooltip("Flat distance from the centre beyond which the player has left the ring (forfeit).")]
+        [SerializeField, Min(1f)] private float _ringRadius = 6f;
+        [Tooltip("Height above the centre beyond which the player is on the lining or climbing out (forfeit).")]
+        [SerializeField, Min(0.1f)] private float _maxHeight = 0.9f;
+        [Tooltip("Where the fighter waits in the ring for the player's challenge.")]
+        [SerializeField] private Transform _waitSpot;
+        [Tooltip("Listened to: the sign-up and challenge choices (OnDialogueSignal).")]
+        [SerializeField] private GameEventSO_DialogueSignal _onDialogueSignal;
+
+        private Phase _phase = Phase.Idle;
+        private ArenaFightSO _fight;
+        private EntityBrain _fighter;
+        private EntityHealth _fighterHealth;
+        private NpcRoutine _fighterRoutine;
+        private bool _fighterFoughtPlayerLastFrame;
+        private bool _valid;
+
+        private Transform Centre => _ringCentre != null ? _ringCentre : transform;
+
+        private void Awake()
+        {
+            _valid = _signedUpFact != null && _waitSpot != null && _onDialogueSignal != null && _fights.Length > 0;
+            if (!_valid)
+            {
+                GameLog.Error(TAG, $"{name}: needs fights, a signed-up fact, a wait spot and _onDialogueSignal — arena disabled");
+                return;
+            }
+            foreach (ArenaFightSO fight in _fights)
+            {
+                string problem = fight == null ? "is empty" : fight.Problem();
+                if (problem == null) continue;
+                GameLog.Error(TAG, $"{name}: fight '{(fight != null ? fight.name : "slot")}' {problem} — arena disabled");
+                _valid = false;
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (_valid) _onDialogueSignal.AddListener(HandleDialogueSignal);
+        }
+
+        private void OnDisable()
+        {
+            if (!_valid) return;
+            _onDialogueSignal.RemoveListener(HandleDialogueSignal);
+            if (_phase != Phase.Idle) Release("arena disabled (region unload)", stopFighter: true);
+        }
+
+        private void Update()
+        {
+            if (_phase == Phase.Idle) return;
+            FactionMember player = TargetRegistry.Player;
+            if (player == null || player.Damageable == null || _fighter == null || _fighterHealth == null)
+            {
+                Release("fighter or player gone", stopFighter: true);
+                return;
+            }
+            bool foughtLastFrame = _fighterFoughtPlayerLastFrame;
+            _fighterFoughtPlayerLastFrame = _fighter.IsFighting(player);
+
+            switch (_phase)
+            {
+                case Phase.SignedUp:   TickSignedUp(); break;
+                case Phase.Challenged: TickChallenged(player); break;
+                case Phase.Fighting:   TickFighting(player, foughtLastFrame); break;
+            }
+        }
+
+        // --- Phases ---
+
+        private void TickSignedUp()
+        {
+            if (_fighterHealth.IsDead) { Release("fighter died before the fight"); return; }
+            if (WindowClosed()) Release("window closed before the fight — fee lost");
+        }
+
+        // The challenge was picked: start once the dialogue has closed (the brain stops and faces the player meanwhile)
+        // and the player stands in the ring, so a challenge made outside starts when he walks in.
+        private void TickChallenged(FactionMember player)
+        {
+            if (_fighterHealth.IsDead) { Release("fighter died before the fight"); return; }
+            if (WindowClosed()) { Release("window closed before the fight — fee lost"); return; }
+            if (!ArenaRules.CanStart(CursorManager.IsLocked, !IsOutOfRing(player))) return;
+            if (_fighter.StartBrawl(player, useFists: true, solo: true))
+            {
+                _phase = Phase.Fighting;
+                _fighterFoughtPlayerLastFrame = true;
+                GameLog.Info(TAG, $"{_fight.name}: the fight starts");
+                return;
+            }
+            GameLog.Warn(TAG, $"{_fight.name}: {_fighter.name} can't fight now — still signed up, talk to him again");
+            _phase = Phase.SignedUp;
+        }
+
+        private void TickFighting(FactionMember player, bool foughtLastFrame)
+        {
+            // He goes Looting the frame he knocks the player out, so read the previous frame too (as TollGate does).
+            bool fighterInvolved = foughtLastFrame || _fighter.IsFighting(player);
+            ArenaEnding ending = ArenaRules.Evaluate(_fighterHealth.IsDead, _fighterHealth.IsUnconscious,
+                player.Damageable.IsUnconscious && fighterInvolved, IsForfeit(player), _fighter.IsFighting(player));
+            switch (ending)
+            {
+                case ArenaEnding.Ongoing:
+                    return;
+                case ArenaEnding.Win:
+                    if (WorldStateManager.Instance != null) WorldStateManager.Instance.SetWorldEvent(_fight.wonFact, true);
+                    Release("fighter knocked out — won, the purse is owed");
+                    return;
+                case ArenaEnding.Loss:
+                    // No EndBrawl: he may not have switched to looting yet this frame, and he robs the player as usual.
+                    Release("player knocked out — fee lost");
+                    return;
+                case ArenaEnding.Forfeit:
+                    Release("player left the ring, drew a weapon or put gear on — forfeit, fee lost", stopFighter: true);
+                    return;
+                default:
+                    Release("fight broke off — fee lost", stopFighter: true);
+                    return;
+            }
+        }
+
+        // --- Events ---
+
+        private void HandleDialogueSignal(DialogueSignalData data)
+        {
+            if (data.signal == null) return;
+            if (_phase == Phase.Idle)
+            {
+                ArenaFightSO next = NextFight();
+                if (next != null && data.signal == next.signUpSignal) SignUp(next);
+            }
+            else if (_phase == Phase.SignedUp && data.signal == _fight.challengeSignal)
+            {
+                _phase = Phase.Challenged;
+                GameLog.Info(TAG, $"{_fight.name}: challenge accepted — fight once the dialogue closes");
+            }
+        }
+
+        private void SignUp(ArenaFightSO fight)
+        {
+            if (!PersistentID.TryGetActive(fight.fighter, out PersistentID instance) ||
+                !instance.TryGetComponent(out EntityBrain brain) || !instance.TryGetComponent(out EntityHealth health))
+            {
+                GameLog.Warn(TAG, $"{fight.name}: fighter '{fight.fighter.name}' isn't loaded — sign-up ignored (fee lost)");
+                return;
+            }
+            _fight = fight;
+            _fighter = brain;
+            _fighterHealth = health;
+            _fighterRoutine = instance.GetComponent<NpcRoutine>();
+            _fighterFoughtPlayerLastFrame = false;
+            _phase = Phase.SignedUp;
+
+            SaveSystem.BlockSaving(this);
+            if (WorldStateManager.Instance != null) WorldStateManager.Instance.SetWorldEvent(_signedUpFact, true);
+            if (_fighterRoutine != null) _fighterRoutine.Suspend();
+            // Stored while he is busy (down, fighting, talking): he walks in once free.
+            _fighter.SetRoutineTarget(_waitSpot, null, false);
+            GameLog.Info(TAG, $"{fight.name}: signed up — {_fighter.name} walks into the ring");
+        }
+
+        // Every ending and OnDisable. Unblock first: on a region unload the objects below may already be destroyed.
+        // stopFighter: a forfeit or a broken-off fight stops him at once (no-op if he no longer fights the player). Never
+        // on a win (he is down) or a loss (EndBrawl would cancel his knockout looting).
+        private void Release(string reason, bool stopFighter = false)
+        {
+            SaveSystem.UnblockSaving(this);
+            if (WorldStateManager.Instance != null) WorldStateManager.Instance.SetWorldEvent(_signedUpFact, false);
+            FactionMember player = TargetRegistry.Player;
+            if (stopFighter && _phase == Phase.Fighting && _fighter != null && player != null) _fighter.EndBrawl(player);
+            if (_fighterRoutine != null) _fighterRoutine.Resume(false);
+            GameLog.Info(TAG, $"{(_fight != null ? _fight.name : name)}: over — {reason}");
+            _phase = Phase.Idle;
+            _fight = null;
+            _fighter = null;
+            _fighterHealth = null;
+            _fighterRoutine = null;
+        }
+
+        // --- Helpers ---
+
+        private ArenaFightSO NextFight()
+        {
+            WorldStateManager wsm = WorldStateManager.Instance;
+            if (wsm == null) return null;
+            bool[] won = new bool[_fights.Length];
+            for (int i = 0; i < _fights.Length; i++) won[i] = wsm.GetFact(_fights[i].wonFact);
+            int index = ArenaRules.NextFight(won);
+            return index >= 0 ? _fights[index] : null;
+        }
+
+        // The window is judged once the dialogue has closed: game time runs while talking, and the sign-up or the challenge
+        // picked just before 23:00 must not vanish under the open dialogue.
+        private bool WindowClosed() => _window != null && CursorManager.IsLocked && !_window.IsTrueNow();
+
+        private bool IsOutOfRing(FactionMember player)
+        {
+            Vector3 offset = player.Transform.position - Centre.position;
+            float flat = new Vector2(offset.x, offset.z).magnitude;
+            bool grounded = !(player.Transform.TryGetComponent(out PlayerStateManager state) && state.IsAirborne);
+            return ArenaRules.IsOutOfRing(flat, offset.y, grounded, _ringRadius, _maxHeight);
+        }
+
+        private bool IsForfeit(FactionMember player)
+        {
+            bool drawn = player.Transform.TryGetComponent(out PlayerStateManager state) && state.IsInCombat;
+            bool weapon = false, armorOrOffhand = false;
+            if (player.Transform.TryGetComponent(out EquipmentSystem equipment))
+            {
+                BareHandedRules.ReadGear(equipment, out bool armor, out weapon, out bool offhand);
+                armorOrOffhand = armor || offhand;
+            }
+            return ArenaRules.IsForfeit(IsOutOfRing(player), drawn, weapon, armorOrOffhand);
+        }
+
+#if UNITY_EDITOR
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = new Color(1f, 0.6f, 0.1f, 0.8f);
+            Vector3 c = Centre.position;
+            const int segments = 48;
+            for (int i = 0; i < segments; i++)
+            {
+                float a0 = i * Mathf.PI * 2f / segments, a1 = (i + 1) * Mathf.PI * 2f / segments;
+                Gizmos.DrawLine(c + new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)) * _ringRadius,
+                                c + new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1)) * _ringRadius);
+            }
+            Gizmos.DrawLine(c, c + Vector3.up * _maxHeight);
+        }
+#endif
+    }
+}
