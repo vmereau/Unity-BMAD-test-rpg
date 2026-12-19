@@ -73,6 +73,9 @@ Drives NPC dialogue flow (start nodes, choices) using the NPC's memory/graph com
   applied); `CompleteGiveChoice(choice, node, item)` re-checks the item, pays the gold, moves one unit into the NPC's
   `InventorySystem` and runs the shared choice tail (`ApplyChoice`: seen, fact, `extraFacts`, signal, next node; chain end →
   `DialogueUI.RestoreTopics`).
+- `ChoiceOption.closesDialogue` (`EndsConversation` = flag on and no `nextNode`; spec-arena-ready-closes-dialogue): the
+  shared tail runs `NotifyTopicCompleted()` (topic played state) and then `Close()`, on both `SelectChoice` and
+  `CompleteGiveChoice`; `DialogueUI` / `CompleteGiveChoice` only call `RestoreTopics` while `IsOpen` (`DialogueChoiceCloseTests`).
 - `hideWhenMissing` choices are filtered out in `AdvanceToNode` (`HasChoiceGoods`).
 - `ChoiceOption.extraFacts` (spec-dialogue-choice-extra-facts): more `DialogueFact`s the same answer establishes,
   recorded in `ApplyChoice` right after `dialogueFact` (so on `SelectChoice` and `CompleteGiveChoice`, never on a

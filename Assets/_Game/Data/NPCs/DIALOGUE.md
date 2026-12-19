@@ -145,7 +145,8 @@ choices. Each `ChoiceOption` routes to its own sub-chain.
 |-------|------|---------|
 | `text` | `string` | Label on the choice button (player's voice) |
 | `requiredMemory` | `NPCMemoryEntrySO` | If set, choice is hidden unless this memory `IsActive()`. Null = always shown |
-| `nextNode` | `DialogueNode` | Node to advance to when selected. Null = close dialogue |
+| `nextNode` | `DialogueNode` | Node to advance to when selected. Null = the topic ends: back to the NPC's topic list (or the dialogue closes, `closesDialogue`) |
+| `closesDialogue` | `bool` | With no `nextNode`: the dialogue closes once the choice is applied (facts, signal, topic played) instead of returning to the topic list. Ignored (with an `OnValidate` warning) when `nextNode` is set. Use it when the answer hands over to gameplay that waits for the dialogue to close, e.g. the arena fighters' "Ready." |
 | `dialogueFact` | `DialogueFact` | When set, written to `WorldStateManager` when this choice is selected. Use to track which branch the player took. |
 | `extraFacts` | `DialogueFact[]` | More facts the same answer establishes, written with `dialogueFact` (e.g. Brann's "I'll carry it." also sets `DialogueFact_GangDoorman_Smuggling_Named`: accepting the run means knowing Ketch). Empty = none. Quest Explorer lists them as setters of the choice. Not applied on teach choices. |
 | `goldCost` | `int` | Gold the player pays the NPC on pick (coins go into the NPC's `InventorySystem` as `Item_Gold`, lootable back). The row shows " (Ng)" and is disabled + red while unaffordable. 0 = free. Skill teach choices use the same field; stat ones are priced by the training curve (`TEACHING.md`). |

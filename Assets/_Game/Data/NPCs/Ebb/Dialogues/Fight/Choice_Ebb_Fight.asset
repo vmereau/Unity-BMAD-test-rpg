@@ -22,6 +22,7 @@ MonoBehaviour:
   - text: Ready.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
+    closesDialogue: 1
     dialogueFact: {fileID: 0}
     extraFacts: []
     goldCost: 0
@@ -34,6 +35,7 @@ MonoBehaviour:
   - text: Not yet.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
+    closesDialogue: 0
     dialogueFact: {fileID: 0}
     extraFacts: []
     goldCost: 0

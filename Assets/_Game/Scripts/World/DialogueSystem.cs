@@ -546,7 +546,8 @@ namespace Game.World
 
         /// <summary>
         /// Called by DialogueUI when the player selects a regular choice option.
-        /// Marks the choice seen, records its dialogueFact and extraFacts as played (if assigned), then advances the chain.
+        /// Marks the choice seen, records its dialogueFact and extraFacts as played (if assigned), then advances the chain
+        /// (no next node: the topic ends, or the dialogue closes when <see cref="ChoiceOption.closesDialogue"/> is on).
         /// <paramref name="node"/> = the choice node that offered it (null = not tracked as seen).
         /// </summary>
         /// <returns>False when the choice wasn't applied (null, its gold cost could not be paid or its required item
@@ -582,7 +583,7 @@ namespace Game.World
         /// <summary>
         /// Called by the Give window when the player confirms <paramref name="item"/> for a category choice: re-checks the
         /// item, pays the gold, moves one unit to the NPC's inventory, then applies the choice (seen, facts, signal, next
-        /// node). A choice that ends the chain returns the dialogue to its topic list.
+        /// node). A choice that ends the chain returns the dialogue to its topic list, or closes it (closesDialogue).
         /// </summary>
         /// <returns>False when the dialogue was closed meanwhile or the item can no longer be given.</returns>
         public bool CompleteGiveChoice(ChoiceOption choice, ChoiceDialogueNode node, ItemSO item)
@@ -627,7 +628,8 @@ namespace Game.World
             return false;
         }
 
-        // Shared tail of a picked choice: seen state, dialogueFact, extraFacts, signal, then the next node (or topic completion).
+        // Shared tail of a picked choice: seen state, dialogueFact, extraFacts, signal, then the next node (or topic completion, then
+        // the close of a closesDialogue choice).
         private bool ApplyChoice(ChoiceOption choice, ChoiceDialogueNode node)
         {
             // Checked by every entry point just before (same frame); acts first, so facts and quests reading the faction
@@ -667,7 +669,12 @@ namespace Game.World
             if (choice.nextNode != null)
                 AdvanceToNode(choice.nextNode);
             else
+            {
                 NotifyTopicCompleted();
+                // ChoiceOption.closesDialogue: the conversation ends here instead of returning to the topic list (the
+                // arena fight starts only once the dialogue is closed).
+                if (choice.EndsConversation && IsOpen) Close();
+            }
             return true;
         }
 

@@ -48,7 +48,8 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
    (`SaveSystem.BlockSaving(this)`), sets `WorldFact_Arena_SignedUp` and the fight's `signedUpFact`, suspends the fighter's `NpcRoutine` and sends him to
    `_waitSpot` (`SetRoutineTarget`). A fighter not loaded (`PersistentID.TryGetActive`) = warning, fee lost.
 2. **Challenge:** the fighter's fight topic (unlock his own `WorldFact_Arena_SignedUp_<Fighter>` + `BareHandedFact_Player`) raises `challengeSignal`; the not-ready
-   topic (SignedUp, hidden while bare-handed) turns the player away. Once the dialogue closes (`CursorManager.IsLocked`)
+   topic (SignedUp, hidden while bare-handed) turns the player away. The "Ready." choice closes the dialogue itself
+   (`ChoiceOption.closesDialogue`; every rung's fight choice must set it, `ArenaLadderDataTests`). Once the dialogue closes (`CursorManager.IsLocked`)
    **and both men stand in the ring** (`ArenaRules.CanStart`; a challenge made outside, or before the fighter got there,
    waits; started from his evening spot he lost sight of the player behind the lining and gave up):
    `StartBrawl(player, useFists: true, solo: true)`.

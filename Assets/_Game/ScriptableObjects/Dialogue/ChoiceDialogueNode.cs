@@ -11,8 +11,13 @@ namespace Game.Dialogue
         public string text;
         [Tooltip("Memory that must be active for this choice to appear. Null = always shown.")]
         public NPCMemoryEntrySO requiredMemory;
-        [Tooltip("Node to advance to when this choice is selected. Null = close dialogue.")]
+        [Tooltip("Node to advance to when this choice is selected. Null = the topic ends: back to the topic list " +
+                 "(or the dialogue closes when closesDialogue is on).")]
         public DialogueNode nextNode;
+        [Tooltip("With no nextNode: the conversation closes once the choice is applied (facts, signal, topic played), " +
+                 "instead of returning to the topic list (e.g. an arena fighter's \"Ready.\", the fight starts once the " +
+                 "dialogue is closed). Ignored when nextNode is set, and on teaching choices.")]
+        public bool closesDialogue;
         [Tooltip("Fact asset used to track and check played state in WorldStateManager. Null = not tracked.")]
         public DialogueFact dialogueFact;
         [Tooltip("More facts this answer establishes, recorded together with dialogueFact when the choice is picked " +
@@ -44,6 +49,9 @@ namespace Game.Dialogue
         public Game.Factions.FactionAct[] factionActs = System.Array.Empty<Game.Factions.FactionAct>();
 
         public bool HasFactionActs => factionActs != null && factionActs.Length > 0;
+
+        /// <summary>True when picking this choice closes the conversation (closesDialogue on, no nextNode).</summary>
+        public bool EndsConversation => closesDialogue && nextNode == null;
     }
 
     [CreateAssetMenu(menuName = "Game/Dialogue/Choice Node", fileName = "Choice_")]
@@ -66,6 +74,9 @@ namespace Game.Dialogue
                 if (c != null && c.requiredItem != null && c.requiredCategory != Game.Inventory.GiveItemCategory.None)
                     GameLog.Warn("[ChoiceDialogueNode]", $"{name} choice {i}: requiredItem and requiredCategory are both " +
                                                          "set — the item wins, the category is ignored");
+                if (c != null && c.closesDialogue && c.nextNode != null)
+                    GameLog.Warn("[ChoiceDialogueNode]", $"{name} choice {i}: closesDialogue is on but nextNode is set — " +
+                                                         "the choice advances to nextNode, closesDialogue is ignored");
             }
         }
 #endif

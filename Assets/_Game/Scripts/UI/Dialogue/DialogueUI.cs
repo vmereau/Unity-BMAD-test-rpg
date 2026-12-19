@@ -606,7 +606,8 @@ namespace Game.UI
                 action = () =>
                 {
                     if (!_dialogueSystem.SelectChoice(captured, node)) return;
-                    if (captured.nextNode == null)
+                    // A closesDialogue choice has already closed the window: nothing to rebuild.
+                    if (captured.nextNode == null && _dialogueSystem.IsOpen)
                         RestoreTopics();
                 };
             AddOptionButton(choice.text, slot, action, tag, seen,

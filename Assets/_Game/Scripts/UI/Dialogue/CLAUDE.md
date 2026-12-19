@@ -41,7 +41,8 @@
   each part in the danger colour while unpayable; the row is Unavailable (greyed, no hover) while `DialogueSystem.CanAffordGold` or `HasChoiceItem` is false;
   `SelectChoice` returns false when the payment fails (the row does nothing). A `requiredCategory` row reads " (Food)" / " (Meal)"
   (`ChoiceGoodsName`, `HasChoiceGoods`); picking it opens `GiveItemUI` and `SelectChoice` returns false, and while that window
-  is open `IsInputAllowed` is false. After a give whose choice ends the chain, `DialogueSystem` calls the public `RestoreTopics()`.
+  is open `IsInputAllowed` is false. After a give whose choice ends the chain, `DialogueSystem` calls the public `RestoreTopics()`, unless the choice closed the
+  dialogue (`ChoiceOption.closesDialogue`): both call sites check `IsOpen` first.
 - **Forced line** (`OpenLine(npcName, line)`, NPC-initiated, e.g. a theft scold): opens straight in `Text` with no topic list; `_forcedLine` makes click, slot 1, `_nextNodeButton` and Escape all call `DialogueSystem.Close()`. Reset by `Open()` / `Close()`.
 
 ---

@@ -94,6 +94,20 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void FightChoice_Ready_ClosesTheDialogue_NotYet_DoesNot()
+        {
+            // spec-arena-ready-closes-dialogue: the fight starts only once the dialogue is closed.
+            foreach (var (man, _, _, _) in Rungs)
+            {
+                var node = Load<ChoiceDialogueNode>(DATA + $"NPCs/{man}/Dialogues/Fight/Choice_{man}_Fight.asset");
+                Assert.AreEqual(1, node.choices.Count(c => c.signal != null), man + ": one challenge choice");
+                var ready = node.choices.Single(c => c.signal != null);
+                Assert.IsTrue(ready.EndsConversation, man);
+                Assert.IsTrue(node.choices.Where(c => c != ready).All(c => !c.EndsConversation), man);
+            }
+        }
+
+        [Test]
         public void Purse_PaidOnce_AfterTheWin()
         {
             foreach (var (man, _, purse, _) in Rungs)
