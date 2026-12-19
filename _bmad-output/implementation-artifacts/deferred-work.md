@@ -2813,8 +2813,5 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 ## Deferred from: code review of spec-arena-fights-8-champion-lines (2026-12-19)
 
-- **`HumanoidTemplateControllerTests.UpperBody_HoldsOnlyUpperBodyStates` fails** ("unexpected UpperBody state 'Crowd_cheer
-  cheering'"): the test predates the crowd clips of story 7, which add `Crowd_` states to UpperBody. Teach the test the
-  `Crowd_` prefix (like the talking `Gesture_` states) or fix the state's name. Seen on the full EditMode run, untouched here.
 - **Hobb's champion line is not recorded** (user, 2026-12-19: text only for now). It is ticked Voiced like all his lines, so it
   plays as a subtitle and `NpcVoicePlayer` logs one "no clip" warning per session until `/NPC:voice TentMate` records it.
