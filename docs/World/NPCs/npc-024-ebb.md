@@ -54,7 +54,7 @@ he walks into the ring and is the player's first opponent: wild swings, rarely a
 |-----------|--------|
 | Player signs up with Silas | Leaves his routine, waits in the ring |
 | Player beaten by Ebb | Ebb robs him as after any knockout |
-| Ebb beaten | Silas owes the player the purse; the next rung opens (story 6) |
+| Ebb beaten | Silas owes the player the purse; the next rung opens once it is claimed (story 6, spec-arena-silas-dialogue-pass) |
 
 ---
 

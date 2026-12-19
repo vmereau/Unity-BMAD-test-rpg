@@ -5,7 +5,8 @@ namespace Game.Core
 {
     /// <summary>
     /// Computed fact (spec-arena-fights-6-full-ladder): true once every rung of <see cref="_ladder"/> before
-    /// <see cref="_fight"/> is done (won, or its fighter dead). Stays true after <see cref="_fight"/> itself is won, so a
+    /// <see cref="_fight"/> is closed out: won and its purse claimed (spec-arena-silas-dialogue-pass), or its fighter dead
+    /// unbeaten. Stays true after <see cref="_fight"/> itself is won, so a
     /// topic gated on it closes on the fight's own won / killed facts. The organiser's sign-up (with the hour window) and
     /// "he's dead" topics unlock on it. NOT stored and raises no change event (pull-only, like <see cref="HourWindowFact"/>):
     /// memory / choice conditions only, never quest parts or event-driven scene readers (Quest Explorer V27). False when
@@ -16,7 +17,7 @@ namespace Game.Core
     {
         [Tooltip("The arena's ladder (Data/Arena/ArenaLadder_*).")]
         [SerializeField] private ArenaLadderSO _ladder;
-        [Tooltip("The rung: true once every rung before it is won or its fighter dead.")]
+        [Tooltip("The rung: true once every rung before it is won and paid, or its fighter dead unbeaten.")]
         [SerializeField] private ArenaFightSO _fight;
 
         public ArenaLadderSO Ladder => _ladder;
@@ -37,8 +38,8 @@ namespace Game.Core
             if (wsm == null || _ladder == null) return false;
             int index = _ladder.IndexOf(_fight);
             if (index < 0) return false;
-            _ladder.ReadState(wsm, out bool[] won, out bool[] dead);
-            return ArenaRules.IsReached(index, won, dead);
+            _ladder.ReadState(wsm, out bool[] won, out bool[] dead, out bool[] paid);
+            return ArenaRules.IsReached(index, won, dead, paid);
         }
 
         /// <summary>For debugging only — not a stored key.</summary>

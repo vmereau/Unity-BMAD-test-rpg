@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Silas_Purse_Jean
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Eighty. Jean has put better men than you in the dirt for years, friend, so your name goes in the book in ink now. Only one name is left above it.
+  text: 'Eighty, counted out: your thirty back and fifty on top. Say the word when you''re ready for another, friend.'
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

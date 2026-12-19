@@ -37,13 +37,24 @@ namespace Game.World
         /// The rung at <paramref name="index"/> is reached once every rung before it is won or its fighter dead. Stays true
         /// after the rung itself is done. Out of range = false.
         /// </summary>
-        public static bool IsReached(int index, bool[] won, bool[] dead)
+        public static bool IsReached(int index, bool[] won, bool[] dead) => IsReached(index, won, dead, null);
+
+        /// <summary>
+        /// As <see cref="IsReached(int,bool[],bool[])"/>, but a won rung also needs its purse claimed
+        /// (spec-arena-silas-dialogue-pass): the organiser offers the next fight only once the last one is paid. A rung
+        /// whose man died unbeaten has no purse and is done. <paramref name="paid"/> may be null or shorter (missing = paid).
+        /// </summary>
+        public static bool IsReached(int index, bool[] won, bool[] dead, bool[] paid)
         {
             if (won == null || index < 0 || index >= won.Length) return false;
             for (int i = 0; i < index; i++)
-                if (!IsDone(i, won, dead)) return false;
+                if (!IsClosedOut(i, won, dead, paid)) return false;
             return true;
         }
+
+        // Won → the purse claimed; not won → its man dead.
+        private static bool IsClosedOut(int i, bool[] won, bool[] dead, bool[] paid) =>
+            won[i] ? paid == null || i >= paid.Length || paid[i] : dead != null && i < dead.Length && dead[i];
 
         private static bool IsDone(int i, bool[] won, bool[] dead) =>
             won[i] || (dead != null && i < dead.Length && dead[i]);

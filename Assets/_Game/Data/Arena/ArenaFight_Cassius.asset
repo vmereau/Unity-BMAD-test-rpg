@@ -17,3 +17,4 @@ MonoBehaviour:
   challengeSignal: {fileID: 11400000, guid: 84463dc823f4beb448216b252f71421e, type: 2}
   wonFact: {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
   signedUpFact: {fileID: 11400000, guid: 0344da30b483ed54b8e3e6269c837d43, type: 2}
+  purseFact: {fileID: 11400000, guid: 626e305fe7286a54d9f64f6df495dd41, type: 2}

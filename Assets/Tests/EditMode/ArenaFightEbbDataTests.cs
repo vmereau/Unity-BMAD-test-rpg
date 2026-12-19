@@ -52,7 +52,7 @@ namespace Tests.EditMode
             Assert.AreSame(fight.signUpSignal, pay.signal);
 
             var memory = Load<NPCMemoryEntrySO>(SILAS + "Memories/Mem_Silas_SignUp_Ebb.asset");
-            CollectionAssert.AreEquivalent(new[] { "HourWindowFact_Arena_19_23", "ArenaRungReachedFact_Ebb" },
+            CollectionAssert.AreEquivalent(new[] { "HourWindowFact_Arena_19_23", "ArenaRungReachedFact_Ebb", "DialogueFact_Silas_Introduced" },
                 Names(memory.unlockConditions));
             CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp", "WorldFact_Arena_Won_Ebb", "KilledFact_Ebb" },
                 Names(memory.invalidationConditions));

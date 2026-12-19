@@ -2815,3 +2815,14 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 - **Hobb's champion line is not recorded** (user, 2026-12-19: text only for now). It is ticked Voiced like all his lines, so it
   plays as a subtitle and `NpcVoicePlayer` logs one "no clip" warning per session until `/NPC:voice TentMate` records it.
+
+## Deferred from: code review of spec-arena-silas-dialogue-pass (2026-12-19)
+
+- **Older saves lose Silas's sign-up until "Who are you?" is asked again**: `DialogueFact_Silas_Introduced` is set only by the
+  new "Understood." reply, so a save that heard the old greeting (or is partway up the ladder) has no "I want to fight." and
+  the greeting row looks already seen. Backfill it like `ArenaMatch.BackfillAnyWin` (set it once after a load when any
+  sign-up paid / won / purse fact is true); the spec kept `ArenaMatch` as ask-first.
+- **Leaving at the greeting reply records nothing**: Escape on "Understood." leaves the sign-ups hidden until the topic is
+  asked again. Accepted with the design (the topic stays repeatable).
+- **Silas's dead-man topics don't wait for the introduction** (`Mem_Silas_Dead_<Fighter>`): "What about Ebb?" can show
+  before "Who are you?". Add `DialogueFact_Silas_Introduced` to their unlocks if it reads wrong.

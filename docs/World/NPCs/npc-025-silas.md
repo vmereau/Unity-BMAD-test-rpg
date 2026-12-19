@@ -63,8 +63,8 @@ After a win he pays the purse (the fee back plus a bonus). While the gang shuns 
 
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
-| Greeting | always | Who he is and what the pit is |
-| SignUp | 19–23, next fight open | Fee for the next man |
+| Greeting | always | Who he is and what the pit is; ends on the reply "Understood." (`DialogueFact_Silas_Introduced`) |
+| SignUp | 19–23, next fight open (last purse claimed), after the Greeting reply | Fee for the next man |
 | Purse_Ebb | won against Ebb | Pays 25 |
 
 ---

@@ -50,6 +50,22 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void IsReached_WonRungNeedsItsPurseClaimed()
+        {
+            // spec-arena-silas-dialogue-pass: Silas offers the next fight only once the last purse is paid.
+            var won = new[] { true, false };
+            var alive = new[] { false, false };
+            Assert.IsFalse(ArenaRules.IsReached(1, won, alive, new[] { false, false }), "Ebb beaten, purse not claimed");
+            Assert.IsTrue(ArenaRules.IsReached(1, won, alive, new[] { true, false }), "Ebb beaten and paid");
+            Assert.IsTrue(ArenaRules.IsReached(1, won, alive, null), "no purse facts: as before");
+            Assert.IsTrue(ArenaRules.IsReached(1, won, alive, new bool[0]), "a short paid array counts as paid");
+            Assert.IsTrue(ArenaRules.IsReached(1, new[] { false, false }, new[] { true, false }, new[] { false, false }),
+                "Ebb dead unbeaten: no purse to wait for");
+            Assert.IsFalse(ArenaRules.IsReached(1, won, new[] { true, false }, new[] { false, false }),
+                "beaten then killed: the purse can still be claimed, so it is waited for");
+        }
+
+        [Test]
         public void Evaluate_Order_DeadThenKnockoutThenLossThenForfeitThenDisengage()
         {
             // A dead fighter breaks the fight off even when it is also down (the stomp after the knockout: the win came first).

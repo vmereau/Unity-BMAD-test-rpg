@@ -6,7 +6,7 @@
 > Design with `/quests:design`, build with `/quests:implement ArenaCassius`, check with `/quests:audit ArenaCassius`.
 
 One fight of the arena ladder (spec-arena-fights-6-full-ladder; rules: `Assets/_Game/Scripts/World/Arena/CLAUDE.md`).
-Silas offers Cassius only once his rung is reached (`ArenaRungReachedFact_Cassius`) and only 19:00–23:00. The quest starts when the
+Silas offers Cassius only once his rung is reached (`ArenaRungReachedFact_Cassius`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
 player pays the fee (50 g), completes on the knockout win (`WorldFact_Arena_Won_Cassius`, set by `ArenaMatch`), and pays
 250 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again. A man dead before his fight is
 never offered (Silas's one-shot `Mem_Silas_Dead_Cassius` line stands in for it), so his quest never starts; if he dies after
@@ -88,7 +88,7 @@ npcs:
     folder: Assets/_Game/Data/NPCs/Silas/
     memories:
       - asset: Mem_Silas_SignUp_Cassius
-        unlock:     [HourWindowFact_Arena_19_23, ArenaRungReachedFact_Cassius]
+        unlock:     [HourWindowFact_Arena_19_23, ArenaRungReachedFact_Cassius, DialogueFact_Silas_Introduced]
         invalidate: [WorldFact_Arena_SignedUp, WorldFact_Arena_Won_Cassius, KilledFact_Cassius]
         dialogue_topic: SignUp_Cassius   # pay choice sets DialogueFact_Silas_SignUp_Cassius_Paid, goldCost 50
       - asset: Mem_Silas_Purse_Cassius

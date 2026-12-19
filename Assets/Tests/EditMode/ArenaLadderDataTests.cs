@@ -72,7 +72,8 @@ namespace Tests.EditMode
                 Assert.AreEqual($"DialogueFact_Silas_SignUp_{man}_Paid", pay.dialogueFact != null ? pay.dialogueFact.name : null, man);
 
                 var memory = Load<NPCMemoryEntrySO>(SILAS + $"Memories/Mem_Silas_SignUp_{man}.asset");
-                CollectionAssert.AreEquivalent(new[] { "HourWindowFact_Arena_19_23", "ArenaRungReachedFact_" + man },
+                CollectionAssert.AreEquivalent(
+                    new[] { "HourWindowFact_Arena_19_23", "ArenaRungReachedFact_" + man, "DialogueFact_Silas_Introduced" },
                     Names(memory.unlockConditions), man);
                 CollectionAssert.AreEquivalent(new[] { "WorldFact_Arena_SignedUp", "WorldFact_Arena_Won_" + man, "KilledFact_" + man },
                     Names(memory.invalidationConditions), man);
@@ -108,6 +109,20 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Greeting_ReplyRecordsTheIntroduction_TopicStaysRepeatable()
+        {
+            // spec-arena-silas-dialogue-pass: "I want to fight." waits for the reply; "Who are you?" can be asked again.
+            var start = Load<StartDialogueNode>(SILAS + "Dialogues/Greeting/Start_Silas_Greeting.asset");
+            Assert.IsNull(start.dialogueFact, "a start-node fact would hide the topic once played");
+            var intro = start.nextNode as ChoiceDialogueNode;
+            Assert.IsNotNull(intro, "the greeting ends on a choice");
+            Assert.AreEqual(1, intro.choices.Length);
+            Assert.AreEqual("DialogueFact_Silas_Introduced", intro.choices[0].dialogueFact != null ? intro.choices[0].dialogueFact.name : null);
+            Assert.IsNull(intro.choices[0].nextNode);
+            Assert.IsFalse(intro.choices[0].closesDialogue, "the reply returns to the list, where \"I want to fight.\" now shows");
+        }
+
+        [Test]
         public void Purse_PaidOnce_AfterTheWin()
         {
             foreach (var (man, _, purse, _) in Rungs)
@@ -119,6 +134,8 @@ namespace Tests.EditMode
                 CollectionAssert.AreEquivalent(new[] { start.dialogueFact.name }, Names(memory.invalidationConditions), man);
                 var reward = Load<PlayerRewardSO>(DATA + $"Rewards/PlayerReward_Arena_Purse_{man}.asset");
                 Assert.AreSame(start.dialogueFact, reward.DialogueFact, man);
+                // The next rung waits for this purse (spec-arena-silas-dialogue-pass).
+                Assert.AreSame(start.dialogueFact, Load<ArenaFightSO>(ARENA + "ArenaFight_" + man + ".asset").purseFact, man);
                 Assert.AreEqual(purse, reward.GoldReward, man);
             }
         }

@@ -4,7 +4,8 @@ session: 2026-12-19
 recorded: 2026-12-19T01:53:06
 type: improvement
 system: dialogue
-status: open
+status: done
+spec: spec-arena-silas-dialogue-pass.md
 title: Hide "I want to fight" until the last win's purse is claimed
 ---
 

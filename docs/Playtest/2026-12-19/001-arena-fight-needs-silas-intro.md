@@ -4,7 +4,8 @@ session: 2026-12-19
 recorded: 2026-12-19T01:46:50
 type: improvement
 system: dialogue
-status: open
+status: done
+spec: spec-arena-silas-dialogue-pass.md
 title: Hide "I want to fight" until the player has asked Silas who he is
 ---
 

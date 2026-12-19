@@ -15,6 +15,7 @@ MonoBehaviour:
   unlockConditions:
   - {fileID: 11400000, guid: 1107dbd983e886f4c854c8c574e539db, type: 2}
   - {fileID: 11400000, guid: 0d038e01631e94b4185b822eaac56d12, type: 2}
+  - {fileID: 11400000, guid: 61f4e0852a3b513468591f8a10cd7752, type: 2}
   invalidationConditions:
   - {fileID: 11400000, guid: 9332eb9e98963f0498398cb3bc203c40, type: 2}
   - {fileID: 11400000, guid: b53ff8bf759cc954daa83135a921dc61, type: 2}

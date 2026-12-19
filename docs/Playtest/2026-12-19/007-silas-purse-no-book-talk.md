@@ -4,7 +4,8 @@ session: 2026-12-19
 recorded: 2026-12-19T01:53:31
 type: improvement
 system: dialogue
-status: open
+status: done
+spec: spec-arena-silas-dialogue-pass.md
 title: Silas should just pay the purse and offer the next fight, without the book talk
 ---
 

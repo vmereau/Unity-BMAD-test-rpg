@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Start_Silas_Greeting
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
   text: Who are you?
-  nextNode: {fileID: 11400000, guid: e70a2c91d2d92bb46ba2aae07140e392, type: 2}
+  nextNode: {fileID: 11400000, guid: c82a4d12f1e83b44cb84cdc362a5fc14, type: 2}
   _voiced: 0
   _delivery: 0
   _mood: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Silas_Purse_Gorm
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Fifty, counted out. Gorm will feel it in the quarry tomorrow, and so will the men who had a coin on him.
+  text: 'Fifty, counted out: your twenty back and thirty on top. The pit is open whenever you want another go, friend.'
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

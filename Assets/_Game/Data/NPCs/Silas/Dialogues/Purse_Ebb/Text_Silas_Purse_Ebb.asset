@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Silas_Purse_Ebb
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: So you did. Ten back and fifteen on top, counted out. The book says you're worth watching now, friend, and the book is never wrong.
+  text: 'So you did. Twenty-five, counted out: your ten back and fifteen on top. Say the word when you want another fight, friend.'
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

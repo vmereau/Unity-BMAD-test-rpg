@@ -30,6 +30,10 @@ namespace Game.World
                  "not-ready topics unlock on it, so they never show for another man's sign-up.")]
         public WorldFact signedUpFact;
 
+        [Tooltip("The organiser's purse topic fact (DialogueFact_Silas_Purse_<Fighter>), played once the purse is claimed. " +
+                 "The next rung is reached only after it (spec-arena-silas-dialogue-pass). Null = no purse to wait for.")]
+        public DialogueFact purseFact;
+
         /// <summary>The fighter's killed fact (<see cref="NPCEntity.KilledFact"/>): a dead man's rung is skipped.</summary>
         public KilledFact DeadFact => fighter != null ? fighter.KilledFact : null;
 

@@ -11,9 +11,9 @@
 |------|------|
 | `ArenaMatch` | Scene component (StartingTown `Area1_Blockout/FightPit/Arena`, at the ring centre): sign-up → challenge → fight → end, for the next fight of its ladder |
 | `ArenaRules` | **Static, pure.** Next fight (dead men skipped), rung reached, how a running fight ends, forfeit, ring limit (`ArenaRulesTests`) |
-| `ScriptableObjects/World/ArenaFightSO` | One rung: fighter (`NPCEntity`, his `KilledFact` = `DeadFact`), sign-up signal, challenge signal, won fact, signed-up fact (`Data/Arena/ArenaFight_<Fighter>`) |
-| `ScriptableObjects/World/ArenaLadderSO` | The rungs in order (`Data/Arena/ArenaLadder_Area1`: Ebb, Gorm, Jean, Cassius); `ReadState` reads each rung's won / dead facts |
-| `ScriptableObjects/Facts/ArenaRungReachedFact` | Computed `Arena.Reached.<fight>`: every earlier rung of its ladder is won or its man dead. Pull-only (memory conditions only, V27); gates Silas's sign-up and dead-man topics |
+| `ScriptableObjects/World/ArenaFightSO` | One rung: fighter (`NPCEntity`, his `KilledFact` = `DeadFact`), sign-up signal, challenge signal, won fact, signed-up fact, purse fact (the organiser's purse topic fact; `Data/Arena/ArenaFight_<Fighter>`) |
+| `ScriptableObjects/World/ArenaLadderSO` | The rungs in order (`Data/Arena/ArenaLadder_Area1`: Ebb, Gorm, Jean, Cassius); `ReadState` reads each rung's won / dead (/ paid) facts |
+| `ScriptableObjects/Facts/ArenaRungReachedFact` | Computed `Arena.Reached.<fight>`: every earlier rung of its ladder is closed out, i.e. won **and its purse claimed** (`purseFact`; none = paid), or its man dead unbeaten (spec-arena-silas-dialogue-pass: the next fight waits for the last purse). `ArenaRules.NextFight` (the match) ignores the purse. Pull-only (memory conditions only, V27); gates Silas's sign-up and dead-man topics |
 | `ArenaCrowd` | Scene component beside `ArenaMatch`: takes the free spectators to their spots during a fight, reacts to it with lines and arm clips, sends them back (Crowd below) |
 | `ArenaCrowdRules` | **Static, pure.** Who may join, what an impact means to the crowd, bark cooldown, clip pick (`ArenaCrowdRulesTests`) |
 | `ScriptableObjects/World/ArenaCrowdSO` | The crowd: spectators (in spot order), one reaction per event (lines, chance, speakers, clips), watch clips, timings (`Data/Arena/ArenaCrowd_Area1`, `ArenaCrowdDataTests`) |
@@ -42,7 +42,7 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
 
 ## Flow
 
-1. **Sign-up:** the organiser's topic (Silas, `Mem_Silas_SignUp_<Fighter>`, unlocked by `HourWindowFact_Arena_19_23` + the rung's `ArenaRungReachedFact`) has a
+1. **Sign-up:** the organiser's topic (Silas, `Mem_Silas_SignUp_<Fighter>`, unlocked by `HourWindowFact_Arena_19_23` + the rung's `ArenaRungReachedFact` + `DialogueFact_Silas_Introduced`, the reply that ends his "Who are you?") has a
    choice with `goldCost` (the fee, paid before the signal) and `signal` = the fight's `signUpSignal`. `ArenaMatch` hears it on
    `OnDialogueSignal` only for the **next** fight (first neither won nor its man dead): blocks saving
    (`SaveSystem.BlockSaving(this)`), sets `WorldFact_Arena_SignedUp` and the fight's `signedUpFact`, suspends the fighter's `NpcRoutine` and sends him to

@@ -6,7 +6,7 @@
 > Design with `/quests:design`, build with `/quests:implement ArenaJean`, check with `/quests:audit ArenaJean`.
 
 One fight of the arena ladder (spec-arena-fights-6-full-ladder; rules: `Assets/_Game/Scripts/World/Arena/CLAUDE.md`).
-Silas offers Jean only once his rung is reached (`ArenaRungReachedFact_Jean`) and only 19:00–23:00. The quest starts when the
+Silas offers Jean only once his rung is reached (`ArenaRungReachedFact_Jean`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
 player pays the fee (30 g), completes on the knockout win (`WorldFact_Arena_Won_Jean`, set by `ArenaMatch`), and pays
 150 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again. A man dead before his fight is
 never offered (Silas's one-shot `Mem_Silas_Dead_Jean` line stands in for it), so his quest never starts; if he dies after
@@ -88,7 +88,7 @@ npcs:
     folder: Assets/_Game/Data/NPCs/Silas/
     memories:
       - asset: Mem_Silas_SignUp_Jean
-        unlock:     [HourWindowFact_Arena_19_23, ArenaRungReachedFact_Jean]
+        unlock:     [HourWindowFact_Arena_19_23, ArenaRungReachedFact_Jean, DialogueFact_Silas_Introduced]
         invalidate: [WorldFact_Arena_SignedUp, WorldFact_Arena_Won_Jean, KilledFact_Jean]
         dialogue_topic: SignUp_Jean   # pay choice sets DialogueFact_Silas_SignUp_Jean_Paid, goldCost 30
       - asset: Mem_Silas_Purse_Jean
