@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Ebb_Greeting
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: For a fight, if someone pays Silas for one. I haul crates on the quay all day for a wage that's spent before it's counted, so at night I come here. Ten coins a fight. You want a go at me, you know where Silas stands.
+  text: For a fight. I haul crates on the quay all day for a wage that's spent before it's counted. So at night I fight here for a bit more. You want a go at me, you know where Silas stands.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

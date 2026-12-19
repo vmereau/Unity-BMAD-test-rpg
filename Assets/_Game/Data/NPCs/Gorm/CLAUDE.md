@@ -51,6 +51,7 @@ every purse goes into the passage money for his younger brother. He fights the w
 ## Dialogue Writing Rules (NPC-specific)
 
 - Few words, never clever. A proud man, not a cruel one.
+- Pit fighting is something camp workers do in the evening for a bit of coin, not a job for Silas (playtest 2026-12-19). He likes the fight; the money goes home.
 - His brother is back in the Kingdom; only men live in the camp.
 
 ---
@@ -61,5 +62,6 @@ every purse goes into the passage money for his younger brother. He fights the w
 |-------|------|
 | Scene | StartingTown `NPCs/Workers/Gorm`; Stand spots under `NpcRoutineSpots` (`Scripts/AI/NPC/CLAUDE.md` → routine cast) |
 | Arena | Rung 2: `Data/Arena/ArenaFight_Gorm`, quest `ArenaGorm` (spec-arena-fights-6-full-ladder) |
+| Champion | `Dialogues/Champion/` (`Mem_Gorm_Champion`): one-shot line about the new champion (grudging respect), unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius`, gone once heard (`DialogueFact_Gorm_Champion`; spec-arena-fights-8-champion-lines, user 2026-12-19) |
 | Head | Borrows `HeadAppearance_BrannTalking` (Brann wears it at his stash) until a face of his own; skin Weathered |
 | Voice | Pool voice `Voice_Male3_Philip`, temporary |

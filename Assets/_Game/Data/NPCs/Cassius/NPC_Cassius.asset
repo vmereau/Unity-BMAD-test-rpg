@@ -61,6 +61,7 @@ MonoBehaviour:
   nightState: 3
   prefab: {fileID: 0}
   memories:
+  - {fileID: 11400000, guid: bfa069f282c10be4b83c7e3af46b5e2a, type: 2}
   - {fileID: 11400000, guid: 72256b7caea37de42aad8950646199b5, type: 2}
   - {fileID: 11400000, guid: 1d3235ea644c5ff4fba546d095e11b79, type: 2}
   - {fileID: 11400000, guid: d1f02921abd137b4db46ae0c46208a90, type: 2}

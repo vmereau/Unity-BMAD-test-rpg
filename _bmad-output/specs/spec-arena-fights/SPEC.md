@@ -122,3 +122,4 @@ On a new game, the player goes to the pit at dusk, pays the organiser, is turned
   topic and a player reward, not by the fight itself.
 - **Champion lines (user, 2026-12-19, story 8):** Old Hobb, Aldric and Jean each get a one-shot topic about the new
   champion, unlocked by Cassius's won fact (not his death). Text only, no recording for now.
+  Extended the same day: Gorm, Cassius and Ebb too; Ebb's line depends on whether the player gave him his fee back.

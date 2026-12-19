@@ -59,6 +59,13 @@ context:
 - Given a save where Cassius was just beaten, when the player talks to Hobb, Aldric (intro heard) and Jean, then each offers the champion topic once and never again after hearing it.
 - Given the EditMode suite and `quest_report` audit, then all tests pass, the console has no `error CS`, and the three NPCs show no new issue.
 
+## Spec Change Log
+
+- 2026-12-19, after done (user): "Add for Cassius and Gorm, and for Ebb a different line depending on whether the player gave
+  him money or not." This lifts the frozen Never on touching Ebb, Gorm and Cassius. Gorm and Cassius got one topic each,
+  Ebb two (`_Repaid` / `_ToldOff`, one shared heard-fact, none while his plea is unanswered); tests and docs follow. KEEP:
+  same one-shot pattern, text only.
+
 ## Design Notes
 
 A one-shot topic rather than a talk opener (user's choice): the player picks it, the NPC answers. Lines should fit what each man knows: Hobb gives practical advice (the Kingpin's men will remember the face), Aldric heard it in the canteen and turns it into a question, Jean saw the fight and says what won it.

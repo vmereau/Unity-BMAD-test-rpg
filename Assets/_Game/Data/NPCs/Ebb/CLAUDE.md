@@ -35,11 +35,11 @@
 |-------|-------|
 | **Tone** | Terse, gets louder when cornered |
 | **Vocabulary** | Plain working words |
-| **Quirks** | Talks about coin in exact numbers; never says how much he owes (since his loss, the man who beat him knows it is the gang's lender) |
+| **Quirks** | Talks about coin in exact numbers, but never quotes a stranger the price of a fight (Silas sets it); never says how much he owes (since his loss, the man who beat him knows it is the gang's lender) |
 | **Taboo Topics** | How much he owes, home (he told the man who beat him about the contract and the lender, nothing more) |
 
 **Sample line:**
-> Ten coins at the gate, then we see who eats tomorrow.
+> Pay Silas at the gate, then we see who eats tomorrow.
 
 ---
 
@@ -52,6 +52,7 @@ like a man who can't afford to lose.
 ## Dialogue Writing Rules (NPC-specific)
 
 - Short sentences. He doesn't explain himself to strangers.
+- Pit fighting is something camp workers do in the evening for a bit of coin, not a job for Silas (playtest 2026-12-19).
 - Before the fight he is tense, never friendly; after losing to the player he is bitter, not hateful.
 - After the loss he swallows his pride once: he walks up to the player and asks for his 10 g fee back (`Coins`). Paid → a
   friend (Friendly override), who stands by the player; told to fuck off → a grudge, his greeting turns cold
@@ -67,4 +68,5 @@ like a man who can't afford to lose.
 | Arena | `Data/Arena/ArenaFight_Ebb` (rung 1); his "fight" / "not ready" topics read `WorldFact_Arena_SignedUp_Ebb` and `BareHandedFact_Player` |
 | Head | Borrows `HeadAppearance_BanditTalking` (the Quarry Overseer wears it too, at the quarry) until a face of his own |
 | After the loss | `NpcApproachTalk` on his scene instance: once `WorldFact_Arena_Won_Ebb` is true and he is up, he walks up when he sees the player within 8 m and opens `Dialogues/Coins` (played fact `Facts/WorldFact_Ebb_CoinsAsked`); `Mem_Ebb_Coins` (unlocked by that played fact, not the win) keeps the plea on Talk until answered. Pay (10 g) → `DialogueFact_Ebb_Repaid` = `_relationshipConditions` (Friendly); refuse → `DialogueFact_Ebb_ToldOff` swaps `Mem_Ebb_Greeting` for `Mem_Ebb_GreetingGrudge` |
+| Champion | `Dialogues/Champion/`: one of two one-shot lines once `Data/Arena/WorldFact_Arena_Won_Cassius` is set, by his fee plea's answer: `Mem_Ebb_Champion_Repaid` (+ `DialogueFact_Ebb_Repaid`, a friend's pride) or `Mem_Ebb_Champion_ToldOff` (+ `DialogueFact_Ebb_ToldOff`, bitter). Both set and are closed by `DialogueFact_Ebb_Champion`. No line while his plea is unanswered (spec-arena-fights-8-champion-lines, user 2026-12-19) |
 | Voice | Pool voice `Voice_Male2_Sawyer`, temporary |

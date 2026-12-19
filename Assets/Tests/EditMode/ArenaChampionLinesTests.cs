@@ -8,17 +8,21 @@ using UnityEditor;
 namespace Tests.EditMode
 {
     /// <summary>
-    /// spec-arena-fights-8-champion-lines: once Cassius is beaten, at least three camp NPCs (Hobb, Aldric, Jean) have a
-    /// one-shot topic about the new champion. Reads the real assets.
+    /// spec-arena-fights-8-champion-lines: once Cassius is beaten, camp NPCs (Hobb, Aldric, Jean, then Gorm, Cassius and Ebb)
+    /// have a one-shot topic about the new champion; Ebb's depends on whether the player gave him his fee back. Reads the
+    /// real assets.
     /// </summary>
     public class ArenaChampionLinesTests
     {
         private const string NPCS = "Assets/_Game/Data/NPCs/";
         private const string WON = "WorldFact_Arena_Won_Cassius";
 
-        private static readonly (string npc, string[] alsoNeeds)[] Speakers =
+        // npc folder, topic variant ("" or a suffix), unlock facts besides the win
+        private static readonly (string npc, string variant, string[] alsoNeeds)[] Speakers =
         {
-            ("TentMate", new string[0]), ("Cook", new[] { "DialogueFact_Cook_Intro_Done" }), ("Jean", new[] { "DialogueFact_Jean_Respect" }),
+            ("TentMate", "", new string[0]), ("Cook", "", new[] { "DialogueFact_Cook_Intro_Done" }),
+            ("Jean", "", new[] { "DialogueFact_Jean_Respect" }), ("Gorm", "", new string[0]), ("Cassius", "", new string[0]),
+            ("Ebb", "_Repaid", new[] { "DialogueFact_Ebb_Repaid" }), ("Ebb", "_ToldOff", new[] { "DialogueFact_Ebb_ToldOff" }),
         };
 
         private static T Load<T>(string path) where T : UnityEngine.Object
@@ -36,16 +40,16 @@ namespace Tests.EditMode
             int speakers = AssetDatabase.FindAssets("t:NPCEntity", new[] { NPCS.TrimEnd('/') })
                 .Select(g => AssetDatabase.LoadAssetAtPath<NPCEntity>(AssetDatabase.GUIDToAssetPath(g)))
                 .Count(e => e != null && e.memories != null
-                    && e.memories.Any(m => m != null && m.name.EndsWith("_Champion") && Names(m.unlockConditions).Contains(WON)));
+                    && e.memories.Any(m => m != null && m.name.Contains("_Champion") && Names(m.unlockConditions).Contains(WON)));
             Assert.GreaterOrEqual(speakers, 3, "NPCs with a line about the new champion");
         }
 
         [Test]
         public void ChampionTopic_UnlocksOnTheWin_AndPlaysOnce()
         {
-            foreach (var (npc, alsoNeeds) in Speakers)
+            foreach (var (npc, variant, alsoNeeds) in Speakers)
             {
-                var memory = Load<NPCMemoryEntrySO>(NPCS + $"{npc}/Memories/Mem_{npc}_Champion.asset");
+                var memory = Load<NPCMemoryEntrySO>(NPCS + $"{npc}/Memories/Mem_{npc}_Champion{variant}.asset");
                 CollectionAssert.AreEquivalent(new[] { WON }.Concat(alsoNeeds).ToArray(), Names(memory.unlockConditions), npc);
 
                 var start = memory.effects.startdialog;
@@ -62,9 +66,9 @@ namespace Tests.EditMode
         [Test]
         public void ChampionLines_EndAndFollowTheWritingRules()
         {
-            foreach (var (npc, _) in Speakers)
+            foreach (var (npc, variant, _) in Speakers)
             {
-                var start = Load<StartDialogueNode>(NPCS + $"{npc}/Dialogues/Champion/Start_{npc}_Champion.asset");
+                var start = Load<StartDialogueNode>(NPCS + $"{npc}/Dialogues/Champion/Start_{npc}_Champion{variant}.asset");
                 AssertWritten(start, npc);
                 DialogueNode node = start.nextNode;
                 Assert.IsNotNull(node, npc);
@@ -75,6 +79,16 @@ namespace Tests.EditMode
                     AssertWritten(node, npc);
                 }
             }
+        }
+
+        [Test]
+        public void Ebb_SaysOneOfTwoLines_ByHisFeeAnswer()
+        {
+            var repaid = Load<NPCMemoryEntrySO>(NPCS + "Ebb/Memories/Mem_Ebb_Champion_Repaid.asset");
+            var toldOff = Load<NPCMemoryEntrySO>(NPCS + "Ebb/Memories/Mem_Ebb_Champion_ToldOff.asset");
+            // one shared heard-fact: hearing either version closes both
+            Assert.AreSame(repaid.effects.startdialog.dialogueFact, toldOff.effects.startdialog.dialogueFact);
+            Assert.AreNotEqual(repaid.effects.startdialog.nextNode.text, toldOff.effects.startdialog.nextNode.text);
         }
 
         private static void AssertWritten(DialogueNode node, string npc)

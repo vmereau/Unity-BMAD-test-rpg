@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Gorm_Greeting
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Gorm. I cut stone for the Company, and in the evening I hit men for Silas. The stone pays less and complains less.
+  text: Gorm. I cut stone for the Company by day. In the evening I fight in the pit, for coin. I like it. The money goes home.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

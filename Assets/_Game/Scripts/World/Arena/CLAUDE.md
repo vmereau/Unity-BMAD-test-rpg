@@ -90,9 +90,11 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
 
 ## Champion lines (spec-arena-fights-8-champion-lines)
 
-- Once `WorldFact_Arena_Won_Cassius` is set, Hobb, Aldric (after his intro) and Jean (after his Respect topic) each have a one-shot `Champion` topic
+- Once `WorldFact_Arena_Won_Cassius` is set, Hobb, Aldric (after his intro), Jean (after his Respect topic), Gorm, Cassius
+  and Ebb each have a one-shot `Champion` topic
   (`Mem_<Folder>_Champion`, closed by `DialogueFact_<Folder>_Champion`). Nothing else changes. Data only; another speaker is
-  a memory and a topic, checked by `ArenaChampionLinesTests` (at least three). A Cassius killed before he was beaten makes no champion: no lines (one
+  a memory and a topic, checked by `ArenaChampionLinesTests` (at least three). Ebb has two versions by his fee plea's answer
+  (`_Repaid` / `_ToldOff`, sharing one heard-fact), none while it is unanswered. A Cassius killed before he was beaten makes no champion: no lines (one
   killed after the knockout still lost, and the lines stay). They don't say when it happened, so they hold on any later day.
 
 ## Rules
