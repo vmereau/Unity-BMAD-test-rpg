@@ -25,7 +25,7 @@ After a loss or a forfeit the player can sign up again, paying again, as long as
   - if the player loses, the nearest fighter walks up and executes him ("Die, you scum.");
   - every NPC the player kills during that fight is one more murder;
   - when the fight ends with a witness alive, the murder is final; with every witness dead, there is no crime.
-- At the final moment the interim rule applies, **once per death**: the victim's factions shun the player, with a fine (the fine story replaces it).
+- At the final moment each death becomes a **fine record** (spec-fine-records), naming the dead man. Its owners are his factions and the law of the area: the Company owns every death in its camp (a worker's: the Company; a gang man's: the gang and the Company). Each owner shuns the player until it is paid at its own authority (Voss, Brann), with its own fine: the base for its first record, plus its per-death step for each further record it owns. A man who kills a fellow member of his own faction is expelled; nobody attacks him on sight.
 - A fighter dead before his fight, by anyone's hand: his fight and quest are skipped, and the organiser says so in a line of his own. The next man is offered. If the champion is dead, the chain ends there.
 
 ## Saving

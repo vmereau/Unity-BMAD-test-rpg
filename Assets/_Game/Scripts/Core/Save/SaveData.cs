@@ -123,13 +123,16 @@ namespace Game.Core
         public string factionId;
         /// <summary><c>FactionStanding</c> name (Hostile / Neutral / Friendly / FormerMember).</summary>
         public string baseStanding;
-        /// <summary>Earned Shunned (crime, quest outcome) — cleared by the faction's fine.</summary>
+        /// <summary>Cast out (quest outcome; a murder before spec-fine-records) — cleared by the faction's fine.</summary>
         public bool earnedShunned;
         /// <summary>Held rank id; null = not a member.</summary>
         public string rankId;
         /// <summary>An exclusive join closed this faction's join-chain quests (spec-faction-3). Older saves: false.</summary>
         public bool joinChainClosed;
-        /// <summary>Witnessed murders not yet paid for (spec-faction-5): the fine grows with it. Older saves: 0.</summary>
+        /// <summary>
+        /// Legacy (spec-faction-5): witnessed murders not yet paid for. Always written as 0 now; read only from a save
+        /// without <see cref="FactionStateSaveData.fineRecords"/>, where it becomes unnamed fine records.
+        /// </summary>
         public int unpaidMurders;
         /// <summary>An earned Shunned or act-set Hostile revealed the faction (spec-faction-8). Older saves: false.</summary>
         public bool discoveredByStanding;
@@ -140,6 +143,20 @@ namespace Game.Core
     public class FactionStateSaveData
     {
         public List<FactionRecordSaveData> records = new List<FactionRecordSaveData>();
+        /// <summary>
+        /// Unpaid fine records (spec-fine-records). Null = an older save: its per-faction <c>unpaidMurders</c> are migrated.
+        /// Left null by default on purpose, so a missing list reads as null.
+        /// </summary>
+        public List<FineRecordSaveData> fineRecords;
+    }
+
+    /// <summary>One death of a final murder not fully paid: who died and the factions still owed a fine for it.</summary>
+    public class FineRecordSaveData
+    {
+        /// <summary>The victim's shown name; null = unnamed.</summary>
+        public string victimName;
+        /// <summary>Owner factions (<c>FactionSO.factionId</c>), recording order.</summary>
+        public List<string> ownerIds = new List<string>();
     }
 
     /// <summary>
@@ -175,6 +192,10 @@ namespace Game.Core
         public string key;
         /// <summary>The victim's catalog factions (<c>FactionSO.factionId</c>), resolved again on load.</summary>
         public List<string> factionIds = new List<string>();
+        /// <summary>The victim's shown name for its fine record (spec-fine-records); null = unnamed (older saves).</summary>
+        public string displayName;
+        /// <summary>The area law that owns the death too (spec-fine-records); null = none (older saves, no law, enemy).</summary>
+        public string lawFactionId;
     }
 
     /// <summary>One witness who fights or flees the murderer.</summary>

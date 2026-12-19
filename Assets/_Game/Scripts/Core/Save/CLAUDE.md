@@ -38,7 +38,8 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   `EntityBrain`, `ArenaMatch`) register in `OnEnable` / `OnDisable` with the static `FightRecord`; each gets the record or an
   empty one (older save) on every load, in any order; a throw is logged and never strands the load. **Extension point:** a
   new fight feature adds its own field to `FightSaveData` and its own participant — `FightSaveData.murder`
-  (`MurderSaveData`, participant `MurderFight`: victims, witness roles, fleers' spots; `Scripts/AI/KNOCKOUT.md` → Murder fight).
+  (`MurderSaveData`, participant `MurderFight`: victims with their shown name and owning law, witness roles, fleers' spots;
+  `Scripts/AI/KNOCKOUT.md` → Murder fight).
 - `SaveFileStore` — static, synchronous, never throws. Files `Application.persistentDataPath/Saves/save_{slot}.json`
   (slots `quick`, `auto`, `slot_1..10`), written to `*.tmp` then replaced. Error strings are public constants.
 - World time: optional `SaveData.worldTimeSeconds` (`double?`, null in older saves → no version bump), captured in
@@ -47,8 +48,10 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
 - Fact times: optional `SaveData.factSetTimes` (fact key → game seconds it turned true; null in older saves → every true
   fact counts as long elapsed), restored with the facts in `BeginLoad`, cleared on a failed start-menu load.
 - Player factions: optional `SaveData.factions` (`FactionStateSaveData`: per faction id, base standing name, earned-Shunned
-  flag, rank id, closed join chain, unpaid murders (spec-faction-5; 0 in older saves, dropped when not earned-Shunned);
-  null in older saves → fresh state), captured in `BuildSaveData`, restored with the facts in `BeginLoad`
+  (cast-out) flag, rank id, closed join chain; plus `fineRecords` (spec-fine-records: victim name + owner faction ids). A
+  save without `fineRecords` (null, never defaulted) is older: each earned-Shunned record's legacy `unpaidMurders` N becomes
+  N unnamed records and the flag is cleared; `unpaidMurders` is always written as 0 now. Null `factions` → fresh state),
+  captured in `BuildSaveData`, restored with the facts in `BeginLoad`
   (`WorldStateManager.RestoreFactions`, no events), reset in `FailLoad`. Derived shunning and discovery are not saved
   (computed from facts). Rules: `Scripts/Factions/CLAUDE.md`.
 - Journal seen counts: optional `SaveData.journalSeen` (quest id → paragraphs seen, for NEW ENTRY;

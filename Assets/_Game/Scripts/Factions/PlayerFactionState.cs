@@ -8,8 +8,9 @@ namespace Game.Factions
     /// The player's standings, memberships and ranks with every catalog faction (spec-faction-1-data-and-standing-core,
     /// faction-rules.md). Pure C#: owned by <c>WorldStateManager.Factions</c>, which passes its fact reader and raises
     /// <c>OnPlayerFactionChanged</c> from the changed callback. Stored per faction: base standing, earned-Shunned flag,
-    /// held rank, and whether a standing revealed the faction (spec-faction-8). Derived shunning, effective standing and the
-    /// fact-based discovery are computed on every read, never stored.
+    /// held rank, and whether a standing revealed the faction (spec-faction-8); plus the fine records of final murders
+    /// (spec-fine-records). Derived shunning, effective standing and the fact-based discovery are computed on every read,
+    /// never stored.
     /// </summary>
     public class PlayerFactionState
     {
@@ -18,10 +19,9 @@ namespace Game.Factions
         private class Record
         {
             public FactionStanding baseStanding;
-            public bool earnedShunned;
+            public bool earnedShunned; // cast out (quest, older save): the murder shun comes from the fine records
             public string rankId; // null = not a member
             public bool joinChainClosed; // an exclusive join closed this faction's join-chain quests (never reopens)
-            public int unpaidMurders; // witnessed murders since the last fine (spec-faction-5): the fine grows with it
             // An earned Shunned or an act-set Hostile revealed the faction (spec-faction-8): latched, so paying the fine
             // never hides the card again.
             public bool discoveredByStanding;
@@ -33,6 +33,8 @@ namespace Game.Factions
         private readonly Func<Fact, bool> _readFact;
         private readonly Action<FactionSO> _changed;
         private Dictionary<FactionSO, Record> _records = new Dictionary<FactionSO, Record>();
+        // One per death of a final murder not fully paid (spec-fine-records), in recording order.
+        private List<FineRecord> _fineRecords = new List<FineRecord>();
         // While a batch runs (TryApply / CanApply): changed factions held back until it succeeds. Null = raise at once.
         private List<FactionSO> _heldChanges;
         // Dry run (CanApply): refusals and changes are not logged.
@@ -87,12 +89,39 @@ namespace Game.Factions
             return list;
         }
 
+        /// <summary>
+        /// Earned Shunned: cast out (the stored flag) or the owner of an unpaid fine record (spec-fine-records). Read on
+        /// perception / dialogue paths: no allocation.
+        /// </summary>
         public bool IsEarnedShunned(FactionSO faction) =>
+            faction != null && (IsCastOut(faction) || GetUnpaidMurders(faction) > 0);
+
+        /// <summary>The stored earned-Shunned flag alone: cast out without a murder (a quest outcome, an older save).</summary>
+        public bool IsCastOut(FactionSO faction) =>
             faction != null && _records.TryGetValue(faction, out var r) && r.earnedShunned;
 
-        /// <summary>Witnessed murders against <paramref name="faction"/> not yet paid for (spec-faction-5).</summary>
-        public int GetUnpaidMurders(FactionSO faction) =>
-            faction != null && _records.TryGetValue(faction, out var r) ? r.unpaidMurders : 0;
+        /// <summary>Fine records <paramref name="faction"/> still owns: the deaths it asks a fine for (spec-fine-records).</summary>
+        public int GetUnpaidMurders(FactionSO faction)
+        {
+            if (faction == null) return 0;
+            int count = 0;
+            for (int i = 0; i < _fineRecords.Count; i++)
+                if (_fineRecords[i].IsOwnedBy(faction)) count++;
+            return count;
+        }
+
+        /// <summary>Every unpaid fine record, in recording order.</summary>
+        public IReadOnlyList<FineRecord> FineRecords => _fineRecords;
+
+        /// <summary>The fine records <paramref name="faction"/> still owns, in recording order (empty when none).</summary>
+        public List<FineRecord> FineRecordsOf(FactionSO faction)
+        {
+            var list = new List<FineRecord>();
+            if (faction == null) return list;
+            foreach (var record in _fineRecords)
+                if (record.IsOwnedBy(faction)) list.Add(record);
+            return list;
+        }
 
         /// <summary>The fine <paramref name="faction"/>'s authority asks now (<see cref="FactionSO.FineFor"/>); 0 for null.</summary>
         public int GetFine(FactionSO faction) => faction != null ? faction.FineFor(GetUnpaidMurders(faction)) : 0;
@@ -108,11 +137,12 @@ namespace Game.Factions
         public FactionStanding GetEarned(FactionSO faction)
         {
             if (faction == null) return FactionStanding.Neutral;
-            if (!_records.TryGetValue(faction, out var r)) return InitialOf(faction);
-            if (r.baseStanding == FactionStanding.Hostile) return FactionStanding.Hostile;
-            if (r.earnedShunned) return FactionStanding.Shunned;
-            if (r.rankId != null) return FactionStanding.Member;
-            return r.baseStanding;
+            _records.TryGetValue(faction, out var r);
+            var baseStanding = r != null ? r.baseStanding : InitialOf(faction);
+            if (baseStanding == FactionStanding.Hostile) return FactionStanding.Hostile;
+            if (IsEarnedShunned(faction)) return FactionStanding.Shunned;
+            if (r != null && r.rankId != null) return FactionStanding.Member;
+            return baseStanding;
         }
 
         /// <summary>
@@ -295,68 +325,78 @@ namespace Game.Factions
             return true;
         }
 
-        /// <summary>Sets or clears the earned Shunned (crime, quest outcome). Clearing returns the underlying standing.</summary>
+        /// <summary>
+        /// Casts the player out (<paramref name="shunned"/> true: the stored flag) or pardons him (false: the flag is cleared
+        /// and the faction leaves every fine record it owns, spec-fine-records). Clearing returns the underlying standing.
+        /// </summary>
         public void SetEarnedShunned(FactionSO faction, bool shunned)
         {
             if (!IsListed(faction, out var reason)) { Refuse("SetShunned", faction, reason); return; }
-            if (IsEarnedShunned(faction) == shunned) return;
+            if (shunned ? IsCastOut(faction) : !IsEarnedShunned(faction)) return;
             var record = GetOrCreate(faction);
             record.earnedShunned = shunned;
             if (shunned) record.discoveredByStanding = true;
-            if (!shunned) record.unpaidMurders = 0; // nothing left to pay for
+            else RemoveFineOwner(faction); // nothing left to pay for
             Log($"'{faction.name}' earned Shunned → {shunned}");
             Notify(faction);
         }
 
-        // ── Witnessed murder and fine (spec-faction-5-witnessed-murder-and-fine) ──
+        // ── Murder and fine records (spec-faction-5, spec-fine-records) ──────
 
         /// <summary>
-        /// A murder seen by a witness of each of <paramref name="factions"/> (catalog factions only; others and duplicates
-        /// are skipped): a member is expelled first (<see cref="Leave"/>, sub-factions included), then the faction is
-        /// earned-Shunned and its unpaid murders grow by one. One change per changed faction, after every record changed.
-        /// Returns the factions that now shun the player for it.
+        /// One death of a final murder: a fine record named <paramref name="victimName"/> (null = unnamed), owned by the
+        /// listed <paramref name="victimFactions"/> and the <paramref name="law"/> of the area (<see cref="MurderRules.FineOwners"/>;
+        /// pass null when the law owns nothing). A member of a victim faction is expelled first (<see cref="Leave"/>,
+        /// sub-factions included); the law alone never expels. Each owner shuns the player until paid. One change per
+        /// changed faction, after every record changed. Returns the owners (empty: no record).
         /// </summary>
-        public List<FactionSO> RecordWitnessedMurder(IReadOnlyList<FactionSO> factions)
+        public List<FactionSO> RecordWitnessedMurder(IReadOnlyList<FactionSO> victimFactions, FactionSO law = null,
+            string victimName = null)
         {
-            var shunning = new List<FactionSO>();
+            var owners = MurderRules.FineOwners(victimFactions, law, IsListed);
+            if (owners.Count == 0) return owners;
             var changed = new List<FactionSO>();
-            if (factions == null) return shunning;
-            for (int i = 0; i < factions.Count; i++)
+            for (int i = 0; victimFactions != null && i < victimFactions.Count; i++)
             {
-                var faction = factions[i];
-                if (!IsListed(faction) || shunning.Contains(faction)) continue;
-                if (IsMember(faction))
-                {
-                    Log($"murder of a fellow member — expelled from '{faction.name}'");
-                    LeaveRecords(faction, changed);
-                }
-                var record = GetOrCreate(faction);
-                record.earnedShunned = true;
-                record.discoveredByStanding = true;
-                record.unpaidMurders++;
-                Log($"'{faction.name}' witnessed a murder → earned Shunned, unpaid murders {record.unpaidMurders}");
-                shunning.Add(faction);
-                if (!changed.Contains(faction)) changed.Add(faction);
+                var faction = victimFactions[i];
+                if (!owners.Contains(faction) || !IsMember(faction) || changed.Contains(faction)) continue;
+                Log($"murder of a fellow member — expelled from '{faction.name}'");
+                LeaveRecords(faction, changed);
+            }
+            _fineRecords.Add(new FineRecord(victimName, owners));
+            foreach (var owner in owners)
+            {
+                GetOrCreate(owner).discoveredByStanding = true;
+                Log($"'{owner.name}' asks a fine for the death of {victimName ?? "someone"} → earned Shunned, unpaid murders {GetUnpaidMurders(owner)}");
+                if (!changed.Contains(owner)) changed.Add(owner);
             }
             foreach (var f in changed) Notify(f);
-            return shunning;
+            return owners;
         }
 
         /// <summary>
-        /// Pays the fine: clears the earned Shunned and the unpaid murders. Refused when the player isn't earned-Shunned
-        /// by the faction (a derived shunning has no fine). Never restores a membership. Gold is the caller's business.
+        /// Pays the fine: clears the cast-out flag and takes the faction off every fine record it owns (a record with no
+        /// owner left is gone; the other owners still ask theirs). Refused when the player isn't earned-Shunned by the
+        /// faction (a derived shunning has no fine). Never restores a membership. Gold is the caller's business.
         /// </summary>
         public bool TryPayFine(FactionSO faction, out string reason)
         {
             reason = null;
             if (!IsListed(faction, out reason)) return Refuse("PayFine", faction, reason);
             if (!IsEarnedShunned(faction)) return Refuse("PayFine", faction, reason = "no fine owed (not earned-Shunned)");
-            var record = _records[faction];
-            record.earnedShunned = false;
-            record.unpaidMurders = 0;
+            GetOrCreate(faction).earnedShunned = false;
+            RemoveFineOwner(faction);
             Log($"fine paid to '{faction.name}' → earned Shunned cleared");
             Notify(faction);
             return true;
+        }
+
+        // Takes the faction off every fine record; a record left with no owner is dropped.
+        private void RemoveFineOwner(FactionSO faction)
+        {
+            for (int i = _fineRecords.Count - 1; i >= 0; i--)
+                if (_fineRecords[i].RemoveOwner(faction) && _fineRecords[i].Owners.Count == 0)
+                    _fineRecords.RemoveAt(i);
         }
 
         // ── Authored act lists (dialogue choices, rewards) ─────────────────────
@@ -381,6 +421,12 @@ namespace Game.Factions
 
             var snapshot = new Dictionary<FactionSO, Record>(_records.Count);
             foreach (var pair in _records) snapshot[pair.Key] = pair.Value.Clone();
+            // The acts work on clones of the fine records: a dry run or a refusal leaves the live list and its records
+            // untouched, and a success copies the result back into the same list object.
+            var liveFines = _fineRecords;
+            var workFines = new List<FineRecord>(liveFines.Count);
+            foreach (var fine in liveFines) workFines.Add(fine.Clone());
+            _fineRecords = workFines;
             var held = new List<FactionSO>();
             bool wasQuiet = _quiet;
             _heldChanges = held;
@@ -405,6 +451,12 @@ namespace Game.Factions
                 _heldChanges = null;
                 _quiet = wasQuiet;
                 if (!ok || dryRun) _records = snapshot;
+                else
+                {
+                    liveFines.Clear();
+                    liveFines.AddRange(workFines);
+                }
+                _fineRecords = liveFines;
             }
             if (!ok)
             {
@@ -459,9 +511,17 @@ namespace Game.Factions
                     earnedShunned = pair.Value.earnedShunned,
                     rankId = pair.Value.rankId,
                     joinChainClosed = pair.Value.joinChainClosed,
-                    unpaidMurders = pair.Value.unpaidMurders,
                     discoveredByStanding = pair.Value.discoveredByStanding
                 });
+            }
+            // Always written (even empty): a save without the list is an older one, migrated on load.
+            data.fineRecords = new List<FineRecordSaveData>(_fineRecords.Count);
+            foreach (var fine in _fineRecords)
+            {
+                var saved = new FineRecordSaveData { victimName = fine.VictimName };
+                foreach (var owner in fine.Owners)
+                    if (owner != null && !string.IsNullOrEmpty(owner.FactionId)) saved.ownerIds.Add(owner.FactionId);
+                if (saved.ownerIds.Count > 0) data.fineRecords.Add(saved);
             }
             return data;
         }
@@ -470,13 +530,18 @@ namespace Game.Factions
         public void Restore(FactionStateSaveData data)
         {
             _records.Clear();
-            if (data?.records == null || data.records.Count == 0) return;
+            _fineRecords.Clear();
+            int savedRecords = data?.records?.Count ?? 0;
+            int savedFines = data?.fineRecords?.Count ?? 0;
+            if (savedRecords == 0 && savedFines == 0) return;
             if (_catalog == null)
             {
-                GameLog.Error(TAG, $"Restore: no faction catalog on WorldStateManager — {data.records.Count} saved faction record(s) dropped");
+                GameLog.Error(TAG, $"Restore: no faction catalog on WorldStateManager — {savedRecords} saved faction record(s) and {savedFines} fine record(s) dropped");
                 return;
             }
-            foreach (var saved in data.records)
+            // An older save (no fine record list) kept a murder count per faction: migrated below into unnamed records.
+            bool migrateCounts = data.fineRecords == null;
+            foreach (var saved in data.records ?? new List<FactionRecordSaveData>())
             {
                 if (saved == null) continue;
                 var faction = _catalog.FindById(saved.factionId);
@@ -486,16 +551,26 @@ namespace Game.Factions
                     continue;
                 }
                 if (_records.ContainsKey(faction))
+                {
                     GameLog.Warn(TAG, $"Restore: duplicate record for '{saved.factionId}' — the last one wins");
+                    RemoveFineOwner(faction); // the earlier duplicate's migrated records go with it
+                }
 
                 var record = new Record
                 {
                     earnedShunned = saved.earnedShunned, joinChainClosed = saved.joinChainClosed, baseStanding = InitialOf(faction),
                     // Older saves have no flag: a saved earned Shunned still reveals (the act-set Hostile case below).
-                    discoveredByStanding = saved.discoveredByStanding || saved.earnedShunned,
-                    // Unpaid murders only count while earned-Shunned (paying clears both); older saves read 0.
-                    unpaidMurders = saved.earnedShunned ? Math.Max(0, saved.unpaidMurders) : 0
+                    discoveredByStanding = saved.discoveredByStanding || saved.earnedShunned
                 };
+                // Older save: N unpaid murders (counted only while earned-Shunned) become N unnamed records it owns, and
+                // the shun now comes from them (the flag is cleared).
+                if (migrateCounts && saved.earnedShunned && saved.unpaidMurders > 0)
+                {
+                    for (int i = 0; i < saved.unpaidMurders; i++)
+                        _fineRecords.Add(new FineRecord(null, new[] { faction }));
+                    record.earnedShunned = false;
+                    GameLog.Info(TAG, $"Restore: '{faction.name}' — {saved.unpaidMurders} unpaid murder(s) of an older save became unnamed fine records");
+                }
                 if (Enum.TryParse(saved.baseStanding, out FactionStanding parsed) &&
                     (parsed == FactionStanding.Hostile || parsed == FactionStanding.Neutral ||
                      parsed == FactionStanding.Friendly || parsed == FactionStanding.FormerMember))
@@ -524,7 +599,31 @@ namespace Game.Factions
                 }
                 _records[faction] = record;
             }
+            if (!migrateCounts) RestoreFineRecords(data.fineRecords);
             DropOrphanSubMemberships();
+        }
+
+        // Unknown owner ids are dropped from their record; a record left with no owner is skipped.
+        private void RestoreFineRecords(List<FineRecordSaveData> saved)
+        {
+            foreach (var fine in saved)
+            {
+                if (fine?.ownerIds == null) continue;
+                var owners = new List<FactionSO>(fine.ownerIds.Count);
+                foreach (var id in fine.ownerIds)
+                {
+                    var owner = _catalog.FindById(id);
+                    if (owner == null) GameLog.Warn(TAG, $"Restore: fine record of {fine.victimName ?? "someone"} — unknown owner '{id}' dropped");
+                    else if (!owners.Contains(owner)) owners.Add(owner);
+                }
+                if (owners.Count == 0)
+                {
+                    GameLog.Warn(TAG, $"Restore: fine record of {fine.victimName ?? "someone"} has no known owner — skipped");
+                    continue;
+                }
+                _fineRecords.Add(new FineRecord(fine.victimName, owners));
+                foreach (var owner in owners) GetOrCreate(owner).discoveredByStanding = true;
+            }
         }
 
         // A sub-faction membership needs its parent's (the parent may have been skipped or lost its rank on load).

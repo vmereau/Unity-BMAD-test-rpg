@@ -46,8 +46,8 @@
   anyone else, a fall or an unknown source never is). Before `Die`, `CollectWitnessedMurder` takes the victim's catalog
   factions (combat + `NPCEntity.ServiceFaction`) and asks `EntityBrain.CollectMurderWitnessFactions` who sees it now
   (`PERCEPTION.md` → Murder witnesses); after `Die`, `RecordMurder` hands the factions a witness belongs to to
-  `PlayerFactionState.RecordWitnessedMurder` (listeners see a dead victim) (earned Shunned, expulsion of a member, the fine grows —
-  `Scripts/Factions/CLAUDE.md` → Murder and fine). No report step and no witness reaction. **This immediate rule is only
+  `PlayerFactionState.RecordWitnessedMurder` (listeners see a dead victim): one named fine record owned by those factions,
+  no area law (earned Shunned until each is paid, expulsion of a member — `Scripts/Factions/CLAUDE.md` → Murder and fine). No report step and no witness reaction. **This immediate rule is only
   the fallback of a region without a `MurderFight`**; StartingTown has one (below).
 
 ## Murder fight (spec-murder-fight)
@@ -92,8 +92,11 @@ the **pending murder**: victims + witnesses. Pure rules in `MurderFightRules` (`
   `murderExecutionTimeout` → `Execute(null)` (death). Downed while swimming → plain death.
 - **Settling** (each `Update`, never while the player is unconscious — downed or knocked out by anyone — or dead): no
   enabled witness Engaging / Attacking / Warning on him, Searching with him as aggro target, Fleeing or ExecutingPlayer → **final** if a witness lives (unconscious counts),
-  else **no crime**. Final records every death once: `RecordWitnessedMurder(victim's catalog factions)` (no witness-faction
-  filter; interim until the fine story), authority-dead log as before. Then the murder clears (`LeaveMurder`: roles off, a
+  else **no crime**. Final makes every death one **fine record** (spec-fine-records): `RecordWitnessedMurder(victim's catalog
+  factions, law, name)`, no witness-faction filter. The law = `AreaLaw.CurrentLaw` read when the victim joins (`AddVictim`),
+  unless it is hostile to one of the victim's factions (combat lists either way, or the catalog pair); the name =
+  `NPCEntity.entityName`. Both are saved per victim (`MurderVictimSaveData.displayName` / `lawFactionId`). Authority-dead
+  log as before. Then the murder clears (`LeaveMurder`: roles off, a
   fleer stops) — no attack on sight afterwards.
 - **Region unload** (`OnDisable`, not loading) → settles at once by "a witness alive" (a downed player is released:
   `RecoverFromExecution`); during a load → dropped (the load restores its own record); leaving play / quitting

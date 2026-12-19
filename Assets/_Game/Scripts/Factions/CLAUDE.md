@@ -10,7 +10,8 @@
 
 | Piece | Role |
 |---|---|
-| `PlayerFactionState` (pure C#) | The player's record per catalog faction: base standing, earned-Shunned flag, held rank id, closed join chain, unpaid murders, discovered-by-standing latch. Owned by `WorldStateManager.Factions` (created in its `Awake` with `GetFact` as the fact reader). Saved as `SaveData.factions` (`CaptureFactions` / `RestoreFactions`; null = fresh state, older saves need no migration). |
+| `PlayerFactionState` (pure C#) | The player's record per catalog faction: base standing, cast-out (earned-Shunned) flag, held rank id, closed join chain, discovered-by-standing latch; plus the **fine records** of murders (spec-fine-records). Owned by `WorldStateManager.Factions` (created in its `Awake` with `GetFact` as the fact reader). Saved as `SaveData.factions` (`CaptureFactions` / `RestoreFactions`; null = fresh state; older saves' murder counts are migrated, see **Murder and fine**). |
+| `FineRecord` | One death of a final murder not fully paid: `VictimName` (null = unnamed) and `Owners` (factions still asking a fine). Read-only outside the state (`FineRecords`, `FineRecordsOf(f)`). |
 | `FactionSO` (player-faction part) | `factionId` (save key, never rename), emblem, `knownFromStart` / `revealFacts` (any one true reveals), `initialStanding` (Hostile / Neutral / Friendly only), `parentFaction` (sub-faction), ranks, lore, `authorityNpc`, `fineGold` / `fineGoldPerExtraMurder` (`FineFor`). The combat lists (`_hostileFactions`, `_alliedFactions`) are a separate, older system. |
 | `FactionRank` | `rankId`, `title`, `previousRankId` (empty = first rank). Ranks chain and may branch; rank N = `RankTier` (chain depth), the ranks held = `RanksHeld` (chain path). Bundle lists (armor, stock, quests, trainers, area ids) are data only until the stories that read them. |
 | `FactionCatalogSO` | `Data/Factions/FactionCatalog`: the factions the player can stand with + `FactionPairRelation`s. Only listed factions (with a `factionId`) can change; a missing pair = every switch off. |
@@ -18,8 +19,8 @@
 | `FactionAct` (`ScriptableObjects/Factions/`) | Authored change: Join (optional `rankId`, empty = first rank) / Leave / SetRank / SetStanding (Hostile / Neutral / Friendly) / PayFine (see **Murder and fine**). Carried by `ChoiceOption.factionActs` (`Scripts/World/DIALOGUE_SYSTEM.md`) and `PlayerRewardSO._factionActs` (applied in `PlayerRewards.ApplyRewards`, a refusal = warning, the other rewards still pay). `FactionAct.Problem(act, catalog)` = Quest Explorer V28. |
 | Faction facts (`ScriptableObjects/Facts/FactionFact` + `FactionMemberFact` / `FactionRankFact` / `FactionStandingFact`) | Computed facts any reader can gate on — `Data/Facts/CLAUDE.md`. |
 | `ShunnedRules` (static, pure) | What a faction that shuns the player refuses: which NPCs shun, kept topics, brush-off line, area factions, fine topic visibility — see **Shunned** below. `ShunnedBehaviorTests`. |
-| `MurderRules` (static, pure) | Which of a murder victim's factions a witness belongs to, and the gold a choice's `PayFine` acts cost — see **Murder and fine**. `MurderFineTests`. |
-| `AreaLaw` (scene component) | The law of an area (spec-camp-brawl-response): one per region scene (StartingTown root `AreaRules` → `Faction_Company`), covering the whole loaded region. `AreaLaw.CurrentLaw` (null = no law); a second enabled one is ignored with a warning. Its members defend any NPC their faction isn't hostile to (`Scripts/AI/RELATIONS.md` → Area law). Story 4 of the witnessed-murder brief reads it as an owner of murder fines |
+| `MurderRules` (static, pure) | Which of a murder victim's factions a witness belongs to (fallback rule), who owns a death's fine record (`FineOwners`), and the gold a choice's `PayFine` acts cost — see **Murder and fine**. `MurderFineTests`, `FineRecordsTests`. |
+| `AreaLaw` (scene component) | The law of an area (spec-camp-brawl-response): one per region scene (StartingTown root `AreaRules` → `Faction_Company`), covering the whole loaded region. `AreaLaw.CurrentLaw` (null = no law); a second enabled one is ignored with a warning. Its members defend any NPC their faction isn't hostile to (`Scripts/AI/RELATIONS.md` → Area law). It also owns every murder a `MurderFight` of its region settles, unless it is the victim's enemy (fine records, **Murder and fine**; the read happens when the victim joins the pending murder) |
 | `IsAuthorityDead(f)` | Read-only: the faction's authority NPC's `KilledFact` is set (the Faction screen's fix line then says no one takes the fine). |
 | `ShunnersOf(f)` | The held memberships `f` shuns now (catalog order) — the causes of its derived shunning, read by the Faction screen (`Scripts/UI/Factions/CLAUDE.md`). Read-only, same live read as `IsDerivedShunned`. |
 | `OnPlayerFactionChanged` (`GameEventSO_Faction`) | Raised once per faction whose record changed, after every record of a `Leave` cascade changed. Never by `Restore` and not by a relation-switch fact flipping (derived values are pull-only): listeners that cache faction state must re-read it on `OnLoadFinished`. `WorldStateManager` also raises `OnFactChanged` with key `Faction.{factionId}` (`FactionFact.KeyFor`) for each one, so quest parts / the quest log re-check faction facts. A relation fact flip already raises its own `OnFactChanged` (the any-key readers re-check derived shunning then). |
@@ -33,7 +34,7 @@
   what puts it on the standing system — list entries between it and `Faction_Player` (its own naming the player, the
   player's naming it, hostile and allied) are then ignored. Without a player, a `WorldStateManager` or a catalog (a
   region played without Core) the lists apply, so keep a catalog faction's lists consistent with its initial standing.
-- **Earned** = Hostile base → Hostile; else the earned-Shunned flag → Shunned; else member → Member; else the base.
+- **Earned** = Hostile base → Hostile; else earned Shunned (the cast-out flag or an owned fine record) → Shunned; else member → Member; else the base.
   **Effective** = earned Hostile stays Hostile; else derived shunning (a held membership another faction shuns) → Shunned; else earned.
   Derived shunning, effective standing, fact-based discovery and lore unlocks are computed, never stored.
 - **Refusals** (`TryJoin` / `TrySetRank` / `TrySetBaseStanding` return false + a reason, logged as Info):
@@ -97,23 +98,37 @@
 ## Murder and fine (spec-faction-5-witnessed-murder-and-fine)
 
 - **Murder fight first** (spec-murder-fight): in a region with a `MurderFight` (StartingTown), the crime is decided only when
-  the witnesses' fight ends; at **final**, each death calls `RecordWitnessedMurder(victim's catalog factions)` **once per
-  death**, without the witness-faction filter below (`Scripts/AI/KNOCKOUT.md` → Murder fight). The rules below are the
-  fallback of a region without one. `AreFactionsHostile(a, b)` reads the catalog pair relation (a witness of the victim's
+  the witnesses' fight ends; at **final**, each death becomes one fine record (below) owned by the victim's catalog factions
+  and the area law, without the witness-faction filter (`Scripts/AI/KNOCKOUT.md` → Murder fight). The witness filter below
+  is the fallback of a region without one. `AreFactionsHostile(a, b)` reads the catalog pair relation (a witness of the victim's
   enemies stays out).
 - **Murder** = the player executes an unconscious NPC (`EntityHealth.CollectWitnessedMurder` / `RecordMurder`, `Scripts/AI/KNOCKOUT.md`). Its
   **witnesses** are checked once, at that moment (`Scripts/AI/PERCEPTION.md` → Murder witnesses), in any state including
   combat. A victim faction (combat + service, catalog only) is offended when a witness has it as combat or service
   faction (`MurderRules.WitnessedFactions`). No witness of the victim's factions → nothing happens.
-- **`RecordWitnessedMurder(factions)`**: per offended faction, a member is expelled first (`Leave` records, sub-factions
-  included, join chain untouched), then earned Shunned and `unpaidMurders` + 1. One change per changed faction, after
-  every record changed. Killing the witness afterwards changes nothing (no report step).
-- **Fine** = `FactionSO.FineFor(unpaid)` = `fineGold + fineGoldPerExtraMurder × (unpaid − 1)`, never below `fineGold`
-  (`GetFine`). Saved as `FactionRecordSaveData.unpaidMurders`; restored only with the earned-Shunned flag.
-- **`PayFine` act** (`TryPayFine`): refused unless earned-Shunned (a derived shunning has no fine), clears the flag and the
-  count, never restores a membership. In a dialogue choice the fine is added to the gold cost
-  (`DialogueSystem.EffectiveGoldCost`, `Scripts/World/DIALOGUE_SYSTEM.md`); in a reward it is a free pardon.
-  `SetEarnedShunned(f, false)` also zeroes the count.
+- **Fine records** (spec-fine-records): `RecordWitnessedMurder(victimFactions, law, victimName)` adds one record per death.
+  **Owners** = `MurderRules.FineOwners`: the listed victim factions, then the listed law, no duplicates (the caller passes a
+  null law when there is none or it is hostile to the victim's factions, `MurderRules.IsLawEnemyOfVictim`; the fallback
+  passes none). Returns the owners;
+  none → no record. A member of a **victim** faction is expelled first (`Leave` records, sub-factions included, join chain
+  untouched); being the law alone never expels. One change per changed faction, after every record changed. Killing the
+  witness afterwards changes nothing (no report step).
+- **Earned Shunned** = the stored flag (now only "cast out": `SetEarnedShunned(f, true)` from a quest, an older save) **or**
+  owning a record (`IsEarnedShunned`, allocation-free; `IsCastOut` = the flag alone). A murder never sets the flag.
+- **Fine** = `FactionSO.FineFor(n)` with n = the records the faction owns (`GetUnpaidMurders`): `fineGold +
+  fineGoldPerExtraMurder × (n − 1)`, never below `fineGold` (a cast-out with no record pays `fineGold`). Each owner counts
+  only its own records: a gang member's death counts once for the gang and once for the Company.
+- **`PayFine` act** (`TryPayFine`): refused unless earned-Shunned (a derived shunning has no fine); clears the flag and takes
+  the faction off every record it owns (a record with no owner left is gone; the other owners still ask theirs), never
+  restores a membership. In a dialogue choice the fine is added to the gold cost (`DialogueSystem.EffectiveGoldCost`,
+  `Scripts/World/DIALOGUE_SYSTEM.md`); in a reward it is a free pardon. `SetEarnedShunned(f, false)` pardons the same way.
+  A refused act list rolls the records back with the rest.
+- **Save:** `FactionStateSaveData.fineRecords` (victim name, owner ids; an unknown owner is dropped, an ownerless record
+  skipped). A save without the list (older) turns each earned-Shunned faction's legacy `unpaidMurders` N into N unnamed
+  records it owns and clears its flag (a duplicated faction entry migrates once); `unpaidMurders` is always written as 0 now.
+- **Shown:** Faction screen cause names the dead (`Scripts/UI/Factions/CLAUDE.md`); the fine topics need nothing new
+  (`OwesFineTo` reads the earned Shunned, the choice cost is the owner's fine). Dialogue lines name nobody.
+  Several authorities per faction: later.
 - **Authority NPC dead** → no fallback: the Shunned stays (one Info log at the murder). Company: Voss
   (`Data/NPCs/Warden/CLAUDE.md`). Quest Explorer **V31** checks the wiring (`Editor/QuestExplorer/CLAUDE.md`).
 

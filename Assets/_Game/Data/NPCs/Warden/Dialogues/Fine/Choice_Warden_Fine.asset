@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Warden_Fine
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: A Company man is dead, and Company eyes saw whose hand did it. The ledger has a column for that, and a price beside it. Pay it, or stay away from what is ours.
+  text: Blood was spilled in the Company's camp, and the Company keeps the peace here. The ledger has a column for that, and a price beside it. Pay it, or stay away from what is ours.
   nextNode: {fileID: 0}
   _id: 451e4f3f7edbf6d41aa9a0887654dec7
   choices:

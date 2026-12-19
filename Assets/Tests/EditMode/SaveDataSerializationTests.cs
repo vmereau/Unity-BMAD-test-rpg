@@ -106,7 +106,7 @@ namespace Tests.EditMode
             {
                 victims = new List<MurderVictimSaveData>
                 {
-                    new MurderVictimSaveData { key = "worker-guid", factionIds = new List<string> { "company" } }
+                    new MurderVictimSaveData { key = "worker-guid", factionIds = new List<string> { "company" }, displayName = "Tob", lawFactionId = "company" }
                 },
                 witnesses = new List<MurderWitnessSaveData>
                 {
@@ -120,6 +120,8 @@ namespace Tests.EditMode
             Assert.AreEqual(1, copy.fight.murder.victims.Count);
             Assert.AreEqual("worker-guid", copy.fight.murder.victims[0].key);
             CollectionAssert.AreEqual(new[] { "company" }, copy.fight.murder.victims[0].factionIds);
+            Assert.AreEqual("Tob", copy.fight.murder.victims[0].displayName);
+            Assert.AreEqual("company", copy.fight.murder.victims[0].lawFactionId);
             Assert.AreEqual(2, copy.fight.murder.witnesses.Count);
             Assert.AreEqual("Fight", copy.fight.murder.witnesses[0].role);
             Assert.IsFalse(copy.fight.murder.witnesses[0].hunting);
@@ -128,6 +130,29 @@ namespace Tests.EditMode
             Assert.IsTrue(fleer.hunting);
             Assert.AreEqual(new Vector3(7f, 0f, 8f), fleer.position.To());
             Assert.AreEqual(55f, fleer.health);
+        }
+
+        [Test]
+        public void Factions_RoundTrip_FineRecords_AndOlderSaveReadsNull()
+        {
+            var data = BuildFull();
+            data.factions.fineRecords = new List<FineRecordSaveData>
+            {
+                new FineRecordSaveData { victimName = "Ketch", ownerIds = new List<string> { "gang", "company" } },
+                new FineRecordSaveData { victimName = null, ownerIds = new List<string> { "company" } }
+            };
+
+            var copy = JsonConvert.DeserializeObject<SaveData>(JsonConvert.SerializeObject(data));
+            Assert.AreEqual(2, copy.factions.fineRecords.Count);
+            Assert.AreEqual("Ketch", copy.factions.fineRecords[0].victimName);
+            CollectionAssert.AreEqual(new[] { "gang", "company" }, copy.factions.fineRecords[0].ownerIds);
+            Assert.IsNull(copy.factions.fineRecords[1].victimName);
+
+            // A save written before fine records has no list: it must read as null (the migration's signal).
+            var obj = JObject.FromObject(data);
+            Assert.IsTrue(((JObject)obj["factions"]).Remove("fineRecords"));
+            var older = JsonConvert.DeserializeObject<SaveData>(obj.ToString());
+            Assert.IsNull(older.factions.fineRecords);
         }
 
         [Test]

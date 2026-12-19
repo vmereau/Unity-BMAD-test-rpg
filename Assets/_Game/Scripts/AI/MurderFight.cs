@@ -13,8 +13,8 @@ namespace Game.AI
     /// and the crime is only decided when that fight ends. Holds the victims (every later execute and every NPC the player
     /// kills while pending join them) and the witnesses who fight or flee (<see cref="MurderFightRules"/>). A witness's
     /// 0-HP blow downs the player for execution; the nearest free fighter walks up and stomps. Once no witness hunts or
-    /// runs from the player any more, the murder is final when one of them lives (each death recorded with the victim's
-    /// catalog factions), else no crime. Saved through the fight record. One per region scene (StartingTown
+    /// runs from the player any more, the murder is final when one of them lives (each death becomes a fine record owned by
+    /// the victim's catalog factions and the area law, spec-fine-records), else no crime. Saved through the fight record. One per region scene (StartingTown
     /// <c>AreaRules</c>); a region without one keeps the immediate rule of <c>EntityHealth.Execute</c>.
     /// </summary>
     public class MurderFight : MonoBehaviour, IFightRecordParticipant
@@ -35,6 +35,8 @@ namespace Game.AI
             public string key;
             public string name;
             public NPCEntity npc;
+            public string displayName; // its fine record's name (NPCEntity.entityName), null = unnamed
+            public string lawFactionId; // the area law that owns the death too, read when it joined; null = none
             public readonly List<string> factionIds = new();
         }
 
@@ -194,6 +196,7 @@ namespace Game.AI
                 for (int i = 0; i < _victims.Count; i++)
                     if (_victims[i].key == entry.key) return;
             entry.npc = id != null ? id.Entity as NPCEntity : null;
+            if (entry.npc != null && !string.IsNullOrEmpty(entry.npc.entityName)) entry.displayName = entry.npc.entityName;
 
             PlayerFactionState state = FactionState;
             if (state != null)
@@ -207,6 +210,11 @@ namespace Game.AI
                 }
                 foreach (FactionSO f in factions)
                     if (state.IsListed(f) && !string.IsNullOrEmpty(f.FactionId)) entry.factionIds.Add(f.FactionId);
+                // The law of the area where it happened owns the death too, unless it is the victim's enemy.
+                FactionSO law = AreaLaw.CurrentLaw;
+                if (law != null && state.IsListed(law) && !string.IsNullOrEmpty(law.FactionId) &&
+                    !MurderRules.IsLawEnemyOfVictim(law, factions, state.AreFactionsHostile))
+                    entry.lawFactionId = law.FactionId;
             }
             _victims.Add(entry);
             GameLog.Info(TAG, $"{victim.name} joins the pending murder ({_victims.Count} death(s), {_witnesses.Count} witness(es))");
@@ -310,8 +318,8 @@ namespace Game.AI
         private static PlayerFactionState FactionState =>
             WorldStateManager.Instance != null ? WorldStateManager.Instance.Factions : null;
 
-        // Final: every death is recorded once with the victim's catalog factions (interim rule until the fine story); then
-        // the murder clears either way and the witnesses go back to their lives (no attack on sight).
+        // Final: every death becomes one fine record (its owners: the victim's catalog factions + the area law, spec-fine-records);
+        // then the murder clears either way and the witnesses go back to their lives (no attack on sight).
         private void Finish(MurderOutcome outcome, string reason)
         {
             if (outcome == MurderOutcome.Final)
@@ -336,12 +344,19 @@ namespace Game.AI
                 if (f != null) factions.Add(f);
                 else GameLog.Warn(TAG, $"{victim.name}: faction '{id}' is no longer in the catalog — skipped");
             }
-            if (factions.Count == 0)
+            FactionSO law = null;
+            if (!string.IsNullOrEmpty(victim.lawFactionId))
             {
-                GameLog.Info(TAG, $"{victim.name} belongs to no catalog faction — no consequence");
+                law = catalog != null ? catalog.FindById(victim.lawFactionId) : null;
+                if (law == null) GameLog.Warn(TAG, $"{victim.name}: law faction '{victim.lawFactionId}' is no longer in the catalog — skipped");
+            }
+            List<FactionSO> owners = state.RecordWitnessedMurder(factions, law, victim.displayName);
+            if (owners.Count == 0)
+            {
+                GameLog.Info(TAG, $"{victim.name}: no catalog faction and no area law owns the death — no consequence");
                 return;
             }
-            foreach (FactionSO faction in state.RecordWitnessedMurder(factions))
+            foreach (FactionSO faction in owners)
             {
                 NPCEntity authority = faction.AuthorityNpc;
                 bool authorityDead = authority != null && (authority == victim.npc ||
@@ -379,7 +394,7 @@ namespace Game.AI
                     GameLog.Warn(TAG, $"{victim.name} has no KilledFact GUID — its death isn't saved with the murder");
                     continue;
                 }
-                var saved = new MurderVictimSaveData { key = victim.key };
+                var saved = new MurderVictimSaveData { key = victim.key, displayName = victim.displayName, lawFactionId = victim.lawFactionId };
                 saved.factionIds.AddRange(victim.factionIds);
                 data.victims.Add(saved);
             }
@@ -400,7 +415,11 @@ namespace Game.AI
             foreach (MurderVictimSaveData saved in data.victims)
             {
                 if (saved == null || string.IsNullOrEmpty(saved.key)) continue;
-                var victim = new Victim { key = saved.key, name = saved.key };
+                var victim = new Victim
+                {
+                    key = saved.key, name = saved.displayName ?? saved.key, displayName = saved.displayName,
+                    lawFactionId = saved.lawFactionId
+                };
                 if (saved.factionIds != null) victim.factionIds.AddRange(saved.factionIds);
                 _victims.Add(victim);
             }

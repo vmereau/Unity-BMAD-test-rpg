@@ -77,6 +77,8 @@ namespace Game.UI
         public const string UNDISCOVERED_NAME = "? ? ?";
         public const string UNDISCOVERED_DETAILS = "You know nothing of this faction yet.";
         public const string CAUSE_MURDER = "Murder witnessed.";
+        /// <summary>Murder cause naming the dead: "Murder witnessed: Tob, Worker." (spec-fine-records).</summary>
+        public const string CAUSE_MURDER_NAMED_PREFIX = "Murder witnessed: ";
         public const string CAUSE_CAST_OUT = "You have been cast out.";
         public const string FIX_NO_AUTHORITY = "No one will take your fine.";
         /// <summary>Shown for a faction with no <c>factionName</c>: never an asset name in player text.</summary>
@@ -151,10 +153,14 @@ namespace Game.UI
             return card;
         }
 
-        /// <summary>The earned Shunned cause and fix: the murder count decides the cause, the (living) authority NPC the fix.</summary>
+        /// <summary>
+        /// The earned Shunned cause and fix: the faction's fine records decide the cause (naming their dead), the (living)
+        /// authority NPC the fix.
+        /// </summary>
         public static ShunnedBlock EarnedBlock(PlayerFactionState state, FactionSO faction)
         {
-            string cause = state.GetUnpaidMurders(faction) > 0 ? CAUSE_MURDER : CAUSE_CAST_OUT;
+            var owned = state.FineRecordsOf(faction);
+            string cause = owned.Count > 0 ? MurderCause(owned) : CAUSE_CAST_OUT;
             var authority = faction.AuthorityNpc;
             // A dead authority takes no fine (spec-faction-7): the same line as no authority at all.
             string fix = authority == null || state.IsAuthorityDead(faction) ? FIX_NO_AUTHORITY
@@ -162,6 +168,22 @@ namespace Game.UI
                     ? $"Pay the fine ({state.GetFine(faction)}g) to {authority.entityName}."
                     : $"Pay the fine ({state.GetFine(faction)}g)."; // never the NPC's asset name
             return new ShunnedBlock(cause, fix);
+        }
+
+        /// <summary>
+        /// "Murder witnessed: Tob, Worker." — the named dead of <paramref name="records"/> in recording order, repeats kept
+        /// (no count: the fine is the only number shown); unnamed records are left out, and none named → <see cref="CAUSE_MURDER"/>.
+        /// </summary>
+        public static string MurderCause(IReadOnlyList<FineRecord> records)
+        {
+            var sb = new StringBuilder();
+            for (int i = 0; records != null && i < records.Count; i++)
+            {
+                string name = records[i]?.VictimName;
+                if (string.IsNullOrEmpty(name)) continue;
+                sb.Append(sb.Length == 0 ? CAUSE_MURDER_NAMED_PREFIX : ", ").Append(name);
+            }
+            return sb.Length == 0 ? CAUSE_MURDER : sb.Append('.').ToString();
         }
 
         /// <summary>

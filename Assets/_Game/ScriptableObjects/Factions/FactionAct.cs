@@ -10,8 +10,9 @@ namespace Game.Factions
         Leave,
         SetRank,
         SetStanding,
-        /// <summary>Clears the earned Shunned and the unpaid murders (spec-faction-5). In a dialogue choice the faction's
-        /// fine is added to the choice's gold cost; in a reward it is a pardon (no gold).</summary>
+        /// <summary>Clears the cast-out flag and takes the faction off its fine records (spec-faction-5, spec-fine-records:
+        /// the other owners still ask theirs). In a dialogue choice the faction's fine is added to the choice's gold cost;
+        /// in a reward it is a pardon (no gold).</summary>
         PayFine
     }
 

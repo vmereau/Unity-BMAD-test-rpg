@@ -3,8 +3,9 @@ using System.Collections.Generic;
 namespace Game.Factions
 {
     /// <summary>
-    /// Pure rules of the witnessed murder and its fine (spec-faction-5-witnessed-murder-and-fine): which of the victim's
-    /// factions saw it, and what a dialogue choice's <see cref="FactionActKind.PayFine"/> acts cost. No faction identity:
+    /// Pure rules of the witnessed murder and its fine (spec-faction-5-witnessed-murder-and-fine, spec-fine-records): which
+    /// of the victim's factions saw it, who owns a death's fine record, and what a dialogue choice's
+    /// <see cref="FactionActKind.PayFine"/> acts cost. No faction identity:
     /// everything comes from data.
     /// </summary>
     public static class MurderRules
@@ -26,6 +27,44 @@ namespace Game.Factions
                     witnessed.Add(faction);
             }
             return witnessed;
+        }
+
+        /// <summary>
+        /// The owners of one death's fine record (spec-fine-records): the victim's factions, then the area
+        /// <paramref name="law"/>, each kept only when <paramref name="isListed"/> (catalog), no duplicates, order kept.
+        /// Pass a null law when it owns nothing (no law, or a law hostile to the victim's factions).
+        /// </summary>
+        public static List<FactionSO> FineOwners(IReadOnlyList<FactionSO> victimFactions, FactionSO law,
+            System.Func<FactionSO, bool> isListed)
+        {
+            var owners = new List<FactionSO>(3);
+            if (isListed == null) return owners;
+            for (int i = 0; victimFactions != null && i < victimFactions.Count; i++)
+            {
+                var faction = victimFactions[i];
+                if (faction != null && !owners.Contains(faction) && isListed(faction)) owners.Add(faction);
+            }
+            if (law != null && !owners.Contains(law) && isListed(law)) owners.Add(law);
+            return owners;
+        }
+
+        /// <summary>
+        /// The area <paramref name="law"/> is the victim's enemy, so it owns no fine for the death (spec-fine-records): one
+        /// of <paramref name="victimFactions"/> (combat + service, catalog or not) is hostile to it by the combat lists
+        /// either way, or by <paramref name="catalogHostile"/> (the catalog pair relation; null = not read).
+        /// </summary>
+        public static bool IsLawEnemyOfVictim(FactionSO law, IReadOnlyList<FactionSO> victimFactions,
+            System.Func<FactionSO, FactionSO, bool> catalogHostile)
+        {
+            if (law == null || victimFactions == null) return false;
+            for (int i = 0; i < victimFactions.Count; i++)
+            {
+                var f = victimFactions[i];
+                if (f == null || f == law) continue;
+                if (law.IsHostileTo(f) || f.IsHostileTo(law)) return true;
+                if (catalogHostile != null && catalogHostile(law, f)) return true;
+            }
+            return false;
         }
 
         /// <summary>

@@ -346,8 +346,8 @@ namespace Game.AI
 
         // Witnessed murder (spec-faction-5-witnessed-murder-and-fine): an execute by the player is the only murder. Every
         // brain that sees it at this moment (any state, combat included) counts; each of the victim's factions (combat +
-        // service, catalog only) that a witness belongs to earned-shuns the player, expels a member, and grows the fine
-        // (RecordMurder, after the death). No report step: killing the witness afterwards changes nothing.
+        // service, catalog only) that a witness belongs to owns one fine record of the death (earned Shunned until paid) and
+        // expels a member (RecordMurder, after the death). No report step: killing the witness afterwards changes nothing.
         // Returns the offended factions, or null when nothing is to be recorded.
         private List<FactionSO> CollectWitnessedMurder(GameObject executor)
         {
@@ -388,7 +388,9 @@ namespace Game.AI
             PlayerFactionState state = WorldStateManager.Instance != null ? WorldStateManager.Instance.Factions : null;
             if (state == null) return;
             NPCEntity victimNpc = _persistentID != null ? _persistentID.Entity as NPCEntity : null;
-            foreach (FactionSO faction in state.RecordWitnessedMurder(witnessed))
+            // One fine record, owned by the witnessed factions (no area law in this fallback, spec-fine-records).
+            string victimName = victimNpc != null && !string.IsNullOrEmpty(victimNpc.entityName) ? victimNpc.entityName : null;
+            foreach (FactionSO faction in state.RecordWitnessedMurder(witnessed, null, victimName))
             {
                 NPCEntity authority = faction.AuthorityNpc;
                 bool authorityDead = authority != null && (authority == victimNpc ||

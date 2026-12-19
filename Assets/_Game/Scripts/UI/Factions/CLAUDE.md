@@ -20,7 +20,9 @@
   …" (the `RanksHeld` path), Shunned cause / fix. **Never**: an NPC's membership, a pair relation other than a derived
   cause, a rank title not held, a promotion condition, any number but the fine. A Former member shows no rank (nothing
   stores the ranks once held), Hostile has no cause line.
-- **Shunned blocks**: earned first — "Murder witnessed." (unpaid murders > 0) else "You have been cast out.", then
+- **Shunned blocks**: earned first — "Murder witnessed: Tob, Worker." (the faction's own fine records, named dead in
+  recording order, repeats kept, unnamed ones left out; none named → "Murder witnessed."; `MurderCause`, spec-fine-records)
+  else "You have been cast out.", then
   "Pay the fine ({GetFine}g) to {AuthorityNpc.entityName}." or "No one will take your fine." (no authority, or a dead one:
   `PlayerFactionState.IsAuthorityDead`, spec-faction-7); then one derived block per
   held membership the faction shuns now (`PlayerFactionState.ShunnersOf`): "They shun members of {A}." / "Leaving {A}

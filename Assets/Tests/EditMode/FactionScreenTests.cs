@@ -219,6 +219,19 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void MurderShunned_NamesTheDeadOfItsOwnRecords()
+        {
+            _state.RecordWitnessedMurder(new[] { _gang }, _company, "Ketch");
+            _state.RecordWitnessedMurder(new FactionSO[0], _company, "Worker");
+            _state.RecordWitnessedMurder(new FactionSO[0], _company, null); // unnamed: left out
+            _state.RecordWitnessedMurder(new FactionSO[0], _company, "Worker");
+            Assert.AreEqual("Murder witnessed: Ketch, Worker, Worker.", Card(_company).shunnedBlocks.Single().cause);
+            Assert.AreEqual("Pay the fine (125g) to Voss.", Card(_company).shunnedBlocks.Single().fix, "4 records: 50 + 3 × 25");
+            _trueFacts.Add(_revealFact);
+            Assert.AreEqual("Murder witnessed: Ketch.", Card(_gang).shunnedBlocks.Single().cause);
+        }
+
+        [Test]
         public void EarnedShunned_NoMurderCount_CastOut()
         {
             _state.SetEarnedShunned(_company, true);
