@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forge report: witnessed murder, fight to the death</title>
+<style>
+  :root { --ink:#2b2420; --paper:#efe6d2; --rule:#b9a888; --wax:#8c1d18; --wax-dark:#5e120f; --muted:#6b5d4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#d9ccb0; color:var(--ink); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  .sheet { max-width:880px; margin:40px auto; background:var(--paper); padding:48px 56px 56px; box-shadow:0 2px 14px rgba(0,0,0,.25); position:relative; }
+  h1 { font-size:30px; margin:0 0 4px; letter-spacing:.5px; }
+  .sub { color:var(--muted); font-style:italic; margin:0 0 28px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:2px; border-bottom:1px solid var(--rule); padding-bottom:4px; margin:34px 0 12px; }
+  ul { margin:0; padding-left:20px; } li { margin:5px 0; }
+  .seal { position:absolute; top:30px; right:40px; width:170px; transform:rotate(-9deg); }
+  .header { padding-right:190px; }
+  .ladder { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .step { border:1px solid var(--rule); padding:10px 12px; background:#f6efdf; font-size:14px; }
+  .step b { display:block; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--wax); margin-bottom:4px; }
+  .rejected li { color:var(--muted); } .rejected li s { color:var(--ink); }
+  .cast { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .who { border-left:3px solid var(--wax); padding:6px 12px; background:#f6efdf; font-size:14px; }
+  .who .n { font-weight:bold; } .who .r { color:var(--muted); font-size:12px; } .who q { display:block; font-style:italic; margin-top:4px; }
+  .foot { margin-top:36px; font-size:13px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px; }
+  @media (max-width:700px){ .sheet{padding:28px 22px;} .seal{position:static; width:130px; display:block; margin:0 auto 10px;} .header{padding-right:0;} .ladder,.cast{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Wax seal: Hardened">
+    <defs>
+      <radialGradient id="w" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b3322a"/><stop offset=".6" stop-color="#8c1d18"/><stop offset="1" stop-color="#5e120f"/></radialGradient>
+      <path id="arc" d="M 40 100 A 60 60 0 0 1 160 100"/>
+      <path id="arc2" d="M 48 108 A 52 52 0 0 0 152 108"/>
+    </defs>
+    <path fill="url(#w)" d="M100 6 C120 10 132 4 146 16 C160 26 176 26 182 44 C190 60 198 70 194 90 C190 108 198 122 188 138 C178 154 176 170 160 180 C144 190 130 196 110 194 C90 192 76 198 60 188 C44 178 26 174 18 156 C10 138 2 124 6 104 C10 86 2 70 12 54 C22 38 30 24 48 16 C66 8 80 2 100 6 Z"/>
+    <circle cx="100" cy="100" r="68" fill="none" stroke="#5e120f" stroke-width="3"/>
+    <circle cx="100" cy="100" r="44" fill="none" stroke="#d9a39a" stroke-opacity=".5" stroke-width="1.5"/>
+    <text font-family="Georgia,serif" font-size="13" letter-spacing="3" fill="#f3d6cf"><textPath href="#arc" startOffset="50%" text-anchor="middle">FORGED · 2026-12-19</textPath></text>
+    <text font-family="Georgia,serif" font-size="12" letter-spacing="3" fill="#f3d6cf"><textPath href="#arc2" startOffset="50%" text-anchor="middle">MURDER IS MURDER</textPath></text>
+    <text x="100" y="107" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="19" letter-spacing="1.5" fill="#fbe9e4">HARDENED</text>
+  </svg>
+
+  <div class="header">
+    <h1>Witnessed murder: a fight to the death</h1>
+    <p class="sub">Forge session for Valentin, 19 December 2026. Started from the ideas inbox (Combat, 2026-12-17), it replaces the rule that a witnessed murder only brings Shunned and a fine.</p>
+  </div>
+
+  <h2>Outcome</h2>
+  <p>The idea held and grew. What started as "witnesses attack the murderer" became an escalation ladder that runs from a camp brawl to a settled fine. Witnesses decide whether a crime is <em>reported</em>. The victim's factions and the law of the area decide who <em>owns</em> it. A crime with no witness left never happened.</p>
+
+  <h2>The ladder</h2>
+  <div class="ladder">
+    <div class="step"><b>1 · Brawl</b>Guards of the area's law defend anyone in their area. Nearby workers gather and watch, comment and flinch, like the arena crowd.</div>
+    <div class="step"><b>2 · Murder</b>An execute starts a pending murder. Trained witnesses fight to the death, Untrained ones flee until hit, and personal friends help you.</div>
+    <div class="step"><b>3 · Lose</b>Downed, not killed. The nearest fighter walks up and executes you: "Die, you scum."</div>
+    <div class="step"><b>4 · Settle</b>A witness got away: every death is a fine, owned by the victim's factions plus the law, and paid to each owner apart. None got away: no crime.</div>
+  </div>
+
+  <h2>Locked decisions</h2>
+  <ul>
+    <li>Anyone who sees the execute reacts, whatever the victim's faction.</li>
+    <li>Only personal friends (such as Tam) stay silent and help. Faction members are ordinary witnesses.</li>
+    <li>A faction that is the victim's enemy, without attacking on sight, stays out. Gang and Company start Neutral, so both join.</li>
+    <li>The murder becomes final when every living witness has lost you and a non-friend witness is still alive.</li>
+    <li>Each NPC killed during the murder fight is its own fine record. The fine grows with the killing.</li>
+    <li>Owners: the victim's factions plus the Company as the camp's law. A worker's death is owed to the Company; a gang man's to the gang and the Company.</li>
+    <li>Once final, survivors go back to their routines. The owners shun you until paid, and nobody attacks on sight.</li>
+    <li>Saving is allowed during any fight or chase, the arena included. Load restores a small record and NPCs re-engage.</li>
+  </ul>
+
+  <h2>Rejected, and why</h2>
+  <ul class="rejected">
+    <li><s>Shun from the witnesses' factions</s>: witnesses report; victims and the law own the crime.</li>
+    <li><s>Shun stands after a massacre</s>: no witness, no crime, by Valentin's choice.</li>
+    <li><s>Witness walks to an authority to report</s>: escaping is simpler, since the witnesses just lose you.</li>
+    <li><s>Faction members stay silent</s>: a faction would become a licence to murder.</li>
+    <li><s>A plain death screen on losing</s>: the execution is the image that sells the rule.</li>
+    <li><s>Survivors hunt you on sight</s>: you couldn't reach the authority to pay.</li>
+    <li><s>One fine per fight</s>: murder is murder.</li>
+    <li><s>Blocking saves, or a full combat snapshot</s>: save a record and let the brains rebuild the fight.</li>
+  </ul>
+
+  <h2>Weak points that survived</h2>
+  <ul>
+    <li>The NPC execute stomp is new. It needs an executioner pick and answers for water, ladders and an executioner hit on his way.</li>
+    <li>The generic crowd has to choose nearby NPCs and place them around a fight that moves. Today's crowd uses fixed spots and a fixed list.</li>
+    <li>Saving mid-fight still lets a player reload to retry a chase, which was accepted.</li>
+    <li>Several authorities per faction is set aside for later.</li>
+  </ul>
+
+  <h2>Stories</h2>
+  <ul>
+    <li><b>1.</b> Save in combat (any fight or chase, the arena included).</li>
+    <li><b>2.</b> Camp brawl response: area-law defense and generic spectators.</li>
+    <li><b>3.</b> The murder fight: pending murder, reactions, fleeing, the NPC execute.</li>
+    <li><b>4.</b> Fine records: per-death, per-owner, shun until paid.</li>
+  </ul>
+
+  <h2>Who pressed on it</h2>
+  <div class="cast">
+    <div class="who"><span class="n">🎮 Samus Shepard</span> <span class="r">Game Designer (BMad)</span><q>Found the third ending, winning, and held out for the execution as the image of punishment.</q></div>
+    <div class="who"><span class="n">💾 Ragna</span> <span class="r">Generated: a veteran who reloads saves to test systems</span><q>Tested every rule for an exploit: the massacre, the friend who turns you in, the faction as a licence, the F5/F9 chase.</q></div>
+    <div class="who"><span class="n">☠️ Killjoy</span> <span class="r">Roster member</span><q>Demanded a finish line for "gets away" and pinned down what happens to a fleeing man once he's hit.</q></div>
+    <div class="who"><span class="n">⚖️ Boundary</span> <span class="r">Roster member</span><q>Asked whose shun it is when the victim belongs to no faction.</q></div>
+    <div class="who"><span class="n">🪓 Grumbal</span> <span class="r">Roster member</span><q>Argued against paying twice for one death, then for one fine per death: murder is murder.</q></div>
+    <div class="who"><span class="n">🛠️ Link Freeman</span> <span class="r">Game Developer (BMad)</span><q>Priced the NPC stomp and showed that counting every death is cheap.</q></div>
+    <div class="who"><span class="n">🏛️ Winston</span> <span class="r">System Architect (BMad)</span><q>Steered saving toward facts over a brain snapshot.</q></div>
+  </div>
+
+  <div class="foot">Brief: <code>forged-idea.md</code> · Log: <code>.memlog.md</code> · Evidence: spec-faction-5, KNOCKOUT.md, PERCEPTION.md, RELATIONS.md, Factions/CLAUDE.md, Arena/CLAUDE.md, fight-rules.md</div>
+</div>
+</body>
+</html>

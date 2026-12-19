@@ -39,14 +39,6 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   hit flash on the victim's body (~80 ms), and a wind-up tell (sound or glint) when an enemy starts a heavy attack.
 - **To explore:** which of these after the hit-stop / hit-effects follow-ups (`deferred-work.md`).
 
-### Witnessed murder starts a fight to the death
-- **Date:** 2026-12-17 · **Status:** à designer
-- **Idea:** a murder seen by NPCs makes every NPC in sight (or within a set range) attack the player, and this fight is
-  lethal. If the player loses, an NPC executes him. If he escapes, he is Shunned by the factions concerned and must pay
-  the fine. Today a witnessed murder only gives Shunned and a fine (`spec-player-faction-system` CAP-6).
-- **To explore:** range or line of sight; which NPCs join (passive workers?); how "escaped" is decided; is the fine
-  higher after a fight. First user: a fighter killed in the arena (`specs/spec-arena-fights/fight-rules.md`).
-
 ### Root motion hybride : étendre après l'essai du jab
 - **Date:** 2026-11-23 · **Status:** à designer
 - **Constat :** l'essai (`spec-action-root-motion-jab-trial`) marche sur le jab à main nue du joueur : `ActionRootMotion`
@@ -157,3 +149,11 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   l'Animator à mettre sur `AlwaysAnimate` en combat, sinon pas de mouvement hors caméra) ; refaire les clips
   (Meshy) ou retoucher les existants (Blender) ; règles à mettre à jour (« `applyRootMotion` off everywhere », garde
   de `HumanoidAIAnimationDriver`, `.claude/rules/attack-pipeline.md`).
+
+### Witnessed murder starts a fight to the death
+- **Date:** 2026-12-17 · **Status:** designé (2026-12-19): `_bmad-output/forge/witnessed-murder-fight/forged-idea.md` (four stories: save in combat, camp brawl response, murder fight, fine records)
+- **Idea:** a murder seen by NPCs makes every NPC in sight (or within a set range) attack the player, and this fight is
+  lethal. If the player loses, an NPC executes him. If he escapes, he is Shunned by the factions concerned and must pay
+  the fine. Today a witnessed murder only gives Shunned and a fine (`spec-player-faction-system` CAP-6).
+- **To explore:** range or line of sight; which NPCs join (passive workers?); how "escaped" is decided; is the fine
+  higher after a fight. First user: a fighter killed in the arena (`specs/spec-arena-fights/fight-rules.md`).
