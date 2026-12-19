@@ -2,7 +2,7 @@
 title: 'Ancient civilization ruins — design language and look-test prompt pack'
 type: 'feature'
 created: '2026-11-10'
-status: 'in-review'
+status: 'abandoned'
 baseline_commit: '40ed2862633b212d9d8e7daaecfa5f58261e45b6'
 context:
   - '{project-root}/Assets/_Game/Art/ART_DIRECTION.md'
@@ -63,6 +63,10 @@ context:
 - Given the 3D input prompts, when read, then each describes one isolated object on a plain light gray background with flat shadowless light and the whole object in frame.
 - Given the batch, when Valentin generates all six, then each prompt names its exact save path and the verdict log has a row ready for his keep / reject note.
 - Given the docs, when searched for creature, eye, tentacle or glow imagery, then they appear only in "never" lists.
+
+## Spec Change Log
+
+- 2026-12-19, closed in a spec cleanup (user): the design doc and prompt pack were written, but the look-test batch was never generated and this first pass was later archived as v1 (`_bmad-output/archive/ancient-civilization-design-v1.md`). The direction is open again in `Art/Environment/ANCIENT_CIVILIZATION.md`; a new pass gets a new spec.
 
 ## Design Notes
 

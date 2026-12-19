@@ -2,7 +2,7 @@
 title: 'Area 1 boss compound: concept pack, then the boss house, overlook box, public stand and physic garden'
 type: 'feature'
 created: '2026-12-03'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '09ff8b29'
 context:
   - '{project-root}/.claude/commands/world/redesign-area.md'
@@ -106,6 +106,7 @@ context:
 - **Phase 1, 2026-12-03.** The scene held unsaved changes that were not this work's; the user had them saved before the captures, so `StartingTown.unity` shows as modified without any change from the pack. Captures B1–B7 were rendered from temporary unsaved massing shapes with the six graybox roots and the NPCs switched off for the render only. Sizes settled on the massing and written in the concepts doc's build brief: house 8 × 4.8 m (z 9.8..14.6, not 5 m: rim rocks reach y 4.5 on the north wall line), ridge y 7.52. Found on the site: the inner palisade's top is only y 6.0–7.0 west of x 48, so the ridge limit alone does not stop a way over; the brief adds a porch screen, covered eaves and a jump test.
 
 - **One stair, 2026-12-03 (user, at pause 1).** "Keep as current, one side stair joining the two, an npc or something will guard the boss house (along with a door)." The frozen plan's two stairs became one stair to a shared landing; the gate moved from the stair's foot to the porch's north end; the house's west door gets a door leaf (the project's door prefab, unlocked; lock, key and doorman NPC stay out of scope). Captures re-rendered, B8 (the landing and the gate) added.
+- 2026-12-19, closed in a spec cleanup (user): the build was committed as work in progress on 2026-12-03 (`583c5945`: `BossCompoundBuilder`, `BossCompound.prefab`, `BossCompoundPrefabTests`, placed in StartingTown) and the fight pit and east shore were built around it since. The task boxes after pause 1 were never ticked. Not done: the ground pass (`camp-ground.json` zone, paint, scatter, decals; Area 1 decals are at their cap), the built captures, pause 2 and its play test (routes, palisade jump, trespass rows, thief's way), the boss-house door guard, and the docs (`Prefabs/World/BossCompound/CLAUDE.md`, *As built*, `Editor/World/CLAUDE.md`, root index): moved to `deferred-work.md` (spec cleanup 2026-12-19).
 
 ## Design Notes
 

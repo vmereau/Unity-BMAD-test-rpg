@@ -2826,3 +2826,21 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   asked again. Accepted with the design (the topic stays repeatable).
 - **Silas's dead-man topics don't wait for the introduction** (`Mem_Silas_Dead_<Fighter>`): "What about Ebb?" can show
   before "Who are you?". Add `DialogueFact_Silas_Introduced` to their unlocks if it reads wrong.
+
+## From the spec cleanup (2026-12-19) — area specs closed with checks left
+
+Three Area 1 site specs were built and placed but never got their last pause; they were closed as shipped. What they
+still owed:
+
+- **Boss compound** (`spec-area-1-boss-compound`, WIP commit `583c5945`): ground pass (a `camp-ground.json` zone, paint,
+  grass, clutter, decals; the decal cap is already full, see the fight pit section), built captures by day and at 23:00,
+  the play test (routes, jump test at the inner palisade, trespass rows, thief's way), the guard for the boss house's
+  door (the user's pause-1 note: "an npc or something will guard the boss house"), and the docs:
+  `Prefabs/World/BossCompound/CLAUDE.md`, *As built* in `BOSS_COMPOUND_CONCEPTS.md`, `Editor/World/CLAUDE.md`, a root
+  `CLAUDE.md` index row.
+- **Dock guard post** (`spec-area-1-guard-post-yard`, `64cf06c8`): built captures G1–G6 (G6 at 23:00), the play test
+  (trespass, the Dock Guard's day, his night patrol and the 02:00 meeting), `Prefabs/World/GuardPost/CLAUDE.md`, *As built*
+  in `GUARD_POST_CONCEPTS.md` and a root `CLAUDE.md` index row.
+- **Home yard huts** (`spec-area-1-home-yard-huts-and-yard`, `621c51bd`): built captures by day and at 23:00 and a play
+  test of the four owners' days (Tam, Pim, Gerrit, Bren: beds, boxes, restricted areas).
+

@@ -2,7 +2,7 @@
 title: 'Area 1 home yard: concept pack, then owned huts for Tam, Pim, Gerrit and Bren and a rearranged yard'
 type: 'feature'
 created: '2026-11-26'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '239e1a0a'
 context:
   - '{project-root}/Assets/_Game/Art/Environment/Camp/CLAUDE.md'
@@ -84,6 +84,7 @@ context:
 
 - 2026-11-26, artworks: Y1–Y7 generated through Meshy at the user's request (`nano-banana-pro`, 16:9, 9 credits each, 63 in all, no regeneration). Decisions recorded under the verdict log of `HOME_YARD_CONCEPTS.md`: free-standing wood and work corners (no tool rack), one lantern over the card game, Bren's tally as a notched board.
 - 2026-11-27, phase 2 build (no loopback). Deviations from the frozen text: **Bren sleeps 23–06**, not 23–05 (a 05–06 gap left him with no block; `HomeYardHomes.CoversTheDay` now refuses gaps); **Pim's bed at z −0.34** and the doorway's clear entry pocket 0.53 m deep (a 2 m bed in a 2.56 m room leaves 0.6 m at its foot; the way in is the doorway, then the 0.86 m strip between the two beds); the work corner stands against `worker-hut`'s south-west front (logged at phase 1); Pim's tool is the existing wooden spade, outside by the door, instead of a hoe. Also: three `KilledFact` save keys for the boxes (`Data/NPCs/<npc>/Facts/KilledFact_*Box.asset`), needed by `PersistentID` like `HobbsBox`, not narrative facts; three extra Blender pieces (`Plank`, `Boards`, `PegRail`) replacing kit planks of 3,300–3,900 triangles each, which brought the new dressing from about 77k to about 54k triangles (budget 60k); the lane check skips props inside a hut room. The table is `Editor/World/HomeYardHomes.cs` and its tests `Tests/EditMode/HomeYardHomesTests.cs` (the task named `HomeYardOwnersTests`). Dressing total 1.24M → 311k triangles at LOD0. Unity crashed once during captures before the scene was saved; both commands were rerun from scratch (same result) and the scene saved before the bake. Rebaked (no `... 1.asset`); every bed's NPC approach is on the NavMesh, lane paths as before (L3→4 detour round hut-03 and R0→2 broken at R_1, both known). At 23:00 in Play all six night lights are on and Tam, Bren, Pim, Gerrit and Hobb sleep in their beds. EditMode 2,180/2,180.
+- 2026-12-19, closed in a spec cleanup (user): built and placed on 2026-11-27 (`621c51bd`) and in play since; the folder docs carry it (`Huts/CLAUDE.md`, `STARTING_TOWN.md`, NPC routine cast). The built captures (day and 23:00) and the formal play test were never recorded: moved to `deferred-work.md` (spec cleanup 2026-12-19).
 
 ## Verification
 

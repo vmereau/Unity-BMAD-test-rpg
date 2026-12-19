@@ -2,7 +2,7 @@
 title: 'Area 1 hand-edit capture'
 type: 'feature'
 created: '2026-11-07'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'f60ba59'
 context: ['{project-root}/Assets/_Game/Scenes/CLAUDE.md']
 ---
@@ -55,7 +55,7 @@ context: ['{project-root}/Assets/_Game/Scenes/CLAUDE.md']
 - [x] `Assets/_Game/Editor/World/Area1HandEditsWindow.cs` -- new `Tools/World/Area 1 Hand Edits` window: Scan, rows grouped by root with a tick-all per root, Save; pre-tick rows already in the file -- review step
 - [x] `Assets/Tests/EditMode/Area1HandEditsTests.cs` -- matrix cases for diff, ordinals, epsilon, JSON round trip, malformed file -- pure logic
 - [x] `Assets/_Game/Scenes/CLAUDE.md` -- describe the tool, pinning and the stale-ground rule -- future agents
-- [ ] `docs/World/Areas/area-001/hand-edits.json` -- capture today's edits through the window -- first real use
+- [x] `docs/World/Areas/area-001/hand-edits.json` -- capture today's edits through the window -- first real use
 
 **Acceptance Criteria:**
 - Given today's committed scene and ticked edits, when Sites then Camp Edge run, then every `GuardPost`, gate lean-to, `Warehouse`, walkway and dock entry in the file matches the live scene, and a rescan lists no new rows.
@@ -63,6 +63,10 @@ context: ['{project-root}/Assets/_Game/Scenes/CLAUDE.md']
 - Given an entry in the file, when the terrain is re-sculpted and tools rerun, then that object keeps its stored transform (pinned), and neighbours follow the ground.
 
 Review pass 1: three independent reviewers, patched in place with no revert and the frozen block untouched. No scope or clone-isolation violations. Added: saved edits with no scene difference stay listed and ticked, and Save is enabled after any successful scan, so nothing vanishes unseen and an undone edit can be cleared. Save refuses when the scene changed since the scan. Scan reports builder exceptions. Height-only now includes scale y, because panel heights follow the ground. Rotation uses a real angle, because `Quaternion.Angle` reads 0 below about 0.16 degrees. Moved entries store `built`, and a run warns when that changes, because `Panel_{n}` is a running count across fence lines. Ordinals are limited to 9 digits. Sites applies only paths under its own roots. A prefab-instance child is switched off, because Unity refuses to destroy it. The Camp Edge hash is taken before the edits. KEEP: baseline by clone, `BuiltRoots` filled by `NewRoot`, reapply last, `hand-edits.json` beside the layout. Accepted limits, documented in `Scenes/CLAUDE.md`: a scan can mark the scene modified, only transforms and existence are compared, a removed entry has no retarget check, renames read as removed plus added, and edits don't reach geometry built from them.
+
+## Spec Change Log
+
+- 2026-12-19, closed in a spec cleanup (user): shipped in the 2026-11-07 commit; `hand-edits.json` has been captured and used by every Sites / Camp Edge run since, so the last box is ticked. Stale rows in it are tracked in `deferred-work.md` (fight pit section).
 
 ## Design Notes
 

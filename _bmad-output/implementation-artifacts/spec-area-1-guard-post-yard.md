@@ -2,7 +2,7 @@
 title: 'Area 1 dock guard post: concept pack, then the fenced guard yard (guardhouse, storage lean-to, cage, fire and mess, privy, sentry shelter)'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '847a4dc4'
 context:
   - '{project-root}/Assets/_Game/Editor/World/CLAUDE.md'
@@ -159,6 +159,7 @@ context:
   wins over the script. `RA_GuardPost` is hand-owned: the place command builds it from the script's boxes only
   when it is missing; `Tools/World/Reset Guard Post Restricted Area` rebuilds it on request. 36,776 triangles;
   10 guard post tests pass (65 with the hand-edit and restricted-area groups); rebaked and saved.
+- 2026-12-19, closed in a spec cleanup (user): the prefab and its builder shipped on 2026-11-30 (`64cf06c8`) and the post is placed in StartingTown. Not done: the built captures (G1–G6, G6 at 23:00), the play test (trespass, the Dock Guard's day, night patrol, 02:00 meeting), `Prefabs/World/GuardPost/CLAUDE.md` and its root index row: moved to `deferred-work.md` (spec cleanup 2026-12-19).
 
 ## Verification
 
