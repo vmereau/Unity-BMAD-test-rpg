@@ -358,11 +358,11 @@ Trade, container and crafting screens (and the shared `ItemDetailPanel`):
 
 - **Arrows reuse melee cues** — `PlayerCombat.ResolveHit` plays `hitFlesh` / `block` / `perfectBlock` (sword sounds) for arrow hits too, and arrows hitting terrain or walls make no sound. Add arrow impact cues (bow `WeaponSO` or projectile data).
 - **Monsters share humanoid combat cues** — the spider's bite plays the sword-on-flesh cue, and blocking it plays a steel clang. Add a per-entity `CombatAudioSO` override (e.g. on `EntitySO`).
-- **Cooldown is per cue, not per emitter** — two hits on the same cue within its cooldown (50 ms) drop the second one in group fights. Key the cooldown by cue + emitter if it's noticeable.
+- ~~**Cooldown is per cue, not per emitter** — two hits on the same cue within its cooldown (50 ms) drop the second one in group fights. Key the cooldown by cue + emitter if it's noticeable.~~ Done 2026-12-19 (spec-npc-swing-whooshes): cooldown per (cue, emitter) when the request names one — swings and NPC hurt grunts do.
 - **No voice priority** — once the pool is full, the earliest-started voice is stolen, whatever its importance (a perfect block could be cut by a footstep). Add a priority field to `SoundCueSO` if it's audible.
 - **SFX tails keep playing over pause** — nothing pauses the SFX pool when the Game Menu or death screen sets `timeScale = 0`. Consider `AudioListener.pause` (music already ignores it).
 - **Sneak footsteps** — sneaking (1.5 m/s) plays normal walk steps. Consider a quieter sneak cue or volume scale (pure audio; stealth doesn't model sound).
-- **AI swing whooshes** — enemies have no swing sound. Needs a per-attack cue that avoids sword whooshes on creatures.
+- ~~**AI swing whooshes** — enemies have no swing sound. Needs a per-attack cue that avoids sword whooshes on creatures.~~ Done 2026-12-19 (spec-npc-swing-whooshes): humanoid NPCs whoosh (`_swingSounds`), monsters stay silent.
 - **Block sounds by blocking surface** (design agreed with Valentin) — `Block` / `PerfectBlock` cues assume steel on steel, but blocks can be made with bare arms today and with shields later (wood / metal). Plan: an `ImpactSurfaceSO` (Metal, Wood, Body, …) holding its own `block` / `perfectBlock` cues. `WeaponArchetypeSO.blockSurface` (sword / axe / two-handed → Metal), a future `ShieldSO` → Wood or Metal, unarmed → Body via `CombatAudioSO`. Move the block sound to the defender (`PlayerCombat.TryReceiveHit` knows what blocked) instead of `EntityMeleeAttacker.HandleHit`. No attacker × defender matrix — the blocking surface sets the sound. Generate wood (thunk / crack) and body (forearm thud / deflect) sets. Do it as its own quick-dev spec. Until then the Block / PerfectBlock cues have no clips (silent).
 - **Unarmed swing is a stopgap** — `Cue_UnarmedSwing` reuses the 4 `SwingLight` clips at pitch 1.3–1.5 and volume 0.5. The ElevenLabs "punch swing" prompt gave impact sounds. Retry with "very short quick air whoosh of an arm swinging, light cloth sleeve flutter, no impact, no hit, no voice" (0.3–0.4 s, prompt influence ~0.7–0.8).
 
@@ -2062,9 +2062,9 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 
 ## From spec-combat-sound-sync (2026-12-04 review)
 
-- **Per-cue cooldown is global, not per emitter** (`SfxPlayer` / `SoundCuePicker`) — with NPC grunts (`Cue_NpcHurt`, 0.1 s), a
+- ~~**Per-cue cooldown is global, not per emitter** (`SfxPlayer` / `SoundCuePicker`) — with NPC grunts (`Cue_NpcHurt`, 0.1 s), a
   grunt from an NPC fight elsewhere within 25 m can swallow the grunt of the NPC the player just hit, and one sweep through
-  two NPCs grunts once. Key the cooldown on (cue, emitter) — needs an emitter id in `SfxRequest`.
+  two NPCs grunts once. Key the cooldown on (cue, emitter) — needs an emitter id in `SfxRequest`.~~ Done 2026-12-19 (spec-npc-swing-whooshes).
 - **Trimmer decodes through `defaultSampleSettings` only** — a Standalone platform override (Vorbis) or Optimize sample rate on
   a source would decode lossy / resampled audio, and `loadInBackground` on would make `GetData` read before the load. No
   current source has either; switch the platform override too if one appears.
@@ -2870,3 +2870,31 @@ still owed:
   `TryConsume` takes from the first matching slot: a potion NPC carrying a full stack (`maxStacks` 10) ends with 9 + 1
   in two slots. Harmless otherwise (NPC "new item" marks are never read). Fix: apply the given item without the
   inventory round trip, or consume from the last matching slot.
+
+## spec-npc-swing-whooshes (2026-12-19)
+
+The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swing whooshes; the rest waits here (user, 2026-12-19).
+
+- **Wind-up tell for heavy NPC blows** — a sound when an NPC starts a heavy blow, so the player hears it before it lands. NPCs
+  have no "heavy attack": candidates are the kick and the combo finisher (last hit of a multi-hit combo). A glint conflicts
+  with `ART_DIRECTION.md`; an effort grunt or a cloth / gear snap fits. Needs new clips (ask first: credits) and a hook at
+  the wind-up start (`BeginKick` / the finisher's attack-state enter), not at the hit window.
+- **Hit flash on the victim** (~80 ms tint on the hit body) — risky with the restrained-effects art direction; blood puffs and
+  sparks already mark hits (`spec-combat-hit-effects`). Revisit only if hits still read weak in play.
+- **Block sounds by surface** — already logged above (*Block sounds by blocking surface* / *Block sound by gear*): `Cue_Block`
+  / `Cue_PerfectBlock` still have no clips.
+- **The player's kick plays the weapon's swing** — `PlayerCombat.SwingCue()` ignores `_isKick`, so a kick with a sword drawn
+  whooshes like a sword. NPC kicks use the unarmed swing. One line if it reads wrong.
+- ~~**`SfxPlayer._lastPlays` keeps one entry per (cue, emitter)** for the session, including destroyed emitters.~~ Done in the
+  same spec's review: `SfxCooldowns` drops the entries off cooldown past 256.
+
+### From its review (2026-12-19)
+
+- **Hit / block / perfect-block sounds still share one cooldown per cue** (`EntityMeleeAttacker.PlayHitSound`,
+  `PlayerCombat.PlayHitSound`): two contacts in a group fight within the cue's cooldown (`Cue_HitFlesh` 0.05 s) play once.
+  Pre-existing; pass the attacker (or the target) as emitter like the swings if group fights sound thin.
+- **No cap on copies of one cue playing at once**: the per-emitter cooldown lets every fighter whoosh and grunt, and the
+  24-source pool steals the oldest voice when full. Only the fighters swing (a crowd doesn't), so a brawl stays small
+  today; add a `maxInstances` to `SoundCueSO` if a big fight cuts footsteps or stacks the same whoosh.
+- **One whoosh per attack state**: every humanoid clip has a single `HitboxEnable` today. A future clip with two strikes
+  in one state (Meshy clips can hold two) would whoosh once; whoosh per window then.

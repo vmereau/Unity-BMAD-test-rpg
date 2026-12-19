@@ -32,6 +32,10 @@
   and returns before any range / sight check — the swing and its combo finish rooted even if the target backs off (a dead /
   invalid target still ends it). The brain turns toward the target only while `!IsAttackCommitted`: a hitbox actually
   opening (`OpenWindow`, known id) commits, every attack-state enter (`NotifyAttackStateEntered(index)`) re-opens it.
+- **Swing sound (spec-npc-swing-whooshes):** the commit (`CommitSwing`, false → true only) also whooshes when `_swingSounds`
+  is on (`NPC_base Variant`; off on monsters, which have no swing cue of their own): `SwingCue()` = kick → `unarmedSwing`,
+  wielded weapon → its `archetype.swingSound`, fists → `unarmedSwing`. One per attack state, emitter = the attacker
+  (`Scripts/Audio/CLAUDE.md`). `NpcSwingSoundTests`.
 - **Forward step:** `EntityAttackStep` (optional, on `NPC_base Variant`; monsters have none) — `Begin(index)` from the
   state enter resolves `CombatConfigSO.ResolveAttackStep(WieldedWeapon, index)` (same rule as `PlayerCombat`) and moves
   through `NavMeshAgent.Move` (works while stopped, velocity stays 0; skips avoidance). `Stop()` on `BeginAttack` /

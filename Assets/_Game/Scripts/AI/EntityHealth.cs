@@ -224,7 +224,8 @@ namespace Game.AI
                 return;
             }
             if (IsUnconscious) return; // lying on the ground: no hit reaction, no grunt
-            if (_hurtCue != null && _onSfxRequested != null) _onSfxRequested.Play(_hurtCue, transform.position);
+            // Emitter = this: two NPCs hurt at once both grunt (the cue's cooldown is per NPC).
+            if (_hurtCue != null && _onSfxRequested != null) _onSfxRequested.Play(_hurtCue, transform.position, this);
             // Hit reaction only if still alive, and not while staggered / knocked down (GetHit would cut the clip).
             if (_stance == null || !_stance.IsIncapacitated) _animationDriver?.TriggerGetHit();
         }

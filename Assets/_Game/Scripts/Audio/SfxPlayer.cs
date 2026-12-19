@@ -8,7 +8,8 @@ namespace Game.Audio
     /// <summary>
     /// Plays every one-shot sound effect from a pool of child <see cref="AudioSource"/>s (GO <c>AudioManager</c> in
     /// Core.unity). Gameplay never owns sources: it raises <c>OnSfxRequested</c> with a <see cref="SoundCueSO"/>.
-    /// When every source is busy, the one that started earliest is reused.
+    /// When every source is busy, the one that started earliest is reused. A cue's cooldown counts per emitter when the
+    /// request names one (<see cref="SfxRequest.emitter"/>), else once for the whole cue; the no-repeat pick is per cue.
     /// </summary>
     public class SfxPlayer : MonoBehaviour
     {
@@ -20,15 +21,10 @@ namespace Game.Audio
 
         private AudioSource[] _sources;
         private float[] _startTimes;
-        private readonly Dictionary<SoundCueSO, CueState> _cueStates = new();
+        private readonly Dictionary<SoundCueSO, int> _lastIndices = new();                 // no-repeat pick, per cue
+        private readonly SfxCooldowns _cooldowns = new();                                // per cue + emitter (null = shared)
         private readonly HashSet<SoundCueSO> _warnedEmpty = new();
         private AudioListener _listener;
-
-        private struct CueState
-        {
-            public int LastIndex;
-            public float LastPlay;
-        }
 
         private void Awake()
         {
@@ -78,12 +74,12 @@ namespace Game.Audio
             }
 
             float now = Time.unscaledTime;
-            CueState state = _cueStates.TryGetValue(cue, out CueState s) ? s : new CueState { LastIndex = -1, LastPlay = -1f };
-            if (SoundCuePicker.IsOnCooldown(now, state.LastPlay, cue.cooldown)) return;
+            if (_cooldowns.IsOnCooldown(cue, request.emitter, now)) return;
 
             if (IsOutOfListenerRange(cue, request.position)) return;
 
-            int index = SoundCuePicker.PickIndex(count, state.LastIndex, Random.value);
+            int lastIndex = _lastIndices.TryGetValue(cue, out int last) ? last : -1;
+            int index = SoundCuePicker.PickIndex(count, lastIndex, Random.value);
             index = SoundCuePicker.FirstNonNull(cue.clips, index);
             if (index < 0)
             {
@@ -105,9 +101,8 @@ namespace Game.Audio
             source.Play();
             _startTimes[slot] = now;
 
-            state.LastIndex = index;
-            state.LastPlay = now;
-            _cueStates[cue] = state;
+            _lastIndices[cue] = index;
+            _cooldowns.Record(cue, request.emitter, now);
         }
 
         // Fully 3D cues beyond maxDistance are inaudible (linear rolloff): don't spend a voice or the cooldown on them.

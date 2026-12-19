@@ -12,7 +12,8 @@
 | `MusicPlayer` | On the `AudioManager` GO in `Core.unity` (+ its `AudioSource`, Output = `MainMixer/Music`). Loops `_explorationTrack` (2D, priority 0) with an unscaled-time fade-in (per-frame step capped at 0.1 s). Source volume = fade only — the setting is applied on the mixer. Missing clip → `GameLog.Warn` + disabled. |
 | `MusicVolumeSettings` / `SfxVolumeSettings` / `VoiceVolumeSettings` | Static owners of the music (default 0.7, `settings.musicVolume`), SFX (default 0.8, `settings.sfxVolume`) and NPC voice (default 0.8, `settings.voiceVolume`) volumes. `PlayerPrefs`, device settings, never in save files. `Set` clamps, stores, raises `static event Changed` (no disk flush); `OptionsUI.OnScreenClose` flushes. `Changed` reset on `SubsystemRegistration`. |
 | `AudioMixerVolumes` | On `AudioManager`. Applies the three settings to `MainMixer` exposed params `MusicVolume` / `SfxVolume` / `VoiceVolume` via pure `LinearToDecibels` (floor −80 dB) in `Start` and on `Changed`. |
-| `SfxPlayer` | On `AudioManager`. Listens to `OnSfxRequested` (`GameEventSO_SfxRequest`); a pool of 24 child sources (`Sfx_NN`, Output = `MainMixer/SFX`, linear rolloff). Fully 3D cues farther than their `maxDistance` from the `AudioListener` are dropped (no voice, no cooldown). Free source, else the earliest-started is stolen. Per-cue (global, not per-emitter) cooldown, no-repeat pick and null-slot skip via pure `SoundCuePicker`. Empty cue → one `GameLog.Warn` per cue. |
+| `SfxPlayer` | On `AudioManager`. Listens to `OnSfxRequested` (`GameEventSO_SfxRequest`); a pool of 24 child sources (`Sfx_NN`, Output = `MainMixer/SFX`, linear rolloff). Fully 3D cues farther than their `maxDistance` from the `AudioListener` are dropped (no voice, no cooldown). Free source, else the earliest-started is stolen. Cooldown per cue, or per (cue, emitter) when the request names one (`SfxRequest.emitter`: swings, NPC hurt grunts), no-repeat pick per cue and null-slot skip via pure `SoundCuePicker`. Empty cue → one `GameLog.Warn` per cue. |
+| `SfxCooldowns` | Plain C# last-play table behind `SfxPlayer`'s cooldown: keyed (cue, emitter); null-emitter requests share one cooldown, never with emitter requests; past 256 entries a record drops those off cooldown. `SfxCooldownsTests`. |
 | `SoundCueSO` (`ScriptableObjects/Audio/`) | A sound: clip variations, volume + jitter, pitch range, spatial blend, min/max distance, cooldown. Assets `Art/Sounds/SFX/Cue_<Name>.asset`. |
 | `CombatAudioSO` (`ScriptableObjects/Audio/`) | `Data/Audio/CombatAudio.asset`: unarmed swing, hit flesh, block, perfect block, draw, sheathe, player hurt. Read by `PlayerCombat`, `EntityMeleeAttacker`, `PlayerHealth`. `ForHit(HitResult)` maps the outcome → cue (Dodged = none). |
 | `NpcVoicePlayer` | On `AudioManager`. Every line an NPC says out loud: see **NPC voices** below. |
@@ -25,11 +26,11 @@
 
 | Sound | Raised by |
 |-------|-----------|
-| Swing | `PlayerCombat.OnHitboxEnable` (after its attacking guard) — equipped weapon read live from `EquipmentSystem` (not the `_currentWeaponSO` cache), `WeaponArchetypeSO.swingSound`, unarmed → `unarmedSwing`. AI swings: none yet. |
+| Swing | `PlayerCombat.OnHitboxEnable` (after its attacking guard) — equipped weapon read live from `EquipmentSystem` (not the `_currentWeaponSO` cache), `WeaponArchetypeSO.swingSound`, unarmed → `unarmedSwing`. AI: `EntityMeleeAttacker.CommitSwing` (first hit window of each attack state, once per state) when `_swingSounds` is on (`NPC_base Variant`; off on monsters): wielded weapon's `archetype.swingSound`, fists and kicks → `unarmedSwing` (spec-npc-swing-whooshes). Both pass themselves as emitter. |
 | Hit / block / perfect block | `PlayerCombat.ResolveHit` (player melee + arrows) and `EntityMeleeAttacker.HandleHit`, at the hit point |
 | Draw / sheathe | `PlayerCombat.OnWeaponSwapEvent` only (not the interrupt nets / watchdog); armed, non-bow; `IsInCombat` = draw |
 | Player hurt | `PlayerHealth.TakeDamage` while still alive after the hit (no grunt on the killing blow; 2D cue) |
-| NPC hurt | `EntityHealth.TakeDamage` on a hit that leaves it alive and conscious (also while staggered; none on the killing / knockout blow or on an unconscious body) — its optional `_hurtCue`, set to `Cue_NpcHurt` on `NPC_base Variant` only (monsters silent). The cue cooldown (0.1 s) is global: two NPCs hurt within 0.1 s — one sweep through two of them — grunt once |
+| NPC hurt | `EntityHealth.TakeDamage` on a hit that leaves it alive and conscious (also while staggered; none on the killing / knockout blow or on an unconscious body) — its optional `_hurtCue`, set to `Cue_NpcHurt` on `NPC_base Variant` only (monsters silent). The NPC is the emitter, so the 0.1 s cooldown is its own: two NPCs hurt by one sweep both grunt |
 | Footsteps | `FootstepEmitter` (muted while swimming) |
 | Quest started / completed / failed | `QuestBannerUI` when the banner appears (2D cues, `Scripts/UI/HUD/CLAUDE.md` → Quest banner) |
 | Pickpocket twitch / take / caught | `PlayerPickpocket` (2D cues): the twitch tell, a successful take, a catch (`Scripts/World/INTERACTION.md` → Pickpocketing) |
@@ -96,7 +97,8 @@ can outlive the tool's reply: read the console, don't start it again.
 ## Rules
 
 - Gameplay **never owns an `AudioSource` for one-shots** — raise `OnSfxRequested` (`GameEventSO_SfxRequest.Play(cue, pos)`,
-  null cue = silent). No singleton / static locator for `SfxPlayer`. Speech goes through `OnSpeechRequested`.
+  null cue = silent). A sound several actors make at once (a swing, a grunt) passes its emitter
+  (`Play(cue, pos, this)`), or one actor's play swallows the others' within the cue's cooldown. No singleton / static locator for `SfxPlayer`. Speech goes through `OnSpeechRequested`.
 - **Latency:** sounds are raised on the gameplay frame (hit sweep, `HitboxEnable`, `TakeDamage`) — never offset a call site to
   hide a late clip; trim the clip (`Art/Sounds/CLAUDE.md`). DSP buffer = Good Latency (512, `ProjectSettings/AudioManager`);
   1024 added ~40 ms of output delay (4 buffers × 512 more frames at 48 kHz).

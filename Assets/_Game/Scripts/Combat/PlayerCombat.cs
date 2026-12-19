@@ -1306,7 +1306,8 @@ namespace Game.Combat
                 if (_kick != null) _kick.Enable();
             }
             else if (_activeHitbox != null) _activeHitbox.Enable();
-            PlaySfx(SwingCue(), transform.position);
+            // Emitter = this: the swing's cooldown is the player's own, so an NPC whoosh can't swallow it (spec-npc-swing-whooshes).
+            PlaySfx(SwingCue(), transform.position, this);
         }
 
         public void OnHitboxDisable()  // Story 7.11
@@ -1444,9 +1445,9 @@ namespace Game.Combat
             PlaySfx(_combatAudio.ForHit(result), hitPoint);
         }
 
-        private void PlaySfx(SoundCueSO cue, Vector3 position)
+        private void PlaySfx(SoundCueSO cue, Vector3 position, Object emitter = null)
         {
-            if (_onSfxRequested != null) _onSfxRequested.Play(cue, position);
+            if (_onSfxRequested != null) _onSfxRequested.Play(cue, position, emitter);
         }
 
         // Moves the weapon visual to match IsInCombat and releases the switch lock. No-op when no switch is in flight

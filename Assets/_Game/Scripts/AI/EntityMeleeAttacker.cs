@@ -56,6 +56,9 @@ namespace Game.AI
         [Tooltip("Shared combat cues (hit / block / perfect block at the contact point). Empty = silent.")]
         [SerializeField] private CombatAudioSO _combatAudio;
         [SerializeField] private GameEventSO_SfxRequest _onSfxRequested;
+        [Tooltip("Whoosh when a swing commits (its first hit window opens): the wielded weapon's archetype swing, the unarmed " +
+                 "swing for fists and kicks. On for humanoids; off for monsters, which have no swing cue of their own.")]
+        [SerializeField] private bool _swingSounds;
 
         [Header("Hit feedback")]
         [Tooltip("Melee contact (hit / block / parry) → hit-stop + camera impulse. Raised for every target; the player's " +
@@ -328,7 +331,7 @@ namespace Game.AI
             {
                 foreach (NamedHitbox entry in _hitboxes)
                     if (entry.Hitbox != null && entry.Id != KICK_HITBOX_ID) entry.Hitbox.Enable();
-                IsAttackCommitted = true; // the swing is locked in: no more turning toward the target this state
+                CommitSwing(); // the swing is locked in: no more turning toward the target this state
                 return;
             }
 
@@ -342,7 +345,28 @@ namespace Game.AI
             }
             if (_hitboxes[index].Hitbox == null) return;
             _hitboxes[index].Hitbox.Enable();
+            CommitSwing();
+        }
+
+        // First hit window of this attack state: the swing commits and, for humanoids, whooshes (once per state, however
+        // many hitbox ids the clip opens). NotifyAttackStateEntered re-opens it for the next combo step.
+        private void CommitSwing()
+        {
+            if (IsAttackCommitted) return;
             IsAttackCommitted = true;
+            if (_swingSounds && _onSfxRequested != null) _onSfxRequested.Play(SwingCue(), transform.position, this);
+        }
+
+        /// <summary>
+        /// The swing cue of the attack in progress (spec-npc-swing-whooshes): a kick → the unarmed swing; a wielded weapon →
+        /// its archetype's swing (null archetype = silent); fists → the unarmed swing. Null without a <c>CombatAudioSO</c>
+        /// where the unarmed swing is needed. Played only with swing sounds on.
+        /// </summary>
+        public SoundCueSO SwingCue()
+        {
+            if (!_isKick && WieldedWeapon != null)
+                return WieldedWeapon.archetype != null ? WieldedWeapon.archetype.swingSound : null;
+            return _combatAudio != null ? _combatAudio.unarmedSwing : null;
         }
 
         /// <summary>Closes the hitbox with <paramref name="id"/>; null/empty = all. Unknown id is silent.</summary>
