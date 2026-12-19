@@ -4,7 +4,8 @@ session: 2026-12-19
 recorded: 2026-12-19T01:48:48
 type: improvement
 system: dialogue
-status: open
+status: done
+spec: spec-arena-fighter-greetings.md
 title: Gorm and Ebb's greetings make pit fighting sound like a job and quote a price
 ---
 
