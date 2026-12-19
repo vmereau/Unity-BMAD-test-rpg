@@ -14,11 +14,35 @@ namespace Game.World
         BrokenOff
     }
 
+    /// <summary>Where <see cref="ArenaMatch"/> stands: no fight, paid and waiting, challenge accepted, fighting.</summary>
+    public enum ArenaPhase { Idle, SignedUp, Challenged, Fighting }
+
     /// <summary>Pure rules of <see cref="ArenaMatch"/> (spec-arena-fights-4-one-fight). Tested by <c>ArenaRulesTests</c>.</summary>
     public static class ArenaRules
     {
         /// <summary>Index of the first fight not won yet, or -1 when every fight is won (or there is none).</summary>
         public static int NextFight(bool[] won) => NextFight(won, null);
+
+        /// <summary>
+        /// Save in combat (spec-save-in-combat): a saved match resumes only when its rung (<paramref name="savedFightIndex"/>,
+        /// -1 = not in the ladder) is still the next fight under the loaded facts.
+        /// </summary>
+        public static bool CanResume(int savedFightIndex, int nextFightIndex) =>
+            savedFightIndex >= 0 && savedFightIndex == nextFightIndex;
+
+        /// <summary>The saved phase name as a phase past the sign-up; false for Idle, empty or unknown names.</summary>
+        public static bool TryReadSavedPhase(string name, out ArenaPhase phase)
+        {
+            phase = ArenaPhase.Idle;
+            // Exact names only: Enum.TryParse would also take numbers and "A, B" lists.
+            switch (name)
+            {
+                case nameof(ArenaPhase.SignedUp):   phase = ArenaPhase.SignedUp; return true;
+                case nameof(ArenaPhase.Challenged): phase = ArenaPhase.Challenged; return true;
+                case nameof(ArenaPhase.Fighting):   phase = ArenaPhase.Fighting; return true;
+                default: return false;
+            }
+        }
 
         /// <summary>
         /// Index of the first fight neither won nor with a dead fighter (spec-arena-fights-6-full-ladder), or -1 when none

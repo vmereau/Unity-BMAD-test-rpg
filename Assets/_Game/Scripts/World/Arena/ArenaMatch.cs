@@ -11,19 +11,18 @@ namespace Game.World
     /// first rung of <c>_ladder</c> neither won nor with a dead fighter (spec-arena-fights-6-full-ladder): a dead man is
     /// skipped, a dead or beaten champion ends the chain. The dialogue does the asking (memories on <c>_signedUpFact</c>, the hour
     /// window and <see cref="BareHandedFact"/>); this component reacts to the choice signals:
-    /// sign-up (fee already paid) → saving blocked, the fighter's routine suspended, he walks to <c>_waitSpot</c>;
+    /// sign-up (fee already paid) → the fighter's routine suspended, he walks to <c>_waitSpot</c>;
     /// challenge → once the dialogue closes, a solo fist brawl. Endings: fighter knocked out = win (won fact; the
     /// organiser pays the purse later), player knocked out by him = loss (he robs him through the normal knockout
     /// looting), player out of the ring or drawing with a weapon equipped = forfeit (the fight stops at once), the window
-    /// closing before the fight = sign-up dropped. Every ending, and <c>OnDisable</c>, releases the save block, the
-    /// signed-up fact and the routine. Runtime state is not saved: saving is blocked whenever it is not Idle. An optional
+    /// closing before the fight = sign-up dropped. Every ending, and <c>OnDisable</c>, releases the signed-up fact and the
+    /// routine. Saving is allowed throughout (spec-save-in-combat): the match writes its fight and phase into the fight
+    /// record and resumes them on load (the fighter's spot, health and brawl come from his own brain's entry). An optional
     /// <see cref="ArenaCrowd"/> watches from the stands (spec-arena-fights-7-crowd).
     /// </summary>
-    public class ArenaMatch : MonoBehaviour
+    public class ArenaMatch : MonoBehaviour, IFightRecordParticipant
     {
         private const string TAG = "[Arena]";
-
-        private enum Phase { Idle, SignedUp, Challenged, Fighting }
 
         [Tooltip("The ladder (Data/Arena/ArenaLadder_*). The next fight is the first neither won nor with a dead fighter.")]
         [SerializeField] private ArenaLadderSO _ladder;
@@ -46,7 +45,7 @@ namespace Game.World
         [Tooltip("Optional: the stands' crowd (spec-arena-fights-7-crowd), gathered at the sign-up and sent home after the end.")]
         [SerializeField] private ArenaCrowd _crowd;
 
-        private Phase _phase = Phase.Idle;
+        private ArenaPhase _phase = ArenaPhase.Idle;
         private ArenaFightSO _fight;
         private EntityBrain _fighter;
         private EntityHealth _fighterHealth;
@@ -88,21 +87,24 @@ namespace Game.World
 
         private void OnEnable()
         {
-            if (_valid) _onDialogueSignal.AddListener(HandleDialogueSignal);
+            if (!_valid) return;
+            _onDialogueSignal.AddListener(HandleDialogueSignal);
+            FightRecord.Register(this);
         }
 
         private void OnDisable()
         {
             if (!_valid) return;
             _onDialogueSignal.RemoveListener(HandleDialogueSignal);
-            if (_phase != Phase.Idle) Release("arena disabled (region unload)", stopFighter: true);
+            FightRecord.Unregister(this);
+            if (_phase != ArenaPhase.Idle) Release("arena disabled (region unload)", stopFighter: true);
         }
 
         private void Update()
         {
             if (!_valid) return;
             BackfillAnyWin();
-            if (_phase == Phase.Idle) return;
+            if (_phase == ArenaPhase.Idle) return;
             FactionMember player = TargetRegistry.Player;
             if (player == null || player.Damageable == null || _fighter == null || _fighterHealth == null)
             {
@@ -114,9 +116,9 @@ namespace Game.World
 
             switch (_phase)
             {
-                case Phase.SignedUp:   TickSignedUp(); break;
-                case Phase.Challenged: TickChallenged(player); break;
-                case Phase.Fighting:   TickFighting(player, foughtLastFrame); break;
+                case ArenaPhase.SignedUp:   TickSignedUp(); break;
+                case ArenaPhase.Challenged: TickChallenged(player); break;
+                case ArenaPhase.Fighting:   TickFighting(player, foughtLastFrame); break;
             }
         }
 
@@ -137,14 +139,14 @@ namespace Game.World
             if (!ArenaRules.CanStart(CursorManager.IsLocked, !IsOutOfRing(player), IsFighterInRing())) return;
             if (_fighter.StartBrawl(player, useFists: true, solo: true))
             {
-                _phase = Phase.Fighting;
+                _phase = ArenaPhase.Fighting;
                 _fighterFoughtPlayerLastFrame = true;
                 if (_crowd != null) _crowd.FightStarted(_fighter);
                 GameLog.Info(TAG, $"{_fight.name}: the fight starts");
                 return;
             }
             GameLog.Warn(TAG, $"{_fight.name}: {_fighter.name} can't fight now — still signed up, talk to him again");
-            _phase = Phase.SignedUp;
+            _phase = ArenaPhase.SignedUp;
         }
 
         private void TickFighting(FactionMember player, bool foughtLastFrame)
@@ -186,7 +188,7 @@ namespace Game.World
         private void HandleDialogueSignal(DialogueSignalData data)
         {
             if (data.signal == null) return;
-            if (_phase == Phase.Idle)
+            if (_phase == ArenaPhase.Idle)
             {
                 ArenaFightSO next = NextFight();
                 if (next != null && data.signal == next.signUpSignal) SignUp(next);
@@ -195,61 +197,155 @@ namespace Game.World
             }
             else if (System.Array.Exists(_ladder.fights, f => f != null && f.signUpSignal == data.signal))
                 GameLog.Warn(TAG, $"{name}: sign-up '{data.signal.name}' while a fight is already on — fee kept, no fight");
-            else if (_phase == Phase.SignedUp && data.signal == _fight.challengeSignal)
+            else if (_phase == ArenaPhase.SignedUp && data.signal == _fight.challengeSignal)
             {
-                _phase = Phase.Challenged;
+                _phase = ArenaPhase.Challenged;
                 GameLog.Info(TAG, $"{_fight.name}: challenge accepted — fight once the dialogue closes");
             }
         }
 
         private void SignUp(ArenaFightSO fight)
         {
-            if (!PersistentID.TryGetActive(fight.fighter, out PersistentID instance) ||
-                !instance.TryGetComponent(out EntityBrain brain) || !instance.TryGetComponent(out EntityHealth health))
+            if (!TryTakeFighter(fight))
             {
                 GameLog.Warn(TAG, $"{fight.name}: fighter '{fight.fighter.name}' isn't loaded — sign-up ignored (fee lost)");
                 return;
             }
-            _fight = fight;
-            _fighter = brain;
-            _fighterHealth = health;
-            _fighterRoutine = instance.GetComponent<NpcRoutine>();
-            _fighterFoughtPlayerLastFrame = false;
-            _phase = Phase.SignedUp;
-
-            SaveSystem.BlockSaving(this);
+            _phase = ArenaPhase.SignedUp;
             if (WorldStateManager.Instance != null)
             {
                 WorldStateManager.Instance.SetWorldEvent(_signedUpFact, true);
                 WorldStateManager.Instance.SetWorldEvent(fight.signedUpFact, true);
             }
-            // The crowd first: a sign-up during the last fight's linger sends that crowd home, and the new fighter may be in it
-            // (its Resume would undo the Suspend below).
-            if (_crowd != null) _crowd.Gather(fight);
-            if (_fighterRoutine != null) _fighterRoutine.Suspend();
-            // Stored while he is busy (down, fighting, talking): he walks in once free.
-            _fighter.SetRoutineTarget(_waitSpot, null, false);
+            TakeOverFighter(snapToWaitSpot: false);
             GameLog.Info(TAG, $"{fight.name}: signed up — {_fighter.name} walks into the ring");
         }
 
-        // Every ending and OnDisable. Unblock first: on a region unload the objects below may already be destroyed.
+        // The fighter's scene instance for this fight; false when he isn't loaded (or lacks a brain / health).
+        private bool TryTakeFighter(ArenaFightSO fight)
+        {
+            if (!PersistentID.TryGetActive(fight.fighter, out PersistentID instance) ||
+                !instance.TryGetComponent(out EntityBrain brain) || !instance.TryGetComponent(out EntityHealth health))
+                return false;
+            _fight = fight;
+            _fighter = brain;
+            _fighterHealth = health;
+            _fighterRoutine = instance.GetComponent<NpcRoutine>();
+            _fighterFoughtPlayerLastFrame = false;
+            return true;
+        }
+
+        // The crowd gathers, the fighter's routine is suspended and he is sent to the wait spot (warped there on a load).
+        private void TakeOverFighter(bool snapToWaitSpot)
+        {
+            // The crowd first: a sign-up during the last fight's linger sends that crowd home, and the new fighter may be in it
+            // (its Resume would undo the Suspend below).
+            if (_crowd != null) _crowd.Gather(_fight);
+            if (_fighterRoutine != null) _fighterRoutine.Suspend();
+            // Stored while he is busy (down, fighting, talking): he walks in once free.
+            _fighter.SetRoutineTarget(_waitSpot, null, snapToWaitSpot);
+        }
+
+        // --- Fight record (spec-save-in-combat) ---
+
+        void IFightRecordParticipant.CaptureFight(FightSaveData record)
+        {
+            if (_phase == ArenaPhase.Idle || _fight == null) return;
+            record.arena = new ArenaMatchSaveData { fight = _fight.name, phase = _phase.ToString() };
+        }
+
+        // The facts (both signed-up facts true) came back with the save; this brings the match back to its phase. A fighting
+        // fighter is warped back into the ring at his health by his own brain's entry; the brawl starts here if not yet.
+        void IFightRecordParticipant.RestoreFight(FightSaveData record)
+        {
+            if (!_valid) return;
+            if (_phase != ArenaPhase.Idle) Release("superseded by a load", stopFighter: true); // never expected: the region reloads
+            ArenaMatchSaveData saved = record.arena;
+            if (saved == null)
+            {
+                ClearSignedUpFacts("the save holds no arena match");
+                return;
+            }
+            int savedIndex = System.Array.FindIndex(_ladder.fights, f => f != null && f.name == saved.fight);
+            WorldStateManager wsm = WorldStateManager.Instance;
+            int nextIndex = -1;
+            if (wsm != null)
+            {
+                _ladder.ReadState(wsm, out bool[] won, out bool[] dead);
+                nextIndex = ArenaRules.NextFight(won, dead);
+            }
+            if (!ArenaRules.TryReadSavedPhase(saved.phase, out ArenaPhase phase) || !ArenaRules.CanResume(savedIndex, nextIndex))
+            {
+                GameLog.Warn(TAG, $"{name}: saved match '{saved.fight}' ({saved.phase}) can't resume — not the next fight or unknown phase");
+                ClearSignedUpFacts(null);
+                return;
+            }
+            ArenaFightSO fight = _ladder.fights[savedIndex];
+            if (!TryTakeFighter(fight))
+            {
+                GameLog.Warn(TAG, $"{fight.name}: fighter '{fight.fighter.name}' isn't loaded — saved match dropped");
+                ClearSignedUpFacts(null);
+                return;
+            }
+            _phase = phase;
+            TakeOverFighter(snapToWaitSpot: phase != ArenaPhase.Fighting);
+            if (phase != ArenaPhase.Fighting)
+            {
+                GameLog.Info(TAG, $"{fight.name}: resumed after the load — {phase}");
+                return;
+            }
+
+            FactionMember player = TargetRegistry.Player;
+            if (player == null || !(_fighter.IsFighting(player) || _fighter.StartBrawl(player, useFists: true, solo: true)))
+            {
+                Release("could not resume the fight after the load", stopFighter: true);
+                ClearSignedUpFacts(null); // Release leaves the facts alone while the load runs
+                return;
+            }
+            _fighterFoughtPlayerLastFrame = true;
+            // No brain entry put him back (he wasn't engaging at the save): fight from the ring, not his evening spot.
+            if (!IsFighterInRing() && _fighter.TryGetComponent(out UnityEngine.AI.NavMeshAgent agent) && agent.isActiveAndEnabled)
+                agent.Warp(_waitSpot.position);
+            if (_crowd != null) _crowd.FightStarted(_fighter);
+            GameLog.Info(TAG, $"{fight.name}: the fight resumes after the load");
+        }
+
+        // A signed-up fact true with no match to back it (older save, failed resume) would keep the fight topics open.
+        // reason null = the caller already warned.
+        private void ClearSignedUpFacts(string reason)
+        {
+            WorldStateManager wsm = WorldStateManager.Instance;
+            if (wsm == null) return;
+            bool cleared = false;
+            if (wsm.GetFact(_signedUpFact)) { wsm.SetWorldEvent(_signedUpFact, false); cleared = true; }
+            foreach (ArenaFightSO f in _ladder.fights)
+            {
+                if (f == null || f.signedUpFact == null || !wsm.GetFact(f.signedUpFact)) continue;
+                wsm.SetWorldEvent(f.signedUpFact, false);
+                cleared = true;
+            }
+            if (cleared && reason != null) GameLog.Warn(TAG, $"{name}: signed-up fact set but {reason} — cleared");
+        }
+
+        // Every ending and OnDisable. Facts first: on a region unload the objects below may already be destroyed.
         // stopFighter: a forfeit or a broken-off fight stops him at once (no-op if he no longer fights the player). Never
         // on a win (he is down) or a loss (EndBrawl would cancel his knockout looting).
         private void Release(string reason, bool stopFighter = false)
         {
-            SaveSystem.UnblockSaving(this);
-            if (WorldStateManager.Instance != null)
+            // A load unloads the region after restoring the save's facts: the signed-up facts are the save's, not ours.
+            bool loading = SaveSystem.Instance != null && SaveSystem.Instance.IsLoading;
+            if (!loading && WorldStateManager.Instance != null)
             {
                 WorldStateManager.Instance.SetWorldEvent(_signedUpFact, false);
                 if (_fight != null) WorldStateManager.Instance.SetWorldEvent(_fight.signedUpFact, false);
             }
             FactionMember player = TargetRegistry.Player;
-            if (stopFighter && _phase == Phase.Fighting && _fighter != null && player != null) _fighter.EndBrawl(player);
+            if (stopFighter && _phase == ArenaPhase.Fighting && _fighter != null && player != null) _fighter.EndBrawl(player);
             if (_fighterRoutine != null) _fighterRoutine.Resume(false);
             // A crowd that saw an ending lingers a while; any other release sends it home at once.
             if (_crowd != null) _crowd.Disperse();
             GameLog.Info(TAG, $"{(_fight != null ? _fight.name : name)}: over — {reason}");
-            _phase = Phase.Idle;
+            _phase = ArenaPhase.Idle;
             _fight = null;
             _fighter = null;
             _fighterHealth = null;

@@ -44,8 +44,7 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
 
 1. **Sign-up:** the organiser's topic (Silas, `Mem_Silas_SignUp_<Fighter>`, unlocked by `HourWindowFact_Arena_19_23` + the rung's `ArenaRungReachedFact` + `DialogueFact_Silas_Introduced`, the reply that ends his "Who are you?") has a
    choice with `goldCost` (the fee, paid before the signal) and `signal` = the fight's `signUpSignal`. `ArenaMatch` hears it on
-   `OnDialogueSignal` only for the **next** fight (first neither won nor its man dead): blocks saving
-   (`SaveSystem.BlockSaving(this)`), sets `WorldFact_Arena_SignedUp` and the fight's `signedUpFact`, suspends the fighter's `NpcRoutine` and sends him to
+   `OnDialogueSignal` only for the **next** fight (first neither won nor its man dead): sets `WorldFact_Arena_SignedUp` and the fight's `signedUpFact`, suspends the fighter's `NpcRoutine` and sends him to
    `_waitSpot` (`SetRoutineTarget`). A fighter not loaded (`PersistentID.TryGetActive`) = warning, fee lost.
 2. **Challenge:** the fighter's fight topic (unlock his own `WorldFact_Arena_SignedUp_<Fighter>` + `BareHandedFact_Player`) raises `challengeSignal`; the not-ready
    topic (SignedUp, hidden while bare-handed) turns the player away. The "Ready." choice closes the dialogue itself
@@ -61,8 +60,16 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
    (fists drawn are the fight), or armor / helmet / offhand put on (`BareHandedRules.ReadGear`) → `EndBrawl`.
    Fighter dead or no longer fighting the player = broken off.
 4. **Release** (every ending, the window closing before the fight (judged once the dialogue is closed: time runs while
-   talking), a dead fighter, `OnDisable` / region unload): unblock
-   saving → SignedUp false → `EndBrawl` on a forfeit, a broken-off fight or an unload → routine `Resume` → Idle. So no save ever holds SignedUp true.
+   talking), a dead fighter, `OnDisable` / region unload): SignedUp false (**not while `SaveSystem.IsLoading`**: a load
+   restores the save's facts before it unloads the region) → `EndBrawl` on a forfeit, a broken-off fight or an unload →
+   routine `Resume` → Idle.
+5. **Save / load** (spec-save-in-combat): saving is allowed in every phase. `ArenaMatch` is a fight-record participant
+   (`Scripts/Core/Save/CLAUDE.md` → Fight record): it writes its fight (asset name) and phase; the fighter's spot, health
+   and brawl are his own brain's entry. On load it resumes only when the saved rung is still the next fight
+   (`ArenaRules.CanResume`, phase read by `TryReadSavedPhase`): same fighter taken, crowd gathered, routine suspended;
+   SignedUp / Challenged warp him to `_waitSpot`; Fighting starts the solo fist brawl if his brain hasn't already and tells
+   the crowd the fight is on (spectators walk to their spots). A failed resume, or a save with no match while a signed-up
+   fact is true, clears the signed-up facts with a warning.
 
 ## Crowd (spec-arena-fights-7-crowd)
 

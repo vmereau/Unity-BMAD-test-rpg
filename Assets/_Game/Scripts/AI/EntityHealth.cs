@@ -243,6 +243,17 @@ namespace Game.AI
         }
 
         /// <summary>
+        /// Save/load (spec-save-in-combat): sets the health of a live, conscious entity, clamped to (0, MaxHealth].
+        /// No damage, no hit reaction, no kill or knockout: raises <see cref="HealthChanged"/> only.
+        /// </summary>
+        public void RestoreHealth(float health)
+        {
+            if (IsDead || IsUnconscious || health <= 0f) return;
+            CurrentHealth = Mathf.Min(health, MaxHealth);
+            HealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        }
+
+        /// <summary>
         /// Block check before damage: a raised <see cref="EntityGuard"/> facing the attacker blocks (spec-ai-npc-blocking).
         /// No guard (monsters, unstyled entities), dead or unconscious → every hit lands.
         /// </summary>

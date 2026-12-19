@@ -2844,3 +2844,12 @@ still owed:
 - **Home yard huts** (`spec-area-1-home-yard-huts-and-yard`, `621c51bd`): built captures by day and at 23:00 and a play
   test of the four owners' days (Tam, Pim, Gerrit, Bren: beds, boxes, restricted areas).
 
+
+## spec-save-in-combat (2026-12-19)
+
+- **Fight record — brawl owners not restored.** A toll brawl (`TollGate`), a trespass escalation fight or a refused-return
+  theft brawl is re-created on load as a plain `StartBrawl`: its owner's context (e.g. `TollGate` brawl phase, `_paidFact`
+  on a won fight, `EndTrespassFight` / `EndRefusalBrawl` flags) is lost, so Harl may toll again after a knockout. Same as
+  before the fight record (a load used to drop the fight entirely). Fix: make each owner an `IFightRecordParticipant`.
+- **Fight record — allies and NPC-vs-NPC fights not recorded.** NPCs fighting for the player (friendly assist, mutual
+  defense) and NPC-vs-NPC fights go back to their routines on load while enemies resume. Spec "Ask First" boundary.

@@ -97,7 +97,8 @@
   `RegisterDeath(playerCredited)` before death effects (credit = `Game.AI.KillCredit`, resolved by `EntityHealth`).
 - `SaveableObject` captures / restores whichever siblings exist (`InventorySystem`, `GoldSystem`, `Lockable`,
   `DoorInteractable`, `EntityHealth`). Killed entity with saved loot → restored as a ragdoll corpse; empty → stays
-  hidden. Alive entities restore inventory / gold only (they reset to spawn).
+  hidden. Alive entities restore inventory / gold only (they reset to spawn); an NPC fighting the player at save time is
+  put back by the fight record instead (`Scripts/Core/Save/CLAUDE.md`).
 - **Every container, door, harvestable and scene-authored `ItemPickup` needs a `SaveableObject`** (otherwise its
   state isn't saved, and an authored pickup is captured as a runtime drop and duplicates on load). Entities get it
   from `Entity_base.prefab` and use their `PersistentID` `KilledFact` GUID as key — no `_saveId`; so does any object

@@ -192,7 +192,8 @@ namespace Game.Core
 
         // ── Save ──────────────────────────────────────────────────────────────
 
-        /// <summary>False (with a player-facing reason) while dead, in dialogue / trade, looting, or loading.</summary>
+        /// <summary>False (with a player-facing reason) while dead or knocked out, in dialogue / trade, looting, or loading.
+        /// Fights don't block it: <see cref="FightRecord"/> carries them through the save (spec-save-in-combat).</summary>
         public bool CanSave(out string reason)
         {
             reason = null;
@@ -201,6 +202,8 @@ namespace Game.Core
             else if (string.IsNullOrEmpty(_sceneLoader.CurrentRegion)) reason = "Can't save right now";
             else if ((_playerHealth != null && _playerHealth.IsDead) || (_playerState != null && _playerState.IsDead))
                 reason = "Can't save while dead";
+            // Down (a knockout): a load would stand him up before the winner robs him.
+            else if (_playerState != null && _playerState.IsUnconscious) reason = "Can't save while knocked out";
             else if (_playerState != null && _playerState.IsInDialogue) reason = "Can't save during a conversation";
             else if (_containerUI != null && _containerUI.IsOpen) reason = "Can't save while looting";
             else if (_cookingUI != null && _cookingUI.IsOpen) reason = "Can't save while cooking";
@@ -273,6 +276,8 @@ namespace Game.Core
                 factions = WorldStateManager.Instance != null
                     ? WorldStateManager.Instance.CaptureFactions()
                     : new FactionStateSaveData(),
+                // Only a save writes it and only a load reads it: region transitions never restart a fight.
+                fight = FightRecord.Capture(),
                 player = player,
                 objects = new Dictionary<string, ObjectSaveData>(_objectStates),
                 consumedObjects = new List<string>(_consumed),
@@ -548,6 +553,8 @@ namespace Game.Core
         {
             _startMenuLoad = false;
             _player.Restore(data.player, _catalog);
+            // After the player is placed (and every Start ran: routines have snapped NPCs home): fighters re-engage.
+            FightRecord.Restore(data.fight);
             _questEvents?.ReseedState();
             Time.timeScale = 1f; // every pausing screen is closed by the load
             CursorManager.Lock();

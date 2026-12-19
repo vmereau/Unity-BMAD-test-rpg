@@ -145,6 +145,14 @@ shows its world-space `EntityUI` on hover. `NameTag` is null-guarded (`""` witho
 - **Known gap:** spider `AttackRange` 0.8 is root-to-root, but agent avoidance holds it ≈ 1.0 m from an NPC →
   spiders engage NPCs but never bite them (they do bite the player). Retune the spider SO if needed.
 - **`EntityBrain.IsAnyFighting(member)`** (static, over `_active`): some brain `IsFighting` that member — backs the player's `PlayerStateManager.IsAggroed` (aggro run / jump stamina costs, `Scripts/Player/PLAYER_STATES.md` → Aggro movement costs).
+- **Fight record** (spec-save-in-combat, `EntityBrain.FightRecord.cs`, a partial of the brain): every brain is an
+  `IFightRecordParticipant`. Engaging / Attacking the player (`IsInFightWith`; a Warning or a search is not recorded) → its
+  save key (KilledFact GUID), spot, health, fists (`NpcArmament.FistsRequested`) and solo flag go into the save. On load it
+  `StartBrawl`s the player unless already fighting him (first: it gets a sleeper up), warps back (NavMesh sample within 2 m,
+  else a warning and it fights from where it stands), then takes its health through `EntityHealth.RestoreHealth`
+  (`_previousHealth` zeroed first, so it is never read as a hit). Hostile NPCs too (aggro target set, blows still lethal).
+  **Limits:** a toll, trespass or refused-return brawl comes back as a plain brawl (its owner — `TollGate`, the trespass /
+  theft flags — is not a participant); NPCs fighting *for* the player, and NPC-vs-NPC fights, are not recorded.
 - **`EntityBrain.EndBrawl(target)`**: disengages a fight with that target back to the routine (story sequences calling off a
   scripted brawl); no-op otherwise.
 - **Anything an NPC says** goes through `RaiseBark(BarkKind, shared set, duration, priority)` → `OnSpeechRequested`

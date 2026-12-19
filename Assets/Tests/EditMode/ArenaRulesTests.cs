@@ -22,6 +22,34 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void CanResume_OnlyWhenTheSavedRungIsStillNext()
+        {
+            Assert.IsTrue(ArenaRules.CanResume(1, 1));
+            Assert.IsFalse(ArenaRules.CanResume(1, 2), "the saved rung was won or its man died since");
+            Assert.IsFalse(ArenaRules.CanResume(-1, 0), "the saved fight is not in the ladder");
+            Assert.IsFalse(ArenaRules.CanResume(0, -1), "the chain is over");
+            Assert.IsFalse(ArenaRules.CanResume(-1, -1));
+        }
+
+        [Test]
+        public void TryReadSavedPhase_AcceptsOnlyPhasesPastTheSignUp()
+        {
+            Assert.IsTrue(ArenaRules.TryReadSavedPhase("SignedUp", out ArenaPhase phase));
+            Assert.AreEqual(ArenaPhase.SignedUp, phase);
+            Assert.IsTrue(ArenaRules.TryReadSavedPhase("Challenged", out phase));
+            Assert.AreEqual(ArenaPhase.Challenged, phase);
+            Assert.IsTrue(ArenaRules.TryReadSavedPhase("Fighting", out phase));
+            Assert.AreEqual(ArenaPhase.Fighting, phase);
+            Assert.IsFalse(ArenaRules.TryReadSavedPhase("Idle", out _));
+            Assert.IsFalse(ArenaRules.TryReadSavedPhase("fighting", out _), "case-sensitive: we write the enum name");
+            Assert.IsFalse(ArenaRules.TryReadSavedPhase("3", out _), "a number is not a saved name");
+            Assert.IsFalse(ArenaRules.TryReadSavedPhase("Brawling", out _));
+            Assert.IsFalse(ArenaRules.TryReadSavedPhase("SignedUp, Challenged", out _), "no enum lists");
+            Assert.IsFalse(ArenaRules.TryReadSavedPhase(null, out _));
+            Assert.IsFalse(ArenaRules.TryReadSavedPhase("", out _));
+        }
+
+        [Test]
         public void NextFight_SkipsDeadMen_ChainEndsWhenAllDone()
         {
             // spec-arena-fights-6-full-ladder: a man dead before his fight is skipped; the chain ends once every rung is

@@ -40,7 +40,7 @@ namespace Game.AI
     /// distance, facing them) until they leave, it loses them, or the grace ends with them in sight (→ RespondToTrespasser).
     /// </summary>
     [RequireComponent(typeof(NavMeshAgent))]
-    public class EntityBrain : MonoBehaviour, ICombatStateProvider, ISneakAttackTarget
+    public partial class EntityBrain : MonoBehaviour, ICombatStateProvider, ISneakAttackTarget, IFightRecordParticipant
     {
         private const string TAG = "[AI]";
 
@@ -401,6 +401,7 @@ namespace Game.AI
         private void OnEnable()
         {
             if (!_active.Contains(this)) _active.Add(this);
+            FightRecord.Register(this); // a fight with the player is saved and re-engaged on load (EntityBrain.FightRecord.cs)
             _friendlyGraceUntil = float.NegativeInfinity; // respawn: no grace carried over from a previous life
             _friendlyWarnTime = float.NegativeInfinity;
             _defendScanTimer = Random.Range(0f, _targetScanInterval); // stagger the O(n) defend scans across brains
@@ -427,6 +428,7 @@ namespace Game.AI
         private void OnDisable()
         {
             _active.Remove(this);
+            FightRecord.Unregister(this);
             if (_animationDriver != null) _animationDriver.SetSpeaking(false, Vector3.zero);
             if (_state == EntityState.Sleeping) ExitSleepPose(true); // unload / respawn: OnEnable re-applies the routine
             RestoreAgentUpdates(); // died in bed: a respawned body must move with its agent again

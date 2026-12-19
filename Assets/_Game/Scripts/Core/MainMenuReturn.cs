@@ -46,7 +46,7 @@ namespace Game.Core
         }
 
         /// <summary>
-        /// Clears the statics that hold one play session's state (save blockers, the start-menu hand-off, stolen goods,
+        /// Clears the statics that hold one play session's state (save blockers, fight-record participants, the start-menu hand-off, stolen goods,
         /// attack tokens, theft claims). Id counters and warn-once sets keep running: harmless across sessions.
         /// Session reset exception to the event-channel rule: these registries are static classes with no
         /// <c>OnEnable</c> to subscribe from.
@@ -54,6 +54,7 @@ namespace Game.Core
         public static void ResetSession()
         {
             SaveSystem.ClearSaveBlockers();
+            FightRecord.Clear();
             GameSession.Reset();
             StolenGoodsLedger.ClearAll();
             AttackTokenRegistry.Reset();

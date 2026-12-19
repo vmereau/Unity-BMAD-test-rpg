@@ -24,9 +24,20 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   clothes) through `EquipmentSystem.RestoreEquipped` — no inventory add, no toast, never over an occupied slot.
 - `SaveSystem.BlockSaving(owner)` / `UnblockSaving(owner)` (static, reset on play): `CanSave` refuses ("Can't save right
   now") while any owner holds a block — for region-scene story sequences that can't be saved mid-way (`ArrivalSequence`).
-  Loading stays allowed; the owner must unblock from `OnDisable` too.
-- `CanSave(out reason)` reasons are player-facing (F5 toast, Game Menu Save button subtitle). Loading is allowed
+  Loading stays allowed; the owner must unblock from `OnDisable` too. **Never for a fight**: fights go through the fight record.
+- `CanSave(out reason)` reasons are player-facing (F5 toast, Game Menu Save button subtitle). Refused while dead or knocked
+  out ("Can't save while knocked out": a load would stand him up before the winner robs him). Loading is allowed
   while dead but not in dialogue / trade / looting.
+- **Fight record** (spec-save-in-combat): saving is allowed in any fight or chase, the arena included. Optional
+  `SaveData.fight` (`FightSaveData`; null in older saves) holds `fighters` (NPCs engaging / attacking the player: save key,
+  position, rotation, health, fists, solo) and `arena` (`ArenaMatchSaveData`: fight asset name, phase). A record, not a
+  snapshot: no brain state, attack phase, stance, path or perception. Filled by `FightRecord.Capture()` in `BuildSaveData`
+  only, applied by `FightRecord.Restore(data.fight)` in `FinishLoad` only (after the player is placed, before
+  `ReseedState`; every `Start` ran, so routines have already snapped NPCs home) — **never in `ObjectSaveData`**, which
+  region transitions re-apply (a fight stored there would restart on re-entry). Participants (`IFightRecordParticipant`:
+  `EntityBrain`, `ArenaMatch`) register in `OnEnable` / `OnDisable` with the static `FightRecord`; each gets the record or an
+  empty one (older save) on every load, in any order; a throw is logged and never strands the load. **Extension point:** a
+  new fight feature (the witnessed-murder story's pending murder) adds its own field to `FightSaveData` and its own participant.
 - `SaveFileStore` — static, synchronous, never throws. Files `Application.persistentDataPath/Saves/save_{slot}.json`
   (slots `quick`, `auto`, `slot_1..10`), written to `*.tmp` then replaced. Error strings are public constants.
 - World time: optional `SaveData.worldTimeSeconds` (`double?`, null in older saves → no version bump), captured in

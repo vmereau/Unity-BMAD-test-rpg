@@ -24,6 +24,14 @@ namespace Tests.EditMode
                     new FactionRecordSaveData { factionId = "company", baseStanding = "Neutral", earnedShunned = true, rankId = "runner" }
                 }
             },
+            fight = new FightSaveData
+            {
+                fighters = new List<FighterSaveData>
+                {
+                    new FighterSaveData { key = "gorm-guid", position = SVector3.From(new Vector3(4f, 0f, 5f)), rotation = SQuaternion.From(Quaternion.identity), health = 37f, fists = true, solo = true }
+                },
+                arena = new ArenaMatchSaveData { fight = "ArenaFight_Gorm", phase = "Fighting" }
+            },
             player = new PlayerSaveData
             {
                 position = SVector3.From(new Vector3(1f, 2f, 3f)),
@@ -69,6 +77,37 @@ namespace Tests.EditMode
             Assert.AreEqual("Neutral", copy.factions.records[0].baseStanding);
             Assert.AreEqual("runner", copy.factions.records[0].rankId);
             Assert.IsTrue(copy.factions.records[0].earnedShunned);
+            Assert.AreEqual("gorm-guid", copy.fight.fighters[0].key);
+            Assert.AreEqual(new Vector3(4f, 0f, 5f), copy.fight.fighters[0].position.To());
+            Assert.AreEqual(37f, copy.fight.fighters[0].health);
+            Assert.IsTrue(copy.fight.fighters[0].fists);
+            Assert.IsTrue(copy.fight.fighters[0].solo);
+            Assert.AreEqual("ArenaFight_Gorm", copy.fight.arena.fight);
+            Assert.AreEqual("Fighting", copy.fight.arena.phase);
+        }
+
+        [Test]
+        public void OlderSave_WithoutFight_LoadsNull()
+        {
+            var obj = JObject.FromObject(BuildFull());
+            Assert.IsTrue(obj.Remove("fight"));
+
+            var copy = JsonConvert.DeserializeObject<SaveData>(obj.ToString());
+
+            Assert.IsNull(copy.fight);
+            Assert.AreEqual(42f, copy.player.health);
+        }
+
+        [Test]
+        public void Fight_WithoutArena_KeepsArenaNull()
+        {
+            var data = BuildFull();
+            data.fight = new FightSaveData();
+
+            var copy = JsonConvert.DeserializeObject<SaveData>(JsonConvert.SerializeObject(data));
+
+            Assert.IsNull(copy.fight.arena);
+            Assert.AreEqual(0, copy.fight.fighters.Count);
         }
 
         [Test]

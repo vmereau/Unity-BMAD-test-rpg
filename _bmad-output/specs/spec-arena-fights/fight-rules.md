@@ -27,6 +27,14 @@ After a loss or a forfeit the player can sign up again, paying again, as long as
 - Until that spec ships, today's murder rule applies: Shunned by the victim's factions, with a fine.
 - A fighter dead before his fight, by anyone's hand: his fight and quest are skipped, and the organiser says so in a line of his own. The next man is offered. If the champion is dead, the chain ends there.
 
+## Saving
+
+- Saving is allowed at every step, the fight included (spec-save-in-combat; this replaced the first rule, which blocked
+  saving from the sign-up to the end of the fight). A load brings the match back to its step: the fighter waits in the
+  ring, or fights again from where he stood at his saved health, and the crowd gathers.
+- Reloading to retry a lost fight is accepted.
+- A player knocked out can't save (anywhere): a load would stand him up before the winner robs him.
+
 ## During the fight
 
 - Consumables are allowed for the player. Later fighters use them too.

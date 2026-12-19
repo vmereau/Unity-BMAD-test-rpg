@@ -142,6 +142,43 @@ namespace Game.Core
         public List<FactionRecordSaveData> records = new List<FactionRecordSaveData>();
     }
 
+    /// <summary>
+    /// The fights going on when the game was saved (spec-save-in-combat): a small record, never a combat snapshot. Written
+    /// only by a save and read only by a load (<see cref="FightRecord"/>), so a region transition never restarts a fight.
+    /// Extension point: a new fight feature adds its own field here and its own <see cref="IFightRecordParticipant"/>
+    /// (the witnessed-murder story adds its pending murder that way); a null field = nothing of that kind.
+    /// </summary>
+    public class FightSaveData
+    {
+        /// <summary>NPCs engaging or attacking the player.</summary>
+        public List<FighterSaveData> fighters = new List<FighterSaveData>();
+        /// <summary>The arena match, null when no fight is signed up.</summary>
+        public ArenaMatchSaveData arena;
+    }
+
+    /// <summary>One NPC fighting the player: where it stood, its health and how it fought. No brain state.</summary>
+    public class FighterSaveData
+    {
+        /// <summary>The entity's save key (its KilledFact GUID, as <c>SaveableObject</c>).</summary>
+        public string key;
+        public SVector3 position;
+        public SQuaternion rotation;
+        public float health;
+        /// <summary>Fought with its fists although armed (a fistfight).</summary>
+        public bool fists;
+        /// <summary>A solo brawl (the arena, a scripted beat): no one joins on either side.</summary>
+        public bool solo;
+    }
+
+    /// <summary>The arena match past its sign-up.</summary>
+    public class ArenaMatchSaveData
+    {
+        /// <summary>The <c>ArenaFightSO</c> asset name (one rung of the ladder).</summary>
+        public string fight;
+        /// <summary>SignedUp / Challenged / Fighting.</summary>
+        public string phase;
+    }
+
     public class SaveData
     {
         public int version;
@@ -167,6 +204,8 @@ namespace Game.Core
         public double? worldTimeSeconds;
         /// <summary>Player faction standings and memberships. Optional: null in saves made before it existed (= fresh state).</summary>
         public FactionStateSaveData factions;
+        /// <summary>Fights under way at save time. Optional: null in saves made before it existed (= no fight).</summary>
+        public FightSaveData fight;
         public PlayerSaveData player;
         public Dictionary<string, ObjectSaveData> objects = new Dictionary<string, ObjectSaveData>();
         /// <summary>Save keys of scene-authored objects removed from the world (e.g. picked-up items).</summary>
