@@ -67,6 +67,12 @@ namespace Game.AI
         public bool IsInNonCombatRoutine => _state == EntityState.Idle || _state == EntityState.Patrolling;
         /// <summary>Lying asleep in its routine bed (NpcRoutine Sleep block): hears only, ignores thefts.</summary>
         public bool IsAsleep => _state == EntityState.Sleeping;
+        /// <summary>
+        /// Free to eat or drink after a fight (<see cref="EntityRecovery"/>): on its routine (idle / patrolling, so never
+        /// asleep, chasing, fleeing or looting), out of combat and not talking to the player.
+        /// </summary>
+        public bool CanRecoverNow => IsInNonCombatRoutine && !IsInCombat && !IsSpeakerInDialogue &&
+                                     !MurderFight.IsHunting(_selfFactionMember);
 
         /// <summary>True while fighting <paramref name="member"/> (engaging / attacking it).</summary>
         public bool IsFighting(FactionMember member) => member != null && IsInCombat && _currentTarget == member;
@@ -135,6 +141,12 @@ namespace Game.AI
                 _drinker.Interrupt("left the fight"); // before the reset, or the drink's cooldown leaks into the next fight
                 _drinker.ResetFight(); // drinks per fight start over next fight
             }
+            // A fight ends: heal up (dead / down is refused there — getting up starts it instead). A fight starts: stop eating.
+            if (_recovery != null)
+            {
+                if (inCombat) _recovery.Cancel("fight");
+                else _recovery.Begin("fight over");
+            }
             _animationDriver?.SetInCombat(inCombat);
             if (_armament != null) _armament.OnCombatStateChanged(inCombat); // draw / sheathe, fists request ends with the fight
         }
@@ -188,6 +200,7 @@ namespace Game.AI
         private bool _tacticsSwingStarted; // tactics: the swing of this Attacking visit was triggered
         private EntityGuard _guard; // same-GO, optional: reactive blocking while tactics drive the fight (spec-ai-npc-blocking)
         private EntityPotionDrinker _drinker; // same-GO, optional: tactical potion drinking (spec-potion-drink-animation)
+        private EntityRecovery _recovery; // same-GO, optional: eats / drinks back to health after a fight (spec-npc-post-fight-recovery)
         private FactionMember _lootVictim;
         private bool _lootArrived;
         private bool _lootResolved; // grab done — the clip just plays out
@@ -397,6 +410,7 @@ namespace Game.AI
             _tactics = GetComponent<EntityCombatTactics>(); // optional — none (or no CombatStyle) = plain chase-and-swing
             _guard = GetComponent<EntityGuard>(); // optional — none (or blockChance 0) = never blocks
             _drinker = GetComponent<EntityPotionDrinker>(); // optional — none (or drinkHealthThreshold 0) = never drinks
+            _recovery = GetComponent<EntityRecovery>(); // optional — none (monsters) = never heals after a fight
             _presence = GetComponent<NPCPresence>(); // optional — no presence = scold line only (no give-back choice)
 
             if (_speechAnchor == null) _speechAnchor = transform.Find("SpeechAnchor");
@@ -1104,8 +1118,10 @@ namespace Game.AI
 
         private void EndSearch()
         {
+            bool huntedEnemy = !_searchInvestigating;
             _searchInvestigating = false;
             SetCombatState(false);
+            if (huntedEnemy && _recovery != null) _recovery.HoldAfterSearch();
             GameLog.Info(TAG, $"{gameObject.name} gave up the search");
             ResumeNonCombat();
         }
@@ -2922,6 +2938,8 @@ namespace Game.AI
             GameLog.Info(TAG, $"{gameObject.name} back up — resuming its routine");
             if (_armament != null) _armament.OnWokeUp(); // re-equips the weapon if it wasn't looted, else fists
             ResumeNonCombat();
+            // The knockout already left combat (no fight-end Begin), so getting up starts the recovery itself.
+            if (_recovery != null) _recovery.Begin("got up");
         }
 
         // Drops the per-reaction bookkeeping (recovery, death, re-enable).

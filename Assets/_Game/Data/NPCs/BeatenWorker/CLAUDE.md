@@ -87,6 +87,9 @@ Tam has been in the camp for years and looks simply worn out. The beatings took 
 - Beaten unconscious by the Warden on the stage during the arrival (`ArrivalSequence`). Not talkable until
   `WorldFact_Arrival_Done` (`NPCPresence._availableAfter`); then he gets up and walks to the campfire (all-day routine,
   `Spot_BeatenWorker_Campfire`).
+- **No post-fight recovery until fed**: `_recoveryConditions` = HiddenStash `FedFood` / `FedMeal`. He keeps the
+  arrival beating's wounds (and his Bread) until his quest is done, then heals like any NPC after a fight
+  (`Scripts/AI/COMBAT.md` → Post-fight recovery).
 - **Passive** (`_detectionRange` 0): he never fights back, against the Warden or the player. `_baseHealth` 75 (a deliberate
   T0 band exception, `_bmad-output/balance.md`) so the Warden's unarmed hits (30) knock him out in 3 blows.
 - **Player relationship:** Neutral (Faction_Neutral) until fed — `_playerRelationship` Friendly while

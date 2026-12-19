@@ -28,7 +28,8 @@
   (get-up), then `getUpDuration` later `RegainedConsciousness`. A knockout-pair hit while down is ignored — the only
   finishing move is the player's execute stomp (below). Same-GO events `KnockedOut` / `RegainedConsciousness`. `OnEnable` resets it (not saved).
 - `EntityBrain`: `KnockedOut` → target dropped, combat off, attack ended, perception reset, agent held, state Idle;
-  `Update` returns early while unconscious (no perception); `RegainedConsciousness` → `ResumeNonCombat()` (routine, never
+  `Update` returns early while unconscious (no perception); `RegainedConsciousness` → `ResumeNonCombat()` then
+  `EntityRecovery.Begin` (eats / drinks back to health, `COMBAT.md` → Post-fight recovery) (routine, never
   a re-attack). Routine requests / thefts / damage reactions are stored or ignored while down. `HasValidTarget` is false for
   an unconscious target this brain could only knock out → the winner disengages to its routine.
 - **Brawl retaliation:** `HandleHealthChanged` with a known, live, conscious, **non-hostile** attacker forming a knockout

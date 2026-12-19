@@ -4,7 +4,7 @@ session: 2026-12-18
 recorded: 2026-12-18T23:56:28
 type: suggestion
 system: ai
-status: open
+status: done
 title: NPCs should eat food or drink a potion to heal once out of combat
 ---
 

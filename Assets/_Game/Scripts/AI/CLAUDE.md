@@ -38,6 +38,7 @@
 | `EntityGuard` + `CombatBlockRules` / `GuardPlan` | NPC blocking. Rules pure + tested (`CombatBlockRulesTests`) — `COMBAT.md` → Blocking. |
 | `EntityArcher` | NPC bow shots. Decision in `CombatTacticsRules` (`CombatTacticsRangedTests`), lead math in `Game.Combat.RangedAimMath` (`RangedAimMathTests`) — `RANGED_EQUIPMENT.md`. |
 | `EntityPotionDrinker` | Tactical potion drinking. Decision in `CombatTacticsRules` (`CombatTacticsDrinkTests`), timing in `Game.Combat.DrinkTimeline` (`DrinkTimelineTests`) — `COMBAT.md` → Potions. |
+| `EntityRecovery` + `RecoveryRules` | NPC post-fight healing (eat / drink given or carried items after a fight or a knockout). Plan pure + tested (`RecoveryRulesTests`) — `COMBAT.md` → Post-fight recovery. |
 | `EntityStance` | Hidden stance meter (`IStanceTarget`) — stagger / knockdown, `COMBAT.md` → Stance. |
 | `EntityPresence` (`Game.World`) | Base `IInteractable` for every entity — see **EntityPresence loot** below. |
 | `NPC/` | `NPCPresence`, memory / dialogue graph components, routines, sleep, toll gates, `NpcApproachTalk` (walks up once and opens a topic) — `NPC/CLAUDE.md`. |

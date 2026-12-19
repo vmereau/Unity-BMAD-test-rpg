@@ -137,5 +137,39 @@ namespace Tests.EditMode
         {
             Assert.AreEqual(expected, StatusEffectMath.FormatDuration(minutes));
         }
+
+        // 8 game seconds per real second = a 180 real-minute game day (TimeConfig default).
+        [TestCase(30f, 8d, "3 min 45 s")]   // bread
+        [TestCase(60f, 8d, "7 min 30 s")]   // a meal
+        [TestCase(20f, 8d, "2 min 30 s")]   // an apple
+        [TestCase(0.5f, 8d, "4 s")]
+        [TestCase(0.01f, 8d, "1 s")]        // never below 1 s
+        [TestCase(480f, 8d, "1 h")]
+        [TestCase(600f, 8d, "1 h 15 min")]
+        [TestCase(90f, 0d, "1 h 30 min")]   // no clock: game time as before
+        [TestCase(0.5f, 12d, "3 s")]        // 2.5 real s: halves round up, never to even
+        public void FormatDuration_WithRate_ReadsRealTime(float gameMinutes, double rate, string expected)
+        {
+            Assert.AreEqual(expected, StatusEffectMath.FormatDuration(gameMinutes, rate));
+        }
+
+        [TestCase(0d, "0s")]
+        [TestCase(0.2d, "1s")]
+        [TestCase(45d, "45s")]
+        [TestCase(59.5d, "1m00")]
+        [TestCase(225d, "3m45")]
+        [TestCase(3900d, "1h05")]
+        [TestCase(3659d, "1h01")]           // past an hour: minutes round up too
+        public void FormatRealRemaining_RoundsUpToSecond(double realSeconds, string expected)
+        {
+            Assert.AreEqual(expected, StatusEffectMath.FormatRealRemaining(realSeconds));
+        }
+
+        [Test]
+        public void ToRealSeconds_DividesByRate_ZeroWithoutClock()
+        {
+            Assert.AreEqual(225d, StatusEffectMath.ToRealSeconds(1800d, 8d), 1e-9);
+            Assert.AreEqual(0d, StatusEffectMath.ToRealSeconds(1800d, 0d));
+        }
     }
 }

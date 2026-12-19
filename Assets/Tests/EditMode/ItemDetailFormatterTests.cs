@@ -341,6 +341,20 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Food_HealOverTime_WithClock_ShowsRealDuration()
+        {
+            var food = CreatePotion(8f);
+            var effect = Create<StatusEffectSO>();
+            SetSerialized(food, "_overTimeEffect", p => p.objectReferenceValue = effect);
+            SetSerialized(food, "_durationMinutes", p => p.floatValue = 90f);
+
+            // 180 real minutes per game day = 8 game seconds per real second: 90 game min = 11 min 15 s real.
+            ItemDetailFormatter.BuildStatLines(food, _lines, clockRate: 8d);
+
+            AssertLine(_lines[0], "Restores Health", "+8 over 11 min 15 s", StatPolarity.Positive);
+        }
+
+        [Test]
         public void Food_EffectWithoutDuration_ShowsInstantHeal()
         {
             var food = CreatePotion(8f);

@@ -24,6 +24,8 @@ its events; **region-scene** readers (can't reference Core) read `static GameClo
 `OnDestroy`, reset on play; null without Core — e.g. `NpcRoutine`). `Now` = absolute game seconds since day 1 00:00
 (`double`), advanced by scaled `deltaTime` × `GameTime.Rate` (`TimeConfigSO.realMinutesPerGameDay`, asset: 180 → 1 h =
 7.5 real min), so pausing stops it; frozen while `SaveSystem.IsLoading` (restore happens before the async reload).
+`Rate` (game s per real s, 0 = no config) converts game durations to real time for display (food timers,
+`Scripts/StatusEffects/CLAUDE.md`).
 Raises `OnHourChanged` (`GameEventSO_Int`, 0–23) per crossed hour; `bool SkipTo(target)` (false = not in the future,
 nothing changes) raises `OnTimeSkipped` (`GameEventSO_Float`, seconds) then one `OnHourChanged`. `Restore(double?)`
 (null / NaN / negative → `startHour`) raises nothing — hour listeners must re-read the time on `OnLoadFinished`.

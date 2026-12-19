@@ -26,6 +26,9 @@ namespace Game.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetOnPlay() => Active = null;
 
+        /// <summary>Game seconds per real second (0 = stopped: no config). Converts game durations for display.</summary>
+        public double Rate => _rate;
+
         /// <summary>Absolute world time in game seconds since day 1 00:00.</summary>
         public double Now { get; private set; }
         public int Day => GameTime.DayOf(Now);

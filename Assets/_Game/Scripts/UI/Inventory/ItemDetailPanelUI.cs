@@ -194,13 +194,15 @@ namespace Game.UI
             bool hasCore = WorldStateManager.Instance != null;
             var recipeKnown = hasCore ? RecipeKnownCheck : null;
             var mealClaimed = hasCore ? MealBonusClaimedCheck : null;
-            ItemDetailFormatter.BuildStatLines(item, _lines, recipeKnown, mealClaimed);
+            // Food heal durations read in real time while the world clock runs (read path, like the region scenes).
+            double clockRate = GameClock.Active != null ? GameClock.Active.Rate : 0d;
+            ItemDetailFormatter.BuildStatLines(item, _lines, recipeKnown, mealClaimed, clockRate);
             if (_compared.Count > 0)
             {
                 _comparedLines.Clear();
                 foreach (var worn in _compared)
                 {
-                    ItemDetailFormatter.BuildStatLines(worn, _scratchLines, recipeKnown, mealClaimed);
+                    ItemDetailFormatter.BuildStatLines(worn, _scratchLines, recipeKnown, mealClaimed, clockRate);
                     _comparedLines.AddRange(_scratchLines);
                 }
                 ItemComparison.Apply(_lines, _comparedLines);

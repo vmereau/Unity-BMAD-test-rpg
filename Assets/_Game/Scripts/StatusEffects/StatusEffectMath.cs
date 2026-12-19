@@ -103,7 +103,51 @@ namespace Game.StatusEffects
             return rest == 0 ? $"{hours} h" : $"{hours} h {rest} min";
         }
 
+        /// <summary>Real seconds that <paramref name="gameSeconds"/> take at <paramref name="rate"/> game s per real s (rate ≤ 0 → 0).</summary>
+        public static double ToRealSeconds(double gameSeconds, double rate) => rate > 0d ? gameSeconds / rate : 0d;
+
+        /// <summary>Real seconds rounded up to whole seconds (0 when not positive) — what <see cref="FormatRealRemaining"/> shows.</summary>
+        public static long RemainingRealSeconds(double realSeconds) =>
+            realSeconds > 0d ? (long)Math.Ceiling(realSeconds - ROUNDING_SLACK) : 0;
+
+        /// <summary>
+        /// HUD remaining real time, rounded up: "45s", "3m45" (to the second), "1h05" (past an hour, to the minute).
+        /// </summary>
+        public static string FormatRealRemaining(double realSeconds)
+        {
+            long seconds = RemainingRealSeconds(realSeconds);
+            if (seconds < SECONDS_PER_MINUTE) return $"{seconds}s";
+            long minutes = seconds / SECONDS_PER_MINUTE;
+            if (minutes < MINUTES_PER_HOUR) return $"{minutes}m{seconds % SECONDS_PER_MINUTE:00}";
+            long roundedUp = (seconds + SECONDS_PER_MINUTE - 1) / SECONDS_PER_MINUTE;
+            return $"{roundedUp / MINUTES_PER_HOUR}h{roundedUp % MINUTES_PER_HOUR:00}";
+        }
+
+        /// <summary>
+        /// Item detail duration in real time, at least 1 s: "45 s", "3 min 45 s", "7 min 30 s", "1 h 5 min" (no seconds
+        /// past an hour). <paramref name="realSeconds"/> is rounded to the nearest second (halves up).
+        /// </summary>
+        public static string FormatRealDuration(double realSeconds)
+        {
+            long seconds = Math.Max(1L, (long)Math.Round(realSeconds, MidpointRounding.AwayFromZero));
+            if (seconds < SECONDS_PER_MINUTE) return $"{seconds} s";
+            long minutes = seconds / SECONDS_PER_MINUTE, rest = seconds % SECONDS_PER_MINUTE;
+            if (minutes < MINUTES_PER_HOUR) return rest == 0 ? $"{minutes} min" : $"{minutes} min {rest} s";
+            long hours = minutes / MINUTES_PER_HOUR, restMinutes = minutes % MINUTES_PER_HOUR;
+            return restMinutes == 0 ? $"{hours} h" : $"{hours} h {restMinutes} min";
+        }
+
+        /// <summary>
+        /// Item detail duration of <paramref name="gameMinutes"/>: in real time at <paramref name="rate"/> game s per real
+        /// s, or in game time (<see cref="FormatDuration"/>) when there is no running clock (rate ≤ 0).
+        /// </summary>
+        public static string FormatDuration(float gameMinutes, double rate) =>
+            rate > 0d ? FormatRealDuration(ToRealSeconds(gameMinutes * GameTime.SECONDS_PER_MINUTE, rate)) : FormatDuration(gameMinutes);
+
         private const int MINUTES_PER_HOUR = 60;
+        private const int SECONDS_PER_MINUTE = 60;
+        // A remaining time a hair over a whole second (float drift) must not show the next second up.
+        private const double ROUNDING_SLACK = 1e-6;
 
         private static StatusEffectInstance OldestOf(List<StatusEffectInstance> active, StatusEffectSO effect)
         {

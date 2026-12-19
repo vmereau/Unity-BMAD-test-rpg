@@ -43,6 +43,13 @@ MonoBehaviour:
   getUpDuration: 2.7
   drinkHealTime: 1.55
   drinkDuration: 2.5
+  recoveryPotion: {fileID: 11400000, guid: e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0, type: 2}
+  recoveryFood: {fileID: 11400000, guid: 8d471df6601a15541b09dc77da56a763, type: 2}
+  recoveryDelay: 2
+  recoveryMaxItems: 8
+  recoveryHealthMargin: 1
+  recoveryCheckInterval: 1
+  recoveryAfterSearchDelay: 30
   knockoutLootBaseGold: 15
   knockoutLootFractionMin: 0.1
   knockoutLootFractionMax: 0.2

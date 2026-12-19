@@ -29,6 +29,9 @@ namespace Game.StatusEffects
         public IReadOnlyList<StatusEffectInstance> Active => _active;
         /// <summary>Current world time, or 0 without a clock (HUD remaining time).</summary>
         public double Now => _gameClock != null ? _gameClock.Now : 0d;
+
+        /// <summary>Game seconds per real second of the clock (0 = no clock): the HUD shows remaining times in real time.</summary>
+        public double ClockRate => _gameClock != null ? _gameClock.Rate : 0d;
         /// <summary>Health still to be restored by active heal effects (health bar preview).</summary>
         public float PendingHeal => StatusEffectMath.PendingOf(_active, StatusEffectKind.Heal);
 

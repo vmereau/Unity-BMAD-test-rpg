@@ -4,7 +4,7 @@ session: 2026-12-18
 recorded: 2026-12-18T23:56:52
 type: suggestion
 system: ai
-status: open
+status: done
 title: Healing after a knockdown too, with an item given if the NPC has none
 ---
 

@@ -97,9 +97,10 @@ namespace Game.UI
         /// Clears <paramref name="into"/> and fills it with the item's stat rows, in display order.
         /// <paramref name="isRecipeKnown"/> answers the recipe status row; null = no status row.
         /// <paramref name="isMealBonusClaimed"/> grays out a food's "First meal" bonus row once claimed; null = shown unclaimed.
+        /// <paramref name="clockRate"/> (game s per real s) shows a food's heal duration in real time; ≤ 0 = game time.
         /// </summary>
         public static void BuildStatLines(ItemSO item, List<ItemStatLine> into, Func<RecipeFact, bool> isRecipeKnown = null,
-            Func<ItemSO, bool> isMealBonusClaimed = null)
+            Func<ItemSO, bool> isMealBonusClaimed = null, double clockRate = 0d)
         {
             if (into == null) { GameLog.Warn(TAG, "BuildStatLines: target list is null"); return; }
             into.Clear();
@@ -130,7 +131,7 @@ namespace Game.UI
                     int heal = Mathf.RoundToInt(potion.HealAmount);
                     if (potion.HealsOverTime)
                         into.Add(new ItemStatLine(LABEL_RESTORES_HEALTH,
-                            Signed(heal) + OVER_TIME_PREFIX + StatusEffectMath.FormatDuration(potion.DurationMinutes), StatPolarity.Positive));
+                            Signed(heal) + OVER_TIME_PREFIX + StatusEffectMath.FormatDuration(potion.DurationMinutes, clockRate), StatPolarity.Positive));
                     else
                         AddBonus(into, LABEL_RESTORES_HEALTH, heal);
                     break;

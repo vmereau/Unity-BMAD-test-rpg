@@ -282,7 +282,8 @@ interrupt cleanup (hitbox and `IsAttacking` stay on).
   90° clip with a 180° one: they start on opposite feet. **Built by `Tools/Characters/Build Turn In Place`**
   (`Editor/Characters/TurnInPlaceBuilder.cs`), never by hand; it also fills `Data/Config/TurnInPlaceSet.asset` (measured angle
   and progress). Adding a clip: `Art/Characters/Humanoids/CLAUDE.md` → *Turn clips*.
-- **Drink** (spec-potion-drink-animation, player + NPCs): **UpperBody** `Drink_State` (tag `UpperBodyAction`, speed 1.5),
+- **Drink** (spec-potion-drink-animation, player + NPCs; NPCs also play it to **eat** after a fight — no eating clip,
+  spec-npc-post-fight-recovery): **UpperBody** `Drink_State` (tag `UpperBodyAction`, speed 1.5),
   AnyState → it on `IsDrinking` (0.2 s, no self-transition); exit on `IsDrinking == false` → `LockOn Locomotion` /
   `CombatIdle` by `IsInCombat` (0.25 s, like `Block_State`). Legs keep walking. Clip `Animations/drink potion.fbx` trimmed to
   frames 57–177 (4 s, **left hand** drinks — the sword hand stays free), root rotation / Y / XZ baked. Timings mirrored in

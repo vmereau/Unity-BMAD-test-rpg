@@ -80,6 +80,13 @@ namespace Game.Inventory
         /// </summary>
         public bool IsDrunk => !isIngredient && (_kind == ConsumableKind.Potion || _kind == ConsumableKind.Drink);
 
+        /// <summary>
+        /// Food an NPC eats after a fight (spec-npc-post-fight-recovery): eaten, heals, and is either eaten as is
+        /// (<see cref="IsReadyToEat"/>: apple, bread) or a cooked meal. Raw fish, onions and potions / drinks never are.
+        /// </summary>
+        public bool IsNpcRecoveryFood => !IsDrunk && _kind != ConsumableKind.Drink && _healAmount > 0f &&
+                                         (_readyToEat || _kind == ConsumableKind.Meal);
+
         /// <summary>An NPC's combat heal (<c>EntityPotionDrinker</c>): real potions only, never a drink such as beer.</summary>
         public bool IsCombatHeal => _kind == ConsumableKind.Potion && !isIngredient && _healAmount > 0f;
 

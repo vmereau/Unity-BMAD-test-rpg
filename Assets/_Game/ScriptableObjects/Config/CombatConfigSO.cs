@@ -99,6 +99,26 @@ namespace Game.Combat
         [Tooltip("Seconds the drink lasts (arm lowered). Keep ≥ drinkHealTime; same measurement as drinkHealTime.")]
         [Min(0.1f)] public float drinkDuration = 2.5f;
 
+        [Header("Post-fight recovery (NPCs — spec-npc-post-fight-recovery)")]
+        [Tooltip("Given to a potion NPC (combat style drinks potions) after a fight or a knockdown, then drunk. Its own " +
+                 "potions stay for combat. Null = potion NPCs get nothing (warned once).")]
+        public PotionItemSO recoveryPotion;
+        [Tooltip("Given to any other NPC once its own ready food runs out, one per bite, until the heal covers the missing " +
+                 "health. Null = only carried food is eaten (warned once).")]
+        public PotionItemSO recoveryFood;
+        [Tooltip("Seconds between the end of the fight (or getting up) and the first item.")]
+        [Min(0f)] public float recoveryDelay = 2f;
+        [Tooltip("Most items one recovery consumes (carried + given) — a guard against an endless sequence.")]
+        [Min(1)] public int recoveryMaxItems = 8;
+        [Tooltip("Missing health at or below this counts as healed (no item for a scratch).")]
+        [Min(0f)] public float recoveryHealthMargin = 1f;
+        [Tooltip("Seconds between checks for a wounded, free NPC that no fight end or wake-up reported (a load that " +
+                 "restored a wound, a fleeing witness hit): it then starts its recovery on its own.")]
+        [Min(0.1f)] public float recoveryCheckInterval = 1f;
+        [Tooltip("Seconds after a search for an enemy ends before the NPC takes any item: a player who broke line of sight " +
+                 "and comes back finds the hunter as worn as he left it.")]
+        [Min(0f)] public float recoveryAfterSearchDelay = 30f;
+
         [Header("Knockout loot (the NPC that knocked the player out takes gold)")]
         [Tooltip("Gold taken on top of the fraction (all of it when the player has less).")]
         [Min(0)] public int knockoutLootBaseGold = 15;

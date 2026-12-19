@@ -90,13 +90,14 @@ namespace Game.UI
             }
 
             double now = _host != null ? _host.Now : 0d;
+            double rate = _host != null ? _host.ClockRate : 0d;
             while (_icons.Count < _groupEffects.Count)
                 _icons.Add(Instantiate(_iconPrefab, _container));
             for (int i = 0; i < _icons.Count; i++)
             {
                 bool used = i < _groupEffects.Count;
                 if (_icons[i].gameObject.activeSelf != used) _icons[i].gameObject.SetActive(used);
-                if (used) _icons[i].Set(_groupEffects[i], _groupCounts[i], _groupExpiry[i] - now);
+                if (used) _icons[i].Set(_groupEffects[i], _groupCounts[i], _groupExpiry[i] - now, rate);
             }
         }
     }

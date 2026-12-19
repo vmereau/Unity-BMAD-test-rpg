@@ -201,6 +201,45 @@
 
 ---
 
+## Post-fight recovery (EntityRecovery)
+
+spec-npc-post-fight-recovery. Without it an NPC never regains health outside the knockout recovery.
+
+- **Who:** `EntityRecovery` on the `NPC_base Variant` root (every humanoid NPC; monsters have none). Settings in
+  `CombatConfigSO` "Post-fight recovery" (`recoveryPotion` = `Item_Health_Potion`, `recoveryFood` = `Item_WorkersSandwich`,
+  `recoveryDelay` 2 s, `recoveryMaxItems` 8, `recoveryHealthMargin` 1 HP).
+- **Triggers** (`EntityBrain`): `SetCombatState` true → false calls `Begin` (refused while dead or unconscious, so a
+  knockout or a death starts nothing; silent when nothing is missing) and false → true calls `Cancel`;
+  `HandleRegainedConsciousness` calls `Begin` after `ResumeNonCombat`. **Self-start:** idle, it checks every
+  `recoveryCheckInterval` (1 s) and begins on its own when wounded and free — wounds no edge reports (a load restoring a
+  fighter's health, a fleeing witness hit). Not after a recovery that stopped short (cap / nothing to give) until new
+  damage or a new `Begin`. Items start only while `EntityBrain.CanRecoverNow` (Idle / Patrolling, out of combat, not the
+  player's dialogue speaker, not hunting the player for a murder — `MurderFight.IsHunting`): asleep, chasing, fleeing or
+  looting, it waits. **After a search for an enemy** (`EndSearch`, not an investigation) items wait
+  `recoveryAfterSearchDelay` (30 s, `HoldAfterSearch`): a player who broke line of sight finds the hunter as worn as he left it.
+- **Who may heal:** `NPCEntity.RecoveryConditions` (any fact true, empty = always) gate the whole recovery — Tam
+  (`NPC_BeatenWorker`): `DialogueFact_HiddenStash_FedFood` / `_FedMeal`, so he stays hurt from the arrival beating until
+  his quest is done. **Traders** (`NPCEntity.RunsShop`: a memory's start chain reaches a `ShopDialogueNode` along
+  `nextNode`) never eat carried food — their inventory is their stock — and go straight to given food.
+- **Plan** (pure `RecoveryRules`, `RecoveryRulesTests`): still missing = max − current − food heal queued. A **potion NPC**
+  (`CombatStyleSO.drinkHealthThreshold > 0`: Trained / Expert) only drinks potions the game gives (its own stay for
+  combat). Any other NPC eats its own food (`PotionItemSO.IsNpcRecoveryFood`: heals, not drunk, `IsReadyToEat` or kind
+  `Meal`, never kind `Drink`), then given food; a trader skips its own (Who may heal, above). One item at a time until
+  covered or the item cap.
+- **Consume at the sip:** the item leaves the inventory at the sip (a given item is `AddItem`ed then `TryConsume`d —
+  inventory net unchanged; a carried item gone by then ends the recovery). A clip cut before the sip — a fight, a
+  landed hit (`HealthChanged` decrease), the NPC no longer free (dialogue, bed, a chase) — heals nothing and takes
+  nothing (differs from the combat drink, which consumes at the start: no stock drained by a flickering warning). Food and potions both play the
+  drink clip (`SetDrinking`, `drinkHealTime` / `drinkDuration`) — **there is no eating clip** (none on Mixamo; the user
+  chose the potion clip, 2026-12-19). At the sip a potion heals at once (`ApplyHeal`); food queues a heal paid over its
+  `DurationMinutes` on `GameClock.Active` (`StatusEffectMath.PaidBy`, the item's effect tick), instant without a clock.
+  Queued food keeps paying through a new fight, pauses while unconscious (paid on waking: time-based), clears on death /
+  disable. Not saved (a load drops the queued heal). Missing-setup warnings are static (once per play session).
+- Log lines `[AI] <npc> recovery starts / eats / drinks / recovery done`. Checked in play 2026-12-19: a Trained guard at
+  30/150 drank three given potions to full and kept its own; the Storekeeper at 30/80 ate two given sandwiches.
+
+---
+
 ## Stance (EntityStance)
 
 - `EntityStance` (`IStanceTarget`, on the `Entity_base` root → every entity) holds a hidden meter (`Entity` SO

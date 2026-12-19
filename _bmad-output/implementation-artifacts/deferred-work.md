@@ -2863,3 +2863,10 @@ still owed:
 - **No EditMode coverage for the brain's join filters.** `WouldJoinPlayerFight`, `CanAssistAgainst`, the override-only
   friendly skip and the law's brawl-only rule live in `EntityBrain` (needs live brains); only `FactionSO.Defends` /
   `IsLawDefended` / `AreaLaw` are unit-tested. Fix: extract the filter into a pure static and test it.
+
+## spec-npc-post-fight-recovery (2026-12-19)
+
+- **A given potion can split a full stack in the loot window.** `EntityRecovery.TakeItem` adds the given item, then
+  `TryConsume` takes from the first matching slot: a potion NPC carrying a full stack (`maxStacks` 10) ends with 9 + 1
+  in two slots. Harmless otherwise (NPC "new item" marks are never read). Fix: apply the given item without the
+  inventory round trip, or consume from the last matching slot.

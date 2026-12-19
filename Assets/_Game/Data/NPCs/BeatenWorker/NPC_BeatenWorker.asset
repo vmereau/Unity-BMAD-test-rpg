@@ -81,6 +81,9 @@ MonoBehaviour:
   _relationshipConditions:
   - {fileID: 11400000, guid: fd03526f28e9bdc42adce7684f3636ac, type: 2}
   - {fileID: 11400000, guid: af6aba729f8d36a4ba040005ebcff2cb, type: 2}
+  _recoveryConditions:
+  - {fileID: 11400000, guid: fd03526f28e9bdc42adce7684f3636ac, type: 2}
+  - {fileID: 11400000, guid: af6aba729f8d36a4ba040005ebcff2cb, type: 2}
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
   _startingEquipment:

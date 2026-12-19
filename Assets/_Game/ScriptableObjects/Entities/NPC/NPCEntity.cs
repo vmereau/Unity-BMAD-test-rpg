@@ -93,6 +93,42 @@ namespace Game.NPC
         public PlayerRelationshipOverride PlayerRelationship => _playerRelationship;
         public IReadOnlyList<Fact> RelationshipConditions => _relationshipConditions;
 
+        [Header("Post-fight recovery (spec-npc-post-fight-recovery)")]
+        [Tooltip("The NPC heals itself after a fight or a knockout only while ANY of these facts is true. Empty = always. " +
+                 "Tam: only once his quest is done (fed), so he stays hurt in the arrival scene.")]
+        [SerializeField] private List<Fact> _recoveryConditions = new();
+
+        public IReadOnlyList<Fact> RecoveryConditions => _recoveryConditions;
+
+        [System.NonSerialized] private int _runsShopCache; // 0 unknown, 1 yes, 2 no
+
+        /// <summary>
+        /// One of its topics leads to a <see cref="Game.Dialogue.ShopDialogueNode"/> (its inventory is its trade stock).
+        /// Walks each memory's start chain along <c>nextNode</c>; cached for the session.
+        /// </summary>
+        public bool RunsShop
+        {
+            get
+            {
+                if (_runsShopCache == 0) _runsShopCache = FindShopNode() ? 1 : 2;
+                return _runsShopCache == 1;
+            }
+        }
+
+        private bool FindShopNode()
+        {
+            if (memories == null) return false;
+            const int MAX_CHAIN = 32;
+            for (int i = 0; i < memories.Count; i++)
+            {
+                if (memories[i] == null || memories[i].effects == null) continue;
+                Game.Dialogue.DialogueNode node = memories[i].effects.startdialog;
+                for (int depth = 0; node != null && depth < MAX_CHAIN; depth++, node = node.nextNode)
+                    if (node is Game.Dialogue.ShopDialogueNode) return true;
+            }
+            return false;
+        }
+
         [Header("Faction service (spec-faction-4-shunned-behavior)")]
         [Tooltip("Optional: a catalog faction this NPC serves without fighting for it (e.g. a Company storekeeper who is a " +
                  "Neutral worker in combat). While it — or the combat faction — shuns the player, this NPC brushes them " +
