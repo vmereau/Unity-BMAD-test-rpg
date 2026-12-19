@@ -64,6 +64,7 @@ namespace Game.World
         public bool TryTake(EntityBrain brain, NpcRoutine routine, EntityHealth health, Transform spot)
         {
             if (brain == null || routine == null || spot == null || routine.IsSuspended || IsTaken(brain)) return false;
+            if (brain.MurderRole != MurderRole.Out) return false; // a murder witness fights or runs (spec-murder-fight)
             routine.Suspend(this);
             brain.SetSpectating(true);
             brain.SetRoutineTarget(spot, null, false);
@@ -114,6 +115,15 @@ namespace Game.World
                 {
                     _taken.RemoveAt(i);
                     Let(s);
+                    continue;
+                }
+                if (s.Brain.MurderRole != MurderRole.Out)
+                {
+                    // Saw a murder (spec-murder-fight): no spectator any more; Let resumes the routine it stores while
+                    // the brain fights or runs.
+                    _taken.RemoveAt(i);
+                    Let(s);
+                    GameLog.Info(TAG, $"{_owner}: {s.Brain.name} leaves the crowd — a murder witness");
                     continue;
                 }
                 if (s.PendingClip != 0 && now >= s.PendingAt)

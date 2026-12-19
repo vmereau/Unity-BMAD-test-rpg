@@ -25,5 +25,8 @@ namespace Game.Dialogue
         FriendlyWarn = 16,
         FriendlyDisappointed = 17,
         MemberDefend = 18,
+        MurderAlert = 19,
+        MurderFlee = 20,
+        MurderExecute = 21,
     }
 }

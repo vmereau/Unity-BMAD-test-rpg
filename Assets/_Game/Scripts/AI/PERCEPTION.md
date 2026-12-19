@@ -72,8 +72,10 @@
   set up, alive, conscious, not staggered / knocked down, active witness perception (`CanWitness`, awake) and
   `CanSeeTheft(killer)` (the theft sight geometry) **in any state, combat with the player included** — unlike
   `PolicesTheftNow`. Static `CollectMurderWitnessFactions` pools every witness's combat + service faction for
-  `EntityHealth.CollectWitnessedMurder` (`KNOCKOUT.md` → Murder). Checked once, at the execute: no report, no reaction (no bark,
-  chase or hostility — Ask First), and bodies found later are ignored.
+  `EntityHealth.CollectWitnessedMurder` (`KNOCKOUT.md` → Murder). Checked once, at the execute; bodies found later are
+  ignored. In a region with a `MurderFight` the witnesses fight or flee (`KNOCKOUT.md` → Murder fight): a reporting witness
+  scans the player in **hostile mode** (`MurderFight.IsHunting`, range max(DetectionRange, DisengageRange), after the
+  hostile scan, before trespass / witness) while he is up.
 - **Pickpocketing (spec-pickpocket-core, flow in `Scripts/World/INTERACTION.md` → Pickpocketing):** `TheftKind.Pickpocket`
   incidents are ignored by the brain whose `NPCEntity` owns them (the mark never notices a clean take); bystanders treat
   them like item thefts (`ItemTheftScoldBarks`). The mark is matched per instance (`TheftCommittedData.ownerObject`,

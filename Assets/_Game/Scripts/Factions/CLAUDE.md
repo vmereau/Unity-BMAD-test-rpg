@@ -96,6 +96,11 @@
 
 ## Murder and fine (spec-faction-5-witnessed-murder-and-fine)
 
+- **Murder fight first** (spec-murder-fight): in a region with a `MurderFight` (StartingTown), the crime is decided only when
+  the witnesses' fight ends; at **final**, each death calls `RecordWitnessedMurder(victim's catalog factions)` **once per
+  death**, without the witness-faction filter below (`Scripts/AI/KNOCKOUT.md` → Murder fight). The rules below are the
+  fallback of a region without one. `AreFactionsHostile(a, b)` reads the catalog pair relation (a witness of the victim's
+  enemies stays out).
 - **Murder** = the player executes an unconscious NPC (`EntityHealth.CollectWitnessedMurder` / `RecordMurder`, `Scripts/AI/KNOCKOUT.md`). Its
   **witnesses** are checked once, at that moment (`Scripts/AI/PERCEPTION.md` → Murder witnesses), in any state including
   combat. A victim faction (combat + service, catalog only) is offended when a witness has it as combat or service

@@ -35,8 +35,9 @@
 - **Ending:** no opponent left → linger `lingerSeconds` (8) → `ReleaseAll`. A brawl starting again during the linger keeps
   the same crowd. `OnDisable` / region unload releases at once. Runtime only: after a load, the fight record re-engages the
   brawl (`Scripts/Core/Save/CLAUDE.md`) and a new crowd gathers.
-- **Story 3 hook:** `BrawlCrowd.Spectators` (the men watching now; `IsGathered` is true from the brawl's start through the
-  linger, even with none) — the witnessed-murder fight turns them into witnesses.
+- **Murder witnesses** (spec-murder-fight): every spectator (`EntityBrain.IsSpectating`) alive, conscious and awake sees an
+  execute (`EntityBrain.CollectMurderWitnesses`). `CrowdGathering.Tick` lets a man go once he has a murder role (his routine
+  resumes when he stops fighting / running), and `TryTake` refuses one.
 - Known limits: toll intercepts and walk-up talks (`TollGate`, `NpcApproachTalk`) can still pick a held spectator (they
   check `IsInNonCombatRoutine` only; pre-existing for the arena crowd). Spectators are picked by distance, not sight.
 - Any player brawl outside a solo fight gathers one: toll, trespass and theft brawls, and the arrival chaser's, too.

@@ -99,6 +99,38 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Fight_RoundTrips_ThePendingMurder()
+        {
+            var data = BuildFull();
+            data.fight.murder = new MurderSaveData
+            {
+                victims = new List<MurderVictimSaveData>
+                {
+                    new MurderVictimSaveData { key = "worker-guid", factionIds = new List<string> { "company" } }
+                },
+                witnesses = new List<MurderWitnessSaveData>
+                {
+                    new MurderWitnessSaveData { key = "guard-guid", role = "Fight" },
+                    new MurderWitnessSaveData { key = "digger-guid", role = "Flee", hunting = true, position = SVector3.From(new Vector3(7f, 0f, 8f)), rotation = SQuaternion.From(Quaternion.identity), health = 55f }
+                }
+            };
+
+            var copy = JsonConvert.DeserializeObject<SaveData>(JsonConvert.SerializeObject(data));
+
+            Assert.AreEqual(1, copy.fight.murder.victims.Count);
+            Assert.AreEqual("worker-guid", copy.fight.murder.victims[0].key);
+            CollectionAssert.AreEqual(new[] { "company" }, copy.fight.murder.victims[0].factionIds);
+            Assert.AreEqual(2, copy.fight.murder.witnesses.Count);
+            Assert.AreEqual("Fight", copy.fight.murder.witnesses[0].role);
+            Assert.IsFalse(copy.fight.murder.witnesses[0].hunting);
+            MurderWitnessSaveData fleer = copy.fight.murder.witnesses[1];
+            Assert.AreEqual("Flee", fleer.role);
+            Assert.IsTrue(fleer.hunting);
+            Assert.AreEqual(new Vector3(7f, 0f, 8f), fleer.position.To());
+            Assert.AreEqual(55f, fleer.health);
+        }
+
+        [Test]
         public void Fight_WithoutArena_KeepsArenaNull()
         {
             var data = BuildFull();
@@ -107,6 +139,7 @@ namespace Tests.EditMode
             var copy = JsonConvert.DeserializeObject<SaveData>(JsonConvert.SerializeObject(data));
 
             Assert.IsNull(copy.fight.arena);
+            Assert.IsNull(copy.fight.murder);
             Assert.AreEqual(0, copy.fight.fighters.Count);
         }
 

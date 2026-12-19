@@ -115,6 +115,14 @@ namespace Game.Factions
             return r.baseStanding;
         }
 
+        /// <summary>
+        /// The catalog pair relation of <paramref name="a"/> and <paramref name="b"/> is Hostile now (faction against
+        /// faction, not attack on sight: spec-murder-fight reads it for a witness of the victim's enemies). False without a
+        /// catalog or a pair.
+        /// </summary>
+        public bool AreFactionsHostile(FactionSO a, FactionSO b) =>
+            _catalog != null && a != null && b != null && _catalog.AreHostile(a, b, _guardedRead);
+
         /// <summary>True when a held membership of another faction is shunned by <paramref name="faction"/> now.</summary>
         public bool IsDerivedShunned(FactionSO faction)
         {

@@ -17,6 +17,7 @@
 | `EntityPerception` | Vision-cone awareness (0..1) of **stealth targets** (the player), math in `Game.Stealth.StealthDetection`. Ticked by the brain; never changes brain state itself. Static `Active` list (F3 overlay); gizmos. On `Entity_base` root — `PERCEPTION.md`. |
 | `EntityHealth` | Health for any entity; `IDamageable`. On death: stops NavMeshAgent (optional), `PersistentID.RegisterDeath(credited)`, death anim. Body stays (ragdoll, never `SetActive(false)`). Optional `_hurtCue` + `_onSfxRequested`: grunt on a hit that leaves it alive and conscious (`NPC_base Variant` → `Cue_NpcHurt`; monsters none — `Scripts/Audio/CLAUDE.md`). `_blood` (`IBloodSource`): tint of its flesh hit effects (`Blood_Human` from `Entity_base`, spider `Blood_SpiderIchor` — `Scripts/Combat/CLAUDE.md` → Hit effects). Knockout / credit / execute: `KNOCKOUT.md`. |
 | `KillCredit` | Pure player-credit rule for kills / knockouts (`KillCreditTests`) — `KNOCKOUT.md`. |
+| `MurderFight` + `MurderFightRules` | Scene component holding the pending murder (witness roles, settling, the NPC stomp on the downed player, save); pure rules (`MurderFightRulesTests`) — `KNOCKOUT.md` → Murder fight. |
 | `FactionMember` | Targetable faction participant; self-registers with `TargetRegistry` — see **Factions & registries**. |
 | `TargetRegistry` | **Static** registry of live `FactionMember`s — use it instead of `FindGameObjectWithTag` — see **Factions & registries**. |
 | `TheftPursuitRegistry` | **Static** claim set of theft ids (reset on play). `TryClaim(id)` — first catcher wins; `IsClaimed(id)` tells the other pursuers to give up. `TheftPursuitRegistryTests`. |
@@ -49,7 +50,8 @@
 (Suspicious) → **Watching** → back; theft witnesses / restricted-area owners: **Pursuing** → **Confronting** → (trespass, player still inside: **KeepingWatch**) → back;
 an owner that heard a trespasser who fell silent: Suspicious → non-combat **Searching** (investigation) → back;
 knockout winner over the player: **Looting** → back; toll collector: **Intercepting** (driven by `TollGate`) → back or
-brawl; routine **Sleeping**; stance **Staggered / KnockedDown**; Dead. Warning / Engaging basics and the damage rules are
+brawl; murder witnesses (`MurderFight`): **Fleeing** → back, a fighter over the downed player: **ExecutingPlayer** → back;
+routine **Sleeping**; stance **Staggered / KnockedDown**; Dead. Warning / Engaging basics and the damage rules are
 in **Rules** below.
 
 | File | Read before touching |
@@ -57,7 +59,7 @@ in **Rules** below.
 | `PERCEPTION.md` | `EntityPerception`, `TheftPursuitRegistry`; brain states **Suspicious / Searching / Watching / Pursuing / Confronting / KeepingWatch**; witness, theft pursuit + return, trespass (+ escalation fight), hearing, patrol detection, damage reaction (`NotifyHitBy`), sneak attack (`IsUnawareOf`) |
 | `COMBAT.md` | `EntityMeleeAttacker`, `AttackComboPlan`, `EntityAttackStep`, `SMB_EntityAttackState`; **Engaging / Attacking** with tactics, attack tokens, blocking (`EntityGuard`), potions (`EntityPotionDrinker`), stance (`EntityStance`, **Staggered / KnockedDown**) |
 | `RANGED_EQUIPMENT.md` | `EntityArcher`, NPC `BowAimCorrection`, `NpcArmament` (loadout, fists vs weapon, draw / sheathe, ranged switch, `WeaponSwap`, save) |
-| `KNOCKOUT.md` | `EntityHealth` death / knockout / execute, `KillCredit`, brawl retaliation, **Looting** state |
+| `KNOCKOUT.md` | `EntityHealth` death / knockout / execute, `KillCredit`, brawl retaliation, **Looting** state, the murder fight (`MurderFight`, `MurderFightRules`, `EntityBrain.MurderFight.cs`: **Fleeing / ExecutingPlayer**) |
 | `RELATIONS.md` | `PlayerRelationship`, friendly assist / grace, relationship barks, `FactionSO.Defends` / `AidGroupSO`, `TryJoinNearbyFight` |
 | `NPC/CLAUDE.md` | **Idle / Patrolling** routine targets (`SetRoutineTarget`, `NpcRoutine`), **Sleeping**, **Intercepting** (`TollGate`, `NpcApproachTalk`), `NPCPresence` (forced topics, talk openers, dialogue close), StartingTown routine cast |
 

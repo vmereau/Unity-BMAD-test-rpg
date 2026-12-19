@@ -320,6 +320,20 @@ namespace Game.AI
         {
             if (!CanBeExecuted) return false;
             GameLog.Info(TAG, $"{gameObject.name} executed by {(executor != null ? executor.name : "unknown")}");
+            // A region with a murder fight (spec-murder-fight): the witnesses seen now fight or flee, the crime is only
+            // decided when that fight ends. Read before the death (the victim is still a body they see), joined after it.
+            MurderFight murder = MurderFight.Current;
+            FactionMember killer = FactionMember.Of(executor);
+            if (murder != null && killer != null && killer.IsPlayer)
+            {
+                var witnesses = new List<EntityBrain>();
+                EntityBrain.CollectMurderWitnesses(killer, this, witnesses);
+                CurrentHealth = 0f;
+                HealthChanged?.Invoke(CurrentHealth, MaxHealth);
+                Die(executor, ragdollNow: true);
+                murder.OnMurder(this, killer, witnesses);
+                return true;
+            }
             // Witnesses are read at the moment of the execute, the murder recorded once the death is done: faction
             // listeners then see a dead victim, and a throwing listener can't leave it alive.
             List<FactionSO> witnessed = CollectWitnessedMurder(executor);
@@ -388,6 +402,8 @@ namespace Game.AI
         private void Die(GameObject killer, bool ragdollNow = false)
         {
             IsDead = true;
+            // While a murder is pending, an NPC the player kills joins it (spec-murder-fight).
+            if (MurderFight.Current != null) MurderFight.Current.OnKilled(this, FactionMember.Of(killer));
             CutSpeech(SpeechCutKind.Everything);
             if (IsUnconscious)
             {

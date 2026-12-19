@@ -110,3 +110,11 @@ block / attack / aim / sneak / stance flags; held knocked down clip) and raises 
 tick), then `BeginGetUp()` (get-up clip), then `SetUnconscious(false)`. Monster / hostile hits still kill a downed player
 (`SetDead` clears the flag). Not saved: `RestoreHealth` clears it with `resetAnimator: true`. `PlayerStance` refills and
 ignores stance while unconscious.
+
+**Downed for execution** (spec-murder-fight): while a murder is pending, the 0-HP blow of a murder witness
+(`MurderFight.ShouldDownPlayerForExecution`, not swimming) knocks out with `_awaitingExecution`: no HP regain, no get-up,
+a witness's blow on an unconscious player ignored (any other lethal hit still kills). A fresh knockout or getting up
+clears the flag. `PlayerHealth` is `IExecutable` (`CanBeExecuted` =
+awaiting execution only — the player's own stomp never targets him) and `IExecutionVictim` (`RecoverFromExecution` = a
+normal knockout from then on). The NPC's stomp calls `Execute` → `Die`. Save is refused while unconscious, so it is
+never saved.

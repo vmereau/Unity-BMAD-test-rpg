@@ -226,6 +226,7 @@ namespace Game.Animations
         }
         private void CutTurn() => _turns?.Cut(Time.frameCount);
         public override void SetSleeping(bool asleep) => _bridge?.SetSleeping(asleep);
+        public override void SetExecuting(bool executing) => _bridge?.SetExecuting(executing);
         public override void SetBlocking(bool blocking, bool shieldInHand) => _bridge?.SetBlocking(blocking, shieldInHand);
         public override void SetDrinking(bool drinking) => _bridge?.SetDrinking(drinking);
         public override void SetAiming(bool aiming) => _bridge?.SetAiming(aiming);

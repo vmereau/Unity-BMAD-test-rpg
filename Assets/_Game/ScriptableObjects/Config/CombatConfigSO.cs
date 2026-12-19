@@ -148,6 +148,18 @@ namespace Game.Combat
         [Tooltip("Said by an NPC joining a fight to defend a fellow member (monsters never bark). Uses relationshipBarkCooldown.")]
         public BarkSetSO memberDefendBarks;
 
+        [Header("Murder fight (spec-murder-fight)")]
+        [Tooltip("Length (m) of each leg a fleeing murder witness runs away from the player before picking the next one.")]
+        [Min(1f)] public float murderFleeDistance = 15f;
+        [Tooltip("Seconds the player lies down for execution before dying anyway when no witness reached him.")]
+        [Min(1f)] public float murderExecutionTimeout = 30f;
+        [Tooltip("Said by a witness that fights the player to the death after a murder.")]
+        public BarkSetSO murderAlertBarks;
+        [Tooltip("Said once by a witness that runs from the murderer.")]
+        public BarkSetSO murderFleeBarks;
+        [Tooltip("Said by the witness that stomps the downed murderer (\"Die, you scum.\").")]
+        public BarkSetSO murderExecuteBarks;
+
         [Header("Combat tactics (spec-ai-combat-tactics-foundation)")]
         [Tooltip("Max entities with a CombatStyle swinging at one target at once; the others circle and wait.")]
         [Min(1)] public int maxAttackersPerTarget = 2;

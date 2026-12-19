@@ -82,6 +82,8 @@
   knockout pair): a gang member who attacks a player Hostile to the gang gets no guard's help. A law member Friendly by
   standing (a Company member player) does not assist the player against an NPC it defends by law (`FindPlayerOpponent`);
   a personal friend still does. **Limit:** a passive NPC hit by the player never fights, so nobody defends it.
+- **Murder fight** (spec-murder-fight): a murder witness (`FactionMember.ReportsMurder`) never assists the player, and
+  `FindMemberOpponent` skips its fight with the player — the murder fight is the witnesses' alone (`KNOCKOUT.md`).
 - **One faction per entity** stays the rule — sub-groups go through `AidGroupSO`, never multi-faction membership.
 - **Scan:** `TryJoinNearbyFight` = `TryAssistPlayer() || TryDefendMember()` at the same three call sites (Idle /
   Patrolling, Suspicious, Watching); each has its own throttle timer. `TryDefendMember` → non-passive → closest

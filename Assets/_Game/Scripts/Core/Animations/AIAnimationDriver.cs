@@ -32,6 +32,11 @@ namespace Game.Animations
         /// <summary>Lying asleep (<c>IsSleeping</c>, spec-npc-routine-sleep) / back up. Default: no clip (monsters).</summary>
         public virtual void SetSleeping(bool asleep) { }
         /// <summary>
+        /// Execute stomp (<c>IsExecuting</c>, the shared <c>Execute</c> state) — an NPC finishing off the downed player
+        /// (spec-murder-fight). Default: no clip (monsters).
+        /// </summary>
+        public virtual void SetExecuting(bool executing) { }
+        /// <summary>
         /// Guard up / down (<c>IsBlocking</c>, spec-ai-npc-blocking); <paramref name="shieldInHand"/> picks the shield guard
         /// clip on a raise (spec-one-hand-braced-block). Default: no block animation (monsters).
         /// </summary>

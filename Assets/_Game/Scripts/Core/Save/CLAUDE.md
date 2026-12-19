@@ -37,7 +37,8 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   region transitions re-apply (a fight stored there would restart on re-entry). Participants (`IFightRecordParticipant`:
   `EntityBrain`, `ArenaMatch`) register in `OnEnable` / `OnDisable` with the static `FightRecord`; each gets the record or an
   empty one (older save) on every load, in any order; a throw is logged and never strands the load. **Extension point:** a
-  new fight feature (the witnessed-murder story's pending murder) adds its own field to `FightSaveData` and its own participant.
+  new fight feature adds its own field to `FightSaveData` and its own participant — `FightSaveData.murder`
+  (`MurderSaveData`, participant `MurderFight`: victims, witness roles, fleers' spots; `Scripts/AI/KNOCKOUT.md` → Murder fight).
 - `SaveFileStore` — static, synchronous, never throws. Files `Application.persistentDataPath/Saves/save_{slot}.json`
   (slots `quick`, `auto`, `slot_1..10`), written to `*.tmp` then replaced. Error strings are public constants.
 - World time: optional `SaveData.worldTimeSeconds` (`double?`, null in older saves → no version bump), captured in

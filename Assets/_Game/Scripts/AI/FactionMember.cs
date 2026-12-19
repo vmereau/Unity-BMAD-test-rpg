@@ -61,12 +61,20 @@ namespace Game.AI
         public bool IsHumanoid => IsPlayer || EntityOrNull is NPCEntity;
 
         /// <summary>
+        /// A witness who fights or flees the player over a pending murder (spec-murder-fight). Set and cleared by its
+        /// brain while <see cref="MurderFight"/> holds it; makes it and the player a lethal pair.
+        /// </summary>
+        public bool ReportsMurder { get; internal set; }
+
+        /// <summary>
         /// True when a lethal blow from <paramref name="attacker"/> knocks <paramref name="victim"/> out instead of killing
-        /// it (spec-unconscious-knockout): both humanoids and their factions not hostile. Either side or faction null → false (lethal).
+        /// it (spec-unconscious-knockout): both humanoids and their factions not hostile. Either side or faction null → false
+        /// (lethal). A murder witness and the player are never a knockout pair while the murder is pending (spec-murder-fight).
         /// </summary>
         public static bool IsKnockoutPair(FactionMember attacker, FactionMember victim)
         {
             if (attacker == null || victim == null || attacker.Faction == null || victim.Faction == null) return false;
+            if ((attacker.ReportsMurder && victim.IsPlayer) || (victim.ReportsMurder && attacker.IsPlayer)) return false;
             return KnockoutRules.IsNonLethal(attacker.IsHumanoid, victim.IsHumanoid,
                 PlayerRelationship.AreHostile(attacker.Faction, victim.Faction));
         }

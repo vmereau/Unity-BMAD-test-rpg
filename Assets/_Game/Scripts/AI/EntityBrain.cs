@@ -44,7 +44,7 @@ namespace Game.AI
     {
         private const string TAG = "[AI]";
 
-        private enum EntityState { Idle, Patrolling, Suspicious, Warning, Engaging, Attacking, Searching, Watching, Pursuing, Confronting, KeepingWatch, Looting, Intercepting, Sleeping, Dead }
+        private enum EntityState { Idle, Patrolling, Suspicious, Warning, Engaging, Attacking, Searching, Watching, Pursuing, Confronting, KeepingWatch, Looting, Intercepting, Sleeping, Dead, Fleeing, ExecutingPlayer }
 
         private const string DEFAULT_SCOLD_LINE = "Hey! What do you think you're doing?";
 
@@ -464,6 +464,13 @@ namespace Game.AI
                 _interceptTarget = null;
                 _state = EntityState.Idle;
             }
+            if (_state == EntityState.Fleeing)
+            {
+                // Disabled mid-flight (unload, respawn): OnEnable resumes the routine; re-detection runs it again.
+                _currentTarget = null;
+                _state = EntityState.Idle;
+            }
+            if (_state == EntityState.ExecutingPlayer) CleanupExecutingPlayer(); // back to Idle: the next fighter comes
             ClearKnockedOutVictim();
             if (_refusedTheftIds.Count > 0)
             {
@@ -580,6 +587,8 @@ namespace Game.AI
                 case EntityState.Intercepting: HandleIntercepting(); break;
                 case EntityState.Sleeping:   HandleSleeping();   break;
                 case EntityState.Dead:       HandleDead();       break;
+                case EntityState.Fleeing:    HandleFleeing();    break;
+                case EntityState.ExecutingPlayer: HandleExecutingPlayer(); break;
             }
 
             // Single release point: any exit from the fight (disengage, search, looting, routine, death...) ends tactics.
@@ -656,7 +665,7 @@ namespace Game.AI
 
         // True while alerted on (or watching) a stealth target: perception tracks it 360° and holds awareness at 1.
         private bool IsAlertedOnStealthTarget() =>
-            (IsAlertedState() || _state == EntityState.Watching) &&
+            (IsAlertedState() || _state == EntityState.Watching || _state == EntityState.Fleeing) &&
             _currentTarget != null && _currentTarget.StealthTarget != null;
 
         private bool IsTrackingPerceptionTarget() =>
@@ -670,7 +679,8 @@ namespace Game.AI
         // hostiles keep attacking a downed target - their hits still kill.
         private bool HasValidTarget() =>
             _currentTarget != null && _currentTarget.Damageable != null && !_currentTarget.Damageable.IsDead &&
-            !(_currentTarget.Damageable.IsUnconscious && FactionMember.IsKnockoutPair(_selfFactionMember, _currentTarget));
+            !(_currentTarget.Damageable.IsUnconscious && FactionMember.IsKnockoutPair(_selfFactionMember, _currentTarget)) &&
+            !IsDownedMurderer(_currentTarget); // a murder witness leaves the downed player to the executioner
 
         // --- State handlers ---
 
@@ -735,6 +745,7 @@ namespace Game.AI
         // cross-inner-ring engage, or warn.
         private void RespondToDetectedTarget()
         {
+            if (TryRespondAsMurderWitness()) return; // spec-murder-fight: engage / run at once, never a warning
             if (IsTrespassTarget()) { RespondToTrespasser(_perception.TrespassArea); return; }
             if (IsWitnessTarget()) { TransitionToWatching(); return; }
             TryHostileSightBark();
@@ -857,6 +868,7 @@ namespace Game.AI
         {
             if (!HasValidTarget())
             {
+                if (StandDownFromMurderer()) return;
                 if (TryStartLooting()) return;
                 GameLog.Warn(TAG, "Target lost — disengaging");
                 DisengageFromCombat();
@@ -956,6 +968,7 @@ namespace Game.AI
         {
             if (!HasValidTarget())
             {
+                if (StandDownFromMurderer()) return;
                 if (TryStartLooting()) return;
                 DisengageFromCombat();
                 return;
@@ -1043,6 +1056,7 @@ namespace Game.AI
             if (!PerceptionActive) { EndSearch(); return; }
             if (TryTakePerceptionTarget())
             {
+                if (TryRespondAsMurderWitness()) return;
                 // Re-sighted: no warning telegraph for a hostile, or for the trespasser this owner is already fighting.
                 if (IsTrespassTarget() && (_meleeAttacker == null || _meleeAttacker.AggroTarget != _currentTarget))
                 {
@@ -2381,7 +2395,9 @@ namespace Game.AI
 
         // Free NPC: help the player (Friendly tier) first, else defend a fellow member's fight. Each scan has its own throttle.
         // A crowd spectator never joins a fight with the player (spec-camp-brawl-response); he still defends against others.
-        private bool TryJoinNearbyFight() => (!_spectating && TryAssistPlayer()) || TryDefendMember();
+        // A murder witness never assists the player (spec-murder-fight).
+        private bool TryJoinNearbyFight() =>
+            (!_spectating && _murderRole == MurderRole.Out && TryAssistPlayer()) || TryDefendMember();
 
         /// <summary>
         /// Crowd spectator (spec-camp-brawl-response): while set, this NPC never joins a fight with the player (no friendly
@@ -2493,6 +2509,7 @@ namespace Game.AI
                 if (!IsLive(opponent) || opponent.Damageable.IsUnconscious || opponent.Faction == null) continue;
                 if (opponent == _selfFactionMember) continue;
                 if (_spectating && opponent.IsPlayer) continue; // a crowd spectator stays out of the player's fights
+                if (member.ReportsMurder && opponent.IsPlayer) continue; // a murder fight is the witnesses' alone
                 AidGroupSO memberGroup = brain._persistentID.Entity.AidGroup;
                 if (!FactionSO.Defends(own, ownGroup, member.Faction, memberGroup, false, law)) continue;
                 // The law steps into a brawl with the player, never into a lethal fight (a hostile gang member's attack).
@@ -2746,6 +2763,14 @@ namespace Game.AI
             FactionMember attacker = _pendingAttackerFrame == Time.frameCount ? _pendingAttacker : null;
             _pendingAttacker = null;
             if (_entityHealth.IsUnconscious) return; // hit while down (monster): no reaction until it gets up
+            if (_state == EntityState.ExecutingPlayer) AbortExecutingPlayer("hit"); // then the normal reaction below
+
+            // Murder witness hit by the player (spec-murder-fight): fights back to the death, or runs; no grace.
+            if (attacker != null && attacker.IsPlayer && _murderRole != MurderRole.Out && IsLive(attacker))
+            {
+                ReactToMurdererHit(attacker);
+                return;
+            }
 
             // Friendly NPC hit by the player: the first hit only warns (grace window); a hit inside it falls through.
             if (attacker != null && attacker.IsPlayer && !IsInCombat && TryFriendlyWarn()) return;
@@ -2754,7 +2779,8 @@ namespace Game.AI
             if (_state != EntityState.Idle && _state != EntityState.Patrolling && _state != EntityState.Suspicious &&
                 _state != EntityState.Searching && _state != EntityState.Warning && _state != EntityState.Watching &&
                 _state != EntityState.Pursuing && _state != EntityState.Confronting && _state != EntityState.Looting &&
-                _state != EntityState.Intercepting && _state != EntityState.KeepingWatch) return;
+                _state != EntityState.Intercepting && _state != EntityState.KeepingWatch &&
+                _state != EntityState.Fleeing) return;
             FactionSO faction = _selfFactionMember.Faction;
             if (faction == null) return;
 
@@ -2813,6 +2839,13 @@ namespace Game.AI
         private void HandleStanceBroken()
         {
             if (_state == EntityState.Dead) return;
+            if (_state == EntityState.ExecutingPlayer)
+            {
+                // Staggered on the way / mid-stomp: the execute is given up; the next fighter comes.
+                GameLog.Info(TAG, $"{gameObject.name} gives up the execute — staggered");
+                CleanupExecutingPlayer();
+                _routineAfterRecovery = true;
+            }
             if (_state == EntityState.Sleeping)
             {
                 // Staggered / knocked down in bed: off the bed first; the routine target is walked to once recovered.
@@ -2861,6 +2894,7 @@ namespace Game.AI
         private void HandleKnockedOut()
         {
             if (_state == EntityState.Dead) return;
+            if (_state == EntityState.ExecutingPlayer) CleanupExecutingPlayer();
             if (_state == EntityState.Sleeping) { ExitSleepPose(true); StartWaitingForQuiet(); }
             _animationDriver?.SetWarning(false);
             StopLooting();
@@ -3429,6 +3463,7 @@ namespace Game.AI
         private void TransitionToDead()
         {
             ExitSleepPose(false); // dies where it lies; the ragdoll takes the body
+            if (_state == EntityState.ExecutingPlayer) CleanupExecutingPlayer();
             _animationDriver?.SetWarning(false);
             _confrontReturnOffered = false;
             StopLooting();

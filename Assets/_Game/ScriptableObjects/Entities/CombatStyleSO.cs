@@ -98,6 +98,10 @@ namespace Game.AI
         [Tooltip("Seconds the target must keep backing off before it is pressed.")]
         [Min(0f)] public float retreatTime = 0.5f;
 
+        [Header("Murder fight (spec-murder-fight)")]
+        [Tooltip("A murder witness with this style runs from the murderer instead of fighting him (Untrained), until hit by him.")]
+        public bool fleesLethalFight;
+
         [Header("Ranged (spec-ai-ranged-combat-style) — needs a BowSO in the loadout")]
         [Tooltip("With the bow: distance (m) kept from the target — the circling ring.")]
         [Min(1f)] public float preferredRange = 9f;

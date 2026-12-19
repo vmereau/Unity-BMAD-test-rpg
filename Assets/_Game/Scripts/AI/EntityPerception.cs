@@ -289,6 +289,17 @@ namespace Game.AI
                 if (entity.DetectionRange > 0f)
                     found = TargetRegistry.FindClosestHostileStealthTarget(faction, transform.position,
                         Mathf.Max(entity.DetectionRange, entity.DisengageRange));
+                // A murder fighter hunts the player like a hostile (spec-murder-fight): hostile mode,
+                // hearing included, ahead of trespass and witness modes.
+                // Fighters only: a fleer that lost him sees him again through its ordinary sight (no edge bounce).
+                if (found == null && Brain != null && Brain.MurderRole == MurderRole.Fight &&
+                    MurderFight.IsHunting(_selfFactionMember))
+                {
+                    FactionMember player = TargetRegistry.Player;
+                    Vector3 offset = player.Transform.position - transform.position;
+                    float range = Mathf.Max(entity.DetectionRange, entity.DisengageRange);
+                    if (player.StealthTarget != null && offset.sqrMagnitude <= range * range) found = player;
+                }
                 float trespassRange = TrespassSightRange;
                 if (found == null && trespassRange > 0f)
                 {

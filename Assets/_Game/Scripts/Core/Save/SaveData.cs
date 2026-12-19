@@ -154,6 +154,44 @@ namespace Game.Core
         public List<FighterSaveData> fighters = new List<FighterSaveData>();
         /// <summary>The arena match, null when no fight is signed up.</summary>
         public ArenaMatchSaveData arena;
+        /// <summary>The pending murder (spec-murder-fight), null when none.</summary>
+        public MurderSaveData murder;
+    }
+
+    /// <summary>
+    /// A murder not settled yet (spec-murder-fight): its victims and the witnesses who fight or flee. Fighters' spots and
+    /// health are their own <see cref="FighterSaveData"/>; a fleeing witness keeps its spot here.
+    /// </summary>
+    public class MurderSaveData
+    {
+        public List<MurderVictimSaveData> victims = new List<MurderVictimSaveData>();
+        public List<MurderWitnessSaveData> witnesses = new List<MurderWitnessSaveData>();
+    }
+
+    /// <summary>One death of the pending murder: its save key and the catalog factions that own it.</summary>
+    public class MurderVictimSaveData
+    {
+        /// <summary>The victim's KilledFact GUID.</summary>
+        public string key;
+        /// <summary>The victim's catalog factions (<c>FactionSO.factionId</c>), resolved again on load.</summary>
+        public List<string> factionIds = new List<string>();
+    }
+
+    /// <summary>One witness who fights or flees the murderer.</summary>
+    public class MurderWitnessSaveData
+    {
+        /// <summary>The witness's KilledFact GUID.</summary>
+        public string key;
+        /// <summary>"Fight" or "Flee".</summary>
+        public string role;
+        /// <summary>
+        /// Hunting the player when saved (fighting, searching for him, running from him): a fighter not in a fighter entry
+        /// brawls him again; a fleer is put back at <see cref="position"/> and runs again.
+        /// </summary>
+        public bool hunting;
+        public SVector3 position;
+        public SQuaternion rotation;
+        public float health;
     }
 
     /// <summary>One NPC fighting the player: where it stood, its health and how it fought. No brain state.</summary>

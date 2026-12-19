@@ -46,6 +46,7 @@ MonoBehaviour:
   pressHealingTarget: 0
   retreatSpeed: 1.2
   retreatTime: 0.5
+  fleesLethalFight: 1
   preferredRange: 9
   rangedBackOffDistance: 6
   meleeSwitchDistance: 3.5

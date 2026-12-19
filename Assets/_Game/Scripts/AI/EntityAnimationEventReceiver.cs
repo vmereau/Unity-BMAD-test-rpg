@@ -69,6 +69,31 @@ namespace Game.AI
         // Player attack clips also fire this — no-op (the next step is requested on open).
         public void ComboWindowClose() { }
 
+        // Execute stomp clip (shared with the player, spec-murder-fight): the foot lands / the clip ends. Only a brain
+        // executing the downed player acts on them; otherwise no-ops.
+        public void ExecuteImpact()
+        {
+            if (ResolveBrain() != null) _brain.OnExecuteImpact();
+        }
+
+        public void ExecuteEnd()
+        {
+            if (ResolveBrain() != null) _brain.OnExecuteEnd();
+        }
+
+        private EntityBrain _brain;
+        private bool _brainResolved;
+
+        private EntityBrain ResolveBrain()
+        {
+            if (!_brainResolved)
+            {
+                _brainResolved = true;
+                _brain = GetComponentInParent<EntityBrain>();
+            }
+            return _brain;
+        }
+
         // SMB_BowAimState enter: the NPC archer's arrow is nocked (spec-ai-ranged-combat-style). No archer → no-op.
         public void NotifyBowAimEntered()
         {

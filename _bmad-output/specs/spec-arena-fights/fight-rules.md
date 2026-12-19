@@ -20,11 +20,12 @@ After a loss or a forfeit the player can sign up again, paying again, as long as
 
 ## Killing and death
 
-- Killing a fighter during an arena fight (the execute stomp on a downed man) is a murder in front of the crowd. Target behaviour, from the general witnessed-murder fight (separate spec):
-  - every NPC in sight, or within a set range, attacks the player, and this fight is lethal;
-  - if the player loses, an NPC executes him;
-  - if he escapes, the gang and the Company shun him until he pays the fine.
-- Until that spec ships, today's murder rule applies: Shunned by the victim's factions, with a fine.
+- Killing a fighter during an arena fight (the execute stomp on a downed man) is a murder in front of the crowd, handled by the general murder fight (spec-murder-fight, shipped):
+  - every spectator and every NPC who sees the stomp is a witness; trained fighters attack the player to the death, untrained ones flee (one the player hits turns and fights); personal friends and enemies of the victim's faction stay out;
+  - if the player loses, the nearest fighter walks up and executes him ("Die, you scum.");
+  - every NPC the player kills during that fight is one more murder;
+  - when the fight ends with a witness alive, the murder is final; with every witness dead, there is no crime.
+- At the final moment the interim rule applies, **once per death**: the victim's factions shun the player, with a fine (the fine story replaces it).
 - A fighter dead before his fight, by anyone's hand: his fight and quest are skipped, and the organiser says so in a line of his own. The next man is offered. If the champion is dead, the chain ends there.
 
 ## Saving

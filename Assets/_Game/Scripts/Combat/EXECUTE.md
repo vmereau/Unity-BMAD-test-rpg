@@ -34,3 +34,7 @@
   `executeMinEventDelay` are ignored: a just-cancelled clip blending out can still fire its impact. `PlayerAnimationDriver`
   re-pushes `IsExecuting` every frame (a controller swap resets parameters).
 - Test the stomp timing in play with `EditorApplication.Step()` in a paused editor — an unfocused editor barely ticks.
+- **NPC executing the player** (spec-murder-fight, `Scripts/AI/KNOCKOUT.md` → Murder fight): the same `Execute` state through
+  `AIAnimationDriver.SetExecuting` (humanoid → bridge), the same `ExecuteMath.AlignStance` and `CombatConfigSO` timings.
+  `EntityAnimationEventReceiver.ExecuteImpact` / `ExecuteEnd` route to the parent `EntityBrain` (no-ops unless it is
+  executing the player). `PlayerHealth` is the `IExecutable` there; the player's own `PlayerExecution` never sees it.
