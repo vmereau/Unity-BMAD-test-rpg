@@ -883,6 +883,7 @@ namespace Game.Editor.World
                 burning.range = ALWAYS_RANGE;
                 // With shadows: a light that is on by day would otherwise show through the walls, on the dock and in the hall.
                 burning.shadows = LightShadows.Soft;
+                SiteLights.UseSiteShadowTier(burning);
                 return;
             }
 

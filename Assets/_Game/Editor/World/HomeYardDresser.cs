@@ -1065,6 +1065,7 @@ namespace Game.Editor.World
             light.intensity = intensity;
             light.range = range;
             light.shadows = shadows;
+            SiteLights.UseSiteShadowTier(light);
             light.enabled = false; // ClockNightLight switches it on at dusk
 
             var nightLight = owner.gameObject.AddComponent<ClockNightLight>();

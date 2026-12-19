@@ -407,6 +407,16 @@ The live terrain carries hand paint in the camp (Road at the centre and elsewher
 
 Moving that paint into the source asset would end this.
 
+### Site lights
+
+Every shadowed point light a builder places (fires, braziers, always-on lanterns) goes through
+`SiteLights.UseSiteShadowTier`: the **Medium** shadow tier (512 px per cube face). At URP's default High tier a
+handful of point lights in view (6 maps each) overflowed the additional-lights atlas (`PC_RPAsset`, now 4096) and
+URP cut every shadow in the frame to a quarter ("Reduced additional punctual light shadows resolution by 4…"). The
+atlas holds 64 maps at 512 px, about 10 shadowed point lights in view. URP's `additionalLightsShadowResolutionTier`
+setter throws outside Play mode: the helper writes the serialized field. A new builder light with shadows calls it
+too.
+
 ---
 
 ## Ownership

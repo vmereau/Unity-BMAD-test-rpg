@@ -343,6 +343,7 @@ namespace Game.Editor.World
                     light.intensity = p.Lights[i].intensity;
                     light.color = p.Lights[i].color;
                     light.shadows = LightShadows.Soft;
+                    SiteLights.UseSiteShadowTier(light);
                 }
                 if (p.Pack == null || first == null) continue;
                 GameObject prefab = PackPrefab(p.Pack);
