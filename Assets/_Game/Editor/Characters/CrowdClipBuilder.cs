@@ -16,7 +16,7 @@ namespace Game.Editor.Characters
     /// <c>&lt;reaction&gt; &lt;what it does&gt;</c> (<c>watch</c>, <c>cheer</c>, <c>groan</c>): the gestures' import
     /// settings, and one UpperBody state <c>Crowd_&lt;clip&gt;</c> per clip in Humanoid_Template, tagged
     /// <see cref="UpperBodyWeight.GESTURE_TAG"/> so it plays like a talking gesture (arms only, the idle below). Which clip
-    /// plays when is data (<see cref="ArenaCrowdSO"/>). Idempotent: only the <c>Crowd_</c> states are rebuilt.
+    /// plays when is data (<see cref="CrowdSO"/>). Idempotent: only the <c>Crowd_</c> states are rebuilt.
     /// </summary>
     public static class CrowdClipBuilder
     {
@@ -26,7 +26,7 @@ namespace Game.Editor.Characters
         private const string REST_STATE = "LockOn Locomotion";
         private const string CARRY_STATE = "CombatIdle";
         private const float COMBAT_EXIT_SECONDS = 0.25f;
-        /// <summary>Seconds each state takes to leave at its end; matches <c>ArenaCrowdSO.clipBlendTime</c>'s default.</summary>
+        /// <summary>Seconds each state takes to leave at its end; matches <c>CrowdSO.clipBlendTime</c>'s default.</summary>
         public const float BLEND_SECONDS = 0.3f;
         private static readonly string[] Reactions = { "watch", "cheer", "groan" };
 
@@ -65,13 +65,13 @@ namespace Game.Editor.Characters
             AnimatorState rest = DialogueGestureBuilder.FindState(machine, REST_STATE);
             AnimatorState carry = DialogueGestureBuilder.FindState(machine, CARRY_STATE);
             foreach (ChildAnimatorState child in machine.states)
-                if (child.state.name.StartsWith(ArenaCrowdSO.STATE_PREFIX)) machine.RemoveState(child.state);
+                if (child.state.name.StartsWith(CrowdSO.STATE_PREFIX)) machine.RemoveState(child.state);
 
             for (int i = 0; i < clips.Count; i++)
             {
                 AnimationClip clip = clips[i];
                 if (clip.length <= 0f) throw new InvalidOperationException($"'{clip.name}' has no length: check its import");
-                AnimatorState state = machine.AddState(ArenaCrowdSO.STATE_PREFIX + clip.name, new Vector3(-700f, -280f + 60f * i, 0f));
+                AnimatorState state = machine.AddState(CrowdSO.STATE_PREFIX + clip.name, new Vector3(-700f, -280f + 60f * i, 0f));
                 state.motion = clip;
                 state.tag = UpperBodyWeight.GESTURE_TAG;
                 state.writeDefaultValues = false;

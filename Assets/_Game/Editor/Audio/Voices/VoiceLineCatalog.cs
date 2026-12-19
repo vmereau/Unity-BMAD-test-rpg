@@ -44,10 +44,11 @@ namespace Game.Editor.Audio
             foreach (FactionSO faction in All<FactionSO>("Assets/_Game/Data"))
                 if (faction.BrushOffBarks != null) catalog.BrushOffSets.Add(faction.BrushOffBarks);
 
-            // An arena crowd's lines belong to its spectators, wherever the sets live (spec-arena-fights-7-crowd).
+            // A fixed crowd's lines (the arena) belong to its spectators, wherever the sets live (spec-arena-fights-7-crowd);
+            // a brawl crowd has no list: its sets live with the shared ones and any NPC may say them (spec-camp-brawl-response).
             var crowdSets = new HashSet<BarkSetSO>();
-            foreach (ArenaCrowdSO crowd in All<ArenaCrowdSO>("Assets/_Game/Data"))
-                foreach (BarkSetSO set in (crowd.reactions ?? Array.Empty<ArenaCrowdSO.Reaction>()).Where(r => r != null && r.barks != null).Select(r => r.barks).Distinct())
+            foreach (CrowdSO crowd in All<CrowdSO>("Assets/_Game/Data"))
+                foreach (BarkSetSO set in (crowd.reactions ?? Array.Empty<CrowdSO.Reaction>()).Where(r => r != null && r.barks != null).Select(r => r.barks).Distinct())
                 {
                     crowdSets.Add(set);
                     foreach (NPCEntity npc in (crowd.spectators ?? Array.Empty<NPCEntity>()).Where(n => n != null).Distinct()) catalog.AddOwn(npc, set);

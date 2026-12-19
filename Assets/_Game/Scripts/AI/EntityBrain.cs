@@ -323,8 +323,14 @@ namespace Game.AI
         private float _defendScanTimer;
         private float _lastDefendBarkTime = float.NegativeInfinity;
 
+        // Crowd (spec-camp-brawl-response): a spectator watches, never joins a fight (set and cleared by CrowdGathering).
+        private bool _spectating;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetActiveBrains() => _active.Clear();
+
+        /// <summary>Every enabled brain (read-only; the brawl crowd picks its spectators from it).</summary>
+        public static IReadOnlyList<EntityBrain> Active => _active;
 
         private bool PerceptionActive => _perception != null && _perception.IsActive;
         private StealthConfigSO StealthConfig => _stealthConfig != null ? _stealthConfig : _perception.Config;
@@ -404,6 +410,7 @@ namespace Game.AI
             FightRecord.Register(this); // a fight with the player is saved and re-engaged on load (EntityBrain.FightRecord.cs)
             _friendlyGraceUntil = float.NegativeInfinity; // respawn: no grace carried over from a previous life
             _friendlyWarnTime = float.NegativeInfinity;
+            _spectating = false; // a crowd releases its men before they are re-enabled; never carry it over
             _defendScanTimer = Random.Range(0f, _targetScanInterval); // stagger the O(n) defend scans across brains
             if (_onTheftCommitted != null) _onTheftCommitted.AddListener(HandleTheftCommitted);
             if (_onDialogueSignal != null) _onDialogueSignal.AddListener(HandleDialogueSignal);
@@ -2373,7 +2380,58 @@ namespace Game.AI
         }
 
         // Free NPC: help the player (Friendly tier) first, else defend a fellow member's fight. Each scan has its own throttle.
-        private bool TryJoinNearbyFight() => TryAssistPlayer() || TryDefendMember();
+        // A crowd spectator never joins a fight with the player (spec-camp-brawl-response); he still defends against others.
+        private bool TryJoinNearbyFight() => (!_spectating && TryAssistPlayer()) || TryDefendMember();
+
+        /// <summary>
+        /// Crowd spectator (spec-camp-brawl-response): while set, this NPC never joins a fight with the player (no friendly
+        /// assist, no defense against him); it still defends against anyone else (a monster). Its own damage reaction is
+        /// unchanged. Runtime only; set and cleared by the crowd.
+        /// </summary>
+        public void SetSpectating(bool spectating) => _spectating = spectating;
+
+        /// <summary>True while a crowd holds this NPC as a spectator.</summary>
+        public bool IsSpectating => _spectating;
+
+        /// <summary>
+        /// True when this NPC would step into <paramref name="opponent"/>'s brawl with the player (spec-camp-brawl-response),
+        /// by the same filters as the join scans: non-passive and either it defends that brain (mutual, aid group or area
+        /// law; never for the player's personal friend) or it is Friendly to the player and could assist him against it. A
+        /// crowd never takes such an NPC as a spectator.
+        /// </summary>
+        public bool WouldJoinPlayerFight(EntityBrain opponent)
+        {
+            if (opponent == null || opponent == this || _selfFactionMember == null || _persistentID == null ||
+                _persistentID.Entity == null) return false;
+            if (_meleeAttacker == null || _persistentID.Entity.DetectionRange <= 0f) return false;
+            FactionMember member = opponent._selfFactionMember;
+            if (member == null || opponent._persistentID == null || opponent._persistentID.Entity == null) return false;
+            FactionSO own = _selfFactionMember.Faction;
+            bool personalFriend = PlayerRelationship.IsFriendlyByOverride(_selfFactionMember);
+            if (!personalFriend && FactionSO.Defends(own, _persistentID.Entity.AidGroup, member.Faction,
+                    opponent._persistentID.Entity.AidGroup, false, AreaLaw.CurrentLaw)) return true;
+            if (PlayerRelationship.Of(_selfFactionMember) != RelationshipTier.Friendly) return false;
+            return CanAssistAgainst(member, own, personalFriend ? null : AreaLaw.CurrentLaw);
+        }
+
+        /// <summary>
+        /// Fills <paramref name="into"/> with every active brain in a brawl with the player (spec-camp-brawl-response):
+        /// fighting him as a knockout pair (non-lethal), not in a solo fight (arena, scripted beats). Cleared first.
+        /// </summary>
+        public static void CollectPlayerBrawlOpponents(FactionMember player, List<EntityBrain> into)
+        {
+            if (into == null) return;
+            into.Clear();
+            if (player == null) return;
+            for (int i = 0; i < _active.Count; i++)
+            {
+                EntityBrain brain = _active[i];
+                if (brain == null || !brain.IsFighting(player)) continue;
+                if (IsSoloFight(brain._soloFightTarget, player)) continue;
+                if (!FactionMember.IsKnockoutPair(brain._selfFactionMember, player)) continue;
+                into.Add(brain);
+            }
+        }
 
         // Non-passive and free: join the closest fight a member it defends (FactionSO.Defends) is in, against that member's
         // opponent, within memberDefendRange of the opponent (capped below DisengageRange). Throttled like the target scan.
@@ -2410,14 +2468,15 @@ namespace Game.AI
             return true;
         }
 
-        // Closest opponent (to this NPC) of a live brain it defends. Skips opponents it defends itself, the player when this
-        // NPC is Friendly to the player, and opponents it can't fight (neither faction-hostile nor a knockout pair).
+        // Closest opponent (to this NPC) of a live brain it defends (mutual, aid group or area law). Skips opponents it defends itself, the player when this
+        // NPC is the player's personal friend (IsFriendlyByOverride), and opponents it can't fight (neither faction-hostile nor a knockout pair).
         private FactionMember FindMemberOpponent(float range, out bool hostile, out EntityBrain defended)
         {
             hostile = false;
             defended = null;
             FactionSO own = _selfFactionMember.Faction;
             AidGroupSO ownGroup = _persistentID.Entity.AidGroup;
+            FactionSO law = AreaLaw.CurrentLaw; // the area's law defends anyone it isn't hostile to (spec-camp-brawl-response)
             bool friendlyToPlayer = false, friendlyChecked = false;
             float bestSqr = range * range;
             FactionMember best = null;
@@ -2433,17 +2492,23 @@ namespace Game.AI
                 if (!IsLive(member) || member.Damageable.IsUnconscious) continue;
                 if (!IsLive(opponent) || opponent.Damageable.IsUnconscious || opponent.Faction == null) continue;
                 if (opponent == _selfFactionMember) continue;
-                if (!FactionSO.Defends(own, ownGroup, member.Faction, brain._persistentID.Entity.AidGroup)) continue;
+                if (_spectating && opponent.IsPlayer) continue; // a crowd spectator stays out of the player's fights
+                AidGroupSO memberGroup = brain._persistentID.Entity.AidGroup;
+                if (!FactionSO.Defends(own, ownGroup, member.Faction, memberGroup, false, law)) continue;
+                // The law steps into a brawl with the player, never into a lethal fight (a hostile gang member's attack).
+                if (opponent.IsPlayer && !FactionSO.Defends(own, ownGroup, member.Faction, memberGroup) &&
+                    !FactionMember.IsKnockoutPair(member, opponent)) continue;
                 float sqr = (opponent.Transform.position - transform.position).sqrMagnitude;
                 if (sqr > bestSqr) continue;
                 AidGroupSO opponentGroup = opponent.Entity != null ? opponent.Entity.AidGroup : null;
-                if (!opponent.IsPlayer && FactionSO.Defends(own, ownGroup, opponent.Faction, opponentGroup)) continue;
+                if (FactionSO.Defends(own, ownGroup, opponent.Faction, opponentGroup, opponent.IsPlayer, law)) continue;
                 if (opponent.IsPlayer)
                 {
                     if (!friendlyChecked)
                     {
                         friendlyChecked = true;
-                        friendlyToPlayer = PlayerRelationship.Of(_selfFactionMember) == RelationshipTier.Friendly;
+                        // Only a personal friend stays out: membership is no exemption (spec-camp-brawl-response).
+                        friendlyToPlayer = PlayerRelationship.IsFriendlyByOverride(_selfFactionMember);
                     }
                     if (friendlyToPlayer) continue; // stays out of a fight between its colleague and the player
                 }
@@ -2464,6 +2529,9 @@ namespace Game.AI
             hostile = false;
             FactionSO own = _selfFactionMember.Faction;
             if (own == null) return null;
+            // A law member Friendly by standing never helps the player against someone it defends by law; a personal
+            // friend still does (spec-camp-brawl-response).
+            FactionSO law = PlayerRelationship.IsFriendlyByOverride(_selfFactionMember) ? null : AreaLaw.CurrentLaw;
             float bestSqr = range * range;
             FactionMember best = null;
             for (int i = 0; i < _active.Count; i++)
@@ -2472,18 +2540,29 @@ namespace Game.AI
                 if (brain == null || brain == this || !brain.IsFighting(player)) continue;
                 if (IsSoloFight(brain._soloFightTarget, player)) continue; // scripted fight (arena), closed to the player's friends too
                 FactionMember member = brain._selfFactionMember;
-                if (!IsLive(member) || member.Damageable.IsUnconscious || member.Faction == null) continue;
-                if (member.Faction == own || own.IsAlliedWith(member.Faction) || member.Faction.IsAlliedWith(own)) continue;
+                if (!IsLive(member) || member.Damageable.IsUnconscious) continue;
                 float sqr = (member.Transform.position - transform.position).sqrMagnitude;
                 if (sqr > bestSqr) continue;
+                if (!CanAssistAgainst(member, own, law)) continue;
                 bool memberHostile = PlayerRelationship.IsHostileTo(own, member.Faction);
-                if (!memberHostile && !FactionMember.IsKnockoutPair(_selfFactionMember, member)) continue;
-                if (PlayerRelationship.Of(member) == RelationshipTier.Friendly) continue; // never against another friendly
                 bestSqr = sqr;
                 best = member;
                 hostile = memberHostile;
             }
             return best;
+        }
+
+        // A friend of the player (combat faction own) may fight member at his side: not its own or an allied faction, not
+        // defended by the law it keeps (null when a personal friend), faction-hostile or a knockout pair, never another
+        // friendly of the player. Shared by the assist scan and WouldJoinPlayerFight.
+        private bool CanAssistAgainst(FactionMember member, FactionSO own, FactionSO law)
+        {
+            if (own == null || member == null || member.Faction == null) return false;
+            if (member.Faction == own || own.IsAlliedWith(member.Faction) || member.Faction.IsAlliedWith(own)) return false;
+            if (FactionSO.IsLawDefended(own, member.Faction, law)) return false;
+            if (!PlayerRelationship.IsHostileTo(own, member.Faction) && !FactionMember.IsKnockoutPair(_selfFactionMember, member))
+                return false;
+            return PlayerRelationship.Of(member) != RelationshipTier.Friendly; // never against another friendly
         }
 
         // Same subtitle time and priority as a loot bark. Missing line or channel → silent, one warning.

@@ -186,5 +186,126 @@ namespace Tests.EditMode
             var b = MakeFaction("B").InitForTest(null);
             Assert.IsFalse(FactionSO.Defends(a, null, b, null));
         }
+
+        // --- Area law (spec-camp-brawl-response) ---
+
+        private (FactionSO law, FactionSO workers, FactionSO monsters) LawSetup()
+        {
+            var monsters = MakeFaction("Monsters").InitForTest(null);
+            var law = MakeFaction("Company").InitForTest(new List<FactionSO> { monsters }, null, defendMembers: true);
+            var workers = MakeFaction("Workers").InitForTest(new List<FactionSO> { monsters });
+            return (law, workers, monsters);
+        }
+
+        [Test]
+        public void LawDefends_AWorker_InItsArea()
+        {
+            var (law, workers, _) = LawSetup();
+            Assert.IsTrue(FactionSO.Defends(law, null, workers, null, false, law));
+        }
+
+        [Test]
+        public void LawDefends_NoLawLoaded_FallsBackToMutualDefense()
+        {
+            var (law, workers, _) = LawSetup();
+            Assert.IsFalse(FactionSO.Defends(law, null, workers, null, false, null));
+            Assert.IsTrue(FactionSO.Defends(law, null, law, null, false, null)); // own members still
+        }
+
+        [Test]
+        public void LawDefends_NeverThePlayer()
+        {
+            var (law, _, _) = LawSetup();
+            var player = MakeFaction("Player").InitForTest(null);
+            Assert.IsFalse(FactionSO.Defends(law, null, player, null, true, law));
+        }
+
+        [Test]
+        public void LawDefends_NotAFactionItIsHostileTo_EitherWay()
+        {
+            var (law, _, monsters) = LawSetup();
+            Assert.IsFalse(FactionSO.Defends(law, null, monsters, null, false, law));
+            var bandits = MakeFaction("Bandits").InitForTest(new List<FactionSO> { law }); // only they list the law
+            Assert.IsFalse(FactionSO.Defends(law, null, bandits, null, false, law));
+        }
+
+        [Test]
+        public void LawDefends_OnlyTheLawFactionsMembers()
+        {
+            var (law, workers, _) = LawSetup();
+            var gang = MakeFaction("Gang").InitForTest(null);
+            Assert.IsFalse(FactionSO.Defends(gang, null, workers, null, false, law));
+            Assert.IsFalse(FactionSO.Defends(workers, null, gang, null, false, law));
+        }
+
+        [Test]
+        public void LawDefends_BothSidesOfAnNpcFight_SoTheLawStaysOut()
+        {
+            // Worker vs gang member: the law defends both, so FindMemberOpponent skips the opponent it also defends.
+            var (law, workers, _) = LawSetup();
+            var gang = MakeFaction("Gang").InitForTest(null);
+            Assert.IsTrue(FactionSO.Defends(law, null, workers, null, false, law));
+            Assert.IsTrue(FactionSO.Defends(law, null, gang, null, false, law));
+        }
+
+        [Test]
+        public void IsLawDefended_NullSafe()
+        {
+            var (law, workers, _) = LawSetup();
+            Assert.IsFalse(FactionSO.IsLawDefended(null, workers, law));
+            Assert.IsFalse(FactionSO.IsLawDefended(law, null, law));
+            Assert.IsFalse(FactionSO.IsLawDefended(law, workers, null));
+        }
+
+        [Test]
+        public void AreaLaw_FirstRegisteredStaysCurrent()
+        {
+            var (law, workers, _) = LawSetup();
+            var first = new GameObject("LawA").AddComponent<AreaLaw>().InitForTest(law);
+            var second = new GameObject("LawB").AddComponent<AreaLaw>().InitForTest(workers);
+            try
+            {
+                AreaLaw.Register(first);
+                UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("second area law"));
+                AreaLaw.Register(second);
+                Assert.AreSame(law, AreaLaw.CurrentLaw);
+                AreaLaw.Unregister(second); // not current: no change
+                Assert.AreSame(law, AreaLaw.CurrentLaw);
+                AreaLaw.Unregister(first);
+                Assert.IsNull(AreaLaw.CurrentLaw);
+            }
+            finally
+            {
+                AreaLaw.Unregister(first);
+                AreaLaw.Unregister(second);
+                Object.DestroyImmediate(first.gameObject);
+                Object.DestroyImmediate(second.gameObject);
+            }
+        }
+
+        [Test]
+        public void AreaLaw_WaitingLawTakesOver_WhenTheCurrentOneGoes()
+        {
+            var (law, workers, _) = LawSetup();
+            var first = new GameObject("LawA").AddComponent<AreaLaw>().InitForTest(law);
+            var second = new GameObject("LawB").AddComponent<AreaLaw>().InitForTest(workers);
+            try
+            {
+                AreaLaw.Register(first);
+                UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("second area law"));
+                AreaLaw.Register(second);
+                AreaLaw.Unregister(first); // the region that loaded first unloads
+                Assert.AreSame(workers, AreaLaw.CurrentLaw);
+                AreaLaw.Unregister(second);
+                Assert.IsNull(AreaLaw.CurrentLaw);
+            }
+            finally
+            {
+                AreaLaw.Unregister(first);
+                AreaLaw.Unregister(second);
+                Object.DestroyImmediate(first.gameObject);
+                Object.DestroyImmediate(second.gameObject);
+            }
+        }
     }
 }

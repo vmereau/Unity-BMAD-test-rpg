@@ -155,6 +155,24 @@ namespace Game.Factions
             return other == self || self.IsAlliedWith(other) || other.IsAlliedWith(self);
         }
 
+        /// <summary>
+        /// <see cref="Defends(FactionSO, AidGroupSO, FactionSO, AidGroupSO)"/>, or area-law defense
+        /// (spec-camp-brawl-response): <paramref name="self"/> is the area's law faction (<paramref name="areaLaw"/>) and the
+        /// other is an NPC (never the player) whose faction is not list-hostile to the law either way.
+        /// </summary>
+        public static bool Defends(FactionSO self, AidGroupSO selfGroup, FactionSO other, AidGroupSO otherGroup,
+            bool otherIsPlayer, FactionSO areaLaw)
+        {
+            if (otherIsPlayer) return false;
+            if (Defends(self, selfGroup, other, otherGroup)) return true;
+            return IsLawDefended(self, other, areaLaw);
+        }
+
+        /// <summary>True when <paramref name="self"/> is <paramref name="areaLaw"/> and <paramref name="other"/> (an NPC's
+        /// faction) is not list-hostile to it either way.</summary>
+        public static bool IsLawDefended(FactionSO self, FactionSO other, FactionSO areaLaw) =>
+            areaLaw != null && self == areaLaw && other != null && !AreHostile(areaLaw, other);
+
         /// <summary>True when either faction lists the other as hostile (null-safe). Shared rule for player-facing
         /// hostility checks (lock-on targets, NPC interaction gating).</summary>
         public static bool AreHostile(FactionSO a, FactionSO b) =>

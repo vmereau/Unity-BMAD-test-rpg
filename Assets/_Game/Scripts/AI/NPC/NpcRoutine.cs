@@ -95,14 +95,32 @@ namespace Game.AI
         /// <summary>True while a story sequence owns this NPC (<see cref="Suspend"/>): no block is sent.</summary>
         public bool IsSuspended { get; private set; }
 
+        /// <summary>
+        /// Who suspended it last (<see cref="Suspend(object)"/>), or null. A later <c>Suspend</c> replaces it, so a holder
+        /// that finds itself replaced (or the routine resumed by someone else) knows the NPC is no longer its own
+        /// (spec-camp-brawl-response: a crowd lets its spectator go instead of resuming him under the new owner).
+        /// </summary>
+        public object Holder { get; private set; }
+
         /// <summary>Stops sending blocks to the brain until <see cref="Resume"/> (a scripted sequence moves the NPC).</summary>
-        public void Suspend() => IsSuspended = true;
+        public void Suspend() => Suspend(null);
+
+        /// <summary><see cref="Suspend()"/>, recording <paramref name="holder"/> as the owner.</summary>
+        public void Suspend(object holder)
+        {
+            IsSuspended = true;
+            Holder = holder;
+        }
+
+        /// <summary>True while suspended by <paramref name="holder"/> and nobody since.</summary>
+        public bool IsHeldBy(object holder) => IsSuspended && holder != null && ReferenceEquals(Holder, holder);
 
         /// <summary>Hands the NPC back: the current block is re-sent at once (warped there when <paramref name="snap"/>).</summary>
         public void Resume(bool snap)
         {
             if (!IsSuspended) return;
             IsSuspended = false;
+            Holder = null;
             _evaluated = false; // force a re-send even if the block didn't change
             _warnedNoClock = false; // no clock: the all-day block is applied once more
             _snapNext |= snap;

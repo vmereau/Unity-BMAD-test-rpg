@@ -437156,6 +437156,66 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1621287374}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1621467916
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1621467919}
+  - component: {fileID: 1621467918}
+  - component: {fileID: 1621467917}
+  m_Layer: 0
+  m_Name: AreaRules
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1621467917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621467916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ae232db4471f7d43959f0b7b7c03ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.World.BrawlCrowd
+  _crowd: {fileID: 11400000, guid: 58000c60c66c40fd84ad5b61e7607123, type: 2}
+  _onCombatImpact: {fileID: 11400000, guid: 72bbee01cbe360b4b9b6aa738115efbd, type: 2}
+--- !u!114 &1621467918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621467916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4df9fb5dd9ca44a4da4796b377dbe109, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Factions.AreaLaw
+  _lawFaction: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
+--- !u!4 &1621467919
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621467916}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1621830824
 GameObject:
   m_ObjectHideFlags: 0
@@ -580995,3 +581055,4 @@ SceneRoots:
   - {fileID: 258716641}
   - {fileID: 749944025}
   - {fileID: 880062330}
+  - {fileID: 1621467919}

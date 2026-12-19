@@ -40,8 +40,8 @@ Fingers come from the hand layers: a pointing clip reads as a relaxed hand. Belo
 The arena crowd's arm moves (spec-arena-fights-7-crowd), downloaded like the gestures (same Mixamo settings, avatar from
 `Idle.fbx`). Name: `<reaction> <what it does>.fbx`, **the first word is `watch`, `cheer` or `groan`** (the builder refuses
 anything else). Then `Tools/Characters/Build Crowd Clips` (`Editor/Characters/CrowdClipBuilder.cs`): it imports them and
-writes the `Crowd_<clip>` states. Which clip plays on which event is data: `Data/Arena/ArenaCrowd_Area1.asset`
-(`ArenaCrowdDataTests` checks every clip there has its state). Shipped: cheer cheering / fist pump / excited, watch
+writes the `Crowd_<clip>` states. Which clip plays on which event is data: `Data/Arena/ArenaCrowd_Area1.asset` and
+`Data/Crowds/Crowd_CampBrawl.asset` (`CrowdDataTests` checks every clip there has its state). Shipped: cheer cheering / fist pump / excited, watch
 clapping / yelling / short yell, groan disappointed / head shake (Mixamo, 2026-12-18). Arms only: the legs keep the idle,
 so a clip with a jump or a step reads as arms over a standing man.
 

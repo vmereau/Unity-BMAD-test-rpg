@@ -1,8 +1,8 @@
 # Relations — player relationship tiers, mutual defense
 
 > Read when touching `PlayerRelationship`, `FactionSO.Defends` / `AidGroupSO`, or the `EntityBrain` join-a-fight scans
-> (`TryJoinNearbyFight` → `TryAssistPlayer` / `TryDefendMember`), friendly grace and relationship barks.
-> Specs: `spec-player-relationship-tiers`, `spec-faction-mutual-defense`.
+> (`TryJoinNearbyFight` → `TryAssistPlayer` / `TryDefendMember`), friendly grace and relationship barks, area law.
+> Specs: `spec-player-relationship-tiers`, `spec-faction-mutual-defense`, `spec-camp-brawl-response`.
 
 ---
 
@@ -21,7 +21,8 @@
 - **Personal vs standing Friendly** (spec-faction-7-join-the-company): `IsFriendlyByOverride(npc)` = Friendly through the
   NPC's own active override (never Hostile). Personal leniency reads it, not the tier: only such an NPC lets a caught
   pickpocket go (`PERCEPTION.md`). A Friendly kill credits the player only within `friendlyAssistRange` (`KNOCKOUT.md`).
-  Still on the tier, and deferred: colleagues staying out of a player-vs-member brawl, and assist in a brawl the player started.
+  Defenders read it too (spec-camp-brawl-response): only a personal friend stays out of a fight between a colleague and the
+  player — membership is no exemption. Still on the tier, and deferred: assist in a brawl the player started.
 - **Hostility with the player** = `PlayerRelationship.IsHostileTo(self, other)` (one-way) / `AreHostile(a, b)` (either
   way): when exactly one side is the player's faction (`TargetRegistry.Player.Faction`, read per call) and the other is in
   the catalog → that faction's effective standing == Hostile; otherwise `FactionSO.IsHostileTo` (lists). No player, no
@@ -57,7 +58,11 @@
   bubble per window, never fights back. Grace resets in `OnEnable`; runtime only.
 - **Friendly knockout winner:** `TryStartLooting` → Friendly → `friendlyDisappointedBarks` bubble, no loot,
   `DisengageFromCombat` there (returns true, so the caller doesn't log "target lost").
-- Out of scope / later: bystanders watching / commenting a fight, hostile execute (hostile blows already kill), individual
+- Bystanders watching / commenting a player brawl: the brawl crowd (`Scripts/World/Crowd/CLAUDE.md`); a spectator never
+  joins a fight with the player (`SetSpectating`: no assist, `FindMemberOpponent` skips the player) but still defends
+  against anyone else (a monster). `WouldJoinPlayerFight` (the crowd's filter) reuses the scans' rules
+  (`CanAssistAgainst` is shared with `FindPlayerOpponent`).
+- Out of scope / later: hostile execute (hostile blows already kill), individual
   Hostile overrides, a tier dialogue condition, NPC combat reading `FactionCatalogSO.AreHostile` (faction vs faction).
 
 ---
@@ -68,6 +73,15 @@
   `AidGroupSO` (`Entity._aidGroup`, faction-independent — e.g. a hidden crew who are workers on paper), **or** the
   defender's faction has `_membersDefendEachOther` and the other is the same faction or allied (either direction). The
   **defender's** flag decides. Flags: Company / Bandits / Monsters on, Neutral (workers) / Player off.
+- **Area law** (spec-camp-brawl-response): the overload `Defends(…, otherIsPlayer, areaLaw)` adds `IsLawDefended`: the
+  defender's combat faction is the loaded area's law (`AreaLaw.CurrentLaw`, `Scripts/Factions/CLAUDE.md`; StartingTown →
+  Company) and the other is an NPC whose faction is not list-hostile to the law either way. Never the player. Both scans
+  use it: a guard defends a worker (or a gang member) the player brawls, and engages a monster attacking one; an NPC
+  fight between two sides the law defends (worker vs worker, gang vs worker, a guard brawling a worker: his colleagues
+  stay out) is skipped. Against the player the law defends **only in a brawl** (the defended NPC and the player are a
+  knockout pair): a gang member who attacks a player Hostile to the gang gets no guard's help. A law member Friendly by
+  standing (a Company member player) does not assist the player against an NPC it defends by law (`FindPlayerOpponent`);
+  a personal friend still does. **Limit:** a passive NPC hit by the player never fights, so nobody defends it.
 - **One faction per entity** stays the rule — sub-groups go through `AidGroupSO`, never multi-faction membership.
 - **Scan:** `TryJoinNearbyFight` = `TryAssistPlayer() || TryDefendMember()` at the same three call sites (Idle /
   Patrolling, Suspicious, Watching); each has its own throttle timer. `TryDefendMember` → non-passive → closest
@@ -78,8 +92,8 @@
 - **Skips:** a **solo brawl** (`StartBrawl(target, useFists, solo: true)`, scripted beats only — today the Warden's
   beating of Tam) while its target is still the brain's `_currentTarget` (`IsSoloFight`, `EntityBrainSoloFightTests`;
   a retarget reopens it, cleared when the fight ends, runtime only); an opponent the defender also defends; the player
-  when the defender is Friendly to the player (it stays out of a fight between its colleague and the player — the
-  player is never on the defended side, that's the friendly assist's job); opponents neither faction-hostile nor a
+  when the defender is the player's personal friend (`IsFriendlyByOverride`: it stays out of a fight between its colleague
+  and the player — the player is never on the defended side, that's the friendly assist's job); opponents neither faction-hostile nor a
   knockout pair.
 - **Join:** perception reset (+ `ForceAware` for a stealth opponent), hostile → plain engage, else aggro target (brawl);
   fists when the defended colleague's brawl is a fistfight (`NpcArmament.FistsRequested`).

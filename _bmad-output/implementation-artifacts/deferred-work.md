@@ -2853,3 +2853,13 @@ still owed:
   before the fight record (a load used to drop the fight entirely). Fix: make each owner an `IFightRecordParticipant`.
 - **Fight record — allies and NPC-vs-NPC fights not recorded.** NPCs fighting for the player (friendly assist, mutual
   defense) and NPC-vs-NPC fights go back to their routines on load while enemies resume. Spec "Ask First" boundary.
+
+## spec-camp-brawl-response (2026-12-19)
+
+- **Toll intercept / walk-up talk ignore a held routine.** `TollGate` (intercept) and `NpcApproachTalk` only check
+  `IsInNonCombatRoutine`, so a crowd spectator (arena or brawl) can be pulled into an intercept or a talk, and his routine
+  target is still the crowd spot afterwards. Pre-existing for the arena crowd. Fix: skip `NpcRoutine.IsSuspended` /
+  `EntityBrain.IsSpectating` there.
+- **No EditMode coverage for the brain's join filters.** `WouldJoinPlayerFight`, `CanAssistAgainst`, the override-only
+  friendly skip and the law's brawl-only rule live in `EntityBrain` (needs live brains); only `FactionSO.Defends` /
+  `IsLawDefended` / `AreaLaw` are unit-tested. Fix: extract the filter into a pure static and test it.

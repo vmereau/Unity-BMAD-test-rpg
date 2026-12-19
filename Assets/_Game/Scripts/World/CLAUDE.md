@@ -42,6 +42,7 @@
 | `PersistentID` | Marks an entity as permanently tracked by `WorldStateManager` → Persistence below |
 | `SaveableObject` | Save participant (`ISaveable`) for world objects → Persistence below |
 | `Arena/ArenaMatch` / `ArenaRules` | Arena fights at the fight pit (sign-up, challenge, solo fist fight, win / loss / forfeit) → `Arena/CLAUDE.md` |
+| `Crowd/CrowdGathering` / `CrowdRules` / `BrawlCrowd` | Fight crowds: the shared spectator core and the brawl crowd that rings any player brawl → `Crowd/CLAUDE.md` |
 | `Story/ArrivalSequence` / `ArrivalSequenceRules` | event-001 arrival escort + hut briefing → `Story/CLAUDE.md` |
 
 ---

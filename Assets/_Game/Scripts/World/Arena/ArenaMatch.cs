@@ -160,7 +160,7 @@ namespace Game.World
                 case ArenaEnding.Ongoing:
                     return;
                 case ArenaEnding.Win:
-                    if (_crowd != null) _crowd.Ended(ArenaCrowdEvent.Win);
+                    if (_crowd != null) _crowd.Ended(CrowdEvent.Win);
                     if (WorldStateManager.Instance != null)
                     {
                         WorldStateManager.Instance.SetWorldEvent(_fight.wonFact, true);
@@ -170,11 +170,11 @@ namespace Game.World
                     return;
                 case ArenaEnding.Loss:
                     // No EndBrawl: he may not have switched to looting yet this frame, and he robs the player as usual.
-                    if (_crowd != null) _crowd.Ended(ArenaCrowdEvent.Loss);
+                    if (_crowd != null) _crowd.Ended(CrowdEvent.Loss);
                     Release("player knocked out — fee lost");
                     return;
                 case ArenaEnding.Forfeit:
-                    if (_crowd != null) _crowd.Ended(ArenaCrowdEvent.Forfeit);
+                    if (_crowd != null) _crowd.Ended(CrowdEvent.Forfeit);
                     Release("player left the ring, drew a weapon or put gear on — forfeit, fee lost", stopFighter: true);
                     return;
                 default:

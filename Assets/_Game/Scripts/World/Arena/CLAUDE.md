@@ -14,9 +14,8 @@
 | `ScriptableObjects/World/ArenaFightSO` | One rung: fighter (`NPCEntity`, his `KilledFact` = `DeadFact`), sign-up signal, challenge signal, won fact, signed-up fact, purse fact (the organiser's purse topic fact; `Data/Arena/ArenaFight_<Fighter>`) |
 | `ScriptableObjects/World/ArenaLadderSO` | The rungs in order (`Data/Arena/ArenaLadder_Area1`: Ebb, Gorm, Jean, Cassius); `ReadState` reads each rung's won / dead (/ paid) facts |
 | `ScriptableObjects/Facts/ArenaRungReachedFact` | Computed `Arena.Reached.<fight>`: every earlier rung of its ladder is closed out, i.e. won **and its purse claimed** (`purseFact`; none = paid), or its man dead unbeaten (spec-arena-silas-dialogue-pass: the next fight waits for the last purse). `ArenaRules.NextFight` (the match) ignores the purse. Pull-only (memory conditions only, V27); gates Silas's sign-up and dead-man topics |
-| `ArenaCrowd` | Scene component beside `ArenaMatch`: takes the free spectators to their spots during a fight, reacts to it with lines and arm clips, sends them back (Crowd below) |
-| `ArenaCrowdRules` | **Static, pure.** Who may join, what an impact means to the crowd, bark cooldown, clip pick (`ArenaCrowdRulesTests`) |
-| `ScriptableObjects/World/ArenaCrowdSO` | The crowd: spectators (in spot order), one reaction per event (lines, chance, speakers, clips), watch clips, timings (`Data/Arena/ArenaCrowd_Area1`, `ArenaCrowdDataTests`) |
+| `ArenaCrowd` | Scene component beside `ArenaMatch`: takes its fixed list of free spectators to their spots during a fight, sends them back (Crowd below). The men, clips and lines are the shared `CrowdGathering` (`Scripts/World/Crowd/CLAUDE.md`) |
+| `ScriptableObjects/World/CrowdSO` | The crowd asset (was `ArenaCrowdSO`, same script GUID): spectators (in spot order), one reaction per `CrowdEvent`, watch clips, timings (`Data/Arena/ArenaCrowd_Area1`, `CrowdDataTests`) |
 | `ScriptableObjects/Facts/BareHandedFact` | Computed `Player.BareHanded`: nothing in Armor / Helmet (work clothes count), Weapon or Offhand (rings, necklace allowed) |
 
 Nothing fighter-specific is in code: a new rung is data (an `ArenaFightSO` in the ladder, its `WorldFact_Arena_Won_` /
@@ -81,14 +80,17 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
   skipped silently. `ArenaMatch` gathers the crowd **before** suspending its fighter: a sign-up during the linger sends the
   last crowd home, and the new fighter may have been in it.
 - **Watch:** once the fight starts, each one at his spot plays a watch clip every 5–10 s. **React:** impacts between the
-  two men (`OnCombatImpact`, `ArenaCrowdRules.TryEventOf`: player hit, fighter hit, kick, parry; a plain block and any
+  two men (`OnCombatImpact`, `CrowdRules.TryEventOf`: player hit, fighter hit, kick, parry; a plain block and any
   third man are ignored) and the start, win, loss and forfeit. Per event: `barkChance` then `speakers` of the men at their
   spots say a line (`EntityBrain.Bark`, through `NpcVoicePlayer`, 3 at most at once), each rolls `clipChance` for one of the
   event's clips after a random delay (≤ 0.5 s). Hits share a 4 s cooldown; start and endings ignore it.
 - **Disperse:** an ending lingers 8 s (the win / loss / forfeit cheers), then `NpcRoutine.Resume` on every taken man;
   `Release` (a fight that never started, a dead fighter), `OnDisable` and a region unload resume at once. A new sign-up first
   sends any earlier crowd home.
-- **No spectator joins:** they are kept out by the solo brawl like everyone (`Scripts/AI/RELATIONS.md`); a spectator who
+- **No spectator joins:** they are kept out by the solo brawl like everyone (`Scripts/AI/RELATIONS.md`) and marked spectating
+  (spec-camp-brawl-response); the brawl crowd ignores solo fights and suspended routines. A brawl spectator signed up as
+  the next fighter (during the linger) is the match's: its `Suspend` replaces the crowd's hold and the crowd lets him go
+  without resuming him. A spectator who
   starts fighting the player leaves the crowd's reactions (not in a free routine) and his routine resumes at the end.
 - Clips are `Crowd_<clip>` UpperBody states (`Art/Characters/Humanoids/CLAUDE.md` → *Crowd clips*); lines are
   `Data/Arena/Barks/Barks_Crowd_<Event>` (men only, unvoiced: subtitles; `VoiceLineCatalog` counts them as each spectator's own

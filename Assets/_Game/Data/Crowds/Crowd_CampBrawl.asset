@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b6a9b459a55e4c4583df856acaa1786, type: 3}
+  m_Name: Crowd_CampBrawl
+  m_EditorClassIdentifier: Game::Game.World.CrowdSO
+  spectators: []
+  reactions:
+  - trigger: 0
+    barks: {fileID: 11400000, guid: c2a197b5f48143f59e6925a2cde4bcbd, type: 2}
+    barkChance: 1
+    speakers: 2
+    ignoresCooldown: 1
+    priority: 1
+    clips:
+    - {fileID: -203655887218126122, guid: c89df228a11700944aa4409cb09ce53f, type: 3}
+    - {fileID: -203655887218126122, guid: 88ebcbaa52a58714e999744ea9407e48, type: 3}
+    - {fileID: -203655887218126122, guid: 9bfc0605d20d3d945913bec874ed4afe, type: 3}
+    clipChance: 0.7
+  - trigger: 1
+    barks: {fileID: 11400000, guid: fc154fee40a34fe1a0a04320197fd9e0, type: 2}
+    barkChance: 0.35
+    speakers: 1
+    ignoresCooldown: 0
+    priority: 0
+    clips:
+    - {fileID: -203655887218126122, guid: 88ebcbaa52a58714e999744ea9407e48, type: 3}
+    - {fileID: -203655887218126122, guid: 239a47b38c107134e9b87b1e95e3137c, type: 3}
+    clipChance: 0.3
+  - trigger: 2
+    barks: {fileID: 11400000, guid: 7ebdfb70134445cc93316c419429b0f2, type: 2}
+    barkChance: 0.35
+    speakers: 1
+    ignoresCooldown: 0
+    priority: 0
+    clips:
+    - {fileID: -203655887218126122, guid: 88ebcbaa52a58714e999744ea9407e48, type: 3}
+    - {fileID: -203655887218126122, guid: 239a47b38c107134e9b87b1e95e3137c, type: 3}
+    clipChance: 0.3
+  - trigger: 3
+    barks: {fileID: 11400000, guid: b4abc27c4f77416789203110e64b14b5, type: 2}
+    barkChance: 0.8
+    speakers: 1
+    ignoresCooldown: 0
+    priority: 0
+    clips:
+    - {fileID: -203655887218126122, guid: c89df228a11700944aa4409cb09ce53f, type: 3}
+    - {fileID: -203655887218126122, guid: 88ebcbaa52a58714e999744ea9407e48, type: 3}
+    - {fileID: -203655887218126122, guid: 9bfc0605d20d3d945913bec874ed4afe, type: 3}
+    clipChance: 0.6
+  - trigger: 4
+    barks: {fileID: 11400000, guid: a58cb66024c746e185415d078c33cbda, type: 2}
+    barkChance: 0.6
+    speakers: 1
+    ignoresCooldown: 0
+    priority: 0
+    clips:
+    - {fileID: -203655887218126122, guid: 239a47b38c107134e9b87b1e95e3137c, type: 3}
+    clipChance: 0.4
+  - trigger: 5
+    barks: {fileID: 11400000, guid: c41b5f5ed5664e75a21a8a9573269ac8, type: 2}
+    barkChance: 1
+    speakers: 3
+    ignoresCooldown: 1
+    priority: 2
+    clips:
+    - {fileID: -203655887218126122, guid: c89df228a11700944aa4409cb09ce53f, type: 3}
+    - {fileID: -203655887218126122, guid: 88ebcbaa52a58714e999744ea9407e48, type: 3}
+    - {fileID: -203655887218126122, guid: 9bfc0605d20d3d945913bec874ed4afe, type: 3}
+    clipChance: 1
+  - trigger: 6
+    barks: {fileID: 11400000, guid: 34b97b999df7417ca677530984570d91, type: 2}
+    barkChance: 1
+    speakers: 3
+    ignoresCooldown: 1
+    priority: 2
+    clips:
+    - {fileID: -203655887218126122, guid: c89df228a11700944aa4409cb09ce53f, type: 3}
+    - {fileID: -203655887218126122, guid: b7da8d8c282618641aca5cf3577aa6d5, type: 3}
+    clipChance: 1
+  watchClips:
+  - {fileID: -203655887218126122, guid: 239a47b38c107134e9b87b1e95e3137c, type: 3}
+  - {fileID: -203655887218126122, guid: a2d8265d1fa4b3e4f865d26d4bd8f6ab, type: 3}
+  - {fileID: -203655887218126122, guid: 4efd67496e567884ab81cf6521c59d82, type: 3}
+  watchInterval: {x: 5, y: 10}
+  barkCooldown: 4
+  barkDuration: 0
+  maxReactionDelay: 0.5
+  clipBlendTime: 0.3
+  lingerSeconds: 8
+  arrivalRadius: 1.2
+  pickRadius: 15
+  maxSpectators: 6
+  ringRadius: 4.5
+  respotDistance: 2

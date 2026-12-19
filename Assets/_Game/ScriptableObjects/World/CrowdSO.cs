@@ -5,27 +5,31 @@ using UnityEngine;
 
 namespace Game.World
 {
-    /// <summary>A moment of an arena fight the crowd reacts to (spec-arena-fights-7-crowd).</summary>
-    public enum ArenaCrowdEvent
+    /// <summary>
+    /// A moment of a fight a crowd reacts to (spec-arena-fights-7-crowd, spec-camp-brawl-response). "Fighter" = the
+    /// player's opponent (the arena's man, or anyone brawling the player). Values are serialized: append only.
+    /// </summary>
+    public enum CrowdEvent
     {
-        Start,       // the fight starts
-        PlayerHit,   // the player lands a punch on the fighter
-        FighterHit,  // the fighter lands a punch on the player
-        Kick,        // either man kicks the other (landed or through a guard)
-        Parry,       // either man perfect-blocks the other
-        Win,         // the fighter is knocked out
+        Start,       // the fight starts (a brawl crowd: the first spectator reaches his spot)
+        PlayerHit,   // the player lands a punch on a fighter
+        FighterHit,  // a fighter lands a punch on the player
+        Kick,        // either side kicks the other (landed or through a guard)
+        Parry,       // either side perfect-blocks the other
+        Win,         // a fighter is knocked out
         Loss,        // the player is knocked out
-        Forfeit,     // the player leaves the ring, draws a weapon or puts gear on
+        Forfeit,     // arena only: the player leaves the ring, draws a weapon or puts gear on
     }
 
     /// <summary>
-    /// Who watches the arena's fights and how they react (spec-arena-fights-7-crowd). Read by the scene's
-    /// <see cref="ArenaCrowd"/>, whose spots follow <see cref="spectators"/> in order. A spectator who is the fight's own
-    /// fighter is skipped. Clips are UpperBody states <c>Crowd_&lt;clip&gt;</c> built by <c>Tools/Characters/Build Crowd
-    /// Clips</c> from <c>Art/Characters/Humanoids/Animations/Crowd/</c>. Nothing about a spectator lives in code.
+    /// Who watches a fight and how they react (spec-arena-fights-7-crowd; generalized by spec-camp-brawl-response). Read by
+    /// <see cref="ArenaCrowd"/> (a fixed <see cref="spectators"/> list whose scene spots follow it in order) and by
+    /// <see cref="BrawlCrowd"/> (no list: spectators picked around any player brawl, the "Brawl crowd" settings). Clips
+    /// are UpperBody states <c>Crowd_&lt;clip&gt;</c> built by <c>Tools/Characters/Build Crowd Clips</c> from
+    /// <c>Art/Characters/Humanoids/Animations/Crowd/</c>. Nothing about a spectator lives in code.
     /// </summary>
-    [CreateAssetMenu(menuName = "Game/World/Arena Crowd", fileName = "ArenaCrowd_")]
-    public class ArenaCrowdSO : ScriptableObject
+    [CreateAssetMenu(menuName = "Game/World/Crowd", fileName = "Crowd_")]
+    public class CrowdSO : ScriptableObject
     {
         /// <summary>Animator state of a crowd clip: this prefix + its clip's name (UpperBody layer).</summary>
         public const string STATE_PREFIX = "Crowd_";
@@ -33,7 +37,7 @@ namespace Game.World
         [Serializable]
         public class Reaction
         {
-            public ArenaCrowdEvent trigger;
+            public CrowdEvent trigger;
             [Tooltip("Lines said on this event. Empty = no line.")]
             public BarkSetSO barks;
             [Tooltip("Chance that anyone says a line (after the cooldown).")]
@@ -50,7 +54,8 @@ namespace Game.World
             [Range(0f, 1f)] public float clipChance = 1f;
         }
 
-        [Tooltip("Who watches, in the order of the scene's spots. The current fight's fighter is skipped.")]
+        [Tooltip("Fixed crowd (the arena): who watches, in the order of the scene's spots; the fight's own fighter is " +
+                 "skipped. Empty for a brawl crowd, which picks its spectators around the fight.")]
         public NPCEntity[] spectators = Array.Empty<NPCEntity>();
 
         [Tooltip("One entry per event at most. An event without one passes silently.")]
@@ -76,24 +81,38 @@ namespace Game.World
         [Tooltip("Flat distance (m) under which a spectator stands at his spot and may react.")]
         [Min(0.1f)] public float arrivalRadius = 1.2f;
 
+        [Header("Brawl crowd (spectators picked around the fight)")]
+        [Tooltip("Free NPCs within this distance (m) of the player gather to watch his brawl.")]
+        [Min(1f)] public float pickRadius = 15f;
+        [Tooltip("Most spectators at once.")]
+        [Min(1)] public int maxSpectators = 6;
+        [Tooltip("Distance (m) of the spectators' spots from the ring's centre.")]
+        [Min(1f)] public float ringRadius = 4.5f;
+        [Tooltip("The ring follows the player once he is this far (m) from its centre.")]
+        [Min(0.5f)] public float respotDistance = 2f;
+
         /// <summary>The reaction to <paramref name="trigger"/>, or null.</summary>
-        public Reaction Find(ArenaCrowdEvent trigger) =>
+        public Reaction Find(CrowdEvent trigger) =>
             reactions != null ? Array.Find(reactions, r => r != null && r.trigger == trigger) : null;
 
         public static int StateHash(AnimationClip clip) =>
             clip != null ? Animator.StringToHash(STATE_PREFIX + clip.name) : 0;
 
-        /// <summary>Why this crowd can't run, or null when it is complete.</summary>
-        public string Problem()
+        /// <summary>
+        /// Why this crowd can't run, or null when it is complete. <paramref name="needsSpectators"/>: a fixed crowd (the
+        /// arena) must list at least one spectator.
+        /// </summary>
+        public string Problem(bool needsSpectators)
         {
-            if (spectators == null || spectators.Length == 0) return "has no spectator";
-            for (int i = 0; i < spectators.Length; i++)
-            {
-                if (spectators[i] == null) return $"has an empty spectator slot ({i})";
-                if (Array.IndexOf(spectators, spectators[i]) != i) return $"lists {spectators[i].name} twice";
-            }
+            if (needsSpectators && (spectators == null || spectators.Length == 0)) return "has no spectator";
+            if (spectators != null)
+                for (int i = 0; i < spectators.Length; i++)
+                {
+                    if (spectators[i] == null) return $"has an empty spectator slot ({i})";
+                    if (Array.IndexOf(spectators, spectators[i]) != i) return $"lists {spectators[i].name} twice";
+                }
             if (reactions != null)
-                foreach (ArenaCrowdEvent e in (ArenaCrowdEvent[])Enum.GetValues(typeof(ArenaCrowdEvent)))
+                foreach (CrowdEvent e in (CrowdEvent[])Enum.GetValues(typeof(CrowdEvent)))
                     if (Array.FindAll(reactions, r => r != null && r.trigger == e).Length > 1) return $"has two reactions to {e}";
             if (watchInterval.x <= 0f || watchInterval.y < watchInterval.x) return "has a watch interval that isn't 0 < min ≤ max";
             return null;

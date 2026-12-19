@@ -55,7 +55,9 @@
   `label` (no effect on the routine) is what gates match by name (`WorldFactTrigger` `InRoutineBlock`).
 - **Story sequences own NPCs through `Suspend()` / `Resume(snap)`** (e.g. `Game.World.ArrivalSequence`): while
   `IsSuspended` no block is sent, so the sequence's own `SetRoutineTarget` calls stick; `Resume` re-sends the current
-  block at once (snap = warp). Always resume what you suspend (also from `OnDisable`).
+  block at once (snap = warp). Always resume what you suspend (also from `OnDisable`). `Suspend(holder)` records an owner
+  (`Holder`, `IsHeldBy`); a later `Suspend` or any `Resume` replaces it. A crowd suspends with itself as holder and lets a
+  man go without resuming him once someone else holds or resumed his routine (`Scripts/World/Crowd/CLAUDE.md`).
 - A stored routine request is re-applied in `EntityBrain.OnEnable` (respawn).
 - **Night torch** (spec-npc-night-torch): `_torchAtNight` + `_dayNight` (`DayNightConfig`; null = 6 / 22). Every poll (and on
   time skip) → `NpcArmament.SetTorchWanted(NpcTorchRules.WantsTorch(...))`: night = outside sunrise → sunset, not asleep
