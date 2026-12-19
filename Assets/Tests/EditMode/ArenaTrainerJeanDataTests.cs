@@ -109,7 +109,8 @@ namespace Tests.EditMode
         public void Jean_OwnsEveryMemory_AndHasAKilledFact()
         {
             var npc = Load<NPCEntity>(JEAN + "NPC_Jean.asset");
-            CollectionAssert.AreEquivalent(new[] { "Mem_Jean_Greeting", "Mem_Jean_Respect", "Mem_Jean_Train", "Mem_Jean_Fight", "Mem_Jean_NotReady" },
+            CollectionAssert.AreEquivalent(new[] { "Mem_Jean_Greeting", "Mem_Jean_Respect", "Mem_Jean_Train", "Mem_Jean_Fight", "Mem_Jean_NotReady",
+                    "Mem_Jean_Champion" },
                 npc.memories.Select(m => m.name).ToArray());
             Assert.AreEqual("KilledFact_Jean", new SerializedObject(npc).FindProperty("_killedFact").objectReferenceValue?.name);
         }

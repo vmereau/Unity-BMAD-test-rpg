@@ -87,6 +87,13 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
   lines, so recording one man's voice includes them).
 - Kicks carry `CombatImpactFlags.Kick` (player and NPC), a light hit for hit-stop (`CombatImpact.HeavyFlags`).
 
+## Champion lines (spec-arena-fights-8-champion-lines)
+
+- Once `WorldFact_Arena_Won_Cassius` is set, Hobb, Aldric (after his intro) and Jean (after his Respect topic) each have a one-shot `Champion` topic
+  (`Mem_<Folder>_Champion`, closed by `DialogueFact_<Folder>_Champion`). Nothing else changes. Data only; another speaker is
+  a memory and a topic, checked by `ArenaChampionLinesTests` (at least three). A Cassius killed before he was beaten makes no champion: no lines (one
+  killed after the knockout still lost, and the lines stay). They don't say when it happened, so they hold on any later day.
+
 ## Rules
 
 - **The ring limit is a rule, never a collider** (no invisible walls): `ArenaRules.IsOutOfRing`. StartingTown: radius 7,

@@ -65,5 +65,6 @@ for a way back to his wife in the Kingdom.
 | Scene | StartingTown `NPCs/Workers/Jean`; routine 06–23 Stand `Spot_Jean_Bench` (fighters' bench), 23–06 Stand `Spot_Jean_Night` (beside the pit, no bed — user, 2026-12-18) |
 | Teaching | `Teachings/Train/` — Kick 50 g, Fistfighting Beginner 50 g, Expert 120 g, +1 / +5 Strength (default curve, cap 40); opens on `Data/Arena/WorldFact_Arena_FirstWin` (any arena win, spec-arena-fights-6-full-ladder) once the one-shot Respect topic is heard (`DialogueFact_Jean_Respect`, spec-arena-fights-5-trainer) |
 | Arena | Rung 3: `Data/Arena/ArenaFight_Jean`, fee 30, purse 80, quest `ArenaJean` (150 XP); his fight / not-ready topics read `WorldFact_Arena_SignedUp_Jean` |
+| Champion | `Dialogues/Champion/` (`Mem_Jean_Champion`): one-shot line about the new champion, unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius` + `DialogueFact_Jean_Respect` (so his first-win line never comes after it), gone once heard (`DialogueFact_Jean_Champion`; spec-arena-fights-8-champion-lines) |
 | Head | Borrows `HeadAppearance_BlacksmithTalking` (the Blacksmith wears it at the forge) until a face of his own |
 | Voice | Pool voice `Voice_Male1_Wyatt`, temporary |

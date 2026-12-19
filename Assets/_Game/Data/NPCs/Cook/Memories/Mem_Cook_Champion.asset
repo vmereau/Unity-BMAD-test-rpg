@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_Cook_Champion
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
+  - {fileID: 11400000, guid: 4d63eb34f1729474c9af5431834debca, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 32a948b8fe4e4b84bbcb2404a90fcb75, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 6573fd6f5408c984482e9e4fa1d651a2, type: 2}

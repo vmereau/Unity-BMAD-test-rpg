@@ -120,3 +120,5 @@ On a new game, the player goes to the pit at dusk, pays the organiser, is turned
   trainer Jean opens on any arena win.
 - **Payout (user, 2026-12-18):** the purse (fee + bonus) is paid by the organiser after the win, through a one-shot
   topic and a player reward, not by the fight itself.
+- **Champion lines (user, 2026-12-19, story 8):** Old Hobb, Aldric and Jean each get a one-shot topic about the new
+  champion, unlocked by Cassius's won fact (not his death). Text only, no recording for now.

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_TentMate_Champion
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Word got round the tents before you did. Well, the Kingpin's lot know your face now, so keep your purse on you and your back to a wall for a while. And after a beating like that a man wants hot food and a full night's sleep, not the drinks they'll all want to buy you.
+  nextNode: {fileID: 0}
+  _voiced: 1
+  _delivery: 0
+  _mood: 6
+  _id: a8a98b136a43ea24d86b6538a179a0a3
