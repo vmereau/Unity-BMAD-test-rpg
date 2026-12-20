@@ -38,6 +38,7 @@
 | `Build Cookhouse Prefab`, `Place Area 1 Canteen` | `CookhouseBuilder` | `Prefabs/World/Cookhouse/Cookhouse.prefab` from the cookhouse model and its parts file, then the canteen in the scene: levelled ground, the instance, `Canteen/Dressing`, moved gameplay objects, `RestrictedAreas/RA_CookhouseStore` (pipeline: that folder's `CLAUDE.md`); capture the sculpt and rebake afterwards |
 | `Build East Court Prefab`, `Place Area 1 East Court` | `EastCourtBuilder` | `Prefabs/World/EastCourt/EastCourt.prefab` from the east court model and its parts file, then the court in the hand-owned `TentCamp/PlayersZone`: ten graybox huts, a tarp and a fire removed, two `Camp/WallRun` logs removed for the gateway, the instance, its goods and floor beds, the door of `worker-hut-13` (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
+| `Build Warren Prefab`, `Place Area 1 Warren` | `WarrenBuilder` | `Prefabs/World/Warren/Warren.prefab` from the Warren model and its parts file, then the quarter in the hand-owned `TentCamp`: 23 graybox huts, hovels, tarps and the old latrine removed, the instance as `TentCamp/Warren`, its goods and floor beds (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
 | `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
@@ -303,7 +304,9 @@ cell, recipes, anchors, areas; the file's `_about` explains each).
   the lean-to, goods) with a recipe of pieces round their footprint; a missing one warns and is skipped. The
   footprint is the object's bounds: an anchor piece that also holds seats or benches throws its ring onto their
   colliders, where every piece is rejected (no ash at the Stoneworks basket). Make the seats pieces of their own, or
-  give the anchor a `footprint` and `underCover`. **Areas** are
+  give the anchor a `footprint` and `underCover`. A `fire` ring with a square box collider needs a `footprint` past
+  the box's corner (1.15 for a 1.3 m box): at 0.6 the Warren's fire kept 4 pieces of 23. Read the anchor's count in
+  the scene after a scatter. **Areas** are
   discs with fixed counts (broken stretch, gateway, gate path, the shelf strip). Anchor and area pieces only need to
   be inside the zones' outer window: the broken stretch lies in the gap between the two zones.
 - **Kept off:** covered ground (a solid collider 0.3–2.5 m overhead: shorter than the painter's 9 m, so the warehouse
@@ -370,7 +373,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (220, raised from 200 for the Stoneworks) in all, 219 used: a new route or puddle needs a higher cap.
+  `MAX_DECALS` (240, raised from 200 for the Stoneworks and the Warren) in all, 239 used: a new route or puddle needs a higher cap.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -397,7 +400,8 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
 - **Captures** (`CampGroundCapture`, and any `Camera.Render` capture from `execute_code`: set
   `ShaderUtil.allowAsyncCompilation = false` round it and render twice) turn off async shader compilation while they render: a variant not compiled yet
   is skipped by `Camera.Render` (objects vanish, their shadows stay). The first capture after a change can take a
-  minute or more, and the MCP connection may drop meanwhile; the files still arrive.
+  minute or more, and the MCP connection may drop meanwhile; the files still arrive. The first shot of a
+  `CampGroundCapture.Capture` call can miss objects created in the same editor call: put a throwaway shot first.
 
 ### Hand-painted camp ground
 
@@ -700,6 +704,11 @@ These author hand-owned geometry once; they are not part of the run order.
   moved by hand stay as they are; goods and beds are rebuilt. Never saves, never bakes. Contract:
   `Prefabs/World/EastCourt/CLAUDE.md`.
 
+- **`Tools/World/Place Area 1 Warren`** (`WarrenBuilder.Place`) edits the hand-owned `TentCamp` (`PlayersZone`,
+  `WretchesCorner`) and removes `Area1_Blockout/Latrine (1)` by design, so it uses `GameObject.Find`. Rerunnable: an
+  existing `Warren` root and pieces moved by hand stay; goods and beds are rebuilt. It changes no terrain, never
+  saves, never bakes. Contract: `Prefabs/World/Warren/CLAUDE.md`.
+
 - **`Tools/World/Place Area 1 Wretches Shelves`** (`WretchesShelvesBuilder.Place`) edits the hand-owned
   `TentCamp/WretchesCorner`, `PlayersZone` and `Environment/Rocks` by design, so it uses `GameObject.Find`.
   Rerunnable: an existing `Shelves` root and pieces moved by hand stay; goods and beds are rebuilt; the two huts are
@@ -722,9 +731,9 @@ These author hand-owned geometry once; they are not part of the run order.
   Measure the ramp on the terrain, not in the plan: samples lie
   about 1 m apart, and a plan of 24° came out at 37° where the shelf cut into the ramp. Tests: `EastShoreRulesTests`.
 - **A new stony zone takes clutter from the rest of the camp**: stones and pebbles already sit at their caps, so each
-  new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,040 of the 1,050
-  `CampClutterRules.MAX_TOTAL` allows (raised from 899 / 900 for the Stoneworks, on the user's word; 1,026 pieces
-  placed): run a trial scatter, set each cap just above what it used, and compare the pieces before and after by id
+  new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,076 of the 1,130
+  `CampClutterRules.MAX_TOTAL` allows (raised from 899 / 900 for the Stoneworks and the Warren, on the user's word;
+  1,052 pieces placed): run a trial scatter, set each cap just above what it used, and compare the pieces before and after by id
   to prove no other site lost one. `CampClutterRulesTests.Parse_RefusesBrokenData` holds a total over the guard. Beside big rocks it also gets wall-foot straw and grass (a rock's collider
   counts as a wall): delete those and capture. Rock-layer paint left from an old cliff stays through a repaint
   (`CampGroundRules.Weights` keeps it): paint it over, then capture.

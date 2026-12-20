@@ -207,6 +207,7 @@ Small high places that show who has rank. They already exist; keep their views c
 | O4 | Mafia viewing decks | the gang's bettors | the fight pit |
 | O7 | Stele point (120.5, 10.2), top 3.4, outside the camp | whoever walks out along the stream | the stone row, the lake, the camp's lake side, the ruins ridge |
 | O8 | Lake path lookout (70.2, 18.2) | the gang's watchman | the lake, the stele row, the gang house, the docks |
+| O9 | Warren lookout (−42.3, 27.4), deck y 4.3 (built: `WARREN_CONCEPTS.md`) | the gangs' own watch | the arrival gate, the lane to the square, the Wretches' Shelves, the flags |
 
 ---
 

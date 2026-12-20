@@ -1,0 +1,5217 @@
+{
+ "version": 1,
+ "centre": [
+  -38.0,
+  19.0
+ ],
+ "groundWorldY": 0.5,
+ "triangles": {
+  "BankRow_Frame": 3798,
+  "BankRow_Walls": 5564,
+  "BankRow_Deck": 1152,
+  "BankRow_Sacks": 216,
+  "BankRow_Roof": 2556,
+  "BankRow_Furniture": 468,
+  "BankRow_Blankets": 288,
+  "BankRow_Rail": 626,
+  "BankRow_Stair": 132,
+  "Lookout_Frame": 744,
+  "Lookout_Furniture": 68,
+  "Lookout_Deck": 204,
+  "Lookout_Rail": 782,
+  "Lookout_Stair": 72,
+  "LoftHouse_Frame": 1692,
+  "LoftHouse_Walls": 3048,
+  "LoftHouse_Furniture": 816,
+  "LoftHouse_Sacks": 144,
+  "LoftHouse_Deck": 576,
+  "LoftHouse_Roof": 1216,
+  "LoftHouse_Blankets": 192,
+  "Bridge_West_Frame": 264,
+  "Bridge_West_Deck": 96,
+  "Bridge_West_Rail": 244,
+  "Bridge_West_Yard": 208,
+  "Bridge_East_Frame": 220,
+  "Bridge_East_Deck": 96,
+  "Bridge_East_Rail": 168,
+  "StiltHut_Frame": 2522,
+  "StiltHut_Deck": 648,
+  "StiltHut_Walls": 1992,
+  "StiltHut_Roof": 1252,
+  "StiltHut_Furniture": 384,
+  "StiltHut_Blankets": 192,
+  "StiltHut_Sacks": 72,
+  "StiltHut_Rail": 702,
+  "StiltHut_Stair": 132,
+  "Den_Frame": 832,
+  "Den_Walls": 840,
+  "Den_Roof": 784,
+  "Den_Furniture": 1876,
+  "Den_Sacks": 72,
+  "SleepingShed_Frame": 1032,
+  "SleepingShed_Walls": 816,
+  "SleepingShed_Roof": 832,
+  "SleepingShed_Sacks": 36,
+  "CourtFire_Yard": 256,
+  "Seat_A_Yard": 68,
+  "Seat_B_Yard": 68,
+  "StrawHeap_Straw": 128,
+  "LeanTo_Frame": 488,
+  "LeanTo_Cloth": 120,
+  "LeanTo_Sacks": 36,
+  "LatrineCorner_Yard": 158,
+  "LatrineCorner_Walls": 1132
+ },
+ "total": 43120,
+ "pieces": [
+  {
+   "name": "BankRow",
+   "position": [
+    -6.7981,
+    0.0,
+    2.0006
+   ],
+   "yaw": 17.14,
+   "walk": [
+    {
+     "name": "Deck_Walk",
+     "centre": [
+      0.0,
+      2.5,
+      0.0
+     ],
+     "size": [
+      4.2,
+      0.2,
+      10.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "LogStair_Walk",
+     "centre": [
+      1.35,
+      1.25,
+      -7.235
+     ],
+     "size": [
+      1.3,
+      0.1,
+      4.4164
+     ],
+     "euler": [
+      -36.066,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Inner_0",
+     "centre": [
+      0.6,
+      1.225,
+      -5.35
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_0",
+     "centre": [
+      2.0,
+      1.225,
+      -5.35
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Inner_1",
+     "centre": [
+      0.6,
+      1.225,
+      -2.1
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_1",
+     "centre": [
+      2.0,
+      1.225,
+      -2.1
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Inner_2",
+     "centre": [
+      0.6,
+      1.225,
+      1.05
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_2",
+     "centre": [
+      2.0,
+      1.225,
+      1.05
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Inner_3",
+     "centre": [
+      0.6,
+      1.225,
+      4.15
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_3",
+     "centre": [
+      2.0,
+      1.225,
+      4.15
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Inner_4",
+     "centre": [
+      0.6,
+      1.225,
+      5.35
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_4",
+     "centre": [
+      2.0,
+      1.225,
+      5.35
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bays_Back",
+     "centre": [
+      -1.835,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.23,
+      2.4,
+      10.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Screen_0",
+     "centre": [
+      -0.625,
+      0.85,
+      -2.1
+     ],
+     "size": [
+      2.15,
+      1.7,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Screen_1",
+     "centre": [
+      -0.625,
+      0.85,
+      1.05
+     ],
+     "size": [
+      2.15,
+      1.7,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Wall_West",
+     "centre": [
+      -1.9,
+      3.8,
+      -3.65
+     ],
+     "size": [
+      0.2,
+      2.6,
+      2.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Wall_East",
+     "centre": [
+      0.5,
+      3.8,
+      -4.6
+     ],
+     "size": [
+      0.2,
+      2.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Wall_East_Header",
+     "centre": [
+      0.5,
+      4.92,
+      -3.65
+     ],
+     "size": [
+      0.2,
+      0.36,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Wall_East_2",
+     "centre": [
+      0.5,
+      3.8,
+      -2.7
+     ],
+     "size": [
+      0.2,
+      2.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Wall_South",
+     "centre": [
+      -0.7,
+      3.8,
+      -4.95
+     ],
+     "size": [
+      2.6,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Wall_South_Gable",
+     "centre": [
+      -0.7,
+      5.2329,
+      -4.95
+     ],
+     "size": [
+      1.0,
+      0.2659,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Wall_North",
+     "centre": [
+      -0.7,
+      3.8,
+      -2.35
+     ],
+     "size": [
+      2.6,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Wall_North_Gable",
+     "centre": [
+      -0.7,
+      5.2329,
+      -2.35
+     ],
+     "size": [
+      1.0,
+      0.2659,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut1_Roof_A",
+     "centre": [
+      -1.35,
+      5.4756,
+      -3.65
+     ],
+     "size": [
+      1.6989,
+      0.16,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      28.0
+     ]
+    },
+    {
+     "name": "Hut1_Roof_B",
+     "centre": [
+      -0.05,
+      5.4756,
+      -3.65
+     ],
+     "size": [
+      1.6989,
+      0.16,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -28.0
+     ]
+    },
+    {
+     "name": "Hut1_Pallet",
+     "centre": [
+      -1.375,
+      2.73,
+      -3.9
+     ],
+     "size": [
+      0.8,
+      0.26,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Wall_West",
+     "centre": [
+      -1.9,
+      3.8,
+      -0.55
+     ],
+     "size": [
+      0.2,
+      2.6,
+      2.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Wall_East",
+     "centre": [
+      0.5,
+      3.8,
+      -1.5
+     ],
+     "size": [
+      0.2,
+      2.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Wall_East_Header",
+     "centre": [
+      0.5,
+      4.92,
+      -0.55
+     ],
+     "size": [
+      0.2,
+      0.36,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Wall_East_2",
+     "centre": [
+      0.5,
+      3.8,
+      0.4
+     ],
+     "size": [
+      0.2,
+      2.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Wall_South",
+     "centre": [
+      -0.7,
+      3.8,
+      -1.85
+     ],
+     "size": [
+      2.6,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Wall_South_Gable",
+     "centre": [
+      -0.7,
+      5.2329,
+      -1.85
+     ],
+     "size": [
+      1.0,
+      0.2659,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Wall_North",
+     "centre": [
+      -0.7,
+      3.8,
+      0.75
+     ],
+     "size": [
+      2.6,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Wall_North_Gable",
+     "centre": [
+      -0.7,
+      5.2329,
+      0.75
+     ],
+     "size": [
+      1.0,
+      0.2659,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut2_Roof_A",
+     "centre": [
+      -1.35,
+      5.4756,
+      -0.55
+     ],
+     "size": [
+      1.6989,
+      0.16,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      28.0
+     ]
+    },
+    {
+     "name": "Hut2_Roof_B",
+     "centre": [
+      -0.05,
+      5.4756,
+      -0.55
+     ],
+     "size": [
+      1.6989,
+      0.16,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -28.0
+     ]
+    },
+    {
+     "name": "Hut2_Pallet",
+     "centre": [
+      -1.375,
+      2.73,
+      -0.3
+     ],
+     "size": [
+      0.8,
+      0.26,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Wall_West",
+     "centre": [
+      -1.9,
+      3.8,
+      2.65
+     ],
+     "size": [
+      0.2,
+      2.6,
+      2.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Wall_East",
+     "centre": [
+      0.5,
+      3.8,
+      1.7
+     ],
+     "size": [
+      0.2,
+      2.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Wall_East_Header",
+     "centre": [
+      0.5,
+      4.92,
+      2.65
+     ],
+     "size": [
+      0.2,
+      0.36,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Wall_East_2",
+     "centre": [
+      0.5,
+      3.8,
+      3.6
+     ],
+     "size": [
+      0.2,
+      2.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Wall_South",
+     "centre": [
+      -0.7,
+      3.8,
+      1.35
+     ],
+     "size": [
+      2.6,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Wall_South_Gable",
+     "centre": [
+      -0.7,
+      5.2329,
+      1.35
+     ],
+     "size": [
+      1.0,
+      0.2659,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Wall_North",
+     "centre": [
+      -0.7,
+      3.8,
+      3.95
+     ],
+     "size": [
+      2.6,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Wall_North_Gable",
+     "centre": [
+      -0.7,
+      5.2329,
+      3.95
+     ],
+     "size": [
+      1.0,
+      0.2659,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut3_Roof_A",
+     "centre": [
+      -1.35,
+      5.4756,
+      2.65
+     ],
+     "size": [
+      1.6989,
+      0.16,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      28.0
+     ]
+    },
+    {
+     "name": "Hut3_Roof_B",
+     "centre": [
+      -0.05,
+      5.4756,
+      2.65
+     ],
+     "size": [
+      1.6989,
+      0.16,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -28.0
+     ]
+    },
+    {
+     "name": "Hut3_Pallet",
+     "centre": [
+      -1.375,
+      2.73,
+      2.4
+     ],
+     "size": [
+      0.8,
+      0.26,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Out_A",
+     "centre": [
+      2.04,
+      3.05,
+      -2.975
+     ],
+     "size": [
+      0.1,
+      1.1,
+      2.65
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Out_B",
+     "centre": [
+      2.04,
+      3.05,
+      1.475
+     ],
+     "size": [
+      0.1,
+      1.1,
+      3.35
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_South",
+     "centre": [
+      -0.675,
+      3.05,
+      -5.39
+     ],
+     "size": [
+      2.75,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_North",
+     "centre": [
+      -0.675,
+      3.05,
+      5.39
+     ],
+     "size": [
+      2.75,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Inner_0",
+     "centre": [
+      0.6,
+      1.225,
+      -5.35
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_0",
+     "centre": [
+      2.0,
+      1.225,
+      -5.35
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Inner_1",
+     "centre": [
+      0.6,
+      1.225,
+      -2.1
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_1",
+     "centre": [
+      2.0,
+      1.225,
+      -2.1
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Inner_2",
+     "centre": [
+      0.6,
+      1.225,
+      1.05
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_2",
+     "centre": [
+      2.0,
+      1.225,
+      1.05
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Inner_3",
+     "centre": [
+      0.6,
+      1.225,
+      4.15
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_3",
+     "centre": [
+      2.0,
+      1.225,
+      4.15
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Inner_4",
+     "centre": [
+      0.6,
+      1.225,
+      5.35
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Outer_4",
+     "centre": [
+      2.0,
+      1.225,
+      5.35
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Screen_0",
+     "centre": [
+      -0.625,
+      0.85,
+      -2.1
+     ],
+     "size": [
+      2.25,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Screen_1",
+     "centre": [
+      -0.625,
+      0.85,
+      1.05
+     ],
+     "size": [
+      2.25,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      -0.9,
+      0.1,
+      -3.63
+     ],
+     "euler": [
+      0.0,
+      184.4,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.1,
+      0.1,
+      -3.597
+     ],
+     "euler": [
+      0.0,
+      86.1,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    },
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      -0.9,
+      0.1,
+      -0.59
+     ],
+     "euler": [
+      0.0,
+      184.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.1,
+      0.1,
+      -0.145
+     ],
+     "euler": [
+      0.0,
+      321.5,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    },
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      -0.9,
+      0.1,
+      2.627
+     ],
+     "euler": [
+      0.0,
+      175.9,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.1,
+      0.1,
+      2.089
+     ],
+     "euler": [
+      0.0,
+      243.1,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.445,
+      2.6,
+      -3.908
+     ],
+     "euler": [
+      0.0,
+      119.1,
+      0.0
+     ],
+     "scale": 0.48,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.57,
+      2.6,
+      -1.085
+     ],
+     "euler": [
+      0.0,
+      65.2,
+      0.0
+     ],
+     "scale": 0.48,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.825,
+      2.6,
+      2.271
+     ],
+     "euler": [
+      0.0,
+      292.6,
+      0.0
+     ],
+     "scale": 0.46,
+     "solid": false
+    }
+   ],
+   "meshes": [
+    {
+     "object": "BankRow_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "BankRow_Walls",
+     "part": "Walls",
+     "nav": "walk"
+    },
+    {
+     "object": "BankRow_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "BankRow_Sacks",
+     "part": "Sacks",
+     "nav": "ignore"
+    },
+    {
+     "object": "BankRow_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "BankRow_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "BankRow_Blankets",
+     "part": "Blankets",
+     "nav": "ignore"
+    },
+    {
+     "object": "BankRow_Rail",
+     "part": "Rail",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "BankRow_Stair",
+     "part": "Stair",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "Lookout",
+   "position": [
+    -4.3019,
+    0.0,
+    8.3993
+   ],
+   "yaw": 17.14,
+   "walk": [
+    {
+     "name": "Lookout_Walk",
+     "centre": [
+      0.0,
+      3.7,
+      0.0
+     ],
+     "size": [
+      3.0,
+      0.2,
+      2.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Steps_Walk",
+     "centre": [
+      0.85,
+      3.15,
+      -2.4
+     ],
+     "size": [
+      1.3,
+      0.1,
+      2.506
+     ],
+     "euler": [
+      -28.61,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -1.35,
+      1.825,
+      -1.15
+     ],
+     "size": [
+      0.18,
+      3.65,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      -1.35,
+      1.825,
+      1.15
+     ],
+     "size": [
+      0.18,
+      3.65,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      1.0,
+      1.825,
+      -1.15
+     ],
+     "size": [
+      0.18,
+      3.65,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "centre": [
+      1.0,
+      1.825,
+      1.15
+     ],
+     "size": [
+      0.18,
+      3.65,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_North",
+     "centre": [
+      0.0,
+      4.25,
+      1.25
+     ],
+     "size": [
+      3.0,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Court",
+     "centre": [
+      1.45,
+      4.25,
+      0.0
+     ],
+     "size": [
+      0.1,
+      1.1,
+      2.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Bank",
+     "centre": [
+      -1.45,
+      4.25,
+      0.0
+     ],
+     "size": [
+      0.1,
+      1.1,
+      2.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_South",
+     "centre": [
+      -0.665,
+      4.25,
+      -1.25
+     ],
+     "size": [
+      1.67,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench",
+     "centre": [
+      -1.2,
+      4.02,
+      0.0
+     ],
+     "size": [
+      0.3,
+      0.44,
+      1.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Steps_0",
+     "centre": [
+      0.16,
+      3.8,
+      -2.125
+     ],
+     "size": [
+      0.1,
+      1.1,
+      1.8795
+     ],
+     "euler": [
+      -28.61,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Steps_1",
+     "centre": [
+      1.54,
+      3.65,
+      -2.4
+     ],
+     "size": [
+      0.1,
+      1.1,
+      2.506
+     ],
+     "euler": [
+      -28.61,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -1.35,
+      1.825,
+      -1.15
+     ],
+     "size": [
+      0.26,
+      3.65,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      -1.35,
+      1.825,
+      1.15
+     ],
+     "size": [
+      0.26,
+      3.65,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      1.0,
+      1.825,
+      -1.15
+     ],
+     "size": [
+      0.26,
+      3.65,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "centre": [
+      1.0,
+      1.825,
+      1.15
+     ],
+     "size": [
+      0.26,
+      3.65,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench",
+     "centre": [
+      -1.2,
+      4.02,
+      0.0
+     ],
+     "size": [
+      0.4,
+      1.2,
+      1.7
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Lookout_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "Lookout_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lookout_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "Lookout_Rail",
+     "part": "Rail",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lookout_Stair",
+     "part": "Stair",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "LoftHouse",
+   "position": [
+    -0.6,
+    0.0,
+    0.5
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Loft_Walk",
+     "centre": [
+      0.0,
+      2.5,
+      0.0
+     ],
+     "size": [
+      4.5,
+      0.2,
+      5.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Ground_Wall_West",
+     "centre": [
+      -2.15,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      5.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ground_Wall_East",
+     "centre": [
+      2.15,
+      1.2,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      5.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ground_Wall_South",
+     "centre": [
+      -1.375,
+      1.2,
+      -2.65
+     ],
+     "size": [
+      1.75,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ground_Wall_South_Header",
+     "centre": [
+      0.0,
+      2.32,
+      -2.65
+     ],
+     "size": [
+      1.0,
+      0.36,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ground_Wall_South_2",
+     "centre": [
+      1.375,
+      1.2,
+      -2.65
+     ],
+     "size": [
+      1.75,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ground_Wall_North",
+     "centre": [
+      0.0,
+      1.2,
+      2.65
+     ],
+     "size": [
+      4.5,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ground_Crate",
+     "centre": [
+      1.2,
+      0.225,
+      1.9
+     ],
+     "size": [
+      0.55,
+      0.45,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      12.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ground_Box",
+     "centre": [
+      -1.45,
+      0.17,
+      2.0
+     ],
+     "size": [
+      0.5,
+      0.34,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      -8.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Ground_Barrel",
+     "centre": [
+      1.55,
+      0.4,
+      -1.9
+     ],
+     "size": [
+      0.56,
+      0.8,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_West",
+     "centre": [
+      -2.15,
+      3.8,
+      -1.625
+     ],
+     "size": [
+      0.2,
+      2.6,
+      2.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_West_Header",
+     "centre": [
+      -2.15,
+      4.92,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.36,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_West_2",
+     "centre": [
+      -2.15,
+      3.8,
+      1.625
+     ],
+     "size": [
+      0.2,
+      2.6,
+      2.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_East",
+     "centre": [
+      2.15,
+      3.8,
+      -1.625
+     ],
+     "size": [
+      0.2,
+      2.6,
+      2.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_East_Header",
+     "centre": [
+      2.15,
+      4.92,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.36,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_East_2",
+     "centre": [
+      2.15,
+      3.8,
+      1.625
+     ],
+     "size": [
+      0.2,
+      2.6,
+      2.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_South",
+     "centre": [
+      0.0,
+      3.8,
+      -2.65
+     ],
+     "size": [
+      4.5,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_South_Gable",
+     "centre": [
+      0.0,
+      5.4855,
+      -2.65
+     ],
+     "size": [
+      2.9,
+      0.771,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_North",
+     "centre": [
+      0.0,
+      3.8,
+      2.65
+     ],
+     "size": [
+      4.5,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Wall_North_Gable",
+     "centre": [
+      0.0,
+      5.4855,
+      2.65
+     ],
+     "size": [
+      2.9,
+      0.771,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Roof_A",
+     "centre": [
+      -1.125,
+      5.7282,
+      0.0
+     ],
+     "size": [
+      2.7748,
+      0.16,
+      5.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      28.0
+     ]
+    },
+    {
+     "name": "Loft_Roof_B",
+     "centre": [
+      1.125,
+      5.7282,
+      0.0
+     ],
+     "size": [
+      2.7748,
+      0.16,
+      5.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -28.0
+     ]
+    },
+    {
+     "name": "Loft_Pallet_N",
+     "centre": [
+      1.625,
+      2.73,
+      1.55
+     ],
+     "size": [
+      0.8,
+      0.26,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Pallet_S",
+     "centre": [
+      -1.625,
+      2.73,
+      -1.55
+     ],
+     "size": [
+      0.8,
+      0.26,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Loft_Crate",
+     "centre": [
+      0.3,
+      2.825,
+      -2.2
+     ],
+     "size": [
+      0.5,
+      0.45,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      6.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Ground_Barrel",
+     "centre": [
+      1.55,
+      0.6,
+      -1.9
+     ],
+     "size": [
+      0.71,
+      1.2,
+      0.71
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.385,
+      0.0,
+      0.499
+     ],
+     "euler": [
+      0.0,
+      25.5,
+      0.0
+     ],
+     "scale": 0.42,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.012,
+      0.0,
+      -1.374
+     ],
+     "euler": [
+      0.0,
+      255.8,
+      0.0
+     ],
+     "scale": 0.45,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.6,
+      0.0,
+      0.756
+     ],
+     "euler": [
+      0.0,
+      329.8,
+      0.0
+     ],
+     "scale": 0.43,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.297,
+      2.6,
+      0.185
+     ],
+     "euler": [
+      0.0,
+      345.3,
+      0.0
+     ],
+     "scale": 0.48,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.508,
+      2.6,
+      -0.627
+     ],
+     "euler": [
+      0.0,
+      299.1,
+      0.0
+     ],
+     "scale": 0.42,
+     "solid": false
+    }
+   ],
+   "meshes": [
+    {
+     "object": "LoftHouse_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "LoftHouse_Walls",
+     "part": "Walls",
+     "nav": "walk"
+    },
+    {
+     "object": "LoftHouse_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "LoftHouse_Sacks",
+     "part": "Sacks",
+     "nav": "ignore"
+    },
+    {
+     "object": "LoftHouse_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "LoftHouse_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "LoftHouse_Blankets",
+     "part": "Blankets",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Bridge_West",
+   "position": [
+    -4.1,
+    0.0,
+    0.5
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Bridge_Walk",
+     "centre": [
+      0.0,
+      2.488,
+      0.0
+     ],
+     "size": [
+      2.5,
+      0.2,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Rail_N",
+     "centre": [
+      0.1972,
+      3.05,
+      0.65
+     ],
+     "size": [
+      2.0455,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_S",
+     "centre": [
+      -0.0032,
+      3.05,
+      -0.65
+     ],
+     "size": [
+      2.4464,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Pole",
+     "centre": [
+      1.01,
+      2.25,
+      1.0
+     ],
+     "size": [
+      0.24,
+      4.5,
+      0.22
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole",
+     "centre": [
+      1.01,
+      2.25,
+      1.0
+     ],
+     "size": [
+      0.34,
+      4.5,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [
+    {
+     "name": "Lantern",
+     "position": [
+      0.95,
+      4.26,
+      0.4
+     ],
+     "out": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Bridge_West_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "Bridge_West_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "Bridge_West_Rail",
+     "part": "Rail",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Bridge_West_Yard",
+     "part": "Yard",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Bridge_East",
+   "position": [
+    2.375,
+    0.0,
+    0.5
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Bridge_Walk",
+     "centre": [
+      0.0,
+      2.488,
+      0.0
+     ],
+     "size": [
+      1.45,
+      0.2,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Rail_N",
+     "centre": [
+      0.01,
+      3.05,
+      0.65
+     ],
+     "size": [
+      1.37,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_S",
+     "centre": [
+      0.01,
+      3.05,
+      -0.65
+     ],
+     "size": [
+      1.37,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Bridge_East_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "Bridge_East_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "Bridge_East_Rail",
+     "part": "Rail",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "StiltHut",
+   "position": [
+    5.6,
+    0.0,
+    0.4
+   ],
+   "yaw": 0.0,
+   "walk": [
+    {
+     "name": "Floor_Walk",
+     "centre": [
+      -0.6,
+      2.5,
+      0.0
+     ],
+     "size": [
+      4.0,
+      0.2,
+      6.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Platform_Walk",
+     "centre": [
+      -3.25,
+      2.5,
+      -3.05
+     ],
+     "size": [
+      1.3,
+      0.2,
+      2.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Stair_Walk",
+     "centre": [
+      -0.8,
+      1.25,
+      -3.7
+     ],
+     "size": [
+      4.4407,
+      0.1,
+      1.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -35.838
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -2.5,
+      1.225,
+      -2.9
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      -2.5,
+      1.225,
+      2.9
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      -1.3,
+      1.225,
+      -2.9
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "centre": [
+      -1.3,
+      1.225,
+      0.0
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_4",
+     "centre": [
+      -1.3,
+      1.225,
+      2.9
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_5",
+     "centre": [
+      1.3,
+      1.225,
+      -2.9
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_6",
+     "centre": [
+      1.3,
+      1.225,
+      0.0
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_7",
+     "centre": [
+      1.3,
+      1.225,
+      2.9
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_Platform",
+     "centre": [
+      -3.8,
+      1.225,
+      -4.2
+     ],
+     "size": [
+      0.18,
+      2.45,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_West",
+     "centre": [
+      -1.3,
+      3.8,
+      -2.7
+     ],
+     "size": [
+      0.2,
+      2.6,
+      0.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_West_Header",
+     "centre": [
+      -1.3,
+      4.92,
+      -1.8
+     ],
+     "size": [
+      0.2,
+      0.36,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_West_2",
+     "centre": [
+      -1.3,
+      3.8,
+      -0.1
+     ],
+     "size": [
+      0.2,
+      2.6,
+      2.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_West_Header_2",
+     "centre": [
+      -1.3,
+      4.92,
+      1.6
+     ],
+     "size": [
+      0.2,
+      0.36,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_West_3",
+     "centre": [
+      -1.3,
+      3.8,
+      2.6
+     ],
+     "size": [
+      0.2,
+      2.6,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_East",
+     "centre": [
+      1.3,
+      3.8,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.6,
+      6.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_South",
+     "centre": [
+      0.0,
+      3.8,
+      -3.0
+     ],
+     "size": [
+      2.8,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_South_Gable",
+     "centre": [
+      0.0,
+      5.2595,
+      -3.0
+     ],
+     "size": [
+      1.2,
+      0.319,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_North",
+     "centre": [
+      0.0,
+      3.8,
+      3.0
+     ],
+     "size": [
+      2.8,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Wall_North_Gable",
+     "centre": [
+      0.0,
+      5.2595,
+      3.0
+     ],
+     "size": [
+      1.2,
+      0.319,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Roof_A",
+     "centre": [
+      -0.7,
+      5.5022,
+      0.0
+     ],
+     "size": [
+      1.8121,
+      0.16,
+      6.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      28.0
+     ]
+    },
+    {
+     "name": "Hut_Roof_B",
+     "centre": [
+      0.7,
+      5.5022,
+      0.0
+     ],
+     "size": [
+      1.8121,
+      0.16,
+      6.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      -28.0
+     ]
+    },
+    {
+     "name": "Hut_Partition",
+     "centre": [
+      0.0,
+      3.8,
+      -0.1
+     ],
+     "size": [
+      2.8,
+      2.6,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Partition_Gable",
+     "centre": [
+      0.0,
+      5.2595,
+      -0.1
+     ],
+     "size": [
+      1.2,
+      0.319,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Pallet_0",
+     "centre": [
+      0.775,
+      2.73,
+      -1.75
+     ],
+     "size": [
+      0.8,
+      0.26,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Hut_Pallet_1",
+     "centre": [
+      0.775,
+      2.73,
+      1.55
+     ],
+     "size": [
+      0.8,
+      0.26,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate",
+     "centre": [
+      0.9,
+      0.225,
+      -0.1
+     ],
+     "size": [
+      0.5,
+      0.45,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      10.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Landing_A",
+     "centre": [
+      -2.54,
+      3.05,
+      -1.175
+     ],
+     "size": [
+      0.1,
+      1.1,
+      1.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Landing_B",
+     "centre": [
+      -2.54,
+      3.05,
+      1.92
+     ],
+     "size": [
+      0.1,
+      1.1,
+      2.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Landing_N",
+     "centre": [
+      -2.02,
+      3.05,
+      3.04
+     ],
+     "size": [
+      1.14,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Platform_W",
+     "centre": [
+      -3.84,
+      3.05,
+      -3.05
+     ],
+     "size": [
+      0.1,
+      1.1,
+      2.48
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Platform_N",
+     "centre": [
+      -3.27,
+      3.05,
+      -1.86
+     ],
+     "size": [
+      1.24,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Platform_S",
+     "centre": [
+      -3.27,
+      3.05,
+      -4.24
+     ],
+     "size": [
+      1.24,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Stair",
+     "centre": [
+      -0.8,
+      1.75,
+      -4.34
+     ],
+     "size": [
+      4.4407,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      144.162
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -2.5,
+      1.225,
+      -2.9
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      -2.5,
+      1.225,
+      2.9
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      -1.3,
+      1.225,
+      -2.9
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "centre": [
+      -1.3,
+      1.225,
+      0.0
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_4",
+     "centre": [
+      -1.3,
+      1.225,
+      2.9
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_5",
+     "centre": [
+      1.3,
+      1.225,
+      -2.9
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_6",
+     "centre": [
+      1.3,
+      1.225,
+      0.0
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_7",
+     "centre": [
+      1.3,
+      1.225,
+      2.9
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_Platform",
+     "centre": [
+      -3.8,
+      1.225,
+      -4.2
+     ],
+     "size": [
+      0.26,
+      2.45,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.119,
+      2.6,
+      -2.033
+     ],
+     "euler": [
+      0.0,
+      217.1,
+      0.0
+     ],
+     "scale": 0.47,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.3,
+      2.6,
+      1.489
+     ],
+     "euler": [
+      0.0,
+      317.1,
+      0.0
+     ],
+     "scale": 0.41,
+     "solid": false
+    },
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      0.0,
+      0.0,
+      -1.763
+     ],
+     "euler": [
+      0.0,
+      -2.9,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.211,
+      0.0,
+      -1.1
+     ],
+     "euler": [
+      0.0,
+      181.2,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    },
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      0.0,
+      0.0,
+      1.617
+     ],
+     "euler": [
+      0.0,
+      0.9,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.018,
+      0.0,
+      2.3
+     ],
+     "euler": [
+      0.0,
+      12.3,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    }
+   ],
+   "meshes": [
+    {
+     "object": "StiltHut_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "StiltHut_Deck",
+     "part": "Deck",
+     "nav": "walk"
+    },
+    {
+     "object": "StiltHut_Walls",
+     "part": "Walls",
+     "nav": "walk"
+    },
+    {
+     "object": "StiltHut_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "StiltHut_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "StiltHut_Blankets",
+     "part": "Blankets",
+     "nav": "ignore"
+    },
+    {
+     "object": "StiltHut_Sacks",
+     "part": "Sacks",
+     "nav": "ignore"
+    },
+    {
+     "object": "StiltHut_Rail",
+     "part": "Rail",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "StiltHut_Stair",
+     "part": "Stair",
+     "nav": "walk"
+    }
+   ]
+  },
+  {
+   "name": "Den",
+   "position": [
+    -2.6,
+    0.05,
+    -7.8
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -2.9,
+      1.45,
+      1.5
+     ],
+     "size": [
+      0.18,
+      2.9,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      0.0,
+      1.45,
+      1.5
+     ],
+     "size": [
+      0.18,
+      2.9,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      2.9,
+      1.45,
+      1.5
+     ],
+     "size": [
+      0.18,
+      2.9,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "End_W",
+     "centre": [
+      -2.97,
+      1.15,
+      -0.05
+     ],
+     "size": [
+      0.14,
+      2.3,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "End_E",
+     "centre": [
+      2.97,
+      1.15,
+      -0.05
+     ],
+     "size": [
+      0.14,
+      2.3,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Back",
+     "centre": [
+      0.0,
+      1.15,
+      -1.56
+     ],
+     "size": [
+      6.0,
+      2.3,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Roof",
+     "centre": [
+      0.0,
+      2.75,
+      -0.0
+     ],
+     "size": [
+      6.4,
+      0.14,
+      3.5594
+     ],
+     "euler": [
+      -11.31,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Still",
+     "centre": [
+      -2.1,
+      0.6,
+      -0.7
+     ],
+     "size": [
+      1.0,
+      1.2,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "CatchCask",
+     "centre": [
+      -1.3,
+      0.31,
+      -0.68
+     ],
+     "size": [
+      0.48,
+      0.62,
+      0.48
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_0",
+     "centre": [
+      2.3,
+      0.42,
+      -1.0
+     ],
+     "size": [
+      0.58,
+      0.84,
+      0.58
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_1",
+     "centre": [
+      1.45,
+      0.42,
+      -1.05
+     ],
+     "size": [
+      0.62,
+      0.84,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_2",
+     "centre": [
+      2.2,
+      0.42,
+      -0.1
+     ],
+     "size": [
+      0.58,
+      0.84,
+      0.58
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Table",
+     "centre": [
+      0.0,
+      0.38,
+      -0.3
+     ],
+     "size": [
+      1.6,
+      0.76,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench_S",
+     "centre": [
+      0.0,
+      0.22,
+      -0.95
+     ],
+     "size": [
+      1.5,
+      0.44,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench_N",
+     "centre": [
+      0.0,
+      0.22,
+      0.4
+     ],
+     "size": [
+      1.5,
+      0.44,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -2.9,
+      1.45,
+      1.5
+     ],
+     "size": [
+      0.26,
+      2.9,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      0.0,
+      1.45,
+      1.5
+     ],
+     "size": [
+      0.26,
+      2.9,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      2.9,
+      1.45,
+      1.5
+     ],
+     "size": [
+      0.26,
+      2.9,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Still",
+     "centre": [
+      -2.1,
+      0.6,
+      -0.7
+     ],
+     "size": [
+      1.1,
+      1.2,
+      1.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "CatchCask",
+     "centre": [
+      -1.3,
+      0.6,
+      -0.68
+     ],
+     "size": [
+      0.63,
+      1.2,
+      0.63
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_0",
+     "centre": [
+      2.3,
+      0.6,
+      -1.0
+     ],
+     "size": [
+      0.73,
+      1.2,
+      0.73
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_1",
+     "centre": [
+      1.45,
+      0.6,
+      -1.05
+     ],
+     "size": [
+      0.77,
+      1.2,
+      0.77
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_2",
+     "centre": [
+      2.2,
+      0.6,
+      -0.1
+     ],
+     "size": [
+      0.73,
+      1.2,
+      0.73
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Table",
+     "centre": [
+      0.0,
+      0.6,
+      -0.3
+     ],
+     "size": [
+      1.7,
+      1.2,
+      0.7
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench_S",
+     "centre": [
+      0.0,
+      0.6,
+      -0.95
+     ],
+     "size": [
+      1.6,
+      1.2,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Bench_N",
+     "centre": [
+      0.0,
+      0.6,
+      0.4
+     ],
+     "size": [
+      1.6,
+      1.2,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "StillFire",
+     "position": [
+      -2.1,
+      0.35,
+      -0.1499999999999999
+     ]
+    }
+   ],
+   "goods": [
+    {
+     "kit": "SM_Bowl_01",
+     "position": [
+      -0.3,
+      0.76,
+      -0.35
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "SM_Bowl_01",
+     "position": [
+      0.4,
+      0.76,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    }
+   ],
+   "meshes": [
+    {
+     "object": "Den_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "Den_Walls",
+     "part": "Walls",
+     "nav": "walk"
+    },
+    {
+     "object": "Den_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Den_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Den_Sacks",
+     "part": "Sacks",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "SleepingShed",
+   "position": [
+    3.9,
+    -0.06,
+    -8.2
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -3.4,
+      1.35,
+      1.15
+     ],
+     "size": [
+      0.18,
+      2.7,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      -1.15,
+      1.35,
+      1.15
+     ],
+     "size": [
+      0.18,
+      2.7,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      1.15,
+      1.35,
+      1.15
+     ],
+     "size": [
+      0.18,
+      2.7,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "centre": [
+      3.4,
+      1.35,
+      1.15
+     ],
+     "size": [
+      0.18,
+      2.7,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "End_W",
+     "centre": [
+      -3.47,
+      1.075,
+      -0.05
+     ],
+     "size": [
+      0.14,
+      2.15,
+      2.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "End_E",
+     "centre": [
+      3.47,
+      1.075,
+      -0.05
+     ],
+     "size": [
+      0.14,
+      2.15,
+      2.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Back",
+     "centre": [
+      0.0,
+      1.075,
+      -1.21
+     ],
+     "size": [
+      7.0,
+      2.15,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Roof",
+     "centre": [
+      0.0,
+      2.575,
+      0.0
+     ],
+     "size": [
+      7.4,
+      0.14,
+      2.8648
+     ],
+     "euler": [
+      -13.449,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -3.4,
+      1.35,
+      1.15
+     ],
+     "size": [
+      0.26,
+      2.7,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      -1.15,
+      1.35,
+      1.15
+     ],
+     "size": [
+      0.26,
+      2.7,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      1.15,
+      1.35,
+      1.15
+     ],
+     "size": [
+      0.26,
+      2.7,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "centre": [
+      3.4,
+      1.35,
+      1.15
+     ],
+     "size": [
+      0.26,
+      2.7,
+      0.26
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      -2.22,
+      0.0,
+      -0.15
+     ],
+     "euler": [
+      0.0,
+      86.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -1.3,
+      0.0,
+      0.318
+     ],
+     "euler": [
+      0.0,
+      77.9,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    },
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      0.03,
+      0.0,
+      -0.15
+     ],
+     "euler": [
+      0.0,
+      94.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.9,
+      0.0,
+      0.179
+     ],
+     "euler": [
+      0.0,
+      269.6,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    },
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      2.192,
+      0.0,
+      -0.15
+     ],
+     "euler": [
+      0.0,
+      93.5,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      3.1,
+      0.0,
+      -0.298
+     ],
+     "euler": [
+      0.0,
+      24.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    }
+   ],
+   "meshes": [
+    {
+     "object": "SleepingShed_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "SleepingShed_Walls",
+     "part": "Walls",
+     "nav": "walk"
+    },
+    {
+     "object": "SleepingShed_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "SleepingShed_Sacks",
+     "part": "Sacks",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "CourtFire",
+   "position": [
+    -2.4,
+    -0.04,
+    -3.8
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "FireRing",
+     "centre": [
+      0.0,
+      0.12,
+      0.0
+     ],
+     "size": [
+      1.3,
+      0.24,
+      1.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "FireRing",
+     "centre": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      1.5,
+      1.2,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "CourtFire",
+     "position": [
+      0.0,
+      1.1,
+      0.0
+     ]
+    }
+   ],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "CourtFire_Yard",
+     "part": "Yard",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Seat_A",
+   "position": [
+    -0.9,
+    -0.04,
+    -4.0
+   ],
+   "yaw": 97.6,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.0,
+      0.21,
+      0.0
+     ],
+     "size": [
+      1.5935,
+      0.42,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      1.7135,
+      1.2,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Seat_A_Yard",
+     "part": "Yard",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Seat_B",
+   "position": [
+    -2.9,
+    -0.04,
+    -2.6
+   ],
+   "yaw": -22.6,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.0,
+      0.21,
+      0.0
+     ],
+     "size": [
+      1.6791,
+      0.42,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      1.7991,
+      1.2,
+      0.52
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "Seat_B_Yard",
+     "part": "Yard",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "StrawHeap",
+   "position": [
+    -5.6,
+    0.05,
+    -3.3
+   ],
+   "yaw": 17.14,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Heap",
+     "centre": [
+      0.0,
+      0.2,
+      0.0
+     ],
+     "size": [
+      1.3,
+      0.4,
+      1.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Heap",
+     "centre": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      1.6,
+      1.2,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.779,
+      0.0,
+      -0.318
+     ],
+     "euler": [
+      0.0,
+      118.3,
+      0.0
+     ],
+     "scale": 0.64,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.345,
+      0.0,
+      -0.819
+     ],
+     "euler": [
+      0.0,
+      98.2,
+      0.0
+     ],
+     "scale": 0.51,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.834,
+      0.0,
+      0.283
+     ],
+     "euler": [
+      0.0,
+      358.6,
+      0.0
+     ],
+     "scale": 0.52,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.339,
+      0.0,
+      0.804
+     ],
+     "euler": [
+      0.0,
+      206.1,
+      0.0
+     ],
+     "scale": 0.63,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.696,
+      0.0,
+      0.48
+     ],
+     "euler": [
+      0.0,
+      353.5,
+      0.0
+     ],
+     "scale": 0.66,
+     "solid": false
+    }
+   ],
+   "meshes": [
+    {
+     "object": "StrawHeap_Straw",
+     "part": "Straw",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "LeanTo",
+   "position": [
+    10.8,
+    0.06,
+    4.2
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pole_0",
+     "centre": [
+      -1.2,
+      1.15,
+      1.3
+     ],
+     "size": [
+      0.12,
+      2.3,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Pole_1",
+     "centre": [
+      1.2,
+      1.15,
+      1.3
+     ],
+     "size": [
+      0.12,
+      2.3,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Pole_2",
+     "centre": [
+      -1.2,
+      0.85,
+      -1.3
+     ],
+     "size": [
+      0.12,
+      1.7,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Pole_3",
+     "centre": [
+      1.2,
+      0.85,
+      -1.3
+     ],
+     "size": [
+      0.12,
+      1.7,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pole_0",
+     "centre": [
+      -1.2,
+      1.15,
+      1.3
+     ],
+     "size": [
+      0.2,
+      2.3,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Pole_1",
+     "centre": [
+      1.2,
+      1.15,
+      1.3
+     ],
+     "size": [
+      0.2,
+      2.3,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Pole_2",
+     "centre": [
+      -1.2,
+      0.85,
+      -1.3
+     ],
+     "size": [
+      0.2,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Pole_3",
+     "centre": [
+      1.2,
+      0.85,
+      -1.3
+     ],
+     "size": [
+      0.2,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Bed_FloorPallet",
+     "position": [
+      0.1,
+      0.0,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      -5.7,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.5,
+      0.0,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      192.4,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false
+    }
+   ],
+   "meshes": [
+    {
+     "object": "LeanTo_Frame",
+     "part": "Frame",
+     "nav": "walk"
+    },
+    {
+     "object": "LeanTo_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    },
+    {
+     "object": "LeanTo_Sacks",
+     "part": "Sacks",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "LatrineCorner",
+   "position": [
+    -9.3,
+    0.1,
+    -8.7
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.05,
+      0.25,
+      -0.525
+     ],
+     "size": [
+      2.5,
+      0.5,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Screen_N",
+     "centre": [
+      -0.35,
+      0.875,
+      1.2
+     ],
+     "size": [
+      1.4,
+      1.75,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Screen_E",
+     "centre": [
+      1.25,
+      0.875,
+      0.3
+     ],
+     "size": [
+      0.12,
+      1.75,
+      1.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Seat",
+     "centre": [
+      0.05,
+      0.6,
+      -0.525
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Screen_N",
+     "centre": [
+      -0.35,
+      0.875,
+      1.2
+     ],
+     "size": [
+      1.5,
+      1.75,
+      0.22
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Screen_E",
+     "centre": [
+      1.25,
+      0.875,
+      0.3
+     ],
+     "size": [
+      0.22,
+      1.75,
+      2.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "meshes": [
+    {
+     "object": "LatrineCorner_Yard",
+     "part": "Yard",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "LatrineCorner_Walls",
+     "part": "Walls",
+     "nav": "walk"
+    }
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "piece": "BankRow",
+   "wall": "Hut1_Wall_East",
+   "from": -0.5,
+   "to": 0.5,
+   "head": 2.14
+  },
+  {
+   "piece": "BankRow",
+   "wall": "Hut2_Wall_East",
+   "from": -0.5,
+   "to": 0.5,
+   "head": 2.14
+  },
+  {
+   "piece": "BankRow",
+   "wall": "Hut3_Wall_East",
+   "from": -0.5,
+   "to": 0.5,
+   "head": 2.14
+  },
+  {
+   "piece": "LoftHouse",
+   "wall": "Ground_Wall_South",
+   "from": -0.5,
+   "to": 0.5,
+   "head": 2.14
+  },
+  {
+   "piece": "LoftHouse",
+   "wall": "Loft_Wall_West",
+   "from": -0.5,
+   "to": 0.5,
+   "head": 2.14
+  },
+  {
+   "piece": "LoftHouse",
+   "wall": "Loft_Wall_East",
+   "from": -0.5,
+   "to": 0.5,
+   "head": 2.14
+  },
+  {
+   "piece": "StiltHut",
+   "wall": "Hut_Wall_West",
+   "from": -2.3,
+   "to": -1.3,
+   "head": 2.14
+  },
+  {
+   "piece": "StiltHut",
+   "wall": "Hut_Wall_West",
+   "from": 1.1,
+   "to": 2.1,
+   "head": 2.14
+  }
+ ],
+ "beds": 9,
+ "deckWorldY": 3.1,
+ "lookoutWorldY": 4.3
+}

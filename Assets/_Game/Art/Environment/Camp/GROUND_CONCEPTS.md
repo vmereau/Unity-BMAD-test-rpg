@@ -68,6 +68,9 @@ and 5 of the build brief below still describe the first placement (ruts on the s
 pieces and 23 decals; the clutter caps rose from 899 to 1,040 and the decal cap from 200 to 220. See
 `STONEWORKS_CONCEPTS.md` → *As built*.
 
+**The Warren (2026-12-20):** two overlapping zones, eight worn lines, five wet spots, 26 clutter pieces and 20 decals;
+the clutter total cap rose from 1,050 to 1,130 and the decal cap from 220 to 240. See `WARREN_CONCEPTS.md` → *As built*.
+
 **Fight pit and lakeside (2026-12-17):** two zones, four worn lines and 16 decals; see `FIGHT_PIT_CONCEPTS.md` → *As built*.
 
 ---

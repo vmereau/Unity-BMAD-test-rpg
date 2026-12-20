@@ -20,7 +20,7 @@ namespace Game.Editor.World
         public const int VERSION = 1;
         public const int MAX_PER_CELL = 8;
         public const int MAX_PER_SOURCE = 40;
-        public const int MAX_TOTAL = 1050;
+        public const int MAX_TOTAL = 1130;
 
         public static readonly string[] KindNames = { "stone", "pebble", "rubble", "chips", "bark", "straw", "charcoal", "ash" };
 

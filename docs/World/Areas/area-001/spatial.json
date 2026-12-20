@@ -260,6 +260,14 @@
       "z": 18.2,
       "eye": 1.7,
       "status": "exists"
+    },
+    {
+      "id": "O9",
+      "name": "Warren lookout",
+      "x": -42.3,
+      "z": 27.4,
+      "eye": 6.0,
+      "status": "exists"
     }
   ],
   "targets": [

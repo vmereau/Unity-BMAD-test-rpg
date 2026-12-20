@@ -27,6 +27,7 @@
 | `World/DockGate/` | The Area 1 dock gate: generated prefab round a script-built Blender model (own `CLAUDE.md`) |
 | `World/EastCourt/` | The Area 1 east court of worker huts: generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/WretchesShelves/` | The Area 1 Wretches' Shelves (deck on the bank, hovels, perch, burrow in a terrain hole): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
+| `World/Warren/` | The Area 1 Warren (gallery with huts on the west bank, lookout, loft house, stilt hut, bridges, den, shed): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/Stoneworks/` | The Area 1 Stoneworks yard (masons' lodge, stone yard, masons' row, tally post, ox pen): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/Fishery/` | The Area 1 Company fishery and its pier: generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/FortWalls/` | The Area 1 fort walls (stone curtain wall with a wall-walk, keep, towers, gatehouse, postern bridge, stairs, breach): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |

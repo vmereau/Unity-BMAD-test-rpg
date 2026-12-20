@@ -648,6 +648,24 @@ command and limits: `Prefabs/World/EastCourt/CLAUDE.md`; look: `Art/Environment/
   `camp-ground.json`. Lines and routes are world points: move them when a doorway moves.
 - `hand-edits.json` still lists the removed huts and fire: untick those rows in the Hand Edits window.
 
+### The Warren (`spec-area-1-warren`)
+
+`TentCamp/Warren` (x −49..−25, z 9..30, behind the canteen, against the west bank and the inner palisade) replaced
+four huts of `PlayersZone`, nine hovels and nine tarps of `WretchesCorner` and the old latrine with a stacked
+quarter round one fire: a plank gallery on posts along the bank's foot with three huts on it and sleeping bays
+under it, a lookout above its north end (floor y 4.3), a two-floor loft house and a twin hut on stilts joined to
+the gallery by two plank bridges, a den with a still and an open sleeping shed against the inner palisade, a
+lean-to and a latrine corner. Nine `Bed_FloorPallet` (places to sleep, no owner); no NPC, seller, loot or restricted
+area. Pieces, place command and limits: `Prefabs/World/Warren/CLAUDE.md`; look:
+`Art/Environment/Camp/WARREN_CONCEPTS.md`.
+
+- **Ways in:** the canteen's back alley into the south lane at (−22, 14.3); the middle lane (x −30) north to the
+  arrival lane. **Ways up:** the log stair at the gallery's south end (foot (−46.2, 12.0), stepped on from the
+  east) and the plank stair to the stilt hut's landing (foot (−31.4, 15.7)).
+- Kept huts: `worker-hut-02 (6)`–`(13)`, untouched. The lookout overhangs `(13)`'s eave.
+- Ground: zones `warren` and `warren-north` and the `warren-*` lines, spots, anchors and print routes of
+  `camp-ground.json`.
+
 ### Hobb's hut and bed
 
 **Hobb owns his hut (`spec-hobb-hut-ownership`):**

@@ -2915,3 +2915,21 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **No one lives in the masons' row**: five free beds, no owner, no routine. `CampWorker_Quarry`'s sleep block still warns
   that it has no bed with an approach and sleep anchor: the row is the obvious place.
 - **Not walked by hand**: the play test was a scripted walker and jump sweeps.
+
+## From spec-area-1-warren (2026-12-20)
+
+- **`Bed_FloorPallet` is about 23,900 triangles.** Nine in the Warren add 215,000 to the scene; every site with
+  floor beds pays the same. A lighter model or a LOD would help all of them.
+- **The log stair's foot is tight**: the latrine's east screen stands 0.2 m south of it, so it is stepped on from
+  the east only. Moving `LatrineCorner` 0.5 m south-west (script constant `LATRINE`) would open it.
+- **Not built from the artworks:** beam ends on the loft house at floor height, a handrail on the log stair, a
+  flame on the court fire.
+- **Fire litter is thin** (12 of 23 pieces): the ring's square collider rejects the rest.
+- **Not walked by hand**: the play test was the edit-mode walker and jump sweeps.
+- **Three clutter pieces at the Stoneworks changed id** in the Warren's scatter (the scene there had hand changes
+  since the last scatter): look at the saw and the stacks once.
+- **Review leftovers (`WarrenBuilder`, `WarrenPrefabTests`, `build_warren.py`):** `Build` has no hand-pose restore
+  round `SaveAsPrefabAsset` (the fight pit has one): compare the instance before and after a rebuild once a piece
+  is moved by hand. A switched-off graybox object is not removed by the place command. The undo group has no
+  `try` / `finally`. The tests measure no tread rise, stair / deck overlap or lane width, and `TryRead` does not
+  validate `doors`. The script's name numbering does not check for an authored `_2`.

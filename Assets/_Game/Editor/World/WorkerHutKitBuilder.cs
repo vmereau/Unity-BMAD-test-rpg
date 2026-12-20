@@ -381,7 +381,7 @@ namespace Game.Editor.World
             if (!piece.name.StartsWith(MISSING_PREFIX)) piece.name = name;
         }
 
-        private static string KitPath(string kitName)
+        internal static string KitPath(string kitName)
         {
             if (_kit == null)
             {

@@ -34,7 +34,9 @@
 > `FIGHT_PIT_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/FightPit/CLAUDE.md`. The Stoneworks yard
 > inside the quarry opening (masons' lodge, stone yard and saw, loading bank, masons' row, weighing station, tally
 > post, ox pen; captures, prompts, build brief, as built): `STONEWORKS_CONCEPTS.md`; its model and prefab pipeline:
-> `Prefabs/World/Stoneworks/CLAUDE.md`.
+> `Prefabs/World/Stoneworks/CLAUDE.md`. The Warren, the worker quarter behind the canteen stacked against the west
+> bank (gallery with huts, loft house, stilt hut, bridges, lookout, den; captures, prompts, build brief, as built):
+> `WARREN_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Warren/CLAUDE.md`.
 
 ---
 
@@ -69,6 +71,8 @@ see `Prefabs/World/GangHouse/CLAUDE.md`), `east court` (bunkhouse, twin hut, lon
 a parts file; same library, on the hut shell's wood; see `Prefabs/World/EastCourt/CLAUDE.md`),
 `wretches shelves` (two deck arms, hovels, perch, stair, ramp, burrow and yard pieces in one FBX with a parts file;
 its script loads the east court's; fitted to a ground capture of the bank; see `Prefabs/World/WretchesShelves/CLAUDE.md`),
+`warren` (gallery, lookout, loft house, stilt hut, bridges, den, shed and yard pieces in one FBX with a parts file;
+its script loads the Wretches' Shelves'; see `Prefabs/World/Warren/CLAUDE.md`),
 `wilderness gate` (the dock gate's gateway alone: its script loads the
 dock gate's and exports two of its parts).
 
