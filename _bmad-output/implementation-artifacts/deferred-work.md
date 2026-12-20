@@ -2940,3 +2940,23 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   by the user: AI Studio's free image model gave ~4 images a day and Meshy credits are short. Prompts ready in
   `Tools/Blender/configs/heads/refs/PENDING_FACE_PROMPTS.md` (6 images); then `/characters:portrait-face`, and
   update `NpcHeadAppearanceTests` / `NpcSkinToneTests` and the three NPC folder docs.
+
+## From spec-area-1-gang-corner (2026-12-20)
+
+- **A way over the inner palisade, older than the gang corner:** from the boss's landing (y 3.8) a running jump
+  reaches hut 26's roof, and from its ridge (4.1) the palisade behind it (panels 139 to 141, tops 5.3) can be jumped.
+  Found with the edit-mode walker; the den's roof is not needed for it. Fix needs hut 26 moved or lowered, a taller
+  stretch of wall, or a rail on the landing's west side (all visible, no unseen collider).
+- **Litter and marks left out for the caps:** ash and charcoal at the den's brazier (`basket` or `fire`,
+  `underCover`), goods litter at the long room's porch, a puddle before the twin hut's step.
+- **Review leftovers (`GangCornerBuilder`, `GangCornerPrefabTests`, `build_gang_corner.py`):** the place command
+  does not close holes of an older cellar layout (a terrain run does); `Reset Boss Compound Restricted Area` drops
+  `Box_Cellar` until the gang corner's place command runs again; nothing stamps the parts file against the prefab
+  (script rerun without a prefab build); `ramp()` lowers its walk box straight down instead of along its normal (a
+  6 cm lip at a flight's foot, and the flight test's ray reach rests on it); no test runs `Place`, measures the
+  flight's angle, the porch and twin hut steps or `Wall_West`'s open sill in the boss's house;
+  `Anchors_LieInsideTheirPieces` skips Ketch's bed (his room has no walk box); `CutHoles_OpensOnlyTheCells…`
+  compares the cut with the function that makes it; the `Bed()` branch of the builder is unreachable; ceiling planks
+  at the stair opening are kept or dropped whole; the replaced graybox is found by first name match under the zone.
+- **`STARTING_TOWN.md` → Restricted areas** may still describe the boss's area without the cellar box: check when
+  the cellar gets loot or a lock.

@@ -16,7 +16,9 @@
 > compound's beach and the pier rebuilt to join the quay (captures, prompts, build brief, as built):
 > `FISHERY_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Fishery/CLAUDE.md`. The gang boss's compound
 > above the fight pit (house, overlook box, public stand, physic garden; captures, prompts, build brief; not built
-> yet): `BOSS_COMPOUND_CONCEPTS.md`. The east court of worker huts and the hut family it is rebuilt with (twin hut,
+> yet): `BOSS_COMPOUND_CONCEPTS.md`. The gang's corner under it (smoke den and the boss's cellar, long room,
+> enforcers' row, market front, canvas corners, gang fire; captures, prompts, build brief, as built):
+> `GANG_CORNER_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/GangCorner/CLAUDE.md`. The east court of worker huts and the hut family it is rebuilt with (twin hut,
 > bunkhouse, sleeping shed, roof variations; captures, prompts, build brief, as built):
 > `EAST_COURT_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/EastCourt/CLAUDE.md`. Wretches' Corner
 > stacked up its bank (plank shelf, hovels, perch, burrow; captures, prompts, build brief, as built):

@@ -56,6 +56,10 @@ DOOR_NORTH = (49.75, 50.85)                    # to the box, off the dais
 DAIS_Z = 14.5                                  # north of it the floor is the box's: the pit's rim rocks stand under it
 DAIS_STEPS = (48.5, 49.6)
 DOOR_EAST = (12.9, 13.8)                       # to the drying shed
+# the gang corner's cellar lies under the hall (build_gang_corner.py reads these two)
+CELLAR_OPENING = (47.25, 50.25, 11.6, 12.6)    # in the hall's floor, where its flight comes up (0.47 m longer than the
+                                               # flight, for head room at its foot): min x, max x, min z, max z
+CELLAR_PASSAGE = (12.45, 13.59)                # its passage under the porch's skirt and the west wall's sill: min z, max z
 WINDOWS = ((47.2, 48.0), (52.0, 52.8))         # north wall, sill 1.2, 0.6 high
 HEARTH = (50.35, 50.92, 10.5, 11.9)
 CHIMNEY = (50.42, 50.92, 10.9, 11.5)
@@ -236,10 +240,11 @@ class Compound(Fishery):
         self.walk(name, mid, size, euler)
         return foot, y_foot
 
-    def wall(self, name, runs_x, line, out, a, b, extra, openings=(), base=FLOOR, top=WALL_TOP, gable=False, sill=True, collide=True):
+    def wall(self, name, runs_x, line, out, a, b, extra, openings=(), base=FLOOR, top=WALL_TOP, gable=False, sill=True, collide=True, no_sill=None):
         """A framed wall with its outer face on `line` (`out` +1 / -1 says which side is outside): squared posts,
         a top plate, horizontal boards on the posts' inner face cut round the openings (from, to, sill, head: along
-        the wall, heights above `base`), a rubble sill outside from the ground up to the floor."""
+        the wall, heights above `base`), a rubble sill outside from the ground up to the floor. `no_sill` (from, to)
+        is a stretch where something passes under the wall: no sill stones, and the collider starts at the floor."""
         frame, walls, rng = self.m("Frame"), self.m("Walls"), self.rng
         grain = 0 if runs_x else 2
         centre = line - out * POST * 0.5
@@ -292,7 +297,7 @@ class Compound(Fishery):
                     break
                 mid = x + n * 0.5
                 g = self.g.at(*((mid, line) if runs_x else (line, mid))) - 0.25
-                y = g
+                y = base if no_sill and no_sill[0] - n * 0.5 < mid < no_sill[1] + n * 0.5 else g
                 while base - 0.06 - y > 0.04:
                     h = min(rng.uniform(0.17, 0.24), base - 0.06 - y)
                     c = p(mid + rng.uniform(-0.03, 0.03), centre + out * rng.uniform(0.0, 0.05), y + h * 0.5)
@@ -305,7 +310,10 @@ class Compound(Fishery):
         low = base - 1.0 if sill else base
 
         def solid(tag, a0, a1, y0, y1):
-            self.solid(tag, p(a0, mid_c - WALL_BOX * 0.5, y0), p(a1, mid_c + WALL_BOX * 0.5, y1))
+            cuts = [a0, a1] if not (no_sill and y0 < base) else sorted({a0, a1} | {c for c in no_sill if a0 < c < a1})
+            for s0, s1 in zip(cuts, cuts[1:]):
+                under = no_sill and y0 < base and no_sill[0] - 1e-6 <= s0 and s1 <= no_sill[1] + 1e-6
+                self.solid(tag, p(s0, mid_c - WALL_BOX * 0.5, base if under else y0), p(s1, mid_c + WALL_BOX * 0.5, y1))
 
         x = a
         for o in sorted(openings):
@@ -472,16 +480,23 @@ class Compound(Fishery):
         self.wall("Wall_South", True, z0, -1, x0, x1, (48.0, 50.0, 52.0))
         self.wall("Wall_North", True, z1, 1, x0, x1, (49.0, 51.4),
                   [(WINDOWS[0][0], WINDOWS[0][1]) + win, (DOOR_NORTH[0], DOOR_NORTH[1], BOX_Y - FLOOR, BOX_Y - FLOOR + DOOR_H), (WINDOWS[1][0], WINDOWS[1][1]) + win])
-        self.wall("Wall_West", False, x0, -1, z0, z1, (), [(DOOR_WEST[0], DOOR_WEST[1]) + door], gable=True)
+        self.wall("Wall_West", False, x0, -1, z0, z1, (), [(DOOR_WEST[0], DOOR_WEST[1]) + door], gable=True, no_sill=CELLAR_PASSAGE)
         self.wall("Wall_East", False, x1, 1, z0, z1, (11.4,), [(DOOR_EAST[0], DOOR_EAST[1]) + door], gable=True)
         self.wall("Partition", False, PARTITION + POST * 0.5, 1, z0 + POST, z1 - POST, (10.4, 12.0), [(PARTITION_DOOR[0], PARTITION_DOOR[1]) + door], sill=False)
         for x in (48.0, PARTITION, 52.6):   # tie beams
             frame.box((x - 0.08, WALL_TOP - 0.16, z0 + POST), (x + 0.08, WALL_TOP - 0.01, z1 - POST), 2, FRAME)
-        # floor
-        for a, b in floor.rows(z0 + POST, z1 - POST, 0.16):
-            for q0, q1 in floor.pieces(x0 + POST, x1 - POST, 2.2, 3.8):
-                floor.box((q0 + 0.002, FLOOR - 0.045, a + 0.002), (q1 - 0.002, FLOOR - rng.uniform(0.0, 0.004), b - 0.002), 0, WOOD, skip=((1, 0),))
-        self.walk("Floor_Walk", ((x0 + x1) * 0.5, FLOOR - 0.1, (z0 + z1) * 0.5), (x1 - x0 - 0.1, 0.2, z1 - z0 - 0.1))
+        # floor: cut round the opening the cellar's flight comes up through (the gang corner's model, under the hall)
+        ox0, ox1, oz0, oz1 = CELLAR_OPENING
+        for za, zb in ((z0 + POST, oz0), (oz0, oz1), (oz1, z1 - POST)):
+            for a, b in floor.rows(za, zb, 0.16):
+                for xa, xb in ((x0 + POST, ox0), (ox1, x1 - POST)) if za == oz0 else ((x0 + POST, x1 - POST),):
+                    for q0, q1 in floor.pieces(xa, xb, 2.2, 3.8):
+                        floor.box((q0 + 0.002, FLOOR - 0.045, a + 0.002), (q1 - 0.002, FLOOR - rng.uniform(0.0, 0.004), b - 0.002), 0, WOOD, skip=((1, 0),))
+        for tag, xa, xb, za, zb in (("Floor_Walk", x0 + 0.05, ox0, z0 + 0.05, z1 - 0.05), ("Floor_Walk_East", ox1, x1 - 0.05, z0 + 0.05, z1 - 0.05),
+                                    ("Floor_Walk_South", ox0, ox1, z0 + 0.05, oz0), ("Floor_Walk_North", ox0, ox1, oz1, z1 - 0.05)):
+            self.walk(tag, ((xa + xb) * 0.5, FLOOR - 0.1, (za + zb) * 0.5), (xb - xa, 0.2, zb - za))
+        for tag, pa, pb in (("Rail_Cellar_North", (ox0, oz1), (ox1, oz1)), ("Rail_Cellar_South", (ox0, oz0), (ox1, oz0)), ("Rail_Cellar_East", (ox1, oz0), (ox1, oz1))):
+            self.rail(tag, pa, pb, FLOOR)
         # the dais: the north end of both rooms stands at the box's height, over the pit's rim rocks; steps up in the hall
         inner = z1 - POST - BOARD
         for a, b in floor.rows(DAIS_Z, inner, 0.16):
@@ -554,7 +569,7 @@ class Compound(Fishery):
         self.light("HearthFire", hx0 + 0.2, bench + 0.4, hz)
         self.anchor("chimneyTop", (c0 + c1) * 0.5, CHIMNEY_TOP, (cz0 + cz1) * 0.5)
         # the hall: table and benches, the surgeon's chair and its stand, two jar shelves
-        tx, tz = 48.5, 11.1
+        tx, tz = 48.5, 10.9   # south of the cellar's opening: one bench, against the wall
         for a, b in furn.rows(tz - 0.4, tz + 0.4, 0.17):
             furn.box((tx - 0.9 + rng.uniform(-0.02, 0.02), FLOOR + 0.72, a + 0.003), (tx + 0.9, FLOOR + 0.78, b - 0.003), 0, WOOD)
         for sx in (-1, 1):
@@ -562,19 +577,18 @@ class Compound(Fishery):
             for sz in (-1, 1):
                 furn.box((tx + sx * 0.7 - 0.045, FLOOR, tz + sz * 0.3 - 0.045), (tx + sx * 0.7 + 0.045, FLOOR + 0.72, tz + sz * 0.3 + 0.045), 1, FRAME)
         self.solid("Table", (tx - 0.9, FLOOR, tz - 0.4), (tx + 0.9, FLOOR + 0.78, tz + 0.4), block=0.1)
-        for i, sz in enumerate((-1, 1)):
-            self.bench(furn, tx - 0.8, tx + 0.8, tz + sz * 0.72 - 0.15, tz + sz * 0.72 + 0.15, FLOOR + 0.44, feet=FLOOR, name="Bench_%d" % i)
-        for i, (jx, jz, r, h, mat) in enumerate(((48.1, 11.0, 0.06, 0.2, TAR), (48.75, 11.25, 0.05, 0.15, PALE), (49.0, 10.95, 0.07, 0.12, RUBBLE))):
+        self.bench(furn, tx - 0.8, tx + 0.8, tz - 0.72 - 0.15, tz - 0.72 + 0.15, FLOOR + 0.44, feet=FLOOR, name="Bench_0")
+        for i, (jx, jz, r, h, mat) in enumerate(((48.1, 10.8, 0.06, 0.2, TAR), (48.75, 11.05, 0.05, 0.15, PALE), (49.0, 10.75, 0.07, 0.12, RUBBLE))):
             self.jar(props, jx, FLOOR + 0.78, jz, r, h, mat)
-        self.chair(furn, 47.6, 13.7, FLOOR, 180.0, "SurgeonsChair")
-        furn.box((46.75, FLOOR + 0.7, 13.45), (47.1, FLOOR + 0.74, 14.0), 2, WOOD)   # the instrument stand
+        self.chair(furn, 47.6, 14.0, FLOOR, 180.0, "SurgeonsChair")   # north of the way round the cellar's opening
+        furn.box((46.75, FLOOR + 0.7, 13.75), (47.1, FLOOR + 0.74, 14.3), 2, WOOD)   # the instrument stand
         for x in (46.79, 47.06):
-            for z in (13.5, 13.95):
+            for z in (13.8, 14.25):
                 furn.box((x - 0.025, FLOOR, z - 0.025), (x + 0.025, FLOOR + 0.7, z + 0.025), 1, FRAME)
-        iron.box((46.82, FLOOR + 0.74, 13.55), (46.85, FLOOR + 0.75, 13.8), 2, IRON, mode="iron")
-        iron.box((46.9, FLOOR + 0.74, 13.6), (46.94, FLOOR + 0.75, 13.9), 2, IRON, mode="iron")
-        props.log((47.0, FLOOR + 0.74, 13.6), (47.0, FLOOR + 0.8, 13.6), 0.08, PALE, sides=8, rings=2, wobble=0.0)   # the basin
-        self.solid("Stand", (46.75, FLOOR, 13.45), (47.1, FLOOR + 0.74, 14.0), block=0.05)
+        iron.box((46.82, FLOOR + 0.74, 13.85), (46.85, FLOOR + 0.75, 14.1), 2, IRON, mode="iron")
+        iron.box((46.9, FLOOR + 0.74, 13.9), (46.94, FLOOR + 0.75, 14.2), 2, IRON, mode="iron")
+        props.log((47.0, FLOOR + 0.74, 13.9), (47.0, FLOOR + 0.8, 13.9), 0.08, PALE, sides=8, rings=2, wobble=0.0)   # the basin
+        self.solid("Stand", (46.75, FLOOR, 13.75), (47.1, FLOOR + 0.74, 14.3), block=0.05)
         sz0 = z0 + POST + BOARD
         for y in (FLOOR + 1.1, FLOOR + 1.55):
             furn.box((46.5, y, sz0), (47.9, y + 0.03, sz0 + 0.22), 0, WOOD)
@@ -628,9 +642,12 @@ class Compound(Fishery):
         # the screen on the south side (toward the palisade), from the ground up to the roof, and its skirt on the west
         self.boards(walls, True, x0, x1, z0 + 0.03, lambda x: 6.55 + (x - x0) * 0.18, lambda x: self.g.at(x, z0) - 0.15)
         self.solid("Screen_South", (x0, FLOOR - 1.4, z0 - 0.05), (x1, 6.85, z0 + 0.12))
-        self.boards(walls, False, z0, z1, x0 + 0.03, FLOOR - 0.06, lambda z: self.g.at(x0, z) - 0.15)
+        # the skirt is open where the cellar's passage goes in under the porch (the gang corner's model fills it)
+        ca, cb = CELLAR_PASSAGE[0] - 0.05, CELLAR_PASSAGE[1] + 0.05
+        self.boards(walls, False, z0, z1, x0 + 0.03, FLOOR - 0.06, lambda z: self.g.at(x0, z) - 0.15, skip=(ca, cb, FLOOR))
         self.rail("Rail_West", (x0 + 0.08, z0 + 0.1), (x0 + 0.08, z1 - 0.12), FLOOR)
-        self.solid("Skirt_West", (x0, FLOOR - 1.4, z0), (x0 + 0.1, FLOOR, z1))
+        self.solid("Skirt_West", (x0, FLOOR - 1.4, z0), (x0 + 0.1, FLOOR, ca))
+        self.solid("Skirt_West", (x0, FLOOR - 1.4, cb), (x0 + 0.1, FLOOR, z1))
         # the gate: two posts and a lintel on the porch's north edge, the leaf standing open against the house wall
         gx0, gx1 = GATE_POSTS
         for i, x in enumerate((gx0, gx1)):

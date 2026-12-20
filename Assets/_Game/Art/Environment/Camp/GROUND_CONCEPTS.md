@@ -73,6 +73,10 @@ the clutter total cap rose from 1,050 to 1,130 and the decal cap from 220 to 240
 
 **Fight pit and lakeside (2026-12-17):** two zones, four worn lines and 16 decals; see `FIGHT_PIT_CONCEPTS.md` → *As built*.
 
+**Gang corner (2026-12-20):** zone `gang-square`, seven worn lines, four clutter anchors, two puddles, two boot-print
+routes and an ash ring; the clutter caps rose by 11 pieces (to 1,087) and the decal cap from 240 to 248. See
+`GANG_CORNER_CONCEPTS.md` → *As built*.
+
 ---
 
 ## The place

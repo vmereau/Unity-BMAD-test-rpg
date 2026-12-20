@@ -302,6 +302,8 @@ namespace Game.Editor.World
             GangHouseBuilder.CutBasementHole(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             // The Wretches' burrow, shelf rooms and alcoves reach into the bank: their holes are not in the source asset either.
             WretchesShelvesBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
+            // The gang corner's cellar (its passage through the bank, its room under the boss's house): not in the source asset either.
+            GangCornerBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             // The spider cave's mouth in the scarp face and its chimney exit on the scarp top.
             layout.Wilds?.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             data.SetHoles(0, 0, holes);

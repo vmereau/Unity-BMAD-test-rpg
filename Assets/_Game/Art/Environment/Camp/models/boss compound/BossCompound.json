@@ -6,19 +6,20 @@
  ],
  "triangles": {
   "House_Frame": 828,
-  "House_Floor": 984,
-  "House_Roof": 9212,
-  "House_Furniture": 840,
+  "House_Floor": 926,
+  "House_Roof": 9194,
+  "House_Furniture": 768,
   "House_Iron": 124,
-  "House_Hearth": 816,
+  "House_Hearth": 804,
   "House_Cloth": 24,
-  "House_Props": 992,
-  "House_Walls": 3216,
-  "House_Rubble": 2316,
+  "House_Props": 944,
+  "House_Walls": 3156,
+  "House_Rubble": 2184,
+  "House_Rails": 288,
   "House_Deck": 36,
   "Porch_Frame": 360,
-  "Porch_Walls": 444,
-  "Porch_Roof": 552,
+  "Porch_Walls": 360,
+  "Porch_Roof": 528,
   "Porch_Doors": 84,
   "Porch_Iron": 36,
   "Porch_Deck": 144,
@@ -34,18 +35,18 @@
   "Stand_Frame": 842,
   "Stand_Rails": 572,
   "Box_Frame": 432,
-  "Box_Deck": 360,
-  "Box_Roof": 4044,
+  "Box_Deck": 372,
+  "Box_Roof": 4052,
   "Box_Furniture": 180,
   "Box_Iron": 496,
   "Box_Props": 168,
   "Box_Rails": 400,
   "DryingShed_Frame": 158,
-  "DryingShed_Walls": 192,
+  "DryingShed_Walls": 180,
   "DryingShed_Roof": 540,
   "DryingShed_Props": 168,
   "DryingShed_Cloth": 36,
-  "DryingShed_Herbs": 462,
+  "DryingShed_Herbs": 474,
   "Bed_Herbs_1_Props": 120,
   "Bed_Herbs_1_Earth": 10,
   "Bed_Herbs_2_Props": 120,
@@ -54,13 +55,13 @@
   "Bed_Leaf_1_Earth": 10,
   "Bed_Leaf_2_Props": 120,
   "Bed_Leaf_2_Earth": 10,
-  "GardenFence_Props": 392,
+  "GardenFence_Props": 360,
   "GardenBench_Props": 72,
   "RainBarrel_Props": 216,
   "Firewood_Props": 1312,
   "MushroomLogs_Props": 180
  },
- "total": 34766,
+ "total": 34534,
  "pieces": [
   {
    "name": "House",
@@ -74,14 +75,68 @@
     {
      "name": "Floor_Walk",
      "centre": [
-      4.0,
+      0.65,
       -0.1,
       2.8
      ],
      "size": [
-      7.9,
+      1.2,
       0.2,
       5.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Floor_Walk_East",
+     "centre": [
+      6.1,
+      -0.1,
+      2.8
+     ],
+     "size": [
+      3.7,
+      0.2,
+      5.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Floor_Walk_South",
+     "centre": [
+      2.75,
+      -0.1,
+      0.925
+     ],
+     "size": [
+      3.0,
+      0.2,
+      1.75
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Floor_Walk_North",
+     "centre": [
+      2.75,
+      -0.1,
+      4.175
+     ],
+     "size": [
+      3.0,
+      0.2,
+      2.75
      ],
      "euler": [
       0.0,
@@ -365,13 +420,31 @@
      "name": "Wall_West",
      "centre": [
       0.1,
+      1.525,
+      3.38
+     ],
+     "size": [
+      0.2,
+      3.05,
+      0.82
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_West",
+     "centre": [
+      0.1,
       1.025,
-      4.285
+      4.695
      ],
      "size": [
       0.2,
       4.05,
-      2.63
+      1.81
      ],
      "euler": [
       0.0,
@@ -524,6 +597,60 @@
      ]
     },
     {
+     "name": "Rail_Cellar_North",
+     "centre": [
+      2.75,
+      0.5,
+      2.8
+     ],
+     "size": [
+      0.1,
+      1.0,
+      3.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Cellar_South",
+     "centre": [
+      2.75,
+      0.5,
+      1.8
+     ],
+     "size": [
+      0.1,
+      1.0,
+      3.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Cellar_East",
+     "centre": [
+      4.25,
+      0.5,
+      2.3
+     ],
+     "size": [
+      0.1,
+      1.0,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
      "name": "Dais",
      "centre": [
       4.0,
@@ -618,7 +745,7 @@
      "centre": [
       2.5,
       0.39,
-      1.3
+      1.1
      ],
      "size": [
       1.8,
@@ -636,25 +763,7 @@
      "centre": [
       2.5,
       0.22,
-      0.58
-     ],
-     "size": [
-      1.6,
-      0.44,
-      0.3
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_1",
-     "centre": [
-      2.5,
-      0.22,
-      2.02
+      0.38
      ],
      "size": [
       1.6,
@@ -672,7 +781,7 @@
      "centre": [
       1.6,
       0.4,
-      3.9
+      4.2
      ],
      "size": [
       0.72,
@@ -690,7 +799,7 @@
      "centre": [
       0.925,
       0.37,
-      3.925
+      4.225
      ],
      "size": [
       0.35,
@@ -818,7 +927,7 @@
      "centre": [
       2.5,
       0.39,
-      1.3
+      1.1
      ],
      "size": [
       1.9,
@@ -836,25 +945,7 @@
      "centre": [
       2.5,
       0.22,
-      0.58
-     ],
-     "size": [
-      1.7,
-      1.8,
-      0.4
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_1",
-     "centre": [
-      2.5,
-      0.22,
-      2.02
+      0.38
      ],
      "size": [
       1.7,
@@ -872,7 +963,7 @@
      "centre": [
       1.6,
       0.4,
-      3.9
+      4.2
      ],
      "size": [
       0.82,
@@ -890,7 +981,7 @@
      "centre": [
       0.925,
       0.37,
-      3.925
+      4.225
      ],
      "size": [
       0.4,
@@ -1040,6 +1131,11 @@
      "nav": "walk"
     },
     {
+     "object": "House_Rails",
+     "part": "Rails",
+     "nav": "notWalkable"
+    },
+    {
      "object": "House_Deck",
      "part": "Deck",
      "nav": "walk"
@@ -1152,12 +1248,30 @@
      "centre": [
       0.05,
       -0.7,
-      -2.4
+      -3.5
      ],
      "size": [
       0.1,
       1.4,
-      4.8
+      2.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Skirt_West",
+     "centre": [
+      0.05,
+      -0.7,
+      -0.48
+     ],
+     "size": [
+      0.1,
+      1.4,
+      0.96
      ],
      "euler": [
       0.0,
@@ -2543,123 +2657,123 @@
    "lights": [],
    "goods": [
     {
-     "kit": "SM_Plant_03",
-     "position": [
-      0.2403,
-      0.22,
-      -1.3959
-     ],
-     "euler": [
-      0.0,
-      309.49,
-      0.0
-     ],
-     "scale": 0.94,
-     "solid": false
-    },
-    {
      "kit": "SM_Plant_01",
      "position": [
-      -0.2015,
+      0.2131,
       0.22,
-      -0.9589
+      -1.4107
      ],
      "euler": [
       0.0,
-      240.99,
+      112.92,
       0.0
      ],
-     "scale": 0.8,
-     "solid": false
-    },
-    {
-     "kit": "SM_Plant_01",
-     "position": [
-      0.2136,
-      0.22,
-      -0.6129
-     ],
-     "euler": [
-      0.0,
-      188.51,
-      0.0
-     ],
-     "scale": 0.87,
+     "scale": 0.93,
      "solid": false
     },
     {
      "kit": "SM_Plant_03",
      "position": [
-      -0.2042,
+      -0.2005,
       0.22,
-      -0.173
+      -0.9912
      ],
      "euler": [
       0.0,
-      98.61,
+      157.06,
       0.0
      ],
-     "scale": 0.76,
+     "scale": 0.92,
      "solid": false
     },
     {
-     "kit": "SM_Plant_01",
+     "kit": "SM_Plant_03",
      "position": [
-      0.2542,
+      0.241,
       0.22,
-      0.1992
+      -0.6482
      ],
      "euler": [
       0.0,
-      192.82,
+      359.06,
       0.0
      ],
-     "scale": 0.87,
+     "scale": 0.9,
      "solid": false
     },
     {
-     "kit": "SM_Plant_01",
+     "kit": "SM_Plant_03",
      "position": [
-      -0.2448,
+      -0.2577,
       0.22,
-      0.6322
+      -0.2424
      ],
      "euler": [
       0.0,
-      76.45,
+      158.47,
       0.0
      ],
      "scale": 0.78,
      "solid": false
     },
     {
-     "kit": "SM_Plant_01",
+     "kit": "SM_Plant_03",
      "position": [
-      0.2025,
+      0.2556,
       0.22,
-      1.0499
+      0.231
      ],
      "euler": [
       0.0,
-      145.36,
+      163.55,
       0.0
      ],
-     "scale": 0.77,
+     "scale": 0.85,
      "solid": false
     },
     {
      "kit": "SM_Plant_03",
      "position": [
-      -0.2159,
+      -0.2319,
       0.22,
-      1.4042
+      0.5591
      ],
      "euler": [
       0.0,
-      261.33,
+      323.09,
       0.0
      ],
-     "scale": 0.87,
+     "scale": 0.78,
+     "solid": false
+    },
+    {
+     "kit": "SM_Plant_03",
+     "position": [
+      0.1934,
+      0.22,
+      0.9776
+     ],
+     "euler": [
+      0.0,
+      214.94,
+      0.0
+     ],
+     "scale": 0.93,
+     "solid": false
+    },
+    {
+     "kit": "SM_Plant_01",
+     "position": [
+      -0.1964,
+      0.22,
+      1.4006
+     ],
+     "euler": [
+      0.0,
+      285.27,
+      0.0
+     ],
+     "scale": 0.77,
      "solid": false
     }
    ],
@@ -2729,123 +2843,123 @@
    "lights": [],
    "goods": [
     {
-     "kit": "SM_Plant_03",
-     "position": [
-      -1.1769,
-      0.22,
-      0.1916
-     ],
-     "euler": [
-      0.0,
-      66.01,
-      0.0
-     ],
-     "scale": 0.89,
-     "solid": false
-    },
-    {
      "kit": "SM_Plant_01",
      "position": [
-      -0.8759,
+      -1.2262,
       0.22,
-      -0.2024
+      0.1603
      ],
      "euler": [
       0.0,
-      15.03,
-      0.0
-     ],
-     "scale": 0.82,
-     "solid": false
-    },
-    {
-     "kit": "SM_Plant_01",
-     "position": [
-      -0.4947,
-      0.22,
-      0.2296
-     ],
-     "euler": [
-      0.0,
-      78.92,
-      0.0
-     ],
-     "scale": 0.93,
-     "solid": false
-    },
-    {
-     "kit": "SM_Plant_01",
-     "position": [
-      -0.2239,
-      0.22,
-      -0.2059
-     ],
-     "euler": [
-      0.0,
-      2.74,
+      314.85,
       0.0
      ],
      "scale": 0.77,
      "solid": false
     },
     {
-     "kit": "SM_Plant_03",
+     "kit": "SM_Plant_01",
      "position": [
-      0.2053,
+      -0.8708,
       0.22,
-      0.2024
+      -0.2025
      ],
      "euler": [
       0.0,
-      312.24,
+      254.46,
       0.0
      ],
-     "scale": 0.92,
+     "scale": 0.89,
      "solid": false
     },
     {
      "kit": "SM_Plant_03",
      "position": [
-      0.5218,
+      -0.501,
       0.22,
-      -0.1754
+      0.215
      ],
      "euler": [
       0.0,
-      125.48,
+      123.54,
       0.0
      ],
-     "scale": 0.76,
+     "scale": 0.95,
      "solid": false
     },
     {
      "kit": "SM_Plant_01",
      "position": [
-      0.8913,
+      -0.2074,
       0.22,
-      0.1962
+      -0.2308
      ],
      "euler": [
       0.0,
-      170.24,
+      149.5,
       0.0
      ],
-     "scale": 0.78,
+     "scale": 0.95,
      "solid": false
     },
     {
-     "kit": "SM_Plant_01",
+     "kit": "SM_Plant_03",
      "position": [
-      1.1922,
+      0.2201,
       0.22,
-      -0.2159
+      0.206
      ],
      "euler": [
       0.0,
-      177.35,
+      341.67,
       0.0
      ],
-     "scale": 0.85,
+     "scale": 0.81,
+     "solid": false
+    },
+    {
+     "kit": "SM_Plant_03",
+     "position": [
+      0.539,
+      0.22,
+      -0.1793
+     ],
+     "euler": [
+      0.0,
+      319.91,
+      0.0
+     ],
+     "scale": 0.94,
+     "solid": false
+    },
+    {
+     "kit": "SM_Plant_03",
+     "position": [
+      0.8583,
+      0.22,
+      0.1652
+     ],
+     "euler": [
+      0.0,
+      20.27,
+      0.0
+     ],
+     "scale": 0.83,
+     "solid": false
+    },
+    {
+     "kit": "SM_Plant_03",
+     "position": [
+      1.2625,
+      0.22,
+      -0.1833
+     ],
+     "euler": [
+      0.0,
+      169.74,
+      0.0
+     ],
+     "scale": 0.88,
      "solid": false
     }
    ],
@@ -3056,12 +3170,12 @@
      "name": "Firewood",
      "centre": [
       0.0,
-      0.3607,
+      0.3554,
       0.0
      ],
      "size": [
       1.8,
-      1.1215,
+      1.1107,
       0.48
      ],
      "euler": [
@@ -3076,7 +3190,7 @@
      "name": "Firewood",
      "centre": [
       0.0,
-      0.3607,
+      0.3554,
       0.0
      ],
      "size": [
@@ -3174,88 +3288,118 @@
     {
      "kit": "SM_Mushroom_01d",
      "position": [
-      -1.0401,
+      -0.9852,
       0.4835,
-      0.0577
+      0.0338
      ],
      "euler": [
       0.0,
-      202.15,
+      23.69,
       0.0
      ],
-     "scale": 1.04,
+     "scale": 0.97,
      "solid": false
     },
     {
      "kit": "SM_Mushroom_01d",
      "position": [
-      -0.4749,
+      -0.4829,
       0.2687,
-      0.2413
+      0.2156
      ],
      "euler": [
       0.0,
-      249.44,
+      290.39,
       0.0
      ],
-     "scale": 1.09,
+     "scale": 0.83,
      "solid": false
     },
     {
      "kit": "SM_Mushroom_01d",
      "position": [
-      0.0325,
+      0.0321,
       0.0538,
-      0.43
+      0.4752
      ],
      "euler": [
       0.0,
-      195.2,
+      136.71,
       0.0
      ],
-     "scale": 1.28,
+     "scale": 1.29,
      "solid": false
     },
     {
      "kit": "SM_Mushroom_01d",
      "position": [
-      0.0203,
+      -0.0356,
       0.2316,
-      0.0003
+      -0.0826
      ],
      "euler": [
       0.0,
-      174.78,
+      39.5,
       0.0
      ],
-     "scale": 1.1,
+     "scale": 1.18,
      "solid": false
     },
     {
      "kit": "SM_Mushroom_01d",
      "position": [
-      0.3622,
+      0.3067,
       0.2267,
-      -0.323
+      -0.2688
      ],
      "euler": [
       0.0,
-      168.58,
+      108.26,
       0.0
      ],
-     "scale": 1.04,
+     "scale": 1.24,
      "solid": false
     },
     {
      "kit": "SM_Mushroom_01d",
      "position": [
-      0.6794,
+      0.6893,
       0.2218,
-      -0.5157
+      -0.591
      ],
      "euler": [
       0.0,
-      150.14,
+      28.77,
+      0.0
+     ],
+     "scale": 1.07,
+     "solid": false
+    },
+    {
+     "kit": "SM_Mushroom_01d",
+     "position": [
+      -0.0119,
+      0.0367,
+      0.3785
+     ],
+     "euler": [
+      0.0,
+      137.77,
+      0.0
+     ],
+     "scale": 0.81,
+     "solid": false
+    },
+    {
+     "kit": "SM_Mushroom_01d",
+     "position": [
+      0.0587,
+      -0.1896,
+      0.7718
+     ],
+     "euler": [
+      0.0,
+      156.37,
       0.0
      ],
      "scale": 1.09,
@@ -3264,46 +3408,16 @@
     {
      "kit": "SM_Mushroom_01d",
      "position": [
-      0.0281,
-      0.0367,
-      0.3529
-     ],
-     "euler": [
-      0.0,
-      40.86,
-      0.0
-     ],
-     "scale": 1.05,
-     "solid": false
-    },
-    {
-     "kit": "SM_Mushroom_01d",
-     "position": [
-      0.0517,
-      -0.1896,
-      0.7375
-     ],
-     "euler": [
-      0.0,
-      9.81,
-      0.0
-     ],
-     "scale": 1.27,
-     "solid": false
-    },
-    {
-     "kit": "SM_Mushroom_01d",
-     "position": [
-      0.1979,
+      0.1273,
       -0.4159,
-      1.1096
+      1.1577
      ],
      "euler": [
       0.0,
-      270.23,
+      181.93,
       0.0
      ],
-     "scale": 1.28,
+     "scale": 0.93,
      "solid": false
     }
    ],
@@ -3395,110 +3509,110 @@
   {
    "piece": "Bed_Herbs_1",
    "position": [
-    -1.2508,
+    -1.2487,
     0.24,
-    0.1883
+    0.2141
    ],
-   "yaw": 350.4
+   "yaw": 245.2
   },
   {
    "piece": "Bed_Herbs_1",
    "position": [
-    -0.7818,
+    -0.7532,
     0.24,
-    -0.1605
+    -0.1602
    ],
-   "yaw": 126.2
+   "yaw": 277.4
   },
   {
    "piece": "Bed_Herbs_1",
    "position": [
-    -0.2809,
+    -0.2429,
     0.24,
-    0.2327
+    0.1772
    ],
-   "yaw": 6.5
+   "yaw": 231.2
   },
   {
    "piece": "Bed_Herbs_1",
    "position": [
-    0.2886,
+    0.2919,
     0.24,
-    -0.2344
+    -0.2391
    ],
-   "yaw": 272.4
+   "yaw": 226.1
   },
   {
    "piece": "Bed_Herbs_1",
    "position": [
-    0.7974,
+    0.7641,
     0.24,
-    0.1653
+    0.1897
    ],
-   "yaw": 25.9
+   "yaw": 306.9
   },
   {
    "piece": "Bed_Herbs_1",
    "position": [
-    1.3,
+    1.2454,
     0.24,
-    -0.1722
+    -0.1965
    ],
-   "yaw": 138.1
+   "yaw": 226.7
   },
   {
    "piece": "Bed_Herbs_2",
    "position": [
-    -1.2861,
+    -1.2491,
     0.24,
-    0.1819
+    0.1873
    ],
-   "yaw": 159.0
+   "yaw": 265.8
   },
   {
    "piece": "Bed_Herbs_2",
    "position": [
-    -0.7076,
+    -0.7098,
     0.24,
-    -0.1942
+    -0.1999
    ],
-   "yaw": 309.3
+   "yaw": 31.6
   },
   {
    "piece": "Bed_Herbs_2",
    "position": [
-    -0.2762,
+    -0.2195,
     0.24,
-    0.2348
+    0.1934
    ],
-   "yaw": 11.7
+   "yaw": 47.2
   },
   {
    "piece": "Bed_Herbs_2",
    "position": [
-    0.2594,
+    0.2235,
     0.24,
-    -0.2349
+    -0.2291
    ],
-   "yaw": 112.6
+   "yaw": 200.5
   },
   {
    "piece": "Bed_Herbs_2",
    "position": [
-    0.77,
+    0.7572,
     0.24,
-    0.1634
+    0.1849
    ],
-   "yaw": 287.4
+   "yaw": 6.2
   },
   {
    "piece": "Bed_Herbs_2",
    "position": [
-    1.2638,
+    1.2039,
     0.24,
-    -0.233
+    -0.2266
    ],
-   "yaw": 325.8
+   "yaw": 41.0
   }
  ],
  "door": {

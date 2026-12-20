@@ -494,33 +494,32 @@ contract, pipeline and what a rerun discards: `Prefabs/World/Cookhouse/CLAUDE.md
 - `CampCentre/Flag_0` (−12, 17.6) stands 1 m in front of the east wall, 1 m south of the hatch (Sites owns it).
   `SM_Trough` (−20, 16) was left in the alley.
 
-### Mafia buildings and arena overlooks
+### Gang corner (`spec-area-1-gang-corner`) and the boss's compound
 
-Five hand-owned children live under `TentCamp/MafiaZone`: `MafiaQuarters`, `ArenaSpectatorPlatforms`, `BossHouse`,
-`BossGarden` and `BossOverlook`. They were authored at (31.5,16.5), (43.1,21.8 / 24.65), (45.5,12.5), (51.25,13.2) and
-(51.5,18) in world (x,z), and have been moved by hand since, so measure the live scene. Authoring / rebuild commands:
-`Editor/World/CLAUDE.md` → One-shot authoring commands.
+The graybox *Mafia buildings* (`MafiaQuarters`, `BossHouse`, `BossGarden`, `BossOverlook`, the spectator platforms)
+are gone. Two generated prefabs in movable pieces stand in `TentCamp/MafiaZone`:
 
-**`MafiaQuarters`** is the gang's barracks/warehouse at (24.9,13.2): a 6.05 × 7.45 m timber hall, eaves 3.4 m, ridge at
-y≈6.3, turned 90° so its gable door faces east.
-
-- It fills the whole plot between `worker-hut-11`, huts 15/27, `worker-hut-25` and `inner-fence-east`: its walls stand
-  0.1 m from the palisade and 0.3–0.5 m from the neighbouring hut walls (roof edges come within a few centimetres), too
-  narrow for the player's 0.6 m capsule.
-- Hut 11 stands askew, so `GapBoards` closes the one wider wedge at its north corner; move the boards if hut 11 moves.
-- The plot is not a way between the Player's Zone and the mafia fire.
-- Its one door (2 m wide, world z 14.4..16.4) opens into the lane between huts 25 and 27; keep that lane and hut 25's
-  north-facing door clear.
-- `Furnishings` (three bunks along the rear wall, mess table, crates at the palisade end, barrels beside the door) is
-  Not Walkable and stays under 1.2 m at the palisade end.
-- The interior has no light source, so it is black in captures: add a temporary `HideFlags.DontSave` point light to
-  inspect it.
-
-**Boss house, garden, overlooks:** the boss house opens west onto a stair approach and east into the enclosed raised
-garden, which connects to the shaded arena balcony. Their common floor is y=4.65 to clear hand-placed rim rocks. A
-taller south garden screen blocks an easy jump towards the nearby palisade. Public viewing decks have separate stairs
-from the square. These buildings are distinct from the lakeside `Area1_Blockout/GangHouse`, whose stash quest remains
-in place.
+- **`MafiaZone/BossCompound`** (`spec-area-1-boss-compound`; look: `Art/Environment/Camp/BOSS_COMPOUND_CONCEPTS.md`):
+  the boss's house on its rubble base (hall floor y 4.05), overlook box, public stand, garden, the stair and landing
+  from the square. Its restricted area is `RestrictedAreas/RA_BossCompound`.
+- **`MafiaZone/GangCorner`** (contract: `Prefabs/World/GangCorner/CLAUDE.md`), x 21..46, z 9..32:
+  - the **smoke den** under the boss's porch (x 37.9..42, z 9.9..15.1), public; its back door `Door_SmokeDen`
+    (`MafiaZone/GangCornerFittings`, unlocked) opens on a passage of stone steps to the **boss's cellar** (room
+    x 46.3..50.7, z 11..14.5, floor y 1.85, in two terrain holes), whose flight comes up through the hall's floor.
+    The room and the flight are `RA_BossCompound/Box_Cellar`; the passage and the den are not restricted;
+  - the **long room** (x 21.9..28, z 9.5..17, door east at z 12.3..14.3) with its porch: `Spot_Silas_Night` and
+    `Spot_Cassius_Night` are inside;
+  - **Ketch's room** (`SmugglersTunnel/KetchBed` and his bottle are inside) and the **twin hut** north of the fire;
+  - the **market front** against hut 30, the card and tally corners under canvas, the debt post, the firewood;
+  - the **gang fire** at (34.7, 19.9) with three `Seat_Bench` and a `Seat_Log`;
+    `Quests/HiddenStashQuest/Brann_GangFireSpot` stands at (33, 19.5), between the ring and the west bench.
+- Keep clear: the boss's stair foot (40.8, 22.2), the north way (x 32.8, z 24..31.5), the hidden passage from the
+  east court (21.75, 21.3), hut 26's door.
+- The inner palisade runs behind the long room and the den (tops 5.2..6.0): nothing new may give a standing place
+  within a jump of it (the long room's chimney is 2.2 m over its roof for that reason).
+- These are distinct from the lakeside `Area1_Blockout/GangHouse`, whose stash quest remains in place.
+- The older one-shot commands `Rebuild Mafia Quarters` and `Author Mafia Buildings And Overlooks` describe geometry
+  that no longer stands: don't run them.
 
 ### Home yard art pass (`spec-area-1-home-yard-beauty-corner`)
 

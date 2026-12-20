@@ -37,6 +37,7 @@
 | `Build Gang House Prefab`, `Build Wilderness Gate Prefab`, `Place Area 1 Gang House` | `GangHouseBuilder`, `DockGateBuilder` | `Prefabs/World/GangHouse/GangHouse.prefab` and `Prefabs/World/DockGate/WildernessGate.prefab` from their models and parts files; then, in the scene, the lowered bank under the gang house's deck, the terrain hole over its basement, the old wilderness opening's barricades removed and `TollGates/TollGate_Wilderness` moved into the gateway (pipeline: `Prefabs/World/GangHouse/CLAUDE.md`); capture the sculpt, run Camp Edge and Sites, rebake afterwards |
 | `Build Cookhouse Prefab`, `Place Area 1 Canteen` | `CookhouseBuilder` | `Prefabs/World/Cookhouse/Cookhouse.prefab` from the cookhouse model and its parts file, then the canteen in the scene: levelled ground, the instance, `Canteen/Dressing`, moved gameplay objects, `RestrictedAreas/RA_CookhouseStore` (pipeline: that folder's `CLAUDE.md`); capture the sculpt and rebake afterwards |
 | `Build East Court Prefab`, `Place Area 1 East Court` | `EastCourtBuilder` | `Prefabs/World/EastCourt/EastCourt.prefab` from the east court model and its parts file, then the court in the hand-owned `TentCamp/PlayersZone`: ten graybox huts, a tarp and a fire removed, two `Camp/WallRun` logs removed for the gateway, the instance, its goods and floor beds, the door of `worker-hut-13` (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
+| `Build Gang Corner Prefab`, `Place Area 1 Gang Corner` | `GangCornerBuilder` | `Prefabs/World/GangCorner/GangCorner.prefab` from the gang corner model and its parts file, then the corner in the hand-owned `TentCamp/MafiaZone`: the graybox lodge, four huts, two tarps and the fire removed, the instance as `MafiaZone/GangCorner`, its goods and seat prefabs, the terrain holes of the boss's cellar, the den's door, Ketch's bed, three NPC spots, `RA_BossCompound/Box_Cellar` when missing (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
 | `Build Warren Prefab`, `Place Area 1 Warren` | `WarrenBuilder` | `Prefabs/World/Warren/Warren.prefab` from the Warren model and its parts file, then the quarter in the hand-owned `TentCamp`: 23 graybox huts, hovels, tarps and the old latrine removed, the instance as `TentCamp/Warren`, its goods and floor beds (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
@@ -88,7 +89,8 @@ so ground can sit below y = 0. The sculpt, paint and forest come from `Tools/Wor
   error, leaves that ground solid and goes on: the cellar is then filled with terrain until `Place Warehouse Cellar`
   is run again. No terrain run has exercised this yet. The gang house's basement has a hole of its own, cut the
   same way right after (`GangHouseBuilder.CutBasementHole`; `Place Area 1 Gang House` cuts it in the scene), and so
-  have the Wretches' burrow, shelf rooms and alcoves (`WretchesShelvesBuilder.CutHoles`).
+  have the Wretches' burrow, shelf rooms and alcoves (`WretchesShelvesBuilder.CutHoles`) and the boss's cellar
+  (`GangCornerBuilder.CutHoles`).
 - A rebuild scatters the forest from the current heights, so the first run after a sculpt changes trees on the sculpted
   ground, and a sculpt's whole-centimetre rounding can move heights by one heightmap step (1.83 cm).
 - Water is one `Water_Volume` covering the valley, top at y = −2. Any non-water ground must stay above that, and
@@ -378,7 +380,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (240, raised from 200 for the Stoneworks and the Warren) in all, 239 used: a new route or puddle needs a higher cap.
+  `MAX_DECALS` (248, raised from 200 for the Stoneworks, the Warren and the gang corner) in all, 247 used: a new route or puddle needs a higher cap.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -473,6 +475,9 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   `Walkway_*`).
 - A run replaces its roots whole, with no undo, and hand edits only survive through a capture (**Hand edits**), so move
   any art out of a root and take that root out of the tool before rerunning.
+- **Rebuilding a generated prefab can hand a piece's added children to the instance's root:** when a piece changes in
+  the prefab, objects added under it in the scene (a `Goods` holder) lose their parent and land on the root, at its
+  origin. `GangCornerBuilder.BuildGoods` removes root-level `Goods`; check the root's children after a rebuild.
 - **Rebuilding a generated prefab can drop the scene's hand-moved poses:** `SaveAsPrefabAsset` renumbers objects that share a name
   (`Props`, `Colliders`). Compare the instance before and after a rebuild; `FightPitBuilder` restores them itself.
 - `Area1_Blockout/FightPit/Ring` is **hand-owned** too (placed by `Place Area 1 Fight Pit`, left as it stands by a rerun).
@@ -658,6 +663,9 @@ Ruins 2) from its per-point `heights`.
 
 These author hand-owned geometry once; they are not part of the run order.
 
+- **The two Mafia commands below describe graybox that no longer stands** (replaced by the boss's compound and the
+  gang corner, 2026-12): don't run them. Kept for history until `Area1MafiaBlockout` is removed.
+
 - **`Tools/World/Rebuild Mafia Quarters`** moves `TentCamp/MafiaZone/MafiaQuarters` to fixed coordinates and replaces
   its children. It refuses when another solid collider stands inside the wall footprint, a coarse check that does not
   cover the roof overhang, the doorstep or `GapBoards`; rerunning it discards hand edits made inside the root.
@@ -709,6 +717,14 @@ These author hand-owned geometry once; they are not part of the run order.
   moved by hand stay as they are; goods and beds are rebuilt. Never saves, never bakes. Contract:
   `Prefabs/World/EastCourt/CLAUDE.md`.
 
+- **`Tools/World/Place Area 1 Gang Corner`** (`GangCornerBuilder.Place`) edits the hand-owned `TentCamp/MafiaZone`,
+  `SmugglersTunnel/KetchBed`, Ketch's bottle, `Spot_Silas_Night`, `Spot_Cassius_Night`, `Brann_GangFireSpot` and
+  `RA_BossCompound` by design, so it uses `GameObject.Find`. Rerunnable: an existing `GangCorner` root and pieces moved
+  by hand stay; goods and seats are rebuilt; the bed and the spots are put on their pieces. It opens the cellar's
+  terrain holes, and refuses before any change when those holes don't fall on the terrain's cells, when the boss's
+  hall does not stand over the flight, or when the `Cellar` piece was moved. Never saves, never bakes. Contract:
+  `Prefabs/World/GangCorner/CLAUDE.md`.
+
 - **`Tools/World/Place Area 1 Warren`** (`WarrenBuilder.Place`) edits the hand-owned `TentCamp` (`PlayersZone`,
   `WretchesCorner`) and removes `Area1_Blockout/Latrine (1)` by design, so it uses `GameObject.Find`. Rerunnable: an
   existing `Warren` root and pieces moved by hand stay; goods and beds are rebuilt. It changes no terrain, never
@@ -736,14 +752,15 @@ These author hand-owned geometry once; they are not part of the run order.
   Measure the ramp on the terrain, not in the plan: samples lie
   about 1 m apart, and a plan of 24° came out at 37° where the shelf cut into the ramp. Tests: `EastShoreRulesTests`.
 - **A new stony zone takes clutter from the rest of the camp**: stones and pebbles already sit at their caps, so each
-  new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,076 of the 1,130
-  `CampClutterRules.MAX_TOTAL` allows (raised from 899 / 900 for the Stoneworks and the Warren, on the user's word;
-  1,052 pieces placed): run a trial scatter, set each cap just above what it used, and compare the pieces before and after by id
+  new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,087 of the 1,130
+  `CampClutterRules.MAX_TOTAL` allows (raised from 899 / 900 for the Stoneworks, the Warren and the gang corner, on
+  the user's word; 1,067 pieces placed). **A cap is taken over the candidates, before the scene rejects any**: four new
+  straw candidates under a cap one above the count placed dropped two straws of other sites: run a trial scatter, set each cap just above what it used, and compare the pieces before and after by id
   to prove no other site lost one. `CampClutterRulesTests.Parse_RefusesBrokenData` holds a total over the guard. Beside big rocks it also gets wall-foot straw and grass (a rock's collider
   counts as a wall): delete those and capture. Rock-layer paint left from an old cliff stays through a repaint
   (`CampGroundRules.Weights` keeps it): paint it over, then capture.
 
-Site facts for all of them: `Scenes/STARTING_TOWN.md` → Mafia buildings / Home yard art pass / Hut rollout.
+Site facts for all of them: `Scenes/STARTING_TOWN.md` → Gang corner and the boss's compound / Home yard art pass / Hut rollout.
 
 ---
 

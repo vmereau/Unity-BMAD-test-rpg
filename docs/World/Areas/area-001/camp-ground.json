@@ -8,6 +8,7 @@
     { "id": "fishery-bank", "min": [-41, 59.4], "max": [-10, 62.4], "ground": "grass", "edge": 1.5 },
     { "id": "fishery-beach", "min": [-41, 62.4], "max": [-3, 77.5], "ground": "trodden", "edge": 2 },
     { "id": "boss-shelf", "min": [44, 9.3], "max": [65, 17.5], "ground": "grass", "edge": 1.5 },
+    { "id": "gang-square", "min": [21.5, 9.3], "max": [42, 32.3], "ground": "packed", "edge": 1.5 },
     { "id": "pit-west-bank", "min": [37, 10], "max": [46.5, 28], "ground": "grass", "edge": 2 },
     { "id": "east-court", "min": [8.5, 9.5], "max": [25, 26.5], "ground": "packed", "edge": 1.5 },
     { "id": "wretches-corner", "min": [-32, 30], "max": [-14, 51], "ground": "packed", "edge": 3 },
@@ -42,6 +43,13 @@
     { "id": "boss-stair", "ground": "trodden", "width": 2.0, "points": [[33, 18.5], [37, 21.5], [40.8, 22.6]] },
     { "id": "boss-garden-path", "ground": "trodden", "width": 1.5, "points": [[55.9, 16.1], [56.75, 14.6], [56.75, 12.35], [56.75, 10.6]] },
     { "id": "boss-garden-beds", "ground": "trodden", "width": 1.5, "points": [[56.75, 12.35], [61.05, 12.35], [61.05, 14.5]] },
+    { "id": "gang-long-room", "ground": "trodden", "width": 1.8, "points": [[34.0, 19.3], [32.4, 16.0], [30.7, 13.3]] },
+    { "id": "gang-den", "ground": "trodden", "width": 1.6, "points": [[35.5, 19.0], [37.4, 16.4], [38.8, 14.5], [40.8, 13.1]] },
+    { "id": "gang-ketch", "ground": "trodden", "width": 1.5, "points": [[33.8, 20.9], [31.6, 24.0], [29.8, 26.7]] },
+    { "id": "gang-twin", "ground": "trodden", "width": 1.6, "points": [[35.2, 21.0], [36.4, 23.2], [37.5, 25.0]] },
+    { "id": "gang-north-way", "ground": "trodden", "width": 2.0, "points": [[34.0, 21.2], [32.9, 24.0], [32.7, 28.0], [32.8, 31.8]] },
+    { "id": "gang-hidden-passage", "ground": "trodden", "width": 1.3, "points": [[32.4, 20.0], [28.2, 20.4], [24.6, 20.9], [21.75, 21.3]] },
+    { "id": "gang-market", "ground": "trodden", "width": 1.5, "points": [[24.4, 31.6], [28.2, 31.6], [32.6, 31.2]] },
     { "id": "east-court-gate", "ground": "trodden", "width": 2.0, "points": [[6.8, 20.6], [9, 20.5], [12.2, 20.2], [15, 19.9]] },
     { "id": "east-court-north", "ground": "trodden", "width": 1.8, "points": [[15.8, 21.4], [16.4, 24.8], [17, 28.5], [17, 30.2]] },
     { "id": "east-court-bunk", "ground": "trodden", "width": 1.5, "points": [[15.6, 18.6], [14.6, 15.8], [13.2, 13.8], [11.85, 13.2]] },
@@ -94,6 +102,11 @@
     { "at": [-28.0, 70.2], "radius": 1.5, "ground": "wet" },
     { "at": [55.7, 14.95], "radius": 0.9, "ground": "wet" },
     { "at": [40.8, 22.8], "radius": 1.0, "ground": "wet" },
+    { "at": [34.7, 19.9], "radius": 2.6, "ground": "trodden" },
+    { "at": [30.8, 11.2], "radius": 0.9, "ground": "mud" },
+    { "at": [30.8, 15.6], "radius": 0.9, "ground": "wet" },
+    { "at": [37.7, 11.8], "radius": 0.9, "ground": "mud" },
+    { "at": [41.2, 16.4], "radius": 0.8, "ground": "wet" },
     { "at": [16.8, 19.7], "radius": 2.2, "ground": "trodden" },
     { "at": [12.15, 13.2], "radius": 0.8, "ground": "wet" },
     { "at": [16.1, 12.9], "radius": 0.9, "ground": "wet" },
@@ -139,7 +152,7 @@
     "version": 1,
     "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): small kit pieces scattered by Tools/World/Scatter Area 1 Camp Clutter. cells: expected pieces per 1 m cell (stony: times the Stony weight; rockFoot: at a camp rock or cliff foot; wallFoot: at a wall foot, times the Stony weight). recipes: pieces round an anchor. caps: most pieces per kind.",
     "seed": 7,
-    "caps": { "stone": 366, "pebble": 516, "rubble": 22, "chips": 26, "bark": 26, "straw": 25, "charcoal": 49, "ash": 46 },
+    "caps": { "stone": 366, "pebble": 516, "rubble": 22, "chips": 29, "bark": 30, "straw": 29, "charcoal": 49, "ash": 46 },
     "cells": {
       "stony": { "stone": 0.6, "pebble": 1.1 },
       "rockFoot": { "stone": 0.9, "pebble": 1.0, "rubble": 0.12 },
@@ -187,7 +200,11 @@
       { "id": "pit-casks", "recipe": "goods", "path": "Area1_Blockout/FightPit/Ring/Pieces/BettingCask", "footprint": 0.4, "radius": 0.7 },
       { "id": "stoneworks-basket", "recipe": "basket", "path": "Area1_Blockout/WorkshopYard/Pieces/FireCorner", "footprint": 0.9, "radius": 0.4, "underCover": true },
       { "id": "stoneworks-pen-shelter", "recipe": "goods", "path": "Area1_Blockout/WorkshopYard/Pieces/PenShelter", "footprint": 1.2, "radius": 1.2 },
-      { "id": "stoneworks-feed-store", "recipe": "goods", "path": "Area1_Blockout/WorkshopYard/Pieces/FeedStore", "footprint": 1.1, "radius": 0.7 }
+      { "id": "stoneworks-feed-store", "recipe": "goods", "path": "Area1_Blockout/WorkshopYard/Pieces/FeedStore", "footprint": 1.1, "radius": 0.7 },
+      { "id": "gang-fire", "recipe": "fire", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/GangFire", "footprint": 1.3, "radius": 0.7 },
+      { "id": "gang-firewood", "recipe": "wood", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/FirewoodStack", "footprint": 0.8, "radius": 1.3 },
+      { "id": "gang-market", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/MarketFront", "footprint": 1.3, "radius": 0.9, "underCover": true },
+      { "id": "gang-landing-casks", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/LandingCasks", "footprint": 0.7, "radius": 0.9 }
     ],
     "areas": [
       { "id": "broken-stretch", "at": [2.8, 54.4], "radius": 3.6, "counts": { "stone": 16, "pebble": 18, "rubble": 2, "chips": 2, "bark": 4 } },
@@ -252,7 +269,9 @@
       { "id": "fort-sledge", "kind": "ruts", "width": 1.6, "tile": 4, "points": [[37, -24], [33.2, -21.4], [29.4, -19.2], [26.6, -18.2]] },
       { "line": "stoneworks-sledge-gap", "kind": "ruts", "width": 1.6, "tile": 4 },
       { "line": "stoneworks-row", "kind": "prints", "width": 1.0, "tile": 2 },
-      { "line": "stoneworks-bay", "kind": "prints", "width": 1.0, "tile": 2 }
+      { "line": "stoneworks-bay", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "gang-long-room", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "gang-den", "kind": "prints", "width": 1.0, "tile": 2 }
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
     "anchors": { "recipes": ["fire", "basket"], "kind": "ash", "scale": 1.0 }
