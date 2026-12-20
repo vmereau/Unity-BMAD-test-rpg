@@ -87,9 +87,10 @@ namespace Game.Player
 
         private void Update()
         {
-            if (_seat == null) return;
+            if (ReferenceEquals(_seat, null)) return;
             _lockedFrames = CursorManager.IsLocked ? _lockedFrames + 1 : 0;
-            if (_stateManager == null || _stateManager.IsDead || _stateManager.IsIncapacitated || _stateManager.IsScriptedHold
+            // _seat == null here = destroyed with its region (unload, load): stand up, else IsSeated stays on for good.
+            if (_seat == null || _stateManager == null || _stateManager.IsDead || _stateManager.IsIncapacitated || _stateManager.IsScriptedHold
                 || _stateManager.IsAggroed || _seat.Occupant != gameObject || !_seat.isActiveAndEnabled)
             {
                 StandUp(true);
@@ -117,15 +118,18 @@ namespace Game.Player
         /// </summary>
         public void StandUp(bool moveToApproach)
         {
-            if (_seat == null) return;
+            // ReferenceEquals: a seat destroyed with its region (a load reloads it before the player restore) is Unity-null
+            // but still held — the seated state must be cleared all the same.
+            if (ReferenceEquals(_seat, null)) return;
             Seat seat = _seat;
             _seat = null;
-            if (moveToApproach && seat.Approach != null)
+            bool seatAlive = seat != null;
+            if (moveToApproach && seatAlive && seat.Approach != null)
                 Place(seat.Approach.position, Quaternion.Euler(0f, seat.Approach.eulerAngles.y, 0f));
             if (_controller != null) _controller.ResetVerticalVelocity();
             if (_stateManager != null) _stateManager.SetSeated(false);
-            seat.Release(gameObject);
-            GameLog.Info(TAG, $"Player stands up from {seat.name}");
+            if (seatAlive) seat.Release(gameObject);
+            GameLog.Info(TAG, $"Player stands up from {(seatAlive ? seat.name : "a removed seat")}");
         }
 
         // A CharacterController overrides a direct transform write: off, place, on.

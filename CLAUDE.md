@@ -203,6 +203,9 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
   assembly that compiled, so new tests are silently absent. Read the console for `error CS` before trusting a pass. A
   compile error anywhere also keeps `manage_editor(play)` from entering Play while it answers "Entered play mode".
 - A test run can also save `Core.unity` with font-override noise: check `git status` afterwards and restore it.
+- **Anything changed in Play is lost when Play stops**: a routine spot, seat or bed approach moved (or created) through
+  `execute_code` / `manage_gameobject` while playing comes back at its old place. Test the move in Play, then redo it
+  in edit mode and save the scene.
 - The scene-loading quirk (`manage_scene(load)` can't reach sub-folder scenes) lives in `Scenes/CLAUDE.md`.
 
 ---
@@ -239,6 +242,7 @@ and `project-context.md` — apply those too.
 | HIGH | Editor script under `Scripts/Editor/` without `#if UNITY_EDITOR` — breaks player builds |
 | MEDIUM | Public method on MonoBehaviour dereferences a `[SerializeField]` dependency without a null guard — `Awake` setting `enabled = false` does NOT block external callers from reaching public methods; add `if (_dep == null) return;` at the top of every public method that uses a serialized dependency |
 | MEDIUM | Spec changes a player-visible string or behavior (prompt, label, format) but EditMode tests still assert the old value — grep `Assets/Tests/` for the old value in the same session |
+| MEDIUM | `GetComponent<T>() ?? AddComponent<T>()` (or `?.` on a Unity object) — a missing component is a Unity fake null, not C# null, so `??` never adds it; use `TryGetComponent(out T c) ? c : AddComponent<T>()` |
 | MEDIUM | `.meta` file manually created and missing `MonoImporter` block — Unity may regenerate with new GUID on reimport, breaking prefab script references |
 | LOW | `private const string TAG` declared in a class that has no `GameLog.*` calls — dead code, remove it |
 | LOW | `[SerializeField]` field declared but never read or written in code — remove unless a future story explicitly needs it |

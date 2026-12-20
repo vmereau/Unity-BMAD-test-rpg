@@ -106,6 +106,16 @@ namespace Game.AI
             return best;
         }
 
+        /// <summary>
+        /// A routine walk stopped at the end of a partial path: true = walk on from here (ask for a new path). A long
+        /// commute (over ~200 m) can come back partial from the path search limit, not from a gap, and the next path from
+        /// its end goes through. Walks on while the spot is still beyond twice the arrival threshold and this stop is
+        /// more than 1 m from the previous partial end (progress); the same end twice = really unreachable.
+        /// </summary>
+        public static bool ShouldWalkOnFromPartialEnd(float flatDistanceLeft, float arrivalThreshold,
+            float flatDistanceFromLastPartialEnd)
+            => flatDistanceLeft > arrivalThreshold * 2f && flatDistanceFromLastPartialEnd > 1f;
+
         /// <summary>Index of the point closest to <paramref name="from"/> on the XZ plane, or -1 when empty.</summary>
         public static int NearestIndex(IReadOnlyList<Vector3> points, Vector3 from)
         {

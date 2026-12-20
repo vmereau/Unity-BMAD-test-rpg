@@ -8,6 +8,15 @@ generic in-game item: `ItemSO`, pickable world prefab, URP Lit material and inve
 by the editor builder `Game.Editor.ItemAssetBuilder` (`Assets/_Game/Editor/Items/ItemAssetBuilder.cs`) —
 this command collects the values, runs it and verifies the result. Never call `generate_image`.
 
+**From an existing kit prop instead** (no Meshy folder: a cup, a goblet, a jug from an imported pack): use
+`Game.Editor.ItemAssetBuilder.BuildFromKitPrefab(new Game.Editor.KitItemBuildRequest { SourcePrefab = "Assets/...prefab",
+Name, DisplayName, Description, MaxStacks, BuyValue, SellValue, TargetSize (0 = the kit's own scale), ModelEuler,
+IsTradeGood })` (`Editor/Items/ItemAssetBuilder.Kit.cs`): the item's `Model` copies the prop's LOD0 renderers, the kit is
+never moved or edited. It makes no icon: select the `ItemSO` and run `Tools/Items/Render Icon From Model`
+(`ItemIconRenderer.Render(itemPath, objectEuler)` / `RenderMany` from code; overwrites `Item_<Name>_Icon.png`). Placing
+the goods in a scene: `Editor/Items/ItemPlacementUtility` (`PlacePickup`, `PlaceOwnedBox`). Precedent: spec-camp-trade-goods.
+Steps 3 and 6 below then don't apply.
+
 ## Step 1 — Load the rules
 
 Read `Assets/_Game/ScriptableObjects/Items/CLAUDE.md` and `Assets/_Game/Prefabs/Items/CLAUDE.md`.

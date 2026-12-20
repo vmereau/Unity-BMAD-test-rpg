@@ -47,7 +47,10 @@
   mid-conversation); snaps don't. A snap while Suspicious / Watching / KeepingWatch drops the flow (perception reset, watched area cleared) and warps;
   combat / Pursuing / Confronting keep the target for their exit (walk). Requests before `Start` completed, on a disabled
   brain or a corpse (`EntityHealth.IsDead`, incl. save-restored ones) are stored only. Pushed > 2× the arrival threshold
-  off the spot → walks back; a partial path logs one warning.
+  off the spot → walks back; a partial path logs one warning. A long commute (~200 m and more, e.g. the
+  camp → quarry) can come back `PathPartial` from the path search limit although the spot is reachable: stopping at a partial
+  end farther than 2× the threshold from the spot, the NPC walks on from there once per new end
+  (`NpcRoutineSchedule.ShouldWalkOnFromPartialEnd`); the warning is only logged when the same end comes back (truly cut off).
 - No clock (region played without Core) → the first all-day block (`FindAllDayBlock`) applies once (snap), else no
   routine (idle wander); one info log.
 - `TryGetWakeHour(out hour)` = end hour of the longest timed Sleep block (a nap doesn't count) (`NpcRoutineSchedule.FindSleepEndHour`): the start of
@@ -90,7 +93,9 @@
   `talkGroupRadius` form a group (static `Talkers`, sorted by a per-instance counter: `GetInstanceID` is an error in
   Unity 6.6). The word passes every `talkTurnSeconds` (`SpeakerIndex` from the shared clock); the speaker plays
   `speakerGestures` through `EntityBrain.PlayCrowdClip`, listeners nod (`listenerGestures`, `listenChance`). On arrival
-  each faces the middle of its group. Point two spots at each other. Alone = stands.
+  each faces the middle of its group. Point two spots at each other. Alone = stands. **Spot spacing:** a group's
+  spots must lie within `talkGroupRadius` (4 m) of each other (the masons' 4.3 m apart stood alone) and over 4 m from any
+  other group's spots: groups are gathered per NPC, so an overlap makes two members disagree on who speaks.
 - `sitTalkState` is a hook only (seated talk clips exist, `Activity_sit talking 1..3`, unused).
 - Authoring: Work block = `activity` Work + `workKind` + `spot` (facing = the work direction); Sit block = `activity` Sit
   + `seat` (a `Seat` slot of a `Prefabs/World/Seats/` instance; `spot` unused); Talk block = `activity` Talk + `spot`.
@@ -114,7 +119,11 @@
   radius hostile (monster), a hit (`HandleHealthChanged`), a stance break, a knockout, `StartBrawl` and `WakeByPlayer()`
   (`NPCPresence` "Wake" prompt, no dialogue) also wake it. Every exit goes through `ExitSleepPose(warp)`: animation /
   perception awake, bed released, agent updates back on, body warped to the approach. Death passes `warp: false` (the
-  ragdoll takes the body where it lies). `OnDisable` exits too.
+  ragdoll takes the body where it lies). `OnDisable` exits too. **Teardown:** on a region unload, a load or Play
+  stopping, the surface's NavMesh is gone before the NPC's `OnDisable` (`isOnNavMesh` still reads true that frame, only
+  `NavMesh.SamplePosition` tells), so `WarpOutOfPose` skips the warp when no NavMesh is loaded within 50 m (no "Failed to
+  create agent" / "could not warp out of bed" noise); the warning stays for an exit point authored off a loaded NavMesh.
+  Seats exit the same way.
 - **Back to sleep:** every wake (trespass and fights included) sets `_sleepWaitQuiet`; at the bed the NPC faces the player
   and lies down only after the player has stayed beyond its walk hearing radius (or is gone) for
   `StealthConfigSO.sleepResumeDelay` (10 s) (`NpcSleepRules`). A snap or a block change to another bed / no bed clears the

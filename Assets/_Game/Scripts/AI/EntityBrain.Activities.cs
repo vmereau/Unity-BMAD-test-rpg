@@ -99,7 +99,7 @@ namespace Game.AI
                 Vector3 destination = hadPath ? _agent.destination : position;
                 bool stopped = agentLive && _agent.isOnNavMesh && _agent.isStopped;
                 RestoreAgentUpdates();
-                if (agentLive && !_agent.Warp(position))
+                if (agentLive && !WarpOutOfPose(position))
                     GameLog.Warn(TAG, $"{gameObject.name}: could not warp off seat {seat.name} to {position}");
                 transform.position = position;
                 if (approach != null) transform.rotation = Quaternion.Euler(0f, approach.eulerAngles.y, 0f);

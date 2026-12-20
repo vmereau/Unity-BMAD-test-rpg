@@ -110,5 +110,20 @@ namespace Tests.EditMode
             Assert.AreEqual(-1, NpcRoutineSchedule.FindSleepEndHour(new List<NpcRoutineBlock> { Sleep(0, 0) }));
             Assert.AreEqual(-1, NpcRoutineSchedule.FindSleepEndHour(null));
         }
+
+        [Test]
+        public void PartialEnd_FarFromSpot_FirstStop_WalksOn()
+        {
+            // 250 m quarry commute: the first path ended 40 m short (search limit), never stopped there before.
+            Assert.IsTrue(NpcRoutineSchedule.ShouldWalkOnFromPartialEnd(40f, 0.5f, float.PositiveInfinity));
+            Assert.IsTrue(NpcRoutineSchedule.ShouldWalkOnFromPartialEnd(40f, 0.5f, 30f)); // progress since the last end
+        }
+
+        [Test]
+        public void PartialEnd_SameEndAgain_OrCloseToSpot_Stops()
+        {
+            Assert.IsFalse(NpcRoutineSchedule.ShouldWalkOnFromPartialEnd(40f, 0.5f, 0.3f)); // no progress: unreachable
+            Assert.IsFalse(NpcRoutineSchedule.ShouldWalkOnFromPartialEnd(0.9f, 0.5f, float.PositiveInfinity)); // arrived
+        }
     }
 }

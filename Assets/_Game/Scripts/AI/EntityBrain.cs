@@ -263,6 +263,7 @@ namespace Game.AI
         private Quaternion _spawnRotation;
         private bool _routineWalk; // Idle anchored on a routine target: walk there, then face its rotation
         private bool _warnedPartialRoutinePath;
+        private Vector3 _lastPartialRoutineEnd = Vector3.positiveInfinity; // where the last partial routine path ended
         // Sleep (spec-npc-routine-sleep): the routine's bed (Sleep block, spot = its approach), the bed lain in, and a
         // woken sleeper's wait for quiet before lying down again.
         private Game.World.Bed _routineBed;
@@ -738,6 +739,21 @@ namespace Game.AI
             }
             else if (_agent.remainingDistance > threshold) return;
 
+            if (_agent.pathStatus == NavMeshPathStatus.PathPartial && _agent.isOnNavMesh)
+            {
+                // A long commute can come back partial from the path search limit: walk on from its end while that
+                // makes progress (NpcRoutineSchedule.ShouldWalkOnFromPartialEnd); the same end twice = unreachable.
+                Vector3 left = _idleOrigin - transform.position;
+                left.y = 0f;
+                Vector3 fromLastEnd = transform.position - _lastPartialRoutineEnd;
+                fromLastEnd.y = 0f;
+                if (NpcRoutineSchedule.ShouldWalkOnFromPartialEnd(left.magnitude, threshold, fromLastEnd.magnitude))
+                {
+                    _lastPartialRoutineEnd = transform.position;
+                    _agent.SetDestination(_idleOrigin);
+                    return;
+                }
+            }
             if (_agent.pathStatus != NavMeshPathStatus.PathComplete && !_warnedPartialRoutinePath)
             {
                 _warnedPartialRoutinePath = true;
@@ -3221,6 +3237,7 @@ namespace Game.AI
             Vector3 target = _routineSpot != null ? _routineSpot.position : _spawnPosition;
             TransitionToIdle(target);
             _routineWalk = true;
+            _lastPartialRoutineEnd = Vector3.positiveInfinity;
             if (_agent.isOnNavMesh && !_agent.SetDestination(target))
                 GameLog.Warn(TAG, $"{gameObject.name}: routine spot {target} is unreachable");
         }
@@ -3375,13 +3392,23 @@ namespace Game.AI
                 Vector3 position = approach != null ? approach.position
                     : agentLive ? _agent.nextPosition : transform.position;
                 RestoreAgentUpdates();
-                if (agentLive && !_agent.Warp(position))
+                if (agentLive && !WarpOutOfPose(position))
                     GameLog.Warn(TAG, $"{gameObject.name}: could not warp out of bed to {position}");
                 transform.position = position;
                 if (approach != null) transform.rotation = Quaternion.Euler(0f, approach.eulerAngles.y, 0f);
             }
             if (bed != null) bed.Release(gameObject);
             if (_state == EntityState.Sleeping) _state = EntityState.Idle;
+        }
+
+        // Warps the agent to a bed / seat exit point; false = no NavMesh at the point although one is loaded (an approach
+        // authored off the mesh: the caller warns). No NavMesh loaded within 50 m = a region unload or Play stopping (the
+        // surface's data goes before the NPC's OnDisable; isOnNavMesh still reads true that frame): no warp, no warning,
+        // since Warp would only log "Failed to create agent". The caller places the body either way.
+        private bool WarpOutOfPose(Vector3 position)
+        {
+            if (NavMesh.SamplePosition(position, out _, 1f, NavMesh.AllAreas)) return _agent.Warp(position);
+            return !NavMesh.SamplePosition(position, out _, 50f, NavMesh.AllAreas);
         }
 
         // Agent position / rotation updates back on after the sleep pose turned them off.

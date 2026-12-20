@@ -228,6 +228,10 @@ keeps the data in memory, so a scene save drops the reference and the next bake 
 on disk, refresh, then `AssetDatabase.MoveAsset` the new one onto the old name (a disk rename leaves the binary
 asset's internal name stale). The `.meta` GUID then changes in git, which is expected.
 
+From MCP `execute_code`: `NavMeshAssetManager` (`Unity.AI.Navigation.Editor`, internal) is a `ScriptableSingleton`, so
+its `instance` lives on the base type: `mgrType.BaseType.GetProperty("instance", BindingFlags.Static | BindingFlags.Public
+| BindingFlags.FlattenHierarchy)`, then invoke `StartBakingSurfaces(new UnityEngine.Object[] { surface })`.
+
 - Scene bakes collect render meshes, so an invisible collider never blocks the NavMesh: add a Not Walkable
   `NavMeshModifierVolume` where agents could reach it. Rails, bars and posts too thin for a bake need one too.
 - A `MeshRenderer` on `ShadowsOnly` draws only into the shadow map but is collected; a disabled renderer isn't.

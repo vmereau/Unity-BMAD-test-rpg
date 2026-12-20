@@ -59,6 +59,9 @@ another voice. A linked voice without clips is silent (subtitles only): record t
 uses is asked for all of them), then link the NPC and record its own. `/NPC:voice <NPC>` does all of it. **Voicing an NPC's dialogues:** tick
 `_voiced` (and the delivery) on its text nodes: the tool then asks its voice for them (Old Hobb, `Voice_OldMale1_Finley`, is the first). After changing a voice: `Tools/Audio/NPC Voices` → **Update VOICES.md** (tested). `_ownBarks` gives an NPC its own set for a
 situation (`BarkKind`), in `<Npc>/Barks/Barks_<Folder>_<Kind>` (Warden, GangDoorman); unlisted = shared lines in its own voice.
+**A bark set or voiced node inside an NPC folder becomes an own line of every NPC in that folder** (`VoiceLineCatalog`
+groups by folder, not by `_ownBarks`): put a new NPC that must not inherit them in its own folder (the camp guards live in
+`CampGuard/`, not `CompanyGuard/`, whose arrival-escort lines would otherwise be asked of them — `VoiceReportTests`).
 
 **Head:** every new NPC gets a **talking head** in `NPCEntity._head` (`Data/Characters/Heads/HeadAppearance_<Name>Talking`: blinks, looks at the
 player, lip sync) and a `_skinTone`. Borrow one that fits, or give a named character their own with `/characters:portrait-face` (sharper, with

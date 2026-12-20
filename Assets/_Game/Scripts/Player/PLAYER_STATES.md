@@ -15,6 +15,10 @@ of `IsBusy` (every `Can*` false), and added to `DodgeController`, `InteractionSy
 action still stands the player up). `PlayerAnimationDriver` holds movement at 0 and plays the seat's state through
 `PlayActivity` while seated, `StopActivity` on standing. Flow, refusals and stand-up inputs: `Scripts/World/INTERACTION.md`
 → Seats. Save: `PlayerSaveAdapter._seating` — captured at the seat's approach pose, a load stands up first.
+**A seat destroyed under the player** (a load reloads the region before the player restore; a region unload) is Unity-null
+but still held: `StandUp` / `Update` test the field with `ReferenceEquals` and clear `IsSeated` anyway (before
+spec-camp-population-fixes a load while seated left `IsSeated` true for good — busy, unable to move or sit;
+`PlayerSeatingTests`).
 
 ---
 
