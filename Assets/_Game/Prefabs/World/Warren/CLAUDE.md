@@ -33,7 +33,9 @@ is no `blender` on the PATH of this machine: run it in a Blender session,
   same-named objects, which loses a hand-moved pose).
 - **Nothing a player uses is modelled.** The nine beds are `Bed_FloorPallet` goods (three under the gallery, two
   under the stilt hut, three in the shed, one under the lean-to): places to sleep, no owner. The Warren has no
-  door, loot, seller, NPC or restricted area.
+  door, loot, seller or restricted area. Three camp workers sleep in its beds (two `BankRow`, one `StiltHut`) through
+  hand children `NpcApproach` / `NpcSleepAnchor` on those goods, lost on a place run: re-add them
+  (`Scenes/STARTING_TOWN.md` → Camp roster).
 - **Goods** (`<piece>/Goods`, rebuilt on every place run, out of the bake): the floor beds, `Clutter_Straw` under
   the gallery, two bowls in the den.
 

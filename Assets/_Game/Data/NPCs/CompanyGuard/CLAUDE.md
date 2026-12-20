@@ -4,6 +4,8 @@
 >
 > **Status: draft.** Arrival escort guards of event-001 (`spec-area-1-arrival-escort-beating`). Two nameless rank-and-file
 > guards share this identity; each has its own entity asset so each keeps its own `KilledFact`.
+> The camp's other nameless Company guards (posts, patrols) are in `CampGuard/`, not here: every NPC in this folder
+> owns the `Barks_Arrival_*` sets.
 
 ---
 

@@ -635,7 +635,7 @@ bays, `PlayersZone/worker-tarp-north (6)` and the graybox `Fire`. Contract: `Pre
 `PlayersZone/EastCourt` (x 7..25, z 9.5..30) replaced ten huts, `worker-tarp-south` and the graybox `Fire` with a
 court round one fire: a bunkhouse (five pallets, doors east and north), a twin hut (west room to the court under a
 porch, east room to the lane north), a long hut with a bark roof, an open sleeping shed against the inner palisade
-with three `Bed_FloorPallet` (places to sleep, no owner), log seats, a woodpile and a lantern pole. Pieces, place
+with three `Bed_FloorPallet` (places to sleep, no owner; Ebb and two crowd workers sleep in them), log seats, a woodpile and a lantern pole. Pieces, place
 command and limits: `Prefabs/World/EastCourt/CLAUDE.md`; look: `Art/Environment/Camp/EAST_COURT_CONCEPTS.md`.
 
 - **Ways in:** the gateway cut in `Camp/WallRun` at (9, 19.9), in line with `Flag_3` (clear way about 2.2 m); the
@@ -655,7 +655,7 @@ four huts of `PlayersZone`, nine hovels and nine tarps of `WretchesCorner` and t
 quarter round one fire: a plank gallery on posts along the bank's foot with three huts on it and sleeping bays
 under it, a lookout above its north end (floor y 4.3), a two-floor loft house and a twin hut on stilts joined to
 the gallery by two plank bridges, a den with a still and an open sleeping shed against the inner palisade, a
-lean-to and a latrine corner. Nine `Bed_FloorPallet` (places to sleep, no owner); no NPC, seller, loot or restricted
+lean-to and a latrine corner. Nine `Bed_FloorPallet` (places to sleep, no owner; three camp workers sleep in them, → Camp roster); no seller, loot or restricted
 area. Pieces, place command and limits: `Prefabs/World/Warren/CLAUDE.md`; look:
 `Art/Environment/Camp/WARREN_CONCEPTS.md`.
 
@@ -686,6 +686,36 @@ area. Pieces, place command and limits: `Prefabs/World/Warren/CLAUDE.md`; look:
 - His 21–06 routine block is Sleep in it.
 - Moving the bed or the box means rechecking the approach on the NavMesh. Moving the box or rerunning the dresser with
   new prop positions means rechecking the NavMesh path to that spot.
+
+---
+
+## Camp roster (spec-camp-worker-roster, hand-owned)
+
+Fifteen nameless workers (`NPCs/Workers/CampWorker_<Field|Quarry|Timber><1..5>`) and five nameless guards
+(`NPCs/Company/CompanyGuard_<FarmWatch|QuarryRoad|SideEntrance|NorthPost|NightPatrol>`), all `NPC_base Variant` instances.
+Routines: `Scripts/AI/NPC/CLAUDE.md` → routine cast; data, heads, purses: `Data/NPCs/CampWorker/` and `Data/NPCs/CampGuard/`.
+Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_CompanyGuard_<Post>_<Post|Yard|Drill>`, routes
+`NpcPatrolRoutes/CompanyGuard_FarmWatch` and `_NightPatrol`.
+
+| Root (hand-owned) | Holds |
+|-------------------|-------|
+| `Camp/WorkGangTents` | `Bed_Field1..5` (`Bed_FloorPallet` in `WorkGangTents/Tent_0..4`, owned, "Worker's bed"; `Bed_Field5`'s approach is on the tent's back side, a sack blocks the front), `Seat_FireRing_Log_A` / `_Log_B` / `_Stool` round the fire ring (−59.4, 28.2) |
+| `Camp/Garrison` | `GuardBed_FarmWatch` / `_QuarryRoad` / `_SideEntrance` / `_NorthPost` (`Bed_WorkerPallet` on barracks `Bunk_2..5`, owned, "Guard's bunk"; NightPatrol hot-bunks in FarmWatch's), `Seat_Well_Bench` by the garrison well (under 1.2 m) |
+| `Camp/Farm` | `Seat_Well_Bench` by the farm well (the field hands' noon) |
+| `Camp/TimberYard` | `Seat_Shelter_Log` (the sawyers' noon) |
+| `Camp/Warren` | `Seat_CourtFire_Bench`, `Seat_CourtFire_Stool` by the Warren's court fire |
+
+- Own board huts: `PlayersZone/worker-hut-02 (4)` (Quarry3), `(11)` (Timber1), `(12)` (Timber2): `WorkerBed_<Key>`
+  (`Bed_WorkerPallet`, owned) under `Area1_Blockout/TentCamp/PlayersZone`, each hut's `RestrictedArea` switched on
+  with its owner and one warning.
+- Generated beds slept in (left **free**, no owner: the site docs call them places to sleep for anyone): Shelves
+  `Hovel_2` / `Hovel_3` (Quarry1 / 2), Stoneworks `Hut_0` / `Hut_1` (Quarry4 / 5), Warren `BankRow` two beds (Timber3 / 4)
+  and `StiltHut` (Timber5), the east court shed's middle / east (crowd workers Quarry / Timber), the home yard's
+  `TarpBayEast` bed (crowd worker Field). Each got hand children `NpcApproach` (local (−0.95, 0.03, 0), yaw 90) and
+  `NpcSleepAnchor` ((0.2, −0.78, 0), yaw 270) wired into `Bed`: **a place-command or Dress Home Yard rerun rebuilds the
+  goods and drops them** — re-add them, or the NPC stands by the bed all night (`NpcRoutine` warns).
+- The field hands' work spots stand in the furrows between crop rows (the graybox rows have no collider, an NPC
+  placed on a row stands inside it).
 
 ---
 

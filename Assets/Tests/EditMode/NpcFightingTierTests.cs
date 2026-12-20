@@ -39,6 +39,19 @@ public class NpcFightingTierTests
         // spec-arena-fights-5-trainer: the Arena Fighter (rung 3, Trained per fighters.md).
         ("Jean/NPC_Jean", "Trained", 3),
         ("Warden/NPC_Warden", "Expert", 4),
+        // spec-camp-worker-roster: the nameless workers and guards of the camp.
+        ("CampWorker/NPC_CampWorker_Field1", "Untrained", 2), ("CampWorker/NPC_CampWorker_Field2", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Field3", "Untrained", 2), ("CampWorker/NPC_CampWorker_Field4", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Field5", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Quarry1", "Untrained", 2), ("CampWorker/NPC_CampWorker_Quarry2", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Quarry3", "Untrained", 2), ("CampWorker/NPC_CampWorker_Quarry4", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Quarry5", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Timber1", "Untrained", 2), ("CampWorker/NPC_CampWorker_Timber2", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Timber3", "Untrained", 2), ("CampWorker/NPC_CampWorker_Timber4", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Timber5", "Untrained", 2),
+        ("CampGuard/NPC_CompanyGuard_FarmWatch", "Trained", 3), ("CampGuard/NPC_CompanyGuard_QuarryRoad", "Trained", 3),
+        ("CampGuard/NPC_CompanyGuard_SideEntrance", "Trained", 3), ("CampGuard/NPC_CompanyGuard_NorthPost", "Trained", 3),
+        ("CampGuard/NPC_CompanyGuard_NightPatrol", "Trained", 3),
     };
 
     [Test]

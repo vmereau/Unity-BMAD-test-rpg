@@ -113,8 +113,8 @@ how it fights in its lore, not its rank (a crew boss or a gang head who is no tr
 
 | Tier (`_combatStyle`) | Who | `_comboHitsMax` | NPCs |
 |---|---|---|---|
-| `CombatStyle_Untrained` | Workers, civilians, clerks and crew bosses | 2 | BarnWorker, BeatenWorker, FieldHand, KitchenHand, QuarryWorker (passive, `DetectionRange` 0: they never fight today; the tier is ready for the arena), TentMate, TimberBoss, BlackSmith, Cook, Storekeeper, FarmReeve, QuarryOverseer, Ebb (arena rung 1); WarehouseManager keeps 1 (a weak clerk) |
-| `CombatStyle_Trained` | Plain guards, gang men, bandits, hunters | 3 | BarnGuard, DockGuard, GateGuard, RacketGuard, WarehouseGuard, CompanyGuard (both), GangDoorman, Silas, StashOwner, LeadHunter, Bandit, Jean (arena rung 3, trainer) |
+| `CombatStyle_Untrained` | Workers, civilians, clerks and crew bosses | 2 | BarnWorker, BeatenWorker, CampWorker (all eighteen), FieldHand, KitchenHand, QuarryWorker (passive, `DetectionRange` 0: they never fight today; the tier is ready for the arena), TentMate, TimberBoss, BlackSmith, Cook, Storekeeper, FarmReeve, QuarryOverseer, Ebb (arena rung 1); WarehouseManager keeps 1 (a weak clerk) |
+| `CombatStyle_Trained` | Plain guards, gang men, bandits, hunters | 3 | BarnGuard, DockGuard, GateGuard, RacketGuard, WarehouseGuard, CompanyGuard (both), CampGuard (all five), GangDoorman, Silas, StashOwner, LeadHunter, Bandit, Jean (arena rung 3, trainer) |
 | `CombatStyle_Expert` | Veteran fighters who rule by force (Voss) | 4 (fists; armed NPCs are clamped to 3 in code) | Warden |
 
 `NpcFightingTierTests` fails on an NPC with no tier style or a combo above its tier: a new NPC needs one (`/NPC:create`

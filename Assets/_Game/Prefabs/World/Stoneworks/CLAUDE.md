@@ -78,7 +78,8 @@ open and compare the instance afterwards: saving a prefab again can renumber chi
   script (`PEN`): move both together. A hand-moved `PenRails` leaves the boxes behind.
 - The sharpening lean-to and the tool store are furniture, not rooms: no NavMesh inside them.
 - One clutter piece of the bank's area lies under the loading bank's ramp, out of sight.
-- No NPC lives or works here yet: the five beds are free places to sleep. `CampWorker_Quarry`'s sleep block still
-  warns that it has no bed with an approach and a sleep anchor (as before this build).
+- Two masons (`CampWorker_Quarry4` / `5`, spec-camp-worker-roster) sleep in `Hut_0` / `Hut_1`'s `FloorBed` (still
+  free, no owner) and work at the rough blocks and a stack. Their beds' `NpcApproach` / `NpcSleepAnchor` are hand
+  children on the goods, lost on a place run: re-add them (`Scenes/STARTING_TOWN.md` → Camp roster).
 - The play test was a scripted walk (edit-mode walker along NavMesh paths to 19 places, held-jump sweeps) and a
   night capture in Play, not a walk by hand.

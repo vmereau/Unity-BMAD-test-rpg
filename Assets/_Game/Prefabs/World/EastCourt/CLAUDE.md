@@ -48,6 +48,8 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
 - The shed's west bed (17.2, 10.9) is Ebb's NPC bed: its `NpcApproach` (north side, on the NavMesh) and `NpcSleepAnchor`
   are scene children added by hand (spec-arena-fights-4-one-fight), copied from `KetchBed`. A rerun of the place command
   that replaces the beds drops them: add them again.
+- The middle (18.92, 10.90) and east (20.63, 10.90) beds are the crowd workers `CampWorker_Quarry` / `_Timber`'s, wired
+  the same way (spec-camp-worker-roster): approach at the foot (local (−0.95, 0.03, 0)), anchor (0.2, −0.78, 0).
 - `Hut15_Canvas` and `Hut14_Bark` stand at their huts' world poses from the script: they don't follow a moved hut.
 - The twin hut's east room opens north, onto the lane: the long hut stands before its south wall.
 - The gateway's clear way is about 2.2 m: `Flag_3`'s pole and the log crate stand in its south part.

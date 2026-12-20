@@ -36,7 +36,9 @@ capture made for other cells.
 - **Straw.** `T_Hay_01a_A` is a card: its lower 45% is empty. A modelled straw surface keeps its V inside the solid
   band (the heap folds it back and forth); a box projection shows black stripes.
 - **Beds** are the game's `Bed_FloorPallet`, as goods, fourteen: one in each shelf room, alcove and hovel, two in
-  the burrow, one under the lean-to. A bed follows its piece.
+  the burrow, one under the lean-to. A bed follows its piece. `Hovel_2` / `Hovel_3`'s beds are two quarrymen's
+  (spec-camp-worker-roster): hand children `NpcApproach` / `NpcSleepAnchor`, lost on a place run (re-add them,
+  `Scenes/STARTING_TOWN.md` → Camp roster).
 - **Lights:** the fire and one kit lantern on a pole at the shelf's corner, both `ClockNightLight`.
 - **Kit rocks.** The place command stands eleven `SM_Rock_01/02/04` once, as `Environment/Rocks/WretchesBank`
   (hand-owned from then on; a group without the child `Layout_Rooms` is the first pass's and is replaced once).

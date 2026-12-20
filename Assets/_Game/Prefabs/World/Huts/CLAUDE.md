@@ -105,3 +105,5 @@ for `WorkerHut_Home`, and it refuses other huts for the player's and Hobb's. The
 hang from whatever shell stands there (`EaveTie`: a point under the eave, 2.30 m up on a normal roof, 2.41 m on a
 tight one), so run the rollout first; an east yard tarp whose hut is still graybox is skipped with an error and its graybox tarp
 stays on (the lean-to instead keeps its old tie line, with a warning). Props not marked solid are kept out of the NavMesh bake.
+`TarpBayEast/FloorBed` is the crowd worker `CampWorker_Field`'s NPC bed: its `NpcApproach` / `NpcSleepAnchor` are hand
+children (spec-camp-worker-roster) that a rerun discards: re-add them (`Scenes/STARTING_TOWN.md` → Camp roster).
