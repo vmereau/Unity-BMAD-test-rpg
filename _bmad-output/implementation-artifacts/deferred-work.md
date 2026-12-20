@@ -2933,3 +2933,10 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   is moved by hand. A switched-off graybox object is not removed by the place command. The undo group has no
   `try` / `finally`. The tests measure no tread rise, stair / deck overlap or lane width, and `TryRead` does not
   validate `doors`. The script's name numbering does not check for an authored `_2`.
+
+## From the camp NPC population goal (2026-12-20)
+
+- **Own faces for Jean, Gorm and Cassius** (arena NPCs, still borrowing Blacksmith / Brann / Warden heads). Deferred
+  by the user: AI Studio's free image model gave ~4 images a day and Meshy credits are short. Prompts ready in
+  `Tools/Blender/configs/heads/refs/PENDING_FACE_PROMPTS.md` (6 images); then `/characters:portrait-face`, and
+  update `NpcHeadAppearanceTests` / `NpcSkinToneTests` and the three NPC folder docs.
