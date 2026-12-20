@@ -719,6 +719,36 @@ Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_Compan
 
 ---
 
+## Camp trade goods (`Camp/TradeGoods`, spec-camp-trade-goods, hand-owned)
+
+42 kit-prop trade goods (`Item_WoodenBowl` … `Item_SilverPlate`, `ScriptableObjects/Items/CLAUDE.md`) and three small
+owned boxes, placed with `Editor/Items/ItemPlacementUtility` (`PlacePickup` / `PlaceOwnedBox`: ray down onto Default
+colliders, collider bottom 3 mm above the hit, overlap warning). Each pickup has a `SaveableObject` (ids by
+`Tools/Save/Validate Save IDs`) and a **kinematic** Rigidbody (scene override: placed goods never settle or fall through
+a thin table; a dropped copy of the prefab still falls). An `Ownership` makes taking one a theft.
+
+| Group | Holds |
+|-------|-------|
+| `FieldTents` | One or two cheap goods beside `Bed_Field1/2/3/5`, each owned by the bed's worker; `Field4Box` ("Worker's box", owned by Field4) |
+| `WorkerHuts` | Goods beside `WorkerBed_Quarry3` / `_Timber1` / `_Timber2` (owned); `Timber2Box` on the bed's approach side, 1.25 m out (clear of the window sill) |
+| `SharedBeds` | One good beside each free generated bed a roster worker sleeps in (Hovel_2/3, Stoneworks Hut_0/1, Warren BankRow ×2, StiltHut), **owned by that worker** although the bed is free |
+| `Garrison` | Four goods on the barracks `Table` (owned by four guards); `GuardFootlocker_QuarryRoad` at `GuardBed_QuarryRoad`'s foot (12 gold, tin mug, candles, bone dice) — that bed's `NpcApproach` moved to local x −2.2, past the footlocker, as on `GateGuardBed` |
+| `WarehouseTallyRoom` | Osgar's goblet (tally stool) and inkpot (strongbox lid) |
+| `Canteen` | Jug and mug on the kitchen work table, owned by the Cook |
+| `CompanyStore` | Brass scales on the Storekeeper's table (`Decor/SM_tableA_a1`), owned by him |
+| `GangHouse` | Goblet, jug, mug on the lodge table (owned by Brann); an empty bottle by `KetchBed` (owned by Ketch) |
+| `Lying` | Unowned: Shelves fire, Warren court fire and den table, east court, mess tables, tent-camp fire, quarry floor by `QuarryWorker_Spot` |
+
+Containers that got a good in their `_startingItems`: `Quests/CompanyTrust/OsgarsDesk` (Old Ledger),
+`TentCamp/Canteen/StoreChest` (Silver Plate), `Quests/HiddenStashQuest/BrannsStash` (Silver Plate). Pockets
+(`_startingItems` + `PickpocketPockets`, Light): Field2 and FarmWatch (candles), Quarry1 and Timber3 (spoon). The
+Storekeeper stocks 6 tallow candles. The boxes' save keys are `KilledFact_<BoxName>` in
+`Data/Enemies/StartingTown/Generic/` (`StartingTown_Container_<BoxName>`). The NavMesh was not rebaked: the boxes are
+small and sit off the beds' approach points. **A place-command or Dress Home Yard rerun that rebuilds a generated bed
+leaves its good floating or buried**: re-run the placement for that group.
+
+---
+
 ## Smuggling route holders (`SmugglersTunnel`, hand-owned)
 
 Root `SmugglersTunnel` (spec-smuggling-route-locks-and-keys; quest `docs/World/Quests/SmugglersTunnel.md` P2–P3). Every

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1898d17eff2395b4087a0dd2aef52a28, type: 3}
+  m_Name: Item_SilverPlate
+  m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
+  itemId: 9aa9a030d0ed4242945f240277a8860c
+  itemName: Silver Plate
+  description: A flat silver plate, scored by knives but still bright at the rim. Somebody in this camp eats better than the rest.
+  icon: {fileID: 21300000, guid: 3f67875ef0b9a3e428e8a6eef86d63c0, type: 3}
+  maxStacks: 5
+  worldItemPrefab: {fileID: 1249418115180849513, guid: 13b581b993c450a47b2926fa9f09dff5, type: 3}
+  buyValue: 110
+  sellValue: 30
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 1

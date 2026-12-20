@@ -5,6 +5,11 @@
 > **New generic item from a model folder:** `/items:create <folder> [Name]` (`Editor/Items/ItemAssetBuilder`) —
 > creates `Data/Items/Item_<Name>.asset`, `Prefabs/Items/Item_<Name>.prefab`, `Art/Items/<Name>/` (FBX, maps,
 > `M_<Name>.mat`) and the icon, then syncs `ItemCatalog`. Weapons use the Weapon Creator instead.
+> **New generic item from a kit prop already in the project** (a pack prefab: cup, plate, book…):
+> `ItemAssetBuilder.BuildFromKitPrefab(new KitItemBuildRequest {...})` (`ItemAssetBuilder.Kit.cs`) — copies the
+> prop's LOD0 mesh renderers into the pickup's `Model` (kit mesh and materials referenced in place, no copy), optional
+> `TargetSize` rescale, fitted `BoxCollider`, then `Tools/Items/Render Icon From Model` (`ItemIconRenderer`) for the
+> icon. Used for the camp trade goods (spec-camp-trade-goods).
 
 ---
 
@@ -98,7 +103,7 @@ shield must set it too. `Item_Torch` sets `TorchHold`.
 | `sellValue` | `int` | Price a trader pays the player (default 1) |
 | `isCraftingMaterial` | `bool` | Smithing material (`Item_IronIngot`): the only items an anvil's grid lists. Detail category **Crafting Material** (after the ingredient rule) |
 | `isQuestItem` | `bool` | Quest item: detail category **Quest Item** (wins over every other rule), Misc filter tab. It can't be sold (`NPCTradeUI.SellItem`), dropped (`InventoryUI.DropItem`), put into a container (`ContainerUI.PutItem`) or bound to the action bar (`ActionBarSystem.Assign`); the matching buttons are hidden. It only leaves the player through a dialogue choice's `requiredItem`. One rule: `ItemSO.CanPlayerPart`. Example: `Data/Items/Quest/Item_Notice_*` (Warden's errand), `sellValue` 0, no world prefab |
-| `isTradeGood` | `bool` | Trade good (was `isTrinket`, `FormerlySerializedAs`; spec-inventory-context-menu): no use of its own, carried to be sold — junk or valuable loot (`Item_ClayPipe`, `Item_BoneComb`, `Item_TinWhistle`, `Item_BoneDice`, `Item_WhittledFigure`: pickpocket loot on the StartingTown workers; the Darkness Spider head and leg). Detail category **Trade Good** (after the ingredient / material rules, before the class rules), **Trade Goods** filter type (before Misc), sold at once by the trade screen's Sell all trade goods. `OnValidate` warns when combined with a quest / ingredient / material flag or a usable / equipable class |
+| `isTradeGood` | `bool` | Trade good (was `isTrinket`, `FormerlySerializedAs`; spec-inventory-context-menu): no use of its own, carried to be sold — junk or valuable loot (`Item_ClayPipe`, `Item_BoneComb`, `Item_TinWhistle`, `Item_BoneDice`, `Item_WhittledFigure`: pickpocket loot on the StartingTown workers; the Darkness Spider head and leg; the twelve camp goods of spec-camp-trade-goods, built from kit props — cheap: `Item_WoodenBowl`, `WoodenSpoon`, `ClayCup`, `TinMug`, `TallowCandle`, `ClayJug`, `EmptyBottle` (buy 6–14); valuable: `Item_PewterGoblet`, `Inkpot`, `OldLedger`, `BrassScales`, `SilverPlate` (buy 40–110); sell ≈ ¼ of buy, placed in StartingTown under `Camp/TradeGoods`). Detail category **Trade Good** (after the ingredient / material rules, before the class rules), **Trade Goods** filter type (before Misc), sold at once by the trade screen's Sell all trade goods. `OnValidate` warns when combined with a quest / ingredient / material flag or a usable / equipable class |
 | `isIngredient` | `bool` | Accepted by the cooking Experiment slots and the only items the cooking grid lists (`Scripts/Crafting/CLAUDE.md`). A flag, not a subclass: any item type (raw food `PotionItemSO`, future non-edible ingredients) can be one. Its detail category is **Ingredient**, whatever the class. Never set it on a cooked meal |
 
 Create via **Assets → Create → Items → Item**.

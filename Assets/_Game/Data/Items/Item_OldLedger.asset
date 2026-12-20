@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1898d17eff2395b4087a0dd2aef52a28, type: 3}
+  m_Name: Item_OldLedger
+  m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
+  itemId: 6f27bcaa93c04f459b8658c12ecffbda
+  itemName: Old Ledger
+  description: A ledger in tooled leather, swollen with damp, its columns of names and debts still legible. Someone would pay to have it back, or to have it burned.
+  icon: {fileID: 21300000, guid: 88e7b306f3ba1e44ab1a25c7ac958d09, type: 3}
+  maxStacks: 5
+  worldItemPrefab: {fileID: 9189074653362591346, guid: 7560c6cf79722c149a0b1e60d0bab514, type: 3}
+  buyValue: 55
+  sellValue: 15
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 1

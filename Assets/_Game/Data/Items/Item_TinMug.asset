@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1898d17eff2395b4087a0dd2aef52a28, type: 3}
+  m_Name: Item_TinMug
+  m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
+  itemId: 3ab61a3c208c40e4b62a0d866c7039a4
+  itemName: Tin Mug
+  description: A dented tin mug, Company issue, the stamp on its side half rubbed away. A tinker will still give a few coins for the metal.
+  icon: {fileID: 21300000, guid: 7ecdd20acfb471e43be35971d5407f8a, type: 3}
+  maxStacks: 10
+  worldItemPrefab: {fileID: 5367980220140820179, guid: 4ac93e7ed83f15748b4d66c869efc85f, type: 3}
+  buyValue: 12
+  sellValue: 3
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 1

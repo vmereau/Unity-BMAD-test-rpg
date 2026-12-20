@@ -16,6 +16,14 @@
   lower-case `Item_darkness_spider_head_Icon.png` / `Item_darkness_spider_leg_Icon.png`.
 - Icons are 1024² sources on a flat neutral gray background (no alpha: the slot shows the gray square, as every
   existing icon does), imported with Max Size 256. Texture Type: Sprite (2D and UI).
+- **Icons rendered from the 3D model** (no image generation, no credits): `Tools/Items/Render Icon From Model` on the
+  selected `ItemSO` assets (`Editor/Items/ItemIconRenderer`, `Render(itemPath, objectEuler)` / `RenderMany`). It renders
+  the world prefab's `Model` in a preview scene: orthographic camera at (30°, 35°), the object filling 80 %, warm key
+  + cool fill + rim lights, 1024² on flat gray (124,124,124) like the generated icons, MSAA 8, then imports it with the
+  recipe above and assigns `ItemSO.icon`. Flat objects (plate, book) read badly from 30°: tilt them toward the camera
+  with `Quaternion.AngleAxis(-35, Quaternion.Euler(30,35,0) * Vector3.right).eulerAngles` as `objectEuler`; turn
+  handles into view with a yaw (Tin Mug −60). The camp trade goods use it. The older
+  `Tools/Items/Generate Missing Icons` (`AssetPreview`, 128 px) stays for quick placeholders.
 - `Item_MapOfTheValley_Icon.png` is drawn by `Tools/UI/build_map_art.py` from the map art (a folded sheet on the same
   grey), not generated: re-run the script when the map art changes.
 

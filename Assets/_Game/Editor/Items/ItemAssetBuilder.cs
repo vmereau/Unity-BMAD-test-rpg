@@ -73,7 +73,7 @@ namespace Game.Editor
     /// material, the world prefab (ItemPickup + Rigidbody + BoxCollider + InteractionHighlight) and the ItemSO.
     /// Driven by the /items:create Claude command through execute_code.
     /// </summary>
-    public static class ItemAssetBuilder
+    public static partial class ItemAssetBuilder
     {
         private const string TAG = "[ItemBuilder]";
         private const string ART_ROOT = "Assets/_Game/Art/Items";
