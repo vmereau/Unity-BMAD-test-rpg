@@ -31,7 +31,10 @@
 > brief, as built): `FORT_SIDE_ENTRANCE_CONCEPTS.md`; its model, rock plan and prefab pipeline:
 > `Prefabs/World/FortSideEntrance/CLAUDE.md`. The fight pit under the boss's box and the spots round it (lining,
 > gateway, fighters' corner, betting table, washing place, lookout; captures, prompts, build brief, as built):
-> `FIGHT_PIT_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/FightPit/CLAUDE.md`.
+> `FIGHT_PIT_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/FightPit/CLAUDE.md`. The Stoneworks yard
+> inside the quarry opening (masons' lodge, stone yard and saw, loading bank, masons' row, weighing station, tally
+> post, ox pen; captures, prompts, build brief, as built): `STONEWORKS_CONCEPTS.md`; its model and prefab pipeline:
+> `Prefabs/World/Stoneworks/CLAUDE.md`.
 
 ---
 

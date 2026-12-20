@@ -31,6 +31,7 @@
 | `Build Worker Hut Kit Prefabs` | `WorkerHutKitBuilder` | `Prefabs/World/Huts/` from the shell models in `Art/Environment/Camp/models/worker hut/` (see the Huts folder's `CLAUDE.md`); rebake afterwards |
 | `Capture Warehouse Ground`, `Build Warehouse Prefab` | `WarehouseBuilder` | The ground capture the warehouse model is fitted to, then `Prefabs/World/Warehouse/Warehouse.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites places the prefab, rebake afterwards |
 | `Place Warehouse Cellar` | `WarehouseBuilder` | The terrain holes over the warehouse's cellar and its side room (live terrain), `RestrictedAreas/RA_WarehouseCellar` and the child boxes `RA_Warehouse/TallyRoom` and `RA_Docks/Quay`, all from the parts file (see **One-shot authoring commands**); rebake afterwards |
+| `Build Stoneworks Prefab` | `StoneworksBuilder` | `Prefabs/World/Stoneworks/Stoneworks.prefab` from the Stoneworks model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `WorkshopYard` root in movable pieces and keeps the graybox `Oxen` and `RubbleTip` under it; rebake afterwards, then paint, scatter and decals |
 | `Build Dock Gate Prefab` | `DockGateBuilder` | `Prefabs/World/DockGate/DockGate.prefab` from the dock gate model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites places the prefab as the `DockGate` root |
 | `Capture Fishery Ground`, `Build Fishery Prefab`, `Place Area 1 Fishery`, `Reset Fishery Pier Restricted Area` | `FisheryBuilder` | `Prefabs/World/Fishery/Fishery.prefab` from the fishery model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `StagingYard` root in movable pieces; the place command removes the old kit deck, moves the Dock Guard's waypoints onto the pier and builds `RA_Docks/RA fishery pier` (hand-owned afterwards) |
 | `Build Gang House Prefab`, `Build Wilderness Gate Prefab`, `Place Area 1 Gang House` | `GangHouseBuilder`, `DockGateBuilder` | `Prefabs/World/GangHouse/GangHouse.prefab` and `Prefabs/World/DockGate/WildernessGate.prefab` from their models and parts files; then, in the scene, the lowered bank under the gang house's deck, the terrain hole over its basement, the old wilderness opening's barricades removed and `TollGates/TollGate_Wilderness` moved into the gateway (pipeline: `Prefabs/World/GangHouse/CLAUDE.md`); capture the sculpt, run Camp Edge and Sites, rebake afterwards |
@@ -299,7 +300,10 @@ cell, recipes, anchors, areas; the file's `_about` explains each).
 - **Sources.** Per terrain cell in the zones (zone share ≥ 0.4): the Stony weight, a rock foot (a cell next to the
   Rock layer, or a camp rock (`BrokenStretchBuilder.IsCampRock`) 0.1–0.7 m above the ground within 1.3 m) and a wall
   foot (the painter's `Measure`; wall-foot straw and chips are weighted by Stony too, so a wall on packed earth gets none). **Anchors** are scene objects found by path (fires, the fire basket, the brazier, the woodpile,
-  the lean-to, goods) with a recipe of pieces round their footprint; a missing one warns and is skipped. **Areas** are
+  the lean-to, goods) with a recipe of pieces round their footprint; a missing one warns and is skipped. The
+  footprint is the object's bounds: an anchor piece that also holds seats or benches throws its ring onto their
+  colliders, where every piece is rejected (no ash at the Stoneworks basket). Make the seats pieces of their own, or
+  give the anchor a `footprint` and `underCover`. **Areas** are
   discs with fixed counts (broken stretch, gateway, gate path, the shelf strip). Anchor and area pieces only need to
   be inside the zones' outer window: the broken stretch lies in the gap between the two zones.
 - **Kept off:** covered ground (a solid collider 0.3–2.5 m overhead: shorter than the painter's 9 m, so the warehouse
@@ -366,7 +370,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (200) in all, **all used** since the fight pit: a new route or puddle needs a higher cap.
+  `MAX_DECALS` (220, raised from 200 for the Stoneworks) in all, 219 used: a new route or puddle needs a higher cap.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -448,6 +452,10 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - `Fort` is a Sites root holding an **instance of the generated fort walls prefab** in movable pieces, seated only
   while the layout's four wall lines, `fort-tower` and `fort-cart-gate` are where the model was built
   (`FortWallsBuilder.CanSeat`); otherwise Sites logs an error and builds the graybox fort.
+- `WorkshopYard` is a Sites root holding an **instance of the generated Stoneworks prefab** in movable pieces, seated
+  only while the layout's `stone-lodge` is where the model was built (`StoneworksBuilder.CanSeat`); otherwise Sites
+  logs an error and builds the graybox yard. The two ox boxes (`Oxen`) and `RubbleTip` are still built by
+  `Area1Stoneworks` under the same root.
 - `Area1_Blockout/FortSideEntrance` is **hand-owned** (placed by `Place Area 1 Fort Side Entrance`, never replaced by a
   run). While its prefab exists, Sites builds no `WorkshopYard/Hoists` (`FortSideEntranceBuilder.Stands`); that
   skip has not been through a Sites run yet.
@@ -714,8 +722,10 @@ These author hand-owned geometry once; they are not part of the run order.
   Measure the ramp on the terrain, not in the plan: samples lie
   about 1 m apart, and a plan of 24° came out at 37° where the shelf cut into the ramp. Tests: `EastShoreRulesTests`.
 - **A new stony zone takes clutter from the rest of the camp**: stones and pebbles already sit at their caps, so each
-  new one drops a cell piece elsewhere. The caps add up to 899 of the 900 `CampClutterRules.MAX_TOTAL` allows: raising
-  one means lowering another or the guard. Beside big rocks it also gets wall-foot straw and grass (a rock's collider
+  new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,040 of the 1,050
+  `CampClutterRules.MAX_TOTAL` allows (raised from 899 / 900 for the Stoneworks, on the user's word; 1,026 pieces
+  placed): run a trial scatter, set each cap just above what it used, and compare the pieces before and after by id
+  to prove no other site lost one. `CampClutterRulesTests.Parse_RefusesBrokenData` holds a total over the guard. Beside big rocks it also gets wall-foot straw and grass (a rock's collider
   counts as a wall): delete those and capture. Rock-layer paint left from an old cliff stays through a repaint
   (`CampGroundRules.Weights` keeps it): paint it over, then capture.
 

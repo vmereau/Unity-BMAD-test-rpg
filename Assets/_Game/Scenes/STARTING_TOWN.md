@@ -230,21 +230,31 @@ The camp's east side is open.
 
 ## Stoneworks
 
-The yard inside the quarry opening keeps the root name `WorkshopYard`; Sites builds it from
-`Editor/World/Area1Stoneworks` and the `stone-lodge`, `masons-row`, `tally-post`, `fort-hoist`, `ox-pen` and
-`rubble-tip` features of `layout.json`. Reference: `Art/Artworks/Starting area/Camp/Camp carry entrance.png`.
+The yard inside the quarry opening keeps the root name `WorkshopYard`. Since `spec-area-1-stoneworks-yard`
+(2026-12-20) Sites seats the generated Stoneworks prefab there, in 29 movable pieces under `WorkshopYard/Pieces`
+(`Prefabs/World/Stoneworks/CLAUDE.md`; look and as built: `Art/Environment/Camp/STONEWORKS_CONCEPTS.md`), and still
+builds the two ox boxes (`Oxen`) and `RubbleTip` from `Editor/World/Area1Stoneworks`. The features `stone-lodge`,
+`masons-row`, `tally-post`, `fort-hoist`, `ox-pen` and `rubble-tip` of `layout.json` lay out the graybox yard, which
+Sites builds only when the prefab cannot be seated; of them the built yard reads `stone-lodge` alone (its origin). Reference: `Art/Artworks/Starting area/Camp/Camp carry entrance.png`.
 
 - It stands on the Company side of the inner gate, which is why the huts are for skilled masons and there are no worker
   tents.
 - Hut ridges stay under y 3.6: the palisade top is at about y 5.5 and `jumpForce` 5 gives 1.27 m, so a roof is no way
   over.
-- The tool store, weighing beam and sledge are laid out from `masons-row`, and the trough and tally board from
-  `tally-post`.
+- Built layout (world x, z): lodge (34.5, −12.5) with its room in the west and the cutting bay in the east; stone
+  yard x 22..27.5, z −17..−3; loading bank and derrick along the lodge's south wall; five masons' huts at x 23..43
+  (5 m apart), z 6.5, doors south, a free `Bed_FloorPallet` in each; fire basket (35.5, 3.1); weighing beam
+  (43.2, −5.2) and sledge (31.6, −6.4) south of the road; tool store (47.9, 5.5); tally hut (51.8, 2.2); ox pen
+  (46.9, −18.3). Kept clear: the road's lane (z −2.7..1.3), the sledge track between lodge and pen. Public ground.
+- In the graybox fallback the tool store, weighing beam and sledge are laid out from `masons-row`, and the trough and
+  tally board from `tally-post`.
 - `fort-hoist` lists four points (foot crane, its rim frame, outcrop crane, its rim frame) for the graybox hoists,
   which Sites builds only while the fort side entrance prefab is missing: the cranes are that site's now
   (**Fort hill** → Side entrance).
 - `path-sledge` is paint only, so moving it needs a terrain run.
-- The pen's rails are too thin for a bake, so `NotWalkable_Pen` closes it.
+- The pen's rails are too thin for a bake, so a Not Walkable volume closes it (in the `PenRails` piece; `NotWalkable_Pen`
+  in the graybox).
+- Ground: zones `stoneworks` and `stoneworks-pen` of `camp-ground.json` (`STONEWORKS_CONCEPTS.md` → As built).
 
 ---
 

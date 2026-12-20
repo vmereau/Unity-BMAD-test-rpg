@@ -64,6 +64,10 @@ prints read within a few metres on dark trodden earth (the home yard) and hardly
 Captures: `built/Decal routes … built.png` (a top view framed like the sketch and seven eye-level shots). Points 2
 and 5 of the build brief below still describe the first placement (ruts on the shelf): this paragraph replaces them.
 
+**Stoneworks (2026-12-20):** two zones, seven worn lines, pale stony dust where stone is worked, about 120 clutter
+pieces and 23 decals; the clutter caps rose from 899 to 1,040 and the decal cap from 200 to 220. See
+`STONEWORKS_CONCEPTS.md` → *As built*.
+
 **Fight pit and lakeside (2026-12-17):** two zones, four worn lines and 16 decals; see `FIGHT_PIT_CONCEPTS.md` → *As built*.
 
 ---

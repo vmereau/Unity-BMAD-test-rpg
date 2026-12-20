@@ -160,6 +160,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 | Cookhouse prefab | `Prefabs/World/Cookhouse/CLAUDE.md` | Generated Area 1 canteen (cookhouse with kitchen and restricted store, porch, mess shelter, tables, alley fence), its contract, and the command that places it with its dressing, the moved NPCs and the store's restricted area |
 | Fishery prefab | `Prefabs/World/Fishery/CLAUDE.md` | Generated Area 1 Company fishery (smokehouse, cart shed, racks, skiffs) and the pier joined to the warehouse quay, in movable pieces: pipeline, contract, the place command (waypoints, pier restricted area) and known limits |
 | Wretches' Shelves prefab | `Prefabs/World/WretchesShelves/CLAUDE.md` | Generated Area 1 Wretches' Shelves (plank deck on the bank, rooms built into the rock, alcoves, burrow, enterable hovels, perch, log stair, plank ramp) in movable pieces: pipeline, the terrain holes and the bake, walk rules, known limits |
+| Stoneworks prefab | `Prefabs/World/Stoneworks/CLAUDE.md` | Generated Area 1 Stoneworks yard (masons' lodge and cutting bay, stone yard and saw, sharpening lean-to, loading bank and derrick, masons' row and fire, weighing beam, tally post, ox pen) in movable pieces: pipeline, contract, moving pieces by hand and known limits |
 | Fight pit prefab | `Prefabs/World/FightPit/CLAUDE.md` | Generated Area 1 fight pit (timber and rubble lining, gateway, fire baskets, fighters' lean-to, betting table, crowd's fire, washing place, lookout) in movable pieces: pipeline with the dig, contract, moving pieces by hand and known limits |
 | East court prefab | `Prefabs/World/EastCourt/CLAUDE.md` | Generated Area 1 east court (bunkhouse, twin hut, long hut, sleeping shed, yard fire, gateway, hidden passage) in movable pieces: pipeline, the place command (real beds and door, removed huts, opened wall) and known limits |
 | Fort walls prefab | `Prefabs/World/FortWalls/CLAUDE.md` | Generated Area 1 fort walls (stone curtain wall with a wall-walk, keep, three low towers, cart gatehouse, postern bridge, two stairs, a breach) in movable pieces: pipeline, seating by Sites and the skipped hill palisade, contract and known limits |
@@ -187,7 +188,9 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 ## Unity MCP Tool Quirks
 
 - **Project custom MCP tools** live in `Assets/_Game/Editor/Mcp/` (`Game.Editor.Mcp`, compiled only with the MCP package): `quest_report`.
-- **`execute_code`**: `Object` is ambiguous (System vs UnityEngine) — write `UnityEngine.Object`. It refuses `AssetDatabase.DeleteAsset`
+- **`execute_code`**: `Object` is ambiguous (System vs UnityEngine) — write `UnityEngine.Object`. Its `replay` action
+  with `index` 0 is not the last call (it restarted a NavMesh bake): send the code again with `execute`. A call that
+  fails with no message usually threw: wrap the body in `try` / `catch` and return the exception. It refuses `AssetDatabase.DeleteAsset`
   (blocked pattern): delete your own files with `rm` (asset + `.meta`), then `AssetDatabase.Refresh()`.
 - **A `git checkout` of a `.meta` does not reset the importer Unity holds in memory** (a model kept `avatarSetup` Copy From Other
   after the revert): set the fields back through the importer (`ModelImporter`) and `SaveAndReimport`.

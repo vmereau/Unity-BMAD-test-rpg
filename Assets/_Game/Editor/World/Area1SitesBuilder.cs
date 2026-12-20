@@ -623,13 +623,26 @@ namespace Game.Editor.World
                 IsUsableField(field, out Area1Farm.Crop kind);
                 Area1Farm.BuildField(FieldName(id), Area1BlockoutBuilder.Position(field), new Vector2((float)field["w"], (float)field["d"]), kind, Gate(field), farmWell, terrain, timber, crop, farm);
             }
-            Transform stoneworks = NewRoot(root.transform, WORKSHOP_YARD);
-            Area1Stoneworks.BuildLodge(Area1BlockoutBuilder.Position(features[STONE_LODGE_FEATURE]), terrain, timber, stone, stoneworks);
-            Area1Stoneworks.BuildMasonsRow(Area1BlockoutBuilder.Position(features[MASONS_ROW_FEATURE]), terrain, timber, stone, stoneworks);
-            Area1Stoneworks.BuildTallyPost(Area1BlockoutBuilder.Position(features[TALLY_POST_FEATURE]), terrain, timber, stone, stoneworks);
+            // The Stoneworks root is the generated prefab (StoneworksBuilder), which brings the lodge, the yard, the row,
+            // the tally post and the pen's structures; the oxen stay graybox boxes until the animals are designed.
+            // Without the prefab, or with a layout that moved the lodge, the graybox yard.
+            bool yardSeated = StoneworksBuilder.CanSeat(Area1BlockoutBuilder.Position(features[STONE_LODGE_FEATURE]), out StoneworksBuilder.Facts yardFacts, out string yardProblem);
+            Transform stoneworks = NewRoot(root.transform, WORKSHOP_YARD, yardSeated ? AssetDatabase.LoadAssetAtPath<GameObject>(StoneworksBuilder.PREFAB_PATH) : null);
+            if (yardSeated)
+            {
+                StoneworksBuilder.Seat(stoneworks, yardFacts);
+                Area1Stoneworks.BuildOxen(Area1BlockoutBuilder.Position(features[OX_PEN_FEATURE]), (float)features[OX_PEN_FEATURE]["yaw"], terrain, timber, stoneworks);
+            }
+            else
+            {
+                GameLog.Error(TAG, $"{yardProblem}: built the graybox Stoneworks yard instead.");
+                Area1Stoneworks.BuildLodge(Area1BlockoutBuilder.Position(features[STONE_LODGE_FEATURE]), terrain, timber, stone, stoneworks);
+                Area1Stoneworks.BuildMasonsRow(Area1BlockoutBuilder.Position(features[MASONS_ROW_FEATURE]), terrain, timber, stone, stoneworks);
+                Area1Stoneworks.BuildTallyPost(Area1BlockoutBuilder.Position(features[TALLY_POST_FEATURE]), terrain, timber, stone, stoneworks);
+                Area1Stoneworks.BuildOxPen(Area1BlockoutBuilder.Position(features[OX_PEN_FEATURE]), (float)features[OX_PEN_FEATURE]["yaw"], terrain, timber, stone, stoneworks);
+            }
             // The cranes belong to the generated fort side entrance (hand-owned, FortSideEntranceBuilder) once its prefab exists.
             if (!FortSideEntranceBuilder.Stands) Area1Stoneworks.BuildHoists(Area1BlockoutBuilder.Points(fortHoist), terrain, timber, stone, stoneworks);
-            Area1Stoneworks.BuildOxPen(Area1BlockoutBuilder.Position(features[OX_PEN_FEATURE]), (float)features[OX_PEN_FEATURE]["yaw"], terrain, timber, stone, stoneworks);
             Area1Stoneworks.BuildRubble(Area1BlockoutBuilder.Position(features[RUBBLE_TIP_FEATURE]), terrain, stone, stoneworks);
             // The gang house root is the generated prefab (GangHouseBuilder), which brings its own deck and pier: the dock
             // root then holds the boat alone. Without the prefab, or with a layout that moved the house, the graybox pair.
@@ -682,6 +695,7 @@ namespace Game.Editor.World
             // A generated prefab's root stands where its parts file says, never where an edit saved for the graybox post put it.
             if (postSeated) GuardPostBuilder.Seat(root.transform.Find(GUARD_POST), postFacts);
             if (fisherySeated) FisheryBuilder.Seat(root.transform.Find(STAGING_YARD), fisheryFacts);
+            if (yardSeated) StoneworksBuilder.Seat(root.transform.Find(WORKSHOP_YARD), yardFacts);
             if (fortSeated) FortWallsBuilder.Seat(root.transform.Find(FORT), fortFacts);
             if (workerPlots.Count > 0) Area1WorkerSettlement.Build(workerPlots, root.transform.Find(Area1TentCamp.TENT_CAMP), terrain, timber, canvas);
             EditorSceneManager.MarkSceneDirty(root.scene);

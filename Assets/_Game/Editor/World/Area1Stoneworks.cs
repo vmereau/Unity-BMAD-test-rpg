@@ -225,8 +225,7 @@ namespace Game.Editor.World
 
             Area1RemoteSites.Local("Feed_Store", pen, timber, new Vector3(halfLength - 1.2f, 0.75f, -0.6f), new Vector3(2f, 1.8f, 2f));
             Area1RemoteSites.Local("Trough", pen, stone, new Vector3(-1f, 0.2f, 1.6f), new Vector3(2.2f, 0.55f, 0.7f));
-            for (int i = 0; i < 2; i++)
-                Area1RemoteSites.Local($"Ox_{i}", pen, timber, new Vector3(-1.5f + i * 3.5f, 0.75f, -0.5f + i * 0.6f), new Vector3(2.2f, 1.2f, 0.9f));
+            BuildOxBoxes(pen, timber);
 
             // A bake can't see the rails, and an agent has no reason to walk in.
             var volume = new GameObject("NotWalkable_Pen").transform;
@@ -236,6 +235,19 @@ namespace Game.Editor.World
             notWalkable.center = Vector3.zero;
             notWalkable.size = new Vector3(PEN_LENGTH + PEN_NAV_MARGIN * 2f, PEN_NAV_HEIGHT, PEN_WIDTH + PEN_NAV_MARGIN * 2f);
             notWalkable.area = NOT_WALKABLE_AREA;
+        }
+
+        /// <summary>
+        /// The two oxen alone, as boxes in the pen's frame: what the generated yard (StoneworksBuilder) keeps of the
+        /// graybox pen until the animals are designed. Its rails piece carries the pen's Not Walkable volume.
+        /// </summary>
+        internal static void BuildOxen(Vector2 center, float yaw, Terrain terrain, Material timber, Transform root) =>
+            BuildOxBoxes(Group("Oxen", root, center, yaw, terrain), timber);
+
+        private static void BuildOxBoxes(Transform pen, Material timber)
+        {
+            for (int i = 0; i < 2; i++)
+                Area1RemoteSites.Local($"Ox_{i}", pen, timber, new Vector3(-1.5f + i * 3.5f, 0.75f, -0.5f + i * 0.6f), new Vector3(2.2f, 1.2f, 0.9f));
         }
 
         /// <summary>Stacks low so the heap never gives a step up the wall beside it. Fixed offsets: the same layout gives the same heap.</summary>

@@ -2898,3 +2898,20 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   today; add a `maxInstances` to `SoundCueSO` if a big fight cuts footsteps or stacks the same whoosh.
 - **One whoosh per attack state**: every humanoid clip has a single `HitboxEnable` today. A future clip with two strikes
   in one state (Meshy clips can hold two) would whoosh once; whoosh per window then.
+
+## spec-area-1-stoneworks-yard (2026-12-20)
+
+- **The ox pen and the animals are still graybox** (`WorkshopYard/Oxen`, `RubbleTip`): the user designs the animals later.
+- **The pen's pose is written twice**: `PEN` / `OXEN` in `build_stoneworks.py` and the layout's `ox-pen` (`Area1Stoneworks.BuildOxen`).
+  Moving `ox-pen` in `layout.json` leaves the rails where the script put them and moves the ox boxes. Place the boxes from the
+  parts file's `ox0` / `ox1` anchors (read, never used) or compare the `pen` anchor with the layout in `CanSeat`. A hand-moved
+  `PenRails` leaves `Oxen` behind too.
+- **Tests are coarser than their names**: the road-lane test checks a straight strip (x 21..44, z −2.7..1.3), not the
+  `quarry-road` line (`FireSeat_1` ends about 3 cm from the real lane); nothing tests the sledge track, the lodge-to-pen gap
+  or roof heights other than the huts'; the bed test checks the bed's origin only.
+- **Hut doorways are 0.94 × 2.08 m** with the leaf standing open (spec: 1 × 2.1). The walker and the NavMesh pass; widen
+  the opening by 6 cm in the script if a wide NPC snags.
+- **`FisheryBuilder.CanSeat` seats a prefab whose model or materials are gone** (fixed for the Stoneworks only).
+- **No one lives in the masons' row**: five free beds, no owner, no routine. `CampWorker_Quarry`'s sleep block still warns
+  that it has no bed with an approach and sleep anchor: the row is the obvious place.
+- **Not walked by hand**: the play test was a scripted walker and jump sweeps.
