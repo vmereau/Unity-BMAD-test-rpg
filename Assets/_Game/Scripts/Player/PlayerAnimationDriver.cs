@@ -27,6 +27,9 @@ namespace Game.Player
         private PlayerStateManager _stateManager;
         private float _upperBodyWeight;
         private float _combatLocomotion;
+        private const float SEAT_BLEND = 0.4f;
+        private bool _wasSeated;
+        private bool _warnedSeatClip;
 
         private void Awake()
         {
@@ -78,6 +81,22 @@ namespace Game.Player
             // Re-pushed every frame like IsSwimming: a controller swap / Rebind resets the parameters mid-stomp.
             Bridge.SetExecuting(_stateManager.IsExecuting);
             Bridge.SetDrinking(_stateManager.IsDrinking); // same: a controller swap mid-drink resets IsDrinking
+            // Seated (spec-npc-activities-seats): the seat's Activity_ clip, re-sent every frame like the bools above.
+            if (_stateManager.IsSeated && _stateManager.SeatedStateHash != 0)
+            {
+                Bridge.SetMovement(0f, 0f);
+                if (!Bridge.PlayActivity(_stateManager.SeatedStateHash, SEAT_BLEND) && !_warnedSeatClip)
+                {
+                    _warnedSeatClip = true;
+                    GameLog.Warn(TAG, "Seat clip missing on the controller — run Tools/Characters/Build Activity Clips");
+                }
+                _wasSeated = true;
+            }
+            else if (_wasSeated)
+            {
+                _wasSeated = false;
+                Bridge.StopActivity();
+            }
 
             // UpperBody layer: combat carry pose / block / aim / draw-sheathe over the legs; 0 while the Base Layer plays an
             // attack, dodge, jump, reaction or death full-body. Read from the Animator's state tags (same rule as NPCs).

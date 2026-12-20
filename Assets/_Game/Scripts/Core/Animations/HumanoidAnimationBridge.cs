@@ -76,6 +76,16 @@ namespace Game.Animations
         private const string UPPER_BODY_LAYER = "UpperBody";
         private static readonly int LockOnLocomotionHash = Animator.StringToHash("LockOn Locomotion");
 
+        /// <summary>
+        /// Bool held while an <c>Activity_</c> state should play (spec-npc-activities-seats): every activity state exits to
+        /// <c>LockOn Locomotion</c> when it goes false. Written by <see cref="PlayActivity"/> / <see cref="StopActivity"/>.
+        /// </summary>
+        public const string IN_ACTIVITY_PARAM = "InActivity";
+        private static readonly int InActivityHash = Animator.StringToHash(IN_ACTIVITY_PARAM);
+        private RuntimeAnimatorController _activityParamCheckedFor;
+        private bool _hasActivityParam;
+        private int _activityStateHash; // the activity state last asked for (0 = none)
+
         [SerializeField] private Animator _animator;
 
         private RuntimeAnimatorController _handParamsCheckedFor; // controller the hand-pose params were looked up on
@@ -228,6 +238,68 @@ namespace Game.Animations
             _animator.SetFloat(TurnSpeedHash, speed);
             _animator.CrossFadeInFixedTime(stateHash, crossfadeTime, 0, 0f);
             return true;
+        }
+
+        /// <summary>
+        /// Loops a Base <c>Activity_</c> state (work, sit — spec-npc-activities-seats). Call every frame while it should play:
+        /// <c>InActivity</c> is set (a controller swap resets it) and the state is crossfaded in once Base is in locomotion or
+        /// in another activity state; a reaction, an attack, sleep or a turn is never cut (it waits for locomotion). False
+        /// without the state (controller not built).
+        /// </summary>
+        public bool PlayActivity(int stateHash, float crossfadeTime)
+        {
+            if (!IsAnimatorLive || stateHash == 0 || !_animator.HasState(0, stateHash)) return false;
+            if (HasActivityParam() && !_animator.GetBool(InActivityHash)) _animator.SetBool(InActivityHash, true);
+            int destination = BaseDestinationHash;
+            if (destination == stateHash)
+            {
+                _activityStateHash = stateHash;
+                return true;
+            }
+            if (destination != LockOnLocomotionHash && (destination != _activityStateHash || _activityStateHash == 0)) return true;
+            _animator.CrossFadeInFixedTime(stateHash, crossfadeTime, 0, 0f);
+            _activityStateHash = stateHash;
+            return true;
+        }
+
+        /// <summary>Lets an activity state go: <c>InActivity</c> false, so it blends back to locomotion by its own exit.</summary>
+        public void StopActivity()
+        {
+            _activityStateHash = 0;
+            if (!IsAnimatorLive || !HasActivityParam() || !_animator.GetBool(InActivityHash)) return;
+            _animator.SetBool(InActivityHash, false);
+        }
+
+        /// <summary>True while Base plays (or heads into) the activity state last asked for.</summary>
+        public bool IsInActivity => IsAnimatorLive && _activityStateHash != 0 && BaseDestinationHash == _activityStateHash;
+
+        /// <summary>
+        /// Ends a code crossfade into or out of the activity at once, before a reaction's trigger (as <see cref="DropTurnBlend"/>):
+        /// AnyState can't interrupt a crossfade started from code.
+        /// </summary>
+        public void DropActivityBlend()
+        {
+            if (!IsAnimatorLive || !_animator.IsInTransition(0) || _activityStateHash == 0) return;
+            if (_animator.GetCurrentAnimatorStateInfo(0).shortNameHash != _activityStateHash
+                && _animator.GetNextAnimatorStateInfo(0).shortNameHash != _activityStateHash) return;
+            _animator.Play(LockOnLocomotionHash, 0);
+        }
+
+        private int BaseDestinationHash => _animator.IsInTransition(0)
+            ? _animator.GetNextAnimatorStateInfo(0).shortNameHash
+            : _animator.GetCurrentAnimatorStateInfo(0).shortNameHash;
+
+        private bool HasActivityParam()
+        {
+            var controller = _animator.runtimeAnimatorController;
+            if (controller != _activityParamCheckedFor)
+            {
+                _activityParamCheckedFor = controller;
+                _hasActivityParam = false;
+                foreach (var p in _animator.parameters)
+                    if (p.nameHash == InActivityHash && p.type == AnimatorControllerParameterType.Bool) _hasActivityParam = true;
+            }
+            return _hasActivityParam;
         }
 
         /// <summary>The Animator answers questions about its states (active, with a controller).</summary>

@@ -85,6 +85,8 @@ namespace Game.Inventory
 
         /// <summary>Left-hand socket (mirror of the right one), or null when unassigned.</summary>
         public Transform LeftHandSocket => _leftWeaponSocket;
+        /// <summary>The right-hand weapon socket (a routine activity's tool hangs there, spec-npc-activities-seats).</summary>
+        public Transform RightHandSocket => _weaponSocket;
 
         /// <summary>
         /// Left-arm pose the Offhand item asks for (<see cref="EquipableItemSO.offhandArmPose"/>), None without one. Read

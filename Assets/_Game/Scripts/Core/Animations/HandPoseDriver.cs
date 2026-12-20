@@ -23,6 +23,8 @@ namespace Game.Animations
         private float _carryWeight;
         private bool _wasWeaponInHand;
         private float _offhandArmWeight;
+        private HandPose _heldToolGrip;
+        private int _heldToolGripFrame = -10;
 
         private void Awake()
         {
@@ -38,6 +40,17 @@ namespace Game.Animations
         private void OnDisable()
         {
             if (_bridge != null) _bridge.FullBodyCombatLocomotion = false;
+        }
+
+        /// <summary>
+        /// A tool held in the right hand outside the equipment (a routine activity's axe or pickaxe,
+        /// spec-npc-activities-seats) asks for <paramref name="pose"/>. Polled: ask every frame while held; it lapses one
+        /// frame after the last request. Ignored while a weapon is in hand or the body is down.
+        /// </summary>
+        public void RequestHeldToolGrip(HandPose pose)
+        {
+            _heldToolGrip = pose;
+            _heldToolGripFrame = Time.frameCount;
         }
 
         private void Update()
@@ -74,6 +87,7 @@ namespace Game.Animations
                 switching, _bridge.IsBaseDown, out HandPose left, out HandPose right, carrySeat);
             bool baseDown = _bridge.IsBaseDown;
             if (!baseDown) left = OffhandArmRule.LeftHand(armPose, left);
+            if (!baseDown && !weaponInHand && Time.frameCount - _heldToolGripFrame <= 1) right = _heldToolGrip;
             _bridge.SetHandPoses(left, right);
             _bridge.SetOffhandArmPose(armPose);
             StepOffhandArm(OffhandArmRule.Target(armPose, _bridge.IsBaseFullBody, _bridge.IsUpperBodyAction, baseDown));

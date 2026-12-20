@@ -18,6 +18,7 @@
 | `NpcRoutine`, `NpcRoutineBlock` | Daily routine (Stand / Patrol / Sleep blocks — owns all patrol routes). `NpcRoutineSchedule` (`FindBlock`, `FindAllDayBlock`, `NearestIndex`) is pure (`NpcRoutineScheduleTests`). |
 | `NpcSleepRules` | Pure sleep rules (`ShouldLieDown`, `IsQuiet`) — see **NPC sleep**. `NpcSleepRulesTests`. |
 | `NpcTorchRules` | Pure night-torch rule `WantsTorch(flag, hour, sunrise, sunset, asleep)` — see **NPC routines**. `NpcNightTorchTests`. |
+| `NpcActivityPerformer`, `NpcActivityRules` | Routine activities Work / Sit / Talk (on `NPC_base Variant`) — see **Routine activities**. Rules pure (`NpcActivityTests`). Data: `Game.NPC.NpcActivityCatalogSO` (`Data/Config/NpcActivityCatalog`). |
 
 ---
 
@@ -63,6 +64,36 @@
   time skip) → `NpcArmament.SetTorchWanted(NpcTorchRules.WantsTorch(...))`: night = outside sunrise → sunset, not asleep
   (`EntityBrain.IsAsleep`), a clock loaded. Independent of the blocks and of `Suspend`. The offhand swap itself (shield back
   for fights, loot, grant) is `NpcArmament`'s: `Scripts/AI/RANGED_EQUIPMENT.md` → Night torch.
+
+---
+
+## Routine activities (spec-npc-activities-seats)
+
+- `NpcActivity` is **append-only** (serialized ints): Stand 0, Patrol 1, Sleep 2, **Work 3, Sit 4, Talk 5**. `NpcWorkKind`
+  Chop 0, Mine 1, Harvest 2. Block fields: `workKind` (Work), `seat` (a `Game.World.Seat`, Sit).
+- **No new brain state.** Work / Talk ride on Idle at the stand spot (`spot`), Sit on Idle on the seat. The brain sends
+  `NpcActivityPerformer.Tick(mode, kind, sitHash, spot)` every frame (`EntityBrain.TickActivity`, also from the dead /
+  unconscious / stance early returns, so a fall stops the clip); anything that leaves Idle-on-routine (combat, a witness
+  flow, an intercept, a dialogue that walks, a stagger, a knockout, a crowd's `Suspend`) stops the activity by itself.
+  Work and Talk start only on the arrival frame (`_routineArrivedFrame`) and Work only once the step-turn is over and the
+  NPC faces the spot within `settleAngle` (`NpcActivityRules.CanWork`).
+- **Work**: the catalog's `WorkEntry` for the kind → a looping `Activity_*` Base state (FullBody: UpperBody weight 0) and
+  an optional `heldProp` spawned under `EquipmentVisuals.RightHandSocket` (the weapon socket; fallback the RightHand bone),
+  colliders destroyed, the grip asked each frame (`HandPoseDriver.RequestHeldToolGrip`). Chop = `Tool_Axe`, Mine =
+  `Tool_Pickaxe`, Harvest none. A missing catalog / kind / state warns once and the NPC just stands.
+- **Sit**: a Sit block walks to `seat.Approach`, then `SitDown`: `Seat.TryOccupy` (taken → stands, one warning), agent
+  `updatePosition` / `updateRotation` off (shared flag with the bed), root on `seat.SitAnchor`, the seat's `SitState`
+  played. Every exit goes through `ExitSeatPose(warp)` (warp to the approach; death passes false). A snap or a block on
+  another seat stands it up; a talk with the player keeps it seated (no turning: `FaceConversationPartner` returns).
+  Nothing is saved: a load re-sends the block and the NPC sits again.
+- **Talk** (silent, gestures only — never `RaiseBark` / `Say`): NPCs on Talk blocks whose spots lie within
+  `talkGroupRadius` form a group (static `Talkers`, sorted by a per-instance counter: `GetInstanceID` is an error in
+  Unity 6.6). The word passes every `talkTurnSeconds` (`SpeakerIndex` from the shared clock); the speaker plays
+  `speakerGestures` through `EntityBrain.PlayCrowdClip`, listeners nod (`listenerGestures`, `listenChance`). On arrival
+  each faces the middle of its group. Point two spots at each other. Alone = stands.
+- `sitTalkState` is a hook only (seated talk clips exist, `Activity_sit talking 1..3`, unused).
+- Authoring: Work block = `activity` Work + `workKind` + `spot` (facing = the work direction); Sit block = `activity` Sit
+  + `seat` (a `Seat` slot of a `Prefabs/World/Seats/` instance; `spot` unused); Talk block = `activity` Talk + `spot`.
 
 ---
 

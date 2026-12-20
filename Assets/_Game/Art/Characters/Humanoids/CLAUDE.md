@@ -47,6 +47,19 @@ so a clip with a jump or a step reads as arms over a standing man.
 
 ---
 
+## Activity clips (`Animations/Activities/`)
+
+Routine work and sitting loops (spec-npc-activities-seats), Mixamo, same download settings as the gestures, avatar copied
+from `Idle.fbx` by the builder. Name `work <what>.fbx` or `sit <what>.fbx`; then `Tools/Characters/Build Activity Clips`
+writes the `Activity_<clip>` Base states (`Controllers/CLAUDE.md` → Activity states). A long take is cut into loops in
+the builder's `Takes` table (`sit talking` → `sit talking 1..3`), a slow-down goes in `Speeds` (`work chop wood` 0.65).
+Shipped (2026-12-20): `work chop wood` (a two-hand sword slash standing in for a chop), `work pickaxe mining` (frames
+0–98), `work harvest pick ground` (110–155), `work harvest pull plant`, `work dig shovel`, `sit idle relaxed`, `sit idle
+upright`, `sit talking 1..3`; `Transitions/` (stand to sit, sit to stand) is imported but unused. Sit clips: hips 0.57 m
+over the root, seat surface ≈ 0.47 m over it, so a seat's `SitAnchor` is the seat top − 0.47 m.
+
+---
+
 ## Turn clips (`Animations/Turning/`)
 
 Four Mixamo clips (`turn left / right 90 / 180`, same relaxed idle family: motions 117800907, 117800908, 117800901, 117800902),

@@ -128,6 +128,16 @@ stagger win); exit → `LockOn Locomotion` (`IsSleeping` false, 0.4 s — no get
 ~1.1 m above the root, so the bed's `NpcSleepAnchor` sits ~1 m **below** the mattress (Hobb's: local y −0.48) instead of
 a clip height offset. The body's head points along the root's −Z.
 
+### Activity states (Base Layer — player seats and NPC routines, spec-npc-activities-seats)
+
+`Activity_<clip>` states, written by `Tools/Characters/Build Activity Clips` (`Editor/Characters/ActivityClipBuilder`):
+one looping state per clip in `Animations/Activities/`, tag `FullBody` (UpperBody weight 0), write defaults off, foot IK
+off, one exit → `LockOn Locomotion` on `InActivity` false (0.4 s fixed, no exit time). **No entry transition**: the bridge
+crossfades into them by code (`HumanoidAnimationBridge.PlayActivity`, only from `LockOn Locomotion` or another activity)
+and sets `InActivity`. A rebuild removes only `Activity_` states and adds the `InActivity` bool if missing. Clips are named
+`work …` / `sit …`; the state name is the contract with `NpcActivityCatalog` and `Seat._sitState` (`NpcActivityTests`
+check both). Speeds per clip and take ranges live in the builder's `Speeds` / `Takes` tables.
+
 ### Sneak states (Base Layer)
 
 `LockOn Locomotion` → `Stand To Sneak` → `Sneak Locomotion` (2D freeform blend tree on VelocityX/Z:

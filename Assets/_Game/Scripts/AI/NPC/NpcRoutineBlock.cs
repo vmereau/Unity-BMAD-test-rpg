@@ -13,6 +13,28 @@ namespace Game.AI
         Patrol,
         /// <summary>Walk to <see cref="NpcRoutineBlock.bed"/>'s approach point and sleep in it (hearing only, see EntityBrain).</summary>
         Sleep,
+        /// <summary>
+        /// Stand at <see cref="NpcRoutineBlock.spot"/> and loop the work clip of <see cref="NpcRoutineBlock.workKind"/> with its
+        /// tool in hand (<c>NpcActivityCatalogSO</c>).
+        /// </summary>
+        Work,
+        /// <summary>Walk to <see cref="NpcRoutineBlock.seat"/>'s approach point and sit on it. Missing / taken = stands there.</summary>
+        Sit,
+        /// <summary>
+        /// Stand at <see cref="NpcRoutineBlock.spot"/>; NPCs at Talk spots near each other talk silently (gestures, no voice).
+        /// </summary>
+        Talk,
+    }
+
+    /// <summary>What a <see cref="NpcActivity.Work"/> block does. Serialized: append only.</summary>
+    public enum NpcWorkKind
+    {
+        /// <summary>Chops wood with an axe.</summary>
+        Chop,
+        /// <summary>Hits stone with a pickaxe.</summary>
+        Mine,
+        /// <summary>Picks a field by hand.</summary>
+        Harvest,
     }
 
     /// <summary>
@@ -32,6 +54,10 @@ namespace Game.AI
         public List<Transform> waypoints = new List<Transform>();
         [Tooltip("Sleep: the bed slept in (needs its NPC approach + sleep anchor). Missing = stands at the spot instead.")]
         public Game.World.Bed bed;
+        [Tooltip("Work: what the NPC does at its spot (clip + tool from the NPC's NpcActivityCatalogSO).")]
+        public NpcWorkKind workKind;
+        [Tooltip("Sit: the seat sat on (approach + sit anchor). Missing or taken = stands at the seat's approach / the spot.")]
+        public Game.World.Seat seat;
     }
 
     /// <summary>Pure helpers for <see cref="NpcRoutine"/>. Tested by <c>NpcRoutineScheduleTests</c>.</summary>

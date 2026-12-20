@@ -568,6 +568,7 @@ GameObject:
   - component: {fileID: 6653586635552602641}
   - component: {fileID: 6329339934521678921}
   - component: {fileID: 8288899860052205725}
+  - component: {fileID: 5410645596248942812}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -1234,6 +1235,7 @@ MonoBehaviour:
   _equipmentVisuals: {fileID: 3975145126963483010}
   _statusEffects: {fileID: 4294196649070488938}
   _stance: {fileID: 2172086601274250965}
+  _seating: {fileID: 5410645596248942812}
   _newGameEquipment:
   - {fileID: 11400000, guid: c0014f3752cdfd644a65300fd1bae37d, type: 2}
 --- !u!114 &464579833497779598
@@ -1670,6 +1672,22 @@ MonoBehaviour:
   _combat: {fileID: 8895864641979124537}
   _skills: {fileID: 660869248586365014}
   _config: {fileID: 11400000, guid: 86463aac9796a76438a3015ed78aacb8, type: 2}
+--- !u!114 &5410645596248942812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fa0e90a17e324648be20401d4327c4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Player.PlayerSeating
+  _onSeatRequested: {fileID: 11400000, guid: c75677b5565263343acae830516232de, type: 2}
+  _stateManager: {fileID: 212298241250081144}
+  _characterController: {fileID: 2359178426121249023}
+  _controller: {fileID: 1472347261729272162}
 --- !u!1 &2908738489711061366
 GameObject:
   m_ObjectHideFlags: 0

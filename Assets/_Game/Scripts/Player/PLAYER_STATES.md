@@ -1,8 +1,20 @@
-# Player States — aim, drinking, sneak, swimming, aggro movement, stance, unconscious
+# Player States — seated, aim, drinking, sneak, swimming, aggro movement, stance, unconscious
 
-> Read when touching `PlayerSneak`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage`,
+> Read when touching `PlayerSeating`, `PlayerSneak`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage`,
 > `PlayerStance`, `PlayerPotionDrinker`, the player side of bow aim, or the unconscious flow in `PlayerHealth`.
 > Gate table and `IsBusy` rules: `CLAUDE.md` in this folder.
+
+---
+
+## Seated — PlayerSeating (spec-npc-activities-seats)
+
+`PlayerStateManager.IsSeated` / `SeatedStateHash`, set by `PlayerSeating` (`SetSeated(bool, hash)`, exits sneak). Part
+of `IsBusy` (every `Can*` false), and added to `DodgeController`, `InteractionSystem.IsPlayerUnable`,
+`ActionBarSystem.TryUseSlot` and `PlayerController` (no movement, no lock-on rotation, no FaceSpeaker turn).
+**`UIScreenManager.OpenTab` is deliberately not gated**: inventory and the other tabs open while seated (any game
+action still stands the player up). `PlayerAnimationDriver` holds movement at 0 and plays the seat's state through
+`PlayActivity` while seated, `StopActivity` on standing. Flow, refusals and stand-up inputs: `Scripts/World/INTERACTION.md`
+→ Seats. Save: `PlayerSaveAdapter._seating` — captured at the seat's approach pose, a load stands up first.
 
 ---
 

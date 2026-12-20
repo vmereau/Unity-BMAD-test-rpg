@@ -190,7 +190,8 @@ namespace Game.AI
         }
 
         // Block → brain target: a Patrol block with waypoints sends its route, a Sleep block its bed (spot = the bed's approach),
-        // anything else a stand spot (null = spawn spot).
+        // a Sit block its seat (spot = the seat's approach), anything else a stand spot (null = spawn spot) with its activity
+        // (Work / Talk, spec-npc-activities-seats).
         private void SendBlock(int index, bool snap)
         {
             NpcRoutineBlock block = index >= 0 ? _blocks[index] : null;
@@ -212,7 +213,15 @@ namespace Game.AI
                 else if (_warnedBlocks.Add(index))
                     GameLog.Warn(TAG, $"{gameObject.name}: Sleep block {index} has no bed with an NPC approach + sleep anchor — standing instead");
             }
-            _brain.SetRoutineTarget(bed != null ? bed.NpcApproach : block.spot, route, snap, bed);
+            Game.World.Seat seat = null;
+            if (block.activity == NpcActivity.Sit)
+            {
+                if (block.seat != null && block.seat.IsUsable) seat = block.seat;
+                else if (_warnedBlocks.Add(index))
+                    GameLog.Warn(TAG, $"{gameObject.name}: Sit block {index} has no seat with an approach + sit anchor — standing instead");
+            }
+            Transform spot = bed != null ? bed.NpcApproach : seat != null ? seat.Approach : block.spot;
+            _brain.SetRoutineTarget(spot, route, snap, bed, block.activity, block.workKind, seat);
         }
     }
 }

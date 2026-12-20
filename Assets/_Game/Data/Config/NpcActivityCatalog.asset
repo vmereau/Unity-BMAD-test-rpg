@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eff385e1dd2cd44098a48df13bd21d9, type: 3}
+  m_Name: NpcActivityCatalog
+  m_EditorClassIdentifier: Game::Game.NPC.NpcActivityCatalogSO
+  work:
+  - kind: 0
+    stateName: Activity_work chop wood
+    heldProp: {fileID: 5910644883651133963, guid: 11d465cb32c20f547b76df9c66d7c7b5, type: 3}
+    propPosition: {x: 0, y: 0, z: 0}
+    propEuler: {x: 0, y: 0, z: 0}
+    grip: 2
+  - kind: 1
+    stateName: Activity_work pickaxe mining
+    heldProp: {fileID: 8732011457583659484, guid: 42e3c7bf783822148a7d3b9bc847676b, type: 3}
+    propPosition: {x: 0, y: 0, z: 0}
+    propEuler: {x: 0, y: 0, z: 0}
+    grip: 2
+  - kind: 2
+    stateName: Activity_work harvest pick ground
+    heldProp: {fileID: 0}
+    propPosition: {x: 0, y: 0, z: 0}
+    propEuler: {x: 0, y: 0, z: 0}
+    grip: 0
+  activityBlend: 0.4
+  settleAngle: 15
+  talkGroupRadius: 4
+  talkTurnSeconds: 7
+  speakerGestureInterval: {x: 1.5, y: 3.5}
+  listenerGestureInterval: {x: 3, y: 7}
+  listenChance: 0.5
+  speakerGestures:
+  - Gesture_explain conversation
+  - Gesture_explain question
+  - Gesture_explain two hands
+  - Gesture_neutral hands forward
+  - Gesture_neutral one hand
+  - Gesture_warm happy hand
+  listenerGestures:
+  - Gesture_neutral nod
+  - Gesture_neutral acknowledge
+  gestureBlend: 0.3
+  sitTalkState: Activity_sit talking 1

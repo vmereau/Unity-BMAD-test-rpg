@@ -203,7 +203,8 @@ namespace Game.Inventory
         {
             // DialogueEndedThisFrame: the number key that closed a dialogue (Farewell / forced line) is also ActionBarN.
             if (_playerStateManager != null && (_playerStateManager.IsInDialogue || _playerStateManager.DialogueEndedThisFrame
-                                                || _playerStateManager.IsIncapacitated || _playerStateManager.IsExecuting)) return;
+                                                || _playerStateManager.IsIncapacitated || _playerStateManager.IsExecuting
+                                                || _playerStateManager.IsSeated)) return; // seated: the key stands him up (PlayerSeating)
             HandleHotkeyPressed(slotIndex);
         }
 

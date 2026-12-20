@@ -116,6 +116,15 @@ Symmetric on both sides: bridge + driver.
     can't interrupt a `CrossFade` started from code: the reaction waited up to 0.2 s for the blend to end.
   - The root uses the clip time the Animator is **about to** show (`NextTime`): it evaluates after `Update`.
   - The turn states have **no tag** on purpose: `FullBody` would drop the torch arm and block the gestures.
+- **Activities (spec-npc-activities-seats).** `HumanoidAnimationBridge.PlayActivity(stateHash, crossfade)` crossfades
+  into a Base `Activity_*` state (only when Base is heading into `LockOn Locomotion` or another activity: a reaction or an
+  attack is never cut) and sets `InActivity`; `StopActivity()` clears it (the state's own transition goes back to
+  locomotion); false = the state is missing. NPCs reach it through `AIAnimationDriver.SetActivity(hash, blend)` (0 =
+  stop; base no-op for monsters) / `IsInActivity`; the player through `PlayerAnimationDriver` while
+  `PlayerStateManager.IsSeated`. Activity states are `FullBody`, so the UpperBody weight falls to 0 and the hand layers
+  relax. **`CutTurn()` also drops the activity blend** (`DropActivityBlend`): the same AnyState-vs-code-CrossFade rule as
+  the turn clips. A held tool asks for its grip each frame with `HandPoseDriver.RequestHeldToolGrip(pose)` (right hand,
+  lapses after one frame, ignored with a weapon in hand or Base down).
 - **Hand poses: one driver for the Player and NPCs** (spec-hand-pose-layer). `HandPoseDriver` (on `Player` and `NPC_base
   Variant`, beside the bridge and `EquipmentVisuals`) runs the pure `HandPoseRule` every frame and writes the result with
   `HumanoidAnimationBridge.SetHandPoses` (ints, written on change). Inputs: weapon in hand = `EquipmentVisuals.IsDrawn &&

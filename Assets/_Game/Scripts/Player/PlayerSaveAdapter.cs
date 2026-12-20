@@ -38,6 +38,8 @@ namespace Game.Player
         [SerializeField] private EquipmentVisuals _equipmentVisuals;
         [SerializeField] private StatusEffectHost _statusEffects;
         [SerializeField] private PlayerStance _stance;
+        [Tooltip("Optional: while seated the save records the seat's approach point, and a load stands the player up.")]
+        [SerializeField] private PlayerSeating _seating;
 
         [Header("New game")]
         [Tooltip("Worn from the start of every new game, whatever the origin (spec-company-worker-clothes): equipped " +
@@ -62,6 +64,7 @@ namespace Game.Player
             Fallback(ref _playerController);
             Fallback(ref _statusEffects);
             Fallback(ref _stance);
+            Fallback(ref _seating);
             if (_equipmentVisuals == null) _equipmentVisuals = GetComponentInChildren<EquipmentVisuals>(true);
             if (_equipmentVisuals == null) GameLog.Warn(TAG, "PlayerSaveAdapter: EquipmentVisuals not found — weapon may stay drawn after a load");
         }
@@ -74,10 +77,18 @@ namespace Game.Player
 
         public PlayerSaveData Capture()
         {
+            // Seated (not saved): saved standing at the seat's approach point.
+            Vector3 position = transform.position;
+            Quaternion rotation = transform.rotation;
+            if (_seating != null && _seating.TryGetStandPose(out Vector3 standPosition, out Quaternion standRotation))
+            {
+                position = standPosition;
+                rotation = standRotation;
+            }
             var d = new PlayerSaveData
             {
-                position = SVector3.From(transform.position),
-                rotation = SQuaternion.From(transform.rotation)
+                position = SVector3.From(position),
+                rotation = SQuaternion.From(rotation)
             };
 
             if (_health != null)
@@ -173,6 +184,8 @@ namespace Game.Player
             _stance?.ResetStance();
             // Sneak isn't saved — every load starts standing.
             _stateManager?.SetSneaking(false);
+            // Neither is a seat: off it, the teleport below places the body.
+            _seating?.StandUp(false);
             // The drawn / sheathed stance isn't saved — every load starts sheathed. A sheathe in flight still has the
             // weapon in hand (IsInCombat already false), so it is forced too.
             if (_stateManager != null && (_stateManager.IsInCombat || _stateManager.IsSwitchingWeapon))

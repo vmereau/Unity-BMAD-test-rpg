@@ -32,6 +32,13 @@ namespace Game.Animations
         /// <summary>Lying asleep (<c>IsSleeping</c>, spec-npc-routine-sleep) / back up. Default: no clip (monsters).</summary>
         public virtual void SetSleeping(bool asleep) { }
         /// <summary>
+        /// Loops the Base activity state <paramref name="stateHash"/> (work, sit — spec-npc-activities-seats); 0 = none (back to
+        /// locomotion). Call every frame while it holds. False when the state is missing. Default: no clips (monsters).
+        /// </summary>
+        public virtual bool SetActivity(int stateHash, float blendTime) => false;
+        /// <summary>True while Base plays the activity state last asked for. Default false.</summary>
+        public virtual bool IsInActivity => false;
+        /// <summary>
         /// Execute stomp (<c>IsExecuting</c>, the shared <c>Execute</c> state) — an NPC finishing off the downed player
         /// (spec-murder-fight). Default: no clip (monsters).
         /// </summary>

@@ -109,6 +109,10 @@ namespace Game.Player
             if (_stateManager != null && _stateManager.IsDodging)
                 return;
 
+            // Seated (PlayerSeating): the body stays on the seat's anchor — no gravity, no move.
+            if (_stateManager != null && _stateManager.IsSeated)
+                return;
+
             if (IsSwimming)
             {
                 ApplySwimHeight();
@@ -182,7 +186,8 @@ namespace Game.Player
                 toTarget.y = 0f;
 
                 // Staggered / knocked down / executing: no turning toward the target (the clip owns the body).
-                bool incapacitated = _stateManager != null && (_stateManager.IsIncapacitated || _stateManager.IsExecuting);
+                bool incapacitated = _stateManager != null && (_stateManager.IsIncapacitated || _stateManager.IsExecuting
+                                                               || _stateManager.IsSeated);
                 if (toTarget.sqrMagnitude > 0.0001f && !incapacitated)
                 {
                     Vector3 lockForward = toTarget.normalized;
@@ -259,7 +264,8 @@ namespace Game.Player
         private void FaceSpeaker(float turnDelta)
         {
             // Staggered / knocked down / out: the clip owns the body.
-            if (_stateManager != null && (_stateManager.IsIncapacitated || _stateManager.IsExecuting)) return;
+            // Seated: talks from the seat.
+            if (_stateManager != null && (_stateManager.IsIncapacitated || _stateManager.IsExecuting || _stateManager.IsSeated)) return;
             DialogueStagingConfigSO staging = DialogueStage.Config;
             if (staging == null) return;
             Vector3 toSpeaker = DialogueStage.Speaker.position - transform.position;

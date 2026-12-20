@@ -281,3 +281,17 @@ full heal (any duration).
 hour → same hour tomorrow), `HoursUntil` (label, rounded up), `StepHour` (wraps 0–23).
 
 Beds only — no wait-anywhere.
+
+## Seats (spec-npc-activities-seats)
+
+**`Seat`** (one per place: a bench has two; prefabs `Prefabs/World/Seats/`, contract in `Prefabs/CLAUDE.md`; prompt
+`Sit`) is like an NPC bed: `_approach` (ground, on the NavMesh, facing out) and `_sitAnchor` (root pose for the sit clip:
+the seat's surface − 0.47 m, facing out), `Occupant` / `TryOccupy` / `Release` (`CanInteract` false while taken),
+`_sitState` (Base state played while seated, default `Activity_sit idle relaxed`). Stateless, never saved.
+`Interact()` raises `OnSeatRequested` (`GameEventSO_SeatRequest`) → **`PlayerSeating`** (on `Player.prefab`): refused
+while busy, weapon drawn (`IsInCombat`), aggroed, airborne, swimming, drinking or dodging. Sitting = CharacterController
+off → root on the anchor → on, `PlayerStateManager.SetSeated(true, hash)`. **Any action stands up** (move, jump, attack,
+dodge, interact, block, crouch, R, Q, F, action bar 1–6; not on the sit frame, and only after the cursor has been locked
+two frames so a menu click doesn't count) → body on the approach. Also stands on death, incapacitation, a scripted hold,
+aggro, or the seat taken / disabled. A save while seated stores the approach pose; a load stands up first. NPC use:
+`Scripts/AI/NPC/CLAUDE.md` → Routine activities.

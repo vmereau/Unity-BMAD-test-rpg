@@ -452,6 +452,7 @@ namespace Game.AI
             FightRecord.Unregister(this);
             if (_animationDriver != null) _animationDriver.SetSpeaking(false, Vector3.zero);
             if (_state == EntityState.Sleeping) ExitSleepPose(true); // unload / respawn: OnEnable re-applies the routine
+            ExitSeatPose(true); // same for a seat
             RestoreAgentUpdates(); // died in bed: a respawned body must move with its agent again
             EndTactics(); // brain disabled alone: no token or disabled agent rotation left behind
             if (_onTheftCommitted != null) _onTheftCommitted.RemoveListener(HandleTheftCommitted);
@@ -553,6 +554,7 @@ namespace Game.AI
             {
                 EndTactics();
                 TransitionToDead();
+                TickActivity();
                 return;
             }
 
@@ -560,6 +562,7 @@ namespace Game.AI
             if (_entityHealth.IsUnconscious)
             {
                 EndTactics();
+                TickActivity(); // off the seat, tool dropped
                 HoldAgentForReaction();
                 HandleCooldowns();
                 if (_animationDriver != null) _animationDriver.DriveLocomotion(_agent);
@@ -573,6 +576,7 @@ namespace Game.AI
             if (_state != EntityState.Dead && _stance != null && _stance.IsIncapacitated)
             {
                 EndTactics(); // token released; the fight resumes with a fresh decision on recovery
+                TickActivity(); // off the seat, tool dropped
                 HoldAgentForReaction(); // also covers an agent that was off the NavMesh when the reaction began
                 HandleCooldowns();
                 if (_animationDriver != null) _animationDriver.DriveLocomotion(_agent);
@@ -614,6 +618,7 @@ namespace Game.AI
                 else _guard.End();
             }
 
+            TickActivity(); // routine activity look (spec-npc-activities-seats); stands a sitter up whose seat no longer applies
             HandleCooldowns();
             if (_animationDriver != null) _animationDriver.DriveLocomotion(_agent);
         }
@@ -712,6 +717,12 @@ namespace Game.AI
         // Walking to (or standing at) the routine target: stop on arrival, then turn to the target's facing.
         private void HandleRoutineArrival()
         {
+            if (_seatedIn != null)
+            {
+                // Seated (the agent stays at the approach point): nothing to walk back to.
+                _routineArrivedFrame = Time.frameCount;
+                return;
+            }
             float threshold = _persistentID.Entity.WaypointArrivalThreshold;
             if (_agent.isStopped)
             {
@@ -734,6 +745,15 @@ namespace Game.AI
             }
             _agent.isStopped = true;
             if (_routineBed != null && _routineBed.IsNpcBed && HandleBedArrival()) return;
+            _routineArrivedFrame = Time.frameCount; // settled for a routine activity (TickActivity)
+            if (HandleSeatArrival()) return;
+            // Talking with NPCs at nearby Talk spots: face the group instead of the spot.
+            if (_routineActivity == NpcActivity.Talk && _activityPerformer != null
+                && _activityPerformer.TryGetTalkFacing(out Vector3 toGroup))
+            {
+                TurnTo(toGroup, _routineSpot != null ? _routineSpot : transform, false, _persistentID.Entity.WarningTurnSpeed);
+                return;
+            }
             Quaternion facing = _routineSpot != null ? _routineSpot.rotation : _spawnRotation;
             facing = Quaternion.Euler(0f, facing.eulerAngles.y, 0f);
             TurnTo(facing * Vector3.forward, _routineSpot != null ? _routineSpot : transform, false, _persistentID.Entity.WarningTurnSpeed);
@@ -1584,7 +1604,7 @@ namespace Game.AI
         private void FaceConversationPartner()
         {
             FactionMember player = TargetRegistry.Player;
-            if (player == null) return;
+            if (player == null || _seatedIn != null) return; // a sitter talks from its seat
             DialogueStagingConfigSO config = DialogueStage.Config;
             TurnToTarget(player, false, config != null ? config.npcTurnSpeed : _persistentID.Entity.WarningTurnSpeed);
         }
@@ -3060,7 +3080,10 @@ namespace Game.AI
         /// As above, with a <paramref name="bed"/> to sleep in (NpcRoutine Sleep block, <paramref name="spot"/> = its
         /// approach): on arrival the NPC lies down in it. Null = no sleep.
         /// </summary>
-        public void SetRoutineTarget(Transform spot, IReadOnlyList<Transform> route, bool snap, Game.World.Bed bed)
+        public void SetRoutineTarget(Transform spot, IReadOnlyList<Transform> route, bool snap, Game.World.Bed bed) =>
+            SetRoutineTarget(spot, route, snap, bed, NpcActivity.Stand, default, null);
+
+        private void SetRoutineTargetCore(Transform spot, IReadOnlyList<Transform> route, bool snap, Game.World.Bed bed)
         {
             _hasRoutine = true;
             _routineSpot = spot;
@@ -3159,6 +3182,8 @@ namespace Game.AI
                 ExitSleepPose(true); // new block (morning): up, then walk to it
             }
             if (_state != EntityState.Idle && _state != EntityState.Patrolling) return;
+            // Another seat / no seat, or a warp (load, time skip): up first; the same seat is sat on again on arrival.
+            if (_seatedIn != null && (snap || _seatedIn != _routineSeat)) ExitSeatPose(true);
             if (snap) SnapToRoutineTarget();
             ApplyRoutineTarget();
         }
@@ -3481,6 +3506,7 @@ namespace Game.AI
         private void TransitionToDead()
         {
             ExitSleepPose(false); // dies where it lies; the ragdoll takes the body
+            ExitSeatPose(false);  // same on a seat
             if (_state == EntityState.ExecutingPlayer) CleanupExecutingPlayer();
             _animationDriver?.SetWarning(false);
             _confrontReturnOffered = false;

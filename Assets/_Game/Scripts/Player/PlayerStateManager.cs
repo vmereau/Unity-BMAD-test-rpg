@@ -66,7 +66,27 @@ namespace Game.Player
         /// True when the player cannot perform any action (dead, staggered / knocked down, cursor unlocked, or a dialogue
         /// closed this frame).
         /// </summary>
-        public bool IsBusy => IsDead || IsIncapacitated || IsScriptedHold || IsExecuting || !CursorManager.IsLocked || DialogueEndedThisFrame;
+        public bool IsBusy => IsDead || IsIncapacitated || IsScriptedHold || IsExecuting || IsSeated || !CursorManager.IsLocked
+                              || DialogueEndedThisFrame;
+
+        /// <summary>
+        /// Sitting on a <c>Seat</c> (spec-npc-activities-seats): no movement or action until <c>PlayerSeating</c> stands him up
+        /// on any move / action input. Part of <see cref="IsBusy"/>; the inventory and the other tabs stay open to him.
+        /// Written through <see cref="SetSeated"/>. Not saved (a load stands him up).
+        /// </summary>
+        public bool IsSeated { get; private set; }
+
+        /// <summary>Base <c>Activity_</c> state played while seated (the seat's clip); 0 when standing.</summary>
+        public int SeatedStateHash { get; private set; }
+
+        /// <summary>Sits down (<paramref name="stateHash"/> = the seat's clip) or stands up. Sitting exits sneak.</summary>
+        public void SetSeated(bool value, int stateHash = 0)
+        {
+            if (value) SetSneaking(false);
+            IsSeated = value;
+            SeatedStateHash = value ? stateHash : 0;
+            GameLog.Info(TAG, $"IsSeated: {value}");
+        }
 
         /// <summary>
         /// Playing the execute stomp on an unconscious NPC (spec-execute-unconscious-npc). Written by <c>PlayerExecution</c>

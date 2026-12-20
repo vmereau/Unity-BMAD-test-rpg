@@ -520,6 +520,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8283577674775524483, guid: e265604e8dcaaad4c81236c415d32664, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8068512138797253972}
+    - targetCorrespondingSourceObject: {fileID: 8283577674775524483, guid: e265604e8dcaaad4c81236c415d32664, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6446650576137773517}
   m_SourcePrefab: {fileID: 100100000, guid: e265604e8dcaaad4c81236c415d32664, type: 3}
 --- !u!114 &76150843049530146 stripped
 MonoBehaviour:
@@ -873,6 +876,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.AI.EntityRecovery
   _persistentID: {fileID: 0}
   _animationDriver: {fileID: 0}
+--- !u!114 &6446650576137773517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2202085857188219662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f99c85d81c907a4c91c10d027c9ae54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.AI.NpcActivityPerformer
+  _catalog: {fileID: 11400000, guid: eb83caca487dfa149b5cf75e4f710362, type: 2}
 --- !u!4 &8882236327865726265 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1674852574886742708, guid: e265604e8dcaaad4c81236c415d32664, type: 3}

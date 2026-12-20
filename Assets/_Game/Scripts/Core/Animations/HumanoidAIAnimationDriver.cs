@@ -224,8 +224,24 @@ namespace Game.Animations
             if (down) CutTurn();
             _bridge?.SetUnconscious(down);
         }
-        private void CutTurn() => _turns?.Cut(Time.frameCount);
+        // A reaction's trigger follows: AnyState can't cut a crossfade started from code (turn, activity).
+        private void CutTurn()
+        {
+            _turns?.Cut(Time.frameCount);
+            _bridge?.DropActivityBlend();
+        }
         public override void SetSleeping(bool asleep) => _bridge?.SetSleeping(asleep);
+        public override bool SetActivity(int stateHash, float blendTime)
+        {
+            if (_bridge == null) return false;
+            if (stateHash == 0 || _ragdollActive)
+            {
+                _bridge.StopActivity();
+                return stateHash == 0;
+            }
+            return _bridge.PlayActivity(stateHash, blendTime);
+        }
+        public override bool IsInActivity => _bridge != null && _bridge.IsInActivity;
         public override void SetExecuting(bool executing) => _bridge?.SetExecuting(executing);
         public override void SetBlocking(bool blocking, bool shieldInHand) => _bridge?.SetBlocking(blocking, shieldInHand);
         public override void SetDrinking(bool drinking) => _bridge?.SetDrinking(drinking);
