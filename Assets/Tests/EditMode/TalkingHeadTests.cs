@@ -112,7 +112,7 @@ public class TalkingHeadTests
             CollectionAssert.IsEmpty(BlendShapeBaker.ShapesBelow(head.Mesh, 1.585f + 1e-4f), $"{head.name}: the neck ring must not move");
             Assert.AreSame(normal, head.Material.GetTexture("_BumpMap"), $"{head.name}: the shared normal map");
         }
-        Assert.GreaterOrEqual(found, 14, "the 4 heads with a Meshy source and the 10 made from the shipped head");
+        Assert.GreaterOrEqual(found, 22, "the 4 heads with a Meshy source, the 10 made from the shipped head and the 8 of spec-camp-worker-roster");
     }
 
     [Test]

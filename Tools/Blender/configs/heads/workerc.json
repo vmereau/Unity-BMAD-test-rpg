@@ -1,0 +1,410 @@
+{
+    "name": "WorkerC",
+    "preview_tone": "#B08A66",
+    "note": "Generic camp worker C, early 30s: broad face, wide jaw, heavy brow, black hair, thick black moustache with drooping corners, shaved jaw with a dark stubble shadow, dark brown eyes -- painted variant of the base head (from guardright.json: dark crop, stubble), no brand",
+    "deforms": [
+        {
+            "center": [
+                0,
+                -0.06,
+                1.68
+            ],
+            "radius": [
+                0.13,
+                0.12,
+                0.11
+            ],
+            "pivot": [
+                0,
+                -0.03,
+                1.68
+            ],
+            "scale": [
+                1.055,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "center": [
+                0.06,
+                -0.06,
+                1.62
+            ],
+            "radius": [
+                0.035,
+                0.05,
+                0.035
+            ],
+            "offset": [
+                0.005,
+                -0.002,
+                -0.002
+            ],
+            "mirror_x": true
+        },
+        {
+            "center": [
+                0,
+                -0.122,
+                1.736
+            ],
+            "radius": [
+                0.065,
+                0.025,
+                0.014
+            ],
+            "offset": [
+                0,
+                -0.004,
+                -0.001
+            ]
+        },
+        {
+            "center": [
+                0,
+                -0.136,
+                1.676
+            ],
+            "radius": [
+                0.026,
+                0.028,
+                0.02
+            ],
+            "pivot": [
+                0,
+                -0.13,
+                1.676
+            ],
+            "scale": [
+                1.1,
+                1.0,
+                1.0
+            ]
+        }
+    ],
+    "paint": [
+        {
+            "op": "skin",
+            "hair_only": true,
+            "hair_range": [
+                0.02,
+                0.1
+            ],
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.07,
+                    1.625
+                ],
+                "radius": [
+                    0.1,
+                    0.09,
+                    0.06
+                ],
+                "inner": 0.5
+            },
+            "exclude": [
+                {
+                    "center": [
+                        0,
+                        -0.122,
+                        1.636
+                    ],
+                    "radius": [
+                        0.026,
+                        0.02,
+                        0.009
+                    ],
+                    "inner": 0.4
+                }
+            ],
+            "z_above": [
+                1.59,
+                1.605
+            ],
+            "strength": 1.0
+        },
+        {
+            "op": "skin",
+            "hair_only": true,
+            "hair_range": [
+                0.02,
+                0.1
+            ],
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.07,
+                    -0.05,
+                    1.635
+                ],
+                "radius": [
+                    0.035,
+                    0.05,
+                    0.045
+                ],
+                "inner": 0.1
+            },
+            "strength": 1.0
+        },
+        {
+            "op": "skin",
+            "hair_only": true,
+            "hair_range": [
+                0.0,
+                0.04
+            ],
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.07,
+                    -0.035,
+                    1.655
+                ],
+                "radius": [
+                    0.03,
+                    0.04,
+                    0.06
+                ],
+                "inner": 0.5
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.06,
+                0.05,
+                0.05
+            ],
+            "strength": 1.0,
+            "contrast": 1.0,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.06,
+                0.05,
+                0.05
+            ],
+            "strength": 1.0,
+            "contrast": 1.0,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.045,
+                    1.705
+                ],
+                "radius": [
+                    0.025,
+                    0.035,
+                    0.035
+                ],
+                "inner": 0.35
+            }
+        },
+        {
+            "op": "tint",
+            "brows": true,
+            "color": [
+                0.06,
+                0.05,
+                0.05
+            ],
+            "strength": 1.0,
+            "contrast": 0.8,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.03,
+                    -0.12,
+                    1.735
+                ],
+                "radius": [
+                    0.024,
+                    0.03,
+                    0.0048
+                ],
+                "inner": 0.5
+            },
+            "detail": {
+                "freq": 3000,
+                "seed": 221,
+                "amount": 0.2
+            }
+        },
+        {
+            "op": "fill",
+            "color": [
+                0.08,
+                0.065,
+                0.06
+            ],
+            "strength": 0.2,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.07,
+                    1.625
+                ],
+                "radius": [
+                    0.1,
+                    0.09,
+                    0.06
+                ],
+                "inner": 0.5
+            },
+            "exclude": [
+                {
+                    "center": [
+                        0,
+                        -0.122,
+                        1.636
+                    ],
+                    "radius": [
+                        0.026,
+                        0.02,
+                        0.009
+                    ],
+                    "inner": 0.4
+                }
+            ],
+            "z_above": [
+                1.59,
+                1.605
+            ],
+            "noise": {
+                "freq": 1600,
+                "seed": 222,
+                "lo": 0.45,
+                "hi": 0.65
+            }
+        },
+        {
+            "op": "fill",
+            "color": [
+                0.06,
+                0.05,
+                0.045
+            ],
+            "strength": 0.95,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.125,
+                    1.6615
+                ],
+                "radius": [
+                    0.034,
+                    0.025,
+                    0.0075
+                ],
+                "inner": 0.2
+            },
+            "exclude": [
+                {
+                    "center": [
+                        0,
+                        -0.122,
+                        1.647
+                    ],
+                    "radius": [
+                        0.024,
+                        0.03,
+                        0.0055
+                    ],
+                    "inner": 0.3
+                },
+                {
+                    "center": [
+                        0,
+                        -0.13,
+                        1.6705
+                    ],
+                    "radius": [
+                        0.016,
+                        0.03,
+                        0.003
+                    ],
+                    "inner": 0.3
+                }
+            ],
+            "noise": {
+                "freq": 2600,
+                "seed": 223,
+                "lo": 0.12,
+                "hi": 0.42
+            },
+            "detail": {
+                "freq": 2600,
+                "seed": 233,
+                "amount": 0.45
+            }
+        },
+        {
+            "op": "fill",
+            "color": [
+                0.06,
+                0.05,
+                0.045
+            ],
+            "strength": 0.8075,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.0255,
+                    -0.117,
+                    1.6535
+                ],
+                "radius": [
+                    0.0065,
+                    0.022,
+                    0.0105
+                ],
+                "inner": 0.3,
+                "rot_y": 22
+            },
+            "noise": {
+                "freq": 2600,
+                "seed": 224,
+                "lo": 0.12,
+                "hi": 0.42
+            },
+            "detail": {
+                "freq": 2600,
+                "seed": 234,
+                "amount": 0.45
+            }
+        },
+        {
+            "op": "iris",
+            "color": [
+                0.17,
+                0.105,
+                0.06
+            ],
+            "contrast": 1.3,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.0353,
+                    -0.105,
+                    1.7202
+                ],
+                "radius": [
+                    0.0034,
+                    0.03,
+                    0.003
+                ],
+                "inner": 0.6
+            }
+        }
+    ]
+}

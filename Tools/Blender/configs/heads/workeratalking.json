@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "WorkerATalking",
+    "note": "Speech-ready WorkerA (Tone_Fair suggested): MakeHuman head fitted to the shipped painted head itself (no Meshy source). Iris from the iris layer of workera.json",
+    "base_config": "Tools/Blender/configs/heads/workera.json",
+    "paint": {
+        "iris": [
+            0.3,
+            0.36,
+            0.3
+        ],
+        "iris_inner": [
+            0.345,
+            0.403,
+            0.3
+        ]
+    }
+}

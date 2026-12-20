@@ -63,8 +63,8 @@ MonoBehaviour:
   memories: []
   _killedFact: {fileID: 11400000, guid: 631eadb527c9ca54badb2a273c2ce9c2, type: 2}
   _metFact: {fileID: 0}
-  _head: {fileID: 11400000, guid: 4bc8e799b1b10094aaf82ab1a354b6a7, type: 2}
-  _skinTone: {fileID: 11400000, guid: 235bf52ef0c5a464a89121517fe9a540, type: 2}
+  _head: {fileID: 11400000, guid: 36ca1cc137b9f15499266e5ebf112249, type: 2}
+  _skinTone: {fileID: 11400000, guid: cae8b7adcc50da74198893873c272014, type: 2}
   _voice: {fileID: 11400000, guid: ff8d58391427a264ba5782feef0855ce, type: 2}
   _voiceIsTemporary: 1
   _ownBarks: []

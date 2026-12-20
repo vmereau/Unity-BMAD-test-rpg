@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "EbbTalking",
+    "note": "Speech-ready Ebb (Tone_Weathered): MakeHuman head fitted to the shipped portrait head itself (no Meshy source). Iris from refs/ebb_front.png (dark hazel)",
+    "base_config": "Tools/Blender/configs/heads/ebb.json",
+    "paint": {
+        "iris": [
+            0.23,
+            0.16,
+            0.1
+        ],
+        "iris_inner": [
+            0.27,
+            0.18,
+            0.105
+        ]
+    }
+}

@@ -37,7 +37,8 @@ body; hair, beard, eyes and ink keep their colour.
 5. **Verify:** `Tools/Blender/verify_head_variants.cs` (posed join gap + neck / portrait sheets, bare and Company armor);
    `Tools/Blender/verify_head_tones.cs` (untoned diff of every head = 0, tone sheet of each planned face + tone).
 
-Landmarks (game metres, face toward −Y in Blender): seam 1.585, chin underside ≈ 1.595, mouth 1.635, nose tip 1.68,
+Landmarks (game metres, face toward −Y in Blender): seam 1.585, chin underside ≈ 1.595, mouth line ≈ 1.648 (lower lip
+1.638–1.648, upper lip to ≈ 1.653, under the nose ≈ 1.669, corners x ±0.025; measured with marker `fill` lines), nose tip 1.68,
 iris centres x ±0.0353 / z 1.7197 (r ≈ 3 mm), brows z 1.735, crown 1.86; side of the neck x ≈ 0.062 at y 0–0.03,
 z 1.60–1.64 (the Company collar hides everything below z ≈ 1.615 from the side: keep a neck decal above it).
 Shipped heads: the `HeadAppearanceSO` assets in `Data/Characters/Heads/` (who uses which: `NPCEntity.Head` / `_head`).
@@ -62,6 +63,10 @@ Gotchas:
   dark; leaving it untoned shows its light skin share as a halo on dark tones). For **light** hair (blonde, grey, white),
   the reverse: a toned light texel turns tone-coloured (salmon band on Deep), so a noticeable hair share stays untoned.
   `grey` / `tint` pick the range from the hair colour's lightness (`skin_hair_range` overrides).
+- **Moustache:** a `fill` between the upper lip (≈ 1.653) and the nose (≈ 1.669), excluding the upper lip, with `noise` +
+  `detail` (a flat fill reads as a painted bar); drooping ends = a small tilted ellipsoid per side at x ≈ 0.026 (`workerc.json`).
+- The base hero's sideburn keeps a dark front edge, temple to jaw angle, that `skin` clears with `hair_range` [0.02, 0.1] miss:
+  a tight `[0.0, 0.04]` clear over it (`workera.json`). A large sideburn tint region shows the base sideburn's blocky shape.
 - Light / red hair: also recolour the base hero's jaw beard shadow, or a brown "beard" shows under blonde hair.
   Clean-shaven = a `skin` layer with a tight `hair_range` over the jaw and lower sideburns (see `dockguard.json`).
 - The Blender mockup lights wash Fair / Olive out (both are lighter than the base hero's average skin); judge tones on
@@ -127,6 +132,11 @@ Gotchas:
 - **Throat stubble belongs to the body:** the grey stubble under the jaw continues below the seam in the body texture,
   so clearing it with a head `skin` layer leaves a hard line at z 1.585 (tried on Tob). Leave it; every NPC on this body
   has it.
+- **High hairline** (receding, combed back): raise `forehead_extend_m` (Silas 0.05) so the portrait's own forehead and
+  hairline are projected; with the default 0.02 the band between the oval and the cleared base hair shows as a light stripe.
+- **Soft round face:** the default `facing` [0.25, 0.55] projects the portrait's shaded cheek edge, a dark grey band on the
+  3/4 view; `[0.4, 0.7]` leaves those texels to the side projection (Silas). A clean-shaven jowl also needs the base
+  beard cleared under the jaw sides down to the seam (`z_above` [1.5855, 1.59]), or it reads as a chinstrap.
 - `run()` renders only the man's left; to see his right, exec the script with `("r34", -40), ("rside", -90)` added to
   the `_render` angle tuple in memory (rendering after `run()` returns gives magenta: the preview image is freed).
 
@@ -188,7 +198,9 @@ An NPC without a face of their own borrows one of the talking heads listed here.
 Shipped, all 14 NPC heads: `TamTalking` (NPC_BeatenWorker), `WardenTalking`, `TentMateTalking`, `StorekeeperTalking` from their Meshy
 sources; `Cook`, `Blacksmith` (+ the sandbox NPCs), `Brann` (NPC_StashOwner), `Harl` (NPC_RacketGuard), `DockGuard` (+ LeadHunter),
 `GuardLeft`, `GuardRight` (+ TimberBoss), `WarehouseGuard` (+ FarmReeve), `Bandit` (+ QuarryOverseer), `Tob` (NPC_KitchenHand) + `Talking` from the
-head they wore. The older heads stay as shape and colour source, and to go back (`_head` on the NPC): they share a closed
+head they wore. Since spec-camp-worker-roster also `EbbTalking` and `SilasTalking` (portrait sources `ebb` / `silas`) and the generic
+`WorkerA..DTalking` / `GuardA..BTalking` (painted sources with deforms, guards branded), worn by the camp work gangs and guards
+(cast in `Data/NPCs/CampWorker/CLAUDE.md`, `CampGuard/CLAUDE.md`). The older heads stay as shape and colour source, and to go back (`_head` on the NPC): they share a closed
 mesh with a painted mouth and lids, so they can't talk. This is **another base head** (MakeHuman, CC0: mouth interior, teeth, tongue, eyeballs) on the same neck ring.
 
 1. Config `configs/heads/<npc>talking.json`: `"extends": "tamtalking.json"`, `name` (`<Npc>Talking`, the `<Name>` below), `base_config` = the NPC's *meshy* config

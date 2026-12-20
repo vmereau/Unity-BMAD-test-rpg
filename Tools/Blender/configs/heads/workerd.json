@@ -1,0 +1,334 @@
+{
+    "name": "WorkerD",
+    "preview_tone": "#A8704E",
+    "note": "Generic camp worker D, mid-40s: narrow jaw, broad flattened nose, jutting chin, bald on top with a ginger-brown fringe going grey, patchy ginger-brown beard flecked with grey, blue-grey eyes -- painted variant of the base head (from cook.json: receding hairline, short beard), no brand",
+    "deforms": [
+        {
+            "center": [
+                0.06,
+                -0.06,
+                1.62
+            ],
+            "radius": [
+                0.035,
+                0.05,
+                0.035
+            ],
+            "offset": [
+                -0.004,
+                0.002,
+                0.0
+            ],
+            "mirror_x": true
+        },
+        {
+            "center": [
+                0,
+                -0.136,
+                1.676
+            ],
+            "radius": [
+                0.026,
+                0.028,
+                0.02
+            ],
+            "pivot": [
+                0,
+                -0.13,
+                1.676
+            ],
+            "scale": [
+                1.25,
+                1.0,
+                0.94
+            ]
+        },
+        {
+            "center": [
+                0,
+                -0.14,
+                1.678
+            ],
+            "radius": [
+                0.018,
+                0.02,
+                0.016
+            ],
+            "offset": [
+                0,
+                0.002,
+                -0.002
+            ]
+        },
+        {
+            "center": [
+                0,
+                -0.11,
+                1.6
+            ],
+            "radius": [
+                0.03,
+                0.03,
+                0.022
+            ],
+            "offset": [
+                0,
+                -0.005,
+                -0.002
+            ]
+        }
+    ],
+    "paint": [
+        {
+            "op": "skin",
+            "hair_only": true,
+            "hair_range": [
+                0.01,
+                0.05
+            ],
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.04,
+                    1.85
+                ],
+                "radius": [
+                    0.075,
+                    0.1,
+                    0.07
+                ],
+                "inner": 0.35
+            }
+        },
+        {
+            "op": "skin",
+            "hair_only": true,
+            "hair_range": [
+                0.01,
+                0.05
+            ],
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.1,
+                    1.79
+                ],
+                "radius": [
+                    0.07,
+                    0.07,
+                    0.04
+                ],
+                "inner": 0.3
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.36,
+                0.22,
+                0.13
+            ],
+            "strength": 1.0,
+            "contrast": 0.7,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            },
+            "detail": {
+                "freq": 1800,
+                "seed": 231,
+                "amount": 0.3
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.36,
+                0.22,
+                0.13
+            ],
+            "strength": 1.0,
+            "contrast": 0.7,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.05,
+                    1.67
+                ],
+                "radius": [
+                    0.03,
+                    0.04,
+                    0.075
+                ],
+                "inner": 0.35
+            }
+        },
+        {
+            "op": "grey",
+            "color": [
+                0.55,
+                0.53,
+                0.5
+            ],
+            "strength": 0.6,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            },
+            "noise": {
+                "freq": 900,
+                "seed": 232,
+                "lo": 0.45,
+                "hi": 0.62
+            }
+        },
+        {
+            "op": "tint",
+            "brows": true,
+            "color": [
+                0.33,
+                0.21,
+                0.13
+            ],
+            "strength": 0.9,
+            "contrast": 0.8,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.03,
+                    -0.12,
+                    1.735
+                ],
+                "radius": [
+                    0.024,
+                    0.03,
+                    0.0048
+                ],
+                "inner": 0.5
+            },
+            "detail": {
+                "freq": 3000,
+                "seed": 233,
+                "amount": 0.2
+            }
+        },
+        {
+            "op": "fill",
+            "color": [
+                0.33,
+                0.2,
+                0.12
+            ],
+            "strength": 0.8,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.085,
+                    1.618
+                ],
+                "radius": [
+                    0.088,
+                    0.062,
+                    0.05
+                ],
+                "inner": 0.45
+            },
+            "exclude": [
+                {
+                    "center": [
+                        0,
+                        -0.122,
+                        1.636
+                    ],
+                    "radius": [
+                        0.027,
+                        0.022,
+                        0.011
+                    ],
+                    "inner": 0.3
+                },
+                {
+                    "center": [
+                        0,
+                        -0.11,
+                        1.68
+                    ],
+                    "radius": [
+                        0.07,
+                        0.05,
+                        0.025
+                    ],
+                    "inner": 0.3
+                }
+            ],
+            "noise": {
+                "freq": 900,
+                "seed": 234,
+                "lo": 0.38,
+                "hi": 0.58
+            },
+            "detail": {
+                "freq": 1400,
+                "seed": 235,
+                "amount": 0.35
+            }
+        },
+        {
+            "op": "grey",
+            "color": [
+                0.55,
+                0.53,
+                0.5
+            ],
+            "strength": 0.55,
+            "hair_only": false,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.085,
+                    1.618
+                ],
+                "radius": [
+                    0.088,
+                    0.062,
+                    0.05
+                ],
+                "inner": 0.45
+            },
+            "noise": {
+                "freq": 800,
+                "seed": 236,
+                "lo": 0.56,
+                "hi": 0.66
+            }
+        },
+        {
+            "op": "iris",
+            "color": [
+                0.27,
+                0.33,
+                0.39
+            ],
+            "contrast": 1.3,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.0353,
+                    -0.105,
+                    1.7202
+                ],
+                "radius": [
+                    0.0034,
+                    0.03,
+                    0.003
+                ],
+                "inner": 0.6
+            }
+        }
+    ]
+}

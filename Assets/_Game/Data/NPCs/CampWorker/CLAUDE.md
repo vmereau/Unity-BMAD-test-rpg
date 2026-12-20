@@ -37,25 +37,27 @@ don't have. They speak only through the crowd's lines (`Data/Arena/Barks/Barks_C
 
 Fifteen more nameless workers fill the camp (same identity, name "Worker", Neutral, Untrained 2, Company work clothes,
 `_voiceIsTemporary`). Homes, routines and seats: `Scripts/AI/NPC/CLAUDE.md` → routine cast and `Scenes/STARTING_TOWN.md`
-→ Camp roster. Heads are borrowed (reused among workers, never from a named arena fighter) until the generic `WorkerA..D`
-heads are baked; the swap is the `_head` only, plus the pair in `NpcHeadAppearanceTests`.
+→ Camp roster. Twelve wear the generic `WorkerA..D` talking heads (three each, with one tone per head: A Fair, B and D Weathered, C
+Olive), cast so that no two men of one work site, evening group (Sit / Talk) or home share a face; `Field5`, `Quarry5` and
+`Timber5` keep a borrowed head (never a named arena fighter's) to fill the gaps. A swap is the `_head` / `_skinTone` only, plus
+the rows in `NpcHeadAppearanceTests` / `NpcSkinToneTests`.
 
 | Asset | Trade, work spot | Home (bed) | Head | Tone | Voice | Purse / pockets |
 |-------|------------------|------------|------|------|-------|-----------------|
-| `Field1` | Field hand, wheat | Work-gang tent 0 | `CookTalking` | Olive | Wyatt | 5; apple |
-| `Field2` | Field hand, wheat | Work-gang tent 1 | `BlacksmithTalking` | Fair | Sawyer | 3; onion |
-| `Field3` | Field hand, barley | Work-gang tent 2 | `BanditTalking` | Weathered | Philip | 8; bread |
-| `Field4` | Field hand, oats | Work-gang tent 3 | `TobTalking` | Deep | Wyatt | 2 |
+| `Field1` | Field hand, wheat | Work-gang tent 0 | `WorkerATalking` | Fair | Wyatt | 5; apple |
+| `Field2` | Field hand, wheat | Work-gang tent 1 | `WorkerBTalking` | Weathered | Sawyer | 3; onion |
+| `Field3` | Field hand, barley | Work-gang tent 2 | `WorkerCTalking` | Olive | Philip | 8; bread |
+| `Field4` | Field hand, oats | Work-gang tent 3 | `WorkerDTalking` | Weathered | Wyatt | 2 |
 | `Field5` | Field hand, hay | Work-gang tent 4 | `StorekeeperTalking` | Weathered | Sawyer | 6; apple |
-| `Quarry1` | Quarryman, quarry floor | Shelves `Hovel_2` | `BrannTalking` | Weathered | Philip | 9; bread |
-| `Quarry2` | Quarryman, quarry floor | Shelves `Hovel_3` | `TamTalking` | Olive | Wyatt | 4; bone dice |
-| `Quarry3` | Quarryman, quarry floor | Board hut `02 (4)` | `BlacksmithTalking` | Deep | Sawyer | 12; bread, clay pipe |
-| `Quarry4` | Mason, Stoneworks rough blocks | Stoneworks `Hut_0` | `CookTalking` | Fair | Philip | 15; salt pork, clay pipe |
+| `Quarry1` | Quarryman, quarry floor | Shelves `Hovel_2` | `WorkerBTalking` | Weathered | Philip | 9; bread |
+| `Quarry2` | Quarryman, quarry floor | Shelves `Hovel_3` | `WorkerCTalking` | Olive | Wyatt | 4; bone dice |
+| `Quarry3` | Quarryman, quarry floor | Board hut `02 (4)` | `WorkerATalking` | Fair | Sawyer | 12; bread, clay pipe |
+| `Quarry4` | Mason, Stoneworks rough blocks | Stoneworks `Hut_0` | `WorkerDTalking` | Weathered | Philip | 15; salt pork, clay pipe |
 | `Quarry5` | Mason, Stoneworks stacks | Stoneworks `Hut_1` | `TobTalking` | Weathered | Wyatt | 11; bread |
-| `Timber1` | Woodcutter, wood camp | Board hut `02 (11)` | `StorekeeperTalking` | Deep | Sawyer | 7; whittled figure |
-| `Timber2` | Woodcutter, wood camp | Board hut `02 (12)` | `BanditTalking` | Fair | Philip | 5; bread |
-| `Timber3` | Woodcutter, wood camp | Warren bank row | `BrannTalking` | Olive | Wyatt | 3; apple |
-| `Timber4` | Sawyer, timber yard | Warren bank row | `TamTalking` | Weathered | Sawyer | 6; worker's sandwich |
+| `Timber1` | Woodcutter, wood camp | Board hut `02 (11)` | `WorkerCTalking` | Olive | Sawyer | 7; whittled figure |
+| `Timber2` | Woodcutter, wood camp | Board hut `02 (12)` | `WorkerDTalking` | Weathered | Philip | 5; bread |
+| `Timber3` | Woodcutter, wood camp | Warren bank row | `WorkerBTalking` | Weathered | Wyatt | 3; apple |
+| `Timber4` | Sawyer, timber yard | Warren bank row | `WorkerATalking` | Fair | Sawyer | 6; worker's sandwich |
 | `Timber5` | Sawyer, timber yard | Warren stilt hut | `BlacksmithTalking` | Olive | Philip | 2 |
 
 The three crowd workers now work at their spots (Mine / Chop / Harvest) instead of standing; their pit evening is unchanged.

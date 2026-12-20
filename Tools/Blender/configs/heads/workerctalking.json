@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "WorkerCTalking",
+    "note": "Speech-ready WorkerC (Tone_Olive suggested): MakeHuman head fitted to the shipped painted head itself (no Meshy source). Iris from the iris layer of workerc.json, lightened: below ~0.15 the pupil no longer shows",
+    "base_config": "Tools/Blender/configs/heads/workerc.json",
+    "paint": {
+        "iris": [
+            0.19,
+            0.12,
+            0.07
+        ],
+        "iris_inner": [
+            0.218,
+            0.134,
+            0.07
+        ]
+    }
+}

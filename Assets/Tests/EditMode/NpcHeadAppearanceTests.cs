@@ -33,8 +33,8 @@ public class NpcHeadAppearanceTests
         ("QuarryOverseer/NPC_QuarryOverseer", "BanditTalking"), ("TimberBoss/NPC_TimberBoss", "GuardRightTalking"),
         ("SandboxMark/NPC_SandboxMark", "BlacksmithTalking"), ("SandboxMerchant/NPC_SandboxMerchant", "BlacksmithTalking"),
         ("SandboxTrainer/NPC_SandboxTrainer", "BlacksmithTalking"),
-        // spec-arena-fights-4-one-fight: the arena's first fighter and organiser borrow a head.
-        ("Ebb/NPC_Ebb", "BanditTalking"), ("Silas/NPC_Silas", "StorekeeperTalking"),
+        // spec-arena-fights-4-one-fight: the arena's first fighter and organiser; own portrait heads since the camp roster.
+        ("Ebb/NPC_Ebb", "EbbTalking"), ("Silas/NPC_Silas", "SilasTalking"),
         // spec-arena-fights-5-trainer: the Arena Fighter, rung 3 and trainer.
         ("Jean/NPC_Jean", "BlacksmithTalking"),
         // spec-arena-fights-6-full-ladder: rung 2 and the champion.
@@ -42,21 +42,22 @@ public class NpcHeadAppearanceTests
         // spec-arena-fights-7-crowd: the nameless camp workers who watch the fights.
         ("CampWorker/NPC_CampWorker_Quarry", "CookTalking"), ("CampWorker/NPC_CampWorker_Timber", "TobTalking"),
         ("CampWorker/NPC_CampWorker_Field", "TamTalking"),
-        // spec-camp-worker-roster: borrowed until the WorkerA..D / GuardA..B heads are baked (table in the spec).
-        ("CampWorker/NPC_CampWorker_Field1", "CookTalking"), ("CampWorker/NPC_CampWorker_Field2", "BlacksmithTalking"),
-        ("CampWorker/NPC_CampWorker_Field3", "BanditTalking"), ("CampWorker/NPC_CampWorker_Field4", "TobTalking"),
+        // spec-camp-worker-roster: WorkerA..D (three workers each, never two in one work site, evening group or home) and
+        // GuardA / GuardB (one day and one night guard each); the rest keep a borrowed head (table in the spec).
+        ("CampWorker/NPC_CampWorker_Field1", "WorkerATalking"), ("CampWorker/NPC_CampWorker_Field2", "WorkerBTalking"),
+        ("CampWorker/NPC_CampWorker_Field3", "WorkerCTalking"), ("CampWorker/NPC_CampWorker_Field4", "WorkerDTalking"),
         ("CampWorker/NPC_CampWorker_Field5", "StorekeeperTalking"),
-        ("CampWorker/NPC_CampWorker_Quarry1", "BrannTalking"), ("CampWorker/NPC_CampWorker_Quarry2", "TamTalking"),
-        ("CampWorker/NPC_CampWorker_Quarry3", "BlacksmithTalking"), ("CampWorker/NPC_CampWorker_Quarry4", "CookTalking"),
+        ("CampWorker/NPC_CampWorker_Quarry1", "WorkerBTalking"), ("CampWorker/NPC_CampWorker_Quarry2", "WorkerCTalking"),
+        ("CampWorker/NPC_CampWorker_Quarry3", "WorkerATalking"), ("CampWorker/NPC_CampWorker_Quarry4", "WorkerDTalking"),
         ("CampWorker/NPC_CampWorker_Quarry5", "TobTalking"),
-        ("CampWorker/NPC_CampWorker_Timber1", "StorekeeperTalking"), ("CampWorker/NPC_CampWorker_Timber2", "BanditTalking"),
-        ("CampWorker/NPC_CampWorker_Timber3", "BrannTalking"), ("CampWorker/NPC_CampWorker_Timber4", "TamTalking"),
+        ("CampWorker/NPC_CampWorker_Timber1", "WorkerCTalking"), ("CampWorker/NPC_CampWorker_Timber2", "WorkerDTalking"),
+        ("CampWorker/NPC_CampWorker_Timber3", "WorkerBTalking"), ("CampWorker/NPC_CampWorker_Timber4", "WorkerATalking"),
         ("CampWorker/NPC_CampWorker_Timber5", "BlacksmithTalking"),
-        ("CampGuard/NPC_CompanyGuard_FarmWatch", "GuardLeftTalking"),
-        ("CampGuard/NPC_CompanyGuard_QuarryRoad", "DockGuardTalking"),
+        ("CampGuard/NPC_CompanyGuard_FarmWatch", "GuardATalking"),
+        ("CampGuard/NPC_CompanyGuard_QuarryRoad", "GuardBTalking"),
         ("CampGuard/NPC_CompanyGuard_SideEntrance", "WarehouseGuardTalking"),
-        ("CampGuard/NPC_CompanyGuard_NorthPost", "HarlTalking"),
-        ("CampGuard/NPC_CompanyGuard_NightPatrol", "GuardRightTalking"),
+        ("CampGuard/NPC_CompanyGuard_NorthPost", "GuardATalking"),
+        ("CampGuard/NPC_CompanyGuard_NightPatrol", "GuardBTalking"),
     };
 
     private GameObject _root;

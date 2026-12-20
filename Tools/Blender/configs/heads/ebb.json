@@ -1,0 +1,27 @@
+{
+    "name": "Ebb",
+    "preview_tone": "#A8704E",
+    "note": "Ebb (arena porter), late 20s: lean rectangular face, sharp angular jaw, cleft square chin, short broad-tipped nose, close-set dark hazel eyes under thick near-meeting brows, short uneven dark brown hair with a low straight hairline, dark three-day stubble, scabbed split on the nose bridge -- portrait face (spec-npc-portrait-faces): face shape + detail from refs/, paint = scalp / side hair only",
+    "deforms": [],
+    "paint": [
+        {
+            "op": "tint",
+            "color": [0.1, 0.082, 0.068],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "hairline": {"z_front": 1.765, "z_temple": 1.745, "z_back": 1.6, "soft": 0.01}
+        },
+        {
+            "op": "tint",
+            "color": [0.1, 0.082, 0.068],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "mirror_x": true,
+            "ellipsoid": {"center": [0.072, -0.045, 1.69], "radius": [0.03, 0.04, 0.06], "inner": 0.35},
+            "note": "short dark sideburns running down into the stubble"
+        }
+    ],
+    "portrait": {
+        "landmarks": "Tools/Blender/configs/heads/refs/ebb_landmarks.json"
+    }
+}

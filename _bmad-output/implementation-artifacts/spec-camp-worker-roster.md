@@ -71,21 +71,21 @@ beds, the player's `Camp/WorkerBeds/Bed`, credits (Meshy / ElevenLabs), barks on
 
 ## Design Notes
 
-**Roster** (heads borrowed until WorkerA..D / GuardA..B; full table with purses in `Data/NPCs/CampWorker/CLAUDE.md` and
+**Roster** (heads: WorkerA..D / GuardA..B since the head bake, borrowed only where a face would repeat; full table with purses in `Data/NPCs/CampWorker/CLAUDE.md` and
 `Data/NPCs/CampGuard/CLAUDE.md`):
 
-| NPC | Work | Home / bed | Evening | Temp head, tone |
+| NPC | Work | Home / bed | Evening | Head, tone |
 |-----|------|------------|---------|-----------------|
-| Field1–5 | Harvest: wheat ×2, barley, oats, hay (05–12, 13–19) | `Camp/WorkGangTents/Bed_Field1..5` in tents 0–4 | Sit at the tent fire ring | Cook/Olive, Blacksmith/Fair, Bandit/Weathered, Tob/Deep, Storekeeper/Weathered |
-| Quarry1–3 | Mine on the quarry floor | Shelves `Hovel_2`, `Hovel_3`; board hut `02 (4)` | Talk at the Shelves fire | Brann/Weathered, Tam/Olive, Blacksmith/Deep |
-| Quarry4–5 (masons) | Mine at the Stoneworks blocks | Stoneworks `Hut_0`, `Hut_1` | Talk at the Stoneworks fire corner | Cook/Fair, Tob/Weathered |
-| Timber1–3 | Chop at the wood camp (05–18) | board huts `02 (11)`, `02 (12)`; Warren bank row | Sit in the Warren court | Storekeeper/Deep, Bandit/Fair, Brann/Olive |
-| Timber4–5 | Chop at the timber yard | Warren bank row, stilt hut | Talk in the Warren court | Tam/Weathered, Blacksmith/Olive |
-| Guard FarmWatch | Patrol the fields 06–18 | garrison `Bunk_2` | Talk at the garrison well | GuardLeft/Weathered |
-| Guard QuarryRoad | Stand at the quarry yard 06–18 | `Bunk_3` | Talk at the garrison well | DockGuard/Olive |
-| Guard SideEntrance | Stand at the side entrance 06–18 | `Bunk_4` | Sit on the garrison bench | WarehouseGuard/Deep |
-| Guard NorthPost | Stand at the north post 20–06 (torch) | `Bunk_5` (08–15) | Sit 06–08, Talk in the drill yard 15–20 | Harl/Fair |
-| Guard NightPatrol | Patrol the worker camp 20–06 (torch) | hot bunk in FarmWatch's (08–15) | Sit 06–08, Talk 15–20 | GuardRight/Olive |
+| Field1–5 | Harvest: wheat ×2, barley, oats, hay (05–12, 13–19) | `Camp/WorkGangTents/Bed_Field1..5` in tents 0–4 | Sit at the tent fire ring | WorkerA/Fair, WorkerB/Weathered, WorkerC/Olive, WorkerD/Weathered, Storekeeper/Weathered (borrowed) |
+| Quarry1–3 | Mine on the quarry floor | Shelves `Hovel_2`, `Hovel_3`; board hut `02 (4)` | Talk at the Shelves fire | WorkerB/Weathered, WorkerC/Olive, WorkerA/Fair |
+| Quarry4–5 (masons) | Mine at the Stoneworks blocks | Stoneworks `Hut_0`, `Hut_1` | Talk at the Stoneworks fire corner | WorkerD/Weathered, Tob/Weathered (borrowed) |
+| Timber1–3 | Chop at the wood camp (05–18) | board huts `02 (11)`, `02 (12)`; Warren bank row | Sit in the Warren court | WorkerC/Olive, WorkerD/Weathered, WorkerB/Weathered |
+| Timber4–5 | Chop at the timber yard | Warren bank row, stilt hut | Talk in the Warren court | WorkerA/Fair, Blacksmith/Olive (borrowed) |
+| Guard FarmWatch | Patrol the fields 06–18 | garrison `Bunk_2` | Talk at the garrison well | GuardA/Olive |
+| Guard QuarryRoad | Stand at the quarry yard 06–18 | `Bunk_3` | Talk at the garrison well | GuardB/Fair |
+| Guard SideEntrance | Stand at the side entrance 06–18 | `Bunk_4` | Sit on the garrison bench | WarehouseGuard/Deep (borrowed) |
+| Guard NorthPost | Stand at the north post 20–06 (torch) | `Bunk_5` (08–15) | Sit 06–08, Talk in the drill yard 15–20 | GuardA/Olive |
+| Guard NightPatrol | Patrol the worker camp 20–06 (torch) | hot bunk in FarmWatch's (08–15) | Sit 06–08, Talk 15–20 | GuardB/Fair |
 
 Workers carry 2–15 coins and 0–2 cheap items (food, dice, pipe, carving); guards 22–41 coins, a health potion and one or
 two comforts. Items are mirrored in `PickpocketPockets` (potion Heavy, rest Light).
@@ -109,7 +109,11 @@ routine / seat / bed warning from the new NPCs. Editor main-thread frame time ~1
 them (editor, rough). EditMode: 4100 / 4101 pass; the failure is `NpcSkinToneTests` on `M_Head_EbbTalking` (the
 parallel head work, not this spec).
 
-**Left:** the WorkerA..D / GuardA..B head swap; hand children on generated beds die with a site place-command rerun.
+**Head swap (done after the roster):** WorkerA..D / GuardA..B talking heads baked and cast per the roster table (each
+worker head on three men of three different work sites, evening groups and homes; GuardA / GuardB each on one day and one
+night guard), Ebb and Silas on their own portrait heads; borrowed heads remain on Field5, Quarry5, Timber5 and SideEntrance.
+
+**Left:** hand children on generated beds die with a site place-command rerun.
 
 ## Verification
 

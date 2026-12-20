@@ -28,6 +28,16 @@ public class NpcSkinToneTests
         ("CompanyGuard/NPC_CompanyGuard_ArrivalLeft", "Fair"), ("CompanyGuard/NPC_CompanyGuard_ArrivalRight", "Olive"),
         ("WarehouseGuard/NPC_WarehouseGuard", "Deep"), ("Bandit/NPC_Bandit", "Weathered"),
         ("KitchenHand/NPC_KitchenHand", "Olive"),
+        // spec-camp-worker-roster: the arena's portrait heads and the camp heads' tones.
+        ("Ebb/NPC_Ebb", "Weathered"), ("Silas/NPC_Silas", "Olive"),
+        ("CampWorker/NPC_CampWorker_Field1", "Fair"), ("CampWorker/NPC_CampWorker_Quarry3", "Fair"),
+        ("CampWorker/NPC_CampWorker_Timber4", "Fair"), ("CampWorker/NPC_CampWorker_Field2", "Weathered"),
+        ("CampWorker/NPC_CampWorker_Quarry1", "Weathered"), ("CampWorker/NPC_CampWorker_Timber3", "Weathered"),
+        ("CampWorker/NPC_CampWorker_Field3", "Olive"), ("CampWorker/NPC_CampWorker_Quarry2", "Olive"),
+        ("CampWorker/NPC_CampWorker_Timber1", "Olive"), ("CampWorker/NPC_CampWorker_Field4", "Weathered"),
+        ("CampWorker/NPC_CampWorker_Quarry4", "Weathered"), ("CampWorker/NPC_CampWorker_Timber2", "Weathered"),
+        ("CampGuard/NPC_CompanyGuard_FarmWatch", "Olive"), ("CampGuard/NPC_CompanyGuard_NorthPost", "Olive"),
+        ("CampGuard/NPC_CompanyGuard_QuarryRoad", "Fair"), ("CampGuard/NPC_CompanyGuard_NightPatrol", "Fair"),
     };
 
     private GameObject _root;
@@ -251,7 +261,7 @@ public class NpcSkinToneTests
             Assert.AreEqual(baseRef, head.GetFloat("_SkinRefLuminance"), 1e-6f, $"{head.name}: base ref luminance (same tone transform at the neck)");
             Assert.AreEqual(0f, head.GetFloat("_SkinToneStrength"), 1e-6f, $"{head.name}: untoned by default");
         }
-        Assert.AreEqual(32, heads, "shipped head materials (14 painted / portrait + 4 Meshy: spec-npc-meshy-heads + 14 talking: spec-npc-talking-heads-batch-1, -2)");
+        Assert.AreEqual(48, heads, "shipped head materials (14 painted / portrait + 4 Meshy: spec-npc-meshy-heads + 14 talking: spec-npc-talking-heads-batch-1, -2 + 8 portrait / painted and their 8 talking: spec-camp-worker-roster)");
     }
 
     [Test]
