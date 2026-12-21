@@ -58,12 +58,47 @@ namespace Game.Animations
         public override void TriggerDeath()  => _bridge?.TriggerDeath();
         public override void SetWarning(bool active) => _bridge?.SetWarning(active);
 
+        public override bool SetResting(bool resting, bool instant)
+        {
+            if (_bridge == null || !_bridge.HasRestStates || !RestClipsMapped()) return false;
+            _bridge.SetResting(resting, instant);
+            return true;
+        }
+
+        // Every monster override shares EntityBase.controller, whose rest states hold the wolf's clips: an override must
+        // map all three slots itself, or its monster would lie down with the wolf's clips on its own rig.
+        private static readonly string[] REST_SLOTS = { "Resting", "GoToRest", "GoBackUp" };
+        private int _restClipsMapped = -1; // -1 unknown, 0 no, 1 yes
+
+        private bool RestClipsMapped()
+        {
+            if (_restClipsMapped >= 0) return _restClipsMapped == 1;
+            _restClipsMapped = 1;
+            if (_bridge.Animator.runtimeAnimatorController is AnimatorOverrideController overrides)
+            {
+                var pairs = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<AnimationClip, AnimationClip>>();
+                overrides.GetOverrides(pairs);
+                foreach (string slot in REST_SLOTS)
+                {
+                    bool mapped = false;
+                    foreach (var pair in pairs)
+                        if (pair.Key != null && pair.Key.name == slot && pair.Value != null) { mapped = true; break; }
+                    if (!mapped) { _restClipsMapped = 0; break; }
+                }
+            }
+            return _restClipsMapped == 1;
+        }
+
         public override void EnableRagdoll()
         {
             if (_ragdollActive) return;
 
             if (_ragdollBodies == null || _ragdollBodies.Length == 0)
             {
+                // No ragdoll (wolf): the Dead state holds the death clip's last frame, every frame (so a body that died out of
+                // view, its Animator culled, still lies down once seen). A corpse restored from a save jumps there.
+                if (_bridge != null) _bridge.HoldDeathPose();
+                _ragdollActive = true;
                 DisableDeathComponents();
                 return;
             }

@@ -19,6 +19,23 @@ Monster_DarknessSpider Variant.prefab  (variant of Assets/_Game/Prefabs/Entities
 └── EntityUICanvas        ← name / HP world-space UI (inherited from Entity_base)
 ```
 
+### Monster_FantasyWolf Variant (spec-wolf-pair-meadow)
+
+Built as a copy of the spider variant (still an `Entity_base` variant), spider model swapped for the pack's
+`SK_FantasyWolf` (FBX children straight under `CreatureVisual`, so the clip paths match), `CreatureVisual` scale
+**0.75** (the pack wolf is 2.9 m long), material `M_FantasyWolf` (URP Lit, pack), avatar `SK_FantasyWolfAvatar`.
+- **No ragdoll.** `BodyBlocker` (root child, Layer 6, non-trigger `CapsuleCollider` along Z, r 0.3, h 1.7) keeps the
+  player from walking through it — the spider gets that from its ragdoll bone colliders. Dead pose: the `Dead` state plays
+  the death clip at its last frame (`DeadTime` motion time), so the body lies down even if it died culled out of view.
+- `HitBox` (hurtbox) center `(0.02, 0.72, 0.02)`, size `(0.89, 1.20, 2.43)` in `CreatureVisual` space. NavMeshAgent r 0.45, h 1.2.
+- `Hitbox_Bite` under `FantasyWolf_ Head` (no jaw bone) at the snout, `SphereCollider` r 0.24 (local, ≈ 0.18 m world),
+  Pierce. Clip `Art/Characters/Monsters/FantasyWolf/Animations/fantasyWolf_bite.anim` (copy of `FantasyWolf@Bite`, loop
+  off), `HitboxEnable("Bite")` f6 (0.2 s), `HitboxDisable("Bite")` f11 (0.367 s): the head snaps forward f6–f9 (snout
+  1.14 m from the root at f7–f8), then dips low. `EnemyType_FantasyWolf`: `AttackRange` 1.6, `EngageStoppingDistance` 1.4
+  (reach 1.14 + 0.24 + 0.1 + 0.3 = 1.78), `EyeHeight` 0.8.
+- `MonsterRest` on the root: lies at its scene spot while Idle (`Scripts/AI/CLAUDE.md` → Monster rest).
+- `InventorySystem` empty (loot: next spec). `EntityHealth._blood` = `Blood_Human`.
+
 **Spider `HitBox` values** (sized to the skinned-mesh bounds, legs included): `BoxCollider`,
 `isTrigger = true`, center `(0, 0.293, -0.064)`, size `(1.73, 0.498, 1.43)`.
 
@@ -39,6 +56,9 @@ Checklist when creating a new monster prefab (as a variant of `Entity_base`):
 - [ ] Hurtbox is a **trigger**, on **CharacterHitbox (Layer 7)**; root stays on **Characters (Layer 6)**
 - [ ] `EntityHealth` component is on the root GO or any ancestor of the hurtbox GO
 - [ ] No `Rigidbody` needed for hit detection
+- [ ] Something physical blocks the player: ragdoll bone colliders (spider) or a `BodyBlocker` capsule (wolf)
+- [ ] Every rest slot (`Resting`, `GoToRest`, `GoBackUp`) mapped in its override to one of its own clips — the
+      `EntityBase.controller` originals are the **wolf's** clips (`GiantRat` / `GiantViper` overrides are unused and unmapped)
 - [ ] Attack recipe below applied (attacker, receiver, `Hitbox_<id>`, clip events)
 - [ ] Hit effects (spec-combat-hit-effects): `EntityHealth._blood` overrides `Blood_Human` from `Entity_base` when the creature
       bleeds another colour (spider: `Blood_SpiderIchor`, `Data/VFX/`); each `Hitbox_<id>`'s `WeaponHitbox._damageType` set

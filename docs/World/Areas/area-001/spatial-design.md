@@ -319,7 +319,9 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
   3.4 m at (120.5, 10.2)) with the stone row L10, broken banks with two beaches and a knoll. The cove's middle shows
   from the fort tower's top; whether fishing there is forbidden is not decided, so nothing was done to hide it.
   Left: who fishes there and when, fishing gameplay, sound.
-- Follow-up specs: wolf prefab, rat prefab, brood mother (today `Enemies/WildsMarkers` capsules); harvestables.
+- Follow-up specs: rat prefab, brood mother (today `Enemies/WildsMarkers` capsules); harvestables. **Wolf pair done**
+  (2026-12-21, `spec-wolf-pair-meadow`): `Enemies/MeadowWolves`, two `Monster_FantasyWolf Variant` resting on the old marker
+  spots, facing the carcass. Left: wolf loot (pelt, raw meat: next spec), sounds.
 
 ---
 

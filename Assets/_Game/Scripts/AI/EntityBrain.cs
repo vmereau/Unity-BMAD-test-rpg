@@ -242,6 +242,8 @@ namespace Game.AI
         private float _previousHealth;
         private bool _healthSubscribed;
         private EntityStance _stance;
+        private MonsterRest _rest; // optional — lies at its spot while idle, gets up when it leaves Idle (spec-wolf-pair-meadow)
+        private bool _restHeld;
         private bool _agentStoppedBeforeReaction;
         private bool _reactionAgentSaved;
         private bool _engageAfterRecovery;
@@ -406,6 +408,7 @@ namespace Game.AI
 
             if (_perception == null) _perception = GetComponent<EntityPerception>();
             _stance = GetComponent<EntityStance>(); // optional — no stance = never staggered
+            _rest = GetComponent<MonsterRest>(); // optional — no rest = wanders in Idle as before
             _inventory = GetComponent<InventorySystem>(); // optional — no inventory = never loots a knocked-out player
             _armament = GetComponent<NpcArmament>(); // optional — no armament = unarmed humanoid / monster
             _tactics = GetComponent<EntityCombatTactics>(); // optional — none (or no CombatStyle) = plain chase-and-swing
@@ -573,6 +576,11 @@ namespace Game.AI
             if (_state != EntityState.Dead && PerceptionActive)
                 _perception.Tick(Time.deltaTime, IsAlertedOnStealthTarget());
 
+            // Rest cycle before the stance gate, so a hit that takes a lying monster out of Idle stands it up at once.
+            bool resting = HasRest;
+            if (resting && _state != EntityState.Dead)
+                _rest.Tick(_state == EntityState.Idle, IsAtRestSpot(), Time.deltaTime);
+
             // Staggered / knocked down: state logic paused (no move, turn or attack); the state resumes on recovery.
             if (_state != EntityState.Dead && _stance != null && _stance.IsIncapacitated)
             {
@@ -583,6 +591,18 @@ namespace Game.AI
                 if (_animationDriver != null) _animationDriver.DriveLocomotion(_agent);
                 return;
             }
+
+            // Getting up from rest: the state already chosen (Warning, Engaging...) waits for the get-up clip.
+            if (resting && _rest.IsHolding && _state != EntityState.Dead)
+            {
+                EndTactics();
+                HoldAgentForReaction();
+                _restHeld = true;
+                HandleCooldowns();
+                if (_animationDriver != null) _animationDriver.DriveLocomotion(_agent);
+                return;
+            }
+            if (_restHeld) ReleaseRestHold();
 
             // A glare cut short by another state (theft chase, fight, sleep...) is dropped; that state drives the agent.
             if (_pickpocketGlareTarget != null && _state != EntityState.Idle && _state != EntityState.Patrolling)
@@ -712,7 +732,60 @@ namespace Game.AI
 
             if (_routineWalk) { HandleRoutineArrival(); return; }
 
+            if (HasRest) { HandleRestIdle(); return; }
+
             _persistentID.Entity.ExecuteIdle(_agent, _idleOrigin, ref _waitTimer);
+        }
+
+        // --- Monster rest (spec-wolf-pair-meadow) ---
+
+        private bool HasRest => _rest != null && _rest.isActiveAndEnabled;
+
+        private bool IsAtRestSpot()
+        {
+            if (_rest == null || _agent.pathPending) return false;
+            return FlatDistance(transform.position, _rest.Spot) <= Mathf.Max(_persistentID.Entity.WaypointArrivalThreshold, 0.5f);
+        }
+
+        // Idle with a rest: no wander — walk back to the rest spot, then stand (MonsterRest lies it down after its delay).
+        private void HandleRestIdle()
+        {
+            if (!_agent.isActiveAndEnabled || !_agent.isOnNavMesh) return;
+            if (IsAtRestSpot())
+            {
+                if (_agent.isStopped) return;
+                _agent.isStopped = true;
+                _agent.ResetPath();
+                return;
+            }
+            if (_rest.IsResting)
+            {
+                // Lying well away from its spot (a save loaded it elsewhere): up, then back. A nudge does not count.
+                if (FlatDistance(transform.position, _rest.Spot) > REST_SPOT_LEAVE_DISTANCE) _rest.Disturb();
+                return;
+            }
+            _agent.isStopped = false;
+            if (!_agent.hasPath || FlatDistance(_agent.destination, _rest.Spot) > 0.5f)
+                _agent.SetDestination(_rest.Spot);
+        }
+
+        private const float REST_SPOT_LEAVE_DISTANCE = 1.5f;
+
+        private static float FlatDistance(Vector3 a, Vector3 b)
+        {
+            a.y = 0f;
+            b.y = 0f;
+            return Vector3.Distance(a, b);
+        }
+
+        // The get-up hold is over: the agent gets back the isStopped it had before (the state handlers move it on).
+        private void ReleaseRestHold()
+        {
+            _restHeld = false;
+            if (_stance != null && _stance.IsIncapacitated) return; // the stance reaction owns the saved agent now
+            if (_reactionAgentSaved && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
+                _agent.isStopped = _agentStoppedBeforeReaction;
+            _reactionAgentSaved = false;
         }
 
         // Walking to (or standing at) the routine target: stop on arrival, then turn to the target's facing.
@@ -2805,6 +2878,8 @@ namespace Game.AI
             if (!decreased || current <= 0f || _entityHealth.IsDead) return;
 
             _lastDamagedTime = Time.time; // ends sneak-attack eligibility, even for passive / neutral entities
+            // A hit on a lying monster gets it up even when the brain stays Idle (no attacker it can see or fight).
+            if (_rest != null) _rest.Disturb();
             if (_state == EntityState.Sleeping)
             {
                 // Hit in bed: up at once (beside the bed, routine target), then the normal reaction below.
@@ -3532,6 +3607,7 @@ namespace Game.AI
 
         private void TransitionToDead()
         {
+            if (_rest != null) _rest.Clear();
             ExitSleepPose(false); // dies where it lies; the ragdoll takes the body
             ExitSeatPose(false);  // same on a seat
             if (_state == EntityState.ExecutingPlayer) CleanupExecutingPlayer();

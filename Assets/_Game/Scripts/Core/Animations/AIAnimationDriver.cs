@@ -32,6 +32,12 @@ namespace Game.Animations
         /// <summary>Lying asleep (<c>IsSleeping</c>, spec-npc-routine-sleep) / back up. Default: no clip (monsters).</summary>
         public virtual void SetSleeping(bool asleep) { }
         /// <summary>
+        /// Monster rest (<c>IsResting</c>, spec-wolf-pair-meadow): true lies down (lie-down clip, then the rest loop), false gets
+        /// up. <paramref name="instant"/> starts straight in the rest loop (scene start). False when the controller has no
+        /// Resting state. Default: no clips (humanoids).
+        /// </summary>
+        public virtual bool SetResting(bool resting, bool instant) => false;
+        /// <summary>
         /// Loops the Base activity state <paramref name="stateHash"/> (work, sit — spec-npc-activities-seats); 0 = none (back to
         /// locomotion). Call every frame while it holds. False when the state is missing. Default: no clips (monsters).
         /// </summary>

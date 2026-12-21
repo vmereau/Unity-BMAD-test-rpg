@@ -67,6 +67,13 @@ Symmetric on both sides: bridge + driver.
 - **`SetWarning(bool)` is a held bool, not a trigger** (the telegraph holds for the warning timer):
   `MonsterAnimationDriver.SetWarning` → `MonsterAnimationBridge` `IsWarning` bool; `HumanoidAIAnimationDriver.SetWarning`
   is an empty no-op — the humanoid warning pose comes from `SetInCombat(true)`.
+- **Monster rest (spec-wolf-pair-meadow):** `SetResting(bool resting, bool instant)` → `MonsterAnimationBridge` `IsResting`
+  bool; `EntityBase.controller` Idle → `LieDown` (`GoToRest`) → `Resting` (loop) → `GetUp` (`GoBackUp`, on `IsResting`
+  false, from `LieDown` too) → Idle. `instant` `Play`s `Resting` at a random time. Returns false when the controller has
+  no `Base Layer.Resting` state (humanoid default: false), or when the override leaves one of the three rest slots unmapped
+  (the controller's originals are the wolf's clips). **`Dead` plays the `Death` clip held at its last frame** (motion time
+  `DeadTime` = 0.999): a monster without a ragdoll (wolf) keeps its death pose, even one that died culled out of view (an
+  empty `Dead` writes nothing, so a culled body stayed standing). `HoldDeathPose` jumps a restored corpse there.
 - **Stance seam:** `TriggerStagger(int variant)` / `TriggerKnockDown()` default to `TriggerGetHit()` (monsters: GetHit
   fallback); `ClearStanceReaction()` default no-op. Humanoid → `HumanoidAnimationBridge.PlayStagger` / `PlayKnockDown` /
   `ResetStanceTriggers`. Like `ResetAttackTriggers`, these bridge methods write several parameters on purpose: one hit

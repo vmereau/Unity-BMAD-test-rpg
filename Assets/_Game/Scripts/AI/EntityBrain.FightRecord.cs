@@ -55,6 +55,7 @@ namespace Game.AI
             // sleeper up at his bed's approach; then back to where it fought, at its saved health.
             if (!IsFighting(player)) // the arena may have started it already
             {
+                if (_rest != null) _rest.StandUp(); // loaded into a fight: no get-up hold
                 if (StartBrawl(player, saved.fists, saved.solo))
                     GameLog.Info(TAG, $"{gameObject.name} resumes its fight with the player (load)");
                 else

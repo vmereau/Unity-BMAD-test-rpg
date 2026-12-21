@@ -40,6 +40,7 @@
 | `EntityPotionDrinker` | Tactical potion drinking. Decision in `CombatTacticsRules` (`CombatTacticsDrinkTests`), timing in `Game.Combat.DrinkTimeline` (`DrinkTimelineTests`) — `COMBAT.md` → Potions. |
 | `EntityRecovery` + `RecoveryRules` | NPC post-fight healing (eat / drink given or carried items after a fight or a knockout). Plan pure + tested (`RecoveryRulesTests`) — `COMBAT.md` → Post-fight recovery. |
 | `EntityStance` | Hidden stance meter (`IStanceTarget`) — stagger / knockdown, `COMBAT.md` → Stance. |
+| `MonsterRest` + `MonsterRestRules` | Opt-in monster rest (wolf): lies at its scene spot while Idle, held get-up when it leaves Idle — see **Monster rest**. Rules pure + tested (`MonsterRestRulesTests`). |
 | `EntityPresence` (`Game.World`) | Base `IInteractable` for every entity — see **EntityPresence loot** below. |
 | `NPC/` | `NPCPresence`, memory / dialogue graph components, routines, sleep, toll gates, `NpcApproachTalk` (walks up once and opens a topic) — `NPC/CLAUDE.md`. |
 
@@ -100,6 +101,22 @@ in **Rules** below.
   `SubsystemRegistration`. Pipeline: `Art/Characters/Humanoids/HEADS_SKIN.md` → NPC skin tones.
 
 ---
+
+## Monster rest
+
+`MonsterRest` (spec-wolf-pair-meadow; on `Monster_FantasyWolf Variant`): phases Up → Resting → GettingUp (pure
+`MonsterRestRules.Next`). Spot and facing = the scene transform at `Awake` (not saved; a loaded monster lies down again).
+- **Brain hook** (`EntityBrain`, `HasRest`): `Tick(idle, atSpot)` runs every frame after the perception tick and
+  **before the stance gate**, so a hit that takes a lying monster out of Idle stands it up at once. While `IsHolding`
+  (the get-up clip, `_getUpHold` 1.2 s) the state already chosen (Warning, Engaging...) waits — same gate shape as the
+  stance hold (`HoldAgentForReaction`, restored by `ReleaseRestHold`). Never a new brain state.
+- Idle with a rest = `HandleRestIdle`: no wander, walk back to the spot; at the spot it turns to the spot's facing and lies
+  down after `_lieDownDelay` (4 s). Starts lying (`_restAtStart`, rest loop at a random time, no lie-down clip).
+- Driver hook `AIAnimationDriver.SetResting(resting, instant)` → `IsResting` bool; false (no `Resting` state, or a rest
+  slot unmapped in the override) disables the component with one warning.
+- Any damage calls `Disturb()` (up even when the brain stays Idle); lying more than 1.5 m off its spot (a load) → `Disturb()`;
+  a fight restored from a save → `StandUp()` (no hold); death → `Clear()`. The spot is snapped to the NavMesh (2 m) and
+  compared flat (x/z). `OnEnable` after `Start` resyncs the Animator; a restored corpse never starts resting.
 
 ## EntityPresence loot
 

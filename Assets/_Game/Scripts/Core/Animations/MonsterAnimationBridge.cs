@@ -15,6 +15,10 @@ namespace Game.Animations
         private static readonly int GetHitHash    = Animator.StringToHash("GetHit");
         private static readonly int DeathHash     = Animator.StringToHash("Death");
         private static readonly int IsWarningHash = Animator.StringToHash("IsWarning");
+        private static readonly int IsRestingHash = Animator.StringToHash("IsResting");
+        private static readonly int RestingStateHash = Animator.StringToHash("Base Layer.Resting");
+        private static readonly int DeathStateHash = Animator.StringToHash("Base Layer.Death");
+        private static readonly int DeadStateHash = Animator.StringToHash("Base Layer.Dead");
 
         [SerializeField] private Animator _animator;
 
@@ -39,6 +43,38 @@ namespace Game.Animations
         {
             if (_animator == null) return;
             _animator.SetBool(IsWarningHash, active);
+        }
+
+        /// <summary>
+        /// Jumps to <c>Dead</c> (the death clip held on its last frame by the <c>DeadTime</c> motion time) unless the death clip
+        /// is already playing or over — a corpse restored from a save never played it.
+        /// </summary>
+        public void HoldDeathPose()
+        {
+            if (_animator == null || _animator.runtimeAnimatorController == null) return;
+            var state = _animator.GetCurrentAnimatorStateInfo(0);
+            if (state.fullPathHash == DeathStateHash || state.fullPathHash == DeadStateHash) return;
+            if (_animator.IsInTransition(0))
+            {
+                var next = _animator.GetNextAnimatorStateInfo(0);
+                if (next.fullPathHash == DeathStateHash || next.fullPathHash == DeadStateHash) return;
+            }
+            if (_animator.HasState(0, DeadStateHash)) _animator.Play(DeadStateHash, 0, 0f);
+        }
+
+        /// <summary>The controller has the rest states (<c>LieDown</c> → <c>Resting</c> → <c>GetUp</c>, spec-wolf-pair-meadow).</summary>
+        public bool HasRestStates => _animator != null && _animator.runtimeAnimatorController != null &&
+                                     _animator.HasState(0, RestingStateHash);
+
+        /// <summary>
+        /// <c>IsResting</c> bool: true lies down, false gets up. <paramref name="instant"/> (with true) jumps straight into the
+        /// rest loop at a random point, so several monsters resting at scene start don't breathe in step.
+        /// </summary>
+        public void SetResting(bool resting, bool instant)
+        {
+            if (_animator == null) return;
+            _animator.SetBool(IsRestingHash, resting);
+            if (resting && instant) _animator.Play(RestingStateHash, 0, Random.value);
         }
     }
 }

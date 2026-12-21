@@ -91,7 +91,7 @@ Never build a fact key by hand — always go through the typed `WorldStateManage
 | ElapsedFact | `ElapsedFact_{SourceName}_{N}h` (source name without its type prefix) | next to the source |
 | NpcLacksItemFact | `NpcLacksItemFact_{Npc}_{Item}` (NPC folder name without `NPC_`, item asset name) | `Data/Facts/` |
 | Faction facts | `FactionMemberFact_{Faction}`, `FactionRankFact_{Faction}_{N}`, `FactionStandingFact_{Faction}_{Standings}` (e.g. `_Shunned`, `_FriendlyMember`) | `Data/Facts/Factions/` |
-| KilledFact | `KilledFact_{GameObjectName}` | `Data/Enemies/{Scene}/Generic/` (`Game/World/Generate Missing KilledFacts`) |
+| KilledFact | `KilledFact_{GameObjectName}` | `Data/Enemies/{Scene}/Generic/` (`Game/World/Generate Missing KilledFacts`; `{Scene}` is the **active** scene: with `Core` active it writes `Data/Enemies/Core/`. Move the files (with `.meta`) to the region's folder, GUIDs kept) |
 
 Some older facts live under `Data/Quests/{Quest}/` — location is not significant; the index finds
 facts anywhere via the AssetDatabase.

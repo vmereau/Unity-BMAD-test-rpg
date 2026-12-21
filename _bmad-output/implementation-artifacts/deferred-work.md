@@ -2999,3 +2999,9 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **Agents to the quarry floor and the wood camp** don't pass their gates (shorter openings elsewhere); close or guard
   those openings if the gates must be the only way out.
 
+
+## From spec-wolf-pair-meadow (2026-12-21 scope split)
+- **Wolf loot: pelt and raw meat** (user, 2026-12-21: next spec right after the wolf). Two new items (`ItemSO`, icon,
+  world prefab) put in the wolf prefab's `InventorySystem` so a dead wolf is lootable. Icons / reference images through
+  Tripo Studio (Chrome, https://studio.tripo3d.ai/fr/workspace/generate-image), world models through the Tripo MCP;
+  state each generation and its cost first. Raw meat may later feed cooking (`RecipeSO`).
