@@ -1,5 +1,5 @@
 """Area 1 gang corner: the smoke den under the boss's porch and the cellar behind it (a stepped passage through the
-bank, a room under the boss's hall, a plank flight up into the hall), the long room and its porch, the enforcers'
+bank, a room under the boss's hall, with no way up into it), the long room and its porch, the enforcers'
 row (Ketch's room, a twin hut on a rubble base), the market front, two canvas corners, the gang fire with its
 benches, the debt post and a firewood stack, piece by piece. Real doors and beds are the game's prefabs, placed
 by the builder (GangCornerBuilder.Place): none is modelled here (the leaves that stand open are dressing).
@@ -14,8 +14,8 @@ Writes  ../GangCorner.fbx, ../GangCorner.json (pieces with their colliders, walk
 
 The hut family (walls, roofs, pallets, crates) is the east court's: this script loads
 ../../east court/Source~/build_east_court.py as a library, and through it the warehouse's mesh helpers and
-materials. The boss's house stands over the cellar: its sizes (floor, walls, the opening in the hall's floor, the
-passage under its porch) are read from ../../boss compound/Source~/build_boss_compound.py, never copied.
+materials. The boss's house stands over the cellar: its sizes (floor, walls, the porch over the den's back wall, the
+passage under it) are read from ../../boss compound/Source~/build_boss_compound.py, never copied.
 
 Frame: the prefab's root stands unturned at CENTRE, at ROOT_Y; x east, z north, y up. Everything is written in
 WORLD coordinates (GANG_CORNER_CONCEPTS.md -> Build brief); a piece is moved to its own origin when it ends. The
@@ -47,8 +47,7 @@ CLOTH = TARP
 # --- The boss's house, over the cellar (build_boss_compound.py owns these) ------------------------
 HALL_FLOOR = _BOSS["FLOOR"]                    # 4.05
 HOUSE = _BOSS["HOUSE"]                         # min x, max x, min z, max z
-PORCH = _BOSS["PORCH"]
-OPENING = _BOSS["CELLAR_OPENING"]              # in the hall's floor: min x, max x, min z, max z
+PORCH = _BOSS["PORCH"]                         # its west edge stands on the den's back wall (WALL_A's west face)
 PASSAGE_Z = _BOSS["CELLAR_PASSAGE"]            # the passage under the porch and through the house's west sill
 
 # --- Build brief (world x, y, z) ------------------------------------------------------------------
@@ -68,7 +67,7 @@ DEN_FLOOR = 0.6
 CELLAR_FLOOR = 1.85
 STEPS = (42.9, 10, 0.125, 0.25)                # first riser x, count, rise, going: 0.6 -> 1.85 at x 45.4
 S1_CEIL = DEN_FLOOR + DEN_DOOR_H               # 2.75, x 41.95..42.9
-S2 = (42.9, 44.45, 3.6, 3.75)                  # from x, to x (the porch's skirt), ceiling, top
+S2 = (42.9, 44.45, 3.6, 3.75)                  # from x, to x, ceiling, top (the porch's deck covers it)
 S3_CEIL = 3.9                                  # under the porch's deck, through the house's sill
 PASSAGE_WALLS = (11.5, 13.9)                   # outer faces of the passage's side walls
 # the room under the hall
@@ -76,7 +75,6 @@ ROOM = (46.3, 50.7, 11.0, 14.5)                # inside faces
 ROOM_WALL = 0.6
 ROOM_CEIL = 3.85                               # underside of the joists
 ROOM_TOP = 3.95                                # the walls' top, under the hall's floor boards
-FLIGHT = (11, 0.2, 0.23)                       # risers, rise, going: 41 degrees
 # terrain holes (min x, min z, max x, max z): the cells lying wholly inside are opened
 HOLES = ((41.95, 11.70, 45.95, 13.70), (45.85, 10.70, 50.82, 14.70))
 RESTRICTED = (46.3, 50.7, 11.0, 14.5, 1.75, 3.95)   # the cellar room: min x, max x, min z, max z, min y, max y
@@ -571,11 +569,14 @@ class Corner(Court):
             Compound.bunch(self, leaf, x, under(x) - 0.1, 13.7 + self.rng.uniform(-0.03, 0.03))
         self.end_piece()
 
-    # -- the cellar: the bank's wall, the passage, the room under the hall, the flight ----------------
+    # -- the cellar: the bank's wall, the passage, the room under the hall ----------------------------
     def cellar(self):
         self.piece("Cellar", 48.5, 12.75, base=CELLAR_FLOOR)
-        mas, steps, floor, frame, ceil, stair, f, rails = (self.parts[n] for n in ("Masonry", "Steps", "Floor", "Frame", "Ceiling", "Stair", "Furniture", "Rails"))
+        mas, steps, floor, frame, ceil = (self.parts[n] for n in ("Masonry", "Steps", "Floor", "Frame", "Ceiling"))
         ax0, ax1, a_top = WALL_A
+        if abs(PORCH[0] - ax0) > 1e-6 or not a_top - 0.1 <= _BOSS["PORCH_SKIRT_FOOT"] <= a_top:
+            raise RuntimeError("the boss's porch (west edge x %.2f, skirt foot y %.2f) must stand on the den's back wall (west face x %.2f, top y %.2f)"
+                               % (PORCH[0], _BOSS["PORCH_SKIRT_FOOT"], ax0, a_top))
         pz0, pz1 = PASSAGE_Z
         wz0, wz1 = PASSAGE_WALLS
         s2x0, s2x1, s2_ceil, s2_top = S2
@@ -635,50 +636,12 @@ class Corner(Court):
         wall("Room_North", (rx0, CELLAR_FLOOR - 0.3, rz1), (rx1, ROOM_TOP, rz1 + t))
         floor.box((rx0 - 0.1, CELLAR_FLOOR - 0.3, rz0 - 0.1), (rx1 + 0.1, CELLAR_FLOOR, rz1 + 0.1), 0, EARTH, mode="stone")
         self.walk("Room_Walk", (rx0, CELLAR_FLOOR - 0.2, rz0), (rx1, CELLAR_FLOOR, rz1))
-        # the ceiling: joists under the hall's boards, trimmed round the opening the flight comes up through
-        ox0, ox1, oz0, oz1 = OPENING
+        # the ceiling: joists under the hall's boards (the hall's floor is whole: the cellar is reached from the den only)
         boards_y = HALL_FLOOR - 0.09
-        in_opening = lambda x, z: ox0 < x < ox1 and oz0 < z < oz1
-        self.deck(ceil, rx0, rx1, rz0, rz1, boards_y + 0.04, False, thick=0.04, skip=in_opening)
-        for x in (rx0 + 0.45, ox0 - 0.06, 47.85, 48.45, 49.05, 49.65, ox1 + 0.06):
-            for a, b in ((rz0, oz0 - 0.12), (oz1 + 0.12, rz1)) if ox0 < x < ox1 else ((rz0, rz1),):
-                frame.box((x - 0.06, ROOM_CEIL, a), (x + 0.06, boards_y, b), 2, FRAME)
-        for z in (oz0 - 0.06, oz1 + 0.06):
-            frame.box((ox0 - 0.12, ROOM_CEIL, z - 0.06), (ox1 + 0.12, boards_y, z + 0.06), 0, FRAME)
-        beam_z = oz1 + 0.12
-        # let into the joists: 1.95 m stays clear under it, or the bake shuts the way from the room to the flight's foot
-        frame.box((rx0, ROOM_CEIL - 0.05, beam_z - 0.08), (rx1, ROOM_CEIL + 0.11, beam_z + 0.08), 0, FRAME)
-        for i, x in enumerate((ox0,)):   # one post, by the flight's head: the foot's end of the beam bears on the east wall
-            frame.box((x - 0.09, CELLAR_FLOOR - 0.1, beam_z - 0.09), (x + 0.09, ROOM_CEIL - 0.05, beam_z + 0.09), 1, FRAME)
-            self.collider("Post_%d" % i, (x - 0.09, CELLAR_FLOOR, beam_z - 0.09), (x + 0.09, ROOM_CEIL, beam_z + 0.09), block=0.05)
-        # the flight: open plank treads on two stringers, from the room's floor up west into the hall
-        risers, rise, going = FLIGHT
-        foot = ox0 + going * risers
-        # the opening runs on past the foot: a head 1.75 m over the flight must clear the hall's floor (0.2 m thick)
-        clear = (1.95 - (HALL_FLOOR - 0.2 - CELLAR_FLOOR)) * going / rise + 0.38
-        if ox1 - foot < clear or ox1 > rx1 - 0.4 or abs(HALL_FLOOR - rise * risers - CELLAR_FLOOR) > 0.02:
-            raise RuntimeError("the flight (%d x %.2f / %.2f) does not fit the hall's opening and the cellar's floor" % FLIGHT)
-        self.flight_foot = foot
-        for k in range(1, risers):
-            y = HALL_FLOOR - rise * k
-            a = ox0 + going * (k - 1)
-            stair.box((a, y - 0.045, oz0 + 0.04), (a + going + 0.03, y, oz1 - 0.04), 2, WOOD)
-        for z in (oz0 + 0.07, oz1 - 0.07):
-            stair.beam((ox0 - 0.05, HALL_FLOOR - 0.2, z), (foot, CELLAR_FLOOR - 0.12, z), 0.07, 0.22, FRAME)
-        self.ramp("Flight_Walk", (ox0, HALL_FLOOR), (foot, CELLAR_FLOOR), oz0 + 0.02, oz1 - 0.02)
-        rail_z = oz1 - 0.02
-        tan = rise / going
-        for x in (ox0 + 0.5, ox0 + 1.4, foot - 0.12):
-            y = HALL_FLOOR - (x - ox0) * tan
-            if x < ox0 + 0.6:
-                continue   # the hall's own rail stands there
-            rails.box((x - 0.04, max(y - 0.3, CELLAR_FLOOR - 0.05), rail_z - 0.04), (x + 0.04, min(y + 0.95, ROOM_CEIL), rail_z + 0.04), 1, FRAME)
-        rails.log((ox0 + 1.3, HALL_FLOOR - 1.3 * tan + 0.9, rail_z), (foot - 0.05, CELLAR_FLOOR + 0.05 * tan + 0.9, rail_z), 0.035, FRAME, sides=6, rings=3, wobble=0.006)
-        length = math.hypot(foot - ox0 - 1.3, (foot - ox0 - 1.3) * tan)
-        self.turned("Flight_Rail", ((ox0 + 1.3 + foot) * 0.5, (HALL_FLOOR - 1.3 * tan + CELLAR_FLOOR) * 0.5 + 0.45, rail_z), (length, 0.9, 0.08),
-                    (0.0, 0.0, -math.degrees(math.atan(tan))))
-        self.anchor("flightHead", (ox0, HALL_FLOOR, (oz0 + oz1) * 0.5))
-        # stores: casks along the north wall, crates in the corner, sacks in the strip south of the flight
+        self.deck(ceil, rx0, rx1, rz0, rz1, boards_y + 0.04, False, thick=0.04)
+        for x in (rx0 + 0.45, 47.19, 47.85, 48.45, 49.05, 49.65, 50.31):
+            frame.box((x - 0.06, ROOM_CEIL, rz0), (x + 0.06, boards_y, rz1), 2, FRAME)
+        # stores: casks along the north wall, crates in the corner, sacks along the south wall
         self.cask("Cask_A", rx0 + 0.6, rz1 - 0.4, CELLAR_FLOOR, 0.3, 0.86)
         self.cask("Cask_B", rx0 + 1.3, rz1 - 0.38, CELLAR_FLOOR)
         self.cask("Cask_C", rx0 + 1.95, rz1 - 0.42, CELLAR_FLOOR, 0.27, 0.76)
@@ -686,7 +649,7 @@ class Corner(Court):
         self.box_crate("Crate_B", rx0 + 2.75, rz1 - 0.4, CELLAR_FLOOR, 0.5, 0.45, -9.0)
         self.box_crate("Crate_C", rx1 - 0.45, rz1 - 0.44, CELLAR_FLOOR + 0.55, 0.45, 0.4, 20.0)
         self.box_crate("Crate_D", rx0 + 0.45, rz0 + 0.33, CELLAR_FLOOR, 0.5, 0.42, 3.0)
-        for x in (ox0 + 0.7, ox0 + 1.35, ox0 + 2.0):
+        for x in (47.95, 48.6, 49.25):
             self.bag(x, rz0 + 0.3, CELLAR_FLOOR)
         self.lantern("CellarLantern", rx1 - 0.5, CELLAR_FLOOR + 1.62, rz1 - 0.12, (0.0, 0.0, -1.0))
         frame.box((rx1 - 0.52, CELLAR_FLOOR + 1.7, rz1 - 0.3), (rx1 - 0.48, CELLAR_FLOOR + 1.73, rz1), 2, FRAME)
@@ -1128,7 +1091,7 @@ def main():
     parts = {"version": 1, "centre": list(CENTRE), "groundWorldY": ROOT_Y, "triangles": triangles, "total": sum(triangles.values()),
              "pieces": list(site.pieces.values()), "doors": site.doors, "anchors": site.anchors,
              "holes": [[round(v, 4) for v in c] for c in cells], "holeRects": [list(r) for r in HOLES],
-             "cellar": {"floorWorldY": CELLAR_FLOOR, "room": list(ROOM), "opening": list(OPENING), "passage": list(PASSAGE_Z), "flightFoot": round(site.flight_foot, 4),
+             "cellar": {"floorWorldY": CELLAR_FLOOR, "room": list(ROOM), "passage": list(PASSAGE_Z), "hall": [HOUSE[0], HALL_FLOOR, HOUSE[2]],
                         "restricted": list(RESTRICTED)}}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)

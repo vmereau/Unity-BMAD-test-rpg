@@ -722,7 +722,8 @@ These author hand-owned geometry once; they are not part of the run order.
   `RA_BossCompound` by design, so it uses `GameObject.Find`. Rerunnable: an existing `GangCorner` root and pieces moved
   by hand stay; goods and seats are rebuilt; the bed and the spots are put on their pieces. It opens the cellar's
   terrain holes, and refuses before any change when those holes don't fall on the terrain's cells, when the boss's
-  hall does not stand over the flight, or when the `Cellar` piece was moved. Never saves, never bakes. Contract:
+  `House` piece is not over the cellar or still has its old `Rail_Cellar_*` (a boss prefab built before the stair was
+  removed), or when the `Cellar` piece was moved. Never saves, never bakes. Contract:
   `Prefabs/World/GangCorner/CLAUDE.md`.
 
 - **`Tools/World/Place Area 1 Warren`** (`WarrenBuilder.Place`) edits the hand-owned `TentCamp` (`PlayersZone`,

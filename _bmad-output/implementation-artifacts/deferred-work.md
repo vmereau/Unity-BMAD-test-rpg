@@ -2960,3 +2960,14 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   at the stair opening are kept or dropped whole; the replaced graybox is found by first name match under the zone.
 - **`STARTING_TOWN.md` → Restricted areas** may still describe the boss's area without the cellar box: check when
   the cellar gets loot or a lock.
+
+## spec-gang-cellar-seal-and-porch-extension (2026-12-21)
+
+- **Porch rail to porch roof, not jump-tested.** The boss's porch roof's west edge (underside 6.57) stands 1.52 m over
+  its rail tops (5.05), within a jump (1.27) plus the step offset (0.3) if a controller can stand on a 0.1 m rail; from
+  the roof the inner palisade (6.0) is reachable. Older than this change (the old porch had the same rail-to-roof
+  height at x 44.4); the widened porch only lengthens that edge to x 41.95. Needs a Play jump test along `Rail_West`.
+- **`Reset Boss Compound Restricted Area` alone leaves the cellar unrestricted** (it drops `Box_Cellar`); a gang
+  corner place that then refuses leaves it so. Documented in `Prefabs/World/GangCorner/CLAUDE.md`, not guarded.
+- **No test runs `GangCornerBuilder.CanPlace`** against a boss house that still has `Rail_Cellar_*`; only the prefab's
+  lack of them is tested.

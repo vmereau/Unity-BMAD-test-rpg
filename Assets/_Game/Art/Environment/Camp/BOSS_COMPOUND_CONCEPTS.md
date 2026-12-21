@@ -223,7 +223,7 @@ Measured on the site on 2026-12-03 and on the massing used for the captures (wor
 | Doors (1.0 × 2.1 m) | West gable z 11.7..12.7 (from the porch; the only one with a door leaf: the project's door, so it can be locked later); north wall x 49.8..50.8 (to the box); east gable z 12.9..13.8 (count room to the drying shed) |
 | Windows (0.8 × 0.6 m, sill 1.2 m) | North wall x 47.2..48 (hall) and x 52..52.8 (count room) |
 | Inside | Hall: table 1.8 × 0.8 m at (48.5, 11.1) with two benches; surgeon's chair at (47.6, 13.8) under the window with a stand east of it; two jar shelves on the south wall x 46.5..47.9. Count room: bed 2 × 1 m along the south wall, strongbox at (53.45, 11.6), a small table, a crate |
-| Porch | x 44.4..46, z 9.8..14.6 at y 4.05 on posts (ground 2.9–3.6), board roof sloping west from y 6.4, a plank screen 2 m high on its south side, a pole rail on its west edge. Entered from the north only |
+| Porch | x 44.4..46, z 9.8..14.6 at y 4.05 on posts (ground 2.9–3.6), board roof sloping west from y 6.4, a plank screen 2 m high on its south side, a pole rail on its west edge. Entered from the north only. **Widened on 2026-12-21** (below) |
 | Gate | In the porch's north end, on z 14.6: posts at x 44.46 and x 45.94, lintel underside y 6.15 (2.1 m clear), 1.4 m wide, leaf open inward along the west rail; lantern on the west post at y 5.45. Four risers of 0.19 m from the landing (z 14.6..15.5) |
 | Landing | Deck x 40..46, z 15.2..18 at y 3.3 on posts (ground 0.6 at x 40, 3.6 at x 46); rails on its south and west sides and on the east side toward the pit; open to the stand on the north (x 44.2..45.8 level, x 42.4..44.2 up two risers to the back tier). Doorman's bench at (43.3, 15.5), cask at (42.2, 15.6); a stand spot for a future doorman at about (44.6, 16.0) facing north-west |
 | The stair | One, 1.6 m wide, x 40..41.6, from the square at about z 22.2 north of the landing up to its north-west corner at z 18: 14 risers of 0.2 m, pole rails on both sides |
@@ -303,6 +303,17 @@ the template now names only walls, roofs, rubble, carpentry and iron; everything
 show it, and B1, B2 and B7 say what is **not** there (an empty pit floor, bare posts under the landing). B2 was
 redone with it and came out clean. B1's redo invented a second staircase and B7 was not redone: their first
 versions stand, read without the plants under the landing (B1) and without anything on the pit floor (B7).
+
+### Changed by the user on 2026-12-21
+
+- **The cellar's stair is gone** (`spec-gang-cellar-seal-and-porch-extension`): the hall's floor is whole, without the
+  opening or its three rails; the gang corner's cellar is reached from the smoke den only.
+- **The porch is widened** west to x 41.95, onto the den's back wall, with a strip x 41.95..44.57, z 14.6..15.2 out to
+  the landing, so its deck and roof hide the rubble of the den wall and of the cellar passage's cap. A rail on the west
+  edge and beside the gate's steps; on the strip's north side a plank screen 1.9 m over the deck, running on 0.5 m west over
+  the den's roof (the landing's casks and bench would otherwise give a jump over a rail, past the gate); the skirt ends in the den wall's top; the roof falls from 6.87 at the
+  house to 6.57 at the west edge; the landing's south rail ends at the screen (x 41.45). The restricted area has one more box
+  over the strip.
 
 ### Changed by the user on 2026-12-17
 

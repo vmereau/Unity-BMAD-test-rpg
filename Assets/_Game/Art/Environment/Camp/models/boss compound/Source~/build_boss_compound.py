@@ -56,15 +56,20 @@ DOOR_NORTH = (49.75, 50.85)                    # to the box, off the dais
 DAIS_Z = 14.5                                  # north of it the floor is the box's: the pit's rim rocks stand under it
 DAIS_STEPS = (48.5, 49.6)
 DOOR_EAST = (12.9, 13.8)                       # to the drying shed
-# the gang corner's cellar lies under the hall (build_gang_corner.py reads these two)
-CELLAR_OPENING = (47.25, 50.25, 11.6, 12.6)    # in the hall's floor, where its flight comes up (0.47 m longer than the
-                                               # flight, for head room at its foot): min x, max x, min z, max z
-CELLAR_PASSAGE = (12.45, 13.59)                # its passage under the porch's skirt and the west wall's sill: min z, max z
+# the gang corner's cellar lies under the hall, reached only from the smoke den (build_gang_corner.py reads these)
+CELLAR_PASSAGE = (12.45, 13.59)                # its passage under the porch and through the west wall's sill: min z, max z
 WINDOWS = ((47.2, 48.0), (52.0, 52.8))         # north wall, sill 1.2, 0.6 high
 HEARTH = (50.35, 50.92, 10.5, 11.9)
 CHIMNEY = (50.42, 50.92, 10.9, 11.5)
 CHIMNEY_TOP = 9.0
-PORCH = (44.4, 46.0, 9.8, 14.6)
+PORCH = (41.95, 46.0, 9.8, 14.6)               # its west edge on the den's back wall (build_gang_corner.py WALL_A's west face)
+PORCH_STRIP = (41.95, 44.57, 14.6, 15.2)       # west of the gate, out to the landing: hides the den wall's north end
+PORCH_SKIRT_FOOT = 3.3                         # the skirt's boards end in the den wall's top (y 3.35)
+STRIP_SCREEN = (1.9, 0.5)                      # the strip's north screen: height over its deck (the landing's casks, top
+                                               # 4.14, and bench give a jump (1.27) plus the step offset (0.3) to 5.71, under
+                                               # its top) and how far it runs on west of the strip, over the den's roof, so no
+                                               # jump goes round its end onto the porch's west rail
+PORCH_ROOF = (6.57, 6.87)                      # the roof boards' underside at the west edge (no lower: rail tops are 5.05) and at the house
 GATE_POSTS = (44.48, 45.92)
 GATE_LINTEL = 6.15
 LANDING = (40.0, 46.0, 15.2, 18.0)
@@ -91,7 +96,7 @@ FIREWOOD = (57.4, 9.75)
 MUSHROOMS = (62.5, 15.7)
 DOORMAN = (44.6, 16.0, 315.0)                  # a future doorman's stand spot on the landing: x, z, yaw
 # the restricted area: world boxes (min x, max x, min z, max z, min y, max y)
-RESTRICTED = ((44.4, 46.0, 9.5, 14.75, 3.6, 7.0), (46.0, 56.4, 9.4, 15.45, 3.4, 9.0), (49.3, 55.6, 15.45, 19.1, 3.6, 8.3),
+RESTRICTED = ((41.95, 46.0, 9.5, 14.75, 3.6, 7.0), (41.95, 44.57, 14.75, 15.2, 3.6, 7.0), (46.0, 56.4, 9.4, 15.45, 3.4, 9.0), (49.3, 55.6, 15.45, 19.1, 3.6, 8.3),
               (55.6, 64.2, 9.2, 17.6, 3.0, 6.6))
 
 POST = 0.16
@@ -485,18 +490,11 @@ class Compound(Fishery):
         self.wall("Partition", False, PARTITION + POST * 0.5, 1, z0 + POST, z1 - POST, (10.4, 12.0), [(PARTITION_DOOR[0], PARTITION_DOOR[1]) + door], sill=False)
         for x in (48.0, PARTITION, 52.6):   # tie beams
             frame.box((x - 0.08, WALL_TOP - 0.16, z0 + POST), (x + 0.08, WALL_TOP - 0.01, z1 - POST), 2, FRAME)
-        # floor: cut round the opening the cellar's flight comes up through (the gang corner's model, under the hall)
-        ox0, ox1, oz0, oz1 = CELLAR_OPENING
-        for za, zb in ((z0 + POST, oz0), (oz0, oz1), (oz1, z1 - POST)):
-            for a, b in floor.rows(za, zb, 0.16):
-                for xa, xb in ((x0 + POST, ox0), (ox1, x1 - POST)) if za == oz0 else ((x0 + POST, x1 - POST),):
-                    for q0, q1 in floor.pieces(xa, xb, 2.2, 3.8):
-                        floor.box((q0 + 0.002, FLOOR - 0.045, a + 0.002), (q1 - 0.002, FLOOR - rng.uniform(0.0, 0.004), b - 0.002), 0, WOOD, skip=((1, 0),))
-        for tag, xa, xb, za, zb in (("Floor_Walk", x0 + 0.05, ox0, z0 + 0.05, z1 - 0.05), ("Floor_Walk_East", ox1, x1 - 0.05, z0 + 0.05, z1 - 0.05),
-                                    ("Floor_Walk_South", ox0, ox1, z0 + 0.05, oz0), ("Floor_Walk_North", ox0, ox1, oz1, z1 - 0.05)):
-            self.walk(tag, ((xa + xb) * 0.5, FLOOR - 0.1, (za + zb) * 0.5), (xb - xa, 0.2, zb - za))
-        for tag, pa, pb in (("Rail_Cellar_North", (ox0, oz1), (ox1, oz1)), ("Rail_Cellar_South", (ox0, oz0), (ox1, oz0)), ("Rail_Cellar_East", (ox1, oz0), (ox1, oz1))):
-            self.rail(tag, pa, pb, FLOOR)
+        # floor: whole (the gang corner's cellar under the hall has no way up into it)
+        for a, b in floor.rows(z0 + POST, z1 - POST, 0.16):
+            for q0, q1 in floor.pieces(x0 + POST, x1 - POST, 2.2, 3.8):
+                floor.box((q0 + 0.002, FLOOR - 0.045, a + 0.002), (q1 - 0.002, FLOOR - rng.uniform(0.0, 0.004), b - 0.002), 0, WOOD, skip=((1, 0),))
+        self.walk("Floor_Walk", ((x0 + x1) * 0.5, FLOOR - 0.1, (z0 + z1) * 0.5), (x1 - x0 - 0.1, 0.2, z1 - z0 - 0.1))
         # the dais: the north end of both rooms stands at the box's height, over the pit's rim rocks; steps up in the hall
         inner = z1 - POST - BOARD
         for a, b in floor.rows(DAIS_Z, inner, 0.16):
@@ -569,7 +567,7 @@ class Compound(Fishery):
         self.light("HearthFire", hx0 + 0.2, bench + 0.4, hz)
         self.anchor("chimneyTop", (c0 + c1) * 0.5, CHIMNEY_TOP, (cz0 + cz1) * 0.5)
         # the hall: table and benches, the surgeon's chair and its stand, two jar shelves
-        tx, tz = 48.5, 10.9   # south of the cellar's opening: one bench, against the wall
+        tx, tz = 48.5, 10.9   # one bench, against the wall
         for a, b in furn.rows(tz - 0.4, tz + 0.4, 0.17):
             furn.box((tx - 0.9 + rng.uniform(-0.02, 0.02), FLOOR + 0.72, a + 0.003), (tx + 0.9, FLOOR + 0.78, b - 0.003), 0, WOOD)
         for sx in (-1, 1):
@@ -580,7 +578,7 @@ class Compound(Fishery):
         self.bench(furn, tx - 0.8, tx + 0.8, tz - 0.72 - 0.15, tz - 0.72 + 0.15, FLOOR + 0.44, feet=FLOOR, name="Bench_0")
         for i, (jx, jz, r, h, mat) in enumerate(((48.1, 10.8, 0.06, 0.2, TAR), (48.75, 11.05, 0.05, 0.15, PALE), (49.0, 10.75, 0.07, 0.12, RUBBLE))):
             self.jar(props, jx, FLOOR + 0.78, jz, r, h, mat)
-        self.chair(furn, 47.6, 14.0, FLOOR, 180.0, "SurgeonsChair")   # north of the way round the cellar's opening
+        self.chair(furn, 47.6, 14.0, FLOOR, 180.0, "SurgeonsChair")   # under the north window
         furn.box((46.75, FLOOR + 0.7, 13.75), (47.1, FLOOR + 0.74, 14.3), 2, WOOD)   # the instrument stand
         for x in (46.79, 47.06):
             for z in (13.8, 14.25):
@@ -632,24 +630,40 @@ class Compound(Fishery):
     # -- the porch, its roof and screen, the gate and its steps ------------------------------------
     def porch(self):
         x0, x1, z0, z1 = PORCH
+        sx0, sx1, sz0, sz1 = PORCH_STRIP
+        gx0, gx1 = GATE_POSTS
+        if abs(sx0 - x0) > 1e-6 or abs(sz0 - z1) > 1e-6 or abs(sz1 - LANDING[2]) > 1e-6 or abs(sx1 - (gx0 + 0.09)) > 1e-6:
+            raise RuntimeError("the porch's strip must run from its west edge to the gate post's east face, from its north edge to the landing")
+        lo_y, hi_y = PORCH_ROOF
+        slope = (hi_y - lo_y) / (x1 - x0)
         self.piece("Porch", x0, z1, base=FLOOR)
         frame, walls, roof, doors, iron = (self.m(n) for n in ("Frame", "Walls", "Roof", "Doors", "Iron"))
-        self.platform("Porch_Walk", x0, x1, z0, z1, FLOOR, True, [(x0 + 0.1, z) for z in (z0 + 0.1, 12.2, z1 - 0.1)] + [(x1 - 0.12, z) for z in (z0 + 0.1, 12.2, z1 - 0.1)])
-        for z in (z0 + 0.1, 12.2):
-            frame.box((x0 + 0.02, FLOOR - 0.3, z - 0.07), (x0 + 0.16, 6.55, z + 0.07), 1, FRAME)
-        frame.box((x0 + 0.02, 6.45, z0), (x0 + 0.16, 6.57, z1 - 0.1), 2, FRAME)
-        self.lean_roof_x(roof, x0 - 0.05, x1 - 0.02, 6.57, 6.87, z0, z1 - 0.2, "Porch_Roof")
-        # the screen on the south side (toward the palisade), from the ground up to the roof, and its skirt on the west
-        self.boards(walls, True, x0, x1, z0 + 0.03, lambda x: 6.55 + (x - x0) * 0.18, lambda x: self.g.at(x, z0) - 0.15)
-        self.solid("Screen_South", (x0, FLOOR - 1.4, z0 - 0.05), (x1, 6.85, z0 + 0.12))
-        # the skirt is open where the cellar's passage goes in under the porch (the gang corner's model fills it)
-        ca, cb = CELLAR_PASSAGE[0] - 0.05, CELLAR_PASSAGE[1] + 0.05
-        self.boards(walls, False, z0, z1, x0 + 0.03, FLOOR - 0.06, lambda z: self.g.at(x0, z) - 0.15, skip=(ca, cb, FLOOR))
-        self.rail("Rail_West", (x0 + 0.08, z0 + 0.1), (x0 + 0.08, z1 - 0.12), FLOOR)
-        self.solid("Skirt_West", (x0, FLOOR - 1.4, z0), (x0 + 0.1, FLOOR, ca))
-        self.solid("Skirt_West", (x0, FLOOR - 1.4, cb), (x0 + 0.1, FLOOR, z1))
+        # the deck: its west posts stand in the den's back wall, the middle ones on the cellar passage's walls or the bank
+        xs = (x0 + 0.15, 43.65, x1 - 0.12)
+        self.platform("Porch_Walk", x0, x1, z0, z1, FLOOR, True, [(x, z) for x in xs for z in (z0 + 0.1, 12.2, z1 - 0.1)])
+        self.platform("Porch_Walk_Strip", sx0, sx1, sz0, sz1, FLOOR, True, [(x, sz1 - 0.2) for x in (sx0 + 0.15, 43.65, sx1 - 0.12)])
+        for z in (z0 + 0.1, 12.2, z1 - 0.1):
+            frame.box((x0 + 0.02, FLOOR - 0.3, z - 0.07), (x0 + 0.16, lo_y - 0.02, z + 0.07), 1, FRAME)
+        frame.box((x0 + 0.02, lo_y - 0.12, z0), (x0 + 0.16, lo_y, z1 - 0.03), 2, FRAME)
+        self.lean_roof_x(roof, x0 - 0.05, x1 - 0.02, lo_y, hi_y, z0, z1 - 0.2, "Porch_Roof")
+        # the screen on the south side (toward the palisade), from the ground up to the roof
+        self.boards(walls, True, x0, x1, z0 + 0.03, lambda x: lo_y - 0.02 + (x - x0) * slope, lambda x: self.g.at(x, z0) - 0.15)
+        low = min(self.g.at(x0 + (x1 - x0) * t / 8.0, z0) for t in range(9)) - 0.15   # the boards reach the ground: so does the box
+        self.solid("Screen_South", (x0, low, z0 - 0.05), (x1, hi_y - 0.02, z0 + 0.12))
+        # the skirt: on the west down into the den wall's top (the cellar's passage runs under the deck), on the strip's
+        # north face down to the landing's deck
+        self.boards(walls, False, z0, sz1, x0 + 0.03, FLOOR - 0.06, PORCH_SKIRT_FOOT)
+        self.solid("Skirt_West", (x0, PORCH_SKIRT_FOOT, z0), (x0 + 0.1, FLOOR, sz1))
+        # the strip's north side: one plank screen from the landing's deck to well over a jump from its cask and bench
+        top, west = FLOOR + STRIP_SCREEN[0], sx0 - STRIP_SCREEN[1]
+        self.boards(walls, True, west, sx1, sz1 - 0.03, top, LANDING_Y - 0.02)
+        self.solid("Screen_North", (west, LANDING_Y, sz1 - 0.1), (sx1, top, sz1))
+        frame.box((west, top - 0.12, sz1 - 0.12), (sx1, top, sz1 - 0.04), 0, FRAME)   # its top rail
+        for x in (west + 0.06, sx0 + 0.04, (sx0 + sx1) * 0.5, sx1 - 0.12):
+            frame.box((x - 0.05, FLOOR - 0.3, sz1 - 0.14), (x + 0.05, top, sz1 - 0.04), 1, FRAME)
+        self.rail("Rail_West", (x0 + 0.08, z0 + 0.1), (x0 + 0.08, sz1 - 0.16), FLOOR)
+        self.rail("Rail_Steps", (sx1 - 0.07, z1 + 0.12), (sx1 - 0.07, sz1 - 0.14), FLOOR)   # beside the gate's steps, north of its post
         # the gate: two posts and a lintel on the porch's north edge, the leaf standing open against the house wall
-        gx0, gx1 = GATE_POSTS
         for i, x in enumerate((gx0, gx1)):
             frame.box((x - 0.09, self.g.at(x, z1) - 0.4, z1 - 0.09), (x + 0.09, GATE_LINTEL + 0.2, z1 + 0.09), 1, FRAME)
             self.solid("GatePost_%d" % i, (x - 0.09, FLOOR - 1.0, z1 - 0.09), (x + 0.09, GATE_LINTEL, z1 + 0.09))
@@ -672,7 +686,7 @@ class Compound(Fishery):
         props = self.m("Props")
         posts = [(x, z) for x in (x0 + 0.12, 42.0, 44.0, x1 - 0.12) for z in (z0 + 0.12, z1 - 0.12)]
         self.platform("Landing_Walk", x0, x1, z0, z1, LANDING_Y, False, posts)
-        self.rail("Rail_South_W", (x0 + 0.06, z0 + 0.06), (GATE_POSTS[0] - 0.1, z0 + 0.06), LANDING_Y)
+        self.rail("Rail_South_W", (x0 + 0.06, z0 + 0.06), (PORCH_STRIP[0] - STRIP_SCREEN[1], z0 + 0.06), LANDING_Y)   # east of it, the porch strip's screen
         self.rail("Rail_West", (x0 + 0.06, z0 + 0.06), (x0 + 0.06, z1 - 0.06), LANDING_Y)
         self.rail("Rail_North", (STAIR[1] + 0.06, z1 - 0.06), (STAND_BACK[0], z1 - 0.06), LANDING_Y)
         self.rail("Rail_East", (x1 - 0.06, z0 + 0.06), (x1 - 0.06, z1 - 0.06), LANDING_Y)

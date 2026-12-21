@@ -505,8 +505,9 @@ are gone. Two generated prefabs in movable pieces stand in `TentCamp/MafiaZone`:
 - **`MafiaZone/GangCorner`** (contract: `Prefabs/World/GangCorner/CLAUDE.md`), x 21..46, z 9..32:
   - the **smoke den** under the boss's porch (x 37.9..42, z 9.9..15.1), public; its back door `Door_SmokeDen`
     (`MafiaZone/GangCornerFittings`, unlocked) opens on a passage of stone steps to the **boss's cellar** (room
-    x 46.3..50.7, z 11..14.5, floor y 1.85, in two terrain holes), whose flight comes up through the hall's floor.
-    The room and the flight are `RA_BossCompound/Box_Cellar`; the passage and the den are not restricted;
+    x 46.3..50.7, z 11..14.5, floor y 1.85, in two terrain holes), with no way up into the hall (removed 2026-12-21).
+    The room is `RA_BossCompound/Box_Cellar`; the boss's porch is widened over the den's back wall (x 41.95..46) with a
+    strip out to the landing; the passage and the den are not restricted;
   - the **long room** (x 21.9..28, z 9.5..17, door east at z 12.3..14.3) with its porch: `Spot_Silas_Night` and
     `Spot_Cassius_Night` are inside;
   - **Ketch's room** (`SmugglersTunnel/KetchBed` and his bottle are inside) and the **twin hut** north of the fire;

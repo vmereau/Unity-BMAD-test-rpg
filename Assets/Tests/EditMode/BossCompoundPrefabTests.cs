@@ -235,6 +235,38 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void ThePorch_CoversTheGangCornersMasonry_OutToTheLanding_AndIsRailed()
+        {
+            // the user's change of 2026-12-21: from above, no rubble of the den's back wall or the cellar passage's cap
+            // shows between the den's roof and the porch (gang corner WALL_A x 41.95..42.9, S2 x 42.9..44.45)
+            float floor = _facts.Anchor("house")[4];
+            float[] porch = _facts.Anchor("porch"), landing = _facts.Anchor("landing");
+            Assert.AreEqual(floor, WalkTop("Porch", "Porch_Walk_Strip"), 0.01f, "the porch's strip is level with the porch");
+            Assert.LessOrEqual(porch[0], 41.95f + 0.01f, "the porch reaches the den wall's west face");
+            Transform piece = Piece("Porch");
+            for (float x = porch[0] + 0.25f; x < 44.45f; x += 0.3f)   // clear of the west rail, up to the steps' rail
+                for (float z = porch[2] + 0.15f; z < landing[2] - 0.2f; z += 0.3f)   // short of the north screen
+                {
+                    float? top = null;
+                    foreach (RaycastHit hit in Physics.RaycastAll(At(x, floor + 0.5f, z), Vector3.down, 1f))
+                        if (!hit.collider.isTrigger && hit.transform.IsChildOf(piece) && (top == null || hit.point.y > top)) top = hit.point.y;
+                    Assert.IsNotNull(top, $"no porch deck at ({x:F2}, {z:F2})");
+                    Assert.AreEqual(floor, top.Value - Away.y, 0.06f, $"the porch's deck at ({x:F2}, {z:F2})");
+                }
+            foreach ((string rail, Vector3 from, Vector3 to) in new[]
+                     {
+                         ("Rail_West", At(porch[0] + 0.6f, floor + 0.6f, 12.2f), Vector3.left), ("Screen_North", At(43f, floor + 1.7f, landing[2] - 0.5f), Vector3.forward),
+                         ("Rail_Steps", At(44.1f, floor + 0.6f, landing[2] - 0.3f), Vector3.right),
+                     })
+            {
+                bool found = false;
+                foreach (RaycastHit hit in Physics.RaycastAll(from, to, 1f))
+                    found |= !hit.collider.isTrigger && hit.transform.IsChildOf(piece) && hit.collider.name == rail;
+                Assert.IsTrue(found, $"no '{rail}' on the porch's edge");
+            }
+        }
+
+        [Test]
         public void RestrictedBoxes_CoverTheHouseTheBoxAndTheGarden_AndLeaveThePublicPartsFree()
         {
             float[] house = _facts.Anchor("house"), porch = _facts.Anchor("porch"), box = _facts.Anchor("box"), landing = _facts.Anchor("landing");
@@ -244,6 +276,8 @@ namespace Tests.EditMode
             {
                 ("the hall", new Vector3(48.5f, house[4] + 0.05f, 12.2f)), ("the count room", new Vector3(52.5f, house[4] + 0.05f, 12.2f)),
                 ("the porch", new Vector3((porch[0] + porch[1]) * 0.5f, house[4] + 0.05f, 12.2f)),
+                ("the porch over the den's wall", new Vector3(porch[0] + 0.3f, house[4] + 0.05f, 12.2f)),
+                ("the porch's strip by the landing", new Vector3(porch[0] + 1f, house[4] + 0.05f, landing[2] - 0.2f)),
                 ("the box", new Vector3((box[0] + box[1]) * 0.5f, box[4] + 0.05f, (box[2] + box[3]) * 0.5f)),
                 ("the drying shed", new Vector3(55.1f, 3.95f, 12.2f)),
             };

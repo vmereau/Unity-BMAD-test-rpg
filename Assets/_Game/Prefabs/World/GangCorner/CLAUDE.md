@@ -1,8 +1,8 @@
 # CLAUDE.md — Assets/_Game/Prefabs/World/GangCorner
 
 > Loaded when Claude accesses files in this folder. The generated gang corner of `TentCamp/MafiaZone`
-> (`spec-area-1-gang-corner`): the smoke den under the boss's porch, the boss's cellar behind it with a stair into
-> his hall, the long room, the enforcers' row (Ketch's room, a twin hut), the market front, two canvas corners and the
+> (`spec-area-1-gang-corner`): the smoke den under the boss's porch, the boss's cellar behind it (reached from the
+> den only), the long room, the enforcers' row (Ketch's room, a twin hut), the market front, two canvas corners and the
 > gang fire, in movable pieces. Look, build brief and *As built*: `Art/Environment/Camp/GANG_CORNER_CONCEPTS.md`.
 > Piece model: `Prefabs/World/EastCourt/CLAUDE.md` and the guard post.
 
@@ -18,16 +18,19 @@ Headless: `blender -b -P "gang corner/Source~/build_gang_corner.py"` from `Art/E
 is the only source of sizes and of each piece's first pose.
 
 - **Frame.** The prefab's origin is world (33, 0.5, 20); pieces are named in world x / z in the script.
-- **Pieces** (`GangCorner/Pieces/<name>`, 17; 46,932 triangles of a 60,000 budget): `Den` (lean-to against the
-  boss's rubble base, benches, pallets, the brazier and its light), `Cellar` (passage, room, flight up to the hall,
+- **Pieces** (`GangCorner/Pieces/<name>`, 17; 46,312 triangles of a 60,000 budget): `Den` (lean-to against the
+  boss's rubble base, benches, pallets, the brazier and its light), `Cellar` (passage, room,
   casks and crates, the always-on lantern), `LandingCasks`, `LongRoom` (hearth and its light, bunks, table),
   `LongRoomPorch` (deck, steps, porch lantern), `CardCorner`, `TallyCorner` (both canvas on their own poles),
   `KetchRoom`, `TwinHut`, `MarketFront` (counter, awning, lantern), `GangFire` (ring, spit, pot, light), `Bench_North`,
   `Bench_South`, `Bench_West`, `LogSeat` (two flat stones each: the seat itself is a good), `DebtPost`, `FirewoodStack`. Each carries its meshes, colliders, walk boxes,
   Not Walkable volumes and lights (`GuardPostBuilder.BuildPiece`).
-- **Two scripts share the cellar.** The stair comes up through the boss's hall floor: `CELLAR_OPENING` and
-  `CELLAR_PASSAGE` in `build_boss_compound.py` (the cut in the floor, its rail, the gap in the base wall) must match
-  the cellar's room and flight in this script. Change one, run both, build both prefabs.
+- **Two scripts share the cellar.** It lies under the boss's hall, whose floor is whole (the flight up into the hall
+  and its railed opening were removed on 2026-12-21, `spec-gang-cellar-seal-and-porch-extension`). `CELLAR_PASSAGE`
+  in `build_boss_compound.py` (the gap in the west wall's sill) must match the passage here, and the boss's `PORCH`
+  west edge must be this script's `WALL_A` west face (its deck, roof and the strip out to the landing hide the den
+  wall's top and the passage's cap; the script refuses otherwise). Change one, run both, build both prefabs, run the
+  boss's `Reset Boss Compound Restricted Area` when its `RESTRICTED` boxes changed, then this place command.
 - **The fire's seats are the game's seat prefabs** (`Seat_Bench`, `Seat_Log`), listed as goods of their pieces with a
   yaw that turns the prefab's +X to the fire; a goods kit name starting `Seat_` is instantiated from
   `Prefabs/World/Seats/` with its solid collider.
@@ -50,10 +53,11 @@ everything before it changes anything, never saves or bakes.
   and Ketch's bottle into `KetchRoom`, `Spot_Silas_Night` / `Spot_Cassius_Night` into `LongRoom`, and
   `Quests/HiddenStashQuest/Brann_GangFireSpot` beside `GangFire` (between the ring and the west bench).
 - **Refuses before any change** when: a scene object, the prefab, the door or a seat prefab is missing; the holes
-  don't fall on the terrain's hole cells; the boss's `Rail_Cellar_East` is not over the flight (house moved, or the
-  two scripts a version apart); a corner already placed has its `Cellar` piece moved, switched off or deleted.
+  don't fall on the terrain's hole cells; the boss's `House` piece is not where the parts file's `cellar.hall` says
+  (house moved, or the two scripts a version apart) or still has a `Rail_Cellar_*` (a boss prefab built before the
+  stair was removed); a corner already placed has its `Cellar` piece moved, switched off or deleted.
 - Adds `RestrictedAreas/RA_BossCompound/Box_Cellar` only when the area has none (hand-owned afterwards). The box
-  covers the room and the flight, not the passage or the den.
+  covers the room, not the passage or the den.
 - Creates the empty hand-owned `Camp/GangCorner` for the user's own props.
 
 ## Moving a piece by hand
@@ -74,9 +78,7 @@ rebake, save, then the ground (capture its hand edits, paint, scatter, save, dec
 ## Known limits
 
 - **Walk rules found by the bake** (all in the script now): masonry is not Not Walkable (a sill under a doorway cut
-  the floor above it); porch roofs stand 2.95 m over their decks; the trimmer beam beside the flight is let into the
-  joists (1.95 m clear; at 1.84 m it closed the room); the hall's opening runs 0.47 m past the flight's foot for
-  head room (`cellar.flightFoot` in the parts file, checked by the tests).
+  the floor above it); porch roofs stand 2.95 m over their decks.
 - **The chimney stands 2.2 m over the roof.** At 0.85 m it was a step up, at 1.6 m a jump plus the controller's step
   offset still got onto it, and from its top a running jump clears the palisade
   (`TheChimney_IsNoStepUpFromTheRoof`).
@@ -87,7 +89,8 @@ rebake, save, then the ground (capture its hand edits, paint, scatter, save, dec
 - **Helpers that draw into the piece's `Furniture` mesh must be called inside `self.at(...)` through `self.cask`**,
   not with a mesh taken before the block: the market's two casks were drawn at the world's origin (colliders right,
   bounds 27 m wide), which threw the piece's clutter anchor into the east court. `EveryMesh_StaysNearItsPiece` guards it.
-- The hall's door to the landing is a door: NPC paths from the cellar to the landing cross its runtime link.
+- Doors are runtime NavMesh links: in edit mode a path from the cellar stops at the den's door, and one from the
+  landing at the hall's door. The cellar has no way into the hall (2026-12-21).
 - From the boss's landing a running jump reaches hut 26's roof, and from its ridge the inner palisade can be jumped
   (the panels behind it are 5.3 m, the ridge 4.1 m). Older than this build (the den's roof is not needed for it);
   listed in `deferred-work.md`. The long room's roof (3.4 m at the palisade) does not give the jump.

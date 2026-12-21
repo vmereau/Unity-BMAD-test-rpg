@@ -11,8 +11,8 @@ using UnityEngine;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// The Area 1 gang corner (the smoke den under the boss's porch, the cellar behind it with its flight up into
-    /// the boss's hall, the long room and its porch, Ketch's room, the twin hut, the market front, two canvas
+    /// The Area 1 gang corner (the smoke den under the boss's porch, the cellar behind it under the boss's hall,
+    /// reached from the den only, the long room and its porch, Ketch's room, the twin hut, the market front, two canvas
     /// corners, the gang fire with its seats, the debt post): the prefab built round the Blender model
     /// (<c>Art/Environment/Camp/models/gang corner</c>) and the command that puts it in the hand-owned
     /// <c>TentCamp/MafiaZone</c>. The corner is a set of <b>pieces</b>, each one object under <c>Pieces</c> with its
@@ -75,8 +75,8 @@ namespace Game.Editor.World
         private const string TERRAIN = "/Terrain_StartingArea";
         private const string AREA = "/RestrictedAreas/RA_BossCompound";
         internal const string AREA_BOX = "Box_Cellar";
-        /// <summary>The rail at the east end of the stair opening in the boss's hall floor (a collider of the boss compound's house).</summary>
-        internal const string BOSS_RAIL = "Rail_Cellar_East";
+        /// <summary>The rails round the old stair opening in the boss's hall floor: a house that still has them is a build behind.</summary>
+        public const string OLD_BOSS_RAILS = "Rail_Cellar_";
         internal const string KETCH_BED = "/SmugglersTunnel/KetchBed";
         internal const string KETCH_BOTTLE = "/Camp/TradeGoods/GangHouse/Ketch_EmptyBottle";
         internal const string SILAS_NIGHT = "/NpcRoutineSpots/Spot_Silas_Night";
@@ -101,8 +101,8 @@ namespace Game.Editor.World
             public float GroundWorldY;
             public JArray Doors, Holes;
             public JObject Anchors;
-            /// <summary>World x of the east end of the stair's opening in the boss's hall floor, and the z of its middle.</summary>
-            public Vector2 OpeningEast;
+            /// <summary>World position of the boss compound's <c>House</c> piece (its south-west corner at floor height): the cellar lies under it.</summary>
+            public Vector3 Hall;
             /// <summary>Where the script stands each anchor's piece, in the root's frame (the cellar must still stand there).</summary>
             public Dictionary<string, Vector3> PiecePose;
 
@@ -152,9 +152,9 @@ namespace Game.Editor.World
                     problem = "every 'holes' entry must be [min x, min z, max x, max z]";
                     return false;
                 }
-            if (!(parts["cellar"] is JObject cellarFacts) || !(cellarFacts["opening"] is JArray opening) || opening.Count != 4 || !GuardPostBuilder.AllNumbers(opening))
+            if (!(parts["cellar"] is JObject cellarFacts) || !(cellarFacts["hall"] is JArray hall) || hall.Count != 3 || !GuardPostBuilder.AllNumbers(hall))
             {
-                problem = "'cellar' needs opening [min x, max x, min z, max z]";
+                problem = "'cellar' needs hall [x, y, z] (the boss's house piece over it)";
                 return false;
             }
             if (!(parts["anchors"] is JObject anchors))
@@ -188,7 +188,7 @@ namespace Game.Editor.World
             facts = new Facts
             {
                 Centre = new Vector2((float)centre[0], (float)centre[1]), GroundWorldY = (float)parts["groundWorldY"], Doors = doors, Holes = holes, Anchors = anchors,
-                OpeningEast = new Vector2((float)opening[1], ((float)opening[2] + (float)opening[3]) * 0.5f), PiecePose = poses,
+                Hall = GuardPostBuilder.Vector(hall), PiecePose = poses,
             };
             problem = null;
             return true;
@@ -589,7 +589,7 @@ namespace Game.Editor.World
 
         /// <summary>
         /// What must hold before anything is removed or cut: the terrain's hole cells are the ones the script aligned
-        /// the holes to, the boss's hall stands with its stair opening over the flight, and a corner already in the
+        /// the holes to, the boss's hall stands over the cellar with its floor whole, and a corner already in the
         /// scene still has its cellar where the holes are (the cellar is tied to the house and the ground: it is the
         /// one piece that cannot be moved by hand).
         /// </summary>
@@ -614,17 +614,22 @@ namespace Game.Editor.World
                 return false;
             }
             Transform boss = zone.Find(BossCompoundBuilder.ROOT);
-            Transform rail = null;
-            if (boss != null)
-                foreach (Transform child in boss.GetComponentsInChildren<Transform>(false))
-                    if (child.name == BOSS_RAIL) rail = child;
-            if (rail == null || Mathf.Abs(rail.position.x - facts.OpeningEast.x) > TOLERANCE * 2f || Mathf.Abs(rail.position.z - facts.OpeningEast.y) > TOLERANCE * 2f)
+            Transform house = boss != null ? boss.Find(BossCompoundBuilder.PIECES + "/" + BossCompoundBuilder.HOUSE) : null;
+            if (house == null || !house.gameObject.activeInHierarchy || (house.position - facts.Hall).magnitude > TOLERANCE * 2f)
             {
-                problem = rail == null
-                    ? $"{ZONE}/{BossCompoundBuilder.ROOT} with its '{BOSS_RAIL}' was not found: the cellar's stair comes up through the boss's hall floor (build and place the boss compound first)"
-                    : $"the stair opening in the boss's hall ('{BOSS_RAIL}' at x {rail.position.x:F2}, z {rail.position.z:F2}) is not over the cellar's flight (x {facts.OpeningEast.x:F2}, z {facts.OpeningEast.y:F2}): the house was moved, or the two scripts are a version apart";
+                problem = house == null
+                    ? $"{ZONE}/{BossCompoundBuilder.ROOT}/{BossCompoundBuilder.PIECES}/{BossCompoundBuilder.HOUSE} was not found: the cellar lies under the boss's hall (build and place the boss compound first)"
+                    : !house.gameObject.activeInHierarchy
+                    ? $"{ZONE}/{BossCompoundBuilder.ROOT}/{BossCompoundBuilder.PIECES}/{BossCompoundBuilder.HOUSE} is switched off: the cellar lies under the boss's hall (switch it back on)"
+                    : $"the boss's house stands at {house.position}, not at {facts.Hall} over the cellar: the house was moved, or the two scripts are a version apart";
                 return false;
             }
+            foreach (Transform child in house.GetComponentsInChildren<Transform>(true))
+                if (child.name.StartsWith(OLD_BOSS_RAILS))
+                {
+                    problem = $"the boss's house still has '{child.name}' round a stair opening the cellar no longer has: run build_boss_compound.py, Tools/World/Build Boss Compound Prefab and Place Area 1 Boss Compound first";
+                    return false;
+                }
             Transform root = zone.Find(ROOT);
             if (root == null)
             {

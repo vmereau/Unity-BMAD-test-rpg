@@ -227,7 +227,7 @@ at these sizes.
 | Den furniture | brazier (40.3, 12.5) | Benches at z 10.25..10.65 and x 42.05..42.45, log seat (38.9, 12.6), seller's crates and jars (41.9, 14.2), two casks under the landing (41.2, 16.1) and (41.3, 16.95) |
 | Cellar passage | x 42.6..44.6, z 12.1..13.1 | Steps from y 0.6 up to y 1.85, about 32°, rubble sides, timber lintels |
 | Cellar room | inside x 44.6..50.7, z 11.0..15.2 | Floor **y 1.85**, 2.0 m clear under the joists (y 3.85). Rubble walls 0.2 m visible, thicker toward the hole's edge. Posts at (47.2, 12.8) and (47.2, 13.9). The north side is partly living rock (below) |
-| Cellar stair | x 47.25..49.61, z 12.85..13.85 | One flight in the middle of the room, foot at x 49.61 (y 1.85) with 1.1 m of floor before the east wall, rising **west** to x 47.25 (y 4.05), 43°. The opening in the hall's floor is that rectangle; the top lands on the 1 m of hall floor inside the boss's door (x 46.25..47.25) |
+| Cellar stair (**removed 2026-12-21**: the hall's floor is whole) | x 47.25..49.61, z 12.85..13.85 | One flight in the middle of the room, foot at x 49.61 (y 1.85) with 1.1 m of floor before the east wall, rising **west** to x 47.25 (y 4.05), 43°. The opening in the hall's floor is that rectangle; the top lands on the 1 m of hall floor inside the boss's door (x 46.25..47.25) |
 | Long room | x 21.9..28.0, z 9.5..17.0 | Rubble sill to y 0.9, floor y 0.9. Single-pitch roof: y 3.2 at z 9.5 (palisade side) to y 4.2 at z 17. Door on the east wall, z 12.3..14.3. Hearth and chimney at (22.45, 13.3), chimney top y 4.75. Three bunks along the south wall, table at (25.5, 13.3) |
 | Long room porch | x 28.0..30.5, z 9.8..17.0 | Deck y 0.8, four posts at x 30.4, lean-to roof 2.9 m deep |
 | Card corner | canvas centre (32.2, 11.9) | 3.5 × 3.0 m sheet at y ≈ 2.75, from the porch roof to hut 26's west eave; table 0.9 m, two benches |
@@ -382,7 +382,7 @@ through `build_boss_compound.py` and its own builder.
 | Piece | Carries | Moves by hand? |
 |-------|---------|----------------|
 | `Den` | roof, poles, canvas sides, rubble back wall and door frame, brazier and its night light, benches, log seat, leaf bunches, seller's crates and jars | no: tied to the cellar passage |
-| `Cellar` | passage steps, rubble walls, posts, stair, casks, crates, sacks, lantern (always lit) | no: tied to the terrain hole and the hall's floor opening |
+| `Cellar` | passage steps, rubble walls, posts, casks, crates, sacks, lantern (always lit); the stair was removed on 2026-12-21 | no: tied to the terrain hole and the boss's house |
 | `LandingCasks` | the two casks under the boss's landing | yes |
 | `LongRoom` | walls, roof, sill, floor, hearth and chimney with its light, three bunks, table and benches | yes |
 | `LongRoomPorch` | deck, posts, lean-to roof, lantern, a cask and a crate | yes (with the long room) |
@@ -411,13 +411,16 @@ moves south); the broken jar on the debt post (G4, G8), left out unless the user
 ## As built (2026-12-20)
 
 Built captures: `Art/Artworks/Starting area/Camp/Gang corner/built/` (G0 top-down, G1 to G7 by day, G1, G5, G6 and G8
-at 23:00 in Play). Pipeline and contract: `Prefabs/World/GangCorner/CLAUDE.md`. 17 pieces, 46,932 triangles.
+at 23:00 in Play). Pipeline and contract: `Prefabs/World/GangCorner/CLAUDE.md`. 17 pieces, 46,312 triangles since the stair was removed (46,932 as first built).
 
 **Differs from the artworks and the brief:**
 
-- **The cellar.** Floor at y 1.85 (the user's change at the first pause); the flight rises east to west along the
-  room's south wall and comes up through a 3 m opening in the hall's floor, railed on three sides. The opening is
-  0.47 m longer than the flight, for head room. The den's back door is the game's `Poor small door`, unlocked.
+- **The cellar.** Floor at y 1.85 (the user's change at the first pause). The den's back door is the game's
+  `Poor small door`, unlocked. As first built, a flight rose along the room's south side through a railed 3 m
+  opening in the hall's floor; on 2026-12-21 the user had it removed (`spec-gang-cellar-seal-and-porch-extension`):
+  the hall's floor is whole and the cellar is reached from the den only. The boss's porch was widened west onto the
+  den's back wall, with a strip out to the landing, so its deck and roof hide the rubble of that wall and of the
+  passage's cap from above.
 - **The long room** stands on a rubble sill (floor 0.9) with a porch and steps; its roof falls toward the palisade
   and its chimney stands 2.2 m over the roof (out of a jump's reach).
 - **The twin hut** stands on a sill (floor 1.25) with a porch of its own.

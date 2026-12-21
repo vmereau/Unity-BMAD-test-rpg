@@ -16,57 +16,55 @@
   "Cellar_Masonry": 9588,
   "Cellar_Steps": 100,
   "Cellar_Floor": 36,
-  "Cellar_Frame": 288,
-  "Cellar_Ceiling": 624,
-  "Cellar_Stair": 144,
+  "Cellar_Frame": 192,
+  "Cellar_Ceiling": 768,
   "Cellar_Furniture": 1212,
-  "Cellar_Rails": 56,
   "Cellar_Sacks": 108,
   "LandingCasks_Furniture": 648,
-  "LongRoom_Masonry": 2484,
+  "LongRoom_Masonry": 2448,
   "LongRoom_Floor": 984,
-  "LongRoom_Roof": 1532,
+  "LongRoom_Roof": 1496,
   "LongRoom_Frame": 468,
-  "LongRoom_Furniture": 1360,
-  "LongRoom_Walls": 1884,
-  "LongRoom_Hearth": 1188,
+  "LongRoom_Furniture": 1372,
+  "LongRoom_Walls": 1872,
+  "LongRoom_Hearth": 1104,
   "LongRoom_Blankets": 288,
   "LongRoom_Sacks": 108,
   "LongRoomPorch_Porch": 1260,
-  "LongRoomPorch_Deck": 756,
-  "LongRoomPorch_Furniture": 416,
+  "LongRoomPorch_Deck": 744,
+  "LongRoomPorch_Furniture": 404,
   "LongRoomPorch_Iron": 12,
   "CardCorner_Yard": 256,
   "CardCorner_Furniture": 352,
   "CardCorner_Cloth": 144,
   "CardCorner_Patches": 12,
   "TallyCorner_Yard": 460,
-  "TallyCorner_Furniture": 476,
+  "TallyCorner_Furniture": 464,
   "TallyCorner_Iron": 24,
   "TallyCorner_Cloth": 144,
   "TallyCorner_Patches": 16,
   "KetchRoom_Frame": 488,
-  "KetchRoom_Walls": 1332,
-  "KetchRoom_Roof": 940,
+  "KetchRoom_Walls": 1344,
+  "KetchRoom_Roof": 892,
   "KetchRoom_Furniture": 96,
   "KetchRoom_Sacks": 36,
   "KetchRoom_Doors": 84,
   "KetchRoom_Iron": 24,
   "TwinHut_Frame": 776,
-  "TwinHut_Walls": 2148,
-  "TwinHut_Roof": 1312,
+  "TwinHut_Walls": 2136,
+  "TwinHut_Roof": 1276,
   "TwinHut_Furniture": 512,
   "TwinHut_Blankets": 192,
   "TwinHut_Sacks": 72,
-  "TwinHut_Masonry": 2832,
+  "TwinHut_Masonry": 2676,
   "TwinHut_Floor": 468,
-  "TwinHut_Porch": 900,
-  "TwinHut_Deck": 1068,
+  "TwinHut_Porch": 876,
+  "TwinHut_Deck": 1080,
   "TwinHut_Doors": 168,
   "TwinHut_Iron": 48,
   "MarketFront_Yard": 208,
   "MarketFront_Furniture": 936,
-  "MarketFront_Roof": 480,
+  "MarketFront_Roof": 504,
   "MarketFront_Sacks": 36,
   "MarketFront_Iron": 12,
   "GangFire_Yard": 492,
@@ -77,9 +75,9 @@
   "LogSeat_Yard": 12,
   "DebtPost_Yard": 164,
   "DebtPost_Iron": 96,
-  "FirewoodStack_Yard": 1216
+  "FirewoodStack_Yard": 1168
  },
- "total": 46932,
+ "total": 46312,
  "pieces": [
   {
    "name": "Den",
@@ -656,24 +654,6 @@
       0.0,
       0.0
      ]
-    },
-    {
-     "name": "Flight_Walk",
-     "centre": [
-      0.015,
-      1.0245,
-      -0.65
-     ],
-     "size": [
-      3.3527,
-      0.2,
-      0.96
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      -41.009
-     ]
     }
    ],
    "colliders": [
@@ -948,42 +928,6 @@
      ]
     },
     {
-     "name": "Post_0",
-     "centre": [
-      -1.25,
-      1.0,
-      -0.03
-     ],
-     "size": [
-      0.18,
-      2.0,
-      0.18
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Flight_Rail",
-     "centre": [
-      0.665,
-      0.9848,
-      -0.17
-     ],
-     "size": [
-      1.63,
-      0.9,
-      0.08
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      -41.009
-     ]
-    },
-    {
      "name": "Cask_A",
      "centre": [
       -1.6,
@@ -1112,24 +1056,6 @@
    ],
    "notWalkable": [
     {
-     "name": "Post_0",
-     "centre": [
-      -1.25,
-      1.0,
-      -0.03
-     ],
-     "size": [
-      0.23,
-      2.6,
-      0.23
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
      "name": "Cask_A",
      "centre": [
       -1.6,
@@ -1228,18 +1154,8 @@
      "nav": "ignore"
     },
     {
-     "object": "Cellar_Stair",
-     "part": "Stair",
-     "nav": "walk"
-    },
-    {
      "object": "Cellar_Furniture",
      "part": "Furniture",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "Cellar_Rails",
-     "part": "Rails",
      "nav": "notWalkable"
     },
     {
@@ -3194,31 +3110,31 @@
     {
      "kit": "Clutter_Straw",
      "position": [
-      0.083,
+      -0.133,
       0.0,
-      0.137
+      -0.466
      ],
      "euler": [
       0.0,
-      293.0,
+      342.5,
       0.0
      ],
-     "scale": 0.45,
+     "scale": 0.47,
      "solid": false
     },
     {
      "kit": "Clutter_Straw",
      "position": [
-      0.729,
+      0.804,
       0.0,
-      0.277
+      -0.137
      ],
      "euler": [
       0.0,
-      96.4,
+      35.4,
       0.0
      ],
-     "scale": 0.47,
+     "scale": 0.42,
      "solid": false
     }
    ],
@@ -4713,12 +4629,12 @@
      "name": "Woodpile",
      "centre": [
       0.0,
-      0.4558,
+      0.442,
       0.0
      ],
      "size": [
       1.7,
-      0.9116,
+      0.8841,
       0.48
      ],
      "euler": [
@@ -4733,7 +4649,7 @@
      "name": "Woodpile",
      "centre": [
       0.0,
-      0.4558,
+      0.442,
       0.0
      ],
      "size": [
@@ -4805,15 +4721,6 @@
     13.59,
     2.15
    ]
-  },
-  "flightHead": {
-   "piece": "Cellar",
-   "position": [
-    -1.25,
-    2.2,
-    -0.65
-   ],
-   "yaw": 0.0
   },
   "restricted": {
    "piece": "Cellar",
@@ -4910,17 +4817,15 @@
    11.0,
    14.5
   ],
-  "opening": [
-   47.25,
-   50.25,
-   11.6,
-   12.6
-  ],
   "passage": [
    12.45,
    13.59
   ],
-  "flightFoot": 49.78,
+  "hall": [
+   46.0,
+   4.05,
+   9.8
+  ],
   "restricted": [
    46.3,
    50.7,

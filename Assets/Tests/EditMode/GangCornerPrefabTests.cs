@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Game.Editor.World;
 using Game.World;
 using Newtonsoft.Json.Linq;
@@ -12,8 +13,8 @@ namespace Tests.EditMode
     /// <summary>
     /// The contract the game relies on in the generated gang corner prefab (Tools/World/Build Gang Corner Prefab),
     /// with every piece where the model script put it (not a hand-moved one): doorways high and wide enough and clear,
-    /// the way from the den's door through the passage and the cellar up into the boss's hall continuous, the boss's
-    /// floor open over the flight, the terrain holes hidden inside the cellar's walls, the lights wired, and every
+    /// the way from the den's door through the passage into the cellar continuous, the boss's hall floor whole over
+    /// the cellar (no way up into it), the terrain holes hidden inside the cellar's walls, the lights wired, and every
     /// piece one movable object carrying its own meshes, colliders and lights. Sizes come from the model's parts file.
     /// </summary>
     public class GangCornerPrefabTests
@@ -163,21 +164,19 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void TheWay_FromTheDensDoor_ToTheBossHall_IsContinuous()
+        public void TheWay_FromTheDensDoor_IntoTheCellar_IsContinuous()
         {
-            // along the passage's middle, then across the room to the flight's foot, then up the flight: the walk
-            // surface never steps more than the player can, and nothing hangs under head height over it
+            // along the passage's middle, then into the room's middle: the walk surface never steps more than the
+            // player can, and nothing hangs under head height over it
             JToken cellar = _parts["cellar"];
-            float[] room = cellar["room"].ToObject<float[]>(), opening = cellar["opening"].ToObject<float[]>(), passage = cellar["passage"].ToObject<float[]>();
-            float floor = (float)cellar["floorWorldY"], foot = (float)cellar["flightFoot"];
+            float[] room = cellar["room"].ToObject<float[]>(), passage = cellar["passage"].ToObject<float[]>();
+            float floor = (float)cellar["floorWorldY"];
             Transform piece = Piece(GangCornerBuilder.CELLAR);
             Vector3 door = piece.TransformPoint(V(_parts["anchors"]["denDoor"]["position"])) - Away;
-            Vector3 head = piece.TransformPoint(V(_parts["anchors"]["flightHead"]["position"])) - Away;
-            float pz = (passage[0] + passage[1]) * 0.5f, fz = (opening[2] + opening[3]) * 0.5f;
+            float pz = (passage[0] + passage[1]) * 0.5f, mx = (room[0] + room[1]) * 0.5f, mz = (room[2] + room[3]) * 0.5f;
             var route = new List<Vector3>
             {
-                new Vector3(door.x + 0.3f, door.y, pz), new Vector3(room[0] + 0.5f, floor, pz), new Vector3(foot + 0.45f, floor, pz),
-                new Vector3(foot + 0.45f, floor, fz), new Vector3(foot - 0.05f, floor, fz), new Vector3(opening[0] + 0.05f, head.y, fz),
+                new Vector3(door.x + 0.3f, door.y, pz), new Vector3(room[0] + 0.5f, floor, pz), new Vector3(mx, floor, pz), new Vector3(mx, floor, mz),
             };
             float? last = null;
             for (int leg = 0; leg < route.Count - 1; leg++)
@@ -191,57 +190,50 @@ namespace Tests.EditMode
                     Assert.IsNotNull(ground, $"no walk surface at ({p.x:F2}, {p.z:F2})");
                     if (last != null) Assert.LessOrEqual(Mathf.Abs(ground.Value - last.Value), STEP, $"a step of {ground.Value - last.Value:F2} m at ({p.x:F2}, {p.z:F2})");
                     last = ground;
-                    if (leg == route.Count - 2) continue;   // the flight comes up through the hall's floor: its head room is the hall's
                     foreach (RaycastHit hit in Physics.RaycastAll(Away + new Vector3(p.x, ground.Value + 0.05f, p.z), Vector3.up, HEADROOM - 0.05f))
                         Assert.IsFalse(!hit.collider.isTrigger && hit.transform.IsChildOf(_instance.transform), $"'{hit.collider.name}' hangs {hit.distance + 0.05f:F2} m over the walk at ({p.x:F2}, {p.z:F2})");
                 }
             }
-            Assert.AreEqual(head.y, last.Value, 0.06f, "the flight ends level with the hall's floor");
-            // the opening runs on past the flight's foot, so a head clears the hall's floor on the lowest treads
-            Assert.GreaterOrEqual(opening[1] - foot, 0.4f, "the hall's opening must run on past the flight's foot");
+            Assert.AreEqual(floor, last.Value, 0.02f, "the room's floor");
         }
 
         [Test]
-        public void TheBossHall_IsOpenOverTheFlight_AndRailedOnThreeSides()
+        public void TheBossHall_IsWholeOverTheCellar_AndTheCellarHasNoWayUp()
         {
+            // the user's change of 2026-12-21: the cellar is reached from the den only
+            JToken cellar = _parts["cellar"];
+            float[] room = cellar["room"].ToObject<float[]>();
+            float floor = (float)cellar["floorWorldY"];
+            int walks = 0;
+            foreach (JToken box in ((JArray)_parts["pieces"]).First(p => (string)p["name"] == GangCornerBuilder.CELLAR)["walk"])
+            {
+                Transform walk = Piece(GangCornerBuilder.CELLAR).Find((string)box["name"]);
+                Assert.IsNotNull(walk, $"walk surface '{box["name"]}'");
+                Assert.LessOrEqual(walk.GetComponent<Collider>().bounds.max.y - Away.y, floor + 0.02f, $"'{walk.name}' rises over the cellar's floor");
+                walks++;
+            }
+            Assert.Greater(walks, 0, "the cellar's walk surfaces");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BOSS_PREFAB);
             Assert.IsNotNull(prefab, BOSS_PREFAB);
             JObject bossParts = JObject.Parse(File.ReadAllText(BOSS_PARTS));
-            float[] centre = bossParts["centre"].ToObject<float[]>(), opening = _parts["cellar"]["opening"].ToObject<float[]>();
+            float[] centre = bossParts["centre"].ToObject<float[]>(), house = bossParts["anchors"]["house"].ToObject<float[]>();
+            float hall = house[4];
             GameObject boss = Object.Instantiate(prefab, Away + new Vector3(centre[0], 0f, centre[1]), Quaternion.identity);
             boss.hideFlags = HideFlags.DontSave;
             try
             {
                 Physics.SyncTransforms();
-                Transform cellar = Piece(GangCornerBuilder.CELLAR);
-                float hall = (cellar.TransformPoint(V(_parts["anchors"]["flightHead"]["position"])) - Away).y;
-                for (float x = opening[0] + 0.15f; x < opening[1]; x += 0.3f)
-                    for (float z = opening[2] + 0.15f; z < opening[3]; z += 0.3f)
-                        Assert.IsNull(Ground(x, hall + 0.5f, z, boss.transform, 1f), $"the hall's floor is closed over the flight at ({x:F2}, {z:F2})");
-                // the hall's floor carries on all round the opening, level with the flight's head
-                foreach ((float x, float z) in new[] { (opening[0] - 0.4f, (opening[2] + opening[3]) * 0.5f), (opening[0] + 1f, opening[2] - 0.3f), (opening[0] + 1f, opening[3] + 0.3f) })
-                {
-                    float? floor = Ground(x, hall + 0.5f, z, boss.transform, 1f);
-                    Assert.IsNotNull(floor, $"no hall floor at ({x:F2}, {z:F2})");
-                    Assert.AreEqual(hall, floor.Value, 0.02f, $"the hall's floor at ({x:F2}, {z:F2})");
-                }
-                // a rail on the north, south and east edges; the west edge is the flight's head
-                float mx = (opening[0] + opening[1]) * 0.5f, mz = (opening[2] + opening[3]) * 0.5f;
-                foreach ((string side, Vector3 from, Vector3 to) in new[]
-                         {
-                             ("north", new Vector3(mx, hall + 0.6f, mz), Vector3.forward), ("south", new Vector3(mx, hall + 0.6f, mz), Vector3.back),
-                             ("east", new Vector3(mx, hall + 0.6f, mz), Vector3.right),
-                         })
-                {
-                    bool railed = false;
-                    foreach (RaycastHit hit in Physics.RaycastAll(Away + from, to, 2f))   // the rail itself: the hall's table stands on the south ray too
-                        railed |= !hit.collider.isTrigger && hit.transform.IsChildOf(boss.transform) && hit.collider.name.StartsWith("Rail_Cellar");
-                    Assert.IsTrue(railed, $"no rail on the opening's {side} edge");
-                }
-                bool west = false;
-                foreach (RaycastHit hit in Physics.RaycastAll(Away + new Vector3(mx, hall + 0.6f, mz), Vector3.left, mx - opening[0] + 0.3f))
-                    west |= !hit.collider.isTrigger && hit.transform.IsChildOf(boss.transform);
-                Assert.IsFalse(west, "something of the hall closes the flight's head");
+                foreach (Collider c in boss.GetComponentsInChildren<Collider>(true))
+                    Assert.IsFalse(c.name.StartsWith(GangCornerBuilder.OLD_BOSS_RAILS), $"'{c.name}': the hall has no stair opening any more");
+                float[] hearth = { 50.3f, 11.95f };   // the hall's hearth: east of x 50.35, south of z 11.9
+                for (float x = room[0] + 0.15f; x < room[1]; x += 0.3f)
+                    for (float z = room[2] + 0.15f; z < room[3]; z += 0.3f)
+                    {
+                        if (x > hearth[0] && z < hearth[1]) continue;
+                        float? top = Ground(x, hall + 0.5f, z, boss.transform, 1f);
+                        Assert.IsNotNull(top, $"the hall's floor is open over the cellar at ({x:F2}, {z:F2})");
+                        Assert.GreaterOrEqual(top.Value, hall - 0.02f, $"the hall's floor at ({x:F2}, {z:F2})");
+                    }
             }
             finally
             {
@@ -464,6 +456,9 @@ namespace Tests.EditMode
             JObject closed = Parts();
             closed.Remove("cellar");
             cases.Add(closed);
+            JObject homeless = Parts();   // no boss's house over the cellar
+            ((JObject)homeless["cellar"]).Remove("hall");
+            cases.Add(homeless);
             foreach (JObject broken in cases)
             {
                 Assert.IsFalse(GangCornerBuilder.TryRead(broken, out _, out string problem));
