@@ -34,7 +34,9 @@ Built as a copy of the spider variant (still an `Entity_base` variant), spider m
   1.14 m from the root at f7–f8), then dips low. `EnemyType_FantasyWolf`: `AttackRange` 1.6, `EngageStoppingDistance` 1.4
   (reach 1.14 + 0.24 + 0.1 + 0.3 = 1.78), `EyeHeight` 0.8.
 - `MonsterRest` on the root: lies at its scene spot while Idle (`Scripts/AI/CLAUDE.md` → Monster rest).
-- `InventorySystem` empty (loot: next spec). `EntityHealth._blood` = `Blood_Human`.
+- Loot (spec-wolf-loot): `InventorySystem._startingItems` = `Item_WolfPelt` ×1 + `Item_RawWolfMeat` ×2 (fixed, no skinning
+  gate; data in `Data/Items/monsters/fantasy_wolf/`). The variant also carries the spider's old item overrides — write the
+  list through `SerializedObject`, never by YAML. `EntityHealth._blood` = `Blood_Human`.
 
 **Spider `HitBox` values** (sized to the skinned-mesh bounds, legs included): `BoxCollider`,
 `isTrigger = true`, center `(0, 0.293, -0.064)`, size `(1.73, 0.498, 1.43)`.

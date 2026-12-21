@@ -41,6 +41,19 @@ no mipmaps, Clamp, Max Size 256 (as `Item_BoneComb_Icon`). Several create calls 
 The `{ITEM}` phrases of every quest item / key icon are in
 `_bmad-output/implementation-artifacts/spec-quest-item-key-icons.md`.
 
+### Also used: Tripo Studio image generation (spec-wolf-loot)
+
+Wolf pelt / raw / roasted meat icons: Tripo Studio in Chrome (`studio.tripo3d.ai/.../generate-image`), Nano Banana Pro, 1:1,
+the same prompt template; it was 0 credits there (free quota) at the time. **Its download is a WebP saved as `image.png`**
+(`%USERPROFILE%/Downloads`): Unity cannot read it ("File could not be read") — convert to a real PNG before import. Studio
+images are not visible to the Tripo MCP (`tripo_list_image_assets` empty). A cooked version that must match the raw one:
+give the raw icon as the input image and ask for the same object roasted (a text-only retry gave another shape).
+**Tripo MCP models** (`tripo_image_to_model` from the icon, uploaded via `tripo_create_image_upload_grant` + PUT): Smart
+Mesh Nexus v2 textured = **110 credits**, Nexus v1 (Studio's "P1.0") = **45**, both ~3k triangles at `face_limit` 3000 — the
+Studio UI prices (100 per batch of 4) do not apply. Export FBX with `texture_packaging: zip` (one base-colour JPG), rename
+to the builder layout (`<Name>.fbx`, `<Name>_texture.png`). The builder makes a plain `ItemSO`: food needs its script swapped to
+`PotionItemSO` afterwards (same GUID, so the prefab and catalog keep it).
+
 ### Older route: Unity MCP `generate_image` — do not use (Valentin ruled out OpenRouter)
 
 Kept for history only.

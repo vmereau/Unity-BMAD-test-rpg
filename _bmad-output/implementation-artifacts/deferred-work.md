@@ -3001,7 +3001,8 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 
 ## From spec-wolf-pair-meadow (2026-12-21 scope split)
-- **Wolf loot: pelt and raw meat** (user, 2026-12-21: next spec right after the wolf). Two new items (`ItemSO`, icon,
+- ~~**Wolf loot: pelt and raw meat** (user, 2026-12-21: next spec right after the wolf).~~ Done in spec-wolf-loot (pelt,
+  raw meat, roasted meat recipe). Two new items (`ItemSO`, icon,
   world prefab) put in the wolf prefab's `InventorySystem` so a dead wolf is lootable. Icons / reference images through
   Tripo Studio (Chrome, https://studio.tripo3d.ai/fr/workspace/generate-image), world models through the Tripo MCP;
   state each generation and its cost first. Raw meat may later feed cooking (`RecipeSO`).

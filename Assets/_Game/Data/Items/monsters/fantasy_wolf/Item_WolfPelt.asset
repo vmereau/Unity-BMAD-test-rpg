@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1898d17eff2395b4087a0dd2aef52a28, type: 3}
+  m_Name: Item_WolfPelt
+  m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
+  itemId: 6d7e7eb1a82b468f91971e995e3070f1
+  itemName: Wolf Pelt
+  description: A grey-brown wolf hide, rolled and tied. Traders pay well for a clean one.
+  icon: {fileID: 21300000, guid: e0951feb04a5c154e88c7e06ed5ee351, type: 3}
+  maxStacks: 10
+  worldItemPrefab: {fileID: 3126010309855747499, guid: 09fd090de38ea9140b100b8c44e8d72d, type: 3}
+  buyValue: 40
+  sellValue: 10
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 1
