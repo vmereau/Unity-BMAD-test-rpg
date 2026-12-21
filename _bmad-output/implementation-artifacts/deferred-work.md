@@ -2971,3 +2971,20 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   corner place that then refuses leaves it so. Documented in `Prefabs/World/GangCorner/CLAUDE.md`, not guarded.
 - **No test runs `GangCornerBuilder.CanPlace`** against a boss house that still has `Rail_Cellar_*`; only the prefab's
   lack of them is tested.
+
+## spec-boss-porch-rails (2026-12-21)
+
+- **A way over the inner palisade, accepted by the user.** The boss porch's `Rail_South` (top y 5.05) stands 0.6 m from
+  the inner palisade (`inner-fence-east` panels 142–144, top 6.0–6.06): a jump (1.27) plus the step offset (0.3) clears
+  it. The 2 m screen that stopped it was removed on request. If it matters later, raise those panels (visible), never an
+  invisible collider.
+  From the palisade's top (flat panel colliders at 6.0) a further jump reaches about 7.6: the porch roof (6.66–6.95,
+  0.4 m away), the house's south eave (≈ 6.95) and `PalisadeGap_West` (7.1), so the boss's roof too. Same fix.
+- **Doubled rail posts at the porch's corners** (`Rail_South`/`Rail_West`, `Rail_West`/`Rail_Strip`,
+  `Rail_Strip`/`Rail_Steps`, 2–8 cm apart): looks only; give `rail()` a way to skip an end post if it shows.
+- **The landing's cask and bench give a hop over `Rail_Strip`** onto the porch, past the doorman. Accepted: the porch is
+  restricted, so trespass still fires. Move the cask and bench if the doorman must be the only way in.
+- **The script's shared random stream shifted** with the porch's new rails: the stand's deck, the box's roof and
+  furniture, the drying shed's herbs, the garden fence and the firewood were drawn from other random draws (same
+  pieces and places; their triangle counts moved by up to 96, so some boards, logs or sprigs differ). Colliders and
+  anchors are unchanged. Not checked by eye.

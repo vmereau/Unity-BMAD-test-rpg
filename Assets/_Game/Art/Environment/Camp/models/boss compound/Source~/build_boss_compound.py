@@ -65,10 +65,6 @@ CHIMNEY_TOP = 9.0
 PORCH = (41.95, 46.0, 9.8, 14.6)               # its west edge on the den's back wall (build_gang_corner.py WALL_A's west face)
 PORCH_STRIP = (41.95, 44.57, 14.6, 15.2)       # west of the gate, out to the landing: hides the den wall's north end
 PORCH_SKIRT_FOOT = 3.3                         # the skirt's boards end in the den wall's top (y 3.35)
-STRIP_SCREEN = (1.9, 0.5)                      # the strip's north screen: height over its deck (the landing's casks, top
-                                               # 4.14, and bench give a jump (1.27) plus the step offset (0.3) to 5.71, under
-                                               # its top) and how far it runs on west of the strip, over the den's roof, so no
-                                               # jump goes round its end onto the porch's west rail
 PORCH_ROOF = (6.57, 6.87)                      # the roof boards' underside at the west edge (no lower: rail tops are 5.05) and at the house
 GATE_POSTS = (44.48, 45.92)
 GATE_LINTEL = 6.15
@@ -627,7 +623,7 @@ class Compound(Fishery):
                      "opening": [DOOR_WEST[0], DOOR_WEST[1], DOOR_H]}
         self.end()
 
-    # -- the porch, its roof and screen, the gate and its steps ------------------------------------
+    # -- the porch, its roof, skirts and rails, the gate and its steps ------------------------------------
     def porch(self):
         x0, x1, z0, z1 = PORCH
         sx0, sx1, sz0, sz1 = PORCH_STRIP
@@ -635,7 +631,6 @@ class Compound(Fishery):
         if abs(sx0 - x0) > 1e-6 or abs(sz0 - z1) > 1e-6 or abs(sz1 - LANDING[2]) > 1e-6 or abs(sx1 - (gx0 + 0.09)) > 1e-6:
             raise RuntimeError("the porch's strip must run from its west edge to the gate post's east face, from its north edge to the landing")
         lo_y, hi_y = PORCH_ROOF
-        slope = (hi_y - lo_y) / (x1 - x0)
         self.piece("Porch", x0, z1, base=FLOOR)
         frame, walls, roof, doors, iron = (self.m(n) for n in ("Frame", "Walls", "Roof", "Doors", "Iron"))
         # the deck: its west posts stand in the den's back wall, the middle ones on the cellar passage's walls or the bank
@@ -646,22 +641,20 @@ class Compound(Fishery):
             frame.box((x0 + 0.02, FLOOR - 0.3, z - 0.07), (x0 + 0.16, lo_y - 0.02, z + 0.07), 1, FRAME)
         frame.box((x0 + 0.02, lo_y - 0.12, z0), (x0 + 0.16, lo_y, z1 - 0.03), 2, FRAME)
         self.lean_roof_x(roof, x0 - 0.05, x1 - 0.02, lo_y, hi_y, z0, z1 - 0.2, "Porch_Roof")
-        # the screen on the south side (toward the palisade), from the ground up to the roof
-        self.boards(walls, True, x0, x1, z0 + 0.03, lambda x: lo_y - 0.02 + (x - x0) * slope, lambda x: self.g.at(x, z0) - 0.15)
+        # the skirts close the space under the deck; over it the porch is open behind pole rails (the user's change of
+        # 2026-12-21: no screens over the deck). South (toward the palisade): from the ground up to the deck
+        self.boards(walls, True, x0, x1, z0 + 0.03, FLOOR - 0.06, lambda x: self.g.at(x, z0) - 0.15)
         low = min(self.g.at(x0 + (x1 - x0) * t / 8.0, z0) for t in range(9)) - 0.15   # the boards reach the ground: so does the box
-        self.solid("Screen_South", (x0, low, z0 - 0.05), (x1, hi_y - 0.02, z0 + 0.12))
-        # the skirt: on the west down into the den wall's top (the cellar's passage runs under the deck), on the strip's
-        # north face down to the landing's deck
+        self.solid("Skirt_South", (x0, low, z0 - 0.05), (x1, FLOOR, z0 + 0.12))
+        # west: down into the den wall's top (the cellar's passage runs under the deck)
         self.boards(walls, False, z0, sz1, x0 + 0.03, FLOOR - 0.06, PORCH_SKIRT_FOOT)
         self.solid("Skirt_West", (x0, PORCH_SKIRT_FOOT, z0), (x0 + 0.1, FLOOR, sz1))
-        # the strip's north side: one plank screen from the landing's deck to well over a jump from its cask and bench
-        top, west = FLOOR + STRIP_SCREEN[0], sx0 - STRIP_SCREEN[1]
-        self.boards(walls, True, west, sx1, sz1 - 0.03, top, LANDING_Y - 0.02)
-        self.solid("Screen_North", (west, LANDING_Y, sz1 - 0.1), (sx1, top, sz1))
-        frame.box((west, top - 0.12, sz1 - 0.12), (sx1, top, sz1 - 0.04), 0, FRAME)   # its top rail
-        for x in (west + 0.06, sx0 + 0.04, (sx0 + sx1) * 0.5, sx1 - 0.12):
-            frame.box((x - 0.05, FLOOR - 0.3, sz1 - 0.14), (x + 0.05, top, sz1 - 0.04), 1, FRAME)
+        # the strip's north face: down to the landing's deck
+        self.boards(walls, True, sx0, sx1, sz1 - 0.03, FLOOR - 0.06, LANDING_Y - 0.02)
+        self.solid("Skirt_North", (sx0, LANDING_Y, sz1 - 0.1), (sx1, FLOOR, sz1))
         self.rail("Rail_West", (x0 + 0.08, z0 + 0.1), (x0 + 0.08, sz1 - 0.16), FLOOR)
+        self.rail("Rail_South", (x0 + 0.08, z0 + 0.08), (x1 - 0.06, z0 + 0.08), FLOOR)
+        self.rail("Rail_Strip", (x0 + 0.08, sz1 - 0.08), (sx1 - 0.07, sz1 - 0.08), FLOOR)
         self.rail("Rail_Steps", (sx1 - 0.07, z1 + 0.12), (sx1 - 0.07, sz1 - 0.14), FLOOR)   # beside the gate's steps, north of its post
         # the gate: two posts and a lintel on the porch's north edge, the leaf standing open against the house wall
         for i, x in enumerate((gx0, gx1)):
@@ -686,7 +679,7 @@ class Compound(Fishery):
         props = self.m("Props")
         posts = [(x, z) for x in (x0 + 0.12, 42.0, 44.0, x1 - 0.12) for z in (z0 + 0.12, z1 - 0.12)]
         self.platform("Landing_Walk", x0, x1, z0, z1, LANDING_Y, False, posts)
-        self.rail("Rail_South_W", (x0 + 0.06, z0 + 0.06), (PORCH_STRIP[0] - STRIP_SCREEN[1], z0 + 0.06), LANDING_Y)   # east of it, the porch strip's screen
+        self.rail("Rail_South_W", (x0 + 0.06, z0 + 0.06), (PORCH_STRIP[0], z0 + 0.06), LANDING_Y)   # east of it, the porch strip's skirt and rail
         self.rail("Rail_West", (x0 + 0.06, z0 + 0.06), (x0 + 0.06, z1 - 0.06), LANDING_Y)
         self.rail("Rail_North", (STAIR[1] + 0.06, z1 - 0.06), (STAND_BACK[0], z1 - 0.06), LANDING_Y)
         self.rail("Rail_East", (x1 - 0.06, z0 + 0.06), (x1 - 0.06, z1 - 0.06), LANDING_Y)

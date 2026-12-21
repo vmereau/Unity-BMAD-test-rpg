@@ -82,7 +82,7 @@ placeholder, by colour:
 
 | Placeholder | Stands for |
 |-------------|-----------|
-| Flat mid-brown walls | Plank walls: the house, its gables, the porch's screen, the drying shed's end |
+| Flat mid-brown walls | Plank walls: the house, its gables, the porch's skirts, the drying shed's end |
 | Flat grey-brown slabs | Roofs: the house, the porch, the box, the drying shed |
 | Grey boxes | Rubble: the house's sill course, the hearth and its chimney |
 | Light orange-brown boxes, slabs and poles | Carpentry: decks, stairs and their rails, posts, braces, the gate's posts, lintel and leaf, the house's door leaf, tables, benches, chairs, the bed frame, shelves, drying poles, the garden's bed frames, bench and fence |
@@ -223,7 +223,7 @@ Measured on the site on 2026-12-03 and on the massing used for the captures (wor
 | Doors (1.0 × 2.1 m) | West gable z 11.7..12.7 (from the porch; the only one with a door leaf: the project's door, so it can be locked later); north wall x 49.8..50.8 (to the box); east gable z 12.9..13.8 (count room to the drying shed) |
 | Windows (0.8 × 0.6 m, sill 1.2 m) | North wall x 47.2..48 (hall) and x 52..52.8 (count room) |
 | Inside | Hall: table 1.8 × 0.8 m at (48.5, 11.1) with two benches; surgeon's chair at (47.6, 13.8) under the window with a stand east of it; two jar shelves on the south wall x 46.5..47.9. Count room: bed 2 × 1 m along the south wall, strongbox at (53.45, 11.6), a small table, a crate |
-| Porch | x 44.4..46, z 9.8..14.6 at y 4.05 on posts (ground 2.9–3.6), board roof sloping west from y 6.4, a plank screen 2 m high on its south side, a pole rail on its west edge. Entered from the north only. **Widened on 2026-12-21** (below) |
+| Porch | x 41.95..46 (as built; 44.4..46 in the first brief), z 9.8..14.6 at y 4.05 on posts (ground 2.9–3.6), board roof sloping west from y 6.4, pole rails on its south and west edges, plank skirts under the deck. Entered from the north only. **Widened and opened on 2026-12-21** (below) |
 | Gate | In the porch's north end, on z 14.6: posts at x 44.46 and x 45.94, lintel underside y 6.15 (2.1 m clear), 1.4 m wide, leaf open inward along the west rail; lantern on the west post at y 5.45. Four risers of 0.19 m from the landing (z 14.6..15.5) |
 | Landing | Deck x 40..46, z 15.2..18 at y 3.3 on posts (ground 0.6 at x 40, 3.6 at x 46); rails on its south and west sides and on the east side toward the pit; open to the stand on the north (x 44.2..45.8 level, x 42.4..44.2 up two risers to the back tier). Doorman's bench at (43.3, 15.5), cask at (42.2, 15.6); a stand spot for a future doorman at about (44.6, 16.0) facing north-west |
 | The stair | One, 1.6 m wide, x 40..41.6, from the square at about z 22.2 north of the landing up to its north-west corner at z 18: 14 risers of 0.2 m, pole rails on both sides |
@@ -237,10 +237,11 @@ Measured on the site on 2026-12-03 and on the massing used for the captures (wor
 Constraints:
 
 - **No way over the inner palisade.** West of x 48 its top is only 2–3 m above the porch floor. Nothing a player
-  can stand on may come within reach of it: the porch has a 2 m screen on its south side, the house's eaves stay
+  can stand on may come within reach of it (except the porch's south rail, accepted by the user on 2026-12-21, below), the house's eaves stay
   out of reach from every deck and rail (the box's roof covers the house's north eave), no prop stands against the
-  south wall. Prove it with a jump test in Play (run and jump from every rail, roof edge and bed toward z 9); if a
-  spot fails, close it with something the player can see: no invisible walls in the game.
+  south wall. Prove it with a jump test in Play (run and jump from every rail but the porch's south one, roof edge and
+  bed toward z 9); if a spot fails, close it with something the player can see: no invisible walls in the game. The
+  house's south eave (y ≈ 7) stays out of reach from the porch's south rail (top 5.05, jump reach about 6.6).
 - **Nothing stands on the pit floor** (y −0.8, x 47..58.5, z 17.5..30.5): the box hangs on braces, the stand's
   posts stop on the bank. `Area1_Blockout/FightPit` (rocks, gap posts) is not touched.
 - **The rim rocks decide the box's height**: its deck stays at y 4.65 and its underside clears y 4.5.
@@ -310,10 +311,14 @@ versions stand, read without the plants under the landing (B1) and without anyth
   opening or its three rails; the gang corner's cellar is reached from the smoke den only.
 - **The porch is widened** west to x 41.95, onto the den's back wall, with a strip x 41.95..44.57, z 14.6..15.2 out to
   the landing, so its deck and roof hide the rubble of the den wall and of the cellar passage's cap. A rail on the west
-  edge and beside the gate's steps; on the strip's north side a plank screen 1.9 m over the deck, running on 0.5 m west over
-  the den's roof (the landing's casks and bench would otherwise give a jump over a rail, past the gate); the skirt ends in the den wall's top; the roof falls from 6.87 at the
-  house to 6.57 at the west edge; the landing's south rail ends at the screen (x 41.45). The restricted area has one more box
-  over the strip.
+  edge and beside the gate's steps; the skirt ends in the den wall's top; the roof falls from 6.87 at the
+  house to 6.57 at the west edge. The restricted area has one more box over the strip.
+- **The porch is open over its deck** (`spec-boss-porch-rails`): the plank screens on the south side (ground to roof)
+  and on the strip's north side (1.9 m over the deck) are cut at the deck. Their boards stay under it (`Skirt_South`
+  down to the ground, `Skirt_North` down to the landing's deck), and pole rails 1 m high stand over it (`Rail_South`,
+  `Rail_Strip`). The landing's south rail runs on to the strip (x 41.95). The user accepted two jumps that the screens
+  used to stop: from the south rail onto the inner palisade (top 6.0, 0.6 m away), and from the landing's cask and
+  bench over the strip's rail onto the porch, past the doorman (the porch stays restricted).
 
 ### Changed by the user on 2026-12-17
 

@@ -245,7 +245,7 @@ namespace Tests.EditMode
             Assert.LessOrEqual(porch[0], 41.95f + 0.01f, "the porch reaches the den wall's west face");
             Transform piece = Piece("Porch");
             for (float x = porch[0] + 0.25f; x < 44.45f; x += 0.3f)   // clear of the west rail, up to the steps' rail
-                for (float z = porch[2] + 0.15f; z < landing[2] - 0.2f; z += 0.3f)   // short of the north screen
+                for (float z = porch[2] + 0.15f; z < landing[2] - 0.2f; z += 0.3f)   // short of the strip's rail
                 {
                     float? top = null;
                     foreach (RaycastHit hit in Physics.RaycastAll(At(x, floor + 0.5f, z), Vector3.down, 1f))
@@ -255,7 +255,9 @@ namespace Tests.EditMode
                 }
             foreach ((string rail, Vector3 from, Vector3 to) in new[]
                      {
-                         ("Rail_West", At(porch[0] + 0.6f, floor + 0.6f, 12.2f), Vector3.left), ("Screen_North", At(43f, floor + 1.7f, landing[2] - 0.5f), Vector3.forward),
+                         ("Rail_West", At(porch[0] + 0.6f, floor + 0.6f, 12.2f), Vector3.left), ("Rail_Strip", At(43f, floor + 0.6f, landing[2] - 0.5f), Vector3.forward),
+                         ("Rail_South", At(44f, floor + 0.6f, porch[2] + 0.6f), Vector3.back),
+                         ("Skirt_South", At(44f, floor - 0.4f, porch[2] + 0.6f), Vector3.back), ("Skirt_North", At(43f, floor - 0.35f, landing[2] - 0.5f), Vector3.forward),
                          ("Rail_Steps", At(44.1f, floor + 0.6f, landing[2] - 0.3f), Vector3.right),
                      })
             {
@@ -264,6 +266,14 @@ namespace Tests.EditMode
                     found |= !hit.collider.isTrigger && hit.transform.IsChildOf(piece) && hit.collider.name == rail;
                 Assert.IsTrue(found, $"no '{rail}' on the porch's edge");
             }
+            // the user's change of 2026-12-21: over the rails the porch is open on the south and on the strip's north side
+            for (float x = porch[0] - 0.4f; x < porch[1] - 0.3f; x += 0.4f)   // from over the den's roof, where the old screen ran on
+                foreach ((string side, Vector3 from, Vector3 to) in new[]
+                         {
+                             ("south", At(x, floor + 1.5f, porch[2] + 0.6f), Vector3.back), ("strip's north", At(x, floor + 1.5f, landing[2] - 0.5f), Vector3.forward),
+                         })
+                    foreach (RaycastHit hit in Physics.RaycastAll(from, to, 1.5f))
+                        Assert.IsFalse(!hit.collider.isTrigger && hit.transform.IsChildOf(piece), $"'{hit.collider.name}' closes the porch's {side} side over its rail at x {x:F2}");
         }
 
         [Test]
