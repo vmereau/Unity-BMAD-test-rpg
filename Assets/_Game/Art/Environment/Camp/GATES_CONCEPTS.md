@@ -327,6 +327,10 @@ top-downs T1–T5). Pipeline, pieces and how to move them: `Prefabs/World/CampGa
   - `build_dock_gate.py` stays unchanged: the new script borrows its helpers through `runpy` instead of the spec's
     `GateSpec` library change.
   - `Spot_ArrivalGuard_Right` moved 0.35 m to (−34.57, 37.13), clear of the north crib (the user's word).
+- **Arrival towers rebuilt the same day** (`spec-climbable-ladders-arrival-towers`, the user's request): hollow, 3.4 m wide
+  (was 2.5), decks at 8.2 m (was 6.0, below the palisade tips), a doorway and a ladder each, the ground under them levelled,
+  the palisade cut at their walls, the notice post flat against the south tower. The A1 captures show the first towers.
+  `Spot_ArrivalGuard_Right` is now (−34.29, 36.44). 27,642 triangles for the six.
 - **Ground** (`camp-ground.json`): six trodden zones with edge 2 (arrival [−43.4, 31.3]..[−33.4, 41.3], compound
   [−45, 53]..[−37, 61], fort [−10.9, −55]..[−2.9, −47], fields [−18.37, −52.57]..[−10.37, −44.57], quarry
   [52.67, −9.75]..[60.67, −1.75], wood [−54.8, 1.6]..[−46.8, 9.6]); a worn line `<gate>-gate-way` through each

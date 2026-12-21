@@ -43,22 +43,34 @@ CHALK = PALE                          # the pale shingle tint: chalk tallies
 NAME = "CampGates"
 GROUND_FILE = "camp_gates_ground.json"
 
-# How each part meets the NavMesh bake: thin iron, rope, straw and cloth are left out; everything else is Not Walkable
-# (posts, leaves, props: none of it is walked on; the towers' platforms are out of reach).
-IGNORED = ("Iron", "Rope", "Straw", "Banner")
+# How each part meets the NavMesh bake: the arrival towers' floors, decks and gangway are walked on; thin iron, rope,
+# straw, cloth, a ladder and whatever stands right under a walked deck are left out (Not Walkable timber there would
+# cut the deck above it); everything else is Not Walkable (posts, leaves, props).
+WALKED = ("Floor", "Deck")
+IGNORED = ("Iron", "Rope", "Straw", "Banner", "Ladder", "Under")
 
 # --- Arrival gate (Camp Edge: CampEdge/ArrivalGate; +x into the camp) ------------------------------------------
-ARR_TOWER_Z = 3.965                  # tower axes either side of the road (the palisade's two line ends)
-ARR_TOWER = 1.25                     # half side of a crib (2.5 m square)
+ARR_TOWER_Z = 4.415                  # tower axes either side of the road, a little past the palisade's two line ends
+ARR_TOWER = 1.7                      # half side of a crib (3.4 m square, 2.8 m clear inside)
 ARR_LOG_R = 0.15                     # crib logs; their ends project past the corners
 ARR_PROJECT = 0.16
-ARR_FLOOR = 6.0                      # platforms' and gangway's deck top above the origin's ground
+ARR_FLOOR = 8.2                      # platforms' and gangway's deck top above the origin's ground
+ARR_OVER = 0.2                       # deck's overhang over the crib
 ARR_BREAST = 1.15                    # breastwork of pointed logs above the deck
-ARR_ROOF_EAVE, ARR_ROOF_RISE = 2.2, 1.15
-ARR_ROOF_R = 1.62                    # roof's half side at the eave
+ARR_ROOF_EAVE, ARR_ROOF_RISE = 2.2, 1.45
+ARR_ROOF_R = 2.15                    # roof's half side at the eave
 ARR_GANG_W = 1.5                     # gangway's deck width
+ARR_DOOR = (0.65, 2.25)              # half width and height of the doorway in the camp (+x) face
+# The ladder: its rungs stand across x = ARR_LADDER_X, climbed from the doorway's side. Rungs fall where the climb clips
+# put hands and feet (Editor/Characters/ClimbClipBuilder: 0.49 m a cycle, two rungs), so a tower's floor must lie a
+# whole number of rungs under the deck.
+ARR_LADDER_X = -0.2
+ARR_RUNG_FIRST, ARR_RUNG = 0.2, 0.245
+ARR_LADDER_HALF = 0.3                # stringers either side of the rungs
+ARR_LADDER_OVER = 1.05               # stringers above the deck
+ARR_HATCH = (0.8, 0.5)               # the hatch: its far edge's x, its half width
 ARR_LEAF = (2.6, 3.0)                # width, height: hung at the towers' road face, folded back flat against their inner faces
-ARR_NOTICE = (2.3, -4.75)            # notice post at the south tower's camp face
+ARR_NOTICE = (2.02, -3.08)           # notice post, flat against the south tower between its doorway and the road
 
 # --- Compound gate (Sites: CompoundGate; +x into the compound) -------------------------------------------------
 CMP_WIDTH = 5.0
@@ -155,7 +167,7 @@ class Piece:
         a = math.radians(yaw)
         self.ca, self.sa = math.cos(a), math.sin(a)
         self.meshes = _Meshes(gate.rng)
-        self.colliders, self.not_walkable, self.lights, self.lanterns = [], [], [], []
+        self.colliders, self.not_walkable, self.lights, self.lanterns, self.ladders = [], [], [], [], []
 
     def to_gate(self, lx, lz):
         return self.x + lx * self.ca + lz * self.sa, self.z - lx * self.sa + lz * self.ca
@@ -191,16 +203,27 @@ class Piece:
     def lantern(self, name, p, out):
         self.lanterns.append({"name": name, "position": [round(c, 3) for c in p], "out": [round(c, 3) for c in out]})
 
+    def keep_out(self, name, centre, size):
+        """A Not Walkable volume alone."""
+        self.not_walkable.append({"name": name, "centre": [round(c, 4) for c in centre], "size": [round(c, 4) for c in size],
+                                  "euler": [0.0, 0.0, 0.0]})
+
+    def ladder(self, name, foot, yaw, height, half):
+        """A climbable ladder (Game.World.Ladder): `foot` the middle of the rungs at floor level, `yaw` the way a
+        climber faces, `height` up to the deck, `half` the stringers' distance from the middle."""
+        self.ladders.append({"name": name, "position": [round(c, 4) for c in foot], "yaw": round(yaw, 3),
+                             "height": round(height, 4), "half": round(half, 4)})
+
     def entry(self, gate_name):
         meshes = []
         for part, mesh in self.meshes.items():
             if not mesh.faces:
                 continue
             meshes.append({"object": "%s_%s_%s" % (gate_name, self.name, part), "part": part,
-                           "nav": "ignore" if part in IGNORED else "notWalkable"})
+                           "nav": "walk" if part in WALKED else "ignore" if part in IGNORED else "notWalkable"})
         return {"name": self.name, "position": [round(self.x, 4), round(self.y, 4), round(self.z, 4)], "yaw": round(self.yaw, 3),
                 "meshes": meshes, "walk": [], "colliders": self.colliders, "notWalkable": self.not_walkable,
-                "lanterns": self.lanterns, "lights": self.lights, "goods": []}
+                "lanterns": self.lanterns, "lights": self.lights, "ladders": self.ladders, "goods": []}
 
 
 # --------------------------------------------------------------------------------------------- shapes
@@ -373,91 +396,259 @@ class Gate:
                 "groundY": self.entry["groundY"], "pieces": [p.entry(self.name) for p in self.pieces]}
 
 
+def crib_wall(p, axis, at, half, y0, y1, first, openings, rng, split):
+    """One wall of a log crib: every other course of logs, running along `axis` ("x" / "z") at `at` on the other one,
+    cut round the openings (from, to, low, high). Courses over `split` go to the part left out of the bake: they lie
+    right under the deck."""
+    y, course = y0, 0
+    while y < y1:
+        if course % 2 == first:
+            spans = [(-half - rng.uniform(0, 0.06), half + rng.uniform(0, 0.06))]
+            for lo, hi, low, high in openings:
+                if y + ARR_LOG_R * 0.6 <= low or y - ARR_LOG_R * 0.6 >= high:
+                    continue
+                spans = [piece for a, b in spans for piece in ((a, min(b, lo)), (max(a, hi), b)) if piece[1] - piece[0] > 0.02]
+            m = p.meshes["Crib" if y < split else "Under"]
+            for a, b in spans:
+                y2 = y + rng.uniform(-0.01, 0.01)
+                ends = ((a, y, at), (b, y2, at)) if axis == "x" else ((at, y, a), (at, y2, b))
+                m.log(ends[0], ends[1], ARR_LOG_R * rng.uniform(0.94, 1.04), LOG, sides=7, rings=2, wobble=0.01)
+        y += ARR_LOG_R
+        course += 1
+
+
+def frame(m, axis, at, lo, hi, low, high, depth=0.17, t=0.1, sill=True):
+    """Timbers round an opening in a crib wall, covering the cut logs' ends."""
+    def bar(a0, a1, y0, y1, grain):
+        if axis == "x":
+            m.box((a0, y0, at - depth), (a1, y1, at + depth), 0 if grain else 1, WOOD)
+        else:
+            m.box((at - depth, y0, a0), (at + depth, y1, a1), 2 if grain else 1, WOOD)
+    bar(lo - t, lo, low - (t if sill else 0.0), high + t, False)
+    bar(hi, hi + t, low - (t if sill else 0.0), high + t, False)
+    bar(lo - t - 0.08, hi + t + 0.08, high, high + t * 1.4, True)
+    if sill:
+        bar(lo, hi, low - t, low, True)
+
+
+def pierced_box(p, name, axis, at, thick, half, bottom, top, holes):
+    """Solid wall across `axis` at `at`, open where its loopholes (lo, hi, low, high) are seen to be open."""
+    def part(tag, lo, hi, low, high):
+        a, b, y = (lo + hi) * 0.5, hi - lo, (low + high) * 0.5
+        centre, size = ((at, y, a), (thick, high - low, b)) if axis == "z" else ((a, y, at), (b, high - low, thick))
+        p.box(name + tag, centre, size)
+    y = bottom
+    for k, (lo, hi, low, high) in enumerate(sorted(holes, key=lambda h: h[2])):
+        part("_%d" % k, -half, half, y, low)
+        part("_%d_L" % k, -half, lo, low, high)
+        part("_%d_R" % k, hi, half, low, high)
+        y = high
+    part("", -half, half, y, top)
+
+
+def tower(g, name, side):
+    """One log tower: a hollow crib with a doorway to the camp, a plank floor, a ladder through a hatch, the deck."""
+    rng = g.rng
+    p = g.piece(name, 0.0, side * ARR_TOWER_Z)
+    pad = next((e for e in g.entry.get("pads", ()) if e["piece"] == name), None)
+    if pad is None or abs(pad["z"] - side * ARR_TOWER_Z) > 0.01 or abs(pad["half"] - ARR_TOWER) > 0.01:
+        raise RuntimeError("%s: no levelled pad for %s where the tower stands (CampGatesBuilder.TowerPads)" % (GROUND_FILE, name))
+    inside = p.gy(pad["floor"])                                    # the plank floor's top
+    floor = p.gy(ARR_FLOOR)                                        # the deck's top
+    rungs = (floor - inside - ARR_RUNG_FIRST) / ARR_RUNG
+    if abs(rungs - round(rungs)) > 0.02:
+        raise RuntimeError("%s: %.3f m from floor to deck is not a whole number of rungs" % (name, floor - inside))
+    c = ARR_TOWER - ARR_LOG_R
+    clear = c - ARR_LOG_R                                           # inner faces of the logs
+    reach = ARR_TOWER + ARR_PROJECT
+    spots = [(x, z) for x in (-reach, -0.9, 0.0, 0.9, reach) for z in (-reach, -0.9, 0.0, 0.9, reach)]
+    if max(p.g(x, z) for x, z in spots if abs(x) < clear and abs(z) < clear) > inside - 0.03:
+        raise RuntimeError("%s: the ground stands over the tower's floor: run Tools/World/Level Arrival Tower Ground, then the capture" % name)
+    bottom = min(p.g(x, z) for x, z in spots) - 0.3
+
+    # the crib, its doorway to the camp, two loopholes on the road and one on the side away from the gate
+    dw, dh = ARR_DOOR
+    door = (-dw - 0.05, dw + 0.05, inside - 0.05, inside + dh + 0.05)
+    slits = [(-0.24, 0.24, inside + 2.7, inside + 3.15), (-0.24, 0.24, inside + 5.4, inside + 5.85)]
+    outer = (0.0, 0.48, inside + 4.1, inside + 4.55)
+    under = floor - 1.0
+    end = floor - 0.32
+    crib_wall(p, "x", side * c, reach, bottom, end, 0, [outer], rng, under)
+    crib_wall(p, "x", -side * c, reach, bottom, end, 0, [], rng, under)
+    crib_wall(p, "z", -c, reach, bottom, end, 1, slits, rng, under)
+    crib_wall(p, "z", c, reach, bottom, end, 1, [door], rng, under)
+    trim = p.meshes["Trim"]
+    frame(trim, "z", c, -dw, dw, inside - 0.3, inside + dh, depth=0.19, t=0.12, sill=False)
+    for lo, hi, low, high in slits:
+        frame(trim, "z", -c, lo + 0.05, hi - 0.05, low + 0.05, high - 0.05, t=0.08)
+    frame(trim, "x", side * c, outer[0] + 0.05, outer[1] - 0.05, outer[2] + 0.05, outer[3] - 0.05, t=0.08)
+    # solid walls, open at the doorway and the loopholes
+    top = floor - 0.24
+    pierced_box(p, "Wall_Road", "z", -c, 0.3, reach, bottom, top, slits)
+    pierced_box(p, "Wall_Outer", "x", side * c, 0.3, reach, bottom, top, [outer])
+    pierced_box(p, "Wall_Gate", "x", -side * c, 0.3, reach, bottom, top, [])
+    for s, wall in ((-1, "Wall_Camp_S"), (1, "Wall_Camp_N")):
+        p.box(wall, (c, (bottom + top) * 0.5, s * (dw + reach) * 0.5), (0.36, top - bottom, reach - dw))
+    p.box("Wall_Camp_Over", (c, (inside + dh + top) * 0.5, 0.0), (0.36, top - inside - dh, 2.0 * dw))
+
+    # the plank floor, out to the doorway's threshold
+    planks = p.meshes["Floor"]
+    for z0, z1 in planks.rows(-clear, clear, 0.17):
+        x1 = c + 0.2 if z1 > -dw and z0 < dw else clear
+        planks.box((-clear, inside - 0.05, z0 + 0.003), (x1, inside, z1 - 0.003), 0, WOOD)
+    p.box("Floor", (0.0, inside - 0.15, 0.0), (2.0 * clear, 0.3, 2.0 * clear))
+    p.box("Threshold", (c + 0.02, inside - 0.15, 0.0), (0.4, 0.3, 2.0 * dw))
+
+    # the ladder: rungs, two pole stringers carried up through the hatch, a brace to each side wall half way
+    lx, lh = ARR_LADDER_X, ARR_LADDER_HALF
+    lad = p.meshes["Ladder"]
+    for s in (-1, 1):
+        lad.log((lx, inside - 0.02, s * lh), (lx, floor + ARR_LADDER_OVER, s * (lh + rng.uniform(-0.01, 0.01))), 0.04, LOG, sides=7, rings=5, wobble=0.004)
+    for k in range(int(round(rungs))):
+        y = inside + ARR_RUNG_FIRST + ARR_RUNG * k
+        lad.log((lx, y, -lh - 0.06), (lx, y + rng.uniform(-0.004, 0.004), lh + 0.06), 0.02, WOOD, sides=6, rings=2, wobble=0.0)
+    lad.log((lx, floor + 0.85, -lh - 0.05), (lx, floor + 0.85, -lh + 0.02), 0.02, WOOD, sides=5, rings=2, wobble=0.0)
+    brace = p.meshes["Trim"]
+    mid = inside + (floor - inside) * 0.5
+    brace.log((lx - 0.1, mid, -clear), (lx - 0.1, mid + 0.02, clear), 0.055, LOG, sides=6, rings=3, wobble=0.006)
+    ropes = p.meshes["Rope"]
+    for s in (-1, 1):
+        for k in range(3):
+            ropes.box((lx - 0.16, mid - 0.05 + k * 0.04, s * lh - 0.05), (lx + 0.05, mid - 0.025 + k * 0.04, s * lh + 0.05), 0, ROPE)
+    p.ladder("Ladder", (lx, inside, 0.0), -90.0, floor - inside, lh)
+    p.keep_out("BehindLadder", ((lx - clear) * 0.5, inside + 0.6, 0.0), (clear + lx + 0.1, 1.4, 2.0 * clear))
+
+    # behind the ladder: the watch's store
+    m = p.meshes["Props"]
+    crate(m, -0.98, inside, side * 0.92, 0.6, 8.0, rng)
+    crate(m, -1.0, inside + 0.6, side * 0.95, 0.45, -14.0, rng)
+    p.box("Crates", (-0.98, inside + 0.5, side * 0.93), (0.68, 1.05, 0.68))
+    for k in range(4):                                             # spears leaning in the corner
+        z = -side * (0.72 + k * 0.14)
+        a, b = (-0.86 + rng.uniform(-0.06, 0.06), inside, z), (-1.3, inside + 2.0, z + rng.uniform(-0.05, 0.05))
+        m.log(a, b, 0.017, WOOD, sides=5, rings=2, wobble=0.0)
+        tip = [b[i] + (b[i] - a[i]) * 0.1 for i in range(3)]
+        p.meshes["Iron"].log(b, tip, 0.012, IRON, sides=4, rings=2, wobble=0.0)
+    p.strut("Spears", (-0.86, inside + 0.05, -side * 0.93), (-1.27, inside + 1.9, -side * 0.93), 0.12)
+    # a lantern on a bracket out of the outer wall
+    m.box((0.86, inside + 2.45, side * (clear - 0.42)), (0.94, inside + 2.53, side * (clear + 0.02)), 2, WOOD)
+    p.lantern("Lantern", (0.9, inside + 2.44, side * (clear - 0.36)), (0.0, 0.0, -side))
+
+    # the deck: joists and planks over the crib, a little out over its sides, open at the hatch
+    e = ARR_TOWER + ARR_OVER
+    hx, hz = ARR_HATCH
+    top = floor - 0.06
+    deck, below = p.meshes["Deck"], p.meshes["Under"]
+    gang = -side                                                    # the side the gangway lands on
+    for x0, x1 in deck.rows(-e, e, 0.15):
+        ends = [-e - rng.uniform(0, 0.05), e + rng.uniform(0, 0.05)]
+        ends[0 if gang < 0 else 1] = gang * e                       # flush, for the gangway's boards
+        spans = [(ends[0], ends[1])]
+        if x1 > lx + 0.02 and x0 < hx - 0.02:
+            spans = [(ends[0], -hz), (hz, ends[1])]
+        for z0, z1 in spans:
+            deck.box((x0 + 0.003, top, z0), (x1 - 0.003, floor, z1), 2, WOOD)
+    for z in (-c, -hz - 0.07, hz + 0.07, c):
+        below.box((-e + 0.05, top - 0.18, z - 0.07), (e - 0.05, top, z + 0.07), 0, WOOD)
+    for x in (lx - 0.12, hx + 0.07):
+        below.box((x - 0.06, top - 0.18, -hz), (x + 0.06, top, hz), 2, WOOD)
+    y = floor - 0.12
+    p.box("Deck_Road", ((lx - e) * 0.5, y, 0.0), (e + lx, 0.24, 2.0 * e))
+    p.box("Deck_Camp", ((hx + e) * 0.5, y, 0.0), (e - hx, 0.24, 2.0 * e))
+    for s, part in ((-1, "Deck_S"), (1, "Deck_N")):
+        p.box(part, ((lx + hx) * 0.5, y, s * (hz + e) * 0.5), (hx - lx, 0.24, e - hz))
+    # the hatch's rails: two sides and the far end; the ladder's stringers stand in the fourth
+    rail = p.meshes["Rail"]
+    for x, z in ((hx + 0.03, -hz - 0.03), (hx + 0.03, hz + 0.03), (lx, -hz - 0.03), (lx, hz + 0.03)):
+        rail.log((x, floor - 0.1, z), (x, floor + 0.98, z), 0.04, LOG, sides=6, rings=2, wobble=0.0)
+    for yy in (floor + 0.48, floor + 0.92):
+        for s in (-1, 1):
+            rail.log((lx - 0.05, yy, s * (hz + 0.03)), (hx + 0.08, yy, s * (hz + 0.03)), 0.03, LOG, sides=5, rings=2, wobble=0.0)
+        rail.log((hx + 0.03, yy + 0.01, -hz - 0.08), (hx + 0.03, yy + 0.01, hz + 0.08), 0.03, LOG, sides=5, rings=2, wobble=0.0)
+    for s, part in ((-1, "HatchRail_S"), (1, "HatchRail_N")):
+        p.box(part, ((lx + hx) * 0.5, floor + 0.48, s * (hz + 0.03)), (hx - lx + 0.1, 0.98, 0.07))
+        p.box("Stringer_" + part[-1], (lx, floor + ARR_LADDER_OVER * 0.5, s * lh), (0.08, ARR_LADDER_OVER, 0.08))
+    p.box("HatchRail_End", (hx + 0.03, floor + 0.48, 0.0), (0.07, 0.98, 2.0 * hz + 0.1))
+    p.keep_out("Hatch", ((lx + hx) * 0.5, floor + 0.35, 0.0), (hx - lx + 0.1, 1.0, 2.0 * hz + 0.12))
+
+    # breastwork of pointed logs round the deck, open where the gangway lands
+    breast = p.meshes["Breast"]
+    b = e - 0.08
+    r = 0.085
+    count = int(round(2.0 * b / 0.171))
+    for k in range(4):
+        for i in range(count):
+            t = -b + 2.0 * b * (i + 0.5) / count
+            x, z = [(t, -b), (t, b), (-b, t), (b, t)][k]
+            if k == (0 if gang < 0 else 1) and abs(t) < ARR_GANG_W * 0.5 + 0.05:
+                continue
+            pointed_log(breast, x, z, floor - 0.3, floor + ARR_BREAST + rng.uniform(-0.06, 0.08), r * rng.uniform(0.9, 1.05), LOG, rng, sides=5, rings=2)
+        q = b - 0.12
+        for lo, hi in (((-q, q),) if k != (0 if gang < 0 else 1) else ((-q, -ARR_GANG_W * 0.5 - 0.06), (ARR_GANG_W * 0.5 + 0.06, q))):
+            u, w = [((lo, -q), (hi, -q)), ((lo, q), (hi, q)), ((-q, lo), (-q, hi)), ((q, lo), (q, hi))][k]
+            breast.log((u[0], floor + 0.75, u[1]), (w[0], floor + 0.76, w[1]), 0.045, LOG, sides=5, rings=2, wobble=0.004)
+    y, h, t = floor + (ARR_BREAST - 0.3) * 0.5, ARR_BREAST + 0.3, 0.26
+    in_ = b + 0.09 - t * 0.5
+    p.box("Breast_Road", (-in_, y, 0.0), (t, h, 2.0 * b + 0.18))
+    p.box("Breast_Camp", (in_, y, 0.0), (t, h, 2.0 * b + 0.18))
+    p.box("Breast_Outer", (0.0, y, side * in_), (2.0 * b + 0.18, h, t))
+    gap = ARR_GANG_W * 0.5 + 0.02
+    for s, part in ((-1, "Breast_Gate_Road"), (1, "Breast_Gate_Camp")):
+        p.box(part, (s * (gap + b + 0.09) * 0.5, y, gang * in_), (b + 0.09 - gap, h, t))
+
+    # the roof: four corner posts, plates and a shingle hip roof
+    roof = p.meshes["Roof"]
+    q, at = 0.14, ARR_TOWER - 0.05
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            roof.box((sx * at - q * 0.5, floor, sz * at - q * 0.5), (sx * at + q * 0.5, floor + ARR_ROOF_EAVE, sz * at + q * 0.5), 1, WOOD)
+    for s in (-1, 1):
+        roof.box((-ARR_TOWER - 0.15, floor + ARR_ROOF_EAVE - 0.05, s * at - 0.07), (ARR_TOWER + 0.15, floor + ARR_ROOF_EAVE + 0.09, s * at + 0.07), 0, WOOD)
+        roof.box((s * at - 0.07, floor + ARR_ROOF_EAVE - 0.05, -ARR_TOWER - 0.15), (s * at + 0.07, floor + ARR_ROOF_EAVE + 0.09, ARR_TOWER + 0.15), 2, WOOD)
+    hip_roof(roof, 0.0, 0.0, floor + ARR_ROOF_EAVE + 0.09, ARR_ROOF_RISE, ARR_ROOF_R, rng, courses=7)
+    top_y = floor + ARR_ROOF_EAVE + ARR_ROOF_RISE + 0.15
+    y0 = floor + ARR_ROOF_EAVE + 0.1
+    step = (top_y - y0) / 4.0
+    for k in range(4):                                             # steps under the hips, not one box round them
+        w = 2.0 * ARR_ROOF_R * (1.0 - (k + 0.5) / 4.0)
+        p.box("Roof_%d" % k, (0.0, y0 + step * (k + 0.5), 0.0), (w, step, w))
+    # one torch basket on the road side, at the corner by the gangway
+    bx, bz = -b, gang * (b - 0.05)
+    iron = p.meshes["Iron"]
+    iron.log((bx, floor + ARR_BREAST - 0.25, bz), (bx, floor + ARR_BREAST + 0.2, bz), 0.025, IRON, sides=5, rings=2, wobble=0.0)
+    basket(iron, bx, floor + ARR_BREAST + 0.42, bz)
+    p.light("Torch", (bx, floor + ARR_BREAST + 0.55, bz))
+
+
 def arrival(g):
     rng = g.rng
     for name, side in (("Tower_S", -1), ("Tower_N", 1)):
-        p = g.piece(name, 0.0, side * ARR_TOWER_Z)
-        crib, roof = p.meshes["Crib"], p.meshes["Roof"]
-        floor = p.gy(ARR_FLOOR)
-        c = ARR_TOWER - ARR_LOG_R
-        bottom = min(p.g(x, z) for x in (-ARR_TOWER, 0.0, ARR_TOWER) for z in (-ARR_TOWER, 0.0, ARR_TOWER)) - 0.3
-        y, course = bottom, 0
-        reach = ARR_TOWER + ARR_PROJECT
-        while y < floor - 0.32:
-            for s in (-1, 1):
-                if course % 2 == 0:
-                    crib.log((-reach - rng.uniform(0, 0.06), y, s * c), (reach + rng.uniform(0, 0.06), y + rng.uniform(-0.01, 0.01), s * c), ARR_LOG_R * rng.uniform(0.94, 1.04),
-                             LOG, sides=7, rings=2, wobble=0.01)
-                else:
-                    crib.log((s * c, y, -reach - rng.uniform(0, 0.06)), (s * c, y + rng.uniform(-0.01, 0.01), reach + rng.uniform(0, 0.06)), ARR_LOG_R * rng.uniform(0.94, 1.04),
-                             LOG, sides=7, rings=2, wobble=0.01)
-            y += ARR_LOG_R
-            course += 1
-        # the platform: joists and a plank deck over the crib's top, a little out over its sides
-        top = floor - 0.06
-        for x0, x1 in crib.rows(-ARR_TOWER - 0.2, ARR_TOWER + 0.2, 0.15):
-            crib.box((x0 + 0.003, top, -ARR_TOWER - 0.2 - rng.uniform(0, 0.05)), (x1 - 0.003, floor, ARR_TOWER + 0.2 + rng.uniform(0, 0.05)), 2, WOOD)
-        for z in (-c, 0.0, c):
-            crib.box((-ARR_TOWER - 0.15, top - 0.18, z - 0.08), (ARR_TOWER + 0.15, top, z + 0.08), 0, WOOD)
-        # breastwork of pointed logs round the deck, open where the gangway lands
-        e = ARR_TOWER + 0.12
-        r = 0.085
-        for k in range(4):
-            for i in range(16):
-                t = -e + 2.0 * e * (i + 0.5) / 16.0
-                x, z = [(t, -e), (t, e), (-e, t), (e, t)][k]
-                if k == (1 if side < 0 else 0) and abs(t) < ARR_GANG_W * 0.5 + 0.05:
-                    continue                                    # the gangway's landing, on the side facing the other tower
-                pointed_log(crib, x, z, floor - 0.35, floor + ARR_BREAST + rng.uniform(-0.06, 0.08), r * rng.uniform(0.9, 1.05), LOG, rng, sides=5, rings=2)
-        for k in range(4):
-            a, b = [((-e + 0.1, -e + 0.12), (e - 0.1, -e + 0.12)), ((-e + 0.1, e - 0.12), (e - 0.1, e - 0.12)),
-                    ((-e + 0.12, -e + 0.1), (-e + 0.12, e - 0.1)), ((e - 0.12, -e + 0.1), (e - 0.12, e - 0.1))][k]
-            crib.log((a[0], floor + 0.75, a[1]), (b[0], floor + 0.76, b[1]), 0.045, LOG, sides=5, rings=2, wobble=0.004)
-        # the roof: four corner posts, plates and a shingle hip roof
-        q = 0.14
-        for sx in (-1, 1):
-            for sz in (-1, 1):
-                x, z = sx * (ARR_TOWER - 0.05), sz * (ARR_TOWER - 0.05)
-                roof.box((x - q * 0.5, floor, z - q * 0.5), (x + q * 0.5, floor + ARR_ROOF_EAVE, z + q * 0.5), 1, WOOD)
-        for k in range(4):
-            if k < 2:
-                z = (-1 if k == 0 else 1) * (ARR_TOWER - 0.05)
-                roof.box((-ARR_TOWER - 0.15, floor + ARR_ROOF_EAVE - 0.05, z - 0.07), (ARR_TOWER + 0.15, floor + ARR_ROOF_EAVE + 0.09, z + 0.07), 0, WOOD)
-            else:
-                x = (-1 if k == 2 else 1) * (ARR_TOWER - 0.05)
-                roof.box((x - 0.07, floor + ARR_ROOF_EAVE - 0.05, -ARR_TOWER - 0.15), (x + 0.07, floor + ARR_ROOF_EAVE + 0.09, ARR_TOWER + 0.15), 2, WOOD)
-        hip_roof(roof, 0.0, 0.0, floor + ARR_ROOF_EAVE + 0.09, ARR_ROOF_RISE, ARR_ROOF_R, rng)
-        # one torch basket on the road side, at the corner by the gangway
-        bx, bz = -e, -side * (e - 0.05)
-        iron = p.meshes["Iron"]
-        iron.log((bx, floor + ARR_BREAST - 0.25, bz), (bx, floor + ARR_BREAST + 0.2, bz), 0.025, IRON, sides=5, rings=2, wobble=0.0)
-        basket(iron, bx, floor + ARR_BREAST + 0.42, bz)
-        p.light("Torch", (bx, floor + ARR_BREAST + 0.55, bz))
-        top_y = floor + ARR_ROOF_EAVE + ARR_ROOF_RISE + 0.15
-        p.box("Tower", (0.0, (bottom + floor + ARR_BREAST) * 0.5, 0.0), (2.0 * reach, floor + ARR_BREAST - bottom, 2.0 * reach), block=0.3)
-        p.box("Roof", (0.0, (floor + ARR_ROOF_EAVE + top_y) * 0.5, 0.0), (2.0 * ARR_ROOF_R, top_y - floor - ARR_ROOF_EAVE, 2.0 * ARR_ROOF_R))
+        tower(g, name, side)
 
     # the gangway between the platforms, the banner from its road side
     p = g.piece("Gangway", 0.0, 0.0, y=0.0)
     deck = p.meshes["Deck"]
-    span = ARR_TOWER_Z - ARR_TOWER + 0.25
+    span = ARR_TOWER_Z - ARR_TOWER + 0.25                         # beams and rails run on over the cribs
+    edge = ARR_TOWER_Z - ARR_TOWER - ARR_OVER + 0.01              # the boards stop at the towers' decks (a gap would cut the NavMesh)
     hw = ARR_GANG_W * 0.5
     floor = ARR_FLOOR
     for x in (-hw + 0.12, hw - 0.12):
-        deck.box((x - 0.11, floor - 0.32, -span), (x + 0.11, floor - 0.06, span), 2, WOOD)
-    z = -span + 0.25
-    while z < span - 0.25:                                       # planks across, laid along x
+        p.meshes["Under"].box((x - 0.11, floor - 0.32, -span), (x + 0.11, floor - 0.06, span), 2, WOOD)
+    z = -edge
+    while z < edge:                                              # planks across, laid along x
         w = rng.uniform(0.17, MAX_BOARD)
-        deck.box((-hw - rng.uniform(0.0, 0.06), floor - 0.06, z), (hw + rng.uniform(0.0, 0.06), floor, min(z + w - 0.006, span - 0.25)), 0, WOOD)
+        deck.box((-hw - rng.uniform(0.0, 0.06), floor - 0.06, z), (hw + rng.uniform(0.0, 0.06), floor - 0.003, min(z + w - 0.006, edge)), 0, WOOD)
         z += w
+    rails = p.meshes["Rail"]
     for side in (-1, 1):                                         # two-rail balustrade
         x = side * (hw - 0.04)
         zs = [-span + 0.3 + i * (2 * span - 0.6) / 4.0 for i in range(5)]
         for zz in zs:
-            deck.box((x - 0.05, floor, zz - 0.05), (x + 0.05, floor + 1.05, zz + 0.05), 1, WOOD)
+            rails.box((x - 0.05, floor, zz - 0.05), (x + 0.05, floor + 1.05, zz + 0.05), 1, WOOD)
         for y in (floor + 0.5, floor + 1.0):
-            deck.log((x, y, -span + 0.2), (x, y + rng.uniform(-0.02, 0.02), span - 0.2), 0.045, LOG, sides=6, rings=3, wobble=0.006)
-    p.box("Gangway", (0.0, floor - 0.19 + 0.6, 0.0), (ARR_GANG_W + 0.1, 1.42, 2.0 * span))
+            rails.log((x, y, -span + 0.2), (x, y + rng.uniform(-0.02, 0.02), span - 0.2), 0.045, LOG, sides=6, rings=3, wobble=0.006)
+        p.box("Rail_" + ("Road" if side < 0 else "Camp"), (x, floor + 0.52, 0.0), (0.1, 1.1, 2.0 * span - 0.4))
+    p.box("Gangway", (0.0, floor - 0.163, 0.0), (ARR_GANG_W + 0.06, 0.32, 2.0 * edge))
     banner = p.meshes["Banner"]
     _banner(banner, -hw - 0.12, floor - 0.2, 0.0, 0.95, 2.85, rng)
 
