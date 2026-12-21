@@ -505,13 +505,30 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"{fortProblem}: built the graybox fort instead.");
                 BuildFort(features, terrain, stone, timber, NewRoot(root.transform, FORT));
             }
+            // The camp gates are generated prefabs (CampGatesBuilder) in movable pieces, seated only while the layout's point
+            // and yaw are those the model was fitted to; otherwise the graybox gate, where there was one.
             JObject rampGate = features[RAMP_GATE_FEATURE];
-            Transform rampGates = NewRoot(root.transform, RAMP_GATE);
-            Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(rampGate), (float)rampGate["width"], terrain, timber, rampGates, (float)rampGate["yaw"], guardPost: false); // rocks on one side, the road on the other
+            bool fortGateSeated = CampGatesBuilder.CanSeat(features, CampGatesBuilder.FORT_GATE, out CampGatesBuilder.Facts fortGateFacts, out GameObject fortGatePrefab, out string fortGateProblem);
+            Transform rampGates = NewRoot(root.transform, RAMP_GATE, fortGateSeated ? fortGatePrefab : null);
+            if (fortGateSeated) CampGatesBuilder.Seat(rampGates, fortGateFacts);
+            else
+            {
+                GameLog.Error(TAG, $"{fortGateProblem}: built the graybox fort gate instead.");
+                Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(rampGate), (float)rampGate["width"], terrain, timber, rampGates, (float)rampGate["yaw"], guardPost: false); // rocks on one side, the road on the other
+            }
             JObject fieldsGate = features[FIELDS_GATE_FEATURE];
-            var fields = new GameObject(FIELDS_GATE).transform;
-            fields.SetParent(rampGates, false);
-            Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(fieldsGate), (float)fieldsGate["width"], terrain, timber, fields, (float)fieldsGate["yaw"], guardPost: false, leaves: false); // an open way to the farm
+            bool fieldsGateSeated = CampGatesBuilder.CanSeat(features, CampGatesBuilder.FIELDS_GATE, out CampGatesBuilder.Facts fieldsGateFacts, out GameObject fieldsGatePrefab, out string fieldsGateProblem);
+            if (fieldsGateSeated) CampGatesBuilder.Instantiate(fieldsGatePrefab, rampGates, FIELDS_GATE, fieldsGateFacts);
+            else
+            {
+                GameLog.Error(TAG, $"{fieldsGateProblem}: built the graybox fields gate instead.");
+                var fields = new GameObject(FIELDS_GATE).transform;
+                fields.SetParent(rampGates, false);
+                Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(fieldsGate), (float)fieldsGate["width"], terrain, timber, fields, (float)fieldsGate["yaw"], guardPost: false, leaves: false); // an open way to the farm
+            }
+            // The quarry and wood gates exist only as generated prefabs.
+            bool quarryGateSeated = SeatCampGate(features, root.transform, CampGatesBuilder.QUARRY_GATE, out CampGatesBuilder.Facts quarryGateFacts);
+            bool woodGateSeated = SeatCampGate(features, root.transform, CampGatesBuilder.WOOD_GATE, out CampGatesBuilder.Facts woodGateFacts);
             if (docks != null) ClearDockParts(docks);
             if (!fisherySeated) BuildDocks(deck, timber, docks);
             else if (docks != null)
@@ -570,7 +587,18 @@ namespace Game.Editor.World
             // The guard post root is the generated prefab (GuardPostBuilder), whose sentry shelter replaces the compound
             // gate's lean-to. Without the prefab, or with a layout that moved the post, the graybox post and lean-to.
             bool postSeated = GuardPostBuilder.CanSeat(Area1BlockoutBuilder.Position(guardPost), (float)guardPost["yaw"], out GuardPostBuilder.PostFacts postFacts, out string postProblem);
-            Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(compoundGate), (float)compoundGate["width"], terrain, timber, NewRoot(root.transform, COMPOUND_GATE), guardPost: !postSeated);
+            bool compoundGateSeated = CampGatesBuilder.CanSeat(features, CampGatesBuilder.COMPOUND_GATE, out CampGatesBuilder.Facts compoundGateFacts, out GameObject compoundGatePrefab, out string compoundGateProblem);
+            if (compoundGateSeated)
+            {
+                Transform compound = NewRoot(root.transform, COMPOUND_GATE, compoundGatePrefab);
+                CampGatesBuilder.Seat(compound, compoundGateFacts);
+                if (!postSeated) Area1CampInterior.BuildCompoundGateLeanTo(Area1BlockoutBuilder.Position(compoundGate), (float)compoundGate["width"], terrain, timber, compound);
+            }
+            else
+            {
+                GameLog.Error(TAG, $"{compoundGateProblem}: built the graybox compound gate instead.");
+                Area1CampInterior.BuildGate(Area1BlockoutBuilder.Position(compoundGate), (float)compoundGate["width"], terrain, timber, NewRoot(root.transform, COMPOUND_GATE), guardPost: !postSeated);
+            }
             if (fisherySeated)
                 FisheryBuilder.Seat(NewRoot(root.transform, STAGING_YARD, AssetDatabase.LoadAssetAtPath<GameObject>(FisheryBuilder.PREFAB_PATH)), fisheryFacts);
             else
@@ -697,10 +725,29 @@ namespace Game.Editor.World
             if (fisherySeated) FisheryBuilder.Seat(root.transform.Find(STAGING_YARD), fisheryFacts);
             if (yardSeated) StoneworksBuilder.Seat(root.transform.Find(WORKSHOP_YARD), yardFacts);
             if (fortSeated) FortWallsBuilder.Seat(root.transform.Find(FORT), fortFacts);
+            if (fortGateSeated) CampGatesBuilder.Seat(root.transform.Find(RAMP_GATE), fortGateFacts);
+            if (fieldsGateSeated) CampGatesBuilder.Seat(root.transform.Find(RAMP_GATE + "/" + FIELDS_GATE), fieldsGateFacts);
+            if (compoundGateSeated) CampGatesBuilder.Seat(root.transform.Find(COMPOUND_GATE), compoundGateFacts);
+            if (quarryGateSeated) CampGatesBuilder.Seat(root.transform.Find(CampGatesBuilder.QUARRY_GATE), quarryGateFacts);
+            if (woodGateSeated) CampGatesBuilder.Seat(root.transform.Find(CampGatesBuilder.WOOD_GATE), woodGateFacts);
             if (workerPlots.Count > 0) Area1WorkerSettlement.Build(workerPlots, root.transform.Find(Area1TentCamp.TENT_CAMP), terrain, timber, canvas);
             EditorSceneManager.MarkSceneDirty(root.scene);
             GameLog.Info(TAG, "Done. Rebake the NavMesh.");
             return true;
+        }
+
+        /// <summary>A camp gate that is only ever a generated prefab: its root seated, or no root and an error naming why.</summary>
+        private static bool SeatCampGate(Dictionary<string, JObject> features, Transform root, string gate, out CampGatesBuilder.Facts facts)
+        {
+            if (CampGatesBuilder.CanSeat(features, gate, out facts, out GameObject prefab, out string problem))
+            {
+                CampGatesBuilder.Seat(NewRoot(root, gate, prefab), facts);
+                return true;
+            }
+            Transform old = root.Find(gate);
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            GameLog.Error(TAG, $"{problem}: no {gate} built.");
+            return false;
         }
 
         /// <summary>A fresh root replacing the old one; an instance of <paramref name="prefab"/> when one is given.</summary>

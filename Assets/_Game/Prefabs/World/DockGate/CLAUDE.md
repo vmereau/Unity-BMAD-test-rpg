@@ -63,4 +63,5 @@ remap from `DockGate.fbx`. Sites places it at the layout's `wilderness-gate`, tu
 - The leaves do not move: shutting or guarding the gate is later gameplay.
 - The palisade's panels beside the gate (`dock-fence-upper/Panel_148`, `dock-fence-lower/Panel_149`) keep their own
   closing posts next to the gate's.
-- The other gates (compound, ramp, fields, inner, arrival) are still graybox; the wilderness gate is not.
+- The inner gate is still graybox; the compound, ramp, fields, arrival, quarry and wood gates are generated
+  (`Prefabs/World/CampGates/CLAUDE.md`).

@@ -172,6 +172,8 @@ namespace Game.Editor.World
 
             var hash = PositionHash(edge); // before the edits, which may remove it, and so it still compares two builds
             edits.Apply(root.transform, Area1HandEdits.IsCampEdge);
+            if (CampGatesBuilder.CanSeat(features, CampGatesBuilder.ARRIVAL_GATE, out CampGatesBuilder.Facts arrival, out _, out _))
+                CampGatesBuilder.Seat(edge.Find(CampGatesBuilder.ARRIVAL_GATE), arrival);   // the root's pose is the model's, never a saved edit's
             // From here the root is rebuilt, so the scene is dirty whatever the log pass does.
             EditorSceneManager.MarkSceneDirty(root.scene);
             string wall = DressPalisade(panels, terrain, onlyLine); // after the edits: a panel raised or removed by hand decides its logs
@@ -383,6 +385,14 @@ namespace Game.Editor.World
         /// <summary>Two towers cap the fence ends either side of the road. No leaves or blocker: the pass blocker is the story lock.</summary>
         private static void BuildArrivalGate(Dictionary<string, JObject> features, Terrain terrain, Material timber, Transform edge)
         {
+            // The generated gate (CampGatesBuilder: towers, gangway, leaves, notice post in movable pieces) while the
+            // fence ends are where the model was fitted; otherwise the graybox towers.
+            if (CampGatesBuilder.CanSeat(features, CampGatesBuilder.ARRIVAL_GATE, out CampGatesBuilder.Facts facts, out GameObject prefab, out string problem))
+            {
+                CampGatesBuilder.Instantiate(prefab, edge, CampGatesBuilder.ARRIVAL_GATE, facts);
+                return;
+            }
+            GameLog.Error(TAG, $"{problem}: built the graybox arrival towers instead.");
             var gate = new GameObject("ArrivalGate").transform;
             gate.SetParent(edge, false);
 

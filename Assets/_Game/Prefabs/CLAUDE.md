@@ -27,6 +27,7 @@
 | `World/Warehouse/` | The Area 1 warehouse: generated prefab round a script-built Blender model (own `CLAUDE.md`) |
 | `World/Cookhouse/` | The Area 1 canteen: generated prefab round a script-built Blender model, and its place command (own `CLAUDE.md`) |
 | `World/DockGate/` | The Area 1 dock gate: generated prefab round a script-built Blender model (own `CLAUDE.md`) |
+| `World/CampGates/` | The six other Area 1 camp gates (arrival towers, compound, fort, fields, quarry, wood): generated prefabs in movable pieces from one script-built Blender model (own `CLAUDE.md`) |
 | `World/EastCourt/` | The Area 1 east court of worker huts: generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/GangCorner/` | The Area 1 gang corner under the boss's house (smoke den, the boss's cellar, long room, enforcers' row, market front, gang fire): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |
 | `World/WretchesShelves/` | The Area 1 Wretches' Shelves (deck on the bank, hovels, perch, burrow in a terrain hole): generated prefab in movable pieces round a script-built Blender model (own `CLAUDE.md`) |

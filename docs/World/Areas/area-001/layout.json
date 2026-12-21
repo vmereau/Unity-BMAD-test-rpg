@@ -1975,6 +1975,28 @@
       "note": "The western of the twin ramp gates: an open way (posts and lintel, no leaves) through the palisade onto the plain, where path-farm leads to the farm. Built by Sites under RampGate/FieldsGate. Local +X faces out of the camp. outer-fence Panel_001 and Panel_002 are removed by saved hand edits to open it."
     },
     {
+      "id": "quarry-gate",
+      "kind": "point",
+      "name": "Quarry gate",
+      "x": 56.67,
+      "z": -5.75,
+      "width": 5.3,
+      "yaw": 11.2,
+      "art": [],
+      "note": "The racket's toll gate where the quarry road leaves the camp: two propped posts in the palisade's gap, no lintel, no leaves; the toll bar lies aside inside. Local +X faces out of the camp (east, the quarry road). Built by Sites from the generated CampGates prefab (spec-area-1-camp-gates)."
+    },
+    {
+      "id": "wood-gate",
+      "kind": "point",
+      "name": "Wood gate",
+      "x": -50.8,
+      "z": 5.6,
+      "width": 5.6,
+      "yaw": -9.4,
+      "art": [],
+      "note": "The lumberjacks' gate where the wood road leaves the camp, at the top of a steep track: one sapling leaf standing open against the outside of the palisade. Local +X faces into the camp (east, downhill). Built by Sites from the generated CampGates prefab (spec-area-1-camp-gates)."
+    },
+    {
       "id": "fort-cart-gate",
       "kind": "point",
       "name": "Fort cart gate",

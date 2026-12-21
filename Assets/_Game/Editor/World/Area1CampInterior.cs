@@ -350,6 +350,13 @@ namespace Game.Editor.World
                 Area1RemoteSites.BuildLeanTo("GuardPost", GateOffset(gate, new Vector2(half + 1.7f, -half - 0.4f), yaw), GateOffset(Vector2.zero, Vector2.up, yaw), terrain, timber, root); // long side along the bank
         }
 
+        /// <summary>The graybox guard's lean-to of <see cref="BuildGate"/> alone, beside a generated compound gate while the guard post is not seated.</summary>
+        internal static void BuildCompoundGateLeanTo(Vector2 gate, float width, Terrain terrain, Material timber, Transform root, float yaw = 0f)
+        {
+            float half = width * 0.5f;
+            Area1RemoteSites.BuildLeanTo("GuardPost", GateOffset(gate, new Vector2(half + 1.7f, -half - 0.4f), yaw), GateOffset(Vector2.zero, Vector2.up, yaw), terrain, timber, root);
+        }
+
         internal static Vector2 GateOffset(Vector2 gate, Vector2 local, float yaw)
         {
             Vector3 turned = Quaternion.Euler(0f, yaw, 0f) * new Vector3(local.x, 0f, local.y);

@@ -77,6 +77,10 @@ the clutter total cap rose from 1,050 to 1,130 and the decal cap from 220 to 240
 routes and an ash ring; the clutter caps rose by 11 pieces (to 1,087) and the decal cap from 240 to 248. See
 `GANG_CORNER_CONCEPTS.md` → *As built*.
 
+**Camp gates (2026-12-21):** six trodden 8 × 8 m zones (one per gate), a worn line through each opening, three
+stony spots, 111 clutter pieces (stones, pebbles, rubble, chips, bark) and 14 decals; the clutter caps rose to 1,196
+(total cap 1,200) and the decal cap from 248 to 262. See `GATES_CONCEPTS.md` → *As built*.
+
 ---
 
 ## The place

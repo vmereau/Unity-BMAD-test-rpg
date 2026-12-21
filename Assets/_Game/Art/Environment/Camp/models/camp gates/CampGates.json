@@ -1,0 +1,2001 @@
+{
+ "version": 1,
+ "triangles": {
+  "ArrivalGate_Tower_S_Crib": 3370,
+  "ArrivalGate_Tower_S_Roof": 460,
+  "ArrivalGate_Tower_S_Iron": 348,
+  "ArrivalGate_Tower_N_Crib": 3550,
+  "ArrivalGate_Tower_N_Roof": 460,
+  "ArrivalGate_Tower_N_Iron": 348,
+  "ArrivalGate_Gangway_Deck": 632,
+  "ArrivalGate_Gangway_Banner": 216,
+  "ArrivalGate_Leaf_S_Leaf": 372,
+  "ArrivalGate_Leaf_S_Iron": 24,
+  "ArrivalGate_Leaf_N_Leaf": 372,
+  "ArrivalGate_Leaf_N_Iron": 24,
+  "ArrivalGate_NoticePost_Mesh": 96,
+  "CompoundGate_Gateway_Gateway": 328,
+  "CompoundGate_Gateway_Rope": 480,
+  "CompoundGate_Gateway_Iron": 48,
+  "CompoundGate_Leaf_S_Leaf": 514,
+  "CompoundGate_Leaf_S_Rope": 144,
+  "CompoundGate_Leaf_N_Leaf": 514,
+  "CompoundGate_Leaf_N_Rope": 144,
+  "CompoundGate_Fenders_Mesh": 48,
+  "CompoundGate_DropBar_Mesh": 12,
+  "CompoundGate_Lantern_Iron": 36,
+  "CompoundGate_Crates_Mesh": 324,
+  "FortGate_Gateway_Gateway": 685,
+  "FortGate_Torches_Iron": 280,
+  "FortGate_Torches_Mesh": 72,
+  "FortGate_Leaf_S_Leaf": 372,
+  "FortGate_Leaf_S_Iron": 24,
+  "FortGate_Leaf_N_Leaf": 372,
+  "FortGate_Leaf_N_Iron": 24,
+  "FieldsGate_Gateway_Gateway": 292,
+  "FieldsGate_Gateway_Rope": 684,
+  "FieldsGate_Gateway_Straw": 107,
+  "FieldsGate_Hurdle_Mesh": 760,
+  "FieldsGate_Box_Mesh": 216,
+  "QuarryGate_Gateway_Gateway": 308,
+  "QuarryGate_Gateway_Rope": 480,
+  "QuarryGate_PropStones_Mesh": 156,
+  "QuarryGate_PropStones_Chalk": 108,
+  "QuarryGate_TollBar_Mesh": 136,
+  "QuarryGate_Bucket_Mesh": 36,
+  "QuarryGate_Bucket_Iron": 168,
+  "WoodGate_Gateway_Gateway": 372,
+  "WoodGate_Gateway_Rope": 504,
+  "WoodGate_Gateway_Horn": 120,
+  "WoodGate_Leaf_Leaf": 1032,
+  "WoodGate_Leaf_Rope": 144,
+  "WoodGate_Block_Mesh": 172,
+  "WoodGate_Block_Iron": 12
+ },
+ "perGate": {
+  "ArrivalGate": 10272,
+  "CompoundGate": 2592,
+  "FortGate": 1829,
+  "FieldsGate": 2059,
+  "QuarryGate": 1392,
+  "WoodGate": 2356
+ },
+ "total": 20500,
+ "gates": [
+  {
+   "name": "ArrivalGate",
+   "feature": "arrival-gate",
+   "centre": [
+    -38.4,
+    36.3
+   ],
+   "yaw": 47.045,
+   "groundY": 2.648,
+   "pieces": [
+    {
+     "name": "Tower_S",
+     "position": [
+      0.0,
+      0.5358,
+      -3.965
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "ArrivalGate_Tower_S_Crib",
+       "part": "Crib",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "ArrivalGate_Tower_S_Roof",
+       "part": "Roof",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "ArrivalGate_Tower_S_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Tower",
+       "centre": [
+        0.0,
+        2.8989,
+        0.0
+       ],
+       "size": [
+        2.82,
+        7.4306,
+        2.82
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Roof",
+       "centre": [
+        0.0,
+        8.3142,
+        0.0
+       ],
+       "size": [
+        3.24,
+        1.3,
+        3.24
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Tower",
+       "centre": [
+        0.0,
+        2.8989,
+        0.0
+       ],
+       "size": [
+        3.12,
+        7.4306,
+        3.12
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [
+      {
+       "name": "Torch",
+       "position": [
+        -1.37,
+        7.164,
+        1.32
+       ]
+      }
+     ],
+     "goods": []
+    },
+    {
+     "name": "Tower_N",
+     "position": [
+      0.0,
+      -0.0112,
+      3.965
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "ArrivalGate_Tower_N_Crib",
+       "part": "Crib",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "ArrivalGate_Tower_N_Roof",
+       "part": "Roof",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "ArrivalGate_Tower_N_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Tower",
+       "centre": [
+        0.0,
+        3.1993,
+        0.0
+       ],
+       "size": [
+        2.82,
+        7.9237,
+        2.82
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Roof",
+       "centre": [
+        0.0,
+        8.8612,
+        0.0
+       ],
+       "size": [
+        3.24,
+        1.3,
+        3.24
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Tower",
+       "centre": [
+        0.0,
+        3.1993,
+        0.0
+       ],
+       "size": [
+        3.12,
+        7.9237,
+        3.12
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [
+      {
+       "name": "Torch",
+       "position": [
+        -1.37,
+        7.711,
+        -1.32
+       ]
+      }
+     ],
+     "goods": []
+    },
+    {
+     "name": "Gangway",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "ArrivalGate_Gangway_Deck",
+       "part": "Deck",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "ArrivalGate_Gangway_Banner",
+       "part": "Banner",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Gangway",
+       "centre": [
+        0.0,
+        6.41,
+        0.0
+       ],
+       "size": [
+        1.6,
+        1.42,
+        5.93
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Leaf_S",
+     "position": [
+      -1.25,
+      0.4784,
+      -2.495
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "ArrivalGate_Leaf_S_Leaf",
+       "part": "Leaf",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "ArrivalGate_Leaf_S_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.3,
+        1.2826,
+        0.0275
+       ],
+       "size": [
+        2.7,
+        3.5301,
+        0.17
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.3,
+        1.2826,
+        0.0275
+       ],
+       "size": [
+        3.0,
+        3.5301,
+        0.47
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Leaf_N",
+     "position": [
+      -1.25,
+      0.199,
+      2.495
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "ArrivalGate_Leaf_N_Leaf",
+       "part": "Leaf",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "ArrivalGate_Leaf_N_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.3,
+        1.2028,
+        -0.0275
+       ],
+       "size": [
+        2.7,
+        3.6423,
+        0.17
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.3,
+        1.2028,
+        -0.0275
+       ],
+       "size": [
+        3.0,
+        3.6423,
+        0.47
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "NoticePost",
+     "position": [
+      2.3,
+      0.4203,
+      -4.75
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "ArrivalGate_NoticePost_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "NoticePost",
+       "centre": [
+        0.05,
+        1.2,
+        0.0
+       ],
+       "size": [
+        0.3,
+        2.4,
+        1.0
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "NoticePost",
+       "centre": [
+        0.05,
+        1.2,
+        0.0
+       ],
+       "size": [
+        0.6,
+        2.4,
+        1.3
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    }
+   ]
+  },
+  {
+   "name": "CompoundGate",
+   "feature": "compound-gate",
+   "centre": [
+    -41.0,
+    57.0
+   ],
+   "yaw": 0.0,
+   "groundY": 2.485,
+   "pieces": [
+    {
+     "name": "Gateway",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "CompoundGate_Gateway_Gateway",
+       "part": "Gateway",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "CompoundGate_Gateway_Rope",
+       "part": "Rope",
+       "nav": "ignore"
+      },
+      {
+       "object": "CompoundGate_Gateway_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Post_S",
+       "centre": [
+        0.0,
+        1.9,
+        -2.5
+       ],
+       "size": [
+        0.52,
+        6.2,
+        0.52
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Post_N",
+       "centre": [
+        0.0,
+        2.0738,
+        2.5
+       ],
+       "size": [
+        0.52,
+        6.5524,
+        0.52
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Lintel",
+       "centre": [
+        0.0,
+        4.39,
+        0.0
+       ],
+       "size": [
+        0.4,
+        0.4,
+        6.0
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Leaf_S",
+     "position": [
+      0.32,
+      0.0,
+      -2.55
+     ],
+     "yaw": 3.0,
+     "meshes": [
+      {
+       "object": "CompoundGate_Leaf_S_Leaf",
+       "part": "Leaf",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "CompoundGate_Leaf_S_Rope",
+       "part": "Rope",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.1,
+        1.6546,
+        0.075
+       ],
+       "size": [
+        2.3,
+        3.2092,
+        0.32
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.1,
+        1.6546,
+        0.075
+       ],
+       "size": [
+        2.6,
+        3.2092,
+        0.62
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Leaf_N",
+     "position": [
+      0.32,
+      -0.0005,
+      2.55
+     ],
+     "yaw": -3.0,
+     "meshes": [
+      {
+       "object": "CompoundGate_Leaf_N_Leaf",
+       "part": "Leaf",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "CompoundGate_Leaf_N_Rope",
+       "part": "Rope",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.1,
+        1.6318,
+        -0.075
+       ],
+       "size": [
+        2.3,
+        3.2203,
+        0.32
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.1,
+        1.6318,
+        -0.075
+       ],
+       "size": [
+        2.6,
+        3.2203,
+        0.62
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Fenders",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "CompoundGate_Fenders_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Fender_S",
+       "centre": [
+        -0.15,
+        0.6057,
+        -2.45
+       ],
+       "size": [
+        0.54,
+        0.74,
+        0.55
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Fender_N",
+       "centre": [
+        -0.15,
+        0.12,
+        2.45
+       ],
+       "size": [
+        0.54,
+        0.74,
+        0.55
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "DropBar",
+     "position": [
+      -1.1,
+      1.0519,
+      -3.3
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "CompoundGate_DropBar_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "DropBar",
+       "centre": [
+        0.33,
+        2.3641,
+        -1.65
+       ],
+       "size": [
+        0.22,
+        0.22,
+        5.7224
+       ],
+       "euler": [
+        -53.978,
+        168.69,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "DropBar",
+       "centre": [
+        0.33,
+        2.3641,
+        -1.65
+       ],
+       "size": [
+        0.52,
+        1.2,
+        6.0224
+       ],
+       "euler": [
+        -53.978,
+        168.69,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Lantern",
+     "position": [
+      -0.78,
+      0.0,
+      2.5
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "CompoundGate_Lantern_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [],
+     "notWalkable": [],
+     "lanterns": [
+      {
+       "name": "Lantern",
+       "position": [
+        0.0,
+        2.7,
+        0.0
+       ],
+       "out": [
+        -1.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Crates",
+     "position": [
+      1.9,
+      -0.1199,
+      3.45
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "CompoundGate_Crates_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Crates",
+       "centre": [
+        0.38,
+        0.55,
+        0.0
+       ],
+       "size": [
+        1.45,
+        1.15,
+        0.75
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Crates",
+       "centre": [
+        0.38,
+        0.6,
+        0.0
+       ],
+       "size": [
+        1.75,
+        1.2,
+        1.05
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    }
+   ]
+  },
+  {
+   "name": "FortGate",
+   "feature": "ramp-gate",
+   "centre": [
+    -6.9,
+    -51.0
+   ],
+   "yaw": 82.4,
+   "groundY": 1.386,
+   "pieces": [
+    {
+     "name": "Gateway",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "FortGate_Gateway_Gateway",
+       "part": "Gateway",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Post_S",
+       "centre": [
+        0.0,
+        1.7039,
+        -2.75
+       ],
+       "size": [
+        0.34,
+        6.0923,
+        0.34
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Post_N",
+       "centre": [
+        0.0,
+        1.6878,
+        2.75
+       ],
+       "size": [
+        0.34,
+        6.1243,
+        0.34
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Lintel",
+       "centre": [
+        0.0,
+        5.05,
+        0.0
+       ],
+       "size": [
+        0.42,
+        1.9,
+        6.2
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Torches",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "FortGate_Torches_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      },
+      {
+       "object": "FortGate_Torches_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [],
+     "notWalkable": [],
+     "lanterns": [],
+     "lights": [
+      {
+       "name": "Torch_S",
+       "position": [
+        0.0,
+        3.1,
+        -2.32
+       ]
+      },
+      {
+       "name": "Torch_N",
+       "position": [
+        0.0,
+        3.1,
+        2.32
+       ]
+      }
+     ],
+     "goods": []
+    },
+    {
+     "name": "Leaf_S",
+     "position": [
+      -0.23,
+      -0.0552,
+      -2.6
+     ],
+     "yaw": 172.0,
+     "meshes": [
+      {
+       "object": "FortGate_Leaf_S_Leaf",
+       "part": "Leaf",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "FortGate_Leaf_S_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.275,
+        1.5036,
+        -0.0275
+       ],
+       "size": [
+        2.65,
+        3.9085,
+        0.17
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.275,
+        1.5036,
+        -0.0275
+       ],
+       "size": [
+        2.95,
+        3.9085,
+        0.47
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Leaf_N",
+     "position": [
+      -0.23,
+      -0.0882,
+      2.6
+     ],
+     "yaw": 188.0,
+     "meshes": [
+      {
+       "object": "FortGate_Leaf_N_Leaf",
+       "part": "Leaf",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "FortGate_Leaf_N_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.275,
+        1.3894,
+        0.0275
+       ],
+       "size": [
+        2.65,
+        4.1377,
+        0.17
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Leaf",
+       "centre": [
+        1.275,
+        1.3894,
+        0.0275
+       ],
+       "size": [
+        2.95,
+        4.1377,
+        0.47
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    }
+   ]
+  },
+  {
+   "name": "FieldsGate",
+   "feature": "fields-gate",
+   "centre": [
+    -14.37,
+    -48.57
+   ],
+   "yaw": 105.3,
+   "groundY": 0.617,
+   "pieces": [
+    {
+     "name": "Gateway",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "FieldsGate_Gateway_Gateway",
+       "part": "Gateway",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "FieldsGate_Gateway_Rope",
+       "part": "Rope",
+       "nav": "ignore"
+      },
+      {
+       "object": "FieldsGate_Gateway_Straw",
+       "part": "Straw",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Post_S",
+       "centre": [
+        0.0,
+        1.375,
+        -2.585
+       ],
+       "size": [
+        0.4,
+        5.15,
+        0.4
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Post_N",
+       "centre": [
+        0.0,
+        1.6736,
+        2.585
+       ],
+       "size": [
+        0.4,
+        4.9528,
+        0.4
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Lintel",
+       "centre": [
+        0.0,
+        3.75,
+        0.0
+       ],
+       "size": [
+        0.32,
+        0.32,
+        5.97
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Hurdle",
+     "position": [
+      -0.62,
+      0.2242,
+      4.5
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "FieldsGate_Hurdle_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Hurdle",
+       "centre": [
+        0.14,
+        0.575,
+        0.0
+       ],
+       "size": [
+        0.4,
+        1.15,
+        2.1
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Hurdle",
+       "centre": [
+        0.14,
+        0.6,
+        0.0
+       ],
+       "size": [
+        0.7,
+        1.2,
+        2.4
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Box",
+     "position": [
+      -0.75,
+      0.0,
+      -3.7
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "FieldsGate_Box_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Box",
+       "centre": [
+        0.0,
+        0.25,
+        0.0
+       ],
+       "size": [
+        0.55,
+        0.56,
+        1.0
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Box",
+       "centre": [
+        0.0,
+        0.6,
+        0.0
+       ],
+       "size": [
+        0.85,
+        1.2,
+        1.3
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    }
+   ]
+  },
+  {
+   "name": "QuarryGate",
+   "feature": "quarry-gate",
+   "centre": [
+    56.67,
+    -5.75
+   ],
+   "yaw": 11.2,
+   "groundY": 0.617,
+   "pieces": [
+    {
+     "name": "Gateway",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "QuarryGate_Gateway_Gateway",
+       "part": "Gateway",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "QuarryGate_Gateway_Rope",
+       "part": "Rope",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Post_S",
+       "centre": [
+        0.0,
+        1.25,
+        -2.65
+       ],
+       "size": [
+        0.48,
+        4.9,
+        0.48
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Post_N",
+       "centre": [
+        0.0,
+        1.4,
+        2.65
+       ],
+       "size": [
+        0.48,
+        5.2,
+        0.48
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Prop_S",
+       "centre": [
+        0.93,
+        1.15,
+        -2.895
+       ],
+       "size": [
+        0.26,
+        0.26,
+        3.0725
+       ],
+       "euler": [
+        -65.688,
+        -78.601,
+        0.0
+       ]
+      },
+      {
+       "name": "Prop_N",
+       "centre": [
+        0.93,
+        1.15,
+        2.895
+       ],
+       "size": [
+        0.26,
+        0.26,
+        3.0725
+       ],
+       "euler": [
+        -65.688,
+        -101.399,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "PropStones",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "QuarryGate_PropStones_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "QuarryGate_PropStones_Chalk",
+       "part": "Chalk",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Stones_S",
+       "centre": [
+        0.0,
+        0.2,
+        -2.75
+       ],
+       "size": [
+        1.3,
+        0.45,
+        1.1
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Stones_N",
+       "centre": [
+        0.0,
+        0.2,
+        2.75
+       ],
+       "size": [
+        1.3,
+        0.45,
+        1.1
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Slab",
+       "centre": [
+        -0.62,
+        0.09,
+        -3.2
+       ],
+       "size": [
+        0.64,
+        0.38,
+        0.48
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Slab",
+       "centre": [
+        -0.62,
+        0.6,
+        -3.2
+       ],
+       "size": [
+        0.94,
+        1.2,
+        0.78
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "TollBar",
+     "position": [
+      -2.4,
+      0.0,
+      -5.525
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "QuarryGate_TollBar_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "TollBar",
+       "centre": [
+        0.0,
+        0.67,
+        0.0
+       ],
+       "size": [
+        0.95,
+        1.4,
+        5.55
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "TollBar",
+       "centre": [
+        0.0,
+        0.67,
+        0.0
+       ],
+       "size": [
+        1.25,
+        1.4,
+        5.85
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Bucket",
+     "position": [
+      -0.85,
+      0.0,
+      -3.1
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "QuarryGate_Bucket_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "QuarryGate_Bucket_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Bucket",
+       "centre": [
+        0.0,
+        0.18,
+        0.0
+       ],
+       "size": [
+        0.36,
+        0.36,
+        0.36
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Bucket",
+       "centre": [
+        0.0,
+        0.6,
+        0.0
+       ],
+       "size": [
+        0.66,
+        1.2,
+        0.66
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    }
+   ]
+  },
+  {
+   "name": "WoodGate",
+   "feature": "wood-gate",
+   "centre": [
+    -50.8,
+    5.6
+   ],
+   "yaw": -9.4,
+   "groundY": 2.398,
+   "pieces": [
+    {
+     "name": "Gateway",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "WoodGate_Gateway_Gateway",
+       "part": "Gateway",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "WoodGate_Gateway_Rope",
+       "part": "Rope",
+       "nav": "ignore"
+      },
+      {
+       "object": "WoodGate_Gateway_Horn",
+       "part": "Horn",
+       "nav": "notWalkable"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Post_S",
+       "centre": [
+        0.0,
+        1.5294,
+        -2.8
+       ],
+       "size": [
+        0.5,
+        5.7413,
+        0.5
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Post_N",
+       "centre": [
+        0.0,
+        1.7867,
+        2.8
+       ],
+       "size": [
+        0.5,
+        5.7267,
+        0.5
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      {
+       "name": "Lintel",
+       "centre": [
+        0.0,
+        3.95,
+        0.0
+       ],
+       "size": [
+        0.42,
+        0.42,
+        6.7
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Leaf",
+     "position": [
+      -0.43,
+      0.379,
+      2.9
+     ],
+     "yaw": -90.0,
+     "meshes": [
+      {
+       "object": "WoodGate_Leaf_Leaf",
+       "part": "Leaf",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "WoodGate_Leaf_Rope",
+       "part": "Rope",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Leaf",
+       "centre": [
+        2.45,
+        2.8197,
+        0.0575
+       ],
+       "size": [
+        5.0,
+        5.5418,
+        0.25
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Leaf",
+       "centre": [
+        2.45,
+        2.8197,
+        0.0575
+       ],
+       "size": [
+        5.3,
+        5.5418,
+        0.55
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    },
+    {
+     "name": "Block",
+     "position": [
+      1.45,
+      -0.5062,
+      -3.35
+     ],
+     "yaw": 0.0,
+     "meshes": [
+      {
+       "object": "WoodGate_Block_Mesh",
+       "part": "Mesh",
+       "nav": "notWalkable"
+      },
+      {
+       "object": "WoodGate_Block_Iron",
+       "part": "Iron",
+       "nav": "ignore"
+      }
+     ],
+     "walk": [],
+     "colliders": [
+      {
+       "name": "Block",
+       "centre": [
+        0.0,
+        0.3,
+        0.0
+       ],
+       "size": [
+        0.62,
+        0.62,
+        0.62
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "notWalkable": [
+      {
+       "name": "Block",
+       "centre": [
+        0.0,
+        0.6,
+        0.0
+       ],
+       "size": [
+        0.92,
+        1.2,
+        0.92
+       ],
+       "euler": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     ],
+     "lanterns": [],
+     "lights": [],
+     "goods": []
+    }
+   ]
+  }
+ ]
+}

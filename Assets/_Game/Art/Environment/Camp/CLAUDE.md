@@ -38,7 +38,9 @@
 > post, ox pen; captures, prompts, build brief, as built): `STONEWORKS_CONCEPTS.md`; its model and prefab pipeline:
 > `Prefabs/World/Stoneworks/CLAUDE.md`. The Warren, the worker quarter behind the canteen stacked against the west
 > bank (gallery with huts, loft house, stilt hut, bridges, lookout, den; captures, prompts, build brief, as built):
-> `WARREN_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Warren/CLAUDE.md`.
+> `WARREN_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Warren/CLAUDE.md`. The six other camp gates
+> (arrival towers, compound, fort, fields, quarry toll gate, wood gate; captures, prompts, build brief, as built):
+> `GATES_CONCEPTS.md`; their model and prefab pipeline: `Prefabs/World/CampGates/CLAUDE.md`.
 
 ---
 

@@ -86,6 +86,11 @@ Built by Camp Edge (`Editor/World/CLAUDE.md` → Camp Edge for the procedure).
   blocker: `PassBlocker` is the story lock), wood (−51, 5.6), quarry (55.8, −5.8) and `RampGate` (−6.9, −51). The hill
   closes it on the south (see **Fort hill**). The way to the bridge now passes a fifth opening, the `WildernessGate`
   (see **Lakeside**).
+- Since `spec-area-1-camp-gates` all six are generated prefabs in movable pieces: twin log towers with a gangway at
+  the arrival (torch basket per tower at night; `Spot_ArrivalGuard_Right` moved to (−34.57, 37.13), clear of the
+  north crib), the compound's cart gate (lantern), the fort gate (leaves open inward, two torches), the fields gate,
+  the quarry toll gate (propped posts, toll bar aside) and the wood gate (one sapling leaf). Each has a small trodden
+  ground zone and a worn line through its opening in `camp-ground.json`.
 - West of (−31.5, −43.3) `outer-fence` runs along the hilltop, then turns east along the hill's north foot into the wood
   opening, because anywhere at the bank's foot a running jump from the hill clears the panels. Inside, that leaves a
   bank about 7 m high in front of the wall, and an empty shelf on the hill behind it. Test this line with a running start
@@ -104,7 +109,7 @@ Built by Camp Edge (`Editor/World/CLAUDE.md` → Camp Edge for the procedure).
 - `outer-fence-4` has five panels; on the bank at its east end the panel tops reach y 8.6.
 - All 13 palisade lines draw log walls (the 165 panels left standing by the saved edits, about 190,000 triangles); the colliders are still the 0.6 m boxes,
   so the player stops about 0.15 m short of the logs' face. The arrival towers and every gate are
-  still graybox. Rails and lashings are on the camp side of each line (`Editor/World/CLAUDE.md` → Palisade log walls).
+  generated prefabs (`Prefabs/World/CampGates/CLAUDE.md`, `DockGate/CLAUDE.md`). Rails and lashings are on the camp side of each line (`Editor/World/CLAUDE.md` → Palisade log walls).
 
 ---
 
@@ -308,7 +313,7 @@ garden).
 
 - The field gang leaves the camp by the fields gate. The ramp top has twin gates, both built by Sites under `RampGate`:
   the fort gate (`ramp-gate`, with leaves) leads up the cart ramp, and the fields gate (`fields-gate`, child
-  `RampGate/FieldsGate`, posts and lintel only) opens onto the plain, where `path-farm` (paint only) starts.
+  `RampGate/FieldsGate`, no leaves, a wattle hurdle aside) opens onto the plain, where `path-farm` (paint only) starts.
 - `ramp-rail` runs unbroken from beside the fort gate's south leaf to the cart gate.
 - `CampEdge/outer-fence/Panel_001` and `Panel_002` are saved as removed hand edits to let the track through.
 - Moving either gate means rechecking the walk to the farm on the NavMesh.

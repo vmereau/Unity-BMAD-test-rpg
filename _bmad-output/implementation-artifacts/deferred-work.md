@@ -2988,3 +2988,14 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   furniture, the drying shed's herbs, the garden fence and the firewood were drawn from other random draws (same
   pieces and places; their triangle counts moved by up to 96, so some boards, logs or sprigs differ). Colliders and
   anchors are unchanged. Not checked by eye.
+
+## Camp gates (spec-area-1-camp-gates, 2026-12-21)
+
+- **Stale hand edits:** six `CompoundGate/*` rows of the old graybox gate match nothing; the user unticks them in the
+  Hand Edits window.
+- **Fields gate straw:** the `fields-gate-box` anchor places no straw (every candidate rejected round the box); give it
+  a `footprint` or drop the anchor.
+- **Leaves never move:** shutting the gates at night or in a lockdown is later gameplay.
+- **Agents to the quarry floor and the wood camp** don't pass their gates (shorter openings elsewhere); close or guard
+  those openings if the gates must be the only way out.
+
