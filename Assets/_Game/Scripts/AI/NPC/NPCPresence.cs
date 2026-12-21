@@ -87,7 +87,7 @@ namespace Game.AI
         // Interactable when a non-empty or executable body (loot / execute) OR alive, out of combat and not hostile
         // (dialogue / pickpocket). In combat, hostile & alive, or an emptied dead body → no interaction.
         public override bool CanInteract => IsLootable || IsExecutable ||
-            (IsAliveAndOutOfCombat && !IsHostileToPlayer && (IsAvailable || IsAsleep || PickpocketState != PickpocketPrompt.Hidden));
+            (!IsOnLadder && IsAliveAndOutOfCombat && !IsHostileToPlayer && (IsAvailable || IsAsleep || PickpocketState != PickpocketPrompt.Hidden));
 
         /// <summary>An available Pickpocket verb is a theft: red prompt / outline (no Ownership behind it). A disabled one is not.</summary>
         public override bool IsIllegalAction => !IsDown && !IsHostileToPlayer && CanPickpocket;
@@ -139,6 +139,7 @@ namespace Game.AI
         private const string WAKE_PROMPT = "Wake";
 
         // Sleeping in its routine bed (EntityBrain Sleeping): E wakes it instead of talking.
+        private bool IsOnLadder => _brain != null && _brain.IsOnLadder; // both hands busy: no talk, no pickpocketing
         private bool IsAsleep => _brain != null && _brain.IsAsleep;
 
         // No gate, or its fact is set. No WorldStateManager (scene played alone) → available.

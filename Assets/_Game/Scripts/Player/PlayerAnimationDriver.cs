@@ -98,6 +98,13 @@ namespace Game.Player
                 Bridge.StopActivity();
             }
 
+            // On a ladder (PlayerClimbing pushes the pose): the switched-off CharacterController keeps its last velocity.
+            if (_stateManager.IsClimbing)
+            {
+                Bridge.SetMovement(0f, 0f);
+                Bridge.SetRising(false);
+            }
+
             // UpperBody layer: combat carry pose / block / aim / draw-sheathe over the legs; 0 while the Base Layer plays an
             // attack, dodge, jump, reaction or death full-body. Read from the Animator's state tags (same rule as NPCs).
             float target = UpperBodyWeight.Target(Bridge.IsBaseFullBody, Bridge.IsUpperBodyAction,
@@ -136,6 +143,10 @@ namespace Game.Player
             Bridge.SetSneaking(false);
             Bridge.TriggerSneakToSprint();
         }
+        /// <summary>Ladder climb pose, every frame of a climb (spec-climbable-ladders-arrival-towers).</summary>
+        public bool PlayClimb(Game.World.LadderPose pose) => Bridge.PlayClimb(pose);
+        /// <summary>Ends the climb pose; <paramref name="cut"/> when a reaction's trigger follows at once.</summary>
+        public void StopClimb(bool cut) => Bridge.StopClimb(cut);
         public void PlayDeath() => Bridge.TriggerDeath();
         public void PlayStagger(int variant) => Bridge.PlayStagger(variant);
         public void PlayKnockDown() => Bridge.PlayKnockDown();

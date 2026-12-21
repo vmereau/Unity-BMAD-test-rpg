@@ -312,7 +312,7 @@ namespace Game.Combat
                 CancelAttack();
             }
 
-            if (_stateManager.IsSwimming) SheatheForSwimming();
+            if (_stateManager.IsSwimming || _stateManager.IsClimbing) SheatheAtOnce();
 
             UpdateBowAim();
             UpdatePendingEquipSwap();
@@ -757,8 +757,8 @@ namespace Game.Combat
             LowerBlock();
         }
 
-        // No clip: swimming plays full-body, which hides the UpperBody sheathe, so the weapon moves at once.
-        private void SheatheForSwimming()
+        // No clip: swimming and climbing play full-body, which hides the UpperBody sheathe, so the weapon moves at once.
+        private void SheatheAtOnce()
         {
             InterruptForStance();
             if (!_stateManager.IsInCombat && !_stateManager.IsSwitchingWeapon) return;

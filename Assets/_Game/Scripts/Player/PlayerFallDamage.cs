@@ -63,7 +63,7 @@ namespace Game.Player
             bool teleported = step.y > TELEPORT_DISTANCE
                 || new Vector2(step.x, step.z).sqrMagnitude > TELEPORT_DISTANCE * TELEPORT_DISTANCE;
 
-            if (teleported || _health.IsDead || _health.IsUnconscious || (_stateManager != null && _stateManager.IsSwimming))
+            if (teleported || _health.IsDead || _health.IsUnconscious || (_stateManager != null && (_stateManager.IsSwimming || _stateManager.IsClimbing)))
             {
                 _falling = false;
                 return;

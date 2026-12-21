@@ -31,6 +31,7 @@ namespace Game.World
 
         private NavMeshAgent _agent;
         private EntityHealth _health;
+        private NpcLadderUser _ladders; // optional: crosses the ladder links, and says whether to path over them
         private InventorySystem _inventory;
         private int _baseMask;
         private float _nextKeyPoll;
@@ -48,10 +49,12 @@ namespace Game.World
             _agent = GetComponent<NavMeshAgent>();
             _inventory = GetComponent<InventorySystem>();
             _health = GetComponent<EntityHealth>();
+            _ladders = GetComponent<NpcLadderUser>();
             // The prefab mask leaves every door area out (monsters never use doors); start from it without them.
             // Missing area names (DoorNavAreas logs the error) leave the mask untouched rather than strip Walkable.
             int first = DoorNavAreas.FirstArea;
             _baseMask = first >= 0 ? DoorNavRules.WithoutDoorAreas(_agent.areaMask, first, DoorNavAreas.AREA_COUNT) : _agent.areaMask;
+            if (Ladder.NavArea >= 0) _baseMask &= ~(1 << Ladder.NavArea);
             _agent.autoTraverseOffMeshLink = false;
         }
 
@@ -80,13 +83,17 @@ namespace Game.World
                 RefreshMask();
             }
 
-            if (_crossRoutine == null && _agent.isActiveAndEnabled && _agent.isOnOffMeshLink && IsConscious())
-                _crossRoutine = StartCoroutine(CrossCoroutine(_agent.currentOffMeshLinkData));
+            if (_crossRoutine != null || !_agent.isActiveAndEnabled || !_agent.isOnOffMeshLink || !IsConscious()) return;
+            OffMeshLinkData data = _agent.currentOffMeshLinkData;
+            if (_ladders != null && (_ladders.IsOnLadder || Ladder.TryGetFromLink(data.owner, out _))) return; // NpcLadderUser climbs it
+            _crossRoutine = StartCoroutine(CrossCoroutine(data));
         }
 
-        private void RefreshMask()
+        /// <summary>Sets the areas the agent may path through now (door keys, ladders).</summary>
+        public void RefreshMask()
         {
             int mask = DoorNavRules.With(_baseMask, DoorNavAreas.DoorArea);
+            if (_ladders != null && _ladders.WantsLadders) mask = DoorNavRules.With(mask, Ladder.NavArea);
             if (_inventory != null)
             {
                 for (int i = 0; i < DoorNavAreas.KeyCount; i++)

@@ -31,10 +31,12 @@ namespace Game.AI
                 GameLog.Warn(TAG, $"{gameObject.name} fights the player but has no KilledFact GUID — its fight isn't saved");
                 return;
             }
+            // On a ladder: the end it would stand at, a spot in mid-air can't be loaded back.
+            Vector3 position = _ladders != null && _ladders.TryGetStandPoint(out Vector3 floor) ? floor : transform.position;
             record.fighters.Add(new FighterSaveData
             {
                 key = key,
-                position = SVector3.From(transform.position),
+                position = SVector3.From(position),
                 rotation = SQuaternion.From(transform.rotation),
                 health = _entityHealth.CurrentHealth,
                 fists = _armament != null && _armament.FistsRequested,

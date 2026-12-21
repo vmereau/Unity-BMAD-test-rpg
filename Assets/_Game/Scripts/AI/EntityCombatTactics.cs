@@ -30,6 +30,7 @@ namespace Game.AI
         private EntityPotionDrinker _drinker; // optional: the Drink action (spec-potion-drink-animation)
         private EntityArcher _archer;         // optional: the Shoot action (spec-ai-ranged-combat-style)
         private NpcArmament _armament;        // optional: weapon switching for the ranged mode
+        private NpcLadderUser _ladders;       // optional: only humanoid NPCs climb
         private float _lastModeSwitchTime = float.NegativeInfinity;
         private FactionMember _target;
         private float _decisionTimer;
@@ -89,6 +90,7 @@ namespace Game.AI
             _drinker = GetComponent<EntityPotionDrinker>();
             _archer = GetComponent<EntityArcher>();
             _armament = GetComponent<NpcArmament>();
+            _ladders = GetComponent<NpcLadderUser>();
             if (_persistentID == null) _persistentID = GetComponent<PersistentID>();
         }
 
@@ -465,7 +467,7 @@ namespace Game.AI
             if (CurrentAction == CombatAction.Drink || CurrentAction == CombatAction.Shoot) return; // held still by HoldStill
             if (!_agent.isActiveAndEnabled || !_agent.isOnNavMesh) return;
             Entity entity = _persistentID.Entity;
-            Vector3 targetPos = _target.Transform.position;
+            Vector3 targetPos = Ladder.ChasePoint(_target.Transform, transform, _ladders); // on a ladder: the end it is making for
             // Bow requested: the ring is the preferred range (spec-ai-ranged-combat-style).
             float ring = _armament != null && _armament.RangedRequested
                 ? style.preferredRange

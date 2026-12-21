@@ -40,6 +40,7 @@ namespace Game.Player
         [SerializeField] private PlayerStance _stance;
         [Tooltip("Optional: while seated the save records the seat's approach point, and a load stands the player up.")]
         [SerializeField] private PlayerSeating _seating;
+        [SerializeField] private PlayerClimbing _climbing;
 
         [Header("New game")]
         [Tooltip("Worn from the start of every new game, whatever the origin (spec-company-worker-clothes): equipped " +
@@ -65,6 +66,7 @@ namespace Game.Player
             Fallback(ref _statusEffects);
             Fallback(ref _stance);
             Fallback(ref _seating);
+            Fallback(ref _climbing);
             if (_equipmentVisuals == null) _equipmentVisuals = GetComponentInChildren<EquipmentVisuals>(true);
             if (_equipmentVisuals == null) GameLog.Warn(TAG, "PlayerSaveAdapter: EquipmentVisuals not found — weapon may stay drawn after a load");
         }
@@ -81,6 +83,12 @@ namespace Game.Player
             Vector3 position = transform.position;
             Quaternion rotation = transform.rotation;
             if (_seating != null && _seating.TryGetStandPose(out Vector3 standPosition, out Quaternion standRotation))
+            {
+                position = standPosition;
+                rotation = standRotation;
+            }
+            // On a ladder (not saved): saved standing at its nearest end.
+            if (_climbing != null && _climbing.TryGetStandPose(out standPosition, out standRotation))
             {
                 position = standPosition;
                 rotation = standRotation;
@@ -186,6 +194,7 @@ namespace Game.Player
             _stateManager?.SetSneaking(false);
             // Neither is a seat: off it, the teleport below places the body.
             _seating?.StandUp(false);
+            if (_climbing != null) _climbing.LetGo(false);
             // The drawn / sheathed stance isn't saved — every load starts sheathed. A sheathe in flight still has the
             // weapon in hand (IsInCombat already false), so it is forced too.
             if (_stateManager != null && (_stateManager.IsInCombat || _stateManager.IsSwitchingWeapon))

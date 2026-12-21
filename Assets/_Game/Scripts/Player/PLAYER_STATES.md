@@ -1,6 +1,6 @@
-# Player States — seated, aim, drinking, sneak, swimming, aggro movement, stance, unconscious
+# Player States — seated, climbing, aim, drinking, sneak, swimming, aggro movement, stance, unconscious
 
-> Read when touching `PlayerSeating`, `PlayerSneak`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage`,
+> Read when touching `PlayerSeating`, `PlayerClimbing`, `PlayerSneak`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage`,
 > `PlayerStance`, `PlayerPotionDrinker`, the player side of bow aim, or the unconscious flow in `PlayerHealth`.
 > Gate table and `IsBusy` rules: `CLAUDE.md` in this folder.
 
@@ -19,6 +19,23 @@ action still stands the player up). `PlayerAnimationDriver` holds movement at 0 
 but still held: `StandUp` / `Update` test the field with `ReferenceEquals` and clear `IsSeated` anyway (before
 spec-camp-population-fixes a load while seated left `IsSeated` true for good — busy, unable to move or sit;
 `PlayerSeatingTests`).
+
+---
+
+## Climbing — PlayerClimbing (spec-climbable-ladders-arrival-towers)
+
+`PlayerStateManager.IsClimbing`, set by `PlayerClimbing` on `OnLadderRequested` (`Ladder.Interact`). Same gates as Seated:
+part of `IsBusy`, no dodge, interaction, action bar or movement; `UIScreenManager.OpenTab` stays open on purpose.
+Lock-on is released and refused (`LockOnSystem.CannotLock`): the camera stays free. The CharacterController is **off** during the climb and
+`PlayerClimbing` places the body; the weapon is sheathed and the torch hidden (`EquipmentVisuals.SetHandsFree`).
+- Forward / back climb, whatever the camera shows. The key held while getting on is ignored until released, or the player would
+  climb straight back off. With a menu or a dialogue open he hangs on.
+- Jump or Dodge lets go while on the rungs (not during the short moves on and off); so do a stagger, knockout, death, story
+  hold, or the ladder going away. Above another climber he pushes off the rungs first. `Release` makes one tiny
+  `CharacterController.Move`: a controller switched back on still says `isGrounded` from before, which allowed a jump in mid-air.
+  He then falls as usual: `fallSafeHeight` is 11 m, so no ladder of today hurts him.
+- Save: the nearest end of the ladder (`TryGetStandPose`, `PlayerSaveAdapter`); a load lets go first.
+- Rules, NPC side, adding a ladder: `Scripts/World/Ladders/CLAUDE.md`.
 
 ---
 

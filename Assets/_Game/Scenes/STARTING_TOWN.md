@@ -87,8 +87,8 @@ Built by Camp Edge (`Editor/World/CLAUDE.md` → Camp Edge for the procedure).
   closes it on the south (see **Fort hill**). The way to the bridge now passes a fifth opening, the `WildernessGate`
   (see **Lakeside**).
 - Since `spec-area-1-camp-gates` all six are generated prefabs in movable pieces: twin log towers with a gangway at
-  the arrival (torch basket per tower at night; `Spot_ArrivalGuard_Right` moved to (−34.57, 37.13), clear of the
-  north crib), the compound's cart gate (lantern), the fort gate (leaves open inward, two torches), the fields gate,
+  the arrival (torch basket per tower at night; hollow towers with a ladder each, decks at 8.2 m joined by the gangway;
+  `Spot_ArrivalGuard_Right` at (−34.29, 36.44), clear of the north tower), the compound's cart gate (lantern), the fort gate (leaves open inward, two torches), the fields gate,
   the quarry toll gate (propped posts, toll bar aside) and the wood gate (one sapling leaf). Each has a small trodden
   ground zone and a worn line through its opening in `camp-ground.json`.
 - West of (−31.5, −43.3) `outer-fence` runs along the hilltop, then turns east along the hill's north foot into the wood
@@ -879,7 +879,8 @@ event-001, `spec-area-1-arrival-escort-beating` + `spec-area-1-arrival-hut-brief
 - The stage only has NavMesh on its east half (x ≥ −0.5, z 22.5–26.5): `WardenStageSpot` (1.2, 23.6) and `TamStageSpot`
   (−0.1, 24.8) sit there; recheck them if the stage or its bake changes.
 - `CompanyGuard_ArrivalLeft` / `Right` (`NPC_base Variant`, own `NPC_CompanyGuard_Arrival*` entities and killed facts)
-  stand all day at `NpcRoutineSpots/Spot_ArrivalGuard_Left` / `Right`, each side of the gate.
+  stand at `NpcRoutineSpots/Spot_ArrivalGuard_Left` / `Right`, each side of the gate, and take turns on a tower at night
+  (block `TowerWatch`): Left 20–02 at `Spot_ArrivalGuard_Left_Watch`, Right 02–08 at `Spot_ArrivalGuard_Right_Watch`.
 - BeatenWorker has an all-day routine to `Spot_BeatenWorker_Campfire` and `_availableAfter` = `WorldFact_Arrival_Done`.
 - Part 2: `HutLanes/HutLane_L_*` / `HutLane_R_*` (7 each; index 0 = the stage lane ends) run east across the square,
   north past the campfire, to the yard shared by the player hut's south door and Hobb's hut `worker-mate` east door — the

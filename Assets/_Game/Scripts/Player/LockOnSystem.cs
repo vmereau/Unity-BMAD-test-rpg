@@ -75,7 +75,7 @@ namespace Game.Player
         {
             if (IsLockedOn)
                 ClearLock();
-            else if (!IsSwimming)
+            else if (!CannotLock)
                 TryAcquireTarget();
         }
 
@@ -183,7 +183,7 @@ namespace Game.Player
         {
             if (!IsLockedOn) return;
 
-            if (IsSwimming)
+            if (CannotLock)
             {
                 ClearLock();
                 return;
@@ -215,7 +215,8 @@ namespace Game.Player
             }
         }
 
-        private bool IsSwimming => _stateManager != null && _stateManager.IsSwimming;
+        // On a ladder the camera stays free (spec-climbable-ladders-arrival-towers).
+        private bool CannotLock => _stateManager != null && (_stateManager.IsSwimming || _stateManager.IsClimbing);
 
         private void ClearLock()
         {

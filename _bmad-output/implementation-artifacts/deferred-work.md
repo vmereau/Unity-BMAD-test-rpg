@@ -3006,3 +3006,12 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   world prefab) put in the wolf prefab's `InventorySystem` so a dead wolf is lootable. Icons / reference images through
   Tripo Studio (Chrome, https://studio.tripo3d.ai/fr/workspace/generate-image), world models through the Tripo MCP;
   state each generation and its cost first. Raw meat may later feed cooking (`RecipeSO`).
+
+## Climbable ladders (spec-climbable-ladders-arrival-towers, 2026-12-21)
+
+- **Fight record at a door:** `CaptureFight` saves the raw position of an NPC in the middle of a door crossing (ladders are
+  handled through `TryGetStandPoint`). Older than the ladders.
+- **`Intercepting` compares flat distance:** a toll collector standing under the player on a deck would count as arrived. No
+  toll gate stands under a deck today.
+- **`SceneLoader.SpawnPlayerAtPoint`** moves the player with the CharacterController enabled (project rule: disable, place,
+  enable). Older than the ladders.

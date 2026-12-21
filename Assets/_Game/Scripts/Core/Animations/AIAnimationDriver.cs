@@ -42,6 +42,15 @@ namespace Game.Animations
         /// locomotion). Call every frame while it holds. False when the state is missing. Default: no clips (monsters).
         /// </summary>
         public virtual bool SetActivity(int stateHash, float blendTime) => false;
+        /// <summary>
+        /// Shows a ladder climb pose (spec-climbable-ladders-arrival-towers); call every frame of the climb. False when the
+        /// clips are missing. Default: no clips (monsters never climb).
+        /// </summary>
+        public virtual bool PlayClimb(Game.World.LadderPose pose) => false;
+        /// <summary>Ends the climb pose. Default no-op.</summary>
+        public virtual void StopClimb() { }
+        /// <summary>Knocked off a ladder: shows the fall until false. Default no-op.</summary>
+        public virtual void SetFalling(bool falling) { }
         /// <summary>True while Base plays the activity state last asked for. Default false.</summary>
         public virtual bool IsInActivity => false;
         /// <summary>

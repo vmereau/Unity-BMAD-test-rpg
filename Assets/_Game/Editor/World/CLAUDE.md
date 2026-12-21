@@ -537,6 +537,8 @@ gets a wall of logs assembled from the palisade kit (`Art/Environment/Camp/model
   `M_Camp_PalisadeLog`, `M_Camp_PalisadeFoot` or `M_Camp_Rope`, model and sizes a version apart) the run logs an
   error and leaves the boxes graybox; the saved meshes stay on disk, unreferenced. A hand-edit scan builds boxes only
   and writes no asset (`Run` returns before the log pass when `applyEdits` is off).
+- Palisade panels are clipped at the arrival towers' walls (`Area1TerrainMath.ClipOutsideRect`, `CampGatesBuilder.TOWER_FENCE_HALF`),
+  as at the warehouse. A panel wholly inside a tower is still counted, so the others keep their names (hand edits).
 - `ArrivalGate` is an instance of the generated arrival gate (`Prefabs/World/CampGates/CLAUDE.md`), seated while the layout's `arrival-gate` matches the model, else the graybox towers with an error; both rails are still graybox.
 - Look test on one line: `Area1BlockoutBuilder.Run(root, true, out problem, "outer-fence-3")` (internal; the other
   lines draw boxes until the next full run, their saved meshes are kept; an unknown line is refused before anything

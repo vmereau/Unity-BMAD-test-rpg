@@ -113,7 +113,8 @@ Symmetric on both sides: bridge + driver.
     a talk closed mid-turn turns back at once, and Suspicious → Watching → talk keeps one turn going.
   - **A stopped NavMeshAgent still coasts ~0.15 s and rotates the root along that drift**: the turn ended up to 11° past its
     goal. `StopCoasting` zeroes the velocity under 0.2 m/s while a clip plays (`IsTurning`), and only then: a standing NPC must
-    still give way when others push it. No turn at all on an off-mesh link (`NpcDoorUser` moves and turns the root).
+    still give way when others push it. No turn at all on an off-mesh link (`NpcDoorUser` moves and turns the root), except waiting
+    at a ladder (`NpcLadderUser.IsQueueing`).
   - Kept plain on purpose: combat (`FaceTarget`), looting (the pick-up clip holds Base: a request would never turn it), search.
   - Polled like the gestures: a turn lives while it is asked for; `Tick` blends it out once two frames pass without a request
     (one can be missed when the brain changes state; the two `Update` orders are not fixed).
@@ -132,6 +133,9 @@ Symmetric on both sides: bridge + driver.
   relax. **`CutTurn()` also drops the activity blend** (`DropActivityBlend`): the same AnyState-vs-code-CrossFade rule as
   the turn clips. A held tool asks for its grip each frame with `HandPoseDriver.RequestHeldToolGrip(pose)` (right hand,
   lapses after one frame, ignored with a weapon in hand or Base down).
+- **Climbing (spec-climbable-ladders-arrival-towers).** `PlayClimb(LadderPose)` every frame of a climb, then `StopClimb`:
+  `cut` true when a reaction's trigger follows, the same AnyState-vs-code-CrossFade rule as `CutTurn`. Monsters: base no-op.
+  States: `Controllers/CLAUDE.md` → Climb states.
 - **Hand poses: one driver for the Player and NPCs** (spec-hand-pose-layer). `HandPoseDriver` (on `Player` and `NPC_base
   Variant`, beside the bridge and `EquipmentVisuals`) runs the pure `HandPoseRule` every frame and writes the result with
   `HumanoidAnimationBridge.SetHandPoses` (ints, written on change). Inputs: weapon in hand = `EquipmentVisuals.IsDrawn &&

@@ -63,7 +63,7 @@ namespace Game.Animations
             if (_equipmentVisuals != null)
             {
                 armPose = _equipmentVisuals.OffhandArmPose;
-                weaponInHand = _equipmentVisuals.IsDrawn && _equipmentVisuals.ActiveWeaponGO != null;
+                weaponInHand = _equipmentVisuals.WeaponInHand && _equipmentVisuals.ActiveWeaponGO != null;
                 var archetype = _equipmentVisuals.CurrentArchetype;
                 if (archetype != null)
                 {
@@ -88,6 +88,7 @@ namespace Game.Animations
             bool baseDown = _bridge.IsBaseDown;
             if (!baseDown) left = OffhandArmRule.LeftHand(armPose, left);
             if (!baseDown && !weaponInHand && Time.frameCount - _heldToolGripFrame <= 1) right = _heldToolGrip;
+            if (_bridge.IsClimbing && !baseDown) left = right = HandPose.Fist; // round the rungs
             _bridge.SetHandPoses(left, right);
             _bridge.SetOffhandArmPose(armPose);
             StepOffhandArm(OffhandArmRule.Target(armPose, _bridge.IsBaseFullBody, _bridge.IsUpperBodyAction, baseDown));

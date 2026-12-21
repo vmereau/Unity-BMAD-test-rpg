@@ -66,6 +66,16 @@ namespace Game.Animations
         private static readonly int DeadStateHash = Animator.StringToHash("Dead");
         private static readonly int GettingUpStateHash = Animator.StringToHash("GettingUp");
 
+        /// <summary>Ladder climb (spec-climbable-ladders-arrival-towers): held bool, two Base states and their motion times.</summary>
+        public const string IS_CLIMBING_PARAM = "IsClimbing", CLIMB_PHASE_PARAM = "ClimbPhase", CLIMB_TOP_PARAM = "ClimbTop";
+        public const string CLIMB_LADDER_STATE = "Climb_Ladder", CLIMB_TOP_STATE = "Climb_Top";
+        private static readonly int IsClimbingHash = Animator.StringToHash(IS_CLIMBING_PARAM);
+        private static readonly int ClimbPhaseHash = Animator.StringToHash(CLIMB_PHASE_PARAM);
+        private static readonly int ClimbTopHash = Animator.StringToHash(CLIMB_TOP_PARAM);
+        private static readonly int ClimbLadderStateHash = Animator.StringToHash(CLIMB_LADDER_STATE);
+        private static readonly int ClimbTopStateHash = Animator.StringToHash(CLIMB_TOP_STATE);
+        private bool _isClimbing;
+
         /// <summary>Float 0..1: how much of a turn clip plays over its copy that steps on the spot (spec-dialogue-turn-in-place).</summary>
         public const string TURN_AMOUNT_PARAM = "TurnAmount";
         /// <summary>Float: playback speed of the turn states.</summary>
@@ -284,6 +294,38 @@ namespace Game.Animations
                 && _animator.GetNextAnimatorStateInfo(0).shortNameHash != _activityStateHash) return;
             _animator.Play(LockOnLocomotionHash, 0);
         }
+
+        /// <summary>
+        /// Shows a ladder climb pose (spec-climbable-ladders-arrival-towers): the climb loop or the step onto the deck, both
+        /// driven by motion time, so the body moves exactly as far as the code moved it. Call every frame of a climb. Enters
+        /// from whatever Base plays: the callers start a climb only when free. False without the states (controller not built).
+        /// </summary>
+        public bool PlayClimb(Game.World.LadderPose pose)
+        {
+            if (!IsAnimatorLive || !_animator.HasState(0, ClimbLadderStateHash) || !_animator.HasState(0, ClimbTopStateHash)) return false;
+            _isClimbing = true;
+            _animator.SetBool(IsClimbingHash, true); // every frame: a controller swap resets it
+            _animator.SetFloat(pose.OnTopStep ? ClimbTopHash : ClimbPhaseHash, pose.Time);
+            int state = pose.OnTopStep ? ClimbTopStateHash : ClimbLadderStateHash;
+            if (BaseDestinationHash != state) _animator.CrossFadeInFixedTime(state, pose.Blend, 0, 0f);
+            return true;
+        }
+
+        /// <summary>
+        /// Ends the climb pose: blends back to locomotion by the states' own exit. <paramref name="cut"/> when a reaction's
+        /// trigger follows in the same frame: AnyState can't interrupt a crossfade started from code.
+        /// </summary>
+        public void StopClimb(bool cut)
+        {
+            if (!_isClimbing) return;
+            _isClimbing = false;
+            if (!IsAnimatorLive) return;
+            _animator.SetBool(IsClimbingHash, false);
+            if (cut && _animator.IsInTransition(0)) _animator.Play(LockOnLocomotionHash, 0);
+        }
+
+        /// <summary>A climb pose is being shown: both hands hold the rungs.</summary>
+        public bool IsClimbing => _isClimbing;
 
         private int BaseDestinationHash => _animator.IsInTransition(0)
             ? _animator.GetNextAnimatorStateInfo(0).shortNameHash

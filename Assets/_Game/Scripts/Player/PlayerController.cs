@@ -109,8 +109,8 @@ namespace Game.Player
             if (_stateManager != null && _stateManager.IsDodging)
                 return;
 
-            // Seated (PlayerSeating): the body stays on the seat's anchor — no gravity, no move.
-            if (_stateManager != null && _stateManager.IsSeated)
+            // Seated (PlayerSeating) or on a ladder (PlayerClimbing): that component places the body — no gravity, no move.
+            if (_stateManager != null && (_stateManager.IsSeated || _stateManager.IsClimbing))
                 return;
 
             if (IsSwimming)

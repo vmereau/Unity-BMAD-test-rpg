@@ -41,7 +41,7 @@ namespace Game.Player
             get
             {
                 if (_characterController == null) return false;
-                if (IsSwimming || _characterController.isGrounded) // floating is never a fall
+                if (IsSwimming || IsClimbing || _characterController.isGrounded) // floating or holding a ladder is never a fall
                 {
                     _lastGroundedTime = Time.time;
                     return false;
@@ -66,7 +66,7 @@ namespace Game.Player
         /// True when the player cannot perform any action (dead, staggered / knocked down, cursor unlocked, or a dialogue
         /// closed this frame).
         /// </summary>
-        public bool IsBusy => IsDead || IsIncapacitated || IsScriptedHold || IsExecuting || IsSeated || !CursorManager.IsLocked
+        public bool IsBusy => IsDead || IsIncapacitated || IsScriptedHold || IsExecuting || IsSeated || IsClimbing || !CursorManager.IsLocked
                               || DialogueEndedThisFrame;
 
         /// <summary>
@@ -86,6 +86,28 @@ namespace Game.Player
             IsSeated = value;
             SeatedStateHash = value ? stateHash : 0;
             GameLog.Info(TAG, $"IsSeated: {value}");
+        }
+
+        /// <summary>
+        /// On a <c>Ladder</c> (spec-climbable-ladders-arrival-towers): no other movement or action until <c>PlayerClimbing</c>
+        /// steps him off or lets go. Part of <see cref="IsBusy"/>. Not saved (a save records an end of the ladder).
+        /// </summary>
+        public bool IsClimbing { get; private set; }
+
+        /// <summary>Written by <c>PlayerClimbing</c>. Climbing exits sneak. <paramref name="falling"/>: let go in mid-air.</summary>
+        public void SetClimbing(bool value, bool falling = false)
+        {
+            if (IsClimbing == value) return;
+            if (value) SetSneaking(false);
+            IsClimbing = value;
+            _lastGroundedTime = falling ? float.MinValue : Time.time; // let go: falling at once, no jump off thin air
+            GameLog.Info(TAG, $"IsClimbing: {value}");
+        }
+
+        // A reaction takes the body off the ladder: its trigger can't cut the climb's own blend (PlayerClimbing lets go next).
+        private void CutClimbPose()
+        {
+            if (IsClimbing && _playerAnimator != null) _playerAnimator.StopClimb(true);
         }
 
         /// <summary>
@@ -113,7 +135,7 @@ namespace Game.Player
         public bool IsDead { get; private set; }
 
         /// <summary>Footsteps muted while the body moves without walking (roll, attack lunge, stagger / knockdown, death).</summary>
-        public bool SuppressFootsteps => IsDead || IsDodging || IsAttacking || IsIncapacitated || IsSwimming || IsExecuting;
+        public bool SuppressFootsteps => IsDead || IsDodging || IsAttacking || IsIncapacitated || IsSwimming || IsExecuting || IsClimbing;
 
         /// <summary>
         /// Stance reaction (spec-player-stance-stagger-knockdown), written by <c>PlayerStance</c> through
@@ -209,7 +231,7 @@ namespace Game.Player
         /// <summary>
         /// True when a potion drink may start. The open inventory (cursor unlocked) is allowed — not <see cref="IsBusy"/>.
         /// </summary>
-        public bool CanDrink() => EvaluateCanDrink(IsDead, IsIncapacitated, IsExecuting, IsScriptedHold, IsInDialogue,
+        public bool CanDrink() => !IsClimbing && EvaluateCanDrink(IsDead, IsIncapacitated, IsExecuting, IsScriptedHold, IsInDialogue,
             IsDrinking, IsAttacking, IsBlocking, IsDodging, IsAirborne, IsSwimming, IsSwitchingWeapon, IsAiming);
 
         /// <summary>Pure drink gate (tested in DrinkTimelineTests).</summary>
@@ -419,6 +441,7 @@ namespace Game.Player
             if (IsDead) return;
             IsStaggered = true;
             SetSneaking(false);
+            CutClimbPose();
             if (_playerAnimator != null) _playerAnimator.PlayStagger(variant);
         }
 
@@ -429,6 +452,7 @@ namespace Game.Player
             IsStaggered = false;
             IsKnockedDown = true;
             SetSneaking(false);
+            CutClimbPose();
             if (_playerAnimator != null) _playerAnimator.PlayKnockDown();
         }
 
@@ -478,6 +502,7 @@ namespace Game.Player
                 _playerAnimator.SetBlocking(false, false);
                 _playerAnimator.SetAiming(false);
                 _playerAnimator.ClearStanceReaction();
+                CutClimbPose();
                 _playerAnimator.SetUnconscious(true);
                 return;
             }
@@ -532,6 +557,7 @@ namespace Game.Player
                 _playerAnimator.SetDrinking(false);
                 _playerAnimator.ClearStanceReaction(); // an untaken Stagger / KnockDown must not fire after Death
                 _playerAnimator.SetUnconscious(false); // release the held knockdown; Death (AnyState) takes over
+                CutClimbPose();
                 _playerAnimator.PlayDeath();
             }
             else
@@ -585,7 +611,7 @@ namespace Game.Player
         /// while the cursor is unlocked, and clicking a bar slot with the inventory open must still equip. Dialogue /
         /// incapacitated / executing are gated by ActionBarSystem.TryUseSlot.
         /// </summary>
-        public bool CanChangeEquipment() => !IsScriptedHold &&
+        public bool CanChangeEquipment() => !IsScriptedHold && !IsClimbing &&
             EvaluateCanChangeEquipment(IsDead, IsAttacking, IsBlocking, IsAiming, IsDodging, IsAirborne, IsSwitchingWeapon, IsDrinking);
 
         /// <summary>

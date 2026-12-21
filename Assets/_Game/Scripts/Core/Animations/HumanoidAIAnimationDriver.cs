@@ -43,6 +43,7 @@ namespace Game.Animations
         private bool _ragdollActive;
         private bool _warnedWarningNotImplemented;
         private bool _isInCombat;
+        private bool _falling;
         private float _upperBodyWeight;
         private float _combatLocomotion;
         private DialogueGesturePlayer _gestures;
@@ -134,8 +135,9 @@ namespace Game.Animations
             Vector3 localVelocity = transform.InverseTransformDirection(worldHoriz);
             float normX = Mathf.Clamp(localVelocity.x / _runSpeed, -1f, 1f);
             float normZ = Mathf.Clamp(localVelocity.z / _runSpeed, -1f, 1f);
+            if (_bridge.IsClimbing) normX = normZ = 0f; // the small step on / off the rungs is the climb clip's, not a walk
             _bridge.SetMovement(normX, normZ);
-            _bridge.SetGrounded(true);
+            _bridge.SetGrounded(!_falling);
             _bridge.SetRising(false);
         }
 
@@ -229,7 +231,11 @@ namespace Game.Animations
         {
             _turns?.Cut(Time.frameCount);
             _bridge?.DropActivityBlend();
+            _bridge?.StopClimb(true);
         }
+        public override bool PlayClimb(Game.World.LadderPose pose) => _bridge != null && !_ragdollActive && _bridge.PlayClimb(pose);
+        public override void SetFalling(bool falling) => _falling = falling;
+        public override void StopClimb() => _bridge?.StopClimb(false);
         public override void SetSleeping(bool asleep) => _bridge?.SetSleeping(asleep);
         public override bool SetActivity(int stateHash, float blendTime)
         {

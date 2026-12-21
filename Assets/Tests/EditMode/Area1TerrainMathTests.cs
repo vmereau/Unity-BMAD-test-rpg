@@ -283,6 +283,21 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void ClipOutsideRect_Turned_ClipsAgainstTheTurnedSides()
+        {
+            // A 2 x 2 square turned 45 degrees reaches 1.414 along the axes, 1 along its own.
+            Vector2 a = new Vector2(-5f, 0f), b = new Vector2(0f, 0f);
+            Assert.IsTrue(Area1TerrainMath.ClipOutsideRect(ref a, ref b, Vector2.zero, Vector2.one * 2f, 45f));
+            Assert.AreEqual(new Vector2(-5f, 0f), a, "the end outside keeps its exact place");
+            Assert.AreEqual(-Mathf.Sqrt(2f), b.x, 0.001f);
+
+            // Unity's sense: a 6 x 1 box turned 90 degrees about y runs along z.
+            a = new Vector2(0f, -8f); b = new Vector2(0f, 0f);
+            Assert.IsTrue(Area1TerrainMath.ClipOutsideRect(ref a, ref b, Vector2.zero, new Vector2(6f, 1f), 90f));
+            Assert.AreEqual(-3f, b.y, 0.001f);
+        }
+
+        [Test]
         public void CutPanels_SplitsEachSegmentEvenly_AndKeepsCorners()
         {
             var line = new[] { new Vector2(0f, 0f), new Vector2(9f, 0f), new Vector2(9f, 4f) };

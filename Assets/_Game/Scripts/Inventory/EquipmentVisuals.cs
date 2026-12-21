@@ -50,6 +50,7 @@ namespace Game.Inventory
         private Dictionary<string, Transform> _skeleton;
         private readonly List<string> _missingBones = new List<string>();
         private bool _isInCombat = false;
+        private bool _handsFree;
 
         /// <summary>The currently instantiated armor visual, or null. Polled by NpcSkinTone to tone a newly built armor.</summary>
         public GameObject ArmorVisual => _armorVisual;
@@ -61,6 +62,8 @@ namespace Game.Inventory
         public WeaponArchetypeSO CurrentArchetype => _currentArchetype;
         /// <summary>True once the weapon visual sits in the hand (set by SetCombatState, i.e. at the draw's WeaponSwap).</summary>
         public bool IsDrawn => _isInCombat;
+        /// <summary>Drawn and really in the hand: false while the hands are needed for a ladder (<see cref="SetHandsFree"/>).</summary>
+        public bool WeaponInHand => _isInCombat && !_handsFree;
         /// <summary>True while the default controller is forced over the weapon's override (NPC fists with a weapon equipped).</summary>
         public bool IsForcingDefaultController => _forceDefaultController;
         /// <summary>Hand socket the drawn weapon uses for the current archetype (no warning side effect).</summary>
@@ -161,13 +164,25 @@ namespace Game.Inventory
 
         private void HandleEquipmentChanged(bool _) => Refresh(true);
 
+        /// <summary>
+        /// Both hands needed (climbing a ladder): a drawn weapon shows in its sheath, the shield on the back, the torch not at
+        /// all. The drawn state itself stays (<see cref="IsDrawn"/>), so everything is back in hand on false.
+        /// </summary>
+        public void SetHandsFree(bool handsFree)
+        {
+            if (_handsFree == handsFree) return;
+            _handsFree = handsFree;
+            SetCombatState(_isInCombat);
+        }
+
         public void SetCombatState(bool isInCombat)
         {
             _isInCombat = isInCombat;
+            bool inHand = WeaponInHand;
             PlaceShield(); // follows the weapon: in hand once drawn, on the back otherwise
             PlaceTorch(); // in hand unless a two-hander / bow is now drawn
             if (_weaponVisual == null) return;
-            var targetSocket = isInCombat ? CurrentDrawnSocket() : CurrentSheathSocket();
+            var targetSocket = inHand ? CurrentDrawnSocket() : CurrentSheathSocket();
             if (targetSocket == null)
             {
                 GameLog.Warn(TAG, $"SetCombatState({isInCombat}): target socket is null — weapon visual not moved. Check socket assignments on EquipmentVisuals.");
@@ -176,7 +191,7 @@ namespace Game.Inventory
             _weaponVisual.transform.SetParent(targetSocket, worldPositionStays: false);
             _weaponVisual.transform.localPosition = Vector3.zero;
             _weaponVisual.transform.localRotation = Quaternion.identity;
-            ApplyCombatVisibility(_weaponVisual, isInCombat);
+            ApplyCombatVisibility(_weaponVisual, inHand);
             GameLog.Info(TAG, $"Weapon visual moved to {targetSocket.name}");
         }
 
@@ -237,7 +252,7 @@ namespace Game.Inventory
             if (weapon == null || _weaponSocket == null) return;
 
             _currentArchetype = (weapon as WeaponSO)?.archetype;
-            var sheathSocket = _isInCombat ? null : CurrentSheathSocket();
+            var sheathSocket = WeaponInHand ? null : CurrentSheathSocket();
             var targetSocket = sheathSocket != null ? sheathSocket : CurrentDrawnSocket();
             if (weapon.equipVisualPrefab != null)
             {
@@ -247,7 +262,7 @@ namespace Game.Inventory
                 ApplyArchetypePoses(_weaponVisual, _currentArchetype);
                 _weaponDrawn = _weaponVisual.transform.Find("Drawn");
                 if (_currentArchetype == previousArchetype) SetCarryWeight(previousCarryWeight); // rebuilt mid-idle: keep the seat
-                ApplyCombatVisibility(_weaponVisual, _isInCombat);
+                ApplyCombatVisibility(_weaponVisual, WeaponInHand);
                 GameLog.Info(TAG, $"Weapon visual attached (prefab: {weapon.equipVisualPrefab.name})");
             }
             else
@@ -302,7 +317,7 @@ namespace Game.Inventory
         {
             _shieldHeld = false;
             if (_shieldVisual == null) return;
-            bool held = ShouldHoldShield(true, _isInCombat, _weaponVisual != null,
+            bool held = ShouldHoldShield(true, WeaponInHand, _weaponVisual != null,
                 _equipmentSystem.GetEquipped(EquipmentSlot.Weapon) as WeaponSO);
             Transform socket = held ? ResolveOffhandSocket(DrawnSocket, _weaponSocket, _leftWeaponSocket) : null;
             if (held && socket == null)
@@ -395,7 +410,7 @@ namespace Game.Inventory
         {
             _torchHeld = false;
             if (_torchVisual == null) return;
-            bool held = ShouldHoldTorch(true, _isInCombat, _equipmentSystem.GetEquipped(EquipmentSlot.Weapon) as WeaponSO);
+            bool held = !_handsFree && ShouldHoldTorch(true, _isInCombat, _equipmentSystem.GetEquipped(EquipmentSlot.Weapon) as WeaponSO);
             if (held && _leftWeaponSocket == null)
             {
                 WarnTorchSocketOnce("_leftWeaponSocket is not assigned — the torch stays hidden");

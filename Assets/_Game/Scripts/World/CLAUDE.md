@@ -29,6 +29,7 @@
 | `LockpickRules` | **Static, pure.** Key / skill / lockpick evaluation + failure toast text → `INTERACTION.md` |
 | `Bed` / `SleepSystem` / `SleepRules` | Bed prompt (player + NPC beds), player sleep flow, pure hour-picker math → `INTERACTION.md` |
 | `Seat` | Sit prompt (player + NPC routine Sit), one per place; player side `Scripts/Player/PlayerSeating` → `INTERACTION.md` → Seats |
+| `Ladders/Ladder` / `LadderClimb` / `LadderRules` / `NpcLadderUser` | Ladders the player climbs and NPCs path over → `Ladders/CLAUDE.md` |
 | `DialogueSystem` | Drives NPC dialogue flow: forced lines / topics, choices, give-item, close requests → `DIALOGUE_SYSTEM.md` |
 | `ChoiceItemRules` | **Static, pure.** `Locate` a choice's required item in bag or equipment → `DIALOGUE_SYSTEM.md` |
 | `TopicUnlockEvaluator` | **Static, pure.** Evaluates memory unlock/invalidation by querying `WorldStateManager` world facts. No instance state. |

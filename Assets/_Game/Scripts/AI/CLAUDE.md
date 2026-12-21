@@ -173,6 +173,8 @@ shows its world-space `EntityUI` on hover. `NameTag` is null-guarded (`""` witho
   (`_previousHealth` zeroed first, so it is never read as a hit). Hostile NPCs too (aggro target set, blows still lethal).
   **Limits:** a toll, trespass or refused-return brawl comes back as a plain brawl (its owner — `TollGate`, the trespass /
   theft flags — is not a participant); NPCs fighting *for* the player, and NPC-vs-NPC fights, are not recorded.
+- **Ladders** (`Scripts/World/Ladders/CLAUDE.md`): the brain waits while `NpcLadderUser.IsOnLadder`, chases through
+  `Ladder.ChasePoint`, and stands aside in Idle / Patrolling / Searching while `IsGivingWay` (`TickGiveWay`: the states that set their goal once).
 - **`EntityBrain.EndBrawl(target)`**: disengages a fight with that target back to the routine (story sequences calling off a
   scripted brawl); no-op otherwise.
 - **Anything an NPC says** goes through `RaiseBark(BarkKind, shared set, duration, priority)` → `OnSpeechRequested`

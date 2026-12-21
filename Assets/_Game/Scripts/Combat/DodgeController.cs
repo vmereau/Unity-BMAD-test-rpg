@@ -128,7 +128,8 @@ namespace Game.Combat
 
         private void OnDodgeStarted(InputAction.CallbackContext ctx)
         {
-            if (_stateManager.IsIncapacitated || _stateManager.IsExecuting || _stateManager.IsSeated) return; // staggered / knocked down / stomping / seated
+            if (_stateManager.IsIncapacitated || _stateManager.IsExecuting || _stateManager.IsSeated
+                || _stateManager.IsClimbing) return; // staggered / knocked down / stomping / seated / on a ladder (Dodge lets go there)
             if (_stateManager.IsSwimming) return;
             if (_stateManager.IsDrinking) return; // committed to the potion (spec-potion-drink-animation)
 

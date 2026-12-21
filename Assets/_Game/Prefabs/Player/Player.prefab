@@ -569,6 +569,7 @@ GameObject:
   - component: {fileID: 6329339934521678921}
   - component: {fileID: 8288899860052205725}
   - component: {fileID: 5410645596248942812}
+  - component: {fileID: 3557714077327051293}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -1236,6 +1237,7 @@ MonoBehaviour:
   _statusEffects: {fileID: 4294196649070488938}
   _stance: {fileID: 2172086601274250965}
   _seating: {fileID: 5410645596248942812}
+  _climbing: {fileID: 3557714077327051293}
   _newGameEquipment:
   - {fileID: 11400000, guid: c0014f3752cdfd644a65300fd1bae37d, type: 2}
 --- !u!114 &464579833497779598
@@ -1688,6 +1690,24 @@ MonoBehaviour:
   _stateManager: {fileID: 212298241250081144}
   _characterController: {fileID: 2359178426121249023}
   _controller: {fileID: 1472347261729272162}
+--- !u!114 &3557714077327051293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1869a801a982704abd1fe5ba9ae8d32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Player.PlayerClimbing
+  _onLadderRequested: {fileID: 11400000, guid: 1e0d6b9d3c7da504ea7e19d93767e8ed, type: 2}
+  _stateManager: {fileID: 212298241250081144}
+  _characterController: {fileID: 2359178426121249023}
+  _controller: {fileID: 1472347261729272162}
+  _animationDriver: {fileID: 6674985875769025117}
+  _equipmentVisuals: {fileID: 3975145126963483010}
 --- !u!1 &2908738489711061366
 GameObject:
   m_ObjectHideFlags: 0

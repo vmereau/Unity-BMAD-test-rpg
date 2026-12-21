@@ -63,6 +63,19 @@ namespace Game.Editor.World
             return true;
         }
 
+        /// <summary>The same against a rectangle turned by <paramref name="yaw"/> degrees (Unity's sense, about y).</summary>
+        public static bool ClipOutsideRect(ref Vector2 a, ref Vector2 b, Vector2 center, Vector2 size, float yaw)
+        {
+            float angle = yaw * Mathf.Deg2Rad, cos = Mathf.Cos(angle), sin = Mathf.Sin(angle);
+            Vector2 ToLocal(Vector2 p) => new Vector2(p.x * cos - p.y * sin, p.x * sin + p.y * cos);
+            Vector2 ToWorld(Vector2 p) => new Vector2(p.x * cos + p.y * sin, p.y * cos - p.x * sin);
+            Vector2 la = ToLocal(a - center), lb = ToLocal(b - center), oldA = la, oldB = lb;
+            if (!ClipOutsideRect(ref la, ref lb, Vector2.zero, size)) return false;
+            if (la != oldA) a = center + ToWorld(la);
+            if (lb != oldB) b = center + ToWorld(lb);
+            return true;
+        }
+
         /// <summary>Distance to a polyline, plus the 0..1 position along its nearest segment's whole length.</summary>
         public static float PolylineDistance(Vector2 point, IReadOnlyList<Vector2> line, out float along)
         {

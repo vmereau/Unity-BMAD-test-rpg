@@ -198,6 +198,18 @@ namespace Game.Editor.World
             // The fort's stone wall stands on one palisade line (FortWallsBuilder): that line's panels are still counted, so
             // every later Panel_NNN keeps its name, but none is built. Without the fort's prefab the palisade is built as before.
             string stoneLine = FortWallsBuilder.CanSeat(features, out FortWallsBuilder.Facts fort, out _) ? fort.ReplacedPalisade : null;
+            // The arrival towers' log walls are the fence where they stand: no panel runs into one.
+            var towers = new List<Vector2>();
+            float towerYaw = 0f;
+            if (CampGatesBuilder.CanSeat(features, CampGatesBuilder.ARRIVAL_GATE, out CampGatesBuilder.Facts arrival, out _, out _))
+            {
+                towerYaw = arrival.Yaw;
+                foreach ((string _, float z, float _, float _) in CampGatesBuilder.TowerPads)
+                {
+                    Vector3 offset = arrival.Rotation * new Vector3(0f, 0f, z);
+                    towers.Add(arrival.Centre + new Vector2(offset.x, offset.z));
+                }
+            }
             foreach (string id in FenceIds)
             {
                 var group = new GameObject(id).transform;
@@ -214,6 +226,15 @@ namespace Game.Editor.World
                     inLine++;
                     if (!Area1TerrainMath.ClipOutsideRect(ref a, ref b, warehouseAt, warehouseSize)) // its walls are the fence here
                     {
+                        canRunOn = false;
+                        continue;
+                    }
+                    bool inTower = false;
+                    foreach (Vector2 tower in towers)
+                        inTower |= !Area1TerrainMath.ClipOutsideRect(ref a, ref b, tower, Vector2.one * (CampGatesBuilder.TOWER_FENCE_HALF * 2f), towerYaw);
+                    if (inTower) // counted, so every later Panel_NNN keeps its name
+                    {
+                        count++;
                         canRunOn = false;
                         continue;
                     }

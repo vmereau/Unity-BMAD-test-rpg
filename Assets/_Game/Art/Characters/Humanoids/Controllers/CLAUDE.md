@@ -138,6 +138,15 @@ and sets `InActivity`. A rebuild removes only `Activity_` states and adds the `I
 `work …` / `sit …`; the state name is the contract with `NpcActivityCatalog` and `Seat._sitState` (`NpcActivityTests`
 check both). Speeds per clip and take ranges live in the builder's `Speeds` / `Takes` tables.
 
+### Climb states (Base Layer — player and NPCs, spec-climbable-ladders-arrival-towers)
+
+`Climb_Ladder` (loop) and `Climb_Top` (step onto the deck; played backwards going down), written with their clips by
+`Tools/Characters/Build Climb Clips` (`Editor/Characters/ClimbClipBuilder`) from two Mixamo FBX in `Animations/Climbing/`.
+**They run on motion time** (`ClimbPhase`, `ClimbTop`), set each frame from the climber's height, so hands stay on the rungs
+at any speed. No entry transition (`HumanoidAnimationBridge.PlayClimb` crossfades), one exit on `IsClimbing` false. The
+builder takes the travel out of the clips with the same curve the code moves the body by (`LadderRules.TopStep`): change
+one and rebuild, never edit the clips.
+
 ### Sneak states (Base Layer)
 
 `LockOn Locomotion` → `Stand To Sneak` → `Sneak Locomotion` (2D freeform blend tree on VelocityX/Z:

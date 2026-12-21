@@ -1,0 +1,111 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Game.World
+{
+    public enum LadderEnd { Foot, Top }
+
+    /// <summary>
+    /// Pure ladder rules (spec-climbable-ladders-arrival-towers): clip timing, who may get on, how far a climber can go
+    /// before the next one, when an NPC gives way, and which end a chaser heads for. Heights are metres from the ladder's
+    /// foot to a climber's feet; directions are +1 (up) / -1 (down). Tested by <c>LadderRulesTests</c>.
+    /// </summary>
+    public static class LadderRules
+    {
+        /// <summary>Another climber on the ladder, as the rules see it.</summary>
+        public readonly struct Climber
+        {
+            public readonly float Height;
+            public readonly int Direction;
+            /// <summary>The player, hanging still: he may stay there for good, so nobody waits behind him.</summary>
+            public readonly bool Parked;
+            public Climber(float height, int direction, bool parked = false)
+            {
+                Height = height;
+                Direction = direction;
+                Parked = parked;
+            }
+        }
+
+        /// <summary>Normalized time of the climb loop at a height: the rungs are met whichever way the climber moves.</summary>
+        public static float LoopPhase(float height, float loopHeight) =>
+            loopHeight > 0f ? Mathf.Repeat(height / loopHeight, 1f) : 0f;
+
+        /// <summary>
+        /// Share of the step-off's rise and of its forward travel done at normalized time <paramref name="t"/>. The clip
+        /// builder takes this same curve out of the clip, so body and clip agree whatever the shape: up first, then over.
+        /// </summary>
+        public static void TopStep(float t, out float rise, out float forward)
+        {
+            rise = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.7f, t));
+            forward = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 1f, t));
+        }
+
+        /// <summary>End nearest to a standing height.</summary>
+        public static LadderEnd NearestEnd(float height, float ladderHeight) =>
+            height > ladderHeight * 0.5f ? LadderEnd.Top : LadderEnd.Foot;
+
+        /// <summary>No climber within <paramref name="gap"/> of that end.</summary>
+        public static bool IsEndClear(LadderEnd end, float topHeight, float gap, IReadOnlyList<Climber> others)
+        {
+            for (int i = 0; i < others.Count; i++)
+                if (end == LadderEnd.Foot ? others[i].Height < gap : others[i].Height > topHeight - gap) return false;
+            return true;
+        }
+
+        /// <summary>Someone on the ladder moves the other way.</summary>
+        public static bool HasOpposed(int direction, IReadOnlyList<Climber> others)
+        {
+            for (int i = 0; i < others.Count; i++)
+                if (others[i].Direction == -direction) return true;
+            return false;
+        }
+
+        /// <summary>An NPC gets on only behind climbers going its way; the player only needs the end to be clear.</summary>
+        public static bool CanGetOn(LadderEnd end, bool isPlayer, float topHeight, float gap, IReadOnlyList<Climber> others) =>
+            IsEndClear(end, topHeight, gap, others)
+            && (isPlayer || !HasOpposed(end == LadderEnd.Foot ? 1 : -1, others));
+
+        /// <summary>
+        /// Height after a move of <paramref name="delta"/>, stopped <paramref name="gap"/> short of the next climber that
+        /// way. Someone already closer than the gap can still move away.
+        /// </summary>
+        public static float Advance(float height, float delta, float gap, IReadOnlyList<Climber> others)
+        {
+            float target = height + delta;
+            for (int i = 0; i < others.Count; i++)
+            {
+                float other = others[i].Height;
+                if (delta > 0f && other > height) target = Mathf.Min(target, Mathf.Max(height, other - gap));
+                else if (delta < 0f && other < height) target = Mathf.Max(target, Mathf.Min(height, other + gap));
+            }
+            return target;
+        }
+
+        /// <summary>The nearest climber ahead, if any.</summary>
+        public static bool TryGetNextAhead(float height, int direction, IReadOnlyList<Climber> others, out Climber next)
+        {
+            next = default;
+            bool found = false;
+            for (int i = 0; i < others.Count; i++)
+            {
+                float distance = (others[i].Height - height) * direction;
+                if (distance <= 0f || (found && distance >= (next.Height - height) * direction)) continue;
+                next = others[i];
+                found = true;
+            }
+            return found;
+        }
+
+        /// <summary>
+        /// An NPC held up goes back once it has been stuck for <paramref name="limit"/> s against someone coming the other
+        /// way, or against the player hanging still. Behind someone going its own way it waits, however long.
+        /// </summary>
+        public static bool ShouldGoBack(float height, int direction, float stuckSeconds, float limit, IReadOnlyList<Climber> others) =>
+            stuckSeconds >= limit && TryGetNextAhead(height, direction, others, out Climber next)
+            && (next.Parked || next.Direction == -direction);
+
+        /// <summary>Two heights a ladder apart.</summary>
+        public static bool IsOtherLevel(float a, float b, float levelHeight) => Mathf.Abs(a - b) >= levelHeight;
+    }
+}

@@ -4,7 +4,7 @@
 > `CompoundGate` (the compound's cart gate), `FortGate` and `FieldsGate` (the ramp's twin gates), `QuarryGate` (toll
 > gate) and `WoodGate` (the lumberjacks'). Look and build brief: `Art/Environment/Camp/GATES_CONCEPTS.md`; wood
 > rules: `Art/Environment/Camp/CLAUDE.md`. The dock and wilderness gates are older: `Prefabs/World/DockGate/CLAUDE.md`.
-> Spec: `spec-area-1-camp-gates`.
+> Specs: `spec-area-1-camp-gates`, `spec-climbable-ladders-arrival-towers` (the towers).
 
 ---
 
@@ -14,6 +14,7 @@ The six prefabs are **generated**: never edit them or their scene instances' mes
 
 | Step | What | Writes |
 |------|------|--------|
+| 0 | `Tools/World/Level Arrival Tower Ground` (`CampGatesBuilder.LevelTowerGround`, safe to repeat), then the sculpt capture | the terrain under both towers and the landing before the south doorway |
 | 1 | `Tools/World/Capture Camp Gates Ground` (`CampGatesBuilder.CaptureGround`) | `models/camp gates/Source~/camp_gates_ground.json`: the ground round each gate, in its frame |
 | 2 | `Art/Environment/Camp/models/camp gates/Source~/build_camp_gates.py` in Blender (`blender -b -P`) | `CampGates.fbx`, `CampGates.json` (parts file), `Source~/CampGates.blend` |
 | 3 | `Tools/World/Build Camp Gate Prefabs` (`CampGatesBuilder`) | `Prefabs/World/CampGates/<Gate>.prefab` |
@@ -26,6 +27,8 @@ The six prefabs are **generated**: never edit them or their scene instances' mes
 - **Parts file** (`version` 1): `{triangles, perGate, total, gates: [{name, feature, centre, yaw, groundY, pieces}]}`;
   each piece holds its pose in the gate's frame, its meshes (bake `notWalkable` or `ignore`: parts `Iron`, `Rope`,
   `Straw`, `Banner` are ignored, the rest Not Walkable), box colliders, Not Walkable boxes, lights and kit lanterns.
+  The tower walls' boxes leave the loopholes open (`pierced_box`) and the hip roof's are stepped: no unseen solid. A new
+  opening in the mesh needs its hole in the boxes.
   `GuardPostBuilder.BuildPiece` builds them.
 - **Materials:** the importer holds the warehouse's remaps (`Wh_Frame` → `M_Camp_PalisadeLog`, `Wh_Tarp` →
   `M_Camp_Straw`, `Wh_Wood` → `M_Camp_HutShell`, …). A new slot needs a remap, or the build refuses the model.
@@ -33,22 +36,26 @@ The six prefabs are **generated**: never edit them or their scene instances' mes
   (`CampGatesBuilder.CanSeat`: point and yaw within the tolerances). Otherwise the tool logs an error naming what to
   rerun and builds the graybox gate (compound, fort, fields, arrival) or nothing (quarry, wood: they had no graybox).
   The root is seated again after the hand edits are applied, so a stale edit of the old graybox root can't move it.
-- Budget: 20,500 triangles for the six (arrival 10,272, compound 2,592, fort 1,829, fields 2,059, quarry 1,392, wood
+- **Tower ground.** Step 0 must run again after any terrain run that loses the sculpt: the towers' floors are fitted to those
+  levels (`pads` in the ground capture).
+- **Ladders.** The parts file's `ladders` list (name, foot position, yaw, height, half width) becomes a "Ladder (climb)" object in the
+  piece, wired to `LadderConfig` and `OnLadderRequested` (`Scripts/World/Ladders/CLAUDE.md`).
+- Budget: 27,642 triangles for the six (arrival 17,414, compound 2,592, fort 1,829, fields 2,059, quarry 1,392, wood
   2,356); the tests hold 35,000.
 
 ## Pieces
 
 | Gate | Pieces (under `<Root>/Pieces`) | Lights |
 |------|--------------------------------|--------|
-| `ArrivalGate` | `Tower_S`, `Tower_N` (log cribs, platform breastwork, hip roof, each with a torch basket), `Gangway` (with the banner), `Leaf_S`, `Leaf_N`, `NoticePost` | one `Torch` per tower |
+| `ArrivalGate` | `Tower_S`, `Tower_N` (hollow log towers 3.4 m wide: doorway on the camp side, ladder inside, hatch, deck at 8.2 m with a breastwork, hip roof, each with a torch basket), `Gangway` (with the banner), `Leaf_S`, `Leaf_N`, `NoticePost` | one `Torch` per tower |
 | `CompoundGate` | `Gateway`, `Leaf_S`, `Leaf_N`, `Fenders`, `DropBar`, `Lantern` (kit lantern), `Crates` | the kit lantern's |
 | `FortGate` | `Gateway` (squared posts, 13 pointed logs on the lintel), `Torches`, `Leaf_S`, `Leaf_N` | two on `Torches` |
 | `FieldsGate` | `Gateway` (with the straw sheaf), `Hurdle`, `Box` | — |
 | `QuarryGate` | `Gateway` (propped posts, no lintel), `PropStones` (chalk tallies), `TollBar`, `Bucket` | — |
 | `WoodGate` | `Gateway` (with the horn), `Leaf` (saplings, flat against the outside wall), `Block` (with the axe) | — |
 
-Lights carry `ClockNightLight` (off by day and in edit mode); judge them in Play only. The arrival platforms are not
-reachable (no ladder, no stair), as agreed.
+Lights carry `ClockNightLight` (off by day and in edit mode); judge them in Play only. The gangway
+joins the two arrival decks, so either ladder reaches both.
 
 ## Moving a piece by hand
 
@@ -67,11 +74,13 @@ A change to a gate itself goes into the script, then the prefab build, Camp Edge
 `Tests/EditMode/CampGatesPrefabTests`: parts file read and malformed ones refused, the layout still on the fitted
 poses, every opening clear (cart-high box), the guards' spots free (`Spot_ArrivalGuard_Left` / `_Right`,
 `Spot_RacketGuard_QuarryGate`, `Spot_BarnGuard_Gate`, `WP_Docks_GuardPost_Gate`, by collider reach), lights are night
-lights, every piece where the parts file says with its meshes, modifiers, colliders and volumes, budget. They check
+lights, every piece where the parts file says with its meshes, modifiers, colliders and volumes, budget,
+each arrival tower climbable from its doorway to its deck. They check
 the layout as the script builds it, not hand-moved pieces.
 
 ## Known limits
 
+- Moving an arrival tower by hand leaves the palisade clip behind: Camp Edge cuts the logs where the layout puts the tower.
 - The fort gate's leaves open into the camp (downhill): outward they would hit the rising ramp.
 - The fort lintel's pointed logs stand apart: a picket rather than A3's logs pressed together.
 - The leaves don't move; shutting a gate is later gameplay.

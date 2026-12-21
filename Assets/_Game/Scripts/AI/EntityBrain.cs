@@ -408,6 +408,7 @@ namespace Game.AI
 
             if (_perception == null) _perception = GetComponent<EntityPerception>();
             _stance = GetComponent<EntityStance>(); // optional — no stance = never staggered
+            _ladders = GetComponent<NpcLadderUser>();
             _rest = GetComponent<MonsterRest>(); // optional — no rest = wanders in Idle as before
             _inventory = GetComponent<InventorySystem>(); // optional — no inventory = never loots a knocked-out player
             _armament = GetComponent<NpcArmament>(); // optional — no armament = unarmed humanoid / monster
@@ -604,11 +605,24 @@ namespace Game.AI
             }
             if (_restHeld) ReleaseRestHold();
 
+            // On a ladder (NpcLadderUser moves the body): the state waits — no swing, block, turn or new path.
+            if (IsOnLadder && _state != EntityState.Dead)
+            {
+                EndTactics();
+                HandleCooldowns();
+                if (_animationDriver != null) _animationDriver.DriveLocomotion(_agent);
+                return;
+            }
+
             // A glare cut short by another state (theft chase, fight, sleep...) is dropped; that state drives the agent.
             if (_pickpocketGlareTarget != null && _state != EntityState.Idle && _state != EntityState.Patrolling)
                 _pickpocketGlareTarget = null;
             // Same for a conversation: the state that took over drives the agent.
-            if (_state != EntityState.Idle && _state != EntityState.Patrolling) _conversing = false;
+            if (_state != EntityState.Idle && _state != EntityState.Patrolling)
+            {
+                _conversing = false;
+                if (_state != EntityState.Searching) _givingWay = false;
+            }
             switch (_state)
             {
                 case EntityState.Idle:       if (!TickConversation() && !TickPickpocketGlare()) HandleIdle();   break;
@@ -728,7 +742,7 @@ namespace Game.AI
         {
             if (TryDetectFromNonCombat()) return;
 
-            if (_agent.pathPending) return;
+            if (TickGiveWay() || _agent.pathPending) return;
 
             if (_routineWalk) { HandleRoutineArrival(); return; }
 
@@ -740,6 +754,46 @@ namespace Game.AI
         // --- Monster rest (spec-wolf-pair-meadow) ---
 
         private bool HasRest => _rest != null && _rest.isActiveAndEnabled;
+
+        private NpcLadderUser _ladders; // optional: only humanoid NPCs climb
+        private float _nextLevelRetry;
+
+        /// <summary>Climbing, stepping off or falling from a ladder: no decision, talk or action meanwhile.</summary>
+        public bool IsOnLadder => _ladders != null && _ladders.IsOnLadder;
+
+        private bool _givingWay;
+        private Vector3 _giveWayDestination;
+
+        // It gave up on a ladder someone was on: stand aside from its end until ladders are open again, then go on. Without
+        // this its next path, made without ladders, runs to the reachable point nearest its goal (outside the fence). For
+        // the states that set their goal once; those that ask every frame get the same from Ladder.ChasePoint.
+        private bool TickGiveWay()
+        {
+            if (_ladders == null || !_agent.isActiveAndEnabled || !_agent.isOnNavMesh) return false;
+            if (_ladders.IsGivingWay)
+            {
+                if (_givingWay) return true;
+                _givingWay = true;
+                _giveWayDestination = _agent.destination;
+                _agent.isStopped = false;
+                _agent.SetDestination(_ladders.AsidePoint);
+                return true;
+            }
+            if (!_givingWay) return false;
+            _givingWay = false;
+            _agent.isStopped = false;
+            _agent.SetDestination(_giveWayDestination);
+            return true;
+        }
+
+        // Stopped under (or over) a spot on another floor because the ladder was taken: ask for the way again now and then.
+        private bool ShouldRetryOtherLevel()
+        {
+            if (_ladders == null || !_ladders.WantsLadders || Time.time < _nextLevelRetry
+                || !LadderRules.IsOtherLevel(_idleOrigin.y, transform.position.y, _ladders.Config.otherLevelHeight)) return false;
+            _nextLevelRetry = Time.time + _ladders.Config.npcLevelRetry;
+            return true;
+        }
 
         private bool IsAtRestSpot()
         {
@@ -803,7 +857,7 @@ namespace Game.AI
                 // Pushed off the spot after arriving (player, avoidance) → walk back.
                 Vector3 offset = _idleOrigin - transform.position;
                 offset.y = 0f;
-                if (offset.magnitude > threshold * 2f && _agent.isOnNavMesh)
+                if ((offset.magnitude > threshold * 2f || ShouldRetryOtherLevel()) && _agent.isOnNavMesh)
                 {
                     _agent.isStopped = false;
                     _agent.SetDestination(_idleOrigin);
@@ -852,7 +906,7 @@ namespace Game.AI
         {
             if (TryDetectFromNonCombat()) return;
 
-            if (_agent.pathPending) return;
+            if (TickGiveWay() || _agent.pathPending) return;
 
             if (_agent.remainingDistance <= _persistentID.Entity.WaypointArrivalThreshold)
             {
@@ -946,8 +1000,10 @@ namespace Game.AI
         // faced: another one drops a running turn. tracking = it moves about: the NPC waits until it is well off its facing.
         private void TurnTo(Vector3 direction, Transform goal, bool tracking, float degPerSecond)
         {
-            // NpcDoorUser walks it out of the doorway and turns it: it faces its goal on the far side.
-            if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnOffMeshLink) return;
+            // NpcDoorUser walks it out of the doorway and turns it: it faces its goal on the far side. Waiting below a ladder
+            // it stands on a link too, but nothing moves it.
+            if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnOffMeshLink
+                && (_ladders == null || !_ladders.IsQueueing)) return;
             if (goal != _turnGoal) EndTurn();
             _turnGoal = goal;
             direction.y = 0f;
@@ -1037,7 +1093,8 @@ namespace Game.AI
                 return;
             }
 
-            _agent.SetDestination(chaseLastSeen ? _perception.LastSeenPosition : _currentTarget.Transform.position);
+            _agent.SetDestination(chaseLastSeen ? Ladder.ChasePoint(_perception.LastSeenPosition, transform, _ladders)
+                : Ladder.ChasePoint(_currentTarget.Transform, transform, _ladders));
         }
 
         private bool UsesTactics => _tactics != null && _tactics.IsAvailable;
@@ -1211,7 +1268,7 @@ namespace Game.AI
 
             if (!_searchArrived)
             {
-                if (_agent.pathPending) return;
+                if (TickGiveWay() || _agent.pathPending) return;
                 bool arrived = _agent.pathStatus == NavMeshPathStatus.PathInvalid ||
                                _agent.remainingDistance <= _persistentID.Entity.WaypointArrivalThreshold;
                 if (!arrived) return;
@@ -1547,7 +1604,7 @@ namespace Game.AI
             _agent.isStopped = false;
             _agent.speed = _persistentID.Entity.EngageSpeed;
             _agent.stoppingDistance = StealthConfig.theftCatchDistance * 0.8f;
-            _agent.SetDestination(thief.Transform.position);
+            _agent.SetDestination(Ladder.ChasePoint(thief.Transform, transform, _ladders));
             // No SetCombatState: chasing a thief is not combat (dialogue stays possible).
 
             WitnessProfileSO profile = _persistentID.Entity.WitnessProfile;
@@ -1814,7 +1871,7 @@ namespace Game.AI
             }
 
             // Unchanged last spot: no re-request every frame (a re-queued path would keep pathPending true).
-            Vector3 destination = sensed ? targetPos : _pursuitLastSeen;
+            Vector3 destination = sensed ? Ladder.ChasePoint(_currentTarget.Transform, transform, _ladders) : Ladder.ChasePoint(_pursuitLastSeen, transform, _ladders);
             if (sensed || (_agent.destination - destination).sqrMagnitude > 0.01f) _agent.SetDestination(destination);
         }
 
@@ -2048,7 +2105,7 @@ namespace Game.AI
             _agent.isStopped = false;
             // Seen: stop at the follow distance. Lost from view: walk right up to the last seen spot to look again, paced
             // by the distance to that spot (not to where the unseen player really is).
-            Vector3 destination = sensed ? targetPos : _pursuitLastSeen;
+            Vector3 destination = sensed ? Ladder.ChasePoint(_currentTarget.Transform, transform, _ladders) : Ladder.ChasePoint(_pursuitLastSeen, transform, _ladders);
             Vector3 toDestination = destination - transform.position;
             toDestination.y = 0f;
             _agent.speed = TheftDetection.ShouldWatchRun(toDestination.magnitude, config.trespassWatchRunDistance)
@@ -2743,7 +2800,7 @@ namespace Game.AI
             _agent.isStopped = false;
             _agent.speed = _persistentID.Entity.EngageSpeed;
             _agent.stoppingDistance = _interceptTalkDistance * 0.8f;
-            _agent.SetDestination(target.Transform.position);
+            _agent.SetDestination(Ladder.ChasePoint(target.Transform, transform, _ladders));
             GameLog.Info(TAG, $"{gameObject.name} intercepts {target.Transform.name}");
             return true;
         }
@@ -2854,7 +2911,7 @@ namespace Game.AI
             if (_agent.isActiveAndEnabled && _agent.isOnNavMesh && !_agent.pathPending)
             {
                 if (_agent.pathStatus == NavMeshPathStatus.PathInvalid) { AbortIntercept("target unreachable"); return; }
-                _agent.SetDestination(target.Transform.position);
+                _agent.SetDestination(Ladder.ChasePoint(target.Transform, transform, _ladders));
             }
         }
 
@@ -3177,6 +3234,8 @@ namespace Game.AI
         private void SetRoutineTargetCore(Transform spot, IReadOnlyList<Transform> route, bool snap, Game.World.Bed bed)
         {
             _hasRoutine = true;
+            _givingWay = false;
+            if (snap && _ladders != null) _ladders.StopGivingWay();
             _routineSpot = spot;
             Game.World.Bed newBed = bed != null && bed.IsNpcBed ? bed : null;
             // Time skip / load or another block: whatever woke it is long gone (a resend of the same bed keeps the wait).
@@ -3539,7 +3598,7 @@ namespace Game.AI
             _agent.isStopped = false;
             _agent.stoppingDistance = _persistentID.Entity.EngageStoppingDistance;
             _agent.speed = _persistentID.Entity.EngageSpeed;
-            _agent.SetDestination(_currentTarget.Transform.position);
+            _agent.SetDestination(Ladder.ChasePoint(_currentTarget.Transform, transform, _ladders));
             GameLog.Info(TAG, $"{gameObject.name} engaged {_currentTarget.Transform.name}");
         }
 
@@ -3579,6 +3638,7 @@ namespace Game.AI
             if (_meleeAttacker != null) _meleeAttacker.EndAttack();
             _state = EntityState.Searching;
             _searchInvestigating = investigate;
+            _givingWay = false; // a new goal
             _currentTarget = null;
             _agent.isStopped = false;
             _agent.stoppingDistance = 0f;
@@ -3586,6 +3646,7 @@ namespace Game.AI
             _searchTimer = _persistentID.Entity.SearchDuration;
             Vector3 destination = investigate ? _trespassHeardSpot
                 : _perception.HasLastSeenPosition ? _perception.LastSeenPosition : transform.position;
+            destination = Ladder.ChasePoint(destination, transform, _ladders);
             _hasTrespassHeardSpot = false;
             // Unreachable last seen position → search from where we stand.
             _searchArrived = !_agent.isOnNavMesh || !_agent.SetDestination(destination);
