@@ -67,6 +67,13 @@ Topics: `NightPatrol` (00–03 via `HourWindowFact_Night_00_03`, until caught: "
 
 ---
 
+## Quest Role — WolvesAtTheFarm (`docs/World/Quests/WolvesAtTheFarm.md`)
+
+`Wolves`: one brush-off while the quest runs (the wolves are on the other side of the fence). Hidden 00–03, and once he is
+caught or reported.
+
+---
+
 ## Asset Reference
 
 | Asset | Path |

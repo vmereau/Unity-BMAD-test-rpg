@@ -62,14 +62,23 @@ MonoBehaviour:
   prefab: {fileID: 7999054167717068420, guid: 6e36d857e371618449c425aa4f35c816, type: 3}
   memories:
   - {fileID: 11400000, guid: 1f83312502fad244abe85ccdcb178a05, type: 2}
+  - {fileID: 11400000, guid: 10d4624060ba80e4389337fc101c5600, type: 2}
+  - {fileID: 11400000, guid: 182cabecf93e647419381269741a9ba4, type: 2}
   - {fileID: 11400000, guid: 96e9d2f6fea414242837330a3913c77c, type: 2}
   - {fileID: 11400000, guid: 96213a47cff6e834a9bb2aa676ba5967, type: 2}
   - {fileID: 11400000, guid: 577ea812586162b4cbf3a8e48319b92b, type: 2}
+  - {fileID: 11400000, guid: 333def9bcd2157d46a05d262ce3f7fae, type: 2}
+  - {fileID: 11400000, guid: 973b439f911ac8c4d9e618087db3124e, type: 2}
+  - {fileID: 11400000, guid: b2541d8599bf46041999dc9f6ba2c620, type: 2}
   - {fileID: 11400000, guid: ab930c8906d7f4c49b9fe4045774f977, type: 2}
   - {fileID: 11400000, guid: 149921fc33f651f4da7e8aae674e7387, type: 2}
   - {fileID: 11400000, guid: aefcc802c22e6814caf626129ca69f0a, type: 2}
   - {fileID: 11400000, guid: 141990099b6e77a439843f5010d1df67, type: 2}
   - {fileID: 11400000, guid: f8f9884988781e64d9bc4ea4ef92fe28, type: 2}
+  - {fileID: 11400000, guid: a042f869e1587af488b4117705690061, type: 2}
+  - {fileID: 11400000, guid: caf118df52624854892a558dc16201ba, type: 2}
+  - {fileID: 11400000, guid: 9a1ce37ec579c4743b90a0558933ea01, type: 2}
+  - {fileID: 11400000, guid: c164189f84922064eaad112fc7538cbe, type: 2}
   - {fileID: 11400000, guid: ac19281b244b0d041a60b9d2aded243c, type: 2}
   _killedFact: {fileID: 11400000, guid: a0908207631af5f4eb40ac9ab4b0aa3e, type: 2}
   _metFact: {fileID: 11400000, guid: a7fde349d6dfe654b904e7dc828c0ad4, type: 2}
@@ -81,6 +90,7 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _recoveryConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
   _startingEquipment: []

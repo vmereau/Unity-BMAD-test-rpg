@@ -59,6 +59,17 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   par une note ? Note auteur (`KilledFact` en note) ou générée ? Comment une note en masque d'autres (par NPC : les
   notes `NpcLacksItemFact` de ce NPC cachées dès que son `KilledFact` est vrai) ? Règle du validateur associée.
 
+### Company audience: a number of quests, not a fixed list
+- **Date:** 2026-12-22 · **Status:** à designer
+- **Idea:** Voss's audience (`CompanyAudience`) opens once the player has finished about 10 quests out of about 15,
+  scattered across the NPCs of the camp and the work sites, instead of today's four required ones. No single quest is
+  necessary. A quest can also be finished in a way that doesn't count: hitting Reeve Pell in `WolvesAtTheFarm`
+  (`docs/World/Quests/WolvesAtTheFarm.md` → Company audience).
+- **To explore:** a computed fact that counts quests (list, number needed, a fact per quest that cancels its credit); the number while
+  fewer quests exist (e.g. 4 of 5: today's four and the wolves); when the audience fails, since one failed quest no longer closes
+  it; the lines of Voss, Pell and Osgar that name the thief and the count as if both were done; how the player sees
+  his progress; whether an offer already made can be withdrawn; the same rule for the gang?
+
 ## Player / Progression
 
 ### Light spell

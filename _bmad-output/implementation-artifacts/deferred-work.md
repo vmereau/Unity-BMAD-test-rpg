@@ -3018,9 +3018,6 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## Wolf meadow (spec-area-1-wolf-meadow, 2026-12-22)
 
-- **The fort from the hilltop** (103, -138): valley beeches at 60-77 m, outside the patch, hide it. For the valley forest spec.
-- **`MAX_TREES` (8,000)** thins the whole valley at random once reached; 4,548 trees today. Check it before the forest look
-  goes over the valley.
 - **`Game/Undergrowth`:** no second directional light, light layers or cookies, no lamp shadows; the vertex path would need
   a look if Screen Space Shadows is ever added.
 - **`LakeShoreParts`** reads its file without the finite and I/O checks `WolfMeadowParts` now has.
@@ -3036,3 +3033,20 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **Left out of the art pass:** kennels, barber-surgeon, workers' graves, muster board.
 - **`GarrisonBuilder`** does not refuse a mesh listed twice in its parts file, or a light with an unknown or repeated name
   (the script writes neither), and builds without a warning when StartingTown is closed, when hand-moved poses can't be checked.
+
+## Felling and Black Firs (spec-area-1-design-felling-black-firs, 2026-12-22)
+
+- **Climbing the mountain wall.** A player who keeps jumping climbs any bare rock face, up to the wall's firs (y 90). The
+  whole valley has it (`Editor/World/CLAUDE.md`, Climbability). A slope slide in `PlayerController` would close it without
+  invisible walls; it would touch the fight pit, the goat track and the cliffs of every site.
+- **Rock streaks.** The mountain wall's rock still repeats in vertical streaks outside the Black Firs' stretch (west wall behind
+  the wood camp): each region's spec treats its own.
+- **Camp paint drift.** 145 paint cells of the camp's window changed with the terrain run (rock for mud or grass on steep
+  parts): 111 on the lake shore (x 40..80, z 0..40), 34 by the arrival gate (x -60..-20, z 20..60). Today's rules differ from
+  the paint saved before.
+- **New undergrowth kinds need code.** Heather (the Heath), reeds and sedge (the Wet Ground) have no place in
+  `Area1WoodRules.Cover`, `Stand` and `Area1WoodPlanter.Kinds`. Move the kinds into `wilds.json` with the first region that
+  needs one.
+- **No test pins the meadow's accepted trunks** on the project's own data (only on made-up ground), nor the terrain run's
+  "model missing" error.
+- **The meadow's old logs (`Wood_Log_01`) have no collider:** the player walks through them.

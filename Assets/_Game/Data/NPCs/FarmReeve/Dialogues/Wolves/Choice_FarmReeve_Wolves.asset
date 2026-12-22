@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_FarmReeve_Wolves
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: I can't order anyone up there, you understand. It isn't farm work. But if somebody were to do something about those wolves, I would be really grateful. Really grateful. He wouldn't lose by it.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 56c09c254260fb94c8a61de8917d513e
+  choices:
+  - text: I'll see to your wolves.
+    requiredMemory: {fileID: 11400000, guid: 333def9bcd2157d46a05d262ce3f7fae, type: 2}
+    nextNode: {fileID: 11400000, guid: 8407d6af49123bf4e80bb6a5c7f98b48, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: e0b2c4cfb30a71f499295a527aa75626, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I've seen your calf. It's dead. I'll see to the wolves.
+    requiredMemory: {fileID: 11400000, guid: 182cabecf93e647419381269741a9ba4, type: 2}
+    nextNode: {fileID: 11400000, guid: 49cbd95258a38334e9dfc4f06171fac1, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: e0b2c4cfb30a71f499295a527aa75626, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: They're already dead, both of them.
+    requiredMemory: {fileID: 11400000, guid: 973b439f911ac8c4d9e618087db3124e, type: 2}
+    nextNode: {fileID: 11400000, guid: 629af7a96e03ab8469d8362b9bfd14ad, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: e0b2c4cfb30a71f499295a527aa75626, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: c2e7be884dadc2a47b16767e2ca4369c, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Not my problem.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

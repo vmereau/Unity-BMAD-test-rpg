@@ -117,14 +117,14 @@ How the general level-design ideas apply to this valley. Each pass checks its si
 | L9 | The Tooth | (140, −85), top 32 | exists (graybox) | Secondary. The quarry road wilds' crag on the scarp top; seen from the quarry opening, the ford and, far off, the camp square; vista V6 |
 | L10 | Stele row | (118.6, 16.2) → (120.4, 44.1), tallest top 3.6 | exists (placeholder stone) | Secondary. Five cut standing stones stepping from the stele point into the lake on the bearing of the ruins arch; seen from the gang house, the lake and the player's hut; overlook O7 |
 | L11 | Old beech | (73, −134), top ≈ 24 | exists | Secondary. One huge bare beech over the pale straw of the wolf meadow; seen from the quarry road's side (80, −98) and the farm; it marks the wolves' ground |
+| L12 | Charcoal smoke | (−135, −85), to y 40 | exists (placeholder clamp) | Secondary. A thin pale smoke over the Black Firs: the wood road's landmark from x −120 to −180, and the wood camp's; a red glow at night |
 
 **L3 waterfall:** the layout already says the river "rises as a spring or waterfall in the eastern mountains". A fall
 about 30 m high on the wall face is in line with the arrival road all the way, visible from the square, the docks and
 every vista. It gives the valley an east pole as the fort gives it a south one. Cost: a rock face, a water strip and
 spray; no gameplay.
 
-**Gaps:** the wood camp needs its own secondary (a charcoal plume, a tall dead tree with the gang's sign, a log
-chute) so it can be found from the wood road. The hunting camp needs L7 plus a sight corridor (S8).
+**Gaps:** the wood road is led by L12 since 2026-12-22. The hunting camp needs L7 plus a sight corridor (S8).
 
 ---
 
@@ -237,6 +237,9 @@ Full list with coordinates in `spatial.json` (`sightlines`). Checked by `area_vi
 | S14 | Gang house balcony (45, 56) → stele row | clear (checked by eye in the B4 capture: the stele and row stones 2–4; stone 1 stands behind the stele from there) | The row reads from the camp as made things in a line |
 | S15 | Stele point (120.5, 10.2) → ruins arch | clear | The row points at the ruins: the old world's two places answer each other across the lake |
 | S16 | Off the quarry road (80, −98) → the old beech | clear (lane in `wilds.json` → `wood`, checked by eye) | A bare giant over pale straw in a dark wood: the invitation, and the warning, of the wolf meadow |
+| S17 | Meadow hilltop (103, −138) → fort tower | clear (lane in `wilds.json` → `wood`) | The Company watches the wolves' ground too |
+| S18 | Wood road (−140, 5) → charcoal smoke | clear (three `low` lanes: only standing trees felled) | The wood road had no landmark at all |
+| S19 | Wood camp (−224, −8) → charcoal smoke | clear | The camp sees who works beyond the line |
 
 ---
 
@@ -281,6 +284,8 @@ Rules for later passes:
   ring the player discovers: hunting grounds → NW plateau (V4) → back along the river; ruins ridge (V1) → ridge path
   east → river source (L3) → across to the quarry plateau (V2) → down the quarry road. Each link is a ridge path or a
   crossing found by looking from a vista.
+- **Fir loop (built 2026-12-22):** wood camp → charcoal clamp → dark glade → wolf meadow, 446 m, 111 s walking, no jump. It
+  joins the wood road's dead end to the quarry road wilds through the darkest place of the valley.
 
 ---
 
@@ -321,7 +326,10 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
   built): the straw bowl round (63, −126), the old beech L11, the den at (87, −132), the drag trail from the farm, the
   hilltop overlook O10, and the first patch of designed forest (x 45..115, z −160..−95). The dead calf on
   the den's shelf followed the same day. Left: sounds,
-  the same forest over the rest of the valley (own spec).
+  the same forest over the rest of the valley (region by region, `region-looks.md`).
+- **Felling and Black Firs queue** (massing 2026-12-22, `spec-area-1-design-felling-black-firs`; trees, ground and path are
+  final): `wood-camp`; `charcoal-clamp` (−135, −85), cleared 11 m round, smoke to y 40 must stay in S18 and S19, the path
+  goes round it; `dark-glade` (−20, −222), cleared 14 m round, slope under 5°.
 - `lake-shore` (built 2026-12-10, `spec-area-1-wilds-lake-shore`, `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md` →
   As built): the stream's inlet, the fishing cove on a gravel shelf at (109.6, 11.4), the stele point (headland to
   3.4 m at (120.5, 10.2)) with the stone row L10, broken banks with two beaches and a knoll. The cove's middle shows

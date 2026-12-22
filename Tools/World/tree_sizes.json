@@ -1,0 +1,31 @@
+{
+  "_about": "Size of each terrain tree model at scale 1, in metres, measured in Unity from its first LOD: top = height above its pivot, crown = half its mean width. Read by area_views.py, which finds a model by its prefab guid. Add a line when a model joins the terrain.",
+  "models": {
+    "SM_EuropeanBeech_L_02": {"guid": "abc00000000017518264023766144327", "top": 12.8, "crown": 4.2},
+    "SM_EuropeanBeech_L_03": {"guid": "abc00000000010198080389812662350", "top": 16.5, "crown": 2.9},
+    "SM_EuropeanBeech_XL_01": {"guid": "abc00000000001096249565822034040", "top": 25.3, "crown": 6.6},
+    "Wood_Fir_L_01": {"guid": "fe16f9f11a6ee754baa3e857bbe1460f", "top": 26.2, "crown": 5.8},
+    "Wood_Fir_L_02": {"guid": "d97e1170c3b726647b683381ff3ef45b", "top": 15.3, "crown": 4.7},
+    "Wood_Fir_M_01": {"guid": "55570b08acd65f04399f628165586a01", "top": 7.7, "crown": 1.8},
+    "Wood_Fir_S_01": {"guid": "113319f08b19c024bac6d11a30ba50ca", "top": 3.5, "crown": 1.6},
+    "Wood_Boulder_A": {"guid": "f25c09f9dc9fe454695b708416ffad0b", "top": 1.3, "crown": 1.9},
+    "Wood_Boulder_B": {"guid": "e14a8025e1fa9604aad43b95fcda7517", "top": 1.4, "crown": 1.3},
+    "Wood_Stump_01": {"guid": "1223d6cc602ef4348b99a81f43df5c9e", "top": 1.0, "crown": 0.8},
+    "Wood_Beech_S_01": {"guid": "5c190389bd4869840861b87ab2456dd1", "top": 3.2, "crown": 1.6},
+    "Wood_Beech_M_01": {"guid": "c2d676fc337925d4d95d24bdeab2f4dc", "top": 6.1, "crown": 1.5},
+    "Wood_Log_01": {"guid": "c672296251aa3b748a34d5f2d734d56d", "top": 0.6, "crown": 2.7},
+    "Wood_Dead_M_01": {"guid": "5eb6d6eaab5a73d4abf8f1efa952cd83", "top": 6.8, "crown": 1.8},
+    "Wood_Dead_XL_01": {"guid": "ba81a18d145330c4daab7e321cf9fed7", "top": 18.9, "crown": 2.9},
+    "Wood_Dead_M_02": {"guid": "235c9f50521967749bc5323b4be596eb", "top": 4.5, "crown": 0.4},
+    "Wood_Beech_XL_01": {"guid": "4411479bf043f0343870795353944e54", "top": 25.3, "crown": 6.6},
+    "Wood_Beech_XL_03": {"guid": "003a6a95b082a8d429ad0935030d5cdd", "top": 23.3, "crown": 5.0},
+    "Wood_Beech_L_02": {"guid": "40f1b79ad88e77d4fb0aac75ed125081", "top": 12.8, "crown": 4.2},
+    "Wood_Beech_L_03": {"guid": "ca8921aa054b8d14ea59f0eeef37b7f2", "top": 16.5, "crown": 2.9},
+    "Wood_Beech_L_01": {"guid": "c51be88c347609c45aa247e1bf665462", "top": 9.9, "crown": 2.4},
+    "Wood_Stump_Fresh": {"guid": "4e34c08365dddd74e915454d871a667e", "top": 0.67, "crown": 0.9},
+    "Wood_Log_Felled": {"guid": "f9753e1b3d3c56b459ca43479cd7e95a", "top": 0.63, "crown": 1.6},
+    "Wood_Brush_01": {"guid": "f940422ddd5555d44be617ae661bf34f", "top": 1.11, "crown": 1.4},
+    "Wood_RootPlate_01": {"guid": "50e7f0faa535c974fad7ec7864835e35", "top": 2.52, "crown": 2.2},
+    "Wood_Fir_Marked": {"guid": "5e0609982f12b0d41acc6c747893a33b", "top": 26.2, "crown": 5.8}
+  }
+}

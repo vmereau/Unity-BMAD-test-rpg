@@ -20,6 +20,7 @@
 | `Wilds/STREAM_CONCEPTS.md` | Generating or judging a wilds stream artwork (S1–S5), or before building the cave stream, its ford and footbridge (captures, prompts, build brief, verdicts) |
 | `Wilds/LAKE_SHORE_CONCEPTS.md` | Generating or judging a lake shore artwork (B1–B7), or before building the stream's inlet, the night fishing cove, the stele row and the banks (captures, prompts, build brief, verdicts) |
 | `Wilds/WOLF_MEADOW_CONCEPTS.md` | Generating or judging a wolf meadow artwork (M1–M6), or before building the wolves' bowl, den, drag trail and the first patch of designed forest (captures, prompts, build brief, verdicts) |
+| `Wilds/BLACK_FIRS_CONCEPTS.md` | Generating or judging an artwork of the Felling or the Black Firs (B1–B5), or before building the wood camp, the charcoal clamp or the dark glade (captures, prompts, build brief, as built) |
 
 ---
 
@@ -37,10 +38,11 @@ Art/Environment/
 └── Wilds/                       — quarry road wilds: `Materials/M_Stream_*`, `Textures/`, `models/footbridge/` and
                                    `models/lake shore/` (`LakeShore.fbx` + parts file `LakeShore.json`, both written by
                                    `Source~/build_lake_shore.py`: standing stones, fishing kit, drift logs, and where the
-                                   pack rocks and ferns go), `models/wolf meadow/` (same pattern), `Trees/Wood_*` and
+                                   pack rocks and ferns go), `models/wolf meadow/` (same pattern), `models/felling/`
+                                   (`Felling.fbx` by its `Source~/build_felling.py`: stumps, logs, brush, root plate, axed firs), `Trees/Wood_*` and
                                    `Undergrowth/Under_*` (terrain trees and details of the designed forest), textures
-                                   by `Source~/make_wood_textures.py`. Rules: `Editor/World/CLAUDE.md` → Wilds; look:
-                                   `STREAM_CONCEPTS.md`, `LAKE_SHORE_CONCEPTS.md`, `WOLF_MEADOW_CONCEPTS.md`
+                                   by `Source~/make_wood_textures.py` and `make_felling_textures.py`. Rules: `Editor/World/CLAUDE.md` → Wilds; look:
+                                   `STREAM_CONCEPTS.md`, `LAKE_SHORE_CONCEPTS.md`, `WOLF_MEADOW_CONCEPTS.md`, `BLACK_FIRS_CONCEPTS.md`
 Art/Artworks/Ruins/              — mood concepts (full scenes). `Artworks/Starting area/Ruins.png`
                                    is the pre-design concept, kept as the "before"
 └── Concepts/                    — ruin piece image-to-3D sheets (one object, off-white background) and their

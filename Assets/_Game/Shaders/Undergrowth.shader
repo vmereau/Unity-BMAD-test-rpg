@@ -24,6 +24,7 @@ Shader "Game/Undergrowth"
         _SwaySpeed ("Sway Speed", Float) = 1.2
         [Toggle(_VERTEX_LIGHT)] _VertexLight ("Light Per Vertex", Float) = 0
         _DepthBias ("Depth Bias (flat patches)", Float) = 0
+        _FarShade ("Shade Past The Shadow Distance (tree crowns)", Range(0, 1)) = 0
     }
 
     SubShader
@@ -54,6 +55,7 @@ Shader "Game/Undergrowth"
             float _SwaySpeed;
             float _DepthBias;
             float _VertexLight;
+            float _FarShade;
         CBUFFER_END
 
         struct Attributes
@@ -202,6 +204,8 @@ Shader "Game/Undergrowth"
                 half4 color = UniversalFragmentPBR(inputData, surface);
                 Light sun = GetMainLight(inputData.shadowCoord);
                 color.rgb += surface.albedo * sun.color * sun.shadowAttenuation * sun.distanceAttenuation * _Translucency * saturate(dot(-normalWS, sun.direction) + 0.5) * input.data.x;
+                // A crown is dark because it shades itself. Past the shadow distance nothing does, and a wood of firs turned pale.
+                color.rgb *= 1.0 - _FarShade * GetMainLightShadowFade(input.positionWS);
                 color.rgb = MixFog(color.rgb, input.data.z);
                 return half4(color.rgb, 1.0);
             }

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_FarmReeve_Wolves_CalfSeen
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Dead. Well, I didn't suppose they'd taken it home to raise. Then it stays at eight, and I can stop leaving the line open. You know where they den, so I needn't tell you. And I didn't ask you to go back, mind. I only said I'd be grateful.
+  nextNode: {fileID: 11400000, guid: 91c81a3c19b39ca4a81b35498f2359b8, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 5
+  _id: 49cbd95258a38334e9dfc4f06171fac1

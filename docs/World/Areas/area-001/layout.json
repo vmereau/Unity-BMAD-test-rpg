@@ -3302,6 +3302,100 @@
       "z": 11.4,
       "art": [],
       "note": "The night fishing cove, on a gravel shelf under a cut bank (whether fishing here is forbidden is not decided; its middle shows from the fort tower's top). The shelf is in wilds.json (shore), the kit in the lake shore's parts file; this point only names the site."
+    },
+    {
+      "id": "wild-felling-line",
+      "kind": "road",
+      "name": "Felling line",
+      "width": 1,
+      "art": [],
+      "note": "Not a road: the hard edge between the Felling and the Black Firs. spec-area-1-design-felling-black-firs.",
+      "points": [
+        [
+          -355,
+          -62
+        ],
+        [
+          -300,
+          -52
+        ],
+        [
+          -262,
+          -58
+        ],
+        [
+          -215,
+          -66
+        ],
+        [
+          -165,
+          -52
+        ],
+        [
+          -120,
+          -62
+        ],
+        [
+          -75,
+          -52
+        ]
+      ]
+    },
+    {
+      "id": "wild-fir-path",
+      "kind": "road",
+      "name": "Fir path",
+      "width": 2.2,
+      "art": [],
+      "note": "From the wood camp through the Black Firs to the wolf meadow, past the charcoal clamp and the dark glade. The terrain run keeps it free of trees, paints and grades it (wilds.json, wood); Sites sets the signs along it.",
+      "points": [
+        [
+          -224,
+          -52
+        ],
+        [
+          -215,
+          -95
+        ],
+        [
+          -135,
+          -85
+        ],
+        [
+          -120,
+          -180
+        ],
+        [
+          -20,
+          -222
+        ],
+        [
+          40,
+          -190
+        ],
+        [
+          62,
+          -146
+        ]
+      ]
+    },
+    {
+      "id": "wild-charcoal-clamp",
+      "kind": "point",
+      "name": "Charcoal clamp",
+      "x": -135,
+      "z": -85,
+      "art": [],
+      "note": "Massing: a charcoal burner's clearing in the firs. Its smoke is the wood road's landmark (L12)."
+    },
+    {
+      "id": "wild-dark-glade",
+      "kind": "point",
+      "name": "Dark glade",
+      "x": -20,
+      "z": -222,
+      "art": [],
+      "note": "Massing: the only open ground in the southern firs, radius 14 m."
     }
   ],
   "decisions": [

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_FarmReeve_Wolves_AlreadyDead
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Both? Before I'd so much as mentioned it? That's irregular. I've no column for work done before it was wanted. I shall have to put it under today.
+  nextNode: {fileID: 11400000, guid: b524199b710e4f04faaed38a033c38c9, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 629af7a96e03ab8469d8362b9bfd14ad

@@ -62,6 +62,12 @@ Topics: `Greeting`, `BarnTalk` (one-shot).
 
 ---
 
+## Quest Role — WolvesAtTheFarm (`docs/World/Quests/WolvesAtTheFarm.md`)
+
+`WolvesAfter`: aftermath, on what Pell writes in his book and what he leaves out.
+
+---
+
 ## Asset Reference
 
 | Asset | Path |

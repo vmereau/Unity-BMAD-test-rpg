@@ -64,6 +64,12 @@ Topics: `Greeting`, `BarnTalk` (one-shot), `BarnTalkAgain` (repeat).
 
 ---
 
+## Quest Role — WolvesAtTheFarm (`docs/World/Quests/WolvesAtTheFarm.md`)
+
+`WolvesAfter`: aftermath, and the late hint that a man went up there. Hidden once he is blamed for the grain.
+
+---
+
 ## Asset Reference
 
 | Asset | Path |

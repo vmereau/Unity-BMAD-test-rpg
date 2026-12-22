@@ -18,7 +18,7 @@ namespace Tests.EditMode
     {
         private const int BUDGET = 60000;
         private const float FAR = 1000f;   // from any road
-        private const string SMALL = @"{ ""patch"": { ""x"": [0, 60], ""z"": [0, 60], ""edge"": 5 }, ""seed"": 7, ""spacing"": 8, ""rock_slope"": [30, 42],
+        private const string SMALL = @"{ ""id"": ""small"", ""outline"": [[0, 0], [60, 0], [60, 60], [0, 60]], ""edge"": 5, ""cap"": 500, ""seed"": 7, ""spacing"": 8, ""rock_slope"": [30, 42],
             ""bowl"": { ""at"": [30, 30], ""radius"": 12, ""thin"": 4, ""ragged"": 0, ""density"": 5 },
             ""den"": { ""x"": [48, 52], ""z"": [28, 32], ""floor"": 3, ""ease"": 2 },
             ""trail"": { ""points"": [[6, 30], [48, 30]], ""half"": 0.5, ""bare"": 0.8 },
@@ -29,9 +29,9 @@ namespace Tests.EditMode
 
         private static Area1WoodRules Read(JObject wood, List<string> warnings = null)
         {
-            string json = new JObject { ["version"] = 1, ["wood"] = wood }.ToString();
+            string json = new JObject { ["version"] = 1, ["wood"] = new JObject { ["regions"] = new JArray(wood) } }.ToString();
             Assert.IsTrue(Area1WildsRules.TryRead(new Dictionary<string, JObject>(), json, out Area1WildsRules rules, out string problem, warnings), problem);
-            return rules.TheWood;
+            return rules.Woods.SingleOrDefault();
         }
 
         private static Area1WoodRules Project()
@@ -125,10 +125,9 @@ namespace Tests.EditMode
             Assert.AreEqual((0f, 0f, 0f, 0f), w.Paint(new Vector2(20f, 20f), 45f, 1f), "the road keeps its own paint");
         }
 
-        [TestCase("patch.x", "[60, 0]", "'patch'")]
-        [TestCase("patch.x", "[0, Infinity]", "'patch.x'")]
-        [TestCase("patch.x", "[0, 90000]", "'patch'")]
-        [TestCase("patch.edge", "\"wide\"", "'patch.edge'")]
+        [TestCase("outline[1]", "[Infinity, 0]", "'outline'")]
+        [TestCase("outline[1]", "[90000, 0]", "'outline'")]
+        [TestCase("edge", "\"wide\"", "'edge'")]
         [TestCase("spacing", "0.5", "'spacing'")]
         [TestCase("rock_slope", "[40, 30]", "'rock_slope'")]
         [TestCase("bowl.density", "400", "'bowl.density'")]
@@ -138,7 +137,7 @@ namespace Tests.EditMode
         [TestCase("trail.points", "[[6, 30], null]", "'trail.points'")]
         [TestCase("trail.points", "[[6, 30], [6, 30]]", "'trail.points'")]
         [TestCase("trail", "[]", "'trail'")]
-        [TestCase("den.x", "[48, 60]", "'den'")]
+        [TestCase("den.x", "[48, 66]", "'den'")]
         [TestCase("den", "\"no\"", "'den'")]
         [TestCase("clear", "{}", "'clear'")]
         [TestCase("clear[1].radius", "-2", "'clear[1].radius'")]
@@ -163,7 +162,7 @@ namespace Tests.EditMode
         {
             var warnings = new List<string>();
             Assert.IsTrue(Area1WildsRules.TryRead(new Dictionary<string, JObject>(), @"{ ""version"": 1, ""wood"": [] }", out Area1WildsRules rules, out string problem, warnings), problem);
-            Assert.IsNull(rules.TheWood);
+            Assert.IsEmpty(rules.Woods);
             Assert.AreEqual(1, warnings.Count);
             StringAssert.Contains("'wood'", warnings[0]);
         }
@@ -204,9 +203,9 @@ namespace Tests.EditMode
         public void Planter_NamesAMissingModel()
         {
             JObject json = JObject.Parse(SMALL);   // "Fir", "Beech" and "Birch" are no models of the project
-            Assert.IsFalse(Area1WoodPlanter.TryLoad(Read(json), out _, out _, out string problem));
+            Assert.IsFalse(Area1WoodPlanter.TryLoad(Read(json), out _, out string problem));
             StringAssert.Contains("Birch.prefab", problem);
-            Assert.IsTrue(Area1WoodPlanter.TryLoad(Project(), out _, out _, out problem), problem);
+            Assert.IsTrue(Area1WoodPlanter.TryLoad(Project(), out _, out problem), problem);
         }
 
         [Test]
@@ -225,7 +224,7 @@ namespace Tests.EditMode
         {
             var warnings = new List<string>();
             Assert.IsTrue(Area1WildsRules.TryRead(new Dictionary<string, JObject>(), @"{ ""version"": 1 }", out Area1WildsRules rules, out string problem, warnings), problem);
-            Assert.IsNull(rules.TheWood);
+            Assert.IsEmpty(rules.Woods);
             Assert.IsEmpty(warnings);
         }
 
@@ -252,7 +251,7 @@ namespace Tests.EditMode
         [Test]
         public void Project_Undergrowth_HasNoCollider_AndAMeshOnItsRoot()
         {
-            foreach (string name in new[] { "LeafLitter", "Moss", "Straw", "FernGreen", "FernBrown" })
+            foreach (string name in new[] { "LeafLitter", "Moss", "Straw", "FernGreen", "FernBrown", "Needles" })
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/_Game/Art/Environment/Wilds/Undergrowth/Under_{name}.prefab");
                 Assert.IsNotNull(prefab, name);
@@ -262,7 +261,7 @@ namespace Tests.EditMode
                 Assert.IsEmpty(prefab.GetComponentsInChildren<Collider>(true), name);
                 // What keeps the undergrowth under 2 ms a frame: no depth pass; standing plants cast no shadow and are lit per vertex.
                 Material material = prefab.GetComponent<MeshRenderer>().sharedMaterial;
-                bool flat = name == "LeafLitter" || name == "Moss";
+                bool flat = name == "LeafLitter" || name == "Moss" || name == "Needles";
                 Assert.IsFalse(material.GetShaderPassEnabled("DepthNormals"), name);
                 Assert.AreEqual(!flat, material.IsKeywordEnabled("_VERTEX_LIGHT"), name);
                 Assert.IsTrue(flat ? prefab.GetComponent<MeshRenderer>().shadowCastingMode == UnityEngine.Rendering.ShadowCastingMode.Off : !material.GetShaderPassEnabled("ShadowCaster"), name);

@@ -47,6 +47,7 @@
 | `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
 | `Dig Area 1 Fight Pit`, `Capture Fight Pit Ground`, `Build Fight Pit Prefab`, `Place Area 1 Fight Pit` | `FightPitBuilder` | The pit's wider floor (live terrain; capture the sculpt), the ground capture its model is fitted to, `Prefabs/World/FightPit/FightPit.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/FightPit/Ring` in movable pieces, with the graybox it replaces removed (pipeline: that folder's `CLAUDE.md`); rebake afterwards |
+| `Build Area 1 Wood Models` | `WoodModelBuilder` | `Wilds/Trees/Wood_*` and `Undergrowth/Under_Needles` of the Felling and the Black Firs, with their materials, from `Wilds/models/felling/Felling.fbx`; then run Terrain and Sites |
 | `Build Seat And Tool Prefabs` | `SeatAndToolPrefabBuilder` | `Prefabs/World/Seats/` (bench, log, stool), `Prefabs/World/Tools/` (axe, pickaxe + `Art/Environment/Camp/models/tools/Pickaxe_Mesh.asset`), `Data/Events/OnSeatRequested`, `Data/Config/NpcActivityCatalog` (filled only while it has no work entry: hand edits survive); no scene change (`Prefabs/CLAUDE.md` → Seats and held tools) |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
@@ -183,23 +184,43 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
     route: rerun the walk harness (**Play tests**) after moving one.
   - Plants whose ground lies under the water are left out; cut ferns laid over the punt (`lift` > 0) are not seated.
   - Tests: `Tests/EditMode/LakeShoreTests` (rule, parts file, the project's files), not hand-moved pieces.
-- **Forest patch** (`spec-area-1-wolf-meadow`; look: `Art/Environment/Wilds/WOLF_MEADOW_CONCEPTS.md`). The optional `wood`
-  block of `wilds.json` (`Area1WoodRules`, pure; its `_about` lines explain each field) designs one rectangle: `stands`
-  by ground (first whose test passes, the last has none), `clear` circles, sight `lanes`, the `bowl` of straw, the `trail`,
-  the `den` cut, paint and undergrowth. The terrain run applies it (`Area1WoodPlanter`): inside `patch` the valley's own
-  trees are skipped (their random draws still happen, so the rest keeps its trees) and the patch plants its own, one seed
-  per group. No block or a bad value: one warning naming the field in quotes (`'clear[2].radius'`), the valley's own forest. A
-  model missing: one error, the valley's own forest, but the den is still cut (a sculpt capture must not store it filled).
+- **Forest regions** (`spec-area-1-design-felling-black-firs`; looks: `docs/World/Areas/area-001/region-looks.md`). The
+  optional `wood` block of `wilds.json` lists `regions` (built: `autumn-wood`, `felling`, `black-firs`), each read by the
+  pure `Area1WoodRules`, put side by side by the pure `Area1WoodRegions`; the block's `_about` lines explain each field. A
+  new region needs data and tree prefabs, no code (a new *kind* of undergrowth does: `Cover`, `Stand`, `Kinds`). The terrain run applies them (`Area1WoodPlanter`): the valley's own trees
+  give way to a region's (their random draws still happen, so the rest keeps its trees).
+  - **Shape:** `outline` is the middle of a border `edge` metres wide, bent a little so it never runs straight; a line in
+    `borders` has its own edge (0: hard, the felling line; `fence`: trunks at full strength up to it). Neighbours write the
+    same line, and their shares never pass 1. Litter, needles and moss start only where the ground is mostly the forest's
+    own paint (`FloorShare`): on green ground each patch reads as a dot from the fort. The regions' paint is added up before
+    it is blended (`BlendLayer` takes the larger share, so one region after the other left a green strip between two).
+  - **Trees:** `stands` by ground (first whose test passes, the last has none), one seed per group, `cap` per region (thinned
+    evenly in that region, one warning). `MAX_TREES` (8,000) is the user's limit for the valley: over it, one error.
+  - **Open ground:** `clear` circles, `lanes`, the `path` and `tracks` of a region hold for that region's trees
+    and the valley's own still standing in its soft border: a path through two regions needs a `path` in both (`grade` in one). A lane marked `low` fells only standing trees and
+    leaves stumps, logs and brush. After a change run `area_views.py check` on the saved terrain; before one,
+    `python Tools/World/area_views.py --plan docs/World/Areas/area-001/wilds.json check` tries the data without Unity.
+  - **`accepted`** (Autumn Wood) keeps the wolf meadow's trunks where the user accepted them when the region grows.
+  - No block: the valley's own forest. A bad value: one warning naming the field in quotes, that region left out. A model
+    missing: one error, that region left out, but its cuts are still made (a sculpt capture must not store them filled).
+  - Own models of the cut and the firs: `models/felling/Source~/build_felling.py` (Blender) → `Felling.fbx` →
+    `Tools/World/Build Area 1 Wood Models` (prefabs, materials). Crowns past the shadow distance are darkened by
+    `_FarShade` (`Game/Undergrowth`), or firs turn pale grey from the vistas.
   - Trees are terrain trees from `Wilds/Trees/Wood_*` (prefab variants of pack trees with own materials, an LOD group
     each), prototypes after the valley's three. Undergrowth is terrain details from `Wilds/Undergrowth/Under_*`
     (`Game/Undergrowth`), after the camp ground's three grasses: `CampGroundPainter` keeps what follows its own three.
   - **Undergrowth cost** (limit 2 ms at 1080p in Play): standing plants keep `_VERTEX_LIGHT` on and their `ShadowCaster`
     and `DepthNormals` passes off; flat leaves and moss keep `DepthNormals` off. With all of them on it cost 3-7 ms.
-  - A plant or find the player must see in the straw needs its own small `clear` with a `bare` radius.
-  - **Outside the patch a terrain run still repaints and replants the valley** from today's rules, which had drifted from
-    the saved terrain. For this build the rest was put back from a snapshot by a throwaway script. Compare before and
-    after a run, and never restore camp paint by script: the painter then sees uncaptured hand edits and refuses.
-- **Wolf meadow** (same spec). `Area1WolfMeadow` builds `Wilds/WolfMeadow/Pieces` from `WolfMeadow.json`
+  - A plant, find or site the player must see needs its own small `clear` with a `bare` radius; a model placed among the
+    planted trees needs one too (the fir path's signs). Nothing grows in the camp ground's zones or over a terrain hole.
+  - `Capture Area 1 Terrain Sculpt` refuses while a region can't be read: its cuts would be stored as hand edits.
+  - **Outside the regions a terrain run still repaints and replants the valley** from today's rules, which had drifted from
+    the saved terrain. Known: 120 paint cells of the lake's south shore (x 70..120, z 10..20) turn to rock; the last run put
+    them back from a snapshot by a throwaway script. Compare before and after a run, and never restore camp paint by script: the painter then sees uncaptured hand edits and refuses.
+- **Black Firs massing** (`Area1BlackFirs`, called by Sites, root `Area1_Blockout/BlackFirs`): charcoal clamp with its
+  hut, billets, smoke and night glow, the dark glade's stone, the signs along the fir path (`Signs`: metres along it). Its
+  smoke is `Game/Smoke`: URP's lit particles turn black from the side away from the sun (a billboard has one normal).
+- **Wolf meadow** (`spec-area-1-wolf-meadow`). `Area1WolfMeadow` builds `Wilds/WolfMeadow/Pieces` from `WolfMeadow.json`
   (`WolfMeadowParts`), written with `WolfMeadow.fbx` by `Art/Environment/Wilds/models/wolf meadow/Source~/build_wolf_meadow.py`
   (Blender; the body and the calf have their own models, `build_meadow_body.py` and `build_meadow_calf.py`): the only source of sizes and first poses. Materials are
   mapped by Blender name in `Area1WolfMeadow.MATERIALS`. File, shared model or its material unusable: one error, the four
@@ -309,8 +330,8 @@ bed: `Area1WildsRules.StreamPaint`, far outside the camp ground window); the pai
   Clump sizes (`GrassKinds`, `GRASS_NOISE_SPREAD`) are written to the prototypes on **every** paint, so a change
   there only needs `Paint Area 1 Camp Ground` (reassigning the same three prototypes keeps the detail layers).
 - **Grass** belongs to the painter: it refuses when the terrain's first three detail prototypes aren't its own or the
-  detail resolution differs, and writes only the zones' window. The forest patch's undergrowth follows as prototypes 3-7
-  (Wilds → Forest patch): kept, never written here.
+  detail resolution differs, and writes only the zones' window. The forest regions' undergrowth follows as prototypes 3-8
+  (Wilds → Forest regions): kept, never written here.
 - **Hand edits:** paint or grass changed by hand in the zones is kept only once captured
   (`Capture Area 1 Camp Ground Hand Edits` → `camp-ground-edits.bin`; a stored cell wins over the rules). The file also
   holds the window's **base** (the paint before the pass: zone edges blend over it, and cells that leave the window when

@@ -25,5 +25,6 @@ MonoBehaviour:
   _appearsIn:
   - {fileID: 11400000, guid: 91f8069d228f06f4caa6cedbc6c1dcf5, type: 2}
   - {fileID: 11400000, guid: a17d292038ce07447aa24379d7fc89f9, type: 2}
+  - {fileID: 11400000, guid: e07f4f669f9c4094596b68415c521e9c, type: 2}
   _isTrainer: 0
   _isTrader: 0

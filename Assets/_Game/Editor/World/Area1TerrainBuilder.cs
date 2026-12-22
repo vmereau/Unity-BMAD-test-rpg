@@ -72,11 +72,14 @@ namespace Game.Editor.World
         private const float SIGHT_SHOULDER = 3f;
         private const float RUINS_SIGHT_SHARE = 0.6f; // stop before the ridge itself
 
+        private const float PATH_SHOULDER = 4f;   // over which a graded forest path meets the ground beside it
+
         private const float TREE_CELL = 6.5f;
+        private const float LEDGE_TREES_TOP = 110f; // firs on the mountain wall, over the 70 m where the valley's trees end
         private const float CLEFT_TREE_CLEARANCE = 8f;
         private const float CAVE_CLEARING = 20f;
         private const float HUNTING_CAMP_CLEARING = 22f;
-        private const int MAX_TREES = 8000;
+        private const int MAX_TREES = 8000;      // the most the valley may hold; the forest regions have caps of their own
         private const int SEED = 1337;
 
         private const string COMPOUND_FEATURE = "compound";
@@ -157,6 +160,7 @@ namespace Game.Editor.World
         private sealed class Layout
         {
             public Dictionary<string, JObject> Features;
+            public bool ForestLeftOut;   // a forest region (or all of the wilds) could not be read
             public float WallInner, GapMin, GapMax;
             public Vector2[] River;
             public float RiverHalf;
@@ -242,17 +246,23 @@ namespace Game.Editor.World
                 return;
             }
 
-            // The designed forest patch: without its models the valley's own forest stands there, as before. The den is cut
-            // all the same: a sculpt capture works the ground out from the data alone, and would store a missing cut as an edit.
-            Area1WoodRules wood = layout.Wilds?.TheWood;
-            GameObject[] woodTrees = Array.Empty<GameObject>(), woodCovers = null;
-            if (wood != null && !Area1WoodPlanter.TryLoad(wood, out woodTrees, out woodCovers, out string woodProblem))
+            // The designed forest: a region without its models keeps the valley's own trees and paint. Its ground is shaped all
+            // the same: a sculpt capture works the ground out from the data alone, and would store a missing cut as an edit.
+            GameObject[] woodCovers = null;
+            if (layout.Wilds != null && layout.Wilds.Woods.Count > 0)
             {
-                GameLog.Error(TAG, $"Forest patch: {woodProblem} missing; the patch keeps the valley's own trees and paint.");
-                wood.Planted = false;
-                wood = null;
-                woodTrees = Array.Empty<GameObject>();
+                bool covered = Area1WoodPlanter.TryLoadCovers(out woodCovers, out string coverProblem);
+                if (!covered) GameLog.Error(TAG, $"Forest: {coverProblem} missing; the valley keeps its own trees and paint everywhere.");
+                foreach (Area1WoodRules w in layout.Wilds.Woods)
+                {
+                    bool loaded = Area1WoodPlanter.TryLoad(w, out _, out string woodProblem);
+                    if (!loaded) GameLog.Error(TAG, $"Forest region '{w.Id}': {woodProblem} missing; it keeps the valley's own trees and paint.");
+                    w.Planted = covered && loaded;
+                }
             }
+            Area1WoodRules[] woods = Area1WoodRegions.Planted(layout.Wilds);
+            string[] woodModels = woods.SelectMany(w => w.Models()).Distinct().ToArray();
+            GameObject[] woodTrees = woodModels.Select(m => AssetDatabase.LoadAssetAtPath<GameObject>(Area1WoodPlanter.TREES + m + ".prefab")).ToArray();
 
             bool needsSource = AssetDatabase.LoadAssetAtPath<TerrainData>(SOURCE_ASSET) == null;
             if (firstRun && needsSource && !AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(data), SOURCE_ASSET))
@@ -296,7 +306,7 @@ namespace Game.Editor.World
             float[,] heights = SculptHeights(layout, source, out float[,] roadDistance, out float[,] protect);
             sculpt?.Apply(heights);
             float[,,] alpha = Paint(layout, source, heights, roadDistance, protect);
-            TreeInstance[] trees = ScatterTrees(layout, heights, roadDistance);
+            TreeInstance[] trees = ScatterTrees(layout, woods, woodModels, heights, roadDistance);
 
             data.heightmapResolution = HEIGHT_RES;
             data.alphamapResolution = ALPHA_RES;
@@ -336,7 +346,15 @@ namespace Game.Editor.World
             // This run's paint is the camp ground's new base; hand edits captured in camp-ground-edits.bin go back on top.
             if (!CampGroundPainter.TryPaint(terrain, out string groundProblem, fromTerrainRun: true))
                 GameLog.Error(TAG, $"Camp ground not painted ({groundProblem}); run Tools/World/Paint Area 1 Camp Ground once it is fixed.");
-            Area1WoodPlanter.Plant(terrain, wood, woodCovers, p => roadDistance[Grid(p).y, Grid(p).x]);
+            CampGroundRules.TryParse(File.ReadAllText(CampGroundPainter.DATA_FILE), out CampGroundRules.Data camp, out _);   // read once already by the check above
+            bool Hole(Vector2 p)
+            {
+                int n = holes.GetLength(0), x = Mathf.FloorToInt((p.x / TERRAIN_SIZE + 0.5f) * n), z = Mathf.FloorToInt((p.y / TERRAIN_SIZE + 0.5f) * n);
+                return x >= 0 && z >= 0 && x < n && z < n && !holes[z, x];
+            }
+            Area1WoodPlanter.Plant(terrain, woods, woodCovers, p => roadDistance[Grid(p).y, Grid(p).x],
+                p => layout.Wilds.InStream(p) || Hole(p) || layout.Pads.Any(pad => Math.RectDistance(p, Position(layout.Features[pad.id]), Size(layout.Features[pad.id])) < 1f)
+                    || (camp != null && camp.Zones.Any(zone => p.x > zone.Min.x && p.x < zone.Max.x && p.y > zone.Min.y && p.y < zone.Max.y)));
 
             EditorUtility.SetDirty(data);
             EditorUtility.SetDirty(terrain);
@@ -371,6 +389,13 @@ namespace Game.Editor.World
             if (!TryLoadUnderlay(layout, out problem))
             {
                 GameLog.Error(TAG, $"{problem}; nothing changed.");
+                return;
+            }
+
+            // The den's cut and the fir path's grading come from the data: without them the capture would store them as hand edits.
+            if (layout.ForestLeftOut)
+            {
+                GameLog.Error(TAG, $"{Area1WildsRules.FILE} has a forest region that can't be read (see the warning above): fix it first; nothing changed.");
                 return;
             }
 
@@ -462,7 +487,11 @@ namespace Game.Editor.World
                     heights[z, x] = Mathf.Lerp(shaped, heights[z, x], protect[z, x]);
                 }
             AddShore(layout.Wilds.TheShore, heights, protect);
-            AddWood(layout.Wilds.TheWood, heights, protect);
+            foreach (Area1WoodRules wood in layout.Wilds.Woods)
+            {
+                CutDen(wood, heights, protect);
+                GradePath(wood, heights, protect);
+            }
         }
 
         /// <summary>The lake shore's shapes, last: they read the ground the other wilds shapes left (the bank line takes its ground from beside it).</summary>
@@ -488,10 +517,51 @@ namespace Game.Editor.World
                 }
         }
 
-        /// <summary>The forest patch's one cut: the den's floor. Only ever lowers.</summary>
-        private static void AddWood(Area1WoodRules wood, float[,] heights, float[,] protect)
+        /// <summary>
+        /// Eases the stretches of a forest path that climb steeper than its grade, and only those: a path on easy ground changes
+        /// nothing. The whole path, whichever regions it runs through: only one of them gives it a grade.
+        /// </summary>
+        private static void GradePath(Area1WoodRules wood, float[,] heights, float[,] protect)
         {
-            if (wood == null || !wood.HasDen) return;
+            if (wood.Path == null || wood.PathGrade <= 0f) return;
+            List<Vector2> line = Resample(wood.Path, 0.5f);
+            float[] ground = line.Select(p => Sample(heights, p)).ToArray(), profile = (float[])ground.Clone();
+            float step = Mathf.Tan(wood.PathGrade * Mathf.Deg2Rad) * 0.5f;
+            var free = new bool[line.Count];
+            Math.LimitGrade(profile, free, step);
+
+            float reach = wood.PathHalf + PATH_SHOULDER;
+            int brush = Mathf.CeilToInt(reach / SAMPLE_STEP);
+            var best = new Dictionary<(int x, int z), (float distance, int at)>();
+            for (int i = 0; i < line.Count; i++)
+            {
+                // A little past the moved stretch too, so it ends without a step.
+                if (Mathf.Abs(profile[i] - ground[i]) < 0.02f) continue;
+                Vector2Int c = Grid(line[i]);
+                for (int z = Mathf.Max(c.y - brush, 0); z <= Mathf.Min(c.y + brush, HEIGHT_RES - 1); z++)
+                    for (int x = Mathf.Max(c.x - brush, 0); x <= Mathf.Min(c.x + brush, HEIGHT_RES - 1); x++)
+                    {
+                        float d = Vector2.Distance(World(x, z), line[i]);
+                        if (d < reach && (!best.TryGetValue((x, z), out var hit) || d < hit.distance)) best[(x, z)] = (d, i);
+                    }
+            }
+            float most = 0f;
+            foreach (KeyValuePair<(int x, int z), (float distance, int at)> hit in best)
+            {
+                (int x, int z) = hit.Key;
+                float share = (1f - Math.Ramp(hit.Value.distance, wood.PathHalf + 0.3f, reach)) * (1f - protect[z, x]);
+                // On a side slope the whole cross-section moves by what the middle moves: the path is not cut level into the hill.
+                float moved = (profile[hit.Value.at] - ground[hit.Value.at]) * share;
+                heights[z, x] += moved;
+                most = Mathf.Max(most, Mathf.Abs(moved));
+            }
+            GameLog.Info(TAG, $"Forest region '{wood.Id}': its path is graded to {wood.PathGrade:F0} degrees, the ground moves {most:F2} m at most.");
+        }
+
+        /// <summary>The wolves' den: its floor. Only ever lowers.</summary>
+        private static void CutDen(Area1WoodRules wood, float[,] heights, float[,] protect)
+        {
+            if (!wood.HasDen) return;
             Vector2Int from = Grid(wood.DenMin - Vector2.one * wood.DenEase), to = Grid(wood.DenMax + Vector2.one * wood.DenEase);
             for (int z = from.y; z <= to.y; z++)
                 for (int x = from.x; x <= to.x; x++)
@@ -517,6 +587,7 @@ namespace Game.Editor.World
             if (!Area1WildsRules.TryLoad(out layout.Wilds, out string wildsProblem, warnings) || layout.Wilds == null)
                 GameLog.Error(TAG, $"{wildsProblem ?? Area1WildsRules.FILE + " not found"}; the terrain is built without the Quarry Road Wilds shapes.");
             foreach (string warning in warnings) GameLog.Warn(TAG, $"Wilds: {warning}; skipped.");
+            layout.ForestLeftOut = layout.Wilds == null || warnings.Any(w => w.StartsWith("wood"));
             return true;
         }
 
@@ -760,6 +831,7 @@ namespace Game.Editor.World
             int layers = (int)Layer.Count;
             float[,,] oldAlpha = source.GetAlphamaps(0, 0, OLD_ALPHA_RES, OLD_ALPHA_RES);
             var alpha = new float[ALPHA_RES, ALPHA_RES, layers];
+            Area1WoodRules[] woods = Area1WoodRegions.Planted(layout.Wilds);
 
             for (int z = 0; z < ALPHA_RES; z++)
             {
@@ -825,15 +897,16 @@ namespace Game.Editor.World
                             if (stony > 0f) Math.BlendLayer(w, (int)Layer.Stony, stony);
                             if (bare > 0f) Math.BlendLayer(w, (int)Layer.Rock, bare);
                         }
-                        if (PlantedWood(layout) is Area1WoodRules wood && wood.InPatch(p))
-                        {
-                            // The designed forest: bare earth under the leaves, mud in patches, the drag trail, rock on the steep.
-                            (float trodden, float muddy, float wet, float bare) = wood.Paint(p, slope, roadDistance[z, x]);
-                            if (trodden > 0f) Math.BlendLayer(w, (int)Layer.Trodden, trodden);
-                            if (muddy > 0f) Math.BlendLayer(w, (int)Layer.Mud, muddy);
-                            if (bare > 0f) Math.BlendLayer(w, (int)Layer.Rock, bare);
-                            if (wet > 0f) Math.BlendLayer(w, (int)Layer.WetMud, wet);
-                        }
+                        // The designed forest: bare earth under the leaves, mud in patches, ruts and drag marks, rock on the steep.
+                        float dry = 1f - Mathf.Max(bed, bank);
+                        (float trodden, float mud, float wet, float rock) under = Area1WoodRegions.Paint(woods, p, slope, roadDistance[z, x]);
+                        if (under.trodden > 0f) Math.BlendLayer(w, (int)Layer.Trodden, under.trodden * dry);
+                        if (under.mud > 0f) Math.BlendLayer(w, (int)Layer.Mud, under.mud * dry);
+                        if (under.rock > 0f) Math.BlendLayer(w, (int)Layer.Rock, under.rock * dry);
+                        if (under.wet > 0f) Math.BlendLayer(w, (int)Layer.WetMud, under.wet * dry);
+                        (float soil, float loose) = Area1WoodRegions.Wall(woods, p, height, slope);
+                        if (soil > 0f) Math.BlendLayer(w, (int)Layer.Trodden, soil * dry);
+                        if (loose > 0f) Math.BlendLayer(w, (int)Layer.Stony, loose * dry);
                     }
 
                     float total = w.Sum();
@@ -853,12 +926,12 @@ namespace Game.Editor.World
             }
         }
 
-        private static TreeInstance[] ScatterTrees(Layout layout, float[,] heights, float[,] roadDistance)
+        private static TreeInstance[] ScatterTrees(Layout layout, Area1WoodRules[] woods, string[] woodModels, float[,] heights, float[,] roadDistance)
         {
             var random = new System.Random(SEED);
             var trees = new List<TreeInstance>();
             float half = TERRAIN_SIZE * 0.5f;
-            Area1WoodRules wood = PlantedWood(layout);
+            Vector2 At(TreeInstance t) => new Vector2(t.position.x * TERRAIN_SIZE - half, t.position.z * TERRAIN_SIZE - half);
 
             for (float cz = -half; cz < half; cz += TREE_CELL)
             {
@@ -872,7 +945,6 @@ namespace Game.Editor.World
                     float width = (float)random.NextDouble() * 0.2f - 0.1f;
                     float spin = (float)random.NextDouble() * Mathf.PI * 2f;
 
-                    if (wood != null && wood.InPatch(p)) continue;   // the patch plants its own below
                     if (!TreeAllowed(layout, heights, roadDistance, p)) continue;
                     float chance = Fbm(p, 140f, 3, 60f) > 0.46f ? 0.92f : 0.14f;
                     if (layout.Wilds != null) chance = layout.Wilds.TreeChance(p, chance);
@@ -891,31 +963,20 @@ namespace Game.Editor.World
                 }
             }
 
-            if (trees.Count <= MAX_TREES) return trees.Concat(PlanWood(layout, heights, roadDistance, trees)).ToArray();
+            // The regions plant their own, on the finished ground and round the valley's trees that stay.
+            var warnings = new List<string>();
+            List<(Area1WoodRules region, List<Area1WoodRules.Tree> trees)> plan = Area1WoodRegions.Plan(woods, p => SampleHeight(heights, p), p => SlopeDegrees(heights, Grid(p).x, Grid(p).y),
+                p => TreeAllowed(layout, heights, roadDistance, p), (p, steepest) => TreeAllowed(layout, heights, roadDistance, p, steepest, LEDGE_TREES_TOP), trees.Select(At).ToArray(), warnings);
+            foreach (string warning in warnings) GameLog.Warn(TAG, warning + ".");
+            foreach ((Area1WoodRules region, List<Area1WoodRules.Tree> own) in plan) GameLog.Info(TAG, $"Forest region '{region.Id}': {own.Count} trees, stumps, logs and boulders.");
 
-            // Thin evenly rather than cutting off the north of the map.
-            float stride = trees.Count / (float)MAX_TREES;
-            var kept = new TreeInstance[MAX_TREES];
-            for (int i = 0; i < MAX_TREES; i++) kept[i] = trees[Mathf.FloorToInt(i * stride)];
-            return kept.Concat(PlanWood(layout, heights, roadDistance, kept)).ToArray();
+            TreeInstance[] all = trees.Where(t => Area1WoodRegions.KeepsValleyTree(woods, At(t)))
+                .Concat(Area1WoodPlanter.Instances(woodModels, plan.SelectMany(r => r.trees), TreePrefabs.Length, TERRAIN_SIZE)).ToArray();
+            if (all.Length > MAX_TREES) GameLog.Error(TAG, $"{all.Length} trees, over the {MAX_TREES} agreed for the valley: lower a region's cap in {Area1WildsRules.FILE}.");
+            return all;
         }
 
-        private static Area1WoodRules PlantedWood(Layout layout) => layout.Wilds?.TheWood is Area1WoodRules wood && wood.Planted ? wood : null;
-
-        /// <summary>The designed patch's trees, planned on the finished ground round the valley's own trees.</summary>
-        private static IEnumerable<TreeInstance> PlanWood(Layout layout, float[,] heights, float[,] roadDistance, IEnumerable<TreeInstance> valley)
-        {
-            Area1WoodRules wood = PlantedWood(layout);
-            if (wood == null) return Array.Empty<TreeInstance>();
-            float half = TERRAIN_SIZE * 0.5f;
-            List<Area1WoodRules.Tree> plan = wood.Plan(p => SampleHeight(heights, p), p => SlopeDegrees(heights, Grid(p).x, Grid(p).y),
-                p => TreeAllowed(layout, heights, roadDistance, p),
-                valley.Select(t => new Vector2(t.position.x * TERRAIN_SIZE - half, t.position.z * TERRAIN_SIZE - half)));
-            GameLog.Info(TAG, $"Forest patch: {plan.Count} trees, stumps, logs and boulders.");
-            return Area1WoodPlanter.Instances(wood, plan, TreePrefabs.Length, TERRAIN_SIZE);
-        }
-
-        private static bool TreeAllowed(Layout layout, float[,] heights, float[,] roadDistance, Vector2 p)
+        private static bool TreeAllowed(Layout layout, float[,] heights, float[,] roadDistance, Vector2 p, float steepest = 32f, float highest = 70f)
         {
             if (Mathf.Abs(p.x) > 498f || Mathf.Abs(p.y) > 498f) return false;
             if (Math.InsideRect(p, layout.CompoundCenter, layout.CompoundSize)) return false;
@@ -932,9 +993,9 @@ namespace Game.Editor.World
 
             Vector2Int g = Grid(p);
             float height = heights[g.y, g.x];
-            if (height > 70f || height < 0.2f) return false;
+            if (height > highest || height < 0.2f) return false;
             if (roadDistance[g.y, g.x] < 4f) return false;
-            if (SlopeDegrees(heights, g.x, g.y) > 32f) return false;
+            if (SlopeDegrees(heights, g.x, g.y) > steepest) return false;
 
             if (Math.PolylineDistance(p, layout.River, out _) < layout.RiverHalf + BANK_WIDTH * 0.5f + 4f) return false;
             if (Ellipse(layout, p) < 1.2f) return false;
@@ -1163,6 +1224,8 @@ namespace Game.Editor.World
         private static Vector2[] Points(JObject feature) =>
             feature["points"].Select(p => new Vector2((float)p[0], (float)p[1])).ToArray();
 
+        private static Vector2 Size(JObject feature) => new Vector2((float)feature["w"], (float)feature["d"]);
+
         private static Vector2 Position(JObject feature) => new Vector2((float)feature["x"], (float)feature["z"]);
 
         private static Vector2 World(float x, float z) =>
@@ -1176,6 +1239,14 @@ namespace Game.Editor.World
         {
             Vector2Int g = Grid(p);
             return heights[g.y, g.x];
+        }
+
+        /// <summary>The height between the samples, for lines finer than the grid.</summary>
+        private static float Sample(float[,] heights, Vector2 p)
+        {
+            float fx = Mathf.Clamp((p.x + TERRAIN_SIZE * 0.5f) / SAMPLE_STEP, 0f, HEIGHT_RES - 1.001f), fz = Mathf.Clamp((p.y + TERRAIN_SIZE * 0.5f) / SAMPLE_STEP, 0f, HEIGHT_RES - 1.001f);
+            int x = (int)fx, z = (int)fz;
+            return Mathf.Lerp(Mathf.Lerp(heights[z, x], heights[z, x + 1], fx - x), Mathf.Lerp(heights[z + 1, x], heights[z + 1, x + 1], fx - x), fz - z);
         }
 
         private static float SlopeDegrees(float[,] heights, int x, int z)

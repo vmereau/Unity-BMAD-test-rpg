@@ -101,6 +101,15 @@
       "y": 24,
       "tier": "secondary",
       "status": "exists"
+    },
+    {
+      "id": "L12",
+      "name": "Charcoal smoke",
+      "x": -135,
+      "z": -85,
+      "above": 40,
+      "tier": "secondary",
+      "status": "exists"
     }
   ],
   "vistas": [
@@ -385,6 +394,12 @@
       "x": 111,
       "z": -86,
       "above": 1.5
+    },
+    {
+      "name": "Dark glade",
+      "x": -20,
+      "z": -222,
+      "above": 2
     }
   ],
   "sightlines": [
@@ -579,6 +594,39 @@
       "to": "Old beech",
       "status": "exists",
       "why": "From the quarry road's side: the bare giant over the pale straw draws the player to the wolf meadow."
+    },
+    {
+      "id": "S17",
+      "from": [
+        103,
+        -138
+      ],
+      "eye": 1.7,
+      "to": "Fort tower",
+      "status": "exists",
+      "why": "From the meadow hilltop: the way home, over the farm."
+    },
+    {
+      "id": "S18",
+      "from": [
+        -140,
+        5
+      ],
+      "eye": 1.7,
+      "to": "Charcoal smoke",
+      "status": "exists",
+      "why": "On the wood road, which shows no landmark after x -92: smoke over the firs says someone is up there."
+    },
+    {
+      "id": "S19",
+      "from": [
+        -224,
+        -8
+      ],
+      "eye": 1.7,
+      "to": "Charcoal smoke",
+      "status": "exists",
+      "why": "From the wood camp, over the felling line."
     }
   ]
 }

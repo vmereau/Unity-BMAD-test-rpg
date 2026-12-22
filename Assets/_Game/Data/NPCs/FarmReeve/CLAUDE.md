@@ -73,6 +73,21 @@ The barn-theft quest `TitheBarnShortfall` (`Data/Quests/TitheBarnShortfall/`) st
 
 ---
 
+## Quest Role — WolvesAtTheFarm (`docs/World/Quests/WolvesAtTheFarm.md`)
+
+He gives it and takes the report (word is enough). He never asks: he "would be really grateful", the same words that sent
+a field hand to his death. His death fails the quest (`KilledFact_FarmReeve`). Topics:
+
+- `Dialogues/Wolves/`: the offer, open after the arrival. Its answers are gated by `Mem_FarmReeve_GateWolvesAlive`,
+  `_GateCalfSeen` and `_GateWolvesDead` ("They're already dead" starts and completes the quest at once).
+- `Dialogues/WolvesReport/`: the report. Once he has been hit, `_GateWolvesDeadStruck` gives the cold answer, same pay.
+- `Dialogues/Farmhand/`: the dead man on the trail, once his body is found. The last choice sets
+  `DialogueFact_FarmReeve_Farmhand_Struck` and raises `Signal_Farmhand_Strike`: the `DialogueBrawl` on his scene instance
+  starts a fist fight, one against one. The quest still completes, but no longer counts for the Company audience (P2).
+- `Dialogues/WolvesAfter/`: one repeatable aftermath, and a cold one once he has been hit.
+
+---
+
 ## Asset Reference
 
 | Asset | Path |

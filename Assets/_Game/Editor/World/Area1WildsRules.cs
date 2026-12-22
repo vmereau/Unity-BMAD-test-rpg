@@ -361,7 +361,9 @@ namespace Game.Editor.World
         public float NoiseAmplitude, NoiseWavelength;
         public Cave TheCave;
         public Shore TheShore;   // null: no shore block
-        public Area1WoodRules TheWood;   // null: no designed forest patch
+        public List<Area1WoodRules> Woods = new List<Area1WoodRules>();   // the regions of designed forest
+        /// <summary>The region that holds the wolf meadow; null without one.</summary>
+        public Area1WoodRules TheWood => Woods.FirstOrDefault(w => w.HasDen) ?? Woods.FirstOrDefault(w => w.Trail != null);
 
         /// <summary>
         /// Reads the rules. False (with <paramref name="problem"/>) when the file is unusable; a shape whose feature or
@@ -449,7 +451,7 @@ namespace Game.Editor.World
                 }
                 if (file["cave"] is JObject cave) r.TheCave = ReadCave(cave);
                 if (file["shore"] is JObject shore) r.TheShore = ReadShore(shore, warnings);
-                if (file["wood"] != null) r.TheWood = Area1WoodRules.Read(file["wood"], warnings);
+                if (file["wood"] != null) r.Woods = Area1WoodRules.ReadAll(file["wood"], features, warnings);
             }
             catch (Exception e) { problem = $"{FILE}: {e.Message}"; return false; }
 
@@ -600,6 +602,14 @@ namespace Game.Editor.World
             foreach (Crag c in Crags)
                 if (Vector2.Distance(p, c.At) < c.Radius) return true;
             return TheShore != null && TheShore.TreeFree(p);
+        }
+
+        /// <summary>True in the streams and on their wet banks: no undergrowth there, whatever forest it runs through.</summary>
+        public bool InStream(Vector2 p)
+        {
+            foreach (Stream st in Streams)
+                if (st.Distance(p, out _, out bool past) < st.Width * 0.5f + st.Bank * 0.5f && !past) return true;
+            return false;
         }
 
         /// <summary>The chance a tree cell is kept: raised in the forest zones, thinned along the road's verge.</summary>

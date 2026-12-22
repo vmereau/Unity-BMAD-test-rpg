@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_WolvesAtTheFarm
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: WolvesAtTheFarm
+  title: One Calf Short
+  giver: Reeve Pell
+  description: Two wolves den in the meadow beside the Company farm, and they have taken a calf. The guards won't go, the hunters don't answer and the Warden has no time for it. Reeve Pell would be really grateful if somebody did something.
+  startPart:
+    fact: {fileID: 11400000, guid: e0b2c4cfb30a71f499295a527aa75626, type: 2}
+    entry: Two wolves den beside the Company farm, and they've taken a calf. Reeve Pell didn't ask me to do anything about it. He only said he'd be really grateful if somebody did.
+  completedParts:
+  - fact: {fileID: 11400000, guid: c2e7be884dadc2a47b16767e2ca4369c, type: 2}
+    entry: I told Pell the wolves are dead. He counted out thirty coin, fifteen a head, and two loaves.
+  failedParts:
+  - fact: {fileID: 11400000, guid: a0908207631af5f4eb40ac9ab4b0aa3e, type: 2}
+    entry: Pell is dead. There's nobody left to be grateful.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: The wolves by the farm
+    description: Two wolves den above the meadow, east of the barley. The drag mark from the broken fence leads to them. Once they're dead, Pell will want to hear it.
+    progressLabel: Wolves killed
+    parts:
+    - fact: {fileID: 11400000, guid: d70e1f5f39075594cbd521d8f23aa5b9, type: 2}
+      entry: The wolf that slept nearest the calf is dead.
+    - fact: {fileID: 11400000, guid: a070af97e72583143adefd028d4bbf2c, type: 2}
+      entry: The wolf that slept by the mouth of the den is dead.
+  notes:
+  - fact: {fileID: 11400000, guid: a8cde0dc03091fe499a12bb3e8512e4a, type: 2}
+    entry: On the trail to the den I found a dead man in work clothes, face down, pointing home. Nobody at the farm had said a word about anyone missing.
+  - fact: {fileID: 11400000, guid: 8d3603e35faa16848a015ffca89ad289, type: 2}
+    entry: Pell admitted he'd hinted to one of the field hands that he'd be really grateful. The same words he used on me. The man went up there alone, and nobody went to look for him.
+  - fact: {fileID: 11400000, guid: 266548c271469e54e99075fd0f901368, type: 2}
+    entry: I hit Pell for it. Whatever good word he had for me with the Warden, he won't be saying it now.

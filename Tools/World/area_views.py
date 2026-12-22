@@ -5,14 +5,18 @@ Usage (from the repo root; needs `pip install UnityPy numpy matplotlib`):
     python3 Tools/World/area_views.py check              # every landmark, vista and sightline of spatial.json
     python3 Tools/World/area_views.py eye X Z [EYE] [CLEAR]   # what one spot sees (EYE m above ground)
     python3 Tools/World/area_views.py scan X0 X1 Z0 Z1 [EYE]  # best viewpoints in a box (8 m grid)
+    python3 Tools/World/area_views.py --plan FILE check  # any command, with the trees FILE's wood regions would plant (FILE: wilds.json or a draft)
+                                                         # (wood_plan.py: right numbers, not the same single trees)
     python3 Tools/World/area_views.py map OUT.png [X0 X1 Z0 Z1]  # relief map with features, vistas, sightlines
 
 Model and limits (read before trusting a result):
 - Ground = StartingTownTerrain.asset heightmap (1025^2, 1000 m, origin (-500, -30, -500), height 600).
   Terrain holes (cellar, basement) are ignored.
-- Trees = the terrain's tree instances, each a cylinder of radius TREE_R and TREE_H * heightScale tall
-  (a guess at the prefab size: verify with an in-game capture). Trees within CLEAR m of the viewer are
-  ignored (the clearing a vista would have).
+- Trees = the terrain's tree instances, each as tall as its model (tree_sizes.json, measured in Unity) times
+  its height scale. A tree hides a line that passes within TREE_R m of its trunk, below its top: a crown's
+  thin outer part is not counted, so a line marked clear can still brush leaves. A model missing from
+  tree_sizes.json counts TREE_H m and is named in a warning. Trees within CLEAR m of the viewer are ignored
+  (the clearing a vista would have).
 - Palisades, buildings, rocks and props are NOT modelled: a line marked visible can still be blocked
   in the scene. Confirm every vista with a camera capture from its eye in Unity.
 - Fog: day density 0.003 (exponential): contrast left = exp(-0.003 * d): 66 % at 140 m, 40 % at 300 m,
@@ -29,27 +33,51 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TERRAIN = os.path.join(ROOT, "Assets/_Game/Art/Terrain/StartingTownTerrain.asset")
 SPATIAL = os.path.join(ROOT, "docs/World/Areas/area-001/spatial.json")
 LAYOUT = os.path.join(ROOT, "docs/World/Areas/area-001/layout.json")
+TREE_SIZES = os.path.join(ROOT, "Tools/World/tree_sizes.json")
 
 SIZE, HEIGHT, ORIGIN_Y, RES = 1000.0, 600.0, -30.0, 1025
-TREE_H, TREE_R = 10.0, 2.5
+TREE_H, TREE_R = 16.0, 2.5
 DEFAULT_CLEAR = 8.0
 DAY_FOG = 0.003
 
 _H = _TREES = _SLOPE = None
 
 
+def _guid(external):
+    # Unity stores a guid with the two hex digits of every byte swapped.
+    h = external.guid.hex()
+    return "".join(h[i + 1] + h[i] for i in range(0, len(h), 2))
+
+
+def _tops(terrain, details):
+    """Height above its pivot of each tree prototype at scale 1."""
+    with open(TREE_SIZES, encoding="utf-8") as f:
+        top = {m["guid"]: m["top"] for m in json.load(f)["models"].values()}
+    out = []
+    for i, proto in enumerate(details["m_TreePrototypes"]):
+        file_id = proto["prefab"]["m_FileID"]
+        guid = _guid(terrain.assets_file.externals[file_id - 1]) if file_id > 0 else None
+        if guid not in top:
+            print(f"WARNING: tree prototype {i} ({guid}) is not in tree_sizes.json, counted {TREE_H:g} m tall", file=sys.stderr)
+        out.append(top.get(guid, TREE_H))
+    return out
+
+
 def load():
+    """_TREES: x, z and height above the ground of every tree, in metres."""
     global _H, _TREES, _SLOPE
     if _H is not None:
         return
     import UnityPy
     env = UnityPy.load(TERRAIN)
-    t = next(o.read_typetree() for o in env.objects if o.type.name == "TerrainData")
+    terrain = next(o for o in env.objects if o.type.name == "TerrainData")
+    t = terrain.read_typetree()
     hm = t["m_Heightmap"]
     _H = np.array(hm["m_Heights"], dtype=np.float32).reshape(RES, RES) / 32766.0 * HEIGHT + ORIGIN_Y
-    trees = t["m_DetailDatabase"]["m_TreeInstances"]
+    details = t["m_DetailDatabase"]
+    tops = _tops(terrain, details)
     _TREES = np.array([[i["position"]["x"] * SIZE - SIZE / 2, i["position"]["z"] * SIZE - SIZE / 2,
-                        i["heightScale"]] for i in trees], dtype=np.float32)
+                        i["heightScale"] * tops[i["index"]]] for i in details["m_TreeInstances"]], dtype=np.float32)
     gz, gx = np.gradient(_H, SIZE / (RES - 1))
     _SLOPE = np.degrees(np.arctan(np.hypot(gx, gz)))
 
@@ -85,7 +113,7 @@ def line_clear(ox, oz, oy, tx, tz, ty, clear=DEFAULT_CLEAR):
     s = rx * ux + rz * uz
     near = (s > clear) & (s < d - 6) & (np.abs(rx * uz - rz * ux) < TREE_R)
     if near.any():
-        tops = ground(_TREES[near, 0], _TREES[near, 1]) + TREE_H * _TREES[near, 2]
+        tops = ground(_TREES[near, 0], _TREES[near, 1]) + _TREES[near, 2]
         if not np.all(tops < oy + (ty - oy) * s[near] / d):
             return False, "trees"
     return True, None
@@ -224,8 +252,33 @@ def cmd_map(out, x0=-420, x1=420, z0=-330, z1=330):
     print("wrote", out)
 
 
+def use_plan(path):
+    """Swaps the trees inside the regions of a wood plan for the ones it would plant."""
+    global _TREES
+    import wood_plan
+    load()
+    with open(path, encoding="utf-8") as f:
+        plan = json.load(f)
+    regions = plan.get("wood", plan)["regions"]   # wilds.json, or a draft of its wood block
+    with open(TREE_SIZES, encoding="utf-8") as f:
+        sizes = json.load(f)["models"]
+    layout, wilds = wood_plan.read(ROOT)
+    planned = wood_plan.plan(regions, layout, wilds, ground, slope, sizes)
+    before = len(_TREES)
+    _TREES = wood_plan.replace(_TREES, regions, planned)
+    for region in regions:
+        n = sum(p[4] == region["id"] for p in planned)
+        tall = sum(p[4] == region["id"] and p[2] > 5 for p in planned)
+        print(f"PLAN {region['id']}: {n} trees, stumps, logs and boulders ({tall} over 5 m), cap {region['cap']}{' OVER' if n > region['cap'] else ''}")
+    print(f"PLAN whole terrain: {before} now, {len(_TREES)} planned")
+    return planned
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a[:1] == ["--plan"]:
+        use_plan(a[1])
+        a = a[2:]
     if not a:
         print(__doc__)
     elif a[0] == "check":

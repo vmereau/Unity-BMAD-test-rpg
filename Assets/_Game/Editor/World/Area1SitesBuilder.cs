@@ -548,6 +548,7 @@ namespace Game.Editor.World
             Area1RemoteSites.BuildRuins2(Area1BlockoutBuilder.Position(ruins2), terrain, stone, NewRoot(root.transform, RUINS2_DRESSING));
             Area1RemoteSites.BuildWoodCamp(Area1BlockoutBuilder.Position(features[WOOD_FEATURE]), terrain, timber, NewRoot(root.transform, WOOD_CAMP));
             Area1RemoteSites.BuildHuntingCamp(Area1BlockoutBuilder.Position(features[HUNTING_FEATURE]), terrain, timber, stone, NewRoot(root.transform, HUNTING_CAMP));
+            Area1BlackFirs.Build(features, terrain, timber, stone, glow, dayNight, NewRoot(root.transform, Area1BlackFirs.ROOT));
             // The Quarry Road Wilds: the cave under the scarp and the sites' massing, from wilds.json. Without that file the
             // old box cave is built where the layout puts it.
             var wildsWarnings = new List<string>();

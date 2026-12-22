@@ -10,7 +10,7 @@
 
 | ID | Name | Region | Status | Key NPCs | Key Quests |
 |----|------|--------|--------|----------|------------|
-| area-001 | Company Encampment | Frontier | draft | npc-001..019 | quest-001, quest-002, WardensErrand, TitheBarnShortfall |
+| area-001 | Company Encampment | Frontier | draft | npc-001..019 | quest-001, quest-002, WardensErrand, TitheBarnShortfall, WolvesAtTheFarm |
 
 ---
 
@@ -56,6 +56,7 @@
 | quest-001 | The Hidden Stash | npc-002 (informant) | area-001 | neutral | implemented |
 | quest-002 | The Sealed Passage (`SealedPassage`) | npc-009 | area-002 | worker / independent | implemented (door route, Dace's key, goat track) |
 | TitheBarnShortfall | Counted Twice (`TitheBarnShortfall`) | npc-016 | area-001 (farm) | Company / mafia hook | implemented |
+| WolvesAtTheFarm | One Calf Short (`WolvesAtTheFarm`) | npc-016 | area-001 (farm / wolf meadow) | Company | implemented |
 | WardensErrand | The Warden's Errand | npc-006 (Voss) | area-001 + work sites | neutral | implemented |
 
 ---

@@ -55,6 +55,13 @@ independent path (with npc-004, the hunter across the river).
 
 ---
 
+## Quest Role — WolvesAtTheFarm (`docs/World/Quests/WolvesAtTheFarm.md`)
+
+`Wolves`: why Pell's letters had no answer (too few men who can handle a wolf), plus a tip on the way round to the den.
+Open while the quest runs and a wolf is alive.
+
+---
+
 ## Asset Reference
 
 | Asset | Path |
