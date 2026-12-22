@@ -21,6 +21,10 @@ namespace Game.Editor.Characters
         private const float HandMinX = .70f;
         /// <summary>The body hand starts this far inside the outfit's cut, tucked under the cuff.</summary>
         private const float Tuck = .008f;
+        /// <summary>The most Hand weight a cuff keeps (as fit_company_worker.py, HAND_CLOTH_MAX).</summary>
+        private const float ClothHandWeight = .30f;
+        /// <summary>Length of the hand start that a tight sleeve narrows; the cuff covers it.</summary>
+        private const float WristTaper = .045f;
 
         /// <summary>Material for submesh 1 (the grafted hands).</summary>
         public static Material HandMaterial => AssetDatabase.LoadAssetAtPath<Material>(BaseHeroV2Applier.MATERIAL)
@@ -29,8 +33,12 @@ namespace Game.Editor.Characters
         /// <summary>
         /// <paramref name="outfit"/> is baked onto the old canonical rig (<paramref name="outfitBones"/> = its bone
         /// names, in bind-pose order). Returns a new mesh (caller owns it) and the v2 bone names it is bound to.
+        /// <paramref name="isSkin"/> (a UV of the outfit's texture shows skin) also drops the flaps of the old hand that
+        /// were weighted as cloth and are still joined to the cuff; <paramref name="wristScale"/> narrows the start of
+        /// the new hand, inside the sleeve, for a sleeve too tight for it.
         /// </summary>
-        public static Mesh Graft(Mesh outfit, IReadOnlyList<string> outfitBones, out string[] boneNames)
+        public static Mesh Graft(Mesh outfit, IReadOnlyList<string> outfitBones, out string[] boneNames,
+            Func<Vector2, bool> isSkin = null, float wristScale = 1f)
         {
             var v2 = AssetDatabase.LoadAssetAtPath<GameObject>(BaseHeroV2Applier.V2_FBX).GetComponentInChildren<SkinnedMeshRenderer>();
             var body = AssetDatabase.LoadAssetAtPath<Mesh>(BaseHeroV2Applier.BODY_ASSET);
@@ -45,6 +53,7 @@ namespace Game.Editor.Characters
             if (outfit.uv.Length != outfit.vertexCount || outfit.normals.Length != outfit.vertexCount)
                 throw new InvalidOperationException($"{outfit.name} needs UV0 and normals.");
             int leftHand = index["mixamorig:LeftHand"], rightHand = index["mixamorig:RightHand"];
+            int leftForeArm = index["mixamorig:LeftForeArm"], rightForeArm = index["mixamorig:RightForeArm"];
 
             // Outfit weights -> v2 indices. Old finger bones have other bind poses: their weight joins the hand.
             var map = new int[outfitBones.Count];
@@ -92,6 +101,12 @@ namespace Game.Editor.Characters
                 }
             }
             if (float.IsInfinity(cutL) || float.IsInfinity(cutR)) throw new InvalidOperationException("No outfit hand skin found on one side.");
+            if (isSkin != null)
+            {
+                DropSkinFaces(outfitSubs, oPos, outfit.uv, isSkin);
+                TrimSpikes(outfitSubs, oPos);
+            }
+            DropLooseHandPieces(outfitSubs, oPos, cutL, cutR);
 
             // Body hand triangles (submesh 0 only: the neck band is submesh 1) past the cut minus the tuck.
             var bPos = body.vertices;
@@ -107,6 +122,8 @@ namespace Game.Editor.Characters
                 }
                 if (inHand) { bodyTris.Add(bt[t]); bodyTris.Add(bt[t + 1]); bodyTris.Add(bt[t + 2]); }
             }
+
+            if (wristScale < 1f) NarrowWrist(bPos, bodyTris, cutL - Tuck, cutR - Tuck, wristScale);
 
             var mesh = new Mesh { name = outfit.name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
             var pos = new List<Vector3>(); var nrm = new List<Vector3>(); var tan = new List<Vector4>(); var uv = new List<Vector2>();
@@ -154,6 +171,8 @@ namespace Game.Editor.Characters
                     var w = oWeights[oStart[v] + k];
                     src.Add(new BoneWeight1 { boneIndex = map[w.boneIndex], weight = w.weight });
                 }
+                // What is left of the cuff moves as cloth: a corner tied to the hand is pulled out in a spike.
+                if (isSkin != null && skin[v]) CapHandWeight(src, oPos[v].x < 0 ? leftHand : rightHand, oPos[v].x < 0 ? leftForeArm : rightForeArm);
                 AddWeights(src);
                 return pos.Count - 1;
             }));
@@ -177,6 +196,145 @@ namespace Game.Editor.Characters
             if (oT.Length != oPos.Length || bT.Length != bPos.Length) mesh.RecalculateTangents();
             mesh.RecalculateBounds();
             return mesh;
+        }
+
+        /// <summary>Drops the outfit faces past the wrist whose texture is skin, whatever their weights say.</summary>
+        private static void DropSkinFaces(List<List<int>> subs, Vector3[] pos, Vector2[] uv, Func<Vector2, bool> isSkin)
+        {
+            foreach (var tris in subs)
+            {
+                var kept = new List<int>(tris.Count);
+                for (int t = 0; t < tris.Count; t += 3)
+                {
+                    int a = tris[t], b = tris[t + 1], c = tris[t + 2];
+                    if (Mathf.Abs(pos[a].x + pos[b].x + pos[c].x) / 3f > HandMinX && isSkin((uv[a] + uv[b] + uv[c]) / 3f)) continue;
+                    kept.Add(a); kept.Add(b); kept.Add(c);
+                }
+                tris.Clear();
+                tris.AddRange(kept);
+            }
+        }
+
+        /// <summary>Leaves a cuff vertex at most <see cref="ClothHandWeight"/> of hand; the forearm takes the rest.</summary>
+        private static void CapHandWeight(List<BoneWeight1> weights, int hand, int foreArm)
+        {
+            float total = 0, onHand = 0;
+            foreach (var w in weights) { total += w.weight; if (w.boneIndex == hand) onHand += w.weight; }
+            float excess = onHand - ClothHandWeight * total;
+            if (excess <= 0) return;
+            for (int i = 0; i < weights.Count; i++)
+                if (weights[i].boneIndex == hand)
+                    weights[i] = new BoneWeight1 { boneIndex = hand, weight = weights[i].weight * (1f - excess / onHand) };
+            weights.Add(new BoneWeight1 { boneIndex = foreArm, weight = excess });
+        }
+
+        /// <summary>
+        /// Drops the faces past the wrist that hold on by one edge only (or none), again and again until the cut edge
+        /// has none: such a face is a spike, and a bent wrist stretches it away from the cuff.
+        /// </summary>
+        private static void TrimSpikes(List<List<int>> subs, Vector3[] pos)
+        {
+            var ids = new Dictionary<Vector3, int>();
+            var id = new int[pos.Length];
+            for (int v = 0; v < pos.Length; v++)
+            {
+                if (!ids.TryGetValue(pos[v], out id[v])) { id[v] = ids.Count; ids.Add(pos[v], id[v]); }
+            }
+            (int, int) Edge(int a, int b) => id[a] < id[b] ? (id[a], id[b]) : (id[b], id[a]);
+            bool PastWrist(int a, int b, int c) => Mathf.Abs(pos[a].x + pos[b].x + pos[c].x) / 3f > HandMinX;
+
+            bool trimmed = true;
+            while (trimmed)
+            {
+                trimmed = false;
+                var faces = new Dictionary<(int, int), int>();
+                foreach (var tris in subs)
+                    for (int t = 0; t < tris.Count; t++)
+                    {
+                        var edge = Edge(tris[t], tris[t % 3 == 2 ? t - 2 : t + 1]);
+                        faces[edge] = (faces.TryGetValue(edge, out int n) ? n : 0) + 1;
+                    }
+                foreach (var tris in subs)
+                {
+                    var kept = new List<int>(tris.Count);
+                    for (int t = 0; t < tris.Count; t += 3)
+                    {
+                        int a = tris[t], b = tris[t + 1], c = tris[t + 2];
+                        int joined = (faces[Edge(a, b)] > 1 ? 1 : 0) + (faces[Edge(b, c)] > 1 ? 1 : 0) + (faces[Edge(c, a)] > 1 ? 1 : 0);
+                        if (joined < 2 && PastWrist(a, b, c)) { trimmed = true; continue; }
+                        kept.Add(a); kept.Add(b); kept.Add(c);
+                    }
+                    tris.Clear();
+                    tris.AddRange(kept);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Scales the first <see cref="WristTaper"/> of the body hand round its own axis, from <paramref name="scale"/>
+        /// at the cut to nothing at the end, so that it does not come through the sleeve behind the cuff.
+        /// </summary>
+        private static void NarrowWrist(Vector3[] pos, List<int> handTris, float startL, float startR, float scale)
+        {
+            var hand = new HashSet<int>(handTris);
+            foreach (float side in new[] { -1f, 1f })
+            {
+                float start = side < 0 ? startL : startR;
+                var axis = Vector3.zero;
+                int ring = 0;
+                foreach (int v in hand)
+                    if (pos[v].x * side > 0 && pos[v].x * side < start + WristTaper / 3f) { axis += pos[v]; ring++; }
+                if (ring == 0) continue;
+                axis /= ring;
+                foreach (int v in hand)
+                {
+                    if (pos[v].x * side <= 0) continue;
+                    float along = (pos[v].x * side - start) / WristTaper;
+                    if (along >= 1f) continue;
+                    float s = Mathf.SmoothStep(scale, 1f, along);
+                    pos[v] = new Vector3(pos[v].x, axis.y + (pos[v].y - axis.y) * s, axis.z + (pos[v].z - axis.z) * s);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Drops the outfit pieces that lie wholly past the hand cut and touch nothing else: scraps of the outfit's own
+        /// hand that its fit took for cloth (too little Hand weight for the skin test). They would hang by the grafted
+        /// fingers. A cuff reaching over the hand is kept: it is joined to the sleeve.
+        /// </summary>
+        private static void DropLooseHandPieces(List<List<int>> subs, Vector3[] pos, float cutL, float cutR)
+        {
+            // Pieces are joined by position, not by index: UV seams split vertices of one surface.
+            var parent = new int[pos.Length];
+            var first = new Dictionary<Vector3, int>();
+            for (int v = 0; v < pos.Length; v++)
+            {
+                if (first.TryGetValue(pos[v], out int same)) parent[v] = same;
+                else { parent[v] = v; first.Add(pos[v], v); }
+            }
+            int Find(int v)
+            {
+                while (parent[v] != v) v = parent[v] = parent[parent[v]];
+                return v;
+            }
+            foreach (var tris in subs)
+                for (int t = 0; t < tris.Count; t += 3)
+                {
+                    parent[Find(tris[t])] = Find(tris[t + 1]);
+                    parent[Find(tris[t + 1])] = Find(tris[t + 2]);
+                }
+            var joined = new HashSet<int>();
+            foreach (var tris in subs)
+                foreach (int v in tris)
+                    if (pos[v].x > 0 ? pos[v].x <= cutR : -pos[v].x <= cutL) joined.Add(Find(v));
+            foreach (var tris in subs)
+            {
+                var kept = new List<int>(tris.Count);
+                for (int t = 0; t < tris.Count; t += 3)
+                    if (joined.Contains(Find(tris[t]))) { kept.Add(tris[t]); kept.Add(tris[t + 1]); kept.Add(tris[t + 2]); }
+                tris.Clear();
+                tris.AddRange(kept);
+            }
         }
 
         /// <summary>Points an outfit visual prefab at a grafted mesh: v2 bone names, outfit + hand materials.</summary>

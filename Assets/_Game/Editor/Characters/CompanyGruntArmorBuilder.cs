@@ -60,10 +60,11 @@ namespace Game.Editor.Characters
         /// <summary>
         /// Imports a fitted canonical-rig outfit FBX, bakes it into the base body's mesh space, validates bind space,
         /// neck UVs, extents and shading frames, grafts the v2 hands and saves the mesh at <paramref name="bakedPath"/>.
-        /// Shared by the Company outfits (grunt armor, worker clothes). <paramref name="names"/> = v2 bone names.
+        /// Shared by the Company outfits (grunt armor, worker clothes). <paramref name="names"/> = v2 bone names;
+        /// <paramref name="isSkin"/> and <paramref name="wristScale"/> go to <see cref="OutfitHandGraft.Graft"/>.
         /// </summary>
         internal static Mesh BakeOutfit(string model, string bakedName, string bakedPath, out string[] names,
-            out SkinnedMeshRenderer target)
+            out SkinnedMeshRenderer target, Func<Vector2, bool> isSkin = null, float wristScale = 1f)
         {
             AssetDatabase.ImportAsset(model, ImportAssetOptions.ForceUpdate);
             var importer = (ModelImporter)AssetImporter.GetAtPath(model);
@@ -106,7 +107,7 @@ namespace Game.Editor.Characters
                 mesh.RecalculateTangents();
                 ValidateShadingFrames(mesh);
                 // The outfit's fused bare hands are replaced by the base hero v2 hands (v2 bone order from here on).
-                var grafted = OutfitHandGraft.Graft(mesh, names, out names);
+                var grafted = OutfitHandGraft.Graft(mesh, names, out names, isSkin, wristScale);
                 UnityEngine.Object.DestroyImmediate(mesh);
                 mesh = grafted;
             }

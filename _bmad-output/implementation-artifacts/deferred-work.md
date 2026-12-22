@@ -3038,9 +3038,7 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## From the ladder, face and sparring batch (2026-12-22)
 
-- **Worker clothes, shirt chips at the fingers:** a few shirt triangles of `CompanyWorker_baked.asset` are weighted to the finger bones, so closing
-  the hand (climbing, a fist) leaves small white pieces beside it. Seen on the player in Play, close up. Fix in the outfit's bake: weight
-  the sleeve's end to the hand or drop the loose pieces. The Company armor has none.
+- ~~**Worker clothes, shirt chips at the fingers**~~ — done 2026-12-22: `OutfitHandGraft` drops them, and the cuff's skin flaps (`PIPELINE.md` → worker clothes).
 - ~~**Garrison and tavern ladders without a skin**~~ — done by spec-area-1-short-measure (2026-12-22): both wear `LadderSkin_HutWood`.
 - **Two quarry workers without a bed:** `CampWorker_Quarry4` / `_Quarry5` stand through their sleep block ("no bed with an NPC approach +
   sleep anchor", console at 22:30).

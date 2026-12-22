@@ -162,6 +162,11 @@ What differs from the grunt fit:
 - **Bare hands under long sleeves.** Hand skin is found by texture saturation (`SKIN_SATURATION`, neighbour-majority
   smoothed) and pinned 100 % to Hand; cloth past the wrist keeps at most 30 % Hand (rest ForeArm) and the cuff is
   tapered, so the `OutfitHandGraft` cut at |x| 0.70 lands on skin and the cuff doesn't stretch with the wrist.
+  Skin the fit took for cloth survived that cut, as loose scraps by the fingers and flaps on the cuff. The graft now
+  drops every loose piece past the wrist (all outfits), and this builder also passes it `isSkin` (faces whose texture is
+  skin go too, then single-edge spikes, and what stays of the cuff keeps at most 30 % Hand) and `wristScale` 0.78 (the
+  new wrist came through the tight sleeve behind the cuff). Judge cuffs in a close-up with the wrist **bent** (the climb
+  clip): spikes don't show in the rest pose, and `OutfitHandGraftTests` only catches the loose pieces.
 - **Open neckline.** The chest slit's skin-textured faces are remapped to a linen patch, the collar cut is higher and
   narrower than the leather default (1.53 m, r 0.095), the head cut is a narrow cylinder about y 0.03 (r 0.11) so the
   shoulder tops survive, then the ear / back-of-skull remnants above 1.63 m are deleted.

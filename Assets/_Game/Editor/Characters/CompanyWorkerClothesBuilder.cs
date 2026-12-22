@@ -25,6 +25,17 @@ namespace Game.Editor.Characters
         /// <summary>Minimal defense: below every other worn armor (Company grunt 8, Reinforced Work Clothes 8).</summary>
         public const int Defense = 3;
 
+        /// <summary>Linen is about .12 on this texture, hand skin about .25 (as fit_company_worker.py, SKIN_SATURATION).</summary>
+        private const float SkinSaturation = .19f;
+        /// <summary>The sleeve is tight behind the cuff: the new wrist came through it at full width.</summary>
+        private const float WristScale = .78f;
+
+        private static bool IsSkin(Texture2D colours, Vector2 uv)
+        {
+            Color.RGBToHSV(colours.GetPixelBilinear(uv.x, uv.y), out _, out float saturation, out _);
+            return saturation > SkinSaturation;
+        }
+
         [MenuItem("Tools/Characters/Build Company Worker Clothes")]
         private static void BuildMenu() => GameLog.Info(TAG, Build());
 
@@ -33,8 +44,17 @@ namespace Game.Editor.Characters
             if (AssetDatabase.LoadAssetAtPath<Texture2D>(BaseColorPath) == null || AssetDatabase.LoadAssetAtPath<Texture2D>(NormalPath) == null)
                 throw new System.InvalidOperationException(
                     $"Missing {BaseColorPath} or {NormalPath}: run fit_company_worker.export_textures() in Blender first");
-            var mesh = CompanyGruntArmorBuilder.BakeOutfit(Folder + "CompanyWorker_Fitted.fbx", "CompanyWorker_baked",
-                Folder + "CompanyWorker_baked.asset", out var names, out var target);
+            var colours = new Texture2D(2, 2);
+            Mesh mesh;
+            string[] names;
+            SkinnedMeshRenderer target;
+            try
+            {
+                colours.LoadImage(System.IO.File.ReadAllBytes(BaseColorPath)); // from disk: the imported texture is not readable
+                mesh = CompanyGruntArmorBuilder.BakeOutfit(Folder + "CompanyWorker_Fitted.fbx", "CompanyWorker_baked",
+                    Folder + "CompanyWorker_baked.asset", out names, out target, uv => IsSkin(colours, uv), WristScale);
+            }
+            finally { Object.DestroyImmediate(colours); }
 
             var normalImporter = (TextureImporter)AssetImporter.GetAtPath(NormalPath);
             if (normalImporter.textureType != TextureImporterType.NormalMap)
