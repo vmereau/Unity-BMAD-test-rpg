@@ -906,6 +906,17 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void HasItemFactInAStep_IsClean_WithoutItem_IsV19()
+        {
+            var item = Make<Game.Inventory.ItemSO>("Item_Tally");
+            _quest.steps[0].parts.Add(Part(Make<HasItemFact>("HasItemFact_Tally").Init(item)));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V3" || i.Rule == "V19" || i.Rule == "V27"));
+
+            _quest.steps[0].parts.Add(Part(Make<HasItemFact>("HasItemFact_None")));
+            StringAssert.Contains("has no item", Single(Validate(), "V19", IssueSeverity.Error).Message);
+        }
+
+        [Test]
         public void V19_LacksFactWithoutNpc_IsError()
         {
             var item = Make<Game.Inventory.ItemSO>("Item_Ring");

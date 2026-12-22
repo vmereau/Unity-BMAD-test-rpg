@@ -2256,11 +2256,12 @@ namespace Game.AI
         private readonly List<int> _ownerIds = new List<int>();
         private readonly List<int> _recoverIds = new List<int>();
 
-        // Goods with a return target (pickpocketing: the robbed NPC) go back to it; the rest stay with this NPC.
+        // Goods with a return target (pickpocketing: the robbed NPC) go back to it, quest items to the container they were
+        // stolen from; the rest stay with this NPC.
         private int TakeStolenGoods(FactionMember thief, List<int> theftIds)
         {
+            int moved = ReturnQuestItems(thief, theftIds);
             StolenGoodsLedger.SplitByReturnTarget(theftIds, _returnOwners, _keptIds);
-            int moved = 0;
             for (int o = 0; o < _returnOwners.Count; o++)
             {
                 GameObject owner = _returnOwners[o];
@@ -2272,6 +2273,26 @@ namespace Game.AI
             }
             int gold = StolenGoodsLedger.Collect(_keptIds, _goodsScratch);
             return moved + TakeGoods(thief, _goodsScratch, gold, _inventory, null);
+        }
+
+        // In the catcher's bag a quest item could only be had back by robbing the catcher: the quest would be stuck. With its
+        // container gone, better in the thief's bag than in nobody's reach.
+        private int ReturnQuestItems(FactionMember thief, List<int> theftIds)
+        {
+            int moved = 0;
+            for (int i = 0; i < theftIds.Count; i++)
+            {
+                if (!StolenGoodsLedger.TakeOutQuestItems(theftIds[i], _goodsScratch, out InventorySystem container)) continue;
+                if (container == null)
+                {
+                    GameLog.Warn(TAG, $"{gameObject.name}: the container of a stolen quest item is gone — the player keeps {_goodsScratch.Count} item(s)");
+                    continue;
+                }
+                int returned = TakeGoods(thief, _goodsScratch, 0, container, null);
+                moved += returned;
+                GameLog.Info(TAG, $"{gameObject.name} puts {returned} stolen quest item(s) back in {container.name}");
+            }
+            return moved;
         }
 
         // Asks the thief's inventory / gold holder to give up these goods, then stores what came back in

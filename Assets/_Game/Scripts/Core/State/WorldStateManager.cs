@@ -145,6 +145,7 @@ namespace Game.Core
                 HourWindowFact hf => hf.IsTrueNow(),
                 NpcLacksItemFact nf => nf.IsTrueNow(),
                 BareHandedFact bh => bh.IsTrueNow(),
+                HasItemFact hi => IsItemCarried(hi),
                 ArenaRungReachedFact ar => ar.IsTrueNow(this),
                 MealEatenFact mf => mf.Meal != null && IsMealBonusClaimed(mf.Meal),
                 CraftedFact cf => GetRecipeCraftCount(cf.Recipe) > 0,
@@ -164,9 +165,9 @@ namespace Game.Core
         public void SetFact(Fact fact, bool value)
         {
             if (fact == null) { GameLog.Warn(TAG, "SetFact called with null fact"); return; }
-            if (fact is MealEatenFact || fact is CraftedFact || fact is NpcLacksItemFact || fact is BareHandedFact || fact is ArenaRungReachedFact || fact is FactionFact)
+            if (fact is MealEatenFact || fact is CraftedFact || fact is NpcLacksItemFact || fact is BareHandedFact || fact is HasItemFact || fact is ArenaRungReachedFact || fact is FactionFact)
             {
-                GameLog.Warn(TAG, $"SetFact called with computed fact '{fact.name}' — it can't be written (eat the meal / cook the recipe / take the NPC's item / change the player's gear / a faction act)");
+                GameLog.Warn(TAG, $"SetFact called with computed fact '{fact.name}' — it can't be written (eat the meal / cook the recipe / take the NPC's item / pick up or part with the item / change the player's gear / a faction act)");
                 return;
             }
             
@@ -342,7 +343,11 @@ namespace Game.Core
             return elapsed;
         }
 
-        private void Update() => RaiseDueElapsedFacts();
+        private void Update()
+        {
+            RaiseDueElapsedFacts();
+            RaiseCarriedItemChanges();
+        }
 
         // Raises OnFactChanged once for each pending ElapsedFact whose deadline the clock passed and which is really
         // true now (re-checked: a source set false, or set true again later, re-registers or drops it).
@@ -367,6 +372,41 @@ namespace Game.Core
                 RaiseFactEvent(fact, true, false);
             }
             _dueElapsed.Clear();
+        }
+
+        // ── Carried items ─────────────────────────────────────────────────────
+
+        // Last value told to event-driven readers (quests, quest log) for each HasItemFact someone has read.
+        private readonly Dictionary<HasItemFact, bool> _carriedItems = new Dictionary<HasItemFact, bool>();
+        private readonly List<HasItemFact> _carriedScratch = new List<HasItemFact>();
+
+        // The first read starts the watch; later reads must not move the remembered value, or the change would go untold.
+        private bool IsItemCarried(HasItemFact fact)
+        {
+            bool carried = fact.IsTrueNow(this);
+            _carriedItems.TryAdd(fact, carried);
+            return carried;
+        }
+
+        // Polled once a frame instead of raised by the inventory: a dialogue choice consumes the item just before it sets
+        // its fact, and a load refills the bag slot by slot. Seen from here, neither is a change.
+        private void RaiseCarriedItemChanges()
+        {
+            if (_carriedItems.Count == 0 || Game.AI.TargetRegistry.Player == null) return;
+            if (SaveSystem.Instance != null && SaveSystem.Instance.IsLoading) return;
+
+            _carriedScratch.Clear();
+            foreach (var pair in _carriedItems)
+                if (pair.Key == null || pair.Key.IsTrueNow(this) != pair.Value) _carriedScratch.Add(pair.Key);
+            foreach (HasItemFact fact in _carriedScratch)
+            {
+                if (fact == null) { _carriedItems.Remove(fact); continue; }
+                bool carried = fact.IsTrueNow(this);
+                _carriedItems[fact] = carried;
+                GameLog.Info(TAG, $"carried item: {fact.name} = {carried}");
+                RaiseFactEvent(fact, carried, !carried);
+            }
+            _carriedScratch.Clear();
         }
 
         // ── Player checks ─────────────────────────────────────────────────────
@@ -423,6 +463,7 @@ namespace Game.Core
         {
             _worldFacts.Clear();
             _pendingElapsed.Clear();
+            _carriedItems.Clear(); // read again by the quest reseed: carrying the item in the save is no news
             if (facts != null)
                 foreach (var pair in facts)
                     _worldFacts[pair.Key] = pair.Value;

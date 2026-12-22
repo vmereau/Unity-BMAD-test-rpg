@@ -124,5 +124,16 @@ namespace Tests.EditMode
             Assert.IsNotNull(state.steps);
             Assert.AreEqual(0, state.steps.Length);
         }
+
+        [Test]
+        public void StepGoesBackThenIsDoneAgain_ReraisesNothing()
+        {
+            var reported = State(true, steps: new[] { true, false });
+            var lost = QuestEventRules.Report(reported, true, false, false, new[] { false, false });
+            Assert.IsTrue(lost.steps[0], "a reported step stays latched");
+            AssertEvents(Diff(reported, lost));
+            var back = QuestEventRules.Report(lost, true, false, false, new[] { true, false });
+            AssertEvents(Diff(lost, back));
+        }
     }
 }

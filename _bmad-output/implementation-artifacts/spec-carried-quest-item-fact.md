@@ -2,7 +2,7 @@
 title: 'Carried quest items: a live fact, and stolen ones go back where they came from'
 type: 'feature'
 created: '2026-12-22'
-status: 'ready-for-dev'
+status: 'in-review'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Data/Facts/CLAUDE.md', '{project-root}/Assets/_Game/Scripts/World/INTERACTION.md']
 ---
 
@@ -52,15 +52,15 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `HasItemFact.cs` -- item, count, "or once true" stored facts; `Problem()`
-- [ ] `WorldStateManager.cs` -- read, refuse writes, poll and raise on a flip; silent while loading; forget on restore
-- [ ] `QuestEventRules.cs` -- a step reported complete stays reported
-- [ ] `StolenGoodsLedger.cs`, `StolenGoodsTracker.cs`, `EntityBrain.cs` -- remember the source container; quest items go back to it first
-- [ ] Quest Explorer -- type name, missing item reported
-- [ ] `HasItemFact_BrannsTally` (or reported to Pell) -- three memories and the Tithe Barn step
-- [ ] `HasItemFact_LadingSlips` (or paper given) -- a first step for Company Paper
-- [ ] Tests -- new `HasItemFactTests`; extend `StolenGoodsLedgerTests`, `QuestEventRulesTests`, `WorldStateManagerFactsTests`, `QuestValidatorTests`
-- [ ] Docs -- `Data/Facts/CLAUDE.md`, `INTERACTION.md`, both quest docs, NPC docs that name the old fact, `deferred-work.md`, the playtest note
+- [x] `HasItemFact.cs` -- item, count, "or once true" stored facts; `Problem()`
+- [x] `WorldStateManager.cs` -- read, refuse writes, poll and raise on a flip; silent while loading; forget on restore
+- [x] `QuestEventRules.cs` -- a step reported complete stays reported
+- [x] `StolenGoodsLedger.cs`, `StolenGoodsTracker.cs`, `EntityBrain.cs` -- remember the source container; quest items go back to it first
+- [x] Quest Explorer -- type name, missing item reported
+- [x] `HasItemFact_BrannsTally` (or reported to Pell) -- three memories and the Tithe Barn step
+- [x] `HasItemFact_LadingSlips` (or paper given) -- a first step for Company Paper
+- [x] Tests -- new `HasItemFactTests`; extend `StolenGoodsLedgerTests`, `QuestEventRulesTests`, `WorldStateManagerFactsTests`, `QuestValidatorTests`
+- [x] Docs -- `Data/Facts/CLAUDE.md`, `INTERACTION.md`, both quest docs, NPC docs that name the old fact, `deferred-work.md`, the playtest note
 
 **Acceptance Criteria:**
 - Given the tally was handed to Pell, when the journal is opened, then "Something with his name on it" is still told.

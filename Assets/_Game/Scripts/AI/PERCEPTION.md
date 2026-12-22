@@ -83,7 +83,9 @@
   `StolenGoodsLedger.SplitByReturnTarget` — incidents with a live return target (pickpocketing) go to that NPC
   (items → its `InventorySystem`, gold → its `GoldSystem` purse), the rest stays with the catcher as before (gold as
   `knockoutLootGold` coins). The same split applies when a knockout winner recovers refused goods
-  (`RecoverRefusedGoods`). A destroyed owner → the catcher keeps them. `GetPickpocketMarkState` (Alert = reacting / glaring) / `SeesTheftBy`
+  (`RecoverRefusedGoods`). A destroyed owner → the catcher keeps them. **Quest items stolen from a container go back into
+  it** (`ReturnQuestItems` first, `StolenGoodsLedger.SetSourceContainer` / `TakeOutQuestItems`; spec-carried-quest-item-fact),
+  so the quest can still be done; container gone → the player keeps them (warning). `GetPickpocketMarkState` (Alert = reacting / glaring) / `SeesTheftBy`
   back the pickpocket intent. **`HandlePickpocketCaught(thief, config)`**: Friendly **through its own `NPCEntity` override**
   (`PlayerRelationship.IsFriendlyByOverride`, Tam fed; spec-faction-7) → `friendlyWarnBarks` bubble (asleep → wake), nothing
   recorded (Friendly from the player's standing, a fellow member, reacts like anyone else); else the catch is recorded (runtime `_pickpocketCatches` + game time, expiring after

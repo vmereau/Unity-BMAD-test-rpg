@@ -868,6 +868,7 @@ namespace Game.Editor.QuestExplorer
             CraftedFact => "Crafted",
             NpcLacksItemFact => "NPC Lacks Item",
             BareHandedFact => "Bare Handed",
+            HasItemFact => "Has Item",
             ArenaRungReachedFact => "Arena Rung Reached",
             FactionMemberFact => "Faction Member",
             FactionRankFact => "Faction Rank",

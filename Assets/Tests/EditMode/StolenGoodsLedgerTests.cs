@@ -208,5 +208,63 @@ namespace Tests.EditMode
             }
             finally { Object.DestroyImmediate(request.Victim); }
         }
+
+        // Quest items of a container theft go back into the container (spec-carried-quest-item-fact).
+
+        private InventorySystem Container()
+        {
+            var go = new GameObject("Stash");
+            go.SetActive(false);
+            return go.AddComponent<InventorySystem>();
+        }
+
+        [Test]
+        public void ContainerTheft_QuestItemTakenOut_TheRestStays()
+        {
+            InventorySystem stash = Container();
+            try
+            {
+                _bread.isQuestItem = true;
+                StolenGoodsLedger.SetSourceContainer(1, stash);
+                StolenGoodsLedger.Record(1, _bread);
+                StolenGoodsLedger.Record(1, _potion);
+                StolenGoodsLedger.RecordGold(1, 12);
+
+                Assert.IsTrue(StolenGoodsLedger.TakeOutQuestItems(1, _items, out InventorySystem container));
+                Assert.AreSame(stash, container);
+                Assert.AreEqual(1, _items.Count);
+                Assert.AreSame(_bread, _items[0].item);
+
+                Assert.AreEqual(12, StolenGoodsLedger.Collect(new[] { 1 }, _items));
+                Assert.AreEqual(1, _items.Count, "the catcher keeps the potion only");
+                Assert.AreSame(_potion, _items[0].item);
+            }
+            finally { Object.DestroyImmediate(stash.gameObject); }
+        }
+
+        [Test]
+        public void ContainerGone_QuestItemStillTakenOut_WithoutContainer()
+        {
+            InventorySystem stash = Container();
+            _bread.isQuestItem = true;
+            StolenGoodsLedger.SetSourceContainer(1, stash);
+            StolenGoodsLedger.Record(1, _bread);
+            Object.DestroyImmediate(stash.gameObject);
+
+            Assert.IsTrue(StolenGoodsLedger.TakeOutQuestItems(1, _items, out InventorySystem container));
+            Assert.IsNull(container);
+            StolenGoodsLedger.Collect(new[] { 1 }, _items);
+            Assert.AreEqual(0, _items.Count, "the catcher doesn't get it");
+        }
+
+        [Test]
+        public void LooseQuestItem_IsNotTakenOut()
+        {
+            _bread.isQuestItem = true;
+            StolenGoodsLedger.Record(1, _bread);
+            Assert.IsFalse(StolenGoodsLedger.TakeOutQuestItems(1, _items, out _));
+            StolenGoodsLedger.Collect(new[] { 1 }, _items);
+            Assert.AreEqual(1, _items.Count);
+        }
     }
 }

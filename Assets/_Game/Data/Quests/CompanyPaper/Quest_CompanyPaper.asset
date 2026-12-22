@@ -35,5 +35,11 @@ MonoBehaviour:
     entry: Brann is dead. Nobody wants Osgar's paper now.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
-  steps: []
+  steps:
+  - title: Paper from Osgar's desk
+    description: Osgar keeps the Company's blank paper in his desk in the tally room. He watches the barge from the ramp twice a day, and at night he sleeps like a drunk.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 7d755d705e704c88ae3dc1568f19e675, type: 2}
+      entry: 'I have the paper from Osgar''s desk: a handful of blank bills, the Company''s mark at the top. Now to put them in Brann''s hands.'
   notes: []

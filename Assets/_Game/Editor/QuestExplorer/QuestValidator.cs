@@ -520,6 +520,7 @@ namespace Game.Editor.QuestExplorer
             NpcLacksItemFact lacks => NpcLacksItemFact.Problem(lacks.Npc, lacks.Item),
             FactionFact faction => faction.Problem(),
             ArenaRungReachedFact reached => reached.Problem(),
+            HasItemFact has => has.Problem(),
             _ => null
         };
 

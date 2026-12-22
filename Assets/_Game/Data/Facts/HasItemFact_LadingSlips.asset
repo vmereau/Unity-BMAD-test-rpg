@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 758f59dc081f4a849556ce12427fb939, type: 3}
+  m_Name: HasItemFact_LadingSlips
+  m_EditorClassIdentifier: Game::Game.Core.HasItemFact
+  _item: {fileID: 11400000, guid: 5959dc1cd6bb91a488b321047bd0edc3, type: 2}
+  _count: 1
+  _orOnceTrue:
+  - {fileID: 11400000, guid: 6c63d30e52202724cb080fcb3efbc6c9, type: 2}

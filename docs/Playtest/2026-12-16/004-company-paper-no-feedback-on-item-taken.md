@@ -4,7 +4,7 @@ session: 2026-12-16
 recorded: 2026-12-16T18:50:39
 type: improvement
 system: quest
-status: open
+status: done
 title: Company Paper gives no feedback when the blank bills of lading are taken
 ---
 

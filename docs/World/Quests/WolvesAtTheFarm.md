@@ -193,7 +193,7 @@ npcs:
     memories:
       - asset: Mem_FarmReeve_Wolves
         unlock:     [WorldFact_Arrival_Done]
-        invalidate: [DialogueFact_FarmReeve_Wolves_Accepted, DialogueFact_FarmReeve_Wolves_Reported]   # Reported too: V23, the paying fact closes every topic that sets it
+        invalidate: [DialogueFact_FarmReeve_Wolves_Accepted, DialogueFact_FarmReeve_Wolves_Reported]   # Reported too: the paying fact closes every topic that sets it
         dialogue_topic: Wolves   # "Something wrong on the farm?"
         dialogue:
           - NPC (Text): "Wrong? There are wolves denning at the edge of my barley, that's what's wrong. Anywhere else a wolf sees a man and runs. Here they lie on their hill and watch us work, as if they knew nobody would ever do a thing about it."

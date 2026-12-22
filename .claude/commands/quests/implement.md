@@ -95,6 +95,8 @@ Facts are dependencies for parts, memories and rewards.
   or reuses `KilledFact_{GameObject}` and wires its `PersistentID`). For many enemies in the open scene,
   `Game/World/Generate Missing KilledFacts` first, then wire. One fact per entity (V5).
 - Wire each part: `SetPartFact` + `SetPartEntry`. Check `read_console`.
+- **Fetch steps:** "the player has the item" is a `HasItemFact_<Item>` in `Data/Facts/` (`Init(item, count, handedOverFact)`,
+  the last one the stored fact set when he gives it away, so the step stays done). No reward on that step.
 - **Notes** (spec `notes:`, spec-pickpocket-consequence-notes / -npc-lacks-item-fact): create each
   `NpcLacksItemFact_<Npc>_<Item>` in `Data/Facts/` (`ScriptableObject.CreateInstance<NpcLacksItemFact>().Init(npc, item)`
   + `AssetDatabase.CreateAsset`), then `AddPart(quest, QuestPartSlot.Note, -1)` and `SetPartFact` / `SetPartEntry` at

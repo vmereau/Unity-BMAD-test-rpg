@@ -58,6 +58,7 @@ namespace Game.World
             if (data.ownerObject != null) StolenGoodsLedger.SetReturnTo(data.theftId, data.ownerObject.gameObject);
             if (data.sourceInventory != null)
             {
+                StolenGoodsLedger.SetSourceContainer(data.theftId, data.sourceInventory);
                 _stolenContainer = data.sourceInventory;
                 _containerTheftId = data.theftId;
                 _awaitingStolenOpen = true;

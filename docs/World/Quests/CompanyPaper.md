@@ -54,6 +54,7 @@ Voss's audience (`CompanyAudience`).
 |---|---|---|
 | `DialogueFact_StashOwner_Paper_Accepted` | `DialogueFact` | "I'll get them." in `Choice_StashOwner_Work` |
 | `DialogueFact_StashOwner_Paper_Given` | `DialogueFact` | "Here's Osgar's paper." (hands over `Item_LadingSlips`) in `Choice_StashOwner_Paper` |
+| `HasItemFact_LadingSlips` | `HasItemFact` | the player carries `Item_LadingSlips`, or once `DialogueFact_StashOwner_Paper_Given` is true (added 2026-12-22, spec-carried-quest-item-fact) |
 | `QuestFact_CompanyPaper_Started` | `QuestFact` | IsStarted |
 | `QuestFact_CompanyPaper_Completed` | `QuestFact` | IsCompleted (unlocks `GatePayment`) |
 
@@ -91,15 +92,25 @@ failedParts:        # completed wins once it is true (QuestSO.IsFailed returns f
 ```
 
 **Caught with the slips.** A witness who catches the thief takes stolen goods back (theft return or a knockout,
-`Scripts/AI/PERCEPTION.md`), quest items included, into the catcher's inventory. The slips can't go back into the desk,
-so the way to get them back is to loot the catcher. Accepted: stealing unseen is the errand.
+`Scripts/AI/PERCEPTION.md`). Quest items go back where they were: the slips are in Osgar's desk again, the step opens
+again, and the player can try once more.
 
 **Slips taken before the offer.** The desk is open from the start, so the player may hold the slips before asking
 Brann for work. The offer then shows "I've already got them." (hidden otherwise): it hands them over and records the
 start and completion facts together, so the quest starts and completes at once with the same 15 gold + 100 XP.
 
-No steps: getting the slips has no fact of its own (they're in the inventory or they aren't), and the hand-in choice
-shows red while the player has none (as `ManagersBottle`).
+One step, "Paper from Osgar's desk" (part `HasItemFact_LadingSlips`), so taking the slips shows a toast and writes a
+journal line (playtest 2026-12-16, note 4). It has no reward and must not get one: the player can lose the slips and
+take them again after a reload. The hand-in choice shows red while the player has none (as `ManagersBottle`).
+
+```
+steps:
+  - title: Paper from Osgar's desk
+    description: Osgar keeps the Company's blank paper in his desk in the tally room. He watches the barge from the ramp twice a day, and at night he sleeps like a drunk.
+    parts:
+      - fact:  HasItemFact_LadingSlips
+        entry: "I have the paper from Osgar's desk: a handful of blank bills, the Company's mark at the top. Now to put them in Brann's hands."
+```
 
 ---
 
@@ -127,7 +138,7 @@ npcs:
       - asset: Mem_StashOwner_Work
         unlock:     []
         invalidate: [DialogueFact_StashOwner_Paper_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused, DialogueFact_StashOwner_Paper_Given]
-        # Paper_Given closes it too, so both setters of the 15-gold fact sit in topics that fact closes (pays once, V23)
+        # Paper_Given closes it too, so both setters of the 15-gold fact sit in topics that fact closes
         dialogue_topic: Work   # "Got any work for me?"
         dialogue:
           - NPC: "Everybody in this camp wants work from me, newcomer, and most of them I wouldn't trust to carry water. So something small first, and we'll see what your hands do."
@@ -172,7 +183,7 @@ rewards:
 - [x] Prerequisites P1–P2 shipped (`spec-company-paper-lading-slips-desk`; the item's icon is still to make)
 - [x] Fact assets created — `Data/Facts/`: `DialogueFact_StashOwner_Paper_Accepted` / `_Given`,
   `QuestFact_CompanyPaper_Started` / `_Completed`
-- [x] QuestSO created — `Assets/_Game/Data/Quests/CompanyPaper/Quest_CompanyPaper.asset` (no steps, 1 completed part,
+- [x] QuestSO created — `Assets/_Game/Data/Quests/CompanyPaper/Quest_CompanyPaper.asset` (1 step, 1 completed part,
   3 failed parts)
 - [x] Dialogue chains + memories created
   - `Data/NPCs/StashOwner/Dialogues/Work/` (`Start_StashOwner_Work`, `Text_StashOwner_Work`, `Choice_StashOwner_Work`,

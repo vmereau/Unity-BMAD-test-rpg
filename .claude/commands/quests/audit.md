@@ -38,7 +38,7 @@ add a note reading it to the related quest (`QuestEditActions.AddPart(quest, Que
 NPC lacks it ("Ketch no longer has his tunnel key. He can't use the tunnel."). Which quest owns the note, and whether
 it also branches, is a design call: ask. Pockets in closed scenes aren't scanned: open the scene first.
 **V27:** an `NpcLacksItemFact` in a quest start / step / completed / failed part, or read by a `FactRemovedObject` / `FactSeizure` / `FactStock`, never fires (no change
-event): move it to a note or a memory condition.
+event): move it to a note or a memory condition. A `HasItemFact` (the **player** carries the item) is fine in a step.
 
 List Info issues briefly at the end. Don't propose fixes for things that need design decisions (missing dialogue,
 which fact should complete a step) — ask instead.

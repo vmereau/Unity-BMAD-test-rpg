@@ -1153,21 +1153,9 @@ Built on the `CombatStyleSO` + `EntityCombatTactics` utility layer of that spec;
 
 ## From spec-tithe-barn-proof-and-leads (2026-11-19)
 
-- **Theft return confiscates quest items.** `EntityBrain.TakeGoods` / `InventorySystem.HandleStolenGoodsRequested` don't
-  skip `isQuestItem`, so a witness who catches the player stealing `Item_BrannsTally` takes it into **their own**
-  inventory (`RecoverRefusedGoods` does the same after a knockout). `WorldFact_GangStash_TallyTaken` stays set, so the
-  Tam / Aldric leads close and the journal says the player has the proof. Fix in code: exclude quest items from
-  theft-return (or return them to the source container). Recovery today: loot the catcher.
-  - **Returnable quest items: split the tally fact in two (user decision, 2026-11-25).** Replace the one-way
-    `WorldFact_GangStash_TallyTaken` with (1) a new **computed** fact type (e.g. `HasItemFact { ItemSO item; int count }`,
-    evaluated live in `WorldStateManager.GetFact` against the player's inventory, never stored or saved) for "the player
-    carries the tally", and (2) a **permanent stored** fact set when the tally is handed to Pell (the `requiredItem`
-    choice). Readers then use "carries it OR handed it over": Tam / Aldric leads (`Mem_BeatenWorker_BarnTally`,
-    `Mem_Cook_Tally` invalidations), `Mem_FarmReeve_GateCaught` and the quest step "Something with his name on it".
-    Needed with it: `WorldStateManager` raises a fact change when the player's inventory changes (quests / talk openers
-    are event-driven); a stolen quest item goes back to its **source container** (the ledger must record it,
-    `StolenGoodsTracker` knows it at the take), not into the catcher's bag, so the reopened leads point to the right
-    place. Then quest items no longer need to be kept out of theft-return.
+- ~~**Theft return confiscates quest items.**~~ — resolved by spec-carried-quest-item-fact (2026-12-22): they go back into the
+  container they were stolen from, and `HasItemFact` ("carries it, or handed it over") replaces `TallyTaken` in the
+  leads and the quest step, as decided on 2026-11-25.
 - **Saves predating a container's new starting item lose it.** `SaveableObject.Restore` replaces the inventory with the
   saved slots, so a save made before `BrannsStash` got the tally never has it. Dev-only today; matters once saves ship.
 - **Tally taken before the quest starts** (HiddenStash Take All) is a quest item the player can't part with, and stays in

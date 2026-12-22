@@ -31,6 +31,8 @@ namespace Game.Core
             public readonly List<StolenItemCount> Items = new List<StolenItemCount>();
             public int Gold;
             public GameObject ReturnTo; // the robbed NPC (pickpocketing); null = the recovering NPC keeps the goods
+            public InventorySystem SourceContainer; // the owned container robbed; its quest items go back into it
+            public bool FromContainer; // tells "never had one" from "destroyed since"
         }
 
         private static readonly Dictionary<int, Incident> s_incidents = new Dictionary<int, Incident>();
@@ -69,6 +71,36 @@ namespace Game.Core
         /// <summary>The goods of this incident go back to <paramref name="owner"/> when given back or recovered
         /// (pickpocketing: the mark). Null = no owner to return to.</summary>
         public static void SetReturnTo(int theftId, GameObject owner) => GetOrCreate(theftId).ReturnTo = owner;
+
+        /// <summary>The goods of this incident come out of <paramref name="container"/>: its quest items go back there
+        /// (<see cref="TakeOutQuestItems"/>), so the player can find them again. The rest follows the usual rules.</summary>
+        public static void SetSourceContainer(int theftId, InventorySystem container)
+        {
+            if (container == null) return;
+            Incident incident = GetOrCreate(theftId);
+            incident.SourceContainer = container;
+            incident.FromContainer = true;
+        }
+
+        /// <summary>
+        /// Moves the quest items of a container theft from its record into <paramref name="items"/> (cleared first), so
+        /// they don't go to the catcher with the rest. False when it has none, wasn't a container theft, or its goods go
+        /// back to a robbed NPC. <paramref name="container"/> is null when the container is gone (region unloaded).
+        /// </summary>
+        public static bool TakeOutQuestItems(int theftId, List<StolenItemCount> items, out InventorySystem container)
+        {
+            items.Clear();
+            container = null;
+            if (!s_incidents.TryGetValue(theftId, out Incident inc) || !inc.FromContainer || inc.ReturnTo != null) return false;
+            for (int i = inc.Items.Count - 1; i >= 0; i--)
+            {
+                if (inc.Items[i].item == null || !inc.Items[i].item.isQuestItem) continue;
+                items.Insert(0, inc.Items[i]);
+                inc.Items.RemoveAt(i);
+            }
+            if (inc.SourceContainer != null) container = inc.SourceContainer;
+            return items.Count > 0;
+        }
 
         /// <summary>
         /// Splits <paramref name="theftIds"/> by where their goods go: <paramref name="owners"/> gets each distinct live

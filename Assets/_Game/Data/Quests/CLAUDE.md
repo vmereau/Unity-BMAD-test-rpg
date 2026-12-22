@@ -34,7 +34,8 @@ QuestSO
 **Progress toasts** (spec-quest-progress-toast): every step part a started quest gains shows a HUD toast
 ("<label>: k/n", then "<label>: n/n" or "<step title> — done" with the step's reward XP). The start fact and the quest's
 own `QuestFact`s are not counted. Give each player action its own part fact, and a `progressLabel` to every step with
-2+ counted parts (Quest Explorer V25). Rules: `Scripts/UI/HUD/CLAUDE.md` → Quest progress toasts.
+2+ counted parts (Quest Explorer V25). "Fetch this item" is a part too: a `HasItemFact` (item, or once handed over),
+on a step without a reward. Rules: `Scripts/UI/HUD/CLAUDE.md` → Quest progress toasts.
 
 **Journal page** (spec-journal-tab-and-seven-tab-hub): the entries the player has reached read as one diary in the
 hero's voice (first person, past tense): start entry, step part entries, notes, outcome entry, with no step titles.

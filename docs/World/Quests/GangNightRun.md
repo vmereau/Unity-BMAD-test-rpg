@@ -244,7 +244,7 @@ rewards:
   onCompleted:
     xp: 150
   # As built: paid on QuestFacts, not on the dialogue facts (a dialogue reward pays on every replay of its node and
-  # Run_Done has two setter nodes, V23). Same moment for the player: the quest starts on Run_Accepted and completes on
+  # Run_Done has two setter nodes). Same moment for the player: the quest starts on Run_Accepted and completes on
   # Run_Done.
   onStartQuest:       # PlayerReward_GangNightRun_Keys, QuestFact_GangNightRun_Started
     items: [{item: Key_GangBasement, count: 1}, {item: Key_GangTunnel, count: 1}]

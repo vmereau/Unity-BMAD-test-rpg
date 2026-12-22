@@ -64,6 +64,6 @@ MonoBehaviour:
     description: Whoever takes Pell's grain sells it, and whoever buys it may keep a record.
     progressLabel: 
     parts:
-    - fact: {fileID: 11400000, guid: 0f6517e2926a3a74584df5eca8ccb8ab, type: 2}
+    - fact: {fileID: 11400000, guid: 43340c48549c4d759b479c7d10d40b72, type: 2}
       entry: 'I took Brann''s grain tally from his stash. Every week the same line: O.V., three sacks, twelve coin.'
   notes: []

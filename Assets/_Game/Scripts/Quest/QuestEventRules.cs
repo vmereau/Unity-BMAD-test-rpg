@@ -52,11 +52,16 @@ namespace Game.Quest
         }
 
         /// <summary>
-        /// Same as <see cref="Report(bool,bool,bool,bool[])"/>, but a quest already reported as started stays started
-        /// (its start fact turning false then true again re-raises nothing).
+        /// Same as <see cref="Report(bool,bool,bool,bool[])"/>, but a quest already reported as started stays started, and a
+        /// step already reported as completed stays completed: a fact turning false then true again (a quest item given
+        /// back, then taken again) re-raises nothing and pays nothing twice.
         /// </summary>
-        public static QuestReportedState Report(in QuestReportedState prev, bool started, bool completed, bool failed, bool[] rawSteps) =>
-            Report(prev.started || started, completed, failed, rawSteps);
+        public static QuestReportedState Report(in QuestReportedState prev, bool started, bool completed, bool failed, bool[] rawSteps)
+        {
+            if (rawSteps != null)
+                for (int i = 0; i < rawSteps.Length; i++) rawSteps[i] |= prev.Step(i);
+            return Report(prev.started || started, completed, failed, rawSteps);
+        }
 
         /// <summary>
         /// Appends to <paramref name="events"/> every false → true transition from <paramref name="prev"/> to

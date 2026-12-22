@@ -112,7 +112,8 @@ removals work. P5 is scene content and can go into `/quests:implement`.
 | `DialogueFact_FarmReeve_Shortfall_NeedProof` | `DialogueFact` | "It's Venn. I caught him at the barn door." choice (no proof) |
 | `DialogueFact_Cook_Tally` | `DialogueFact` | "Five coin. Tell me." choice in `Choice_Cook_Tally` (`goldCost` 5) |
 | `DialogueFact_BeatenWorker_BarnTally` | `DialogueFact` | `Start_BeatenWorker_BarnTally` plays (Tam's free lead) |
-| `WorldFact_GangStash_TallyTaken` | `WorldFact` | `ContainerTakeFact` on `BrannsStash`, item `Item_BrannsTally` |
+| `HasItemFact_BrannsTally` | `HasItemFact` | the player carries `Item_BrannsTally`, or once `DialogueFact_FarmReeve_Shortfall_ReportedGuard` is true (he gave it to Pell). Added 2026-12-22, spec-carried-quest-item-fact |
+| `WorldFact_GangStash_TallyTaken` | `WorldFact` | `ContainerTakeFact` on `BrannsStash`, item `Item_BrannsTally`: ever taken, read by the gang's glossary / faction data only |
 | `WorldFact_TitheBarn_VennSeenAtNight` | `WorldFact` | `BarnSightingTrigger` (same box / hours / Venn gates as `BarnDoorTrigger`, no quest gate) |
 | `HourWindowFact_Night_00_03` | `HourWindowFact` | computed: game hour in [0, 3). Pull-only (Venn's night topics) |
 | `QuestFact_TitheBarnShortfall_Started` | `QuestFact` | IsStarted |
@@ -192,7 +193,7 @@ steps:
   - title: "Something with his name on it"
     description: "Whoever takes Pell's grain sells it, and whoever buys it may keep a record."
     parts:
-      - fact:  WorldFact_GangStash_TallyTaken
+      - fact:  HasItemFact_BrannsTally   # no reward on this step: the tally can be lost and taken again
         entry: "I took Brann's grain tally from his stash. Every week the same line: O.V., three sacks, twelve coin."
     # Two one-part steps so the tally-first route still completes a step.
 ```
@@ -206,9 +207,9 @@ reads:
   - WorldFact_Arrival_Done: Pell's shortfall topic only opens after the arrival
 read_by:
   - Mem_FarmReeve_ShortfallReport: unlocks on QuestFact_TitheBarnShortfall_Started (choices gate themselves: tally item, Mem_FarmReeve_GateCaught, Mem_FarmReeve_GateDeal); closes on ReportedGuard / BlamedPim / Failed
-  - Mem_FarmReeve_GateCaught: unlocks on WorldFact_TitheBarn_ThiefCaught; closes on NeedProof / GangStash_TallyTaken (the no-proof line plays once)
+  - Mem_FarmReeve_GateCaught: unlocks on WorldFact_TitheBarn_ThiefCaught; closes on NeedProof / HasItemFact_BrannsTally (the no-proof line plays once)
   - Mem_BarnGuard_BarnTalk: unlocks on Started; closes on its own fact / ThiefCaught / Completed / Failed
-  - Mem_Cook_Tally / Mem_BeatenWorker_BarnTally (Tam also needs DialogueFact_BeatenWorker_OfferedHelp): unlock on NeedProof; close on their own fact / GangStash_TallyTaken / Completed / Failed
+  - Mem_Cook_Tally / Mem_BeatenWorker_BarnTally (Tam also needs DialogueFact_BeatenWorker_OfferedHelp): unlock on NeedProof; close on their own fact / HasItemFact_BrannsTally / Completed / Failed
   - Mem_FieldHand_BarnTalk / Mem_BarnWorker_BarnTalk: unlock on QuestFact_TitheBarnShortfall_Started
   - Mem_Cook_BarnTip: unlocks on QuestFact_TitheBarnShortfall_Started; closes on Completed / Failed
   - Mem_BarnGuard_Caught: closes on Completed / Failed
@@ -231,7 +232,7 @@ npcs:
       - asset: Mem_FarmReeve_Shortfall
         unlock:     [WorldFact_Arrival_Done]
         invalidate: [DialogueFact_FarmReeve_Shortfall_Accepted, DialogueFact_FarmReeve_Shortfall_ReportedGuard]
-        # ReportedGuard closes it too, so every setter of the 25-gold fact sits in a topic that fact closes (pays once, V23)
+        # ReportedGuard closes it too, so every setter of the 25-gold fact sits in a topic that fact closes
         dialogue_topic: Shortfall   # topic text: "Anything I can do for you around the fields?"
         dialogue:
           - NPC: "Around the fields? The gang works the fields, and I count what they bring in. No, what I could use is a pair of eyes nobody in this camp has bought yet, and you're new, so yours might still be your own. My tithe barn comes up short. Every week."
@@ -311,7 +312,7 @@ npcs:
 
       - asset: Mem_Cook_Tally
         unlock:     [DialogueFact_FarmReeve_Shortfall_NeedProof, DialogueFact_Cook_Intro_Done]
-        invalidate: [DialogueFact_Cook_Tally, WorldFact_GangStash_TallyTaken, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
+        invalidate: [DialogueFact_Cook_Tally, HasItemFact_BrannsTally, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
         dialogue_topic: Tally   # "Who buys Pell's grain?"
         dialogue:
           - NPC: "Who buys grain after midnight? Now there's a question a cook has no business answering. Sit, have some soup. Supposing I knew, what would it be worth to you?"
@@ -326,7 +327,7 @@ npcs:
     memories:
       - asset: Mem_BeatenWorker_BarnTally   # free lead
         unlock:     [DialogueFact_FarmReeve_Shortfall_NeedProof, DialogueFact_BeatenWorker_OfferedHelp]   # greeting-opener gate
-        invalidate: [DialogueFact_BeatenWorker_BarnTally, WorldFact_GangStash_TallyTaken, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed, DialogueFact_BeatenWorker_Mocked]
+        invalidate: [DialogueFact_BeatenWorker_BarnTally, HasItemFact_BrannsTally, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed, DialogueFact_BeatenWorker_Mocked]
         dialogue_topic: BarnTally   # "Pell's grain ends up with the gang. Know who buys it?"
         # Start node sets DialogueFact_BeatenWorker_BarnTally.
         dialogue:
@@ -550,10 +551,8 @@ Scale reference: SealedPassage endings 150 XP, WardensErrand completion 100 XP.
   `DialogueFact_BarnGuard_DealStruck` + `_ReportedGuard`.
 - **Proof (spec-tithe-barn-proof-and-leads):** the truth needs evidence and the lie doesn't. Pell won't name a
   Company guard on a newcomer's word, but he takes Pim's name at once. The tally alone is enough to report Venn,
-  even without the stakeout. Known edge (deferred, code): a witness who catches the theft and gets the goods
-  back moves the tally into **the catcher's** inventory (`EntityBrain.TakeGoods` doesn't skip quest items).
-  `TallyTaken` stays set, so the leads are closed and the journal still says the player has it. Recovery is
-  looting that NPC. Tracked in `deferred-work.md`.
+  even without the stakeout. A witness who catches the theft and gets the goods back puts the tally back in
+  **Brann's stash**: the step and both leads open again, and the player can try once more (spec-carried-quest-item-fact).
 - **Stakeout without the leads:** a player who skips Pim, Gerrit and Aldric can still catch Venn. Steps 0–1 then
   never show.
 - **Clue design:** the three leads point at the guard from different angles. Pim (wrongly) points at hungry
