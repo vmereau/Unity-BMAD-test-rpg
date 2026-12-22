@@ -32,6 +32,7 @@ Shader "Game/StreamWater"
         _FrothStrength ("Froth Below The Cascade", Range(0, 1)) = 0.7
         _Refraction ("Refraction", Range(0, 0.1)) = 0.015
         _SpecularPower ("Specular Power", Float) = 140
+        _GlintStrength ("Sun Glint Strength", Range(0, 1)) = 0.15
         _ReflectionStrength ("Reflection Strength", Range(0, 1)) = 0.35
     }
 
@@ -82,6 +83,7 @@ Shader "Game/StreamWater"
                 float _FrothStrength;
                 float _Refraction;
                 float _SpecularPower;
+                float _GlintStrength;
                 float _ReflectionStrength;
             CBUFFER_END
 
@@ -293,7 +295,7 @@ Shader "Game/StreamWater"
                 color = lerp(color, reflection, saturate(fresnel * _ReflectionStrength + 0.02));
 
                 float3 halfDir = normalize(mainLight.direction + viewDirWS);
-                color += sun * pow(saturate(dot(normalWS, halfDir)), _SpecularPower) * 0.5 * (1.0 - cascade * 0.85);   // broken water has no broad shine
+                color += sun * pow(saturate(dot(normalWS, halfDir)), _SpecularPower) * _GlintStrength * (1.0 - cascade * 0.85);   // broken water has no broad shine
 
                 // Contact foam: a thin broken line where the water meets a stone or the bank, drifting downstream.
                 float drift = _Time.y * _FlowSpeed;

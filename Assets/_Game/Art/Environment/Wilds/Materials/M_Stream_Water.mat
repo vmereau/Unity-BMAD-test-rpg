@@ -30,6 +30,7 @@ Material:
     - _FlowSpeed: 0.9
     - _FoamWidth: 0.035
     - _FrothStrength: 0.7
+    - _GlintStrength: 0.15
     - _LedgeLength: 2.6
     - _LedgeLift: 0.3
     - _LedgeRelief: 0.45
