@@ -4,7 +4,7 @@ session: 2026-12-16
 recorded: 2026-12-16T18:53:57
 type: improvement
 system: ui
-status: open
+status: done
 title: Stats tab should list slash, blunt and pierce defense separately
 ---
 

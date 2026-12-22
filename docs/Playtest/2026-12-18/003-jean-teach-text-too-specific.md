@@ -4,7 +4,7 @@ session: 2026-12-18
 recorded: 2026-12-18T23:55:34
 type: improvement
 system: dialogue
-status: open
+status: done
 title: Jean's training line spells out the skills' effects; make it generic
 ---
 

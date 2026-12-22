@@ -94,9 +94,25 @@ namespace Game.UI
         /// <summary>"96 / 120" (rounded).</summary>
         public static string Pair(float current, float max) => $"{Number((int)Math.Round(current))} / {Number((int)Math.Round(max))}";
 
-        /// <summary>The value on an attribute row: the total; Defense = the lowest of its three values.</summary>
-        public static int Total(StatsSnapshot s, StatType stat) =>
-            s == null ? 0 : stat == StatType.Defense ? s.defense.Lowest : s.Trained(stat) + s.FromEquipment(stat);
+        /// <summary>Trained + equipment. Defense has no single value: see <see cref="DefenseLines"/>.</summary>
+        public static int Total(StatsSnapshot s, StatType stat) => s == null ? 0 : s.Trained(stat) + s.FromEquipment(stat);
+
+        /// <summary>
+        /// The value on an attribute row: the total, or null for Defense, whose three values stand in the sub-rows under it
+        /// (spec-playtest-leftovers: one number there told nobody which of the three it was).
+        /// </summary>
+        public static string RowValue(StatsSnapshot s, StatType stat) => stat == StatType.Defense ? null : Number(Total(s, stat));
+
+        /// <summary>Clears <paramref name="into"/> and fills it with Slash / Blunt / Pierce: Defense's sub-rows and card lines.</summary>
+        public static void DefenseLines(StatsSnapshot s, List<ItemStatLine> into)
+        {
+            if (into == null) return;
+            into.Clear();
+            DamageDefense defense = s?.defense ?? default;
+            into.Add(new ItemStatLine(LINE_SLASH, Number(defense.slash)));
+            into.Add(new ItemStatLine(LINE_BLUNT, Number(defense.blunt)));
+            into.Add(new ItemStatLine(LINE_PIERCE, Number(defense.pierce)));
+        }
 
         public static string Does(StatType stat, float staminaPerEndurance) => stat switch
         {
@@ -121,10 +137,8 @@ namespace Game.UI
 
             if (stat == StatType.Defense)
             {
-                card.values.Add(new ItemStatLine(LINE_TRAINED, "0"));
-                card.values.Add(new ItemStatLine(LINE_SLASH, Number(s.defense.slash)));
-                card.values.Add(new ItemStatLine(LINE_BLUNT, Number(s.defense.blunt)));
-                card.values.Add(new ItemStatLine(LINE_PIERCE, Number(s.defense.pierce)));
+                DefenseLines(s, card.values);
+                card.values.Insert(0, new ItemStatLine(LINE_TRAINED, "0"));
             }
             else
             {

@@ -37,7 +37,7 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: c0af80c286f13ea4abcc91393b7e6927, type: 2}
       entry: I know how to make the Worker's Sandwich.
   - title: Cook it
-    description: Buy onion and salt pork from Tob, then cook the sandwich at a fire.
+    description: Get onion and salt pork (Tob sells them), then cook them at a fire.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 6d3a01f257ac75547b6b7cb83fa5d315, type: 2}

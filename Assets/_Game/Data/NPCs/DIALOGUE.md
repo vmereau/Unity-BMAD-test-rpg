@@ -238,8 +238,7 @@ Start_Blacksmith_Make         dialogueFact=null (repeatable), text="What can you
                                   └─ choices[2]: "A hammer" → Text_Blacksmith_Make_Hammer (nextNode=null)
 ```
 
-The example shows the naming rule. The real chain in `BlackSmith/Dialogues/Make/` predates it
-(`Start_What_can_you_make`, `Text_Make`, `Choice_Make`, `Text_make_sword` / `_axe` / `_hammer`).
+The example shows the naming rule; no NPC has this chain (the Blacksmith's old test topic was removed on 2026-12-22).
 
 ---
 

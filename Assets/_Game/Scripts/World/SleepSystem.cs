@@ -61,7 +61,7 @@ namespace Game.World
                 return;
             }
             if (_sleepUI.IsOpen || !CanSleep()) return;
-            _sleepUI.Open(_gameClock, _config.morningHour, HandleChoice);
+            _sleepUI.Open(_gameClock, HandleChoice);
         }
 
         // Re-gated: an enemy may have walked up while the panel was open.

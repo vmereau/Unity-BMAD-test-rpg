@@ -4,7 +4,7 @@ session: 2026-12-17
 recorded: 2026-12-17T20:08:46
 type: improvement
 system: dialogue
-status: open
+status: done
 title: Remove the Blacksmith's old "What can you make?" test topic
 ---
 

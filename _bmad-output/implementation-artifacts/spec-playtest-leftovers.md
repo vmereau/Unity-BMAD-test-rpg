@@ -2,7 +2,7 @@
 title: 'Playtest leftovers: five small fixes'
 type: 'bugfix'
 created: '2026-12-22'
-status: 'ready-for-dev'
+status: 'in-review'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/UI/Screens/CLAUDE.md']
 ---
 
@@ -47,14 +47,14 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Quest_WorkersSandwich.asset`, `WorkersSandwich.md` -- "Get onion and salt pork (Tob sells them), then cook them at a fire."
-- [ ] `StatsScreenModel.cs` -- `RowValue` (null for Defense) and `DefenseLines`; `Total` no longer answers for Defense
-- [ ] `HubListRowUI.cs`, `CharacterStatsUI.cs` -- indented sub-rows under Defense
-- [ ] Blacksmith -- delete the topic's six nodes and its memory, drop it from the NPC's list
-- [ ] `Text_Jean_Train.asset` -- "I can teach you to fight better with your bare hands. Or put some weight behind them. Pick."
-- [ ] `SleepRules.DefaultHour`, `SleepUI`, `SleepSystem` -- next full hour, followed while untouched; remove `morningHour`
-- [ ] `StatsScreenModelTests.cs`, `SleepRulesTests.cs` -- the matrix above
-- [ ] `Scripts/UI/Screens/CLAUDE.md`, `Scripts/World/INTERACTION.md`, the five notes and their session READMEs
+- [x] `Quest_WorkersSandwich.asset`, `WorkersSandwich.md` -- "Get onion and salt pork (Tob sells them), then cook them at a fire."
+- [x] `StatsScreenModel.cs` -- `RowValue` (null for Defense) and `DefenseLines`; `Total` no longer answers for Defense
+- [x] `HubListRowUI.cs`, `CharacterStatsUI.cs` -- indented sub-rows under Defense
+- [x] Blacksmith -- delete the topic's six nodes and its memory, drop it from the NPC's list
+- [x] `Text_Jean_Train.asset` -- "I can teach you to fight better with your bare hands. Or put some weight behind them. Pick."
+- [x] `SleepRules.DefaultHour`, `SleepUI`, `SleepSystem` -- next full hour, followed while untouched; remove `morningHour`
+- [x] `StatsScreenModelTests.cs`, `SleepRulesTests.cs` -- the matrix above
+- [x] `Scripts/UI/Screens/CLAUDE.md`, `Scripts/World/INTERACTION.md`, the five notes and their session READMEs
 
 **Acceptance Criteria:**
 - Given the Blacksmith's topic list, when the player talks to him, then "What can you make?" is gone and his other topics are unchanged.

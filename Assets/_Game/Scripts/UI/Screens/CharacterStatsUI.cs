@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Game.Combat;
 using Game.Core;
 using Game.Factions;
@@ -69,6 +70,7 @@ namespace Game.UI
         private bool _warnedNoFactionState;
         private Action<HubListRowUI> _onPick;
         private readonly HubCardContent _cardContent = new();
+        private readonly List<ItemStatLine> _defenseLines = new();
 
         private void Awake()
         {
@@ -220,8 +222,14 @@ namespace Game.UI
             _staminaRow = Line(StatsScreenModel.ROW_STAMINA, StatsScreenModel.Pair(s.stamina, s.maxStamina));
             _pool.Heading(StatsScreenModel.HEADING_ATTRIBUTES);
             foreach (var stat in StatsScreenModel.Attributes)
+            {
                 _pool.Row()?.Bind(stat, SkillDetailFormatter.GetStatLabel(stat),
-                    StatsScreenModel.Number(StatsScreenModel.Total(s, stat)), name, value, _onPick);
+                    StatsScreenModel.RowValue(s, stat), name, value, _onPick);
+                if (stat != StatType.Defense) continue;
+                StatsScreenModel.DefenseLines(s, _defenseLines);
+                foreach (var line in _defenseLines)
+                    _pool.Row()?.Bind(null, line.Label, line.Value, name, value, null, subRow: true);
+            }
             if (s.factionLines.Count > 0)
             {
                 _pool.Heading(StatsScreenModel.HEADING_FACTIONS);

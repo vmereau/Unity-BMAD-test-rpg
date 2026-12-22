@@ -75,11 +75,21 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void Total_TrainedPlusEquipment_DefenseIsTheLowest()
+        public void RowValue_TrainedPlusEquipment_DefenseHasNone()
         {
             var s = Snapshot();
             Assert.AreEqual(24, StatsScreenModel.Total(s, StatType.Strength));
-            Assert.AreEqual(4, StatsScreenModel.Total(s, StatType.Defense));
+            Assert.AreEqual("24", StatsScreenModel.RowValue(s, StatType.Strength));
+            Assert.IsNull(StatsScreenModel.RowValue(s, StatType.Defense));
+        }
+
+        [Test]
+        public void DefenseLines_SlashBluntPierce_RefilledEachTime()
+        {
+            var lines = new List<ItemStatLine> { new ItemStatLine("old", "1") };
+            StatsScreenModel.DefenseLines(Snapshot(), lines);
+            CollectionAssert.AreEqual(new[] { "Slash", "Blunt", "Pierce" }, lines.Select(l => l.Label).ToArray());
+            CollectionAssert.AreEqual(new[] { "8", "6", "4" }, lines.Select(l => l.Value).ToArray());
         }
 
         [Test]

@@ -24,11 +24,14 @@ namespace Game.UI
         [SerializeField] private GameObject _selectedBar;
         [Tooltip("Optional emblem inside a well (faction rows); hidden when the sprite is null.")]
         [SerializeField] private Image _icon;
+        [Tooltip("Left shift of a sub-row's name (Slash / Blunt / Pierce under Defense).")]
+        [SerializeField, Min(0f)] private float _subRowIndent = 28f;
         [SerializeField] private Color _normalColor = new Color(0f, 0f, 0f, 0f);
         [SerializeField] private Color _hoverColor = UiSlate.Raised;
         [SerializeField] private Color _selectedColor = UiSlate.RowSelected;
 
         private Action<HubListRowUI> _onPick;
+        private Vector4? _nameMargin; // the prefab's own margin
         private bool _hovered;
         private bool _selected;
 
@@ -51,7 +54,7 @@ namespace Game.UI
 
         /// <summary>False when the row could not be bound (missing references): it then hides itself and keeps no key.</summary>
         public bool Bind(object key, string name, string value, Color nameColor, Color valueColor,
-            Action<HubListRowUI> onPick, Sprite icon = null)
+            Action<HubListRowUI> onPick, Sprite icon = null, bool subRow = false)
         {
             if (_nameText == null)
             {
@@ -66,6 +69,10 @@ namespace Game.UI
             _onPick = onPick;
             _nameText.text = name ?? string.Empty;
             _nameText.color = nameColor;
+            if (!_nameMargin.HasValue) _nameMargin = _nameText.margin;
+            Vector4 margin = _nameMargin.Value;
+            if (subRow) margin.x += _subRowIndent;
+            _nameText.margin = margin; // rows are reused: a row that was a sub-row must lose its indent
             if (_valueText != null)
             {
                 _valueText.text = value ?? string.Empty;

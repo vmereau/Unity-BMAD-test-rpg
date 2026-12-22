@@ -277,7 +277,7 @@ toast; otherwise opens `SleepUI`, **re-gates on the click**, computes the wake t
 during the fade), then at the black of the fade `GameClock.SkipTo(wake)` (skipped if the clock already passed it) +
 full heal (any duration).
 
-**`SleepRules`** (pure, `SleepRulesTests`): hour picker math — `WakeTime(targetHour, now)` = next `HH:00` (current
+**`SleepRules`** (pure, `SleepRulesTests`): hour picker math — `DefaultHour(now)` = the next full hour, `WakeTime(targetHour, now)` = next `HH:00` (current
 hour → same hour tomorrow), `HoursUntil` (label, rounded up), `StepHour` (wraps 0–23).
 
 Beds only — no wait-anywhere.

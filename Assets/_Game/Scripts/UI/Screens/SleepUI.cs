@@ -44,6 +44,7 @@ namespace Game.UI
         private Action<int> _onConfirm;
         private GameClock _clock;
         private int _targetHour;
+        private bool _hourPicked; // the player stepped the hour: it no longer follows the clock
         // Last label inputs: the label is rebuilt only when the target or the hour count changes (clock runs while open).
         private int _shownTarget = -1;
         private int _shownHours = -1;
@@ -128,14 +129,15 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// Shows the hour picker on <paramref name="defaultHour"/>. <paramref name="onConfirm"/> runs with the picked hour
-        /// when Sleep is clicked. <paramref name="clock"/> feeds the header and the hour count.
+        /// Shows the hour picker on the next full hour. <paramref name="onConfirm"/> runs with the picked hour when Sleep is
+        /// clicked. <paramref name="clock"/> feeds the default hour, the header and the hour count.
         /// </summary>
-        public void Open(GameClock clock, int defaultHour, Action<int> onConfirm)
+        public void Open(GameClock clock, Action<int> onConfirm)
         {
             _clock = clock;
             _onConfirm = onConfirm;
-            _targetHour = SleepRules.StepHour(defaultHour, 0);
+            _hourPicked = false;
+            _targetHour = clock != null ? SleepRules.DefaultHour(clock.Now) : 0;
             _shownTarget = _shownHours = _shownMinute = -1;
             _navSign = 0;
             RefreshLabels();
@@ -223,6 +225,7 @@ namespace Game.UI
         private void Confirm()
         {
             if (!IsOpen || _sleeping) return;
+            RefreshLabels(); // the hour may have turned since the last frame
             _onConfirm?.Invoke(_targetHour);
         }
 
@@ -232,6 +235,7 @@ namespace Game.UI
         private void Step(int delta)
         {
             if (!IsOpen || _sleeping) return;
+            _hourPicked = true;
             _targetHour = SleepRules.StepHour(_targetHour, delta);
             RefreshLabels();
             SelectSleepButton();
@@ -249,6 +253,8 @@ namespace Game.UI
         {
             if (_clock == null) return;
             double now = _clock.Now;
+            // Untouched, the default follows the clock: left on 10:00 past 10:00 it would mean a whole day of sleep.
+            if (!_hourPicked) _targetHour = SleepRules.DefaultHour(now);
             int minute = GameTime.HourOf(now) * 60 + GameTime.MinuteOf(now);
             if (minute != _shownMinute)
             {

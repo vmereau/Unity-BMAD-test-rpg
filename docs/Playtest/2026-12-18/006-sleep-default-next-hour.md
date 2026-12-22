@@ -4,7 +4,7 @@ session: 2026-12-18
 recorded: 2026-12-18T23:57:46
 type: improvement
 system: ui
-status: open
+status: done
 title: Sleep dialog should default to the next full hour, not 06:00
 ---
 

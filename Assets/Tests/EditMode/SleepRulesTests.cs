@@ -16,6 +16,14 @@ namespace Tests.EditMode
         private static string Wake(int targetHour, double now) => GameTime.Format(SleepRules.WakeTime(targetHour, now));
 
         [Test]
+        public void DefaultHour_IsTheNextFullHour()
+        {
+            Assert.AreEqual(10, SleepRules.DefaultHour(D + 9 * H + 52 * M));
+            Assert.AreEqual(11, SleepRules.DefaultHour(D + 10 * H));
+            Assert.AreEqual(0, SleepRules.DefaultHour(23 * H + 10 * M));
+        }
+
+        [Test]
         public void LaterHourToday_SameDay()
         {
             Assert.AreEqual("Day 1, 23:00", Wake(23, 20 * H + 15 * M));

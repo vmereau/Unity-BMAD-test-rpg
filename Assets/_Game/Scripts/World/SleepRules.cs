@@ -15,6 +15,9 @@ namespace Game.World
         /// </summary>
         public static double WakeTime(int targetHour, double now) => GameTime.NextHour(now, WrapHour(targetHour));
 
+        /// <summary>The hour the picker opens on: the next full hour (09:52 → 10, 23:10 → 0).</summary>
+        public static int DefaultHour(double now) => StepHour(GameTime.HourOf(now), 1);
+
         /// <summary>
         /// Whole hours of sleep shown on the picker label: the real gap rounded up (22:30 → 01:00 = 3 h), or 0 when the
         /// gap is under an hour (22:59 → 23:00), so the label never promises an hour it won't give.

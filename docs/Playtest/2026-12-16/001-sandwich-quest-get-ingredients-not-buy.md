@@ -4,7 +4,7 @@ session: 2026-12-16
 recorded: 2026-12-16T18:42:19
 type: improvement
 system: quest
-status: open
+status: done
 title: Sandwich quest objective should say "get" the ingredients, not "buy" them
 ---
 

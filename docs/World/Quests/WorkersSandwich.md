@@ -88,7 +88,7 @@ steps:
       - fact:  RecipeFact_WorkersSandwich
         entry: "I know how to make the Worker's Sandwich."
   - title: "Cook it"
-    description: "Buy onion and salt pork from Tob, then cook the sandwich at a fire."
+    description: "Get onion and salt pork (Tob sells them), then cook them at a fire."
     parts:
       - fact:  CraftedFact_WorkersSandwich
         entry: "I cooked a Worker's Sandwich."

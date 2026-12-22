@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Jean_Train
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I can show you a kick that breaks a man who hides behind his arms, and how to hit without tiring yourself out. Or I can put some weight behind your fists. Pick.
+  text: I can teach you to fight better with your bare hands. Or put some weight behind them. Pick.
   nextNode: {fileID: 11400000, guid: e26f7b2cc1688d343a6c887e13abf5a5, type: 2}
   _voiced: 0
   _delivery: 0
