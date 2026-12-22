@@ -654,12 +654,16 @@ namespace Game.Editor.World
             Vector2 farmWell = Area1BlockoutBuilder.Position(features[FARM_WELL_FEATURE]);
             Area1Farm.BuildWell(farmWell, terrain, timber, stone, farm);
             Area1Farm.BuildTally(Area1BlockoutBuilder.Position(features["farm-tally"]), terrain, timber, farm);
+            Vector2? broken = wilds?.TheWood?.Trail?[0];   // where the wolves' drag trail crosses a fence
+            int trampled = 0;
             foreach (string id in FarmFields)
             {
                 JObject field = features[id];
                 IsUsableField(field, out Area1Farm.Crop kind);
-                Area1Farm.BuildField(FieldName(id), Area1BlockoutBuilder.Position(field), new Vector2((float)field["w"], (float)field["d"]), kind, Gate(field), farmWell, terrain, timber, crop, farm);
+                if (Area1Farm.BuildField(FieldName(id), Area1BlockoutBuilder.Position(field), new Vector2((float)field["w"], (float)field["d"]), kind, Gate(field), farmWell, terrain, timber, crop, farm, broken)) trampled++;
             }
+            if (broken.HasValue && trampled != 1)
+                GameLog.Warn(TAG, $"The wolves' drag trail starts at {broken.Value}, where {trampled} field fences are broken (one is meant to be): move the trail's first point in wilds.json.");
             // The Stoneworks root is the generated prefab (StoneworksBuilder), which brings the lodge, the yard, the row,
             // the tally post and the pen's structures; the oxen stay graybox boxes until the animals are designed.
             // Without the prefab, or with a layout that moved the lodge, the graybox yard.

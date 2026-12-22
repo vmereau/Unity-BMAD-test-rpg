@@ -1,0 +1,387 @@
+{
+ "version": 1,
+ "model": "WolfMeadow.fbx",
+ "body": "MeadowBody.fbx",
+ "triangles": {
+  "DenRoots": 4888,
+  "DenDark": 48,
+  "DenSpoil": 448,
+  "RibCage": 1592,
+  "LongBones": 344,
+  "Skull": 310,
+  "HairTuft": 192,
+  "Pack": 572,
+  "Cairn": 1408,
+  "UnderStraw": 42,
+  "UnderLeafLitter": 32,
+  "UnderMoss": 32,
+  "Body": 5200
+ },
+ "boxes": {
+  "Cairn": {
+   "centre": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "size": [
+    1.1,
+    0.9,
+    1.1
+   ]
+  }
+ },
+ "pieces": [
+  {
+   "name": "Den",
+   "x": 85.0,
+   "z": -131.5,
+   "yaw": 0.0,
+   "seat": "level",
+   "y": 5.0,
+   "meshes": [
+    {
+     "name": "DenRoots",
+     "bake": "ignore",
+     "collider": "none"
+    },
+    {
+     "name": "DenDark",
+     "bake": "notWalkable",
+     "collider": "mesh"
+    },
+    {
+     "name": "DenSpoil",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ],
+   "props": [
+    {
+     "prefab": "SM_Small_Rock_E",
+     "at": [
+      2.6,
+      2.8,
+      0.0
+     ],
+     "euler": [
+      0,
+      73,
+      4
+     ],
+     "scale": 3.0,
+     "collider": "mesh",
+     "bake": "notWalkable",
+     "centred": true
+    },
+    {
+     "prefab": "SM_bigRockA_a1",
+     "at": [
+      1.9,
+      0.9,
+      2.9
+     ],
+     "euler": [
+      0,
+      75,
+      8
+     ],
+     "scale": 1.05,
+     "collider": "mesh",
+     "bake": "notWalkable",
+     "centred": true
+    },
+    {
+     "prefab": "SM_bigRockA_a1",
+     "at": [
+      1.6,
+      0.8,
+      -2.9
+     ],
+     "euler": [
+      10,
+      110,
+      0
+     ],
+     "scale": 1.0,
+     "collider": "mesh",
+     "bake": "notWalkable",
+     "centred": true
+    },
+    {
+     "prefab": "SM_bigRockB_a1",
+     "at": [
+      0.3,
+      0.3,
+      3.9
+     ],
+     "euler": [
+      0,
+      20,
+      0
+     ],
+     "scale": 0.8,
+     "collider": "mesh",
+     "bake": "notWalkable",
+     "centred": true
+    },
+    {
+     "prefab": "SM_bigRockA_a1",
+     "at": [
+      3.6,
+      1.6,
+      -4.2
+     ],
+     "euler": [
+      0,
+      30,
+      20
+     ],
+     "scale": 1.2,
+     "collider": "mesh",
+     "bake": "notWalkable",
+     "centred": true
+    },
+    {
+     "prefab": "Wood_Fir_L_02",
+     "at": [
+      3.9,
+      3.3,
+      0.6
+     ],
+     "euler": [
+      0,
+      40,
+      0
+     ],
+     "scale": 1.0,
+     "collider": "keep",
+     "bake": "ignore",
+     "centred": false
+    }
+   ]
+  },
+  {
+   "name": "OldBeech",
+   "x": 73.0,
+   "z": -134.0,
+   "yaw": 200.0,
+   "seat": "ground",
+   "y": -0.12,
+   "props": [
+    {
+     "prefab": "Wood_Beech_XL_02",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "euler": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1.05,
+     "collider": "keep",
+     "bake": "notWalkable",
+     "centred": false
+    }
+   ]
+  },
+  {
+   "name": "Pack",
+   "x": 56.5,
+   "z": -126.3,
+   "yaw": 35.0,
+   "seat": "ground",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "Pack",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Body",
+   "x": 66.5,
+   "z": -131.2,
+   "yaw": -80.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "Body",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Bones_A",
+   "x": 82.2,
+   "z": -132.6,
+   "yaw": 25.0,
+   "seat": "slope",
+   "y": -0.04,
+   "meshes": [
+    {
+     "name": "RibCage",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Bones_B",
+   "x": 80.6,
+   "z": -128.6,
+   "yaw": 100.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "LongBones",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Bones_C",
+   "x": 83.9,
+   "z": -126.2,
+   "yaw": 215.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "Skull",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Bones_D",
+   "x": 84.2,
+   "z": -132.9,
+   "yaw": 310.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "LongBones",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Cairn",
+   "x": 103.0,
+   "z": -138.0,
+   "yaw": 0.0,
+   "seat": "ground",
+   "y": -0.08,
+   "meshes": [
+    {
+     "name": "Cairn",
+     "bake": "notWalkable",
+     "collider": "box"
+    }
+   ]
+  },
+  {
+   "name": "Hair_0",
+   "x": 43.4,
+   "z": -125.6,
+   "yaw": 0.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "HairTuft",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Hair_1",
+   "x": 47.2,
+   "z": -125.6,
+   "yaw": 57.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "HairTuft",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Hair_2",
+   "x": 53.6,
+   "z": -126.5,
+   "yaw": 114.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "HairTuft",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Hair_3",
+   "x": 61.0,
+   "z": -128.4,
+   "yaw": 171.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "HairTuft",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Hair_4",
+   "x": 69.8,
+   "z": -130.4,
+   "yaw": 228.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "HairTuft",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Hair_5",
+   "x": 77.4,
+   "z": -128.9,
+   "yaw": 285.0,
+   "seat": "slope",
+   "y": 0.0,
+   "meshes": [
+    {
+     "name": "HairTuft",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  }
+ ]
+}

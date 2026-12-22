@@ -182,6 +182,30 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
     route: rerun the walk harness (**Play tests**) after moving one.
   - Plants whose ground lies under the water are left out; cut ferns laid over the punt (`lift` > 0) are not seated.
   - Tests: `Tests/EditMode/LakeShoreTests` (rule, parts file, the project's files), not hand-moved pieces.
+- **Forest patch** (`spec-area-1-wolf-meadow`; look: `Art/Environment/Wilds/WOLF_MEADOW_CONCEPTS.md`). The optional `wood`
+  block of `wilds.json` (`Area1WoodRules`, pure; its `_about` lines explain each field) designs one rectangle: `stands`
+  by ground (first whose test passes, the last has none), `clear` circles, sight `lanes`, the `bowl` of straw, the `trail`,
+  the `den` cut, paint and undergrowth. The terrain run applies it (`Area1WoodPlanter`): inside `patch` the valley's own
+  trees are skipped (their random draws still happen, so the rest keeps its trees) and the patch plants its own, one seed
+  per group. No block or a bad value: one warning naming the field in quotes (`'clear[2].radius'`), the valley's own forest. A
+  model missing: one error, the valley's own forest, but the den is still cut (a sculpt capture must not store it filled).
+  - Trees are terrain trees from `Wilds/Trees/Wood_*` (prefab variants of pack trees with own materials, an LOD group
+    each), prototypes after the valley's three. Undergrowth is terrain details from `Wilds/Undergrowth/Under_*`
+    (`Game/Undergrowth`), after the camp ground's three grasses: `CampGroundPainter` keeps what follows its own three.
+  - **Undergrowth cost** (limit 2 ms at 1080p in Play): standing plants keep `_VERTEX_LIGHT` on and their `ShadowCaster`
+    and `DepthNormals` passes off; flat leaves and moss keep `DepthNormals` off. With all of them on it cost 3-7 ms.
+  - A plant or find the player must see in the straw needs its own small `clear` with a `bare` radius.
+  - **Outside the patch a terrain run still repaints and replants the valley** from today's rules, which had drifted from
+    the saved terrain. For this build the rest was put back from a snapshot by a throwaway script. Compare before and
+    after a run, and never restore camp paint by script: the painter then sees uncaptured hand edits and refuses.
+- **Wolf meadow** (same spec). `Area1WolfMeadow` builds `Wilds/WolfMeadow/Pieces` from `WolfMeadow.json`
+  (`WolfMeadowParts`), written with `WolfMeadow.fbx` by `Art/Environment/Wilds/models/wolf meadow/Source~/build_wolf_meadow.py`
+  (Blender; the body's own model by `build_meadow_body.py`): the only source of sizes and first poses. Materials are
+  mapped by Blender name in `Area1WolfMeadow.MATERIALS`. File, model or material unusable: one error, the four boxes
+  stand in; a missing pack prefab is named and left out. Budget 60,000 triangles, 38,400 of them the old beech.
+  The den stands on the floor the `wood` block cuts: Sites warns when the terrain there is over 0.5 m off. The farm's
+  broken fence length is the one nearest the trail's first point (`Area1Farm.Trample`); Sites warns unless exactly one breaks.
+  Tests: `Tests/EditMode/WolfMeadowTests`.
 - **Cave pieces** (`spec-area-1-spider-cave`; look and as built: `Art/Environment/Cave/CAVE_CONCEPTS.md`). The same
   script also writes the parts file `Art/Environment/Cave/Cave.json` (named by `shell.parts` in `wilds.json`, read by
   the pure `CaveParts`): 32 pieces, each with its first pose, meshes (materials by name, how each meets the bake:
@@ -282,8 +306,9 @@ bed: `Area1WildsRules.StreamPaint`, far outside the camp ground window); the pai
   larger of the tufted meadow and the strip. A cell holds at most 16 clumps (`MAX_PER_CELL`, Unity's cap per cell).
   Clump sizes (`GrassKinds`, `GRASS_NOISE_SPREAD`) are written to the prototypes on **every** paint, so a change
   there only needs `Paint Area 1 Camp Ground` (reassigning the same three prototypes keeps the detail layers).
-- **Grass** belongs to the painter: it refuses when the terrain has other detail prototypes or another detail
-  resolution, and writes only the zones' window, so nothing else is touched.
+- **Grass** belongs to the painter: it refuses when the terrain's first three detail prototypes aren't its own or the
+  detail resolution differs, and writes only the zones' window. The forest patch's undergrowth follows as prototypes 3-7
+  (Wilds → Forest patch): kept, never written here.
 - **Hand edits:** paint or grass changed by hand in the zones is kept only once captured
   (`Capture Area 1 Camp Ground Hand Edits` → `camp-ground-edits.bin`; a stored cell wins over the rules). The file also
   holds the window's **base** (the paint before the pass: zone edges blend over it, and cells that leave the window when
@@ -412,6 +437,9 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   is skipped by `Camera.Render` (objects vanish, their shadows stay). The first capture after a change can take a
   minute or more, and the MCP connection may drop meanwhile; the files still arrive. The first shot of a
   `CampGroundCapture.Capture` call can miss objects created in the same editor call: put a throwaway shot first.
+  **`Camera.Render` in edit mode crashed the user's GPU** on the planted terrain (2026-12-22): for a view with the forest,
+  enter Play, place the main camera (Cinemachine brain and canvases off) and read the Game view's image back. Take one
+  throwaway shot first: new shader variants show cyan or missing plants until compiled.
 
 ### Hand-painted camp ground
 

@@ -449,5 +449,126 @@
       ],
       "bank": 2.8
     }
+  },
+  "wood": {
+    "_about": "A patch of designed forest (spec-area-1-wolf-meadow; read by Area1WoodRules, look: Art/Environment/Wilds/WOLF_MEADOW_CONCEPTS.md). Optional: without it, or with a number out of range (one warning), the valley's own forest stands here. Inside patch the valley's trees are replaced by stands; nothing outside it changes. spacing: metres between two groups of trees; every group draws from seed and its own cell. rock_slope: degrees over which bare rock shows.",
+    "patch": {"x": [45, 115], "z": [-160, -95], "edge": 5},
+    "seed": 6121,
+    "spacing": 8.5,
+    "rock_slope": [30, 42],
+    "bowl": {
+      "_about": "The open bowl and its straw. radius: where the grass ends; thin: metres over which it thins into single tufts; ragged: how far its edge wanders; density: clumps a cell (about 1 m2) in the middle.",
+      "at": [63, -126],
+      "radius": 14.5,
+      "thin": 4,
+      "ragged": 2.2,
+      "density": 5
+    },
+    "den": {
+      "_about": "The den's floor, cut into the hill's shelf (only ever lowers the ground), eased over ease metres.",
+      "x": [84, 89.5],
+      "z": [-133.6, -129.4],
+      "floor": 5.0,
+      "ease": 1.6
+    },
+    "trail": {
+      "_about": "The drag mark from the farm's broken fence to the den: churned wet mud. half: its half width; bare: no plant this close.",
+      "points": [[42, -126], [50, -125], [57, -127.5], [66, -130.5], [74, -129.5], [81, -128.5], [86, -131]],
+      "half": 0.5,
+      "bare": 0.8
+    },
+    "clear": [
+      {"_about": "No trunk within radius; within bare the ground is trodden and nothing grows.", "id": "bowl", "at": [63, -126], "radius": 14.5},
+      {"id": "shelf", "at": [83.5, -129], "radius": 6.5, "bare": 4.2},
+      {"id": "den", "at": [87.5, -131.5], "radius": 6, "bare": 3.4},
+      {"id": "old beech", "at": [73, -134], "radius": 7, "bare": 1.1},
+      {"id": "cairn", "at": [103, -138], "radius": 4.5, "bare": 0.8},
+      {"id": "healing plant 1", "at": [59, -135.6], "radius": 2, "bare": 1.15},
+      {"id": "healing plant 2", "at": [61.5, -137], "radius": 2, "bare": 1.15},
+      {"id": "healing plant 3", "at": [64, -136], "radius": 2, "bare": 1.15},
+      {"id": "healing plant 4", "at": [57, -133.5], "radius": 2, "bare": 1.15}
+    ],
+    "lanes": [
+      {
+        "_about": "Lines the eye must follow: no trunk within half, no straw or fern within under.",
+        "id": "bowl from the north west",
+        "from": [51.5, -110.5],
+        "to": [62, -120],
+        "half": 4.2,
+        "under": 0.6
+      },
+      {"id": "bowl from the quarry road side", "from": [80, -98], "to": [67, -115], "half": 2.6, "under": 0.8},
+      {"id": "old beech from the quarry road side", "from": [80, -98], "to": [73, -134], "half": 2.8},
+      {"id": "bowl from the hilltop", "from": [98, -140.8], "to": [72, -130], "half": 4.6},
+      {"id": "cave mouth and Tooth from the hilltop", "from": [103, -138], "to": [116, -119], "half": 2.6},
+      {"id": "ruins from the hilltop", "from": [103, -138], "to": [106.5, -96], "half": 2}
+    ],
+    "slope_tufts": [
+      {"_about": "Straw climbing the slope on both sides of the shelf.", "at": [78, -123], "radius": 5.5, "density": 3},
+      {"at": [79.5, -135.5], "radius": 5, "density": 3},
+      {"at": [84, -121.5], "radius": 4.5, "density": 2.5}
+    ],
+    "stands": [
+      {
+        "_about": "First stand whose test the ground passes: above / below (world y), steeper (degrees, only south of steep_south_of), west_of (x); share: that much of the fitting ground. centre: one per group; count: [fewest, most] of others within reach; extra: one every extra_every groups. litter, moss, fern, straw: clumps a cell at their thickest; brown_fern: share of ferns that are dead.",
+        "id": "hill",
+        "above": 5.2,
+        "steeper": 19,
+        "steep_south_of": -115,
+        "centre": ["Wood_Fir_L_01", "Wood_Fir_L_02"],
+        "others": ["Wood_Fir_L_02", "Wood_Fir_M_01", "Wood_Fir_M_01", "Wood_Fir_S_01"],
+        "count": [2, 4],
+        "reach": 5.5,
+        "extra": ["Wood_Boulder_A", "Wood_Boulder_B"],
+        "extra_every": 2,
+        "litter": 0.6,
+        "moss": 0.55,
+        "fern": 0.35,
+        "brown_fern": 0.5
+      },
+      {
+        "id": "farm edge",
+        "west_of": 53,
+        "centre": ["Wood_Stump_01", "Wood_Beech_S_01", "Wood_Stump_01", "Wood_Beech_M_01"],
+        "others": ["Wood_Stump_01", "Wood_Beech_S_01", "Wood_Beech_M_01"],
+        "count": [0, 2],
+        "reach": 4.5,
+        "extra": ["Wood_Log_01"],
+        "extra_every": 3,
+        "litter": 0.7,
+        "moss": 0.15,
+        "fern": 0.15,
+        "brown_fern": 0.8,
+        "straw": 0.5
+      },
+      {
+        "id": "wet hollow",
+        "below": 1.5,
+        "centre": ["Wood_Dead_M_01", "Wood_Dead_XL_01", "Wood_Dead_M_02"],
+        "others": ["Wood_Dead_M_02", "Wood_Beech_S_01"],
+        "count": [0, 2],
+        "reach": 5.5,
+        "extra": ["Wood_Log_01"],
+        "extra_every": 2,
+        "litter": 0.6,
+        "moss": 0.6,
+        "fern": 1.6,
+        "brown_fern": 0.35
+      },
+      {
+        "id": "middle",
+        "centre": ["Wood_Beech_XL_01", "Wood_Beech_XL_03", "Wood_Beech_L_02", "Wood_Beech_L_03"],
+        "others": ["Wood_Beech_L_03", "Wood_Beech_L_01", "Wood_Beech_M_01", "Wood_Beech_S_01", "Wood_Beech_S_01", "Wood_Fir_M_01"],
+        "count": [2, 4],
+        "reach": 5.5,
+        "extra": ["Wood_Log_01"],
+        "extra_every": 2,
+        "litter": 1.0,
+        "moss": 0.35,
+        "fern": 1.1,
+        "brown_fern": 0.55,
+        "straw": 0.15
+      }
+    ]
   }
 }

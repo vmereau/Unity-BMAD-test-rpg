@@ -248,7 +248,9 @@ namespace Game.Editor.World
 
             // The painter owns the terrain's details: refuse rather than wipe someone else's.
             DetailPrototype[] protos = data.detailPrototypes;
-            bool ours = protos.Length == grass.Length && protos.Select(p => p.prototype).SequenceEqual(grass);
+            // After its three grasses the forest patch's undergrowth may follow (Area1WoodPlanter): kept, never written here.
+            bool ours = protos.Length >= grass.Length && protos.Take(grass.Length).Select(p => p.prototype).SequenceEqual(grass)
+                        && Area1WoodPlanter.Owns(protos.Skip(grass.Length));
             if (protos.Length > 0 && !ours) { problem = "The terrain has detail prototypes that aren't the camp ground's grass"; return false; }
             if (protos.Length > 0 && data.detailResolution != res)
             {
@@ -389,8 +391,8 @@ namespace Game.Editor.World
                 data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
             }
             // Reassigned on every paint, so a size change here reaches a painted terrain; the same prototype count keeps
-            // the detail layers (TryInputs refused anything that isn't our three prefabs).
-            data.detailPrototypes = GrassPrototypes(inputs.GrassPrefabs);
+            // the detail layers (TryInputs refused anything but our three prefabs and the forest patch's).
+            data.detailPrototypes = GrassPrototypes(inputs.GrassPrefabs).Concat(data.detailPrototypes.Skip(Rules.GRASS_KINDS)).ToArray();
             for (int k = 0; k < Rules.GRASS_KINDS; k++) data.SetDetailLayer(inputs.X0, inputs.Z0, k, result.Grass[k]);
 
             terrain.drawInstanced = true;
@@ -460,7 +462,7 @@ namespace Game.Editor.World
                 for (int k = 0; k < Rules.GRASS_KINDS; k++) grass[k] = new int[h, w];
                 return true;
             }
-            if (protos.Length != Rules.GRASS_KINDS || data.detailResolution != data.alphamapResolution)
+            if (protos.Length < Rules.GRASS_KINDS || data.detailResolution != data.alphamapResolution)
             {
                 problem = "The terrain's details are not the camp ground's grass setup";
                 return false;

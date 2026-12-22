@@ -92,6 +92,15 @@
       "y": 3.6,
       "tier": "secondary",
       "status": "exists"
+    },
+    {
+      "id": "L11",
+      "name": "Old beech",
+      "x": 73,
+      "z": -134,
+      "y": 24,
+      "tier": "secondary",
+      "status": "exists"
     }
   ],
   "vistas": [
@@ -267,6 +276,14 @@
       "x": -42.3,
       "z": 27.4,
       "eye": 6.0,
+      "status": "exists"
+    },
+    {
+      "id": "O10",
+      "name": "Meadow hilltop",
+      "x": 103,
+      "z": -138,
+      "eye": 1.7,
       "status": "exists"
     }
   ],
@@ -543,6 +560,17 @@
       "to": "Ruins arch and tower",
       "status": "exists",
       "why": "From the stele point's top, along the row: the stones march into the lake toward the ruins on the ridge."
+    },
+    {
+      "id": "S16",
+      "from": [
+        80,
+        -98
+      ],
+      "eye": 1.7,
+      "to": "Old beech",
+      "status": "exists",
+      "why": "From the quarry road's side: the bare giant over the pale straw draws the player to the wolf meadow."
     }
   ]
 }

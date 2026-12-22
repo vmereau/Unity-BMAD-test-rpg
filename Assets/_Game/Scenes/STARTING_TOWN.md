@@ -384,7 +384,7 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   back from the road). The walk up the bed leaves the water at the ford and passes round the bridge's west end.
   Move a piece, then Hand Edits (Scan, tick, Save) and rebake.
 - **`Area1_Blockout/Wilds`** (Sites): `Gibbet` (75, −20), `BrokenCart` (125, −41), `RunawaysHollow` (110.5, −68),
-  `WolfMeadow` (75, −125), `Tooth` (nine 1 m ledges, cairn, cache).
+  `WolfMeadow` (below), `Tooth` (nine 1 m ledges, cairn, cache).
 - **Lake shore, x 84..140, z −4..24** (Sites, spec-area-1-wilds-lake-shore; look and as built:
   `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md`). Ground from the `shore` block of `wilds.json`: the stream's inlet
   (bed −2.25 → −2.6 from (98.4, 2) to (100.8, 14), 5 → 10 m wide, wading depth 0.6 m at most, no NavMesh in it), a
@@ -399,8 +399,20 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   ramp at the shelf's east end), shelf ↔ headland top (its south slope), both beaches, the knoll. Move a piece, then
   Hand Edits (Scan, tick, Save) and rebake. The shelf's middle shows from the fort tower's top; whether fishing here
   is forbidden is not decided.
+- **Wolf meadow, x 45..115, z −160..−95** (terrain run and Sites, spec-area-1-wolf-meadow; look and as built:
+  `Art/Environment/Wilds/WOLF_MEADOW_CONCEPTS.md`). The first patch of designed forest (`wood` block of `wilds.json`):
+  a tree-free straw bowl 14 m round (63, −126) at y ≈ 0.6; the old bare beech at (73, −134), the landmark seen from
+  (80, −98); a natural shelf (80..88, −124..−130, y 4–5) before the den at (87, −132), its floor cut to y 5.0.
+  Trail: the trodden fence length in the barley field's east side (43, −126) → drag mark → `Pack` (56.5, −126.3) →
+  `Body` (66.5, −131.2) → den. Second way in: from the cave side over the hill, past the cairn at (103, −138), y ≈ 17.
+  `Wilds/WolfMeadow/Pieces`: `Den`, `OldBeech`, `Pack`, `Body`, `Bones_A..D`, `Cairn`, `Hair_0..5`. Both walks proven
+  with the harness, no jump. The wolves first notice a player at x ≈ 77, past the pack and the body. Move a piece,
+  then Hand Edits (Scan, tick, Save) and rebake.
+- **Hand-owned in the meadow** (a piece moved by hand does not take them along): `Enemies/MeadowWolves` at
+  (81.8, −126.6) and (83.4, −130.6); `Environment/Harvestables/WolfMeadow/Meadow_HealingPlant_0..3` (their gaps in the
+  straw are `clear` entries in `wilds.json`); `Camp/TradeGoods/Lying/HilltopCairn_WhittledFigure`.
 - **Hand-owned:** `Enemies/CaveSpiders` (two in the chamber, one at the mouth) and `Enemies/WildsMarkers` (EditorOnly
-  capsules for rats near the hollow, wolves in the meadow, the brood mother in the cave's alcove at (137.5, −117.5)).
+  capsules for rats near the hollow, the brood mother in the cave's alcove at (137.5, −117.5)).
   Spiders: one by the collapse field at (138.3, −107.2), one by the pool at (143.6, −113.4), one outside the mouth at (114, −113). Nothing moves them when
   the data changes.
 - **Keep:** no enemy within 25 m of the quarry road; the scarp face can be jump-climbed (terrain never blocks), so the

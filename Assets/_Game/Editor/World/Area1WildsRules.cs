@@ -361,6 +361,7 @@ namespace Game.Editor.World
         public float NoiseAmplitude, NoiseWavelength;
         public Cave TheCave;
         public Shore TheShore;   // null: no shore block
+        public Area1WoodRules TheWood;   // null: no designed forest patch
 
         /// <summary>
         /// Reads the rules. False (with <paramref name="problem"/>) when the file is unusable; a shape whose feature or
@@ -448,6 +449,7 @@ namespace Game.Editor.World
                 }
                 if (file["cave"] is JObject cave) r.TheCave = ReadCave(cave);
                 if (file["shore"] is JObject shore) r.TheShore = ReadShore(shore, warnings);
+                if (file["wood"] != null) r.TheWood = Area1WoodRules.Read(file["wood"], warnings);
             }
             catch (Exception e) { problem = $"{FILE}: {e.Message}"; return false; }
 

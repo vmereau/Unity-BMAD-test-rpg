@@ -49,6 +49,7 @@ namespace Game.Editor.World
         private const float FENCE_HEIGHT = 0.9f;     // a jump clears it; the gaps are the way in
         private const float FENCE_THICKNESS = 0.12f;
         private const float FENCE_GAP = 3f;
+        private const float BROKEN_REACH = 2.5f;    // a broken length is looked for this close to its point
         private const float FENCE_PIECE = 4f;        // short pieces follow the ground
         private const float ROW_INSET = 1f;
         private const float ROW_SPACING = 1.4f;
@@ -259,8 +260,10 @@ namespace Game.Editor.World
         /// A low wattle fence with one gap, then crop rows along the field's length. The gap is on <paramref name="gate"/> (a unit
         /// axis vector) when set, otherwise on the side facing <paramref name="gapToward"/>.
         /// Crops have no colliders and stay out of the bake, so the gang and agents walk through them.
+        /// The fence length nearest <paramref name="broken"/> (within <see cref="BROKEN_REACH"/>) lies trodden flat on its
+        /// outer side between two snapped stakes; it keeps its name, and the others keep theirs. True when this field has it.
         /// </summary>
-        internal static void BuildField(string name, Vector2 center, Vector2 size, Crop crop, Vector2? gate, Vector2 gapToward, Terrain terrain, Material timber, Material cropMaterial, Transform root)
+        internal static bool BuildField(string name, Vector2 center, Vector2 size, Crop crop, Vector2? gate, Vector2 gapToward, Terrain terrain, Material timber, Material cropMaterial, Transform root, Vector2? broken = null)
         {
             var field = new GameObject(name).transform;
             field.SetParent(root, false);
@@ -289,6 +292,7 @@ namespace Game.Editor.World
                 }
                 else FenceRun(fence, timber, terrain, a, b, ref piece);
             }
+            bool trampled = broken.HasValue && Trample(fence, center, broken.Value, terrain, timber);
 
             var crops = new GameObject("Crops").transform;
             crops.SetParent(field, false);
@@ -308,7 +312,7 @@ namespace Game.Editor.World
                         float ground = Area1BlockoutBuilder.Ground(terrain, at);
                         Area1RemoteSites.Thin($"Haycock_{index++}", crops, cropMaterial, Vector3.zero, new Vector3(1.2f, 1.2f, 1.2f)).position = new Vector3(at.x, ground + 0.4f, at.y);
                     }
-                return;
+                return trampled;
             }
 
             float height = crop == Crop.Wheat ? 1f : crop == Crop.Garden ? 0.35f : 0.9f;
@@ -328,6 +332,7 @@ namespace Game.Editor.World
                     Area1RemoteSites.Thin($"Row_{r}_{p}", crops, cropMaterial, Vector3.zero, rowSize).position = new Vector3(at.x, ground + (height - BURY) * 0.5f, at.y);
                 }
             }
+            return trampled;
         }
 
         private static void FenceRun(Transform parent, Material timber, Terrain terrain, Vector2 a, Vector2 b, ref int piece)
@@ -341,6 +346,42 @@ namespace Game.Editor.World
                 Vector2 at = Vector2.Lerp(a, b, (i + 0.5f) / count);
                 Area1RemoteSites.Column($"Wattle_{piece++:000}", parent, timber, terrain, at, new Vector2(FENCE_THICKNESS, length / count), FENCE_HEIGHT, yaw);
             }
+        }
+
+        /// <summary>One fence length pushed over outward by something dragged across it (spec-area-1-wolf-meadow: the calf).</summary>
+        private static bool Trample(Transform fence, Vector2 fieldCentre, Vector2 at, Terrain terrain, Material timber)
+        {
+            Transform hurdle = null;
+            float nearest = BROKEN_REACH;
+            foreach (Transform length in fence)
+            {
+                float d = Vector2.Distance(at, new Vector2(length.position.x, length.position.z));
+                if (d < nearest) { nearest = d; hurdle = length; }
+            }
+            if (hurdle == null) return false;   // another field's fence
+
+            var foot = new Vector2(hurdle.position.x, hurdle.position.z);
+            var along = new Vector2(hurdle.forward.x, hurdle.forward.z);
+            var outward = new Vector2(along.y, -along.x);
+            if (Vector2.Dot(outward, foot - fieldCentre) < 0f) outward = -outward;
+            float reach = hurdle.localScale.z * 0.5f;
+            for (int side = -1; side <= 1; side += 2)
+                Area1RemoteSites.Column($"{hurdle.name}_Stake_{(side < 0 ? 0 : 1)}", fence, timber, terrain, foot + along * (reach - 0.12f) * side,
+                    new Vector2(0.1f, 0.1f), FENCE_HEIGHT * 0.65f, hurdle.eulerAngles.y);
+            for (int side = 0; side < 2; side++)
+                fence.Find($"{hurdle.name}_Stake_{side}").Rotate(new Vector3(outward.y, 0f, -outward.x), side == 0 ? 24f : 33f, Space.World);
+
+            // Flat on the ground as it lies there, its foot still at the line.
+            float height = FENCE_HEIGHT - 0.05f;
+            Vector2 flat = foot + outward * height * 0.55f;
+            Vector3 Point(Vector2 p) => new Vector3(p.x, Area1BlockoutBuilder.Ground(terrain, p), p.y);
+            Vector3 across = Point(flat + outward * height * 0.5f) - Point(flat - outward * height * 0.5f);
+            Vector3 down = Point(flat + along * reach) - Point(flat - along * reach);
+            Vector3 up = Vector3.Cross(down, across).normalized;
+            if (up.y < 0f) up = -up;
+            hurdle.SetPositionAndRotation(Point(flat) + up * 0.05f, Quaternion.LookRotation(Quaternion.AngleAxis(4f, up) * down, across));
+            hurdle.localScale = new Vector3(FENCE_THICKNESS, height, hurdle.localScale.z);
+            return true;
         }
 
         private static void RailSide(string name, Transform parent, Material timber, Vector3 from, Vector3 to, bool corners)

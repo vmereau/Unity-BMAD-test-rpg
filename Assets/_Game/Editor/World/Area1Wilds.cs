@@ -32,7 +32,7 @@ namespace Game.Editor.World
         private const string TAG = "[Area1Wilds]";
         internal const string PIECES = "Pieces";
         internal const string LAKE_MOUTH = "LakeMouth";     // the stream's last stretch: empty when the lake shore is built
-        private const string CAMP_MATERIALS = "Assets/_Game/Art/Environment/Camp/Materials/";
+        internal const string CAMP_MATERIALS = "Assets/_Game/Art/Environment/Camp/Materials/";
         internal const string SHELL = "Shell";              // the piece FillMouth raycasts against
         internal const string SLOT_BLOCK = "CutFace_Slot";  // with this piece, the tool leaves out its own block
         internal const string MOUTH_PREFIX = "Mouth_";      // with such pieces, the tool leaves out its own mouth rocks
@@ -40,7 +40,7 @@ namespace Game.Editor.World
         internal const string MATERIAL_FOLDER = "Assets/_Game/Art/Environment/Cave/Materials/";
         private const float STONE_TILE = 2f;                // metres of cut stone per texture repeat (build_cave_shell.py STONE_TILE)
         private const float ROCK_TILE = 3f;                 // metres of rock per texture repeat (build_cave_shell.py TILE)
-        private const int NOT_WALKABLE = 1;
+        internal const int NOT_WALKABLE = 1;
         private const string FOOTBRIDGE_FEATURE = "wild-footbridge";
         private const float FOOTBRIDGE_LENGTH = 9f;
         private const float DECK_STEP = 0.25f;      // the deck's top over the bed, under the controller's 0.3 m step
@@ -684,8 +684,10 @@ namespace Game.Editor.World
                 Part("LeanTo", hollow, canvas, new Vector3(2f, 0.9f, 1.3f), new Vector3(2.4f, 0.06f, 1.8f), new Vector3(35f, 20f, 0f));
             }
 
+            // The wolves' bowl and den (spec-area-1-wolf-meadow): pieces from the meadow's parts file, else four boxes. Without the
+            // forest patch there is no den cut and no bowl, so the boxes stand there as before.
             Transform meadow = Site("WolfMeadow", "wild-wolf-meadow", out Vector2 meadowAt);
-            if (meadow != null)
+            if (meadow != null && !(rules?.TheWood != null && Area1WolfMeadow.TryBuild(terrain, meadow, rules.TheWood)))
             {
                 Part("Body", meadow, canvas, new Vector3(3f, 0.15f, -2f), new Vector3(1.7f, 0.3f, 0.5f), new Vector3(0f, 60f, 0f));
                 Part("Pack", meadow, timber, new Vector3(4.2f, 0.2f, -0.6f), new Vector3(0.5f, 0.4f, 0.4f), new Vector3(0f, 15f, 0f));
@@ -1021,7 +1023,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>The bounds of a prefab's most detailed mesh, in the prefab's own frame.</summary>
-        private static Bounds PrefabBounds(GameObject prefab)
+        internal static Bounds PrefabBounds(GameObject prefab)
         {
             var group = prefab.GetComponentInChildren<LODGroup>();
             Renderer r = group != null ? group.GetLODs()[0].renderers.FirstOrDefault(x => x != null) : null;
@@ -1030,7 +1032,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>A mesh collider on a pack rock that has none, from its coarsest detail level.</summary>
-        private static void AddRockCollider(GameObject rock)
+        internal static void AddRockCollider(GameObject rock)
         {
             var group = rock.GetComponentInChildren<LODGroup>();
             Renderer r = null;
@@ -1044,7 +1046,7 @@ namespace Game.Editor.World
             r.gameObject.AddComponent<MeshCollider>().sharedMesh = r.GetComponent<MeshFilter>().sharedMesh;
         }
 
-        private static GameObject FindPrefab(string name)
+        internal static GameObject FindPrefab(string name)
         {
             foreach (string guid in AssetDatabase.FindAssets(name + " t:Prefab", new[] { "Assets/Hivemind" }))
             {
@@ -1166,7 +1168,7 @@ namespace Game.Editor.World
 
         // --------------------------------------------------------------------------------- helpers
 
-        private static Vector3 At(Vector2 p, float y) => new Vector3(p.x, y, p.y);
+        internal static Vector3 At(Vector2 p, float y) => new Vector3(p.x, y, p.y);
 
         /// <summary>Dressing only: no collider, and left out of the NavMesh bake (a bake collects render meshes).</summary>
         private static void Dressing(Transform piece)
@@ -1194,7 +1196,7 @@ namespace Game.Editor.World
             return Mathf.Abs(cross) < 1e-4f ? 0 : cross > 0f ? -1 : 1;
         }
 
-        private static Transform Group(string name, Transform parent)
+        internal static Transform Group(string name, Transform parent)
         {
             Transform group = new GameObject(name).transform;
             group.SetParent(parent, false);
