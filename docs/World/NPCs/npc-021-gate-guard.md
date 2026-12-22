@@ -4,7 +4,7 @@
 > type: npc
 > name: Edwy Marl
 > status: draft
-> location: area-001 — wilderness gate (night, 21–06); garrison barracks (sleeps by day)
+> location: area-001 — wilderness gate (night, 21–06); garrison barracks (sleeps by day; the garrison is closed to anyone outside the Company)
 > faction: faction-001 (the Company; secretly paid by the gang)
 > role: accomplice / informant (SmugglersTunnel "the gate")
 > personality: nervous, apologetic, guilty

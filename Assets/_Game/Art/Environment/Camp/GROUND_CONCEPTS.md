@@ -84,6 +84,10 @@ stony spots, 111 clutter pieces (stones, pebbles, rubble, chips, bark) and 14 de
 **Forge court (2026-12-22):** zone `forge-court`, four worn lines, nine spots and 17 decals, no clutter; the decal cap rose
 from 262 to 279. See `FORGE_STORE_CONCEPTS.md` → *As built*.
 
+**Garrison (2026-12-22):** three packed zones, six worn lines, five spots and 16 decals, no clutter; the decal cap rose from
+279 to 300 (294 used). A new clutter recipe `mark` holds no pieces: it only lets an anchor take an ash ring. See
+`GARRISON_CONCEPTS.md` → *As built*.
+
 ---
 
 ## The place

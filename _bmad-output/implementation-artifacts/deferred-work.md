@@ -1660,7 +1660,7 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 - **The side room's crates stand in front of the tunnel opening** (`Area1CampInterior.CellarGoods`), not against the
   east wall as the docs said: the way through passes west of them (0.85 m). Move them east at the next Sites pass if
   the side room should read as a store with a back door.
-- **`GateGuardBed` overlaps the barracks' graybox `Wall_Back`** like `BarnGuardBed` on `Bunk_0` (the bunks stand against
+- [Done 2026-12-22, spec-area-1-garrison] **`GateGuardBed` overlaps the barracks' graybox `Wall_Back`** like `BarnGuardBed` on `Bunk_0` (the bunks stand against
   it); harmless until the barracks gets its art pass.
 - **Saves from before this change reopen two locks:** `CellarDoor` and `HiddenDoor` keep their save ids, so a save made while
   they were unlocked restores them unlocked (`SaveableObject` → `Lockable.RestoreLocked`). Fine for dev saves; a save
@@ -3024,4 +3024,15 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **`Game/Undergrowth`:** no second directional light, light layers or cookies, no lamp shadows; the vertex path would need
   a look if Screen Space Shadows is ever added.
 - **`LakeShoreParts`** reads its file without the finite and I/O checks `WolfMeadowParts` now has.
-- **The body's triangle count (5,200)** is written in both Blender scripts; a test catches a mismatch.
+- **The body's triangle count (5,200) and the calf's (2,900)** are each written in two Blender scripts; a test catches a mismatch.
+
+## Garrison (spec-area-1-garrison, 2026-12-22)
+
+- **Watchman and sergeant.** `Spot_Garrison_Watchman` (tower deck) and `Spot_Garrison_Sergeant` (its room) are placed and
+  unused. Until men stand there, nobody is awake inside 08-14 and 22-06.
+- **What the closed rooms hold.** Loot, locks and keys for the armoury, the ledger room and the grain store: later quests.
+- **`RampGate/FieldsGate/Pieces/Hurdle`** was removed by hand and is not a saved hand edit: the next Sites run brings it
+  back. Save it in the Hand Edits window first. Sites has not been run on the live scene since the garrison was seated.
+- **Left out of the art pass:** kennels, barber-surgeon, workers' graves, muster board.
+- **`GarrisonBuilder`** does not refuse a mesh listed twice in its parts file, or a light with an unknown or repeated name
+  (the script writes neither), and builds without a warning when StartingTown is closed, when hand-moved poses can't be checked.

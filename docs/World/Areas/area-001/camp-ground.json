@@ -26,7 +26,10 @@
     { "id": "fields-gate", "min": [-18.37, -52.57], "max": [-10.37, -44.57], "ground": "trodden", "edge": 2 },
     { "id": "quarry-gate", "min": [52.67, -9.75], "max": [60.67, -1.75], "ground": "trodden", "edge": 2 },
     { "id": "wood-gate", "min": [-54.8, 1.6], "max": [-46.8, 9.6], "ground": "trodden", "edge": 2 },
-    { "id": "forge-court", "min": [-30, -10], "max": [-3, 3], "ground": "packed", "edge": 2 }
+    { "id": "forge-court", "min": [-30, -10], "max": [-3, 3], "ground": "packed", "edge": 2 },
+    { "id": "garrison-yard", "min": [-41.5, -33], "max": [-10, -22], "ground": "packed", "edge": 2 },
+    { "id": "garrison-pells", "min": [-37, -38.5], "max": [-10, -31], "ground": "packed", "edge": 2 },
+    { "id": "garrison-front", "min": [-31, -42.5], "max": [-10, -38], "ground": "packed", "edge": 2 }
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -105,7 +108,13 @@
     { "id": "forge-passage", "ground": "trodden", "width": 2.5, "points": [[-18.7, 4.5], [-18.7, -3], [-18.7, -10.5]] },
     { "id": "forge-workshop", "ground": "trodden", "width": 2.0, "points": [[-19.5, -12], [-22, -10.3], [-22.5, -7]] },
     { "id": "forge-hatch", "ground": "trodden", "width": 1.5, "points": [[-13, -10.5], [-10.7, -5.2]] },
-    { "id": "forge-porch", "ground": "trodden", "width": 2.0, "points": [[-1, 5], [-3.4, -1.2]] }
+    { "id": "forge-porch", "ground": "trodden", "width": 2.0, "points": [[-1, 5], [-3.4, -1.2]] },
+    { "id": "garrison-gate", "ground": "trodden", "width": 2.5, "points": [[-9, -34.9], [-15, -34.9]] },
+    { "id": "garrison-barracks-walk", "ground": "trodden", "width": 2.0, "points": [[-15, -34.9], [-21, -36.6], [-27.1, -36.1], [-27.4, -37.0]] },
+    { "id": "garrison-porch-walk", "ground": "trodden", "width": 2.0, "points": [[-15, -34.9], [-22, -33.6], [-26.6, -33.9], [-31.5, -31.2], [-37.4, -29.0]] },
+    { "id": "garrison-alley-walk", "ground": "trodden", "width": 1.5, "points": [[-26.6, -33.9], [-28.6, -30.5], [-30, -25.4], [-31.9, -22.2]] },
+    { "id": "garrison-drill", "ground": "trodden", "width": 1.5, "points": [[-27.4, -37.0], [-30.2, -36.6], [-33, -37.2]] },
+    { "id": "garrison-alehouse", "ground": "trodden", "width": 1.5, "points": [[-8.5, -26.1], [-10.6, -26.1]] }
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -173,7 +182,12 @@
     { "at": [-13.1, -5.6], "radius": 1.3, "ground": "trodden" },
     { "at": [-8.3, -6.8], "radius": 1.0, "ground": "wet" },
     { "at": [-5.1, -7.3], "radius": 0.8, "ground": "wet" },
-    { "at": [-27.9, -3.4], "radius": 0.7, "ground": "wet" }
+    { "at": [-27.9, -3.4], "radius": 0.7, "ground": "wet" },
+    { "at": [-26.6, -32.4], "radius": 0.9, "ground": "wet" },
+    { "at": [-12.4, -34.9], "radius": 0.9, "ground": "wet" },
+    { "at": [-30, -25.6], "radius": 0.7, "ground": "wet" },
+    { "at": [-18.3, -35.1], "radius": 1.9, "ground": "trodden" },
+    { "at": [-33.2, -37.4], "radius": 2.6, "ground": "trodden" }
   ],
   "waterlineTop": -1.0,
   "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },
@@ -188,6 +202,7 @@
       "wallFoot": { "stone": 0.2, "straw": 0.15, "chips": 0.05 }
     },
     "recipes": {
+      "mark": {},
       "fire": { "charcoal": 12, "ash": 9, "stone": 2 },
       "basket": { "charcoal": 6, "ash": 6, "stone": 3 },
       "wood": { "chips": 3, "bark": 4 },
@@ -235,7 +250,8 @@
       { "id": "gang-market", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/MarketFront", "footprint": 1.3, "radius": 0.9, "underCover": true },
       { "id": "gang-landing-casks", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/LandingCasks", "footprint": 0.7, "radius": 0.9 },
       { "id": "wood-gate-block", "recipe": "wood", "path": "Area1_Blockout/WoodGate/Pieces/Block", "radius": 0.9 },
-      { "id": "fields-gate-box", "recipe": "goods", "path": "Area1_Blockout/RampGate/FieldsGate/Pieces/Box", "radius": 0.6 }
+      { "id": "fields-gate-box", "recipe": "goods", "path": "Area1_Blockout/RampGate/FieldsGate/Pieces/Box", "radius": 0.6 },
+      { "id": "garrison-fire", "recipe": "mark", "path": "Outskirts/SouthWestCamp/SM_FireCamp_01b", "footprint": 0.8, "radius": 0.9 }
     ],
     "areas": [
       { "id": "broken-stretch", "at": [2.8, 54.4], "radius": 3.6, "counts": { "stone": 16, "pebble": 18, "rubble": 2, "chips": 2, "bark": 4 } },
@@ -316,9 +332,11 @@
       { "line": "forge-passage", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "forge-workshop", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "forge-hatch", "kind": "prints", "width": 1.0, "tile": 2 },
-      { "line": "forge-porch", "kind": "prints", "width": 1.0, "tile": 2 }
+      { "line": "forge-porch", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "garrison-porch-walk", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "garrison-barracks-walk", "kind": "prints", "width": 1.0, "tile": 2 }
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
-    "anchors": { "recipes": ["fire", "basket"], "kind": "ash", "scale": 1.0 }
+    "anchors": { "recipes": ["fire", "basket", "mark"], "kind": "ash", "scale": 1.0 }
   }
 }

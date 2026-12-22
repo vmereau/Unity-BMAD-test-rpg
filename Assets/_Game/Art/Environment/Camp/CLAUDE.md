@@ -44,6 +44,8 @@
 > Edric's forge and the Company store round one court (workshop, store, two private rooms, loft over a cart passage;
 > captures, prompts, build brief, as built): `FORGE_STORE_CONCEPTS.md`; its model and prefab pipeline:
 > `Prefabs/World/ForgeStore/CLAUDE.md`.
+> The garrison, the guards' closed quarter (gate tower, barracks, staff house, alehouse, yard; captures, prompts, build
+> brief, as built): `GARRISON_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Garrison/CLAUDE.md`.
 
 ---
 
@@ -130,6 +132,9 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
 - **A kit the tool assembles.** Where a piece must follow the ground over hundreds of metres (the palisade), model
   only what has a shape (the top metre of a log, ending in an open ring) and let the tool carry it down: a whole-wall
   model would need a ground capture and a Blender run after every sculpt.
+- **Straw needs its own cut.** `T_Hay_01a_A`'s lower quarter is empty (black on an opaque material) and its strands run
+  along V: map opaque straw inside the upper three quarters (`M_Camp_StrawPale`, the garrison's butts and beds).
+- **A shingle slope has no underside** (the `slope` helper): an eave seen from below needs a batten under its lowest course.
 - **Kit roofs elsewhere.** Kit stones (`SM_RockStone_01a/b`) on a roof read as round boulders: weight a roof with
   lashed bark poles instead (`roof pole`), two per slope, parallel to the ridge.
 - **Weight.** A few kit props have no LOD and a film-size mesh: `SM_Jar_Var1_UV` and `SM_WoodWaterBucket_UV` are about

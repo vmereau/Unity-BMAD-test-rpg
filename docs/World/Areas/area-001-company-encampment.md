@@ -65,13 +65,13 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
   - **Charcoal clamp** — an earth mound behind the shed, burning offcuts into fuel for the forge.
   - **Forge** — Edric's bigger forge on the lane, stone-backed and open to it, with a small room for him. It replaces the open-air anvil in the yard.
 - **Company store** — the Storekeeper's building at the lane's east end, by the commute. He still works outside it for now.
-- **Garrison quarter** — the ground under the fort ramp, south of the Timberworks. One path leaves the fort road and runs through the drill yard, which serves as the quarter's square. It is built to guard the ramp gate. Its armoury and grain store are later theft targets for the worker path; the docks and warehouse hold the early ones, and the fort comes last.
+- **Garrison quarter** — the ground under the fort ramp, south of the Timberworks. A closed quarter: the backs of its buildings and short log walls shut it in. A gate tower with the alarm bell stands over the main gate on the fort road; a second gate opens on the north alley, and the alehouse has a door on each side. The yard is for the Company's members only. It is built to guard the ramp gate. Its armoury and grain store are later theft targets for the worker path; the docks and warehouse hold the early ones, and the fort comes last.
   - **Barracks** — rank-and-file guards, along the palisade. The stone end nearest the ramp gate is the locked armoury.
   - **Company staff house** — shared lodging for lower employees: the Debt Manager, the steward under Voss and other low-ranking staff. The false ledgers are in its ledger room. Workers deal with the Debt Manager at a pay hatch on the road side, behind a queue rail, and never go inside.
   - **The Short Measure** — alehouse for guards and artisans at the start, selling food and ale. Workers eat at the canteen on their own side.
-  - **Drill yard** — pells, a guards' well and straw butts with the bank behind them. An alarm bell stands where the path meets the fort road.
+  - **Drill yard** — pells, a guards' well and straw butts with the bank behind them. The guards' mess and an arms bench stand by the fire.
   - **Grain store** — on capped stilts beside the alehouse.
-  - **Workers' graves** — on the low bank, with numbers on stakes and no names.
+  - **Workers' graves** — on the low bank, with numbers on stakes and no names (not in the scene today: left out of the garrison's art pass).
   - **Reserved ground** — plots are kept for kennels and a barber-surgeon.
 - **Company farm** — the plain behind the fort hill, outside the palisade. It feeds the camp and the oxen. A field gang from the tents goes out each morning through the inner gate and the fields gate, the western of the twin gates at the foot of the fort ramp, under the fort's eye.
   - **Farm manager's house** — the Company reeve's house beside the track, just outside the palisade by the fields gate, with a kitchen garden behind it.

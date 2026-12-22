@@ -635,12 +635,21 @@ namespace Game.Editor.World
             Area1Timberworks.BuildSeasoningShed(Area1BlockoutBuilder.Position(features[SEASONING_SHED_FEATURE]), terrain, timber, timberworks);
             Area1Timberworks.BuildCarpentersShop(Area1BlockoutBuilder.Position(features[CARPENTERS_SHOP_FEATURE]), terrain, timber, timberworks);
             Area1Timberworks.BuildCharcoalClamp(Area1BlockoutBuilder.Position(features[CHARCOAL_CLAMP_FEATURE]), terrain, timber, stone, timberworks);
-            Transform garrison = NewRoot(root.transform, GARRISON);
-            Area1Garrison.BuildBarracks(Plot(features[GARRISON_BARRACKS_FEATURE]), terrain, timber, stone, garrison);
-            Area1Garrison.BuildStaffHouse(Plot(features[STAFF_HOUSE_FEATURE]), terrain, timber, stone, garrison);
-            Area1Garrison.BuildShortMeasure(Plot(features[SHORT_MEASURE_FEATURE]), terrain, timber, stone, garrison);
-            Area1Garrison.BuildGrainStore(Plot(features[GRAIN_STORE_FEATURE]), terrain, timber, stone, garrison);
-            Area1Garrison.BuildDrillYard(Plot(features[DRILL_YARD_FEATURE]), Area1BlockoutBuilder.Position(features[GARRISON_WELL_FEATURE]), Area1BlockoutBuilder.Position(features[GARRISON_BELL_FEATURE]), terrain, timber, stone, garrison);
+            // The garrison is one generated prefab in movable pieces (GarrisonBuilder); only the workers' graves are still built
+            // here, beside them. Without the prefab, or with a layout that moved the barracks or the alehouse, the graybox quarter.
+            bool garrisonSeated = GarrisonBuilder.CanSeat(Area1BlockoutBuilder.Position(features[GARRISON_BARRACKS_FEATURE]), Area1BlockoutBuilder.Position(features[SHORT_MEASURE_FEATURE]),
+                out GarrisonBuilder.Facts garrisonFacts, out string garrisonProblem);
+            Transform garrison = NewRoot(root.transform, GARRISON, garrisonSeated ? AssetDatabase.LoadAssetAtPath<GameObject>(GarrisonBuilder.PREFAB_PATH) : null);
+            if (garrisonSeated) GarrisonBuilder.Seat(garrison, garrisonFacts);
+            else
+            {
+                GameLog.Error(TAG, $"{garrisonProblem}: built the graybox garrison instead (the guards' beds stand on the floor, inside its bunk blocks, until the prefab is seated again).");
+                Area1Garrison.BuildBarracks(Plot(features[GARRISON_BARRACKS_FEATURE]), terrain, timber, stone, garrison);
+                Area1Garrison.BuildStaffHouse(Plot(features[STAFF_HOUSE_FEATURE]), terrain, timber, stone, garrison);
+                Area1Garrison.BuildShortMeasure(Plot(features[SHORT_MEASURE_FEATURE]), terrain, timber, stone, garrison);
+                Area1Garrison.BuildGrainStore(Plot(features[GRAIN_STORE_FEATURE]), terrain, timber, stone, garrison);
+                Area1Garrison.BuildDrillYard(Plot(features[DRILL_YARD_FEATURE]), Area1BlockoutBuilder.Position(features[GARRISON_WELL_FEATURE]), Area1BlockoutBuilder.Position(features[GARRISON_BELL_FEATURE]), terrain, timber, stone, garrison);
+            }
             Area1Garrison.BuildGraves(Plot(features[WORKERS_GRAVES_FEATURE]), terrain, timber, stone, garrison);
             Transform farm = NewRoot(root.transform, FARM);
             Area1Farm.BuildManagerHouse(Plot(features["farm-manager-house"]), terrain, timber, stone, farm);
@@ -738,6 +747,7 @@ namespace Game.Editor.World
             if (fisherySeated) FisheryBuilder.Seat(root.transform.Find(STAGING_YARD), fisheryFacts);
             if (yardSeated) StoneworksBuilder.Seat(root.transform.Find(WORKSHOP_YARD), yardFacts);
             if (forgeSeated) ForgeStoreBuilder.Seat(root.transform.Find(TIMBER_YARD + "/" + ForgeStoreBuilder.ROOT), forgeFacts);
+            if (garrisonSeated) GarrisonBuilder.Seat(root.transform.Find(GARRISON), garrisonFacts);
             if (fortSeated) FortWallsBuilder.Seat(root.transform.Find(FORT), fortFacts);
             if (fortGateSeated) CampGatesBuilder.Seat(root.transform.Find(RAMP_GATE), fortGateFacts);
             if (fieldsGateSeated) CampGatesBuilder.Seat(root.transform.Find(RAMP_GATE + "/" + FIELDS_GATE), fieldsGateFacts);

@@ -20,7 +20,7 @@ namespace Game.Editor.World
         public enum Kind { Ruts, Prints, Puddle, Ash }
 
         public const int VERSION = 1;
-        public const int MAX_DECALS = 279;
+        public const int MAX_DECALS = 300;
         public const float MIN_SPAN = 0.05f;   // metres: closer line points are one point
         public const float MAX_COORD = 2000f;  // metres: a route point with a larger x or z is a typo
         public static readonly string[] KindNames = { "ruts", "prints", "puddle", "ash" };

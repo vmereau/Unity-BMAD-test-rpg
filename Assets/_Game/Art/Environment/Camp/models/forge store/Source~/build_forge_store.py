@@ -236,10 +236,11 @@ class ForgeStore(Stoneworks):
             self.face(m, back(p), back(q), STORE_FLOOR, top, (-out[0], -out[1]))
 
     # -- shingled roofs ----------------------------------------------------------------------------
-    def slope(self, ridge, c0, peak, tan, side, r0, r1, length, clip=None, rafters=(), sooty=None, pale=(), ends=(True, True)):
+    def slope(self, ridge, c0, peak, tan, side, r0, r1, length, clip=None, rafters=(), sooty=None, pale=(), ends=(True, True),
+              wide=(0.25, 0.39)):
         """One roof slope: boards down it, rafters under them, shingles over them. `ridge` is the axis the ridge runs
         along, c0 / peak its place and height, `side` the way it falls, r0..r1 its run, `length` its plan length.
-        `clip(r)`: the plan distances from the ridge between which the roof exists at r (a valley, a shorter eave)."""
+        `clip(r)`: the plan distances from the ridge between which the roof exists at r (a valley, a shorter eave); `wide`: the shingles' widths."""
         roof, frame, rng = self.m("Roof"), self.m("Frame"), self.rng
         t = math.atan(tan)
         C, S = math.cos(t), math.sin(t)
@@ -277,7 +278,7 @@ class ForgeStore(Stoneworks):
         for c in range(int(total / exposure) + 2):
             r = r0 - 0.03 + rng.uniform(0.0, 0.12)
             while r < r1 + 0.03:
-                w = min(rng.uniform(0.25, 0.39), r1 + 0.03 - r)
+                w = min(rng.uniform(*wide), r1 + 0.03 - r)
                 if w < 0.06:
                     break
                 mid_r = r + w * 0.5

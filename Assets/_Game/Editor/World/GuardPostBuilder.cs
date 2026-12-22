@@ -42,7 +42,7 @@ namespace Game.Editor.World
         internal const string PIECES = "Pieces";
         internal const string HOUSE = "House";          // the bed and the chest stand in its frame
         internal const string SENTRY = "Sentry";        // the Dock Guard's day spot stands in its frame
-        private const string COLLIDERS = "Colliders";
+        internal const string COLLIDERS = "Colliders";
         private const string NAVMESH = "NavMesh";
         internal const int VERSION = 3;
         private const int NOT_WALKABLE = 1;
@@ -457,6 +457,20 @@ namespace Game.Editor.World
             foreach (Collider collider in lantern.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(collider);
             lantern.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
 
+            LightLantern(lantern, Vector(point["out"]), dayNight, glowMaterial);
+        }
+
+        /// <summary>A lantern that is part of its piece's own mesh: only its light and glow, at the flame.</summary>
+        internal static void BuildLamp(Transform parent, JObject point, DayNightConfigSO dayNight, Material glowMaterial)
+        {
+            var lamp = new GameObject((string)point["name"]);
+            lamp.transform.SetParent(parent, false);
+            lamp.transform.localPosition = Vector(point["position"]);
+            LightLantern(lamp, Vector(point["out"]), dayNight, glowMaterial);
+        }
+
+        private static void LightLantern(GameObject lantern, Vector3 outward, DayNightConfigSO dayNight, Material glowMaterial)
+        {
             GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
             quad.name = "Glow";
             Object.DestroyImmediate(quad.GetComponent<Collider>());
@@ -470,7 +484,7 @@ namespace Game.Editor.World
             glow.enabled = false; // lit by ClockNightLight; a disabled renderer also stays out of the bake
 
             // Out from the post, so the wood behind the lantern is lit rather than cut by the light's own shell.
-            Light light = NightLight(lantern.transform, Vector(point["out"]) * 0.25f + new Vector3(0f, -0.05f, 0f),
+            Light light = NightLight(lantern.transform, outward * 0.25f + new Vector3(0f, -0.05f, 0f),
                 LanternColor, LANTERN_INTENSITY, LANTERN_RANGE, LightShadows.None);
             Wire(lantern.AddComponent<ClockNightLight>(), dayNight, light, quad.transform, glow);
         }

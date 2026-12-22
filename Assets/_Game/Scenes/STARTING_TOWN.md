@@ -286,19 +286,28 @@ and `charcoal-clamp` features of `layout.json`. Reference: `Art/Artworks/Startin
 
 ## Garrison quarter
 
-The ground under the fort ramp, south of the Timberworks; Sites builds the root `Garrison` from
-`Editor/World/Area1Garrison` and the `garrison-barracks`, `staff-house`, `short-measure`, `grain-store`, `drill-yard`,
-`workers-graves`, `garrison-well` and `garrison-bell` features of `layout.json`.
+The guards' closed quarter under the fort ramp, south of the Timberworks. The Sites root `Garrison` is an instance of
+the generated garrison prefab (31 movable pieces, `Prefabs/World/Garrison/CLAUDE.md`; spec `spec-area-1-garrison`). The
+graybox of `Editor/World/Area1Garrison` (features `garrison-barracks`, `staff-house`, `short-measure`, `grain-store`,
+`drill-yard`, `workers-graves`, `garrison-well`, `garrison-bell` of `layout.json`) is its fallback.
+
+- **Closed:** the buildings' backs and six log walls. Ways in: the main gate on the fort road (−12.4, −34.9), the second
+  gate in the north alley (−30, −25.4), and the alehouse, from its road door to its yard door. No locks.
+- **Restricted:** `RA_Garrison` (yard, barracks, staff house, gate tower) until the player joins the Company;
+  `RA_GarrisonStores` (armoury, ledger room) always. The Short Measure and the alley with the pay hatch are free.
+- **Edwy** (`GateGuard`, 14–21 at the well) can be reached there only by trespassing; he is at his gate 21–06.
+- The gate tower's deck (y about 4.4) looks down the fort road, onto the fields gate and into the yard. The alarm bell
+  hangs on it.
 
 - `reserve-kennels` and `reserve-barber` are empty plots that no tool reads.
-- `path-garrison` is the one way in, from the fort road through the yard, which doubles as the square; it and
-  `path-drill-yard` are paint only, so moving them needs a terrain run.
+- `path-garrison` and `path-drill-yard` are paint only, so moving them needs a terrain run. The worn lines on the ground
+  now come from `camp-ground.json` (`garrison-*`).
 - `Camp/CompanyHouse` is the fort, so the new house is `staff-house` in the tools and "Company staff house" in the docs.
-- The armoury (the barracks' stone east end) and the grain store are closed rooms with solid doors, so the bake leaves
-  them unreachable islands; later theft quests open them.
-- `BuildHouseShell` takes an optional door position and minimum ramp, because the default 4 m ramp would cross the spine
+- The armoury (the barracks' stone east end) and the staff house's ledger room stand open behind their restricted area,
+  with no loot yet; the grain store is closed with a barred door. Later theft quests use all three.
+- Graybox only: `BuildHouseShell` takes an optional door position and minimum ramp, because the default 4 m ramp would cross the spine
   on flat ground. The fixed doors and props set each plot's minimum size, which Sites checks.
-- The ground east of the staff house stays open to the fort road, so the spine is the only made way in, not a closed one.
+- The north alley, east of the staff house, runs outside the walls from the fort road to the pay hatch and the second gate.
 - Keep props at the barracks under 1.2 m: its eave is out of jump reach, and from the ridge a jump could clear the
   palisade 4 m away.
 - The graves are on the low bank at the toe of the moved fence, with mounds along the contour. That bank is gullied from
@@ -722,7 +731,7 @@ Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_Compan
 | Root (hand-owned) | Holds |
 |-------------------|-------|
 | `Camp/WorkGangTents` | `Bed_Field1..5` (`Bed_FloorPallet` in `WorkGangTents/Tent_0..4`, owned, "Worker's bed"; `Bed_Field5`'s approach is on the tent's back side, a sack blocks the front), `Seat_FireRing_Log_A` / `_Log_B` / `_Stool` round the fire ring (−59.4, 28.2) |
-| `Camp/Garrison` | `GuardBed_FarmWatch` / `_QuarryRoad` / `_SideEntrance` / `_NorthPost` (`Bed_WorkerPallet` on barracks `Bunk_2..5`, owned, "Guard's bunk"; NightPatrol hot-bunks in FarmWatch's), `Seat_Well_Bench` by the garrison well (under 1.2 m) |
+| `Camp/Garrison` | `GuardBed_FarmWatch` / `_QuarryRoad` / `_SideEntrance` / `_NorthPost` (`Bed_WorkerPallet` on the barracks floor, seated by `Place Area 1 Garrison`, owned, "Guard's bunk"; NightPatrol hot-bunks in FarmWatch's), `Seat_Well_Bench` by the garrison well (under 1.2 m) |
 | `Camp/Farm` | `Seat_Well_Bench` by the farm well (the field hands' noon) |
 | `Camp/TimberYard` | `Seat_Shelter_Log` (the sawyers' noon) |
 | `Camp/Warren` | `Seat_CourtFire_Bench`, `Seat_CourtFire_Stool` by the Warren's court fire |
@@ -781,7 +790,7 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   along it; `DockGuardChest` (owned) stands east of it under the lean-to, reached from outside its north posts (the roof
   is about 1.2 m up): a `Key_GangTunnel` copy → `WorldFact_Smuggling_DockGuardKeyFound`. Not west of the lean-to: the
   compound gate's `Leaf_South` stands there.
-- `GateGuardBed` (`Bed_WorkerPallet`) on barracks `Bunk_1`, as `BarnGuardBed` on `Bunk_0`; `GateGuardChest` at its foot:
+- `GateGuardBed` (`Bed_WorkerPallet`) and `BarnGuardBed`, the two western beds on the barracks floor; `GateGuardChest` at its foot:
   a `Key_GangTunnel` copy → `WorldFact_Smuggling_GateGuardKeyFound`. Both owned by Edwy (`NPC_GateGuard`, name tags
   "Edwy's bed" / "Edwy's chest"); the bed's `NpcApproach` stands past the chest at the bunk's foot (local x −2.2).
 - `KetchBed` (`Bed_FloorPallet`, owned by Ketch, "Ketch's bed") in the graybox `TentCamp/MafiaZone/worker-hut-28`, along
