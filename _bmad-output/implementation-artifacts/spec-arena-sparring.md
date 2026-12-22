@@ -2,7 +2,7 @@
 title: 'Ebb and Gorm spar in the pit when no fight is on'
 type: 'feature'
 created: '2026-12-22'
-status: 'ready-for-dev'
+status: 'in-review'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/World/Arena/CLAUDE.md', '{project-root}/Assets/_Game/Scripts/AI/COMBAT.md']
 ---
 
@@ -52,19 +52,24 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `EntityMeleeAttacker.cs`, `EntityBrain.cs` -- `StartBrawl(..., pullBlows)`: 0 damage against that target only, cleared when the fight ends
-- [ ] `ArenaSparSO.cs` + `Data/Arena/ArenaSpar_Area1.asset` -- the two men, bout and rest seconds, spot distance, how far a man may drift, restart delay; referenced by the ladder
-- [ ] `ArenaRules.cs` -- `CanSpar`, the next step (gather, bout, rest, stop)
-- [ ] `ArenaSparring.cs` -- plain class: take, walk in, bout, rest, stop, release
-- [ ] `ArenaMatch.cs` -- tick while idle, stop on the three paths above
-- [ ] `ArenaRulesTests.cs`, `ArenaLadderDataTests.cs` -- rules and asset validation
-- [ ] `World/Arena/CLAUDE.md`, `AI/COMBAT.md`, `AI/RELATIONS.md`, the playtest note
+- [x] `EntityMeleeAttacker.cs`, `EntityBrain.cs` -- `StartBrawl(..., pullBlows)`: 0 damage against that target only, cleared when the fight ends
+- [x] `ArenaSparSO.cs` + `Data/Arena/ArenaSpar_Area1.asset` -- the two men, bout and rest seconds, spot distance, how far a man may drift, restart delay; referenced by the ladder
+- [x] `ArenaRules.cs` -- `CanSpar`, the next step (gather, bout, rest, stop)
+- [x] `ArenaSparring.cs` -- plain class: take, walk in, bout, rest, stop, release
+- [x] `ArenaMatch.cs` -- tick while idle, stop on the three paths above
+- [x] `ArenaRulesTests.cs`, `ArenaLadderDataTests.cs` -- rules and asset validation
+- [x] `World/Arena/CLAUDE.md`, `AI/COMBAT.md`, `AI/RELATIONS.md`, the playtest note
 
 **Acceptance Criteria:**
 - Given a bout, when blows land, then both men flinch and stagger but keep full health.
 - Given a rest, when the player talks to either man, then the talk works as usual and the next bout waits for it.
 
 ## Spec Change Log
+
+- 2026-12-22: the player stepping into the ring ends the bout but the men stay on their marks (no walk home and back), so either can be talked to; the next bout waits until he has been out 12 s.
+- 2026-12-22: a time skip also ends the spar (the asset holds `OnTimeSkipped`), so nobody walks out of a skipped hour.
+- 2026-12-22: `EndBrawl` on a staggered or knocked-down man waits for his recovery before walking (it would slide him); applies to the arena's forfeit too.
+- Compiled only so far; EditMode tests and the Play checks below are still to run.
 
 ## Design Notes
 

@@ -106,6 +106,16 @@ namespace Game.AI
 
         public void SetAggroTarget(FactionMember target) => AggroTarget = target;
 
+        /// <summary>A training partner (spec-arena-sparring): blows on him land, stagger and sound as usual but take no health.
+        /// Set by <see cref="EntityBrain"/> for a brawl with pulled blows, cleared when it leaves combat.</summary>
+        public FactionMember PulledTarget { get; private set; }
+
+        public void SetPulledTarget(FactionMember target) => PulledTarget = target;
+
+        private float DamageTo(IDamageable target) =>
+            PulledTarget != null && target is Component component && FactionMember.Of(component.gameObject) == PulledTarget
+                ? 0f : CurrentDamage;
+
         /// <summary>Weapon in hand for stance / knockdown (set by <see cref="NpcArmament"/>); null = fists / monster.</summary>
         public WeaponSO WieldedWeapon { get; private set; }
 
@@ -431,7 +441,7 @@ namespace Game.AI
                         targetComponent.TryGetComponent(out ISneakAttackTarget victim))
                         victim.NotifyHitBy(gameObject);
                     bool wasUnconscious = target.IsUnconscious;
-                    target.TakeDamage(CurrentDamage, gameObject, contact.DamageType);
+                    target.TakeDamage(DamageTo(target), gameObject, contact.DamageType);
                     // This blow knocked the target out: the brain may rob it (spec-knockout-gold-looting).
                     if (!wasUnconscious && target.IsUnconscious && target is Component knockedOut)
                         _knockedOutVictim = FactionMember.Of(knockedOut.gameObject);
@@ -453,7 +463,7 @@ namespace Game.AI
                 if (target is Component targetComponent && targetComponent.TryGetComponent(out ISneakAttackTarget victim))
                     victim.NotifyHitBy(gameObject);
                 bool wasUnconscious = target.IsUnconscious;
-                target.TakeDamage(CurrentDamage, gameObject, contact.DamageType);
+                target.TakeDamage(DamageTo(target), gameObject, contact.DamageType);
                 if (!wasUnconscious && target.IsUnconscious && target is Component knockedOut)
                     _knockedOutVictim = FactionMember.Of(knockedOut.gameObject);
             }

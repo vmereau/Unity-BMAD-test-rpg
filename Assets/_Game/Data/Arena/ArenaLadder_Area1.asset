@@ -17,3 +17,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a66ddf01d98becb4199fbcf29e137f35, type: 2}
   - {fileID: 11400000, guid: 5419da54750f31a41bf39d24b77e9ec0, type: 2}
   - {fileID: 11400000, guid: 2df80136732768a448a82ff7a321f807, type: 2}
+  spar: {fileID: 11400000, guid: 0144ab2b039244819aeec4f7ea3adf51, type: 2}

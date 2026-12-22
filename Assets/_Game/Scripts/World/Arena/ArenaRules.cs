@@ -17,6 +17,34 @@ namespace Game.World
     /// <summary>Where <see cref="ArenaMatch"/> stands: no fight, paid and waiting, challenge accepted, fighting.</summary>
     public enum ArenaPhase { Idle, SignedUp, Challenged, Fighting }
 
+    /// <summary>Where <see cref="ArenaSparring"/> stands: nothing on, walking to the marks, fighting, resting on them.</summary>
+    public enum SparPhase { Off, Gathering, Bout, Rest }
+
+    /// <summary>What the spar does next.</summary>
+    public enum SparStep { Stay, StartBout, EndBout, Release }
+
+    /// <summary>What <see cref="ArenaRules.NextSparStep"/> decides on, read each frame.</summary>
+    public struct SparSituation
+    {
+        /// <summary>Sign-up hours, no arena fight, no crowd, no load.</summary>
+        public bool Open;
+        /// <summary>Both routines are still held by the spar.</summary>
+        public bool MenHeld;
+        /// <summary>A man is dead, down or in another fight.</summary>
+        public bool Broken;
+        /// <summary>Both could start now: not talking, not about to, not recovering.</summary>
+        public bool MenFree;
+        public bool MenAtMarks;
+        /// <summary>Both are fighting each other.</summary>
+        public bool Fighting;
+        public bool Drifted;
+        public bool PlayerInRing;
+        /// <summary>The player is in the ring or left it only a moment ago.</summary>
+        public bool PlayerAround;
+        /// <summary>The bout, the rest or the walk in has lasted its time.</summary>
+        public bool TimeUp;
+    }
+
     /// <summary>Pure rules of <see cref="ArenaMatch"/> (spec-arena-fights-4-one-fight). Tested by <c>ArenaRulesTests</c>.</summary>
     public static class ArenaRules
     {
@@ -112,6 +140,23 @@ namespace Game.World
         /// </summary>
         public static bool IsOutOfRing(float flatDistance, float heightAboveCentre, bool grounded, float radius, float maxHeight) =>
             flatDistance > radius || (grounded && heightAboveCentre > maxHeight);
+
+        /// <summary>
+        /// The spar between two fighters (spec-arena-sparring). It is given up when the hours end, a fight takes the ring, a
+        /// man is lost to it or they can't reach their marks; the player in the ring only ends the bout, and the next one waits
+        /// until he has been out a while and both men are free (he may be talking to one).
+        /// </summary>
+        public static SparStep NextSparStep(SparPhase phase, in SparSituation s)
+        {
+            if (phase == SparPhase.Off) return SparStep.Stay;
+            if (!s.Open || !s.MenHeld || s.Broken) return SparStep.Release;
+            if (phase == SparPhase.Bout)
+                return s.PlayerInRing || s.TimeUp || s.Drifted || !s.Fighting ? SparStep.EndBout : SparStep.Stay;
+            bool ready = s.MenFree && s.MenAtMarks && !s.PlayerAround;
+            if (phase == SparPhase.Rest) return ready && s.TimeUp ? SparStep.StartBout : SparStep.Stay;
+            if (ready) return SparStep.StartBout;
+            return s.TimeUp && s.MenFree && !s.MenAtMarks ? SparStep.Release : SparStep.Stay;
+        }
 
         /// <summary>
         /// The accepted challenge turns into the fight once the dialogue is closed and both men stand in the ring: a challenge

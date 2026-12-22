@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ae7c9de670f469a95a6a46caa23980b, type: 3}
+  m_Name: ArenaSpar_Area1
+  m_EditorClassIdentifier: Game::Game.World.ArenaSparSO
+  firstFighter: {fileID: 11400000, guid: e9bd15421188b504fa20e5ae7cba47c5, type: 2}
+  secondFighter: {fileID: 11400000, guid: 10ca9e574b27424479bf2c26b653955f, type: 2}
+  boutSeconds: {x: 20, y: 30}
+  restSeconds: {x: 10, y: 15}
+  markDistance: 1.5
+  maxDrift: 5
+  restartDelay: 12
+  gatherSeconds: 90
+  onTimeSkipped: {fileID: 11400000, guid: 1d660869ef026664f9c5d769bcb98ce7, type: 2}

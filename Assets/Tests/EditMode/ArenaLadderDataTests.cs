@@ -50,6 +50,17 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Spar_IsValid_BetweenTwoMenOfTheLadder_InsideTheRing()
+        {
+            var ladder = Load<ArenaLadderSO>(ARENA + "ArenaLadder_Area1.asset");
+            Assert.IsNotNull(ladder.spar);
+            Assert.IsNull(ladder.spar.Problem());
+            Assert.IsNotNull(ladder.spar.onTimeSkipped);
+            CollectionAssert.AreEqual(new[] { "NPC_Ebb", "NPC_Gorm" }, new[] { ladder.spar.firstFighter.name, ladder.spar.secondFighter.name });
+            Assert.LessOrEqual(ladder.spar.maxDrift, 5.5f, "the ring's floor circle: past it they stand against the lining");
+        }
+
+        [Test]
         public void ReachedFacts_PointAtTheirRung()
         {
             foreach (var (man, _, _, _) in Rungs)

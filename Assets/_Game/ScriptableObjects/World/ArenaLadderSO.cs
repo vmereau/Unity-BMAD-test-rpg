@@ -17,6 +17,9 @@ namespace Game.World
         [Tooltip("The fights, first rung first. The champion is the last.")]
         public ArenaFightSO[] fights = System.Array.Empty<ArenaFightSO>();
 
+        [Tooltip("Optional: two men who spar in the ring while no fight is on (spec-arena-sparring). None = the ring stays empty.")]
+        public ArenaSparSO spar;
+
         /// <summary>Index of <paramref name="fight"/> in the ladder, or -1.</summary>
         public int IndexOf(ArenaFightSO fight) => fight == null ? -1 : System.Array.IndexOf(fights, fight);
 

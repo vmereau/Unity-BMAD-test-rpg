@@ -136,6 +136,67 @@ namespace Tests.EditMode
             Assert.IsFalse(ArenaRules.CanStart(true, true, false), "the fighter is still walking to the ring");
         }
 
+        private static SparSituation Spar(System.Action<Box> change = null)
+        {
+            // Both men held, on their marks and free, the ring open, the player away.
+            var box = new Box { S = new SparSituation { Open = true, MenHeld = true, MenFree = true, MenAtMarks = true } };
+            change?.Invoke(box);
+            return box.S;
+        }
+
+        private sealed class Box { public SparSituation S; }
+
+        private static SparSituation Bout(System.Action<Box> change = null) => Spar(b =>
+        {
+            b.S.Fighting = true;
+            b.S.MenFree = b.S.MenAtMarks = false;
+            change?.Invoke(b);
+        });
+
+        [Test]
+        public void Spar_WalksIn_Fights_Rests_AndStartsAgain()
+        {
+            Assert.AreEqual(SparStep.Stay, ArenaRules.NextSparStep(SparPhase.Off, Spar()));
+            Assert.AreEqual(SparStep.Stay, ArenaRules.NextSparStep(SparPhase.Gathering, Spar(b => b.S.MenAtMarks = false)));
+            Assert.AreEqual(SparStep.StartBout, ArenaRules.NextSparStep(SparPhase.Gathering, Spar()));
+            Assert.AreEqual(SparStep.Stay, ArenaRules.NextSparStep(SparPhase.Bout, Bout()));
+            Assert.AreEqual(SparStep.EndBout, ArenaRules.NextSparStep(SparPhase.Bout, Bout(b => b.S.TimeUp = true)));
+            Assert.AreEqual(SparStep.EndBout, ArenaRules.NextSparStep(SparPhase.Bout, Bout(b => b.S.Drifted = true)));
+            Assert.AreEqual(SparStep.EndBout, ArenaRules.NextSparStep(SparPhase.Bout, Bout(b => b.S.Fighting = false)), "one gave up");
+            Assert.AreEqual(SparStep.Stay, ArenaRules.NextSparStep(SparPhase.Rest, Spar()));
+            Assert.AreEqual(SparStep.StartBout, ArenaRules.NextSparStep(SparPhase.Rest, Spar(b => b.S.TimeUp = true)));
+        }
+
+        [Test]
+        public void Spar_PlayerInTheRing_EndsTheBout_AndHoldsTheNext()
+        {
+            Assert.AreEqual(SparStep.EndBout, ArenaRules.NextSparStep(SparPhase.Bout, Bout(b => b.S.PlayerInRing = true)));
+            Assert.AreEqual(SparStep.Stay, ArenaRules.NextSparStep(SparPhase.Rest, Spar(b => { b.S.TimeUp = true; b.S.PlayerAround = true; })));
+            Assert.AreEqual(SparStep.Stay, ArenaRules.NextSparStep(SparPhase.Gathering, Spar(b => { b.S.TimeUp = true; b.S.PlayerAround = true; })),
+                "on their marks: they wait for him to go");
+        }
+
+        [Test]
+        public void Spar_WaitsForAManTalkingOrRecovering()
+        {
+            Assert.AreEqual(SparStep.Stay, ArenaRules.NextSparStep(SparPhase.Rest, Spar(b => { b.S.TimeUp = true; b.S.MenFree = false; })));
+            Assert.AreEqual(SparStep.Stay, ArenaRules.NextSparStep(SparPhase.Gathering,
+                Spar(b => { b.S.TimeUp = true; b.S.MenFree = false; b.S.MenAtMarks = false; })));
+        }
+
+        [Test]
+        public void Spar_IsGivenUp_WhenTheRingOrAManIsTaken()
+        {
+            foreach (SparPhase phase in new[] { SparPhase.Gathering, SparPhase.Bout, SparPhase.Rest })
+            {
+                Assert.AreEqual(SparStep.Release, ArenaRules.NextSparStep(phase, Bout(b => b.S.Open = false)), "hours over: " + phase);
+                Assert.AreEqual(SparStep.Release, ArenaRules.NextSparStep(phase, Bout(b => b.S.MenHeld = false)), "taken: " + phase);
+                Assert.AreEqual(SparStep.Release, ArenaRules.NextSparStep(phase, Bout(b => b.S.Broken = true)), "in a real fight: " + phase);
+            }
+            Assert.AreEqual(SparStep.Release, ArenaRules.NextSparStep(SparPhase.Gathering,
+                Spar(b => { b.S.TimeUp = true; b.S.MenAtMarks = false; })), "can't get there");
+        }
+
         [Test]
         public void BareHanded_NoArmorNoWeapon()
         {

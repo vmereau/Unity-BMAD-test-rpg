@@ -131,6 +131,7 @@ namespace Game.AI
         {
             // Leaving combat always ends a trespass aggression (disengage, search end, death, routine return).
             if (!inCombat && _meleeAttacker != null && _meleeAttacker.AggroTarget != null) _meleeAttacker.SetAggroTarget(null);
+            if (!inCombat && _meleeAttacker != null) _meleeAttacker.SetPulledTarget(null); // sparring over: blows count again
             if (!inCombat) EndRefusalBrawl();
             if (!inCombat) EndTrespassFight();
             if (!inCombat) _soloFightTarget = null; // a solo brawl ends with the fight (disengage, looting, death)
@@ -2850,8 +2851,10 @@ namespace Game.AI
         /// target not live / conscious). An equipped NPC fights with its weapon unless <paramref name="useFists"/> (until
         /// this fight ends). <paramref name="solo"/>: closed to defenders (mutual defense skips it) while
         /// <paramref name="target"/> stays this brain's target — a scripted beat (see <see cref="IsSoloFight"/>).
+        /// <paramref name="pullBlows"/>: training (spec-arena-sparring): this brain's blows on the target take no health, and
+        /// a real hit from anyone ends the brawl before the normal reaction to it.
         /// </summary>
-        public bool StartBrawl(FactionMember target, bool useFists = false, bool solo = false)
+        public bool StartBrawl(FactionMember target, bool useFists = false, bool solo = false, bool pullBlows = false)
         {
             if (!_started || !isActiveAndEnabled || _state == EntityState.Dead) return false;
             if (_entityHealth.IsDead || _entityHealth.IsUnconscious) return false;
@@ -2865,6 +2868,7 @@ namespace Game.AI
             _currentTarget = target;
             _soloFightTarget = solo ? target : null;
             _meleeAttacker.SetAggroTarget(target);
+            _meleeAttacker.SetPulledTarget(pullBlows ? target : null);
             if (PerceptionActive && target.StealthTarget != null) _perception.ForceAware(target);
             GameLog.Info(TAG, $"{gameObject.name} starts a {(solo ? "solo " : string.Empty)}brawl with {target.Transform.name}");
             if (_stance != null && _stance.IsIncapacitated)
@@ -2968,6 +2972,12 @@ namespace Game.AI
             FactionMember attacker = _pendingAttackerFrame == Time.frameCount ? _pendingAttacker : null;
             _pendingAttacker = null;
             if (_entityHealth.IsUnconscious) return; // hit while down (monster): no reaction until it gets up
+            // Pulled blows take no health, so this hit is a real one: the spar is over, react as at rest.
+            if (_meleeAttacker != null && _meleeAttacker.PulledTarget != null)
+            {
+                GameLog.Info(TAG, $"{gameObject.name} stops sparring — really hit");
+                DisengageFromCombat();
+            }
             if (_state == EntityState.ExecutingPlayer) AbortExecutingPlayer("hit"); // then the normal reaction below
 
             // Murder witness hit by the player (spec-murder-fight): fights back to the death, or runs; no grace.
@@ -3729,6 +3739,14 @@ namespace Game.AI
             SetCombatState(false);
             if (_meleeAttacker != null) _meleeAttacker.EndAttack();
             if (_perception != null) _perception.ResetPerception();
+            if (_hasRoutine && _stance != null && _stance.IsIncapacitated)
+            {
+                // Called off mid-stagger or on the ground (EndBrawl): walking now would slide the body.
+                GameLog.Info(TAG, $"{gameObject.name} disengaged — back to its routine once recovered");
+                _state = EntityState.Idle;
+                _routineAfterRecovery = true;
+                return;
+            }
             if (_hasRoutine)
             {
                 GameLog.Info(TAG, $"{gameObject.name} disengaged — returning to its routine");

@@ -18,7 +18,8 @@ namespace Game.World
     /// closing before the fight = sign-up dropped. Every ending, and <c>OnDisable</c>, releases the signed-up fact and the
     /// routine. Saving is allowed throughout (spec-save-in-combat): the match writes its fight and phase into the fight
     /// record and resumes them on load (the fighter's spot, health and brawl come from his own brain's entry). An optional
-    /// <see cref="ArenaCrowd"/> watches from the stands (spec-arena-fights-7-crowd).
+    /// <see cref="ArenaCrowd"/> watches from the stands (spec-arena-fights-7-crowd). While no fight is on, the ladder's
+    /// <c>spar</c> puts two men in the ring (<see cref="ArenaSparring"/>); a sign-up or a load stops them first.
     /// </summary>
     public class ArenaMatch : MonoBehaviour, IFightRecordParticipant
     {
@@ -53,6 +54,7 @@ namespace Game.World
         private bool _fighterFoughtPlayerLastFrame;
         private bool _valid;
         private bool _anyWinBackfilled;
+        private ArenaSparring _sparring; // null = the ladder has none
 
         private Transform Centre => _ringCentre != null ? _ringCentre : transform;
 
@@ -66,6 +68,8 @@ namespace Game.World
                 return;
             }
             string problem = _ladder.Problem();
+            if (problem == null && _ladder.spar != null && _ladder.spar.Problem() is string sparProblem)
+                GameLog.Warn(TAG, $"{name}: spar '{_ladder.spar.name}' {sparProblem} — no sparring");
             if (problem == null) return;
             GameLog.Error(TAG, $"{name}: ladder '{_ladder.name}' {problem} — arena disabled");
             _valid = false;
@@ -90,6 +94,7 @@ namespace Game.World
             if (!_valid) return;
             _onDialogueSignal.AddListener(HandleDialogueSignal);
             FightRecord.Register(this);
+            if (_ladder.spar != null && _ladder.spar.Problem() == null) _sparring = new ArenaSparring(_ladder.spar, Centre, name);
         }
 
         private void OnDisable()
@@ -97,6 +102,8 @@ namespace Game.World
             if (!_valid) return;
             _onDialogueSignal.RemoveListener(HandleDialogueSignal);
             FightRecord.Unregister(this);
+            _sparring?.Dispose();
+            _sparring = null;
             if (_phase != ArenaPhase.Idle) Release("arena disabled (region unload)", stopFighter: true);
         }
 
@@ -104,8 +111,12 @@ namespace Game.World
         {
             if (!_valid) return;
             BackfillAnyWin();
-            if (_phase == ArenaPhase.Idle) return;
             FactionMember player = TargetRegistry.Player;
+            if (_phase == ArenaPhase.Idle)
+            {
+                _sparring?.Tick(IsRingOpen(), player != null && !IsOutOfRing(player));
+                return;
+            }
             if (player == null || player.Damageable == null || _fighter == null || _fighterHealth == null)
             {
                 Release("fighter or player gone", stopFighter: true);
@@ -238,6 +249,8 @@ namespace Game.World
         // The crowd gathers, the fighter's routine is suspended and he is sent to the wait spot (warped there on a load).
         private void TakeOverFighter(bool snapToWaitSpot)
         {
+            // Before the crowd: it takes only men whose routine nobody holds, and one of the two may be this fight's man.
+            _sparring?.Stop("an arena fight takes the ring");
             // The crowd first: a sign-up during the last fight's linger sends that crowd home, and the new fighter may be in it
             // (its Resume would undo the Suspend below).
             if (_crowd != null) _crowd.Gather(_fight);
@@ -366,6 +379,10 @@ namespace Game.World
         // The window is judged once the dialogue has closed: game time runs while talking, and the sign-up or the challenge
         // picked just before 23:00 must not vanish under the open dialogue.
         private bool WindowClosed() => _window != null && CursorManager.IsLocked && !_window.IsTrueNow();
+
+        // Free for a spar: the sign-up hours, no crowd still cheering the last fight, no load under way.
+        private bool IsRingOpen() => _window != null && _window.IsTrueNow() && (_crowd == null || !_crowd.IsGathered) &&
+                                     !(SaveSystem.Instance != null && SaveSystem.Instance.IsLoading);
 
         private bool IsFighterInRing()
         {

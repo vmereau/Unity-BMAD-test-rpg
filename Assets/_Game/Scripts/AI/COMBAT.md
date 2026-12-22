@@ -93,6 +93,10 @@
   and civilians Untrained, guards / gang / bandit Trained, Voss Expert (4 hits: 3 armed, the cross in a fists brawl). Per-NPC
   table and the rule for new NPCs: `Data/NPCs/CLAUDE.md` → Fighting tier. `NpcFightingTierTests` fails on an NPC without a
   tier style or with a combo above its tier.
+- **Pulled blows (spec-arena-sparring):** `StartBrawl(..., pullBlows: true)` sets `EntityMeleeAttacker.PulledTarget`: hits on
+  that man land, stagger and sound as usual with 0 health; cleared when the brain leaves combat. A hit that takes health while
+  sparring ends the spar first, then gets the normal reaction. `EndBrawl` on a staggered / knocked-down man leaves him in place
+  and sends him to his routine once he recovers.
 - **Dev:** Sandbox `SandboxFighter` (`Data/NPCs/SandboxFighter`); `Tools/Combat/Dev/Sandbox Fighter/<tier>` sets its style
   and combo length; `Tools/Combat/Dev/Selected NPC Brawls Player` starts a solo fists brawl (play mode). Tests:
   `FighterAiTests`.

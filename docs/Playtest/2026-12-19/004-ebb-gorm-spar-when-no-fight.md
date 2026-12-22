@@ -4,7 +4,8 @@ session: 2026-12-19
 recorded: 2026-12-19T01:50:23
 type: suggestion
 system: ai
-status: open
+status: done
+spec: spec-arena-sparring.md
 title: Ebb and Gorm spar in the pit during fight hours when the player isn't fighting
 ---
 
