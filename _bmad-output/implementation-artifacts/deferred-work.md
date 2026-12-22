@@ -3040,8 +3040,7 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 - ~~**Worker clothes, shirt chips at the fingers**~~ — done 2026-12-22: `OutfitHandGraft` drops them, and the cuff's skin flaps (`PIPELINE.md` → worker clothes).
 - ~~**Garrison and tavern ladders without a skin**~~ — done by spec-area-1-short-measure (2026-12-22): both wear `LadderSkin_HutWood`.
-- **Two quarry workers without a bed:** `CampWorker_Quarry4` / `_Quarry5` stand through their sleep block ("no bed with an NPC approach +
-  sleep anchor", console at 22:30).
+- ~~**Two quarry workers without a bed**~~ — done 2026-12-22: a Sites run had replaced the Stoneworks yard and its beds; `StoneworksBuilder.SettleMasons` links them again on every run, `NpcBedDataTests` guards every sleeper.
 - **Pack campfire with a missing script:** `SM_FireCamp_01b` (HouseForge, `Outskirts`) logs "referenced script is missing" for `Point Light (9)` at every load.
 
 ## The Short Measure (spec-area-1-short-measure, 2026-12-22)

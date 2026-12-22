@@ -1,0 +1,57 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
+using NUnit.Framework;
+using UnityEditor;
+
+namespace Tests.EditMode
+{
+    /// <summary>
+    /// Every sleeper of StartingTown has a bed he can lie in. The scene is read as text: a world builder that replaces a
+    /// site leaves the routine's bed empty, and the man then stands by it all night with one console warning.
+    /// </summary>
+    public class NpcBedDataTests
+    {
+        private const string SCENE = "Assets/_Game/Scenes/StartingTown.unity";
+        private const string ROUTINE = "Assets/_Game/Scripts/AI/NPC/NpcRoutine.cs";
+        private const int SLEEP = (int)Game.AI.NpcActivity.Sleep;
+
+        [Test]
+        public void EverySleepBlock_HasABedWithBothNpcPoints()
+        {
+            var objects = new Dictionary<string, string>();
+            foreach (string part in Regex.Split(File.ReadAllText(SCENE), @"^--- !u!\d+ &", RegexOptions.Multiline))
+            {
+                Match id = Regex.Match(part, @"^-?\d+");
+                if (id.Success) objects[id.Value] = part;
+            }
+            string routine = AssetDatabase.AssetPathToGUID(ROUTINE);
+            int sleepers = 0;
+            var wrong = new List<string>();
+            foreach (KeyValuePair<string, string> entry in objects)
+            {
+                if (!entry.Value.Contains($"guid: {routine}") || !entry.Value.Contains("m_Script:")) continue;
+                foreach (Match block in Regex.Matches(entry.Value, @"- label: ([^\r\n]*)(?:(?!- label:)[\s\S])*"))
+                {
+                    if (!Regex.IsMatch(block.Value, $@"activity: {SLEEP}\r?\n")) continue;
+                    sleepers++;
+                    string bed = Regex.Match(block.Value, @"\n\s+bed: \{fileID: (-?\d+)").Groups[1].Value;
+                    if (!objects.TryGetValue(bed, out string found)) { wrong.Add($"NpcRoutine &{entry.Key}: no bed"); continue; }
+                    // A bed of a prefab instance keeps its two points as overrides on that instance.
+                    string holder = Regex.Match(found, @"m_PrefabInstance: \{fileID: (-?\d+)").Groups[1].Value;
+                    string target = Regex.Match(found, @"m_CorrespondingSourceObject: \{fileID: (-?\d+)").Groups[1].Value;
+                    if (!objects.TryGetValue(holder, out string instance)) instance = found;
+                    foreach (string point in new[] { "_npcApproach", "_npcSleepAnchor" })
+                    {
+                        string at = holder == "0" || instance == found
+                            ? Regex.Match(found, point + @": \{fileID: (-?\d+)").Groups[1].Value
+                            : Regex.Match(instance, $@"fileID: {target},[^\n]*\n\s+propertyPath: {point}\r?\n[^\n]*\n\s+objectReference: \{{fileID: (-?\d+)").Groups[1].Value;
+                        if (!objects.ContainsKey(at)) wrong.Add($"NpcRoutine &{entry.Key}: bed &{bed} has no {point}");
+                    }
+                }
+            }
+            Assert.Greater(sleepers, 20, "the scene's sleepers were found");
+            Assert.IsEmpty(wrong, string.Join("\n", wrong));
+        }
+    }
+}

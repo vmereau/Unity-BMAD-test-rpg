@@ -752,7 +752,11 @@ namespace Game.Editor.World
             // A generated prefab's root stands where its parts file says, never where an edit saved for the graybox post put it.
             if (postSeated) GuardPostBuilder.Seat(root.transform.Find(GUARD_POST), postFacts);
             if (fisherySeated) FisheryBuilder.Seat(root.transform.Find(STAGING_YARD), fisheryFacts);
-            if (yardSeated) StoneworksBuilder.Seat(root.transform.Find(WORKSHOP_YARD), yardFacts);
+            if (yardSeated)
+            {
+                StoneworksBuilder.Seat(root.transform.Find(WORKSHOP_YARD), yardFacts);
+                StoneworksBuilder.SettleMasons(root.transform.Find(WORKSHOP_YARD));
+            }
             if (forgeSeated) ForgeStoreBuilder.Seat(root.transform.Find(TIMBER_YARD + "/" + ForgeStoreBuilder.ROOT), forgeFacts);
             if (garrisonSeated) GarrisonBuilder.Seat(root.transform.Find(GARRISON), garrisonFacts);
             if (tavernSeated) ShortMeasureBuilder.Seat(root.transform.Find(ShortMeasureBuilder.ROOT), tavernFacts);

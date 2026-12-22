@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using Game.AI;
 using Game.Core;
 using Game.World;
 using Newtonsoft.Json.Linq;
@@ -313,5 +314,62 @@ namespace Game.Editor.World
         /// (the pieces under it are what a hand edit moves).
         /// </summary>
         internal static void Seat(Transform root, Facts facts) => root.SetPositionAndRotation(facts.Origin, Quaternion.identity);
+
+        /// <summary>The masons who sleep in the row (spec-camp-worker-roster): the hut piece and the worker's scene object.</summary>
+        internal static readonly (string hut, string worker)[] Masons =
+        {
+            ("Hut_0", "CampWorker_Quarry4"),
+            ("Hut_1", "CampWorker_Quarry5"),
+        };
+
+        // Beside the pallet's -X side, facing it, and where a sleeper's root lies: the poses every floor bed slept in uses.
+        private static readonly Vector3 ApproachAt = new Vector3(-0.95f, 0.03f, 0f);
+        private static readonly Vector3 SleepAt = new Vector3(0.2f, -0.78f, 0f);
+
+        /// <summary>
+        /// Gives each mason his hut's floor bed: the two points an NPC needs on it, and the bed of the Sleep blocks in
+        /// his routine. A Sites run replaces the whole yard and with it the beds the routines pointed at, so it calls
+        /// this for the yard it leaves in the scene (never for a comparison build, whose beds are thrown away).
+        /// </summary>
+        internal static void SettleMasons(Transform root)
+        {
+            var routines = Object.FindObjectsByType<NpcRoutine>(FindObjectsInactive.Include);
+            foreach ((string hut, string worker) in Masons)
+            {
+                Transform place = root.Find($"{PIECES}/{hut}/{BED}");
+                NpcRoutine routine = System.Array.Find(routines, r => r.name == worker && r.gameObject.scene == root.gameObject.scene);
+                if (place == null || !place.TryGetComponent(out Bed bed) || routine == null)
+                {
+                    GameLog.Warn(TAG, $"{worker} has no bed: {(routine == null ? "he is not in the scene" : $"no {PIECES}/{hut}/{BED}")}.");
+                    continue;
+                }
+                var points = new SerializedObject(bed);
+                points.FindProperty("_npcApproach").objectReferenceValue = Point(place, "NpcApproach", ApproachAt, 90f);
+                points.FindProperty("_npcSleepAnchor").objectReferenceValue = Point(place, "NpcSleepAnchor", SleepAt, 270f);
+                points.ApplyModifiedPropertiesWithoutUndo();
+
+                var day = new SerializedObject(routine);
+                SerializedProperty blocks = day.FindProperty("_blocks");
+                for (int i = 0; i < blocks.arraySize; i++)
+                {
+                    SerializedProperty block = blocks.GetArrayElementAtIndex(i);
+                    if (block.FindPropertyRelative("activity").intValue == (int)NpcActivity.Sleep)
+                        block.FindPropertyRelative("bed").objectReferenceValue = bed;
+                }
+                day.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        /// <summary>The bed's child of that name, added at the pose when missing (a point moved by hand keeps its place).</summary>
+        private static Transform Point(Transform bed, string name, Vector3 at, float yaw)
+        {
+            Transform point = bed.Find(name);
+            if (point != null) return point;
+            point = new GameObject(name).transform;
+            point.SetParent(bed, false);
+            point.localPosition = at;
+            point.localRotation = Quaternion.Euler(0f, yaw, 0f);
+            return point;
+        }
     }
 }

@@ -79,7 +79,8 @@ open and compare the instance afterwards: saving a prefab again can renumber chi
 - The sharpening lean-to and the tool store are furniture, not rooms: no NavMesh inside them.
 - One clutter piece of the bank's area lies under the loading bank's ramp, out of sight.
 - Two masons (`CampWorker_Quarry4` / `5`, spec-camp-worker-roster) sleep in `Hut_0` / `Hut_1`'s `FloorBed` (still
-  free, no owner) and work at the rough blocks and a stack. Their beds' `NpcApproach` / `NpcSleepAnchor` are hand
-  children on the goods, lost on a place run: re-add them (`Scenes/STARTING_TOWN.md` → Camp roster).
+  free, no owner) and work at the rough blocks and a stack. A Sites run replaces the yard, beds included:
+  `StoneworksBuilder.SettleMasons` then puts back the beds' `NpcApproach` / `NpcSleepAnchor` and the beds of their Sleep
+  blocks. Another sleeper in the row goes into its `Masons` table.
 - The play test was a scripted walk (edit-mode walker along NavMesh paths to 19 places, held-jump sweeps) and a
   night capture in Play, not a walk by hand.

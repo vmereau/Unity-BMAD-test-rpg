@@ -776,7 +776,8 @@ Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_Compan
   and `StiltHut` (Timber5), the east court shed's middle / east (crowd workers Quarry / Timber), the home yard's
   `TarpBayEast` bed (crowd worker Field). Each got hand children `NpcApproach` (local (−0.95, 0.03, 0), yaw 90) and
   `NpcSleepAnchor` ((0.2, −0.78, 0), yaw 270) wired into `Bed`: **a place-command or Dress Home Yard rerun rebuilds the
-  goods and drops them** — re-add them, or the NPC stands by the bed all night (`NpcRoutine` warns).
+  goods and drops them** — re-add them, or the NPC stands by the bed all night (`NpcRoutine` warns, `NpcBedDataTests`
+  fails). Only the Stoneworks pair is put back by its builder (`StoneworksBuilder.SettleMasons`, in the Sites run).
 - The field hands' work spots stand in the furrows between crop rows (the graybox rows have no collider, an NPC
   placed on a row stands inside it).
 
