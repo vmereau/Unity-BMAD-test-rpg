@@ -409,7 +409,7 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   Hand Edits (Scan, tick, Save) and rebake. The shelf's middle shows from the fort tower's top; whether fishing here
   is forbidden is not decided.
 - **Wolf meadow, x 45..115, z −160..−95** (terrain run and Sites, spec-area-1-wolf-meadow; look and as built:
-  `Art/Environment/Wilds/WOLF_MEADOW_CONCEPTS.md`). The first patch of designed forest (`wood` block of `wilds.json`):
+  `Art/Environment/Wilds/WOLF_MEADOW_CONCEPTS.md`). In the Autumn Wood (region of the `wood` block, `wilds.json`):
   a tree-free straw bowl 14 m round (63, −126) at y ≈ 0.6; the old bare beech at (73, −134), the landmark seen from
   (80, −98); a natural shelf (80..88, −124..−130, y 4–5) before the den at (87, −132), its floor cut to y 5.0.
   Trail: the trodden fence length in the barley field's east side (43, −126) → drag mark → `Pack` (56.5, −126.3) →
@@ -418,9 +418,17 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   collider, not in the bake), `Bones_A..D`, `Cairn`, `Hair_0..5`. Both walks proven
   with the harness, no jump. The wolves first notice a player at x ≈ 77, past the pack and the body. Move a piece,
   then Hand Edits (Scan, tick, Save) and rebake.
+- **Felling and Black Firs, the west and the whole south** (terrain run and Sites, spec-area-1-design-felling-black-firs;
+  look: `Art/Environment/Wilds/BLACK_FIRS_CONCEPTS.md`). Stumps, logs and a few marked trees round the wood camp up to the
+  hard felling line (z ≈ −52..−66), dense fir south of it. Fir path (2.2 m, no jump, 111 s walking): (−224, −52) → (−215, −95) →
+  clamp → (−120, −180) → glade → (40, −190) → (62, −146), the meadow. Massing under `Area1_Blockout/BlackFirs`: charcoal
+  clamp (−135, −85, y 17; smoke to 40 m, seen from the whole wood road; red glow at night), its hut and billets, dark glade
+  (−20, −222, tree-free 14 m), signs along the path. Keep clear: the three smoke lanes south of the wood road
+  (x −154..−120), the bandits' round (−110, 28), 14 m. The firs high on the southern wall are reached only by jumping up rock.
 - **Hand-owned in the meadow** (a piece moved by hand does not take them along): `Enemies/MeadowWolves` at
   (81.8, −126.6) and (83.4, −130.6), clear of `Calf` (`WolfMeadowTests` holds the same two points); `Environment/Harvestables/WolfMeadow/Meadow_HealingPlant_0..3` (their gaps in the
-  straw are `clear` entries in `wilds.json`); `Camp/TradeGoods/Lying/HilltopCairn_WhittledFigure`.
+  straw are `clear` entries in `wilds.json`); `Camp/TradeGoods/Lying/HilltopCairn_WhittledFigure`;
+  `Quests/WolvesAtTheFarm`: `FarmhandTrigger` round `Body` and `CalfTrigger` round `Calf`, boxes 5 × 5 m.
 - **Hand-owned:** `Enemies/CaveSpiders` (two in the chamber, one at the mouth) and `Enemies/WildsMarkers` (EditorOnly
   capsules for rats near the hollow, the brood mother in the cave's alcove at (137.5, −117.5)).
   Spiders: one by the collapse field at (138.3, −107.2), one by the pool at (143.6, −113.4), one outside the mouth at (114, −113). Nothing moves them when
