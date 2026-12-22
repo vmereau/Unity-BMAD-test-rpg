@@ -86,6 +86,7 @@ namespace Game.UI
             model.Title = string.IsNullOrEmpty(item.itemName) ? "" : item.itemName.ToUpperInvariant();
 
             bool canPart = ItemSO.CanPlayerPart(item);
+            bool canDrop = canPart && item.worldItemPrefab != null; // the drop refuses otherwise: nothing to put on the ground
             var first = new List<ContextMenuEntry>();
             var second = new List<ContextMenuEntry>();
             var third = new List<ContextMenuEntry>();
@@ -97,13 +98,13 @@ namespace Game.UI
                     if (item is UsableItemSO) first.Add(new ContextMenuEntry(USE, ContextMenuAction.Use, facts.UseEnabled));
                     if (canPart) first.Add(new ContextMenuEntry(QUICK_BAR, ContextMenuAction.QuickBar));
                     if (SplitStackRules.CanSplit(facts.Count)) second.Add(new ContextMenuEntry(SPLIT, ContextMenuAction.Split));
-                    if (canPart) third.Add(new ContextMenuEntry(DROP, ContextMenuAction.Drop, danger: true));
+                    if (canDrop) third.Add(new ContextMenuEntry(DROP, ContextMenuAction.Drop, danger: true));
                     break;
 
                 case ContextMenuHost.PaperDoll:
                     first.Add(new ContextMenuEntry(UNEQUIP, ContextMenuAction.Unequip));
                     if (canPart) first.Add(new ContextMenuEntry(QUICK_BAR, ContextMenuAction.QuickBar));
-                    if (canPart) third.Add(new ContextMenuEntry(DROP, ContextMenuAction.Drop, danger: true));
+                    if (canDrop) third.Add(new ContextMenuEntry(DROP, ContextMenuAction.Drop, danger: true));
                     break;
 
                 case ContextMenuHost.OtherList:

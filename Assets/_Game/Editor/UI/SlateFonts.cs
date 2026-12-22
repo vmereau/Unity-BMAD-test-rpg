@@ -68,11 +68,15 @@ namespace Game.Editor
         /// <summary>Non-Latin-1 marks the UI strings use, plus typographic quotes.</summary>
         private const string BodyExtras = "–—‘’“”•…−×±≈≤≥°→←↑↓↔";
 
+        /// <summary>Marks the headings use beyond ASCII.</summary>
+        private const string HeadingExtras = "–—‘’“”•·…−×";
+
         /// <summary>Marks beyond Latin-1 that place names on the map may use.</summary>
         private const string MapExtras = "‘’“”…–—";
 
         // Body: ~340 glyphs at sampling 90 fill about 60 % of 2048². Map: ~190 glyphs fit 1024² at sampling 64.
         private const int BodySampling = 90, BodyPadding = 9, BodyAtlas = 2048;
+        private const int HeadingSampling = 90, HeadingPadding = 9, HeadingAtlas = 1024;
         private const int MapSampling = 64, MapPadding = 6, MapAtlas = 1024;
 
         public static TMP_FontAsset EnsureBodyFont()
@@ -86,6 +90,23 @@ namespace Game.Editor
             return EnsureStaticFont(BodyTtf, BodyFont, "SourceSans3-Regular SDF", chars.ToString(), fallback,
                 BodySampling, BodyPadding, BodyAtlas);
         }
+
+        /// <summary>
+        /// Barlow Condensed, the heading face. Static like the others, so drawing a new glyph in Play no longer rewrites the
+        /// asset in git. Headings are English capitals: ASCII and punctuation, the rest falls back.
+        /// </summary>
+        public static TMP_FontAsset EnsureHeadingFont()
+        {
+            var chars = new StringBuilder();
+            AppendRange(chars, ' ', '~');
+            chars.Append(HeadingExtras);
+            var fallback = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(PlaceholderFont);
+            return EnsureStaticFont(InventorySlateLayoutBuilder.HeadingTtf, InventorySlateLayoutBuilder.HeadingFont,
+                "BarlowCondensed-SemiBold SDF", chars.ToString(), fallback, HeadingSampling, HeadingPadding, HeadingAtlas);
+        }
+
+        [MenuItem("Tools/UI/Complete Slate Heading Font")]
+        private static void EnsureHeadingFontMenu() => Debug.Log($"[SlateFonts] {EnsureHeadingFont()}");
 
         public static TMP_FontAsset EnsureMapFont()
         {

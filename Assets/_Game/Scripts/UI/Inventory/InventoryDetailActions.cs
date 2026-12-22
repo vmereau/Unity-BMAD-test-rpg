@@ -56,7 +56,7 @@ namespace Game.UI
             if (_dropButton == null) return;
             _dropButton.onClick.RemoveAllListeners();
 
-            bool canDrop = ItemSO.CanPlayerPart(item); // quest items can't be dropped
+            bool canDrop = ItemSO.CanPlayerPart(item) && item.worldItemPrefab != null; // quest items can't be dropped; DropItem refuses without a prefab
             _dropButton.gameObject.SetActive(canDrop);
             if (canDrop) _dropButton.onClick.AddListener(() => owner.DropItem(slotIndex));
         }

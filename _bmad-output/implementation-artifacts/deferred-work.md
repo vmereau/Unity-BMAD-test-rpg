@@ -198,7 +198,7 @@ Follow-up features built on `GameClock` (split out of the time-tracking request)
 
 ## From spec-smithing-skill-and-anvil (2026-10-29 review)
 
-- **Reward lost on full inventory** — `PlayerRewards` ignores a failed `AddItem` while the one-shot `DialogueFact` is still set, so a full inventory at "What should I forge first?" loses `Item_Recipe_ShortIronSword` for good (pre-existing for every item reward; the trout recipe has the same risk).
+- ~~**Reward lost on full inventory**~~ — closed 2026-12-22: the inventory has no size limit. Was: `PlayerRewards` ignores a failed `AddItem` while the one-shot `DialogueFact` is still set, so a full inventory at "What should I forge first?" loses `Item_Recipe_ShortIronSword` for good (pre-existing for every item reward; the trout recipe has the same risk).
 - **Sole recipe source can be sold / dropped** — recipe items are sellable and droppable; selling the smithing recipe unread is recoverable only by buying it back from Edric. Consider quest-item flags (unsellable) or a re-ask fallback.
 - **Old saves keep the old NPC stock** — `SaveableObject` restores Edric's saved inventory, so a save made before this change has no ingots / sword.
 - **Finite shop stock** — no restock: 10 ingots = 5 forged swords. Needs a restock system before smithing scales.
@@ -392,7 +392,7 @@ Each ships as its own quick-dev spec, on top of the camp layout and cast:
 - **Company flags are stand-ins** — `SKL_Flag_03` scaled 1.5×, with no Company emblem.
 - **Terrain tree prefabs missing** — "Tree prefab at index 0–2 is missing" logged on load (pre-existing).
 - **Colliders on `PF_PrimitiveHouse01`** — negative-scale BoxCollider warnings each play session (pre-existing, pack prefab).
-- **`TheftPursuitRegistryTests` fail on a second run in one Unity session** (pre-existing) — the static `_claimed` set only resets on play-mode enter and the tests reuse fixed ids, so re-running EditMode tests without a domain reload fails 3 tests. Add a test-only reset or per-run unique ids.
+- ~~**`TheftPursuitRegistryTests` fail on a second run in one Unity session**~~ — fixed by 4d961e85. Was: the static `_claimed` set only resets on play-mode enter and the tests reuse fixed ids, so re-running EditMode tests without a domain reload fails 3 tests. Add a test-only reset or per-run unique ids.
 - **Enemies stay engaged at the shore** (spec-water-and-swimming) — `EntityBrain.HandleEngage` keeps a hostile Engaging when a swimmer is unreachable, so water is a free escape. Add an unreachable timer, then search or disengage.
 - **Water ripple precision** (spec-water-and-swimming) — `Game/Water` feeds unwrapped `_Time.y` into the hash; noise may coarsen after about two hours. Wrap the offset or use a precision-safe hash.
 - **Water shader lighting** (spec-water-and-swimming) — no main-light shadows on the sun glint (shows under cliffs and trees), and see-through water is fogged twice. Cosmetic.
@@ -1035,7 +1035,7 @@ Built on the `CombatStyleSO` + `EntityCombatTactics` utility layer of that spec;
 
 ## From spec-sealed-passage-odo-ring-drop (2026-11-18, review)
 
-- **`TheftPursuitRegistryTests` fail on a second EditMode run in the same domain (pre-existing).** `TheftPursuitRegistry`
+- ~~**`TheftPursuitRegistryTests` fail on a second EditMode run in the same domain (pre-existing).**~~ Fixed by 4d961e85. `TheftPursuitRegistry`
   is a static set cleared only on play (`SubsystemRegistration`); the tests claim fixed ids and never clear it, so a rerun
   without a domain reload fails 3 tests. Add a test-only reset (or `[SetUp]` clear) to the registry.
 - **Goat-track drop check is a sampled simulation (design note).** `Tools/World/Check Goat Track Drop` drives a
@@ -2400,7 +2400,7 @@ Friendly, so settle these before a join ships:
 - **Status icon placeholder:** `SE_WellFed` is still the amber square (older item above); the 40 px well makes it read
   as a flat block.
 - **Game Menu, dialogue panel, death screen** still in the pre-Slate look (out of scope: Ask First).
-- **EditMode failures not caused by this spec** (seen in its run): `GoldLootTests.SuccessfulContainerTakeCreditsAndEmitsSourceItemNotification`
+- ~~**EditMode failures not caused by this spec**~~ — fixed by 3d127dc2 (seen in its run): `GoldLootTests.SuccessfulContainerTakeCreditsAndEmitsSourceItemNotification`
   (gold 10, expected 11; `ContainerUI` take path, last changed by the two-list Slate & Bone commit 7ebb5bad) and
   `LakeShoreTests` ×2 (`Inlet_OnlyCuts_…`, `Shore_ShapesTheBank_…`; terrain lake shore). Investigate separately.
 
@@ -2558,7 +2558,7 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 - **Quick-bar count after a split** — `ActionBarSystem.ValidateSlots` binds a slot to the *first* stack holding the item
   and `ActionBarUI` shows only that stack's count: 10 potions split 5 + 5 show ×5 until the first stack runs out.
   Already true past `maxStacks`; Split makes it one click away. Sum the item's stacks for the label.
-- **Drop shown for items with no `worldItemPrefab`** — the menu offers Drop whenever `CanPlayerPart`; `DropItem` /
+- ~~**Drop shown for items with no `worldItemPrefab`**~~ — fixed 2026-12-22 in the menu and the detail card. Was: the menu offers Drop whenever `CanPlayerPart`; `DropItem` /
   `DropEquipped` then only warn. Add the prefab check to the Drop rule (or give every item a world prefab).
 - ~~**Trade screen stays open on player death**~~ — already fixed when dialogues became staged: `DialogueSystem.HandlePlayerDied`
   closes the trade it opened, and nothing else opens one (checked by spec-trade-save-reward-fixes, 2026-12-22).
@@ -2569,10 +2569,10 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 ## Deferred from: spec-inventory-new-item-badge (2026-12-14)
 
-- **`GoldLootTests.SuccessfulContainerTakeCreditsAndEmitsSourceItemNotification` fails** (pre-existing, not from this
+- ~~**`GoldLootTests.SuccessfulContainerTakeCreditsAndEmitsSourceItemNotification` fails**~~ — fixed by 3d127dc2 (pre-existing, not from this
   spec): `ContainerUI.TakeItems` now requires `IsOpen`, and the test calls `TakeItem(0)` without opening the screen
   (gold stays 10, expected 11). Open the UI in the test or drop the gate for direct calls.
-- **`LakeShoreTests` (Inlet / Shore) fail** in the full EditMode run — unrelated terrain tests, seen while verifying.
+- ~~**`LakeShoreTests` (Inlet / Shore) fail**~~ — fixed by 3d127dc2; in the full EditMode run — unrelated terrain tests, seen while verifying.
 - **Own items come back "new"** (by the spec's rule, every acquisition marks): an item put in a chest and taken back,
   or sold and bought back, shows the badge again. If it annoys in play, use `ReturnItem` for items the player put there
   (would need a per-container record of what the player stored).

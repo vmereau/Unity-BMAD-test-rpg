@@ -27,7 +27,7 @@ namespace Game.Editor
         internal const string FrameSprite = "Assets/_Game/Art/UI/Sprites/UI_OutlineFrame.png";
         public const string WellSprite = "Assets/_Game/Art/UI/Sprites/UI_SlateWell.png";
         internal const string BodyFont = SlateFonts.BodyFont; // Source Sans 3 (built by Tools/UI/Apply Slate Body Font)
-        private const string HeadingTtf = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold.ttf";
+        public const string HeadingTtf = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold.ttf";
         public const string HeadingFont = "Assets/_Game/Art/UI/Fonts/BarlowCondensed-SemiBold SDF.asset";
 
         // Layout at 1920×1080 (mockup build_directions.py → B_CSS).
@@ -129,34 +129,8 @@ namespace Game.Editor
             ti.SaveAndReimport();
         }
 
-        /// <summary>Dynamic SDF font asset for headings, pre-filled with the characters the UI uses.</summary>
-        public static TMP_FontAsset EnsureHeadingFont()
-        {
-            var existing = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(HeadingFont);
-            if (existing != null) return existing;
-            var font = AssetDatabase.LoadAssetAtPath<Font>(HeadingTtf);
-            if (font == null)
-            {
-                Debug.LogError($"[InventorySlateLayoutBuilder] {HeadingTtf} not found");
-                return null;
-            }
-            var asset = TMP_FontAsset.CreateFontAsset(font, 90, 9, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA,
-                1024, 1024, AtlasPopulationMode.Dynamic, true);
-            if (asset == null) return null;
-            asset.name = "BarlowCondensed-SemiBold SDF";
-            AssetDatabase.CreateAsset(asset, HeadingFont);
-            asset.material.name = asset.name + " Material";
-            asset.atlasTexture.name = asset.name + " Atlas";
-            AssetDatabase.AddObjectToAsset(asset.material, asset);
-            AssetDatabase.AddObjectToAsset(asset.atlasTexture, asset);
-            var chars = new System.Text.StringBuilder();
-            for (char c = ' '; c <= '~'; c++) chars.Append(c);
-            chars.Append("×—’");
-            asset.TryAddCharacters(chars.ToString(), out _);
-            EditorUtility.SetDirty(asset);
-            AssetDatabase.SaveAssets();
-            return asset;
-        }
+        /// <summary>The static heading font asset, completed in place when a character is missing.</summary>
+        public static TMP_FontAsset EnsureHeadingFont() => SlateFonts.EnsureHeadingFont();
 
         // ── InventoryRow.prefab ─────────────────────────────────────────────────
 

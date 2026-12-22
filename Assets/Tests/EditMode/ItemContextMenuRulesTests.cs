@@ -10,12 +10,12 @@ namespace Tests.EditMode
     /// <summary>Context menu 34C, split card and Sell all trade goods rules (spec-inventory-context-menu).</summary>
     public class ItemContextMenuRulesTests
     {
-        private readonly List<ScriptableObject> _created = new List<ScriptableObject>();
+        private readonly List<Object> _created = new List<Object>();
 
         [TearDown]
         public void TearDown()
         {
-            foreach (var so in _created) Object.DestroyImmediate(so);
+            foreach (var o in _created) Object.DestroyImmediate(o);
             _created.Clear();
         }
 
@@ -27,6 +27,15 @@ namespace Tests.EditMode
             return item;
         }
 
+        // Only an item with a world prefab can be dropped.
+        private T Droppable<T>(string name) where T : ItemSO
+        {
+            T item = Create<T>(name);
+            item.worldItemPrefab = new GameObject(name);
+            _created.Add(item.worldItemPrefab);
+            return item;
+        }
+
         private static string[][] Labels(ContextMenuModel model) =>
             model.Groups.Select(g => g.Select(e => e.Label).ToArray()).ToArray();
 
@@ -35,7 +44,7 @@ namespace Tests.EditMode
         [Test]
         public void InventoryList_Sword_EquipQuickBarThenDrop()
         {
-            var sword = Create<SwordSO>("Short Iron Sword");
+            var sword = Droppable<SwordSO>("Short Iron Sword");
             var model = ItemContextMenuRules.Build(ContextMenuHost.InventoryList,
                 new ContextMenuFacts { Item = sword, Count = 1, CanEquip = true });
 
@@ -50,7 +59,7 @@ namespace Tests.EditMode
         [Test]
         public void InventoryList_PotionStack_UseDisabledSplitDrop()
         {
-            var potion = Create<PotionItemSO>("Health Potion");
+            var potion = Droppable<PotionItemSO>("Health Potion");
             potion.maxStacks = 10;
             var model = ItemContextMenuRules.Build(ContextMenuHost.InventoryList,
                 new ContextMenuFacts { Item = potion, Count = 4, UseEnabled = false });
@@ -90,9 +99,21 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void NoWorldPrefab_NoDrop()
+        {
+            var dice = Create<ItemSO>("Bone Dice");
+            foreach (ContextMenuHost host in new[] { ContextMenuHost.InventoryList, ContextMenuHost.PaperDoll })
+            {
+                var model = ItemContextMenuRules.Build(host, new ContextMenuFacts { Item = dice, Count = 1 });
+                Assert.IsFalse(model.Groups.SelectMany(g => g).Any(e => e.Action == ContextMenuAction.Drop), host.ToString());
+                Assert.IsTrue(model.Groups.SelectMany(g => g).Any(e => e.Action == ContextMenuAction.QuickBar), host.ToString());
+            }
+        }
+
+        [Test]
         public void PaperDoll_UnequipQuickBarThenDrop()
         {
-            var sword = Create<SwordSO>("Woodcutter's Axe");
+            var sword = Droppable<SwordSO>("Woodcutter's Axe");
             var model = ItemContextMenuRules.Build(ContextMenuHost.PaperDoll, new ContextMenuFacts { Item = sword, Count = 1 });
 
             CollectionAssert.AreEqual(new[] { "Unequip", "Put on quick bar" }, Labels(model)[0]);
