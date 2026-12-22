@@ -25,7 +25,8 @@
     { "id": "fort-gate", "min": [-10.9, -55], "max": [-2.9, -47], "ground": "trodden", "edge": 2 },
     { "id": "fields-gate", "min": [-18.37, -52.57], "max": [-10.37, -44.57], "ground": "trodden", "edge": 2 },
     { "id": "quarry-gate", "min": [52.67, -9.75], "max": [60.67, -1.75], "ground": "trodden", "edge": 2 },
-    { "id": "wood-gate", "min": [-54.8, 1.6], "max": [-46.8, 9.6], "ground": "trodden", "edge": 2 }
+    { "id": "wood-gate", "min": [-54.8, 1.6], "max": [-46.8, 9.6], "ground": "trodden", "edge": 2 },
+    { "id": "forge-court", "min": [-30, -10], "max": [-3, 3], "ground": "packed", "edge": 2 }
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -100,7 +101,11 @@
     { "id": "fort-gate-way", "ground": "trodden", "width": 2.5, "points": [[-7.43, -47.04], [-6.9, -51.0], [-6.37, -54.96]] },
     { "id": "fields-gate-way", "ground": "trodden", "width": 1.8, "points": [[-13.31, -44.71], [-14.37, -48.57], [-15.43, -52.43]] },
     { "id": "quarry-gate-way", "ground": "trodden", "width": 1.8, "points": [[52.75, -4.97], [56.67, -5.75], [60.59, -6.53]] },
-    { "id": "wood-gate-way", "ground": "trodden", "width": 1.8, "points": [[-54.75, 4.95], [-50.8, 5.6], [-46.85, 6.25]] }
+    { "id": "wood-gate-way", "ground": "trodden", "width": 1.8, "points": [[-54.75, 4.95], [-50.8, 5.6], [-46.85, 6.25]] },
+    { "id": "forge-passage", "ground": "trodden", "width": 2.5, "points": [[-18.7, 4.5], [-18.7, -3], [-18.7, -10.5]] },
+    { "id": "forge-workshop", "ground": "trodden", "width": 2.0, "points": [[-19.5, -12], [-22, -10.3], [-22.5, -7]] },
+    { "id": "forge-hatch", "ground": "trodden", "width": 1.5, "points": [[-13, -10.5], [-10.7, -5.2]] },
+    { "id": "forge-porch", "ground": "trodden", "width": 2.0, "points": [[-1, 5], [-3.4, -1.2]] }
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -159,7 +164,16 @@
     { "at": [-46.3, 11.0], "radius": 0.8, "ground": "wet" },
     { "at": [-38.4, 36.3], "radius": 2.0, "ground": "stony" },
     { "at": [-41.0, 57.0], "radius": 1.8, "ground": "stony" },
-    { "at": [-6.9, -51.0], "radius": 1.8, "ground": "stony" }
+    { "at": [-6.9, -51.0], "radius": 1.8, "ground": "stony" },
+    { "at": [-22.0, -8.5], "radius": 2.5, "ground": "mud" },
+    { "at": [-28.5, -5.0], "radius": 1.5, "ground": "mud" },
+    { "at": [-15.5, -8.8], "radius": 3.6, "ground": "trodden" },
+    { "at": [-7.8, -7.0], "radius": 3.4, "ground": "trodden" },
+    { "at": [-15.4, -5.6], "radius": 1.3, "ground": "trodden" },
+    { "at": [-13.1, -5.6], "radius": 1.3, "ground": "trodden" },
+    { "at": [-8.3, -6.8], "radius": 1.0, "ground": "wet" },
+    { "at": [-5.1, -7.3], "radius": 0.8, "ground": "wet" },
+    { "at": [-27.9, -3.4], "radius": 0.7, "ground": "wet" }
   ],
   "waterlineTop": -1.0,
   "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },
@@ -297,7 +311,12 @@
       { "line": "fort-gate-way", "kind": "ruts", "width": 1.9, "tile": 4 },
       { "line": "fields-gate-way", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "quarry-gate-way", "kind": "prints", "width": 1.0, "tile": 2 },
-      { "line": "wood-gate-way", "kind": "prints", "width": 1.0, "tile": 2 }
+      { "line": "wood-gate-way", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "forge-passage", "kind": "ruts", "width": 1.9, "tile": 4 },
+      { "line": "forge-passage", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "forge-workshop", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "forge-hatch", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "forge-porch", "kind": "prints", "width": 1.0, "tile": 2 }
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
     "anchors": { "recipes": ["fire", "basket"], "kind": "ash", "scale": 1.0 }

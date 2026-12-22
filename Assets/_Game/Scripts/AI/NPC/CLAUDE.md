@@ -219,8 +219,8 @@
 
 ## StartingTown routine cast
 
-- StartingTown (spots under `NpcRoutineSpots`), 06–21 stand at spawn / 21–06 spot: Storekeeper on the commute north of the Company store and
-  Cook in the cookhouse kitchen by the hearth (the Storekeeper's spot dates from a removed house; move it when he moves indoors), Blacksmith in his room at the Timberworks forge, Warden outside the Company
+- StartingTown (spots under `NpcRoutineSpots`), 06–21 stand at spawn, 21–06 Sleep: Storekeeper (behind his counter; `Camp/CompanyYard/StorekeeperBed` in the store's back
+  room) and Blacksmith (at his anvil; `Camp/Forge/EdricBed` in his room behind the hearth), both settled by `Tools/World/Place Forge And Store`. 06–21 stand at spawn / 21–06 spot: Cook in the cookhouse kitchen by the hearth, Warden outside the Company
   office door on the outcrop (spot chosen when NPCs couldn't open doors; they can since spec-npc-door-traversal). Old Hobb (`TentMate`): 06–21 Patrol between his hut door (`worker-mate`) and the Player's Zone campfire, 21–06
   **Sleep** in `PlayersZone/HobbsBed` inside his hut (his restricted area: see `Scenes/STARTING_TOWN.md` → Hobb's hut and bed; `Spot_TentMate_Night` is unused since). `DockGuard`: 02–03 Stand `Spot_DockGuard_Meeting` (block label `Meeting`, the gang basement, 0.8 m east of `Spot_SmugglingMeeting`; he carries `Key_GangBasement` and goes in by the hidden door), 06–21 spot `DockGuard_GuardPost` (in front of the dock guard post), 21–06 Patrol on
   its deck (`NpcPatrolRoutes/DockGuard`). `WarehouseGuard` and `bandit`: all-day Patrol. `CompanyGuard_ArrivalLeft` / `Right`: stand at `Spot_ArrivalGuard_Left` / `Right` (arrival gate), except the night watch up their tower (`TowerWatch`, `Spot_ArrivalGuard_Left_Watch` 20–02, `_Right_Watch` 02–08, by ladder). `RacketGuard` (Harl): 06–14

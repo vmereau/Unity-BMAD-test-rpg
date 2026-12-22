@@ -265,3 +265,24 @@ J2–J7: Tripo Studio, Nano Banana Pro, the capture first and J1 second, one pas
   shop's inner boards run upright.
 - **Ground:** as in the ground brief, the cinders reaching the iron rack; no deep mud on the walk from the gate to the
   porch; one zone, four worn lines, three wet spots, no new clutter, at most 23 decals.
+
+---
+
+## As built
+
+**Built on 2026-12-22** as planned: 12 movable pieces, 59,627 triangles of model (about 66,000 with the two lanterns' kit
+meshes). Captures: `Artworks/Starting area/Camp/Forge and store/built/`. Pipeline and contract:
+`Prefabs/World/ForgeStore/CLAUDE.md`.
+
+**Differs from the artworks and the brief:**
+
+- The counter is 0.4 m shorter: the way behind it was too narrow for the NavMesh.
+- The loft floor is 0.2 m higher and both ladders stand upright, for the climb system.
+- **The hearth burns by day** (user, 2026-12-22): a fire from 6 to 21 while Edric works, embers at night. J1 and J3 show it
+  dead by day, and with every light off the workshop was very dark at noon. The shop and the private rooms still are.
+- The ground is drier and paler than J1 and J6. The cinders are part of the pieces and end 0.2 to 0.4 m past the workshop:
+  the black apron out to the iron rack (J1, J6) is not built, and there is no charcoal litter or ash mark (the clutter caps
+  are full).
+- Ground data: zone `forge-court`, lines `forge-passage`, `forge-workshop`, `forge-hatch`, `forge-porch`, nine spots (four
+  trodden ones more than the brief, to keep grass off the ox stall, the racks and the middle of the court), 17 decals.
+- The passage is 2.4 m clear in a straight line, 2.6 m beside the ladder (brief: 2.5 m).

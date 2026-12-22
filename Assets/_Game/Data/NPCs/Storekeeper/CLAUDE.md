@@ -12,7 +12,7 @@
 | **Nickname / Known As** | the Storekeeper |
 | **Profession** | Company storekeeper |
 | **Faction / Affiliation** | The Company |
-| **Location** | Company yard, at his table east of the Company store (he doesn't work inside it yet) |
+| **Location** | Company store by the inner gate: behind his counter 06–21, asleep in the back room 21–06 (his: restricted, with the loft; the shop only at night) |
 | **Age** | Mid-40s |
 | **Fighting tier** | Untrained (`CombatStyle_Untrained`), combo up to 2 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 

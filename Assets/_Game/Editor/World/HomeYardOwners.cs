@@ -204,12 +204,17 @@ namespace Game.Editor.World
             }
             // On the floor line (the shell has no floor: its origin stands on the ground), head to the back.
             bed.SetPositionAndRotation(hut.TransformPoint(spot.Local), hut.rotation * Quaternion.Euler(0f, 90f, 0f));
+            return WireBed(bed, spot.NameTag, inputs.Entities[spot.Owner], approachOnPlusZ: !spot.OnPlusXWall);
+        }
 
+        /// <summary>A pallet bed's name, owner and the two points its owner uses; he gets in from its +Z or −Z side.</summary>
+        internal static Bed WireBed(Transform bed, string nameTag, NPCEntity owner, bool approachOnPlusZ)
+        {
             var component = bed.GetComponent<Bed>();
             var so = new SerializedObject(component);
-            so.FindProperty("_nameTag").stringValue = spot.NameTag;
+            so.FindProperty("_nameTag").stringValue = nameTag;
             so.ApplyModifiedPropertiesWithoutUndo();
-            SetOwner(bed.gameObject, inputs.Entities[spot.Owner]);
+            SetOwner(bed.gameObject, owner);
 
             // The prefab has neither point: every bed in the scene carries them as added children (Hobb's, the tithe
             // barn's, Tob's), with these poses.
@@ -220,8 +225,8 @@ namespace Game.Editor.World
             if (approach != null)
             {
                 // Written outright, not reverted: the tithe-barn beds are not linked to the prefab.
-                approach.localPosition = spot.OnPlusXWall ? ApproachOnMinusZ : ApproachOnPlusZ;
-                approach.localRotation = Quaternion.Euler(0f, spot.OnPlusXWall ? APPROACH_YAW - 180f : APPROACH_YAW, 0f);
+                approach.localPosition = approachOnPlusZ ? ApproachOnPlusZ : ApproachOnMinusZ;
+                approach.localRotation = Quaternion.Euler(0f, approachOnPlusZ ? APPROACH_YAW : APPROACH_YAW - 180f, 0f);
             }
             else GameLog.Warn(TAG, $"{bed.name} has no NPC approach point: its owner cannot reach it.");
             return component;
@@ -231,7 +236,7 @@ namespace Game.Editor.World
         private static T Ensure<T>(GameObject target) where T : Component =>
             target.TryGetComponent(out T existing) ? existing : target.AddComponent<T>();
 
-        private static void SetOwner(GameObject target, NPCEntity owner)
+        internal static void SetOwner(GameObject target, NPCEntity owner)
         {
             var ownership = Ensure<Ownership>(target);
             var so = new SerializedObject(ownership);

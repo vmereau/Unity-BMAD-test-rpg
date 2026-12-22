@@ -312,9 +312,9 @@ namespace Game.Editor.World
                     Directory.CreateDirectory(folder);
                     AssetDatabase.Refresh();
                 }
-                Dictionary<string, Pose> edits = HandEdits();
+                Dictionary<string, Pose> edits = HandEdits($"{PARENT}/{ROOT}");
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PREFAB_PATH, out bool saved);
-                if (saved) Restore(edits);
+                if (saved) Restore(edits, $"{PARENT}/{ROOT}");
                 if (saved) GameLog.Info(TAG, $"Saved {PREFAB_PATH} ({((JArray)parts["pieces"]).Count} pieces, {parts.Value<int?>("total")} triangles)");
                 else GameLog.Error(TAG, $"Could not save {PREFAB_PATH}");
                 return saved ? prefab : null;
@@ -326,7 +326,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>Where a part of the scene instance was put by hand, in its parent's frame.</summary>
-        private struct Pose
+        internal struct Pose
         {
             public Vector3 Position, Scale;
             public Quaternion Rotation;
@@ -334,13 +334,13 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// The parts of the scene instance that differ from the prefab, by path. Saving the prefab again can drop such
+        /// The parts of the scene instance at <paramref name="root"/> that differ from the prefab, by path. Saving the prefab again can drop such
         /// overrides without a word: Unity renumbers objects that share a name, and every piece has a "Props".
         /// </summary>
-        private static Dictionary<string, Pose> HandEdits()
+        internal static Dictionary<string, Pose> HandEdits(string root)
         {
             var edits = new Dictionary<string, Pose>();
-            GameObject instance = GameObject.Find($"{PARENT}/{ROOT}");
+            GameObject instance = GameObject.Find(root);
             Transform pieces = instance == null ? null : instance.transform.Find(PIECES);
             if (pieces == null) return edits;
             foreach (Transform part in pieces.GetComponentsInChildren<Transform>(true))
@@ -357,10 +357,10 @@ namespace Game.Editor.World
             return edits;
         }
 
-        private static void Restore(Dictionary<string, Pose> edits)
+        internal static void Restore(Dictionary<string, Pose> edits, string root)
         {
             if (edits.Count == 0) return;
-            Transform pieces = GameObject.Find($"{PARENT}/{ROOT}").transform.Find(PIECES);
+            Transform pieces = GameObject.Find(root).transform.Find(PIECES);
             foreach (KeyValuePair<string, Pose> edit in edits)
             {
                 Transform part = pieces.Find(edit.Key);

@@ -449,7 +449,7 @@ namespace Game.Editor.World
         /// The climbable ladder of a piece: the <see cref="Ladder"/>, a solid slab where the rungs are (it stops a walker and
         /// the interaction ray) and a trigger between the stringers above the deck, so it is found from up there too.
         /// </summary>
-        private static void BuildLadder(Transform piece, JObject entry, LadderConfigSO config, GameEventSO_LadderRequest request)
+        internal static void BuildLadder(Transform piece, JObject entry, LadderConfigSO config, GameEventSO_LadderRequest request)
         {
             var root = new GameObject((string)entry["name"] + " (climb)") { layer = INTERACTABLE_LAYER };
             root.transform.SetParent(piece, false);
@@ -472,7 +472,7 @@ namespace Game.Editor.World
             ladder.FindProperty("_onLadderRequested").objectReferenceValue = request;
             ladder.ApplyModifiedPropertiesWithoutUndo();
 
-            Transform mesh = piece.Find(LADDER_MESH);
+            Transform mesh = piece.Find((string)entry["mesh"] ?? LADDER_MESH);   // a piece with several ladders names each one's mesh
             if (mesh == null || !mesh.TryGetComponent(out MeshRenderer renderer)) return;
             var highlight = new SerializedObject(root.AddComponent<InteractionHighlight>());
             SerializedProperty targets = highlight.FindProperty("_targets");

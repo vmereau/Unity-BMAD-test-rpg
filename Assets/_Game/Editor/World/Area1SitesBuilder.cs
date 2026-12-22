@@ -621,11 +621,20 @@ namespace Game.Editor.World
             Area1CampInterior.BuildLatrine(Area1BlockoutBuilder.Position(features[LATRINE_FEATURE]), terrain, timber, stone, NewRoot(root.transform, LATRINE));
             Transform timberworks = NewRoot(root.transform, TIMBER_YARD);
             Area1Timberworks.BuildReceivingYard(Area1BlockoutBuilder.Position(features[TIMBER_YARD_FEATURE]), terrain, timber, timberworks);
-            Area1Timberworks.BuildForge(Area1BlockoutBuilder.Position(features[FORGE_FEATURE]), terrain, timber, stone, timberworks);
+            // The forge and the Company store are one generated range (ForgeStoreBuilder), a child of this root so the sheds'
+            // paths stay as they were. Without the prefab, or with a layout that moved either, the two graybox houses.
+            Vector2 forgeAt = Area1BlockoutBuilder.Position(features[FORGE_FEATURE]), storeAt = Area1BlockoutBuilder.Position(features[COMPANY_STORE_FEATURE]);
+            bool forgeSeated = ForgeStoreBuilder.CanSeat(forgeAt, storeAt, out ForgeStoreBuilder.Facts forgeFacts, out string forgeProblem);
+            if (forgeSeated) ForgeStoreBuilder.Instantiate(timberworks, forgeFacts);
+            else
+            {
+                GameLog.Error(TAG, $"{forgeProblem}: built the graybox forge and Company store instead.");
+                Area1Timberworks.BuildForge(forgeAt, terrain, timber, stone, timberworks);
+                Area1Timberworks.BuildCompanyStore(storeAt, terrain, timber, stone, timberworks);
+            }
             Area1Timberworks.BuildSeasoningShed(Area1BlockoutBuilder.Position(features[SEASONING_SHED_FEATURE]), terrain, timber, timberworks);
             Area1Timberworks.BuildCarpentersShop(Area1BlockoutBuilder.Position(features[CARPENTERS_SHOP_FEATURE]), terrain, timber, timberworks);
             Area1Timberworks.BuildCharcoalClamp(Area1BlockoutBuilder.Position(features[CHARCOAL_CLAMP_FEATURE]), terrain, timber, stone, timberworks);
-            Area1Timberworks.BuildCompanyStore(Area1BlockoutBuilder.Position(features[COMPANY_STORE_FEATURE]), terrain, timber, stone, timberworks);
             Transform garrison = NewRoot(root.transform, GARRISON);
             Area1Garrison.BuildBarracks(Plot(features[GARRISON_BARRACKS_FEATURE]), terrain, timber, stone, garrison);
             Area1Garrison.BuildStaffHouse(Plot(features[STAFF_HOUSE_FEATURE]), terrain, timber, stone, garrison);
@@ -724,6 +733,7 @@ namespace Game.Editor.World
             if (postSeated) GuardPostBuilder.Seat(root.transform.Find(GUARD_POST), postFacts);
             if (fisherySeated) FisheryBuilder.Seat(root.transform.Find(STAGING_YARD), fisheryFacts);
             if (yardSeated) StoneworksBuilder.Seat(root.transform.Find(WORKSHOP_YARD), yardFacts);
+            if (forgeSeated) ForgeStoreBuilder.Seat(root.transform.Find(TIMBER_YARD + "/" + ForgeStoreBuilder.ROOT), forgeFacts);
             if (fortSeated) FortWallsBuilder.Seat(root.transform.Find(FORT), fortFacts);
             if (fortGateSeated) CampGatesBuilder.Seat(root.transform.Find(RAMP_GATE), fortGateFacts);
             if (fieldsGateSeated) CampGatesBuilder.Seat(root.transform.Find(RAMP_GATE + "/" + FIELDS_GATE), fieldsGateFacts);

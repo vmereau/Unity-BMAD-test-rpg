@@ -273,10 +273,14 @@ and `charcoal-clamp` features of `layout.json`. Reference: `Art/Artworks/Startin
   the clamp and its charcoal feeds the forge.
 - `path-timberworks` is paint only, so moving it needs a terrain run. It leaves the wood road at x −30 and joins the fort
   road at z −10.5.
-- The forge shell is tool-owned, but Edric, `SmithingStation_Anvil`, `SM_Chimney_Segment`, `SM_WoodBench_01a` (all under `Camp/Forge`, Edric under `NPCs/Company`)
-  and `Spot_Blacksmith_Night` are hand-owned scene objects, so moving `forge` leaves them behind. Edric's day spot is his
-  spawn position, because his day routine block has no spot. Keep the 1.4 m door at the room's west wall clear of props.
-- The store is built on the shared house shell, and the Storekeeper still stands outside it by his table.
+- The forge and the Company store are one generated range, `TimberYard/ForgeStore` (forge, cart passage with a loft over
+  it, store, round a court with an ox stall), in movable pieces: `Prefabs/World/ForgeStore/CLAUDE.md`, look
+  `FORGE_STORE_CONCEPTS.md`. The passage joins the wood road to the court; a ladder in it leads through the loft down
+  into the store's back room.
+- Edric, the Storekeeper, their beds and night spots, `SmithingStation_Anvil`, both chests, the scales and the areas
+  `RA_EdricRoom`, `RA_StoreBackRoom` (back room and loft) and `RA_CompanyShop` (21–06) are hand-owned: after moving
+  `Range` or `AnvilStump`, run `Tools/World/Place Forge And Store`. Both men's day spot is their spawn position.
+- Ground: zone `forge-court`, lines and spots `forge-*` of `camp-ground.json`.
 
 ---
 
@@ -740,7 +744,7 @@ a thin table; a dropped copy of the prefab still falls). An `Ownership` makes ta
 | `Garrison` | Four goods on the barracks `Table` (owned by four guards); `GuardFootlocker_QuarryRoad` at `GuardBed_QuarryRoad`'s foot (12 gold, tin mug, candles, bone dice) — that bed's `NpcApproach` moved to local x −2.2, past the footlocker, as on `GateGuardBed` |
 | `WarehouseTallyRoom` | Osgar's goblet (tally stool) and inkpot (strongbox lid) |
 | `Canteen` | Jug and mug on the kitchen work table, owned by the Cook |
-| `CompanyStore` | Brass scales on the Storekeeper's table (`Decor/SM_tableA_a1`), owned by him |
+| `CompanyStore` | Brass scales on the store's counter (moved there by `Place Forge And Store`), owned by the Storekeeper |
 | `GangHouse` | Goblet, jug, mug on the lodge table (owned by Brann); an empty bottle by `KetchBed` (owned by Ketch) |
 | `Lying` | Unowned: Shelves fire, Warren court fire and den table, east court, mess tables, tent-camp fire, quarry floor by `QuarryWorker_Spot` |
 

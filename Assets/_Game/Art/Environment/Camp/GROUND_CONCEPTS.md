@@ -81,6 +81,9 @@ routes and an ash ring; the clutter caps rose by 11 pieces (to 1,087) and the de
 stony spots, 111 clutter pieces (stones, pebbles, rubble, chips, bark) and 14 decals; the clutter caps rose to 1,196
 (total cap 1,200) and the decal cap from 248 to 262. See `GATES_CONCEPTS.md` → *As built*.
 
+**Forge court (2026-12-22):** zone `forge-court`, four worn lines, nine spots and 17 decals, no clutter; the decal cap rose
+from 262 to 279. See `FORGE_STORE_CONCEPTS.md` → *As built*.
+
 ---
 
 ## The place

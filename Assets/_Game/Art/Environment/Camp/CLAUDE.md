@@ -42,7 +42,8 @@
 > (arrival towers, compound, fort, fields, quarry toll gate, wood gate; captures, prompts, build brief, as built):
 > `GATES_CONCEPTS.md`; their model and prefab pipeline: `Prefabs/World/CampGates/CLAUDE.md`.
 > Edric's forge and the Company store round one court (workshop, store, two private rooms, loft over a cart passage;
-> captures, prompts, build brief; not built yet): `FORGE_STORE_CONCEPTS.md`.
+> captures, prompts, build brief, as built): `FORGE_STORE_CONCEPTS.md`; its model and prefab pipeline:
+> `Prefabs/World/ForgeStore/CLAUDE.md`.
 
 ---
 

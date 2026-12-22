@@ -2,7 +2,7 @@
 title: 'Area 1 forge and Company store: concept pack, then the shared court as movable pieces'
 type: 'feature'
 created: '2026-12-21'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'a67da46c'
 context:
   - '{project-root}/.claude/commands/world/build-site.md'
@@ -71,14 +71,14 @@ context:
 - [x] **Pause 1** -- artworks judged; pipeline, pieces and ground plan agreed
 
 **Execution (phase 2, build):**
-- [ ] `Assets/_Game/Art/Environment/Camp/models/forge store/Source~/build_forge_store.py` -- FBX, parts file, `.blend`; every element inside a piece
-- [ ] `Assets/_Game/Editor/World/ForgeStoreBuilder.cs`, `Area1SitesBuilder.cs` -- prefab from the parts file, seated by Sites, graybox fallback; place command for NPCs, beds, chests, station, ladders and restricted areas
-- [ ] `Assets/Tests/EditMode/ForgeStorePrefabTests.cs` -- doorways, walk surfaces, clear lanes, lights, restricted boxes inside their rooms, every piece's pose, malformed parts file
-- [ ] `Assets/_Game/Scenes/StartingTown.unity` -- Sites run, place command, rebake, save
-- [ ] `docs/World/Areas/area-001/camp-ground.json`, `CampDecalRules.cs` -- the plot's ground data and the cap; capture, paint, scatter, decals; their tests
-- [ ] `Assets/_Game/Art/Artworks/Starting area/Camp/Forge and store/built/` -- every view by day, J7 at 23:00 in Play, a top-down
-- [ ] **Pause 2** -- built captures beside the artworks, then the play test
-- [ ] Docs -- *As built*, `Prefabs/World/ForgeStore/CLAUDE.md`, `Editor/World/CLAUDE.md`, `STARTING_TOWN.md`, both NPC sheets, NPC routine cast, `GROUND_CONCEPTS.md`, root index, `deferred-work.md`
+- [x] `Assets/_Game/Art/Environment/Camp/models/forge store/Source~/build_forge_store.py` -- FBX, parts file, `.blend`; every element inside a piece
+- [x] `Assets/_Game/Editor/World/ForgeStoreBuilder.cs`, `Area1SitesBuilder.cs` -- prefab from the parts file, seated by Sites, graybox fallback; place command for NPCs, beds, chests, station, ladders and restricted areas
+- [x] `Assets/Tests/EditMode/ForgeStorePrefabTests.cs` -- doorways, walk surfaces, clear lanes, lights, restricted boxes inside their rooms, every piece's pose, malformed parts file
+- [x] `Assets/_Game/Scenes/StartingTown.unity` -- Sites run, place command, rebake, save
+- [x] `docs/World/Areas/area-001/camp-ground.json`, `CampDecalRules.cs` -- the plot's ground data and the cap; capture, paint, scatter, decals; their tests
+- [x] `Assets/_Game/Art/Artworks/Starting area/Camp/Forge and store/built/` -- every view by day, J7 at 23:00 in Play, a top-down
+- [x] **Pause 2** -- built captures beside the artworks, then the play test
+- [x] Docs -- *As built*, `Prefabs/World/ForgeStore/CLAUDE.md`, `Editor/World/CLAUDE.md`, `STARTING_TOWN.md`, both NPC sheets, NPC routine cast, `GROUND_CONCEPTS.md`, root index, `deferred-work.md`
 
 **Acceptance Criteria:**
 - Given the built site, when an agent paths from the inner gate to the anvil, the counter and both beds, and from the wood road through the passage to the lane, then every path is complete.
@@ -89,6 +89,9 @@ context:
 
 - **2026-12-21, phase 1.** Seven captures J1–J7 from temporary massing shapes; the scene was reloaded unsaved (scene and terrain checksums unchanged). J7 is lit by day; its prompt turns it to night. The template gains a line against leftover placeholder colours, which the Stoneworks artworks kept.
 - **2026-12-21, artworks.** Generated in the user's Tripo Studio account through Chrome (Nano Banana Pro, 16:9), J1 accepted by the user as the look, J2–J7 with J1 as second image; seven images, no retry, 0 credits. Verdicts, answers and the build proposal are in `FORGE_STORE_CONCEPTS.md`; the user agreed the build plan the same day ("Yes, build it").
+- **2026-12-22, phase 2 build.** Range of 12 pieces, 59,627 triangles. The scene was seated without a full Sites run (only `TimberYard/Forge` and `CompanyStore` replaced), so an unsaved hand edit elsewhere (`FieldsGate/Pieces/Hurdle`) survived. The counter is 0.4 m shorter than drawn: the way behind it was too narrow for the NavMesh. Loft floor 0.2 m higher and both ladders upright, for the climb system. Ground: zone `forge-court`, 4 worn lines, 7 spots (2 more than the brief, round the ox stall and mid-court), 17 decals (278 in all, cap 279), no clutter and no ash patch. Embers and candles have their own light values. In Play: both men walk to bed at 21:00, five lights at 23:00 and none at 12:00, the shop restricted at 23:00 only, Edric warns a trespasser, passage to loft to back room climbs through (climb driven by code, the key press needs the focused window).
+
+- **2026-12-22, Pause 2 and review.** The user asked for the hearth to burn by day: `ClockHearth` (new, `ClockHearthTests`) burns 06-21 and is banked to embers at night. This replaces "all off by day" and `ClockNightLight` for the hearth only; the other four lights are as agreed. The instance is 65,971 triangles with the two lanterns' kit meshes (model 59,627): told to the user at the pause. Review (blind hunter, edge-case hunter, acceptance auditor), patched: a strip of the loft's roof and all the plank gables had no collider (a man on a roof got into the loft or the shop), and the back wall's stuck out of the roof (an unseen wall): `gable()` in the script, `TheRoofs_HaveNoHole`; the loft opening was in no restricted box; Place refuses a switched-off range, a turned root, a bed without `Bed`, a prefab older than its parts file; Build refuses a missing light and keeps hand-moved pieces; Reset touches only the areas; old props are removed only where they stood; wider tests (boxes, roofs, lanes, public places). Two trial Sites runs, unsaved, gave the scene's poses. Left as is: the passage is 2.4 m clear in a straight line (2.6 m beside the ladder); the black cinder apron out to the iron rack is not built. Files beyond the tasks: `CampGatesBuilder`, `HomeYardOwners`, `FightPitBuilder` (helpers shared), `FACT_OBJECTS.md`.
 
 ## Verification
 

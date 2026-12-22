@@ -152,3 +152,9 @@ Fades a `Light` and its additive glow quads with `1 - DayNightMath.Daylight`, po
 scenes can't reference Core), so skips and loads follow on the next frame. Off without a clock (logs once), and picks
 one up later. Hours come from `DayNightConfigSO`. Uses a `MaterialPropertyBlock`; the glow's quads stay
 `enabled = false` in the scene, so render-mesh bakes skip them. Pure `NightLevel` (`ClockNightLightTests`).
+
+## ClockHearth
+
+A hearth someone works at (Edric's, 6 to 21): a fire during its hours, banked to dim red embers outside them, both with
+their own colour, intensity and glow on the coals. Polls `GameClock.Active` like `ClockNightLight` and stays out without a
+clock. Start before end, same day (a night shift needs a wrap it doesn't have). Pure `WorkLevel` (`ClockHearthTests`).
