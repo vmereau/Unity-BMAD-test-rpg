@@ -37,6 +37,7 @@ namespace Game.Editor.Characters
         private const int CLOSE_FROM = 12;     // the loop's end is eased onto its start from this frame
         private const int APPROACH_LOOPS = 3;  // the first is the plain loop, for the crossfade between the two states
         private const int LEAD_LOOPS = 1;      // baked before a clip's first frame, so its limbs in mid-move know where from
+        private const int RIGHT_STANDS = 42, LEFT_STANDS = 48; // frames into the step where each foot is down on the deck
         private const int STEP_BLEND = 10;     // frames from the loop's last pose into the step's own
         private const int APPROACH_FRAMES = APPROACH_LOOPS * LOOP_FRAMES, STEP_FRAMES = TOP_LAST - TOP_FIRST;
         private const int STEP_START = (LEAD_LOOPS + APPROACH_LOOPS) * LOOP_FRAMES;
@@ -141,7 +142,7 @@ namespace Game.Editor.Characters
                     holds.Add(new ClimbContactBaker.Hold(limb, from, to, height + LadderRules.RUNG_TOP, ClimbContactBaker.Grip.Rung));
                 Hand(ClimbContactBaker.Limb.LeftHand, f - 1, f + 12, y + 6f * RUNG);
                 Hand(ClimbContactBaker.Limb.RightHand, f - 9, f + 1, y + 5f * RUNG);
-                Foot(ClimbContactBaker.Limb.LeftFoot, f - 5, f + 6, y);
+                Foot(ClimbContactBaker.Limb.LeftFoot, f - 5, f + 4, y); // the leg is straight from there on: it pushes off
                 Foot(ClimbContactBaker.Limb.RightFoot, f + 6, f + 17, y + RUNG);
             }
             return holds;
@@ -160,12 +161,15 @@ namespace Game.Editor.Characters
             void Add(ClimbContactBaker.Limb limb, int from, int to, float height, ClimbContactBaker.Grip grip) =>
                 holds.Add(new ClimbContactBaker.Hold(limb, from, to, height, grip));
             Add(ClimbContactBaker.Limb.LeftHand, s - 1, s + 20, rung + 6f * RUNG, ClimbContactBaker.Grip.Pole);
-            Add(ClimbContactBaker.Limb.RightHand, s - 9, s + 24, rung + 5f * RUNG, ClimbContactBaker.Grip.Pole);
+            Add(ClimbContactBaker.Limb.RightHand, s - 9, s + 20, rung + 5f * RUNG, ClimbContactBaker.Grip.Pole);
             Add(ClimbContactBaker.Limb.LeftFoot, s - 5, s + 1, rung + LadderRules.RUNG_TOP, ClimbContactBaker.Grip.Rung);
             Add(ClimbContactBaker.Limb.RightFoot, s - 1, s + 15, rung + LadderRules.RUNG_TOP, ClimbContactBaker.Grip.Rung);
-            Add(ClimbContactBaker.Limb.LeftFoot, s + 18, s + 32, deck, ClimbContactBaker.Grip.Deck);
-            foreach (ClimbContactBaker.Limb limb in new[] { ClimbContactBaker.Limb.LeftHand, ClimbContactBaker.Limb.RightHand, ClimbContactBaker.Limb.LeftFoot, ClimbContactBaker.Limb.RightFoot })
-                Add(limb, s + 38, s + STEP_FRAMES, 0f, ClimbContactBaker.Grip.Free);
+            Add(ClimbContactBaker.Limb.LeftFoot, s + 18, s + 27, deck, ClimbContactBaker.Grip.Deck);
+            foreach (ClimbContactBaker.Limb hand in new[] { ClimbContactBaker.Limb.LeftHand, ClimbContactBaker.Limb.RightHand })
+                Add(hand, s + 38, s + STEP_FRAMES, 0f, ClimbContactBaker.Grip.Free);
+            // Standing: the source's own stand floats a few centimetres over the floor.
+            Add(ClimbContactBaker.Limb.RightFoot, s + RIGHT_STANDS, s + STEP_FRAMES, deck, ClimbContactBaker.Grip.Deck);
+            Add(ClimbContactBaker.Limb.LeftFoot, s + LEFT_STANDS, s + STEP_FRAMES, deck, ClimbContactBaker.Grip.Deck);
             return holds;
         }
 

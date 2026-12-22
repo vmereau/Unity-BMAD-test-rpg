@@ -35,3 +35,5 @@ MonoBehaviour:
   bodyDistance: 0.42
   topStepRise: 0.66
   topStepForward: 1.25
+  approachHeight: 1.47
+  approachShare: 0.57983196

@@ -133,7 +133,7 @@ Symmetric on both sides: bridge + driver.
   relax. **`CutTurn()` also drops the activity blend** (`DropActivityBlend`): the same AnyState-vs-code-CrossFade rule as
   the turn clips. A held tool asks for its grip each frame with `HandPoseDriver.RequestHeldToolGrip(pose)` (right hand,
   lapses after one frame, ignored with a weapon in hand or Base down).
-- **Climbing (spec-climbable-ladders-arrival-towers).** `PlayClimb(LadderPose)` every frame of a climb, then `StopClimb`:
+- **Climbing (spec-climbable-ladders-arrival-towers).** `PlayClimb(LadderPose)` every frame of a climb (which of the two clips, both clip times: `LadderRules`), then `StopClimb`:
   `cut` true when a reaction's trigger follows, the same AnyState-vs-code-CrossFade rule as `CutTurn`. Monsters: base no-op.
   States: `Controllers/CLAUDE.md` → Climb states.
 - **Hand poses: one driver for the Player and NPCs** (spec-hand-pose-layer). `HandPoseDriver` (on `Player` and `NPC_base

@@ -68,7 +68,8 @@ namespace Game.Editor.Characters
                 Chain(Limb.RightHand, HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand);
                 Chain(Limb.LeftFoot, HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot);
                 Chain(Limb.RightFoot, HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot);
-                _handler = new HumanPoseHandler(_animator.avatar, _animator.transform);
+                // On the skeleton's own parent: given the player's root, one level up, the handler finds no bone and says nothing.
+                _handler = new HumanPoseHandler(_animator.avatar, _animator.GetBoneTransform(HumanBodyBones.Hips).parent);
 
                 // The soles, from a standing pose: what lies on the floor under the ankle and under the toes.
                 SampleClip(ClimbClipBuilder.LoadClip(STAND), 0f, true);

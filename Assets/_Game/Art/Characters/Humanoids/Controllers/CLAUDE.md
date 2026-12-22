@@ -147,6 +147,15 @@ at any speed. No entry transition (`HumanoidAnimationBridge.PlayClimb` crossfade
 builder takes the travel out of the clips with the same curve the code moves the body by (`LadderRules.TopStep`): change
 one and rebuild, never edit the clips.
 
+**Hands and feet are baked onto the rungs** (`ClimbContactBaker`, spec-ladder-climb-contacts): each palm or sole is pinned to its rung for a
+list of holds (`LoopHolds`, `TopHolds`), eased in between, solved on the player's rig and written back as muscles. No runtime IK.
+- `Climb_Top` holds the **last three loops and the step** (0.49 m each): the hands go from the rungs to the stringers above the deck. The
+  code changes over to it `approachHeight` below the top, on the same pose.
+- `ClimbClipBuilder.Measure(report)` gives the distance of every hold; `LadderClipTests` keeps it under 2 cm. A hold that reads far off at
+  its **end** lasts longer than the limb can reach: shorten it.
+- `HumanPoseHandler` wants the **skeleton's parent** (`Character`), not the player's root: given the root it reads a T-pose, writes nothing and
+  raises no error.
+
 ### Sneak states (Base Layer)
 
 `LockOn Locomotion` → `Stand To Sneak` → `Sneak Locomotion` (2D freeform blend tree on VelocityX/Z:
