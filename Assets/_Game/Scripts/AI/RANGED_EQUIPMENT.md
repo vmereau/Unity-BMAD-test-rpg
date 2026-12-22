@@ -70,8 +70,8 @@
   NPC circling with a bow it couldn't swing. Waking with the dropped weapon looted → another carried weapon (melee first, else
   the bow), else fists. Leaving combat keeps the current weapon.
 - **Mode:** armed (weapon equipped with a `WeaponHitbox` under its visual → registered as `Weapon`, weapon animator override)
-  unless the current fight asked for fists — `EntityBrain.StartBrawl(target, useFists: true)` (only the arrival sequence's
-  Warden → Tam beating today) — or there is no weapon: `Unarmed` + `UnarmedLeft` + the default controller. **Weapon and
+  unless the current fight asked for fists — `EntityBrain.StartBrawl(target, useFists: true)` (the arrival sequence's
+  Warden → Tam beating, the arena, a `DialogueBrawl`) — or there is no weapon: `Unarmed` + `UnarmedLeft` + the default controller. **Weapon and
   fists are never registered together** (sword clips fire `HitboxEnable` with an empty id = every hitbox). The fists request ends with the fight
   (`SetCombatState(false)`). Every fight is armed by default, brawls included.
 - **Controller swaps** (`EquipmentVisuals.ForceDefaultController` / `Refresh`) reset every animator parameter and state:

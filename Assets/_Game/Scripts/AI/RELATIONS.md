@@ -91,8 +91,8 @@
   its grace) with a live, conscious `_currentTarget` (**whoever started the fight** — a trespass brawl counts) and is
   defended. A defender without a faction still defends its aid group (brawl only). First scan staggered in `OnEnable`. Range measured to the **opponent**:
   `min(memberDefendRange, 0.9 × DisengageRange)`.
-- **Skips:** a **solo brawl** (`StartBrawl(target, useFists, solo: true)`, scripted beats only — today the Warden's
-  beating of Tam) while its target is still the brain's `_currentTarget` (`IsSoloFight`, `EntityBrainSoloFightTests`;
+- **Skips:** a **solo brawl** (`StartBrawl(target, useFists, solo: true)`, scripted beats only — the Warden's
+  beating of Tam, the arena, a `DialogueBrawl`) while its target is still the brain's `_currentTarget` (`IsSoloFight`, `EntityBrainSoloFightTests`;
   a retarget reopens it, cleared when the fight ends, runtime only); an opponent the defender also defends; the player
   when the defender is the player's personal friend (`IsFriendlyByOverride`: it stays out of a fight between its colleague
   and the player — the player is never on the defended side, that's the friendly assist's job); opponents neither faction-hostile nor a

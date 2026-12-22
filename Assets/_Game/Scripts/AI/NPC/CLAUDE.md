@@ -15,6 +15,7 @@
 | `NPCMemoryComponent`, `NPCDialogueGraphComponent` | An NPC's active memory set; resolve available dialogue start nodes / choices. |
 | `NpcTalkOpener` | Data for `NPCPresence._talkOpeners` — see **NPCPresence** below. |
 | `TollGate`, `TollGateRules` | Exit toll — see **Toll gates** below. `TollGateRules` is pure (`TollGateRulesTests`). Racket data: `Game.NPC.TollRacketSO` (`ScriptableObjects/Entities/NPC/`). |
+| `DialogueBrawl` | A dialogue choice that starts a fight with this NPC — see **Dialogue brawls** below. `Accepts` / `NextStep` are pure (`DialogueBrawlTests`). |
 | `NpcRoutine`, `NpcRoutineBlock` | Daily routine (Stand / Patrol / Sleep blocks — owns all patrol routes). `NpcRoutineSchedule` (`FindBlock`, `FindAllDayBlock`, `NearestIndex`) is pure (`NpcRoutineScheduleTests`). |
 | `NpcSleepRules` | Pure sleep rules (`ShouldLieDown`, `IsQuiet`) — see **NPC sleep**. `NpcSleepRulesTests`. |
 | `NpcTorchRules` | Pure night-torch rule `WantsTorch(flag, hour, sunrise, sunset, asleep)` — see **NPC routines**. `NpcNightTorchTests`. |
@@ -214,6 +215,22 @@
   timeout, target lost, disable) until the caller calls `ClearIntercept()`; `EndIntercept()` returns to the routine. Intercepting
   is in `HandleHealthChanged`'s reactive list, ignores thefts, stores routine requests, gives no sneak-attack bonus.
 - Forced toll topics are not reachable from a memory, so Quest Explorer may list them as unattributed (expected).
+
+---
+
+## Dialogue brawls (DialogueBrawl → EntityBrain)
+
+- `DialogueBrawl` (on the NPC, next to `EntityBrain`): `_signal` picked in **his own** conversation → once the dialogue has closed,
+  `StartBrawl(player, _useFists, _solo)`. Both flags default on: a fist fight, one against one, no crowd. Use it for a "you deserve
+  a beating" answer instead of writing another signal listener; `TollGate`, `ArenaMatch` and the theft return keep their own, since
+  each does more at that moment.
+- Setup: the choice carries the signal and `closesDialogue`, with **no `nextNode`** (after a reply line the player is back on the
+  topic list, and the fight waits until he leaves); the component gets `OnDialogueSignal`. The NPC needs a melee attacker and
+  `DetectionRange` > 0 (error at load). The choice must not make him hostile (faction acts run first): the fight would be lethal.
+- It starts the fight and nothing more: knockout, looting and save in combat are the ordinary ones. A quest reads the **choice's
+  facts**, set on the pick, so it holds whatever the fight does. Combat already on when the dialogue closes is left as it is (warned).
+- One component = one signal; several NPCs may share a signal (matched by `DialogueStage.Speaker`, not by name). Not on
+  a toll or arena topic: `TollGate` / `ArenaMatch` start those fights themselves.
 
 ---
 
