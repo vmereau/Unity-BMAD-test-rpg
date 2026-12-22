@@ -318,7 +318,8 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
 - `runaways-hollow` (110.5, −68), `gibbet-and-road-dressing` (gibbet (75, −20), broken cart (125, −41)).
 - `wolf-meadow` (built 2026-12-22, `spec-area-1-wolf-meadow`, `Art/Environment/Wilds/WOLF_MEADOW_CONCEPTS.md` → As
   built): the straw bowl round (63, −126), the old beech L11, the den at (87, −132), the drag trail from the farm, the
-  hilltop overlook O10, and the first patch of designed forest (x 45..115, z −160..−95). Left: the dead calf, sounds,
+  hilltop overlook O10, and the first patch of designed forest (x 45..115, z −160..−95). The dead calf on
+  the den's shelf followed the same day. Left: sounds,
   the same forest over the rest of the valley (own spec).
 - `lake-shore` (built 2026-12-10, `spec-area-1-wilds-lake-shore`, `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md` →
   As built): the stream's inlet, the fishing cove on a gravel shelf at (109.6, 11.4), the stele point (headland to

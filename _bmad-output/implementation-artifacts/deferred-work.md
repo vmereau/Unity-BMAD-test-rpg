@@ -3018,7 +3018,6 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## Wolf meadow (spec-area-1-wolf-meadow, 2026-12-22)
 
-- **Dead calf** on the den's shelf: a Tripo model, 3,000 triangles at most; waits for the user's OK on the cost.
 - **The fort from the hilltop** (103, -138): valley beeches at 60-77 m, outside the patch, hide it. For the valley forest spec.
 - **`MAX_TREES` (8,000)** thins the whole valley at random once reached; 4,548 trees today. Check it before the forest look
   goes over the valley.

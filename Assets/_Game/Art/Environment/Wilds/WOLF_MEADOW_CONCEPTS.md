@@ -173,7 +173,7 @@ memory to these numbers; nothing of it was saved.
 | Shelf | (80..88, −124..−130), y 4–5 | Natural; bare earth 5.5 m round (83.5, −129); no tree within 6.5 m |
 | Den | Mouth at (85, −131.5), facing west | Floor at y 5.0: cut 0.8 m at the mouth, more behind; hole 3.4 m wide, about 1.6 m high; slab top y ≈ 8.7; about 7 × 7 m with its boulders |
 | Wolves | (81.8, −126.6) and (83.4, −130.6) | Moved from (72, −127) and (78, −122) |
-| Calf, bones | (84.6, −127.8); bones within 3 m | No loot |
+| Calf, bones | Calf built at (83.25, −128.35): (84.6, −127.8), first planned, is inside the left boulder; bone groups 2.2 to 4.7 m from it | No loot |
 | Fence break | (43, −126) in the barley field's east fence | One 3 m panel (`Farm` … `Wattle_010` of that field) |
 | Drag mark | (42, −126), (50, −125), (57, −127.5), (66, −130.5), (74, −129.5), (81, −128.5), (86, −131) | About 1 m wide; steepest between x 68 and 78, about 16° |
 | Pack / body | (56.5, −126.3) / (66.5, −131.2) | The old body and pack keep their role, moved here |
@@ -251,7 +251,7 @@ parts file, Sites places the pieces under `Wilds/WolfMeadow/Pieces` and fits the
 | Bare late-autumn beech | Pack leaves are fresh green; bare models only as `Dead_M_01/02`, `Dead_XL_01` | Own copy of the atlas and material: most leaves removed, the rest yellow-brown |
 | Dark green firs | Silver fir reads blue, black trunk bands (HDRP material) | Own URP material copy |
 | Fuller straw | `GrassStraw` is thin | Blender clump |
-| Calf | None in the packs | Tripo MCP, cost given first |
+| Calf | None in the packs | Tripo MCP, 40 credits; `build_meadow_calf.py` |
 | Animal bones | Human ones only | Blender |
 
 **Budget:** `SM_EuropeanBeech_XL_02` alone is 38,400 triangles at its first detail level; the other pieces share about 20,000.
@@ -265,14 +265,17 @@ parts file, Sites places the pieces under `Wilds/WolfMeadow/Pieces` and fits the
 Accepted by the user on 2026-12-22. Captures: `Artworks/Starting area/Wolf meadow/built/` (M1-M6 and `V1`, the view from
 (80, -98), and `H1`, from the hilltop, at 12:00; `N1`, `N2` at 23:00 with a torch), all read back from the Game view in Play. Tools and data:
 `Editor/World/CLAUDE.md` → Wilds → Forest patch, Wolf meadow; site facts: `Scenes/STARTING_TOWN.md`.
-15 pieces; 56,930 triangles at the first detail level (budget 60,000, `SM_EuropeanBeech_XL_02` alone 38,400).
+16 pieces; 59,830 triangles at the first detail level (budget 60,000, `SM_EuropeanBeech_XL_02` alone 38,400).
 145 trees (6 of them dead), stumps, logs (4) and boulders. Undergrowth clumps: 1,827 leaf, 675 moss, 2,006 straw,
 1,054 fern.
 
 Differences from the brief and the artworks:
 
-- **No calf.** It waits for the user's OK on a Tripo generation (≤ 3,000 triangles are left in the budget). Its hair hangs
-  along the mark (`Hair_0..5`) and four bone groups lie on the shelf.
+- **The calf came later** (2026-12-22, `spec-area-1-wolf-meadow-calf`; accepted from `built/` C1-C5, the other captures
+  predate it; it reads from the shelf's edge, not from 10 m by torch): 1.1 m, 2,900 triangles, from a Tripo HD v3.5 model
+  of `refs/Calf reference.png`, its shape baked to a normal map, its coat brought to the trail hair's tone. It lies before
+  the den's left boulder, out of its noon shadow and broadside to the trail, no collider, not in the bake. Its hair hangs along the mark (`Hair_0..5`) and four bone groups
+  lie on the shelf. 170 triangles are left in the budget.
 - **Healing plants and the find are scene objects**, not pieces: each needs its own save id. They stand in small bare gaps
   of the straw (`healing plant 1..4` in `clear`), or the grass hides them. The find is a whittled figure by the cairn.
 - **A fourth sight lane**, (80, -98) → (73, -134), opened after the first build: trees hid the old beech from the road side.

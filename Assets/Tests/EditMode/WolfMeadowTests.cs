@@ -294,12 +294,11 @@ namespace Tests.EditMode
         {
             WolfMeadowParts parts = Parts();
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(WolfMeadowParts.MODEL);
-            var body = AssetDatabase.LoadAssetAtPath<GameObject>(WolfMeadowParts.BODY_MODEL);
             Assert.IsNotNull(model);
-            Assert.IsNotNull(body);
             foreach (KeyValuePair<string, int> t in parts.MeshTriangles)
             {
-                MeshFilter filter = t.Key == WolfMeadowParts.BODY ? body.GetComponentInChildren<MeshFilter>() : model.transform.Find(t.Key)?.GetComponent<MeshFilter>();
+                MeshFilter filter = WolfMeadowParts.OWN_MODELS.TryGetValue(t.Key, out string own)
+                    ? AssetDatabase.LoadAssetAtPath<GameObject>(own)?.GetComponentInChildren<MeshFilter>() : model.transform.Find(t.Key)?.GetComponent<MeshFilter>();
                 Assert.IsNotNull(filter, t.Key);
                 Assert.AreEqual(t.Value, Triangles(filter.sharedMesh), t.Key);
             }
@@ -315,6 +314,75 @@ namespace Tests.EditMode
                 }
             }
             Assert.LessOrEqual(total, BUDGET);
+        }
+
+        [Test]
+        public void Project_Calf_LiesBetweenTheWolves_InNobodysWay()
+        {
+            WolfMeadowParts parts = Parts();
+            WolfMeadowParts.Piece calf = parts.Pieces.Single(p => p.Name == "Calf");
+            Assert.IsEmpty(calf.Props);
+            WolfMeadowParts.MeshRef mesh = calf.Meshes.Single();
+            Assert.AreEqual(WolfMeadowParts.CALF, mesh.Name);
+            Assert.AreEqual("none", mesh.Collider, "nobody is stopped by it");
+            Assert.AreEqual("ignore", mesh.Bake, "nor walks round it");
+            Assert.LessOrEqual(parts.MeshTriangles[mesh.Name], 3000);
+            // MeadowWolves in StartingTown: where the two rest. A wolf lying down reaches 1.2 m, the calf 0.65 m.
+            foreach (Vector2 wolf in new[] { new Vector2(81.8f, -126.6f), new Vector2(83.4f, -130.6f) }) Assert.Greater(Vector2.Distance(calf.At, wolf), 2f, $"{wolf}");
+            Assert.Less(Vector2.Distance(calf.At, new Vector2(82.6f, -128.6f)), 1.5f, "between them, on the shelf");
+            Assert.Greater(Project().TrailDistance(calf.At), 1f, "its middle is off the drag mark");
+            foreach (WolfMeadowParts.Piece bones in parts.Pieces.Where(p => p.Name.StartsWith("Bones_"))) Assert.Greater(Vector2.Distance(calf.At, bones.At), 1.5f, bones.Name);
+            // The den's left boulder reaches 1.3 m from its middle.
+            WolfMeadowParts.Piece den = parts.Pieces.Single(p => p.Name == "Den");
+            Vector3 boulder = den.Props.Single(p => p.Prefab == "SM_bigRockB_a1").At;
+            Assert.Greater(Vector2.Distance(calf.At, den.At + new Vector2(boulder.x, boulder.z)), 1.95f, "not inside the boulder");
+
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(WolfMeadowParts.OWN_MODELS[WolfMeadowParts.CALF]);
+            Assert.IsNotNull(model, WolfMeadowParts.OWN_MODELS[WolfMeadowParts.CALF]);
+            Vector3 size = model.GetComponentInChildren<MeshFilter>().sharedMesh.bounds.size;
+            Assert.That(size.z, Is.InRange(0.9f, 1.3f), "a small calf, muzzle to rump");
+            Assert.Less(size.y, 0.4f, "lying flat");
+        }
+
+        [Test]
+        public void AMissingOwnModel_LeavesOutItsPieceOnly_AMissingSharedModelStopsTheMeadow()
+        {
+            WolfMeadowParts parts = Parts();
+            foreach (KeyValuePair<string, string> own in WolfMeadowParts.OWN_MODELS)
+            {
+                var meshes = new Dictionary<string, (Mesh mesh, Material[] materials)>();
+                var missing = new List<string>();
+                Assert.IsTrue(Area1WolfMeadow.Models(parts, meshes, missing, out string problem, p => p == own.Value ? null : AssetDatabase.LoadAssetAtPath<GameObject>(p)), problem);
+                CollectionAssert.AreEqual(new[] { own.Value }, missing);
+                Assert.IsFalse(meshes.ContainsKey(own.Key));
+                Assert.AreEqual(parts.Pieces.SelectMany(p => p.Meshes).Select(m => m.Name).Distinct().Count() - 1, meshes.Count, "everything else stands");
+            }
+            Assert.IsFalse(Area1WolfMeadow.Models(parts, new Dictionary<string, (Mesh mesh, Material[] materials)>(), new List<string>(), out string shared,
+                p => p == WolfMeadowParts.MODEL ? null : AssetDatabase.LoadAssetAtPath<GameObject>(p)));
+            Assert.AreEqual(WolfMeadowParts.MODEL, shared);
+        }
+
+        [Test]
+        public void AnOwnModelWithoutItsProjectMaterial_LeavesOutItsPieceOnly()
+        {
+            string path = WolfMeadowParts.OWN_MODELS[WolfMeadowParts.CALF];
+            GameObject odd = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Nobody_Knows" };
+            try
+            {
+                odd.GetComponent<MeshRenderer>().sharedMaterial = material;
+                var meshes = new Dictionary<string, (Mesh mesh, Material[] materials)>();
+                var missing = new List<string>();
+                Assert.IsTrue(Area1WolfMeadow.Models(Parts(), meshes, missing, out string problem, p => p == path ? odd : AssetDatabase.LoadAssetAtPath<GameObject>(p)), problem);
+                Assert.IsFalse(meshes.ContainsKey(WolfMeadowParts.CALF));
+                StringAssert.Contains("Nobody_Knows", missing.Single());
+                StringAssert.Contains(path, missing.Single());
+            }
+            finally
+            {
+                Object.DestroyImmediate(odd);
+                Object.DestroyImmediate(material);
+            }
         }
 
         [Test]

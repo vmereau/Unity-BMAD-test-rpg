@@ -2,6 +2,7 @@
  "version": 1,
  "model": "WolfMeadow.fbx",
  "body": "MeadowBody.fbx",
+ "calf": "MeadowCalf.fbx",
  "triangles": {
   "DenRoots": 4888,
   "DenDark": 48,
@@ -15,7 +16,8 @@
   "UnderStraw": 42,
   "UnderLeafLitter": 32,
   "UnderMoss": 32,
-  "Body": 5200
+  "Body": 5200,
+  "Calf": 2900
  },
  "boxes": {
   "Cairn": {
@@ -273,6 +275,21 @@
    "meshes": [
     {
      "name": "LongBones",
+     "bake": "ignore",
+     "collider": "none"
+    }
+   ]
+  },
+  {
+   "name": "Calf",
+   "x": 83.25,
+   "z": -128.35,
+   "yaw": -15.0,
+   "seat": "slope",
+   "y": -0.01,
+   "meshes": [
+    {
+     "name": "Calf",
      "bake": "ignore",
      "collider": "none"
     }

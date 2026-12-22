@@ -19,8 +19,13 @@ namespace Game.Editor.World
         public const string FOLDER = "Assets/_Game/Art/Environment/Wilds/models/wolf meadow/";
         public const string FILE = FOLDER + "WolfMeadow.json";
         public const string MODEL = FOLDER + "WolfMeadow.fbx";
-        public const string BODY_MODEL = FOLDER + "MeadowBody.fbx";
-        public const string BODY = "Body";   // the one mesh that has its own model
+        public const string BODY = "Body", CALF = "Calf";
+
+        /// <summary>The meshes that have a model of their own, one object each. Without it only their piece is left out.</summary>
+        public static readonly IReadOnlyDictionary<string, string> OWN_MODELS = new Dictionary<string, string>
+        {
+            [BODY] = FOLDER + "MeadowBody.fbx", [CALF] = FOLDER + "MeadowCalf.fbx",
+        };
 
         public enum Seat { Ground, Slope, Level }
         public struct MeshRef { public string Name, Bake, Collider; }

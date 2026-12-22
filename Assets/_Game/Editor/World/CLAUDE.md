@@ -200,9 +200,10 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
     after a run, and never restore camp paint by script: the painter then sees uncaptured hand edits and refuses.
 - **Wolf meadow** (same spec). `Area1WolfMeadow` builds `Wilds/WolfMeadow/Pieces` from `WolfMeadow.json`
   (`WolfMeadowParts`), written with `WolfMeadow.fbx` by `Art/Environment/Wilds/models/wolf meadow/Source~/build_wolf_meadow.py`
-  (Blender; the body's own model by `build_meadow_body.py`): the only source of sizes and first poses. Materials are
-  mapped by Blender name in `Area1WolfMeadow.MATERIALS`. File, model or material unusable: one error, the four boxes
-  stand in; a missing pack prefab is named and left out. Budget 60,000 triangles, 38,400 of them the old beech.
+  (Blender; the body and the calf have their own models, `build_meadow_body.py` and `build_meadow_calf.py`): the only source of sizes and first poses. Materials are
+  mapped by Blender name in `Area1WolfMeadow.MATERIALS`. File, shared model or its material unusable: one error, the four
+  boxes stand in; a missing pack prefab or own model (`WolfMeadowParts.OWN_MODELS`) is named and only its piece left out.
+  Budget 60,000 triangles (59,830 used), 38,400 of them the old beech.
   The den stands on the floor the `wood` block cuts: Sites warns when the terrain there is over 0.5 m off. The farm's
   broken fence length is the one nearest the trail's first point (`Area1Farm.Trample`); Sites warns unless exactly one breaks.
   Tests: `Tests/EditMode/WolfMeadowTests`.
