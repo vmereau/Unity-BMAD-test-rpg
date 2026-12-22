@@ -276,7 +276,8 @@ L2-L7: Tripo Studio, Nano Banana Pro, the capture first and L1 second, 0 credits
 
 **Built on 2026-12-22**: 31 movable pieces, 74,244 triangles (cap 75,000). Captures, and the artworks beside the build:
 `Artworks/Starting area/Camp/Garrison/built/`. Pipeline and contract: `Prefabs/World/Garrison/CLAUDE.md`. The user
-judged the look at pause 2 ("Looks right").
+judged the look at pause 2 ("Looks right"). **Later the same day** the alehouse, the grain store, the casks and the bench gave way
+to the tavern (`SHORT_MEASURE_CONCEPTS.md`): 27 pieces and 53,930 triangles are left.
 
 **Differs from the artworks and the brief:**
 

@@ -27,27 +27,9 @@
   "StaffHouse_Roof": 7658,
   "StaffHouse_Cloth": 20,
   "StaffHouse_Coal": 200,
-  "ShortMeasure_Walls": 2040,
-  "ShortMeasure_Frame": 852,
-  "ShortMeasure_Stone": 3004,
-  "ShortMeasure_Props": 240,
-  "ShortMeasure_Furniture": 1752,
-  "ShortMeasure_Floor": 660,
-  "ShortMeasure_Iron": 192,
-  "ShortMeasure_Deck": 132,
-  "ShortMeasure_Roof": 6046,
-  "ShortMeasure_Rope": 32,
-  "ShortMeasure_Cloth": 20,
-  "ShortMeasure_Coal": 200,
-  "GrainStore_Walls": 1484,
-  "GrainStore_Frame": 264,
-  "GrainStore_Stone": 240,
-  "GrainStore_Props": 480,
-  "GrainStore_Iron": 24,
-  "GrainStore_Roof": 2126,
-  "Tower_Walls": 820,
+  "Tower_Walls": 812,
   "Tower_Frame": 432,
-  "Tower_Stone": 450,
+  "Tower_Stone": 440,
   "Tower_Under": 108,
   "Tower_Props": 36,
   "Tower_Furniture": 308,
@@ -55,11 +37,11 @@
   "Tower_Floor": 102,
   "Tower_Deck": 240,
   "Tower_Ladder": 452,
-  "Tower_Roof": 1812,
+  "Tower_Roof": 1836,
   "Tower_Rope": 16,
   "MainGate_Frame": 348,
   "MainGate_Banner": 216,
-  "MainGate_Roof": 708,
+  "MainGate_Roof": 688,
   "MainGate_Rope": 192,
   "MainGate_Iron": 144,
   "MainGate_Cloth": 20,
@@ -79,7 +61,7 @@
   "Wall_Alley_W_Logs": 260,
   "Wall_Alley_W_Rail": 32,
   "Wall_Alley_W_Rope": 36,
-  "Wall_Alley_E_Logs": 260,
+  "Wall_Alley_E_Logs": 208,
   "Wall_Alley_E_Rail": 32,
   "Wall_Alley_E_Rope": 36,
   "Wall_Bank_Logs": 780,
@@ -88,7 +70,7 @@
   "Wall_Armoury_Logs": 208,
   "Wall_Armoury_Rail": 32,
   "Wall_Armoury_Rope": 36,
-  "Wall_Tower_Logs": 260,
+  "Wall_Tower_Logs": 208,
   "Wall_Tower_Rail": 32,
   "Wall_Tower_Rope": 36,
   "MessShelter_Frame": 272,
@@ -107,8 +89,6 @@
   "Well_Props": 120,
   "Well_Rope": 176,
   "QueueRail_Frame": 124,
-  "AlehouseBench_Props": 36,
-  "Casks_Props": 360,
   "Pell_0_Frame": 86,
   "Pell_0_Rope": 288,
   "Pell_0_Props": 20,
@@ -131,13 +111,13 @@
   "Butt_1_Butt": 492,
   "Butt_1_Frame": 72,
   "Butt_1_Rope": 162,
-  "Butt_1_Props": 24,
+  "Butt_1_Props": 36,
   "Butt_2_Butt": 492,
   "Butt_2_Frame": 72,
   "Butt_2_Rope": 162,
-  "Butt_2_Props": 36
+  "Butt_2_Props": 12
  },
- "total": 74244,
+ "total": 53930,
  "pieces": [
   {
    "name": "Barracks",
@@ -3319,1782 +3299,6 @@
    ]
   },
   {
-   "name": "ShortMeasure",
-   "position": [
-    6.0,
-    0.62,
-    16.1
-   ],
-   "yaw": 180.0,
-   "walk": [
-    {
-     "name": "Floor_Walk",
-     "centre": [
-      0.0,
-      -0.1,
-      0.0
-     ],
-     "size": [
-      11.0,
-      0.2,
-      6.5
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "colliders": [
-    {
-     "name": "Leaf_Road",
-     "centre": [
-      -5.22,
-      1.07,
-      1.695
-     ],
-     "size": [
-      1.15,
-      2.1,
-      0.09
-     ],
-     "euler": [
-      0.0,
-      270.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Leaf_Yard",
-     "centre": [
-      -3.195,
-      1.07,
-      2.99
-     ],
-     "size": [
-      1.15,
-      2.1,
-      0.09
-     ],
-     "euler": [
-      0.0,
-      180.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Yard_0",
-     "centre": [
-      -4.05,
-      1.375,
-      3.18
-     ],
-     "size": [
-      2.9,
-      3.35,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Yard_Under0",
-     "centre": [
-      -2.0,
-      -0.15,
-      3.18
-     ],
-     "size": [
-      1.2,
-      0.3,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Yard_Over0",
-     "centre": [
-      -2.0,
-      2.6,
-      3.18
-     ],
-     "size": [
-      1.2,
-      0.9,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Yard_1",
-     "centre": [
-      0.1,
-      1.375,
-      3.18
-     ],
-     "size": [
-      3.0,
-      3.35,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Yard_Under1",
-     "centre": [
-      2.1,
-      0.4,
-      3.18
-     ],
-     "size": [
-      1.0,
-      1.4,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Yard_Over1",
-     "centre": [
-      2.1,
-      2.45,
-      3.18
-     ],
-     "size": [
-      1.0,
-      1.2,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Yard_End",
-     "centre": [
-      4.05,
-      1.375,
-      3.18
-     ],
-     "size": [
-      2.9,
-      3.35,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_North_End",
-     "centre": [
-      0.0,
-      1.375,
-      -3.18
-     ],
-     "size": [
-      11.0,
-      3.35,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Road_0",
-     "centre": [
-      -5.43,
-      1.35,
-      -2.6
-     ],
-     "size": [
-      0.14,
-      3.3,
-      1.3
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Road_Under0",
-     "centre": [
-      -5.43,
-      0.4,
-      -1.525
-     ],
-     "size": [
-      0.14,
-      1.4,
-      0.85
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Road_Over0",
-     "centre": [
-      -5.43,
-      2.425,
-      -1.525
-     ],
-     "size": [
-      0.14,
-      1.15,
-      0.85
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Road_1",
-     "centre": [
-      -5.43,
-      1.35,
-      -0.6
-     ],
-     "size": [
-      0.14,
-      3.3,
-      1.0
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Road_Under1",
-     "centre": [
-      -5.43,
-      -0.15,
-      0.5
-     ],
-     "size": [
-      0.14,
-      0.3,
-      1.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Road_Over1",
-     "centre": [
-      -5.43,
-      2.575,
-      0.5
-     ],
-     "size": [
-      0.14,
-      0.85,
-      1.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_Road_End",
-     "centre": [
-      -5.43,
-      1.35,
-      2.175
-     ],
-     "size": [
-      0.14,
-      3.3,
-      2.15
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Wall_West_End",
-     "centre": [
-      5.43,
-      1.35,
-      0.0
-     ],
-     "size": [
-      0.14,
-      3.3,
-      6.5
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableRoad_Gable0",
-     "centre": [
-      -5.45,
-      3.15,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      5.72
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableRoad_Gable1",
-     "centre": [
-      -5.45,
-      3.45,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      4.81
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableRoad_Gable2",
-     "centre": [
-      -5.45,
-      3.75,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      4.03
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableRoad_Gable3",
-     "centre": [
-      -5.45,
-      4.05,
-      -0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      3.12
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableRoad_Gable4",
-     "centre": [
-      -5.45,
-      4.35,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      2.21
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableRoad_Gable5",
-     "centre": [
-      -5.45,
-      4.65,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      1.3
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableRoad_Gable6",
-     "centre": [
-      -5.45,
-      4.95,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      0.39
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableWest_Gable0",
-     "centre": [
-      5.45,
-      3.15,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      5.72
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableWest_Gable1",
-     "centre": [
-      5.45,
-      3.45,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      4.81
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableWest_Gable2",
-     "centre": [
-      5.45,
-      3.75,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      4.03
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableWest_Gable3",
-     "centre": [
-      5.45,
-      4.05,
-      -0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      3.12
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableWest_Gable4",
-     "centre": [
-      5.45,
-      4.35,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      2.21
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableWest_Gable5",
-     "centre": [
-      5.45,
-      4.65,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      1.3
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableWest_Gable6",
-     "centre": [
-      5.45,
-      4.95,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      0.39
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Step_Road",
-     "centre": [
-      -6.02,
-      -0.575,
-      0.5
-     ],
-     "size": [
-      0.96,
-      0.75,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "HoodPost_N",
-     "centre": [
-      -6.45,
-      0.705,
-      -0.35
-     ],
-     "size": [
-      0.14,
-      3.31,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "HoodPost_S",
-     "centre": [
-      -6.45,
-      0.705,
-      1.35
-     ],
-     "size": [
-      0.14,
-      3.31,
-      0.14
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof_Hood",
-     "centre": [
-      -6.125,
-      2.625,
-      0.5
-     ],
-     "size": [
-      1.3285,
-      0.12,
-      2.2
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      19.799
-     ]
-    },
-    {
-     "name": "Step_Yard",
-     "centre": [
-      -2.0,
-      -0.575,
-      3.75
-     ],
-     "size": [
-      1.6,
-      0.75,
-      0.84
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Counter",
-     "centre": [
-      -2.75,
-      0.52,
-      -1.32
-     ],
-     "size": [
-      3.1,
-      1.04,
-      0.6
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Stillage",
-     "centre": [
-      -3.4,
-      0.475,
-      -2.775
-     ],
-     "size": [
-      3.1,
-      0.95,
-      0.95
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Table_0",
-     "centre": [
-      0.55,
-      0.38,
-      1.35
-     ],
-     "size": [
-      1.9,
-      0.76,
-      0.8
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_0S",
-     "centre": [
-      0.55,
-      0.225,
-      0.68
-     ],
-     "size": [
-      1.7,
-      0.45,
-      0.3
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_0N",
-     "centre": [
-      0.55,
-      0.225,
-      2.02
-     ],
-     "size": [
-      1.7,
-      0.45,
-      0.3
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Table_1",
-     "centre": [
-      4.0,
-      0.38,
-      0.9
-     ],
-     "size": [
-      0.8,
-      0.76,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_1W",
-     "centre": [
-      4.68,
-      0.225,
-      0.9
-     ],
-     "size": [
-      0.3,
-      0.45,
-      1.7
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_1E",
-     "centre": [
-      3.32,
-      0.225,
-      0.9
-     ],
-     "size": [
-      0.3,
-      0.45,
-      1.7
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Hearth_Cheek_A",
-     "centre": [
-      1.92,
-      0.66,
-      -2.775
-     ],
-     "size": [
-      0.34,
-      1.32,
-      0.65
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Hearth_Cheek_B",
-     "centre": [
-      3.28,
-      0.66,
-      -2.775
-     ],
-     "size": [
-      0.34,
-      1.32,
-      0.65
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Hearth_Breast",
-     "centre": [
-      2.6,
-      1.76,
-      -2.775
-     ],
-     "size": [
-      1.7,
-      0.88,
-      0.65
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Hearth_Chimney",
-     "centre": [
-      2.6,
-      4.965,
-      -3.675
-     ],
-     "size": [
-      1.0,
-      4.47,
-      0.85
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Hearth",
-     "centre": [
-      2.6,
-      0.06,
-      -2.775
-     ],
-     "size": [
-      1.7,
-      0.12,
-      0.65
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "ChimneyFoot",
-     "centre": [
-      2.6,
-      1.075,
-      -3.66
-     ],
-     "size": [
-      1.3,
-      4.05,
-      0.82
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof_S",
-     "centre": [
-      0.0,
-      4.0575,
-      -1.85
-     ],
-     "size": [
-      11.9,
-      0.12,
-      4.4682
-     ],
-     "euler": [
-      -34.098,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof_N",
-     "centre": [
-      0.0,
-      4.0575,
-      1.85
-     ],
-     "size": [
-      11.9,
-      0.12,
-      4.4682
-     ],
-     "euler": [
-      34.098,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "notWalkable": [
-    {
-     "name": "HoodPost_N",
-     "centre": [
-      -6.45,
-      0.705,
-      -0.35
-     ],
-     "size": [
-      0.19,
-      3.91,
-      0.19
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "HoodPost_S",
-     "centre": [
-      -6.45,
-      0.705,
-      1.35
-     ],
-     "size": [
-      0.19,
-      3.91,
-      0.19
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Counter",
-     "centre": [
-      -2.75,
-      0.52,
-      -1.32
-     ],
-     "size": [
-      3.15,
-      1.8,
-      0.65
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Stillage",
-     "centre": [
-      -3.4,
-      0.475,
-      -2.775
-     ],
-     "size": [
-      3.15,
-      1.8,
-      1.0
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Table_0",
-     "centre": [
-      0.55,
-      0.38,
-      1.35
-     ],
-     "size": [
-      1.95,
-      1.8,
-      0.85
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_0S",
-     "centre": [
-      0.55,
-      0.225,
-      0.68
-     ],
-     "size": [
-      1.75,
-      1.8,
-      0.35
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_0N",
-     "centre": [
-      0.55,
-      0.225,
-      2.02
-     ],
-     "size": [
-      1.75,
-      1.8,
-      0.35
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Table_1",
-     "centre": [
-      4.0,
-      0.38,
-      0.9
-     ],
-     "size": [
-      0.85,
-      1.8,
-      1.95
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_1W",
-     "centre": [
-      4.68,
-      0.225,
-      0.9
-     ],
-     "size": [
-      0.35,
-      1.8,
-      1.75
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_1E",
-     "centre": [
-      3.32,
-      0.225,
-      0.9
-     ],
-     "size": [
-      0.35,
-      1.8,
-      1.75
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Hearth",
-     "centre": [
-      2.6,
-      0.06,
-      -2.775
-     ],
-     "size": [
-      1.8,
-      1.8,
-      0.75
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "lanterns": [],
-   "lights": [
-    {
-     "name": "AlehouseHearth",
-     "position": [
-      2.6,
-      0.5,
-      -2.697
-     ]
-    }
-   ],
-   "goods": [],
-   "ladders": [],
-   "lamps": [
-    {
-     "name": "AlehouseLantern",
-     "position": [
-      -5.813,
-      1.96,
-      1.65
-     ],
-     "out": [
-      -1.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "meshes": [
-    {
-     "object": "ShortMeasure_Walls",
-     "part": "Walls",
-     "nav": "walk"
-    },
-    {
-     "object": "ShortMeasure_Frame",
-     "part": "Frame",
-     "nav": "walk"
-    },
-    {
-     "object": "ShortMeasure_Stone",
-     "part": "Stone",
-     "nav": "walk"
-    },
-    {
-     "object": "ShortMeasure_Props",
-     "part": "Props",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "ShortMeasure_Furniture",
-     "part": "Furniture",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "ShortMeasure_Floor",
-     "part": "Floor",
-     "nav": "walk"
-    },
-    {
-     "object": "ShortMeasure_Iron",
-     "part": "Iron",
-     "nav": "ignore"
-    },
-    {
-     "object": "ShortMeasure_Deck",
-     "part": "Deck",
-     "nav": "walk"
-    },
-    {
-     "object": "ShortMeasure_Roof",
-     "part": "Roof",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "ShortMeasure_Rope",
-     "part": "Rope",
-     "nav": "ignore"
-    },
-    {
-     "object": "ShortMeasure_Cloth",
-     "part": "Cloth",
-     "nav": "ignore"
-    },
-    {
-     "object": "ShortMeasure_Coal",
-     "part": "Coal",
-     "nav": "ignore"
-    }
-   ]
-  },
-  {
-   "name": "GrainStore",
-   "position": [
-    -1.96,
-    0.62,
-    17.04
-   ],
-   "yaw": 86.0,
-   "walk": [],
-   "colliders": [
-    {
-     "name": "Stilt_-22_-1",
-     "centre": [
-      -2.2,
-      0.4335,
-      -1.7
-     ],
-     "size": [
-      0.34,
-      1.273,
-      0.34
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Stilt_-22_1",
-     "centre": [
-      -2.2,
-      0.4335,
-      1.7
-     ],
-     "size": [
-      0.34,
-      1.273,
-      0.34
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Stilt_0_-1",
-     "centre": [
-      0.0,
-      0.4335,
-      -1.7
-     ],
-     "size": [
-      0.34,
-      1.273,
-      0.34
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Stilt_0_1",
-     "centre": [
-      0.0,
-      0.4335,
-      1.7
-     ],
-     "size": [
-      0.34,
-      1.273,
-      0.34
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Stilt_22_-1",
-     "centre": [
-      2.2,
-      0.4335,
-      -1.7
-     ],
-     "size": [
-      0.34,
-      1.273,
-      0.34
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Stilt_22_1",
-     "centre": [
-      2.2,
-      0.4335,
-      1.7
-     ],
-     "size": [
-      0.34,
-      1.273,
-      0.34
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Store",
-     "centre": [
-      0.0,
-      2.18,
-      0.0
-     ],
-     "size": [
-      5.0,
-      2.24,
-      4.0
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableN_Gable0",
-     "centre": [
-      -2.44,
-      3.35,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      3.28
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableN_Gable1",
-     "centre": [
-      -2.44,
-      3.65,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      2.32
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableN_Gable2",
-     "centre": [
-      -2.44,
-      3.95,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      1.44
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableN_Gable3",
-     "centre": [
-      -2.44,
-      4.25,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      0.48
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableS_Gable0",
-     "centre": [
-      2.44,
-      3.35,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      3.28
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableS_Gable1",
-     "centre": [
-      2.44,
-      3.65,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      2.32
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableS_Gable2",
-     "centre": [
-      2.44,
-      3.95,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      1.44
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "GableS_Gable3",
-     "centre": [
-      2.44,
-      4.25,
-      0.0
-     ],
-     "size": [
-      0.14,
-      0.3,
-      0.48
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Step_0",
-     "centre": [
-      2.75,
-      0.815,
-      -1.25
-     ],
-     "size": [
-      0.34,
-      0.33,
-      1.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Step_1",
-     "centre": [
-      3.05,
-      0.485,
-      -1.25
-     ],
-     "size": [
-      0.34,
-      0.33,
-      1.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Step_2",
-     "centre": [
-      3.35,
-      0.155,
-      -1.25
-     ],
-     "size": [
-      0.34,
-      0.33,
-      1.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Under_Alley",
-     "centre": [
-      0.0,
-      0.35,
-      -1.985
-     ],
-     "size": [
-      5.0,
-      1.5,
-      0.11
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Under_North",
-     "centre": [
-      -2.485,
-      0.35,
-      0.01
-     ],
-     "size": [
-      0.11,
-      1.5,
-      4.02
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Under_Gap",
-     "centre": [
-      -2.485,
-      0.775,
-      2.21
-     ],
-     "size": [
-      0.11,
-      2.35,
-      0.42
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof_S",
-     "centre": [
-      0.0,
-      3.8462,
-      -1.175
-     ],
-     "size": [
-      5.7,
-      0.12,
-      2.8028
-     ],
-     "euler": [
-      -33.024,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Roof_N",
-     "centre": [
-      0.0,
-      3.8462,
-      1.175
-     ],
-     "size": [
-      5.7,
-      0.12,
-      2.8028
-     ],
-     "euler": [
-      33.024,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "notWalkable": [
-    {
-     "name": "Store",
-     "centre": [
-      0.0,
-      2.18,
-      0.0
-     ],
-     "size": [
-      5.1,
-      2.84,
-      4.1
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Under",
-     "centre": [
-      0.0,
-      0.45,
-      0.0
-     ],
-     "size": [
-      5.0,
-      1.9,
-      4.0
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "ladders": [],
-   "lamps": [],
-   "meshes": [
-    {
-     "object": "GrainStore_Walls",
-     "part": "Walls",
-     "nav": "walk"
-    },
-    {
-     "object": "GrainStore_Frame",
-     "part": "Frame",
-     "nav": "walk"
-    },
-    {
-     "object": "GrainStore_Stone",
-     "part": "Stone",
-     "nav": "walk"
-    },
-    {
-     "object": "GrainStore_Props",
-     "part": "Props",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "GrainStore_Iron",
-     "part": "Iron",
-     "nav": "ignore"
-    },
-    {
-     "object": "GrainStore_Roof",
-     "part": "Roof",
-     "nav": "notWalkable"
-    }
-   ]
-  },
-  {
    "name": "Tower",
    "position": [
     10.6,
@@ -6433,12 +4637,12 @@
      "name": "Logs_0",
      "centre": [
       -1.9527,
-      1.3207,
+      1.3189,
       0.0
      ],
      "size": [
       1.3018,
-      3.25,
+      3.2466,
       0.2604
      ],
      "euler": [
@@ -6451,12 +4655,12 @@
      "name": "Logs_1",
      "centre": [
       -0.6509,
-      1.3141,
+      1.3002,
       0.0
      ],
      "size": [
       1.3018,
-      3.2369,
+      3.209,
       0.2604
      ],
      "euler": [
@@ -6469,12 +4673,12 @@
      "name": "Logs_2",
      "centre": [
       0.6509,
-      1.2826,
+      1.2991,
       0.0
      ],
      "size": [
       1.3018,
-      3.1611,
+      3.1941,
       0.2604
      ],
      "euler": [
@@ -6487,12 +4691,12 @@
      "name": "Logs_3",
      "centre": [
       1.9527,
-      1.3278,
+      1.4176,
       0.0
      ],
      "size": [
       1.3018,
-      3.1926,
+      3.3722,
       0.2604
      ],
      "euler": [
@@ -6507,12 +4711,12 @@
      "name": "Logs_0",
      "centre": [
       -1.9527,
-      1.3207,
+      1.3189,
       0.0
      ],
      "size": [
       1.3518,
-      3.85,
+      3.8466,
       0.3104
      ],
      "euler": [
@@ -6525,12 +4729,12 @@
      "name": "Logs_1",
      "centre": [
       -0.6509,
-      1.3141,
+      1.3002,
       0.0
      ],
      "size": [
       1.3518,
-      3.8369,
+      3.809,
       0.3104
      ],
      "euler": [
@@ -6543,12 +4747,12 @@
      "name": "Logs_2",
      "centre": [
       0.6509,
-      1.2826,
+      1.2991,
       0.0
      ],
      "size": [
       1.3518,
-      3.7611,
+      3.7941,
       0.3104
      ],
      "euler": [
@@ -6561,12 +4765,12 @@
      "name": "Logs_3",
      "centre": [
       1.9527,
-      1.3278,
+      1.4176,
       0.0
      ],
      "size": [
       1.3518,
-      3.7926,
+      3.9722,
       0.3104
      ],
      "euler": [
@@ -6613,12 +4817,12 @@
      "name": "Logs_0",
      "centre": [
       0.0,
-      1.2477,
+      1.2341,
       0.0
      ],
      "size": [
       1.4,
-      3.1119,
+      3.0846,
       0.28
      ],
      "euler": [
@@ -6633,12 +4837,12 @@
      "name": "Logs_0",
      "centre": [
       0.0,
-      1.2477,
+      1.2341,
       0.0
      ],
      "size": [
       1.45,
-      3.7119,
+      3.6846,
       0.33
      ],
      "euler": [
@@ -6674,7 +4878,7 @@
   {
    "name": "Wall_Alley_E",
    "position": [
-    -4.825,
+    -5.0,
     0.617,
     16.3
    ],
@@ -6685,13 +4889,13 @@
      "name": "Logs_0",
      "centre": [
       0.0,
-      1.2316,
+      1.2997,
       0.0
      ],
      "size": [
-      1.45,
-      3.0633,
-      0.29
+      1.1,
+      3.1994,
+      0.275
      ],
      "euler": [
       0.0,
@@ -6705,13 +4909,13 @@
      "name": "Logs_0",
      "centre": [
       0.0,
-      1.2316,
+      1.2997,
       0.0
      ],
      "size": [
-      1.5,
-      3.6633,
-      0.34
+      1.15,
+      3.7994,
+      0.325
      ],
      "euler": [
       0.0,
@@ -6757,12 +4961,12 @@
      "name": "Logs_0",
      "centre": [
       -1.3667,
-      1.256,
+      1.2637,
       0.0
      ],
      "size": [
       1.3667,
-      3.1278,
+      3.1431,
       0.2733
      ],
      "euler": [
@@ -6775,12 +4979,12 @@
      "name": "Logs_1",
      "centre": [
       -0.0,
-      1.2865,
+      1.2834,
       0.0
      ],
      "size": [
       1.3667,
-      3.1731,
+      3.1668,
       0.2733
      ],
      "euler": [
@@ -6793,12 +4997,12 @@
      "name": "Logs_2",
      "centre": [
       1.3667,
-      1.2628,
+      1.2559,
       0.0
      ],
      "size": [
       1.3667,
-      3.1256,
+      3.1118,
       0.2733
      ],
      "euler": [
@@ -6813,12 +5017,12 @@
      "name": "Logs_0",
      "centre": [
       -1.3667,
-      1.256,
+      1.2637,
       0.0
      ],
      "size": [
       1.4167,
-      3.7278,
+      3.7431,
       0.3233
      ],
      "euler": [
@@ -6831,12 +5035,12 @@
      "name": "Logs_1",
      "centre": [
       -0.0,
-      1.2865,
+      1.2834,
       0.0
      ],
      "size": [
       1.4167,
-      3.7731,
+      3.7668,
       0.3233
      ],
      "euler": [
@@ -6849,12 +5053,12 @@
      "name": "Logs_2",
      "centre": [
       1.3667,
-      1.2628,
+      1.2559,
       0.0
      ],
      "size": [
       1.4167,
-      3.7256,
+      3.7118,
       0.3233
      ],
      "euler": [
@@ -6901,12 +5105,12 @@
      "name": "Logs_0",
      "centre": [
       0.0,
-      1.2635,
+      1.3353,
       0.0
      ],
      "size": [
       1.1402,
-      3.1269,
+      3.2706,
       0.285
      ],
      "euler": [
@@ -6921,12 +5125,12 @@
      "name": "Logs_0",
      "centre": [
       0.0,
-      1.2635,
+      1.3353,
       0.0
      ],
      "size": [
       1.1902,
-      3.7269,
+      3.8706,
       0.335
      ],
      "euler": [
@@ -6962,24 +5166,24 @@
   {
    "name": "Wall_Tower",
    "position": [
-    11.64,
-    0.1495,
-    12.325
+    11.56,
+    0.1502,
+    12.24
    ],
-   "yaw": 84.242,
+   "yaw": 74.65,
    "walk": [],
    "colliders": [
     {
      "name": "Logs_0",
      "centre": [
       0.0,
-      1.256,
+      1.2439,
       0.0
      ],
      "size": [
-      1.196,
-      3.1259,
-      0.2392
+      1.0577,
+      3.1022,
+      0.2644
      ],
      "euler": [
       0.0,
@@ -6993,13 +5197,13 @@
      "name": "Logs_0",
      "centre": [
       0.0,
-      1.256,
+      1.2439,
       0.0
      ],
      "size": [
-      1.246,
-      3.7259,
-      0.2892
+      1.1077,
+      3.7022,
+      0.3144
      ],
      "euler": [
       0.0,
@@ -7753,166 +5957,6 @@
      "object": "QueueRail_Frame",
      "part": "Frame",
      "nav": "walk"
-    }
-   ]
-  },
-  {
-   "name": "AlehouseBench",
-   "position": [
-    11.88,
-    0.159,
-    18.95
-   ],
-   "yaw": 0.0,
-   "walk": [],
-   "colliders": [
-    {
-     "name": "Bench",
-     "centre": [
-      0.0,
-      0.225,
-      0.0
-     ],
-     "size": [
-      0.3,
-      0.45,
-      1.24
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "notWalkable": [
-    {
-     "name": "Bench",
-     "centre": [
-      0.0,
-      0.225,
-      0.0
-     ],
-     "size": [
-      0.35,
-      1.8,
-      1.29
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "ladders": [],
-   "lamps": [],
-   "meshes": [
-    {
-     "object": "AlehouseBench_Props",
-     "part": "Props",
-     "nav": "notWalkable"
-    }
-   ]
-  },
-  {
-   "name": "Casks",
-   "position": [
-    11.95,
-    0.159,
-    17.75
-   ],
-   "yaw": 0.0,
-   "walk": [],
-   "colliders": [
-    {
-     "name": "Cask_0",
-     "centre": [
-      0.0,
-      0.38,
-      -0.32
-     ],
-     "size": [
-      0.58,
-      0.82,
-      0.58
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cask_1",
-     "centre": [
-      0.04,
-      0.35,
-      0.34
-     ],
-     "size": [
-      0.54,
-      0.76,
-      0.54
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "notWalkable": [
-    {
-     "name": "Cask_0",
-     "centre": [
-      0.0,
-      0.38,
-      -0.32
-     ],
-     "size": [
-      0.68,
-      1.8,
-      0.68
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cask_1",
-     "centre": [
-      0.04,
-      0.35,
-      0.34
-     ],
-     "size": [
-      0.64,
-      1.8,
-      0.64
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "lanterns": [],
-   "lights": [],
-   "goods": [],
-   "ladders": [],
-   "lamps": [],
-   "meshes": [
-    {
-     "object": "Casks_Props",
-     "part": "Props",
-     "nav": "notWalkable"
     }
    ]
   },
@@ -8675,36 +6719,6 @@
    6.25,
    180.0
   ],
-  "roomAlehouse": [
-   -5.3,
-   5.3,
-   -0.3,
-   3.0,
-   -3.05,
-   3.05
-  ],
-  "doorRoad": [
-   -5.5,
-   -5.4,
-   0.0,
-   2.15,
-   -0.1,
-   1.1
-  ],
-  "doorYard": [
-   -2.6,
-   -1.4,
-   0.0,
-   2.15,
-   3.15,
-   3.25
-  ],
-  "roadSpot": [
-   -7.0,
-   -0.45,
-   2.7,
-   270.0
-  ],
   "roomTower": [
    -1.38,
    1.38,
@@ -8800,10 +6814,6 @@
    0.232,
    0.197,
    177.56
-  ],
-  "alehouseFeature": [
-   -17.0,
-   -25.6
   ]
  },
  "restricted": [
@@ -8962,29 +6972,11 @@
    ],
    "box": [
     -33.0,
-    -27.0,
+    -27.55,
     0.0,
     3.0,
     -28.95,
     -25.6
-   ]
-  },
-  {
-   "area": "RA_Garrison",
-   "name": "StoreSteps",
-   "piece": "",
-   "frame": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "box": [
-    -27.2,
-    -22.65,
-    0.0,
-    3.0,
-    -28.95,
-    -27.3
    ]
   },
   {

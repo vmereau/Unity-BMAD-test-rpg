@@ -32,7 +32,8 @@
 | `Capture Warehouse Ground`, `Build Warehouse Prefab` | `WarehouseBuilder` | The ground capture the warehouse model is fitted to, then `Prefabs/World/Warehouse/Warehouse.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites places the prefab, rebake afterwards |
 | `Place Warehouse Cellar` | `WarehouseBuilder` | The terrain holes over the warehouse's cellar and its side room (live terrain), `RestrictedAreas/RA_WarehouseCellar` and the child boxes `RA_Warehouse/TallyRoom` and `RA_Docks/Quay`, all from the parts file (see **One-shot authoring commands**); rebake afterwards |
 | `Capture Forge Store Ground`, `Build Forge Store Prefab`, `Place Forge And Store`, `Reset Forge And Store Restricted Areas` | `ForgeStoreBuilder` | `Prefabs/World/ForgeStore/ForgeStore.prefab` from the model and its parts file; Sites seats it as `TimberYard/ForgeStore` in movable pieces; the place command settles Edric, the Storekeeper, their beds, spots, chests, the anvil, the scales and three restricted areas (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
-| `Capture Garrison Ground`, `Build Garrison Prefab`, `Place Area 1 Garrison`, `Reset Garrison Restricted Areas` | `GarrisonBuilder` | `Prefabs/World/Garrison/Garrison.prefab` from the garrison model and its parts file; Sites seats it as the `Garrison` root in movable pieces; the place command settles the six beds, two chests, the table's things, Harl's night spot, two unused spots and two restricted areas (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
+| `Capture Garrison Ground`, `Build Garrison Prefab`, `Place Area 1 Garrison`, `Reset Garrison Restricted Areas` | `GarrisonBuilder` | `Prefabs/World/Garrison/Garrison.prefab` from the garrison model and its parts file; Sites seats it as the `Garrison` root in movable pieces; the place command settles the six beds, two chests, the table's things, two unused spots and two restricted areas (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
+| `Capture Short Measure Ground`, `Build Short Measure Prefab`, `Place Area 1 Short Measure`, `Reset Short Measure Restricted Areas` | `ShortMeasureBuilder` | `Prefabs/World/ShortMeasure/ShortMeasure.prefab` from the tavern model and its parts file; Sites seats it as the `ShortMeasure` root in movable pieces; the place command cuts the cellar's terrain hole and settles four doors, Harl's night spot, the food rack and two restricted areas (pipeline: that folder's `CLAUDE.md`); capture the terrain sculpt, rebake, then paint, scatter and decals |
 | `Build Stoneworks Prefab` | `StoneworksBuilder` | `Prefabs/World/Stoneworks/Stoneworks.prefab` from the Stoneworks model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `WorkshopYard` root in movable pieces and keeps the graybox `Oxen` and `RubbleTip` under it; rebake afterwards, then paint, scatter and decals |
 | `Capture Camp Gates Ground`, `Build Camp Gate Prefabs` | `CampGatesBuilder` | The ground capture the six gates' model is fitted to, then `Prefabs/World/CampGates/<Gate>.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Camp Edge seats `ArrivalGate`, Sites seats `CompoundGate`, `RampGate` (+ `FieldsGate`), `QuarryGate`, `WoodGate`; rebake, then paint, scatter and decals |
 | `Build Dock Gate Prefab` | `DockGateBuilder` | `Prefabs/World/DockGate/DockGate.prefab` from the dock gate model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites places the prefab as the `DockGate` root |
@@ -442,7 +443,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (300, raised from 200 for the Stoneworks, the Warren, the gang corner, the camp gates, the forge court and the garrison) in all, 294 used: a new route or puddle needs a higher cap.
+  `MAX_DECALS` (300, raised from 200 for the Stoneworks, the Warren, the gang corner, the camp gates, the forge court and the garrison) in all, **all 300 used** since the Short Measure: a new route or puddle needs a higher cap.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -510,7 +511,7 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - **Camp Edge** replaces only `Area1_Blockout/CampEdge` (`outer-fence*`, `hill-palisade`, `inner-fence-*`,
   `dock-fence-*`, `compound-fence-*`, `shore-rail`, `ramp-rail`).
 - **Sites** replaces `Quarry`, `Fort`, `RampGate`, `Docks`, `BridgeRails`, `Barricades`, `HuntersFire`, the camp
-  interior roots, `TimberYard`, `WorkshopYard`, `Garrison`, `Farm`, `CampCentre`, `Walkways`, the remote-site roots
+  interior roots, `TimberYard`, `WorkshopYard`, `Garrison`, `ShortMeasure`, `Farm`, `CampCentre`, `Walkways`, the remote-site roots
   (`Ruins`, `QuarryDressing`, `Ruins2Dressing`, `WoodCamp`, `HuntingCamp`, `Cave`, `Wilds`) and — only when not hand-owned —
   `TentCamp`.
 - `Warehouse` is a Sites root whose content is an **instance of the generated warehouse prefab**
@@ -540,8 +541,10 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
   `TimberYard`, seated only while the layout's `forge` and `company-store` are where the model was built
   (`ForgeStoreBuilder.CanSeat`); otherwise Sites logs an error and builds the graybox `Forge` and `CompanyStore`.
 - `Garrison` is a Sites root, an **instance of the generated garrison prefab** in movable pieces, seated only while the
-  layout's `garrison-barracks` and `short-measure` are where the model was built (`GarrisonBuilder.CanSeat`); otherwise
+  layout's `garrison-barracks` is where the model was built (`GarrisonBuilder.CanSeat`); otherwise
   Sites logs an error and builds the graybox (`Area1Garrison`).
+- `ShortMeasure` is a Sites root, an **instance of the generated tavern prefab** in movable pieces, seated only while the
+  layout's `short-measure` is where the model was built. The cellar's terrain hole and the doors come from its place command.
 - `Area1_Blockout/FortSideEntrance` is **hand-owned** (placed by `Place Area 1 Fort Side Entrance`, never replaced by a
   run). While its prefab exists, Sites builds no `WorkshopYard/Hoists` (`FortSideEntranceBuilder.Stands`); that
   skip has not been through a Sites run yet.

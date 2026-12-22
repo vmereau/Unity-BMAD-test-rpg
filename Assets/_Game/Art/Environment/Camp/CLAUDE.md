@@ -44,8 +44,11 @@
 > Edric's forge and the Company store round one court (workshop, store, two private rooms, loft over a cart passage;
 > captures, prompts, build brief, as built): `FORGE_STORE_CONCEPTS.md`; its model and prefab pipeline:
 > `Prefabs/World/ForgeStore/CLAUDE.md`.
-> The garrison, the guards' closed quarter (gate tower, barracks, staff house, alehouse, yard; captures, prompts, build
-> brief, as built): `GARRISON_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Garrison/CLAUDE.md`.
+> The garrison, the guards' closed quarter (gate tower, barracks, staff house, yard; captures, prompts, build
+> brief, as built): `GARRISON_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Garrison/CLAUDE.md`. The tavern
+> that replaced its alehouse and grain store (two joined houses, common room with a gallery, guards' corner, guest rooms,
+> cellar, back alley; captures, prompts, build brief, as built): `SHORT_MEASURE_CONCEPTS.md`; its model and prefab pipeline:
+> `Prefabs/World/ShortMeasure/CLAUDE.md`.
 
 ---
 

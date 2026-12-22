@@ -5,8 +5,8 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// The graybox quarter under the fort ramp, on one spine off the fort road. Guards sleep along the palisade by the ramp gate, the
-    /// staff house fronts the road, and the alehouse and grain store sit behind it. Nothing here has gameplay: the armoury and grain
-    /// store are closed rooms for later theft quests. <see cref="Area1SitesBuilder"/> owns the root and validates the layout first.
+    /// staff house fronts the road; the tavern (a root of its own) stands behind it. Nothing here has gameplay: the armoury
+    /// is a closed room for later theft quests. <see cref="Area1SitesBuilder"/> owns the root and validates the layout first.
     /// </summary>
     internal static class Area1Garrison
     {
@@ -42,12 +42,6 @@ namespace Game.Editor.World
         private const float STAFF_DOOR_X = -2f;
         private const float LEDGER_ROOM_EAST = -3.2f;
         private const float OFFICE_WEST = 2f;
-
-        private const float STILT = 1.1f;
-        private const float STILT_WIDTH = 0.3f;
-        private const float GRAIN_FLOOR = 1.35f;
-        private const float GRAIN_WALL = 2f;
-        private const float GRAIN_PITCH = 25f;
 
         private const int PELLS = 5;
         private const float PELL_SPACING = 1.6f;
@@ -114,7 +108,7 @@ namespace Game.Editor.World
             Area1RemoteSites.Thin("Bar", rail, timber, new Vector3(0f, 0.95f, 0f), new Vector3(0.08f, 0.08f, 3.2f));
         }
 
-        /// <summary>Door on the spine, sign beside it. Barrels stand on the east side, where the cooper's cart comes round from next door.</summary>
+        /// <summary>Door on the spine, sign beside it. Barrels stand on the east side.</summary>
         internal static void BuildShortMeasure(Plot plot, Terrain terrain, Material timber, Material stone, Transform root)
         {
             var alehouse = new GameObject("ShortMeasure").transform;
@@ -145,40 +139,6 @@ namespace Game.Editor.World
             Area1RemoteSites.Column("Bench", root, timber, terrain, Outside(1.4f, halfDepth + 0.5f), new Vector2(2f, 0.4f), 0.45f, 0f);
             foreach (int i in new[] { 0, 1, 2 })
                 Area1RemoteSites.Column($"Barrel_{i}", root, timber, terrain, Outside(-halfWidth - 0.6f, 1.4f - i * 1.2f), new Vector2(0.8f, 0.8f), 1f, i * 25f);
-        }
-
-        /// <summary>Stilts and capped tops keep the rats out. Steps face the spine, and the door is solid.</summary>
-        internal static void BuildGrainStore(Plot plot, Terrain terrain, Material timber, Material stone, Transform root)
-        {
-            Transform store = Area1Stoneworks.Group("GrainStore", root, plot.Center, plot.Yaw, terrain);
-            float halfWidth = plot.Width * 0.5f, halfDepth = plot.Depth * 0.5f;
-
-            foreach (float x in new[] { -halfWidth + 0.3f, 0f, halfWidth - 0.3f })
-                foreach (float z in new[] { -halfDepth + 0.3f, halfDepth - 0.3f })
-                {
-                    Post($"Stilt_{x:0}_{z:0}", store, timber, x, z, STILT, STILT_WIDTH);
-                    Area1RemoteSites.Local($"Cap_{x:0}_{z:0}", store, stone, new Vector3(x, STILT + 0.05f, z), new Vector3(0.7f, 0.1f, 0.7f));
-                }
-
-            Area1RemoteSites.Local("Floor", store, timber, new Vector3(0f, GRAIN_FLOOR - 0.1f, 0f), new Vector3(plot.Width, 0.2f, plot.Depth));
-            float wallY = GRAIN_FLOOR + GRAIN_WALL * 0.5f;
-            foreach (float side in new[] { -1f, 1f })
-            {
-                Area1RemoteSites.Local(side < 0f ? "Wall_South" : "Wall_North", store, timber, new Vector3(0f, wallY, side * (halfDepth - WALL * 0.5f)), new Vector3(plot.Width, GRAIN_WALL, WALL));
-                Area1RemoteSites.Local(side < 0f ? "Wall_West" : "Wall_East", store, timber, new Vector3(side * (halfWidth - WALL * 0.5f), wallY, 0f), new Vector3(WALL, GRAIN_WALL, plot.Depth));
-            }
-
-            float wallTop = GRAIN_FLOOR + GRAIN_WALL;
-            Area1Stoneworks.GableRoof(store, timber, new Vector3(0f, wallTop, 0f), plot.Width + 0.8f, halfDepth, 0.4f, GRAIN_PITCH);
-            foreach (float side in new[] { -1f, 1f })
-                Tiers(side < 0f ? "Gable_West" : "Gable_East", store, timber, side * (halfWidth - WALL * 0.5f), wallTop, plot.Depth, GRAIN_PITCH);
-
-            Area1RemoteSites.Thin("Door", store, timber, new Vector3(0f, GRAIN_FLOOR + 0.9f, -halfDepth - 0.03f), new Vector3(1.2f, 1.8f, 0.05f));
-            foreach (int i in new[] { 0, 1, 2 })
-            {
-                float top = GRAIN_FLOOR * (3 - i) / 3f;
-                Area1RemoteSites.Local($"Step_{i}", store, timber, new Vector3(0f, (top - BURY) * 0.5f, -halfDepth - 0.3f - i * 0.6f), new Vector3(1.4f, top + BURY, 0.6f));
-            }
         }
 
         /// <summary>The yard is also the quarter's square. Pells stand in a row, with butts at the west end so shots go into the bank.</summary>

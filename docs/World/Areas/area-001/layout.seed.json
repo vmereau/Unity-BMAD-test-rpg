@@ -1056,10 +1056,10 @@
       "id": "carpenters-shop",
       "kind": "point",
       "name": "Carpenters' shop",
-      "x": -21,
-      "z": -17,
+      "x": -41,
+      "z": -1.3,
       "art": [],
-      "note": "Room with an open bay on the lane, and the cooper's lean-to at the east end."
+      "note": "In the timber yard by the wood gate: a room and an open bay on the wood road, the cooper's corner in the bay."
     },
     {
       "id": "charcoal-clamp",
@@ -1076,7 +1076,7 @@
       "name": "Path: Timberworks lane",
       "width": 3.5,
       "art": [],
-      "note": "Paint only. Wood road, past the forge and carpenters, to the fort road. The garrison quarter has its own path off the fort road.",
+      "note": "Paint only. Wood road, past the forge and the tavern, to the fort road. The garrison quarter has its own path off the fort road.",
       "points": [
         [
           -30,
@@ -1120,25 +1120,13 @@
       "id": "short-measure",
       "kind": "zone",
       "name": "The Short Measure",
-      "x": -17,
-      "z": -25.6,
-      "w": 11,
-      "d": 6.5,
+      "x": -19.5,
+      "z": -21.25,
+      "w": 15.8,
+      "d": 15.3,
       "yaw": 180,
       "art": [],
-      "note": "Alehouse for guards and artisans. Door on the spine, near the cooper."
-    },
-    {
-      "id": "grain-store",
-      "kind": "zone",
-      "name": "Grain store",
-      "x": -26,
-      "z": -26.5,
-      "w": 5,
-      "d": 4,
-      "yaw": 0,
-      "art": [],
-      "note": "On stilts with capped tops. Closed for now; a later theft target."
+      "note": "The camp's tavern: two joined houses of two floors, the door on the fort road, the kitchen on the back alley, the guards' corner on the garrison yard. It took the grain store and the carpenters' plot. Built by Sites from the generated ShortMeasure prefab (spec-area-1-short-measure)."
     },
     {
       "id": "drill-yard",

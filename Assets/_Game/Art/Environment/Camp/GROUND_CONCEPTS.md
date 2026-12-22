@@ -88,6 +88,9 @@ from 262 to 279. See `FORGE_STORE_CONCEPTS.md` → *As built*.
 279 to 300 (294 used). A new clutter recipe `mark` holds no pieces: it only lets an anchor take an ash ring. See
 `GARRISON_CONCEPTS.md` → *As built*.
 
+**Short Measure (2026-12-22):** two zones, four worn lines, two wet spots and the prints of two routes, no clutter. The decals
+stand exactly at the cap (300 of 300). See `SHORT_MEASURE_CONCEPTS.md` → *As built*.
+
 ---
 
 ## The place

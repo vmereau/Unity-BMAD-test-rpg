@@ -3041,7 +3041,20 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **Worker clothes, shirt chips at the fingers:** a few shirt triangles of `CompanyWorker_baked.asset` are weighted to the finger bones, so closing
   the hand (climbing, a fist) leaves small white pieces beside it. Seen on the player in Play, close up. Fix in the outfit's bake: weight
   the sleeve's end to the hand or drop the loose pieces. The Company armor has none.
-- **Garrison and tavern ladders without a skin:** pass a `LadderSkinSO` to `CampGatesBuilder.BuildLadder` when those prefabs are next rebuilt.
+- ~~**Garrison and tavern ladders without a skin**~~ — done by spec-area-1-short-measure (2026-12-22): both wear `LadderSkin_HutWood`.
 - **Two quarry workers without a bed:** `CampWorker_Quarry4` / `_Quarry5` stand through their sleep block ("no bed with an NPC approach +
   sleep anchor", console at 22:30).
 - **Pack campfire with a missing script:** `SM_FireCamp_01b` (HouseForge, `Outskirts`) logs "referenced script is missing" for `Point Light (9)` at every load.
+
+## The Short Measure (spec-area-1-short-measure, 2026-12-22)
+
+- **Life in the tavern:** a keeper, guests with routines, paid rooms (the beds are furniture), food and ale to buy, loot, locks and keys.
+- **Carpenters' shop and timber yard:** the shop is a graybox at (−41, −1.3); final look with the timber yard's own pass.
+- **Decals stand at their cap (300 of 300):** the next site needs a higher `MAX_DECALS` or fewer marks elsewhere.
+- **Hearths have coals but no flames, chimneys no smoke** (every built site).
+- **Stale hand-edit row `Garrison/GrainStore`** in `hand-edits.json`: matches nothing now; untick it in the Hand Edits window.
+- **`ShortMeasureBuilder` after a changed `HOLES`:** the place command only opens and sinks; the old cells stay open and low, and nothing says so.
+- **Model and parts file from two script runs** (one restored from git) are paired without a warning in the generated-prefab builders; `BrokenStretchBuilder`
+  compares triangle counts, the others don't.
+- **Graybox tavern:** its one door gives on the garrison yard and the hatch's hole lies open beside it. Only stands when the prefab or model is missing.
+- **Tight corners on NavMesh paths:** the service stair's rail foot and the cellar stair's low end. Watch the first NPC who uses them.

@@ -14,7 +14,7 @@ namespace Tests.EditMode
     /// piece where the model script put it: with its gates shut nobody walks into the yard, with one open the yard is
     /// reached; the doorways are high and wide enough and stand clear; the six beds and the men's spots have room; the
     /// tower's ladder has a climber's shaft; the restricted ground covers the quarter and leaves the public places out;
-    /// the eight lights follow the clock; every piece is one movable object. Sizes come from the model's parts file.
+    /// the six lights follow the clock; every piece is one movable object. Sizes come from the model's parts file.
     /// </summary>
     public class GarrisonPrefabTests
     {
@@ -34,6 +34,8 @@ namespace Tests.EditMode
         {
             ("fort road", new[] { -10.4f, -7.2f, -40f, -21f }), ("fort road to the fields gate", new[] { -13.6f, -10f, -47.5f, -41.5f }), ("Timberworks lane", new[] { -30f, -6f, -12.2f, -8.8f }), ("the alley behind the staff house", new[] { -31.1f, -27.6f, -24.6f, -21f }),
         };
+        /// <summary>The Short Measure's outer walls: world min x, max x, min z, max z.</summary>
+        private static readonly float[] Tavern = { -27.4f, -11.6f, -28.9f, -13.6f };
         // Far from anything a loaded scene holds, so only the prefab's own colliders answer the overlap tests.
         private static readonly Vector3 Away = new Vector3(0f, 5000f, 1300f);
 
@@ -153,12 +155,10 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void TheLayout_MustHaveBothBuildingsWhereTheModelWasBuilt()
+        public void TheLayout_MustHaveTheBarracksWhereTheModelWasBuilt()
         {
-            Assert.IsTrue(GarrisonBuilder.CanSeat(_facts.Centre, _facts.Alehouse, out _, out string problem), problem);
-            Assert.IsFalse(GarrisonBuilder.CanSeat(_facts.Centre + Vector2.right, _facts.Alehouse, out _, out problem));
-            Assert.IsNotNull(problem);
-            Assert.IsFalse(GarrisonBuilder.CanSeat(_facts.Centre, _facts.Alehouse + Vector2.up, out _, out problem));
+            Assert.IsTrue(GarrisonBuilder.CanSeat(_facts.Centre, out _, out string problem), problem);
+            Assert.IsFalse(GarrisonBuilder.CanSeat(_facts.Centre + Vector2.right, out _, out problem));
             Assert.IsNotNull(problem);
         }
 
@@ -166,7 +166,7 @@ namespace Tests.EditMode
         public void Doorways_AreHighAndWideEnough_AndStandClear()
         {
             foreach ((string piece, string anchor) in new[] { ("Barracks", "doorBarracks"), ("Barracks", "doorArmoury"), ("StaffHouse", "doorStaff"), ("StaffHouse", "doorLedger"),
-                         ("ShortMeasure", "doorRoad"), ("ShortMeasure", "doorYard"), ("Tower", "doorTower") })
+                         ("Tower", "doorTower") })
             {
                 float[] door = _facts.Anchor(anchor);   // x, x, y, y, z, z
                 bool alongX = door[1] - door[0] > door[5] - door[4];
@@ -199,7 +199,7 @@ namespace Tests.EditMode
                 return floor.localPosition.y + floor.localScale.y * 0.5f;
             }
             foreach ((string piece, string walk, string door) in new[] { ("Barracks", "Floor_Walk", "doorBarracks"), ("Barracks", "Armoury_Walk", "doorArmoury"), ("StaffHouse", "Floor_Walk", "doorStaff"),
-                         ("ShortMeasure", "Floor_Walk", "doorYard"), ("Tower", "Room_Walk", "doorTower") })
+                         ("Tower", "Room_Walk", "doorTower") })
                 Assert.AreEqual(_facts.Anchor(door)[2], Top(piece, walk), 0.011f, $"{piece}: the {walk} is level with {door}");
             Assert.AreEqual(Top("StaffHouse", "Floor_Walk"), Top("StaffHouse", "Porch_Walk"), 0.05f, "the porch is level with the hall");
             Assert.AreEqual(_facts.Anchor("watchman")[1], Top("Tower", "Deck_Walk"), 0.011f, "the watchman stands on the deck");
@@ -214,7 +214,7 @@ namespace Tests.EditMode
             float groundX = (float)ground["minX"], groundZ = (float)ground["minZ"], groundStep = (float)ground["step"];
             float[][] heights = ground["heights"].ToObject<float[][]>();
             foreach ((string piece, string step, string walk, Vector3 outward) in new[] { ("Barracks", "Step_Door", "Floor_Walk", Vector3.forward), ("Barracks", "Step_Armoury", "Armoury_Walk", Vector3.forward),
-                         ("StaffHouse", "PorchStep_1", "PorchStep_0", Vector3.forward), ("StaffHouse", "PorchStep_0", "Porch_Walk", Vector3.forward), ("ShortMeasure", "Step_Road", "Floor_Walk", Vector3.left), ("ShortMeasure", "Step_Yard", "Floor_Walk", Vector3.forward) })
+                         ("StaffHouse", "PorchStep_1", "PorchStep_0", Vector3.forward), ("StaffHouse", "PorchStep_0", "Porch_Walk", Vector3.forward) })
             {
                 BoxCollider Box(string name)
                 {
@@ -241,10 +241,11 @@ namespace Tests.EditMode
 
         /// <summary>
         /// A body's walk from the middle of the yard, over the prefab's colliders, the palisade and the west bank behind it: with the
-        /// gates and the alehouse's doors shut it stays inside, and each way in, opened alone, lets it out.
+        /// gates shut it stays inside, and each gate, opened alone, lets it out. The Short Measure, a prefab of its own whose walls close the
+        /// ring's north-east corner, counts as a solid block here (its yard door: ShortMeasurePrefabTests).
         /// </summary>
         [Test]
-        public void TheYard_IsClosed_ButForItsGatesAndTheAlehouse()
+        public void TheYard_IsClosed_ButForItsGates()
         {
             const float cell = 0.2f, minX = -54f, minZ = -50f, height = 1.45f;
             const int columns = 235, rows = 160;
@@ -259,7 +260,7 @@ namespace Tests.EditMode
                     float x = minX + i * cell, z = minZ + k * cell;
                     for (int s = 0; s < Palisade.Length - 1 && !solid[i, k]; s++) solid[i, k] = ToSegment(new Vector2(x, z), Palisade[s], Palisade[s + 1]) < 0.5f;
                     int row = Mathf.Clamp(Mathf.RoundToInt((z - groundZ) / groundStep), 0, heights.Length - 1), column = Mathf.Clamp(Mathf.RoundToInt((x - groundX) / groundStep), 0, heights[0].Length - 1);
-                    solid[i, k] |= heights[row][column] > BANK;
+                    solid[i, k] |= heights[row][column] > BANK || (x > Tavern[0] - BODY && x < Tavern[1] + BODY && z > Tavern[2] - BODY && z < Tavern[3] + BODY);
                     if (solid[i, k]) continue;
                     foreach (Collider hit in Physics.OverlapBox(World(x, height, z), body, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
                         if (hit.transform.IsChildOf(_instance.transform) && !_walk.Contains(hit.name)) { solid[i, k] = true; break; }
@@ -270,12 +271,10 @@ namespace Tests.EditMode
                 Vector3 at = Piece(piece).TransformPoint(local) - Away;
                 return new Vector2(at.x, at.z) + _facts.Centre;
             }
-            float[] d = _facts.Anchor("doorYard");
             var ways = new (string name, Vector2 at, float reach)[]
             {
                 ("main gate", Map("MainGate", Vector3.zero), 1.9f),
                 ("second gate", Map("SecondGate", Vector3.zero), 1.4f),
-                ("alehouse's yard door", Map("ShortMeasure", new Vector3((d[0] + d[1]) * 0.5f, 0f, (d[4] + d[5]) * 0.5f)), 0.9f),
             };
             for (int open = -1; open < ways.Length; open++)
             {
@@ -322,13 +321,13 @@ namespace Tests.EditMode
                         for (int step = 0; end != start; step++, end = from[end])
                             if (step % 5 == 0) where = $" ({minX + end.Item1 * cell:F1}, {minZ + end.Item2 * cell:F1})" + where;
                     Assert.IsFalse(outside, "with every way shut the yard leaks along" + where);
-                    // Wherever a man can stand with the ways in shut is ground of one of the two restricted areas, but for the step at the alehouse's door.
+                    // Wherever a man can stand with the ways in shut is ground of one of the two restricted areas.
                     var free = new List<string>();
                     for (int i = 0; i < columns; i++)
                         for (int k = 0; k < rows; k++)
                         {
                             var at = new Vector2(minX + i * cell, minZ + k * cell);
-                            if (seen[i, k] && Vector2.Distance(at, ways[2].at) > 1.6f && !Restricted(YARD, World(at.x, height, at.y)) && !Restricted(STORES, World(at.x, height, at.y))) free.Add($"({at.x:F1}, {at.y:F1})");
+                            if (seen[i, k] && !Restricted(YARD, World(at.x, height, at.y)) && !Restricted(STORES, World(at.x, height, at.y))) free.Add($"({at.x:F1}, {at.y:F1})");
                         }
                     Assert.IsEmpty(free, "unrestricted ground inside: " + string.Join(" ", free));
                 }
@@ -355,7 +354,7 @@ namespace Tests.EditMode
         [Test]
         public void EverySpot_HasRoomToStand()
         {
-            foreach ((string piece, string spot) in new[] { ("ShortMeasure", "roadSpot"), ("Tower", "watchman"), ("Tower", "sergeant"),
+            foreach ((string piece, string spot) in new[] { ("Tower", "watchman"), ("Tower", "sergeant"),
                          ("Well", "yardEdwy"), ("Well", "yardFarmWatch"), ("Well", "yardQuarryRoad"), ("Pell_0", "drillNorthPost"), ("Pell_0", "drillNightPatrol") })
                 AssertBodyFits(Piece(piece), Point(_facts.Anchor(spot)), spot);
             Transform root = _instance.transform;
@@ -368,6 +367,7 @@ namespace Tests.EditMode
         {
             var ladders = _instance.GetComponentsInChildren<Ladder>(true);
             Assert.AreEqual(1, ladders.Length);
+            Assert.IsNotNull(ladders[0].Skin, "a skin puts the rungs where the climb clips look for them");
             Transform tower = Piece("Tower"), ladder = ladders[0].transform;
             Assert.AreEqual(tower, ladder.parent, "the ladder moves with the tower");
             foreach (JToken piece in Parts()["pieces"])
@@ -409,7 +409,7 @@ namespace Tests.EditMode
             foreach ((string what, Vector3 at) in new[]
                      {
                          ("the fort road", World(-9f, 1.1f, -35f)), ("the road before the gate", World(-11.3f, 1.1f, -35f)), ("the alley at the hatch", World(-32f, 1.5f, -22.1f)), ("the queue", World(-31.8f, 1.5f, -21f)),
-                         ("the alehouse", In("ShortMeasure", "roomAlehouse")), ("its road door", In("ShortMeasure", "doorRoad")), ("its yard door", In("ShortMeasure", "doorYard")), ("Harl's spot", In("ShortMeasure", "roadSpot")),
+                         ("the tavern's guards' corner", World(-15f, 1.75f, -26f)), ("the tavern's back rooms", World(-25f, 1.75f, -26f)),
                      })
                 Assert.IsFalse(Restricted(YARD, at) || Restricted(STORES, at), what + " is free");
             // The two areas never overlap: no point of a stores box lies in a yard box.
@@ -427,11 +427,11 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_OffByDefault()
         {
-            var names = new List<string> { "HearthFire", "AlehouseHearth", "SergeantCandle", "BarracksLantern", "PorchLantern", "AlehouseLantern", "GateLantern", "SecondGateLantern" };
+            var names = new List<string> { "HearthFire", "SergeantCandle", "BarracksLantern", "PorchLantern", "GateLantern", "SecondGateLantern" };
             foreach (Light light in _instance.GetComponentsInChildren<Light>(true))
             {
                 Transform holder = light.transform.parent;
-                Assert.IsTrue(names.Remove(holder.name), $"no other light than the eight ('{holder.name}')");
+                Assert.IsTrue(names.Remove(holder.name), $"no other light than the six ('{holder.name}')");
                 Assert.IsNotNull(holder.GetComponent<ClockNightLight>(), holder.name);
                 Assert.IsFalse(light.enabled, holder.name + ": the clock switches it on");
             }

@@ -271,6 +271,7 @@ and `charcoal-clamp` features of `layout.json`. Reference: `Art/Artworks/Startin
 
 - Wood comes in at the tally, is sawn, seasons under the long open shed and goes to the carpenters, while offcuts feed
   the clamp and its charcoal feeds the forge.
+- The carpenters' shop is a 9 × 6 m graybox by the wood gate (−41, −1.3) since the tavern took its plot: final look open.
 - `path-timberworks` is paint only, so moving it needs a terrain run. It leaves the wood road at x −30 and joins the fort
   road at z −10.5.
 - The forge and the Company store are one generated range, `TimberYard/ForgeStore` (forge, cart passage with a loft over
@@ -287,14 +288,14 @@ and `charcoal-clamp` features of `layout.json`. Reference: `Art/Artworks/Startin
 ## Garrison quarter
 
 The guards' closed quarter under the fort ramp, south of the Timberworks. The Sites root `Garrison` is an instance of
-the generated garrison prefab (31 movable pieces, `Prefabs/World/Garrison/CLAUDE.md`; spec `spec-area-1-garrison`). The
-graybox of `Editor/World/Area1Garrison` (features `garrison-barracks`, `staff-house`, `short-measure`, `grain-store`,
+the generated garrison prefab (27 movable pieces, `Prefabs/World/Garrison/CLAUDE.md`; spec `spec-area-1-garrison`). The
+graybox of `Editor/World/Area1Garrison` (features `garrison-barracks`, `staff-house`,
 `drill-yard`, `workers-graves`, `garrison-well`, `garrison-bell` of `layout.json`) is its fallback.
 
-- **Closed:** the buildings' backs and six log walls. Ways in: the main gate on the fort road (−12.4, −34.9), the second
-  gate in the north alley (−30, −25.4), and the alehouse, from its road door to its yard door. No locks.
+- **Closed:** the buildings' backs, six log walls and the tavern's south and west walls. Ways in: the main gate on the fort road (−12.4, −34.9), the second
+  gate in the north alley (−30, −25.4), and the tavern's guards' corner. No locks.
 - **Restricted:** `RA_Garrison` (yard, barracks, staff house, gate tower) until the player joins the Company;
-  `RA_GarrisonStores` (armoury, ledger room) always. The Short Measure and the alley with the pay hatch are free.
+  `RA_GarrisonStores` (armoury, ledger room) always. The alley with the pay hatch is free.
 - **Edwy** (`GateGuard`, 14–21 at the well) can be reached there only by trespassing; he is at his gate 21–06.
 - The gate tower's deck (y about 4.4) looks down the fort road, onto the fields gate and into the yard. The alarm bell
   hangs on it.
@@ -304,12 +305,28 @@ graybox of `Editor/World/Area1Garrison` (features `garrison-barracks`, `staff-ho
   now come from `camp-ground.json` (`garrison-*`).
 - `Camp/CompanyHouse` is the fort, so the new house is `staff-house` in the tools and "Company staff house" in the docs.
 - The armoury (the barracks' stone east end) and the staff house's ledger room stand open behind their restricted area,
-  with no loot yet; the grain store is closed with a barred door. Later theft quests use all three.
+  with no loot yet, like the tavern's ration store. Later theft quests use all three.
 - Graybox only: `BuildHouseShell` takes an optional door position and minimum ramp, because the default 4 m ramp would cross the spine
   on flat ground. The fixed doors and props set each plot's minimum size, which Sites checks.
 - The north alley, east of the staff house, runs outside the walls from the fort road to the pay hatch and the second gate.
 - Keep props at the barracks under 1.2 m: its eave is out of jump reach, and from the ridge a jump could clear the
   palisade 4 m away.
+
+---
+
+## The Short Measure
+
+The tavern on the fort road, north of the garrison (x −27.4..−11.6, z −28.9..−13.6). The Sites root `ShortMeasure` is an instance of
+the generated tavern prefab (21 movable pieces, `Prefabs/World/ShortMeasure/CLAUDE.md`; look `SHORT_MEASURE_CONCEPTS.md`).
+
+- **Free to all:** porch, common room (open to the roof, middle kept empty for brawls), gallery, three guest rooms, dormitory, balcony on
+  the road, back alley.
+- **`RA_ShortMeasureGuards`:** the guards' corner, until the player joins the Company. It leads to the garrison's yard.
+- **`RA_ShortMeasure`:** the house's rooms: kitchen, ration store, cask room, cellar, keeper's room.
+- **Ways in:** main door (road), kitchen door and barrel hatch (back alley, the hatch down a ladder into the cellar), yard door.
+- The balcony stands 2.1 m from the gate tower's deck, close enough to jump. Room 2's window opens over a lean-to in the yard.
+- Nobody lives or works in it yet: beds are furniture, no keeper, no loot. Harl stands outside at night (`Spot_RacketGuard_Night`).
+- The cellar is a room under a terrain hole. A terrain rebuild must replay the sculpt capture, or the ground comes back in it.
 - The graves are on the low bank at the toe of the moved fence, with mounds along the contour. That bank is gullied from
   the hand flatten, so some mounds overhang. Their numbers are TextMeshPro objects, because a legacy `TextMesh` with the
   built-in font material draws through the ground.

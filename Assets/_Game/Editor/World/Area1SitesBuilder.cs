@@ -138,7 +138,6 @@ namespace Game.Editor.World
         private const string GARRISON_BARRACKS_FEATURE = "garrison-barracks";
         private const string STAFF_HOUSE_FEATURE = "staff-house";
         private const string SHORT_MEASURE_FEATURE = "short-measure";
-        private const string GRAIN_STORE_FEATURE = "grain-store";
         private const string DRILL_YARD_FEATURE = "drill-yard";
         private const string WORKERS_GRAVES_FEATURE = "workers-graves";
         private const string GARRISON_WELL_FEATURE = "garrison-well";
@@ -148,7 +147,7 @@ namespace Game.Editor.World
         private static readonly (string Id, float MinWidth, float MinDepth)[] GarrisonPlots =
         {
             (GARRISON_BARRACKS_FEATURE, 14f, 5f), (STAFF_HOUSE_FEATURE, 12f, 5f), (SHORT_MEASURE_FEATURE, 11f, 5f),
-            (GRAIN_STORE_FEATURE, 4f, 3f), (DRILL_YARD_FEATURE, 12f, 6f), (WORKERS_GRAVES_FEATURE, 2f, 5f),
+            (DRILL_YARD_FEATURE, 12f, 6f), (WORKERS_GRAVES_FEATURE, 2f, 5f),
         };
 
         private static readonly string[] GarrisonPoints = { GARRISON_WELL_FEATURE, GARRISON_BELL_FEATURE, "reserve-kennels", "reserve-barber" };
@@ -638,9 +637,8 @@ namespace Game.Editor.World
             Area1Timberworks.BuildCarpentersShop(Area1BlockoutBuilder.Position(features[CARPENTERS_SHOP_FEATURE]), terrain, timber, timberworks);
             Area1Timberworks.BuildCharcoalClamp(Area1BlockoutBuilder.Position(features[CHARCOAL_CLAMP_FEATURE]), terrain, timber, stone, timberworks);
             // The garrison is one generated prefab in movable pieces (GarrisonBuilder); only the workers' graves are still built
-            // here, beside them. Without the prefab, or with a layout that moved the barracks or the alehouse, the graybox quarter.
-            bool garrisonSeated = GarrisonBuilder.CanSeat(Area1BlockoutBuilder.Position(features[GARRISON_BARRACKS_FEATURE]), Area1BlockoutBuilder.Position(features[SHORT_MEASURE_FEATURE]),
-                out GarrisonBuilder.Facts garrisonFacts, out string garrisonProblem);
+            // here, beside them. Without the prefab, or with a layout that moved the barracks, the graybox quarter.
+            bool garrisonSeated = GarrisonBuilder.CanSeat(Area1BlockoutBuilder.Position(features[GARRISON_BARRACKS_FEATURE]), out GarrisonBuilder.Facts garrisonFacts, out string garrisonProblem);
             Transform garrison = NewRoot(root.transform, GARRISON, garrisonSeated ? AssetDatabase.LoadAssetAtPath<GameObject>(GarrisonBuilder.PREFAB_PATH) : null);
             if (garrisonSeated) GarrisonBuilder.Seat(garrison, garrisonFacts);
             else
@@ -648,11 +646,18 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"{garrisonProblem}: built the graybox garrison instead (the guards' beds stand on the floor, inside its bunk blocks, until the prefab is seated again).");
                 Area1Garrison.BuildBarracks(Plot(features[GARRISON_BARRACKS_FEATURE]), terrain, timber, stone, garrison);
                 Area1Garrison.BuildStaffHouse(Plot(features[STAFF_HOUSE_FEATURE]), terrain, timber, stone, garrison);
-                Area1Garrison.BuildShortMeasure(Plot(features[SHORT_MEASURE_FEATURE]), terrain, timber, stone, garrison);
-                Area1Garrison.BuildGrainStore(Plot(features[GRAIN_STORE_FEATURE]), terrain, timber, stone, garrison);
                 Area1Garrison.BuildDrillYard(Plot(features[DRILL_YARD_FEATURE]), Area1BlockoutBuilder.Position(features[GARRISON_WELL_FEATURE]), Area1BlockoutBuilder.Position(features[GARRISON_BELL_FEATURE]), terrain, timber, stone, garrison);
             }
             Area1Garrison.BuildGraves(Plot(features[WORKERS_GRAVES_FEATURE]), terrain, timber, stone, garrison);
+            // The tavern whose walls close the garrison's north-east corner is a generated prefab of its own (ShortMeasureBuilder).
+            bool tavernSeated = ShortMeasureBuilder.CanSeat(Area1BlockoutBuilder.Position(features[SHORT_MEASURE_FEATURE]), out ShortMeasureBuilder.Facts tavernFacts, out string tavernProblem);
+            Transform tavern = NewRoot(root.transform, ShortMeasureBuilder.ROOT, tavernSeated ? AssetDatabase.LoadAssetAtPath<GameObject>(ShortMeasureBuilder.PREFAB_PATH) : null);
+            if (tavernSeated) ShortMeasureBuilder.Seat(tavern, tavernFacts);
+            else
+            {
+                GameLog.Error(TAG, $"{tavernProblem}: built the graybox tavern instead (one open floor whose door gives on the garrison yard). Until the prefab is seated again the barrel hatch's terrain hole lies open in the alley, and Camp/ShortMeasure's doors and the areas RA_ShortMeasure and RA_ShortMeasureGuards stand in it: switch those off.");
+                Area1Garrison.BuildShortMeasure(Plot(features[SHORT_MEASURE_FEATURE]), terrain, timber, stone, tavern);
+            }
             Transform farm = NewRoot(root.transform, FARM);
             Area1Farm.BuildManagerHouse(Plot(features["farm-manager-house"]), terrain, timber, stone, farm);
             Area1Farm.BuildTitheBarn(Plot(features["tithe-barn"]), terrain, timber, stone, farm);
@@ -750,6 +755,7 @@ namespace Game.Editor.World
             if (yardSeated) StoneworksBuilder.Seat(root.transform.Find(WORKSHOP_YARD), yardFacts);
             if (forgeSeated) ForgeStoreBuilder.Seat(root.transform.Find(TIMBER_YARD + "/" + ForgeStoreBuilder.ROOT), forgeFacts);
             if (garrisonSeated) GarrisonBuilder.Seat(root.transform.Find(GARRISON), garrisonFacts);
+            if (tavernSeated) ShortMeasureBuilder.Seat(root.transform.Find(ShortMeasureBuilder.ROOT), tavernFacts);
             if (fortSeated) FortWallsBuilder.Seat(root.transform.Find(FORT), fortFacts);
             if (fortGateSeated) CampGatesBuilder.Seat(root.transform.Find(RAMP_GATE), fortGateFacts);
             if (fieldsGateSeated) CampGatesBuilder.Seat(root.transform.Find(RAMP_GATE + "/" + FIELDS_GATE), fieldsGateFacts);

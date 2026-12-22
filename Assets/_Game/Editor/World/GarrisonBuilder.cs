@@ -16,11 +16,11 @@ namespace Game.Editor.World
     /// The garrison, the guards' closed quarter: the prefab built round the Blender model
     /// (<c>Art/Environment/Camp/models/garrison</c>) and the command that settles what the scene owns in it. The prefab is a
     /// set of <b>pieces</b>, each one object under <c>Pieces</c>: the barracks with the armoury, the staff house with its
-    /// porch, the Short Measure, the grain store, the gate tower, both gates and their leaves, the log walls that close the
+    /// porch, the gate tower, both gates and their leaves, the log walls that close the
     /// gaps, and the yard's things. A piece moved by hand takes its meshes, colliders and lights along, and the Hand Edits
     /// window keeps the move through a Sites run. <see cref="Area1SitesBuilder"/> seats it as the root <c>Garrison</c>, its
-    /// origin at the layout's <c>garrison-barracks</c> on world y 0, not turned. Look:
-    /// <c>Art/Environment/Camp/GARRISON_CONCEPTS.md</c>.
+    /// origin at the layout's <c>garrison-barracks</c> on world y 0, not turned. The tavern that closes its north-east corner is
+    /// <see cref="ShortMeasureBuilder"/>'s. Look: <c>Art/Environment/Camp/GARRISON_CONCEPTS.md</c>.
     /// </summary>
     public static class GarrisonBuilder
     {
@@ -41,9 +41,9 @@ namespace Game.Editor.World
         private const string LADDER_EVENT = "Assets/_Game/Data/Events/OnLadderRequested.asset";
         internal const string ROOT = "Garrison";
         internal const string PIECES = "Pieces";
-        internal const string BARRACKS = "Barracks", STAFF = "StaffHouse", ALEHOUSE = "ShortMeasure", TOWER = "Tower";
+        internal const string BARRACKS = "Barracks", STAFF = "StaffHouse", TOWER = "Tower";
         /// <summary>The pieces the place command reads: the scene must hold them, switched on.</summary>
-        private static readonly string[] Needed = { BARRACKS, STAFF, ALEHOUSE, TOWER };
+        private static readonly string[] Needed = { BARRACKS, STAFF, TOWER };
         internal const int VERSION = 1;
         private const float POSE_TOLERANCE = 0.05f;
         private const string MATERIAL_PREFIX = "M_Camp_";
@@ -54,8 +54,8 @@ namespace Game.Editor.World
         /// <summary>The fires and lamps, to be judged in Play at 23:00: each lights a few metres and no more.</summary>
         private static readonly (string name, Color color, float intensity, float range)[] Lights =
         {
-            ("HearthFire", new Color(1f, 0.6f, 0.32f), 6f, 8f), ("AlehouseHearth", new Color(1f, 0.6f, 0.32f), 6f, 8f), ("SergeantCandle", new Color(1f, 0.6f, 0.32f), 2.5f, 5f),
-            ("BarracksLantern", new Color(1f, 0.7f, 0.42f), 4f, 6f), ("PorchLantern", new Color(1f, 0.7f, 0.42f), 4.5f, 7f), ("AlehouseLantern", new Color(1f, 0.7f, 0.42f), 5f, 7f),
+            ("HearthFire", new Color(1f, 0.6f, 0.32f), 6f, 8f), ("SergeantCandle", new Color(1f, 0.6f, 0.32f), 2.5f, 5f),
+            ("BarracksLantern", new Color(1f, 0.7f, 0.42f), 4f, 6f), ("PorchLantern", new Color(1f, 0.7f, 0.42f), 4.5f, 7f),
             ("GateLantern", new Color(1f, 0.7f, 0.42f), 5f, 7f), ("SecondGateLantern", new Color(1f, 0.7f, 0.42f), 4f, 6f),
         };
 
@@ -75,7 +75,6 @@ namespace Game.Editor.World
         /// Points are x, y, z, yaw; rooms and doorways x, x, y, y, z, z; each in the frame of the piece it belongs to.
         /// <c>mainGate</c> and <c>secondGate</c> are x, x, z, z, their heads a height over the ground, <c>barrel</c> and
         /// <c>crate</c> x, z in the barracks' frame.
-        /// <c>alehouseFeature</c> is world x, z.
         /// </summary>
         private static readonly (string name, int count)[] Anchors =
         {
@@ -83,17 +82,15 @@ namespace Game.Editor.World
             ("jug", 4), ("goblet", 4), ("tallowCandle", 4), ("tinMug", 4), ("barrel", 2), ("crate", 2),
             ("roomBarracks", 6), ("roomArmoury", 6), ("doorBarracks", 6), ("doorArmoury", 6),
             ("roomStaff", 6), ("roomLedger", 6), ("porch", 6), ("doorStaff", 6), ("doorLedger", 6), ("hatch", 6), ("porchSteps", 4),
-            ("roomAlehouse", 6), ("doorRoad", 6), ("doorYard", 6), ("roadSpot", 4),
             ("roomTower", 6), ("deckTower", 6), ("doorTower", 6), ("watchman", 4), ("sergeant", 4),
             ("wellBench", 4), ("yardEdwy", 4), ("yardFarmWatch", 4), ("yardQuarryRoad", 4), ("drillNorthPost", 4), ("drillNightPatrol", 4),
-            ("mainGate", 4), ("mainGateHead", 1), ("secondGate", 4), ("secondGateHead", 1), ("mess", 4), ("alehouseFeature", 2),
+            ("mainGate", 4), ("mainGateHead", 1), ("secondGate", 4), ("secondGateHead", 1), ("mess", 4),
         };
 
         // Scene objects the place command edits (hand-owned, so found by rooted path: an authoring command, not a builder).
         private const string SEATED = "/Area1_Blockout/" + ROOT;
         private const string SPOTS = "/NpcRoutineSpots";
         private const string AREAS = "/RestrictedAreas";
-        private const string ALEHOUSE_SPOT = SPOTS + "/Spot_RacketGuard_Night";
         internal const string WATCHMAN_SPOT = "Spot_Garrison_Watchman";   // unused until a later spec puts men there
         internal const string SERGEANT_SPOT = "Spot_Garrison_Sergeant";
         internal const string YARD_AREA = "RA_Garrison";
@@ -154,16 +151,6 @@ namespace Game.Editor.World
 
             public Vector3 Origin => new Vector3(Centre.x, 0f, Centre.y);
 
-            /// <summary>World x, z of the layout's <c>short-measure</c>, which the same prefab covers.</summary>
-            public Vector2 Alehouse
-            {
-                get
-                {
-                    float[] at = Anchor("alehouseFeature");
-                    return new Vector2(at[0], at[1]);
-                }
-            }
-
             public float[] Anchor(string name) => Numbers(Anchors[name]);
         }
 
@@ -215,7 +202,7 @@ namespace Game.Editor.World
                 return false;
             }
             if (!GuardPostBuilder.TryReadPieces(parts, out HashSet<string> seen, out problem)) return false;
-            foreach (string needed in new[] { BARRACKS, STAFF, ALEHOUSE, TOWER })
+            foreach (string needed in new[] { BARRACKS, STAFF, TOWER })
                 if (!seen.Contains(needed))
                 {
                     problem = $"no piece '{needed}'";
@@ -321,7 +308,7 @@ namespace Game.Editor.World
         /// Whether a piece (the prefab's or the scene's) was built from these parts: its floors are where they say. A parts
         /// file newer than the prefab would settle beds and men on floors that are not there. In the prefab
         /// (<paramref name="isPrefab"/>) every piece also stands where they say, with their colliders and its meshes. In the
-        /// scene a piece may be moved or deleted by hand; only the four buildings the command reads must be there.
+        /// scene a piece may be moved or deleted by hand; only the three buildings the command reads must be there.
         /// </summary>
         private static bool BuiltFrom(Transform pieces, JObject parts, bool isPrefab, out string stale)
         {
@@ -437,6 +424,7 @@ namespace Game.Editor.World
             var flag = AssetDatabase.LoadAssetAtPath<Material>(FLAG);
             var ladderConfig = AssetDatabase.LoadAssetAtPath<LadderConfigSO>(LADDER_CONFIG);
             var ladderEvent = AssetDatabase.LoadAssetAtPath<GameEventSO_LadderRequest>(LADDER_EVENT);
+            var ladderSkin = AssetDatabase.LoadAssetAtPath<LadderSkinSO>(LadderVisualBuilder.HUT_SKIN);
             var absent = new List<string>();
             if (model == null) absent.Add($"{MODEL_PATH} (run {SCRIPT})");
             if (lantern == null) absent.Add(LANTERN_PATH);
@@ -445,6 +433,7 @@ namespace Game.Editor.World
             if (flag == null) absent.Add(FLAG);
             if (ladderConfig == null) absent.Add(LADDER_CONFIG);
             if (ladderEvent == null) absent.Add(LADDER_EVENT);
+            if (ladderSkin == null || ladderSkin.Stringer.material == null || ladderSkin.Rung.material == null) absent.Add(LadderVisualBuilder.HUT_SKIN + " (with both its materials)");
             foreach ((string _, string material) in Slots)
                 if (AssetDatabase.LoadAssetAtPath<Material>(material) == null) absent.Add(material);
             if (absent.Count > 0)
@@ -466,7 +455,7 @@ namespace Game.Editor.World
                     var piece = (JObject)token;
                     GuardPostBuilder.BuildPiece(pieces, source.transform, piece, lantern, dayNight, glow, flag);
                     Transform holder = pieces.Find((string)piece["name"]);
-                    foreach (JToken ladder in piece["ladders"]) CampGatesBuilder.BuildLadder(holder, (JObject)ladder, ladderConfig, ladderEvent);
+                    foreach (JToken ladder in piece["ladders"]) CampGatesBuilder.BuildLadder(holder, (JObject)ladder, ladderConfig, ladderEvent, ladderSkin);
                     foreach (JToken lamp in piece["lamps"]) GuardPostBuilder.BuildLamp(holder, (JObject)lamp, dayNight, glow);
                 }
                 Object.DestroyImmediate(source);   // every mesh went to its piece
@@ -560,11 +549,10 @@ namespace Game.Editor.World
         // ------------------------------------------------------------------------------------ Sites
 
         /// <summary>
-        /// Whether the generated garrison can stand for the layout's <c>garrison-barracks</c> and <c>short-measure</c>: the
-        /// prefab exists with what it was built from, the parts file reads, and the layout has both places the model was
-        /// built for. False, with what is wrong, otherwise (the tool then builds the graybox garrison).
+        /// Whether the generated garrison can stand for the layout's <c>garrison-barracks</c>: the prefab exists
+        /// with what it was built from, the parts file reads, and the layout has the place the model was built for. False, with what is wrong, otherwise (the tool then builds the graybox garrison).
         /// </summary>
-        public static bool CanSeat(Vector2 barracksAt, Vector2 alehouseAt, out Facts facts, out string problem)
+        public static bool CanSeat(Vector2 barracksAt, out Facts facts, out string problem)
         {
             facts = default;
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PREFAB_PATH);
@@ -602,10 +590,9 @@ namespace Game.Editor.World
                     problem = $"{PREFAB_PATH}: '{renderer.name}' has lost a material";
                     return false;
                 }
-            if (Vector2.Distance(barracksAt, facts.Centre) > POSE_TOLERANCE || Vector2.Distance(alehouseAt, facts.Alehouse) > POSE_TOLERANCE)
+            if (Vector2.Distance(barracksAt, facts.Centre) > POSE_TOLERANCE)
             {
-                problem = $"the layout has the garrison-barracks at {barracksAt} and the short-measure at {alehouseAt}, the model at {facts.Centre} and {facts.Alehouse}: " +
-                          $"change CENTRE / ALEHOUSE_FEATURE in {SCRIPT} and rebuild, or move the layout back";
+                problem = $"the layout has the garrison-barracks at {barracksAt}, the model at {facts.Centre}: change CENTRE in {SCRIPT} and rebuild, or move the layout back";
                 return false;
             }
             return true;
@@ -633,8 +620,7 @@ namespace Game.Editor.World
         /// <summary>
         /// Settles the hand-owned objects in the garrison <b>as it stands in the scene</b>, so after moving a building by
         /// hand, run it again: the six beds (on the floor, each owner getting in at its foot), two chests and the things on
-        /// the table follow <c>Barracks</c>; the bench and three guards' spots follow <c>Well</c>, two <c>Pell_0</c>; Harl's night spot follows <c>ShortMeasure</c>, on its road side; the watchman's
-        /// and the sergeant's spots follow <c>Tower</c>. The barrel and the crate that stood in the front log wall move
+        /// the table follow <c>Barracks</c>; the bench and three guards' spots follow <c>Well</c>, two <c>Pell_0</c>; the watchman's and the sergeant's spots follow <c>Tower</c>. The barrel and the crate that stood in the front log wall move
         /// once. The two restricted areas (the yard and its rooms, the Company's until the player is one of them; the
         /// armoury and the ledger room, always) are hand-owned: built only when missing, and only <see cref="ResetAreas"/>
         /// rebuilds them. Everything is checked before anything changes; it never saves and never bakes.
@@ -651,7 +637,7 @@ namespace Game.Editor.World
                 if (target == null) missing.Add(path);
                 else found[path] = target.transform;
             }
-            foreach (string path in new[] { SPOTS, AREAS, ALEHOUSE_SPOT }) Need(path);
+            foreach (string path in new[] { SPOTS, AREAS }) Need(path);
             foreach ((string path, string _) in Things) Need(path);
             foreach ((string path, string _, string _) in InTheYard) Need(path);
             foreach ((string path, string _, float _) in Beds)
@@ -666,7 +652,7 @@ namespace Game.Editor.World
                 return false;
             }
 
-            Transform barracks = pieces.Find(BARRACKS), alehouse = pieces.Find(ALEHOUSE), tower = pieces.Find(TOWER);
+            Transform barracks = pieces.Find(BARRACKS), tower = pieces.Find(TOWER);
             foreach ((string path, string anchor, float approach) in Beds)
             {
                 float[] at = facts.Anchor(anchor);
@@ -678,7 +664,6 @@ namespace Game.Editor.World
             foreach ((string path, string anchor) in Things) Move(found[path], barracks, facts.Anchor(anchor));
             foreach ((string path, string piece, string anchor) in InTheYard)
                 if (pieces.Find(piece) is Transform with && with != null) Move(found[path], with, facts.Anchor(anchor));
-            Move(found[ALEHOUSE_SPOT], alehouse, facts.Anchor("roadSpot"));
             Move(Spot(found[SPOTS], WATCHMAN_SPOT), tower, facts.Anchor("watchman"));
             Move(Spot(found[SPOTS], SERGEANT_SPOT), tower, facts.Anchor("sergeant"));
 
@@ -698,7 +683,7 @@ namespace Game.Editor.World
 
             int built = BuildAreas(found[AREAS], pieces, facts, company, member, false);
             EditorSceneManager.MarkSceneDirty(pieces.gameObject.scene);
-            GameLog.Info(TAG, $"Garrison settled: {Beds.Length} beds, chests, the table's things, the bench and eight spots; {cleared} props moved out of the front wall; {built} restricted areas built, " +
+            GameLog.Info(TAG, $"Garrison settled: {Beds.Length} beds, chests, the table's things, the bench and seven spots; {cleared} props moved out of the front wall; {built} restricted areas built, " +
                               $"{2 - built} left as they are (hand-owned; Tools/World/Reset Garrison Restricted Areas rebuilds them). Rebake and save.");
             return true;
         }

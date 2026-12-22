@@ -1,7 +1,7 @@
 """Area 1 garrison: the guards' closed quarter. Barracks with the stone armoury, the chiefs' raised staff house with its
-porch and pay hatch, the Short Measure (the alehouse in the wall), the grain store on stilts, the gate tower with the
-sergeant's room, both gates, the log walls between the buildings, and the yard (mess under canvas, arms bench, well,
-pells, butts, queue rail).
+porch and pay hatch, the gate tower with the sergeant's room, both gates, the log walls between the buildings, and the
+yard (mess under canvas, arms bench, well, pells, butts, queue rail). The tavern that closes its north-east corner is a
+model of its own (models/short measure), whose walls the alley's and the tower's log walls end against.
 
 Run in Blender (5.x):  blender -b -P build_garrison.py [-- <another output folder>]
 or from a session:      runpy.run_path(r"...\\build_garrison.py", run_name="garrison_run")["main"]()
@@ -41,7 +41,6 @@ LOG, TIP, STRAW, CANVAS, LINEN = range(10, 15)
 
 # --- Build brief (world x, z; y above the piece's origin) -----------------------------------------
 CENTRE = (-23.0, -41.7)               # the layout's garrison-barracks: the prefab's origin
-ALEHOUSE_FEATURE = (-17.0, -25.6)     # the layout's short-measure, which the same prefab covers
 DOOR_HEAD = 2.15
 
 BARRACKS = (-23.0, -41.7, 17.2, 0.77)          # x, z, yaw, floor
@@ -65,16 +64,6 @@ PORCH = (4.95, 4.8)                             # deck edge, post line
 PORCH_POSTS = (-5.8, -3.0, -0.2, 1.8, 3.8, 5.8)
 STEPS_X = -1.6
 
-ALE = (-17.0, -25.6, 180.0, 0.62)
-ALE_HALF = (5.5, 3.25)
-ALE_WALL, ALE_PEAK, ALE_TAN = 3.0, 5.3, 0.677
-ALE_ROAD_DOOR = (-0.1, 1.1)                     # in the road gable: z, z
-ALE_YARD_DOOR = (-2.6, -1.4)                    # in the yard wall: x, x
-
-GRAIN = (-24.96, -24.66, 86.0, 0.62)
-GRAIN_HALF = (2.5, 2.0)
-GRAIN_FLOOR, GRAIN_WALL, GRAIN_PEAK, GRAIN_TAN = 1.31, 3.2, 4.6, 0.65
-
 TOWER = (-12.4, -31.6, 0.0, 0.16)
 TOWER_HALF = 1.6
 RUNG_FIRST, RUNG = 0.2, 0.245                   # where the climb clips put hands and feet (build_camp_gates.py)
@@ -93,10 +82,10 @@ SECOND_HALF, SECOND_POST = 1.16, 0.16
 LOG_WALLS = (                                   # name, from, to, height, the yard's side
     ("Wall_Front", (-12.45, -36.86), (-15.0, -41.4), 3.2, (-1.0, 0.0)),
     ("Wall_Alley_W", (-32.85, -25.4), (-31.45, -25.4), 3.1, (0.0, -1.0)),
-    ("Wall_Alley_E", (-28.55, -25.4), (-27.1, -25.4), 3.1, (0.0, -1.0)),
+    ("Wall_Alley_E", (-28.55, -25.4), (-27.45, -25.4), 3.1, (0.0, -1.0)),
     ("Wall_Bank", (-45.2, -25.0), (-49.3, -25.0), 3.1, (0.0, -1.0)),
     ("Wall_Armoury", (-16.2, -46.3), (-16.9, -47.2), 3.1, (-1.0, 0.0)),
-    ("Wall_Tower", (-11.42, -28.78), (-11.3, -29.97), 3.1, (-1.0, 0.0)),
+    ("Wall_Tower", (-11.58, -28.95), (-11.3, -29.97), 3.1, (-1.0, 0.0)),
 )
 MESS = (-21.65, -35.75)
 GRINDSTONE = (-17.6, -37.6, 0.0)
@@ -118,8 +107,7 @@ RESTRICTED = (
     (YARD, "Palisade", "", (-46.0, -37.0, 23.5), (0.4, 16.1, 0.0, 3.0, 0.3, 4.2)),
     (YARD, "Bank", "", (0.0, 0.0, 0.0), (-47.4, -45.0, 0.0, 4.5, -32.0, -25.2)),
     (YARD, "BankEnd", "", (0.0, 0.0, 0.0), (-49.3, -47.4, 0.0, 5.0, -28.4, -25.2)),
-    (YARD, "SecondGate", "", (0.0, 0.0, 0.0), (-33.0, -27.0, 0.0, 3.0, -28.95, -25.6)),
-    (YARD, "StoreSteps", "", (0.0, 0.0, 0.0), (-27.2, -22.65, 0.0, 3.0, -28.95, -27.3)),
+    (YARD, "SecondGate", "", (0.0, 0.0, 0.0), (-33.0, -27.55, 0.0, 3.0, -28.95, -25.6)),
     (YARD, "BarracksFront", "Barracks", None, (-7.4, 7.3, -0.8, 2.3, 2.6, 7.3)),
     (YARD, "BarracksBack", "Barracks", None, (-7.4, 7.2, -0.8, 2.3, -3.9, -2.85)),
     (YARD, "FrontWall", "Wall_Front", None, None),
@@ -751,192 +739,6 @@ class Garrison(ForgeStore):
             m.box((x - 0.025, 0.0, line - 0.02), (x + 0.025, 2.0, line + 0.33), 1, FRAME)
         self.solid(name, (a - 0.03, 0.0, line - 0.02), (b + 0.03, 2.0, line + 0.33), block=0.05)
 
-    def short_measure(self):
-        rng = self.rng
-        self.piece("ShortMeasure", ALE[0], ALE[1], ALE[2], ALE[3])
-        walls, frame, stone, props, furn = (self.m(n) for n in ("Walls", "Frame", "Stone", "Props", "Furniture"))
-        hx, hz = ALE_HALF
-        top, foot = ALE_WALL, -0.95
-        road, yard = (ALE_ROAD_DOOR[0], ALE_ROAD_DOOR[1], 0.0, DOOR_HEAD), (ALE_YARD_DOOR[0], ALE_YARD_DOOR[1], 0.0, DOOR_HEAD)
-        window, yard_window = (-1.95, -1.1, 1.1, 1.85), (1.6, 2.6, 1.1, 1.85)
-        for a, b, out, face in (((-hx - 0.1, hz + 0.1), (hx + 0.1, hz + 0.1), (0.0, 1.0), True), ((-hx - 0.1, -hz - 0.1), (-hx - 0.1, hz + 0.1), (-1.0, 0.0), True),
-                                ((-hx - 0.1, -hz - 0.1), (hx + 0.1, -hz - 0.1), (0.0, -1.0), True), ((hx + 0.1, -hz - 0.1), (hx + 0.1, hz + 0.1), (1.0, 0.0), False)):
-            self.footing(a, b, out, foot, -0.04, face=face)
-        self.floorboards(-hx + 0.02, hx - 0.02, -hz + 0.02, hz - 0.02)
-        self.walk("Floor_Walk", (0.0, -0.1, 0.0), (hx * 2.0, 0.2, hz * 2.0))
-        # upright boards on a light frame: the public house, not the guards' work
-        lz, lx = hz - 0.05, hx - 0.05
-        self.planks(walls, True, lz, -hx, hx, -0.05, top + 0.05, holes=(yard, yard_window))
-        self.planks(walls, True, -lz, -hx, hx, -0.05, top + 0.05)
-        under = lambda z: ALE_PEAK - abs(z) * ALE_TAN - 0.03
-        self.planks(walls, False, -lx, -hz + 0.05, hz - 0.05, -0.05, under, holes=(road, window))
-        self.planks(walls, False, lx, -hz + 0.05, hz - 0.05, -0.05, under)
-        posts = (-5.33, -2.75, -1.25, 1.45, 2.75, 5.33)
-        for side in (-1, 1):
-            z = side * (hz - 0.18)
-            for x in posts:
-                frame.box((x - 0.09, -0.02, z - 0.09), (x + 0.09, top - 0.18, z + 0.09), 1, FRAME)
-            frame.box((-hx + 0.05, top - 0.18, z - 0.1), (hx - 0.05, top + 0.02, z + 0.1), 0, FRAME)
-        for x in (-2.75, 0.0, 2.75):
-            frame.box((x - 0.1, top - 0.2, -hz + 0.1), (x + 0.1, top, hz - 0.1), 2, FRAME)
-            frame.box((x - 0.08, top, -0.08), (x + 0.08, ALE_PEAK - 0.18, 0.08), 1, FRAME)
-        for x in (-lx + 0.1, lx - 0.1):
-            for z in (-1.0, 1.35):
-                frame.box((x - 0.08, -0.02, z - 0.08), (x + 0.08, under(z) - 0.03, z + 0.08), 1, FRAME)
-            frame.box((x - 0.08, 2.3, -hz + 0.2), (x + 0.08, 2.44, hz - 0.2), 2, FRAME)
-        self.trim(False, -lx, road[0], road[1], -0.02, DOOR_HEAD, sill=False)
-        self.trim(True, lz, yard[0], yard[1], -0.02, DOOR_HEAD, sill=False)
-        self.trim(False, -lx, *window)
-        self.trim(True, lz, *yard_window)
-        self.shutter(yard_window[1], 1.08, 1.87, hz + 0.0, 0.8, 1.0)
-        for s, z in ((-1, window[0]), (1, window[1])):                     # the road window's two shutters
-            a, b = sorted((z + s * 0.1, z + s * 0.52))
-            for r0, r1 in props.rows(a, b, 0.14):
-                props.box((-hx - 0.03, 1.08, r0 + 0.003), (-hx - 0.0, 1.87, r1 - 0.003), 1, WOOD)
-            for y in (1.2, 1.68):
-                props.box((-hx - 0.05, y, a + 0.02), (-hx - 0.03, y + 0.07, b - 0.02), 2, FRAME)
-        self.leaf("Leaf_Road", (-hx + 0.24, 0.02, road[1] + 0.02), 270.0, 1.15, DOOR_HEAD - 0.05)
-        self.leaf("Leaf_Yard", (yard[0] - 0.02, 0.02, hz - 0.3), 180.0, 1.15, DOOR_HEAD - 0.05)
-        self.wall_box("Wall_Yard", True, lz - 0.02, 0.07, -hx, hx, -0.3, top + 0.05, (yard, yard_window))
-        self.wall_box("Wall_North", True, -lz + 0.02, 0.07, -hx, hx, -0.3, top + 0.05)
-        self.wall_box("Wall_Road", False, -lx + 0.02, 0.07, -hz, hz, -0.3, top, (road, window))
-        self.wall_box("Wall_West", False, lx - 0.02, 0.07, -hz, hz, -0.3, top)
-        for tag, x in (("Road", -lx), ("West", lx)):
-            self.gable_box("Gable" + tag, x, 0.07, 0.0, hz, top, under)
-        # the road front: step, hood on two posts, the blank board, the lantern
-        self.porch_step(-hx - 0.52, 0.5, 0.48, 0.95)
-        zc = 0.5
-        for z in (zc - 0.85, zc + 0.85):
-            gx = -hx - 0.95
-            frame.box((gx - 0.07, self.gl(gx, z) - 0.3, z - 0.07), (gx + 0.07, 2.36, z + 0.07), 1, FRAME)
-            self.solid("HoodPost_%s" % ("S" if z > zc else "N"), (gx - 0.07, foot, z - 0.07), (gx + 0.07, 2.36, z + 0.07), block=0.05)
-        frame.box((-hx - 1.03, 2.34, zc - 1.0), (-hx - 0.87, 2.46, zc + 1.0), 2, FRAME)
-        self.slope("z", -hx + 0.0, 2.84, 0.36, -1, zc - 1.1, zc + 1.1, 1.25, rafters=(zc - 0.9, zc, zc + 0.9))
-        self.pitched("Roof_Hood", "z", -hx, 2.84, 0.36, -1, zc - 1.1, zc + 1.1, 1.25)
-        frame.box((-hx - 1.35, 3.1, 2.23), (-hx + 0.1, 3.22, 2.35), 0, FRAME)
-        for x in (-hx - 1.2, -hx - 0.6):
-            self.m("Rope").log((x, 2.72, 2.29), (x, 3.11, 2.29), 0.012, ROPE, sides=5, rings=2, wobble=0.0)
-        for y0, y1 in ((2.2, 2.385), (2.39, 2.56), (2.565, 2.74)):
-            props.box((-hx - 1.3, y0, 2.265), (-hx - 0.5, y1, 2.315), 0, WOOD)
-        self.bracket("AlehouseLantern", -hx - 0.0, 2.25, 1.65, -1.0, 0.0)
-        self.porch_step(-2.0, hz + 0.5, 0.8, 0.42, tag="Yard")
-        # the bar in the corner by the road, casks on their stillage behind it
-        for y, z0, z1 in ((0.98, -1.62, -1.32), (0.98, -1.315, -1.02)):
-            furn.box((-4.3, y, z0), (-1.2, y + 0.06, z1), 0, WOOD)
-        self.planks(furn, True, -1.12, -4.2, -1.3, 0.0, 0.98)
-        for x in (-4.2, -1.3):
-            furn.box((x - 0.05, 0.0, -1.55), (x + 0.05, 0.98, -1.1), 1, FRAME)
-        self.solid("Counter", (-4.3, 0.0, -1.62), (-1.2, 1.04, -1.02), block=0.05)
-        for z in (-2.9, -2.55):
-            furn.box((-4.9, 0.24, z - 0.05), (-1.9, 0.34, z + 0.05), 0, FRAME)
-            for x in (-4.6, -2.2):
-                furn.box((x - 0.05, 0.0, z - 0.05), (x + 0.05, 0.24, z + 0.05), 1, FRAME)
-        for k, x in enumerate((-4.5, -3.75, -3.0, -2.3)):
-            for a, b, r in ((-0.38, -0.16, 0.28), (-0.16, 0.16, 0.3), (0.16, 0.38, 0.28)):
-                furn.log((x, 0.62, -2.72 + a), (x, 0.62, -2.72 + b), r, FRAME, sides=10, rings=2, wobble=0.0)
-            for a in (-0.2, 0.2):
-                furn.log((x, 0.62, -2.72 + a - 0.015), (x, 0.62, -2.72 + a + 0.015), 0.296, TAR, sides=10, rings=2, wobble=0.0)
-        self.solid("Stillage", (-4.95, 0.0, -hz), (-1.85, 0.95, -2.3), block=0.05)
-        furn.box((-4.7, 1.55, -hz + 0.1), (-2.0, 1.585, -hz + 0.36), 0, WOOD)
-        for k in range(9):
-            self.mug(furn, -4.55 + k * 0.3, 1.585, -hz + 0.24, rng.uniform(0.04, 0.06), rng.uniform(0.1, 0.2), rng.choice((WOOD, TAR)))
-        for x in (-3.9, -3.7, -1.7):
-            self.mug(furn, x, 1.04, -1.3 + rng.uniform(-0.12, 0.12))
-        # two tables, the hearth
-        self.desk("Furniture", "Table_0", 0.55, 1.35, 0.95, 0.4)
-        self.seat("Bench_0S", 0.55, 0.68, 0.0, 0.85, m=furn)
-        self.seat("Bench_0N", 0.55, 2.02, 0.0, 0.85, m=furn)
-        self.desk("Furniture", "Table_1", 4.0, 0.9, 0.4, 0.95)
-        self.seat("Bench_1W", 4.68, 0.9, 0.0, 0.85, along_x=False, m=furn)
-        self.seat("Bench_1E", 3.32, 0.9, 0.0, 0.85, along_x=False, m=furn)
-        for x, z in ((0.2, 1.2), (0.9, 1.5), (4.0, 0.5), (3.9, 1.3)):
-            self.mug(furn, x, 0.76, z)
-        self.jar(furn, 0.55, 0.76, 1.42, 0.085, 0.25)
-        self.fireplace("Hearth", 2.6, -hz + 0.15, (0.0, 1.0), 1.7, 0.65, (0.5, -1.0, -0.15, 7.1), light="AlehouseHearth")
-        self.stone_box(stone, 1.95, 3.25, -hz - 0.82, -hz - 0.02, foot, top + 0.1, "SWE")
-        self.solid("ChimneyFoot", (1.95, foot, -hz - 0.82), (3.25, top + 0.1, -hz))
-        self.roof("Roof", hx, ALE_PEAK, ALE_TAN, hz + 0.45, 0.45, 9, pale=((5, 1.2, 1, 0.9),))
-        self.anchor("roomAlehouse", -hx + 0.2, hx - 0.2, -0.3, top, -hz + 0.2, hz - 0.2)
-        self.anchor("doorRoad", -hx, -hx + 0.1, 0.0, DOOR_HEAD, road[0], road[1])
-        self.anchor("doorYard", yard[0], yard[1], 0.0, DOOR_HEAD, hz - 0.1, hz)
-        self.anchor("roadSpot", -hx - 1.5, -0.45, 2.7, 270.0)
-        self.end()
-
-    def porch_step(self, x, z, half_x, half_z, tag="Road"):
-        """A plank step at a door; long along z or x."""
-        m, frame = self.m("Deck"), self.m("Frame")
-        y = -0.2
-        run = 0 if half_x > half_z else 2
-        a, b = (z - half_z, z + half_z) if run == 0 else (x - half_x, x + half_x)
-        for r0, r1 in m.rows(a, b, 0.18):
-            m.box(*(((x - half_x, y - 0.06, r0 + 0.003), (x + half_x, y, r1 - 0.003)) if run == 0 else ((r0 + 0.003, y - 0.06, z - half_z), (r1 - 0.003, y, z + half_z))),
-                  grain=run, mat=WOOD)
-        for s in (-1, 1):
-            c = (x + s * (half_x - 0.15), z) if run == 0 else (x, z + s * (half_z - 0.15))
-            w = (0.07, half_z - 0.04) if run == 0 else (half_x - 0.04, 0.07)
-            frame.box((c[0] - w[0], -0.95, c[1] - w[1]), (c[0] + w[0], y - 0.06, c[1] + w[1]), 1, FRAME)
-        self.solid("Step_" + tag, (x - half_x, -0.95, z - half_z), (x + half_x, y, z + half_z))
-
-    def grain_store(self):
-        self.piece("GrainStore", GRAIN[0], GRAIN[1], GRAIN[2], GRAIN[3])
-        walls, frame, stone, props = (self.m(n) for n in ("Walls", "Frame", "Stone", "Props"))
-        hx, hz = GRAIN_HALF
-        top, fl = GRAIN_WALL, GRAIN_FLOOR
-        for x in (-2.2, 0.0, 2.2):
-            for z in (-1.7, 1.7):
-                g = self.gl(x, z)
-                stone.log((x, g - 0.35, z), (x, 0.98, z), 0.17, RUBBLE, sides=8, rings=2, wobble=0.0)
-                stone.box((x - 0.3, 0.97, z - 0.3), (x + 0.3, 1.07, z + 0.3), 0, RUBBLE, mode="stone")
-                self.solid("Stilt_%d_%d" % (x * 10, z), (x - 0.17, g - 0.2, z - 0.17), (x + 0.17, 1.07, z + 0.17))
-        for z in (-1.7, 1.7):
-            frame.box((-hx - 0.05, 1.06, z - 0.1), (hx + 0.05, 1.24, z + 0.1), 0, FRAME)
-        self.floorboards(-hx, hx, -hz, hz, fl, part="Props", thick=0.07, along_x=False, under=True)
-        # closed: upright boards, a plank door with a bar, nothing inside to see
-        door = (-1.8, -0.7)                         # west in the gable: the user's food rack stands before the rest of it
-        self.planks(walls, True, hz - 0.06, -hx + 0.05, hx - 0.05, fl, top + 0.05)
-        self.planks(walls, True, -hz + 0.06, -hx + 0.05, hx - 0.05, fl, top + 0.05)
-        under = lambda z: GRAIN_PEAK - abs(z) * GRAIN_TAN - 0.03
-        self.planks(walls, False, hx - 0.06, -hz + 0.05, hz - 0.05, fl, under, holes=((door[0], door[1], fl, 3.05),))
-        self.planks(walls, False, -hx + 0.06, -hz + 0.05, hz - 0.05, fl, under)
-        for sx in (-1, 1):
-            for sz in (-1, 1):
-                frame.box((sx * hx - 0.09, fl - 0.02, sz * hz - 0.09), (sx * hx + 0.09, top, sz * hz + 0.09), 1, FRAME)
-        for z in (-hz + 0.06, hz - 0.06):
-            frame.box((-hx, top - 0.13, z - 0.09), (hx, top + 0.02, z + 0.09), 0, FRAME)
-        self.trim(False, hx - 0.06, door[0], door[1], fl, 3.05, sill=False)
-        self.planks(walls, False, hx - 0.05, door[0], door[1], fl + 0.01, 3.04, thick=0.045)
-        for y in (fl + 0.35, 2.65):
-            props.box((hx - 0.02, y, door[0] + 0.05), (hx + 0.02, y + 0.11, door[1] - 0.05), 2, FRAME)
-        props.box((hx + 0.02, 2.08, door[0] - 0.2), (hx + 0.09, 2.2, door[1] + 0.2), 2, FRAME)
-        for z in (door[0] - 0.12, door[1] + 0.12):
-            self.m("Iron").box((hx + 0.0, 2.02, z - 0.03), (hx + 0.11, 2.26, z + 0.03), 1, IRON, mode="iron")
-        self.solid("Store", (-hx, 1.06, -hz), (hx, top + 0.1, hz), block=0.1)
-        for tag, x in (("N", -hx + 0.06), ("S", hx - 0.06)):
-            self.gable_box("Gable" + tag, x, 0.07, 0.0, hz, top, under)
-        # steps on the yard side
-        for k, (x, y) in enumerate(((hx + 0.25, 0.98), (hx + 0.55, 0.65), (hx + 0.85, 0.32))):
-            for a, b in ((x - 0.17, x - 0.003), (x + 0.003, x + 0.17)):
-                props.box((a, y - 0.06, door[0]), (b, y, door[1]), 2, WOOD)
-            self.solid("Step_%d" % k, (x - 0.17, y - 0.33, door[0]), (x + 0.17, y, door[1]))
-        for z in (door[0] + 0.05, door[1] - 0.05):
-            frame.beam((hx + 0.02, 1.12, z), (hx + 1.12, self.gl(hx + 1.1, z) - 0.05, z), 0.06, 0.2, FRAME)
-        # boarded up underneath on the alley and the north, so the space under it is no way in
-        ground = lambda x, z: self.gl(x, z) - 0.15
-        for r0, r1 in walls.rows(-hx - 0.05, hx, 0.17):
-            walls.box((r0 + 0.004, ground((r0 + r1) * 0.5, -hz), -hz - 0.03), (r1 - 0.004, 1.1, -hz + 0.02), 1, WOOD)
-        for r0, r1 in walls.rows(-hz, hz + 0.42, 0.17):
-            high = 1.1 if r1 < hz + 0.02 else 1.95
-            walls.box((-hx - 0.03, ground(-hx, (r0 + r1) * 0.5), r0 + 0.004), (-hx + 0.02, high, r1 - 0.004), 1, WOOD)
-        for y in (0.3, 0.8):
-            props.box((-hx, y, -hz + 0.02), (hx, y + 0.1, -hz + 0.07), 0, FRAME)
-            props.box((-hx + 0.02, y, -hz), (-hx + 0.07, y + 0.1, hz + 0.4), 2, FRAME)
-        self.solid("Under_Alley", (-hx, -0.4, -hz - 0.04), (hx, 1.1, -hz + 0.07))
-        self.solid("Under_North", (-hx - 0.04, -0.4, -hz), (-hx + 0.07, 1.1, hz + 0.02))
-        self.solid("Under_Gap", (-hx - 0.04, -0.4, hz), (-hx + 0.07, 1.95, hz + 0.42))
-        self.keep_out("Under", (-hx, -0.5, -hz), (hx, 1.4, hz))
-        self.roof("Roof", hx, GRAIN_PEAK, GRAIN_TAN, hz + 0.35, 0.35, 4)
-        self.end()
-
     # -- the tower ---------------------------------------------------------------------------------
     def tower(self):
         rng = self.rng
@@ -1298,7 +1100,7 @@ class Garrison(ForgeStore):
             self.solid("Ring_%d" % int(w * 100), (-w, -0.2, -d), (w, 0.78, d), block=0.05 if w == 0.55 else None)
         self.end()
 
-        # the queue rail in the alley, the alehouse's bench and casks on the road
+        # the queue rail in the alley
         self.piece("QueueRail", *QUEUE_RAIL)
         frame = self.m("Frame")
         gs = [self.gl(0.0, z) for z in (-1.6, 0.0, 1.6)]
@@ -1306,17 +1108,6 @@ class Garrison(ForgeStore):
             frame.log((0.0, g - 0.35, z), (0.0, g + 1.06, z), 0.065, FRAME, sides=7, rings=2, wobble=0.0)
         frame.log((0.0, gs[0] + 0.98, -1.75), (0.0, gs[2] + 0.99, 1.75), 0.05, FRAME, sides=7, rings=4, wobble=0.008)
         self.solid("Rail", (-0.07, min(gs), -1.7), (0.07, max(gs) + 1.05, 1.7), block=0.05)
-        self.end()
-
-        wx, wz = -11.12, -22.75
-        self.piece("AlehouseBench", wx, wz)
-        self.seat("Bench", 0.0, 0.0, 0.0, 0.62, along_x=False)
-        self.end()
-
-        self.piece("Casks", -11.05, -23.95)
-        props = self.m("Props")
-        self.barrel(props, 0.0, -0.32, name="Cask_0")
-        self.barrel(props, 0.04, 0.34, radius=0.27, height=0.76, name="Cask_1")
         self.end()
 
         for k, (x, z, yaw) in enumerate(PELLS):
@@ -1373,15 +1164,12 @@ class Garrison(ForgeStore):
     def build(self):
         self.barracks()
         self.staff_house()
-        self.short_measure()
-        self.grain_store()
         self.tower()
         self.main_gate()
         self.second_gate()
         for wall in LOG_WALLS:
             self.log_wall(*wall)
         self.yard()
-        self.anchor("alehouseFeature", *ALEHOUSE_FEATURE)                   # world x, z: the layout's short-measure
 
     def restricted(self):
         out = []

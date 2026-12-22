@@ -28,14 +28,8 @@ namespace Game.Editor.World
         private const float SHED_HALF_DEPTH = 3f;
         private const int SHED_BAYS = 4;
 
-        private const float LEAN_TO_RISE = 0.8f;      // high side towards the shop
-        private const float LEAN_TO_RUN = 3f;
-        private const float LEAN_TO_POST_X = 1.4f;
-        private const float LEAN_TO_MIDDLE = 2.5f;    // roof height at the lean-to's centre
-        private const float LEAN_TO_BURY = 0.6f;      // the ground falls away towards the fort road
-
-        private const float SHOP_HALF_WIDTH = 6f;
-        private const float SHOP_HALF_DEPTH = 4f;
+        private const float SHOP_HALF_WIDTH = 4.5f;
+        private const float SHOP_HALF_DEPTH = 3f;
 
         private const float STORE_WIDTH = 9f;
         private const float STORE_DEPTH = 6f;
@@ -48,10 +42,7 @@ namespace Game.Editor.World
         {
             Area1RemoteSites.BuildLogStack("Logs_0", center + new Vector2(-1f, -4.5f), 15f, terrain, timber, root);
             Area1RemoteSites.BuildLogStack("Logs_1", center + new Vector2(3.5f, -7.5f), 80f, terrain, timber, root);
-            Area1RemoteSites.BuildLeanTo("ToolShelter", center + new Vector2(-4f, 0f), new Vector2(0.7f, 0.7f), terrain, timber, root);
-            Area1CampInterior.BuildCart("Cart_0", center + new Vector2(-0.5f, 0.5f), 30f, terrain, timber, root);
-            Area1CampInterior.BuildCart("Cart_1", center + new Vector2(2f, 1.5f), -40f, terrain, timber, root);
-            Area1RemoteSites.Column("TallyBoard", root, timber, terrain, center + new Vector2(-2.5f, 2.2f), new Vector2(1.6f, 0.2f), 2f, 0f);
+            BuildReceivingProps(center, terrain, timber, root);
 
             Vector2 sawAt = center + SawOffset;
             Area1RemoteSites.BuildSawPit(sawAt, terrain, timber, root);
@@ -60,6 +51,14 @@ namespace Game.Editor.World
                 foreach (float z in new[] { -1f, 1f })
                     Post($"Post_{x:0}_{z:0}", roof, timber, x * (SawRoofSize.x * 0.5f - 0.2f), z * (SawRoofSize.y * 0.5f - 0.2f), 2.6f);
             Area1RemoteSites.Local("Roof", roof, timber, new Vector3(0f, 2.65f, 0f), new Vector3(SawRoofSize.x, 0.1f, SawRoofSize.y));
+        }
+
+        /// <summary>The carts and the tally board, round the carpenters' shop that stands on the same yard.</summary>
+        internal static void BuildReceivingProps(Vector2 center, Terrain terrain, Material timber, Transform root)
+        {
+            Area1CampInterior.BuildCart("Cart_0", center + new Vector2(4.4f, 3.9f), 80f, terrain, timber, root);
+            Area1CampInterior.BuildCart("Cart_1", center + new Vector2(-5.1f, -4.8f), 10f, terrain, timber, root);
+            Area1RemoteSites.Column("TallyBoard", root, timber, terrain, center + new Vector2(3.7f, 6f), new Vector2(1.6f, 0.2f), 2f, 0f);
         }
 
         /// <summary>Open to the lane on the south. The hearth backs on the north wall, and the room at the east end is Edric's.</summary>
@@ -105,7 +104,7 @@ namespace Game.Editor.World
                     Area1RemoteSites.Local($"Planks_{i}_{z:0}", shed, timber, new Vector3(-4.2f + i * 4.2f, 0.55f - BURY * 0.5f, z * 1.75f), new Vector3(3.6f, 1.1f + BURY, 1.5f));
         }
 
-        /// <summary>A room to the west, entered through the open bay that faces the lane, with the cooper's lean-to on the east end.</summary>
+        /// <summary>A room to the west, entered through the open bay that faces the wood road; the cooper's corner is in the bay.</summary>
         internal static void BuildCarpentersShop(Vector2 center, Terrain terrain, Material timber, Transform root)
         {
             Transform shop = Area1Stoneworks.Group("CarpentersShop", root, center, 0f, terrain);
@@ -115,32 +114,19 @@ namespace Game.Editor.World
             Area1RemoteSites.Local("Wall_Back", shop, timber, new Vector3(0f, wallY, -SHOP_HALF_DEPTH + WALL * 0.5f), new Vector3(SHOP_HALF_WIDTH * 2f, wallSize, WALL));
             Area1RemoteSites.Local("Wall_West", shop, timber, new Vector3(-SHOP_HALF_WIDTH + WALL * 0.5f, wallY, 0f), new Vector3(WALL, wallSize, SHOP_HALF_DEPTH * 2f));
             Area1RemoteSites.Local("Wall_Front", shop, timber, new Vector3(-SHOP_HALF_WIDTH * 0.5f, wallY, SHOP_HALF_DEPTH - WALL * 0.5f), new Vector3(SHOP_HALF_WIDTH, wallSize, WALL));
-            DoorWall("Wall_Room_East", shop, timber, 0f, 1.8f, SHOP_HALF_DEPTH);
+            DoorWall("Wall_Room_East", shop, timber, 0f, 1.4f, SHOP_HALF_DEPTH);
 
-            foreach (float x in new[] { 3f, SHOP_HALF_WIDTH - 0.2f })
+            foreach (float x in new[] { 2.2f, SHOP_HALF_WIDTH - 0.2f })
                 Post($"Post_{x:0}", shop, timber, x, SHOP_HALF_DEPTH - 0.2f, WALL_HEIGHT);
 
             Area1Stoneworks.GableRoof(shop, timber, new Vector3(0f, WALL_HEIGHT, 0f), SHOP_HALF_WIDTH * 2f + 0.8f, SHOP_HALF_DEPTH, EAVE, ROOF_PITCH);
             Gable("Gable_West", shop, timber, -SHOP_HALF_WIDTH + WALL * 0.5f, SHOP_HALF_DEPTH);
             Gable("Gable_Room", shop, timber, 0f, SHOP_HALF_DEPTH);
 
-            Area1RemoteSites.Local("Workbench", shop, timber, new Vector3(3f, 0.4f, -2f), new Vector3(3.4f, 0.8f, 0.9f));
-            Area1RemoteSites.Local("Stakes", shop, timber, new Vector3(4.6f, 0.3f, 1.4f), new Vector3(1.6f, 0.6f, 2.4f));
-            Area1RemoteSites.Local("RoomBench", shop, timber, new Vector3(-3f, 0.4f, -3f), new Vector3(3.6f, 0.8f, 0.9f));
-
-            Vector2 cooperAt = center + new Vector2(SHOP_HALF_WIDTH + 1.6f, 0f);
-            Transform cooper = Area1Stoneworks.Group("Cooper", root, cooperAt, 0f, terrain);
-            float slope = LEAN_TO_RISE / LEAN_TO_RUN;
-            foreach (float x in new[] { -LEAN_TO_POST_X, LEAN_TO_POST_X })
-                foreach (float z in new[] { -1.8f, 1.8f })
-                {
-                    float top = LEAN_TO_MIDDLE - x * slope;
-                    Area1RemoteSites.Local($"Post_{x:0}_{z:0}", cooper, timber, new Vector3(x, (top - LEAN_TO_BURY) * 0.5f, z), new Vector3(POST, top + LEAN_TO_BURY, POST));
-                }
-            Transform roof = Area1RemoteSites.Local("Roof", cooper, timber, new Vector3(0f, LEAN_TO_MIDDLE, 0f), new Vector3(3.4f, 0.1f, 4f));
-            roof.localRotation = Quaternion.Euler(0f, 0f, -Mathf.Atan(slope) * Mathf.Rad2Deg);
-            foreach (int i in new[] { 0, 1, 2 })
-                Area1RemoteSites.Column($"Barrel_{i}", root, timber, terrain, cooperAt + new Vector2(0.3f, -1.4f + i * 1.2f), new Vector2(0.8f, 0.8f), 1f, i * 20f);
+            Area1RemoteSites.Local("Workbench", shop, timber, new Vector3(1.6f, 0.4f, -2.1f), new Vector3(2.6f, 0.8f, 0.8f));
+            Area1RemoteSites.Local("RoomBench", shop, timber, new Vector3(-2.4f, 0.4f, -2.1f), new Vector3(3f, 0.8f, 0.8f));
+            foreach (int i in new[] { 0, 1, 2 })   // the cooper's corner, at the bay's east end
+                Area1RemoteSites.Local($"Barrel_{i}", shop, timber, new Vector3(3.8f, 0.5f, -2.1f + i * 1.1f), new Vector3(0.8f, 1f, 0.8f)).localRotation = Quaternion.Euler(0f, i * 20f, 0f);
         }
 
         /// <summary>Stepped earth for the blockout, with the wood waiting to be burned stacked beside it.</summary>

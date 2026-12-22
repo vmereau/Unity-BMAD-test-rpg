@@ -2,7 +2,8 @@
 
 > The Area 1 garrison (`StartingTown` → `Area1_Blockout/Garrison`): the guards' closed quarter under the fort ramp. A
 > script-built Blender model wrapped in a generated prefab, in pieces the user can move, plus a place command for the
-> beds, chests, spots and restricted areas. Look, artworks and build brief: `Art/Environment/Camp/GARRISON_CONCEPTS.md`;
+> beds, chests, spots and restricted areas. The tavern that closes its north side is a prefab of its own
+> (`Prefabs/World/ShortMeasure/CLAUDE.md`). Look, artworks and build brief: `Art/Environment/Camp/GARRISON_CONCEPTS.md`;
 > wood rules: `Art/Environment/Camp/CLAUDE.md`. Spec: `spec-area-1-garrison`.
 
 ---
@@ -23,31 +24,32 @@
 - The script is the only source of sizes and of each piece's first pose. It loads the forge and store's script as its
   library; the builder shares the piece code of `GuardPostBuilder` and the ladder code of `CampGatesBuilder`.
 - The origin is the layout's `garrison-barracks` on world y 0, no turn. Sites seats the prefab only while
-  `garrison-barracks` and `short-measure` are where the model was built (`GarrisonBuilder.CanSeat`); otherwise, or
+  `garrison-barracks` is where the model was built (`GarrisonBuilder.CanSeat`); otherwise, or
   without the prefab, the model, the parts file or a material, it logs an error naming what is missing and builds the
-  graybox (`Area1Garrison`). `staff-house`, `grain-store` and the other garrison features are not compared.
+  graybox (`Area1Garrison`). `staff-house` and the other garrison features are not compared.
 - The model's earth slot is `M_Camp_Charcoal`, its cloth slot `M_Camp_SackCloth`; its own slots (`Ga_*`) are in
   `GarrisonBuilder.Slots`. The banner takes `Blockout_CompanyFlag`.
 
 ## Pieces and contract
 
-31 pieces under `Garrison/Pieces`, 74,244 triangles of model (cap 75,000, set by the user):
+27 pieces under `Garrison/Pieces`, 53,930 triangles of model (cap 75,000, set by the user):
 
 - **Buildings:** `Barracks` (with the stone armoury and the hearth), `StaffHouse` (pay office at the east end with its
-  hatch, hall, ledger room at the west end, porch), `ShortMeasure` (the alehouse, part of the wall), `GrainStore`.
+  hatch, hall, ledger room at the west end, porch).
 - **Gate and walls:** `Tower` (sergeant's room, ladder, deck, bell), `MainGate`, `MainGate_Leaf_N`, `MainGate_Leaf_S`,
   `SecondGate`, `SecondGate_Leaf`, `Wall_Front`, `Wall_Alley_W`, `Wall_Alley_E`, `Wall_Bank`, `Wall_Armoury`, `Wall_Tower`.
-- **Yard:** `MessShelter`, `Grindstone`, `ArmsRack`, `Well`, `QueueRail`, `AlehouseBench`, `Casks`, `Pell_0`–`4`,
+- **Yard:** `MessShelter`, `Grindstone`, `ArmsRack`, `Well`, `QueueRail`, `Pell_0`–`4`,
   `Butt_0`–`2`.
 
-- **Closed by what stands there.** The backs of the buildings are the wall; six log walls close the gaps. The ways in
-  are the main gate, the second gate and the alehouse (road door, yard door). No lock anywhere.
+- **Closed by what stands there.** The backs of the buildings are the wall; six log walls close the gaps, and the tavern's
+  south and west walls close the north side: without the `ShortMeasure` root the quarter is open. The ways in are the main gate, the
+  second gate and the tavern's guards' corner. No lock anywhere.
 - **Doorways** 2.1 × 1 m or more, steps under 0.3 m. **Measure a door step from the ground in front of it**, not from
   the yard's level: the ground falls toward the armoury, whose step sits 0.28 below the floor for that reason
   (`DoorSteps_AreLowEnoughToWalkUp_FromTheGroundInFrontOfThem`).
 - **Lights:** eight `ClockNightLight` (hearths, candle, five lanterns), values in `GarrisonBuilder.Lights`; judge them
   in Play at 23:00 only.
-- The grain store is closed: its steps are 0.32 high and lead to a barred door.
+- **The tower's ladder** wears `LadderSkin_HutWood`; the model's own rungs are hidden behind it.
 - Tests: `Tests/EditMode/GarrisonPrefabTests` check the layout as the script wrote it, not hand-moved pieces.
 
 **The place command** settles hand-owned objects, reading the pieces as they stand:
@@ -55,7 +57,6 @@
 | Follows | Objects |
 |---------|---------|
 | `Barracks` | The six beds (`BarnGuardBed`, `GateGuardBed`, `GuardBed_FarmWatch` / `_QuarryRoad` / `_SideEntrance` / `_NorthPost`) with their approach points, `GateGuardChest`, `GuardFootlocker_QuarryRoad`, the four things on the table |
-| `ShortMeasure` | `Spot_RacketGuard_Night` (Harl), outside on the road side |
 | `Well` | `Camp/Garrison/Seat_Well_Bench`, `Spot_GateGuard_Yard`, `Spot_CompanyGuard_FarmWatch_Yard`, `Spot_CompanyGuard_QuarryRoad_Yard` |
 | `Pell_0` | `Spot_CompanyGuard_NorthPost_Drill`, `Spot_CompanyGuard_NightPatrol_Drill` |
 | `Tower` | `Spot_Garrison_Watchman` (deck), `Spot_Garrison_Sergeant` (room): nobody uses them yet |
@@ -65,15 +66,16 @@
 only when missing (a warning when a box no longer stands with its piece);
 `Tools/World/Reset Garrison Restricted Areas` rebuilds the two and touches nothing else. The two areas never overlap; boxes of one
 area may. Every spot a man can stand on inside lies in one of them
-(`TheYard_IsClosed_ButForItsGatesAndTheAlehouse` floods the yard to check it).
-The alehouse and the alley with the pay hatch are free. The command also moved the user's barrel and crate
+(a test floods the yard to check it).
+The alley with the pay hatch is free. When the tavern came, the box `StoreSteps` was removed and `SecondGate` narrowed to
+x −33..−27.55, off the tavern's wall. The command also moved the user's barrel and crate
 (`Outskirts/SouthWestCamp`) out of the front log wall, once. It checks everything first, never saves, never bakes.
 
 ## Moving a piece by hand
 
 Move or turn the piece itself under `Garrison/Pieces` (never a child), then:
 
-1. `Tools/World/Place Area 1 Garrison` when it was `Barracks`, `ShortMeasure`, `Tower`, `Well` or `Pell_0`: it also puts back
+1. `Tools/World/Place Area 1 Garrison` when it was `Barracks`, `Tower`, `Well` or `Pell_0`: it also puts back
    the bench and the spots of the table above when they were moved on their own.
 2. The restricted areas do not follow. The Reset command rebuilds them: the boxes of the rooms, the porch, the tower and
    the front wall round their pieces, but those of the open yard and the two gates at fixed points. After moving a gate or
@@ -88,13 +90,13 @@ What does not follow on its own: the log walls
 between two buildings, a gate's leaves, and the hand-placed props of `Outskirts/SouthWestCamp` (fire, table, fences,
 archery gear). Own props go under `Camp/Garrison`, never inside the root.
 
-A small piece (a pell, a butt, the casks…) can be deleted: the commands go on without it. `Barracks`, `StaffHouse`,
-`ShortMeasure` and `Tower` must stay, switched on.
+A small piece (a pell, a butt…) can be deleted: the commands go on without it. `Barracks`, `StaffHouse`
+and `Tower` must stay, switched on.
 
 ## Known limits
 
-- **Leave the old `Garrison/…` rows of `hand-edits.json`** (`StaffHouse`, `GrainStore`, `Well`, `Pell_*`, `Butt_*`): each
-  Sites run warns that they match nothing, but the graybox fallback needs them to stand where the user moved it.
+- **Leave the old `Garrison/…` rows of `hand-edits.json`** (`StaffHouse`, `Well`, `Pell_*`, `Butt_*`): each
+  Sites run warns that they match nothing, but the graybox fallback needs them to stand where the user moved it. `GrainStore` alone serves nothing any more: untick it.
 - With the graybox fallback the six beds stand inside its bunk blocks (they came down to the floor).
 - **Sites has not been run on the live scene with this prefab:** only the `Garrison` root was swapped, because a run
   would bring back `RampGate/FieldsGate/Pieces/Hurdle`, removed by hand and not saved as a hand edit.
@@ -106,4 +108,3 @@ A small piece (a pell, a butt, the casks…) can be deleted: the commands go on 
 - By day (08–14) and at night (22–06) nobody is awake inside: an outsider is caught only when a guard sees them.
 - Guards path up a porch's open end that the player can't climb (0.47 m): both ends have a rail for that reason.
 - The two hearths burn at night only, like the lanterns, and there is no smoke from the chimneys.
-- The user's food rack stands in front of the grain store: its door is off centre to clear it.
