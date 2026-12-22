@@ -2203,7 +2203,7 @@ Split out of the combat-feel request; run them in this order, each as its own `g
   no zone covers the stream; needs a zone or a wilds decal route.
 - **Ferns are sparse and small from eye height** (one eagle fern per 3.5 m of bank, a tall one per 9 m): the artworks
   show a band. More would break the 50,000 triangle budget (48,958 today) unless the rocks get lighter.
-- **The cascade is one white ribbon**, not the artwork's four or five rock steps split by wet rocks: the terrain rule
+- ~~**The cascade is one white ribbon**~~ (2026-12-22, spec-stream-cascade-look: the water has ledges; the ground under it is still a ramp), not the artwork's four or five rock steps split by wet rocks: the terrain rule
   gives an even slope there. Needs steps in the rule, or modelled ledges.
 - **The bed strip and rocks are seated at build time**: a terrain change needs a Sites run after it.
 - **Sound, wading splashes** (out of scope, later specs). The cave channel's water still sits a little under the

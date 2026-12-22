@@ -235,8 +235,9 @@ namespace Tests.EditMode
             List<StreamWaterMesh.Section> once = Lay(), again = Lay();
             Assert.That(once, Is.Not.Empty);
             Assert.That(once.Max(s => Mathf.Max(s.Left, s.Right)), Is.LessThanOrEqualTo(run.Width * 0.5f + 0.3f + 1e-4f), "with no bank to stop it, the water ends by its bed");
-            Assert.That(once.Max(s => s.White), Is.LessThanOrEqualTo(0.121f), "white water shines at night");
-            CollectionAssert.AreEqual(once.Select(s => (s.Centre, s.Left, s.Right, s.White, s.Alpha)), again.Select(s => (s.Centre, s.Left, s.Right, s.White, s.Alpha)));
+            Assert.That(once.Max(s => s.White), Is.LessThanOrEqualTo(0.121f), "a run only glints, it never breaks into ledges");
+            Assert.That(once.Max(s => s.Froth), Is.EqualTo(0f), "and leaves no foam");
+            CollectionAssert.AreEqual(once.Select(s => (s.Centre, s.Left, s.Right, s.White, s.Froth, s.Alpha)), again.Select(s => (s.Centre, s.Left, s.Right, s.White, s.Froth, s.Alpha)));
         }
 
         [Test]

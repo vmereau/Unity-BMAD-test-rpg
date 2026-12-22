@@ -171,7 +171,7 @@ Constraints:
   `SM_bigRockA/B_a1`, `SM_smallStoneA–E_a1`, `SM_Plant_01`, `SM_EagleFern_S_01`. Left out: `SM_Fern_01` (reads
   orange). `SM_Plant_03` reads yellow: to judge against the artworks. Never `SM_Rock_0x_1` (140,000–280,000 triangles).
 - **Water material** (accepted on the test reach): `M_Stream_Water` on `Game/StreamWater`, clarity 1.5 m, depth
-  range 0.9 m, minimum tint 0.22, ripple strength 0.16, flow 0.9 m/s. White water is untested until the cascade is built.
+  range 0.9 m, minimum tint 0.22, ripple strength 0.16, flow 0.9 m/s. White water: *As built*, 2026-12-22.
 - **Ground.** Outside every zone of `camp-ground.json`: no camp grass, clutter or decals. The terrain tool already
   paints the bed Stony and the banks WetMud.
 
@@ -200,7 +200,7 @@ stream), and the walk up the bed leaves the water at the ford and passes round t
 
 Captures by day: `Art/Artworks/Starting area/Stream/built/`. Rules and pieces: `Editor/World/CLAUDE.md` → Stream pieces.
 
-- **Water:** one flow ribbon (1,548 triangles), clear over the shallows, darker in the pool (tint capped so stones
+- **Water:** one flow ribbon (1,548 triangles, 2,124 since the cascade rework), clear over the shallows, darker in the pool (tint capped so stones
   still show), white on the cascade and seen from the ford.
 - **Bed:** a draped pebble strip (3,048 triangles) on Poly Haven *Ganges River Pebbles*, darker where wet, fading into
   the banks. The terrain's own paint is unchanged under it.
@@ -212,5 +212,10 @@ Captures by day: `Art/Artworks/Starting area/Stream/built/`. Rules and pieces: `
   after the first build: the point is now (94.5, −16.3).
 - **Rocks and plants:** dock-pack and village-pack rocks in eleven groups; eagle ferns only (the mountain pack's
   plants are straw coloured). 48,958 triangles in all at full detail.
-- **Differs from the artworks:** the cascade is an even white ramp, not rock steps (S3); no ruts or gravel on the
+- **Differs from the artworks:** no ruts or gravel on the
   road's approaches (S4, S5); ferns are a sparse line, not a band (S1); no trodden path up the east slope (S3).
+
+**Cascade reworked (2026-12-22, `spec-stream-cascade-look`):** the user found it too white (an even white sheet with its
+own light). It now follows S3: five or six ledges with threads of falling water, dark wet gaps between them, churned
+feet and foam drifting about 7 m into the pool, all lit by the scene (dark at night). The ledges are the water's only: the
+rock under it is still an even ramp. The captures in `built/` are from before.

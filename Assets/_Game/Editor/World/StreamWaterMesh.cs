@@ -8,7 +8,8 @@ namespace Game.Editor.World
     /// The water of a walkable stream as one ribbon mesh for the <c>Game/StreamWater</c> shader, and its pebble bed as a
     /// strip draped over the ground for <c>Game/StreamBed</c> (spec-area-1-wilds-stream). Pure: no scene, no assets.
     /// Water contract: uv.x = metres across (0 on the centre line), uv.y = metres along the flow, tangent = the flow's
-    /// direction, colour r = white water, a = opacity. Bed contract: uv = world x and z in metres, colour a = cover
+    /// direction, colour r = white water, g = froth (foam drifting below a cascade), b = room for the shader's ledges to lift
+    /// the surface (0 at the ribbon's edges and under the banks), a = opacity. Bed contract: uv = world x and z in metres, colour a = cover
     /// (0 at the strip's edge), r = wet (1 at and under the waterline).
     /// </summary>
     public static class StreamWaterMesh
@@ -21,14 +22,20 @@ namespace Game.Editor.World
             public float Along;         // metres from the stream's first point
             public float Left, Right;   // metres from the centre to each edge (left of the flow, right of it)
             public float White;         // 0 calm .. 1 cascade
+            public float Froth;         // foam left on the water: 1 on a cascade, thinning out below it
             public float Alpha;         // 0 at a faded end .. 1
         }
 
-        public const float STEP = 1f;                // metres between sections
+        public const float STEP = 1f;                // metres between sections (a cascade has CASCADE_ROWS in each)
         public const int COLUMNS = 6;                // quads across
         private const float SLOPE_CALM = 0.06f;      // surface drop per metre under which the water is calm
         private const float SLOPE_WHITE = 0.3f;      // ... and at which it is all white
-        private const float RUN_WHITE = 0.12f;      // a run to step over glints on its steps, it never foams (white water keeps its own light at night)
+        private const float RUN_WHITE = 0.12f;      // a run to step over glints on its steps, it never foams
+        private const float CASCADE = 0.25f;         // whiter than this the water breaks into ledges (Game/StreamWater starts there too)
+        private const float CASCADE_FULL = 0.7f;     // ... and stands at full height on them from here
+        private const int CASCADE_ROWS = 4;          // sections per STEP on a cascade: the ledges need them
+        private const float FROTH_RUN = 7f;          // metres a cascade's foam drifts before it is gone
+        private const float LEDGE_EDGE = 1f;         // metres from the waterline over which the ledges rise
         private const float EDGE_PAST_BANK = 0.35f;  // the ribbon ends this far inside the bank, under the ground
         private const float EDGE_STEP = 0.25f;
         private const float FADE = 3f;               // metres over which an end fades out
@@ -40,17 +47,17 @@ namespace Game.Editor.World
         private const float WET_OVER = 0.22f;        // ground this far over the water is dry
 
         /// <summary>
-        /// Sections every <see cref="STEP"/> metres between two distances along the stream, the line's corners rounded.
+        /// Sections every <see cref="STEP"/> metres (closer on a cascade, for its ledges) between two distances along the stream, the line's corners rounded.
         /// Each edge stops just inside the bank: the first ground higher than the surface, found by <paramref name="ground"/>
         /// (world y at a point), at most <paramref name="maxHalf"/> metres out. <paramref name="fadeStart"/> /
         /// <paramref name="fadeEnd"/> fade that end out (the lake, a test reach's cut ends).
         /// </summary>
         public static List<Section> Sections(Area1WildsRules.Stream st, float from, float to, float maxHalf,
             Func<Vector2, float> ground, bool fadeStart, bool fadeEnd) =>
-            Sections(st, from, to, maxHalf, ground, fadeStart, fadeEnd, 0.02f, EDGE_PAST_BANK);
+            Sections(st, from, to, maxHalf, ground, fadeStart, fadeEnd, 0.02f, EDGE_PAST_BANK, CASCADE_ROWS);
 
         private static List<Section> Sections(Area1WildsRules.Stream st, float from, float to, float maxHalf,
-            Func<Vector2, float> ground, bool fadeStart, bool fadeEnd, float over, float pastBank)
+            Func<Vector2, float> ground, bool fadeStart, bool fadeEnd, float over, float pastBank, int cascadeRows)
         {
             var sections = new List<Section>();
             if (st == null || st.Line == null || st.Line.Length < 2 || to - from < STEP || maxHalf <= 0f || ground == null) return sections;
@@ -62,9 +69,31 @@ namespace Game.Editor.World
             if (total <= 0f || origTotal <= 0f) return sections;
 
             int count = Mathf.Max(2, Mathf.CeilToInt((to - from) / STEP) + 1);
+            float froth = 0f, before = from;
+            void Add(Section s)
+            {
+                // Foam is made on the cascade and carried down from it, never up.
+                froth = Mathf.Max(froth - (s.Along - before) / FROTH_RUN, Mathf.InverseLerp(CASCADE, CASCADE_FULL, s.White));
+                before = s.Along;
+                s.Froth = Mathf.Max(0f, froth);
+                sections.Add(s);
+            }
             for (int k = 0; k < count; k++)
             {
                 float along = Mathf.Lerp(from, to, k / (float)(count - 1));
+                Section s = SectionAt(along);
+                if (k > 0)
+                {
+                    Section last = sections[sections.Count - 1];
+                    if (Mathf.Max(last.White, s.White) > CASCADE)
+                        for (int i = 1; i < cascadeRows; i++) Add(SectionAt(Mathf.Lerp(last.Along, along, i / (float)cascadeRows)));
+                }
+                Add(s);
+            }
+            return sections;
+
+            Section SectionAt(float along)
+            {
                 // The rounded line is a little shorter than the stream's own: walk it by share, read heights by the nearest point.
                 Vector2 p = PointAt(line, along / origTotal * total, out Vector2 flow);
                 st.Distance(p, out float onLine, out _);
@@ -80,9 +109,8 @@ namespace Game.Editor.World
                 };
                 if (fadeStart) s.Alpha = Mathf.Min(s.Alpha, Mathf.Clamp01((along - from) / FADE));
                 if (fadeEnd) s.Alpha = Mathf.Min(s.Alpha, Mathf.Clamp01((to - along) / FADE));
-                sections.Add(s);
+                return s;
             }
-            return sections;
         }
 
         /// <summary>The ribbon. Returns null for fewer than two sections.</summary>
@@ -111,7 +139,10 @@ namespace Game.Editor.World
                     normals[i] = normal;
                     tangents[i] = new Vector4(flow.x, flow.y, flow.z, 1f);
                     uvs[i] = new Vector2(offset, s.Along);
-                    colours[i] = new Color(s.White, 0f, 0f, s.Alpha);
+                    // The ribbon's last stretch is under the bank: the ledges rise from the waterline, not from the edge.
+                    float open = Mathf.Min(offset + s.Left, s.Right - offset) - EDGE_PAST_BANK - EDGE_STEP;
+                    float room = Mathf.InverseLerp(CASCADE, CASCADE_FULL, s.White) * Mathf.Clamp01(open / LEDGE_EDGE);
+                    colours[i] = new Color(s.White, s.Froth, room, s.Alpha);
                 }
             }
             var triangles = new int[(rows - 1) * COLUMNS * 6];
@@ -150,7 +181,7 @@ namespace Game.Editor.World
         /// </summary>
         public static Mesh BuildBed(Area1WildsRules.Stream st, float from, float to, float maxHalf, Func<Vector2, float> ground, string name)
         {
-            List<Section> sections = Sections(st, from, to, maxHalf, ground, true, true, BED_OVER, BED_PAST);
+            List<Section> sections = Sections(st, from, to, maxHalf, ground, true, true, BED_OVER, BED_PAST, 1);
             if (sections.Count < 2) return null;
             int rows = sections.Count, cols = BED_COLUMNS + 1;
             var vertices = new Vector3[rows * cols];

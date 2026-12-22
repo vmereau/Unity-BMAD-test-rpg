@@ -97,7 +97,8 @@ namespace Tests.EditMode
             Area1WildsRules.Stream st = Stream();
             FootbridgeParts parts = Parts();
             int rows = Mathf.CeilToInt(st.Length) + 1;
-            int meshes = rows * StreamWaterMesh.COLUMNS * 2 + rows * StreamWaterMesh.BED_COLUMNS * 2;
+            int waterRows = StreamWaterMesh.Sections(st, 0f, st.Length, st.WaterReach, p => 100f, false, true).Count;   // more rows on the cascade
+            int meshes = waterRows * StreamWaterMesh.COLUMNS * 2 + rows * StreamWaterMesh.BED_COLUMNS * 2;
             int total = StreamLayout.Triangles(StreamLayout.Plan(st, Bridge(parts), 4117), FERN, PLANT) + meshes + parts.Triangles;
             Assert.LessOrEqual(total, BUDGET, $"{total} triangles at full detail");
         }
@@ -117,6 +118,36 @@ namespace Tests.EditMode
             Assert.That(sections.Count(s => s.White > 0.5f), Is.GreaterThan(5));
             Mesh mesh = StreamWaterMesh.Build(sections, "test");
             Assert.AreEqual(sections.Count * (StreamWaterMesh.COLUMNS + 1), mesh.vertexCount);
+            Object.DestroyImmediate(mesh);
+        }
+
+        [Test]
+        public void Water_FoamDriftsDownFromTheCascade_AndItsLedgesStayOffTheBanks()
+        {
+            Area1WildsRules.Stream st = Stream();
+            List<StreamWaterMesh.Section> sections = StreamWaterMesh.Sections(st, 0f, st.Length, 4.5f, p => 100f, false, true);
+            int first = sections.FindIndex(s => s.White > 0.7f), last = sections.FindLastIndex(s => s.White > 0.7f);
+            Assert.Greater(first, 0);
+            Assert.That(sections.Take(first).Where(s => s.White <= 0.25f).Select(s => s.Froth), Is.All.EqualTo(0f), "no foam above the cascade");
+            Assert.That(sections.Skip(first).Take(last - first + 1).Select(s => s.Froth), Is.All.EqualTo(1f), "all foam on it");
+            for (int i = last + 1; i < sections.Count; i++)
+                Assert.LessOrEqual(sections[i].Froth, sections[i - 1].Froth, "it only thins out below");
+            float end = sections[last].Along;
+            Assert.Greater(sections.First(s => s.Along > end + 3f).Froth, 0.2f, "it reaches into the pool");
+            Assert.That(sections.Where(s => s.Along > end + 8f).Select(s => s.Froth), Is.All.EqualTo(0f), "and is gone past it");
+            for (int i = first + 1; i <= last; i++) Assert.LessOrEqual(sections[i].Along - sections[i - 1].Along, 0.3f, "rows close enough to carry a ledge");
+
+            // A trough 3 m either side of the line: the ribbon runs on under its banks, the ledges must not.
+            float Ground(Vector2 p) => st.Distance(p, out _, out _) > 3f ? 100f : -100f;
+            Mesh mesh = StreamWaterMesh.Build(StreamWaterMesh.Sections(st, 0f, st.Length, 4.5f, Ground, false, true), "test");
+            Color[] c = mesh.colors;
+            Vector2[] uv = mesh.uv;
+            int cols = StreamWaterMesh.COLUMNS + 1, row = first * cols;
+            Assert.Greater(uv[row + cols - 1].x, 3f, "the ribbon ends under the bank");
+            for (int i = 0; i < c.Length; i++)
+                if (Mathf.Abs(uv[i].x) >= 3f) Assert.AreEqual(0f, c[i].b, 1e-3f, $"no lift under a bank, {uv[i]}");
+            Assert.AreEqual(1f, c[row + cols / 2].b, 1e-3f, "full lift in the middle of the cascade");
+            Assert.AreEqual(0f, c[cols / 2].b, 1e-3f, "none on calm water");
             Object.DestroyImmediate(mesh);
         }
 

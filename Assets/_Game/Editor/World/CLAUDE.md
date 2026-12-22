@@ -142,7 +142,8 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   ends, the ford road and the cascade; a missing or out-of-range number warns and leaves the bed flat.
 - **Stream pieces** (`spec-area-1-wilds-stream`; look and as built: `Art/Environment/Wilds/STREAM_CONCEPTS.md`). Sites
   builds `Wilds/Stream/Pieces`, each one movable through the Hand Edits window: `Water` (one flow ribbon,
-  `StreamWaterMesh`, `M_Stream_Water` on `Game/StreamWater`: white on slopes by vertex colour, faded out at the lake),
+  `StreamWaterMesh`, `M_Stream_Water` on `Game/StreamWater`: white on slopes, froth below them and room for the ledges by
+  vertex colour, faded out at the lake),
   `Bed` (a pebble strip draped on the ground, `M_Stream_Bed` on `Game/StreamBed`, cover and wetness by vertex colour),
   `Footbridge` (model + `Footbridge.json` from `Art/Environment/Wilds/models/footbridge/Source~/build_footbridge.py`,
   the only source of its sizes; seated `overWater` above the surface at `wild-footbridge`, the ramp pitched to the
@@ -160,6 +161,13 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   - Water tuning lives on the material: `_Clarity` 1.5 with `_MinTint` 0.22 and `_MaxTint` 0.72 (at 1 a knee-deep
     pool seen at a low angle goes black). Set values again after a shader reimport and `SaveAssets`: a value set in
     the same call as the import was lost once.
+  - **The cascade** (`spec-stream-cascade-look`) is an even ramp in the mesh and the terrain; `Game/StreamWater` makes its
+    ledges: the vertex stage lifts the surface toward each lip (`_LedgeLift`, `_LedgeLength`; visual only, up to 0.3 m, none
+    at the banks), the fragment stage draws curtains, dark wet gaps and churned feet. `_WhiteCover` is how much of it is
+    white, `_FoamColor` / `_FoamThinColor` how bright, `_FrothStrength` the foam in the pool below. The mesh has four
+    sections per metre there. All foam is lit by the scene: never give it a light floor again (it shone white by day in
+    the shade and at night). Judge it in Play: the open scene has no sun.
+  - In the shader, blend two noise patterns, never their frequencies: a frequency varying over the surface aliases into dots.
 - **Lake shore** (`spec-area-1-wilds-lake-shore`; look and as built: `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md`).
   The optional `shore` block of `wilds.json` (`Area1WildsRules.Shore`, its `_about` explains each field) shapes the
   ground inside its `zone` only, **after every other wilds shape** (`Area1TerrainBuilder.AddShore`): a bank line taken
@@ -228,8 +236,7 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   own `clear` in the region: move both. The tower wears its own dark `Blockout_AncientDark`: pale blockout
   stone can't be told from the hazy mountain wall past 100 m, whatever `area_views.py` says. A tower stair needs 2 m under the platform: walk it with the harness after a change.
 - **A narrow stream** (`Stream.StepOver`: under 2 m wide, no ford) ends its water and pebbles by its bed; every stream but the cave's is water and bed only, its group `Wilds/Stream_<id>`; the cave
-  stream keeps `Wilds/Stream`. White water keeps its own light at night (`Game/StreamWater`), so a run's is capped (`RUN_WHITE`):
-  uncapped it shone white on the river bank from the docks.
+  stream keeps `Wilds/Stream`. A run's white water is capped (`RUN_WHITE`), so it only glints and never breaks into ledges.
 - **A tree planted over a terrain hole is dropped by Unity:** the autumn wood plans a beech over the cave's chimney
   (129.2, −90.6), so the log says one tree more than the terrain holds. Nothing is missing.
 - **Wolf meadow** (`spec-area-1-wolf-meadow`). `Area1WolfMeadow` builds `Wilds/WolfMeadow/Pieces` from `WolfMeadow.json`
