@@ -2,7 +2,7 @@
 title: 'Generic ladders with interchangeable skins'
 type: 'feature'
 created: '2026-12-22'
-status: 'ready-for-dev'
+status: 'in-progress'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/World/Ladders/CLAUDE.md', '{project-root}/Assets/_Game/Prefabs/World/CampGates/CLAUDE.md']
 ---
 
@@ -45,12 +45,12 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `LadderRules.cs` -- rung spacing, count and heights from the deck down; tests
-- [ ] `LadderSkinSO.cs` -- half width, stringer and rung shape (round or flat) and size, height above the deck, irregularity, materials
-- [ ] `Ladder.cs` -- the skin it wears (look only)
-- [ ] `Editor/World/LadderVisualBuilder.cs` -- mesh from height + skin, saved once per pair; swap from the Inspector and by menu
-- [ ] `CampGatesBuilder.BuildLadder` -- with a skin, hide the model's own ladder and wear the skin; highlight follows
-- [ ] `Data/World/Ladders/` -- three skins: palisade log, dark hut wood, iron
+- [x] `LadderRules.cs` -- rung spacing, count and heights from the deck down; tests
+- [x] `LadderSkinSO.cs` -- half width, stringer and rung shape (round or flat) and size, height above the deck, irregularity, materials
+- [x] `Ladder.cs` -- the skin it wears (look only)
+- [x] `Editor/World/LadderVisualBuilder.cs` -- mesh from height + skin, saved once per pair; swap from the Inspector and by menu
+- [x] `CampGatesBuilder.BuildLadder` -- with a skin, hide the model's own ladder and wear the skin; highlight follows
+- [x] `Data/World/Ladders/` -- three skins: palisade log, dark hut wood, iron
 - [ ] `Prefabs/World/Ladders/Ladder.prefab` -- a ladder to drop in a scene
 - [ ] Rebuild the gates, forge and garrison prefabs
 - [ ] `Scripts/World/Ladders/CLAUDE.md` and the three prefab docs

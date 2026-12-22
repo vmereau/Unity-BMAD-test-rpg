@@ -376,6 +376,7 @@ namespace Game.Editor.World
             if (flag == null) absent.Add(FLAG);
             var ladderConfig = AssetDatabase.LoadAssetAtPath<LadderConfigSO>(LADDER_CONFIG);
             var ladderEvent = AssetDatabase.LoadAssetAtPath<GameEventSO_LadderRequest>(LADDER_EVENT);
+            var ladderSkin = AssetDatabase.LoadAssetAtPath<LadderSkinSO>(LadderVisualBuilder.PALISADE_SKIN);
             if (ladderConfig == null) absent.Add(LADDER_CONFIG);
             if (ladderEvent == null) absent.Add(LADDER_EVENT);
             foreach ((string _, string material) in Slots)
@@ -429,7 +430,7 @@ namespace Game.Editor.World
                     {
                         GuardPostBuilder.BuildPiece(pieces, source.transform, (JObject)piece, lantern, dayNight, glow, flag);
                         foreach (JToken ladder in piece["ladders"])
-                            BuildLadder(pieces.Find((string)piece["name"]), (JObject)ladder, ladderConfig, ladderEvent);
+                            BuildLadder(pieces.Find((string)piece["name"]), (JObject)ladder, ladderConfig, ladderEvent, ladderSkin);
                     }
                     Object.DestroyImmediate(source);   // the other gates' meshes go with it
                     PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(gate), out bool ok);
@@ -446,39 +447,22 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// The climbable ladder of a piece: the <see cref="Ladder"/>, a solid slab where the rungs are (it stops a walker and
-        /// the interaction ray) and a trigger between the stringers above the deck, so it is found from up there too.
+        /// The climbable ladder of a piece, colliders and outline included (<see cref="LadderVisualBuilder.Fit"/>). With a
+        /// <paramref name="skin"/> it wears that and the model's own ladder is hidden; without one the model's stays.
         /// </summary>
-        internal static void BuildLadder(Transform piece, JObject entry, LadderConfigSO config, GameEventSO_LadderRequest request)
+        internal static void BuildLadder(Transform piece, JObject entry, LadderConfigSO config, GameEventSO_LadderRequest request, LadderSkinSO skin = null)
         {
             var root = new GameObject((string)entry["name"] + " (climb)") { layer = INTERACTABLE_LAYER };
             root.transform.SetParent(piece, false);
             var at = (JArray)entry["position"];
             root.transform.localPosition = new Vector3((float)at[0], (float)at[1], (float)at[2]);
             root.transform.localRotation = Quaternion.Euler(0f, (float)entry["yaw"], 0f);
-            float height = (float)entry["height"], half = (float)entry["half"];
-
-            var rungs = root.AddComponent<BoxCollider>();
-            rungs.center = new Vector3(0f, (height - 0.1f) * 0.5f, 0f);
-            rungs.size = new Vector3(half * 2f + 0.08f, height - 0.1f, 0.08f);
-            var above = root.AddComponent<BoxCollider>();
-            above.isTrigger = true;
-            above.center = new Vector3(0f, height + 0.5f, 0f);
-            above.size = new Vector3(half * 2f + 0.08f, 1f, 0.12f);
-
-            var ladder = new SerializedObject(root.AddComponent<Ladder>());
-            ladder.FindProperty("_height").floatValue = height;
-            ladder.FindProperty("_config").objectReferenceValue = config;
-            ladder.FindProperty("_onLadderRequested").objectReferenceValue = request;
-            ladder.ApplyModifiedPropertiesWithoutUndo();
+            LadderVisualBuilder.Fit(LadderVisualBuilder.Add(root, (float)entry["height"], skin, config, request), (float)entry["half"]);
 
             Transform mesh = piece.Find((string)entry["mesh"] ?? LADDER_MESH);   // a piece with several ladders names each one's mesh
             if (mesh == null || !mesh.TryGetComponent(out MeshRenderer renderer)) return;
-            var highlight = new SerializedObject(root.AddComponent<InteractionHighlight>());
-            SerializedProperty targets = highlight.FindProperty("_targets");
-            targets.arraySize = 1;
-            targets.GetArrayElementAtIndex(0).objectReferenceValue = renderer;
-            highlight.ApplyModifiedPropertiesWithoutUndo();
+            if (skin != null) mesh.gameObject.SetActive(false);
+            else LadderVisualBuilder.Outline(root, renderer);
         }
 
         /// <summary>The model's materials (Wh_*) point at the dock gate's (round logs: the palisade's wood), except <see cref="Slots"/>.</summary>

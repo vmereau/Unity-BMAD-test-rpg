@@ -312,6 +312,7 @@ namespace Game.Editor.World
             var glow = AssetDatabase.LoadAssetAtPath<Material>(GLOW);
             var ladderConfig = AssetDatabase.LoadAssetAtPath<LadderConfigSO>(LADDER_CONFIG);
             var ladderEvent = AssetDatabase.LoadAssetAtPath<GameEventSO_LadderRequest>(LADDER_EVENT);
+            var ladderSkin = AssetDatabase.LoadAssetAtPath<LadderSkinSO>(LadderVisualBuilder.HUT_SKIN);
             var absent = new List<string>();
             if (model == null) absent.Add($"{MODEL_PATH} (run {SCRIPT})");
             if (parts == null) absent.Add($"{PARTS_PATH} (run {SCRIPT})");
@@ -344,7 +345,7 @@ namespace Game.Editor.World
                     Transform holder = pieces.Find((string)piece["name"]);
                     foreach (JToken ladder in piece["ladders"])
                     {
-                        CampGatesBuilder.BuildLadder(holder, (JObject)ladder, ladderConfig, ladderEvent);
+                        CampGatesBuilder.BuildLadder(holder, (JObject)ladder, ladderConfig, ladderEvent, ladderSkin);
                         ladders++;
                     }
                 }

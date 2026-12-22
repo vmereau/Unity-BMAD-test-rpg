@@ -14,20 +14,27 @@
 | `LadderRules` | Pure rules: clip phase, who may get on, the gap between climbers, when an NPC goes back (`LadderRulesTests`). |
 | `LadderClimb` | One climb, player or NPC: getting on → climbing → step onto the deck. The owner calls `Tick`, copies `Position` / `Rotation` to the body, and **must call `End()`**, or the ladder stays taken. |
 | `NpcLadderUser` | On `NPC_base Variant`: crosses ladder links, steps aside for others, falls when hit. |
+| `LadderSkinSO` (`Data/World/Ladders/LadderSkin_*`) | What a ladder looks like: stringers, rungs, materials. Look only. Three: `PalisadeLog`, `HutWood`, `Iron` |
+| `LadderVisualBuilder` (`Editor/World/`) | Dresses a ladder for its height and skin: mesh (`Art/Environment/Camp/Generated/Ladder_<skin>_<mm>`, shared), colliders, outline |
 | `LadderConfigSO` (`Data/Config/LadderConfig`) | Speeds, gap, NPC timings; on every `Ladder` and on `NpcLadderUser`. The *Clip* block is written by `Tools/Characters/Build Climb Clips`: never tune it by hand. |
 
 ---
 
 ## Adding a ladder
 
-1. GO on layer `Interactable` with `Ladder`: origin on the floor in the middle of the rungs, forward toward the wall it leans on,
-   `_height` = the deck above the origin. Wire `LadderConfig` and `OnLadderRequested`.
-2. A collider the interaction ray meets from the foot **and** from the deck (the arrival towers have a trigger above the hatch).
+1. Drop `Prefabs/World/Ladders/Ladder.prefab`: origin on the floor in the middle of the rungs, forward toward the wall it leans on.
+2. In the Inspector set `_height` (the deck above the origin) and `_skin`: mesh, colliders (rungs, plus a trigger above the
+   deck so it is found from up there) and outline follow at once. After editing a **skin asset**:
+   `Tools/World/Ladders/Refit Ladders In Open Scenes`.
 3. NavMesh within 0.6 m of both ends (`FootStand`, `TopStand`: yellow spheres when selected), else one warning and NPCs
    can't use it. Rebake first. The hatch must clear a standing body all the way up.
-4. Rung spacing 0.245 m (two rungs per 0.49 m loop), or hands and feet miss the rungs.
+4. Any height works: the rungs (0.245 m apart, two per 0.49 m loop) are **counted down from the deck** (`LadderRules.RungHeight`),
+   none lower than 0.1 m. Every skin puts a rung's top 0.02 m above its height, where soles and palms go.
 
-The arrival towers' ladders are generated: `ladders` in the gates' parts file (`Prefabs/World/CampGates/CLAUDE.md`).
+**Generated sites** name their ladders in the parts file (`ladders`) and dress them through `CampGatesBuilder.BuildLadder(…, skin)`:
+with a skin the model's own ladder mesh is hidden, without one it stays. A model's own rungs must follow the same rule.
+**New look** = a new `LadderSkin_*` asset (Create → Game/World/Ladder Skin), no code. `T_Iron` is an atlas: metresPerTile 0 and its
+plain patch. Leaning ladders (warehouse cellar, quay, fort towers, scaffolds) are scenery: the climb is vertical only.
 
 ---
 

@@ -27,6 +27,23 @@ namespace Game.World
             }
         }
 
+        /// <summary>Metres between two rungs: half a climb loop, so each hand and foot meets every other one.</summary>
+        public const float RUNG_SPACING = 0.245f;
+        /// <summary>No rung lower than this above the floor.</summary>
+        public const float LOWEST_RUNG = 0.1f;
+        /// <summary>A rung's top above its height: where soles and palms rest, whatever the skin's thickness.</summary>
+        public const float RUNG_TOP = 0.02f;
+
+        /// <summary>
+        /// Rungs of a ladder up to a deck <paramref name="deckHeight"/> above its foot. They are counted down from the deck,
+        /// where the step-off needs them in place; the odd remainder is at the floor, where getting on hides it.
+        /// </summary>
+        public static int RungCount(float deckHeight) =>
+            Mathf.Max(0, Mathf.FloorToInt((deckHeight - LOWEST_RUNG) / RUNG_SPACING + 0.001f));
+
+        /// <summary>Height of a rung above the ladder's foot; 0 is the highest.</summary>
+        public static float RungHeight(float deckHeight, int fromTop) => deckHeight - RUNG_SPACING * (fromTop + 1);
+
         /// <summary>Normalized time of the climb loop at a height: the rungs are met whichever way the climber moves.</summary>
         public static float LoopPhase(float height, float loopHeight) =>
             loopHeight > 0f ? Mathf.Repeat(height / loopHeight, 1f) : 0f;

@@ -27,6 +27,8 @@ namespace Game.World
         [Min(1f)] [SerializeField] private float _height = 4f;
         [Tooltip("Where an NPC starts and ends at the foot: metres behind the rungs, on open floor.")]
         [Min(0.3f)] [SerializeField] private float _footStandDistance = 0.8f;
+        [Tooltip("What it looks like, nothing else. Pick another one and the mesh follows. Empty = the model it stands in has its own.")]
+        [SerializeField] private LadderSkinSO _skin;
         [SerializeField] private LadderConfigSO _config;
         [SerializeField] private GameEventSO_LadderRequest _onLadderRequested;
 
@@ -59,6 +61,7 @@ namespace Game.World
 
         public LadderConfigSO Config => _config;
         public float Height => _height;
+        public LadderSkinSO Skin => _skin;
         /// <summary>Feet height at which the step onto the deck starts.</summary>
         public float TopHeight => Mathf.Max(0f, _height - _config.topStepRise);
         public Quaternion ClimbRotation => Quaternion.LookRotation(Flat(transform.forward), Vector3.up);
