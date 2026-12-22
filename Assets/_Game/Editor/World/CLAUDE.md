@@ -47,6 +47,7 @@
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
 | `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
+| `Place Area 1 Wolf Den` | `Area1WolfDen` | The den's opening in the live terrain (`den.hole` of the wolf meadow in `wilds.json`), its own NavMesh `StartingTown/NavMesh-WolfDen.asset` and the link at its mouth (`Environment/WolfDenNavMesh`), and the farmhand's outline. Run after Sites; does not save the scene |
 | `Dig Area 1 Fight Pit`, `Capture Fight Pit Ground`, `Build Fight Pit Prefab`, `Place Area 1 Fight Pit` | `FightPitBuilder` | The pit's wider floor (live terrain; capture the sculpt), the ground capture its model is fitted to, `Prefabs/World/FightPit/FightPit.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/FightPit/Ring` in movable pieces, with the graybox it replaces removed (pipeline: that folder's `CLAUDE.md`); rebake afterwards |
 | `Build Area 1 Wood Models` | `WoodModelBuilder` | `Wilds/Trees/Wood_*` and `Undergrowth/Under_Needles` of the Felling and the Black Firs, with their materials, from `Wilds/models/felling/Felling.fbx`; then run Terrain and Sites |
 | `Build Area 1 Old Beeches` | `OldBeechBuilder` | `Wilds/Trees/Wood_OldBeech_A..C` and the finds (`Wood_FallenGiant`, `Wood_SplitBeech`, `Wood_Boulder_Mossy`, `Wood_Snare_*`) with their materials, from `Wilds/models/old beeches/`; then run Terrain and Sites |
@@ -244,7 +245,16 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   (Blender; the body and the calf have their own models, `build_meadow_body.py` and `build_meadow_calf.py`): the only source of sizes and first poses. Materials are
   mapped by Blender name in `Area1WolfMeadow.MATERIALS`. File, shared model or its material unusable: one error, the four
   boxes stand in; a missing pack prefab or own model (`WolfMeadowParts.OWN_MODELS`) is named and only its piece left out.
-  Budget 60,000 triangles (59,830 used), 38,400 of them the old beech.
+  Budget 66,000 triangles (about 64,900 used), 38,400 of them the old beech.
+  **The den's inside** (`spec-wolf-den-interior`): the piece `Den` holds the burrow shell (passage 1.48 m high, chamber 2.3 m,
+  floor at y 5). The hill's surface crosses the passage, so `den.hole` opens six terrain cells there; the terrain run cuts
+  them too (`Area1WildsRules.CutHoles`), a malformed hole gives one warning and none is cut. The main NavMesh is baked for a
+  1.8 m agent and stays out of the shell: the den has its own 1.2 m bake in area `Burrow` (14), which only the wolf prefab's
+  agent mask allows. No other bake or tool makes it: run `Place Area 1 Wolf Den` after Sites, a terrain run or a new model.
+  The shell is one skin from the boulders to the back wall; its uv.x is the depth, which `Game/DenEarth` turns into darkness
+  (a part that starts a new skin inside passes `depth`, or it glows grey). At its north wall the hole's edge is right behind the
+  earth: never dig that side wider. Check a change with rays: no terrain or gap from inside, no back face from outside.
+  Its loot, trigger and body container are hand-owned (`Camp/TradeGoods/Lying/WolfDen_*`, `Quests/WolvesAtTheFarm`).
   The den stands on the floor the `wood` block cuts: Sites warns when the terrain there is over 0.5 m off. The farm's
   broken fence length is the one nearest the trail's first point (`Area1Farm.Trample`); Sites warns unless exactly one breaks.
   Tests: `Tests/EditMode/WolfMeadowTests`.

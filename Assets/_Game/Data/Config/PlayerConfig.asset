@@ -17,6 +17,7 @@ MonoBehaviour:
   sneakSpeed: 1.5
   rotationSpeed: 10
   aimStanceYaw: 45
+  crouchedHeight: 1.15
   jumpForce: 5
   swimSpeed: 2
   swimSprintSpeed: 3.5

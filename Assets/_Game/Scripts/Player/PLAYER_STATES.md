@@ -69,6 +69,14 @@ without a stand-up clip; `PlayerSneak` also clears it when `IsAirborne` (walking
 `PlayerSaveAdapter.Restore` forces `SetSneaking(false)` (sneak is not saved). `VisibilityPoint` = feet +
 `StealthConfigSO.standing/sneakingVisibilityHeight` (the AI line-of-sight aim point).
 
+**Crouched height (`PlayerCrouchBody`, rules in `CrouchRules`, spec-wolf-den-interior).** Sneaking shrinks the
+CharacterController to `PlayerConfigSO.crouchedHeight` (1.15 m, feet kept in place), everywhere in the game. It grows back
+only when a sphere cast up (Default layer) finds room. While it can't, `PlayerStateManager.IsUnderLowRoof` is true: C and
+Sprint don't end the sneak, `CanJump` / `CanDodge` are false, and anything else that clears `IsSneaking` (stagger,
+knock-down, dialogue) is followed by a new sneak as soon as `CanSneak()` allows. A load puts the player back standing or
+crouched by what fits (`FitToPlace`, called by `PlayerSaveAdapter` before the controller is enabled again).
+**A gap over ~1.2 m high is now a way in:** close a place that must stay shut with something visible that reaches lower.
+
 ---
 
 ## Swimming — PlayerSwimming (spec-water-and-swimming)

@@ -7,7 +7,7 @@
 
 | File | Read when |
 |------|-----------|
-| `PLAYER_STATES.md` | Touching `PlayerPotionDrinker`, `PlayerSneak`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage` / `MovementStaminaRules`, `PlayerStance`, or the unconscious flow in `PlayerHealth` |
+| `PLAYER_STATES.md` | Touching `PlayerPotionDrinker`, `PlayerSneak`, `PlayerCrouchBody` / `CrouchRules`, `PlayerSwimming` / `SwimRules`, `PlayerMovementStamina` / `PlayerFallDamage` / `MovementStaminaRules`, `PlayerStance`, or the unconscious flow in `PlayerHealth` |
 | `CAMERA.md` | Touching `CameraController`, `CameraRigMath`, `DialogueCamera` or the `CinemachineCamera` setup on the Player prefab |
 
 ---
@@ -29,7 +29,7 @@
 | Draw / sheathe (R) | `CanSwitchWeapon()` / `IsSwitchingWeapon` | `PlayerCombat` → `BeginWeaponSwitch(draw, speed, legStep)` / `EndWeaponSwitch()` (flow: `Scripts/Combat/CLAUDE.md`) |
 | Equip from the action bar | `CanChangeEquipment()` — not dead, attacking, blocking, aiming, dodging, airborne, switching or drinking; **not** `IsBusy` (the cursor is unlocked when clicking a bar slot) | — (read-only gate; `ActionBarSystem`, `PlayerCombat` swap) |
 | Bow aim | `CanAim()` / `IsAiming` | `PlayerCombat` → `SetAiming(bool)` / `PlayBowFire()`. R is blocked while aiming (`PLAYER_STATES.md` → Bow aim) |
-| Sneak  | `CanSneak()` / `IsSneaking` | `PlayerSneak` → `SetSneaking(bool)` / `ExitSneakToSprint()` |
+| Sneak  | `CanSneak()` / `IsSneaking` | `PlayerSneak` → `SetSneaking(bool)` / `ExitSneakToSprint()`; `IsUnderLowRoof` (`PlayerCrouchBody`) also closes standing up, sprint, jump and dodge |
 | Swim   | `IsSwimming` (blocks attack, block, aim, R, dodge, jump, sneak) | `PlayerSwimming` → `SetSwimming(bool)` |
 | Drink potion | `CanDrink()` / `IsDrinking` (not part of `IsBusy`) | `PlayerPotionDrinker` → `SetDrinking(bool)` (`PLAYER_STATES.md` → Drinking) |
 | Execute (F) | `CanExecute()` (no drawn weapon needed) / `IsExecuting` (part of `IsBusy`); `CanContinueExecute` keeps a running stomp alive (ignores `IsExecuting`) | `PlayerExecution` → `SetExecuting(bool)` (exits sneak; flow: `Scripts/Combat/EXECUTE.md`) |

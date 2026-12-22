@@ -41,6 +41,8 @@ namespace Game.Player
         [Tooltip("Optional: while seated the save records the seat's approach point, and a load stands the player up.")]
         [SerializeField] private PlayerSeating _seating;
         [SerializeField] private PlayerClimbing _climbing;
+        [Tooltip("Optional: a load under a low roof leaves the player crouched.")]
+        [SerializeField] private PlayerCrouchBody _crouchBody;
 
         [Header("New game")]
         [Tooltip("Worn from the start of every new game, whatever the origin (spec-company-worker-clothes): equipped " +
@@ -67,6 +69,7 @@ namespace Game.Player
             Fallback(ref _stance);
             Fallback(ref _seating);
             Fallback(ref _climbing);
+            Fallback(ref _crouchBody);
             if (_equipmentVisuals == null) _equipmentVisuals = GetComponentInChildren<EquipmentVisuals>(true);
             if (_equipmentVisuals == null) GameLog.Warn(TAG, "PlayerSaveAdapter: EquipmentVisuals not found — weapon may stay drawn after a load");
         }
@@ -190,7 +193,7 @@ namespace Game.Player
             _stateManager?.SetDead(false);
             // Stance isn't saved — every load starts at full stance, out of any stagger / knockdown.
             _stance?.ResetStance();
-            // Sneak isn't saved — every load starts standing.
+            // Sneak isn't saved — every load starts standing, but where the roof is too low (Teleport).
             _stateManager?.SetSneaking(false);
             // Neither is a seat: off it, the teleport below places the body.
             _seating?.StandUp(false);
@@ -316,6 +319,7 @@ namespace Game.Player
             bool wasEnabled = _characterController != null && _characterController.enabled;
             if (wasEnabled) _characterController.enabled = false;
             transform.SetPositionAndRotation(position, rotation);
+            if (_crouchBody != null) _crouchBody.FitToPlace(); // before the capsule is back: a standing one would be pushed out of a low passage
             if (wasEnabled) _characterController.enabled = true;
             _playerController?.ResetVerticalVelocity();
         }

@@ -1537,6 +1537,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3257318164010893370, guid: e265604e8dcaaad4c81236c415d32664, type: 3}
+      propertyPath: m_WalkableMask
+      value: 4294950919
+      objectReference: {fileID: 0}
     - target: {fileID: 6892060459904109189, guid: e265604e8dcaaad4c81236c415d32664, type: 3}
       propertyPath: m_Enabled
       value: 1

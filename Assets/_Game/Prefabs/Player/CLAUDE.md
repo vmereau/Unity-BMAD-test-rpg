@@ -23,13 +23,13 @@ Player.prefab
 │   TwoHandGripConstraint (order 250 — re-aims a drawn two-handed weapon through both hands, Scripts/Inventory/CLAUDE.md → TwoHandGripConstraint),
 │   FootstepEmitter (distance-based steps, gated by PlayerStateManager as IFootstepGate — Scripts/Audio/CLAUDE.md)
 │   Also on the root: ActionRootMotion, AnimationEventReceiver, PlayerAttackStep, PlayerExecution, PlayerFallDamage,
-│   PlayerMovementStamina, PlayerPotionDrinker, PlayerRewards, PlayerSaveAdapter, PlayerSneak, PlayerStance,
+│   PlayerMovementStamina, PlayerPotionDrinker, PlayerRewards, PlayerSaveAdapter, PlayerSneak, PlayerCrouchBody (low capsule while sneaking), PlayerStance,
 │   PlayerSwimming, DialogueCamera, SleepSystem, StatusEffectHost, StolenGoodsTracker, ContainerSystem, CookingSystem, DoorSystem,
 │   FactionMember, HitStopBody + CombatImpactFeedback + CinemachineImpulseSource (hit-stop / camera kick — Scripts/Combat/CLAUDE.md),
 │   ParrySlowMotion (parry slow-mo, the only gameplay Time.timeScale writer — Scripts/Combat/CLAUDE.md → Perfect parry)
 ├── ParryPulseVolume     (global Volume, priority 10, weight 0 at rest — driven by ParrySlowMotion; profile Data/VFX/ParryPulseProfile)
 ├── UICanvas             (nested prefab Prefabs/UI/UICanvas.prefab — see Prefabs/UI/CLAUDE.md)
-├── CameraTarget         (pure Transform pivot, local Y 1.6 — Cinemachine Follow/LookAt target)
+├── CameraTarget         (pure Transform pivot, local Y 1.6, lowered by CameraController under a low roof — Cinemachine Follow/LookAt target)
 ├── Virtual Camera       (CinemachineCamera + CinemachineThirdPersonFollow + CinemachineRotateWithFollowTarget + CinemachineImpulseListener — no Deoccluder / Decollider, see Scripts/Player/CAMERA.md)
 ├── Dialogue Camera      (bare CinemachineCamera, priority 10, enabled only while `DialogueCamera` (root) frames a speaker — CAMERA.md → Dialogue camera)
 ├── Camera               (Camera + CinemachineBrain (default blend 0.6 s) + AudioListener + UniversalAdditionalCameraData — Post Processing on since spec-perfect-parry-moment: renders the parry pulse, the base look of `PC_RPAsset`'s `SampleSceneProfile` and any scene Volume)

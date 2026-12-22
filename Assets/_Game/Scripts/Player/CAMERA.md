@@ -52,6 +52,10 @@ Working OTS configuration (spec-third-person-camera-spring-arm):
     the bow aim blend. **Off while swimming** (Water isn't a collider: a lowered camera under a deck would go underwater),
     rising at the fast speed then. **Never lowered while `IsAirborne`** (a jump lifts `CameraTarget` towards an ordinary
     ceiling). Known limit: the probe only looks above the head, not along the arm (`deferred-work.md`).
+  - **Pivot under a low roof (spec-wolf-den-interior):** the hand `CameraTarget` stands above a crouched player's roof, inside
+    the rock. `UpdatePivotHeight` probes up from the player (`_pivotProbeRadius` 0.35) while `PlayerCrouchBody.IsShort` and
+    lowers the target to the roof − `_pivotRoofGap` 0.05, never under `_minPivotHeight` 0.8 (`CameraRigMath.PivotHeight`),
+    before the ceiling cap reads it. In the open the height is the prefab's.
   - **Tight-space FOV:** achieved arm = last frame's `CinemachineCamera.State.RawPosition` to the collided hand
     (`GetRigPositions`) vs the `CameraDistance` asked; `TightSpaceWeight` (0 at ≥ min(2.0, asked), 1 at ≤ 0.8; a close
     arm the player asked for and got never widens) eases (2) the lens 40° → `_wideFieldOfView` 55°. Measured **only while

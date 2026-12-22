@@ -81,7 +81,7 @@ a field hand to his death. His death fails the quest (`KilledFact_FarmReeve`). T
 - `Dialogues/Wolves/`: the offer, open after the arrival. Its answers are gated by `Mem_FarmReeve_GateWolvesAlive`,
   `_GateCalfSeen` and `_GateWolvesDead` ("They're already dead" starts and completes the quest at once).
 - `Dialogues/WolvesReport/`: the report. Once he has been hit, `_GateWolvesDeadStruck` gives the cold answer, same pay.
-- `Dialogues/Farmhand/`: the dead man on the trail, once his body is found. The last choice sets
+- `Dialogues/Farmhand/`: the dead man in the wolves' den, once his body is found. The last choice sets
   `DialogueFact_FarmReeve_Farmhand_Struck` and raises `Signal_Farmhand_Strike`: the `DialogueBrawl` on his scene instance
   starts a fist fight, one against one. The quest still completes, but no longer counts for the Company audience (P2).
 - `Dialogues/WolvesAfter/`: one repeatable aftermath, and a cold one once he has been hit.

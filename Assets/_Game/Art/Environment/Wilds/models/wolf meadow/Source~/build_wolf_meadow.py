@@ -1,6 +1,6 @@
 """
 The wolf meadow (spec-area-1-wolf-meadow; look and brief: Art/Environment/Wilds/WOLF_MEADOW_CONCEPTS.md): the den's torn
-roots, dark inside and spoil, the kill's bones and pale hair, the farmhand's pack, the hilltop cairn, and the flat and
+roots, burrow (passage and chamber, spec-wolf-den-interior) and spoil, the kill's bones and pale hair, the farmhand's pack, the hilltop cairn, and the flat and
 standing plants of the designed forest (straw clump, leaf patch, moss patch). It also says where every piece goes, the
 pack rocks and the den's fir included.
 
@@ -41,11 +41,14 @@ _LIB = runpy.run_path(os.path.join(_find_up(_HERE, "Environment"), "Camp", "mode
 Mesh, materials, export, to_blender, normal = (_LIB[n] for n in ("Mesh", "materials", "export", "to_blender", "_normal"))
 norm, cross = _LIB["norm"], _LIB["cross"]
 _N = len(_LIB["MATERIALS"])
-ROOT, SPOIL, DARK, BONE, HAIR, STRAW, LEAVES, MOSS, STONE, CLOTH, STRAP = range(_N, _N + 11)
+ROOT, SPOIL, DARK, BONE, HAIR, STRAW, LEAVES, MOSS, STONE, CLOTH, STRAP, DEN_EARTH, DEN_ROOT, DEN_ROCK, DEN_STRAW, DEN_BONE = range(_N, _N + 16)
 OWN = (("Wm_Root", (0.16, 0.11, 0.08, 1)), ("Wm_Earth", (0.2, 0.15, 0.11, 1)), ("Wm_Dark", (0, 0, 0, 1)), ("Wm_Bone", (0.5, 0.44, 0.34, 1)),
        ("Wm_Hair", (0.75, 0.68, 0.55, 1)), ("Wm_Straw", (0.7, 0.58, 0.32, 1)),
        ("Wm_Leaves", (0.35, 0.22, 0.12, 1)), ("Wm_Moss", (0.2, 0.25, 0.1, 1)), ("Wm_Stone", (0.4, 0.4, 0.4, 1)),
-       ("Wm_Cloth", (0.35, 0.31, 0.24, 1)), ("Wm_Strap", (0.17, 0.11, 0.07, 1)))
+       ("Wm_Cloth", (0.35, 0.31, 0.24, 1)), ("Wm_Strap", (0.17, 0.11, 0.07, 1)),
+       # the burrow's inside: the same surfaces without the sky's light on them (occluded materials in Unity)
+       ("Wm_DenEarth", (0.12, 0.09, 0.07, 1)), ("Wm_DenRoot", (0.1, 0.07, 0.05, 1)), ("Wm_DenRock", (0.2, 0.2, 0.2, 1)), ("Wm_DenStraw", (0.4, 0.33, 0.18, 1)),
+       ("Wm_DenBone", (0.6, 0.55, 0.45, 1)))
 _LIB["TILE_OF"].update({SPOIL: 1.6, STONE: 1.2, CLOTH: 0.7})
 
 SEED = 6121
@@ -54,6 +57,8 @@ DEN = (85.0, 5.0, -131.5)         # the den piece's origin: the middle of its mo
 SLAB = ("SM_Small_Rock_E", (2.6, 2.8, 0.0), (0, 73, 4), 3.0)
 BOULDERS = (("SM_bigRockA_a1", (1.9, 0.9, 2.9), (0, 75, 8), 1.05), ("SM_bigRockA_a1", (1.6, 0.8, -2.9), (10, 110, 0), 1.0),
             ("SM_bigRockB_a1", (0.3, 0.3, 3.9), (0, 20, 0), 0.8), ("SM_bigRockA_a1", (3.6, 1.6, -4.2), (0, 30, 20), 1.2))
+# Flat stones of the slab's own rock, leaning against the earth on both sides of the hole.
+JAMBS = (("SM_Small_Rock_E", (1.85, 0.3, 1.62), (20, 20, 48), 0.6), ("SM_Small_Rock_E", (1.75, 0.2, -1.72), (-8, 200, -40), 0.5))
 FIR = ("Wood_Fir_L_02", (3.9, 3.3, 0.6), (0, 40, 0), 1.0)
 
 
@@ -278,13 +283,8 @@ def den_roots(rng):
             side = rng.choice((-1, 1))
             path_tube(m, [a, [a[0] - 0.02, a[1] - 0.25, a[2] + side * 0.07], [a[0] + 0.02, a[1] - 0.55, a[2] + side * 0.12],
                           [a[0] + 0.1, a[1] - 0.55 - drop * 0.6, a[2] + side * rng.uniform(0.12, 0.25)]], [r0 * 0.5, r0 * 0.42, r0 * 0.3, 0.004], ROOT, sides=5)
-        if r0 > 0.085:   # earth still held under the lip, torn off with the root
-            q = pts[held]
-            for _ in range(3):
-                lump(m, (q[0] + rng.uniform(0.05, 0.25), q[1] + rng.uniform(-0.1, 0.12), q[2] + rng.uniform(-0.22, 0.22)),
-                     (r0 * rng.uniform(1.1, 1.9), r0 * rng.uniform(0.9, 1.5), r0 * rng.uniform(1.2, 2.0)), SPOIL, rng, 0.5, 0.4)
     # thin rootlets from the slab's underside
-    for k in range(26):
+    for k in range(14):
         z = rng.uniform(-2.2, 2.1)
         face = slab.front(2.2, z)
         if face is None:
@@ -296,6 +296,17 @@ def den_roots(rng):
         for i in range(1, 5):
             pts.append([x + rng.uniform(-0.05, 0.05) * i, y + 0.08 - n * i / 4, z + rng.uniform(-0.05, 0.05) * i])
         path_tube(m, pts, [0.017, 0.014, 0.011, 0.007, 0.003], ROOT, sides=4)
+    # and a few that run down the earth of the funnel into the ground
+    noise = Wobble(5)            # den_burrow's
+    for a0, a1, s0, s1, r0 in ((1.05, 0.2, 0.1, 0.5, 0.06), (1.3, 0.55, 0.15, 0.62, 0.035), (2.0, 2.75, 0.1, 0.55, 0.05), (2.3, 3.0, 0.05, 0.3, 0.07)):
+        pts, rad = [], []
+        for i in range(9):
+            t = i / 8
+            r = r0 * (1.0 - 0.7 * t)
+            sway = 0.06 * math.sin(i * 1.9 + a0 * 7)
+            pts.append(funnel_skin(s0 + (s1 - s0) * t + sway * 0.4, a0 + (a1 - a0) * t + sway, slab, noise, r * (0.5 if i < 8 else -1.0)))
+            rad.append(r)
+        path_tube(m, pts, rad, ROOT, sides=5)
     # roots gripping the rest of the slab, east and to the sides: they go into the hill
     for ang, reach in ((-2.0, 0.9), (-1.2, 1.5), (-0.5, 0.8), (0.55, 1.3), (1.3, 0.7), (2.05, 1.2)):
         pts, rad = [], []
@@ -312,33 +323,263 @@ def den_roots(rng):
     return m
 
 
-def den_dark():
-    """The hole's inside: a black hollow bent like the back of a cave, from boulder to boulder. No thickness, seen from the west."""
-    m = Mesh(random.Random(1))
-    cols, rows = 9, 4
-    grid = []
-    for r in range(rows):
-        row = []
-        for c in range(cols):
-            a = -1.25 + 2.5 * c / (cols - 1)
-            y = -0.15 + 2.7 * r / (rows - 1)
-            row.append((1.35 + 1.35 * math.cos(a) - 0.25 * (r / (rows - 1)), y, 2.75 * math.sin(a)))
-        grid.append(row)
+# The burrow (spec-wolf-den-interior), in the den's frame, floor at y 0. The passage runs east under the slab, over the hole
+# of the terrain (wilds.json, den.hole), and opens into a chamber that lies wholly under the hill.
+MOUTH_X, NECK_X, BACK_X = 2.3, 6.3, 11.3
+THROAT_X = 3.4                   # where the funnel of the mouth has narrowed to the passage
+PASSAGE_Z, PASSAGE_HALF, PASSAGE_HIGH = -0.34, 0.86, 1.48
+CHAMBER_Z, CHAMBER_HALF, CHAMBER_HIGH = -1.0, 2.25, 2.3
+ARCH, FLOOR = 26, 8               # segments of one section: roof and walls, floor
+FUNNEL = 9                       # rows of the mouth's funnel
+SQUARE = 0.6                      # superellipse power of a section: lower = squarer
+
+
+def ease(v, a, b):
+    t = min(1.0, max(0.0, (v - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def den_section(x):
+    """(middle z, half width, height, floor) of the burrow at x."""
+    into = ease(x, NECK_X - 0.1, NECK_X + 0.9)
+    z = PASSAGE_Z + (CHAMBER_Z - PASSAGE_Z) * ease(x, NECK_X - 1.0, NECK_X + 1.0)
+    half = PASSAGE_HALF + (CHAMBER_HALF - PASSAGE_HALF) * into
+    high = PASSAGE_HIGH + (CHAMBER_HIGH - PASSAGE_HIGH) * into
+    end = max(0.0, (x - 9.3) / (BACK_X + 0.12 - 9.3))
+    round_off = (1.0 - end ** 3) ** 0.5
+    # the floor comes up out of the trodden ground inside the mouth, over the edge of the terrain's hole
+    floor = -0.16 + 0.21 * ease(x, MOUTH_X, 2.9) - 0.03 * ease(x, 3.6, 5.0)
+    return z, half * round_off, high * (0.45 + 0.55 * round_off), floor
+
+
+def arch_point(x, a, z, half, high, floor):
+    c, s = math.cos(a), math.sin(a)
+    return [x, floor + (high - floor) * abs(s) ** SQUARE, z + half * math.copysign(abs(c) ** SQUARE, c)]
+
+
+class Wobble:
+    """Smooth noise in space from a few sines: the same everywhere, so neighbouring pieces meet."""
+
+    def __init__(self, seed):
+        rng = random.Random(seed)
+        self.waves = [([rng.uniform(-1, 1) * f for _ in range(3)], rng.uniform(0, 6.28), 1.0 / f) for f in (1.6, 2.3, 3.1, 4.4, 6.0, 8.5)]
+
+    def at(self, p):
+        return sum(math.sin(sum(w[k] * p[k] for k in range(3)) * 1.7 + ph) * amp for w, ph, amp in self.waves) / 1.6
+
+
+def bulge(p, floor):
+    """How far the passage's wall is dug out beyond its section: uneven near the mouth, never inward (a body needs the room)."""
+    near = 1.0 - (ease(p[0], 3.3, 3.9) if p[2] > PASSAGE_Z else ease(p[0], 3.8, 4.7))   # the hill stands right behind the north wall
+    return 0.03 + 0.2 * near * max(0.0, math.sin(p[2] * 2.1 + p[1] * 1.7 + 0.6) * 0.6 + math.sin(p[1] * 3.3 - p[2] * 1.3 + p[0] * 1.9) * 0.5) * min(1.0, max(0.0, p[1] - floor - 0.1) / 0.4)
+
+
+def funnel_point(s, a, slab):
+    """The earth round the mouth: at s = 0 buried in the boulders and up in the slab, at s = 1 the passage's section."""
+    up = max(0.0, math.sin(a))
+    z, half, high, floor = den_section(THROAT_X)
+    inner = arch_point(THROAT_X, a, z, half, high, floor)
+    # outside: wide on the ground, further back at the top, so the slab overhangs and is the lintel
+    side, c = (2.35 + 0.5 * up if math.cos(a) > 0 else 2.45 + 1.0 * up), math.cos(a)
+    o = [1.0 + 1.1 * up ** 1.4 + 0.18 * math.sin(a * 5.0 + 1.0) * up,
+         -0.3 + 2.5 * up ** 0.55, -0.05 + side * math.copysign(abs(c) ** 0.45, c)]      # square-shouldered: its corners stay in the boulders
+    roof = None
+    for step in range(9):         # behind the slab's lip, wherever it is at this z
+        roof = slab.under(o[0], o[2])
+        if roof is not None and slab.under(o[0] - 0.25, o[2]) is not None:
+            break
+        o[0] += 0.15
+    if roof is not None:
+        o[1] = min(o[1], roof + 0.22)
+    if o[2] > 2.4:
+        o[1] = min(o[1], 1.72)     # under the north boulder's shoulder
+    r = (1.0 - s) ** 1.75        # steep at the outside, running along the passage at the end
+    return [o[0] + (inner[0] - o[0]) * s, inner[1] + (o[1] - inner[1]) * r, inner[2] + (o[2] - inner[2]) * r]
+
+
+def funnel_skin(s, a, slab, noise, lift=0.0):
+    """The funnel's lumpy surface, `lift` metres off it."""
+    p = funnel_point(s, a, slab)
+    z, half, high, floor = den_section(THROAT_X)
+    out = norm([0.0, p[1] - high * 0.45, p[2] - z])
+    lumps = noise.at(p) * 0.17 * math.sin(math.pi * min(1.0, s * 1.15 + 0.12)) if s < 0.9 else 0.0
+    if s > 0.45:                       # toward the throat only outward
+        lumps = lumps + (abs(lumps) - lumps) * min(1.0, (s - 0.45) / 0.2)
+    d = lumps * min(1.0, max(0.15, (p[1] + 0.3) / 0.6)) + bulge(p, floor) * s
+    return [p[0] - 0.4 * lumps * (1 - s) - lift * 0.7, p[1] + out[1] * (d - lift * 0.4), p[2] + out[2] * (d - lift * 0.7)]
+
+
+def skin(m, rings, mat, toward, tile=1.6, closed=False, smooth=True, depth=0.0):
+    """Quads between rows of points; each faces `toward(middle of the quad)`."""
     base = len(m.verts)
-    for row in grid:
-        m.verts.extend(to_blender(p) for p in row)
-    centre = to_blender((-3.0, 1.0, 0.0))
-    for r in range(rows - 1):
-        for c in range(cols - 1):
-            quad = [base + r * cols + c, base + r * cols + c + 1, base + (r + 1) * cols + c + 1, base + (r + 1) * cols + c]
-            p = [m.verts[i] for i in quad]
-            n = normal(p[0], p[1], p[2])
-            if sum(n[k] * (centre[k] - p[0][k]) for k in range(3)) < 0:
+    n = len(rings[0])
+    for ring in rings:
+        m.verts.extend(to_blender(p) for p in ring)
+    along = [depth]
+    for i in range(1, len(rings)):
+        along.append(along[-1] + max(math.dist(rings[i - 1][n // 3], rings[i][n // 3]), abs(rings[i][0][0] - rings[i - 1][0][0])))
+    girth = []
+    for ring in rings:
+        g = [0.0]
+        for k in range(1, n + 1):
+            g.append(g[-1] + math.dist(ring[k - 1], ring[k % n]))
+        girth.append(g)
+    for i in range(len(rings) - 1):
+        for k in range(n if closed else n - 1):
+            q = (k + 1) % n
+            pts = [rings[i][k], rings[i][q], rings[i + 1][q], rings[i + 1][k]]
+            quad = [base + i * n + k, base + i * n + q, base + (i + 1) * n + q, base + (i + 1) * n + k]
+            uv = [(along[i] / tile, girth[i][k] / tile), (along[i] / tile, girth[i][k + 1] / tile),
+                  (along[i + 1] / tile, girth[i + 1][k + 1] / tile), (along[i + 1] / tile, girth[i + 1][k] / tile)]
+            mid = [sum(p[a] for p in pts) / 4 for a in range(3)]
+            want = toward(mid)
+            p = [m.verts[v] for v in quad]
+            nn = [normal(p[0], p[1], p[2])[a] + normal(p[0], p[2], p[3])[a] for a in range(3)]
+            w = to_blender([want[a] - mid[a] for a in range(3)])
+            if sum(nn[a] * w[a] for a in range(3)) < 0:
                 quad.reverse()
+                uv.reverse()
             m.faces.append(quad)
-            m.uvs.append([(0, 0), (1, 0), (1, 1), (0, 1)])
-            m.mats.append(DARK)
-            m.smooth.append(False)
+            m.uvs.append(uv)
+            m.mats.append(mat)
+            m.smooth.append(smooth)
+
+
+def den_burrow():
+    """The whole earth shell, walked on and collided with: one skin from the funnel under the slab to the chamber, and a hump
+    of earth over the terrain's hole (seen and stood on from the hill). Its texture's u is the depth: the material fades the
+    daylight along it, so the mouth has no edge between lit and dark earth."""
+    m = Mesh(random.Random(11))
+    noise = Wobble(5)
+    slab = Slab()
+    stations = [3.8, 4.3, 4.9, 5.4, 6.0, 6.25, 6.5, 6.75, 7.05, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.4, 10.75, 11.0, 11.2, 11.3]
+    rings = []
+    for i in range(FUNNEL + 1):
+        s = i / FUNNEL
+        ring = []
+        for k in range(ARCH + 1):
+            ring.append(funnel_skin(s, math.pi * k / ARCH, slab, noise))
+        for k in range(1, FLOOR):              # trodden earth, coming up out of the shelf in an uneven line
+            t = k / FLOOR
+            q = [ring[ARCH][c] + (ring[0][c] - ring[ARCH][c]) * t for c in range(3)]
+            q[0] -= 0.25 * math.sin(math.pi * t) * (1 - s)
+            q[1] = -0.13 + 0.18 * ease(q[0] + noise.at([q[2], 0.0, q[0]]) * 0.25, 1.2, 2.7) + noise.at([q[0] * 1.5, 0.0, q[2] * 1.5]) * 0.028 * math.sin(math.pi * t)
+            ring.append(q)
+        rings.append(ring)
+    for x in stations:
+        z, half, high, floor = den_section(x)
+        into = ease(x, NECK_X, NECK_X + 1.0)
+        rough = 0.05 + 0.13 * into
+        ring = []
+        for k in range(ARCH + 1):
+            p = arch_point(x, math.pi * k / ARCH, z, half, high, floor)
+            up = min(1.0, (p[1] - floor) / 0.5)
+            d = noise.at(p) * rough * up
+            out = norm([0.0, (p[1] - floor) - high * 0.45, p[2] - z])
+            # never into the space a body needs in the passage: only outward there
+            d = d if into > 0.5 else abs(d) * 0.8 + bulge(p, floor)
+            ring.append([p[0] + noise.at([p[2] * 1.3, p[1], p[0]]) * 0.05 * into * up, p[1] + out[1] * d, p[2] + out[2] * d])
+        for k in range(1, FLOOR):
+            t = k / FLOOR
+            q = [x, 0.0, z - half + 2 * half * t]
+            q[1] = floor + noise.at([q[0] * 1.5, 0.0, q[2] * 1.5]) * 0.028 * math.sin(math.pi * t)
+            ring.append(q)
+        rings.append(ring)
+    middle = lambda p: (p[0], den_section(p[0])[2] * 0.45, den_section(p[0])[0])
+    skin(m, rings, DEN_EARTH, middle, closed=True)
+    # the back wall
+    last = rings[-1]
+    mid = [BACK_X + 0.12, 0.45 * den_section(BACK_X)[2], den_section(BACK_X)[0]]
+    half_way = [[(p[a] + mid[a]) / 2 for a in range(3)] for p in last]
+    skin(m, [last, half_way], DEN_EARTH, lambda p: (8.0, 1.0, CHAMBER_Z), closed=True, depth=12.8)   # still deep underground
+    first, tip = len(m.verts) - len(last), len(m.verts)
+    m.verts.append(to_blender(mid))
+    for k in range(len(last)):
+        tri = [first + k, first + (k + 1) % len(last), tip]
+        nn = normal(*[m.verts[v] for v in tri])
+        if nn[0] < 0:          # Blender's x is Unity's -x: the wall faces west
+            tri.reverse()
+        m.faces.append(tri)
+        m.uvs.append([(8.0 - m.verts[v][1] / 1.6, m.verts[v][2] / 1.6) for v in tri])      # u: deep underground
+        m.mats.append(DEN_EARTH)
+        m.smooth.append(True)
+
+    # the funnel's back on the north side, where a gap between slab and hill looks at it from above
+    back = [[[p[0] + 0.03, p[1] + 0.02, p[2] + 0.03] for p in ring[2:12]] for ring in rings[:4]]
+    skin(m, back, SPOIL, lambda p: (p[0] + 3.0, p[1] + 3.0, p[2] + 3.0))
+    # the hump over the hole
+    hump = []
+    for x, half, high in ((2.35, 2.2, 1.95), (3.2, 1.75, 2.05), (4.0, 1.7, 2.15), (4.7, 1.7, 2.3), (5.4, 1.7, 2.42), (6.15, 1.65, 2.45)):   # it ends in the hill, short of the chamber
+        row = []
+        for k in range(15):
+            p = arch_point(x, math.pi * k / 14, PASSAGE_Z, half, high, -0.4)
+            d = noise.at(p) * 0.07
+            row.append([p[0], p[1] + d, p[2] + d])
+        hump.append(row)
+    skin(m, hump, SPOIL, lambda p: (p[0], p[1] + 8.0, PASSAGE_Z + (p[2] - PASSAGE_Z) * 6))
+    # stones of the hill showing in the walls
+    rng = random.Random(23)
+    for x, a, size in ((5.2, 2.95, 0.26), (6.9, 0.5, 0.4), (7.2, 2.75, 0.45), (8.4, 0.12, 0.42), (9.7, 2.9, 0.5), (10.6, 0.4, 0.42), (9.0, 1.9, 0.38)):
+        z, half, high, floor = den_section(x)
+        sunk = 0.75 if x < NECK_X else 0.45      # how much of it is behind the wall
+        p = arch_point(x, a, z, half + size * sunk, high + size * sunk, floor)
+        lump(m, p, (size * 1.2, size * 0.8, size), DEN_ROCK, rng, 1.2, 0.22)
+    return m
+
+
+def den_burrow_roots():
+    """Torn roots of the fir through the roof, and rootlets."""
+    rng = random.Random(41)
+    m = Mesh(rng)
+    for x, a, r0, drop in ((3.0, 1.2, 0.03, 0.16), (4.4, 1.9, 0.035, 0.14), (5.6, 1.35, 0.03, 0.18), (6.7, 1.7, 0.05, 0.4), (7.1, 1.0, 0.075, 0.6), (7.5, 2.0, 0.04, 0.75),
+                           (7.9, 1.45, 0.06, 0.4), (8.4, 0.85, 0.05, 0.85), (8.7, 2.25, 0.085, 0.7), (9.3, 1.3, 0.04, 0.5), (9.8, 1.9, 0.06, 0.65), (10.3, 1.0, 0.05, 0.8)):
+        z, half, high, floor = den_section(x)
+        top = arch_point(x, a, z, half + 0.12, high + 0.15, floor)
+        lean = (rng.uniform(-0.35, 0.35), rng.uniform(-0.35, 0.35))
+        pts, rad = [], []
+        for i in range(6):
+            t = i / 5
+            pts.append([top[0] + lean[0] * drop * t + rng.uniform(-0.05, 0.05) * min(1, i), top[1] - (drop + 0.15) * t, top[2] + lean[1] * drop * t + rng.uniform(-0.05, 0.05) * min(1, i)])
+            rad.append(r0 * (1 - t) ** 0.7 + 0.004)
+        path_tube(m, pts, rad, DEN_ROOT, sides=5)
+    # two thick ones that cross the wall and go back into it
+    for line in (((7.0, 0.75, 1.1), (7.8, 1.05, 1.28), (8.6, 0.8, 1.32), (9.4, 1.15, 1.2)), ((8.2, 1.5, -3.1), (9.1, 1.2, -3.2), (9.9, 1.35, -2.95), (10.5, 1.0, -2.4))):
+        path_tube(m, [list(p) for p in line], [0.05, 0.085, 0.07, 0.03], DEN_ROOT, sides=6)
+    return m
+
+
+NEST = (9.75, -0.35)             # the nest's middle, by the back wall, off the line of sight from the mouth
+
+
+def den_nest():
+    """Flattened straw with a low worn rim, loose stalks round it, old bones."""
+    rng = random.Random(57)
+    m = Mesh(rng)
+    rows = []
+    turns = 22
+    for r, h in ((0.03, 0.075), (0.3, 0.08), (0.55, 0.11), (0.74, 0.17), (0.9, 0.12), (1.06, -0.02)):
+        row = []
+        for k in range(turns):
+            a = 2 * math.pi * k / turns
+            q = r * (1 + (rng.uniform(-0.09, 0.09) if r > 0.1 else 0))
+            row.append([NEST[0] + math.cos(a) * q * 0.95, 0.02 + h * rng.uniform(0.75, 1.2), NEST[1] + math.sin(a) * q * 1.1])
+        rows.append(row)
+    skin(m, rows, DEN_STRAW, lambda p: (p[0], p[1] + 5, p[2]), tile=0.9, closed=True)
+    for _ in range(34):
+        a, r = rng.uniform(0, 6.28), rng.uniform(0.65, 1.3)
+        x, z = NEST[0] + math.cos(a) * r * 0.95, NEST[1] + math.sin(a) * r * 1.1
+        d, n = a + rng.uniform(1.0, 2.2), rng.uniform(0.14, 0.32)
+        y = 0.16 if r < 0.95 else 0.05
+        if x + math.cos(d) * n > 10.9:
+            continue
+        path_tube(m, [[x, y, z], [x + math.cos(d) * n * 0.5, y + 0.035, z + math.sin(d) * n * 0.5], [x + math.cos(d) * n, y - 0.01, z + math.sin(d) * n]],
+                  [0.007, 0.008, 0.003], DEN_STRAW, sides=3, tile=0.3)
+    for a, b, r in (((8.3, 0.07, 0.35), (8.62, 0.06, 0.6), 0.018), ((8.75, 0.06, -0.75), (9.0, 0.06, -1.05), 0.014), ((9.9, 0.17, -0.5), (10.15, 0.15, -0.2), 0.016),
+                    ((7.35, 0.06, -2.2), (7.6, 0.06, -2.35), 0.013)):
+        long_bone(m, a, b, r, DEN_BONE)
+    for i in range(3):     # part of a rib cage against the wall
+        x = 9.1 + i * 0.13
+        path_tube(m, [[x, 0.05, 0.55], [x + 0.02, 0.2, 0.62], [x + 0.03, 0.27, 0.78], [x + 0.02, 0.18, 0.93]], [0.012, 0.013, 0.011, 0.005], DEN_BONE, sides=4, tile=0.3)
     return m
 
 
@@ -483,13 +724,14 @@ def layout():
 
     pieces = [
         {"name": "Den", "x": DEN[0], "z": DEN[2], "yaw": 0.0, "seat": "level", "y": DEN[1],
-         "meshes": [mesh("DenRoots"), mesh("DenDark", "notWalkable", "mesh"), mesh("DenSpoil")],
+         "meshes": [mesh("DenRoots"), mesh("DenBurrow", "notWalkable", "mesh"), mesh("DenBurrowRoots"), mesh("DenNest"), mesh("DenSpoil")],
          "props": [prop(SLAB[0], SLAB[1], SLAB[2], SLAB[3], collider="mesh", centred=True)]
-         + [prop(n, c, e, s, collider="mesh", centred=True) for n, c, e, s in BOULDERS]
+         + [prop(n, c, e, s, collider="mesh", centred=True) for n, c, e, s in BOULDERS + JAMBS]
          + [prop(FIR[0], FIR[1], FIR[2], FIR[3], bake="ignore")]},
         {"name": "OldBeech", "x": 73.0, "z": -134.0, "yaw": 200.0, "seat": "ground", "y": -0.12, "props": [prop("Wood_Beech_XL_02", (0, 0, 0), scale=1.05)]},
         {"name": "Pack", "x": 56.5, "z": -126.3, "yaw": 35.0, "seat": "ground", "y": 0.0, "meshes": [mesh("Pack")]},
-        {"name": "Body", "x": 66.5, "z": -131.2, "yaw": -80.0, "seat": "slope", "y": 0.0, "meshes": [mesh("Body")]},
+        # dragged into the burrow, along its south wall, out of sight from the mouth
+        {"name": "Body", "x": DEN[0] + 8.35, "z": DEN[2] - 2.15, "yaw": 105.0, "seat": "level", "y": DEN[1] + 0.01, "meshes": [mesh("Body")]},
         {"name": "Bones_A", "x": 82.2, "z": -132.6, "yaw": 25.0, "seat": "slope", "y": -0.04, "meshes": [mesh("RibCage")]},
         {"name": "Bones_B", "x": 80.6, "z": -128.6, "yaw": 100.0, "seat": "slope", "y": 0.0, "meshes": [mesh("LongBones")]},
         {"name": "Bones_C", "x": 83.9, "z": -126.2, "yaw": 215.0, "seat": "slope", "y": 0.0, "meshes": [mesh("Skull")]},
@@ -519,7 +761,7 @@ def own_materials():
 def main():
     out = os.path.dirname(_HERE)
     rng = random.Random(SEED)
-    meshes = {"DenRoots": den_roots(rng), "DenDark": den_dark(), "DenSpoil": den_spoil(rng), "RibCage": rib_cage(rng), "LongBones": scattered(rng),
+    meshes = {"DenRoots": den_roots(rng), "DenBurrow": den_burrow(), "DenBurrowRoots": den_burrow_roots(), "DenNest": den_nest(), "DenSpoil": den_spoil(rng), "RibCage": rib_cage(rng), "LongBones": scattered(rng),
               "Skull": skull(rng), "HairTuft": hair(rng), "Pack": pack(rng), "Cairn": cairn(rng),
               "UnderStraw": straw(random.Random(3)), "UnderLeafLitter": patch(random.Random(4), 2.1, 0.05, LEAVES), "UnderMoss": patch(random.Random(5), 1.1, 0.06, MOSS)}
     pieces = layout()

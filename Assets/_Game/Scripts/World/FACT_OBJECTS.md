@@ -9,7 +9,8 @@
 
 Sets `_fact` (WorldFact) once when the player (`TargetRegistry.Player`) stands inside any child `BoxCollider` (trigger,
 Ignore Raycast; center / size only). Polled every `_pollInterval` with `RestrictedAreaRules.IsInsideBox`: the project
-has no `OnTriggerEnter`. Idles while the fact is true.
+has no `OnTriggerEnter`. Idles while the fact is true, and during a load (`SaveSystem.IsLoading`): the facts come back
+before the player is moved, so a player who died inside the box would set the fact again.
 
 Optional gates, all checked in the same poll as the box (spec-gated-world-fact-trigger):
 

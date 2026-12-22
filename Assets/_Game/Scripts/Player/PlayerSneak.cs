@@ -87,7 +87,7 @@ namespace Game.Player
             if (!_stateManager.IsSneaking) return;
             if (_stateManager.IsAirborne)
                 _stateManager.SetSneaking(false); // walked off a ledge (coyote-smoothed — steps don't count)
-            else if (IsSprintingWhileMoving())
+            else if (!_stateManager.IsUnderLowRoof && IsSprintingWhileMoving())
                 _stateManager.ExitSneakToSprint();
         }
 
@@ -110,6 +110,7 @@ namespace Game.Player
         {
             if (_stateManager.IsSneaking)
             {
+                if (_stateManager.IsUnderLowRoof) return; // no room to stand up
                 _stateManager.SetSneaking(false);
                 return;
             }

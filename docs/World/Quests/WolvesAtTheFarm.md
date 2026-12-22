@@ -7,7 +7,7 @@
 
 Side quest for Reeve Wendel Pell (npc-016). Two wolves den in the meadow beside the Company farm and have taken a calf.
 Pell never asks anyone to go: he only says he would be "really grateful". He said the same to a field hand, whose body lies
-on the trail. Killing the wolves is the quest. Finding the man, and what Pell says about him, is optional.
+in the den. Killing the wolves is the quest. Finding the man, and what Pell says about him, is optional.
 
 The place, the trail, the body, the calf and the wolves are already built: `Scenes/STARTING_TOWN.md` → Wolf meadow.
 
@@ -18,7 +18,9 @@ The place, the trail, the body, the calf and the wolves are already built: `Scen
    can't order anyone up there, but he would be "really grateful". He says nothing about a missing man.
 2. **Asking around** (optional). Venn, at the fields gate, brushes it off. Corvin Ash says he has too few capable men for the
    whole region, and gives a tip: come over the hill from the cave side.
-3. **The trail.** Trodden fence → drag mark → pack → the farmhand's body → the den. Reaching the body adds a journal note.
+3. **The trail and the den.** Trodden fence → drag mark → pack → the den. The wolves dragged the farmhand inside: his body lies in the
+   chamber behind a low passage the player must crouch through (the wolves follow him in). Entering the chamber adds a journal
+   note. His purse and pockets can be searched; a torch lies by the way in.
 4. **The wolves.** Both must die.
 5. **The report.** The player's word is enough. The line only shows once both are dead, so there is no way to lie. Pell pays,
    and puts the player's name before the Warden: the quest counts towards the Company audience (see Company audience).
@@ -83,7 +85,7 @@ The two detection zones use the existing `WorldFactTrigger` (see Scene work).
 | `DialogueFact_FarmReeve_Wolves_Reported` | `DialogueFact` | "They're dead, both of them." in `Choice_FarmReeve_WolvesReport`; also `extraFacts` of "They're already dead…" |
 | `DialogueFact_FarmReeve_Farmhand_Admitted` | `DialogueFact` | "What was he doing out there?" in `Choice_FarmReeve_Farmhand` |
 | `DialogueFact_FarmReeve_Farmhand_Struck` | `DialogueFact` | "You did to him what you did to me…" in `Choice_FarmReeve_Farmhand_4`. The same choice raises `Signal_Farmhand_Strike` (`DialogueSignalSO`, in `FarmReeve/Dialogues/Farmhand/`), which starts the fight (P1) |
-| `WorldFact_WolfMeadow_FarmhandFound` | `WorldFact` | `WorldFactTrigger` round the body, no gate |
+| `WorldFact_WolfMeadow_FarmhandFound` | `WorldFact` | `WorldFactTrigger` filling the den's chamber, no gate |
 | `WorldFact_WolfMeadow_CalfSeen` | `WorldFact` | `WorldFactTrigger` on the den's shelf, no gate |
 | `QuestFact_WolvesAtTheFarm_Started` | `QuestFact` | IsStarted |
 | `QuestFact_WolvesAtTheFarm_Completed` | `QuestFact` | IsCompleted |
@@ -119,7 +121,7 @@ failedParts:
 
 notes:              # optional discoveries: shown once the quest is started, no progress, no toast
   - fact:  WorldFact_WolfMeadow_FarmhandFound
-    entry: "On the trail to the den I found a dead man in work clothes, face down, pointing home. Nobody at the farm had said a word about anyone missing."
+    entry: "Inside the wolves' den I found a dead man in work clothes. They had dragged him in. Nobody at the farm had said a word about anyone missing."
   - fact:  DialogueFact_FarmReeve_Farmhand_Admitted
     entry: "Pell admitted he'd hinted to one of the field hands that he'd be really grateful. The same words he used on me. The man went up there alone, and nobody went to look for him."
   - fact:  DialogueFact_FarmReeve_Farmhand_Struck
@@ -244,7 +246,7 @@ npcs:
       - asset: Mem_FarmReeve_Farmhand          # optional; stays available after the quest is completed
         unlock:     [QuestFact_WolvesAtTheFarm_Started, WorldFact_WolfMeadow_FarmhandFound]
         invalidate: [DialogueFact_FarmReeve_Farmhand_Admitted]
-        dialogue_topic: Farmhand   # "There's a dead man on the way to the den."
+        dialogue_topic: Farmhand   # "There's a dead man in the wolves' den."
         dialogue:
           - NPC (Choice): "A dead man. In work clothes, I suppose. No, don't describe him to me, it makes no difference to the entry. What is it you want to know?"
           - Player: "What was he doing out there?"  → Text_Farmhand  [sets: DialogueFact_FarmReeve_Farmhand_Admitted]
@@ -372,10 +374,10 @@ player, not in the NavMesh bake):
 
 | Object | Around | Box | Sets |
 |---|---|---|---|
-| `FarmhandTrigger` | `Body` (66.5, −131.2) | about 5 × 5 m, 3 m high | `WorldFact_WolfMeadow_FarmhandFound` |
+| `FarmhandTrigger` | the den's chamber, `Body` (93.35, −133.65) at y 5 | the chamber only, under the hill: never set from the ground above it | `WorldFact_WolfMeadow_FarmhandFound` |
 | `CalfTrigger` | `Calf` (83.25, −128.35), on the shelf at y ≈ 5 | about 5 × 5 m, 3 m high | `WorldFact_WolfMeadow_CalfSeen` |
 
-The calf is recognised from about 4 m, so keep its box that small. Nothing is added to the calf, the body or the pack. If a
+The calf is recognised from about 4 m, so keep its box that small. Nothing is added to the calf or the pack; the body's search box is `Quests/WolvesAtTheFarm/FarmhandBody`. If a
 piece is moved by hand, its trigger must be moved too: add a line to `Scenes/STARTING_TOWN.md` → Hand-owned in the meadow.
 
 ---
@@ -389,6 +391,7 @@ piece is moved by hand, its trigger must be moved too: add a line to `Scenes/STA
 | Calf seen, wolves alive | Both "I'll see to your wolves." and the calf answer show |
 | Body found before the offer | The note shows once the quest starts, and Pell's farmhand topic opens then |
 | Body found after the report | The farmhand topic still opens (Started stays true) |
+| Body found in a save made when it lay on the trail | The fact and the note stay; the body in the den and its loot are there to be found |
 | Body never found | Pim's aftermath line is the late hint that a man went up there |
 | Pelts sold or left behind | Irrelevant |
 | A wolf killed by someone else | Counts (the KilledFact is set anyway); only the kill XP depends on credit |

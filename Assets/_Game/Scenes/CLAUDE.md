@@ -116,7 +116,7 @@ New props sit under `Camp/<Zone>`. Design source: `docs/World/Areas/area-001-com
 |-------|-------|----------|-------|
 | Base | `PC_RPAsset` → `Assets/Settings/SampleSceneProfile` (every scene, menu included) | — | Screen effects: Neutral tonemapping, bloom 0.25, vignette 0.2, film grain and chromatic aberration 0 |
 | Region | `Environment/Global Lighting` → `Data/Look/Look_StartingTown` | 0 | The region grade: saturation −22, contrast +12, split toning (cold shadows, warm highlights) |
-| Interior | `Environment/LookVolumes/<Place>` (local, trigger boxes on Default, blend ~1.2 m) → `Data/Look/Look_<Place>` | 1 | Hand-set Post Exposure + grade. `WarehouseCellar`: three boxes (cellar, passage, side room), exposure −1, saturation −10, warm filter |
+| Interior | `Environment/LookVolumes/<Place>` (local, trigger boxes on Default, blend ~1.2 m) → `Data/Look/Look_<Place>` | 1 | Hand-set Post Exposure + grade. `WarehouseCellar`: three boxes (cellar, passage, side room), exposure −1, saturation −10, warm filter. `WolfDen`: two boxes (passage, chamber), exposure −0.4, contrast 5: its materials take no sky light, so without a torch it is black anyway |
 | Parry pulse | Core, on the Player | 10 | `Data/VFX/ParryPulseProfile` |
 | Greyscale check | `Tools/Rendering/Greyscale Check` (editor, never saved) | 100 | Saturation −100, for the readability check |
 

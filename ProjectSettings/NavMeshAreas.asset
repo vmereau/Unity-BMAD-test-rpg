@@ -33,7 +33,7 @@ NavMeshProjectSettings:
     cost: 1
   - name: Ladder
     cost: 1
-  - name: 
+  - name: Burrow
     cost: 1
   - name: 
     cost: 1

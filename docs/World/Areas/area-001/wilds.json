@@ -503,7 +503,12 @@
           "x": [84, 89.5],
           "z": [-133.6, -129.4],
           "floor": 5.0,
-          "ease": 1.6
+          "ease": 1.6,
+          "hole": {
+            "_about": "The terrain cells opened over the burrow's passage (spec-wolf-den-interior): every cell whose middle is inside. The den's slab and the burrow's own earth hide it. Past x 90.8 the hill is already over the passage's roof.",
+            "x": [87.9, 90.8],
+            "z": [-132.8, -130.9]
+          }
         },
         "trail": {
           "_about": "The drag mark from the farm's broken fence to the den: churned wet mud. half: its half width; bare: no plant this close.",

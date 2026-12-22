@@ -413,6 +413,12 @@ namespace Game.Player
             if (_equipmentVisuals != null) _equipmentVisuals.SetTorchDoused(IsSwimming || IsDead);
         }
 
+        /// <summary>True while the crouched player has no room to stand up. Closes standing up, sprint-out, jump and dodge.</summary>
+        public bool IsUnderLowRoof { get; private set; }
+
+        /// <summary>Written by <c>PlayerCrouchBody</c> every frame.</summary>
+        public void SetUnderLowRoof(bool value) => IsUnderLowRoof = value;
+
         /// <summary>Leaves sneak because the player started running — plays the sneak-to-sprint clip.</summary>
         public void ExitSneakToSprint()
         {
@@ -635,13 +641,13 @@ namespace Game.Player
             !isBusy && !isAirborne && !isDodging && !isAttacking && !isBlocking && !isSwitchingWeapon && isInCombat;
 
         /// <summary>True when the player is allowed to dodge (state gates only; stamina not checked here).</summary>
-        public bool CanDodge() => !IsSwimming && !IsDrinking && !IsBusy && !IsAirborne && !IsBlocking && !IsDodging;
+        public bool CanDodge() => !IsUnderLowRoof && !IsSwimming && !IsDrinking && !IsBusy && !IsAirborne && !IsBlocking && !IsDodging;
 
         /// <summary>
         /// True when the player is allowed to jump (state gates only; isGrounded not checked here). Allowed during an attack
         /// (jump-cancel): PlayerCombat cancels the swing once airborne.
         /// </summary>
-        public bool CanJump() => !IsSwimming && !IsDrinking && EvaluateCanJump(IsBusy, IsAirborne, IsDodging, IsBlocking);
+        public bool CanJump() => !IsUnderLowRoof && !IsSwimming && !IsDrinking && EvaluateCanJump(IsBusy, IsAirborne, IsDodging, IsBlocking);
 
         /// <summary>Pure jump gate (tested in PlayerStateManagerTests). Attacking is deliberately not an input (jump-cancel).</summary>
         public static bool EvaluateCanJump(bool isBusy, bool isAirborne, bool isDodging, bool isBlocking) =>

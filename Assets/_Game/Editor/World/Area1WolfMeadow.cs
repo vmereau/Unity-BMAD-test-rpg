@@ -29,6 +29,9 @@ namespace Game.Editor.World
             ["Wm_Hair"] = Area1Wilds.CAMP_MATERIALS + "M_Camp_Linen.mat", ["Wm_Hide"] = WILDS_MATERIALS + "M_Wilds_CalfHide.mat",
             ["Wm_Stone"] = Area1Wilds.CAMP_MATERIALS + "M_Camp_ClutterStone.mat",
             ["Wm_Cloth"] = Area1Wilds.CAMP_MATERIALS + "M_Camp_SackCloth.mat", ["Wm_Strap"] = Area1Wilds.CAMP_MATERIALS + "M_Camp_TarredWood.mat",
+            ["Wm_DenEarth"] = WILDS_MATERIALS + "M_Wilds_DenEarth.mat", ["Wm_DenRoot"] = WILDS_MATERIALS + "M_Wilds_DenRoot.mat",
+            ["Wm_DenRock"] = WILDS_MATERIALS + "M_Wilds_DenRock.mat", ["Wm_DenStraw"] = WILDS_MATERIALS + "M_Wilds_DenStraw.mat",
+            ["Wm_DenBone"] = WILDS_MATERIALS + "M_Wilds_DenBone.mat",
             ["Wh_Rope"] = Area1Wilds.CAMP_MATERIALS + "M_Camp_Rope.mat",
             ["Mb_Clothes"] = HUMANOID + "Company/Worker clothes/M_CompanyWorker.mat", ["Mb_Skin"] = HUMANOID + "base hero v2/M_BaseHeroV2Body.mat",
             ["Mb_Head"] = HUMANOID + "test base hero/M_TestBaseHero.mat", ["Mb_Cap"] = Area1Wilds.CAMP_MATERIALS + "M_Camp_WoolBlanket.mat",
@@ -83,7 +86,7 @@ namespace Game.Editor.World
                 if (piece.childCount == 0) Object.DestroyImmediate(piece.gameObject);
             }
             if (missing.Count > 0) GameLog.Error(TAG, $"Missing {string.Join(", ", missing.Distinct())}: left out of the meadow. Restore it and run Sites again before a Hand Edits scan, which would store the gap as a removal.");
-            GameLog.Info(TAG, $"Wolf meadow: {pieces.childCount} pieces, {triangles} triangles at the closest detail.");
+            GameLog.Info(TAG, $"Wolf meadow: {pieces.childCount} pieces, {triangles} triangles at the closest detail. Run Tools/World/Place Area 1 Wolf Den next: the body is new, its search outline still points at the old one.");
             return true;
         }
 

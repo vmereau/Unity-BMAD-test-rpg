@@ -132,6 +132,9 @@ namespace Game.World
             if (Time.time < _nextPoll) return;
             _nextPoll = Time.time + _pollInterval;
 
+            // A load restores the facts first and moves the player last: until then he still stands where he died.
+            if (SaveSystem.Instance != null && SaveSystem.Instance.IsLoading) return;
+
             WorldStateManager state = WorldStateManager.Instance;
             var player = TargetRegistry.Player;
             if (state == null || player == null || state.GetFact(_fact)) return;

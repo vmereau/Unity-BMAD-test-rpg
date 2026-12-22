@@ -24,7 +24,8 @@ Every entity is a variant of `Entity_base.prefab` (`Humanoids/NPC_base Variant`,
   `OnCombatImpact` (melee contacts feed the player's hit-stop / camera kick).
 - `GoldSystem` is **not** on the base — only `NPC_base Variant` adds it (`_startingGold: 500`).
 - Monsters inherit `EntityPresence` + collider unchanged → hover UI, no `[E]` until dead with loot.
-- **`NavMeshAgent.areaMask` leaves out the door areas 3–12** (`-8185`), so monsters never path through a door. The
+- **`NavMeshAgent.areaMask` leaves out the door areas 3–12 and `Burrow` (14, the wolf den)**, so monsters never path through a door;
+  only `Monster_FantasyWolf Variant` overrides it, to add `Burrow`. The
   NPC variant adds **`NpcDoorUser`**, which adds `Door` + the areas of the keys the NPC carries at runtime
   (`Scripts/World/INTERACTION.md` → NPCs and doors). Don't override the mask on a scene instance.
 

@@ -91,6 +91,8 @@ namespace Game.Editor.World
         public bool HasDen;
         public Vector2 DenMin, DenMax;
         public float DenFloor, DenEase;
+        public bool HasDenHole;          // the terrain cells opened over the burrow's passage
+        public Vector2 DenHoleMin, DenHoleMax;
         public float RockFrom, RockTo;
 
         /// <summary>True where the region has any share of the ground.</summary>
@@ -600,6 +602,7 @@ namespace Game.Editor.World
                     Vector2 dx = V(den, "x"), dz = V(den, "z");
                     r.DenMin = new Vector2(dx.x, dz.x); r.DenMax = new Vector2(dx.y, dz.y);
                     r.DenFloor = F(den, "floor"); r.DenEase = F(den, "ease");
+                    ReadDenHole(r, den["hole"], name, warnings);
                 }
                 foreach (JObject s in List(n, "stands"))
                 {
@@ -641,6 +644,40 @@ namespace Game.Editor.World
                 warnings?.Add($"wood: {name}: '{at}' is unusable ({e.Message}), it stays as the valley builds it");
             }
             return null;
+        }
+
+        /// <summary>The den's optional hole. One that cannot be used is one warning and no hole; the den and its region stand.</summary>
+        private static void ReadDenHole(Area1WoodRules r, JToken token, string name, List<string> warnings)
+        {
+            if (token == null) return;
+            bool Range(string key, out Vector2 range)
+            {
+                range = default;
+                if (!(token is JObject hole) || !(hole[key] is JArray a) || a.Count != 2 || a.Any(t => t.Type != JTokenType.Integer && t.Type != JTokenType.Float)) return false;
+                range = new Vector2((float)a[0], (float)a[1]);
+                return range.y > range.x && Mathf.Abs(range.x) <= WORLD && Mathf.Abs(range.y) <= WORLD;   // false for NaN too
+            }
+            string bad = !Range("x", out Vector2 x) ? "x" : !Range("z", out Vector2 z) ? "z" : null;
+            if (bad != null)
+            {
+                warnings?.Add($"wood: {name}: 'den.hole.{bad}' is unusable ([from, to] on the terrain), no hole is cut: the den's passage is shut by the ground");
+                return;
+            }
+            Range("z", out z);
+            r.HasDenHole = true;
+            r.DenHoleMin = new Vector2(x.x, z.x); r.DenHoleMax = new Vector2(x.y, z.y);
+        }
+
+        /// <summary>
+        /// The den hole's cells on a grid of hole cells (those whose middle is inside), as [min, max) indices. Empty without a hole.
+        /// </summary>
+        public RectInt DenHoleCells(Vector2 terrainMin, float size, int resolution)
+        {
+            if (!HasDenHole || resolution <= 0) return default;
+            float cell = size / resolution;
+            int First(float v, float min) => Mathf.Clamp(Mathf.CeilToInt((v - min) / cell - 0.5f), 0, resolution);
+            int x0 = First(DenHoleMin.x, terrainMin.x), z0 = First(DenHoleMin.y, terrainMin.y);
+            return new RectInt(x0, z0, First(DenHoleMax.x, terrainMin.x) - x0, First(DenHoleMax.y, terrainMin.y) - z0);
         }
 
         private static float Area(Vector2[] line)

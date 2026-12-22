@@ -76,6 +76,17 @@ namespace Game.Player
         }
 
         /// <summary>
+        /// Height of the camera pivot (CameraTarget) over the player's feet under a low roof: <paramref name="roofRoom"/> is how
+        /// high a sphere of the camera's size can rise there (infinite = no roof). Never above <paramref name="defaultHeight"/>,
+        /// never under <paramref name="minHeight"/>.
+        /// </summary>
+        public static float PivotHeight(float roofRoom, float minHeight, float defaultHeight)
+        {
+            if (float.IsNaN(roofRoom) || float.IsInfinity(roofRoom)) return defaultHeight;
+            return Mathf.Clamp(roofRoom, Mathf.Min(minHeight, defaultHeight), defaultHeight);
+        }
+
+        /// <summary>
         /// <see cref="EaseZoom"/> with one speed going down (<paramref name="lowerSpeed"/>) and another going
         /// up (<paramref name="raiseSpeed"/>): a low ceiling is answered fast, its end slowly (no pop under a lintel).
         /// </summary>

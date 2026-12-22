@@ -234,10 +234,11 @@ treats it as legal), so focusing the leaf from inside is never a theft and spend
   bidirectional `NavMeshLink` (runtime child `NavLink`) across the leaf's middle; it probes for NavMesh 0.45–1.6 m out
   on each side; `_authoredEnds` replace the probe on the side they stand on and `_via` points are walked between the ends (the hidden door: out behind the nets to their east end, set by `GangHouseBuilder`); it warns when it finds no end. Its cost is
   `_crossingCost` (10, about 10 m of walking), so NPCs don't cut through houses. **Rebake after changing the cut.**
-- **Areas and per-agent gating.** `ProjectSettings/NavMeshAreas`: 3 `Door`, 4 `LockedDoor`, 5–12 `DoorKey1..8`.
+- **Areas and per-agent gating.** `ProjectSettings/NavMeshAreas`: 3 `Door`, 4 `LockedDoor`, 5–12 `DoorKey1..8`
+  (13 `Ladder`, 14 `Burrow`: the wolf den, open to wolves only).
   The link's area follows `Lockable.LockChanged` (`DoorNavRules.LinkArea`): `Door` when unlocked, the key's area when
   locked (`DoorNavAreas.AreaForKey`, assigned first come at runtime, 8 at most, overflow warned → `LockedDoor`),
-  `LockedDoor` for a lock with no key. `Entity_base`'s agent mask leaves areas 3–12 out, so monsters never path through
+  `LockedDoor` for a lock with no key. `Entity_base`'s agent mask leaves areas 3–12 and 14 out, so monsters never path through
   a door. `NpcDoorUser` (on `NPC_base Variant`) adds `Door` plus the area of each key it carries (polled every 1 s).
   A door it can't open is a wall to its pathfinding. A door the player leaves unlocked opens to every NPC.
 - **Crossing.** `NpcDoorUser` turns `autoTraverseOffMeshLink` off and crosses each link itself: it unlocks with the key,

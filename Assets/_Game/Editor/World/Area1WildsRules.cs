@@ -676,6 +676,17 @@ namespace Game.Editor.World
                         cut++;
                     }
             }
+            foreach (Area1WoodRules wood in Woods)   // the wolf den's passage
+            {
+                RectInt den = wood.DenHoleCells(terrainMin, size, res);
+                for (int z = den.yMin; z < den.yMax; z++)
+                    for (int x = den.xMin; x < den.xMax; x++)
+                    {
+                        if (!holes[z, x]) continue;
+                        holes[z, x] = false;
+                        cut++;
+                    }
+            }
             return cut;
         }
 

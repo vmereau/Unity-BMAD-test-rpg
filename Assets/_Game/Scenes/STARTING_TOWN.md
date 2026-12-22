@@ -430,11 +430,15 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   a tree-free straw bowl 14 m round (63, −126) at y ≈ 0.6; the old bare beech at (73, −134), the landmark seen from
   (80, −98); a natural shelf (80..88, −124..−130, y 4–5) before the den at (87, −132), its floor cut to y 5.0.
   Trail: the trodden fence length in the barley field's east side (43, −126) → drag mark → `Pack` (56.5, −126.3) →
-  `Body` (66.5, −131.2) → den. Second way in: from the cave side over the hill, past the cairn at (103, −138), y ≈ 17.
+  den. **Inside the den** (spec-wolf-den-interior), floor y 5.0: a passage x 87.3..91.3 round z −131.84, 1.48 m high, crouched
+  only; a chamber x 91.3..96.3, z −134.75..−130.25, 2.3 m high, with a straw nest and `Body` (93.35, −133.65). Six terrain cells are open over
+  the passage (`den.hole` in `wilds.json`), under the slab and the burrow's own earth. The wolves follow in: `Environment/WolfDenNavMesh` holds a
+  small NavMesh and the link at the mouth, area `Burrow`, theirs only. Second way in: from the cave side over the hill, past the cairn at (103, −138), y ≈ 17.
   `Wilds/WolfMeadow/Pieces`: `Den`, `OldBeech`, `Pack`, `Body`, `Calf` (83.25, −128.35, between the wolves; no
   collider, not in the bake), `Bones_A..D`, `Cairn`, `Hair_0..5`. Both walks proven
-  with the harness, no jump. The wolves first notice a player at x ≈ 77, past the pack and the body. Move a piece,
-  then Hand Edits (Scan, tick, Save) and rebake.
+  with the harness, no jump. The wolves first notice a player at x ≈ 77, past the pack. Move a piece,
+  then Hand Edits (Scan, tick, Save) and rebake; after moving `Den`, run `Tools/World/Place Area 1 Wolf Den` too (it reads
+  `Den`'s pose, but the hole stays where `wilds.json` puts it).
 - **Felling and Black Firs, the west and the whole south** (terrain run and Sites, spec-area-1-design-felling-black-firs;
   look: `Art/Environment/Wilds/BLACK_FIRS_CONCEPTS.md`). Stumps, logs and a few marked trees round the wood camp up to the
   hard felling line (z ≈ −52..−66), dense fir south of it. Fir path (2.2 m, no jump, 111 s walking): (−224, −52) → (−215, −95) →
@@ -452,7 +456,9 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
 - **Hand-owned in the meadow** (a piece moved by hand does not take them along): `Enemies/MeadowWolves` at
   (81.8, −126.6) and (83.4, −130.6), clear of `Calf` (`WolfMeadowTests` holds the same two points); `Environment/Harvestables/WolfMeadow/Meadow_HealingPlant_0..3` (their gaps in the
   straw are `clear` entries in `wilds.json`); `Camp/TradeGoods/Lying/HilltopCairn_WhittledFigure`;
-  `Quests/WolvesAtTheFarm`: `FarmhandTrigger` round `Body` and `CalfTrigger` round `Calf`, boxes 5 × 5 m.
+  `Quests/WolvesAtTheFarm`: `FarmhandTrigger` filling the den's chamber (never up to the hill above it), `CalfTrigger` round
+  `Calf`, 5 × 5 m, and `FarmhandBody`, the search box over `Body` (take-only: 14 gold, pipe, dice, bread); the den's pickups
+  under `Camp/TradeGoods/Lying/WolfDen_*` (torch by the way in, 6 coins, tin mug, whittled figure).
 - **Hand-owned:** `Enemies/CaveSpiders` (two in the chamber, one at the mouth) and `Enemies/WildsMarkers` (EditorOnly
   capsules for rats near the hollow, the brood mother in the cave's alcove at (137.5, −117.5)).
   Spiders: one by the collapse field at (138.3, −107.2), one by the pool at (143.6, −113.4), one outside the mouth at (114, −113). Nothing moves them when

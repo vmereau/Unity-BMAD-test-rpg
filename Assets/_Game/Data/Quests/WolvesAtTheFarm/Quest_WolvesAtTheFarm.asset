@@ -38,7 +38,7 @@ MonoBehaviour:
       entry: The wolf that slept by the mouth of the den is dead.
   notes:
   - fact: {fileID: 11400000, guid: a8cde0dc03091fe499a12bb3e8512e4a, type: 2}
-    entry: On the trail to the den I found a dead man in work clothes, face down, pointing home. Nobody at the farm had said a word about anyone missing.
+    entry: Inside the wolves' den I found a dead man in work clothes. They had dragged him in. Nobody at the farm had said a word about anyone missing.
   - fact: {fileID: 11400000, guid: 8d3603e35faa16848a015ffca89ad289, type: 2}
     entry: Pell admitted he'd hinted to one of the field hands that he'd be really grateful. The same words he used on me. The man went up there alone, and nobody went to look for him.
   - fact: {fileID: 11400000, guid: 266548c271469e54e99075fd0f901368, type: 2}

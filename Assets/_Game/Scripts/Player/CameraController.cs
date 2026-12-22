@@ -51,6 +51,12 @@ namespace Game.Player
         [SerializeField, Min(0.1f)] private float _shoulderLowerSpeed = 12f;
         [Tooltip("Ease sharpness of the shoulder going back up once the ceiling is gone (slow: no pop under a lintel).")]
         [SerializeField, Min(0.1f)] private float _shoulderRaiseSpeed = 3f;
+        [Tooltip("Lowest the pivot (CameraTarget) goes over the feet under a roof only a crouched player fits under.")]
+        [SerializeField, Min(0.3f)] private float _minPivotHeight = 0.8f;
+        [Tooltip("Room kept between the pivot's camera-sized sphere and a low roof.")]
+        [SerializeField, Min(0f)] private float _pivotRoofGap = 0.05f;
+        [Tooltip("How far around the player a low roof is looked for, so the pivot is down before it reaches the edge.")]
+        [SerializeField, Min(0.05f)] private float _pivotProbeRadius = 0.35f;
         [Tooltip("Vertical FOV when obstacles hold the arm at Wide Full Arm or shorter.")]
         [SerializeField, Range(20f, 90f)] private float _wideFieldOfView = 55f;
         [Tooltip("Achieved arm under which the lens starts to widen (or the requested arm, if shorter).")]
@@ -69,6 +75,8 @@ namespace Game.Player
         [SerializeField] private CombatConfigSO _combatConfig;
         [Tooltip("Bow aim zoom + swimming: reads IsAiming / IsSwimming. Optional — no aim camera or swim limit without it.")]
         [SerializeField] private PlayerStateManager _stateManager;
+        [Tooltip("Crouched body: lowers the pivot under a crouch-only roof. Optional — the pivot stays at head height without it.")]
+        [SerializeField] private PlayerCrouchBody _crouchBody;
         [Tooltip("Lens owner for the bow aim FOV. Optional — no FOV change without it.")]
         [SerializeField] private CinemachineCamera _cinemachineCamera;
         [Tooltip("Root of the player model (the prefab's Character child): its renderers are hidden while the camera " +
@@ -90,6 +98,8 @@ namespace Game.Player
         private float _zoomDistance; // eased towards _zoomTarget
         private float _aimBlend; // 0 = normal camera, 1 = full bow aim (blended at CombatConfigSO.aimBlendSpeed)
         private Vector3 _lastTargetPosition;
+        private float _defaultPivotHeight; // CameraTarget's prefab height over the feet
+        private float _pivotHeight;        // eased, lowered under a crouch-only roof
         private float _shoulderCap;       // eased highest shoulder height the ceiling allows
         private float _tightWeight;       // eased tight-space lens widening, 0..1
         private float _lastLensFieldOfView; // last FOV this script wrote (no write while unchanged)
@@ -122,6 +132,7 @@ namespace Game.Player
             _yaw   = _cameraTarget.eulerAngles.y;
             _pitch = Mathf.DeltaAngle(0f, _cameraTarget.eulerAngles.x);
             _pitchFloor = _pitchMin;
+            _defaultPivotHeight = _pivotHeight = _cameraTarget.localPosition.y;
             _lastTargetPosition = _cameraTarget.position;
 
             if (_thirdPersonFollow != null)
@@ -174,6 +185,7 @@ namespace Game.Player
         private void LateUpdate()
         {
             bool warped = DetectWarp();
+            UpdatePivotHeight(warped);
             UpdateAimBlend();
             UpdatePitchFloor();
 
@@ -294,6 +306,33 @@ namespace Game.Player
             return true;
         }
 
+        // Crouched under a roof too low to stand: the pivot at standing head height would be inside the rock, so it goes
+        // down with the player, and only as far as the roof asks. Anywhere else it stays at its prefab height.
+        private void UpdatePivotHeight(bool warped)
+        {
+            if (_thirdPersonFollow == null) return;
+            // Not while swimming: under a deck the pivot would go below the surface.
+            bool crouched = _crouchBody != null && _crouchBody.IsShort && (_stateManager == null || !_stateManager.IsSwimming);
+            float target = crouched
+                ? CameraRigMath.PivotHeight(ProbeRoofRoom(), _minPivotHeight, _defaultPivotHeight)
+                : _defaultPivotHeight;
+            _pivotHeight = warped
+                ? target
+                : CameraRigMath.EaseAsymmetric(_pivotHeight, target, _shoulderLowerSpeed, _shoulderRaiseSpeed,
+                    Time.unscaledDeltaTime);
+            Vector3 local = _cameraTarget.localPosition;
+            if (Mathf.Approximately(local.y, _pivotHeight)) return;
+            local.y = _pivotHeight;
+            _cameraTarget.localPosition = local;
+        }
+
+        // How high over the feet the pivot may stand so that a camera-sized sphere there clears the roof. Infinity = no roof.
+        private float ProbeRoofRoom()
+        {
+            float keep = _thirdPersonFollow.AvoidObstacles.CameraRadius * 1.05f + _pivotRoofGap;
+            return _crouchBody.RoofHeight(_pivotProbeRadius, _defaultPivotHeight + keep) - keep;
+        }
+
         // Low ceilings: caps the shoulder height so the hand keeps headroom for the downward-look orbit (the tunnel
         // case: a 2.3 m ceiling over a 2.1 m hand collapsed the arm onto the hand). Only ever lowers the rig.
         // Off while swimming: Water is not a collider, a lowered camera under a deck would go underwater.
@@ -399,6 +438,12 @@ namespace Game.Player
         private void RestoreRigDefaults()
         {
             if (!_rigInitialized) return;
+            if (_cameraTarget != null)
+            {
+                Vector3 pivot = _cameraTarget.localPosition;
+                pivot.y = _pivotHeight = _defaultPivotHeight;
+                _cameraTarget.localPosition = pivot;
+            }
             if (_thirdPersonFollow != null)
             {
                 Vector3 shoulder = _thirdPersonFollow.ShoulderOffset;

@@ -4,8 +4,10 @@
  "body": "MeadowBody.fbx",
  "calf": "MeadowCalf.fbx",
  "triangles": {
-  "DenRoots": 4888,
-  "DenDark": 48,
+  "DenRoots": 3864,
+  "DenBurrow": 2716,
+  "DenBurrowRoots": 672,
+  "DenNest": 988,
   "DenSpoil": 448,
   "RibCage": 1592,
   "LongBones": 344,
@@ -48,9 +50,19 @@
      "collider": "none"
     },
     {
-     "name": "DenDark",
+     "name": "DenBurrow",
      "bake": "notWalkable",
      "collider": "mesh"
+    },
+    {
+     "name": "DenBurrowRoots",
+     "bake": "ignore",
+     "collider": "none"
+    },
+    {
+     "name": "DenNest",
+     "bake": "ignore",
+     "collider": "none"
     },
     {
      "name": "DenSpoil",
@@ -145,6 +157,40 @@
      "centred": true
     },
     {
+     "prefab": "SM_Small_Rock_E",
+     "at": [
+      1.85,
+      0.3,
+      1.62
+     ],
+     "euler": [
+      20,
+      20,
+      48
+     ],
+     "scale": 0.6,
+     "collider": "mesh",
+     "bake": "notWalkable",
+     "centred": true
+    },
+    {
+     "prefab": "SM_Small_Rock_E",
+     "at": [
+      1.75,
+      0.2,
+      -1.72
+     ],
+     "euler": [
+      -8,
+      200,
+      -40
+     ],
+     "scale": 0.5,
+     "collider": "mesh",
+     "bake": "notWalkable",
+     "centred": true
+    },
+    {
      "prefab": "Wood_Fir_L_02",
      "at": [
       3.9,
@@ -207,11 +253,11 @@
   },
   {
    "name": "Body",
-   "x": 66.5,
-   "z": -131.2,
-   "yaw": -80.0,
-   "seat": "slope",
-   "y": 0.0,
+   "x": 93.35,
+   "z": -133.65,
+   "yaw": 105.0,
+   "seat": "level",
+   "y": 5.01,
    "meshes": [
     {
      "name": "Body",

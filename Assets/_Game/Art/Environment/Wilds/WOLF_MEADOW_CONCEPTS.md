@@ -283,6 +283,15 @@ Differences from the brief and the artworks:
   three views (1080p, on against off). The ferns' foot is darkened to stand in for the shadow.
 - **Leaf floor thinner than M4.** Flat leaf patches over trodden earth and mud; some slopes read as bare brown ground.
 - **The drag mark is fainter than M3's churned black mud**, though it is wet right from the farm's side.
+- **The den has an inside** (2026-12-22, `spec-wolf-den-interior`). The black sheet behind the mouth is gone: a passage the
+  player crouches through (1.48 m high) leads to a chamber where one can stand, under the hill. Packed earth with wall stones, roots
+  through the roof, a flattened straw nest, old bones. No blood. The farmhand's body moved here from the trail. Its materials
+  (`M_Wilds_Den*`, shader `Game/DenEarth`) lose sky light and haze with the depth, so the mouth reads black and the inside needs
+  a torch. Budget raised to 66,000 triangles.
+- **The mouth grows out of the rocks** (2026-12-22, asked by the user: the first one was a flat earth wall with a clean arch cut in
+  it, and a strip of light under the slab). One lumpy skin now runs from the boulders and the slab's underside down to the
+  passage (`funnel_point`, `funnel_skin`): its outer edge is always inside a rock, the slab is the lintel, two flat stones of the
+  slab's rock lean at its sides, roots lie on the earth. No edge between lit and dark earth: the material fades with the depth.
 - **From the hilltop the fort is not seen.** Cave mouth, Tooth and ruins show (two lanes opened after the review), but
   the valley's own beeches, outside the patch, stand before the fort: open it with the valley's forest.
 - **Den.** Its front is in shade at noon. Slab from the mountain pack, sculpted down in Blender (`den_slab.json`); roots

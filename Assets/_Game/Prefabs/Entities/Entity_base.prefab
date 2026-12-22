@@ -548,7 +548,7 @@ NavMeshAgent:
   m_AutoRepath: 1
   m_Height: 2
   m_BaseOffset: 0
-  m_WalkableMask: 4294950919
+  m_WalkableMask: 4294934535
   m_ObstacleAvoidanceType: 4
 --- !u!114 &7557825151662695134
 MonoBehaviour:

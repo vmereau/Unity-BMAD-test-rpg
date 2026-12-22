@@ -131,6 +131,7 @@ namespace Game.Combat
             if (_stateManager.IsIncapacitated || _stateManager.IsExecuting || _stateManager.IsSeated
                 || _stateManager.IsClimbing) return; // staggered / knocked down / stomping / seated / on a ladder (Dodge lets go there)
             if (_stateManager.IsSwimming) return;
+            if (_stateManager.IsUnderLowRoof) return; // crouched where there is no room to roll (PlayerCrouchBody)
             if (_stateManager.IsDrinking) return; // committed to the potion (spec-potion-drink-animation)
 
             if (_stateManager.IsAirborne)

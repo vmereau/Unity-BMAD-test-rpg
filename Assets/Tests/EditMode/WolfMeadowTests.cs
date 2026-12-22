@@ -16,7 +16,7 @@ namespace Tests.EditMode
     /// </summary>
     public class WolfMeadowTests
     {
-        private const int BUDGET = 60000;
+        private const int BUDGET = 66000;
         private const float FAR = 1000f;   // from any road
         private const string SMALL = @"{ ""id"": ""small"", ""outline"": [[0, 0], [60, 0], [60, 60], [0, 60]], ""edge"": 5, ""cap"": 500, ""seed"": 7, ""spacing"": 8, ""rock_slope"": [30, 42],
             ""bowl"": { ""at"": [30, 30], ""radius"": 12, ""thin"": 4, ""ragged"": 0, ""density"": 5 },
@@ -277,15 +277,133 @@ namespace Tests.EditMode
             Assert.AreEqual(w.DenFloor, Piece("Den").Y, 1e-3f, "the den stands on the floor cut for it");
             Assert.Less(Vector2.Distance(Piece("OldBeech").At, w.Clears.Single(c => c.Id == "old beech").At), 0.1f);
             Assert.Less(Vector2.Distance(Piece("Cairn").At, w.Clears.Single(c => c.Id == "cairn").At), 0.1f);
-            Assert.Less(Piece("Pack").At.x, Piece("Body").At.x, "the pack comes first");
-            Assert.Less(Piece("Body").At.x, Piece("Den").At.x);
-            foreach (string name in new[] { "Pack", "Body", "Den" }) Assert.Less(w.TrailDistance(Piece(name).At), 2.5f, name);
+            Assert.Less(Piece("Pack").At.x, Piece("Den").At.x, "the pack comes first");
+            foreach (string name in new[] { "Pack", "Den" }) Assert.Less(w.TrailDistance(Piece(name).At), 2.5f, name);
             foreach (WolfMeadowParts.Piece p in parts.Pieces.Where(p => p.Name.StartsWith("Hair_"))) Assert.Less(w.TrailDistance(p.At), 1.5f, p.Name);
             foreach (WolfMeadowParts.Piece p in parts.Pieces.Where(p => p.Name.StartsWith("Bones_"))) Assert.Less(Vector2.Distance(p.At, new Vector2(83.5f, -129f)), 5f, p.Name);
             foreach (WolfMeadowParts.Piece p in parts.Pieces.Where(p => p.Name != "Den")) Assert.IsTrue(w.InPatch(p.At) || p.Name == "Hair_0", p.Name);
             // The way into the shelf stays free: nothing that collides stands on the trail before the den's mouth.
             foreach (WolfMeadowParts.Piece p in parts.Pieces.Where(p => p.Name != "Den" && (p.Props.Count > 0 || p.Meshes.Any(m => m.Collider != "none"))))
                 Assert.Greater(w.TrailDistance(p.At), 2f, p.Name);
+        }
+
+        [TestCase("{ \"x\": [49, 50] }", "'den.hole.z'")]
+        [TestCase("{ \"x\": [50, 49], \"z\": [29, 31] }", "'den.hole.x'")]
+        [TestCase("{ \"x\": [49, NaN], \"z\": [29, 31] }", "'den.hole.x'")]
+        [TestCase("{ \"x\": [49, 50], \"z\": \"wide\" }", "'den.hole.z'")]
+        [TestCase("[]", "'den.hole.x'")]
+        public void MalformedDenHole_CutsNothing_WithOneWarning_AndTheDenStands(string hole, string named)
+        {
+            JObject wood = JObject.Parse(SMALL);
+            wood["den"]["hole"] = JToken.Parse(hole);
+            var warnings = new List<string>();
+            Area1WoodRules w = Read(wood, warnings);
+            Assert.IsNotNull(w, "the region stands");
+            Assert.IsTrue(w.HasDen);
+            Assert.IsFalse(w.HasDenHole);
+            Assert.AreEqual(1, warnings.Count, string.Join(" | ", warnings));
+            StringAssert.Contains(named, warnings[0]);
+            RectInt cells = w.DenHoleCells(Vector2.zero, 100f, 100);
+            Assert.AreEqual(0, cells.width * cells.height);
+        }
+
+        [Test]
+        public void DenHole_TakesTheCellsWhoseMiddleIsInside()
+        {
+            JObject wood = JObject.Parse(SMALL);
+            Assert.IsFalse(Read(wood).HasDenHole, "a den needs none");
+            wood["den"]["hole"] = JObject.Parse(@"{ ""x"": [49, 51.4], ""z"": [29.6, 31] }");
+            RectInt cells = Read(wood).DenHoleCells(Vector2.zero, 100f, 100);
+            Assert.AreEqual(new RectInt(49, 30, 2, 1), cells);
+        }
+
+        [Test]
+        public void Project_Burrow_HidesItsHole_AndHoldsTheBody()
+        {
+            WolfMeadowParts parts = Parts();
+            Area1WoodRules w = Project();
+            Vector2 den = parts.Pieces.Single(p => p.Name == "Den").At;
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(WolfMeadowParts.MODEL);
+            Mesh shell = model.transform.Find("DenBurrow").GetComponent<MeshFilter>().sharedMesh;
+
+            // The terrain is opened only where the shell lies: earth over every cell, floor along the passage.
+            Assert.IsTrue(w.HasDenHole);
+            RectInt cells = w.DenHoleCells(new Vector2(-500f, -500f), 1000f, 1024);
+            Assert.That(cells.width * cells.height, Is.InRange(1, 12));
+            const float CELL = 1000f / 1024f;
+            var min = new Vector2(-500f + cells.xMin * CELL, -500f + cells.yMin * CELL) - den;
+            var max = new Vector2(-500f + cells.xMax * CELL, -500f + cells.yMax * CELL) - den;
+            Bounds b = shell.bounds;
+            Assert.That(min.x > b.min.x && max.x < b.max.x && min.y > b.min.z && max.y < b.max.z, $"hole {min}..{max}, shell {b.min}..{b.max}");
+            Vector3[] vertices = shell.vertices;
+            int[] triangles = shell.triangles;
+            for (int i = 0; i <= 8; i++)
+                for (int k = 0; k <= 6; k++)
+                {
+                    var at = new Vector2(Mathf.Lerp(min.x, max.x, i / 8f), Mathf.Lerp(min.y, max.y, k / 6f));
+                    Assert.IsTrue(Heights(vertices, triangles, at).Any(y => y > 1.3f), $"no earth over the hole at {at}");
+                }
+            for (float x = min.x; x <= max.x; x += 0.1f)
+                for (float z = -0.94f; z <= 0.3f; z += 0.2f)   // the passage, where one crawls
+                {
+                    List<float> heights = Heights(vertices, triangles, new Vector2(x, z));
+                    Assert.IsTrue(heights.Any(y => Mathf.Abs(y) < 0.12f), $"no floor under the hole at {x}, {z}");
+                    Assert.IsTrue(heights.All(y => Mathf.Abs(y) < 0.12f || y > 0.9f), $"something in the way at {x}, {z}");
+                }
+
+            WolfMeadowParts.Piece body = parts.Pieces.Single(p => p.Name == "Body");
+            Assert.AreEqual(w.DenFloor, body.Y, 0.05f, "on the burrow's floor");
+            Vector2 local = body.At - den;
+            Assert.That(local.x, Is.InRange(6.3f + 0.9f, 11.3f - 0.9f), "in the chamber");
+            Assert.That(local.y, Is.InRange(-1f - 1.5f, -1f + 1.5f), "in the chamber");
+        }
+
+        // Heights at which a vertical line crosses the mesh.
+        private static List<float> Heights(Vector3[] v, int[] t, Vector2 p)
+        {
+            var found = new List<float>();
+            for (int i = 0; i < t.Length; i += 3)
+            {
+                Vector3 a = v[t[i]], b = v[t[i + 1]], c = v[t[i + 2]];
+                float d = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z);
+                if (Mathf.Abs(d) < 1e-7f) continue;
+                float u = ((b.z - c.z) * (p.x - c.x) + (c.x - b.x) * (p.y - c.z)) / d, w = ((c.z - a.z) * (p.x - c.x) + (a.x - c.x) * (p.y - c.z)) / d;
+                if (u >= 0f && w >= 0f && u + w <= 1f) found.Add(u * a.y + w * b.y + (1f - u - w) * c.y);
+            }
+            return found;
+        }
+
+        [Test]
+        public void Project_Holes_TheTerrainRunCutsTheDensCells()
+        {
+            Assert.IsTrue(Area1WildsRules.TryLoad(out Area1WildsRules rules, out string problem, new List<string>()), problem);
+            const int RES = 1024;
+            var holes = new bool[RES, RES];
+            for (int z = 0; z < RES; z++) for (int x = 0; x < RES; x++) holes[z, x] = true;
+            rules.CutHoles(holes, new Vector2(-500f, -500f), 1000f);
+            RectInt cells = rules.TheWood.DenHoleCells(new Vector2(-500f, -500f), 1000f, RES);
+            for (int z = cells.yMin; z < cells.yMax; z++) for (int x = cells.xMin; x < cells.xMax; x++) Assert.IsFalse(holes[z, x], $"cell {x}, {z}");
+            Assert.IsTrue(holes[cells.yMin - 1, cells.xMin] && holes[cells.yMax, cells.xMin] && holes[cells.yMin, cells.xMin - 1] && holes[cells.yMin, cells.xMax], "and no cell beside them");
+        }
+
+        [Test]
+        public void Project_Burrow_IsOpenToWolvesOnly()
+        {
+            int area = UnityEngine.AI.NavMesh.GetAreaFromName(Area1WolfDen.AREA);
+            Assert.GreaterOrEqual(area, 0);
+            int Mask(string path) => AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<UnityEngine.AI.NavMeshAgent>().areaMask & (1 << area);
+            const string ENTITIES = "Assets/_Game/Prefabs/Entities/";
+            Assert.AreEqual(0, Mask(ENTITIES + "Entity_base.prefab"));
+            int wolves = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { ENTITIES.TrimEnd('/') }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (!AssetDatabase.LoadAssetAtPath<GameObject>(path).TryGetComponent(out UnityEngine.AI.NavMeshAgent _)) continue;
+                bool wolf = System.IO.Path.GetFileName(path).Contains("Wolf");
+                if (wolf) wolves++;
+                Assert.AreEqual(wolf, Mask(path) != 0, path);
+            }
+            Assert.Greater(wolves, 0);
         }
 
         [Test]

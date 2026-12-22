@@ -570,6 +570,7 @@ GameObject:
   - component: {fileID: 8288899860052205725}
   - component: {fileID: 5410645596248942812}
   - component: {fileID: 3557714077327051293}
+  - component: {fileID: 6658560862163035680}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -702,6 +703,9 @@ MonoBehaviour:
   _minShoulderHeight: 0
   _shoulderLowerSpeed: 12
   _shoulderRaiseSpeed: 3
+  _minPivotHeight: 0.8
+  _pivotRoofGap: 0.05
+  _pivotProbeRadius: 0.35
   _wideFieldOfView: 55
   _wideStartArm: 2
   _wideFullArm: 0.8
@@ -712,6 +716,7 @@ MonoBehaviour:
   _lockOnSystem: {fileID: 8613668570026627261}
   _combatConfig: {fileID: 11400000, guid: 86463aac9796a76438a3015ed78aacb8, type: 2}
   _stateManager: {fileID: 212298241250081144}
+  _crouchBody: {fileID: 6658560862163035680}
   _cinemachineCamera: {fileID: 5643702231325100526}
   _bodyRoot: {fileID: 8961347627551948845}
   _dialogueCamera: {fileID: 6329339934521678921}
@@ -1239,6 +1244,7 @@ MonoBehaviour:
   _stance: {fileID: 2172086601274250965}
   _seating: {fileID: 5410645596248942812}
   _climbing: {fileID: 3557714077327051293}
+  _crouchBody: {fileID: 6658560862163035680}
   _newGameEquipment:
   - {fileID: 11400000, guid: c0014f3752cdfd644a65300fd1bae37d, type: 2}
 --- !u!114 &464579833497779598
@@ -1709,6 +1715,22 @@ MonoBehaviour:
   _controller: {fileID: 1472347261729272162}
   _animationDriver: {fileID: 6674985875769025117}
   _equipmentVisuals: {fileID: 3975145126963483010}
+--- !u!114 &6658560862163035680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2fddc1bfa31e6a4f9977e1f10834c95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Player.PlayerCrouchBody
+  _config: {fileID: 11400000, guid: b187ee82d09378f4888b6823b0af5d07, type: 2}
+  _roofMask:
+    serializedVersion: 2
+    m_Bits: 1
 --- !u!1 &2908738489711061366
 GameObject:
   m_ObjectHideFlags: 0

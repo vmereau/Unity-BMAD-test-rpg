@@ -3055,3 +3055,10 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   compares triangle counts, the others don't.
 - **Graybox tavern:** its one door gives on the garrison yard and the hatch's hole lies open beside it. Only stands when the prefab or model is missing.
 - **Tight corners on NavMesh paths:** the service stair's rail foot and the cellar stair's low end. Watch the first NPC who uses them.
+
+## The wolf den's inside (spec-wolf-den-interior, 2026-12-22)
+
+- **The place command only opens terrain cells:** after moving or shrinking `den.hole` in `wilds.json`, the old cells stay open until a full terrain run.
+- **Den sizes in two places:** `Area1WolfDen` (bake boxes, link, chamber point) and `WolfMeadowTests` repeat numbers of `build_wolf_meadow.py`. The command's walk check catches a mismatch, nothing prevents it.
+- **Execute line of sight starts lower while sneaking** (`PlayerExecution` uses the capsule's centre, now 0.63 m): a low prop between the player and a knocked-out NPC hides [F].
+- **Roof probe ignores anything with a Rigidbody**, kinematic ones too (NPC bones need that): a future moving platform or cart would not count as a roof.

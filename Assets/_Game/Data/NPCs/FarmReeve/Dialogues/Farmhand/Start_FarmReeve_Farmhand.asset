@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_FarmReeve_Farmhand
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: There's a dead man on the way to the den.
+  text: There's a dead man in the wolves' den.
   nextNode: {fileID: 11400000, guid: 2303d15531db0c9499ba234a0aa66074, type: 2}
   _voiced: 0
   _delivery: 0

@@ -20,6 +20,10 @@ namespace Game.Player
         [FormerlySerializedAs("aimBodyYawOffset")]
         [SerializeField] public float aimStanceYaw = 45f;
 
+        [Tooltip("Height of the player's capsule while sneaking (m): what decides which low passages can be crouched through " +
+                 "(PlayerCrouchBody). The sneak pose is about 1.3 m tall.")]
+        [Min(0.6f)] [SerializeField] public float crouchedHeight = 1.15f;
+
         [Header("Jump")]
         [SerializeField] public float jumpForce = 5f;
 
