@@ -64,7 +64,7 @@
       "z": 218,
       "above": 20,
       "tier": "secondary",
-      "status": "candidate"
+      "status": "exists"
     },
     {
       "id": "L8",
@@ -109,6 +109,15 @@
       "z": -85,
       "above": 40,
       "tier": "secondary",
+      "status": "exists"
+    },
+    {
+      "id": "L13",
+      "name": "Split beech",
+      "x": -120,
+      "z": 262,
+      "above": 14,
+      "tier": "local",
       "status": "exists"
     }
   ],
@@ -172,7 +181,7 @@
       "x": -334,
       "z": 218,
       "eye": 13.7,
-      "status": "candidate",
+      "status": "exists",
       "order": "wilderness",
       "reveals": [
         "Fort tower",
@@ -400,6 +409,12 @@
       "x": -20,
       "z": -222,
       "above": 2
+    },
+    {
+      "name": "Back valley",
+      "x": -296,
+      "z": 304,
+      "above": 2
     }
   ],
   "sightlines": [
@@ -499,9 +514,9 @@
       ],
       "eye": 1.7,
       "to": "Old watchtower, NW plateau",
-      "status": "candidate",
-      "why": "The hunting camp sees no landmark today. Needs a sight corridor about 60 m long cut through the forest from the camp clearing.",
-      "clear": 60
+      "status": "exists",
+      "why": "The hunting camp sees no landmark today. The Old Beeches keep a lane 7 m wide open to the tower; 'clear' is the camp's own clearing.",
+      "clear": 22
     },
     {
       "id": "S9",
@@ -627,6 +642,28 @@
       "to": "Charcoal smoke",
       "status": "exists",
       "why": "From the wood camp, over the felling line."
+    },
+    {
+      "id": "S20",
+      "from": [
+        -300,
+        92
+      ],
+      "eye": 1.7,
+      "to": "Old watchtower, NW plateau",
+      "status": "exists",
+      "why": "On the arrival road, which shows no landmark by day before (-83, 65): the tower over the old beeches, before the fort is revealed."
+    },
+    {
+      "id": "S21",
+      "from": [
+        -160,
+        85.5
+      ],
+      "eye": 1.7,
+      "to": "Old watchtower, NW plateau",
+      "status": "exists",
+      "why": "On the arrival road, which shows no landmark by day before (-83, 65): the tower over the old beeches, before the fort is revealed."
     }
   ]
 }

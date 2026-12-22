@@ -156,7 +156,7 @@ namespace Tests.EditMode
             Area1WildsRules rules = Project();
             Area1WildsRules.Shore shore = rules.TheShore;
             Assert.IsNotNull(shore, "wilds.json has a shore block");
-            Area1WildsRules.Stream st = rules.Streams[0];
+            Area1WildsRules.Stream st = rules.Streams.Single(w => w.Id == Area1WildsRules.Stream.CAVE);
             Assert.Less(Vector2.Distance(st.Line[st.Line.Length - 2], shore.InletFrom), 0.05f, "the inlet starts on a stream point");
             float along = st.Length - Vector2.Distance(st.Line[st.Line.Length - 2], st.Line[st.Line.Length - 1]);
             for (float a = along; a <= st.Length; a += 0.5f)

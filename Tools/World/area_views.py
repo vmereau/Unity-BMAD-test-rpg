@@ -263,9 +263,11 @@ def use_plan(path):
     with open(TREE_SIZES, encoding="utf-8") as f:
         sizes = json.load(f)["models"]
     layout, wilds = wood_plan.read(ROOT)
+    if "wood" not in plan:
+        wood_plan.add_draft(plan, layout, wilds)
     planned = wood_plan.plan(regions, layout, wilds, ground, slope, sizes)
     before = len(_TREES)
-    _TREES = wood_plan.replace(_TREES, regions, planned)
+    _TREES = wood_plan.replace(_TREES, regions, planned, layout)
     for region in regions:
         n = sum(p[4] == region["id"] for p in planned)
         tall = sum(p[4] == region["id"] and p[2] > 5 for p in planned)

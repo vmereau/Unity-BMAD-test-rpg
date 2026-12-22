@@ -1,3 +1,5 @@
+using Game.Core;
+using Game.World;
 using UnityEngine;
 
 namespace Game.Editor.World
@@ -224,7 +226,7 @@ namespace Game.Editor.World
             }
         }
 
-        internal static void BuildHuntingCamp(Vector2 center, Terrain terrain, Material timber, Material stone, Transform root)
+        internal static void BuildHuntingCamp(Vector2 center, Terrain terrain, Material timber, Material stone, Material glow, DayNightConfigSO dayNight, Transform root)
         {
             BuildLeanTo("Shelter", center + new Vector2(6f, 7f), new Vector2(-0.7f, -0.7f), terrain, timber, root);
 
@@ -237,6 +239,8 @@ namespace Game.Editor.World
                 float angle = i * Mathf.PI * 0.25f;
                 Local($"Stone_{i}", fire, stone, new Vector3(Mathf.Cos(angle) * 0.8f, 0.12f, Mathf.Sin(angle) * 0.8f), new Vector3(0.35f, 0.25f, 0.35f));
             }
+            for (int i = 0; i < 3; i++) Thin($"Log_{i}", fire, timber, new Vector3(0f, 0.3f, 0f), new Vector3(0.14f, 0.14f, 1.3f)).localRotation = Quaternion.Euler(35f, i * 120f, 0f);
+            Area1SitesBuilder.NightFire(fire, glow, dayNight);
 
             BuildHideRack("HideRack_0", center + new Vector2(-8f, -3f), 20f, terrain, timber, root);
             BuildHideRack("HideRack_1", center + new Vector2(-6f, 9f), -35f, terrain, timber, root);

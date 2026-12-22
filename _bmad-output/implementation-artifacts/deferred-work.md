@@ -3050,3 +3050,12 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **No test pins the meadow's accepted trunks** on the project's own data (only on made-up ground), nor the terrain run's
   "model missing" error.
 - **The meadow's old logs (`Wood_Log_01`) have no collider:** the player walks through them.
+
+## Old Beeches (spec-area-1-design-old-beeches, 2026-12-22)
+
+- **The camp square is not seen from the watchtower.** Seven of today's trees south of the river, between (-93, 77) and
+  (-48, 56), hide it. They stand in the future Commons: cut them there and check the line from (-334, 218), eye 13.7 m.
+- **The hunting camp's fire is not seen from the docks:** the ground between hides it. Only the hunter's fire shows from there.
+- **`RampGate/FieldsGate/Pieces/Hurdle`** came back with this Sites run and was removed again by hand: it still needs a saved hand edit.
+- **The lake shore's 120 paint cells** (x 70..120, z 10..20) turned to rock again and were put back from the snapshot again. Every
+  terrain run will do it until the rule or the saved paint is settled.

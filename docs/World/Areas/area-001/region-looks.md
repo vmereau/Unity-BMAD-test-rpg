@@ -1,8 +1,8 @@
 # Area 1: region looks (draft brief)
 
 > **Status: region map and the four choices below agreed by the user, 2026-12-22.** The user then asked for the first
-> spec, `spec-area-1-design-felling-black-firs.md`. **Built and accepted 2026-12-22: region 3**, and region 4's rules over its
-> whole outline. Next in the build order: the Old Beeches.
+> spec, `spec-area-1-design-felling-black-firs.md`. **Built and accepted 2026-12-22: regions 3 and 2**, and region 4's rules over its
+> whole outline. Region 2 is the Old Beeches (`spec-area-1-design-old-beeches.md`). Next in the build order: the Commons.
 > Look and variety pass over the forests and wild ground outside the camp. Sites, landmarks and vistas stay in
 > [spatial-design.md](spatial-design.md). Quality reference: the wolf meadow (`WOLF_MEADOW_CONCEPTS.md`).
 
@@ -49,7 +49,7 @@ strips the trees off: heath on the ruins ridge, bare stone at the quarry. The ri
 | # | Region | Size | Trees now | Planned | In one line |
 |---|---|---|---|---|---|
 | 1 | The Commons | 2.1 ha | 244 | about 40 | Forest the camp already ate |
-| 2 | The Old Beeches | 9.6 ha | 857 | about 1,150 | A tall, silent hall of trees nobody cuts |
+| 2 | The Old Beeches | 9.6 ha | 857 | 1,217 (built) | A tall, silent hall of trees nobody cuts |
 | 3 | The Felling and the Black Firs | 17.7 ha | 2,101 | about 4,500 | Men with axes against a dark wall |
 | 4 | The Autumn Wood | 2.3 ha | 296 | about 670 | The last colour in the valley, and wolves in it |
 | 5 | The Broken Hill | 3.6 ha | 202 | about 110 | A hill being taken apart |
@@ -174,7 +174,7 @@ Planned total: about 7,200, under the 8,000 cap (region 3 as drafted on 2026-12-
 New secondary landmarks (all candidates; none rises above the fort tower or the ruins):
 
 - **A** charcoal smoke (−135, −85): moved from (−150, −118), where the firs hide it from the wood road
-- **B** split beech (−120, 262)
+- **B** split beech (−120, 262): built
 - **C** lone old beech (−90, 34)
 - **D** bent tree (196, 176)
 - **E** drowned wood (232, 66)
@@ -184,7 +184,7 @@ Three loops would end today's dead-end spokes, times at a run:
 
 | Loop | Way | Length | Notes |
 |---|---|---|---|
-| High | hunting camp → watchtower → river → hunter's fire | 790 m, 130 s | one steep step near (−315, 191) |
+| High | hunting camp → watchtower → river → hunter's fire | 790 m, 130 s | built: 764 m, 27° at most, walked both ways without a jump |
 | East | trail → ruins → source → quarry | 550 m, 90 s | needs a way over the river near (343, 81), and a detour at (256, 151) |
 | Fir | wood camp → charcoal → dark glade → wolf meadow | 450 m, 75 s | walkable as it is |
 
@@ -231,8 +231,8 @@ The seven wolf meadow images cost 0 credits; check again before generating.
 
 1. **Done 2026-12-22.** **The Felling and the Black Firs**, with the region tool, the cut sightlines, and the Autumn Wood's existing rules
    spread to its full outline. Largest region, seen from every vista, and it removes the seam.
-2. The Old Beeches
-3. The Commons
+2. **Done 2026-12-22.** The Old Beeches, with the watchtower's massing, the split beech, the brook and the snares
+3. The Commons (also opens the view from the watchtower to the camp square: seven trees between (−93, 77) and (−48, 56))
 4. The Heath
 5. The Wet Ground
 6. The Broken Hill

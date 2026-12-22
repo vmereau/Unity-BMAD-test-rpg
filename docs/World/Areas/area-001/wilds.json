@@ -70,6 +70,16 @@
         "clear_road": 3.6
       },
       "_about": "bed: absolute ground height of the bed at each line point (world y), set after the scarp and crags; depth: water over the bed there (surface = bed + depth, never rising downstream; from the point (98.4, 2) it stands 3 to 5 cm over the lake's level, where the shore block's inlet takes over; visual only, swimming starts at 1.3 m); width: bed width; bank: metres over which the bed eases into the ground beside it; tree_free: metres past the bank kept clear; water_width: water ribbon width in the runs (pools at depth >= 0.4 fill the bed); max_cut: the bed never cuts more than this into higher ground (it fades out over 1.5 m more), so it runs along the scarp's foot without eating the face or the rock over the cave mouth; ford: where the stream crosses that road, the road eases down to the bed at this grade. The cut never reaches the cave's rock: points within the tunnel's half width + 1.5 m of its line (behind the mouth) are left alone. relief (optional; absent or out of range: a flat bed): a channel `channel` m deeper than the bed swings `meander` m either side of the line every `wavelength` m, with a gravel bar up to `bar` m high whose crest is `bar_at` m from the line on the inside of each bend; nothing within `clear_road` m of the ford road's line, on a cascade (bed dropping over 0.15 m per metre), in the last 3 m of each end or past 2.5 m from the line; the channel is not cut where the water is 0.4 m deep or more."
+    },
+    "wild-stream-beeches": {
+      "_about": "Beech run: narrower than 2 m and crossed by no road, so it is built as water and bed only. The bed lies about 0.35 m under the ground it was laid on and runs out under the river's level (-2).",
+      "bed": [9.24, 8.47, 7.45, 6.71, 6.03, 5.5, 4.98, 3.01, 1.13, 0.2, -0.05, -2.2],
+      "depth": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.15],
+      "width": 1.2,
+      "bank": 1.4,
+      "tree_free": 0.5,
+      "water_width": 1.0,
+      "max_cut": 0.9
     }
   },
   "knoll": {
@@ -88,6 +98,18 @@
     "wild-knoll-4": {
       "height": 8,
       "radius": 20
+    },
+    "wild-knoll-beeches-1": {
+      "height": 1.4,
+      "radius": 30
+    },
+    "wild-knoll-beeches-2": {
+      "height": 1.4,
+      "radius": 30
+    },
+    "wild-knoll-beeches-3": {
+      "height": 1.2,
+      "radius": 28
     }
   },
   "forest": {
@@ -795,6 +817,82 @@
             "moss": 0.35,
             "needles": 1.0
           }
+        ]
+      },
+      {
+        "id": "old-beeches",
+        "_about": "Tall old beech on bare leaf floor over the north bank west of the ruins ridge; fir from y 25 up, and on the mountain wall's ledges.",
+        "outline": [[-470, 152], [-372, 146], [-248, 137], [-138, 125], [-58, 110], [-10, 99], [30, 92], [75, 88], [75, 470], [-470, 470]],
+        "edge": 50,
+        "borders": [
+          {"_about": "The river bank: the wet ground takes over within a few metres.", "line": [[-470, 152], [-372, 146], [-248, 137], [-138, 125], [-58, 110], [-10, 99], [30, 92], [75, 88]], "edge": 12}
+        ],
+        "seed": 7526,
+        "spacing": 10.8,
+        "cap": 1400,
+        "rock_slope": [33, 45],
+        "paint": {"trodden": [0.65, 0.9], "mud": 0.35, "bare": 1},
+        "wall": {"above": 46, "soil": 0.75, "stony": 0.55},
+        "path": {"feature": "wild-high-loop", "half": 0.9, "bare": 1.0},
+        "clear": [
+          {"id": "hunting camp", "at": [32, 222], "radius": 22, "bare": 11},
+          {"id": "watchtower", "at": [-334, 218], "radius": 24, "bare": 5},
+          {"id": "split beech", "at": [-120, 262], "radius": 13, "bare": 1.5},
+          {"id": "back valley", "at": [-296, 304], "radius": 15, "bare": 0},
+          {"id": "hunter's fire", "at": [-24, 109.2], "radius": 7, "bare": 3},
+          {"id": "fallen giant 1", "at": [-44, 226], "radius": 11, "bare": 0},
+          {"id": "fallen giant 2", "at": [-78, 296], "radius": 11, "bare": 0},
+          {"id": "fallen giant 3", "at": [-22, 306], "radius": 11, "bare": 0},
+          {"id": "fallen giant 4", "at": [-196, 304], "radius": 11, "bare": 0},
+          {"id": "fallen giant 5", "at": [-56, 196], "radius": 11, "bare": 0},
+          {"id": "fallen giant 6", "at": [-22, 172], "radius": 11, "bare": 0},
+          {"id": "snare set 0", "at": [4.8, 230.8], "radius": 1.6, "bare": 0.8},
+          {"id": "snare set 1", "at": [-8.9, 229.1], "radius": 1.6, "bare": 0.8},
+          {"id": "snare set 2", "at": [-20.6, 236.5], "radius": 1.6, "bare": 0.8},
+          {"id": "snare empty 0", "at": [-45.0, 237.6], "radius": 1.6, "bare": 0.8},
+          {"id": "snare empty 1", "at": [-69.2, 248.0], "radius": 1.6, "bare": 0.8},
+          {"id": "snare empty 2", "at": [-96.4, 254.7], "radius": 1.6, "bare": 0.8},
+          {"id": "snare gone 0", "at": [-128.7, 243.4], "radius": 1.6, "bare": 0.8},
+          {"id": "snare gone 1", "at": [-178.1, 237.9], "radius": 1.6, "bare": 0.8},
+          {"id": "snare gone 2", "at": [-228.1, 234.0], "radius": 1.6, "bare": 0.8},
+          {"id": "snare gone 3", "at": [-278.1, 233.6], "radius": 1.6, "bare": 0.8}
+        ],
+        "lanes": [
+          {"id": "S8, tower from the hunting camp", "from": [32, 222], "to": [-334, 218], "half": 3.4},
+          {"_about": "From the tower's top over the scarp; each ends where the ground lies low enough.", "id": "fort from the tower", "from": [-334, 218], "to": [-180, 103.5], "half": 3.4},
+          {"id": "arrival gate from the tower", "from": [-334, 218], "to": [-160, 111.1], "half": 3.4},
+          {"id": "camp square from the tower", "from": [-334, 218], "to": [-160, 117.9], "half": 3.4},
+          {"id": "gang house from the tower", "from": [-334, 218], "to": [-120, 124.8], "half": 3.4},
+          {"id": "docks from the tower", "from": [-334, 218], "to": [-120, 120.9], "half": 3.4},
+          {"id": "lake from the tower", "from": [-334, 218], "to": [-60, 109.8], "half": 3.4},
+          {"id": "ruins from the tower", "from": [-334, 218], "to": [90, 153.6], "half": 3.4},
+          {"id": "west pass from the tower", "from": [-334, 218], "to": [-368, 154], "half": 3.4},
+          {"id": "tower from the arrival road, west", "from": [-334, 218], "to": [-300, 92], "half": 3.4},
+          {"id": "tower from the arrival road, middle", "from": [-334, 218], "to": [-250, 92], "half": 3.4},
+          {"_about": "The terrain tool keeps this one open by itself; written down for the stand-in planner.", "id": "S4, hunter's fire from the docks", "from": [1, 66], "to": [-24, 109.2], "half": 3.4},
+          {"id": "S9, ruins from the hut", "from": [40, 78.4], "to": [100, 126.4], "half": 3.6},
+          {"id": "V1, hut from the ruins lip", "from": [106, 136], "to": [38, 79.8], "half": 3.4},
+          {"id": "V1, square from the ruins lip", "from": [106, 136], "to": [50, 76.5], "half": 3.4},
+          {"id": "V1, docks from the ruins lip", "from": [106, 136], "to": [38, 90.7], "half": 3.4}
+        ],
+        "tracks": [
+          {"_about": "Deer paths: narrow worn earth from gap to gap.", "points": [[-104, 254], [-92, 276], [-80, 288], [-50, 300], [-28, 298]], "half": 0.3, "bare": 0.5},
+          {"points": [[-120, 270], [-150, 286], [-192, 296], [-240, 296], [-284, 302]], "half": 0.3, "bare": 0.5},
+          {"points": [[-44, 236], [-34, 204], [-28, 180], [-20, 150], [-32, 122]], "half": 0.3, "bare": 0.5}
+        ],
+        "stands": [
+          {"id": "wall ledges", "above": 46, "ledge_slope": 50, "centre": ["Wood_Fir_L_02", "Wood_Fir_L_01"], "others": ["Wood_Fir_L_02", "Wood_Fir_M_01"], "count": [0, 2], "reach": 6},
+          {"id": "watchtower firs", "above": 34, "share": 0.8, "centre": ["Wood_Fir_L_01", "Wood_Fir_L_02"], "others": ["Wood_Fir_L_02", "Wood_Fir_L_01", "Wood_Fir_M_01"], "count": [1, 3], "reach": 5.5,
+            "extra": ["Wood_Boulder_Mossy", "Wood_Boulder_Mossy", "Wood_Boulder_B"], "extra_every": 1, "moss": 0.8, "needles": 0.7, "litter": 0.2, "fern": 0.3, "brown_fern": 1.0},
+          {"id": "scarp", "steeper": 24, "ledge_slope": 42, "centre": ["Wood_Boulder_Mossy", "Wood_Boulder_B", "Wood_Fir_L_02"], "others": ["Wood_Boulder_B", "Wood_Fir_M_01", "Wood_Boulder_Mossy"], "count": [0, 1], "reach": 5,
+            "moss": 0.8, "litter": 0.4, "fern": 0.5, "brown_fern": 0.9},
+          {"id": "fir comes in", "above": 25, "share": 0.45, "centre": ["Wood_Fir_L_01", "Wood_Fir_L_02"], "others": ["Wood_Fir_M_01"], "count": [0, 1], "reach": 5.5,
+            "extra": ["Wood_Boulder_Mossy", "Wood_Boulder_Mossy", "Wood_Boulder_B"], "extra_every": 2, "moss": 0.6, "needles": 0.4, "litter": 0.5, "fern": 0.6, "brown_fern": 0.9},
+          {"id": "high beech", "above": 16, "centre": ["Wood_OldBeech_A", "Wood_OldBeech_B", "Wood_OldBeech_A"], "others": ["Wood_OldBeech_C"], "count": [0, 1], "reach": 6,
+            "extra": ["Wood_Boulder_Mossy", "Wood_Boulder_B"], "extra_every": 4, "moss": 0.5, "litter": 1.0, "fern": 0.45, "brown_fern": 0.8},
+          {"id": "young", "share": 0.07, "centre": ["Wood_Beech_L_03"], "others": ["Wood_Beech_S_01", "Wood_Beech_M_01"], "count": [1, 3], "reach": 5, "litter": 0.9, "moss": 0.4, "fern": 1.2, "brown_fern": 0.3},
+          {"id": "hall", "centre": ["Wood_OldBeech_A", "Wood_OldBeech_B", "Wood_OldBeech_A"], "others": ["Wood_OldBeech_C", "Wood_OldBeech_B"], "count": [0, 1], "reach": 6,
+            "extra": ["Wood_Boulder_Mossy", "Wood_Log_01"], "extra_every": 9, "moss": 0.4, "litter": 1.0, "fern": 0.4, "brown_fern": 0.2}
         ]
       }
     ]

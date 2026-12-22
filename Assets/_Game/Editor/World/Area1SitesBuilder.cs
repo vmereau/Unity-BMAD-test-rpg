@@ -547,8 +547,9 @@ namespace Game.Editor.World
             Area1RemoteSites.BuildQuarry(Area1BlockoutBuilder.Position(features[QUARRY_FEATURE]), terrain, timber, stone, NewRoot(root.transform, QUARRY_DRESSING));
             Area1RemoteSites.BuildRuins2(Area1BlockoutBuilder.Position(ruins2), terrain, stone, NewRoot(root.transform, RUINS2_DRESSING));
             Area1RemoteSites.BuildWoodCamp(Area1BlockoutBuilder.Position(features[WOOD_FEATURE]), terrain, timber, NewRoot(root.transform, WOOD_CAMP));
-            Area1RemoteSites.BuildHuntingCamp(Area1BlockoutBuilder.Position(features[HUNTING_FEATURE]), terrain, timber, stone, NewRoot(root.transform, HUNTING_CAMP));
+            Area1RemoteSites.BuildHuntingCamp(Area1BlockoutBuilder.Position(features[HUNTING_FEATURE]), terrain, timber, stone, glow, dayNight, NewRoot(root.transform, HUNTING_CAMP));
             Area1BlackFirs.Build(features, terrain, timber, stone, glow, dayNight, NewRoot(root.transform, Area1BlackFirs.ROOT));
+            Area1OldBeeches.Build(features, terrain, stone, NewRoot(root.transform, Area1OldBeeches.ROOT));
             // The Quarry Road Wilds: the cave under the scarp and the sites' massing, from wilds.json. Without that file the
             // old box cave is built where the layout puts it.
             var wildsWarnings = new List<string>();
@@ -1318,6 +1319,12 @@ namespace Game.Editor.World
                 part.localRotation = Quaternion.Euler(euler);
             }
 
+            NightFire(fire, glow, dayNight);
+        }
+
+        /// <summary>A fire's light, flame and halo over its ring of stones, lit at night only.</summary>
+        internal static void NightFire(Transform fire, Material glow, DayNightConfigSO dayNight)
+        {
             var lightObject = new GameObject("FireLight");
             lightObject.transform.SetParent(fire, false);
             lightObject.transform.localPosition = new Vector3(0f, 1.4f, 0f);

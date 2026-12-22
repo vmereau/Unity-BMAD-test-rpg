@@ -395,7 +395,7 @@ namespace Tests.EditMode
         public void Project_RegionsLoad_WithTheirModels_UnderTheValleysLimit()
         {
             Area1WildsRules rules = Project();
-            CollectionAssert.IsSubsetOf(new[] { "autumn-wood", "felling", "black-firs" }, rules.Woods.Select(w => w.Id));
+            CollectionAssert.IsSubsetOf(new[] { "autumn-wood", "felling", "black-firs", "old-beeches" }, rules.Woods.Select(w => w.Id));
             Assert.AreEqual("autumn-wood", rules.TheWood.Id, "the wolf meadow's region");
             foreach (Area1WoodRules w in rules.Woods) Assert.IsTrue(Area1WoodPlanter.TryLoad(w, out _, out string problem), $"{w.Id}: {problem}");
             Assert.IsTrue(Area1WoodPlanter.TryLoadCovers(out _, out string covers), covers);
@@ -442,25 +442,78 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Project_TheOldBeeches_LieOpen_WhereThingsStand()
+        {
+            Area1WoodRules beeches = Project().Woods.Single(w => w.Id == "old-beeches");
+            Assert.AreEqual(1400, beeches.Cap);
+            foreach ((Vector2 at, float radius) in new[] { (new Vector2(-334f, 218f), 24f), (new Vector2(-120f, 262f), 13f), (new Vector2(-296f, 304f), 15f) })
+                for (int i = 0; i < 24; i++) Assert.IsTrue(beeches.TreeFree(at + new Vector2(Mathf.Cos(i), Mathf.Sin(i)) * (radius - 0.1f)), $"{at}");
+            foreach ((string name, float along, float side, string prefab) in Area1OldBeeches.Snares)
+            {
+                Assert.IsTrue(Area1BlackFirs.TryBeside(beeches.Path, along, side, out Vector2 at, out _), name);
+                for (int i = 0; i < 12; i++) Assert.IsTrue(beeches.TreeFree(at + new Vector2(Mathf.Cos(i), Mathf.Sin(i)) * 1.4f), $"{name} at {at}: a planted beech could stand in it");
+                float camp = Vector2.Distance(at, new Vector2(32f, 222f)), split = Vector2.Distance(at, new Vector2(-120f, 262f));
+                if (prefab == "Wood_Snare_Set") Assert.Less(camp, 60f, $"{name}: set only near the camp");
+                else Assert.Greater(camp, 60f, name);
+                if (prefab == "Wood_Snare_Gone") Assert.That(at.x < -120f, $"{name}: past the split beech ({split} m from it)");
+            }
+            foreach ((Vector2 at, float yaw) in Area1OldBeeches.Giants)
+                for (float a = -9.5f; a <= 9.5f; a += 0.5f)
+                {
+                    Vector3 way = Quaternion.Euler(0f, yaw, 0f) * Vector3.right;
+                    Vector2 p = at + new Vector2(way.x, way.z) * a;
+                    Assert.IsTrue(beeches.TreeFree(p), $"the giant at {at}: a planted beech could stand in it");
+                    Assert.Greater(beeches.PathDistance(p), beeches.PathHalf + 1f, $"the giant at {at} lies across the loop");
+                }
+        }
+
+        [Test]
+        public void FallenGiant_LiesAlongTheGround()
+        {
+            (Vector3 from, Quaternion turn) = Area1OldBeeches.Lying(new Vector2(10f, 20f), 30f, p => p.x * 0.05f + p.y * 0.1f);
+            Vector3 way = turn * Vector3.right, top = from + way * 19f;
+            Assert.AreEqual(from.x * 0.05f + from.z * 0.1f, from.y, 1e-3f, "its roots on the ground");
+            Assert.AreEqual(top.x * 0.05f + top.z * 0.1f, top.y, 0.1f, "and its top");
+            Assert.Greater((turn * Vector3.up).y, 0.98f, "never rolled over");
+            Assert.AreEqual(30f, Mathf.Atan2(-way.z, way.x) * Mathf.Rad2Deg, 1e-2f);
+        }
+
+        [Test]
+        public void Project_TheBeechRun_FallsAllTheWay_ToTheRiver()
+        {
+            Area1WildsRules.Stream run = Project().Streams.Single(s => s.Id == "wild-stream-beeches");
+            Assert.IsTrue(run.StepOver);
+            for (float a = 0.5f; a <= run.Length; a += 0.5f)
+            {
+                Assert.LessOrEqual(run.SurfaceAt(a), run.SurfaceAt(a - 0.5f) + 1e-4f, $"the water rises at {a} m");
+                Assert.LessOrEqual(run.SurfaceAt(a) - run.BedAt(a), 0.16f, "ankle deep");
+            }
+            Assert.Less(run.BedAt(run.Length), -2f, "it ends under the river");
+        }
+
+        [Test]
         public void Project_LiveTrees_StandWhereTheirRegionPutThem()
         {
             // The terrain as the last run left it.
             List<Area1WoodRules> woods = Project().Woods;
             var data = AssetDatabase.LoadAssetAtPath<TerrainData>("Assets/_Game/Art/Terrain/StartingTownTerrain.asset");
             string[] names = data.treePrototypes.Select(p => p.prefab.name).ToArray();
-            Area1WoodRules felling = woods.Single(w => w.Id == "felling"), firs = woods.Single(w => w.Id == "black-firs");
-            int stumps = 0, tall = 0;
+            Area1WoodRules felling = woods.Single(w => w.Id == "felling"), firs = woods.Single(w => w.Id == "black-firs"), beeches = woods.Single(w => w.Id == "old-beeches");
+            int stumps = 0, tall = 0, old = 0;
             foreach (TreeInstance t in data.treeInstances)
             {
                 var p = new Vector2(t.position.x * data.size.x - 500f, t.position.z * data.size.z - 500f);
                 string name = names[t.prototypeIndex];
                 if (name == "Wood_Stump_Fresh") { stumps++; Assert.Greater(felling.Share(p), 0f, $"a fresh stump at {p}"); }
                 if (name == "Wood_Fir_L_01" && firs.Share(p) > 0f) tall++;
+                if (name.StartsWith("Wood_OldBeech")) { old++; Assert.Greater(beeches.Share(p), 0f, $"an old beech at {p}"); }
+                Assert.Greater(beeches.PathDistance(p), beeches.PathHalf + 0.5f, $"{name} on the high loop at {p}");
                 Assert.Greater(firs.PathDistance(p), firs.PathHalf + 0.5f, $"{name} on the fir path at {p}, whichever region it runs through");
                 if (!name.StartsWith("Wood_")) Assert.IsTrue(Area1WoodRegions.KeepsValleyTree(woods, p), $"a valley beech at {p}");
             }
             Assert.Greater(stumps, 100);
             Assert.Greater(tall, 500);
+            Assert.Greater(old, 500);
         }
     }
 }

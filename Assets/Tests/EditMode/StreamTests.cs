@@ -22,8 +22,17 @@ namespace Tests.EditMode
             var warnings = new List<string>();
             Assert.IsTrue(Area1WildsRules.TryLoad(out Area1WildsRules rules, out string problem, warnings), problem);
             Assert.IsNotNull(rules);
-            Assert.AreEqual(1, rules.Streams.Count);
-            return rules.Streams[0];
+            return rules.Streams.Single(st => st.Id == Area1WildsRules.Stream.CAVE);
+        }
+
+        [Test]
+        public void Project_TheCaveStream_KeepsItsAcceptedWidths()
+        {
+            Area1WildsRules.Stream cave = Stream();
+            Assert.IsFalse(cave.StepOver, "it has a ford, a footbridge and its dressing");
+            Assert.AreEqual(4.5f, cave.WaterReach, 1e-4f);
+            Assert.AreEqual(6f, cave.BedReach, 1e-4f);
+            Assert.AreEqual("Stream", cave.GroupName);
         }
 
         private static (Vector2 a, Vector2 b) Bridge(FootbridgeParts parts) =>

@@ -48,6 +48,7 @@
 | `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
 | `Dig Area 1 Fight Pit`, `Capture Fight Pit Ground`, `Build Fight Pit Prefab`, `Place Area 1 Fight Pit` | `FightPitBuilder` | The pit's wider floor (live terrain; capture the sculpt), the ground capture its model is fitted to, `Prefabs/World/FightPit/FightPit.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/FightPit/Ring` in movable pieces, with the graybox it replaces removed (pipeline: that folder's `CLAUDE.md`); rebake afterwards |
 | `Build Area 1 Wood Models` | `WoodModelBuilder` | `Wilds/Trees/Wood_*` and `Undergrowth/Under_Needles` of the Felling and the Black Firs, with their materials, from `Wilds/models/felling/Felling.fbx`; then run Terrain and Sites |
+| `Build Area 1 Old Beeches` | `OldBeechBuilder` | `Wilds/Trees/Wood_OldBeech_A..C` and the finds (`Wood_FallenGiant`, `Wood_SplitBeech`, `Wood_Boulder_Mossy`, `Wood_Snare_*`) with their materials, from `Wilds/models/old beeches/`; then run Terrain and Sites |
 | `Build Seat And Tool Prefabs` | `SeatAndToolPrefabBuilder` | `Prefabs/World/Seats/` (bench, log, stool), `Prefabs/World/Tools/` (axe, pickaxe + `Art/Environment/Camp/models/tools/Pickaxe_Mesh.asset`), `Data/Events/OnSeatRequested`, `Data/Config/NpcActivityCatalog` (filled only while it has no work entry: hand edits survive); no scene change (`Prefabs/CLAUDE.md` → Seats and held tools) |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
@@ -185,7 +186,7 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   - Plants whose ground lies under the water are left out; cut ferns laid over the punt (`lift` > 0) are not seated.
   - Tests: `Tests/EditMode/LakeShoreTests` (rule, parts file, the project's files), not hand-moved pieces.
 - **Forest regions** (`spec-area-1-design-felling-black-firs`; looks: `docs/World/Areas/area-001/region-looks.md`). The
-  optional `wood` block of `wilds.json` lists `regions` (built: `autumn-wood`, `felling`, `black-firs`), each read by the
+  optional `wood` block of `wilds.json` lists `regions` (built: `autumn-wood`, `felling`, `black-firs`, `old-beeches`), each read by the
   pure `Area1WoodRules`, put side by side by the pure `Area1WoodRegions`; the block's `_about` lines explain each field. A
   new region needs data and tree prefabs, no code (a new *kind* of undergrowth does: `Cover`, `Stand`, `Kinds`). The terrain run applies them (`Area1WoodPlanter`): the valley's own trees
   give way to a region's (their random draws still happen, so the rest keeps its trees).
@@ -220,6 +221,16 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
 - **Black Firs massing** (`Area1BlackFirs`, called by Sites, root `Area1_Blockout/BlackFirs`): charcoal clamp with its
   hut, billets, smoke and night glow, the dark glade's stone, the signs along the fir path (`Signs`: metres along it). Its
   smoke is `Game/Smoke`: URP's lit particles turn black from the side away from the sun (a billboard has one normal).
+- **Old Beeches** (`Area1OldBeeches`, called by Sites, root `Area1_Blockout/OldBeeches`; `spec-area-1-design-old-beeches`): the
+  watchtower's massing (inside stair of 0.25 m steps to a platform at 12.1 m), the split beech, the fallen giants (`Giants`: laid
+  along the ground, terrain trees can only stand) and the snares along the high loop (`Snares`: metres along it). Each place has its
+  own `clear` in the region: move both. The tower wears its own dark `Blockout_AncientDark`: pale blockout
+  stone can't be told from the hazy mountain wall past 100 m, whatever `area_views.py` says. A tower stair needs 2 m under the platform: walk it with the harness after a change.
+- **A narrow stream** (`Stream.StepOver`: under 2 m wide, no ford) ends its water and pebbles by its bed; every stream but the cave's is water and bed only, its group `Wilds/Stream_<id>`; the cave
+  stream keeps `Wilds/Stream`. White water keeps its own light at night (`Game/StreamWater`), so a run's is capped (`RUN_WHITE`):
+  uncapped it shone white on the river bank from the docks.
+- **A tree planted over a terrain hole is dropped by Unity:** the autumn wood plans a beech over the cave's chimney
+  (129.2, −90.6), so the log says one tree more than the terrain holds. Nothing is missing.
 - **Wolf meadow** (`spec-area-1-wolf-meadow`). `Area1WolfMeadow` builds `Wilds/WolfMeadow/Pieces` from `WolfMeadow.json`
   (`WolfMeadowParts`), written with `WolfMeadow.fbx` by `Art/Environment/Wilds/models/wolf meadow/Source~/build_wolf_meadow.py`
   (Blender; the body and the calf have their own models, `build_meadow_body.py` and `build_meadow_calf.py`): the only source of sizes and first poses. Materials are

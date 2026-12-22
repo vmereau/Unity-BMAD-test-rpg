@@ -3396,6 +3396,244 @@
       "z": -222,
       "art": [],
       "note": "Massing: the only open ground in the southern firs, radius 14 m."
+    },
+    {
+      "id": "wild-high-loop",
+      "kind": "road",
+      "name": "Wilds: high loop",
+      "width": 2,
+      "art": [],
+      "note": "Hunting camp, split beech, watchtower, down the river scarp, hunter's fire, wilderness trail. Trodden earth, graded nowhere. The old-beeches region of wilds.json paints it; the snares stand along it. spec-area-1-design-old-beeches.",
+      "points": [
+        [
+          16,
+          226
+        ],
+        [
+          -20,
+          234
+        ],
+        [
+          -62,
+          244
+        ],
+        [
+          -104,
+          254
+        ],
+        [
+          -136,
+          243
+        ],
+        [
+          -164,
+          236
+        ],
+        [
+          -200,
+          236
+        ],
+        [
+          -236,
+          236
+        ],
+        [
+          -276,
+          232
+        ],
+        [
+          -304,
+          228
+        ],
+        [
+          -326,
+          226
+        ],
+        [
+          -327,
+          212
+        ],
+        [
+          -316,
+          200
+        ],
+        [
+          -292,
+          188
+        ],
+        [
+          -276,
+          176
+        ],
+        [
+          -260,
+          164
+        ],
+        [
+          -246,
+          151
+        ],
+        [
+          -216,
+          147
+        ],
+        [
+          -172,
+          142
+        ],
+        [
+          -136,
+          140
+        ],
+        [
+          -100,
+          139
+        ],
+        [
+          -76,
+          137
+        ],
+        [
+          -52,
+          128
+        ],
+        [
+          -34,
+          116
+        ],
+        [
+          -16,
+          103
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          22,
+          98
+        ],
+        [
+          33,
+          98
+        ],
+        [
+          43,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "wild-watchtower",
+      "kind": "point",
+      "name": "Wilds: old watchtower",
+      "x": -334,
+      "z": 218,
+      "art": [],
+      "note": "L7 and V4. Placeholder of the old world, top 20 m over the ground, platform at 12 m. spec-area-1-design-old-beeches."
+    },
+    {
+      "id": "wild-split-beech",
+      "kind": "point",
+      "name": "Wilds: split beech",
+      "x": -120,
+      "z": 262,
+      "art": [],
+      "note": "A giant split by lightning, both halves standing. spec-area-1-design-old-beeches."
+    },
+    {
+      "id": "wild-back-valley",
+      "kind": "point",
+      "name": "Wilds: back valley",
+      "x": -296,
+      "z": 304,
+      "art": [],
+      "note": "Level ground behind the plateau, shut in by the north scarp and the mountain wall. Kept open for the elite's spec. spec-area-1-design-old-beeches."
+    },
+    {
+      "id": "wild-knoll-beeches-1",
+      "kind": "point",
+      "name": "Wilds: beeches, swell 1",
+      "x": -62,
+      "z": 276,
+      "art": [],
+      "note": "Long soft swell under the old beeches. Numbers in wilds.json. spec-area-1-design-old-beeches."
+    },
+    {
+      "id": "wild-knoll-beeches-2",
+      "kind": "point",
+      "name": "Wilds: beeches, swell 2",
+      "x": -120,
+      "z": 302,
+      "art": [],
+      "note": "Long soft swell under the old beeches. Numbers in wilds.json. spec-area-1-design-old-beeches."
+    },
+    {
+      "id": "wild-knoll-beeches-3",
+      "kind": "point",
+      "name": "Wilds: beeches, swell 3",
+      "x": -8,
+      "z": 270,
+      "art": [],
+      "note": "Long soft swell under the old beeches. Numbers in wilds.json. spec-area-1-design-old-beeches."
+    },
+    {
+      "id": "wild-stream-beeches",
+      "kind": "road",
+      "name": "Wilds: beech run",
+      "width": 1.2,
+      "art": [],
+      "note": "Terrain shape, not a road: a run to step over, from a spring at the plateau's foot to the river. Bed heights in wilds.json. spec-area-1-design-old-beeches.",
+      "points": [
+        [
+          -92,
+          214
+        ],
+        [
+          -84,
+          200
+        ],
+        [
+          -76,
+          188
+        ],
+        [
+          -70,
+          176
+        ],
+        [
+          -64,
+          164
+        ],
+        [
+          -60,
+          152
+        ],
+        [
+          -56,
+          140
+        ],
+        [
+          -52,
+          128
+        ],
+        [
+          -50,
+          118
+        ],
+        [
+          -50,
+          110
+        ],
+        [
+          -50,
+          106.5
+        ],
+        [
+          -50,
+          101
+        ]
+      ]
     }
   ],
   "decisions": [

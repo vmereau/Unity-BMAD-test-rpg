@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Game.Editor.World;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -181,6 +182,61 @@ namespace Tests.EditMode
             Assert.IsTrue(Area1WildsRules.TryRead(Features(), json, out Area1WildsRules rules, out _, warnings));
             Assert.AreEqual(0, rules.Streams.Count);
             Assert.That(warnings, Has.Some.Contains("wild-stream"));
+        }
+
+        private const string RUN = @"""wild-stream-run"": { ""bed"": [3, 2], ""depth"": [0.08, 0.08], ""width"": 1.2, ""bank"": 1.4, ""tree_free"": 0.5, ""water_width"": 1, ""max_cut"": 1 }, ";
+
+        private static Area1WildsRules ReadTwoStreams(System.Func<string, string> change, List<string> warnings)
+        {
+            Dictionary<string, JObject> features = Features();
+            features["wild-stream-run"] = JObject.Parse(@"{ ""points"": [[0, 250], [40, 250]] }");
+            string json = change(WILDS.Replace(@"""wild-stream"": {", RUN + @"""wild-stream"": {"));
+            Assert.IsTrue(Area1WildsRules.TryRead(features, json, out Area1WildsRules rules, out string problem, warnings), problem);
+            return rules;
+        }
+
+        [Test]
+        public void Stream_NarrowAndCrossedByNoRoad_IsARunToStepOver()
+        {
+            var warnings = new List<string>();
+            Area1WildsRules rules = ReadTwoStreams(json => json, warnings);
+            Assert.That(warnings, Is.Empty);
+            Area1WildsRules.Stream run = rules.Streams.Single(s => s.Id == "wild-stream-run"), cave = rules.Streams.Single(s => s.Id == "wild-stream");
+            Assert.IsTrue(run.StepOver, "water and bed only");
+            Assert.IsFalse(cave.StepOver);
+            Assert.Less(run.WaterReach, cave.WaterReach);
+            Assert.IsFalse(ReadTwoStreams(json => json.Replace(@"""width"": 1.2", @"""width"": 1.2, ""ford"": { ""road"": ""ford-road"", ""grade"": 0.1 }"), warnings)
+                .Streams.Single(s => s.Id == "wild-stream-run").StepOver, "a road across it makes it a ford");
+            Assert.AreEqual("Stream", cave.GroupName);
+            Assert.AreEqual("Stream_run", run.GroupName);
+        }
+
+        [Test]
+        public void Stream_Malformed_IsNamedOnce_AndTheOtherStands()
+        {
+            var warnings = new List<string>();
+            Area1WildsRules rules = ReadTwoStreams(json => json.Replace(@"""bed"": [3, 2],", @"""bed"": [3, 2, 1],"), warnings);
+            Assert.AreEqual("wild-stream", rules.Streams.Single().Id);
+            Assert.AreEqual(1, warnings.Count, string.Join("; ", warnings));
+            Assert.That(warnings[0], Does.Contain("wild-stream-run"));
+
+            warnings.Clear();
+            rules = ReadTwoStreams(json => json.Replace(@"""width"": 1.2", @"""width"": ""wide"""), warnings);
+            Assert.AreEqual("wild-stream", rules.Streams.Single().Id, "a word for a number costs that stream only");
+            Assert.AreEqual(1, warnings.Count, string.Join("; ", warnings));
+        }
+
+        [Test]
+        public void Stream_ARunToStepOver_KeepsInsideItsBanks_NeverFoams_AndComesOutTheSameTwice()
+        {
+            Area1WildsRules.Stream run = ReadTwoStreams(json => json, new List<string>()).Streams.Single(s => s.Id == "wild-stream-run");
+            run.Bed = new[] { 20f, 2f };   // as steep as the river bank
+            List<StreamWaterMesh.Section> Lay() => StreamWaterMesh.Sections(run, 0f, run.Length, run.WaterReach, _ => -50f, true, true);
+            List<StreamWaterMesh.Section> once = Lay(), again = Lay();
+            Assert.That(once, Is.Not.Empty);
+            Assert.That(once.Max(s => Mathf.Max(s.Left, s.Right)), Is.LessThanOrEqualTo(run.Width * 0.5f + 0.3f + 1e-4f), "with no bank to stop it, the water ends by its bed");
+            Assert.That(once.Max(s => s.White), Is.LessThanOrEqualTo(0.121f), "white water shines at night");
+            CollectionAssert.AreEqual(once.Select(s => (s.Centre, s.Left, s.Right, s.White, s.Alpha)), again.Select(s => (s.Centre, s.Left, s.Right, s.White, s.Alpha)));
         }
 
         [Test]

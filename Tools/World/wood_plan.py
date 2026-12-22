@@ -12,6 +12,10 @@ import random
 import numpy as np
 
 GAP, BIG_GAP = 2.0, 4.2
+RIVER_BANK = 11.0        # Area1TerrainBuilder.TreeAllowed: metres past the river's own half width
+CORRIDOR = 8.0           # half width of the corridors the terrain tool keeps open by itself
+TENTS_EYE = [15, 28]
+CAMP_CLEARING, FIRE_CLEARING = 22.0, 7.0
 LOG_SLOPE, PILE_SLOPE = 9.0, 14.0   # Area1WoodRules: steepest ground under a log, under a brush pile or a root plate
 # Models a region names before they exist, with their planned height in metres.
 PLANNED = {"Wood_Stump_Fresh": 0.8, "Wood_Log_Felled": 0.7, "Wood_Brush_01": 1.3, "Wood_RootPlate_01": 2.6, "Wood_Fir_Marked": 22.0}
@@ -60,20 +64,39 @@ class Free:
         f = self.f[name]
         return abs(p[0] - f["x"]) < f["w"] / 2 + grow and abs(p[1] - f["z"]) < f["d"] / 2 + grow
 
+    def _wet(self, p):
+        river, lake = self.f["river"], self.f["lake"]
+        if _polyline(p, river["points"]) < river["width"] / 2 + RIVER_BANK:
+            return True
+        if math.hypot((p[0] - lake["x"]) / (lake["w"] / 2), (p[1] - lake["z"]) / (lake["d"] / 2)) < 1.2:
+            return True
+        return any(name in self.f and name != "wild-stream" and _polyline(p, self.f[name]["points"]) < s["width"] / 2 + s["bank"] + s["tree_free"]
+                   for name, s in self.w["stream"].items() if isinstance(s, dict))
+
+    def _kept_view(self, p):
+        """The hunting camp's clearing, the hunter's fire and the three corridors of the terrain tool."""
+        at = {n: [self.f[n]["x"], self.f[n]["z"]] for n in ("hunting-camp", "hunter-fire", "docks", "ruins")}
+        fire = at["hunter-fire"]
+        if math.dist(p, at["hunting-camp"]) < CAMP_CLEARING or math.dist(p, fire) < FIRE_CLEARING:
+            return True
+        return any(_polyline(p, line) < CORRIDOR for line in ([TENTS_EYE, fire], [at["docks"], fire], [TENTS_EYE, at["ruins"]]))
+
     def allowed(self, p, steepest=32.0, highest=70.0):
         if max(abs(p[0]), abs(p[1])) > 498 or math.hypot(p[0], p[1] - 3) < 62:
             return False
-        if self._rect(p, "farm", 0) or any(self._rect(p, n, 4) for n in ("wood-camp", "quarry", "zone-4", "lakeside")):
+        if self._rect(p, "farm", 0) or any(self._rect(p, n, 4) for n in ("wood-camp", "quarry", "zone-4", "lakeside", "ruins", "docks")):
             return False
         h = float(self.ground(*p))
         if not 0.2 <= h <= highest or self.slope(*p) > steepest:
             return False
-        for road in ("arrival-road", "quarry-road", "wood-road"):
+        for road in ("arrival-road", "quarry-road", "wood-road", "wilderness-trail"):
             if _polyline(p, self.f[road]["points"]) < self.f[road]["width"] / 2 + 4:
                 return False
         if _polyline(p, self.f["quarry-road"]["points"]) < self.w["verge"]["bare"]:
             return False
         if _polyline(p, self.f["wild-stream"]["points"]) < 6 or _polyline(p, self.f["path-goat-track"]["points"]) < 3.5:
+            return False
+        if self._wet(p) or self._kept_view(p):
             return False
         for name, r in self.w["clearings"].items():
             if name in self.f and math.hypot(p[0] - self.f[name]["x"], p[1] - self.f[name]["z"]) < r:
@@ -189,10 +212,41 @@ def layout_path(region, layout):
     return (line["points"], region["path"]["half"]) if line else None
 
 
-def replace(trees, regions, planned):
+def _opened(region, path, p):
+    """Ground a region keeps open, where the valley's own trees in its soft border fall too (Area1WoodRules.FellsValleyTree)."""
+    return (any(math.dist(p, c["at"]) < c["radius"] for c in region.get("clear", []))
+            or any(_polyline(p, [l["from"], l["to"]]) < l["half"] for l in region.get("lanes", []))
+            or any(_polyline(p, t["points"]) < t["half"] + 1 for t in region.get("tracks", []))
+            or "trail" in region and _polyline(p, region["trail"]["points"]) < region["trail"]["half"] + 1.5
+            or bool(path) and _polyline(p, path[0]) < path[1] + 1.5)
+
+
+def replace(trees, regions, planned, layout):
     """The terrain's trees with those inside the regions swapped for the planned ones."""
-    keep = np.array([random.Random(i).random() >= sum(share(r, (float(t[0]), float(t[1]))) for r in regions) for i, t in enumerate(trees)])
+    paths = [layout_path(r, layout) for r in regions]
+
+    def keeps(i, t):
+        p, taken = (float(t[0]), float(t[1])), 0.0
+        for region, path in zip(regions, paths):
+            part = share(region, p)
+            if part > 0 and _opened(region, path, p):
+                return False
+            taken += part
+        return random.Random(i).random() >= taken
+
+    keep = np.array([keeps(i, t) for i, t in enumerate(trees)])
     return np.concatenate([trees[keep], np.array([[p[0], p[1], p[2]] for p in planned], dtype=np.float32).reshape(-1, 3)])
+
+
+def add_draft(plan, layout, wilds):
+    """Adds the features and streams of a draft that layout.json and wilds.json don't hold yet."""
+    known = {f["id"] for f in layout["features"]}
+    skipped = sorted({f["id"] for f in plan.get("features", [])} & known | plan.get("stream", {}).keys() & wilds["stream"].keys())
+    if skipped:
+        print("DRAFT entries ignored, layout.json / wilds.json already hold them:", ", ".join(skipped))
+    layout["features"] += [f for f in plan.get("features", []) if f["id"] not in known]
+    for name, stream in plan.get("stream", {}).items():
+        wilds["stream"].setdefault(name, stream)
 
 
 def read(root):

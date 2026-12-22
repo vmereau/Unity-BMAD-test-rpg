@@ -50,8 +50,6 @@ namespace Game.Editor.World
         private const string STREAM_BED = "Assets/_Game/Art/Environment/Wilds/Materials/M_Stream_Bed.mat";
         private const string FOOTBRIDGE_MODEL = "Assets/_Game/Art/Environment/Wilds/models/footbridge/Footbridge.fbx";
         private const string FOOTBRIDGE_PARTS = "Assets/_Game/Art/Environment/Wilds/models/footbridge/Footbridge.json";
-        private const float STREAM_HALF = 4.5f;     // the water ribbon reaches at most this far from the line
-        private const float BED_HALF = 6f;          // ... and the pebble strip this far (the ford's beaches)
         private const float BED_FROM = 1.5f;        // the strip starts past the mouth's terrain hole
         private const float RAMP_MAX_PITCH = 25f;
         private const float POOL_DEPTH = 0.4f;  // water this deep fills the stream's bed (wilds.json stream _about)        // a bed drop past this between two points is the falls
@@ -623,7 +621,7 @@ namespace Game.Editor.World
             if (!shore) GameLog.Error(TAG, $"Lake shore: {shoreProblem}. The box stele and fishing spot stand in.");
 
             foreach (Area1WildsRules.Stream st in rules.Streams)
-                BuildStream(st, features, terrain, timber, stone, water, rockLow, Group("Stream", root), shore);
+                BuildStream(st, features, terrain, timber, stone, water, rockLow, Group(st.GroupName, root), shore && st.Id == Area1WildsRules.Stream.CAVE);
 
             Transform Site(string name, string id, out Vector2 at)
             {
@@ -877,6 +875,7 @@ namespace Game.Editor.World
         /// ground), both dressing; the rocks, stones and ferns of <see cref="StreamLayout"/>, one group per stretch; and
         /// the <c>Footbridge</c>. The bed is the walk: only bank boulders and the bridge collide. Whatever is missing
         /// (a material, the bridge's model, a pack prefab) is named in one error and replaced by the graybox or left out.
+        /// A stream narrow enough to step over (<see cref="Area1WildsRules.Stream.StepOver"/>) is its water and bed only.
         /// </summary>
         private static void BuildStream(Area1WildsRules.Stream st, IReadOnlyDictionary<string, JObject> features, Terrain terrain,
             Material timber, Material stone, Material water, GameObject rockLow, Transform root, bool shoreAtLake = false)
@@ -888,7 +887,7 @@ namespace Game.Editor.World
 
             // Water: one ribbon from the mouth to the lake, its edges under the banks, fading out at the lake's level.
             var flow = AssetDatabase.LoadAssetAtPath<Material>(STREAM_WATER);
-            Mesh ribbon = flow == null ? null : StreamWaterMesh.Build(StreamWaterMesh.Sections(st, 0f, total, STREAM_HALF, Ground, false, true), "StreamWater");
+            Mesh ribbon = flow == null ? null : StreamWaterMesh.Build(StreamWaterMesh.Sections(st, 0f, total, st.WaterReach, Ground, st.StepOver, true), "StreamWater");
             if (ribbon != null) MeshPiece("Water", pieces, ribbon, flow);
             else
             {
@@ -898,9 +897,16 @@ namespace Game.Editor.World
 
             // Bed: pebbles over the terrain's own paint, from just outside the mouth's hole to the lake.
             var pebbles = AssetDatabase.LoadAssetAtPath<Material>(STREAM_BED);
-            Mesh bed = pebbles == null ? null : StreamWaterMesh.BuildBed(st, BED_FROM, total, BED_HALF, Ground, "StreamBed");
+            Mesh bed = pebbles == null ? null : StreamWaterMesh.BuildBed(st, BED_FROM, total, st.BedReach, Ground, "StreamBed");
             if (bed != null) MeshPiece("Bed", pieces, bed, pebbles);
             else if (pebbles == null) missing.Add(STREAM_BED);
+
+            void Report()
+            {
+                if (missing.Count > 0)
+                    GameLog.Error(TAG, $"Stream '{st.Id}': {string.Join("; ", missing.Distinct())}. The graybox stands in or the dressing is left out.");
+            }
+            if (st.Id != Area1WildsRules.Stream.CAVE) { Report(); return; }   // the footbridge, the dressing and the lake mouth are the cave stream's
 
             // Footbridge first: the dressing keeps off its line.
             (Vector2 a, Vector2 b)? bridgeLine = null;
@@ -983,8 +989,7 @@ namespace Game.Editor.World
                 if (!item.Collides) instance.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
             }
 
-            if (missing.Count > 0)
-                GameLog.Error(TAG, $"Stream '{st.Id}': {string.Join("; ", missing.Distinct())}. The graybox stands in or the dressing is left out.");
+            Report();
         }
 
         /// <summary>A generated mesh as a piece of dressing: drawn, never collided with, left out of the bake, casting no shadow.</summary>

@@ -28,6 +28,7 @@ namespace Game.Editor.World
         public const int COLUMNS = 6;                // quads across
         private const float SLOPE_CALM = 0.06f;      // surface drop per metre under which the water is calm
         private const float SLOPE_WHITE = 0.3f;      // ... and at which it is all white
+        private const float RUN_WHITE = 0.12f;      // a run to step over glints on its steps, it never foams (white water keeps its own light at night)
         private const float EDGE_PAST_BANK = 0.35f;  // the ribbon ends this far inside the bank, under the ground
         private const float EDGE_STEP = 0.25f;
         private const float FADE = 3f;               // metres over which an end fades out
@@ -74,7 +75,7 @@ namespace Game.Editor.World
                 {
                     Centre = new Vector3(p.x, y, p.y), Flow = flow, Along = along,
                     Left = Reach(p, side, y + over, maxHalf, pastBank, ground), Right = Reach(p, -side, y + over, maxHalf, pastBank, ground),
-                    White = Mathf.InverseLerp(SLOPE_CALM, SLOPE_WHITE, drop),
+                    White = Mathf.InverseLerp(SLOPE_CALM, SLOPE_WHITE, drop) * (st.StepOver ? RUN_WHITE : 1f),
                     Alpha = 1f,
                 };
                 if (fadeStart) s.Alpha = Mathf.Min(s.Alpha, Mathf.Clamp01((along - from) / FADE));

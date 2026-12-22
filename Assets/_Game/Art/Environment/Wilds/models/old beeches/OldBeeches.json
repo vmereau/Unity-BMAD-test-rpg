@@ -1,0 +1,40 @@
+{
+  "Wood_OldBeech_A": {
+    "top": 27.8,
+    "crown": 6.3,
+    "trunk_radius": 0.52,
+    "first_branch": 12.9,
+    "triangles": [
+      10512,
+      4671,
+      2324,
+      1180,
+      518
+    ]
+  },
+  "Wood_OldBeech_B": {
+    "top": 27.5,
+    "crown": 6.0,
+    "trunk_radius": 0.5,
+    "first_branch": 11.1,
+    "triangles": [
+      12868,
+      6408,
+      3501,
+      1677,
+      767
+    ]
+  },
+  "Wood_OldBeech_C": {
+    "top": 26.3,
+    "crown": 4.1,
+    "trunk_radius": 0.38,
+    "first_branch": 13.7,
+    "triangles": [
+      9350,
+      3276,
+      1509,
+      646
+    ]
+  }
+}

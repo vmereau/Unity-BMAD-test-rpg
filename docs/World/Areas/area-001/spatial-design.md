@@ -112,12 +112,13 @@ How the general level-design ideas apply to this valley. Each pass checks its si
 | L4 | Hunter's fire | (−24, 109) | exists | Night. Freedom across the river (docks, gang house, broken stretch) |
 | L5 | Warehouse | (15, 52) | exists | Secondary, inside the camp |
 | L6 | Gang house chimney | (43.5, 53.5) | exists | Secondary. Smoke over the lake side |
-| L7 | Old watchtower, NW plateau | (−334, 218), ≈ 20 m | candidate | The hunting grounds' landmark, and vista V4 |
+| L7 | Old watchtower, NW plateau | (−334, 218), ≈ 20 m | exists (placeholder tower) | The hunting grounds' landmark, and vista V4; seen from the hunting camp and 6 of 19 points of the arrival road |
 | L8 | Quarry rim lookout | (210, −70), ≈ 12 m | candidate | The quarry's landmark from the road, and vista V2 |
 | L9 | The Tooth | (140, −85), top 32 | exists (graybox) | Secondary. The quarry road wilds' crag on the scarp top; seen from the quarry opening, the ford and, far off, the camp square; vista V6 |
 | L10 | Stele row | (118.6, 16.2) → (120.4, 44.1), tallest top 3.6 | exists (placeholder stone) | Secondary. Five cut standing stones stepping from the stele point into the lake on the bearing of the ruins arch; seen from the gang house, the lake and the player's hut; overlook O7 |
 | L11 | Old beech | (73, −134), top ≈ 24 | exists | Secondary. One huge bare beech over the pale straw of the wolf meadow; seen from the quarry road's side (80, −98) and the farm; it marks the wolves' ground |
 | L12 | Charcoal smoke | (−135, −85), to y 40 | exists (placeholder clamp) | Secondary. A thin pale smoke over the Black Firs: the wood road's landmark from x −120 to −180, and the wood camp's; a red glow at night |
+| L13 | Split beech | (−120, 262), top 27 (its open wood aimed at, 14) | exists | Local. A giant split by lightning, both halves standing: the first thing the high loop comes to |
 
 **L3 waterfall:** the layout already says the river "rises as a spring or waterfall in the eastern mountains". A fall
 about 30 m high on the wall face is in line with the arrival road all the way, visible from the square, the docks and
@@ -171,7 +172,7 @@ Ranked in the order the player should meet them. `reveals` and measurements come
 - **Reward:** design with the fort interior pass (not yet designed). Its **fast way down** is a shortcut: a rope, the
   hoist on the outcrop (the "later route" already kept clear), or a drop into the drill yard's straw butts.
 
-### V4 — Old watchtower, NW plateau (wilderness vista) · candidate
+### V4 — Old watchtower, NW plateau (wilderness vista) · exists (placeholder)
 
 - **Where:** the NW plateau's crest at (−334, 218), y 40.6. Needs a structure: a ruined watchtower of the ancient
   civilization (`Art/Environment/ANCIENT_CIVILIZATION.md`), eye ≈ 12 m up.
@@ -228,7 +229,7 @@ Full list with coordinates in `spatial.json` (`sightlines`). Checked by `area_vi
 | S5 | Arrival gate → fort tower | clear | The arrival reveal |
 | S6 | Camp square → fort tower | clear | The Company watches the square |
 | S7 | Docks → east waterfall | clear | If L3 is built |
-| S8 | Hunting camp → NW watchtower | needs a 60 m corridor | If L7 is built |
+| S8 | Hunting camp → NW watchtower | clear (lane in `wilds.json`, 22 m cleared at the camp) | The high loop's goal, between the trunks |
 | S9 | Player's hut → ruins | clear | The first vista is seen from home |
 | S10 | Quarry opening (58, −6) → the Tooth | clear (25 m verge) | The wilds' landmark from the camp's east gate |
 | S11 | Ford (95, −24) → the Tooth | clear (corridor in `wilds.json`) | The landmark from the road, where the hollow's track leaves it |
@@ -300,7 +301,7 @@ then build them site by site.
    (it already keeps trees off the goat track and roads); drive it from `spatial.json`.
 3. **L3 waterfall:** the east pole; cheap and seen from everywhere.
 4. **V2 quarry lookout:** with the quarry art pass; gives the quarry road a landmark.
-5. **L7 / V4 watchtower + S8 corridor:** with the hunting grounds pass.
+5. **L7 / V4 watchtower + S8 corridor:** done as massing 2026-12-22 (`spec-area-1-design-old-beeches`).
 6. **Decide S3:** whether the player's hut frames the hunter's fire.
 7. **V3 fort tower:** with the fort interior design.
 
@@ -330,6 +331,10 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
 - **Felling and Black Firs queue** (massing 2026-12-22, `spec-area-1-design-felling-black-firs`; trees, ground and path are
   final): `wood-camp`; `charcoal-clamp` (−135, −85), cleared 11 m round, smoke to y 40 must stay in S18 and S19, the path
   goes round it; `dark-glade` (−20, −222), cleared 14 m round, slope under 5°.
+- **Old Beeches queue** (massing 2026-12-22, `spec-area-1-design-old-beeches`; trees, ground, brook, split beech, fallen giants
+  and snares are final): `hunting-camp` (32, 222), its fire lit at night; `old-watchtower` (−334, 218), cleared 24 m round, top
+  20 m, platform 12 m, must stay in S8, S20 and S21; `back-valley` (−296, 304), cleared 15 m round and left empty, after the
+  elite's spec; `hunters-fire` (−24, 109).
 - `lake-shore` (built 2026-12-10, `spec-area-1-wilds-lake-shore`, `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md` →
   As built): the stream's inlet, the fishing cove on a gravel shelf at (109.6, 11.4), the stele point (headland to
   3.4 m at (120.5, 10.2)) with the stone row L10, broken banks with two beaches and a knoll. The cove's middle shows

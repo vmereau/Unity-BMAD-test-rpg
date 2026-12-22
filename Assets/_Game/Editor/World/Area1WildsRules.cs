@@ -56,6 +56,8 @@ namespace Game.Editor.World
         public sealed class Stream
         {
             public const float POOL = 0.4f;            // water this deep is a pool: the channel is not cut deeper there
+            public const string CAVE = "wild-stream";
+            private const float STEP_OVER = 2f;
             private const float RELIEF_HALF = 2.5f;    // the relief never reaches further from the line
             private const float RELIEF_EDGE = 1.7f;    // ... and fades out from here
             private const float RELIEF_ENDS = 3f;      // metres over which it eases in at each end
@@ -146,6 +148,16 @@ namespace Game.Editor.World
             public float[] Bed, Depth;
             public float Width, Bank, TreeFree, WaterWidth, MaxCut, FordGrade, FordRoadWidth;
             public Vector2[] FordRoad;
+
+            /// <summary>Narrow and crossed by no road: a run to step over, drawn as water and bed without the cave stream's pieces.</summary>
+            public bool StepOver => Width < STEP_OVER && FordRoad == null;
+
+            /// <summary>Its scene group. The cave stream keeps the plain name its hand edits are saved under; any other is named by its id.</summary>
+            public string GroupName => Id == CAVE ? "Stream" : "Stream_" + (Id.StartsWith(CAVE + "-", StringComparison.Ordinal) ? Id.Substring(CAVE.Length + 1) : Id);
+
+            /// <summary>How far from the line the water ribbon and the pebble strip may reach (each stops at its bank before that).</summary>
+            public float WaterReach => Width * 0.5f + (StepOver ? 0.3f : 2f);
+            public float BedReach => Width * 0.5f + (StepOver ? 1.4f : 3.5f);
 
             /// <summary>Distance to the line, the metres along it of the nearest point, and whether that point lies past an end.</summary>
             public float Distance(Vector2 p, out float along, out bool pastEnd)
@@ -399,26 +411,30 @@ namespace Game.Editor.World
                 foreach ((string id, JObject n) in Entries(file, "stream"))
                 {
                     if (!Line(features, id, out Vector2[] line)) { warnings?.Add($"stream '{id}' has no line feature"); continue; }
-                    float[] bed = Numbers(n, "bed"), depth = Numbers(n, "depth");
-                    if (bed.Length != line.Length || depth.Length != line.Length)
-                    { warnings?.Add($"stream '{id}' needs one bed and one depth per line point ({line.Length})"); continue; }
-                    var stream = new Stream
+                    try
                     {
-                        Id = id, Line = line, Bed = bed, Depth = depth, Width = F(n, "width"), Bank = F(n, "bank"), TreeFree = F(n, "tree_free"),
-                        WaterWidth = F(n, "water_width"), MaxCut = F(n, "max_cut"),
-                    };
-                    if (n["relief"] is JObject relief) stream.Relief = ReadRelief(id, relief, stream.Width, warnings);
-                    if (n["ford"] is JObject ford)
-                    {
-                        if (Line(features, (string)ford["road"], out Vector2[] road))
+                        float[] bed = Numbers(n, "bed"), depth = Numbers(n, "depth");
+                        if (bed.Length != line.Length || depth.Length != line.Length)
+                        { warnings?.Add($"stream '{id}' needs one bed and one depth per line point ({line.Length})"); continue; }
+                        var stream = new Stream
                         {
-                            stream.FordRoad = road;
-                            stream.FordGrade = F(ford, "grade");
-                            stream.FordRoadWidth = features[(string)ford["road"]]["width"] is JToken w && w.Type != JTokenType.Null ? (float)w : 4f;
+                            Id = id, Line = line, Bed = bed, Depth = depth, Width = F(n, "width"), Bank = F(n, "bank"), TreeFree = F(n, "tree_free"),
+                            WaterWidth = F(n, "water_width"), MaxCut = F(n, "max_cut"),
+                        };
+                        if (n["relief"] is JObject relief) stream.Relief = ReadRelief(id, relief, stream.Width, warnings);
+                        if (n["ford"] is JObject ford)
+                        {
+                            if (Line(features, (string)ford["road"], out Vector2[] road))
+                            {
+                                stream.FordRoad = road;
+                                stream.FordGrade = F(ford, "grade");
+                                stream.FordRoadWidth = features[(string)ford["road"]]["width"] is JToken w && w.Type != JTokenType.Null ? (float)w : 4f;
+                            }
+                            else warnings?.Add($"stream '{id}': ford road '{(string)ford["road"]}' has no line feature");
                         }
-                        else warnings?.Add($"stream '{id}': ford road '{(string)ford["road"]}' has no line feature");
+                        r.Streams.Add(stream);
                     }
-                    r.Streams.Add(stream);
+                    catch (Exception e) when (id != Stream.CAVE) { warnings?.Add($"stream '{id}' left out: {e.Message}"); }   // the cave's own holds the mouth and the ford: without it nothing is built
                 }
                 foreach ((string id, JObject n) in Entries(file, "forest"))
                 {
@@ -464,9 +480,11 @@ namespace Game.Editor.World
                         warnings?.Add($"cave: shell mouth_floor {r.TheCave.ShellMouthFloor} differs from stream '{st.Id}' first bed {st.Bed[0]}");
             }
 
+            // An entry that was left out has been named already.
+            var named = new HashSet<string>(new[] { "scarp", "knoll", "stream", "crag" }.SelectMany(block => Entries(file, block)).Select(e => e.id));
             foreach (string id in features.Keys.Where(id => id.StartsWith("wild-scarp", StringComparison.Ordinal) || id.StartsWith("wild-knoll", StringComparison.Ordinal)
                                                             || id.StartsWith("wild-stream", StringComparison.Ordinal) || id == "wild-tooth"))
-                if (r.Scarps.All(s => s.Id != id) && r.Knolls.All(k => k.Id != id) && r.Streams.All(w => w.Id != id) && r.Crags.All(c => c.Id != id))
+                if (!named.Contains(id))
                     warnings?.Add($"feature '{id}' has no numbers in {FILE}");
 
             rules = r;

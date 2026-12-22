@@ -425,6 +425,13 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   clamp (−135, −85, y 17; smoke to 40 m, seen from the whole wood road; red glow at night), its hut and billets, dark glade
   (−20, −222, tree-free 14 m), signs along the path. Keep clear: the three smoke lanes south of the wood road
   (x −154..−120), the bandits' round (−110, 28), 14 m. The firs high on the southern wall are reached only by jumping up rock.
+- **Old Beeches, the north bank and the NW plateau** (terrain run and Sites, spec-area-1-design-old-beeches; look:
+  `Art/Environment/Wilds/OLD_BEECHES_CONCEPTS.md`). Tall bare beech over a leaf floor, fir from y 25 up. High loop (1.8 m, 764 m, no
+  jump, 191 s): hunting camp → split beech (−120, 262) → watchtower (−334, 218, y 40.5) → river scarp → hunter's fire → wilderness
+  trail. Massing under `Area1_Blockout/OldBeeches`: `Watchtower` (door in its east wall, stair inside, platform at 12 m, top 20 m),
+  `SplitBeech`, `FallenGiants`, `Snares` (set near the camp, empty to the split beech, then stake holes). Brook to step over:
+  (−92, 214) → river at (−50, 101), `Wilds/Stream_beeches`. The hunting camp's fire burns at night. Keep clear: tower 24 m, split beech 13 m, back valley
+  (−296, 304) 15 m, left empty for the elite. **The camp square is not seen from the tower** until the Commons region cuts seven trees.
 - **Hand-owned in the meadow** (a piece moved by hand does not take them along): `Enemies/MeadowWolves` at
   (81.8, −126.6) and (83.4, −130.6), clear of `Calf` (`WolfMeadowTests` holds the same two points); `Environment/Harvestables/WolfMeadow/Meadow_HealingPlant_0..3` (their gaps in the
   straw are `clear` entries in `wilds.json`); `Camp/TradeGoods/Lying/HilltopCairn_WhittledFigure`;
