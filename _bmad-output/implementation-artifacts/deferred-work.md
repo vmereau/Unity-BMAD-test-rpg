@@ -2427,8 +2427,7 @@ Friendly, so settle these before a join ships:
   shifts the tabs left. The committed widths are stale, likely measured while the dynamic Barlow atlas lacked glyphs.
   Kept as they were (layout out of scope); accept the new widths on the next inventory rebuild, or make the Barlow
   atlas static like the body font.
-- **Barlow heading atlas is dynamic:** `BarlowCondensed-SemiBold SDF.asset` changes in git whenever new glyphs are
-  drawn (tens of thousands of diff lines today, left uncommitted). Make it static the way `SlateFonts` builds the body font.
+- ~~**Barlow heading atlas is dynamic**~~ — done 2026-12-22: static, completed by `Tools/UI/Complete Slate Heading Font`.
 - **Shared `ActionButton` stays on Liberation:** the Esc menu, confirm, death, save slot, main menu and crafting
   buttons keep the placeholder face until those screens are reskinned; then add the prefab to `SlateFonts` and drop
   the overrides in `InventoryDetailActions` / `TradeDetailActions`.

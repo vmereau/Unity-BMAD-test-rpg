@@ -91,8 +91,9 @@ Sprites not worth generating: crosshair (8×8), dividers / hairlines (use a 1-px
 
 ## Fonts (`Fonts/`)
 
-`BarlowCondensed-SemiBold.ttf` (SIL OFL, licence beside it) + `BarlowCondensed-SemiBold SDF.asset` (dynamic TMP asset
-pre-filled with ASCII, built by `InventorySlateLayoutBuilder.EnsureHeadingFont`): the Slate & Bone heading face, always
+`BarlowCondensed-SemiBold.ttf` (SIL OFL, licence beside it) + `BarlowCondensed-SemiBold SDF.asset` (**static** TMP asset
+holding the characters `SlateFonts.EnsureHeadingFont` lists; a new character: add it there, run
+`Tools/UI/Complete Slate Heading Font`): the Slate & Bone heading face, always
 in capitals. `BarlowCondensed-SemiBold SDF Shadow.mat` (made by `HudSlateLayoutBuilder.EnsureShadowMaterial`: the same
 atlas with a black 85 % underlay) is for heading text over the open world (`EntityUI` names).
 
