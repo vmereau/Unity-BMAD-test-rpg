@@ -90,6 +90,27 @@ namespace Tests.EditMode
             Assert.That(_wsm.GetFact(MakeFact(() => ScriptableObject.CreateInstance<WorldFact>().Init("test"))), Is.False);
         }
 
+        [Test]
+        public void DialogueFact_PlayedOnlyWhenItTurnsTrue_FactChangedEveryTime()
+        {
+            var played = MakeFact(() => ScriptableObject.CreateInstance<GameEventSO_DialogueFact>());
+            var changed = MakeFact(() => ScriptableObject.CreateInstance<GameEventSO_Fact>());
+            const BindingFlags PRIVATE = BindingFlags.NonPublic | BindingFlags.Instance;
+            typeof(WorldStateManager).GetField("_onDialoguePlayed", PRIVATE).SetValue(_wsm, played);
+            typeof(WorldStateManager).GetField("_onFactChanged", PRIVATE).SetValue(_wsm, changed);
+            int plays = 0, changes = 0;
+            played.AddListener(_ => plays++);
+            changed.AddListener(_ => changes++);
+            var fact = MakeFact(() => ScriptableObject.CreateInstance<DialogueFact>().Init("test.reward"));
+
+            _wsm.SetFact(fact, true);
+            Assert.AreEqual((1, 1), (plays, changes));
+            _wsm.SetFact(fact, true);
+            Assert.AreEqual((1, 2), (plays, changes), "a replayed line pays no reward again");
+            _wsm.SetFact(fact, false);
+            Assert.AreEqual((1, 3), (plays, changes), "clearing a fact is not playing it");
+        }
+
         // ── RegisterKill auto-fact ────────────────────────────────────────────
 
         [Test]

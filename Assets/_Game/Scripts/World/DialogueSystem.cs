@@ -679,8 +679,7 @@ namespace Game.World
         }
 
         // ChoiceOption.extraFacts: more facts the same answer establishes. An empty / Missing slot is skipped with a warning;
-        // a repeat of dialogueFact or of an earlier slot is skipped silently (every write raises OnDialoguePlayed, and a
-        // dialogue-fact reward would pay again).
+        // a repeat of dialogueFact or of an earlier slot is skipped silently (it would only be written twice).
         private void RecordExtraFacts(ChoiceOption choice)
         {
             if (choice.extraFacts == null || choice.extraFacts.Length == 0) return;

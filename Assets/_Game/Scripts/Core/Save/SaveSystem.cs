@@ -205,6 +205,7 @@ namespace Game.Core
             // Down (a knockout): a load would stand him up before the winner robs him.
             else if (_playerState != null && _playerState.IsUnconscious) reason = "Can't save while knocked out";
             else if (_playerState != null && _playerState.IsInDialogue) reason = "Can't save during a conversation";
+            else if (DialogueStage.IsStaged) reason = "Can't save while trading"; // the talk is closed, its trade window is not
             else if (_containerUI != null && _containerUI.IsOpen) reason = "Can't save while looting";
             else if (_cookingUI != null && _cookingUI.IsOpen) reason = "Can't save while cooking";
             else if (_sleepUI != null && _sleepUI.IsOpen) reason = "Can't save while sleeping";
@@ -473,6 +474,7 @@ namespace Game.Core
         {
             reason = null;
             if (_playerState != null && _playerState.IsInDialogue) reason = "Can't load during a conversation";
+            else if (DialogueStage.IsStaged) reason = "Can't load while trading";
             else if (_containerUI != null && _containerUI.IsOpen) reason = "Can't load while looting";
             else if (_cookingUI != null && _cookingUI.IsOpen) reason = "Can't load while cooking";
             else if (_sleepUI != null && _sleepUI.IsOpen) reason = "Can't load while sleeping";
@@ -533,6 +535,7 @@ namespace Game.Core
                 _consumed.Clear();
                 _dropped.Clear();
                 PlaytimeSeconds = 0f;
+                _questEvents?.ReseedState(); // the facts were cleared: no quest event from the difference
                 Time.timeScale = 1f;
                 CursorManager.Lock();
                 IsLoading = false;
@@ -542,6 +545,7 @@ namespace Game.Core
                 return;
             }
 
+            _questEvents?.ReseedState(); // the save's facts are in: the next change must not report them as news
             Time.timeScale = 1f;
             CursorManager.Lock(); // every menu was closed by the load start
             IsLoading = false;

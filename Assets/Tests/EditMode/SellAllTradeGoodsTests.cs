@@ -129,5 +129,59 @@ namespace Tests.EditMode
             Assert.AreEqual(0, _toasts.Count);
             CollectionAssert.AreEqual(new[] { TradeGoodsSale.REFUSED }, _refusals);
         }
+
+        // The gold event of every sale repaints the picked row, as in game (OnEnable doesn't run in Edit Mode).
+        private void PickPlayerRow(int index)
+        {
+            var bread = Asset<ItemSO>();
+            bread.itemName = "Bread";
+            _player.AddItem(bread); // after the onion: the row that slides under the old index
+            var gold = Asset<GameEventSO_Int>();
+            var repaint = typeof(NPCTradeUI).GetMethod("HandleGoldChanged", PRIVATE);
+            gold.AddListener(g => repaint.Invoke(_ui, new object[] { g }));
+            Set(_playerGold, "_onGoldChanged", gold);
+
+            var prefab = Go();
+            prefab.SetActive(true);
+            var slot = prefab.AddComponent<ItemSlotUI>();
+            var icon = new GameObject("Icon").AddComponent<UnityEngine.UI.Image>();
+            var label = new GameObject("Name").AddComponent<TMPro.TextMeshProUGUI>();
+            icon.transform.SetParent(prefab.transform);
+            label.transform.SetParent(prefab.transform);
+            SetField(typeof(ItemSlotUI), slot, "_iconImage", icon);
+            SetField(typeof(ItemSlotUI), slot, "_nameText", label);
+            Set(_ui, "_itemSlotPrefab", prefab);
+            Set(_ui, "_playerContentRoot", Go().transform);
+
+            Set(_ui, "_selectedIndex", index);
+            Set(_ui, "_selectedItem", _player.Items[index].Item);
+            Set(_ui, "_selectedSide", TradeSide.Player);
+        }
+
+        private static void SetField(System.Type type, object target, string name, object value) =>
+            type.GetField(name, PRIVATE).SetValue(target, value);
+
+        private static T Get<T>(object target, string name) => (T)target.GetType().GetField(name, PRIVATE).GetValue(target);
+
+        [Test]
+        public void PickedItemThatStays_IsStillPicked()
+        {
+            Setup(100);
+            PickPlayerRow(2);
+            _ui.SellAllTradeGoods();
+
+            Assert.AreEqual(0, Get<int>(_ui, "_selectedIndex"), "the onion is the first row now");
+            Assert.AreEqual("Onion", Get<ItemSO>(_ui, "_selectedItem").itemName);
+        }
+
+        [Test]
+        public void PickedItemThatIsSold_IsUnpicked()
+        {
+            Setup(100);
+            PickPlayerRow(0);
+            _ui.SellAllTradeGoods();
+
+            Assert.AreEqual(-1, Get<int>(_ui, "_selectedIndex"));
+        }
     }
 }

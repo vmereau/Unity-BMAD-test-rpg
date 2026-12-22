@@ -96,7 +96,7 @@ namespace Tests.EditMode
                 text = "I'll carry it.", dialogueFact = accepted, extraFacts = new[] { accepted, named, named }
             }));
 
-            Assert.AreEqual(2, writes, "each fact is written once: a repeat would pay a dialogue reward again");
+            Assert.AreEqual(2, writes, "each fact is played once: a repeat would pay a dialogue reward again");
             Assert.IsTrue(state.IsDialoguePlayed(named));
         }
 

@@ -59,7 +59,7 @@
 
 ## From spec-quest-item-rewards-trout-recipe (2026-10-24 review)
 
-- **Dialogue-type rewards re-fire on every node replay** (pre-existing; worse with item rewards) — `WorldStateManager.SetFact` raises `OnDialoguePlayed` even when the fact is already true, so `PlayerRewards.HandleDialoguePlayed` re-applies XP / gold / items. Only an inspector warning guards item rewards for now; apply Dialogue rewards on the false→true transition (or a claim key).
+- ~~**Dialogue-type rewards re-fire on every node replay**~~ — resolved by spec-trade-save-reward-fixes (2026-12-22): `OnDialoguePlayed` is raised only when the fact turns true.
 - ~~**Spider quest tracks 2 spiders, text says "All five"**~~ — resolved by spec-remove-spider-quest (2026-11-16): the test quest was removed.
 - **Quest reward race during load** — `RestoreFacts` (`BeginLoad`) runs before `QuestEventsManager.ReseedState` (`FinishLoad`); a fact change during the async region reload could fire `OnQuestCompleted` and its rewards / toasts. Reseed right after `RestoreFacts` or ignore fact changes while loading.
 
@@ -587,10 +587,8 @@ During mafia-zone traversal checks, the direct baked-corner route to the existin
 
 ## Deferred from: review of spec-npc-dialogue-close-request (2026-11-13)
 
-- **Trade window survives its NPC.** A shop node closes the dialogue before `NPCTradeUI.Open`, so a close request (encounter
-  abort, `ArrivalSequence` region unload after Hobb's topic list) can't reach an open trade window. After a region unload the
-  window keeps a destroyed `_npcInventory` and a refresh / buy can throw `MissingReferenceException`. Have the trade UI close
-  itself when its inventory is Unity-null, or track the trade's NPC for close requests too.
+- ~~**Trade window survives its NPC.**~~ — already fixed when dialogues became staged: `DialogueSystem` closes the trade it opened
+  once its trader is gone, fighting or the player is dead (checked by spec-trade-save-reward-fixes, 2026-12-22).
 - **Player-opened Talk on an unloading NPC.** Only `TollGate` and `ArrivalSequence` raise close requests; a normal
   conversation open when the region unloads stays up with a destroyed context. `NPCPresence.OnDisable` calling
   `RequestDialogueClose()` would cover every NPC.
@@ -1776,9 +1774,8 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 
 ## From spec-quest-validator-outcome-rules (2026-11-29)
 
-- **V23 sees only quest-part facts and counts setters, not plays.** A dialogue reward on a fact outside any part is
-  never checked, and a single setter node that can replay (memory never invalidated) pays again unseen. Two setters on
-  exclusive branches still warn (SealedPassage's two V23s may be that case: check before changing assets).
+- ~~**V23 sees only quest-part facts and counts setters, not plays.**~~ — resolved by spec-trade-save-reward-fixes (2026-12-22): a dialogue reward
+  can no longer pay twice, so the rule is gone.
 - **Closed-scene `Ownership` in prefab instances is not indexed** (overrides `_legalWhile.Array.data[n]`, or the
   component inside the prefab asset). Latent: all legal lists are inline in StartingTown today.
 - **V24 only knows `NPCEntity.KilledFact`.** A failed part that stands for the giver's death through another fact
@@ -1842,9 +1839,7 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **WardensErrand step 1 counts the hand-over of the notices** (`DialogueFact_Warden_Errand_Assigned` is a step part,
   not the start fact), so the counter reads 1/5 before any delivery; labelled "Errand progress" rather than "Notices
   delivered". Moving that fact out of the step (or making it the start) would allow "Notices delivered: k/4".
-- **`SaveSystem.FailLoad` doesn't reseed quests** (pre-existing): facts are already restored, so the next fact change
-  compares against the pre-load snapshot and can raise stale quest events — now also progress toasts. Call
-  `QuestEventsManager.ReseedState()` in `FailLoad` too.
+- ~~**`SaveSystem.FailLoad` doesn't reseed quests**~~ — resolved by spec-trade-save-reward-fixes (2026-12-22).
 - **Step rewards can pay during a region reload** (pre-existing): facts set by the region before `FinishLoad`'s reseed
   raise `StepCompleted` against the stale snapshot and `PlayerRewards` pays gold / items / stats (XP is overwritten by
   the player restore). Ignore fact changes in `QuestEventsManager` while loading, or gate `PlayerRewards`.
@@ -2577,9 +2572,8 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
   Already true past `maxStacks`; Split makes it one click away. Sum the item's stacks for the label.
 - **Drop shown for items with no `worldItemPrefab`** — the menu offers Drop whenever `CanPlayerPart`; `DropItem` /
   `DropEquipped` then only warn. Add the prefab check to the Drop rule (or give every item a world prefab).
-- **Trade screen stays open on player death** — `NPCTradeUI` closes on knockout and dialogue close but has no
-  `_onPlayerDied` listener (`ContainerUI` has one); an open context menu would keep `UiCancelGuard` pushed over the
-  death screen.
+- ~~**Trade screen stays open on player death**~~ — already fixed when dialogues became staged: `DialogueSystem.HandlePlayerDied`
+  closes the trade it opened, and nothing else opens one (checked by spec-trade-save-reward-fixes, 2026-12-22).
 - **Quick-bar submenu labels are a snapshot** — taken when the menu opens; rearranging the docked bar while the menu
   is open leaves stale "Slot N / holding" labels (the assignment itself is right).
 - **Context menu at 200 % text** — rows have a fixed 42 px height and the menu group has no `_growHeight`: check the
@@ -2655,7 +2649,7 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 ### From its review (2026-12-16)
 
 - **An NPC still looting after its grab resolved doesn't turn to the player** who talks to it (`EntityBrain.HandleLooting`).
-- **Saving and loading aren't refused while a trade window is open**: `SaveSystem` tests `IsInDialogue`, false during a trade.
+- ~~**Saving and loading aren't refused while a trade window is open**~~ — resolved by spec-trade-save-reward-fixes (2026-12-22).
 - **A hit right after a paid choice loses the answer** (the cook's barn tip): the choice fact is recorded before the answer is
   read and hides the topic. Escape did the same before; a hit can now do it too.
 
@@ -2676,10 +2670,7 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 ## From spec-unavailable-button-look (2026-12-17, its review)
 
-- **"Sell all trade goods" can move the selection to another item** (pre-existing, read in the code, not reproduced): the gold event
-  of each sale repaints the old row index (`NPCTradeUI.HandleGoldChanged` → `RepaintSelection`), so with two trade-good stacks before
-  the picked row the card jumps to a later item and the next Sell click sells that one. Capture `_selectedItem`, index and side before
-  the loop; `SellAllTradeGoodsTests` doesn't wire `_onGoldChanged`, so it can't see it.
+- ~~**"Sell all trade goods" can move the selection to another item**~~ — resolved by spec-trade-save-reward-fixes (2026-12-22).
 - **The Oilcloth Bundle (0g, not a quest item) still shows an enabled Sell** that does nothing: see *Free items can't be traded* above.
 
 ## From spec-npc-talking-heads-batch-1 (2026-12-17)

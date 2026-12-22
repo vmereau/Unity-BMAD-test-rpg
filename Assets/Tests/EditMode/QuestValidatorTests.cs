@@ -474,50 +474,6 @@ namespace Tests.EditMode
             Assert.IsFalse(Validate().Any(i => i.Rule == "V22"));
         }
 
-        [Test]
-        public void V23_DialogueRewardOnFactWithTwoSetters_IsWarning()
-        {
-            AddGuardSetter(CompletionFact);
-            var reward = Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
-            Assert.AreSame(reward, Single(Validate(), "V23", IssueSeverity.Warning).Context);
-        }
-
-        [Test]
-        public void V23_EverySetterTopicClosedByTheFact_IsFine()
-        {
-            AddGuardSetter(CompletionFact);
-            foreach (var memory in _npc.memories.Where(m => m.name != "Mem_Offer"))
-                memory.invalidationConditions = new Fact[] { CompletionFact };
-            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
-            Assert.IsFalse(Validate().Any(i => i.Rule == "V23"));
-        }
-
-        [Test]
-        public void V23_OneSetterTopicNotClosedByTheFact_IsWarning()
-        {
-            AddGuardSetter(CompletionFact);
-            _npc.memories.Single(m => m.name == "Mem_Reward").invalidationConditions = new Fact[] { CompletionFact };
-            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
-            Single(Validate(), "V23", IssueSeverity.Warning);
-        }
-
-        [Test]
-        public void V23_SecondSetterOnNoNpc_IsFine()
-        {
-            var orphan = Make<StartDialogueNode>();
-            orphan.dialogueFact = CompletionFact;
-            _sources.DialogueNodes = new DialogueNode[] { orphan };
-            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
-            Assert.IsFalse(Validate().Any(i => i.Rule == "V23"));
-        }
-
-        [Test]
-        public void V23_DialogueRewardOnFactWithOneSetter_IsFine()
-        {
-            Reward(RewardFactType.Dialogue, "_dialogueFact", CompletionFact);
-            Assert.IsFalse(Validate().Any(i => i.Rule == "V23"));
-        }
-
         private KilledFact GiveAKilledFact(NPCEntity npc, string name)
         {
             var killed = Make<KilledFact>(name).Init("guid-" + name);

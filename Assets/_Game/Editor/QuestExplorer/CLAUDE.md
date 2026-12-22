@@ -111,9 +111,9 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   a reward on the IsCompleted `QuestFact` pays every outcome the same (V20 Warning) and anything else gated on it opens
   for every outcome (V21 Info); an IsFailed `QuestFact` read while the quest has no failed parts is never true
   (V22 Warning). Both skip **closers** (memory invalidations, `Ownership._legalUntil`, `RestrictedArea._legalUntil`): closing on any ending is
-  normal, and a closer that never fires does no harm — `Ownership`'s tooltip recommends Completed + Failed there; a dialogue-fact reward whose fact has ≥2
-  setters pays again (V23 Warning, `PlayerRewards` has no once-only guard; skipped when every setter's memory lists the
-  fact in its invalidations, since the first to fire closes them all, e.g. CompanyPaper's early hand-in at the offer).
+  normal, and a closer that never fires does no harm — `Ownership`'s tooltip recommends Completed + Failed there.
+  V23 (a dialogue reward on a fact with two setters pays twice) was retired: `OnDialoguePlayed` is raised only when the
+  fact turns true, so it pays once however many nodes set it.
   **V24** (Warning, project rule: a quest fails when its giver dies): the **giver** (the one NPC whose dialogue sets
   the start `DialogueFact`) and the **hand-in NPC** (the one NPC whose dialogue sets every completed part) must each
   have their `KilledFact` as a failed part. No giver when the start is not a `DialogueFact` (WardensErrand:
@@ -122,7 +122,7 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   and nothing reports before the start (`QuestEventRules`).
   Per-outcome rewards go on the completed parts' facts (SealedPassage, WarehouseInventory).
 - **Notes** (`QuestSO.notes`, slot `QuestPartSlot.Note`, "Note #n"): enumerated last by `EnumerateParts`, so V2 / V3
-  ("never shows") / V8 (Warning) cover them and they are `QuestPart` readers. They are not outcomes (V23 skips them);
+  ("never shows") / V8 (Warning) cover them and they are `QuestPart` readers. They are not outcomes (no outcome rule reads them);
   `IsReadByQuestProgress` (any other slot) vs `IsReadByQuestNote` tell them apart. Window: *Notes* list after Failed.
 - **V26** (Warning, spec-pickpocket-consequence-notes + -npc-lacks-item-fact): a `PickpocketPockets` entry whose item
   the NPC needs — the `KeyItem` of a `Lockable` on a door with a `DoorNavLink` (NPCs path through any door whose key
@@ -132,7 +132,7 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   listed as `[Pickpocket]` setter of its matching `NpcLacksItemFact`s (`GetLacksFacts`). Inputs `IndexSources.Pockets`
   / `NpcDoorKeys` / `ItemPuts` come from **loaded scenes and prefabs only**. A prefab's component is skipped when a
   loaded scene instance of it exists, and reported once across a base prefab and its variants
-  (`PocketBinding.SourceKey` = original prefab source). Notes are skipped by V12 / V21 / V22 / V23 (they gate nothing).
+  (`PocketBinding.SourceKey` = original prefab source). Notes are skipped by V12 / V21 / V22 (they gate nothing).
   `QuestValidator.PocketNeed` gives the reason text.
 - **V27** (Warning): an `NpcLacksItemFact`, `ArenaRungReachedFact` or `BareHandedFact` (pull-only, no change event) in a start / step / completed / failed part
   (per quest), or read by a `FactRemovedObject` / `FactSeizure` / `FactStock` (audit, `ValidatePockets`; rewards can't key on it) — never fires. Allowed: notes, memory / choice
@@ -143,7 +143,7 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   "<step title>: k/n". Set one with `QuestEditActions.SetStepProgressLabel` or the step's *Progress label* field; the
   report prints it in the step header (`· progress "…"`). Known: HiddenStash's optional step (hint + taken).
 - A choice's `extraFacts` are indexed as `ChoiceOption` setters with the same owner / NPC / memory / label as its
-  `dialogueFact` (a slot repeating `dialogueFact` is not a second setter), so V3 / V23 count them like it.
+  `dialogueFact` (a slot repeating `dialogueFact` is not a second setter), so V3 counts them like it.
 - **Faction authoring** (spec-faction-3-authoring-surface): every `ChoiceOption.factionActs` entry (not on teaching choices)
   and `PlayerRewardSO` faction act is collected as a `FactionActBinding` (`index.FactionActs`) and listed as a setter of
   every faction fact (`FactionMemberFact` / `FactionRankFact` / `FactionStandingFact`) on its faction — tags `[Faction act]`

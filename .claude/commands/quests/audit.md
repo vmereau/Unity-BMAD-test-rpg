@@ -78,8 +78,8 @@ dialogue lines (the `Text_` / `Choice_` nodes of every involved memory), its jou
    Pattern (CompanyPaper, ManagersBottle, TitheBarnShortfall; CooksExperiment does the same with a second completed part): a choice at the offer, hidden while the goods are missing
    (`hideWhenMissing` + the same `requiredItem`, or `requiredMemory` on a gate memory for a fact), that sets the start
    fact plus the completion fact (`extraFacts`) and leads to a reply that acknowledges it. Add the completion fact to
-   the offer memory's invalidations, so both setters sit in topics the fact itself closes and the reward pays once
-   (V23 stays quiet). Also check the reverse: the item **lost** after accepting (seized by a catcher, sold) — the
+   the offer memory's invalidations, so both setters sit in topics the fact itself closes (a dialogue
+   reward pays only when its fact turns true, so two setters never pay twice). Also check the reverse: the item **lost** after accepting (seized by a catcher, sold) — the
    hand-in must still be reachable.
 8. **Stolen outcome.** For each key or item the quest relies on, is it in an NPC's pockets (*Pickpocket
    consequences* in `quest_report audit`)? If so, check its note reads well in the journal, and whether the quest

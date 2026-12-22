@@ -2,7 +2,7 @@
 title: 'Trade, save and reward fixes'
 type: 'bugfix'
 created: '2026-12-22'
-status: 'ready-for-dev'
+status: 'in-review'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/Core/Save/CLAUDE.md']
 ---
 
@@ -49,18 +49,20 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `NPCTradeUI.cs` -- capture the selection before the sale loop
-- [ ] `SaveSystem.cs` -- refuse while a trade is staged; reseed quests in both `FailLoad` branches, after the facts are restored
-- [ ] `WorldStateManager.cs` -- raise `OnDialoguePlayed` only on false → true
-- [ ] `SellAllTradeGoodsTests.cs` -- wire the gold channel, cover both selection rows
-- [ ] `WorldStateManager` tests -- the three dialogue-fact rows
-- [ ] `Core/Save/CLAUDE.md`, `Core/CLAUDE.md`, `deferred-work.md` -- rules, resolved entries struck out
+- [x] `NPCTradeUI.cs` -- capture the selection before the sale loop
+- [x] `SaveSystem.cs` -- refuse while a trade is staged; reseed quests in both `FailLoad` branches, after the facts are restored
+- [x] `WorldStateManager.cs` -- raise `OnDialoguePlayed` only on false → true
+- [x] `SellAllTradeGoodsTests.cs` -- wire the gold channel, cover both selection rows
+- [x] `WorldStateManager` tests -- the three dialogue-fact rows
+- [x] `Core/Save/CLAUDE.md`, `Core/CLAUDE.md`, `deferred-work.md` -- rules, resolved entries struck out
 
 **Acceptance Criteria:**
 - Given every dialogue-triggered reward in the project (29 found, each a one-time story beat), when its fact is first set, then it still pays.
 - Given an open trade window, when the player dies, then the window closes (existing behaviour, confirmed rather than changed).
 
 ## Spec Change Log
+
+- 2026-12-22, implementation: validator rule V23 (a dialogue reward on a fact with two setters pays twice) and the two inspector warnings on dialogue rewards describe the behaviour this spec removes, so they went with it.
 
 ## Design Notes
 

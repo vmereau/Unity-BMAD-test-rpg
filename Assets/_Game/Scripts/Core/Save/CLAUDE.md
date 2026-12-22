@@ -14,7 +14,7 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   `QuickSave` / `QuickLoad`), autosave (region transition, quest completion — deferred until `CanSave`).
   Load = facts → `SceneLoader.ReloadRegion` → objects (`RegionLoaded`, one frame after load so `PersistentID.Start`
   ran) → player → `QuestEventsManager.ReseedState`. Raises `OnLoadStarted` / `OnLoadFinished` (menus, death screen, quest banner / progress toasts,
-  loading overlay listen) and `OnSaveNotification` (toasts). `FinishLoad` / `FailLoad` always reset
+  loading overlay listen) and `OnSaveNotification` (toasts). `FinishLoad` / `FailLoad` always reseed the quests and reset
   `Time.timeScale = 1` and lock the cursor.
 - **New-game origin:** `HandleRegionLoaded(isStartup)` (not loading) resolves `GameSession.TakeOriginId()` through
   `_originCatalog` (`Data/Origins/OriginCatalog`, unknown / none → Wretch) and calls `PlayerSaveAdapter.ApplyOrigin`
@@ -27,7 +27,8 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   Loading stays allowed; the owner must unblock from `OnDisable` too. **Never for a fight**: fights go through the fight record.
 - `CanSave(out reason)` reasons are player-facing (F5 toast, Game Menu Save button subtitle). Refused while dead or knocked
   out ("Can't save while knocked out": a load would stand him up before the winner robs him). Loading is allowed
-  while dead but not in dialogue / trade / looting.
+  while dead but not in dialogue / trade / looting. A trade is read from `DialogueStage.IsStaged` (the dialogue it was
+  opened from is closed, its staging is not).
 - **Fight record** (spec-save-in-combat): saving is allowed in any fight or chase, the arena included. Optional
   `SaveData.fight` (`FightSaveData`; null in older saves) holds `fighters` (NPCs engaging / attacking the player: save key,
   position, rotation, health, fists, solo) and `arena` (`ArenaMatchSaveData`: fight asset name, phase). A record, not a

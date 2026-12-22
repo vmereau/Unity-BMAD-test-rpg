@@ -470,6 +470,10 @@ namespace Game.UI
             HideContextMenu();
             int carried = TradeGoodsSale.Units(_playerInventory.Items);
             if (carried == 0) return;
+            // Before the sales: each one raises the gold event, which repaints the picked row while the list shifts under it.
+            ItemSO selected = _selectedItem;
+            int selectedIndex = _selectedIndex;
+            TradeSide selectedSide = _selectedSide;
             int sold = 0, gold = 0;
             if (_npcGoldSystem != null)
             {
@@ -492,9 +496,6 @@ namespace Game.UI
             }
             string line = TradeGoodsSale.ResultLine(sold, carried, gold);
             _onTitledToast?.Raise(new TitledToast { title = TradeGoodsSale.TOAST_TITLE.ToUpperInvariant(), body = line });
-            ItemSO selected = _selectedItem;
-            int selectedIndex = _selectedIndex;
-            TradeSide selectedSide = _selectedSide;
             RefreshGrids();
             UpdateGoldDisplay();
             // Stacks before the picked row may be gone: follow the picked item, not its old index.

@@ -176,14 +176,15 @@ namespace Game.Core
             RecordSetTime(key, wasTrue, value);
             GameLog.Info(TAG, $"fact set: {key} = {value}");
             
-            RaiseFactEvent(fact, value);
+            RaiseFactEvent(fact, value, wasTrue);
         }
 
-        private void RaiseFactEvent(Fact fact, bool value)
+        // OnDialoguePlayed pays the dialogue rewards: only when the fact turns true, so a replayed line pays nothing again.
+        private void RaiseFactEvent(Fact fact, bool value, bool wasTrue)
         {
             switch (fact)
             {
-                case DialogueFact dialogueFact:
+                case DialogueFact dialogueFact when value && !wasTrue:
                     _onDialoguePlayed?.Raise(dialogueFact);
                     break;
             }
@@ -363,7 +364,7 @@ namespace Game.Core
                 _pendingElapsed.Remove(fact);
                 if (fact == null || !IsElapsed(fact)) continue;
                 GameLog.Info(TAG, $"delay ended: {fact.name}");
-                RaiseFactEvent(fact, true);
+                RaiseFactEvent(fact, true, false);
             }
             _dueElapsed.Clear();
         }
