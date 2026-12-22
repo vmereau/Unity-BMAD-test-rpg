@@ -245,7 +245,7 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void Ladders_HaveTheirRungsSpacing_AndRoomForAClimber()
+        public void Ladders_WearASkin_AndHaveRoomForAClimber()
         {
             var ladders = _instance.GetComponentsInChildren<Ladder>(true);
             Assert.AreEqual(2, ladders.Length);
@@ -255,7 +255,8 @@ namespace Tests.EditMode
                 Transform ladder = Piece(RANGE).Find(name + " (climb)");
                 Assert.IsNotNull(ladder, name);
                 float height = (float)entry["height"];
-                Assert.AreEqual(Mathf.Round(height / 0.245f), height / 0.245f, 0.001f, name + ": whole rungs, or hands and feet miss them");
+                Assert.IsNotNull(ladder.GetComponent<Ladder>().Skin, name + ": a skin puts the rungs where the climb clips look for them");
+                Assert.IsFalse(Piece(RANGE).Find((string)entry["mesh"]).gameObject.activeSelf, name + ": the model's own ladder is hidden");
                 Assert.AreEqual(_facts.Anchor("roomLoft")[2], ladder.localPosition.y + height, 0.011f, name + " ends on the loft's floor");
                 Vector3 behind = _instance.transform.InverseTransformPoint(ladder.TransformPoint(new Vector3(0f, 0f, -0.42f)));
                 AssertClear(behind + Vector3.up * ((height + BODY_HEIGHT) * 0.5f + 0.1f), new Vector3(0.24f, (height + BODY_HEIGHT) * 0.5f - 0.1f, 0.24f), name + ": the climber's shaft");

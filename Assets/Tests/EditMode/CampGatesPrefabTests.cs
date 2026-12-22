@@ -238,7 +238,7 @@ namespace Tests.EditMode
         }
 
         /// <summary>
-        /// Each arrival tower's ladder: wired, a whole number of rungs under its deck, floor to stand on at both ends, and
+        /// Each arrival tower's ladder: wired, dressed with a skin, floor to stand on at both ends, and
         /// nothing in the way of a climber, of the walk from the doorway to it, or of a stand on the deck.
         /// </summary>
         [Test]
@@ -254,8 +254,8 @@ namespace Tests.EditMode
                 Assert.IsNotNull(new SerializedObject(ladder).FindProperty("_onLadderRequested").objectReferenceValue, name);
                 Assert.AreEqual(LayerMask.NameToLayer("Interactable"), ladder.gameObject.layer, name);
                 Assert.IsNotNull(ladder.GetComponent<InteractionHighlight>(), name);
-                float rungs = (ladder.Height - 0.2f) / (ladder.Config.loopHeight * 0.5f);
-                Assert.AreEqual(Mathf.Round(rungs), rungs, 0.03f, name + ": the deck lies on a rung, or hands and feet miss them");
+                Assert.IsNotNull(ladder.Skin, name + ": a skin puts the rungs where the climb clips look for them");
+                Assert.IsFalse(ladder.transform.parent.Find("Ladder").gameObject.activeSelf, name + ": the model's own ladder is hidden");
 
                 Vector3 up = Vector3.up;
                 foreach (LadderEnd end in new[] { LadderEnd.Foot, LadderEnd.Top })

@@ -40,7 +40,8 @@ roofs; with the hearth, counter, shelves, desk, both ladders and all five lights
   room, loft. Doorways 2.1 × 1 m or more. The way behind the counter is 1.5 m wide at its north end: narrower, the
   NavMesh was cut and the Storekeeper could reach neither his post nor his bed.
 - **The second way in:** ladder from the passage to the loft, ladder from the loft down into the back room
-  (`Scripts/World/Ladders`). It passes neither the counter nor the shop.
+  (`Scripts/World/Ladders`). It passes neither the counter nor the shop. Both wear the `HutWood` skin; the model's own
+  ladder meshes are switched off.
 - **Kept clear:** the wood road, the Timberworks lane, the way past the forge at x −30, the passage.
 - **Lights.** The hearth is a `ClockHearth`: a fire from 6 to 21, while Edric works, banked to dim red embers at night. The
   passage and porch lanterns and the two candles are `ClockNightLight`. The candles' values are

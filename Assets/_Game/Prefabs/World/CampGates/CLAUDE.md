@@ -39,7 +39,8 @@ The six prefabs are **generated**: never edit them or their scene instances' mes
 - **Tower ground.** Step 0 must run again after any terrain run that loses the sculpt: the towers' floors are fitted to those
   levels (`pads` in the ground capture).
 - **Ladders.** The parts file's `ladders` list (name, foot position, yaw, height, half width) becomes a "Ladder (climb)" object in the
-  piece, wired to `LadderConfig` and `OnLadderRequested` (`Scripts/World/Ladders/CLAUDE.md`).
+  piece, wired to `LadderConfig` and `OnLadderRequested` and dressed with the `PalisadeLog` skin, whose rungs lie where the climb
+  clips put hands and feet; the model's own `Ladder` mesh is switched off (`Scripts/World/Ladders/CLAUDE.md`).
 - Budget: 27,642 triangles for the six (arrival 17,414, compound 2,592, fort 1,829, fields 2,059, quarry 1,392, wood
   2,356); the tests hold 35,000.
 
