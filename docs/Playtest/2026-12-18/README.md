@@ -4,7 +4,7 @@ Session of 2026-12-18 (23:54–23:59, StartingTown, after an arena fight with th
 
 | # | Type | System | Title | Status |
 |---|------|--------|-------|--------|
-| [1](001-shadow-atlas-console-spam.md) | improvement | scenes | Cut the console spam about reduced light shadow resolution | open |
+| [1](001-shadow-atlas-console-spam.md) | improvement | scenes | Cut the console spam about reduced light shadow resolution | done |
 | [2](002-silas-daytime-spot-by-campfire.md) | improvement | npc | Silas stands behind the sign by day; he should idle by the campfire | done |
 | [3](003-jean-teach-text-too-specific.md) | improvement | dialogue | Jean's training line spells out the skills' effects; make it generic | done |
 | [4](004-npcs-heal-after-combat.md) | suggestion | ai | NPCs should eat food or drink a potion to heal once out of combat | done |

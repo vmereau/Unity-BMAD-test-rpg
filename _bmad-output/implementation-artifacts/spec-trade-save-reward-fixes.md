@@ -2,7 +2,7 @@
 title: 'Trade, save and reward fixes'
 type: 'bugfix'
 created: '2026-12-22'
-status: 'in-review'
+status: 'done'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/Core/Save/CLAUDE.md']
 ---
 
@@ -77,3 +77,7 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 
 **Manual checks:**
 - In Play: sell all with an onion picked; F5 and F9 with a trade open.
+
+**Results (2026-12-22):**
+- EditMode tests pass, including both sell-all selections and the three dialogue-fact rows.
+- Not played: selling all with the mouse, F5 / F9 with a trade open (it would have overwritten the quicksave).

@@ -4,7 +4,7 @@ session: 2026-12-18
 recorded: 2026-12-18T23:54:16
 type: improvement
 system: scenes
-status: open
+status: done
 title: Cut the console spam about reduced light shadow resolution
 ---
 
@@ -33,3 +33,5 @@ aimed at · no dialogue · menu closed · quests: The Warden's Errand (0/2), Bre
 **Where to look:** the additional-lights shadow atlas and shadow resolution tiers on `Assets/Settings/PC_RPAsset`, and the
 shadow-casting point lights in StartingTown (fire baskets, lanterns, kit lights: `Scripts/Rendering/CLAUDE.md`,
 `Art/Environment/Camp/CLAUDE.md` → kit lights).
+
+**Resolved:** fixed by `708af653`. Checked in Play on 2026-12-22 at 22:30, turning round at the same spot by the crowd's fire: no shadow warning.

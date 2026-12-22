@@ -2,7 +2,7 @@
 title: 'Playtest leftovers: five small fixes'
 type: 'bugfix'
 created: '2026-12-22'
-status: 'in-review'
+status: 'done'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/UI/Screens/CLAUDE.md']
 ---
 
@@ -75,3 +75,7 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 
 **Manual checks:**
 - In Play: Stats tab, Blacksmith topics, sleep picker.
+
+**Results (2026-12-22):**
+- EditMode tests pass. In Play: Stats tab (Slash, Blunt and Pierce always listed under Defense) and sleep picker (opens on the next full hour) seen.
+- Not looked at in Play: the Blacksmith's topics.

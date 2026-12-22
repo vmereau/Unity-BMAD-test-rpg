@@ -2,7 +2,7 @@
 title: 'Ebb and Gorm spar in the pit when no fight is on'
 type: 'feature'
 created: '2026-12-22'
-status: 'in-review'
+status: 'done'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/World/Arena/CLAUDE.md', '{project-root}/Assets/_Game/Scripts/AI/COMBAT.md']
 ---
 
@@ -84,3 +84,8 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 
 **Manual checks:**
 - In Play at 19:00: walk-in, two bouts, a sign-up mid-bout for each rung, a punch from the player, 23:00. **How it looks and how long bouts and rests last is the user's call: needs a playtest.**
+
+**Results (2026-12-22):**
+- In Play from 19:12, player outside the ring: both men walk in (39 s, Ebb came round by the gate), bouts of about 18 s with 10 to 30 s between them, health
+  never moves (100 / 150), and they walk back to their marks. Player steps into the ring: the bout ends at once. A time skip lets them go.
+- Not played: a sign-up mid-bout, a punch from the player, closing time. The look and the rhythm are the user's call.

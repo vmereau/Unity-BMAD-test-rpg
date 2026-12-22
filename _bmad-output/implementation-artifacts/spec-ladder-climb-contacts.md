@@ -2,7 +2,7 @@
 title: 'Hands and feet land on the rungs when climbing'
 type: 'bugfix'
 created: '2026-12-22'
-status: 'ready-for-dev'
+status: 'done'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/World/Ladders/CLAUDE.md', '{project-root}/Assets/_Game/Art/Characters/Humanoids/Controllers/CLAUDE.md']
 ---
 
@@ -46,12 +46,12 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `Tools/Blender/climb_contacts_measure.cs` -- palm, sole and rung per phase, for the loop and the step-off
-- [ ] `LadderRules.LoopPhase`, `LadderClimb` -- phase counted from the top; tests
-- [ ] `ClimbClipBuilder.cs` -- drift removed, loop closed, contacts pinned (two-bone solve, written back as humanoid muscles), step-off started from the loop's top pose
-- [ ] Hand pose -- a grip that closes round a 4 cm rung, if the fist does not
-- [ ] `LadderClipTests.cs` -- the matrix, sampled on the rig
-- [ ] `Scripts/World/Ladders/CLAUDE.md`, `Controllers/CLAUDE.md`
+- [x] `ClimbClipBuilder.Measure` (instead of a separate script) -- distance and slide of every hold, for the loop and the step-off
+- [x] `LadderRules.LoopPhase`, `LadderClimb` -- phase counted from the top; tests
+- [x] `ClimbClipBuilder.cs` -- drift removed, loop closed, contacts pinned (two-bone solve, written back as humanoid muscles), step-off started from the loop's top pose
+- [x] Hand pose -- the fist closes round the rung (close-ups in Play): nothing to add
+- [x] `LadderClipTests.cs` -- the matrix, sampled on the rig
+- [x] `Scripts/World/Ladders/CLAUDE.md`, `Controllers/CLAUDE.md`
 
 **Acceptance Criteria:**
 - Given the player or an NPC on any of the five ladders, when it climbs up, hangs and climbs down, then no hand or foot floats, sinks or slides visibly.
@@ -73,3 +73,15 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 
 **Manual checks:**
 - Side and back captures over one loop and the step-off; in Play, the player and an NPC up and down.
+
+**Results (2026-12-22):**
+| | before | after | limit |
+|---|---|---|---|
+| Planted hand or foot, distance to its rung | feet 5 to 6 cm under | 1.7 cm | 2 cm |
+| Slide while planted | hands 5 to 7 cm | 0.8 cm | 2 cm |
+| Loop seam | not measured | 0.01 cm | 0.5 cm |
+| Jump from the loop to the step onto the deck | another pose at each height | 0 | 2 cm |
+
+- In Play, player and guard on a forge ladder, up and down: each grip sits the same 3.0 to 3.1 cm (knuckles) from its rung's centre and moves less than
+  0.5 cm while held.
+- An Animator no camera sees keeps its pose: point a camera at an NPC before measuring its limbs in Play.

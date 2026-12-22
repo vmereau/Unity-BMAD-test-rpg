@@ -2,7 +2,7 @@
 title: 'Generic ladders with interchangeable skins'
 type: 'feature'
 created: '2026-12-22'
-status: 'in-progress'
+status: 'done'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Scripts/World/Ladders/CLAUDE.md', '{project-root}/Assets/_Game/Prefabs/World/CampGates/CLAUDE.md']
 ---
 
@@ -51,15 +51,18 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 - [x] `Editor/World/LadderVisualBuilder.cs` -- mesh from height + skin, saved once per pair; swap from the Inspector and by menu
 - [x] `CampGatesBuilder.BuildLadder` -- with a skin, hide the model's own ladder and wear the skin; highlight follows
 - [x] `Data/World/Ladders/` -- three skins: palisade log, dark hut wood, iron
-- [ ] `Prefabs/World/Ladders/Ladder.prefab` -- a ladder to drop in a scene
-- [ ] Rebuild the gates, forge and garrison prefabs
-- [ ] `Scripts/World/Ladders/CLAUDE.md` and the three prefab docs
+- [x] `Prefabs/World/Ladders/Ladder.prefab` -- a ladder to drop in a scene
+- [x] Rebuild the arrival gate and the forge (the other gates have no ladder). Garrison and tavern: not rebuilt, see the change log
+- [x] `Scripts/World/Ladders/CLAUDE.md`, the gate and forge prefab docs
 
 **Acceptance Criteria:**
 - Given the five climbable ladders, when their prefabs are rebuilt, then all use the same rung rule and look like the camp's other woodwork.
 - Given a new site, when a ladder is needed, then it takes the prefab, a height and a skin: no Blender, no code.
 
 ## Spec Change Log
+
+- 2026-12-22: the garrison tower and the tavern cellar ladders keep their model's mesh: another session has that site open and uncommitted. Their
+  next rebuild passes a skin to `BuildLadder`; the garrison tower's height may then change which rungs show.
 
 ## Design Notes
 
@@ -74,3 +77,7 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 
 **Manual checks:**
 - Captures of each skin; in Play, climb a tower ladder and a forge ladder up and down.
+
+**Results (2026-12-22):**
+- EditMode tests pass. Captures of the three skins and of both rebuilt ladders looked right.
+- In Play: the player up and down a forge ladder, a guard up and down the north tower and a forge ladder.

@@ -3035,3 +3035,13 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **`RampGate/FieldsGate/Pieces/Hurdle`** came back with this Sites run and was removed again by hand: it still needs a saved hand edit.
 - **The lake shore's 120 paint cells** (x 70..120, z 10..20) turned to rock again and were put back from the snapshot again. Every
   terrain run will do it until the rule or the saved paint is settled.
+
+## From the ladder, face and sparring batch (2026-12-22)
+
+- **Worker clothes, shirt chips at the fingers:** a few shirt triangles of `CompanyWorker_baked.asset` are weighted to the finger bones, so closing
+  the hand (climbing, a fist) leaves small white pieces beside it. Seen on the player in Play, close up. Fix in the outfit's bake: weight
+  the sleeve's end to the hand or drop the loose pieces. The Company armor has none.
+- **Garrison and tavern ladders without a skin:** pass a `LadderSkinSO` to `CampGatesBuilder.BuildLadder` when those prefabs are next rebuilt.
+- **Two quarry workers without a bed:** `CampWorker_Quarry4` / `_Quarry5` stand through their sleep block ("no bed with an NPC approach +
+  sleep anchor", console at 22:30).
+- **Pack campfire with a missing script:** `SM_FireCamp_01b` (HouseForge, `Outskirts`) logs "referenced script is missing" for `Point Light (9)` at every load.

@@ -135,7 +135,8 @@ Symmetric on both sides: bridge + driver.
   lapses after one frame, ignored with a weapon in hand or Base down).
 - **Climbing (spec-climbable-ladders-arrival-towers).** `PlayClimb(LadderPose)` every frame of a climb (which of the two clips, both clip times: `LadderRules`), then `StopClimb`:
   `cut` true when a reaction's trigger follows, the same AnyState-vs-code-CrossFade rule as `CutTurn`. Monsters: base no-op.
-  States: `Controllers/CLAUDE.md` → Climb states.
+  States: `Controllers/CLAUDE.md` → Climb states. Measuring a pose in Play: an Animator no camera sees keeps its last pose, point
+  one at the NPC first.
 - **Hand poses: one driver for the Player and NPCs** (spec-hand-pose-layer). `HandPoseDriver` (on `Player` and `NPC_base
   Variant`, beside the bridge and `EquipmentVisuals`) runs the pure `HandPoseRule` every frame and writes the result with
   `HumanoidAnimationBridge.SetHandPoses` (ints, written on change). Inputs: weapon in hand = `EquipmentVisuals.IsDrawn &&

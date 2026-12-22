@@ -2,7 +2,7 @@
 title: 'Carried quest items: a live fact, and stolen ones go back where they came from'
 type: 'feature'
 created: '2026-12-22'
-status: 'in-review'
+status: 'done'
 context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Assets/_Game/Data/Facts/CLAUDE.md', '{project-root}/Assets/_Game/Scripts/World/INTERACTION.md']
 ---
 
@@ -84,3 +84,6 @@ context: ['{project-root}/_bmad-output/project-context.md', '{project-root}/Asse
 
 **Manual checks:**
 - In Play: steal the tally, get caught, check the stash and the journal; take the slips after accepting the job.
+
+**Results (2026-12-22):**
+- EditMode tests pass. Not played: stealing the tally and getting caught.
