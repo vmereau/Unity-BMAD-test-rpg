@@ -1,0 +1,52 @@
+{
+    "name": "Gorm",
+    "preview_tone": "#A8704E",
+    "note": "Gorm (quarryman, arena), late 30s: long heavy lower face, very wide jaw and square chin, thick round-tipped nose, thin wide mouth, small light blue eyes under pale brows, sandy hair cropped flat, full sandy beard clipped short, pitted stone-chip scars -- portrait face (spec-npc-portrait-faces): face shape + detail from refs/, paint = scalp / side hair only",
+    "deforms": [],
+    "paint": [
+        {
+            "op": "tint",
+            "color": [
+                0.43,
+                0.32,
+                0.215
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.38,
+                0.28,
+                0.19
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.045,
+                    1.68
+                ],
+                "radius": [
+                    0.03,
+                    0.045,
+                    0.08
+                ],
+                "inner": 0.35
+            },
+            "note": "sideburn running down into the beard, behind the side projection"
+        }
+    ],
+    "portrait": {
+        "landmarks": "Tools/Blender/configs/heads/refs/gorm_landmarks.json"
+    }
+}

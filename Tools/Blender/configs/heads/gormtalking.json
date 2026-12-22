@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "GormTalking",
+    "note": "Speech-ready Gorm (Tone_Weathered): MakeHuman head fitted to the shipped portrait head itself (no Meshy source). Iris from refs/gorm_front.png (light blue, kept greyer than read: a bluer value renders bright blue)",
+    "base_config": "Tools/Blender/configs/heads/gorm.json",
+    "paint": {
+        "iris": [
+            0.29,
+            0.33,
+            0.36
+        ],
+        "iris_inner": [
+            0.35,
+            0.375,
+            0.385
+        ]
+    }
+}

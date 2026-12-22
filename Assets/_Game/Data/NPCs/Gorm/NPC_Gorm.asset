@@ -67,7 +67,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bef4cce0b3206884b8fe10c65a9afe0c, type: 2}
   _killedFact: {fileID: 11400000, guid: 36271264b0cb7b74f85ebd620e9e46ca, type: 2}
   _metFact: {fileID: 11400000, guid: 06890097902f70341a8c0e084786c1aa, type: 2}
-  _head: {fileID: 11400000, guid: dd14b3368197b1547bc9a106b877e960, type: 2}
+  _head: {fileID: 11400000, guid: db348c9904462e94ebc8df918300b870, type: 2}
   _skinTone: {fileID: 11400000, guid: 4fea1e9d165162544b080b2656d6a09c, type: 2}
   _voice: {fileID: 11400000, guid: e329685ca8e73734f80efdb7de2845ad, type: 2}
   _voiceIsTemporary: 1
@@ -75,6 +75,7 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _recoveryConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
   _startingEquipment: []

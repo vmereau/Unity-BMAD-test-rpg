@@ -17,12 +17,13 @@ texel of that luminance exactly onto the tone colour. Coordinates: game metres, 
 """
 import json
 import runpy
+import os
 from pathlib import Path
 
 import bpy
 import numpy as np
 
-PROJECT = Path(r"D:/github/perso/Unity-BMAD-test-rpg")
+PROJECT = Path(os.environ.get("RPG_PROJECT", r"D:/github/perso/Unity-BMAD-test-rpg"))
 HV = runpy.run_path(str(PROJECT / "Tools/Blender/make_head_variant.py"))  # _load, _coverage, _dilate, _smooth,
 #   _base_head_skin, _blur, _save_mask (shared with the per-head masks)
 

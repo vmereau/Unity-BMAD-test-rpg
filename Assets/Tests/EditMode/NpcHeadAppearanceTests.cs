@@ -36,9 +36,9 @@ public class NpcHeadAppearanceTests
         // spec-arena-fights-4-one-fight: the arena's first fighter and organiser; own portrait heads since the camp roster.
         ("Ebb/NPC_Ebb", "EbbTalking"), ("Silas/NPC_Silas", "SilasTalking"),
         // spec-arena-fights-5-trainer: the Arena Fighter, rung 3 and trainer.
-        ("Jean/NPC_Jean", "BlacksmithTalking"),
+        ("Jean/NPC_Jean", "JeanTalking"),
         // spec-arena-fights-6-full-ladder: rung 2 and the champion.
-        ("Gorm/NPC_Gorm", "BrannTalking"), ("Cassius/NPC_Cassius", "WardenTalking"),
+        ("Gorm/NPC_Gorm", "GormTalking"), ("Cassius/NPC_Cassius", "CassiusTalking"),
         // spec-arena-fights-7-crowd: the nameless camp workers who watch the fights.
         ("CampWorker/NPC_CampWorker_Quarry", "CookTalking"), ("CampWorker/NPC_CampWorker_Timber", "TobTalking"),
         ("CampWorker/NPC_CampWorker_Field", "TamTalking"),

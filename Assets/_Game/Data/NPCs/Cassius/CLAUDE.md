@@ -62,5 +62,5 @@ other fighter is measured against, and he wants the whole camp to know it. He is
 | Scene | StartingTown `NPCs/Gang/Cassius`; Stand spots under `NpcRoutineSpots` (`Scripts/AI/NPC/CLAUDE.md` → routine cast) |
 | Arena | Last rung: `Data/Arena/ArenaFight_Cassius`, quest `ArenaCassius`; his death ends the chain (spec-arena-fights-6-full-ladder) |
 | Champion | `Dialogues/Champion/` (`Mem_Cassius_Champion`): one-shot line after his loss (sore, still mocking, never afraid), unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius`, gone once heard (`DialogueFact_Cassius_Champion`; spec-arena-fights-8-champion-lines, user 2026-12-19) |
-| Head | Borrows `HeadAppearance_WardenTalking` (the Warden wears it at the fort) until a face of his own; skin Olive |
+| Head | `HeadAppearance_CassiusTalking`, his own (sharp cheekbones, black crop, thin jawline beard, amber eyes; portraits in `Tools/Blender/configs/heads/refs/`); skin Olive |
 | Voice | Pool voice `Voice_Male2_Sawyer`, temporary (Ebb uses it too) |

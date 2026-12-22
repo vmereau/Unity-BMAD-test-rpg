@@ -261,7 +261,7 @@ public class NpcSkinToneTests
             Assert.AreEqual(baseRef, head.GetFloat("_SkinRefLuminance"), 1e-6f, $"{head.name}: base ref luminance (same tone transform at the neck)");
             Assert.AreEqual(0f, head.GetFloat("_SkinToneStrength"), 1e-6f, $"{head.name}: untoned by default");
         }
-        Assert.AreEqual(48, heads, "shipped head materials (14 painted / portrait + 4 Meshy: spec-npc-meshy-heads + 14 talking: spec-npc-talking-heads-batch-1, -2 + 8 portrait / painted and their 8 talking: spec-camp-worker-roster)");
+        Assert.AreEqual(54, heads, "shipped head materials (14 painted / portrait + 4 Meshy: spec-npc-meshy-heads + 14 talking: spec-npc-talking-heads-batch-1, -2 + 8 portrait / painted and their 8 talking: spec-camp-worker-roster + Jean, Gorm and Cassius, portrait and talking)");
     }
 
     [Test]

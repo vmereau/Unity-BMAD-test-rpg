@@ -1,0 +1,52 @@
+{
+    "name": "Cassius",
+    "preview_tone": "#B08A66",
+    "note": "Cassius (pit champion), early 30s: sharp angular face, high cheekbones over hollow cheeks, narrow pointed chin, narrow straight high-bridged nose, amber almond eyes under thick black brows, short neat black hair with a crisp straight hairline, thin trimmed jawline beard, small scar on the chin -- portrait face (spec-npc-portrait-faces): face shape + detail from refs/, paint = scalp / side hair only",
+    "deforms": [],
+    "paint": [
+        {
+            "op": "tint",
+            "color": [
+                0.05,
+                0.05,
+                0.05
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.06,
+                0.055,
+                0.05
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.045,
+                    1.68
+                ],
+                "radius": [
+                    0.03,
+                    0.045,
+                    0.08
+                ],
+                "inner": 0.35
+            },
+            "note": "sideburn running down into the beard, behind the side projection"
+        }
+    ],
+    "portrait": {
+        "landmarks": "Tools/Blender/configs/heads/refs/cassius_landmarks.json"
+    }
+}

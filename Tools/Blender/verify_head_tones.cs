@@ -7,7 +7,8 @@
 var PLAN = new (string head, string tone, bool armored)[] {
     ("TamTalking", "Tone_Fair", false), ("BrannTalking", "Tone_Olive", false), ("StorekeeperTalking", "Tone_Deep", false),
     ("HarlTalking", "Tone_Weathered", true), ("DockGuardTalking", "Tone_Fair", true), ("GuardLeftTalking", "Tone_Fair", true),
-    ("GuardRightTalking", "Tone_Olive", true), ("WarehouseGuardTalking", "Tone_Deep", true), ("BanditTalking", "Tone_Weathered", false) };
+    ("GuardRightTalking", "Tone_Olive", true), ("WarehouseGuardTalking", "Tone_Deep", true), ("BanditTalking", "Tone_Weathered", false),
+    ("JeanTalking", "Tone_Weathered", false), ("GormTalking", "Tone_Weathered", false), ("CassiusTalking", "Tone_Olive", false) };
 var model = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Characters/Humanoid_BaseHero.prefab");
 string folder = "Temp/HeadTones"; System.IO.Directory.CreateDirectory(folder);
 var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();

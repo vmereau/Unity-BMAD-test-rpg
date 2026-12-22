@@ -1,0 +1,52 @@
+{
+    "name": "Jean",
+    "preview_tone": "#A8704E",
+    "note": "Jean (arena fighter, trainer), early 40s: broad heavy face, thick low brow ridge, small deep-set brown eyes, wide flattened nose, short boxed dark beard streaked with grey at the chin, dark hair buzzed very short and grey at the temples, pale scar over his left brow -- portrait face (spec-npc-portrait-faces): face shape + detail from refs/, paint = scalp / side hair only",
+    "deforms": [],
+    "paint": [
+        {
+            "op": "tint",
+            "color": [
+                0.17,
+                0.135,
+                0.108
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.2,
+                0.175,
+                0.15
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.045,
+                    1.68
+                ],
+                "radius": [
+                    0.03,
+                    0.045,
+                    0.08
+                ],
+                "inner": 0.35
+            },
+            "note": "sideburn running down into the beard, behind the side projection"
+        }
+    ],
+    "portrait": {
+        "landmarks": "Tools/Blender/configs/heads/refs/jean_landmarks.json"
+    }
+}

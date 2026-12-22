@@ -29,6 +29,7 @@ Steps:
 import importlib.util
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -39,7 +40,7 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
-PROJECT = Path(r"D:/github/perso/Unity-BMAD-test-rpg")
+PROJECT = Path(os.environ.get("RPG_PROJECT", r"D:/github/perso/Unity-BMAD-test-rpg"))  # RPG_PROJECT = another worktree
 _spec = importlib.util.spec_from_file_location("make_head_variant", PROJECT / "Tools/Blender/make_head_variant.py")
 hv = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(hv)

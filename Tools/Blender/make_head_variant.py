@@ -44,7 +44,7 @@ import numpy as np
 from mathutils import Vector
 from mathutils.kdtree import KDTree
 
-PROJECT = Path(r"D:/github/perso/Unity-BMAD-test-rpg")
+PROJECT = Path(os.environ.get("RPG_PROJECT", r"D:/github/perso/Unity-BMAD-test-rpg"))  # RPG_PROJECT = another worktree
 BASE_DIR = PROJECT / "Assets/_Game/Art/Characters/Humanoids/models/test base hero"
 SPLIT_FBX = BASE_DIR / "base hero split.fbx"
 BASE_TEX = BASE_DIR / "Meshy_AI_Neutral_Figure_T_Pose_1009121619_texture.png"

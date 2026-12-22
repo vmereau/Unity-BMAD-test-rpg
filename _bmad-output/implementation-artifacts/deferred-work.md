@@ -2915,10 +2915,8 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## From the camp NPC population goal (2026-12-20)
 
-- **Own faces for Jean, Gorm and Cassius** (arena NPCs, still borrowing Blacksmith / Brann / Warden heads). Deferred
-  by the user: AI Studio's free image model gave ~4 images a day and Meshy credits are short. Prompts ready in
-  `Tools/Blender/configs/heads/refs/PENDING_FACE_PROMPTS.md` (6 images); then `/characters:portrait-face`, and
-  update `NpcHeadAppearanceTests` / `NpcSkinToneTests` and the three NPC folder docs.
+- ~~**Own faces for Jean, Gorm and Cassius**~~ — done 2026-12-22: portraits from Tripo Studio, `JeanTalking`, `GormTalking`,
+  `CassiusTalking`.
 
 ## From spec-area-1-gang-corner (2026-12-20)
 
