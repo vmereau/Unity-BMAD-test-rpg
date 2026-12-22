@@ -41,10 +41,22 @@ namespace Tests.EditMode
         [Test]
         public void LoopPhase_FollowsTheHeight_BothWays()
         {
-            Assert.AreEqual(0f, LadderRules.LoopPhase(0f, 0.5f), 1e-4f);
-            Assert.AreEqual(0.5f, LadderRules.LoopPhase(0.75f, 0.5f), 1e-4f);
-            Assert.AreEqual(LadderRules.LoopPhase(0.1f, 0.5f), LadderRules.LoopPhase(2.1f, 0.5f), 1e-4f);
-            Assert.AreEqual(0f, LadderRules.LoopPhase(1f, 0f), "no loop height = held, not a division by zero");
+            Assert.AreEqual(0f, LadderRules.LoopPhase(3.3f, 3.3f, 0.5f), 1e-4f, "at its start where the step-off starts, whatever the ladder");
+            Assert.AreEqual(0.5f, LadderRules.LoopPhase(2.55f, 3.3f, 0.5f), 1e-4f);
+            Assert.AreEqual(LadderRules.LoopPhase(0.1f, 3.3f, 0.5f), LadderRules.LoopPhase(2.1f, 3.3f, 0.5f), 1e-4f);
+            Assert.AreEqual(0f, LadderRules.LoopPhase(1f, 3.3f, 0f), "no loop height = held, not a division by zero");
+        }
+
+        [Test]
+        public void TopClip_FollowsTheLastMetres_ThenTheStep()
+        {
+            const float top = 5f, approach = 1.5f, share = 0.6f;
+            Assert.AreEqual(0f, LadderRules.TopClipTime(2f, top, 0f, approach, share), 1e-4f);
+            Assert.AreEqual(0f, LadderRules.TopClipTime(3.5f, top, 0f, approach, share), 1e-4f);
+            Assert.AreEqual(0.3f, LadderRules.TopClipTime(4.25f, top, 0f, approach, share), 1e-4f);
+            Assert.AreEqual(0.6f, LadderRules.TopClipTime(top, top, 0f, approach, share), 1e-4f);
+            Assert.AreEqual(0.6f, LadderRules.TopClipTime(top, top, 0.0001f, approach, share), 1e-3f, "no jump where the step takes over");
+            Assert.AreEqual(1f, LadderRules.TopClipTime(top, top, 1f, approach, share), 1e-4f);
         }
 
         [Test]

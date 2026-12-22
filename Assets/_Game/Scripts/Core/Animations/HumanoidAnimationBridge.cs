@@ -305,8 +305,9 @@ namespace Game.Animations
             if (!IsAnimatorLive || !_animator.HasState(0, ClimbLadderStateHash) || !_animator.HasState(0, ClimbTopStateHash)) return false;
             _isClimbing = true;
             _animator.SetBool(IsClimbingHash, true); // every frame: a controller swap resets it
-            _animator.SetFloat(pose.OnTopStep ? ClimbTopHash : ClimbPhaseHash, pose.Time);
-            int state = pose.OnTopStep ? ClimbTopStateHash : ClimbLadderStateHash;
+            _animator.SetFloat(ClimbPhaseHash, pose.LoopTime);
+            _animator.SetFloat(ClimbTopHash, pose.TopTime);
+            int state = pose.OnTopClip ? ClimbTopStateHash : ClimbLadderStateHash;
             if (BaseDestinationHash != state) _animator.CrossFadeInFixedTime(state, pose.Blend, 0, 0f);
             return true;
         }

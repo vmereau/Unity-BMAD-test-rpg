@@ -6,15 +6,16 @@ namespace Game.World
     /// <summary>What a climber's animator shows this frame.</summary>
     public readonly struct LadderPose
     {
-        /// <summary>True: the step-off clip at <see cref="Time"/>. False: the climb loop at <see cref="Time"/>.</summary>
-        public readonly bool OnTopStep;
-        /// <summary>Normalized clip time.</summary>
-        public readonly float Time;
+        /// <summary>True: the step-off clip (last loops and step). False: the climb loop.</summary>
+        public readonly bool OnTopClip;
+        /// <summary>Normalized times of both clips: while one blends into the other, both have to follow the climber.</summary>
+        public readonly float LoopTime, TopTime;
         public readonly float Blend;
-        public LadderPose(bool onTopStep, float time, float blend)
+        public LadderPose(bool onTopClip, float loopTime, float topTime, float blend)
         {
-            OnTopStep = onTopStep;
-            Time = time;
+            OnTopClip = onTopClip;
+            LoopTime = loopTime;
+            TopTime = topTime;
             Blend = blend;
         }
     }
@@ -73,9 +74,16 @@ namespace Game.World
         /// <summary>The player hanging still on the rungs.</summary>
         public bool IsParked { get; private set; }
 
-        public LadderPose Pose => _stage == Stage.TopStep || (_stage == Stage.GettingOn && _fromTop)
-            ? new LadderPose(true, _topStep, _config.clipBlend)
-            : new LadderPose(false, LadderRules.LoopPhase(Height, _config.loopHeight), _config.clipBlend);
+        public LadderPose Pose
+        {
+            get
+            {
+                float top = Ladder != null ? Ladder.TopHeight : Height;
+                return new LadderPose(_topStep > 0f || _stage == Stage.TopStep || Height > top - _config.approachHeight,
+                    LadderRules.LoopPhase(Height, top, _config.loopHeight),
+                    LadderRules.TopClipTime(Height, top, _topStep, _config.approachHeight, _config.approachShare), _config.clipBlend);
+            }
+        }
 
         public LadderClimb(Ladder ladder, Transform body, bool isPlayer, LadderEnd from)
         {

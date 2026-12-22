@@ -63,5 +63,9 @@ namespace Game.World
         [Min(0f)] public float topStepRise = 0.66f;
         [Tooltip("Distance (m) the step-off clip travels forward.")]
         [Min(0f)] public float topStepForward = 1.25f;
+        [Tooltip("The step-off clip starts this far (m) below the place the step starts: the last loops, hands moving to the stringers.")]
+        [Min(0f)] public float approachHeight = 1.47f;
+        [Tooltip("Share of the step-off clip those last loops take.")]
+        [Range(0f, 1f)] public float approachShare = 0.5798f;
     }
 }

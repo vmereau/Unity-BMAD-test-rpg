@@ -31,10 +31,10 @@ namespace Game.World
             public float Depth => shape == LadderBarShape.Round ? thickness : depth;
         }
 
-        [Tooltip("From the middle of the ladder to the middle of a stringer (m). The hands need 0.25.")]
-        [Range(0.25f, 0.45f)] [SerializeField] private float _halfWidth = 0.3f;
-        [Tooltip("Stringers above the deck (m), to hold on to while stepping off.")]
-        [Range(0f, 1.5f)] [SerializeField] private float _aboveDeck = 1.05f;
+        [Tooltip("From the middle of the ladder to the middle of a stringer (m). The climb clips hold the stringers at 0.3.")]
+        [Range(0.28f, 0.32f)] [SerializeField] private float _halfWidth = 0.3f;
+        [Tooltip("Stringers above the deck (m), to hold on to while stepping off: the climb clips hold them up to 1 m.")]
+        [Range(1.02f, 1.5f)] [SerializeField] private float _aboveDeck = 1.05f;
         [Tooltip("Rung ends past the middle of the stringers (m).")]
         [Range(0f, 0.2f)] [SerializeField] private float _rungOverhang = 0.06f;
         [Tooltip("How crooked it is (m): stringers wander and rung ends vary by this much. Never the rungs' height.")]

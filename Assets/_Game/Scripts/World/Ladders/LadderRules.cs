@@ -44,9 +44,21 @@ namespace Game.World
         /// <summary>Height of a rung above the ladder's foot; 0 is the highest.</summary>
         public static float RungHeight(float deckHeight, int fromTop) => deckHeight - RUNG_SPACING * (fromTop + 1);
 
-        /// <summary>Normalized time of the climb loop at a height: the rungs are met whichever way the climber moves.</summary>
-        public static float LoopPhase(float height, float loopHeight) =>
-            loopHeight > 0f ? Mathf.Repeat(height / loopHeight, 1f) : 0f;
+        /// <summary>
+        /// Normalized time of the climb loop at a height: the rungs are met whichever way the climber moves. Counted from
+        /// <paramref name="topHeight"/>, where the step-off starts and the loop has to be at its start, as the rungs are.
+        /// </summary>
+        public static float LoopPhase(float height, float topHeight, float loopHeight) =>
+            loopHeight > 0f ? Mathf.Repeat((height - topHeight) / loopHeight, 1f) : 0f;
+
+        /// <summary>
+        /// Normalized time of the step-off clip: its first <paramref name="approachShare"/> follows the height over the last
+        /// <paramref name="approachHeight"/> metres, the rest the step itself.
+        /// </summary>
+        public static float TopClipTime(float height, float topHeight, float topStep, float approachHeight, float approachShare) =>
+            topStep > 0f ? Mathf.Lerp(approachShare, 1f, topStep)
+            : approachHeight > 0f ? approachShare * Mathf.Clamp01(1f + (height - topHeight) / approachHeight)
+            : approachShare;
 
         /// <summary>
         /// Share of the step-off's rise and of its forward travel done at normalized time <paramref name="t"/>. The clip
