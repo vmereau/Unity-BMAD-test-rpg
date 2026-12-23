@@ -976,6 +976,8 @@ class ShortMeasure(Garrison):
             self.shield(GX + 0.1, 1.72, z, (1.0, 0.0, 0.0), 0.38)
         props.mats[first:] = [PAINT if m == WOOD else m for m in props.mats[first:]]
         self.lamp("GuardsLantern", (-14.0, UP - 0.22, -25.9), chain=0.16)
+        self.lamp("StoreLantern", (-23.6, UP - 0.22, -25.85), chain=0.16)       # the two rooms behind the kitchen: a lamp each, under the ceiling
+        self.lamp("CaskLantern", (-20.6, UP - 0.03, -24.75), chain=0.3)
         self.rushes(-14.2, 0.0, -28.1, 0.7, 0.45, 40)
         self.rushes(-17.6, 0.0, -24.2, 0.5, 0.3, 18)
         self.good("PegRail", -12.5, 1.72, ZP - 0.1, 180.0)
@@ -1508,8 +1510,8 @@ def main(out=None):
     mats = all_slots()
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
-    for piece, points, name, at in NIGHT_LIGHTS:
-        site.pieces[piece][points].append({"name": name, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
+    for piece, points, light, at in NIGHT_LIGHTS:   # not `name`: that is the files'
+        site.pieces[piece][points].append({"name": light, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
     per_piece = {p["name"]: sum(triangles[m["object"]] for m in p["meshes"]) for p in site.pieces.values()}
     parts = {"version": 1, "centre": list(CENTRE), "floor": FLOOR, "triangles": triangles, "total": sum(triangles.values()),
              "holes": cells, "pieces": list(site.pieces.values()), "anchors": site.anchors, "restricted": site.restricted(), "containers": site.containers}

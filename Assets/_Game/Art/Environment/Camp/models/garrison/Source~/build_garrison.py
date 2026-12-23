@@ -1466,8 +1466,8 @@ def main(out=None):
     mats = slots() + SiteDressing.materials(bpy)
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
-    for piece, points, name, at in NIGHT_LIGHTS:
-        site.pieces[piece][points].append({"name": name, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
+    for piece, points, light, at in NIGHT_LIGHTS:   # not `name`: that is the files'
+        site.pieces[piece][points].append({"name": light, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
     per_piece = {p["name"]: sum(triangles[m["object"]] for m in p["meshes"]) for p in site.pieces.values()}
     parts = {"version": 1, "centre": list(CENTRE), "triangles": triangles, "total": sum(triangles.values()),
              "pieces": list(site.pieces.values()), "anchors": site.anchors, "restricted": site.restricted(), "containers": site.containers}

@@ -18,18 +18,18 @@
   "Cellar_Floor": 36,
   "Cellar_Frame": 192,
   "Cellar_Ceiling": 768,
-  "Cellar_Furniture": 1212,
-  "Cellar_Sacks": 108,
+  "Cellar_Furniture": 2252,
+  "Cellar_Marks": 4,
   "LandingCasks_Furniture": 648,
   "LongRoom_Masonry": 2448,
   "LongRoom_Floor": 984,
-  "LongRoom_Roof": 1496,
-  "LongRoom_Frame": 468,
-  "LongRoom_Furniture": 1372,
+  "LongRoom_Roof": 1564,
+  "LongRoom_Frame": 528,
   "LongRoom_Walls": 1872,
   "LongRoom_Hearth": 1104,
-  "LongRoom_Blankets": 288,
-  "LongRoom_Sacks": 108,
+  "LongRoom_Furniture": 1692,
+  "LongRoom_Marks": 16,
+  "LongRoom_Straw": 240,
   "LongRoomPorch_Porch": 1260,
   "LongRoomPorch_Deck": 744,
   "LongRoomPorch_Furniture": 404,
@@ -43,25 +43,26 @@
   "TallyCorner_Iron": 24,
   "TallyCorner_Cloth": 144,
   "TallyCorner_Patches": 16,
-  "KetchRoom_Frame": 488,
+  "KetchRoom_Frame": 514,
   "KetchRoom_Walls": 1344,
   "KetchRoom_Roof": 892,
-  "KetchRoom_Furniture": 96,
-  "KetchRoom_Sacks": 36,
   "KetchRoom_Doors": 84,
   "KetchRoom_Iron": 24,
-  "TwinHut_Frame": 776,
+  "KetchRoom_Furniture": 344,
+  "KetchRoom_Marks": 6,
+  "KetchRoom_Straw": 84,
+  "TwinHut_Frame": 816,
   "TwinHut_Walls": 2136,
   "TwinHut_Roof": 1276,
-  "TwinHut_Furniture": 512,
-  "TwinHut_Blankets": 192,
-  "TwinHut_Sacks": 72,
+  "TwinHut_Furniture": 272,
   "TwinHut_Masonry": 2676,
   "TwinHut_Floor": 468,
   "TwinHut_Porch": 876,
   "TwinHut_Deck": 1080,
   "TwinHut_Doors": 168,
   "TwinHut_Iron": 48,
+  "TwinHut_Straw": 144,
+  "TwinHut_Marks": 16,
   "MarketFront_Yard": 208,
   "MarketFront_Furniture": 936,
   "MarketFront_Roof": 504,
@@ -77,7 +78,7 @@
   "DebtPost_Iron": 96,
   "FirewoodStack_Yard": 1168
  },
- "total": 46312,
+ "total": 47580,
  "pieces": [
   {
    "name": "Den",
@@ -535,7 +536,124 @@
      ]
     }
    ],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -1.2,
+      0.44,
+      -2.05
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Bottle_01a",
+     "position": [
+      0.2,
+      0.44,
+      -2.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_01a.prefab"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.65,
+      0.44,
+      -1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Jug_03",
+     "position": [
+      1.72,
+      0.44,
+      -0.65
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_03.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.63,
+      0.4,
+      2.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      1.62,
+      0.0,
+      1.42
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "Scale_01",
+     "position": [
+      1.2,
+      0.5,
+      2.12
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Scale_01.prefab"
+    }
+   ],
    "meshes": [
     {
      "object": "Den_Roof",
@@ -928,16 +1046,16 @@
      ]
     },
     {
-     "name": "Cask_A",
+     "name": "Cask_0",
      "centre": [
-      -1.6,
-      0.43,
+      -1.78,
+      0.46,
       1.35
      ],
      "size": [
-      0.6,
-      0.86,
-      0.6
+      0.66,
+      0.92,
+      0.66
      ],
      "euler": [
       0.0,
@@ -946,16 +1064,16 @@
      ]
     },
     {
-     "name": "Cask_B",
+     "name": "Cask_1",
      "centre": [
-      -0.9,
-      0.41,
+      -1.08,
+      0.45,
       1.37
      ],
      "size": [
-      0.58,
-      0.82,
-      0.58
+      0.64,
+      0.9,
+      0.64
      ],
      "euler": [
       0.0,
@@ -964,16 +1082,34 @@
      ]
     },
     {
-     "name": "Cask_C",
+     "name": "Cask_2",
      "centre": [
-      -0.25,
-      0.38,
-      1.33
+      -0.4,
+      0.46,
+      1.35
      ],
      "size": [
-      0.54,
-      0.76,
-      0.54
+      0.66,
+      0.92,
+      0.66
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_3",
+     "centre": [
+      -0.75,
+      0.43,
+      0.77
+     ],
+     "size": [
+      0.62,
+      0.86,
+      0.62
      ],
      "euler": [
       0.0,
@@ -984,88 +1120,106 @@
     {
      "name": "Crate_A",
      "centre": [
-      1.78,
-      0.275,
-      1.33
-     ],
-     "size": [
-      0.62,
-      0.55,
-      0.62
-     ],
-     "euler": [
-      0.0,
-      4.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Crate_B",
-     "centre": [
-      0.55,
-      0.225,
+      1.76,
+      0.3,
       1.35
      ],
      "size": [
-      0.5,
-      0.45,
-      0.5
+      0.8114,
+      0.6,
+      0.66
      ],
      "euler": [
       0.0,
-      -9.0,
+      0.0,
       0.0
      ]
     },
     {
      "name": "Crate_C",
      "centre": [
-      1.75,
-      0.75,
-      1.31
+      1.74,
+      0.825,
+      1.35
      ],
      "size": [
+      0.6689,
       0.45,
-      0.4,
-      0.45
+      0.5621
      ],
      "euler": [
       0.0,
-      20.0,
+      0.0,
       0.0
      ]
     },
     {
-     "name": "Crate_D",
+     "name": "Crate_B",
      "centre": [
-      -1.75,
-      0.21,
-      -1.42
+      0.92,
+      0.26,
+      1.38
      ],
      "size": [
-      0.5,
-      0.42,
-      0.5
+      0.7174,
+      0.52,
+      0.6061
      ],
      "euler": [
       0.0,
-      3.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Sacks",
+     "centre": [
+      -1.19,
+      0.2,
+      -1.39
+     ],
+     "size": [
+      1.38,
+      0.4,
+      0.72
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rack",
+     "centre": [
+      0.55,
+      0.75,
+      -1.56
+     ],
+     "size": [
+      1.46,
+      1.5,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
       0.0
      ]
     }
    ],
    "notWalkable": [
     {
-     "name": "Cask_A",
+     "name": "Cask_0",
      "centre": [
-      -1.6,
-      0.43,
+      -1.78,
+      0.46,
       1.35
      ],
      "size": [
-      0.75,
+      0.71,
       1.8,
-      0.75
+      0.71
      ],
      "euler": [
       0.0,
@@ -1074,34 +1228,142 @@
      ]
     },
     {
-     "name": "Cask_B",
+     "name": "Cask_1",
      "centre": [
-      -0.9,
-      0.41,
+      -1.08,
+      0.45,
       1.37
-     ],
-     "size": [
-      0.73,
-      1.8,
-      0.73
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cask_C",
-     "centre": [
-      -0.25,
-      0.38,
-      1.33
      ],
      "size": [
       0.69,
       1.8,
       0.69
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_2",
+     "centre": [
+      -0.4,
+      0.46,
+      1.35
+     ],
+     "size": [
+      0.71,
+      1.8,
+      0.71
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_3",
+     "centre": [
+      -0.75,
+      0.43,
+      0.77
+     ],
+     "size": [
+      0.67,
+      1.8,
+      0.67
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate_A",
+     "centre": [
+      1.76,
+      0.3,
+      1.35
+     ],
+     "size": [
+      0.8614,
+      1.8,
+      0.71
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate_C",
+     "centre": [
+      1.74,
+      0.825,
+      1.35
+     ],
+     "size": [
+      0.7189,
+      1.8,
+      0.6121
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate_B",
+     "centre": [
+      0.92,
+      0.26,
+      1.38
+     ],
+     "size": [
+      0.7674,
+      1.8,
+      0.6561
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Sacks",
+     "centre": [
+      -1.19,
+      0.2,
+      -1.39
+     ],
+     "size": [
+      1.43,
+      1.8,
+      0.77
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rack",
+     "centre": [
+      0.55,
+      0.75,
+      -1.56
+     ],
+     "size": [
+      1.51,
+      2.1,
+      0.43
      ],
      "euler": [
       0.0,
@@ -1126,7 +1388,262 @@
     }
    ],
    "lights": [],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      0.92,
+      0.52,
+      1.37
+     ],
+     "euler": [
+      0.0,
+      12.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -1.5,
+      0.0,
+      -1.39
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -0.88,
+      0.0,
+      -1.37
+     ],
+     "euler": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -1.2,
+      0.24,
+      -1.38
+     ],
+     "euler": [
+      0.0,
+      355.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      0.05,
+      0.25,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+    },
+    {
+     "kit": "Jug_02",
+     "position": [
+      0.45,
+      0.25,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      70.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.92,
+      0.25,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.9,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "SM_Bottle_01a",
+     "position": [
+      0.0,
+      0.85,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_01a.prefab"
+    },
+    {
+     "kit": "SM_Bottle_03a",
+     "position": [
+      0.13,
+      0.85,
+      -1.51
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_03a.prefab"
+    },
+    {
+     "kit": "SM_Bottle_01a",
+     "position": [
+      0.28,
+      0.85,
+      -1.58
+     ],
+     "euler": [
+      0.0,
+      60.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_01a.prefab"
+    },
+    {
+     "kit": "Glass_Jar_01",
+     "position": [
+      0.6,
+      0.85,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_01.prefab"
+    },
+    {
+     "kit": "Books_Preset_04",
+     "position": [
+      1.0,
+      0.85,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Books_Preset_04.prefab"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      0.2,
+      1.42,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.42,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    },
+    {
+     "kit": "Scroll_01",
+     "position": [
+      0.8,
+      1.42,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Scroll_01.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      1.1,
+      1.42,
+      -1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
    "meshes": [
     {
      "object": "Cellar_Masonry",
@@ -1159,8 +1676,8 @@
      "nav": "notWalkable"
     },
     {
-     "object": "Cellar_Sacks",
-     "part": "Sacks",
+     "object": "Cellar_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -1615,88 +2132,16 @@
      ]
     },
     {
-     "name": "Bunk_0",
+     "name": "BedStand",
      "centre": [
-      -1.95,
-      0.13,
-      -2.575
-     ],
-     "size": [
-      0.8,
-      0.26,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bunk_1",
-     "centre": [
-      -0.05,
-      0.13,
-      -2.575
-     ],
-     "size": [
-      0.8,
-      0.26,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bunk_2",
-     "centre": [
-      1.85,
-      0.13,
-      -2.575
-     ],
-     "size": [
-      0.8,
-      0.26,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Table",
-     "centre": [
-      0.65,
-      0.37,
-      0.05
-     ],
-     "size": [
-      1.6,
-      0.74,
-      0.8
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Bench_A",
-     "centre": [
-      0.65,
+      0.67,
       0.22,
-      -0.68
+      -3.335
      ],
      "size": [
-      1.4,
+      0.32,
       0.44,
-      0.3
+      0.32
      ],
      "euler": [
       0.0,
@@ -1705,34 +2150,34 @@
      ]
     },
     {
-     "name": "Bench_B",
+     "name": "Logs",
      "centre": [
-      0.65,
-      0.22,
-      0.78
-     ],
-     "size": [
-      1.4,
-      0.44,
-      0.3
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cask",
-     "centre": [
-      -2.425,
-      0.43,
-      3.125
+      -2.575,
+      0.2,
+      1.63
      ],
      "size": [
       0.6,
-      0.86,
-      0.6
+      0.4,
+      0.54
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Casks",
+     "centre": [
+      -2.16,
+      0.34,
+      3.175
+     ],
+     "size": [
+      1.34,
+      0.68,
+      0.8
      ],
      "euler": [
       0.0,
@@ -1743,54 +2188,36 @@
     {
      "name": "Crate_A",
      "centre": [
-      -1.625,
-      0.25,
-      3.175
-     ],
-     "size": [
-      0.6,
-      0.5,
-      0.6
-     ],
-     "euler": [
-      0.0,
-      5.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Crate_B",
-     "centre": [
-      -0.925,
-      0.21,
+      -0.93,
+      0.28,
       3.215
      ],
      "size": [
-      0.5,
-      0.42,
-      0.5
+      0.8103,
+      0.56,
+      0.64
      ],
      "euler": [
       0.0,
-      -8.0,
+      0.0,
       0.0
      ]
     },
     {
-     "name": "Crate_C",
+     "name": "Sacks",
      "centre": [
-      -1.575,
-      0.69,
-      3.175
+      2.485,
+      0.21,
+      3.2875
      ],
      "size": [
-      0.45,
-      0.38,
-      0.45
+      0.78,
+      0.42,
+      0.575
      ],
      "euler": [
       0.0,
-      24.0,
+      0.0,
       0.0
      ]
     }
@@ -1815,16 +2242,16 @@
      ]
     },
     {
-     "name": "Table",
+     "name": "BedStand",
      "centre": [
-      0.65,
+      0.67,
+      0.22,
+      -3.335
+     ],
+     "size": [
       0.37,
-      0.05
-     ],
-     "size": [
-      1.7,
       1.8,
-      0.9
+      0.37
      ],
      "euler": [
       0.0,
@@ -1833,16 +2260,16 @@
      ]
     },
     {
-     "name": "Bench_A",
+     "name": "Logs",
      "centre": [
+      -2.575,
+      0.2,
+      1.63
+     ],
+     "size": [
       0.65,
-      0.22,
-      -0.68
-     ],
-     "size": [
-      1.5,
       1.8,
-      0.4
+      0.59
      ],
      "euler": [
       0.0,
@@ -1851,16 +2278,16 @@
      ]
     },
     {
-     "name": "Bench_B",
+     "name": "Casks",
      "centre": [
-      0.65,
-      0.22,
-      0.78
+      -2.16,
+      0.34,
+      3.175
      ],
      "size": [
-      1.5,
+      1.39,
       1.8,
-      0.4
+      0.85
      ],
      "euler": [
       0.0,
@@ -1869,16 +2296,34 @@
      ]
     },
     {
-     "name": "Cask",
+     "name": "Crate_A",
      "centre": [
-      -2.425,
-      0.43,
-      3.125
+      -0.93,
+      0.28,
+      3.215
      ],
      "size": [
-      0.75,
+      0.8603,
       1.8,
-      0.75
+      0.69
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Sacks",
+     "centre": [
+      2.485,
+      0.21,
+      3.2875
+     ],
+     "size": [
+      0.83,
+      1.8,
+      0.625
      ],
      "euler": [
       0.0,
@@ -1898,7 +2343,483 @@
      ]
     }
    ],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Bed_Bunk",
+     "position": [
+      -2.35,
+      0.0,
+      -2.545
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bed_Bunk",
+     "position": [
+      -0.33,
+      0.0,
+      -2.545
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      1.9,
+      0.0,
+      -2.545
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.67,
+      0.44,
+      -3.335
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      0.77,
+      0.44,
+      -3.425
+     ],
+     "euler": [
+      0.0,
+      120.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.9,
+      1.72,
+      -3.575
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Table_Trestle_A",
+     "position": [
+      0.5,
+      0.0,
+      0.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Seat_TableBench",
+     "position": [
+      0.5,
+      0.0,
+      -0.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Seat_TableBench",
+     "position": [
+      0.5,
+      0.0,
+      0.88
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      0.6,
+      0.765,
+      0.29
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -0.05,
+      0.765,
+      0.05
+     ],
+     "euler": [
+      0.0,
+      10.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      1.0,
+      0.765,
+      0.47
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      0.3,
+      0.765,
+      0.49
+     ],
+     "euler": [
+      0.0,
+      80.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.22,
+      0.765,
+      0.13
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_BreadChunk",
+     "position": [
+      0.92,
+      0.765,
+      0.09
+     ],
+     "euler": [
+      0.0,
+      60.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.36,
+      0.765,
+      0.31
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Paper_03",
+     "position": [
+      -0.12,
+      0.765,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Paper_03.prefab"
+    },
+    {
+     "kit": "SM_KettlePot_01",
+     "position": [
+      -2.25,
+      0.34,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_KettlePot_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      2.43,
+      0.0,
+      3.31
+     ],
+     "euler": [
+      0.0,
+      85.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      2.45,
+      0.24,
+      3.25
+     ],
+     "euler": [
+      0.0,
+      97.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      1.77,
+      0.0,
+      3.33
+     ],
+     "euler": [
+      0.0,
+      8.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      -2.45,
+      1.35,
+      3.415
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+    },
+    {
+     "kit": "Jug_02",
+     "position": [
+      -2.1,
+      1.35,
+      3.405
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+    },
+    {
+     "kit": "SM_Bottle_01a",
+     "position": [
+      -1.65,
+      1.35,
+      3.425
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_01a.prefab"
+    },
+    {
+     "kit": "SM_Bottle_03a",
+     "position": [
+      -1.5,
+      1.35,
+      3.405
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_03a.prefab"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -1.1,
+      1.35,
+      3.415
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -2.3,
+      1.8,
+      3.415
+     ],
+     "euler": [
+      0.0,
+      10.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.35,
+      1.8,
+      3.415
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.42,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      -0.2,
+      1.63,
+      3.525
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
    "meshes": [
     {
      "object": "LongRoom_Masonry",
@@ -1921,11 +2842,6 @@
      "nav": "walk"
     },
     {
-     "object": "LongRoom_Furniture",
-     "part": "Furniture",
-     "nav": "notWalkable"
-    },
-    {
      "object": "LongRoom_Walls",
      "part": "Walls",
      "nav": "walk"
@@ -1936,13 +2852,18 @@
      "nav": "notWalkable"
     },
     {
-     "object": "LongRoom_Blankets",
-     "part": "Blankets",
+     "object": "LongRoom_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "LongRoom_Marks",
+     "part": "Marks",
      "nav": "ignore"
     },
     {
-     "object": "LongRoom_Sacks",
-     "part": "Sacks",
+     "object": "LongRoom_Straw",
+     "part": "Straw",
      "nav": "ignore"
     }
    ]
@@ -3067,24 +3988,6 @@
      ]
     },
     {
-     "name": "CrateTable",
-     "centre": [
-      1.125,
-      0.23,
-      1.225
-     ],
-     "size": [
-      0.5,
-      0.46,
-      0.5
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
      "name": "DoorLeaf",
      "centre": [
       1.08,
@@ -3101,9 +4004,46 @@
       90.0,
       0.0
      ]
+    },
+    {
+     "name": "CaskTable",
+     "centre": [
+      1.055,
+      0.37,
+      1.155
+     ],
+     "size": [
+      0.62,
+      0.74,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
-   "notWalkable": [],
+   "notWalkable": [
+    {
+     "name": "CaskTable",
+     "centre": [
+      1.055,
+      0.37,
+      1.155
+     ],
+     "size": [
+      0.67,
+      1.8,
+      0.67
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "lanterns": [],
    "lights": [],
    "goods": [
@@ -3136,6 +4076,135 @@
      ],
      "scale": 0.42,
      "solid": false
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -1.355,
+      1.33,
+      -0.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -1.355,
+      1.33,
+      0.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      0.975,
+      0.71,
+      1.215
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      1.155,
+      0.71,
+      1.075
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.975,
+      0.0,
+      0.525
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.475,
+      1.72,
+      -0.35
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.445,
+      1.7,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      0.75,
+      0.0,
+      -1.355
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
     }
    ],
    "meshes": [
@@ -3155,16 +4224,6 @@
      "nav": "notWalkable"
     },
     {
-     "object": "KetchRoom_Furniture",
-     "part": "Furniture",
-     "nav": "notWalkable"
-    },
-    {
-     "object": "KetchRoom_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
-    },
-    {
      "object": "KetchRoom_Doors",
      "part": "Doors",
      "nav": "notWalkable"
@@ -3172,6 +4231,21 @@
     {
      "object": "KetchRoom_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "KetchRoom_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "KetchRoom_Marks",
+     "part": "Marks",
+     "nav": "ignore"
+    },
+    {
+     "object": "KetchRoom_Straw",
+     "part": "Straw",
      "nav": "ignore"
     }
    ]
@@ -3512,78 +4586,6 @@
      ]
     },
     {
-     "name": "Pallet_0",
-     "centre": [
-      -1.6,
-      0.13,
-      1.175
-     ],
-     "size": [
-      1.9,
-      0.26,
-      0.8
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Crate_0",
-     "centre": [
-      -2.8,
-      0.225,
-      1.125
-     ],
-     "size": [
-      0.5,
-      0.45,
-      0.5
-     ],
-     "euler": [
-      0.0,
-      6.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Pallet_1",
-     "centre": [
-      1.6,
-      0.13,
-      1.175
-     ],
-     "size": [
-      1.9,
-      0.26,
-      0.8
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Crate_1",
-     "centre": [
-      2.8,
-      0.225,
-      1.125
-     ],
-     "size": [
-      0.5,
-      0.45,
-      0.5
-     ],
-     "euler": [
-      0.0,
-      6.0,
-      0.0
-     ]
-    },
-    {
      "name": "Porch_Roof",
      "centre": [
       0.0,
@@ -3708,6 +4710,42 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "BedStand_0",
+     "centre": [
+      -0.38,
+      0.22,
+      1.345
+     ],
+     "size": [
+      0.32,
+      0.44,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "BedStand_1",
+     "centre": [
+      2.685,
+      0.22,
+      1.345
+     ],
+     "size": [
+      0.32,
+      0.44,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [
@@ -3782,11 +4820,243 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "BedStand_0",
+     "centre": [
+      -0.38,
+      0.22,
+      1.345
+     ],
+     "size": [
+      0.37,
+      1.8,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "BedStand_1",
+     "centre": [
+      2.685,
+      0.22,
+      1.345
+     ],
+     "size": [
+      0.37,
+      1.8,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "lanterns": [],
    "lights": [],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -1.965,
+      0.0,
+      1.065
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.38,
+      0.44,
+      1.345
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -0.4,
+      0.44,
+      1.225
+     ],
+     "euler": [
+      0.0,
+      50.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      1.1,
+      0.0,
+      1.065
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      2.685,
+      0.44,
+      1.345
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      2.665,
+      0.44,
+      1.225
+     ],
+     "euler": [
+      0.0,
+      140.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -3.025,
+      1.72,
+      -0.45
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -2.785,
+      0.0,
+      -1.325
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -2.725,
+      0.0,
+      -0.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      3.025,
+      1.72,
+      -0.45
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      2.605,
+      0.0,
+      -0.75
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      2.725,
+      0.0,
+      -0.12
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    }
+   ],
    "meshes": [
     {
      "object": "TwinHut_Frame",
@@ -3807,16 +5077,6 @@
      "object": "TwinHut_Furniture",
      "part": "Furniture",
      "nav": "notWalkable"
-    },
-    {
-     "object": "TwinHut_Blankets",
-     "part": "Blankets",
-     "nav": "ignore"
-    },
-    {
-     "object": "TwinHut_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
     },
     {
      "object": "TwinHut_Masonry",
@@ -3846,6 +5106,16 @@
     {
      "object": "TwinHut_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "TwinHut_Straw",
+     "part": "Straw",
+     "nav": "ignore"
+    },
+    {
+     "object": "TwinHut_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -4834,5 +6104,250 @@
    1.75,
    3.95
   ]
- }
+ },
+ "containers": [
+  {
+   "name": "DenSellerBox",
+   "kind": "Container_WorkerBox_B",
+   "room": "SmokeDen",
+   "position": [
+    7.1,
+    0.58,
+    -5.28
+   ],
+   "yaw": 180.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_ClayPipe",
+     "count": 2
+    },
+    {
+     "item": "Item_HealingPlant",
+     "count": 2
+    },
+    {
+     "item": "Item_Gold",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "BossStrongbox",
+   "kind": "Container_Strongbox",
+   "room": "BossCellar",
+   "position": [
+    17.34,
+    1.85,
+    -7.1
+   ],
+   "yaw": 270.0,
+   "lock": "Expert",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_Gold",
+     "count": 40
+    },
+    {
+     "item": "Item_PewterGoblet",
+     "count": 1
+    },
+    {
+     "item": "Item_SilverPlate",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "BossStolenChest",
+   "kind": "Container_CompanyChest",
+   "room": "BossCellar",
+   "position": [
+    17.3,
+    1.85,
+    -8.22
+   ],
+   "yaw": 270.0,
+   "lock": "Expert",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_IronIngot",
+     "count": 2
+    },
+    {
+     "item": "Item_Lockpick",
+     "count": 3
+    },
+    {
+     "item": "Item_TallowCandle",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "LongRoomChest",
+   "kind": "Container_CompanyChest",
+   "room": "GangLongRoom",
+   "position": [
+    -7.34,
+    0.9,
+    -3.555
+   ],
+   "yaw": 180.0,
+   "lock": "Expert",
+   "owner": "Silas",
+   "items": [
+    {
+     "item": "Item_SilverPlate",
+     "count": 1
+    },
+    {
+     "item": "Item_Lockpick",
+     "count": 2
+    },
+    {
+     "item": "Item_Gold",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "name": "SilasBox",
+   "kind": "Container_WorkerBox_A",
+   "room": "GangLongRoom",
+   "position": [
+    -5.475,
+    0.9,
+    -4.6
+   ],
+   "yaw": 270.0,
+   "lock": "Beginner",
+   "owner": "Silas",
+   "items": [
+    {
+     "item": "Item_Gold",
+     "count": 6
+    },
+    {
+     "item": "Item_BoneDice",
+     "count": 1
+    },
+    {
+     "item": "Item_Beer",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "CassiusBox",
+   "kind": "Container_WorkerBox_B",
+   "room": "GangLongRoom",
+   "position": [
+    -10.655,
+    0.9,
+    -7.65
+   ],
+   "yaw": 90.0,
+   "lock": "Beginner",
+   "owner": "Cassius",
+   "items": [
+    {
+     "item": "Item_WhittledFigure",
+     "count": 1
+    },
+    {
+     "item": "Item_ClayPipe",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "KetchBox",
+   "kind": "Container_WorkerBox_A",
+   "room": "KetchRoom",
+   "position": [
+    -2.165,
+    0.451,
+    8.15
+   ],
+   "yaw": 270.0,
+   "lock": "Beginner",
+   "owner": "GangDoorman",
+   "items": [
+    {
+     "item": "Item_Gold",
+     "count": 5
+    },
+    {
+     "item": "Item_Beer",
+     "count": 2
+    },
+    {
+     "item": "Item_SaltPork",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "TwinHutBox_West",
+   "kind": "Container_WorkerBox_A",
+   "room": "GangTwinHut_West",
+   "position": [
+    4.14,
+    1.25,
+    7.85
+   ],
+   "yaw": 270.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_Bread",
+     "count": 1
+    },
+    {
+     "item": "Item_TinWhistle",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "TwinHutBox_East",
+   "kind": "Container_WorkerBox_B",
+   "room": "GangTwinHut_East",
+   "position": [
+    4.83,
+    1.25,
+    7.85
+   ],
+   "yaw": 90.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_ClayCup",
+     "count": 1
+    },
+    {
+     "item": "Item_Onion",
+     "count": 2
+    },
+    {
+     "item": "Item_Gold",
+     "count": 4
+    }
+   ]
+  }
+ ]
 }

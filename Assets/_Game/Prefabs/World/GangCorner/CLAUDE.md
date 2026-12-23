@@ -97,3 +97,9 @@ rebake, save, then the ground (capture its hand edits, paint, scatter, save, dec
 - The den's brazier has no clutter anchor and no ash decal (the caps were raised for the fire, the firewood, the
   market and the casks only).
 - Tests (`Tests/EditMode/GangCornerPrefabTests`) check the layout as the script builds it, not hand-moved pieces.
+
+## Inside
+
+Furniture, small goods and chests are hand-owned objects under `Camp/GangCorner/Interior` and `Camp/GangCorner/Chests`, put there by
+`Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
+The model is 47,580 triangles. `BossStrongbox` in the cellar is an expert lock.

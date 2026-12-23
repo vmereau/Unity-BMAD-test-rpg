@@ -109,7 +109,7 @@ namespace Tests.EditMode
                             break;
                     }
                     foreach (Material material in part.GetComponent<MeshRenderer>().sharedMaterials)
-                        Assert.IsTrue(material != null && material.name.StartsWith("M_Camp_"), $"{name}/{part.name}: camp material");
+                        Assert.IsTrue(material != null && SiteInteriors.IsCampOrKit(material.name), $"{name}/{part.name}: camp material");
                 }
                 int colliders = ((JArray)token["colliders"]).Count;
                 Transform holder = piece.Find("Colliders");
@@ -359,7 +359,7 @@ namespace Tests.EditMode
                 if ((string)piece["name"] == "GangFire") fire = V(piece["position"]);
             int seats = 0;
             foreach (JToken piece in _parts["pieces"])
-                foreach (JToken good in (JArray)piece["goods"])
+                foreach (JToken good in SiteInteriors.NotOurs(piece))
                 {
                     string kit = (string)good["kit"];
                     if (!kit.StartsWith("Seat_")) continue;

@@ -81,7 +81,7 @@ OXEN = ((-1.5, -0.5), (2.0, 0.1))    # the animal placeholders Sites keeps, in t
 
 WALL_BOX = 0.2
 NOT_WALKABLE = ("Roof", "Props", "Furniture")
-IGNORED = ("Iron", "Chips", "Straw", "Rope")   # everything else (Frame, Walls, Stone, Floor) is baked as it is
+IGNORED = ("Iron", "Chips", "Straw", "Rope", "Marks", "Rushes", "Hang")   # everything else (Frame, Walls, Stone, Floor) is baked as it is
 
 
 class Ground:
@@ -816,9 +816,150 @@ class Stoneworks(Fishery):
         return doors
 
 
+def _site():
+    """The stone yard with the insides of the masons' lodge room, of the five huts and of the tally hut.
+    For this script's own `main` only (the scripts that load this one take `Stoneworks`). interior_dressing.py names prefabs (`goods`) and real
+    chests (`containers`); interior_surfaces.py gives the faces that look into a room the interior kit's slots. The outside, and everything
+    the random stream builds, stays as it was."""
+    models = os.path.dirname(os.path.dirname(_HERE))
+    dr = runpy.run_path(os.path.join(models, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+    fish = runpy.run_path(os.path.join(models, "fishery", "Source~", "build_fishery.py"), run_name="fishery_lib")   # its frame turns by a yaw
+    Room, first = dr["Room"], len(materials())
+    SiteDressing, IN = dr["bind"](first=first, centre=CENTRE, lib=dict(Frame=fish["Frame"], norm=norm, TAR=TAR, ROPE=ROPE, STRAW=dr["straw_slot"](first)))
+    for part in ("Floor", "Walls", "Stone", "Frame", "Furniture"):       # this yard's Wh_Pale is dressed stone: it stays, and so does its candle wax
+        IN.rules.setdefault(part, {})[STONE] = None
+    IN.rules["Roof"][RUBBLE] = None                                    # the stones that weigh the roofs down
+    (HX, HZ), T, FLOOR = LODGE_HALF, LODGE_T, 0.03
+
+    class StoneworksSite(dr["YardRooms"], SiteDressing, Stoneworks):
+        WORLD_FRAME, GROUND_Y = False, 0.0
+
+        def __init__(self, *args):
+            super().__init__(*args)
+            self.start()
+
+        def m(self, part):                                            # the ox pen's straw is a part called Straw
+            return super().m("Rushes" if part == "Straw" and self._p["name"] != "PenShelter" else part)
+
+        def inside_Lodge(self):
+            """The masons' room: the drawing on the tracing floor, the templates cut from it, the master's table and chest."""
+            z0, z1, p0 = -HZ + T, HZ - T, LODGE_PART[0]
+            tz = z1 - 0.5
+            crate = lambda c: -1.95 < c[0] < -0.95 and c[2] < z0 + 0.9 and c[1] < 0.75
+            candle = lambda c: abs(c[0] + 2.7) < 0.09 and c[1] > 0.79 and c[2] > 2.5
+            stump = lambda c: abs(c[0] + 3.3) < 0.25 and abs(c[2] - (tz - 0.85)) < 0.25 and c[1] < 0.5
+            self.keep_faces("Furniture", lambda pts: not any(old([sum(p[k] for p in pts) / len(pts) for k in range(3)]) for old in (crate, candle, stump)))
+            self.drop((), ("Chest",))
+            self.chest("LodgeChest", "Container_CompanyChest", "MasonsLodge", -1.6, FLOOR, z0 + 0.42, 0.0, (("Item_TallowCandle", 2), ("Item_IronIngot", 1), ("Item_Gold", 12)), "Beginner", "QuarryOverseer")
+            f, iron, stone = self.m("Furniture"), self.m("Iron"), 0.079
+            # the tracing floor: an arch and its joints, scratched and rubbed with soot
+            cx, cz = -3.75, -2.75
+            line = lambda a, b, w=0.009: f.beam((a[0], stone, a[1]), (b[0], stone, b[1]), w, 0.004, TAR)
+            at = lambda r, d: (cx + r * math.cos(math.radians(d)), cz + r * math.sin(math.radians(d)))
+            for r in (0.75, 1.15):
+                for d in range(10, 170, 20):
+                    line(at(r, d), at(r, d + 20))
+            for d in range(10, 171, 20):
+                line(at(0.75, d), at(1.15, d), 0.007)
+            line((-5.05, cz), (-2.65, cz)), line((cx, -3.1), (cx, -0.75), 0.006)
+            for s in (-1, 1):                                         # the dividers left on it
+                iron.beam((-2.95, 0.092, -1.0), (-2.95 + s * 0.05, 0.088, -1.34), 0.012, 0.01, IRON)
+            iron.log((-2.95, 0.086, -0.99), (-2.95, 0.104, -0.99), 0.016, IRON, sides=6, rings=2, wobble=0.0)
+            # long templates against the west wall, a square of boards on the stone
+            for k, (z, high, wide) in enumerate(((-2.95, 2.1, 0.12), (-2.75, 1.85, 0.16), (-2.52, 2.2, 0.1), (-2.3, 1.6, 0.2))):
+                lean = self.lib["Frame"]((-HX + T + 0.36, 0.0, z), roll=9.0 + k * 1.3)
+                lean.box(f, (-0.012, FLOOR, -wide * 0.5), (0.012, high, wide * 0.5), 1, self.BOARD)
+            self.solid("Templates", (-HX + T, 0.0, -3.1), (-HX + T + 0.42, 2.0, -2.15))
+            # the master's table
+            self.goods((("Candle_Dish", -2.7, 0.8, tz + 0.05, 0.0), ("Seat_KitStool", -3.3, FLOOR, tz - 0.85, 180.0), ("Meal_Jug", -4.05, 0.8, tz + 0.18, 40.0), ("Meal_Mug", -3.88, 0.8, tz + 0.02, 0.0),
+                        ("Meal_BreadChunk", -3.68, 0.8, tz + 0.2, 20.0)))
+            for k, (x, z, yaw, w, d) in enumerate(((-3.2, tz - 0.08, 6.0, 0.62, 0.42), (-3.05, tz + 0.02, -14.0, 0.44, 0.36))):
+                sheet = self.lib["Frame"]((x, 0.8 + k * 0.004, z), yaw)
+                sheet.box(f, (-w * 0.5, 0.0, -d * 0.5), (w * 0.5, 0.006, d * 0.5), 0, self.LIME)
+                for q in (-0.1, 0.02, 0.12):
+                    f.beam(sheet.pt(-w * 0.36, 0.0075, q), sheet.pt(w * 0.3, 0.0075, q * 0.6), 0.0035, 0.002, TAR)
+            # by the west door
+            self.pegs(-HX + T, 1.75, -0.2, 90.0, cloak=0.25)
+            self.goods((("Bucket_01", -1.05, FLOOR, z1 - 0.32, 0.0), ("SM_WickedBasket_01a", -1.55, FLOOR, z1 - 0.34, 40.0), ("SM_Rope_Bundle_01", -5.1, FLOOR, z1 - 0.4, 0.0, 0.8)))
+            for x, z, rx, rz, n in ((-2.05, -1.5, 0.35, 1.4, 34), (-3.8, 0.35, 1.3, 0.4, 34), (-1.2, 0.3, 0.3, 0.6, 14)):
+                self.spalls(x, z, rx, rz, n)
+            self.mark(self.LANE, (-HX + T, 2.1), (p0, 1.8), 0.6, FLOOR + 0.012, (0.0, 3.0))
+            tan = math.tan(math.radians(LODGE_PITCH))
+            IN.piece(self._p["meshes"], [Room(-HX + T - 0.06, p0 + 0.06, 0.0, 9.0, z0 - 0.06, z1 + 0.06, roof=("x", 0.0, LODGE_WALL + 0.1 + HZ * tan + 0.02, tan))],
+                     cut=("Frame",), skip=("Props", "Chips", "Iron", "Stone", "Marks"))
+
+        def spalls(self, x, z, rx, rz, count):
+            """Small chips trodden into the floor, thick along the stone's edge."""
+            m, rng = self.m("Chips"), self.rng
+            for _ in range(count):
+                a, s = rng.uniform(0.0, math.tau), rng.uniform(0.018, 0.05)
+                m.framed((x + rng.uniform(-rx, rx), FLOOR + 0.006, z + rng.uniform(-rz, rz)), (math.cos(a), 0.0, math.sin(a)), (0.0, 1.0, 0.0), (-math.sin(a), 0.0, math.cos(a)),
+                         (s, 0.012, s * 0.7), 0, STONE, mode="stone", jitter=0.3, skip=((1, 0),))
+
+        def mason(self, k, items=None, kind="Container_WorkerBox_A"):
+            """One of the five huts, whose bed and crate stay: what its man hung up, and in two of them his box."""
+            (hc, hr), fl, side = HUT_HALF, HUT_FLOOR + 0.02, 1.0 if HUTS[k][2] < 0 else -1.0     # `side`: the crate's
+            x, z = side * (hc - 0.5), -hr + 0.55                       # the crate, 0.37 high, a candle stub at its middle
+            self.good(("Meal_Bowl", "Meal_Mug", "Meal_Jug", "Meal_Mug", "Meal_Bowl")[k], x + 0.12, fl + 0.36, z + 0.11, 40.0 * k)
+            wall = hc - 0.045
+            self.pegs(side * wall, 1.7, 0.0, 270.0 if side > 0 else 90.0, cloak=(0.2, None, 0.25, None, None)[k], rope=(None, -0.2, None, None, None)[k])
+            if items:
+                self.chest("MasonBox_%d" % k, kind, "MasonHut_%d" % k, -side * (hc - 0.36), fl, -0.62, 90.0 if side > 0 else 270.0, items, "Beginner", None)
+            else:
+                self.good(("", "SM_Sack_01", "SM_WickedBasket_01a", "", "Bucket_01")[k], -side * (hc - 0.36), fl, -hr + 0.42, 25.0)
+            self.good("SM_Rope_Bundle_01" if k == 3 else "SM_WickedBasket_01a", side * (hc - 0.3), fl, hr - 0.32, 0.0, 0.6 if k == 3 else 0.8)
+            self.rushes(side * 0.3, fl + 0.006, 0.35, 0.9, 0.22, 22)
+            self.mark(self.LANE, (HUTS[k][2], -hr + 0.52), (0.0, 0.45), 0.46, fl + 0.012)
+            self.hut_inside()
+
+        def hut_inside(self):
+            (hc, hr), fl, tan = HUT_HALF, HUT_FLOOR + 0.02, math.tan(math.radians(HUT_PITCH))
+            IN.piece(self._p["meshes"], self.hut_rooms("z", hc, hr, (0.0, fl, 0.0), HUT_EAVE - fl, tan, wall=0.03), cut=("Frame",), skip=("Iron", "Stone", "Chips", "Marks", "Rushes"))
+
+        def inside_Hut_0(self):
+            self.mason(0, (("Item_WhittledFigure", 1), ("Item_Bread", 1), ("Item_Gold", 4)))
+
+        def inside_Hut_1(self):
+            self.mason(1)
+
+        def inside_Hut_2(self):
+            self.mason(2)
+
+        def inside_Hut_3(self):
+            self.mason(3, (("Item_TinWhistle", 1), ("Item_Onion", 2), ("Item_Gold", 6)), "Container_WorkerBox_B")
+
+        def inside_Hut_4(self):
+            self.mason(4)
+
+        def inside_TallyHut(self):
+            """The clerk's room: his ledgers, and what he keeps under lock."""
+            (hc, hr), fl = HUT_HALF, HUT_FLOOR + 0.02
+            top, tz = fl + 0.78, hr - 0.55
+            self.keep_faces("Furniture", lambda pts: not (max(p[1] for p in pts) < fl + 0.5 and max(p[2] for p in pts) < hr - 1.05))     # the stump: a real stool
+            self.goods((("Seat_KitStool", 0.4, fl, hr - 1.25, 0.0), ("Candle_Dish", 0.95, top, tz + 0.12, 0.0), ("Meal_Mug", -0.12, top, tz + 0.16, 0.0), ("Book_05", 0.72, top, tz + 0.2, 180.0)))
+            f = self.m("Furniture")
+            page = self.lib["Frame"]((0.36, top, tz - 0.08), 4.0)
+            page.box(f, (-0.3, 0.0, -0.19), (0.3, 0.02, 0.19), 0, self.OAK), page.box(f, (-0.28, 0.02, -0.175), (-0.005, 0.034, 0.175), 0, self.LIME), page.box(f, (0.005, 0.02, -0.175), (0.28, 0.034, 0.175), 0, self.LIME)
+            for x0 in (-0.25, 0.04):
+                for q in range(5):
+                    f.beam(page.pt(x0, 0.0355, 0.12 - q * 0.055), page.pt(x0 + 0.2, 0.0355, 0.12 - q * 0.055), 0.0035, 0.002, TAR)
+            self.chest("TallyHutStrongbox", "Container_Strongbox", "TallyHut", -hc + 0.34, fl, 0.75, 90.0, (("Item_OldLedger", 1), ("Item_Inkpot", 1), ("Item_Gold", 25)), "Expert", "QuarryOverseer")
+            at = self.shelf(hc - 0.045, 0.2, fl + 1.3, 1.1, 270.0)
+            for a in (-0.3, 0.12):
+                self.good("Book_05", at(a)[0], fl + 1.3, at(a)[1], 270.0)
+            self.good("Meal_Jug", at(0.42)[0], fl + 1.3, at(0.42)[1], 200.0)
+            self.pegs(-hc + 0.045, 1.7, -0.55, 90.0)
+            self.good("Bucket_01", hc - 0.34, fl, -hr + 0.4, 0.0)
+            self.mark(self.LANE, (TALLY_HUT[2], -hr + 0.52), (0.2, 0.2), 0.46, fl + 0.012)
+            self.hut_inside()
+
+    return StoneworksSite, dr["straw_material"]
+
+
 def main():
     out = os.path.dirname(_HERE)
-    site = Stoneworks()
+    StoneworksSite, straw = _site()
+    site = StoneworksSite()
     doors = site.build()
 
     name = "Stoneworks"
@@ -844,14 +985,14 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = materials() + StoneworksSite.materials(bpy) + [straw(bpy)]
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
     per_piece = {p["name"]: sum(triangles[m["object"]] for m in p["meshes"]) for p in site.pieces.values()}
     # the parts file goes out with the FBX, before anything else can fail: the two must never be a version apart
     parts = {"version": 1, "centre": list(CENTRE), "triangles": triangles, "total": sum(triangles.values()),
-             "pieces": list(site.pieces.values()), "doors": doors, "anchors": site.anchors}
+             "pieces": list(site.pieces.values()), "doors": doors, "anchors": site.anchors, "containers": site.containers}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

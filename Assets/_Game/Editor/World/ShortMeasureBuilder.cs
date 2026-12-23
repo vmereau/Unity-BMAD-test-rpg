@@ -58,7 +58,7 @@ namespace Game.Editor.World
         /// <summary>The lamps, to be judged in Play at 23:00: each lights a few metres and no more. The candles upstairs stand on a dish of the goods.</summary>
         private static readonly (string piece, string name, Color color, float intensity, float range)[] Lights =
         {
-            (HOUSE, "HallLantern", Lantern, 14f, 12f), (HOUSE, "GuardsLantern", Lantern, 3.5f, 6f), (HOUSE, "DoorLantern", Lantern, 6f, 7f),
+            (HOUSE, "HallLantern", Lantern, 14f, 12f), (HOUSE, "GuardsLantern", Lantern, 3.5f, 6f), (HOUSE, "StoreLantern", Lantern, 2.5f, 5f), (HOUSE, "CaskLantern", Lantern, 2.5f, 5f), (HOUSE, "DoorLantern", Lantern, 6f, 7f),
             (HOUSE, "KitchenLantern", Lantern, 6f, 7f), (HOUSE, "GalleryCandle", Candle, 2.5f, 5f), (CELLAR, CELLAR_LANTERN, Lantern, 3.5f, 6f),
             ("Room_1", "Room1Candle", Candle, 3f, 6f), ("Room_2", "Room2Candle", Candle, 3f, 6f), ("Room_3", "Room3Candle", Candle, 3f, 6f),
             ("Dormitory", "DormitoryCandle", Candle, 3.5f, 7f), ("KeeperRoom", "KeeperCandle", Candle, 4f, 7f), ("KitchenTable", "KitchenCandle", Candle, 3f, 7f),

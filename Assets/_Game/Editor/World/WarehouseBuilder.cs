@@ -32,7 +32,7 @@ namespace Game.Editor.World
         internal const string PREFAB_PATH = "Assets/_Game/Prefabs/World/Warehouse/Warehouse.prefab";
         private const string MODEL_FOLDER = "Assets/_Game/Art/Environment/Camp/models/warehouse/";
         private const string MODEL_PATH = MODEL_FOLDER + "Warehouse.fbx";
-        private const string PARTS_PATH = MODEL_FOLDER + "Warehouse.json";
+        internal const string PARTS_PATH = MODEL_FOLDER + "Warehouse.json";
         private const string GROUND_PATH = MODEL_FOLDER + "Source~/warehouse_ground.json";
         private const string LANTERN_PATH = "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Lantern_Hanging.prefab";
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
@@ -57,16 +57,15 @@ namespace Game.Editor.World
         private const string TALLY_DOOR_SAVE_ID = "area1-warehouse-tally-door";
         private const string GUARD = "Assets/_Game/Data/NPCs/WarehouseGuard/NPC_WarehouseGuard.asset";
         private const float FIT_TOLERANCE = 0.05f;
-        private const string MATERIAL_PREFIX = "M_Camp_";
         /// <summary>The camp ramp's walk surface: <c>HomeYardDresser</c> ties a tarp to this object's faces.</summary>
         internal const string RAMP_CAMP = "Ramp_Camp";
         private const string COLLIDERS = "Colliders";
         private const string MODEL = "Model";
         private const string NAVMESH = "NavMesh";
-        private static readonly string[] NotWalkableParts = { "Roof", "Hoist", "TallyRoof", "TallyFurniture", "Barge" };
+        private static readonly string[] NotWalkableParts = { "Roof", "Hoist", "TallyRoof", "TallyFurniture", "Barge", "Inside" };
         private static readonly string[] PartLists = { "objects", "walk", "colliders", "notWalkable", "lanterns" };
         // Packed under the floor boards: marked Not Walkable it would cut the floor above it out of the NavMesh.
-        private const string RUBBLE = "Rubble";
+        private const string RUBBLE = "Rubble", MARKS = "Marks", STRAW = "Straw";   // left out of the bake
 
         // Ground capture: a grid in the prefab's frame, wide enough for both ramps' feet, the landing's posts and
         // the riverbed under the quay's piles and the barge.
@@ -661,7 +660,11 @@ namespace Game.Editor.World
             }
             JObject parts = ReadParts();
             // The script has just rewritten the FBX beside the parts file: never pair new parts with the old import.
-            if (File.Exists(MODEL_PATH)) AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
+            if (File.Exists(MODEL_PATH))
+            {
+                AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
+                SiteInteriors.RemapInside(MODEL_PATH);
+            }
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(MODEL_PATH);
             var lantern = AssetDatabase.LoadAssetAtPath<GameObject>(LANTERN_PATH);
             var dayNight = AssetDatabase.LoadAssetAtPath<DayNightConfigSO>(DAY_NIGHT);
@@ -747,8 +750,8 @@ namespace Game.Editor.World
                 }
                 foreach (Material material in renderer.sharedMaterials)
                 {
-                    if (material != null && material.name.StartsWith(MATERIAL_PREFIX)) continue;
-                    GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to {MATERIAL_PREFIX}* (model importer, Materials tab).");
+                    if (material != null && SiteInteriors.IsCampOrKit(material.name)) continue;
+                    GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* or M_Int_* (model importer, Materials tab).");
                     complete = false;
                 }
             }
@@ -760,8 +763,11 @@ namespace Game.Editor.World
                 modifier.overrideArea = true;
                 modifier.area = NOT_WALKABLE;
             }
-            Transform rubble = instance.transform.Find(RUBBLE);
-            if (rubble != null) rubble.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            foreach (string name in new[] { RUBBLE, MARKS, STRAW })
+            {
+                Transform part = instance.transform.Find(name);
+                if (part != null) part.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            }
             return complete;
         }
 

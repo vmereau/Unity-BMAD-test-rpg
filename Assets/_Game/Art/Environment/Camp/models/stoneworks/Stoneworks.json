@@ -5,15 +5,16 @@
   -12.5
  ],
  "triangles": {
-  "Lodge_Frame": 672,
+  "Lodge_Frame": 688,
   "Lodge_Walls": 16816,
   "Lodge_Roof": 1652,
   "Lodge_Stone": 924,
   "Lodge_Floor": 40,
   "Lodge_Props": 420,
-  "Lodge_Furniture": 500,
-  "Lodge_Iron": 144,
-  "Lodge_Chips": 916,
+  "Lodge_Iron": 188,
+  "Lodge_Chips": 1736,
+  "Lodge_Furniture": 792,
+  "Lodge_Marks": 6,
   "SharpeningLeanTo_Frame": 36,
   "SharpeningLeanTo_Roof": 436,
   "SharpeningLeanTo_Props": 232,
@@ -38,41 +39,51 @@
   "Derrick_Frame": 182,
   "Derrick_Rope": 24,
   "Derrick_Iron": 24,
-  "Hut_0_Frame": 300,
+  "Hut_0_Frame": 456,
   "Hut_0_Walls": 1104,
   "Hut_0_Stone": 462,
   "Hut_0_Floor": 10,
   "Hut_0_Furniture": 124,
   "Hut_0_Roof": 664,
   "Hut_0_Iron": 24,
-  "Hut_1_Frame": 300,
+  "Hut_0_Rushes": 132,
+  "Hut_0_Marks": 6,
+  "Hut_1_Frame": 456,
   "Hut_1_Walls": 1104,
   "Hut_1_Stone": 482,
   "Hut_1_Floor": 10,
   "Hut_1_Furniture": 124,
   "Hut_1_Roof": 676,
   "Hut_1_Iron": 24,
-  "Hut_2_Frame": 300,
+  "Hut_1_Rushes": 132,
+  "Hut_1_Marks": 6,
+  "Hut_2_Frame": 456,
   "Hut_2_Walls": 1104,
   "Hut_2_Stone": 442,
   "Hut_2_Floor": 10,
   "Hut_2_Furniture": 124,
   "Hut_2_Roof": 676,
   "Hut_2_Iron": 24,
-  "Hut_3_Frame": 300,
+  "Hut_2_Rushes": 132,
+  "Hut_2_Marks": 6,
+  "Hut_3_Frame": 456,
   "Hut_3_Walls": 1104,
   "Hut_3_Stone": 462,
   "Hut_3_Floor": 10,
   "Hut_3_Furniture": 124,
   "Hut_3_Roof": 676,
   "Hut_3_Iron": 24,
-  "Hut_4_Frame": 300,
+  "Hut_3_Rushes": 132,
+  "Hut_3_Marks": 6,
+  "Hut_4_Frame": 456,
   "Hut_4_Walls": 1104,
   "Hut_4_Stone": 502,
   "Hut_4_Floor": 10,
   "Hut_4_Furniture": 124,
   "Hut_4_Roof": 676,
   "Hut_4_Iron": 24,
+  "Hut_4_Rushes": 132,
+  "Hut_4_Marks": 6,
   "FireCorner_Props": 236,
   "FireCorner_Iron": 340,
   "FireSeat_0_Props": 50,
@@ -88,13 +99,14 @@
   "ToolStore_Roof": 416,
   "ToolStore_Furniture": 60,
   "ToolStore_Iron": 264,
-  "TallyHut_Frame": 300,
+  "TallyHut_Frame": 456,
   "TallyHut_Walls": 1104,
   "TallyHut_Stone": 482,
   "TallyHut_Floor": 10,
-  "TallyHut_Furniture": 160,
   "TallyHut_Roof": 676,
   "TallyHut_Iron": 24,
+  "TallyHut_Furniture": 324,
+  "TallyHut_Marks": 6,
   "TallyBoard_Frame": 24,
   "TallyBoard_Props": 1092,
   "WashTrough_Props": 84,
@@ -107,7 +119,7 @@
   "FeedStore_Roof": 336,
   "PenTrough_Props": 84
  },
- "total": 49050,
+ "total": 52024,
  "pieces": [
   {
    "name": "Lodge",
@@ -409,24 +421,6 @@
      ]
     },
     {
-     "name": "Chest",
-     "centre": [
-      -1.45,
-      0.25,
-      -3.1
-     ],
-     "size": [
-      0.7,
-      0.5,
-      0.7
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
      "name": "Table",
      "centre": [
       -3.3,
@@ -551,27 +545,27 @@
       0.0,
       0.0
      ]
-    }
-   ],
-   "notWalkable": [
+    },
     {
-     "name": "Chest",
+     "name": "Templates",
      "centre": [
-      -1.45,
-      0.25,
-      -3.1
+      -5.29,
+      1.0,
+      -2.625
      ],
      "size": [
-      0.8,
-      1.8,
-      0.8
+      0.42,
+      2.0,
+      0.95
      ],
      "euler": [
       0.0,
       0.0,
       0.0
      ]
-    },
+    }
+   ],
+   "notWalkable": [
     {
      "name": "Table",
      "centre": [
@@ -670,7 +664,171 @@
      ]
     }
    ],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -2.7,
+      0.8,
+      3.05
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -3.3,
+      0.03,
+      2.15
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      -4.05,
+      0.8,
+      3.18
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -3.88,
+      0.8,
+      3.02
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_BreadChunk",
+     "position": [
+      -3.68,
+      0.8,
+      3.2
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -5.5,
+      1.75,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      -5.47,
+      1.73,
+      -0.45
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -1.05,
+      0.03,
+      3.18
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -1.55,
+      0.03,
+      3.16
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -5.1,
+      0.03,
+      3.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ],
    "beds": [],
    "meshes": [
     {
@@ -704,11 +862,6 @@
      "nav": "notWalkable"
     },
     {
-     "object": "Lodge_Furniture",
-     "part": "Furniture",
-     "nav": "notWalkable"
-    },
-    {
      "object": "Lodge_Iron",
      "part": "Iron",
      "nav": "ignore"
@@ -716,6 +869,16 @@
     {
      "object": "Lodge_Chips",
      "part": "Chips",
+     "nav": "ignore"
+    },
+    {
+     "object": "Lodge_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lodge_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -1900,7 +2063,73 @@
    "notWalkable": [],
    "lanterns": [],
    "lights": [],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.62,
+      0.63,
+      -1.09
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.955,
+      1.7,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.925,
+      1.68,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      1.7,
+      0.27,
+      1.43
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    }
+   ],
    "beds": [
     {
      "position": [
@@ -1945,6 +2174,16 @@
     {
      "object": "Hut_0_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_0_Rushes",
+     "part": "Rushes",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_0_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -2234,7 +2473,91 @@
    "notWalkable": [],
    "lanterns": [],
    "lights": [],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -1.38,
+      0.63,
+      -1.09
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.955,
+      1.7,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.845,
+      1.2,
+      0.2
+     ],
+     "euler": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      1.64,
+      0.27,
+      -1.33
+     ],
+     "euler": [
+      0.0,
+      25.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -1.7,
+      0.27,
+      1.43
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    }
+   ],
    "beds": [
     {
      "position": [
@@ -2279,6 +2602,16 @@
     {
      "object": "Hut_1_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_1_Rushes",
+     "part": "Rushes",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_1_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -2568,7 +2901,90 @@
    "notWalkable": [],
    "lanterns": [],
    "lights": [],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      1.62,
+      0.63,
+      -1.09
+     ],
+     "euler": [
+      0.0,
+      80.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.955,
+      1.7,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.925,
+      1.68,
+      0.25
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -1.64,
+      0.27,
+      -1.33
+     ],
+     "euler": [
+      0.0,
+      25.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      1.7,
+      0.27,
+      1.43
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    }
+   ],
    "beds": [
     {
      "position": [
@@ -2613,6 +3029,16 @@
     {
      "object": "Hut_2_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_2_Rushes",
+     "part": "Rushes",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_2_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -2902,7 +3328,57 @@
    "notWalkable": [],
    "lanterns": [],
    "lights": [],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -1.38,
+      0.63,
+      -1.09
+     ],
+     "euler": [
+      0.0,
+      120.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.955,
+      1.7,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.7,
+      0.27,
+      1.43
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ],
    "beds": [
     {
      "position": [
@@ -2947,6 +3423,16 @@
     {
      "object": "Hut_3_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_3_Rushes",
+     "part": "Rushes",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_3_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -3236,7 +3722,74 @@
    "notWalkable": [],
    "lanterns": [],
    "lights": [],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.62,
+      0.63,
+      -1.09
+     ],
+     "euler": [
+      0.0,
+      160.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.955,
+      1.7,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -1.64,
+      0.27,
+      -1.33
+     ],
+     "euler": [
+      0.0,
+      25.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      1.7,
+      0.27,
+      1.43
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    }
+   ],
    "beds": [
     {
      "position": [
@@ -3281,6 +3834,16 @@
     {
      "object": "Hut_4_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_4_Rushes",
+     "part": "Rushes",
+     "nav": "ignore"
+    },
+    {
+     "object": "Hut_4_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -4098,7 +4661,156 @@
    ],
    "lanterns": [],
    "lights": [],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.4,
+      0.27,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.95,
+      1.05,
+      1.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -0.12,
+      1.05,
+      1.36
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Book_05",
+     "position": [
+      0.72,
+      1.05,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_05.prefab"
+    },
+    {
+     "kit": "Book_05",
+     "position": [
+      1.835,
+      1.57,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_05.prefab"
+    },
+    {
+     "kit": "Book_05",
+     "position": [
+      1.835,
+      1.57,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_05.prefab"
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      1.835,
+      1.57,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.955,
+      1.7,
+      -0.55
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      1.66,
+      0.27,
+      -1.35
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    }
+   ],
    "beds": [],
    "meshes": [
     {
@@ -4122,11 +4834,6 @@
      "nav": "walk"
     },
     {
-     "object": "TallyHut_Furniture",
-     "part": "Furniture",
-     "nav": "notWalkable"
-    },
-    {
      "object": "TallyHut_Roof",
      "part": "Roof",
      "nav": "notWalkable"
@@ -4134,6 +4841,16 @@
     {
      "object": "TallyHut_Iron",
      "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "TallyHut_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "TallyHut_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -4726,5 +5443,115 @@
    2.0,
    0.1
   ]
- }
+ },
+ "containers": [
+  {
+   "name": "LodgeChest",
+   "kind": "Container_CompanyChest",
+   "room": "MasonsLodge",
+   "position": [
+    -2.6,
+    0.65,
+    -3.08
+   ],
+   "yaw": 0.0,
+   "lock": "Beginner",
+   "owner": "QuarryOverseer",
+   "items": [
+    {
+     "item": "Item_TallowCandle",
+     "count": 2
+    },
+    {
+     "item": "Item_IronIngot",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "name": "MasonBox_0",
+   "kind": "Container_WorkerBox_A",
+   "room": "MasonHut_0",
+   "position": [
+    -14.14,
+    0.781,
+    18.38
+   ],
+   "yaw": 90.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_WhittledFigure",
+     "count": 1
+    },
+    {
+     "item": "Item_Bread",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "MasonBox_3",
+   "kind": "Container_WorkerBox_B",
+   "room": "MasonHut_3",
+   "position": [
+    4.14,
+    0.89,
+    18.38
+   ],
+   "yaw": 270.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_TinWhistle",
+     "count": 1
+    },
+    {
+     "item": "Item_Onion",
+     "count": 2
+    },
+    {
+     "item": "Item_Gold",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "name": "TallyHutStrongbox",
+   "kind": "Container_Strongbox",
+   "room": "TallyHut",
+   "position": [
+    14.64,
+    0.95,
+    15.45
+   ],
+   "yaw": 90.0,
+   "lock": "Expert",
+   "owner": "QuarryOverseer",
+   "items": [
+    {
+     "item": "Item_OldLedger",
+     "count": 1
+    },
+    {
+     "item": "Item_Inkpot",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 25
+    }
+   ]
+  }
+ ]
 }

@@ -1018,10 +1018,121 @@ class GangHouse:
         self.anchor("ridge", roof_plane(0.0) + 0.1)
 
 
+def _site():
+    """The gang house with its room and its basement. Brann, his things and his stash are the scene's own.
+    For this script's own `main` only (the scripts that load this one take `GangHouse`). interior_dressing.py names prefabs (`goods`) and real
+    chests (`containers`); interior_surfaces.py gives the faces that look into a room the interior kit's slots. The outside, and everything
+    the random stream builds, stays as it was."""
+    models = os.path.dirname(os.path.dirname(_HERE))
+    dr = runpy.run_path(os.path.join(models, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+    fish = runpy.run_path(os.path.join(models, "fishery", "Source~", "build_fishery.py"), run_name="fishery_lib")   # its frame turns by a yaw
+    Room, first = dr["Room"], len(materials())
+    SiteDressing, IN = dr["bind"](first=first, centre=CENTRE, lib=dict(Frame=fish["Frame"], norm=norm, TAR=TAR, ROPE=ROPE, STRAW=dr["straw_slot"](first)))
+
+    class HouseSite(dr["CourtRooms"], SiteDressing, GangHouse):
+        WORLD_FRAME, GROUND_Y = False, FLOOR_WORLD_Y
+
+        def __init__(self, *args):
+            super().__init__(*args)
+            self.start()
+
+        def m(self, part):
+            if part not in self.parts:
+                self.parts[part] = Mesh(self.rng)
+            return self.parts[part]
+
+        def solid(self, name, lo, hi, block=None):
+            self.box_collider(name, "Furniture", lo, hi)
+
+        def insides(self):
+            """Drawn after everything else: nothing outside moves."""
+            self.rng = random.Random(733)
+            self.__dict__["_piece"] = {"name": "House", "position": [0.0, 0.0, 0.0], "yaw": 0.0, "goods": self.goods, "meshes": self.parts}
+            IN.rules.setdefault("Basement", {}).update({EARTH: None})
+            self.great_room()
+            self.stores()
+            rx0, rx1, rz0, rz1 = ROOM
+            pick = lambda names: {n: self.parts[n] for n in names if n in self.parts}
+            IN.piece(pick(("Frame", "Walls", "Floor", "Roof", "Hearth", "Furniture", "Doors")), self.hut_rooms("x", HZ, HX, (0.0, 0.0, 0.0), WALL, TAN, wall=INNER + BOARD * 0.5),
+                     hearths=[(HEARTH[0], HEARTH[1] - 0.18, 0.3, 1.4, HEARTH[2] + 0.32, HEARTH[3] - 0.32)], cut=("Frame",), skip=("Doors",))
+            IN.piece(pick(("Frame", "Basement", "BasementWalls")), [Room(rx0 - 0.2, rx1 + 0.2, TUNNEL_WORLD_Y - FLOOR_WORLD_Y - 0.1, -0.05, rz0 - 0.2, rz1 + 0.2)], cut=("Frame",))
+            flags = self.parts["Basement"]                                  # a flag is one stone: no courses drawn on it
+            for i, (face, mat) in enumerate(zip(flags.faces, flags.mats)):
+                if mat == IN.slot("In_Stone") and max(flags.verts[v][2] for v in face) < DECK_Y + 0.12:
+                    k = (i // 6) * 0.37
+                    flags.uvs[i] = [(u * 0.16 + k % 1.0, v * 0.16 + (k * 1.7) % 1.0) for u, v in flags.uvs[i]]
+            for g in self.goods:
+                g.setdefault("solid", False)
+
+        def great_room(self):
+            """Brann's room: two made beds for whoever stays the night, the table laid, dice in the corner by the fire, and shelves of what
+            came up from the tunnel."""
+            f = self.m("Furniture")
+            x0, x1, z0, z1 = -HX + INNER + BOARD, HX - INNER - BOARD, -HZ + INNER + BOARD, HZ - INNER - BOARD
+            # the empty board bunks go: real beds in their places
+            old, self.parts["Furniture"] = self.parts["Furniture"], Mesh(self.rng)
+            new = self.parts["Furniture"]
+            for face, uv, mat, soft in zip(old.faces, old.uvs, old.mats, old.smooth):
+                if max(-old.verts[v][0] for v in face) > -3.2:
+                    base = len(new.verts)
+                    new.verts.extend(old.verts[v] for v in face)
+                    new.faces.append(list(range(base, base + len(face)))), new.uvs.append(uv), new.mats.append(mat), new.smooth.append(soft)
+            self.colliders[:] = [c for c in self.colliders if not c["name"].startswith("Bunk_")]
+            f = new
+            for z in (-1.74, 1.74):
+                self.good("Bed_WorkerPallet", x0 + 0.56, 0.0, z, 90.0 if z < 0 else 270.0)
+            self.pegs(x0, 1.7, 0.0, 90.0, cloak=-0.3)
+            self.chest("GangHouseBunkBox", "Container_WorkerBox_B", "GangHouse", x0 + 0.27, 0.0, 0.0, 90.0, (("Item_ClayPipe", 1), ("Item_WorkersSandwich", 1), ("Item_Gold", 5)), "Beginner")
+            self.chest("GangHouseChest", "Container_CompanyChest", "GangHouse", -0.35, 0.0, z1 - 0.34, 180.0,
+                       (("Item_SilverPlate", 1), ("Item_BrassScales", 1), ("Item_Health_Potion", 1), ("Item_Gold", 25)), "Expert")
+            # the table: a light, a board with what is left of a meal
+            self.good("Candle_Dish", 0.72, 0.8, 0.86, 0.0)
+            self.good("Meal_Plate", 2.0, 0.8, 0.5, 80.0)
+            self.good("Meal_BreadChunk", 2.0, 0.815, 0.52, 20.0)
+            # dice by the fire, two stools
+            self.good("Table_Round", 2.72, 0.0, -1.85, 20.0)
+            self.solid("DiceTable", (2.35, 0.0, -2.22), (3.09, 0.742, -1.48))
+            for kit, x, z, yaw in (("Candle_Dish", 2.8, -2.1, 0.0), ("Meal_Mug", 2.5, -1.7, 40.0), ("Meal_Mug", 3.0, -1.8, 190.0)):
+                self.good(kit, x, 0.742, z, yaw)
+            self.good("Seat_KitStool", 2.0, 0.0, -1.7, 0.0)
+            self.good("Seat_KitStool", 3.45, 0.0, -1.55, 0.0)
+            # split wood stacked on the hearth's camp side
+            for k in range(14):
+                row, i = (0, k) if k < 5 else (1, k - 5) if k < 10 else (2, k - 10)
+                z, y = 0.98 + i * 0.115 + (row % 2) * 0.05, 0.056 + row * 0.1
+                f.log((x1 - 0.62 + self.rng.uniform(-0.04, 0.04), y, z), (x1 - 0.06, y, z + self.rng.uniform(-0.02, 0.02)), 0.055, FRAME, sides=6, rings=2, wobble=0.004)
+            self.solid("Firewood", (x1 - 0.68, 0.0, 0.9), (x1, 0.33, 1.56))
+            self.good("SM_MetalKitPot_02a", 3.55, 0.4, -0.25, 40.0)
+            # the old shelf on the camp wall, and a longer one on the lake wall over the dice table
+            for kit, x in (("Meal_Jug", 1.1), ("Jug_02", 1.4), ("Meal_Mug", 1.68), ("Meal_Mug", 1.84), ("Meal_Bowl", 2.1)):
+                self.good(kit, x, 1.535, z1 - 0.14, self.rng.uniform(0.0, 360.0))
+            at = self.shelf(2.75, z0, 1.52, 1.6, 0.0)
+            for kit, a in (("SM_Bottle_01a", -0.62), ("SM_Bottle_03a", -0.45), ("SM_Bottle_01a", -0.3), ("Meal_Jug", 0.02), ("Glass_Jar_01", 0.32), ("Jug_01", 0.6)):
+                x, z = at(a)
+                self.good(kit, x, 1.52, z, self.rng.uniform(0.0, 360.0))
+            # what came up from below and has not gone out yet: two nailed crates and a cask by the lake wall
+            self.packing(f, -1.35, 0.0, z0 + 0.34, 4.0, name="Crate_A")
+            self.packing(f, -1.3, 0.56, z0 + 0.36, -7.0, w=0.5, d=0.44, h=0.36)
+            self.good("SM_Rope_Bundle_01", -2.0, 0.0, z0 + 0.3, 30.0)
+            self.mark(self.MUD, (-2.0, z1), (-1.7, 0.9), 0.55, 0.014)
+            self.mark(self.LANE, (-1.6, 1.5), (1.0, -1.2), 0.5, 0.012, (0.0, 2.6))
+            self.mark(self.MARK_SOOT, (HEARTH[0] - 0.7, 0.0), (HEARTH[0] + 0.05, 0.0), 0.7, 0.016)
+
+        def stores(self):
+            """The basement keeps its goods. Added: a few flags trodden into the earth."""
+            b, fy = self.m("Basement"), DECK_Y
+            for x, z, w, d, yaw in ((-0.55, -0.95, 0.8, 0.55, 0.2), (0.35, -1.25, 0.6, 0.5, -0.3), (1.2, -1.7, 0.7, 0.55, 0.1), (-0.3, 0.15, 0.55, 0.45, 0.5), (0.0, -1.75, 0.5, 0.4, 0.8)):
+                b.stone((x, fy - 0.012, z), (w, 0.05, d), yaw=yaw)
+
+    return HouseSite, dr["straw_material"]
+
+
 def main():
     out = os.path.dirname(_HERE)
-    house = GangHouse()
+    HouseSite, straw = _site()
+    house = HouseSite()
     house.build()
+    house.insides()
 
     name = "GangHouse"
     old = bpy.data.collections.get(name)
@@ -1036,7 +1147,7 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = materials() + HouseSite.materials(bpy) + [straw(bpy)]
     objects = [mesh.to_object(part, mats, col) for part, mesh in house.parts.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in house.parts.items()}
@@ -1044,7 +1155,7 @@ def main():
     parts = {"version": 2, "centre": list(CENTRE), "yaw": YAW, "floorWorldY": FLOOR_WORLD_Y, "triangles": triangles,
              "total": sum(triangles.values()), "objects": list(house.parts), "walk": house.walk,
              "colliders": house.colliders, "notWalkable": house.not_walkable, "lanterns": house.lanterns,
-             "lights": house.lights, "goods": house.goods, "anchors": house.anchors,
+             "lights": house.lights, "goods": house.goods, "containers": house.containers, "anchors": house.anchors,
              "basement": {"room": list(ROOM), "floorY": DECK_Y, "hole": list(HOLE), "door": house.door},
              "tunnel": {"nodes": house.tunnel_nodes, "width": TUNNEL_W, "height": TUNNEL_H, "worldPath": [list(p) for p in TUNNEL_PATH],
                         "door": house.tunnel_door_facts}}

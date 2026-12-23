@@ -13,29 +13,29 @@
   "Shelf_North_Deck": 780,
   "Shelf_North_Rail": 526,
   "ShelfRoom_1_Walls": 576,
-  "ShelfRoom_1_Frame": 464,
+  "ShelfRoom_1_Frame": 474,
   "ShelfRoom_1_Blankets": 48,
   "ShelfRoom_1_Roof": 280,
   "ShelfRoom_1_Bark": 276,
-  "ShelfRoom_1_Sacks": 36,
+  "ShelfRoom_1_Things": 32,
   "ShelfRoom_2_Walls": 576,
-  "ShelfRoom_2_Frame": 464,
+  "ShelfRoom_2_Frame": 476,
   "ShelfRoom_2_Blankets": 48,
   "ShelfRoom_2_Roof": 256,
   "ShelfRoom_2_Bark": 312,
-  "ShelfRoom_2_Sacks": 36,
+  "ShelfRoom_2_Things": 32,
   "ShelfRoom_3_Walls": 580,
-  "ShelfRoom_3_Frame": 464,
+  "ShelfRoom_3_Frame": 484,
   "ShelfRoom_3_Blankets": 48,
   "ShelfRoom_3_Roof": 280,
   "ShelfRoom_3_Bark": 348,
-  "ShelfRoom_3_Sacks": 36,
+  "ShelfRoom_3_Things": 32,
   "ShelfRoom_4_Walls": 592,
-  "ShelfRoom_4_Frame": 464,
+  "ShelfRoom_4_Frame": 478,
   "ShelfRoom_4_Blankets": 48,
   "ShelfRoom_4_Roof": 232,
   "ShelfRoom_4_Bark": 312,
-  "ShelfRoom_4_Sacks": 36,
+  "ShelfRoom_4_Things": 32,
   "Perch_Frame": 744,
   "Perch_Furniture": 68,
   "Perch_Deck": 180,
@@ -58,31 +58,31 @@
   "Burrow_Bank": 697,
   "Burrow_RockFloor": 34,
   "Burrow_Floor": 24,
-  "Burrow_Sacks": 36,
+  "Burrow_Things": 32,
   "Hovel_1_Walls": 1356,
-  "Hovel_1_Frame": 420,
+  "Hovel_1_Frame": 440,
   "Hovel_1_Blankets": 48,
   "Hovel_1_Roof": 232,
   "Hovel_1_Bark": 348,
-  "Hovel_1_Sacks": 36,
+  "Hovel_1_Things": 32,
   "Hovel_2_Walls": 1368,
-  "Hovel_2_Frame": 420,
+  "Hovel_2_Frame": 442,
   "Hovel_2_Blankets": 48,
   "Hovel_2_Roof": 244,
   "Hovel_2_Bark": 324,
-  "Hovel_2_Sacks": 36,
+  "Hovel_2_Things": 32,
   "Hovel_3_Walls": 1356,
-  "Hovel_3_Frame": 420,
+  "Hovel_3_Frame": 434,
   "Hovel_3_Blankets": 48,
   "Hovel_3_Roof": 232,
   "Hovel_3_Bark": 300,
-  "Hovel_3_Sacks": 36,
+  "Hovel_3_Things": 32,
   "Hovel_4_Walls": 1344,
-  "Hovel_4_Frame": 420,
+  "Hovel_4_Frame": 440,
   "Hovel_4_Blankets": 48,
   "Hovel_4_Roof": 280,
   "Hovel_4_Bark": 348,
-  "Hovel_4_Sacks": 36,
+  "Hovel_4_Things": 32,
   "LeanTo_Frame": 584,
   "LeanTo_Walls": 536,
   "LeanTo_Roof": 304,
@@ -94,7 +94,7 @@
   "Barrel_Yard": 324,
   "Sacks_Sacks": 108
  },
- "total": 30963,
+ "total": 31059,
  "pieces": [
   {
    "name": "Shelf_West",
@@ -931,6 +931,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      -0.78,
+      0.18,
+      -1.52
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -966,6 +984,71 @@
      ],
      "scale": 0.45,
      "solid": false
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -0.65,
+      0.0,
+      -2.0
+     ],
+     "euler": [
+      0.0,
+      171.95,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.82,
+      0.36,
+      -1.49
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -0.71,
+      0.36,
+      -1.59
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      0.96,
+      1.72,
+      -0.5
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
     }
    ],
    "door": [
@@ -1000,9 +1083,9 @@
      "nav": "notWalkable"
     },
     {
-     "object": "ShelfRoom_1_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "ShelfRoom_1_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -1105,6 +1188,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      0.78,
+      0.18,
+      -1.52
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -1140,6 +1241,56 @@
      ],
      "scale": 0.45,
      "solid": false
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      0.65,
+      0.0,
+      -2.0
+     ],
+     "euler": [
+      0.0,
+      298.05,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      0.78,
+      0.36,
+      -1.52
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -0.75,
+      0.0,
+      -0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
     }
    ],
    "door": [
@@ -1174,9 +1325,9 @@
      "nav": "notWalkable"
     },
     {
-     "object": "ShelfRoom_2_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "ShelfRoom_2_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -1279,6 +1430,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      0.97,
+      0.18,
+      -0.95
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -1314,6 +1483,71 @@
      ],
      "scale": 0.45,
      "solid": false
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      0.85,
+      0.0,
+      -0.45
+     ],
+     "euler": [
+      0.0,
+      39.6,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.94,
+      0.36,
+      -0.91
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.02,
+      0.36,
+      -1.01
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.16,
+      1.72,
+      -0.5
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
     }
    ],
    "door": [
@@ -1348,9 +1582,9 @@
      "nav": "notWalkable"
     },
     {
-     "object": "ShelfRoom_3_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "ShelfRoom_3_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -1453,6 +1687,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      -0.97,
+      0.18,
+      -0.95
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -1488,6 +1740,56 @@
      ],
      "scale": 0.45,
      "solid": false
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -0.85,
+      0.0,
+      -0.45
+     ],
+     "euler": [
+      0.0,
+      234.7,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      -0.97,
+      0.36,
+      -0.95
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.11,
+      1.3,
+      -0.5
+     ],
+     "euler": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
     }
    ],
    "door": [
@@ -1522,9 +1824,9 @@
      "nav": "notWalkable"
     },
     {
-     "object": "ShelfRoom_4_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "ShelfRoom_4_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -2657,6 +2959,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      0.0,
+      0.18,
+      1.45
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -2737,6 +3057,38 @@
      ],
      "scale": 0.5,
      "solid": false
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.03,
+      0.36,
+      1.48
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -0.05,
+      0.36,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
     }
    ],
    "meshes": [
@@ -2766,9 +3118,9 @@
      "nav": "walk"
     },
     {
-     "object": "Burrow_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "Burrow_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -2907,6 +3259,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      1.02,
+      0.18,
+      0.43
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -2942,6 +3312,71 @@
      ],
      "scale": 0.5,
      "solid": false
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      0.45,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      311.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.99,
+      0.36,
+      0.47
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      1.07,
+      0.36,
+      0.36
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.21,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
     }
    ],
    "door": [
@@ -2976,9 +3411,9 @@
      "nav": "notWalkable"
     },
     {
-     "object": "Hovel_1_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "Hovel_1_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -3117,6 +3552,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      -1.02,
+      0.18,
+      0.43
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -3152,6 +3605,56 @@
      ],
      "scale": 0.5,
      "solid": false
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -0.45,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      223.7,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -1.04,
+      0.36,
+      0.43
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      1.02,
+      0.0,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      330.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
     }
    ],
    "door": [
@@ -3186,9 +3689,9 @@
      "nav": "notWalkable"
     },
     {
-     "object": "Hovel_2_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "Hovel_2_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -3327,6 +3830,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      1.02,
+      0.18,
+      0.43
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -3362,6 +3883,56 @@
      ],
      "scale": 0.5,
      "solid": false
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      0.45,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      311.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      1.02,
+      0.36,
+      0.46
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -1.04,
+      0.0,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
     }
    ],
    "door": [
@@ -3396,9 +3967,9 @@
      "nav": "notWalkable"
     },
     {
-     "object": "Hovel_3_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "Hovel_3_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -3537,6 +4108,24 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Block",
+     "centre": [
+      -1.02,
+      0.18,
+      0.43
+     ],
+     "size": [
+      0.3,
+      0.36,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -3572,6 +4161,72 @@
      ],
      "scale": 0.5,
      "solid": false
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -0.45,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      223.7,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -1.05,
+      0.36,
+      0.47
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -0.96,
+      0.36,
+      0.36
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.16,
+      1.25,
+      0.2
+     ],
+     "euler": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
     }
    ],
    "door": [
@@ -3606,9 +4261,9 @@
      "nav": "notWalkable"
     },
     {
-     "object": "Hovel_4_Sacks",
-     "part": "Sacks",
-     "nav": "ignore"
+     "object": "Hovel_4_Things",
+     "part": "Things",
+     "nav": "walk"
     }
    ]
   },
@@ -4279,6 +4934,7 @@
    ]
   }
  ],
+ "containers": [],
  "holes": [
   [
    -29.33,

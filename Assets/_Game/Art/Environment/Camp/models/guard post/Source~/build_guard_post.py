@@ -169,7 +169,7 @@ class _Meshes(dict):
 # How each part meets the NavMesh bake: Not Walkable (no island on a roof, a table, a fence), left out (cloth and thin
 # iron), or baked as it is (the frame and the walls: a modifier there would cut the floor at every post; the floor).
 NOT_WALKABLE = ("Roof", "Furniture", "Hearth", "Doors", "Rubble", "Store", "Fence", "Sentry", "Yard", "Mesh")
-IGNORED = ("Iron", "Cloth", "Banner")
+IGNORED = ("Iron", "Cloth", "Banner", "Marks", "Straw", "Hang")
 
 
 def cone(mesh, c, top, radius, mat, sides=6, lean=(0.0, 0.0)):
@@ -1052,9 +1052,60 @@ class GuardPost:
         self.anchor("fence", FENCE_WEST[0], FENCE_EAST[1], FENCE_Z)       # world: from x, to x, z
 
 
+def _site():
+    """The guard post with the inside of its house. The guard's bed and his chest are the scene's own.
+    For this script's own `main` only (the scripts that load this one take `GuardPost`). interior_dressing.py names prefabs (`goods`) and real
+    chests (`containers`); interior_surfaces.py gives the faces that look into a room the interior kit's slots. The outside, and everything
+    the random stream builds, stays as it was."""
+    models = os.path.dirname(os.path.dirname(_HERE))
+    dr = runpy.run_path(os.path.join(models, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+    fish = runpy.run_path(os.path.join(models, "fishery", "Source~", "build_fishery.py"), run_name="fishery_lib")   # its frame turns by a yaw
+    Room, first = dr["Room"], len(materials())
+    SiteDressing, IN = dr["bind"](first=first, centre=CENTRE, lib=dict(Frame=fish["Frame"], norm=norm, TAR=TAR, ROPE=ROPE, STRAW=dr["straw_slot"](first)))
+
+    class PostSite(dr["CourtRooms"], SiteDressing, GuardPost):
+        WORLD_FRAME, GROUND_Y = False, GROUND_WORLD_Y + GROUND
+
+        def __init__(self, *args):
+            super().__init__(*args)
+            self.start()
+
+        goods = GuardPost.goods                                       # the open piece's list, not the dressing's `goods(...)`
+
+        def solid(self, name, lo, hi, block=None):
+            self.box_collider(name, "Furniture", lo, hi)
+
+        def inside_House(self):
+            """Four sleep here: the table laid, wood and water by the hearth, one footlocker for the lot of them."""
+            x1, z1, top = HX - INNER - BOARD, HZ - INNER - BOARD, 0.76
+            f = self.m("Furniture")
+            for kit, x, z, yaw in (("Meal_Jug", -0.55, 1.2, 60.0), ("Candle_Dish", -0.62, 0.86, 0.0), ("Meal_BreadChunk", -0.4, 0.95, 20.0), ("Meal_Plate", -0.72, 0.5, 0.0)):
+                self.good(kit, x, top, z, yaw)
+            for k in range(11):                                       # split wood beside the hearth, three courses
+                row, i = (0, k) if k < 4 else (1, k - 4) if k < 8 else (2, k - 8)
+                x, y = 0.42 + i * 0.115 + row * 0.05, 0.056 + row * 0.1
+                f.log((x, y, z1 - 0.6 + self.rng.uniform(-0.04, 0.04)), (x + self.rng.uniform(-0.02, 0.02), y, z1 - 0.06), 0.055, FRAME, sides=6, rings=2, wobble=0.004)
+            self.solid("Firewood", (0.36, 0.0, z1 - 0.65), (0.86, 0.34, z1))
+            self.standing(f, x1 - 0.27, z1 - 0.28, 0.0, 0.23, 0.62, name="Cask_A")
+            self.standing(f, x1 - 0.25, z1 - 0.76, 0.0, 0.2, 0.52, name="Cask_B")
+            self.good("Meal_Mug", x1 - 0.3, 0.6, z1 - 0.3, 30.0)
+            self.good("Bucket_01", -x1 + 0.24, 0.0, 1.75, 0.0)
+            self.chest("GuardPostFootlocker", "Container_Footlocker", "GuardPostHouse", -x1 + 0.26, 0.0, -0.5, 90.0, (("Item_Bread", 1), ("Item_BoneDice", 1), ("Item_Arrow", 8), ("Item_Gold", 6)), "Beginner", "CompanyGuard_NorthPost")
+            self.mark(self.MUD, (-x1, -1.75), (0.35, -1.5), 0.55, 0.014)
+            self.mark(self.LANE, (0.25, -1.6), (0.3, 1.9), 0.5, 0.012, (0.0, 2.6))
+            self.mark(self.MARK_SOOT, (-0.35, HEARTH[2] - 0.75), (-0.35, HEARTH[2]), 0.6, 0.016)
+            IN.piece(self._piece["meshes"], self.hut_rooms("z", HX, HZ, (0.0, 0.0, 0.0), WALL, TAN, wall=INNER + BOARD * 0.5), hearths=[(HEARTH[0] + 0.25, HEARTH[1] - 0.25, 0.3, 1.36, HEARTH[2], HEARTH[3])],
+                     cut=("Frame",), skip=("Doors", "Iron", "Cloth", "Marks"))
+            for g in self.goods:
+                g.setdefault("solid", False)
+
+    return PostSite, dr["straw_material"]
+
+
 def main():
     out = os.path.dirname(_HERE)
-    post = GuardPost()
+    PostSite, straw = _site()
+    post = PostSite()
     post.build()
 
     name = "GuardPost"
@@ -1080,14 +1131,14 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = materials() + PostSite.materials(bpy) + [straw(bpy)]
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
     # the parts file goes out with the FBX, before anything else can fail: the two must never be a version apart
     parts = {"version": 3, "centre": list(CENTRE), "yaw": YAW, "floorWorldY": GROUND_WORLD_Y + GROUND, "floorAboveGround": GROUND,
              "triangles": triangles, "total": sum(triangles.values()), "pieces": list(post.pieces.values()),
-             "restricted": post.restricted(), "anchors": post.anchors}
+             "restricted": post.restricted(), "anchors": post.anchors, "containers": post.containers}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

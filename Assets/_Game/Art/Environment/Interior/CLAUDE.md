@@ -45,6 +45,9 @@ renderer, by the end of the object's name and the model's slot**, never the shar
   lanes (`MudTint`, half strength: at full strength they read as spilled paint).
 - The hung cloaks' wool (`WoolBlue`) is tinted nearly grey: a clear blue breaks the camp's palette under the cold day light.
 - **Models built with an inside already have it in slots of their own** (`In_*`, `Sm_PaintRed`; `SiteInteriors.InsideSlots`): no swap needed there.
+- **Rough stone walls seen from a room are settled** (`Surfaces.settle`, `Camp/models/warehouse/Source~/interior_surfaces.py`, used by every rubble
+  building's script): joints lapped shut and stones pulled to the wall's plane. Unsettled, the wedges between stones and the shadows of proud
+  ones read as black slits by lamplight. No triangle added, outside faces unchanged. It needs the stones' record (`Mesh.stones`, kept by `framed`).
 
 ## Pack props that go with the kit
 

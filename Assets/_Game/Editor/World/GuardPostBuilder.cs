@@ -38,7 +38,6 @@ namespace Game.Editor.World
         private const string LANTERN_PATH = "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Lantern_Hanging.prefab";
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
         private const string GLOW = "Assets/_Game/Art/Materials/Blockout_FireGlow.mat";
-        private const string MATERIAL_PREFIX = "M_Camp_";
         internal const string PIECES = "Pieces";
         internal const string HOUSE = "House";          // the bed and the chest stand in its frame
         internal const string SENTRY = "Sentry";        // the Dock Guard's day spot stands in its frame
@@ -276,6 +275,7 @@ namespace Game.Editor.World
             {
                 AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
                 Remap(MODEL_PATH);
+                SiteInteriors.RemapInside(MODEL_PATH);
             }
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(MODEL_PATH);
             var lantern = AssetDatabase.LoadAssetAtPath<GameObject>(LANTERN_PATH);
@@ -367,8 +367,8 @@ namespace Game.Editor.World
                     if ((string)mesh["part"] == BANNER) continue;   // takes the flag material
                     foreach (Material material in renderer.sharedMaterials)
                     {
-                        if (material != null && material.name.StartsWith(MATERIAL_PREFIX)) continue;
-                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to {MATERIAL_PREFIX}* (model importer, Materials tab).");
+                        if (material != null && SiteInteriors.IsCampOrKit(material.name)) continue;
+                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* or M_Int_* (model importer, Materials tab).");
                         complete = false;
                     }
                 }
@@ -583,7 +583,7 @@ namespace Game.Editor.World
             if (!TryReadPost(parts, out _, out _)) return;
             foreach (JToken token in parts["pieces"])
             {
-                var goods = (JArray)token["goods"];
+                JArray goods = SiteInteriors.NotOurs(token);
                 if (goods.Count == 0) continue;
                 Transform piece = root.Find(PIECES + "/" + (string)token["name"]);
                 if (piece == null)

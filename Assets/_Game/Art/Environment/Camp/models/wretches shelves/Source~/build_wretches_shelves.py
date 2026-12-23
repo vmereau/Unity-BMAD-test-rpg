@@ -108,7 +108,7 @@ NORTH_ENDS = (((491, 563), (491, 564)), ((497, 564), (497, 565)))
 NORTH_RIM = 565                      # the row of corners behind the north hole
 
 NOT_WALKABLE = ("Roof", "Bark", "Yard", "Rail", "Straw", "Bank", "Furniture")
-IGNORED = ("Sacks", "Blankets")
+IGNORED = ("Sacks", "Blankets", "Marks", "Rushes", "Hang")
 
 
 def P(s, off):
@@ -913,11 +913,123 @@ class Shelves(Court):
         self.goods()
 
 
+def _site():
+    """The Wretches' Shelves with a few poor things in the rooms, the hovels and the burrow, whose beds, sacks and shells are the accepted ones.
+    For this script's own `main` only (the scripts that load this one take `Shelves`). interior_dressing.py names prefabs (`goods`) and real
+    chests (`containers`); interior_surfaces.py gives the faces that look into a room the interior kit's slots. The outside, and everything
+    the random stream builds, stays as it was."""
+    models = os.path.dirname(os.path.dirname(_HERE))
+    dr = runpy.run_path(os.path.join(models, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+    fish = runpy.run_path(os.path.join(models, "fishery", "Source~", "build_fishery.py"), run_name="fishery_lib")   # its frame turns by a yaw
+    Room, first = dr["Room"], len(materials())
+    SiteDressing, IN = dr["bind"](first=first, centre=CENTRE, lib=dict(Frame=fish["Frame"], norm=norm, TAR=TAR, ROPE=ROPE, STRAW=dr["straw_slot"](first)))
+
+    class ShelvesSite(dr["CourtRooms"], SiteDressing, Shelves):
+        WORLD_FRAME, GROUND_Y = False, GROUND_WORLD_Y
+
+        def __init__(self, *args):
+            super().__init__(*args)
+            self.start()
+
+        goods = Shelves.goods                                         # the yard's barrel and sacks; the dressing's goes unused here
+
+        def m(self, part):                                            # the straw heap in the yard is a part called Straw
+            return super().m("Rushes" if part == "Straw" else part)
+
+        def sack(self, x, z, *size, **more):
+            """In a room the modelled bundle gives way to a real sack in its place (the yard keeps its own)."""
+            super().sack(x, z, *size, **more)
+            self._piece.setdefault("bags", []).append((x, z))
+
+        def end_piece(self):
+            name, bags = self._piece["name"], self._piece.pop("bags", [])
+            if name.startswith(("ShelfRoom", "Hovel", "Burrow")):
+                self.drop(("Sacks",))
+                for x, z in bags if name != "Burrow" else ():         # no room left between the burrow's beds
+                    self.good("SM_Sack_02", x, 0.0, z, (x * 97.0 + z * 53.0 + len(name) * 31.0) % 360.0)
+            super().end_piece()
+
+        def block(self, name, x, z):
+            """A sawn block with what a sleeper keeps at hand; (x, z) its middle, 0.3 m across."""
+            self.m("Things").log((x, -0.02, z), (x, 0.36, z), 0.15, FRAME, sides=9, rings=2, wobble=0.0)
+            self.solid(name, (x - 0.15, 0.0, z - 0.15), (x + 0.15, 0.36, z + 0.15))
+
+        def on_block(self, x, z, *kits):
+            for i, (kit, dx, dz, yaw) in enumerate(kits):
+                self.good(kit, x + dx, 0.36, z + dz, yaw)
+
+        def west_room(self, side, cloak):
+            w, front, back, face = WEST_ROOM
+            hw, deep = w * 0.5, front - back
+            x, z = -side * (hw - 0.27), -deep + 0.83
+            self.block("Block", x, z)
+            self.on_block(x, z, ("Candle_Dish", -0.04, 0.03, 0.0), ("Meal_Mug", 0.07, -0.07, 40.0)) if cloak else self.on_block(x, z, ("Meal_Bowl", 0.0, 0.0, 0.0))
+            if cloak:
+                self.good("Cloak_Hung", side * (hw - 0.09), 1.72, -0.5, 270.0 if side > 0 else 90.0)
+            else:
+                self.good("SM_WickedBasket_01a", side * (hw - 0.3), 0.0, -0.3, 0.0, 0.8)
+            self.lined(hw, deep, front - face)
+
+        def north_room(self, side, kits, hung):
+            w, front, back, face = NORTH_ROOM
+            hw = w * 0.5
+            x, z = side * (hw - 0.28), -0.95
+            self.block("Block", x, z)
+            self.on_block(x, z, *kits)
+            self.good(*hung(side * (hw - 0.09), 270.0 if side > 0 else 90.0))
+            self.lined(hw, back - front, face - front)
+
+        def lined(self, hw, deep, rock):
+            IN.piece(self._piece["meshes"], [Room(-hw + 0.05, hw - 0.05, 0.0, ROOM_FRONT + 0.1, -deep, -0.005)], cut=("Frame",), skip=("Roof", "Bark", "Sacks", "Blankets", "Things"))
+
+        def inside_ShelfRoom_1(self):
+            self.west_room(1, True)
+
+        def inside_ShelfRoom_2(self):
+            self.west_room(-1, False)
+
+        def inside_ShelfRoom_3(self):
+            self.north_room(1, (("Candle_Dish", -0.03, 0.04, 0.0), ("Meal_Bowl", 0.05, -0.06, 0.0)), lambda x, yaw: ("Cloak_Hung", x, 1.72, -0.5, yaw))
+
+        def inside_ShelfRoom_4(self):
+            self.north_room(-1, (("Meal_Jug", 0.0, 0.0, 30.0),), lambda x, yaw: ("SM_Rope_Bundle_01", x + 0.05, 1.3, -0.5, yaw, 0.5, (90.0, 0.0)))
+
+        def hovel(self, style, kits, *more):
+            w, dep, front, back = HUT
+            hw, hd = w * 0.5, dep * 0.5
+            s = 1 if style % 2 else -1                                # the side away from the door, where the sack stands
+            x, z = s * (hw - 0.28), hd - 1.02
+            self.block("Block", x, z)
+            self.on_block(x, z, *kits)
+            for kit, px, y, pz, yaw, *rest in more:
+                self.good(kit, s * px, y, pz, yaw if s > 0 else -yaw, *rest)
+            IN.piece(self._piece["meshes"], [Room(-hw + 0.05, hw - 0.05, 0.0, front + 0.1, -hd + 0.05, hd - 0.055)], cut=("Frame",), skip=("Roof", "Bark", "Sacks", "Blankets", "Things"))
+
+        def inside_Hovel_1(self):
+            self.hovel(1, (("Candle_Dish", -0.03, 0.04, 0.0), ("Meal_Mug", 0.05, -0.07, 0.0)), ("Cloak_Hung", HUT[0] * 0.5 - 0.09, 1.7, 0.2, 270.0))
+
+        def inside_Hovel_2(self):
+            self.hovel(2, (("Meal_Bowl", -0.02, 0.0, 0.0),), ("SM_WickedBasket_01a", -HUT[0] * 0.5 + 0.28, 0.0, 0.1, 30.0, 0.8))
+
+        def inside_Hovel_3(self):
+            self.hovel(3, (("Meal_Jug", 0.0, 0.03, 200.0),), ("Bucket_01", -HUT[0] * 0.5 + 0.26, 0.0, 0.12, 0.0))
+
+        def inside_Hovel_4(self):
+            self.hovel(4, (("Candle_Dish", -0.03, 0.04, 0.0), ("Meal_Mug", 0.06, -0.07, 0.0)), ("SM_Rope_Bundle_01", HUT[0] * 0.5 - 0.14, 1.25, 0.2, 270.0, 0.5, (90.0, 0.0)))
+
+        def inside_Burrow(self):
+            self.block("Block", 0.0, BURROW_BACK - 0.3)
+            self.on_block(0.0, BURROW_BACK - 0.3, ("Candle_Dish", 0.03, 0.03, 0.0), ("Meal_Bowl", -0.05, -0.05, 0.0))
+
+    return ShelvesSite, dr["straw_material"]
+
+
 def main():
     out = os.path.dirname(_HERE)
     with open(os.path.join(_HERE, "wretches_shelves_ground.json")) as f:
         ground = json.load(f)
-    shelves = Shelves(ground)
+    ShelvesSite, straw = _site()
+    shelves = ShelvesSite(ground)
     shelves.build()
 
     name = "WretchesShelves"
@@ -943,13 +1055,13 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = materials() + ShelvesSite.materials(bpy) + [straw(bpy)]
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
     # the parts file goes out with the FBX, before anything else can fail: the two must never be a version apart
     parts = {"version": 2, "centre": list(CENTRE), "groundWorldY": GROUND_WORLD_Y, "triangles": triangles, "total": sum(triangles.values()),
-             "pieces": list(shelves.pieces.values()), "holes": ground["holes"],
+             "pieces": list(shelves.pieces.values()), "containers": [], "holes": ground["holes"],
              "bank": {"minX": ground["minX"], "minZ": ground["minZ"], "cell": ground["cell"], "heights": ground["heights"]},
              "perchTopWorldY": GROUND_WORLD_Y + PERCH_TOP, "deckWorldY": GROUND_WORLD_Y + DECK}
     with open(os.path.join(out, name + ".json"), "w") as f:

@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Ga_Straw
+    second: {fileID: 2100000, guid: 7978633dfbdd77b4d9125fc6a420b8ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: In_Board
     second: {fileID: 2100000, guid: 0fc345ae590df044eb25310e8d12d21f, type: 2}
   - first:

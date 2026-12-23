@@ -92,7 +92,7 @@ namespace Tests.EditMode
                             break;
                     }
                     foreach (Material material in part.GetComponent<MeshRenderer>().sharedMaterials)
-                        Assert.IsTrue(material != null && material.name.StartsWith("M_Camp_"), $"{name}/{part.name}: camp material");
+                        Assert.IsTrue(material != null && SiteInteriors.IsCampOrKit(material.name), $"{name}/{part.name}: camp material");
                 }
                 int colliders = ((JArray)token["colliders"]).Count;
                 Transform holder = piece.Find("Colliders");

@@ -125,7 +125,7 @@ LANDING_CASKS = ((41.2, 16.1), (41.3, 16.95))
 
 # Masonry is baked as it is: a sill or a wall top right under a walked floor would cut that floor if it were Not Walkable
 NOT_WALKABLE = ("Roof", "Furniture", "Yard", "Porch", "Bark", "Rails", "Doors", "Hearth")
-IGNORED = ("Cloth", "Sacks", "Blankets", "Leaf", "Ceiling", "Iron", "Patches")
+IGNORED = ("Cloth", "Sacks", "Blankets", "Leaf", "Ceiling", "Iron", "Patches", "Marks", "Straw", "Hang", "Rope")
 LISTS = ("walk", "colliders", "notWalkable", "lanterns", "lights", "goods")
 
 
@@ -1048,10 +1048,205 @@ def check_holes():
     return [passage, room]
 
 
+def _site():
+    """The gang corner with its insides, for this script's own `main` only (the scripts that load this one take `Corner`).
+    interior_dressing.py names prefabs (`goods`) and real chests (`containers`); interior_surfaces.py gives the faces that look
+    into a room the interior kit's slots. The outside, and everything the random stream builds, stays as it was."""
+    dr = runpy.run_path(os.path.join(_MODELS, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+    Room, first = dr["Room"], len(materials())
+    SiteDressing, IN = dr["bind"](first=first, centre=CENTRE, lib=dict(Frame=_BOSS["_FISH"]["Frame"], norm=norm, TAR=TAR, ROPE=ROPE, STRAW=dr["straw_slot"](first)))
+    IN.rules["Ceiling"] = {WOOD: 3}
+    W = POST + BOARD                                                  # from a wall's outer line to its boards' inner face
+
+    class CornerSite(dr["CourtRooms"], SiteDressing, Corner):
+        def __init__(self, ground):
+            super().__init__(ground)
+            self.start()
+
+        cask, lying = Corner.cask, SiteDressing.cask                  # the corner's own casks stand; the dressing's lie
+
+        def pegs(self, x, y, z, yaw, cloak=None):
+            """A peg rail on a wall, its middle; a cloak on it, `cloak` metres along."""
+            self.good("PegRail", x, y, z, yaw)
+            if cloak is not None:
+                a = math.radians(yaw)
+                self.good("Cloak_Hung", x + math.cos(a) * cloak + math.sin(a) * 0.03, y - 0.02, z - math.sin(a) * cloak + math.cos(a) * 0.03, yaw)
+
+        # -- the long room: where the gang eats and sleeps ---------------------------------------------
+        def inside_LongRoom(self):
+            x0, x1, z0, z1 = LONG
+            fl, tan = LONG_FLOOR, (LONG_ROOF[1] - LONG_ROOF[0]) / (LONG[3] - LONG[2])
+            self.drop(("Furniture", "Blankets", "Sacks"), ("Bunk_*", "Table", "Bench_A", "Bench_B", "Cask", "Crate_*"))
+            f, frame = self.m("Furniture"), self.m("Frame")
+            wx0, wx1, wz0, wz1 = x0 + W, x1 - W, z0 + W, z1 - W          # the boards' inner faces
+            # beds, heads to the palisade: two bunks and a pallet bed, Silas and Cassius stand at their feet at night
+            self.goods((("Bed_Bunk", 22.6, fl, wz0 + 1.03, 90.0), ("Bed_Bunk", 24.62, fl, wz0 + 1.03, 90.0), ("Bed_WorkerPallet", 26.85, fl, wz0 + 1.03, 90.0)))
+            self.side_stool("BedStand", 25.62, wz0 + 0.24, y=fl, top=0.44, half=0.16)
+            self.goods((("Candle_Dish", 25.62, fl + 0.44, wz0 + 0.24, 20.0), ("Meal_Mug", 25.72, fl + 0.44, wz0 + 0.15, 120.0)))
+            self.pegs(26.85, fl + 1.72, wz0, 0.0)
+            # the table in the middle, as it was: dice, drink, what is left of a meal
+            tx, tz, t = 25.45, 13.5, fl + 0.765
+            self.good("Table_Trestle_A", tx, fl, tz, 0.0)
+            self.goods((("Seat_TableBench", tx, fl, tz - 0.63, 0.0), ("Seat_TableBench", tx, fl, tz + 0.63, 180.0)))
+            self.goods((("Meal_Jug", tx + 0.1, t, tz + 0.04, 40.0), ("Meal_Mug", tx - 0.55, t, tz - 0.2, 10.0), ("Meal_Mug", tx + 0.5, t, tz + 0.22, 200.0), ("Meal_Mug", tx - 0.2, t, tz + 0.24, 80.0),
+                        ("Meal_Bowl", tx + 0.72, t, tz - 0.12, 0.0), ("Meal_BreadChunk", tx + 0.42, t, tz - 0.16, 60.0), ("Candle_Dish", tx - 0.86, t, tz + 0.06, 0.0), ("Paper_03", tx - 0.62, t, tz + 0.12, 30.0, 0.7)))
+            for a, b, h in ((-0.34, -0.06, 0.0), (-0.28, -0.1, 0.8), (-0.4, -0.16, 0.3)):          # dice
+                f.framed((tx + a, t + 0.008, tz + b), (math.cos(h), 0.0, math.sin(h)), (0.0, 1.0, 0.0), (-math.sin(h), 0.0, math.cos(h)), (0.008, 0.008, 0.008), 0, PALE)
+            # the hearth's own things: a pot on its stone, split logs beside it, irons on the wall
+            hx1, hz0, hz1 = HEARTH[1], HEARTH[2], HEARTH[3]
+            self.good("SM_KettlePot_01", hx1 - 0.2, fl + 0.34, hz0 + 0.5, 30.0, 0.7)
+            for k, (z, y) in enumerate(((0.12, 0.07), (0.27, 0.07), (0.42, 0.07), (0.19, 0.19), (0.34, 0.19), (0.27, 0.31))):
+                f.log((wx0 + 0.04, fl + y, hz1 + 0.16 + z), (wx0 + 0.56, fl + y + 0.005, hz1 + 0.15 + z), 0.066, self.OAK, sides=7, rings=2, wobble=0.004)
+            self.solid("Logs", (wx0, fl, hz1 + 0.16), (wx0 + 0.6, fl + 0.4, hz1 + 0.7), block=0.05)
+            # the north end: what the gang has taken in. Casks lying in a cradle, crates, sacks, a shelf over them
+            z = wz1 - 0.42
+            for k, x in enumerate((22.5, 23.12)):
+                self.lying(f, x, fl + 0.09, z, 90.0, 0.29, 0.72, tap=k == 1)
+            for s in (-0.22, 0.22):
+                f.box((22.15, fl, z + s - 0.05), (23.45, fl + 0.11, z + s + 0.05), 0, self.OAK)
+            self.solid("Casks", (22.12, fl, wz1 - 0.8), (23.46, fl + 0.68, wz1), block=0.05)
+            self.packing(f, 24.02, fl, wz1 - 0.36, 3.0, 0.78, 0.6, 0.56, name="Crate_A")
+            self.packing(f, 24.05, fl + 0.56, wz1 - 0.35, -7.0, 0.6, 0.48, 0.42)
+            for x, y, zz, yaw in ((27.38, 0.0, 16.56, 85.0), (27.4, 0.24, 16.5, 97.0), (26.72, 0.0, 16.58, 8.0)):
+                self.good("SM_Sack_02", x, fl + y, zz, yaw)
+            self.solid("Sacks", (wx1 - 0.78, fl, 16.25), (wx1, fl + 0.42, wz1), block=0.05)
+            for sy in (1.35, 1.8):
+                f.box((22.2, fl + sy - 0.035, wz1 - 0.3), (24.2, fl + sy, wz1 - 0.01), 0, self.BOARD)
+                for x in (22.4, 23.2, 24.0):
+                    f.beam((x, fl + sy - 0.05, wz1 - 0.26), (x, fl + sy - 0.28, wz1 - 0.02), 0.035, 0.04, self.OAK, up=(1.0, 0.0, 0.0))
+            self.goods((("Jug_01", 22.5, fl + 1.35, wz1 - 0.16, 0.0, 0.5), ("Jug_02", 22.85, fl + 1.35, wz1 - 0.17, 90.0, 0.5), ("SM_Bottle_01a", 23.3, fl + 1.35, wz1 - 0.15, 0.0), ("SM_Bottle_03a", 23.45, fl + 1.35, wz1 - 0.17, 40.0),
+                        ("Meal_Bowl", 23.85, fl + 1.35, wz1 - 0.16, 0.0), ("SM_WickedBasket_01a", 22.65, fl + 1.8, wz1 - 0.16, 10.0, 0.8), ("SM_Rope_Bundle_01", 23.6, fl + 1.8, wz1 - 0.16, 0.0, 0.42)))
+            self.good("Cloak_Hung", 24.75, fl + 1.63, wz1 - 0.05, 180.0)                              # on the rail the room already had
+            self.chest("LongRoomChest", "Container_CompanyChest", "GangLongRoom", 25.66, fl, wz1 - 0.38, 180.0,
+                       (("Item_SilverPlate", 1), ("Item_Lockpick", 2), ("Item_Gold", 12)), "Expert", "Silas")
+            self.chest("SilasBox", "Container_WorkerBox_A", "GangLongRoom", wx1 - 0.3, fl, 15.4, 270.0,
+                       (("Item_Gold", 6), ("Item_BoneDice", 1), ("Item_Beer", 1)), "Beginner", "Silas")
+            self.chest("CassiusBox", "Container_WorkerBox_B", "GangLongRoom", wx0 + 0.27, fl, 12.35, 90.0,
+                       (("Item_WhittledFigure", 1), ("Item_ClayPipe", 1), ("Item_Gold", 4)), "Beginner", "Cassius")
+            # worn from the door to the table, dirt inside the door, ash before the hearth
+            self.mark(self.LANE, (27.5, 13.3), (26.8, 13.3), 0.5, fl + 0.006)
+            self.mark(self.LANE, (26.95, 14.7), (24.3, 15.2), 0.4, fl + 0.007, (0.0, 1.4))
+            self.mark(self.MUD, (27.8, 13.3), (26.9, 13.3), 0.6, fl + 0.008)
+            self.mark(self.MARK_SOOT, (hx1 - 0.05, (hz0 + hz1) * 0.5), (hx1 + 0.55, (hz0 + hz1) * 0.5), 0.6, fl + 0.007)
+            self.rushes(23.6, fl, 10.9, 0.35, 0.9, 16)
+            self.rushes(25.7, fl, 11.3, 0.45, 0.6, 14)
+            self.rushes(26.7, fl, 16.1, 0.4, 0.3, 10)
+            line = POST + BOARD * 0.5
+            room = Room(x0 + line, x1 - line, fl, 9.0, z0 + line, z1 - line, roof=("x", z1, LONG_ROOF[1] - 0.012, tan))
+            IN.piece(self._piece["meshes"], [room], hearths=[(HEARTH[0] - 0.1, HEARTH[1] - 0.05, fl + 0.3, fl + 1.35, hz0 + 0.28, hz1 - 0.28)])
+
+        # -- the smoke den: open to the square, its frame and canvas as accepted ---------------------------
+        def inside_Den(self):
+            g = DEN_FLOOR - 0.02
+            self.goods((("Meal_Mug", 38.8, g + 0.44, 10.45, 30.0), ("SM_Bottle_01a", 40.2, g + 0.44, 10.4, 0.0),
+                        ("Meal_Bowl", 41.65, g + 0.44, 11.0, 0.0), ("Jug_03", 41.72, g + 0.44, 11.85, 0.0, 0.5), ("Candle_Dish", 40.63, g + 0.4, 14.5, 0.0), ("SM_WickedBasket_01a", 41.62, g, 13.92, 20.0),
+                        ("Scale_01", 41.2, g + 0.5, 14.62, 180.0, 0.6)))
+            self.chest("DenSellerBox", "Container_WorkerBox_B", "SmokeDen", 40.1, g, 14.72, 180.0,
+                       (("Item_ClayPipe", 2), ("Item_HealingPlant", 2), ("Item_Gold", 5)), "Beginner", None)
+
+        # -- the boss's cellar (artwork G6) ----------------------------------------------------------------
+        def inside_Cellar(self):
+            rx0, rx1, rz0, rz1 = ROOM
+            fl = CELLAR_FLOOR
+            self.drop(("Furniture", "Sacks"), ("Cask_*", "Crate_*"))
+            f = self.m("Furniture")
+            for k, (x, z, r, h) in enumerate(((46.72, 14.1, 0.33, 0.92), (47.42, 14.12, 0.32, 0.9), (48.1, 14.1, 0.33, 0.92), (47.75, 13.52, 0.31, 0.86))):
+                self.standing(f, x, z, fl, r, h, name="Cask_%d" % k)
+            self.packing(f, rx1 - 0.44, fl, rz1 - 0.4, 3.0, 0.78, 0.62, 0.6, name="Crate_A")
+            self.packing(f, rx1 - 0.46, fl + 0.6, rz1 - 0.4, -6.0, 0.62, 0.5, 0.45, name="Crate_C")
+            self.packing(f, rx1 - 1.28, fl, rz1 - 0.37, -4.0, 0.68, 0.56, 0.52, name="Crate_B")
+            self.good("SM_Sack_02", rx1 - 1.28, fl + 0.52, rz1 - 0.38, 12.0)
+            for x, y, z, yaw in ((47.0, 0.0, 11.36, 0.0), (47.62, 0.0, 11.38, 8.0), (47.3, 0.24, 11.37, -5.0)):
+                self.good("SM_Sack_02", x, fl + y, z, yaw)
+            self.solid("Sacks", (46.62, fl, rz0), (48.0, fl + 0.4, 11.72), block=0.05)
+            # a rack of planks against the south wall: small dear things
+            x0, x1, d = 48.35, 49.75, 0.36
+            for x in (x0 + 0.03, x1 - 0.03):
+                for z in (rz0 + 0.06, rz0 + d - 0.02):
+                    f.box((x - 0.03, fl, z - 0.03), (x + 0.03, fl + 1.5, z + 0.03), 1, self.OAK)
+            for y in (0.25, 0.85, 1.42):
+                for a, b in f.rows(rz0 + 0.03, rz0 + d + 0.01, 0.17):
+                    f.box((x0 - 0.02, fl + y - 0.03, a + 0.002), (x1 + 0.02, fl + y, b - 0.002), 0, self.BOARD)
+            self.solid("Rack", (x0 - 0.03, fl, rz0), (x1 + 0.03, fl + 1.5, rz0 + d + 0.02), block=0.05)
+            zm = rz0 + 0.2
+            self.goods((("Jug_01", 48.55, fl + 0.25, zm, 0.0), ("Jug_02", 48.95, fl + 0.25, zm, 70.0), ("SM_WickedBasket_01a", 49.42, fl + 0.25, zm, 0.0, 0.9), ("SM_Bottle_01a", 48.5, fl + 0.85, zm, 0.0),
+                        ("SM_Bottle_03a", 48.63, fl + 0.85, zm + 0.04, 0.0), ("SM_Bottle_01a", 48.78, fl + 0.85, zm - 0.03, 60.0), ("Glass_Jar_01", 49.1, fl + 0.85, zm, 0.0), ("Books_Preset_04", 49.5, fl + 0.85, zm, 180.0, 0.5),
+                        ("SM_Rope_Bundle_01", 48.7, fl + 1.42, zm, 0.0, 0.42), ("Scroll_01", 49.3, fl + 1.42, zm, 20.0), ("Candle_Dish", 49.6, fl + 1.42, zm, 0.0)))
+            self.chest("BossStrongbox", "Container_Strongbox", "BossCellar", rx1 - 0.36, fl, 12.9, 270.0, (("Item_Gold", 40), ("Item_PewterGoblet", 1), ("Item_SilverPlate", 1)), "Expert", None)
+            self.chest("BossStolenChest", "Container_CompanyChest", "BossCellar", rx1 - 0.4, fl, 11.78, 270.0, (("Item_IronIngot", 2), ("Item_Lockpick", 3), ("Item_TallowCandle", 2)), "Expert", None)
+            self.mark(self.MUD, (rx0 + 0.1, 13.0), (rx0 + 1.4, 12.85), 0.62, fl + 0.008)
+            self.mark(self.MUD, (rx0 + 1.2, 12.55), (rx0 + 2.9, 12.45), 0.55, fl + 0.009)
+            t = 0.2
+            pz0, pz1 = PASSAGE_Z
+            rooms = [Room(rx0 - t, rx1 + t, fl, HALL_FLOOR - 0.05, rz0 - t, rz1 + t),
+                     Room(WALL_A[1] - 0.1, rx0, DEN_FLOOR, HALL_FLOOR, pz0 - 0.12, pz1 + 0.12)]
+            IN.piece(self._piece["meshes"], rooms, cut=("Frame",))
+
+        # -- Ketch's room: his bed, his bottle and his shelf are the scene's ---------------------------------
+        def inside_KetchRoom(self):
+            mx, mz, hc, hr = KETCH
+            g = self._o[1]
+            self.drop(("Sacks", "Furniture"), ("CrateTable",))
+            f = self.m("Furniture")
+            wx0, wx1, wz1 = mx - hr + W, mx + hr - W, mz + hc - W
+            f.box((wx0, g + 1.295, mz - 0.6), (wx0 + 0.24, g + 1.33, mz + 0.3), 2, self.BOARD)                 # his shelf, same place and same height
+            for z in (-0.5, 0.2):
+                f.beam((wx0 + 0.19, g + 1.28, mz + z), (wx0 + 0.01, g + 1.08, mz + z), 0.032, 0.036, self.OAK)
+            self.goods((("Meal_Bowl", wx0 + 0.12, g + 1.33, mz - 0.45, 0.0), ("Candle_Dish", wx0 + 0.12, g + 1.33, mz + 0.18, 0.0)))
+            # a cask for a table, a stool at it
+            self.standing(f, wx1 - 0.42, wz1 - 0.42, g, 0.31, 0.74, name="CaskTable")
+            self.goods((("Meal_Mug", wx1 - 0.5, g + 0.71, wz1 - 0.36, 20.0), ("Meal_Jug", wx1 - 0.32, g + 0.71, wz1 - 0.5, 200.0), ("Seat_KitStool", wx1 - 0.5, g, wz1 - 1.05, 0.0)))
+            self.chest("KetchBox", "Container_WorkerBox_A", "KetchRoom", wx1 - 0.29, g, mz - 0.5, 270.0, (("Item_Gold", 5), ("Item_Beer", 2), ("Item_SaltPork", 1)), "Beginner", "GangDoorman")
+            self.pegs(wx1, g + 1.72, mz - 0.35, 270.0, cloak=0.25)
+            self.good("Bucket_01", mx + 0.75, g, mz - hc + W + 0.22, 30.0)
+            self.mark(self.LANE, (mx, mz - hc + 0.5), (mx, mz + 0.7), 0.45, g + 0.012, (0.0, 1.5))
+            self.rushes(mx - 0.1, g + 0.004, mz + 0.6, 0.4, 0.7, 14)
+            IN.piece(self._piece["meshes"], self.hut_rooms("x", hc, hr, (mx, g, mz), EAVE, TAN), cut=("Frame",))
+
+        # -- the enforcers' twin hut ----------------------------------------------------------------------
+        def inside_TwinHut(self):
+            mx, mz, hc, hr = TWIN
+            fl = TWIN_FLOOR
+            self.drop(("Blankets", "Sacks"), ("Pallet_*", "Crate_*"))
+            keep = self.m("Furniture")
+            bench = Mesh(self.rng)                                    # the porch bench is outside, and stays: its faces lie before the wall
+            back = len(bench.verts)
+            for face, uv, mat, soft in zip(keep.faces, keep.uvs, keep.mats, keep.smooth):
+                if max(-keep.verts[v][1] for v in face) < mz - hc + 0.02:
+                    base = len(bench.verts)
+                    bench.verts.extend(keep.verts[v] for v in face)
+                    bench.faces.append(list(range(base, base + len(face)))), bench.uvs.append(uv), bench.mats.append(mat), bench.smooth.append(soft)
+            self._piece["meshes"]["Furniture"] = f = bench
+            wz0, wz1 = mz - hc + W, mz + hc - W
+            for side, x0, x1 in ((0, mx - hr + W, mx - 0.04), (1, mx + 0.04, mx + hr - W)):
+                self.good("Bed_WorkerPallet", x0 + 1.06, fl, wz1 - 0.56, 180.0)
+                far = x1 - 0.34
+                self.side_stool("BedStand_%d" % side, far, wz1 - 0.28, y=fl, top=0.44)
+                self.goods((("Candle_Dish", far, fl + 0.44, wz1 - 0.28, 0.0), ("Meal_Mug", far - 0.02, fl + 0.44, wz1 - 0.4, 50.0 + 90.0 * side)))
+                self.rushes(x0 + 1.0, fl, wz1 - 1.25, 0.8, 0.25, 12)
+            # west: pegs, a box, a tub; east: a round of dice, a sack of somebody's flour
+            x0, x1 = mx - hr + W, mx + hr - W
+            self.pegs(x0, fl + 1.72, mz - 0.45, 90.0)
+            self.chest("TwinHutBox_West", "Container_WorkerBox_A", "GangTwinHut_West", mx - 0.36, fl, mz - 0.55, 270.0, (("Item_Bread", 1), ("Item_TinWhistle", 1), ("Item_Gold", 3)), "Beginner", None)
+            self.goods((("Bucket_01", x0 + 0.24, fl, wz0 + 0.3, 0.0), ("SM_Rope_Bundle_01", x0 + 0.3, fl, mz - 0.15, 0.0, 0.5)))
+            self.pegs(x1, fl + 1.72, mz - 0.45, 270.0)
+            self.chest("TwinHutBox_East", "Container_WorkerBox_B", "GangTwinHut_East", mx + 0.33, fl, mz - 0.55, 90.0, (("Item_ClayCup", 1), ("Item_Onion", 2), ("Item_Gold", 4)), "Beginner", None)
+            self.goods((("Seat_KitStool", x1 - 0.42, fl, mz - 0.75, 270.0), ("SM_Sack_01", x1 - 0.3, fl, mz - 0.12, 40.0)))
+            for a, b in TWIN_DOORS:
+                x = (a + b) * 0.5
+                self.mark(self.LANE, (x, mz - hc + 0.5), (x, mz + 0.35), 0.4, fl + 0.006, (0.0, 1.5))
+                self.mark(self.MUD, (x, mz - hc + 0.1), (x, mz - hc + 0.9), 0.48, fl + 0.008)
+            rooms = self.hut_rooms("x", hc, hr, (mx, fl, mz), EAVE, TAN)
+            IN.piece(self._piece["meshes"], rooms, cut=("Frame",), skip=("Masonry", "Porch", "Deck", "Doors", "Iron"))
+
+    return CornerSite, dr["straw_material"]
+
+
 def main():
     out = os.path.dirname(_HERE)
     cells = check_holes()
-    site = Corner(Ground(os.path.join(_HERE, "gang_corner_ground.json")))
+    CornerSite, straw = _site()
+    site = CornerSite(Ground(os.path.join(_HERE, "gang_corner_ground.json")))
     site.build()
 
     name = "GangCorner"
@@ -1082,7 +1277,7 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = materials() + CornerSite.materials(bpy) + [straw(bpy)]
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
@@ -1092,7 +1287,8 @@ def main():
              "pieces": list(site.pieces.values()), "doors": site.doors, "anchors": site.anchors,
              "holes": [[round(v, 4) for v in c] for c in cells], "holeRects": [list(r) for r in HOLES],
              "cellar": {"floorWorldY": CELLAR_FLOOR, "room": list(ROOM), "passage": list(PASSAGE_Z), "hall": [HOUSE[0], HALL_FLOOR, HOUSE[2]],
-                        "restricted": list(RESTRICTED)}}
+                        "restricted": list(RESTRICTED)},
+             "containers": site.containers}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

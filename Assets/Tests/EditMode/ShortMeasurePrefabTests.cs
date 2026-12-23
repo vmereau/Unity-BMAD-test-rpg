@@ -339,7 +339,7 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_TheHearthsAreClockHearths_AndTheCellarBurnsAtAllHours()
         {
-            var night = new List<string> { "HallLantern", "GalleryCandle", "GuardsLantern", "DoorLantern", "KitchenLantern", "Room1Candle", "Room2Candle", "Room3Candle", "DormitoryCandle", "KeeperCandle", "KitchenCandle" };
+            var night = new List<string> { "HallLantern", "GalleryCandle", "GuardsLantern", "StoreLantern", "CaskLantern", "DoorLantern", "KitchenLantern", "Room1Candle", "Room2Candle", "Room3Candle", "DormitoryCandle", "KeeperCandle", "KitchenCandle" };
             // The kitchen's fire is the bread oven's, a cooking station of the scene: the prefab keeps its chimney smoke only.
             var fires = new List<string> { "HallHearthFire", "GuardsHearthFire" };
             int cellar = 0;

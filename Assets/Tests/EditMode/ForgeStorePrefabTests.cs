@@ -13,7 +13,7 @@ namespace Tests.EditMode
     /// The contract the game relies on in the generated forge and Company store prefab (Tools/World/Build Forge Store
     /// Prefab), with every piece where the model script put it: the doorways are high and wide enough and stand clear,
     /// the cart passage, the wood road and the timberworks lane are free, the anvil can be walked round, both ladders
-    /// have room for a climber, the rooms hold their beds and chests, the five lights follow the clock, and every piece
+    /// have room for a climber, the rooms hold their beds and chests, the seven lights follow the clock, and every piece
     /// is one movable object. Sizes come from the model's parts file.
     /// </summary>
     public class ForgeStorePrefabTests
@@ -270,7 +270,7 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_OffByDefault_EachWithTheRange()
         {
-            foreach (string name in new[] { "HearthEmbers", "PassageLantern", "PorchLantern", "EdricCandle", "StoreCandle", "ShopCandle" })
+            foreach (string name in new[] { "HearthEmbers", "PassageLantern", "PorchLantern", "ForgeLantern", "EdricCandle", "StoreCandle", "ShopCandle" })
             {
                 Transform holder = Piece(RANGE).Find(name);
                 Assert.IsNotNull(holder, name);
@@ -281,7 +281,7 @@ namespace Tests.EditMode
                 Assert.IsNotNull(light, name);
                 Assert.IsFalse(light.enabled, name + ": the clock switches it on");
             }
-            Assert.AreEqual(6, _instance.GetComponentsInChildren<Light>(true).Length, "no other light (a kit prop's, always on)");
+            Assert.AreEqual(7, _instance.GetComponentsInChildren<Light>(true).Length, "no other light (a kit prop's, always on)");
         }
 
         [Test]

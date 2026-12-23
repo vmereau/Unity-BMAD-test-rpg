@@ -8,7 +8,7 @@
  "floorWorldY": 2.65,
  "floorAboveGround": 0.15,
  "triangles": {
-  "House_Frame": 864,
+  "House_Frame": 1114,
   "House_Walls": 1584,
   "House_Rubble": 624,
   "House_Floor": 392,
@@ -16,8 +16,9 @@
   "House_Doors": 200,
   "House_Iron": 72,
   "House_Hearth": 1164,
-  "House_Furniture": 712,
+  "House_Furniture": 1548,
   "House_Cloth": 160,
+  "House_Marks": 10,
   "Store_Store": 1556,
   "Fence_East_Fence": 3344,
   "Fence_West_Fence": 742,
@@ -41,7 +42,7 @@
   "DryingLine_Yard": 124,
   "DryingLine_Cloth": 80
  },
- "total": 23788,
+ "total": 24884,
  "pieces": [
   {
    "name": "House",
@@ -488,6 +489,63 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Firewood",
+     "group": "Furniture",
+     "centre": [
+      0.61,
+      0.17,
+      2.685
+     ],
+     "size": [
+      0.5,
+      0.34,
+      0.65
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_A",
+     "group": "Furniture",
+     "centre": [
+      1.39,
+      0.31,
+      2.73
+     ],
+     "size": [
+      0.46,
+      0.62,
+      0.46
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_B",
+     "group": "Furniture",
+     "centre": [
+      1.41,
+      0.26,
+      2.25
+     ],
+     "size": [
+      0.4,
+      0.52,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [],
@@ -577,6 +635,103 @@
      ],
      "scale": 1.0,
      "solid": false
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      -0.55,
+      0.76,
+      1.2
+     ],
+     "euler": [
+      0.0,
+      60.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.62,
+      0.76,
+      0.86
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_BreadChunk",
+     "position": [
+      -0.4,
+      0.76,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Plate",
+     "position": [
+      -0.72,
+      0.76,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      1.36,
+      0.6,
+      2.71
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -1.42,
+      0.0,
+      1.75
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
     }
    ],
    "meshes": [
@@ -628,6 +783,11 @@
     {
      "object": "House_Cloth",
      "part": "Cloth",
+     "nav": "ignore"
+    },
+    {
+     "object": "House_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -2484,5 +2644,38 @@
    -24.5,
    54.5
   ]
- }
+ },
+ "containers": [
+  {
+   "name": "GuardPostFootlocker",
+   "kind": "Container_Footlocker",
+   "room": "GuardPostHouse",
+   "position": [
+    -1.4,
+    2.65,
+    -0.5
+   ],
+   "yaw": 90.0,
+   "lock": "Beginner",
+   "owner": "CompanyGuard_NorthPost",
+   "items": [
+    {
+     "item": "Item_Bread",
+     "count": 1
+    },
+    {
+     "item": "Item_BoneDice",
+     "count": 1
+    },
+    {
+     "item": "Item_Arrow",
+     "count": 8
+    },
+    {
+     "item": "Item_Gold",
+     "count": 6
+    }
+   ]
+  }
+ ]
 }

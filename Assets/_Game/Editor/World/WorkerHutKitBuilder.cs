@@ -53,6 +53,8 @@ namespace Game.Editor.World
 
         // Weight poles: two per slope, parallel to the ridge, lashed round the barge boards at both ends.
         private const string MODELS = "Assets/_Game/Art/Environment/Camp/models/";
+        /// <summary>What stands in the camp's huts, for <see cref="SiteInteriors"/>; written by <c>dress_huts.py</c>.</summary>
+        internal const string INTERIORS_PATH = MODELS + "worker hut/WorkerHutInteriors.json";
         internal const string ROOF_POLE = MODELS + "roof pole/RoofPole.fbx";
         internal const string ROOF_LASHING = MODELS + "roof pole/RoofLashing.fbx";
         private const float POLE_MODEL_LENGTH = 3.7f;

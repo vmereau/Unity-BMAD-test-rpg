@@ -16,7 +16,7 @@
 session: `runpy.run_path(path, run_name="east_court_lib")`, then `ns["main"]()`.
 
 - **One wood.** The library's wood slots are remapped to `M_Camp_HutShell` / `M_Camp_HutShellDark`; parts named
-  `Blankets`, `Sacks`, `Cloth`, `Bark` take `M_Camp_WoolGrey`, `M_Camp_SackCloth`, `M_Camp_Tarp`,
+  `Cloth`, `Bark` take `M_Camp_Tarp`,
   `M_Camp_PalisadeLog` (`EastCourtBuilder.PartMaterials`).
 - **Pieces** (`Root/Pieces/<name>`, 22; about 21,000 triangles): `Bunkhouse`, `TwinHut`, `LongHut`,
   `SleepingShed`, `Fire`, `Seat_A/B/C`, `Stool`, `LanternPole`, `Woodpile`, `ChoppingBlock`, `Barrel_Shed`,
@@ -57,3 +57,9 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
 - The clutter anchor on `Fire` uses footprint 0.8: the ring's box collider (0.62 half) rejects pieces nearer.
 - `EveryDoorway_…StandsClear` tests the prefab alone: it does not see a doorway shut in by another piece. Ask the
   NavMesh for a path into every room after a layout change.
+
+## Inside
+
+Furniture, small goods and chests are hand-owned objects under `Camp/EastCourt/Interior` and `Camp/EastCourt/Chests`, put there by
+`Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
+The bunkhouse, twin hut and long hut have eight `Bed_WorkerPallet`; the shed's three floor beds stay the place command's.

@@ -38,7 +38,7 @@ namespace Game.Editor.World
         internal const string LODGE = "Lodge";
         internal const int VERSION = 1;
         private const float POSE_TOLERANCE = 0.05f;
-        private static readonly string[] MaterialPrefixes = { "M_Camp_", "M_Fort_" };
+        private static readonly string[] MaterialPrefixes = { "M_Camp_", "M_Fort_", InteriorKitBuilder.MATERIAL_PREFIX };
 
         /// <summary>
         /// The library's slots this model uses for something else: the pale shingle slot is the dressed stone the
@@ -150,6 +150,7 @@ namespace Game.Editor.World
             {
                 AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
                 Remap();
+                SiteInteriors.RemapInside(MODEL_PATH);
             }
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(MODEL_PATH);
             var lantern = AssetDatabase.LoadAssetAtPath<GameObject>(LANTERN_PATH);

@@ -183,3 +183,9 @@ Everything added on the river side after the cellar, in the same script and pref
   dimly lit although it has no light. Give that lantern shadows, or the room a candle on `ClockNightLight`.
 - The quay's tarp lies beside the sacks since the user moved them; it is a low mound from far away.
 - 25 kit props on the quay and in the barge are 34,276 triangles at LOD 0, twice the new model parts.
+
+## Inside
+
+Furniture, small goods and chests are hand-owned objects under `Camp/Warehouse/Interior` and `Camp/Warehouse/Chests`, put there by
+`Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
+The model is 86,972 triangles with its inside. Keep the walk to the cellar's back wall free (`CellarFloor_IsClear_BetweenItsPillars`).

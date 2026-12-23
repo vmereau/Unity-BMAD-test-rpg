@@ -13,7 +13,7 @@ Writes  ../EastCourt.fbx, ../EastCourt.json (pieces with their colliders, Not Wa
 The mesh helpers, the materials and the FBX export are the warehouse's: this script loads
 ../../warehouse/Source~/build_warehouse.py as a library (Camp/CLAUDE.md -> One wood, by construction). In Unity
 the wood slots are remapped to the hut shell's materials, so the court reads as the huts' wood, and a few parts
-take a material of their own by name (EastCourtBuilder.PartMaterials: Blankets, Sacks, Cloth, Bark). Straw on
+take a material of their own by name (EastCourtBuilder.PartMaterials: Cloth, Bark). Straw on
 the floors is the camp's clutter straw patch, listed with the kit goods.
 
 Frame: the prefab's root stands unturned at CENTRE on the court's flat ground; x east, z north, y up from the
@@ -85,7 +85,7 @@ EAVE_OVER, GABLE_OVER = 0.2, 0.15
 HUT_HALF, HUT_REACH, HUT_GABLE = 1.5, 1.69, 1.59   # a tight hut shell: wall line, roof edge from the middle, roof end
 
 NOT_WALKABLE = ("Roof", "Furniture", "Yard", "Porch", "Bark")
-IGNORED = ("Cloth", "Sacks", "Blankets")
+IGNORED = ("Cloth", "Sacks", "Blankets", "Marks", "Straw", "Hang")
 
 
 def hut_roof_top(x):
@@ -681,9 +681,103 @@ class Court:
         self.variants()
 
 
+def _site():
+    """The east court with the insides of its three huts.
+    For this script's own `main` only (the scripts that load this one take `Court`). interior_dressing.py names prefabs (`goods`) and real
+    chests (`containers`); interior_surfaces.py gives the faces that look into a room the interior kit's slots. The outside, and everything
+    the random stream builds, stays as it was."""
+    models = os.path.dirname(os.path.dirname(_HERE))
+    dr = runpy.run_path(os.path.join(models, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+    fish = runpy.run_path(os.path.join(models, "fishery", "Source~", "build_fishery.py"), run_name="fishery_lib")   # its frame turns by a yaw
+    Room, first = dr["Room"], len(materials())
+    SiteDressing, IN = dr["bind"](first=first, centre=CENTRE, lib=dict(Frame=fish["Frame"], norm=norm, TAR=TAR, ROPE=ROPE, STRAW=dr["straw_slot"](first)))
+
+    class CourtSite(dr["CourtRooms"], SiteDressing, Court):
+        WORLD_FRAME, GROUND_Y = False, GROUND_WORLD_Y
+
+        def __init__(self, *args):
+            super().__init__(*args)
+            self.start()
+
+        def rooms(self, h):
+            IN.piece(self._piece["meshes"], self.hut_rooms(h.ridge, h.hc, h.hr, (0.0, 0.0, 0.0), EAVE, TAN), cut=("Frame",), skip=("Porch", "Bark", "Cloth"))
+
+        def inside_Bunkhouse(self):
+            """Five sleep here: a bed each, one box between them, whatever hangs on the pegs."""
+            hc, hr = BUNK_HALF
+            wx, wz = hc - POST - BOARD, hr - POST - BOARD                 # the boards' inner faces
+            self.drop(("Furniture", "Blankets", "Sacks"), ("Pallet_*", "CrateTable", "Box"))
+            self._piece["goods"][:] = [g for g in self._piece["goods"] if g["kit"] == "Clutter_Straw"]
+            for z, yaw in ((-2.27, 90.0), (-0.12, 270.0), (2.05, 90.0)):
+                self.good("Bed_WorkerPallet", -wx + 0.56, 0.0, z, yaw)
+            for z, yaw in ((-2.27, 90.0), (2.12, 270.0)):
+                self.good("Bed_WorkerPallet", wx - 0.56, 0.0, z, yaw)
+            self.chest("BunkhouseBox", "Container_WorkerBox_B", "Bunkhouse", -0.52, 0.0, -wz + 0.26, 0.0, (("Item_Bread", 1), ("Item_BoneDice", 1), ("Item_Gold", 3)), "Beginner", None)
+            f = self.m("Furniture")
+            self.packing(f, 0.16, 0.0, -wz + 0.27, 4.0, 0.5, 0.46, 0.46, name="CrateTable")
+            self.goods((("Candle_Dish", 0.06, 0.46, -wz + 0.3, 0.0), ("Meal_Bowl", 0.25, 0.46, -wz + 0.3, 30.0), ("SM_Sack_01", 0.68, 0.0, -wz + 0.27, 20.0)))
+            self.solid("Sack", (0.45, 0.0, -wz), (0.94, 0.5, -wz + 0.52))
+            self.goods((("Cloak_Hung", -wx + 0.06, 1.64, 1.05, 90.0), ("SM_Rope_Bundle_01", -wx + 0.13, 1.18, 1.62, 90.0, 0.5, (90.0, 0.0))))
+            self.pegs(wx, 1.7, -2.3, 270.0, cloak=0.3)
+            at = self.shelf(wx, 2.1, 1.35, 1.1, 270.0)
+            for kit, a, yaw in (("Meal_Mug", -0.4, 0.0), ("Meal_Bowl", 0.05, 0.0), ("Jug_01", 0.4, 60.0)):
+                self.good(kit, at(a)[0], 1.35, at(a)[1], yaw, *((0.5,) if kit == "Jug_01" else ()))
+            for z, rx, rz, n in ((-2.2, 0.5, 0.8, 34), (0.3, 0.45, 1.0, 34), (2.4, 0.5, 0.5, 20)):
+                self.rushes(0.0, 0.006, z, rx, rz, n)
+            self.mark(self.LANE, (1.72, 0.0), (-0.3, -0.1), 0.5, 0.012, (0.0, 1.5))
+            self.mark(self.LANE, (0.05, 2.95), (0.0, -1.9), 0.55, 0.014, (0.0, 3.0))
+            self.rooms(House("z", hc, hr))
+
+        def inside_TwinHut(self):
+            hc, hr = TWIN_HALF
+            wx, wz = hr - POST - BOARD, hc - POST - BOARD
+            self.drop(("Blankets", "Sacks"), ("Pallet_*",))
+            self.keep_faces("Furniture", lambda pts: max(p[2] for p in pts) < -hc + 0.02)      # the bench by the door
+            for name, s, side, kind, items in (("TwinWest", -1, 1, "Container_WorkerBox_A", (("Item_ClayPipe", 1), ("Item_Onion", 2), ("Item_Gold", 4))),
+                                               ("TwinEast", 1, -1, "Container_WorkerBox_B", (("Item_WoodenBowl", 1), ("Item_SaltPork", 1), ("Item_Gold", 3)))):
+                bed_x, bed_z = s * (wx - 1.06), side * (wz - 0.56)
+                self.good("Bed_WorkerPallet", bed_x, 0.0, bed_z, 0.0 if s > 0 else 180.0)
+                self.chest(name + "Box", kind, "East" + name, s * 0.34, 0.0, -side * 0.45, 90.0 if s > 0 else 270.0, items, "Beginner", None)
+                x = s * 0.3
+                self.side_stool("Stand_" + name, x, side * (wz - 0.24))
+                self.goods((("Candle_Dish", x, 0.44, side * (wz - 0.24), 0.0), ("Meal_Mug", x + 0.09, 0.44, side * (wz - 0.34), 40.0)))
+                self.pegs(s * wx, 1.7, -side * 0.55, 270.0 if s > 0 else 90.0, cloak=0.2 if s > 0 else None, rope=None if s > 0 else -0.2)
+                self.rushes(bed_x, 0.006, side * 0.05, 0.8, 0.3, 26)
+                door = s * 1.55
+                self.mark(self.LANE, (door, -side * 1.0), (door, side * 0.2), 0.45, 0.012, (0.0, 1.5))
+            self.goods((("Bucket_01", -wx + 0.24, 0.0, -wz + 0.24, 0.0), ("SM_WickedBasket_01a", wx - 0.3, 0.0, wz - 0.28, 50.0)))
+            self.rooms(House("x", hc, hr))
+
+        def inside_LongHut(self):
+            hc, hr = LONG_HALF
+            wx, wz = hc - POST - BOARD, hr - POST - BOARD
+            self.drop(("Furniture", "Blankets", "Sacks"), ("Pallet", "Crate"))
+            self.good("Bed_WorkerPallet", wx - 0.56, 0.0, wz - 1.06, 270.0)
+            self.chest("LongHutBox", "Container_WorkerBox_A", "EastLongHut", -wx + 0.5, 0.0, wz - 0.29, 180.0, (("Item_TinMug", 1), ("Item_Apple", 2), ("Item_Gold", 5)), "Beginner", None)
+            self.side_stool("Stand", wx - 0.24, wz - 2.36)
+            self.good("Candle_Dish", wx - 0.24, 0.44, wz - 2.36, 0.0)
+            self.standing(self.m("Furniture"), wx - 0.36, -wz + 0.34, 0.0, 0.28, 0.72, name="Cask")
+            self.goods((("Meal_Jug", wx - 0.36, 0.69, -wz + 0.34, 200.0), ("SM_Sack_01", 0.3, 0.0, -wz + 0.28, 0.0)))
+            self.pegs(0.0, 1.7, -wz, 0.0, cloak=-0.3)
+            at = self.shelf(-wx, 0.75, 1.35, 1.2, 90.0)
+            for kit, a, yaw in (("Meal_Plate", -0.4, 0.0), ("Meal_Bowl", 0.0, 0.0), ("Glass_Jar_01", 0.36, 0.0)):
+                self.good(kit, at(a)[0], 1.35, at(a)[1], yaw)
+            self.rushes(-0.1, 0.006, 0.5, 0.35, 0.7, 26)
+            self.mark(self.LANE, (-1.0, -0.9), (0.5, -0.8), 0.5, 0.012, (0.0, 1.3))
+            self.rooms(House("z", hc, hr))
+
+        def inside_SleepingShed(self):
+            """Its frame and its three beds are the accepted ones: only what the sleepers keep beside them."""
+            hz = SHED_HALF[1]
+            self.goods((("Bucket_01", 0.87, 0.0, -hz + 0.42, 0.0), ("Meal_Mug", -0.95, 0.0, -hz + 0.7, 20.0), ("Meal_Bowl", -0.78, 0.0, -hz + 0.62, 0.0), ("SM_Sack_01", -0.86, 0.0, -hz + 0.28, 90.0)))
+
+    return CourtSite, dr["straw_material"]
+
+
 def main():
     out = os.path.dirname(_HERE)
-    court = Court()
+    CourtSite, straw = _site()
+    court = CourtSite()
     court.build()
 
     name = "EastCourt"
@@ -709,7 +803,7 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = materials() + CourtSite.materials(bpy) + [straw(bpy)]
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
@@ -719,7 +813,8 @@ def main():
              "pieces": list(court.pieces.values()), "doors": court.doors,
              "huts": {"Hut15_Canvas": hut(HUT_CANVAS), "Hut14_Bark": hut(HUT_BARK)},
              "gateway": {"x": GATEWAY[0], "from": GATEWAY[1] + GATE_STUMPS[0] + 0.2, "to": GATEWAY[1] + GATE_STUMPS[1] - 0.2},
-             "passage": {"x": PASSAGE[0], "from": PASSAGE[1] - PASSAGE_HALF + 0.05, "to": PASSAGE[1] + PASSAGE_HALF - 0.05}}
+             "passage": {"x": PASSAGE[0], "from": PASSAGE[1] - PASSAGE_HALF + 0.05, "to": PASSAGE[1] + PASSAGE_HALF - 0.05},
+             "containers": court.containers}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

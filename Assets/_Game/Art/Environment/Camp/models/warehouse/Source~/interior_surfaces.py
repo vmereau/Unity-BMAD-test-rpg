@@ -28,6 +28,7 @@ does it in the parts where the seam shows. Without it the face goes to the side 
 
 What a face becomes: `RULES`, by the part's name and the slot it had, else by the slot alone; a wood face of a floor part that
 looks down is the ceiling below it. Slots that are not named there keep theirs (iron, rope, cloth, straw, clay, tar).
+Rough stones that a room sees are settled first (`settle`): their joints close, without a triangle more.
 Stone inside is mapped again in level courses (1 m per UV unit): `course_uv` in build_warehouse.py does it for the slot `Wh_Rubble`.
 """
 import collections
@@ -148,6 +149,7 @@ class Surfaces:
         """Remaps one mesh's faces. `hearths`: boxes whose stone and tarred faces are soot; `lime`: boxes whose wall boards
         are limewashed (their middle is in the box)."""
         table = self.rules.get(part, {})
+        self.settle(mesh, rooms)
         P = [_unity(v) for v in mesh.verts]
         faces, uvs, mats, smooth = [], [], [], []
         inside = added = 0
@@ -190,6 +192,48 @@ class Surfaces:
                 faces.append(f), uvs.append(t), mats.append(m), smooth.append(soft)
         mesh.faces, mesh.uvs, mesh.mats, mesh.smooth = faces, uvs, mats, smooth
         return inside, len(faces), added
+
+    def settle(self, mesh, rooms, rough=0.35, lap=(0.03, 0.018)):
+        """Closes the joints of the rough stones a room sees. Their corners are drawn at random (`jitter`), which leaves wedges
+        between them; the wall's body lies 8 to 15 cm behind, so by lamplight each wedge is a black hole. A stone with a face in a
+        room keeps `rough` of its corners' play and laps its neighbours by `lap` (along the wall, up it). Its face also comes
+        within `rough` of the wall's own plane (some stand 5 cm proud): beside a lamp each step throws a shadow as black as a
+        hole. No triangle is added, and a stone that only the outside sees stays as it was."""
+        found = []
+        for base, origin, axes, half, local in getattr(mesh, "stones", ()):
+            home = None
+            for a in (2, 0):                                         # a wall stone looks out of its third axis, an end stone of its first
+                for s in (-1.0, 1.0):
+                    n = [axes[a][k] * s for k in range(3)]
+                    c = [origin[k] + n[k] * (half[a] + self.push) for k in range(3)]
+                    if home is None and any(r.holds(c) for r in rooms) and any(
+                            r.holds([c[k] + n[k] * (self.reach - self.push) for k in range(3)]) for r in rooms):
+                        home, out = a, n
+            if home is None or base + 8 > len(mesh.verts):
+                continue
+            found.append((base, axes, half, local, home, out, sum(origin[k] * out[k] for k in range(3)) + half[home]))
+        shift, walls = {}, {}
+        for base, _, _, _, _, out, depth in found:
+            walls.setdefault(tuple(round(c, 1) + 0.0 for c in out), []).append((depth, base))
+        for stones in walls.values():
+            stones.sort()
+            start = 0
+            for k in range(1, len(stones) + 1):                       # walls that look the same way stand well apart
+                if k == len(stones) or stones[k][0] - stones[k - 1][0] > 0.05:
+                    plane = stones[(start + k - 1) // 2][0]
+                    for depth, base in stones[start:k]:
+                        shift[base] = (plane - depth) * (1.0 - rough) if abs(plane - depth) < 0.1 else 0.0
+                    start = k
+        for base, axes, half, local, home, out, _ in found:
+            for i in range(8):
+                move = [out[k] * shift[base] for k in range(3)]
+                for a in range(3):
+                    s = 1.0 if (i >> a) & 1 else -1.0
+                    d = (local[i][a] - s * half[a]) * (rough - 1.0) + (0.0 if a == home else s * lap[1 if a == 1 else 0])
+                    move = [move[k] + axes[a][k] * d for k in range(3)]
+                v = mesh.verts[base + i]
+                mesh.verts[base + i] = (v[0] - move[0], v[1] - move[2], v[2] + move[1])
+        return len(found)
 
     @staticmethod
     def courses(pts, n):

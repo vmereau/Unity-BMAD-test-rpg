@@ -61,12 +61,12 @@ models, packs already in the project.
 | 1 | Exterior: inconsistencies | done 2026-12-23 | feat(world): flames, small sites, stale rows |
 | 2 | Exterior: palisade feet | done 2026-12-23 | feat(world): dug feet and rock banks |
 | 3 | Furniture that works: seats, beds, cooking stations | done 2026-12-23 | feat(world): furnish the interiors |
-| 3b | Chests: placeholder chests become real containers (made here, placed with each interior in 6–8) | done for parts 6-7 2026-12-23; part 8 sites left | feat(world): furnish the interiors |
+| 3b | Chests: placeholder chests become real containers (made here, placed with each interior in 6–8) | done 2026-12-23 | feat(world): furnish the interiors; furnish the last ten sites |
 | 4 | Eating: seated meal activity | done 2026-12-23 | feat(world): furnish the interiors |
 | 5 | Interiors: shared materials and prop set | kit done 2026-12-23; applied site by site | feat(world): furnish the interiors |
 | 6 | Interiors: canteen, tavern | done 2026-12-23 | feat(world): furnish the interiors |
 | 7 | Interiors: sick house, forge and store, garrison | done 2026-12-23 | feat(world): furnish the interiors |
-| 8 | Interiors: warehouse hall, gang rooms, keep, huts and sheds | | |
+| 8 | Interiors: warehouse hall, gang rooms, keep, huts and sheds (and east court, Warren, Stoneworks, guard post, Shelves) | done 2026-12-23; fishery left as it was, already furnished | feat(world): furnish the last ten sites |
 | 9 | Generic NPCs with routines | | |
 | 10 | Named NPCs: innkeeper, doctor, Edric, merchant; faces, dialogue | heads and data done 2026-12-23; not in the scene yet | feat(npc): seven heads and the camp cast data |
 | 11 | Whole-camp check in Play, docs, wrap-up | | |

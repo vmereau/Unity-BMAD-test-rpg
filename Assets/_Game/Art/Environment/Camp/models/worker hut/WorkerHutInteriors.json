@@ -1,0 +1,3824 @@
+{
+ "pieces": [
+  {
+   "name": "worker-hut-02",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.72,
+      0.0,
+      -0.23
+     ],
+     "euler": [
+      0.0,
+      90,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.08,
+      0.0,
+      -1.03
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.04,
+      0.387,
+      -1.01
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      0.17,
+      0.387,
+      -1.08
+     ],
+     "euler": [
+      0.0,
+      30,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      1.02,
+      0.0,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      40,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.35,
+      0.0,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      40,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      -0.15
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.24,
+      1.68,
+      0.05000000000000002
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (1)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (1)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.72,
+      0.0,
+      -0.23
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "WashStand",
+     "position": [
+      0.72,
+      0.0,
+      -1.03
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.05,
+      0.0,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.05,
+      0.387,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      1.0,
+      0.0,
+      -0.35
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.2,
+      0.0,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      120,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      1.16,
+      1.2,
+      -0.04999999999999999
+     ],
+     "euler": [
+      90.0,
+      270,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (2)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (2)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      0.92,
+      0.0,
+      -0.92
+     ],
+     "euler": [
+      0.0,
+      356,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      0.9,
+      0.6,
+      -0.94
+     ],
+     "euler": [
+      0.0,
+      8,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      0.2,
+      0.0,
+      -0.95
+     ],
+     "euler": [
+      0.0,
+      3,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -0.5,
+      0.02,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      345,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      -0.98,
+      0.0,
+      -0.9
+     ],
+     "euler": [
+      0.0,
+      300,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      1.0,
+      0.0,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      260,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.98,
+      0.0,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.2,
+      0.0,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      350,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.16,
+      1.2,
+      -0.25
+     ],
+     "euler": [
+      90.0,
+      90,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (3)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (3)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -0.35,
+      0.0,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      0.98,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      60,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      -1.0,
+      0.0,
+      0.98
+     ],
+     "euler": [
+      0.0,
+      10,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.2,
+      0.0,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      300,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.24,
+      1.68,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (4)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (4)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.98,
+      0.0,
+      0.96
+     ],
+     "euler": [
+      0.0,
+      330,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (6)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (6)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -1.05,
+      0.387,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.96,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      340,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -1.04,
+      0.0,
+      -0.3
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.1,
+      0.0,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      160,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      270,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      1.16,
+      1.2,
+      0.30000000000000004
+     ],
+     "euler": [
+      90.0,
+      270,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (7)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (7)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.72,
+      0.0,
+      -0.23
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "WashStand",
+     "position": [
+      0.72,
+      0.0,
+      -1.03
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.05,
+      0.0,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.05,
+      0.387,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      1.0,
+      0.0,
+      -0.35
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.2,
+      0.0,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      120,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.24,
+      1.68,
+      0.30000000000000004
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (8)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (8)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      0.72,
+      0.0,
+      -0.23
+     ],
+     "euler": [
+      0.0,
+      270,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -0.08,
+      0.0,
+      -1.03
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.04,
+      0.387,
+      -1.01
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -0.17,
+      0.387,
+      -1.08
+     ],
+     "euler": [
+      0.0,
+      330,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      -1.02,
+      0.0,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      320,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.35,
+      0.0,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      320,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      -0.15
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_ToolShovel_01a",
+     "position": [
+      -1.16,
+      0.5,
+      0.05000000000000002
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolShovel_01a.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (9)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (9)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      0.92,
+      0.0,
+      -0.92
+     ],
+     "euler": [
+      0.0,
+      356,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      0.9,
+      0.6,
+      -0.94
+     ],
+     "euler": [
+      0.0,
+      8,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      0.2,
+      0.0,
+      -0.95
+     ],
+     "euler": [
+      0.0,
+      3,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      -0.5,
+      0.02,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      345,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      -0.98,
+      0.0,
+      -0.9
+     ],
+     "euler": [
+      0.0,
+      300,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      1.0,
+      0.0,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      260,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.98,
+      0.0,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.2,
+      0.0,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      350,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (10)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (10)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -0.35,
+      0.0,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      -1.0,
+      0.0,
+      0.98
+     ],
+     "euler": [
+      0.0,
+      10,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -1.0,
+      0.0,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.2,
+      0.0,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      300,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.24,
+      1.68,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (11)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (11)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.98,
+      0.0,
+      0.96
+     ],
+     "euler": [
+      0.0,
+      330,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_ToolShovel_01a",
+     "position": [
+      -1.16,
+      0.5,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolShovel_01a.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (12)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (12)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -0.98,
+      0.0,
+      0.96
+     ],
+     "euler": [
+      0.0,
+      30,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.24,
+      1.68,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-02 (13)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-02 (13)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -1.05,
+      0.387,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.96,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      340,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -1.04,
+      0.0,
+      -0.3
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.1,
+      0.0,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      160,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      270,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-03 (1)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-03 (1)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.05,
+      0.387,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -0.96,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      20,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      1.04,
+      0.0,
+      -0.3
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.1,
+      0.0,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      200,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      90,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      -1.24,
+      1.68,
+      0.65
+     ],
+     "euler": [
+      0.0,
+      90,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-04",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-04",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      -0.92,
+      0.0,
+      -0.92
+     ],
+     "euler": [
+      0.0,
+      4,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      -0.9,
+      0.6,
+      -0.94
+     ],
+     "euler": [
+      0.0,
+      352,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      -0.2,
+      0.0,
+      -0.95
+     ],
+     "euler": [
+      0.0,
+      357,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      0.5,
+      0.02,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      15,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      0.98,
+      0.0,
+      -0.9
+     ],
+     "euler": [
+      0.0,
+      60,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      -1.0,
+      0.0,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      100,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -0.98,
+      0.0,
+      0.42
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.2,
+      0.0,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      10,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      -0.1
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_ToolShovel_01a",
+     "position": [
+      1.16,
+      0.5,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolShovel_01a.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-05",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-05",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      0.72,
+      0.0,
+      -0.23
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "WashStand",
+     "position": [
+      -0.72,
+      0.0,
+      -1.03
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -0.05,
+      0.0,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.05,
+      0.387,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -1.0,
+      0.0,
+      -0.35
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.2,
+      0.0,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      240,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-06",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-06",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.05,
+      0.387,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -0.96,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      20,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      1.04,
+      0.0,
+      -0.3
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.1,
+      0.0,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      200,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      90,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.16,
+      1.2,
+      0.30000000000000004
+     ],
+     "euler": [
+      90.0,
+      90,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-13",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-13",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -0.35,
+      0.0,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      0.98,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      60,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      -1.0,
+      0.0,
+      0.98
+     ],
+     "euler": [
+      0.0,
+      10,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.2,
+      0.0,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      300,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      1.16,
+      1.2,
+      -0.35
+     ],
+     "euler": [
+      90.0,
+      270,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-14 (2)",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-14 (2)",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -1.05,
+      0.387,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      0.96,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      340,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -1.04,
+      0.0,
+      -0.3
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.1,
+      0.0,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      160,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      270,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-15",
+   "stands": "/Area1_Blockout/TentCamp/PlayersZone/worker-hut-15",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.72,
+      0.0,
+      -0.23
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "WashStand",
+     "position": [
+      0.72,
+      0.0,
+      -1.03
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.05,
+      0.0,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.05,
+      0.387,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      1.0,
+      0.0,
+      -0.35
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.2,
+      0.0,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      120,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      1.24,
+      1.68,
+      0.30000000000000004
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-26",
+   "stands": "/Area1_Blockout/TentCamp/MafiaZone/worker-hut-26",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.05,
+      0.387,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -0.96,
+      0.0,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      20,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      1.04,
+      0.0,
+      -0.3
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.1,
+      0.0,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      200,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      90,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.16,
+      1.2,
+      0.30000000000000004
+     ],
+     "euler": [
+      90.0,
+      90,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-27",
+   "stands": "/Area1_Blockout/TentCamp/MafiaZone/worker-hut-27",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      0.23,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      180,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.35,
+      0.0,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -1.05,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      -0.98,
+      0.0,
+      -0.72
+     ],
+     "euler": [
+      0.0,
+      300,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      1.0,
+      0.0,
+      0.98
+     ],
+     "euler": [
+      0.0,
+      350,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      0.2,
+      0.0,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      60,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      -0.2
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      -1.24,
+      1.68,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-29",
+   "stands": "/Area1_Blockout/TentCamp/MafiaZone/worker-hut-29",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": -0.52,
+   "goods": [
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      0.72,
+      0.0,
+      -0.23
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "WashStand",
+     "position": [
+      -0.72,
+      0.0,
+      -1.03
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      -0.05,
+      0.0,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.05,
+      0.387,
+      -1.05
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -1.0,
+      0.0,
+      -0.35
+     ],
+     "euler": [
+      0.0,
+      0,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "Clutter_Straw",
+     "position": [
+      -0.2,
+      0.0,
+      0.3
+     ],
+     "euler": [
+      0.0,
+      240,
+      -0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "pivot",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -1.27,
+      1.7,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_ToolShovel_01a",
+     "position": [
+      -1.16,
+      0.5,
+      0.30000000000000004
+     ],
+     "euler": [
+      0.0,
+      90,
+      -0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolShovel_01a.prefab"
+    }
+   ]
+  },
+  {
+   "name": "worker-hut-30",
+   "stands": "/Area1_Blockout/TentCamp/MafiaZone/worker-hut-30",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "meshes": [],
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "door": 0.52,
+   "goods": [
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      0.05,
+      0.0,
+      -0.95
+     ],
+     "euler": [
+      0.0,
+      3,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Crate_B_01",
+     "position": [
+      0.07,
+      0.6,
+      -0.96
+     ],
+     "euler": [
+      0.0,
+      354,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": true,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Crate_B_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      0.62,
+      0.0,
+      -1.0
+     ],
+     "euler": [
+      0.0,
+      20,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      1.0,
+      0.02,
+      -0.62
+     ],
+     "euler": [
+      0.0,
+      80,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab",
+     "ground": true
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -0.95,
+      0.0,
+      -0.98
+     ],
+     "euler": [
+      0.0,
+      0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
+     "ground": true
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      1.27,
+      1.7,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      270,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      1.16,
+      1.2,
+      -0.04999999999999999
+     ],
+     "euler": [
+      90.0,
+      270,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    }
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "name": "HutBox_00",
+   "kind": "Container_WorkerBox_B",
+   "room": "worker-hut-02",
+   "position": [
+    0.84,
+    0.0,
+    -1.02
+   ],
+   "yaw": 0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_Bread",
+     "count": 1
+    },
+    {
+     "item": "Item_BoneComb",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "HutBox_03",
+   "kind": "Container_WorkerBox_A",
+   "room": "worker-hut-02 (3)",
+   "position": [
+    -0.98,
+    0.0,
+    0.28
+   ],
+   "yaw": 90,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_WhittledFigure",
+     "count": 1
+    },
+    {
+     "item": "Item_Apple",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "HutBox_07",
+   "kind": "Container_WorkerBox_B",
+   "room": "worker-hut-02 (8)",
+   "position": [
+    -0.84,
+    0.0,
+    -1.02
+   ],
+   "yaw": 0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_Bread",
+     "count": 1
+    },
+    {
+     "item": "Item_BoneComb",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "HutBox_17",
+   "kind": "Container_WorkerBox_A",
+   "room": "worker-hut-13",
+   "position": [
+    -0.98,
+    0.0,
+    0.28
+   ],
+   "yaw": 90,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_WhittledFigure",
+     "count": 1
+    },
+    {
+     "item": "Item_Apple",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "HutBox_21",
+   "kind": "Container_WorkerBox_A",
+   "room": "worker-hut-27",
+   "position": [
+    0.98,
+    0.0,
+    0.28
+   ],
+   "yaw": 270,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_WhittledFigure",
+     "count": 1
+    },
+    {
+     "item": "Item_Apple",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "worker-hut-02": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (1)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (2)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (3)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (4)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (6)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (7)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (8)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (9)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (10)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (11)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (12)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-02 (13)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-03 (1)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-04": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-05": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-06": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-13": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-14 (2)": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-15": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-26": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-27": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-29": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ],
+  "worker-hut-30": [
+   -1.35,
+   1.35,
+   -0.3,
+   2.4,
+   -1.35,
+   1.35
+  ]
+ }
+}

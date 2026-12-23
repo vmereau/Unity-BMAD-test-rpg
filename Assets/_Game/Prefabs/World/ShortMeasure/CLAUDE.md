@@ -32,7 +32,7 @@
 
 ## Pieces and contract
 
-30 pieces under `ShortMeasure/Pieces`, 69,170 triangles (cap 85,000, set by the user):
+30 pieces under `ShortMeasure/Pieces`, 69,450 triangles (cap 85,000, set by the user):
 
 - `House`: both houses with floors, roofs, gallery, stairs, bar, hearths, hood, balcony and lean-tos. `Cellar`: sits in the
   terrain hole, with the stair from the cask room and the ladder under the hatch. **Neither may be moved,**
@@ -46,7 +46,7 @@
 - **Room 2's yard window is no way out** (spec-short-measure-yard-window, the user's choice): sill 0.95 m over the floor,
   opening 0.9 × 0.75 m, lower than a crouched player. It used to go down to the floor, onto the lean-to, and read as a door.
 - Doorways 2.1 × 1 m or more, steps under 0.3 m. Street door, guards' door, yard door and kitchen door are modelled standing open.
-- **Lights:** lanterns and candles (one in each guest room, the dormitory, the keeper's room and the kitchen) are `ClockNightLight` (`Lights`; a light may sit in another piece, column `piece`), the two hearths `ClockHearth` (`Hearths`):
+- **Lights:** lanterns and candles (one in each guest room, the dormitory, the keeper's room, the kitchen, the store and the cask room) are `ClockNightLight` (`Lights`; a light may sit in another piece, column `piece`), the two hearths `ClockHearth` (`Hearths`):
   09:00–23:54; the kitchen's fire is the bread oven's, a cooking station. Each hearth has a coal glow (`Glow`, `Blockout_FireGlow`); flames and chimney smoke come from `FireEffectBuilder`.
 - **The hatch ladder** wears `LadderSkin_HutWood`; the model's own rungs are hidden behind it.
 - Tests: `Tests/EditMode/ShortMeasurePrefabTests` check the layout as the script wrote it, not hand-moved pieces.

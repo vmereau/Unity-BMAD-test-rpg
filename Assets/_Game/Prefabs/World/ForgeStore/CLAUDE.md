@@ -32,7 +32,7 @@
 ## Pieces and contract
 
 14 pieces under `ForgeStore/Pieces`: `Range` (forge, passage, loft and store in one, because they share walls and
-roofs; with the hearth, counter, shelves, desk, both ladders and all six lights), `AnvilStump`, `Workbench`,
+roofs; with the hearth, counter, shelves, desk, both ladders and all seven lights), `AnvilStump`, `Workbench`,
 `Grindstone`, `CharcoalBunker`, `IronRack`, `MendingHeap`, `OxStall`, `OxTrough`, `PassageCrate`, `PorchGoods`,
 `PorchBench`, and the empties `EdricStool`, `StoreStool`: goods and three chests stand under `Camp/ForgeStore`
 (`Editor/World/CLAUDE.md` → Interiors). The model is 59,909 triangles (cap 60,000); the two lanterns' kit meshes bring the instance to about 66,000.

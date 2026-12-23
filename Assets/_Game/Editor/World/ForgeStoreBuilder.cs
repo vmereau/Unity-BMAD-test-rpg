@@ -41,6 +41,7 @@ namespace Game.Editor.World
         private static readonly (string name, Color color, float intensity)[] SmallLights =
         {
             ("EdricCandle", new Color(1f, 0.6f, 0.32f), 2.5f), ("StoreCandle", new Color(1f, 0.6f, 0.32f), 3.5f), ("ShopCandle", new Color(1f, 0.6f, 0.32f), 3f),
+            ("ForgeLantern", new Color(1f, 0.6f, 0.29f), 3f),
         };
         private static readonly string[] LightNames = { HEARTH, "EdricCandle", "StoreCandle", "ShopCandle" };
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";

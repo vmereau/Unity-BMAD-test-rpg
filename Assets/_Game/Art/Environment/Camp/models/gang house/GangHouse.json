@@ -7,7 +7,7 @@
  "yaw": 205.0,
  "floorWorldY": 2.15,
  "triangles": {
-  "Frame": 2008,
+  "Frame": 2408,
   "Walls": 2856,
   "Floor": 1014,
   "Roof": 12498,
@@ -15,17 +15,18 @@
   "Hearth": 960,
   "Base": 8112,
   "Iron": 120,
-  "Furniture": 492,
+  "Furniture": 1096,
   "Shelters": 704,
   "Decks": 2628,
   "Piles": 2196,
   "Nets": 1368,
-  "Basement": 664,
+  "Basement": 724,
   "BasementWalls": 6540,
   "Tunnel": 384,
-  "TunnelTimber": 4410
+  "TunnelTimber": 4410,
+  "Marks": 10
  },
- "total": 47146,
+ "total": 48220,
  "objects": [
   "Frame",
   "Walls",
@@ -43,7 +44,8 @@
   "Basement",
   "BasementWalls",
   "Tunnel",
-  "TunnelTimber"
+  "TunnelTimber",
+  "Marks"
  ],
  "walk": [
   {
@@ -1341,44 +1343,6 @@
    ]
   },
   {
-   "name": "Bunk_0",
-   "group": "Furniture",
-   "centre": [
-    -3.79,
-    0.3,
-    -1.76
-   ],
-   "size": [
-    0.9,
-    0.6,
-    1.92
-   ],
-   "euler": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "name": "Bunk_1",
-   "group": "Furniture",
-   "centre": [
-    -3.79,
-    0.3,
-    1.76
-   ],
-   "size": [
-    0.9,
-    0.6,
-    1.92
-   ],
-   "euler": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
    "name": "BalconyPost_0",
    "group": "Structure",
    "centre": [
@@ -1694,6 +1658,63 @@
     2.7,
     2.2,
     0.2
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "DiceTable",
+   "group": "Furniture",
+   "centre": [
+    2.72,
+    0.371,
+    -1.85
+   ],
+   "size": [
+    0.74,
+    0.742,
+    0.74
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Firewood",
+   "group": "Furniture",
+   "centre": [
+    3.92,
+    0.165,
+    1.23
+   ],
+   "size": [
+    0.68,
+    0.33,
+    0.66
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Crate_A",
+   "group": "Furniture",
+   "centre": [
+    -1.35,
+    0.28,
+    -2.42
+   ],
+   "size": [
+    0.6989,
+    0.56,
+    0.6246
    ],
    "euler": [
     0.0,
@@ -2102,6 +2123,490 @@
    ],
    "scale": 1.0,
    "solid": false
+  },
+  {
+   "kit": "Bed_WorkerPallet",
+   "position": [
+    -3.7,
+    0.0,
+    -1.74
+   ],
+   "euler": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Bed_WorkerPallet",
+   "position": [
+    -3.7,
+    0.0,
+    1.74
+   ],
+   "euler": [
+    0.0,
+    270.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "PegRail",
+   "position": [
+    -4.26,
+    1.7,
+    0.0
+   ],
+   "euler": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Cloak_Hung",
+   "position": [
+    -4.23,
+    1.68,
+    0.3
+   ],
+   "euler": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Candle_Dish",
+   "position": [
+    0.72,
+    0.8,
+    0.86
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Meal_Plate",
+   "position": [
+    2.0,
+    0.8,
+    0.5
+   ],
+   "euler": [
+    0.0,
+    80.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Meal_BreadChunk",
+   "position": [
+    2.0,
+    0.815,
+    0.52
+   ],
+   "euler": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Table_Round",
+   "position": [
+    2.72,
+    0.0,
+    -1.85
+   ],
+   "euler": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Candle_Dish",
+   "position": [
+    2.8,
+    0.742,
+    -2.1
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Meal_Mug",
+   "position": [
+    2.5,
+    0.742,
+    -1.7
+   ],
+   "euler": [
+    0.0,
+    40.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Meal_Mug",
+   "position": [
+    3.0,
+    0.742,
+    -1.8
+   ],
+   "euler": [
+    0.0,
+    190.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Seat_KitStool",
+   "position": [
+    2.0,
+    0.0,
+    -1.7
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Seat_KitStool",
+   "position": [
+    3.45,
+    0.0,
+    -1.55
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "SM_MetalKitPot_02a",
+   "position": [
+    3.55,
+    0.4,
+    -0.25
+   ],
+   "euler": [
+    0.0,
+    40.0,
+    0.0
+   ],
+   "scale": 0.8,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_MetalKitPot_02a.prefab"
+  },
+  {
+   "kit": "Meal_Jug",
+   "position": [
+    1.1,
+    1.535,
+    2.62
+   ],
+   "euler": [
+    0.0,
+    70.2,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Jug_02",
+   "position": [
+    1.4,
+    1.535,
+    2.62
+   ],
+   "euler": [
+    0.0,
+    98.71,
+    0.0
+   ],
+   "scale": 0.7,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+  },
+  {
+   "kit": "Meal_Mug",
+   "position": [
+    1.68,
+    1.535,
+    2.62
+   ],
+   "euler": [
+    0.0,
+    313.2,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Meal_Mug",
+   "position": [
+    1.84,
+    1.535,
+    2.62
+   ],
+   "euler": [
+    0.0,
+    57.68,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Meal_Bowl",
+   "position": [
+    2.1,
+    1.535,
+    2.62
+   ],
+   "euler": [
+    0.0,
+    260.56,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "SM_Bottle_01a",
+   "position": [
+    2.13,
+    1.52,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    170.1,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_01a.prefab"
+  },
+  {
+   "kit": "SM_Bottle_03a",
+   "position": [
+    2.3,
+    1.52,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    336.28,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_03a.prefab"
+  },
+  {
+   "kit": "SM_Bottle_01a",
+   "position": [
+    2.45,
+    1.52,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    209.78,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_01a.prefab"
+  },
+  {
+   "kit": "Meal_Jug",
+   "position": [
+    2.77,
+    1.52,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "scale": 1.0,
+   "solid": false,
+   "by": "pivot"
+  },
+  {
+   "kit": "Glass_Jar_01",
+   "position": [
+    3.07,
+    1.52,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    228.47,
+    0.0
+   ],
+   "scale": 0.8,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_01.prefab"
+  },
+  {
+   "kit": "Jug_01",
+   "position": [
+    3.35,
+    1.52,
+    -2.64
+   ],
+   "euler": [
+    0.0,
+    166.44,
+    0.0
+   ],
+   "scale": 0.7,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+  },
+  {
+   "kit": "SM_Rope_Bundle_01",
+   "position": [
+    -2.0,
+    0.0,
+    -2.46
+   ],
+   "euler": [
+    0.0,
+    30.0,
+    0.0
+   ],
+   "scale": 0.7,
+   "solid": false,
+   "by": "base",
+   "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+  }
+ ],
+ "containers": [
+  {
+   "name": "GangHouseBunkBox",
+   "kind": "Container_WorkerBox_B",
+   "room": "GangHouse",
+   "position": [
+    -3.99,
+    2.15,
+    0.0
+   ],
+   "yaw": 90.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_ClayPipe",
+     "count": 1
+    },
+    {
+     "item": "Item_WorkersSandwich",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "GangHouseChest",
+   "kind": "Container_CompanyChest",
+   "room": "GangHouse",
+   "position": [
+    -0.35,
+    2.15,
+    2.42
+   ],
+   "yaw": 180.0,
+   "lock": "Expert",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_SilverPlate",
+     "count": 1
+    },
+    {
+     "item": "Item_BrassScales",
+     "count": 1
+    },
+    {
+     "item": "Item_Health_Potion",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 25
+    }
+   ]
   }
  ],
  "anchors": {

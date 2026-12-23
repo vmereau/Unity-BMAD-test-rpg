@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Game.Core;
 using Game.Editor.World;
 using Game.World;
@@ -38,13 +39,13 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void EachBuilding_HasALookBox_AndShadowedLightsInsideIt_OffByDefault()
+        public void EachBuilding_HasALookBox_AndItsLightsInsideIt_OffByDefault()
         {
             var config = ScriptableObject.CreateInstance<DayNightConfigSO>();
             var names = new HashSet<string>();
             try
             {
-                foreach (InteriorDaylightBuilder.Place place in InteriorDaylightBuilder.Places)
+                foreach (InteriorDaylightBuilder.Place place in InteriorDaylightBuilder.Places.Concat(InteriorDaylightBuilder.HutPlaces()))
                 {
                     Assert.IsTrue(names.Add(place.Name), place.Name);
                     Assert.IsNotEmpty(place.Openings, place.Name);
@@ -57,7 +58,8 @@ namespace Tests.EditMode
                     {
                         string name = place.Name + "/" + light.name;
                         Assert.IsFalse(light.enabled, name + ": the clock switches it on");
-                        Assert.AreNotEqual(LightShadows.None, light.shadows, name + ": without shadows it would light the next room");
+                        if (place.Small) Assert.LessOrEqual(light.range, 4.5f, name + ": without shadows it must not reach past its hut");
+                        Assert.AreEqual(place.Small, light.shadows == LightShadows.None, name + ": without shadows it would light the next room");
                         Vector3 at = built.transform.InverseTransformPoint(light.transform.position);
                         Assert.LessOrEqual(Mathf.Abs(at.x), place.Size.x * 0.5f + 0.7f, name);
                         Assert.LessOrEqual(Mathf.Abs(at.y), place.Size.y * 0.5f, name);

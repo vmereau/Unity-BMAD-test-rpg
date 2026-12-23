@@ -57,7 +57,8 @@
 | `Build Area 1 Wood Models` | `WoodModelBuilder` | `Wilds/Trees/Wood_*` and `Undergrowth/Under_Needles` of the Felling and the Black Firs, with their materials, from `Wilds/models/felling/Felling.fbx`; then run Terrain and Sites |
 | `Build Area 1 Old Beeches` | `OldBeechBuilder` | `Wilds/Trees/Wood_OldBeech_A..C` and the finds (`Wood_FallenGiant`, `Wood_SplitBeech`, `Wood_Boulder_Mossy`, `Wood_Snare_*`) with their materials, from `Wilds/models/old beeches/`; then run Terrain and Sites |
 | `Build Interior Kit` | `InteriorKitBuilder` | `Art/Environment/Interior/Materials/M_Int_*`, `Prefabs/World/Interior/` (tables, small furniture, meal things), the kit's beds, cooking stations and chests (`Art/Environment/Interior/CLAUDE.md`); no scene change. Chests in a scene: `ContainerPlacer.Place` (`Prefabs/CLAUDE.md` → Containers) |
-| `Place Interior Daylight` | `InteriorDaylightBuilder` | `Environment/LookVolumes/CampInteriors`: the day light and look of the four furnished sites' buildings, missing ones only (see **Interiors**) |
+| `Place Interior Daylight` | `InteriorDaylightBuilder` | `Environment/LookVolumes/CampInteriors`: the day light and look of every furnished building and hut, missing ones only (see **Interiors**) |
+| `Furnish Area 1 Interiors` | `SiteInteriors` | The missing goods and chests of all 14 furnished sites under `Camp/<Site>`, with their cloak tones and seat approaches (see **Interiors**) |
 | `Put Selected Interior Goods Back` | `SiteInteriors` | The selected goods, groups or chests under `Camp/<Site>/Interior` and `/Chests`, back where the parts file has them (see **Interiors**) |
 | `Build Seat And Tool Prefabs` | `SeatAndToolPrefabBuilder` | `Prefabs/World/Seats/` (bench, log, stool, the interior kit's bench, chair, stool, settle), `Prefabs/World/Tools/` (axe, pickaxe + `Art/Environment/Camp/models/tools/Pickaxe_Mesh.asset`), `Data/Events/OnSeatRequested`, `Data/Config/NpcActivityCatalog` (filled only while it has no work entry: hand edits survive); no scene change (`Prefabs/CLAUDE.md` → Seats and held tools) |
 | `Dress Area 1 Fires` | `FireEffectBuilder` | The shared `Prefabs/VFX/Fx_Fire` and `Fx_ChimneySmoke`, then flames and chimney smoke on every fire of its `Fires` table in the site prefabs, the home yard's fire, the outskirts camp's and the stage torches (see Fires and smoke) |
@@ -547,8 +548,10 @@ too.
 
 ### Interiors
 
-`SiteInteriors` furnishes the Short Measure, the timber yard's sick house, the garrison and the forge store from the `goods` and
-`containers` of their parts files. The four place commands call it; a new site is a new `Site` entry there and two calls.
+`SiteInteriors` furnishes 14 sites (tavern, timber yard, garrison, forge store, worker huts, warehouse, gang house, gang corner, guard post,
+keep, east court, Warren, Stoneworks, Wretches' Shelves) from the `goods` and `containers` of their parts files, in the first four's place
+commands and in `Tools/World/Furnish Area 1 Interiors`. A new site is a new `Site` entry there. The huts' goods come from
+`Art/Environment/Camp/models/worker hut/Source~/dress_huts.py` → `WorkerHutInteriors.json`, no model of their own.
 
 - **Hand-owned, not in the prefab nor under its Sites root:** `Camp/<Site>/Interior/<Piece>/<kit>_<n>` and `Camp/<Site>/Chests/<name>`.
   A Sites run replaces its root whole, which would drop the seats and beds an NPC's day points at.
@@ -559,14 +562,23 @@ too.
 - **Bake:** kit furniture (`Seat_`, `Bed_`, `Table_`, `Screen_`, `CookingStation_`, `WashStand`) is Not Walkable; the rest is ignored, with colliders
   off: its boxes are in the parts file.
 - **`by: base`** in a goods entry puts the middle of the prop's drawn underside at `position`: pack pivots are anywhere.
-- `Site.Approaches` holds the seats and beds whose usual side is against a wall. Move one, and check its approach point.
+- **Two kinds of goods in one parts file:** an entry with `by` is `SiteInteriors`'; one without is the site tool's (`NotOurs`: `Goods` under the
+  piece, replaced on a rerun). The `FloorBed`s NPCs sleep in are the second kind: keep their paths.
+- `Site.Approaches` holds the seats and beds whose usual side is against a wall. Move one, and check its approach point. Any other seat whose
+  approach stands in a wall or a good gets the first free side (`ClearApproaches`); no free side is a warning.
+- **Hung cloaks** take one of `CloakTones` by their place, and only some rooms have one: a rope, tool or basket hangs in the others.
+- **Keep a ladder's two landings clear** (`FootStand`, `TopStand`): one good there cuts the NavMesh and NPCs lose the ladder without an error.
+- **Rebuilding a generated prefab renumbers its changed pieces**: scene overrides, hand children and *references into it* (an NPC's `bed`)
+  become null without a word. After a rebuild run `NpcBedDataTests` and compare the scene's references with HEAD. When only the FBX
+  changed (parts file identical), the prefab needs no rebuild.
 - A chest whose owner has no `NPC_<Owner>.asset` is left out with a warning; run the command again once he has one.
 - `ContainerPlacer.Reskin` redraws an existing chest (same object, id, contents); its old look stays on it, switched off.
 
 - **Light** (`InteriorDaylightBuilder`, `Tools/World/Place Interior Daylight`): `Environment/LookVolumes/CampInteriors` holds one object a
   building: a look volume (`Look_CampInterior`) and a cold spot behind each window or open door (`Scripts/World/FACT_OBJECTS.md` →
   InteriorDaylight). Hand-owned: a rerun adds only the missing ones, so delete a building's object to have it placed again after moving
-  its walls. At night the rooms live on the `NIGHT_LIGHTS` of each `Source~/build_*.py` (written to the parts file) and the builder's `Lights`.
+  its walls. `Stands` ties a light to an object's frame (huts: `HutPlaces`, from their `door`); `Small` ones cast no shadow and reach 4.5 m at
+  most. A hut or den sleeps dark: only rooms with a lamp in their script are lit at night. At night the rooms live on the `NIGHT_LIGHTS` of each `Source~/build_*.py` (written to the parts file) and the builder's `Lights`.
 - Doors join the NavMesh in Play only: rooms behind one read as cut off in edit mode.
 
 ### Small sites

@@ -19,8 +19,8 @@
   "House_Marks": 92,
   "House_Straw": 1428,
   "House_Steps": 336,
-  "House_Iron": 1092,
-  "House_Cloth": 80,
+  "House_Iron": 1332,
+  "House_Cloth": 120,
   "House_Hang": 2052,
   "House_Rope": 152,
   "House_Deck": 156,
@@ -44,7 +44,7 @@
   "AlleyCasks_Props": 360,
   "Firewood_Props": 660
  },
- "total": 69170,
+ "total": 69450,
  "holes": [
   [
    -27.34375,
@@ -5953,6 +5953,32 @@
       5.5,
       2.61,
       -4.65
+     ],
+     "out": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "StoreLantern",
+     "position": [
+      -4.1,
+      2.61,
+      -4.6
+     ],
+     "out": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "CaskLantern",
+     "position": [
+      -1.1,
+      2.66,
+      -3.5
      ],
      "out": [
       0.0,

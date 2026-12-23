@@ -223,6 +223,7 @@ class Mesh:
     def __init__(self, rng):
         self.rng = rng
         self.verts, self.faces, self.uvs, self.mats, self.smooth = [], [], [], [], []
+        self.stones = []     # rough stones, for interior_surfaces.py (Surfaces.settle): first vertex, middle, axes, half sizes, corners
 
     # -- boxes -------------------------------------------------------------------------------------
     def hexa(self, corners, local, grain, mat, skip=(), mode="plank"):
@@ -297,6 +298,8 @@ class Mesh:
                 l = [l[a] * (1.0 + self.rng.uniform(-jitter, jitter)) for a in range(3)]
             local.append(l)
             corners.append([origin[k] + ax[k] * l[0] + ay[k] * l[1] + az[k] * l[2] for k in range(3)])
+        if jitter and mat == RUBBLE:
+            self.stones.append((len(self.verts), origin, (ax, ay, az), half, local))
         self.hexa(corners, local, grain, mat, skip, mode)
 
     def beam(self, a, b, width, depth, mat, up=(0.0, 1.0, 0.0), extend=0.0):
@@ -1985,12 +1988,318 @@ def export(objects, path):
                              use_mesh_modifiers=False, add_leaf_bones=False, bake_anim=False, use_tspace=False)
 
 
+def _straw(bpy):
+    m = bpy.data.materials.get("Ga_Straw") or bpy.data.materials.new("Ga_Straw")
+    m.use_nodes = True
+    return m
+
+
+class _Frame:
+    """The site scripts' Frame (build_fishery.py), turned about y only: what the dressing's casks are drawn in."""
+
+    def __init__(self, o, yaw=0.0):
+        y = math.radians(yaw)
+        self.o, self.ax, self.ay, self.az = list(o), (math.cos(y), 0.0, -math.sin(y)), (0.0, 1.0, 0.0), (math.sin(y), 0.0, math.cos(y))
+
+    def pt(self, x, y, z):
+        return [self.o[k] + self.ax[k] * x + self.ay[k] * y + self.az[k] * z for k in range(3)]
+
+    def box(self, m, lo, hi, grain, mat, **kw):
+        mid = [(lo[i] + hi[i]) * 0.5 for i in range(3)]
+        m.framed(self.pt(*mid), self.ax, self.ay, self.az, [(hi[i] - lo[i]) * 0.5 for i in range(3)], grain, mat, **kw)
+
+
+def _site():
+    """The warehouse with its insides, for this script's own `main` only: the scripts that load this one as a library take
+    `Warehouse` and the helpers, which stay as they are. interior_surfaces.py gives the faces that look into the hall, the
+    tally room and the cellar the interior kit's slots; interior_dressing.py names prefabs (`goods`, by group) and real chests
+    (`containers`). What is built here is drawn after everything else, with its own random stream."""
+    import runpy
+    lib = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "interior_dressing.py"), run_name="dressing_lib")
+    Room, first = lib["Room"], len(MATERIALS)
+    names = dict(Frame=_Frame, norm=norm, TAR=TAR, ROPE=ROPE, STRAW=first + len(lib["_INSIDE"]["SLOTS"]) + len(lib["MORE_SLOTS"]))
+    Dressing, IN = lib["bind"](first=first, centre=(15.0, 52.0), lib=names)
+
+    class WarehouseSite(Dressing, Warehouse):
+        def __init__(self, ground):
+            super().__init__(ground)
+            self.containers, self.stock = [], {}
+
+        def m(self, part):
+            name = {"Furniture": "Inside", "Rope": "Inside"}.get(part, part)
+            if name not in self.parts:
+                self.parts[name] = Mesh(self.rng)
+            return self.parts[name]
+
+        def group(self, name):
+            self._group = name
+            self._p = {"goods": self.stock.setdefault(name, [])}
+
+        def solid(self, name, lo, hi, block=None):
+            self.collider(name, self._group, [(lo[i] + hi[i]) * 0.5 for i in range(3)], [hi[i] - lo[i] for i in range(3)])
+
+        def insides(self, IN):
+            self.rng = random.Random(907)
+            # the old desk, stool and strongbox were drawn (the quay's stream needs their numbers) and are dropped here
+            self.parts["TallyFurniture"] = Mesh(self.rng)
+            self.colliders[:] = [c for c in self.colliders if not (c["group"] == "Tally" and c["name"] in ("Desk", "Stool", "Strongbox"))]
+            self.hall_stock()
+            self.tally_room()
+            self.cellar_stock()
+            fy = self.g.cellar_floor
+            x, tan = HW - INNER - BOARD * 0.5, TAN
+            cx0, cx1, cz0, cz1 = CELLAR_X + CELLAR_Z
+            tt = (TALLY_ROOF[0] - TALLY_ROOF[1]) / (TALLY_Z[1] - (TALLY_Z[0] + 0.1))
+            hall = Room(-x, x, 0.0, 9.0, -(HD - INNER - BOARD * 0.5), HD - INNER - BOARD * 0.5, roof=("x", 0.0, roof_plane(0.0) - 0.012 / COS, tan))
+            tally = Room(TALLY_X[0] - 0.05, TALLY_X[1] + 0.1, 0.0, 9.0, TALLY_Z[0] - 0.1, TALLY_Z[1] - 0.09,
+                         roof=("x", TALLY_Z[0] + 0.1, TALLY_ROOF[0] - 0.014, tt))
+            line = HD - INNER - BOARD * 0.5
+            gables = [Room(-(HW - 0.275), HW - 0.275, WALL - 0.05, 9.0, -line, line, roof=("x", 0.0, roof_plane(0.0) - 0.012 / COS, tan))]
+            low = [Room(cx0 - 0.2, cx1 + 0.2, fy, -0.06, cz0 - 0.2, cz1 + CELLAR_FRONT * 0.5),
+                   Room(SIDE_X[0] - 0.2, SIDE_X[1] + 0.2, fy, SIDE_TOP, SIDE_Z[0] - 0.2, SIDE_Z[1] + 0.2),
+                   Room(cx1, SIDE_X[0], fy, fy + SIDE_PASSAGE[2], SIDE_PASSAGE[0] - 0.2, SIDE_PASSAGE[1] + 0.2)]
+            pick = lambda names: {n: self.parts[n] for n in names}
+            IN.rules.setdefault("TallyRoof", {}).update({WOOD: 3})
+            IN.piece(pick(("Frame", "Walls", "Floor", "Roof", "Tally", "TallyRoof")), [hall, tally] + gables, cut=("Frame", "Roof", "TallyRoof"))
+            IN.piece(pick(("Frame", "Landing", "Cellar", "CellarWalls", "CellarSide", "CellarTunnel")), low, cut=("Frame", "Landing"))
+            walls = self.parts["CellarWalls"]                               # a flag or a padstone is one stone: no courses drawn on it
+            for i, (face, mat) in enumerate(zip(walls.faces, walls.mats)):
+                if mat == IN.slot("In_Stone") and max(walls.verts[v][2] for v in face) < fy + 0.11:
+                    k = (i // 6) * 0.37
+                    walls.uvs[i] = [(u * 0.16 + k % 1.0, v * 0.16 + (k * 1.7) % 1.0) for u, v in walls.uvs[i]]
+
+        # -- the hall: the Company's stock, in bays off the cart lane ----------------------------------
+        def bearers(self, x0, x1, z0, z1, along_x=True, h=0.09):
+            """Two or three squared sticks on the floor that keep a stack off it."""
+            m = self.m("Inside")
+            n = 3 if (z1 - z0 if along_x else x1 - x0) > 0.9 else 2
+            for k in range(n):
+                t = k / (n - 1.0)
+                if along_x:
+                    z = z0 + 0.06 + (z1 - z0 - 0.12) * t
+                    m.box((x0, 0.0, z - 0.05), (x1, h, z + 0.05), 0, self.OAK)
+                else:
+                    x = x0 + 0.06 + (x1 - x0 - 0.12) * t
+                    m.box((x - 0.05, 0.0, z0), (x + 0.05, h, z1), 2, self.OAK)
+
+        def hall_stock(self):
+            self.group("Hall")
+            m, rng = self.m("Inside"), self.rng
+            wx, wz = HW - INNER - BOARD, HD - INNER - BOARD          # the boards' inner faces
+            # casks lying in a cradle against the river wall, seven of them, their heads to the room
+            r, ln, z = 0.31, 0.76, wz - 0.44
+            xs = [-5.2 + 0.68 * k for k in range(4)]
+            for s in (-0.24, 0.24):
+                m.box((xs[0] - 0.42, 0.0, z + s - 0.06), (xs[-1] + 0.42, 0.1, z + s + 0.06), 0, self.OAK)
+                for k in range(5):
+                    x = xs[0] - 0.34 + 0.68 * k
+                    m.box((x - 0.05, 0.1, z + s - 0.055), (x + 0.05, 0.2, z + s + 0.055), 1, self.OAK)
+            for k, x in enumerate(xs):
+                self.cask(m, x, 0.1, z + rng.uniform(-0.02, 0.02), 90.0, r, ln, tap=k == 2)
+            for k in range(3):
+                self.cask(m, xs[k] + 0.34, 0.1 + 2.0 * r * 0.86, z + rng.uniform(-0.03, 0.03), 90.0, r - 0.01, ln, tap=False)
+            self.solid("CaskRack", (xs[0] - 0.44, 0.0, z - 0.4), (xs[-1] + 0.44, 0.72, z + 0.42))
+            self.solid("CaskRack_Top", (xs[0] + 0.02, 0.72, z - 0.4), (xs[2] + 0.66, 1.25, z + 0.42))
+            # sacks on bearers along the west wall, two deep
+            self.bearers(-wx + 0.05, -4.2, 0.75, 2.4)
+            for k, zz in enumerate((1.02, 1.56, 2.1)):
+                for q, x in enumerate((-5.24, -4.6)):
+                    self.good("SM_Sack_02", x + rng.uniform(-0.03, 0.03), 0.09, zz + rng.uniform(-0.03, 0.03), 90.0 + rng.uniform(-9.0, 9.0))
+                    if k < 2:
+                        self.good("SM_Sack_02", x + 0.05 - 0.08 * q, 0.33, zz + 0.27, 90.0 + rng.uniform(-12.0, 12.0))
+            self.goods((("SM_Sack_02", -5.18, 0.57, 1.56, 96.0), ("SM_Sack_02", -4.75, 0.57, 1.6, 20.0), ("SM_Sack_01", -5.3, 0.0, 0.42, 30.0)))
+            self.solid("Sacks", (-wx, 0.0, 0.72), (-4.2, 0.6, 2.42))
+            self.solid("Sacks_Top", (-wx, 0.6, 1.2), (-4.35, 0.85, 1.95))
+            # the crate stack in the middle bay: the way to the hatch goes round it
+            self.bearers(-2.95, -1.3, -0.12, 1.24)
+            for x, y, zz, yaw, w, d, h in ((-2.52, 0.09, 0.2, 2.0, 0.76, 0.58, 0.56), (-1.7, 0.09, 0.2, -2.0, 0.72, 0.58, 0.56), (-2.55, 0.09, 0.88, 1.0, 0.72, 0.6, 0.56), (-1.72, 0.09, 0.88, -1.0, 0.76, 0.6, 0.56),
+                                           (-2.5, 0.65, 0.84, 4.0, 0.72, 0.58, 0.56), (-1.72, 0.65, 0.86, -3.0, 0.7, 0.58, 0.5), (-2.45, 0.65, 0.22, 7.0, 0.6, 0.5, 0.42), (-2.38, 1.21, 0.86, -8.0, 0.62, 0.5, 0.42)):
+                self.packing(m, x, y, zz, yaw, w, d, h)
+            self.good("SM_Sack_02", -1.7, 0.65, 0.2, 80.0)
+            self.solid("CrateStack", (-2.95, 0.0, -0.14), (-1.3, 0.65, 1.22))
+            self.solid("CrateStack_Top", (-2.9, 0.65, -0.1), (-1.32, 1.18, 1.2))
+            self.solid("CrateStack_Peak", (-2.75, 1.18, 0.56), (-2.0, 1.65, 1.18))
+            # the south-east corner: crates to shoulder height, sacks in front
+            self.bearers(4.0, 5.62, -3.62, -2.28)
+            for x, y, zz, yaw, w, d, h in ((5.24, 0.09, -3.3, 1.0, 0.74, 0.6, 0.56), (4.42, 0.09, -3.3, -1.0, 0.76, 0.6, 0.56), (5.24, 0.09, -2.62, -2.0, 0.74, 0.6, 0.56),
+                                           (5.22, 0.65, -3.29, 3.0, 0.72, 0.58, 0.56), (4.46, 0.65, -3.31, -5.0, 0.66, 0.54, 0.44), (5.25, 0.65, -2.62, 6.0, 0.62, 0.5, 0.4), (5.18, 1.21, -3.28, -6.0, 0.6, 0.48, 0.4)):
+                self.packing(m, x, y, zz, yaw, w, d, h)
+            for x, y, zz, yaw in ((4.42, 0.09, -2.62, 5.0), (4.45, 0.33, -2.58, 14.0)):
+                self.good("SM_Sack_02", x, y, zz, yaw)
+            self.solid("CornerStack", (4.0, 0.0, -wz), (wx, 0.65, -2.26))
+            self.solid("CornerStack_Back", (4.08, 0.65, -wz), (wx, 1.21, -2.98))
+            self.solid("CornerStack_Side", (4.9, 0.65, -2.98), (wx, 1.06, -2.34))
+            # the check-in table on the east wall: what comes up the ramp is weighed and written down here
+            tz = -0.95
+            self.good("Table_Trestle_B", 5.27, 0.0, tz, 90.0)
+            t = 0.765
+            self.goods((("Scale_01", 5.3, t, tz - 0.55, 90.0), ("Book_06", 5.2, t, tz + 0.12, 84.0), ("Inkpot_01", 5.36, t, tz + 0.42, 0.0),
+                        ("Candle_Dish", 5.38, t, tz + 0.72, 200.0), ("Paper_03", 5.3, t, tz - 0.12, 40.0), ("Meal_Mug", 5.1, t, tz + 0.9, 70.0),
+                        ("SM_WickedBasket_01a", 5.3, 0.0, tz - 0.35, 10.0), ("SM_Rope_Bundle_01", 5.28, 0.0, tz + 0.4, 0.0, 0.6)))
+            # the tally board over it: one row of strokes per cart
+            bz0, bz1 = tz - 0.75, tz + 0.75
+            for y0, y1 in m.rows(1.25, 2.05, 0.18):
+                m.box((wx - 0.03, y0 + 0.002, bz0), (wx - 0.004, y1 - 0.002, bz1), 2, self.TOP)
+            for zz in (bz0 + 0.12, bz1 - 0.12):
+                m.box((wx - 0.05, 1.2, zz - 0.035), (wx - 0.028, 2.1, zz + 0.035), 1, self.OAK)
+            for row in range(4):
+                y, zz = 1.9 - row * 0.17, bz0 + 0.26
+                for k in range(rng.randrange(7, 14)):
+                    if k % 5 == 4:                                        # every fifth stroke crosses the four before it
+                        m.beam((wx - 0.032, y - 0.045, zz - 0.13), (wx - 0.032, y + 0.045, zz + 0.0), 0.004, 0.007, PALE, up=(0.0, 1.0, 0.0))
+                        zz += 0.05
+                    else:
+                        m.box((wx - 0.034, y - 0.045, zz), (wx - 0.03, y + 0.045 + rng.uniform(-0.008, 0.008), zz + 0.008), 1, PALE)
+                        zz += 0.032
+            # boat hooks and a shovel in an open cask, north-east, clear of the tally room's door
+            self.standing(m, 3.8, 3.3, radius=0.27, height=0.66, name="HookCask")
+            for a, b in (((3.72, 0.5, 3.28), (3.55, 2.35, 3.6)), ((3.85, 0.5, 3.36), (3.98, 2.2, 3.6))):
+                m.log(a, b, 0.019, self.OAK, sides=6, rings=2, wobble=0.0)
+                m.log(b, [b[k] + (b[k] - a[k]) * 0.07 for k in range(3)], 0.014, IRON, sides=5, rings=2, wobble=0.0)
+            # pegs with rope along the west wall and on the camp wall
+            for z0, z1 in ((-2.0, 0.35),):
+                m.box((-wx, 1.62, z0), (-wx + 0.035, 1.74, z1), 2, self.OAK)
+                for k in range(5):
+                    zz = z0 + 0.25 + k * 0.46
+                    m.beam((-wx + 0.03, 1.67, zz), (-wx + 0.16, 1.71, zz), 0.028, 0.028, self.OAK)
+                    if k in (0, 1, 3):
+                        for q in range(3):
+                            self.coil((-wx + 0.075 + q * 0.024, 1.66, zz), 0.2 + 0.02 * q, (1.0, 0.0, 0.0))
+            self.good("SM_Rope_Bundle_01", -5.3, 0.0, -0.35, 20.0, 0.7)
+            # boards and poles laid up on the tie beams, over the stock and not over the cart lane
+            ty = WALL - 0.035
+            for z0, n in ((-2.9, 6), (1.35, 5)):
+                zz = z0
+                for k in range(n):
+                    w, a, b = rng.uniform(0.17, 0.2), -4.9 + rng.uniform(-0.5, 0.35), 0.75 + rng.uniform(-0.45, 0.3)
+                    lift = 0.0 if k % 3 else 0.031
+                    if a > POST_X[1] - 0.2:
+                        a = POST_X[1] - 0.2
+                    m.box((a, ty + lift, zz), (b, ty + lift + 0.03, zz + w), 0, self.BOARD if k % 2 else self.TOP)
+                    zz += w + rng.uniform(0.0, 0.03)
+            for k in range(4):
+                m.log((-4.9 + 0.12 * k, ty + 0.05, -0.95 + 0.11 * k), (0.8 - 0.1 * k, ty + 0.05, -0.92 + 0.11 * k), 0.045, self.OAK, sides=7, rings=3, wobble=0.012)
+            # a high shelf on the camp wall with rolled sheets for the carts, over the place where the quest's crates stand
+            m.box((-4.7, 2.02, -wz), (-0.5, 2.06, -wz + 0.42), 0, self.BOARD)
+            for x in (-4.5, -3.2, -1.95, -0.7):
+                m.box((x - 0.03, 1.94, -wz), (x + 0.03, 2.02, -wz + 0.38), 2, self.OAK)
+                m.beam((x, 1.97, -wz + 0.34), (x, 1.6, -wz + 0.03), 0.05, 0.05, self.OAK, up=(0.0, 0.0, 1.0))
+            for x, y, ln, r in ((-3.85, 2.06, 1.3, 0.12), (-2.55, 2.06, 1.1, 0.13), (-3.75, 2.06, 1.1, 0.1)):
+                zz = -wz + (0.15 if r > 0.1 else 0.35)
+                self.lathe(m, (x - ln * 0.5, y + r, zz), (1.0, 0.0, 0.0), [(0.0, 0.0), (0.0, r * 0.95), (0.05, r), (ln * 0.3, r * 0.95), (ln * 0.5, r * 1.02), (ln * 0.8, r * 0.95), (ln, r * 0.97), (ln, 0.0)], TARP, 10)
+                for q in (0.25, 0.75):
+                    m.log((x - ln * (0.5 - q) - 0.02, y + r, zz), (x - ln * (0.5 - q) + 0.02, y + r, zz), r * 1.04, ROPE, sides=10, rings=2, wobble=0.0)
+            self.good("SM_WickedBasket_01a", -1.3, 2.06, -wz + 0.22, 20.0)
+            # a chest of the stock keeper's small goods against the west wall, under the pegs
+            self.container("HallStockChest", "Container_CompanyChest", "WarehouseHall", 15.0 - 5.27, 52.0 - 1.35, self.g.floor_world_y, 90.0,
+                           (("Item_BrassScales", 1), ("Item_TallowCandle", 3), ("Item_ClayJug", 1)), "Beginner", "WarehouseManager")
+            self.container("HallGuardBox", "Container_WorkerBox_B", "WarehouseHall", 15.0 + 0.32, 52.0 - 3.36, self.g.floor_world_y, 0.0,
+                           (("Item_Bread", 1), ("Item_Beer", 1), ("Item_BoneDice", 1)), "Beginner", "WarehouseGuard")
+            # the cart lane from door to door, and what boots leave beside it
+            self.mark(self.LANE, (1.45, -3.28), (1.45, 3.28), 0.42, 0.006, (0.0, 2.4))
+            self.mark(self.LANE, (2.6, -3.28), (2.6, 3.28), 0.42, 0.007, (0.0, 2.4))
+            for a, b, h in (((2.0, -3.7), (2.0, -1.6), 1.0), ((2.1, 3.7), (2.1, 2.2), 0.9), ((3.6, 0.6), (4.9, 1.2), 0.6), ((-3.6, 1.0), (-3.5, 2.4), 0.7)):
+                self.mark(self.MUD, a, b, h, 0.009 + 0.0007 * h)
+            for x, zz, rx, rz, n in ((-4.55, 1.5, 0.3, 0.9, 16), (-2.0, -0.45, 0.8, 0.25, 12), (3.8, -2.7, 0.3, 0.6, 12), (-3.9, 2.6, 1.0, 0.25, 14)):
+                self.rushes(x, 0.0, zz, rx, rz, n)
+
+        def coil(self, centre, radius, axis):
+            """A turn of rope hung on a peg: a slack oval, square to `axis` (x)."""
+            m, pts = self.m("Inside"), []
+            for k in range(11):
+                a = 2.0 * math.pi * k / 10.0
+                pts.append((centre[0] + 0.01 * math.sin(3.0 * a), centre[1] - radius * 1.25 + radius * 1.25 * math.cos(a), centre[2] + radius * 0.62 * math.sin(a)))
+            for p, q in zip(pts, pts[1:]):
+                m.log(p, q, 0.012, ROPE, sides=5, rings=2, wobble=0.0)
+
+        # -- the tally room (artwork D6) ---------------------------------------------------------------
+        def tally_room(self):
+            self.group("Tally")
+            fur, rng = self.parts["TallyFurniture"], self.rng
+            x0, x1 = TALLY_X
+            z0, z1 = TALLY_Z
+            # the desk: same place and same height (0.75) as before, Osgar's papers and inkpot rest on it
+            dx0, dx1, dz0, dz1, dy = x1 - 0.82, x1 - 0.22, 2.5, 3.7, 0.75
+            for k in range(4):
+                a = dx0 + (dx1 - dx0) * k / 4.0
+                fur.box((a + 0.0015, dy - 0.045, dz0 + rng.uniform(-0.008, 0.0)), (a + (dx1 - dx0) / 4.0 - 0.0015, dy - rng.uniform(0.0, 0.0015), dz1 + rng.uniform(0.0, 0.008)), 2, self.TOP)
+            for lx, sx in ((dx0 + 0.075, 1), (dx1 - 0.075, -1)):
+                for lz, sz in ((dz0 + 0.1, 1), (dz1 - 0.1, -1)):
+                    fur.beam((lx - 0.02 * sx, 0.0, lz - 0.02 * sz), (lx + 0.01 * sx, dy - 0.045, lz + 0.01 * sz), 0.075, 0.075, self.OAK)
+                fur.box((lx - 0.018, dy - 0.15, dz0 + 0.12), (lx + 0.018, dy - 0.045, dz1 - 0.12), 2, self.OAK)
+            for lz in (dz0 + 0.1, dz1 - 0.1):
+                fur.box((dx0 + 0.09, dy - 0.15, lz - 0.018), (dx1 - 0.09, dy - 0.045, lz + 0.018), 0, self.OAK)
+                fur.box((dx0 + 0.08, 0.14, lz - 0.02), (dx1 - 0.08, 0.2, lz + 0.02), 0, self.OAK)
+            fur.box(((dx0 + dx1) * 0.5 - 0.03, 0.145, dz0 + 0.11), ((dx0 + dx1) * 0.5 + 0.03, 0.195, dz1 - 0.11), 2, self.OAK)
+            self.solid("Desk", (dx0, 0.0, dz0), (dx1, dy, dz1))
+            self.goods((("Book_06", dx0 + 0.26, dy, 3.12, 268.0), ("Candle_Dish", dx0 + 0.2, dy, 3.5, 30.0), ("Books_Preset_04", dx1 - 0.13, dy, 3.52, 90.0, 0.5)))
+            # two shelves on brackets over it, the ledgers on the lower one
+            for sy in (1.45, 1.95):
+                fur.box((x1 - 0.32, sy - 0.035, dz0 - 0.1), (x1 - 0.04, sy, dz1 + 0.1), 2, self.BOARD)
+                for pz in (dz0 + 0.1, (dz0 + dz1) * 0.5, dz1 - 0.1):
+                    fur.box((x1 - 0.29, sy - 0.075, pz - 0.022), (x1 + 0.02, sy - 0.035, pz + 0.022), 0, self.OAK)
+                    fur.beam((x1 - 0.24, sy - 0.07, pz), (x1 - 0.01, sy - 0.27, pz), 0.036, 0.04, self.OAK)
+            self.goods((("Scroll_01", x1 - 0.18, 1.95, 2.7, 80.0),
+                        ("Jug_03", x1 - 0.18, 1.95, 3.55, 0.0, 0.5), ("Scroll_01", x1 - 0.2, 1.95, 2.98, 98.0), ("SM_Bottle_01a", x1 - 0.18, 1.95, 3.3, 0.0)))
+            self.ledgers(fur, x1 - 0.17, 1.45, 2.62, 3.4)
+            # the round stool: its seat at 0.47, Osgar's goblet stands on it
+            sx, sz = dx0 - 0.42, 3.1
+            self.lathe(fur, (sx, 0.43, sz), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.0, 0.165), (0.03, 0.172), (0.04, 0.166), (0.04, 0.0)], self.TOP, 14, smooth=False)
+            feet = []
+            for k in range(4):
+                a = math.pi * (0.25 + 0.5 * k)
+                p, q = (sx + 0.155 * math.cos(a), 0.0, sz + 0.155 * math.sin(a)), (sx + 0.105 * math.cos(a), 0.435, sz + 0.105 * math.sin(a))
+                fur.beam(p, q, 0.034, 0.034, self.OAK)
+                feet.append([p[i] + (q[i] - p[i]) * 0.38 for i in range(3)])
+            for k in range(4):
+                fur.beam(feet[k], feet[(k + 1) % 4], 0.02, 0.026, self.OAK)
+            self.solid("Stool", (sx - 0.15, 0.0, sz - 0.15), (sx + 0.15, 0.47, sz + 0.15))
+            # a stand by the bed's head: its top at 0.42, where Osgar's inkpot is
+            self.furn_stand(7.25, 0.71, 0.42)
+            # a board of pegs over the bed's foot, on the hall's gable posts
+            fur.box((x0 - 0.04, 1.68, 0.2), (x0 - 0.008, 1.8, 2.1), 2, self.OAK)
+            self.goods((("PegRail", x0 - 0.008, 1.74, 1.05, 90.0), ("Cloak_Hung", x0 + 0.02, 1.72, 1.25, 90.0)))
+            # his own chest beside the door, against the west wall
+            self.container("TallyChest", "Container_CompanyChest", "TallyRoom", 15.0 + 6.55, 52.0 + 4.55, self.g.floor_world_y, 90.0,
+                           (("Item_Gold", 18), ("Item_SilverPlate", 1), ("Item_TallowCandle", 2)), "Expert", "WarehouseManager")
+            self.goods((("SM_Sack_01", x1 - 0.42, 0.0, 4.2, 20.0, 1.0), ("Bucket_01", 7.05, 0.0, 5.12, 60.0)))
+            self.mark(self.LANE, (x0 + 0.05, 2.85), (8.2, 2.95), 0.36, 0.006, (0.0, 1.2))
+            self.mark(self.MUD, (x0 + 0.05, 2.87), (x0 + 1.0, 2.87), 0.5, 0.008)
+            self.mark(self.LANE, (7.5, 3.0), (7.5, 5.2), 0.34, 0.007, (0.2, 1.3))
+
+        def furn_stand(self, x, z, top):
+            keep, self.parts["Inside"] = self.m("Inside"), self.parts["TallyFurniture"]
+            self.side_stool("BedStand", x, z, top=top, half=0.17)
+            self.parts["Inside"] = keep
+
+        # -- the cellar (artworks B4, B5): Area1CampInterior.CellarGoods keeps its casks, crates and sacks ----
+        def cellar_stock(self):
+            self.group("Cellar")
+            fy = self.g.cellar_floor
+            self.goods((("SM_Sack_02", 3.2, fy, -1.35, 10.0), ("SM_Sack_02", 2.65, fy, -1.42, 84.0), ("SM_Sack_02", 2.93, fy + 0.24, -1.4, 40.0),
+                                                ("SM_Rope_Bundle_01", 4.4, fy, 6.42, 30.0, 0.75), ("Bucket_01", -0.55, fy, 2.0, 15.0), ("SM_Rope_Bundle_01", 4.5, fy + 0.66, 1.8, 0.0, 0.6)))
+            m = self.m("Inside")
+            self.packing(m, 4.5, fy, 5.62, 88.0, 0.72, 0.6, 0.56, name="Crate_North")
+            self.packing(m, 4.48, fy + 0.66, 4.8, 12.0, 0.62, 0.52, 0.45)
+            self.solid("Crate_Top", (4.2, fy + 0.66, 4.5), (4.8, fy + 1.25, 5.1))
+            self.solid("Sacks_Back", (2.35, fy, -1.8), (3.5, fy + 0.45, -1.05))
+            self.container("CellarChest", "Container_WorkerBox_A", "WarehouseCellar", 15.0 + 0.55, 52.0 + 6.02, self.g.floor_world_y + fy, 180.0,
+                           (("Item_SaltPork", 2), ("Item_Beer", 2), ("Item_ClayPipe", 1)), "Beginner", "WarehouseManager")
+            wet = ((3.45, 6.7), (3.3, 5.0)), ((3.3, 5.1), (2.9, 3.4))
+            for k, (a, b) in enumerate(wet):
+                self.mark(self.MUD, a, b, 0.62, fy + 0.008 + 0.001 * k)
+
+    return WarehouseSite, IN
+
+
 def main():
     source = os.path.dirname(os.path.abspath(__file__))
     out = os.path.dirname(source)
     ground = Ground(os.path.join(source, "warehouse_ground.json"))
-    house = Warehouse(ground)
+    WarehouseSite, IN = _site()
+    house = WarehouseSite(ground)
     facts = house.build()
+    house.insides(IN)
 
     name = "Warehouse"
     old = bpy.data.collections.get(name)
@@ -2005,7 +2314,7 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = materials() + WarehouseSite.materials(bpy) + [_straw(bpy)]
     objects = [mesh.to_object(part, mats, col) for part, mesh in house.parts.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in house.parts.items()}
@@ -2014,6 +2323,7 @@ def main():
              "total": sum(triangles.values()), "objects": list(house.parts), "walk": house.walk,
              "colliders": house.colliders, "notWalkable": house.not_walkable, "lanterns": house.lanterns}
     parts.update(facts)
+    parts["goods"], parts["containers"] = house.stock, house.containers
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

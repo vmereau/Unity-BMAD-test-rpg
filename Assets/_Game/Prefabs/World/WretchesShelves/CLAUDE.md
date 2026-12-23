@@ -88,3 +88,9 @@ capture made for other cells.
 - Tests: `Tests/EditMode/WretchesShelvesPrefabTests` (pieces, part materials, walk boxes, the mouth, a doorway and
   one bed per room and hovel, lights, beds, budget, `BankDrift`, `Overlaps`, `CutHoles`, malformed parts files). Walk
   heights and slopes are not tested.
+
+## Inside
+
+Furniture, small goods and chests are hand-owned objects under `Camp/WretchesShelves/Interior` and `Camp/WretchesShelves/Chests`, put there by
+`Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
+The floor beds stay goods of the prefab, at the same paths.

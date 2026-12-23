@@ -89,7 +89,7 @@ LATRINE = (-47.3, 10.3)              # trench and pole seat behind two wattle sc
 # What the place command removes lives in WarrenBuilder (scene names).
 
 NOT_WALKABLE = ("Roof", "Yard", "Rail", "Straw", "Furniture")
-IGNORED = ("Sacks", "Blankets", "Cloth")
+IGNORED = ("Sacks", "Blankets", "Cloth", "Marks", "Rushes", "Hang")
 
 
 def B(u, v):
@@ -637,9 +637,136 @@ class Warren(Shelves):
         self.latrine()
 
 
+def _site():
+    """The Warren with the insides of its huts: three on the gallery, the loft house's two floors, the stilt hut's two rooms.
+    For this script's own `main` only (the scripts that load this one take `Warren`). interior_dressing.py names prefabs (`goods`) and real
+    chests (`containers`); interior_surfaces.py gives the faces that look into a room the interior kit's slots. The outside, and everything
+    the random stream builds, stays as it was."""
+    models = os.path.dirname(os.path.dirname(_HERE))
+    dr = runpy.run_path(os.path.join(models, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+    fish = runpy.run_path(os.path.join(models, "fishery", "Source~", "build_fishery.py"), run_name="fishery_lib")   # its frame turns by a yaw
+    Room, first = dr["Room"], len(materials())
+    SiteDressing, IN = dr["bind"](first=first, centre=CENTRE, lib=dict(Frame=fish["Frame"], norm=norm, TAR=TAR, ROPE=ROPE, STRAW=dr["straw_slot"](first)))
+    TAN = _EAST["TAN"]
+    W = POST + BOARD                                                  # from a wall's line to its boards' inner face
+
+    class WarrenSite(dr["CourtRooms"], SiteDressing, Warren):
+        WORLD_FRAME, GROUND_Y = False, GROUND_WORLD_Y
+
+        def __init__(self, *args):
+            super().__init__(*args)
+            self.start()
+
+        def m(self, part):                                            # the court's straw heap is a part called Straw, and is not walked on
+            return super().m("Rushes" if part == "Straw" else part)
+
+        def cut_rooms(self, rooms):
+            IN.piece(self._piece["meshes"], rooms, cut=("Frame",), skip=("Rail", "Stair", "Yard", "Cloth", "Straw", "Rushes", "Marks"))
+
+        def inside_BankRow(self):
+            """The gallery's three huts: a bed, a stand, a box under the pegs; each its own few things."""
+            uc, vc = (GALLERY_U[0] + GALLERY_U[1]) * 0.5, (GALLERY_V[0] + GALLERY_V[1]) * 0.5
+            hc, hr = HUT_HALF
+            wx, wz, x0 = hc - W, hr - W, 1.4 - vc
+            low = lambda pts: max(p[1] for p in pts) < DECK - 0.3      # what lies in the bays under the deck stays
+            self.drop(("Blankets",), ("Hut1_Pallet", "Hut2_Pallet", "Hut3_Pallet"))
+            self.keep_faces("Furniture", low), self.keep_faces("Sacks", low)
+            rooms = []
+            for i, u in enumerate(GALLERY_HUTS):
+                z, s, y = u - uc, 1 if i % 2 else -1, DECK              # s: the end the bed's head and the stand are at
+                self.good("Bed_WorkerPallet", x0 - wx + 0.55, y, z + s * (wz - 1.05), 270.0 if s > 0 else 90.0)
+                name, kind, items = (("One", "Container_WorkerBox_B", (("Item_ClayCup", 1), ("Item_Bread", 1), ("Item_Gold", 2))), ("Two", "Container_WorkerBox_A", (("Item_WhittledFigure", 1), ("Item_Gold", 5))),
+                                     ("Three", "Container_WorkerBox_B", (("Item_Onion", 1), ("Item_WoodenSpoon", 1), ("Item_Gold", 3))))[i]
+                self.chest("GalleryBox" + name, kind, "WarrenGallery" + name, x0 + wx - 0.42, y, z - s * (wz - 0.27), 0.0 if s > 0 else 180.0, items, "Beginner", None)
+                self.side_stool("Stand_%d" % i, x0 + 0.16, z + s * (wz - 0.2), y=y, half=0.15)
+                self.goods((("Candle_Dish", x0 + 0.08, y + 0.44, z + s * (wz - 0.24), 0.0), ("Meal_Mug" if i % 2 else "Meal_Bowl", x0 + 0.24, y + 0.44, z + s * (wz - 0.14), 30.0)))
+                if i == 0:
+                    self.pegs(x0 + 0.3, y + 1.7, z + wz, 180.0, cloak=0.25)
+                    self.good("SM_Sack_01", x0 + wx - 0.3, y, z + s * (wz - 0.26), 40.0)
+                elif i == 1:
+                    self.pegs(x0 + 0.2, y + 1.7, z - wz, 0.0)
+                    self.goods((("SM_Rope_Bundle_01", x0 + 0.02, y + 1.24, z - wz + 0.12, 0.0, 0.5, (90.0, 0.0)), ("SM_WickedBasket_01a", x0 + wx - 0.32, y, z + wz - 0.3, 0.0)))
+                else:
+                    at = self.shelf(x0 - 0.1, z + wz, y + 1.35, 1.2, 180.0)
+                    for kit, a, yaw in (("Jug_02", -0.36, 0.0), ("Meal_Plate", 0.02, 0.0), ("Meal_Mug", 0.38, 0.0)):
+                        self.good(kit, at(a)[0], y + 1.35, at(a)[1], yaw, *((0.5,) if kit == "Jug_02" else ()))
+                    self.good("Bucket_01", x0 + wx - 0.26, y, z + s * (wz - 0.26), 0.0)
+                self.mark(self.MUD, (x0 + hc - 0.02, z), (x0 + 0.2, z), 0.46, y + 0.012)
+                self.rushes(x0 + 0.35, y + 0.006, z, 0.35, 0.6, 16)
+                rooms += self.hut_rooms("z", hc, hr, (x0, DECK, z), EAVE, TAN)
+            self.cut_rooms(rooms)
+
+        def inside_LoftHouse(self):
+            hc, hr = LOFT_HALF
+            wx, wz = hc - W, hr - W
+            self.drop(("Blankets", "Sacks", "Furniture"), ("Ground_Crate", "Ground_Box", "Ground_Barrel", "Loft_Pallet_*", "Loft_Crate"))
+            f = self.m("Furniture")
+            # below: where the Warren eats out of the rain. A man stands at (-1.0, -1.2) in the evening
+            self.good("Table_Round", -1.0, 0.0, 1.25, 0.0)
+            self.goods((("Seat_KitStool", -1.62, 0.0, 0.72, 40.0), ("Seat_KitStool", -0.35, 0.0, 0.75, 310.0), ("Seat_KitStool", -0.95, 0.0, 2.05, 180.0),
+                        ("Meal_Jug", -1.1, 0.742, 1.4, 60.0), ("Meal_Mug", -1.28, 0.742, 1.12, 0.0), ("Meal_Mug", -0.72, 0.742, 1.1, 100.0), ("Meal_Bowl", -0.9, 0.742, 1.48, 0.0), ("Candle_Dish", -0.98, 0.742, 1.2, 0.0)))
+            self.standing(f, wx - 0.34, -wz + 0.36, 0.0, 0.3, 0.84, name="Cask_A")
+            self.standing(f, wx - 0.32, -wz + 1.0, 0.0, 0.27, 0.76, name="Cask_B")
+            self.packing(f, wx - 0.4, 0.0, wz - 0.36, 88.0, 0.66, 0.6, 0.54, name="Crate_A")
+            self.packing(f, wx - 0.38, 0.54, wz - 0.38, 80.0, 0.5, 0.44, 0.38)
+            self.goods((("SM_Sack_01", -wx + 0.28, 0.0, -wz + 0.28, 20.0), ("SM_WickedBasket_01a", wx - 0.32, 0.0, 1.35, 0.0), ("Bucket_01", 0.95, 0.0, -wz + 0.26, 0.0)))
+            self.solid("Sack", (-wx, 0.0, -wz), (-wx + 0.52, 0.5, -wz + 0.55))
+            at = self.shelf(wx, 0.2, 1.4, 1.5, 270.0)
+            for kit, a, yaw, *size in (("Jug_01", -0.55, 0.0, 0.5), ("Meal_Plate", -0.2, 0.0), ("Glass_Jar_01", 0.12, 0.0), ("Glass_Jar_02", 0.32, 0.0), ("Meal_Bowl", 0.56, 0.0)):
+                self.good(kit, at(a)[0], 1.4, at(a)[1], yaw, *size)
+            self.pegs(-wx, 1.7, -0.35, 90.0, cloak=0.2)
+            self.mark(self.LANE, (0.0, -hr + 0.55), (-0.2, 0.6), 0.55, 0.012, (0.0, 2.0))
+            self.rushes(0.3, 0.006, 0.4, 0.8, 0.8, 30)
+            # above: two beds on either side of the way from bridge to bridge
+            y = DECK
+            self.goods((("Bed_WorkerPallet", wx - 0.56, y, wz - 1.05, 270.0), ("Bed_WorkerPallet", -wx + 0.56, y, -wz + 1.05, 90.0)))
+            self.chest("LoftHouseBox_North", "Container_WorkerBox_A", "WarrenLoft", -0.75, y, wz - 0.3, 180.0, (("Item_WolfPelt", 1), ("Item_Gold", 4)), "Beginner", None)
+            self.chest("LoftHouseBox_South", "Container_WorkerBox_B", "WarrenLoft", 0.5, y, -wz + 0.27, 0.0, (("Item_Apple", 2), ("Item_ClayPipe", 1), ("Item_Gold", 3)), "Beginner", None)
+            self.side_stool("Stand_N", 0.68, wz - 0.24, y=y)
+            self.side_stool("Stand_S", -0.68, -wz + 0.24, y=y)
+            self.goods((("Candle_Dish", 0.66, y + 0.44, wz - 0.26, 0.0), ("Meal_Mug", -0.72, y + 0.44, -wz + 0.24, 0.0), ("SM_WickedBasket_01a", -wx + 0.32, y, wz - 0.3, 0.0), ("SM_Sack_01", wx - 0.28, y, -wz + 0.28, 60.0),
+                        ("SM_Rope_Bundle_01", wx - 0.32, y, -0.98, 0.0, 0.6)))
+            self.pegs(-wx, y + 1.7, 1.4, 90.0, rope=0.2)
+            self.pegs(wx, y + 1.7, -1.5, 270.0)
+            self.mark(self.LANE, (-hc + 0.55, 0.0), (hc - 0.55, 0.0), 0.5, y + 0.012, (0.0, 2.0))
+            self.rushes(0.2, y + 0.006, 1.2, 0.5, 0.5, 22), self.rushes(-0.2, y + 0.006, -1.2, 0.5, 0.5, 22)
+            reach = 0.035 + POST
+            self.cut_rooms([Room(-hc + 0.1575, hc - 0.1575, 0.0, DECK - 0.06, -hr + 0.1575, hr - 0.1575)] + self.hut_rooms("z", hc, hr, (0.0, DECK, 0.0), EAVE, TAN))
+
+        def inside_StiltHut(self):
+            hc, hr = STILT_HALF
+            wx, wz, y = hc - W, hr - W, DECK
+            self.drop(("Blankets", "Sacks"), ("Hut_Pallet_*",))
+            self.keep_faces("Furniture", lambda pts: max(p[1] for p in pts) < DECK - 0.3)
+            for name, z, yaw, box, side, items, kind in (("South", -wz + 1.05, 90.0, -0.42, -0.46, (("Item_TinMug", 1), ("Item_Bread", 1), ("Item_Gold", 3)), "Container_WorkerBox_A"),
+                                                         ("North", wz - 1.05, 270.0, 0.24, 0.32, (("Item_BoneComb", 1), ("Item_Trout", 1), ("Item_Gold", 4)), "Container_WorkerBox_B")):
+                self.good("Bed_WorkerPallet", wx - 0.56, y, z, yaw)
+                self.chest("StiltBox_" + name, kind, "WarrenStilt" + name, -0.7, y, box, 180.0 if box < 0 else 0.0, items, "Beginner", None)
+                self.side_stool("Stand_" + name, wx - 0.3, side, y=y, half=0.15)
+                self.goods((("Candle_Dish", wx - 0.34, y + 0.44, side, 0.0), ("Meal_Bowl" if box > 0 else "Meal_Mug", wx - 0.22, y + 0.44, side + 0.04, 0.0)))
+            self.pegs(-0.45, y + 1.7, -wz, 0.0)
+            self.pegs(-0.45, y + 1.7, wz, 180.0)
+            self.goods((("SM_Sack_01", -wx + 0.28, y, -wz + 0.27, 10.0), ("Bucket_01", -wx + 0.26, y, wz - 0.27, 0.0)))
+            for a, b in STILT_DOORS:
+                self.mark(self.MUD, (-hc + 0.02, (a + b) * 0.5), (0.1, (a + b) * 0.5), 0.46, y + 0.012)
+                self.rushes(-0.3, y + 0.006, (a + b) * 0.5, 0.5, 0.6, 18)
+            self.cut_rooms(self.hut_rooms("z", hc, hr, (0.0, DECK, 0.0), EAVE, TAN))
+
+        def inside_Den(self):
+            """An open shed whose look is accepted: only what is left on the table and by the still."""
+            self.goods((("Candle_Dish", 0.05, 0.76, -0.42, 0.0), ("Meal_Mug", 0.62, 0.76, -0.44, 0.0), ("Jug_01", -1.3, 0.62, -0.68, 0.0, 0.4), ("Bucket_01", -2.72, 0.0, -0.2, 0.0)))
+
+        def inside_SleepingShed(self):
+            hz = SHED_HALF[1]
+            self.goods((("Bucket_01", 1.12, 0.0, -hz + 0.42, 0.0), ("Meal_Bowl", -1.15, 0.0, -hz + 0.55, 0.0), ("Meal_Mug", -0.98, 0.0, -hz + 0.45, 60.0), ("SM_WickedBasket_01a", 3.1, 0.0, -hz + 0.42, 0.0)))
+
+    return WarrenSite, dr["straw_material"]
+
+
 def main():
     out = os.path.dirname(_HERE)
-    warren = Warren()
+    WarrenSite, straw = _site()
+    warren = WarrenSite()
     warren.build()
     # two boxes of one piece never share a name (the two wall stretches beside a doorway): a prefab save renumbers
     # objects of one name, which loses a hand-moved pose (Editor/World/CLAUDE.md -> Ownership)
@@ -675,14 +802,15 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = materials() + WarrenSite.materials(bpy) + [straw(bpy)]
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
     # the parts file goes out with the FBX, before anything else can fail: the two must never be a version apart
     parts = {"version": 1, "centre": list(CENTRE), "groundWorldY": GROUND_WORLD_Y, "triangles": triangles, "total": sum(triangles.values()),
              "pieces": list(warren.pieces.values()), "doors": warren.doors, "beds": beds,
-             "deckWorldY": GROUND_WORLD_Y + DECK, "lookoutWorldY": GROUND_WORLD_Y + LOOK}
+             "deckWorldY": GROUND_WORLD_Y + DECK, "lookoutWorldY": GROUND_WORLD_Y + LOOK,
+             "containers": warren.containers}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

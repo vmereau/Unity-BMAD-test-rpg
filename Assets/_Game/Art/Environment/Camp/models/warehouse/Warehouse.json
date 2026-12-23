@@ -5,13 +5,13 @@
   52.0
  ],
  "triangles": {
-  "Frame": 1580,
+  "Frame": 1834,
   "Walls": 3852,
   "Floor": 1524,
-  "Roof": 19340,
+  "Roof": 20120,
   "Doors": 672,
   "Ramps": 3156,
-  "Landing": 828,
+  "Landing": 908,
   "Hoist": 208,
   "Rubble": 6950,
   "Iron": 528,
@@ -20,13 +20,16 @@
   "Quay": 6380,
   "Barge": 728,
   "Tally": 1380,
-  "TallyRoof": 3130,
-  "TallyFurniture": 534,
+  "TallyRoof": 3244,
+  "TallyFurniture": 844,
   "Retaining": 1884,
   "CellarSide": 3024,
-  "CellarTunnel": 360
+  "CellarTunnel": 360,
+  "Inside": 11080,
+  "Marks": 38,
+  "Straw": 324
  },
- "total": 73992,
+ "total": 86972,
  "objects": [
   "Frame",
   "Walls",
@@ -47,7 +50,10 @@
   "TallyFurniture",
   "Retaining",
   "CellarSide",
-  "CellarTunnel"
+  "CellarTunnel",
+  "Inside",
+  "Marks",
+  "Straw"
  ],
  "walk": [
   {
@@ -1820,63 +1826,6 @@
    ]
   },
   {
-   "name": "Desk",
-   "group": "Tally",
-   "centre": [
-    8.78,
-    0.375,
-    3.1
-   ],
-   "size": [
-    0.6,
-    0.75,
-    1.2
-   ],
-   "euler": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "name": "Stool",
-   "group": "Tally",
-   "centre": [
-    8.06,
-    0.235,
-    3.1
-   ],
-   "size": [
-    0.3,
-    0.47,
-    0.3
-   ],
-   "euler": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "name": "Strongbox",
-   "group": "Tally",
-   "centre": [
-    7.25,
-    0.21,
-    0.71
-   ],
-   "size": [
-    0.7,
-    0.42,
-    0.42
-   ],
-   "euler": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
    "name": "Retaining",
    "group": "Retaining",
    "centre": [
@@ -2159,6 +2108,329 @@
     0.0,
     0.0,
     -41.987
+   ]
+  },
+  {
+   "name": "CaskRack",
+   "group": "Hall",
+   "centre": [
+    -4.18,
+    0.36,
+    3.23
+   ],
+   "size": [
+    2.92,
+    0.72,
+    0.82
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CaskRack_Top",
+   "group": "Hall",
+   "centre": [
+    -4.18,
+    0.985,
+    3.23
+   ],
+   "size": [
+    2.0,
+    0.53,
+    0.82
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sacks",
+   "group": "Hall",
+   "centre": [
+    -4.93,
+    0.3,
+    1.57
+   ],
+   "size": [
+    1.46,
+    0.6,
+    1.7
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sacks_Top",
+   "group": "Hall",
+   "centre": [
+    -5.005,
+    0.725,
+    1.575
+   ],
+   "size": [
+    1.31,
+    0.25,
+    0.75
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CrateStack",
+   "group": "Hall",
+   "centre": [
+    -2.125,
+    0.325,
+    0.54
+   ],
+   "size": [
+    1.65,
+    0.65,
+    1.36
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CrateStack_Top",
+   "group": "Hall",
+   "centre": [
+    -2.11,
+    0.915,
+    0.55
+   ],
+   "size": [
+    1.58,
+    0.53,
+    1.3
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CrateStack_Peak",
+   "group": "Hall",
+   "centre": [
+    -2.375,
+    1.415,
+    0.87
+   ],
+   "size": [
+    0.75,
+    0.47,
+    0.62
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CornerStack",
+   "group": "Hall",
+   "centre": [
+    4.83,
+    0.325,
+    -2.96
+   ],
+   "size": [
+    1.66,
+    0.65,
+    1.4
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CornerStack_Back",
+   "group": "Hall",
+   "centre": [
+    4.87,
+    0.93,
+    -3.32
+   ],
+   "size": [
+    1.58,
+    0.56,
+    0.68
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CornerStack_Side",
+   "group": "Hall",
+   "centre": [
+    5.28,
+    0.855,
+    -2.66
+   ],
+   "size": [
+    0.76,
+    0.41,
+    0.64
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "HookCask",
+   "group": "Hall",
+   "centre": [
+    3.8,
+    0.33,
+    3.3
+   ],
+   "size": [
+    0.54,
+    0.66,
+    0.54
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Desk",
+   "group": "Tally",
+   "centre": [
+    8.78,
+    0.375,
+    3.1
+   ],
+   "size": [
+    0.6,
+    0.75,
+    1.2
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Stool",
+   "group": "Tally",
+   "centre": [
+    8.06,
+    0.235,
+    3.1
+   ],
+   "size": [
+    0.3,
+    0.47,
+    0.3
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "BedStand",
+   "group": "Tally",
+   "centre": [
+    7.25,
+    0.21,
+    0.71
+   ],
+   "size": [
+    0.34,
+    0.42,
+    0.34
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Crate_North",
+   "group": "Cellar",
+   "centre": [
+    4.5,
+    -4.2674,
+    5.62
+   ],
+   "size": [
+    0.6248,
+    0.56,
+    0.7405
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Crate_Top",
+   "group": "Cellar",
+   "centre": [
+    4.5,
+    -3.5924,
+    4.8
+   ],
+   "size": [
+    0.6,
+    0.59,
+    0.6
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sacks_Back",
+   "group": "Cellar",
+   "centre": [
+    2.925,
+    -4.3224,
+    -1.425
+   ],
+   "size": [
+    1.15,
+    0.45,
+    0.75
+   ],
+   "euler": [
+    0.0,
+    0.0,
+    0.0
    ]
   }
  ],
@@ -3088,5 +3360,865 @@
    ],
    "pitch": 23.61
   }
- }
+ },
+ "goods": {
+  "Hall": [
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -5.2419,
+     0.09,
+     1.0334
+    ],
+    "euler": [
+     0.0,
+     84.29,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -5.19,
+     0.33,
+     1.29
+    ],
+    "euler": [
+     0.0,
+     92.11,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -4.5791,
+     0.09,
+     1.0362
+    ],
+    "euler": [
+     0.0,
+     97.67,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -4.63,
+     0.33,
+     1.29
+    ],
+    "euler": [
+     0.0,
+     92.65,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -5.2384,
+     0.09,
+     1.5685
+    ],
+    "euler": [
+     0.0,
+     83.43,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -5.19,
+     0.33,
+     1.83
+    ],
+    "euler": [
+     0.0,
+     92.86,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -4.6073,
+     0.09,
+     1.5691
+    ],
+    "euler": [
+     0.0,
+     90.34,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -4.63,
+     0.33,
+     1.83
+    ],
+    "euler": [
+     0.0,
+     94.37,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -5.2322,
+     0.09,
+     2.0944
+    ],
+    "euler": [
+     0.0,
+     85.94,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -4.579,
+     0.09,
+     2.1004
+    ],
+    "euler": [
+     0.0,
+     85.54,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -5.18,
+     0.57,
+     1.56
+    ],
+    "euler": [
+     0.0,
+     96.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -4.75,
+     0.57,
+     1.6
+    ],
+    "euler": [
+     0.0,
+     20.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_01",
+    "position": [
+     -5.3,
+     0.0,
+     0.42
+    ],
+    "euler": [
+     0.0,
+     30.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     -1.7,
+     0.65,
+     0.2
+    ],
+    "euler": [
+     0.0,
+     80.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     4.42,
+     0.09,
+     -2.62
+    ],
+    "euler": [
+     0.0,
+     5.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     4.45,
+     0.33,
+     -2.58
+    ],
+    "euler": [
+     0.0,
+     14.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "Table_Trestle_B",
+    "position": [
+     5.27,
+     0.0,
+     -0.95
+    ],
+    "euler": [
+     0.0,
+     90.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "pivot"
+   },
+   {
+    "kit": "Scale_01",
+    "position": [
+     5.3,
+     0.765,
+     -1.5
+    ],
+    "euler": [
+     0.0,
+     90.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Scale_01.prefab"
+   },
+   {
+    "kit": "Book_06",
+    "position": [
+     5.2,
+     0.765,
+     -0.83
+    ],
+    "euler": [
+     0.0,
+     84.0,
+     0.0
+    ],
+    "scale": 0.75,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_06.prefab"
+   },
+   {
+    "kit": "Inkpot_01",
+    "position": [
+     5.36,
+     0.765,
+     -0.53
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.7,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Inkpot_01.prefab"
+   },
+   {
+    "kit": "Candle_Dish",
+    "position": [
+     5.38,
+     0.765,
+     -0.23
+    ],
+    "euler": [
+     0.0,
+     200.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "pivot"
+   },
+   {
+    "kit": "Paper_03",
+    "position": [
+     5.3,
+     0.765,
+     -1.07
+    ],
+    "euler": [
+     0.0,
+     40.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Paper_03.prefab"
+   },
+   {
+    "kit": "Meal_Mug",
+    "position": [
+     5.1,
+     0.765,
+     -0.05
+    ],
+    "euler": [
+     0.0,
+     70.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "pivot"
+   },
+   {
+    "kit": "SM_WickedBasket_01a",
+    "position": [
+     5.3,
+     0.0,
+     -1.3
+    ],
+    "euler": [
+     0.0,
+     10.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+   },
+   {
+    "kit": "SM_Rope_Bundle_01",
+    "position": [
+     5.28,
+     0.0,
+     -0.55
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+   },
+   {
+    "kit": "SM_Rope_Bundle_01",
+    "position": [
+     -5.3,
+     0.0,
+     -0.35
+    ],
+    "euler": [
+     0.0,
+     20.0,
+     0.0
+    ],
+    "scale": 0.7,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+   },
+   {
+    "kit": "SM_WickedBasket_01a",
+    "position": [
+     -1.3,
+     2.06,
+     -3.44
+    ],
+    "euler": [
+     0.0,
+     20.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+   }
+  ],
+  "Tally": [
+   {
+    "kit": "Book_06",
+    "position": [
+     8.74,
+     0.75,
+     3.12
+    ],
+    "euler": [
+     0.0,
+     268.0,
+     0.0
+    ],
+    "scale": 0.75,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_06.prefab"
+   },
+   {
+    "kit": "Candle_Dish",
+    "position": [
+     8.68,
+     0.75,
+     3.5
+    ],
+    "euler": [
+     0.0,
+     30.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "pivot"
+   },
+   {
+    "kit": "Books_Preset_04",
+    "position": [
+     8.95,
+     0.75,
+     3.52
+    ],
+    "euler": [
+     0.0,
+     90.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Books_Preset_04.prefab"
+   },
+   {
+    "kit": "Scroll_01",
+    "position": [
+     9.12,
+     1.95,
+     2.7
+    ],
+    "euler": [
+     0.0,
+     80.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Scroll_01.prefab"
+   },
+   {
+    "kit": "Jug_03",
+    "position": [
+     9.12,
+     1.95,
+     3.55
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_03.prefab"
+   },
+   {
+    "kit": "Scroll_01",
+    "position": [
+     9.1,
+     1.95,
+     2.98
+    ],
+    "euler": [
+     0.0,
+     98.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Scroll_01.prefab"
+   },
+   {
+    "kit": "SM_Bottle_01a",
+    "position": [
+     9.12,
+     1.95,
+     3.3
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_01a.prefab"
+   },
+   {
+    "kit": "PegRail",
+    "position": [
+     5.992,
+     1.74,
+     1.05
+    ],
+    "euler": [
+     0.0,
+     90.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "pivot"
+   },
+   {
+    "kit": "Cloak_Hung",
+    "position": [
+     6.02,
+     1.72,
+     1.25
+    ],
+    "euler": [
+     0.0,
+     90.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "pivot"
+   },
+   {
+    "kit": "SM_Sack_01",
+    "position": [
+     8.88,
+     0.0,
+     4.2
+    ],
+    "euler": [
+     0.0,
+     20.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+   },
+   {
+    "kit": "Bucket_01",
+    "position": [
+     7.05,
+     0.0,
+     5.12
+    ],
+    "euler": [
+     0.0,
+     60.0,
+     0.0
+    ],
+    "scale": 0.7,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+   }
+  ],
+  "Cellar": [
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     3.2,
+     -4.5474,
+     -1.35
+    ],
+    "euler": [
+     0.0,
+     10.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     2.65,
+     -4.5474,
+     -1.42
+    ],
+    "euler": [
+     0.0,
+     84.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Sack_02",
+    "position": [
+     2.93,
+     -4.3074,
+     -1.4
+    ],
+    "euler": [
+     0.0,
+     40.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+   },
+   {
+    "kit": "SM_Rope_Bundle_01",
+    "position": [
+     4.4,
+     -4.5474,
+     6.42
+    ],
+    "euler": [
+     0.0,
+     30.0,
+     0.0
+    ],
+    "scale": 0.75,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+   },
+   {
+    "kit": "Bucket_01",
+    "position": [
+     -0.55,
+     -4.5474,
+     2.0
+    ],
+    "euler": [
+     0.0,
+     15.0,
+     0.0
+    ],
+    "scale": 0.7,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+   },
+   {
+    "kit": "SM_Rope_Bundle_01",
+    "position": [
+     4.5,
+     -3.8874,
+     1.8
+    ],
+    "euler": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "solid": false,
+    "by": "base",
+    "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+   }
+  ]
+ },
+ "containers": [
+  {
+   "name": "HallStockChest",
+   "kind": "Container_CompanyChest",
+   "room": "WarehouseHall",
+   "position": [
+    -5.27,
+    4.6474,
+    -1.35
+   ],
+   "yaw": 90.0,
+   "lock": "Beginner",
+   "owner": "WarehouseManager",
+   "items": [
+    {
+     "item": "Item_BrassScales",
+     "count": 1
+    },
+    {
+     "item": "Item_TallowCandle",
+     "count": 3
+    },
+    {
+     "item": "Item_ClayJug",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "HallGuardBox",
+   "kind": "Container_WorkerBox_B",
+   "room": "WarehouseHall",
+   "position": [
+    0.32,
+    4.6474,
+    -3.36
+   ],
+   "yaw": 0.0,
+   "lock": "Beginner",
+   "owner": "WarehouseGuard",
+   "items": [
+    {
+     "item": "Item_Bread",
+     "count": 1
+    },
+    {
+     "item": "Item_Beer",
+     "count": 1
+    },
+    {
+     "item": "Item_BoneDice",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "TallyChest",
+   "kind": "Container_CompanyChest",
+   "room": "TallyRoom",
+   "position": [
+    6.55,
+    4.6474,
+    4.55
+   ],
+   "yaw": 90.0,
+   "lock": "Expert",
+   "owner": "WarehouseManager",
+   "items": [
+    {
+     "item": "Item_Gold",
+     "count": 18
+    },
+    {
+     "item": "Item_SilverPlate",
+     "count": 1
+    },
+    {
+     "item": "Item_TallowCandle",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "CellarChest",
+   "kind": "Container_WorkerBox_A",
+   "room": "WarehouseCellar",
+   "position": [
+    0.55,
+    0.1,
+    6.02
+   ],
+   "yaw": 180.0,
+   "lock": "Beginner",
+   "owner": "WarehouseManager",
+   "items": [
+    {
+     "item": "Item_SaltPork",
+     "count": 2
+    },
+    {
+     "item": "Item_Beer",
+     "count": 2
+    },
+    {
+     "item": "Item_ClayPipe",
+     "count": 1
+    }
+   ]
+  }
+ ]
 }

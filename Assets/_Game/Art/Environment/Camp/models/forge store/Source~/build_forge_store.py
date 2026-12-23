@@ -127,6 +127,7 @@ def store_y(z):
 # the piece's frame). In step with the goods: a candle that moves takes its light along.
 NIGHT_LIGHTS = (
     ("Range", "lights", "ShopCandle", (14.1, 1.59, 0.45)),
+    ("Range", "lanterns", "ForgeLantern", (1.5, 2.76, -1.0)),          # under the workshop's tie beam, away from the hearth
 )
 
 
@@ -1505,8 +1506,8 @@ def main():
     mats = slots()
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
-    for piece, points, name, at in NIGHT_LIGHTS:
-        site.pieces[piece][points].append({"name": name, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
+    for piece, points, light, at in NIGHT_LIGHTS:   # not `name`: that is the files'
+        site.pieces[piece][points].append({"name": light, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
     per_piece = {p["name"]: sum(triangles[m["object"]] for m in p["meshes"]) for p in site.pieces.values()}
     parts = {"version": 1, "centre": list(CENTRE), "triangles": triangles, "total": sum(triangles.values()),
              "pieces": list(site.pieces.values()), "anchors": site.anchors, "containers": site.containers}

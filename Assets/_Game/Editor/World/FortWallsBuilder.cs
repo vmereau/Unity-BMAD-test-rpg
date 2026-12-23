@@ -45,7 +45,7 @@ namespace Game.Editor.World
         internal const string PIECES = "Pieces";
         internal const int VERSION = 1;
         private const float POSE_TOLERANCE = 0.05f;
-        private static readonly string[] MaterialPrefixes = { "M_Camp_", "M_Fort_" };
+        private static readonly string[] MaterialPrefixes = { "M_Camp_", "M_Fort_", InteriorKitBuilder.MATERIAL_PREFIX };
 
         /// <summary>The model's own materials (Blender name, asset name); the timber and iron are the camp's (Wh_*).</summary>
         internal static readonly (string slot, string asset)[] OwnMaterials =
@@ -421,6 +421,7 @@ namespace Game.Editor.World
                 AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
                 GuardPostBuilder.Remap(MODEL_PATH);
                 RemapOwn();
+                SiteInteriors.RemapInside(MODEL_PATH);
             }
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(MODEL_PATH);
             var lantern = AssetDatabase.LoadAssetAtPath<GameObject>(LANTERN_PATH);
@@ -546,7 +547,7 @@ namespace Game.Editor.World
                     foreach (Material material in renderer.sharedMaterials)
                     {
                         if (material != null && System.Array.Exists(MaterialPrefixes, prefix => material.name.StartsWith(prefix, System.StringComparison.Ordinal))) continue;
-                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* / M_Fort_* (model importer, Materials tab).");
+                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_*, M_Fort_* or M_Int_* (model importer, Materials tab).");
                         complete = false;
                     }
                 }

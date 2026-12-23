@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Game.Core;
 using Game.World;
 using UnityEditor;
@@ -22,6 +25,7 @@ namespace Game.Editor.World
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
         private const float BLEND = 0.6f, PRIORITY = 1f;
         private const float ANGLE = 130f, INNER_ANGLE = 30f, NEAR_PLANE = 0.1f;
+        private const float HUT_INTENSITY = 3f, HUT_RANGE = 4f;
         private static readonly Color Sky = new Color(0.86f, 0.92f, 1f);
 
         // The look at full weight, by day: every value the region's own grade sets, since a local volume replaces it.
@@ -32,7 +36,11 @@ namespace Game.Editor.World
             public string Name;
             public Vector3 Centre, Size;
             public float Yaw;
-            /// <summary>World points: where the light stands, what it looks at.</summary>
+            /// <summary>Rooted path of what the place is measured from: its points are in that object's frame. Null: world points.</summary>
+            public string Stands;
+            /// <summary>A hut or a closet: its light reaches no further than the room, so it needs no shadow (many can be in view at once).</summary>
+            public bool Small;
+            /// <summary>Where the light stands, what it looks at.</summary>
             public (string name, Vector3 at, Vector3 towards, float intensity, float range)[] Openings;
         }
 
@@ -127,7 +135,350 @@ namespace Game.Editor.World
                     ("Yard_East", new Vector3(-21.6f, 2.3f, -7.3f), new Vector3(-22.4f, 0.7f, -3.5f), 8f, 8f),
                 },
             },
+            new Place
+            {
+                Name = "WarehouseHall", Stands = "/Area1_Blockout/Warehouse",
+                Centre = new Vector3(-0.05f, 2.9f, 0f), Size = new Vector3(11.3f, 5.8f, 7.3f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Camp_Door", new Vector3(2.3f, 2.6f, -3.5f), new Vector3(-1.5f, 0.3f, 0.5f), 14f, 14f),
+                    ("River_Door", new Vector3(2.4f, 2.6f, 3.45f), new Vector3(-1.5f, 0.3f, -0.5f), 12f, 14f),
+                },
+            },
+            new Place
+            {
+                Name = "TallyRoom", Stands = "/Area1_Blockout/Warehouse",
+                Centre = new Vector3(7.7f, 1.85f, 2.8f), Size = new Vector3(3.4f, 3.7f, 5.4f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Tally_Gable", new Vector3(7.5f, 2.7f, 5.2f), new Vector3(7.7f, 0.4f, 2.4f), 8f, 8f),
+                },
+            },
+            new Place
+            {
+                Name = "GangLongRoom", Stands = "/Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/LongRoom",
+                Centre = new Vector3(0f, 1.65f, 0f), Size = new Vector3(6f, 3.3f, 7.4f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("East_Door", new Vector3(2.75f, 1.9f, 0.5f), new Vector3(-0.8f, 0.3f, -0.6f), 9f, 9f),
+                    ("South_Vent", new Vector3(0f, 2.7f, 3.4f), new Vector3(-0.3f, 0.4f, 0.6f), 6f, 7f),
+                },
+            },
+            new Place
+            {
+                Name = "SmokeDen", Stands = "/Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/Den", Small = true,
+                Centre = new Vector3(0f, 1.15f, 0f), Size = new Vector3(4.3f, 2.3f, 5.4f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("North_Side", new Vector3(-1f, 1.7f, 2.4f), new Vector3(0.2f, 0.3f, 0.4f), 4f, 4.3f),
+                    ("West_Gap", new Vector3(-1.9f, 1.7f, 1.6f), new Vector3(0.6f, 0.3f, -1f), 3f, 4.3f),
+                },
+            },
+            new Place
+            {
+                Name = "EastSleepingShed", Stands = "/Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/SleepingShed", Small = true,
+                Centre = new Vector3(0f, 1.2f, 0f), Size = new Vector3(5.5f, 2.4f, 2.5f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front_West", new Vector3(-1.4f, 1.8f, 1.3f), new Vector3(-1.3f, 0.2f, -0.5f), 3f, 4f),
+                    ("Front_East", new Vector3(1.4f, 1.8f, 1.3f), new Vector3(1.3f, 0.2f, -0.5f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "WarrenDen", Stands = "/Area1_Blockout/TentCamp/Warren/Pieces/Den", Small = true,
+                Centre = new Vector3(0f, 1.3f, 0f), Size = new Vector3(6f, 2.6f, 3.2f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front_West", new Vector3(-1.5f, 2f, 1.6f), new Vector3(-1.4f, 0.2f, -0.6f), 3f, 4f),
+                    ("Front_East", new Vector3(1.5f, 2f, 1.6f), new Vector3(1.4f, 0.2f, -0.6f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "WarrenSleepingShed", Stands = "/Area1_Blockout/TentCamp/Warren/Pieces/SleepingShed", Small = true,
+                Centre = new Vector3(0f, 1.2f, 0f), Size = new Vector3(7f, 2.4f, 2.4f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front_West", new Vector3(-1.8f, 1.8f, 1.3f), new Vector3(-1.7f, 0.2f, -0.5f), 3f, 4f),
+                    ("Front_East", new Vector3(1.8f, 1.8f, 1.3f), new Vector3(1.7f, 0.2f, -0.5f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "KetchRoom", Stands = "/Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/KetchRoom", Small = true,
+                Centre = new Vector3(0f, 1.3f, 0f), Size = new Vector3(2.9f, 2.7f, 3.1f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(0.5f, 1.9f, -1.4f), new Vector3(0f, 0.4f, 0.6f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "GangTwinHut", Stands = "/Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/TwinHut", Small = true,
+                Centre = new Vector3(0f, 1.35f, 0f), Size = new Vector3(6.2f, 2.7f, 3.5f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("West_Door", new Vector3(-1.6f, 1.9f, -1.55f), new Vector3(-1.6f, 0.4f, 0.8f), 3f, 4f),
+                    ("East_Door", new Vector3(1.6f, 1.9f, -1.55f), new Vector3(1.6f, 0.4f, 0.8f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "GangHouse", Stands = "/Area1_Blockout/GangHouse",
+                Centre = new Vector3(0f, 1.7f, 0f), Size = new Vector3(8.5f, 3.4f, 5.5f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Camp_Door", new Vector3(-2f, 1.95f, 2.5f), new Vector3(-0.6f, 0.3f, -0.6f), 9f, 9f),
+                    ("Lake_Door", new Vector3(1.2f, 1.95f, -2.5f), new Vector3(0.6f, 0.3f, 0.6f), 9f, 9f),
+                },
+            },
+            new Place
+            {
+                Name = "GuardPost", Stands = "/Area1_Blockout/GuardPost/Pieces/House",
+                Centre = new Vector3(0f, 1.5f, 0f), Size = new Vector3(3.3f, 3f, 6f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(-1.6f, 1.9f, -1.75f), new Vector3(0.3f, 0.3f, 0.4f), 8f, 8f),
+                },
+            },
+            new Place
+            {
+                Name = "KeepWatch", Stands = "/Area1_Blockout/Fort",
+                Centre = new Vector3(-24.2f, 13.1f, 21f), Size = new Vector3(6f, 3.4f, 6f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("West_Window", new Vector3(-26.9f, 13.3f, 21f), new Vector3(-24.2f, 11.5f, 21f), 8f, 8f),
+                    ("East_Window", new Vector3(-21.5f, 13.3f, 21.2f), new Vector3(-24.2f, 11.5f, 21f), 7f, 8f),
+                },
+            },
+            new Place
+            {
+                Name = "KeepUpper", Stands = "/Area1_Blockout/Fort",
+                Centre = new Vector3(-24.2f, 9.65f, 21f), Size = new Vector3(6f, 3.4f, 6f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("West_Window", new Vector3(-26.9f, 9.9f, 21f), new Vector3(-24.2f, 8.1f, 21f), 9f, 9f),
+                },
+            },
+            new Place
+            {
+                Name = "Bunkhouse", Stands = "/Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/Bunkhouse",
+                Centre = new Vector3(0f, 1.4f, 0f), Size = new Vector3(4.1f, 2.8f, 6.7f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("East_Door", new Vector3(1.85f, 1.9f, -0.2f), new Vector3(-0.9f, 0.3f, -1.4f), 8f, 8f),
+                    ("North_Door", new Vector3(0f, 1.9f, 3.1f), new Vector3(-0.2f, 0.3f, 0.6f), 7f, 7f),
+                },
+            },
+            new Place
+            {
+                Name = "EastTwinHut", Stands = "/Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/TwinHut", Small = true,
+                Centre = new Vector3(0f, 1.3f, 0f), Size = new Vector3(5.8f, 2.7f, 3.3f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("West_Door", new Vector3(-1.6f, 1.85f, -1.45f), new Vector3(-1.5f, 0.3f, 0.8f), 3f, 4f),
+                    ("East_Door", new Vector3(1.6f, 1.85f, 1.45f), new Vector3(1.5f, 0.3f, -0.8f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "EastLongHut", Stands = "/Area1_Blockout/TentCamp/PlayersZone/EastCourt/Pieces/LongHut", Small = true,
+                Centre = new Vector3(0f, 1.3f, 0f), Size = new Vector3(2.7f, 2.7f, 3.6f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(-1.15f, 1.85f, -0.8f), new Vector3(0.5f, 0.3f, 0.3f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "WarrenLoftHouse", Stands = "/Area1_Blockout/TentCamp/Warren/Pieces/LoftHouse",
+                Centre = new Vector3(0f, 2.7f, 0f), Size = new Vector3(4.2f, 5.4f, 5.1f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Court_Door", new Vector3(0.6f, 1.85f, -2.35f), new Vector3(-0.4f, 0.2f, 0.4f), 7f, 7f),
+                    ("Loft_East", new Vector3(1.9f, 4.6f, -0.5f), new Vector3(-0.7f, 2.8f, 0.2f), 7f, 7f),
+                    ("Loft_West", new Vector3(-1.9f, 4.4f, 0.7f), new Vector3(0.7f, 2.8f, -0.3f), 5f, 6f),
+                },
+            },
+            new Place
+            {
+                Name = "WarrenStiltHut", Stands = "/Area1_Blockout/TentCamp/Warren/Pieces/StiltHut", Small = true,
+                Centre = new Vector3(0f, 4f, 0f), Size = new Vector3(2.4f, 2.8f, 5.8f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("South_Door", new Vector3(-1.1f, 4.5f, -1.9f), new Vector3(0.4f, 2.9f, -1.4f), 3f, 4f),
+                    ("North_Door", new Vector3(-1.1f, 4.5f, 2.1f), new Vector3(0.4f, 2.9f, 1.5f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "WarrenGallery", Stands = "/Area1_Blockout/TentCamp/Warren/Pieces/BankRow", Small = true,
+                Centre = new Vector3(-0.7f, 3.95f, -0.5f), Size = new Vector3(2.2f, 2.7f, 9.2f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Hut_1", new Vector3(0.25f, 4.5f, -3.1f), new Vector3(-1.1f, 2.9f, -3.7f), 3f, 4f),
+                    ("Hut_2", new Vector3(0.25f, 4.5f, -1.2f), new Vector3(-1.1f, 2.9f, -0.5f), 3f, 4f),
+                    ("Hut_3", new Vector3(0.25f, 4.5f, 3.1f), new Vector3(-1.1f, 2.9f, 2.6f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "MasonsLodge", Stands = "/Area1_Blockout/WorkshopYard/Pieces/Lodge",
+                Centre = new Vector3(-3.1f, 1.95f, 0f), Size = new Vector3(4.8f, 3.9f, 7f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("West_Door", new Vector3(-5.3f, 1.9f, 2.1f), new Vector3(-3f, 0.3f, -0.4f), 8f, 8f),
+                    ("Bay_Door", new Vector3(-0.95f, 1.9f, 1.8f), new Vector3(-3.4f, 0.3f, -0.9f), 8f, 8f),
+                },
+            },
+            new Place
+            {
+                Name = "MasonHut_0", Stands = "/Area1_Blockout/WorkshopYard/Pieces/Hut_0", Small = true,
+                Centre = new Vector3(0f, 1.4f, 0f), Size = new Vector3(3.8f, 2.4f, 3.3f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(-0.3f, 1.9f, -1.45f), new Vector3(0f, 0.6f, 0.7f), 3f, 4.3f),
+                },
+            },
+            new Place
+            {
+                Name = "MasonHut_1", Stands = "/Area1_Blockout/WorkshopYard/Pieces/Hut_1", Small = true,
+                Centre = new Vector3(0f, 1.4f, 0f), Size = new Vector3(3.8f, 2.4f, 3.3f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(0.3f, 1.9f, -1.45f), new Vector3(0f, 0.6f, 0.7f), 3f, 4.3f),
+                },
+            },
+            new Place
+            {
+                Name = "MasonHut_2", Stands = "/Area1_Blockout/WorkshopYard/Pieces/Hut_2", Small = true,
+                Centre = new Vector3(0f, 1.4f, 0f), Size = new Vector3(3.8f, 2.4f, 3.3f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(-0.3f, 1.9f, -1.45f), new Vector3(0f, 0.6f, 0.7f), 3f, 4.3f),
+                },
+            },
+            new Place
+            {
+                Name = "MasonHut_3", Stands = "/Area1_Blockout/WorkshopYard/Pieces/Hut_3", Small = true,
+                Centre = new Vector3(0f, 1.4f, 0f), Size = new Vector3(3.8f, 2.4f, 3.3f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(0.3f, 1.9f, -1.45f), new Vector3(0f, 0.6f, 0.7f), 3f, 4.3f),
+                },
+            },
+            new Place
+            {
+                Name = "MasonHut_4", Stands = "/Area1_Blockout/WorkshopYard/Pieces/Hut_4", Small = true,
+                Centre = new Vector3(0f, 1.4f, 0f), Size = new Vector3(3.8f, 2.4f, 3.3f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(-0.3f, 1.9f, -1.45f), new Vector3(0f, 0.6f, 0.7f), 3f, 4.3f),
+                },
+            },
+            new Place
+            {
+                Name = "TallyHut", Stands = "/Area1_Blockout/WorkshopYard/Pieces/TallyHut", Small = true,
+                Centre = new Vector3(0f, 1.4f, 0f), Size = new Vector3(3.8f, 2.4f, 3.3f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Door", new Vector3(-0.3f, 1.9f, -1.45f), new Vector3(0f, 0.6f, 0.7f), 3f, 4.3f),
+                },
+            },
+            new Place
+            {
+                Name = "ShelfRoom_1", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/ShelfRoom_1", Small = true,
+                Centre = new Vector3(0f, 1.2f, -1.2f), Size = new Vector3(2.4f, 2.4f, 2.4f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0f, 1.8f, 0.05f), new Vector3(0f, 0.3f, -1.4f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "ShelfRoom_2", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/ShelfRoom_2", Small = true,
+                Centre = new Vector3(0f, 1.2f, -1.2f), Size = new Vector3(2.4f, 2.4f, 2.4f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0f, 1.8f, 0.05f), new Vector3(0f, 0.3f, -1.4f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "ShelfRoom_3", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/ShelfRoom_3", Small = true,
+                Centre = new Vector3(0f, 1.2f, -1.2f), Size = new Vector3(2.4f, 2.4f, 2.4f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0f, 1.8f, 0.05f), new Vector3(0f, 0.3f, -1.4f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "ShelfRoom_4", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/ShelfRoom_4", Small = true,
+                Centre = new Vector3(0f, 1.2f, -1.2f), Size = new Vector3(2.4f, 2.4f, 2.4f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0f, 1.8f, 0.05f), new Vector3(0f, 0.3f, -1.4f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "Hovel_1", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/Hovel_1", Small = true,
+                Centre = new Vector3(0f, 1f, 0f), Size = new Vector3(2.6f, 2.2f, 2.8f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0f, 1.6f, 1.2f), new Vector3(0f, 0.2f, -0.6f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "Hovel_2", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/Hovel_2", Small = true,
+                Centre = new Vector3(0f, 1f, 0f), Size = new Vector3(2.6f, 2.2f, 2.8f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0f, 1.6f, 1.2f), new Vector3(0f, 0.2f, -0.6f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "Hovel_3", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/Hovel_3", Small = true,
+                Centre = new Vector3(0f, 1f, 0f), Size = new Vector3(2.6f, 2.2f, 2.8f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0f, 1.6f, 1.2f), new Vector3(0f, 0.2f, -0.6f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "Hovel_4", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/Hovel_4", Small = true,
+                Centre = new Vector3(0f, 1f, 0f), Size = new Vector3(2.6f, 2.2f, 2.8f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0f, 1.6f, 1.2f), new Vector3(0f, 0.2f, -0.6f), 3f, 4f),
+                },
+            },
+            new Place
+            {
+                Name = "Burrow", Stands = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves/Pieces/Burrow", Small = true,
+                Centre = new Vector3(0.5f, 0.95f, 1f), Size = new Vector3(5.9f, 1.9f, 2f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front", new Vector3(0.5f, 1.4f, 0.05f), new Vector3(0.5f, 0.2f, 1.6f), 3f, 4f),
+                },
+            },
         };
+
+        /// <summary>The workers' huts of <see cref="SiteInteriors.WorkerHuts"/>: one light in each doorway.</summary>
+        internal static Place[] HutPlaces() => GuardPostBuilder.ReadParts(WorkerHutKitBuilder.INTERIORS_PATH)?["pieces"].Select(hut =>
+        {
+            var door = (float)hut["door"];
+            return new Place
+            {
+                Name = "Hut " + hut["name"], Stands = (string)hut["stands"], Small = true, Centre = new Vector3(0f, 1.2f, 0f), Size = new Vector3(2.5f, 2.5f, 2.6f),
+                Openings = new[] { ("Door", new Vector3(door, 1.85f, 1.2f), new Vector3(-door * 0.4f, 0.3f, -0.6f), HUT_INTENSITY, HUT_RANGE) },
+            };
+        }).ToArray() ?? Array.Empty<Place>();
 
         [MenuItem("Tools/World/Place Interior Daylight")]
         private static void PlaceMenu() => PlaceAll();
@@ -153,25 +504,35 @@ namespace Game.Editor.World
                 Undo.RegisterCreatedObjectUndo(root.gameObject, "Place Interior Daylight");
             }
             int added = 0;
-            foreach (Place place in Places)
+            var gone = new List<string>();
+            Place[] places = Places.Concat(HutPlaces()).ToArray();
+            foreach (Place place in places)
             {
                 if (root.Find(place.Name) != null) continue;
-                GameObject built = Build(root, place, config);
+                GameObject stood = place.Stands == null ? null : GameObject.Find(place.Stands);
+                if (place.Stands != null && stood == null)
+                {
+                    gone.Add(place.Stands);
+                    continue;
+                }
+                GameObject built = Build(root, place, config, stood == null ? null : stood.transform);
                 built.GetComponent<Volume>().sharedProfile = look;
                 Undo.RegisterCreatedObjectUndo(built, "Place Interior Daylight");
                 added++;
             }
             if (added > 0) EditorSceneManager.MarkSceneDirty(root.gameObject.scene);
-            string done = $"{added} buildings given their daylight, {Places.Length - added} left as they stand";
+            if (gone.Count > 0) GameLog.Warn(TAG, $"gone or switched off, left without daylight: {string.Join(", ", gone)}");
+            string done = $"{added} buildings given their daylight, {places.Length - added - gone.Count} left as they stand";
             GameLog.Info(TAG, done);
             return done;
         }
 
-        internal static GameObject Build(Transform root, Place place, DayNightConfigSO config)
+        internal static GameObject Build(Transform root, Place place, DayNightConfigSO config, Transform stands = null)
         {
+            Vector3 World(Vector3 point) => stands == null ? point : stands.TransformPoint(point);
             var holder = new GameObject(place.Name);
             holder.transform.SetParent(root, false);
-            holder.transform.SetPositionAndRotation(place.Centre, Quaternion.Euler(0f, place.Yaw, 0f));
+            holder.transform.SetPositionAndRotation(World(place.Centre), (stands == null ? Quaternion.identity : stands.rotation) * Quaternion.Euler(0f, place.Yaw, 0f));
             var box = holder.AddComponent<BoxCollider>();
             box.isTrigger = true;
             box.size = place.Size;
@@ -185,12 +546,16 @@ namespace Game.Editor.World
             day.FindProperty("_volume").objectReferenceValue = volume;
             SerializedProperty lights = day.FindProperty("_lights");
             lights.arraySize = place.Openings.Length;
-            for (int i = 0; i < place.Openings.Length; i++) lights.GetArrayElementAtIndex(i).objectReferenceValue = Opening(holder.transform, place.Openings[i]);
+            for (int i = 0; i < place.Openings.Length; i++)
+            {
+                (string opening, Vector3 at, Vector3 towards, float intensity, float range) = place.Openings[i];
+                lights.GetArrayElementAtIndex(i).objectReferenceValue = Opening(holder.transform, (opening, World(at), World(towards), intensity, range), !place.Small);
+            }
             day.ApplyModifiedPropertiesWithoutUndo();
             return holder;
         }
 
-        private static Light Opening(Transform holder, (string name, Vector3 at, Vector3 towards, float intensity, float range) opening)
+        private static Light Opening(Transform holder, (string name, Vector3 at, Vector3 towards, float intensity, float range) opening, bool shadows)
         {
             var point = new GameObject(opening.name);
             point.transform.SetParent(holder, false);
@@ -202,9 +567,12 @@ namespace Game.Editor.World
             light.range = opening.range;
             light.spotAngle = ANGLE;
             light.innerSpotAngle = INNER_ANGLE;
-            light.shadows = LightShadows.Soft;
-            light.shadowNearPlane = NEAR_PLANE;
-            SiteLights.UseSiteShadowTier(light);
+            light.shadows = shadows ? LightShadows.Soft : LightShadows.None;
+            if (shadows)
+            {
+                light.shadowNearPlane = NEAR_PLANE;
+                SiteLights.UseSiteShadowTier(light);
+            }
             light.enabled = false;   // InteriorDaylight switches it on by day
             return light;
         }

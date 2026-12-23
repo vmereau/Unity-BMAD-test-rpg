@@ -139,3 +139,10 @@ stretch leaves a gap), the stair's opening in the rail, the tower standing on a 
   then capture the sculpt.
 - Sites and Hand Edits accept a moved `Keep` or `Underkeep`; only the place command refuses it.
 - Tests (`Tests/EditMode/FortWallsPrefabTests`) check the prefab as the script builds it, not hand-moved pieces.
+
+## Inside
+
+Furniture, small goods and chests are hand-owned objects under `Camp/FortKeep/Interior` and `Camp/FortKeep/Chests`, put there by
+`Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
+The model is 60,190 triangles. The guardroom's settle and the rope stand clear of the head of `Ladder_Store`: a good within 0.6 m of it
+cuts the upper floors off for NPCs.

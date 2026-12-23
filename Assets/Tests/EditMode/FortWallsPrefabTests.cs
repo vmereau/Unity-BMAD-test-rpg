@@ -418,7 +418,7 @@ namespace Tests.EditMode
                     Assert.IsNotNull(mesh, $"{name} has no mesh '{part}'");
                     Assert.AreEqual(Vector3.zero, mesh.localPosition, $"{name}/{part}: modelled round the piece's own origin");
                     foreach (Material material in mesh.GetComponent<MeshRenderer>().sharedMaterials)
-                        Assert.IsTrue(material != null && (material.name.StartsWith("M_Camp_") || material.name.StartsWith("M_Fort_")), $"{name}/{part}: material '{(material == null ? "none" : material.name)}'");
+                        Assert.IsTrue(material != null && (SiteInteriors.IsCampOrKit(material.name) || material.name.StartsWith("M_Fort_")), $"{name}/{part}: material '{(material == null ? "none" : material.name)}'");
                     Component modifier = mesh.GetComponent("NavMeshModifier");
                     switch ((string)meshToken["nav"])
                     {

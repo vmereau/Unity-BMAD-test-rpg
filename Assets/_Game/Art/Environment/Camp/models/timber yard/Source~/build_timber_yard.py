@@ -928,7 +928,7 @@ class TimberYard(SiteDressing, Garrison):
         put("DoctorsStool", sx - 2.4, sz + 0.54, y, (("Seat_KitStool", 0.0, 0.0, 0.0, 180.0),))
         self.container("DoctorsChest", "Container_Footlocker", "roomTreatment", sx - 3.62, sz + 1.6, y, 90.0,
                        (("Item_HealingPlant", 2), ("Item_Health_Potion", 1), ("Item_TallowCandle", 2)), "Beginner", "Doctor")
-        self.container("WardBox", "Container_WorkerBox_A", "roomWard", sx + 1.52, sz + 2.3, y, 270.0,
+        self.container("WardBox", "Container_WorkerBox_A", "roomWard", sx + 1.49, sz + 2.3, y, 270.0,
                        (("Item_WhittledFigure", 1), ("Item_BoneComb", 1), ("Item_WoodenSpoon", 1)))
 
     def bucket(self, m, x, z, y=0.0):
@@ -1165,8 +1165,8 @@ def main(out=None):
     mats = slots()
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
-    for piece, points, name, at in NIGHT_LIGHTS:
-        site.pieces[piece][points].append({"name": name, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
+    for piece, points, light, at in NIGHT_LIGHTS:   # not `name`: that is the files'
+        site.pieces[piece][points].append({"name": light, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
     per_piece = {p["name"]: sum(triangles[m["object"]] for m in p["meshes"]) for p in site.pieces.values()}
     parts = {"version": 1, "centre": list(CENTRE), "triangles": triangles, "total": sum(triangles.values()),
              "pieces": list(site.pieces.values()), "anchors": site.anchors, "restricted": site.restricted(), "containers": site.containers}

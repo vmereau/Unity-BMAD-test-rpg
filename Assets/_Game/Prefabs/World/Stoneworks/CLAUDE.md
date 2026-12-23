@@ -84,3 +84,10 @@ open and compare the instance afterwards: saving a prefab again can renumber chi
   blocks. Another sleeper in the row goes into its `Masons` table.
 - The play test was a scripted walk (edit-mode walker along NavMesh paths to 19 places, held-jump sweeps) and a
   night capture in Play, not a walk by hand.
+
+## Inside
+
+Furniture, small goods and chests are hand-owned objects under `Camp/Stoneworks/Interior` and `Camp/Stoneworks/Chests`, put there by
+`Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
+The model is 52,024 triangles. The huts' `FloorBed`s are in the prefab: after a prefab rebuild `CampWorker_Quarry4` / `5` lose their
+Sleep block's bed (`NpcBedDataTests` says so); give them `Hut_0` / `Hut_1`'s again.

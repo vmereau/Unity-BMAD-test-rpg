@@ -36,7 +36,6 @@ namespace Game.Editor.World
         private const string LANTERN_PATH = "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Lantern_Hanging.prefab";
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
         private const string GLOW = "Assets/_Game/Art/Materials/Blockout_FireGlow.mat";
-        private const string MATERIAL_PREFIX = "M_Camp_";
         private const string MODEL = "Model";
         private const string COLLIDERS = "Colliders";
         private const string NAVMESH = "NavMesh";
@@ -52,6 +51,7 @@ namespace Game.Editor.World
         private const int NOT_WALKABLE = 1;
         // Roofs, furniture, the hearth, door leaves, the rubble, piles and rails, the nets: no NavMesh island on them.
         // Frame, walls and iron carry no modifier (it would cut the floor at every post); floor and decks are walked on.
+        private const string MARKS = "Marks";   // the floor's stains: left out of the bake
         private static readonly string[] NotWalkableParts = { "Roof", "Shelters", "Furniture", "Hearth", "Doors", "Base", "Piles", "Nets", "BasementWalls", "TunnelTimber" };
         private static readonly string[] PartLists = { "objects", "walk", "colliders", "notWalkable", "lanterns", "lights", "goods" };
         private static readonly (string name, int count)[] Anchors =
@@ -276,6 +276,7 @@ namespace Game.Editor.World
             {
                 AssetDatabase.ImportAsset(MODEL_PATH, ImportAssetOptions.ForceSynchronousImport);
                 Remap();
+                SiteInteriors.RemapInside(MODEL_PATH);
             }
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(MODEL_PATH);
             var lantern = AssetDatabase.LoadAssetAtPath<GameObject>(LANTERN_PATH);
@@ -369,8 +370,8 @@ namespace Game.Editor.World
                 }
                 foreach (Material material in renderer.sharedMaterials)
                 {
-                    if (material != null && material.name.StartsWith(MATERIAL_PREFIX)) continue;
-                    GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to {MATERIAL_PREFIX}* (model importer, Materials tab).");
+                    if (material != null && SiteInteriors.IsCampOrKit(material.name)) continue;
+                    GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* or M_Int_* (model importer, Materials tab).");
                     complete = false;
                 }
             }
@@ -387,6 +388,8 @@ namespace Game.Editor.World
                 modifier.overrideArea = true;
                 modifier.area = NOT_WALKABLE;
             }
+            Transform marks = instance.transform.Find(MARKS);
+            if (marks != null) marks.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
             return true;
         }
 
@@ -630,7 +633,7 @@ namespace Game.Editor.World
             goods.SetParent(root, false);
             var basementStores = new GameObject(BASEMENT_STORES).transform;
             basementStores.SetParent(goods, false);
-            foreach (JToken token in parts["goods"])
+            foreach (JToken token in SiteInteriors.NotOurs(parts))
             {
                 string kit = (string)token["kit"];
                 Vector3 local = Vector(token["position"]);

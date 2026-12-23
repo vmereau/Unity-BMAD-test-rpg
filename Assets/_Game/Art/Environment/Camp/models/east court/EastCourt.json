@@ -6,26 +6,26 @@
  ],
  "groundWorldY": 0.47,
  "triangles": {
-  "Bunkhouse_Frame": 836,
+  "Bunkhouse_Frame": 876,
   "Bunkhouse_Walls": 1872,
   "Bunkhouse_Roof": 1420,
-  "Bunkhouse_Furniture": 956,
-  "Bunkhouse_Blankets": 480,
-  "Bunkhouse_Sacks": 72,
-  "TwinHut_Frame": 688,
+  "Bunkhouse_Furniture": 336,
+  "Bunkhouse_Straw": 528,
+  "Bunkhouse_Marks": 12,
+  "TwinHut_Frame": 724,
   "TwinHut_Walls": 1860,
   "TwinHut_Roof": 1312,
-  "TwinHut_Furniture": 380,
-  "TwinHut_Blankets": 192,
-  "TwinHut_Sacks": 72,
   "TwinHut_Porch": 356,
-  "LongHut_Frame": 512,
+  "TwinHut_Furniture": 260,
+  "TwinHut_Straw": 312,
+  "TwinHut_Marks": 12,
+  "LongHut_Frame": 542,
   "LongHut_Walls": 1284,
   "LongHut_Roof": 1024,
   "LongHut_Bark": 996,
-  "LongHut_Furniture": 216,
-  "LongHut_Blankets": 96,
-  "LongHut_Sacks": 36,
+  "LongHut_Furniture": 440,
+  "LongHut_Straw": 156,
+  "LongHut_Marks": 6,
   "SleepingShed_Yard": 876,
   "SleepingShed_Roof": 700,
   "Fire_Yard": 316,
@@ -49,7 +49,7 @@
   "Hut15_Canvas_Yard": 24,
   "Hut14_Bark_Bark": 804
  },
- "total": 20716,
+ "total": 20384,
  "pieces": [
   {
    "name": "Bunkhouse",
@@ -278,106 +278,16 @@
      ]
     },
     {
-     "name": "Pallet_W0",
-     "centre": [
-      -1.625,
-      0.13,
-      -2.3
-     ],
-     "size": [
-      0.8,
-      0.26,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Pallet_W1",
-     "centre": [
-      -1.625,
-      0.13,
-      -0.1
-     ],
-     "size": [
-      0.8,
-      0.26,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Pallet_W2",
-     "centre": [
-      -1.625,
-      0.13,
-      2.1
-     ],
-     "size": [
-      0.8,
-      0.26,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Pallet_E0",
-     "centre": [
-      1.625,
-      0.13,
-      -2.3
-     ],
-     "size": [
-      0.8,
-      0.26,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Pallet_E1",
-     "centre": [
-      1.625,
-      0.13,
-      2.1
-     ],
-     "size": [
-      0.8,
-      0.26,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
      "name": "CrateTable",
      "centre": [
-      0.0,
+      0.16,
       0.23,
-      -3.005
+      -3.055
      ],
      "size": [
-      0.5,
+      0.5309,
       0.46,
-      0.5
+      0.4938
      ],
      "euler": [
       0.0,
@@ -386,43 +296,47 @@
      ]
     },
     {
-     "name": "Box",
+     "name": "Sack",
      "centre": [
-      1.3,
-      0.17,
-      0.9
+      0.695,
+      0.25,
+      -3.065
      ],
      "size": [
-      0.55,
-      0.34,
-      0.55
+      0.49,
+      0.5,
+      0.52
      ],
      "euler": [
       0.0,
-      20.0,
+      0.0,
       0.0
      ]
     }
    ],
-   "notWalkable": [],
-   "lanterns": [],
-   "lights": [],
-   "goods": [
+   "notWalkable": [
     {
-     "kit": "SM_Bowl_01",
-     "position": [
+     "name": "CrateTable",
+     "centre": [
       0.16,
-      0.46,
-      -2.925
+      0.6,
+      -3.055
+     ],
+     "size": [
+      0.5809,
+      1.2,
+      0.5438
      ],
      "euler": [
       0.0,
-      30.0,
+      0.0,
       0.0
-     ],
-     "scale": 1.0,
-     "solid": false
-    },
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
     {
      "kit": "Clutter_Straw",
      "position": [
@@ -482,6 +396,249 @@
      ],
      "scale": 0.44,
      "solid": false
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -1.515,
+      0.0,
+      -2.27
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -1.515,
+      0.0,
+      -0.12
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -1.515,
+      0.0,
+      2.05
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      1.515,
+      0.0,
+      -2.27
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      1.515,
+      0.0,
+      2.12
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.06,
+      0.46,
+      -3.025
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      0.25,
+      0.46,
+      -3.025
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      0.68,
+      0.0,
+      -3.055
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      -2.015,
+      1.64,
+      1.05
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -1.945,
+      1.18,
+      1.62
+     ],
+     "euler": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      2.075,
+      1.7,
+      -2.3
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      2.045,
+      1.68,
+      -2.0
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      1.955,
+      1.35,
+      1.7
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.955,
+      1.35,
+      2.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      1.955,
+      1.35,
+      2.5
+     ],
+     "euler": [
+      0.0,
+      60.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
     }
    ],
    "meshes": [
@@ -506,13 +663,13 @@
      "nav": "notWalkable"
     },
     {
-     "object": "Bunkhouse_Blankets",
-     "part": "Blankets",
+     "object": "Bunkhouse_Straw",
+     "part": "Straw",
      "nav": "ignore"
     },
     {
-     "object": "Bunkhouse_Sacks",
-     "part": "Sacks",
+     "object": "Bunkhouse_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -780,42 +937,6 @@
      ]
     },
     {
-     "name": "Pallet_0",
-     "centre": [
-      -1.7,
-      0.13,
-      0.875
-     ],
-     "size": [
-      1.9,
-      0.26,
-      0.8
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Pallet_1",
-     "centre": [
-      1.7,
-      0.13,
-      -0.875
-     ],
-     "size": [
-      1.9,
-      0.26,
-      0.8
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
      "name": "PorchPost_0",
      "centre": [
       -2.5,
@@ -886,6 +1007,42 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Stand_TwinWest",
+     "centre": [
+      -0.3,
+      0.22,
+      1.085
+     ],
+     "size": [
+      0.32,
+      0.44,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Stand_TwinEast",
+     "centre": [
+      0.3,
+      0.22,
+      -1.085
+     ],
+     "size": [
+      0.32,
+      0.44,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "notWalkable": [
@@ -942,6 +1099,42 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "name": "Stand_TwinWest",
+     "centre": [
+      -0.3,
+      0.6,
+      1.085
+     ],
+     "size": [
+      0.37,
+      1.2,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Stand_TwinEast",
+     "centre": [
+      0.3,
+      0.6,
+      -1.085
+     ],
+     "size": [
+      0.37,
+      1.2,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    ],
    "lanterns": [],
@@ -976,6 +1169,201 @@
      ],
      "scale": 0.5,
      "solid": false
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      -1.865,
+      0.0,
+      0.765
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -0.3,
+      0.44,
+      1.085
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -0.21,
+      0.44,
+      0.985
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -2.925,
+      1.7,
+      -0.55
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      -2.815,
+      1.2,
+      -0.35
+     ],
+     "euler": [
+      90.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      1.865,
+      0.0,
+      -0.765
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      0.3,
+      0.44,
+      -1.085
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      0.39,
+      0.44,
+      -0.985
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      2.925,
+      1.7,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      2.895,
+      1.68,
+      0.75
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -2.685,
+      0.0,
+      -1.085
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      2.625,
+      0.0,
+      1.045
+     ],
+     "euler": [
+      0.0,
+      50.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
     }
    ],
    "meshes": [
@@ -995,24 +1383,24 @@
      "nav": "notWalkable"
     },
     {
+     "object": "TwinHut_Porch",
+     "part": "Porch",
+     "nav": "notWalkable"
+    },
+    {
      "object": "TwinHut_Furniture",
      "part": "Furniture",
      "nav": "notWalkable"
     },
     {
-     "object": "TwinHut_Blankets",
-     "part": "Blankets",
+     "object": "TwinHut_Straw",
+     "part": "Straw",
      "nav": "ignore"
     },
     {
-     "object": "TwinHut_Sacks",
-     "part": "Sacks",
+     "object": "TwinHut_Marks",
+     "part": "Marks",
      "nav": "ignore"
-    },
-    {
-     "object": "TwinHut_Porch",
-     "part": "Porch",
-     "nav": "notWalkable"
     }
    ]
   },
@@ -1207,16 +1595,16 @@
      ]
     },
     {
-     "name": "Pallet",
+     "name": "Stand",
      "centre": [
-      0.875,
-      0.13,
-      0.6
+      1.085,
+      0.22,
+      -0.535
      ],
      "size": [
-      0.8,
-      0.26,
-      1.9
+      0.32,
+      0.44,
+      0.32
      ],
      "euler": [
       0.0,
@@ -1225,25 +1613,62 @@
      ]
     },
     {
-     "name": "Crate",
+     "name": "Cask",
      "centre": [
-      -0.75,
-      0.225,
-      1.45
+      0.965,
+      0.36,
+      -1.485
      ],
      "size": [
-      0.5,
-      0.45,
-      0.5
+      0.56,
+      0.72,
+      0.56
      ],
      "euler": [
       0.0,
-      8.0,
+      0.0,
       0.0
      ]
     }
    ],
-   "notWalkable": [],
+   "notWalkable": [
+    {
+     "name": "Stand",
+     "centre": [
+      1.085,
+      0.6,
+      -0.535
+     ],
+     "size": [
+      0.37,
+      1.2,
+      0.37
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask",
+     "centre": [
+      0.965,
+      0.6,
+      -1.485
+     ],
+     "size": [
+      0.61,
+      1.2,
+      0.61
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "lanterns": [],
    "lights": [],
    "goods": [
@@ -1261,6 +1686,152 @@
      ],
      "scale": 0.42,
      "solid": false
+    },
+    {
+     "kit": "Bed_WorkerPallet",
+     "position": [
+      0.765,
+      0.0,
+      0.765
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      1.085,
+      0.44,
+      -0.535
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      0.965,
+      0.69,
+      -1.485
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      0.3,
+      0.0,
+      -1.545
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      0.0,
+      1.7,
+      -1.825
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      -0.3,
+      1.68,
+      -1.795
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Plate",
+     "position": [
+      -1.205,
+      1.35,
+      1.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -1.205,
+      1.35,
+      0.75
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Glass_Jar_01",
+     "position": [
+      -1.205,
+      1.35,
+      0.39
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_01.prefab"
     }
    ],
    "meshes": [
@@ -1290,13 +1861,13 @@
      "nav": "notWalkable"
     },
     {
-     "object": "LongHut_Blankets",
-     "part": "Blankets",
+     "object": "LongHut_Straw",
+     "part": "Straw",
      "nav": "ignore"
     },
     {
-     "object": "LongHut_Sacks",
-     "part": "Sacks",
+     "object": "LongHut_Marks",
+     "part": "Marks",
      "nav": "ignore"
     }
    ]
@@ -1631,6 +2202,72 @@
      ],
      "scale": 1.0,
      "solid": false
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      0.87,
+      0.0,
+      -0.83
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      -0.95,
+      0.0,
+      -0.55
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -0.78,
+      0.0,
+      -0.63
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      -0.86,
+      0.0,
+      -0.97
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
     }
    ],
    "meshes": [
@@ -2797,5 +3434,115 @@
   "x": 21.75,
   "from": 20.650000000000002,
   "to": 21.99
- }
+ },
+ "containers": [
+  {
+   "name": "BunkhouseBox",
+   "kind": "Container_WorkerBox_B",
+   "room": "Bunkhouse",
+   "position": [
+    -7.14,
+    0.47,
+    -7.865
+   ],
+   "yaw": 0.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_Bread",
+     "count": 1
+    },
+    {
+     "item": "Item_BoneDice",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "TwinWestBox",
+   "kind": "Container_WorkerBox_A",
+   "room": "EastTwinWest",
+   "position": [
+    5.16,
+    0.47,
+    9.95
+   ],
+   "yaw": 270.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_ClayPipe",
+     "count": 1
+    },
+    {
+     "item": "Item_Onion",
+     "count": 2
+    },
+    {
+     "item": "Item_Gold",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "TwinEastBox",
+   "kind": "Container_WorkerBox_B",
+   "room": "EastTwinEast",
+   "position": [
+    5.84,
+    0.47,
+    10.85
+   ],
+   "yaw": 90.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_WoodenBowl",
+     "count": 1
+    },
+    {
+     "item": "Item_SaltPork",
+     "count": 1
+    },
+    {
+     "item": "Item_Gold",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "LongHutBox",
+   "kind": "Container_WorkerBox_A",
+   "room": "EastLongHut",
+   "position": [
+    6.275,
+    0.47,
+    7.635
+   ],
+   "yaw": 180.0,
+   "lock": "Beginner",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_TinMug",
+     "count": 1
+    },
+    {
+     "item": "Item_Apple",
+     "count": 2
+    },
+    {
+     "item": "Item_Gold",
+     "count": 5
+    }
+   ]
+  }
+ ]
 }

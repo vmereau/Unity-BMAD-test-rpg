@@ -105,7 +105,7 @@ HOARDING = 1                         # the north line's segment that carries the
 
 # --- Construction ---------------------------------------------------------------------------------
 NOT_WALKABLE = ("Parapet", "Timber", "Tower", "Roof", "Rubble", "Doors", "Furniture", "Cloth")
-IGNORED = ("Iron", "Joists", "Gate")          # Joists: timber right under a walked deck (a Not Walkable modifier there would cut the deck in the bake)
+IGNORED = ("Iron", "Joists", "Gate", "Marks", "Straw", "Hang")          # Joists: timber right under a walked deck (a Not Walkable modifier there would cut the deck in the bake)
 
 
 class Ground:
@@ -966,9 +966,220 @@ def own_materials(mats):
     return mats
 
 
+def _site():
+    """The fort with the keep's and the dungeon's insides, for this script's own `main` only (west_cliff.py and the side entrance take what
+    they need from the rest). interior_dressing.py names prefabs (`goods`) and real chests (`containers`); interior_surfaces.py gives the
+    faces that look into a floor of the keep the interior kit's slots: planks, joists and the Company's masonry. The old blocks, the
+    openings' reveals and everything outside stay as they were."""
+    models = os.path.join(_ASSETS, "_Game", "Art", "Environment", "Camp", "models")
+    dr = runpy.run_path(os.path.join(models, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+    fish = runpy.run_path(os.path.join(models, "fishery", "Source~", "build_fishery.py"), run_name="fishery_lib")   # its frame turns by a yaw
+    Room, first = dr["Room"], len(_LIB["MATERIALS"]) + len(OWN)
+    SiteDressing, IN = dr["bind"](first=first, centre=CENTRE, lib=dict(Frame=fish["Frame"], norm=norm, TAR=TAR, ROPE=ROPE, STRAW=ROPE))
+    STONE_IN = 4                                                      # interior_surfaces' own number for In_Stone
+    IN.rules["Tower"] = {OLD: STONE_IN}
+    for part in ("Deck", "Joists", "Furniture", "Timber", "Floor", "Iron"):   # OLD and NEW have the numbers of the garrison's logs
+        IN.rules.setdefault(part, {}).update({OLD: None, NEW: None})
+    K = _KEEP
+    X0, X1, Z0, Z1 = K["IX0"], K["IX1"], K["IZ0"], K["IZ1"]
+    LOW, STORE, GUARD, UPPER, WATCH, TOP_ = (K[n] for n in ("UNDERCROFT", "STORE", "GUARDROOM", "UPPER", "WATCH", "ROOF"))
+    CELLAR, CELL = K["FLOOR"], K["ROOM"]
+    CX, CZ = 0.8, -31.0
+    AIR = [Room(X0 - 0.12, X1 + 0.12, y, top - 0.03, Z0 - 0.12, Z1 + 0.12) for y, top in ((LOW, STORE), (STORE, GUARD), (GUARD, UPPER), (UPPER, WATCH), (WATCH, TOP_))]
+    ANYWHERE = [Room(-50.0, 50.0, -1.0, 9.0, -50.0, 50.0)]
+    RESLOT = ("Keep_WatchTable", "Keep_WatchBench", "Keep_GuardTable", "Keep_ArmsRack", "Keep_StoreCasks", "Keep_StoreCrates", "Keep_UndercroftCask", "Underkeep_Bench", "Underkeep_Bucket", "Underkeep_Bedding")
+
+    class FortSite(SiteDressing, Fort):
+        def __init__(self, ground, layout):
+            super().__init__(ground, layout)
+            self.containers = []
+
+        _p = property(lambda self: self._piece)
+
+        def m(self, part):
+            return self._piece["meshes"][part]
+
+        def solid(self, name, *box, **kw):
+            """Both the fort's own (world x0, x1, y0, y1, z0, z1) and the dressing's (two corners in the piece's frame)."""
+            if len(box) >= 6:
+                return super().solid(name, *box, **kw)
+            lo, hi = box
+            self._piece["colliders"].append({"name": name, "centre": [round((a + b) * 0.5, 4) for a, b in zip(lo, hi)],
+                                             "size": [round(b - a, 4) for a, b in zip(lo, hi)], "euler": [0.0, 0.0, 0.0]})
+
+        cask, lying = Fort.cask, SiteDressing.cask
+
+        def end_piece(self):
+            name = self._piece["name"]
+            if name == "Keep":
+                shell = {k: v for k, v in self._piece["meshes"].items()}
+                rooms = [Room(r[0] - self.o[0], r[1] - self.o[0], r[2] - self.o_y, r[3] - self.o_y, r[4] - self.o[1], r[5] - self.o[1]) for r in
+                         ((X0 - 0.12, X1 + 0.12, y, top - 0.03, Z0 - 0.12, Z1 + 0.12) for y, top in ((LOW, STORE), (STORE, GUARD), (GUARD, UPPER), (UPPER, WATCH), (WATCH, TOP_)))]
+                IN.piece(shell, rooms, cut=())
+            elif name in RESLOT:
+                IN.piece(self._piece["meshes"], ANYWHERE, cut=())
+            super().end_piece()
+
+        def table(self, name, x, z, y, along_x, stools, lantern=None, half=(0.65, 0.36), all_hours=False):
+            super().table(name, x, z, y, along_x, stools, lantern, half, all_hours)   # the modelled stools too: the jitter after them must not move
+            self.pieces[name]["colliders"][:] = [c for c in self.pieces[name]["colliders"] if c["name"] != "Stool"]
+            for sx, sz in stools:
+                self.pieces[name]["goods"].append({"kit": "Seat_KitStool", "position": [round(sx - x, 4), 0.0, round(sz - z, 4)],
+                                                   "euler": [0.0, round(math.degrees(math.atan2(x - sx, z - sz)) % 360.0, 2), 0.0], "scale": 1.0, "solid": False, "by": "pivot"})
+            for mesh in self.pieces[name]["meshes"].values():        # the stools, the bowl and the mug turned from logs: real ones stand there
+                keep = [k for k, f in enumerate(mesh.faces) if min(mesh.verts[v][2] for v in f) < 0.75999
+                        and not any(all(math.hypot(-mesh.verts[v][0] - sx + x, -mesh.verts[v][1] - sz + z) < 0.22 for v in f) for sx, sz in stools)]
+                mesh.faces, mesh.uvs, mesh.mats, mesh.smooth = ([l[k] for k in keep] for l in (mesh.faces, mesh.uvs, mesh.mats, mesh.smooth))
+
+        # -- writing in world coordinates ---------------------------------------------------------------
+        def put(self, y, things):
+            """Goods on the floor at `y`: (kit, world x, height over the floor, world z, yaw[, scale[, tilt]])."""
+            for kit, x, h, z, *more in things:
+                p = self.P(x, y + h, z)
+                self.good(kit, p[0], p[1], p[2], *more)
+
+        def worn(self, slot, a, b, half, y, v=(0.0, 1.0)):
+            o = self.o
+            self.mark(slot, (a[0] - o[0], a[1] - o[1]), (b[0] - o[0], b[1] - o[1]), half, y - self.o_y, v)
+
+        def straw(self, x, y, z, rx, rz, count):
+            self.rushes(x - self.o[0], y - self.o_y, z - self.o[1], rx, rz, count)
+
+        def box(self, m, lo, hi, grain, mat):
+            m.box(self.P(*lo), self.P(*hi), grain, mat)
+
+        def pegs(self, x, y, z, yaw, cloak=None):
+            self.put(y, (("PegRail", x, 1.72, z, yaw),))
+            if cloak is not None:
+                a = math.radians(yaw)
+                self.put(y, (("Cloak_Hung", x + math.cos(a) * cloak + math.sin(a) * 0.03, 1.7, z - math.sin(a) * cloak + math.cos(a) * 0.03, yaw),))
+
+        def crate(self, x, y, z, yaw, w, d, h, name=None):
+            p = self.P(x, y, z)
+            self.packing(self.m("Furniture"), p[0], p[1], p[2], yaw, w, d, h, name=name)
+
+        def stand(self, name, x, y, z, top=0.44):
+            self.side_stool(name, x - self.o[0], z - self.o[1], y=y - self.o_y, top=top)
+
+        def chest_at(self, *a, **kw):
+            name, kind, room, x, y, z = a[:6]
+            self.container(name, kind, room, x, z, y, *a[6:], **kw)
+
+        def furniture(self):
+            super().furniture()
+            with self.drawing(0):
+                self.rng.seed(5512)
+                for old in ("Keep_WatchChest", "Keep_UpperChestA", "Keep_UpperChestB", "Keep_BeddingA", "Keep_BeddingB"):
+                    del self.pieces[old]
+                for floor in (self.watch_room, self.upper_room, self.guardroom, self.store_room, self.undercroft, self.dungeon):
+                    floor()
+
+        def watch_room(self):
+            y = WATCH
+            self.piece("Keep_WatchThings", CX, CZ, y)
+            tx, tz, t = -1.72, -32.75, 0.76
+            self.put(y, (("Paper_03", tx + 0.02, t, tz - 0.02, 80.0), ("Scroll_01", tx - 0.2, t, tz + 0.28, 100.0), ("Meal_Mug", tx + 0.22, t, tz + 0.2, 30.0), ("Meal_Bowl", tx + 0.14, t, tz + 0.45, 0.0),
+                         ("Inkpot_01", tx - 0.22, t, tz - 0.12, 0.0), ("Bucket_01", 3.5, 0.0, -33.68, 20.0), ("SM_Rope_Bundle_01", 1.3, 0.0, -33.66, 0.0), ("SM_WickedBasket_01a", 0.55, 0.0, -33.66, 40.0)))
+            self.pegs(X0, y, -29.45, 90.0, cloak=0.2)
+            self.chest_at("KeepWatchChest", "Container_CompanyChest", "KeepWatch", 3.44, y, -29.35, 270.0, (("Item_Arrow", 20), ("Item_Torch", 3), ("Item_Gold", 14)), "Expert", None)
+            self.solid("Basket", self.P(0.36, y, -33.86), self.P(1.55, y + 0.35, -33.46))
+            self.worn(self.LANE, (2.4, -31.3), (-0.75, -32.3), 0.42, y + 0.006, (0.0, 2.0))
+            self.worn(self.LANE, (0.2, -31.95), (-0.9, -29.9), 0.4, y + 0.007, (0.0, 1.5))
+            self.end_piece()
+
+        def upper_room(self):
+            """Two of the garrison sleep here: a bed, a locker and a stand each."""
+            y = UPPER
+            self.piece("Keep_UpperThings", CX, CZ, y)
+            self.put(y, (("Bed_WorkerPallet", 1.15, 0.0, Z1 - 0.56, 0.0), ("Bed_WorkerPallet", X0 + 0.56, 0.0, -32.3, 270.0)))
+            self.stand("BedStand_A", 2.45, y, Z1 - 0.24)
+            self.stand("BedStand_B", X0 + 0.24, y, -33.72)
+            self.put(y, (("Candle_Dish", 2.45, 0.44, Z1 - 0.24, 0.0), ("Meal_Mug", X0 + 0.26, 0.44, -33.66, 0.0), ("Seat_KitStool", 1.75, 0.0, -33.62, 0.0),
+                         ("SM_WickedBasket_01a", -0.75, 0.0, -33.66, 0.0), ("Bucket_01", 3.55, 0.0, -33.68, 0.0)))
+            self.pegs(X1, y, -31.75, 270.0, cloak=-0.2)
+            self.pegs(-0.35, y, Z0, 0.0)
+            self.solid("Basket", self.P(-0.95, y, -33.86), self.P(-0.55, y + 0.3, -33.46))
+            self.chest_at("KeepLocker_East", "Container_Footlocker", "KeepUpper", 3.52, y, -29.35, 270.0, (("Item_Bread", 1), ("Item_BoneDice", 1), ("Item_Gold", 6)), "Beginner", None)
+            self.chest_at("KeepLocker_South", "Container_Footlocker", "KeepUpper", 0.75, y, -33.72, 0.0, (("Item_TinMug", 1), ("Item_BoneComb", 1), ("Item_Gold", 5)), "Beginner", None)
+            self.straw(0.9, y, -29.4, 0.9, 0.2, 14)
+            self.straw(-0.85, y, -32.0, 0.2, 0.8, 12)
+            self.worn(self.LANE, (2.4, -31.3), (0.0, -30.6), 0.42, y + 0.006, (0.0, 2.0))
+            self.end_piece()
+
+        def guardroom(self):
+            y = GUARD
+            self.piece("Keep_GuardThings", CX, CZ, y)
+            tx, tz, t = 2.45, -33.35, 0.76
+            self.put(y, (("Meal_Mug", tx - 0.22, t, tz + 0.2, 0.0), ("Meal_Mug", tx + 0.2, t, tz - 0.18, 130.0), ("Meal_Jug", tx - 0.5, t, tz - 0.12, 60.0), ("Meal_BreadChunk", tx - 0.02, t, tz - 0.02, 20.0), ("Meal_Plate", tx - 0.42, t, tz + 0.18, 0.0),
+                         ("Seat_Settle", 0.25, 0.0, Z1 - 0.29, 180.0), ("Bucket_01", -1.25, 0.0, -28.24, 60.0), ("SM_Rope_Bundle_01", -1.9, 0.0, -31.1, 10.0)))
+            furn = self.m("Furniture")
+            for a, b, h in ((0.12, 0.1, 0.2), (0.05, 0.15, 0.9)):       # dice
+                p = self.P(tx + a, y + t + 0.008, tz + b)
+                furn.framed(p, (math.cos(h), 0.0, math.sin(h)), (0.0, 1.0, 0.0), (-math.sin(h), 0.0, math.cos(h)), (0.008, 0.008, 0.008), 0, self.TOP)
+            p = self.P(-1.82, y, -28.38)                                # the water butt
+            self.standing(furn, p[0], p[2], p[1], 0.29, 0.8, name="WaterButt")
+            self.pegs(1.15, y, Z0, 0.0, cloak=0.25)
+            self.pegs(X1, y, -28.75, 270.0, cloak=0.1)
+            self.worn(self.MUD, (-0.31, -33.9), (-0.31, -32.7), 0.5, y + 0.008)
+            self.worn(self.MUD, (3.7, -31.58), (2.4, -31.58), 0.5, y + 0.008)
+            self.worn(self.LANE, (-0.31, -32.9), (0.4, -30.9), 0.45, y + 0.006, (0.0, 1.5))
+            self.worn(self.LANE, (2.7, -31.58), (-0.9, -30.4), 0.42, y + 0.007, (0.0, 2.0))
+            self.end_piece()
+
+        def store_room(self):
+            y = STORE
+            self.piece("Keep_StoreThings", CX, CZ, y)
+            f = self.m("Furniture")
+            z0, z1 = -31.3, -29.55                                      # a rack on the west wall
+            for z in (z0 + 0.03, z1 - 0.03):
+                for x in (X0 + 0.04, X0 + 0.42):
+                    self.box(f, (x - 0.03, y, z - 0.03), (x + 0.03, y + 1.62, z + 0.03), 1, self.OAK)
+            for h in (0.28, 0.86, 1.44):
+                self.box(f, (X0 + 0.01, y + h - 0.035, z0), (X0 + 0.45, y + h, z1), 2, self.BOARD)
+            self.solid("Rack", self.P(X0, y, z0), self.P(X0 + 0.45, y + 1.62, z1))
+            x = X0 + 0.23
+            self.put(y, (("Jug_01", x, 0.28, -31.0, 0.0), ("Jug_02", x, 0.28, -30.68, 80.0), ("SM_WickedBasket_01a", x, 0.28, -30.2, 90.0), ("Jug_03", x, 0.28, -29.8, 200.0),
+                         ("SM_FoodKitBread_01a", x, 0.86, -31.0, 90.0), ("Glass_Jar_01", x, 0.86, -30.55, 0.0), ("Glass_Jar_02", x - 0.05, 0.86, -30.3, 0.0), ("SM_Bottle_01a", x + 0.04, 0.86, -30.1, 0.0), ("SM_Bottle_03a", x - 0.06, 0.86, -29.95, 0.0),
+                         ("SM_Rope_Bundle_01", x, 1.44, -30.9, 0.0, 0.5), ("SM_WickedBasket_01a", x, 1.44, -30.1, 80.0),
+                         ("SM_Sack_02", 0.55, 0.0, -33.55, 5.0), ("SM_Sack_02", 1.3, 0.0, -33.57, 175.0), ("SM_Sack_02", 0.9, 0.23, -33.6, 12.0), ("SM_Sack_01", 3.4, 0.0, -30.95, 80.0)))
+            self.solid("Sacks", self.P(0.15, y, -33.95), self.P(1.75, y + 0.42, -33.25))
+            self.solid("Sack", self.P(3.12, y, -31.2), self.P(3.75, y + 0.45, -30.7))
+            self.chest_at("KeepSupplyChest", "Container_CompanyChest", "KeepStore", 3.44, y, -32.05, 270.0, (("Item_SaltPork", 2), ("Item_TallowCandle", 3), ("Item_Arrow", 10)), "Beginner", None)
+            self.worn(self.LANE, (2.6, -30.2), (0.0, -31.9), 0.42, y + 0.006, (0.0, 2.0))
+            self.end_piece()
+
+        def undercroft(self):
+            """Bare, as its artwork: what nobody came down for again."""
+            y = LOW
+            self.piece("Keep_UndercroftThings", CX, CZ, y)
+            self.crate(-1.72, y, -28.5, 8.0, 0.72, 0.6, 0.54, name="Crate_A")
+            self.crate(-1.74, y + 0.54, -28.52, -9.0, 0.5, 0.42, 0.36)
+            self.put(y, (("SM_Rope_Bundle_01", -0.95, 0.0, -28.4, 0.0), ("SM_Sack_02", 1.75, 0.0, -33.6, 172.0)))
+            self.worn(self.LANE, (-1.0, -32.1), (2.0, -30.6), 0.6, y + 0.012, (0.0, 2.0))
+            self.end_piece()
+
+        def dungeon(self):
+            y = CELLAR
+            self.piece("Underkeep_Things", 4.7, -40.0, y)
+            # the watch's corner by the ladder's corridor, a prisoner's straw in the far one
+            self.crate(1.72, y, -42.95, 4.0, 0.7, 0.62, 0.6, name="Crate")
+            self.put(y, (("Seat_KitStool", 2.55, 0.0, -42.75, 280.0), ("Meal_Mug", 1.62, 0.6, -42.82, 0.0), ("Candle_Dish", 1.86, 0.6, -43.06, 0.0), ("Book_06", 1.62, 0.6, -43.08, 70.0),
+                         ("Meal_Bowl", 6.0, 0.0, -37.35, 0.0), ("Meal_Jug", 6.02, 0.0, -37.0, 40.0)))
+            for k, (rx, rz, n) in enumerate(((0.75, 0.42, 110), (0.6, 0.32, 110), (0.95, 0.6, 40))):
+                self.straw(7.35, y + 0.012 * (k % 2) + 0.004, -37.05, rx, rz, n)
+            self.straw(5.4, y + 0.004, -37.4, 0.8, 0.3, 10)
+            for a, b, half in (((1.3, -40.1), (4.6, -39.5), 0.75), ((4.1, -39.7), (2.75, -36.7), 0.65), ((4.0, -39.9), (7.6, -40.0), 0.6)):
+                self.worn(self.LANE, a, b, half, y + 0.012, (0.0, 2.0))
+            self.end_piece()
+            self.pallet("Underkeep_Bedding", 7.15, CELL[3] - 0.5, y, True)   # a prisoner's
+
+    return FortSite
+
+
 def main():
     out = os.path.dirname(_HERE)
-    fort = Fort(Ground(os.path.join(_HERE, "fort_ground.json")), read_layout())
+    FortSite = _site()
+    fort = FortSite(Ground(os.path.join(_HERE, "fort_ground.json")), read_layout())
     fort.build()
 
     name = "FortWalls"
@@ -994,7 +1205,7 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = own_materials(list(materials()))
+    mats = own_materials(list(materials())) + FortSite.materials(bpy)
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     export(objects, os.path.join(out, name + ".fbx"))
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
@@ -1002,7 +1213,8 @@ def main():
     parts = {"version": 1, "centre": list(CENTRE), "baseWorldY": BASE, "lines": {k: [list(p) for p in v] for k, v in fort.lines.items()},
              "replacedPalisade": "hill-palisade", "tower": list(fort.tower_at), "cartGate": list(fort.gate_at),
              "triangles": triangles, "total": sum(triangles.values()), "pieces": list(fort.pieces.values()), "anchors": fort.anchors,
-             "holes": [list(h) for h in _KEEP["HOLES"]], "restricted": fort.restricted}
+             "holes": [list(h) for h in _KEEP["HOLES"]], "restricted": fort.restricted,
+             "containers": fort.containers}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:
