@@ -63,6 +63,8 @@ the ground again (capture its hand edits, paint, scatter, save, decals, save). W
 
 ## Known limits
 
+- **`Rail_Landing_S`** closes the stilt landing over the log stair: without it NPC paths cut from the stair up onto the landing's side, 0.5 m the
+  player cannot climb. The stair's top is the only way on.
 - **The log stair is stepped on at its foot from the east**, between its foot and the den's west end (1.9 m). The
   latrine's east screen stands 0.2 m south of the foot, so there is no way onto it from the south, and the stair's
   flank is too high to step on. Agents enter it from its west side.

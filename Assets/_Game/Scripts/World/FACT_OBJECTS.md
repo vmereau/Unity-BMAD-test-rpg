@@ -154,6 +154,12 @@ scenes can't reference Core), so skips and loads follow on the next frame. Off w
 one up later. Hours come from `DayNightConfigSO`. Uses a `MaterialPropertyBlock`; the glow's quads stay
 `enabled = false` in the scene, so render-mesh bakes skip them. Pure `NightLevel` (`ClockNightLightTests`).
 
+## BuriedLight
+
+A lamp that always burns in a closed room under the ground: `enabled` only while `Camera.main` is at most `_reachUp` above it, because its
+shadows draw everything standing over the room. A capture camera that isn't `Camera.main` sees the room dark. Pure `InSight` (`BuriedLightTests`).
+Placed by `SiteLights.Bury`.
+
 ## ClockHearth
 
 A hearth someone works at (Edric's, 6 to 21): a fire during its hours, banked to dim red embers outside them, both with

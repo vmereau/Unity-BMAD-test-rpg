@@ -58,7 +58,7 @@
   "TwinHut_Masonry": 2676,
   "TwinHut_Floor": 468,
   "TwinHut_Porch": 876,
-  "TwinHut_Deck": 1080,
+  "TwinHut_Deck": 1144,
   "TwinHut_Doors": 168,
   "TwinHut_Iron": 48,
   "TwinHut_Straw": 144,
@@ -78,7 +78,7 @@
   "DebtPost_Iron": 96,
   "FirewoodStack_Yard": 1168
  },
- "total": 47580,
+ "total": 47644,
  "pieces": [
   {
    "name": "Den",
@@ -4298,12 +4298,12 @@
     {
      "name": "Steps_0",
      "centre": [
-      -1.6,
+      -2.1,
       -0.4314,
       -3.42
      ],
      "size": [
-      1.2,
+      2.2,
       0.2,
       1.0323
      ],
@@ -4712,6 +4712,24 @@
      ]
     },
     {
+     "name": "PorchRail_W",
+     "centre": [
+      -3.1,
+      0.405,
+      -2.35
+     ],
+     "size": [
+      0.1,
+      1.01,
+      1.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
      "name": "BedStand_0",
      "centre": [
       -0.38,
@@ -4814,6 +4832,24 @@
       1.6,
       1.8,
       0.43
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "PorchRail_W",
+     "centre": [
+      -3.1,
+      0.405,
+      -2.35
+     ],
+     "size": [
+      0.2,
+      1.8,
+      1.2
      ],
      "euler": [
       0.0,

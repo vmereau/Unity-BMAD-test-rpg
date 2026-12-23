@@ -326,7 +326,8 @@ namespace Game.Editor.World
 
         // Beside the pallet's -X side, facing it, and where a sleeper's root lies: the poses every floor bed slept in uses.
         private static readonly Vector3 ApproachAt = new Vector3(-0.95f, 0.03f, 0f);
-        private static readonly Vector3 SleepAt = new Vector3(0.2f, -0.78f, 0f);
+        /// <summary>A sleeper's root under a floor bed (its mattress top is 0.13 m up; the sleep clip lies 0.94 m over the root).</summary>
+        internal static readonly Vector3 FloorSleepAt = new Vector3(0.2f, -0.82f, 0f);
 
         /// <summary>
         /// Gives each mason his hut's floor bed: the two points an NPC needs on it, and the bed of the Sleep blocks in
@@ -347,7 +348,7 @@ namespace Game.Editor.World
                 }
                 var points = new SerializedObject(bed);
                 points.FindProperty("_npcApproach").objectReferenceValue = Point(place, "NpcApproach", ApproachAt, 90f);
-                points.FindProperty("_npcSleepAnchor").objectReferenceValue = Point(place, "NpcSleepAnchor", SleepAt, 270f);
+                points.FindProperty("_npcSleepAnchor").objectReferenceValue = Point(place, "NpcSleepAnchor", FloorSleepAt, 270f);
                 points.ApplyModifiedPropertiesWithoutUndo();
 
                 var day = new SerializedObject(routine);

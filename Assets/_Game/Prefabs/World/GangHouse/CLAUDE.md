@@ -101,7 +101,8 @@ at world y −0.5 (the deck's), 2.35 m to the joists.
   treads up to the room's floor, under one smooth ramp collider (`BasementSteps`, 28°).
 - A beam on two posts under the joists, a slatted panel leaning beside the tunnel's mouth, boards closing the
   joists from below over the whole footprint (the floor's boards have no underside).
-- **`BasementLantern`** on the east post always burns, with shadows (no clock: there is no daylight down there).
+- **`BasementLantern`** on the east post always burns, with shadows (no clock: there is no daylight down there), while the camera is under the
+  floor (`BuriedLight`, `BURIED_EYE_TOP`).
 - **Stores** (`Goods`): three casks against the lake wall, three crates and three sacks along the east wall. Sites puts
   every goods prop below local y −1 (the basement's) under `Goods/BasementStores`, and adds a `FactRemovedObject` on
   `Goods` that hides it once `WorldFact_Smuggling_GoodsSeized` is true (set by Voss's seizure,
@@ -140,7 +141,7 @@ gateway itself (x 32.4), east again along z 54.2 into the house's west wall. Its
   gives its `DoorNavLink` an authored deck end (`NavMesh/HiddenDoor_DeckEnd`, 0.6 m past the nets' east end) and a via
   point outside the door (`NavMesh/HiddenDoor_Via`). NPCs walk behind the nets like the player. Rerunning the prefab
   build keeps both.
-- Three lanterns always burn in it (`TunnelLantern_*`), with shadows. `TunnelLantern_East` hangs one frame short of
+- Three lanterns always burn in it (`TunnelLantern_*`), with shadows, buried like the basement's. `TunnelLantern_East` hangs one frame short of
   the door's frame (`door_leg - 1`), clear of the leaf.
 - **Door at the basement's end:** `TunnelDoor_Basement`, a nested `Poor small door` hung on the house side of the
   last stretch's shoring frame outside the west wall (about 1.65 m from its outer face): the leaf (1.1 m) covers the

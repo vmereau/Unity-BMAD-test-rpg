@@ -44,6 +44,26 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void AFloor_KeepsGrassOffItselfAndTheCellsRoundIt()
+        {
+            string floors = "\"floors\": [ { \"object\": \"worker-hut-\", \"half\": [1.5, 1] } ], \"grass\"";
+            Assert.IsTrue(Rules.TryParse(Json.Replace("\"grass\"", floors), out Rules.Data data, out string problem), problem);
+            Rules.Floor floor = data.Floors.Single();
+            Assert.AreEqual("worker-hut-", floor.ObjectPrefix);
+            Assert.IsTrue(Rules.ReachesFloor(floor, Vector2.zero));
+            Assert.IsTrue(Rules.ReachesFloor(floor, new Vector2(-1.5f - Rules.FLOOR_SPILL + 0.01f, 0f)), "a clump of this cell can lean in through the wall");
+            Assert.IsFalse(Rules.ReachesFloor(floor, new Vector2(0f, 1f + Rules.FLOOR_SPILL + 0.01f)));
+        }
+
+        [Test]
+        public void Floors_AreOptional_ButNotNamelessOrEmpty()
+        {
+            Assert.IsEmpty(Data().Floors);
+            Assert.IsFalse(Rules.TryParse(Json.Replace("\"grass\"", "\"floors\": [ { \"half\": [1, 1] } ], \"grass\""), out _, out _));
+            Assert.IsFalse(Rules.TryParse(Json.Replace("\"grass\"", "\"floors\": [ { \"object\": \"hut\", \"half\": [0, 1] } ], \"grass\""), out _, out _));
+        }
+
+        [Test]
         public void Weights_AlwaysSumToOne()
         {
             Rules.Data data = Data();

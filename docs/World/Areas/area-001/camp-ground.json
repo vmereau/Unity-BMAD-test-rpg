@@ -229,7 +229,16 @@
     {"at": [-13.9, 10.3], "radius": 1.5, "ground": "mud"},
     {"at": [-12.1, 10.3], "radius": 1.3, "ground": "trodden"},
     {"at": [14.2, 10.2], "radius": 1.3, "ground": "mud"},
-    {"at": [-20.6, 10.4], "radius": 0.8, "ground": "wet"}
+    {"at": [-20.6, 10.4], "radius": 0.8, "ground": "wet"},
+    {"at": [35.0, 24.7], "radius": 1.3, "ground": "trodden"},
+    {"at": [36.6, 24.7], "radius": 1.0, "ground": "trodden"}
+  ],
+  "_floors": "Floors seen from inside: no grass on them nor in the cells round them, from where it came up through the boards. 'object': start of the scene objects' names; 'half': half the inside, metres, in the object's own x and z.",
+  "floors": [
+    { "object": "worker-hut-", "half": [1.45, 1.45] },
+    { "object": "Hovel_", "half": [1.3, 1.4] },
+    { "object": "TarpBayEast", "half": [1.3, 1.1] },
+    { "object": "SleepingShed", "half": [3.0, 1.3] }
   ],
   "waterlineTop": -1.0,
   "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },

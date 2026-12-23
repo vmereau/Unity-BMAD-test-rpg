@@ -322,6 +322,8 @@ namespace Game.Editor.World
             List<Bounds> lowProps = LowProps(terrain,
                 new Vector2(origin.x + x0 * cell, origin.z + z0 * cell), new Vector2(origin.x + (x0 + w) * cell, origin.z + (z0 + h) * cell));
 
+            List<(Rules.Floor floor, Transform at)> floors = Floors(inputs.Rules);
+
             var result = new Result
             {
                 Alpha = new float[h, w, Rules.LAYER_COUNT], Base = new float[h, w, Rules.LAYER_COUNT], Grass = new int[Rules.GRASS_KINDS][,],
@@ -356,6 +358,7 @@ namespace Game.Editor.World
                     for (int l = 0; l < Rules.LAYER_COUNT; l++) result.Alpha[z, x, l] = blended[l];
 
                     if (lowProps.Any(b => b.min.x <= p.x && p.x <= b.max.x && b.min.z <= p.y && p.y <= b.max.z)) continue;
+                    if (floors.Any(f => Rules.ReachesFloor(f.floor, FloorLocal(f.at, p)))) continue;
                     int[] n = Rules.GrassCounts(inputs.Rules, c, blended, share, noise, Rules.Hash(ax, az));
                     for (int k = 0; k < Rules.GRASS_KINDS; k++) result.Grass[k][z, x] = n[k];
                 }
@@ -516,6 +519,19 @@ namespace Game.Editor.World
             if (c.isTrigger || c is TerrainCollider || c is CharacterController) return false;
             Transform root = c.transform.root;
             return !IgnoredRoots.Contains(root.name);
+        }
+
+        /// <summary>The scene's objects each <c>floors</c> entry of the data file names, by the start of their names.</summary>
+        private static List<(Rules.Floor floor, Transform at)> Floors(Rules.Data rules) =>
+            Object.FindObjectsByType<Transform>()
+                .SelectMany(t => rules.Floors.Where(f => t.name.StartsWith(f.ObjectPrefix, System.StringComparison.Ordinal)).Select(f => (f, t)))
+                .ToList();
+
+        /// <summary>A world x, z point in the floor object's own x and z, by its yaw alone (metres whatever its scale).</summary>
+        private static Vector2 FloorLocal(Transform floor, Vector2 p)
+        {
+            Vector3 local = Quaternion.Euler(0f, -floor.eulerAngles.y, 0f) * new Vector3(p.x - floor.position.x, 0f, p.y - floor.position.z);
+            return new Vector2(local.x, local.z);
         }
 
         /// <summary>Low, small renderers on the ground (beds, boards) in the window: grass never grows through them.</summary>

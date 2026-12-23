@@ -2,7 +2,7 @@
 title: 'Camp polish and life: palisade feet, usable furniture, interiors, routines, named trades'
 type: 'feature'
 created: '2026-12-23'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'ea1b721d'
 context:
   - '{project-root}/_bmad-output/project-context.md'
@@ -69,7 +69,7 @@ models, packs already in the project.
 | 8 | Interiors: warehouse hall, gang rooms, keep, huts and sheds (and east court, Warren, Stoneworks, guard post, Shelves) | done 2026-12-23; fishery left as it was, already furnished | feat(world): furnish the last ten sites |
 | 9 | Generic NPCs with routines | done 2026-12-23: ten men settled and played over a full day | feat(npc): settle twelve new men in the camp |
 | 10 | Named NPCs: innkeeper, doctor, Edric, merchant; faces, dialogue | done 2026-12-23: heads, data, scene, dialogues played | feat(npc): seven heads and the camp cast data; settle twelve new men |
-| 11 | Whole-camp check in Play, docs, wrap-up | | |
+| 11 | Whole-camp check in Play, docs, wrap-up | done 2026-12-23: one continuous day, 67 routine NPCs, no death nor stuck man; what is left is in `deferred-work.md` | fix(world): finish the camp pass |
 
 ## Parts
 

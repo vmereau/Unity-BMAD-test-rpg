@@ -1408,9 +1408,8 @@ The Meshy three-hit sword combo was rejected on look and reverted; sword and axe
 - **Roofs still cross in the packed rows.** All 40 swapped huts needed the tight roof and 33 pairs of roofs still
   intersect (the graybox roofs did too). A spacing pass (moving or turning huts, with the lanes and doors rechecked)
   is the only fix; `Tools/World/Replace Graybox Worker Huts` lists the pairs on every run.
-- **Four huts left graybox.** `PlayersZone/worker-hut-02 (9)` stands on a 0.34 m drop (level the ground, then rerun
-  the rollout); `MafiaZone/worker-hut-28`, `28 (1)` and `28 (2)` are narrower boxes (walls on ±1.29 m), two of them on
-  a bank: they need a narrower shell or a wider plot.
+- **One hut left graybox.** `PlayersZone/worker-hut-02 (9)` stands on a 0.34 m drop (level the ground, then rerun
+  the rollout). The three `MafiaZone/worker-hut-28` are gone: the gang corner's twin hut and Ketch's room stand there.
 - **Wretches' hovels.** The 28 huts of `WretchesCorner` are 1.8 x 1.7 m with 1.25 m walls, open at both ends: a new
   small model in `build_worker_hut.py`, with its own collider and door rules.
 - **Mafia huts have no floor now.** Their graybox had a 0.15 m plank floor; the shell stands on the ground. A richer
@@ -3092,7 +3091,13 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 
 ## The camp cast (spec-camp-polish-and-life, 2026-12-23)
 
-- **The bandit on the wood camp road kills the woodcutters:** when the 5 h change is walked (no time skip), the `bandit` at (−103, 29) attacks `CampWorker_Timber2` and
-  `_Timber3` on their way and they die. Older than the cast, hidden by time skips. Move his round off the road, or make bandits leave workers alone.
+- ~~**The bandit on the wood camp road kills the woodcutters**~~ — done 2026-12-23: his round is a loop north of the road (−108..−124, 46..62). The
+  5 h walk replayed without a skip: all three arrive unhurt, never closer than 28 m to him.
+- ~~**Steps of 0.5 m** (stilt hut, twin hut, sick house), **grass through floors, the same straw mat in every hut, dark sleeping shed and warehouse
+  cellar**~~ — done 2026-12-23.
+- **The gang house is still the heaviest view** (24.4 ms at noon after its buried lanterns, 26.5 with them): NPCs in view about 3 ms, terrain foliage
+  3 ms, point-light shadows 2 ms, sun shadow 1.5 ms. The furnishing costs nothing there; what is left needs a visual choice.
+- **The Short Measure's hatch ladder has no NavMesh at its foot** (`Ladder_Hatch (climb)`, cellar side): NPCs can't climb it, and every load
+  warns. Older than the furnishing pass's last part.
 - **The garrison's Watchman sees nobody on the ground:** the tower's deck and breastwork hide everything within his 8 m sight range. Kept, as it leaves
   the night way into the garrison open; a longer sight range for a man on a tower would make him a real danger.

@@ -39,7 +39,7 @@
   "DryingShed_Props": 1464,
   "DryingShed_Roof": 2894,
   "SickHouse_Walls": 2064,
-  "SickHouse_Frame": 1160,
+  "SickHouse_Frame": 1172,
   "SickHouse_Stone": 2542,
   "SickHouse_Furniture": 744,
   "SickHouse_Iron": 276,
@@ -76,7 +76,7 @@
   "BankRocks_Chips": 216,
   "WashTub_Furniture": 220
  },
- "total": 46712,
+ "total": 46724,
  "pieces": [
   {
    "name": "SawStage",
@@ -3733,12 +3733,12 @@
     {
      "name": "PorchStep",
      "centre": [
-      0.45,
+      1.7,
       -0.585,
       4.99
      ],
      "size": [
-      2.0,
+      4.5,
       0.63,
       0.42
      ],

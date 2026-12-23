@@ -461,7 +461,7 @@ def Bed_SickCot(m):
     for k, (x0, x1, y) in enumerate(((0, 0.33, 0.020), (0.33, 0.004, 0.044), (0.006, 0.325, 0.068))):
         for i in range(5): t = i / 4; e = math.sin(math.pi * t) ** 0.4; g.append([(-hx + 0.11 + x0 + (x1 - x0) * t, lie + y - 0.006 * (1 - e) + 0.004 * wave(z * 9, k + t * 3, 1.0) + 0.004, z + 0.01 * k) for z in (-0.30, -0.18, -0.06, 0.06, 0.18, 0.30)])
     b.sheet(g, "WoolGrey", 0.016, back=True)
-    m.note(lie_height=[lie], bed_trigger={"centre": [0, 0.32, 0], "size": [1.98, 0.64, 0.82]}, sleep_anchor=[0.2, round(lie - 0.94, 2), 0.0], use="sick ward, treatment room"); m.col("Cot", (-hx, 0, -hz), (hx, lie, hz))
+    m.note(lie_height=[lie], bed_trigger={"centre": [0, 0.32, 0], "size": [1.98, 0.64, 0.82]}, sleep_anchor=[0.13, round(lie - 0.94, 2), 0.0], use="sick ward, treatment room"); m.col("Cot", (-hx, 0, -hz), (hx, lie, hz))
 
 
 # ======================================================================================= room things

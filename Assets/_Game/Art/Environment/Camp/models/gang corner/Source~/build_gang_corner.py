@@ -884,15 +884,23 @@ class Corner(Court):
             self.collider("PorchPost_%d" % i, (x - 0.07, deck_y, front + 0.03), (x + 0.07, roof_y, front + 0.17), block=0.05)
         rise, going = 0.2, 0.28
         for i, (a, b) in enumerate(TWIN_DOORS):
+            west = x0 if i == 0 else a - 0.1   # the west flight runs to the porch's end: the ground lies 0.65 m under the deck there
             for k in (1, 2):
                 y = deck_y - rise * k
                 zf = front - going * k
-                deck.box((a - 0.1, min(self.g.low(a, b, zf, zf + going) - 0.2, y - 0.2), zf), (b + 0.1, y, zf + going + 0.02), 0, FRAME)
-            self.ramp("Steps_%d" % i, (front, deck_y), (front - going * 3, deck_y - rise * 3), a - 0.1, b + 0.1, axis=2)
+                deck.box((west, min(self.g.low(a, b, zf, zf + going) - 0.2, y - 0.2), zf), (b + 0.1, y, zf + going + 0.02), 0, FRAME)
+            self.ramp("Steps_%d" % i, (front, deck_y), (front - going * 3, deck_y - rise * 3), west, b + 0.1, axis=2)
             # the heavier door, standing open against the wall beside its doorway
             self.open_leaf((b + 0.04, fl + 0.02, z0 - 0.03), (1.0, 0.0, 0.0), (0.0, 0.0, -1.0), 0.98, 2.05, "DoorLeaf_%d" % i)
         f = self.parts["Furniture"]
         self.bench(f, "PorchBench", mx - 0.75, mx + 0.75, z0 - 0.45, z0 - 0.12, deck_y)
+        # a pole rail across the porch's west end: the ground lies 0.67 m under it, and the steps are at the doors.
+        # The stream is put back after it, so the pieces drawn later keep their boards.
+        kept = self.rng.getstate()
+        for y, r in ((0.92, 0.04), (0.48, 0.032)):
+            deck.log((x0 + 0.1, deck_y + y, front + 0.06), (x0 + 0.1, deck_y + y + 0.01, z0 - 0.02), r, FRAME, sides=6, rings=3, wobble=0.006)
+        self.collider("PorchRail_W", (x0 + 0.05, deck_y - 0.05, front + 0.1), (x0 + 0.15, deck_y + 0.96, z0), block=0.1)
+        self.rng.setstate(kept)
         self.end_piece()
 
     # -- the market front --------------------------------------------------------------------------

@@ -380,6 +380,9 @@ bed: `Area1WildsRules.StreamPaint`, far outside the camp ground window); the pai
 - **Grass** belongs to the painter: it refuses when the terrain's first three detail prototypes aren't its own or the
   detail resolution differs, and writes only the zones' window. The forest regions' undergrowth follows as prototypes 3-8
   (Wilds → Forest regions): kept, never written here.
+- **Floors:** the `floors` list of `camp-ground.json` keeps grass off the floors of huts, hovels, canvas bays and sleeping sheds. A row is a name prefix and
+  half sizes, so a floor follows its moved object; cells within `CampGroundRules.FLOOR_SPILL` (0.7 m) are cleared too, as a clump stands anywhere
+  in its cell and is up to 1.3 m wide. Grass only, the paint is untouched: no scatter or decal run needed after it.
 - **Hand edits:** paint or grass changed by hand in the zones is kept only once captured
   (`Capture Area 1 Camp Ground Hand Edits` → `camp-ground-edits.bin`; a stored cell wins over the rules). The file also
   holds the window's **base** (the paint before the pass: zone edges blend over it, and cells that leave the window when
@@ -533,6 +536,9 @@ URP cut every shadow in the frame to a quarter ("Reduced additional punctual lig
 atlas holds 64 maps at 512 px, about 10 shadowed point lights in view. URP's `additionalLightsShadowResolutionTier`
 setter throws outside Play mode: the helper writes the serialized field. A new builder light with shadows calls it
 too.
+
+A lantern that always burns in a room under the ground also goes through `SiteLights.Bury` (`BuriedLight`, out while the camera is above its
+rooms): its shadows draw every building over it. Five of them cost the gang house 2 ms and 2,000 shadow casters at noon.
 
 ### Fires and smoke
 

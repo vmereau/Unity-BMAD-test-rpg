@@ -79,8 +79,12 @@ namespace Game.Editor.World
         private static readonly Color LanternGlow = new Color(2.4f, 1.2f, 0.45f, 1f);
         private const float LANTERN_INTENSITY = 5f;
         private const float LANTERN_RANGE = 7f;
-        // The cellar has no window: its inside lantern burns at all hours, low.
+        // The cellar has no window: its inside lanterns burn at all hours. The room's two are brighter than the side room's: it is
+        // four times larger, and at 2.4 its floor and stores were black (its look darkens by a stop).
         private const float ALWAYS_INTENSITY = 2.4f;
+        private const float CELLAR_INTENSITY = 6f;
+        private const string SIDE_LANTERN = "CellarLantern_Side";
+        private const float SIDE_EYE_TOP = -1.45f;   // prefab y: no eye in the shut side room is higher (its ceiling is at -1.7)
         private const float ALWAYS_RANGE = 9f;
         private const int NOT_WALKABLE = 1;
 
@@ -885,11 +889,13 @@ namespace Game.Editor.World
                 var burning = steady.AddComponent<Light>();
                 burning.type = LightType.Point;
                 burning.color = LanternColor;
-                burning.intensity = ALWAYS_INTENSITY;
+                bool side = lantern.name == SIDE_LANTERN;
+                burning.intensity = side ? ALWAYS_INTENSITY : CELLAR_INTENSITY;
                 burning.range = ALWAYS_RANGE;
                 // With shadows: a light that is on by day would otherwise show through the walls, on the dock and in the hall.
                 burning.shadows = LightShadows.Soft;
                 SiteLights.UseSiteShadowTier(burning);
+                if (side) SiteLights.Bury(burning, root.InverseTransformPoint(steady.transform.position).y, SIDE_EYE_TOP);
                 return;
             }
 

@@ -77,6 +77,7 @@ namespace Game.Editor.World
         private static readonly Color FireColor = new Color(1f, 0.6f, 0.32f);
         private const float LANTERN_INTENSITY = 5f, LANTERN_RANGE = 7f;
         private const float ALWAYS_INTENSITY = 2.2f, ALWAYS_RANGE = 7f;   // the basement's and the tunnel's lanterns: low, always on
+        private const float BURIED_EYE_TOP = 0.6f;   // prefab y: no eye in the basement or the tunnel is higher, none in the house or on the ground lower
         private const float HEARTH_INTENSITY = 6f, HEARTH_RANGE = 7f;
 
         /// <summary>What the parts file says about where the house stands and what stands round it.</summary>
@@ -528,6 +529,7 @@ namespace Game.Editor.World
                 Light steady = NightLight(lantern.transform, Vector(point["out"]) * 0.25f + new Vector3(0f, -0.05f, 0f),
                     LanternColor, ALWAYS_INTENSITY, ALWAYS_RANGE, LightShadows.Soft);
                 steady.enabled = true;
+                SiteLights.Bury(steady, root.InverseTransformPoint(steady.transform.position).y, BURIED_EYE_TOP);
                 return;
             }
 

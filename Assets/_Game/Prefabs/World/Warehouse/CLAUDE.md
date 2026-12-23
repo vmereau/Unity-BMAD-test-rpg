@@ -103,7 +103,7 @@ x −1.2..4.9, z −1.9..7.0, floor at world y 0.1 (local −4.55), about 4.3 m 
 - **Lanterns:** `CellarLantern_Door` outside (a night light like the cart doors') and, inside, `CellarLantern_Inside` on
   the landing's middle pillar and `CellarLantern_Back` on the beam's west post, marked `always` in the parts file:
   low lights that are simply on, with no clock. They cast soft shadows: unshadowed, a light that is on by day shows
-  through the front wall on the dock.
+  through the front wall on the dock. `CELLAR_INTENSITY` 6: at 2.4 the floor and the stores were black.
 - **Stores:** `CellarGoods` (Sites, the table in `Area1CampInterior`): kit casks, crates and sacks, placed in the
   root's frame. They keep the walk from the door round the pillars to the back clear.
 - **`RA_WarehouseCellar`** is the warehouse guard's at all hours. It lies inside `RA_Docks` (Company, 21–06) too.
@@ -137,7 +137,8 @@ Everything added on the river side after the cellar, in the same script and pref
 - **Side room:** inside local x 6.25..8.2, z 0.95..4.4, ceiling at −1.7, floor the cellar's (walk boxes
   `CellarSide`, `CellarPassage`). Its hole rectangle is `cellar.sideHole` (cells x 533..535, z 566..569); the hall's
   east gable posts hang over it inside the wall between the two rooms (x 5.6..6.25). `Skirt_East`, `Wall_East` (the
-  cellar's) and `UnderFloor_East` are each split round the passage. `CellarLantern_Side` is always on, with shadows.
+  cellar's) and `UnderFloor_East` are each split round the passage. `CellarLantern_Side` is always on, with shadows, and buried
+  (`BuriedLight`: out while the camera is above the room).
 - **Tunnel opening** (`spec-area-1-gang-river-house`): the side room's south wall is pierced at local
   x 6.7..7.9, 2 m high (`SIDE_TUNNEL`; `cellar.tunnel` in the parts file), with timber jambs and a lintel. That
   wall is drawn into its own part, `CellarTunnel`, on a third random stream (`rng3`); the wall it replaces is

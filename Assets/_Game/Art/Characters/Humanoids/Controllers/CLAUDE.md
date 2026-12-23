@@ -123,10 +123,12 @@ waterline. Negative raises the body. Re-measure the shoulders if the clip change
 ### Sleeping state (Base Layer, NPCs only — spec-npc-routine-sleep)
 
 AnyState → `Sleeping` (`IsSleeping`, 0.4 s, no self-transition), listed right after `Swim Locomotion` (Death / knockdown /
-stagger win); exit → `LockOn Locomotion` (`IsSleeping` false, 0.4 s — no get-up clip). Tag `FullBody`. Clip `sleeping.fbx`
-(Mixamo): looping, root rotation / Y / XZ baked, **based on original**. The source lies on a raised surface: the hips sit
-~1.1 m above the root, so the bed's `NpcSleepAnchor` sits ~1 m **below** the mattress (Hobb's: local y −0.48) instead of
-a clip height offset. The body's head points along the root's −Z.
+stagger win); exit → `LockOn Locomotion` (`IsSleeping` false, 0.4 s — no get-up clip). Tag `FullBody`. Clip `Sleeping Level.anim`,
+baked from `sleeping.fbx` (Mixamo) by `Tools/Characters/Build Sleep Clip` (`SleepClipBuilder`): the source lies head down on a
+slope (heels 20 cm over the mattress), the bake turns the body 9° about its lying line. Looping, root rotation / Y / XZ baked,
+**based on original**. The body lies 0.94 m above the root, so the bed's `NpcSleepAnchor` sits that much **below** the mattress
+top (Hobb's: local y −0.48, a floor bed −0.82) and stays upright: never tilt an anchor. The body's head points along the root's −Z.
+To check a sleeper, measure bones or the baked mesh with `Animator.cullingMode` on AlwaysAnimate: a culled one reads as a T-pose.
 
 ### Activity states (Base Layer — player seats and NPC routines, spec-npc-activities-seats)
 

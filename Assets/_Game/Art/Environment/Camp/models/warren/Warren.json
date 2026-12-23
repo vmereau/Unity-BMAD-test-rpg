@@ -39,7 +39,7 @@
   "StiltHut_Deck": 648,
   "StiltHut_Walls": 1992,
   "StiltHut_Roof": 1252,
-  "StiltHut_Rail": 702,
+  "StiltHut_Rail": 786,
   "StiltHut_Stair": 132,
   "StiltHut_Furniture": 252,
   "StiltHut_Marks": 4,
@@ -63,7 +63,7 @@
   "LatrineCorner_Yard": 158,
   "LatrineCorner_Walls": 1132
  },
- "total": 43604,
+ "total": 43688,
  "pieces": [
   {
    "name": "BankRow",
@@ -4128,6 +4128,24 @@
      ],
      "size": [
       1.24,
+      1.1,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Rail_Landing_S",
+     "centre": [
+      -2.02,
+      3.05,
+      -3.04
+     ],
+     "size": [
+      1.14,
       1.1,
       0.1
      ],

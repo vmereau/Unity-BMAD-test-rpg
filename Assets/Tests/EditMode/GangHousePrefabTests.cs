@@ -335,6 +335,7 @@ namespace Tests.EditMode
             Assert.IsNotNull(light, name);
             Assert.IsTrue(light.enabled, name);
             Assert.AreNotEqual(LightShadows.None, light.shadows, $"{name} would show through the ground");
+            Assert.IsNotNull(light.GetComponent<BuriedLight>(), $"{name}: its shadows would draw the camp above it at all times");
         }
 
         [Test]

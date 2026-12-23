@@ -112,5 +112,7 @@ children (spec-camp-worker-roster) that a rerun discards: re-add them (`Scenes/S
 
 Furniture, small goods and chests are hand-owned objects under `Camp/WorkerHuts/Interior` and `Camp/WorkerHuts/Chests`, put there by
 `Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
-24 huts of the tent camp, 176 goods and five boxes, from `dress_huts.py` (one entry a hut, found by its rooted path). Terrain grass pokes
-through the floor of `worker-hut-02`, `-02 (2)`, `-02 (8)` and `-04`: it belongs to the camp ground painter.
+24 huts of the tent camp, 168 goods and five boxes, from `dress_huts.py` (one entry a hut, found by its rooted path). `LITTER` says what lies on
+each hut's floor (straw in its own place and size, wood chips by a carver's stool, or nothing): never the same straw everywhere. The furnish
+command only adds: after a change of `LITTER`, delete the huts' old `Clutter_*` goods first. Grass is kept off the floors by the `floors` list of
+`camp-ground.json`.

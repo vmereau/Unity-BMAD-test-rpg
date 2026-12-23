@@ -468,7 +468,7 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   clamp → (−120, −180) → glade → (40, −190) → (62, −146), the meadow. Massing under `Area1_Blockout/BlackFirs`: charcoal
   clamp (−135, −85, y 17; smoke to 40 m, seen from the whole wood road; red glow at night), its hut and billets, dark glade
   (−20, −222, tree-free 14 m), signs along the path. Keep clear: the three smoke lanes south of the wood road
-  (x −154..−120), the bandits' round (−110, 28), 14 m. The firs high on the southern wall are reached only by jumping up rock.
+  (x −154..−120), the bandits' camp (−110, 28), 14 m. The firs high on the southern wall are reached only by jumping up rock.
 - **Old Beeches, the north bank and the NW plateau** (terrain run and Sites, spec-area-1-design-old-beeches; look:
   `Art/Environment/Wilds/OLD_BEECHES_CONCEPTS.md`). Tall bare beech over a leaf floor, fir from y 25 up. High loop (1.8 m, 764 m, no
   jump, 191 s): hunting camp → split beech (−120, 262) → watchtower (−334, 218, y 40.5) → river scarp → hunter's fire → wilderness
@@ -490,7 +490,8 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   ledge drop and the jump to the stub are the only one-way steps (the room is left by its floor breach); knoll 2 ends about a metre east of the farm's edge (x 44).
 - `RuinsRing`'s north wall runs along z ≈ −118.6, so test the ring from outside it.
 - The `Bandit` root's `waypoint 1`–`5` children are the child `bandit`'s route: one all-day Patrol block in its
-  scene-added `NpcRoutine._blocks` (`waypoints`); the nearest is about 13 m from the wood road, and it detects at 8 m.
+  scene-added `NpcRoutine._blocks` (`waypoints`): a loop north of the wood road, (−108.6, 59.4) → (−118.4, 62.1) → (−123.8, 53.7) → (−117.7, 45.8) →
+  (−111.1, 51.1). It detects at 8 m and must stay clear of the woodcutters' 5 h and 18 h walk (19 m or more): on the road it killed them.
 - Walk times between all sites are in `spec-area-1-blockout-remote-sites.md`, with the changes from the inner palisade
   in `spec-area-1-blockout-camp-interior.md`.
 
@@ -804,7 +805,7 @@ Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_Compan
   `Hovel_2` / `Hovel_3` (Quarry1 / 2), Stoneworks `Hut_0` / `Hut_1` (Quarry4 / 5), Warren `BankRow` two beds (Timber3 / 4)
   and `StiltHut` (Timber5), the east court shed's middle / east (crowd workers Quarry / Timber), the home yard's
   `TarpBayEast` bed (crowd worker Field). Each got hand children `NpcApproach` (local (−0.95, 0.03, 0), yaw 90) and
-  `NpcSleepAnchor` ((0.2, −0.78, 0), yaw 270) wired into `Bed`: **a place-command or Dress Home Yard rerun rebuilds the
+  `NpcSleepAnchor` ((0.2, −0.82, 0), yaw 270) wired into `Bed`: **a place-command or Dress Home Yard rerun rebuilds the
   goods and drops them** — re-add them, or the NPC stands by the bed all night (`NpcRoutine` warns, `NpcBedDataTests`
   fails). Only the Stoneworks pair is put back by its builder (`StoneworksBuilder.SettleMasons`, in the Sites run).
 - **Camp cast** (spec-camp-polish-and-life; `Data/NPCs/CLAUDE.md` → Camp cast): six more workers (`Quarry6`, `Quarry7`, `Field6`,

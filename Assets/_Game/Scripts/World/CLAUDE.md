@@ -42,6 +42,7 @@
 | `ContainerOpenFact` | Sets a WorldFact the first time the player opens its container → `FACT_OBJECTS.md` |
 | `ContainerPutFact` | Sets a WorldFact once the player has put the listed goods into its container (optional required fact) → `FACT_OBJECTS.md` |
 | `ClockNightLight` | Fades a light + glow quads by night level from `GameClock.Active` → `FACT_OBJECTS.md` |
+| `BuriedLight` | An always-on lamp under the ground, out while the camera is above its rooms → `FACT_OBJECTS.md` |
 | `InteriorDaylight` | Day spots and look volume of a furnished building, by hour and camera distance → `FACT_OBJECTS.md` |
 | `PersistentID` | Marks an entity as permanently tracked by `WorldStateManager` → Persistence below |
 | `SaveableObject` | Save participant (`ISaveable`) for world objects → Persistence below |

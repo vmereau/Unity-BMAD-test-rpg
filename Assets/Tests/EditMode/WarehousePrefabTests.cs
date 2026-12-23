@@ -587,6 +587,7 @@ namespace Tests.EditMode
             Assert.IsNull(lantern.GetComponent<ClockNightLight>(), "the room has no window");
             Assert.IsTrue(lantern.GetComponentInChildren<Light>(true).enabled);
             Assert.AreNotEqual(LightShadows.None, lantern.GetComponentInChildren<Light>(true).shadows, "unshadowed, it lights the tally room through its floor");
+            Assert.IsNotNull(lantern.GetComponentInChildren<BuriedLight>(true), "a shut room: out while the camera is above it");
         }
 
         private const string GOOD_TALLY = "\"tally\": {\"door\": {\"position\": [0, 0, 0], \"yaw\": 0, \"scaleY\": 1, \"openAngle\": 90}, \"restricted\": {\"centre\": [0, 0, 0], \"size\": [1, 1, 1]}}";

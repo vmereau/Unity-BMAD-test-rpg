@@ -161,7 +161,7 @@ namespace Tests.EditMode
         public void Lights_AreNightLights_OffByDay()
         {
             var lights = _instance.GetComponentsInChildren<Light>(true);
-            Assert.AreEqual(2, lights.Length, "the fire and the lantern, nothing else");
+            Assert.AreEqual(3, lights.Length, "the fire, the pole's lantern and the sleeping shed's, nothing else");
             foreach (Light light in lights)
             {
                 Assert.IsFalse(light.enabled, $"{light.transform.parent.name}: off until dusk");

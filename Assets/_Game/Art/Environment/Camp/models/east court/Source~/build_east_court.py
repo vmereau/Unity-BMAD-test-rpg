@@ -512,6 +512,16 @@ class Court:
                       (math.degrees(math.atan(tan)), 0.0, 0.0))
         for x in (-1.75, 0.0, 1.75):   # three beds on the ground: the game's floor bed (pillow at its +X), heads to the palisade
             self.put(FLOOR_BED, (x + rng.uniform(-0.05, 0.05), 0.0, -0.1), round(90.0 + rng.uniform(-6.0, 6.0), 1))
+        # a kit lantern on a rope from the fourth rafter, over the beds' feet: the shed was black at night.
+        # The stream is put back after it, so the pieces drawn later keep their boards.
+        kept = rng.getstate()
+        lz = 0.35
+        ly = y0 - 0.04 + d[1] / d[2] * (lz - z0) - 0.03
+        lx = -hx + 0.1 + 3 * (2.0 * hx - 0.2) / 5
+        for k in range(2):
+            s.box((lx - 0.05, ly - 0.02, lz - 0.02 + k * 0.03), (lx + 0.05, ly + 0.08, lz + k * 0.03), 0, ROPE)
+        self._piece["lanterns"].append({"name": "ShedLantern", "position": [round(lx, 3), round(ly - 0.03, 3), lz], "out": [0.0, 0.0, 1.0]})
+        rng.setstate(kept)
         self.end_piece()
 
     # -- the yard ----------------------------------------------------------------------------------

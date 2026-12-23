@@ -79,6 +79,8 @@ rebake, save, then the ground (capture its hand edits, paint, scatter, save, dec
 
 - **Walk rules found by the bake** (all in the script now): masonry is not Not Walkable (a sill under a doorway cut
   the floor above it); porch roofs stand 2.95 m over their decks.
+- **The twin hut's porch:** the lowest step runs to the porch's west end and `PorchRail_W` closes that end, so NPC paths climb where the player can.
+  Two `trodden` spots of `camp-ground.json` keep the grass off it.
 - **The chimney stands 2.2 m over the roof.** At 0.85 m it was a step up, at 1.6 m a jump plus the controller's step
   offset still got onto it, and from its top a running jump clears the palisade
   (`TheChimney_IsNoStepUpFromTheRoof`).

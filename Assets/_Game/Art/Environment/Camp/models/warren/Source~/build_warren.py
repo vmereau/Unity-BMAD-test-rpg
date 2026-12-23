@@ -465,6 +465,11 @@ class Warren(Shelves):
         self.rail("Rail_Platform_W", (px0 + 0.06, pz0 + 0.06), (px0 + 0.06, pz1 - 0.06), DECK + 0.95, DECK - 0.1)
         self.rail("Rail_Platform_N", (px0 + 0.06, pz1 - 0.06), (px1 - 0.1, pz1 - 0.06), DECK + 0.95, DECK - 0.1)
         self.rail("Rail_Platform_S", (px0 + 0.06, pz0 + 0.06), (px1 - 0.1, pz0 + 0.06), DECK + 0.95, DECK - 0.1)
+        # the landing's south edge, over the stair: without it a walker leaves the flight sideways, 0.5 m up onto the landing.
+        # The stream is put back after it, so the pieces drawn later keep their boards.
+        kept = self.rng.getstate()
+        self.rail("Rail_Landing_S", (lx0 + 0.06, -hr + 0.06), (-hc - 0.1, -hr + 0.06), DECK + 0.95, DECK - 0.1)
+        self.rng.setstate(kept)
         # the plank stair, east from the platform along the hut's south end, down to the lane
         sz, sw, run = STILT_STAIR
         self.flight("Stair_Walk", (px1, DECK, sz), (px1 + run, 0.0, sz), sw, 10)

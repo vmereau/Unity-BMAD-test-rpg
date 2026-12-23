@@ -4,6 +4,7 @@ using System.Linq;
 using Game.AI;
 using Game.Core;
 using Game.Economy;
+using Game.Editor.World;
 using Game.Inventory;
 using Game.NPC;
 using Game.World;
@@ -35,13 +36,12 @@ namespace Game.Editor.NPCs
         private const float SNAP = 1f, REACH = 0.4f;
 
         // Where an NPC stands to lie down on a floor bed (its side as the other floor beds have it, then the far side, the foot, the
-        // head), and where his root lies: StoneworksBuilder.SettleMasons uses the first of them.
+        // head): StoneworksBuilder.SettleMasons uses the first of them.
         private static readonly (Vector3 at, float yaw)[] BedSides =
         {
             (new Vector3(-0.95f, 0.03f, 0f), 90f), (new Vector3(0.95f, 0.03f, 0f), 270f),
             (new Vector3(0f, 0.03f, -1.35f), 0f), (new Vector3(0f, 0.03f, 1.35f), 180f),
         };
-        private static readonly Vector3 SleepAt = new Vector3(0.2f, -0.78f, 0f);
 
         [MenuItem("Tools/NPCs/3. Settle Camp Cast")]
         private static void Menu() => GameLog.Info(TAG, Settle());
@@ -295,7 +295,7 @@ namespace Game.Editor.NPCs
                 }
                 var so = new SerializedObject(bed);
                 CampCastAssets.Fill(so, "_npcApproach", Child(bed.transform, "NpcApproach", at, yaw));
-                CampCastAssets.Fill(so, "_npcSleepAnchor", Child(bed.transform, "NpcSleepAnchor", SleepAt, 270f));
+                CampCastAssets.Fill(so, "_npcSleepAnchor", Child(bed.transform, "NpcSleepAnchor", StoneworksBuilder.FloorSleepAt, 270f));
                 so.ApplyModifiedProperties();
                 report.Add($"bed {key}: the points of a sleeper");
             }

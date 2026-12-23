@@ -70,6 +70,7 @@ ROOM_DOOR = (-0.3, 0.8)               # z, z in the partition
 BACK_DOOR = (-2.4, -1.3)              # z, z in the west wall
 PORCH = (4.8, 4.7)                    # deck edge, post line
 PORCH_POSTS = (-3.85, -1.2, 1.4, 3.85)
+STEP_EAST = 3.95                      # the porch step runs on to the east end: the ground falls 0.54 m below the deck there
 
 DEAD = (-47.5, -21.5)
 DEAD_HALF = (1.6, 2.3)
@@ -755,10 +756,10 @@ class TimberYard(SiteDressing, Garrison):
         step = -0.27
         deck = self.m("Steps")
         for q0, q1 in ((ze + 0.02, ze + 0.2), (ze + 0.205, ze + 0.4)):
-            deck.box((-0.55, step - 0.07, q0), (1.45, step, q1), 0, WOOD)
-        for x in (-0.4, 1.3):
-            frame.box((x - 0.07, min(g0, g1) - 0.3, ze + 0.05), (x + 0.07, step - 0.07, ze + 0.36), 2, FRAME)
-        self.solid("PorchStep", (-0.55, foot, ze - 0.02), (1.45, step, ze + 0.4))
+            deck.box((-0.55, step - 0.07, q0), (STEP_EAST, step, q1), 0, WOOD)
+        for x in (-0.4, 1.3, STEP_EAST - 0.15):
+            frame.box((x - 0.07, min(g0, g1, self.gl(x, ze + 0.25)) - 0.3, ze + 0.05), (x + 0.07, step - 0.07, ze + 0.36), 2, FRAME)
+        self.solid("PorchStep", (-0.55, foot, ze - 0.02), (STEP_EAST, step, ze + 0.4))
         r0, r1 = -hx - 0.35, hx + 0.35
         runs = [r0 + 0.35 + i * (r1 - r0 - 0.7) / 8.0 for i in range(9)]
         self.slope("x", 2.95, 2.745, 0.2, 1, r0, r1, 2.2, rafters=runs)

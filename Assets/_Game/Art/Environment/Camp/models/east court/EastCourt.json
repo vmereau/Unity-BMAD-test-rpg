@@ -26,7 +26,7 @@
   "LongHut_Furniture": 440,
   "LongHut_Straw": 156,
   "LongHut_Marks": 6,
-  "SleepingShed_Yard": 876,
+  "SleepingShed_Yard": 900,
   "SleepingShed_Roof": 700,
   "Fire_Yard": 316,
   "Seat_A_Yard": 68,
@@ -49,7 +49,7 @@
   "Hut15_Canvas_Yard": 24,
   "Hut14_Bark_Bark": 804
  },
- "total": 20384,
+ "total": 20408,
  "pieces": [
   {
    "name": "Bunkhouse",
@@ -2155,7 +2155,21 @@
      ]
     }
    ],
-   "lanterns": [],
+   "lanterns": [
+    {
+     "name": "ShedLantern",
+     "position": [
+      0.53,
+      2.336,
+      0.35
+     ],
+     "out": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
    "lights": [],
    "goods": [
     {

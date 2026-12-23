@@ -22,29 +22,42 @@ DOOR = 0.52                        # the middle of the doorway in the front wall
 WALL = 1.27                        # the boards' inner face
 
 
-def straw(x, z, yaw):
-    return ("Clutter_Straw", x, 0.0, z, yaw, 0.5)
+def straw(x, z, yaw, scale=0.5):
+    return ("Clutter_Straw", x, 0.0, z, yaw, scale)
+
+
+def chips(x, z, yaw, scale=0.55):
+    return ("Clutter_Chips", x, 0.0, z, yaw, scale)
+
+
+# What lies on a hut's floor, by hut: straw in every one read as the same mat bought twenty times. A store and a tidy man's hut
+# keep it, a carver has his chips by the stool, the others have bare earth (a hut that is not named here).
+LITTER = {
+    "worker-hut-02": straw(0.12, 0.3, 8, 0.3), "worker-hut-02 (2)": straw(0.2, -0.1, 10), "worker-hut-02 (3)": chips(-0.25, 0.6, 20),
+    "worker-hut-02 (7)": straw(0.62, -0.35, 95, 0.27), "worker-hut-02 (10)": chips(-0.2, 0.55, 130, 0.5), "worker-hut-02 (13)": straw(0.45, 0.78, 84, 0.33),
+    "worker-hut-04": straw(-0.35, 0.35, 78, 0.4), "worker-hut-05": straw(0.2, 0.3, 120), "worker-hut-13": chips(-0.3, 0.5, 260),
+    "worker-hut-14 (2)": straw(0.1, 0.1, 200, 0.45), "worker-hut-26": straw(0.0, 0.12, 93, 0.36), "worker-hut-27": chips(-0.15, 0.65, 75, 0.5),
+}
 
 
 SETS = {
     # one man: bed, stool with a candle, his box by the back wall
     "A": (("Bed_WorkerPallet", -0.72, 0.0, -0.23, 90), ("Seat_KitStool", 0.08, 0.0, -1.03, 0), ("Candle_Dish", 0.04, SEAT, -1.01, 0), ("Meal_Mug", 0.17, SEAT, -1.08, 30),
-          ("SM_Sack_01", 1.02, 0.0, 0.42, 40), straw(0.35, -0.2, 40)),
+          ("SM_Sack_01", 1.02, 0.0, 0.42, 40)),
     # bed across the back, basket and bucket
     "B": (("Bed_WorkerPallet", -0.23, 0.0, -0.72, 180), ("Seat_KitStool", 1.05, 0.0, -0.98, 0), ("Meal_Bowl", 1.05, SEAT, -0.98, 0),
-          ("SM_WickedBasket_01a", -0.96, 0.0, 0.95, 20), ("Bucket_01", 1.04, 0.0, -0.3, 0), straw(0.1, 0.1, 200)),
+          ("SM_WickedBasket_01a", -0.96, 0.0, 0.95, 20), ("Bucket_01", 1.04, 0.0, -0.3, 0)),
     # bed by the wall, washing things, a work basket
     "C": (("Bed_WorkerPallet", -0.72, 0.0, -0.23, 270), ("WashStand", 0.72, 0.0, -1.03, 0), ("Seat_KitStool", 0.05, 0.0, -1.05, 0), ("Candle_Dish", 0.05, SEAT, -1.05, 0),
-          ("SM_WickedBasket_01a", 1.0, 0.0, -0.35, 0), straw(0.2, 0.3, 120)),
+          ("SM_WickedBasket_01a", 1.0, 0.0, -0.35, 0)),
     # a store hut: nobody sleeps here
     "D": (("SM_Crate_B_01", -0.92, 0.0, -0.92, 4), ("SM_Crate_B_01", -0.9, 0.6, -0.94, -8), ("SM_Crate_B_01", -0.2, 0.0, -0.95, -3), ("SM_Sack_02", 0.5, 0.02, -0.98, 15),
-          ("SM_Sack_01", 0.98, 0.0, -0.9, 60), ("SM_Sack_01", -1.0, 0.0, -0.2, 100), ("SM_WickedBasket_01a", -0.98, 0.0, 0.42, 0), straw(0.2, -0.1, 10)),
+          ("SM_Sack_01", 0.98, 0.0, -0.9, 60), ("SM_Sack_01", -1.0, 0.0, -0.2, 100), ("SM_WickedBasket_01a", -0.98, 0.0, 0.42, 0)),
     # a man who carves: bed across the back, his box, a stool in the light of the door
     "E": (("Bed_WorkerPallet", -0.23, 0.0, -0.72, 180), ("Seat_KitStool", -0.35, 0.0, 0.55, 0), ("Candle_Dish", 1.05, 0.0, -0.98, 0), ("Meal_Jug", 0.98, 0.0, -0.72, 60),
-          ("SM_Sack_01", -1.0, 0.0, 0.98, 10), straw(-0.2, 0.2, 300)),
+          ("SM_Sack_01", -1.0, 0.0, 0.98, 10)),
     # the same without what the palisade's rocks would cut
-    "E-": (("Bed_WorkerPallet", -0.23, 0.0, -0.72, 180), ("Seat_KitStool", -0.35, 0.0, 0.55, 0), ("SM_Sack_01", -1.0, 0.0, 0.98, 10), ("SM_WickedBasket_01a", -1.0, 0.0, 0.1, 0),
-           straw(-0.2, 0.2, 300)),
+    "E-": (("Bed_WorkerPallet", -0.23, 0.0, -0.72, 180), ("Seat_KitStool", -0.35, 0.0, 0.55, 0), ("SM_Sack_01", -1.0, 0.0, 0.98, 10), ("SM_WickedBasket_01a", -1.0, 0.0, 0.1, 0)),
     # the bed and its loose things already stand in the scene
     "N": (("SM_WickedBasket_01a", -0.98, 0.0, 0.96, 30),),
     # behind the market hut's TradingCounter (kept, in the front left quarter): stores along the back
@@ -78,8 +91,8 @@ def good(kit, x, y, z, yaw, scale=1.0, tilt=(0.0, 0.0), ground=True, mirrored=Fa
     if mirrored:
         x, yaw, tilt = -x, -yaw, (tilt[0], -tilt[1])
     entry = {"kit": kit, "position": [round(x, 4), y, z], "euler": [tilt[0], yaw % 360, tilt[1]], "scale": scale, "solid": kit in SOLID, "by": "pivot"}
-    if kit == "Clutter_Straw":
-        entry["prefab"] = "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab"
+    if kit.startswith("Clutter_"):
+        entry["prefab"] = "Assets/_Game/Art/Environment/Camp/Clutter/%s.prefab" % kit
     if kit in PACK:
         folder, size = PACK[kit]
         entry.update({"prefab": folder + kit + ".prefab", "by": "base", "scale": size})
@@ -106,7 +119,7 @@ def main():
     pieces, containers, anchors = [], [], {}
     for path, mirrored, kind, hangs, box in HUTS:
         name = path.rsplit("/", 1)[1]
-        goods = [good(*g[:5], *g[5:], mirrored=mirrored) for g in SETS[kind]] + rail(kind, hangs, mirrored)
+        goods = [good(*g[:5], *g[5:], mirrored=mirrored) for g in SETS[kind] + ((LITTER[name],) if name in LITTER else ())] + rail(kind, hangs, mirrored)
         pieces.append({"name": name, "stands": path, "position": [0, 0, 0], "yaw": 0, "meshes": [], "walk": [], "colliders": [], "notWalkable": [],
                        "lanterns": [], "lights": [], "door": -DOOR if mirrored else DOOR, "goods": goods})
         anchors[name] = [-1.35, 1.35, -0.3, 2.4, -1.35, 1.35]

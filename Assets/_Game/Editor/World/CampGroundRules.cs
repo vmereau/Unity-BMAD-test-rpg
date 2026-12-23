@@ -21,6 +21,7 @@ namespace Game.Editor.World
         public const int VERSION = 1;
         public const float MIN_EDGE = 0.5f;        // a zone's blend band, metres
         public const float WALL_STRIP_FULL = 0.45f; // the wall strip is full this close to a wall
+        public const float FLOOR_SPILL = 0.7f;      // a cell this near a floor could put a clump or its blades on it (cells are 1 m)
 
         // Meadow tufts (see Tuft): noise below GAP is bare (about 23% of the ground), above FULL is a full tuft. The blended
         // Perlin noise averages a little under 0.5, so GAP / FULL sit low to keep Tuft's mean at about 1 (1.02 measured).
@@ -61,6 +62,13 @@ namespace Game.Editor.World
             public int Ground;
         }
 
+        /// <summary>The floor of a building seen from inside, found in the scene by its name's start, so it follows a moved hut.</summary>
+        public sealed class Floor
+        {
+            public string ObjectPrefix;
+            public Vector2 Half;       // half its inside, in the object's own x and z
+        }
+
         public sealed class GrassSettings
         {
             public int OutsideMax;     // instances per cell on open grass
@@ -74,6 +82,7 @@ namespace Game.Editor.World
             public Zone[] Zones;
             public Line[] Lines;
             public Spot[] Spots;
+            public Floor[] Floors;
             public float WaterlineTop;
             public GrassSettings Grass;
         }
@@ -145,6 +154,15 @@ namespace Game.Editor.World
                     spots.Add(spot);
                 }
 
+                var floors = new List<Floor>();
+                foreach (JObject f in Array(root, "floors", optional: true))
+                {
+                    var floor = new Floor { ObjectPrefix = (string)f["object"], Half = Point(f["half"]) };
+                    if (string.IsNullOrEmpty(floor.ObjectPrefix)) { problem = "a floor needs an object name"; return false; }
+                    if (floor.Half.x <= 0f || floor.Half.y <= 0f) { problem = $"floor '{floor.ObjectPrefix}' needs a size above 0"; return false; }
+                    floors.Add(floor);
+                }
+
                 JObject g = root["grass"] as JObject;
                 if (g == null) { problem = "no grass settings"; return false; }
                 var grass = new GrassSettings
@@ -172,6 +190,7 @@ namespace Game.Editor.World
                     Zones = zones.ToArray(),
                     Lines = lines.ToArray(),
                     Spots = spots.ToArray(),
+                    Floors = floors.ToArray(),
                     WaterlineTop = (float)root["waterlineTop"],
                     Grass = grass,
                 };
@@ -270,6 +289,13 @@ namespace Game.Editor.World
             Normalise(w);
             return w;
         }
+
+        /// <summary>
+        /// True when a cell's grass would show on a floor. A clump lands anywhere in its cell (1 m) and spreads past it, through
+        /// a board wall, so the cells round the floor count too. <paramref name="local"/> is the cell in the floor's own frame.
+        /// </summary>
+        public static bool ReachesFloor(Floor floor, Vector2 local) =>
+            Mathf.Abs(local.x) <= floor.Half.x + FLOOR_SPILL && Mathf.Abs(local.y) <= floor.Half.y + FLOOR_SPILL;
 
         /// <summary>
         /// Grass instances per kind at a cell. None inside or under buildings, on paths, wet ground or water; a strip along wall

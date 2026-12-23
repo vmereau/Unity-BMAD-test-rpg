@@ -1,3 +1,4 @@
+using Game.World;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -20,6 +21,18 @@ namespace Game.Editor.World
             data.FindProperty("m_AdditionalLightsShadowResolutionTier").intValue =
                 UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierMedium;
             data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>
+        /// Puts out a lamp of a closed underground room while the camera is above it (<see cref="BuriedLight"/>): its shadows
+        /// draw all the camp over it. Heights are in the prefab's frame.
+        /// </summary>
+        public static void Bury(Light light, float lightHeight, float eyeTop)
+        {
+            var so = new SerializedObject(light.gameObject.AddComponent<BuriedLight>());
+            so.FindProperty("_light").objectReferenceValue = light;
+            so.FindProperty("_reachUp").floatValue = eyeTop - lightHeight;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
     }
 }

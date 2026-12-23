@@ -22,6 +22,7 @@ session: `runpy.run_path(path, run_name="east_court_lib")`, then `ns["main"]()`.
   `SleepingShed`, `Fire`, `Seat_A/B/C`, `Stool`, `LanternPole`, `Woodpile`, `ChoppingBlock`, `Barrel_Shed`,
   `Barrel_LongHut`, `Gateway`, `Passage`, `Gap_LongTwin_W/E`, `Gap_Bunk_W/E`, `Hut15_Canvas`, `Hut14_Bark`. Each
   carries its meshes, colliders, Not Walkable volumes and lights, built by `GuardPostBuilder.BuildPiece`.
+- **Lights:** the fire, the pole's lantern and `ShedLantern` in the sleeping shed (black at night without it), all `ClockNightLight`.
 - **Nothing a player uses is modelled.** Beds and doors are the game's prefabs, placed by the place command: the
   shed's three beds are `Bed_FloorPallet` (listed as goods of `SleepingShed`, kit name `Bed_FloorPallet`), the door
   of `worker-hut-13` is `Poor small door`. Never model a door leaf or a bed that looks usable into a piece
@@ -49,7 +50,7 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
   are scene children added by hand (spec-arena-fights-4-one-fight), copied from `KetchBed`. A rerun of the place command
   that replaces the beds drops them: add them again.
 - The middle (18.92, 10.90) and east (20.63, 10.90) beds are the crowd workers `CampWorker_Quarry` / `_Timber`'s, wired
-  the same way (spec-camp-worker-roster): approach at the foot (local (−0.95, 0.03, 0)), anchor (0.2, −0.78, 0).
+  the same way (spec-camp-worker-roster): approach at the foot (local (−0.95, 0.03, 0)), anchor (0.2, −0.82, 0).
 - `Hut15_Canvas` and `Hut14_Bark` stand at their huts' world poses from the script: they don't follow a moved hut.
 - The twin hut's east room opens north, onto the lane: the long hut stands before its south wall.
 - The gateway's clear way is about 2.2 m: `Flag_3`'s pole and the log crate stand in its south part.

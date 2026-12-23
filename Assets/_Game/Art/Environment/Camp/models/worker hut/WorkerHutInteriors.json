@@ -106,16 +106,16 @@
     {
      "kit": "Clutter_Straw",
      "position": [
-      0.35,
+      0.12,
       0.0,
-      -0.2
+      0.3
      ],
      "euler": [
       0.0,
-      40,
+      8,
       0.0
      ],
-     "scale": 0.5,
+     "scale": 0.3,
      "solid": false,
      "by": "pivot",
      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
@@ -256,24 +256,6 @@
      "solid": false,
      "by": "base",
      "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
-     "ground": true
-    },
-    {
-     "kit": "Clutter_Straw",
-     "position": [
-      0.2,
-      0.0,
-      0.3
-     ],
-     "euler": [
-      0.0,
-      120,
-      0.0
-     ],
-     "scale": 0.5,
-     "solid": false,
-     "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
      "ground": true
     },
     {
@@ -611,21 +593,21 @@
      "ground": true
     },
     {
-     "kit": "Clutter_Straw",
+     "kit": "Clutter_Chips",
      "position": [
-      -0.2,
+      -0.25,
       0.0,
-      0.2
+      0.6
      ],
      "euler": [
       0.0,
-      300,
+      20,
       0.0
      ],
-     "scale": 0.5,
+     "scale": 0.55,
      "solid": false,
      "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
      "ground": true
     },
     {
@@ -820,24 +802,6 @@
      "ground": true
     },
     {
-     "kit": "Clutter_Straw",
-     "position": [
-      -0.1,
-      0.0,
-      0.1
-     ],
-     "euler": [
-      0.0,
-      160,
-      -0.0
-     ],
-     "scale": 0.5,
-     "solid": false,
-     "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
-     "ground": true
-    },
-    {
      "kit": "PegRail",
      "position": [
       1.27,
@@ -978,16 +942,16 @@
     {
      "kit": "Clutter_Straw",
      "position": [
-      0.2,
+      0.62,
       0.0,
-      0.3
+      -0.35
      ],
      "euler": [
       0.0,
-      120,
+      95,
       0.0
      ],
-     "scale": 0.5,
+     "scale": 0.27,
      "solid": false,
      "by": "pivot",
      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
@@ -1128,24 +1092,6 @@
      "solid": false,
      "by": "base",
      "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab",
-     "ground": true
-    },
-    {
-     "kit": "Clutter_Straw",
-     "position": [
-      -0.35,
-      0.0,
-      -0.2
-     ],
-     "euler": [
-      0.0,
-      320,
-      -0.0
-     ],
-     "scale": 0.5,
-     "solid": false,
-     "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
      "ground": true
     },
     {
@@ -1327,24 +1273,6 @@
      "ground": true
     },
     {
-     "kit": "Clutter_Straw",
-     "position": [
-      -0.2,
-      0.0,
-      -0.1
-     ],
-     "euler": [
-      0.0,
-      350,
-      -0.0
-     ],
-     "scale": 0.5,
-     "solid": false,
-     "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
-     "ground": true
-    },
-    {
      "kit": "PegRail",
      "position": [
       -1.27,
@@ -1450,21 +1378,21 @@
      "ground": true
     },
     {
-     "kit": "Clutter_Straw",
+     "kit": "Clutter_Chips",
      "position": [
       -0.2,
       0.0,
-      0.2
+      0.55
      ],
      "euler": [
       0.0,
-      300,
+      130,
       0.0
      ],
      "scale": 0.5,
      "solid": false,
      "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
      "ground": true
     },
     {
@@ -1747,16 +1675,16 @@
     {
      "kit": "Clutter_Straw",
      "position": [
-      -0.1,
+      -0.45,
       0.0,
-      0.1
+      0.78
      ],
      "euler": [
       0.0,
-      160,
+      276,
       -0.0
      ],
-     "scale": 0.5,
+     "scale": 0.33,
      "solid": false,
      "by": "pivot",
      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
@@ -1882,24 +1810,6 @@
      "solid": false,
      "by": "base",
      "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab",
-     "ground": true
-    },
-    {
-     "kit": "Clutter_Straw",
-     "position": [
-      0.1,
-      0.0,
-      0.1
-     ],
-     "euler": [
-      0.0,
-      200,
-      0.0
-     ],
-     "scale": 0.5,
-     "solid": false,
-     "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
      "ground": true
     },
     {
@@ -2082,16 +1992,16 @@
     {
      "kit": "Clutter_Straw",
      "position": [
-      0.2,
+      -0.35,
       0.0,
-      -0.1
+      0.35
      ],
      "euler": [
       0.0,
-      10,
+      78,
       0.0
      ],
-     "scale": 0.5,
+     "scale": 0.4,
      "solid": false,
      "by": "pivot",
      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
@@ -2376,24 +2286,6 @@
      "ground": true
     },
     {
-     "kit": "Clutter_Straw",
-     "position": [
-      0.1,
-      0.0,
-      0.1
-     ],
-     "euler": [
-      0.0,
-      200,
-      0.0
-     ],
-     "scale": 0.5,
-     "solid": false,
-     "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
-     "ground": true
-    },
-    {
      "kit": "PegRail",
      "position": [
       -1.27,
@@ -2532,21 +2424,21 @@
      "ground": true
     },
     {
-     "kit": "Clutter_Straw",
+     "kit": "Clutter_Chips",
      "position": [
-      -0.2,
+      -0.3,
       0.0,
-      0.2
+      0.5
      ],
      "euler": [
       0.0,
-      300,
+      260,
       0.0
      ],
-     "scale": 0.5,
+     "scale": 0.55,
      "solid": false,
      "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
      "ground": true
     },
     {
@@ -2700,7 +2592,7 @@
       160,
       -0.0
      ],
-     "scale": 0.5,
+     "scale": 0.45,
      "solid": false,
      "by": "pivot",
      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
@@ -2825,24 +2717,6 @@
      "solid": false,
      "by": "base",
      "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
-     "ground": true
-    },
-    {
-     "kit": "Clutter_Straw",
-     "position": [
-      0.2,
-      0.0,
-      0.3
-     ],
-     "euler": [
-      0.0,
-      120,
-      0.0
-     ],
-     "scale": 0.5,
-     "solid": false,
-     "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
      "ground": true
     },
     {
@@ -2986,16 +2860,16 @@
     {
      "kit": "Clutter_Straw",
      "position": [
-      0.1,
       0.0,
-      0.1
+      0.0,
+      0.12
      ],
      "euler": [
       0.0,
-      200,
+      93,
       0.0
      ],
-     "scale": 0.5,
+     "scale": 0.36,
      "solid": false,
      "by": "pivot",
      "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
@@ -3140,21 +3014,21 @@
      "ground": true
     },
     {
-     "kit": "Clutter_Straw",
+     "kit": "Clutter_Chips",
      "position": [
-      0.2,
+      0.15,
       0.0,
-      0.2
+      0.65
      ],
      "euler": [
       0.0,
-      60,
+      285,
       -0.0
      ],
      "scale": 0.5,
      "solid": false,
      "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
+     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Chips.prefab",
      "ground": true
     },
     {
@@ -3292,24 +3166,6 @@
      "solid": false,
      "by": "base",
      "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab",
-     "ground": true
-    },
-    {
-     "kit": "Clutter_Straw",
-     "position": [
-      -0.2,
-      0.0,
-      0.3
-     ],
-     "euler": [
-      0.0,
-      240,
-      -0.0
-     ],
-     "scale": 0.5,
-     "solid": false,
-     "by": "pivot",
-     "prefab": "Assets/_Game/Art/Environment/Camp/Clutter/Clutter_Straw.prefab",
      "ground": true
     },
     {
