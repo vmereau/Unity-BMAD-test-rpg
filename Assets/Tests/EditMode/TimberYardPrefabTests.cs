@@ -311,13 +311,13 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_OffByDefault()
         {
-            var names = new List<string> { "PorchLantern", "WardCandle", "BrazierFire", "ShopLantern", "HearthFire" };
+            // The sick house's hearth holds a cooking station of the scene (the brazier): the prefab keeps its chimney smoke only.
+            var names = new List<string> { "PorchLantern", "WardCandle", "BrazierFire", "ShopLantern", "TreatmentCandle" };
             foreach (Light light in _instance.GetComponentsInChildren<Light>(true))
             {
                 Transform holder = light.transform.parent;
                 Assert.IsTrue(names.Remove(holder.name), $"no other light than the five ('{holder.name}')");
-                if (holder.name == "HearthFire") Assert.IsNotNull(holder.GetComponent<ClockHearth>(), "the sick house's hearth is kept by day");
-                else Assert.IsNotNull(holder.GetComponent<ClockNightLight>(), holder.name);
+                Assert.IsNotNull(holder.GetComponent<ClockNightLight>(), holder.name);
                 Assert.IsFalse(light.enabled, holder.name + ": the clock switches it on");
             }
             Assert.IsEmpty(names);
@@ -372,6 +372,8 @@ namespace Tests.EditMode
                 Assert.AreEqual(0f, Mathf.DeltaAngle((float)token["yaw"], piece.localEulerAngles.y), 0.01f, name + " yaw");
                 var seen = new HashSet<string>();
                 foreach (Transform child in piece) Assert.IsTrue(seen.Add(child.name), $"{name} has two children called '{child.name}'");
+                // A set table, a bed or a stool is a piece of goods alone: an empty holder here, furnished in the scene by SiteInteriors.
+                if (!token["meshes"].HasValues) Assert.IsTrue(token["goods"].HasValues, name + " has neither meshes nor goods");
                 foreach (JToken meshToken in token["meshes"])
                 {
                     string part = (string)meshToken["part"];

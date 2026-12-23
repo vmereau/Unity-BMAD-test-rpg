@@ -31,10 +31,11 @@
 
 ## Pieces and contract
 
-12 pieces under `ForgeStore/Pieces`: `Range` (forge, passage, loft and store in one, because they share walls and
-roofs; with the hearth, counter, shelves, desk, both ladders and all five lights), `AnvilStump`, `Workbench`,
+14 pieces under `ForgeStore/Pieces`: `Range` (forge, passage, loft and store in one, because they share walls and
+roofs; with the hearth, counter, shelves, desk, both ladders and all six lights), `AnvilStump`, `Workbench`,
 `Grindstone`, `CharcoalBunker`, `IronRack`, `MendingHeap`, `OxStall`, `OxTrough`, `PassageCrate`, `PorchGoods`,
-`PorchBench`. The model is 59,627 triangles; the two lanterns' kit meshes bring the instance to about 66,000.
+`PorchBench`, and the empties `EdricStool`, `StoreStool`: goods and three chests stand under `Camp/ForgeStore`
+(`Editor/World/CLAUDE.md` → Interiors). The model is 59,909 triangles (cap 60,000); the two lanterns' kit meshes bring the instance to about 66,000.
 
 - **Rooms.** Workshop (open to the lane and the court), Edric's room behind the hearth wall, shop behind the porch, back
   room, loft. Doorways 2.1 × 1 m or more. The way behind the counter is 1.5 m wide at its north end: narrower, the
@@ -44,7 +45,7 @@ roofs; with the hearth, counter, shelves, desk, both ladders and all five lights
   ladder meshes are switched off.
 - **Kept clear:** the wood road, the Timberworks lane, the way past the forge at x −30, the passage.
 - **Lights.** The hearth is a `ClockHearth`: a fire from 6 to 21, while Edric works, banked to dim red embers at night. The
-  passage and porch lanterns and the two candles are `ClockNightLight`. The candles' values are
+  passage and porch lanterns and the three candles (Edric's room, back room, shop) are `ClockNightLight`. The candles' values are
   `ForgeStoreBuilder.SmallLights`, the hearth's are in `BuildHearth`; judge them in Play only.
 - Tests: `Tests/EditMode/ForgeStorePrefabTests` check the layout as the script wrote it, not hand-moved pieces.
 

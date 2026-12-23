@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Game.NPC;
+using Game.World;
 using UnityEngine;
 
 namespace Game.AI
@@ -9,6 +11,49 @@ namespace Game.AI
     /// </summary>
     public static class NpcActivityRules
     {
+        /// <summary>The activities done sitting on the block's seat.</summary>
+        public static bool UsesSeat(NpcActivity activity) => activity == NpcActivity.Sit || activity == NpcActivity.Eat;
+
+        /// <summary>
+        /// The place <paramref name="sitter"/> takes: the one he already sits on, else <paramref name="first"/>, else the first
+        /// free one of <paramref name="others"/>. <paramref name="first"/> when they are all taken: he waits there.
+        /// </summary>
+        public static Seat ChooseSeat(Seat first, IReadOnlyList<Seat> others, GameObject sitter)
+        {
+            if (first == null || others == null || others.Count == 0) return first;
+            if (first.Occupant == sitter) return first;
+            for (int i = 0; i < others.Count; i++)
+                if (others[i] != null && others[i].Occupant == sitter) return others[i];
+            if (first.Occupant == null) return first;
+            for (int i = 0; i < others.Count; i++)
+                if (others[i] != null && others[i].IsUsable && others[i].Occupant == null) return others[i];
+            return first;
+        }
+
+        /// <summary>
+        /// Next course of a meal: any but <paramref name="last"/> when there is another; a course that needs a table is left
+        /// out without one. <paramref name="roll"/> in [0, 1). -1 = nothing to eat.
+        /// </summary>
+        public static int NextCourse(IReadOnlyList<NpcActivityCatalogSO.EatCourse> courses, bool hasTable, int last, float roll)
+        {
+            if (courses == null) return -1;
+            int count = 0;
+            for (int i = 0; i < courses.Count; i++) if (CanEat(courses[i], hasTable)) count++;
+            if (count == 0) return -1;
+            bool skipLast = count > 1 && last >= 0 && last < courses.Count && CanEat(courses[last], hasTable);
+            if (skipLast) count--;
+            int pick = Mathf.Clamp((int)(Mathf.Clamp01(roll) * count), 0, count - 1);
+            for (int i = 0; i < courses.Count; i++)
+            {
+                if (!CanEat(courses[i], hasTable) || (skipLast && i == last)) continue;
+                if (pick-- == 0) return i;
+            }
+            return -1;
+        }
+
+        private static bool CanEat(NpcActivityCatalogSO.EatCourse course, bool hasTable) =>
+            course != null && !string.IsNullOrEmpty(course.stateName) && (hasTable || !course.needsTable);
+
         /// <summary>
         /// Start the work clip? Already playing = keep it (no flicker on a small turn); else only once the turn is over and
         /// the NPC faces its spot within <paramref name="settleAngle"/> degrees.

@@ -14,6 +14,7 @@ namespace Game.AI
         Work,
         Sit,
         Talk,
+        Eat,
     }
 
     /// <summary>
@@ -22,12 +23,14 @@ namespace Game.AI
     /// <see cref="AIAnimationDriver.SetActivity"/>, the placeholder tool in the right hand with its grip, and the silent talk
     /// between NPCs at nearby Talk spots (gestures only — never a bark, a subtitle or a voice). Anything but the same mode
     /// next frame (a fight, a talk with the player, a knockout, a new block…) stops the clip and drops the tool at once.
+    /// Eating: random courses of the catalog, the bowl, bread and mug on the table in front, one of them in hand.
     /// Data: <see cref="NpcActivityCatalogSO"/> (sitting needs none: the seat names its clip).
     /// </summary>
     [DisallowMultipleComponent]
     public class NpcActivityPerformer : MonoBehaviour
     {
         private const string TAG = "[NpcActivity]";
+        private const float TABLE_PROBE = 0.45f; // ahead of the eater: inside the table's edge, short of its middle
 
         [Tooltip("Work clips, tools and the silent talk. None = sitting still works, Work / Talk just stand.")]
         [SerializeField] private NpcActivityCatalogSO _catalog;
@@ -49,6 +52,16 @@ namespace Game.AI
         private bool _warnedCatalog;
         private readonly HashSet<string> _warnedStates = new HashSet<string>();
         private readonly HashSet<NpcWorkKind> _warnedKinds = new HashSet<NpcWorkKind>();
+
+        // Meal: the dishes are made once and kept, hidden, between meals.
+        private GameObject[] _dishes;
+        private NpcActivityCatalogSO _dishesOf;
+        private Transform _hand;
+        private int _course = -1;
+        private int _lastCourse = -1;
+        private float _courseEnd;
+        private bool _hasTable;
+        private float _tableTop; // over the eater's root
 
         // Talk
         private Vector3 _talkSpot;
@@ -95,15 +108,21 @@ namespace Game.AI
         /// </summary>
         public void Tick(NpcActivityMode mode, NpcWorkKind workKind, int sitStateHash, Vector3 talkSpot)
         {
-            if (mode != _mode) Stop();
+            // Between sitting and eating only the dishes change: a full stop would stand the body up for a moment.
+            if (mode != _mode && IsSeated(mode) && IsSeated(_mode)) EndMeal();
+            else if (mode != _mode) Stop();
+            if (mode == NpcActivityMode.Eat && _mode != NpcActivityMode.Eat) StartMeal();
             _mode = mode;
             switch (mode)
             {
                 case NpcActivityMode.Work: TickWork(workKind); break;
                 case NpcActivityMode.Sit: TickSit(sitStateHash); break;
                 case NpcActivityMode.Talk: TickTalk(talkSpot); break;
+                case NpcActivityMode.Eat: TickEat(sitStateHash); break;
             }
         }
+
+        private static bool IsSeated(NpcActivityMode mode) => mode == NpcActivityMode.Sit || mode == NpcActivityMode.Eat;
 
         /// <summary>Talk: flat direction to the middle of the partners, false while alone (or not talking).</summary>
         public bool TryGetTalkFacing(out Vector3 direction)
@@ -123,6 +142,7 @@ namespace Game.AI
             if (_playingHash != 0 && _driver != null) _driver.SetActivity(0, 0f);
             _playingHash = 0;
             RemoveProp();
+            EndMeal();
             Talkers.Remove(this);
             _group.Clear();
             _mode = NpcActivityMode.None;
@@ -190,6 +210,138 @@ namespace Game.AI
             if (_prop != null) Destroy(_prop);
             _prop = null;
             _propSource = null;
+        }
+
+        // --- Meal ---
+
+        private void StartMeal()
+        {
+            _course = -1;
+            if (_catalog == null) return;
+            _courseEnd = Time.time + Random.Range(_catalog.firstBiteDelay.x, _catalog.firstBiteDelay.y);
+            MakeDishes();
+            if (_dishes == null) return;
+            // The table top, or none: at a fire he eats what he can hold.
+            Vector3 over = transform.TransformPoint(new Vector3(0f, _catalog.tableHeight + _catalog.tableTolerance, TABLE_PROBE));
+            _hasTable = Physics.Raycast(over, Vector3.down, out RaycastHit hit, _catalog.tableTolerance * 2f, _catalog.tableMask,
+                QueryTriggerInteraction.Ignore);
+            _tableTop = _hasTable ? transform.InverseTransformPoint(hit.point).y : _catalog.tableHeight;
+            for (int i = 0; i < _dishes.Length; i++)
+                if (_dishes[i] != null) PutDown(i, true);
+        }
+
+        private void MakeDishes()
+        {
+            if (_dishes != null && _dishesOf == _catalog) return;
+            _dishesOf = _catalog;
+            NpcActivityCatalogSO.MealItem[] items = _catalog.mealItems;
+            _dishes = new GameObject[items.Length];
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (items[i].prefab == null) continue;
+                _dishes[i] = Instantiate(items[i].prefab, transform);
+                _dishes[i].name = items[i].prefab.name;
+                foreach (Collider collider in _dishes[i].GetComponentsInChildren<Collider>(true)) Destroy(collider);
+                _dishes[i].SetActive(false);
+            }
+        }
+
+        private void TickEat(int sitStateHash)
+        {
+            if (_catalog == null || _dishes == null)
+            {
+                if (!_warnedCatalog) GameLog.Warn(TAG, $"{name}: no activity catalog — sits at table without eating");
+                _warnedCatalog = true;
+                TickSit(sitStateHash);
+                return;
+            }
+            NpcActivityCatalogSO.EatCourse[] courses = _catalog.eatCourses;
+            if (Time.time >= _courseEnd)
+            {
+                if (_course >= 0) // hands down: a rest before the next one
+                {
+                    LayDown(courses[_course].heldItem);
+                    _lastCourse = _course;
+                    _course = -1;
+                    _courseEnd = Time.time + Random.Range(_catalog.coursePause.x, _catalog.coursePause.y);
+                }
+                else
+                {
+                    _course = NpcActivityRules.NextCourse(courses, _hasTable, _lastCourse, Random.value);
+                    if (_course < 0) _courseEnd = float.PositiveInfinity;
+                    else
+                    {
+                        NpcActivityCatalogSO.EatCourse next = courses[_course];
+                        int loops = Random.Range(Mathf.Max(1, next.loops.x), Mathf.Max(1, next.loops.y) + 1);
+                        _courseEnd = Time.time + loops * next.loopSeconds;
+                        TakeUp(next.heldItem);
+                    }
+                }
+            }
+            SlideDishes(_course >= 0 ? courses[_course] : null);
+            if (_course < 0 || !Play(courses[_course].stateName))
+            {
+                TickSit(sitStateHash);
+                return;
+            }
+            if (_handPoses != null) _handPoses.RequestClipFingers();
+        }
+
+        private bool IsDish(int i) => i >= 0 && i < _dishes.Length && _dishes[i] != null;
+
+        private void TakeUp(int i)
+        {
+            if (!IsDish(i)) return;
+            if (_hand == null && _animator != null && _animator.isHuman) _hand = _animator.GetBoneTransform(HumanBodyBones.RightHand);
+            if (_hand == null) return;
+            NpcActivityCatalogSO.MealItem item = _catalog.mealItems[i];
+            _dishes[i].transform.SetParent(_hand, false);
+            _dishes[i].transform.SetLocalPositionAndRotation(item.heldPosition, item.heldRotation);
+            _dishes[i].SetActive(true);
+        }
+
+        private void LayDown(int i)
+        {
+            if (IsDish(i)) PutDown(i, true);
+        }
+
+        private void PutDown(int i, bool show)
+        {
+            NpcActivityCatalogSO.MealItem item = _catalog.mealItems[i];
+            Transform dish = _dishes[i].transform;
+            dish.SetParent(transform, false);
+            dish.SetLocalPositionAndRotation(OnTable(item.tablePosition), Quaternion.Euler(item.tableEuler));
+            _dishes[i].SetActive(show && item.onTable && _hasTable);
+        }
+
+        private Vector3 OnTable(Vector3 position) => new Vector3(position.x, _tableTop + position.y, position.z);
+
+        // The bowl comes up close for its own course and goes back out of the way after it.
+        private void SlideDishes(NpcActivityCatalogSO.EatCourse course)
+        {
+            if (!_hasTable) return;
+            float step = _catalog.dishSpeed * Time.deltaTime;
+            for (int i = 0; i < _dishes.Length; i++)
+            {
+                if (_dishes[i] == null || !_catalog.mealItems[i].onTable || (course != null && course.heldItem == i)) continue;
+                Vector3 to = OnTable(course != null && course.nearItem == i ? course.nearPosition : _catalog.mealItems[i].tablePosition);
+                Transform dish = _dishes[i].transform;
+                dish.localPosition = Vector3.MoveTowards(dish.localPosition, to, step);
+            }
+        }
+
+        private void EndMeal()
+        {
+            if (_dishes == null) return;
+            _course = -1;
+            if (!gameObject.activeInHierarchy) // going inactive: nothing can change parent now
+            {
+                foreach (GameObject dish in _dishes) if (dish != null) Destroy(dish);
+                _dishes = null;
+                return;
+            }
+            for (int i = 0; i < _dishes.Length; i++)
+                if (_dishes[i] != null) PutDown(i, false);
         }
 
         // --- Silent talk ---

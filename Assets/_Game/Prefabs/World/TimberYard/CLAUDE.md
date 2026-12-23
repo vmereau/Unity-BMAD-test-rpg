@@ -38,11 +38,13 @@
 
 ## Pieces and contract
 
-21 pieces under `Yard/Pieces`, 45,956 triangles of model and 7,128 of kit rock (cap 60,000):
+33 pieces under `Yard/Pieces`, 46,712 triangles of model and 7,128 of kit rock (cap 60,000):
 
 - **Buildings:** `SawStage` (deck at world y 2.6, slot, steps, roof, sawdust), `Skid`, `CarpentersShop` (tool room west, bay
   open to the road), `DryingShed` (with its plank stacks), `SickHouse` (porch, ward, treatment room), `DeadHouse`.
 - **In the shop:** `ShopCoffin`, `ShopCrutches`, `ShopCasks`, `ShopWheel`.
+- **In the sick house:** `Cot_0`–`3`, `Screen_0` / `_1`, `HearthBrazier`, `WardWashStand`, `BedsideStool`, `DoctorsBed`, `DoctorsStool`: empties here, their
+  furniture and two chests stand under `Camp/TimberYard` (`Editor/World/CLAUDE.md` → Interiors).
 - **Yard:** `LeanPlanks`, `BlankBoard`, `PorchBench`, `RainCask`, `Stakes`, `Handcart`, `LogStack`, `HewingBeam`, `HewingBlock`,
   `Brazier`, `BankRocks`.
 
@@ -50,8 +52,8 @@
 - **The player is taller than the bake's agent:** 1.7 m and 0.08 m of skin at each end. The way under the stage is 1.9 m
   high, so its deck's walk boxes are only as thick as the boards. A complete NavMesh path does not prove the
   player passes (`ThePlayer_PassesUnderTheSawStage`), nor that it goes the way you think: compare its length with the straight line.
-- **Lights:** four `ClockNightLight` (porch lantern, ward candle, brazier, shop lantern), values in
-  `TimberYardBuilder.Lights`; judge them in Play at 23:00 only.
+- **Lights:** five `ClockNightLight` (porch lantern, ward candle, treatment room candle, brazier, shop lantern), values in
+  `TimberYardBuilder.Lights`; the ward's hearth fire is the sick brazier's, a cooking station; judge them in Play at 23:00 only.
 - **Kept clear:** the wood road, the wood gate's way, the lane, the way between the shop and the drying shed, the
   passage to the dead-house, and the way through the sick house round the treatment table. The wood gate's `Block` stands
   by the north post for the same reason (`TheWoodGatesBlock_StandsClearOfTheWayIn`).
@@ -90,8 +92,8 @@ A small piece can be deleted: the commands go on without it. `SickHouse`, `Carpe
 
 ## Known limits
 
-- **Nobody works the saw or the ward:** there is no sawing clip, and the cots and the healer's bed are furniture until the
-  healer has a spec.
+- **Nobody works the saw:** there is no sawing clip. The doctor (Lambert Sayle, `Data/NPCs/Doctor/`) has the ward and the bed in the treatment
+  room, the carpenter (`CampWorker_Timber7`) the shop's block; the cots are free.
 - **The saw stage's steps from the side:** the NavMesh lets an agent climb onto them sideways (its climb is 0.75 m), the player only from
   the foot. Nobody has a spot on the deck today; watch the first one who gets one.
 - **The bank's earth is hand paint** (58 cells): the painter keeps rock on slopes, so it lives in `camp-ground-edits.bin`.

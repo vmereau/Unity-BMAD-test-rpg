@@ -52,6 +52,8 @@ namespace Game.Editor.World
             public bool SmokeAlways;
             /// <summary>The hours of a hearth someone keeps by day: it gets a <see cref="ClockHearth"/> in place of its night light. None: the light keeps its own.</summary>
             public (float start, float end)? Hours;
+            /// <summary>Only the chimney smokes: a cooking station of the scene (<see cref="SiteInteriors"/>) stands in the hearth and brings the fire and its light.</summary>
+            public bool SmokeOnly;
             /// <summary>Where the light stands in its piece, for a hearth the model gave coals and no light.</summary>
             public Vector3? NewLight;
         }
@@ -61,16 +63,16 @@ namespace Game.Editor.World
             // Hearths under a chimney.
             new Fire { Prefab = WORLD + "Cookhouse/Cookhouse.prefab", Holder = "HearthFire", Drop = 0.33f, Size = 0.55f, Chimney = new Vector3(0f, 4.06f, 0.3f), SmokeSize = 1.1f, Hours = (5f, 21f) },
             new Fire { Prefab = WORLD + "GangHouse/GangHouse.prefab", Holder = "HearthFire", Drop = 0.35f, Size = 0.75f, Chimney = new Vector3(0.47f, 4.51f, 0.15f) },
-            new Fire { Prefab = WORLD + "Garrison/Garrison.prefab", Holder = "Pieces/Barracks/HearthFire", Drop = 0.33f, Size = 0.75f, Chimney = new Vector3(0.37f, 5.62f, -0.11f) },
+            new Fire { Prefab = WORLD + "Garrison/Garrison.prefab", Holder = "Pieces/Barracks/HearthFire", Chimney = new Vector3(0.37f, 5.62f, -0.11f), SmokeOnly = true },
             new Fire { Prefab = WORLD + "Garrison/Garrison.prefab", Holder = "Pieces/StaffHouse/HearthFire", Drop = 0.35f, Size = 0.6f, Chimney = new Vector3(0f, 6.86f, 0.98f), SmokeSize = 0.8f, Hours = (6f, 21f), NewLight = new Vector3(0.19f, 0.54f, -2.15f) },
             new Fire { Prefab = WORLD + "BossCompound/BossCompound.prefab", Holder = "Pieces/House/HearthFire", Drop = 0.38f, Size = 0.7f, Chimney = new Vector3(0.07f, 4.17f, 0f) },
             new Fire { Prefab = WORLD + "GangCorner/GangCorner.prefab", Holder = "Pieces/LongRoom/HearthFire", Drop = 0.45f, Size = 0.65f, Chimney = new Vector3(-0.18f, 4.4f, 0.03f) },
             new Fire { Prefab = WORLD + "ShortMeasure/ShortMeasure.prefab", Holder = "Pieces/House/HallHearthFire", Drop = 0.3f, Size = 1f, Chimney = new Vector3(0f, 8.93f, -0.6f), SmokeSize = 1.2f },
             new Fire { Prefab = WORLD + "ShortMeasure/ShortMeasure.prefab", Holder = "Pieces/House/GuardsHearthFire", Drop = 0.3f, Size = 0.7f },   // the hall's stack carries both
-            new Fire { Prefab = WORLD + "ShortMeasure/ShortMeasure.prefab", Holder = "Pieces/House/KitchenHearthFire", Drop = 0.33f, Size = 0.7f, Chimney = new Vector3(0f, 7.78f, 0.08f) },
+            new Fire { Prefab = WORLD + "ShortMeasure/ShortMeasure.prefab", Holder = "Pieces/House/KitchenSmoke", Chimney = new Vector3(0f, 7.78f, 0.08f), SmokeOnly = true, NewLight = new Vector3(-4.3f, 0.5f, 6.984f) },
             new Fire { Prefab = WORLD + "ForgeStore/ForgeStore.prefab", Holder = "Pieces/Range/HearthEmbers", Drop = 0.33f, Size = 0.8f, Chimney = new Vector3(0f, 5.59f, 0.6f), SmokeSize = 1.2f },
             new Fire { Prefab = WORLD + "GuardPost/GuardPost.prefab", Holder = "Pieces/House/HearthFire", Drop = 0.35f, Size = 0.4f, Chimney = new Vector3(-0.03f, 3.3f, 0.25f), SmokeSize = 0.8f },
-            new Fire { Prefab = WORLD + "TimberYard/TimberYard.prefab", Holder = "Pieces/SickHouse/HearthFire", Drop = 0.35f, Size = 0.6f, Chimney = new Vector3(0.97f, 5.55f, -0.02f), SmokeSize = 0.8f, Hours = (5f, 22f), NewLight = new Vector3(3.46f, 0.55f, 0.01f) },
+            new Fire { Prefab = WORLD + "TimberYard/TimberYard.prefab", Holder = "Pieces/SickHouse/HearthFire", Chimney = new Vector3(0.97f, 5.55f, -0.02f), SmokeSize = 0.8f, SmokeOnly = true, NewLight = new Vector3(3.46f, 0.55f, 0.01f) },
             new Fire { Prefab = WORLD + "Fishery/Fishery.prefab", Holder = "Pieces/Smokehouse/SmokeFire", Drop = 0.3f, Size = 0.4f, Chimney = new Vector3(0f, 3.7f, -0.55f), SmokeSize = 0.8f, SmokeAlways = true },
 
             // Open fires, baskets and torches.
@@ -223,6 +225,12 @@ namespace Game.Editor.World
             {
                 if (fire.Prefab != path) continue;
                 Transform holder = root.transform.Find(fire.Holder);
+                if (fire.SmokeOnly)
+                {
+                    if (SmokeAlone(root.transform, fire, holder, smokePrefab)) found++;
+                    else GameLog.Warn(TAG, $"{path} has no place for the smoke of '{fire.Holder}'.");
+                    continue;
+                }
                 if (fire.NewLight != null) holder = NewLight(root.transform, fire, holder);
                 Light light = holder == null ? null : holder.GetComponentInChildren<Light>(true);
                 if (light == null) { GameLog.Warn(TAG, $"{path} has no fire at '{fire.Holder}'."); continue; }
@@ -243,6 +251,20 @@ namespace Game.Editor.World
                 found++;
             }
             return found;
+        }
+
+        /// <summary>A piece that carries its own fire (a cooking station): a hearth light at <paramref name="local"/>, kept by day, and the flames <paramref name="drop"/> below it.</summary>
+        internal static Transform AddHearth(Transform parent, Vector3 local, float drop, float size, (float start, float end) hours)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(FIRE_PREFAB);
+            if (prefab == null) { GameLog.Error(TAG, $"{FIRE_PREFAB} is missing: run Tools/World/Dress Area 1 Fires."); return null; }
+            var holder = new GameObject("HearthFire").transform;
+            holder.SetParent(parent, false);
+            holder.localPosition = local;
+            Light light = HearthLight(holder);
+            KeepByDay(holder, light, hours);
+            Place(prefab, FLAMES, holder, Vector3.down * drop, size, light, Threshold(holder), FIRE_CULL);
+            return holder;
         }
 
         private static void Place(GameObject prefab, string name, Transform holder, Vector3 local, float size, Light light, float threshold, float cull)
@@ -266,6 +288,30 @@ namespace Game.Editor.World
             return (so.FindProperty("_emberIntensity").floatValue + so.FindProperty("_fireIntensity").floatValue) * 0.5f;
         }
 
+        /// <summary>
+        /// A chimney whose fire is a cooking station of the scene: the holder loses the light and glow the prefab's builder gave
+        /// it (the room would be lit twice) and keeps the smoke, which burns at all hours because the prefab can't see that fire.
+        /// </summary>
+        private static bool SmokeAlone(Transform root, Fire fire, Transform holder, GameObject smokePrefab)
+        {
+            Vector3 from = Vector3.zero;
+            if (holder == null)
+            {
+                Transform piece = fire.NewLight == null ? null : root.Find(fire.Holder.Substring(0, fire.Holder.LastIndexOf('/')));
+                if (piece == null) return false;
+                holder = new GameObject(fire.Holder.Substring(fire.Holder.LastIndexOf('/') + 1)).transform;
+                holder.SetParent(piece, false);
+                holder.localPosition = fire.NewLight.Value;
+            }
+            else if (holder.GetComponentInChildren<Light>(true) is Light old && old != null) from = holder.InverseTransformPoint(old.transform.position);
+            if (holder.TryGetComponent(out ClockNightLight night)) Object.DestroyImmediate(night);
+            if (holder.TryGetComponent(out ClockHearth hearth)) Object.DestroyImmediate(hearth);
+            for (int i = holder.childCount - 1; i >= 0; i--) Object.DestroyImmediate(holder.GetChild(i).gameObject);
+            Vector3 mouth = Quaternion.Inverse(holder.rotation) * (root.rotation * fire.Chimney.Value);
+            Place(smokePrefab, SMOKE, holder, from + mouth, fire.SmokeSize, null, 0f, SMOKE_CULL);
+            return true;
+        }
+
         private static Transform NewLight(Transform root, Fire fire, Transform existing)
         {
             if (existing != null)
@@ -279,6 +325,12 @@ namespace Game.Editor.World
             var holder = new GameObject(fire.Holder.Substring(cut + 1)).transform;
             holder.SetParent(piece, false);
             holder.localPosition = fire.NewLight.Value;
+            HearthLight(holder);
+            return holder;
+        }
+
+        private static Light HearthLight(Transform holder)
+        {
             var lamp = new GameObject("Light");
             lamp.transform.SetParent(holder, false);
             var light = lamp.AddComponent<Light>();
@@ -288,11 +340,11 @@ namespace Game.Editor.World
             light.shadows = LightShadows.Soft;
             SiteLights.UseSiteShadowTier(light);
             light.enabled = false; // ClockHearth lights it
-            return holder;
+            return light;
         }
 
         /// <summary>Swaps the hearth's night light for a <see cref="ClockHearth"/>: a fire in the hours someone tends it, embers in the others.</summary>
-        private static void KeepByDay(Transform holder, Light light, (float start, float end) hours)
+        internal static void KeepByDay(Transform holder, Light light, (float start, float end) hours)
         {
             if (holder.TryGetComponent(out ClockNightLight night)) Object.DestroyImmediate(night);
             if (!holder.TryGetComponent(out ClockHearth hearth)) hearth = holder.gameObject.AddComponent<ClockHearth>();

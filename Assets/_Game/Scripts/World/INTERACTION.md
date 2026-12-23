@@ -285,9 +285,9 @@ Beds only — no wait-anywhere.
 
 ## Seats (spec-npc-activities-seats)
 
-**`Seat`** (one per place: a bench has two; prefabs `Prefabs/World/Seats/`, contract in `Prefabs/CLAUDE.md`; prompt
+**`Seat`** (one per place: a bench has two or three; prefabs `Prefabs/World/Seats/`, contract in `Prefabs/CLAUDE.md`; prompt
 `Sit`) is like an NPC bed: `_approach` (ground, on the NavMesh, facing out) and `_sitAnchor` (root pose for the sit clip:
-the seat's surface − 0.47 m, facing out), `Occupant` / `TryOccupy` / `Release` (`CanInteract` false while taken),
+the seat's surface − 0.36 m, facing out), `Occupant` / `TryOccupy` / `Release` (`CanInteract` false while taken),
 `_sitState` (Base state played while seated, default `Activity_sit idle relaxed`). Stateless, never saved.
 `Interact()` raises `OnSeatRequested` (`GameEventSO_SeatRequest`) → **`PlayerSeating`** (on `Player.prefab`): refused
 while busy, weapon drawn (`IsInCombat`), aggroed, airborne, swimming, drinking or dodging. Sitting = CharacterController

@@ -24,7 +24,7 @@
   table poses from `Cookhouse.json`; the place command reads its `centre`, `floorAboveGround` and `anchors` (station,
   bed, both cooks' spots, the store's box, shelf levels, hooks) from the same file, and checks every one before it
   changes anything; the tests read the door openings from it. **Three things are still written twice**: the two
-  ground rectangles (`CookhouseBuilder.Level`, world coordinates), the table set's collider boxes (`BuildModel`) and
+  ground rectangles (`CookhouseBuilder.Level`, world coordinates), the mess furniture's offsets (`SetTable`, `TableGoods`) and
   the dressing's offsets. Move `CENTRE`, `MESS` or the porch in the script and they must follow by hand.
 - The place command does not check that the prefab was rebuilt from the current parts file: run step 2 after step 1.
 - The model's materials are `Wh_*` like the warehouse's; the builder copies the warehouse importer's remap
@@ -39,7 +39,8 @@ Local frame: x east, y up, z north; origin on the floor's top at the building's 
 The ground is flat 0.15 m below the floor: the place command cuts the plot down to world y 0 first.
 
 - **Root children:** `Model` (`Frame`, `Walls`, `Floor`, `Roof`, `Doors`, `Hearth`, `Rubble`, `Iron`, `Furniture`,
-  `Shelters`, `Yard`), `Tables` (six copies of the model's `TableSet`, three box colliders each), the walk boxes
+  `Shelters`, `Yard`), `Tables` (six `Table_<i>`: the interior kit's trestle table A or B, a `Seat_TableBench` on each side = 36 real places `Bench_<i>S` / `Bench_<i>N`, leftovers in
+  `Left_<i>`; the model's `TableSet` is dropped), the walk boxes
   `Floor`, `Step_Kitchen`, `Step_Delivery`, `Colliders` (`Walls`, `Roof`, `Doors`, `Furniture`, `Structure`, `Fence`),
   `HatchLantern`, `HearthFire`, `PorchFire`, `StoreBackDoor`, `StoreBackDoorLatch`.
 - **Rooms:** kitchen z −4.5..0.8 (door in the south gable, x 0.75..1.85, into the porch), store z 1.04..4.26 (inner
@@ -60,11 +61,11 @@ The ground is flat 0.15 m below the floor: the place command cuts the plot down 
   `Hearth`, `Yard`, `Doors`, `Rubble` and each table carry a Not Walkable `NavMeshModifier`, so no island forms on a
   roof, a table or the hearth. `Frame`, `Walls` and `Iron` carry none: a modifier on the frame would cut the floor at
   every post. Dressing props are left out of the bake.
-- **Night lights** (`ClockNightLight`, dark by day): the kit lantern on the hatch's north jamb, and `HearthFire`, a
+- **Night lights** (`ClockNightLight`, dark by day): the kit lantern on the hatch's north jamb, `MessLantern` under the shelter, and `HearthFire`, a
   shadow-casting point light over the fire bench (kept by day: a `ClockHearth`, 5 to 21, from `FireEffectBuilder`), and `PorchFire`, the same over the cooking station (the tripod prop has no light of its own). Values: the constants
   at the top of `CookhouseBuilder`.
 - **Mess tables** stand in two rows 2.5 m apart under the shelter and two in the open; poses are world x, z, yaw in
-  the script's `TABLES`. At 2.1 m apart the benches left 0.48 m and the NavMesh closed the aisle.
+  the script's `TABLES`. What stands on them (`TableGoods`) keeps to the gaps between places: an eater lays his own bowl, bread and mug. At 2.1 m apart the benches left 0.48 m and the NavMesh closed the aisle.
 - Tests: `Tests/EditMode/CookhousePrefabTests` (walk surfaces, clear doorways (the back doorway may hold only its own
   door), the back door's lock / owner / latch side, hatch, partition, the restricted box inside the store and clear of
   every spot NPCs and the player use, lights, tables).
@@ -78,7 +79,7 @@ The ground is flat 0.15 m below the floor: the place command cuts the plot down 
 - **Removes** `Canteen/worker-canteen`, `worker-dining` and every child of `Camp/Canteen` (the old kit tables).
 - **Replaces** `Canteen/Cookhouse` (the prefab instance) and `Canteen/Dressing` (kit props: the store's casks, sacks,
   shelf goods and hanging joints, the kitchen's pots and bowls, the alley's barrels and crates, fish on the rack,
-  firewood, bowls on the tables). Hand edits inside either are lost on a rerun.
+  firewood). Hand edits inside either are lost on a rerun.
 - **Moves** `CookingStation_Fireplace` (porch), `Canteen/KitchenHandBed` (kitchen, south-west corner), `KitchenHand`
   (behind the counter), `Cook` (outside, north of the hatch), `NpcRoutineSpots/Spot_Cook_Night` (by the hearth) and
   `Decor/SM_cartB_a1` (the alley).

@@ -37,10 +37,12 @@
 | `FactRemovedObject` / `FactRemovedObjectRules` | Hides a target (e.g. an NPC leaving) while a fact (or any of several) is true → `FACT_OBJECTS.md` |
 | `FactSeizure` / `FactSeizureRules` | Once a fact is true, moves containers' unspared items and NPC purses into a destination, once (done fact) → `FACT_OBJECTS.md` |
 | `FactStock` / `FactStockRules` | Once a fact is true, adds authored items to an inventory (NPC trade stock), once (done fact) → `FACT_OBJECTS.md` |
+| `ContainerLid` | Turns a chest's lid open while its window is open: sibling `ContainerInteractable.Opened`, shut once the cursor is locked again. Pure `Step`; stateless |
 | `ContainerTakeFact` | Sets a WorldFact on the first take of an allowlisted item from its container → `FACT_OBJECTS.md` |
 | `ContainerOpenFact` | Sets a WorldFact the first time the player opens its container → `FACT_OBJECTS.md` |
 | `ContainerPutFact` | Sets a WorldFact once the player has put the listed goods into its container (optional required fact) → `FACT_OBJECTS.md` |
 | `ClockNightLight` | Fades a light + glow quads by night level from `GameClock.Active` → `FACT_OBJECTS.md` |
+| `InteriorDaylight` | Day spots and look volume of a furnished building, by hour and camera distance → `FACT_OBJECTS.md` |
 | `PersistentID` | Marks an entity as permanently tracked by `WorldStateManager` → Persistence below |
 | `SaveableObject` | Save participant (`ISaveable`) for world objects → Persistence below |
 | `Arena/ArenaMatch` / `ArenaRules` | Arena fights at the fight pit (sign-up, challenge, solo fist fight, win / loss / forfeit) → `Arena/CLAUDE.md` |

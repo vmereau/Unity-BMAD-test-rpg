@@ -9,11 +9,14 @@
   "Range_Walls": 16634,
   "Range_Stone": 6794,
   "Range_Floor": 2760,
-  "Range_Props": 358,
-  "Range_Furniture": 7218,
-  "Range_Iron": 620,
-  "Range_Coal": 588,
-  "Range_Roof": 16350,
+  "Range_Props": 764,
+  "Range_Furniture": 5122,
+  "Range_Iron": 752,
+  "Range_Coal": 732,
+  "Range_Marks": 66,
+  "Range_Cloth": 312,
+  "Range_Straw": 204,
+  "Range_Roof": 17464,
   "Range_Rope": 252,
   "Range_Ladder_Passage": 372,
   "Range_Ladder_Back": 372,
@@ -42,7 +45,7 @@
   "PorchGoods_Props": 385,
   "PorchBench_Props": 60
  },
- "total": 59627,
+ "total": 59909,
  "pieces": [
   {
    "name": "Range",
@@ -956,16 +959,16 @@
      ]
     },
     {
-     "name": "Stool",
+     "name": "CharcoalSack",
      "centre": [
-      0.45,
-      0.61,
-      4.05
+      2.275,
+      0.675,
+      4.85
      ],
      "size": [
-      0.3,
-      0.42,
-      0.3
+      0.55,
+      0.55,
+      0.5
      ],
      "euler": [
       0.0,
@@ -2237,13 +2240,13 @@
      "name": "ShopCask_0",
      "centre": [
       16.78,
-      0.71,
+      0.695,
       0.55
      ],
      "size": [
-      0.58,
-      0.82,
-      0.58
+      0.6,
+      0.79,
+      0.6
      ],
      "euler": [
       0.0,
@@ -2254,14 +2257,14 @@
     {
      "name": "ShopCask_1",
      "centre": [
-      16.1,
-      0.71,
-      0.48
+      16.08,
+      0.695,
+      0.5
      ],
      "size": [
-      0.58,
-      0.82,
-      0.58
+      0.6,
+      0.79,
+      0.6
      ],
      "euler": [
       0.0,
@@ -2272,14 +2275,14 @@
     {
      "name": "ShopSacks",
      "centre": [
-      15.2,
+      15.21,
       0.65,
-      0.4
+      0.41
      ],
      "size": [
-      0.9,
+      1.02,
       0.7,
-      0.6
+      0.62
      ],
      "euler": [
       0.0,
@@ -2308,32 +2311,14 @@
     {
      "name": "Desk",
      "centre": [
-      9.1,
+      9.13,
       0.69,
       4.95
      ],
      "size": [
-      1.6,
+      1.48,
       0.78,
-      0.74
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "LogStool",
-     "centre": [
-      9.1,
-      0.525,
-      4.2
-     ],
-     "size": [
-      0.34,
-      0.45,
-      0.34
+      0.72
      ],
      "euler": [
       0.0,
@@ -2344,14 +2329,14 @@
     {
      "name": "GrainSacks",
      "centre": [
-      7.25,
+      7.025,
       0.65,
-      4.825
+      4.775
      ],
      "size": [
-      1.0,
+      0.55,
       0.7,
-      0.95
+      1.05
      ],
      "euler": [
       0.0,
@@ -2614,16 +2599,16 @@
      ]
     },
     {
-     "name": "Stool",
+     "name": "CharcoalSack",
      "centre": [
-      0.45,
-      0.61,
-      4.05
+      2.275,
+      0.675,
+      4.85
      ],
      "size": [
-      0.35,
+      0.6,
       1.8,
-      0.35
+      0.55
      ],
      "euler": [
       0.0,
@@ -2851,13 +2836,13 @@
      "name": "ShopCask_0",
      "centre": [
       16.78,
-      0.71,
+      0.695,
       0.55
      ],
      "size": [
-      0.68,
+      0.65,
       1.8,
-      0.68
+      0.65
      ],
      "euler": [
       0.0,
@@ -2868,14 +2853,14 @@
     {
      "name": "ShopCask_1",
      "centre": [
-      16.1,
-      0.71,
-      0.48
+      16.08,
+      0.695,
+      0.5
      ],
      "size": [
-      0.68,
+      0.65,
       1.8,
-      0.68
+      0.65
      ],
      "euler": [
       0.0,
@@ -2886,14 +2871,14 @@
     {
      "name": "ShopSacks",
      "centre": [
-      15.2,
+      15.21,
       0.65,
-      0.4
+      0.41
      ],
      "size": [
-      0.95,
+      1.07,
       1.8,
-      0.65
+      0.67
      ],
      "euler": [
       0.0,
@@ -2922,32 +2907,14 @@
     {
      "name": "Desk",
      "centre": [
-      9.1,
+      9.13,
       0.69,
       4.95
      ],
      "size": [
-      1.65,
+      1.53,
       1.8,
-      0.79
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "LogStool",
-     "centre": [
-      9.1,
-      0.525,
-      4.2
-     ],
-     "size": [
-      0.39,
-      1.8,
-      0.39
+      0.77
      ],
      "euler": [
       0.0,
@@ -2958,14 +2925,14 @@
     {
      "name": "GrainSacks",
      "centre": [
-      7.25,
+      7.025,
       0.65,
-      4.825
+      4.775
      ],
      "size": [
-      1.05,
+      0.6,
       1.8,
-      1.0
+      1.1
      ],
      "euler": [
       0.0,
@@ -3026,9 +2993,944 @@
       1.38,
       4.98
      ]
+    },
+    {
+     "name": "ShopCandle",
+     "position": [
+      14.1,
+      1.59,
+      0.45
+     ]
     }
    ],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      0.45,
+      1.12,
+      4.68
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Spoon",
+     "position": [
+      0.62,
+      1.12,
+      4.66
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Mug",
+     "position": [
+      0.72,
+      1.12,
+      4.64
+     ],
+     "euler": [
+      0.0,
+      60.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_BreadChunk",
+     "position": [
+      0.2,
+      1.12,
+      4.72
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Jug_02",
+     "position": [
+      0.1,
+      1.12,
+      4.98
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 0.42,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+    },
+    {
+     "kit": "Jug_03",
+     "position": [
+      -3.2,
+      1.985,
+      5.06
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_03.prefab"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      -2.92,
+      1.985,
+      5.07
+     ],
+     "euler": [
+      0.0,
+      70.0,
+      0.0
+     ],
+     "scale": 0.42,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+    },
+    {
+     "kit": "SM_ToolHammer_01a",
+     "position": [
+      -2.45,
+      1.985,
+      5.07
+     ],
+     "euler": [
+      90.0,
+      95.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolHammer_01a.prefab"
+    },
+    {
+     "kit": "SM_Bottle_03a",
+     "position": [
+      -2.12,
+      1.985,
+      5.08
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_Bottle_03a.prefab"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      2.6,
+      1.95,
+      3.75
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      2.58,
+      1.95,
+      4.05
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      2.25,
+      0.4,
+      4.85
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -3.0,
+      0.335,
+      0.38
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    },
+    {
+     "kit": "SM_ToolTong_01a",
+     "position": [
+      -0.55,
+      1.205,
+      0.66
+     ],
+     "euler": [
+      90.0,
+      78.0,
+      0.0
+     ],
+     "scale": 0.85,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolTong_01a.prefab"
+    },
+    {
+     "kit": "SM_ToolHammer_01a",
+     "position": [
+      -1.75,
+      1.205,
+      0.64
+     ],
+     "euler": [
+      90.0,
+      100.0,
+      0.0
+     ],
+     "scale": 0.75,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolHammer_01a.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -0.12,
+      0.335,
+      0.15
+     ],
+     "euler": [
+      0.0,
+      15.0,
+      0.0
+     ],
+     "scale": 1.25,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      14.05,
+      0.785,
+      3.25
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "Books_Preset_04",
+     "position": [
+      14.05,
+      0.785,
+      2.6
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Books_Preset_04.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      14.1,
+      1.3,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Book_06",
+     "position": [
+      13.95,
+      1.3,
+      2.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_06.prefab"
+    },
+    {
+     "kit": "Inkpot_01",
+     "position": [
+      14.08,
+      1.3,
+      1.65
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Inkpot_01.prefab"
+    },
+    {
+     "kit": "Paper_03",
+     "position": [
+      14.2,
+      1.304,
+      1.25
+     ],
+     "euler": [
+      0.0,
+      70.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Paper_03.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      11.78,
+      1.885,
+      2.48
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 0.62,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      11.76,
+      1.885,
+      2.72
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 0.55,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      11.78,
+      1.885,
+      1.4
+     ],
+     "euler": [
+      0.0,
+      100.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      11.78,
+      1.335,
+      1.82
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.55,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+    },
+    {
+     "kit": "Jug_02",
+     "position": [
+      11.78,
+      1.335,
+      2.14
+     ],
+     "euler": [
+      0.0,
+      50.0,
+      0.0
+     ],
+     "scale": 0.55,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+    },
+    {
+     "kit": "Jug_03",
+     "position": [
+      11.78,
+      1.335,
+      2.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_03.prefab"
+    },
+    {
+     "kit": "Jug_03",
+     "position": [
+      11.83,
+      1.335,
+      2.72
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_03.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      15.95,
+      0.885,
+      5.14
+     ],
+     "euler": [
+      0.0,
+      5.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "Jug_02",
+     "position": [
+      15.3,
+      1.535,
+      5.14
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 0.55,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      15.62,
+      1.535,
+      5.13
+     ],
+     "euler": [
+      0.0,
+      80.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+    },
+    {
+     "kit": "SM_Rope_Bundle_01",
+     "position": [
+      16.08,
+      1.535,
+      5.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.4,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Rope_Bundle_01.prefab"
+    },
+    {
+     "kit": "SM_Barrel_01",
+     "position": [
+      16.78,
+      0.3,
+      0.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.1,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Barrel_01.prefab"
+    },
+    {
+     "kit": "SM_Barrel_01",
+     "position": [
+      16.08,
+      0.3,
+      0.5
+     ],
+     "euler": [
+      0.0,
+      50.0,
+      0.0
+     ],
+     "scale": 1.1,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Barrel_01.prefab"
+    },
+    {
+     "kit": "SM_ToolShovel_01a",
+     "position": [
+      14.63,
+      0.98,
+      0.17
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.92,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolShovel_01a.prefab"
+    },
+    {
+     "kit": "SM_ToolShovel_01a",
+     "position": [
+      15.7,
+      0.98,
+      0.17
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.92,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolShovel_01a.prefab"
+    },
+    {
+     "kit": "SM_ToolShovel_01a",
+     "position": [
+      16.4133,
+      0.98,
+      0.17
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.92,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_ToolShovel_01a.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      7.2,
+      1.385,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      5.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      7.78,
+      1.385,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.75,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      8.14,
+      1.385,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      80.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      8.46,
+      1.385,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      190.0,
+      0.0
+     ],
+     "scale": 0.66,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "Jug_03",
+     "position": [
+      7.08,
+      1.985,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_03.prefab"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      7.4,
+      1.985,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      8.4,
+      1.985,
+      0.32
+     ],
+     "euler": [
+      0.0,
+      60.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "Book_06",
+     "position": [
+      9.04,
+      1.08,
+      4.86
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_06.prefab"
+    },
+    {
+     "kit": "Inkpot_01",
+     "position": [
+      9.4,
+      1.08,
+      4.78
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Inkpot_01.prefab"
+    },
+    {
+     "kit": "Books_Preset_04",
+     "position": [
+      8.52,
+      1.08,
+      5.08
+     ],
+     "euler": [
+      0.0,
+      10.0,
+      0.0
+     ],
+     "scale": 0.6,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Books_Preset_04.prefab"
+    },
+    {
+     "kit": "Paper_03",
+     "position": [
+      8.64,
+      1.084,
+      4.76
+     ],
+     "euler": [
+      0.0,
+      15.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Paper_03.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      7.02,
+      0.3,
+      4.5
+     ],
+     "euler": [
+      0.0,
+      100.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_01",
+     "position": [
+      7.02,
+      0.3,
+      5.03
+     ],
+     "euler": [
+      0.0,
+      10.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_01.prefab"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      10.5,
+      2.05,
+      0.05
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      10.2,
+      2.05,
+      0.05
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Candle_03",
+     "position": [
+      9.3,
+      1.655,
+      0.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Candle_03.prefab"
+    },
+    {
+     "kit": "Book_05",
+     "position": [
+      9.55,
+      1.655,
+      0.16
+     ],
+     "euler": [
+      0.0,
+      85.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_05.prefab"
+    }
+   ],
    "ladders": [
     {
      "name": "Ladder_Passage",
@@ -3094,6 +3996,21 @@
     {
      "object": "Range_Coal",
      "part": "Coal",
+     "nav": "ignore"
+    },
+    {
+     "object": "Range_Marks",
+     "part": "Marks",
+     "nav": "ignore"
+    },
+    {
+     "object": "Range_Cloth",
+     "part": "Cloth",
+     "nav": "walk"
+    },
+    {
+     "object": "Range_Straw",
+     "part": "Straw",
      "nav": "ignore"
     },
     {
@@ -4159,6 +5076,74 @@
      "nav": "notWalkable"
     }
    ]
+  },
+  {
+   "name": "EdricStool",
+   "position": [
+    0.45,
+    0.4,
+    4.12
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "meshes": []
+  },
+  {
+   "name": "StoreStool",
+   "position": [
+    9.1,
+    0.3,
+    4.22
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "meshes": []
   }
  ],
  "anchors": {
@@ -4295,5 +5280,84 @@
    -12.5,
    -5.0
   ]
- }
+ },
+ "containers": [
+  {
+   "name": "EdricBox",
+   "kind": "Container_WorkerBox_A",
+   "room": "roomEdric",
+   "position": [
+    -1.25,
+    0.4,
+    2.6
+   ],
+   "yaw": 0.0,
+   "lock": "Beginner",
+   "owner": "Blacksmith",
+   "items": [
+    {
+     "item": "Item_Gold",
+     "count": 12
+    },
+    {
+     "item": "Item_ClayPipe",
+     "count": 1
+    },
+    {
+     "item": "Item_Beer",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "name": "KeeperBox",
+   "kind": "Container_WorkerBox_B",
+   "room": "roomBack",
+   "position": [
+    7.84,
+    0.3,
+    5.02
+   ],
+   "yaw": 180.0,
+   "lock": "Beginner",
+   "owner": "Storekeeper",
+   "items": [
+    {
+     "item": "Item_Gold",
+     "count": 14
+    },
+    {
+     "item": "Item_BoneComb",
+     "count": 1
+    },
+    {
+     "item": "Item_TallowCandle",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "TillBox",
+   "kind": "Container_Strongbox",
+   "room": "roomShop",
+   "position": [
+    12.85,
+    0.3,
+    0.38
+   ],
+   "yaw": 0.0,
+   "lock": "Expert",
+   "owner": "Storekeeper",
+   "items": [
+    {
+     "item": "Item_Gold",
+     "count": 35
+    },
+    {
+     "item": "Item_PewterGoblet",
+     "count": 1
+    }
+   ]
+  }
+ ]
 }

@@ -199,6 +199,24 @@ class Ground:
         return max(self.raw(x + dx, z + dz) for dx in (-r, 0, r) for dz in (-r, 0, r))
 
 
+def course_uv(corners, n):
+    """UVs of a rubble face from the model's own space (`corners` in the prefab frame, `n` its normal in Blender's): U along
+    the wall, V up, STONE_TILE metres per tile, so the courses of a coursed texture run level from one box to the next. A face
+    seen from above takes x, z; a wall that stands askew (30 to 60 degrees) takes its own direction, or it would be squeezed."""
+    nx, ny, nz = -n[0], n[2], -n[1]
+    size = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+    x, y, z = abs(nx) / size, abs(ny) / size * 0.8, abs(nz) / size
+    if y > x and y > z:
+        return [(c[0] / STONE_TILE, c[2] / STONE_TILE) for c in corners]
+    if min(x, z) > 0.577 * max(x, z):
+        flat = math.hypot(nx, nz)
+        ax, az = nz / flat, -nx / flat
+        if (ax if x < z else az) < 0:   # the same way round as the axis it is nearest to
+            ax, az = -ax, -az
+        return [((c[0] * ax + c[2] * az) / STONE_TILE, c[1] / STONE_TILE) for c in corners]
+    return [(c[2 if x > z else 0] / STONE_TILE, c[1] / STONE_TILE) for c in corners]
+
+
 class Mesh:
     """Collects faces for one object. `rng` is shared so one seed gives one building."""
 
@@ -210,7 +228,7 @@ class Mesh:
     def hexa(self, corners, local, grain, mat, skip=(), mode="plank"):
         """Eight corners indexed by bits (x, y, z of the piece's own frame); `local` are the same corners in
         that frame, in metres, for the UVs. `skip` drops faces: (axis, 0 | 1) pairs. Modes: plank (one plank
-        of the wood texture), stone (box projection), iron (inside the plain patch of the iron atlas)."""
+        of the wood texture), stone (box projection; rubble is laid in level courses, see course_uv), iron (inside the plain patch of the iron atlas)."""
         rng = self.rng
         row = (rng.randrange(ROWS) + 0.5) / ROWS
         shift = rng.random()
@@ -234,7 +252,9 @@ class Mesh:
                 mid = [sum(q[k] for q in p) / 4.0 for k in range(3)]
                 if sum(n[k] * (mid[k] - centre_b[k]) for k in range(3)) < 0:
                     idx.reverse()
-                if mode == "stone":
+                if mode == "stone" and mat == RUBBLE:
+                    uv = course_uv([corners[i] for i in idx], n)
+                elif mode == "stone":
                     tile = TILE_OF.get(mat, STONE_TILE)
                     uv = [(off[0] + local[i][b] / tile, off[1] + local[i][c] / tile) for i in idx]
                 elif mode == "iron":

@@ -357,7 +357,7 @@ namespace Game.Editor.World
             return go.transform;
         }
 
-        /// <summary>Instantiates a kit prefab by name as a nested prefab, with its own colliders switched off.</summary>
+        /// <summary>Instantiates a kit prefab by name as a nested prefab, with its own colliders switched off; or a game prefab of <see cref="SiteGoods"/>, as it is.</summary>
         internal static Transform Piece(string kitName, Transform parent, Vector3 localPosition)
         {
             string path = KitPath(kitName);
@@ -370,7 +370,9 @@ namespace Game.Editor.World
             }
             var go = (GameObject)PrefabUtility.InstantiatePrefab(asset, parent);
             go.transform.localPosition = localPosition;
-            // The shell has its own box colliders; the pieces' mesh colliders would only snag the player.
+            // The shell has its own box colliders; the pieces' mesh colliders would only snag the player. The game's own
+            // furniture and seats (SiteGoods) keep theirs: a table, a chair and a bed are things one bumps into.
+            if (SiteGoods.Path(kitName) != null) return go.transform;
             foreach (Collider collider in go.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
             return go.transform;
         }
@@ -383,6 +385,7 @@ namespace Game.Editor.World
 
         internal static string KitPath(string kitName)
         {
+            if (SiteGoods.Path(kitName) is { } own) return own;
             if (_kit == null)
             {
                 _kit = new Dictionary<string, string>();

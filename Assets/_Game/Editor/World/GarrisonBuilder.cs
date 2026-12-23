@@ -46,7 +46,6 @@ namespace Game.Editor.World
         private static readonly string[] Needed = { BARRACKS, STAFF, TOWER };
         internal const int VERSION = 1;
         private const float POSE_TOLERANCE = 0.05f;
-        private const string MATERIAL_PREFIX = "M_Camp_";
 
         // The terrain grid the model stands on, world x, z.
         private const float GRID_MIN_X = -51f, GRID_MAX_X = -8f, GRID_MIN_Z = -49f, GRID_MAX_Z = -18f, GRID_STEP = 0.5f;
@@ -57,19 +56,19 @@ namespace Game.Editor.World
             ("HearthFire", new Color(1f, 0.6f, 0.32f), 6f, 8f), ("SergeantCandle", new Color(1f, 0.6f, 0.32f), 2.5f, 5f),
             ("BarracksLantern", new Color(1f, 0.7f, 0.42f), 4f, 6f), ("PorchLantern", new Color(1f, 0.7f, 0.42f), 4.5f, 7f),
             ("GateLantern", new Color(1f, 0.7f, 0.42f), 5f, 7f), ("SecondGateLantern", new Color(1f, 0.7f, 0.42f), 4f, 6f),
+            ("DoorEndLantern", new Color(1f, 0.7f, 0.42f), 4f, 6f), ("ArmouryCandle", new Color(1f, 0.6f, 0.32f), 2f, 5f),
+            ("ClerkCandle", new Color(1f, 0.6f, 0.32f), 2f, 5f), ("LedgerCandle", new Color(1f, 0.6f, 0.32f), 2f, 5f),
         };
 
         /// <summary>The slots the warehouse's materials don't cover, or that this model uses for something else (its earth is charcoal, its cloth sackcloth).</summary>
-        internal static readonly (string slot, string material)[] Slots =
-        {
+        internal static readonly (string slot, string material)[] Slots = SiteInteriors.WithInside(
             ("Wh_Earth", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Charcoal.mat"),
             ("Wh_Tarp", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_SackCloth.mat"),
             ("Ga_Log", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_PalisadeLog.mat"),
             ("Ga_LogTip", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_NewLog.mat"),
             ("Ga_Straw", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_StrawPale.mat"),
             ("Ga_Canvas", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Tarp.mat"),
-            ("Ga_Linen", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Linen.mat"),
-        };
+            ("Ga_Linen", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Linen.mat"));
 
         /// <summary>
         /// Points are x, y, z, yaw; rooms and doorways x, x, y, y, z, z; each in the frame of the piece it belongs to.
@@ -101,9 +100,9 @@ namespace Game.Editor.World
         /// <summary>The six beds, west to east, and how far from its middle each owner stands to get in: past the chest at its foot.</summary>
         private static readonly (string path, string anchor, float approach)[] Beds =
         {
-            ("/Quests/TitheBarnShortfall/BarnGuardBed", "bed0", 1.6f), ("/SmugglersTunnel/GateGuardBed", "bed1", 2.2f),
-            ("/Camp/Garrison/GuardBed_FarmWatch", "bed2", 1.6f), ("/Camp/Garrison/GuardBed_QuarryRoad", "bed3", 2.2f),
-            ("/Camp/Garrison/GuardBed_SideEntrance", "bed4", 1.6f), ("/Camp/Garrison/GuardBed_NorthPost", "bed5", 1.6f),
+            ("/Quests/TitheBarnShortfall/BarnGuardBed", "bed0", 2.2f), ("/SmugglersTunnel/GateGuardBed", "bed1", 2.2f),
+            ("/Camp/Garrison/GuardBed_FarmWatch", "bed2", 2.2f), ("/Camp/Garrison/GuardBed_QuarryRoad", "bed3", 2.2f),
+            ("/Camp/Garrison/GuardBed_SideEntrance", "bed4", 2.1f), ("/Camp/Garrison/GuardBed_NorthPost", "bed5", 2.1f),
         };
 
         /// <summary>What else of the scene's stands in the barracks: chests and the things on the table.</summary>
@@ -113,6 +112,9 @@ namespace Game.Editor.World
             ("/Camp/TradeGoods/Garrison/Guard_ClayJug", "jug"), ("/Camp/TradeGoods/Garrison/Guard_PewterGoblet", "goblet"),
             ("/Camp/TradeGoods/Garrison/Guard_TallowCandle", "tallowCandle"), ("/Camp/TradeGoods/Garrison/Guard_TinMug", "tinMug"),
         };
+
+        /// <summary>The two chests that were here before the kit's: same objects, ids and contents, drawn as footlockers like the others.</summary>
+        private static readonly string[] Footlockers = { "/SmugglersTunnel/GateGuardChest", "/Camp/TradeGoods/Garrison/GuardFootlocker_QuarryRoad" };
 
         /// <summary>The bench and the guards' spots of the yard, and the small piece each goes with (left alone when that piece was deleted).</summary>
         private static readonly (string path, string piece, string anchor)[] InTheYard =
@@ -235,6 +237,7 @@ namespace Game.Editor.World
                     return false;
                 }
                 foreach (JToken light in piece["lights"]) lights.Add((string)light["name"]);
+                foreach (JToken lantern in piece["lanterns"]) lights.Add((string)lantern["name"]);
             }
             foreach ((string needed, Color _, float _, float _) in Lights)
                 if (!lights.Contains(needed))
@@ -539,8 +542,8 @@ namespace Game.Editor.World
                     if ((string)mesh["part"] == BANNER) continue;   // takes the flag material
                     foreach (Material material in renderer.sharedMaterials)
                     {
-                        if (material != null && material.name.StartsWith(MATERIAL_PREFIX)) continue;
-                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to {MATERIAL_PREFIX}* (model importer, Materials tab).");
+                        if (material != null && SiteInteriors.IsCampOrKit(material.name)) continue;
+                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* or M_Int_* (model importer, Materials tab; Tools/World/Build Interior Kit makes the M_Int_ ones).");
                         complete = false;
                     }
                 }
@@ -647,6 +650,7 @@ namespace Game.Editor.World
                 if (found.TryGetValue(path, out Transform bed) && (!bed.TryGetComponent(out Bed _) || Approach(bed) == null)) missing.Add($"a Bed with an NPC approach on {path}");
             }
             LoadOwners(missing, out ScriptableObject company, out ScriptableObject member);
+            SiteInteriors.Check(SiteInteriors.Garrison, missing);
             if (missing.Count > 0)
             {
                 GameLog.Error(TAG, $"Open StartingTown first. Missing: {string.Join("; ", missing)}; nothing changed.");
@@ -663,6 +667,7 @@ namespace Game.Editor.World
                 EditorUtility.SetDirty(point);
             }
             foreach ((string path, string anchor) in Things) Move(found[path], barracks, facts.Anchor(anchor));
+            foreach (string chest in Footlockers) ContainerPlacer.Reskin(found[chest], "Chest_Footlocker");
             foreach ((string path, string piece, string anchor) in InTheYard)
                 if (pieces.Find(piece) is Transform with && with != null) Move(found[path], with, facts.Anchor(anchor));
             Move(Spot(found[SPOTS], WATCHMAN_SPOT), tower, facts.Anchor("watchman"));
@@ -682,9 +687,10 @@ namespace Game.Editor.World
                 cleared++;
             }
 
+            string furnished = SiteInteriors.Place(SiteInteriors.Garrison);
             int built = BuildAreas(found[AREAS], pieces, facts, company, member, false);
             EditorSceneManager.MarkSceneDirty(pieces.gameObject.scene);
-            GameLog.Info(TAG, $"Garrison settled: {Beds.Length} beds, chests, the table's things, the bench and seven spots; {cleared} props moved out of the front wall; {built} restricted areas built, " +
+            GameLog.Info(TAG, $"Garrison settled: {Beds.Length} beds, chests, the table's things, the bench and seven spots; {furnished}; {cleared} props moved out of the front wall; {built} restricted areas built, " +
                               $"{2 - built} left as they are (hand-owned; Tools/World/Reset Garrison Restricted Areas rebuilds them). Rebake and save.");
             return true;
         }

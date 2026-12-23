@@ -179,6 +179,7 @@ rules here. Don't duplicate a rule that already lives in `project-context.md` or
 | Art direction | `Art/ART_DIRECTION.md` | Shared palette, materials vocabulary, banned prompt words, per-asset-type direction — read before any art prompt |
 | Environment / ruins | `Art/Environment/CLAUDE.md` (+ `ANCIENT_CIVILIZATION.md`, `RUINS_LOOK_TEST.md`) | Ancient-civilization direction (open; v1 archived; pack placeholders allowed), ruins prompt templates (v1); topic file: look-test batch + verdict log |
 | Camp kit | `Art/Environment/Camp/CLAUDE.md` (+ `WAREHOUSE_CONCEPTS.md`, `PALISADE_CONCEPTS.md`, `BROKEN_STRETCH_CONCEPTS.md`, `GANG_HOUSE_CONCEPTS.md`) | Worker camp kit rules (wall modules, roofs, scale, kit lights, custom Blender pieces, round logs); topic files: warehouse, palisade and broken-stretch reference captures, artwork prompts and build briefs |
+| Interior kit | `Art/Environment/Interior/CLAUDE.md` | Interior textures and `M_Int_*` materials, kit furniture, beds, stations, chests and meal things: pipeline, the material swap of a building, pack props to use with it |
 | UI art | `Art/UI/CLAUDE.md` (+ `UI_METRICS.md`) | UI sprite catalog + prompt template, sprite import recipe, `UILayoutCapture` (measure / preview); topic file: UI metrics, screen catalog |
 | Inventory filter glyphs | `Art/UI/Inventory/CLAUDE.md` | Filter-glyph icon prompt and import settings |
 | Origin illustrations | `Art/UI/Origins/CLAUDE.md` | Origin pick artwork: illustration prompt template + per-origin scenes, import, `OriginSO._artwork` |

@@ -49,32 +49,33 @@ namespace Game.Editor.World
         internal const int VERSION = 1;
         private const float POSE_TOLERANCE = 0.05f;
         private const float SINK = 0.5f;                                                 // m under the cellar's floor
-        private const string MATERIAL_PREFIX = "M_Camp_";
 
         // The terrain grid the model stands on, world x, z.
         private const float GRID_MIN_X = -36f, GRID_MAX_X = -4f, GRID_MIN_Z = -36f, GRID_MAX_Z = -8f, GRID_STEP = 0.5f;
 
-        /// <summary>The lamps, to be judged in Play at 23:00: each lights a few metres and no more.</summary>
-        private static readonly (string name, Color color, float intensity, float range)[] Lights =
+        private static readonly Color Lantern = new Color(1f, 0.6f, 0.29f), Candle = new Color(1f, 0.6f, 0.32f);
+
+        /// <summary>The lamps, to be judged in Play at 23:00: each lights a few metres and no more. The candles upstairs stand on a dish of the goods.</summary>
+        private static readonly (string piece, string name, Color color, float intensity, float range)[] Lights =
         {
-            ("HallLantern", new Color(1f, 0.7f, 0.42f), 11f, 11f), ("GuardsLantern", new Color(1f, 0.7f, 0.42f), 3.5f, 6f), ("DoorLantern", new Color(1f, 0.7f, 0.42f), 5f, 7f),
-            ("KitchenLantern", new Color(1f, 0.7f, 0.42f), 4f, 6f), ("GalleryCandle", new Color(1f, 0.6f, 0.32f), 2.5f, 5f), (CELLAR_LANTERN, new Color(1f, 0.7f, 0.42f), 3.5f, 6f),
+            (HOUSE, "HallLantern", Lantern, 14f, 12f), (HOUSE, "GuardsLantern", Lantern, 3.5f, 6f), (HOUSE, "DoorLantern", Lantern, 6f, 7f),
+            (HOUSE, "KitchenLantern", Lantern, 6f, 7f), (HOUSE, "GalleryCandle", Candle, 2.5f, 5f), (CELLAR, CELLAR_LANTERN, Lantern, 3.5f, 6f),
+            ("Room_1", "Room1Candle", Candle, 3f, 6f), ("Room_2", "Room2Candle", Candle, 3f, 6f), ("Room_3", "Room3Candle", Candle, 3f, 6f),
+            ("Dormitory", "DormitoryCandle", Candle, 3.5f, 7f), ("KeeperRoom", "KeeperCandle", Candle, 4f, 7f), ("KitchenTable", "KitchenCandle", Candle, 3f, 7f),
         };
 
-        /// <summary>The three fires: worked up in these hours, banked to embers the rest of the day. A night light would leave the room dark until dusk. <c>faces</c>: the way its mouth opens along z.</summary>
+        /// <summary>The two hearths (the kitchen's oven is a cooking station of the scene, with its own fire): worked up in these hours, banked to embers the rest of the day. A night light would leave the room dark until dusk. <c>faces</c>: the way its mouth opens along z.</summary>
         internal static readonly (string name, float start, float end, float intensity, float range, float faces)[] Hearths =
         {
-            ("HallHearthFire", 9f, 23.9f, 12f, 11f, 1f), ("GuardsHearthFire", 9f, 23.9f, 7f, 7f, -1f), ("KitchenHearthFire", 5f, 23.5f, 7f, 7f, -1f),
+            ("HallHearthFire", 9f, 23.9f, 14f, 11f, 1f), ("GuardsHearthFire", 9f, 23.9f, 7f, 7f, -1f),
         };
 
         /// <summary>The slots the warehouse's materials don't cover, or that this model uses for something else (its earth is charcoal, its cloth sackcloth).</summary>
-        internal static readonly (string slot, string material)[] Slots =
-        {
+        internal static readonly (string slot, string material)[] Slots = SiteInteriors.WithInside(
             ("Wh_Earth", MATERIALS + "M_Camp_Charcoal.mat"), ("Wh_Tarp", MATERIALS + "M_Camp_SackCloth.mat"),
             ("Ga_Log", MATERIALS + "M_Camp_PalisadeLog.mat"), ("Ga_LogTip", MATERIALS + "M_Camp_NewLog.mat"), ("Ga_Straw", MATERIALS + "M_Camp_StrawPale.mat"),
             ("Ga_Canvas", MATERIALS + "M_Camp_Tarp.mat"), ("Ga_Linen", MATERIALS + "M_Camp_Linen.mat"),
-            ("Sm_Wool", MATERIALS + "M_Camp_WoolBlanket.mat"), ("Sm_Clay", MATERIALS + "M_Camp_Clay.mat"), ("Sm_Earth", MATERIALS + "M_Camp_Earth.mat"),
-        };
+            ("Sm_Wool", MATERIALS + "M_Camp_WoolBlanket.mat"), ("Sm_Clay", MATERIALS + "M_Camp_Clay.mat"), ("Sm_Earth", MATERIALS + "M_Camp_Earth.mat"));
 
         /// <summary>
         /// Points are x, y, z, yaw; rooms and doorways x, x, y, y, z, z: all in the frame of <c>House</c>, but the last four, in
@@ -233,7 +234,7 @@ namespace Game.Editor.World
                 foreach (JToken light in piece["lights"]) lights.Add((string)piece["name"] + "/" + (string)light["name"]);
             }
             var wanted = new List<string>();
-            foreach ((string name, Color _, float _, float _) in Lights) wanted.Add((name == CELLAR_LANTERN ? CELLAR : HOUSE) + "/" + name);
+            foreach ((string piece, string name, Color _, float _, float _) in Lights) wanted.Add(piece + "/" + name);
             foreach ((string name, float _, float _, float _, float _, float _) in Hearths) wanted.Add(HOUSE + "/" + name);
             foreach (string needed in wanted)
                 if (!lights.Contains(needed))
@@ -456,7 +457,7 @@ namespace Game.Editor.World
                 }
                 Object.DestroyImmediate(source);   // every mesh went to its piece
                 foreach (Light light in pieces.GetComponentsInChildren<Light>(true))
-                    foreach ((string name, Color color, float intensity, float range) in Lights)
+                    foreach ((string _, string name, Color color, float intensity, float range) in Lights)
                         if (light.transform.parent.name == name)
                         {
                             light.color = color;
@@ -580,8 +581,8 @@ namespace Game.Editor.World
                     }
                     foreach (Material material in renderer.sharedMaterials)
                     {
-                        if (material != null && material.name.StartsWith(MATERIAL_PREFIX)) continue;
-                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to {MATERIAL_PREFIX}* (model importer, Materials tab).");
+                        if (material != null && SiteInteriors.IsCampOrKit(material.name)) continue;
+                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* or M_Int_* (model importer, Materials tab; Tools/World/Build Interior Kit makes the M_Int_ ones).");
                         complete = false;
                     }
                 }
@@ -753,7 +754,7 @@ namespace Game.Editor.World
         /// <summary>
         /// Settles what the scene owns in the tavern, which Sites must have seated: opens the cellar's holes in the terrain,
         /// hangs the four doors upstairs (under <c>Camp/ShortMeasure</c>, unlocked, found again by name on a rerun), puts Harl's
-        /// night spot on the road side, and moves the user's food rack out of the ration store once. The two restricted areas
+        /// night spot on the road side, moves the user's food rack out of the ration store once, and furnishes the rooms (<see cref="SiteInteriors"/>). The two restricted areas
         /// (the house's back rooms; the guards' corner, legal while the player is of the Company) are hand-owned: built only
         /// when missing, and only <see cref="ResetAreas"/> rebuilds them. Everything is checked before anything changes; it
         /// never saves and never bakes.
@@ -774,6 +775,7 @@ namespace Game.Editor.World
             LoadOwners(missing, out ScriptableObject company, out ScriptableObject member);
             string problem = null;
             if (missing.Count == 0 && !HolesFit(terrain, facts, out problem)) missing.Add(problem);
+            SiteInteriors.Check(SiteInteriors.ShortMeasure, missing);
             if (missing.Count > 0)
             {
                 GameLog.Error(TAG, $"Open StartingTown first. Missing: {string.Join("; ", missing)}; nothing changed.");
@@ -813,9 +815,10 @@ namespace Game.Editor.World
             }
             Move(harl.transform, house, facts.Anchor("roadSpot"));
 
+            string furnished = SiteInteriors.Place(SiteInteriors.ShortMeasure);
             int built = BuildAreas(areas.transform, pieces, facts, company, member, false);
             EditorSceneManager.MarkSceneDirty(pieces.gameObject.scene);
-            GameLog.Info(TAG, $"Short Measure settled: {opened} terrain cell(s) opened and {sunk} corner(s) sunk for the cellar{(sunk > 0 ? " (run Tools/World/Capture Area 1 Terrain Sculpt)" : "")}, {Doors.Length} doors hung, Harl's night spot on the road side{(racked ? ", the food rack moved into the yard" : "")}; " +
+            GameLog.Info(TAG, $"Short Measure settled: {opened} terrain cell(s) opened and {sunk} corner(s) sunk for the cellar{(sunk > 0 ? " (run Tools/World/Capture Area 1 Terrain Sculpt)" : "")}, {Doors.Length} doors hung, Harl's night spot on the road side{(racked ? ", the food rack moved into the yard" : "")}; {furnished}; " +
                               $"{built} restricted areas built, {2 - built} left as they are (hand-owned; Tools/World/Reset Short Measure Restricted Areas rebuilds them). Rebake and save.");
             return true;
         }

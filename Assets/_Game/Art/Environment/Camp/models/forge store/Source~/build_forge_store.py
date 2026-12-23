@@ -12,7 +12,10 @@ Writes  ../ForgeStore.fbx, ../ForgeStore.json (pieces with their colliders, walk
 
 The mesh helpers, materials and FBX export are the warehouse's, the piece helpers the fishery's and the rubble walls
 the Stoneworks': this script loads ../../stoneworks/Source~/build_stoneworks.py as a library, which loads the others
-(Camp/CLAUDE.md -> One wood, by construction). In Unity two slots are remapped (ForgeStoreBuilder.Slots): Wh_Earth is
+(Camp/CLAUDE.md -> One wood, by construction). Other site scripts load this one the same way, so `ForgeStore` stays as it was
+built first; `ForgeStoreSite` is the site itself: its insides come from interior_surfaces.py and interior_dressing.py, beside
+build_warehouse.py (faces that look into a room take the In_* slots, the furniture is the interior kit's, named in the parts
+file: `goods`, `containers`). In Unity two slots are remapped (ForgeStoreBuilder.Slots): Wh_Earth is
 charcoal (the workshop's cinder floor, the bunker, the hearth), Wh_Tarp sackcloth.
 
 Frame (the prefab's): the world's axes, origin at world (CENTRE x, y 0, CENTRE z), the layout's `forge`. The ground
@@ -38,6 +41,10 @@ WOOD, FRAME, SHINGLE, PALE, RUBBLE, IRON, ROPE, TAR, EARTH, TARP = (
     _LIB[n] for n in ("WOOD", "FRAME", "SHINGLE", "PALE", "RUBBLE", "IRON", "ROPE", "TAR", "EARTH", "TARP"))
 COAL = EARTH                          # remapped to charcoal in the model importer
 CLOTH = TARP                          # remapped to sackcloth
+
+_DRESSING = runpy.run_path(os.path.join(_MODELS, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+Room = _DRESSING["Room"]
+STRAW = 26                            # this script's own slot, after the interior's (Fs_Straw)
 
 # --- Build brief (world x, y, z) ------------------------------------------------------------------
 CENTRE = (-23.5, -4.0)                # the layout's forge: the prefab's origin
@@ -101,7 +108,7 @@ PORCH_GOODS = (-5.4, -3.2)
 PORCH_BENCH = (-5.72, 0.45, 90.0)
 
 NOT_WALKABLE = ("Roof", "Props", "Furniture")
-IGNORED = ("Iron", "Rope", "Straw", "Coal", "Ladder_Passage", "Ladder_Back")   # the rest is baked as it is
+IGNORED = ("Iron", "Rope", "Straw", "Coal", "Ladder_Passage", "Ladder_Back", "Marks", "Hang")   # the rest is baked as it is
 
 
 def forge_y(x):
@@ -114,6 +121,13 @@ def loft_y(x):
 
 def store_y(z):
     return STORE_RIDGE[1] - abs(z - STORE_RIDGE[0]) * STORE_RIDGE[2]
+
+
+# Night lights that need no mesh: a flame over a candle dish of the goods, or a kit lantern hung from a beam (piece, list, name, point in
+# the piece's frame). In step with the goods: a candle that moves takes its light along.
+NIGHT_LIGHTS = (
+    ("Range", "lights", "ShopCandle", (14.1, 1.59, 0.45)),
+)
 
 
 class ForgeStore(Stoneworks):
@@ -142,7 +156,7 @@ class ForgeStore(Stoneworks):
             for box in p[boxes]:
                 c = box["centre"]
                 box["centre"] = [round(c[0] - cx, 4), c[1], round(c[2] - cz, 4)]
-        for points in ("lanterns", "lights", "ladders"):
+        for points in ("lanterns", "lights", "ladders", "goods"):
             for point in p[points]:
                 c = point["position"]
                 point["position"] = [round(c[0] - cx, 4), c[1], round(c[2] - cz, 4)]
@@ -1151,9 +1165,318 @@ class ForgeStore(Stoneworks):
         self.anchor("storeFeature", *STORE_FEATURE)      # world x, z: the layout's company-store
 
 
+SiteDressing, IN = _DRESSING["bind"](first=10, centre=CENTRE, lib=globals())
+EDRIC_DRAWS, SHOP_DRAWS, BACK_DRAWS = 1214, 4153, 2697   # random numbers the first furniture took: what is built after it keeps its shape
+
+
+class ForgeStoreSite(SiteDressing, ForgeStore):
+    """The forge and store themselves; `ForgeStore` alone is what the other site scripts build on."""
+    def __init__(self, seed=57):
+        super().__init__(seed)
+        self.containers, self.split = [], {}
+
+    def build(self):
+        self.piece("Range", CENTRE[0], CENTRE[1], 0.0, base=0.0)
+        self.forge()
+        with self.drawing(0):
+            self.rng.seed(70)
+            self.workshop()
+        self.loft()
+        self.store()
+        self.insides()
+        self.end_range()
+        self.yard()
+        self.furniture()
+        self.anchor("storeFeature", *STORE_FEATURE)      # world x, z: the layout's company-store
+
+    def insides(self):
+        """World coordinates, as the range is written: every room's air, under its own roof."""
+        forge, loft, store = ("z", FORGE_RIDGE[0], FORGE_RIDGE[1] - 0.02, FORGE_RIDGE[2]), ("z", LOFT_RIDGE[0], LOFT_RIDGE[1] - 0.02, LOFT_RIDGE[2]), ("x", STORE_RIDGE[0], STORE_RIDGE[1] - 0.02, STORE_RIDGE[2])
+        x0, x1, z0, z1 = HEARTH
+        self.split["Range"] = IN.piece(self._p["meshes"], [
+            Room(FORGE[0] + 0.2, -21.05, 0.25, WALL_TOP - 0.1, -7.6, -1.9), Room(FORGE[0] + 0.05, FORGE[1] - 0.05, WALL_TOP - 0.1, 9.0, -8.0, -1.9, roof=forge),
+            Room(FORGE[0] + 0.2, FORGE[1] - 0.17, 0.35, 9.0, -1.9, 1.42, roof=forge),
+            Room(LOFT[0] + 0.03, LOFT[1] - 0.05, 3.12, 9.0, LOFT[2] + 0.03, LOFT[3] - 0.03, roof=loft),
+            Room(STORE[0] - 0.05, STORE[1] - 0.13, 0.25, 9.0, STORE[2] + 0.13, STORE[3] - 0.13, roof=store)],
+            hearths=[(x0 + 0.3, x1 - 0.3, HEARTH_TOP - 0.08, 2.3, z0 + 0.1, z1 + 0.05)], cut=("Roof",), min_cut=0.4)
+
+    def table_top(self, name, x, z, hx, hz, top, y=0.0):
+        """A plank table on four legs with the kit's scrubbed top."""
+        furn = self.m("Furniture")
+        for r0, r1 in furn.rows(*((z - hz, z + hz) if hx >= hz else (x - hx, x + hx)), 0.17):
+            a, b = ((x - hx, r0 + 0.001), (x + hx, r1 - 0.001)) if hx >= hz else ((r0 + 0.001, z - hz), (r1 - 0.001, z + hz))
+            furn.box((a[0], y + top - 0.05, a[1]), (b[0], y + top, b[1]), 0 if hx >= hz else 2, self.TOP)
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                a, b = x + sx * (hx - 0.1), z + sz * (hz - 0.08)
+                furn.box((a - 0.04, y, b - 0.04), (a + 0.04, y + top - 0.05, b + 0.04), 1, self.OAK)
+        for sz in (-1, 1):
+            furn.box((x - hx + 0.1, y + top - 0.16, z + sz * (hz - 0.08) - 0.014), (x + hx - 0.1, y + top - 0.05, z + sz * (hz - 0.08) + 0.014), 0, self.OAK)
+        self.solid(name, (x - hx, y, z - hz), (x + hx, y + top, z + hz), block=0.05)
+
+    def peg_rail(self, a, b, y, line, out):
+        """A rail of pegs on a wall square to z: from x `a` to `b`; `out`: +1 or -1, the way the pegs point."""
+        props = self.m("Props")
+        lo, hi = sorted((line, line + out * 0.03))
+        props.box((a, y, lo), (b, y + 0.09, hi), 0, self.OAK)
+        n = max(2, int(round((b - a) / 0.4)) + 1)
+        for k in range(n):
+            x = a + 0.08 + (b - a - 0.16) * k / (n - 1)
+            props.log((x, y + 0.045, line + out * 0.02), (x, y + 0.075, line + out * 0.13), 0.012, WOOD, sides=6, rings=2, wobble=0.0)
+        return [a + 0.08 + (b - a - 0.16) * k / (n - 1) for k in range(n)]
+
+    def box_of(self, x, y, z, hx, hz, h, yaw=0.0, lid=True):
+        """A nailed goods box: planks on battens, half its lid left off."""
+        rng, f, m = self.rng, Frame((x, y, z), yaw), self.m("Furniture")
+        for s in (-1, 1):
+            f.box(m, (s * (hx - 0.012) - 0.012, 0.01, -hz + 0.012), (s * (hx - 0.012) + 0.012, h, hz - 0.012), 2, self.BOARD)
+            f.box(m, (-hx, 0.01, s * hz - 0.012), (hx, h, s * hz + 0.012), 0, self.BOARD)
+            for k in range(2):
+                f.box(m, (-hx + 0.05 + (hx * 2 - 0.15) * k, 0.0, s * (hz + 0.012) - 0.01), (-hx + 0.1 + (hx * 2 - 0.15) * k, h, s * (hz + 0.012) + 0.01), 1, self.OAK)
+        f.box(m, (-hx + 0.02, 0.01, -hz + 0.01), (hx - 0.02, 0.03, hz - 0.01), 0, self.BOARD)
+        n = 3
+        for k in range(n if lid else 1):
+            z0, z1 = -hz - 0.01 + (2 * hz + 0.02) * k / n, -hz - 0.01 + (2 * hz + 0.02) * (k + 1) / n
+            f.box(m, (-hx - 0.012, h, z0 + 0.002), (hx + 0.012 + rng.uniform(-0.01, 0.01), h + 0.018, z1 - 0.002), 0, self.BOARD)
+
+    def folded(self, x, y, z, hx, hz, h, mat=None):
+        self.m("Cloth").framed((x, y + h * 0.5, z), (1, 0, 0), (0, 1, 0), (0, 0, 1), (hx, h * 0.5, hz), 0, CLOTH if mat is None else mat, mode="stone", jitter=0.07)
+
+    def pile(self, x, y, z, hx, hz, n, h=0.045):
+        for k in range(n):
+            self.folded(x + self.rng.uniform(-0.015, 0.015), y + k * h, z + self.rng.uniform(-0.015, 0.015), hx, hz, h + 0.004)
+
+    def tag(self, x, y, z, along_x, strokes):
+        """A price tag on a shelf's edge: a pale chip on a nail, tallied in charcoal. Its face looks along +x, or (along_x) -z."""
+        props, r = self.m("Props"), self.rng.uniform(-0.004, 0.004)
+        lo, hi = ((x - 0.035, y - 0.05, z - 0.006), (x + 0.035, y, z)) if along_x else ((x, y - 0.05, z - 0.035), (x + 0.006, y, z + 0.035))
+        props.box(lo, hi, 0 if along_x else 2, PALE)
+        for k in range(strokes):
+            d = -0.022 + k * 0.011
+            if along_x:
+                props.box((x + d - 0.0018, y - 0.04 + r, z - 0.0072), (x + d + 0.0018, y - 0.012 + r, z - 0.0055), 1, TAR, skip=((0, 0), (0, 1), (1, 0), (1, 1), (2, 1)))
+            else:
+                props.box((x + 0.0055, y - 0.04 + r, z + d - 0.0018), (x + 0.0072, y - 0.012 + r, z + d + 0.0018), 1, TAR, skip=((0, 0), (1, 0), (1, 1), (2, 0), (2, 1)))
+
+    # -- the workshop ------------------------------------------------------------------------------
+    def workshop(self):
+        """What lies about round Edric's fire; the anvil, its stump, the bench and the grindstone are pieces or the scene's own."""
+        F, rim = SHOP_FLOOR, HEARTH_TOP + 0.045
+        self.goods((("Bucket_01", -26.5, F, -3.62, 30.0), ("SM_ToolTong_01a", -24.05, rim, -3.34, 78.0, 0.85, (90.0, 0.0)), ("SM_ToolHammer_01a", -25.25, rim, -3.36, 100.0, 0.75, (90.0, 0.0)),
+                    ("SM_WickedBasket_01a", -23.62, F, -3.85, 15.0, 1.25)))
+        self.lumps(self.m("Coal"), -23.62, F + 0.1, -3.85, 0.16, 0.1, 0.09, 12, size=(0.05, 0.09))
+        for a, b, y in ((-25.9, -25.42, 2.9), (-23.98, -23.45, 2.9)):                                   # smoke on the wall beside the stack
+            self.mark(self.MARK_SOOT, (a, -2.115), (b, -2.115), 0.5, 0.0, (0.0, 1.0), up=(2.35, 3.1, (0.0, -1.0)))
+        self.mark(self.MARK_SOOT, (CHIMNEY[0] + 0.05, CHIMNEY[2] - 0.03), (CHIMNEY[1] - 0.05, CHIMNEY[2] - 0.03), 0.5, 0.0, (0.0, 1.0), up=(3.5, 5.2, (0.0, -1.0)))
+
+    # -- Edric's room ------------------------------------------------------------------------------
+    def edric_room(self):
+        with self.drawing(EDRIC_DRAWS):
+            self.rng.seed(71)
+            self.edric_inside()
+        y = ROOM_FLOOR
+        self.at("edricBed", -25.9, y, 0.6, 0.0)
+        self.at("edricNight", -25.4, y, -0.45, 0.0)
+        self.area("roomEdric", FORGE[0] + 0.4, FORGE[1] - 0.35, y, WALL_TOP, PART_Z[1], FORGE[3] - 0.4)
+        self.area("doorEdric", EDRIC_DOOR[0], EDRIC_DOOR[1], y, y + DOOR_HEAD, PART_Z[0], PART_Z[1])
+
+    def edric_inside(self):
+        """A bed against the wall the chimney warms, a table for one, his box; tools and iron have come in with him."""
+        rng, furn = self.rng, self.m("Furniture")
+        y, wall = ROOM_FLOOR, FORGE[3] - 0.4
+        self.dark_under(FORGE[0] + 0.45, FORGE[1] - 0.4, y - 0.051, PART_Z[1] + 0.1, wall - 0.05)
+        self.table_top("Table", -23.0, 0.83, 0.62, 0.33, 0.72, y=y)
+        self.candle(-22.65, y + 0.72, 0.9, "EdricCandle")
+        t = y + 0.72
+        self.goods((("Meal_Bowl", -23.05, t, 0.68, 0.0), ("Meal_Spoon", -22.88, t, 0.66, 20.0), ("Meal_Mug", -22.78, t, 0.64, 60.0), ("Meal_BreadChunk", -23.3, t, 0.72, 30.0), ("Jug_02", -23.4, t, 0.98, 40.0, 0.42)))
+        # a shelf over the bed, on brackets
+        s = 1.985
+        furn.box((-26.95, 1.95, wall - 0.27), (-25.0, s, wall + 0.02), 0, self.BOARD)
+        for x in (-26.75, -25.2):
+            furn.beam((x, 1.7, wall - 0.01), (x, 1.95, wall - 0.22), 0.045, 0.05, self.OAK)
+        self.goods((("Jug_03", -26.7, s, wall - 0.14, 0.0, 0.5), ("Jug_01", -26.42, s, wall - 0.13, 70.0, 0.42), ("SM_ToolHammer_01a", -25.95, s, wall - 0.13, 95.0, 0.7, (90.0, 0.0)), ("SM_Bottle_03a", -25.62, s, wall - 0.12, 0.0)))
+        self.pile(-25.27, s, wall - 0.13, 0.17, 0.12, 3)
+        # pegs by the door: his apron, a cloak, a shirt
+        self.goods((("PegRail", -20.9, 1.95, -0.25, 270.0), ("Cloak_Hung", -20.92, 1.95, 0.05, 270.0)))
+        furn.framed((-20.97, 1.5, -0.55), (0, 0, 1), (0, 1, 0), (1, 0, 0), (0.24, 0.42, 0.022), 1, TAR, mode="stone", jitter=0.1)
+        # iron stock standing in the corner, a sack of charcoal
+        iron = self.m("Iron")
+        for k in range(4):
+            iron.box((-27.02 + k * 0.05, y, -1.52 + k * 0.03), (-26.99 + k * 0.05, y + 1.25 + rng.uniform(-0.25, 0.2), -1.48 + k * 0.03), 1, IRON, mode="iron",
+                     skew=lambda c: (c[0] - (0.06 if c[1] > 1.0 else 0.0), c[1], c[2] - (0.1 if c[1] > 1.0 else 0.0)))
+        self.good("SM_Sack_01", -21.25, y, 0.85, 20.0)
+        self.solid("CharcoalSack", (-21.5, y, 0.6), (-20.95, y + 0.55, 1.1), block=0.05)
+        self.rushes(-25.7, y, 0.0, 0.85, 0.22, 16)
+        door = (EDRIC_DOOR[0] + EDRIC_DOOR[1]) * 0.5
+        self.mark(self.MUD, (door, PART_Z[1] + 0.02), (door - 0.25, -0.2), 0.6, y + 0.005)
+        self.mark(self.LANE, (door - 0.1, -1.2), (-24.6, -0.45), 0.36, y + 0.008, (0.0, 1.0))
+        self.mark(self.MUD, (-22.6, -0.6), (-23.6, 0.1), 0.45, y + 0.006)
+
+    # -- the shop ----------------------------------------------------------------------------------
+    def shop(self):
+        with self.drawing(SHOP_DRAWS):
+            self.rng.seed(72)
+            self.shop_inside()
+        F, top = STORE_FLOOR, COUNTER[4]
+        self.at("storekeeperDay", -10.3, F, -1.7, 90.0)
+        self.at("scales", -9.42, top + 0.145, -1.05, 80.0)
+        self.at("shopFloor", -7.9, F, -1.4)                       # where a customer stands
+        self.area("roomShop", BACK_PART[1], STORE[1] - WALL_T, F, WALL_TOP, STORE[2] + WALL_T, STORE[3] - WALL_T)
+        self.area("doorShop", STORE[1] - WALL_T, STORE[1], F, F + DOOR_HEAD, SHOP_DOOR[0], SHOP_DOOR[1])
+        self.area("doorBack", BACK_PART[0], BACK_PART[1], F, F + DOOR_HEAD, BACK_DOOR[0], BACK_DOOR[1])
+
+    def shop_inside(self):
+        """J4: a barrier of a counter, half-empty shelves behind it with the price on every board, tools on a pegged rail."""
+        rng, furn, props, iron = self.rng, self.m("Furniture"), self.m("Props"), self.m("Iron")
+        x0, x1, z0, z1 = STORE
+        F = STORE_FLOOR
+        self.dark_under(x0 + 0.25, x1 - WALL_T, F - 0.061, z0 + WALL_T, z1 - WALL_T)
+        cx0, cx1, cz0, cz1, top = COUNTER
+        for r0, r1 in furn.rows(cx0 - 0.04, cx1 + 0.06, 0.26):
+            furn.box((r0 + 0.002, top - 0.075, cz0), (r1 - 0.002, top, cz1 + 0.06 + rng.uniform(-0.015, 0.015)), 2, self.TOP)
+        self.planks(furn, False, cx1 - 0.05, cz0, cz1, F, top - 0.075)
+        for z in (cz0 + 0.05, -1.85, cz1 - 0.05):
+            for x in (cx0 + 0.06, cx1 - 0.11):
+                furn.box((x - 0.045, F, z - 0.045), (x + 0.045, top - 0.075, z + 0.045), 1, self.OAK)
+        self.planks(furn, True, cz1 - 0.02, cx0 + 0.05, cx1 - 0.05, F, top - 0.075)
+        for y in (F, top - 0.19):                                                              # a kick board, a rail under the top
+            furn.box((cx1 - 0.03, y, cz0), (cx1 + 0.005, y + 0.11, cz1), 2, self.OAK)
+        shelf = F + 0.485
+        furn.box((cx0 + 0.05, F + 0.45, cz0 + 0.05), (cx1 - 0.1, shelf, cz1 - 0.05), 2, self.BOARD)
+        self.pile(cx0 + 0.26, shelf, -3.25, 0.15, 0.2, 4)
+        self.box_of(-9.45, shelf, -2.5, 0.2, 0.24, 0.24, 4.0)
+        self.goods((("SM_WickedBasket_01a", -9.45, shelf, -0.75, 90.0), ("Books_Preset_04", -9.45, shelf, -1.4, 90.0, 0.6),
+                    ("Candle_Dish", -9.4, top, -3.55, 0.0), ("Book_06", -9.55, top, -2.0, 90.0, 0.8), ("Inkpot_01", -9.42, top, -2.35, 20.0),
+                    ("Paper_03", -9.3, top + 0.004, -2.75, 70.0)))
+        self.solid("Counter", (cx0, F, cz0), (cx1, top, cz1), block=0.1)
+        # behind it: shelves against the partition, sacking over kegs and jugs over boxes
+        self.shelving(furn, False, -11.94, -11.5, -3.75, -1.1, (0.75, 1.3, 1.85), 2.35, F, (-3.72, -2.42, -1.13))
+        x, l0, l1, l2, edge = -11.72, 0.785, 1.335, 1.885, -11.499
+        for z, n in ((-3.42, 5), (-2.95, 3), (-1.95, 4)):
+            self.pile(x, l2, z, 0.15, 0.2, n)
+        self.goods((("SM_Sack_01", x, l2, -1.52, 30.0, 0.62), ("SM_Sack_01", x - 0.02, l2, -1.28, 200.0, 0.55), ("SM_Sack_01", x, l2, -2.6, 100.0, 0.6)))
+        for z in (-3.5, -3.12, -2.74):
+            self.barrel(furn, x, z, y=l1, radius=0.145, height=0.36)
+        self.goods((("Jug_01", x, l1, -2.18, 0.0, 0.55), ("Jug_02", x, l1, -1.86, 50.0, 0.55), ("Jug_03", x, l1, -1.5, 0.0, 0.6), ("Jug_03", x + 0.05, l1, -1.28, 90.0, 0.5)))
+        for z, hz in ((-3.42, 0.22), (-2.8, 0.26), (-1.62, 0.24)):
+            self.box_of(x, l0, z, 0.16, hz, 0.25, rng.uniform(-3.0, 3.0), lid=z != -2.8)
+        self.solid("Shelves", (-11.95, F, -3.8), (-11.48, 2.35, -1.05), block=0.1)
+        for z, y, n in ((-3.3, l2, 4), (-1.9, l2, 3), (-3.1, l1, 5), (-1.9, l1, 2), (-3.4, l0, 4), (-1.6, l0, 5)):
+            self.tag(edge, y - 0.002, z, False, n)
+        # the slate of what every man owes, on the partition beside the shelves' end
+        # against the north wall: two boards with little on them
+        self.shelving(furn, True, 0.95, 1.33, -8.45, -6.6, (0.85, 1.5), 1.95, F, (-8.41, -6.64))
+        self.box_of(-8.08, 0.885, 1.14, 0.24, 0.15, 0.24, 3.0)
+        self.box_of(-7.0, 0.885, 1.14, 0.2, 0.15, 0.22, -4.0, lid=False)
+        self.goods((("SM_WickedBasket_01a", -7.55, 0.885, 1.14, 5.0), ("Jug_02", -8.2, 1.535, 1.14, 20.0, 0.55), ("Jug_01", -7.88, 1.535, 1.13, 80.0, 0.5), ("SM_Rope_Bundle_01", -7.42, 1.535, 1.14, 0.0, 0.4)))
+        self.pile(-6.95, 1.535, 1.14, 0.2, 0.14, 3)
+        for x, y, n in ((-8.1, 0.883, 3), (-7.0, 0.883, 5), (-8.0, 1.533, 4), (-6.95, 1.533, 2)):
+            self.tag(x, y, 0.948, True, n)
+        self.solid("SideShelves", (-8.47, F, 0.93), (-6.58, 1.95, 1.35), block=0.1)
+        # goods and tools along the south wall
+        self.goods((("SM_Barrel_01", -6.72, F, -3.45, 0.0), ("SM_Barrel_01", -7.42, F, -3.5, 50.0)))
+        for x, z, up, yaw, flat in ((-8.05, -3.55, 0.0, 10.0, False), (-8.47, -3.5, 0.0, -25.0, False), (-8.27, -3.55, 0.42, 80.0, True)):
+            self.sack(furn, x, F + up, z, yaw, flat=flat)
+        self.solid("ShopCask_0", (-7.02, F, -3.75), (-6.42, F + 0.79, -3.15), block=0.05)
+        self.solid("ShopCask_1", (-7.72, F, -3.8), (-7.12, F + 0.79, -3.2), block=0.05)
+        self.solid("ShopSacks", (-8.8, F, -3.9), (-7.78, F + 0.7, -3.28), block=0.05)
+        wall = z0 + WALL_T
+        for k, x in enumerate(self.peg_rail(-8.95, -6.65, 2.2, wall - 0.02, 1)):
+            if k in (0, 3, 5):
+                self.good("SM_ToolShovel_01a", x, 0.98, wall + 0.12, 0.0, 0.92)
+            elif k in (1, 2, 4):                                                               # a pick, its head over the peg
+                props.log((x, 2.36, wall + 0.09), (x + rng.uniform(-0.03, 0.03), 1.38, wall + 0.07), 0.018, WOOD, sides=6, rings=2, wobble=0.0)
+                for sgn in (-1, 1):
+                    iron.beam((x, 2.345, wall + 0.09), (x + sgn * 0.15, 2.33, wall + 0.09), 0.035, 0.04, IRON)
+                    iron.beam((x + sgn * 0.14, 2.332, wall + 0.09), (x + sgn * 0.23, 2.285, wall + 0.09), 0.024, 0.026, IRON)
+        # the floor: mud from the door to the counter, none behind it; the keeper's own path is only worn
+        f, d = F + 0.005, (SHOP_DOOR[0] + SHOP_DOOR[1]) * 0.5
+        self.mark(self.MUD, (x1 - WALL_T - 0.02, d), (-7.6, d - 0.05), 0.75, f)
+        self.mark(self.MUD, (-8.95, -2.0), (-7.2, -1.5), 0.95, f + 0.001)
+        self.mark(self.MUD, (-8.95, -2.9), (-7.7, -2.3), 0.7, f + 0.002)
+        self.mark(self.MUD, (-6.4, -1.9), (-7.9, -2.7), 0.6, f + 0.003)
+        self.mark(self.MUD, (-6.3, -0.7), (-8.2, 0.1), 0.6, f + 0.002)
+        self.mark(self.MUD, (-7.0, 0.55), (-7.6, -0.9), 0.55, f + 0.001)
+        self.mark(self.LANE, (-6.4, d), (-8.7, -1.45), 0.42, f + 0.004, (0.0, 0.8))
+        self.mark(self.LANE, (-10.35, -3.3), (-10.35, 0.3), 0.4, f, (0.0, 1.4))
+        self.mark(self.LANE, (-8.6, 0.42), (-11.6, 0.52), 0.36, f + 0.001, (0.0, 1.2))
+
+    # -- the back room -----------------------------------------------------------------------------
+    def back_room(self):
+        with self.drawing(BACK_DRAWS):
+            self.rng.seed(73)
+            self.back_inside()
+        x0, _, z0, z1 = STORE
+        F = STORE_FLOOR
+        self.at("storekeeperBed", -13.3, F, -3.42, 0.0)
+        self.at("storekeeperNight", -13.75, F, -2.35, 180.0)
+        self.at("chest", -12.58, F, -2.12, 0.0)
+        self.at("lockedChest", -12.56, F, -0.72, 0.0)
+        self.area("roomBack", x0 + 0.2, BACK_PART[0], F, 5.3, z0 + WALL_T, z1 - WALL_T)
+
+    def back_inside(self):
+        """J5: the stock, the Company's two chests, the ledger, and the storekeeper's bed between them."""
+        rng, furn = self.rng, self.m("Furniture")
+        x0, _, z0, z1 = STORE
+        F, wall = STORE_FLOOR, z0 + WALL_T
+        self.shelving(furn, True, wall + 0.02, wall + 0.5, -16.72, -14.75, (0.75, 1.35, 1.95), 2.45, F, (-16.68, -14.79))
+        z, l0, l1, l2 = z0 + 0.52, 0.785, 1.385, 1.985
+        for x, hx in ((-16.36, 0.24), (-15.75, 0.25), (-15.14, 0.24)):
+            self.box_of(x, l0, z, hx, 0.18, 0.28, rng.uniform(-3.0, 3.0))
+        for x, hx in ((-16.4, 0.22), (-15.2, 0.25)):
+            self.box_of(x, F, z, hx, 0.18, 0.3, rng.uniform(-3.0, 3.0), lid=hx > 0.23)
+        self.goods((("SM_Sack_02", -16.3, l1, z, 5.0, 0.8), ("SM_Sack_01", -15.72, l1, z, 0.0, 0.75), ("SM_Sack_01", -15.36, l1, z, 80.0, 0.7), ("SM_Sack_01", -15.04, l1, z, 190.0, 0.66),
+                    ("Jug_03", -16.42, l2, z, 0.0, 0.6), ("Jug_01", -16.1, l2, z, 40.0, 0.5), ("SM_Sack_01", -15.1, l2, z, 60.0, 0.6)))
+        self.pile(-15.62, l2, z, 0.2, 0.15, 4)
+        self.solid("StockShelves", (-16.75, F, wall), (-14.72, 2.45, wall + 0.52), block=0.1)
+        # the ledger desk by the north wall
+        self.table_top("Desk", -14.37, 0.95, 0.74, 0.36, 0.78, y=F)
+        y = F + 0.78
+        self.candle(-13.92, y, 0.98, "StoreCandle")
+        self.goods((("Book_06", -14.46, y, 0.86, 0.0, 1.0), ("Inkpot_01", -14.1, y, 0.78, 200.0), ("Books_Preset_04", -14.98, y, 1.08, 10.0, 0.6), ("Paper_03", -14.86, y + 0.004, 0.76, 15.0)))
+        # grain sacks in the corner
+        self.good("SM_Sack_01", -16.48, F, 0.5, 100.0)
+        self.good("SM_Sack_01", -16.48, F, 1.03, 10.0)
+        self.sack(furn, -16.47, F + 0.46, 0.8, 85.0, flat=True)
+        self.solid("GrainSacks", (-16.75, F, 0.25), (-16.2, F + 0.7, 1.3), block=0.05)
+        # over the bed: his pegs, a shelf with what is his
+        self.goods((("PegRail", -13.0, 2.05, wall + 0.0, 0.0), ("Cloak_Hung", -13.3, 2.05, wall + 0.0, 0.0)))
+        furn.box((-14.35, 1.62, wall - 0.02), (-13.7, 1.655, wall + 0.22), 0, self.BOARD)
+        for x in (-14.25, -13.8):
+            furn.beam((x, 1.42, wall + 0.0), (x, 1.62, wall + 0.17), 0.04, 0.045, self.OAK)
+        self.goods((("Candle_03", -14.2, 1.655, wall + 0.1, 0.0), ("Book_05", -13.95, 1.655, wall + 0.11, 85.0)))
+        self.rushes(-13.3, F, -2.8, 0.8, 0.22, 18)
+        f = F + 0.005
+        self.mark(self.MUD, (-12.2, 0.55), (-13.2, 0.1), 0.45, f)
+        self.mark(self.LANE, (-12.0, 0.5), (-15.4, -1.1), 0.38, f + 0.003, (0.0, 1.5))
+        self.mark(self.LANE, (-14.4, -0.1), (-13.8, -2.4), 0.34, f + 0.001, (0.0, 1.0))
+        self.mark(self.MUD, (-15.4, -2.4), (-15.4, -3.3), 0.6, f + 0.001)
+
+    # -- the furniture that is prefabs only ---------------------------------------------------------
+    def furniture(self):
+        """The seats, in pieces of their own, and the chests that are not the scene's."""
+        put = self.set_piece
+        put("EdricStool", -23.05, 0.12, ROOM_FLOOR, (("Seat_KitStool", 0.0, 0.0, 0.0, 0.0),))
+        put("StoreStool", -14.4, 0.22, STORE_FLOOR, (("Seat_KitStool", 0.0, 0.0, 0.0, 0.0),))
+        self.container("EdricBox", "Container_WorkerBox_A", "roomEdric", -24.75, -1.4, ROOM_FLOOR, 0.0, (("Item_Gold", 12), ("Item_ClayPipe", 1), ("Item_Beer", 1)), "Beginner", "Blacksmith")
+        self.container("KeeperBox", "Container_WorkerBox_B", "roomBack", -15.66, 1.02, STORE_FLOOR, 180.0, (("Item_Gold", 14), ("Item_BoneComb", 1), ("Item_TallowCandle", 2)), "Beginner", "Storekeeper")
+        self.container("TillBox", "Container_Strongbox", "roomShop", -10.65, -3.62, STORE_FLOOR, 0.0, (("Item_Gold", 35), ("Item_PewterGoblet", 1)), "Expert", "Storekeeper")
+
+
+def slots():
+    """The camp's slots, the interior's, then this script's own straw."""
+    m = bpy.data.materials.get("Fs_Straw") or bpy.data.materials.new("Fs_Straw")
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    if bsdf:
+        bsdf.inputs["Roughness"].default_value = 0.9
+        bsdf.inputs["Base Color"].default_value = (0.42, 0.34, 0.16, 1.0)
+    return materials() + SiteDressing.materials(bpy) + [m]
+
+
 def main():
     out = os.path.dirname(_HERE)
-    site = ForgeStore()
+    site = ForgeStoreSite()
     site.build()
 
     name = "ForgeStore"
@@ -1179,12 +1502,14 @@ def main():
         bpy.data.collections.remove(old)
     col = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(col)
-    mats = materials()
+    mats = slots()
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
+    for piece, points, name, at in NIGHT_LIGHTS:
+        site.pieces[piece][points].append({"name": name, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
     per_piece = {p["name"]: sum(triangles[m["object"]] for m in p["meshes"]) for p in site.pieces.values()}
     parts = {"version": 1, "centre": list(CENTRE), "triangles": triangles, "total": sum(triangles.values()),
-             "pieces": list(site.pieces.values()), "anchors": site.anchors}
+             "pieces": list(site.pieces.values()), "anchors": site.anchors, "containers": site.containers}
     # written out in full first, so nothing can fail between the FBX and its parts file: the two must never be a version apart
     text = json.dumps(parts, indent=1)
     export(objects, os.path.join(out, name + ".fbx"))
@@ -1193,7 +1518,7 @@ def main():
     for o in objects:
         o.name = name + "_" + o.name
     bpy.data.libraries.write(os.path.join(_HERE, name + ".blend"), set(objects) | set(mats), fake_user=True)
-    return {"pieces": per_piece, "range": {k: v for k, v in triangles.items() if k.startswith("Range_")}, "total": parts["total"]}
+    return {"pieces": per_piece, "range": {k: v for k, v in triangles.items() if k.startswith("Range_")}, "total": parts["total"], "split": site.split}
 
 
 if __name__ == "__main__":

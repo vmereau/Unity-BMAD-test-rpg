@@ -1,0 +1,78 @@
+using System.Collections.Generic;
+using Game.Core;
+using Game.Editor.World;
+using Game.World;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace Tests.EditMode
+{
+    /// <summary>The daylight inside the camp's furnished buildings: its maths, and what the place command builds.</summary>
+    public class InteriorDaylightTests
+    {
+        private GameObject _root;
+
+        [SetUp]
+        public void SetUp() => _root = new GameObject("InteriorDaylightTests");
+
+        [TearDown]
+        public void TearDown() => Object.DestroyImmediate(_root);
+
+        [Test]
+        public void Look_OpensWithTheDay_FromItsNightWeight()
+        {
+            Assert.AreEqual(0.45f, InteriorDaylight.Weight(0f, 0.45f), 0.001f);
+            Assert.AreEqual(1f, InteriorDaylight.Weight(1f, 0.45f), 0.001f);
+            Assert.That(InteriorDaylight.Weight(0.5f, 0.45f), Is.InRange(0.46f, 0.99f));
+        }
+
+        [Test]
+        public void Lights_AreFullNearby_AndOutPastTheirReach()
+        {
+            Assert.AreEqual(1f, InteriorDaylight.Nearness(0f, 20f));
+            Assert.AreEqual(1f, InteriorDaylight.Nearness(17f, 20f));
+            Assert.That(InteriorDaylight.Nearness(18.5f, 20f), Is.InRange(0.1f, 0.9f));
+            Assert.AreEqual(0f, InteriorDaylight.Nearness(20f, 20f));
+            Assert.AreEqual(0f, InteriorDaylight.Nearness(60f, 20f));
+        }
+
+        [Test]
+        public void EachBuilding_HasALookBox_AndShadowedLightsInsideIt_OffByDefault()
+        {
+            var config = ScriptableObject.CreateInstance<DayNightConfigSO>();
+            var names = new HashSet<string>();
+            try
+            {
+                foreach (InteriorDaylightBuilder.Place place in InteriorDaylightBuilder.Places)
+                {
+                    Assert.IsTrue(names.Add(place.Name), place.Name);
+                    Assert.IsNotEmpty(place.Openings, place.Name);
+                    GameObject built = InteriorDaylightBuilder.Build(_root.transform, place, config);
+                    var box = built.GetComponent<BoxCollider>();
+                    Assert.IsTrue(box.isTrigger, place.Name + ": a look, not a wall");
+                    // The test assembly does not reference the render pipeline: the volume is read by name.
+                    Assert.IsFalse(new SerializedObject(built.GetComponent("Volume")).FindProperty("m_IsGlobal").boolValue, place.Name);
+                    foreach (Light light in built.GetComponentsInChildren<Light>(true))
+                    {
+                        string name = place.Name + "/" + light.name;
+                        Assert.IsFalse(light.enabled, name + ": the clock switches it on");
+                        Assert.AreNotEqual(LightShadows.None, light.shadows, name + ": without shadows it would light the next room");
+                        Vector3 at = built.transform.InverseTransformPoint(light.transform.position);
+                        Assert.LessOrEqual(Mathf.Abs(at.x), place.Size.x * 0.5f + 0.7f, name);
+                        Assert.LessOrEqual(Mathf.Abs(at.y), place.Size.y * 0.5f, name);
+                        Assert.LessOrEqual(Mathf.Abs(at.z), place.Size.z * 0.5f + 0.7f, name);
+                    }
+                    var wired = new SerializedObject(built.GetComponent<InteriorDaylight>());
+                    Assert.AreEqual(place.Openings.Length, wired.FindProperty("_lights").arraySize, place.Name);
+                    foreach (string field in new[] { "_config", "_volume" })
+                        Assert.IsNotNull(wired.FindProperty(field).objectReferenceValue, place.Name + ": " + field);
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(config);
+            }
+        }
+    }
+}

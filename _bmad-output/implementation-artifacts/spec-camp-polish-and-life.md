@@ -60,15 +60,15 @@ models, packs already in the project.
 | 0 | Wait for the triage session, clean baseline | done 2026-12-23 (window and tower done by triage) | ea1b721d |
 | 1 | Exterior: inconsistencies | done 2026-12-23 | feat(world): flames, small sites, stale rows |
 | 2 | Exterior: palisade feet | done 2026-12-23 | feat(world): dug feet and rock banks |
-| 3 | Furniture that works: seats, beds, cooking stations | | |
-| 3b | Chests: placeholder chests become real containers (made here, placed with each interior in 6–8) | | |
-| 4 | Eating: seated meal activity | | |
-| 5 | Interiors: shared materials and prop set | | |
-| 6 | Interiors: canteen, tavern | | |
-| 7 | Interiors: sick house, forge and store, garrison | | |
+| 3 | Furniture that works: seats, beds, cooking stations | done 2026-12-23 | feat(world): furnish the interiors |
+| 3b | Chests: placeholder chests become real containers (made here, placed with each interior in 6–8) | done for parts 6-7 2026-12-23; part 8 sites left | feat(world): furnish the interiors |
+| 4 | Eating: seated meal activity | done 2026-12-23 | feat(world): furnish the interiors |
+| 5 | Interiors: shared materials and prop set | kit done 2026-12-23; applied site by site | feat(world): furnish the interiors |
+| 6 | Interiors: canteen, tavern | done 2026-12-23 | feat(world): furnish the interiors |
+| 7 | Interiors: sick house, forge and store, garrison | done 2026-12-23 | feat(world): furnish the interiors |
 | 8 | Interiors: warehouse hall, gang rooms, keep, huts and sheds | | |
 | 9 | Generic NPCs with routines | | |
-| 10 | Named NPCs: innkeeper, doctor, Edric, merchant; faces, dialogue | | |
+| 10 | Named NPCs: innkeeper, doctor, Edric, merchant; faces, dialogue | heads and data done 2026-12-23; not in the scene yet | feat(npc): seven heads and the camp cast data |
 | 11 | Whole-camp check in Play, docs, wrap-up | | |
 
 ## Parts

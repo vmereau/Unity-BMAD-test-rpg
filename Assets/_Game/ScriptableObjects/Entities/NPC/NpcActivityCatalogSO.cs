@@ -33,6 +33,41 @@ namespace Game.NPC
             public HandPose grip = HandPose.OneHandGrip;
         }
 
+        /// <summary>One of the things on the table in front of an eater: a bowl, a spoon, bread, a mug.</summary>
+        [Serializable]
+        public class MealItem
+        {
+            [Tooltip("Shown while eating only (no collider, not an item).")]
+            public GameObject prefab;
+            [Tooltip("Pose on the right-hand bone while its course is eaten.")]
+            public Vector3 heldPosition;
+            public Quaternion heldRotation = Quaternion.identity;
+            [Tooltip("Lies on the table between courses. Off = hidden until it is held (a spoon).")]
+            public bool onTable = true;
+            [Tooltip("Pose on the table, from the eater's root: x right, y over the table top, z ahead.")]
+            public Vector3 tablePosition;
+            public Vector3 tableEuler;
+        }
+
+        /// <summary>A course: one looping clip and what it holds.</summary>
+        [Serializable]
+        public class EatCourse
+        {
+            [Tooltip("Base state looped while eating (Activity_<clip file name>).")]
+            public string stateName;
+            [Tooltip("Length of the clip: a course ends after whole loops, hands down.")]
+            [Min(0.5f)] public float loopSeconds = 10f;
+            [Tooltip("Loops of one course (random in this range).")]
+            public Vector2Int loops = new Vector2Int(1, 3);
+            [Tooltip("Index into mealItems of the thing in the right hand. -1 = none.")]
+            public int heldItem = -1;
+            [Tooltip("Index into mealItems of the thing pulled up close for this course (the bowl). -1 = none.")]
+            public int nearItem = -1;
+            public Vector3 nearPosition;
+            [Tooltip("Left out where there is no table in front of the seat.")]
+            public bool needsTable;
+        }
+
         [Tooltip("One entry per work kind. A kind without an entry makes the NPC stand (one warning).")]
         public WorkEntry[] work = Array.Empty<WorkEntry>();
 
@@ -59,6 +94,21 @@ namespace Game.NPC
         [Min(0.05f)] public float gestureBlend = 0.3f;
         [Tooltip("Hook: Base state for two seated NPCs side by side talking (empty = they just sit). Not played yet.")]
         public string sitTalkState = "";
+
+        [Header("Meals (Eat blocks)")]
+        public MealItem[] mealItems = Array.Empty<MealItem>();
+        public EatCourse[] eatCourses = Array.Empty<EatCourse>();
+        [Tooltip("Seconds an eater just sits before his first bite (random in this range): men who sit down together don't eat in step.")]
+        public Vector2 firstBiteDelay = new Vector2(0.4f, 3f);
+        [Tooltip("Seconds he just sits between two courses (random in this range).")]
+        public Vector2 coursePause = new Vector2(1f, 4f);
+        [Tooltip("Height of a table top over the eater's root that the clips are made for.")]
+        [Min(0.1f)] public float tableHeight = 0.737f;
+        [Tooltip("A top further than this from it isn't a table to eat at.")]
+        [Min(0.01f)] public float tableTolerance = 0.12f;
+        [Tooltip("Metres per second a dish slides when it is pulled up or put aside.")]
+        [Min(0.05f)] public float dishSpeed = 0.5f;
+        public LayerMask tableMask = 1;
 
         /// <summary>The entry of <paramref name="kind"/> with a state name; false when missing.</summary>
         public bool TryGetWork(NpcWorkKind kind, out WorkEntry entry)

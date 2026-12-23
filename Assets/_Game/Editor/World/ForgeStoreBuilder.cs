@@ -40,9 +40,9 @@ namespace Game.Editor.World
         /// <summary>The candles, dimmer than the guard post's fire light: both stand near a wall.</summary>
         private static readonly (string name, Color color, float intensity)[] SmallLights =
         {
-            ("EdricCandle", new Color(1f, 0.6f, 0.32f), 2.5f), ("StoreCandle", new Color(1f, 0.6f, 0.32f), 3.5f),
+            ("EdricCandle", new Color(1f, 0.6f, 0.32f), 2.5f), ("StoreCandle", new Color(1f, 0.6f, 0.32f), 3.5f), ("ShopCandle", new Color(1f, 0.6f, 0.32f), 3f),
         };
-        private static readonly string[] LightNames = { HEARTH, "EdricCandle", "StoreCandle" };
+        private static readonly string[] LightNames = { HEARTH, "EdricCandle", "StoreCandle", "ShopCandle" };
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
         private const string GLOW = "Assets/_Game/Art/Materials/Blockout_FireGlow.mat";
         private const string LADDER_CONFIG = "Assets/_Game/Data/Config/LadderConfig.asset";
@@ -53,17 +53,15 @@ namespace Game.Editor.World
         internal const string STUMP = "AnvilStump";
         internal const int VERSION = 1;
         private const float POSE_TOLERANCE = 0.05f;
-        private const string MATERIAL_PREFIX = "M_Camp_";
 
         // The terrain grid the model stands on, world x, z.
         private const float GRID_MIN_X = -31f, GRID_MAX_X = -2f, GRID_MIN_Z = -11f, GRID_MAX_Z = 4f, GRID_STEP = 0.5f;
 
         /// <summary>The library's slots this model uses for something else: the earth slot is cinders and charcoal, the cloth slot sackcloth.</summary>
-        internal static readonly (string slot, string material)[] Slots =
-        {
+        internal static readonly (string slot, string material)[] Slots = SiteInteriors.WithInside(
             ("Wh_Earth", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Charcoal.mat"),
             ("Wh_Tarp", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_SackCloth.mat"),
-        };
+            ("Fs_Straw", "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_StrawPale.mat"));
 
         /// <summary>Points are x, y, z, yaw; rooms and doorways x, x, y, y, z, z. The first two are in the stump's frame, <c>storeFeature</c> is world x, z, the others are in the range's frame.</summary>
         private static readonly (string name, int count)[] Anchors =
@@ -416,20 +414,21 @@ namespace Game.Editor.World
             var source = AssetImporter.GetAtPath(REMAP_SOURCE) as ModelImporter;
             var target = AssetImporter.GetAtPath(MODEL_PATH) as ModelImporter;
             if (source == null || target == null) return;
-            var own = new Dictionary<string, Material>();
+            var wanted = new Dictionary<string, Object>();
+            foreach (KeyValuePair<AssetImporter.SourceAssetIdentifier, Object> pair in source.GetExternalObjectMap())
+                if (pair.Key.type == typeof(Material) && pair.Value != null) wanted[pair.Key.name] = pair.Value;
             foreach ((string slot, string material) in Slots)
             {
                 var asset = AssetDatabase.LoadAssetAtPath<Material>(material);
-                if (asset != null) own[slot] = asset;
+                if (asset != null) wanted[slot] = asset;
             }
             Dictionary<AssetImporter.SourceAssetIdentifier, Object> have = target.GetExternalObjectMap();
             bool changed = false;
-            foreach (KeyValuePair<AssetImporter.SourceAssetIdentifier, Object> pair in source.GetExternalObjectMap())
+            foreach (KeyValuePair<string, Object> pair in wanted)
             {
-                if (pair.Key.type != typeof(Material) || pair.Value == null) continue;
-                Object wanted = own.TryGetValue(pair.Key.name, out Material mine) ? mine : pair.Value;
-                if (have.TryGetValue(pair.Key, out Object current) && current == wanted) continue;
-                target.AddRemap(pair.Key, wanted);
+                var slot = new AssetImporter.SourceAssetIdentifier(typeof(Material), pair.Key);
+                if (have.TryGetValue(slot, out Object current) && current == pair.Value) continue;
+                target.AddRemap(slot, pair.Value);
                 changed = true;
             }
             if (changed) target.SaveAndReimport();
@@ -452,8 +451,8 @@ namespace Game.Editor.World
                     }
                     foreach (Material material in renderer.sharedMaterials)
                     {
-                        if (material != null && material.name.StartsWith(MATERIAL_PREFIX)) continue;
-                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to {MATERIAL_PREFIX}* (model importer, Materials tab).");
+                        if (material != null && SiteInteriors.IsCampOrKit(material.name)) continue;
+                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* or M_Int_* (model importer, Materials tab; Tools/World/Build Interior Kit makes the M_Int_ ones).");
                         complete = false;
                     }
                 }
@@ -579,6 +578,7 @@ namespace Game.Editor.World
                     missing.Add($"a Bed on {group}/{name}, switched on");
             foreach (string npc in new[] { EDRIC, STOREKEEPER })
                 if (found.TryGetValue(npc, out Transform man) && NightBlock(man) == null) missing.Add($"a routine block starting at {NIGHT_START} on {npc}");
+            SiteInteriors.Check(SiteInteriors.ForgeStore, missing);
             if (missing.Count > 0)
             {
                 GameLog.Error(TAG, $"Open StartingTown first. Missing: {string.Join("; ", missing)}; nothing changed.");
@@ -593,6 +593,8 @@ namespace Game.Editor.World
             Move(found[CHEST], range, facts.Anchor("chest"));
             Move(found[LOCKED_CHEST], range, facts.Anchor("lockedChest"));
             HomeYardOwners.SetOwner(found[LOCKED_CHEST].gameObject, storekeeper);
+            // Same objects, ids and contents, drawn as the Company's chests: the long side along the wall, the lid toward the shop.
+            foreach (string chest in new[] { CHEST, LOCKED_CHEST }) ContainerPlacer.Reskin(found[chest], "Chest_Company", -90f);
             Move(found[SCALES], range, facts.Anchor("scales"));
 
             Bed edricBed = SettleBed(found[FORGE_GROUP], EDRIC_BED, "Edric's bed", bedPrefab, range, facts.Anchor("edricBed"), edric, approachOnPlusZ: false);
@@ -614,9 +616,10 @@ namespace Game.Editor.World
                 }
             }
 
+            string furnished = SiteInteriors.Place(SiteInteriors.ForgeStore);
             int built = BuildAreas(found[AREAS], range, facts, edric, storekeeper, false);
             EditorSceneManager.MarkSceneDirty(range.gameObject.scene);
-            GameLog.Info(TAG, $"Forge and store settled: anvil, chests, scales, beds and both men's spots; {removed} old props removed; {built} restricted areas built, " +
+            GameLog.Info(TAG, $"Forge and store settled: anvil, chests, scales, beds and both men's spots; {removed} old props removed; {furnished}; {built} restricted areas built, " +
                               $"{3 - built} left as they are (hand-owned; Tools/World/Reset Forge And Store Restricted Areas rebuilds them). Rebake and save.");
             return true;
         }

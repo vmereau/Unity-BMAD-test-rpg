@@ -424,6 +424,8 @@ class Cookhouse:
         iron.box((HX + 0.37, by - 0.07, bz - 0.008), (HX + 0.386, by, bz + 0.008), 1, IRON, mode="iron")
         self.lanterns.append({"name": "HatchLantern", "position": [round(HX + 0.378, 3), round(by - 0.07 - 0.27, 3), round(bz, 3)],
                               "out": [1.0, 0.0, 0.0]})
+        # under the middle rafter of the mess shelter, over the aisle between its tables
+        self.lanterns.append({"name": "MessLantern", "position": [7.25, 2.13, -7.75], "out": [0.0, 0.0, 0.0]})
         tx = HX - INNER
         for ya, yb in furniture.rows(1.2, 1.85, 0.16):
             furniture.box((tx, ya, 1.35), (tx + 0.025, yb - 0.003, 2.25), 2, FRAME)

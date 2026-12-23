@@ -25,6 +25,9 @@ namespace Game.Animations
         private float _offhandArmWeight;
         private HandPose _heldToolGrip;
         private int _heldToolGripFrame = -10;
+        private const float CLIP_FINGERS_BLEND_TIME = 0.2f;
+        private int _clipFingersFrame = -10;
+        private float _handLayersWeight = 1f;
 
         private void Awake()
         {
@@ -52,6 +55,12 @@ namespace Game.Animations
             _heldToolGrip = pose;
             _heldToolGripFrame = Time.frameCount;
         }
+
+        /// <summary>
+        /// The Base clip poses the fingers itself (they close on a spoon, a mug): the finger layers fade out while asked for,
+        /// every frame, and come back one frame after the last request. Ignored with a weapon in hand or the body down.
+        /// </summary>
+        public void RequestClipFingers() => _clipFingersFrame = Time.frameCount;
 
         private void Update()
         {
@@ -90,11 +99,20 @@ namespace Game.Animations
             if (!baseDown && !weaponInHand && Time.frameCount - _heldToolGripFrame <= 1) right = _heldToolGrip;
             if (_bridge.IsClimbing && !baseDown) left = right = HandPose.Fist; // round the rungs
             _bridge.SetHandPoses(left, right);
+            StepClipFingers(!weaponInHand && !baseDown && Time.frameCount - _clipFingersFrame <= 1);
             _bridge.SetOffhandArmPose(armPose);
             StepOffhandArm(OffhandArmRule.Target(armPose, _bridge.IsBaseFullBody, _bridge.IsUpperBodyAction, baseDown));
             if (hasCarryPose) StepCarrySeat(carrySeat, weaponInHand && !_wasWeaponInHand && !switching);
             else _carryArchetype = null;
             _wasWeaponInHand = weaponInHand;
+        }
+
+        // Written only away from full weight: every other NPC leaves the layers alone.
+        private void StepClipFingers(bool clipFingers)
+        {
+            if (!clipFingers && _handLayersWeight >= 1f) return;
+            _handLayersWeight = Mathf.MoveTowards(_handLayersWeight, clipFingers ? 0f : 1f, Time.deltaTime / CLIP_FINGERS_BLEND_TIME);
+            _bridge.SetHandLayersWeight(_handLayersWeight);
         }
 
         // LeftArm layer (spec-sword-shield-take-combo): the off-hand arm pose fades in / out over OffhandArmRule.BLEND_TIME.

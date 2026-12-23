@@ -34,7 +34,6 @@ namespace Game.Editor.World
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
         private const string GLOW = "Assets/_Game/Art/Materials/Blockout_FireGlow.mat";
         private const string MATERIALS = "Assets/_Game/Art/Environment/Camp/Materials/";
-        private const string MATERIAL_PREFIX = "M_Camp_";
         internal const string PARENT = "TimberYard";
         internal const string ROOT = "Yard";       // a child of TimberYard, beside ForgeStore
         internal const string PIECES = "Pieces";
@@ -61,17 +60,15 @@ namespace Game.Editor.World
         private static readonly (string name, Color color, float intensity, float range)[] Lights =
         {
             ("PorchLantern", new Color(1f, 0.7f, 0.42f), 5f, 7.5f), ("WardCandle", new Color(1f, 0.6f, 0.32f), 2.5f, 5.5f),
-            (FIRE, new Color(1f, 0.45f, 0.2f), 3f, 5f), ("ShopLantern", new Color(1f, 0.7f, 0.42f), 3.5f, 6f),
+            (FIRE, new Color(1f, 0.45f, 0.2f), 3f, 5f), ("ShopLantern", new Color(1f, 0.7f, 0.42f), 3.5f, 6f), ("TreatmentCandle", new Color(1f, 0.6f, 0.32f), 2.5f, 5f),
         };
 
         /// <summary>The slots the warehouse's materials don't cover, or that this model uses for something else.</summary>
-        internal static readonly (string slot, string material)[] Slots =
-        {
+        internal static readonly (string slot, string material)[] Slots = SiteInteriors.WithInside(
             ("Wh_Earth", MATERIALS + "M_Camp_Charcoal.mat"), ("Wh_Tarp", MATERIALS + "M_Camp_SackCloth.mat"),
             ("Ga_Log", MATERIALS + "M_Camp_PalisadeLog.mat"), ("Ga_LogTip", MATERIALS + "M_Camp_NewLog.mat"),
             ("Ga_Straw", MATERIALS + "M_Camp_StrawPale.mat"), ("Ga_Canvas", MATERIALS + "M_Camp_Tarp.mat"), ("Ga_Linen", MATERIALS + "M_Camp_Linen.mat"),
-            ("Ty_Wool", MATERIALS + "M_Camp_WoolWorn.mat"), ("Ty_Sawdust", MATERIALS + "M_Camp_Sawdust.mat"), ("Ty_Clay", MATERIALS + "M_Camp_Clay.mat"),
-        };
+            ("Ty_Wool", MATERIALS + "M_Camp_WoolWorn.mat"), ("Ty_Sawdust", MATERIALS + "M_Camp_Sawdust.mat"), ("Ty_Clay", MATERIALS + "M_Camp_Clay.mat"));
 
         /// <summary>Points are x, y, z, yaw; rooms and doorways x, x, y, y, z, z; the slot x, x, z, z; each in the frame of the piece it belongs to.</summary>
         private static readonly (string name, int count)[] Anchors =
@@ -471,8 +468,8 @@ namespace Game.Editor.World
                     }
                     foreach (Material material in renderer.sharedMaterials)
                     {
-                        if (material != null && material.name.StartsWith(MATERIAL_PREFIX)) continue;
-                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to {MATERIAL_PREFIX}* (model importer, Materials tab).");
+                        if (material != null && SiteInteriors.IsCampOrKit(material.name)) continue;
+                        GameLog.Error(TAG, $"'{name}' uses '{(material == null ? "no material" : material.name)}': remap the model's materials to M_Camp_* or M_Int_* (model importer, Materials tab; Tools/World/Build Interior Kit makes the M_Int_ ones).");
                         complete = false;
                     }
                 }
@@ -609,6 +606,7 @@ namespace Game.Editor.World
                 else if (!CanSeat(Area1BlockoutBuilder.Position(yard), out facts, out problem)) missing.Add(problem);
             }
             else pieces = SeatedPieces(missing, out facts);
+            SiteInteriors.Check(SiteInteriors.TimberYard, missing);
             if (missing.Count > 0)
             {
                 GameLog.Error(TAG, $"Open StartingTown first. Missing: {string.Join("; ", missing)}; nothing changed.");
@@ -628,9 +626,10 @@ namespace Game.Editor.World
                 Move(found[npc], pieces.Find(piece), facts.Anchor(anchor), terrain);
             }
             Move(found[SEAT_LOG], pieces.Find(BLOCK), facts.Anchor("seatLog"), terrain);
+            string furnished = SiteInteriors.Place(SiteInteriors.TimberYard);
             int built = BuildAreas(found[AREAS], pieces, facts, company, false);
             EditorSceneManager.MarkSceneDirty(pieces.gameObject.scene);
-            GameLog.Info(TAG, $"Timber yard {(first ? "placed over the graybox and " : "")}settled: two sawyers, their spots and the log seat; {built} restricted areas built, " +
+            GameLog.Info(TAG, $"Timber yard {(first ? "placed over the graybox and " : "")}settled: two sawyers, their spots and the log seat; {furnished}; {built} restricted areas built, " +
                               $"{2 - built} left as they are (hand-owned; Tools/World/Reset Timber Yard Restricted Areas rebuilds them). Rebake and save.");
             return true;
         }

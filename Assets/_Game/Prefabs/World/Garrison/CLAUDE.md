@@ -32,7 +32,7 @@
 
 ## Pieces and contract
 
-27 pieces under `Garrison/Pieces`, 54,166 triangles of model (cap 75,000, set by the user):
+39 pieces under `Garrison/Pieces`, 59,104 triangles of model (cap 75,000, set by the user):
 
 - **Buildings:** `Barracks` (with the stone armoury and the hearth), `StaffHouse` (pay office at the east end with its
   hatch, hall, ledger room at the west end, porch).
@@ -41,14 +41,19 @@
 - **Yard:** `MessShelter`, `Grindstone`, `ArmsRack`, `Well`, `QueueRail`, `Pell_0`–`4`,
   `Butt_0`–`2`.
 
+- **Furniture:** `BarracksTable`, `HearthPot`, `Armoury*`, `ClerksBed`, `Hall*`, `PayStool`, `LedgerStool`, `Sergeants*`: empties here, their furniture and seven
+  chests stand under `Camp/Garrison` (`Editor/World/CLAUDE.md` → Interiors).
+
 - **Closed by what stands there.** The backs of the buildings are the wall; six log walls close the gaps, and the tavern's
   south and west walls close the north side: without the `ShortMeasure` root the quarter is open. The ways in are the main gate, the
   second gate and the tavern's guards' corner. No lock anywhere.
 - **Doorways** 2.1 × 1 m or more, steps under 0.3 m. **Measure a door step from the ground in front of it**, not from
   the yard's level: the ground falls toward the armoury, whose step sits 0.28 below the floor for that reason
   (`DoorSteps_AreLowEnoughToWalkUp_FromTheGroundInFrontOfThem`).
-- **Lights:** eight `ClockNightLight` (hearths, candle, five lanterns), values in `GarrisonBuilder.Lights`; judge them
+- **Lights:** the four candles (tower room, clerk, ledger room, armoury) and the lanterns are `ClockNightLight`, values in `GarrisonBuilder.Lights`, the staff house's hearth a `ClockHearth`; the barracks'
+  fire is the hearth pot's, a cooking station (the prefab keeps its smoke); judge them
   in Play at 23:00 only.
+- `Interior/HallSettle/Seat_Settle_0`: its `Seat_A` approach was moved in the scene, beside the settle; the usual one is against the hearth.
 - **The tower's ladder** wears `LadderSkin_HutWood`; the model's own rungs are hidden behind it.
 - Tests: `Tests/EditMode/GarrisonPrefabTests` check the layout as the script wrote it, not hand-moved pieces.
 
@@ -59,7 +64,7 @@
 | `Barracks` | The six beds (`BarnGuardBed`, `GateGuardBed`, `GuardBed_FarmWatch` / `_QuarryRoad` / `_SideEntrance` / `_NorthPost`) with their approach points, `GateGuardChest`, `GuardFootlocker_QuarryRoad`, the four things on the table |
 | `Well` | `Camp/Garrison/Seat_Well_Bench`, `Spot_GateGuard_Yard`, `Spot_CompanyGuard_FarmWatch_Yard`, `Spot_CompanyGuard_QuarryRoad_Yard` |
 | `Pell_0` | `Spot_CompanyGuard_NorthPost_Drill`, `Spot_CompanyGuard_NightPatrol_Drill` |
-| `Tower` | `Spot_Garrison_Watchman` (deck), `Spot_Garrison_Sergeant` (room): nobody uses them yet |
+| `Tower` | `Spot_Garrison_Watchman` (deck), `Spot_Garrison_Sergeant` (room): the camp cast's Watchman (20–06) and Sergeant |
 
 `RestrictedAreas/RA_Garrison` (yard, barracks, staff house, tower; the Company's at all hours, legal while
 `FactionMemberFact_Company` holds) and `RA_GarrisonStores` (armoury, ledger room; never legal) are hand-owned: built
@@ -105,6 +110,6 @@ and `Tower` must stay, switched on.
   and clears `outer-fence` panels 003-009 (tops 5.4-6.2). Moving props does not close it, the tower deck is a way too.
 - The main gate is 3.1 m between its posts' middles, 2.76 m clear.
 - The arms rack gives a jump out over the front log wall, from inside only.
-- By day (08–14) and at night (22–06) nobody is awake inside: an outsider is caught only when a guard sees them.
+- Before the camp cast (`Data/NPCs/CLAUDE.md`), by day (08–14) and at night (22–06) nobody was awake inside; since then the Sergeant walks the yard by day and the Watchman stands on the tower at night (play test the way in again). Then: an outsider is caught only when a guard sees them.
 - Guards path up a porch's open end that the player can't climb (0.47 m): both ends have a rail for that reason.
-- The barracks hearth burns at night only, like the lanterns; the staff house's from 6 to 21 (`FireEffectBuilder.Fires`).
+- The staff house's hearth burns from 6 to 21 (`FireEffectBuilder.Fires`), the barracks' chimney smokes at all hours.

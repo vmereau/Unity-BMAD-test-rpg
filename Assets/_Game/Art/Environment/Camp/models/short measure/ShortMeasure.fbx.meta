@@ -32,6 +32,81 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: In_Board
+    second: {fileID: 2100000, guid: 0fc345ae590df044eb25310e8d12d21f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Floor
+    second: {fileID: 2100000, guid: bb8fd035bbb27734899941d281626709, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Herb
+    second: {fileID: 2100000, guid: 83d935ef7c869c149b241497f03ca155, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Lime
+    second: {fileID: 2100000, guid: da05f73700ef6af499439f9f925cac38, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_MarkLane
+    second: {fileID: 2100000, guid: bb194174ae8cdd94d97d38cbb4c62c5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_MarkMud
+    second: {fileID: 2100000, guid: a5aab83a719cd5e4385b1230faa4326a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_MarkSoot
+    second: {fileID: 2100000, guid: 9a6156180f590ae4dac851196d804452, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Meat
+    second: {fileID: 2100000, guid: 2cbed634fba19094da5688efd36ca7e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Oak
+    second: {fileID: 2100000, guid: b0c28c4a8b1c63b42881b8446ff48078, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_RoofUnder
+    second: {fileID: 2100000, guid: 34e1796acbba2b749949257ef0b81ae6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Soot
+    second: {fileID: 2100000, guid: abb71bd194ad14544b8dee807f9c5b32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Stone
+    second: {fileID: 2100000, guid: 64b4e20f869c4ef4baa9a3c18973bef8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Timber
+    second: {fileID: 2100000, guid: 747caaa3e4fb613468507e9b8c63d01d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Top
+    second: {fileID: 2100000, guid: c71c2f9a3722e11439fb99f903788062, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Wall
+    second: {fileID: 2100000, guid: 46d3843e9f491834893992ef9b6d9544, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Sm_Clay
     second: {fileID: 2100000, guid: 8e52c355f9809694f9723909af89a554, type: 2}
   - first:
@@ -39,6 +114,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Sm_Earth
     second: {fileID: 2100000, guid: 5205ec4f94eca5d499ce4acb6643e8fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sm_PaintRed
+    second: {fileID: 2100000, guid: da485cf894f23d4448f8e7a9a8f07838, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

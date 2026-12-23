@@ -50,3 +50,58 @@ MonoBehaviour:
   - Gesture_neutral acknowledge
   gestureBlend: 0.3
   sitTalkState: Activity_sit talking 1
+  mealItems:
+  - prefab: {fileID: 5480016955126595285, guid: 4c29863b1bc0e714fae35178be9a1cff, type: 3}
+    heldPosition: {x: 0, y: 0, z: 0}
+    heldRotation: {x: 0, y: 0, z: 0, w: 1}
+    onTable: 1
+    tablePosition: {x: 0.03, y: 0, z: 0.6}
+    tableEuler: {x: 0, y: 0, z: 0}
+  - prefab: {fileID: 1778495237610837680, guid: 61824b166cb2c0d4da9ac7cd3e82cb57, type: 3}
+    heldPosition: {x: 0.01, y: 0.17, z: 0.124}
+    heldRotation: {x: -0.2164, y: 0.2644, z: 0.3361, w: 0.8777}
+    onTable: 0
+    tablePosition: {x: 0, y: 0, z: 0}
+    tableEuler: {x: 0, y: 0, z: 0}
+  - prefab: {fileID: 3112723721237312450, guid: 8776ef95395151440b62dff69eb515a8, type: 3}
+    heldPosition: {x: -0.034, y: 0.118, z: 0.05}
+    heldRotation: {x: -0.317, y: 0.6118, z: 0.6842, w: -0.2389}
+    onTable: 1
+    tablePosition: {x: -0.17, y: 0.02, z: 0.59}
+    tableEuler: {x: 0, y: 35, z: 0}
+  - prefab: {fileID: 4892792482057936055, guid: 6cb30e604c35b724b8183cc696331216, type: 3}
+    heldPosition: {x: 0.06, y: 0.098, z: 0.069}
+    heldRotation: {x: -0.4874, y: 0.5123, z: 0.5123, w: 0.4874}
+    onTable: 1
+    tablePosition: {x: 0.2, y: 0, z: 0.58}
+    tableEuler: {x: 0, y: 30, z: 0}
+  eatCourses:
+  - stateName: Activity_sit eat bowl
+    loopSeconds: 13
+    loops: {x: 2, y: 4}
+    heldItem: 1
+    nearItem: 0
+    nearPosition: {x: -0.025, y: 0, z: 0.475}
+    needsTable: 1
+  - stateName: Activity_sit eat bread
+    loopSeconds: 11
+    loops: {x: 1, y: 3}
+    heldItem: 2
+    nearItem: -1
+    nearPosition: {x: 0, y: 0, z: 0}
+    needsTable: 0
+  - stateName: Activity_sit drink mug
+    loopSeconds: 10
+    loops: {x: 1, y: 2}
+    heldItem: 3
+    nearItem: -1
+    nearPosition: {x: 0, y: 0, z: 0}
+    needsTable: 0
+  firstBiteDelay: {x: 0.4, y: 3}
+  coursePause: {x: 1, y: 4}
+  tableHeight: 0.737
+  tableTolerance: 0.12
+  dishSpeed: 0.5
+  tableMask:
+    serializedVersion: 2
+    m_Bits: 1

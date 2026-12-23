@@ -9,6 +9,12 @@ Writes  ../ShortMeasure.fbx, ../ShortMeasure.json (pieces with their colliders, 
         lights and ladder; the terrain cells the cellar opens; the anchors and restricted boxes ShortMeasureBuilder and the
         tests read) and ShortMeasure.blend (the built objects only: this script is the source).
 
+Inside and outside: the faces that look into a room carry the slots `In_*` (`interior_surfaces.py`, beside the warehouse's
+script) and wear the interior kit's materials; the outside keeps the camp's. What stands in the rooms is not modelled here:
+every piece lists it as `goods` (the game's seats, beds and stations, the interior kit's furniture, pack props), and the
+chests stand in `containers`. What was built inside before the kit is skipped with `drawing`, which leaves the random sequence
+where it was: the outside keeps its accepted shape, board by board.
+
 The helpers come from the garrison's script, loaded as a library, which loads the forge's, the Stoneworks', the fishery's
 and the warehouse's (Camp/CLAUDE.md -> One wood, by construction).
 
@@ -36,6 +42,29 @@ WOOD, FRAME, SHINGLE, PALE, RUBBLE, IRON, ROPE, TAR, COAL, CLOTH, LOG, STRAW, LI
     _GARRISON[n] for n in ("WOOD", "FRAME", "SHINGLE", "PALE", "RUBBLE", "IRON", "ROPE", "TAR", "COAL", "CLOTH", "LOG", "STRAW", "LINEN"))
 OWN_SLOTS = (("Sm_Wool", (0.36, 0.26, 0.19, 1.0)), ("Sm_Clay", (0.56, 0.28, 0.16, 1.0)), ("Sm_Earth", (0.4, 0.36, 0.3, 1.0)))
 WOOL, CLAY, EARTH = range(15, 18)
+_INSIDE = runpy.run_path(os.path.join(_MODELS, "warehouse", "Source~", "interior_surfaces.py"), run_name="interior_lib")
+Room = _INSIDE["Room"]
+IN = _INSIDE["Surfaces"](first=18)
+IN_TIMBER, IN_STONE, IN_LIME, IN_BOARD, IN_TOP, IN_OAK = (IN.slot("In_" + n) for n in ("Timber", "Stone", "Lime", "Board", "Top", "Oak"))
+MARK_SLOTS = (("Sm_PaintRed", (0.3, 0.05, 0.04, 1.0)), ("In_MarkSoot", (0.03, 0.03, 0.03, 1.0)), ("In_MarkMud", (0.1, 0.07, 0.04, 1.0)), ("In_MarkLane", (0.3, 0.27, 0.2, 1.0)), ("In_Meat", (0.2, 0.09, 0.06, 1.0)), ("In_Herb", (0.2, 0.2, 0.1, 1.0)))
+PAINT, MARK_SOOT, MARK_MUD, MARK_LANE, MEAT, HERB = range(IN.end, IN.end + 6)
+
+# --- What stands in the rooms ---------------------------------------------------------------------
+# Pack props by name: path under Assets/, and the scale that brings them to the camp's sizes. Placed by the middle of their
+# base (`"by": "base"`): the packs' pivots are anywhere. The game's prefabs and the interior kit's are placed by their pivot.
+_MD, _MD_BOOKS, _MD_FURN = ("Multistory Dungeons 2/Prefabs/Props/" + f for f in ("", "Books And Alchemy/", "Furniture/"))
+_HF, _BV, _DK = ("Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/", "Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/",
+                 "Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/")
+PACK = {
+    "Barrel_01": (_MD, 0.9), "Bucket_01": (_MD, 0.7), "Jug_01": (_MD, 0.7), "Jug_02": (_MD, 0.7), "Jug_03": (_MD, 0.7), "Candle_03": (_MD, 0.5),
+    "Shelf_01": (_MD_FURN, 1.0), "Drawer_01": (_MD_FURN, 0.85), "Table_Wooden_02": (_MD_FURN, 0.85),
+    "Books_Preset_04": (_MD_BOOKS, 0.8), "Book_05": (_MD_BOOKS, 0.8), "Book_06": (_MD_BOOKS, 0.75), "Paper_03": (_MD_BOOKS, 1.0), "Inkpot_01": (_MD_BOOKS, 0.7),
+    "Bottle_01": (_MD_BOOKS, 0.75), "Bottle_03": (_MD_BOOKS, 0.75), "Glass_Jar_01": (_MD_BOOKS, 0.8), "Scale_01": (_MD_BOOKS, 0.8),
+    "SM_WickedBasket_01a": (_HF, 1.0), "SM_FoodKitBread_01a": (_HF, 1.0), "SM_MetalKitPot_02a": (_HF, 0.8), "SM_MetalKitPot_03a": (_HF, 1.0),
+    "SM_Bottle_01a": (_HF, 1.0), "SM_Bottle_03a": (_HF, 1.0),
+    "SM_Sack_01": (_BV, 1.2), "SM_Sack_02": (_BV, 1.2), "SM_Rug_01": (_BV, 0.6),
+    "SM_KettlePot_01": (_DK, 1.0), "SM_Crate_A_01": (_DK, 0.8), "SM_Crate_B_01": (_DK, 0.85), "SM_Potato": (_DK, 0.7),
+}
 
 # --- Build brief (world x, z; y over the ground floor) ---------------------------------------------
 CENTRE = (-19.5, -21.25)              # the layout's short-measure: the prefab's origin
@@ -76,6 +105,7 @@ RISERS = 14
 STAIR = (-12.9, -17.7)                # foot, top, along the north wall
 SERVICE = (-19.3, -15.3)              # foot, top, along the west wall
 SERVICE_X = (WL + 0.1, -26.2)
+OVEN_X = -24.12                       # the bread oven stands west of the chimney's line: the service door opens on its east side
 CELLAR_STAIR = (-22.2, -21.2, -24.0, -27.2)     # x, x, top, foot
 CELLAR_FLOOR = -2.55
 CELLAR = (-27.05, -20.65, -28.1, -22.6)         # the room, inside its walls
@@ -105,8 +135,9 @@ RESTRICTED = (                                            # area, name, piece, t
     (GUARDS_AREA, "GuardsCorner", "House", (GX + 0.05, EL - 0.05, -0.3, 3.0, SL + 0.05, ZP - 0.05)),
 )
 
+CELLAR_DRAWS, FURNITURE_DRAWS = 1813, 9261     # what was drawn there before the interior kit
 NOT_WALKABLE = ("Roof", "Props", "Furniture")
-IGNORED = ("Iron", "Rope", "Straw", "Coal", "Cloth", "Under", "Ladder")   # the rest is baked as it is
+IGNORED = ("Iron", "Rope", "Straw", "Coal", "Cloth", "Under", "Ladder", "Marks", "Hang")   # the rest is baked as it is
 
 
 def north(z):
@@ -122,10 +153,23 @@ def under(z):
     return (north(z) if z > ZP else south(z)) - 0.03
 
 
+# Night lights that need no mesh: a flame over a candle dish of the goods, or a kit lantern hung from a beam (piece, list, name, point in
+# the piece's frame). In step with the goods: a candle that moves takes its light along.
+NIGHT_LIGHTS = (
+    ("KitchenTable", "lights", "KitchenCandle", (-0.18, 1.06, -0.4)),
+    ("Room_1", "lights", "Room1Candle", (-1.55, 0.68, -1.62)),
+    ("Room_2", "lights", "Room2Candle", (-0.95, 1.03, -2.7)),
+    ("Room_3", "lights", "Room3Candle", (-0.95, 1.03, -2.75)),
+    ("Dormitory", "lights", "DormitoryCandle", (0.72, 0.68, 2.95)),
+    ("KeeperRoom", "lights", "KeeperCandle", (2.2, 1.05, -0.75)),
+)
+
+
 class ShortMeasure(Garrison):
     def __init__(self, seed=107):
         super().__init__(seed)
         self.g = _Ground(os.path.join(_HERE, "short_measure_ground.json"))
+        self.containers = []
 
     # -- pieces ------------------------------------------------------------------------------------
     def piece(self, name, wx, wz, yaw=0.0, base=None):
@@ -146,9 +190,10 @@ class ShortMeasure(Garrison):
     def end_range(self):
         cx, cz = CENTRE
         p = self._p
+        self.surfaces(p)
         for mesh in p["meshes"].values():
             mesh.verts = [(v[0] + cx, v[1] + cz, v[2]) for v in mesh.verts]     # Blender's x, y are Unity's -x, -z
-        for key, field in (("walk", "centre"), ("colliders", "centre"), ("notWalkable", "centre"), ("lights", "position"), ("lamps", "position"), ("ladders", "position")):
+        for key, field in (("walk", "centre"), ("colliders", "centre"), ("notWalkable", "centre"), ("lights", "position"), ("lamps", "position"), ("ladders", "position"), ("goods", "position")):
             for entry in p[key]:
                 c = entry[field]
                 entry[field] = [round(c[0] - cx, 4), c[1], round(c[2] - cz, 4)]
@@ -159,6 +204,79 @@ class ShortMeasure(Garrison):
 
     def area(self, name, x0, x1, y0, y1, z0, z1):
         self.anchor(name, x0 - CENTRE[0], x1 - CENTRE[0], y0, y1, z0 - CENTRE[1], z1 - CENTRE[1])
+
+    # -- inside and outside --------------------------------------------------------------------------
+    def surfaces(self, p):
+        """The faces that look into a room get the interior slots. In world x, z: the air of each house is one room."""
+        if p["name"] == "House":
+            rooms = [Room(WL, EL, 0.0, 9.0, ZP, NL, roof=("x", N_RIDGE, N_PEAK, TAN)), Room(WL, EL, 0.0, 9.0, SL, ZP, roof=("x", S_RIDGE, S_PEAK, TAN))]
+            hearths = [(HEARTH_X - 0.86, HEARTH_X + 0.86, 0.1, 1.34, ZP + 0.05, ZP + 0.74), (HEARTH_X - 0.86, HEARTH_X + 0.86, 0.1, 1.34, ZP - 0.68, ZP - 0.05)]
+        else:
+            x0, x1, z0, z1 = CELLAR
+            rooms = [Room(x0 - 0.1, x1 + 0.1, CELLAR_FLOOR, -0.02, z0 - 0.1, z1 + 0.1), Room(HATCH[0] - 0.1, x0, CELLAR_FLOOR, 0.0, HATCH[2] - 0.1, HATCH[3] + 0.1)]
+            hearths = []
+        self.split = getattr(self, "split", {})
+        self.split[p["name"]] = IN.piece(p["meshes"], rooms, hearths)
+
+    # -- what stands in the rooms ------------------------------------------------------------------
+    def good(self, kit, x, y, z, yaw=0.0, scale=None, tilt=(0.0, 0.0)):
+        """A prefab in the piece's frame (y over the floor it is written on). Pack props go by the middle of their base."""
+        entry = {"kit": kit, "position": [round(x, 4), round(y, 4), round(z, 4)], "euler": [tilt[0], round(yaw % 360.0, 2), tilt[1]],
+                 "scale": 1.0 if scale is None else scale, "solid": False, "by": "pivot"}
+        if kit in PACK:
+            folder, size = PACK[kit]
+            entry.update({"prefab": "Assets/" + folder + kit + ".prefab", "by": "base", "scale": size if scale is None else scale})
+        self._p["goods"].append(entry)
+
+    def set_piece(self, name, wx, wz, base, things, yaw=0.0):
+        """A piece that is only prefabs: moved by hand as one."""
+        self.piece(name, wx, wz, yaw, base=base)
+        for thing in things:
+            self.good(*thing)
+        self.end()
+
+    def container(self, name, kind, room, wx, wz, base, yaw, items, lock="None", owner=None):
+        """A real chest (ContainerPlacer): in the frame of the prefab (origin at world CENTRE, y world)."""
+        self.containers.append({"name": name, "kind": kind, "room": room, "position": [round(wx - CENTRE[0], 4), round(base, 4), round(wz - CENTRE[1], 4)],
+                                "yaw": yaw, "lock": lock, "owner": owner, "items": [{"item": i, "count": n} for i, n in items]})
+
+    def mark(self, slot, a, b, half, y, v=(0.0, 1.0), up=None):
+        """A worn or dirty patch: a quad from a to b (x, z), `half` wide each side, its picture's foot at a. Flat on a floor at y;
+        `up`: (y0, y1, out) instead, upright on a wall between two heights."""
+        m = self.m("Marks")
+        ux, uz = b[0] - a[0], b[1] - a[1]
+        ln = math.hypot(ux, uz)
+        if up:
+            y0, y1, out = up
+            pts = [(a[0], y0, a[1]), (b[0], y0, b[1]), (b[0], y1, b[1]), (a[0], y1, a[1])]
+            uv = [(0.5 - half, v[0]), (0.5 + half, v[0]), (0.5 + half, v[1]), (0.5 - half, v[1])]
+            want = (out[0], 0.0, out[1])
+        else:
+            sx, sz = uz / ln * half, -ux / ln * half
+            pts = [(a[0] - sx, y, a[1] - sz), (a[0] + sx, y, a[1] + sz), (b[0] + sx, y, b[1] + sz), (b[0] - sx, y, b[1] - sz)]
+            uv = [(0.0, v[0]), (1.0, v[0]), (1.0, v[1]), (0.0, v[1])]
+            want = (0.0, 1.0, 0.0)
+        e, f = [pts[1][k] - pts[0][k] for k in range(3)], [pts[2][k] - pts[0][k] for k in range(3)]
+        n = (e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0])
+        base = len(m.verts)
+        m.verts.extend((-p[0], -p[2], p[1]) for p in pts)
+        quad = [base, base + 1, base + 2, base + 3]
+        if sum(n[k] * want[k] for k in range(3)) > 0:                         # Blender's frame is the mirror image of Unity's
+            quad.reverse()
+            uv.reverse()
+        m.faces.append(quad), m.uvs.append(uv), m.mats.append(slot), m.smooth.append(False)
+        if slot == MARK_LANE:                                               # its ends run out in a point: the picture fades across, not along
+            for p, w, va in ((a, -1.0, v[0]), (b, 1.0, v[1])):
+                reach = min(half * 0.9, 0.45) * w / ln
+                sx, sz = uz / ln * half, -ux / ln * half
+                tip, mid = (p[0] + ux * reach, y, p[1] + uz * reach), (p[0], y, p[1])
+                for sgn, u in ((-1, 0.0), (1, 1.0)):
+                    side, k = (p[0] + sx * sgn, y, p[1] + sz * sgn), len(m.verts)
+                    tri, tuv = [side, tip, mid], [(u, va), (u, va + 0.2 * w), (0.5, va)]
+                    if (tip[0] - side[0]) * (mid[2] - side[2]) - (tip[2] - side[2]) * (mid[0] - side[0]) < 0:
+                        tri.reverse(), tuv.reverse()
+                    m.verts.extend((-q[0], -q[2], q[1]) for q in tri)
+                    m.faces.append([k, k + 1, k + 2]), m.uvs.append(tuv), m.mats.append(slot), m.smooth.append(False)
 
     # -- walls -------------------------------------------------------------------------------------
     def clad(self, m, along_x, line, a, b, foot, top, holes=(), old=False, thick=0.035):
@@ -199,6 +317,18 @@ class ShortMeasure(Garrison):
                             c[2 - axis] += lean[(1 if low else 0) + (2 if high else 0)]
                         return c
                     m.box(lo, hi, 1, mat, skew=skew, skip=((1, 0), (1, 1)))
+                inward = self.closing.get(line) if m is self.m("Walls") else None
+                if inward and r1 < s1 - 1e-6 and k % (6 if old else 14):  # one joint in a few still lets a line of light through
+                    e = r1
+                    for lo_y, hi_y in spans:
+                        hi_y = min(hi_y, t1) if hi_y == t else hi_y
+                        q = [(e - 0.013, lo_y), (e + 0.013, lo_y), (e + 0.013, hi_y), (e - 0.013, hi_y)]
+                        q = [(u, y, line) if along_x else (line, y, u) for u, y in q]
+                        n = len(m.verts)
+                        m.verts.extend((-c[0], -c[2], c[1]) for c in q)
+                        # seen from inside only: the outside keeps its joints
+                        order = [0, 1, 2, 3] if (inward > 0) != along_x else [3, 2, 1, 0]
+                        m.faces.append([n + i for i in order]), m.uvs.append([(0.0, 0.05), (0.1, 0.05), (0.1, 0.06), (0.0, 0.06)]), m.mats.append(TAR), m.smooth.append(False)
 
     def shell(self, name, along_x, line, a, b, foot, top, holes=(), old=False, half=0.09, solid_to=None):
         """A boarded wall with its colliders, floor by floor (a door may stand over another)."""
@@ -344,16 +474,16 @@ class ShortMeasure(Garrison):
         self.walls()
         self.floors()
         self.roofs()
-        self.common_room()
-        self.gallery()
-        self.guards_corner()
-        self.behind()
-        self.upstairs()
+        # the inside, in the draws its parts took before the interior kit (what is built after them keeps its shape)
+        for part, draws in ((self.common_room, 20694), (self.gallery, 1295), (self.guards_corner, 1098), (self.behind, 10698), (self.upstairs, 421)):
+            with self.drawing(draws):
+                part()
         self.outside()
         self.house_anchors()
         self.end_range()
 
     def walls(self):
+        self.closing = {EL: -1.0, WL: 1.0, NL: -1.0, SL: 1.0}              # outer walls and the way in: strips behind their joints
         kitchen_window, guards_window = (-15.0, -14.3, 1.1, 1.8), (-13.5, -12.6, 1.1, 1.85)
         # east: the road
         road = [(-16.6, -15.1, 1.05, 2.0), (MAIN_DOOR[0], MAIN_DOOR[1], 0.0, MAIN_DOOR[2]), (-23.6, -23.1, 1.15, 1.85), (-27.65, -27.05, 1.15, 1.85)]
@@ -515,43 +645,65 @@ class ShortMeasure(Garrison):
 
     # -- inside, below -----------------------------------------------------------------------------
     def common_room(self):
-        furn, props, rng = self.m("Furniture"), self.m("Props"), self.rng
+        furn, rng = self.m("Furniture"), self.rng
         # hearths back to back, one chimney
         self.fireplace("HallHearth", HEARTH_X, ZP + 0.06, (0.0, 1.0), 2.3, 0.72, (STACK[0], STACK[1] - 0.06, STACK[2] - 0.06, CHIMNEY_TOP), light="HallHearthFire")
         self.fireplace("GuardsHearth", HEARTH_X, ZP - 0.06, (0.0, -1.0), 2.3, 0.66, (STACK[0], 0.0, 0.42, UP - 0.16), light="GuardsHearthFire")
-        # the bar
+        for a, b in ((-1.12, -0.5), (0.5, 1.12)):                           # the shared wall, beside the breast
+            self.clad(self.m("Walls"), True, ZP, HEARTH_X + a, HEARTH_X + b, 1.4, 2.92)
+        self.soot(HEARTH_X, ZP + 0.06, 1.0, 1.15, 0.72)
+        self.soot(HEARTH_X, ZP - 0.06, -1.0, 1.15, 0.66)
+        # the bar: two broad boards on framed panels, a foot rail, a shelf inside
         x0, x1, z0, z1 = BAR
-        for a, b in ((x0 - 0.04, x0 + 0.32), (x0 + 0.325, x1 + 0.08)):
-            furn.box((a, 1.04, z0 - 0.06), (b, 1.1, z1 + 0.06), 2, WOOD)
-        self.clad(furn, False, x1 - 0.03, z0, z1, 0.0, 1.04)
+        for a, b in ((x0 - 0.06, x0 + 0.32), (x0 + 0.323, x1 + 0.1)):
+            furn.box((a, 1.035, z0 - 0.1), (b, 1.1, z1 + 0.1), 2, IN_TOP)
+        self.clad(furn, False, x1 - 0.03, z0, z1, 0.0, 1.035)
         for z in (z0 + 0.02, z1 - 0.02):
-            self.clad(furn, True, z, x0 + 0.05, x1 - 0.03, 0.0, 1.04)
-        for z in (z0 + 0.04, (z0 + z1) * 0.5, z1 - 0.04):
-            furn.box((x1 - 0.06, 0.0, z - 0.05), (x1 + 0.02, 1.04, z + 0.05), 1, FRAME)
+            self.clad(furn, True, z, x0 + 0.05, x1 - 0.03, 0.0, 1.035)
+        for z in (z0 + 0.05, z0 + (z1 - z0) / 3.0, z1 - (z1 - z0) / 3.0, z1 - 0.05):
+            furn.box((x1 - 0.06, 0.0, z - 0.055), (x1 + 0.025, 1.035, z + 0.055), 1, FRAME)
+        furn.box((x1 - 0.03, 0.93, z0), (x1 + 0.035, 1.035, z1), 2, FRAME)
+        furn.box((x1 - 0.03, 0.0, z0), (x1 + 0.035, 0.11, z1), 2, FRAME)
         furn.box((x0 + 0.05, 0.5, z0 + 0.05), (x1 - 0.08, 0.535, z1 - 0.05), 2, WOOD)
         self.solid("Bar", (x0, 0.0, z0), (x1, 1.1, z1), block=0.05)
-        for x, z, clay in ((-19.6, -19.5, True), (-19.75, -18.9, False), (-19.55, -17.4, False), (-19.8, -16.6, True)):
-            self.jar(furn, x, 1.1, z, 0.08, 0.24, CLAY) if clay else self.mug(furn, x, 1.1, z)
-        # casks on their stillage behind it, a shelf of jugs over them
+        for kit, x, y, z, yaw in (("Meal_Jug", -19.62, 1.1, -19.55, 40.0), ("Meal_Mug", -19.55, 1.1, -19.2, 200.0), ("Meal_Mug", -19.72, 1.1, -19.05, 95.0), ("Meal_Mug", -19.6, 1.1, -17.35, 10.0),
+                                  ("Candle_Dish", -19.85, 1.1, -18.75, 120.0), ("Meal_Plate", -19.62, 1.1, -16.95, 0.0), ("Meal_BreadChunk", -19.62, 1.118, -16.95, 30.0), ("SM_Bottle_01a", -19.9, 1.1, -16.6, 0.0),
+                                  ("Meal_Jug", -19.9, 1.1, -16.38, 260.0),
+                                  ("Meal_Mug", -19.85, 0.535, -19.6, 0.0), ("Meal_Mug", -19.72, 0.535, -19.52, 70.0), ("Meal_Mug", -19.88, 0.535, -19.42, 150.0), ("SM_MetalKitPot_02a", -19.8, 0.535, -18.2, 20.0),
+                                  ("Meal_Bowl", -19.8, 0.535, -17.3, 0.0), ("Meal_Bowl", -19.8, 0.58, -17.3, 0.0), ("Bucket_01", -20.35, 0.0, -16.35, 25.0)):
+            self.good(kit, x, y, z, yaw)
+        # casks on their stillage behind it, two shelves of jugs over them
         for x in (KX + 0.2, KX + 0.52):
-            furn.box((x - 0.045, 0.22, -20.15), (x + 0.045, 0.31, -16.75), 2, FRAME)
+            furn.box((x - 0.05, 0.5, -20.15), (x + 0.05, 0.6, -16.75), 2, FRAME)
             for z in (-19.9, -18.45, -17.0):
-                furn.box((x - 0.045, 0.0, z - 0.045), (x + 0.045, 0.22, z + 0.045), 1, FRAME)
+                furn.box((x - 0.05, 0.0, z - 0.05), (x + 0.05, 0.5, z + 0.05), 1, FRAME)
         for z in (-19.72, -18.88, -18.04, -17.2):
-            self.cask(furn, KX + 0.4, 0.3, z, 0.0)
-        self.solid("BarStillage", (KX, 0.0, -20.2), (KX + 0.72, 0.95, -16.7), block=0.05)
-        furn.box((KX + 0.08, 1.55, -20.1), (KX + 0.33, 1.585, -16.8), 2, WOOD)
-        for z in (-19.8, -18.45, -17.1):
-            furn.box((KX + 0.08, 1.4, z - 0.025), (KX + 0.3, 1.55, z + 0.025), 0, FRAME)
-        for k in range(9):
-            z = -19.95 + k * 0.36 + rng.uniform(-0.04, 0.04)
-            if k % 3 == 1:
-                self.mug(furn, KX + 0.2, 1.585, z, 0.05, 0.13)
-            else:
-                self.jar(furn, KX + 0.2, 1.585, z, rng.uniform(0.06, 0.085), rng.uniform(0.17, 0.25), CLAY if k % 2 else TAR)
+            self.cask(furn, KX + 0.4, 0.58, z, 0.0, 0.32)
+        self.solid("BarStillage", (KX, 0.0, -20.2), (KX + 0.72, 1.22, -16.7), block=0.05)
+        for y in (1.62, 2.06):
+            furn.box((KX + 0.08, y, -20.1), (KX + 0.35, y + 0.04, -16.8), 2, IN_TOP)
+            for z in (-19.8, -18.45, -17.1):
+                furn.beam((KX + 0.1, y - 0.2, z), (KX + 0.31, y - 0.01, z), 0.05, 0.05, FRAME)
+        low = ("Meal_Jug", "Meal_Jug", "Meal_Mug", "Jug_02", "Meal_Mug", "Meal_Mug", "Meal_Jug", "SM_Bottle_01a", "Meal_Jug", "Meal_Mug", "Jug_03", "Meal_Jug")
+        high = ("Jug_01", "SM_Bottle_03a", "SM_Bottle_03a", "Jug_02", "SM_Bottle_01a", "Jug_03", "SM_WickedBasket_01a", "Jug_02")
+        for y, row in ((1.66, low), (2.1, high)):
+            step = 3.1 / (len(row) - 1)
+            for k, kit in enumerate(row):
+                small = {"Jug_01": 0.45, "Jug_02": 0.48, "Jug_03": 0.42}.get(kit)
+                self.good(kit, KX + 0.215 + rng.uniform(-0.02, 0.02), y, -20.0 + k * step + rng.uniform(-0.05, 0.05), rng.uniform(0.0, 360.0), small)
         # rushes trodden into the corners
-        for x, z, rx, rz, n in ((-18.4, -21.0, 0.6, 0.3, 22), (-14.6, -21.6, 0.5, 0.35, 18), (-19.0, -14.9, 0.7, 0.4, 20), (-12.6, -18.2, 0.4, 0.6, 18), (-17.0, -15.9, 0.8, 0.35, 20)):
-            self.blades(x, 0.0, z, rx, rz, n)
+        for x, z, rx, rz, n in ((-18.9, -20.4, 0.5, 0.25, 26), (-14.9, -21.3, 0.4, 0.4, 24), (-19.2, -15.2, 0.7, 0.3, 26), (-12.3, -18.5, 0.35, 0.25, 22), (-16.2, -15.2, 1.0, 0.15, 26), (-12.5, -21.6, 0.6, 0.5, 26), (-20.6, -21.4, 0.25, 0.5, 16)):
+            self.rushes(x, 0.0, z, rx, rz, n)
+        # the ways everyone takes, and what they carry in
+        y = 0.005
+        # by the settle: a cask for a table
+        self.standing(furn, -19.4, -22.0, 0.0, 0.29, 0.8, "HearthCask")
+        for kit, x, z, yaw in (("Candle_Dish", -19.47, -22.07, 0.0), ("Meal_Mug", -19.3, -21.9, 60.0)):
+            self.good(kit, x, 0.765, z, yaw)
+        self.mark(MARK_LANE, (X1 + 0.15, -19.6), (BAR[1] + 0.1, -18.1), 0.62, y, (0.0, 2.6))
+        self.mark(MARK_LANE, (-14.1, -20.1), (-14.1, ZP - 0.05), 0.55, y + 0.001, (0.3, 1.1))
+        self.mark(MARK_LANE, (-20.64, -20.5), (-20.64, -15.0), 0.42, y, (0.0, 1.8))
+        self.mark(MARK_MUD, (EL - 0.02, -19.6), (EL - 3.7, -19.1), 1.0, y + 0.002)
         # the main stair along the north wall, up to the landing
         foot, top = STAIR
         going, rise = (foot - top) / RISERS, UP / RISERS
@@ -562,13 +714,226 @@ class ShortMeasure(Garrison):
         self.newel(foot + 0.08, line, 0.0, 1.32, "Newel_Foot", 0.18)
         self.balustrade("StairRail", (foot, line), (top, line), rise, UP + 0.0, every=0.3)
 
-    def cask(self, m, x, y, z, yaw, radius=0.3, length=0.72):
-        """A cask on its side, its round head looking along +x of `yaw`; `y` is its underside."""
+    def cask(self, m, x, y, z, yaw, radius=0.3, length=0.72, tap=True):
+        """A coopered cask on its side: staves, a head set in, iron hoops, a tap. Its head looks along +x of `yaw`; `y` is its underside."""
         f = Frame((x, y + radius, z), yaw)
-        for a, b, r in ((-length * 0.5, -length * 0.22, 0.93), (-length * 0.22, length * 0.22, 1.0), (length * 0.22, length * 0.5, 0.93)):
-            f.log(m, (a, 0.0, 0.0), (b, 0.0, 0.0), radius * r, FRAME, sides=10, rings=2, wobble=0.0)
-        for a in (-0.28, 0.28):
-            f.log(m, (a * length - 0.016, 0.0, 0.0), (a * length + 0.016, 0.0, 0.0), radius * 0.985, TAR, sides=10, rings=2, wobble=0.0)
+        o, d, h = f.pt(0.0, 0.0, 0.0), f.ax, length * 0.5
+        bulge = lambda a: radius * (1.0 - 0.17 * (a / h) ** 2)
+        end = bulge(h)
+        stations = (-h, -h * 0.5, 0.0, h * 0.5, h)
+        self.lathe(m, o, d, [(-h, 0.0)] + [(a, bulge(a)) for a in stations] + [(h, end - 0.03), (h - 0.03, end - 0.03), (h - 0.03, 0.0)], IN_OAK, 14)
+        for a, w in ((-0.86, 0.035), (-0.42, 0.028), (0.42, 0.028), (0.86, 0.035)):
+            a *= h
+            self.lathe(m, o, d, [(a - w * 0.5, bulge(a - w * 0.5) + 0.006), (a + w * 0.5, bulge(a + w * 0.5) + 0.006)], TAR, 14)
+        if tap:
+            f.box(m, (h - 0.03, -end * 0.72, -0.016), (h + 0.1, -end * 0.72 + 0.034, 0.016), 0, IN_BOARD)
+            f.box(m, (h + 0.055, -end * 0.72 + 0.034, -0.01), (h + 0.075, -end * 0.72 + 0.09, 0.01), 1, IN_BOARD)
+
+    def rushes(self, x, y, z, rx, rz, count):
+        """Loose straw lying on a floor, denser in its middle: thin strips seen from above only."""
+        m, rng = self.m("Straw"), self.rng
+        lie = rng.uniform(0.0, math.pi)
+        for _ in range(count * 3):
+            a, r, t = rng.uniform(0.0, 2.0 * math.pi), rng.random() ** 0.8, lie + rng.gauss(0.0, 0.7)
+            cx, cz = x + rx * r * math.cos(a), z + rz * r * math.sin(a)
+            ln, w = rng.uniform(0.05, 0.13), rng.uniform(0.0025, 0.0045)
+            u, v, h = (math.cos(t), math.sin(t)), (-math.sin(t), math.cos(t)), y + rng.uniform(0.008, 0.03)
+            pts = [(cx + u[0] * i * ln + v[0] * j * w, h + (0.01 if i > 0 else 0.0), cz + u[1] * i * ln + v[1] * j * w) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            base, k, s = len(m.verts), rng.random(), rng.uniform(0.35, 0.9)
+            m.verts.extend((-p[0], -p[2], p[1]) for p in pts)
+            m.faces.append([base, base + 1, base + 2, base + 3])
+            m.uvs.append([(k, s), (k, s + 0.1), (k + 0.02, s + 0.1), (k + 0.02, s)]), m.mats.append(STRAW), m.smooth.append(False)
+
+    def lathe(self, m, o, d, profile, mat, sides=12, smooth=True, turns=2):
+        """A turned shape: `profile` is (distance along the axis `d` from `o`, radius), one plank of the wood texture per
+        `turns` round it. Closed where the radius is 0."""
+        d = norm(d)
+        ref = (0.0, 1.0, 0.0) if abs(d[1]) < 0.9 else (1.0, 0.0, 0.0)
+        u = norm((d[1] * ref[2] - d[2] * ref[1], d[2] * ref[0] - d[0] * ref[2], d[0] * ref[1] - d[1] * ref[0]))
+        w = (d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0])
+        base, shift, row = len(m.verts), self.rng.random(), self.rng.randrange(10)
+        at = lambda a, r, s: [o[k] + d[k] * a + (u[k] * math.cos(2 * math.pi * s / sides) + w[k] * math.sin(2 * math.pi * s / sides)) * r for k in range(3)]
+        for a, r in profile:
+            for s in range(sides):
+                p = at(a, max(r, 0.0005), s)
+                m.verts.append((-p[0], -p[2], p[1]))
+        run = 0.0
+        for k in range(len(profile) - 1):
+            (a0, r0), (a1, r1) = profile[k], profile[k + 1]
+            step = math.hypot(a1 - a0, r1 - r0)
+            for s in range(sides):
+                n = (s + 1) % sides
+                quad = [base + k * sides + s, base + k * sides + n, base + (k + 1) * sides + n, base + (k + 1) * sides + s]
+                v = lambda q: (row + 0.08 + 0.84 * abs(((q * turns / sides) % 2.0) - 1.0)) / 10.0
+                uv = [(shift + run / 2.0, v(s)), (shift + run / 2.0, v(s + 1)), (shift + (run + step) / 2.0, v(s + 1)), (shift + (run + step) / 2.0, v(s))]
+                p = [m.verts[i] for i in quad]
+                e, f = [p[2][i] - p[0][i] for i in range(3)], [p[3][i] - p[1][i] for i in range(3)]
+                nrm = (e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0])
+                g = 2 * math.pi * (s + 0.5) / sides                       # outward: square to the profile, on the right of its way
+                away = [(u[i] * math.cos(g) + w[i] * math.sin(g)) * (a1 - a0) - d[i] * (r1 - r0) for i in range(3)]
+                away = (-away[0], -away[2], away[1])
+                if sum(nrm[i] * away[i] for i in range(3)) < 0:
+                    quad.reverse()
+                    uv.reverse()
+                m.faces.append(quad), m.uvs.append(uv), m.mats.append(mat), m.smooth.append(smooth)
+            run += step
+
+    def standing(self, m, x, z, y=0.0, radius=0.29, height=0.82, name=None):
+        """The same cask on its end."""
+        h = height * 0.5
+        bulge = lambda a: radius * (1.0 - 0.17 * (a / h) ** 2)
+        end = bulge(h)
+        o = (x, y + h, z)
+        self.lathe(m, o, (0.0, 1.0, 0.0), [(-h, end)] + [(a, bulge(a)) for a in (-h * 0.5, 0.0, h * 0.5, h)] + [(h, end - 0.03), (h - 0.035, end - 0.03), (h - 0.035, 0.0)], IN_OAK, 14)
+        for a, w in ((-0.86, 0.035), (-0.42, 0.028), (0.42, 0.028), (0.86, 0.035)):
+            a *= h
+            self.lathe(m, o, (0.0, 1.0, 0.0), [(a - w * 0.5, bulge(a - w * 0.5) + 0.006), (a + w * 0.5, bulge(a + w * 0.5) + 0.006)], TAR, 14)
+        if name:
+            self.solid(name, (x - radius, y, z - radius), (x + radius, y + height, z + radius), block=0.05)
+
+    def soot(self, x, z, out, half, front, beam=1.54, shoulder=2.75, sw=0.6):
+        """Smoke's mark on a hearth's breast, course by course (it steps back as it rises): each piece just off the stones' faces."""
+        stones = [(-v[0], v[2], -v[1]) for v in self.m("Stone").verts]
+        h = (shoulder - beam) / 4.0
+        for k in range(4):
+            y0, y1 = beam + h * k, beam + h * (k + 1)
+            hw = min(0.72, half + (sw - half) * k / 4.0 - 0.1)
+            d = max([out * (vz - z) for vx, vy, vz in stones if abs(vx - x) < hw + 0.2 and y0 + 0.03 < vy < y1 + 0.03 and 0.0 < out * (vz - z) < front + 0.12] or [front])
+            zz = z + out * (d + 0.004)
+            self.mark(MARK_SOOT, (x - hw, zz), (x + hw, zz), hw / 1.5, 0.0, v=(k * h / 1.6, (k + 1) * h / 1.6), up=(y0, y1, (0.0, out)))
+
+    def kitchen_hood(self):
+        """The bread oven's smoke hood: limewashed boards on a timber collar hung from the wall, up to the chimney. The chimney is the
+        old hearth's, stone for stone: it is drawn whole, and only what stands over the hood is kept."""
+        keep = self._p["meshes"]
+        boxes = {k: len(self._p[k]) for k in ("walk", "colliders", "notWalkable")}
+        x, top = KITCHEN_FIRE
+        self._p["meshes"] = _Meshes(self.rng)
+        self.fireplace("KitchenHearth", x, NL - 0.12, (0.0, -1.0), 1.9, 0.72, (0.4, 0.02, 0.8, top), light="KitchenHearthFire")
+        drawn, self._p["meshes"] = self._p["meshes"], keep
+        old, stone = drawn["Stone"], self.m("Stone")
+        base = len(stone.verts)
+        stone.verts.extend(old.verts)
+        for f, uv, mat, soft in zip(old.faces, old.uvs, old.mats, old.smooth):
+            if min(old.verts[i][2] for i in f) > 2.7:
+                stone.faces.append([base + i for i in f]), stone.uvs.append(uv), stone.mats.append(mat), stone.smooth.append(soft)
+        for k, n in boxes.items():
+            self._p[k][n:] = [b for b in self._p[k][n:] if b["name"].endswith("_Chimney")]
+        self._p["lights"] = [e for e in self._p["lights"] if e["name"] != "KitchenHearthFire"]     # CookingStation_BreadOven has its own fire
+        furn = self.m("Furniture")
+        x0, x1, z0, z1, y0, y1 = OVEN_X - 0.9, x + 0.62, NL - 1.42, NL - 0.03, 1.8, 2.8
+        for a, b in (((x0, y0, z0), (x1, y0 + 0.17, z0 + 0.15)), ((x0, y0, z0), (x0 + 0.13, y0 + 0.17, z1)), ((x1 - 0.13, y0, z0), (x1, y0 + 0.17, z1))):
+            furn.box(a, b, 0 if b[0] - a[0] > 1.0 else 2, FRAME)
+        for s in (x0 + 0.065, x1 - 0.065):                                 # its brackets
+            furn.beam((s, 1.05, z1), (s, y0 + 0.02, z0 + 0.45), 0.1, 0.12, FRAME)
+        b0, b1 = (x0 + 0.02, y0 + 0.17, z0 + 0.02, x1 - 0.02, z1), (x - 0.42, y1, NL - 0.12 - 0.82, x + 0.42, z1)
+        corners = [((b1 if i & 2 else b0)[3 if i & 1 else 0], (b1 if i & 2 else b0)[1], (b1 if i & 2 else b0)[4 if i & 4 else 2]) for i in range(8)]
+        mid = [sum(c[k] for c in corners) / 8.0 for k in range(3)]
+        furn.hexa(corners, [[c[k] - mid[k] for k in range(3)] for c in corners], 0, IN_LIME, skip=((1, 0), (2, 1)), mode="stone")
+        furn.box((x0 + 0.05, y0 + 0.13, z0 + 0.05), (x1 - 0.05, y0 + 0.16, z1), 0, TAR)
+        for t in (0.34, 0.66):                                              # two laths over the daub
+            p = lambda i: b0[i] + (b1[i] - b0[i]) * t
+            furn.box((p(0) - 0.01, p(1) - 0.03, p(2) - 0.018), (p(3) + 0.01, p(1) + 0.03, p(2) + 0.02), 0, FRAME)
+        self.solid("KitchenHood", (x0, y0, z0), (x1, UP - 0.2, z1))
+        tilt = (b1[2] - b0[2]) / (b1[1] - b0[1])
+        self.mark(MARK_SOOT, (OVEN_X - 0.62, z0 - 0.004), (OVEN_X + 0.62, z0 - 0.004), 0.45, 0.0, v=(0.0, 0.1), up=(y0 + 0.01, y0 + 0.17, (0.0, -1.0)))
+        m = self.m("Marks")                                                 # smoke licking up the hood's slope
+        lo, hi = y0 + 0.18, y1 - 0.05
+        zz = lambda y: b0[2] + (y - b0[1]) * tilt - 0.012
+        q = [(OVEN_X - 0.55, lo, zz(lo)), (OVEN_X + 0.6, lo, zz(lo)), (x + 0.36, hi, zz(hi)), (x - 0.38, hi, zz(hi))]
+        n = len(m.verts)
+        m.verts.extend((-p[0], -p[2], p[1]) for p in q)
+        m.faces.append([n + 3, n + 2, n + 1, n]), m.uvs.append([(0.15, 0.7), (0.85, 0.7), (0.95, 0.1), (0.05, 0.1)]), m.mats.append(MARK_SOOT), m.smooth.append(False)
+
+    def cellar_goods(self):
+        furn = self.m("Furniture")
+        fl, (x0, x1, z0, z1) = CELLAR_FLOOR, CELLAR
+        for z in (z0 + 0.25, z0 + 0.62):
+            furn.box((-26.8, fl + 0.18, z - 0.05), (-23.7, fl + 0.28, z + 0.05), 0, FRAME)
+            for x in (-26.6, -25.25, -23.9):
+                furn.box((x - 0.06, fl, z - 0.05), (x + 0.06, fl + 0.18, z + 0.05), 1, FRAME)
+        for k in range(4):                                                  # clear of the stair's foot
+            self.cask(furn, -26.42 + k * 0.78, fl + 0.27, z0 + 0.45, 270.0, 0.32, 0.8)
+        self.solid("CellarStillage", (-26.85, fl, z0), (-23.6, fl + 0.95, z0 + 0.88), block=0.05)
+        for kit, x, y, z, yaw, scale in (("SM_Crate_B_01", -21.02, 0.0, -23.0, 4.0, 1.0), ("SM_Crate_B_01", -21.0, 0.0, -23.68, -7.0, None), ("SM_Crate_A_01", -21.03, 0.6, -23.02, 94.0, 0.62),
+                                         ("SM_Sack_02", -26.38, 0.0, -23.08, 90.0, None), ("SM_Sack_02", -25.75, 0.0, -23.08, 84.0, None), ("SM_Sack_02", -26.08, 0.27, -23.08, 97.0, None), ("SM_Sack_01", -25.1, 0.0, -22.95, 20.0, None),
+                                         ("Shelf_01", -26.58, 0.0, -25.75, 0.0, None), ("Jug_01", -26.69, 1.3, -25.5, 0.0, 0.5), ("Jug_03", -26.69, 1.3, -26.0, 40.0, 0.5), ("SM_Bottle_01a", -26.69, 0.9, -25.5, 0.0, None), ("SM_Bottle_01a", -26.69, 0.9, -25.62, 0.0, None), ("SM_Bottle_03a", -26.69, 0.9, -25.8, 0.0, None), ("SM_Bottle_01a", -26.69, 0.9, -26.05, 0.0, None),
+                                         ("Bucket_01", -23.95, 0.0, -25.0, 30.0, None)):
+            self.good(kit, x, fl + y, z, yaw, scale)
+        self.solid("CellarCrates", (-21.35, fl, -24.0), (x1, fl + 0.85, -22.7), block=0.05)
+        self.solid("CellarSacks", (-26.8, fl, -23.35), (-24.85, fl + 0.5, z1), block=0.05)
+        self.solid("CellarShelf", (x0, fl, -26.38), (-26.3, fl + 1.7, -25.12), block=0.05)
+        self.container("CellarBox", "Container_WorkerBox_A", "roomCellar", -24.05, -22.95, FLOOR + fl, 180.0,
+                       (("Item_EmptyBottle", 2), ("Item_TallowCandle", 2), ("Item_Onion", 3)))
+
+    def rooms(self):
+        """Upstairs: three rooms to let, each its own; the dormitory; the keeper's room. y is over the upper floor."""
+        up, R = FLOOR + UP, 0.742
+        put = self.set_piece
+        put("Room_1", -20.5, -25.6, up, (("Bed_Good", -0.7, 0.0, -2.5, 180.0), ("WashStand", 1.5, 0.0, -0.6, 270.0), ("Seat_KitStool", -1.55, 0.0, -1.62, 160.0), ("Candle_Dish", -1.55, 0.39, -1.62, 0.0), ("Seat_TableBench", -1.02, 0.0, 1.2, 90.0), ("SM_Sack_02", -1.05, 0.38, 0.75, 95.0)))
+        put("Room_2", -17.0, -25.6, up, (("Bed_Good_Rust", 1.28, 0.0, -2.05, 90.0), ("Table_Round", -0.75, 0.0, -2.6, 20.0), ("Seat_Chair", -0.72, 0.0, -1.85, 180.0), ("Candle_Dish", -0.95, R, -2.7, 0.0), ("Meal_Jug", -0.55, R, -2.75, 0.0),
+                                         ("Paper_03", -0.72, R + 0.004, -2.45, 170.0), ("Inkpot_01", -0.5, R, -2.5, 30.0), ("Seat_KitStool", 1.4, 0.0, 1.35, 250.0), ("SM_Sack_02", 1.45, 0.0, 0.75, 82.0)))
+        put("Room_3", -13.4, -25.6, up, (("Bed_Good", 0.62, 0.0, -2.5, 0.0), ("SM_Rug_01", 0.05, 0.004, -0.75, 90.0, 0.62), ("WashStand", 0.95, 0.0, 2.85, 180.0), ("Seat_Settle", -1.41, 0.0, 2.55, 90.0), ("Table_Round", -1.06, 0.0, -2.48, 40.0), ("Seat_Chair", -1.0, 0.0, -1.85, 185.0),
+                                         ("SM_Bottle_03a", -1.3, R, -2.75, 0.0), ("Meal_Mug", -1.0, R, -2.45, 0.0), ("Candle_Dish", -0.95, R, -2.75, 0.0)))
+        self.container("Room1Box", "Container_WorkerBox_B", "room1", -19.35, -28.42, up, 0.0, (("Item_WoodenSpoon", 1), ("Item_TallowCandle", 1), ("Item_ClayPipe", 1)), "Beginner", "Innkeeper")
+        self.container("Room2Footlocker", "Container_Footlocker", "room2", -15.45, -25.85, up, 270.0, (("Item_Bread", 1), ("Item_BoneDice", 1), ("Item_Gold", 6)), "Beginner", "Innkeeper")
+        self.container("Room3Footlocker", "Container_Footlocker", "room3", -14.72, -26.35, up, 90.0, (("Item_PewterGoblet", 1), ("Item_Health_Potion", 1), ("Item_Gold", 10)), "Beginner", "Innkeeper")
+        # the dormitory: pallets side by side, heads to the walls
+        bed = "Bed_WorkerPallet"
+        self.piece("Dormitory", -24.0, -18.0, base=up)
+        for x, z, yaw in ((-2.45, -3.25, 90.0), (0.5, -3.25, 90.0), (1.58, -3.25, 90.0), (1.5, 1.55, 270.0), (-1.45, 1.35, 270.0)):
+            self.good(bed, x, 0.0, z, yaw)
+        for thing in (("Seat_KitStool", 0.72, 0.0, 2.95, 0.0), ("Candle_Dish", 0.72, 0.39, 2.95, 0.0), ("SM_Sack_02", 1.7, 0.0, -1.72, 95.0), ("Bucket_01", 1.75, 0.0, 3.95, 0.0)):
+            self.good(*thing)
+        for x, z, n in ((-2.75, -2.2, 12), (0.95, -2.2, 14), (1.0, 1.4, 12), (-0.8, 1.6, 14)):
+            self.rushes(x, 0.0, z, 0.5, 0.6, n)
+        self.end()
+        self.container("DormitoryBox", "Container_WorkerBox_A", "roomDormitory", -24.95, -14.15, up, 180.0, (("Item_WoodenBowl", 1), ("Item_BoneComb", 1), ("Item_Onion", 1)))
+        # the keeper's room
+        self.piece("KeeperRoom", -24.8, -25.6, base=up)
+        for thing in (("Bed_Good_Rust", -1.9, 0.0, -2.0, 90.0), ("SM_Rug_01", 0.0, 0.004, -1.6, 0.0, 0.62), ("Table_Wooden_02", 1.98, 0.0, -0.35, 90.0, 0.88), ("Seat_Chair", 1.22, 0.0, -0.35, 90.0),
+                                             ("Book_06", 1.95, 0.757, -0.35, 270.0), ("Inkpot_01", 2.15, 0.757, 0.05, 0.0), ("Candle_Dish", 2.2, 0.757, -0.75, 0.0), ("Scale_01", 2.2, 0.757, 0.35, 90.0), ("Books_Preset_04", 2.2, 0.757, -1.0, 60.0),
+                                             ("Drawer_01", 2.05, 0.0, -2.35, 180.0), ("Jug_02", 2.1, 0.832, -2.6, 0.0, 0.5), ("Meal_Mug", 2.0, 0.832, -2.1, 0.0), ("Seat_KitStool", -1.0, 0.0, -2.7, 0.0), ("Candle_Dish", -1.0, 0.39, -2.7, 0.0)):
+            self.good(*thing)
+        self.solid("Table", (1.49, 0.0, -1.16), (2.47, 0.77, 0.46), block=0.05)      # pack furniture: its own colliders are off
+        self.solid("Drawer", (1.72, 0.0, -2.88), (2.38, 0.83, -1.82), block=0.05)
+        self.end()
+        self.container("KeeperStrongbox", "Container_Strongbox", "roomKeeper", -26.65, -26.15, up, 90.0, (("Item_Gold", 35), ("Item_SilverPlate", 1), ("Item_BrassScales", 1)), "Expert", "Innkeeper")
+
+    def alley(self):
+        rng = self.rng
+        self.piece("WashTub", -28.02, -17.85)
+        m = self.m("Props")
+        n, r0, r1, h = 14, 0.4, 0.5, 0.52
+        for k in range(n):
+            t = 2.0 * math.pi * (k + 0.5) / n
+            c, s = math.cos(t), math.sin(t)
+            w = r1 * math.tan(math.pi / n) + 0.004
+            high = h + (0.13 if k in (2, 9) else 0.0)
+            tilt = norm((c * (r1 - r0), h, s * (r1 - r0)))
+            out = norm((c * h, -(r1 - r0), s * h))
+            m.framed(((r0 + r1) * 0.5 * c, high * 0.5 - 0.02, (r0 + r1) * 0.5 * s), tilt, (-s, 0.0, c), out, (high * 0.5, w, 0.016), 0, WOOD, skip=((0, 0),))
+        for y in (0.12, 0.38):
+            m.ring((0.0, y, 0.0), r0 + (r1 - r0) * y / h + 0.012, 0.014, TAR, segs=14, sides=4)
+        m.log((0.0, 0.0, 0.0), (0.0, 0.4, 0.0), 0.44, TAR, sides=14, rings=2, wobble=0.0)
+        self.solid("Tub", (-0.42, -0.05, -0.42), (0.42, 0.52, 0.42), block=0.1)
+        self.end()
+
+        self.piece("AlleyCasks", -27.85, -21.55)
+        props = self.m("Props")
+        self.barrel(props, 0.0, -0.33, name="Cask_0")
+        self.barrel(props, 0.03, 0.32, radius=0.27, height=0.76, name="Cask_1")
+        self.end()
+
+        self.piece("Firewood", -27.8, -16.55)
+        props = self.m("Props")
+        for row in range(6):
+            for k in range(6 - (row % 2)):
+                z = -0.52 + (k + 0.5 * (row % 2)) * 0.2
+                props.log((-0.24 + rng.uniform(-0.03, 0.03), 0.06 + row * 0.135, z), (0.26 + rng.uniform(-0.03, 0.03), 0.06 + row * 0.135, z + rng.uniform(-0.02, 0.02)),
+                          rng.uniform(0.07, 0.088), LOG if (row + k) % 3 else FRAME, sides=6, rings=2, wobble=0.0)
+        self.solid("Stack", (-0.27, -0.05, -0.62), (0.3, 0.9, 0.62), block=0.1)
+        self.end()
 
     def gallery(self):
         m = self.m("Frame")
@@ -590,44 +955,92 @@ class ShortMeasure(Garrison):
         furn = self.m("Furniture")
         furn.box((-19.5, UP + 1.3, ZP + 0.1), (-19.05, UP + 1.33, ZP + 0.32), 0, WOOD)
         self.candle(-19.28, UP + 1.33, ZP + 0.2, "GalleryCandle")
+        self.good("PegRail", KX + 0.1, UP + 1.62, -20.4, 90.0)
+        self.good("Cloak_Hung", KX + 0.1, UP + 1.62, -20.16, 90.0)
+        self.mark(MARK_LANE, (-21.05, -14.4), (-21.05, -21.6), 0.45, UP + 0.005, (0.0, 2.4))
+        self.mark(MARK_LANE, (-20.7, -21.6), (-13.4, -21.6), 0.45, UP + 0.006, (0.0, 2.4))
 
     def guards_corner(self):
         furn = self.m("Furniture")
         za, zb, y0, _ = COUNTER_HATCH
         for a, b in ((GX - 0.2, GX + 0.02), (GX + 0.025, GX + 0.36)):
-            furn.box((a, y0 - 0.02, za - 0.1), (b, y0 + 0.03, zb + 0.1), 2, WOOD)
+            furn.box((a, y0 - 0.02, za - 0.1), (b, y0 + 0.03, zb + 0.1), 2, IN_TOP)
         for z in (za + 0.12, zb - 0.12):
             furn.beam((GX + 0.05, y0 - 0.38, z), (GX + 0.3, y0 - 0.03, z), 0.06, 0.07, FRAME)
         self.solid("HatchCounter", (GX - 0.2, y0 - 0.06, za - 0.1), (GX + 0.36, y0 + 0.03, zb + 0.1), block=0.05)
-        self.mug(furn, GX + 0.2, y0 + 0.03, -25.4)
-        self.mug(furn, GX + 0.12, y0 + 0.03, -24.85)
-        for z in (-28.0, -27.0):
-            self.shield(GX + 0.1, 1.65, z, (1.0, 0.0, 0.0), 0.36)
+        for kit, z, x, yaw in (("Meal_Mug", -25.45, 0.2, 60.0), ("Meal_Mug", -25.3, 0.1, 200.0), ("Meal_Jug", -24.8, 0.14, 300.0)):
+            self.good(kit, GX + x, y0 + 0.03, z, yaw)
+        props = self.m("Props")
+        first = len(props.mats)
+        for z in (-28.05, -27.1):
+            self.shield(GX + 0.1, 1.72, z, (1.0, 0.0, 0.0), 0.38)
+        props.mats[first:] = [PAINT if m == WOOD else m for m in props.mats[first:]]
         self.lamp("GuardsLantern", (-14.0, UP - 0.22, -25.9), chain=0.16)
-        self.blades(-14.6, 0.0, -28.2, 0.5, 0.3, 14)
+        self.rushes(-14.2, 0.0, -28.1, 0.7, 0.45, 40)
+        self.rushes(-17.6, 0.0, -24.2, 0.5, 0.3, 18)
+        self.good("PegRail", -12.5, 1.72, ZP - 0.1, 180.0)
+        self.good("Cloak_Hung", -12.26, 1.72, ZP - 0.1, 180.0)
+        self.good("Cloak_Hung", -12.98, 1.72, ZP - 0.1, 180.0)
+        self.standing(furn, GX + 0.42, -23.0, 0.0, 0.29, 0.82, "GuardsCask")
+        self.good("Meal_Jug", GX + 0.42, 0.785, -23.0, 40.0)
+        y = 0.005
+        self.mark(MARK_LANE, (-14.1, ZP - 0.05), (-15.05, SL + 0.1), 0.55, y, (0.0, 2.1))
+        self.mark(MARK_MUD, (-15.05, SL + 0.08), (-15.2, SL + 3.4), 0.95, y + 0.002)
         # doors standing open: to the common room, to the yard
         for tag, x, yaw in (("W", GUARDS_DOOR[0] - 0.02, 98.0), ("E", GUARDS_DOOR[1] + 0.02, 82.0)):
             self.leaf("Leaf_Guards_" + tag, (x, 0.02, ZP - 0.13), yaw, 0.79, HEAD - 0.05)
-        self.leaf("Leaf_Yard", (YARD_DOOR[1] + 0.02, 0.02, SL + 0.14), -90.0, 1.06, HEAD - 0.05)
+        self.leaf("Leaf_Yard", (YARD_DOOR[1] + 0.06, 0.02, SL + 0.16), -12.0, 1.06, HEAD - 0.05)
 
     def behind(self):
-        """Kitchen, service stair, cask room."""
-        furn, props = self.m("Furniture"), self.m("Props")
-        x, top = KITCHEN_FIRE
-        self.fireplace("KitchenHearth", x, NL - 0.12, (0.0, -1.0), 1.9, 0.72, (0.4, 0.02, 0.8, top), light="KitchenHearthFire")
-        iron = self.m("Iron")                                              # a pot on its crane
-        iron.log((x + 0.1, 0.42, NL - 0.6), (x + 0.1, 0.68, NL - 0.6), 0.17, IRON, sides=10, rings=2, wobble=0.0)
-        iron.log((x + 0.1, 0.68, NL - 0.6), (x + 0.1, 1.3, NL - 0.6), 0.012, IRON, sides=4, rings=2, wobble=0.0)
-        self.shelving(furn, True, ZP + 0.1, ZP + 0.42, -24.2, KX - 0.1, (0.5, 1.0, 1.5), 1.75, 0.0, (-24.15, KX - 0.15))
-        for k in range(8):
-            y = (0.535, 1.035, 1.535)[k % 3]
-            sx = -24.0 + (k * 0.77) % 1.8
-            if k % 3 == 0:
-                self.jar(furn, sx, y, ZP + 0.26, 0.09, 0.24, CLAY)
+        """Kitchen, service stair, ration store, cask room: what is built in."""
+        furn, hang, iron, rope = self.m("Furniture"), self.m("Hang"), self.m("Iron"), self.m("Rope")
+        self.kitchen_hood()
+        self.shelving(furn, True, ZP + 0.1, ZP + 0.44, -24.2, KX - 0.1, (0.5, 1.0, 1.5), 1.75, 0.0, (-24.15, -23.1, KX - 0.15))
+        rows = (("SM_KettlePot_01", "SM_MetalKitPot_03a", "Jug_02", "SM_WickedBasket_01a", "SM_MetalKitPot_02a"), ("Meal_Bowl", "Meal_Plate", "Jug_03", "Meal_Jug", "Glass_Jar_01", "Meal_Bowl"),
+                ("Jug_01", "Glass_Jar_01", "SM_Bottle_03a", "Jug_03", "Glass_Jar_01", "SM_Bottle_01a"))
+        for y, row in zip((0.535, 1.035, 1.535), rows):
+            for k, kit in enumerate(row):
+                self.good(kit, -23.95 + k * 1.7 / (len(row) - 1), y, ZP + 0.27 + self.rng.uniform(-0.03, 0.03), self.rng.uniform(0.0, 360.0), {"Jug_01": 0.45, "Jug_02": 0.55, "Jug_03": 0.5}.get(kit))
+                if kit in ("Meal_Bowl", "Meal_Plate"):                     # a stack
+                    for n in (1, 2):
+                        self.good(kit, -23.95 + k * 1.7 / (len(row) - 1), y + n * (0.03 if kit == "Meal_Bowl" else 0.014), ZP + 0.27, 40.0 * n)
+        self.solid("KitchenShelves", (-24.2, 0.0, ZP), (KX, 1.8, ZP + 0.46), block=0.05)
+        # an iron rail over the work table: pots, a pan, herbs drying
+        rx, ry, ra, rb = -24.1, 2.2, -19.35, -17.35
+        iron.log((rx, ry, ra), (rx, ry, rb), 0.014, IRON, sides=6, rings=2, wobble=0.0)
+        for z in (-18.9, -17.8):
+            iron.log((rx, ry, z), (rx, UP - 0.2, z), 0.009, IRON, sides=4, rings=2, wobble=0.0)
+        for z, r, h, kind in ((-19.2, 0.12, 0.15, "pot"), (-18.68, 0.16, 0.055, "pan"), (-18.05, 0.1, 0.13, "pot"), (-17.55, 0.13, 0.05, "pan")):
+            iron.log((rx, ry - 0.14, z), (rx, ry, z), 0.006, IRON, sides=4, rings=2, wobble=0.0)
+            if kind == "pan":                                               # flat side to the room, hung by its handle
+                hang.box((rx - 0.014, ry - 0.34, z - 0.012), (rx + 0.014, ry - 0.1, z + 0.012), 1, TAR)
+                self.lathe(hang, (rx - 0.028, ry - 0.34 - r, z), (1.0, 0.0, 0.0), [(0.0, 0.0), (0.0, r * 0.85), (h, r), (h, r - 0.008), (0.01, r * 0.82), (0.01, 0.0)], TAR, 12)
             else:
-                self.mug(furn, sx, y, ZP + 0.26, 0.09, 0.07)
-        self.solid("KitchenShelves", (-24.2, 0.0, ZP), (KX, 1.8, ZP + 0.44), block=0.05)
+                self.lathe(hang, (rx, ry - 0.14 - h - 0.05, z), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.0, r * 0.7), (h * 0.4, r), (h, r * 0.86), (h, r * 0.8), (0.02, r * 0.6), (0.02, 0.0)], TAR, 12)
+                for s in (-1, 1):
+                    iron.log((rx, ry - 0.19, z + s * r * 0.84), (rx, ry - 0.13, z), 0.006, IRON, sides=4, rings=2, wobble=0.0)
+        for z, x in ((-19.35, -25.35), (-19.1, -25.5), (-18.85, -25.32), (-21.9, -26.7), (-21.65, -26.85)):      # bunches from the joists
+            top = UP - 0.21
+            rope.log((x, top - 0.16, z), (x, top + 0.02, z), 0.006, ROPE, sides=4, rings=2, wobble=0.0)
+            for k in range(6):                                              # sprigs tied at the top, fanning out below
+                t = k * math.pi / 3.0 + self.rng.uniform(-0.3, 0.3)
+                d = norm((0.2 * math.cos(t), -1.0, 0.2 * math.sin(t)))
+                ln = self.rng.uniform(0.27, 0.36)
+                self.lathe(hang, (x, top - 0.13, z), d, [(0.0, 0.008), (ln * 0.4, 0.014), (ln * 0.7, 0.03), (ln, 0.0)], HERB, 5, smooth=False)
         self.leaf("Leaf_Alley", (X0 - 0.08, 0.02, ALLEY_DOOR[1] + 0.02), 270.0, 1.06, HEAD - 0.05)
+        self.rushes(-26.6, 0.0, -21.7, 0.4, 0.4, 14)
+        y = 0.005
+        self.mark(MARK_LANE, (-26.9, -20.15), (-23.2, -20.15), 0.45, y, (0.0, 1.2))
+        self.mark(MARK_LANE, (-23.05, -20.6), (-23.05, -15.2), 0.42, y + 0.001, (0.0, 1.8))
+        self.mark(MARK_LANE, (-23.3, -15.15), (KX + 0.1, -15.15), 0.42, y + 0.002, (0.0, 0.5))
+        self.mark(MARK_MUD, (WL + 0.05, -20.15), (WL + 2.0, -20.15), 0.7, y + 0.003)
+        self.mark(MARK_LANE, (-25.05, ZP), (-25.05, ZP - 3.4), 0.42, y, (0.0, 1.1))
+        self.mark(MARK_LANE, (-21.0, ZP), (-20.3, -26.4), 0.42, y, (0.0, 1.4))
+        # the ration store: hams and strings of onions off the joists
+        for x, z in ((-26.1, -25.0), (-26.1, -25.75), (-24.9, -26.6), (-23.6, -26.2), (-23.6, -25.2)):
+            top = UP - 0.21
+            rope.log((x, top - 0.12, z), (x, top + 0.02, z), 0.007, ROPE, sides=4, rings=2, wobble=0.0)
+            self.lathe(hang, (x, top - 0.6, z), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.03, 0.085), (0.14, 0.12), (0.28, 0.085), (0.4, 0.035), (0.48, 0.03), (0.5, 0.0)], MEAT, 10)
         # the service stair to the dormitory
         s0, s1 = SERVICE
         going, rise = (s1 - s0) / RISERS, UP / RISERS
@@ -650,18 +1063,14 @@ class ShortMeasure(Garrison):
 
     # -- upstairs ----------------------------------------------------------------------------------
     def upstairs(self):
-        props = self.m("Props")
-        for x0, x1, off in ((R1 + 0.2, R2 - 0.2, 0.75), (R2 + 0.2, R3 - 0.2, 1.1), (R3 + 0.2, EL - 0.2, 0.75)):   # a peg rail by each door
-            z = SL + 0.13
-            c = (x0 + x1) * 0.5 + off
-            props.box((c - 0.45, UP + 1.55, z), (c + 0.35, UP + 1.63, z + 0.03), 0, FRAME)
-            for s in (-0.3, 0.0, 0.25):
-                props.box((c + s - 0.012, UP + 1.57, z + 0.03), (c + s + 0.012, UP + 1.6, z + 0.11), 2, WOOD)
-        self.shirt(-19.95, UP + 1.55, SL + 0.15)
+        # pegs with what the lodgers hung there; the room's own furniture is in the pieces Room_1 to Room_3
+        for x, y, z, yaw, cloak in ((-19.6, 1.68, SL + 0.1, 0.0, 0.24), (R3 - 0.1, 1.68, -24.6, 270.0, None), (R3 + 0.1, 1.68, -24.5, 90.0, 0.24), (-26.6, 1.68, ZP - 0.1, 180.0, 0.24), (-24.6, 1.68, ZP + 0.1, 0.0, None)):
+            self.good("PegRail", x, UP + y, z, yaw)
+            if cloak is not None:
+                t = math.radians(yaw)
+                self.good("Cloak_Hung", x + math.cos(t) * cloak, UP + y, z - math.sin(t) * cloak, yaw)
         # the balcony door stands open into room 3
         self.leaf("Leaf_Balcony", (EL - 0.16, UP + 0.02, BALCONY_DOOR[1] + 0.02), 180.0 + 8.0, 1.06, HEAD - 0.07)
-        with self.drawing(140):     # as many as the tall shutter that hung here
-            pass
 
     # -- outside -----------------------------------------------------------------------------------
     def steps(self, tag, along_x, line, out, a, b, tops, deep, foot):
@@ -856,20 +1265,8 @@ class ShortMeasure(Garrison):
         self.newel(-24.3, -25.4, fl, -0.25, "CellarPost", 0.22)
         frame.box((x0, -0.42, -25.5), (cx0 - 0.12, -0.25, -25.3), 0, FRAME)
         # the ale on its stillage, the cold end's stores
-        furn = self.m("Furniture")
-        for z in (z0 + 0.25, z0 + 0.62):
-            furn.box((-26.8, fl + 0.18, z - 0.05), (-23.7, fl + 0.28, z + 0.05), 0, FRAME)
-            for x in (-26.6, -25.25, -23.9):
-                furn.box((x - 0.06, fl, z - 0.05), (x + 0.06, fl + 0.18, z + 0.05), 1, FRAME)
-        for k in range(4):   # clear of the stair's foot
-            self.cask(furn, -26.42 + k * 0.78, fl + 0.27, z0 + 0.45, 270.0, 0.32, 0.8)
-        self.solid("CellarStillage", (-26.85, fl, z0), (-23.6, fl + 0.95, z0 + 0.88), block=0.05)
-        for x, z, s, yaw in ((-21.1, -23.1, 0.55, 4.0), (-21.05, -23.75, 0.5, -7.0), (-21.12, -23.15, 0.45, 15.0)):
-            self.crate(props, x, fl + (0.45 if yaw > 10 else 0.0), z, s, yaw)
-        self.solid("CellarCrates", (-21.42, fl, -24.05), (x1, fl + 0.85, -22.75), block=0.05)
-        for x, z, yaw, flat in ((-25.9, -23.1, 0.0, True), (-25.2, -23.05, 8.0, True), (-25.55, -23.08, 2.0, True), (-24.5, -23.0, 0.0, False)):
-            self.sack(self.m("Cloth"), x, fl + (0.22 if x == -25.55 else 0.0), z, yaw + 90.0 if flat else yaw, flat)
-        self.solid("CellarSacks", (-26.25, fl, -23.45), (-24.25, fl + 0.6, z1), block=0.05)
+        with self.drawing(CELLAR_DRAWS):
+            self.cellar_goods()
         self.lamp("CellarLantern", (-23.2, -0.25, -25.0), chain=0.1)
         self.area("roomCellar", x0 + 0.1, x1 - 0.1, fl - 0.1, -0.3, z0 + 0.1, z1 - 0.1)
         self.area("hatchShaft", hx0 + 0.02, hx1 - 0.02, fl, kerb, HATCH_SPLIT + 0.05, hz1 - 0.02)
@@ -922,153 +1319,114 @@ class ShortMeasure(Garrison):
         self.solid("Bed", (lo[0], 0.0, lo[1]), (hi[0], 0.5, hi[1]), block=0.05)
 
     def furniture(self):
-        rng = self.rng
-        up = FLOOR + UP
-        self.trestle("Table_Window", -12.35, -17.25, False, 0.85, 0.33, (("jug", 0.2, 0.05), ("mug", -0.3, 0.12), ("bowl", 0.5, -0.1)), benches=(-1, 1), reach=0.25)
-        self.trestle("Table_Hearth", -19.15, -21.72, True, 0.85, 0.33, (("jug", -0.3, 0.0), ("mug", 0.1, 0.12), ("mug", 0.45, -0.1), ("stool", 1.08, 0.0)), benches=(1,), reach=0.25)
-        self.trestle("Table_Bar", -18.95, -14.55, True, 0.75, 0.32, (("mug", -0.2, 0.05), ("bowl", 0.25, -0.05), ("mug", 0.5, 0.1)), reach=0.25)
-        self.trestle("Table_Stair", -16.1, -16.0, True, 0.95, 0.35, (("jug", 0.35, 0.05), ("mug", 0.0, -0.12), ("mug", -0.5, 0.1), ("jug", -0.72, -0.05)))
-        self.trestle("Table_Guards", -13.0, -26.3, False, 1.0, 0.4, (("jug", 0.0, 0.05), ("mug", 0.45, -0.15), ("mug", -0.4, 0.2), ("bowl", -0.65, -0.1), ("mug", 0.7, 0.15)))
-
-        self.piece("Table_GuardsSmall", -16.6, -26.6, base=FLOOR)
+        up, low = FLOOR + UP, FLOOR
+        T, R = 0.765, 0.742                                                 # the tops of the trestle table and of the round one
+        stool = lambda a, d=0.68: ("Seat_KitStool", d * math.sin(math.radians(a)), 0.0, d * math.cos(math.radians(a)), a + 180.0)
+        put = self.set_piece
+        # the common room: along the walls and under the gallery; its middle stays empty
+        put("Table_Stair", -15.95, -15.5, low, (("Table_Trestle_A", 0.0, 0.0, 0.0), ("Seat_TableBench", 0.0, 0.0, -0.68, 0.0), ("Seat_KitStool", -1.36, 0.0, 0.02, 90.0), ("Seat_KitStool", 1.36, 0.0, -0.03, 270.0),
+            ("Meal_Jug", -0.35, T, 0.08, 30.0), ("Meal_Mug", -0.1, T, -0.17, 250.0), ("Meal_Mug", 0.72, T, -0.1, 20.0), ("Meal_Plate", 0.3, T, -0.15, 0.0), ("Meal_BreadChunk", 0.3, T + 0.018, -0.15, 50.0),
+            ("Candle_Dish", 0.05, T, 0.2, 140.0), ("Meal_Bowl", -0.75, T, -0.12, 0.0), ("Meal_Spoon", -0.75, T + 0.05, -0.1, 70.0)))
+        put("Table_Window", -12.13, -17.3, low, (("Table_Trestle_B", 0.0, 0.0, 0.0, 90.0), ("Seat_TableBench", -0.68, 0.0, 0.0, 90.0),
+            ("Meal_Jug", 0.08, T, 0.45, 200.0), ("Meal_Mug", -0.18, T, 0.62, 180.0), ("Meal_Mug", -0.12, T, -0.35, 90.0), ("Meal_Bowl", -0.16, T, -0.7, 0.0), ("Meal_Spoon", -0.14, T + 0.05, -0.68, 30.0), ("Candle_Dish", 0.14, T, 0.0, 0.0)))
+        put("Table_Bar", -18.98, -14.2, low, (("Table_Trestle_A", 0.0, 0.0, 0.0, 180.0), ("Seat_TableBench", 0.0, 0.0, -0.68, 0.0),
+            ("Meal_Mug", 0.3, T, -0.14, 100.0), ("Meal_Mug", -0.45, T, -0.1, 210.0), ("Meal_Jug", 0.0, T, 0.1, 80.0), ("Candle_Dish", -0.75, T, 0.12, 20.0)))
+        put("Table_Door", -12.4, -21.58, low, (("Table_Round", 0.0, 0.0, 0.0, 50.0), stool(8.0), stool(-78.0), stool(215.0, 0.66),
+            ("Meal_Mug", 0.05, R, 0.25, 10.0), ("Meal_Mug", -0.24, R, 0.05, 300.0), ("Meal_Bowl", -0.1, R, -0.22, 0.0), ("SM_Bottle_01a", 0.15, R, -0.05, 0.0)))
+        put("Settle", -18.74, -21.47, low, (("Seat_Settle", 0.0, 0.0, 0.0, 90.0),))
+        put("HearthStools", -16.55, -20.95, low, (("Seat_KitStool", -0.85, 0.0, 0.02, 150.0), ("Seat_KitStool", 0.75, 0.0, -0.04, 205.0)))
+        put("GalleryTable", -12.28, -21.85, up, (("Table_Round", 0.0, 0.0, 0.0, 0.0), ("Seat_Chair", -0.72, 0.0, 0.08, 95.0), stool(6.0), ("Candle_Dish", 0.1, R, -0.1, 0.0), ("Meal_Mug", -0.2, R, 0.1, 0.0)))
+        # the guards' corner
+        put("Table_Guards", -13.35, -26.35, low, (("Table_Trestle_B", 0.0, 0.0, 0.0, 90.0), ("Seat_TableBench", -0.68, 0.0, 0.0, 90.0), ("Seat_TableBench", 0.68, 0.0, 0.0, 270.0),
+            ("Meal_Jug", 0.02, T, 0.1, 10.0), ("Meal_Mug", -0.18, T, 0.5, 150.0), ("Meal_Mug", 0.2, T, 0.35, 340.0), ("Meal_Mug", 0.15, T, -0.5, 20.0), ("Meal_Bowl", -0.17, T, -0.25, 0.0), ("Meal_Spoon", -0.15, T + 0.05, -0.24, 0.0),
+            ("Meal_Plate", 0.14, T, -0.1, 0.0), ("Meal_BreadChunk", 0.14, T + 0.018, -0.1, 80.0), ("Candle_Dish", 0.0, T, -0.75, 0.0)))
+        self.piece("Table_GuardsSmall", -17.3, -26.75, base=low)             # dice and tallies: the guards' game
+        for thing in (("Table_Round", 0.0, 0.0, 0.0, 70.0), stool(80.0), stool(-60.0), stool(190.0), ("Meal_Mug", 0.27, R, 0.1, 0.0), ("Meal_Mug", -0.25, R, 0.12, 180.0), ("Candle_Dish", 0.05, R, -0.28, 0.0)):
+            self.good(*thing)
         furn = self.m("Furniture")
-        self.desk("Furniture", "Table", 0.0, 0.0, 0.42, 0.4)
-        self.stool("Stool_A", -0.72, 0.05)
-        self.stool("Stool_B", 0.1, 0.68)
-        self.mug(furn, 0.15, 0.76, 0.1)
-        for k in range(5):                                                 # dice and tallies: the guards' game
-            f = Frame((-0.18 + rng.uniform(-0.08, 0.08), 0.76, rng.uniform(-0.16, 0.16)), rng.uniform(0.0, 90.0))
-            f.box(furn, (-0.012, 0.0, -0.012), (0.012, 0.024, 0.012), 1, PALE)
+        for k in range(5):
+            f = Frame((-0.05 + self.rng.uniform(-0.09, 0.09), R, 0.02 + self.rng.uniform(-0.08, 0.08)), self.rng.uniform(0.0, 90.0))
+            f.box(furn, (-0.012, 0.0, -0.012), (0.012, 0.024, 0.012), 1, IN_TOP)
         self.end()
-
-        self.piece("SpearRail", -17.6, -28.55, base=FLOOR)
+        put("GuardsChair", -18.15, -24.0, low, (("Seat_Chair", 0.0, 0.0, 0.0, 65.0),))
+        self.piece("SpearRail", -17.6, -28.55, base=low)
         props = self.m("Props")
         for y in (0.5, 1.45):
-            props.box((-0.95, y, -0.1), (0.95, y + 0.08, -0.04), 0, FRAME)
+            props.box((-0.95, y, -0.1), (0.95, y + 0.08, -0.04), 0, IN_TIMBER)
         for k in range(6):
             x = -0.8 + k * 0.32
-            self.spear((x, 0.02, 0.16), (x + rng.uniform(-0.03, 0.03), 1.95, -0.02))
+            self.spear((x, 0.02, 0.16), (x + self.rng.uniform(-0.03, 0.03), 1.95, -0.02))
         self.solid("Rail", (-0.98, 0.0, -0.14), (0.98, 1.95, 0.2), block=0.05)
         self.end()
-
-        self.piece("GuardsCask", -18.5, -23.55, base=FLOOR)
-        self.barrel(self.m("Props"), 0.0, 0.0, y=0.0, name="Cask")
-        self.jar(self.m("Props"), 0.05, 0.82, 0.05, 0.08, 0.22, CLAY)
+        # the kitchen
+        put("KitchenOven", OVEN_X, NL - 0.93, low, (("CookingStation_BreadOven", 0.0, 0.0, 0.0, 180.0),))
+        put("KitchenTable", -24.1, -18.35, low, (("Table_Trestle_B", 0.0, 0.0, 0.0, 90.0), ("SM_FoodKitBread_01a", 0.05, T, 0.75, 20.0), ("SM_FoodKitBread_01a", 0.1, T, 0.55, 350.0), ("SM_WickedBasket_01a", -0.05, T, -0.72, 80.0),
+            ("SM_Potato", 0.0, T + 0.04, -0.72, 0.0), ("SM_Potato", -0.1, T + 0.04, -0.66, 80.0), ("SM_Potato", -0.06, T + 0.05, -0.82, 200.0), ("SM_KettlePot_01", 0.14, T, -0.25, 0.0), ("Meal_Bowl", -0.18, T, 0.2, 0.0), ("Meal_Spoon", -0.16, T + 0.05, 0.21, 10.0),
+            ("Meal_Plate", -0.15, T, -0.1, 0.0), ("Meal_Jug", 0.2, T, 0.2, 120.0), ("Candle_Dish", -0.18, T, -0.4, 0.0)))
+        self.piece("KitchenShelf", KX - 0.4, -17.75, base=low)
+        for thing in (("Shelf_01", 0.0, 0.0, 0.0, 180.0), ("Jug_02", 0.11, 1.3, -0.3, 0.0, 0.6), ("SM_WickedBasket_01a", 0.11, 1.3, 0.25, 80.0), ("SM_MetalKitPot_03a", 0.11, 0.9, -0.25, 0.0), ("Meal_Bowl", 0.11, 0.9, 0.1, 0.0), ("Meal_Bowl", 0.11, 0.93, 0.1, 50.0), ("Jug_03", 0.11, 0.9, 0.35, 0.0, 0.5), ("SM_MetalKitPot_02a", 0.0, 0.49, 0.2, 40.0), ("SM_KettlePot_01", 0.0, 0.49, -0.3, 0.0)):
+            self.good(*thing)
+        self.solid("Shelf", (-0.28, 0.0, -0.62), (0.28, 1.7, 0.62), block=0.05)
         self.end()
-
-        self.piece("KitchenTable", -24.1, -18.0, base=FLOOR)
+        self.piece("KitchenSacks", -22.35, -19.75, base=low)
+        for thing in (("SM_Sack_01", 0.05, 0.0, 0.4, 30.0), ("SM_Sack_01", 0.1, 0.0, -0.2, 150.0), ("SM_WickedBasket_01a", -0.05, 0.0, -0.75, 20.0, 1.4)):
+            self.good(*thing)
+        self.solid("Sacks", (-0.3, 0.0, -0.95), (0.4, 0.5, 0.68), block=0.05)
+        self.end()
+        put("KitchenPails", -25.45, -14.35, low, (("Bucket_01", 0.1, 0.0, 0.1, 40.0), ("Bucket_01", -0.05, 0.0, -0.45, 210.0, 0.8)))
+        # the ration store
+        self.piece("StoreGoods", -25.0, -27.3, base=low)
+        for thing in (("SM_Sack_02", -1.9, 0.0, -0.93, 90.0), ("SM_Sack_02", -1.3, 0.0, -0.93, 84.0), ("SM_Sack_02", -0.7, 0.0, -0.95, 95.0), ("SM_Sack_02", -1.6, 0.27, -0.93, 99.0), ("SM_Sack_02", -1.0, 0.27, -0.95, 86.0), ("SM_Sack_02", -1.3, 0.54, -0.93, 92.0),
+                      ("SM_Sack_01", 0.0, 0.0, -0.95, 10.0), ("SM_Sack_01", 0.62, 0.0, -0.93, 200.0), ("SM_Crate_B_01", 2.3, 0.0, -1.1, 3.0, 1.0), ("SM_Crate_B_01", 2.33, 0.6, -1.12, 12.0, None), ("SM_Crate_A_01", 2.3, 0.0, -0.4, 95.0, None), ("SM_Crate_A_01", 2.3, 0.29, -0.4, 91.0, None),
+                      ("SM_WickedBasket_01a", 1.35, 0.0, -1.1, 0.0, 1.3)):
+            self.good(*thing)
+        self.solid("Sacks", (-2.25, 0.0, -1.45), (0.95, 0.6, -0.6), block=0.05)
+        for thing in (("SM_Crate_B_01", -1.81, 0.0, 3.05, 4.0, 1.0), ("SM_Crate_A_01", -1.86, 0.6, 3.05, 92.0, None), ("Bucket_01", -1.95, 0.0, 0.7, 0.0)):
+            self.good(*thing)
+        self.solid("CratesWest", (-2.3, 0.0, 2.7), (-1.6, 0.95, 3.4), block=0.05)
+        self.solid("Basket", (1.12, 0.0, -1.35), (1.6, 0.45, -0.86), block=0.05)
+        self.solid("Crates", (1.95, 0.0, -1.45), (2.65, 1.0, 0.05), block=0.05)
         furn = self.m("Furniture")
-        self.desk("Furniture", "Table", 0.0, 0.0, 0.5, 1.15, 0.84)
-        self.jar(furn, 0.2, 0.84, 0.6, 0.11, 0.28, CLAY)
-        self.mug(furn, -0.15, 0.84, 0.75, 0.13, 0.07)
-        self.mug(furn, 0.1, 0.84, -0.2, 0.12, 0.07)
-        furn.box((-0.32, 0.84, -0.8), (0.05, 0.87, -0.3), 2, WOOD)
-        for k in range(4):                                                 # loaves
-            furn.log((0.12 + (k % 2) * 0.17, 0.9, -0.85 + (k // 2) * 0.2), (0.26 + (k % 2) * 0.17, 0.9, -0.85 + (k // 2) * 0.2), 0.065, CLAY, sides=7, rings=3, wobble=0.004)
+        self.standing(furn, -1.93, 1.35, 0.0, 0.3, 0.86, "Salt")
+        self.standing(furn, -1.95, 2.02, 0.0, 0.27, 0.76, "Meal")
         self.end()
-
-        self.piece("StoreGoods", -25.0, -27.3, base=FLOOR)
-        props, cloth = self.m("Props"), self.m("Cloth")
-        for x, z, yaw in ((-1.85, -0.95, 0.0), (-1.15, -0.95, 5.0), (-0.45, -0.98, -4.0), (-1.5, -0.55, 3.0)):
-            self.sack(cloth, x, 0.0, z, yaw, True)
-        self.sack(cloth, -1.5, 0.23, -0.93, 2.0, True)
-        self.sack(cloth, -0.8, 0.23, -0.95, -3.0, True)
-        for x, z, yaw in ((0.3, -1.05, 10.0), (0.75, -1.0, -8.0)):
-            self.sack(cloth, x, 0.0, z, yaw)
-        self.solid("Sacks", (-2.2, 0.0, -1.35), (1.05, 0.6, -0.25), block=0.05)
-        for x, y, z, s, yaw in ((2.2, 0.0, -0.85, 0.6, 3.0), (2.18, 0.49, -0.87, 0.45, 14.0), (2.25, 0.0, -0.15, 0.5, -5.0)):
-            self.crate(props, x, y, z, s, yaw)
-        self.solid("Crates", (1.88, 0.0, -1.2), (2.55, 0.9, 0.15), block=0.05)
-        self.barrel(props, -1.95, 1.2, y=0.0, name="Salt")
-        self.barrel(props, -1.9, 1.88, y=0.0, radius=0.26, height=0.74, name="Meal")
+        self.piece("StoreShelf", CX - 0.42, -24.4, base=low)
+        for thing in (("Shelf_01", 0.0, 0.0, 0.0, 180.0), ("Jug_01", 0.11, 1.3, -0.3, 0.0, 0.5), ("Jug_03", 0.11, 1.3, 0.05, 0.0, 0.5), ("Glass_Jar_01", 0.11, 1.3, 0.38, 0.0), ("Jug_02", 0.11, 0.9, 0.25, 0.0, 0.6), ("SM_WickedBasket_01a", 0.11, 0.9, -0.2, 85.0), ("SM_Sack_01", 0.0, 0.49, -0.25, 10.0, 0.8), ("SM_Sack_01", 0.0, 0.49, 0.25, 130.0, 0.8)):
+            self.good(*thing)
+        self.solid("Shelf", (-0.28, 0.0, -0.62), (0.28, 1.7, 0.62), block=0.05)
         self.end()
-
-        self.piece("CaskRack", -19.5, -27.35, base=FLOOR)
+        # the cask room
+        self.piece("CaskRack", -19.5, -27.35, base=low)
         furn = self.m("Furniture")
         for y in (0.12, 0.92):
             for x in (-0.24, 0.24):
-                furn.box((x - 0.045, y, -1.2), (x + 0.045, y + 0.1, 1.2), 2, FRAME)
+                furn.box((x - 0.045, y, -1.2), (x + 0.045, y + 0.1, 1.2), 2, IN_OAK)
         for z in (-1.15, 0.0, 1.15):
             for x in (-0.3, 0.3):
-                furn.box((x - 0.05, 0.0, z - 0.05), (x + 0.05, 1.55, z + 0.05), 1, FRAME)
+                furn.box((x - 0.05, 0.0, z - 0.05), (x + 0.05, 1.55, z + 0.05), 1, IN_OAK)
         for y in (0.2, 1.0):
             for z in (-0.82, -0.32, 0.32, 0.82):
                 self.cask(furn, 0.0, y, z, 180.0, 0.235, 0.62)
         self.solid("Rack", (-0.36, 0.0, -1.22), (0.36, 1.55, 1.22), block=0.05)
         self.end()
-
-        for name, wx, wz, along_x, head, chest in (("GuestBed_1", -21.1, -28.15, True, -1, (1.35, 0.05)), ("GuestBed_2", -18.1, -25.2, False, 1, (0.02, -1.4)), ("GuestBed_3", -13.0, -28.15, True, 1, (-1.4, 0.02))):
-            self.piece(name, wx, wz, base=up)
-            furn = self.m("Furniture")
-            self.bed(furn, 0.0, 0.0, along_x, head)
-            x, z = chest
-            furn.box((x - 0.2, 0.0, z - 0.2), (x + 0.2, 0.42, z + 0.2), 1, WOOD)
-            furn.box((x - 0.23, 0.42, z - 0.23), (x + 0.23, 0.46, z + 0.23), 0, FRAME)
-            self.solid("Stand", (x - 0.23, 0.0, z - 0.23), (x + 0.23, 0.46, z + 0.23), block=0.05)
-            self.mug(furn, x + 0.05, 0.46, z)
-            self.end()
-
-        self.piece("Pallets", -24.0, -18.0, base=up)
-        cloth, straw = self.m("Cloth"), self.m("Straw")
-        spots = ((0.1, -3.25, 90.0), (0.95, -3.22, 90.0), (1.72, -3.2, 90.0), (1.65, 1.45, 90.0), (1.65, 3.35, 90.0), (-1.72, 1.05, 90.0))
-        for k, (x, z, yaw) in enumerate(spots):
-            f = Frame((x, 0.0, z), yaw + rng.uniform(-3.0, 3.0))
-            m = cloth
-            m.framed(f.pt(0.0, 0.065, 0.0), f.ax, f.ay, f.az, (0.93, 0.065, 0.35), 0, CLOTH, mode="stone", jitter=0.05, skip=((1, 0),))
-            head = 1 if z < 0 else -1
-            m.framed(f.pt(-head * -0.72, 0.16, 0.0), f.ax, f.ay, f.az, (0.14, 0.045, 0.28), 2, LINEN if k % 2 else CLOTH, mode="stone", jitter=0.08, skip=((1, 0),))
-            if k != 3:
-                m.framed(f.pt(-head * 0.28, 0.14, 0.0), f.ax, f.ay, f.az, (0.6, 0.022, 0.37), 0, WOOL, mode="stone", jitter=0.06, skip=((1, 0),))
-            self.blades(x, 0.0, z, 0.5, 1.0, 12)
-            self.solid("Pallet_%d" % k, (x - 0.36, 0.0, z - 0.94), (x + 0.36, 0.15, z + 0.94), block=0.0)
-        self.end()
-
-        self.piece("KeeperBed", -26.65, -27.2, base=up)
+        self.piece("CaskRoomCorner", -20.6, -28.4, base=low)
         furn = self.m("Furniture")
-        self.bed(furn, 0.0, 0.0, False, -1)
-        self.desk("Furniture", "Desk", 2.6, -1.15, 0.6, 0.32, 0.76)
-        self.box_book(furn, 2.6, 0.76, -1.15, 90.0)
-        self.stool("DeskStool", 2.55, -0.5)
-        self.chest("Furniture", "Strongbox", 1.25, 0.0, -1.2, 0.4, 0.26, 0.5)
+        self.standing(furn, -0.05, 0.0, 0.0, 0.3, 0.84, "Cask")
+        self.good("Bucket_01", -0.75, 0.0, 0.05, 0.0)
+        self.good("SM_Bottle_03a", -0.05, 0.81, 0.05, 0.0)
+        self.good("SM_Bottle_01a", 0.06, 0.81, -0.06, 0.0)
         self.end()
-
-        # the alley
-        self.piece("WashTub", -28.02, -17.85)
-        m = self.m("Props")
-        n, r0, r1, h = 14, 0.4, 0.5, 0.52
-        for k in range(n):
-            t = 2.0 * math.pi * (k + 0.5) / n
-            c, s = math.cos(t), math.sin(t)
-            w = r1 * math.tan(math.pi / n) + 0.004
-            high = h + (0.13 if k in (2, 9) else 0.0)
-            tilt = norm((c * (r1 - r0), h, s * (r1 - r0)))
-            out = norm((c * h, -(r1 - r0), s * h))
-            m.framed(((r0 + r1) * 0.5 * c, high * 0.5 - 0.02, (r0 + r1) * 0.5 * s), tilt, (-s, 0.0, c), out, (high * 0.5, w, 0.016), 0, WOOD, skip=((0, 0),))
-        for y in (0.12, 0.38):
-            m.ring((0.0, y, 0.0), r0 + (r1 - r0) * y / h + 0.012, 0.014, TAR, segs=14, sides=4)
-        m.log((0.0, 0.0, 0.0), (0.0, 0.4, 0.0), 0.44, TAR, sides=14, rings=2, wobble=0.0)
-        self.solid("Tub", (-0.42, -0.05, -0.42), (0.42, 0.52, 0.42), block=0.1)
-        self.end()
-
-        self.piece("AlleyCasks", -27.85, -21.55)
-        props = self.m("Props")
-        self.barrel(props, 0.0, -0.33, name="Cask_0")
-        self.barrel(props, 0.03, 0.32, radius=0.27, height=0.76, name="Cask_1")
-        self.end()
-
-        self.piece("Firewood", -27.8, -16.55)
-        props = self.m("Props")
-        for row in range(6):
-            for k in range(6 - (row % 2)):
-                z = -0.52 + (k + 0.5 * (row % 2)) * 0.2
-                props.log((-0.24 + rng.uniform(-0.03, 0.03), 0.06 + row * 0.135, z), (0.26 + rng.uniform(-0.03, 0.03), 0.06 + row * 0.135, z + rng.uniform(-0.02, 0.02)),
-                          rng.uniform(0.07, 0.088), LOG if (row + k) % 3 else FRAME, sides=6, rings=2, wobble=0.0)
-        self.solid("Stack", (-0.27, -0.05, -0.62), (0.3, 0.9, 0.62), block=0.1)
-        self.end()
+        self.rooms()
+        self.rng.setstate(self.after_furniture)
+        self.alley()
 
     def build(self):
         self.house()
         self.cellar()
+        with self.drawing(FURNITURE_DRAWS):
+            pass
+        self.after_furniture = self.rng.getstate()                          # the alley's things keep their shape
+        self.rng.seed(311)
         self.furniture()
         self.anchor("feature", *CENTRE)                                    # world x, z: the layout's short-measure
 
@@ -1106,7 +1464,7 @@ def check_holes():
 
 def all_slots():
     out = slots()
-    for name, tint in OWN_SLOTS:
+    for name, tint in OWN_SLOTS + MARK_SLOTS:
         m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
         m.use_nodes = True
         bsdf = m.node_tree.nodes.get("Principled BSDF")
@@ -1114,7 +1472,7 @@ def all_slots():
             bsdf.inputs["Roughness"].default_value = 0.9
             bsdf.inputs["Base Color"].default_value = tint
         out.append(m)
-    return out
+    return out[:18] + IN.materials(bpy) + out[18:]
 
 
 def main(out=None):
@@ -1150,9 +1508,11 @@ def main(out=None):
     mats = all_slots()
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
+    for piece, points, name, at in NIGHT_LIGHTS:
+        site.pieces[piece][points].append({"name": name, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
     per_piece = {p["name"]: sum(triangles[m["object"]] for m in p["meshes"]) for p in site.pieces.values()}
     parts = {"version": 1, "centre": list(CENTRE), "floor": FLOOR, "triangles": triangles, "total": sum(triangles.values()),
-             "holes": cells, "pieces": list(site.pieces.values()), "anchors": site.anchors, "restricted": site.restricted()}
+             "holes": cells, "pieces": list(site.pieces.values()), "anchors": site.anchors, "restricted": site.restricted(), "containers": site.containers}
     # written out in full first, so nothing can fail between the FBX and its parts file: the two must never be a version apart
     text = json.dumps(parts, indent=1)
     export(objects, os.path.join(out, name + ".fbx"))
@@ -1161,11 +1521,12 @@ def main(out=None):
     for o in objects:
         o.name = name + "_" + o.name
     bpy.data.libraries.write(os.path.join(source, name + ".blend"), set(objects) | set(mats), fake_user=True)
-    return {"pieces": per_piece, "parts": triangles, "total": parts["total"]}
+    return {"pieces": per_piece, "parts": triangles, "total": parts["total"], "split": site.split}
 
 
 if __name__ == "__main__":
     folder = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else None
     result = main(folder)
     print("short measure:", json.dumps(result["pieces"]), "total", result["total"])
+    print("inside (faces inside, in all, triangles the cuts added):", json.dumps(result["split"]))
     print("largest parts:", sorted(result["parts"].items(), key=lambda p: -p[1])[:24])

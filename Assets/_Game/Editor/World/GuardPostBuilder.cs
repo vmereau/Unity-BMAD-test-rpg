@@ -165,7 +165,8 @@ namespace Game.Editor.World
 
         /// <summary>
         /// The <c>pieces</c> list of a parts file written by a piece-built model script (the guard post's, the
-        /// fishery's): every piece has a name of its own, a pose, its meshes and its lists of boxes, lights and goods.
+        /// fishery's): every piece has a name of its own, a pose, its meshes and its lists of boxes, lights and goods. A piece
+        /// may have no mesh when it has goods: <see cref="BuildPiece"/> then makes an empty holder for them.
         /// </summary>
         internal static bool TryReadPieces(JObject parts, out HashSet<string> seen, out string problem)
         {
@@ -179,12 +180,17 @@ namespace Game.Editor.World
             foreach (JToken token in pieces)
             {
                 if (!(token is JObject piece) || piece["name"] == null || piece["name"].Type != JTokenType.String || !IsVector(piece["position"]) || !IsNumber(piece["yaw"])
-                    || !(piece["meshes"] is JArray meshes) || meshes.Count == 0 || !(piece["lanterns"] is JArray) || !(piece["lights"] is JArray) || !(piece["goods"] is JArray))
+                    || !(piece["meshes"] is JArray meshes) || !(piece["lanterns"] is JArray) || !(piece["lights"] is JArray) || !(piece["goods"] is JArray goods))
                 {
                     problem = "every 'pieces' entry needs name, position, yaw and the lists meshes, walk, colliders, notWalkable, lanterns, lights and goods";
                     return false;
                 }
                 string name = (string)piece["name"];
+                if (meshes.Count == 0 && goods.Count == 0)   // a set table or a bed is a piece of goods alone
+                {
+                    problem = $"piece '{name}' has neither meshes nor goods";
+                    return false;
+                }
                 if (!seen.Add(name))
                 {
                     problem = $"two pieces are called '{name}'";
@@ -222,11 +228,12 @@ namespace Game.Editor.World
                         problem = $"piece '{name}': every light needs name and position [x, y, z]";
                         return false;
                     }
-                foreach (JToken inner in piece["goods"])
+                foreach (JToken inner in goods)
                     if (!(inner is JObject prop) || !IsText(prop["kit"]) || !IsVector(prop["position"]) || !IsVector(prop["euler"]) || !IsNumber(prop["scale"])
-                        || prop["solid"] == null || prop["solid"].Type != JTokenType.Boolean)
+                        || prop["solid"] == null || prop["solid"].Type != JTokenType.Boolean || (float)prop["scale"] <= 0f || (prop["prefab"] != null && !IsText(prop["prefab"]))
+                        || (prop["by"] != null && (!IsText(prop["by"]) || ((string)prop["by"] != SiteInteriors.PIVOT && (string)prop["by"] != SiteInteriors.BASE))))
                     {
-                        problem = $"piece '{name}': every 'goods' entry needs kit, position, euler, scale and solid";
+                        problem = $"piece '{name}': every 'goods' entry needs kit, position, euler, scale (over 0) and solid; 'prefab' is a path, 'by' is {SiteInteriors.PIVOT} or {SiteInteriors.BASE}";
                         return false;
                     }
             }

@@ -339,8 +339,9 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_TheHearthsAreClockHearths_AndTheCellarBurnsAtAllHours()
         {
-            var night = new List<string> { "HallLantern", "GalleryCandle", "GuardsLantern", "DoorLantern", "KitchenLantern" };
-            var fires = new List<string> { "HallHearthFire", "GuardsHearthFire", "KitchenHearthFire" };
+            var night = new List<string> { "HallLantern", "GalleryCandle", "GuardsLantern", "DoorLantern", "KitchenLantern", "Room1Candle", "Room2Candle", "Room3Candle", "DormitoryCandle", "KeeperCandle", "KitchenCandle" };
+            // The kitchen's fire is the bread oven's, a cooking station of the scene: the prefab keeps its chimney smoke only.
+            var fires = new List<string> { "HallHearthFire", "GuardsHearthFire" };
             int cellar = 0;
             foreach (Light light in _instance.GetComponentsInChildren<Light>(true))
             {
@@ -408,6 +409,8 @@ namespace Tests.EditMode
                 Assert.AreEqual(0f, Mathf.DeltaAngle((float)token["yaw"], piece.localEulerAngles.y), 0.01f, name + " yaw");
                 var seen = new HashSet<string>();
                 foreach (Transform child in piece) Assert.IsTrue(seen.Add(child.name), $"{name} has two children called '{child.name}'");
+                // A set table, a bed or a stool is a piece of goods alone: an empty holder here, furnished in the scene by SiteInteriors.
+                if (!token["meshes"].HasValues) Assert.IsTrue(token["goods"].HasValues, name + " has neither meshes nor goods");
                 foreach (JToken meshToken in token["meshes"])
                 {
                     string part = (string)meshToken["part"];

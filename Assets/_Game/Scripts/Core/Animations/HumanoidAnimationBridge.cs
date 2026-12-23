@@ -84,6 +84,7 @@ namespace Game.Animations
         private static readonly int TurnSpeedHash = Animator.StringToHash(TURN_SPEED_PARAM);
 
         private const string UPPER_BODY_LAYER = "UpperBody";
+        private const string LEFT_HAND_LAYER = "LeftHand", RIGHT_HAND_LAYER = "RightHand"; // HandPoseBuilder's
         private static readonly int LockOnLocomotionHash = Animator.StringToHash("LockOn Locomotion");
 
         /// <summary>
@@ -111,6 +112,7 @@ namespace Game.Animations
 
         private int _upperBodyLayer = -1; // cached once found; looked up again while missing (controller assigned late)
         private int _offhandArmLayer = -1; // same caching as _upperBodyLayer
+        private int _leftHandLayer = -1, _rightHandLayer = -1; // same
 
         private void Awake()
         {
@@ -164,6 +166,16 @@ namespace Game.Animations
         {
             if (!IsAnimatorLive || OffhandArmLayer < 0) return;
             _animator.SetLayerWeight(OffhandArmLayer, weight);
+        }
+
+        /// <summary>Weight of both finger layers: 0 lets the fingers of the Base clip through. No-op without the layers.</summary>
+        public void SetHandLayersWeight(float weight)
+        {
+            if (!IsAnimatorLive) return;
+            if (_leftHandLayer < 0) _leftHandLayer = _animator.GetLayerIndex(LEFT_HAND_LAYER);
+            if (_rightHandLayer < 0) _rightHandLayer = _animator.GetLayerIndex(RIGHT_HAND_LAYER);
+            if (_leftHandLayer >= 0) _animator.SetLayerWeight(_leftHandLayer, weight);
+            if (_rightHandLayer >= 0) _animator.SetLayerWeight(_rightHandLayer, weight);
         }
 
         /// <summary>

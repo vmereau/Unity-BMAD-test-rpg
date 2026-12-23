@@ -39,19 +39,21 @@
   "DryingShed_Props": 1464,
   "DryingShed_Roof": 2894,
   "SickHouse_Walls": 2064,
-  "SickHouse_Frame": 848,
+  "SickHouse_Frame": 1160,
   "SickHouse_Stone": 2542,
-  "SickHouse_Props": 96,
-  "SickHouse_Furniture": 1952,
+  "SickHouse_Furniture": 744,
   "SickHouse_Iron": 276,
   "SickHouse_Floor": 1310,
+  "SickHouse_Marks": 44,
   "SickHouse_Deck": 516,
   "SickHouse_Under": 24,
   "SickHouse_Steps": 24,
-  "SickHouse_Roof": 5134,
-  "SickHouse_Cloth": 600,
+  "SickHouse_Roof": 5656,
+  "SickHouse_Cloth": 260,
   "SickHouse_Coal": 200,
-  "SickHouse_Straw": 480,
+  "SickHouse_Hang": 1512,
+  "SickHouse_Rope": 84,
+  "SickHouse_Straw": 186,
   "PorchBench_Props": 112,
   "RainCask_Props": 216,
   "DeadHouse_Walls": 844,
@@ -71,9 +73,10 @@
   "HewingBlock_Chips": 340,
   "Brazier_Iron": 656,
   "Brazier_Coal": 392,
-  "BankRocks_Chips": 216
+  "BankRocks_Chips": 216,
+  "WashTub_Furniture": 220
  },
- "total": 45956,
+ "total": 46712,
  "pieces": [
   {
    "name": "SawStage",
@@ -3908,88 +3911,16 @@
      ]
     },
     {
-     "name": "Cot_0",
-     "centre": [
-      -0.14,
-      0.25,
-      -1.9
-     ],
-     "size": [
-      0.88,
-      0.5,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cot_1",
-     "centre": [
-      1.3,
-      0.25,
-      -1.9
-     ],
-     "size": [
-      0.88,
-      0.5,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cot_2",
-     "centre": [
-      2.72,
-      0.25,
-      -1.9
-     ],
-     "size": [
-      0.88,
-      0.5,
-      1.9
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cot_3",
-     "centre": [
-      2.85,
-      0.25,
-      2.28
-     ],
-     "size": [
-      1.9,
-      0.5,
-      0.88
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
      "name": "WardStool",
      "centre": [
-      0.75,
+      1.95,
       0.22,
-      0.25
+      -0.52
      ],
      "size": [
-      0.3,
+      0.32,
       0.44,
-      0.3
+      0.32
      ],
      "euler": [
       0.0,
@@ -3998,16 +3929,16 @@
      ]
     },
     {
-     "name": "Bucket",
+     "name": "HearthSide",
      "centre": [
-      -0.35,
-      0.135,
-      2.35
+      3.55,
+      0.175,
+      -1.535
      ],
      "size": [
-      0.26,
-      0.27,
-      0.26
+      0.7,
+      0.35,
+      1.23
      ],
      "euler": [
       0.0,
@@ -4018,9 +3949,9 @@
     {
      "name": "Table",
      "centre": [
-      -2.5,
+      -2.4,
       0.41,
-      -0.65
+      -0.62
      ],
      "size": [
       0.72,
@@ -4037,12 +3968,12 @@
      "name": "Instruments",
      "centre": [
       -2.0,
-      0.8,
+      0.825,
       -2.765
      ],
      "size": [
       2.0,
-      1.6,
+      1.65,
       0.37
      ],
      "euler": [
@@ -4062,42 +3993,6 @@
       0.5,
       1.9,
       1.15
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "HealerBed",
-     "centre": [
-      -2.0,
-      0.25,
-      2.35
-     ],
-     "size": [
-      1.9,
-      0.5,
-      0.88
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "RoomStool",
-     "centre": [
-      -1.4,
-      0.22,
-      1.35
-     ],
-     "size": [
-      0.3,
-      0.44,
-      0.3
      ],
      "euler": [
       0.0,
@@ -4198,88 +4093,16 @@
      ]
     },
     {
-     "name": "Cot_0",
-     "centre": [
-      -0.14,
-      0.25,
-      -1.9
-     ],
-     "size": [
-      0.93,
-      1.8,
-      1.95
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cot_1",
-     "centre": [
-      1.3,
-      0.25,
-      -1.9
-     ],
-     "size": [
-      0.93,
-      1.8,
-      1.95
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cot_2",
-     "centre": [
-      2.72,
-      0.25,
-      -1.9
-     ],
-     "size": [
-      0.93,
-      1.8,
-      1.95
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "Cot_3",
-     "centre": [
-      2.85,
-      0.25,
-      2.28
-     ],
-     "size": [
-      1.95,
-      1.8,
-      0.93
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
      "name": "WardStool",
      "centre": [
-      0.75,
+      1.95,
       0.22,
-      0.25
+      -0.52
      ],
      "size": [
-      0.35,
+      0.37,
       1.8,
-      0.35
+      0.37
      ],
      "euler": [
       0.0,
@@ -4288,16 +4111,16 @@
      ]
     },
     {
-     "name": "Bucket",
+     "name": "HearthSide",
      "centre": [
-      -0.35,
-      0.135,
-      2.35
+      3.55,
+      0.175,
+      -1.535
      ],
      "size": [
-      0.31,
+      0.75,
       1.8,
-      0.31
+      1.28
      ],
      "euler": [
       0.0,
@@ -4308,9 +4131,9 @@
     {
      "name": "Table",
      "centre": [
-      -2.5,
+      -2.4,
       0.41,
-      -0.65
+      -0.62
      ],
      "size": [
       0.77,
@@ -4327,12 +4150,12 @@
      "name": "Instruments",
      "centre": [
       -2.0,
-      0.8,
+      0.825,
       -2.765
      ],
      "size": [
       2.05,
-      2.2,
+      2.25,
       0.42
      ],
      "euler": [
@@ -4358,42 +4181,6 @@
       0.0,
       0.0
      ]
-    },
-    {
-     "name": "HealerBed",
-     "centre": [
-      -2.0,
-      0.25,
-      2.35
-     ],
-     "size": [
-      1.95,
-      1.8,
-      0.93
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "name": "RoomStool",
-     "centre": [
-      -1.4,
-      0.22,
-      1.35
-     ],
-     "size": [
-      0.35,
-      1.8,
-      0.35
-     ],
-     "euler": [
-      0.0,
-      0.0,
-      0.0
-     ]
     }
    ],
    "lanterns": [],
@@ -4401,13 +4188,592 @@
     {
      "name": "WardCandle",
      "position": [
-      0.75,
+      1.95,
       0.74,
-      0.25
+      -0.52
+     ]
+    },
+    {
+     "name": "TreatmentCandle",
+     "position": [
+      -2.66,
+      1.11,
+      0.08
      ]
     }
    ],
-   "goods": [],
+   "goods": [
+    {
+     "kit": "Jug_02",
+     "position": [
+      -0.2,
+      1.455,
+      -2.78
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 0.42,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+    },
+    {
+     "kit": "Meal_Jug",
+     "position": [
+      0.16,
+      1.455,
+      -2.78
+     ],
+     "euler": [
+      0.0,
+      150.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Glass_Jar_01",
+     "position": [
+      0.42,
+      1.455,
+      -2.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_01.prefab"
+    },
+    {
+     "kit": "Jug_03",
+     "position": [
+      1.0,
+      1.455,
+      -2.78
+     ],
+     "euler": [
+      0.0,
+      70.0,
+      0.0
+     ],
+     "scale": 0.36,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_03.prefab"
+    },
+    {
+     "kit": "Glass_Jar_02",
+     "position": [
+      1.22,
+      1.455,
+      -2.78
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_02.prefab"
+    },
+    {
+     "kit": "Jug_02",
+     "position": [
+      1.75,
+      1.455,
+      -2.78
+     ],
+     "euler": [
+      0.0,
+      200.0,
+      0.0
+     ],
+     "scale": 0.36,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      1.95,
+      1.455,
+      -2.78
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bottle_03",
+     "position": [
+      -0.65,
+      1.535,
+      1.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.75,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Bottle_03.prefab"
+    },
+    {
+     "kit": "Glass_Jar_01",
+     "position": [
+      -0.64,
+      1.535,
+      1.66
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_01.prefab"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -0.64,
+      1.535,
+      1.86
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      3.5,
+      0.0,
+      -1.12
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    },
+    {
+     "kit": "SM_Sack_02",
+     "position": [
+      3.48,
+      0.0,
+      -1.78
+     ],
+     "euler": [
+      0.0,
+      84.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/SM_Sack_02.prefab"
+    },
+    {
+     "kit": "Book_06",
+     "position": [
+      -2.38,
+      0.82,
+      -0.02
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Book_06.prefab"
+    },
+    {
+     "kit": "Inkpot_01",
+     "position": [
+      -2.14,
+      0.82,
+      -0.14
+     ],
+     "euler": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Inkpot_01.prefab"
+    },
+    {
+     "kit": "Candle_Dish",
+     "position": [
+      -2.66,
+      0.82,
+      0.08
+     ],
+     "euler": [
+      0.0,
+      40.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -2.2,
+      0.82,
+      -1.34
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Mortar_01",
+     "position": [
+      -1.62,
+      0.955,
+      -2.77
+     ],
+     "euler": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Mortar_01.prefab"
+    },
+    {
+     "kit": "Meal_Bowl",
+     "position": [
+      -1.36,
+      0.955,
+      -2.77
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Bottle_03",
+     "position": [
+      -1.2,
+      0.955,
+      -2.79
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.75,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Bottle_03.prefab"
+    },
+    {
+     "kit": "Glass_Jar_01",
+     "position": [
+      -2.72,
+      1.435,
+      -2.77
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_01.prefab"
+    },
+    {
+     "kit": "Glass_Jar_02",
+     "position": [
+      -2.5,
+      1.435,
+      -2.75
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.7,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_02.prefab"
+    },
+    {
+     "kit": "Glass_Jar_01",
+     "position": [
+      -2.3,
+      1.435,
+      -2.79
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.8,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Glass_Jar_01.prefab"
+    },
+    {
+     "kit": "Bottle_01",
+     "position": [
+      -2.02,
+      1.435,
+      -2.77
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.75,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Bottle_01.prefab"
+    },
+    {
+     "kit": "Bottle_03",
+     "position": [
+      -1.88,
+      1.435,
+      -2.74
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.75,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Bottle_03.prefab"
+    },
+    {
+     "kit": "Bottle_01",
+     "position": [
+      -1.76,
+      1.435,
+      -2.81
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.75,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Books And Alchemy/Bottle_01.prefab"
+    },
+    {
+     "kit": "Jug_03",
+     "position": [
+      -1.36,
+      1.435,
+      -2.77
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.34,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_03.prefab"
+    },
+    {
+     "kit": "Jug_02",
+     "position": [
+      -2.6,
+      0.475,
+      -2.77
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.5,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_02.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -2.1,
+      0.475,
+      -2.77
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      -1.42,
+      0.475,
+      -2.77
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.42,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+    },
+    {
+     "kit": "Bucket_01",
+     "position": [
+      -1.75,
+      0.0,
+      -2.38
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.62,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Bucket_01.prefab"
+    },
+    {
+     "kit": "SM_WickedBasket_01a",
+     "position": [
+      -3.64,
+      1.9,
+      0.75
+     ],
+     "euler": [
+      0.0,
+      85.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Hivemind/HouseForge_01/HDRP (Default)/Art/Prefabs/Props/SM_WickedBasket_01a.prefab"
+    },
+    {
+     "kit": "Jug_01",
+     "position": [
+      -3.66,
+      1.9,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 0.4,
+     "solid": false,
+     "by": "base",
+     "prefab": "Assets/Multistory Dungeons 2/Prefabs/Props/Jug_01.prefab"
+    },
+    {
+     "kit": "PegRail",
+     "position": [
+      -0.83,
+      1.72,
+      1.6
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    },
+    {
+     "kit": "Cloak_Hung",
+     "position": [
+      -0.83,
+      1.72,
+      1.35
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
    "ladders": [],
    "lamps": [
     {
@@ -4442,11 +4808,6 @@
      "nav": "walk"
     },
     {
-     "object": "SickHouse_Props",
-     "part": "Props",
-     "nav": "notWalkable"
-    },
-    {
      "object": "SickHouse_Furniture",
      "part": "Furniture",
      "nav": "notWalkable"
@@ -4460,6 +4821,11 @@
      "object": "SickHouse_Floor",
      "part": "Floor",
      "nav": "walk"
+    },
+    {
+     "object": "SickHouse_Marks",
+     "part": "Marks",
+     "nav": "ignore"
     },
     {
      "object": "SickHouse_Deck",
@@ -4489,6 +4855,16 @@
     {
      "object": "SickHouse_Coal",
      "part": "Coal",
+     "nav": "ignore"
+    },
+    {
+     "object": "SickHouse_Hang",
+     "part": "Hang",
+     "nav": "ignore"
+    },
+    {
+     "object": "SickHouse_Rope",
+     "part": "Rope",
      "nav": "ignore"
     },
     {
@@ -5515,6 +5891,465 @@
      "nav": "ignore"
     }
    ]
+  },
+  {
+   "name": "Cot_0",
+   "position": [
+    -3.7,
+    0.85,
+    -14.08
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Bed_SickCot",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "Cot_1",
+   "position": [
+    -2.3,
+    0.85,
+    -14.08
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Bed_SickCot",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "Cot_2",
+   "position": [
+    -0.88,
+    0.85,
+    -14.08
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Bed_SickCot",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "Cot_3",
+   "position": [
+    -0.73,
+    0.85,
+    -9.94
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Bed_SickCot",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "Screen_0",
+   "position": [
+    -3.0,
+    0.85,
+    -14.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Screen_Sick",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "Screen_1",
+   "position": [
+    -1.55,
+    0.85,
+    -14.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Screen_Sick",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "HearthBrazier",
+   "position": [
+    -0.06,
+    0.95,
+    -12.3
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "CookingStation_SickBrazier",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      270.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "WardWashStand",
+   "position": [
+    -4.03,
+    0.85,
+    -10.15
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "WashStand",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      90.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "BedsideStool",
+   "position": [
+    -1.1,
+    0.85,
+    -10.66
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      10.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "WashTub",
+   "position": [
+    -0.08,
+    0.85,
+    -10.88
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Tub",
+     "centre": [
+      0.0,
+      0.15,
+      0.0
+     ],
+     "size": [
+      0.576,
+      0.3,
+      0.576
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Tub",
+     "centre": [
+      0.0,
+      0.15,
+      0.0
+     ],
+     "size": [
+      0.626,
+      1.8,
+      0.626
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": [
+    {
+     "object": "WashTub_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "DoctorsBed",
+   "position": [
+    -5.5,
+    0.85,
+    -10.06
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Bed_Good",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
+  },
+  {
+   "name": "DoctorsStool",
+   "position": [
+    -5.9,
+    0.85,
+    -11.76
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [
+    {
+     "kit": "Seat_KitStool",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "euler": [
+      0.0,
+      180.0,
+      0.0
+     ],
+     "scale": 1.0,
+     "solid": false,
+     "by": "pivot"
+    }
+   ],
+   "ladders": [],
+   "lamps": [],
+   "rocks": [],
+   "meshes": []
   }
  ],
  "anchors": {
@@ -5696,6 +6531,62 @@
     2.8,
     -2.6,
     2.6
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "name": "DoctorsChest",
+   "kind": "Container_Footlocker",
+   "room": "roomTreatment",
+   "position": [
+    -7.12,
+    0.85,
+    -10.7
+   ],
+   "yaw": 90.0,
+   "lock": "Beginner",
+   "owner": "Doctor",
+   "items": [
+    {
+     "item": "Item_HealingPlant",
+     "count": 2
+    },
+    {
+     "item": "Item_Health_Potion",
+     "count": 1
+    },
+    {
+     "item": "Item_TallowCandle",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "name": "WardBox",
+   "kind": "Container_WorkerBox_A",
+   "room": "roomWard",
+   "position": [
+    -1.98,
+    0.85,
+    -10.0
+   ],
+   "yaw": 270.0,
+   "lock": "None",
+   "owner": null,
+   "items": [
+    {
+     "item": "Item_WhittledFigure",
+     "count": 1
+    },
+    {
+     "item": "Item_BoneComb",
+     "count": 1
+    },
+    {
+     "item": "Item_WoodenSpoon",
+     "count": 1
+    }
    ]
   }
  ]

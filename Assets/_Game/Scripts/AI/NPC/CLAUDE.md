@@ -73,8 +73,8 @@
 
 ## Routine activities (spec-npc-activities-seats)
 
-- `NpcActivity` is **append-only** (serialized ints): Stand 0, Patrol 1, Sleep 2, **Work 3, Sit 4, Talk 5**. `NpcWorkKind`
-  Chop 0, Mine 1, Harvest 2. Block fields: `workKind` (Work), `seat` (a `Game.World.Seat`, Sit).
+- `NpcActivity` is **append-only** (serialized ints): Stand 0, Patrol 1, Sleep 2, **Work 3, Sit 4, Talk 5, Eat 6**. `NpcWorkKind`
+  Chop 0, Mine 1, Harvest 2. Block fields: `workKind` (Work), `seat` (a `Game.World.Seat`, Sit / Eat), `otherSeats` (Sit / Eat, optional).
 - **No new brain state.** Work / Talk ride on Idle at the stand spot (`spot`), Sit on Idle on the seat. The brain sends
   `NpcActivityPerformer.Tick(mode, kind, sitHash, spot)` every frame (`EntityBrain.TickActivity`, also from the dead /
   unconscious / stance early returns, so a fall stops the clip); anything that leaves Idle-on-routine (combat, a witness
@@ -90,6 +90,18 @@
   played. Every exit goes through `ExitSeatPose(warp)` (warp to the approach; death passes false). A snap or a block on
   another seat stands it up; a talk with the player keeps it seated (no turning: `FaceConversationPartner` returns).
   Nothing is saved: a load re-sends the block and the NPC sits again.
+- **Other places of a table**: with `otherSeats`, `NpcActivityRules.ChooseSeat` takes the first free one when `seat` has someone on it, at
+  send and again on arrival; all taken = waits at `seat`'s approach as before.
+- **Eat** = Sit plus a meal (`NpcActivityMode.Eat`). `NpcActivityPerformer` plays random courses of the catalog (`eatCourses`: bowl, bread, mug;
+  never the same twice running; whole loops, then a rest in the seat's own sit clip; a random first delay, so a table never eats in
+  step). `mealItems` are instantiated once per eater, children of the NPC, hidden between meals: one in the right hand, the others
+  on the table, whose top is found by a ray 0.45 m ahead (0.737 ± 0.12 m over the root). No table = bread and mug only. `EndMeal`
+  runs on every exit (it is in `Stop()`); a talk with the player falls back to Sit, dishes away. The clip drives the fingers:
+  `HandPoseDriver.RequestClipFingers()` each frame. The player on the same seat just sits.
+- Clips: `Tools/Blender/seated_eating_clips.py` (its `TABLE`, `EDGE`, `BOWL` = the table they reach), then `Tools/Characters/Build Activity Clips`.
+  A clip whose length changes needs its `loopSeconds` (tested).
+  The build reimports the override controllers of the humanoid controller: without that the next Play can't reach new states and
+  eaters stand in a broken half pose.
 - **Talk** (silent, gestures only — never `RaiseBark` / `Say`): NPCs on Talk blocks whose spots lie within
   `talkGroupRadius` form a group (static `Talkers`, sorted by a per-instance counter: `GetInstanceID` is an error in
   Unity 6.6). The word passes every `talkTurnSeconds` (`SpeakerIndex` from the shared clock); the speaker plays
@@ -99,7 +111,8 @@
   other group's spots: groups are gathered per NPC, so an overlap makes two members disagree on who speaks.
 - `sitTalkState` is a hook only (seated talk clips exist, `Activity_sit talking 1..3`, unused).
 - Authoring: Work block = `activity` Work + `workKind` + `spot` (facing = the work direction); Sit block = `activity` Sit
-  + `seat` (a `Seat` slot of a `Prefabs/World/Seats/` instance; `spot` unused); Talk block = `activity` Talk + `spot`.
+  + `seat` (a `Seat` slot of a `Prefabs/World/Seats/` instance; `spot` unused); Eat block = the same with `activity` Eat at a table
+  (bench 0.68 m from the table's middle line); Talk block = `activity` Talk + `spot`.
 
 ---
 
@@ -242,12 +255,15 @@
   **Sleep** in `PlayersZone/HobbsBed` inside his hut (his restricted area: see `Scenes/STARTING_TOWN.md` → Hobb's hut and bed; `Spot_TentMate_Night` is unused since). `DockGuard`: 02–03 Stand `Spot_DockGuard_Meeting` (block label `Meeting`, the gang basement, 0.8 m east of `Spot_SmugglingMeeting`; he carries `Key_GangBasement` and goes in by the hidden door), 06–21 spot `DockGuard_GuardPost` (in front of the dock guard post), 21–06 Patrol on
   its deck (`NpcPatrolRoutes/DockGuard`). `WarehouseGuard` and `bandit`: all-day Patrol. `CompanyGuard_ArrivalLeft` / `Right`: stand at `Spot_ArrivalGuard_Left` / `Right` (arrival gate), except the night watch up their tower (`TowerWatch`, `Spot_ArrivalGuard_Left_Watch` 20–02, `_Right_Watch` 02–08, by ladder). `RacketGuard` (Harl): 06–14
   `Spot_RacketGuard_QuarryGate`, 14–21 `Spot_RacketGuard_WildernessGate` (his toll posts), 21–06 `Spot_RacketGuard_Night` on the road side of
-  The Short Measure, outside the garrison's restricted yard (seated by `Place Area 1 Garrison`, like the guards' six beds; `Spot_Garrison_Watchman` and `Spot_Garrison_Sergeant` in its tower wait for men). `BeatenWorker` (Tam): all-day stand at `Spot_BeatenWorker_Campfire`. `KitchenHand` (Tob): 05–07 `Spot_KitchenHand_Garden` (farm kitchen garden, block label `Garden`), 07–21 stand at spawn behind the cookhouse's serving counter (`Cookhouse`), 21–05 Sleep in `TentCamp/Canteen/KitchenHandBed`. TitheBarnShortfall cast (scene root `TitheBarnShortfall`): `BarnGuard` (Venn) 06–21 `Spot_BarnGuard_Gate`, 00–03 `Spot_BarnGuard_BarnDoor` (block label `Barn`), otherwise Sleep in `BarnGuardBed` (barracks `Bunk_0`); `FieldHand_Pim` / `BarnWorker_Gerrit` 06–21 `Spot_FieldHand_Strips` / `Spot_BarnWorker_Threshing`, 21–06 Sleep in `FieldHandBed` / `BarnWorkerBed` (tent camp, west of Hobb's hut). SmugglersTunnel accomplices: `GateGuard` (Edwy) 21–06 `Spot_GateGuard_Night` (wilderness gateway, label `Gate`), 06–14 Sleep in `GateGuardBed` (barracks `Bunk_1`), 14–21 `Spot_GateGuard_Yard` (garrison well, label `Yard`); `GangDoorman` (Ketch) 06–21 `Spot_GangDoorman_Deck` (label `Deck`), 02–03 `Spot_SmugglingMeeting` (label `Meeting`), 21–02 / 03–06 Sleep in `KetchBed` (`MafiaZone/worker-hut-28`). Company trust: `WarehouseManager` (Osgar) 10–11 and 16–17 `Spot_WarehouseManager_Ramp` (label `Ramp`, the warehouse landing's dock end; listed before Desk so it wins), 06–21 `Spot_WarehouseManager_Desk` (tally room, label `Desk`), 21–06 Sleep in `CompanyTrust/WarehouseManagerBed` (tally room); every walk goes through `TallyDoor`. Arena (spec-arena-fights-4-one-fight, the first cast on the 19:00 work end): `Ebb` (`NPCs/Workers`) 06–19 `Spot_Ebb_Quay` (label `Quay`), 19–23 `Spot_Ebb_FightersCorner` (`Pit`), 23–06 Sleep in the east court sleeping shed's west `FloorBed`; `Silas` (`NPCs/Gang`) 06–19 `Spot_Silas_Fire` (`Fire`, by the pit's crowd fire), 19–23 `Spot_Silas_Gateway` (`Gate`, outside the pit's gateway), 23–06 Stand `Spot_Silas_Night` (beside `MafiaQuarters`, no free bed). While signed up `ArenaMatch` suspends Ebb's routine and sends him to `FightPit/Arena/Spot_Arena_Wait` (`Scripts/World/Arena/CLAUDE.md`). `Jean` (`NPCs/Workers`, the Arena Fighter, spec-arena-fights-5-trainer) 06–23 Stand `Spot_Jean_Bench` (label `Bench`, in front of the fighters' bench), 23–06 Stand `Spot_Jean_Night` (`Night`, by the crowd's fire; no bed, user 2026-12-18). Ladder (spec-arena-fights-6-full-ladder), Stand only, no bed: `Gorm` (`NPCs/Workers`) 06–19 `Spot_Gorm_Quarry` (`Quarry`, by the quarry gate), 19–23 `Spot_Gorm_FightersCorner` (`Pit`), 23–06 `Spot_Gorm_Night` (by the crowd's fire); `Cassius` (`NPCs/Gang`, 2 healing potions) 06–19 `Spot_Cassius_GangHouse` (`GangHouse`, below the deck), 19–23 `Spot_Cassius_Stand` (`Stand`, on the boss's box above the pit), 23–06 `Spot_Cassius_Night` (beside `MafiaQuarters`). Crowd (spec-arena-fights-7-crowd): three nameless camp workers (`NPCs/Workers/CampWorker_Quarry` / `_Timber` / `_Field`, data `Data/NPCs/CampWorker/`) 06–19 Work (Mine / Chop / Harvest, spec-camp-worker-roster) at `Spot_CampWorker_<Key>_Work` (`Work`: by the quarry overseer, the timber boss, the field strips), 19–23 `Spot_CampWorker_<Key>_Evening` (`Pit`, round `CrowdFire`), 23–06 Sleep: Quarry / Timber in the east court sleeping shed's middle / east `FloorBed`, Field in `HomeYardDressing/TarpBayEast`'s east `FloorBed`. While a fight is signed up `ArenaCrowd` suspends every free spectator's routine (the ladder men but the fighter, and the workers) and sends him to his `FightPit/Arena/CrowdSpots/Spot_Crowd_<n>`; every ending resumes them (`Scripts/World/Arena/CLAUDE.md` → Crowd).
+  The Short Measure, outside the garrison's restricted yard (seated by `Place Area 1 Garrison`, like the guards' six beds; `Spot_Garrison_Watchman` and `Spot_Garrison_Sergeant` in its tower are the camp cast's, below). `BeatenWorker` (Tam): all-day stand at `Spot_BeatenWorker_Campfire`. `KitchenHand` (Tob): 05–07 `Spot_KitchenHand_Garden` (farm kitchen garden, block label `Garden`), 07–21 stand at spawn behind the cookhouse's serving counter (`Cookhouse`), 21–05 Sleep in `TentCamp/Canteen/KitchenHandBed`. TitheBarnShortfall cast (scene root `TitheBarnShortfall`): `BarnGuard` (Venn) 06–21 `Spot_BarnGuard_Gate`, 00–03 `Spot_BarnGuard_BarnDoor` (block label `Barn`), otherwise Sleep in `BarnGuardBed` (barracks `Bunk_0`); `FieldHand_Pim` / `BarnWorker_Gerrit` 06–21 `Spot_FieldHand_Strips` / `Spot_BarnWorker_Threshing`, 21–06 Sleep in `FieldHandBed` / `BarnWorkerBed` (tent camp, west of Hobb's hut). SmugglersTunnel accomplices: `GateGuard` (Edwy) 21–06 `Spot_GateGuard_Night` (wilderness gateway, label `Gate`), 06–14 Sleep in `GateGuardBed` (barracks `Bunk_1`), 14–21 `Spot_GateGuard_Yard` (garrison well, label `Yard`); `GangDoorman` (Ketch) 06–21 `Spot_GangDoorman_Deck` (label `Deck`), 02–03 `Spot_SmugglingMeeting` (label `Meeting`), 21–02 / 03–06 Sleep in `KetchBed` (`MafiaZone/worker-hut-28`). Company trust: `WarehouseManager` (Osgar) 10–11 and 16–17 `Spot_WarehouseManager_Ramp` (label `Ramp`, the warehouse landing's dock end; listed before Desk so it wins), 06–21 `Spot_WarehouseManager_Desk` (tally room, label `Desk`), 21–06 Sleep in `CompanyTrust/WarehouseManagerBed` (tally room); every walk goes through `TallyDoor`. Arena (spec-arena-fights-4-one-fight, the first cast on the 19:00 work end): `Ebb` (`NPCs/Workers`) 06–19 `Spot_Ebb_Quay` (label `Quay`), 19–23 `Spot_Ebb_FightersCorner` (`Pit`), 23–06 Sleep in the east court sleeping shed's west `FloorBed`; `Silas` (`NPCs/Gang`) 06–19 `Spot_Silas_Fire` (`Fire`, by the pit's crowd fire), 19–23 `Spot_Silas_Gateway` (`Gate`, outside the pit's gateway), 23–06 Stand `Spot_Silas_Night` (beside `MafiaQuarters`, no free bed). While signed up `ArenaMatch` suspends Ebb's routine and sends him to `FightPit/Arena/Spot_Arena_Wait` (`Scripts/World/Arena/CLAUDE.md`). `Jean` (`NPCs/Workers`, the Arena Fighter, spec-arena-fights-5-trainer) 06–23 Stand `Spot_Jean_Bench` (label `Bench`, in front of the fighters' bench), 23–06 Stand `Spot_Jean_Night` (`Night`, by the crowd's fire; no bed, user 2026-12-18). Ladder (spec-arena-fights-6-full-ladder), Stand only, no bed: `Gorm` (`NPCs/Workers`) 06–19 `Spot_Gorm_Quarry` (`Quarry`, by the quarry gate), 19–23 `Spot_Gorm_FightersCorner` (`Pit`), 23–06 `Spot_Gorm_Night` (by the crowd's fire); `Cassius` (`NPCs/Gang`, 2 healing potions) 06–19 `Spot_Cassius_GangHouse` (`GangHouse`, below the deck), 19–23 `Spot_Cassius_Stand` (`Stand`, on the boss's box above the pit), 23–06 `Spot_Cassius_Night` (beside `MafiaQuarters`). Crowd (spec-arena-fights-7-crowd): three nameless camp workers (`NPCs/Workers/CampWorker_Quarry` / `_Timber` / `_Field`, data `Data/NPCs/CampWorker/`) 06–19 Work (Mine / Chop / Harvest, spec-camp-worker-roster) at `Spot_CampWorker_<Key>_Work` (`Work`: by the quarry overseer, the timber boss, the field strips), 19–23 `Spot_CampWorker_<Key>_Evening` (`Pit`, round `CrowdFire`), 23–06 Sleep: Quarry / Timber in the east court sleeping shed's middle / east `FloorBed`, Field in `HomeYardDressing/TarpBayEast`'s east `FloorBed`. While a fight is signed up `ArenaCrowd` suspends every free spectator's routine (the ladder men but the fighter, and the workers) and sends him to his `FightPit/Arena/CrowdSpots/Spot_Crowd_<n>`; every ending resumes them (`Scripts/World/Arena/CLAUDE.md` → Crowd).
 - **Work gangs** (spec-camp-worker-roster; data `Data/NPCs/CampWorker/` keys 1–5, homes and seats in `Scenes/STARTING_TOWN.md` →
   Camp roster). `CampWorker_Field1..5`: 22–05 Sleep (`Camp/WorkGangTents/Bed_Field<N>`), 05–12 / 13–19 Work Harvest at
   `Spot_CampWorker_Field<N>_Work` (in a furrow between two crop rows), 12–13 `Noon` (1–2 Sit on `Camp/Farm/Seat_Well_Bench`,
   3–5 Talk at `Spot_..._Noon` by the farm well), 19–22 Sit round the work-gang fire ring (`Camp/WorkGangTents/Seat_FireRing_*`).
   `Quarry1..3`: 22–05 (3: 22–06) Sleep, 05–19 (3: 06–19) Work Mine on the quarry floor, 19–22 Talk at the Shelves fire.
+  **Eat at the canteen** (meal blocks listed first, so they win; `Cookhouse/Tables`, the other five places of the table in `otherSeats`):
+  Table_2 `Quarry1` 11–13, `Quarry2` 12–13, `Quarry3` 12–13 and 19–20; Table_3 `Timber1` / `Timber2` 12–13 and 18–19, `Timber3` 12–14.
+  No two men of a table share a head: recheck it when you add an eater.
   `Quarry4..5` (masons): 22–06 Sleep in the Stoneworks huts, 06–12 / 13–19 Work Mine at the rough blocks and a stack,
   12–13 and 19–22 Talk by the Stoneworks fire corner (no seat there: the kit's fire seats and the road lane take the room).
   `Timber1..3`: 21–05 Sleep, 05–18 Work Chop at the wood camp (two stumps, the log pile), 18–21 Sit in the Warren court
@@ -264,9 +280,22 @@
   22–06 Sleep in **`GuardBed_NorthPost`** (hot bunk); `UnderkeepNight` 18–06 Stand at the same spot, 06–08 Stand at
   `Spot_CompanyGuard_QuarryRoad_Yard`, 08–15 Sleep in **`GuardBed_QuarryRoad`** (hot bunk), 15–18 Sit (bench B). At each
   change the post is empty for two to three in-game minutes.
+- **Camp cast** (spec-camp-polish-and-life; table `Editor/NPCs/CampCast.cs`, settled by `Tools/NPCs/3. Settle Camp Cast`). **Written offline, never run in Unity (2026-12-23).**
+  Workers: `Quarry6` 06-18 Mine by the quarry floor's men, 18-20 Eat, 20-22 Talk at the masons' fire (`Spot_Stoneworks_FireSide`, shared with
+  `Quarry7` at noon), 22-06 Stoneworks `Hut_2`; `Quarry7` Mine at a stack behind the rough blocks, 19-22 the tavern, `Hut_3`; `Field6` 05-18
+  Harvest in the kitchen garden, 12-14 canteen, 18-21 tavern, Shelves `Hovel_4`; `Timber6` Chop at the canteen's chopping block, meals at the
+  canteen, 20-22 Talk with `Timber7`, Warren sleeping shed; `Timber7` (the carpenter) Chop at the shop's block, 12-13 Talk with the doctor on the
+  sick house's porch, Warren stilt hut; `Dock1` (porter) 05-19 Patrol fishery yard - quay - ramp foot, 19-22 tavern, Shelves `Hovel_1`.
+  Guards: `Sergeant` 06-08 / 13-18 Stand `Spot_Garrison_Sergeant`, 08-12 Patrol the garrison yard, 12-13 barracks table, 18-21 the guards' corner,
+  21-06 the cot in the tower room; `FortRoad` 06-18 Patrol fort road - yard - forge court, 18-22 the guards' corner, 22-06 the clerk's bed;
+  `Watchman` 20-06 Stand on the gate tower's deck, 08-15 Sleep in **`GuardBed_SideEntrance`** (hot bunk), 15-18 Talk; `CompanyYard` 20-06 Patrol the
+  Company yard, 06-08 canteen, 08-15 Sleep in the clerk's bed (**hot bunk** with `FortRoad`), 15-18 Talk with `Watchman`, 18-20 barracks table.
+  Named: `Innkeeper` (Hugh Tarrow) 00-07 Sleep in the keeper's room, 07-09 kitchen, 09-24 behind the bar, 14-15 Eat at the bar's table; `Doctor`
+  (Lambert Sayle) 06-08 treatment room, 08-19 the ward, 12-13 the porch with the carpenter, 19-22 Sit in the treatment room, 22-06 his bed there.
+  **Reruns:** what stands is never moved; run it again after a Sites run or a place command, to give the beds their points and the days their places back.
 - **Night torch on** (`_torchAtNight`): DockGuard, WarehouseGuard, CompanyGuard_ArrivalLeft / Right, RacketGuard (Harl),
   BarnGuard (Venn — asleep 21–00 / 03–06, so only at the barn door), GateGuard (Edwy, at the wilderness gate 21–06), the seven
-  camp guards (only `NorthPost`, `NightPatrol` and `UnderkeepNight` are awake after sunset, 22:00).
+  camp guards (only `NorthPost`, `NightPatrol` and `UnderkeepNight` are awake after sunset, 22:00), and the camp cast's `Watchman` and `CompanyYard`.
 
 ---
 

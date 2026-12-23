@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.AI
 {
-    /// <summary>What an NPC does during a routine block.</summary>
+    /// <summary>What an NPC does during a routine block. Serialized: append only.</summary>
     public enum NpcActivity
     {
         /// <summary>Stand at <see cref="NpcRoutineBlock.spot"/> (position + facing); empty spot = the spawn spot.</summary>
@@ -24,6 +24,11 @@ namespace Game.AI
         /// Stand at <see cref="NpcRoutineBlock.spot"/>; NPCs at Talk spots near each other talk silently (gestures, no voice).
         /// </summary>
         Talk,
+        /// <summary>
+        /// Sit (on <see cref="NpcRoutineBlock.seat"/>, or a free one of <see cref="NpcRoutineBlock.otherSeats"/>) and have a meal:
+        /// the clips, food and dishes of <c>NpcActivityCatalogSO</c>.
+        /// </summary>
+        Eat,
     }
 
     /// <summary>What a <see cref="NpcActivity.Work"/> block does. Serialized: append only.</summary>
@@ -56,8 +61,10 @@ namespace Game.AI
         public Game.World.Bed bed;
         [Tooltip("Work: what the NPC does at its spot (clip + tool from the NPC's NpcActivityCatalogSO).")]
         public NpcWorkKind workKind;
-        [Tooltip("Sit: the seat sat on (approach + sit anchor). Missing or taken = stands at the seat's approach / the spot.")]
+        [Tooltip("Sit / Eat: the seat sat on (approach + sit anchor). Missing or taken = stands at the seat's approach / the spot.")]
         public Game.World.Seat seat;
+        [Tooltip("Sit / Eat, optional: the other places of the table. The first free one is taken when the seat has someone on it.")]
+        public List<Game.World.Seat> otherSeats = new List<Game.World.Seat>();
     }
 
     /// <summary>Pure helpers for <see cref="NpcRoutine"/>. Tested by <c>NpcRoutineScheduleTests</c>.</summary>

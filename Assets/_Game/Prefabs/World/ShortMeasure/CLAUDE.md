@@ -32,13 +32,13 @@
 
 ## Pieces and contract
 
-21 pieces under `ShortMeasure/Pieces`, 65,059 triangles (cap 85,000, set by the user):
+30 pieces under `ShortMeasure/Pieces`, 69,170 triangles (cap 85,000, set by the user):
 
 - `House`: both houses with floors, roofs, gallery, stairs, bar, hearths, hood, balcony and lean-tos. `Cellar`: sits in the
   terrain hole, with the stair from the cask room and the ladder under the hatch. **Neither may be moved,**
   turned or scaled: the place command refuses, and a Sites run puts them back with a warning.
-- **Rooms:** `Table_Window`, `Table_Hearth`, `Table_Bar`, `Table_Stair` (common room); `Table_Guards`, `Table_GuardsSmall`,
-  `SpearRail`, `GuardsCask` (guards' corner); `KitchenTable`, `StoreGoods`, `CaskRack`; `GuestBed_1`–`3`, `Pallets`, `KeeperBed`.
+- **Rooms:** the tables, `Settle`, `HearthStools`, the kitchen's (`KitchenOven`, `KitchenTable`…), `StoreShelf`, `Room_1`–`3`, `KeeperRoom`: most are
+  empties here, their furniture stands under `Camp/ShortMeasure/Interior` (`Editor/World/CLAUDE.md` → Interiors).
 - **Alley:** `WashTub`, `AlleyCasks`, `Firewood`.
 
 - **The middle of the common room stays empty** (6.3 m from the bar to the window table, 3.9 m from the gallery's posts to
@@ -46,8 +46,8 @@
 - **Room 2's yard window is no way out** (spec-short-measure-yard-window, the user's choice): sill 0.95 m over the floor,
   opening 0.9 × 0.75 m, lower than a crouched player. It used to go down to the floor, onto the lean-to, and read as a door.
 - Doorways 2.1 × 1 m or more, steps under 0.3 m. Street door, guards' door, yard door and kitchen door are modelled standing open.
-- **Lights:** lanterns and candles are `ClockNightLight` (`Lights`), the three hearths `ClockHearth` (`Hearths`): hall and guards
-  09:00–23:54, kitchen 05:00–23:30. Each hearth has a coal glow (`Glow`, `Blockout_FireGlow`); flames and chimney smoke come from `FireEffectBuilder`.
+- **Lights:** lanterns and candles (one in each guest room, the dormitory, the keeper's room and the kitchen) are `ClockNightLight` (`Lights`; a light may sit in another piece, column `piece`), the two hearths `ClockHearth` (`Hearths`):
+  09:00–23:54; the kitchen's fire is the bread oven's, a cooking station. Each hearth has a coal glow (`Glow`, `Blockout_FireGlow`); flames and chimney smoke come from `FireEffectBuilder`.
 - **The hatch ladder** wears `LadderSkin_HutWood`; the model's own rungs are hidden behind it.
 - Tests: `Tests/EditMode/ShortMeasurePrefabTests` check the layout as the script wrote it, not hand-moved pieces.
 
@@ -57,6 +57,7 @@
 |------|-------|
 | Terrain holes over the cellar | 44 cells; the corners inside are sunk 0.5 m under the cellar's floor, or the terrain shows in it. Needs the sculpt capture after |
 | `Camp/ShortMeasure/Door_Keeper`, `Door_Room1`–`3` | `Poor small door`, unlocked, save ids `area1-short-measure-door-…` |
+| `Camp/ShortMeasure/Interior`, `Camp/ShortMeasure/Chests` | the goods and six chests of the parts file |
 | `NpcRoutineSpots/Spot_RacketGuard_Night` (Harl) | On the road side of the old house (−10, −28.3) |
 | `Outskirts/SouthWestCamp/SM_FoodStorage_01a` | The user's food rack, 1.7 m into the yard, once |
 | `RestrictedAreas/RA_ShortMeasure` | The house's own rooms: kitchen, ration store, cask room, cellar, keeper's room |
@@ -81,7 +82,7 @@ Small pieces can be deleted. Own props go under `Camp/ShortMeasure`, never insid
 
 - **Capturing the ground again reads the sunk corners** inside the cellar's hole: the script must not take a height there.
 - **Sites has not been run on the live scene with this prefab** (see the garrison's file): the roots were seated one by one.
-- **Beds are furniture.** Paid rooms, the keeper and any new routine are later specs. The casks and the store hold no loot.
+- **Beds are real; only the keeper has one** (Hugh Tarrow, `Data/NPCs/Innkeeper/`). Paid rooms are a later spec. The casks and the store hold no loot.
 - Rooms behind the four doors and the hatch ladder were checked by NavMesh path in Play, not walked by the player.
 - NavMesh paths cut the foot of the service stair's rail and the low end of the cellar stair close: a test capsule snagged
   there, and passed when it kept to the middle.

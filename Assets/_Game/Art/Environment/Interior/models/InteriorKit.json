@@ -1,0 +1,1833 @@
+{
+ "Chest_WorkerBox_A": {
+  "triangles": 2290,
+  "min": [
+   -0.445,
+   0.0,
+   -0.25
+  ],
+  "max": [
+   0.445,
+   0.44,
+   0.285
+  ],
+  "objects": {
+   "Chest_WorkerBox_A": {
+    "triangles": 1728,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "Iron",
+     "Rope"
+    ]
+   },
+   "Chest_WorkerBox_A_Lid": {
+    "triangles": 562,
+    "pivot": [
+     0,
+     0.395,
+     -0.23
+    ],
+    "slots": [
+     "Board",
+     "Iron",
+     "Leather"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Box",
+    "centre": [
+     0.0,
+     0.218,
+     0.01
+    ],
+    "size": [
+     0.8,
+     0.437,
+     0.48
+    ]
+   }
+  ],
+  "lid_axis": "x",
+  "lid_open": -100,
+  "use": "worker's box: huts, bunkhouse, sick house, yards; not locked by look"
+ },
+ "Chest_WorkerBox_B": {
+  "triangles": 1974,
+  "min": [
+   -0.375,
+   0.0,
+   -0.22
+  ],
+  "max": [
+   0.375,
+   0.37,
+   0.255
+  ],
+  "objects": {
+   "Chest_WorkerBox_B": {
+    "triangles": 1428,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "Iron",
+     "Rope"
+    ]
+   },
+   "Chest_WorkerBox_B_Lid": {
+    "triangles": 546,
+    "pivot": [
+     0,
+     0.325,
+     -0.2
+    ],
+    "slots": [
+     "Board",
+     "Iron",
+     "Leather",
+     "Oak"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Box",
+    "centre": [
+     0.0,
+     0.183,
+     0.01
+    ],
+    "size": [
+     0.66,
+     0.367,
+     0.42
+    ]
+   }
+  ],
+  "lid_axis": "x",
+  "lid_open": -100,
+  "use": "worker's box: huts, bunkhouse, sick house, yards; not locked by look"
+ },
+ "Chest_Company": {
+  "triangles": 2583,
+  "min": [
+   -0.558,
+   0.0,
+   -0.301
+  ],
+  "max": [
+   0.558,
+   0.559,
+   0.333
+  ],
+  "objects": {
+   "Chest_Company": {
+    "triangles": 1891,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Iron",
+     "Oak"
+    ]
+   },
+   "Chest_Company_Lid": {
+    "triangles": 692,
+    "pivot": [
+     0,
+     0.44,
+     -0.28
+    ],
+    "slots": [
+     "Iron",
+     "Oak"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Box",
+    "centre": [
+     0.0,
+     0.278,
+     0.0
+    ],
+    "size": [
+     1.07,
+     0.555,
+     0.6
+    ]
+   }
+  ],
+  "lid_axis": "x",
+  "lid_open": -95,
+  "use": "iron-bound Company chest: store back room, armoury, staff house, tally room; reads as locked"
+ },
+ "Chest_Strongbox": {
+  "triangles": 2359,
+  "min": [
+   -0.349,
+   0.0,
+   -0.217
+  ],
+  "max": [
+   0.349,
+   0.429,
+   0.238
+  ],
+  "objects": {
+   "Chest_Strongbox": {
+    "triangles": 1506,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Iron",
+     "Oak",
+     "Soot"
+    ]
+   },
+   "Chest_Strongbox_Lid": {
+    "triangles": 853,
+    "pivot": [
+     0,
+     0.31,
+     -0.21
+    ],
+    "slots": [
+     "Iron",
+     "Oak"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Box",
+    "centre": [
+     0.0,
+     0.212,
+     0.007
+    ],
+    "size": [
+     0.64,
+     0.425,
+     0.455
+    ]
+   }
+  ],
+  "lid_axis": "x",
+  "lid_open": -95,
+  "use": "strongbox: pay office, ledger room, armoury, boss, keep; two men to carry it"
+ },
+ "Chest_Footlocker": {
+  "triangles": 2454,
+  "min": [
+   -0.46,
+   0.0,
+   -0.221
+  ],
+  "max": [
+   0.46,
+   0.382,
+   0.236
+  ],
+  "objects": {
+   "Chest_Footlocker": {
+    "triangles": 1898,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Iron",
+     "Leather",
+     "Oak"
+    ]
+   },
+   "Chest_Footlocker_Lid": {
+    "triangles": 556,
+    "pivot": [
+     0,
+     0.3,
+     -0.21
+    ],
+    "slots": [
+     "Iron",
+     "Leather",
+     "Oak"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Box",
+    "centre": [
+     0.0,
+     0.182,
+     0.007
+    ],
+    "size": [
+     0.86,
+     0.365,
+     0.435
+    ]
+   }
+  ],
+  "lid_axis": "x",
+  "lid_open": -100,
+  "use": "soldier's footlocker: at the foot of barracks beds, guard house, keep guard room"
+ },
+ "Table_Trestle_A": {
+  "triangles": 1028,
+  "min": [
+   -1.098,
+   -0.006,
+   -0.38
+  ],
+  "max": [
+   1.094,
+   0.761,
+   0.379
+  ],
+  "objects": {
+   "Table_Trestle_A": {
+    "triangles": 1028,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Oak",
+     "Top"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Top",
+    "centre": [
+     0.0,
+     0.73,
+     0.0
+    ],
+    "size": [
+     2.2,
+     0.06,
+     0.76
+    ]
+   },
+   {
+    "name": "Trestle_L",
+    "centre": [
+     -0.8,
+     0.35,
+     0.0
+    ],
+    "size": [
+     0.1,
+     0.7,
+     0.68
+    ]
+   },
+   {
+    "name": "Trestle_R",
+    "centre": [
+     0.8,
+     0.35,
+     0.0
+    ],
+    "size": [
+     0.1,
+     0.7,
+     0.68
+    ]
+   }
+  ],
+  "use": "canteen and tavern long table; bench centres at z +/-0.68"
+ },
+ "Table_Trestle_B": {
+  "triangles": 1264,
+  "min": [
+   -1.1,
+   -0.006,
+   -0.385
+  ],
+  "max": [
+   1.1,
+   0.769,
+   0.38
+  ],
+  "objects": {
+   "Table_Trestle_B": {
+    "triangles": 1264,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Iron",
+     "Oak",
+     "Top"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Top",
+    "centre": [
+     0.0,
+     0.732,
+     0.0
+    ],
+    "size": [
+     2.2,
+     0.065,
+     0.76
+    ]
+   },
+   {
+    "name": "Trestle_L",
+    "centre": [
+     -0.8,
+     0.35,
+     0.0
+    ],
+    "size": [
+     0.1,
+     0.7,
+     0.68
+    ]
+   },
+   {
+    "name": "Trestle_R",
+    "centre": [
+     0.8,
+     0.35,
+     0.0
+    ],
+    "size": [
+     0.1,
+     0.7,
+     0.68
+    ]
+   }
+  ],
+  "use": "same footprint as A: alternate them"
+ },
+ "Bench_Table": {
+  "triangles": 508,
+  "min": [
+   -1.08,
+   -0.002,
+   -0.133
+  ],
+  "max": [
+   1.08,
+   0.442,
+   0.134
+  ],
+  "objects": {
+   "Bench_Table": {
+    "triangles": 508,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Oak",
+     "Top"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Seat",
+    "centre": [
+     0.0,
+     0.41,
+     0.0
+    ],
+    "size": [
+     2.16,
+     0.06,
+     0.26
+    ]
+   },
+   {
+    "name": "Leg_L",
+    "centre": [
+     -0.82,
+     0.19,
+     0.0
+    ],
+    "size": [
+     0.08,
+     0.38,
+     0.24
+    ]
+   },
+   {
+    "name": "Leg_R",
+    "centre": [
+     0.82,
+     0.19,
+     0.0
+    ],
+    "size": [
+     0.08,
+     0.38,
+     0.24
+    ]
+   }
+  ],
+  "seats": [
+   {
+    "seatTop": [
+     -0.72,
+     0.44,
+     0
+    ],
+    "yaw": 0
+   },
+   {
+    "seatTop": [
+     0.0,
+     0.44,
+     0
+    ],
+    "yaw": 0
+   },
+   {
+    "seatTop": [
+     0.72,
+     0.44,
+     0
+    ],
+    "yaw": 0
+   }
+  ],
+  "use": "3 places 0.72 m apart; symmetrical, so the yaw is the side of the table it stands on; two at z +/-0.68 of a trestle table replace TableSet's benches"
+ },
+ "Table_Round": {
+  "triangles": 1360,
+  "min": [
+   -0.48,
+   -0.005,
+   -0.478
+  ],
+  "max": [
+   0.48,
+   0.741,
+   0.478
+  ],
+  "objects": {
+   "Table_Round": {
+    "triangles": 1360,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Oak",
+     "Top"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Top",
+    "centre": [
+     0.0,
+     0.7,
+     0.0
+    ],
+    "size": [
+     0.92,
+     0.08,
+     0.92
+    ]
+   },
+   {
+    "name": "Foot",
+    "centre": [
+     0.0,
+     0.33,
+     0.0
+    ],
+    "size": [
+     0.4,
+     0.66,
+     0.4
+    ]
+   }
+  ],
+  "use": "tavern small table: stools / chairs at 0.68 m from its middle"
+ },
+ "Chair": {
+  "triangles": 1336,
+  "min": [
+   -0.229,
+   -0.001,
+   -0.279
+  ],
+  "max": [
+   0.229,
+   0.942,
+   0.209
+  ],
+  "objects": {
+   "Chair": {
+    "triangles": 1336,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Mat",
+     "Oak"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Seat",
+    "centre": [
+     0.0,
+     0.225,
+     0.0
+    ],
+    "size": [
+     0.44,
+     0.45,
+     0.4
+    ]
+   },
+   {
+    "name": "Back",
+    "centre": [
+     0.0,
+     0.7,
+     -0.225
+    ],
+    "size": [
+     0.42,
+     0.5,
+     0.11
+    ]
+   }
+  ],
+  "seats": [
+   {
+    "seatTop": [
+     0,
+     0.45,
+     0.02
+    ],
+    "yaw": 0
+   }
+  ],
+  "use": "tavern, keeper's room, staff house, Edric's room, ledger desks"
+ },
+ "Stool": {
+  "triangles": 600,
+  "min": [
+   -0.175,
+   -0.003,
+   -0.16
+  ],
+  "max": [
+   0.175,
+   0.452,
+   0.199
+  ],
+  "objects": {
+   "Stool": {
+    "triangles": 600,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Oak",
+     "Top"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Seat",
+    "centre": [
+     0.0,
+     0.225,
+     0.0
+    ],
+    "size": [
+     0.26,
+     0.45,
+     0.26
+    ]
+   }
+  ],
+  "seats": [
+   {
+    "seatTop": [
+     0,
+     0.45,
+     0
+    ],
+    "yaw": 0
+   }
+  ],
+  "use": "everywhere; any yaw"
+ },
+ "Settle": {
+  "triangles": 1640,
+  "min": [
+   -0.844,
+   0.0,
+   -0.255
+  ],
+  "max": [
+   0.844,
+   1.27,
+   0.255
+  ],
+  "objects": {
+   "Settle": {
+    "triangles": 1640,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Oak",
+     "Top"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Seat",
+    "centre": [
+     0.0,
+     0.22,
+     -0.003
+    ],
+    "size": [
+     1.66,
+     0.44,
+     0.475
+    ]
+   },
+   {
+    "name": "Back",
+    "centre": [
+     0.0,
+     0.85,
+     -0.217
+    ],
+    "size": [
+     1.66,
+     0.82,
+     0.075
+    ]
+   },
+   {
+    "name": "End_L",
+    "centre": [
+     -0.81,
+     0.575,
+     0.005
+    ],
+    "size": [
+     0.04,
+     0.27,
+     0.49
+    ]
+   },
+   {
+    "name": "End_R",
+    "centre": [
+     0.81,
+     0.575,
+     0.005
+    ],
+    "size": [
+     0.04,
+     0.27,
+     0.49
+    ]
+   }
+  ],
+  "seats": [
+   {
+    "seatTop": [
+     -0.4,
+     0.44,
+     0.03
+    ],
+    "yaw": 0
+   },
+   {
+    "seatTop": [
+     0.4,
+     0.44,
+     0.03
+    ],
+    "yaw": 0
+   }
+  ],
+  "use": "tavern hearth and guards' corner, 2 places; its back to the draught"
+ },
+ "Station_BreadOven": {
+  "triangles": 8400,
+  "min": [
+   -0.875,
+   -0.003,
+   -0.738
+  ],
+  "max": [
+   0.804,
+   1.617,
+   0.8
+  ],
+  "objects": {
+   "Station_BreadOven": {
+    "triangles": 8400,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "BreadCrust",
+     "Daub",
+     "Embers",
+     "Oak",
+     "Rock",
+     "Soot",
+     "Stone",
+     "Timber",
+     "Top"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Base",
+    "centre": [
+     0.0,
+     0.4,
+     0.015
+    ],
+    "size": [
+     1.6,
+     0.8,
+     1.55
+    ]
+   },
+   {
+    "name": "Dome",
+    "centre": [
+     0.0,
+     1.08,
+     -0.09
+    ],
+    "size": [
+     1.24,
+     0.56,
+     1.18
+    ]
+   }
+  ],
+  "use": "tavern kitchen: cooking station skin; stands against a wall or in a corner",
+  "fire": [
+   0.0,
+   0.91,
+   0.41
+  ],
+  "trigger": {
+   "centre": [
+    0,
+    0.9,
+    0.35
+   ],
+   "size": [
+    1.7,
+    1.8,
+    1.3
+   ]
+  }
+ },
+ "Station_HearthRange": {
+  "triangles": 9188,
+  "min": [
+   -0.95,
+   -0.002,
+   -0.443
+  ],
+  "max": [
+   0.95,
+   1.79,
+   0.47
+  ],
+  "objects": {
+   "Station_HearthRange": {
+    "triangles": 9188,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Clay",
+     "Embers",
+     "Iron",
+     "Oak",
+     "Rock",
+     "Soot",
+     "Stew",
+     "Stone",
+     "Timber"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Hearth",
+    "centre": [
+     0.0,
+     0.21,
+     0.015
+    ],
+    "size": [
+     1.76,
+     0.42,
+     0.91
+    ]
+   },
+   {
+    "name": "Cheek_L",
+    "centre": [
+     -0.755,
+     0.92,
+     -0.135
+    ],
+    "size": [
+     0.23,
+     1.0,
+     0.61
+    ]
+   },
+   {
+    "name": "Cheek_R",
+    "centre": [
+     0.755,
+     0.92,
+     -0.135
+    ],
+    "size": [
+     0.23,
+     1.0,
+     0.61
+    ]
+   },
+   {
+    "name": "Mantel",
+    "centre": [
+     0.0,
+     1.51,
+     -0.075
+    ],
+    "size": [
+     1.9,
+     0.18,
+     0.73
+    ]
+   },
+   {
+    "name": "Back",
+    "centre": [
+     0.0,
+     0.92,
+     -0.375
+    ],
+    "size": [
+     1.28,
+     1.0,
+     0.13
+    ]
+   }
+  ],
+  "use": "garrison hearth, keep, gang long room, or a tavern wall; needs a chimney or a hood above",
+  "fire": [
+   0.0,
+   0.62,
+   -0.02
+  ],
+  "trigger": {
+   "centre": [
+    0,
+    0.9,
+    0.35
+   ],
+   "size": [
+    1.9,
+    1.8,
+    1.2
+   ]
+  }
+ },
+ "Station_SickBrazier": {
+  "triangles": 1595,
+  "min": [
+   -0.321,
+   -0.002,
+   -0.272
+  ],
+  "max": [
+   0.321,
+   0.863,
+   0.362
+  ],
+  "objects": {
+   "Station_SickBrazier": {
+    "triangles": 1595,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Embers",
+     "Iron",
+     "Oak",
+     "Timber"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Bowl",
+    "centre": [
+     0.0,
+     0.3,
+     0.0
+    ],
+    "size": [
+     0.54,
+     0.6,
+     0.54
+    ]
+   },
+   {
+    "name": "Pot",
+    "centre": [
+     0.0,
+     0.73,
+     0.0
+    ],
+    "size": [
+     0.32,
+     0.26,
+     0.32
+    ]
+   }
+  ],
+  "use": "sick ward: cooking station skin; stands free, one step from the cots",
+  "fire": [
+   0,
+   0.52,
+   0
+  ],
+  "trigger": {
+   "centre": [
+    0,
+    0.6,
+    0
+   ],
+   "size": [
+    1.1,
+    1.3,
+    1.1
+   ]
+  }
+ },
+ "Bed_Bunk": {
+  "triangles": 4888,
+  "min": [
+   -1.038,
+   0.0,
+   -0.45
+  ],
+  "max": [
+   1.01,
+   1.81,
+   0.456
+  ],
+  "objects": {
+   "Bed_Bunk": {
+    "triangles": 4888,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "Oak",
+     "Sack",
+     "WoolGrey"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Lower",
+    "centre": [
+     0.0,
+     0.22,
+     0.0
+    ],
+    "size": [
+     2.02,
+     0.44,
+     0.9
+    ]
+   },
+   {
+    "name": "Upper",
+    "centre": [
+     0.0,
+     1.215,
+     0.0
+    ],
+    "size": [
+     2.02,
+     0.17,
+     0.9
+    ]
+   },
+   {
+    "name": "Ladder",
+    "centre": [
+     -1.02,
+     0.75,
+     0.0
+    ],
+    "size": [
+     0.04,
+     1.3,
+     0.6
+    ]
+   },
+   {
+    "name": "Post_Foot_L",
+    "centre": [
+     -0.975,
+     0.89,
+     -0.415
+    ],
+    "size": [
+     0.07,
+     1.78,
+     0.07
+    ]
+   },
+   {
+    "name": "Post_Foot_R",
+    "centre": [
+     -0.975,
+     0.89,
+     0.415
+    ],
+    "size": [
+     0.07,
+     1.78,
+     0.07
+    ]
+   },
+   {
+    "name": "Post_Head_L",
+    "centre": [
+     0.975,
+     0.89,
+     -0.415
+    ],
+    "size": [
+     0.07,
+     1.78,
+     0.07
+    ]
+   },
+   {
+    "name": "Post_Head_R",
+    "centre": [
+     0.975,
+     0.89,
+     0.415
+    ],
+    "size": [
+     0.07,
+     1.78,
+     0.07
+    ]
+   }
+  ],
+  "lie_height": [
+   0.44,
+   1.3
+  ],
+  "bed_trigger": {
+   "centre": [
+    0,
+    0.36,
+    0
+   ],
+   "size": [
+    2.02,
+    0.72,
+    0.92
+   ]
+  },
+  "sleep_anchor": [
+   0.2,
+   -0.5,
+   0.0
+  ],
+  "use": "barracks, guard house: the lower place is the usable bed; the upper is dressing (no clip climbs into it)"
+ },
+ "Bed_Good": {
+  "triangles": 3764,
+  "min": [
+   -1.036,
+   0.0,
+   -0.581
+  ],
+  "max": [
+   1.036,
+   1.132,
+   0.59
+  ],
+  "objects": {
+   "Bed_Good": {
+    "triangles": 3764,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "Linen",
+     "Oak",
+     "WoolMoss"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Bed",
+    "centre": [
+     0.0,
+     0.26,
+     0.0
+    ],
+    "size": [
+     2.08,
+     0.52,
+     1.08
+    ]
+   },
+   {
+    "name": "Head",
+    "centre": [
+     1.0,
+     0.77,
+     0.0
+    ],
+    "size": [
+     0.08,
+     0.5,
+     1.08
+    ]
+   },
+   {
+    "name": "Foot",
+    "centre": [
+     -1.0,
+     0.585,
+     0.0
+    ],
+    "size": [
+     0.08,
+     0.13,
+     1.08
+    ]
+   }
+  ],
+  "lie_height": [
+   0.52
+  ],
+  "bed_trigger": {
+   "centre": [
+    0,
+    0.35,
+    0
+   ],
+   "size": [
+    2.1,
+    0.7,
+    1.1
+   ]
+  },
+  "sleep_anchor": [
+   0.2,
+   -0.42,
+   0.0
+  ],
+  "use": "tavern guest rooms, keeper's room, staff house, Edric"
+ },
+ "Bed_Good_Rust": {
+  "triangles": 3824,
+  "min": [
+   -1.036,
+   0.0,
+   -0.579
+  ],
+  "max": [
+   1.036,
+   1.132,
+   0.589
+  ],
+  "objects": {
+   "Bed_Good_Rust": {
+    "triangles": 3824,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "Linen",
+     "Oak",
+     "WoolRust"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Bed",
+    "centre": [
+     0.0,
+     0.26,
+     0.0
+    ],
+    "size": [
+     2.08,
+     0.52,
+     1.08
+    ]
+   },
+   {
+    "name": "Head",
+    "centre": [
+     1.0,
+     0.77,
+     0.0
+    ],
+    "size": [
+     0.08,
+     0.5,
+     1.08
+    ]
+   },
+   {
+    "name": "Foot",
+    "centre": [
+     -1.0,
+     0.585,
+     0.0
+    ],
+    "size": [
+     0.08,
+     0.13,
+     1.08
+    ]
+   }
+  ],
+  "lie_height": [
+   0.52
+  ],
+  "bed_trigger": {
+   "centre": [
+    0,
+    0.35,
+    0
+   ],
+   "size": [
+    2.1,
+    0.7,
+    1.1
+   ]
+  },
+  "sleep_anchor": [
+   0.2,
+   -0.42,
+   0.0
+  ],
+  "use": "tavern guest rooms, keeper's room, staff house, Edric"
+ },
+ "Bed_SickCot": {
+  "triangles": 2888,
+  "min": [
+   -0.98,
+   0.0,
+   -0.403
+  ],
+  "max": [
+   0.98,
+   0.62,
+   0.405
+  ],
+  "objects": {
+   "Bed_SickCot": {
+    "triangles": 2888,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "Linen",
+     "Sack",
+     "WoolGrey"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Cot",
+    "centre": [
+     0.0,
+     0.21,
+     0.0
+    ],
+    "size": [
+     1.96,
+     0.42,
+     0.78
+    ]
+   }
+  ],
+  "lie_height": [
+   0.42
+  ],
+  "bed_trigger": {
+   "centre": [
+    0,
+    0.32,
+    0
+   ],
+   "size": [
+    1.98,
+    0.64,
+    0.82
+   ]
+  },
+  "sleep_anchor": [
+   0.2,
+   -0.52,
+   0.0
+  ],
+  "use": "sick ward, treatment room"
+ },
+ "WashStand": {
+  "triangles": 2388,
+  "min": [
+   -0.4,
+   0.0,
+   -0.22
+  ],
+  "max": [
+   0.454,
+   1.029,
+   0.219
+  ],
+  "objects": {
+   "WashStand": {
+    "triangles": 2388,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "Clay",
+     "Iron",
+     "Linen",
+     "Oak",
+     "Top",
+     "Water"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Stand",
+    "centre": [
+     0.0,
+     0.39,
+     0.0
+    ],
+    "size": [
+     0.8,
+     0.78,
+     0.44
+    ]
+   }
+  ],
+  "use": "tavern rooms, treatment room, staff house; back to a wall"
+ },
+ "PegRail": {
+  "triangles": 468,
+  "min": [
+   -0.6,
+   -0.045,
+   -0.001
+  ],
+  "max": [
+   0.6,
+   0.046,
+   0.128
+  ],
+  "objects": {
+   "PegRail": {
+    "triangles": 468,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Iron",
+     "Oak"
+    ]
+   }
+  },
+  "use": "any wall; wall piece, no collider",
+  "wall": true
+ },
+ "Cloak_Hung": {
+  "triangles": 1536,
+  "min": [
+   -0.314,
+   -1.124,
+   0.029
+  ],
+  "max": [
+   0.314,
+   0.058,
+   0.156
+  ],
+  "objects": {
+   "Cloak_Hung": {
+    "triangles": 1536,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "WoolBlue"
+    ]
+   }
+  },
+  "use": "put it at a PegRail peg: rail origin + (-0.48 / -0.24 / 0 / 0.24 / 0.48, 0.0, 0); retint the wool slot",
+  "wall": true
+ },
+ "Screen_Sick": {
+  "triangles": 2708,
+  "min": [
+   -0.895,
+   0.0,
+   -0.13
+  ],
+  "max": [
+   0.895,
+   1.7,
+   0.13
+  ],
+  "objects": {
+   "Screen_Sick": {
+    "triangles": 2708,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Board",
+     "Leather",
+     "Linen",
+     "Rope"
+    ]
+   }
+  },
+  "colliders": [
+   {
+    "name": "Panels",
+    "centre": [
+     0.0,
+     0.85,
+     0.0
+    ],
+    "size": [
+     1.84,
+     1.7,
+     0.22
+    ]
+   }
+  ],
+  "use": "beside one cot of the ward; keep 0.9 m of passage"
+ },
+ "Meal_Bowl": {
+  "triangles": 396,
+  "min": [
+   -0.074,
+   0.0,
+   -0.074
+  ],
+  "max": [
+   0.074,
+   0.062,
+   0.074
+  ],
+  "objects": {
+   "Meal_Bowl": {
+    "triangles": 336,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Top"
+    ]
+   },
+   "Meal_Bowl_Stew": {
+    "triangles": 60,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Stew"
+    ]
+   }
+  },
+  "use": "held by the seated eating clip; origin = base centre; hide `Stew` for an empty bowl"
+ },
+ "Meal_Spoon": {
+  "triangles": 176,
+  "min": [
+   -0.02,
+   -0.009,
+   -0.15
+  ],
+  "max": [
+   0.02,
+   0.004,
+   0.026
+  ],
+  "objects": {
+   "Meal_Spoon": {
+    "triangles": 176,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Oak"
+    ]
+   }
+  },
+  "use": "origin = centre of the spoon's bowl; tip along +Z, open side +Y (the clip's own prop frame is +Y tip, +Z open side)"
+ },
+ "Meal_BreadChunk": {
+  "triangles": 288,
+  "min": [
+   -0.038,
+   -0.02,
+   -0.058
+  ],
+  "max": [
+   0.039,
+   0.023,
+   0.057
+  ],
+  "objects": {
+   "Meal_BreadChunk": {
+    "triangles": 288,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "BreadCrust"
+    ]
+   }
+  },
+  "use": "origin = centre; bitten end +Z (+Y in the clip's prop frame); 75 x 45 x 115 mm"
+ },
+ "Meal_Mug": {
+  "triangles": 408,
+  "min": [
+   -0.037,
+   0.0,
+   -0.037
+  ],
+  "max": [
+   0.067,
+   0.1,
+   0.037
+  ],
+  "objects": {
+   "Meal_Mug": {
+    "triangles": 392,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Clay"
+    ]
+   },
+   "Meal_Mug_Beer": {
+    "triangles": 16,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Beer"
+    ]
+   }
+  },
+  "use": "origin = base centre; handle at +X; hide `Beer` for an empty mug; the clip holds the body, turn the handle away from the hand"
+ },
+ "Meal_Plate": {
+  "triangles": 288,
+  "min": [
+   -0.113,
+   0.0,
+   -0.113
+  ],
+  "max": [
+   0.113,
+   0.019,
+   0.113
+  ],
+  "objects": {
+   "Meal_Plate": {
+    "triangles": 288,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Top"
+    ]
+   }
+  },
+  "use": "origin = base centre; wooden trencher"
+ },
+ "Meal_Jug": {
+  "triangles": 544,
+  "min": [
+   -0.09,
+   0.0,
+   -0.09
+  ],
+  "max": [
+   0.123,
+   0.249,
+   0.09
+  ],
+  "objects": {
+   "Meal_Jug": {
+    "triangles": 544,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Clay"
+    ]
+   }
+  },
+  "use": "origin = base centre; 0.25 m, spout -X, handle +X"
+ },
+ "Candle_Dish": {
+  "triangles": 568,
+  "min": [
+   -0.063,
+   0.0,
+   -0.064
+  ],
+  "max": [
+   0.087,
+   0.07,
+   0.064
+  ],
+  "objects": {
+   "Candle_Dish": {
+    "triangles": 568,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slots": [
+     "Clay",
+     "Wax",
+     "Wick"
+    ]
+   }
+  },
+  "use": "origin = base centre; flame / light at (0.003, 0.078, 0)"
+ }
+}

@@ -285,14 +285,14 @@ pieces: `Yard` and `ForgeStore`.
 
 - **`TimberYard/Yard`** (plot x −54..−31.8, z −24..2; `Prefabs/World/TimberYard/CLAUDE.md`, look `TIMBER_YARD_CONCEPTS.md`): logs
   roll from the gate road down the skids onto the saw stage under the bank (deck y 2.6, a way under it), planks dry in the
-  shed along the lane, the carpenters' shop opens on the wood road. The carpenter also sets the camp's bones: the sick
-  house (porch, ward with four cots, treatment room) on the south side, the dead-house in the pocket behind it.
+  shed along the lane, the carpenters' shop opens on the wood road. The carpenter (`CampWorker_Timber7`) set the camp's bones until
+  the doctor came: the sick house (porch, ward with four cots, treatment room) on the south side, the dead-house in the pocket behind it.
 - The way in from the wood gate is x −46..−44, z 4.6 → −9; the passage to the dead-house runs at x −47.5 between the sick
   house and the bank. Keep both clear.
 - `CampWorker_Timber4` chops at `HewingBlock`, `_Timber5` at `HewingBeam`; both sit on `Camp/TimberYard/Seat_Shelter_Log` at
   noon. After moving either piece run `Tools/World/Place Timber Yard`.
 - `RA_SickHouseTreatment` (always) and `RA_CarpentersToolRoom` (21–06), the Company's, are hand-owned. The rest is free. The
-  cots and the healer's bed are furniture until the healer has a spec.
+  doctor (Lambert Sayle, `NPCs/Company/Doctor`) works in the ward and sleeps in the treatment room; its owner list names him. The cots are free.
 - Ground: zone, lines and spots `timber-*` of `camp-ground.json`.
 - `path-timberworks` is paint only, so moving it needs a terrain run. It leaves the wood road at x −30 and joins the fort
   road at z −10.5.
@@ -347,7 +347,8 @@ the generated tavern prefab (21 movable pieces, `Prefabs/World/ShortMeasure/CLAU
 - **`RA_ShortMeasure`:** the house's rooms: kitchen, ration store, cask room, cellar, keeper's room.
 - **Ways in:** main door (road), kitchen door and barrel hatch (back alley, the hatch down a ladder into the cellar), yard door.
 - The balcony stands 2.1 m from the gate tower's deck, which is 1.5 m higher since 2026-12-23: no jump joins them either way (tested in Play). Only from the east end of the balcony's rail do three hops reach the tower's roof. Room 2's window looks over a lean-to in the yard, and is too small to get through.
-- Nobody lives or works in it yet: beds are furniture, no keeper, no loot. Harl stands outside at night (`Spot_RacketGuard_Night`).
+- Hugh Tarrow (`NPCs/Workers/Innkeeper`) keeps it: behind the bar till midnight, asleep in the keeper's room; both areas name him an owner. Three
+  workers and two guards drink there from 18 or 19 to 21 or 22. No shop, no paid bed yet (never run in Unity, 2026-12-23). Harl stands outside at night (`Spot_RacketGuard_Night`).
 - The cellar is a room under a terrain hole. A terrain rebuild must replay the sculpt capture, or the ground comes back in it.
 - The graves are on the low bank at the toe of the moved fence, with mounds along the contour. That bank is gullied from
   the hand flatten, so some mounds overhang. Their numbers are TextMeshPro objects, because a legacy `TextMesh` with the
@@ -806,6 +807,10 @@ Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_Compan
   `NpcSleepAnchor` ((0.2, −0.78, 0), yaw 270) wired into `Bed`: **a place-command or Dress Home Yard rerun rebuilds the
   goods and drops them** — re-add them, or the NPC stands by the bed all night (`NpcRoutine` warns, `NpcBedDataTests`
   fails). Only the Stoneworks pair is put back by its builder (`StoneworksBuilder.SettleMasons`, in the Sites run).
+- **Camp cast** (spec-camp-polish-and-life; `Data/NPCs/CLAUDE.md` → Camp cast; never run in Unity, 2026-12-23): six more workers (`Quarry6`, `Quarry7`, `Field6`,
+  `Timber6`, `Timber7`, `Dock1`), four guards (`Sergeant`, `FortRoad`, `Watchman`, `CompanyYard`), the innkeeper and the doctor. Their generated beds (Stoneworks
+  `Hut_2` / `Hut_3`, Shelves `Hovel_1` / `Hovel_4`, Warren `SleepingShed` and `StiltHut`) get their two points from `Tools/NPCs/3. Settle Camp Cast`: run it
+  again after those places are rebuilt. Interior beds and seats: `Camp/<Site>/Interior`.
 - The field hands' work spots stand in the furrows between crop rows (the graybox rows have no collider, an NPC
   placed on a row stands inside it).
 

@@ -115,9 +115,22 @@ namespace Game.Editor.Characters
             }
             BuildStates(controller, clips, Speeds);
             AssetDatabase.SaveAssets();
+            RefreshOverrides(controller);
             return clips.Count == 0
                 ? $"no clip in {FOLDER}: every Activity_ state removed"
                 : "built " + string.Join(", ", clips.Select(c => $"{NpcActivityCatalogSO.STATE_PREFIX}{c.name} ({c.length:F1} s)"));
+        }
+
+        // An override controller keeps the old state machine in memory: without this the first Play after a build can't reach the
+        // new states (NPCs with a meal in hand stood in a broken half pose on their benches).
+        private static void RefreshOverrides(AnimatorController controller)
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:AnimatorOverrideController", new[] { "Assets/_Game" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var over = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(path);
+                if (over != null && over.runtimeAnimatorController == controller) AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+            }
         }
 
         // Humanoid through the hero avatar (as the talking gestures), root locked in place, looping; one clip per take.

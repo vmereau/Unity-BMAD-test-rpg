@@ -41,6 +41,7 @@ namespace Tests.EditMode
             Assert.AreEqual(3, (int)NpcActivity.Work);
             Assert.AreEqual(4, (int)NpcActivity.Sit);
             Assert.AreEqual(5, (int)NpcActivity.Talk);
+            Assert.AreEqual(6, (int)NpcActivity.Eat);
         }
 
         [Test]
@@ -99,6 +100,57 @@ namespace Tests.EditMode
             Assert.AreEqual(Vector3.zero, NpcActivityRules.FacingToGroup(Vector3.one, new[] { Vector3.one }));
         }
 
+        [Test]
+        public void UsesSeat_SitAndEatOnly()
+        {
+            foreach (NpcActivity activity in System.Enum.GetValues(typeof(NpcActivity)))
+                Assert.AreEqual(activity == NpcActivity.Sit || activity == NpcActivity.Eat, NpcActivityRules.UsesSeat(activity), activity.ToString());
+        }
+
+        [Test]
+        public void ChooseSeat_FirstUnlessTaken_ThenAFreeOne_ThenWaitsAtTheFirst()
+        {
+            Seat first = NewSeat(), second = NewSeat(), third = NewSeat(), broken = NewSeat(anchors: false);
+            GameObject me = NewSitter("Me"), other = NewSitter("Other"), another = NewSitter("Another");
+            var others = new[] { broken, second, null, third };
+            Assert.AreSame(first, NpcActivityRules.ChooseSeat(first, others, me));
+            first.TryOccupy(other);
+            Assert.AreSame(second, NpcActivityRules.ChooseSeat(first, others, me), "a seat without anchors is skipped");
+            Assert.AreSame(first, NpcActivityRules.ChooseSeat(first, null, me), "no other place: as before");
+            second.TryOccupy(another);
+            third.TryOccupy(me);
+            first.Release(other);
+            Assert.AreSame(third, NpcActivityRules.ChooseSeat(first, others, me), "he keeps the place he sits on");
+            third.Release(me);
+            third.TryOccupy(other);
+            first.TryOccupy(another);
+            Assert.AreSame(first, NpcActivityRules.ChooseSeat(first, others, me), "full table");
+            Assert.IsNull(NpcActivityRules.ChooseSeat(null, others, me));
+        }
+
+        [Test]
+        public void NextCourse_NotTheSameTwice_AndNoBowlWithoutATable()
+        {
+            var courses = new[]
+            {
+                new NpcActivityCatalogSO.EatCourse { stateName = "Activity_bowl", needsTable = true },
+                new NpcActivityCatalogSO.EatCourse { stateName = "Activity_bread" },
+                new NpcActivityCatalogSO.EatCourse { stateName = "" },
+                new NpcActivityCatalogSO.EatCourse { stateName = "Activity_mug" },
+            };
+            var seen = new HashSet<int>();
+            for (float roll = 0f; roll <= 1f; roll += 0.05f)
+            {
+                seen.Add(NpcActivityRules.NextCourse(courses, true, -1, roll));
+                Assert.AreNotEqual(1, NpcActivityRules.NextCourse(courses, true, 1, roll));
+                Assert.AreEqual(3, NpcActivityRules.NextCourse(courses, false, 1, roll), "no table: bread and mug only");
+            }
+            Assert.That(seen, Is.EquivalentTo(new[] { 0, 1, 3 }));
+            Assert.AreEqual(1, NpcActivityRules.NextCourse(new[] { null, courses[1] }, true, 1, 0.5f), "only one: again");
+            Assert.AreEqual(-1, NpcActivityRules.NextCourse(new[] { courses[0] }, false, -1, 0.5f));
+            Assert.AreEqual(-1, NpcActivityRules.NextCourse(null, true, -1, 0.5f));
+        }
+
         // --- Catalog ---
 
         [Test]
@@ -137,6 +189,30 @@ namespace Tests.EditMode
             Assert.That(catalog.listenerGestures, Is.Not.Empty);
             foreach (string gesture in catalog.speakerGestures.Concat(catalog.listenerGestures))
                 Assert.That(upperStates, Does.Contain(gesture));
+        }
+
+        [Test]
+        public void CatalogAsset_MealsHaveTheirStatesDishesAndClipLengths()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<NpcActivityCatalogSO>(CATALOG_PATH);
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(CONTROLLER_PATH);
+            Assert.That(catalog.eatCourses, Is.Not.Empty);
+            foreach (var course in catalog.eatCourses)
+            {
+                AnimatorState state = controller.layers[0].stateMachine.states.Select(c => c.state).FirstOrDefault(s => s.name == course.stateName);
+                Assert.That(state, Is.Not.Null, course.stateName);
+                Assert.AreEqual(((AnimationClip)state.motion).length / state.speed, course.loopSeconds, 0.1f,
+                    $"{course.stateName}: a course ends with the hands down, after whole loops");
+                Assert.That(course.heldItem, Is.InRange(-1, catalog.mealItems.Length - 1));
+                Assert.That(course.nearItem, Is.InRange(-1, catalog.mealItems.Length - 1));
+            }
+            foreach (var item in catalog.mealItems)
+            {
+                Assert.That(item.prefab, Is.Not.Null);
+                Assert.That(item.prefab.GetComponentsInChildren<Collider>(true), Is.Empty, item.prefab.name);
+                Assert.That(item.tablePosition.z, Is.LessThan(0.68f), $"{item.prefab.name}: past the middle of the table, in the plate of the man opposite");
+            }
+            Assert.That(catalog.eatCourses.Any(c => !c.needsTable), "a man without a table still has something to eat");
         }
 
         // --- Seat ---
@@ -195,6 +271,11 @@ namespace Tests.EditMode
         [TestCase("Seat_Bench", 2)]
         [TestCase("Seat_Log", 2)]
         [TestCase("Seat_Stool", 1)]
+        [TestCase("Seat_TableBench", 3)]
+        [TestCase("Seat_TableBench_Wall", 3)]
+        [TestCase("Seat_Chair", 1)]
+        [TestCase("Seat_KitStool", 1)]
+        [TestCase("Seat_Settle", 2)]
         public void SeatPrefabs_OnePlacePerSitter_OnTheInteractableLayer(string name, int places)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/_Game/Prefabs/World/Seats/{name}.prefab");
@@ -204,10 +285,19 @@ namespace Tests.EditMode
             foreach (Seat seat in seats)
             {
                 Assert.IsTrue(seat.IsUsable, seat.name);
+                Assert.AreEqual(0.385f - 0.36f, seat.SitAnchor.position.y, 0.001f, $"{seat.name}: a seat 0.385 m high, sat on at 0.36 m over the root (feet on the floor)");
                 Assert.AreEqual(LayerMask.NameToLayer("Interactable"), seat.gameObject.layer, seat.name);
                 Assert.IsTrue(seat.GetComponent<BoxCollider>().isTrigger, seat.name);
                 Assert.That(seat.SitState, Does.StartWith(NpcActivityCatalogSO.STATE_PREFIX));
+                foreach (BoxCollider solid in prefab.GetComponentsInChildren<BoxCollider>().Where(b => !b.isTrigger))
+                {
+                    var box = new Bounds(solid.transform.TransformPoint(solid.center), solid.size);
+                    Vector3 stand = seat.Approach.position;
+                    Assert.That(box.SqrDistance(new Vector3(stand.x, box.center.y, stand.z)), Is.GreaterThan(0.3f * 0.3f),
+                        $"{seat.name}: who gets up stands inside the seat's own box");
+                }
             }
+            Assert.AreEqual(places, seats.Select(s => s.SitAnchor.name).Distinct().Count(), "names repeated in a prefab lose their scene overrides on a rebuild");
         }
 
         // --- Clip builder ---

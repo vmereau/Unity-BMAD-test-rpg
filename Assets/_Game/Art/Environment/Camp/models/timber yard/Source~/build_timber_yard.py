@@ -33,6 +33,8 @@ norm, export, to_blender, Ground, _garrison_slots = (_GARRISON[n] for n in ("nor
 WOOD, FRAME, SHINGLE, PALE, RUBBLE, IRON, ROPE, TAR, COAL, CLOTH, LOG, TIP, STRAW, CANVAS, LINEN = range(15)
 OWN_SLOTS = (("Ty_Wool", (0.3, 0.28, 0.26, 1.0)), ("Ty_Sawdust", (0.72, 0.58, 0.38, 1.0)), ("Ty_Clay", (0.45, 0.3, 0.22, 1.0)))
 WOOL, SAWDUST, CLAY = range(15, 18)
+_DRESSING = runpy.run_path(os.path.join(_MODELS, "warehouse", "Source~", "interior_dressing.py"), run_name="dressing_lib")
+Room = _DRESSING["Room"]
 
 # --- Build brief (world x, z; y above the piece's origin) -----------------------------------------
 CENTRE = (-39.0, -3.0)                # the layout's timber-yard: the prefab's origin
@@ -77,6 +79,8 @@ DEAD_DOOR = (-0.8, 0.8, 2.2)
 BEAM, BLOCK = (-43.1, -7.9), (-43.6, -6.2)
 SEAT_LOG = (-40.6, -5.0, 90.0)        # the scene's own log seat, along the shop's back wall
 
+SICK_DRAWS = 4071                      # random numbers the first furniture took: the pieces after it keep their shape
+
 # The restricted ground: area, name, piece whose frame it is in, x, x, y, y, z, z.
 TREATMENT, TOOLS = "RA_SickHouseTreatment", "RA_CarpentersToolRoom"
 RESTRICTED = (
@@ -95,12 +99,23 @@ ROCKS = (
 )
 
 NOT_WALKABLE = ("Roof", "Props", "Furniture", "Logs")
-IGNORED = ("Iron", "Rope", "Straw", "Coal", "Cloth", "Under", "Sawdust", "Chips")   # the rest is baked as it is
+IGNORED = ("Iron", "Rope", "Straw", "Coal", "Cloth", "Under", "Sawdust", "Chips", "Marks", "Hang")   # the rest is baked as it is
 
 
-class TimberYard(Garrison):
+SiteDressing, IN = _DRESSING["bind"](first=18, centre=CENTRE, lib=_GARRISON)
+
+
+# Night lights that need no mesh: a flame over a candle dish of the goods, or a kit lantern hung from a beam (piece, list, name, point in
+# the piece's frame). In step with the goods: a candle that moves takes its light along.
+NIGHT_LIGHTS = (
+    ("SickHouse", "lights", "TreatmentCandle", (-2.66, 1.11, 0.08)),
+)
+
+
+class TimberYard(SiteDressing, Garrison):
     def __init__(self, seed=37):
         Stoneworks.__init__(self, seed)
+        self.containers, self.split = [], {}
         self.g = Ground(os.path.join(_HERE, "timber_yard_ground.json"))
         self.rocks = []
 
@@ -688,6 +703,7 @@ class TimberYard(Garrison):
         pale = lambda x, z: PALE if -0.2 < x < 2.9 and -0.95 < z < 2.0 and rng.random() < 0.75 else WOOD if abs(z) < 2.4 else FRAME
         self.boarded("Floor", PARTITION, hx - 0.02, -hz + 0.02, hz - 0.02, 0.0, pale)
         self.boarded("Floor", -hx + 0.02, PARTITION, -hz + 0.02, hz - 0.02, 0.0, lambda x, z: WOOD if rng.random() < 0.7 else FRAME)
+        self.dark_under(-hx + 0.1, hx - 0.1, -0.051, -hz + 0.1, hz - 0.1)
         self.walk("Floor_Walk", (0.0, -0.1, 0.0), (hx * 2.0, 0.2, hz * 2.0))
         front = (-hx + 0.12, PARTITION, WARD_DOOR[1] + 0.21, hx - 0.12)
         back = (-hx + 0.12, PARTITION, 1.5, hx - 0.12)
@@ -749,66 +765,14 @@ class TimberYard(Garrison):
         self.pitched("Roof_Porch", "x", 2.95, 2.745, 0.2, 1, r0, r1, 2.2)
         self.roof("Roof", hx, SICK_PEAK, SICK_TAN, hz + 0.3, 0.35, 10, south=hz + 0.1, pale=((2, 1.2, 2, 1.2), (5, -2.9, 1, 0.9)))
         self.bracket("PorchLantern", 1.5, 2.02, zp, 1.0, 0.0)
-        # the ward: a cold hearth, four cots, washed strips over a pole, one shelf of jars, a stool with the candle
+        # the hearth at the ward's east wall: the brazier the doctor cooks on (CookingStation_SickBrazier) stands in it
         self.fireplace("Hearth", hx - 0.12, 0.0, (-1.0, 0.0), 1.6, 0.62, (0.5, -0.92, -0.2, 6.0))
         self.stone_box(stone, hx + 0.02, hx + 0.8, -0.65, 0.65, foot, T + 0.1, "SNE")
         self.solid("ChimneyFoot", (hx, foot, -0.65), (hx + 0.8, T + 0.1, 0.65))
-        for name, x, z, along_z, pillow in (("Cot_0", -0.14, -1.9, True, -1), ("Cot_1", 1.3, -1.9, True, -1), ("Cot_2", 2.72, -1.9, True, -1), ("Cot_3", 2.85, 2.28, False, 1)):
-            self.cot(name, x, z, along_z, pillow)
-            self.blades(x, 0.0, z + (0.9 if along_z else -0.45), 0.45, 0.3, 10)
-        pole = (2.72, 2.12)
-        frame.log((pole[0], pole[1], -0.95), (pole[0], pole[1] + 0.01, 0.95), 0.022, WOOD, sides=6, rings=3, wobble=0.004)
-        for z in (-0.95, 0.95):
-            frame.beam((pole[0] - 0.05, pole[1] - 0.02, z), (hx - 0.05, pole[1] + 0.02, z), 0.05, 0.06, FRAME)
-        cloth = self.m("Cloth")
-        for i in range(6):                                                # bandages: narrow, uneven, thrown over it
-            z, w_, long_ = -0.76 + i * 0.3 + rng.uniform(-0.04, 0.04), rng.uniform(0.045, 0.085), rng.uniform(0.32, 0.62)
-            x = pole[0]
-            rows = [(x - 0.028, pole[1] - long_), (x - 0.03, pole[1] - long_ * 0.45), (x - 0.02, pole[1] + 0.022), (x + 0.02, pole[1] + 0.024), (x + 0.03, pole[1] - long_ * 0.35), (x + 0.034, pole[1] - long_ * 0.7)]
-            start = len(cloth.uvs)
-            cloth.sheet([[(px, py, z + s * w_ + rng.uniform(-0.008, 0.008)) for s in (-1, 1)] for px, py in rows], LINEN)
-            cloth.uvs[start:] = [[(v, k * 0.2 + u) for k, (u, v) in enumerate(uv)] for uv in cloth.uvs[start:]]
-        y = 1.42
-        furn.box((-0.45, y, -hz + 0.08), (2.05, y + 0.035, -hz + 0.34), 0, WOOD)
-        for x in (-0.3, 0.85, 1.9):
-            furn.beam((x, y - 0.24, -hz + 0.09), (x, y, -hz + 0.3), 0.04, 0.05, FRAME)
-        for x, r_, h, mat in ((-0.15, 0.085, 0.24, CLAY), (0.2, 0.07, 0.19, TAR), (0.46, 0.09, 0.2, CLAY), (1.02, 0.075, 0.27, RUBBLE), (1.36, 0.08, 0.2, CLAY), (1.72, 0.065, 0.16, TAR)):
-            self.jar(furn, x, y + 0.035, -hz + 0.21, r_, h, mat)
-        self.stool("WardStool", 0.75, 0.25)
-        self.candle(0.75, 0.44, 0.25, "WardCandle")
-        self.bucket(props, -0.35, 2.35)
-        # the treatment room: the table with its straps and saw, the cupboard, a bed made and never slept in
-        # lengthways, so that a man walks from the ward's door past it to the back door
-        tx, tz = -2.5, -0.65
-        self.desk("Furniture", "Table", tx, tz, 0.36, 0.86, 0.82)
-        for z in (tz - 0.47, tz + 0.42):                                  # leather straps, hanging loose
-            furn.box((tx - 0.37, 0.82, z - 0.035), (tx + 0.37, 0.828, z + 0.035), 0, TAR)
-            for s in (-1, 1):
-                furn.box((tx + s * 0.375 - 0.006, 0.5 if s > 0 else 0.4, z - 0.035), (tx + s * 0.375 + 0.006, 0.828, z + 0.035), 1, TAR)
-        self.shelving(furn, True, -hz + 0.08, -hz + 0.38, -2.95, -1.05, (0.86, 1.4), 1.5, 0.0, (-2.9, -1.1))
-        iron.box((-2.75, 0.896, -hz + 0.18), (-2.3, 0.9, -hz + 0.27), 0, IRON, mode="iron")                       # his saws are the carpenter's
-        furn.box((-2.3, 0.896, -hz + 0.17), (-2.18, 0.925, -hz + 0.29), 0, FRAME)
-        for i in range(3):
-            iron.box((-2.0 + i * 0.09, 0.896, -hz + 0.16), (-1.98 + i * 0.09, 0.902, -hz + 0.32), 2, IRON, mode="iron")
-        self.mug(furn, -1.45, 0.896, -hz + 0.23, 0.1, 0.06, CLAY)
-        for x, r_, h, mat in ((-2.7, 0.07, 0.2, CLAY), (-2.45, 0.055, 0.15, TAR), (-1.9, 0.08, 0.17, CLAY), (-1.4, 0.06, 0.2, TAR)):
-            self.jar(furn, x, 1.436, -hz + 0.22, r_, h, mat)
-        self.solid("Instruments", (-3.0, 0.0, -hz + 0.05), (-1.0, 1.6, -hz + 0.42), block=0.05)
-        cx, z0, z1 = -hx + 0.12, -0.1, 1.05
-        furn.box((cx, 0.06, z0 + 0.02), (cx + 0.44, 1.85, z1 - 0.02), 1, TAR)
-        for z in (z0, z1 - 0.025):
-            for q0, q1 in furn.rows(cx, cx + 0.46, 0.17):
-                furn.box((q0 + 0.002, 0.06, z), (q1 - 0.002, 1.85, z + 0.025), 1, WOOD)
-        for r0_, r1_ in ((z0 + 0.02, (z0 + z1) * 0.5 - 0.006), ((z0 + z1) * 0.5 + 0.006, z1 - 0.02)):
-            for q0, q1 in furn.rows(r0_, r1_, 0.17):
-                furn.box((cx + 0.46, 0.12, q0 + 0.002), (cx + 0.485, 1.78, q1 - 0.002), 1, WOOD)
-            for yy in (0.35, 1.45):
-                furn.box((cx + 0.485, yy, r0_ + 0.03), (cx + 0.505, yy + 0.09, r1_ - 0.03), 2, FRAME)
-        furn.box((cx - 0.01, 1.85, z0 - 0.04), (cx + 0.53, 1.9, z1 + 0.04), 2, FRAME)
-        iron.box((cx + 0.485, 0.9, (z0 + z1) * 0.5 - 0.05), (cx + 0.51, 1.0, (z0 + z1) * 0.5 + 0.05), 1, IRON, mode="iron")
-        self.solid("Cupboard", (cx, 0.0, z0), (cx + 0.5, 1.9, z1), block=0.05)
-        self.cot("HealerBed", -2.0, 2.35, False, -1)
-        self.stool("RoomStool", -1.4, 1.35)
+        with self.drawing(SICK_DRAWS):
+            self.rng.seed(53)
+            self.ward()
+            self.treatment_room()
         # anchors
         self.anchor("doorWard", WARD_DOOR[0], WARD_DOOR[1], 0.0, DOOR_HEAD, hz - 0.1, hz)
         self.anchor("doorRoom", PARTITION - 0.05, PARTITION + 0.05, 0.0, DOOR_HEAD, ROOM_DOOR[0], ROOM_DOOR[1])
@@ -817,6 +781,8 @@ class TimberYard(Garrison):
         self.anchor("roomTreatment", -hx + 0.12, PARTITION - 0.08, -0.3, T, -hz + 0.12, hz - 0.12)
         self.anchor("porch", -hx, hx, 0.0, plate, hz, ze)
         self.anchor("ward", 1.6, 0.0, 0.9, 180.0)
+        self.split["SickHouse"] = IN.piece(self._p["meshes"], [Room(-hx + 0.05, hx - 0.05, 0.0, 9.0, -line, line, roof=("x", 0.0, SICK_PEAK - 0.02, SICK_TAN))],
+                                           hearths=[(hx - 0.8, hx + 0.1, 0.09, 1.34, -0.47, 0.47)])
         self.end()
 
         self.piece("PorchBench", -45.35, -12.0, 0.0, SICK[2])
@@ -831,6 +797,139 @@ class TimberYard(Garrison):
         y = self.gl(0.0, 0.0) + 0.86
         props.log((0.0, y, 0.0), (0.0, y + 0.012, 0.0), 0.29, TAR, sides=10, rings=2, wobble=0.0)
         self.end()
+
+    def ward(self):
+        """What is built into the ward; its cots, screens and stand are pieces of their own (`ward_pieces`)."""
+        rng = self.rng
+        hx, hz = SICK_HALF
+        frame, furn = self.m("Frame"), self.m("Furniture")
+        # washed strips over a pole before the hearth
+        pole = (2.72, 2.12)
+        frame.log((pole[0], pole[1], -0.95), (pole[0], pole[1] + 0.01, 0.95), 0.022, WOOD, sides=6, rings=3, wobble=0.004)
+        for z in (-0.95, 0.95):
+            frame.beam((pole[0] - 0.05, pole[1] - 0.02, z), (hx - 0.05, pole[1] + 0.02, z), 0.05, 0.06, FRAME)
+        cloth = self.m("Cloth")
+        for i in range(6):                                                # bandages: narrow, uneven, thrown over it
+            z, w_, long_ = -0.76 + i * 0.3 + rng.uniform(-0.04, 0.04), rng.uniform(0.045, 0.085), rng.uniform(0.32, 0.62)
+            x = pole[0]
+            rows = [(x - 0.028, pole[1] - long_), (x - 0.03, pole[1] - long_ * 0.45), (x - 0.02, pole[1] + 0.022), (x + 0.02, pole[1] + 0.024), (x + 0.03, pole[1] - long_ * 0.35), (x + 0.034, pole[1] - long_ * 0.7)]
+            start = len(cloth.uvs)
+            cloth.sheet([[(px, py, z + s * w_ + rng.uniform(-0.008, 0.008)) for s in (-1, 1)] for px, py in rows], LINEN)
+            cloth.uvs[start:] = [[(v, k * 0.2 + u) for k, (u, v) in enumerate(uv)] for uv in cloth.uvs[start:]]
+        # one shelf over the cots' heads, one over the wash stand: jars, bottles, folded linen
+        y = 1.42
+        furn.box((-0.45, y, -hz + 0.08), (2.05, y + 0.035, -hz + 0.34), 0, WOOD)
+        for x in (-0.3, 0.85, 1.9):
+            furn.beam((x, y - 0.24, -hz + 0.09), (x, y, -hz + 0.3), 0.04, 0.05, FRAME)
+        s, z = y + 0.035, -hz + 0.22
+        self.goods((("Jug_02", -0.2, s, z, 20.0, 0.42), ("Meal_Jug", 0.16, s, z, 150.0), ("Glass_Jar_01", 0.42, s, z - 0.02, 0.0), ("Jug_03", 1.0, s, z, 70.0, 0.36), ("Glass_Jar_02", 1.22, s, z, 0.0), ("Jug_02", 1.75, s, z, 200.0, 0.36), ("Meal_Bowl", 1.95, s, z, 0.0)))
+        y, x0 = 1.5, PARTITION + 0.03
+        furn.box((x0, y, 1.35), (x0 + 0.25, y + 0.035, 2.72), 2, WOOD)
+        for z in (1.5, 2.55):
+            furn.beam((x0 + 0.01, y - 0.22, z), (x0 + 0.21, y, z), 0.04, 0.05, FRAME)
+        for k in range(4):                                                # folded linen, never quite square
+            self.linen(x0 + 0.13 + rng.uniform(-0.008, 0.008), y + 0.035 + k * 0.042, 2.45 + rng.uniform(-0.012, 0.012), 0.1, 0.16, 0.04)
+        for k in range(2):
+            self.linen(x0 + 0.13, y + 0.035 + k * 0.042, 2.12, 0.095, 0.12, 0.04)
+        self.goods((("Bottle_03", x0 + 0.12, y + 0.035, 1.45, 0.0), ("Glass_Jar_01", x0 + 0.13, y + 0.035, 1.66, 0.0), ("Meal_Bowl", x0 + 0.13, y + 0.035, 1.86, 0.0)))
+        # herbs drying on the beam over the cots
+        for z in (-2.35, -2.0, -1.62, -1.2):
+            self.herbs(1.5 + rng.uniform(-0.03, 0.03), 2.47, z)
+        self.side_stool("WardStool", 1.95, -0.52)
+        self.candle(1.95, 0.44, -0.52, "WardCandle")
+        self.good("Bucket_01", 3.5, 0.0, -1.12, 30.0)
+        self.good("SM_Sack_02", 3.48, 0.0, -1.78, 84.0)
+        self.solid("HearthSide", (3.2, 0.0, -2.15), (hx - 0.1, 0.35, -0.92), block=0.05)
+        for x, z, n in ((-0.2, -0.75, 7), (1.2, -0.75, 9), (2.7, -0.78, 8), (1.75, 2.0, 7)):
+            self.rushes(x, 0.0, z, 0.45, 0.25, n)
+        # the floor is scrubbed in its middle; mud lies at the door, along the cots' feet and at the walls
+        f = 0.005
+        self.mark(self.MUD, (0.5, hz - 0.12), (0.25, 0.55), 0.95, f)
+        self.mark(self.MUD, (-0.75, -1.2), (1.25, -1.05), 0.75, f + 0.001)
+        self.mark(self.MUD, (3.2, -1.2), (1.1, -1.05), 0.75, f + 0.002)
+        self.mark(self.MUD, (1.0, 1.9), (3.3, 1.75), 0.75, f + 0.001)
+        self.mark(self.LANE, (0.1, 1.0), (-0.75, 0.25), 0.38, f + 0.003, (0.0, 0.5))
+        self.mark(self.LANE, (-0.1, 0.25), (2.8, 0.05), 0.4, f + 0.004, (0.0, 1.2))
+        self.mark(self.MARK_SOOT, (2.95, -0.62), (2.95, 0.62), 0.42, 0.108)
+
+    def linen(self, x, y, z, hx, hz, h):
+        """One folded cloth."""
+        self.m("Cloth").framed((x, y + h * 0.5, z), (1, 0, 0), (0, 1, 0), (0, 0, 1), (hx, h * 0.5, hz), 0, LINEN, mode="stone", jitter=0.07)
+
+    def treatment_room(self):
+        """The table with its straps, the instruments, the medicine cupboard. The bed, the stool and the chest are pieces."""
+        hx, hz = SICK_HALF
+        furn, iron = self.m("Furniture"), self.m("Iron")
+        # lengthways, so that a man walks from the ward's door past it to the back door
+        tx, tz, top = -2.4, -0.62, 0.82
+        first = len(furn.mats)
+        self.desk("Furniture", "Table", tx, tz, 0.36, 0.86, top)
+        furn.mats[first:] = [self.TOP if m == WOOD else m for m in furn.mats[first:]]
+        for z in (tz - 0.55, tz + 0.12):                                  # leather straps, hanging loose
+            furn.box((tx - 0.37, top, z - 0.03), (tx + 0.37, top + 0.007, z + 0.03), 0, TAR)
+            for s in (-1, 1):
+                furn.box((tx + s * 0.375 - 0.006, 0.5 if s > 0 else 0.4, z - 0.03), (tx + s * 0.375 + 0.006, top + 0.007, z + 0.03), 1, TAR)
+        self.goods((("Book_06", tx + 0.02, top, tz + 0.6, 180.0, 0.7), ("Inkpot_01", tx + 0.26, top, tz + 0.48, 20.0), ("Candle_Dish", tx - 0.26, top, tz + 0.7, 40.0), ("Meal_Bowl", tx + 0.2, top, tz - 0.72, 0.0)))
+        self.linen(tx - 0.16, top, tz - 0.72, 0.13, 0.1, 0.035)
+        # instruments and jars along the back wall
+        levels = (0.44, 0.92, 1.4)
+        self.shelving(furn, True, -hz + 0.08, -hz + 0.38, -2.95, -1.05, levels, 1.62, 0.0, (-2.9, -1.1))
+        z, a, b, c = -hz + 0.23, levels[0] + 0.035, levels[1] + 0.035, levels[2] + 0.035
+        iron.box((-2.8, b, z - 0.05), (-2.35, b + 0.004, z + 0.04), 0, IRON, mode="iron")                         # his saws are the carpenter's
+        furn.box((-2.35, b, z - 0.06), (-2.23, b + 0.028, z + 0.06), 0, FRAME)
+        for i in range(3):
+            iron.box((-2.08 + i * 0.08, b, z - 0.08), (-2.06 + i * 0.08, b + 0.006, z + 0.08), 2, IRON, mode="iron")
+        self.goods((("Mortar_01", -1.62, b, z, 30.0), ("Meal_Bowl", -1.36, b, z, 0.0), ("Bottle_03", -1.2, b, z - 0.02, 0.0),
+                    ("Glass_Jar_01", -2.72, c, z, 0.0), ("Glass_Jar_02", -2.5, c, z + 0.02, 0.0), ("Glass_Jar_01", -2.3, c, z - 0.02, 0.0), ("Bottle_01", -2.02, c, z, 0.0), ("Bottle_03", -1.88, c, z + 0.03, 0.0), ("Bottle_01", -1.76, c, z - 0.04, 0.0),
+                    ("Jug_03", -1.36, c, z, 0.0, 0.34), ("Jug_02", -2.6, a, z, 0.0, 0.5), ("SM_WickedBasket_01a", -2.1, a, z, 90.0), ("Jug_01", -1.42, a, z, 0.0, 0.42), ("Bucket_01", -1.75, 0.0, -hz + 0.62, 0.0, 0.62)))
+        for k in range(3):
+            self.linen(-2.1, a + 0.05 + k * 0.035, z, 0.1, 0.13, 0.034)
+        self.solid("Instruments", (-3.0, 0.0, -hz + 0.05), (-1.0, 1.65, -hz + 0.42), block=0.05)
+        cx, z0, z1 = -hx + 0.12, -0.1, 1.05
+        furn.box((cx, 0.06, z0 + 0.02), (cx + 0.44, 1.85, z1 - 0.02), 1, TAR)
+        for z in (z0, z1 - 0.025):
+            for q0, q1 in furn.rows(cx, cx + 0.46, 0.17):
+                furn.box((q0 + 0.002, 0.06, z), (q1 - 0.002, 1.85, z + 0.025), 1, WOOD)
+        for r0_, r1_ in ((z0 + 0.02, (z0 + z1) * 0.5 - 0.006), ((z0 + z1) * 0.5 + 0.006, z1 - 0.02)):
+            for q0, q1 in furn.rows(r0_, r1_, 0.17):
+                furn.box((cx + 0.46, 0.12, q0 + 0.002), (cx + 0.485, 1.78, q1 - 0.002), 1, WOOD)
+            for yy in (0.35, 1.45):
+                furn.box((cx + 0.485, yy, r0_ + 0.03), (cx + 0.505, yy + 0.09, r1_ - 0.03), 2, FRAME)
+        furn.box((cx - 0.01, 1.85, z0 - 0.04), (cx + 0.53, 1.9, z1 + 0.04), 2, FRAME)
+        iron.box((cx + 0.485, 0.9, (z0 + z1) * 0.5 - 0.05), (cx + 0.51, 1.0, (z0 + z1) * 0.5 + 0.05), 1, IRON, mode="iron")
+        self.solid("Cupboard", (cx, 0.0, z0), (cx + 0.5, 1.9, z1), block=0.05)
+        self.good("SM_WickedBasket_01a", cx + 0.24, 1.9, 0.75, 85.0)
+        self.good("Jug_01", cx + 0.22, 1.9, 0.2, 0.0, 0.4)
+        for z in (-2.2, -1.75, -0.95):
+            self.herbs(-2.4, 2.47, z)
+        self.good("PegRail", PARTITION - 0.03, 1.72, 1.6, 270.0)
+        self.good("Cloak_Hung", PARTITION - 0.03, 1.72, 1.35, 270.0)
+        f = 0.005
+        self.mark(self.LANE, (-0.9, 0.25), (-1.5, 0.1), 0.38, f, (0.0, 0.3))
+        self.mark(self.LANE, (-1.5, 0.35), (-1.55, -1.85), 0.36, f + 0.001, (0.0, 0.9))
+        self.mark(self.LANE, (-1.6, -1.9), (-3.85, -1.85), 0.36, f + 0.002, (0.0, 0.9))
+        self.mark(self.MUD, (-hx + 0.1, -1.85), (-2.6, -1.8), 0.6, f + 0.003)
+
+    def ward_pieces(self):
+        """The sick house's furniture, each a piece of its own: prefabs of the interior kit."""
+        (sx, sz, y), put = SICK, self.set_piece
+        for k, x in enumerate((-0.2, 1.2, 2.62)):                          # heads to the back wall, their feet to the room
+            put("Cot_%d" % k, sx + x, sz - 1.78, y, (("Bed_SickCot", 0.0, 0.0, 0.0, 90.0),))
+        put("Cot_3", sx + 2.77, sz + 2.36, y, (("Bed_SickCot", 0.0, 0.0, 0.0, 0.0),))
+        for k, x in enumerate((0.5, 1.95)):
+            put("Screen_%d" % k, sx + x, sz - 1.7, y, (("Screen_Sick", 0.0, 0.0, 0.0, 90.0),))
+        put("HearthBrazier", sx + 3.44, sz, y + 0.1, (("CookingStation_SickBrazier", 0.0, 0.0, 0.0, 270.0),))
+        put("WardWashStand", sx - 0.53, sz + 2.15, y, (("WashStand", 0.0, 0.0, 0.0, 90.0),))
+        put("BedsideStool", sx + 2.4, sz + 1.64, y, (("Seat_KitStool", 0.0, 0.0, 0.0, 10.0),))
+        self.piece("WashTub", sx + 3.42, sz + 1.42, base=y)
+        self.tub(0.0, 0.0)
+        self.end()
+        put("DoctorsBed", sx - 2.0, sz + 2.24, y, (("Bed_Good", 0.0, 0.0, 0.0, 180.0),))
+        put("DoctorsStool", sx - 2.4, sz + 0.54, y, (("Seat_KitStool", 0.0, 0.0, 0.0, 180.0),))
+        self.container("DoctorsChest", "Container_Footlocker", "roomTreatment", sx - 3.62, sz + 1.6, y, 90.0,
+                       (("Item_HealingPlant", 2), ("Item_Health_Potion", 1), ("Item_TallowCandle", 2)), "Beginner", "Doctor")
+        self.container("WardBox", "Container_WorkerBox_A", "roomWard", sx + 1.52, sz + 2.3, y, 270.0,
+                       (("Item_WhittledFigure", 1), ("Item_BoneComb", 1), ("Item_WoodenSpoon", 1)))
 
     def bucket(self, m, x, z, y=0.0):
         """A stave bucket with a rope handle."""
@@ -1010,6 +1109,7 @@ class TimberYard(Garrison):
         self.sick_house()
         self.dead_house()
         self.yard()
+        self.ward_pieces()
 
     def restricted(self):
         out = []
@@ -1030,7 +1130,7 @@ def slots():
             bsdf.inputs["Roughness"].default_value = 0.9
             bsdf.inputs["Base Color"].default_value = tint
         out.append(m)
-    return out
+    return out + SiteDressing.materials(bpy)
 
 
 def main(out=None):
@@ -1065,9 +1165,11 @@ def main(out=None):
     mats = slots()
     objects = [mesh.to_object(part, mats, col) for part, mesh in meshes.items()]
     triangles = {part: mesh.triangles() for part, mesh in meshes.items()}
+    for piece, points, name, at in NIGHT_LIGHTS:
+        site.pieces[piece][points].append({"name": name, "position": list(at), **({"out": [0.0, 0.0, 0.0]} if points == "lanterns" else {})})
     per_piece = {p["name"]: sum(triangles[m["object"]] for m in p["meshes"]) for p in site.pieces.values()}
     parts = {"version": 1, "centre": list(CENTRE), "triangles": triangles, "total": sum(triangles.values()),
-             "pieces": list(site.pieces.values()), "anchors": site.anchors, "restricted": site.restricted()}
+             "pieces": list(site.pieces.values()), "anchors": site.anchors, "restricted": site.restricted(), "containers": site.containers}
     # written out in full first, so nothing can fail between the FBX and its parts file: the two must never be a version apart
     text = json.dumps(parts, indent=1)
     export(objects, os.path.join(out, name + ".fbx"))
@@ -1076,11 +1178,12 @@ def main(out=None):
     for o in objects:
         o.name = name + "_" + o.name
     bpy.data.libraries.write(os.path.join(source, name + ".blend"), set(objects) | set(mats), fake_user=True)
-    return {"pieces": per_piece, "parts": triangles, "total": parts["total"]}
+    return {"pieces": per_piece, "parts": triangles, "total": parts["total"], "split": site.split}
 
 
 if __name__ == "__main__":
     folder = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else None
     result = main(folder)
     print("timber yard:", json.dumps(result["pieces"]), "total", result["total"])
+    print("inside (faces inside, in all, triangles the cuts added):", json.dumps(result["split"]))
     print("largest parts:", sorted(result["parts"].items(), key=lambda p: -p[1])[:24])

@@ -161,18 +161,41 @@ namespace Tests.EditMode
         public void NightLights_AreClockDriven_AndDarkByDefault()
         {
             ClockNightLight[] lights = _instance.GetComponentsInChildren<ClockNightLight>(true);
-            Assert.AreEqual(2, lights.Length, "the hatch lantern and the porch fire");
+            Assert.AreEqual(3, lights.Length, "the hatch lantern, the porch fire and the mess shelter's lantern");
             Assert.AreEqual(1, _instance.GetComponentsInChildren<ClockHearth>(true).Length, "the hearth the cook works at by day");
             foreach (Light light in _instance.GetComponentsInChildren<Light>(true)) Assert.IsFalse(light.enabled, light.transform.parent.name);
         }
 
         [Test]
-        public void MessTables_AreSixSolidSets()
+        public void MessTables_AreSixTables_WithThreeRealPlacesOnEachSide()
         {
             Transform tables = _instance.transform.Find("Tables");
             Assert.IsNotNull(tables);
             Assert.AreEqual(6, tables.childCount);
-            foreach (Transform table in tables) Assert.AreEqual(3, table.GetComponents<BoxCollider>().Length, table.name);
+            var looks = new HashSet<Mesh>();
+            foreach (Transform table in tables)
+            {
+                Seat[] seats = table.GetComponentsInChildren<Seat>();
+                Assert.AreEqual(6, seats.Length, table.name);
+                int near = 0;
+                foreach (Seat seat in seats)
+                {
+                    Assert.IsTrue(seat.IsUsable, $"{table.name}/{seat.name}");
+                    Vector3 sitter = table.InverseTransformPoint(seat.SitAnchor.position);
+                    if (sitter.z < 0f) near++;
+                    Vector3 ahead = table.InverseTransformDirection(seat.SitAnchor.forward);
+                    Assert.That(ahead.z * -Mathf.Sign(sitter.z), Is.GreaterThan(0.99f), $"{table.name}/{seat.name} doesn't face its table");
+                    Assert.AreEqual(0.68f, Mathf.Abs(sitter.z), 0.01f, "the eating clips reach a bowl this far from the seat");
+                    // He gets up behind the bench: room for his body there.
+                    Vector3 stand = seat.Approach.position;
+                    Assert.IsEmpty(Blockers(new Vector3(stand.x, stand.y + 1f, stand.z), new Vector3(0.25f, 0.85f, 0.25f)), $"{table.name}/{seat.name}");
+                }
+                Assert.AreEqual(3, near, table.name);
+                Assert.IsTrue(Physics.Raycast(table.position + Vector3.up * 2f, Vector3.down, out RaycastHit top, 2f, 1, QueryTriggerInteraction.Ignore), table.name);
+                Assert.AreEqual(0.76f, top.point.y - table.position.y, 0.02f, $"{table.name}: its top");
+                looks.Add(table.GetChild(0).GetComponentInChildren<MeshFilter>().sharedMesh);
+            }
+            Assert.AreEqual(2, looks.Count, "the two looks of the kit's trestle table take turns");
         }
 
         private float[] Floats(string anchor)

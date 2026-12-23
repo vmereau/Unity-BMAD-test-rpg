@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Game.AI
 {
-    // Routine activities (spec-npc-activities-seats): Work / Sit / Talk ride on Idle at the routine spot — no brain state of
+    // Routine activities (spec-npc-activities-seats): Work / Sit / Talk / Eat ride on Idle at the routine spot — no brain state of
     // their own, so every flow that leaves Idle (fight, witness, theft, crowd, arena, knockout, death) ends them by itself.
     // The look (clip, tool, talk gestures) is NpcActivityPerformer's; the brain decides when the NPC is settled and owns the
     // seat pose (agent updates off, root on the seat's anchor, like a bed).
@@ -14,26 +14,30 @@ namespace Game.AI
         private NpcActivity _routineActivity;
         private NpcWorkKind _routineWorkKind;
         private Seat _routineSeat;
+        private IReadOnlyList<Seat> _routineOtherSeats;
         private Seat _seatedIn;
         private bool _warnedSeatTaken;
         private int _routineArrivedFrame = -1; // HandleRoutineArrival reached its end (stopped, facing handled) this frame
         private NpcActivityPerformer _activityPerformer;
 
-        /// <summary>Sitting on a seat (routine Sit block).</summary>
+        /// <summary>Sitting on a seat (routine Sit / Eat block).</summary>
         public bool IsSeated => _seatedIn != null;
 
         /// <summary>
         /// Routine target with an activity (NpcRoutine): <paramref name="activity"/> Work loops the clip of
-        /// <paramref name="workKind"/> at <paramref name="spot"/>, Sit sits on <paramref name="seat"/> (spot = its approach),
-        /// Talk talks silently with NPCs at nearby Talk spots. Every other caller (crowds, arena, story) uses the overloads
+        /// <paramref name="workKind"/> at <paramref name="spot"/>, Sit sits on <paramref name="seat"/> (spot = its approach) or on
+        /// a free one of <paramref name="otherSeats"/> when it is taken, Eat has a meal there, Talk talks silently with NPCs at nearby Talk spots. Every other caller (crowds, arena, story) uses the overloads
         /// without one, which end the activity.
         /// </summary>
         public void SetRoutineTarget(Transform spot, IReadOnlyList<Transform> route, bool snap, Bed bed,
-            NpcActivity activity, NpcWorkKind workKind, Seat seat)
+            NpcActivity activity, NpcWorkKind workKind, Seat seat, IReadOnlyList<Seat> otherSeats = null)
         {
             _routineActivity = activity;
             _routineWorkKind = workKind;
-            Seat newSeat = activity == NpcActivity.Sit && seat != null && seat.IsUsable ? seat : null;
+            Seat newSeat = NpcActivityRules.UsesSeat(activity) && seat != null && seat.IsUsable ? seat : null;
+            _routineOtherSeats = newSeat != null ? otherSeats : null;
+            newSeat = NpcActivityRules.ChooseSeat(newSeat, _routineOtherSeats, gameObject);
+            if (newSeat != null) spot = newSeat.Approach;
             if (newSeat != _routineSeat) _warnedSeatTaken = false;
             _routineSeat = newSeat;
             if (activity != NpcActivity.Stand && activity != NpcActivity.Patrol && activity != NpcActivity.Sleep)
@@ -55,6 +59,16 @@ namespace Game.AI
         {
             if (_seatedIn != null) return true;
             if (_routineSeat == null) return false;
+            Seat free = NpcActivityRules.ChooseSeat(_routineSeat, _routineOtherSeats, gameObject);
+            if (free != _routineSeat)
+            {
+                // Taken while he walked up: on to the next place of the table.
+                GameLog.Info(TAG, $"{gameObject.name}: seat {_routineSeat.name} is taken — goes to {free.name}");
+                _routineSeat = free;
+                _routineSpot = free.Approach;
+                ApplyRoutineTarget();
+                return true;
+            }
             return SitDown(_routineSeat);
         }
 
@@ -121,13 +135,14 @@ namespace Game.AI
                          && (_stance == null || !_stance.IsIncapacitated);
             bool onRoutine = alive && isActiveAndEnabled && _state == EntityState.Idle && _hasRoutine
                              && _pickpocketGlareTarget == null;
-            if (_seatedIn != null && (!onRoutine || _seatedIn != _routineSeat || _routineActivity != NpcActivity.Sit))
+            if (_seatedIn != null && (!onRoutine || _seatedIn != _routineSeat || !NpcActivityRules.UsesSeat(_routineActivity)))
                 ExitSeatPose(_entityHealth == null || !_entityHealth.IsDead);
             if (_activityPerformer == null) return;
 
             bool arrived = onRoutine && _routineWalk && !_conversing && _routineArrivedFrame == Time.frameCount;
             NpcActivityMode mode = NpcActivityMode.None;
-            if (_seatedIn != null) mode = NpcActivityMode.Sit; // seated: talking to the player keeps it seated
+            // Seated: talking to the player keeps it seated, the spoon down.
+            if (_seatedIn != null) mode = _routineActivity == NpcActivity.Eat && !_conversing ? NpcActivityMode.Eat : NpcActivityMode.Sit;
             else if (arrived && _routineActivity == NpcActivity.Talk) mode = NpcActivityMode.Talk;
             else if (arrived && _routineActivity == NpcActivity.Work)
             {

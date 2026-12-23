@@ -270,7 +270,7 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_OffByDefault_EachWithTheRange()
         {
-            foreach (string name in new[] { "HearthEmbers", "PassageLantern", "PorchLantern", "EdricCandle", "StoreCandle" })
+            foreach (string name in new[] { "HearthEmbers", "PassageLantern", "PorchLantern", "EdricCandle", "StoreCandle", "ShopCandle" })
             {
                 Transform holder = Piece(RANGE).Find(name);
                 Assert.IsNotNull(holder, name);
@@ -281,7 +281,7 @@ namespace Tests.EditMode
                 Assert.IsNotNull(light, name);
                 Assert.IsFalse(light.enabled, name + ": the clock switches it on");
             }
-            Assert.AreEqual(5, _instance.GetComponentsInChildren<Light>(true).Length, "no other light (a kit prop's, always on)");
+            Assert.AreEqual(6, _instance.GetComponentsInChildren<Light>(true).Length, "no other light (a kit prop's, always on)");
         }
 
         [Test]
@@ -320,6 +320,8 @@ namespace Tests.EditMode
                 Assert.AreEqual(0f, Mathf.DeltaAngle((float)token["yaw"], piece.localEulerAngles.y), 0.01f, name + " yaw");
                 var seen = new HashSet<string>();
                 foreach (Transform child in piece) Assert.IsTrue(seen.Add(child.name), $"{name} has two children called '{child.name}'");
+                // A set table, a bed or a stool is a piece of goods alone: an empty holder here, furnished in the scene by SiteInteriors.
+                if (!token["meshes"].HasValues) Assert.IsTrue(token["goods"].HasValues, name + " has neither meshes nor goods");
                 foreach (JToken meshToken in token["meshes"])
                 {
                     string part = (string)meshToken["part"];

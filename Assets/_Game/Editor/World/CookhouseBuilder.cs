@@ -83,6 +83,20 @@ namespace Game.Editor.World
             new Vector4(-12.5f, -5f, 9.9f, 15.2f),   // mess shelter
         };
 
+        // The mess: benches beside a table, and what stands on it (kit, x along, z across, yaw). The places are at x -0.72, 0
+        // and 0.72 on both sides, an eater's dishes 0.26 m either side of his: only the gaps between them are free.
+        private const string MESS_BENCH = "Seat_TableBench";
+        private const float BENCH_FROM_TABLE = 0.68f, TABLE_TOP = 0.762f;
+        private static readonly (string kit, float x, float z, float yaw)[][] TableGoods =
+        {
+            new[] { ("Meal_Jug", 0.36f, 0.02f, 200f), ("Candle_Dish", -0.37f, 0.03f, 20f), ("Meal_Plate", -1.0f, -0.05f, 0f), ("Meal_BreadChunk", -0.99f, -0.04f, 70f) },
+            new[] { ("Meal_Jug", -0.35f, -0.03f, 40f), ("Meal_Mug", 1.02f, 0.12f, 130f) },
+            new[] { ("Candle_Dish", 0.36f, 0f, 90f), ("Meal_Bowl", 1.01f, -0.16f, 0f), ("Meal_Spoon", 0.99f, -0.03f, 65f) },
+            new[] { ("Meal_Plate", 0.37f, 0.02f, 0f), ("Meal_Jug", -1.0f, 0.08f, 310f) },
+            new[] { ("Meal_Mug", -0.36f, 0.05f, 250f), ("Meal_Bowl", -1.0f, 0.1f, 0f) },
+            new[] { ("Meal_Jug", 0.35f, -0.04f, 110f), ("Candle_Dish", -0.36f, 0f, 0f), ("Meal_Mug", 1.0f, -0.1f, 20f) },
+        };
+
         // Night lights, tuned against the warehouse's door lanterns.
         private static readonly Color LanternColor = new Color(1f, 0.7f, 0.42f);
         private static readonly Color LanternGlow = new Color(2.4f, 1.2f, 0.45f, 1f);
@@ -147,6 +161,7 @@ namespace Game.Editor.World
             var root = new GameObject(Path.GetFileNameWithoutExtension(PREFAB_PATH));
             try
             {
+                WorkerHutKitBuilder.ResetKit();
                 if (!BuildModel(root.transform, model, parts)) return null;
                 BuildBoxes(root.transform, parts);
                 foreach (JToken point in parts["lanterns"]) BuildLantern(root.transform, (JObject)point, lantern, dayNight, glow);
@@ -239,17 +254,43 @@ namespace Game.Editor.World
             int index = 0;
             foreach (JToken token in parts["tables"])
             {
-                Transform table = Object.Instantiate(set.gameObject, tables).transform;
-                table.name = $"Table_{index++}";
+                Transform table = new GameObject($"Table_{index}").transform;
+                table.SetParent(tables, false);
                 table.localPosition = Vector(token["position"]);
                 table.localRotation = Quaternion.Euler(0f, (float)token["yaw"], 0f);
                 NotWalkable(table.gameObject);
-                AddBox(table, new Vector3(0f, 0.38f, 0f), new Vector3(2.2f, 0.76f, 0.76f));
-                AddBox(table, new Vector3(0f, 0.22f, 0.68f), new Vector3(2.16f, 0.44f, 0.26f));
-                AddBox(table, new Vector3(0f, 0.22f, -0.68f), new Vector3(2.16f, 0.44f, 0.26f));
+                SetTable(table, index++);
             }
             Object.DestroyImmediate(set.gameObject);
-            return true;
+            if (WorkerHutKitBuilder.MissingCount == 0) return true;
+            GameLog.Error(TAG, $"The mess furniture is missing (Tools/World/Build Interior Kit, then Build Seat And Tool Prefabs); {PREFAB_PATH} left as it was.");
+            return false;
+        }
+
+        /// <summary>
+        /// A mess table: the interior kit's trestle table (two looks in turn), a bench of three real seats on each side, and
+        /// what the last men left, down the middle and between the places: the eaters bring their own bowls.
+        /// </summary>
+        private static void SetTable(Transform table, int index)
+        {
+            WorkerHutKitBuilder.Name(WorkerHutKitBuilder.Piece(index % 4 == 0 || index % 4 == 3 ? "Table_Trestle_A" : "Table_Trestle_B", table, Vector3.zero), $"Trestle_{index}");
+            for (int side = 0; side < 2; side++)
+            {
+                Transform bench = WorkerHutKitBuilder.Piece(MESS_BENCH, table, new Vector3(0f, 0f, side == 0 ? -BENCH_FROM_TABLE : BENCH_FROM_TABLE));
+                bench.localRotation = Quaternion.Euler(0f, side * 180f, 0f);
+                WorkerHutKitBuilder.Name(bench, $"Bench_{index}{(side == 0 ? 'S' : 'N')}");
+            }
+            Transform left = Group(table, $"Left_{index}");
+            left.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
+            int n = 0;
+            foreach ((string kit, float x, float z, float yaw) in TableGoods[index % TableGoods.Length])
+            {
+                Transform thing = WorkerHutKitBuilder.Piece(kit, left, new Vector3(x, TABLE_TOP, z));
+                thing.localRotation = Quaternion.Euler(0f, yaw, 0f);
+                WorkerHutKitBuilder.Name(thing, $"{kit}_{index}_{n++}");
+                foreach (MeshRenderer part in thing.GetComponentsInChildren<MeshRenderer>())
+                    if (part.name is "Meal_Bowl_Stew" or "Meal_Mug_Beer") part.gameObject.SetActive(false); // eaten, drunk
+            }
         }
 
         private static void NotWalkable(GameObject target)
@@ -257,13 +298,6 @@ namespace Game.Editor.World
             var modifier = target.AddComponent<NavMeshModifier>();
             modifier.overrideArea = true;
             modifier.area = NOT_WALKABLE;
-        }
-
-        private static void AddBox(Transform holder, Vector3 centre, Vector3 size)
-        {
-            var box = holder.gameObject.AddComponent<BoxCollider>();
-            box.center = centre;
-            box.size = size;
         }
 
         /// <summary>Walk surfaces (scaled boxes directly under the root) and solid colliders by group, from the parts file.</summary>
@@ -723,21 +757,6 @@ namespace Game.Editor.World
             Prop(wood, "SM_firewoodB_a3", new Vector3(block[0] - 0.45f, ground, block[2] + 0.3f), 40f);
             Prop(wood, "SM_firewoodB_a5", new Vector3(block[0] + 0.4f, ground, block[2] + 0.35f), 110f);
 
-            Transform mess = Group(root, "Mess");
-            Transform tables = root.parent.Find(INSTANCE + "/" + TABLES);
-            if (tables == null)
-            {
-                GameLog.Warn(TAG, $"No {INSTANCE}/{TABLES}: the mess tables get no bowls.");
-                return;
-            }
-            for (int i = 0; i < tables.childCount; i++)
-            {
-                // In the table's own frame, so a turned table keeps its bowls: one toward an end, a second on every third.
-                Transform messTable = tables.GetChild(i);
-                float side = i % 2 == 0 ? -1f : 1f;
-                Prop(mess, "SM_Bowl_01", root.InverseTransformPoint(messTable.TransformPoint(new Vector3(side * 0.45f, 0.76f, 0.1f))), i * 60f);
-                if (i % 3 == 0) Prop(mess, "SM_Bowl_01", root.InverseTransformPoint(messTable.TransformPoint(new Vector3(-side * 0.5f, 0.76f, -0.12f))), 0f);
-            }
         }
 
         private static Transform Group(Transform parent, string name)

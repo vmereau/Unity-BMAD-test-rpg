@@ -132,7 +132,8 @@ Symmetric on both sides: bridge + driver.
   `PlayerStateManager.IsSeated`. Activity states are `FullBody`, so the UpperBody weight falls to 0 and the hand layers
   relax. **`CutTurn()` also drops the activity blend** (`DropActivityBlend`): the same AnyState-vs-code-CrossFade rule as
   the turn clips. A held tool asks for its grip each frame with `HandPoseDriver.RequestHeldToolGrip(pose)` (right hand,
-  lapses after one frame, ignored with a weapon in hand or Base down).
+  lapses after one frame, ignored with a weapon in hand or Base down); a clip that moves the fingers
+  itself (eating) asks `HandPoseDriver.RequestClipFingers()` each frame: both finger layers fade out.
 - **Climbing (spec-climbable-ladders-arrival-towers).** `PlayClimb(LadderPose)` every frame of a climb (which of the two clips, both clip times: `LadderRules`), then `StopClimb`:
   `cut` true when a reaction's trigger follows, the same AnyState-vs-code-CrossFade rule as `CutTurn`. Monsters: base no-op.
   States: `Controllers/CLAUDE.md` → Climb states. Measuring a pose in Play: an Animator no camera sees keeps its last pose, point

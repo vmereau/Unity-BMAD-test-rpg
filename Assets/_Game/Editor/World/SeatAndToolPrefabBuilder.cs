@@ -7,6 +7,7 @@ using Game.Animations;
 using Game.Core;
 using Game.NPC;
 using Game.World;
+using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -14,7 +15,8 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// Builds the routine activity props (spec-npc-activities-seats): the seat prefabs (<see cref="SEAT_FOLDER"/>: a bench and
-    /// a log with two places, a stool with one — kit models, one <see cref="Seat"/> per place), the placeholder tools held
+    /// a log with two places, a stool with one, and the interior kit's bench, chair, stool and settle; one <see cref="Seat"/>
+    /// per place), the placeholder tools held
     /// while working (<see cref="TOOL_FOLDER"/>: the kit axe, a script-built pickaxe), the <c>OnSeatRequested</c> event and
     /// the <see cref="NpcActivityCatalogSO"/> asset (filled once, when it has no work entry). Idempotent: every prefab is
     /// rebuilt in place (GUIDs kept).
@@ -36,10 +38,23 @@ namespace Game.Editor.World
         private const string WOOD_MATERIAL = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_PoleWood.mat";
         private const string IRON_MATERIAL = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_Iron.mat";
 
-        /// <summary>Root height of the sit clips over their seat surface (hip joint 0.57 m over the feet, ~0.1 m over the seat).</summary>
-        public const float SIT_CLIP_SEAT_HEIGHT = 0.47f;
+        /// <summary>
+        /// Height over the root of the seat the sit clips are made for. Measured in Play on the player and three workers
+        /// (2026-12-23): the clothed underside is 0.333 m over the root, 3 cm more is what a seat presses in.
+        /// </summary>
+        public const float SIT_CLIP_SEAT_HEIGHT = 0.36f;
+        /// <summary>
+        /// Seat surface of every prefab here: the clips' legs only reach the floor from about 0.36 m, so a higher model is
+        /// lowered to this (the log sinks into the ground, the others get shorter).
+        /// </summary>
+        public const float SEAT_TOP = 0.385f;
         /// <summary>Approach point, metres in front of the seat surface's centre (clear of the seat for the NavMesh agent).</summary>
         public const float APPROACH_DISTANCE = 0.65f;
+        /// <summary>Approach behind a table bench: the middle of the 0.88 m aisle between two rows of tables set 2.5 m apart.</summary>
+        public const float BEHIND_DISTANCE = 0.57f;
+        /// <summary>Approach beside a chair or a stool.</summary>
+        public const float BESIDE_DISTANCE = 0.62f;
+        private const float BENCH_END = 1.5f; // past the end of the 2.16 m table bench
         private static readonly Vector4 IronUv = new Vector4(0.04f, 0.17f, 0.42f, 0.055f); // T_Iron's plain patch
 
         [MenuItem("Tools/World/Build Seat And Tool Prefabs")]
@@ -59,12 +74,19 @@ namespace Game.Editor.World
             {
                 // Bench and log: long axis local Z, sitters face +X.
                 BuildSeat("Seat_Bench", BENCH_MODEL, seatEvent, Vector3.right, new[] { -0.5f, 0.5f }, Vector3.forward),
-                BuildSeat("Seat_Log", LOG_MODEL, seatEvent, Vector3.right, new[] { -0.4f, 0.4f }, Vector3.forward),
+                BuildSeat("Seat_Log", LOG_MODEL, seatEvent, Vector3.right, new[] { -0.4f, 0.4f }, Vector3.forward, sunk: true),
                 BuildSeat("Seat_Stool", STOOL_MODEL, seatEvent, Vector3.forward, new[] { 0f }, Vector3.right),
+                // The interior kit's: sitters face +Z, places and solid boxes from InteriorKit.json.
+                BuildKitSeat("Seat_TableBench", "Bench_Table", "Bench", seatEvent, SeatSide.Behind),
+                BuildKitSeat("Seat_TableBench_Wall", "Bench_Table", "Bench", seatEvent, SeatSide.Ends),
+                BuildKitSeat("Seat_Chair", "Chair", "Chair", seatEvent, SeatSide.Right),
+                BuildKitSeat("Seat_KitStool", "Stool", "Stool", seatEvent, SeatSide.Behind),
+                BuildKitSeat("Seat_Settle", "Settle", "Settle", seatEvent, SeatSide.Front),
             };
             GameObject axe = BuildAxe();
             GameObject pickaxe = BuildPickaxe();
             BuildCatalog(axe, pickaxe);
+            BuildMeals();
             AssetDatabase.SaveAssets();
             return string.Join("; ", report) + $"; tools {axe.name}, {pickaxe.name}; catalog {CATALOG_PATH}";
         }
@@ -72,7 +94,7 @@ namespace Game.Editor.World
         // --- Seats ---
 
         private static string BuildSeat(string name, string modelPath, GameEventSO_SeatRequest seatEvent, Vector3 facing,
-            float[] places, Vector3 along)
+            float[] places, Vector3 along, bool sunk = false)
         {
             var model = Load<GameObject>(modelPath);
             var root = new GameObject(name);
@@ -83,56 +105,116 @@ namespace Game.Editor.World
                 Renderer[] renderers = instance.GetComponentsInChildren<Renderer>();
                 Bounds bounds = renderers[0].bounds;
                 foreach (Renderer r in renderers) bounds.Encapsulate(r.bounds);
+                if (sunk) instance.transform.localPosition += Vector3.down * (bounds.max.y - SEAT_TOP);
+                else instance.transform.localScale = Vector3.Scale(instance.transform.localScale, new Vector3(1f, SEAT_TOP / bounds.max.y, 1f));
                 MeshRenderer[] outline = instance.GetComponentsInChildren<MeshRenderer>()
                     .Where(r => r.GetComponentInParent<LODGroup>() == null || r.name.EndsWith("LOD0") || !r.name.Contains("_LOD"))
                     .ToArray();
-                int layer = LayerMask.NameToLayer("Interactable");
-                if (layer < 0) throw new InvalidOperationException("no Interactable layer");
-
-                float top = bounds.max.y;
+                const float top = SEAT_TOP;
                 for (int i = 0; i < places.Length; i++)
                 {
-                    string slotName = places.Length == 1 ? "Seat" : (i == 0 ? "Seat_A" : "Seat_B");
-                    var slot = new GameObject(slotName) { layer = layer };
-                    slot.transform.SetParent(root.transform, false);
                     Vector3 centre = new Vector3(bounds.center.x, 0f, bounds.center.z) + along * places[i];
-                    slot.transform.SetLocalPositionAndRotation(centre, Quaternion.LookRotation(facing));
-
-                    // Names unique in the prefab: a repeated name gets new file ids on every rebuild (scene overrides lost).
-                    string suffix = places.Length == 1 ? "" : (i == 0 ? "_A" : "_B");
-                    var anchor = new GameObject("SitAnchor" + suffix).transform;
-                    anchor.SetParent(slot.transform, false);
-                    anchor.localPosition = new Vector3(0f, top - SIT_CLIP_SEAT_HEIGHT, 0f);
-                    var approach = new GameObject("Approach" + suffix).transform;
-                    approach.SetParent(slot.transform, false);
-                    approach.localPosition = new Vector3(0f, 0f, APPROACH_DISTANCE);
-
-                    // Trigger over the seat, above the model's own collider: the interaction ray meets it first.
-                    var box = slot.AddComponent<BoxCollider>();
-                    box.isTrigger = true;
-                    box.center = new Vector3(0f, top + 0.15f, 0f);
-                    box.size = new Vector3(places.Length == 1 ? 0.45f : 0.7f, 0.5f, 0.45f);
-
-                    var seat = slot.AddComponent<Seat>();
-                    var so = new SerializedObject(seat);
-                    so.FindProperty("_approach").objectReferenceValue = approach;
-                    so.FindProperty("_sitAnchor").objectReferenceValue = anchor;
-                    so.FindProperty("_onSeatRequested").objectReferenceValue = seatEvent;
-                    so.FindProperty("_nameTag").stringValue = name.Replace("Seat_", "");
-                    so.ApplyModifiedPropertiesWithoutUndo();
-
-                    var highlight = slot.AddComponent<InteractionHighlight>();
-                    var hso = new SerializedObject(highlight);
-                    SerializedProperty targets = hso.FindProperty("_targets");
-                    targets.arraySize = outline.Length;
-                    for (int r = 0; r < outline.Length; r++) targets.GetArrayElementAtIndex(r).objectReferenceValue = outline[r];
-                    hso.ApplyModifiedPropertiesWithoutUndo();
+                    AddPlace(root.transform, Suffix(i, places.Length), centre, Quaternion.LookRotation(facing), top,
+                        places.Length == 1 ? 0.45f : 0.7f, seatEvent, name.Replace("Seat_", ""), outline);
                 }
                 string path = $"{SEAT_FOLDER}/{name}.prefab";
                 PrefabUtility.SaveAsPrefabAsset(root, path);
                 return $"{name} ({places.Length} place(s), seat top {top:F2} m)";
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        // Names unique in the prefab: a repeated name gets new file ids on every rebuild (scene overrides lost).
+        private static string Suffix(int place, int places) => places == 1 ? "" : "_" + (char)('A' + place);
+
+        private static void AddPlace(Transform root, string suffix, Vector3 centre, Quaternion rotation, float top, float width,
+            GameEventSO_SeatRequest seatEvent, string nameTag, IReadOnlyList<Renderer> outline)
+        {
+            int layer = LayerMask.NameToLayer("Interactable");
+            if (layer < 0) throw new InvalidOperationException("no Interactable layer");
+            var slot = new GameObject("Seat" + suffix) { layer = layer };
+            slot.transform.SetParent(root, false);
+            slot.transform.SetLocalPositionAndRotation(centre, rotation);
+
+            var anchor = new GameObject("SitAnchor" + suffix).transform;
+            anchor.SetParent(slot.transform, false);
+            anchor.localPosition = new Vector3(0f, top - SIT_CLIP_SEAT_HEIGHT, 0f);
+            var approach = new GameObject("Approach" + suffix).transform;
+            approach.SetParent(slot.transform, false);
+            approach.localPosition = new Vector3(0f, 0f, APPROACH_DISTANCE);
+
+            // Trigger over the seat, above the model's own collider: the interaction ray meets it first.
+            var box = slot.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.center = new Vector3(0f, top + 0.15f, 0f);
+            box.size = new Vector3(width, 0.5f, 0.45f);
+
+            var so = new SerializedObject(slot.AddComponent<Seat>());
+            so.FindProperty("_approach").objectReferenceValue = approach;
+            so.FindProperty("_sitAnchor").objectReferenceValue = anchor;
+            so.FindProperty("_onSeatRequested").objectReferenceValue = seatEvent;
+            so.FindProperty("_nameTag").stringValue = nameTag;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var hso = new SerializedObject(slot.AddComponent<InteractionHighlight>());
+            SerializedProperty targets = hso.FindProperty("_targets");
+            targets.arraySize = outline.Count;
+            for (int r = 0; r < outline.Count; r++) targets.GetArrayElementAtIndex(r).objectReferenceValue = outline[r];
+            hso.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static string BuildKitSeat(string name, string model, string nameTag, GameEventSO_SeatRequest seatEvent, SeatSide side)
+        {
+            JObject part = InteriorKitBuilder.Part(model) ?? throw new InvalidOperationException($"no '{model}' in the interior kit");
+            var root = new GameObject(name);
+            try
+            {
+                Transform instance = InteriorKitBuilder.AddModel(root.transform, model, part);
+                var outline = instance.GetComponentsInChildren<MeshRenderer>();
+                var seats = (JArray)part["seats"];
+                const float top = SEAT_TOP;
+                float lower = SEAT_TOP / InteriorKitBuilder.Vector(seats[0]["seatTop"]).y;
+                instance.localScale = Vector3.Scale(instance.localScale, new Vector3(1f, lower, 1f));
+                foreach (BoxCollider box in root.GetComponents<BoxCollider>())
+                {
+                    box.center = Vector3.Scale(box.center, new Vector3(1f, lower, 1f));
+                    box.size = Vector3.Scale(box.size, new Vector3(1f, lower, 1f));
+                }
+                for (int i = 0; i < seats.Count; i++)
+                {
+                    Vector3 at = InteriorKitBuilder.Vector(seats[i]["seatTop"]);
+                    AddPlace(root.transform, Suffix(i, seats.Count), new Vector3(at.x, 0f, at.z), Quaternion.Euler(0f, (float)seats[i]["yaw"], 0f), top,
+                        seats.Count == 1 ? 0.45f : 0.68f, seatEvent, nameTag, outline);
+                }
+                SetApproach(root.transform, side);
+                PrefabUtility.SaveAsPrefabAsset(root, $"{SEAT_FOLDER}/{name}.prefab");
+                return $"{name} ({seats.Count} place(s), seat top {top:F2} m, approach {side})";
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        /// <summary>
+        /// Puts the approach of every place of a seat prefab (or an instance of one) on <paramref name="side"/> of its sitter:
+        /// where he stands before sitting down and after getting up. It has to be free floor on the NavMesh: a bench against a
+        /// wall takes <see cref="SeatSide.Ends"/>, a chair drawn up to a table a side.
+        /// </summary>
+        public static void SetApproach(Transform seatRoot, SeatSide side)
+        {
+            foreach (Seat seat in seatRoot.GetComponentsInChildren<Seat>(true))
+            {
+                Transform slot = seat.transform;
+                Vector3 inRoot = seatRoot.InverseTransformPoint(slot.position);
+                Vector3 local = side switch
+                {
+                    SeatSide.Behind => new Vector3(0f, 0f, -BEHIND_DISTANCE),
+                    SeatSide.Left => new Vector3(-BESIDE_DISTANCE, 0f, 0f),
+                    SeatSide.Right => new Vector3(BESIDE_DISTANCE, 0f, 0f),
+                    SeatSide.Ends => new Vector3((inRoot.x > 0.1f ? 1f : -1f) * BENCH_END - inRoot.x, 0f, 0f),
+                    _ => new Vector3(0f, 0f, APPROACH_DISTANCE),
+                };
+                seat.Approach.localPosition = local;
+                if (PrefabUtility.IsPartOfPrefabInstance(seat.Approach)) PrefabUtility.RecordPrefabInstancePropertyModifications(seat.Approach);
+            }
         }
 
         // --- Tools (weapon frame: grip at the origin of Mesh, haft +Y, head / edge +Z; Drawn = the axe's pose in the socket) ---
@@ -353,6 +435,35 @@ namespace Game.Editor.World
             };
             catalog.listenerGestures = new[] { "Gesture_neutral nod", "Gesture_neutral acknowledge" };
             catalog.sitTalkState = "Activity_sit talking 1";
+            EditorUtility.SetDirty(catalog);
+        }
+
+        // First fill only, like the work entries. Poses in the hand come from seated_eating_clips.py (it prints them), in the
+        // prefabs' own frames; on the table each place keeps to 0.26 m either side and 0.65 m ahead, short of the man opposite.
+        private static void BuildMeals()
+        {
+            var catalog = LoadOrCreate<NpcActivityCatalogSO>(CATALOG_PATH);
+            if (catalog.eatCourses != null && catalog.eatCourses.Length > 0) return;
+            NpcActivityCatalogSO.MealItem Item(string prefab, Vector3 held, Quaternion rotation, Vector3 table, float yaw, bool onTable = true) =>
+                new NpcActivityCatalogSO.MealItem
+                {
+                    prefab = Load<GameObject>($"{InteriorKitBuilder.STATIC_FOLDER}{prefab}.prefab"),
+                    heldPosition = held, heldRotation = rotation, onTable = onTable, tablePosition = table, tableEuler = new Vector3(0f, yaw, 0f),
+                };
+            catalog.mealItems = new[]
+            {
+                Item("Meal_Bowl", Vector3.zero, Quaternion.identity, new Vector3(0.03f, 0f, 0.6f), 0f),
+                Item("Meal_Spoon", new Vector3(0.010f, 0.170f, 0.124f), new Quaternion(-0.2164f, 0.2644f, 0.3361f, 0.8777f), Vector3.zero, 0f, false),
+                Item("Meal_BreadChunk", new Vector3(-0.034f, 0.118f, 0.050f), new Quaternion(-0.3170f, 0.6118f, 0.6842f, -0.2389f), new Vector3(-0.17f, 0.02f, 0.59f), 35f),
+                Item("Meal_Mug", new Vector3(0.060f, 0.098f, 0.069f), new Quaternion(-0.4874f, 0.5123f, 0.5123f, 0.4874f), new Vector3(0.2f, 0f, 0.58f), 30f),
+            };
+            const int bowl = 0, spoon = 1, bread = 2, mug = 3;
+            catalog.eatCourses = new[]
+            {
+                new NpcActivityCatalogSO.EatCourse { stateName = "Activity_sit eat bowl", loopSeconds = 13f, loops = new Vector2Int(2, 4), heldItem = spoon, nearItem = bowl, nearPosition = new Vector3(-0.025f, 0f, 0.475f), needsTable = true },
+                new NpcActivityCatalogSO.EatCourse { stateName = "Activity_sit eat bread", loopSeconds = 11f, loops = new Vector2Int(1, 3), heldItem = bread },
+                new NpcActivityCatalogSO.EatCourse { stateName = "Activity_sit drink mug", loopSeconds = 10f, loops = new Vector2Int(1, 2), heldItem = mug },
+            };
             EditorUtility.SetDirty(catalog);
         }
 

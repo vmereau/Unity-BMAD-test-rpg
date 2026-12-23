@@ -342,12 +342,13 @@ namespace Tests.EditMode
         {
             Transform barracks = Piece("Barracks");
             float[] room = _facts.Anchor("roomBarracks");
+            float[] approach = { 2.2f, 2.2f, 2.2f, 2.2f, 2.1f, 2.1f };   // GarrisonBuilder.Beds: every bed has a footlocker at its foot now
             for (int i = 0; i < 6; i++)
             {
                 float[] at = _facts.Anchor("bed" + i);   // 2 x 1.08 m, its length along the room's z
                 Assert.IsTrue(at[0] - 0.54f > room[0] - 0.02f && at[0] + 0.54f < room[1] + 0.02f && at[2] - 1f > room[4] - 0.02f && at[2] + 1f < room[5] + 0.02f, $"bed {i} is inside the room");
                 AssertClear(barracks, Point(at) + Vector3.up * 0.31f, new Vector3(0.49f, 0.25f, 0.95f), "bed " + i);
-                AssertBodyFits(barracks, new Vector3(at[0], at[1], at[2] + (i == 1 || i == 3 ? 2.2f : 1.6f)), $"where the owner of bed {i} stands");
+                AssertBodyFits(barracks, new Vector3(at[0], at[1], at[2] + approach[i]), $"where the owner of bed {i} stands");
             }
         }
 
@@ -439,12 +440,13 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_OffByDefault()
         {
-            var names = new List<string> { "Barracks/HearthFire", "StaffHouse/HearthFire", "SergeantCandle", "BarracksLantern", "PorchLantern", "GateLantern", "SecondGateLantern" };
+            // The barracks' fire is the hearth range's, a cooking station of the scene: the prefab keeps its chimney smoke only.
+            var names = new List<string> { "StaffHouse/HearthFire", "SergeantCandle", "BarracksLantern", "PorchLantern", "GateLantern", "SecondGateLantern", "DoorEndLantern", "ArmouryCandle", "ClerkCandle", "LedgerCandle" };
             foreach (Light light in _instance.GetComponentsInChildren<Light>(true))
             {
                 Transform holder = light.transform.parent;
                 string name = holder.name == "HearthFire" ? $"{holder.parent.name}/{holder.name}" : holder.name;
-                Assert.IsTrue(names.Remove(name), $"no other light than the seven ('{name}')");
+                Assert.IsTrue(names.Remove(name), $"no other light than these ('{name}')");
                 if (name == "StaffHouse/HearthFire") Assert.IsNotNull(holder.GetComponent<ClockHearth>(), "the staff's hearth is kept by day");
                 else Assert.IsNotNull(holder.GetComponent<ClockNightLight>(), name);
                 Assert.IsFalse(light.enabled, holder.name + ": the clock switches it on");
@@ -488,6 +490,8 @@ namespace Tests.EditMode
                 Assert.AreEqual(0f, Mathf.DeltaAngle((float)token["yaw"], piece.localEulerAngles.y), 0.01f, name + " yaw");
                 var seen = new HashSet<string>();
                 foreach (Transform child in piece) Assert.IsTrue(seen.Add(child.name), $"{name} has two children called '{child.name}'");
+                // A set table, a bed or a stool is a piece of goods alone: an empty holder here, furnished in the scene by SiteInteriors.
+                if (!token["meshes"].HasValues) Assert.IsTrue(token["goods"].HasValues, name + " has neither meshes nor goods");
                 foreach (JToken meshToken in token["meshes"])
                 {
                     string part = (string)meshToken["part"];

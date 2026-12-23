@@ -165,3 +165,11 @@ clock. Start before end, same day (a night shift needs a wrap it doesn't have). 
 Flames or chimney smoke that play while a fire's `Light` is on and stronger than `_minIntensity` (set between ember and fire on a
 `ClockHearth`), and only near the camera. No light: always (the smokehouse). Placed by `FireEffectBuilder`, never by hand (`Editor/World/CLAUDE.md` →
 Fires and smoke). Pure `ShouldBurn` (`FireEffectTests`).
+
+## InteriorDaylight
+
+Day light of a closed building: ambient is global and shadowed rooms get no bounce, so a room with real windows is black at noon.
+The component drives the weight of the building's look volume by the hour (`_nightWeight` at night) and the shadowed spots behind its
+windows. **Each spot is off beyond its own range plus `_margin` from `Camera.main`** (`Nearness`): switching a whole building at once put up to
+15,000 shadow casters in a tavern frame, against 9,000 per light. A capture camera that isn't `Camera.main` sees dark rooms. Pure `Weight` and
+`Nearness` (`InteriorDaylightTests`). Placed by `InteriorDaylightBuilder` (`Editor/World/CLAUDE.md` → Interiors).

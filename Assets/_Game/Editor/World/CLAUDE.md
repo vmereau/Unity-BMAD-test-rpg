@@ -56,7 +56,10 @@
 | `Dig Area 1 Fight Pit`, `Capture Fight Pit Ground`, `Build Fight Pit Prefab`, `Place Area 1 Fight Pit` | `FightPitBuilder` | The pit's wider floor (live terrain; capture the sculpt), the ground capture its model is fitted to, `Prefabs/World/FightPit/FightPit.prefab` from the model and its parts file, then the hand-owned `Area1_Blockout/FightPit/Ring` in movable pieces, with the graybox it replaces removed (pipeline: that folder's `CLAUDE.md`); rebake afterwards |
 | `Build Area 1 Wood Models` | `WoodModelBuilder` | `Wilds/Trees/Wood_*` and `Undergrowth/Under_Needles` of the Felling and the Black Firs, with their materials, from `Wilds/models/felling/Felling.fbx`; then run Terrain and Sites |
 | `Build Area 1 Old Beeches` | `OldBeechBuilder` | `Wilds/Trees/Wood_OldBeech_A..C` and the finds (`Wood_FallenGiant`, `Wood_SplitBeech`, `Wood_Boulder_Mossy`, `Wood_Snare_*`) with their materials, from `Wilds/models/old beeches/`; then run Terrain and Sites |
-| `Build Seat And Tool Prefabs` | `SeatAndToolPrefabBuilder` | `Prefabs/World/Seats/` (bench, log, stool), `Prefabs/World/Tools/` (axe, pickaxe + `Art/Environment/Camp/models/tools/Pickaxe_Mesh.asset`), `Data/Events/OnSeatRequested`, `Data/Config/NpcActivityCatalog` (filled only while it has no work entry: hand edits survive); no scene change (`Prefabs/CLAUDE.md` → Seats and held tools) |
+| `Build Interior Kit` | `InteriorKitBuilder` | `Art/Environment/Interior/Materials/M_Int_*`, `Prefabs/World/Interior/` (tables, small furniture, meal things), the kit's beds, cooking stations and chests (`Art/Environment/Interior/CLAUDE.md`); no scene change. Chests in a scene: `ContainerPlacer.Place` (`Prefabs/CLAUDE.md` → Containers) |
+| `Place Interior Daylight` | `InteriorDaylightBuilder` | `Environment/LookVolumes/CampInteriors`: the day light and look of the four furnished sites' buildings, missing ones only (see **Interiors**) |
+| `Put Selected Interior Goods Back` | `SiteInteriors` | The selected goods, groups or chests under `Camp/<Site>/Interior` and `/Chests`, back where the parts file has them (see **Interiors**) |
+| `Build Seat And Tool Prefabs` | `SeatAndToolPrefabBuilder` | `Prefabs/World/Seats/` (bench, log, stool, the interior kit's bench, chair, stool, settle), `Prefabs/World/Tools/` (axe, pickaxe + `Art/Environment/Camp/models/tools/Pickaxe_Mesh.asset`), `Data/Events/OnSeatRequested`, `Data/Config/NpcActivityCatalog` (filled only while it has no work entry: hand edits survive); no scene change (`Prefabs/CLAUDE.md` → Seats and held tools) |
 | `Dress Area 1 Fires` | `FireEffectBuilder` | The shared `Prefabs/VFX/Fx_Fire` and `Fx_ChimneySmoke`, then flames and chimney smoke on every fire of its `Fires` table in the site prefabs, the home yard's fire, the outskirts camp's and the stage torches (see Fires and smoke) |
 | `Finish Area 1 Small Sites` | `CampSmallSites` | The finished look of the last graybox boxes (see Small sites); Sites and Camp Edge call it themselves |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
@@ -536,10 +539,35 @@ too.
   `FireEffectBuilder.Dress(root, path)` before it saves its prefab, so a rebuild keeps the fires. A new hearth is a new row.
 - The effect only reads its light (`FireEffect`, `Scripts/World/FACT_OBJECTS.md`): hours stay in `ClockHearth` / `ClockNightLight`. A row with
   `Hours` swaps the night light for a `ClockHearth`; `NewLight` gives one to a hearth modelled without a light.
+- `SmokeOnly`: the chimney alone, for a hearth that holds a cooking station of the scene (its light would double the station's). It smokes at all hours.
 - `M_Fx_Flame`'s tint is set by the builder. Less green than red × 0.7 comes out **pink** through the tone mapping, more than red comes out green.
 - Kit particles (`PS_FireParticle`, a Built-in shader) read as blue-grey smoke at night: the tool switches them off.
 - The kit's `SM_FireCamp_01b` prefab holds a missing script: a scene copy still tied to it warns at every load, so the tool unpacks it.
 - A fire needs a `trodden` spot in `camp-ground.json`, or grass grows through it.
+
+### Interiors
+
+`SiteInteriors` furnishes the Short Measure, the timber yard's sick house, the garrison and the forge store from the `goods` and
+`containers` of their parts files. The four place commands call it; a new site is a new `Site` entry there and two calls.
+
+- **Hand-owned, not in the prefab nor under its Sites root:** `Camp/<Site>/Interior/<Piece>/<kit>_<n>` and `Camp/<Site>/Chests/<name>`.
+  A Sites run replaces its root whole, which would drop the seats and beds an NPC's day points at.
+- **A rerun only adds what is missing.** What stands keeps its place and contents; what the file doesn't list is named, never deleted
+  (after a rename in the script, delete the old one by hand). A good deleted by hand comes back: switch it off instead.
+- **Moving:** a piece with walls carries its goods and new chests on the next run of the place command (a chest already standing stays). A piece of
+  goods alone (`Table_Bar`, `Cot_2`…) is an empty in the prefab: move its group under `Interior`, not the piece.
+- **Bake:** kit furniture (`Seat_`, `Bed_`, `Table_`, `Screen_`, `CookingStation_`, `WashStand`) is Not Walkable; the rest is ignored, with colliders
+  off: its boxes are in the parts file.
+- **`by: base`** in a goods entry puts the middle of the prop's drawn underside at `position`: pack pivots are anywhere.
+- `Site.Approaches` holds the seats and beds whose usual side is against a wall. Move one, and check its approach point.
+- A chest whose owner has no `NPC_<Owner>.asset` is left out with a warning; run the command again once he has one.
+- `ContainerPlacer.Reskin` redraws an existing chest (same object, id, contents); its old look stays on it, switched off.
+
+- **Light** (`InteriorDaylightBuilder`, `Tools/World/Place Interior Daylight`): `Environment/LookVolumes/CampInteriors` holds one object a
+  building: a look volume (`Look_CampInterior`) and a cold spot behind each window or open door (`Scripts/World/FACT_OBJECTS.md` →
+  InteriorDaylight). Hand-owned: a rerun adds only the missing ones, so delete a building's object to have it placed again after moving
+  its walls. At night the rooms live on the `NIGHT_LIGHTS` of each `Source~/build_*.py` (written to the parts file) and the builder's `Lights`.
+- Doors join the NavMesh in Play only: rooms behind one read as cut off in edit mode.
 
 ### Small sites
 
