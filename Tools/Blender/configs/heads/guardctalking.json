@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "GuardCTalking",
+    "note": "Speech-ready GuardC (Tone_Fair): MakeHuman head fitted to the exported portrait head itself (no Meshy source). Iris from refs/guardc_front.png (green-hazel)",
+    "base_config": "Tools/Blender/configs/heads/guardc.json",
+    "paint": {
+        "iris": [
+            0.335,
+            0.335,
+            0.25
+        ],
+        "iris_inner": [
+            0.385,
+            0.36,
+            0.24
+        ]
+    }
+}

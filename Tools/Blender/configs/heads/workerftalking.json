@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "WorkerFTalking",
+    "note": "Speech-ready WorkerF (Tone_Fair): MakeHuman head fitted to the exported portrait head itself (no Meshy source). Iris from refs/workerf_front.png (pale blue)",
+    "base_config": "Tools/Blender/configs/heads/workerf.json",
+    "paint": {
+        "iris": [
+            0.33,
+            0.375,
+            0.405
+        ],
+        "iris_inner": [
+            0.385,
+            0.415,
+            0.425
+        ]
+    }
+}

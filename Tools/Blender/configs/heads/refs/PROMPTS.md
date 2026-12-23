@@ -15,6 +15,13 @@ portrait in this folder. Front first, then the side image-to-image from the fron
 | jean | A thick-set veteran fist fighter in his early forties with a broad heavy face, wide flat cheekbones, a low thick brow ridge roughened by old scar tissue, small deep-set brown eyes, a wide flattened nose with a low broad straight bridge and thick nostrils, full lips, a broad rounded chin and a thick short neck. Dark brown hair buzzed very short with grey at the temples, and a short boxed dark brown beard trimmed close along the jaw and chin, streaked with grey at the chin, with a short moustache. Weathered tanned skin with a pale crescent scar on the forehead above his own left eyebrow and a few fine pale scars across the bridge of the nose. |
 | gorm | A heavily built quarryman in his late thirties with a long heavy lower face, a very wide jaw and a massive square chin, a low sloping forehead, a long upper lip, a thick bulbous nose with a wide rounded tip, a wide thin-lipped mouth, and small light blue eyes set close under pale straight eyebrows. Sandy light-brown hair cropped short and flat with a low straight hairline, and a full sandy-brown beard clipped short to the length of a fingernail along the jaw, chin and upper lip. Weathered ruddy skin, sun-reddened across the nose and cheeks, with small pale pitted scars from stone chips scattered over the forehead and both cheeks. |
 | cassius | A lean athletic fighter in his early thirties with a sharp angular face, high pronounced cheekbones over hollow cheeks, a strong straight jaw tapering to a narrow pointed chin, a narrow straight nose with a high bridge, full sharply outlined lips, and light amber-brown almond-shaped eyes under straight, thick black eyebrows. Black hair cut short and neat with a crisp straight hairline and short square-cut sideburns, and a thin precisely trimmed black beard line running along the jawline and joining a short neat moustache, cheeks clean-shaven. Smooth olive skin with a small neat pale scar on the point of his chin. |
+| innkeeper | Early 50s, big, broad full face with heavy jowls, ruddy skin, short chestnut hair greying at the sides, long side whiskers, thick light-brown moustache, chin shaved, brown eyes, small pale burn scar on his left cheekbone |
+| doctor | Late 30s, slim oval face, ash-blond hair brushed back, clean-shaven, narrow nose, tired blue-grey eyes with dark circles, pale skin, two small moles on his right cheek |
+| workere | Mid 30s, round full face, shaved head, broad nose, full lips, deep dark brown skin, very short black beard, pale scar on his right cheekbone |
+| workerf | Mid 20s, short square face, cropped straw-blond hair, sparse blond stubble, pale blue eyes, fair skin sunburnt red on the nose and cheeks |
+| workerg | Mid 50s, long gaunt face, big hooked nose, short salt-and-pepper hair and beard, heavy eye bags, leathery olive skin |
+| guardc | Early 50s, broad square face, silver brush cut, clean-shaven, cleft chin, weathered fair skin, thin scar on his right cheek |
+| guardd | Mid 20s, narrow triangular face, wavy short black hair, black stubble, strongly arched thick brows, dark brown eyes, a notch in his left eyebrow |
 
 The Warden's generated portrait came out with a short grey-flecked crop instead of a shaved head; his config paints the
 crop to match.
@@ -32,3 +39,15 @@ crop to match.
 - The downloads are WEBP data under a `.png` name: `python -I Tools/FaceRef/square_ref.py <in> <out.png>` writes a real square 8-bit PNG
   (pads or crops the sides only, never the top or bottom: the landmark tool measures from the crown).
 - The landmark tool downloads its model on the first run in a checkout: let one run finish before starting others.
+
+## Wording that gave a photograph (innkeeper, doctor, workere-g, guardc-d; their rows above describe the accepted image)
+
+- Start with: *Real unretouched photograph in full natural colour taken with a DSLR camera, like a police identity photo, not an
+  illustration, not a painting, not a 3D render, not black and white.*
+- Replace "of a realistic adult man for a dark medieval fantasy RPG in the style of Gothic 1 and 2" by *of a real adult man, with his
+  neck and both bare shoulders in the frame*, and add *a wide empty margin above the hair*.
+- Side: the "Strict 90 degree mugshot side profile" line first. If the far brow shows, add: *not even the far eyebrow or the far
+  eyelashes show past the bridge of the nose, the camera stands exactly at his shoulder*.
+- Retouched after generation (same size, landmarks unchanged): `workere_*` are about one stop darker (hair and eyes are never toned,
+  so from a normal exposure his brows came out grey on Tone_Deep); on `workerf_front` (sunburnt nose) and `innkeeper_front` (folds beside the nose) the red is pulled back toward the
+  cheeks' hue (too red for the skin test: it stayed as untoned red patches).

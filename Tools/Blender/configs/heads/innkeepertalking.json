@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "InnkeeperTalking",
+    "note": "Speech-ready Innkeeper (Tone_Fair): MakeHuman head fitted to the exported portrait head itself (no Meshy source). Iris from refs/innkeeper_front.png (warm brown)",
+    "base_config": "Tools/Blender/configs/heads/innkeeper.json",
+    "paint": {
+        "iris": [
+            0.36,
+            0.25,
+            0.15
+        ],
+        "iris_inner": [
+            0.42,
+            0.28,
+            0.14
+        ]
+    }
+}

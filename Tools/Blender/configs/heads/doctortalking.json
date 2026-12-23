@@ -1,0 +1,18 @@
+{
+    "extends": "tamtalking.json",
+    "name": "DoctorTalking",
+    "note": "Speech-ready Doctor (Tone_Fair): MakeHuman head fitted to the exported portrait head itself (no Meshy source). Iris from refs/doctor_front.png (tired blue-grey)",
+    "base_config": "Tools/Blender/configs/heads/doctor.json",
+    "paint": {
+        "iris": [
+            0.31,
+            0.335,
+            0.345
+        ],
+        "iris_inner": [
+            0.35,
+            0.365,
+            0.355
+        ]
+    }
+}

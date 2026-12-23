@@ -1,0 +1,169 @@
+{
+    "name": "WorkerG",
+    "preview_tone": "#A8704E",
+    "note": "Generic worker G, mid 50s: long gaunt face, big hooked nose, short salt-and-pepper hair and beard, heavy eye bags, dark brown eyes, leathery skin -- portrait face (spec-npc-portrait-faces): face shape + detail from refs/, paint = scalp / side hair only",
+    "deforms": [],
+    "paint": [
+        {
+            "op": "skin",
+            "hair_only": true,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.1,
+                    1.77
+                ],
+                "radius": [
+                    0.07,
+                    0.075,
+                    0.055
+                ],
+                "inner": 0.7
+            },
+            "z_below": [
+                1.798,
+                1.808
+            ],
+            "note": "clear the base hero's front hair below the portrait's own hairline, which is projected"
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.33,
+                0.28,
+                0.24
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            },
+            "exclude": [
+                {
+                    "center": [
+                        0.09,
+                        -0.004,
+                        1.702
+                    ],
+                    "radius": [
+                        0.022,
+                        0.042,
+                        0.047
+                    ],
+                    "inner": 0.6
+                },
+                {
+                    "center": [
+                        -0.09,
+                        -0.004,
+                        1.702
+                    ],
+                    "radius": [
+                        0.022,
+                        0.042,
+                        0.047
+                    ],
+                    "inner": 0.6
+                }
+            ],
+            "detail": {
+                "freq": 1800,
+                "seed": 31,
+                "amount": 0.3
+            }
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.27,
+                0.225,
+                0.185
+            ],
+            "strength": 1.0,
+            "contrast": 0.9,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.045,
+                    1.68
+                ],
+                "radius": [
+                    0.03,
+                    0.045,
+                    0.07
+                ],
+                "inner": 0.35
+            },
+            "note": "sideburn running down into the beard, behind the side projection",
+            "exclude": [
+                {
+                    "center": [
+                        0.087,
+                        0.006,
+                        1.706
+                    ],
+                    "radius": [
+                        0.024,
+                        0.046,
+                        0.055
+                    ],
+                    "inner": 0.6
+                }
+            ],
+            "skin": 0.45,
+            "detail": {
+                "freq": 1800,
+                "seed": 32,
+                "amount": 0.3
+            }
+        },
+        {
+            "op": "grey",
+            "color": [
+                0.5,
+                0.46,
+                0.42
+            ],
+            "strength": 0.85,
+            "contrast": 0.7,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.06,
+                    1.625
+                ],
+                "radius": [
+                    0.1,
+                    0.09,
+                    0.06
+                ],
+                "inner": 0.6
+            },
+            "z_above": [
+                1.587,
+                1.6
+            ],
+            "detail": {
+                "freq": 2200,
+                "seed": 33,
+                "amount": 0.35
+            },
+            "note": "salt-and-pepper beard at the jaw angle and under the chin, behind the projections"
+        }
+    ],
+    "portrait": {
+        "landmarks": "Tools/Blender/configs/heads/refs/workerg_landmarks.json",
+        "contrast": 0.75,
+        "delight": 0.55,
+        "side_strength": 0.8,
+        "forehead_extend_m": 0.045,
+        "facing": [
+            0.4,
+            0.7
+        ]
+    }
+}

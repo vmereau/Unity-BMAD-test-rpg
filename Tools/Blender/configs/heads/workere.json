@@ -1,0 +1,78 @@
+{
+    "name": "WorkerE",
+    "preview_tone": "#5A3A28",
+    "note": "Generic worker E, mid 30s: round full face, shaved head, broad nose, full lips, dark brown eyes, very short black beard, pale scar on his right cheekbone. His refs are one stop darker than generated: untoned hair and eyes must suit Tone_Deep -- portrait face (spec-npc-portrait-faces): face shape + detail from refs/, paint = scalp / side hair only",
+    "deforms": [],
+    "paint": [
+        {
+            "op": "skin",
+            "hair_only": true,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    0.0,
+                    1.75
+                ],
+                "radius": [
+                    0.2,
+                    0.25,
+                    0.25
+                ],
+                "inner": 0.8
+            },
+            "z_above": [
+                1.6,
+                1.66
+            ],
+            "note": "shaved head"
+        },
+        {
+            "op": "darken",
+            "amount": 0.72,
+            "hairline": {
+                "z_front": 1.788,
+                "z_temple": 1.762,
+                "z_back": 1.62,
+                "soft": 0.014
+            },
+            "exclude": [
+                {
+                    "center": [
+                        0.09,
+                        -0.004,
+                        1.702
+                    ],
+                    "radius": [
+                        0.022,
+                        0.042,
+                        0.047
+                    ],
+                    "inner": 0.6
+                },
+                {
+                    "center": [
+                        -0.09,
+                        -0.004,
+                        1.702
+                    ],
+                    "radius": [
+                        0.022,
+                        0.042,
+                        0.047
+                    ],
+                    "inner": 0.6
+                }
+            ],
+            "detail": {
+                "freq": 2600,
+                "seed": 41,
+                "amount": 0.18
+            },
+            "note": "stubble shadow of the shaved scalp"
+        }
+    ],
+    "portrait": {
+        "landmarks": "Tools/Blender/configs/heads/refs/workere_landmarks.json",
+        "forehead_extend_m": 0.02
+    }
+}

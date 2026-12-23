@@ -1,0 +1,225 @@
+{
+    "name": "WorkerF",
+    "preview_tone": "#CFA58A",
+    "note": "Generic worker F, mid 20s: short square face, cropped straw-blond hair, sparse blond stubble, pale blue eyes, sunburnt nose and cheeks -- portrait face (spec-npc-portrait-faces): face shape + detail from refs/, paint = scalp / side hair only",
+    "deforms": [],
+    "paint": [
+        {
+            "op": "skin",
+            "hair_only": true,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.1,
+                    1.77
+                ],
+                "radius": [
+                    0.07,
+                    0.075,
+                    0.055
+                ],
+                "inner": 0.7
+            },
+            "z_below": [
+                1.788,
+                1.798
+            ],
+            "note": "clear the base hero's front hair below the portrait's own hairline, which is projected"
+        },
+        {
+            "op": "skin",
+            "hair_only": true,
+            "mirror_x": true,
+            "hair_range": [
+                0.02,
+                0.1
+            ],
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.035,
+                    1.665
+                ],
+                "radius": [
+                    0.026,
+                    0.035,
+                    0.075
+                ],
+                "inner": 0.4
+            },
+            "note": "clear the base hero's sideburn and jaw-angle beard: his stubble is blond and projected"
+        },
+        {
+            "op": "skin",
+            "hair_only": true,
+            "mirror_x": true,
+            "hair_range": [
+                0.02,
+                0.12
+            ],
+            "ellipsoid": {
+                "center": [
+                    0.066,
+                    -0.04,
+                    1.625
+                ],
+                "radius": [
+                    0.03,
+                    0.04,
+                    0.035
+                ],
+                "inner": 0.5
+            },
+            "note": "clear the base hero's beard at the jaw angle (behind the side projection)"
+        },
+        {
+            "op": "skin",
+            "hair_only": true,
+            "ellipsoid": {
+                "center": [
+                    0,
+                    -0.07,
+                    1.635
+                ],
+                "radius": [
+                    0.1,
+                    0.09,
+                    0.065
+                ],
+                "inner": 0.5
+            },
+            "z_above": [
+                1.588,
+                1.612
+            ],
+            "exclude": [
+                {
+                    "center": [
+                        0,
+                        -0.05,
+                        1.59
+                    ],
+                    "radius": [
+                        0.05,
+                        0.045,
+                        0.025
+                    ],
+                    "inner": 0.3
+                }
+            ],
+            "note": "clear the base hero's cheek and jaw stubble where the projections thin out (3/4 normals); the throat keeps its stubble, which goes on below the seam"
+        },
+        {
+            "op": "fill",
+            "color": [
+                0.66,
+                0.515,
+                0.435
+            ],
+            "skin": 1.0,
+            "mirror_x": true,
+            "ellipsoid": {
+                "center": [
+                    0.072,
+                    -0.037,
+                    1.675
+                ],
+                "radius": [
+                    0.032,
+                    0.048,
+                    0.085
+                ],
+                "inner": 0.5
+            },
+            "exclude": [
+                {
+                    "center": [
+                        0.087,
+                        0.006,
+                        1.706
+                    ],
+                    "radius": [
+                        0.024,
+                        0.046,
+                        0.055
+                    ],
+                    "inner": 0.6
+                }
+            ],
+            "z_above": [
+                1.59,
+                1.62
+            ],
+            "z_below": [
+                1.74,
+                1.76
+            ],
+            "detail": {
+                "freq": 900,
+                "seed": 51,
+                "amount": 0.05
+            },
+            "note": "even out the cleared sideburn: clearing alone leaves a darker patch with an edge"
+        },
+        {
+            "op": "tint",
+            "color": [
+                0.62,
+                0.5,
+                0.35
+            ],
+            "strength": 1.0,
+            "contrast": 0.5,
+            "hairline": {
+                "z_front": 1.765,
+                "z_temple": 1.745,
+                "z_back": 1.6,
+                "soft": 0.01
+            },
+            "fraction_range": [
+                0.1,
+                0.6
+            ],
+            "skin_hair_range": [
+                0.08,
+                0.4
+            ],
+            "exclude": [
+                {
+                    "center": [
+                        0.09,
+                        -0.004,
+                        1.702
+                    ],
+                    "radius": [
+                        0.022,
+                        0.042,
+                        0.047
+                    ],
+                    "inner": 0.6
+                },
+                {
+                    "center": [
+                        -0.09,
+                        -0.004,
+                        1.702
+                    ],
+                    "radius": [
+                        0.022,
+                        0.042,
+                        0.047
+                    ],
+                    "inner": 0.6
+                }
+            ]
+        }
+    ],
+    "portrait": {
+        "landmarks": "Tools/Blender/configs/heads/refs/workerf_landmarks.json",
+        "forehead_extend_m": 0.045,
+        "facing": [
+            0.4,
+            0.7
+        ]
+    }
+}
