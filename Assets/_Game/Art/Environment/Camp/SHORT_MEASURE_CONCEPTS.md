@@ -201,7 +201,7 @@ World x, z in metres. The ground is about y 0.6 west of x −16 and 0.16 to 0.2 
 | Dormitory | Over the kitchen | Six pallets; door on the west gallery |
 | Keeper's room | Over the ration store | Reached from the dormitory's service stair |
 | Balcony | x −11.6..−10.2, z −27.2..−23.9, y 4.05 | Room 3; over the boarded old door (z −25.9..−24.5) |
-| Yard window | South wall, x −17.5..−16.4, y 4.85 | Room 2; lean-to roof under it, x −19..−15.8, z −30.6..−28.9 |
+| Yard window | South wall, x −17.4..−16.5, y 5.0..5.75 (0.95 over the floor) | Room 2; a window only, no way out; lean-to roof under it, x −19..−15.8, z −30.6..−28.9 |
 | Carpenters' shop | (−41, −1.3), graybox | 9 × 6 m, floor about y 0.35, ridge about 5.3 |
 
 **Constraints**
@@ -287,7 +287,8 @@ judged the look at pause 2 ("Its good").
 - The stone base is darker and plainer than painted, and the shields are plain wood.
 - The front at night is darker than M7: the doorway, the hood's lantern and the loft window show, the mud in front hardly.
 - The hearths have a bed of glowing coals, no flames.
-- Room 2's yard window goes down to the floor, so one can climb out of it onto the lean-to.
+- Room 2's yard window went down to the floor for a while, a way out onto the lean-to; since 2026-12-23 it is a window like the
+  others (the user's choice).
 - The common room's clear floor is 6.3 × 3.9 m, not 6 m both ways: `Table_Stair` stands in its north side.
 - The cellar holds four casks. The terrain's corners inside its hole are sunk below its floor.
 - The food rack moved 1.7 m into the yard. The garrison's restricted area lost its box at the old store's steps, and the one at the

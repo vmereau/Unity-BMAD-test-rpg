@@ -32,7 +32,7 @@
 
 ## Pieces and contract
 
-21 pieces under `ShortMeasure/Pieces`, 65,015 triangles (cap 85,000, set by the user):
+21 pieces under `ShortMeasure/Pieces`, 65,059 triangles (cap 85,000, set by the user):
 
 - `House`: both houses with floors, roofs, gallery, stairs, bar, hearths, hood, balcony and lean-tos. `Cellar`: sits in the
   terrain hole, with the stair from the cask room and the ladder under the hatch. **Neither may be moved,**
@@ -43,6 +43,8 @@
 
 - **The middle of the common room stays empty** (6.3 m from the bar to the window table, 3.9 m from the gallery's posts to
   `Table_Stair`; a test checks it): a brawl's crowd rings it.
+- **Room 2's yard window is no way out** (spec-short-measure-yard-window, the user's choice): sill 0.95 m over the floor,
+  opening 0.9 × 0.75 m, lower than a crouched player. It used to go down to the floor, onto the lean-to, and read as a door.
 - Doorways 2.1 × 1 m or more, steps under 0.3 m. Street door, guards' door, yard door and kitchen door are modelled standing open.
 - **Lights:** lanterns and candles are `ClockNightLight` (`Lights`), the three hearths `ClockHearth` (`Hearths`): hall and guards
   09:00–23:54, kitchen 05:00–23:30. Each hearth has a coal glow (`Glow`, `Blockout_FireGlow`) and no flames.

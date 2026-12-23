@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using Game.Editor.World;
+using Game.Player;
 using Game.World;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -21,6 +22,7 @@ namespace Tests.EditMode
         private const string PREFAB = "Assets/_Game/Prefabs/World/ShortMeasure/ShortMeasure.prefab";
         private const string MODEL = "Assets/_Game/Art/Environment/Camp/models/short measure/";
         private const string PARTS = MODEL + "ShortMeasure.json", GROUND = MODEL + "Source~/short_measure_ground.json";
+        private const string PLAYER = "Assets/_Game/Data/Config/PlayerConfig.asset";
         private const string PIECES = "Pieces/", HOUSE = "House", CELLAR = "Cellar", HOUSE_AREA = "RA_ShortMeasure", GUARDS = "RA_ShortMeasureGuards";
         private const float DOOR_HEIGHT = 2.1f, DOOR_WIDTH = 1f;   // STARTING_TOWN.md -> Camp centre
         private const float STEP = 0.3f;                           // the player's stepOffset
@@ -222,6 +224,29 @@ namespace Tests.EditMode
             AssertWalk("down to the cellar", P(-2.2f, 0f, -1.9f), P(-2.2f, 0f, -2.15f), P(-2.2f, -2.55f, -6.45f), P(-3.4f, -2.55f, -6.2f), P(-3.4f, -2.55f, -2.57f), P(-8.1f, -2.55f, -2.57f));
             AssertWalk("the guards' corner to the yard door", P(5.4f, 0f, -0.3f), P(5.4f, 0f, -2.6f), P(4.45f, 0f, -4f), P(4.45f, 0f, -7.3f));
             AssertWalk("the alley door", P(-6.6f, 0f, 1.1f), P(-7.6f, 0f, 1.1f));
+        }
+
+        /// <summary>Room 2's window over the lean-to: a wall to chest height under it, and too low for a crouched body, so it is no way out.</summary>
+        [Test]
+        public void TheYardWindow_IsAWindow_NobodyGetsThroughIt()
+        {
+            float[] opening = _facts.Anchor("yardWindow");
+            float floor = _facts.Anchor("doorBalcony")[2];   // the upper floor
+            var player = AssetDatabase.LoadAssetAtPath<PlayerConfigSO>(PLAYER);
+            Assert.IsNotNull(player, PLAYER);
+            Assert.GreaterOrEqual(opening[2] - floor, 0.8f, "the sill");
+            Assert.Less(opening[3] - opening[2], player.crouchedHeight - 0.2f, "the opening is lower than a crouched player");
+            float x = (opening[0] + opening[1]) * 0.5f, z = (opening[4] + opening[5]) * 0.5f;
+            bool Wall(float y)
+            {
+                foreach (Collider hit in Physics.OverlapBox(Piece(HOUSE).TransformPoint(new Vector3(x, y, z)), new Vector3(0.3f, 0.04f, 0.05f), Piece(HOUSE).rotation, ~0, QueryTriggerInteraction.Ignore))
+                    if (hit.name.StartsWith("Wall_South"))
+                        return true;
+                return false;
+            }
+            foreach ((float y, string what) in new[] { (floor + 0.2f, "at the foot"), (floor + 0.5f, "at the knees"), (opening[2] - 0.1f, "under the sill"), (opening[3] + 0.15f, "over the window") })
+                Assert.IsTrue(Wall(y), "solid wall " + what);
+            AssertClear(Piece(HOUSE), new Vector3(x, (opening[2] + opening[3]) * 0.5f, z), new Vector3(0.35f, 0.3f, 0.2f), "the opening itself");
         }
 
         /// <summary>A brawl needs floor: 6 m from the bar to the window table, 3.8 m from the gallery's posts to the table by the stair.</summary>

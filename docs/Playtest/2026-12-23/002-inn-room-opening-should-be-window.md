@@ -4,7 +4,8 @@ session: 2026-12-23
 recorded: 2026-12-23T02:26:55
 type: improvement
 system: world
-status: open
+status: done
+spec: spec-short-measure-yard-window.md
 title: The Short Measure's upstairs opening on the yard looks like a door, it should be a window
 ---
 

@@ -342,7 +342,7 @@ the generated tavern prefab (21 movable pieces, `Prefabs/World/ShortMeasure/CLAU
 - **`RA_ShortMeasureGuards`:** the guards' corner, until the player joins the Company. It leads to the garrison's yard.
 - **`RA_ShortMeasure`:** the house's rooms: kitchen, ration store, cask room, cellar, keeper's room.
 - **Ways in:** main door (road), kitchen door and barrel hatch (back alley, the hatch down a ladder into the cellar), yard door.
-- The balcony stands 2.1 m from the gate tower's deck, close enough to jump. Room 2's window opens over a lean-to in the yard.
+- The balcony stands 2.1 m from the gate tower's deck, close enough to jump. Room 2's window looks over a lean-to in the yard, and is too small to get through.
 - Nobody lives or works in it yet: beds are furniture, no keeper, no loot. Harl stands outside at night (`Spot_RacketGuard_Night`).
 - The cellar is a room under a terrain hole. A terrain rebuild must replay the sculpt capture, or the ground comes back in it.
 - The graves are on the low bank at the toe of the moved fence, with mounds along the contour. That bank is gullied from

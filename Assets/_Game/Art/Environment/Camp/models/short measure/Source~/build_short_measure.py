@@ -17,9 +17,11 @@ Frame (the prefab's): the world's axes, origin at world (CENTRE x, y 0, CENTRE z
 other piece is modelled round its own origin, on the floor it stands on. Sizes the game depends on are the constants of
 the first block (SHORT_MEASURE_CONCEPTS.md -> Build brief).
 """
+import contextlib
 import json
 import math
 import os
+import random
 import runpy
 import sys
 
@@ -84,7 +86,7 @@ HATCH_SILL = -0.145
 LADDER_X, LADDER_Z, LADDER_HALF, RUNG_FIRST, RUNG, RUNGS = -28.2, -23.04, 0.28, 0.2, 0.245, 9
 BALCONY = (-10.2, -27.2, -23.9)                 # edge x, z, z
 BALCONY_DOOR = (-26.1, -25.0)
-YARD_WINDOW = (-17.5, -16.4, UP + 0.1, 5.13)    # tall enough to step out of onto the lean-to's roof
+YARD_WINDOW = (-17.4, -16.5, 4.15, 4.9)         # over the lean-to's roof: a window only, nobody gets through it
 YARD_ROOF = (-19.1, -15.7, 3.1, 0.4, 1.72)      # x, x, height at the wall, tan, length
 ALLEY_ROOF = (-21.75, -15.9, 2.95, 0.38, 1.38)
 HOOD = (-21.2, -18.0, 2.95, 0.36, 1.5)
@@ -327,6 +329,16 @@ class ShortMeasure(Garrison):
             self.solid(name, (x - h, foot, z - h), (x + h, top, z + h), block=0.05)
 
     # -- the two houses ----------------------------------------------------------------------------
+    @contextlib.contextmanager
+    def drawing(self, draws):
+        """Leaves the random sequence `draws` numbers further, whatever is drawn inside: what is built after it keeps its shape."""
+        after = random.Random()
+        after.setstate(self.rng.getstate())
+        if draws:
+            after.getrandbits(32 * draws)
+        yield
+        self.rng.setstate(after.getstate())
+
     def house(self):
         self.range("House")
         self.walls()
@@ -359,7 +371,8 @@ class ShortMeasure(Garrison):
         north_holes = [(-26.1, -25.3, 1.1, 1.8), (-21.0, -20.0, 1.15, 1.9), (-25.8, -25.0, 4.15, 4.85), (-20.9, -19.8, 4.15, 4.95)]
         self.shell("Wall_North", True, NL, WL, EL, foot, VALLEY - 0.18, north_holes, solid_to=VALLEY)
         south_holes = [(YARD_DOOR[0], YARD_DOOR[1], 0.0, HEAD), guards_window, YARD_WINDOW, (-21.0, -20.4, 4.15, 4.8)]
-        self.shell("Wall_South", True, SL, WL, EL, foot, S_EAVE - 0.18, door_low(south_holes), old=True, solid_to=S_EAVE)
+        with self.drawing(2717):    # as many as when the yard window went down to the floor
+            self.shell("Wall_South", True, SL, WL, EL, foot, S_EAVE - 0.18, door_low(south_holes), old=True, solid_to=S_EAVE)
         # the shared wall
         doors = [(STORE_DOOR[0], STORE_DOOR[1], 0.0, HEAD), (CASK_DOOR[0], CASK_DOOR[1], 0.0, HEAD), (HEARTH_X - 1.1, HEARTH_X + 1.1, 0.0, 2.9), (GUARDS_DOOR[0], GUARDS_DOOR[1], 0.0, HEAD)]
         doors_up = [(KEEPER_DOOR[0], KEEPER_DOOR[1], UP, UP + HEAD), (HEARTH_X - 0.55, HEARTH_X + 0.55, UP, VALLEY - 0.1)] + [(a, b, UP, UP + HEAD) for a, b in ROOM_DOORS]
@@ -417,10 +430,12 @@ class ShortMeasure(Garrison):
                                                      (True, SL, YARD_DOOR[0], YARD_DOOR[1], -0.02, HEAD, 0.24), (True, ZP, STORE_DOOR[0], STORE_DOOR[1], 0.0, HEAD, 0.2),
                                                      (True, ZP, CASK_DOOR[0], CASK_DOOR[1], 0.0, HEAD, 0.2), (True, ZP, GUARDS_DOOR[0], GUARDS_DOOR[1], 0.0, HEAD, 0.2),
                                                      (False, KX, SERVICE_DOOR[0], SERVICE_DOOR[1], 0.0, HEAD, 0.17), (False, KX, DORM_DOOR[0], DORM_DOOR[1], UP, UP + HEAD, 0.17),
-                                                     (False, EL, BALCONY_DOOR[0], BALCONY_DOOR[1], UP, UP + HEAD, 0.22), (True, ZP, KEEPER_DOOR[0], KEEPER_DOOR[1], UP, UP + HEAD, 0.2),
-                                                     (True, SL, YARD_WINDOW[0], YARD_WINDOW[1], YARD_WINDOW[2], YARD_WINDOW[3], 0.22)) \
-                + tuple((True, ZP, a, b, UP, UP + HEAD, 0.2) for a, b in ROOM_DOORS):
-            self.trim(along_x, line, a, b, y0, head, thick=thick, sill=y0 > UP)
+                                                     (False, EL, BALCONY_DOOR[0], BALCONY_DOOR[1], UP, UP + HEAD, 0.22), (True, ZP, KEEPER_DOOR[0], KEEPER_DOOR[1], UP, UP + HEAD, 0.2)):
+            self.trim(along_x, line, a, b, y0, head, thick=thick, sill=False)
+        with self.drawing(35):      # as many as the frame of the old opening
+            self.window(True, SL, *YARD_WINDOW, -1.0, (0.95, 0.95))
+        for a, b in ROOM_DOORS:
+            self.trim(True, ZP, a, b, UP, UP + HEAD, thick=0.2, sill=False)
         self.trim(False, GX, COUNTER_HATCH[0], COUNTER_HATCH[1], COUNTER_HATCH[2], COUNTER_HATCH[3])
         # the rubble sill
         e, w, s, n = X1 + 0.1, X0 - 0.1, Z0 - 0.1, Z1 + 0.1
@@ -643,9 +658,10 @@ class ShortMeasure(Garrison):
             for s in (-0.3, 0.0, 0.25):
                 props.box((c + s - 0.012, UP + 1.57, z + 0.03), (c + s + 0.012, UP + 1.6, z + 0.11), 2, WOOD)
         self.shirt(-19.95, UP + 1.55, SL + 0.15)
-        # the balcony door stands open into room 3, the yard window's tall shutter into room 2
+        # the balcony door stands open into room 3
         self.leaf("Leaf_Balcony", (EL - 0.16, UP + 0.02, BALCONY_DOOR[1] + 0.02), 180.0 + 8.0, 1.06, HEAD - 0.07)
-        self.leaf("Leaf_YardWindow", (YARD_WINDOW[0] - 0.03, UP + 0.12, SL + 0.16), -90.0 - 6.0, 1.06, YARD_WINDOW[3] - YARD_WINDOW[2] - 0.05)
+        with self.drawing(140):     # as many as the tall shutter that hung here
+            pass
 
     # -- outside -----------------------------------------------------------------------------------
     def steps(self, tag, along_x, line, out, a, b, tops, deep, foot):
