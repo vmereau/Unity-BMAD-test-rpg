@@ -3101,3 +3101,9 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   warns. Older than the furnishing pass's last part.
 - **The garrison's Watchman sees nobody on the ground:** the tower's deck and breastwork hide everything within his 8 m sight range. Kept, as it leaves
   the night way into the garrison open; a longer sight range for a man on a tower would make him a real danger.
+- **Weak spots of the seven new heads:** hard hairline at the temples (Doctor, WorkerF, GuardC), smudged brow (GuardD), dark cheek folds
+  (WorkerG), faint seam (WorkerE).
+- **The inner gate's leaves are still graybox** (two brown panels in every view of the square), as are the flags' emblem and the Farm: left for a
+  design decision.
+- **Not tested with a real key press or by ear:** the pass's Play checks call the game's own methods, and the test player made no footstep noise, so
+  owners hearing a trespasser behind them is unchecked. The bunks have no sleeper yet.
