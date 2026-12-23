@@ -250,6 +250,127 @@ namespace Tests.EditMode
             far.End();
         }
 
+        // --- Walking up to it ---
+
+        private const float WALK_SPEED = 3f, TURN_SPEED = 400f;
+
+        // A body that does what the walk says, as PlayerController.Drive does. Returns the state it ended in.
+        private static LadderApproach.State Walk(LadderApproach walk, Transform body, float seconds, bool stuck = false,
+            System.Action<Vector3> eachFrame = null)
+        {
+            var state = LadderApproach.State.Walking;
+            for (float t = 0f; t < seconds; t += STEP)
+            {
+                state = walk.Tick(body.position, body.forward, STEP);
+                if (state == LadderApproach.State.Arrived || state == LadderApproach.State.Blocked) return state;
+                body.rotation = Quaternion.RotateTowards(body.rotation, Quaternion.LookRotation(walk.Facing), TURN_SPEED * STEP);
+                if (!stuck) body.position += walk.Direction * Mathf.Min(WALK_SPEED * STEP, walk.StepLimit);
+                eachFrame?.Invoke(body.position);
+            }
+            return state;
+        }
+
+        [Test]
+        public void WalkingUp_EndsAtTheRungs_FacingThem()
+        {
+            Ladder ladder = MakeLadder(6f);
+            Vector3 start = ladder.PointAt(0f, 0f);
+            Transform body = MakeBody(start + new Vector3(2f, 0f, -0.5f));
+            var walk = new LadderApproach(ladder, LadderEnd.Foot, new[] { start });
+            Assert.AreEqual(LadderApproach.State.Arrived, Walk(walk, body, 5f));
+            Assert.LessOrEqual(Vector3.Distance(start, body.position), ladder.Config.walkUpArriveDistance + 0.001f);
+            Assert.LessOrEqual(Vector3.Angle(body.forward, ladder.ClimbRotation * Vector3.forward), ladder.Config.walkUpFacingAngle + 0.01f);
+        }
+
+        [Test]
+        public void WalkingUp_TurnsOnTheSpot_WhenAlreadyThere()
+        {
+            Ladder ladder = MakeLadder(6f);
+            Vector3 start = ladder.PointAt(0f, 0f);
+            Transform body = MakeBody(start);
+            body.rotation = ladder.ClimbRotation * Quaternion.Euler(0f, 90f, 0f);
+            var walk = new LadderApproach(ladder, LadderEnd.Foot, new[] { start });
+            Assert.AreEqual(LadderApproach.State.Turning, walk.Tick(body.position, body.forward, STEP));
+            Assert.AreEqual(Vector3.zero, walk.Direction);
+            Assert.AreEqual(LadderApproach.State.Arrived, Walk(walk, body, 5f));
+            Assert.AreEqual(start, body.position);
+            Assert.LessOrEqual(Vector3.Angle(body.forward, ladder.ClimbRotation * Vector3.forward), ladder.Config.walkUpFacingAngle + 0.01f);
+        }
+
+        [Test]
+        public void WalkingUp_InPlaceAndFacing_ArrivesAtOnce()
+        {
+            Ladder ladder = MakeLadder(6f);
+            Vector3 start = ladder.PointAt(0f, 0f);
+            var walk = new LadderApproach(ladder, LadderEnd.Foot, new[] { start });
+            Assert.AreEqual(LadderApproach.State.Arrived, walk.Tick(start, ladder.ClimbRotation * Vector3.forward, STEP));
+        }
+
+        [Test]
+        public void WalkingUp_FollowsItsCorners_RoundAHatch()
+        {
+            Ladder ladder = MakeLadder(6f);
+            Vector3 start = ladder.TopStand, corner = start + new Vector3(1.5f, 0f, -0.2f);
+            Transform body = MakeBody(corner + new Vector3(0f, 0f, -2f));
+            var walk = new LadderApproach(ladder, LadderEnd.Top, new[] { corner, start });
+            float closest = float.MaxValue, before = LadderApproach.Length(body.position, new[] { corner, start });
+            Assert.AreEqual(3.51f, before, 0.02f);
+            Assert.AreEqual(LadderApproach.State.Arrived, Walk(walk, body, 5f, false,
+                at => closest = Mathf.Min(closest, Vector3.Distance(at, corner))));
+            Assert.LessOrEqual(closest, ladder.Config.walkUpArriveDistance + 0.001f, "cut the corner");
+        }
+
+        [Test]
+        public void WalkingUp_HeldUp_IsBlocked()
+        {
+            Ladder ladder = MakeLadder(6f);
+            Vector3 start = ladder.PointAt(0f, 0f);
+            Transform body = MakeBody(start + Vector3.right * 2f);
+            var walk = new LadderApproach(ladder, LadderEnd.Foot, new[] { start });
+            Assert.AreEqual(LadderApproach.State.Blocked, Walk(walk, body, 5f, true));
+        }
+
+        [Test]
+        public void WalkingUp_ScrapingAlongTooSlowly_IsBlockedInTheEnd()
+        {
+            Ladder ladder = MakeLadder(6f);
+            Vector3 start = ladder.PointAt(0f, 0f);
+            Transform body = MakeBody(start + Vector3.right * 4.5f);
+            var walk = new LadderApproach(ladder, LadderEnd.Foot, new[] { start });
+            var state = LadderApproach.State.Walking;
+            float t = 0f;
+            for (; t < 30f && state == LadderApproach.State.Walking; t += STEP)
+            {
+                state = walk.Tick(body.position, body.forward, STEP);
+                body.position += walk.Direction * (0.3f * STEP); // always some progress
+            }
+            Assert.AreEqual(LadderApproach.State.Blocked, state);
+            Assert.AreEqual(ladder.Config.walkUpLongestTime, t, 0.1f);
+        }
+
+        [Test]
+        public void WalkingUp_ATurnThatCannotEnd_StillGetsOn()
+        {
+            Ladder ladder = MakeLadder(6f);
+            Vector3 start = ladder.PointAt(0f, 0f);
+            var walk = new LadderApproach(ladder, LadderEnd.Foot, new[] { start });
+            var state = LadderApproach.State.Turning;
+            for (float t = 0f; t < ladder.Config.walkUpBlockedTime + 0.1f; t += STEP) state = walk.Tick(start, Vector3.right, STEP);
+            Assert.AreEqual(LadderApproach.State.Arrived, state);
+        }
+
+        [Test]
+        public void WalkingUp_TheStickHeldAtThePress_CancelsOnlyOnceMovedAgain()
+        {
+            Vector2 diagonal = new Vector2(1f, 1f).normalized, held = Vector2.one;
+            Assert.IsFalse(PlayerClimbing.IsNewMove(diagonal, ref held), "still held");
+            Assert.IsFalse(PlayerClimbing.IsNewMove(Vector2.up, ref held), "one of the two keys let go first");
+            Assert.IsTrue(PlayerClimbing.IsNewMove(diagonal, ref held), "a key added");
+            Assert.IsTrue(PlayerClimbing.IsNewMove(-diagonal, ref held), "the other way");
+            Assert.IsFalse(PlayerClimbing.IsNewMove(Vector2.zero, ref held));
+            Assert.IsTrue(PlayerClimbing.IsNewMove(Vector2.up, ref held), "let go, then moved");
+        }
+
         // --- Chasing ---
 
         [Test]

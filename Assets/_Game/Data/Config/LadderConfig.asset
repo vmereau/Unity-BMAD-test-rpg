@@ -19,6 +19,12 @@ MonoBehaviour:
   letGoPush: 0.5
   topStepTime: 1.25
   clipBlend: 0.18
+  walkUpLongest: 5
+  walkUpArriveDistance: 0.08
+  walkUpFacingAngle: 12
+  walkUpBlockedTime: 0.6
+  walkUpLeastProgress: 0.1
+  walkUpLongestTime: 5
   climberGap: 2.1
   npcPathCost: 3
   npcBlockedTime: 1

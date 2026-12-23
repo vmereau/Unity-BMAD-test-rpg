@@ -26,6 +26,20 @@ namespace Game.World
         [Tooltip("Blend (s) into and between the climb clips.")]
         [Min(0f)] public float clipBlend = 0.18f;
 
+        [Header("Walking up to it (player)")]
+        [Tooltip("Longest walk (m) to the ladder's end before getting on. Further, or with no path, the player slides onto it.")]
+        [Min(0f)] public float walkUpLongest = 5f;
+        [Tooltip("Metres from a point of that walk that count as there.")]
+        [Min(0.02f)] public float walkUpArriveDistance = 0.08f;
+        [Tooltip("Degrees off the ladder's facing at which the player gets on.")]
+        [Range(1f, 90f)] public float walkUpFacingAngle = 12f;
+        [Tooltip("Seconds without getting closer before the walk counts as blocked.")]
+        [Min(0.1f)] public float walkUpBlockedTime = 0.6f;
+        [Tooltip("Metres that count as getting closer.")]
+        [Min(0.01f)] public float walkUpLeastProgress = 0.1f;
+        [Tooltip("Longest the walk may take in all (s), then it counts as blocked too.")]
+        [Min(0.5f)] public float walkUpLongestTime = 5f;
+
         [Header("Sharing a ladder")]
         [Tooltip("Least height (m) between the feet of two climbers.")]
         [Min(0.5f)] public float climberGap = 2.1f;

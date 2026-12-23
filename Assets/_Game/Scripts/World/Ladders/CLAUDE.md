@@ -13,6 +13,7 @@
 | `Ladder` | The scene object (`IInteractable`). Its transform is the middle of the rungs at floor level; its forward is the way a climber faces. Builds its `NavMeshLink` in `Start`. Holds the list of climbers. Not saved. |
 | `LadderRules` | Pure rules: clip phase, who may get on, the gap between climbers, when an NPC goes back (`LadderRulesTests`). |
 | `LadderClimb` | One climb, player or NPC: getting on → climbing → step onto the deck. The owner calls `Tick`, copies `Position` / `Rotation` to the body, and **must call `End()`**, or the ladder stays taken. |
+| `LadderApproach` | The player's walk to an end before the climb: corners, then the turn to the rungs. Plain logic, `PlayerClimbing` moves the body. |
 | `NpcLadderUser` | On `NPC_base Variant`: crosses ladder links, steps aside for others, falls when hit. |
 | `LadderSkinSO` (`Data/World/Ladders/LadderSkin_*`) | What a ladder looks like: stringers, rungs, materials. Look only. Three: `PalisadeLog`, `HutWood`, `Iron` |
 | `LadderVisualBuilder` (`Editor/World/`) | Dresses a ladder for its height and skin: mesh (`Art/Environment/Camp/Generated/Ladder_<skin>_<mm>`, shared), colliders, outline |
@@ -28,6 +29,8 @@
    `Tools/World/Ladders/Refit Ladders In Open Scenes`.
 3. NavMesh within 0.6 m of both ends (`FootStand`, `TopStand`: yellow spheres when selected), else one warning and NPCs
    can't use it. Rebake first. The hatch must clear a standing body all the way up.
+   The player walks to where the climb starts (`PointAt(0, 0)`, 0.42 m from the rungs, and `TopStand`) when the NavMesh reaches
+   within 0.5 m of it; else he slides on.
 4. Any height works: the rungs (0.245 m apart, two per 0.49 m loop) are **counted down from the deck** (`LadderRules.RungHeight`),
    none lower than 0.1 m. Every skin puts a rung's top 0.02 m above its height, where soles and palms go.
 

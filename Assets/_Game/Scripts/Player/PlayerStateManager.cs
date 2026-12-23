@@ -29,6 +29,7 @@ namespace Game.Player
         private CharacterController _characterController;
         private PlayerAnimationDriver _playerAnimator;
         private float _lastGroundedTime;
+        private int _climbEndFrame = -1; // the Jump that lets go of a ladder, at its foot too, isn't a jump as well
 
         /// <summary>
         /// True when the player is airborne after a coyote-time grace window.
@@ -100,6 +101,7 @@ namespace Game.Player
             if (IsClimbing == value) return;
             if (value) SetSneaking(false);
             IsClimbing = value;
+            if (!value) _climbEndFrame = Time.frameCount;
             _lastGroundedTime = falling ? float.MinValue : Time.time; // let go: falling at once, no jump off thin air
             GameLog.Info(TAG, $"IsClimbing: {value}");
         }
@@ -647,7 +649,7 @@ namespace Game.Player
         /// True when the player is allowed to jump (state gates only; isGrounded not checked here). Allowed during an attack
         /// (jump-cancel): PlayerCombat cancels the swing once airborne.
         /// </summary>
-        public bool CanJump() => !IsUnderLowRoof && !IsSwimming && !IsDrinking && EvaluateCanJump(IsBusy, IsAirborne, IsDodging, IsBlocking);
+        public bool CanJump() => Time.frameCount != _climbEndFrame && !IsUnderLowRoof && !IsSwimming && !IsDrinking && EvaluateCanJump(IsBusy, IsAirborne, IsDodging, IsBlocking);
 
         /// <summary>Pure jump gate (tested in PlayerStateManagerTests). Attacking is deliberately not an input (jump-cancel).</summary>
         public static bool EvaluateCanJump(bool isBusy, bool isAirborne, bool isDodging, bool isBlocking) =>

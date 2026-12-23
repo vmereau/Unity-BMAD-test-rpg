@@ -23,6 +23,7 @@ namespace Game.Player
         [SerializeField] private StaminaSystem _staminaSystem;
 
         private PlayerStateManager _stateManager;
+        private PlayerController _controller;
         private InputSystem_Actions _input;
         private float _staminaDebt;
         private bool _exhausted;
@@ -47,6 +48,7 @@ namespace Game.Player
         private void Awake()
         {
             _stateManager = GetComponent<PlayerStateManager>();
+            _controller = GetComponent<PlayerController>();
             if (_config == null)
             {
                 GameLog.Error(TAG, "PlayerConfigSO not assigned — PlayerMovementStamina disabled (movement is free)");
@@ -100,6 +102,7 @@ namespace Game.Player
             sprintHeld && !_exhausted && _staminaSystem != null && _stateManager.IsAggroed
             && _stateManager.CanMove() && !_stateManager.IsSwimming && !_stateManager.IsSneaking
             && !_stateManager.IsAiming && !_stateManager.IsDrinking && !_stateManager.IsDodging
+            && (_controller == null || !_controller.IsDriven)
             && _input.Player.Move.ReadValue<Vector2>().sqrMagnitude > MOVE_INPUT_THRESHOLD_SQR;
 
         /// <summary>

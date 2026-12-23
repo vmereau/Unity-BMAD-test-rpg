@@ -33,6 +33,27 @@ namespace Game.Player
             _verticalVelocity = GROUNDED_VELOCITY;
             if (_fallDamage != null) _fallDamage.ResetFall(); // a teleport is never a fall
         }
+
+        private bool _driven;
+        private Vector3 _driveDirection, _driveFacing;
+        private float _driveStep;
+
+        /// <summary>A <see cref="Drive"/> waits for this frame's Update: he will walk, whatever Sprint says.</summary>
+        public bool IsDriven => _driven;
+
+        /// <summary>
+        /// This frame the body walks along <paramref name="direction"/> (unit or zero, horizontal) at most
+        /// <paramref name="step"/> metres and turns to <paramref name="facing"/>, whatever the input. Walk speed, same
+        /// collisions, gravity and animation. For one frame: call it again every frame, before this component's Update.
+        /// </summary>
+        public void Drive(Vector3 direction, float step, Vector3 facing)
+        {
+            _driven = true;
+            _driveDirection = direction;
+            _driveStep = step;
+            _driveFacing = facing;
+        }
+
         private PlayerStateManager _stateManager;
         private PlayerSwimming _swimming;
         private PlayerMovementStamina _movementStamina;
@@ -102,6 +123,8 @@ namespace Game.Player
 
         private void Update()
         {
+            bool driven = _driven;
+            _driven = false; // for this frame only, even when nothing below moves the body
             if (_characterController == null || _config == null)
                 return;
 
@@ -122,7 +145,7 @@ namespace Game.Player
                 ApplyJump();
                 ApplyGravity();
             }
-            ApplyMovement();
+            ApplyMovement(driven);
         }
 
         private void ApplyJump()
@@ -156,13 +179,14 @@ namespace Game.Player
                 _config.swimRiseSpeed, Time.deltaTime);
         }
 
-        private void ApplyMovement()
+        private void ApplyMovement(bool driven)
         {
             Vector2 rawInput = _input.Player.Move.ReadValue<Vector2>();
             Vector2 moveInput = rawInput;
 
             if(_stateManager != null && !_stateManager.CanMove()) {
                 moveInput = new Vector2(0f, 0f);
+                driven = false;
             }
 
             // Attack wind-up: no movement (PlayerAttackStep moves the swing), but the raw input still turns the player
@@ -178,6 +202,14 @@ namespace Game.Player
             if (DialogueStage.IsStaged)
             {
                 FaceSpeaker(turnDelta);
+            }
+            // --- Driven (PlayerClimbing walking up to a ladder): ahead of lock-on, or he would walk there sideways ---
+            else if (driven)
+            {
+                moveDir = _driveDirection;
+                if (_driveFacing.sqrMagnitude > 0.01f)
+                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(_driveFacing),
+                        _config.rotationSpeed * turnDelta);
             }
             // --- Lock-on movement branch ---
             else if (_lockOnSystem != null && _lockOnSystem.IsLockedOn)
@@ -256,7 +288,8 @@ namespace Game.Player
             else if (_stateManager != null && _stateManager.IsSneaking)
                 currentSpeed = _config.sneakSpeed;
             else
-                currentSpeed = isSprinting ? _config.runSpeed : _config.walkSpeed;
+                currentSpeed = isSprinting && !driven ? _config.runSpeed : _config.walkSpeed;
+            if (driven && Time.deltaTime > 0f) currentSpeed = Mathf.Min(currentSpeed, _driveStep / Time.deltaTime); // no overshoot
             Vector3 velocity = moveDir * (currentSpeed * hitStopFactor) + Vector3.up * _verticalVelocity;
             _characterController.Move(velocity * Time.deltaTime);
         }
