@@ -39,6 +39,13 @@ public class NpcSkinToneTests
         ("CampGuard/NPC_CompanyGuard_FarmWatch", "Olive"), ("CampGuard/NPC_CompanyGuard_NorthPost", "Olive"),
         ("CampGuard/NPC_CompanyGuard_QuarryRoad", "Fair"), ("CampGuard/NPC_CompanyGuard_NightPatrol", "Fair"),
         ("CampGuard/NPC_CompanyGuard_UnderkeepDay", "Olive"), ("CampGuard/NPC_CompanyGuard_UnderkeepNight", "Deep"),
+        // The camp polish pass (Editor/NPCs/CampCast): new workers and guards, the innkeeper and the doctor.
+        ("CampWorker/NPC_CampWorker_Quarry6", "Deep"), ("CampWorker/NPC_CampWorker_Quarry7", "Fair"),
+        ("CampWorker/NPC_CampWorker_Field6", "Weathered"), ("CampWorker/NPC_CampWorker_Timber6", "Fair"),
+        ("CampWorker/NPC_CampWorker_Timber7", "Weathered"), ("CampWorker/NPC_CampWorker_Dock1", "Deep"),
+        ("CampGuard/NPC_CompanyGuard_Sergeant", "Fair"), ("CampGuard/NPC_CompanyGuard_FortRoad", "Fair"),
+        ("CampGuard/NPC_CompanyGuard_Watchman", "Olive"), ("CampGuard/NPC_CompanyGuard_CompanyYard", "Fair"),
+        ("Innkeeper/NPC_Innkeeper", "Fair"), ("Doctor/NPC_Doctor", "Fair"),
     };
 
     private GameObject _root;
@@ -262,7 +269,7 @@ public class NpcSkinToneTests
             Assert.AreEqual(baseRef, head.GetFloat("_SkinRefLuminance"), 1e-6f, $"{head.name}: base ref luminance (same tone transform at the neck)");
             Assert.AreEqual(0f, head.GetFloat("_SkinToneStrength"), 1e-6f, $"{head.name}: untoned by default");
         }
-        Assert.AreEqual(54, heads, "shipped head materials (14 painted / portrait + 4 Meshy: spec-npc-meshy-heads + 14 talking: spec-npc-talking-heads-batch-1, -2 + 8 portrait / painted and their 8 talking: spec-camp-worker-roster + Jean, Gorm and Cassius, portrait and talking)");
+        Assert.AreEqual(68, heads, "shipped head materials (14 painted / portrait + 4 Meshy: spec-npc-meshy-heads + 14 talking: spec-npc-talking-heads-batch-1, -2 + 8 portrait / painted and their 8 talking: spec-camp-worker-roster + Jean, Gorm and Cassius, portrait and talking + the 7 heads of the camp cast, portrait and talking)");
     }
 
     [Test]

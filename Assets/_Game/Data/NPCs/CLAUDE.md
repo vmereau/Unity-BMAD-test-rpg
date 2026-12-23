@@ -116,13 +116,25 @@ how it fights in its lore, not its rank (a crew boss or a gang head who is no tr
 
 | Tier (`_combatStyle`) | Who | `_comboHitsMax` | NPCs |
 |---|---|---|---|
-| `CombatStyle_Untrained` | Workers, civilians, clerks and crew bosses | 2 | BarnWorker, BeatenWorker, CampWorker (all eighteen), FieldHand, KitchenHand, QuarryWorker (passive, `DetectionRange` 0: they never fight today; the tier is ready for the arena), TentMate, TimberBoss, BlackSmith, Cook, Storekeeper, FarmReeve, QuarryOverseer, Ebb (arena rung 1); WarehouseManager keeps 1 (a weak clerk) |
-| `CombatStyle_Trained` | Plain guards, gang men, bandits, hunters | 3 | BarnGuard, DockGuard, GateGuard, RacketGuard, WarehouseGuard, CompanyGuard (both), CampGuard (all five), GangDoorman, Silas, StashOwner, LeadHunter, Bandit, Jean (arena rung 3, trainer) |
+| `CombatStyle_Untrained` | Workers, civilians, clerks and crew bosses | 2 | BarnWorker, BeatenWorker, CampWorker (all twenty-four), FieldHand, KitchenHand, QuarryWorker (passive, `DetectionRange` 0: they never fight today; the tier is ready for the arena), TentMate, TimberBoss, BlackSmith, Cook, Storekeeper, Innkeeper, Doctor, FarmReeve, QuarryOverseer, Ebb (arena rung 1); WarehouseManager keeps 1 (a weak clerk) |
+| `CombatStyle_Trained` | Plain guards, gang men, bandits, hunters | 3 | BarnGuard, DockGuard, GateGuard, RacketGuard, WarehouseGuard, CompanyGuard (both), CampGuard (all eleven), GangDoorman, Silas, StashOwner, LeadHunter, Bandit, Jean (arena rung 3, trainer) |
 | `CombatStyle_Expert` | Veteran fighters who rule by force (Voss) | 4 (fists; armed NPCs are clamped to 3 in code) | Warden |
 
 `NpcFightingTierTests` fails on an NPC with no tier style or a combo above its tier: a new NPC needs one (`/NPC:create`
 asks). A man between tiers gets his own style asset named `CombatStyle_<Tier>_<Who>` (the test reads the tier from the name),
 not a code change.
+
+---
+
+## Camp cast (made by commands)
+
+Six workers, four guards, the innkeeper and the doctor come from one table, `Editor/NPCs/CampCast.cs` (their small talk and the storekeeper's and
+the smith's: `CampCastDialogues.cs`). **Commands 1 and 2 ran on 2026-12-23; command 3 has never run.** Order, outside Play: `Tools/NPCs/1. Bake Camp Cast Heads` →
+`2. Create Camp Cast Assets` → `3. Settle Camp Cast` (scene; needs the interiors, the rebuilt canteen and a baked NavMesh).
+
+- Each refuses before any change and names what is missing. A rerun adds and fills empty references; it never puts a value back over a hand edit.
+- After the first run the assets and the scene are the truth, not the table. A man deleted by hand comes back: switch him off, or take him out of the table.
+- A new nameless man = a row in the table, plus his rows in the three `Assigned` tests. `CampCastTests` checks hours, bookings, faces and talk groups.
 
 ---
 

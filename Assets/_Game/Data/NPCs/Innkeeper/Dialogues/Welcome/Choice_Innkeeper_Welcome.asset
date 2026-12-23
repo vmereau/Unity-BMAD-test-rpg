@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Innkeeper_Welcome
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Come in, come in, and mind the step. Wipe your boots if there's anything left of them to wipe. You're new, or you'd have a favourite bench by now.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 6
+  _id: 7410e920ca8cedd4382b9c7fce539c2a
+  choices:
+  - text: Who are you?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 07701ab73b1470b43a23baf88d3707a2, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I'm only looking around.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: bcc332d9feb0abe469bae28633b51a9f, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

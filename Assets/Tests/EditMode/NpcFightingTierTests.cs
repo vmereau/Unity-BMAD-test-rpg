@@ -53,6 +53,13 @@ public class NpcFightingTierTests
         ("CampGuard/NPC_CompanyGuard_SideEntrance", "Trained", 3), ("CampGuard/NPC_CompanyGuard_NorthPost", "Trained", 3),
         ("CampGuard/NPC_CompanyGuard_NightPatrol", "Trained", 3),
         ("CampGuard/NPC_CompanyGuard_UnderkeepDay", "Trained", 3), ("CampGuard/NPC_CompanyGuard_UnderkeepNight", "Trained", 3),
+        // The camp polish pass (Editor/NPCs/CampCast): new workers and guards, the innkeeper and the doctor.
+        ("CampWorker/NPC_CampWorker_Quarry6", "Untrained", 2), ("CampWorker/NPC_CampWorker_Quarry7", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Field6", "Untrained", 2), ("CampWorker/NPC_CampWorker_Timber6", "Untrained", 2),
+        ("CampWorker/NPC_CampWorker_Timber7", "Untrained", 2), ("CampWorker/NPC_CampWorker_Dock1", "Untrained", 2),
+        ("CampGuard/NPC_CompanyGuard_Sergeant", "Trained", 3), ("CampGuard/NPC_CompanyGuard_FortRoad", "Trained", 3),
+        ("CampGuard/NPC_CompanyGuard_Watchman", "Trained", 3), ("CampGuard/NPC_CompanyGuard_CompanyYard", "Trained", 3),
+        ("Innkeeper/NPC_Innkeeper", "Untrained", 2), ("Doctor/NPC_Doctor", "Untrained", 2),
     };
 
     [Test]

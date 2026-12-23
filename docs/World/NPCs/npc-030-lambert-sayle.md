@@ -10,7 +10,7 @@
 > faction: faction-001 (posted by the Company)
 > role: the camp's new doctor
 > personality: precise, tired, dry, decent
-> unity-asset: (proposed) Assets/_Game/Data/NPCs/Doctor/
+> unity-asset: Assets/_Game/Data/NPCs/Doctor/
 > quests-given: (none)
 > quests-involved: (none)
 > events: (none)
@@ -33,8 +33,8 @@ circles, two moles on his right cheek.
 
 Tends the ward of four cots and the treatment room. The carpenter still makes the crutches and the coffins next door.
 
-**Daily rhythm (proposed):** 06–08 in the treatment room, 08–12 and 13–19 in the ward, 12–13 on the porch bench, 19–22 at
-the treatment table, 22–06 asleep in the healer's bed.
+**Daily rhythm:** 06–08 in the treatment room, 08–12 and 13–19 in the ward, 12–13 on the porch, talking with the carpenter, 19–22
+sitting in the treatment room, 22–06 asleep in his bed there.
 
 ---
 

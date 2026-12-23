@@ -60,6 +60,13 @@ public class NpcHeadAppearanceTests
         ("CampGuard/NPC_CompanyGuard_NightPatrol", "GuardBTalking"),
         ("CampGuard/NPC_CompanyGuard_UnderkeepDay", "GuardRightTalking"),
         ("CampGuard/NPC_CompanyGuard_UnderkeepNight", "WarehouseGuardTalking"),
+        // The camp polish pass (Editor/NPCs/CampCast): new workers and guards, the innkeeper and the doctor.
+        ("CampWorker/NPC_CampWorker_Quarry6", "WorkerETalking"), ("CampWorker/NPC_CampWorker_Quarry7", "WorkerFTalking"),
+        ("CampWorker/NPC_CampWorker_Field6", "WorkerGTalking"), ("CampWorker/NPC_CampWorker_Timber6", "WorkerFTalking"),
+        ("CampWorker/NPC_CampWorker_Timber7", "WorkerGTalking"), ("CampWorker/NPC_CampWorker_Dock1", "WorkerETalking"),
+        ("CampGuard/NPC_CompanyGuard_Sergeant", "GuardCTalking"), ("CampGuard/NPC_CompanyGuard_FortRoad", "DockGuardTalking"),
+        ("CampGuard/NPC_CompanyGuard_Watchman", "GuardDTalking"), ("CampGuard/NPC_CompanyGuard_CompanyYard", "GuardLeftTalking"),
+        ("Innkeeper/NPC_Innkeeper", "InnkeeperTalking"), ("Doctor/NPC_Doctor", "DoctorTalking"),
     };
 
     private GameObject _root;

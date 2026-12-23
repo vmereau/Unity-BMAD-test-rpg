@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Glossary_Storekeeper
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: The Storekeeper
+  _displayName: Ambrose Keel
   _group: The Company
   _role: Company storekeeper
   _npc: {fileID: 11400000, guid: 555f185113a4121449d9ad8548f57170, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
-  _note: He runs the Company store from a table in the yard. He doesn't like the prices any more than I do, but he charges them.
+  _note: He runs the Company store, next to the forge. He doesn't like the prices any more than I do, but he charges them.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
   _appearsIn: []

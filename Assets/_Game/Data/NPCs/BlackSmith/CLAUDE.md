@@ -64,5 +64,7 @@ Edric grew up in a small village, the son of a blacksmith. When his father retir
 | NPCEntity | `Assets/_Game/Data/NPCs/BlackSmith/NPC_Blacksmith.asset` |
 | Teachings | One topic, `Teachings/Training/` ("What can you teach me?", `Mem_Blacksmith_Training`): rows +1 Strength (default training curve, cap 30) and Smithing (10 LP + 80 gold). The Smithing row is gated by the gate-only `Mem_Blacksmith_Smithing` (no start dialogue, invalidated by `SkillFact_Smithing_Learned`), so it disappears once learned |
 | Smithing recipe | `Dialogues/SmithingRecipe/` ("What should I forge first?", one-shot) + `Mem_Blacksmith_SmithingRecipe` — unlocked by `SkillFact_Smithing_Learned`; the start node's `DialogueFact_blacksmith_smithing_recipe_given` triggers `PlayerReward_blacksmith_smithing_recipe` (`Item_Recipe_ShortIronSword` ×1) |
+| Shown name | `NPC_Blacksmith.entityName` "Edric" |
+| Small talk | `Dialogues/Forge/` and `Dialogues/Rumours/`, always there, provisional, unvoiced. Made, with the shown name, by `Tools/NPCs/2. Create Camp Cast Assets`; not tried in Play yet (2026-12-23) |
 | Shop | `Dialogues/Shop/` ("I need iron") + `Mem_Blacksmith_Shop` — unlocked by `SkillFact_Smithing_Learned`; stock (`Item_IronIngot` ×10, `Weapon_ShortIronSword` ×1) on the `Blacksmith` instance in `StartingTown.unity` |
 | Anvil | `SmithingStation_Anvil` next to Edric in `StartingTown.unity` (needs Smithing) |

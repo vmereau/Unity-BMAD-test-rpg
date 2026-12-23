@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine;
 
 namespace Tests.EditMode
 {
@@ -41,6 +42,9 @@ namespace Tests.EditMode
                     string holder = Regex.Match(found, @"m_PrefabInstance: \{fileID: (-?\d+)").Groups[1].Value;
                     string target = Regex.Match(found, @"m_CorrespondingSourceObject: \{fileID: (-?\d+)").Groups[1].Value;
                     if (!objects.TryGetValue(holder, out string instance)) instance = found;
+                    // The interior kit's beds have both points in their prefab: no override then, unless one was moved by hand.
+                    string source = Regex.Match(found, @"m_CorrespondingSourceObject: \{fileID: -?\d+, guid: ([0-9a-f]+)").Groups[1].Value;
+                    if (source.Length > 0 && !instance.Contains("propertyPath: _npc") && HasOwnPoints(source)) continue;
                     foreach (string point in new[] { "_npcApproach", "_npcSleepAnchor" })
                     {
                         string at = holder == "0" || instance == found
@@ -52,6 +56,13 @@ namespace Tests.EditMode
             }
             Assert.Greater(sleepers, 20, "the scene's sleepers were found");
             Assert.IsEmpty(wrong, string.Join("\n", wrong));
+        }
+
+        private static bool HasOwnPoints(string prefabGuid)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(prefabGuid));
+            var bed = prefab == null ? null : prefab.GetComponentInChildren<Game.World.Bed>(true);
+            return bed != null && bed.IsNpcBed;
         }
     }
 }

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Blacksmith_Forge_Iron
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Company iron? It sulks. You heat it right, you hit it right, and it still finds a way to crack on you. I can make a good blade out of it, but I have to argue with it the whole day.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 2
+  _id: 982e12b40418d4b47ad295b3c9f703d0

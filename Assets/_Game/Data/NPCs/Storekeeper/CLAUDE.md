@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Storekeeper |
-| **Nickname / Known As** | the Storekeeper |
+| **Name** | Ambrose Keel (provisional: everything about him may change) |
+| **Nickname / Known As** | the Storekeeper; "Keel" to those who owe him |
 | **Profession** | Company storekeeper |
 | **Faction / Affiliation** | The Company |
 | **Location** | Company store by the inner gate: behind his counter 06–21, asleep in the back room 21–06 (his: restricted, with the loft; the shop only at night) |
@@ -45,7 +45,7 @@
 
 ## Background
 
-A Company employee who runs the official store. He doesn't enjoy the system or question it. Personal name still to be decided.
+A Company employee who runs the official store. He doesn't enjoy the system or question it.
 
 ---
 
@@ -53,3 +53,12 @@ A Company employee who runs the official store. He doesn't enjoy the system or q
 
 - Never says more than the transaction needs; complete sentences, no small talk
 - Never haggles or sympathizes
+
+---
+
+## Asset Reference
+
+| Asset | Path |
+|-------|------|
+| Shown name | `NPC_Storekeeper.entityName` "Ambrose Keel"; asset, folder, scene object and voice files keep `Storekeeper` |
+| Topics | `Dialogues/Name/` ("Do you have a name?", one-shot), `Dialogues/Store/` (always), next to the shop. Unvoiced, provisional. Made by `Tools/NPCs/2. Create Camp Cast Assets`; not tried in Play yet (2026-12-23) |

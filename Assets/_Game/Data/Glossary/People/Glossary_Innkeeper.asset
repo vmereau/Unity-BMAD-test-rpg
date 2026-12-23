@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_Innkeeper
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Hugh Tarrow
+  _group: The camp
+  _role: innkeeper of The Short Measure
+  _npc: {fileID: 11400000, guid: 3cca775543d98f04db543f4326cc35aa, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: 'He keeps the tavern in the Company yard: pours, sweeps and goes up last. Anyone may sit in the big room. The guards have their corner.'
+  _laterNote: 
+  _laterNoteFact: {fileID: 0}
+  _appearsIn: []
+  _isTrainer: 0
+  _isTrader: 0

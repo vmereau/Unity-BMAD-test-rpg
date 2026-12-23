@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Storekeeper_Store
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: You ask for a thing, I tell you what it costs, and I write it down. That's the whole of it.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: b26dae71f2895e24f958d2107326e529
+  choices:
+  - text: What if I can't pay?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 41eb2bbe79de1d6419458e3096e00c3c, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Could you lower a price?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: c5d4c66e573323f4e9c83feae1239dc7, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Where does all the stock go?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 5fd30f20ef1b1cb4c94e43b5a4232041, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: When are you open?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 779186820d294c0458873251500b3711, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: That's all.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 89a5bfb93aeaee64488b48e4519ddda8, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

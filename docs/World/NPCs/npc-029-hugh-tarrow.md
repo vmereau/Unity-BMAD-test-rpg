@@ -10,7 +10,7 @@
 > faction: none (the house stands on the Company's ground)
 > role: keeper of The Short Measure
 > personality: hearty, patient, discreet
-> unity-asset: (proposed) Assets/_Game/Data/NPCs/Innkeeper/
+> unity-asset: Assets/_Game/Data/NPCs/Innkeeper/
 > quests-given: (none)
 > quests-involved: (none)
 > events: (none)
@@ -34,7 +34,7 @@ moustache, chin shaved. A small burn scar on his left cheekbone.
 The one house in camp where workers and guards drink under the same roof. He gives a newcomer the rules of the room and
 the talk everybody already knows.
 
-**Daily rhythm (proposed):** 07–09 in the kitchen, 09–24 behind the bar, 00–07 asleep in the keeper's room upstairs.
+**Daily rhythm:** 07–09 in the kitchen, 09–24 behind the bar (14–15 a meal at the table beside it), 00–07 asleep in the keeper's room upstairs.
 
 ---
 

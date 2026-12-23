@@ -60,4 +60,18 @@ the rows in `NpcHeadAppearanceTests` / `NpcSkinToneTests`.
 | `Timber4` | Sawyer, timber yard | Warren bank row | `WorkerATalking` | Fair | Sawyer | 6; worker's sandwich |
 | `Timber5` | Sawyer, timber yard | Warren stilt hut | `BlacksmithTalking` | Olive | Philip | 2 |
 
+Six more from the camp cast table (`Data/NPCs/CLAUDE.md` → Camp cast; the assets exist, not in the scene yet (2026-12-23)), on three heads of their own, two men each,
+never in one site, group, table or home:
+
+| Asset | Trade, work spot | Home (bed) | Head | Tone | Voice | Purse / pockets |
+|-------|------------------|------------|------|------|-------|-----------------|
+| `Quarry6` | Quarryman, quarry floor | Stoneworks `Hut_2` | `WorkerETalking` | Deep | Wyatt | 7; bread |
+| `Quarry7` | Mason, Stoneworks stacks | Stoneworks `Hut_3` | `WorkerFTalking` | Fair | Sawyer | 10; salt pork, clay pipe |
+| `Field6` | Field hand, kitchen garden | Shelves `Hovel_4` | `WorkerGTalking` | Weathered | Philip | 4; two onions |
+| `Timber6` | Woodcutter for the canteen | Warren sleeping shed | `WorkerFTalking` | Fair | Philip | 5; apple |
+| `Timber7` | The carpenter (carpenters' shop) | Warren stilt hut | `WorkerGTalking` | Weathered | Wyatt | 13; whittled figure, bread |
+| `Dock1` | Porter, quay and fishery yard | Shelves `Hovel_1` | `WorkerETalking` | Deep | Sawyer | 8; beer, bone dice |
+
+`Timber7` is the carpenter the doctor's lines speak of: he set the camp's bones before Lambert Sayle came. He is still nameless.
+
 The three crowd workers now work at their spots (Mine / Chop / Harvest) instead of standing; their pit evening is unchanged.

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6497232981e61d42abf8ddcb4e1ea99, type: 3}
   m_Name: NPC_Blacksmith
   m_EditorClassIdentifier: Game::Game.NPC.NPCDataSO
-  entityName: Blacksmith
+  entityName: Edric
   _faction: {fileID: 11400000, guid: 1f977c38df2937c41a88dcecaebfd255, type: 2}
   _aidGroup: {fileID: 0}
   _level: 7
@@ -61,6 +61,8 @@ MonoBehaviour:
   nightState: 1
   prefab: {fileID: 2297545385651019628, guid: c2fb5bd3088e331408ebf1a8dbed53d7, type: 3}
   memories:
+  - {fileID: 11400000, guid: b6b92d791d932fb4e9f47cc27a075617, type: 2}
+  - {fileID: 11400000, guid: 4c91419c48edc5d47bff0449fb070603, type: 2}
   - {fileID: 11400000, guid: a4040107c49acb74aaedaa241ba7c6bf, type: 2}
   - {fileID: 11400000, guid: e90ddbb3ab5138c488d9708d19c3ed3a, type: 2}
   - {fileID: 11400000, guid: cc131849df22c9b48ada6610c8432713, type: 2}
@@ -76,6 +78,7 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _recoveryConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
   _startingEquipment: []
