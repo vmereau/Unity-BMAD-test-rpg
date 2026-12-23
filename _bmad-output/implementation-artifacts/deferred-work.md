@@ -3046,8 +3046,8 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 ## The Short Measure (spec-area-1-short-measure, 2026-12-22)
 
 - **Life in the tavern:** a keeper, guests with routines, paid rooms (the beds are furniture), food and ale to buy, loot, locks and keys.
-- **Carpenters' shop and timber yard:** the shop is a graybox at (−41, −1.3); final look with the timber yard's own pass.
-- **Decals stand at their cap (300 of 300):** the next site needs a higher `MAX_DECALS` or fewer marks elsewhere.
+- ~~**Carpenters' shop and timber yard**~~ — done by spec-area-1-timber-yard (2026-12-23).
+- ~~**Decals stand at their cap (300 of 300)**~~ — `MAX_DECALS` is 325 since spec-area-1-timber-yard, 314 used.
 - **Hearths have coals but no flames, chimneys no smoke** (every built site).
 - **Stale hand-edit row `Garrison/GrainStore`** in `hand-edits.json`: matches nothing now; untick it in the Hand Edits window.
 - **`ShortMeasureBuilder` after a changed `HOLES`:** the place command only opens and sinks; the old cells stay open and low, and nothing says so.
@@ -3079,3 +3079,13 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **`fort_ground.json` is older than the ground by the postern** (x 23..27, z −34.5..−29.5, up to 0.7 m): a new capture reshapes the east and back walls' feet.
 - **Climbing in the keep:** for about 4 % of the climb frames the camera is one floor above or below the player (inside the tower, a floor between).
 - **Four "manager != NULL" assertions** in the console during quick Play restarts on 2026-12-22, not traced; none in the last Play session.
+
+## The timber yard and sick house (spec-area-1-timber-yard, 2026-12-23)
+
+- **The healer:** who sets the bones, his bed and hours, patients in the ward, what the treatment room and the medicine cupboard hold.
+- **Nobody works the saw:** no sawing clip (two men, one above and one below).
+- **Stale ground capture:** no generated-prefab builder notices a terrain sculpted after its ground capture: the pieces would float or sink
+  with every test green. One shared check (live heights against the capture) would cover all sites.
+- **Stale prefab:** `CanSeat` does not notice a parts file newer than the prefab when only Not Walkable volumes, lamps, lights, rocks or
+  a box's turn changed (all generated-prefab builders). A hash of the parts file kept in the prefab would.
+- **Stale hand-edit rows `TimberYard/CharcoalClamp`, `Logs_Clamp`, `SeasoningShed`** in `hand-edits.json`: they serve the graybox fallback only.

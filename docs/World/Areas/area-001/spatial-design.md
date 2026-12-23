@@ -215,6 +215,7 @@ Small high places that show who has rank. They already exist; keep their views c
 | O9 | Warren lookout (−42.3, 27.4), deck y 4.3 (built: `WARREN_CONCEPTS.md`) | the gangs' own watch | the arrival gate, the lane to the square, the Wretches' Shelves, the flags |
 | O10 | Meadow hilltop (103, −138), y ≈ 17, outside the camp | whoever comes over the hill from the cave | the den's shelf and the straw bowl below, the farm, the cave mouth, the Tooth, the ruins (not the fort: valley trees) |
 | O11 | Garrison gate tower (−12.4, −31.6), deck y 4.3 (built: `GARRISON_CONCEPTS.md`) · candidate | the guards' watchman (nobody yet) | the fort road, the fields gate, the garrison's yard |
+| O12 | Saw stage (−49.2, −2.2), deck y 2.6 (built: `TIMBER_YARD_CONCEPTS.md`) | nobody yet | the timber yard, the sick house's porch |
 
 ---
 

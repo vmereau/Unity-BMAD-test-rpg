@@ -311,6 +311,14 @@
       "z": -31.6,
       "eye": 5.8,
       "status": "candidate"
+    },
+    {
+      "id": "O12",
+      "name": "Timber yard saw stage",
+      "x": -49.2,
+      "z": -2.2,
+      "eye": 3.6,
+      "status": "exists"
     }
   ],
   "targets": [

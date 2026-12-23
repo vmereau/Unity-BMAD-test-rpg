@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// The graybox yard inside the wood opening. Logs come in at the tally, are sawn, season under the long shed and go to the
+    /// The graybox yard inside the wood opening, built only when a generated prefab can't be seated (TimberYardBuilder, ForgeStoreBuilder). Logs come in at the tally, are sawn, season under the long shed and go to the
     /// carpenters, while offcuts feed the clamp and its charcoal feeds the forge. The Company store stands at the lane's fort road
     /// end. <see cref="Area1SitesBuilder"/> owns the root and validates the layout first.
     /// </summary>

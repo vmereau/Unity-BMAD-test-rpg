@@ -49,7 +49,7 @@ namespace Tests.EditMode
         {
             Refused("{}", "no clutter block");
             Refused(Valid.Replace(@"""version"": 1", @"""version"": 2"), "version");
-            Refused(Valid.Replace(@"""pebble"": 50", @"""pebble"": 1200"), "add up to");
+            Refused(Valid.Replace(@"""pebble"": 50", $@"""pebble"": {MAX_TOTAL}"), "add up to");
             Refused(Valid.Replace(@"""ash"": 4", @"""ashes"": 4"), "unknown kind");
             Refused(Valid.Replace(@"""ash"": 4", @"""ash"": 4.5"), "whole number");
             Refused(Valid.Replace(@"""recipe"": ""fire""", @"""recipe"": ""oven"""), "unknown recipe");

@@ -34,6 +34,7 @@
 | `Capture Forge Store Ground`, `Build Forge Store Prefab`, `Place Forge And Store`, `Reset Forge And Store Restricted Areas` | `ForgeStoreBuilder` | `Prefabs/World/ForgeStore/ForgeStore.prefab` from the model and its parts file; Sites seats it as `TimberYard/ForgeStore` in movable pieces; the place command settles Edric, the Storekeeper, their beds, spots, chests, the anvil, the scales and three restricted areas (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Garrison Ground`, `Build Garrison Prefab`, `Place Area 1 Garrison`, `Reset Garrison Restricted Areas` | `GarrisonBuilder` | `Prefabs/World/Garrison/Garrison.prefab` from the garrison model and its parts file; Sites seats it as the `Garrison` root in movable pieces; the place command settles the six beds, two chests, the table's things, two unused spots and two restricted areas (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Short Measure Ground`, `Build Short Measure Prefab`, `Place Area 1 Short Measure`, `Reset Short Measure Restricted Areas` | `ShortMeasureBuilder` | `Prefabs/World/ShortMeasure/ShortMeasure.prefab` from the tavern model and its parts file; Sites seats it as the `ShortMeasure` root in movable pieces; the place command cuts the cellar's terrain hole and settles four doors, Harl's night spot, the food rack and two restricted areas (pipeline: that folder's `CLAUDE.md`); capture the terrain sculpt, rebake, then paint, scatter and decals |
+| `Capture Timber Yard Ground`, `Build Timber Yard Prefab`, `Place Timber Yard`, `Reset Timber Yard Restricted Areas` | `TimberYardBuilder` | `Prefabs/World/TimberYard/TimberYard.prefab` from the timber yard model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats it as `TimberYard/Yard` in movable pieces. The place command settles the two sawyers, their spots, their noon seat and the two restricted areas; rebake, then the ground |
 | `Build Stoneworks Prefab` | `StoneworksBuilder` | `Prefabs/World/Stoneworks/Stoneworks.prefab` from the Stoneworks model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `WorkshopYard` root in movable pieces and keeps the graybox `Oxen` and `RubbleTip` under it; rebake afterwards, then paint, scatter and decals |
 | `Capture Camp Gates Ground`, `Build Camp Gate Prefabs` | `CampGatesBuilder` | The ground capture the six gates' model is fitted to, then `Prefabs/World/CampGates/<Gate>.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Camp Edge seats `ArrivalGate`, Sites seats `CompoundGate`, `RampGate` (+ `FieldsGate`), `QuarryGate`, `WoodGate`; rebake, then paint, scatter and decals |
 | `Build Dock Gate Prefab` | `DockGateBuilder` | `Prefabs/World/DockGate/DockGate.prefab` from the dock gate model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites places the prefab as the `DockGate` root |
@@ -467,7 +468,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (300, raised from 200 for the Stoneworks, the Warren, the gang corner, the camp gates, the forge court and the garrison) in all, **all 300 used** since the Short Measure: a new route or puddle needs a higher cap.
+  `MAX_DECALS` (325, raised for one site after another, last the timber yard) in all, **314 used**.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -565,6 +566,9 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - `TimberYard/ForgeStore` is an **instance of the generated forge and store prefab** in movable pieces inside the Sites root
   `TimberYard`, seated only while the layout's `forge` and `company-store` are where the model was built
   (`ForgeStoreBuilder.CanSeat`); otherwise Sites logs an error and builds the graybox `Forge` and `CompanyStore`.
+- `TimberYard/Yard` is an **instance of the generated timber yard prefab** in movable pieces in the same root, seated only while
+  the layout's `timber-yard` is where the model was built (`TimberYardBuilder.CanSeat`); otherwise Sites logs an error and
+  builds the graybox yard, shed, shop and clamp.
 - `Garrison` is a Sites root, an **instance of the generated garrison prefab** in movable pieces, seated only while the
   layout's `garrison-barracks` is where the model was built (`GarrisonBuilder.CanSeat`); otherwise
   Sites logs an error and builds the graybox (`Area1Garrison`).
@@ -866,9 +870,9 @@ These author hand-owned geometry once; they are not part of the run order.
   about 1 m apart, and a plan of 24° came out at 37° where the shelf cut into the ramp. Tests: `EastShoreRulesTests`.
 - **A new stony zone takes clutter from the rest of the camp** (a zone with `"clutter": false` in `camp-ground.json` takes none:
   painted, but no rule stones or pebbles; the fort keep's two zones use it): stones and pebbles already sit at their caps, so each
-  new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,196 of the 1,200
-  `CampClutterRules.MAX_TOTAL` allows (raised from 899 / 900 for the Stoneworks, the Warren, the gang corner and the
-  camp gates, on the user's word; 1,178 pieces placed). **A cap is taken over the candidates, before the scene rejects any**: four new
+  new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,252 of the 1,260
+  `CampClutterRules.MAX_TOTAL` allows (raised from 900 site by site, on the user's word, last for the timber yard; 1,195
+  pieces placed). **A cap is taken over the candidates, before the scene rejects any**: four new
   straw candidates under a cap one above the count placed dropped two straws of other sites: run a trial scatter, set each cap just above what it used, and compare the pieces before and after by id
   to prove no other site lost one. `CampClutterRulesTests.Parse_RefusesBrokenData` holds a total over the guard. Beside big rocks it also gets wall-foot straw and grass (a rock's collider
   counts as a wall): delete those and capture. Rock-layer paint left from an old cliff stays through a repaint

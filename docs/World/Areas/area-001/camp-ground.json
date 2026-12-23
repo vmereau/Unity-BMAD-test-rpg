@@ -33,7 +33,8 @@
     { "id": "short-measure-alley", "min": [-32.5, -25.5], "max": [-19, -12.6], "ground": "packed", "edge": 1.5 },
     { "id": "short-measure-front", "min": [-20, -25.5], "max": [-9.5, -12.6], "ground": "packed", "edge": 1.5 },
     { "id": "underkeep-portal", "min": [-8.5, -46], "max": [-1, -34], "ground": "grass", "edge": 1.5, "clutter": false },
-    { "id": "keep-foot", "min": [-6.3, -34.5], "max": [-3, -26.5], "ground": "grass", "edge": 1, "clutter": false }
+    { "id": "keep-foot", "min": [-6.3, -34.5], "max": [-3, -26.5], "ground": "grass", "edge": 1, "clutter": false },
+    { "id": "timber-yard", "min": [-56, -24], "max": [-31.5, 1.6], "ground": "packed", "edge": 1.5, "clutter": false }
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -122,7 +123,13 @@
     { "id": "short-measure-hatch", "ground": "trodden", "width": 1.5, "points": [[-28.2, -22.7], [-28.2, -25.4]] },
     { "id": "short-measure-alley", "ground": "trodden", "width": 1.5, "points": [[-30, -12.5], [-29.3, -16.5], [-29.2, -20.1], [-30, -25.4]] },
     { "id": "short-measure-yard", "ground": "trodden", "width": 1.5, "points": [[-15.05, -29.6], [-15.4, -32], [-16.5, -34.9]] },
-    { "id": "underkeep-walk", "ground": "trodden", "width": 3.0, "points": [[-3.9, -40], [-6.2, -39.8], [-7.9, -39.2], [-10, -37.2], [-12.4, -35]] }
+    { "id": "underkeep-walk", "ground": "trodden", "width": 3.0, "points": [[-3.9, -40], [-6.2, -39.8], [-7.9, -39.2], [-10, -37.2], [-12.4, -35]] },
+    { "id": "timber-porch", "ground": "trodden", "width": 2.2, "points": [[-31, -5.8], [-38, -6.6], [-41.8, -9.6]] },
+    { "id": "timber-stage", "ground": "trodden", "width": 1.5, "points": [[-41.8, -9.9], [-45.6, -9.4], [-47.1, -8.2]] },
+    { "id": "timber-shop-door", "ground": "trodden", "width": 1.5, "points": [[-40, -7], [-38.4, -5.8], [-37.8, -4.6]] },
+    { "id": "timber-road", "ground": "trodden", "width": 1.5, "points": [[-46, 4.6], [-45.6, 1.6], [-45.2, -4.4], [-45.5, -7.9], [-45.6, -9.4]] },
+    { "id": "timber-passage", "ground": "trodden", "width": 1.5, "points": [[-45, -9.6], [-47.1, -10.2], [-47.8, -12], [-47.5, -16.4]] },
+    { "id": "timber-dead-house", "ground": "trodden", "width": 1.2, "points": [[-47, -17.1], [-47.5, -18], [-47.5, -19.3]] }
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -200,7 +207,12 @@
     { "at": [-33.2, -37.4], "radius": 2.6, "ground": "trodden" },
     { "at": [-4.7, -38.3], "radius": 1.4, "ground": "trodden" },
     { "at": [-4.9, -40.4], "radius": 1.5, "ground": "trodden" },
-    { "at": [-5.4, -44], "radius": 1.2, "ground": "stony" }
+    { "at": [-5.4, -44], "radius": 1.2, "ground": "stony" },
+    { "at": [-39.6, -10.5], "radius": 0.9, "ground": "wet" },
+    { "at": [-46.7, -18.9], "radius": 0.6, "ground": "wet" },
+    { "at": [-46.2, 0.4], "radius": 0.8, "ground": "wet" },
+    { "at": [-43.3, -6.9], "radius": 2.0, "ground": "trodden" },
+    { "at": [-48.6, -7.4], "radius": 1.6, "ground": "trodden" }
   ],
   "waterlineTop": -1.0,
   "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },
@@ -208,7 +220,7 @@
     "version": 1,
     "_about": "Camp ground clutter (spec-area-1-camp-ground-clutter): small kit pieces scattered by Tools/World/Scatter Area 1 Camp Clutter. cells: expected pieces per 1 m cell (stony: times the Stony weight; rockFoot: at a camp rock or cliff foot; wallFoot: at a wall foot, times the Stony weight). recipes: pieces round an anchor. caps: most pieces per kind.",
     "seed": 7,
-    "caps": { "stone": 410, "pebble": 575, "rubble": 23, "chips": 32, "bark": 32, "straw": 29, "charcoal": 49, "ash": 46 },
+    "caps": { "stone": 410, "pebble": 575, "rubble": 23, "chips": 60, "bark": 60, "straw": 29, "charcoal": 49, "ash": 46 },
     "cells": {
       "stony": { "stone": 0.6, "pebble": 1.1 },
       "rockFoot": { "stone": 0.9, "pebble": 1.0, "rubble": 0.12 },
@@ -219,6 +231,7 @@
       "fire": { "charcoal": 12, "ash": 9, "stone": 2 },
       "basket": { "charcoal": 6, "ash": 6, "stone": 3 },
       "wood": { "chips": 3, "bark": 4 },
+      "hewing": { "chips": 8, "bark": 4 },
       "goods": { "straw": 2 }
     },
     "anchors": [
@@ -262,11 +275,17 @@
       { "id": "gang-firewood", "recipe": "wood", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/FirewoodStack", "footprint": 0.8, "radius": 1.3 },
       { "id": "gang-market", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/MarketFront", "footprint": 1.3, "radius": 0.9, "underCover": true },
       { "id": "gang-landing-casks", "recipe": "goods", "path": "Area1_Blockout/TentCamp/MafiaZone/GangCorner/Pieces/LandingCasks", "footprint": 0.7, "radius": 0.9 },
-      { "id": "wood-gate-block", "recipe": "wood", "path": "Area1_Blockout/WoodGate/Pieces/Block", "radius": 0.9 },
+      { "id": "wood-gate-block", "recipe": "wood", "path": "Area1_Blockout/WoodGate/Pieces/Block", "footprint": 0.35, "radius": 0.7 },
       { "id": "fields-gate-box", "recipe": "goods", "path": "Area1_Blockout/RampGate/FieldsGate/Pieces/Box", "radius": 0.6 },
-      { "id": "garrison-fire", "recipe": "mark", "path": "Outskirts/SouthWestCamp/SM_FireCamp_01b", "footprint": 0.8, "radius": 0.9 }
+      { "id": "garrison-fire", "recipe": "mark", "path": "Outskirts/SouthWestCamp/SM_FireCamp_01b", "footprint": 0.8, "radius": 0.9 },
+      { "id": "timber-beam", "recipe": "hewing", "path": "Area1_Blockout/TimberYard/Yard/Pieces/HewingBeam", "footprint": 0.9, "radius": 1.2 },
+      { "id": "timber-block", "recipe": "wood", "path": "Area1_Blockout/TimberYard/Yard/Pieces/HewingBlock", "footprint": 0.4, "radius": 0.9 },
+      { "id": "timber-logs", "recipe": "wood", "path": "Area1_Blockout/TimberYard/Yard/Pieces/LogStack", "footprint": 1.0, "radius": 1.3 },
+      { "id": "timber-brazier", "recipe": "mark", "path": "Area1_Blockout/TimberYard/Yard/Pieces/Brazier", "footprint": 0.3, "radius": 0.6 }
     ],
     "areas": [
+      { "id": "timber-stage", "at": [-46.0, -4.4], "radius": 1.4, "counts": { "chips": 6, "bark": 5 } },
+      { "id": "timber-shop-bay", "at": [-36.2, 2.3], "radius": 1.6, "counts": { "chips": 5 } },
       { "id": "broken-stretch", "at": [2.8, 54.4], "radius": 3.6, "counts": { "stone": 16, "pebble": 18, "rubble": 2, "chips": 2, "bark": 4 } },
       { "id": "dock-gateway", "at": [25.6, 59.2], "radius": 2.4, "counts": { "stone": 10, "pebble": 14 } },
       { "id": "gate-path", "at": [28.6, 58.8], "radius": 2.4, "counts": { "stone": 7, "pebble": 12, "bark": 1 } },
@@ -349,7 +368,11 @@
       { "line": "garrison-porch-walk", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "garrison-barracks-walk", "kind": "prints", "width": 1.0, "tile": 2 },
       { "id": "short-measure-porch", "points": [[-9.9, -19.6], [-7.6, -18.6], [-4.7, -15]], "kind": "prints", "width": 1.0, "tile": 2 },
-      { "id": "short-measure-kitchen", "points": [[-30, -12.5], [-29.3, -16.5], [-29.2, -20.1]], "kind": "prints", "width": 1.0, "tile": 2 }
+      { "id": "short-measure-kitchen", "points": [[-30, -12.5], [-29.3, -16.5], [-29.2, -20.1]], "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "timber-porch", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "line": "timber-stage", "kind": "prints", "width": 1.0, "tile": 2 },
+      { "id": "timber-skid-ruts", "points": [[-53.4, 4.9], [-50.6, 5.0], [-46.8, 5.4]], "kind": "ruts", "width": 1.9, "tile": 4 },
+      { "id": "timber-handcart", "points": [[-45.4, -9.8], [-47.2, -10.6], [-47.9, -12.6], [-47.8, -16.6]], "kind": "ruts", "width": 1.2, "tile": 4 }
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
     "anchors": { "recipes": ["fire", "basket", "mark"], "kind": "ash", "scale": 1.0 }

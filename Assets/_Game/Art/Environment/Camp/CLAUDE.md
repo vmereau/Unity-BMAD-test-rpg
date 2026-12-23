@@ -51,6 +51,9 @@
 > that replaced its alehouse and grain store (two joined houses, common room with a gallery, guards' corner, guest rooms,
 > cellar, back alley; captures, prompts, build brief, as built): `SHORT_MEASURE_CONCEPTS.md`; its model and prefab pipeline:
 > `Prefabs/World/ShortMeasure/CLAUDE.md`.
+> The timber yard inside the wood gate (saw stage, carpenters' shop, drying shed, sick house with its dead-house; captures,
+> prompts, build brief, as built): `TIMBER_YARD_CONCEPTS.md`; its model and prefab pipeline:
+> `Prefabs/World/TimberYard/CLAUDE.md`.
 
 ---
 
@@ -87,6 +90,8 @@ a parts file; same library, on the hut shell's wood; see `Prefabs/World/EastCour
 its script loads the east court's; fitted to a ground capture of the bank; see `Prefabs/World/WretchesShelves/CLAUDE.md`),
 `warren` (gallery, lookout, loft house, stilt hut, bridges, den, shed and yard pieces in one FBX with a parts file;
 its script loads the Wretches' Shelves'; see `Prefabs/World/Warren/CLAUDE.md`),
+`timber yard` (saw stage, shop, drying shed, sick house, dead-house and yard pieces in one FBX with a parts file; its script
+loads the garrison's; see `Prefabs/World/TimberYard/CLAUDE.md`),
 `wilderness gate` (the dock gate's gateway alone: its script loads the
 dock gate's and exports two of its parts).
 

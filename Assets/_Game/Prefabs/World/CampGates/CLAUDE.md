@@ -53,7 +53,7 @@ The six prefabs are **generated**: never edit them or their scene instances' mes
 | `FortGate` | `Gateway` (squared posts, 13 pointed logs on the lintel), `Torches`, `Leaf_S`, `Leaf_N` | two on `Torches` |
 | `FieldsGate` | `Gateway` (with the straw sheaf), `Hurdle`, `Box` | — |
 | `QuarryGate` | `Gateway` (propped posts, no lintel), `PropStones` (chalk tallies), `TollBar`, `Bucket` | — |
-| `WoodGate` | `Gateway` (with the horn), `Leaf` (saplings, flat against the outside wall), `Block` (with the axe) | — |
+| `WoodGate` | `Gateway` (with the horn), `Leaf` (saplings, flat against the outside wall), `Block` (with the axe; since 2026-12-23 by the north post: the timber yard's skids and way in took its place in the south) | — |
 
 Lights carry `ClockNightLight` (off by day and in edit mode); judge them in Play only. The gangway
 joins the two arrival decks, so either ladder reaches both.

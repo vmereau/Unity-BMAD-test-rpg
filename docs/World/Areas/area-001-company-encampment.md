@@ -59,10 +59,11 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
 - **Dock guard post** — a small enterable guard house in the palisade corner by the compound gate, with a lockup cage, a tally shed where goods are counted, and an alarm bell. It watches the gate and the delivery road, and with fishing moved away, workers have no reason to be at the docks at night.
 - **Company Road** — the one clean surface in the camp: 5 m of cobbles from the warehouse through the tents and the inner gate to the fort's foot entrance, past the mud the workers walk in.
 - **Timberworks** — the yard inside the wood opening, on the Company side of the inner gate, doing for wood what the Stoneworks does for stone. A lane runs from the wood road to the fort road.
-  - **Timber yard** — log stacks, handcarts, a tally board, the tool shelter and a roofed sawpit by the opening.
-  - **Seasoning shed** — a long open-sided roof over plank stacks. Wood dries here before use.
-  - **Carpenters' shop** — a room and an open bay by the wood gate, turning out palisade stakes, fort beams and cart wheels. The cooper's lean-to at its east end makes barrels for the smokehouse.
-  - **Charcoal clamp** — an earth mound behind the shed, burning offcuts into fuel for the forge.
+  - **Timber yard** — logs come in by the wood gate and roll down two skids onto a raised saw stage under the bank, with the lower sawyer working beneath it. Two sawyers hew beams in the yard. The charcoal burns in the Black Firs, not here.
+  - **Drying shed** — an open-sided roof over plank stacks. Wood dries here before use.
+  - **Carpenters' shop** — a closed tool room and a bay open to the wood road, turning out beams, cart wheels, crutches and coffins.
+  - **Sick house** — when the Company's barber-surgeon left to run the gang, nobody replaced him. The carpenter had the saws and the bench, so he sets the bones now: a porch, a ward of four cots, and a treatment room only he may enter. Nobody tends it yet.
+  - **Dead-house** — a lean-to in the pocket behind it, with coffins and numbered stakes that carry no names.
   - **Forge** — Edric's bigger forge on the lane, stone-backed and open to it, with a small room for him. It replaces the open-air anvil in the yard.
 - **Company store** — the Storekeeper's building at the lane's east end, by the commute. He still works outside it for now.
 - **Garrison quarter** — the ground under the fort ramp, south of the Timberworks. A closed quarter: the backs of its buildings and short log walls shut it in. A gate tower with the alarm bell stands over the main gate on the fort road; a second gate opens on the north alley, and the tavern's guards' corner has a door to the yard. The yard is for the Company's members only. It is built to guard the ramp gate. Its armoury and the tavern's ration store are later theft targets for the worker path; the docks and warehouse hold the early ones, and the fort comes last.

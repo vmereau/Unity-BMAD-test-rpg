@@ -276,13 +276,20 @@ Sites builds only when the prefab cannot be seated; of them the built yard reads
 
 ## Timberworks
 
-The yard inside the wood opening keeps the root name `TimberYard`; Sites builds it from
-`Editor/World/Area1Timberworks` and the `timber-yard`, `forge`, `company-store`, `seasoning-shed`, `carpenters-shop`
-and `charcoal-clamp` features of `layout.json`. Reference: `Art/Artworks/Starting area/Timber yard.png`.
+The yard inside the wood opening keeps the root name `TimberYard`, a Sites root holding two generated prefabs in movable
+pieces: `Yard` and `ForgeStore`.
 
-- Wood comes in at the tally, is sawn, seasons under the long open shed and goes to the carpenters, while offcuts feed
-  the clamp and its charcoal feeds the forge.
-- The carpenters' shop is a 9 × 6 m graybox by the wood gate (−41, −1.3) since the tavern took its plot: final look open.
+- **`TimberYard/Yard`** (plot x −54..−31.8, z −24..2; `Prefabs/World/TimberYard/CLAUDE.md`, look `TIMBER_YARD_CONCEPTS.md`): logs
+  roll from the gate road down the skids onto the saw stage under the bank (deck y 2.6, a way under it), planks dry in the
+  shed along the lane, the carpenters' shop opens on the wood road. The carpenter also sets the camp's bones: the sick
+  house (porch, ward with four cots, treatment room) on the south side, the dead-house in the pocket behind it.
+- The way in from the wood gate is x −46..−44, z 4.6 → −9; the passage to the dead-house runs at x −47.5 between the sick
+  house and the bank. Keep both clear.
+- `CampWorker_Timber4` chops at `HewingBlock`, `_Timber5` at `HewingBeam`; both sit on `Camp/TimberYard/Seat_Shelter_Log` at
+  noon. After moving either piece run `Tools/World/Place Timber Yard`.
+- `RA_SickHouseTreatment` (always) and `RA_CarpentersToolRoom` (21–06), the Company's, are hand-owned. The rest is free. The
+  cots and the healer's bed are furniture until the healer has a spec.
+- Ground: zone, lines and spots `timber-*` of `camp-ground.json`.
 - `path-timberworks` is paint only, so moving it needs a terrain run. It leaves the wood road at x −30 and joins the fort
   road at z −10.5.
 - The forge and the Company store are one generated range, `TimberYard/ForgeStore` (forge, cart passage with a loft over
@@ -782,7 +789,7 @@ Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_Compan
 | `Camp/WorkGangTents` | `Bed_Field1..5` (`Bed_FloorPallet` in `WorkGangTents/Tent_0..4`, owned, "Worker's bed"; `Bed_Field5`'s approach is on the tent's back side, a sack blocks the front), `Seat_FireRing_Log_A` / `_Log_B` / `_Stool` round the fire ring (−59.4, 28.2) |
 | `Camp/Garrison` | `GuardBed_FarmWatch` / `_QuarryRoad` / `_SideEntrance` / `_NorthPost` (`Bed_WorkerPallet` on the barracks floor, seated by `Place Area 1 Garrison`, owned, "Guard's bunk"; NightPatrol hot-bunks in FarmWatch's), `Seat_Well_Bench` by the garrison well (under 1.2 m) |
 | `Camp/Farm` | `Seat_Well_Bench` by the farm well (the field hands' noon) |
-| `Camp/TimberYard` | `Seat_Shelter_Log` (the sawyers' noon) |
+| `Camp/TimberYard` | `Seat_Shelter_Log` (the sawyers' noon, by the hewing block; seated by `Place Timber Yard`) |
 | `Camp/Warren` | `Seat_CourtFire_Bench`, `Seat_CourtFire_Stool` by the Warren's court fire |
 
 - Own board huts: `PlayersZone/worker-hut-02 (4)` (Quarry3), `(11)` (Timber1), `(12)` (Timber2): `WorkerBed_<Key>`

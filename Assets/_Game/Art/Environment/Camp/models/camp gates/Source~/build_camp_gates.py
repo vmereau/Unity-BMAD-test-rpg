@@ -120,7 +120,7 @@ WD_POST_TOPS = (4.4, 4.65)
 WD_CLEAR = 3.75
 WD_LINTEL_R = 0.2
 WD_LEAF = (4.9, 3.0)                 # one leaf of saplings, folded flat against the outside of the palisade, north
-WD_BLOCK = (1.45, -3.35)
+WD_BLOCK = (2.72, 1.73)                # north of the road: the timber yard's skids and the way into it are south
 WD_HORN_Y = 1.85
 
 
@@ -940,7 +940,7 @@ def wood(g):
     # the one leaf of saplings, folded flat against the palisade's outside face, north
     p = g.piece("Leaf", -WD_POST_R - 0.18, half + 0.1, yaw=-90.0)
     leaf(p, "sapling", WD_LEAF[0], WD_LEAF[1], 1, rng)
-    # the chopping block with the axe in it, inside the south post
+    # the chopping block with the axe in it, inside the north post
     p = g.piece("Block", WD_BLOCK[0], WD_BLOCK[1])
     m, iron = p.meshes["Mesh"], p.meshes["Iron"]
     low = min(p.g(x, z) for x in (-0.3, 0.3) for z in (-0.3, 0.3))

@@ -154,7 +154,7 @@ namespace Game.Editor.World
             public float[] Anchor(string name) => Numbers(Anchors[name]);
         }
 
-        private static float[] Numbers(JToken list)
+        internal static float[] Numbers(JToken list)
         {
             var array = (JArray)list;
             var values = new float[array.Count];
@@ -162,9 +162,9 @@ namespace Game.Editor.World
             return values;
         }
 
-        private static bool IsNumbers(JToken token, int count) => token is JArray array && array.Count == count && GuardPostBuilder.AllNumbers(array);
+        internal static bool IsNumbers(JToken token, int count) => token is JArray array && array.Count == count && GuardPostBuilder.AllNumbers(array);
 
-        private static bool IsBox(float[] b) => b[1] > b[0] && b[3] > b[2] && b[5] > b[4];
+        internal static bool IsBox(float[] b) => b[1] > b[0] && b[3] > b[2] && b[5] > b[4];
 
         /// <summary>Reads the facts from a parts file. False, with what is wrong, when a field is missing or malformed.</summary>
         public static bool TryRead(JObject parts, out Facts facts, out string problem)
@@ -333,7 +333,7 @@ namespace Game.Editor.World
             return true;
         }
 
-        private static bool SamePiece(Transform holder, JToken piece)
+        internal static bool SamePiece(Transform holder, JToken piece)
         {
             if (Vector3.Distance(holder.localPosition, GuardPostBuilder.Vector(piece["position"])) > 0.01f
                 || Quaternion.Angle(holder.localRotation, Quaternion.Euler(0f, (float)piece["yaw"], 0f)) > 0.1f) return false;

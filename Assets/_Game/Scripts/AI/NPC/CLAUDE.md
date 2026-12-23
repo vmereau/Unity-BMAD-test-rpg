@@ -252,7 +252,7 @@
   12–13 and 19–22 Talk by the Stoneworks fire corner (no seat there: the kit's fire seats and the road lane take the room).
   `Timber1..3`: 21–05 Sleep, 05–18 Work Chop at the wood camp (two stumps, the log pile), 18–21 Sit in the Warren court
   (`Camp/Warren/Seat_CourtFire_Bench` A / B, `_Stool`). `Timber4..5`: 22–06 Sleep in the Warren, 06–12 / 13–19 Work Chop at
-  the timber yard, 12–13 Sit on `Camp/TimberYard/Seat_Shelter_Log`, 19–22 Talk in the Warren court.
+  the timber yard (the hewing block and the beam: their spots follow the pieces, `Place Timber Yard`), 12–13 Sit on `Camp/TimberYard/Seat_Shelter_Log`, 19–22 Talk in the Warren court.
   Guards (`NPCs/Company/CompanyGuard_<Post>`, data `Data/NPCs/CampGuard/`): `FarmWatch` 06–18 Patrol
   `NpcPatrolRoutes/CompanyGuard_FarmWatch` (five field points), 18–22 Talk at the garrison well with `QuarryRoad`, 22–06
   Sleep `Camp/Garrison/GuardBed_FarmWatch`; `QuarryRoad` 06–18 Stand at the quarry yard, then as FarmWatch (`GuardBed_QuarryRoad`);

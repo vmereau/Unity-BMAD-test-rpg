@@ -621,7 +621,20 @@ namespace Game.Editor.World
             Area1CampInterior.BuildWorkGangTents(Area1BlockoutBuilder.Position(features[WORK_GANG_FEATURE]), tent, terrain, stone, NewRoot(root.transform, WORK_GANG));
             Area1CampInterior.BuildLatrine(Area1BlockoutBuilder.Position(features[LATRINE_FEATURE]), terrain, timber, stone, NewRoot(root.transform, LATRINE));
             Transform timberworks = NewRoot(root.transform, TIMBER_YARD);
-            Area1Timberworks.BuildReceivingYard(Area1BlockoutBuilder.Position(features[TIMBER_YARD_FEATURE]), terrain, timber, timberworks);
+            // The yard, the carpenters' shop, the drying shed and the sick house are one generated prefab in movable pieces
+            // (TimberYardBuilder). Without it, or with a layout that moved the yard, the graybox yard, sheds and clamp.
+            Vector2 yardOfTimberAt = Area1BlockoutBuilder.Position(features[TIMBER_YARD_FEATURE]);
+            bool timberSeated = TimberYardBuilder.CanSeat(yardOfTimberAt, out TimberYardBuilder.Facts timberFacts, out string timberProblem);
+            if (timberSeated) TimberYardBuilder.Instantiate(timberworks, timberFacts);
+            else
+            {
+                GameLog.Error(TAG, $"{timberProblem}: built the graybox timber yard instead. If the yard was placed before, RA_SickHouseTreatment, RA_CarpentersToolRoom and " +
+                                   "Camp/TimberYard/Seat_Shelter_Log still stand where its rooms were: switch them off until the prefab is seated again.");
+                Area1Timberworks.BuildReceivingYard(yardOfTimberAt, terrain, timber, timberworks);
+                Area1Timberworks.BuildSeasoningShed(Area1BlockoutBuilder.Position(features[SEASONING_SHED_FEATURE]), terrain, timber, timberworks);
+                Area1Timberworks.BuildCarpentersShop(Area1BlockoutBuilder.Position(features[CARPENTERS_SHOP_FEATURE]), terrain, timber, timberworks);
+                Area1Timberworks.BuildCharcoalClamp(Area1BlockoutBuilder.Position(features[CHARCOAL_CLAMP_FEATURE]), terrain, timber, stone, timberworks);
+            }
             // The forge and the Company store are one generated range (ForgeStoreBuilder), a child of this root so the sheds'
             // paths stay as they were. Without the prefab, or with a layout that moved either, the two graybox houses.
             Vector2 forgeAt = Area1BlockoutBuilder.Position(features[FORGE_FEATURE]), storeAt = Area1BlockoutBuilder.Position(features[COMPANY_STORE_FEATURE]);
@@ -633,9 +646,6 @@ namespace Game.Editor.World
                 Area1Timberworks.BuildForge(forgeAt, terrain, timber, stone, timberworks);
                 Area1Timberworks.BuildCompanyStore(storeAt, terrain, timber, stone, timberworks);
             }
-            Area1Timberworks.BuildSeasoningShed(Area1BlockoutBuilder.Position(features[SEASONING_SHED_FEATURE]), terrain, timber, timberworks);
-            Area1Timberworks.BuildCarpentersShop(Area1BlockoutBuilder.Position(features[CARPENTERS_SHOP_FEATURE]), terrain, timber, timberworks);
-            Area1Timberworks.BuildCharcoalClamp(Area1BlockoutBuilder.Position(features[CHARCOAL_CLAMP_FEATURE]), terrain, timber, stone, timberworks);
             // The garrison is one generated prefab in movable pieces (GarrisonBuilder); only the workers' graves are still built
             // here, beside them. Without the prefab, or with a layout that moved the barracks, the graybox quarter.
             bool garrisonSeated = GarrisonBuilder.CanSeat(Area1BlockoutBuilder.Position(features[GARRISON_BARRACKS_FEATURE]), out GarrisonBuilder.Facts garrisonFacts, out string garrisonProblem);
@@ -757,6 +767,7 @@ namespace Game.Editor.World
                 StoneworksBuilder.Seat(root.transform.Find(WORKSHOP_YARD), yardFacts);
                 StoneworksBuilder.SettleMasons(root.transform.Find(WORKSHOP_YARD));
             }
+            if (timberSeated) TimberYardBuilder.Seat(root.transform.Find(TIMBER_YARD + "/" + TimberYardBuilder.ROOT), timberFacts);
             if (forgeSeated) ForgeStoreBuilder.Seat(root.transform.Find(TIMBER_YARD + "/" + ForgeStoreBuilder.ROOT), forgeFacts);
             if (garrisonSeated) GarrisonBuilder.Seat(root.transform.Find(GARRISON), garrisonFacts);
             if (tavernSeated) ShortMeasureBuilder.Seat(root.transform.Find(ShortMeasureBuilder.ROOT), tavernFacts);
