@@ -22,6 +22,7 @@ MonoBehaviour:
   _note: A quay porter who fights in the pit at night. He doesn't say why he needs the money, but he needs it badly.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
-  _appearsIn: []
+  _appearsIn:
+  - {fileID: 11400000, guid: 3d05c1f987e53cd44bebd86336357190, type: 2}
   _isTrainer: 0
   _isTrader: 0

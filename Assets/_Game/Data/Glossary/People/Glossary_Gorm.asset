@@ -22,6 +22,7 @@ MonoBehaviour:
   _note: A big quarryman who fights in the pit in the evening. Silas says his blows break a man's guard.
   _laterNote: I put him down in the pit. He took it quietly, like a man who's used to losing to stone, not to men.
   _laterNoteFact: {fileID: 11400000, guid: b53ff8bf759cc954daa83135a921dc61, type: 2}
-  _appearsIn: []
+  _appearsIn:
+  - {fileID: 11400000, guid: 3d05c1f987e53cd44bebd86336357190, type: 2}
   _isTrainer: 0
   _isTrader: 0

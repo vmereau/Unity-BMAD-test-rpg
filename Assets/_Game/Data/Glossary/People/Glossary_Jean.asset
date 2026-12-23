@@ -22,6 +22,7 @@ MonoBehaviour:
   _note: A scarred fighter who sits by the pit all day. He has no time for anyone who hasn't won a fight in it.
   _laterNote: Since I won in the pit he talks to me like a fighter. He teaches the kick, fistfighting and strength, for a price.
   _laterNoteFact: {fileID: 11400000, guid: 67c1994ce55526c40b4a82b5dd1ac6b5, type: 2}
-  _appearsIn: []
+  _appearsIn:
+  - {fileID: 11400000, guid: 3d05c1f987e53cd44bebd86336357190, type: 2}
   _isTrainer: 1
   _isTrader: 0

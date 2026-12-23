@@ -22,6 +22,7 @@ MonoBehaviour:
   _note: The Kingpin's champion. He has never lost in the pit, and he makes sure everyone knows it.
   _laterNote: I beat him in front of the whole pit. The camp has a new champion, and it isn't him.
   _laterNoteFact: {fileID: 11400000, guid: e0957dd275f01844fa1f43b5b8d80a8f, type: 2}
-  _appearsIn: []
+  _appearsIn:
+  - {fileID: 11400000, guid: 3d05c1f987e53cd44bebd86336357190, type: 2}
   _isTrainer: 0
   _isTrader: 0
