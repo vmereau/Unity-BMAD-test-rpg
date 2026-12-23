@@ -1,6 +1,6 @@
 # World Index — Echoes of the Fallen
 
-> Last updated: 2026-11-15
+> Last updated: 2026-12-23
 > Source of truth for all world entities. Read this first before any design or implementation task.
 > Full docs at `docs/World/`. Quest specs at `docs/World/Quests/`. Unity assets at `Assets/_Game/Data/`.
 
@@ -10,7 +10,7 @@
 
 | ID | Name | Region | Status | Key NPCs | Key Quests |
 |----|------|--------|--------|----------|------------|
-| area-001 | Company Encampment | Frontier | draft | npc-001..019 | quest-001, quest-002, WardensErrand, TitheBarnShortfall, WolvesAtTheFarm |
+| area-001 | Company Encampment | Frontier | draft | npc-001..030 | quest-001, quest-002, WardensErrand, TitheBarnShortfall, WolvesAtTheFarm |
 
 ---
 
@@ -46,6 +46,8 @@
 | npc-026 | Jean | area-001 — fight pit fighters' bench (06–23) / by the crowd's fire (23–06) | The Arena Fighter: rung 3, trainer for the kick, fistfighting and Strength (spec-arena-fights) | none | draft |
 | npc-027 | Gorm | area-001 — work spot by day / the pit's fighters' corner (19–23) | Arena rung 2, the heavy quarryman (spec-arena-fights) | Company worker | draft |
 | npc-028 | Cassius | area-001 — by the gang house by day / by the pit (19–23) | The pit's champion, last rung (spec-arena-fights) | the gang | draft |
+| npc-029 | Hugh Tarrow (Innkeeper) | area-001 — The Short Measure | Service NPC, generic for now | none | draft (provisional) |
+| npc-030 | Lambert Sayle (Doctor) | area-001 — sick house, timber yard | Service NPC, the camp's new doctor, generic for now | faction-001 | draft (provisional) |
 
 ---
 

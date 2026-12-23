@@ -5,7 +5,7 @@
 > name: Company Encampment
 > status: draft
 > region: Frontier (remote, sealed by mountain ranges)
-> npcs: npc-001, npc-002, npc-003, npc-004, npc-005, npc-006, npc-007, npc-008
+> npcs: npc-001, npc-002, npc-003, npc-004, npc-005, npc-006, npc-007, npc-008, npc-029, npc-030
 > quests: quest-001, quest-002
 > events: event-001, event-002, event-003
 > factions: faction-001, faction-002, faction-003
@@ -62,14 +62,14 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
   - **Timber yard** — logs come in by the wood gate and roll down two skids onto a raised saw stage under the bank, with the lower sawyer working beneath it. Two sawyers hew beams in the yard. The charcoal burns in the Black Firs, not here.
   - **Drying shed** — an open-sided roof over plank stacks. Wood dries here before use.
   - **Carpenters' shop** — a closed tool room and a bay open to the wood road, turning out beams, cart wheels, crutches and coffins.
-  - **Sick house** — when the Company's barber-surgeon left to run the gang, nobody replaced him. The carpenter had the saws and the bench, so he sets the bones now: a porch, a ward of four cots, and a treatment room only he may enter. Nobody tends it yet.
+  - **Sick house** — when the Company's barber-surgeon left to run the gang, the post stood empty and the carpenter, who had the saws and the bench, set the bones. The Company has now sent a doctor, Lambert Sayle (npc-030), a newcomer who never met the old one: a porch, a ward of four cots, and a treatment room only he may enter. The carpenter still makes the crutches and the coffins.
   - **Dead-house** — a lean-to in the pocket behind it, with coffins and numbered stakes that carry no names.
   - **Forge** — Edric's bigger forge on the lane, stone-backed and open to it, with a small room for him. It replaces the open-air anvil in the yard.
-- **Company store** — the Storekeeper's building at the lane's east end, by the commute. He still works outside it for now.
+- **Company store** — the building of the storekeeper, Ambrose Keel (a provisional name), at the lane's east end, by the commute. He serves behind his counter by day and sleeps in the back room.
 - **Garrison quarter** — the ground under the fort ramp, south of the Timberworks. A closed quarter: the backs of its buildings and short log walls shut it in. A gate tower with the alarm bell stands over the main gate on the fort road; a second gate opens on the north alley, and the tavern's guards' corner has a door to the yard. The yard is for the Company's members only. It is built to guard the ramp gate. Its armoury and the tavern's ration store are later theft targets for the worker path; the docks and warehouse hold the early ones, and the fort comes last.
   - **Barracks** — rank-and-file guards, along the palisade. The stone end nearest the ramp gate is the locked armoury.
   - **Company staff house** — shared lodging for lower employees: the Debt Manager, the steward under Voss and other low-ranking staff. The false ledgers are in its ledger room. Workers deal with the Debt Manager at a pay hatch on the road side, behind a queue rail, and never go inside.
-  - **The Short Measure** — the camp's tavern: the old alehouse and a taller hall joined into one two-storey house. A common room open to everyone, with a gallery and three guest rooms and a dormitory for travellers; a guards' corner for the Company's men, with a door to the garrison's yard; behind, a kitchen on the back alley, the ration store and a beer cellar. Workers eat at the canteen on their own side.
+  - **The Short Measure** — the camp's tavern: the old alehouse and a taller hall joined into one two-storey house. A common room open to everyone, with a gallery and three guest rooms and a dormitory for travellers; a guards' corner for the Company's men, with a door to the garrison's yard; behind, a kitchen on the back alley, the ration store and a beer cellar. Workers eat at the canteen on their own side. Hugh Tarrow (npc-029) keeps the house.
   - **Drill yard** — pells, a guards' well and straw butts with the bank behind them. The guards' mess and an arms bench stand by the fire.
   - **Workers' graves** — on the low bank, with numbers on stakes and no names (not in the scene today: left out of the garrison's art pass).
   - **Reserved ground** — plots are kept for kennels and a barber-surgeon.
@@ -155,6 +155,8 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 | npc-006 | The Warden | Camp authority. Main antagonist. Issues tasks, enforces order. | Company house / camp center |
 | npc-007 | Racket Guard | Extorts newcomers at exits. | Camp exits |
 | npc-008 | The False Friend | Befriends player, leads them to robbery. | Neutral zone / camp |
+| npc-029 | Hugh Tarrow | Innkeeper, generic for now. Knows what everybody knows. | The Short Measure |
+| npc-030 | Lambert Sayle | Doctor sent by the Company, new in camp. Generic for now. | Sick house |
 
 ---
 
@@ -260,7 +262,7 @@ No hard resource gate. Endings become available when player's actions and comple
 - **Black market operator** — the gang runs it from its tent; who stands at the counter and what they sell are open
 - **Gang house stash** — where npc-003 keeps it and how quest-001 gets in
 - **Lakeside** — what the open ground is for, and where the field gang sleeps
-- **Camp official shop/trader** — who runs it, company employee or worker?
+- **Camp official shop/trader** — run by a Company employee, Ambrose Keel; his story is still to be designed
 - **Fight club design** — rules, opponent roster, reward structure, reputation effects, which guards bet, and what the Company does when a fighter can't work the next day
 - **NPC roster completion** — names for all stub NPCs, full dialogue seeds
 - **Wood camp quest details** — beyond basic flavor
