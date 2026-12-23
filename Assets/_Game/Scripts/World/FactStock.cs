@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Game.Core;
 using Game.Inventory;
+using Game.Player;
 using UnityEngine;
 
 namespace Game.World
@@ -34,6 +35,8 @@ namespace Game.World
         [Tooltip("The inventory that receives the items (an NPC's InventorySystem).")]
         [SerializeField] private InventorySystem _inventory;
         [SerializeField] private Entry[] _items;
+        [Tooltip("Optional. Also adds the belongings of the origin the player picked (the crate of the quest StolenBelongings).")]
+        [SerializeField] private OriginCatalogSO _pickedOriginBelongings;
 
         [Tooltip("Seconds between fact reads, for computed facts that raise no event.")]
         [SerializeField] private float _pollInterval = 1f;
@@ -50,7 +53,7 @@ namespace Game.World
             {
                 for (int i = 0; i < _facts.Length; i++)
                     if (_facts[i] == null) GameLog.Warn(TAG, $"{name}: _facts[{i}] is empty — skipped");
-                if (_items == null || _items.Length == 0)
+                if ((_items == null || _items.Length == 0) && _pickedOriginBelongings == null)
                     GameLog.Warn(TAG, $"{name}: no items to add");
                 return;
             }
@@ -131,7 +134,7 @@ namespace Game.World
                 ReleaseSave();
                 return;
             }
-            AddStock();
+            AddStock(wsm);
             wsm.SetWorldEvent(_doneFact, true);
             ReleaseSave();
             enabled = false;
@@ -144,12 +147,11 @@ namespace Game.World
             return false;
         }
 
-        private void AddStock()
+        private void AddStock(WorldStateManager wsm)
         {
-            if (_items == null) return;
-            var items = new List<ItemSO>(_items.Length);
-            var counts = new List<int>(_items.Length);
-            for (int i = 0; i < _items.Length; i++)
+            var items = new List<ItemSO>();
+            var counts = new List<int>();
+            for (int i = 0; _items != null && i < _items.Length; i++)
             {
                 // Unity null: a deleted item asset. A real null makes the rules skip the entry.
                 ItemSO item = _items[i].item;
@@ -163,6 +165,15 @@ namespace Game.World
                 items.Add(item);
                 counts.Add(_items[i].count);
             }
+            OriginSO origin = _pickedOriginBelongings != null ? _pickedOriginBelongings.Picked(wsm.GetFact) : null;
+            if (_pickedOriginBelongings != null && origin == null)
+                GameLog.Warn(TAG, $"{name}: no origin fact is set — no belongings to add");
+            if (origin != null)
+                foreach (OriginSO.Belonging belonging in origin.belongings)
+                {
+                    items.Add(belonging.item != null ? belonging.item : null);
+                    counts.Add(belonging.count);
+                }
             int total = 0;
             foreach (int index in FactStockRules.PlanGrants<ItemSO>(items, counts))
             {

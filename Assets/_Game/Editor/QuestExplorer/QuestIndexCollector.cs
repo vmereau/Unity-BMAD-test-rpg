@@ -8,6 +8,7 @@ using Game.Crafting;
 using Game.Dialogue;
 using Game.Inventory;
 using Game.NPC;
+using Game.Player;
 using Game.Progression;
 using Game.Quest;
 using Game.UI;
@@ -26,6 +27,7 @@ namespace Game.Editor.QuestExplorer
     public static class QuestIndexCollector
     {
         private const string TAG = "[QuestExplorer]";
+        private const string HAD_BELONGINGS_LABEL = "New game with an origin that had belongings";
         public const string PREFABS_FOLDER = "Assets/_Game/Prefabs";
         public const string SCENES_FOLDER = "Assets/_Game/Scenes";
         public const string QUEST_EVENTS_PREFAB_PATH = "Assets/_Game/Prefabs/QuestEventsManager.prefab";
@@ -69,6 +71,8 @@ namespace Game.Editor.QuestExplorer
                         AddSceneSetter(s, setter, FactLinkSource.WorldFactTrigger, $"Fact trigger: {setter.name}");
                     foreach (var setter in root.GetComponentsInChildren<DoorLatch>(true))
                         AddSceneSetter(s, setter, FactLinkSource.DoorLatch, $"Door latch: {setter.name}", "_unlatchedFact");
+                    foreach (var save in root.GetComponentsInChildren<SaveSystem>(true))
+                        AddSceneSetter(s, save, FactLinkSource.Origin, HAD_BELONGINGS_LABEL, "_hadBelongingsFact");
                     foreach (var match in root.GetComponentsInChildren<ArenaMatch>(true))
                     {
                         AddSceneSetter(s, match, FactLinkSource.ArenaFight, $"Arena: any win ({match.name})", "_anyWinFact");
@@ -110,6 +114,7 @@ namespace Game.Editor.QuestExplorer
                 "Cooking: first meal discovered by experimenting (CookingUI)");
             AddStorySequenceSetters(s);
             AddArenaFightSetters(s);
+            AddOriginSetters(s);
             return s;
         }
 
@@ -148,6 +153,21 @@ namespace Game.Editor.QuestExplorer
                         Fact = fight.signedUpFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.ArenaFight,
                         Owner = fight, Label = $"Arena: signed up to fight {who} ({fight.name})"
                     });
+            }
+        }
+
+        // OriginSO.originFact: set by PlayerSaveAdapter.ApplyOrigin on the new-game boot. Owner = the origin asset.
+        private static void AddOriginSetters(IndexSources s)
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:" + nameof(OriginSO)))
+            {
+                var origin = AssetDatabase.LoadAssetAtPath<OriginSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (origin == null || origin.originFact == null) continue;
+                s.AssetFactSetters.Add(new FactLink
+                {
+                    Fact = origin.originFact, Kind = FactLinkKind.Setter, Source = FactLinkSource.Origin,
+                    Owner = origin, Label = $"New game as {origin.displayName} ({origin.name})"
+                });
             }
         }
 
@@ -347,6 +367,8 @@ namespace Game.Editor.QuestExplorer
             if (!string.IsNullOrEmpty(stockScriptGuid)) setterScripts[stockScriptGuid] = (FactLinkSource.FactStock, "Stock added", "_doneFact");
             string arenaScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/Arena/ArenaMatch.cs");
             if (!string.IsNullOrEmpty(arenaScriptGuid)) setterScripts[arenaScriptGuid] = (FactLinkSource.ArenaFight, "Arena: any win", "_anyWinFact");
+            string saveScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/Core/Save/SaveSystem.cs");
+            if (!string.IsNullOrEmpty(saveScriptGuid)) setterScripts[saveScriptGuid] = (FactLinkSource.Origin, HAD_BELONGINGS_LABEL, "_hadBelongingsFact");
             var worldByGuid = s.AllFacts.OfType<WorldFact>().ToDictionary(
                 fact => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(fact)));
             // Scene components whose _fact (any Fact) is read: FactRemovedObject.

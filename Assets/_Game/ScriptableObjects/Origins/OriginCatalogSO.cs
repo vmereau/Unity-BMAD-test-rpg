@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.Core;
 using UnityEngine;
@@ -41,6 +42,14 @@ namespace Game.Player
             var fallback = DefaultOrFirst;
             if (fallback == null) GameLog.Error(TAG, "OriginCatalog has no origin — none can be applied");
             return fallback;
+        }
+
+        /// <summary>The origin this game was started with: the one whose fact <paramref name="isTrue"/>, or null.</summary>
+        public OriginSO Picked(Predicate<Fact> isTrue)
+        {
+            foreach (var origin in _origins)
+                if (origin != null && origin.originFact != null && isTrue(origin.originFact)) return origin;
+            return null;
         }
 
         /// <summary>Test / tooling setup.</summary>

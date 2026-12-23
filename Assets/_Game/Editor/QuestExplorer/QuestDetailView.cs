@@ -779,6 +779,7 @@ namespace Game.Editor.QuestExplorer
             FactLinkSource.Pickpocket => "[Pickpocket]",
             FactLinkSource.StorySequence => "[Story]",
             FactLinkSource.ArenaFight => "[Arena]",
+            FactLinkSource.Origin => "[Origin]",
             FactLinkSource.FactionChoiceAct => "[Faction act]",
             FactLinkSource.FactionRewardAct => "[Reward act]",
             _ => source.ToString()

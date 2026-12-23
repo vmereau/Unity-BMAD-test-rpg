@@ -133,6 +133,21 @@ namespace Tests.EditMode
 
         // ── Helpers ───────────────────────────────────────────────────────────
 
+        // The list is kept by an import hook (PlayerRewardsAutoSync) that can miss an asset: that reward is never paid, silently.
+        [Test]
+        public void Shipped_PlayerPrefab_HoldsEveryRewardAsset()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Player/Player.prefab");
+            var info = typeof(PlayerRewards).GetField("_rewards", PRIVATE);
+            Assert.IsNotNull(info, "PlayerRewards._rewards not found");
+            var held = (List<PlayerRewardSO>)info.GetValue(prefab.GetComponentInChildren<PlayerRewards>(true));
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:PlayerRewardSO"))
+            {
+                var reward = UnityEditor.AssetDatabase.LoadAssetAtPath<PlayerRewardSO>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                Assert.Contains(reward, held, $"{reward.name} is never paid: run Game/Dev/Sync Player Rewards to Prefab");
+            }
+        }
+
         private PlayerRewardSO Reward(params ItemReward[] items)
         {
             var reward = Create<PlayerRewardSO>();

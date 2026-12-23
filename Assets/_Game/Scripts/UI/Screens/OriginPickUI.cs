@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Game.Core;
+using Game.Inventory;
 using Game.Player;
 using TMPro;
 using UnityEngine;
@@ -153,14 +154,17 @@ namespace Game.UI
             return origin.skill != null ? origin.skill.displayName : NONE;
         }
 
-        /// <summary>The promised items then "N gold"; empty when the origin arrives with nothing.</summary>
+        /// <summary>The belongings, one line each ("Lockpick ×3", "30 gold"); empty when the origin arrives with nothing.</summary>
         public static List<string> BelongingLines(OriginSO origin)
         {
             var lines = new List<string>();
             if (origin == null || !origin.hasBelongings) return lines;
-            foreach (var item in origin.promisedItems)
-                if (!string.IsNullOrEmpty(item)) lines.Add(item);
-            if (origin.promisedGold > 0) lines.Add($"{origin.promisedGold} gold");
+            foreach (var belonging in origin.belongings)
+            {
+                if (belonging.item == null || belonging.count <= 0) continue;
+                if (belonging.item is GoldItemSO gold) lines.Add($"{belonging.count * gold.GoldValue} gold");
+                else lines.Add(belonging.count > 1 ? $"{belonging.item.itemName} ×{belonging.count}" : belonging.item.itemName);
+            }
             return lines;
         }
     }

@@ -22,9 +22,12 @@ MonoBehaviour:
     points: 5
   _skill: {fileID: 11400000, guid: 63169c475aa67ed4a83be60965166a91, type: 2}
   _hasBelongings: 1
-  _promisedItems:
-  - Smith's hammer
-  - Leather apron
-  _promisedGold: 30
+  _belongings:
+  - item: {fileID: 11400000, guid: 2612db8d08fe54f4a815d464c3043350, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: c8d9d37262c4bdc4e846c0a8441e9dde, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 1e8d7573cd3ec884a8832b46342d91e9, type: 2}
+    count: 30
   _artwork: {fileID: 21300000, guid: 9463bd608f11e024b8563b59c411e8cf, type: 3}
   _originFact: {fileID: 11400000, guid: 6a4c34bdf4cda804dbd2a076c4303069, type: 2}

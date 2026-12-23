@@ -15,5 +15,7 @@ MonoBehaviour:
   _origins:
   - {fileID: 11400000, guid: 116f787d1bbde8d43a1bfce288f5796b, type: 2}
   - {fileID: 11400000, guid: 9c140384f7a553e4bb0f2eeac48139ee, type: 2}
+  - {fileID: 11400000, guid: fe5c17879b206b341ab18d0613045833, type: 2}
+  - {fileID: 11400000, guid: f7722388313f4e84bb537798963b95c2, type: 2}
   - {fileID: 11400000, guid: 2429c33fe90b72346add98815460e11c, type: 2}
   _defaultOrigin: {fileID: 11400000, guid: 2429c33fe90b72346add98815460e11c, type: 2}

@@ -59,6 +59,8 @@ namespace Game.Editor.QuestExplorer
         StorySequence,
         /// <summary><c>ArenaFightSO.wonFact</c> / <c>signedUpFact</c>: set by the scene's <c>ArenaMatch</c> on the win / the sign-up (spec-arena-fights-6-full-ladder).</summary>
         ArenaFight,
+        /// <summary><c>OriginSO.originFact</c> and <c>SaveSystem._hadBelongingsFact</c>: set on the new-game boot for the picked origin.</summary>
+        Origin,
         /// <summary>A dialogue choice's faction act (<c>ChoiceOption.factionActs</c>) changes the faction a faction fact reads.</summary>
         FactionChoiceAct,
         /// <summary>A <c>PlayerRewardSO</c>'s faction act changes the faction a faction fact reads.</summary>

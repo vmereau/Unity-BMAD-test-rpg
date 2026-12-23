@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Game.Core;
+using Game.Inventory;
 using Game.Player;
 using Game.Progression;
 using Game.UI;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -51,6 +54,13 @@ namespace Tests.EditMode
             Set(skill, "_skillId", id);
             Set(skill, "_displayName", name);
             return skill;
+        }
+
+        private T Item<T>(string name) where T : ItemSO
+        {
+            var item = SO<T>();
+            item.itemName = name;
+            return item;
         }
 
         private OriginCatalogSO Catalog(out OriginSO smith, out OriginSO wretch)
@@ -105,6 +115,59 @@ namespace Tests.EditMode
                 new OriginSO.StatBonus { stat = StatType.Strength, points = 0 }
             });
             Assert.AreEqual(OriginPickUI.NONE, OriginPickUI.FormatBonus(origin));
+        }
+
+        [Test]
+        public void Picked_IsTheOriginWhoseFactIsTrue()
+        {
+            var smithFact = SO<WorldFact>();
+            var wretchFact = SO<WorldFact>();
+            var smith = SO<OriginSO>().Init("Blacksmith", "Smith", originFact: smithFact);
+            var wretch = SO<OriginSO>().Init("Wretch", "Wretch", originFact: wretchFact);
+            var catalog = SO<OriginCatalogSO>();
+            catalog.Init(new List<OriginSO> { null, smith, wretch }, wretch);
+            Assert.AreSame(smith, catalog.Picked(f => ReferenceEquals(f, smithFact)));
+            Assert.IsNull(catalog.Picked(_ => false));
+        }
+
+        // ── The game's origins ────────────────────────────────────────────────
+
+        private static List<OriginSO> Shipped() =>
+            AssetDatabase.LoadAssetAtPath<OriginCatalogSO>("Assets/_Game/Data/Origins/OriginCatalog.asset").origins.ToList();
+
+        [Test]
+        public void Shipped_IdsFactsAndArtworks_AreTheirOwn_AndTheWretchIsLast()
+        {
+            var origins = Shipped();
+            CollectionAssert.AreEqual(new[] { "Blacksmith", "Joiner", "Pickpocket", "PitFighter", "Wretch" }, origins.Select(o => o.originId));
+            Assert.That(origins.Select(o => o.originFact), Is.Unique.And.All.Not.Null);
+            Assert.That(origins.Select(o => o.artwork), Is.Unique.And.All.Not.Null);
+            foreach (var origin in origins) Assert.AreEqual("Origin_" + origin.originId, origin.originFact.name.Replace("WorldFact_", ""));
+        }
+
+        [Test]
+        public void Shipped_EveryOriginButTheWretch_HasTenPoints_ASkill_AndBelongings()
+        {
+            foreach (var origin in Shipped())
+            {
+                bool wretch = origin.originId == "Wretch";
+                Assert.AreEqual(wretch ? 0 : 10, origin.statBonuses.Sum(b => b.points), origin.originId);
+                Assert.AreEqual(wretch, origin.skill == null, origin.originId);
+                Assert.AreEqual(!wretch, origin.hasBelongings, origin.originId);
+                Assert.AreEqual(wretch, origin.belongings.Count == 0, origin.originId);
+            }
+        }
+
+        [Test]
+        public void Shipped_Belongings_AreRealItems_NoEquipment()
+        {
+            foreach (var origin in Shipped())
+                foreach (var belonging in origin.belongings)
+                {
+                    Assert.IsNotNull(belonging.item, origin.originId);
+                    Assert.Greater(belonging.count, 0, origin.originId);
+                    Assert.IsFalse(belonging.item is EquipableItemSO, $"{origin.originId}: {belonging.item.name}");
+                }
         }
 
         // ── Silent grants ─────────────────────────────────────────────────────
@@ -185,11 +248,17 @@ namespace Tests.EditMode
                     new OriginSO.StatBonus { stat = StatType.Strength, points = 1 },
                     new OriginSO.StatBonus { stat = StatType.Endurance, points = 1 }
                 },
-                Skill("smithing", "Smithing"), true, new List<string> { "Smith's hammer" }, 30);
+                Skill("smithing", "Smithing"), true, new List<OriginSO.Belonging>
+                {
+                    new OriginSO.Belonging { item = Item<ItemSO>("Iron Ingot"), count = 2 },
+                    new OriginSO.Belonging { item = Item<ItemSO>("Tin Mug"), count = 1 },
+                    new OriginSO.Belonging { item = null, count = 1 },
+                    new OriginSO.Belonging { item = Item<GoldItemSO>("Gold"), count = 30 },
+                });
 
             Assert.AreEqual("Strength +1, Endurance +1", OriginPickUI.FormatBonus(origin));
             Assert.AreEqual("Smithing", OriginPickUI.FormatSkill(origin));
-            CollectionAssert.AreEqual(new[] { "Smith's hammer", "30 gold" }, OriginPickUI.BelongingLines(origin));
+            CollectionAssert.AreEqual(new[] { "Iron Ingot ×2", "Tin Mug", "30 gold" }, OriginPickUI.BelongingLines(origin));
         }
 
         [Test]
