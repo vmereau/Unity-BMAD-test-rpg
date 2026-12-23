@@ -439,12 +439,14 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_OffByDefault()
         {
-            var names = new List<string> { "HearthFire", "SergeantCandle", "BarracksLantern", "PorchLantern", "GateLantern", "SecondGateLantern" };
+            var names = new List<string> { "Barracks/HearthFire", "StaffHouse/HearthFire", "SergeantCandle", "BarracksLantern", "PorchLantern", "GateLantern", "SecondGateLantern" };
             foreach (Light light in _instance.GetComponentsInChildren<Light>(true))
             {
                 Transform holder = light.transform.parent;
-                Assert.IsTrue(names.Remove(holder.name), $"no other light than the six ('{holder.name}')");
-                Assert.IsNotNull(holder.GetComponent<ClockNightLight>(), holder.name);
+                string name = holder.name == "HearthFire" ? $"{holder.parent.name}/{holder.name}" : holder.name;
+                Assert.IsTrue(names.Remove(name), $"no other light than the seven ('{name}')");
+                if (name == "StaffHouse/HearthFire") Assert.IsNotNull(holder.GetComponent<ClockHearth>(), "the staff's hearth is kept by day");
+                else Assert.IsNotNull(holder.GetComponent<ClockNightLight>(), name);
                 Assert.IsFalse(light.enabled, holder.name + ": the clock switches it on");
             }
             Assert.IsEmpty(names);

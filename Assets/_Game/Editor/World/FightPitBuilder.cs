@@ -313,6 +313,7 @@ namespace Game.Editor.World
                     AssetDatabase.Refresh();
                 }
                 Dictionary<string, Pose> edits = HandEdits($"{PARENT}/{ROOT}");
+                FireEffectBuilder.Dress(root, PREFAB_PATH);
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PREFAB_PATH, out bool saved);
                 if (saved) Restore(edits, $"{PARENT}/{ROOT}");
                 if (saved) GameLog.Info(TAG, $"Saved {PREFAB_PATH} ({((JArray)parts["pieces"]).Count} pieces, {parts.Value<int?>("total")} triangles)");

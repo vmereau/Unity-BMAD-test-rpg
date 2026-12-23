@@ -176,6 +176,7 @@ namespace Game.Editor.World
                 CampGatesBuilder.Seat(edge.Find(CampGatesBuilder.ARRIVAL_GATE), arrival);   // the root's pose is the model's, never a saved edit's
             // From here the root is rebuilt, so the scene is dirty whatever the log pass does.
             EditorSceneManager.MarkSceneDirty(root.scene);
+            CampSmallSites.Finish(root.transform);
             string wall = DressPalisade(panels, terrain, onlyLine); // after the edits: a panel raised or removed by hand decides its logs
             GameLog.Info(TAG, $"Done. {panels.Count} palisade panels built, position hash {hash}, {wall}, {stretch}. "
                 + "Save the scene (the wall meshes are already on disk) and rebake the NavMesh.");
@@ -304,7 +305,7 @@ namespace Game.Editor.World
                     }
 
                     string name = $"{info.Line}_{info.Panel.name}";
-                    meshes[name] = PalisadeMesh.Build(kit, Stretch(panels, info, start, end, terrain, clear));
+                    meshes[name] = PalisadeMesh.Build(kit, Stretch(panels, i, start, end, terrain, clear, kit.RailOffset));
                     owners.Add((info.Panel, name));
                 }
             }
@@ -355,8 +356,9 @@ namespace Game.Editor.World
             return Vector2.Distance(Flat(itsEnd ? end : start), Flat(joint)) <= JOINT_TOLERANCE ? panels[index].Panel : null;
         }
 
-        private static PalisadeStretch Stretch(List<PanelInfo> panels, PanelInfo info, Vector3 start, Vector3 end, Terrain terrain, float clear)
+        private static PalisadeStretch Stretch(List<PanelInfo> panels, int index, Vector3 start, Vector3 end, Terrain terrain, float clear, float railOffset)
         {
+            PanelInfo info = panels[index];
             Transform panel = info.Panel;
             Vector3 forward = (end - start).normalized;
             Vector3 right = Vector3.Cross(Vector3.up, forward);
@@ -379,14 +381,31 @@ namespace Game.Editor.World
                 JointTopStart = previous != null ? Mathf.Min(top, Top(previous)) : top,
                 JointTopEnd = next != null ? Mathf.Min(top, Top(next)) : top,
                 CampSide = campSide,
-                PostAtStart = !info.ClippedStart,
+                PostAtStart = !info.ClippedStart && !SharesPost(panels, index, start),
                 PostAtEnd = !info.ClippedEnd && next == null,
                 ClearStart = info.ClippedStart ? WAREHOUSE_LOG_CLEAR : clear,
                 ClearEnd = info.ClippedEnd ? WAREHOUSE_LOG_CLEAR : clear,
                 RunsOn = next != null,
+                RailPastStart = previous != null ? PalisadeMesh.RailMitre(Turn(previous.forward, forward), campSide, railOffset) : 0f,
+                RailPastEnd = next != null ? PalisadeMesh.RailMitre(Turn(forward, next.forward), campSide, railOffset) : 0f,
                 Seed = info.Seed,
                 ToMesh = panel.worldToLocalMatrix * Matrix4x4.TRS(new Vector3(start.x, 0f, start.z), Quaternion.LookRotation(forward), Vector3.one),
             };
+        }
+
+        private static float Turn(Vector3 from, Vector3 to) =>
+            Vector3.SignedAngle(new Vector3(from.x, 0f, from.z), new Vector3(to.x, 0f, to.z), Vector3.up);
+
+        /// <summary>Two lines can start on one point (the arrival gate's, the wood gate's): the first one built stands the post, not both.</summary>
+        private static bool SharesPost(List<PanelInfo> panels, int index, Vector3 joint)
+        {
+            for (int i = 0; i < index; i++)
+            {
+                PanelInfo other = panels[i];
+                if (other.Line == panels[index].Line || other.ClippedStart || !Stands(other.Panel) || !TrySpan(other.Panel, out Vector3 start, out _)) continue;
+                if (Vector2.Distance(Flat(start), Flat(joint)) <= JOINT_TOLERANCE) return true;
+            }
+            return false;
         }
 
         /// <summary>The lowest ground across the wall's thickness: on a bank the outer face of a log stands lower than its axis.</summary>

@@ -283,6 +283,7 @@ namespace Game.Editor.World
             var seen = new Dictionary<string, int>();
             foreach (Transform child in parent)
             {
+                if (child.name.StartsWith(CampSmallSites.PREFIX)) continue; // the look a tool hangs on a box, never an edit
                 string childPath = path + SEPARATOR + Segment(child.name, seen);
                 poses[childPath] = PoseOf(child);
                 AddChildren(child, childPath, poses);

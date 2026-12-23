@@ -362,6 +362,7 @@ namespace Game.Editor.World
                     AssetDatabase.Refresh();
                 }
                 Dictionary<string, FightPitBuilder.Pose> edits = FightPitBuilder.HandEdits(SEATED);
+                FireEffectBuilder.Dress(root, PREFAB_PATH);
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PREFAB_PATH, out bool saved);
                 if (saved) FightPitBuilder.Restore(edits, SEATED);
                 if (saved) GameLog.Info(TAG, $"Saved {PREFAB_PATH} ({((JArray)parts["pieces"]).Count} pieces, {ladders} ladders, {parts.Value<int?>("total")} triangles)");

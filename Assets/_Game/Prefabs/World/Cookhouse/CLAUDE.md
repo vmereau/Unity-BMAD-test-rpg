@@ -61,7 +61,7 @@ The ground is flat 0.15 m below the floor: the place command cuts the plot down 
   roof, a table or the hearth. `Frame`, `Walls` and `Iron` carry none: a modifier on the frame would cut the floor at
   every post. Dressing props are left out of the bake.
 - **Night lights** (`ClockNightLight`, dark by day): the kit lantern on the hatch's north jamb, and `HearthFire`, a
-  shadow-casting point light over the fire bench, and `PorchFire`, the same over the cooking station (the tripod prop has no light of its own). Values: the constants
+  shadow-casting point light over the fire bench (kept by day: a `ClockHearth`, 5 to 21, from `FireEffectBuilder`), and `PorchFire`, the same over the cooking station (the tripod prop has no light of its own). Values: the constants
   at the top of `CookhouseBuilder`.
 - **Mess tables** stand in two rows 2.5 m apart under the shelter and two in the open; poses are world x, z, yaw in
   the script's `TABLES`. At 2.1 m apart the benches left 0.48 m and the NavMesh closed the aisle.
@@ -96,7 +96,6 @@ The ground is flat 0.15 m below the floor: the place command cuts the plot down 
 - The alley props by the back door (`Dressing/Yard`, placed from the `storeDoor` anchor) still stand where the place
   command put them for the old 1.6 m doorway (it was not rerun for the back door); they clear the narrower one. A rerun
   moves them 0.23 m toward it.
-- `CampCentre/Flag_0` stands 1 m in front of the east wall, 1 m south of the hatch. Sites owns it.
 - The ground cut follows the heightmap (about 1 m per sample) and stops at x −21: the alley's west metre
   (x −22..−21) stands on the bank, 0.1–0.3 m high, so the west fence panel and gate leaf are sunk by that much. The
   lane north of the fence rises too (up to 0.4 m at z 26), which is why the west leaf opens into the alley.

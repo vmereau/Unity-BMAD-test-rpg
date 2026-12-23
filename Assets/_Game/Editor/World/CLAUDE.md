@@ -55,6 +55,8 @@
 | `Build Area 1 Wood Models` | `WoodModelBuilder` | `Wilds/Trees/Wood_*` and `Undergrowth/Under_Needles` of the Felling and the Black Firs, with their materials, from `Wilds/models/felling/Felling.fbx`; then run Terrain and Sites |
 | `Build Area 1 Old Beeches` | `OldBeechBuilder` | `Wilds/Trees/Wood_OldBeech_A..C` and the finds (`Wood_FallenGiant`, `Wood_SplitBeech`, `Wood_Boulder_Mossy`, `Wood_Snare_*`) with their materials, from `Wilds/models/old beeches/`; then run Terrain and Sites |
 | `Build Seat And Tool Prefabs` | `SeatAndToolPrefabBuilder` | `Prefabs/World/Seats/` (bench, log, stool), `Prefabs/World/Tools/` (axe, pickaxe + `Art/Environment/Camp/models/tools/Pickaxe_Mesh.asset`), `Data/Events/OnSeatRequested`, `Data/Config/NpcActivityCatalog` (filled only while it has no work entry: hand edits survive); no scene change (`Prefabs/CLAUDE.md` → Seats and held tools) |
+| `Dress Area 1 Fires` | `FireEffectBuilder` | The shared `Prefabs/VFX/Fx_Fire` and `Fx_ChimneySmoke`, then flames and chimney smoke on every fire of its `Fires` table in the site prefabs, the home yard's fire, the outskirts camp's and the stage torches (see Fires and smoke) |
+| `Finish Area 1 Small Sites` | `CampSmallSites` | The finished look of the last graybox boxes (see Small sites); Sites and Camp Edge call it themselves |
 | `Replace Graybox Worker Huts` | `WorkerHutRollout` (+ `WorkerHutRolloutRules`) | Swaps the graybox 3 × 3 m huts of `TentCamp/PlayersZone` and `MafiaZone` for shell prefabs, in place (rules: Huts folder's `CLAUDE.md` → Rollout); rebake afterwards |
 
 Sites, river, lake, ford, roads and site features are read from `docs/World/Areas/area-001/layout.json`
@@ -523,6 +525,24 @@ atlas holds 64 maps at 512 px, about 10 shadowed point lights in view. URP's `ad
 setter throws outside Play mode: the helper writes the serialized field. A new builder light with shadows calls it
 too.
 
+### Fires and smoke
+
+- One table, `FireEffectBuilder.Fires`: prefab, the light's holder, drop to the coals, size, chimney mouth, hours. Every site builder calls
+  `FireEffectBuilder.Dress(root, path)` before it saves its prefab, so a rebuild keeps the fires. A new hearth is a new row.
+- The effect only reads its light (`FireEffect`, `Scripts/World/FACT_OBJECTS.md`): hours stay in `ClockHearth` / `ClockNightLight`. A row with
+  `Hours` swaps the night light for a `ClockHearth`; `NewLight` gives one to a hearth modelled without a light.
+- `M_Fx_Flame`'s tint is set by the builder. Less green than red × 0.7 comes out **pink** through the tone mapping, more than red comes out green.
+- Kit particles (`PS_FireParticle`, a Built-in shader) read as blue-grey smoke at night: the tool switches them off.
+- The kit's `SM_FireCamp_01b` prefab holds a missing script: a scene copy still tied to it warns at every load, so the tool unpacks it.
+- A fire needs a `trodden` spot in `camp-ground.json`, or grass grows through it.
+
+### Small sites
+
+`CampSmallSites` (model `Art/Environment/Camp/models/small sites/`, `Source~/build_small_sites.py`) keeps each graybox object with its name,
+pose and collider, switches its renderer off and hangs a `Finish_*` child on it: flag poles, pillory, latrine, bridge and ramp rails, the two
+moored boats, the rubble tip, the market counter, four hovels, a tarp, the tents' fire. A hand-edit scan skips `Finish_*`. Still boxes: the inner
+gate, the workshop yard's oxen, the flag cloths (the emblem is open).
+
 ---
 
 ## Ownership
@@ -615,6 +635,8 @@ gets a wall of logs assembled from the palisade kit (`Art/Environment/Camp/model
 - **Per panel:** a heavier flat-topped post on its start point, ordinary logs pressed together to the next joint, two
   pole rails on the camp side, a rope lashing where a rail crosses a post. A panel with nothing running on from it
   (a line's end, a gap, a removed neighbour) also gets a closing post.
+- **Corners:** the panel that ends on a joint draws no closing post there (`SharesPost`), and the rails of both are cut or carried to meet on
+  the bisector (`PalisadeMesh.RailMitre`).
 - **Fitted to the ground:** each log's lowest shoulder (where its point starts; the kit's sizes file gives it per
   log) stands 2 cm above the panel's box top, so the notches between points clear it too. The top line climbs to a
   taller neighbour at a joint; the high rail hangs 0.75 m under the *lower* of the two tops there, so rails meet at
@@ -641,7 +663,7 @@ gets a wall of logs assembled from the palisade kit (`Art/Environment/Camp/model
   and writes no asset (`Run` returns before the log pass when `applyEdits` is off).
 - Palisade panels are clipped at the arrival towers' walls (`Area1TerrainMath.ClipOutsideRect`, `CampGatesBuilder.TOWER_FENCE_HALF`),
   as at the warehouse. A panel wholly inside a tower is still counted, so the others keep their names (hand edits).
-- `ArrivalGate` is an instance of the generated arrival gate (`Prefabs/World/CampGates/CLAUDE.md`), seated while the layout's `arrival-gate` matches the model, else the graybox towers with an error; both rails are still graybox.
+- `ArrivalGate` is an instance of the generated arrival gate (`Prefabs/World/CampGates/CLAUDE.md`), seated while the layout's `arrival-gate` matches the model, else the graybox towers with an error; both rails are finished by `CampSmallSites`.
 - Look test on one line: `Area1BlockoutBuilder.Run(root, true, out problem, "outer-fence-3")` (internal; the other
   lines draw boxes until the next full run, their saved meshes are kept; an unknown line is refused before anything
   is rebuilt).

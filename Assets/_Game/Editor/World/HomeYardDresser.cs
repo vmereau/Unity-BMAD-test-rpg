@@ -290,6 +290,7 @@ namespace Game.Editor.World
             Prop("SM_Log_Wide_B", fire, new Vector3(2.25f, 0f, 0.25f), 0f, 0.6f, "LogSeat", solid: true);
             NightLight(fire, "FireLight", new Vector3(0f, 0.9f, 0f), FIRE_INTENSITY, FIRE_RANGE, LightShadows.Soft, dayNight,
                 flame != null ? new[] { flame } : null, billboard, FlameGlow);
+            FireEffectBuilder.DressKitFire(fire);
             return fire;
         }
 

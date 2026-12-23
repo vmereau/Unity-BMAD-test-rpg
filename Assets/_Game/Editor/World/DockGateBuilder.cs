@@ -181,6 +181,7 @@ namespace Game.Editor.World
                     Directory.CreateDirectory(folder);
                     AssetDatabase.Refresh();
                 }
+                FireEffectBuilder.Dress(root, kit.Prefab);
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, kit.Prefab, out bool saved);
                 if (saved) GameLog.Info(TAG, $"Saved {kit.Prefab} ({parts.Value<int?>("total")} triangles)");
                 else GameLog.Error(TAG, $"Could not save {kit.Prefab}");

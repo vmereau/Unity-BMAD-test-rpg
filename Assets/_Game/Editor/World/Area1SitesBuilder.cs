@@ -778,6 +778,7 @@ namespace Game.Editor.World
             if (quarryGateSeated) CampGatesBuilder.Seat(root.transform.Find(CampGatesBuilder.QUARRY_GATE), quarryGateFacts);
             if (woodGateSeated) CampGatesBuilder.Seat(root.transform.Find(CampGatesBuilder.WOOD_GATE), woodGateFacts);
             if (workerPlots.Count > 0) Area1WorkerSettlement.Build(workerPlots, root.transform.Find(Area1TentCamp.TENT_CAMP), terrain, timber, canvas);
+            CampSmallSites.Finish(root.transform);
             EditorSceneManager.MarkSceneDirty(root.scene);
             GameLog.Info(TAG, "Done. Rebake the NavMesh.");
             return true;

@@ -578,8 +578,8 @@ contract, pipeline and what a rerun discards: `Prefabs/World/Cookhouse/CLAUDE.md
 - **People:** Tob (`KitchenHand`) stands behind the counter at (−13.95, 0.15, 19.7) and sleeps on `KitchenHandBed` in
   the kitchen's south-west corner (−17.3, 0.15, 16.3); Aldric (`Cook`) stands outside north of the hatch at
   (−11.3, 0, 21.7) and spends the night at `Spot_Cook_Night`, by the hearth (−14.8, 0.15, 19.4).
-- `CampCentre/Flag_0` (−12, 17.6) stands 1 m in front of the east wall, 1 m south of the hatch (Sites owns it).
-  `SM_Trough` (−20, 16) was left in the alley.
+- `CampCentre/Flag_0` stands at (−5.5, 19), clear of the hatch (Sites owns it). `Camp/CanteenYard/SM_Trough` stands at
+  (−21.85, 11.05), against `worker-hut-02 (6)`; the yard and its alley are the ground zone `canteen-yard`.
 
 ### Gang corner (`spec-area-1-gang-corner`) and the boss's compound
 
@@ -671,8 +671,8 @@ of roof stones (hut builder); the rest is built by `Dress Home Yard`:
   this hut has the default doorway (`WorkerHut_Tight`), not a mirrored one.
 - The shells' wall colliders end 1.55 m from the middle, 4 cm further out than the graybox walls: `worker-hut-03`,
   `02 (2)` and `03 (1)` stand that much closer to the escort's lanes (0.34–0.55 m, already under 0.7 m before).
-- Left graybox: `PlayersZone/worker-hut-02 (9)` (the ground drops 0.34 m under its walls) and
-  `MafiaZone/worker-hut-28`, `28 (1)`, `28 (2)` (narrower boxes, walls on ±1.29 m, two of them on a bank).
+- `PlayersZone/worker-hut-02 (9)` was swapped by hand for `WorkerHut_Tight_B` (the tool refuses it: 0.34 m drop), at
+  (−23.95, 0.49, 21.44). Left graybox: `MafiaZone/worker-hut-28`, `28 (1)`, `28 (2)` (narrower boxes, walls on ±1.29 m, two of them on a bank).
 - The Mafia huts lost their graybox plank floor: the shell has none.
 - After the rebake every shell's room is reachable through its doorway (43 of 43), and the escort's lane paths are
   as before.

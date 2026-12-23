@@ -203,9 +203,9 @@ namespace Tests.EditMode
             }
             foreach (string piece in new[] { "FireBasket_W", "FireBasket_E", "CrowdFire" })
             {
-                Transform flame = _instance.transform.Find($"Pieces/{piece}/Fire/Flame");
-                Assert.IsNotNull(flame, piece);
-                Assert.IsFalse(flame.GetComponent<Renderer>().enabled, piece + "'s flame burns by day");
+                Transform flames = _instance.transform.Find($"Pieces/{piece}/Fire/Flames");
+                Assert.IsNotNull(flames, piece);
+                Assert.IsNotNull(flames.GetComponent<FireEffect>(), piece + "'s flames don't follow its light");
             }
             Assert.IsNotNull(_instance.transform.Find("Pieces/BettingTable/Lantern"));
         }

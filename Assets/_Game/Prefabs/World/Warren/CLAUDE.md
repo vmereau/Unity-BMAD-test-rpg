@@ -44,7 +44,7 @@ is no `blender` on the PATH of this machine: run it in a Blender session,
 An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); rerunnable, never saves or bakes.
 
 - Removes what the Warren replaces (`WarrenBuilder.Replaced`): `PlayersZone/worker-hut-02 (14)`–`(17)`,
-  `WretchesCorner/worker-hut-21 (1)`–`(4)` and `(6)`–`(10)`, `worker-tarp-wretches (7)`–`(15)`,
+  `WretchesCorner/worker-hut-21 (1)`–`(10)`, `worker-tarp-wretches (7)`–`(15)`,
   `Area1_Blockout/Latrine (1)`. `worker-hut-02 (6)`–`(13)` stay.
 - Instantiates the prefab as `TentCamp/Warren` when absent; an existing root and its hand-moved pieces are left
   as they stand.
@@ -74,7 +74,6 @@ the ground again (capture its hand edits, paint, scatter, save, decals, save). W
   or more over the den's and the shed's roofs. Jump runs from the lookout, the gallery, the landing and the sheds
   all ended inside the camp.
 - `Bed_FloorPallet` is about 23,900 triangles: the nine beds weigh five times the Warren's model.
-- The court fire is a ring, ash and a night light: no flame.
 - The clutter anchor on `CourtFire` uses footprint 1.15: its ring collider is a 1.3 m square, and a smaller
   footprint loses most of the recipe (12 of 23 pieces placed).
 - `WarrenPrefabTests` check the prefab as the script builds it, not hand-moved pieces, and

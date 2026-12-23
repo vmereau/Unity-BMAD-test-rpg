@@ -84,7 +84,7 @@ Own props go under `Camp/Forge` or `Camp/CompanyYard`, never inside `TimberYard`
 - Wall colliders end at the wall plate; above it the script's `gable()` stacks courses under the roof's slope. A straight box
   up to the ridge sticks out of the roof as an unseen wall, and none at all lets a man on the roof walk in.
 - The prefab build keeps hand-moved pieces in the open scene (`FightPitBuilder.HandEdits` / `Restore`).
-- The ox stall is empty (no animals yet) and there is no smoke from the chimney.
+- The ox stall is empty (no animals yet).
 - No charcoal litter outside the pieces: the clutter caps are full. The cinders are modelled into the pieces.
 - An open door leaf or a wall hides a trespasser from Edric at his anvil. He notices when he sees.
 - The climb was checked in Play with the player's collider but driven by code, not by key presses.

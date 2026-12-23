@@ -486,6 +486,7 @@ namespace Game.Editor.World
                     Directory.CreateDirectory(folder);
                     AssetDatabase.Refresh();
                 }
+                FireEffectBuilder.Dress(root, PREFAB_PATH);
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PREFAB_PATH, out bool saved);
                 if (saved) GameLog.Info(TAG, $"Saved {PREFAB_PATH} ({((JArray)parts["pieces"]).Count} pieces, {parts.Value<int?>("total")} triangles)");
                 else GameLog.Error(TAG, $"Could not save {PREFAB_PATH}");

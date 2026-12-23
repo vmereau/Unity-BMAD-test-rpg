@@ -159,3 +159,9 @@ one up later. Hours come from `DayNightConfigSO`. Uses a `MaterialPropertyBlock`
 A hearth someone works at (Edric's, 6 to 21): a fire during its hours, banked to dim red embers outside them, both with
 their own colour, intensity and glow on the coals. Polls `GameClock.Active` like `ClockNightLight` and stays out without a
 clock. Start before end, same day (a night shift needs a wrap it doesn't have). Pure `WorkLevel` (`ClockHearthTests`).
+
+## FireEffect
+
+Flames or chimney smoke that play while a fire's `Light` is on and stronger than `_minIntensity` (set between ember and fire on a
+`ClockHearth`), and only near the camera. No light: always (the smokehouse). Placed by `FireEffectBuilder`, never by hand (`Editor/World/CLAUDE.md` →
+Fires and smoke). Pure `ShouldBurn` (`FireEffectTests`).

@@ -64,7 +64,7 @@ namespace Game.Editor.World
             CAMP + "/PlayersZone/worker-hut-02 (14)", CAMP + "/PlayersZone/worker-hut-02 (15)", CAMP + "/PlayersZone/worker-hut-02 (16)",
             CAMP + "/PlayersZone/worker-hut-02 (17)",
             CAMP + "/WretchesCorner/worker-hut-21 (1)", CAMP + "/WretchesCorner/worker-hut-21 (2)", CAMP + "/WretchesCorner/worker-hut-21 (3)",
-            CAMP + "/WretchesCorner/worker-hut-21 (4)", CAMP + "/WretchesCorner/worker-hut-21 (6)", CAMP + "/WretchesCorner/worker-hut-21 (7)",
+            CAMP + "/WretchesCorner/worker-hut-21 (4)", CAMP + "/WretchesCorner/worker-hut-21 (5)", CAMP + "/WretchesCorner/worker-hut-21 (6)", CAMP + "/WretchesCorner/worker-hut-21 (7)",
             CAMP + "/WretchesCorner/worker-hut-21 (8)", CAMP + "/WretchesCorner/worker-hut-21 (9)", CAMP + "/WretchesCorner/worker-hut-21 (10)",
             CAMP + "/WretchesCorner/worker-tarp-wretches (7)", CAMP + "/WretchesCorner/worker-tarp-wretches (8)",
             CAMP + "/WretchesCorner/worker-tarp-wretches (9)", CAMP + "/WretchesCorner/worker-tarp-wretches (10)",
@@ -205,6 +205,7 @@ namespace Game.Editor.World
                     Directory.CreateDirectory(folder);
                     AssetDatabase.Refresh();
                 }
+                FireEffectBuilder.Dress(root, PREFAB_PATH);
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PREFAB_PATH, out bool saved);
                 if (saved) GameLog.Info(TAG, $"Saved {PREFAB_PATH} ({((JArray)parts["pieces"]).Count} pieces, {parts.Value<int?>("total")} triangles)");
                 else GameLog.Error(TAG, $"Could not save {PREFAB_PATH}");

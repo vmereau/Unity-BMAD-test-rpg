@@ -249,6 +249,20 @@ namespace Tests.EditMode
             Assert.Greater(reach, stretch.Length - clear - LOG_RADIUS, "the wall stops well short of the junction log");
         }
 
+        [TestCase(48f)]
+        [TestCase(-48f)]
+        public void RailMitre_RailsOfTwoPanelsMeetAtTheCorner(float turn)
+        {
+            foreach (float side in new[] { 1f, -1f })
+            {
+                float past = PalisadeMesh.RailMitre(turn, side, 0.25f);
+                Quaternion after = Quaternion.Euler(0f, turn, 0f);
+                Vector3 firstEnds = new Vector3(side * 0.25f, 0f, past);
+                Vector3 secondStarts = after * new Vector3(side * 0.25f, 0f, -past);
+                Assert.Less(Vector3.Distance(firstEnds, secondStarts), 0.001f, $"camp side {side}");
+            }
+        }
+
         [Test]
         public void Build_CampOnTheLeft_RailsAndRopeOnTheLeft()
         {

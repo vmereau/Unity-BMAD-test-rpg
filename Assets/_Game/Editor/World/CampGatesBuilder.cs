@@ -433,6 +433,7 @@ namespace Game.Editor.World
                             BuildLadder(pieces.Find((string)piece["name"]), (JObject)ladder, ladderConfig, ladderEvent, ladderSkin);
                     }
                     Object.DestroyImmediate(source);   // the other gates' meshes go with it
+                    FireEffectBuilder.Dress(root, PrefabPath(gate));
                     PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(gate), out bool ok);
                     if (ok) saved++;
                     else GameLog.Error(TAG, $"Could not save {PrefabPath(gate)}");

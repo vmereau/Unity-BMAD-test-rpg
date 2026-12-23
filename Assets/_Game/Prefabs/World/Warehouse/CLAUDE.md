@@ -57,7 +57,7 @@ Local frame: x east, y up, z north (the river); origin on the floor's top at the
 - **Walls** are 0.4 m colliders as in the graybox; posts stand outside, boards on their inner face (0.30 m in), so the
   two fence panels that end inside the gable walls (`outer-fence-3/Panel_060`, `Panel_061`) keep their boxes hidden
   (their logs stop outside, at the junction logs).
-- **Eaves are tight (0.08 m)** because `CampCentre/Flag_Warehouse` stands 0.3 m off the south-west corner; the gables
+- **Eaves are tight (0.08 m)** made when `CampCentre/Flag_Warehouse` stood at the south-west corner (it is at (6.3, 48.4) now); the gables
   overhang 0.5 m.
 - **Lanterns:** kit `SM_Lantern_Hanging` (unpacked) on the model's iron bracket, a point light and a glow quad driven
   by `ClockNightLight`. Values: the constants at the top of `WarehouseBuilder`.
@@ -168,10 +168,6 @@ Everything added on the river side after the cellar, in the same script and pref
 
 ## Known limits
 
-- The terrain rises up to 7 cm above the floor over about 2 × 2 m inside the hall (world x 13.5–15.5, z 52.2–54.5):
-  the Sites tool samples the footprint on a 5 × 5 grid and misses that crest. North of z 51.8 the cellar's hole
-  has removed it; a strip may still show through the boards south of that. Fix: a small terrain dip there (then
-  capture the sculpt), not a higher floor.
 - **The root's pose is a saved hand edit** (`hand-edits.json` → `Warehouse`, y 4.647). A later sculpt lowered what
   Sites computes to 4.574, so a Sites run warns about the fit and then the hand edit puts the root back. Placing
   the prefab without a full Sites run means setting that pose by hand. Goods Sites stands on the terrain

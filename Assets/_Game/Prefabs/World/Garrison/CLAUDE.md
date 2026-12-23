@@ -107,4 +107,4 @@ and `Tower` must stay, switched on.
 - The arms rack gives a jump out over the front log wall, from inside only.
 - By day (08–14) and at night (22–06) nobody is awake inside: an outsider is caught only when a guard sees them.
 - Guards path up a porch's open end that the player can't climb (0.47 m): both ends have a rail for that reason.
-- The two hearths burn at night only, like the lanterns, and there is no smoke from the chimneys.
+- The barracks hearth burns at night only, like the lanterns; the staff house's from 6 to 21 (`FireEffectBuilder.Fires`).

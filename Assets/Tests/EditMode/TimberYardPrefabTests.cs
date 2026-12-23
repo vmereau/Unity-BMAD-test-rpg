@@ -311,12 +311,13 @@ namespace Tests.EditMode
         [Test]
         public void Lights_FollowTheClock_OffByDefault()
         {
-            var names = new List<string> { "PorchLantern", "WardCandle", "BrazierFire", "ShopLantern" };
+            var names = new List<string> { "PorchLantern", "WardCandle", "BrazierFire", "ShopLantern", "HearthFire" };
             foreach (Light light in _instance.GetComponentsInChildren<Light>(true))
             {
                 Transform holder = light.transform.parent;
-                Assert.IsTrue(names.Remove(holder.name), $"no other light than the four ('{holder.name}')");
-                Assert.IsNotNull(holder.GetComponent<ClockNightLight>(), holder.name);
+                Assert.IsTrue(names.Remove(holder.name), $"no other light than the five ('{holder.name}')");
+                if (holder.name == "HearthFire") Assert.IsNotNull(holder.GetComponent<ClockHearth>(), "the sick house's hearth is kept by day");
+                else Assert.IsNotNull(holder.GetComponent<ClockNightLight>(), holder.name);
                 Assert.IsFalse(light.enabled, holder.name + ": the clock switches it on");
             }
             Assert.IsEmpty(names);

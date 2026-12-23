@@ -161,7 +161,8 @@ namespace Tests.EditMode
         public void NightLights_AreClockDriven_AndDarkByDefault()
         {
             ClockNightLight[] lights = _instance.GetComponentsInChildren<ClockNightLight>(true);
-            Assert.AreEqual(3, lights.Length, "the hatch lantern, the hearth and the porch fire");
+            Assert.AreEqual(2, lights.Length, "the hatch lantern and the porch fire");
+            Assert.AreEqual(1, _instance.GetComponentsInChildren<ClockHearth>(true).Length, "the hearth the cook works at by day");
             foreach (Light light in _instance.GetComponentsInChildren<Light>(true)) Assert.IsFalse(light.enabled, light.transform.parent.name);
         }
 

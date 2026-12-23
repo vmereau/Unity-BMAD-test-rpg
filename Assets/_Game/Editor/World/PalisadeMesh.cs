@@ -66,6 +66,11 @@ namespace Game.Editor.World
         /// post of its own: the wall stops <see cref="ClearEnd"/> short (against the warehouse's junction log).
         /// </summary>
         public bool RunsOn = true;
+        /// <summary>
+        /// How much further the rails run past each end (negative: shorter). They hang beside the logs' line, so at a
+        /// corner the joint is not where two rails meet: <see cref="PalisadeMesh.RailMitre"/>.
+        /// </summary>
+        public float RailPastStart, RailPastEnd;
         public int Seed;
         /// <summary>Wall space to the mesh's own space (a panel is a scaled box, so this is rarely the identity).</summary>
         public Matrix4x4 ToMesh = Matrix4x4.identity;
@@ -124,6 +129,14 @@ namespace Game.Editor.World
             ring.Sort((a, b) => Mathf.Atan2(vertices[a].z, vertices[a].x).CompareTo(Mathf.Atan2(vertices[b].z, vertices[b].x)));
             return ring.ToArray();
         }
+
+        /// <summary>
+        /// Where two rails hung <paramref name="offset"/> to the camp side meet when the wall turns by
+        /// <paramref name="turn"/> degrees at a joint (positive to the right): that far past the joint on the outside of
+        /// the corner, short of it (negative) on the inside. Sharper turns than a right angle keep the right angle's.
+        /// </summary>
+        public static float RailMitre(float turn, float campSide, float offset) =>
+            -Mathf.Sign(campSide) * offset * Mathf.Tan(Mathf.Clamp(turn, -90f, 90f) * 0.5f * Mathf.Deg2Rad);
 
         public static Mesh Build(PalisadeKitData kit, PalisadeStretch stretch)
         {
@@ -213,6 +226,8 @@ namespace Game.Editor.World
             float highB = Mathf.Min(stretch.TopMid, float.IsNaN(stretch.JointTopEnd) ? stretch.TopMid : stretch.JointTopEnd) - HIGH_RAIL;
             bool two = highA - lowA > MIN_RAIL_GAP && highB - lowB > MIN_RAIL_GAP;
 
+            from -= stretch.RailPastStart;
+            to += stretch.RailPastEnd;
             float x = side * kit.RailOffset;
             foreach ((float a, float b, bool wanted) in new[] { (lowA, lowB, two), (highA, highB, true) })
             {

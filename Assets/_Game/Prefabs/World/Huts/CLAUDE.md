@@ -88,7 +88,7 @@ undo step). Huts that are already shells are left alone, so it can be rerun afte
   the plain 3 × 3 m box (walls on ±1.44 m, door on +Z, unscaled, upright, no component on its root).
 - **Kept:** a child that is not a graybox part (the market hut's `TradingCounter` in `MafiaZone/worker-hut-30`) is
   moved into the shell at its old world place and listed as `KEPT`. A doorway half with such a child in the first
-  metre inside it counts as blocked, so the counter's hut gets the doorway on the other half. Today: `worker-hut-02 (9)` (0.34 m drop) and the three narrower
+  metre inside it counts as blocked, so the counter's hut gets the doorway on the other half. Today: the three narrower
   `worker-hut-28*` of the Mafia zone (walls on ±1.29 m).
 - **Long hut** only where its extra metre, plus a 0.6 m walking gap, is free of roofs, colliders and escort lanes.
 - Among the shells a plot may take, the one the fewest neighbours within 4.5 m already show wins; the order they are

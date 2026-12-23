@@ -47,7 +47,7 @@
   opening 0.9 × 0.75 m, lower than a crouched player. It used to go down to the floor, onto the lean-to, and read as a door.
 - Doorways 2.1 × 1 m or more, steps under 0.3 m. Street door, guards' door, yard door and kitchen door are modelled standing open.
 - **Lights:** lanterns and candles are `ClockNightLight` (`Lights`), the three hearths `ClockHearth` (`Hearths`): hall and guards
-  09:00–23:54, kitchen 05:00–23:30. Each hearth has a coal glow (`Glow`, `Blockout_FireGlow`) and no flames.
+  09:00–23:54, kitchen 05:00–23:30. Each hearth has a coal glow (`Glow`, `Blockout_FireGlow`); flames and chimney smoke come from `FireEffectBuilder`.
 - **The hatch ladder** wears `LadderSkin_HutWood`; the model's own rungs are hidden behind it.
 - Tests: `Tests/EditMode/ShortMeasurePrefabTests` check the layout as the script wrote it, not hand-moved pieces.
 
@@ -88,4 +88,4 @@ Small pieces can be deleted. Own props go under `Camp/ShortMeasure`, never insid
 - After a change of `HOLES` in the script, the old hole stays open and its ground sunk: close and raise it by hand, then capture the sculpt.
 - From the road an outsider reaches the garrison's yard through the common room and the guards' corner. Meant: that is the
   Company's own door, and both grounds behind it are restricted.
-- Night outside is darker than the artwork M7, and the chimneys give no smoke.
+- Night outside is darker than the artwork M7.

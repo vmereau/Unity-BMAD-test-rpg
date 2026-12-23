@@ -58,7 +58,7 @@ models, packs already in the project.
 | # | Part | Status | Commit |
 |---|------|--------|--------|
 | 0 | Wait for the triage session, clean baseline | done 2026-12-23 (window and tower done by triage) | ea1b721d |
-| 1 | Exterior: inconsistencies | | |
+| 1 | Exterior: inconsistencies | done 2026-12-23 | feat(world): flames, small sites, stale rows |
 | 2 | Exterior: palisade feet | | |
 | 3 | Furniture that works: seats, beds, cooking stations | | |
 | 3b | Chests: placeholder chests become real containers (made here, placed with each interior in 6–8) | | |
@@ -123,6 +123,9 @@ No eating clip exists in the project. A seated eating state (Blender-made on the
 seat's own `_sitState` or a new appended activity. The player at a bench keeps the plain sit.
 
 ### 5–8. Interiors
+- **Target look = the accepted artworks** in `Art/Artworks/Starting area/Camp/<Site>/` (M2, M3, M4, U4, L4, K4, K5, J4, J5, T5, Y4–Y6, D6, G3...).
+  Against them the built rooms fail on the shell first: the same stripy, high-contrast `T_ModularWood` on walls, floor, roof and furniture,
+  near-black hearth stone, then on missing furniture. New concept art only for a room that has none.
 - One wood texture (`T_ModularWood`) is behind nine materials, one fabric behind eight. New varied materials for furniture, floors,
   plaster or limewash, cloth, hearth stone.
 - `Assets/Multistory Dungeons 2/Prefabs/Props` (in git, URP Lit) is the best unused source. `Assets/Hivemind` is gitignored: check each
