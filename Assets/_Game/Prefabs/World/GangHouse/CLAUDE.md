@@ -186,4 +186,4 @@ gateway itself (x 32.4), east again along z 54.2 into the house's west wall. Its
 
 Furniture, small goods and chests are hand-owned objects under `Camp/GangHouse/Interior` and `Camp/GangHouse/Chests`, put there by
 `Tools/World/Furnish Area 1 Interiors`; daylight under `Environment/LookVolumes/CampInteriors` (`Editor/World/CLAUDE.md` → Interiors).
-The model is 48,220 triangles. The quest containers (`CompanyStrongbox`, `BasementCrate`, `RunCrate`…) are not part of it.
+The model is 48,220 triangles. The quest containers (`CompanyStrongbox`, `BasementCrate`, `DropCrate`…) are not part of it.

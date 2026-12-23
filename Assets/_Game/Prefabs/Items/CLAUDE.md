@@ -38,8 +38,12 @@ coin's underside is 17.5 mm under the root), a few millimetres of air show under
 
 `Torch_World` (builder output, moved here: `Model` laid on its side, rot (0, 0, 90), box fitted) and `Torch_Visual`
 (root → `Drawn` / `Sheathed` → `Mesh`; `Drawn/Flame` = `TorchLight` + `FireFX` (`Multistory Dungeons 2` `Torch_Fire_FX_01`,
-URP particles, scale 0.4) + point `Light` (`#E0A35A`, 4, 8 m, soft shadows)). `Mesh` frame: **shaft +Y, head up, grip at the
+URP particles, scale 0.4) + point `Light` (`#E0A35A`, soft shadows, shaped: see below)). `Mesh` frame: **shaft +Y, head up, grip at the
 origin** (Meshy FBX 0.01 units at scale 55 = 0.55 m, `Mesh` pos y +0.12). No collider on the visual.
+**The light is shaped by a cookie** (`Torch_Reach.asset`): 6 at the feet, 8 times more toward the far ground, so the lit ground reaches
+about 7 m without burning at the feet. Never tune the `Light` by hand: change `Editor/Items/TorchReachBuilder` and run
+`Tools/Items/Build Torch Reach`. `TorchLight` keeps the light upright, and gives a torch without shadows (NPCs) a plain 4 / 8 m light, as it
+goes through walls. **A lit HLSL shader needs `#pragma multi_compile_fragment _ _LIGHT_COOKIES`**, or it gets the full 48 at the feet.
 
 ## Shield prefabs (`Shields/<Name>/`)
 

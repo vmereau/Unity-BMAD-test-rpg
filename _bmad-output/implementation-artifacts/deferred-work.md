@@ -3107,3 +3107,12 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   design decision.
 - **Not tested with a real key press or by ear:** the pass's Play checks call the game's own methods, and the test player made no footstep noise, so
   owners hearing a trespasser behind them is unchecked. The bunks have no sleeper yet.
+
+## Playtest 2026-12-23, second sitting (specs of 2026-12-23)
+
+- **Voss's second line about the belongings has no voice** (`Text_Warden_Belongings_Excuse`): recording costs ElevenLabs credits, ask first.
+- **The Blacksmith's and Joiner's paintings show tools that are not in their belongings** (hammer, chisels): the lists use items the game has.
+- **Four of 156 seats have no floor near their approach** (two over 1.2 m off: `Seat_KitStool_0` at (-12.1, 4.1, -20.6), `Seat_KitStool_1` at
+  (41.3, 2.1, 56.9)): the player slides onto them instead of walking up.
+- **A save made between accepting Brann's run and taking its bundles loses them** (`RunCrate` became `BasementCrate`): the quest can't be
+  finished from it. Accepted: neither of the saves on this machine is in that state, and no build is out.

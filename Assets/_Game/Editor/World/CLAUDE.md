@@ -535,7 +535,8 @@ handful of point lights in view (6 maps each) overflowed the additional-lights a
 URP cut every shadow in the frame to a quarter ("Reduced additional punctual light shadows resolution by 4…"). The
 atlas holds 64 maps at 512 px, about 10 shadowed point lights in view. URP's `additionalLightsShadowResolutionTier`
 setter throws outside Play mode: the helper writes the serialized field. A new builder light with shadows calls it
-too.
+too. The furnished camp holds far more than ten: at runtime `SiteShadowBudget` keeps shadows for the nearest
+(`Scripts/World/FACT_OBJECTS.md`).
 
 A lantern that always burns in a room under the ground also goes through `SiteLights.Bury` (`BuriedLight`, out while the camera is above its
 rooms): its shadows draw every building over it. Five of them cost the gang house 2 ms and 2,000 shadow casters at noon.

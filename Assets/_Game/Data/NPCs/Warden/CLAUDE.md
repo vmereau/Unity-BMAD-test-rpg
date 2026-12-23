@@ -67,7 +67,9 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
   whiffed (known humanoid reach gap, `deferred-work.md`).
 - Stripped beat (spec-player-origins): one-shot topic `Dialogues/Belongings/Start_Warden_Belongings` ("Where are my
   belongings?") via `Mem_Warden_Belongings`: unlocks on `WorldFact_Arrival_Done` + `WorldFact_Origin_HadBelongings` (never for
-  the Wretch), invalidated by `DialogueFact_Warden_Belongings`. He denies any baggage cart exists. No quest, no log entry.
+  the Wretch), invalidated by `DialogueFact_Warden_Belongings` or `WorldFact_Belongings_Found`. He denies any baggage cart exists, then says
+  that if there was one it was lost on the road (`Text_Warden_Belongings_Excuse`, not voiced yet). Asking adds a note to
+  `Quest_StolenBelongings` (`docs/World/Quests/StolenBelongings.md`).
 - SmugglersTunnel (quest giver and turn-in): `Dialogues/Smuggling/` ("Pell said you wanted to see me.", one version per
   Counted Twice ending: `Mem_Warden_Smuggling_Venn` / `_Pim`, both set `DialogueFact_Warden_Smuggling_Assigned`, shared tail
   `Text_Warden_Smuggling_Shared` → `_2`); `Dialogues/SmugglingReport/` ("About the cargo.": full report / route only / Brann's

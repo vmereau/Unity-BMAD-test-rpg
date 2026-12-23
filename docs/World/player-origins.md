@@ -1,8 +1,9 @@
 # Player Origins and the Stripped Beat
 
 > Status: first cut implemented (2026-11-16, `spec-player-origins`): pick panel in `MainMenu`, `Data/Origins/`,
-> Voss's belongings topic. Blacksmith = Strength +1, Endurance +1, Smithing (30 gold shown); Joiner = Dexterity +2,
-> Beginner Lockpicking (20 gold shown). Replaces the old "stripped beat / empty starting inventory" item
+> Voss's belongings topic. Extended 2026-12-23: **Pickpocket** and **Pit Fighter** (`spec-pickpocket-and-fistfighter-origins`),
+> and the belongings are now real and can be found (`spec-stolen-belongings-quest`, `Quests/StolenBelongings.md`): where this
+> page says "no quest" or "never spawn", that decision is superseded. Shipped values: see *Origins*. Replaces the old "stripped beat / empty starting inventory" item
 > deferred from `spec-area-1-arrival-escort-beating`, `-hut-briefing` and `-wardens-errand`.
 > Story beats: **The Promise** → **Stripped** (narrative-design.md, Act 1). Event: event-001 (area-001).
 
@@ -28,19 +29,21 @@ appears.
 
 ## Origins
 
-The roster is open. These are the first candidates. Bonuses stay small (one or two points) so an origin flavours a
-build without defining it (the GDD is classless). Stats use the code names in `PlayerStats.StatType`: the
+The roster is open. Every origin with a bonus gets 10 points in all (base stats start at 10), so none is the better pick
+on paper (the GDD is classless). Stats use the code names in `PlayerStats.StatType`: the
 "vitality" bonus is **Endurance**.
 
 | Origin | Stat bonus | Starting skill | Belongings (taken on arrival) |
 |---|---|---|---|
-| **Blacksmith's Apprentice** | small Strength + Endurance | Smithing (first tier) | smith's hammer, leather apron, some gold |
-| **Joiner's Apprentice** | small Dexterity | Beginner Lockpicking | chisel set and joiner's plane in a tool roll, some gold |
-| **Wretch** | none | none | none, so no belongings topic |
+| **Blacksmith's Apprentice** | Strength +5, Endurance +5 | Smithing (first tier) | Iron Ingot ×2, Tin Mug, 30 gold |
+| **Joiner's Apprentice** | Dexterity +10 | Beginner Lockpicking | Whittled Figure, Wooden Bowl, Wooden Spoon, 20 gold |
+| **Pickpocket** | Dexterity +10 | Beginner Pickpocketing | Lockpick ×3, Pewter Goblet, 10 gold |
+| **Pit Fighter** | Strength +5, Endurance +5 | Beginner Fistfighting | Beer, Bread, Salt Pork, 25 gold |
+| **Wretch** | none | none | none, so no belongings topic, no quest and no crate |
 | *Later candidate:* Deserter | small Strength | — (or a basic weapon skill) | a sword, a soldier's coat, some gold |
 | *Later candidate:* Poacher | small Dexterity | — | hunting bow, arrows, snares |
 
-**First cut:** Blacksmith's Apprentice, Joiner's Apprentice, Wretch.
+**First cut:** Blacksmith's Apprentice, Joiner's Apprentice, Wretch. **2026-12-23:** Pickpocket, Pit Fighter.
 
 **Joiner's Apprentice** (confirmed 2026-11-16): a carpenter who did the fine work: cabinets, chests and strongboxes, including fitting their
 locks. That explains the lockpicking (he knows how a lock sits in the wood and where it gives), and the Dexterity comes
@@ -72,8 +75,8 @@ sending it ahead.
    - *Later:* escort / gate guards ("What cart?"), the storekeeper / Debt Manager (nothing in the ledger, but "lost"
      goods can be bought back on credit), and **Hobb**, who says it plainly: nobody's cart ever arrives, it's how they
      get men to come.
-4. **Close.** No quest and no log entry. The beat is complete once the player has asked (or never asks). Asking sets
-   the topic's dialogue fact, which later payoffs can read.
+4. **Close.** Since 2026-12-23: a journal quest from the start of the game (*What Was Sent Ahead*), closed by finding the
+   crate in the warehouse cellar. Asking Voss is optional and adds a note to it.
 
 ## Possible payoffs (later specs, not in the first cut)
 
@@ -92,9 +95,8 @@ sending it ahead.
 - **Topic gating:** the belongings topic needs "arrival done **and** origin had belongings". Either set a single
   `WorldFact_Origin_HadBelongings` at new game (simplest condition), or gate on each `WorldFact_Origin_<Id>`
   except Wretch. Prefer the single fact.
-- **Belongings never spawn.** The items are only *shown* on the origin screen. Nothing is added and then removed, so
-  there are no save / load edge cases mid-arrival. Gold and inventory stay empty from frame one (Wretch and the rest
-  alike).
+- **Belongings never reach the inventory on arrival.** Gold and inventory stay empty from frame one. `FactStock` puts the picked
+  origin's `OriginSO.belongings` into the crate in the warehouse cellar, once.
 - **Dev skip:** `Dev: Skip Arrival` must still apply a default origin (Wretch, or the last pick) so dev runs are
   consistent.
 - Dialogue goes through `NPC:dialogue`. The screen goes through `ui:create` for sprites and the usual `UIScreenManager`
@@ -104,6 +106,6 @@ sending it ahead.
 
 - **Wretch:** no starting gear, stats or skills. That is the intended design for now; a compensation may come later.
 - **Entry point:** New Game in a start menu → origin pick → arrival sequence.
-- **Belongings:** shown on the pick screen only, never in the inventory.
+- **Belongings:** never in the inventory on arrival (2026-12-23: in the cellar crate instead of only on the pick screen).
 - **Belongings topic:** Voss only in the first cut.
 - **Roster:** Blacksmith's Apprentice, Wretch and a Dexterity origin with Beginner Lockpicking: Joiner's Apprentice (confirmed).

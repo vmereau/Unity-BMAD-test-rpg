@@ -13,7 +13,7 @@
 | `Ladder` | The scene object (`IInteractable`). Its transform is the middle of the rungs at floor level; its forward is the way a climber faces. Builds its `NavMeshLink` in `Start`. Holds the list of climbers. Not saved. |
 | `LadderRules` | Pure rules: clip phase, who may get on, the gap between climbers, when an NPC goes back (`LadderRulesTests`). |
 | `LadderClimb` | One climb, player or NPC: getting on → climbing → step onto the deck. The owner calls `Tick`, copies `Position` / `Rotation` to the body, and **must call `End()`**, or the ladder stays taken. |
-| `LadderApproach` | The player's walk to an end before the climb: corners, then the turn to the rungs. Plain logic, `PlayerClimbing` moves the body. |
+| `WalkUp` (`Scripts/World/`) | The player's walk to an end before the climb: corners, then the turn to the rungs. Plain logic shared with doors and seats, `PlayerWalkUp` moves the body. |
 | `NpcLadderUser` | On `NPC_base Variant`: crosses ladder links, steps aside for others, falls when hit. |
 | `LadderSkinSO` (`Data/World/Ladders/LadderSkin_*`) | What a ladder looks like: stringers, rungs, materials. Look only. Three: `PalisadeLog`, `HutWood`, `Iron` |
 | `LadderVisualBuilder` (`Editor/World/`) | Dresses a ladder for its height and skin: mesh (`Art/Environment/Camp/Generated/Ladder_<skin>_<mm>`, shared), colliders, outline |

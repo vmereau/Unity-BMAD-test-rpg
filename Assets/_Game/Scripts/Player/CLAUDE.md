@@ -34,6 +34,7 @@
 | Drink potion | `CanDrink()` / `IsDrinking` (not part of `IsBusy`) | `PlayerPotionDrinker` → `SetDrinking(bool)` (`PLAYER_STATES.md` → Drinking) |
 | Execute (F) | `CanExecute()` (no drawn weapon needed) / `IsExecuting` (part of `IsBusy`); `CanContinueExecute` keeps a running stomp alive (ignores `IsExecuting`) | `PlayerExecution` → `SetExecuting(bool)` (exits sneak; flow: `Scripts/Combat/EXECUTE.md`) |
 | Sit (seat prompt) | `IsSeated` (part of `IsBusy`) / `SeatedStateHash` | `PlayerSeating` → `SetSeated(bool, hash)` (exits sneak; `PLAYER_STATES.md` → Seated) |
+| Walk to a ladder, door or seat | none, on purpose: any action ends it (`PlayerWalkUp.IsActive`) | `PlayerWalkUp` → `PlayerController.Drive`; users implement `IWalkUpUser` (`PLAYER_STATES.md` → Climbing) |
 
 **Rules:**
 - Never implement action gates inline — always check `PlayerStateManager.Can*()` first.

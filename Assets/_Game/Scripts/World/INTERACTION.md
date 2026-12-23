@@ -36,7 +36,8 @@ Player-side raycast (no focus / E while dead, incapacitated or `IsScriptedHold`)
 - **Theft hook:** on E, if the target's sibling `Ownership.IsIllegal` (re-evaluated at press time) it raises
   `OnTheftCommitted` (`TheftCommittedData { theftId, thief, position, owner, kind, objectName, item, itemCount,
   sourceInventory }` — item × count for a pickup (1) / harvest (yield), the container's inventory for a container
-  theft), `theftId` from a static counter reset on play) **before** `Interact()` — a pickup destroys itself.
+  theft), `theftId` from a static counter reset on play) **before** `Interact()` — a pickup destroys itself. An [E] that only stops the
+  walk to a target (`PlayerWalkUp.Ignores`), or stood him up from a seat this frame, does nothing at all.
 - After `Interact()` it forces a rescan next frame (closes the double-pickup window). `OnDisable` clears focus before
   its `_input` guard. No `OnGUI`.
 
@@ -211,6 +212,16 @@ contract: `Prefabs/CLAUDE.md`.
 `DoorSystem`, which owns `PlayerSkills` + the player `InventorySystem` and runs the lockpick gate (`CLAUDE.md` →
 Locks) before unlock+open.
 
+**Which way it swings** (spec-door-and-seat-walk-up): away from whoever opens it, NPCs included. `ToggleOpen(opener)` takes the
+opener's position, pure `DoorSwing` (`DoorSwingTests`) gives the side, the leaf's middle and the point the hand pushes; the side is
+saved (`IsReversed`). `_swingsBothWays` off = the authored way only: for a leaf whose other side is built shut (`Door_WestWalk`,
+`Door_NorthWalk`, `TunnelDoor_Cellar`, `HiddenDoor`), set by their builders. A new door against a wall or a tunnel needs it off.
+
+**Opening it by hand:** the player walks up and pushes. `DoorSystem` hands an allowed request to its sibling
+`IDoorOpener` (`PlayerDoorOpening` on `Player.prefab`): `PlayerWalkUp` to a point in front of the handle, clip `Activity_open door` (or its mirrored `… left`, by the hinge
+side), the leaf moves at `doorPushTime`. The lock is checked at the press, so a refused door causes no walk. No short walk to it
+(`WalkUpConfig.walk.longest`): it opens at once. Closing has no walk. Tuning: `Data/Config/WalkUpConfig`.
+
 **`Lockable`** — reusable lock-data holder (`IsLocked`, `RequiredSkillId`, `LockedPrompt`, optional `KeyItem`) +
 `Unlock()`. Single source of lock truth shared by doors and containers via `GetComponent`; absence = never locked.
 Every locked lock must set `_requiredSkill` (`Awake` warns otherwise; resolvers then require only the lockpick).
@@ -290,8 +301,10 @@ Beds only — no wait-anywhere.
 the seat's surface − 0.36 m, facing out), `Occupant` / `TryOccupy` / `Release` (`CanInteract` false while taken),
 `_sitState` (Base state played while seated, default `Activity_sit idle relaxed`). Stateless, never saved.
 `Interact()` raises `OnSeatRequested` (`GameEventSO_SeatRequest`) → **`PlayerSeating`** (on `Player.prefab`): refused
-while busy, weapon drawn (`IsInCombat`), aggroed, airborne, swimming, drinking or dodging. Sitting = CharacterController
-off → root on the anchor → on, `PlayerStateManager.SetSeated(true, hash)`. **Any action stands up** (move, jump, attack,
+while busy, weapon drawn (`IsInCombat`), aggroed, airborne, swimming, drinking or dodging. He walks to the approach
+(`PlayerWalkUp`), turns his back, then `Activity_stand to sit` plays while the root eases onto the anchor (`WalkUpConfig`:
+`sitMoveStart`, `sitMoveSpeed`), then the seat's own state; `SetSeated(true, hash)` from the start of the clip. No way to walk
+there: he slides from where he stands. **Any action stands up** (move, jump, attack,
 dodge, interact, block, crouch, R, Q, F, action bar 1–6; not on the sit frame, and only after the cursor has been locked
 two frames so a menu click doesn't count) → body on the approach. Also stands on death, incapacitation, a scripted hold,
 aggro, or the seat taken / disabled. A save while seated stores the approach pose; a load stands up first. NPC use:

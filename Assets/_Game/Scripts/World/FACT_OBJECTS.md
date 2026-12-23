@@ -101,7 +101,8 @@ once `SkillFact_BeginnerLockpicking_Learned` is true). `FactSeizure`'s twin: sam
 poll for computed facts (a `SkillFact` raises no event, so Aldric's grant gets no save block: a save in that second
 holds "skill true, done false" and the grant simply lands again after the load). Entries with no item or a count ≤ 0 are skipped; an inventory
 that takes fewer warns and the rest is dropped. Lives on its own GameObject, not on the NPC. Pure `FactStockRules`
-(`FactStockRulesTests`). Quest Explorer: `_facts` readers (`[Stocks]`), `_doneFact` setter.
+(`FactStockRulesTests`). Quest Explorer: `_facts` readers (`[Stocks]`), `_doneFact` setter. With `_pickedOriginBelongings` (the origin
+catalog) set, it also adds the picked origin's `belongings` (root `Quests/StolenBelongings`, spec-stolen-belongings-quest).
 
 ---
 
@@ -172,10 +173,16 @@ Flames or chimney smoke that play while a fire's `Light` is on and stronger than
 `ClockHearth`), and only near the camera. No light: always (the smokehouse). Placed by `FireEffectBuilder`, never by hand (`Editor/World/CLAUDE.md` →
 Fires and smoke). Pure `ShouldBurn` (`FireEffectTests`).
 
+## SiteShadowBudget
+
+One per region scene (`StartingTown`). Every `_checkSeconds` it gives shadows to the nearest lit lamps until `_maps` 512 px maps are
+used (point 6, spot 1; 40 of the atlas's 64, the player's torch takes 24) and fades the others out: they keep their light. It reads
+the scene's shadowed lights **once at start**: a light spawned later isn't in the budget. Pure `Choose` (`SiteShadowBudgetTests`).
+
 ## InteriorDaylight
 
 Day light of a closed building: ambient is global and shadowed rooms get no bounce, so a room with real windows is black at noon.
 The component drives the weight of the building's look volume by the hour (`_nightWeight` at night) and the shadowed spots behind its
 windows. **Each spot is off beyond its own range plus `_margin` from `Camera.main`** (`Nearness`): switching a whole building at once put up to
 15,000 shadow casters in a tavern frame, against 9,000 per light. A capture camera that isn't `Camera.main` sees dark rooms. Pure `Weight` and
-`Nearness` (`InteriorDaylightTests`). Placed by `InteriorDaylightBuilder` (`Editor/World/CLAUDE.md` → Interiors).
+`Nearness` (`InteriorDaylightTests`). The look eases in and out over `_adaptSeconds`, like an eye getting used to the dark; it is one eye for all rooms, so going from one to the next doesn't dip. Placed by `InteriorDaylightBuilder` (`Editor/World/CLAUDE.md` → Interiors).

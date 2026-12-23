@@ -133,7 +133,7 @@ To check a sleeper, measure bones or the baked mesh with `Animator.cullingMode` 
 ### Activity states (Base Layer — player seats and NPC routines, spec-npc-activities-seats)
 
 `Activity_<clip>` states, written by `Tools/Characters/Build Activity Clips` (`Editor/Characters/ActivityClipBuilder`):
-one looping state per clip in `Animations/Activities/`, tag `FullBody` (UpperBody weight 0), write defaults off, foot IK
+one looping state per clip in `Animations/Activities/` (the clips of `Transitions/` listed in the builder's `OneShots` don't loop), tag `FullBody` (UpperBody weight 0), write defaults off, foot IK
 off, one exit → `LockOn Locomotion` on `InActivity` false (0.4 s fixed, no exit time). **No entry transition**: the bridge
 crossfades into them by code (`HumanoidAnimationBridge.PlayActivity`, only from `LockOn Locomotion` or another activity)
 and sets `InActivity`. A rebuild removes only `Activity_` states and adds the `InActivity` bool if missing. Clips are named

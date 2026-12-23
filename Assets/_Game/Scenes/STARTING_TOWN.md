@@ -827,7 +827,7 @@ a thin table; a dropped copy of the prefab still falls). An `Ownership` makes ta
 
 | Group | Holds |
 |-------|-------|
-| `FieldTents` | One or two cheap goods beside `Bed_Field1/2/3/5`, each owned by the bed's worker; `Field4Box` ("Worker's box", owned by Field4) |
+| `FieldTents` | One or two cheap goods beside `Bed_Field1/2/3/5`, each owned by the bed's worker; `Field4Box` ("Box", owned by Field4) |
 | `WorkerHuts` | Goods beside `WorkerBed_Quarry3` / `_Timber1` / `_Timber2` (owned); `Timber2Box` on the bed's approach side, 1.25 m out (clear of the window sill) |
 | `SharedBeds` | One good beside each free generated bed a roster worker sleeps in (Hovel_2/3, Stoneworks Hut_0/1, Warren BankRow ×2, StiltHut), **owned by that worker** although the bed is free |
 | `Garrison` | Four goods on the barracks `Table` (owned by four guards); `GuardFootlocker_QuarryRoad` at `GuardBed_QuarryRoad`'s foot (12 gold, tin mug, candles, bone dice) — that bed's `NpcApproach` moved to local x −2.2, past the footlocker, as on `GateGuardBed` |
@@ -859,12 +859,16 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   compound gate's `Leaf_South` stands there.
 - `GateGuardBed` (`Bed_WorkerPallet`) and `BarnGuardBed`, the two western beds on the barracks floor; `GateGuardChest` at its foot:
   a `Key_GangTunnel` copy → `WorldFact_Smuggling_GateGuardKeyFound`. Both owned by Edwy (`NPC_GateGuard`, name tags
-  "Edwy's bed" / "Edwy's chest"); the bed's `NpcApproach` stands past the chest at the bunk's foot (local x −2.2).
+  "Edwy's bed" / "Chest"); the bed's `NpcApproach` stands past the chest at the bunk's foot (local x −2.2).
 - `KetchBed` (`Bed_FloorPallet`, owned by Ketch, "Ketch's bed") in the graybox `TentCamp/MafiaZone/worker-hut-28`, along
   its east wall (hut local x +0.65), head to the back wall; `NpcApproach` in the middle of the hut. The anchor sits 0.3 m
   lower than a worker pallet's (`Bed_FloorPallet` is 0.3 m lower). Swapping the hut for a shell means moving the bed.
 - `BasementCrate` (kit `SM_Crate_B_01`, the container's chest model off) in the gang basement against the camp wall,
   between the stacked crates and the stair well, owned by Brann: `Item_DockTally` → `WorldFact_Smuggling_DockTallyTaken`.
+  It also serves Brann's run: `Quests/GangRun/Load_Run` puts the three `Item_GangBundle` in it, a second
+  `ContainerTakeFact` sets `WorldFact_GangRun_GoodsTaken`, and opening it is legal while
+  `DialogueFact_StashOwner_Run_Accepted`, until `_Run_Done` / Warden `Reported` / `ReportedAll` / Brann `Refused` /
+  `Audience_Joined`. In that window the tally and the gold are legal to take too (accepted).
   The kit crate's pivot is off-centre: its box collider is fitted to the mesh, not the root.
 - `DiscoveryTriggers` (spec-smuggling-discovery-triggers-and-basement-area, quest P4), `WorldFactTrigger`s with one
   `Shape` box each: `CellarEndTrigger` (the side room's south half, in front of `TunnelDoor_Cellar`) →
@@ -883,8 +887,8 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   `NPC_base Variant` + `NpcRoutine`, killed facts `KilledFact_GateGuard` / `_GangDoorman` (`Data/Enemies/StartingTown/Generic/`).
   Spots under `NpcRoutineSpots`: `Spot_GateGuard_Night` (the gateway's camp side, 2 m west of Harl's post),
   `Spot_GateGuard_Yard` (garrison yard by the well), `Spot_GangDoorman_Deck` (deck, beside the hidden door, facing the lake).
-  `RA_GangBasement` is owned by `NPC_StashOwner` and `NPC_GangDoorman`. Its legal window and the `Quests/GangRun/RunCrate` /
-  `DropCrate` windows also close on `DialogueFact_Warden_Audience_Joined` (anyone who ever joined the Company, spec-faction-9).
+  `RA_GangBasement` is owned by `NPC_StashOwner` and `NPC_GangDoorman`. Its legal window and the `BasementCrate` /
+  `Quests/GangRun/DropCrate` windows also close on `DialogueFact_Warden_Audience_Joined` (anyone who ever joined the Company, spec-faction-9).
 - Keys elsewhere: `Key_WarehouseCellar` in `WarehouseGuard`'s starting items, `Key_GangTunnel` + `Key_GangBasement` in
   `GangDoorman`'s, `Key_GangBasement` in `DockGuard`'s
   (his way into the meeting, spec-npc-door-traversal), `Key_GangTunnel` + `Key_GangBasement` in
@@ -894,8 +898,8 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   against its north side (23.35, 4.65, 57.0, yaw 90), empty, owned by the Warehouse Guard, locked (Lockpicking 1 or
   `Key_WarehouseCellar`), `PersistentID` → `KilledFact_CompanyStrongbox`. Keep it clear of `TallyFurniture` (z < 55.8).
 - `Seizure` (`FactSeizure`): on `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` it empties `BrannsStash`
-  (sparing `Item_BrannsTally` and both gang keys), `BasementCrate` (sparing `Item_DockTally`, so only its gold goes),
-  the run's `Quests/GangRun/RunCrate` and `DropCrate` (the bundles, wherever they are when the Warden hears)
+  (sparing `Item_BrannsTally` and both gang keys), `BasementCrate` (sparing `Item_DockTally`: its gold and any bundles go),
+  the run's `DropCrate` (the bundles, wherever they are when the Warden hears)
   and Brann's purse (`GoldSystem`, authored 25) into `CompanyStrongbox`, then sets `WorldFact_Smuggling_GoodsSeized`.
   The basement's goods props vanish on that done fact (`Prefabs/World/GangHouse/CLAUDE.md` → Stores).
 
@@ -919,7 +923,7 @@ Osgar Pruitt, the warehouse clerk (spec-place-warehouse-manager; quest `docs/Wor
   `Paper_01`, the sealed stack), child `Inkpot` (`Inkpot_01`, dressing, no collider) at world (24.0, 5.40, 54.95), and a
   root box collider round the paper (the base prefab's collider is on `Visual`). Added per instance as on `HobbsBox`:
   `Ownership` (Osgar), `InteractionHighlight` (`_targets` = the `PaperStack` renderer only), `SaveableObject`,
-  `PersistentID` → `KilledFact_OsgarsDesk`. Unlocked, "Osgar's desk", holds `Item_LadingSlips` ×1, no take fact.
+  `PersistentID` → `KilledFact_OsgarsDesk`. Unlocked, "Desk", holds `Item_LadingSlips` ×1, no take fact.
   `CompanyTrust` and `Quests` sit at the origin, so these positions are world ones. The desk's ledger (x 23.6..23.94,
   z 54.85..55.58) and candle are part of `TallyFurniture`: keep new props off them.
 - **Copying `InteractionHighlight` from another instance copies its `_targets`** (they point at that instance's
@@ -929,34 +933,40 @@ Osgar Pruitt, the warehouse clerk (spec-place-warehouse-manager; quest `docs/Wor
 
 ---
 
+## Stolen belongings (`Quests/StolenBelongings`, hand-owned)
+
+What the player sent ahead (spec-stolen-belongings-quest; `docs/World/Quests/StolenBelongings.md`). `BelongingsCrate`, unlocked and
+nobody's, on the south side of the warehouse cellar's main room (17.35, 0.1, 51.3), inside `RA_WarehouseCellar`: opening it sets
+`WorldFact_Belongings_Found`. The root's `FactStock` fills it with the picked origin's belongings (done fact
+`WorldFact_Belongings_CrateFilled`); a `FactRemovedObject` hides it for the Wretch. It cuts its own hole in the NavMesh.
+
+---
+
 ## Gang run (`Quests/GangRun`, hand-owned)
 
 Brann's night smuggling run (spec-gang-night-run-crates-and-bundle; quest `docs/World/Quests/GangNightRun.md` P3–P4).
-`Quests/GangRun` sits at the origin. Both crates are copies of `SmugglersTunnel/BasementCrate` (`Base_Container`, chest
-`Visual` off, kit `SM_Crate_B_01` model, root box collider fitted to the off-centre mesh), each with its own
-`PersistentID` → `KilledFact_GangRunCrate` / `KilledFact_GangDropCrate` (`Data/Enemies/StartingTown/Generic/`), a
+`Quests/GangRun` sits at the origin. Its crate is a copy of `SmugglersTunnel/BasementCrate` (`Base_Container`, chest
+`Visual` off, kit `SM_Crate_B_01` model, root box collider fitted to the off-centre mesh), with its own
+`PersistentID` → `KilledFact_GangDropCrate` (`Data/Enemies/StartingTown/Generic/`), a
 `SaveableObject`, `InteractionHighlight` on its four `CrateModel` LOD renderers, unlocked, owned by `NPC_StashOwner`.
 
-- `RunCrate` ("Brann's crate"): pivot (43.34, −0.5, 52.58), yaw 25 (the basement's 205° frame), box centre
-  (42.99, 52.45): at the head of the tunnel stairs against the camp wall (the stairs' south edge), beside
-  `BasementCrate` (0.08 m), leaving the north ~1.2 m of the stair head open. Legal while `DialogueFact_StashOwner_Run_Accepted`, until `_Run_Done`
-  / Warden `Reported` / `ReportedAll` / Brann `Refused`. Authored **empty**. `ContainerTakeFact` (`Item_GangBundle`) →
-  `WorldFact_GangRun_GoodsTaken`.
-- `DropCrate` ("A crate marked for the barge"): pivot (23.165, 0.1, 55.30), yaw 0, box x 22.63..23.17, z 54.76..55.30:
+- The run is loaded into `SmugglersTunnel/BasementCrate`: the basement holds one crate for both quests (playtest
+  2026-12-23, note 13; the former `RunCrate` is gone). See its entry above.
+- `DropCrate` ("Crate"): pivot (23.165, 0.1, 55.30), yaw 0, box x 22.63..23.17, z 54.76..55.30:
   on the cellar side room's east wall, between the two barrels (z ≥ 55.48) and the stacked cellar crates (z ≤ 54.35),
   north of `CellarEndTrigger` (z ≤ 54.5). Legal while `Run_Accepted`, until `WorldFact_GangRun_GoodsStowed` / `Run_Done`
   / `Reported` / `ReportedAll` / `Refused`: the stow is legal (a day-time stow can be redone), taking the goods back
   once they count is theft (a visit opened legally stays legal to its end). `ContainerPutFact`
   (`OnContainerItemPut`, `Item_GangBundle` ×3, `_requiredFact` = `HourWindowFact_Night_21_02`) →
   `WorldFact_GangRun_GoodsStowed`.
-- `Load_Run` (no collider, no renderer, at `RunCrate`): `InventorySystem` with 3 × `Item_GangBundle`, scene `_saveId`,
-  and the `FactSeizure` that moves them into `RunCrate` on `Run_Accepted` (done fact `WorldFact_GangRun_CrateFilled`).
+- `Load_Run` (no collider, no renderer, at `BasementCrate`): `InventorySystem` with 3 × `Item_GangBundle`, scene `_saveId`,
+  and the `FactSeizure` that moves them into `BasementCrate` on `Run_Accepted` (done fact `WorldFact_GangRun_CrateFilled`).
 - `BargeHold` (same, empty, at `DropCrate`): its `FactSeizure` empties `DropCrate` into it on
   `DialogueFact_StashOwner_Run_Done` (done fact `WorldFact_GangRun_Shipped`): the goods have left.
 - **The basement is a 205° room:** an axis-aligned box from its colliders' bounds lands in the walls (`Base_Camp` is a
   rotated slab). Place props in the room's frame (centre (44.40, −0.5, 52.40), right (−0.906, 0, 0.423), forward
   (−0.423, 0, −0.906)), and check them against both colliders and the `BasementStores` sacks, which have none.
-- Both crates stand on baked NavMesh, out of the NPCs' paths; the NavMesh was not rebaked.
+- `DropCrate` stands on baked NavMesh, out of the NPCs' paths.
 
 ---
 

@@ -138,6 +138,7 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   (per quest), or read by a `FactRemovedObject` / `FactSeizure` / `FactStock` (audit, `ValidatePockets`; rewards can't key on it) — never fires. Allowed: notes, memory / choice
   conditions. **V19** also covers an `NpcLacksItemFact` with no NPC / no item and an `ArenaRungReachedFact` whose fight is not in its ladder.
 - **Arena setters** (spec-arena-fights-6-full-ladder): every `ArenaFightSO`'s `wonFact` / `signedUpFact` is an `[Arena]` setter (`FactLinkSource.ArenaFight`, `IndexSources.AssetFactSetters`, owner = the fight asset), so the arena quests' won parts have a setter (V3).
+- **Origin setters** (spec-stolen-belongings-quest): every `OriginSO`'s `originFact`, and `SaveSystem._hadBelongingsFact`, is an `[Origin]` setter (`FactLinkSource.Origin`, `AddOriginSetters`), so a quest can start on one (V3).
 - **V25** (Info, spec-quest-progress-toast): a step with ≥ 2 counted parts (`QuestProgressRules.CountableTotals` — the
   start fact and the quest's own `QuestFact`s don't count) and no `progressLabel`: its progress toast reads
   "<step title>: k/n". Set one with `QuestEditActions.SetStepProgressLabel` or the step's *Progress label* field; the

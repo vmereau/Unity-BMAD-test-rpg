@@ -14,7 +14,7 @@ of `IsBusy` (every `Can*` false), and added to `DodgeController`, `InteractionSy
 **`UIScreenManager.OpenTab` is deliberately not gated**: inventory and the other tabs open while seated (any game
 action still stands the player up). `PlayerAnimationDriver` holds movement at 0 and plays the seat's state through
 `PlayActivity` while seated, `StopActivity` on standing. Flow, refusals and stand-up inputs: `Scripts/World/INTERACTION.md`
-→ Seats. Save: `PlayerSaveAdapter._seating` — captured at the seat's approach pose, a load stands up first.
+→ Seats. Save: `PlayerSaveAdapter._seating` — captured at the seat's approach pose, a load stands up first. `StoodUpThisFrame`: the key that got him up does nothing else (no jump, no interaction).
 **A seat destroyed under the player** (a load reloads the region before the player restore; a region unload) is Unity-null
 but still held: `StandUp` / `Update` test the field with `ReferenceEquals` and clear `IsSeated` anyway (before
 spec-camp-population-fixes a load while seated left `IsSeated` true for good — busy, unable to move or sit;
@@ -28,11 +28,11 @@ spec-camp-population-fixes a load while seated left `IsSeated` true for good —
 part of `IsBusy`, no dodge, interaction, action bar or movement; `UIScreenManager.OpenTab` stays open on purpose.
 Lock-on is released and refused (`LockOnSystem.CannotLock`): the camera stays free. The CharacterController is **off** during the climb and
 `PlayerClimbing` places the body; the weapon is sheathed and the torch hidden (`EquipmentVisuals.SetHandsFree`).
-- **He walks there first** (spec-ladder-walk-up): `PlayerClimbing` plans a path over plain NavMesh floor to the point where the
-  climb starts (`LadderApproach`, tuning in `LadderConfigSO` → *Walking up to it*), and `PlayerController.Drive` moves him at
+- **He walks there first** (spec-ladder-walk-up): `PlayerWalkUp`, shared with doors and seats, plans a path over plain NavMesh
+  floor to the point where the climb starts (tuning in `LadderConfigSO` → *Walking up to it*), and `PlayerController.Drive` moves him at
   walk speed for one frame at a time, so collisions, gravity and animation are the usual ones. The walk is **not** part of
-  `IsBusy` and has no state flag: any action, a hit, a dialogue, a menu or a teleport ends it (`WalkStopReason`), E on the same
-  ladder only stops it. No path, or one over `walkUpLongest`: he slides on, as before. `PlayerClimbing` runs at order -10, so the
+  `IsBusy` and has no state flag: any action, a hit, a dialogue, a menu or a teleport ends it (`PlayerWalkUp.StopReason`), E on the same
+  ladder only stops it. No path, or one over `walkUpLongest`: he slides on, as before. `PlayerWalkUp` runs before `PlayerController`, so the
   drive and a cancelling input both count in the same frame.
 - Forward / back climb, whatever the camera shows. The key held while getting on is ignored until released, or the player would
   climb straight back off. With a menu or a dialogue open he hangs on.

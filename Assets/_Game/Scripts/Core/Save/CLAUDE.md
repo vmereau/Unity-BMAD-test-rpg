@@ -18,7 +18,7 @@ Spec: `_bmad-output/implementation-artifacts/tech-spec-save-load-system.md`.
   `Time.timeScale = 1` and lock the cursor.
 - **New-game origin:** `HandleRegionLoaded(isStartup)` (not loading) resolves `GameSession.TakeOriginId()` through
   `_originCatalog` (`Data/Origins/OriginCatalog`, unknown / none → Wretch) and calls `PlayerSaveAdapter.ApplyOrigin`
-  (`PlayerStats.AddBaseStat`, `PlayerSkills.GrantSkillSilently`, `WorldFact_Origin_<Id>` + `_hadBelongingsFact`) **before**
+  (`PlayerStats.AddBaseStat`, `PlayerSkills.GrantSkillSilently`, `WorldFact_Origin_<Id>` + `_hadBelongingsFact`; both indexed by the Quest Explorer as `[Origin]` setters) **before**
   `BuildSaveData` — so Restart keeps it. This one gate covers menu New Game, Play in Core, failed menu loads and dev skips.
   Right after, `PlayerSaveAdapter.ApplyNewGameEquipment()` wears `_newGameEquipment` (Player prefab: the Company work
   clothes) through `EquipmentSystem.RestoreEquipped` — no inventory add, no toast, never over an occupied slot.

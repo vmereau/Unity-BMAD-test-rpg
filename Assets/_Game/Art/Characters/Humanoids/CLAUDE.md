@@ -55,7 +55,8 @@ writes the `Activity_<clip>` Base states (`Controllers/CLAUDE.md` → Activity s
 the builder's `Takes` table (`sit talking` → `sit talking 1..3`), a slow-down goes in `Speeds` (`work chop wood` 0.65).
 Shipped (2026-12-20): `work chop wood` (a two-hand sword slash standing in for a chop), `work pickaxe mining` (frames
 0–98), `work harvest pick ground` (110–155), `work harvest pull plant`, `work dig shovel`, `sit idle relaxed`, `sit idle
-upright`, `sit talking 1..3`; `Transitions/` (stand to sit, sit to stand) is imported but unused. Sit clips: hips 0.57 m
+upright`, `sit talking 1..3`; `Transitions/`: `sit stand to sit` (the player sitting down) and `open door` (push
+with the right hand; the builder adds a mirrored `open door left`) are one-shots; `sit to stand` is still unused. Sit clips: hips 0.57 m
 over the root, seat surface ≈ 0.47 m over it, so a seat's `SitAnchor` is the seat top − 0.47 m.
 
 ---
