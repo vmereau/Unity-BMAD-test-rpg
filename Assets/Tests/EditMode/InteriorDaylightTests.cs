@@ -29,6 +29,22 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Look_ComesInOverItsSeconds_AndGoesTheSameWay()
+        {
+            Assert.AreEqual(0.25f, InteriorDaylight.Adapt(0f, true, false, 0.5f, 2f), 0.001f);
+            Assert.AreEqual(1f, InteriorDaylight.Adapt(0.9f, true, false, 0.5f, 2f), 0.001f);
+            Assert.AreEqual(0.75f, InteriorDaylight.Adapt(1f, false, false, 0.5f, 2f), 0.001f);
+        }
+
+        [Test]
+        public void Look_IsThereAtOnce_AfterAJump_OrWithoutADelay()
+        {
+            Assert.AreEqual(1f, InteriorDaylight.Adapt(0f, true, true, 0.01f, 2f));
+            Assert.AreEqual(0f, InteriorDaylight.Adapt(1f, false, true, 0.01f, 2f));
+            Assert.AreEqual(1f, InteriorDaylight.Adapt(0f, true, false, 0.01f, 0f));
+        }
+
+        [Test]
         public void Lights_AreFullNearby_AndOutPastTheirReach()
         {
             Assert.AreEqual(1f, InteriorDaylight.Nearness(0f, 20f));

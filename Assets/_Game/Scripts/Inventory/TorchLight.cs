@@ -27,10 +27,15 @@ namespace Game.Inventory
         [Header("Shadows")]
         [Tooltip("Soft shadows from the torch light. Off = no shadow cost (6 cube faces per frame).")]
         [SerializeField] private bool _castShadows = true;
+        [Tooltip("Intensity and range (m) without shadows: such a light goes through walls, so it has no far reach (NPC torches).")]
+        [Min(0f)] [SerializeField] private float _shadowlessIntensity = 4f;
+        [Min(0f)] [SerializeField] private float _shadowlessRange = 8f;
 
         private bool _initialized;
         private bool _lit;
         private float _baseIntensity;
+        private float _fullIntensity, _fullRange; // as authored, with its cookie (TorchReachBuilder)
+        private Texture _fullCookie;
         private Vector3 _basePosition;
         private float _seed;
 
@@ -57,9 +62,11 @@ namespace Game.Inventory
                 GameLog.Warn(TAG, $"TorchLight ({name}): no Light assigned — flame only");
                 return;
             }
-            _baseIntensity = _light.intensity;
+            _fullIntensity = _light.intensity;
+            _fullRange = _light.range;
+            _fullCookie = _light.cookie;
             _basePosition = _light.transform.localPosition;
-            _light.shadows = _castShadows ? LightShadows.Soft : LightShadows.None; // resolution: URP additional-light atlas
+            ApplyShape();
             _light.renderMode = LightRenderMode.ForcePixel;
             _light.lightShadowCasterMode = LightShadowCasterMode.Default;
         }
@@ -68,7 +75,16 @@ namespace Game.Inventory
         public void SetCastShadows(bool cast)
         {
             _castShadows = cast;
-            if (_initialized && _light != null) _light.shadows = cast ? LightShadows.Soft : LightShadows.None;
+            if (_initialized && _light != null) ApplyShape();
+        }
+
+        private void ApplyShape()
+        {
+            _light.shadows = _castShadows ? LightShadows.Soft : LightShadows.None; // resolution: URP additional-light atlas
+            _light.cookie = _castShadows ? _fullCookie : null;
+            _light.range = _castShadows ? _fullRange : _shadowlessRange;
+            _baseIntensity = _castShadows ? _fullIntensity : _shadowlessIntensity;
+            _light.intensity = _baseIntensity;
         }
 
         /// <summary>Lights or douses the torch. Idempotent.</summary>
@@ -111,6 +127,12 @@ namespace Game.Inventory
                     Mathf.PerlinNoise(_seed + 30f, t) - 0.5f);
                 _light.transform.localPosition = _basePosition + offset * (2f * _jitter);
             }
+        }
+
+        // The light's cookie sends more of it toward the horizon: it has to stay upright while the hand turns the torch.
+        private void LateUpdate()
+        {
+            if (_lit && _light != null) _light.transform.rotation = Quaternion.identity;
         }
 
         /// <summary>Pure (tested): intensity multiplier for a noise sample in [0, 1] — 1 ± <paramref name="amount"/>.</summary>

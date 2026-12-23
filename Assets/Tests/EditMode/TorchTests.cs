@@ -222,5 +222,50 @@ namespace Tests.EditMode
             Assert.AreEqual(1.15f, TorchLight.Flicker(1f, 0.15f), 1e-5f);
             Assert.AreEqual(1.15f, TorchLight.Flicker(2f, 0.15f), 1e-5f, "noise clamped");
         }
+
+        [Test]
+        public void TorchPrefab_ReachesPastTheNearGround()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Items/Torch/Torch_Visual.prefab");
+            Assert.IsNotNull(prefab, "torch prefab");
+            var light = prefab.GetComponentInChildren<Light>(true);
+            Assert.IsNotNull(light, "torch light");
+            Assert.GreaterOrEqual(light.range, 15f, "everything past the near ground was black at 8 m");
+            Assert.IsNotNull(light.cookie, "without its shape the light burns the ground at the feet");
+            Assert.AreEqual(Game.Editor.TorchReachBuilder.NEAR_INTENSITY * Game.Editor.TorchReachBuilder.GAIN, light.intensity, 0.01f);
+        }
+
+        // Without shadows the light goes through walls: an NPC's torch lit the huts he walked past.
+        [Test]
+        public void TorchWithoutShadows_HasNoFarReach()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(Game.Editor.TorchReachBuilder.PREFAB);
+            GameObject visual = Object.Instantiate(prefab);
+            _created.Add(visual);
+            var torch = visual.GetComponentInChildren<TorchLight>(true);
+            var light = torch.GetComponentInChildren<Light>(true);
+            torch.SetCastShadows(false);
+            torch.SetLit(true);
+            Assert.AreEqual(LightShadows.None, light.shadows);
+            Assert.IsNull(light.cookie);
+            Assert.LessOrEqual(light.range, 8f);
+            Assert.LessOrEqual(light.intensity, 4f);
+            torch.SetCastShadows(true);
+            Assert.IsNotNull(light.cookie);
+            Assert.AreEqual(Game.Editor.TorchReachBuilder.RANGE, light.range);
+        }
+
+        [Test]
+        public void TorchReach_SparesTheFeetAndTheCeiling_AndLightsTheFarGround()
+        {
+            const float HEIGHT = 2f, FULL = Game.Editor.TorchReachBuilder.GAIN;
+            float Ground(float distance) => Game.Editor.TorchReachBuilder.Gain(new Vector3(distance, -HEIGHT, 0f));
+            Assert.AreEqual(1f, Ground(0f), 0.01f);
+            Assert.AreEqual(1f, Ground(2f), 0.01f);
+            Assert.AreEqual(FULL, Ground(7f), 0.01f);
+            Assert.AreEqual(FULL, Ground(12f), FULL * 0.1f);
+            Assert.AreEqual(1f, Game.Editor.TorchReachBuilder.Gain(Vector3.up), 0.01f);
+            Assert.Less(Game.Editor.TorchReachBuilder.Gain(new Vector3(1f, 0.2f, 0f)), FULL * 0.75f, "a wall at flame height");
+        }
     }
 }

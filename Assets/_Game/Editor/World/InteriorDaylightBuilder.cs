@@ -23,13 +23,14 @@ namespace Game.Editor.World
         internal const string ROOT = "CampInteriors";
         internal const string LOOK_PATH = "Assets/_Game/Data/Look/Look_CampInterior.asset";
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
-        private const float BLEND = 0.6f, PRIORITY = 1f;
+        private const float BLEND = 3f, PRIORITY = 1f;
+        // BLEND is what lets the look fade out behind a player who runs outside; InteriorDaylight keeps it off until the camera is in.
         private const float ANGLE = 130f, INNER_ANGLE = 30f, NEAR_PLANE = 0.1f;
         private const float HUT_INTENSITY = 3f, HUT_RANGE = 4f;
         private static readonly Color Sky = new Color(0.86f, 0.92f, 1f);
 
         // The look at full weight, by day: every value the region's own grade sets, since a local volume replaces it.
-        private const float EXPOSURE = 1.9f, CONTRAST = 6f, SATURATION = -18f;
+        private const float EXPOSURE = 1f, CONTRAST = 9f, SATURATION = -18f;
 
         internal struct Place
         {
