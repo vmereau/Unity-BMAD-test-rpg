@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "_about": "Kit rocks bedded in the steep banks under the palisades. Read by Tools/World/Build Palisade Bank Rocks Prefab (PalisadeRocksBuilder); Place Area 1 Palisade Bank Rocks stands them once as the hand-owned Environment/Rocks/PalisadeBanks. centre: the middle of the rock in the world, bedded about half into the bank; yaw in degrees; lean: its own few degrees off the bedding, which tilts every rock the same way as the ledges of the banks (PalisadeFootRules.DIP). Nothing to stand on may come within 1.55 m of a panel top. Never SM_Rock_06.",
+  "bedding": [-0.16, 1, -0.064],
+  "groups": [
+    { "name": "West_1", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [-44.13, 1.94, -34.3], "yaw": 81.3, "lean": [7, 5], "scale": 0.55},
+      {"kit": "SM_RockCliff_02", "centre": [-44.24, 4.24, -35.6], "yaw": 160.7, "lean": [-3, 7], "scale": 0.32},
+      {"kit": "SM_Small_Rock_B", "centre": [-44.24, 0.79, -32.25], "yaw": 113.3, "lean": [6, -6], "scale": 0.75},
+      {"kit": "SM_Small_Rock_A", "centre": [-42.51, 0.76, -34.82], "yaw": 175.7, "lean": [-7, 2], "scale": 0.7},
+      {"kit": "SM_Small_Rock_D", "centre": [-42.54, 0.7, -33.3], "yaw": 83.3, "lean": [-3, -1], "scale": 0.55}
+    ] },
+    { "name": "West_2", "rocks": [
+      {"kit": "SM_RockCliff_02", "centre": [-51.94, 3.24, -17.99], "yaw": 158.7, "lean": [-1, 1], "scale": 0.42},
+      {"kit": "SM_Large_Rock_D", "centre": [-53.08, 5.24, -16.79], "yaw": 60.7, "lean": [-2, -5], "scale": 0.4},
+      {"kit": "SM_Small_Rock_E", "centre": [-49.21, 0.74, -18.07], "yaw": 90.5, "lean": [4, -4], "scale": 0.6}
+    ] },
+    { "name": "West_3", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [-54.43, 1.74, -9.38], "yaw": 79.2, "lean": [-3, 0], "scale": 0.5},
+      {"kit": "SM_Rock_Large_A", "centre": [-54.67, 5.04, -10.99], "yaw": 150.7, "lean": [-7, -4], "scale": 0.24},
+      {"kit": "SM_Small_Rock_A", "centre": [-53.44, 0.76, -7.56], "yaw": 150.0, "lean": [2, 0], "scale": 0.8},
+      {"kit": "SM_Small_Rock_D", "centre": [-52.38, 0.74, -9.67], "yaw": 210.7, "lean": [7, -7], "scale": 0.7}
+    ] },
+    { "name": "West_4", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [-53.46, 1.44, -2.24], "yaw": 179.1, "lean": [-6, -6], "scale": 0.42},
+      {"kit": "SM_Small_Rock_B", "centre": [-52.8, 0.76, 0.05], "yaw": 245.1, "lean": [4, 0], "scale": 0.7},
+      {"kit": "SM_Small_Rock_D", "centre": [-53.51, 0.74, -0.39], "yaw": 142.0, "lean": [-1, -7], "scale": 0.6}
+    ] },
+    { "name": "NorthWest_1", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [-50.3, 1.8, 12.91], "yaw": 76.0, "lean": [1, 3], "scale": 0.55},
+      {"kit": "SM_RockCliff_01", "centre": [-50.25, 3.7, 13.57], "yaw": 202.0, "lean": [4, -1], "scale": 0.24},
+      {"kit": "SM_Small_Rock_B", "centre": [-47.87, 0.75, 11.91], "yaw": 110.6, "lean": [-2, 5], "scale": 0.8},
+      {"kit": "SM_Small_Rock_E", "centre": [-48.3, 0.68, 12.93], "yaw": 201.5, "lean": [-7, -4], "scale": 0.5},
+      {"kit": "SM_Small_Rock_A", "centre": [-48.61, 0.7, 13.96], "yaw": 186.5, "lean": [5, -7], "scale": 0.55}
+    ] },
+    { "name": "NorthWest_2", "rocks": [
+      {"kit": "SM_RockCliff_02", "centre": [-44.09, 3.9, 29.13], "yaw": 222.0, "lean": [2, -2], "scale": 0.34},
+      {"kit": "SM_Small_Rock_A", "centre": [-41.76, 0.72, 28.1], "yaw": 157.0, "lean": [3, -5], "scale": 0.7}
+    ] },
+    { "name": "River_1", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [-17.41, 1.36, 53.61], "yaw": 6.0, "lean": [2, -4], "scale": 0.5},
+      {"kit": "SM_RockCliff_03", "centre": [-15.91, 2.76, 53.6], "yaw": 96.0, "lean": [4, -2], "scale": 0.8},
+      {"kit": "SM_Small_Rock_B", "centre": [-18.86, 0.68, 56.46], "yaw": 61.0, "lean": [2, 5], "scale": 0.8},
+      {"kit": "SM_Small_Rock_D", "centre": [-15.87, 0.66, 55.85], "yaw": 21.0, "lean": [6, -2], "scale": 0.8}
+    ] },
+    { "name": "River_2", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [-3.4, 2.24, 54.81], "yaw": 349.0, "lean": [2, -3], "scale": 0.6},
+      {"kit": "SM_Small_Rock_B", "centre": [-1.85, 1.36, 57.54], "yaw": 81.0, "lean": [3, -2], "scale": 0.9},
+      {"kit": "SM_Small_Rock_E", "centre": [-5.35, 0.17, 57.54], "yaw": 11.0, "lean": [2, -6], "scale": 0.6},
+      {"kit": "SM_Small_Rock_A", "centre": [-2.85, 0.98, 57.54], "yaw": 131.0, "lean": [6, 0], "scale": 0.7}
+    ] },
+    { "name": "Compound_1", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [-38.52, 4.26, 46.62], "yaw": 69.4, "lean": [-5, 4], "scale": 0.34}
+    ] },
+    { "name": "Gang_1", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [53.21, 1.62, 7.5], "yaw": 166.0, "lean": [0, 2], "scale": 0.45},
+      {"kit": "SM_Small_Rock_B", "centre": [51.71, 0.74, 6.89], "yaw": 210.0, "lean": [5, 0], "scale": 0.7},
+      {"kit": "SM_Small_Rock_A", "centre": [54.21, 1.06, 4.28], "yaw": 280.0, "lean": [3, 3], "scale": 0.6}
+    ] },
+    { "name": "East_1", "rocks": [
+      {"kit": "SM_Large_Rock_D", "centre": [54.18, 1.62, 6.55], "yaw": 237.2, "lean": [-5, -5], "scale": 0.5},
+      {"kit": "SM_Small_Rock_D", "centre": [52.78, 0.72, 6.15], "yaw": 330.6, "lean": [5, -5], "scale": 0.8},
+      {"kit": "SM_Small_Rock_B", "centre": [52.58, 0.72, 6.24], "yaw": 14.8, "lean": [1, -2], "scale": 0.6}
+    ] }
+  ]
+}

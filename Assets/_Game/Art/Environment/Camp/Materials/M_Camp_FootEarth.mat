@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Camp_FootEarth
+  m_Shader: {fileID: 4800000, guid: ca0795c77e331e6478d65b28962c7b0e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _EarthBump:
+        m_Texture: {fileID: 2800000, guid: 707cbbfb3e8df39499e843ec0f14972e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EarthMap:
+        m_Texture: {fileID: 2800000, guid: 7878a515fe2fd6649a2ee5cd2f08d280, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RockBump:
+        m_Texture: {fileID: 2800000, guid: 8f9ac7dacf5988d46aaafe2e0b915da4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RockMap:
+        m_Texture: {fileID: 2800000, guid: ef8877cfc2e10d14295b87779c151400, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TopMap:
+        m_Texture: {fileID: 2800000, guid: abc00000000011211411102327053547, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BumpScale: 1
+    - _EarthTile: 2.5
+    - _Facets: 0.6
+    - _RockGrey: 0
+    - _RockTile: 1.6
+    - _Sharpness: 5
+    - _Smoothness: 0.08
+    - _TopTile: 5
+    - _WetDarken: 0.45
+    - _WetSmoothness: 0.5
+    m_Colors:
+    - _EarthColor: {r: 0.8, g: 0.75, b: 0.67, a: 1}
+    - _RockColor: {r: 1, g: 0.95, b: 0.88, a: 1}
+    - _TopColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

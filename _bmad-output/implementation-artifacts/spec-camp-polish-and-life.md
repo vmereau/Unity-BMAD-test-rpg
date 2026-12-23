@@ -59,7 +59,7 @@ models, packs already in the project.
 |---|------|--------|--------|
 | 0 | Wait for the triage session, clean baseline | done 2026-12-23 (window and tower done by triage) | ea1b721d |
 | 1 | Exterior: inconsistencies | done 2026-12-23 | feat(world): flames, small sites, stale rows |
-| 2 | Exterior: palisade feet | | |
+| 2 | Exterior: palisade feet | done 2026-12-23 | feat(world): dug feet and rock banks |
 | 3 | Furniture that works: seats, beds, cooking stations | | |
 | 3b | Chests: placeholder chests become real containers (made here, placed with each interior in 6–8) | | |
 | 4 | Eating: seated meal activity | | |

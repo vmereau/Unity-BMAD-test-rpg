@@ -110,6 +110,10 @@ Built by Camp Edge (`Editor/World/CLAUDE.md` → Camp Edge for the procedure).
 - All 13 palisade lines draw log walls (the 165 panels left standing by the saved edits, about 190,000 triangles); the colliders are still the 0.6 m boxes,
   so the player stops about 0.15 m short of the logs' face. The arrival towers and every gate are
   generated prefabs (`Prefabs/World/CampGates/CLAUDE.md`, `DockGate/CLAUDE.md`). Rails and lashings are on the camp side of each line (`Editor/World/CLAUDE.md` → Palisade log walls).
+- **Feet of the walls:** the root `PalisadeFoot` (tool-owned, `Editor/World/CLAUDE.md` → Palisade feet) holds spoil, packing stones,
+  digging vignettes and the skins of the six steep banks (west, north-west, river, compound, gang, east);
+  `Environment/Rocks/PalisadeBanks` (hand-owned) holds 37 rocks in 11 groups. The banks are Not Walkable. The Company's side of the
+  inner fence is kept clearer than the workers'. Nothing of it stands at x 22..39, z 50.8..55 but low spoil.
 
 ---
 

@@ -20,6 +20,8 @@
 | `Build Camp Decal Textures` | `CampDecalTextures` | `Art/Environment/Camp/Decals/`: the four decal texture sets (every run) and, when missing, their `M_Decal_*` materials (see **Camp decals**) |
 | `Place Area 1 Camp Decals` | `CampDecalPlacer` (+ `CampDecalRules`) | The scene root `CampGroundDecals`: draped decal meshes from the `decals` block of `camp-ground.json` |
 | `Build Area 1 Camp Edge` | `Area1BlockoutBuilder` (+ `PalisadeMesh`, `PalisadeKit`, `BrokenStretchBuilder`, `BrokenStretchLayout`) | `Area1_Blockout/CampEdge` only, and the wall meshes in `Art/Environment/Camp/Generated/Palisade.asset` |
+| `Build Area 1 Palisade Foot` | `PalisadeFootBuilder` (+ `PalisadeFootRules`) | The scene root `PalisadeFoot`, replaced whole, and its meshes in `Art/Environment/Camp/Generated/PalisadeFoot.asset`, from `docs/World/Areas/area-001/palisade-foot.json` (see **Palisade feet**); after Camp Edge and Sites, then rebake |
+| `Build Palisade Bank Rocks Prefab`, `Place Area 1 Palisade Bank Rocks` | `PalisadeRocksBuilder` | `Prefabs/World/PalisadeBanks/PalisadeBankRocks.prefab` from `palisade-rocks.json`, then the hand-owned `Environment/Rocks/PalisadeBanks` when missing; rebake |
 | `Sink Area 1 Broken Stretch Ground` | `BrokenStretchBuilder` | Live terrain: a 0.3 m hollow and bare-earth paint outside the broken stretch (one-time; see **Broken stretch**) |
 | `Build Area 1 Sites` | `Area1SitesBuilder` (+ `Area1CampInterior`, `Area1TentCamp`, `Area1Stoneworks`, `Area1Timberworks`, `Area1Garrison`, `Area1Farm`, `Area1RemoteSites`, `Area1Worker*`) | The site roots under `Area1_Blockout` (see **Ownership**) |
 | `Build Area 1 Worker Settlement` | `Area1WorkerSettlement` | Scoped settlement build; refuses while the settlement is hand-owned |
@@ -72,6 +74,9 @@ Then `Scatter Area 1 Camp Clutter` (capture its hand edits first): no run calls 
 ground or a moved prop on their own. `Place Area 1 Camp Decals` likewise: rerun it after a sculpt or a terrain run, or
 its meshes float over or sink into the new ground.
 
+- **Palisade feet last of the geometry:** `Build Area 1 Palisade Foot` reads the standing panels, the ground and whatever
+  stands beside them. Rerun it after a sculpt, a Camp Edge or a Sites run, or a building moved near a wall; then rebake,
+  paint, scatter and decals.
 - Re-run Camp Edge after any terrain re-run, because panels follow the ground; re-run Sites after any terrain re-run,
   because heights (e.g. the quarry blocker) come from the ground. Then rebake.
 - Rerun the tools after a sculpt or layout change, before you hand-edit (a hand-edit scan treats any stale object as
@@ -578,6 +583,7 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - `Fort` is a Sites root holding an **instance of the generated fort walls prefab** in movable pieces, seated only
   while the layout's four wall lines, `fort-tower` and `fort-cart-gate` are where the model was built
   (`FortWallsBuilder.CanSeat`); otherwise Sites logs an error and builds the graybox fort.
+- `PalisadeFoot` (a scene root) is **tool-owned**, replaced whole; `Environment/Rocks/PalisadeBanks` is hand-owned.
 - `FortWestCliff` (the rocks on the fort's west bank) and `Camp/FortKeep` (the keep's two doors) are hand-owned.
 - `WorkshopYard` is a Sites root holding an **instance of the generated Stoneworks prefab** in movable pieces, seated
   only while the layout's `stone-lodge` is where the model was built (`StoneworksBuilder.CanSeat`); otherwise Sites
@@ -670,6 +676,25 @@ gets a wall of logs assembled from the palisade kit (`Art/Environment/Camp/model
 - Sizes (log, post and rail radii, the head's length, offsets across the wall) live in `build_palisade.py` and reach
   Unity through `Palisade.json`. The assembly's own numbers (bury depth, raggedness, rail heights) are the constants at
   the top of `PalisadeMesh`. Tests: `Tests/EditMode/PalisadeMeshTests` (a stand-in kit, no model needed).
+
+### Palisade feet
+
+What makes the logs look dug in. Data: `palisade-foot.json` (`styles`, `runs`, `banks`, `heaps`, `props`, `keepOut`, `kit`; its
+`_about` explains each). Rules and meshes: `PalisadeFootRules` (pure, tested); scene work: `PalisadeFootBuilder`.
+
+- **`PalisadeFoot/Feet`** (no collider, out of the bake, gone past 75 m): spoil thrown against the logs, a broken ditch lip on
+  the outside faces, packing stones, scree, heaps and begun post holes. It sinks away round colliders, low props, terrain
+  holes and 0.75 m round every `NpcRoutineSpots` / `NpcPatrolRoutes` point.
+- **`PalisadeFoot/Banks`** (mesh collider, Not Walkable): one skin per steep bank. The terrain is a 1 m grid, so such a
+  bank is a row of blades; the skin is the ground's farthest reach at each height, smoothed, plus beds of rock (all tilted
+  by `DIP`) and rain-cut earth. It keeps behind buildings, but always covers the terrain: where it can't do both, the ground wins.
+  A new gap of terrain showing through means the sculpt moved: rerun.
+- **`PalisadeFoot/Digging`**: kit props. `solid` ones keep a collider and are Not Walkable; the others have none.
+- **The run logs the least height between a step it added and a panel's top** and warns under 1.55 m (3.85 m on 2026-12-23).
+- **Look:** shader `Game/FootEarth` (`M_Camp_FootEarth`, `M_Camp_FootTurf` for walls on grass, `M_Camp_BankFace`). Vertex colour: r rock, g the
+  ground's own layer on top, b wet, a open sky.
+- **Rocks** (`PalisadeBanks`): `centre` is the middle of the rock, not the kit's pivot. Placed once, then hand-owned.
+
 
 ### Broken stretch
 

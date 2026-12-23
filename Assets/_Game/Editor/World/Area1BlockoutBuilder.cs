@@ -49,6 +49,9 @@ namespace Game.Editor.World
         };
         private static readonly Vector2 CampMiddle = new Vector2(0f, 0f);
 
+        /// <summary>A point on a line's camp side.</summary>
+        internal static Vector2 CampPoint(string line) => CampSide.TryGetValue(line, out Vector2 inside) ? inside : CampMiddle;
+
         /// <summary>
         /// Lines whose panels reach less deep than <see cref="PANEL_BURY"/>: the smuggling tunnel passes 0.9 m under
         /// the gang fence's ground on its way into the gang house (Prefabs/World/GangHouse/CLAUDE.md -> Tunnel).
@@ -362,7 +365,7 @@ namespace Game.Editor.World
             Transform panel = info.Panel;
             Vector3 forward = (end - start).normalized;
             Vector3 right = Vector3.Cross(Vector3.up, forward);
-            Vector2 camp = CampSide.TryGetValue(info.Line, out Vector2 inside) ? inside : CampMiddle;
+            Vector2 camp = CampPoint(info.Line);
             float campSide = Vector3.Dot(right, new Vector3(camp.x - panel.position.x, 0f, camp.y - panel.position.z)) >= 0f ? 1f : -1f;
             float top = Top(panel);
             Transform previous = Joined(panels, info.Previous, start, true);
