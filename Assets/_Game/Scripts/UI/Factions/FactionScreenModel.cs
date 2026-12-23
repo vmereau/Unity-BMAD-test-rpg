@@ -31,19 +31,16 @@ namespace Game.UI
         }
     }
 
-    /// <summary>One headed paragraph of the Faction page; <see cref="heading"/> null = no heading.</summary>
+    /// <summary>One paragraph of the Faction page; <see cref="heading"/> null = no heading.</summary>
     public readonly struct FactionPageBlock
     {
         public readonly string heading;
         public readonly string text;
-        /// <summary>A Shunned block: its heading is shown in danger.</summary>
-        public readonly bool danger;
 
-        public FactionPageBlock(string heading, string text, bool danger)
+        public FactionPageBlock(string heading, string text)
         {
             this.heading = heading;
             this.text = text;
-            this.danger = danger;
         }
     }
 
@@ -59,7 +56,7 @@ namespace Game.UI
         public Sprite emblem;
         public FactionStanding standing;
         public string standingLabel;
-        /// <summary>"Member — {title}" and "Ranks held: …" (member only; empty otherwise).</summary>
+        /// <summary>"Rank: {title}" and "Ranks held: …" (member with a titled rank only; empty otherwise).</summary>
         public readonly List<string> rankLines = new();
         /// <summary>Earned block first, then one derived block per shunned membership.</summary>
         public readonly List<ShunnedBlock> shunnedBlocks = new();
@@ -83,7 +80,6 @@ namespace Game.UI
         public const string FIX_NO_AUTHORITY = "No one will take your fine.";
         /// <summary>Shown for a faction with no <c>factionName</c>: never an asset name in player text.</summary>
         public const string UNNAMED_FACTION = "an unnamed faction";
-        public const string SHUNNED_HEADING = "Shunned";
 
         /// <summary>The player-facing name of a standing.</summary>
         public static string StandingLabel(FactionStanding standing) => standing switch
@@ -123,16 +119,16 @@ namespace Game.UI
             card.standingLabel = StandingLabel(card.standing);
 
             // Rank lines follow the membership, even while Shunned on top of it (Shunned is the shown standing then).
-            // No valid rank or an untitled current rank → "Member" only; untitled ranks are skipped in "Ranks held".
+            // No valid rank or an untitled current rank → no line: membership is the list row's word (unless "Shunned" replaces
+            // it there). Untitled ranks are skipped in "Ranks held".
             if (state.IsMember(faction))
             {
                 string title = CurrentTitle(state, faction);
                 if (title != null)
                 {
-                    card.rankLines.Add($"Member — {title}");
+                    card.rankLines.Add($"Rank: {title}");
                     card.rankLines.Add("Ranks held: " + JoinTitles(faction.RanksHeld(state.GetRankId(faction))));
                 }
-                else card.rankLines.Add("Member");
             }
 
             if (card.standing == FactionStanding.Shunned)
@@ -205,9 +201,10 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// The page body of a card as headed paragraphs (UX pick 20B): the rank lines (no heading), one SHUNNED block per
-        /// cause (cause line, fix line; danger), then each unlocked lore entry under its title. Undiscovered: one paragraph,
-        /// <see cref="UNDISCOVERED_DETAILS"/>. Clears <paramref name="into"/> first.
+        /// The page body of a card (UX pick 20B): one paragraph per Shunned cause (cause line, fix line), the rank lines, then
+        /// each unlocked lore entry under its title. The standing itself is never here: the list row shows it, once
+        /// (spec-faction-tab-standing-once). Undiscovered: one paragraph, <see cref="UNDISCOVERED_DETAILS"/>. Clears
+        /// <paramref name="into"/> first.
         /// </summary>
         public static void PageBlocks(FactionCardModel card, List<FactionPageBlock> into)
         {
@@ -216,16 +213,16 @@ namespace Game.UI
             if (card == null) return;
             if (!card.discovered)
             {
-                into.Add(new FactionPageBlock(null, UNDISCOVERED_DETAILS, false));
+                into.Add(new FactionPageBlock(null, UNDISCOVERED_DETAILS));
                 return;
             }
-            if (card.rankLines.Count > 0) into.Add(new FactionPageBlock(null, string.Join("\n", card.rankLines), false));
             foreach (var block in card.shunnedBlocks)
-                into.Add(new FactionPageBlock(SHUNNED_HEADING, $"{block.cause}\n{block.fix}", true));
+                into.Add(new FactionPageBlock(null, $"{block.cause}\n{block.fix}"));
+            if (card.rankLines.Count > 0) into.Add(new FactionPageBlock(null, string.Join("\n", card.rankLines)));
             foreach (var entry in card.lore)
             {
                 if (string.IsNullOrEmpty(entry.title) && string.IsNullOrEmpty(entry.text)) continue;
-                into.Add(new FactionPageBlock(string.IsNullOrEmpty(entry.title) ? null : entry.title, entry.text ?? string.Empty, false));
+                into.Add(new FactionPageBlock(string.IsNullOrEmpty(entry.title) ? null : entry.title, entry.text ?? string.Empty));
             }
         }
 

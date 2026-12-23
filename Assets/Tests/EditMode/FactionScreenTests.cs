@@ -178,7 +178,7 @@ namespace Tests.EditMode
             Join(_company, "r2");
             var card = Card(_company);
             Assert.AreEqual("Member", card.standingLabel);
-            CollectionAssert.AreEqual(new[] { "Member — Title_r2", "Ranks held: Title_r1, Title_r2" }, card.rankLines);
+            CollectionAssert.AreEqual(new[] { "Rank: Title_r2", "Ranks held: Title_r1, Title_r2" }, card.rankLines);
             StringAssert.DoesNotContain("Title_r3", AllText(card));
         }
 
@@ -367,20 +367,20 @@ namespace Tests.EditMode
         // ── Data gaps ───────────────────────────────────────────────────────────
 
         [Test]
-        public void Member_BrokenRankChainOrUntitledRank_MemberOnly()
+        public void Member_BrokenRankChainOrUntitledRank_NoRankLine()
         {
             Join(_company, "r2");
             _company.InitPlayerFactionForTest("company", new List<FactionRank> { Rank("other") }, knownFromStart: true);
-            CollectionAssert.AreEqual(new[] { "Member" }, Card(_company).rankLines);
+            Assert.IsEmpty(Card(_company).rankLines);
             CollectionAssert.AreEqual(new[] { "Company" }, FactionScreenModel.StatsLines(_state).Select(l => l.text).ToArray());
 
             var untitled = new List<FactionRank> { Rank("r1"), new FactionRank { rankId = "r2", title = "", previousRankId = "r1" } };
             _company.InitPlayerFactionForTest("company", untitled, knownFromStart: true);
-            CollectionAssert.AreEqual(new[] { "Member" }, Card(_company).rankLines);
+            Assert.IsEmpty(Card(_company).rankLines);
 
             var middleUntitled = new List<FactionRank> { new FactionRank { rankId = "r1", title = "" }, Rank("r2", "r1") };
             _company.InitPlayerFactionForTest("company", middleUntitled, knownFromStart: true);
-            CollectionAssert.AreEqual(new[] { "Member — Title_r2", "Ranks held: Title_r2" }, Card(_company).rankLines);
+            CollectionAssert.AreEqual(new[] { "Rank: Title_r2", "Ranks held: Title_r2" }, Card(_company).rankLines);
         }
 
         [Test]
@@ -399,7 +399,7 @@ namespace Tests.EditMode
         // ── Page blocks (spec-stats-skills-factions-slate-and-bone, UX pick 20B) ──
 
         [Test]
-        public void PageBlocks_RankLines_ThenShunnedBlocks_ThenLoreUnderItsTitle()
+        public void PageBlocks_RankLinesOrShunnedCause_ThenLoreUnderItsTitle()
         {
             _companyGang.bShunsAMembers = new FactSwitch(true);
             _trueFacts.Add(_revealFact);
@@ -407,32 +407,48 @@ namespace Tests.EditMode
             var blocks = new List<FactionPageBlock>();
             FactionScreenModel.PageBlocks(Card(_company), blocks);
             Assert.IsNull(blocks[0].heading);
-            Assert.AreEqual("Member — Title_r2\nRanks held: Title_r1, Title_r2", blocks[0].text.Replace("\r", ""));
+            Assert.AreEqual("Rank: Title_r2\nRanks held: Title_r1, Title_r2", blocks[0].text.Replace("\r", ""));
             Assert.AreEqual(new[] { "Charter", "Founding" }, blocks.Skip(1).Select(b => b.heading).ToArray());
-            Assert.IsFalse(blocks.Any(b => b.danger));
 
             FactionScreenModel.PageBlocks(Card(_gang), blocks);
-            var shunned = blocks.Single(b => b.danger);
-            Assert.AreEqual(FactionScreenModel.SHUNNED_HEADING, shunned.heading);
-            Assert.AreEqual("They shun members of Company.\nLeaving Company lifts it.", shunned.text.Replace("\r", ""));
+            Assert.IsNull(blocks[0].heading);
+            Assert.AreEqual("They shun members of Company.\nLeaving Company lifts it.", blocks[0].text.Replace("\r", ""));
         }
 
         [Test]
-        public void PageBlocks_Order_IsRankLines_ShunnedBlocks_ThenLore()
+        public void PageBlocks_Order_IsShunnedCauses_RankLines_ThenLore()
         {
             var card = new FactionCardModel { discovered = true };
-            card.rankLines.Add("Member — Runner");
+            card.rankLines.Add("Rank: Runner");
             card.shunnedBlocks.Add(new ShunnedBlock("Cause.", "Fix."));
             card.lore.Add(new LoreLine("Title", "Text."));
             card.lore.Add(new LoreLine(null, "Untitled."));
             var blocks = new List<FactionPageBlock>();
             FactionScreenModel.PageBlocks(card, blocks);
 
-            Assert.AreEqual(new string[] { null, FactionScreenModel.SHUNNED_HEADING, "Title", null },
-                blocks.Select(b => b.heading).ToArray());
-            Assert.AreEqual(new[] { false, true, false, false }, blocks.Select(b => b.danger).ToArray());
-            Assert.AreEqual("Cause.\nFix.", blocks[1].text.Replace("\r", ""));
+            Assert.AreEqual(new string[] { null, null, "Title", null }, blocks.Select(b => b.heading).ToArray());
+            Assert.AreEqual("Cause.\nFix.", blocks[0].text.Replace("\r", ""));
+            Assert.AreEqual("Rank: Runner", blocks[1].text);
             Assert.AreEqual("Untitled.", blocks[3].text);
+        }
+
+        [Test]
+        public void PageBlocks_NeverSayTheStanding_TheListRowDoes()
+        {
+            _companyGang.bShunsAMembers = new FactSwitch(true);
+            _trueFacts.Add(_revealFact);
+            Join(_company, "r2"); // a member there, shunned by the gang
+            foreach (var (faction, word) in new[] { (_company, "Member"), (_gang, "Shunned") })
+            {
+                var card = Card(faction);
+                Assert.IsTrue(card.discovered, card.name);
+                Assert.AreEqual(word, card.standingLabel, card.name);
+                var blocks = new List<FactionPageBlock>();
+                FactionScreenModel.PageBlocks(card, blocks);
+                Assert.IsNotEmpty(blocks, card.name);
+                foreach (var block in blocks)
+                    StringAssert.DoesNotMatch($@"(?i)\b{word}\b", $"{block.heading}\n{block.text}", card.name);
+            }
         }
 
         [Test]

@@ -7,9 +7,9 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// The Faction page (spec-stats-skills-factions-slate-and-bone, UX pick 20B, DESIGN page): title, standing word (danger
-    /// for Hostile / Shunned), then headed paragraphs from <see cref="FactionScreenModel.PageBlocks"/> — rank lines, the
-    /// SHUNNED blocks, the unlocked lore. The page fits its content up to its max height, then scrolls.
+    /// The Faction page (spec-stats-skills-factions-slate-and-bone, UX pick 20B, DESIGN page): title, then the paragraphs of
+    /// <see cref="FactionScreenModel.PageBlocks"/> — Shunned causes and fixes, rank lines, the unlocked lore. The standing is
+    /// in the list row only (spec-faction-tab-standing-once). The page fits its content up to its max height, then scrolls.
     /// </summary>
     public class FactionPageUI : MonoBehaviour
     {
@@ -18,7 +18,6 @@ namespace Game.UI
         [Tooltip("The framed page: hidden while nothing is shown.")]
         [SerializeField] private GameObject _page;
         [SerializeField] private TMP_Text _titleText;
-        [SerializeField] private TMP_Text _standingText;
         [Tooltip("Parent of the headed paragraphs (under the scroll content).")]
         [SerializeField] private Transform _blocksRoot;
         [Tooltip("Inactive heading template under the blocks root (grey heading capitals), cloned per block.")]
@@ -57,16 +56,6 @@ namespace Game.UI
 
             _titleText.text = card.name;
             _titleText.color = card.discovered ? UiSlate.Bone : UiSlate.Disabled;
-            if (_standingText != null)
-            {
-                bool hasStanding = card.discovered && !string.IsNullOrEmpty(card.standingLabel);
-                _standingText.gameObject.SetActive(hasStanding);
-                if (hasStanding)
-                {
-                    _standingText.text = card.standingLabel;
-                    _standingText.color = FactionScreenModel.IsDanger(card.standing) ? UiSlate.Danger : UiSlate.TextSecond;
-                }
-            }
 
             FactionScreenModel.PageBlocks(card, _blocks);
             bool madeNew = false;
@@ -86,12 +75,12 @@ namespace Game.UI
                 // A lore entry with a title and no text shows its heading alone (no empty line under it).
                 paragraph.gameObject.SetActive(used && !string.IsNullOrEmpty(block.text));
                 if (!used) continue;
-                if (block.heading != null)
-                {
-                    heading.text = block.heading;
-                    heading.color = block.danger ? UiSlate.Danger : UiSlate.TextSecond;
-                }
+                if (block.heading != null) heading.text = block.heading;
                 paragraph.text = block.text;
+                // A paragraph without a heading gets the heading's air above it, or it would read as one with the previous.
+                var margin = _paragraphTemplate.margin;
+                if (i > 0 && block.heading == null) margin.y = _headingTemplate.margin.y;
+                paragraph.margin = margin;
             }
             if (madeNew && _textScaleGroup != null) _textScaleGroup.Refresh();
 

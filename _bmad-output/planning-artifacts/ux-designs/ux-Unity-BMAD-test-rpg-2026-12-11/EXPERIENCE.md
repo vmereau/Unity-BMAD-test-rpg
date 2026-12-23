@@ -42,7 +42,7 @@ another word switches tabs without closing.
 | Glossary | G | People · Places; people grouped by camp, TRAINER / TRADER / DEAD words | A page: hero-voice note and the quests the person appears in (16B) |
 | Stats | P | Progression · Vitals · Attributes · Factions as name–value rows | Card for the picked attribute (18B) |
 | Skills | K | Skills grouped by line, row word LEARNED / n LP / OUT OF REACH; learning points under the list | Skill card (19A) |
-| Factions | O | Emblem, name, standing word | Faction page: standing, rank, Shunned block, unlocked lore (20B) |
+| Factions | O | Emblem, name, standing word | Faction page: Shunned cause and fix, rank, unlocked lore (the standing is in the row only) (20B) |
 | Map | M | "Maps I carry" (owned maps only), key hints | The picked map on parchment (23A, 24A) |
 
 Map is greyed while no map is carried; M then shows the toast "I have no map." Nothing is listed that the hero has not

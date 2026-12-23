@@ -304,9 +304,7 @@ namespace Game.Editor
             var title = J.HeadingText(B.Child(content, "Title"), heading, PageTitleFont, UiSlate.Bone, TextAlignmentOptions.TopLeft);
             title.text = "Faction";
             title.textWrappingMode = TextWrappingModes.Normal;
-            var standing = J.HeadingText(B.Child(content, "Standing"), heading, LabelFont, UiSlate.TextSecond, TextAlignmentOptions.TopLeft);
-            standing.text = "Neutral";
-            J.Gap(content, "GapAfterStanding", 14f);
+            J.Gap(content, "GapAfterTitle", 14f);
 
             var blocks = B.Child(content, "Blocks");
             var blocksLayout = B.Get<VerticalLayoutGroup>(blocks);
@@ -332,7 +330,6 @@ namespace Game.Editor
             var so = new SerializedObject(pageUi);
             B.Ref(so, "_page", page.gameObject);
             B.Ref(so, "_titleText", title);
-            B.Ref(so, "_standingText", standing);
             B.Ref(so, "_blocksRoot", blocks);
             B.Ref(so, "_headingTemplate", headingTemplate);
             B.Ref(so, "_paragraphTemplate", paragraphTemplate);

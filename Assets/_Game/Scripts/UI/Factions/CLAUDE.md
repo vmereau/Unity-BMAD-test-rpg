@@ -10,16 +10,18 @@
 
 | Script | Purpose |
 |--------|---------|
-| `FactionScreenModel` (static, pure) | Builds a `FactionCardModel` per catalog faction (catalog order) from `PlayerFactionState` only: undiscovered → "? ? ?" and nothing else; discovered → name (`factionName`, else asset name), emblem, effective standing label, rank lines (member only), Shunned blocks, unlocked lore. `PageBlocks(card, into)` = the page's headed paragraphs (rank lines, no heading → SHUNNED blocks "cause\nfix", danger → lore under its title); `IsDanger(standing)` = Hostile / Shunned; `StatsLines(state)` = "{faction} — {rank title}" per membership. Tested by `FactionScreenTests`. |
+| `FactionScreenModel` (static, pure) | Builds a `FactionCardModel` per catalog faction (catalog order) from `PlayerFactionState` only: undiscovered → "? ? ?" and nothing else; discovered → name (`factionName`, else asset name), emblem, effective standing label, rank lines (member only), Shunned blocks, unlocked lore. `PageBlocks(card, into)` = the page's paragraphs (Shunned blocks "cause\nfix" → rank lines → lore under its title); `IsDanger(standing)` = Hostile / Shunned; `StatsLines(state)` = "{faction} — {rank title}" per membership. Tested by `FactionScreenTests`. |
 | `FactionScreenUI` (`IScreenPanel`) | Root of `Menus/FactionScreenUI` on `UICanvas` (Slate & Bone pick 20B, `HubTabsSlateLayoutBuilder`): `HubListRowUI` rows in the slate column (`Prefabs/UI/Factions/FactionRow.prefab`: emblem well, name, standing word), the `FactionPageUI` on the right. Reads `WorldStateManager.Instance.Factions` live, never caches state. `Select(faction)` keeps the selection for the next open; public `Paint(cards)` for the edit-mode preview. |
-| `FactionPageUI` | The 880 px page: title (greyed when undiscovered), standing word (danger for Hostile / Shunned, always a word), then the blocks cloned in heading / paragraph pairs from two inactive templates under `Blocks`. Fits its content up to 960, then scrolls; `FitHeight` is public for the preview. |
+| `FactionPageUI` | The 880 px page: title (greyed when undiscovered), then the blocks cloned in heading / paragraph pairs from two inactive templates under `Blocks`. Fits its content up to 960, then scrolls; `FitHeight` is public for the preview. |
 
 ## Rules
 
-- **Text only from the model.** Shown: name, emblem, named standing, unlocked lore, "Member — {title}" + "Ranks held:
+- **Text only from the model.** Shown: name, emblem, named standing, unlocked lore, "Rank: {title}" + "Ranks held:
   …" (the `RanksHeld` path), Shunned cause / fix. **Never**: an NPC's membership, a pair relation other than a derived
   cause, a rank title not held, a promotion condition, any number but the fine. A Former member shows no rank (nothing
   stores the ranks once held), Hostile has no cause line.
+- **The standing word is written once, in the list row** (danger for Hostile / Shunned, always a word): never on the page, as a
+  line or a heading (spec-faction-tab-standing-once). A member without a titled rank has no rank paragraph.
 - **Shunned blocks**: earned first — "Murder witnessed: Tob, Worker." (the faction's own fine records, named dead in
   recording order, repeats kept, unnamed ones left out; none named → "Murder witnessed."; `MurderCause`, spec-fine-records)
   else "You have been cast out.", then

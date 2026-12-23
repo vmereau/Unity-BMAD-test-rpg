@@ -66,7 +66,7 @@ re-check the owning file before relying on a count.
 | **Map** | M | one row per carried map, key hints, the picked map framed on parchment (wheel zoom, drag, Home) (`Map/`) | flat Slate & Bone + the map art (`Art/UI/Maps/`) |
 | **Character** | P | Progression / Vitals / Attributes / Factions rows, attribute card (does, Trained / From equipment / Total, Asked for by) (`Screens/`) | flat Slate & Bone (no sprite) |
 | **Skills** | K | Rows grouped by line with LEARNED / n LP / OUT OF REACH, skill card with Needs, learning points footer (`Skills/`) | flat Slate & Bone (no sprite) |
-| **Factions** | O | Rows (emblem well, name, standing word; greyed "? ? ?" when undiscovered), page with standing, rank lines, Shunned blocks, lore (`Factions/`) | `SlateWell` |
+| **Factions** | O | Rows (emblem well, name, standing word; greyed "? ? ?" when undiscovered), page with Shunned causes, rank lines, lore (`Factions/`) | `SlateWell` |
 | **Dialogue** | — | Slate band: NPC name, response text, `[SPACE]` Continue / End / Trade, option rows with key caps (1–9, 0), Trade / Teach tags, seen ones greyed (`Dialogue/`) | Slate & Bone: `SlateWell`, `OutlineFrame`, flat colours |
 | **Game menu** | Esc | Resume / Save / Load / Options / Quit, save-slot list, confirm dialog (`Screens/`) | `Panel`, `Button` |
 | **Death screen** | — | YOU ARE DEAD, last-save line, Load last save / Load quicksave / Restart (no save only) / Quit to main menu (`Screens/`) | flat Slate & Bone (no sprite) |

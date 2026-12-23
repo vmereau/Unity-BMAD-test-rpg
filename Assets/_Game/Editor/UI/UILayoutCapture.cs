@@ -1002,7 +1002,7 @@ namespace Game.Editor
                 {
                     case "Company":
                         Discover(card, Game.Factions.FactionStanding.Member);
-                        card.rankLines.Add("Member — Runner");
+                        card.rankLines.Add("Rank: Runner");
                         card.rankLines.Add("Ranks held: Runner");
                         break;
                     case "Brann's Crew":

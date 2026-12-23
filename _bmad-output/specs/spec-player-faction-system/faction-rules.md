@@ -83,7 +83,7 @@ Faction-vs-faction hostility can also be authored to change by story fact (examp
 |---|---|
 | Factions known from the start (Company), others once revealed (by fact) | An undiscovered faction's name or details: it is a "? ? ?" card |
 | Name, emblem, lore entries unlocked one by one (by fact) | Any NPC's membership |
-| Named standing | Secret faction relations |
+| Named standing, once: in the list row, never repeated on the page | Secret faction relations |
 | Member: rank title, ranks held | Future rank titles, promotion conditions |
 | Shunned: cause + fix (e.g. "Murder witnessed. Pay the fine to <authority NPC>") | Any reputation value |
 
