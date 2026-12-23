@@ -129,7 +129,7 @@ namespace Game.World
                 _crossingDoor = door;
                 door.BeginNpcPassage();
                 if (locked) lockable.Unlock();
-                if (!door.IsOpen) door.ToggleOpen();
+                if (!door.IsOpen) door.ToggleOpen(transform.position);
                 // Wait for the leaf to finish swinging (also when another NPC just opened it).
                 while (door.IsRotating)
                 {
@@ -147,7 +147,7 @@ namespace Game.World
                 {
                     if (!StillOnLink()) { AbortCrossing(); _crossRoutine = null; yield break; }
                     // Shut in its face (the player took the door over): push it open again rather than walk through it.
-                    if (_crossingDoor != null && !_crossingDoor.IsOpen) _crossingDoor.ToggleOpen();
+                    if (_crossingDoor != null && !_crossingDoor.IsOpen) _crossingDoor.ToggleOpen(transform.position);
                     Vector3 pos = transform.position;
                     if ((target - pos).sqrMagnitude < 0.0004f) break;
                     transform.position = Vector3.MoveTowards(pos, target, Mathf.Max(MIN_CROSS_SPEED, _agent.speed) * Time.deltaTime);

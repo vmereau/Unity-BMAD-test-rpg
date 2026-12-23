@@ -6,9 +6,10 @@ namespace Game.World
 {
     /// <summary>
     /// Interactable door that smoothly rotates its Visual child between its authored closed pose
-    /// and an open angle. When unlocked (or no sibling Lockable), toggling happens locally with no
-    /// event. When a sibling Lockable reports locked, it raises a GameEventSO_DoorOpenRequest so the
-    /// player-side DoorSystem can resolve the skill check (mirrors ContainerInteractable).
+    /// and an open angle, away from whoever opens it (<see cref="DoorSwing"/>; <c>_swingsBothWays</c> off = always the
+    /// authored way). Closing is local. Opening raises a GameEventSO_DoorOpenRequest: the player-side DoorSystem resolves a
+    /// sibling Lockable's skill check (mirrors ContainerInteractable) and has the player walk up and push
+    /// (<c>PlayerDoorOpening</c>). Without that event an unlocked door swings at once.
     /// While a registered <see cref="DoorLatch"/> is usable (locked, player on its side), the leaf defers to it: same prompt,
     /// same action, and <see cref="Ownership"/> treats it as legal, so focusing the leaf from inside is never a theft.
     /// </summary>
@@ -18,6 +19,8 @@ namespace Game.World
 
         [SerializeField] private Transform _visual;
         [SerializeField] private float _openAngle = 90f;
+        [Tooltip("Opens away from whoever opens it. Off: always the authored way (the other side is built shut).")]
+        [SerializeField] private bool _swingsBothWays = true;
         [SerializeField] private float _openDuration = 0.5f;
         [SerializeField] private string _interactPrompt = "Open Door";
         [SerializeField] private string _closePrompt = "Close Door";
@@ -26,6 +29,7 @@ namespace Game.World
         private Lockable _lockable;
         private DoorLatch _latch; // registered by the latch itself; optional
         private bool _isOpen;
+        private bool _isReversed; // opens (or opened last) against the authored angle
         private Coroutine _rotateRoutine;
         private Quaternion _closedRotation = Quaternion.identity; // authored rest pose, captured in Awake
 
@@ -67,6 +71,20 @@ namespace Game.World
         /// <summary>Open state to save: the state the NPCs found while a passage holds the door, else the live one.</summary>
         public bool SavedOpen => _hasSnapshot ? _foundOpen : _isOpen;
 
+        /// <summary>True when the leaf is turned against its authored angle (saved with the open state).</summary>
+        public bool IsReversed => _isReversed;
+
+        /// <summary>The leaf's geometry, for whoever stands at it; false without a Visual or its box collider.</summary>
+        public bool TryGetSwing(out DoorSwing swing)
+        {
+            swing = default;
+            if (_visual == null || !_visual.TryGetComponent(out BoxCollider box)) return false;
+            Transform parent = _visual.parent;
+            swing = new DoorSwing(parent != null ? parent.localToWorldMatrix : Matrix4x4.identity, _visual.localPosition,
+                _closedRotation, _visual.localScale, new Bounds(box.center, box.size));
+            return true;
+        }
+
         /// <summary>Lock state to save (see <see cref="SavedOpen"/>).</summary>
         public bool SavedLocked => _hasSnapshot ? _foundLocked : _lockable != null && _lockable.IsLocked;
 
@@ -107,7 +125,8 @@ namespace Game.World
 
             if (_lockable == null || !_lockable.IsLocked)
             {
-                ToggleOpen();
+                if (_isOpen) ToggleOpen();
+                else RequestOpen();
                 return;
             }
 
@@ -126,14 +145,37 @@ namespace Game.World
             });
         }
 
+        /// <summary>
+        /// The player opens this unlocked door: through the DoorSystem, so that he walks up and pushes it. Without the event
+        /// it swings at once.
+        /// </summary>
+        public void RequestOpen()
+        {
+            if (_isOpen) return;
+            if (_onDoorOpenRequested == null)
+            {
+                ToggleOpen();
+                return;
+            }
+            _onDoorOpenRequested.Raise(new DoorOpenRequestData { door = this, isLocked = false, requiredSkillId = "" });
+        }
+
         /// <summary>Unlocks the sibling Lockable, if any. Safe to call when already unlocked.</summary>
         public void Unlock() => _lockable?.Unlock();
 
         /// <summary>
         /// Public so the same-system DoorSystem can drive an open after a successful skill check.
-        /// Starts/replaces the rotation coroutine toward the closed/open pose and flips _isOpen.
+        /// Starts/replaces the rotation coroutine toward the closed/open pose and flips _isOpen. Opens the authored way:
+        /// use the overload when someone opens it.
         /// </summary>
-        public void ToggleOpen()
+        public void ToggleOpen() => Toggle(false);
+
+        /// <summary>As <see cref="ToggleOpen()"/>, away from <paramref name="opener"/> (a world position) when it opens.</summary>
+        public void ToggleOpen(Vector3 opener) =>
+            Toggle(_swingsBothWays && TryGetSwing(out DoorSwing swing)
+                   && !Mathf.Approximately(swing.AngleAwayFrom(opener, _openAngle), _openAngle));
+
+        private void Toggle(bool reversed)
         {
             if (_visual == null)
             {
@@ -145,13 +187,15 @@ namespace Game.World
             if (_rotateRoutine != null) StopCoroutine(_rotateRoutine);
 
             _isOpen = !_isOpen;
+            if (_isOpen) _isReversed = reversed;
             _rotateRoutine = StartCoroutine(RotateCoroutine(PoseFor(_isOpen)));
         }
 
         /// <summary>
         /// Save/load: snaps the door to open / closed with no animation (stops any running rotation).
         /// </summary>
-        public void SetOpenImmediate(bool open)
+        /// <param name="reversed">Which way it stands open: <see cref="IsReversed"/> when it was saved.</param>
+        public void SetOpenImmediate(bool open, bool reversed = false)
         {
             CancelNpcRestore(); // a load is authoritative: no NPC restore runs over it
             if (_rotateRoutine != null)
@@ -160,6 +204,7 @@ namespace Game.World
                 _rotateRoutine = null;
             }
             _isOpen = open;
+            _isReversed = open && reversed && _swingsBothWays;
             if (_visual != null) _visual.localRotation = PoseFor(_isOpen);
         }
 
@@ -247,9 +292,9 @@ namespace Game.World
             _restoreRoutine = null;
         }
 
-        // Closed = authored rest pose; open = rest pose rotated by _openAngle around local Y.
+        // Closed = authored rest pose; open = rest pose rotated by _openAngle around local Y, either way.
         private Quaternion PoseFor(bool open) =>
-            open ? _closedRotation * Quaternion.Euler(0f, _openAngle, 0f) : _closedRotation;
+            open ? _closedRotation * Quaternion.Euler(0f, _isReversed ? -_openAngle : _openAngle, 0f) : _closedRotation;
 
         private IEnumerator RotateCoroutine(Quaternion end)
         {

@@ -15010,6 +15010,10 @@ PrefabInstance:
       propertyPath: _requiredSkill
       value: 
       objectReference: {fileID: 11400000, guid: 8a125a0c91ecb0a4c95d294630e0ac88, type: 2}
+    - target: {fileID: 8220941301303223612, guid: f139cab3aa3af8b45955290f1ea1fe29, type: 3}
+      propertyPath: _swingsBothWays
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

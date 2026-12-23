@@ -40,6 +40,13 @@ namespace Game.World
         [Tooltip("Longest the walk may take in all (s), then it counts as blocked too.")]
         [Min(0.5f)] public float walkUpLongestTime = 5f;
 
+        /// <summary>The block above, as <see cref="Game.World.WalkUp"/> takes it.</summary>
+        public WalkUpSettings WalkUp => new WalkUpSettings
+        {
+            longest = walkUpLongest, arriveDistance = walkUpArriveDistance, facingAngle = walkUpFacingAngle,
+            blockedTime = walkUpBlockedTime, leastProgress = walkUpLeastProgress, longestTime = walkUpLongestTime
+        };
+
         [Header("Sharing a ladder")]
         [Tooltip("Least height (m) between the feet of two climbers.")]
         [Min(0.5f)] public float climberGap = 2.1f;

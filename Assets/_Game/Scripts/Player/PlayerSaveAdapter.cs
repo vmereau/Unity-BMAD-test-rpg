@@ -211,7 +211,7 @@ namespace Game.Player
 
         /// <summary>
         /// New-game boot only (called by SaveSystem before the new-game snapshot): stat bonuses, skill and origin facts.
-        /// No LP, XP or skill-learned event. Belongings are never granted (they are only shown on the pick screen).
+        /// No LP, XP or skill-learned event. Belongings are never granted: the Company has them (<c>FactStock</c> fills their crate).
         /// </summary>
         public void ApplyOrigin(OriginSO origin, WorldFact hadBelongingsFact)
         {

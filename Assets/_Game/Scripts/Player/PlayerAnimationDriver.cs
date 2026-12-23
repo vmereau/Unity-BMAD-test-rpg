@@ -143,6 +143,17 @@ namespace Game.Player
             Bridge.SetSneaking(false);
             Bridge.TriggerSneakToSprint();
         }
+        /// <summary>
+        /// A Base <c>Activity_</c> clip played by a component (door push), every frame until <see cref="StopActivity"/>. False
+        /// without the state. Seated clips go through <c>PlayerStateManager.SetSeated</c>.
+        /// </summary>
+        public bool PlayActivity(int stateHash, float blend) => Bridge.PlayActivity(stateHash, blend);
+        /// <summary>Lets that clip go. <paramref name="cut"/>: at once, for an action that follows in the same frame.</summary>
+        public void StopActivity(bool cut)
+        {
+            if (cut) Bridge.DropActivityBlend();
+            Bridge.StopActivity();
+        }
         /// <summary>Ladder climb pose, every frame of a climb (spec-climbable-ladders-arrival-towers).</summary>
         public bool PlayClimb(Game.World.LadderPose pose) => Bridge.PlayClimb(pose);
         /// <summary>Ends the climb pose; <paramref name="cut"/> when a reaction's trigger follows at once.</summary>

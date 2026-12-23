@@ -34,6 +34,7 @@ namespace Game.World
 
         private Camera _mainCamera;
         private PlayerStateManager _playerState;
+        private PlayerWalkUp _walkUp;
 
         // Dead, or staggered / knocked down (stance reaction): no focus, no interaction.
         private bool IsPlayerUnable => _playerState != null && (_playerState.IsDead || _playerState.IsIncapacitated || _playerState.IsScriptedHold
@@ -90,6 +91,7 @@ namespace Game.World
         {
             // Same Player rig; null-safe (no state manager → only the cursor gates interaction).
             _playerState = GetComponentInParent<PlayerStateManager>();
+            _walkUp = GetComponentInParent<PlayerWalkUp>();
             _mainCamera = Camera.main;
             if (_mainCamera == null)
             {
@@ -240,6 +242,8 @@ namespace Game.World
             if (!CursorManager.IsLocked || IsPlayerUnable) return;
             // The [E] that closed a dialogue this frame must not re-open it.
             if (_playerState != null && _playerState.DialogueEndedThisFrame) return;
+            // Nor the [E] that stood him up from a seat use what he looks at.
+            if (_playerState != null && _playerState.StoodUpThisFrame) return;
             // Re-check CanInteract: the scan is throttled by _config.scanInterval, so combat could have
             // started on the cached target since the last scan.
             // IsAlive: the target may have been destroyed (e.g. picked up) since the last scan.
@@ -248,6 +252,8 @@ namespace Game.World
                 && _input.Player.Interact.WasPressedThisFrame()
                 && string.IsNullOrEmpty(InteractionFocus.ResolveDisabledReason(CurrentInteractable)))
             {
+                // The press that stops the walk to it (or the push on a door) is no use of it, so no theft either.
+                if (_walkUp != null && _walkUp.Ignores(CurrentInteractable as Object)) return;
                 // Before Interact(): a picked-up item destroys itself. Legality re-evaluated at press time.
                 if (_focusedOwnership != null && _focusedOwnership.IsIllegal)
                     RaiseTheft(_focusedOwnership);

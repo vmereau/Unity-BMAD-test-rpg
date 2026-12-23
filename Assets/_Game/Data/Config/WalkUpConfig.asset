@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd1c51b0892582e449d400f5015df32d, type: 3}
+  m_Name: WalkUpConfig
+  m_EditorClassIdentifier: Game::Game.World.WalkUpConfigSO
+  walk:
+    longest: 3.5
+    arriveDistance: 0.08
+    facingAngle: 12
+    blockedTime: 0.5
+    leastProgress: 0.1
+    longestTime: 3.5
+  doorStandDistance: 0.42
+  doorHandleInset: 0.14
+  doorHandSide: 0.22
+  doorPushTime: 0.86
+  doorClipTime: 1.15
+  doorBlend: 0.15
+  sitDownTime: 1.7
+  sitMoveStart: 0.4
+  sitMoveSpeed: 1.5

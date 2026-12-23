@@ -100,6 +100,8 @@ namespace Game.Core
         public int? gold;
         public bool? isLocked;
         public bool? isOpen;
+        /// <summary>A door standing open against its authored angle. False in saves made before doors swung both ways.</summary>
+        public bool isOpenReversed;
         /// <summary>
         /// NPC equipped slots (slot name → itemId). Null = no NpcArmament, or a save made before NPC equipment was
         /// saved (the loadout is then granted fresh).

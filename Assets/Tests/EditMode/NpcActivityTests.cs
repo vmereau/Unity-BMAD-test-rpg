@@ -360,7 +360,8 @@ namespace Tests.EditMode
             {
                 var clip = state.motion as AnimationClip;
                 Assert.That(clip, Is.Not.Null, state.name);
-                Assert.IsTrue(clip.isLooping, $"{state.name} must loop");
+                bool oneShot = ActivityClipBuilder.OneShots.Any(s => NpcActivityCatalogSO.STATE_PREFIX + s.state == state.name);
+                Assert.AreEqual(!oneShot, clip.isLooping, $"{state.name}: only the one-shots play once");
                 Assert.AreEqual(UpperBodyWeight.FULL_BODY_TAG, state.tag, state.name);
             }
         }

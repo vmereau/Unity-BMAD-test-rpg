@@ -854,6 +854,7 @@ namespace Game.Editor.World
 
             var doorSo = new SerializedObject(door.GetComponent<DoorInteractable>());
             doorSo.FindProperty("_openAngle").floatValue = facts.OpenAngle;
+            doorSo.FindProperty("_swingsBothWays").boolValue = name != TUNNEL_DOOR; // the tunnel is no wider than the leaf
             doorSo.ApplyModifiedPropertiesWithoutUndo();
 
             var lockSo = new SerializedObject(door.GetComponent<Lockable>());

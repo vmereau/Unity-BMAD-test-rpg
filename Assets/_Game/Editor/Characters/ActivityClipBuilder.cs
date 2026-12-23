@@ -12,8 +12,8 @@ using UnityEngine;
 namespace Game.Editor.Characters
 {
     /// <summary>
-    /// Builds the routine activity clips (spec-npc-activities-seats) from <see cref="FOLDER"/> (top level only;
-    /// <c>Transitions/</c> holds unused stand-to-sit clips): every <c>.fbx</c> (Mixamo, imported like the talking gestures but
+    /// Builds the routine activity clips (spec-npc-activities-seats) from <see cref="FOLDER"/> (the loops at the top level;
+    /// <c>Transitions/</c> holds the one-shots in <see cref="OneShots"/>): every <c>.fbx</c> (Mixamo, imported like the talking gestures but
     /// looping, cut into takes by <see cref="Takes"/>) and every <c>.anim</c> (stand-ins; one named like an FBX clip is
     /// skipped) becomes one Base-layer state <c>Activity_&lt;clip name&gt;</c> in
     /// Humanoid_Template, tagged <see cref="UpperBodyWeight.FULL_BODY_TAG"/>, looping, with no way in (the bridge crossfades
@@ -61,6 +61,36 @@ namespace Game.Editor.Characters
         private static readonly Dictionary<string, float> Speeds = new Dictionary<string, float>
         {
             ["work chop wood"] = 0.65f, // "Great Sword Slash", 1.3 s: too fast for an axe
+        };
+
+        internal readonly struct OneShot
+        {
+            public readonly string file, state;
+            public readonly int firstFrame, lastFrame; // 0, 0 = the whole take
+            public readonly float speed;
+            public readonly bool mirror;
+            public readonly bool travels; // the body's travel is dropped from the pose: the game moves the root instead
+            public OneShot(string file, string state, int firstFrame, int lastFrame, float speed, bool mirror, bool travels = false)
+            {
+                this.file = file;
+                this.state = state;
+                this.firstFrame = firstFrame;
+                this.lastFrame = lastFrame;
+                this.speed = speed;
+                this.mirror = mirror;
+                this.travels = travels;
+            }
+        }
+
+        // Played once and held on their last frame until InActivity goes false (spec-door-and-seat-walk-up). Their timing on the
+        // game side is WalkUpConfigSO's: change a cut or a speed here and that asset has to follow.
+        internal static readonly OneShot[] OneShots =
+        {
+            // "Opening Door Inwards": the feet stand still over 45–93; the hand is at the handle at 57 and pushes from 79.
+            new OneShot("open door inwards", "open door", 45, 93, 1.35f, false),
+            new OneShot("open door inwards", "open door left", 45, 93, 1.35f, true),
+            // The hips go 0.48 m back between 0.4 and 1.6 s while the feet stay: PlayerSeating slides the root on that curve.
+            new OneShot("sit stand to sit", "stand to sit", 0, 0, 1f, false, travels: true),
         };
 
         [MenuItem("Tools/Characters/Build Activity Clips")]
@@ -114,11 +144,31 @@ namespace Game.Editor.Characters
                 clips.Add(clip);
             }
             BuildStates(controller, clips, Speeds);
+            BuildOneShots(controller, avatar);
             AssetDatabase.SaveAssets();
             RefreshOverrides(controller);
             return clips.Count == 0
                 ? $"no clip in {FOLDER}: every Activity_ state removed"
                 : "built " + string.Join(", ", clips.Select(c => $"{NpcActivityCatalogSO.STATE_PREFIX}{c.name} ({c.length:F1} s)"));
+        }
+
+        // One non-looping clip per source file, shared by a state and its mirror.
+        private static void BuildOneShots(AnimatorController controller, Avatar avatar)
+        {
+            AnimatorStateMachine machine = controller.layers[0].stateMachine;
+            AnimatorState rest = machine.states.Select(c => c.state).First(s => s.name == REST_STATE);
+            for (int i = 0; i < OneShots.Length; i++)
+            {
+                OneShot shot = OneShots[i];
+                string path = $"{FOLDER}/Transitions/{shot.file}.fbx";
+                Take[] cut = shot.lastFrame > 0 ? new[] { new Take(shot.file, shot.firstFrame, shot.lastFrame) } : null;
+                ConfigureImport(path, shot.file, cut, avatar, false, shot.travels);
+                AnimationClip clip = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>()
+                                         .FirstOrDefault(c => !c.name.StartsWith("__preview__"))
+                                     ?? throw new InvalidOperationException($"no clip in {path}");
+                AddState(machine, rest, shot.state, clip, shot.speed, new Vector3(1300f, -200f + 60f * i, 0f)).mirror = shot.mirror;
+            }
+            EditorUtility.SetDirty(controller);
         }
 
         // An override controller keeps the old state machine in memory: without this the first Play after a build can't reach the
@@ -134,9 +184,10 @@ namespace Game.Editor.Characters
         }
 
         // Humanoid through the hero avatar (as the talking gestures), root locked in place, looping; one clip per take.
-        private static void ConfigureImport(string path, string name, Take[] takes, Avatar avatar)
+        private static void ConfigureImport(string path, string name, Take[] takes, Avatar avatar, bool loop = true, bool travels = false)
         {
-            var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+            var importer = AssetImporter.GetAtPath(path) as ModelImporter
+                           ?? throw new InvalidOperationException($"nothing at {path}");
             ModelImporterClipAnimation template = importer.defaultClipAnimations.FirstOrDefault()
                                                   ?? throw new InvalidOperationException($"{path}: no animation");
             takes ??= new[] { new Take(name, Mathf.RoundToInt(template.firstFrame), Mathf.RoundToInt(template.lastFrame)) };
@@ -149,14 +200,14 @@ namespace Game.Editor.Characters
                     name = takes[i].name,
                     firstFrame = takes[i].firstFrame,
                     lastFrame = takes[i].lastFrame,
-                    loopTime = true,
-                    loopPose = true,
+                    loopTime = loop,
+                    loopPose = loop,
                     lockRootRotation = true,
                     lockRootHeightY = true,
-                    lockRootPositionXZ = true,
+                    lockRootPositionXZ = !travels,
                     keepOriginalOrientation = true,
                     keepOriginalPositionY = true,
-                    keepOriginalPositionXZ = true,
+                    keepOriginalPositionXZ = loop, // a one-shot is cut out of a walk: centred on the body instead
                 };
                 clips[i] = clip;
             }
@@ -200,21 +251,28 @@ namespace Game.Editor.Characters
             {
                 AnimationClip clip = clips[i];
                 if (clip == null || clip.length <= 0f) throw new InvalidOperationException($"clip {i} has no length: check its import");
-                AnimatorState state = machine.AddState(NpcActivityCatalogSO.STATE_PREFIX + clip.name,
+                AddState(machine, rest, clip.name, clip, speeds != null && speeds.TryGetValue(clip.name, out float speed) ? speed : 1f,
                     new Vector3(1000f, -200f + 60f * i, 0f));
-                state.motion = clip;
-                state.tag = UpperBodyWeight.FULL_BODY_TAG;
-                state.writeDefaultValues = false;
-                state.iKOnFeet = false;
-                state.speed = speeds != null && speeds.TryGetValue(clip.name, out float speed) ? speed : 1f;
-
-                AnimatorStateTransition end = state.AddTransition(rest);
-                end.AddCondition(AnimatorConditionMode.IfNot, 0f, HumanoidAnimationBridge.IN_ACTIVITY_PARAM);
-                end.hasExitTime = false;
-                end.hasFixedDuration = true;
-                end.duration = EXIT_SECONDS;
             }
             EditorUtility.SetDirty(controller);
+        }
+
+        private static AnimatorState AddState(AnimatorStateMachine machine, AnimatorState rest, string name, AnimationClip clip,
+            float speed, Vector3 position)
+        {
+            AnimatorState state = machine.AddState(NpcActivityCatalogSO.STATE_PREFIX + name, position);
+            state.motion = clip;
+            state.tag = UpperBodyWeight.FULL_BODY_TAG;
+            state.writeDefaultValues = false;
+            state.iKOnFeet = false;
+            state.speed = speed;
+
+            AnimatorStateTransition end = state.AddTransition(rest);
+            end.AddCondition(AnimatorConditionMode.IfNot, 0f, HumanoidAnimationBridge.IN_ACTIVITY_PARAM);
+            end.hasExitTime = false;
+            end.hasFixedDuration = true;
+            end.duration = EXIT_SECONDS;
+            return state;
         }
     }
 }

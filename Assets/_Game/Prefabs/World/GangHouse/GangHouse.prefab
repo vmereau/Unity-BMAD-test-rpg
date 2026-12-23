@@ -3924,7 +3924,7 @@ Transform:
   - {fileID: 6685237757025523267}
   - {fileID: 137834869606491948}
   - {fileID: 1949506840311026727}
-  - {fileID: 5821659795408481376}
+  - {fileID: 9140131116595738357}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2928213126598159112
@@ -10712,6 +10712,10 @@ PrefabInstance:
       propertyPath: _openAngle
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 8220941301303223612, guid: f139cab3aa3af8b45955290f1ea1fe29, type: 3}
+      propertyPath: _swingsBothWays
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8826835228899124852, guid: f139cab3aa3af8b45955290f1ea1fe29, type: 3}
       propertyPath: _via.Array.size
       value: 1
@@ -10931,7 +10935,7 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2586747793273836266}
   m_SourcePrefab: {fileID: 100100000, guid: f139cab3aa3af8b45955290f1ea1fe29, type: 3}
---- !u!1 &5821659795408481375 stripped
+--- !u!1 &4754675770149556015 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1240373183267545969, guid: f139cab3aa3af8b45955290f1ea1fe29, type: 3}
   m_PrefabInstance: {fileID: 5821659795408481374}
@@ -10942,7 +10946,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5821659795408481375}
+  m_GameObject: {fileID: 4754675770149556015}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
@@ -10962,14 +10966,14 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5821659795408481375}
+  m_GameObject: {fileID: 4754675770149556015}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 988f4bcba66093d40b8c151cb429d418, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.World.SaveableObject
   _saveId: area1-gang-house-tunnel-door
---- !u!4 &5821659795408481376 stripped
+--- !u!4 &9140131116595738357 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3319984636013058731, guid: f139cab3aa3af8b45955290f1ea1fe29, type: 3}
   m_PrefabInstance: {fileID: 5821659795408481374}

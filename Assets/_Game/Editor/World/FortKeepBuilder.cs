@@ -173,6 +173,9 @@ namespace Game.Editor.World
                 float[] at = facts.Anchor(anchor);   // world x, y, z, yaw
                 door.SetPositionAndRotation(new Vector3(at[0], at[1], at[2]), Quaternion.Euler(0f, at[3], 0f));
                 door.localScale = new Vector3(1f, DOOR_SCALE_Y, 1f);
+                var doorSo = new SerializedObject(door.GetComponent<DoorInteractable>());
+                doorSo.FindProperty("_swingsBothWays").boolValue = false; // the wall-walk outside is no wider than the leaf
+                doorSo.ApplyModifiedPropertiesWithoutUndo();
                 PrefabUtility.RecordPrefabInstancePropertyModifications(door.gameObject);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(door);
             }

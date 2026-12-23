@@ -57,6 +57,17 @@ namespace Tests.EditMode
             Assert.IsNull(seat.Occupant);
         }
 
+        // The Space that stands him up must not jump too, nor the E use what he looks at (PlayerSeating runs before both).
+        [Test]
+        public void StandUp_TheKeyThatDidIt_DoesNothingElseThisFrame()
+        {
+            var (seating, state, _) = SeatedPlayer();
+            Assert.IsFalse(state.StoodUpThisFrame);
+            seating.StandUp(false);
+            Assert.IsTrue(state.StoodUpThisFrame);
+            Assert.IsFalse(state.CanJump());
+        }
+
         [Test]
         public void StandUp_SeatDestroyedWithItsRegion_StillClearsSeated()
         {

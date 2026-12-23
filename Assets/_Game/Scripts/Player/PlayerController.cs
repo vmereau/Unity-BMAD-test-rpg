@@ -203,7 +203,7 @@ namespace Game.Player
             {
                 FaceSpeaker(turnDelta);
             }
-            // --- Driven (PlayerClimbing walking up to a ladder): ahead of lock-on, or he would walk there sideways ---
+            // --- Driven (PlayerWalkUp: to a ladder, a door, a seat): ahead of lock-on, or he would walk there sideways ---
             else if (driven)
             {
                 moveDir = _driveDirection;

@@ -571,6 +571,8 @@ GameObject:
   - component: {fileID: 5410645596248942812}
   - component: {fileID: 3557714077327051293}
   - component: {fileID: 6658560862163035680}
+  - component: {fileID: 1864592336650591631}
+  - component: {fileID: 4248948611309247183}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -1002,6 +1004,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f9372dc91b62d4f4fb229cc842839740, type: 2}
   - {fileID: 11400000, guid: 6194ed15579041947a7d4e2e709d854d, type: 2}
   - {fileID: 11400000, guid: 7317683d950c38d42bc51c20d4d364ef, type: 2}
+  - {fileID: 11400000, guid: 3b6ef6aaf57c25b4a9927c0b2c0fa1aa, type: 2}
   - {fileID: 11400000, guid: 24c9471a2cd5fe043afbb369d50b1e65, type: 2}
   - {fileID: 11400000, guid: 0b82abc101cf69f40a04bc09b77f3f12, type: 2}
   - {fileID: 11400000, guid: 46c414d9017581243886f84afd7e4919, type: 2}
@@ -1697,6 +1700,8 @@ MonoBehaviour:
   _stateManager: {fileID: 212298241250081144}
   _characterController: {fileID: 2359178426121249023}
   _controller: {fileID: 1472347261729272162}
+  _walkUp: {fileID: 1864592336650591631}
+  _config: {fileID: 11400000, guid: b711a67228d415b49942ed980b3be98f, type: 2}
 --- !u!114 &3557714077327051293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1715,6 +1720,7 @@ MonoBehaviour:
   _controller: {fileID: 1472347261729272162}
   _animationDriver: {fileID: 6674985875769025117}
   _equipmentVisuals: {fileID: 3975145126963483010}
+  _walkUp: {fileID: 1864592336650591631}
 --- !u!114 &6658560862163035680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1731,6 +1737,39 @@ MonoBehaviour:
   _roofMask:
     serializedVersion: 2
     m_Bits: 1
+--- !u!114 &1864592336650591631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11f3ef6db1adaeb45abd05b3d35e21e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Player.PlayerWalkUp
+  _stateManager: {fileID: 212298241250081144}
+  _characterController: {fileID: 2359178426121249023}
+  _controller: {fileID: 1472347261729272162}
+  _health: {fileID: 6838483035695751856}
+--- !u!114 &4248948611309247183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2719960058802524000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 925b86a4b92cf26449940fd2fb0078a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Game.Player.PlayerDoorOpening
+  _config: {fileID: 11400000, guid: b711a67228d415b49942ed980b3be98f, type: 2}
+  _walkUp: {fileID: 1864592336650591631}
+  _stateManager: {fileID: 212298241250081144}
+  _animationDriver: {fileID: 6674985875769025117}
+  _equipment: {fileID: 1345817325320934682}
 --- !u!1 &2908738489711061366
 GameObject:
   m_ObjectHideFlags: 0

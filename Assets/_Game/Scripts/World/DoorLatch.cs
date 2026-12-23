@@ -60,7 +60,7 @@ namespace Game.World
             if (!CanInteract) return;
             _door.CancelNpcRestore(); // the player's lift stands over a passing NPC's restore
             _door.Unlock();
-            if (!_door.IsOpen) _door.ToggleOpen();
+            _door.RequestOpen();
             if (_unlatchedFact != null && !RecordUnlatch(_unlatchedFact, WorldStateManager.Instance))
                 GameLog.Warn(TAG, $"{name}: no WorldStateManager — {_unlatchedFact.name} not set");
             GameLog.Info(TAG, $"{_door.name} unlatched from the inside");

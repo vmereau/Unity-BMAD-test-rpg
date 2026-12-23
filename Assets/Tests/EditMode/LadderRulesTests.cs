@@ -363,12 +363,12 @@ namespace Tests.EditMode
         public void WalkingUp_TheStickHeldAtThePress_CancelsOnlyOnceMovedAgain()
         {
             Vector2 diagonal = new Vector2(1f, 1f).normalized, held = Vector2.one;
-            Assert.IsFalse(PlayerClimbing.IsNewMove(diagonal, ref held), "still held");
-            Assert.IsFalse(PlayerClimbing.IsNewMove(Vector2.up, ref held), "one of the two keys let go first");
-            Assert.IsTrue(PlayerClimbing.IsNewMove(diagonal, ref held), "a key added");
-            Assert.IsTrue(PlayerClimbing.IsNewMove(-diagonal, ref held), "the other way");
-            Assert.IsFalse(PlayerClimbing.IsNewMove(Vector2.zero, ref held));
-            Assert.IsTrue(PlayerClimbing.IsNewMove(Vector2.up, ref held), "let go, then moved");
+            Assert.IsFalse(PlayerWalkUp.IsNewMove(diagonal, ref held), "still held");
+            Assert.IsFalse(PlayerWalkUp.IsNewMove(Vector2.up, ref held), "one of the two keys let go first");
+            Assert.IsTrue(PlayerWalkUp.IsNewMove(diagonal, ref held), "a key added");
+            Assert.IsTrue(PlayerWalkUp.IsNewMove(-diagonal, ref held), "the other way");
+            Assert.IsFalse(PlayerWalkUp.IsNewMove(Vector2.zero, ref held));
+            Assert.IsTrue(PlayerWalkUp.IsNewMove(Vector2.up, ref held), "let go, then moved");
         }
 
         // --- Chasing ---

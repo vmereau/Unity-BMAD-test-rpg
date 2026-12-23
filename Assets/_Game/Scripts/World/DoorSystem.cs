@@ -9,7 +9,8 @@ namespace Game.World
     /// Player-side resolver for locked-door open requests. Owns PlayerSkills + the player
     /// InventorySystem, listens for GameEventSO_DoorOpenRequest, runs LockpickRules (the lock's key, else
     /// skill + one lockpick), and on success unlocks + opens the specific door, consuming a lockpick
-    /// only when picked.
+    /// only when picked. An unlocked door's request comes here too: the player pushes it open himself when an
+    /// <see cref="IDoorOpener"/> (<c>PlayerDoorOpening</c>) stands beside this component.
     /// Structurally identical to ContainerSystem.
     /// </summary>
     public class DoorSystem : MonoBehaviour
@@ -24,6 +25,10 @@ namespace Game.World
         [SerializeField] private InventorySystem _playerInventory;
         [SerializeField] private ItemSO _lockpickItem;
         [SerializeField] private GameEventSO_String _onLockpickFailed;
+
+        private IDoorOpener _opener; // optional: without it doors swing at once
+
+        private void Awake() => _opener = GetComponent<IDoorOpener>();
 
         private void OnEnable()
         {
@@ -85,7 +90,7 @@ namespace Game.World
                 _onLockUnlocked?.Raise("Door");
             }
 
-            data.door.ToggleOpen();
+            if (data.door.IsOpen || _opener == null || !_opener.TryOpen(data.door)) data.door.ToggleOpen(transform.position);
         }
     }
 }

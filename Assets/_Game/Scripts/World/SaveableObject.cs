@@ -68,7 +68,11 @@ namespace Game.World
             if (_gold != null) data.gold = _gold.Gold;
             // A door held by a passing NPC saves the state it was found in (spec-npc-door-traversal).
             if (_lockable != null) data.isLocked = _door != null ? _door.SavedLocked : _lockable.IsLocked;
-            if (_door != null) data.isOpen = _door.SavedOpen;
+            if (_door != null)
+            {
+                data.isOpen = _door.SavedOpen;
+                data.isOpenReversed = _door.SavedOpen && _door.IsReversed;
+            }
             if (_entityHealth != null)
             {
                 data.hasTransform = true;
@@ -97,7 +101,7 @@ namespace Game.World
                 _inventory.RestoreSlots(ItemStackConverter.FromSave(data.inventory, SaveSystem.Instance?.Catalog));
             if (_gold != null && data.gold.HasValue) _gold.RestoreGold(data.gold.Value);
             if (_lockable != null && data.isLocked.HasValue) _lockable.RestoreLocked(data.isLocked.Value);
-            if (_door != null && data.isOpen.HasValue) _door.SetOpenImmediate(data.isOpen.Value);
+            if (_door != null && data.isOpen.HasValue) _door.SetOpenImmediate(data.isOpen.Value, data.isOpenReversed);
             // After the inventory: the saved loadout replaces the one granted in NpcArmament.Start. Null = old save.
             if (_armament != null && data.equipped != null) RestoreLoadout(data);
 

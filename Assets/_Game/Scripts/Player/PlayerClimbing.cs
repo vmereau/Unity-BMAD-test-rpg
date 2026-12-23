@@ -2,27 +2,24 @@ using Game.Core;
 using Game.Inventory;
 using Game.World;
 using UnityEngine;
-using UnityEngine.AI;
 
 namespace Game.Player
 {
     /// <summary>
     /// The player climbs a <see cref="Ladder"/> (spec-climbable-ladders-arrival-towers): <c>Ladder.Interact</c> raises
-    /// <c>OnLadderRequested</c> from either end. He first walks to that end and turns to the rungs (<see cref="LadderApproach"/>,
-    /// moved by <c>PlayerController.Drive</c>, not part of <c>IsBusy</c>; any action cancels it), then the climb starts. Forward / back climb up / down, the camera stays free, the top and the foot
+    /// <c>OnLadderRequested</c> from either end. He first walks to that end and turns to the rungs (<see cref="PlayerWalkUp"/>;
+    /// any action cancels it), then the climb starts. Forward / back climb up / down, the camera stays free, the top and the foot
     /// step off by themselves, Jump or Dodge lets go (normal fall and fall damage). A stagger, a knockout, death, a story
     /// hold or the ladder going away lets go too. The weapon goes back in its sheath (<c>PlayerCombat</c>) and the torch is
     /// hidden meanwhile. The CharacterController is off during the climb: this component places the body. Not saved: a save
     /// records the nearest end, a load lets go.
     /// </summary>
-    [DefaultExecutionOrder(-10)] // before PlayerController: the walk's direction, or an input that cancels it, counts this frame
-    public class PlayerClimbing : MonoBehaviour
+    [DefaultExecutionOrder(-10)] // before PlayerController, after PlayerWalkUp: a climb starts the frame the walk ends
+    public class PlayerClimbing : MonoBehaviour, IWalkUpUser
     {
         private const string TAG = "[Ladder]";
         private const float INPUT_DEADZONE = 0.2f;
         private const float MOVED_SQR = 0.25f; // further than this from where the climb put him: placed elsewhere
-        private const int WALKABLE = 1 << 0; // NavMesh area 0, Unity's built-in "Walkable"
-        private const float SAMPLE_RADIUS = 0.5f; // the climb starts nearer the rungs than the NavMesh may reach
 
         [SerializeField] private GameEventSO_LadderRequest _onLadderRequested;
         [SerializeField] private PlayerStateManager _stateManager;
@@ -30,7 +27,7 @@ namespace Game.Player
         [SerializeField] private PlayerController _controller;
         [SerializeField] private PlayerAnimationDriver _animationDriver;
         [SerializeField] private EquipmentVisuals _equipmentVisuals;
-        [SerializeField] private PlayerHealth _health;
+        [SerializeField] private PlayerWalkUp _walkUp;
 
         private InputSystem_Actions _input;
         private LadderClimb _climb;
@@ -39,16 +36,7 @@ namespace Game.Player
         private bool _warnedClips;
         private Vector3 _placed; // where the climb put him last frame
 
-        // The walk to the ladder, before the climb.
-        private LadderApproach _walk;
-        private NavMeshPath _path;
-        private Vector2 _heldMove; // the move keys down at the press, -1 / 0 / 1 per axis: held on, they don't cancel
-        private Vector3 _walkPosition; // last frame, with how long that frame was: tells a teleport from a step
-        private float _walkDelta;
-        private uint _walkDamage;
-        private int _walkFrame;
-        private Ladder _cancelledLadder; // E on the ladder being walked to only stops: its request may come after the cancel
-        private int _cancelFrame = -1;
+        private LadderRequestData _request; // the ladder walked to
 
         /// <summary>The ladder climbed, or null.</summary>
         public Ladder CurrentLadder => _climb != null ? _climb.Ladder : null;
@@ -71,8 +59,7 @@ namespace Game.Player
             if (_controller == null) _controller = GetComponent<PlayerController>();
             if (_animationDriver == null) _animationDriver = GetComponent<PlayerAnimationDriver>();
             if (_equipmentVisuals == null) _equipmentVisuals = GetComponent<EquipmentVisuals>();
-            if (_health == null) _health = GetComponent<PlayerHealth>();
-            _path = new NavMeshPath();
+            if (_walkUp == null) _walkUp = GetComponent<PlayerWalkUp>();
             if (_onLadderRequested == null) GameLog.Warn(TAG, "No OnLadderRequested event — the player can't climb");
             if (_stateManager != null && _characterController != null) return;
             GameLog.Error(TAG, "PlayerStateManager or CharacterController missing — PlayerClimbing disabled");
@@ -99,21 +86,20 @@ namespace Game.Player
         private void HandleLadderRequested(LadderRequestData data)
         {
             if (data.ladder == null || data.ladder.Config == null || _climb != null) return;
-            if (_walk != null && _walk.Ladder == data.ladder) return; // the same press cancels it in Update
-            if (_cancelFrame == Time.frameCount && _cancelledLadder == data.ladder) return;
+            if (_walkUp != null && _walkUp.Ignores(data.ladder)) return;
             string reason = RefusalReason(data);
             if (reason != null)
             {
                 GameLog.Info(TAG, $"Can't climb {data.ladder.name} now: {reason}");
                 return;
             }
-            if (TryPlanWalk(data, out Vector3[] corners)) StartWalk(data, corners);
-            else GetOn(data);
+            _request = data;
+            if (_walkUp == null || !_walkUp.TryStart(this, data.ladder, StartPoint(data.ladder, data.end),
+                    data.ladder.ClimbRotation * Vector3.forward, data.ladder.Config.WalkUp)) GetOn(data);
         }
 
         private void GetOn(LadderRequestData data)
         {
-            _walk = null;
             _climb = new LadderClimb(data.ladder, transform, true, data.end);
             _placed = transform.position;
             _heldInput = InputDirection();
@@ -127,147 +113,40 @@ namespace Game.Player
         private string RefusalReason(LadderRequestData data) =>
             UnableReason() ?? (data.ladder.CanGetOn(data.end, true) ? null : "someone is on it");
 
-        private string UnableReason()
-        {
-            if (_stateManager.IsBusy) return "busy";
-            if (_stateManager.IsAttacking || _stateManager.IsBlocking || _stateManager.IsAiming) return "fighting";
-            if (_stateManager.IsAirborne || _stateManager.IsSwimming || _stateManager.IsDodging) return "airborne, swimming or dodging";
-            return _stateManager.IsDrinking ? "drinking" : null;
-        }
+        private string UnableReason() => _walkUp != null ? _walkUp.UnableReason() : _stateManager.IsBusy ? "busy" : null;
 
-        // --- The walk to the ladder ---
+        // --- The walk to the ladder (PlayerWalkUp) ---
 
         // Where the climb starts at an end.
         private static Vector3 StartPoint(Ladder ladder, LadderEnd end) =>
             end == LadderEnd.Top ? ladder.TopStand : ladder.PointAt(0f, 0f);
 
-        // Over plain floor only: a door, a burrow or another ladder on the way is no short walk.
-        private bool TryPlanWalk(LadderRequestData data, out Vector3[] corners)
-        {
-            corners = null;
-            Vector3 start = StartPoint(data.ladder, data.end);
-            if (_controller == null || !TrySample(transform.position, out Vector3 from) || !TrySample(start, out Vector3 to)) return false;
-            if (!NavMesh.CalculatePath(from, to, WALKABLE, _path) || _path.status != NavMeshPathStatus.PathComplete) return false;
-            Vector3[] path = _path.corners;
-            // The first corner is where he stands. A path that is a single point still ends at the ladder.
-            corners = new Vector3[Mathf.Max(1, path.Length - 1)];
-            for (int i = 0; i < corners.Length - 1; i++) corners[i] = path[i + 1];
-            corners[corners.Length - 1] = start;
-            return LadderApproach.Length(transform.position, corners) <= data.ladder.Config.walkUpLongest;
-        }
+        string IWalkUpUser.WalkUpRefusal =>
+            _request.ladder == null || !_request.ladder.isActiveAndEnabled ? "the ladder is gone" : null;
 
-        private static bool TrySample(Vector3 point, out Vector3 onMesh)
+        void IWalkUpUser.WalkUpArrived(bool blocked)
         {
-            bool found = NavMesh.SamplePosition(point, out NavMeshHit hit, SAMPLE_RADIUS, WALKABLE);
-            onMesh = hit.position;
-            return found;
-        }
-
-        private void StartWalk(LadderRequestData data, Vector3[] corners)
-        {
-            _walk = new LadderApproach(data.ladder, data.end, corners);
-            _heldMove = Keys(MoveInput());
-            _lockedFrames = 0;
-            _walkFrame = Time.frameCount;
-            _walkDamage = _health != null ? _health.DamageRevision : 0;
-            _walkPosition = transform.position;
-            _walkDelta = 0f; // nothing to compare with yet
-        }
-
-        private void TickWalk()
-        {
-            LadderApproach walk = _walk;
-            string stop = WalkStopReason();
-            if (stop != null)
-            {
-                StopWalk(stop);
-                return;
-            }
-            LadderApproach.State state = walk.Tick(transform.position, transform.forward, Time.deltaTime);
-            if (state == LadderApproach.State.Walking || state == LadderApproach.State.Turning)
-            {
-                _controller.Drive(walk.Direction, walk.StepLimit, walk.Facing);
-                _walkPosition = transform.position;
-                _walkDelta = Time.deltaTime;
-                return;
-            }
-            var data = new LadderRequestData { ladder = walk.Ladder, end = walk.End };
+            LadderRequestData data = _request;
             string reason = RefusalReason(data);
-            if (reason == null && state == LadderApproach.State.Blocked && !CanSlideOn(walk)) reason = "the way is blocked";
-            if (reason != null)
-            {
-                StopWalk(reason);
-                return;
-            }
-            GetOn(data);
+            if (reason == null && blocked && !CanSlideOn(data)) reason = "the way is blocked";
+            if (reason == null) GetOn(data);
+            else GameLog.Info(TAG, $"Player doesn't get on {data.ladder.name}: {reason}");
         }
+
+        void IWalkUpUser.WalkUpStopped() { }
 
         // Held up close to the end, with nothing but floor in between: getting on covers the rest.
-        private bool CanSlideOn(LadderApproach walk)
+        private bool CanSlideOn(LadderRequestData data)
         {
-            Vector3 start = StartPoint(walk.Ladder, walk.End);
-            LadderConfigSO config = walk.Ladder.Config;
-            return Vector3.Distance(transform.position, start) <= config.mountTime * config.mountSpeed
-                   && TrySample(transform.position, out Vector3 from) && TrySample(start, out Vector3 to)
-                   && !NavMesh.Raycast(from, to, out _, WALKABLE);
-        }
-
-        private string WalkStopReason()
-        {
-            if (_walk.Ladder == null || !_walk.Ladder.isActiveAndEnabled) return "the ladder is gone";
-            if (_stateManager.IsInDialogue) return "in a dialogue";
-            string unable = UnableReason();
-            if (unable != null) return unable;
-            if (_health != null && _health.DamageRevision != _walkDamage) return "hit";
-            Vector3 expected = _walkPosition + _characterController.velocity * _walkDelta;
-            if (_walkDelta > 0f && (transform.position - expected).sqrMagnitude > MOVED_SQR) return "placed elsewhere";
-            _lockedFrames = CursorManager.IsLocked ? _lockedFrames + 1 : 0;
-            return Time.frameCount > _walkFrame && _lockedFrames >= 2 && AnyActionPressed() ? "another action" : null;
-        }
-
-        private void StopWalk(string reason)
-        {
-            GameLog.Info(TAG, $"Player stops walking to {(_walk.Ladder != null ? _walk.Ladder.name : "the ladder")}: {reason}");
-            _cancelledLadder = _walk.Ladder;
-            _cancelFrame = Time.frameCount;
-            _walk = null;
-        }
-
-        /// <summary>
-        /// Whether a move key went down since the press (tested in LadderRulesTests). The keys <paramref name="held"/> then
-        /// don't count until they are let go, one by one: a diagonal is never released in one frame.
-        /// </summary>
-        internal static bool IsNewMove(Vector2 move, ref Vector2 held)
-        {
-            Vector2 keys = Keys(move);
-            bool added = keys.x != 0f && keys.x != held.x || keys.y != 0f && keys.y != held.y;
-            held = keys;
-            return added;
-        }
-
-        private static Vector2 Keys(Vector2 move) => new Vector2(
-            Mathf.Abs(move.x) > INPUT_DEADZONE ? Mathf.Sign(move.x) : 0f, Mathf.Abs(move.y) > INPUT_DEADZONE ? Mathf.Sign(move.y) : 0f);
-
-        private Vector2 MoveInput() => _input != null ? _input.Player.Move.ReadValue<Vector2>() : Vector2.zero;
-
-        private bool AnyActionPressed()
-        {
-            if (_input == null) return false;
-            if (IsNewMove(MoveInput(), ref _heldMove)) return true;
-            var p = _input.Player;
-            return p.Jump.WasPressedThisFrame() || p.Attack.WasPressedThisFrame() || p.Dodge.WasPressedThisFrame()
-                   || p.Interact.WasPressedThisFrame() || p.Block.WasPressedThisFrame() || p.Crouch.WasPressedThisFrame()
-                   || p.DrawWeapon.WasPressedThisFrame() || p.Kick.WasPressedThisFrame() || p.Execute.WasPressedThisFrame()
-                   || p.ActionBar1.WasPressedThisFrame() || p.ActionBar2.WasPressedThisFrame()
-                   || p.ActionBar3.WasPressedThisFrame() || p.ActionBar4.WasPressedThisFrame()
-                   || p.ActionBar5.WasPressedThisFrame() || p.ActionBar6.WasPressedThisFrame();
+            Vector3 start = StartPoint(data.ladder, data.end);
+            LadderConfigSO config = data.ladder.Config;
+            return Vector3.Distance(transform.position, start) <= config.mountTime * config.mountSpeed && _walkUp.IsClearTo(start);
         }
 
         // --- The climb ---
 
         private void Update()
         {
-            if (_walk != null) TickWalk();
             if (_climb == null) return;
             Ladder ladder = _climb.Ladder;
             if ((transform.position - _placed).sqrMagnitude > MOVED_SQR)
@@ -323,7 +202,7 @@ namespace Game.Player
         /// </summary>
         public void LetGo(bool place)
         {
-            _walk = null;
+            if (_walkUp != null) _walkUp.Cancel();
             if (_climb == null) return;
             bool falling = !_climb.IsOverDeck;
             bool pushOff = place && falling && _climb.Ladder != null && _climb.IsAboveAnother();

@@ -29,6 +29,7 @@ namespace Game.Player
         private CharacterController _characterController;
         private PlayerAnimationDriver _playerAnimator;
         private float _lastGroundedTime;
+        private int _seatEndFrame = -1;
         private int _climbEndFrame = -1; // the Jump that lets go of a ladder, at its foot too, isn't a jump as well
 
         /// <summary>
@@ -80,10 +81,14 @@ namespace Game.Player
         /// <summary>Base <c>Activity_</c> state played while seated (the seat's clip); 0 when standing.</summary>
         public int SeatedStateHash { get; private set; }
 
+        /// <summary>He got up from a seat this frame: the key that did it does nothing else.</summary>
+        public bool StoodUpThisFrame => _seatEndFrame == Time.frameCount;
+
         /// <summary>Sits down (<paramref name="stateHash"/> = the seat's clip) or stands up. Sitting exits sneak.</summary>
         public void SetSeated(bool value, int stateHash = 0)
         {
             if (value) SetSneaking(false);
+            if (IsSeated && !value) _seatEndFrame = Time.frameCount;
             IsSeated = value;
             SeatedStateHash = value ? stateHash : 0;
             GameLog.Info(TAG, $"IsSeated: {value}");
@@ -649,7 +654,7 @@ namespace Game.Player
         /// True when the player is allowed to jump (state gates only; isGrounded not checked here). Allowed during an attack
         /// (jump-cancel): PlayerCombat cancels the swing once airborne.
         /// </summary>
-        public bool CanJump() => Time.frameCount != _climbEndFrame && !IsUnderLowRoof && !IsSwimming && !IsDrinking && EvaluateCanJump(IsBusy, IsAirborne, IsDodging, IsBlocking);
+        public bool CanJump() => Time.frameCount != _climbEndFrame && !StoodUpThisFrame && !IsUnderLowRoof && !IsSwimming && !IsDrinking && EvaluateCanJump(IsBusy, IsAirborne, IsDodging, IsBlocking);
 
         /// <summary>Pure jump gate (tested in PlayerStateManagerTests). Attacking is deliberately not an input (jump-cancel).</summary>
         public static bool EvaluateCanJump(bool isBusy, bool isAirborne, bool isDodging, bool isBlocking) =>

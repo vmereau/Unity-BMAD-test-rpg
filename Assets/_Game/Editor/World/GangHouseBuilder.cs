@@ -457,6 +457,7 @@ namespace Game.Editor.World
 
             var doorSo = new SerializedObject(door.GetComponent<DoorInteractable>());
             doorSo.FindProperty("_openAngle").floatValue = placement.OpenAngle;
+            doorSo.FindProperty("_swingsBothWays").boolValue = name != HIDDEN_DOOR; // the nets hang against its other side
             doorSo.ApplyModifiedPropertiesWithoutUndo();
 
             var saveable = door.GetComponent<SaveableObject>();
