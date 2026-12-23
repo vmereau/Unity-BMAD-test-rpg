@@ -348,7 +348,7 @@ the generated tavern prefab (21 movable pieces, `Prefabs/World/ShortMeasure/CLAU
 - **Ways in:** main door (road), kitchen door and barrel hatch (back alley, the hatch down a ladder into the cellar), yard door.
 - The balcony stands 2.1 m from the gate tower's deck, which is 1.5 m higher since 2026-12-23: no jump joins them either way (tested in Play). Only from the east end of the balcony's rail do three hops reach the tower's roof. Room 2's window looks over a lean-to in the yard, and is too small to get through.
 - Hugh Tarrow (`NPCs/Workers/Innkeeper`) keeps it: behind the bar till midnight, asleep in the keeper's room; both areas name him an owner. Three
-  workers and two guards drink there from 18 or 19 to 21 or 22. No shop, no paid bed yet (never run in Unity, 2026-12-23). Harl stands outside at night (`Spot_RacketGuard_Night`).
+  workers and two guards drink there from 18 or 19 to 21 or 22. No shop, no paid bed yet. Harl stands outside at night (`Spot_RacketGuard_Night`).
 - The cellar is a room under a terrain hole. A terrain rebuild must replay the sculpt capture, or the ground comes back in it.
 - The graves are on the low bank at the toe of the moved fence, with mounds along the contour. That bank is gullied from
   the hand flatten, so some mounds overhang. Their numbers are TextMeshPro objects, because a legacy `TextMesh` with the
@@ -807,7 +807,7 @@ Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_Compan
   `NpcSleepAnchor` ((0.2, −0.78, 0), yaw 270) wired into `Bed`: **a place-command or Dress Home Yard rerun rebuilds the
   goods and drops them** — re-add them, or the NPC stands by the bed all night (`NpcRoutine` warns, `NpcBedDataTests`
   fails). Only the Stoneworks pair is put back by its builder (`StoneworksBuilder.SettleMasons`, in the Sites run).
-- **Camp cast** (spec-camp-polish-and-life; `Data/NPCs/CLAUDE.md` → Camp cast; never run in Unity, 2026-12-23): six more workers (`Quarry6`, `Quarry7`, `Field6`,
+- **Camp cast** (spec-camp-polish-and-life; `Data/NPCs/CLAUDE.md` → Camp cast): six more workers (`Quarry6`, `Quarry7`, `Field6`,
   `Timber6`, `Timber7`, `Dock1`), four guards (`Sergeant`, `FortRoad`, `Watchman`, `CompanyYard`), the innkeeper and the doctor. Their generated beds (Stoneworks
   `Hut_2` / `Hut_3`, Shelves `Hovel_1` / `Hovel_4`, Warren `SleepingShed` and `StiltHut`) get their two points from `Tools/NPCs/3. Settle Camp Cast`: run it
   again after those places are rebuilt. Interior beds and seats: `Camp/<Site>/Interior`.

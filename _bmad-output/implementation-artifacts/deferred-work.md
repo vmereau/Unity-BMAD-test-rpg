@@ -3089,3 +3089,10 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **Stale prefab:** `CanSeat` does not notice a parts file newer than the prefab when only Not Walkable volumes, lamps, lights, rocks or
   a box's turn changed (all generated-prefab builders). A hash of the parts file kept in the prefab would.
 - **Stale hand-edit rows `TimberYard/CharcoalClamp`, `Logs_Clamp`, `SeasoningShed`** in `hand-edits.json`: they serve the graybox fallback only.
+
+## The camp cast (spec-camp-polish-and-life, 2026-12-23)
+
+- **The bandit on the wood camp road kills the woodcutters:** when the 5 h change is walked (no time skip), the `bandit` at (−103, 29) attacks `CampWorker_Timber2` and
+  `_Timber3` on their way and they die. Older than the cast, hidden by time skips. Move his round off the road, or make bandits leave workers alone.
+- **The garrison's Watchman sees nobody on the ground:** the tower's deck and breastwork hide everything within his 8 m sight range. Kept, as it leaves
+  the night way into the garrison open; a longer sight range for a man on a tower would make him a real danger.

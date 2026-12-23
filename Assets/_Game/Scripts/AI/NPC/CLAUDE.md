@@ -280,7 +280,7 @@
   22–06 Sleep in **`GuardBed_NorthPost`** (hot bunk); `UnderkeepNight` 18–06 Stand at the same spot, 06–08 Stand at
   `Spot_CompanyGuard_QuarryRoad_Yard`, 08–15 Sleep in **`GuardBed_QuarryRoad`** (hot bunk), 15–18 Sit (bench B). At each
   change the post is empty for two to three in-game minutes.
-- **Camp cast** (spec-camp-polish-and-life; table `Editor/NPCs/CampCast.cs`, settled by `Tools/NPCs/3. Settle Camp Cast`). **Written offline, never run in Unity (2026-12-23).**
+- **Camp cast** (spec-camp-polish-and-life; table `Editor/NPCs/CampCast.cs`, settled by `Tools/NPCs/3. Settle Camp Cast`). In the scene and played over a full day (2026-12-23).
   Workers: `Quarry6` 06-18 Mine by the quarry floor's men, 18-20 Eat, 20-22 Talk at the masons' fire (`Spot_Stoneworks_FireSide`, shared with
   `Quarry7` at noon), 22-06 Stoneworks `Hut_2`; `Quarry7` Mine at a stack behind the rough blocks, 19-22 the tavern, `Hut_3`; `Field6` 05-18
   Harvest in the kitchen garden, 12-14 canteen, 18-21 tavern, Shelves `Hovel_4`; `Timber6` Chop at the canteen's chopping block, meals at the
@@ -288,7 +288,7 @@
   sick house's porch, Warren stilt hut; `Dock1` (porter) 05-19 Patrol fishery yard - quay - ramp foot, 19-22 tavern, Shelves `Hovel_1`.
   Guards: `Sergeant` 06-08 / 13-18 Stand `Spot_Garrison_Sergeant`, 08-12 Patrol the garrison yard, 12-13 barracks table, 18-21 the guards' corner,
   21-06 the cot in the tower room; `FortRoad` 06-18 Patrol fort road - yard - forge court, 18-22 the guards' corner, 22-06 the clerk's bed;
-  `Watchman` 20-06 Stand on the gate tower's deck, 08-15 Sleep in **`GuardBed_SideEntrance`** (hot bunk), 15-18 Talk; `CompanyYard` 20-06 Patrol the
+  `Watchman` 20-06 Stand on the gate tower's deck (deck and breastwork hide the ground from him: he spots nobody below), 08-15 Sleep in **`GuardBed_SideEntrance`** (hot bunk), 15-18 Talk; `CompanyYard` 20-06 Patrol the
   Company yard, 06-08 canteen, 08-15 Sleep in the clerk's bed (**hot bunk** with `FortRoad`), 15-18 Talk with `Watchman`, 18-20 barracks table.
   Named: `Innkeeper` (Hugh Tarrow) 00-07 Sleep in the keeper's room, 07-09 kitchen, 09-24 behind the bar, 14-15 Eat at the bar's table; `Doctor`
   (Lambert Sayle) 06-08 treatment room, 08-19 the ward, 12-13 the porch with the carpenter, 19-22 Sit in the treatment room, 22-06 his bed there.

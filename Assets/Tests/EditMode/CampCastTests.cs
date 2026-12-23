@@ -3,6 +3,7 @@ using System.Linq;
 using Game.AI;
 using Game.Dialogue;
 using Game.Editor.NPCs;
+using Game.Inventory;
 using Game.NPC;
 using NUnit.Framework;
 using UnityEditor;
@@ -164,7 +165,8 @@ namespace Tests.EditMode
                 Assert.IsNotEmpty(npc.KilledFact.EntityGuid, man.Name);
                 Assert.IsNotNull(npc.Voice, man.Name);
                 Assert.IsNotNull(npc.WitnessProfile, man.Name);
-                Assert.AreEqual(man.Trade == CampCast.Trade.Named ? 0 : man.Trade == CampCast.Trade.Worker ? 1 : man.Shield ? 3 : 2,
+                Assert.IsTrue(npc.StartingEquipment.Any(i => i is ArmorSO), $"{man.Name}: nobody of the cast goes about in the bare body");
+                Assert.AreEqual(man.Trade != CampCast.Trade.Guard ? 1 : man.Shield ? 3 : 2,
                     npc.StartingEquipment.Count, $"{man.Name}: kit");
             }
         }

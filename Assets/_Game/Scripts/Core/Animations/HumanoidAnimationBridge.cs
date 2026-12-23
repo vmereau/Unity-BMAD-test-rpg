@@ -96,6 +96,7 @@ namespace Game.Animations
         private RuntimeAnimatorController _activityParamCheckedFor;
         private bool _hasActivityParam;
         private int _activityStateHash; // the activity state last asked for (0 = none)
+        private int _releasedActivityHash; // the one last let go: Base may still play it when the next is asked in the same frame
 
         [SerializeField] private Animator _animator;
 
@@ -278,7 +279,8 @@ namespace Game.Animations
                 _activityStateHash = stateHash;
                 return true;
             }
-            if (destination != LockOnLocomotionHash && (destination != _activityStateHash || _activityStateHash == 0)) return true;
+            bool ownActivity = destination != 0 && (destination == _activityStateHash || destination == _releasedActivityHash);
+            if (destination != LockOnLocomotionHash && !ownActivity) return true;
             _animator.CrossFadeInFixedTime(stateHash, crossfadeTime, 0, 0f);
             _activityStateHash = stateHash;
             return true;
@@ -287,6 +289,7 @@ namespace Game.Animations
         /// <summary>Lets an activity state go: <c>InActivity</c> false, so it blends back to locomotion by its own exit.</summary>
         public void StopActivity()
         {
+            if (_activityStateHash != 0) _releasedActivityHash = _activityStateHash;
             _activityStateHash = 0;
             if (!IsAnimatorLive || !HasActivityParam() || !_animator.GetBool(InActivityHash)) return;
             _animator.SetBool(InActivityHash, false);

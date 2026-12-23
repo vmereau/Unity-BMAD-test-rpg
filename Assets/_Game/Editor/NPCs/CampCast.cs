@@ -99,14 +99,14 @@ namespace Game.Editor.NPCs
         /// <summary>Under <c>/NpcRoutineSpots</c>, by name. Heights are a start for the NavMesh search.</summary>
         internal static readonly Dictionary<string, Place> Spots = new Dictionary<string, Place>
         {
-            ["Spot_CampWorker_Quarry6_Work"] = new Place(223.2f, 25.05f, -106.3f, 180f),
+            ["Spot_CampWorker_Quarry6_Work"] = new Place(220.25f, 25.05f, -103f, 90f),        // the block on the sledge
             ["Spot_Stoneworks_FireSide"] = new Place(36.2f, 0.62f, 3.8f, 185f),          // third man of the masons' fire
             ["Spot_CampWorker_Quarry7_Work"] = new Place(23.4f, 0.51f, -8.1f, 180f),     // the stack behind the rough blocks
-            ["Spot_CampWorker_Field6_Garden"] = new Place(-33.5f, 0.7f, -68f, 180f),
+            ["Spot_CampWorker_Field6_Garden"] = new Place(-34.05f, 0.65f, -68f, 90f),          // in a furrow, at the row
             ["Spot_CampWorker_Timber6_ChoppingBlock"] = new Place(-14.2f, 0f, 14.2f, 180f),
             ["Spot_CampWorker_Timber6_Evening"] = new Place(-1.5f, 0f, 13f, 47f),
             ["Spot_CampWorker_Timber7_Evening"] = new Place(-0.2f, 0f, 14.2f, -133f),
-            ["Spot_CampWorker_Timber7_Shop"] = new Place(-38.95f, 0.55f, -0.37f, 180f),
+            ["Spot_CampWorker_Timber7_Shop"] = new Place(-37.2f, 0.55f, -1.5f, 0f),
             ["Spot_CampWorker_Timber7_Porch"] = new Place(-42f, 0.62f, -9f, 180f),
             ["Spot_Doctor_Porch"] = new Place(-42.4f, 0.85f, -11.4f, 10f),
             ["Spot_Doctor_Treatment"] = new Place(-44.9f, 0.85f, -14.35f, 90f),

@@ -129,11 +129,13 @@ not a code change.
 ## Camp cast (made by commands)
 
 Six workers, four guards, the innkeeper and the doctor come from one table, `Editor/NPCs/CampCast.cs` (their small talk and the storekeeper's and
-the smith's: `CampCastDialogues.cs`). **Commands 1 and 2 ran on 2026-12-23; command 3 has never run.** Order, outside Play: `Tools/NPCs/1. Bake Camp Cast Heads` →
+the smith's: `CampCastDialogues.cs`). Order, outside Play: `Tools/NPCs/1. Bake Camp Cast Heads` →
 `2. Create Camp Cast Assets` → `3. Settle Camp Cast` (scene; needs the interiors, the rebuilt canteen and a baked NavMesh).
 
 - Each refuses before any change and names what is missing. A rerun adds and fills empty references; it never puts a value back over a hand edit.
 - After the first run the assets and the scene are the truth, not the table. A man deleted by hand comes back: switch him off, or take him out of the table.
+- A work spot is chosen by looking at it in Play: three of the first ones had the man inside a crop row, mining bare grass, and chopping air beside a
+  door. Move the spot (and the man) in the scene **and** in the table.
 - A new nameless man = a row in the table, plus his rows in the three `Assigned` tests. `CampCastTests` checks hours, bookings, faces and talk groups.
 
 ---

@@ -68,4 +68,4 @@ He keeps the one house in camp where workers and guards drink under the same roo
 | Topics | `Dialogues/Welcome` (one-shot, `DialogueFact_Innkeeper_Welcomed`), `House`, `Rumours`; unvoiced |
 | Head, voice | `InnkeeperTalking`, tone Fair; `Voice_Male2_Sawyer`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Innkeeper` (The camp) |
-| Made by | `Tools/NPCs/2. Create Camp Cast Assets`, `3. Settle Camp Cast` (the last never run in Unity, 2026-12-23: he is not in the scene yet) |
+| Made by | `Tools/NPCs/2. Create Camp Cast Assets`, `3. Settle Camp Cast`. Wears `Armor_CompanyWorkClothes`, like the workers |

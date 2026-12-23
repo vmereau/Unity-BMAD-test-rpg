@@ -67,4 +67,4 @@ The Company sent him north a short while ago, to a post that had stood empty sin
 | Topics | `Dialogues/Welcome` (one-shot, `DialogueFact_Doctor_Welcomed`), `SickHouse`, `Work`; unvoiced |
 | Head, voice | `DoctorTalking`, tone Fair; `Voice_Male3_Philip`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Doctor` (The camp) |
-| Made by | `Tools/NPCs/2. Create Camp Cast Assets`, `3. Settle Camp Cast` (the last never run in Unity, 2026-12-23: he is not in the scene yet) |
+| Made by | `Tools/NPCs/2. Create Camp Cast Assets`, `3. Settle Camp Cast`. Wears `Armor_CompanyWorkClothes`, like the workers |

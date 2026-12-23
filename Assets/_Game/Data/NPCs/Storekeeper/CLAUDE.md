@@ -61,4 +61,4 @@ A Company employee who runs the official store. He doesn't enjoy the system or q
 | Asset | Path |
 |-------|------|
 | Shown name | `NPC_Storekeeper.entityName` "Ambrose Keel"; asset, folder, scene object and voice files keep `Storekeeper` |
-| Topics | `Dialogues/Name/` ("Do you have a name?", one-shot), `Dialogues/Store/` (always), next to the shop. Unvoiced, provisional. Made by `Tools/NPCs/2. Create Camp Cast Assets`; not tried in Play yet (2026-12-23) |
+| Topics | `Dialogues/Name/` ("Do you have a name?", one-shot), `Dialogues/Store/` (always), next to the shop. Unvoiced, provisional. Made by `Tools/NPCs/2. Create Camp Cast Assets` |

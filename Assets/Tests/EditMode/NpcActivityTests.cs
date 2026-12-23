@@ -366,6 +366,37 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Bridge_ActivityStoppedAndAnotherAskedInTheSameFrame_Changes()
+        {
+            // A time skip over the end of a work block: the performer stops the work clip and asks for the seat's at once,
+            // before the Animator could leave the work state (men chopped wood sitting at the canteen's tables).
+            var body = new GameObject("Bridge_test");
+            _created.Add(body);
+            var animator = body.AddComponent<Animator>();
+            animator.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<AnimatorController>(CONTROLLER_PATH);
+            var bridge = body.AddComponent<HumanoidAnimationBridge>();
+            var so = new SerializedObject(bridge);
+            so.FindProperty("_animator").objectReferenceValue = animator;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            int work = Animator.StringToHash("Activity_work chop wood"), sit = Animator.StringToHash("Activity_sit idle relaxed");
+            void Play(int state, float seconds)
+            {
+                for (float t = 0f; t < seconds; t += 0.05f)
+                {
+                    Assert.IsTrue(bridge.PlayActivity(state, 0.2f));
+                    animator.Update(0.05f);
+                }
+            }
+
+            animator.Update(0f);
+            Play(work, 1f);
+            Assert.AreEqual(work, animator.GetCurrentAnimatorStateInfo(0).shortNameHash, "works");
+            bridge.StopActivity();
+            Play(sit, 1f);
+            Assert.AreEqual(sit, animator.GetCurrentAnimatorStateInfo(0).shortNameHash, "sits");
+        }
+
+        [Test]
         public void ToolPrefabs_HaveNoCollider()
         {
             foreach (string name in new[] { "Tool_Axe", "Tool_Pickaxe" })

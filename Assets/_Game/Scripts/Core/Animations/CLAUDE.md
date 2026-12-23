@@ -126,7 +126,8 @@ Symmetric on both sides: bridge + driver.
   - The turn states have **no tag** on purpose: `FullBody` would drop the torch arm and block the gestures.
 - **Activities (spec-npc-activities-seats).** `HumanoidAnimationBridge.PlayActivity(stateHash, crossfade)` crossfades
   into a Base `Activity_*` state (only when Base is heading into `LockOn Locomotion` or another activity: a reaction or an
-  attack is never cut) and sets `InActivity`; `StopActivity()` clears it (the state's own transition goes back to
+  attack is never cut) and sets `InActivity`. The activity just let go counts too: a time skip stops one and asks for the
+  next in one frame, before the Animator can leave it. `StopActivity()` clears it (the state's own transition goes back to
   locomotion); false = the state is missing. NPCs reach it through `AIAnimationDriver.SetActivity(hash, blend)` (0 =
   stop; base no-op for monsters) / `IsInActivity`; the player through `PlayerAnimationDriver` while
   `PlayerStateManager.IsSeated`. Activity states are `FullBody`, so the UpperBody weight falls to 0 and the hand layers

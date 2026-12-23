@@ -67,8 +67,8 @@ models, packs already in the project.
 | 6 | Interiors: canteen, tavern | done 2026-12-23 | feat(world): furnish the interiors |
 | 7 | Interiors: sick house, forge and store, garrison | done 2026-12-23 | feat(world): furnish the interiors |
 | 8 | Interiors: warehouse hall, gang rooms, keep, huts and sheds (and east court, Warren, Stoneworks, guard post, Shelves) | done 2026-12-23; fishery left as it was, already furnished | feat(world): furnish the last ten sites |
-| 9 | Generic NPCs with routines | | |
-| 10 | Named NPCs: innkeeper, doctor, Edric, merchant; faces, dialogue | heads and data done 2026-12-23; not in the scene yet | feat(npc): seven heads and the camp cast data |
+| 9 | Generic NPCs with routines | done 2026-12-23: ten men settled and played over a full day | feat(npc): settle twelve new men in the camp |
+| 10 | Named NPCs: innkeeper, doctor, Edric, merchant; faces, dialogue | done 2026-12-23: heads, data, scene, dialogues played | feat(npc): seven heads and the camp cast data; settle twelve new men |
 | 11 | Whole-camp check in Play, docs, wrap-up | | |
 
 ## Parts

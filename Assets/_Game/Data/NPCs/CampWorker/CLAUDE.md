@@ -60,7 +60,7 @@ the rows in `NpcHeadAppearanceTests` / `NpcSkinToneTests`.
 | `Timber4` | Sawyer, timber yard | Warren bank row | `WorkerATalking` | Fair | Sawyer | 6; worker's sandwich |
 | `Timber5` | Sawyer, timber yard | Warren stilt hut | `BlacksmithTalking` | Olive | Philip | 2 |
 
-Six more from the camp cast table (`Data/NPCs/CLAUDE.md` → Camp cast; the assets exist, not in the scene yet (2026-12-23)), on three heads of their own, two men each,
+Six more from the camp cast table (`Data/NPCs/CLAUDE.md` → Camp cast), on three heads of their own, two men each,
 never in one site, group, table or home:
 
 | Asset | Trade, work spot | Home (bed) | Head | Tone | Voice | Purse / pockets |

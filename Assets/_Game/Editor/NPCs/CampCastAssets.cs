@@ -31,6 +31,8 @@ namespace Game.Editor.NPCs
         private const string TONES = "Assets/_Game/Data/Characters/SkinTones", VOICES = "Assets/_Game/Data/Audio/Voices";
         private const string ITEMS = "Assets/_Game/Data/Items", PEOPLE = "Assets/_Game/Data/Glossary/People";
         private const string KITE_SHIELD = "Shield_KiteWoodShield";
+        // The Storekeeper, the template of the named men, has no clothes of his own.
+        internal const string WORK_CLOTHES = "Armor_CompanyWorkClothes";
 
         // A new man starts as a copy of one of these: stats, faction, fighting tier, clothes, witness profile.
         private static readonly Dictionary<CampCast.Trade, string> Templates = new Dictionary<CampCast.Trade, string>
@@ -69,7 +71,7 @@ namespace Game.Editor.NPCs
             foreach (string template in Templates.Values) Need<NPCEntity>(template, missing);
             foreach ((string path, _, _) in Renames) Need<NPCEntity>(path, missing);
             Need<GlossaryCatalogSO>(GlossaryDataBuilder.CatalogPath, missing);
-            if (Item(KITE_SHIELD) == null) missing.Add(KITE_SHIELD);
+            foreach (string kit in new[] { KITE_SHIELD, WORK_CLOTHES }) if (Item(kit) == null) missing.Add(kit);
             foreach (CampCast.Member man in CampCast.Members)
             {
                 if (CampCastHeads.Appearance(man.Head + CampCastHeads.TALKING) == null) missing.Add($"HeadAppearance_{man.Head}{CampCastHeads.TALKING} (bake the heads first)");
@@ -137,6 +139,13 @@ namespace Game.Editor.NPCs
             }
             var so = new SerializedObject(npc);
             Fill(so, "_killedFact", fact);
+            SerializedProperty worn = so.FindProperty("_startingEquipment");
+            if (worn.arraySize == 0)
+            {
+                worn.arraySize = 1;
+                worn.GetArrayElementAtIndex(0).objectReferenceValue = Item(WORK_CLOTHES);
+                report.Add($"{npc.name} wears {WORK_CLOTHES}");
+            }
             Fill(so, "_head", CampCastHeads.Appearance(man.Head + CampCastHeads.TALKING));
             Fill(so, "_skinTone", AssetDatabase.LoadAssetAtPath<SkinToneSO>(Tone(man)));
             Fill(so, "_voice", AssetDatabase.LoadAssetAtPath<NpcVoiceSO>(Voice(man)));

@@ -110,6 +110,8 @@ and `Tower` must stay, switched on.
   and clears `outer-fence` panels 003-009 (tops 5.4-6.2). Moving props does not close it, the tower deck is a way too.
 - The main gate is 3.1 m between its posts' middles, 2.76 m clear.
 - The arms rack gives a jump out over the front log wall, from inside only.
-- Before the camp cast (`Data/NPCs/CLAUDE.md`), by day (08–14) and at night (22–06) nobody was awake inside; since then the Sergeant walks the yard by day and the Watchman stands on the tower at night (play test the way in again). Then: an outsider is caught only when a guard sees them.
+- **Getting in at night** (sneaking, 23 h and 2 h, played 2026-12-23): by the alley gate to the ledger room, the armoury and Edwy's chest, nobody notices. The Watchman
+  on the tower cannot see the ground (deck and breastwork). By the main gate, Harl (outside, from 21) catches a sneaking player in front of it. By day the Sergeant and
+  `FortRoad` walk the yard. An outsider is caught only when a guard sees them.
 - Guards path up a porch's open end that the player can't climb (0.47 m): both ends have a rail for that reason.
 - The staff house's hearth burns from 6 to 21 (`FireEffectBuilder.Fires`), the barracks' chimney smokes at all hours.
