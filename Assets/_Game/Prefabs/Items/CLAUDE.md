@@ -22,6 +22,18 @@ is not droppable (the drop is skipped with a `GameLog` warning).
 
 ---
 
+## Gold coin (`Item_Gold`, spec-gold-coin-model)
+
+One pickup = one gold = one coin at true size (4.8 cm, `Art/Items/Gold/GoldCoin.fbx`), on the bottom of a 14 cm pickup box:
+the box is what the crosshair finds, the coin alone would be too small to aim at. Mesh and textures come from
+`Art/Items/Gold/Source~/build_gold_coin.py` (Blender, headless, free; seeded: a rebuild gives the same coin, only the FBX's
+time stamp differs); size, relief and colours are its constants. The Rigidbody can't tilt (X / Z rotation frozen): a flipped
+box would hold the coin 3 cm up. Metallic stays low (0.35): a full metal has little to reflect in a cave or at
+night and reads as mud. A **kinematic** coin placed in a scene doesn't settle: seat it on the floor along its slope (the
+coin's underside is 17.5 mm under the root), a few millimetres of air show under something this thin.
+
+---
+
 ## Torch prefabs (`Torch/`, spec-torch-offhand-item)
 
 `Torch_World` (builder output, moved here: `Model` laid on its side, rot (0, 0, 90), box fitted) and `Torch_Visual`
