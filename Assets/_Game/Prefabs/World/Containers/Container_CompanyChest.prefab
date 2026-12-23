@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4337777753193801801, guid: a94b10553cd3eb14fb173a9a0f1b381f, type: 3}
       propertyPath: _nameTag
-      value: Company chest
+      value: Chest
       objectReference: {fileID: 0}
     - target: {fileID: 6700057468363837297, guid: a94b10553cd3eb14fb173a9a0f1b381f, type: 3}
       propertyPath: m_LocalPosition.x

@@ -108,9 +108,9 @@ TWIN_FLOOR = 1.25                              # on a rubble base: the ground hu
 TWIN_DOORS = ((35.4, 36.4), (38.6, 39.6))
 TWIN_PORCH = (25.4, 1.2, 3.42)                 # front edge z, deck top, underside of the roof at the front
 
-# the market front, on worker-hut-30's north face
-MARKET = (25.0, 27.2, 30.35, 30.85)
-MARKET_POSTS = (24.9, 27.3, 31.65)
+# the market front, beside worker-hut-30's doorway (x 26.34..27.39), which it must leave clear
+MARKET = (24.03, 26.23, 30.35, 30.85)
+MARKET_POSTS = (23.93, 26.33, 31.65)
 
 # the gang fire
 FIRE = (34.7, 19.9)

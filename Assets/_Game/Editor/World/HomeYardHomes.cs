@@ -91,7 +91,7 @@ namespace Game.Editor.World
         {
             new Home("Tam", "worker-hut-03", true, new[] { TAM },
                 new[] { new BedSpot("TamsBed", null, TAM, "Tam's bed", new Vector3(0.89f, 0f, -0.26f)) },
-                "TamsBox", "Tam's box", new Vector3(0.75f, 0f, 1.0f), NPCS + "BeatenWorker/Facts/KilledFact_TamsBox.asset",
+                "TamsBox", "Box", new Vector3(0.75f, 0f, 1.0f), NPCS + "BeatenWorker/Facts/KilledFact_TamsBox.asset",
                 new[] { ("Item_Gold", 3), ("Item_Bread", 1), ("Item_HealingPlant", 2) }),
             new Home("PimGerrit", "worker-hut", false, new[] { PIM, GERRIT },
                 new[]
@@ -99,12 +99,12 @@ namespace Game.Editor.World
                     new BedSpot(null, "TitheBarnShortfall/BarnWorkerBed", GERRIT, "Gerrit's bed", new Vector3(-0.89f, 0f, -0.26f)),
                     new BedSpot(null, "TitheBarnShortfall/FieldHandBed", PIM, "Pim's bed", new Vector3(0.89f, 0f, -0.34f)),
                 },
-                "PimAndGerritsBox", "Pim and Gerrit's box", new Vector3(-0.55f, 0f, 1.02f),
+                "PimAndGerritsBox", "Box", new Vector3(-0.55f, 0f, 1.02f),
                 NPCS + "FieldHand/Facts/KilledFact_PimAndGerritsBox.asset",
                 new[] { ("Item_Gold", 5), ("Item_Apple", 2), ("Item_Onion", 2) }),
             new Home("Bren", "worker-hut-02 (5)", true, new[] { BREN },
                 new[] { new BedSpot("BrensBed", null, BREN, "Bren's bed", new Vector3(0.89f, 0f, -0.26f)) },
-                "BrensBox", "Bren's box", new Vector3(0.75f, 0f, 1.0f), NPCS + "QuarryWorker/Facts/KilledFact_BrensBox.asset",
+                "BrensBox", "Box", new Vector3(0.75f, 0f, 1.0f), NPCS + "QuarryWorker/Facts/KilledFact_BrensBox.asset",
                 new[] { ("Item_Gold", 6), ("Item_SaltPork", 1), ("Item_Torch", 1) }),
         };
 

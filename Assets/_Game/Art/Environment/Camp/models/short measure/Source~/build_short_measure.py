@@ -1066,7 +1066,7 @@ class ShortMeasure(Garrison):
     # -- upstairs ----------------------------------------------------------------------------------
     def upstairs(self):
         # pegs with what the lodgers hung there; the room's own furniture is in the pieces Room_1 to Room_3
-        for x, y, z, yaw, cloak in ((-19.6, 1.68, SL + 0.1, 0.0, 0.24), (R3 - 0.1, 1.68, -24.6, 270.0, None), (R3 + 0.1, 1.68, -24.5, 90.0, 0.24), (-26.6, 1.68, ZP - 0.1, 180.0, 0.24), (-24.6, 1.68, ZP + 0.1, 0.0, None)):
+        for x, y, z, yaw, cloak in ((-19.6, 1.68, SL + 0.1, 0.0, 0.24), (R3 - 0.1, 1.68, -24.6, 270.0, None), (R3 + 0.1, 1.68, -24.5, 90.0, 0.24), (-26.6, 1.68, ZP - 0.1, 180.0, 0.24), (-23.8, 1.68, ZP + 0.1, 0.0, None)):
             self.good("PegRail", x, UP + y, z, yaw)
             if cloak is not None:
                 t = math.radians(yaw)

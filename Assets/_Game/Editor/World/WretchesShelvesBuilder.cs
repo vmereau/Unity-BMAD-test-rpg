@@ -691,6 +691,9 @@ namespace Game.Editor.World
         private static int BuildGoods(Transform root, JObject parts)
         {
             int count = 0;
+            // a prefab rebuild that changes a piece hands that piece's old Goods holder to the root (GangCornerBuilder)
+            for (int i = root.childCount - 1; i >= 0; i--)
+                if (root.GetChild(i).name == GOODS) Object.DestroyImmediate(root.GetChild(i).gameObject);
             foreach (JToken token in parts["pieces"])
             {
                 JArray goods = SiteInteriors.NotOurs(token);

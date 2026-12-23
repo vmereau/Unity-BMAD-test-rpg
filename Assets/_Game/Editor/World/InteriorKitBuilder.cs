@@ -114,9 +114,9 @@ namespace Game.Editor.World
 
         private static readonly (string prefab, string model, string name)[] Chests =
         {
-            ("Container_WorkerBox_A", "Chest_WorkerBox_A", "Worker's box"),
-            ("Container_WorkerBox_B", "Chest_WorkerBox_B", "Worker's box"),
-            ("Container_CompanyChest", "Chest_Company", "Company chest"),
+            ("Container_WorkerBox_A", "Chest_WorkerBox_A", "Box"),
+            ("Container_WorkerBox_B", "Chest_WorkerBox_B", "Box"),
+            ("Container_CompanyChest", "Chest_Company", "Chest"),
             ("Container_Strongbox", "Chest_Strongbox", "Strongbox"),
             ("Container_Footlocker", "Chest_Footlocker", "Footlocker"),
         };

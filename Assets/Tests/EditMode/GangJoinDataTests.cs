@@ -288,7 +288,7 @@ namespace Tests.EditMode
         [Test]
         public void GangBasementAndCrates_LegalWindowsCloseForAnEverRunner()
         {
-            // RA_GangBasement, GangRun/RunCrate and GangRun/DropCrate: the three legal windows that list the betrayal.
+            // RA_GangBasement, SmugglersTunnel/BasementCrate and GangRun/DropCrate: the three legal windows that list the betrayal.
             string scene = File.ReadAllText("Assets/_Game/Scenes/StartingTown.unity");
             string refused = AssetDatabase.AssetPathToGUID(REFUSED);
             string joined = AssetDatabase.AssetPathToGUID(AUDIENCE_JOINED);

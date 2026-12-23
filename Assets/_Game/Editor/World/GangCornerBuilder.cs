@@ -304,6 +304,7 @@ namespace Game.Editor.World
             light.color = BrazierColor;
             light.intensity *= BRAZIER_INTENSITY;
             light.range *= BRAZIER_RANGE;
+            SiteLights.UseSiteShadowTier(light);
         }
 
         /// <summary>The cellar's lantern burns at all hours: a room under the ground has no day.</summary>
