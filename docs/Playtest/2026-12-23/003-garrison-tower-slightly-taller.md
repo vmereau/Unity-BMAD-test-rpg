@@ -4,7 +4,8 @@ session: 2026-12-23
 recorded: 2026-12-23T02:27:13
 type: improvement
 system: world
-status: open
+status: done
+spec: spec-garrison-tower-taller.md
 title: The garrison's watchtower should rise slightly above the inn's roof
 ---
 

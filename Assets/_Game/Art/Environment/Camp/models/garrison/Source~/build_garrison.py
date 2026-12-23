@@ -22,6 +22,7 @@ game depends on are the constants of the first block (GARRISON_CONCEPTS.md -> Bu
 import json
 import math
 import os
+import random
 import runpy
 import sys
 
@@ -67,7 +68,8 @@ STEPS_X = -1.6
 TOWER = (-12.4, -31.6, 0.0, 0.16)
 TOWER_HALF = 1.6
 RUNG_FIRST, RUNG = 0.2, 0.245                   # where the climb clips put hands and feet (build_camp_gates.py)
-TOWER_RUNGS = 16                                # deck = the ladder's foot + 0.2 + 0.245 * 16
+TOWER_RUNGS = 21                                # deck = the ladder's foot + 0.2 + 0.245 * 21
+TOWER_DRAWS = 11815                             # what the first, 16-rung tower drew: the pieces after it restart from there, so they keep their look at any height
 TOWER_LADDER = (-2.02, 0.8)                     # its rungs' plane and middle, outside the yard wall, climbed facing +x
 LADDER_HALF, LADDER_OVER = 0.3, 1.05
 TOWER_DOOR = (-1.2, -0.2)                       # z, z in the yard wall
@@ -114,9 +116,9 @@ RESTRICTED = (
     (YARD, "BarracksRoom", "Barracks", None, (-7.3, 3.4, -0.3, 3.0, -2.6, 2.6)),
     (YARD, "StaffRooms", "StaffHouse", None, (-5.8, 2.1, -0.3, 2.9, -2.6, 2.6)),
     (YARD, "Porch", "StaffHouse", None, (-6.0, 6.0, -0.3, 2.6, 2.6, 5.0)),
-    (YARD, "TowerRoom", "Tower", None, (-1.7, 1.45, -0.1, 3.7, -1.45, 1.45)),
-    (YARD, "TowerDeck", "Tower", None, (-1.85, 1.85, 4.1, 6.3, -1.85, 1.85)),
-    (YARD, "TowerLadder", "Tower", None, (-2.75, -1.86, 2.85, 6.3, 0.2, 1.4)),   # from the yard's box up to the deck's
+    (YARD, "TowerRoom", "Tower", None, (-1.7, 1.45, -0.1, 4.9, -1.45, 1.45)),
+    (YARD, "TowerDeck", "Tower", None, (-1.85, 1.85, 5.3, 7.5, -1.85, 1.85)),
+    (YARD, "TowerLadder", "Tower", None, (-2.75, -1.86, 2.85, 7.5, 0.2, 1.4)),   # from the yard's box up to the deck's
     (STORES, "Armoury", "Barracks", None, (3.8, 7.05, -0.3, 3.0, -2.3, 2.58)),
     (STORES, "LedgerRoom", "StaffHouse", None, (2.3, 5.75, -0.3, 2.9, -2.5, 2.5)),
 )
@@ -1164,7 +1166,11 @@ class Garrison(ForgeStore):
     def build(self):
         self.barracks()
         self.staff_house()
+        after = random.Random()
+        after.setstate(self.rng.getstate())
+        after.getrandbits(32 * TOWER_DRAWS)
         self.tower()
+        self.rng.setstate(after.getstate())
         self.main_gate()
         self.second_gate()
         for wall in LOG_WALLS:

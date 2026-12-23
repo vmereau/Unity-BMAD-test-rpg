@@ -362,6 +362,17 @@ namespace Tests.EditMode
                 AssertClear(root, new Vector3((b[0] + b[1]) * 0.5f - _facts.Centre.x, 1.4f, (b[2] + b[3]) * 0.5f - _facts.Centre.y), new Vector3((b[1] - b[0]) * 0.5f, 0.8f, (b[3] - b[2]) * 0.5f), name);
         }
 
+        /// <summary>Its roof clears the inn's south ridge (y 8.5, beside it) and stays under the north one (9.4): no second tower rivals the fort's.</summary>
+        [Test]
+        public void TheTowersRoof_ClearsTheInnsNearRidge_AndStaysUnderTheFarOne()
+        {
+            const float SOUTH_RIDGE = 8.5f, NORTH_RIDGE = 9.4f;   // designed heights: SHORT_MEASURE_CONCEPTS.md
+            float top = float.MinValue;
+            foreach (Renderer part in Piece("Tower").GetComponentsInChildren<Renderer>()) top = Mathf.Max(top, part.bounds.max.y - World(0f, 0f, 0f).y);
+            Assert.Greater(top, SOUTH_RIDGE, "the roof over the inn's near ridge");
+            Assert.Less(top, NORTH_RIDGE, "the roof under the inn's far ridge");
+        }
+
         [Test]
         public void TheTowersLadder_HasItsRungsSpacing_AndRoomForAClimber()
         {
@@ -398,7 +409,8 @@ namespace Tests.EditMode
                 ("the tower's room", In("Tower", "roomTower")), ("the tower's deck", In("Tower", "watchman")),
             };
             for (int i = 0; i < 6; i++) yard.Add(("bed " + i, In("Barracks", "bed" + i)));
-            for (float up = 0.1f; up < 5f; up += 0.1f) yard.Add(($"the tower's ladder, {up:F1} m up", Piece("Tower").TransformPoint(new Vector3(-2.35f, up, 0.8f))));
+            float deck = _facts.Anchor("watchman")[1];   // the ladder is restricted from its foot to a climber's head over the deck
+            for (float up = 0.1f; up < deck + 1.7f; up += 0.1f) yard.Add(($"the tower's ladder, {up:F1} m up", Piece("Tower").TransformPoint(new Vector3(-2.35f, up, 0.8f))));
             foreach ((string what, Vector3 at) in yard)
             {
                 Assert.IsTrue(Restricted(YARD, at), what + " is restricted");

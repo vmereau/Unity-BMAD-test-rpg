@@ -32,7 +32,7 @@
 
 ## Pieces and contract
 
-27 pieces under `Garrison/Pieces`, 53,930 triangles of model (cap 75,000, set by the user):
+27 pieces under `Garrison/Pieces`, 54,166 triangles of model (cap 75,000, set by the user):
 
 - **Buildings:** `Barracks` (with the stone armoury and the hearth), `StaffHouse` (pay office at the east end with its
   hatch, hall, ledger room at the west end, porch).

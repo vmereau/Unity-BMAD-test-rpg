@@ -191,7 +191,7 @@ World x, z in metres; the ground is about y 0.6 west of x −18 and 0.16 east of
 | Short Measure | Root (−17, 0.62, −25.6), 180° | 11 × 6.5 m; road door z −25.7..−24.5; yard door x ≈ −15 |
 | Grain store | Root (−24.96, 0.62, −24.66), 86° | 5 × 4 m on 1.1 m stilts; steps on the yard side; boarded below on the alley and north sides |
 | Main gate | x −12.4, z −36.25..−33.45 | 3 m, lintel at y 4 |
-| Tower | (−12.4, −31.6) | 3.2 × 3.2 m; deck y ≈ 4.35, roof top y ≈ 7.5; door and ladder on the yard side |
+| Tower | (−12.4, −31.6) | 3.2 × 3.2 m; deck y ≈ 5.5, roof top y ≈ 8.7 (1.2 m higher since 2026-12-23, to clear the inn's south ridge); door and ladder on the yard side |
 | Second gate | (−30, −25.4) | 2 m |
 | Log walls | (−12.4, −36.5) → (−15, −41.4); (−33, −25.4) → (−31.2, −25.4); (−28.9, −25.4) → (−27.1, −25.4); (−45.3, −25) → (−49.3, −25); (−16.2, −46.3) → (−16.9, −47.2); (−11.4, −29) → (−11.1, −29.8) | About 3.2 m high, tops ± 0.1 |
 | Guards' mess | x −23.4..−19.9, z −37.1..−34.4 | Canvas 2.4–2.9 m over one table and two benches |
