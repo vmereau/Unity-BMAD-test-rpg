@@ -38,6 +38,7 @@ public class NpcSkinToneTests
         ("CampWorker/NPC_CampWorker_Quarry4", "Weathered"), ("CampWorker/NPC_CampWorker_Timber2", "Weathered"),
         ("CampGuard/NPC_CompanyGuard_FarmWatch", "Olive"), ("CampGuard/NPC_CompanyGuard_NorthPost", "Olive"),
         ("CampGuard/NPC_CompanyGuard_QuarryRoad", "Fair"), ("CampGuard/NPC_CompanyGuard_NightPatrol", "Fair"),
+        ("CampGuard/NPC_CompanyGuard_UnderkeepDay", "Olive"), ("CampGuard/NPC_CompanyGuard_UnderkeepNight", "Deep"),
     };
 
     private GameObject _root;

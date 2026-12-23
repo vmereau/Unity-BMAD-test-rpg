@@ -58,6 +58,8 @@ public class NpcHeadAppearanceTests
         ("CampGuard/NPC_CompanyGuard_SideEntrance", "WarehouseGuardTalking"),
         ("CampGuard/NPC_CompanyGuard_NorthPost", "GuardATalking"),
         ("CampGuard/NPC_CompanyGuard_NightPatrol", "GuardBTalking"),
+        ("CampGuard/NPC_CompanyGuard_UnderkeepDay", "GuardRightTalking"),
+        ("CampGuard/NPC_CompanyGuard_UnderkeepNight", "WarehouseGuardTalking"),
     };
 
     private GameObject _root;

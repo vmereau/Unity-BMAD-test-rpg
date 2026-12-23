@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "_about": "Camp ground pass (spec-area-1-camp-ground-pass): zones the painter owns, worn lines, wet and stony spots, grass. World x, z in metres. Painted by Tools/World/Paint Area 1 Camp Ground and at the end of every Build Area 1 Terrain. Look: Art/Environment/Camp/GROUND_CONCEPTS.md.",
+  "_about": "Camp ground pass (spec-area-1-camp-ground-pass): zones the painter owns, worn lines, wet and stony spots, grass. World x, z in metres. Painted by Tools/World/Paint Area 1 Camp Ground and at the end of every Build Area 1 Terrain. Look: Art/Environment/Camp/GROUND_CONCEPTS.md. A zone with 'clutter': false is painted, but gets no rule stones or pebbles (the caps are shared: they would be taken from the rest of the camp); anchors and areas still work in it.",
   "zones": [
     { "id": "starting-corner", "min": [-14, 26], "max": [24, 50], "ground": "packed", "edge": 3 },
     { "id": "dock-shelf", "min": [1, 55], "max": [24.5, 61.5], "ground": "stony", "edge": 2 },
@@ -31,7 +31,9 @@
     { "id": "garrison-pells", "min": [-37, -38.5], "max": [-10, -31], "ground": "packed", "edge": 2 },
     { "id": "garrison-front", "min": [-31, -42.5], "max": [-10, -38], "ground": "packed", "edge": 2 },
     { "id": "short-measure-alley", "min": [-32.5, -25.5], "max": [-19, -12.6], "ground": "packed", "edge": 1.5 },
-    { "id": "short-measure-front", "min": [-20, -25.5], "max": [-9.5, -12.6], "ground": "packed", "edge": 1.5 }
+    { "id": "short-measure-front", "min": [-20, -25.5], "max": [-9.5, -12.6], "ground": "packed", "edge": 1.5 },
+    { "id": "underkeep-portal", "min": [-8.5, -46], "max": [-1, -34], "ground": "grass", "edge": 1.5, "clutter": false },
+    { "id": "keep-foot", "min": [-6.3, -34.5], "max": [-3, -26.5], "ground": "grass", "edge": 1, "clutter": false }
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -119,7 +121,8 @@
     { "id": "short-measure-door", "ground": "trodden", "width": 2.0, "points": [[-8.0, -19.6], [-10.6, -19.6]] },
     { "id": "short-measure-hatch", "ground": "trodden", "width": 1.5, "points": [[-28.2, -22.7], [-28.2, -25.4]] },
     { "id": "short-measure-alley", "ground": "trodden", "width": 1.5, "points": [[-30, -12.5], [-29.3, -16.5], [-29.2, -20.1], [-30, -25.4]] },
-    { "id": "short-measure-yard", "ground": "trodden", "width": 1.5, "points": [[-15.05, -29.6], [-15.4, -32], [-16.5, -34.9]] }
+    { "id": "short-measure-yard", "ground": "trodden", "width": 1.5, "points": [[-15.05, -29.6], [-15.4, -32], [-16.5, -34.9]] },
+    { "id": "underkeep-walk", "ground": "trodden", "width": 3.0, "points": [[-3.9, -40], [-6.2, -39.8], [-7.9, -39.2], [-10, -37.2], [-12.4, -35]] }
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -194,7 +197,10 @@
     { "at": [-28.7, -17.4], "radius": 0.8, "ground": "wet" },
     { "at": [-29.2, -23.6], "radius": 0.7, "ground": "wet" },
     { "at": [-18.3, -35.1], "radius": 1.9, "ground": "trodden" },
-    { "at": [-33.2, -37.4], "radius": 2.6, "ground": "trodden" }
+    { "at": [-33.2, -37.4], "radius": 2.6, "ground": "trodden" },
+    { "at": [-4.7, -38.3], "radius": 1.4, "ground": "trodden" },
+    { "at": [-4.9, -40.4], "radius": 1.5, "ground": "trodden" },
+    { "at": [-5.4, -44], "radius": 1.2, "ground": "stony" }
   ],
   "waterlineTop": -1.0,
   "grass": { "outsideMax": 6, "wallMax": 7, "wallReach": 1.6, "kindShare": [0.45, 0.35, 0.2] },

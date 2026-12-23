@@ -1,9 +1,10 @@
-"""Fort walls: the two stone textures that come from no pack (spec-area-1-fort-walls). Run: python make_fort_textures.py
+"""Fort walls: the three stone textures that come from no pack (spec-area-1-fort-walls). Run: python make_fort_textures.py
 
 Writes ../Textures/T_Fort_Masonry.png (roughly squared stone in uneven courses with wide washed-out joints, a neutral
 grey so a material's tint makes it the older grey or the newer buff stone; tileable, one tile = TILE metres in
 build_fort_walls.py), T_Fort_Masonry_N.png (its normal map), T_Fort_Dressed.png (one plain rough-dressed stone face,
-for quoins, merlon caps, steps and lintels) and T_Fort_Dressed_N.png. Seeded: a rerun gives the same files.
+for quoins, merlon caps, steps and lintels), T_Fort_Dressed_N.png, and T_Fort_Worn.png / _N.png (the face of the huge old
+blocks where weather and hands reached them: pits, hair cracks, damp and thin moss). Seeded: a rerun gives the same files.
 """
 import os
 
@@ -102,6 +103,24 @@ def dressed(rng):
     return np.clip(rgb, 0.0, 1.0), broad * 0.35 + fine * 0.3 + tool * 0.25 + grain * 0.1
 
 
+def worn(rng):
+    broad, mid, fine, grain = (periodic_noise(rng, N, k) for k in (1.7, 1.35, 1.0, 0.35))
+    mid = np.clip(mid - blur(mid, 90.0) + 0.5, 0.0, 1.0)
+    fine = np.clip(fine - blur(fine, 24.0) + 0.5, 0.0, 1.0)
+    pits = np.clip((0.40 - blur(periodic_noise(rng, N, 0.9), 1.6)) * 9.0, 0.0, 1.0)
+    ridge = np.abs(blur(periodic_noise(rng, N, 1.55), 1.5) - 0.5)                  # the level line of a noise wanders like a crack
+    crack = np.clip(1.0 - ridge / 0.0045, 0.0, 1.0) * np.clip((mid - 0.5) * 9.0, 0.0, 1.0)
+    chips = np.clip((mid - 0.56) * 10.0, 0.0, 1.0)                                # flaked skins, a shallow step down
+    moss = np.clip((periodic_noise(rng, N, 1.35) - 0.6) * 5.0, 0.0, 1.0) * np.clip(0.45 + (fine - 0.5) * 4.0, 0.0, 1.0)
+    value = 0.5 + (broad - 0.5) * 0.12 + (mid - 0.5) * 0.4 + (fine - 0.5) * 0.42 + (grain - 0.5) * 0.2
+    value *= (1.0 - 0.4 * pits) * (1.0 - 0.5 * crack) * (1.0 + 0.1 * chips)
+    r = value * (1.0 - moss) + moss * (0.25 + 0.38 * value) * 0.92
+    g = value * (1.0 - moss) + moss * (0.25 + 0.38 * value) * 0.98
+    b = value * (1.0 - moss) + moss * (0.25 + 0.38 * value) * 0.62
+    height = 0.45 * mid + 0.3 * fine + 0.1 * grain - 0.22 * pits - 0.25 * crack - 0.12 * chips + 0.4
+    return np.clip(np.stack([r, g, b], axis=-1), 0.0, 1.0), height
+
+
 def save(name, array):
     Image.fromarray((np.clip(array, 0, 1) * 255).astype(np.uint8), "RGB").save(os.path.join(OUT, name))
 
@@ -115,6 +134,9 @@ def main():
     rgb, height = dressed(rng)
     save("T_Fort_Dressed.png", rgb)
     save("T_Fort_Dressed_N.png", normal_map(height, 3.0))
+    rgb, height = worn(np.random.default_rng(1216))
+    save("T_Fort_Worn.png", rgb)
+    save("T_Fort_Worn_N.png", normal_map(height, 4.5))
 
 
 if __name__ == "__main__":

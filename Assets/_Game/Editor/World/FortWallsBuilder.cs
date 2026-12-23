@@ -13,7 +13,7 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// The Area 1 fort's stone walls: the curtain wall with its wall-walk, the keep, three low towers, the cart
-    /// gatehouse, the postern bridge, two stairs and the breach, as one prefab built round the Blender model
+    /// gatehouse, the postern bridge, two stairs, the breach and the underkeep, as one prefab built round the Blender model
     /// (<c>Art/Environment/Fort/models/fort walls</c>). The fort is a set of <b>pieces</b>, each one object under
     /// <c>Pieces</c> with its meshes, walk surfaces, colliders, Not Walkable volumes and lights as children
     /// (<see cref="GuardPostBuilder.BuildPiece"/>): a piece moved or switched off by hand takes all of them along,
@@ -39,6 +39,9 @@ namespace Game.Editor.World
         private const string LANTERN_PATH = "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Lantern_Hanging.prefab";
         private const string DAY_NIGHT = "Assets/_Game/Data/Config/DayNightConfig.asset";
         private const string GLOW = "Assets/_Game/Art/Materials/Blockout_FireGlow.mat";
+        private const string LADDER_CONFIG = "Assets/_Game/Data/Config/LadderConfig.asset";
+        private const string LADDER_EVENT = "Assets/_Game/Data/Events/OnLadderRequested.asset";
+        private const string LADDER_SKINS = "Assets/_Game/Data/World/Ladders/LadderSkin_";
         internal const string PIECES = "Pieces";
         internal const int VERSION = 1;
         private const float POSE_TOLERANCE = 0.05f;
@@ -49,10 +52,12 @@ namespace Game.Editor.World
         {
             ("Ft_Old", "M_Fort_Masonry"), ("Ft_New", "M_Fort_MasonryNew"), ("Ft_Dressed", "M_Fort_Dressed"), ("Ft_DressedNew", "M_Fort_DressedNew"),
             ("Ft_Ancient", "M_Fort_Ancient"), ("Ft_Band", "M_Fort_AncientBand"), ("Ft_Dark", "M_Fort_Dark"),
+            ("Ft_Worn", "M_Fort_AncientWorn"),
         };
 
         // The ground the model is fitted to: the plateau and its rim, world x, z.
         private const float GRID_MIN_X = -8f, GRID_MAX_X = 56f, GRID_MIN_Z = -77f, GRID_MAX_Z = -26f, GRID_STEP = 0.5f;
+        private const float SILL_SLOPE = 1.95f;   // two terrain cells: how far a lowered corner pulls the ground down
 
         // The keep's lit slit, to be judged in Play at 23:00 (FORT_WALLS_CONCEPTS.md -> C7).
         private static readonly Color WindowColor = new Color(1f, 0.66f, 0.36f);
@@ -71,6 +76,10 @@ namespace Game.Editor.World
             public string ReplacedPalisade;
             public Vector2 Tower, CartGate;
             public JObject Anchors;
+            /// <summary>Terrain holes over the keep's rooms and the portal's passage: world x, z from, x, z to, and the height the ground inside is sunk to.</summary>
+            public JArray Holes;
+            /// <summary>The Company's own ground in the keep and under it: world boxes.</summary>
+            public (string name, Vector3 centre, Vector3 size)[] Restricted;
 
             public Vector3 Origin => new Vector3(Centre.x, BaseWorldY, Centre.y);
 
@@ -146,14 +155,97 @@ namespace Game.Editor.World
                             problem = $"piece '{piece["name"]}': every window needs name, position, out and size [x, y, z]";
                             return false;
                         }
+            if (!TryReadKeep(parts, out JArray holes, out (string, Vector3, Vector3)[] restricted, out problem)) return false;
             facts = new Facts
             {
+                Holes = holes, Restricted = restricted,
                 Centre = centre, BaseWorldY = (float)parts["baseWorldY"], Lines = read, ReplacedPalisade = (string)parts["replacedPalisade"],
                 Tower = tower, CartGate = gate, Anchors = anchors,
             };
             problem = null;
             return true;
         }
+
+        /// <summary>The anchors the place command reads, with how many numbers each holds (the hinges: world x, y, z, yaw).</summary>
+        private static readonly (string name, int count)[] KeepAnchors = { ("hingeSouth", 4), ("hingeEast", 4), ("floors", 7), ("portal", 6) };
+
+        /// <summary>What only the keep has: ladders, links over the bank's phantom ground, terrain holes, restricted boxes.</summary>
+        private static bool TryReadKeep(JObject parts, out JArray holes, out (string, Vector3, Vector3)[] restricted, out string problem)
+        {
+            holes = parts["holes"] as JArray;
+            restricted = null;
+            foreach ((string anchor, int count) in KeepAnchors)
+                if (!(parts["anchors"][anchor] is JArray numbers) || numbers.Count != count)
+                {
+                    problem = $"anchor '{anchor}' must be {count} numbers";
+                    return false;
+                }
+            var ladders = 0;
+            foreach (JToken piece in parts["pieces"])
+            {
+                foreach (string list in new[] { "ladders", "links" })
+                    if (piece[list] != null && !(piece[list] is JArray))
+                    {
+                        problem = $"piece '{piece["name"]}': '{list}' must be a list";
+                        return false;
+                    }
+                ladders += (piece["ladders"] as JArray)?.Count ?? 0;
+                foreach (JToken inner in piece["ladders"] as JArray ?? new JArray())
+                    if (!(inner is JObject ladder) || !IsText(ladder["name"]) || !IsVector(ladder["position"]) || !GuardPostBuilder.IsNumber(ladder["yaw"])
+                        || !GuardPostBuilder.IsNumber(ladder["height"]) || !GuardPostBuilder.IsNumber(ladder["half"]) || !IsText(ladder["skin"]) || (float)ladder["height"] < 1f)
+                    {
+                        problem = $"piece '{piece["name"]}': every ladder needs name, position [x, y, z], yaw, height (1 m or more), half and skin";
+                        return false;
+                    }
+                foreach (JToken inner in piece["lanterns"])
+                    if (inner["allHours"] != null && inner["allHours"].Type != JTokenType.Boolean)
+                    {
+                        problem = $"piece '{piece["name"]}': a lantern's 'allHours' must be true or false";
+                        return false;
+                    }
+                foreach (JToken inner in piece["links"] as JArray ?? new JArray())
+                    if (!(inner is JObject link) || !IsText(link["name"]) || !IsVector(link["start"]) || !IsVector(link["end"]) || !GuardPostBuilder.IsNumber(link["width"]))
+                    {
+                        problem = $"piece '{piece["name"]}': every link needs name, start, end [x, y, z] and width";
+                        return false;
+                    }
+            }
+            if (ladders != KeepAnchors[2].count - 1)
+            {
+                problem = $"{ladders} ladder(s) for {KeepAnchors[2].count} floors";
+                return false;
+            }
+            if (holes == null || holes.Count == 0)
+            {
+                problem = "no list 'holes'";
+                return false;
+            }
+            foreach (JToken inner in holes)
+                if (!(inner is JArray hole) || hole.Count != 5 || !GuardPostBuilder.AllNumbers(hole) || (float)hole[2] <= (float)hole[0] || (float)hole[3] <= (float)hole[1])
+                {
+                    problem = "every hole must be [x, z from, x, z to, sunk height], the first corner the smaller";
+                    return false;
+                }
+            if (!(parts["restricted"] is JArray boxes) || boxes.Count == 0)
+            {
+                problem = "no list 'restricted'";
+                return false;
+            }
+            restricted = new (string, Vector3, Vector3)[boxes.Count];
+            for (int i = 0; i < boxes.Count; i++)
+            {
+                if (!(boxes[i] is JObject box) || !IsText(box["name"]) || !IsVector(box["centre"]) || !IsVector(box["size"]))
+                {
+                    problem = "every restricted box needs name, centre and size [x, y, z]";
+                    return false;
+                }
+                restricted[i] = ((string)box["name"], GuardPostBuilder.Vector(box["centre"]), GuardPostBuilder.Vector(box["size"]));
+            }
+            problem = null;
+            return true;
+        }
+
+        private static bool IsText(JToken token) => token != null && token.Type == JTokenType.String && ((string)token).Length > 0;
 
         private static bool TryPoint(JToken token, out Vector2 point)
         {
@@ -172,7 +264,9 @@ namespace Game.Editor.World
 
         /// <summary>
         /// World heights of the terrain over the fort hill on a grid: the model's walls are carried down to it. Run
-        /// after sculpting the plateau or its rim, then rerun the model script.
+        /// after sculpting the plateau or its rim, then rerun the model script. Over the keep's holes and at
+        /// the archway's sill the place command and the build lowered the ground: there the heights of the last capture stay, or
+        /// the walls and the rock plan would follow a pit nobody sees.
         /// </summary>
         internal static bool CaptureGround()
         {
@@ -182,6 +276,8 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, "Open StartingTown first: no active terrain; nothing written.");
                 return false;
             }
+            JObject last = GuardPostBuilder.ReadParts(GROUND_PATH);
+            List<Rect> kept = LoweredGround();
             int columns = Mathf.RoundToInt((GRID_MAX_X - GRID_MIN_X) / GRID_STEP) + 1;
             int rows = Mathf.RoundToInt((GRID_MAX_Z - GRID_MIN_Z) / GRID_STEP) + 1;
             var text = new StringBuilder();
@@ -194,7 +290,9 @@ namespace Game.Editor.World
                 text.Append("    [");
                 for (int column = 0; column < columns; column++)
                 {
-                    float height = terrain.SampleHeight(new Vector3(GRID_MIN_X + column * GRID_STEP, 0f, GRID_MIN_Z + row * GRID_STEP)) + corner;
+                    float x = GRID_MIN_X + column * GRID_STEP, z = GRID_MIN_Z + row * GRID_STEP;
+                    float height = terrain.SampleHeight(new Vector3(x, 0f, z)) + corner;
+                    if (kept.Exists(r => r.Contains(new Vector2(x, z))) && last?["heights"] is JArray old && old.Count == rows && old[row] is JArray line && line.Count == columns) height = (float)line[column];
                     text.Append(Invariant($"{height:F3}")).Append(column < columns - 1 ? "," : "");
                 }
                 text.Append(row < rows - 1 ? "],\n" : "]\n");
@@ -204,6 +302,18 @@ namespace Game.Editor.World
             File.WriteAllText(GROUND_PATH, text.ToString());
             GameLog.Info(TAG, $"Wrote {GROUND_PATH} ({columns} × {rows} points). Rerun {SCRIPT}.");
             return true;
+        }
+
+        /// <summary>World x, z: the keep's holes, and the archway's sill with the slope down to its lowered corners.</summary>
+        private static List<Rect> LoweredGround()
+        {
+            var ground = new List<Rect>();
+            if (!TryRead(GuardPostBuilder.ReadParts(PARTS_PATH), out Facts facts, out _)) return ground;
+            foreach (JToken hole in facts.Holes)
+                ground.Add(Rect.MinMaxRect((float)hole[0], (float)hole[1], (float)hole[2], (float)hole[3]));
+            if (facts.Anchors["threshold"] is JArray sill && sill.Count >= 3)
+                ground.Add(Rect.MinMaxRect((float)sill[0] - SILL_SLOPE, (float)sill[1] - SILL_SLOPE, (float)facts.Holes[1][2], (float)sill[2] + SILL_SLOPE));
+            return ground;
         }
 
         private static string Invariant(System.FormattableString text) => text.ToString(CultureInfo.InvariantCulture);
@@ -224,6 +334,7 @@ namespace Game.Editor.World
             var needed = new[]
             {
                 TEXTURES + "T_Fort_Masonry.png", TEXTURES + "T_Fort_Masonry_N.png", TEXTURES + "T_Fort_Dressed.png", TEXTURES + "T_Fort_Dressed_N.png",
+                TEXTURES + "T_Fort_Worn.png", TEXTURES + "T_Fort_Worn_N.png",
                 CAVE_TEXTURES + "T_Cave_CutStone.png", CAVE_TEXTURES + "T_Cave_CutStone_N.png", CAVE_TEXTURES + "T_Cave_Inscription.png",
             };
             var absent = new List<string>();
@@ -236,6 +347,7 @@ namespace Game.Editor.World
             }
             SetNormalMap(TEXTURES + "T_Fort_Masonry_N.png");
             SetNormalMap(TEXTURES + "T_Fort_Dressed_N.png");
+            SetNormalMap(TEXTURES + "T_Fort_Worn_N.png");
             if (!AssetDatabase.IsValidFolder(MATERIALS.TrimEnd('/')))
             {
                 Directory.CreateDirectory(MATERIALS);
@@ -267,6 +379,7 @@ namespace Game.Editor.World
             Make("M_Fort_DressedNew", new Color(1.0f, 0.94f, 0.82f), TEXTURES + "T_Fort_Dressed.png", TEXTURES + "T_Fort_Dressed_N.png", 0.1f, 1.0f);
             Make("M_Fort_Ancient", new Color(0.44f, 0.47f, 0.52f), CAVE_TEXTURES + "T_Cave_CutStone.png", CAVE_TEXTURES + "T_Cave_CutStone_N.png", 0.25f, 0.6f);
             Make("M_Fort_AncientBand", new Color(0.6f, 0.65f, 0.73f), CAVE_TEXTURES + "T_Cave_Inscription.png", CAVE_TEXTURES + "T_Cave_CutStone_N.png", 0.2f, 0.6f);
+            Make("M_Fort_AncientWorn", new Color(0.6f, 0.63f, 0.66f), TEXTURES + "T_Fort_Worn.png", TEXTURES + "T_Fort_Worn_N.png", 0.18f, 1.0f);   // the keep's podium and the underkeep
             Make("M_Fort_Dark", new Color(0.03f, 0.03f, 0.035f), null, null, 0.05f, 1f);
             AssetDatabase.SaveAssets();
             if (made > 0) GameLog.Info(TAG, $"{made} fort material(s) made under {MATERIALS}; existing ones left as they are.");
@@ -319,6 +432,10 @@ namespace Game.Editor.World
             if (lantern == null) absent.Add(LANTERN_PATH);
             if (dayNight == null) absent.Add(DAY_NIGHT);
             if (glow == null) absent.Add(GLOW);
+            var ladderConfig = AssetDatabase.LoadAssetAtPath<LadderConfigSO>(LADDER_CONFIG);
+            var ladderEvent = AssetDatabase.LoadAssetAtPath<GameEventSO_LadderRequest>(LADDER_EVENT);
+            if (ladderConfig == null) absent.Add(LADDER_CONFIG);
+            if (ladderEvent == null) absent.Add(LADDER_EVENT);
             if (absent.Count > 0)
             {
                 GameLog.Error(TAG, $"Missing: {string.Join(", ", absent)}; {PREFAB_PATH} left as it was.");
@@ -329,6 +446,16 @@ namespace Game.Editor.World
                 GameLog.Error(TAG, $"{PARTS_PATH}: {problem} (rerun {SCRIPT}); {PREFAB_PATH} left as it was.");
                 return null;
             }
+            var skins = new Dictionary<string, LadderSkinSO>();
+            foreach (JToken piece in parts["pieces"])
+                foreach (JToken ladder in piece["ladders"] as JArray ?? new JArray())
+                {
+                    var name = (string)ladder["skin"];
+                    if (!skins.ContainsKey(name)) skins[name] = AssetDatabase.LoadAssetAtPath<LadderSkinSO>(LADDER_SKINS + name + ".asset");
+                    if (skins[name] != null) continue;
+                    GameLog.Error(TAG, $"Missing: {LADDER_SKINS}{name}.asset; {PREFAB_PATH} left as it was.");
+                    return null;
+                }
 
             var root = new GameObject(Path.GetFileNameWithoutExtension(PREFAB_PATH));
             try
@@ -344,6 +471,12 @@ namespace Game.Editor.World
                     GuardPostBuilder.BuildPiece(pieces, source.transform, piece, lantern, dayNight, glow, null);
                     if (piece["windows"] is JArray windows)
                         foreach (JToken window in windows) BuildWindow(pieces.Find((string)piece["name"]), (JObject)window, dayNight, glow);
+                    Transform built = pieces.Find((string)piece["name"]);
+                    foreach (JToken ladder in piece["ladders"] as JArray ?? new JArray())
+                        CampGatesBuilder.BuildLadder(built, (JObject)ladder, ladderConfig, ladderEvent, skins[(string)ladder["skin"]]);
+                    foreach (JToken link in piece["links"] as JArray ?? new JArray()) BuildLink(built, (JObject)link);
+                    foreach (JToken point in piece["lanterns"])
+                        if ((bool?)point["allHours"] == true) ShortMeasureBuilder.LightCellar(built.Find((string)point["name"]));
                 }
                 Object.DestroyImmediate(source);   // every mesh went to its piece
 
@@ -362,6 +495,19 @@ namespace Game.Editor.World
             {
                 Object.DestroyImmediate(root);
             }
+        }
+
+        /// <summary>A bake sees the terrain without its holes: agents cross the bank's old surface on this link.</summary>
+        private static void BuildLink(Transform piece, JObject entry)
+        {
+            var holder = new GameObject((string)entry["name"]);
+            holder.transform.SetParent(piece, false);
+            var link = holder.AddComponent<Unity.AI.Navigation.NavMeshLink>();
+            link.startPoint = GuardPostBuilder.Vector(entry["start"]);
+            link.endPoint = GuardPostBuilder.Vector(entry["end"]);
+            link.width = (float)entry["width"];
+            link.bidirectional = true;
+            link.autoUpdate = false;
         }
 
         /// <summary>The model's own slots (Ft_*) point at the fort's materials.</summary>

@@ -399,7 +399,7 @@ namespace Game.Editor.World
                 {
                     var corner = new Vector2(origin.x + (x0 + x) * cell, origin.z + (z0 + z) * cell);
                     Vector2 p = corner + Vector2.one * (cell * 0.5f);
-                    if (Ground.ZoneShare(inputs.Ground, p, out _) < MIN_ZONE_SHARE) continue;
+                    if (Ground.ZoneShare(inputs.Ground, p, out Ground.Zone zone) < MIN_ZONE_SHARE || !zone.Clutter) continue;
                     Ground.Cell c = CampGroundPainter.Measure(terrain, p);
                     if (c.Enclosed || IsCovered(new Vector3(p.x, c.Height, p.y))) continue;
                     float stony = alpha[z, x, Ground.STONY];
@@ -441,7 +441,7 @@ namespace Game.Editor.World
         private static bool Accept(Inputs inputs, Clutter.Piece piece, bool underCover, Rect window, List<Bounds> lowProps, List<Vector3[]> lanes)
         {
             Vector2 p = piece.Position;
-            if (piece.Authored ? !window.Contains(p) : Ground.ZoneShare(inputs.Ground, p, out _) < MIN_ZONE_SHARE) return false;
+            if (piece.Authored ? !window.Contains(p) : (Ground.ZoneShare(inputs.Ground, p, out Ground.Zone zone) < MIN_ZONE_SHARE || !zone.Clutter)) return false;
             float ground = GroundY(inputs.Terrain, p);
             if (ground < WATER_TOP + 0.03f) return false;
             if (OverHole(inputs.Terrain, p, ground)) return false;

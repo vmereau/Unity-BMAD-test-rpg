@@ -161,16 +161,19 @@ Ranked in the order the player should meet them. `reveals` and measurements come
 - **Link:** it overlooks the start of the goat track (quest-002). The goat-track notch (298, −148) is a weaker vista
   (camp and ruins only with a 22 m crag); leave it as the quest's private place.
 
-### V3 — Fort tower top (last vista) · candidate
+### V3 — Fort tower top (last vista) · exists (built 2026-12-22, `spec-area-1-fort-keep-interior`)
 
-- **Where:** the tower at (0.8, −31), eye 26.6.
+- **Where:** the keep's roof at (0.8, −31), floor y 24.8, eye 26.5, with a bench; one barred window per side in the watch room under it.
 - **Sees:** everything the Company owns: the square (56 m below, in detail), the docks, the lake, the hunter's fire,
   the tithe barn, the ruins, the waterfall.
 - **Why last:** the fort comes last in the theft order. Reaching it means the player stands where Voss stands; it
   fits the prologue's end (a confrontation, an escape, a declaration). The view should make the camp look like a
   thing that can be held.
-- **Reward:** design with the fort interior pass (not yet designed). Its **fast way down** is a shortcut: a rope, the
-  hoist on the outcrop (the "later route" already kept clear), or a drop into the drill yard's straw butts.
+- **Ways up:** six ladders from the dungeon under the keep (the guarded archway in the west bank, (−3.2, −40)), or from
+  the wall-walk through the guardroom's two unlocked doors, which nobody watches: the last vista can be reached early,
+  by trespass. Inside and roof are the Company's restricted ground at all hours.
+- **Still to design:** its reward and its **fast way down**: a rope, the hoist on the outcrop (the "later route"
+  already kept clear), or a drop into the drill yard's straw butts.
 
 ### V4 — Old watchtower, NW plateau (wilderness vista) · exists (placeholder)
 
@@ -251,11 +254,12 @@ The camp is a stack. Each layer has its owners and its ways between layers.
 | Layer | y | Places | Ways up / down |
 |-------|---|--------|----------------|
 | Underground | below 0 (tunnel floor −1.7) | warehouse cellar and side room, smuggling tunnel, gang basement | hatch, dock door, hidden door |
+| Under the fort | 0.3 – 5.2 | dungeon room and corridor, undercroft | the guarded archway in the west bank, ladders up into the keep |
 | Water and decks | −2 … 0 | lake, docks, gang deck and pier, barge | swim, walkway, pier |
 | Camp ground | 0 – 1 | tents, square, pit floor, compound | — |
 | Raised camp | 1.2 – 6 | punishment stage, mafia decks, boss overlook, gang house floor, warehouse ramp | stairs, ramps |
-| Fort | 10 | fort, outcrop, hoist rim frames | fort ramp + cart gate, ruin-pillar foot entrance, hoists (later) |
-| Tower | 26.6 | fort tower | inside the fort |
+| Fort | 10 | fort, outcrop, hoist rim frames | fort ramp + cart gate, ruin-pillar foot entrance, the dungeon and the keep's ladders, hoists (later) |
+| Tower | 14.5 – 24.8 (top 26.6) | the keep's guardroom, upper room, watch room, roof | ladders from the undercroft; two doors onto the wall-walks |
 | Under the scarp | 7.6 – 20 | spider cave: stream tunnel, chamber, pool gallery and alcove (floor 9), ancient side room (12), ancient slot (13), chimney ramp to the scarp top (20) | the stream bed in, the 4 m drop from the slot (one-way), the jump from the slot to the door stub (one-way, 1 m down), the room's floor breach into the pool gallery (one-way), the chimney ramp out |
 | Highlands | 25 – 56 | ruins lip, quarry plateau, NW plateau, SW highland | today: anywhere (finding 2) |
 
@@ -280,7 +284,8 @@ Rules for later passes:
   Inside (built 2026-12-10): the ancient side room is entered only from above (chimney → slot → jump to the stub →
   corridor) and left through its floor breach into the pool gallery: a find for whoever came in the back way.
 - **Second ways round the gates:** tunnel (warehouse cellar ↔ gang basement), swim round the gang fence, the
-  goat track into Ruins 2. Still to design: a second way onto the fort (hoists), and one past the arrival gate.
+  goat track into Ruins 2. The fort's second way in is the dungeon
+  archway (built 2026-12-22, guarded day and night). Still to design: the hoists, and a way past the arrival gate.
 - **Valley loop (proposed):** today each work site is a dead-end spoke from the camp. Link the highlands into a
   ring the player discovers: hunting grounds → NW plateau (V4) → back along the river; ruins ridge (V1) → ridge path
   east → river source (L3) → across to the quarry plateau (V2) → down the quarry road. Each link is a ridge path or a
@@ -303,7 +308,7 @@ then build them site by site.
 4. **V2 quarry lookout:** with the quarry art pass; gives the quarry road a landmark.
 5. **L7 / V4 watchtower + S8 corridor:** done as massing 2026-12-22 (`spec-area-1-design-old-beeches`).
 6. **Decide S3:** whether the player's hut frames the hunter's fire.
-7. **V3 fort tower:** with the fort interior design.
+7. **V3 fort tower:** done 2026-12-22 (`spec-area-1-fort-keep-interior`); its reward and fast way down are still open.
 
 **Quarry road wilds sites queue** (graybox built 2026-12-09, `spec-area-1-design-quarry-road-wilds`; footprints and
 levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <site>`:

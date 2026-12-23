@@ -259,10 +259,14 @@
   `SideEntrance` 06–18 Stand at the fort side entrance's sentry corner, 18–22 Sit on `Camp/Garrison/Seat_Well_Bench` A,
   22–06 Sleep; `NorthPost` 20–06 Stand at the north guard post, 06–08 Sit (bench A), 08–15 Sleep, 15–20 Talk in the drill
   yard with `NightPatrol`; `NightPatrol` 20–06 Patrol the worker camp (home yard, east court, square, Warren, Shelves),
-  06–08 Sit (bench B), 08–15 Sleep in **`GuardBed_FarmWatch`** (hot bunk: FarmWatch sleeps there 22–06), 15–20 Talk.
+  06–08 Sit (bench B), 08–15 Sleep in **`GuardBed_FarmWatch`** (hot bunk: FarmWatch sleeps there 22–06), 15–20 Talk;
+  `UnderkeepDay` 06–18 Stand at `Spot_CompanyGuard_Underkeep_Post` (the archway under the fort keep), 18–22 Sit (bench B),
+  22–06 Sleep in **`GuardBed_NorthPost`** (hot bunk); `UnderkeepNight` 18–06 Stand at the same spot, 06–08 Stand at
+  `Spot_CompanyGuard_QuarryRoad_Yard`, 08–15 Sleep in **`GuardBed_QuarryRoad`** (hot bunk), 15–18 Sit (bench B). At each
+  change the post is empty for two to three in-game minutes.
 - **Night torch on** (`_torchAtNight`): DockGuard, WarehouseGuard, CompanyGuard_ArrivalLeft / Right, RacketGuard (Harl),
-  BarnGuard (Venn — asleep 21–00 / 03–06, so only at the barn door), GateGuard (Edwy, at the wilderness gate 21–06), the five
-  camp guards (only `NorthPost` and `NightPatrol` are awake after sunset, 22:00).
+  BarnGuard (Venn — asleep 21–00 / 03–06, so only at the barn door), GateGuard (Edwy, at the wilderness gate 21–06), the seven
+  camp guards (only `NorthPost`, `NightPatrol` and `UnderkeepNight` are awake after sunset, 22:00).
 
 ---
 

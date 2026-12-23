@@ -328,6 +328,8 @@ namespace Game.Editor.World
             GangCornerBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             // The Short Measure's cellar and its barrel hatch: not in the source asset either.
             ShortMeasureBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
+            // The fort keep's rooms and the passage behind the underkeep's archway: not in the source asset either.
+            FortKeepBuilder.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE, layout.Features);
             // The spider cave's mouth in the scarp face and its chimney exit on the scarp top; the wolf den's passage.
             layout.Wilds?.CutHoles(holes, new Vector2(-TERRAIN_SIZE * 0.5f, -TERRAIN_SIZE * 0.5f), TERRAIN_SIZE);
             data.SetHoles(0, 0, holes);

@@ -42,6 +42,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Ft_Worn
+    second: {fileID: 2100000, guid: 4810a7dbd910fa646aa0fa094a82a786, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Wh_Earth
     second: {fileID: 2100000, guid: 5205ec4f94eca5d499ce4acb6643e8fb, type: 2}
   - first:

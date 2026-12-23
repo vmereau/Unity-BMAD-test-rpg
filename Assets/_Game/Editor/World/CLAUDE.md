@@ -45,6 +45,8 @@
 | `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
 | `Build Warren Prefab`, `Place Area 1 Warren` | `WarrenBuilder` | `Prefabs/World/Warren/Warren.prefab` from the Warren model and its parts file, then the quarter in the hand-owned `TentCamp`: 23 graybox huts, hovels, tarps and the old latrine removed, the instance as `TentCamp/Warren`, its goods and floor beds (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
+| `Place Area 1 Fort Keep`, `Reset Fort Keep Restricted Area` | `FortKeepBuilder` | What the scene owns in the fort's keep and the dungeon under it: two terrain holes (cut again by a terrain run), two doors under `Camp/FortKeep`, `RA_FortKeep` and `LookVolumes/FortKeep` when missing (pipeline: `Prefabs/World/FortWalls/CLAUDE.md`); run after Sites; capture the sculpt, rebake, then paint, scatter and decals |
+| `Build Fort West Cliff Prefab`, `Place Area 1 Fort West Cliff` | `FortWestCliffBuilder` | `Prefabs/World/FortWalls/FortWestCliff.prefab` from the rock plan of `west_cliff.py`, then the hand-owned `Area1_Blockout/FortWestCliff` when missing; rebake, then paint, scatter and decals |
 | `Capture Fort Side Ground`, `Build Fort Side Entrance Prefab`, `Place Area 1 Fort Side Entrance` | `FortSideEntranceBuilder` | The ground capture the side entrance's model and rock plan are fitted to, `Prefabs/World/FortSideEntrance/FortSideEntrance.prefab` from the model and its parts file (which also places 61 kit rocks), then the hand-owned `Area1_Blockout/FortSideEntrance` in movable pieces, with the graybox `WorkshopYard/Hoists` removed (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Place Area 1 East Shore` | `EastShoreBuilder` (+ `EastShoreRules`) | Hand-owned `Environment/Rocks/EastBank`: the rocks of `docs/World/Areas/area-001/east-shore.json`, the live terrain of the bank, and `M_Camp_RockTall` on the black `WarehouseShore` rocks; capture the sculpt, rebake, then paint, scatter and decals |
 | `Place Area 1 Wolf Den` | `Area1WolfDen` | The den's opening in the live terrain (`den.hole` of the wolf meadow in `wilds.json`), its own NavMesh `StartingTown/NavMesh-WolfDen.asset` and the link at its mouth (`Environment/WolfDenNavMesh`), and the farmhand's outline. Run after Sites; does not save the scene |
@@ -97,7 +99,8 @@ so ground can sit below y = 0. The sculpt, paint and forest come from `Tools/Wor
   is run again. No terrain run has exercised this yet. The gang house's basement has a hole of its own, cut the
   same way right after (`GangHouseBuilder.CutBasementHole`; `Place Area 1 Gang House` cuts it in the scene), and so
   have the Wretches' burrow, shelf rooms and alcoves (`WretchesShelvesBuilder.CutHoles`) and the boss's cellar
-  (`GangCornerBuilder.CutHoles`).
+  (`GangCornerBuilder.CutHoles`), the Short Measure's cellar (`ShortMeasureBuilder.CutHoles`) and the fort keep's rooms with the
+  passage behind the underkeep's archway (`FortKeepBuilder.CutHoles`: only when Sites would seat the generated fort).
 - A rebuild scatters the forest from the current heights, so the first run after a sculpt changes trees on the sculpted
   ground, and a sculpt's whole-centimetre rounding can move heights by one heightmap step (1.83 cm).
 - Water is one `Water_Volume` covering the valley, top at y = −2. Any non-water ground must stay above that, and
@@ -328,6 +331,10 @@ its `instance` lives on the base type: `mgrType.BaseType.GetProperty("instance",
   rounded to the bake's voxel: keep 1.95 m (a lintel 1.84 m over a floor closed a mouth in one bake, not in the next).
 - **A beam right under a walked deck must be ignored, not Not Walkable**: a Not Walkable modifier on the joists cut the
   deck's NavMesh above them (fort walls: the keep gallery, the postern bridge). Give such meshes `ignoreFromBuild`.
+- **A wall face level with a doorway's floor bakes as a strip of its own** and cuts the doorway (fort keep): cut the opening
+  at least 0.5 m below the floor and let the floor slab run through.
+- **A bank right behind a doorway stays in the bake as a phantom slope** when its cells have no inner corner to sink: a
+  `NavMeshLink` that starts before the slope and ends past it carries agents (fort keep's archway).
 - Sparse meshes with box colliders (e.g. barricades) leave NavMesh inside them; close it with a Not Walkable volume.
 - **Every door cuts its doorway:** `Door Base/NavCut` (Not Walkable volume over the closed leaf). NPCs cross a doorway only
   by the runtime `NavMeshLink` that `DoorNavLink` builds (`Scripts/World/INTERACTION.md` → NPCs and doors). A door whose
@@ -550,6 +557,7 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - `Fort` is a Sites root holding an **instance of the generated fort walls prefab** in movable pieces, seated only
   while the layout's four wall lines, `fort-tower` and `fort-cart-gate` are where the model was built
   (`FortWallsBuilder.CanSeat`); otherwise Sites logs an error and builds the graybox fort.
+- `FortWestCliff` (the rocks on the fort's west bank) and `Camp/FortKeep` (the keep's two doors) are hand-owned.
 - `WorkshopYard` is a Sites root holding an **instance of the generated Stoneworks prefab** in movable pieces, seated
   only while the layout's `stone-lodge` is where the model was built (`StoneworksBuilder.CanSeat`); otherwise Sites
   logs an error and builds the graybox yard. The two ox boxes (`Oxen`) and `RubbleTip` are still built by
@@ -841,6 +849,13 @@ These author hand-owned geometry once; they are not part of the run order.
   `GameObject.Find`. Rerunnable: an existing root and pieces moved by hand stay. Never saves, never bakes. Contract:
   `Prefabs/World/FortSideEntrance/CLAUDE.md`.
 
+- **`Tools/World/Place Area 1 Fort Keep`** (`FortKeepBuilder.Place`) opens the keep's two terrain holes and sinks their inner
+  corners (a height edit: capture the sculpt), hangs the two guardroom doors under the hand-owned `Camp/FortKeep`, and builds
+  `RA_FortKeep` and `Environment/LookVolumes/FortKeep` only when they don't exist (delete the look volume to rebuild it;
+  `Reset Fort Keep Restricted Area` for the area). Everything is checked first: a moved, turned or switched-off `Keep` or
+  `Underkeep` is refused by name. Never saves, never bakes. **`Place Area 1 Fort West Cliff`** stands the rocks once and never
+  touches them again. Contract: `Prefabs/World/FortWalls/CLAUDE.md`.
+
 - **`Tools/World/Place Area 1 East Shore`** (`EastShoreBuilder.Place`) edits the hand-owned `Environment/Rocks` by
   design, so it uses `GameObject.Find`. The rocks and the bank's new heights are laid once, while
   `EastBank/Layout_EastShore` is missing: after that a change to a rock, the bank, the shelf or the ramp in the plan
@@ -849,7 +864,8 @@ These author hand-owned geometry once; they are not part of the run order.
   New ground must ease out before the plot's border (`PLOT_EASE`), or a sheer step stays in the lake bed.
   Measure the ramp on the terrain, not in the plan: samples lie
   about 1 m apart, and a plan of 24° came out at 37° where the shelf cut into the ramp. Tests: `EastShoreRulesTests`.
-- **A new stony zone takes clutter from the rest of the camp**: stones and pebbles already sit at their caps, so each
+- **A new stony zone takes clutter from the rest of the camp** (a zone with `"clutter": false` in `camp-ground.json` takes none:
+  painted, but no rule stones or pebbles; the fort keep's two zones use it): stones and pebbles already sit at their caps, so each
   new one drops a cell piece elsewhere unless the caps rise with it. The caps add up to 1,196 of the 1,200
   `CampClutterRules.MAX_TOTAL` allows (raised from 899 / 900 for the Stoneworks, the Warren, the gang corner and the
   camp gates, on the user's word; 1,178 pieces placed). **A cap is taken over the candidates, before the scene rejects any**: four new

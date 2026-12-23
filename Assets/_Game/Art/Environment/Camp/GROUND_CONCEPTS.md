@@ -91,6 +91,10 @@ from 262 to 279. See `FORGE_STORE_CONCEPTS.md` → *As built*.
 **Short Measure (2026-12-22):** two zones, four worn lines, two wet spots and the prints of two routes, no clutter. The decals
 stand exactly at the cap (300 of 300). See `SHORT_MEASURE_CONCEPTS.md` → *As built*.
 
+**Fort keep's archway (2026-12-22):** two small zones (`underkeep-portal`, `keep-foot`), one worn line, two bare spots and a
+stony one, rock paint on the steep bank (captured hand edit). No puddle and no prints: the decals are at their cap. See
+`FORT_KEEP_CONCEPTS.md` → *As built*.
+
 ---
 
 ## The place

@@ -154,10 +154,21 @@ The plateau at y 10 is the fort, about 50 × 37 m.
   in the bailey (west wall, south wall), and a breach under repair on the east wall at (48.8, −43) that the player
   can leave by (a 6 m bank outside). Without the prefab, or with a moved layout line, the graybox fort and the
   timber palisade come back.
+- **Keep and dungeon** (`spec-area-1-fort-keep-interior`, contract in `Prefabs/World/FortWalls/CLAUDE.md`): the keep is
+  hollow (8 × 8 m, floors at y 5.2, 10, 14.5, 17.95, 21.4, roof 24.8, joined by ladders) and stands over a dungeon at
+  y 0.3 (room x 1.2..8.2, z −43.5..−36.5, corridor to the ladder at (2.6, −29.2)). Way in from the camp: the archway in
+  the west bank at (−3.2, −40), facing the garrison, its iron gate raised for good, a Company guard beside it at
+  (−4.6, −38.1) day and night. `RA_FortKeep` covers the rooms and the roof at all hours, not the threshold, the
+  wall-walks or the bailey. Two terrain holes (inside the keep; behind the archway). Look volume
+  `Environment/LookVolumes/FortKeep`.
+- **West bank rocks:** hand-owned `Area1_Blockout/FortWestCliff`, 36 kit rocks in five groups (`Rocks_North`, `_Podium`,
+  `_Arch`, `_Portal`, `_Ramp`) from the keep's north-west foot to the gatehouse. Keep the archway, the guard's place and the
+  road (x < −6) clear.
 - The hand-placed tree `CompanyCliff/SM_LeafTree_01_2` at (29.2, −32.8) stands in the east wall-walk beside the
   postern and blocks it.
 - `outer-fence-stub` runs from `RampGate` to the west wall, so the ways onto the plateau are the ruin pillars at
-  (23.3, −34.6), the cart gate at (9.2, −66.2) (`Fort/Pieces/Gatehouse`) and, for the player only, the breach.
+  (23.3, −34.6), the cart gate at (9.2, −66.2) (`Fort/Pieces/Gatehouse`), the dungeon's archway and
+  the keep's ladders (restricted, guarded; out by the guardroom doors onto the wall-walk) and, for the player only, the breach.
 - `ramp-gate` and `fort-cart-gate` have a `yaw`, and `BuildGate` turns everything with it. Keep a gate square to its
   road, because the leaves swing back along local +X and stand in the lane at an angle. `RampGate` has no lean-to: there
   are rocks on the camp side and the road on the other.

@@ -528,7 +528,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>The cellar's lantern burns at all hours: a room under the ground has no day.</summary>
-        private static void LightCellar(Transform lantern)
+        internal static void LightCellar(Transform lantern)
         {
             Object.DestroyImmediate(lantern.GetComponent<ClockNightLight>());
             foreach (Light light in lantern.GetComponentsInChildren<Light>(true)) light.enabled = true;
@@ -919,7 +919,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>The game's door prefab: unlocked, no key, a fixed save id, out of the bake.</summary>
-        private static Transform NewDoor(Transform parent, GameObject prefab, string name, string saveId)
+        internal static Transform NewDoor(Transform parent, GameObject prefab, string name, string saveId)
         {
             var door = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
             door.name = name;

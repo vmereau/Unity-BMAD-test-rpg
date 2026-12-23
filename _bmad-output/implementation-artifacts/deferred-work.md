@@ -463,7 +463,7 @@ Each ships as its own quick-dev spec, on top of the camp layout and cast:
 
 ## From spec-area-1-fort-hill-limits (2026-11-06)
 
-- **Fort interior.** Valentin will design it. `House` and the big building stand open in the bailey, and the fort rectangle has no trees.
+- **Fort interior.** Valentin will design it (the keep and a first dungeon room are done: spec-area-1-fort-keep-interior, 2026-12-23). `House` and the big building stand open in the bailey, and the fort rectangle has no trees.
 - **Moving the ramp keeps the old cut.** `Tools/World/Grade Area 1 Fort Ramp` only reshapes ground around the current line, so a moved line leaves the old cut in the sculpt until it's smoothed by hand. Storing the pre-grade heights would let the tool regrade cleanly.
 - **Low stub panel.** The `outer-fence-stub` panel near (-1.9, -52.1) clears the cliff beside it by 1.23 m, under the 1.27 m jump. It only joins the ramp and the camp, which the open `RampGate` joins anyway. Raise it when `RampGate` is closed by gameplay.
 - **Panels only check height along their length.** `BuildPalisade` sets a panel's top from the ground under it, so a cliff beside a panel isn't counted. That is what leaves the stub panel low.
@@ -2617,7 +2617,7 @@ DESIGN.md → context-menu / quick bar, decision log entries 25–26). Next spec
 
 ## From spec-area-1-fort-walls (2026-12-15)
 
-- **Fort interior pass:** the keep (two shut board doors, no rooms), the tower decks (ladders are shapes), the bailey
+- **Fort interior pass:** ~~the keep~~ (done by spec-area-1-fort-keep-interior, 2026-12-23), the tower decks (ladders are shapes), the bailey
   and its buildings, and the hill's ground (no zone of `camp-ground.json` covers it: paint, grass, clutter, decals).
 - **The tree in the east wall-walk** (`CompanyCliff/SM_LeafTree_01_2`, hand-owned) blocks it beside the postern; agents
   reach the east walk and the north-east tower only once it is moved and the NavMesh rebaked.
@@ -3062,3 +3062,20 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **Den sizes in two places:** `Area1WolfDen` (bake boxes, link, chamber point) and `WolfMeadowTests` repeat numbers of `build_wolf_meadow.py`. The command's walk check catches a mismatch, nothing prevents it.
 - **Execute line of sight starts lower while sneaking** (`PlayerExecution` uses the capsule's centre, now 0.63 m): a low prop between the player and a knocked-out NPC hides [F].
 - **Roof probe ignores anything with a Rigidbody**, kinematic ones too (NPC bones need that): a future moving platform or cart would not count as a roof.
+
+## The fort keep and the underkeep (spec-area-1-fort-keep-interior, 2026-12-23)
+
+- **More dungeon:** one room so far; its barred opening leads nowhere yet. Tables, chests and beds in keep and dungeon are furniture without loot.
+- **The roof (vista V3)** has no reward and no fast way down.
+- **Nobody watches the keep's two wall-walk doors**, and the archway stands unguarded for two to three in-game minutes at 06:00 and 18:00.
+- **No boot prints or puddle at the archway:** the decals stand at their cap (300 of 300).
+- **`FortKeepBuilder` after a changed `HOLES`:** old cells stay open and their corners low (same as `ShortMeasureBuilder` and the wolf den). One shared
+  helper that remembers what it cut would settle all three.
+- **Fixed pieces:** Sites and Hand Edits accept a moved `Keep` or `Underkeep`; only the place command refuses it.
+- **Stale prefab:** a parts file newer than the built prefab is not noticed when only holes, hinges or restricted boxes changed. A door or area
+  renamed or reparented by hand is hung a second time, with the same save id.
+- **Rock plan after a hand move:** rocks are named by list index and a group's origin is its first rock, so a new plan can shift a moved rock or group
+  (`FortWestCliff`, `FortSideEntrance`).
+- **`fort_ground.json` is older than the ground by the postern** (x 23..27, z −34.5..−29.5, up to 0.7 m): a new capture reshapes the east and back walls' feet.
+- **Climbing in the keep:** for about 4 % of the climb frames the camera is one floor above or below the player (inside the tower, a floor between).
+- **Four "manager != NULL" assertions** in the console during quick Play restarts on 2026-12-22, not traced; none in the last Play session.

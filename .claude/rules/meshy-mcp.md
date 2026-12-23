@@ -124,3 +124,5 @@ unexpectedly. Prompt rules and the per-clip prompt log for combat clips:
   fire ring and two flags the model invented in W1 came back in the overview, though that prompt said "only one
   fire ring" and "no flags". Regenerate a look-setting view that holds invented objects, or name each of them in the
   later prompts as "in the second image only, do not copy".
+- **"Edit the input image", not "repaint"**, keeps the camera (fort keep, Nano Banana Pro on Tripo Studio): "Edit the input
+  image … laid over the input, every edge would match" held the framing where "Repaint" moved it.

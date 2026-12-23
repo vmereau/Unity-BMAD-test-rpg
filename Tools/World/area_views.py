@@ -151,8 +151,10 @@ def cmd_check():
     print("== Vistas (reveals: expected targets; + seen, - blocked)")
     for v in sp["vistas"]:
         clear = v.get("clear", DEFAULT_CLEAR)
-        r = sees(v["x"], v["z"], v["eye"], tg, clear)
-        print(f"{v['id']} {v['name']} [{v['status']}] ground y {float(ground(v['x'], v['z'])):.1f}, eye +{v['eye']}, clear {clear} m")
+        # An absolute height ("y") for a vista on a building: the ground under it may be a sunk terrain hole.
+        eye = v["eye"] if "eye" in v else round(v["y"] - float(ground(v["x"], v["z"])), 1)
+        r = sees(v["x"], v["z"], eye, tg, clear)
+        print(f"{v['id']} {v['name']} [{v['status']}] ground y {float(ground(v['x'], v['z'])):.1f}, eye +{eye}, clear {clear} m")
         for name in v["reveals"]:
             ok, why, d = r[name]
             print(f"    {'+' if ok else '-'} {name} ({d:.0f} m{'' if ok else ', ' + why})")

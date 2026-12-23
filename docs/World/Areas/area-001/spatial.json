@@ -163,8 +163,8 @@
       "name": "Fort tower top",
       "x": 0.8,
       "z": -31,
-      "eye": 16.6,
-      "status": "candidate",
+      "y": 26.5,
+      "status": "exists",
       "order": "last",
       "reveals": [
         "Camp square",

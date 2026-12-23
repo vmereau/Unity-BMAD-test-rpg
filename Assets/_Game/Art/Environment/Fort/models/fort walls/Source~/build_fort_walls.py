@@ -13,7 +13,7 @@ Writes  ../FortWalls.fbx, ../FortWalls.json (pieces with their meshes, colliders
 
 The mesh helpers, the timber and iron materials and the FBX export are the warehouse's: this script loads
 ../../../../Camp/models/warehouse/Source~/build_warehouse.py as a library. The stone is its own: Ft_* materials,
-mapped in Unity to M_Fort_* (FortWallsBuilder.OwnMaterials). Masonry is mapped continuously along a wall
+mapped in Unity to M_Fort_* (FortWallsBuilder.OwnMaterials). The keep, the underkeep and their furniture are fort_keep.py's. Masonry is mapped continuously along a wall
 (MASONRY_TILE metres per tile, as make_fort_textures.py), so courses run on from stretch to stretch.
 
 Frame: the prefab's is the world's, its origin at CENTRE on the plateau (BASE). Every piece stands unturned, its
@@ -46,13 +46,14 @@ _ASSETS = _find_up(_HERE, "Assets")
 _LIB = runpy.run_path(os.path.join(_ASSETS, "_Game", "Art", "Environment", "Camp", "models", "warehouse", "Source~", "build_warehouse.py"),
                       run_name="warehouse_lib")
 Mesh, norm, cross, materials, export, to_blender, _normal = (_LIB[n] for n in ("Mesh", "norm", "cross", "materials", "export", "to_blender", "_normal"))
-WOOD, FRAME, SHINGLE, IRON, ROPE = (_LIB[n] for n in ("WOOD", "FRAME", "SHINGLE", "IRON", "ROPE"))
-OLD, NEW, DRESSED, DRESSED_NEW, ANCIENT, BAND, DARK = range(len(_LIB["MATERIALS"]), len(_LIB["MATERIALS"]) + 7)
+WOOD, FRAME, SHINGLE, IRON, ROPE, TAR, TARP = (_LIB[n] for n in ("WOOD", "FRAME", "SHINGLE", "IRON", "ROPE", "TAR", "TARP"))
+SACK = ROPE                          # sacking: the rope's straw colour
+OLD, NEW, DRESSED, DRESSED_NEW, ANCIENT, BAND, DARK, WORN = range(len(_LIB["MATERIALS"]), len(_LIB["MATERIALS"]) + 8)
 OWN = (("Ft_Old", (0.36, 0.37, 0.37, 1.0)), ("Ft_New", (0.5, 0.46, 0.38, 1.0)), ("Ft_Dressed", (0.36, 0.37, 0.37, 1.0)),
        ("Ft_DressedNew", (0.52, 0.48, 0.4, 1.0)), ("Ft_Ancient", (0.2, 0.24, 0.3, 1.0)), ("Ft_Band", (0.16, 0.19, 0.25, 1.0)),
-       ("Ft_Dark", (0.02, 0.02, 0.02, 1.0)))
+       ("Ft_Dark", (0.02, 0.02, 0.02, 1.0)), ("Ft_Worn", (0.3, 0.32, 0.34, 1.0)))
 NEW, DRESSED_NEW = OLD, DRESSED      # one stone all round (user, 2026-12-15); the paler back of artwork C4 is dropped
-_LIB["TILE_OF"].update({DRESSED: 1.5, DRESSED_NEW: 1.5, ANCIENT: 2.0, BAND: 2.5, DARK: 1.0})   # box projection, metres per tile
+_LIB["TILE_OF"].update({DRESSED: 1.5, DRESSED_NEW: 1.5, ANCIENT: 2.0, BAND: 2.5, DARK: 1.0, WORN: 2.0})   # box projection, metres per tile
 MASONRY_TILE = 2.5
 
 # --- Build brief ----------------------------------------------------------------------------------
@@ -73,7 +74,7 @@ BREACH_BASE = 10.0                   # in the breach the base is broken down to 
 BASE_PROUD = 0.18
 COURSE = 0.5                         # an ancient course
 BURY = 0.6
-KEEP_HALF = 3.0
+KEEP_HALF = 4.0                      # its rooms, floors and openings: fort_keep.py
 KEEP_FLOOR = 24.8
 KEEP_TOP = 25.7                      # its parapet; merlons to 26.6 (landmark L1's height)
 KEEP_MERLON = 26.6
@@ -103,8 +104,8 @@ BREACH_LOW = 10.5                    # the lowest stub: two steps under 0.3 m fr
 HOARDING = 1                         # the north line's segment that carries the timber hoarding
 
 # --- Construction ---------------------------------------------------------------------------------
-NOT_WALKABLE = ("Parapet", "Timber", "Tower", "Roof", "Rubble", "Doors")
-IGNORED = ("Iron", "Joists")          # Joists: timber right under a walked deck (a Not Walkable modifier there would cut the deck in the bake)
+NOT_WALKABLE = ("Parapet", "Timber", "Tower", "Roof", "Rubble", "Doors", "Furniture", "Cloth")
+IGNORED = ("Iron", "Joists", "Gate")          # Joists: timber right under a walked deck (a Not Walkable modifier there would cut the deck in the bake)
 
 
 class Ground:
@@ -214,13 +215,22 @@ class _Meshes(dict):
         return self[key]
 
 
-class Fort:
-    def __init__(self, ground, layout, seed=83):
-        self.rng = random.Random(seed)
+_KEEP = runpy.run_path(os.path.join(_HERE, "fort_keep.py"), init_globals={n: globals()[n] for n in (
+    "Frame", "WOOD", "FRAME", "IRON", "TAR", "TARP", "SACK", "OLD", "DRESSED", "WORN", "DARK", "MASONRY_TILE", "HALF", "WALK", "BURY",
+    "KEEP_HALF", "KEEP_FLOOR", "KEEP_TOP", "KEEP_MERLON", "KEEP_GALLERY", "MERLON", "MERLON_STEP")}, run_name="fort_keep")
+
+
+SEED = 83                            # the walls' jitter; the keep and the underkeep have their own (see build)
+
+
+class Fort(_KEEP["KeepRooms"]):
+    def __init__(self, ground, layout):
+        self.rng = random.Random(SEED)
         self.ground = ground
         self.pieces = {}
         self._piece = None
-        self.o = (0.0, 0.0)
+        self.o, self.o_y = (0.0, 0.0), BASE
+        self.restricted = []                 # boxes of the Company's own ground, world (fort_keep.py)
         self.anchors = {}
         north, east, west, hill = (layout[k] for k in ("fort-wall-north", "fort-wall-east", "fort-wall-west", "hill-palisade"))
         self.tower_at, self.gate_at = layout["fort-tower"], layout["fort-cart-gate"]
@@ -238,15 +248,23 @@ class Fort:
         self.lines = {"fort-wall-north": self.north.p, "fort-wall-west": self.west.p, "fort-wall-east": self.east.p[:len(east) + 1],
                       "hill-palisade": [hill[0]] + self.east.p[len(east) + 1:] + self.back.p}
 
+    def resume(self, words):
+        """The jitter goes on from a fixed place of the seed's stream, whatever the pieces before it drew: a change to the
+        keep must not reshuffle every stone of the fort."""
+        self.rng.seed(SEED)
+        for _ in range(words):
+            self.rng.getrandbits(32)
+
     # ---- pieces and the parts file ----------------------------------------------------------------
     parts = property(lambda self: self._piece["meshes"])
 
-    def piece(self, name, wx, wz):
+    def piece(self, name, wx, wz, y=BASE):
+        """Starts a piece, its origin on the plateau (or at world `y`: a floor of the keep)."""
         if self._piece is not None:
             raise RuntimeError("piece '%s' started inside '%s'" % (name, self._piece["name"]))
-        self.o = (wx, wz)
-        self._piece = {"name": name, "position": [round(wx - CENTRE[0], 4), 0.0, round(wz - CENTRE[1], 4)], "yaw": 0.0, "walk": [], "colliders": [],
-                       "notWalkable": [], "lanterns": [], "lights": [], "goods": [], "windows": [], "meshes": _Meshes(self.rng)}
+        self.o, self.o_y = (wx, wz), y
+        self._piece = {"name": name, "position": [round(wx - CENTRE[0], 4), round(y - BASE, 4), round(wz - CENTRE[1], 4)], "yaw": 0.0, "walk": [], "colliders": [],
+                       "notWalkable": [], "lanterns": [], "lights": [], "goods": [], "windows": [], "ladders": [], "links": [], "meshes": _Meshes(self.rng)}
         self.pieces[name] = self._piece
 
     def end_piece(self):
@@ -254,7 +272,7 @@ class Fort:
 
     def P(self, x, y, z):
         """A world point in the current piece's frame."""
-        return [x - self.o[0], y - BASE, z - self.o[1]]
+        return [x - self.o[0], y - self.o_y, z - self.o[1]]
 
     def V(self, v):
         return (v[0], 0.0, v[1])
@@ -268,8 +286,10 @@ class Fort:
     def light(self, name, x, y, z):
         self._piece["lights"].append({"name": name, "position": [round(v, 3) for v in self.P(x, y, z)]})
 
-    def lantern(self, name, x, y, z, out):
-        self._piece["lanterns"].append({"name": name, "position": [round(v, 3) for v in self.P(x, y, z)], "out": [round(out[0], 3), 0.0, round(out[1], 3)]})
+    def lantern(self, name, x, y, z, out, all_hours=False):
+        """A kit lantern lit at night, or at every hour where no daylight comes."""
+        self._piece["lanterns"].append({"name": name, "position": [round(v, 3) for v in self.P(x, y, z)], "out": [round(out[0], 3), 0.0, round(out[1], 3)],
+                                        **({"allHours": True} if all_hours else {})})
 
     # ---- stone ------------------------------------------------------------------------------------
     def quad(self, mesh, pts, uvs, mat, inside):
@@ -338,9 +358,9 @@ class Fort:
         mesh.framed(self.P(x, (y0 + y1) * 0.5, z), self.V(fr.rx), (0.0, 1.0, 0.0), self.V(fr.az),
                     (abs(a1 - a0) * 0.5, abs(y1 - y0) * 0.5, abs(c1 - c0) * 0.5), 0, mat, skip=skip, mode="stone", jitter=jitter)
 
-    def courses(self, mesh, fr, a0, a1, y_top, y_bot, c_face, out, band_row=1, depth=0.14):
+    def courses(self, mesh, fr, a0, a1, y_top, y_bot, c_face, out, band_row=1, depth=0.14, clip=None):
         """Ancient blocks on a face: rows of COURSE from y_top down past y_bot, the face at c_face looking along
-        `out` (+1 / -1 across the frame). One row carries the band of signs."""
+        `out` (+1 / -1 across the frame). One row carries the band of signs. `clip`: nothing is built before that a."""
         rng = self.rng
         row, y = 0, y_top
         while y > y_bot + 0.05:
@@ -351,7 +371,11 @@ class Fort:
                     n = a1 - a
                 d = rng.uniform(-0.012, 0.012)
                 c_in, c_out = c_face - out * depth, c_face + out * d
-                self.block(mesh, fr, a + 0.008, a + n - 0.008, y - COURSE + 0.008, y - 0.008, min(c_in, c_out), max(c_in, c_out),
+                from_a = a if clip is None else max(a, clip)
+                if from_a > a + n - 0.05:
+                    a += n
+                    continue
+                self.block(mesh, fr, from_a + 0.008, a + n - 0.008, y - COURSE + 0.008, y - 0.008, min(c_in, c_out), max(c_in, c_out),
                            BAND if row == band_row else ANCIENT, skip=((2, 0 if out > 0 else 1),))
                 a += n
             y -= COURSE
@@ -448,12 +472,12 @@ class Fort:
         return self.ground.low(pts) - BURY
 
     def wall(self, tag, line, i, old, open_from=0.0, open_to=0.0, merlons=True, rail_gaps=(), rail_from=None, rail_to=None,
-             start_face=False, end_face=False, sink=0.0, body_to=None):
+             start_face=False, end_face=False, sink=0.0, body_to=None, body_from=0.0):
         """One segment of curtain wall in the current piece. `open_from` / `open_to`: metres at each end where
         the parapet and the rail are left out (a tower, the keep or the gatehouse stands there). `rail_gaps`:
         (from, to) along the segment where the rail is open (a stair's landing). `sink`: the body's top that much under the walk (a stretch that runs
         into the gatehouse's pier, whose own top is the walk there); `body_to`: the stretch's body stops that far along (inside the pier, short of
-        the cart passage)."""
+        the cart passage); `body_from`: it starts that far along (inside the keep's wall, whose rooms it must not reach into)."""
         stone, parapet = self.parts["Stone"], self.parts["Parapet"]
         L = line.len[i]
         fr = line.frame(i)
@@ -465,14 +489,14 @@ class Fort:
         ends = (("start",) if start_face else ()) + (("end",) if end_face or cut else ())
         proud = HALF + BASE_PROUD
         # the body, and the ancient base under it
-        self.strip(stone, line, i, 0.0, B, -HALF, HALF, base_top, WALK - sink, mat, ("out", "in", "top") + ends)
-        self.strip(stone, line, i, 0.0, B, -proud + 0.12, proud - 0.12, foot, base_top - 0.01, ANCIENT, ("out", "in", "top") + ends, tile=2.0)
+        self.strip(stone, line, i, body_from, B, -HALF, HALF, base_top, WALK - sink, mat, ("out", "in", "top") + ends)
+        self.strip(stone, line, i, body_from, B, -proud + 0.12, proud - 0.12, foot, base_top - 0.01, ANCIENT, ("out", "in", "top") + ends, tile=2.0)
         outer_low = self.ground.low([line.square(i, L * k / 6.0, proud + 0.3) for k in range(7)]) - 0.4
-        self.courses(stone, fr, proud * line.shift(i, False), B if cut else L + proud * line.shift(i, True), base_top, max(foot, outer_low), proud, 1)
+        self.courses(stone, fr, proud * line.shift(i, False), B if cut else L + proud * line.shift(i, True), base_top, max(foot, outer_low), proud, 1, clip=body_from or None)
         if old:
-            self.courses(stone, fr, -proud * line.shift(i, False), B if cut else L - proud * line.shift(i, True), base_top, BASE - 0.3, -proud, -1)
-            self.collider("%s_Base_%d" % (tag, i), fr, -0.3, B if cut else L + 0.3, foot, base_top, -proud, proud)
-        self.collider("%s_Body_%d" % (tag, i), fr, -0.3, B if cut else L + 0.3, foot if not old else base_top - 0.1, WALK, -HALF, HALF)
+            self.courses(stone, fr, -proud * line.shift(i, False), B if cut else L - proud * line.shift(i, True), base_top, BASE - 0.3, -proud, -1, clip=body_from or None)
+            self.collider("%s_Base_%d" % (tag, i), fr, body_from or -0.3, B if cut else L + 0.3, foot, base_top, -proud, proud)
+        self.collider("%s_Body_%d" % (tag, i), fr, body_from or -0.3, B if cut else L + 0.3, foot if not old else base_top - 0.1, WALK, -HALF, HALF)
         # the parapet, its string course and merlons
         p0, p1 = open_from, L - open_to
         if p1 - p0 > 0.3:
@@ -495,83 +519,6 @@ class Fort:
         runs.append((at, r1))
         for k, (a, b) in enumerate(runs):
             self.rail("%s_Rail_%d_%d" % (tag, i, k), fr, a, b, RAIL_AT, WALK)
-
-    # ---- the keep ---------------------------------------------------------------------------------
-    def keep(self):
-        x, z = self.tower_at
-        self.piece("Keep", x, z)
-        t = self.parts["Tower"]
-        fr = Frame(x, z, (0.0, 1.0))                      # ax east, az north
-        h = KEEP_HALF
-        foot = self.ground.low([(x + sx * (h + 0.4), z + sz * (h + 0.4)) for sx in (-1, 0, 1) for sz in (-1, 0, 1)]) - BURY
-        plinth = h + 0.25
-        self.mbox(t, fr, -plinth + 0.12, plinth - 0.12, foot, BASE_TOP_OLD - 0.01, -plinth + 0.12, plinth - 0.12, ANCIENT, tile=2.0)
-        for turn in range(4):                             # the four faces
-            face = Frame(x, z, ((0.0, 1.0), (1.0, 0.0), (0.0, -1.0), (-1.0, 0.0))[turn])
-            low = self.ground.low([face.w(a, plinth + 0.3) for a in (-plinth, 0.0, plinth)]) - 0.4
-            self.courses(t, face, -plinth, plinth, BASE_TOP_OLD, max(foot, low), plinth, 1)
-            self.block(t, face, -h - 0.06, h + 0.06, KEEP_FLOOR - 0.2, KEEP_FLOOR, h, h + 0.06, DRESSED)                 # string course
-            self.mbox(t, face, -h, h, KEEP_FLOOR, KEEP_TOP, h - 0.45, h, OLD, skip=("y-",))                              # parapet
-            self.merlons(t, face, -h, h, h - 0.45, h, KEEP_TOP, KEEP_MERLON, OLD, DRESSED)
-            self.quoins(t, face, h, h, 1, 1, BASE_TOP_OLD, KEEP_FLOOR - 0.2, DRESSED)
-        self.mbox(t, fr, -h, h, BASE_TOP_OLD, KEEP_FLOOR, -h, h, OLD)
-
-        def slit(face, a, y, lit=False):
-            self.block(t, face, a - 0.07, a + 0.07, y, y + 0.9, h, h + 0.006, DARK, skip=((2, 0),))
-            self.block(t, face, a - 0.26, a + 0.26, y - 0.12, y, h, h + 0.04, DRESSED, skip=((2, 0),))
-            self.block(t, face, a - 0.26, a + 0.26, y + 0.9, y + 1.02, h, h + 0.04, DRESSED, skip=((2, 0),))
-            if lit:
-                wx, wz = face.w(a, h + 0.012)
-                self._piece["windows"].append({"name": "Window_Lit", "position": [round(v, 3) for v in self.P(wx, y + 0.45, wz)],
-                                               "out": [face.az[0], 0.0, face.az[1]], "size": [0.12, 0.84, 1.0]})
-        north, east, south, west = (Frame(x, z, d) for d in ((0.0, 1.0), (1.0, 0.0), (0.0, -1.0), (-1.0, 0.0)))
-        slit(north, 0.6, 20.6, lit=True)
-        slit(north, -0.9, 16.6)
-        slit(east, 0.4, 18.8)
-        slit(south, -0.5, 20.2)
-        slit(west, 0.2, 17.4)
-
-        def door(face, a):
-            doors = self.parts["Doors"]
-            self.boards(doors, face, a - 0.5, a + 0.5, WALK + 0.02, WALK + 2.1, h, h + 0.05, along=False)
-            for y in (WALK + 0.45, WALK + 1.6):
-                doors.framed(self.P(*(lambda q: (q[0], y, q[1]))(face.w(a, h + 0.06))), self.V(face.rx), (0.0, 1.0, 0.0), self.V(face.az), (0.45, 0.035, 0.008), 0, IRON, mode="iron")
-            self.block(t, face, a - 0.68, a - 0.5, WALK, WALK + 2.1, h, h + 0.06, DRESSED, skip=((2, 0),))
-            self.block(t, face, a + 0.5, a + 0.68, WALK, WALK + 2.1, h, h + 0.06, DRESSED, skip=((2, 0),))
-            self.block(t, face, a - 0.74, a + 0.74, WALK + 2.1, WALK + 2.36, h, h + 0.07, DRESSED, skip=((2, 0),))
-        w1 = self.west.p[1]
-        door(south, south.local(w1[0] + 0.22, z - h)[0])                    # onto the west walk
-        e = self.north.square(0, (h / abs(self.north.d[0][0])), -0.22)
-        door(east, east.local(x + h, e[1])[0])                              # onto the north walk
-        # The corner gallery: the keep's doors are shut, so a plank walk on posts and struts goes round its bailey
-        # corner and joins the west walk to the north walk.
-        deck, timber, g = self.parts["Deck"], self.parts["Timber"], KEEP_GALLERY
-        a_in = (w1[0] + HALF) - x - 0.05                                   # the west walk's inner edge
-        t_n = (h + g) / abs(self.north.d[0][0])
-        c_end = self.north.square(0, t_n, -HALF)[1] - z + 0.3              # into the north walk's inner edge
-        self.boards(deck, fr, a_in, h + g, WALK - 0.05, WALK + 0.01, -h - g, -h, along=True, width=0.24)
-        self.boards(deck, fr, h, h + g, WALK - 0.05, WALK + 0.01, -h, c_end, along=False, width=0.24)
-        self.collider("Gallery_South", fr, a_in, h + g, WALK - 0.2, WALK + 0.01, -h - g, -h)
-        self.collider("Gallery_East", fr, h, h + g, WALK - 0.2, WALK + 0.01, -h, c_end)
-        for a0, a1, c0, c1, grain in ((a_in, h + g, -h - g + 0.05, -h - g + 0.21, 0), (a_in, h + g, -h - 0.3, -h - 0.14, 0),
-                                      (h + g - 0.21, h + g - 0.05, -h - g, c_end, 2), (h + 0.14, h + 0.3, -h, c_end, 2)):
-            self.timber(self.parts["Joists"], fr, a0, a1, WALK - 0.23, WALK - 0.05, c0, c1, grain, FRAME)
-        for a, c in ((a_in + 0.5, -h - g + 0.13), (h + g - 0.13, -h - g + 0.13), (h + g - 0.13, c_end - 0.9)):
-            px, pz = fr.w(a, c)
-            ground = self.ground.at(px, pz)
-            self.log(timber, (px, ground - 0.4, pz), (px, WALK - 0.23, pz), 0.1, sides=7, rings=3)
-            self.collider("Gallery_Post", fr, a - 0.1, a + 0.1, ground - 0.3, WALK - 0.23, c - 0.1, c + 0.1)
-        for a in (a_in + 2.2,):                                            # a strut out of the keep's face under the long arm
-            p0, p1 = fr.w(a, -h - g + 0.13), fr.w(a, -h - 0.02)
-            self.log(timber, (p0[0], WALK - 0.23, p0[1]), (p1[0], WALK - 1.4, p1[1]), 0.07)
-        self.rail("Gallery_Rail_South", fr, a_in + 0.35, h + g - 0.08, -h - g + 0.08, WALK)
-        east_edge = Frame(x, z, (1.0, 0.0))                                # ax south: a = -(c of the keep's frame)
-        self.rail("Gallery_Rail_East", east_edge, -(c_end - 0.45), h + g - 0.08, h + g - 0.08, WALK)
-        self.anchor("keepGallery", x + a_in, x + h + g, z - h - g, z + c_end)
-        self.collider("Keep_Plinth", fr, -plinth, plinth, foot, BASE_TOP_OLD, -plinth, plinth)
-        self.collider("Keep", fr, -h, h, BASE_TOP_OLD - 0.1, KEEP_MERLON, -h, h)
-        self.anchor("keep", x, z, KEEP_HALF, KEEP_MERLON)
-        self.end_piece()
 
     def anchor(self, name, *values):
         self.anchors[name] = [round(v, 3) for v in values]
@@ -908,14 +855,19 @@ class Fort:
     def build(self):
         N, W, E, B = self.north, self.west, self.east, self.back
         k = KEEP_HALF
+        join = k - 0.12                     # a wall's end lies this far from the keep's middle: inside its 1 m of masonry
+        self.rng.seed(8301)
         self.keep()
+        self.resume(8008)
         # north: out of the keep's east face, to the postern
         mid = lambda line, a, b: ((line.p[a][0] + line.p[b][0]) * 0.5, (line.p[a][1] + line.p[b][1]) * 0.5)
         self.piece("Wall_North", *mid(N, 0, len(N.p) - 1))
         for i in range(len(N.len)):
+            if i == 1:
+                self.resume(8833)
             self.wall("North", N, i, True, open_from=(k + 0.1) / abs(N.d[0][0]) if i == 0 else 0.0, merlons=i != HOARDING,
                       end_face=i == len(N.len) - 1, rail_gaps=((0.0, N.len[i]),) if i == HOARDING else (),
-                      **({"rail_from": (k + KEEP_GALLERY + 0.15) / abs(N.d[0][0])} if i == 0 else {}))   # the keep's gallery comes in here
+                      **({"rail_from": (k + KEEP_GALLERY + 0.15) / abs(N.d[0][0]), "body_from": join / abs(N.d[0][0])} if i == 0 else {}))   # the keep's gallery comes in here
         self.end_piece()
         self.hoarding()
         # west: its first stretch lies inside the keep; the stair's landing opens the rail
@@ -927,8 +879,10 @@ class Fort:
         gap_w = (-(land0 + LANDING), -land0)
         self.piece("Wall_West_A", *mid(W, 1, 2))
         self.wall("West", W, 1, True, open_from=abs(W.p[1][1] - (self.tower_at[1] - k)) + 0.1, rail_gaps=(gap_w,),
-                  rail_from=abs(W.p[1][1] - (self.tower_at[1] - k)) + KEEP_GALLERY + 0.15)             # the keep's gallery leaves here
+                  rail_from=abs(W.p[1][1] - (self.tower_at[1] - k)) + KEEP_GALLERY + 0.15,             # the keep's gallery leaves here
+                  body_from=abs(W.p[1][1] - (self.tower_at[1] - join)))
         self.end_piece()
+        self.resume(15657)
         self.piece("Wall_West_B", *mid(W, 2, len(W.p) - 1))
         for i in range(2, len(W.len)):
             self.wall("West", W, i, True, open_to=2.3 if i == len(W.len) - 1 else 0.0)
@@ -982,6 +936,9 @@ class Fort:
         self.stair("Stair_South", Frame(foot[0], foot[1], B.n[s_seg]) if abs(Frame(foot[0], foot[1], B.n[s_seg]).ax[0] - d[0]) < 0.01
                    else Frame(foot[0], foot[1], B.n[s_seg]), True)
         self.breach()
+        self.rng.seed(8302)
+        self.underkeep()
+        self.furniture()
         self.anchor("walk", WALK, PARAPET[0] - RAIL_AT - 0.06)
         self.anchor("towerTop", TOWER_MERLON)
 
@@ -1044,7 +1001,8 @@ def main():
     # the parts file goes out with the FBX, before anything else can fail: the two must never be a version apart
     parts = {"version": 1, "centre": list(CENTRE), "baseWorldY": BASE, "lines": {k: [list(p) for p in v] for k, v in fort.lines.items()},
              "replacedPalisade": "hill-palisade", "tower": list(fort.tower_at), "cartGate": list(fort.gate_at),
-             "triangles": triangles, "total": sum(triangles.values()), "pieces": list(fort.pieces.values()), "anchors": fort.anchors}
+             "triangles": triangles, "total": sum(triangles.values()), "pieces": list(fort.pieces.values()), "anchors": fort.anchors,
+             "holes": [list(h) for h in _KEEP["HOLES"]], "restricted": fort.restricted}
     with open(os.path.join(out, name + ".json"), "w") as f:
         json.dump(parts, f, indent=1)
     for o in objects:

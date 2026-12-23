@@ -41,6 +41,9 @@ namespace Game.Editor.World
             public Vector2 Min, Max;
             public int Ground;
             public float Edge;
+
+            /// <summary>False: the ground is painted, but no rule piece (stones, pebbles) is scattered on it. The caps are shared by the whole camp.</summary>
+            public bool Clutter;
         }
 
         public sealed class Line
@@ -111,6 +114,7 @@ namespace Game.Editor.World
                         Max = Point(z["max"]),
                         Ground = GroundOf(z),
                         Edge = (float?)z["edge"] ?? 3f,
+                        Clutter = (bool?)z["clutter"] ?? true,
                     };
                     if (zone.Max.x <= zone.Min.x || zone.Max.y <= zone.Min.y) { problem = $"zone '{zone.Id}' is empty"; return false; }
                     if (zone.Edge < MIN_EDGE) { problem = $"zone '{zone.Id}' needs an edge of at least {MIN_EDGE} m"; return false; }

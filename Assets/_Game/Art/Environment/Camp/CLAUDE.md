@@ -25,7 +25,9 @@
 > `WRETCHES_SHELVES_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/WretchesShelves/CLAUDE.md`. The ground of the
 > starting corner and the docks (terrain layers, paint, grass; captures and ground-only prompts): `GROUND_CONCEPTS.md`.
 > The fort's stone curtain wall, keep, cart gatehouse and postern on the ancient podium (captures, prompts, build
-> brief, as built): `FORT_WALLS_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/FortWalls/CLAUDE.md`.
+> brief, as built): `FORT_WALLS_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/FortWalls/CLAUDE.md`. The keep's inside and
+> the dungeon under it, entered by the archway in the west bank (captures, prompts, build brief, as built):
+> `FORT_KEEP_CONCEPTS.md`.
 > Stone for it is generated (`Art/Environment/Fort/Source~/make_fort_textures.py`): the CastleOfEternalMists
 > `T_Brick_*` textures are atlases, not tileable, and on a long wall any tone wider than a stone or two in a tiling
 > texture shows as a repeating pattern.

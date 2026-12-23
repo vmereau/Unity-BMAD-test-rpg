@@ -35,6 +35,15 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void AZone_TakesClutter_UnlessItSaysNo()
+        {
+            Assert.IsTrue(Data().Zones[0].Clutter);
+            Assert.IsTrue(Rules.TryParse(Json.Replace("\"edge\": 3 }", "\"edge\": 3, \"clutter\": false }"), out Rules.Data data, out string problem), problem);
+            Assert.IsFalse(data.Zones[0].Clutter);
+            Assert.IsFalse(Rules.TryParse(Json.Replace("\"edge\": 3 }", "\"edge\": 3, \"clutter\": [] }"), out _, out _));
+        }
+
+        [Test]
         public void Weights_AlwaysSumToOne()
         {
             Rules.Data data = Data();

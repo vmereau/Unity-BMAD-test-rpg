@@ -30,7 +30,7 @@ namespace Game.Editor.World
         internal const string PARTS_PATH = MODEL_FOLDER + "FortSideEntrance.json";
         private const string GROUND_PATH = MODEL_FOLDER + "Source~/fort_side_ground.json";
         private const string SCRIPT = "build_fort_side_entrance.py";
-        private const string ROCK_FOLDER = "Assets/Hivemind/HDRP/TheMessengerMountain/Art/Prefabs/";
+        internal const string ROCK_FOLDER = "Assets/Hivemind/HDRP/TheMessengerMountain/Art/Prefabs/";
         private const string DRESSED_SLOT = "Fs_Dressed";
         private const string DRESSED = "Assets/_Game/Art/Environment/Fort/Materials/M_Fort_Dressed.mat";
         private const string LANTERN_PATH = "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Lantern_Hanging.prefab";
@@ -336,7 +336,7 @@ namespace Game.Editor.World
         /// piece's frame), with the kit's own material and collider. Not Walkable for the bake: no island on a rock's
         /// top, and the path beside it is cut to the rock's foot. Returns their triangles.
         /// </summary>
-        private static int BuildRocks(Transform piece, JArray rocks, Dictionary<string, GameObject> kit)
+        internal static int BuildRocks(Transform piece, JArray rocks, Dictionary<string, GameObject> kit)
         {
             if (rocks.Count == 0) return 0;
             var holder = new GameObject(ROCKS).transform;

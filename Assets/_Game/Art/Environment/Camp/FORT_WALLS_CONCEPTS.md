@@ -191,7 +191,7 @@ Measured on the site on 2026-12-14 and on the massing used for the captures (wor
 | Older masonry | Keep; north line (0.8, −31) → (19.2, −35.0); east line (26.6, −33.4) → (39, −37.7); west line (0.8, −31) → (6.8, −63.9); gatehouse; both stairs |
 | Newer masonry | `hill-palisade` line (39, −37.7) → (11.3, −68), the three towers, the breach |
 | Hoarding (question 3) | North wall, (7, −31.6) → (11, −33): 1.1 m deep, 2.2 m high over the walk, board roof at y 16.9 |
-| Keep | 6 × 6 m centred (0.8, −31), masonry top y 25.7, merlons to y 26.6 (landmark L1's height, unchanged); doors 1 × 2.1 m at y 14.5 onto the west walk (south face) and the north walk (east face) |
+| Keep (now 8 × 8 m with rooms: `FORT_KEEP_CONCEPTS.md`) | 6 × 6 m centred (0.8, −31), masonry top y 25.7, merlons to y 26.6 (landmark L1's height, unchanged); doors 1 × 2.1 m at y 14.5 onto the west walk (south face) and the north walk (east face) |
 | Low towers | 5 × 5 m, centres 1.2 m outside the line at (47.5, −36.5), (43.6, −65), (26, −69.5), facing outward; three walls 0.5 m thick from the walk to y 17.6, merlons to y 18.5, timber deck at y 17.5 with a ladder, open at the back |
 | Cart gatehouse | Between (6.8, −63.9) and (11.3, −68): two piers 4.2 × 2.5 m, passage 5.5 m wide, head at y 13.4 (about 3.6 m clear), chamber 3.2 m deep over it from y 14.5 to 17.2, board roof; leaves 2.7 × 3.4 m standing open inside; a fire basket each side of the passage outside |
 | Postern | Ruin pillars at (23.3, −34.6) (`CompanyCliff`, hand-built, kept); lintel block 4.2 × 1.6 × 0.9 m at y 13; timber gallery 1.6 m wide at y 14.5 from (19.2, −35.0) to (26.6, −33.4), rails both sides, two legs; a lantern at (22.2, 12.3, −36.2) |
@@ -278,8 +278,8 @@ Differences from the artworks and the brief:
   `T_Fort_Dressed`): the castle pack's `T_Brick_*` are atlases, not tileable. The ancient base and its carved band use
   the cave's cut-stone and inscription textures tinted blue-grey. On long stretches the masonry still shows a
   faint repeat of its stones.
-- **A timber gallery goes round the keep's inner corner**, joining the west and north walks: the keep (doors shut, no
-  interior yet) cut the circuit in two.
+- **A timber gallery goes round the keep's inner corner**, joining the west and north walks: the keep (then with shut doors and no
+  interior) cut the circuit in two.
 - **No lintel over the postern.** The brief's ancient block on the ruin pillars read as a stray slab: the piece is the
   timber bridge alone, with its lantern hung under the outer side.
 - **The gate's leaves stand open**, folded against the passage's sides (shapes with colliders, not doors).
@@ -287,7 +287,7 @@ Differences from the artworks and the brief:
   drops about 6 m. Agents are kept out of the gap; the scaffold deck over it carries the player only.
 - **Inner rails stop a walk, not a held jump** (0.95 m); parapets and merlons hold.
 - **The south stair** stands on the south wall, reaching the walk at x 28.9 (phase 1's change, kept).
-- The keep's doors and the towers' ladders are shapes only. No ground pass: paint, grass, clutter and decals wait for
+- The towers' ladders are shapes only (the keep's doors are real since `FORT_KEEP_CONCEPTS.md`). No ground pass: paint, grass, clutter and decals wait for
   the fort interior.
 - **Open:** the hand-placed tree `CompanyCliff/SM_LeafTree_01_2` at (29.2, −32.8) stands in the east wall-walk beside
   the postern and blocks it (the user's to move); agents do not reach the east walk and the north-east tower until then.

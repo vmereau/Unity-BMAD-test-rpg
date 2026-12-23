@@ -52,6 +52,7 @@ public class NpcFightingTierTests
         ("CampGuard/NPC_CompanyGuard_FarmWatch", "Trained", 3), ("CampGuard/NPC_CompanyGuard_QuarryRoad", "Trained", 3),
         ("CampGuard/NPC_CompanyGuard_SideEntrance", "Trained", 3), ("CampGuard/NPC_CompanyGuard_NorthPost", "Trained", 3),
         ("CampGuard/NPC_CompanyGuard_NightPatrol", "Trained", 3),
+        ("CampGuard/NPC_CompanyGuard_UnderkeepDay", "Trained", 3), ("CampGuard/NPC_CompanyGuard_UnderkeepNight", "Trained", 3),
     };
 
     [Test]
