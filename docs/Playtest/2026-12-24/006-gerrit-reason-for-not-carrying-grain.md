@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T14:51:28
 type: improvement
 system: dialogue
-status: open
+status: done
+spec: spec-playtest-2026-12-24-dialogues.md
 title: "Gerrit's reason for not carrying the grain himself makes no sense"
 ---
 

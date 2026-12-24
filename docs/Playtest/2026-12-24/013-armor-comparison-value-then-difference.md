@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:07:31
 type: improvement
 system: ui
-status: open
+status: done
+spec: spec-playtest-2026-12-24-fixes.md
 title: "The armour comparison should show the item's value in white, then the difference in brackets"
 ---
 

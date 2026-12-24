@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:17:02
 type: improvement
 system: quest
-status: open
+status: done
+spec: spec-playtest-2026-12-24-dialogues.md
 title: "\"Better work\" should become lighter work: maintenance and cleaning"
 ---
 

@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:08:32
 type: improvement
 system: ui
-status: open
+status: done
+spec: spec-playtest-2026-12-24-fixes.md
 title: "An armour's own stats should be plain white numbers, without a plus sign"
 ---
 

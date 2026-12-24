@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:12:01
 type: improvement
 system: npc
-status: open
+status: done
+spec: spec-playtest-2026-12-24-dialogues.md
 title: "Harl's racket should be known and tolerated, not a secret"
 ---
 

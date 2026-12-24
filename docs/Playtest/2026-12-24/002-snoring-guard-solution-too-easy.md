@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T14:45:25
 type: improvement
 system: quest
-status: open
+status: done
+spec: spec-playtest-2026-12-24-dialogues.md
 title: "Lying about the sergeant is too easy a solution to The Snoring Guard"
 ---
 

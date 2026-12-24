@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T14:53:17
 type: improvement
 system: ui
-status: open
+status: done
+spec: spec-playtest-2026-12-24-fixes.md
 title: "A choice that hands over an item should say \"Give Pim's Scythe\", not just \"Pim's Scythe\""
 ---
 

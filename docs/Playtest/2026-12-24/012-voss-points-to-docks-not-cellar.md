@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:06:08
 type: improvement
 system: dialogue
-status: open
+status: done
+spec: spec-playtest-2026-12-24-dialogues.md
 title: "Voss should point to the docks, not to the cellar under the warehouse"
 ---
 

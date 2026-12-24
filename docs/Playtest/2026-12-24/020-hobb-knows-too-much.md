@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:18:23
 type: improvement
 system: dialogue
-status: open
+status: done
+spec: spec-playtest-2026-12-24-dialogues.md
 title: "Hobb's directions about the fort are too specific"
 ---
 

@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:20:32
 type: bug
 system: world
-status: open
+status: done
+spec: spec-playtest-2026-12-24-fixes.md
 title: "The settle by the tavern's hearth goes through a gallery post"
 ---
 

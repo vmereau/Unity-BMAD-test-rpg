@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:21:30
 type: bug
 system: world
-status: open
+status: done
+spec: spec-playtest-2026-12-24-fixes.md
 title: "The player gets stuck inside a prop next to the tavern"
 ---
 

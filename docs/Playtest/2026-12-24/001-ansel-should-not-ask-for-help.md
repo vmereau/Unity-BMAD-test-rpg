@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T14:43:30
 type: improvement
 system: dialogue
-status: open
+status: done
+spec: spec-playtest-2026-12-24-dialogues.md
 title: "Ansel should not ask the player to get the guard out, the player should offer"
 ---
 

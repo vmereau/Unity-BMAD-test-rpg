@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T14:56:50
 type: improvement
 system: ui
-status: open
+status: done
+spec: spec-playtest-2026-12-24-fixes.md
 title: "In every dialogue, a choice that gives a quest item should say \"Give …\""
 ---
 
