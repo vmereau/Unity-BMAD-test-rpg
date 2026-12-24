@@ -36,7 +36,7 @@ If you only edit `.inputactions`, the runtime `FindAction("Block", throwIfNotFou
   QuestLogToggle (J, the Journal tab), SkillsToggle (K), FactionsToggle (O, Factions tab), GlossaryToggle (G, Glossary
   tab) and MapToggle (M, Map tab), QuickSave (F5), QuickLoad (F9), ToggleStealthDebug (F3,
   `StealthDebugOverlay`), PlaytestNote (F8, `PlaytestNoteRecorder`), Execute (F, `PlayerExecution`), Kick (Q,
-  `PlayerCombat.TryKick`) — **no Cancel action**. `IPlayerActions` only has callbacks up to
+  `PlayerCombat.TryKick`), Torch (T, `ActionBarSystem.ToggleTorch`) — **no Cancel action**. `IPlayerActions` only has callbacks up to
   Sprint — every action from Block onward has none; read them through `_input.Player.<Action>`.
 - **UI:** Navigate, Submit, **Cancel** (Escape), Point, **Click** (left mouse), RightClick, MiddleClick,
   ScrollWheel, TrackedDevice*, DialogueOption1–9 / DialogueOption0, DialogueAdvance (Space / Enter / Numpad

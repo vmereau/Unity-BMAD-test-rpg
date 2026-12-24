@@ -378,6 +378,7 @@ namespace Game.UI
             new("Player", "Attack", "Strike with what you hold, or with your fists.", null, "Attack"),
             new("Player", "Block", "Raise your guard while held.", null, "Block"),
             new("Player", "Draw weapon", "Draw or put away your weapon.", null, "DrawWeapon"),
+            new("Player", "Torch", "Take a torch you carry in hand, or put it away.", null, "Torch"),
             new("Player", "Lock on", "Keep the camera on the enemy in front of you.", null, "LockOn"),
             new("Player", "Execute", "Finish off someone lying at your feet.", null, "Execute"),
             new("Player", "Interact", "Talk, take, open: the verb shown on the prompt.", null, "Interact"),

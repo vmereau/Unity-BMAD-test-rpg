@@ -58,6 +58,68 @@ namespace Tests.EditMode
             return item;
         }
 
+        // ── Torch key (playtest 2026-12-24, note 3) ─────────────────────────
+
+        private ActionBarSystem CreateBar()
+        {
+            var bar = _equipment.gameObject.AddComponent<ActionBarSystem>();
+            void Set(string field, object value) =>
+                typeof(ActionBarSystem).GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(bar, value);
+            Set("_inventorySystem", _inventory);
+            Set("_equipmentSystem", _equipment);
+            return bar;
+        }
+
+        [Test]
+        public void TorchKey_TakesTheTorchInHand_ThenPutsItAway()
+        {
+            var bar = CreateBar();
+            var torch = CreateTorch();
+            _inventory.AddItem(torch);
+
+            bar.ToggleTorch();
+            Assert.AreEqual(torch, _equipment.GetEquipped(EquipmentSlot.Offhand));
+
+            bar.ToggleTorch();
+            Assert.IsNull(_equipment.GetEquipped(EquipmentSlot.Offhand));
+            Assert.AreEqual(1, _inventory.CountOf(torch));
+        }
+
+        [Test]
+        public void TorchKey_WithoutATorch_ChangesNothing()
+        {
+            var bar = CreateBar();
+            var shield = Create<ShieldSO>("Shield");
+            _inventory.AddItem(shield);
+            _equipment.Equip(shield);
+
+            bar.ToggleTorch();
+
+            Assert.AreEqual(shield, _equipment.GetEquipped(EquipmentSlot.Offhand));
+        }
+
+        [Test]
+        public void TorchKey_GivesTheShieldBack_UnlessItWouldPutATwoHanderAway()
+        {
+            var bar = CreateBar();
+            var torch = CreateTorch();
+            var shield = Create<ShieldSO>("Shield");
+            var flamberge = CreateTwoHander();
+            foreach (ItemSO item in new ItemSO[] { torch, shield, flamberge }) _inventory.AddItem(item);
+            _equipment.Equip(shield);
+
+            bar.ToggleTorch();
+            Assert.AreEqual(torch, _equipment.GetEquipped(EquipmentSlot.Offhand));
+            bar.ToggleTorch();
+            Assert.AreEqual(shield, _equipment.GetEquipped(EquipmentSlot.Offhand));
+
+            bar.ToggleTorch();
+            _equipment.Equip(flamberge);
+            bar.ToggleTorch();
+            Assert.IsNull(_equipment.GetEquipped(EquipmentSlot.Offhand));
+            Assert.AreEqual(flamberge, _equipment.GetEquipped(EquipmentSlot.Weapon));
+        }
+
         // ── Slot rules ──────────────────────────────────────────────────────
 
         [Test]

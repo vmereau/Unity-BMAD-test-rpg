@@ -255,6 +255,7 @@ namespace Game.Player
             return p.Jump.WasPressedThisFrame() || p.Attack.WasPressedThisFrame() || p.Dodge.WasPressedThisFrame()
                    || p.Interact.WasPressedThisFrame() || p.Block.WasPressedThisFrame() || p.Crouch.WasPressedThisFrame()
                    || p.DrawWeapon.WasPressedThisFrame() || p.Kick.WasPressedThisFrame() || p.Execute.WasPressedThisFrame()
+                   || p.Torch.WasPressedThisFrame()
                    || p.ActionBar1.WasPressedThisFrame() || p.ActionBar2.WasPressedThisFrame()
                    || p.ActionBar3.WasPressedThisFrame() || p.ActionBar4.WasPressedThisFrame()
                    || p.ActionBar5.WasPressedThisFrame() || p.ActionBar6.WasPressedThisFrame();

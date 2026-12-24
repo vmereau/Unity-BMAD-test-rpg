@@ -34,6 +34,8 @@ Spawns/reparents equipped-item visuals on the player rig. Raises `OnVisualsRefre
   is **hidden** (`SetActive(false)`, parented to the hip so `Sheathed` + `stowPose` can be shown later). `TorchLit` = held and
   not doused; `SetTorchDoused` is called by `PlayerStateManager.SetSwimming` (and the death reset), so douse always follows
   `IsSwimming`. Activate the visual **before** `TorchLight.SetLit`: particles only play on an active hierarchy.
+  **T** (`ActionBarSystem.ToggleTorch`, same gates as the bar) equips the first torch carried or puts it away, and gives back the shield it
+  took the place of, unless a two-hander or a bow was taken up since.
 
 ---
 

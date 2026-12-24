@@ -40,6 +40,7 @@ namespace Game.Inventory
         private readonly ActionBarSlotData?[] _slots = new ActionBarSlotData?[6];
         private InputSystem_Actions _input;
         private System.Action<InputAction.CallbackContext>[] _hotkeyHandlers;
+        private ItemSO _offhandBeforeTorch; // the shield the torch key put away: the next press gives it back (not saved)
 
         private void Awake()
         {
@@ -75,6 +76,7 @@ namespace Game.Inventory
             _input.Player.ActionBar4.performed += _hotkeyHandlers[3];
             _input.Player.ActionBar5.performed += _hotkeyHandlers[4];
             _input.Player.ActionBar6.performed += _hotkeyHandlers[5];
+            _input.Player.Torch.performed += HandleTorchPressed;
             _input.Player.Enable();
         }
 
@@ -87,6 +89,7 @@ namespace Game.Inventory
             _input.Player.ActionBar4.performed -= _hotkeyHandlers[3];
             _input.Player.ActionBar5.performed -= _hotkeyHandlers[4];
             _input.Player.ActionBar6.performed -= _hotkeyHandlers[5];
+            _input.Player.Torch.performed -= HandleTorchPressed;
             _input.Player.Disable();
         }
 
@@ -201,12 +204,59 @@ namespace Game.Inventory
         /// </summary>
         public void TryUseSlot(int slotIndex)
         {
-            // DialogueEndedThisFrame: the number key that closed a dialogue (Farewell / forced line) is also ActionBarN.
-            if (_playerStateManager != null && (_playerStateManager.IsInDialogue || _playerStateManager.DialogueEndedThisFrame
-                                                || _playerStateManager.IsIncapacitated || _playerStateManager.IsExecuting
-                                                || _playerStateManager.IsSeated // seated: the key stands him up (PlayerSeating)
-                                                || _playerStateManager.IsClimbing)) return;
+            if (AreHotkeysBlocked()) return;
             HandleHotkeyPressed(slotIndex);
+        }
+
+        // DialogueEndedThisFrame: the number key that closed a dialogue (Farewell / forced line) is also ActionBarN.
+        private bool AreHotkeysBlocked() =>
+            _playerStateManager != null && (_playerStateManager.IsInDialogue || _playerStateManager.DialogueEndedThisFrame
+                                            || _playerStateManager.IsIncapacitated || _playerStateManager.IsExecuting
+                                            || _playerStateManager.IsSeated // seated: the key stands him up (PlayerSeating)
+                                            || _playerStateManager.IsClimbing);
+
+        private void HandleTorchPressed(InputAction.CallbackContext _) => ToggleTorch();
+
+        /// <summary>
+        /// The torch key: equips the first torch of the inventory, or puts the equipped one away. A shield the torch took the
+        /// place of goes back on the arm with it. Nothing happens without a torch, or when the bar couldn't equip either.
+        /// </summary>
+        public void ToggleTorch()
+        {
+            if (_equipmentSystem == null || _inventorySystem == null || AreHotkeysBlocked()) return;
+            if (_playerStateManager != null && !_playerStateManager.CanChangeEquipment())
+            {
+                GameLog.Info(TAG, "Can't change equipment now — torch key ignored.");
+                return;
+            }
+
+            ItemSO offhand = _equipmentSystem.GetEquipped(EquipmentSlot.Offhand);
+            if (offhand is TorchSO)
+            {
+                _equipmentSystem.Unequip(EquipmentSlot.Offhand);
+                ItemSO before = _offhandBeforeTorch;
+                _offhandBeforeTorch = null;
+                // Not over a two-hander or a bow taken up since: a shield would put it away.
+                if (before != null && IsCarried(before) && !EquipmentRules.TryGetConflictingSlot(before, _equipmentSystem.Equipped, out _))
+                    EquipOrSwap(before);
+                return;
+            }
+
+            for (int i = 0; i < _inventorySystem.Count; i++)
+            {
+                if (_inventorySystem.Items[i].Item is not TorchSO) continue;
+                _offhandBeforeTorch = offhand;
+                _equipmentSystem.Equip(i);
+                return;
+            }
+            GameLog.Info(TAG, "Torch key: no torch in the inventory.");
+        }
+
+        private bool IsCarried(ItemSO item)
+        {
+            for (int i = 0; i < _inventorySystem.Count; i++)
+                if (_inventorySystem.Items[i].Item == item) return true;
+            return false;
         }
 
         private void HandleHotkeyPressed(int slotIndex)
@@ -243,8 +293,7 @@ namespace Game.Inventory
             _onActionBarUsed?.Raise(slotIndex);
         }
 
-        // Equips in place of the current item (or into the empty slot). Already equipped → nothing. While drawn, a weapon /
-        // shield goes through PlayerCombat (sheathe → equip → draw); everything else equips at once.
+        // Equips in place of the current item (or into the empty slot). Already equipped → nothing.
         private bool TryEquipFromBar(int slotIndex, ItemSO item)
         {
             if (_equipmentSystem == null)
@@ -259,15 +308,20 @@ namespace Game.Inventory
                 return false;
             }
 
+            EquipOrSwap(item);
+            return true;
+        }
+
+        // While drawn, a weapon / shield goes through PlayerCombat (sheathe → equip → draw); everything else equips at once.
+        private void EquipOrSwap(ItemSO item)
+        {
             bool drawn = _playerStateManager != null && _playerStateManager.IsInCombat;
             if (drawn && (item is WeaponSO || item is ShieldSO) && _onEquipSwapRequested != null)
             {
                 _onEquipSwapRequested.Raise(item);
-                return true;
+                return;
             }
-
             _equipmentSystem.Equip(item);
-            return true;
         }
     }
 }
