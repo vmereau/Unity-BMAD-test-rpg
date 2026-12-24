@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_ShutTheDoor
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: ShutTheDoor
+  title: Shut the Door
+  giver: Old Hobb
+  description: Hobb asked me to come to his hut one evening after nine. There's something he wouldn't tell me outside.
+  startPart:
+    fact: {fileID: 11400000, guid: 1d5f0db25bc420e4da3fb3219eee087a, type: 2}
+    entry: Hobb has something to tell me, and he won't say it outside. He asked me to come to his hut after nine.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 0a50c326fcc33d447a93ecc7cb09ec96, type: 2}
+    entry: I told Hobb I'd help the Free Workers. Nobody in the camp can know about it.
+  failedParts:
+  - fact: {fileID: 11400000, guid: df86a1f722ae4104f8ed33c61e1c647b, type: 2}
+    entry: Hobb is dead. Whatever he was planning in this camp, he can't lead it now.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: After nine
+    description: Go to Hobb's hut, next to mine, after nine in the evening. He'll be up until two.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 26ef2b68236944043bd1dff968a19ca1, type: 2}
+      entry: Hobb leads the workers who want to take the camp from the Company. Others live in the wild, and they're getting ready.
+  - title: An answer
+    description: Tell Hobb whether I'll help him, in his hut, after nine.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 0a50c326fcc33d447a93ecc7cb09ec96, type: 2}
+      entry: 
+  notes: []

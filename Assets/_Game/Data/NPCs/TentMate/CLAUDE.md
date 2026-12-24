@@ -47,8 +47,8 @@
 
 Hobb signed the same false contract years ago. He knows where everything is, and covers the what and where of camp life. Social information belongs to Tam.
 
-**Hidden side (decided 2026-12-23, not in the game yet):** Hobb leads the rebels' cell in the camp (npc-005). Nothing he says
-may give it away before the reveal. Design: `docs/World/Areas/area-001/free-worker-path.md`.
+**Hidden side:** Hobb leads the rebels' cell in the camp (npc-005). He tells the player in `ShutTheDoor`. Nothing he says
+may give it away before that. Design: `docs/World/Areas/area-001/free-worker-path.md`.
 
 ---
 
@@ -70,4 +70,7 @@ may give it away before the reveal. Design: `docs/World/Areas/area-001/free-work
 | Facts | `Facts/WorldFact_Hobb_BelongingsRummaged` (set by `HobbsBox`'s `ContainerTakeFact`), `WorldFact_Hobb_RummageOpenerPlayed`, `ElapsedFact_Hobb_BelongingsRummaged_2h` (the opener's condition: 2 game hours after the take), `KilledFact_HobbsBox` (the box's save key) |
 | Voice | `Data/Audio/Voices/Voice_OldMale1_Finley`: the barks he can say + every dialogue text (`_voiced` ticked: **tick it on any new text node**, tested). ElevenLabs Finley, recorded 2026-12-15 on a paid plan. Early 60s, low, plain, tired, kind |
 | Suspicion opener | `Dialogues/Suspicion/Start_TentMate_Rummaged` → `Text_TentMate_Rummaged`: the scene `NPCPresence._talkOpeners` entry, pending 2 game hours after an unseen take (cancelled at once when Hobb witnessed the theft). In no memory, so Quest Explorer may list it as unattributed |
+| Thanks for a favour | One talk opener a favour of the free worker path, `Dialogues/<Topic>/Start_TentMate_<Topic>`, played fact `WorldFact_Hobb_<Topic>_Played`: `CrutchesThanks` (`DialogueFact_Wat_Crutches_Given`), `OdoThanks` (`QuestFact_SealedPassage_Completed`), `TamThanks` (`QuestFact_HiddenStash_Completed`), `SweepingsThanks`, `ScytheThanks`, `CrateThanks`, `SnoringThanks`, `SawThanks`, `CrutchesJoryThanks`, `SweepingsJoryThanks`. Only the kind ending of a quest opens one. Ticked Voiced, not recorded yet |
+| Free worker path | `WhatHarlTook`: `Wat`, five `WatReport_*` (one per way it ended), `WatRepaid`. `BetterWorkBetterFood`: `Fort` (`Fort_Jory` when Wat is dead), `FortWhere`, `FortReport`, `FortBetrayed`. `ShutTheDoor`: `RevealNotHere` (by day), `Reveal`, `RevealAgain`, `CompanyKnows`. Gate memories: `Mem_TentMate_Gate*`. Ticked Voiced, not recorded yet |
+| His evenings | Once `DialogueFact_TentMate_FortReport_Heard` is true he sits on `PlayersZone/HobbsStool` 21–02 with his candle lit, his hut stops being forbidden to the player, and he goes to bed at 02 |
 | Champion | `Dialogues/Champion/` (`Mem_TentMate_Champion`): one-shot line about the new champion, unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius`, gone once heard (`DialogueFact_TentMate_Champion`; spec-arena-fights-8-champion-lines). Its text is ticked Voiced like all his lines but not recorded yet (user, 2026-12-19: text only for now), so it plays as a subtitle |

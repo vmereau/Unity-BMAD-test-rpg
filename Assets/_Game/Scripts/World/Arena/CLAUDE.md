@@ -80,7 +80,8 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
   (`EntityMeleeAttacker.PulledTarget`): hits, stagger, knockdown and sounds as usual, 0 health. Any hit that does take health is real: the brain
   drops the spar and reacts as at rest, and the spar lets both go.
 - **The player in the ring** ends the bout and holds the next one until he has been out `restartDelay` seconds; the men stay
-  on their marks, so either can be talked to. A man talking, about to talk or eating after a fight also holds it.
+  on their marks, so either can be talked to: from the walk in until the spar ends, `NPCPresence.BusyTopic` gives his training answer
+  (`ArenaSparSO.firstTraining` / `secondTraining`) in place of his topics. A man talking, about to talk or eating after a fight also holds it.
 - **Given up** (routines resumed): the hours end, a sign-up or a restored match (`TakeOverFighter` stops it **before** gathering the crowd, which
   refuses a held man), a man lost to another fight, a time skip (`onTimeSkipped`, so nobody walks out of a skipped hour),
   marks not reached in `gatherSeconds`. Only men still held (`NpcRoutine.IsHeldBy`) are resumed.

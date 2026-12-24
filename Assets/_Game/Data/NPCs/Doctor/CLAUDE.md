@@ -65,6 +65,7 @@ The Company sent him north a short while ago, to a post that had stood empty sin
 |-------|------|
 | Scene | StartingTown `NPCs/Company/Doctor`; hours in `Scripts/AI/NPC/CLAUDE.md` → Camp cast. An owner of `RA_SickHouseTreatment` |
 | Topics | `Dialogues/Welcome` (one-shot, `DialogueFact_Doctor_Welcomed`), `SickHouse`, `Work`; unvoiced |
+| BetterWorkBetterFood | `Dialogues/Fort/`: he writes down the men who won't work again, and was told they would get lighter duties. `FortAfter/`: once the player has read the list |
 | Head, voice | `DoctorTalking`, tone Fair; `Voice_Male3_Philip`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Doctor` (The camp) |
 | Made by | `Tools/NPCs/2. Create Camp Cast Assets`, `3. Settle Camp Cast`. Wears `Armor_CompanyWorkClothes`, like the workers |

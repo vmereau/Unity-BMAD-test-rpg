@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Carpenter_Fort
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I make them for the whole camp. When a man dies, the staff house sends me a slip with his number on it. I've had slips from the quarry, the farm, the docks and the wood camp. I've never had one from the fort.
+  nextNode: {fileID: 11400000, guid: 6a0f7ee6f7156ab4d94a09cd856e9e8b, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: 9be30ae6dc8e40a40992842c1759e69d

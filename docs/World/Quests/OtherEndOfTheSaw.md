@@ -1,7 +1,7 @@
 # Quest Spec — OtherEndOfTheSaw
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day)
 > Spec path: `docs/World/Quests/OtherEndOfTheSaw.md`
 > Design with `/quests:design`, build with `/quests:implement OtherEndOfTheSaw`, check with `/quests:audit OtherEndOfTheSaw`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
@@ -106,7 +106,7 @@ reads:   none. The favour is offered from the start of the game.
 read_by:
   - the favour count (four of eight): counts on DialogueFact_Piers_Saw_Thanked
   - Hobb's talk opener (below)
-  - the fort investigation ("Better work, better food"): Emmet's fear is what Lambert's part of it explains
+  - the fort investigation ("Lighter work"): Emmet's fear is what Lambert's part of it explains
 ```
 
 ---
@@ -258,3 +258,15 @@ Checked for dead ends:
 
 - **The planks:** a new stack by the drying shed, shown once `WorldFact_Saw_PlanksCut` is true, whatever the ending. Nothing shows an
   object on a fact today (`FactRemovedObject` only hides one), so it needs a small option for the opposite.
+
+---
+
+## Implementation Checklist
+
+- [x] `Data/Quests/OtherEndOfTheSaw/Quest_OtherEndOfTheSaw`, facts in `Data/Facts/`, rewards `PlayerReward_OtherEndOfTheSaw_Thanked / _Paid`
+- [x] Piers (npc-036, the former `CampWorker_Timber5`): `Saw`, `SawReady`, `SawLater`, `SawThanks`, `SawPaid`; Emmet (npc-037, the former `CampWorker_Timber4`): `Hand`, `SawAfter`, `SawAfterPaid`; Hobb's talk opener `SawThanks`
+- [x] `WorkShift` (`Scripts/World/`): fade, the saw's sound, hours passed with `SleepSystem.PassTime` (no healing), planks shown on the stack; refused with an enemy near
+- [x] Emmet sits on `Camp/TimberYard/Seat_Shelter_Log` in his work hours
+- [x] `SFX_Saw_Shift` is a synthesized stand-in
+- [x] Played: the offer, Emmet, the shift, the thanks. Not played: the six-coins ending, "Not at this hour", the failures, an enemy near
+- [ ] Lines recorded

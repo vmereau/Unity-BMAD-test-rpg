@@ -94,8 +94,11 @@ namespace Game.Editor.World
         internal const string SERGEANT_SPOT = "Spot_Garrison_Sergeant";
         internal const string YARD_AREA = "RA_Garrison";
         internal const string STORES_AREA = "RA_GarrisonStores";
+        internal const string LEDGER_AREA = "RA_GarrisonLedgerRoom";
+        private static readonly string[] Areas = { YARD_AREA, STORES_AREA, LEDGER_AREA };
         private const string COMPANY = "Assets/_Game/Data/Factions/Faction_Company.asset";
         private const string MEMBER = "Assets/_Game/Data/Facts/Factions/FactionMemberFact_Company.asset";
+        private const string BOOK_ERRAND = "Assets/_Game/Data/Facts/DialogueFact_Warden_BookErrand_Given.asset";   // Voss sent his runner to count the names
 
         /// <summary>The six beds, west to east, and how far from its middle each owner stands to get in: past the chest at its foot.</summary>
         private static readonly (string path, string anchor, float approach)[] Beds =
@@ -280,15 +283,15 @@ namespace Game.Editor.World
                     problem = $"restricted box '{box.Name}': no piece '{box.Piece}'";
                     return false;
                 }
-                if ((box.Area != YARD_AREA && box.Area != STORES_AREA) || !names.Add(box.Name))
+                if (System.Array.IndexOf(Areas, box.Area) < 0 || !names.Add(box.Name))
                 {
-                    problem = $"restricted box '{box.Name}' must have a name of its own and the area {YARD_AREA} or {STORES_AREA}";
+                    problem = $"restricted box '{box.Name}' must have a name of its own and one of the areas {string.Join(", ", Areas)}";
                     return false;
                 }
                 areas.Add(box.Area);
                 read.Add(box);
             }
-            foreach (string area in new[] { YARD_AREA, STORES_AREA })
+            foreach (string area in Areas)
                 if (!areas.Contains(area))
                 {
                     problem = $"no 'restricted' box for {area}";
@@ -625,8 +628,8 @@ namespace Game.Editor.World
         /// Settles the hand-owned objects in the garrison <b>as it stands in the scene</b>, so after moving a building by
         /// hand, run it again: the six beds (on the floor, each owner getting in at its foot), two chests and the things on
         /// the table follow <c>Barracks</c>; the bench and three guards' spots follow <c>Well</c>, two <c>Pell_0</c>; the watchman's and the sergeant's spots follow <c>Tower</c>. The barrel and the crate that stood in the front log wall move
-        /// once. The two restricted areas (the yard and its rooms, the Company's until the player is one of them; the
-        /// armoury and the ledger room, always) are hand-owned: built only when missing, and only <see cref="ResetAreas"/>
+        /// once. The three restricted areas (the yard and its rooms, the Company's until the player is one of them; the
+        /// armoury, always; the ledger room, until Voss sends the player there) are hand-owned: built only when missing, and only <see cref="ResetAreas"/>
         /// rebuilds them. Everything is checked before anything changes; it never saves and never bakes.
         /// </summary>
         internal static bool Place()
@@ -691,12 +694,12 @@ namespace Game.Editor.World
             int built = BuildAreas(found[AREAS], pieces, facts, company, member, false);
             EditorSceneManager.MarkSceneDirty(pieces.gameObject.scene);
             GameLog.Info(TAG, $"Garrison settled: {Beds.Length} beds, chests, the table's things, the bench and seven spots; {furnished}; {cleared} props moved out of the front wall; {built} restricted areas built, " +
-                              $"{2 - built} left as they are (hand-owned; Tools/World/Reset Garrison Restricted Areas rebuilds them). Rebake and save.");
+                              $"{Areas.Length - built} left as they are (hand-owned; Tools/World/Reset Garrison Restricted Areas rebuilds them). Rebake and save.");
             return true;
         }
 
         /// <summary>
-        /// Rebuilds the two restricted areas and touches nothing else. The rooms' boxes follow their pieces as they stand; the
+        /// Rebuilds the three restricted areas and touches nothing else. The rooms' boxes follow their pieces as they stand; the
         /// open yard's (no piece in the parts file) stand at fixed points of the world. Never saves.
         /// </summary>
         internal static bool ResetAreas()
@@ -714,7 +717,7 @@ namespace Game.Editor.World
             }
             BuildAreas(areas.transform, pieces, facts, company, member, true);
             EditorSceneManager.MarkSceneDirty(pieces.gameObject.scene);
-            GameLog.Info(TAG, "The garrison's two restricted areas rebuilt: the rooms with their buildings, the open yard and the gates at fixed points (move those boxes by hand if a gate or a log wall moved). Save the scene.");
+            GameLog.Info(TAG, "The garrison's three restricted areas rebuilt: the rooms with their buildings, the open yard and the gates at fixed points (move those boxes by hand if a gate or a log wall moved). Save the scene.");
             return true;
         }
 
@@ -724,6 +727,7 @@ namespace Game.Editor.World
             member = AssetDatabase.LoadAssetAtPath<ScriptableObject>(MEMBER);
             if (company == null) missing.Add(COMPANY);
             if (member == null) missing.Add(MEMBER);
+            if (AssetDatabase.LoadAssetAtPath<ScriptableObject>(BOOK_ERRAND) == null) missing.Add(BOOK_ERRAND);
         }
 
         /// <summary>The garrison's pieces as they stand in the scene, or null with what is wrong added to <paramref name="missing"/>.</summary>
@@ -783,7 +787,8 @@ namespace Game.Editor.World
         }
 
         private static int BuildAreas(Transform areas, Transform pieces, Facts facts, ScriptableObject company, ScriptableObject member, bool reset) =>
-            BuildArea(areas, YARD_AREA, pieces, facts, company, member, reset) + BuildArea(areas, STORES_AREA, pieces, facts, company, null, reset);
+            BuildArea(areas, YARD_AREA, pieces, facts, company, member, reset) + BuildArea(areas, STORES_AREA, pieces, facts, company, null, reset) +
+            BuildArea(areas, LEDGER_AREA, pieces, facts, company, AssetDatabase.LoadAssetAtPath<ScriptableObject>(BOOK_ERRAND), reset);
 
         /// <summary>
         /// A restricted area of trigger boxes, the Company's at all hours, legal while <paramref name="legalWhile"/> holds

@@ -1,4 +1,5 @@
 using Game.Core;
+using Game.Dialogue;
 using Game.NPC;
 using UnityEngine;
 
@@ -13,6 +14,10 @@ namespace Game.World
     {
         public NPCEntity firstFighter;
         public NPCEntity secondFighter;
+
+        [Tooltip("What each man answers when he is talked to while they spar, in place of his topics. Empty = his usual topics.")]
+        public StartDialogueNode firstTraining;
+        public StartDialogueNode secondTraining;
 
         [Tooltip("Shortest and longest bout (s).")]
         public Vector2 boutSeconds = new Vector2(20f, 30f);
@@ -30,6 +35,7 @@ namespace Game.World
         public GameEventSO_Float onTimeSkipped;
 
         public NPCEntity Fighter(int index) => index == 0 ? firstFighter : secondFighter;
+        public StartDialogueNode Training(int index) => index == 0 ? firstTraining : secondTraining;
 
         /// <summary>Why this spar can't run, or null when it is complete.</summary>
         public string Problem()

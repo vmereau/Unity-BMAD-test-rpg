@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_MovingList_Wat_Names
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: 'Twenty-three men went up, and six of them were quarry cutters who left on the same day. Nobody is written down as coming back. The last line has no date yet: Wat, quarry. A pen lies next to the book.'
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 4b5a2152b3c94004b9e4e0da72258336
+  choices:
+  - text: Cross the last name out.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 5a2f0918ed63f4240930dc95b091fb20, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 56d8da5e4e048ac438cdb99ab6d2647a, type: 2}
+    - {fileID: 11400000, guid: cf50be0ea9b92164fb847410428ab4fe, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Leave it as it is.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: cdbf5a3365b96df4c897a01c16cebcc8, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 56d8da5e4e048ac438cdb99ab6d2647a, type: 2}
+    - {fileID: 11400000, guid: cf50be0ea9b92164fb847410428ab4fe, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Put the book down for now.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: cf50be0ea9b92164fb847410428ab4fe, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

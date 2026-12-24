@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_TentMate_FortReport_Crossed
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: You walked into their ledger room and took a man off that list. I've watched men climb onto that cart, and I never dared to do a thing about it. Thank you.
+  nextNode: {fileID: 11400000, guid: 3f81fa2f711f54e459f6971cb6047538, type: 2}
+  _voiced: 1
+  _delivery: 0
+  _mood: 6
+  _id: 0453cd28cf82a4f4fabbd94432268189

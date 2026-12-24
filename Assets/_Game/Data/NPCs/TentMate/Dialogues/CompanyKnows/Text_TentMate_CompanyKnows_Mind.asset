@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_TentMate_CompanyKnows_Mind
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Thank you for saying it to my face. I can't stop you either way. When you do make up your mind, tell me before you tell him.
+  nextNode: {fileID: 0}
+  _voiced: 1
+  _delivery: 0
+  _mood: 0
+  _id: 16b70922bc25e8a4baa47687bb0b75d6

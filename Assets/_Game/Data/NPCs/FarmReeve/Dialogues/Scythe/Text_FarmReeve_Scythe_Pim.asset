@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_FarmReeve_Scythe_Pim
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I never told Pim to go. I said I'd be grateful, and that's all I said. But he left a Company scythe in the grass and kept quiet about it. That's ten coins on his debt, and five for you.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: 4e7ba788290314b469524a0679e7356a

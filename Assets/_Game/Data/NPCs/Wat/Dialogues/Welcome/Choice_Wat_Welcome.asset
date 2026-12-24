@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Wat_Welcome
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Good day. Forgive me for not getting up, my back won't let me. I'm Wat. I cut stone at the quarry, until this season.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: c68c4323997f77c4187a88e4a3145bbf
+  choices:
+  - text: What happened to your back?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 141e84deac093264989d5a6ecbd157bf, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Do you need anything?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 95638989383f67e4bacc3fe6e8043e09, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Good day, Wat.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

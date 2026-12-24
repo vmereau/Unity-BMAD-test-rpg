@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_RacketGuard_Fishing_Trout
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: A trout as long as my arm, last week. Nobody saw it, so nobody believes me. The sergeant asked if it was wearing boots.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 6
+  _id: 40349fab70dd1a04fbc9fc457b28522b

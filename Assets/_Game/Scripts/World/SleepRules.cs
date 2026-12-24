@@ -8,6 +8,7 @@ namespace Game.World
     {
         public const string MSG_HOSTILES_NEARBY = "You can't sleep with enemies nearby";
         public const string MSG_DEAD = "You can't sleep now";
+        public const string MSG_WORK_HOSTILES_NEARBY = "You can't work with enemies nearby";
 
         /// <summary>
         /// Absolute world time the player wakes at: the next <paramref name="targetHour"/>:00. A target equal to the

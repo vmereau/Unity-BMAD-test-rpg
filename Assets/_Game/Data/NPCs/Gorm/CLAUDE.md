@@ -61,6 +61,7 @@ every purse goes into the passage money for his younger brother. He fights the w
 | Asset | Path |
 |-------|------|
 | Scene | StartingTown `NPCs/Workers/Gorm`; Stand spots under `NpcRoutineSpots` (`Scripts/AI/NPC/CLAUDE.md` → routine cast) |
+| Training | `Dialogues/Training/`: his only answer while he spars (`ArenaSpar_Area1`, opened by `NPCPresence.BusyTopic`; no memory exposes it) |
 | Arena | Rung 2: `Data/Arena/ArenaFight_Gorm`, quest `ArenaGorm` (spec-arena-fights-6-full-ladder) |
 | Champion | `Dialogues/Champion/` (`Mem_Gorm_Champion`): one-shot line about the new champion (grudging respect), unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius`, gone once heard (`DialogueFact_Gorm_Champion`; spec-arena-fights-8-champion-lines, user 2026-12-19) |
 | Head | `HeadAppearance_GormTalking`, his own (long heavy jaw, cropped sandy hair, clipped sandy beard, light blue eyes; portraits in `Tools/Blender/configs/heads/refs/`); skin Weathered |

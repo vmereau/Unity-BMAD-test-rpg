@@ -15,7 +15,7 @@
 | Field | Value |
 |-------|-------|
 | **Name** | Company Guard (nameless, like the arrival escort) |
-| **Profession** | Rank-and-file guards: farm watch, quarry road, the fort's side entrance, the north post (night), the worker camp's night patrol, the archway under the fort keep (two shifts), the garrison's gate and tower, the fort road, the Company yard |
+| **Profession** | Rank-and-file guards: farm watch, quarry road, the fort's side entrance, the north post (night), the fields' night patrol, the archway under the fort keep (two shifts), the garrison's gate and tower, the fort road, the Company yard |
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | Their post by day (or by night), the garrison quarter off duty, a bunk in the garrison barracks |
 | **Age** | Twenties to forties |
@@ -34,7 +34,7 @@ their own yet; they speak only through the shared reaction barks (theft, trespas
 | `NPC_CompanyGuard_QuarryRoad` | Stands at the quarry yard 06–18 | `GuardBTalking` | Fair | Sawyer | sword + shield | 34; health potion, salt pork |
 | `NPC_CompanyGuard_SideEntrance` | Stands at the fort side entrance's sentry corner 06–18 | `WarehouseGuardTalking` | Deep | Wyatt | sword | 22; health potion, bread, bone dice |
 | `NPC_CompanyGuard_NorthPost` | Stands at the north guard post 20–06 (torch) | `GuardATalking` | Olive | Philip | sword + shield | 41; health potion, beer, salt pork |
-| `NPC_CompanyGuard_NightPatrol` | Patrols the worker camp 20–06 (torch) | `GuardBTalking` | Fair | Wyatt | sword | 30; health potion, bread, clay pipe |
+| `NPC_CompanyGuard_NightPatrol` | Should patrol the fields 20–06 (torch) | `GuardBTalking` | Fair | Wyatt | sword | 30; health potion, bread, clay pipe |
 | `NPC_CompanyGuard_UnderkeepDay` | Stands at the archway under the keep 06–18 | `GuardRightTalking` | Olive | Sawyer | sword + shield | 26; health potion, salt pork |
 | `NPC_CompanyGuard_UnderkeepNight` | Same post 18–06 (torch) | `WarehouseGuardTalking` | Deep | Philip | sword + shield | 37; health potion, beer, salt pork |
 | `NPC_CompanyGuard_Sergeant` | Garrison gate and yard 06–18 | `GuardCTalking` | Fair | Wyatt | sword + shield | 39; health potion, bread, clay pipe |
@@ -42,6 +42,8 @@ their own yet; they speak only through the shared reaction barks (theft, trespas
 | `NPC_CompanyGuard_Watchman` | Gate tower's deck 20–06 (torch) | `GuardDTalking` | Olive | Philip | sword | 27; health potion, beer, bread |
 | `NPC_CompanyGuard_CompanyYard` | Patrols the Company yard 20–06 (torch) | `GuardLeftTalking` (borrowed) | Fair | Wyatt | sword | 24; health potion, salt pork, bone dice |
 
+- `NightPatrol` is **Wilf** (`Data/NPCs/NightGuard/`): he strolls through the worker camp 20–21 and then sleeps in the East Court bunkhouse, until `SnoringGuard` puts him back on
+  his round in the fields. The two archway guards have their own folders too, `Data/NPCs/UnderkeepDay/` and `UnderkeepNight/` (topic `Men`).
 - The last four come from the camp cast table (`Data/NPCs/CLAUDE.md` → Camp cast). The two borrowed faces belong to
   the dock guard and the arrival gate's left man, whose posts are far from theirs. "Sergeant" is a post, not a name: he is shown as Company Guard.
 - Scene: StartingTown `NPCs/Company/CompanyGuard_<Post>`; routines in `Scripts/AI/NPC/CLAUDE.md` → routine cast.

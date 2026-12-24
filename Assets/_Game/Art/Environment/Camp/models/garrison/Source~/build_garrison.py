@@ -105,8 +105,8 @@ PELLS = ((-34.16, -36.1, 130.6), (-35.1, -38.62, 23.5), (-33.46, -40.33, 49.6), 
 BUTTS = ((-43.78, -34.43, 90.0), (-43.69, -32.49, 90.0), (-43.69, -30.89, 90.0))
 
 # The restricted ground: area, name, piece whose frame it is in ("" = the world: x, z, yaw), then x, x, y, y, z, z.
-# Boxes of one area may overlap at a turned wall; the two areas never do.
-YARD, STORES = "RA_Garrison", "RA_GarrisonStores"
+# Boxes of one area may overlap at a turned wall; the areas never do.
+YARD, STORES, LEDGERS = "RA_Garrison", "RA_GarrisonStores", "RA_GarrisonLedgerRoom"
 RESTRICTED = (
     (YARD, "Yard", "", (0.0, 0.0, 0.0), (-33.0, -14.1, 0.0, 3.0, -36.8, -28.95)),
     (YARD, "Gate", "", (0.0, 0.0, 0.0), (-14.1, -12.6, -0.2, 3.0, -36.5, -33.35)),
@@ -127,7 +127,7 @@ RESTRICTED = (
     (YARD, "TowerDeck", "Tower", None, (-1.85, 1.85, 5.3, 7.5, -1.85, 1.85)),
     (YARD, "TowerLadder", "Tower", None, (-2.75, -1.86, 2.85, 7.5, 0.2, 1.4)),   # from the yard's box up to the deck's
     (STORES, "Armoury", "Barracks", None, (3.8, 7.05, -0.3, 3.0, -2.3, 2.58)),
-    (STORES, "LedgerRoom", "StaffHouse", None, (2.3, 5.75, -0.3, 2.9, -2.5, 2.5)),
+    (LEDGERS, "LedgerRoom", "StaffHouse", None, (2.3, 5.75, -0.3, 2.9, -2.5, 2.5)),
 )
 
 NOT_WALKABLE = ("Roof", "Props", "Furniture")

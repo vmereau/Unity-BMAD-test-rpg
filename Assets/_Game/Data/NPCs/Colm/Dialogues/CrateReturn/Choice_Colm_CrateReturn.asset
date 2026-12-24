@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Colm_CrateReturn
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: You're back! Did you get to it?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 853958d4d6294184c85db4d9e2d2fe67
+  choices:
+  - text: Here it is.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 97e86f0e70e3dfa45a3f572f75fb9bcf, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 4a4c2ebe2bb972b4491317326678a1e9, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 1e91517d6a42d7d4e996121528e97bfe, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 11400000, guid: 676598a2310cdab4fa62fb1bdce94a62, type: 2}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: It's gone. The river took it.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 7aa0c8f6337a92e46887b5450d0296c7, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: a4f9e5f7e8d3b744da78a2e3552557c9, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 1e91517d6a42d7d4e996121528e97bfe, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 11400000, guid: 676598a2310cdab4fa62fb1bdce94a62, type: 2}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 1
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Not yet.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

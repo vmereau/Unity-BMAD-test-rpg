@@ -1335,8 +1335,8 @@ class ShortMeasure(Garrison):
             ("Meal_Mug", 0.3, T, -0.14, 100.0), ("Meal_Mug", -0.45, T, -0.1, 210.0), ("Meal_Jug", 0.0, T, 0.1, 80.0), ("Candle_Dish", -0.75, T, 0.12, 20.0)))
         put("Table_Door", -12.4, -21.58, low, (("Table_Round", 0.0, 0.0, 0.0, 50.0), stool(8.0), stool(-78.0), stool(215.0, 0.66),
             ("Meal_Mug", 0.05, R, 0.25, 10.0), ("Meal_Mug", -0.24, R, 0.05, 300.0), ("Meal_Bowl", -0.1, R, -0.22, 0.0), ("SM_Bottle_01a", 0.15, R, -0.05, 0.0)))
-        put("Settle", -18.74, -21.47, low, (("Seat_Settle", 0.0, 0.0, 0.0, 90.0),))
-        put("HearthStools", -16.55, -20.95, low, (("Seat_KitStool", -0.85, 0.0, 0.02, 150.0), ("Seat_KitStool", 0.75, 0.0, -0.04, 205.0)))
+        put("Settle", -18.74, -21.47, low, (("Seat_Settle", 0.42, 0.0, 0.0, 90.0),))    # between the gallery's post and the hearth
+        put("HearthStools", -16.55, -20.95, low, (("Seat_KitStool", -0.45, 0.0, 0.02, 150.0), ("Seat_KitStool", 0.75, 0.0, -0.04, 205.0)))
         put("GalleryTable", -12.28, -21.85, up, (("Table_Round", 0.0, 0.0, 0.0, 0.0), ("Seat_Chair", -0.72, 0.0, 0.08, 95.0), stool(6.0), ("Candle_Dish", 0.1, R, -0.1, 0.0), ("Meal_Mug", -0.2, R, 0.1, 0.0)))
         # the guards' corner
         put("Table_Guards", -13.35, -26.35, low, (("Table_Trestle_B", 0.0, 0.0, 0.0, 90.0), ("Seat_TableBench", -0.68, 0.0, 0.0, 90.0), ("Seat_TableBench", 0.68, 0.0, 0.0, 270.0),

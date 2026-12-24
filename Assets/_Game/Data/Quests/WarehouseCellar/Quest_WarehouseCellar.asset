@@ -13,23 +13,29 @@ MonoBehaviour:
   m_Name: Quest_WarehouseCellar
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: WarehouseCellar
-  title: A Look in the Cellar
+  title: Down at the Docks
   giver: Warden Voss
-  description: The Company's cargo leaves from the warehouse, and Warden Voss wants to know what's under it. Get into the warehouse cellar and look around. Osgar Pruitt keeps the key, if he trusts you enough to lend it.
+  description: The Company's goods are going missing. Warden Voss wants me to start at the docks, where the barges load, and talk to Osgar Pruitt, who runs the warehouse.
   startPart:
     fact: {fileID: 11400000, guid: ce4b4f6eda1dcc148b9fecd9d4a321b9, type: 2}
-    entry: Voss wants me to look in the warehouse cellar. Osgar Pruitt keeps the key, if he trusts me with it.
+    entry: Goods are going missing, and most of them pass through the docks. Voss sent me to talk to Osgar Pruitt at the warehouse.
   completedParts:
   - fact: {fileID: 11400000, guid: 38d633ea0d0479741b9f6d61bdf2e5f8, type: 2}
     entry: In the cellar's side room there's a door with a gang lock on it. Whatever leaves the Company's cellar doesn't all belong to the Company.
   failedParts:
   - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
-    entry: Voss is dead. Nobody's waiting to hear what's under the warehouse.
+    entry: Voss is dead. Nobody's waiting to hear where the goods go.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
+  - title: Osgar's books
+    description: Talk to Osgar Pruitt about the missing goods. He's at the tally desk in the warehouse.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: dbe90e58c97780f49b140e2a8476709a, type: 2}
+      entry: Osgar says his books are right. The goods wait in the warehouse cellar before they go out on the barges, and he keeps it locked.
   - title: Into the cellar
-    description: Osgar has the key. Without it, there are other ways through a lock.
+    description: Look around the warehouse cellar. Osgar lends the key to people he trusts. Without it, there are other ways through a lock.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 9e841b8555f9ae842ac709e670bb5f9c, type: 2}

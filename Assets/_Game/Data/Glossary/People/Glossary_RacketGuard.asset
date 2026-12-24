@@ -22,6 +22,7 @@ MonoBehaviour:
   _note: A Company guard who sells protection to new arrivals and takes a toll at the camp's exits. Ten coin a gate, and a beating if you argue.
   _laterNote: I put him on the ground. He doesn't ask me for coin anymore.
   _laterNoteFact: {fileID: 11400000, guid: 50712673cc5c88d46b2745120b6bb541, type: 2}
-  _appearsIn: []
+  _appearsIn:
+  - {fileID: 11400000, guid: f296c52f43a93a64a99da5a2c227d5a7, type: 2}
   _isTrainer: 0
   _isTrader: 0

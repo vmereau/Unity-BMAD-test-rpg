@@ -74,4 +74,5 @@ memory per ending). A player who took the ring before accepting gets an extra So
 |-------|------|
 | NPCEntity | `Assets/_Game/Data/NPCs/QuarryWorker/NPC_QuarryWorker.asset` (copied from Tam's: Neutral faction, base head until `/characters:portrait-face`) |
 | Dialogues | `Assets/_Game/Data/NPCs/QuarryWorker/Dialogues/` (Greeting, SouthFace, Waiting, Report, After) |
+| BetterWorkBetterFood | `Dialogues/Fort/` and `Fort_Lied/` (after a lie about the ring): he asked for the quarry's cutters at the fort's gate. One of the three witnesses |
 | Scene instance | StartingTown `WorkSiteManagers/QuarryWorker` (`NPC_base Variant`, `NpcRoutine`: `QuarryWorker_Spot` 06–21, `Spot_QuarryWorker_Night` 21–06); `_killedFact` = `KilledFact_QuarryWorker` |

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_Ansel_SnoringPaid
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: 5231999c5c08b2545af23bfdc9905b1a, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 2ebe2b3558be010468f3dbcaeb4c3835, type: 2}
+  - {fileID: 11400000, guid: dda375c1eeb229c4db79205a6720cdb3, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: 6c662e288fb33d247b1c3752b83930ff, type: 2}

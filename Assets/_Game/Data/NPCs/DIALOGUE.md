@@ -18,6 +18,14 @@ All dialogue assets live inside the NPC's dedicated folder:
   Choice_<NPC>_<Topic>.asset    ← branching node (optional)
 ```
 
+**Writing topics from MCP:** `Game.Editor.NPCs.DialogueWriter` (`Topic`, `Say`, `Ask` + `Answers`, `Start`, `Memory`, `Opener`,
+`Save`) makes the nodes, memories and talk openers with the right names, ids and moods, and refuses a line over 300 characters
+or with a dash. Rewards: `QuestEditActions.WriteReward`. Its folder is a name under `Data/NPCs/`, or a whole `Assets/…` path (the pages of a
+`ReadableObject`, `Data/Readables/`).
+**Playing a talk from MCP (Play mode):** `Game.Editor.NPCs.DialogueWalk.Talk("<scene object>", "topic", "answer", …)` runs the real dialogue and
+returns every line and answer, with gold, XP and quest items before and after. Close a book that was left open first.
+**An NPC gives a thing he carries:** `DialogueHandover` on him (fact → item), not a reward, so it is the same item a pickpocket could take.
+
 **Rule:** If a dedicated `Dialogues/` folder does not exist under the NPC folder, create it.
 **Rule:** If a dialogue topic folder does not exist, create it before placing node assets.
 
@@ -154,6 +162,7 @@ choices. Each `ChoiceOption` routes to its own sub-chain.
 | `giveToNpc` | `bool` | The `requiredItem` moves into the NPC's `InventorySystem` (lootable back) instead of being consumed. Use it for things the NPC keeps (Bren's `Report` ring rows); leave it off for hand-ins that should vanish (the Warden's notices). |
 | `requiredCategory` | `GiveItemCategory` | Kind of item handed over: `ReadyFood` (Apple / Bread, `PotionItemSO._readyToEat`) or `Meal` (cooked meals). Picking it opens the **Give window** (`GiveItemUI`): the player's matching items, one picked in the detail panel, Give / Cancel. The item **moves into the NPC's `InventorySystem`** (lootable back), unlike `requiredItem`. The row shows " (Food)" / " (Meal)", red + disabled while nothing matches; Cancel / Escape returns to the choices with nothing applied. Quest items never match. Ignored when `requiredItem` is set. Example: Tam's `Feed/` topic. |
 | `hideWhenMissing` | `bool` | Hide the row (instead of red + disabled) while the player holds no `requiredItem` / no item of `requiredCategory` — for bonus answers like Tam's meal choice. Keep at least one always-visible way out (e.g. "Not yet."): Escape doesn't work on a choice node. |
+| `hideGoodsLabel` | `bool` | Leave "(Give …)" off the row though the item is taken: for a lie about it (Colm's "It's gone. The river took it.") |
 | `signal` | `DialogueSignalSO` | Raised on `OnDialogueSignal` after the gold is paid — how gameplay systems react to an answer (e.g. `TollGate`; `DialogueBrawl` on the NPC makes him fight the player, `Scripts/AI/NPC/CLAUDE.md` → Dialogue brawls). Never use a `DialogueFact` for that: they are permanent. Menu `Game/Dialogue/Signal`, name `Signal_<Topic>_<Answer>`, stored in the topic folder. |
 
 `ChoiceDialogueNode.IsEndNode()` always returns `false` — the chain continues via each

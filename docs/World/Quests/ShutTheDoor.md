@@ -1,7 +1,7 @@
 # Quest Spec — ShutTheDoor
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day)
 > Spec path: `docs/World/Quests/ShutTheDoor.md`
 > Design with `/quests:design`, build with `/quests:implement ShutTheDoor`, check with `/quests:audit ShutTheDoor`.
 > Path: the reveal, stage 2 of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`). It follows `BetterWorkBetterFood`.
@@ -274,3 +274,15 @@ Checked for dead ends:
   and what can be told or hidden, belongs to the Company path's design.
 - **The next quest** (stage 3, `ThreeNotches`) starts from "I'll have work for you soon". Until it's built, that line promises nothing
   precise, so stages 1 and 2 can be played on their own.
+
+---
+
+## Implementation Checklist
+
+- [x] `Data/Quests/ShutTheDoor/Quest_ShutTheDoor`, facts in `Data/Facts/`, reward `PlayerReward_ShutTheDoor_Completed`
+- [x] `Data/Factions/Faction_Rebels` (The Free Workers, one rank), in the `FactionCatalog`; shown once `DialogueFact_TentMate_Reveal_Heard`. It excludes the Company only on `DialogueFact_SideChosen`, which nothing sets yet (the camp in the wild will)
+- [x] Hobb `RevealNotHere`, `Reveal`, `RevealAgain`, `CompanyKnows` and seven gates. `Reveal_Heard` is set by his answers, so a player who leaves before asking anything hears the talk again
+- [x] Hobb's evening: he sits on the stool in his hut 21-02 once invited (`PlayersZone/HobbsStool`), his candle burns meanwhile (`Quests/ShutTheDoor`), and his hut is no longer forbidden to the player
+- [x] Agreeing sets the standing with the Free Workers to Friendly. Glossary: a later note on Hobb
+- [x] Played: the day line, the evening with every question, "Not yet." then yes, in and out of the Company, bed at two. Not played: "I work for Brann.", Hobb dead
+- [ ] Lines recorded

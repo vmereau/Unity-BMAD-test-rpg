@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Wat_Return
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: That's it. That's my W on it. I didn't think I'd see that again. Is it... is it all there?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 6
+  _id: cf53fd4e57444ca47b26700a36ad9328
+  choices:
+  - text: It's all there.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 96f4f99d249a2014db03cb801c370c96, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 83efd0ab5f2fdb845a6a629065b157b6, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 881e41d69fdea104da8201b9517fbe06, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 11400000, guid: 543b2120a9e826b409acd9874ffba642, type: 2}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Some of it was gone.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 0f5286518daa4a74e85ef69ada77a703, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: bd4aabca34ba44e4fa66002428b78d5c, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 881e41d69fdea104da8201b9517fbe06, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 11400000, guid: 543b2120a9e826b409acd9874ffba642, type: 2}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Give me a moment.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

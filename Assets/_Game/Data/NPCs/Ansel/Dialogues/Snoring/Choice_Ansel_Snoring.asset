@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Ansel_Snoring
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: If I throw him out myself, I'm the one they'll punish. So I lie there and listen to him.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: d1c0955cd987d484eb007ad4a420ff71
+  choices:
+  - text: If you want, I can see what I can do.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 00b8d46d6cb48d546be8cf50b082d1c2, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 5ce8da6944d54db4fa804fe387e75770, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Did you tell his sergeant?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: c4c7a2ef9a50fb84f9116ab7096a125f, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I hope you get some sleep.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []

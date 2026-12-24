@@ -22,6 +22,7 @@ MonoBehaviour:
   _note: He runs the sick house by the timber yard. Before him it was the carpenter who set the bones.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
-  _appearsIn: []
+  _appearsIn:
+  - {fileID: 11400000, guid: 8f37bf18eabe8d641a9cdf3b6dd0e924, type: 2}
   _isTrainer: 0
   _isTrader: 0

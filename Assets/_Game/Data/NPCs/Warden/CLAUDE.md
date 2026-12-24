@@ -94,3 +94,7 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
   Company?" → the half-written line), `Mem_Warden_AudienceClosed`: unlocked by `QuestFact_CompanyAudience_Failed` (a gate quest
   failed, or the chain closed), invalidated by its own `DialogueFact_Warden_AudienceClosed` and `DialogueFact_StashOwner_Ledger_Joined`
   (Voss doesn't know of the ledger). The only word the player gets: `CompanyAudience` is never started, so not in the log.
+
+- BetterWorkBetterFood (`docs/World/Quests/BetterWorkBetterFood.md`): `Dialogues/BookErrand/` sends a Company man to the ledger room
+  (`DialogueFact_Warden_BookErrand_Given` makes the room legal), `BookErrandReport/` pays 10 gold. `FortQuestions/`: naming Hobb pays 30 gold
+  and fails the quest.

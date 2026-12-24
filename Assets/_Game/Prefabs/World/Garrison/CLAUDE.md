@@ -67,9 +67,10 @@
 | `Tower` | `Spot_Garrison_Watchman` (deck), `Spot_Garrison_Sergeant` (room): the camp cast's Watchman (20–06) and Sergeant |
 
 `RestrictedAreas/RA_Garrison` (yard, barracks, staff house, tower; the Company's at all hours, legal while
-`FactionMemberFact_Company` holds) and `RA_GarrisonStores` (armoury, ledger room; never legal) are hand-owned: built
+`FactionMemberFact_Company` holds), `RA_GarrisonStores` (armoury; never legal) and `RA_GarrisonLedgerRoom` (legal once Voss
+sent his runner there: `DialogueFact_Warden_BookErrand_Given`, `BetterWorkBetterFood`) are hand-owned: built
 only when missing (a warning when a box no longer stands with its piece);
-`Tools/World/Reset Garrison Restricted Areas` rebuilds the two and touches nothing else. The two areas never overlap; boxes of one
+`Tools/World/Reset Garrison Restricted Areas` rebuilds the three and touches nothing else. The areas never overlap; boxes of one
 area may. Every spot a man can stand on inside lies in one of them
 (a test floods the yard to check it).
 The alley with the pay hatch is free. When the tavern came, the box `StoreSteps` was removed and `SecondGate` narrowed to

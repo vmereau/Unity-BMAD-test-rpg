@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Colm_Crate
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I dropped a crate off the quay. Six bottles of beer for the garrison. It floated off, and now it's stuck on the rocks by the far bank. I can see it from here, and I can't get to it.
+  nextNode: {fileID: 11400000, guid: 4c49a43f16a551b498518ae73fc578d3, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: 6cdbd9384db39654fa3ce5c43b1d9487

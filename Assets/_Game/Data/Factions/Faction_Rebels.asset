@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 104458dea31e4414593470b8351653c2, type: 3}
+  m_Name: Faction_Rebels
+  m_EditorClassIdentifier: Game::Game.Factions.FactionSO
+  factionName: The Free Workers
+  _hostileFactions:
+  - {fileID: 11400000, guid: 332572146a19a2a41ad097d395d1e813, type: 2}
+  - {fileID: 11400000, guid: 3efbb85c3945ebf498611238461fb66e, type: 2}
+  _alliedFactions: []
+  _membersDefendEachOther: 0
+  _factionId: rebels
+  _emblem: {fileID: 0}
+  _knownFromStart: 0
+  _revealFacts:
+  - {fileID: 11400000, guid: 26ef2b68236944043bd1dff968a19ca1, type: 2}
+  _initialStanding: 2
+  _parentFaction: {fileID: 0}
+  _ranks:
+  - rankId: free_worker
+    title: Free Worker
+    previousRankId: 
+    armor: []
+    stock: []
+    quests: []
+    trainers: []
+    areaIds: []
+  _lore:
+  - title: The Free Workers
+    text: Workers who mean to take the camp from the Company. Old Hobb keeps them together, from the hut next to mine.
+    unlockFact: {fileID: 0}
+  - title: The place in the wild
+    text: Some of them got out and live in the wild. The Company hasn't found them. The men in the camp send them what they can.
+    unlockFact: {fileID: 11400000, guid: 0a50c326fcc33d447a93ecc7cb09ec96, type: 2}
+  _authorityNpc: {fileID: 0}
+  _fineGold: 0
+  _fineGoldPerExtraMurder: 0
+  _brushOffBarks: {fileID: 0}

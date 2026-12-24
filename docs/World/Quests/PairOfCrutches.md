@@ -1,7 +1,7 @@
 # Quest Spec — PairOfCrutches
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day)
 > Spec path: `docs/World/Quests/PairOfCrutches.md`
 > Design with `/quests:design`, build with `/quests:implement PairOfCrutches`, check with `/quests:audit PairOfCrutches`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
@@ -188,12 +188,12 @@ npcs:
 rewards:
   onStart: null            # Item_Crutches comes with DialogueFact_Carpenter_Crutches_Accepted
   onStepCompleted: none
-  onCompleted: { xp: 50, lp: 0, gold: 0, stats: [] }
+  onCompleted: { xp: 50, lp: 0, gold: 0, stats: [] }   # paid by the two ending facts, not by the quest state (V20)
   onFailed: null
 ```
 
-Two `PlayerRewardSO` of type Dialogue: `DialogueFact_Carpenter_Crutches_Accepted` gives 1 `Item_Crutches`, and
-`DialogueFact_Wat_Crutches_Charged` gives 5 gold.
+Three `PlayerRewardSO` of type Dialogue: `DialogueFact_Carpenter_Crutches_Accepted` gives 1 `Item_Crutches`,
+`DialogueFact_Wat_Crutches_Given` 50 XP, `DialogueFact_Wat_Crutches_Charged` 50 XP and 5 gold.
 
 ---
 
@@ -223,3 +223,15 @@ Checked for dead ends:
 - **Wat can be taken to the fort** (`BetterWorkBetterFood`). If the crutches weren't accepted by then, Marten stops offering them. If
   they were, Jory, the other man at Wat's fire, takes them, and it still counts. Lines and facts: that spec, *What it changes in the other quests*.
 - `WhatHarlTook`: the five coins are Wat's bread money, not part of the twenty in his purse.
+
+## Implementation Checklist
+
+- [x] `Data/Quests/PairOfCrutches/Quest_PairOfCrutches`, registered in the quest log and the events manager
+- [x] Facts in `Data/Facts/`; `KilledFact_Wat` in `Data/NPCs/Wat/Facts/`
+- [x] `Item_Crutches`; the model `Art/Environment/Camp/models/quest props/Crutch.fbx` (script-built); its icon is a render of the model, a stand-in for a painted one
+- [x] Marten: `Data/NPCs/Carpenter/` (npc-032). Wat: `Data/NPCs/Wat/` (npc-031), with a greeting (`Welcome`) and `Back`, written at the build
+- [x] Marten's closing line is two topics, `CrutchesGiven` and `CrutchesCharged`
+- [x] Rewards `PlayerReward_PairOfCrutches_Accepted / _Given / _Charged`
+- [x] Hobb's talk opener `CrutchesThanks`; also his thanks for `SealedPassage` and `HiddenStash`
+- [x] The crutches lean on Wat's log once delivered (`FactRemovedObject`, shown while true)
+- [ ] Lines recorded; a face and a voice of his own for Wat

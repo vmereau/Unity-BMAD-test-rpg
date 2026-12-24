@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_FieldHand_Scythe
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Reeve Pell told me two wolves had taken a calf. He said he'd be really grateful if somebody did something about them. So I took my scythe and went up to the meadow.
+  nextNode: {fileID: 11400000, guid: 1f2a124de8e8a8e4fb8b93a5f4551c02, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: 2801cde111f54c747862474549863407

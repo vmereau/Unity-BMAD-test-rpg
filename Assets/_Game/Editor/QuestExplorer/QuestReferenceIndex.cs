@@ -30,6 +30,7 @@ namespace Game.Editor.QuestExplorer
 
         private readonly Dictionary<Fact, List<FactLink>> _setters = new Dictionary<Fact, List<FactLink>>();
         private readonly Dictionary<Fact, List<FactLink>> _readers = new Dictionary<Fact, List<FactLink>>();
+        private readonly HashSet<DialogueNode> _readableNodes = new HashSet<DialogueNode>(); // dialogue of a ReadableObject's pages
         private readonly Dictionary<DialogueNode, (NPCEntity npc, NPCMemoryEntrySO memory)> _dialogueOwners =
             new Dictionary<DialogueNode, (NPCEntity npc, NPCMemoryEntrySO memory)>();
         private readonly Dictionary<NPCMemoryEntrySO, NPCEntity> _memoryOwners = new Dictionary<NPCMemoryEntrySO, NPCEntity>();
@@ -77,6 +78,7 @@ namespace Game.Editor.QuestExplorer
         {
             var index = new QuestReferenceIndex(s);
             index.MapDialogueOwnership(s.Npcs);
+            index.MapReadablePages(s.ReadablePages);
             index.MapDialogueSetters(s.DialogueNodes);
             index.MapMemoryGates(s.DialogueNodes);
             index.MapKilledSetters(s.KilledBindings, s.ClosedSceneRefs);
@@ -268,6 +270,9 @@ namespace Game.Editor.QuestExplorer
                     yield return (QuestPartLocation.Note(j), quest.notes[j]);
         }
 
+        /// <summary>True for dialogue the player reads on a <c>ReadableObject</c> in the scene.</summary>
+        public bool IsReadInWorld(DialogueNode node) => node != null && _readableNodes.Contains(node);
+
         public static string NpcDisplayName(NPCEntity npc)
         {
             if (npc == null) return "(no NPC)";
@@ -311,6 +316,17 @@ namespace Game.Editor.QuestExplorer
             }
         }
 
+        private void MapReadablePages(List<DialogueNode> pages)
+        {
+            var stack = new Stack<DialogueNode>(pages);
+            while (stack.Count > 0)
+            {
+                var node = stack.Pop();
+                if (node == null || !_readableNodes.Add(node)) continue;
+                foreach (var next in Successors(node)) stack.Push(next);
+            }
+        }
+
         private static IEnumerable<DialogueNode> Successors(DialogueNode node)
         {
             if (node.nextNode != null) yield return node.nextNode;
@@ -344,7 +360,7 @@ namespace Game.Editor.QuestExplorer
                 var owner = GetDialogueOwner(node);
                 string prefix = owner.HasValue
                     ? $"{NpcDisplayName(owner.Value.npc)} › {owner.Value.memory.name}"
-                    : "(no NPC)";
+                    : _readableNodes.Contains(node) ? "Read in the world" : "(no NPC)";
 
                 if (node is StartDialogueNode start && start.dialogueFact != null)
                 {

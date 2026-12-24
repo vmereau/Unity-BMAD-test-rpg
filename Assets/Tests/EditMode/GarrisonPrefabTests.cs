@@ -20,7 +20,7 @@ namespace Tests.EditMode
     {
         private const string PREFAB = "Assets/_Game/Prefabs/World/Garrison/Garrison.prefab";
         private const string PARTS = "Assets/_Game/Art/Environment/Camp/models/garrison/Garrison.json";
-        private const string PIECES = "Pieces/", YARD = "RA_Garrison", STORES = "RA_GarrisonStores";
+        private const string PIECES = "Pieces/", YARD = "RA_Garrison", STORES = "RA_GarrisonStores", LEDGERS = "RA_GarrisonLedgerRoom";
         private const string GROUND = "Assets/_Game/Art/Environment/Camp/models/garrison/Source~/garrison_ground.json";
         private const float BANK = 1.9f;                           // world y: higher ground is the west bank's face (the yard is 0.6)
         private const float DOOR_HEIGHT = 2.1f, DOOR_WIDTH = 1f;   // STARTING_TOWN.md -> Camp centre
@@ -327,7 +327,7 @@ namespace Tests.EditMode
                         for (int k = 0; k < rows; k++)
                         {
                             var at = new Vector2(minX + i * cell, minZ + k * cell);
-                            if (seen[i, k] && !Restricted(YARD, World(at.x, height, at.y)) && !Restricted(STORES, World(at.x, height, at.y))) free.Add($"({at.x:F1}, {at.y:F1})");
+                            if (seen[i, k] && !Restricted(YARD, World(at.x, height, at.y)) && !Restricted(STORES, World(at.x, height, at.y)) && !Restricted(LEDGERS, World(at.x, height, at.y))) free.Add($"({at.x:F1}, {at.y:F1})");
                         }
                     Assert.IsEmpty(free, "unrestricted ground inside: " + string.Join(" ", free));
                 }
@@ -415,20 +415,21 @@ namespace Tests.EditMode
             foreach ((string what, Vector3 at) in yard)
             {
                 Assert.IsTrue(Restricted(YARD, at), what + " is restricted");
-                Assert.IsFalse(Restricted(STORES, at), what + " is not in the stores");
+                Assert.IsFalse(Restricted(STORES, at) || Restricted(LEDGERS, at), what + " is not in the stores");
             }
-            foreach ((string what, Vector3 at) in new[] { ("the armoury", In("Barracks", "roomArmoury")), ("the ledger room", In("StaffHouse", "roomLedger")) })
-                Assert.IsTrue(Restricted(STORES, at), what + " is restricted for everyone");
+            Assert.IsTrue(Restricted(STORES, In("Barracks", "roomArmoury")), "the armoury is restricted for everyone");
+            Assert.IsTrue(Restricted(LEDGERS, In("StaffHouse", "roomLedger")), "the ledger room is restricted");
+            Assert.IsFalse(Restricted(STORES, In("StaffHouse", "roomLedger")), "the runner's errand opens the ledger room, never the armoury");
             foreach ((string what, Vector3 at) in new[]
                      {
                          ("the fort road", World(-9f, 1.1f, -35f)), ("the road before the gate", World(-11.3f, 1.1f, -35f)), ("the alley at the hatch", World(-32f, 1.5f, -22.1f)), ("the queue", World(-31.8f, 1.5f, -21f)),
                          ("the tavern's guards' corner", World(-15f, 1.75f, -26f)), ("the tavern's back rooms", World(-25f, 1.75f, -26f)),
                      })
-                Assert.IsFalse(Restricted(YARD, at) || Restricted(STORES, at), what + " is free");
-            // The two areas never overlap: no point of a stores box lies in a yard box.
+                Assert.IsFalse(Restricted(YARD, at) || Restricted(STORES, at) || Restricted(LEDGERS, at), what + " is free");
+            // The areas never overlap: no point of a stores or ledger box lies in a yard box.
             foreach (GarrisonBuilder.AreaBox box in _facts.Restricted)
             {
-                if (box.Area != STORES) continue;
+                if (box.Area == YARD) continue;
                 Matrix4x4 frame = BoxFrame(box);
                 for (int i = 0; i <= 10; i++)
                     for (int j = 0; j <= 4; j++)

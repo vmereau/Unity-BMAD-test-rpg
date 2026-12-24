@@ -70,6 +70,8 @@ namespace Game.Editor.World
             /// free side. For a bed: Front its +Z side, Behind its -Z side, Ends its foot.
             /// </summary>
             public (string piece, string good, SeatSide side)[] Approaches = Array.Empty<(string, string, SeatSide)>();
+            /// <summary>Places no side of <see cref="Approaches"/> fits: one seat of a good, and its approach in that seat's own frame.</summary>
+            public (string piece, string good, string seat, Vector3 point)[] ApproachPoints = Array.Empty<(string, string, string, Vector3)>();
         }
 
         /// <summary>A piece of a site as this class sees it: where it stands, and the goods that are this class's to place.</summary>
@@ -101,6 +103,8 @@ namespace Game.Editor.World
                 ("Room_2", "Bed_Good_Rust_0", SeatSide.Behind), ("Room_2", "Seat_KitStool_0", SeatSide.Front), ("KeeperRoom", "Seat_KitStool_0", SeatSide.Right),
                 ("Table_Guards", "Seat_TableBench_1", SeatSide.Ends), ("Room_2", "Seat_Chair_0", SeatSide.Left),
             },
+            // The hearth's cheek stands in front of the settle's inner place.
+            ApproachPoints = new[] { ("Settle", "Seat_Settle_0", "Seat_B", new Vector3(-0.65f, 0f, 0.55f)) },
         };
 
         internal static readonly Site TimberYard = new Site
@@ -756,6 +760,18 @@ namespace Game.Editor.World
                 };
                 bed.NpcApproach.SetLocalPositionAndRotation(at, Quaternion.Euler(0f, yaw, 0f));
                 PrefabUtility.RecordPrefabInstancePropertyModifications(bed.NpcApproach);
+            }
+            foreach ((string p, string g, string name, Vector3 point) in site.ApproachPoints)
+            {
+                if (p != piece || g != good.name) continue;
+                Transform slot = good.Find(name);
+                if (slot == null || !slot.TryGetComponent(out Seat seat) || seat.Approach == null)
+                {
+                    GameLog.Warn(TAG, $"{site.Name}: no seat {piece}/{good.name}/{name} to set the approach of.");
+                    continue;
+                }
+                seat.Approach.localPosition = point;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(seat.Approach);
             }
         }
 

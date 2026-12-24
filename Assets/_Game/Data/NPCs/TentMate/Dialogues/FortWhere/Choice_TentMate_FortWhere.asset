@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_TentMate_FortWhere
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: I suppose so, they write everything down. But they'd keep it in the garrison, and workers don't get in there. I've never been past the gate myself.
+  nextNode: {fileID: 0}
+  _voiced: 1
+  _delivery: 0
+  _mood: 1
+  _id: f037ff9d697326247a1c0985617bfa14
+  choices:
+  - text: How could I get in?
+    requiredMemory: {fileID: 11400000, guid: fb07aab18d83daa49a780695bceb1f2c, type: 2}
+    nextNode: {fileID: 11400000, guid: bc99154169c631147b4d80f956c87255, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I'm Voss's runner now.
+    requiredMemory: {fileID: 11400000, guid: b034c109f7027de4eb9ba5df83f83f7d, type: 2}
+    nextNode: {fileID: 11400000, guid: 5f3dcebe7b5665e4ba84aaedc2a271dc, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I'll find it.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []

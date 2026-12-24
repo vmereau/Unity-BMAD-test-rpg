@@ -98,7 +98,7 @@ namespace Game.Editor.QuestExplorer
 
                 if (!reported.Add(fact)) continue;
 
-                if (fact is DialogueFact && setters.All(s => s.Npc == null))
+                if (fact is DialogueFact && setters.All(s => s.Npc == null && !index.IsReadInWorld(s.Owner as DialogueNode)))
                     Add(issues, "V4", IssueSeverity.Warning,
                         $"'{fact.name}' is set only by dialogue not reachable from any NPC memory", fact, loc);
 
@@ -521,6 +521,7 @@ namespace Game.Editor.QuestExplorer
             FactionFact faction => faction.Problem(),
             ArenaRungReachedFact reached => reached.Problem(),
             HasItemFact has => has.Problem(),
+            CountFact count => count.Problem(),
             _ => null
         };
 

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_Doctor_Fort_Book
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I've asked how they're getting on. I was told they're getting on well. My sheet goes to the staff house, and the clerks copy it into a book in the ledger room. If you ever see that book, come and tell me what I've been signing.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 1ea2423ec34935d4d81c8de7226fa085

@@ -43,6 +43,8 @@ shows it again when false — only a target **it** hid (`_hiddenByMe`), so anoth
 (spec-fact-driven-npc-removal). Optional `_anyOfFacts` (spec-fact-driven-seizure): hidden while `_fact` **or** any of
 them is true, and a fact event on any of their keys triggers the read; an empty slot warns and is skipped.
 
+- **`_shownWhileTrue`** turns it round: the target shows only while one of the facts is true (what a quest brings: Wat's crutches,
+  `WretchesShelves/Seats/WatCrutches`). Leave the target active in the scene; `Start` hides it.
 - Read through `WorldStateManager.GetFact` on `Start`, on `OnWorldFactChanged` (key match) and every `_pollInterval`
   (1 s): Quest / Skill / Stat facts raise no fact event. An `ElapsedFact` raises its event when its delay ends
   (`WorldStateManager.Update`), so a sleep skip lands on the next frame, and the `Start` read re-registers the deadline
@@ -145,6 +147,23 @@ Quest items can't be put in a container (`ItemSO.CanPlayerPart`), so the listed 
 Explorer: `_fact` setter (`[Put]`) in loaded and closed scenes (`_requiredFact` not indexed; a `_fact` set as a
 prefab-instance override is only seen while the scene is loaded, as `ContainerTakeFact`). `ContainerUI` raises the event
 before repainting, so a fact reaction that moves the crate's goods shows at once. Tests: `ContainerPutFactTests`.
+
+---
+
+## ReadableObject
+
+A thing to read, on layer Interactable with its own collider. `_pages` = facts (`onlyIf`, all true) + a `StartDialogueNode`; the first page that fits opens, with
+`_title` as its name. Answers set facts as usual, and an answer with no next node puts it down. Nobody speaks, so **no answer can be gated by
+a memory**: write one page per case. First use: `Quests/BetterWorkBetterFood/MovingList`, pages in `Data/Readables/MovingList/`.
+
+---
+
+## WorkShift
+
+A dialogue choice with `_signal` (`closesDialogue`, no `nextNode`) starts it: black screen with `_sound`, the clock skips `_hours`, `_doneFact` is set,
+the player stands in front of `_npc`, and the first closing topic whose fact is true opens. Uses `SleepSystem.PassTime`: the sleep's fade and
+skip without its healing, refused with an enemy near. Keep the closing topics in the NPC's memories too: the talk can be cut short.
+First use: the big saw (`OtherEndOfTheSaw`).
 
 ---
 

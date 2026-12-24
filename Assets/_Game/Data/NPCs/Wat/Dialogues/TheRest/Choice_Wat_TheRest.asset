@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Wat_TheRest
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: The other ten? Where was it?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: f749d3ea72a72f047b5dfe46efeb8a6b
+  choices:
+  - text: In my pocket. I'm sorry.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: cd511d462b9e37e4e800bbf947996192, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 83efd0ab5f2fdb845a6a629065b157b6, type: 2}
+    extraFacts: []
+    goldCost: 10
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Harl had it after all.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: cd511d462b9e37e4e800bbf947996192, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 83efd0ab5f2fdb845a6a629065b157b6, type: 2}
+    extraFacts: []
+    goldCost: 10
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Another time.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

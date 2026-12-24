@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_SouthFace_Men
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Gone up to the fort, they told us. Better work, better food. Funny thing, though: I carry stone up to that fort every week, and I''ve never once seen any of them up there.'
+  text: 'Gone up to the fort, they told us. Lighter work, cleaning and mending. Funny thing, though: I carry stone up to that fort every week, and I''ve never once seen any of them up there.'
   nextNode: {fileID: 11400000, guid: 6b7c71c8d44c28745b4caba957a919f1, type: 2}
   _voiced: 0
   _delivery: 0

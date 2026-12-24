@@ -20,9 +20,12 @@ MonoBehaviour:
   _foundFact: {fileID: 0}
   _introducedBy: []
   _note: He lives in the hut next to mine and signed the same false contract years ago. If I need to know where something is, I ask him.
-  _laterNote: 
-  _laterNoteFact: {fileID: 0}
+  _laterNote: He leads the workers who want to take the camp from the Company. He sits up in his hut every night after nine. Nobody else in the camp can know.
+  _laterNoteFact: {fileID: 11400000, guid: 26ef2b68236944043bd1dff968a19ca1, type: 2}
   _appearsIn:
   - {fileID: 11400000, guid: 3d05c1f987e53cd44bebd86336357190, type: 2}
+  - {fileID: 11400000, guid: f296c52f43a93a64a99da5a2c227d5a7, type: 2}
+  - {fileID: 11400000, guid: 8f37bf18eabe8d641a9cdf3b6dd0e924, type: 2}
+  - {fileID: 11400000, guid: b86307f35879cad47b6aae1485c9d094, type: 2}
   _isTrainer: 0
   _isTrader: 0

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_RacketGuard_WatPurse_Beaten
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: You took a purse from Wat.
+  nextNode: {fileID: 11400000, guid: bb96442613eb34c4e91cc34d30b59155, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 20fcc8a179df90141a6a5d9a3035caf2
+  dialogueFact: {fileID: 11400000, guid: fa7f7737087ddc74d84321f05fe8e94f, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

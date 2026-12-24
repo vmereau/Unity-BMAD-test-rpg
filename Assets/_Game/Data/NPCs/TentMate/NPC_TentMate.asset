@@ -62,8 +62,35 @@ MonoBehaviour:
   prefab: {fileID: 7999054167717068420, guid: 6e36d857e371618449c425aa4f35c816, type: 3}
   memories:
   - {fileID: 11400000, guid: 830b29b59d8b5534f8b8d03778ca42c3, type: 2}
+  - {fileID: 11400000, guid: c32a61267fdc9b44e81a9de757bf66c0, type: 2}
   - {fileID: 11400000, guid: ea7f28c08c866aa49a5796b42bbe4983, type: 2}
+  - {fileID: 11400000, guid: 620557bbda425c94d87d8d4afcb9874b, type: 2}
+  - {fileID: 11400000, guid: fd4db3367ef427948a7a8c1e7c067dde, type: 2}
+  - {fileID: 11400000, guid: cfac5add4da80a74595c3706efc1c7da, type: 2}
+  - {fileID: 11400000, guid: 27e7b596144c1d345aed76b049cd2790, type: 2}
+  - {fileID: 11400000, guid: 8351c98e6ed2aca4cac75f010b2e9e3f, type: 2}
+  - {fileID: 11400000, guid: 1ce2c8b6504e62949b5a71d798ad47e7, type: 2}
+  - {fileID: 11400000, guid: 8a38b0e6d133d124ca69154a54976f4d, type: 2}
+  - {fileID: 11400000, guid: 74f21af893761834a8eca9e2fe85665e, type: 2}
+  - {fileID: 11400000, guid: 34241f9f31351fe4f88635492a515a73, type: 2}
+  - {fileID: 11400000, guid: 5d49019ebde8f4f4d83261b96d5a7f54, type: 2}
+  - {fileID: 11400000, guid: ec7b1a7ec6b23db44b848cb6a039a65c, type: 2}
+  - {fileID: 11400000, guid: a370dfd24c3ece440a25252c270a75c4, type: 2}
+  - {fileID: 11400000, guid: 679479c630b63fb4bbe31a078150402d, type: 2}
+  - {fileID: 11400000, guid: b034c109f7027de4eb9ba5df83f83f7d, type: 2}
+  - {fileID: 11400000, guid: fb07aab18d83daa49a780695bceb1f2c, type: 2}
+  - {fileID: 11400000, guid: 9d973e490cc1a584398cc2c8d1fa822c, type: 2}
   - {fileID: 11400000, guid: b783c91f2d581624e92f54d864ad9e9b, type: 2}
+  - {fileID: 11400000, guid: eadd9859393641c4cb3cbf01f82add1f, type: 2}
+  - {fileID: 11400000, guid: 776ba97d716297c44afe5798aa18b0e8, type: 2}
+  - {fileID: 11400000, guid: e20071bc31134b840a195074e77ec470, type: 2}
+  - {fileID: 11400000, guid: 692070af593a7b64584a7cae885bcb80, type: 2}
+  - {fileID: 11400000, guid: f00b7eb3c6b54ff41b2b54395d55705f, type: 2}
+  - {fileID: 11400000, guid: 4e43f00b7d45e3c41a29666a1eef5d78, type: 2}
+  - {fileID: 11400000, guid: 5452fc8de410e0047a416b6946401c8b, type: 2}
+  - {fileID: 11400000, guid: a475e4dc337b7b546a2e08d918e05a32, type: 2}
+  - {fileID: 11400000, guid: 26dc1346539647c4ab22666d215d07ca, type: 2}
+  - {fileID: 11400000, guid: fcc73a6d8ec4efc488abdba85feb463b, type: 2}
   - {fileID: 11400000, guid: 09f5e89cfd1e63e4e8f89be0511b05a7, type: 2}
   _killedFact: {fileID: 11400000, guid: df86a1f722ae4104f8ed33c61e1c647b, type: 2}
   _metFact: {fileID: 11400000, guid: cd943cf17a622584fb2b97686baeffc1, type: 2}
@@ -75,6 +102,7 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _recoveryConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
   _startingEquipment:

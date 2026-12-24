@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_Ansel
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Ansel
+  _group: The camp
+  _role: woodcutter in the East Court
+  _npc: {fileID: 11400000, guid: ba6bc2b2cea0e9c4a915ba38b0348102, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He splits firewood in the East Court and sleeps in the bunkhouse there. When he can.
+  _laterNote: 
+  _laterNoteFact: {fileID: 0}
+  _appearsIn:
+  - {fileID: 11400000, guid: 1943452166b6dbd43b03839c6961e611, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

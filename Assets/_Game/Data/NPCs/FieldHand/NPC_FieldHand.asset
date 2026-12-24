@@ -63,7 +63,13 @@ MonoBehaviour:
   memories:
   - {fileID: 11400000, guid: ba763dea55b02714db1fc67942ae051a, type: 2}
   - {fileID: 11400000, guid: c7e03b4f602240d4dbf69578ff66e39f, type: 2}
+  - {fileID: 11400000, guid: 2faf251aea69b314f80f0052f65a38a7, type: 2}
+  - {fileID: 11400000, guid: de67b72f892c72c4cb11b9ce963b9b44, type: 2}
   - {fileID: 11400000, guid: 8e38c24ed8a35944ab625ad64f6feda3, type: 2}
+  - {fileID: 11400000, guid: 5fe9d1cbdc5d67943be7e79251624b27, type: 2}
+  - {fileID: 11400000, guid: 9ab5d5038923c134da6b127641b2dd51, type: 2}
+  - {fileID: 11400000, guid: 247c2266afce87149b3af421759ede3c, type: 2}
+  - {fileID: 11400000, guid: f15d724e7b11bbc45914bcd8ef7199d8, type: 2}
   - {fileID: 11400000, guid: f0bb54a522ba08a4e8d30ce898875be8, type: 2}
   _killedFact: {fileID: 11400000, guid: 96062598e6cbf3048a77c21a5942f3f2, type: 2}
   _metFact: {fileID: 11400000, guid: b5124bfc1f3ff8243a780edccc700c5a, type: 2}

@@ -65,6 +65,7 @@ his list (`WarehouseInventory`). A player who counted straight gets the cellar k
 | `DialogueFact_WarehouseManager_Inventory_Clean` | Trusts the player's count (`WarehouseInventory` done) |
 | `_Inventory_LiedAll` / `_LiedMissing` | Takes the lie for now (quest completed at 75 XP), but trust path closed for good: no cellar key |
 | `DialogueFact_Warden_Cellar_Asked` + `DialogueFact_WarehouseManager_Inventory_Clean` | Lends `Key_WarehouseCellar` |
+| `DialogueFact_Warden_Cellar_Asked` without `_Inventory_Clean` | Says the cellar is locked and that he doesn't lend the key to a man he doesn't know |
 
 ---
 

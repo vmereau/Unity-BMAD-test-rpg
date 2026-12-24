@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_QuarryWorker_Fort
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: What happened to the men who went up to the fort?
+  nextNode: {fileID: 11400000, guid: 6f855b868319fc24d9e482aa6ef3b78c, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: da47d4cdb5948b147a344b55d69d9c3b
+  dialogueFact: {fileID: 11400000, guid: 0de20a9fe256fb748b5f3b6dbe95fe4e, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

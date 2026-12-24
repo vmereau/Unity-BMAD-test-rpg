@@ -1,6 +1,6 @@
 # Free Worker Path (Area 001)
 
-> Status: `draft` (started 2026-12-23). **Stages 1 to 3 are designed, their quest specs are `ready`. Stages 4 and 5 are parked** (Valentin,
+> Status: `draft` (started 2026-12-23). **Stages 1 and 2 are in the game (2026-12-24), stage 3 is designed (`ThreeNotches`, `ready`). Stages 4 and 5 are parked** (Valentin,
 > 2026-12-24): too far ahead for now, to go over again when things are clearer. Don't write their quests before that.
 > Everything under *Settled* comes from Valentin. The rest of the open parts are proposals.
 > Lore: `../area-001-company-encampment.md` → A Thin Hold, Worker Path; `_bmad-output/narrative-design.md` → Rebels.
@@ -58,7 +58,7 @@
 
 ### Stage 1: the acceptance chain
 
-**Four favours out of eight + What Harl Took → Better work, better food → the reveal.**
+**Four favours out of eight + What Harl Took → Lighter work → the reveal.**
 
 #### The eight favours
 
@@ -71,7 +71,7 @@
 | 5 | Colm, a porter (quay, `CampWorker_Dock1`) | **The one that floated off:** he dropped a crate of beer in the river, and it's stuck near the far bank. He can't swim, and he pays for it if it's lost. Swim out and bring it back | New, spec ready: `docs/World/Quests/OneThatFloatedOff.md` |
 | 6 | Ansel, a new worker (East Court) | **The snoring guard:** the night patrol guard walks into the bunkhouse every night, takes a bed at random and snores. Nobody can sleep. Scare him with the sergeant, tempt him out with a beer, or throw him out | New, spec ready: `docs/World/Quests/SnoringGuard.md` |
 | 7 | Piers, a sawyer (timber yard, `CampWorker_Timber5`) | **The other end of the saw:** the big saw takes two men, and Emmet (`CampWorker_Timber4`) has crushed his hand and is hiding it. If the planks come up short, he goes to the Corner. Take his end of the saw for an afternoon | New, spec ready: `docs/World/Quests/OtherEndOfTheSaw.md` |
-| 8 | Gerrit (farm) | **The sweepings:** spilled grain that Pell wants on the dung heap. A worker seen with it would be taken for a thief. Carry the sack to Wat and the hungry men of the Corner | New, spec ready: `docs/World/Quests/TheSweepings.md` |
+| 8 | Gerrit (farm) | **The sweepings:** spilled grain that Pell wants on the dung heap. He is out in the fields all day and has no time to take it. Carry the sack to Wat and the hungry men of the Corner | New, spec ready: `docs/World/Quests/TheSweepings.md` |
 
 - Simple by design: one or two places, no fight needed (the wolves near Pim's scythe can be sneaked past, or killed first).
 - Offered from the start, in any order, whatever path the player is on. No giver mentions the others or hints at rebels.
@@ -100,7 +100,7 @@ vague phrases (Valentin, 2026-12-24). First drafts:
 #### How the chain opens
 
 - **What Harl Took** (`docs/World/Quests/WhatHarlTook.md`): after two favours. Required, all the money returned.
-- **Better work, better food:** after four favours and What Harl Took.
+- **Lighter work:** after four favours and What Harl Took.
 - **The reveal:** the player tells Hobb what he found. Giving Hobb's name to Voss instead closes the path.
 
 Rules:
@@ -123,7 +123,7 @@ Beside the Company's chain:
 | Final choice | In the fort, later (to design) | At the camp in the wild (stage 3) |
 | Does the player know what he is working towards? | Yes | No, not until the reveal |
 
-#### The introduction quest: Better work, better food
+#### The introduction quest: Lighter work
 
 It picks up Wat from the test: the man the player helped is the next one on the list.
 

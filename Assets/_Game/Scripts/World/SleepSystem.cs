@@ -1,3 +1,4 @@
+using System;
 using Game.AI;
 using Game.Core;
 using Game.Player;
@@ -60,14 +61,14 @@ namespace Game.World
                 GameLog.Warn(TAG, "Sleep requested but SleepSystem is not fully wired — ignored");
                 return;
             }
-            if (_sleepUI.IsOpen || !CanSleep()) return;
+            if (_sleepUI.IsOpen || !CanRest(SleepRules.MSG_HOSTILES_NEARBY)) return;
             _sleepUI.Open(_gameClock, HandleChoice);
         }
 
         // Re-gated: an enemy may have walked up while the panel was open.
         private void HandleChoice(int targetHour)
         {
-            if (_gameClock == null || _config == null || !CanSleep())
+            if (_gameClock == null || _config == null || !CanRest(SleepRules.MSG_HOSTILES_NEARBY))
             {
                 if (_sleepUI != null) _sleepUI.Close();
                 return;
@@ -88,8 +89,27 @@ namespace Game.World
             GameLog.Info(TAG, $"Slept until {targetHour:00}:00 → {GameTime.Format(_gameClock.Now)}");
         }
 
+        /// <summary>
+        /// Hours spent on something else than sleep, behind the same fade and refusals (<see cref="WorkShift"/>): no healing. At the black the clock
+        /// skips and <paramref name="atBlack"/> runs; see <see cref="SleepUI.PlayPassing"/> for the rest. False = nothing happens.
+        /// </summary>
+        public bool PassTime(float hours, float holdSeconds, Action atBlack, Action beforeLight, Action done)
+        {
+            if (_config == null || _gameClock == null || _sleepUI == null)
+            {
+                GameLog.Warn(TAG, "Can't pass time: SleepSystem is not fully wired");
+                return false;
+            }
+            if (_sleepUI.IsOpen || !CanRest(SleepRules.MSG_WORK_HOSTILES_NEARBY)) return false;
+            return _sleepUI.PlayPassing(holdSeconds, () =>
+            {
+                _gameClock.SkipTo(_gameClock.Now + hours * GameTime.SECONDS_PER_HOUR);
+                atBlack?.Invoke();
+            }, beforeLight, done);
+        }
+
         /// <summary>False (and raises the refusal toast) while dead or with a live hostile nearby.</summary>
-        private bool CanSleep()
+        private bool CanRest(string hostilesNearby)
         {
             if (_playerHealth != null && _playerHealth.IsDead)
             {
@@ -99,7 +119,7 @@ namespace Game.World
             if (_factionMember != null
                 && TargetRegistry.FindClosestHostile(_factionMember.Faction, transform.position, _config.sleepHostileRadius) != null)
             {
-                Refuse(SleepRules.MSG_HOSTILES_NEARBY);
+                Refuse(hostilesNearby);
                 return false;
             }
             return true;

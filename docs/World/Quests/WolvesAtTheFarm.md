@@ -433,3 +433,5 @@ piece is moved by hand, its trigger must be moved too: add a line to `Scenes/STA
       and after it, Pell's death failing the quest. Venn, 12 m away, stayed out
 - [ ] Not played: walking the trail and fighting the wolves by hand, saving during the fight with Pell, how the Journal
       page reads on screen
+
+- [x] Added by `LeftInTheMeadow` (2026-12-24): in Pell's `Farmhand` topic, "You said the same thing to Pim.", for a player who heard Pim (`Mem_FarmReeve_GateHeardPim`). Not played

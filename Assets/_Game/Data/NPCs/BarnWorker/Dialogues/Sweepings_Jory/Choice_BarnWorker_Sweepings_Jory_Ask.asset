@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_BarnWorker_Sweepings_Jory_Ask
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: There are men in the Wretches' Corner who can't work any more, and they don't get enough to eat. I want them to have it. Would you take it to them?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: daf9811ee2f1e844bbd007b31dceaa7e
+  choices:
+  - text: I'll take it to them.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: f743a76d8f894cd45b265b12ffef796f, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: dd3a47d4f46956743902e2e460940821, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Why don't you take it?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 92093114e13616e4595a869035744f88, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Not now.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

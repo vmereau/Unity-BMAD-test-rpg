@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_NightGuard_Bunk
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: I'm on patrol. I'm patrolling this bed. What do you want?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: f99940b1bf666194fb3cc14372684bd1
+  choices:
+  - text: I run errands for the Warden. Shall I tell him where you sleep?
+    requiredMemory: {fileID: 11400000, guid: 8a3f797d1c2bdd240a574aa908b23426, type: 2}
+    nextNode: {fileID: 11400000, guid: d09c9aab80dc62b499231c585be2d18b, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: c57a393ff6201df4ebfcc749a4718536, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 3a55a47c421019848bb396de86e15556, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Somebody robs Pell's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?
+    requiredMemory: {fileID: 11400000, guid: 534dad8e3f184e74aae68b0b13a9a2b9, type: 2}
+    nextNode: {fileID: 11400000, guid: 63302e42c11f2c54d9010562848f6539, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: c57a393ff6201df4ebfcc749a4718536, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 3a55a47c421019848bb396de86e15556, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Have a beer, and drink it on your rounds.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 6ea3598e8497a684cab81afc741a82d3, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: c57a393ff6201df4ebfcc749a4718536, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 3a55a47c421019848bb396de86e15556, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 11400000, guid: 9419e3af2a566004cbb1773494b077f6, type: 2}
+    giveToNpc: 1
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Get out, or I'll throw you out.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 1
+    dialogueFact: {fileID: 11400000, guid: c57a393ff6201df4ebfcc749a4718536, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 82aa4fc7f5f6c1c4e8c890d604199cda, type: 2}
+    - {fileID: 11400000, guid: 3a55a47c421019848bb396de86e15556, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 11400000, guid: 25ee3932af3e3614486a697b0406d5b4, type: 2}
+    factionActs: []
+  - text: Ten coins, and I'll let you sleep.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: df0089e72a795454a8bfb19e1ac9bbfd, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 5231999c5c08b2545af23bfdc9905b1a, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: 3a55a47c421019848bb396de86e15556, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Go back to sleep.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []

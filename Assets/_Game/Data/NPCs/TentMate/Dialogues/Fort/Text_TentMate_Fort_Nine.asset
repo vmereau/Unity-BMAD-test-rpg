@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_TentMate_Fort_Nine
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I've seen nine men go up there, and every one of them was too old or too hurt to work. Not one has come back down, not even to say hello.
+  nextNode: {fileID: 11400000, guid: 843034144d95eb643a6a10e42aedfe2e, type: 2}
+  _voiced: 1
+  _delivery: 0
+  _mood: 1
+  _id: 829aa7acdd97e7e46b6fafa77f9dc4c7

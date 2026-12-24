@@ -146,6 +146,7 @@ namespace Game.Core
                 NpcLacksItemFact nf => nf.IsTrueNow(),
                 BareHandedFact bh => bh.IsTrueNow(),
                 HasItemFact hi => IsItemCarried(hi),
+                CountFact co => co.IsTrueNow(this),
                 ArenaRungReachedFact ar => ar.IsTrueNow(this),
                 MealEatenFact mf => mf.Meal != null && IsMealBonusClaimed(mf.Meal),
                 CraftedFact cf => GetRecipeCraftCount(cf.Recipe) > 0,
@@ -165,7 +166,7 @@ namespace Game.Core
         public void SetFact(Fact fact, bool value)
         {
             if (fact == null) { GameLog.Warn(TAG, "SetFact called with null fact"); return; }
-            if (fact is MealEatenFact || fact is CraftedFact || fact is NpcLacksItemFact || fact is BareHandedFact || fact is HasItemFact || fact is ArenaRungReachedFact || fact is FactionFact)
+            if (fact is MealEatenFact || fact is CraftedFact || fact is NpcLacksItemFact || fact is BareHandedFact || fact is HasItemFact || fact is CountFact || fact is ArenaRungReachedFact || fact is FactionFact)
             {
                 GameLog.Warn(TAG, $"SetFact called with computed fact '{fact.name}' — it can't be written (eat the meal / cook the recipe / take the NPC's item / pick up or part with the item / change the player's gear / a faction act)");
                 return;

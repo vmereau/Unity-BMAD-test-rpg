@@ -41,6 +41,9 @@
 | `ContainerTakeFact` | Sets a WorldFact on the first take of an allowlisted item from its container → `FACT_OBJECTS.md` |
 | `ContainerOpenFact` | Sets a WorldFact the first time the player opens its container → `FACT_OBJECTS.md` |
 | `ContainerPutFact` | Sets a WorldFact once the player has put the listed goods into its container (optional required fact) → `FACT_OBJECTS.md` |
+| `ReadableObject` | Something to read (a ledger): opens the dialogue window with no speaker, on the first page whose facts are true → `FACT_OBJECTS.md` |
+| `WorkShift` | Hours of work the player lends an NPC: fade, sound, clock skip, fact, closing topic → `FACT_OBJECTS.md` |
+| `WaterBob` | Rocks a floating thing's model a little; its collider stays put |
 | `ClockNightLight` | Fades a light + glow quads by night level from `GameClock.Active` → `FACT_OBJECTS.md` |
 | `BuriedLight` | An always-on lamp under the ground, out while the camera is above its rooms → `FACT_OBJECTS.md` |
 | `InteriorDaylight` | Day spots and look volume of a furnished building, by hour and camera distance → `FACT_OBJECTS.md` |

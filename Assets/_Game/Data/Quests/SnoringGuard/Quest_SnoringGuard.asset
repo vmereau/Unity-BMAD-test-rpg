@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_SnoringGuard
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: SnoringGuard
+  title: The Snoring Guard
+  giver: Ansel
+  description: Every night a guard walks into the East Court bunkhouse, takes whatever bed he likes and snores until morning. Nobody in there can sleep, and Ansel can't stand it any more. The guard comes in at nine in the evening and leaves at six.
+  startPart:
+    fact: {fileID: 11400000, guid: 5ce8da6944d54db4fa804fe387e75770, type: 2}
+    entry: A guard sleeps in the East Court bunkhouse every night and snores so loudly that nobody else can sleep. I told Ansel I'd see what I could do.
+  completedParts:
+  - fact: {fileID: 11400000, guid: c77a2c566a9fb454cbcb73adc685b418, type: 2}
+    entry: The bunkhouse is quiet again. Ansel thanked me for it.
+  - fact: {fileID: 11400000, guid: 2ebe2b3558be010468f3dbcaeb4c3835, type: 2}
+    entry: I took ten coins from the guard and let him snore. Ansel knows.
+  failedParts:
+  - fact: {fileID: 11400000, guid: dda375c1eeb229c4db79205a6720cdb3, type: 2}
+    entry: The guard is dead. Ansel only wanted to sleep.
+  - fact: {fileID: 11400000, guid: ced43a7bfd603c14daa92d5f953dd58e, type: 2}
+    entry: Ansel is dead. The snoring won't bother him any more.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: A quiet night
+    description: Get the guard out of the East Court bunkhouse, then tell Ansel. The guard is there from nine in the evening until six.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 3a55a47c421019848bb396de86e15556, type: 2}
+      entry: I talked to the guard. I should tell Ansel in the morning.
+  notes: []

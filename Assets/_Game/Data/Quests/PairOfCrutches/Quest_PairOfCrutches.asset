@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_PairOfCrutches
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: PairOfCrutches
+  title: A Pair of Crutches
+  giver: Marten
+  description: Marten, the camp's carpenter, made a pair of crutches for Wat, a quarryman whose back gave out. Wat can't walk to the timber yard to fetch them. He sits by the fire in the Wretches' Corner.
+  startPart:
+    fact: {fileID: 11400000, guid: c0e51a4a9d0b1ec4d98d6a7810f153c0, type: 2}
+    entry: Marten the carpenter made crutches for Wat, a quarryman whose back gave out. Wat can't come and fetch them, so I said I'd take them to him.
+  completedParts:
+  - fact: {fileID: 11400000, guid: fe75d3dca608ee341b13b87de55c56b8, type: 2}
+    entry: I gave Wat his crutches. He'd been crawling to the water barrel.
+  - fact: {fileID: 11400000, guid: 5bab2a9aa3c438441b9c01148de3f257, type: 2}
+    entry: I gave Wat his crutches and took five coins for them. It was his bread money.
+  - fact: {fileID: 11400000, guid: 5352ac6fc3e4bba4b97da2e3bb489d28, type: 2}
+    entry: Wat was gone, so I gave the crutches to Jory. He has a bad knee.
+  failedParts:
+  - fact: {fileID: 11400000, guid: 8b22b579cf1c1e24eb17efa4d0a0b946, type: 2}
+    entry: Wat is dead. He won't need the crutches.
+  - fact: {fileID: 11400000, guid: bc1f1a8e58927754b95fc5c61b4091af, type: 2}
+    entry: Marten is dead. I never told him whether the crutches reached Wat.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: Crutches for Wat
+    description: Take the crutches to Wat. He sits by the fire in the Wretches' Corner.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: d1b61a73ea458534191c2ee0edd11c04, type: 2}
+      entry: 
+  notes:
+  - fact: {fileID: 11400000, guid: f67085a0716cf7e49a912e8a100352a9, type: 2}
+    entry: Wat has been taken up to the fort. Jory still sits by the fire.

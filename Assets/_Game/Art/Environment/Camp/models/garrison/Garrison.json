@@ -8749,7 +8749,7 @@
    ]
   },
   {
-   "area": "RA_GarrisonStores",
+   "area": "RA_GarrisonLedgerRoom",
    "name": "LedgerRoom",
    "piece": "StaffHouse",
    "frame": [

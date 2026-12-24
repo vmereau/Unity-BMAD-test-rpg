@@ -14,6 +14,8 @@ namespace Game.World
     /// system's hiding. An entity target (an <see cref="EntityHealth"/> on the target itself) is never touched once dead,
     /// waits while it fights, chases a thief or is knocked out, and closes its dialogue before it goes. Hiding is not a
     /// kill: no KilledFact, no XP. Decisions: <see cref="FactRemovedObjectRules"/>.
+    /// The other way round with <c>_shownWhileTrue</c>: the target is there only while the fact is true (a thing a quest brings).
+    /// It is active in the scene file, and hidden on <c>Start</c>.
     /// </summary>
     public class FactRemovedObject : MonoBehaviour
     {
@@ -24,6 +26,8 @@ namespace Game.World
         [SerializeField] private Fact _fact;
         [Tooltip("Optional. More facts: the target is hidden while _fact or any of these is true.")]
         [SerializeField] private Fact[] _anyOfFacts;
+        [Tooltip("The other way round: the target shows only while one of the facts is true. Leave it active in the scene.")]
+        [SerializeField] private bool _shownWhileTrue;
         [Tooltip("The object to hide: a blocker, or an NPC root (Entity_base / NPC_base variant).")]
         [SerializeField] private GameObject _target;
         [SerializeField] private GameEventSO_Fact _onFactChanged;
@@ -127,12 +131,12 @@ namespace Game.World
             WorldStateManager wsm = WorldStateManager.Instance;
             if (wsm == null || _target == null) return;
 
-            bool factTrue = AnyFactTrue(wsm);
+            bool gone = AnyFactTrue(wsm) != _shownWhileTrue;
             bool isDead = IsEntity && (_health.IsDead || IsKilled(wsm));
             // Chasing / scolding a thief is not combat, but its scold line has no requester to close.
             bool isBusy = IsEntity && (_health.IsUnconscious || (_brain != null && (_brain.IsInCombat || _brain.IsChasingThief)));
 
-            switch (FactRemovedObjectRules.Decide(factTrue, IsEntity, isDead, isBusy, _target.activeSelf, _hiddenByMe))
+            switch (FactRemovedObjectRules.Decide(gone, IsEntity, isDead, isBusy, _target.activeSelf, _hiddenByMe))
             {
                 case FactRemovalAction.Hide:
                     Hide();
@@ -141,7 +145,7 @@ namespace Game.World
                     _waitLogged = false;
                     _hiddenByMe = false;
                     _target.SetActive(true);
-                    if (IsEntity) GameLog.Info(TAG, $"{_target.name} is back ({_fact.name} and its any-of facts are false)");
+                    if (IsEntity) GameLog.Info(TAG, $"{_target.name} is {(_shownWhileTrue ? "here" : "back")} ({_fact.name})");
                     break;
                 case FactRemovalAction.Wait:
                     if (_waitLogged) break;

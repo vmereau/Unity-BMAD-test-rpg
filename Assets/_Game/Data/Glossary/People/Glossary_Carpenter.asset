@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_Carpenter
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Marten
+  _group: The camp
+  _role: carpenter at the timber yard
+  _npc: {fileID: 11400000, guid: 25b39d61fc33da94f9b08243e9d6f173, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He makes the coffins, and the crutches. He set the camp's bones until the doctor came.
+  _laterNote: 
+  _laterNoteFact: {fileID: 0}
+  _appearsIn:
+  - {fileID: 11400000, guid: de6b8478c1114f84aba09506113da0b7, type: 2}
+  - {fileID: 11400000, guid: 8f37bf18eabe8d641a9cdf3b6dd0e924, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

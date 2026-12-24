@@ -182,3 +182,10 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
 - **Density.** A hut interior holds a bed, one crate table with a candle and a bowl, two sacks, straw on the floor
   and one thing on the wall. Hobb's adds a stool, a kettle, a mug, a bucket and kindling. More than that stops
   reading as poor.
+
+---
+
+## Quest props (`models/quest props/`)
+
+Script-built props of the free worker path, sources in `Source~/`: crutches, scythe, beer crate, Wat's purse, plank stack. Their item icons are renders of
+them (`QuestItemWriter`), until painted ones replace the PNGs.

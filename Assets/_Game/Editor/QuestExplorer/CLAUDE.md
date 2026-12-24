@@ -173,3 +173,8 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   if the edit removed its last quest link (`QuestExplorerWindow.EditedMemories`).
 - Scene links become fake-null after scene unload / play-mode transitions; link rows show "object no
   longer loaded" instead of acting on them.
+
+- **Whole quest in one call:** `QuestEditActions.WriteQuest(id, title, description, giver, start, steps, completed, failed)` (`StepText` =
+  title, description, progress label, parts) and `WriteReward(name, fact, xp, gold, item, count)`; both can be run again.
+- **Pages read in the world:** the topics of a scene `ReadableObject` are `IndexSources.ReadablePages` ("Read in the world"), so V4 accepts a
+  fact set by an answer that no NPC owns.

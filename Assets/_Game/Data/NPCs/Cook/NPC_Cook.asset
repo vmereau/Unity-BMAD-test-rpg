@@ -74,6 +74,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6d1f1e50910bd5845a7b3939fd954fb7, type: 2}
   - {fileID: 11400000, guid: b6d19ace21864ea42b487791212abefb, type: 2}
   - {fileID: 11400000, guid: cd4ee031d26d77b4884fb9d4e196a6d8, type: 2}
+  - {fileID: 11400000, guid: ac43da86841e51a4681b252399730973, type: 2}
   - {fileID: 11400000, guid: 24cf3387375b5d34aafac64c23f74e2f, type: 2}
   - {fileID: 11400000, guid: 7b48e73be66ea5c4aa5d19b5194ae3a8, type: 2}
   - {fileID: 11400000, guid: a3d66fad7772d1544837b49b547775e6, type: 2}
@@ -88,6 +89,7 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _recoveryConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
   _startingEquipment: []

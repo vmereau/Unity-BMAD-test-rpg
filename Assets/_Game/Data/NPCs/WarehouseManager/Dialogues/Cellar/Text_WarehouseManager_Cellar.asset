@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Cellar
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Does he. The Warden doesn't come down to my tally room, he sends the people he trusts. And you counted my crates straight, so I suppose I'd send you too.
+  text: My books are right. But the barge goods wait in the cellar, and I can't swear to what happens down there.
   nextNode: {fileID: 11400000, guid: f877eb304fcf2674aad4e851984ffc0e, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 061f6ccc0015b2146905a7f4309efee6

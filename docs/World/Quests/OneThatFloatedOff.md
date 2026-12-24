@@ -1,7 +1,7 @@
 # Quest Spec — OneThatFloatedOff
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day)
 > Spec path: `docs/World/Quests/OneThatFloatedOff.md`
 > Design with `/quests:design`, build with `/quests:implement OneThatFloatedOff`, check with `/quests:audit OneThatFloatedOff`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
@@ -215,3 +215,13 @@ Checked for dead ends:
 - **The crate rocks gently** on the water: a small loop on the model only. It doesn't drift.
 - **Colm:** a folder and a sheet in place of the nameless worker's. Scene instance, head, voice and routine kept.
 - **Voice:** all new lines play as subtitles until recorded.
+
+---
+
+## Implementation Checklist
+
+- [x] `Data/Quests/OneThatFloatedOff/Quest_OneThatFloatedOff`, facts in `Data/Facts/`, rewards `PlayerReward_OneThatFloatedOff_Returned / _Kept`
+- [x] `Item_BeerCrate` (script-built model in `Art/Environment/Camp/models/quest props/`, its icon is a render of it) and its pickup on the rocks by the far bank, moved by `WaterBob`
+- [x] Colm (npc-033, folder `Colm`, the former `CampWorker_Dock1`): `Crate`, `CrateReturn`, `CrateAfter`, `CrateAfterKept`, gate `Mem_Colm_GateHasCrate`; Hobb's talk opener `CrateThanks`
+- [x] Played: the offer, the swim, both endings. Not played: "I've already got it.", the failure (Colm dead)
+- [ ] Lines recorded

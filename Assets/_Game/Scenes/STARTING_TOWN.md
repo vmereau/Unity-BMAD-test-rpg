@@ -285,7 +285,7 @@ pieces: `Yard` and `ForgeStore`.
 
 - **`TimberYard/Yard`** (plot x −54..−31.8, z −24..2; `Prefabs/World/TimberYard/CLAUDE.md`, look `TIMBER_YARD_CONCEPTS.md`): logs
   roll from the gate road down the skids onto the saw stage under the bank (deck y 2.6, a way under it), planks dry in the
-  shed along the lane, the carpenters' shop opens on the wood road. The carpenter (`CampWorker_Timber7`) set the camp's bones until
+  shed along the lane, the carpenters' shop opens on the wood road. The carpenter (Marten, `CampWorker_Timber7`) set the camp's bones until
   the doctor came: the sick house (porch, ward with four cots, treatment room) on the south side, the dead-house in the pocket behind it.
 - The way in from the wood gate is x −46..−44, z 4.6 → −9; the passage to the dead-house runs at x −47.5 between the sick
   house and the bank. Keep both clear.
@@ -769,6 +769,7 @@ area. Pieces, place command and limits: `Prefabs/World/Warren/CLAUDE.md`; look:
   (`Ownership`), keyed for saves by `PersistentID` → `KilledFact_HobbsBox`, holds 8 gold, 2 bread and 1 apple, and its
   `ContainerTakeFact` sets `WorldFact_Hobb_BelongingsRummaged` (Hobb's talk opener).
 - `Spot_TentMate_Night` is inside the hut beside the stool, facing the door (unused since Hobb sleeps, below).
+- `PlayersZone/HobbsStool` (−2.25, 0.49, 44.02) is a `Seat` on the hut's stool: his evenings after the reveal's invitation. While they last the hut's area is legal.
 
 **Hobb sleeps (`spec-npc-routine-sleep`):**
 
@@ -788,7 +789,8 @@ Fifteen nameless workers (`NPCs/Workers/CampWorker_<Field|Quarry|Timber><1..5>`)
 (`NPCs/Company/CompanyGuard_<FarmWatch|QuarryRoad|SideEntrance|NorthPost|NightPatrol>`), all `NPC_base Variant` instances.
 Routines: `Scripts/AI/NPC/CLAUDE.md` → routine cast; data, heads, purses: `Data/NPCs/CampWorker/` and `Data/NPCs/CampGuard/`.
 Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_CompanyGuard_<Post>_<Post|Yard|Drill>`, routes
-`NpcPatrolRoutes/CompanyGuard_FarmWatch` and `_NightPatrol`.
+`NpcPatrolRoutes/CompanyGuard_FarmWatch`, `_NightPatrol` (his stroll through the camp) and `_NightPatrol_Fields` (his real round; at least 20 m
+from the barn door, where Venn stands 00–03).
 
 | Root (hand-owned) | Holds |
 |-------------------|-------|
@@ -939,6 +941,24 @@ What the player sent ahead (spec-stolen-belongings-quest; `docs/World/Quests/Sto
 nobody's, on the south side of the warehouse cellar's main room (17.35, 0.1, 51.3), inside `RA_WarehouseCellar`: opening it sets
 `WorldFact_Belongings_Found`. The root's `FactStock` fills it with the picked origin's belongings (done fact
 `WorldFact_Belongings_CrateFilled`); a `FactRemovedObject` hides it for the Wretch. It cuts its own hole in the NavMesh.
+
+---
+
+## Free worker path (`Quests/<QuestId>`, hand-owned)
+
+The quests of `docs/World/Areas/area-001/free-worker-path.md`. A thing not listed under a quest's root sits with its site.
+
+| Quest | In the scene |
+|---|---|
+| `PairOfCrutches` | `Camp/WretchesShelves/Seats/Seat_Fire_Wat` (−10.27, 0.60, 36.10), `WatCrutches` against the log once given |
+| `TheSweepings` | `Sack_Gerrit` (12.75, 0.72, −93.85) |
+| `LeftInTheMeadow` | `PimsScythe_Pickup` (75.29, 3.23, −129.20) |
+| `OneThatFloatedOff` | `BeerCrate_Pickup` (−13.00, −2.13, 90.30) between three rocks by the far bank |
+| `SnoringGuard` | `Spot_Ansel_ChoppingBlock` (14.45, 0.50, 16.60), `Camp/EastCourt/Seats/Seat_Fire_Ansel` (16.20, 0.49, 17.90), the bunkhouse's beds |
+| `OtherEndOfTheSaw` | `PlankStack` (−34.90, 0.29, −6.50), Emmet's `Camp/TimberYard/Seat_Shelter_Log` (−40.60, 0.32, −5.00) |
+| `WhatHarlTook` | `FishingFire` (108.60, −1.05, 11.20): the cove's fire pit burns while Harl fishes; his seat is on the cove's log |
+| `BetterWorkBetterFood` | `MovingList`, the book in the ledger room (−44.33, 1.93, −23.10); `MovedMensCart` (−6, 0.21, −43) and `ArchwaySeen` at the archway; `WatTaken`, `WatsCrutchesGone`, `JoryTaken`; `Seat_Fire_Jory` (−9.38, 0.60, 37.87); area `RA_GarrisonLedgerRoom` |
+| `ShutTheDoor` | `HobbsCandle` (−2.81, 1.21, 43.91), lit 21–02 once he has asked the player in (`CandleAfterInvitation`, `CandleHours`). Its light hangs in front of him (−1.55, 1.75, 44.05): at the wick his face stayed black |
 
 ---
 

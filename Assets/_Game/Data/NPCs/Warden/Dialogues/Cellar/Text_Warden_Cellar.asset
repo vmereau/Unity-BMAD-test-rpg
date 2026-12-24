@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Cellar
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Where the cargo starts. It leaves from the warehouse, so look under the warehouse. The cellar holds what waits for the barges, and nobody goes down there but the clerk and the guard.
+  text: Start at the docks. Most of what comes into this camp or leaves it goes by barge. If goods are going missing, somebody down there has seen something.
   nextNode: {fileID: 11400000, guid: bb8c21d202b2f304689aaaa51823170c, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: dc968d7fae56c2a4bbf75771d63f6582

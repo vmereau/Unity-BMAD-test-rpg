@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Cellar_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Here, the cellar key. Bring it back when you're done, and if you find something that isn't on my books, I'd rather hear it from you than from him.
+  text: You counted my crates straight, so here's the key. Bring it back when you're done.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: f877eb304fcf2674aad4e851984ffc0e

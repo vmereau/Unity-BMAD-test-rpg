@@ -80,14 +80,26 @@ namespace Game.Editor.QuestExplorer
                     }
                     foreach (var reader in root.GetComponentsInChildren<FactRemovedObject>(true))
                     {
-                        AddSceneReader(s, reader, FactLinkSource.FactRemovedObject, $"Removes object: {reader.name}");
-                        AddSceneArrayReaders(s, reader, FactLinkSource.FactRemovedObject, $"Removes object: {reader.name}", "_anyOfFacts");
+                        string does = new SerializedObject(reader).FindProperty("_shownWhileTrue").boolValue ? "Shows" : "Removes";
+                        AddSceneReader(s, reader, FactLinkSource.FactRemovedObject, $"{does} object: {reader.name}");
+                        AddSceneArrayReaders(s, reader, FactLinkSource.FactRemovedObject, $"{does} object: {reader.name}", "_anyOfFacts");
                     }
                     foreach (var seizure in root.GetComponentsInChildren<FactSeizure>(true))
                     {
                         AddSceneArrayReaders(s, seizure, FactLinkSource.FactSeizure, $"Seizes goods: {seizure.name}", "_facts");
                         AddSceneSetter(s, seizure, FactLinkSource.FactSeizure, $"Seizure done: {seizure.name}", "_doneFact");
                     }
+                    foreach (var readable in root.GetComponentsInChildren<ReadableObject>(true))
+                    {
+                        using var pages = new SerializedObject(readable);
+                        for (int p = 0; p < pages.FindProperty("_pages").arraySize; p++)
+                        {
+                            if (pages.FindProperty($"_pages.Array.data[{p}].topic").objectReferenceValue is DialogueNode page) s.ReadablePages.Add(page);
+                            AddSceneArrayReaders(s, readable, FactLinkSource.FactRemovedObject, $"Page to read: {readable.name}", $"_pages.Array.data[{p}].onlyIf");
+                        }
+                    }
+                    foreach (var shift in root.GetComponentsInChildren<WorkShift>(true))
+                        AddSceneSetter(s, shift, FactLinkSource.WorldFactTrigger, $"Work done: {shift.name}", "_doneFact");
                     foreach (var stock in root.GetComponentsInChildren<FactStock>(true))
                     {
                         AddSceneArrayReaders(s, stock, FactLinkSource.FactStock, $"Stocks items: {stock.name}", "_facts");
@@ -365,6 +377,8 @@ namespace Game.Editor.QuestExplorer
             if (!string.IsNullOrEmpty(seizureScriptGuid)) setterScripts[seizureScriptGuid] = (FactLinkSource.FactSeizure, "Seizure done", "_doneFact");
             string stockScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/FactStock.cs");
             if (!string.IsNullOrEmpty(stockScriptGuid)) setterScripts[stockScriptGuid] = (FactLinkSource.FactStock, "Stock added", "_doneFact");
+            string shiftScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/WorkShift.cs");
+            if (!string.IsNullOrEmpty(shiftScriptGuid)) setterScripts[shiftScriptGuid] = (FactLinkSource.WorldFactTrigger, "Work done", "_doneFact");
             string arenaScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/Arena/ArenaMatch.cs");
             if (!string.IsNullOrEmpty(arenaScriptGuid)) setterScripts[arenaScriptGuid] = (FactLinkSource.ArenaFight, "Arena: any win", "_anyWinFact");
             string saveScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/Core/Save/SaveSystem.cs");
@@ -412,7 +426,7 @@ namespace Game.Editor.QuestExplorer
                                     s.SceneFactReaders.Add(new FactLink
                                     {
                                         Fact = readFact, Kind = FactLinkKind.Reader, Source = FactLinkSource.FactRemovedObject,
-                                        ScenePath = path, Label = $"Removes object in {Path.GetFileNameWithoutExtension(path)}"
+                                        ScenePath = path, Label = $"{(block.Value.Contains("_shownWhileTrue: 1") ? "Shows" : "Removes")} object in {Path.GetFileNameWithoutExtension(path)}"
                                     });
                             killedScanText = killedScanText.Replace(block.Value, string.Empty);
                             continue;

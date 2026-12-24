@@ -1,7 +1,7 @@
 # Quest Spec — LeftInTheMeadow
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24, with his idea that Pell talked Pim into going)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day, with his idea that Pell talked Pim into going)
 > Spec path: `docs/World/Quests/LeftInTheMeadow.md`
 > Design with `/quests:design`, build with `/quests:implement LeftInTheMeadow`, check with `/quests:audit LeftInTheMeadow`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
@@ -269,3 +269,15 @@ Checked for dead ends:
   man, a player who took Pim's quest can say "You said the same thing to Pim." Pell: "I say it to everyone. It isn't an order, so nobody can say I
   gave one."
 
+---
+
+## Implementation Checklist
+
+- [x] `Data/Quests/LeftInTheMeadow/Quest_LeftInTheMeadow`, facts in `Data/Facts/`
+- [x] `Item_PimsScythe` and its pickup; script-built model `Art/Environment/Camp/models/quest props/Scythe.fbx` (a snath with two grips and the notch); its icon is a render of it
+- [x] Pim `Scythe`, `ScytheWolvesDead`, `ScytheReturn`, `ScythePell` and two gate memories; Pell `Scythe`; Hobb's talk opener `ScytheThanks`
+- [x] Pell's new answer in `WolvesAtTheFarm`: "You said the same thing to Pim." (`Mem_FarmReeve_GateHeardPim`), then back to the choice
+- [x] Rewards `PlayerReward_LeftInTheMeadow_Returned / _Pell`
+- [x] Scene `Quests/LeftInTheMeadow/PimsScythe_Pickup` at (75.3, −129.2), on the drag mark just past the beech: in the straw it can't be seen. A player standing 2 m before it is noticed in a few seconds, a sneaking one is not (over 8 m away, seen within 6)
+- [x] Played: both endings, wolves alive and dead, scythe found first, Hobb's thanks. Not played: Pell's new answer
+- [ ] Lines recorded

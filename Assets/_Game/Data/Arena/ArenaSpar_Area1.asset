@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.World.ArenaSparSO
   firstFighter: {fileID: 11400000, guid: e9bd15421188b504fa20e5ae7cba47c5, type: 2}
   secondFighter: {fileID: 11400000, guid: 10ca9e574b27424479bf2c26b653955f, type: 2}
+  firstTraining: {fileID: 11400000, guid: 14a6214a1930b024cbb51c0fb4873075, type: 2}
+  secondTraining: {fileID: 11400000, guid: ad257645c16101546a935bbb4973e308, type: 2}
   boutSeconds: {x: 20, y: 30}
   restSeconds: {x: 10, y: 15}
   markDistance: 1.5

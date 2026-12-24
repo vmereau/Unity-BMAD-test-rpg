@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_TentMate_Reveal_Offer1
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I need somebody who can go out at night and come back, and who the guards don't look at twice. I'm too old for it. It's dangerous. If they catch you, there won't be a fine. You'll go in under the keep with the others.
+  nextNode: {fileID: 11400000, guid: 13e0032c4d2b7b3438b570bab4e4ed91, type: 2}
+  _voiced: 1
+  _delivery: 0
+  _mood: 0
+  _id: a77a45e3b58f64d419fe1eeb7360b970

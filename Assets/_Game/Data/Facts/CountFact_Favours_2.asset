@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11697ee1efc0d994586562f0594037b8, type: 3}
+  m_Name: CountFact_Favours_2
+  m_EditorClassIdentifier: Game::Game.Core.CountFact
+  _facts:
+  - {fileID: 11400000, guid: 52aa21f3ce883c047895467aad3398ce, type: 2}
+  - {fileID: 11400000, guid: c4786459e76190440b54ba207a3d6764, type: 2}
+  - {fileID: 11400000, guid: fe75d3dca608ee341b13b87de55c56b8, type: 2}
+  - {fileID: 11400000, guid: 7d6606db78250f748b2a6ec3a81d7c0a, type: 2}
+  - {fileID: 11400000, guid: 4a4c2ebe2bb972b4491317326678a1e9, type: 2}
+  - {fileID: 11400000, guid: c77a2c566a9fb454cbcb73adc685b418, type: 2}
+  - {fileID: 11400000, guid: 3be72d2af5637d74aaee4478807fd018, type: 2}
+  - {fileID: 11400000, guid: 508086a54352f3843884a880e700ef88, type: 2}
+  - {fileID: 11400000, guid: 5352ac6fc3e4bba4b97da2e3bb489d28, type: 2}
+  - {fileID: 11400000, guid: c2302d88cd667164cbd40caebe50a4fa, type: 2}
+  _needed: 2

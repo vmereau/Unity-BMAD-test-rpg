@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_TentMate_Reveal_Offer
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: When you meet our people in the wild, they'll ask for your word. After that, the Company will surely know where you went, and you can't come back to it. Until then, tell nobody. Will you help us?
+  nextNode: {fileID: 0}
+  _voiced: 1
+  _delivery: 0
+  _mood: 0
+  _id: d0398cdc3e26ca04a9f2d8d4938effb3
+  choices:
+  - text: I'll help you.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 3bf6d34f7ae09024fb92f8a55f40f036, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 0a50c326fcc33d447a93ecc7cb09ec96, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs:
+    - kind: 3
+      faction: {fileID: 11400000, guid: 519729475708d99438f080794bb13f66, type: 2}
+      rankId: 
+      standing: 1
+  - text: I work for Voss.
+    requiredMemory: {fileID: 11400000, guid: 9d973e490cc1a584398cc2c8d1fa822c, type: 2}
+    nextNode: {fileID: 11400000, guid: eddb6ad37bab79b42a07b3f54d4f8e04, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 7f8333e919f2d8843a25edb696c799a3, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I work for Brann.
+    requiredMemory: {fileID: 11400000, guid: 74f21af893761834a8eca9e2fe85665e, type: 2}
+    nextNode: {fileID: 11400000, guid: 7de966e54665400489946f00c301d548, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Not yet.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: efa22705ef7d0d04aac7cc1b533adbf3, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

@@ -153,6 +153,8 @@
   reads the combat faction, so a Carrier gets Friendly gang NPCs and their assist). Combat lists mirror `Faction_Neutral`:
   hostile to Monsters and Bandits, both listing it back; not hostile to the Company.
 - **Catalog pair:** Company ↔ gang, Exclusive on (no fact), no shunning, not hostile.
+- **Third faction:** `Faction_Rebels` (id `rebels`, The Free Workers), discovered on `DialogueFact_TentMate_Reveal_Heard`, one rank. Its pair with the Company
+  is Exclusive only once `DialogueFact_SideChosen` is true (set by nothing yet): until then a player can be in both, as a spy.
 - **Joining:** Brann's ledger (`Data/NPCs/StashOwner/CLAUDE.md`, quest `CrewLedger`, `docs/World/Quests/CrewLedger.md`).
 - **Per-topic closing, no partial flag:** Company membership closes the gang's offers through
   `Data/Facts/Factions/FactionMemberFact_Company` in each offer memory's invalidation and the gang quests' failed parts

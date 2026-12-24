@@ -252,7 +252,7 @@ namespace Tests.EditMode
                 memories++;
                 Assert.That(memory.invalidationConditions, Has.Member(joined), memory.name);
             }
-            Assert.AreEqual(14, memories, "Brann's 12 + Ketch's pointer + WardenSide, nowhere else");
+            Assert.AreEqual(15, memories, "Brann's 12 + Ketch's pointer + WardenSide + Hobb's runner idea, nowhere else");
 
             foreach (var id in s_gateQuests)
             {

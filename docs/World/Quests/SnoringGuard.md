@@ -1,25 +1,26 @@
 # Quest Spec — SnoringGuard
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day)
 > Spec path: `docs/World/Quests/SnoringGuard.md`
 > Design with `/quests:design`, build with `/quests:implement SnoringGuard`, check with `/quests:audit SnoringGuard`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
 
-The guard who should patrol the worker camp at night walks into the East Court bunkhouse instead, takes a bed at random and
+The guard who should patrol the fields at night walks into the East Court bunkhouse instead, takes a bed at random and
 snores until morning. Everyone in there is annoyed, and Ansel, a woodcutter, can't stand it any more. Get the guard out. The
 quest is light and funny, and shows how slack the guards are.
 
 ## Story beats
 
-1. **Ansel** splits firewood in the East Court by day, exhausted. He asks for help.
+1. **Ansel** splits firewood in the East Court by day, exhausted. He only complains; the player offers to help.
 2. **The guard** comes into the bunkhouse at 21:00 and leaves at 06:00. Each night he takes another bed. If it's someone's
    bed, that man has to stand.
-3. **The player** wakes him, and has four ways to deal with him:
+3. **The player** wakes him, and has five ways to deal with him:
 
 | Way | What happens | Reward | Counts as a favour |
 |---|---|---|---|
-| "The sergeant's coming down the road." | He panics and goes back on patrol | 50 XP | Yes |
+| "I run errands for the Warden. Shall I tell him where you sleep?" (members of the Company only) | He panics and goes back on patrol | 50 XP | Yes |
+| "Somebody robs Pell's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?" (while `TitheBarnShortfall` runs) | He fears they'll say he was paid to look away, and goes back on patrol | 50 XP | Yes |
 | "Have a beer, and drink it on your rounds." (takes a beer) | He leaves happy | 50 XP | Yes |
 | "Get out, or I'll throw you out." | A fist fight. Win or lose, he goes back on patrol | 50 XP | Yes |
 | "Ten coins, and I'll let you sleep." | He pays, and keeps snoring there every night | 50 XP and 10 gold | No |
@@ -45,11 +46,11 @@ quest is light and funny, and shows how slack the guards are.
 
 | Asset name | Type | Key / trigger |
 |---|---|---|
-| `DialogueFact_Ansel_Snoring_Accepted` | `DialogueFact` | "I'll get him out." picked: starts the quest |
-| `DialogueFact_NightGuard_Bunk_Left` | `DialogueFact` | Set by the sergeant, beer and fight choices. The guard patrols all night again |
+| `DialogueFact_Ansel_Snoring_Accepted` | `DialogueFact` | "If you want, I can see what I can do." picked: starts the quest |
+| `DialogueFact_NightGuard_Bunk_Left` | `DialogueFact` | Set by the Warden, beer and fight choices. The guard patrols all night again |
 | `DialogueFact_NightGuard_Bunk_Fought` | `DialogueFact` | The fight choice (`extraFacts`) |
 | `DialogueFact_NightGuard_Bunk_Paid` | `DialogueFact` | "Ten coins, and I'll let you sleep." picked |
-| `DialogueFact_NightGuard_Bunk_Dealt` | `DialogueFact` | Set by all four (`extraFacts`) |
+| `DialogueFact_NightGuard_Bunk_Dealt` | `DialogueFact` | Set by all of them (`extraFacts`) |
 | `DialogueFact_Ansel_Snoring_Thanked` | `DialogueFact` | Ansel thanked the player. **The favour's credit** |
 | `DialogueFact_Ansel_Snoring_PaidHeard` | `DialogueFact` | Ansel's answer to the deal |
 | `DialogueFact_Ansel_Snoring_KilledHeard` | `DialogueFact` | Ansel's answer to the dead guard |
@@ -71,7 +72,7 @@ quest is light and funny, and shows how slack the guards are.
 ```
 startPart:
   fact:  DialogueFact_Ansel_Snoring_Accepted
-  entry: "A guard sleeps in the East Court bunkhouse every night and snores so loudly that nobody else can sleep. Ansel asked me to get him out."
+  entry: "A guard sleeps in the East Court bunkhouse every night and snores so loudly that nobody else can sleep. I told Ansel I'd see what I could do."
 
 completedParts:
   - fact:  DialogueFact_Ansel_Snoring_Thanked
@@ -127,12 +128,12 @@ npcs:
         dialogue_topic: Snoring
         dialogue:
           - Player: "You look like you haven't slept."
-          - NPC: "I haven't. None of us in the bunkhouse have. There's a guard who should be patrolling at night. He comes in at nine, takes any bed he likes, and snores until morning. Last night he took mine."
-          - NPC (choice prompt): "I can't stand it any more. If I throw him out, I'm the one they'll punish. Would you get him out?"
-          - Player: "I'll get him out."                 → A  [sets: DialogueFact_Ansel_Snoring_Accepted]
+          - NPC: "I haven't. None of us in the bunkhouse have. There's a guard who should be patrolling the fields at night. He comes in at nine, takes any bed he likes, and snores until morning. Last night he took mine."
+          - NPC (choice prompt): "If I throw him out myself, I'm the one they'll punish. So I lie there and listen to him."
+          - Player: "If you want, I can see what I can do."  → A  [sets: DialogueFact_Ansel_Snoring_Accepted]
           - Player: "Did you tell his sergeant?"        → B, then back to the choice
-          - Player: "Not now."                          → END
-          # A: NPC: "Thank you! He's in there from nine until six. You won't have to look for him. Just follow the noise."
+          - Player: "I hope you get some sleep."        → END
+          # A: NPC: "You'd do that? Thank you! I won't hold you to it, he's a guard after all. He's in there from nine until six. Just follow the noise."
           # B: NPC: "I did. He told me his guards don't sleep on duty, so I must have dreamt it. How? I can't sleep!"
 
       # Ansel's answer. Player line in the first three: "I talked to the guard."
@@ -150,17 +151,17 @@ npcs:
         unlock:     [DialogueFact_NightGuard_Bunk_Paid]
         invalidate: [DialogueFact_Ansel_Snoring_PaidHeard, KilledFact_CompanyGuard_NightPatrol]
         dialogue:
-          - NPC: "He told us. You took ten coins from him and left him in there. I asked you for help, and you made money out of it. Don't talk to me."   [sets: DialogueFact_Ansel_Snoring_PaidHeard]
+          - NPC: "He told us. You took ten coins from him and left him in there. You offered to help, and you made money out of our sleep. Don't talk to me."   [sets: DialogueFact_Ansel_Snoring_PaidHeard]
       - asset: Mem_Ansel_Snoring_Killed
         unlock:     [DialogueFact_Ansel_Snoring_Accepted, KilledFact_CompanyGuard_NightPatrol]
         invalidate: [DialogueFact_Ansel_Snoring_Thanked, DialogueFact_Ansel_Snoring_PaidHeard, DialogueFact_Ansel_Snoring_KilledHeard]
         dialogue:
           - Player: "That guard won't be back."
-          - NPC: "Because he's dead! I asked you to get him out of the bunkhouse, not to have him killed. He snored, that's all he did."   [sets: DialogueFact_Ansel_Snoring_KilledHeard]
+          - NPC: "Because he's dead! You said you'd see what you could do. I thought you'd talk to him! He snored, that's all he did."   [sets: DialogueFact_Ansel_Snoring_KilledHeard]
 
   - npc: NightGuard (Wilf)
     exists: partly (nameless `NPC_CompanyGuard_NightPatrol`: scene instance, head, patrol and purse exist; no sheet, no dialogue)
-    identity_notes: "Company guard, night patrol of the worker camp. Not cruel, just lazy, fond of beer and scared of his sergeant. Loud and friendly, and forgets what he was saying."
+    identity_notes: "Company guard, night patrol of the fields. Not cruel, just lazy, fond of beer and scared of his sergeant. Loud and friendly, and forgets what he was saying."
 
     memories:
       - asset: Mem_NightGuard_Bunk
@@ -170,12 +171,14 @@ npcs:
         dialogue:
           - Player: "This isn't your bed."
           - NPC (choice prompt): "I'm on patrol. I'm patrolling this bed. What do you want?"
-          - Player: "The sergeant's coming down the road."         → A  [sets: DialogueFact_NightGuard_Bunk_Left, DialogueFact_NightGuard_Bunk_Dealt]
+          - Player: "I run errands for the Warden. Shall I tell him where you sleep?"  [requires: Mem_NightGuard_GateRunner: FactionMemberFact_Company, closed by KilledFact_Warden]  → A  [sets: DialogueFact_NightGuard_Bunk_Left, DialogueFact_NightGuard_Bunk_Dealt]
+          - Player: "Somebody robs Pell's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?"  [requires: Mem_NightGuard_GateBarnThief: QuestFact_TitheBarnShortfall_Started, closed by _Completed, _Failed, KilledFact_FarmReeve]  → D  [sets the same facts]
           - Player: "Have a beer, and drink it on your rounds."    → B  [takes Item_Beer (giveToNpc); sets: DialogueFact_NightGuard_Bunk_Left, DialogueFact_NightGuard_Bunk_Dealt]
           - Player: "Get out, or I'll throw you out."              → closes, fist fight (DialogueBrawl)  [sets: DialogueFact_NightGuard_Bunk_Left, DialogueFact_NightGuard_Bunk_Fought, DialogueFact_NightGuard_Bunk_Dealt]
           - Player: "Ten coins, and I'll let you sleep."           → C  [sets: DialogueFact_NightGuard_Bunk_Paid, DialogueFact_NightGuard_Bunk_Dealt; gives 10 gold]
           - Player: "Go back to sleep."                            → END
-          # A: NPC: "The sergeant? Now? Where's my other boot? Tell him I was never here. No, tell him I'm on patrol!" END
+          # A: NPC: "You're Voss's runner? No, no, don't tell him! Look, I'm up, I've got my boots on, I'm patrolling. You never saw me in this bed." END
+          # D: NPC: "Robbed? On my rounds? Nobody told me! They'll say I was paid to look away. All right, I'm up. I was never in this bed, and I never slept." END
           # B: NPC: "A beer? You should have started with that. All right, I'm going. Which way was I patrolling?" END
           # C: NPC: "Ten coins for a bed, and nobody shouting at me? Done. Here. Shut the door, there's a draught." END
 
@@ -207,25 +210,25 @@ One `PlayerRewardSO` of type Dialogue: `DialogueFact_NightGuard_Bunk_Paid` gives
 
 ## Walkthrough
 
-1. East Court by day → "You look like you haven't slept." → "I'll get him out." → quest starts.
+1. East Court by day → "You look like you haven't slept." → "If you want, I can see what I can do." → quest starts.
 2. Bunkhouse at night → the snoring leads to the right bed → *Wake* → he gets up grumbling.
-3. Talk → "This isn't your bed." → one of the four ways.
+3. Talk → "This isn't your bed." → one of the ways above.
 4. Ansel, once he's up → "I talked to the guard." → completed. Kind endings: Hobb's line opens the next talk with him.
 
 Checked for dead ends:
 
-- "Not now" and "Go back to sleep" leave the topics open, and the guard is back every night.
+- "I hope you get some sleep." and "Go back to sleep" leave the topics open, and the guard is back every night.
 - Without a beer, that row is greyed out; the others always work.
 - The fight counts on the choice, so losing it doesn't block anything: he goes back on patrol either way.
 - By day the guard doesn't talk about the bed.
 
-**A side effect worth keeping:** while he snores, nobody patrols the worker camp after 21:00. Getting him out brings the night
-patrol back, so a player who sneaks at night pays a little for the good deed.
+**A side effect worth keeping:** while he snores, nobody patrols the fields at night, which leaves Venn free to empty Pell's barn
+(`TitheBarnShortfall`). Getting him out puts a guard with a torch in the fields. His round stays 20 m from the barn door, so Venn can still be caught.
 
 ## Prerequisites
 
-- **P1. A routine that follows a fact** (new, small): the guard patrols 20–21 and sleeps in the bunkhouse 21–06, and patrols
-  20–06 as today once `DialogueFact_NightGuard_Bunk_Left` is true. Routines can't change on a fact today. Other quests of the path can use it too.
+- **P1. A routine that follows a fact** (new, small): the guard strolls through the camp 20–21 and sleeps in the bunkhouse 21–06, and patrols
+  the fields 20–06 once `DialogueFact_NightGuard_Bunk_Left` is true. Routines can't change on a fact today. Other quests of the path can use it too.
 - **P2. A bed at random** (new, small): a sleep block with a list of beds, one chosen per night. Picked from the day number, so
   that saving and loading doesn't change it. A man who finds his bed taken stands instead, as the game already does.
 - **P3. A snoring sound** (new): a loop on the sleeping guard, loud enough to be heard from the court.
@@ -241,3 +244,15 @@ patrol back, so a player who sneaks at night pays a little for the good deed.
 ## Settled
 
 - After the ten coins, the guard keeps snoring in the bunkhouse every night for the rest of the game.
+
+---
+
+## Implementation Checklist
+
+- [x] `Data/Quests/SnoringGuard/Quest_SnoringGuard`, facts in `Data/Facts/`, rewards `PlayerReward_SnoringGuard_Thanked / _Paid / _PaidHeard`
+- [x] Ansel (npc-034, new): `Firewood`, `Snoring` and four last words; Wilf (npc-035, folder `NightGuard`, the former night patrol): `Bunk`; Hobb's talk opener `SnoringThanks`
+- [x] Routine that follows a fact: `onlyIf` / `unless` on an `NpcRoutine` block. Wilf strolls through the camp 20-21, sleeps in the bunkhouse 21-06, and patrols the fields 20-06 once `DialogueFact_NightGuard_Bunk_Left` is true. He takes another bed each night (`otherBeds`, `newBedEachNight`)
+- [x] Ansel goes to bed at 22 (the spec said 21), so that he can be asked about the guard once Wilf is in
+- [x] `SleepSound` plays the snore: `SFX_Snore_Loop`, a synthesized stand-in
+- [x] Played: the offer, Wilf in his bed, sent off, paid, the brawl, the last words. Not played: the beer, ten coins, Wilf killed, the fallback beds
+- [ ] Lines recorded

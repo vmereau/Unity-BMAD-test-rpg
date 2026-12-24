@@ -36,6 +36,13 @@ namespace Game.AI
         private const string PICKPOCKET_PROMPT = "Pickpocket";
         private const string NOTHING_TO_STEAL_REASON = "Target has nothing to pickpocket";
         private bool _closeEventWarned;
+
+        /// <summary>
+        /// While set, "Talk" opens this topic alone and then closes: what he is doing leaves him no time for the rest (e.g. a
+        /// man sparring in the ring). His talk openers wait. Set and cleared by whoever keeps him busy; never saved.
+        /// </summary>
+        public StartDialogueNode BusyTopic { get; set; }
+
         private static bool s_noPlayerWarned;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -200,6 +207,7 @@ namespace Game.AI
                 GameLog.Info(TAG, $"{gameObject.name} is not available until {_availableAfter.name} — dialogue blocked");
                 return;
             }
+            if (BusyTopic != null && RequestForcedTopic(BusyTopic)) return;
             if (TryPlayTalkOpener()) return;
             RaiseDialogueRequest(null);
         }

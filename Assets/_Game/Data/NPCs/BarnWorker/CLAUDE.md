@@ -68,8 +68,16 @@ Topics: `Greeting`, `BarnTalk` (one-shot).
 
 ---
 
+## Quest Role — TheSweepings (`docs/World/Quests/TheSweepings.md`)
+
+Giver. `Sweepings` hands over the sack; `SweepingsAfter` / `SweepingsAfterSold` twelve hours after it was given or sold.
+
+---
+
 ## Asset Reference
 
 | Asset | Path |
 |-------|------|
 | Scene | StartingTown `TitheBarnShortfall/BarnWorker_Gerrit` (NPC_base Variant instance). Routine: 06–21 Stand `Spot_BarnWorker_Threshing`, 21–06 Sleep `TitheBarnShortfall/BarnWorkerBed` (next to Pim's) |
+
+Once Wat is gone to the fort, Gerrit names Jory in his place (`Sweepings_Jory`, `SweepingsAfterJory`).

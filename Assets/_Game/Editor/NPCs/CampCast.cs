@@ -108,6 +108,7 @@ namespace Game.Editor.NPCs
             ["Spot_CampWorker_Timber7_Evening"] = new Place(-0.2f, 0f, 14.2f, -133f),
             ["Spot_CampWorker_Timber7_Shop"] = new Place(-37.2f, 0.55f, -1.5f, 0f),
             ["Spot_CampWorker_Timber7_Porch"] = new Place(-42f, 0.62f, -9f, 180f),
+            ["Spot_Ansel_ChoppingBlock"] = new Place(14.45f, 0.47f, 16.6f, 270f),        // the east court's block
             ["Spot_Doctor_Porch"] = new Place(-42.4f, 0.85f, -11.4f, 10f),
             ["Spot_Doctor_Treatment"] = new Place(-44.9f, 0.85f, -14.35f, 90f),
             ["Spot_Doctor_Ward"] = new Place(-41.8f, 0.85f, -14.5f, 135f),
@@ -153,12 +154,15 @@ namespace Game.Editor.NPCs
             ["Stoneworks3"] = new BedPlace(STONES + "/Hut_3/FloorBed", 38f, 0.89f, 7.63f),
             ["Shelves1"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/Hovel_1/Goods/FloorBed", -12.26f, 0.05f, 30.4f),
             ["Shelves4"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/Hovel_4/Goods/FloorBed", -23.86f, 0.6f, 34.9f),
+            ["ShelvesLeanTo"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/LeanTo/Goods/FloorBed", -9.2f, 0.6f, 42.5f),
+            ["ShelvesAlcove2"] = new BedPlace(TENTS + "/WretchesCorner/Shelves/Pieces/Alcove_2/Goods/FloorBed", -26.6f, 0.6f, 45.1f),
             ["WarrenShed"] = new BedPlace(TENTS + "/Warren/Pieces/SleepingShed/Goods/FloorBed", -31.91f, 0.44f, 10.65f),
             ["WarrenStilt"] = new BedPlace(TENTS + "/Warren/Pieces/StiltHut/Goods/FloorBed", -32.4f, 0.5f, 21.02f),
             ["SergeantsCot"] = new BedPlace("/Camp/Garrison/Interior/SergeantsCot/Bed_SickCot_0", -12f, 0.28f, -30.62f),
             ["ClerksBed"] = new BedPlace("/Camp/Garrison/Interior/ClerksBed/Bed_Good_Rust_0", -36.76f, 1.12f, -21.2f),
             ["SideEntranceBunk"] = new BedPlace("/Camp/Garrison/GuardBed_SideEntrance", -23.35f, 0.77f, -43.16f),
             ["KeepersBed"] = new BedPlace(TAVERN + "/KeeperRoom/Bed_Good_Rust_0", -26.7f, 4.05f, -27.6f),
+            ["BunkhouseDoor"] = new BedPlace("/Camp/EastCourt/Interior/Bunkhouse/Bed_WorkerPallet_4", 10.9f, 0.47f, 15.32f),
             ["DoctorsBed"] = new BedPlace(SICK + "/DoctorsBed/Bed_Good_0", -44.5f, 0.85f, -13.06f),
         };
 
@@ -183,14 +187,14 @@ namespace Game.Editor.NPCs
                 Eat("Noon", 12, 13, MESS + "/Table_1/Bench_1N/Seat_C", MESS + "/Table_1"),
                 Work(13, 19, NpcWorkKind.Chop, "Spot_CampWorker_Timber6_ChoppingBlock"),
                 Eat("Supper", 19, 20, MESS + "/Table_4/Bench_4S/Seat_A", MESS + "/Table_4"), Talk("Evening", 20, 22, "Spot_CampWorker_Timber6_Evening")),
-            Worker("CampWorker_Timber7", "WorkerG", "Weathered", "Male1_Wyatt", 13, new[] { ("Item_WhittledFigure", 1, false), ("Item_Bread", 1, false) },
+            As(Worker("CampWorker_Timber7", "WorkerG", "Weathered", "Male1_Wyatt", 13, new[] { ("Item_WhittledFigure", 1, false), ("Item_Bread", 1, false) },
                 Sleep(22, 6, "WarrenStilt"), Work(6, 12, NpcWorkKind.Chop, "Spot_CampWorker_Timber7_Shop"), Talk("Noon", 12, 13, "Spot_CampWorker_Timber7_Porch"),
                 Work(13, 19, NpcWorkKind.Chop, "Spot_CampWorker_Timber7_Shop"),
-                Eat("Supper", 19, 20, MESS + "/Table_4/Bench_4N/Seat_C", MESS + "/Table_4"), Talk("Evening", 20, 22, "Spot_CampWorker_Timber7_Evening")),
-            Worker("CampWorker_Dock1", "WorkerE", "Deep", "Male2_Sawyer", 8, new[] { ("Item_Beer", 1, false), ("Item_BoneDice", 1, false) },
+                Eat("Supper", 19, 20, MESS + "/Table_4/Bench_4N/Seat_C", MESS + "/Table_4"), Talk("Evening", 20, 22, "Spot_CampWorker_Timber7_Evening")), "Carpenter", "Marten"),
+            As(Worker("CampWorker_Dock1", "WorkerE", "Deep", "Male2_Sawyer", 8, new[] { ("Item_Beer", 1, false), ("Item_BoneDice", 1, false) },
                 Sleep(22, 5, "Shelves1"), Patrol("Rounds", 5, 11, "CampWorker_Dock1"),
                 Eat("Noon", 11, 12, MESS + "/Table_5/Bench_5S/Seat_A", MESS + "/Table_5"), Patrol("Rounds", 12, 19, "CampWorker_Dock1"),
-                Eat("Tavern", 19, 22, TAVERN + "/Table_Window/Seat_TableBench_0/Seat_C", TAVERN + "/Table_Window")),
+                Eat("Tavern", 19, 22, TAVERN + "/Table_Window/Seat_TableBench_0/Seat_C", TAVERN + "/Table_Window")), "Colm", "Colm"),
 
             Guard("CompanyGuard_Sergeant", "GuardC", "Fair", "Male1_Wyatt", true, 39, false, new[] { ("Item_Bread", 1, false), ("Item_ClayPipe", 1, false) },
                 Sleep(21, 6, "SergeantsCot"), Stand("Gate", 6, 8, "Spot_Garrison_Sergeant"), Patrol("Rounds", 8, 12, "CompanyGuard_Sergeant"),
@@ -216,6 +220,15 @@ namespace Game.Editor.NPCs
                 Sleep(22, 6, "DoctorsBed"), Stand("Treatment", 6, 8, "Spot_Doctor_Treatment"), Stand("Ward", 8, 12, "Spot_Doctor_Ward"),
                 Talk("Noon", 12, 13, "Spot_Doctor_Porch"), Stand("Ward", 13, 19, "Spot_Doctor_Ward"),
                 Sit("Evening", 19, 22, SICK + "/DoctorsStool/Seat_KitStool_0/Seat")),
+
+            // The free worker path (docs/World/Areas/area-001/free-worker-path.md).
+            As(Named("Wat", "Wat", "Workers", "Weathered", "Male3_Philip", 3, new[] { ("Item_Bread", 1, false) },
+                Sleep(22, 6, "ShelvesLeanTo"), Sit("Fire", 6, 22, "/Camp/WretchesShelves/Seats/Seat_Fire_Wat")), "Wat", "Wat", "WorkerD"),
+            As(Named("Jory", "Jory", "Workers", "Fair", "Male2_Sawyer", 2, new[] { ("Item_Onion", 1, false) },
+                Sleep(22, 6, "ShelvesAlcove2"), Sit("Fire", 6, 22, "/Camp/WretchesShelves/Seats/Seat_Fire_Jory")), "Jory", "Jory", "WorkerF"),
+            As(Named("Ansel", "Ansel", "Workers", "Olive", "Male3_Philip", 6, new[] { ("Item_WorkersSandwich", 1, false) },
+                Sleep(22, 7, "BunkhouseDoor"), Work(7, 12, NpcWorkKind.Chop, "Spot_Ansel_ChoppingBlock"), Sit("Noon", 12, 13, "/Camp/EastCourt/Seats/Seat_Fire_Ansel"),
+                Work(13, 19, NpcWorkKind.Chop, "Spot_Ansel_ChoppingBlock"), Sit("Fire", 19, 22, "/Camp/EastCourt/Seats/Seat_Fire_Ansel")), "Ansel", "Ansel", "WorkerC"),
         };
 
         /// <summary>The Company's areas a Neutral man of the cast works in: he must be one of the owners, or he is put out of his own room.</summary>
@@ -246,6 +259,16 @@ namespace Game.Editor.NPCs
             Name = name, DisplayName = displayName, Trade = Trade.Named, Folder = name, Group = group, Head = name, Tone = tone, Voice = voice,
             Purse = purse, Carries = carries, Day = day,
         };
+
+        /// <summary>A man who got a name and a sheet of his own (a quest's), or a named one who borrows a face: his object in the scene and his asset keep
+        /// their names.</summary>
+        private static Member As(Member man, string folder, string displayName, string head = null)
+        {
+            man.Folder = folder;
+            man.DisplayName = displayName;
+            if (head != null) man.Head = head;
+            return man;
+        }
 
         private static Block Sleep(int start, int end, string bed) => new Block { Label = "Sleep", Start = start, End = end, Activity = NpcActivity.Sleep, Bed = bed };
         private static Block Work(int start, int end, NpcWorkKind kind, string spot) => new Block { Label = "Work", Start = start, End = end, Activity = NpcActivity.Work, Work = kind, Spot = spot };

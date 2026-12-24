@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_UnderkeepDay_Men
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: They work. That's all I've been told. I have the day post, and I've never seen one come out, so they must let them out at night.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 6db2ba64b7b59d6468acee9611bdedec
+  choices:
+  - text: The night guard says they come out by day.
+    requiredMemory: {fileID: 11400000, guid: c6259eba4f55e8e40a5f89d738b4c535, type: 2}
+    nextNode: {fileID: 11400000, guid: bc91d21bc84341f47a27bcfb81978ada, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 9acd2dde6808ab347a77b53b584fb5c2, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: And their bedding?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 0795660fcb2dad34bbb2d867ad9ba210, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 9acd2dde6808ab347a77b53b584fb5c2, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I see.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 9acd2dde6808ab347a77b53b584fb5c2, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

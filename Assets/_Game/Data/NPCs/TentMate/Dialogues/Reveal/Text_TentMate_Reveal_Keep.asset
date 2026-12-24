@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_TentMate_Reveal_Keep
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I don't know. Nobody who went in there has come back to tell us. But they're our people, and the day we take that fort, we go in and look for them.
+  nextNode: {fileID: 11400000, guid: 6352af8e90f4ce54cbd536f30c07bc7f, type: 2}
+  _voiced: 1
+  _delivery: 0
+  _mood: 0
+  _id: c7239ad7eebf97f4b992aad3d37ebae2

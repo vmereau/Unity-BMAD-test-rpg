@@ -32,6 +32,19 @@ MonoBehaviour:
     hideWhenMissing: 0
     signal: {fileID: 0}
     factionActs: []
+  - text: You said the same thing to Pim.
+    requiredMemory: {fileID: 11400000, guid: e074bfba175253143988ebb7b38bac10, type: 2}
+    nextNode: {fileID: 11400000, guid: 0ff1a3ff2a098b94cb844ec506e1042e, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
   - text: Why has nobody gone to look for him?
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: 2f2fab7e077fde04686611ce9db507ca, type: 2}

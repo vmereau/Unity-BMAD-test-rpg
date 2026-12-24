@@ -1,13 +1,13 @@
 # Quest Spec — TheSweepings
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day)
 > Spec path: `docs/World/Quests/TheSweepings.md`
 > Design with `/quests:design`, build with `/quests:implement TheSweepings`, check with `/quests:audit TheSweepings`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
 
 Old Gerrit has a sack of grain swept off the threshing floor. Reeve Pell says it's too dirty to count, and wants it on the dung
-heap. Gerrit would rather see it eaten, but a worker seen with a sack of grain is taken for a thief. The player carries it to
+heap. Gerrit would rather see it eaten, but he is out in the fields all day and has no time to carry it. The player carries it to
 the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
 
 ## Story beats
@@ -30,7 +30,7 @@ the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
 | `questId` | `TheSweepings` |
 | `title` | The Sweepings |
 | `giver` | Gerrit |
-| `description` | Gerrit has a sack of grain swept off the threshing floor. Reeve Pell wants it thrown on the dung heap. Gerrit wants it to go to the men of the Wretches' Corner, who don't have enough to eat, but a worker seen carrying grain is taken for a thief. |
+| `description` | Gerrit has a sack of grain swept off the threshing floor. Reeve Pell wants it thrown on the dung heap. Gerrit wants it to go to the men of the Wretches' Corner, who don't have enough to eat, but he's out in the fields all day and can't take it himself. |
 
 ---
 
@@ -135,7 +135,7 @@ npcs:
           - Player: "Why don't you take it?"         → B, then back to the choice
           - Player: "Not now."                       → END
           # A: NPC: "Good. Ask for Wat, he sits by the fire down there. He'll share it out fairly. And tell him to pick the stones out first, he's got few enough teeth."
-          # B: NPC: "Think about it. A worker walks through the gate with a sack of grain on his back. No guard will ask whose it is. He'll call me a thief and be done with it. You're new, and you don't work in the fields."
+          # B: NPC: "Because I haven't got the time. I'm out in the fields from morning until evening, and Pell notices when a man misses work. If I wait until I'm free, the mice will have it."
 
       - asset: Mem_BarnWorker_SweepingsAfter
         unlock:     [DialogueFact_Wat_Sweepings_Given, ElapsedFact_Sweepings_Settled_12h]
@@ -238,3 +238,15 @@ Checked for dead ends:
 
 - **Wat can be taken to the fort** (`BetterWorkBetterFood`). Jory, the other man at Wat's fire, then takes the sack in his place, and it
   still counts. Lines and facts: that spec, *What it changes in the other quests*.
+
+---
+
+## Implementation Checklist
+
+- [x] `Data/Quests/TheSweepings/Quest_TheSweepings`, facts in `Data/Facts/`
+- [x] `Item_GrainSweepings`; its icon is a render of the pack's grain sack, a stand-in for a painted one
+- [x] Gerrit `Sweepings`, `SweepingsAfter`, `SweepingsAfterSold`; Wat `Sweepings`; Aldric `Sweepings`; Hobb's talk opener `SweepingsThanks`
+- [x] Rewards `PlayerReward_TheSweepings_Accepted / _Given / _Sold` (paid on the outcome facts, not on the quest's end)
+- [x] Scene `Quests/TheSweepings/Sack_Gerrit`, hidden once accepted
+- [x] Played: both endings, Gerrit's closing lines the next day, Hobb's thanks
+- [ ] Lines recorded

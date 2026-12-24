@@ -125,5 +125,43 @@ namespace Tests.EditMode
             Assert.IsFalse(NpcRoutineSchedule.ShouldWalkOnFromPartialEnd(40f, 0.5f, 0.3f)); // no progress: unreachable
             Assert.IsFalse(NpcRoutineSchedule.ShouldWalkOnFromPartialEnd(0.9f, 0.5f, float.PositiveInfinity)); // arrived
         }
+
+        [Test]
+        public void NightOf_IsTheSameBeforeAndAfterMidnight()
+        {
+            const double HOUR = 3600d, DAY = 86400d;
+            Assert.AreEqual(NpcRoutineSchedule.NightOf(22 * HOUR, 21), NpcRoutineSchedule.NightOf(DAY + 5 * HOUR, 21));
+            Assert.AreEqual(NpcRoutineSchedule.NightOf(22 * HOUR, 21) + 1, NpcRoutineSchedule.NightOf(DAY + 21 * HOUR, 21));
+            Assert.GreaterOrEqual(NpcRoutineSchedule.NightOf(0d, 21), 0);
+        }
+
+        [Test]
+        public void BedOfNight_NeverTwiceInARow_AndUsesThemAll()
+        {
+            var used = new HashSet<int>();
+            for (int night = 1; night <= 60; night++)
+            {
+                int bed = NpcRoutineSchedule.BedOfNight(night, 5);
+                Assert.That(bed, Is.InRange(0, 4));
+                Assert.AreNotEqual(NpcRoutineSchedule.BedOfNight(night - 1, 5), bed, $"night {night}");
+                Assert.AreEqual(bed, NpcRoutineSchedule.BedOfNight(night, 5));
+                used.Add(bed);
+            }
+            Assert.AreEqual(5, used.Count);
+            Assert.AreEqual(0, NpcRoutineSchedule.BedOfNight(12, 1));
+        }
+
+        [Test]
+        public void FactBlock_NoWorldState_OnlyIfIsClosed_UnlessIsOpen()
+        {
+            var fact = ScriptableObject.CreateInstance<Game.Core.DialogueFact>();
+            var onlyIf = new List<NpcRoutineBlock> { Block(21, 6), Block(21, 6) };
+            onlyIf[0].onlyIf = fact;
+            Assert.AreEqual(1, NpcRoutineSchedule.FindBlock(onlyIf, 22));
+            var unless = new List<NpcRoutineBlock> { Block(21, 6), Block(21, 6) };
+            unless[0].unless = fact;
+            Assert.AreEqual(0, NpcRoutineSchedule.FindBlock(unless, 22));
+            Object.DestroyImmediate(fact);
+        }
     }
 }

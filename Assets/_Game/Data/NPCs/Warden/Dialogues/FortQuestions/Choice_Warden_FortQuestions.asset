@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Warden_FortQuestions
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Then somebody hasn't enough work to do. Those men are fed and housed, and that's all this camp needs to know. Who's asking?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: c311f01cd28f6d84a99ec52e043ec32c
+  choices:
+  - text: Old Hobb.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 3e64fd741d9c41443a714e67f342ec5d, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: c8a657b4940a59e48a6cfb011feb8daf, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Nobody. I was curious myself.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: ce351fb5c8200da4da5f4eb7fdf006e1, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: I didn't catch his name.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: ce351fb5c8200da4da5f4eb7fdf006e1, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

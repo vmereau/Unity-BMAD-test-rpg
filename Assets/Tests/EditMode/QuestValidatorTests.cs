@@ -230,6 +230,20 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void V4_DialogueFactSetOnAPageReadInTheWorld_IsClean()
+        {
+            var fact = Make<DialogueFact>().Init("Read");
+            var names = Make<ChoiceDialogueNode>();
+            names.choices = new[] { new ChoiceOption { text = "Close", dialogueFact = fact } };
+            var page = Make<StartDialogueNode>();
+            page.nextNode = names;
+            _sources.DialogueNodes = new DialogueNode[] { page, names };
+            _sources.ReadablePages.Add(page);
+            _quest.completedParts.Add(Part(fact));
+            Assert.IsFalse(Validate().Any(i => i.Rule == "V4"));
+        }
+
+        [Test]
         public void V5_KilledFactSharedByTwoSceneEntities_IsWarning()
         {
             var other = new GameObject("Spider2");

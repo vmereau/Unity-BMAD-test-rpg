@@ -70,6 +70,12 @@ Topics: `Greeting`, `BarnTalk` (one-shot), `BarnTalkAgain` (repeat).
 
 ---
 
+## Quest Role — LeftInTheMeadow (`docs/World/Quests/LeftInTheMeadow.md`)
+
+Giver. `Scythe`, or `ScytheWolvesDead` once the wolves are dead; `ScytheReturn`; `ScythePell` if Pell got it. None of it once he is blamed for the grain.
+
+---
+
 ## Asset Reference
 
 | Asset | Path |

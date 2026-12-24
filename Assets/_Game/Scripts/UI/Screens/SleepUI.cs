@@ -178,6 +178,21 @@ namespace Game.UI
             if (!_sleeping) _sleepRoutine = null; // already finished (zero-length fade)
         }
 
+        /// <summary>
+        /// The fade alone, with no hour picker, for hours spent on something else than sleep (<c>SleepSystem.PassTime</c>): to black,
+        /// <paramref name="atBlack"/> (the time skip), black for <paramref name="holdSeconds"/>, <paramref name="beforeLight"/> (everybody is in
+        /// place by then), back, then <paramref name="done"/> with the screen closed. False when a sleep is already on screen.
+        /// </summary>
+        public bool PlayPassing(float holdSeconds, Action atBlack, Action beforeLight, Action done)
+        {
+            if (IsOpen) return false;
+            OnScreenOpen();
+            _sleeping = true;
+            _sleepRoutine = StartCoroutine(PassingCoroutine(holdSeconds, atBlack, beforeLight, done));
+            if (!_sleeping) _sleepRoutine = null;
+            return true;
+        }
+
         public void OnScreenOpen()
         {
             CursorManager.Unlock();
@@ -195,12 +210,29 @@ namespace Game.UI
         private IEnumerator SleepCoroutine(Action atBlack)
         {
             yield return FadeCoroutine(0f, 1f);
-            // A throwing listener must not leave the screen black with save / load blocked.
-            try { atBlack?.Invoke(); }
-            catch (Exception e) { GameLog.Error(TAG, $"Sleep callback failed: {e}"); }
+            Run(atBlack);
             yield return FadeCoroutine(1f, 0f);
             _sleepRoutine = null;
             Close();
+        }
+
+        private IEnumerator PassingCoroutine(float holdSeconds, Action atBlack, Action beforeLight, Action done)
+        {
+            yield return FadeCoroutine(0f, 1f);
+            Run(atBlack);
+            for (float t = 0f; t < holdSeconds; t += Time.unscaledDeltaTime) yield return null;
+            Run(beforeLight);
+            yield return FadeCoroutine(1f, 0f);
+            _sleepRoutine = null;
+            Close();
+            Run(done);
+        }
+
+        // A throwing listener must not leave the screen black with save / load blocked.
+        private static void Run(Action step)
+        {
+            try { step?.Invoke(); }
+            catch (Exception e) { GameLog.Error(TAG, $"Sleep callback failed: {e}"); }
         }
 
         // Unscaled: a pause menu can't freeze the screen black.

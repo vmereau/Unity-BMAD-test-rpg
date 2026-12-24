@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_BarnWorker_Sweepings_Why
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Because I haven't got the time. I'm out in the fields from morning until evening, and Pell notices when a man misses work. If I wait until I'm free, the mice will have it.
+  nextNode: {fileID: 11400000, guid: 867a96a196cbb1a4484b9636e5b40fa7, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: 7ce46ce1f6a0a0e43be615c65b7ab0ea

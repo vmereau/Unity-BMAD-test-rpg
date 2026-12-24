@@ -2616,6 +2616,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3d05c1f987e53cd44bebd86336357190, type: 2}
   - {fileID: 11400000, guid: e07f4f669f9c4094596b68415c521e9c, type: 2}
   - {fileID: 11400000, guid: 14f364d670a7179489f31efeb1ca09fe, type: 2}
+  - {fileID: 11400000, guid: de6b8478c1114f84aba09506113da0b7, type: 2}
+  - {fileID: 11400000, guid: 208f7e7181ebcfd44982e66c0acb51cb, type: 2}
+  - {fileID: 11400000, guid: 71c5611360514f44b876aaf0f367d18c, type: 2}
+  - {fileID: 11400000, guid: 8ee0fdcb239dde6448d1c08131403f9f, type: 2}
+  - {fileID: 11400000, guid: 1943452166b6dbd43b03839c6961e611, type: 2}
+  - {fileID: 11400000, guid: 1d0d3d1656613ac4ebd063908aae8ad4, type: 2}
+  - {fileID: 11400000, guid: f296c52f43a93a64a99da5a2c227d5a7, type: 2}
+  - {fileID: 11400000, guid: 8f37bf18eabe8d641a9cdf3b6dd0e924, type: 2}
+  - {fileID: 11400000, guid: b86307f35879cad47b6aae1485c9d094, type: 2}
   _listPanel: {fileID: 1334935607466577709}
   _infoPanel: {fileID: 1052129274159568305}
   _onQuestStarted: {fileID: 11400000, guid: 67aad4bc5c2e30b4aaed68fd09a6b30e, type: 2}

@@ -22,6 +22,14 @@ is not droppable (the drop is skipped with a `GameLog` warning).
 
 ---
 
+## Quest items (`QuestItemWriter`)
+
+MCP: `Game.Editor.QuestItemWriter.Write(name, displayName, description, modelPath, iconEuler)` makes `Data/Items/Quest/Item_<Name>` (never sold,
+dropped or put away) with an icon rendered from its model. `WritePickup(...)` also makes the world prefab, kinematic. Add a
+`SaveableObject` on the scene instance, or a load brings the item back.
+
+---
+
 ## Gold coin (`Item_Gold`, spec-gold-coin-model)
 
 One pickup = one gold = one coin at true size (4.8 cm, `Art/Items/Gold/GoldCoin.fbx`), on the bottom of a 14 cm pickup box:

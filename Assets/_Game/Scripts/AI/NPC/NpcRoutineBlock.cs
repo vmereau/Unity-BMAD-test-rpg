@@ -52,6 +52,10 @@ namespace Game.AI
         public string label;
         [Range(0, 23)] public int startHour;
         [Range(0, 23)] public int endHour;
+        [Tooltip("Optional: the block only counts while this fact is true. The next matching block of the list takes over otherwise.")]
+        public Game.Core.Fact onlyIf;
+        [Tooltip("Optional: the block stops counting once this fact is true.")]
+        public Game.Core.Fact unless;
         public NpcActivity activity;
         [Tooltip("Where the NPC stands (position + facing). Empty = its spawn spot. Patrol uses it only when it has no waypoints.")]
         public Transform spot;
@@ -59,19 +63,30 @@ namespace Game.AI
         public List<Transform> waypoints = new List<Transform>();
         [Tooltip("Sleep: the bed slept in (needs its NPC approach + sleep anchor). Missing = stands at the spot instead.")]
         public Game.World.Bed bed;
+        [Tooltip("Sleep, optional: other beds. The first free one is taken when somebody lies in his own.")]
+        public List<Game.World.Bed> otherBeds = new List<Game.World.Bed>();
+        [Tooltip("Sleep, with other beds: he has no bed of his own. Each night he takes another one of the list, never the same twice in a row.")]
+        public bool newBedEachNight;
         [Tooltip("Work: what the NPC does at its spot (clip + tool from the NPC's NpcActivityCatalogSO).")]
         public NpcWorkKind workKind;
         [Tooltip("Sit / Eat: the seat sat on (approach + sit anchor). Missing or taken = stands at the seat's approach / the spot.")]
         public Game.World.Seat seat;
         [Tooltip("Sit / Eat, optional: the other places of the table. The first free one is taken when the seat has someone on it.")]
         public List<Game.World.Seat> otherSeats = new List<Game.World.Seat>();
+
+        // No world state loaded (a region played alone): every fact reads false.
+        private static bool IsTrue(Game.Core.Fact fact) =>
+            Game.Core.WorldStateManager.Instance != null && Game.Core.WorldStateManager.Instance.GetFact(fact);
+
+        /// <summary>True while the block's facts allow it (none set = always). The hours are not looked at.</summary>
+        public bool IsAllowed => (onlyIf == null || IsTrue(onlyIf)) && (unless == null || !IsTrue(unless));
     }
 
     /// <summary>Pure helpers for <see cref="NpcRoutine"/>. Tested by <c>NpcRoutineScheduleTests</c>.</summary>
     public static class NpcRoutineSchedule
     {
         /// <summary>
-        /// Index of the first block containing <paramref name="hour"/>, or -1. Start inclusive, end exclusive,
+        /// Index of the first allowed block (<see cref="NpcRoutineBlock.IsAllowed"/>) containing <paramref name="hour"/>, or -1. Start inclusive, end exclusive,
         /// wraps midnight (21 → 6); start == end covers the whole day.
         /// </summary>
         public static int FindBlock(IReadOnlyList<NpcRoutineBlock> blocks, int hour)
@@ -80,7 +95,7 @@ namespace Game.AI
             for (int i = 0; i < blocks.Count; i++)
             {
                 NpcRoutineBlock b = blocks[i];
-                if (b != null && Game.Core.GameTime.IsHourInWindow(b.startHour, b.endHour, hour)) return i;
+                if (b != null && Game.Core.GameTime.IsHourInWindow(b.startHour, b.endHour, hour) && b.IsAllowed) return i;
             }
             return -1;
         }
@@ -90,7 +105,7 @@ namespace Game.AI
         {
             if (blocks == null) return -1;
             for (int i = 0; i < blocks.Count; i++)
-                if (blocks[i] != null && blocks[i].startHour == blocks[i].endHour) return i;
+                if (blocks[i] != null && blocks[i].startHour == blocks[i].endHour && blocks[i].IsAllowed) return i;
             return -1;
         }
 
@@ -111,6 +126,27 @@ namespace Game.AI
                 if (length > bestLength) { bestLength = length; best = b.endHour; }
             }
             return best;
+        }
+
+        /// <summary>
+        /// Number of the night (or day) a block starting at <paramref name="startHour"/> belongs to at that world time: the same
+        /// before and after midnight, so a bed picked by it doesn't change while he sleeps, nor on a load.
+        /// </summary>
+        public static int NightOf(double worldSeconds, int startHour) =>
+            Math.Max(0, (int)Math.Floor((worldSeconds - startHour * Game.Core.GameTime.SECONDS_PER_HOUR) / Game.Core.GameTime.SECONDS_PER_DAY) + 1);
+
+        /// <summary>Which of <paramref name="count"/> beds on that night: looks random, always the same for a night, never the night before's.</summary>
+        public static int BedOfNight(int night, int count)
+        {
+            if (count <= 1) return 0;
+            uint index = 0;
+            for (uint n = 1; n <= night; n++)
+            {
+                uint hash = n * 2654435761u;
+                hash ^= hash >> 15;
+                index += 1u + hash % (uint)(count - 1);   // a step of 1 to count - 1: never back on the same bed
+            }
+            return (int)(index % (uint)count);
         }
 
         /// <summary>

@@ -38,7 +38,7 @@ namespace Game.Editor.NPCs
         private static readonly Dictionary<CampCast.Trade, string> Templates = new Dictionary<CampCast.Trade, string>
         {
             [CampCast.Trade.Worker] = $"{CampCast.NPCS}/CampWorker/NPC_CampWorker_Quarry1.asset",
-            [CampCast.Trade.Guard] = $"{CampCast.NPCS}/CampGuard/NPC_CompanyGuard_NightPatrol.asset",
+            [CampCast.Trade.Guard] = $"{CampCast.NPCS}/CampGuard/NPC_CompanyGuard_SideEntrance.asset",
             [CampCast.Trade.Named] = $"{CampCast.NPCS}/Storekeeper/NPC_Storekeeper.asset",
         };
 
@@ -49,13 +49,30 @@ namespace Game.Editor.NPCs
             ($"{CampCast.NPCS}/BlackSmith/NPC_Blacksmith.asset", "Blacksmith", "Edric"),
         };
 
-        /// <summary>New people of the glossary, each listed after the last entry of his group.</summary>
+        /// <summary>New people of the glossary, each listed after the last entry of his group. <c>npc</c> = his folder under <c>Data/NPCs</c>; a man of
+        /// another tool's cast is found by it too.</summary>
         internal static readonly (string npc, string name, string group, string role, string note)[] People =
         {
             ("Innkeeper", "Hugh Tarrow", "The camp", "innkeeper of The Short Measure",
                 "He keeps the tavern in the Company yard: pours, sweeps and goes up last. Anyone may sit in the big room. The guards have their corner."),
             ("Doctor", "Lambert Sayle", "The camp", "doctor at the sick house",
                 "He runs the sick house by the timber yard. Before him it was the carpenter who set the bones."),
+            ("Carpenter", "Marten", "The camp", "carpenter at the timber yard",
+                "He makes the coffins, and the crutches. He set the camp's bones until the doctor came."),
+            ("Wat", "Wat", "The camp", "quarryman, out of work",
+                "His back gave out at the quarry, and they moved him to the Wretches' Corner. He sits by the fire there all day."),
+            ("Jory", "Jory", "The camp", "quarryman with a bad knee",
+                "He sits with Wat in the Wretches' Corner and does the talking for both of them. He's sure things are about to get better."),
+            ("Colm", "Colm", "The camp", "porter on the quay",
+                "He carries crates between the fishery and the quay. He's worked on the water for two years and can't swim."),
+            ("Piers", "Piers", "The camp", "sawyer at the timber yard",
+                "He works the top of the big saw. Emmet works the other end."),
+            ("Emmet", "Emmet", "The camp", "sawyer at the timber yard",
+                "He works the bottom of the big saw, with Piers on top."),
+            ("Ansel", "Ansel", "The camp", "woodcutter in the East Court",
+                "He splits firewood in the East Court and sleeps in the bunkhouse there. When he can."),
+            ("NightGuard", "Wilf", "The Company", "guard, night patrol",
+                "He should be patrolling the fields at night. He sleeps in the East Court bunkhouse, in any bed he likes."),
         };
 
         internal const string KEEL_WAS = "He runs the Company store from a table in the yard. He doesn't like the prices any more than I do, but he charges them.";
@@ -215,7 +232,8 @@ namespace Game.Editor.NPCs
             SerializedProperty people = catalog.FindProperty("_people");
             foreach ((string key, string name, string group, string role, string note) in People)
             {
-                var npc = AssetDatabase.LoadAssetAtPath<NPCEntity>($"{CampCast.NPCS}/{key}/NPC_{key}.asset");
+                var npc = AssetDatabase.LoadAssetAtPath<NPCEntity>(CampCast.Members.FirstOrDefault(m => m.Folder == key)?.AssetPath
+                    ?? AssetDatabase.GUIDToAssetPath(AssetDatabase.FindAssets("t:NPCEntity", new[] { $"{CampCast.NPCS}/{key}" }).First()));
                 string path = $"{PEOPLE}/Glossary_{key}.asset";
                 var entry = AssetDatabase.LoadAssetAtPath<GlossaryEntrySO>(path);
                 if (entry == null)

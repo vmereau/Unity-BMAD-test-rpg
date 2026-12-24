@@ -95,3 +95,11 @@ a field hand to his death. His death fails the quest (`KilledFact_FarmReeve`). T
 | Scene | Instance under the hand-owned `WorkSiteManagers` root; stands all day at `WorkSiteManagers/FarmReeve_Spot` |
 | Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Farm`), `Dialogues/Work/` (repeatable), quest topics above |
 | Head | Borrows the WarehouseGuard's talking head (`HeadAppearance_WarehouseGuardTalking`) until `/characters:portrait-face`; `HeadAppearance_FarmReeve` is the old, still one |
+
+---
+
+## Quest Role — LeftInTheMeadow (`docs/World/Quests/LeftInTheMeadow.md`)
+
+He talked Pim into going after the wolves. `Dialogues/Scythe/` (`Mem_FarmReeve_Scythe`): the player brings him Pim's scythe; he pays five coins,
+puts ten on Pim's debt, and denies having sent him. In `WolvesAtTheFarm`'s `Farmhand` topic, a player who heard Pim can answer
+"You said the same thing to Pim." (`Mem_FarmReeve_GateHeardPim`).

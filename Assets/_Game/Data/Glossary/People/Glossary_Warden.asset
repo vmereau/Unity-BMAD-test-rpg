@@ -30,5 +30,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a578f6347e2db35488269295e400e35e, type: 2}
   - {fileID: 11400000, guid: a84787cd97ea2f747b3974e01a437768, type: 2}
   - {fileID: 11400000, guid: 14f364d670a7179489f31efeb1ca09fe, type: 2}
+  - {fileID: 11400000, guid: 8f37bf18eabe8d641a9cdf3b6dd0e924, type: 2}
   _isTrainer: 0
   _isTrader: 0

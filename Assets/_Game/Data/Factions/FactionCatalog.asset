@@ -15,12 +15,31 @@ MonoBehaviour:
   _factions:
   - {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
   - {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
+  - {fileID: 11400000, guid: 519729475708d99438f080794bb13f66, type: 2}
   _relations:
   - factionA: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
     factionB: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
     exclusive:
       _baseValue: 1
       _fact: {fileID: 0}
+      _factTurnsOff: 0
+    aShunsBMembers:
+      _baseValue: 0
+      _fact: {fileID: 0}
+      _factTurnsOff: 0
+    bShunsAMembers:
+      _baseValue: 0
+      _fact: {fileID: 0}
+      _factTurnsOff: 0
+    hostile:
+      _baseValue: 0
+      _fact: {fileID: 0}
+      _factTurnsOff: 0
+  - factionA: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
+    factionB: {fileID: 11400000, guid: 519729475708d99438f080794bb13f66, type: 2}
+    exclusive:
+      _baseValue: 0
+      _fact: {fileID: 11400000, guid: c71f68fdf43183d4f8152b1425c8eea7, type: 2}
       _factTurnsOff: 0
     aShunsBMembers:
       _baseValue: 0

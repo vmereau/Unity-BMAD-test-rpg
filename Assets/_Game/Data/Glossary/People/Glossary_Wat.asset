@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_Wat
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Wat
+  _group: The camp
+  _role: quarryman, out of work
+  _npc: {fileID: 11400000, guid: e753479bb72f150439f982dddef24098, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: His back gave out at the quarry, and they moved him to the Wretches' Corner. He sits by the fire there all day.
+  _laterNote: 
+  _laterNoteFact: {fileID: 0}
+  _appearsIn:
+  - {fileID: 11400000, guid: de6b8478c1114f84aba09506113da0b7, type: 2}
+  - {fileID: 11400000, guid: 208f7e7181ebcfd44982e66c0acb51cb, type: 2}
+  - {fileID: 11400000, guid: f296c52f43a93a64a99da5a2c227d5a7, type: 2}
+  - {fileID: 11400000, guid: 8f37bf18eabe8d641a9cdf3b6dd0e924, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

@@ -25,6 +25,7 @@
 | `MealEatenFact` | `Meal.Eaten.{itemId}` (debug / event only) | computed | true once `_meal`'s (`PotionItemSO`) first-meal bonus is claimed (`IsMealBonusClaimed`); the first `ClaimMealBonus` raises `OnFactChanged` with this key. A food without a bonus never makes it true (`OnValidate` warning, validator V19). Quest Explorer setter: the meal | quest parts (`WorkersRation`), memory conditions |
 | `CraftedFact` | `Crafted.{recipeId}` (debug / event only) | computed | true once `GetRecipeCraftCount(_recipe) > 0` (`_recipe` = a `RecipeFact`); `AddRecipeCraft` raises `OnFactChanged` with this key on the first craft (0 → 1). An Experiment cook matching the recipe counts. Quest Explorer setter: the `RecipeSO` | quest parts (`WorkersSandwich`), memory conditions |
 | `ElapsedFact` | `Elapsed.{sourceKey}.{h}h` (debug only) | computed | true once `_source` (a **stored** fact) is true and `_hours` game hours (decimals) passed since it turned true — timed dialogue | `NPCPresence._talkOpeners` (Hobb: `ElapsedFact_Hobb_BelongingsRummaged_2h`), any memory / quest condition |
+| `CountFact` | none (never stored) | computed | true while at least `_needed` of `_facts` are true (`CountFact_Favours_4`, `CountFact_FortWitnesses_2`; `CountFact_OsgarOnTheMissingGoods_1`: either of his two answers). It can't count another count (V19), and raises no event of its own | memory conditions, quest parts |
 | `FactionMemberFact` / `FactionRankFact` / `FactionStandingFact` | `Faction.{factionId}.Member` / `.Rank{N}` / `.Standing.{A\|B}` (debug only) | computed | player's state with `_faction` (`WorldStateManager.Factions`): member now (any rank, Former = false) / held rank N ≥ `_minRank` (N = ladder depth, every branch counts) / **effective** standing (earned or derived Shunned) is one of `_standings`. `SetFact` refuses them; changed only by faction acts (`ChoiceOption.factionActs`, `PlayerRewardSO._factionActs`; Quest Explorer `[Faction act]` / `[Reward act]` setters). Every faction change raises `OnFactChanged` (key `Faction.{factionId}`), so they're **allowed** in quest parts and talk openers; key-filtered scene readers (`FactRemovedObject`, `FactSeizure`, `FactStock`) match it through `FactKeys.Matches`. Never as a faction-relation switch fact (recursion) | memory conditions, choice gates, quest parts, talk openers, shop topics, `RestrictedArea` / `Ownership` legal windows |
 
 **Seen markers** (`Dialogue.Seen.{nodeId}` / `Dialogue.Seen.{nodeId}.{choiceIndex}`) also live in
@@ -92,6 +93,7 @@ Never build a fact key by hand — always go through the typed `WorldStateManage
 | ElapsedFact | `ElapsedFact_{SourceName}_{N}h` (source name without its type prefix) | next to the source |
 | NpcLacksItemFact | `NpcLacksItemFact_{Npc}_{Item}` (NPC folder name without `NPC_`, item asset name) | `Data/Facts/` |
 | HasItemFact | `HasItemFact_{Item}` (item asset name without `Item_`) | `Data/Facts/` |
+| CountFact | `CountFact_{What}_{N}` | `Data/Facts/` |
 | Faction facts | `FactionMemberFact_{Faction}`, `FactionRankFact_{Faction}_{N}`, `FactionStandingFact_{Faction}_{Standings}` (e.g. `_Shunned`, `_FriendlyMember`) | `Data/Facts/Factions/` |
 | KilledFact | `KilledFact_{GameObjectName}` | `Data/Enemies/{Scene}/Generic/` (`Game/World/Generate Missing KilledFacts`; `{Scene}` is the **active** scene: with `Core` active it writes `Data/Enemies/Core/`. Move the files (with `.meta`) to the region's folder, GUIDs kept) |
 
@@ -100,3 +102,5 @@ facts anywhere via the AssetDatabase.
 
 One `KilledFact` per tracked entity: sharing one between entities (or baking one into a prefab) makes
 every instance share a GUID (validator V5).
+
+`DialogueFact_SideChosen` is read by the `FactionCatalog` (Company ↔ Free Workers exclusive) and set by nothing yet: the camp in the wild's quest will set it.

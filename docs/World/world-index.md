@@ -22,7 +22,7 @@
 | npc-002 | Beaten Worker (Tam) | area-001 | Social informant | none | graybox |
 | npc-003 | Brann (Stash Owner) | area-001 gang house | Worker with leverage | company-adjacent | implemented |
 | npc-004 | Independent Hunter | wilderness / area-001 edge | Independent path contact | faction-003 | stub |
-| npc-005 | Worker Leader = Old Hobb (npc-001) | area-001 | Hidden leader of the rebel cell | faction-002 | design (`Areas/area-001/free-worker-path.md`) |
+| npc-005 | Worker Leader = Old Hobb (npc-001) | area-001 | Hidden leader of the rebel cell | faction-002 | implemented up to the reveal (`Areas/area-001/free-worker-path.md`) |
 | npc-006 | The Warden (Voss) | area-001 | Main antagonist / camp authority | faction-001 | graybox |
 | npc-007 | Racket Guard (Harl) | area-001 exits (quarry gate 06–14, wilderness gate 14–21) | Antagonist / extortionist — one-time exit toll per gate | faction-001 | implemented |
 | npc-008 | The False Friend | area-001 | Antagonist / betrayer | none | stub |
@@ -48,6 +48,14 @@
 | npc-028 | Cassius | area-001 — by the gang house by day / by the pit (19–23) | The pit's champion, last rung (spec-arena-fights) | the gang | draft |
 | npc-029 | Hugh Tarrow (Innkeeper) | area-001 — The Short Measure | Service NPC, generic for now | none | draft (provisional) |
 | npc-030 | Lambert Sayle (Doctor) | area-001 — sick house, timber yard | Service NPC, the camp's new doctor, generic for now | faction-001 | draft (provisional) |
+| npc-031 | Wat | area-001 — Wretches' Corner | Injured quarryman of the free worker path | none | implemented |
+| npc-032 | Marten (Carpenter) | area-001 — timber yard | Carpenter, gives `PairOfCrutches` | none | implemented |
+| npc-033 | Colm | area-001 — the quay | Porter, gives `OneThatFloatedOff` | none | implemented |
+| npc-034 | Ansel | area-001 — East Court | Woodcutter, gives `SnoringGuard` | none | implemented |
+| npc-035 | Wilf | area-001 — worker camp by night, East Court bunkhouse | Night guard of `SnoringGuard` | faction-001 | implemented |
+| npc-036 | Piers | area-001 — timber yard | Sawyer, gives `OtherEndOfTheSaw` | none | implemented |
+| npc-037 | Emmet | area-001 — timber yard | Sawyer with the broken hand (`OtherEndOfTheSaw`) | none | implemented |
+| npc-038 | Jory | area-001 — Wretches' Corner | Wat's neighbour, second name on the fort's list | none | implemented |
 
 ---
 
@@ -59,15 +67,15 @@
 | quest-002 | The Sealed Passage (`SealedPassage`) | npc-009 | area-002 | worker / independent | implemented (door route, Dace's key, goat track) |
 | TitheBarnShortfall | Counted Twice (`TitheBarnShortfall`) | npc-016 | area-001 (farm) | Company / mafia hook | implemented |
 | WolvesAtTheFarm | One Calf Short (`WolvesAtTheFarm`) | npc-016 | area-001 (farm / wolf meadow) | Company | implemented |
-| PairOfCrutches | A Pair of Crutches (`PairOfCrutches`) | Marten, the carpenter (no id yet) | area-001 (timber yard, Wretches' Corner) | worker | ready |
-| SnoringGuard | The Snoring Guard (`SnoringGuard`) | Ansel (new, no id yet) | area-001 (East Court bunkhouse) | worker | ready |
-| OtherEndOfTheSaw | The Other End of the Saw (`OtherEndOfTheSaw`) | Piers (no id yet) | area-001 (timber yard) | worker | ready |
-| LeftInTheMeadow | Left in the Meadow (`LeftInTheMeadow`) | npc-018 (Pim) | area-001 (farm, wolf meadow) | worker | ready |
-| OneThatFloatedOff | The One That Floated Off (`OneThatFloatedOff`) | Colm (no id yet) | area-001 (quay, river) | worker | ready |
-| TheSweepings | The Sweepings (`TheSweepings`) | npc-019 (Gerrit) | area-001 (farm, Wretches' Corner) | worker | ready |
-| WhatHarlTook | What Harl Took (`WhatHarlTook`) | npc-001 | area-001 (Wretches' Corner) | worker | ready |
-| BetterWorkBetterFood | Better Work, Better Food (`BetterWorkBetterFood`) | npc-001 | area-001 (camp, garrison, under the keep) | worker | ready |
-| ShutTheDoor | Shut the Door (`ShutTheDoor`) | npc-001 / npc-005 | area-001 (Hobb's hut) | worker | ready |
+| PairOfCrutches | A Pair of Crutches (`PairOfCrutches`) | npc-032 (Marten) | area-001 (timber yard, Wretches' Corner) | worker | implemented |
+| SnoringGuard | The Snoring Guard (`SnoringGuard`) | npc-034 (Ansel) | area-001 (East Court bunkhouse) | worker | implemented |
+| OtherEndOfTheSaw | The Other End of the Saw (`OtherEndOfTheSaw`) | npc-036 (Piers) | area-001 (timber yard) | worker | implemented |
+| LeftInTheMeadow | Left in the Meadow (`LeftInTheMeadow`) | npc-018 (Pim) | area-001 (farm, wolf meadow) | worker | implemented |
+| OneThatFloatedOff | The One That Floated Off (`OneThatFloatedOff`) | npc-033 (Colm) | area-001 (quay, river) | worker | implemented |
+| TheSweepings | The Sweepings (`TheSweepings`) | npc-019 (Gerrit) | area-001 (farm, Wretches' Corner) | worker | implemented |
+| WhatHarlTook | What Harl Took (`WhatHarlTook`) | npc-001 | area-001 (Wretches' Corner) | worker | implemented |
+| BetterWorkBetterFood | Lighter Work (`BetterWorkBetterFood`) | npc-001 | area-001 (camp, garrison, under the keep) | worker | implemented |
+| ShutTheDoor | Shut the Door (`ShutTheDoor`) | npc-001 / npc-005 | area-001 (Hobb's hut) | worker | implemented |
 | ThreeNotches | Three Notches (`ThreeNotches`) | npc-001 / npc-005 | area-001 (firs, the Free Workers' camp) | worker | ready (its area isn't designed yet) |
 | WardensErrand | The Warden's Errand | npc-006 (Voss) | area-001 + work sites | neutral | implemented |
 
@@ -88,7 +96,7 @@
 | ID | Name | Alignment | Status |
 |----|------|-----------|--------|
 | faction-001 | The Company | Antagonist | stub |
-| faction-002 | The Free Workers (rebels; in the camp, the workers' ring) | Allied / player-joinable | stub |
+| faction-002 | The Free Workers (rebels; in the camp, the workers' ring) | Allied / player-joinable | in game: `Faction_Rebels`, shown at the reveal; nobody can join yet |
 | faction-003 | Independents | Neutral / player-joinable | stub |
 
 ---

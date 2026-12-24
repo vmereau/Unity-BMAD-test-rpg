@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Game.Core;
 using Game.NPC;
+using Game.Progression;
 using Game.Quest;
 using Game.UI;
 using Game.World;
@@ -23,6 +24,7 @@ namespace Game.Editor.QuestExplorer
         private const string UNDO_PREFIX = "Quest Explorer: ";
         public const string FACTS_FOLDER = "Assets/_Game/Data/Facts";
         public const string QUESTS_FOLDER = "Assets/_Game/Data/Quests";
+        public const string REWARDS_FOLDER = "Assets/_Game/Data/Rewards";
         private const string ENEMIES_FOLDER = "Assets/_Game/Data/Enemies";
         private const string NEW_STEP_TITLE = "New step";
         private const int QUEST_STATE_STEP_OFFSET = 3;
@@ -295,6 +297,64 @@ namespace Game.Editor.QuestExplorer
             return quest;
         }
 
+        /// <summary>One step for <see cref="WriteQuest"/>; <c>label</c> = the progress label, for a step that counts several parts.</summary>
+        public struct StepText
+        {
+            public string title, description, label;
+            public (Fact fact, string entry)[] parts;
+        }
+
+        /// <summary>
+        /// Writes a whole quest from its spec (<c>docs/World/Quests/</c>): identity, giver, start, steps, endings and failures, in that order. An existing
+        /// quest is written again from scratch, except its notes. Registers it in the quest log and the events manager. Refuses a missing fact.
+        /// </summary>
+        public static QuestSO WriteQuest(string questId, string title, string description, string giver, (Fact fact, string entry) start,
+            StepText[] steps, (Fact fact, string entry)[] completed, (Fact fact, string entry)[] failed)
+        {
+            if (start.fact == null || steps.Any(st => st.parts.Any(p => p.fact == null)) || completed.Concat(failed).Any(p => p.fact == null))
+                throw new ArgumentException($"{questId}: a part has no fact");
+            QuestSO quest = CreateQuest(questId, title, description);
+            var so = new SerializedObject(quest);
+            so.FindProperty("title").stringValue = title;
+            so.FindProperty("description").stringValue = description;
+            so.FindProperty("giver").stringValue = giver;
+            foreach (string list in new[] { "steps", "completedParts", "failedParts" }) so.FindProperty(list).ClearArray();
+            so.ApplyModifiedProperties();
+            WritePart(quest, QuestPartLocation.Start, start);
+            for (int i = 0; i < steps.Length; i++)
+            {
+                AddStep(quest);
+                SetStepTitle(quest, i, steps[i].title);
+                SetStepDescription(quest, i, steps[i].description);
+                SetStepProgressLabel(quest, i, steps[i].label ?? string.Empty);
+                while (quest.steps[i].parts != null && quest.steps[i].parts.Count > 0) RemovePart(quest, QuestPartLocation.StepPart(i, 0));
+                for (int j = 0; j < steps[i].parts.Length; j++)
+                {
+                    AddPart(quest, QuestPartSlot.Step, i);
+                    WritePart(quest, QuestPartLocation.StepPart(i, j), steps[i].parts[j]);
+                }
+            }
+            for (int j = 0; j < completed.Length; j++)
+            {
+                AddPart(quest, QuestPartSlot.Completed, -1);
+                WritePart(quest, QuestPartLocation.Completed(j), completed[j]);
+            }
+            for (int j = 0; j < failed.Length; j++)
+            {
+                AddPart(quest, QuestPartSlot.Failed, -1);
+                WritePart(quest, QuestPartLocation.Failed(j), failed[j]);
+            }
+            AssetDatabase.SaveAssets();
+            SyncEventsManager();
+            return quest;
+        }
+
+        private static void WritePart(QuestSO quest, QuestPartLocation location, (Fact fact, string entry) part)
+        {
+            SetPartFact(quest, location, part.fact);
+            SetPartEntry(quest, location, part.entry ?? string.Empty);
+        }
+
         /// <summary><c>Data/Facts/DialogueFact_{nodeId}.asset</c>, created if missing (no prompt).</summary>
         public static DialogueFact GetOrCreateDialogueFact(string nodeId) =>
             string.IsNullOrWhiteSpace(nodeId) ? null : LoadOrCreate($"{FACTS_FOLDER}/DialogueFact_{Sanitize(nodeId)}.asset",
@@ -317,6 +377,32 @@ namespace Game.Editor.QuestExplorer
             return LoadOrCreate(path, () => stepIndex >= 0
                 ? ScriptableObject.CreateInstance<QuestFact>().InitStep(target, stepIndex)
                 : ScriptableObject.CreateInstance<QuestFact>().Init(target, state));
+        }
+
+        /// <summary>
+        /// <c>Data/Rewards/PlayerReward_{name}.asset</c>, created if missing, paid once when <paramref name="fact"/> (killed, quest or dialogue)
+        /// turns true. The Player prefab's list is auto-synced. Written again with the values given when it exists.
+        /// </summary>
+        public static PlayerRewardSO WriteReward(string name, Fact fact, int xp = 0, int gold = 0, Game.Inventory.ItemSO item = null, int count = 1)
+        {
+            string type = fact is KilledFact ? "_killedFact" : fact is QuestFact ? "_questFact" : fact is DialogueFact ? "_dialogueFact" : null;
+            if (string.IsNullOrWhiteSpace(name) || type == null) return null;
+            var reward = LoadOrCreate($"{REWARDS_FOLDER}/PlayerReward_{Sanitize(name)}.asset", () => ScriptableObject.CreateInstance<PlayerRewardSO>());
+            var so = new SerializedObject(reward);
+            so.FindProperty("_factType").intValue = type == "_killedFact" ? 0 : type == "_questFact" ? 1 : 2;
+            foreach (string own in new[] { "_killedFact", "_questFact", "_dialogueFact" })
+                so.FindProperty(own).objectReferenceValue = own == type ? fact : null;
+            so.FindProperty("_xpReward").intValue = xp;
+            so.FindProperty("_goldReward").intValue = gold;
+            var items = so.FindProperty("_itemRewards");
+            items.arraySize = item != null ? 1 : 0;
+            if (item != null)
+            {
+                items.GetArrayElementAtIndex(0).FindPropertyRelative("item").objectReferenceValue = item;
+                items.GetArrayElementAtIndex(0).FindPropertyRelative("count").intValue = count;
+            }
+            so.ApplyModifiedProperties();
+            return reward;
         }
 
         /// <summary>Popup labels for a QuestFact state index — same wording as QuestFactEditor.</summary>

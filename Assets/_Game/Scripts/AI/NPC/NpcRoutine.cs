@@ -189,6 +189,27 @@ namespace Game.AI
             SendBlock(index, snap);
         }
 
+        private readonly List<Game.World.Bed> _bedChoice = new List<Game.World.Bed>();
+
+        // The block's bed (tonight's one for a man with no bed of his own), or the next of the list when somebody else lies in it.
+        private Game.World.Bed BedOf(NpcRoutineBlock block)
+        {
+            _bedChoice.Clear();
+            if (block.bed != null && block.bed.IsNpcBed) _bedChoice.Add(block.bed);
+            if (block.otherBeds != null)
+                foreach (Game.World.Bed other in block.otherBeds)
+                    if (other != null && other.IsNpcBed) _bedChoice.Add(other);
+            if (_bedChoice.Count == 0) return null;
+            GameClock clock = GameClock.Active;
+            int first = clock == null || !block.newBedEachNight ? 0 : NpcRoutineSchedule.BedOfNight(NpcRoutineSchedule.NightOf(clock.Now, block.startHour), _bedChoice.Count);
+            for (int i = 0; i < _bedChoice.Count; i++)
+            {
+                Game.World.Bed bed = _bedChoice[(first + i) % _bedChoice.Count];
+                if (bed.Occupant == null || bed.Occupant == gameObject) return bed;
+            }
+            return _bedChoice[first];
+        }
+
         // Block → brain target: a Patrol block with waypoints sends its route, a Sleep block its bed (spot = the bed's approach),
         // a Sit / Eat block its seat (spot = the seat's approach), anything else a stand spot (null = spawn spot) with its activity
         // (Work / Talk, spec-npc-activities-seats).
@@ -209,8 +230,8 @@ namespace Game.AI
             Game.World.Bed bed = null;
             if (block.activity == NpcActivity.Sleep)
             {
-                if (block.bed != null && block.bed.IsNpcBed) bed = block.bed;
-                else if (_warnedBlocks.Add(index))
+                bed = BedOf(block);
+                if (bed == null && _warnedBlocks.Add(index))
                     GameLog.Warn(TAG, $"{gameObject.name}: Sleep block {index} has no bed with an NPC approach + sleep anchor — standing instead");
             }
             Game.World.Seat seat = null;

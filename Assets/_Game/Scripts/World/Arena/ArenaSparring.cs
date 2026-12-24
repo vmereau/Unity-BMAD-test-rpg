@@ -23,6 +23,7 @@ namespace Game.World
             public EntityRecovery Recovery;
             public NpcRoutine Routine;
             public FactionMember Member;
+            public NPCPresence Presence;
             public Transform Mark;
         }
 
@@ -98,7 +99,10 @@ namespace Game.World
             if (Phase == SparPhase.Off) return;
             EndBrawls();
             foreach (Man man in _men)
+            {
+                if (man.Presence != null) man.Presence.BusyTopic = null;
                 if (IsHeld(man)) man.Routine.Resume(false);
+            }
             Enter(SparPhase.Off, 0f);
             _nextTry = Time.time + _spar.restartDelay;
             GameLog.Info(TAG, $"{_owner}: sparring over — {reason}");
@@ -125,6 +129,7 @@ namespace Game.World
                 Vector3 outward = i == 0 ? side : -side;
                 man.Mark.SetPositionAndRotation(_centre.position + outward * _spar.markDistance, Quaternion.LookRotation(-outward));
                 man.Routine.Suspend(this);
+                if (man.Presence != null) man.Presence.BusyTopic = _spar.Training(i);
                 man.Brain.SetRoutineTarget(man.Mark, null, false);
             }
             Enter(SparPhase.Gathering, _spar.gatherSeconds);
@@ -175,6 +180,7 @@ namespace Game.World
                     instance.TryGetComponent(out man.Routine) && instance.TryGetComponent(out man.Member))
                 {
                     instance.TryGetComponent(out man.Recovery); // optional
+                    instance.TryGetComponent(out man.Presence); // optional
                     continue;
                 }
                 man.Brain = null;

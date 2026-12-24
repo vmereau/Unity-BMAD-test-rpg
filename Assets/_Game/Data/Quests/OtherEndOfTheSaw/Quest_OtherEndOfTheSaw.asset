@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_OtherEndOfTheSaw
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: OtherEndOfTheSaw
+  title: The Other End of the Saw
+  giver: Piers
+  description: The big saw at the timber yard needs two men, and Emmet has crushed his hand. If the planks aren't cut before the Company counts them, he'll be sent to the Wretches' Corner. Piers needs somebody to take the other end for an afternoon.
+  startPart:
+    fact: {fileID: 11400000, guid: 2286b3fd815a54449b6503332aa4a795, type: 2}
+    entry: Emmet crushed his hand, and the big saw needs two men. If the planks aren't cut, he goes to the Corner. I told Piers I'd take the other end.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 3be72d2af5637d74aaee4478807fd018, type: 2}
+    entry: We cut the planks. I still have sawdust in my ears, and Emmet keeps his place.
+  - fact: {fileID: 11400000, guid: cc82f553b385d504d86c55214c0803cb, type: 2}
+    entry: We cut the planks. Emmet keeps his place, and I took the last six coins the two of them had.
+  failedParts:
+  - fact: {fileID: 11400000, guid: 24e448b038a593148afe74ee17345e10, type: 2}
+    entry: Piers is dead. There's nobody left to work the saw with.
+  - fact: {fileID: 11400000, guid: be769e4e68452374685069ae00d31e96, type: 2}
+    entry: Emmet is dead. Nobody needs to keep his place any more.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: An afternoon's work
+    description: Tell Piers at the timber yard when I'm ready to saw. He starts between seven in the morning and three.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 32196c5533192124798c028a75f6a74d, type: 2}
+      entry: Four hours under the saw. We cut every plank they owed.
+  notes: []

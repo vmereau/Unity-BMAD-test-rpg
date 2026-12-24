@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_OneThatFloatedOff
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: OneThatFloatedOff
+  title: The One That Floated Off
+  giver: Colm
+  description: Colm dropped a crate of beer off the quay, and the river took it. It's stuck near the far bank, where he can see it and can't reach it. He's worked on the water for two years and never learned to swim. If it's lost, he pays for it.
+  startPart:
+    fact: {fileID: 11400000, guid: 285c1c6b1afb0c643b65d30c0cd5ce8a, type: 2}
+    entry: Colm dropped a crate of beer in the river. He can't swim, and he'll pay for it if it's lost. I said I'd get it.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 4a4c2ebe2bb972b4491317326678a1e9, type: 2}
+    entry: Colm has his crate back. He gave me his own beer for it.
+  - fact: {fileID: 11400000, guid: a4f9e5f7e8d3b744da78a2e3552557c9, type: 2}
+    entry: I told Colm the river took his crate. He'll be paying for it until spring. I have six beers.
+  failedParts:
+  - fact: {fileID: 11400000, guid: 3b9008853f7b1f34b9a32a1c8cefc0a5, type: 2}
+    entry: Colm is dead. Nobody is waiting for that crate any more.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: The crate
+    description: Swim out to Colm's crate. It's stuck on the rocks near the far bank, downstream of the pier.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 4849d3e05c9f0e148967d33faf54b50b, type: 2}
+      entry: I got the crate off the rocks. Six bottles, and none of them broken.
+  - title: Back to the quay
+    description: Bring the crate back to Colm. He works on the quay by day, and drinks in the tavern in the evening.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 1e91517d6a42d7d4e996121528e97bfe, type: 2}
+      entry: 
+  notes: []

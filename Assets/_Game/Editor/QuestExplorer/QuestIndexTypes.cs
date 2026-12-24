@@ -245,6 +245,8 @@ namespace Game.Editor.QuestExplorer
         public Fact[] AllFacts = Array.Empty<Fact>();
         public List<KilledFactBinding> KilledBindings = new List<KilledFactBinding>();
         public List<FactLink> SceneFactSetters = new List<FactLink>(); // ContainerTakeFact + ContainerOpenFact + WorldFactTrigger + DoorLatch + FactSeizure done
+        /// <summary>First nodes of the pages of the scene's <c>ReadableObject</c>s: dialogue the player reads, with no NPC (V4).</summary>
+        public List<DialogueNode> ReadablePages = new List<DialogueNode>();
         public List<FactLink> SceneFactReaders = new List<FactLink>(); // FactRemovedObject, FactSeizure (loaded and closed scenes)
         public List<FactLink> AssetFactSetters = new List<FactLink>(); // prefab components (CookingUI meal discovery), story sequence data (ArrivalSequenceSO)
         public List<(KilledFact fact, string scenePath)> ClosedSceneRefs = new List<(KilledFact fact, string scenePath)>();

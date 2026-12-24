@@ -1,7 +1,7 @@
 # Quest Spec — WhatHarlTook
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day)
 > Spec path: `docs/World/Quests/WhatHarlTook.md`
 > Design with `/quests:design`, build with `/quests:implement WhatHarlTook`, check with `/quests:audit WhatHarlTook`.
 > Path: middle quest (the test) of the free worker path's acceptance chain (`docs/World/Areas/area-001/free-worker-path.md`).
@@ -291,7 +291,7 @@ No gold for the honest ending. That is the point, and Wat says so.
 4. Purse in hand → step 1 done, "I have your purse." appears on Wat.
 5. Either answer → step 2 done, "Wat has his purse back." appears on Hobb.
 6. Hobb's version plays → completed.
-7. Better work, better food (Hobb's next quest, about Wat again) opens on four favours, `DialogueFact_Wat_ReturnedFull` and
+7. Lighter Work (`BetterWorkBetterFood`: Hobb's next quest, about Wat again) opens on four favours, `DialogueFact_Wat_ReturnedFull` and
    `QuestFact_WhatHarlTook_Completed`.
 
 Checked for dead ends:
@@ -331,3 +331,14 @@ Checked for dead ends:
 - If Harl is dead before the quest, Hobb skips it and goes on to the investigation, which must then introduce Wat.
 - If Wat dies, the quest fails. The investigation then takes another name from the Corner.
 - A player who robbed Hobb's own box can still do this quest. Hobb mentions it at the reveal.
+
+---
+
+## Implementation Checklist
+
+- [x] `Data/Quests/WhatHarlTook/Quest_WhatHarlTook`, facts in `Data/Facts/`, rewards `PlayerReward_WhatHarlTook_KeptTen / _Told`
+- [x] `Item_WatsPurse` (script-built model, its icon is a render of it), in Harl's pockets
+- [x] Hobb `Wat`, five `WatReport_*`, `WatRepaid`; Harl `WatPurse`, `WatPurse_Beaten`, `Fishing`, `FishingBeaten`; Wat's purse topics. `DialogueHandover` gives the purse when he gives in
+- [x] Harl's evening: he sits at the cove 21-00, then stands outside the tavern. His seat is at the other end of the log, and a small fire burns there in place of his torch
+- [x] Played: the quest from Hobb to the report. Not played: picking the purse from his pocket while he sits, taking it from his body, `FishingBeaten`
+- [ ] Lines recorded

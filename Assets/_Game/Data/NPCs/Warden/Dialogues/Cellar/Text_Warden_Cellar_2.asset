@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Cellar_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Osgar Pruitt keeps the key, in the tally room. He's a drinker, but an honest one, and he lends nothing to strangers. If he won't trust you with it, I don't want to know how you get in.
+  text: Talk to Osgar Pruitt, he runs the warehouse. Tell him I sent you.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: bb8c21d202b2f304689aaaa51823170c

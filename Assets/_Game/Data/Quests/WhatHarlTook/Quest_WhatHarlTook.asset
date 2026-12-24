@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_WhatHarlTook
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: WhatHarlTook
+  title: What Harl Took
+  giver: Old Hobb
+  description: Harl took a purse from Wat, a quarryman lying hurt in the Wretches' Corner. Hobb told me about it and asked me for nothing.
+  startPart:
+    fact: {fileID: 11400000, guid: 2956bad299ba84848a65fc257f34e164, type: 2}
+    entry: Harl took Wat's purse and called it protection. Wat has a ruined back and can't do anything about it. Hobb thought I should know.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 977b11b7113022d4bb1aba61f4727616, type: 2}
+    entry: I told Hobb that Wat has his purse back. He'd already heard it from Wat.
+  failedParts:
+  - fact: {fileID: 11400000, guid: df86a1f722ae4104f8ed33c61e1c647b, type: 2}
+    entry: Hobb is dead. Nobody else in the camp would have told me about Wat.
+  - fact: {fileID: 11400000, guid: 8b22b579cf1c1e24eb17efa4d0a0b946, type: 2}
+    entry: Wat is dead. There's no one left to give the purse back to.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: What Harl took
+    description: Get Wat's purse back from Harl. From nine to midnight he's alone at the fishing spot on the lake, past the quarry gate.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 403431fd41929c64ea7fd5ad93d00563, type: 2}
+      entry: I had the purse. It was light, with a W stitched on it in red thread.
+  - title: Back to the Corner
+    description: Give Wat his purse. He sits by the fire in the Wretches' Corner.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 881e41d69fdea104da8201b9517fbe06, type: 2}
+      entry: I gave Wat his purse back.
+  - title: Tell Hobb
+    description: Tell Hobb that Wat has his purse back.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 977b11b7113022d4bb1aba61f4727616, type: 2}
+      entry: 
+  notes: []

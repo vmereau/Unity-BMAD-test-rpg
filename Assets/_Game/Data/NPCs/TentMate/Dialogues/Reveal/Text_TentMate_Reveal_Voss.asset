@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_TentMate_Reveal_Voss
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: I know. I thought about it for a long time before I asked you in. You can go where we can't, and Voss talks in front of you. Keep the job. But if you tell him about me, a lot of people will die for it.
+  nextNode: {fileID: 11400000, guid: d0398cdc3e26ca04a9f2d8d4938effb3, type: 2}
+  _voiced: 1
+  _delivery: 0
+  _mood: 0
+  _id: eddb6ad37bab79b42a07b3f54d4f8e04

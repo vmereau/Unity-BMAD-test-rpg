@@ -1,12 +1,12 @@
 # Quest Spec — BetterWorkBetterFood
 
 > Template version: 1.1
-> Status: `ready` (approved by Valentin, 2026-12-24)
+> Status: `implemented` (2026-12-24; approved by Valentin the same day)
 > Spec path: `docs/World/Quests/BetterWorkBetterFood.md`
 > Design with `/quests:design`, build with `/quests:implement BetterWorkBetterFood`, check with `/quests:audit BetterWorkBetterFood`.
 > Path: last quest of the free worker path's acceptance chain, just before Hobb's reveal (`docs/World/Areas/area-001/free-worker-path.md`).
 
-The Company moves worn-out men "up to the fort", for better work and better food. Nobody ever sees them again. Wat is next. Hobb asks
+The Company moves worn-out men "up to the fort", for lighter work. Nobody ever sees them again. Wat is next. Hobb asks
 the player to find out where the men go. The player finds it out alone, so when Hobb shows himself afterwards he doesn't have to
 convince anybody. Nobody mentions rebels in this quest.
 
@@ -58,9 +58,9 @@ What happens to the men inside stays unknown. That is for the undermining stage.
 | Field | Value |
 |---|---|
 | `questId` | `BetterWorkBetterFood` |
-| `title` | Better Work, Better Food |
+| `title` | Lighter Work |
 | `giver` | Hobb |
-| `description` | The Company moves worn-out workers up to the fort and promises them better work and better food. Hobb has never seen one come back, and he asked me to find out where they go. |
+| `description` | The Company moves worn-out workers up to the fort and promises them lighter work. Hobb has never seen one come back, and he asked me to find out where they go. |
 
 ---
 
@@ -138,7 +138,7 @@ steps:
       - fact:  CountFact_FortWitnesses_2
         entry: "Nobody has seen those men again. The Company keeps their names in the staff house, by the garrison."
   - title: "The list"
-    description: "Find the list of names. It's in the ledger room, at the west end of the Company staff house in the garrison. I can sneak in, or work for Voss and get sent there."
+    description: "Find the list of names. The Company keeps it in the staff house, in the garrison. I can sneak in, or earn a place with the Company and walk in."
     parts:
       - fact:  DialogueFact_MovingList_Read
         entry: "Twenty-three men went up to the fort. The column for coming back was empty."
@@ -172,11 +172,11 @@ On the desk of the ledger room, by its candle. It opens the dialogue window with
 
 ```
 before the quest:
-  - PAGE: "Moved up to the fort. Better work, better food. Name, site, went up, came down. Twenty-three names. The last column is empty."
+  - PAGE: "Moved up to the fort. Lighter work, cleaning and mending. Name, site, went up, came down. Twenty-three names. The last column is empty."
   - Player: "Close the book."  → END
 
 during the quest, Wat on the list:
-  - PAGE: "Moved up to the fort. Better work, better food. Take them in under the keep, after dark. Name, site, went up, came down."   [sets: DialogueFact_MovingList_Read]
+  - PAGE: "Moved up to the fort. Lighter work, cleaning and mending. Take them in under the keep, after dark. Name, site, went up, came down."   [sets: DialogueFact_MovingList_Read]
   - PAGE (choice prompt): "Twenty-three men went up, and six of them were quarry cutters who left on the same day. Nobody is written down as coming back. The last line has no date yet: Wat, quarry. A pen lies next to the book."
   - Player: "Cross the last name out."            → END  [sets: DialogueFact_MovingList_Crossed, DialogueFact_MovingList_Decided]
   - Player: "Leave it as it is."                  → END  [sets: DialogueFact_MovingList_LeftWat, DialogueFact_MovingList_Decided]
@@ -209,7 +209,7 @@ npcs:
         dialogue_topic: Fort
         dialogue:
           - Player: "Something's bothering you, Hobb."
-          - NPC: "They've told Wat he's moving up to the fort. He's the quarryman with the ruined back, in the Wretches' Corner. Better work and better food, they said. Wat can't lift a bucket. What work do they want him for?"
+          - NPC: "They've told Wat he's moving up to the fort. He's the quarryman with the ruined back, in the Wretches' Corner. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Wat can't even bend down for a broom. Why would they pick him?"
           - NPC: "I've seen nine men go up there, and every one of them was too old or too hurt to work. Not one has come back down, not even to say hello."
           - NPC (choice prompt): "I want to know where they go, before Wat goes too. Bren lost men from the quarry that way. Marten the carpenter and the doctor might know something. Would you ask them?"
           - Player: "I'll ask around."      → A  [sets: DialogueFact_TentMate_Fort_Accepted]
@@ -228,7 +228,7 @@ npcs:
         invalidate: [DialogueFact_TentMate_Fort_Accepted, KilledFact_Jory]
         dialogue_topic: Fort_Jory
         # Same dialogue with Jory for Wat. "I'll ask around." also sets DialogueFact_TentMate_Fort_Jory.
-          - NPC (first line): "They've told Jory he's moving up to the fort. He sat with Wat in the Wretches' Corner, and he has a bad knee. Better work and better food, they said. Jory can't carry a sack ten steps. What work do they want him for?"
+          - NPC (first line): "They've told Jory he's moving up to the fort. He sat with Wat in the Wretches' Corner, and he has a bad knee. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Jory can't stand for an hour. Why would they pick him?"
 
       - asset: Mem_TentMate_FortWhere          # so the player is never stuck, even with two of the three dead
         unlock:     [DialogueFact_TentMate_Fort_Accepted]
@@ -236,12 +236,12 @@ npcs:
         dialogue_topic: FortWhere
         dialogue:
           - Player: "Would the Company write their names down?"
-          - NPC (choice prompt): "They write everything down. Look in the staff house, in the garrison. The ledger room is at the west end. There's a gate on the alley side, and hardly anybody about at night. If a guard sees you in there, he won't ask you to leave twice."
-          - Player: "Is there another way in?"     → W  [shown by gate memory Mem_TentMate_GateRunnerIdea: closed by FactionMemberFact_Company, QuestFact_CompanyAudience_Failed, KilledFact_Warden]
+          - NPC (choice prompt): "I suppose so, they write everything down. But they'd keep it in the garrison, and workers don't get in there. I've never been past the gate myself."
+          - Player: "How could I get in?"          → W  [shown by gate memory Mem_TentMate_GateRunnerIdea: closed by FactionMemberFact_Company, QuestFact_CompanyAudience_Failed, KilledFact_Warden]
           - Player: "I'm Voss's runner now."       → X  [shown by gate memory Mem_TentMate_GateRunner: FactionMemberFact_Company, closed by KilledFact_Warden]
           - Player: "I'll find it."                → END
-          # W: NPC: "Voss is short of runners, and a runner can walk into the garrison in daylight. Do a few jobs for Osgar at the warehouse and for Pell at the farm, and he'll ask to see you. It takes longer, and you'd have to wear their armour."
-          # X: NPC: "Then you don't need to climb in at night. Ask him if there's anything to do in the staff house. He hates going there himself, so he'll be glad to send you."
+          # W: NPC: "Earn a place with them. Do Voss a few favours, and get on with the Company's people, like Osgar at the warehouse and Pell at the farm. If they make you one of theirs, you can walk in and nobody will ask why."
+          # X: NPC: "Then they'll let you through the gate. I can't tell you where to look, but you can ask around in there, and I can't."
 
       - asset: Mem_TentMate_FortReport
         unlock:     [DialogueFact_MovingList_Decided, WorldFact_Archway_Seen]
@@ -521,3 +521,17 @@ Checked for dead ends:
 ## Open points
 
 - **Wat and Jory both dead before the quest:** the path stops. Suggestion: accept it, as it takes two killings.
+
+---
+
+## Implementation Checklist
+
+- [x] `Data/Quests/BetterWorkBetterFood/Quest_BetterWorkBetterFood` (four steps, three notes), facts in `Data/Facts/`, `CountFact_FortWitnesses_2`; rewards `PlayerReward_BetterWorkBetterFood_List / _Completed / _HobbNamed / _BookErrand`
+- [x] The list is a book: `ReadableObject` on `Quests/BetterWorkBetterFood/MovingList`, pages in `Data/Readables/MovingList/Dialogues/` (Before, Wat, Jory, Decided)
+- [x] `RestrictedAreas/RA_GarrisonLedgerRoom` is its own area, legal while `DialogueFact_Warden_BookErrand_Given`; the stores next to it stay forbidden
+- [x] `MovedMensCart` with the bedding and the `ArchwaySeen` trigger in front of the archway
+- [x] Hobb `Fort`, `Fort_Jory`, `FortWhere`, `FortReport`, `FortBetrayed`; Bren, Marten, the doctor, Wat, Jory (npc-038, new), Gerrit, Voss, and both archway guards, who now have folders (`UnderkeepDay`, `UnderkeepNight`)
+- [x] Wat, his crutches or Jory leave the camp 12 h after their name was left on the list (`FactRemovedObject`)
+- [x] Jory takes the crutches and the sweepings once Wat is gone: `PlayerReward_PairOfCrutches_GivenJory`, `PlayerReward_TheSweepings_GivenJory`
+- [x] Played: name left and name crossed out, Voss's errand, Hobb named to Voss, Jory on the list, both guards' answers about each other. Not played: Bren after a lie (`Fort_Lied`), Wat's "work for Voss" answer
+- [ ] Lines recorded

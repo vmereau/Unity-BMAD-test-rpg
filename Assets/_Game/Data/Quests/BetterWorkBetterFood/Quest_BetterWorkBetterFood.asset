@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_BetterWorkBetterFood
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: BetterWorkBetterFood
+  title: Lighter Work
+  giver: Old Hobb
+  description: The Company moves worn-out workers up to the fort and promises them lighter work. Hobb has never seen one come back, and he asked me to find out where they go.
+  startPart:
+    fact: {fileID: 11400000, guid: 2b53277d74e279f45813eb123d30d3f7, type: 2}
+    entry: Men who can't work any more are moved up to the fort. Hobb has seen nine go and none come back. I told him I'd ask around.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 1d5f0db25bc420e4da3fb3219eee087a, type: 2}
+    entry: I told Hobb about the list and the archway. He asked me to come to his hut tonight, after nine.
+  failedParts:
+  - fact: {fileID: 11400000, guid: df86a1f722ae4104f8ed33c61e1c647b, type: 2}
+    entry: Hobb is dead. There's nobody left to tell about the men at the fort.
+  - fact: {fileID: 11400000, guid: c8a657b4940a59e48a6cfb011feb8daf, type: 2}
+    entry: I told the Warden that Hobb was asking about the fort. He paid me for it.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: Ask around
+    description: 'Ask two people about the men who went up to the fort: Bren at the quarry, Marten the carpenter at the timber yard, or the doctor at the sick house.'
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 6632f232ffbaed845970cd3f6a8ca49c, type: 2}
+      entry: Nobody has seen those men again. The Company keeps their names in the staff house, by the garrison.
+  - title: The list
+    description: Find the list of names. The Company keeps it in the staff house, in the garrison. I can sneak in, or earn a place with the Company and walk in.
+    progressLabel: The fort's list
+    parts:
+    - fact: {fileID: 11400000, guid: cf50be0ea9b92164fb847410428ab4fe, type: 2}
+      entry: Twenty-three men went up to the fort. The column for coming back was empty.
+    - fact: {fileID: 11400000, guid: 56d8da5e4e048ac438cdb99ab6d2647a, type: 2}
+      entry: I made up my mind about the last name on the list.
+  - title: In under the keep
+    description: The list says the men are taken in under the keep. Look at the archway in the bank, facing the garrison.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 804cb62203f0bf445a604f129e15ecfa, type: 2}
+      entry: Their bedding was piled on a handcart outside the archway. Nobody had taken it in for them.
+  - title: Tell Hobb
+    description: Tell Hobb what I found.
+    progressLabel: 
+    parts:
+    - fact: {fileID: 11400000, guid: 1d5f0db25bc420e4da3fb3219eee087a, type: 2}
+      entry: 
+  notes:
+  - fact: {fileID: 11400000, guid: 0de20a9fe256fb748b5f3b6dbe95fe4e, type: 2}
+    entry: Bren asked for the quarry's cutters at the fort's gate. He was told there are no cutters there.
+  - fact: {fileID: 11400000, guid: c7ca79b3bd224754aac4ee6287fc858a, type: 2}
+    entry: Marten makes a coffin for every dead man in the camp. He has never made one for the fort.
+  - fact: {fileID: 11400000, guid: e7d7ad5bcac961c40bca0bd2fe2e5443, type: 2}
+    entry: The doctor writes down the men who won't work again. He was told they'd get lighter duties.

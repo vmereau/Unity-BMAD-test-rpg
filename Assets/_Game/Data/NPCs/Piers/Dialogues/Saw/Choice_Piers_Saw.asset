@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Piers_Saw
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: We owe the Company forty planks. If they count before we've cut them, they'll find out about his hand and send him to the Wretches' Corner. Would you take his end?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 7c388741e811ebd41b67419ece0dfd1f
+  choices:
+  - text: I'll take his end.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 407e97e9cfa7b4b4db1f53f1022f0732, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 2286b3fd815a54449b6503332aa4a795, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Why doesn't he see the doctor?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 5cf45dfe8bc9dd344b555c57d1dbace8, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: What does it pay?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 2a13dde6deee00a4e81d3d22b0f85c33, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Not now.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

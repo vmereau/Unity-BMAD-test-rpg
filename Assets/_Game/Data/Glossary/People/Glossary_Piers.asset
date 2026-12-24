@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db84edb7718b7714fbc0d07aea5d9750, type: 3}
+  m_Name: Glossary_Piers
+  m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
+  _kind: 0
+  _displayName: Piers
+  _group: The camp
+  _role: sawyer at the timber yard
+  _npc: {fileID: 11400000, guid: 34c2287a618e16f488a1eced7abd5946, type: 2}
+  _foundFact: {fileID: 0}
+  _introducedBy: []
+  _note: He works the top of the big saw. Emmet works the other end.
+  _laterNote: 
+  _laterNoteFact: {fileID: 0}
+  _appearsIn:
+  - {fileID: 11400000, guid: 1d0d3d1656613ac4ebd063908aae8ad4, type: 2}
+  _isTrainer: 0
+  _isTrader: 0

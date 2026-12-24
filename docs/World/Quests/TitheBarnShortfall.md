@@ -13,6 +13,8 @@ Brann (npc-003).
 
 ## Story beats
 
+**Why nobody sees Venn:** the fields have a night patrol, Wilf (npc-035), who sleeps in the East Court bunkhouse instead (`SnoringGuard`).
+
 **Before the quest (optional): seen at night.** A player at the barn door 00–03 while Venn stands there sets
 `WorldFact_TitheBarn_VennSeenAtNight` (`BarnSightingTrigger`, no quest gate). Talking to him then gets his night
 patrol line ("walking the fields for the fort, back to the camp with you"). Pell's start topic gains "I've seen Venn
@@ -263,9 +265,9 @@ npcs:
           - Player: "It's Pim, from your field gang."  → Text_FarmReeve_Report_Pim  [sets: DialogueFact_FarmReeve_Shortfall_BlamedPim]  [requires: Mem_FarmReeve_GateDeal]
           - Player: "Not yet."  → END
           - NPC (Guard): "O.V., three sacks, twelve coin, every week, in the gang's own chalk. So it was never my count that was wrong. A Company man with a Company key. I'll take this up to the Warden myself, and I'll write down who brought it. Here, twenty-five, as promised."
-          - NPC (Guard_2): "And go up to the Warden. He asked to see whoever found my thief, and he doesn't ask twice."   # SmugglersTunnel hook (P9)
+          - NPC (Guard_2): "And go up and see the Warden. He wants to meet whoever found my thief."   # SmugglersTunnel hook (P9)
           - NPC (NoProof): "A Company guard, on a newcomer's word? If he takes it, he sells it. Find who buys my grain, and bring me something with his name on it."
-          - NPC (Pim): "Pim? I had him down as slow, not careful. Then again, slow men count badly too. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised. And go up to the Warden. He asked to see whoever found my thief, and he doesn't ask twice."   # last sentence: SmugglersTunnel hook (P9)
+          - NPC (Pim): "Pim? I had him down as slow, not careful. Then again, slow men count badly too. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised. And go up and see the Warden. He wants to meet whoever found my thief."   # last sentence: SmugglersTunnel hook (P9)
 
       - asset: Mem_FarmReeve_GateDeal        # gate memory, no start dialogue (V15 via gated choice, V17 same NPC)
         unlock:     [DialogueFact_BarnGuard_DealStruck]

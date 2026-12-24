@@ -24,5 +24,6 @@ MonoBehaviour:
   _laterNoteFact: {fileID: 0}
   _appearsIn:
   - {fileID: 11400000, guid: a17d292038ce07447aa24379d7fc89f9, type: 2}
+  - {fileID: 11400000, guid: 208f7e7181ebcfd44982e66c0acb51cb, type: 2}
   _isTrainer: 0
   _isTrader: 0

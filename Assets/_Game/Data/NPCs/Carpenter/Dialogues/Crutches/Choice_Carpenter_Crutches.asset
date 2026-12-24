@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Carpenter_Crutches
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: They're finished, but I've two coffins to do before dark, and he'll be asleep by the time I'm done. Would you take them to him?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 745d8c305feecc542ad77162a58ffd96
+  choices:
+  - text: I'll take them to him.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: f7eb421bfe83e184b8ab72a46a537f3b, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: c0e51a4a9d0b1ec4d98d6a7810f153c0, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: What do I get for it?
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 09676252af4874148af7b63c9058f64e, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Not today.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

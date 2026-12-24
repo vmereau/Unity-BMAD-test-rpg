@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_Wat_Sweepings
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: Grain? I haven't seen a whole sack since I stopped working. What are you doing with it down here?
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 0b612acf7c8cafb459b4a1308c940351
+  choices:
+  - text: It's from Gerrit. It's for all of you.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 11400000, guid: 7e5a7e418af51844182fcc4568a9e936, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: 508086a54352f3843884a880e700ef88, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: ab5f04a1a7995ea479a05977af44b358, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 11400000, guid: 975329234c13fff4a8580fdf2aa89ac2, type: 2}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Nothing. I'll come back.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    signal: {fileID: 0}
+    factionActs: []

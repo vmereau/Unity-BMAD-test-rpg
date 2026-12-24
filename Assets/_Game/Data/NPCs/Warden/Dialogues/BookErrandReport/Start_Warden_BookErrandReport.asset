@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
+  m_Name: Start_Warden_BookErrandReport
+  m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
+  text: Twenty-three men in the book.
+  nextNode: {fileID: 11400000, guid: 538a023b295b3bb458de1015ddc0c1b4, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: 08d373bc610ed8543b7822dbb866a4e9
+  dialogueFact: {fileID: 11400000, guid: 96ac4c4126de1d84baab4e7af68a5c18, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

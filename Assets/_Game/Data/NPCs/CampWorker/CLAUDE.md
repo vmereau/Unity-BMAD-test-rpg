@@ -72,6 +72,9 @@ never in one site, group, table or home:
 | `Timber7` | The carpenter (carpenters' shop) | Warren stilt hut | `WorkerGTalking` | Weathered | Wyatt | 13; whittled figure, bread |
 | `Dock1` | Porter, quay and fishery yard | Shelves `Hovel_1` | `WorkerETalking` | Deep | Sawyer | 8; beer, bone dice |
 
-`Timber7` is the carpenter the doctor's lines speak of: he set the camp's bones before Lambert Sayle came. He is still nameless.
+`Timber7` is **Marten**, the carpenter the doctor's lines speak of. He has a name, a sheet and dialogues: his asset lives in `Data/NPCs/Carpenter/`.
+
+`Timber4` is **Emmet** (`Data/NPCs/Emmet/`), `Timber5` is **Piers** (`Data/NPCs/Piers/`) and `Dock1` is **Colm** (`Data/NPCs/Colm/`): sheet, name and
+dialogues of their own, the same object in the scene.
 
 The three crowd workers now work at their spots (Mine / Chop / Harvest) instead of standing; their pit evening is unchanged.
