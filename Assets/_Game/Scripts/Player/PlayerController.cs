@@ -17,6 +17,11 @@ namespace Game.Player
         private const string TAG = "[Player]";
         private const float GRAVITY = -9.81f;
         private const float GROUNDED_VELOCITY = -2f;
+        private const int MAX_OVERLAPS = 64; // one NPC alone brings a dozen bone colliders
+        private const float HELD_REACH = 0.15f; // metres: the recovery shakes him about, less than this is not getting anywhere
+        private const float CLEAR_SPOT_REACH = 3f; // farther than this he was placed elsewhere since (a load, a story)
+        private const float WEDGED_SECONDS = 0.25f; // held this long: the recovery had its chance to push him out
+        private const float PUT_BACK_SECONDS = 1f; // held this long, the last part of it walking back out: he is put back
 
         [SerializeField] private PlayerConfigSO _config;
 
@@ -59,6 +64,11 @@ namespace Game.Player
         private PlayerMovementStamina _movementStamina;
         private PlayerFallDamage _fallDamage;
         private HitStopBody _hitStop; // optional: a hit-stop pauses the walk with the frozen pose
+
+        private readonly Collider[] _overlaps = new Collider[MAX_OVERLAPS];
+        private Vector3 _heldAt;
+        private float _heldFor; // seconds of walking without leaving _heldAt
+        private Vector3? _clearSpot; // where he last stood clear of every hollow collider
 
         private bool IsSwimming => _swimming != null && _stateManager != null && _stateManager.IsSwimming;
 
@@ -292,6 +302,63 @@ namespace Game.Player
             if (driven && Time.deltaTime > 0f) currentSpeed = Mathf.Min(currentSpeed, _driveStep / Time.deltaTime); // no overshoot
             Vector3 velocity = moveDir * (currentSpeed * hitStopFactor) + Vector3.up * _verticalVelocity;
             _characterController.Move(velocity * Time.deltaTime);
+            ReleaseWhenWedged(moveDir, currentSpeed * hitStopFactor > 0f, Time.deltaTime);
+        }
+
+        /// <summary>
+        /// A mesh collider that isn't convex is a hollow shell (the pack props' hulls, rocks): once pushed into it, the
+        /// controller's overlap recovery holds the body still whichever way he walks. Held for <see cref="WEDGED_SECONDS"/>,
+        /// the recovery is off while he walks back towards where he last stood clear, never deeper in; if that fails too, he is
+        /// put back there. With no such spot (a save made in there) any way out will do. Solid colliders push him out by themselves.
+        /// </summary>
+        private void ReleaseWhenWedged(Vector3 direction, bool moves, float deltaTime)
+        {
+            bool walks = moves && direction != Vector3.zero;
+            Vector3 from = transform.position;
+            if ((from - _heldAt).sqrMagnitude > HELD_REACH * HELD_REACH)
+            {
+                _heldAt = from;
+                _heldFor = 0f;
+                // On the ground only: a spot in the air would drop him back in.
+                if (_characterController.isGrounded && !IsInsideShell(_characterController.skinWidth)) _clearSpot = from;
+            }
+            else if (walks) _heldFor += deltaTime;
+            if (_characterController.enableOverlapRecovery && _heldFor < WEDGED_SECONDS) return;
+            if (!IsInsideShell(0f))
+            {
+                _characterController.enableOverlapRecovery = true;
+                return;
+            }
+            Vector3 back = _clearSpot.HasValue ? _clearSpot.Value - from : Vector3.zero;
+            bool knowsTheWay = _clearSpot.HasValue && back.sqrMagnitude < CLEAR_SPOT_REACH * CLEAR_SPOT_REACH;
+            bool walksOut = walks && (!knowsTheWay || Vector3.Dot(direction, back) > 0f);
+            if (walksOut && knowsTheWay && _heldFor >= PUT_BACK_SECONDS)
+            {
+                _heldFor = 0f;
+                _characterController.enabled = false; // else the controller keeps its own position
+                transform.position = _clearSpot.Value;
+                _characterController.enabled = true;
+                _characterController.enableOverlapRecovery = true;
+                GameLog.Info(TAG, $"Wedged in a hollow collider at {from}: put back at {_clearSpot.Value}, where he last stood clear.");
+                return;
+            }
+            if (!walksOut) _heldFor = Mathf.Min(_heldFor, WEDGED_SECONDS); // leaning on it from inside is no reason to be put back
+            _characterController.enableOverlapRecovery = !walksOut;
+        }
+
+        // From the step height up: the ground and what he can step onto never hold him.
+        private bool IsInsideShell(float margin)
+        {
+            float radius = _characterController.radius;
+            Vector3 centre = transform.position + _characterController.center;
+            float half = _characterController.height * 0.5f;
+            Vector3 top = centre + Vector3.up * (half - radius);
+            Vector3 bottom = centre + Vector3.up * Mathf.Min(_characterController.stepOffset + radius - half, half - radius);
+            int count = Physics.OverlapCapsuleNonAlloc(bottom, top, radius + margin, _overlaps, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+                if (_overlaps[i] is MeshCollider { convex: false } shell && !shell.transform.IsChildOf(transform)
+                    && !Physics.GetIgnoreLayerCollision(gameObject.layer, shell.gameObject.layer)) return true;
+            return false;
         }
 
         private void FaceSpeaker(float turnDelta)
