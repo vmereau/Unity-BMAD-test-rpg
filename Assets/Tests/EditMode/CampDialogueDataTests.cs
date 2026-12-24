@@ -39,7 +39,7 @@ namespace Tests.EditMode
         [Test]
         public void WhileTheySpar_EachManHasHisOwnTrainingAnswer()
         {
-            var spar = Load<ArenaSparSO>(DATA + "Arena/ArenaSpar_Area1.asset");
+            SparPair spar = Load<ArenaSparSO>(DATA + "Arena/ArenaSpar_Area1.asset").pairs[0];
             Assert.AreEqual("Start_Ebb_Training", spar.Training(0).name);
             Assert.AreEqual("Start_Gorm_Training", spar.Training(1).name);
             for (int i = 0; i < 2; i++)

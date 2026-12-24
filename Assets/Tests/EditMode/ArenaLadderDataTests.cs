@@ -50,13 +50,15 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void Spar_IsValid_BetweenTwoMenOfTheLadder_InsideTheRing()
+        public void Spar_IsValid_TheFightersThenTwoWorkers_InsideTheRing()
         {
             var ladder = Load<ArenaLadderSO>(ARENA + "ArenaLadder_Area1.asset");
             Assert.IsNotNull(ladder.spar);
             Assert.IsNull(ladder.spar.Problem());
             Assert.IsNotNull(ladder.spar.onTimeSkipped);
-            CollectionAssert.AreEqual(new[] { "NPC_Ebb", "NPC_Gorm" }, new[] { ladder.spar.firstFighter.name, ladder.spar.secondFighter.name });
+            CollectionAssert.AreEqual(new[] { "NPC_Ebb", "NPC_Gorm", "NPC_CampWorker_Quarry", "NPC_CampWorker_Field" },
+                ladder.spar.pairs.SelectMany(p => new[] { p.firstFighter.name, p.secondFighter.name }).ToArray(),
+                "never Jean: he must stay free to be talked to and to train the player");
             Assert.LessOrEqual(ladder.spar.maxDrift, 5.5f, "the ring's floor circle: past it they stand against the lining");
         }
 

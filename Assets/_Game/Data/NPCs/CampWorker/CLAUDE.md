@@ -29,6 +29,7 @@ don't have. They speak only through the crowd's lines (`Data/Arena/Barks/Barks_C
 | What | Value |
 |------|-------|
 | Scene | StartingTown `NPCs/Workers/CampWorker_Quarry` / `_Timber` / `_Field` (routines: `Scripts/AI/NPC/CLAUDE.md` → routine cast) |
+| Sparring | `Quarry` and `Field` take turns in the ring with Ebb and Gorm, 19–23 (`Scripts/World/Arena/CLAUDE.md` → Sparring). So `_detectionRange` 8, the only two of these workers who fight back when attacked; the others are passive (0) |
 | Crowd | Spectators 5–7 of `Data/Arena/ArenaCrowd_Area1` (`Scripts/World/Arena/CLAUDE.md` → Crowd) |
 | Head | Borrowed, kept apart from the faces round the pit: Quarry `CookTalking` (Weathered), Timber `TobTalking` (Fair), Field `TamTalking` (Deep) |
 | Voice | Temporary pool voices: Quarry `Voice_Male3_Philip`, Timber `Voice_Male1_Wyatt`, Field `Voice_Male2_Sawyer`; lines unrecorded |

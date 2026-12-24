@@ -1,12 +1,13 @@
 using Game.AI;
 using Game.Core;
+using Game.NPC;
 using UnityEngine;
 
 namespace Game.World
 {
     /// <summary>
-    /// Two fighters training in the ring while no arena fight is on (spec-arena-sparring): real AI fist fights with pulled
-    /// blows (<c>EntityBrain.StartBrawl(pullBlows)</c>: hits land, no health is lost), in short bouts with rests on their
+    /// Two men training in the ring while no arena fight is on (spec-arena-sparring), one pair of the <see cref="ArenaSparSO"/>
+    /// after the other: real AI fist fights with pulled blows (<c>EntityBrain.StartBrawl(pullBlows)</c>: hits land, no health is lost), in short bouts with rests on their
     /// marks. Owned and ticked by <see cref="ArenaMatch"/>. Holds both men through <see cref="NpcRoutine.Suspend(object)"/> and
     /// gives back only those it still holds. Nothing is saved: after a load it starts again.
     /// </summary>
@@ -27,13 +28,23 @@ namespace Game.World
             public Transform Mark;
         }
 
+        private sealed class Pair
+        {
+            public SparPair Data;
+            public readonly Man[] Men = { new Man(), new Man() };
+            public bool WarnedMissing;
+        }
+
         private readonly ArenaSparSO _spar;
         private readonly Transform _centre;
         private readonly string _owner;
-        private readonly Man[] _men = { new Man(), new Man() };
+        private readonly Pair[] _pairs;
+        private readonly Transform[] _marks = new Transform[2];
+        private Man[] _men;   // the pair in the ring, or the last one that was
+        private int _turn;    // whose turn it is, in _pairs
+        private int _bouts;   // fought by the pair in the ring
         private float _phaseStart, _phaseLength, _nextTry;
         private float _playerSeen = float.NegativeInfinity;
-        private bool _warnedMissing;
 
         public SparPhase Phase { get; private set; } = SparPhase.Off;
 
@@ -42,6 +53,9 @@ namespace Game.World
             _spar = spar;
             _centre = centre;
             _owner = owner;
+            _pairs = new Pair[_spar.pairs.Length];
+            for (int i = 0; i < _pairs.Length; i++) _pairs[i] = new Pair { Data = _spar.pairs[i] };
+            _men = _pairs[0].Men;
             if (_spar.onTimeSkipped != null) _spar.onTimeSkipped.AddListener(HandleTimeSkipped);
         }
 
@@ -50,8 +64,8 @@ namespace Game.World
         {
             if (_spar.onTimeSkipped != null) _spar.onTimeSkipped.RemoveListener(HandleTimeSkipped);
             Stop("arena disabled");
-            foreach (Man man in _men)
-                if (man.Mark != null) Object.Destroy(man.Mark.gameObject);
+            foreach (Transform mark in _marks)
+                if (mark != null) Object.Destroy(mark.gameObject);
         }
 
         /// <summary>One frame while no arena fight is on. <paramref name="open"/>: the hours, no load, no crowd.</summary>
@@ -65,9 +79,14 @@ namespace Game.World
             {
                 if (!open || playerAround || now < _nextTry) return;
                 _nextTry = now + RETRY;
-                if (!TryFindMen() || !IsFree(_men[0]) || !IsFree(_men[1])) return;
-                if (_men[0].Routine.IsSuspended || _men[1].Routine.IsSuspended) return; // a story's, a crowd's
-                Gather();
+                for (int i = 0; i < _pairs.Length; i++)
+                {
+                    int next = (_turn + i) % _pairs.Length;
+                    if (!CanCome(_pairs[next])) continue;
+                    _turn = next;
+                    Gather(_pairs[next]);
+                    return;
+                }
                 return;
             }
 
@@ -87,7 +106,10 @@ namespace Game.World
             };
             switch (ArenaRules.NextSparStep(Phase, situation))
             {
-                case SparStep.StartBout: StartBout(); break;
+                case SparStep.StartBout:
+                    if (TryChangePair()) break;
+                    StartBout();
+                    break;
                 case SparStep.EndBout:   Rest(); break;
                 case SparStep.Release:   Stop("the spar can't go on"); break;
             }
@@ -113,23 +135,43 @@ namespace Game.World
 
         // --- Steps ---
 
-        private void Gather()
+        // Their turn is over and another pair can take the ring: they leave it, and the next look for men finds the others.
+        private bool TryChangePair()
         {
+            if (_bouts < _spar.boutsPerTurn) return false;
+            for (int i = 1; i < _pairs.Length; i++)
+            {
+                int next = (_turn + i) % _pairs.Length;
+                if (!CanCome(_pairs[next])) continue;
+                Stop("the next pair's turn");
+                _turn = next;
+                _nextTry = Time.time;
+                return true;
+            }
+            _bouts = 0; // nobody to follow them: another turn
+            return false;
+        }
+
+        private void Gather(Pair pair)
+        {
+            _men = pair.Men;
+            _bouts = 0;
             Vector3 side = _centre.right;
             side.y = 0f;
             side = side.sqrMagnitude > 1e-4f ? side.normalized : Vector3.right;
             for (int i = 0; i < _men.Length; i++)
             {
                 Man man = _men[i];
-                if (man.Mark == null)
+                if (_marks[i] == null)
                 {
-                    man.Mark = new GameObject($"SparMark_{i}").transform;
-                    man.Mark.SetParent(_centre, true);
+                    _marks[i] = new GameObject($"SparMark_{i}").transform;
+                    _marks[i].SetParent(_centre, true);
                 }
+                man.Mark = _marks[i];
                 Vector3 outward = i == 0 ? side : -side;
                 man.Mark.SetPositionAndRotation(_centre.position + outward * _spar.markDistance, Quaternion.LookRotation(-outward));
                 man.Routine.Suspend(this);
-                if (man.Presence != null) man.Presence.BusyTopic = _spar.Training(i);
+                if (man.Presence != null) man.Presence.BusyTopic = pair.Data.Training(i);
                 man.Brain.SetRoutineTarget(man.Mark, null, false);
             }
             Enter(SparPhase.Gathering, _spar.gatherSeconds);
@@ -138,6 +180,7 @@ namespace Game.World
 
         private void StartBout()
         {
+            _bouts++;
             Man a = _men[0], b = _men[1];
             if (a.Brain.StartBrawl(b.Member, useFists: true, solo: true, pullBlows: true) &&
                 b.Brain.StartBrawl(a.Member, useFists: true, solo: true, pullBlows: true))
@@ -169,13 +212,19 @@ namespace Game.World
 
         // --- The men ---
 
-        private bool TryFindMen()
+        // Both there, free, and their routines held by nobody (a story, a crowd).
+        private bool CanCome(Pair pair) =>
+            TryFindMen(pair) && IsFree(pair.Men[0]) && IsFree(pair.Men[1]) &&
+            !pair.Men[0].Routine.IsSuspended && !pair.Men[1].Routine.IsSuspended;
+
+        private bool TryFindMen(Pair pair)
         {
-            for (int i = 0; i < _men.Length; i++)
+            for (int i = 0; i < pair.Men.Length; i++)
             {
-                Man man = _men[i];
+                Man man = pair.Men[i];
+                NPCEntity fighter = pair.Data.Fighter(i);
                 if (man.Brain != null && man.Brain.isActiveAndEnabled) continue;
-                if (PersistentID.TryGetActive(_spar.Fighter(i), out PersistentID instance) &&
+                if (PersistentID.TryGetActive(fighter, out PersistentID instance) &&
                     instance.TryGetComponent(out man.Brain) && instance.TryGetComponent(out man.Health) &&
                     instance.TryGetComponent(out man.Routine) && instance.TryGetComponent(out man.Member))
                 {
@@ -184,16 +233,16 @@ namespace Game.World
                     continue;
                 }
                 man.Brain = null;
-                if (!_warnedMissing && !IsKnownDead(i))
-                    GameLog.Warn(TAG, $"{_owner}: '{_spar.Fighter(i).name}' isn't loaded or lacks a routine — no sparring");
-                _warnedMissing = true;
+                if (!pair.WarnedMissing && !IsKnownDead(fighter))
+                    GameLog.Warn(TAG, $"{_owner}: '{fighter.name}' isn't loaded or lacks a routine — he doesn't spar");
+                pair.WarnedMissing = true;
                 return false;
             }
             return true;
         }
 
-        private bool IsKnownDead(int i) => _spar.Fighter(i).KilledFact != null && WorldStateManager.Instance != null &&
-                                           WorldStateManager.Instance.GetFact(_spar.Fighter(i).KilledFact);
+        private static bool IsKnownDead(NPCEntity fighter) => fighter.KilledFact != null && WorldStateManager.Instance != null &&
+                                                              WorldStateManager.Instance.GetFact(fighter.KilledFact);
 
         private bool IsHeld(Man man) => man.Routine != null && man.Routine.IsHeldBy(this);
 

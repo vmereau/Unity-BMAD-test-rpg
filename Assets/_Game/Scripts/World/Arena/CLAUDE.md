@@ -11,8 +11,8 @@
 |------|------|
 | `ArenaMatch` | Scene component (StartingTown `Area1_Blockout/FightPit/Arena`, at the ring centre): sign-up → challenge → fight → end, for the next fight of its ladder |
 | `ArenaRules` | **Static, pure.** Next fight (dead men skipped), rung reached, how a running fight ends, forfeit, ring limit (`ArenaRulesTests`) |
-| `ArenaSparring` | Plain class owned by `ArenaMatch`: two men spar in the ring while no fight is on (Sparring below) |
-| `ScriptableObjects/World/ArenaSparSO` | The two men, bout / rest lengths, marks, drift, delays (`Data/Arena/ArenaSpar_Area1`: Ebb and Gorm), referenced by the ladder's `spar` (none = no sparring) |
+| `ArenaSparring` | Plain class owned by `ArenaMatch`: two men at a time spar in the ring while no fight is on (Sparring below) |
+| `ScriptableObjects/World/ArenaSparSO` | The pairs, bouts per turn, bout / rest lengths, marks, drift, delays (`Data/Arena/ArenaSpar_Area1`: Ebb and Gorm, then two nameless workers of the evening crowd, `CampWorker_Quarry` and `_Field`; never Jean, who must stay free to talk and train), referenced by the ladder's `spar` (none = no sparring) |
 | `ScriptableObjects/World/ArenaFightSO` | One rung: fighter (`NPCEntity`, his `KilledFact` = `DeadFact`), sign-up signal, challenge signal, won fact, signed-up fact, purse fact (the organiser's purse topic fact; `Data/Arena/ArenaFight_<Fighter>`) |
 | `ScriptableObjects/World/ArenaLadderSO` | The rungs in order (`Data/Arena/ArenaLadder_Area1`: Ebb, Gorm, Jean, Cassius); `ReadState` reads each rung's won / dead (/ paid) facts |
 | `ScriptableObjects/Facts/ArenaRungReachedFact` | Computed `Arena.Reached.<fight>`: every earlier rung of its ladder is closed out, i.e. won **and its purse claimed** (`purseFact`; none = paid), or its man dead unbeaten (spec-arena-silas-dialogue-pass: the next fight waits for the last purse). `ArenaRules.NextFight` (the match) ignores the purse. Pull-only (memory conditions only, V27); gates Silas's sign-up and dead-man topics |
@@ -76,12 +76,14 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
 
 - **When:** ticked while `ArenaMatch` is Idle, inside `_window`, with no crowd gathered and no load. Phases
   Gathering → Bout → Rest → Bout…, decided by the pure `ArenaRules.NextSparStep`.
+- **Turns:** after `boutsPerTurn` (3) bouts the pair leaves the ring and the next one that can come walks in. A pair with a man dead, asleep or
+  busy misses its turn; with nobody to follow, the same two go on. Every man needs `DetectionRange` > 0 (`Problem()` says so): `StartBrawl` refuses a passive one.
 - **A real fight with pulled blows:** `StartBrawl(other, useFists, solo, pullBlows: true)` on both brains
   (`EntityMeleeAttacker.PulledTarget`): hits, stagger, knockdown and sounds as usual, 0 health. Any hit that does take health is real: the brain
   drops the spar and reacts as at rest, and the spar lets both go.
 - **The player in the ring** ends the bout and holds the next one until he has been out `restartDelay` seconds; the men stay
   on their marks, so either can be talked to: from the walk in until the spar ends, `NPCPresence.BusyTopic` gives his training answer
-  (`ArenaSparSO.firstTraining` / `secondTraining`) in place of his topics. A man talking, about to talk or eating after a fight also holds it.
+  (`SparPair.firstTraining` / `secondTraining`; the nameless workers have none) in place of his topics. A man talking, about to talk or eating after a fight also holds it.
 - **Given up** (routines resumed): the hours end, a sign-up or a restored match (`TakeOverFighter` stops it **before** gathering the crowd, which
   refuses a held man), a man lost to another fight, a time skip (`onTimeSkipped`, so nobody walks out of a skipped hour),
   marks not reached in `gatherSeconds`. Only men still held (`NpcRoutine.IsHeldBy`) are resumed.
