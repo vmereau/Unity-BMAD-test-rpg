@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:14:46
 type: improvement
 system: world
-status: open
+status: done
+spec: spec-playtest-2026-12-24-small-changes.md
 title: "The arena's sparring should alternate with two nameless workers, not with Jean"
 ---
 

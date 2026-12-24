@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:19:18
 type: improvement
 system: ai
-status: open
+status: done
+spec: spec-playtest-2026-12-24-small-changes.md
 title: "Sleeping NPCs wake too easily when the player runs past outside"
 ---
 

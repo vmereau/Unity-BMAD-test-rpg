@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T14:50:22
 type: improvement
 system: assets
-status: open
+status: done
+spec: spec-playtest-2026-12-24-small-changes.md
 title: "The snoring of sleeping NPCs is too loud"
 ---
 
