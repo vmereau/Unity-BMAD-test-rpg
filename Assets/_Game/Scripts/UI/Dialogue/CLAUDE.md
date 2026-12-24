@@ -37,7 +37,7 @@
   An opening line before a forced topic (theft return) is a runtime `TextDialogueNode` built by `DialogueSystem` — no UI change.
   `thenTopics` (request `forcedTopicThenTopics`) leaves `_forcedTopic` false: the chain behaves like a picked topic (Escape only on the
   list) and its end shows the NPC's topics, re-queried by `RestoreTopics`.
-- **Paid choices** (`ChoiceOption.goldCost`, `requiredItem`): `DialogueOptionFormat.ChoiceCostLabel` suffix (" (10g, Notice for …)"),
+- **Paid choices** (`ChoiceOption.goldCost`, `requiredItem`): `DialogueOptionFormat.ChoiceCostLabel` suffix (" (10g, Give Notice for …)"; `hideGoodsLabel` leaves the item out, for a lie about it),
   each part in the danger colour while unpayable; the row is Unavailable (greyed, no hover) while `DialogueSystem.CanAffordGold` or `HasChoiceItem` is false;
   `SelectChoice` returns false when the payment fails (the row does nothing). A `requiredCategory` row reads " (Food)" / " (Meal)"
   (`ChoiceGoodsName`, `HasChoiceGoods`); picking it opens `GiveItemUI` and `SelectChoice` returns false, and while that window

@@ -114,7 +114,7 @@ namespace Game.UI
                 // Floats are rounded first so the shown value, the polarity and the omission rule agree.
                 case WeaponSO weapon:
                     int damage = Mathf.RoundToInt(weapon.damageBonus);
-                    AddBonus(into, LABEL_DAMAGE, damage);
+                    AddStat(into, LABEL_DAMAGE, damage);
                     // Raw hit = weapon damage + this stat, 1:1 (spec-stat-scaling-balance) — shown with the damage row.
                     if (damage != 0) into.Add(new ItemStatLine(LABEL_SCALES_WITH, SkillDetailFormatter.GetStatLabel(weapon.scalingStat)));
                     break;
@@ -153,14 +153,14 @@ namespace Game.UI
 
             if (item is EquipableItemSO equipable)
             {
-                AddBonus(into, LABEL_STRENGTH, equipable.strengthBonus);
-                AddBonus(into, LABEL_DEXTERITY, equipable.dexterityBonus);
-                AddBonus(into, LABEL_ENDURANCE, equipable.enduranceBonus);
-                AddBonus(into, LABEL_INTELLIGENCE, equipable.intelligenceBonus);
+                AddStat(into, LABEL_STRENGTH, equipable.strengthBonus);
+                AddStat(into, LABEL_DEXTERITY, equipable.dexterityBonus);
+                AddStat(into, LABEL_ENDURANCE, equipable.enduranceBonus);
+                AddStat(into, LABEL_INTELLIGENCE, equipable.intelligenceBonus);
                 // One line per damage type (spec-damage-type-defense), zeros omitted like every bonus.
-                AddBonus(into, LABEL_SLASH_DEFENSE, equipable.defense.slash);
-                AddBonus(into, LABEL_BLUNT_DEFENSE, equipable.defense.blunt);
-                AddBonus(into, LABEL_PIERCE_DEFENSE, equipable.defense.pierce);
+                AddStat(into, LABEL_SLASH_DEFENSE, equipable.defense.slash);
+                AddStat(into, LABEL_BLUNT_DEFENSE, equipable.defense.blunt);
+                AddStat(into, LABEL_PIERCE_DEFENSE, equipable.defense.pierce);
             }
 
             if (item is UsableItemSO usable)
@@ -214,6 +214,13 @@ namespace Game.UI
             return claimed
                 ? new ItemStatLine(LABEL_FIRST_MEAL, text + FIRST_MEAL_GAINED_SUFFIX, StatPolarity.Muted)
                 : new ItemStatLine(LABEL_FIRST_MEAL, text, StatPolarity.Positive);
+        }
+
+        /// <summary>A stat worn gear gives: the plain number, untinted; a penalty stays signed and red. The rest is the comparison's (<see cref="ItemComparison"/>).</summary>
+        private static void AddStat(List<ItemStatLine> into, string label, int value)
+        {
+            if (value == 0) return;
+            into.Add(ItemStatLine.Numeric(label, value.ToString(), value, value < 0 ? StatPolarity.Negative : StatPolarity.Neutral));
         }
 
         private static void AddBonus(List<ItemStatLine> into, string label, int value)

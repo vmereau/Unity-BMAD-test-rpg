@@ -31,6 +31,8 @@ namespace Game.UI
         /// <summary>Hex (no '#') of unpayable cost parts: <see cref="UiSlate.Danger"/>.</summary>
         public static readonly string ShortfallHex = ColorUtility.ToHtmlStringRGB(UiSlate.Danger);
 
+        private const string GIVE_PREFIX = "Give "; // the option costs the item: it doesn't only ask for it
+
         private static readonly StringBuilder _sb = new();
 
         /// <summary>
@@ -91,7 +93,7 @@ namespace Game.UI
         public static string GoldCostLabel(int goldCost, bool canAfford) => ChoiceCostLabel(goldCost, canAfford, null, true);
 
         /// <summary>
-        /// " (10g, Notice for Overseer Dace)" for a regular choice: its gold cost and the item it hands over, each part
+        /// " (10g, Give Notice for Overseer Dace)" for a regular choice: its gold cost and the item it hands over, each part
         /// in red when the player can't pay it / doesn't hold it. Empty when the choice is free and needs no item.
         /// </summary>
         public static string ChoiceCostLabel(int goldCost, bool canAfford, string requiredItemName, bool hasItem)
@@ -103,18 +105,18 @@ namespace Game.UI
             _sb.Append(" (");
             bool first = true;
             if (hasGold) AppendPart(ref first, $"{goldCost}g", !canAfford);
-            if (needsItem) AppendPart(ref first, requiredItemName, !hasItem);
+            if (needsItem) AppendPart(ref first, GIVE_PREFIX + requiredItemName, !hasItem);
             _sb.Append(')');
             return _sb.ToString();
         }
 
         /// <summary>
         /// Name of what <paramref name="choice"/> hands over, for <see cref="ChoiceCostLabel"/>: its requiredItem's name,
-        /// else its category label ("Food" / "Meal"). Null when it hands over nothing.
+        /// else its category label ("Food" / "Meal"). Null when it hands over nothing or keeps quiet about it (<see cref="ChoiceOption.hideGoodsLabel"/>).
         /// </summary>
         public static string ChoiceGoodsName(ChoiceOption choice)
         {
-            if (choice == null) return null;
+            if (choice == null || choice.hideGoodsLabel) return null;
             if (choice.requiredItem != null) return choice.requiredItem.itemName;
             string label = Game.Inventory.GiveItemRules.Label(choice.requiredCategory);
             return string.IsNullOrEmpty(label) ? null : label;

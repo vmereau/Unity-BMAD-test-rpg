@@ -15,7 +15,7 @@ namespace Game.UI
             if (_label != null) _label.color = color;
         }
 
-        /// <param name="diff">Difference with the worn item ("+4", "was Strength"), drawn after the value in
+        /// <param name="diff">Difference with the worn item ("+4", "was Strength"), drawn in brackets after the value in
         /// <paramref name="diffColor"/> as a rich-text run; null / empty = the value alone.</param>
         public void Set(string label, string value, Color valueColor, string diff = null, Color diffColor = default)
         {
@@ -27,7 +27,7 @@ namespace Game.UI
             if (!hasValue) return;
             _value.text = string.IsNullOrEmpty(diff)
                 ? value
-                : $"{value} <color=#{ColorUtility.ToHtmlStringRGB(diffColor)}>{diff}</color>";
+                : $"{value} <color=#{ColorUtility.ToHtmlStringRGB(diffColor)}>({diff})</color>";
             _value.color = valueColor;
         }
     }

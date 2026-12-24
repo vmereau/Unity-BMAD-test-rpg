@@ -105,8 +105,16 @@ namespace Tests.EditMode
             Assert.IsNull(DialogueOptionFormat.ChoiceGoodsName(new ChoiceOption()));
 
         [Test]
+        public void GoodsName_LieAboutTheItem_IsNull()
+        {
+            var item = Food(ConsumableKind.Potion, true);
+            item.itemName = "Beer Crate";
+            Assert.IsNull(DialogueOptionFormat.ChoiceGoodsName(new ChoiceOption { requiredItem = item, hideGoodsLabel = true }));
+        }
+
+        [Test]
         public void CostLabel_MissingCategory_IsRed() =>
-            Assert.AreEqual(" (<color=#D4887E>Meal</color>)", DialogueOptionFormat.ChoiceCostLabel(0, true, "Meal", false));
+            Assert.AreEqual(" (<color=#D4887E>Give Meal</color>)", DialogueOptionFormat.ChoiceCostLabel(0, true, "Meal", false));
 
         // ── DialogueSystem category choice ───────────────────────────────────
 

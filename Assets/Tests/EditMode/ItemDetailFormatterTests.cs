@@ -97,10 +97,10 @@ namespace Tests.EditMode
             ItemDetailFormatter.BuildStatLines(sword, _lines);
 
             Assert.AreEqual(4, _lines.Count);
-            AssertLine(_lines[0], "Damage", "+20", StatPolarity.Positive);
+            AssertLine(_lines[0], "Damage", "20", StatPolarity.Neutral);
             AssertLine(_lines[1], "Scales with", "Strength", StatPolarity.Neutral);
-            AssertLine(_lines[2], "Strength", "+3", StatPolarity.Positive);
-            AssertLine(_lines[3], "Dexterity", "+1", StatPolarity.Positive);
+            AssertLine(_lines[2], "Strength", "3", StatPolarity.Neutral);
+            AssertLine(_lines[3], "Dexterity", "1", StatPolarity.Neutral);
             Assert.AreEqual("Weapon", ItemDetailFormatter.GetCategory(sword));
         }
 
@@ -118,9 +118,9 @@ namespace Tests.EditMode
             Assert.AreEqual("Armor · Helmet", ItemDetailFormatter.GetCategory(helmet));
             Assert.AreEqual(4, _lines.Count);
             AssertLine(_lines[0], "Strength", "-1", StatPolarity.Negative);
-            AssertLine(_lines[1], "Slash Defense", "+2", StatPolarity.Positive);
-            AssertLine(_lines[2], "Blunt Defense", "+2", StatPolarity.Positive);
-            AssertLine(_lines[3], "Pierce Defense", "+2", StatPolarity.Positive);
+            AssertLine(_lines[1], "Slash Defense", "2", StatPolarity.Neutral);
+            AssertLine(_lines[2], "Blunt Defense", "2", StatPolarity.Neutral);
+            AssertLine(_lines[3], "Pierce Defense", "2", StatPolarity.Neutral);
         }
 
         [Test]
@@ -137,9 +137,9 @@ namespace Tests.EditMode
             Assert.AreEqual(5, _lines.Count);
             AssertLine(_lines[0], "Block Stamina", "12", StatPolarity.Neutral);
             AssertLine(_lines[1], "Perfect Block", "0.20 s", StatPolarity.Neutral);
-            AssertLine(_lines[2], "Slash Defense", "+6", StatPolarity.Positive);
-            AssertLine(_lines[3], "Blunt Defense", "+6", StatPolarity.Positive);
-            AssertLine(_lines[4], "Pierce Defense", "+6", StatPolarity.Positive);
+            AssertLine(_lines[2], "Slash Defense", "6", StatPolarity.Neutral);
+            AssertLine(_lines[3], "Blunt Defense", "6", StatPolarity.Neutral);
+            AssertLine(_lines[4], "Pierce Defense", "6", StatPolarity.Neutral);
         }
 
         // spec-damage-type-defense: one line per damage type, a zero type omitted.
@@ -153,8 +153,8 @@ namespace Tests.EditMode
             ItemDetailFormatter.BuildStatLines(armor, _lines);
 
             Assert.AreEqual(2, _lines.Count);
-            AssertLine(_lines[0], "Slash Defense", "+8", StatPolarity.Positive);
-            AssertLine(_lines[1], "Pierce Defense", "+3", StatPolarity.Positive);
+            AssertLine(_lines[0], "Slash Defense", "8", StatPolarity.Neutral);
+            AssertLine(_lines[1], "Pierce Defense", "3", StatPolarity.Neutral);
         }
 
         [Test]
@@ -197,7 +197,7 @@ namespace Tests.EditMode
             ItemDetailFormatter.BuildStatLines(bow, _lines);
 
             Assert.AreEqual(2, _lines.Count);
-            AssertLine(_lines[0], "Damage", "+12", StatPolarity.Positive);
+            AssertLine(_lines[0], "Damage", "12", StatPolarity.Neutral);
             AssertLine(_lines[1], "Scales with", "Dexterity", StatPolarity.Neutral);
         }
 
@@ -294,7 +294,7 @@ namespace Tests.EditMode
 
             Assert.AreEqual("Weapon · Forged", ItemDetailFormatter.GetCategory(forged));
             Assert.AreEqual(2, _lines.Count); // the forged bonus is already in the damage value
-            AssertLine(_lines[0], "Damage", "+14", StatPolarity.Positive);
+            AssertLine(_lines[0], "Damage", "14", StatPolarity.Neutral);
             AssertLine(_lines[1], "Scales with", "Strength", StatPolarity.Neutral);
             Assert.AreEqual("Weapon", ItemDetailFormatter.GetCategory(standard));
         }

@@ -96,7 +96,8 @@ namespace Tests.EditMode
             string line = Compare(Sword("Sword", 22));
             Assert.AreEqual("Compared with Woodcutter's Axe (equipped)", line);
             var damage = Row("Damage");
-            Assert.AreEqual("+22", damage.Value);
+            Assert.AreEqual("22", damage.Value, "the item's own stat carries no sign");
+            Assert.AreEqual(StatPolarity.Neutral, damage.Polarity);
             Assert.AreEqual("+4", damage.Diff);
             Assert.AreEqual(StatPolarity.Positive, damage.DiffPolarity);
         }

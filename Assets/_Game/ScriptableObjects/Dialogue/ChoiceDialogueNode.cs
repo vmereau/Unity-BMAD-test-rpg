@@ -39,6 +39,9 @@ namespace Game.Dialogue
         [Tooltip("Hide this choice (instead of showing it disabled) while the player holds no requiredItem / no item of " +
                  "requiredCategory.")]
         public bool hideWhenMissing;
+        [Tooltip("Leave the item out of the button's label: for a lie about it (\"It's gone.\"), where \"Give ...\" would " +
+                 "contradict the words. The item is still taken.")]
+        public bool hideGoodsLabel;
         [Tooltip("Raised on OnDialogueSignal when this choice is picked (after the gold is paid), for gameplay systems " +
                  "reacting to the answer. Null = none.")]
         public DialogueSignalSO signal;
