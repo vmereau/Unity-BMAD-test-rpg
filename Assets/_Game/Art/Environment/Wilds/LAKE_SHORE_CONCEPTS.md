@@ -20,8 +20,8 @@ stopped on a mud sill 2 m short of the lake (bed −1.9, lake −2).
 - **The inlet.** The stream no longer stops at the bank: its last 12 m sink below the lake's level and widen from 5 to
   about 10 m, so still lake water stands in the mouth and the running water dies out into it. A fan of gravel on each
   side.
-- **The night fishing cove.** Somebody fishes here after dark, where the cold stream draws the fish (who, and whether
-  it is forbidden, is **not decided**: user, 2026-12-10). A gravel shelf half a metre over the water under a 2 m earth
+- **The night fishing cove.** Somebody fishes here after dark, where the cold stream draws the fish (Guard Harl,
+  21:00 to midnight, as a hobby: user, 2026-12-24; fishing is legal for now). A gravel shelf half a metre over the water under a 2 m earth
   bank. What they leave is
   poorer than a hut: a cold fire pit, a log to sit on, two rods propped on forked sticks, a wicker creel, a wicker
   fish trap in the mouth, a small punt pulled up under cut branches. No fire burns: the cove is dark at night.

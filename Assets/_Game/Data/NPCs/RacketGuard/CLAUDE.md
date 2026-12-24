@@ -26,6 +26,7 @@
 | **Traits** | Lazy, friendly on the surface, greedy, petty |
 | **Fears / Flaws** | Being caught skimming by the Warden; workers who aren't afraid of him |
 | **Desires / Goals** | Personal enrichment at no risk |
+| **Hobby** | Fishing. He really loves it and brags about catches nobody saw. Out there he's calm, and never brings up money himself |
 
 ---
 
@@ -50,6 +51,9 @@ two exit tolls (spec-racket-guard-exit-toll): the quarry opening by the tally po
 (bridge head) 14–21; nights outside The Short Measure. The fee is 10 gold per gate, paid once. "Can't pay" works once across
 both gates. Refusing or walking off means a brawl: if the player loses, Harl robs them and that gate counts as paid. If Harl
 loses any fight to the player, he never collects again.
+
+**Fishing (decided 2026-12-24, not in the game yet):** every night from 21:00 to midnight he fishes alone at the cove on the lake shore
+(`Wilds/FishingSpot`), then stands outside the tavern. His father taught him. Lines and routine: `docs/World/Quests/WhatHarlTook.md`.
 
 ---
 

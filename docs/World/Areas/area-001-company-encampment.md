@@ -32,7 +32,7 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
 ## Layout
 
 ### Natural Features
-- Built along a **riverbank** — water and fishing are Company-controlled resources
+- Built along a **riverbank** — the docks and the fishery are the Company's; fishing itself is legal for anyone for now (decided 2026-12-23)
 - **Company house** sits on elevated ground above the river, physically looming over the worker area
 - **Wilderness** surrounds the camp on all other sides — dense, frontier, where workers labor by day
 - **Quarry road wilds** (south of the quarry road, graybox 2026-12-09): a scarp with the Tooth crag on top (vista
@@ -109,22 +109,67 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
 ### Exits
 | Exit | Direction | Status | Notes |
 |------|-----------|--------|-------|
-| Civilization Road | Back toward towns / Company camps | Gated | Guarded post at the new north-west gate. The gate stands open; the pass at the valley's west end is what stays blocked until story conditions are met. |
+| Civilization Road | Back toward towns / Company camps | Gated | Guarded post at the new north-west gate. The gate stands open, and so does the pass at the valley's west end: the Company sells the passage to anyone who can pay (decided 2026-12-23, it was blocked before). A guarded Company / Kingdom outpost holds it, and that is what stops the player from leaving that way. |
 | Wilderness Path | Into the unknown | Open | Curves behind a hill, disappears from sight. Reads as danger, then as freedom. |
 
 ---
 
 ## Atmosphere
 
-**By day:** Grim and functional. Workers move in silence. Guards visible. Company flags everywhere. The elevated company house watches over everything. Ruins visible on a distant hillside.
+**By day:** Grim and functional. Workers move in silence. Guards visible at the posts that matter. Company flags everywhere. The elevated company house watches over everything. Ruins visible on a distant hillside.
 
 **At dusk:** Work stops and the pit fills. The workers shout, drink and bet on the fights, with off-duty guards among them.
 
-**By night:** The camp breathes. Fewer guards, some asleep. Illegal fishing on the far side of the lake. Across the river — a warm light in the treeline. The independent hunter's fire.
+**By night:** The camp breathes. Fewer guards, some asleep. Men fish on the far side of the lake. Across the river — a warm light in the treeline. The independent hunter's fire.
 
 **Tone:** Oppressive but not hopeless. The injustice is immediate and personal. Freedom is visible — literally — across the river.
 
 **Population:** Men only. No women or girls live in the Company encampment, workers and guards alike. Anyone's family lives back in the kingdom, and money for them goes home with the barges. NPC backstories and dialogue must not put a wife, daughter or mother in the camp.
+
+### A Thin Hold
+
+*(Decided 2026-12-23.)*
+
+The camp is crowded and chaotic, with a lot going on at once, and the Company tries to keep order around it. Its hold
+looks stronger than it is.
+
+- **Guards are understaffed.** There are not enough of them for everything that happens in the camp.
+- **There is a lot of slack in the ranks.** Drink, stupidity and corruption are common among the guards and the other
+  Company men above the workers. Skilled Company staff is scarce.
+- **Workers are plenty and disposable.** New faces come every week, until the succession war back home stops the
+  arrivals. The guards and the Company stay greedy and keep their old habits even then. One man who disappears is not really investigated,
+  he is replaced (`docs/World/Quests/WolvesAtTheFarm.md`: Joss).
+- **The gang gets some leeway**, the fight pit for example, as long as it does not interfere with Company business. The
+  smuggling through the dock warehouse does (`docs/World/Quests/SmugglersTunnel.md`), so there the Company acts.
+- **Deep networks live in the gaps:** the black market, and a rebel network (*Factions* in
+  `_bmad-output/narrative-design.md`). The rebels are one faction: a base hidden in the wild and a cell in the camp. The
+  gang does not care about them.
+- **What the Company knows about the rebels** *(2026-12-24, to be designed further)*. Voss and the Company know that the Free Workers exist.
+  They don't know where their camp is, don't think they are a threat, and don't talk about it openly. They suspect that there is a ring
+  in the camp, but not that Old Hobb leads it.
+
+**Why workers stay:** they fear the wild, they have no weapons, and they need the shelter and the food. Not everyone
+can survive out there, and most of them need the money. Getting out is not the hard part: a worker could slip away, but
+most are afraid and never try *(2026-12-24)*.
+
+**Where the Company is strong:** the few guards are well equipped, and the fort holds people the workers can't deal
+with: elite guards, and mages. One mage is a high-ranking Company member who watches over the camp and the Company's
+interests. A group of explorers who study the ancient remnants lives there too (*The Expeditional Corps* in the
+narrative doc). Secret experiments on workers take place under the fort; the quarry's best cutters, "moved up to the fort"
+and never seen again (`docs/World/Quests/SealedPassage.md`), ended there. *(None of them is designed or in the game yet.)*
+
+**The elite guards** do not care about the camp's day-to-day life. They care about the fort's security and its objectives,
+and step in only in extreme cases. They answer to the mage (and to the camp's leader, if that is someone else), not to
+Voss. That is why Voss has "no men to spare".
+
+### Weapons
+
+*(Decided 2026-12-23. Not in the game yet: `docs/IDEAS.md` → Weapon rule for workers.)*
+
+- Workers may not own or buy weapons.
+- Primitive ones are allowed: a club, a butcher's sword. These are the player's starter weapons.
+- The Company store sells no weapons to a worker. Its stock changes once the player joins the Company.
+- Old Hobb and Voss are the ones who tell the player about the rule.
 
 ### The Company's Tolerance
 
@@ -151,7 +196,7 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 | npc-002 | Beaten Worker | Social informant. Knows people and secrets. | Recovers in Player's Zone after event-001 |
 | npc-003 | Stash Owner | Worker with leverage. Intimidation or snitch connections. | Gang house / Mafia Zone |
 | npc-004 | Independent Hunter | Free operator. Camp is across the river. | Wilderness / river crossing |
-| npc-005 | Worker Leader | Hidden rebel leader. Appears as ordinary worker. | Worker area (indeterminate) |
+| npc-005 | Worker Leader | Hidden leader of the rebel cell in the camp. He is Old Hobb, the tent mate (npc-001), decided 2026-12-23. | Player's Zone |
 | npc-006 | The Warden | Camp authority. Main antagonist. Issues tasks, enforces order. | Company house / camp center |
 | npc-007 | Racket Guard | Extorts newcomers at exits. | Camp exits |
 | npc-008 | The False Friend | Befriends player, leads them to robbery. | Neutral zone / camp |
@@ -165,7 +210,7 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 | ID | Name | Trigger | Description |
 |----|------|---------|-------------|
 | event-001 | Arrival Beating | Scripted on player arrival | Player escorted by guards, forced to watch warden beat a worker (npc-002) in the camp center for underperformance. Worker left unconscious. No one helps. Player escorted to tent. The origin belongings never arrive; asking about them gets denials (`docs/World/player-origins.md`). |
-| event-002 | Workers' Revolt | Player-triggered — worker path completion | Workers rise after preparation quests complete. Player fights alongside them. Camp becomes a free workers camp. |
+| event-002 | Workers' Revolt | Player-triggered — worker path completion | Workers rise after preparation quests complete. Player fights alongside them. What becomes of the camp can depend on the player's actions (2026-12-23); a free workers camp is one outcome. |
 | event-003 | Company Crackdown | Player-triggered — company path completion | Player reports the rebel network to the warden. Guards move on leaders. Camp locked down tighter. |
 
 ---
@@ -193,12 +238,18 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 **Seeds:** Reporting rule-breakers, informing on the quarry passage, complying with warden tasks.
 **Pivot moment:** Warden offers the player an insider role — spy on the suspected rebel ring using newcomer status as cover.
 **Ending trigger:** Player accepts and reports the rebel network → event-003.
+**No lock at Voss's audience (2026-12-24):** becoming a runner doesn't close Hobb's path, so the player can spy for either side.
+**Point of no return (2026-12-24, to design):** a later choice in the fort. It closes the free workers and the spy road for good. The free
+workers have their own, at their camp in the wild (`area-001/free-worker-path.md` → *Two points of no return*).
 
 ### Worker Path
+**Design in progress:** `area-001/free-worker-path.md` (2026-12-23). It replaces what differs below.
 **Seeds:** Helping npc-002, socializing in the neutral zone, completing worker quests, doing their assigned work.
 **Entry:** Multiple accomplices (worker network members) across the camp. Whichever the player trusts first becomes their entry point.
 **Reveal:** Mundane network quests eventually lead to an offer → introduction to npc-005 (worker leader).
 **Preparation quests:** Steal weapons/armor, secure food reserves, recruit able-bodied workers.
+**How the revolt can win (2026-12-23):** the base outside the camp gathers gear and looks for ways to undermine the camp's
+strengths (sneaking in, assassination, poison, other means, to be designed), until the full attack.
 **Ending trigger:** npc-005 judges readiness → player chooses when to begin → event-002.
 
 ### Independent Path
@@ -219,7 +270,6 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 - Smuggling goods in or out
 - Doing other workers' assigned labor for pay
 - Selling stolen goods via black market
-- Illegal fishing catches
 
 ---
 
@@ -227,7 +277,7 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 
 | Activity | Time | Location | Notes |
 |----------|------|----------|-------|
-| Illegal fishing | Night | Far side of the lake (spot TBD) | Out of the Company's sight. Black market outlet. |
+| Fishing | Any time | The cove on the lake shore; the docks stay closed to workers at night | Legal for now (2026-12-23; it was illegal and night-only before). |
 | Fight club | Dusk, after work hours | Fight Pit | Not illegal: frowned upon but tolerated by the Company, as long as the men can work the next day. Some guards bet. |
 | Hunter's fire visible | Night | Across river | First contact incentive for independent path. |
 | Black market | Night | Gang tent at the Mafia Zone's north end | Different inventory than official shop. Run by the gang. |

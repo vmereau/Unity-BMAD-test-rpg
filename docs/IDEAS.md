@@ -49,6 +49,72 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 
 ## Quests / Narrative
 
+### Free worker path
+- **Date:** 2026-12-23 · **Status:** à designer
+- **Idea:** design the workers' / rebel path (`docs/World/Areas/area-001-company-encampment.md` → Worker Path), on top of the
+  lore settled on 2026-12-23 (same file → A Thin Hold; `_bmad-output/narrative-design.md` → Rebels).
+- **Settled (2026-12-23):** one faction, a base hidden in the wild and a cell in the camp; no link with the gang or the
+  bandits; the camp's fate can depend on the player's actions; the fort's elite guards and mages are more than workers can handle.
+- **Settled too:** the base outside gathers gear and undermines the camp's strengths (sneak in, assassinate, poison, other
+  means) until the full attack.
+- **Designed (2026-12-24):** stages 1 to 3, ten quest specs `ready`, up to the player giving his word at the camp in the wild:
+  `docs/World/Areas/area-001/free-worker-path.md`. Old Hobb leads the cell, Rowan the camp in the wild.
+- **To explore later, when things are clearer:** a second pass on stage 4 (weakening the camp, only an outline) and stage 5 (the attack and the
+  camp's fate); the area of the Free Workers' camp (a small plateau in the rocks, by a stream).
+
+### Company path: the spy, and the final choice in the fort
+- **Date:** 2026-12-24 · **Status:** à designer
+- **Idea:** joining the Company through Voss doesn't close Hobb's path, so the player can spy for either side. A later choice in the fort is the
+  Company's point of no return: it closes the free workers and the spy road. The free workers' own is at their camp in the wild
+  (`docs/World/Areas/area-001/free-worker-path.md` → *Two points of no return*).
+- **Settled (2026-12-24):** Voss and the Company know that the Free Workers exist and suspect a ring in the camp. They don't know where their camp is, don't
+  think they are a threat, and don't talk about it openly.
+- **To explore:** how that suspicion shows in the game; what Voss asks of the spy and what the player can hide; who in the fort asks for the final choice, and its price; how it leads to
+  the crackdown (event-003); how a runner learns what happens under the keep.
+
+### Under the keep: an early way into the investigation
+- **Date:** 2026-12-24 · **Status:** à designer
+- **Idea:** a player who slips past the guard at the archway finds a sign that the missing workers were taken further in. It starts the fort
+  investigation (`docs/World/Quests/BetterWorkBetterFood.md`) sooner, without waiting for the favours or for Hobb. Not on the Company path,
+  which may lead there in its own way later.
+- **To explore:** what the player finds (today the dungeon is empty, with a barred opening that leads nowhere); who they tell, and what Hobb
+  says to someone who already knows; whether the favours and What Harl Took are still needed before the reveal; how the Company path gets there.
+
+### The fort's people: elite guards, the Company's mage, the Expeditional Corps
+- **Date:** 2026-12-23 · **Status:** à designer
+- **Idea:** give the fort powerful residents: elite guards; a mage, a high-ranking Company member who watches over the camp;
+  and a group from a corps of explorers who study the land, the ancient remnants and the artifacts. Secret experiments on
+  "disposable" workers go on under the keep; the quarry's cutters "moved up to the fort" (`SealedPassage`) ended there.
+  The elite guards mind only the fort and its objectives, step in only in extreme cases, and answer to the mage.
+- **To explore:** is the corps the Company's or the Kingdom's, and its name; where the mage stands against Voss; who runs the
+  experiments; whether the camp's leader is the mage or someone else.
+
+### A camp that looks crowded and badly guarded
+- **Date:** 2026-12-23 · **Status:** à designer
+- **Idea:** more workers and lazy guards, since the scene has 18 guards for about 30 workers. Show new faces arriving, and maybe
+  have the succession war stop the arrivals.
+- **To explore:** cost of more NPCs; which guards sleep, drink or leave their post; what changes in the camp when no
+  replacements come.
+
+### Weapon rule for workers
+- **Date:** 2026-12-23 · **Status:** à designer
+- **Idea:** workers may not own or buy weapons; only primitive ones (a club, a butcher's sword) are allowed, as starter weapons.
+  The Company store's stock has no weapons until the player joins the Company. Needs its own spec.
+- **Settled (2026-12-23):** the store's stock follows the player's actions; Edric's sword (stock, first lesson and recipe) becomes
+  something less lethal, and forging a weapon could be done in secret; the Blacksmith's Apprentice origin does not imply weapons;
+  the club and the butcher's sword are to be designed and added; the pit lines that mention steel or a blade (Silas,
+  Ebb, Gorm, Cassius, Jean) speak of clothes only.
+- **To explore (deferred):** what a guard does on seeing a weapon (worn, drawn, or carried); whether shields, armour, bows and
+  arrows count; tools (axes, picks) and the hunters' bows; whether the gang or the black market sells weapons.
+
+### Early dialogue rework (Hobb, Voss)
+- **Date:** 2026-12-23 · **Status:** à designer
+- **Idea:** rework Hobb's introduction and early topics, and some of Voss's lines, for the settled lore: a crowded, chaotic camp,
+  too few guards, and the weapon rule.
+- **Also:** Hugh's line "With the pass closed there aren't many of those" (`Text_Innkeeper_House_Upstairs`) is wrong now: the
+  pass is open to anyone who pays.
+- **To explore:** Hobb's lines are recorded, so changed ones need recording again (credits, ask first).
+
 ### Note de journal à la mort d'un NPC de quête (remplace ses autres notes)
 - **Date:** 2026-12-01 · **Status:** brut
 - **Idea:** quand un NPC lié à une quête meurt, le journal de cette quête affiche une note sur sa mort, qui remplace les
@@ -67,7 +133,8 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   (`docs/World/Quests/WolvesAtTheFarm.md` → Company audience).
 - **To explore:** a computed fact that counts quests (list, number needed, a fact per quest that cancels its credit); the number while
   fewer quests exist (e.g. 4 of 5: today's four and the wolves); when the audience fails, since one failed quest no longer closes
-  it; the lines of Voss, Pell and Osgar that name the thief and the count as if both were done; how the player sees
+  it (the free worker path needs the same counting fact, four favours of eight: `docs/World/Areas/area-001/free-worker-path.md`);
+  the lines of Voss, Pell and Osgar that name the thief and the count as if both were done; how the player sees
   his progress; whether an offer already made can be withdrawn; the same rule for the gang?
 
 ## Player / Progression

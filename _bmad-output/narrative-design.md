@@ -31,7 +31,7 @@ Fleeing a homeland descending into war, a destitute young man signs what he
 believes is a company work contract promising wages and a fresh start in a
 frontier territory. It is a lie. He arrives stripped of his possessions, bound
 to the Company by debt and force, in a land sealed off by treacherous mountain
-ranges — with the only passage in or out controlled by the Company itself.
+ranges — with the only safe passage in or out owned by the Company itself.
 
 The territory holds ore, timber, and stone — but its true value is magical
 resources and artifacts left by a vanished civilization that once mastered
@@ -512,10 +512,13 @@ rare, dangerous, and poorly understood by common people.
 The people who live here are shaped by hard choices.
 
 **Unique Elements:**
-- The territory was unreachable for most of history — too dangerous to cross.
-  Only the desperate or the exceptional attempted it, and fewer survived.
-- The Company cracked the passage using magic-assisted engineering, making it
-  viable but maintaining a stranglehold on access.
+- For most of history the territory could only be reached by a few foot ways through
+  the mountains, so hard to cross that few took them. Motivated explorers still
+  charted part of the land.
+- The Company was the first to invest in a secure passage. It carved the mountain,
+  with magic-assisted engineering, and built a road that carts can use. That made
+  serious business and settlement possible, and gave it a stranglehold on access.
+  *(Both decided 2026-12-23.)*
 - The land holds the ruins of a civilization that mastered magic and vanished.
   The cause of their disappearance is the game's central hidden secret.
 
@@ -542,17 +545,18 @@ No one in power knows this, or if they do, they don't care.
 **The Kingdom:**
 A vast, multi-region monarchy now in late decline. The king is old and weak.
 Succession is contested. Regional governors eye instability as opportunity.
-Civil war is not yet here but it is coming. The ruling class thrives; common
+The succession war has just begun when the protagonist reaches the camp
+*(decided 2026-12-23)*. The ruling class thrives; common
 people have little. Governance is harsh and extractive.
 
 The Crown needs the Company: to keep the mountain passage open, to secure the
-territory's resources for the coming political struggle, and to channel magical
+territory's resources for the war, and to channel magical
 research toward tools of control. The relationship is mutually dependent and
 mutually suspicious.
 
 **The Company:**
-Began as a small expeditionary group — the first people to successfully cross
-the mountains and return. They sold resources and knowledge, backed by Crown
+Began as a small expeditionary group — among the few who crossed the mountains on
+foot and returned. They sold resources and knowledge, backed by Crown
 interest, and grew. As they grew, they claimed the passage itself. Now they
 control access, labor, and research in the territory.
 
@@ -561,13 +565,33 @@ bankers, but no one outside knows for certain. They are not ideological — they
 are capitalists. Workers are a resource. The territory is a resource. The Kingdom
 is a client.
 
+In this region the Company wants two things: a foothold, and the valuable natural
+resources it can collect. The Kingdom is the main buyer, to fuel its war back home.
+*(Decided 2026-12-23.)*
+
+The passage is open, and it is a business: the Company sells it to anyone who can pay
+(travellers, explorers, merchants). Those who can't pay can sign a work contract
+instead. The Company then arranges their transport and promises a new life in the new
+lands. That is how the protagonist and many of the workers came. *(Decided 2026-12-23.)*
+
+Magic remains the deeper prize. A corps of explorers studies the ruins and artifacts
+(see *The Expeditional Corps*), and secret experiments on "disposable" or "disposed"
+workers take place in dungeons, such as the one under the starting camp's fort.
+*(Direction set 2026-12-23, to be designed.)*
+
+Its hold on its own camps is weaker than it looks. Guards are too few, skilled staff
+is scarce, and drink, stupidity and corruption run through the ranks. Workers are
+plenty and replaced rather than looked for. That slack is what lets the black market
+and the rebel network grow. *(Decided 2026-12-23; the starting camp's detail is in
+`docs/World/Areas/area-001-company-encampment.md` → A Thin Hold.)*
+
 **The Territory Before the Company:**
 No human settlements. The land was home to creature tribes — goblins and others —
 who built their own basic societies in the absence of human contact. The Company's
 arrival displaced them. Their current status in relation to the factions is TBD.
 
 **Key Historical Arc:**
-Mountain crossing was impossible → rare individuals made it through →
+Mountain crossing was hard and rare → a few explorers made it through on foot →
 knowledge and resources trickled out → Company formed from early expeditionaries →
 Company cracked the passage → territory opened for extraction → labor imported →
 ruins barely studied → magic source growing unstable → doom approaching unnoticed.
@@ -594,8 +618,8 @@ navigate, serve, or dismantle.
 **Purpose:** Maintain political dominance in an unstable multi-region monarchy.
 **Leadership:** Aging king with contested succession. Regional governors with
 independent ambitions.
-**Goals:** Secure resources and magical tools to survive the coming succession
-crisis. Keep the Company useful without ceding too much autonomy to it.
+**Goals:** Secure resources and magical tools to survive the succession
+war. Keep the Company useful without ceding too much autonomy to it.
 **Methods:** Proxy military presence, political pressure, willful ignorance of
 Company abuses.
 **Relationships:** Dependent on the Company. Nominally superior but practically
@@ -607,12 +631,34 @@ more directly relevant in late game depending on player path.
 
 **Purpose:** Survival and resistance against the Company.
 **Leadership:** TBD. Community formed from escaped workers.
-**Goals:** Freedom from the Company, possibly liberation of remaining workers.
+**Structure:** One faction. Its base is hidden in the wild, and it keeps a secret cell
+inside the starting camp (npc-005). *(Decided 2026-12-23.)*
+**Origin:** The Company promised them a restart when it recruited them, and lied. They
+escaped. *(Decided 2026-12-23.)*
+**Goals:** A new, fair life in this region, and undermining the Company's efforts there.
+Possibly liberation of remaining workers. What becomes of the starting camp can depend
+on the player's actions.
 **Methods:** Guerrilla operations, spies embedded in Company camps and ranks,
 safe communities in the wilderness.
-**Relationships:** Hostile to the Company. Cautious of independent factions.
+**Relationships:** Hate the Company and the Kingdom alike. Cautious of independent factions.
+No link with the camp's gang, which does not care about them, or with the bandits.
 Potentially allies to players who earn trust.
+**What the Company knows:** Voss and the Company know that they exist. They don't know
+where their camp is, and don't think they are a threat. They don't talk about it openly.
+They suspect that there is a ring in the starting camp, but not who is in it.
+*(Decided 2026-12-24, to be designed further.)*
 **Story Role:** The primary alternative path to the Company. Liberation arc.
+
+#### The Expeditional Corps (working name)
+
+*(Direction set 2026-12-23, to be designed.)*
+
+**Purpose:** Study the land, the remnants of the ancient civilization and its artifacts.
+**Leadership:** TBD. A special corps of the Company or of the Kingdom (open), or a kind
+of explorers' guild.
+**Presence:** A group of them lives in the starting camp's fort.
+**Relationships:** The Company's mage in the fort is not one of them. The mage is a
+high-ranking Company member who watches over the camp and the Company's interests.
 
 #### The Magic Scholars / Exiles
 
@@ -665,8 +711,8 @@ territory. Functional and deliberately dehumanizing. Shared tents, poor food,
 armed guards.
 **Narrative Significance:** Where the game begins. Where the world is established.
 Where the first relationships and antagonisms form.
-**Atmosphere:** Bleak. Controlled. A place designed to extract labor, not sustain
-people.
+**Atmosphere:** Bleak, crowded and chaotic. A place designed to extract labor, not
+sustain people. It looks controlled; the Company is only just keeping order around it.
 **Inhabitants:** Company manager, guards, workers (fellow arrivals and veterans),
 the supporting cast from Act 1.
 **Surrounding Area:** Bounded by a natural feature (river, rocky cliffs — TBD)
@@ -1159,6 +1205,7 @@ High. Five ending paths, faction-driven quest branches, and NPC-scale consequenc
 │
 ▼
 [ACT 1 — ARRIVAL]
+├── The succession war begins in the Kingdom as the protagonist reaches the camp
 ├── The Promise: Recruited with offer of fair wages and fresh start
 ├── Stripped: Belongings confiscated during transit (origin bait — docs/World/player-origins.md)
 ├── Reality Check: Camp revealed as debt-bondage operation

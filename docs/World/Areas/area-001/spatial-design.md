@@ -344,7 +344,7 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
 - `lake-shore` (built 2026-12-10, `spec-area-1-wilds-lake-shore`, `Art/Environment/Wilds/LAKE_SHORE_CONCEPTS.md` →
   As built): the stream's inlet, the fishing cove on a gravel shelf at (109.6, 11.4), the stele point (headland to
   3.4 m at (120.5, 10.2)) with the stone row L10, broken banks with two beaches and a knoll. The cove's middle shows
-  from the fort tower's top; whether fishing there is forbidden is not decided, so nothing was done to hide it.
+  from the fort tower's top; fishing there is legal for now (decided 2026-12-23), so it needs no hiding.
   Left: who fishes there and when, fishing gameplay, sound.
 - Follow-up specs: rat prefab, brood mother (today `Enemies/WildsMarkers` capsules); harvestables. **Wolf pair done**
   (2026-12-21, `spec-wolf-pair-meadow`): `Enemies/MeadowWolves`, two `Monster_FantasyWolf Variant` resting on the

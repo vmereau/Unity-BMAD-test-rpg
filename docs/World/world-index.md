@@ -22,7 +22,7 @@
 | npc-002 | Beaten Worker (Tam) | area-001 | Social informant | none | graybox |
 | npc-003 | Brann (Stash Owner) | area-001 gang house | Worker with leverage | company-adjacent | implemented |
 | npc-004 | Independent Hunter | wilderness / area-001 edge | Independent path contact | faction-003 | stub |
-| npc-005 | Worker Leader | area-001 | Hidden rebel leader | faction-002 | stub |
+| npc-005 | Worker Leader = Old Hobb (npc-001) | area-001 | Hidden leader of the rebel cell | faction-002 | design (`Areas/area-001/free-worker-path.md`) |
 | npc-006 | The Warden (Voss) | area-001 | Main antagonist / camp authority | faction-001 | graybox |
 | npc-007 | Racket Guard (Harl) | area-001 exits (quarry gate 06–14, wilderness gate 14–21) | Antagonist / extortionist — one-time exit toll per gate | faction-001 | implemented |
 | npc-008 | The False Friend | area-001 | Antagonist / betrayer | none | stub |
@@ -59,6 +59,16 @@
 | quest-002 | The Sealed Passage (`SealedPassage`) | npc-009 | area-002 | worker / independent | implemented (door route, Dace's key, goat track) |
 | TitheBarnShortfall | Counted Twice (`TitheBarnShortfall`) | npc-016 | area-001 (farm) | Company / mafia hook | implemented |
 | WolvesAtTheFarm | One Calf Short (`WolvesAtTheFarm`) | npc-016 | area-001 (farm / wolf meadow) | Company | implemented |
+| PairOfCrutches | A Pair of Crutches (`PairOfCrutches`) | Marten, the carpenter (no id yet) | area-001 (timber yard, Wretches' Corner) | worker | ready |
+| SnoringGuard | The Snoring Guard (`SnoringGuard`) | Ansel (new, no id yet) | area-001 (East Court bunkhouse) | worker | ready |
+| OtherEndOfTheSaw | The Other End of the Saw (`OtherEndOfTheSaw`) | Piers (no id yet) | area-001 (timber yard) | worker | ready |
+| LeftInTheMeadow | Left in the Meadow (`LeftInTheMeadow`) | npc-018 (Pim) | area-001 (farm, wolf meadow) | worker | ready |
+| OneThatFloatedOff | The One That Floated Off (`OneThatFloatedOff`) | Colm (no id yet) | area-001 (quay, river) | worker | ready |
+| TheSweepings | The Sweepings (`TheSweepings`) | npc-019 (Gerrit) | area-001 (farm, Wretches' Corner) | worker | ready |
+| WhatHarlTook | What Harl Took (`WhatHarlTook`) | npc-001 | area-001 (Wretches' Corner) | worker | ready |
+| BetterWorkBetterFood | Better Work, Better Food (`BetterWorkBetterFood`) | npc-001 | area-001 (camp, garrison, under the keep) | worker | ready |
+| ShutTheDoor | Shut the Door (`ShutTheDoor`) | npc-001 / npc-005 | area-001 (Hobb's hut) | worker | ready |
+| ThreeNotches | Three Notches (`ThreeNotches`) | npc-001 / npc-005 | area-001 (firs, the Free Workers' camp) | worker | ready (its area isn't designed yet) |
 | WardensErrand | The Warden's Errand | npc-006 (Voss) | area-001 + work sites | neutral | implemented |
 
 ---
@@ -78,7 +88,7 @@
 | ID | Name | Alignment | Status |
 |----|------|-----------|--------|
 | faction-001 | The Company | Antagonist | stub |
-| faction-002 | Workers' Ring (Rebels) | Allied / player-joinable | stub |
+| faction-002 | The Free Workers (rebels; in the camp, the workers' ring) | Allied / player-joinable | stub |
 | faction-003 | Independents | Neutral / player-joinable | stub |
 
 ---

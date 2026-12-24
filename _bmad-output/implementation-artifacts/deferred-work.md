@@ -450,7 +450,7 @@ Each ships as its own quick-dev spec, on top of the camp layout and cast:
 
 ## From spec-area-1-dock-guard-post (2026-11-06)
 
-- **Illegal fishing spot.** Moved from the docks to the far side of the lake, in the design doc only. The spot, its route and how workers slip out at night still need designing.
+- **Fishing spot** (fishing is legal for now, user, 2026-12-23; was "Illegal fishing spot"). Moved from the docks to the far side of the lake, in the design doc only. The spot, its route and how workers slip out at night still need designing.
 - **Guard post gameplay.** Guards, door leaves, the lockup and tally shed interactions, the alarm bell, and a possible back way into the compound.
 
 ## From spec-area-1-lakeside-rework (2026-11-06)
@@ -2211,7 +2211,8 @@ Split out of the combat-feel request; run them in this order, each as its own `g
 
 ## From spec-area-1-wilds-lake-shore (2026-12-10)
 
-- **Who fishes at the cove, when, and whether it is forbidden** is not decided (user, 2026-12-10). The shelf's middle
+- **Who fishes at the cove and when:** Guard Harl, 21:00 to midnight, as a hobby (user, 2026-12-24; to build with
+  `docs/World/Quests/WhatHarlTook.md`). Fishing is legal for now (user, 2026-12-23). The shelf's middle
   shows from the fort tower's top; if the spot becomes illegal, close that with a rock spur or trees on the shelf's
   west lip (it narrows the cove's opening onto the inlet). Fishing gameplay, NPCs, sound: later specs.
 - **The standing stones are plain**: no moss cap or algae band (artworks B1, B6), one inscription band. They are

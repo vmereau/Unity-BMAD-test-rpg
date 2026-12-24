@@ -41,6 +41,19 @@ The core experience centers on third-person exploration, real-time combat, and
 quest-driven progression — serving as a hands-on learning platform for Unity
 development patterns within a structured BMAD AI-assisted pipeline.
 
+### Setting
+
+A remote frontier region where the Company is establishing a foothold and extracting
+valuable natural resources, sold mainly to the Kingdom to fuel its succession war. The
+game opens in one of its labor camps: crowded, chaotic, short of guards and of skilled
+staff, and full of disposable workers. The Company's hold is weaker than it looks, so a
+gang, a black market and a rebel network work in the gaps. The Company knows that escaped
+workers, the Free Workers, live in the wild, and suspects a ring in the camp. It doesn't
+know where they live, and doesn't see them as a threat *(2026-12-24, to be designed
+further)*. Full lore:
+`narrative-design.md`; the camp: `docs/World/Areas/area-001-company-encampment.md`.
+*(Decided 2026-12-23.)*
+
 ### Game Type
 
 **Type:** RPG
@@ -227,7 +240,7 @@ in this prototype.
 - **Stealing:** Players can steal from NPC pickpockets and containers
   (chests, shelves, crates).
 - **Detection:** Getting caught stealing turns the NPC hostile immediately.
-  No faction reputation system in this prototype.
+  Faction standing is a separate system (`specs/spec-player-faction-system/`).
 - **Pillar:** Immersion, Consequence
 
 #### 4. Crafting
@@ -361,7 +374,10 @@ Stats increase / Skills unlocked / Crafting tiers raised
 ### Inventory & Equipment
 
 **Item Types:**
-- **Weapons:** Melee weapons (swords, axes, hammers, etc.), plus an offhand slot
+- **Weapons:** Melee weapons (swords, axes, hammers, etc.), plus an offhand slot. In the
+  starting camp, workers may not own or buy weapons; only primitive ones are allowed (a club,
+  a butcher's sword), and those are the starter weapons. The Company store sells weapons only
+  once the player joins the Company (decided 2026-12-23, not in the game yet)
 - **Armor:** A helmet and one body armour per outfit (Gothic lineage) — no separate
   chest / legs / boots / gloves pieces
 - **Accessories:** Two ring slots + one neck slot
@@ -862,11 +878,6 @@ The following features are explicitly not included in the prototype (v1.0):
 - **Sound-based stealth** — Visibility cones only; audio detection deferred
 - **Additional Story Acts** — Prototype covers one region and one Act
 
-### Deferred to Post-Launch
-
-- **Faction Reputation System** — Planned for a later stage. Factions exist
-  in the world but player reputation/standing with them is not tracked in v1.0.
-
 ---
 
 ## Assumptions and Dependencies
@@ -899,7 +910,7 @@ The following features are explicitly not included in the prototype (v1.0):
 ## Document Information
 
 **Document:** Echoes of the Fallen - Game Design Document
-**Version:** 1.2
+**Version:** 1.4
 **Created:** 2026-02-28
 **Author:** Valentin
 **Status:** Complete
@@ -910,4 +921,6 @@ The following features are explicitly not included in the prototype (v1.0):
 |---|---|---|
 | 1.0 | 2026-02-28 | Initial GDD complete |
 | 1.1 | 2026-12-04 | Art Style: Gothic 1 Remake replaces A Plague Tale as a look reference, Of Ash and Steel added as a cautionary one; new In-Engine Look (grade, fog, night, per-zone exposure, screen effects, effects) from the look research |
+| 1.4 | 2026-12-24 | Setting: what the Company knows about the Free Workers |
+| 1.3 | 2026-12-23 | New Setting section (the Company's purpose, its thin hold on the camp); weapon rule for workers; faction reputation taken off the deferred list, since it has shipped |
 | 1.2 | 2026-12-15 | Voice/Dialogue: NPC barks and shared lines are voiced (dedicated voice per named NPC, pool for nameless ones); Out of Scope entry narrowed to character topics. From `forge/generic-npc-voices/forged-idea.md` |

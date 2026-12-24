@@ -47,6 +47,9 @@
 
 Hobb signed the same false contract years ago. He knows where everything is, and covers the what and where of camp life. Social information belongs to Tam.
 
+**Hidden side (decided 2026-12-23, not in the game yet):** Hobb leads the rebels' cell in the camp (npc-005). Nothing he says
+may give it away before the reveal. Design: `docs/World/Areas/area-001/free-worker-path.md`.
+
 ---
 
 ## Dialogue Writing Rules (NPC-specific)
@@ -54,6 +57,8 @@ Hobb signed the same false contract years ago. He knows where everything is, and
 - Practical logistics only: places, routines, rules
 - Warm through actions, never through speeches
 - Leaves judgments of people to the Beaten Worker
+- Talks to the player directly. When he has heard what the player did, he says it plainly ("You took Wat his crutches. Thank you."):
+  no hints, no "somebody", no riddles (Valentin, 2026-12-24)
 
 ---
 
