@@ -259,6 +259,18 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void OccludedFactor_MufflesMoreForASleeper()
+        {
+            var config = UnityEditor.AssetDatabase.LoadAssetAtPath<StealthConfigSO>(
+                UnityEditor.AssetDatabase.GUIDToAssetPath(UnityEditor.AssetDatabase.FindAssets("t:StealthConfigSO")[0]));
+            float Radius(bool asleep, bool sight) => StealthDetection.HearingRadius(MovementNoise.Run, WALK_HEAR, 8f, sight,
+                StealthDetection.OccludedFactor(asleep, config.occludedHearingFactor, config.asleepOccludedHearingFactor));
+            Assert.That(Radius(true, true), Is.EqualTo(8f), "in his room a run wakes him as before");
+            Assert.That(Radius(false, false), Is.EqualTo(4f).Within(EPS), "awake: unchanged");
+            Assert.That(Radius(true, false), Is.LessThanOrEqualTo(2f), "through a wall: only right against it");
+        }
+
+        [Test]
         public void HearingFillTime_AwakeTrespass_UsesTrespassTime() =>
             Assert.That(StealthDetection.HearingFillTime(true, false, 2f, 1f), Is.EqualTo(1f));
 

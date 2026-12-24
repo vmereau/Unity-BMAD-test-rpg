@@ -29,6 +29,7 @@ MonoBehaviour:
   hearingFillTime: 2
   trespassHearingFillTime: 1
   occludedHearingFactor: 0.5
+  asleepOccludedHearingFactor: 0.2
   noiseMinSpeed: 0.5
   runNoiseSpeed: 4.5
   standingVisibilityHeight: 1.4

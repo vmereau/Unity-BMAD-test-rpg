@@ -608647,9 +608647,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.AI.SleepSound
   _clip: {fileID: 8300000, guid: 6c077fb6ddc2d4a4f8bc30111aa098e5, type: 3}
   _group: {fileID: -5586781934770028939, guid: afcc8b7847c72f84094411302ce5903b, type: 2}
-  _volume: 0.8
-  _minDistance: 2
-  _maxDistance: 22
+  _volume: 0.3
+  _minDistance: 1.5
+  _maxDistance: 12
 --- !u!114 &1859525896
 MonoBehaviour:
   m_ObjectHideFlags: 0

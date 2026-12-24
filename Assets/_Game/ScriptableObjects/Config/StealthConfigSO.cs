@@ -51,6 +51,9 @@ namespace Game.Stealth
         [Min(0.05f)] public float trespassHearingFillTime = 1f;
         [Tooltip("Hearing radius multiplier when line of sight is blocked (sound muffled by walls).")]
         [Range(0f, 1f)] public float occludedHearingFactor = 0.5f;
+        [Tooltip("The same for a sleeper: steps outside his room (a wall, a floor, a closed door between) hardly reach him. " +
+                 "At 0.2 a run is heard within 1.6 m, a walk within 0.8 m.")]
+        [Range(0f, 1f)] public float asleepOccludedHearingFactor = 0.2f;
         [Tooltip("Below this flat speed (m/s) the player makes no noise.")]
         [Min(0f)] public float noiseMinSpeed = 0.5f;
         [Tooltip("Flat speed (m/s) from which the player's steps count as running (walk 3, run 6).")]

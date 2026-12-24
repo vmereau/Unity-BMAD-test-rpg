@@ -227,7 +227,8 @@ namespace Game.AI
             // asleep, where hearing is the only sense in every mode.
             CurrentHearingRadius = witness && !IsAsleep ? 0f
                 : StealthDetection.HearingRadius(TargetNoise, WalkHearingRadius, RunHearingRadius,
-                    _hasLineOfSight, _config.occludedHearingFactor);
+                    _hasLineOfSight, StealthDetection.OccludedFactor(IsAsleep, _config.occludedHearingFactor,
+                        _config.asleepOccludedHearingFactor));
             CanHearTarget = StealthDetection.IsHeard(distance, CurrentHearingRadius);
 
             if (engaged)

@@ -101,6 +101,12 @@ namespace Game.Stealth
             return hasLineOfSight ? radius : radius * Mathf.Max(0f, occludedFactor);
         }
 
+        /// <summary>
+        /// Occlusion factor in use: a wall, a floor or a closed door between them muffles steps much more for a sleeper than for
+        /// somebody awake and listening.
+        /// </summary>
+        public static float OccludedFactor(bool asleep, float awakeFactor, float asleepFactor) => asleep ? asleepFactor : awakeFactor;
+
         /// <summary>True when <paramref name="distance"/> is inside a positive hearing <paramref name="radius"/>.</summary>
         public static bool IsHeard(float distance, float radius) => radius > 0f && distance <= radius;
 

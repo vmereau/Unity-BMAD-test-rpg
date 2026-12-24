@@ -43,7 +43,7 @@ Trespass (non-hostile target inside a `RestrictedArea` the entity owns): the hos
 Run; on foot ≥ `runNoiseSpeed` → Run, else Walk — real movement, not the Sprint key). Radius = `Entity`
 `WalkHearingRadius` / `RunHearingRadius` **capped at the standing sight range** (`TrespassSightRange`: DetectionRange,
 or TheftSightRange for a passive owner — a target heard beyond `DetectionRange` would enter Warning and be cancelled
-the same frame, a loop), 360°, × `occludedHearingFactor` without LOS. Engaged: never past `DisengageRange`. Heard → fill
+the same frame, a loop), 360°, × `occludedHearingFactor` (0.5) without LOS, `asleepOccludedHearingFactor` (0.2) for a sleeper: through a wall, a floor or a closed door he hears a run within 1.6 m, a walk within 0.8 m (playtest 2026-12-24, note 21). Engaged: never past `DisengageRange`. Heard → fill
 `1 / hearingFillTime` (`1 / trespassHearingFillTime` for an awake owner in trespass mode — `HearingFillTime`); the meter takes `max(vision fill, hearing fill)` and fills while seen **or** heard. Heard sets
 `CanHearTarget`, **not** `CanSeeTarget`; `LastSeenPosition` / `TimeSinceSeen` track the last time *sensed*, so an
 alerted entity that hears the target doesn't lose it and chases / searches the heard point.

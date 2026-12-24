@@ -109,4 +109,4 @@ leading silence but keep the tail; stingers are the one place a reverb tail is w
 
 New sounds: add a row here, create `Cue_<Name>.asset`, wire it (see `Scripts/Audio/CLAUDE.md` → Where sounds are raised).
 
-**Stand-ins made in code, not recorded** (free worker path): `SFX/SFX_Snore_Loop.wav` (`SleepSound` on Wilf) and `SFX/SFX_Saw_Shift.wav` (`WorkShift` on Piers). Replace each file in place.
+**Stand-ins made in code, not recorded** (free worker path): `SFX/SFX_Snore_Loop.wav` (`SleepSound` on Wilf: volume 0.3, silent from 12 m; the clip is loud, about −13 dB) and `SFX/SFX_Saw_Shift.wav` (`WorkShift` on Piers). Replace each file in place.

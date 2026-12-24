@@ -19,11 +19,11 @@ namespace Game.AI
         [SerializeField] private AudioClip _clip;
         [Tooltip("MainMixer/SFX.")]
         [SerializeField] private AudioMixerGroup _group;
-        [SerializeField, Range(0f, 1f)] private float _volume = 0.8f;
+        [SerializeField, Range(0f, 1f)] private float _volume = 0.3f;
         [Tooltip("Full volume up to here (m).")]
-        [SerializeField, Min(0.1f)] private float _minDistance = 2f;
+        [SerializeField, Min(0.1f)] private float _minDistance = 1.5f;
         [Tooltip("Silent from here on (m).")]
-        [SerializeField, Min(1f)] private float _maxDistance = 22f;
+        [SerializeField, Min(1f)] private float _maxDistance = 12f;
 
         private EntityBrain _brain;
         private AudioSource _source;

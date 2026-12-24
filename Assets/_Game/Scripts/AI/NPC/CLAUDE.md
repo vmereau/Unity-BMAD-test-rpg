@@ -134,7 +134,7 @@ the exception goes above the everyday block. Sleep blocks can also list `otherBe
   `EntityPerception.SetAsleep(true)`, state **`Sleeping`**. A load / time skip snaps to the approach and lies down at once.
   Nothing is saved.
 - **Asleep perception:** no sight, no proximity circle, `CanSeeTheft` false (thefts ignored; `HandleTheftCommitted` doesn't
-  list Sleeping either). Hearing only, in **every** mode incl. witness, with the normal radii / cap / occlusion — a sneaking
+  list Sleeping either). Hearing only, in **every** mode incl. witness, with the normal radii / cap in his room, and much less through a wall (`asleepOccludedHearingFactor`) — a sneaking
   or still player is Silent and never wakes it. `IsUnawareOf` includes Sleeping (sneak-attack bonus).
 - **Waking** (`HandleSleeping`): full awareness → trespasser in its area → `RespondToTrespasser`; hostile → normal reaction;
   witnessed player, or one in its area during grace → `WakeGrumbling` (`WitnessProfileSO.WokenBarks` bubble, perception
