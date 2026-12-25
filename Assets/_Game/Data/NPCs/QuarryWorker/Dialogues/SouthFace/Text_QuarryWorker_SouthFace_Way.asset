@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_SouthFace_Way
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: The lock's nothing special. Anyone who's had a lesson or two with a pick could open it. Or there's Dace's hut down on the floor; he leaves his keys lying about like nobody would dare.
+  text: The lock's nothing special. Anyone who's been taught to use a lockpick could open it. Or there's Dace's key. He leaves it lying about in his hut, down on the quarry floor.
   nextNode: {fileID: 11400000, guid: 8249a45b50e117b4ab4dd581dee820a6, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 5e0509a31331a3e4d896de1ff308fb53

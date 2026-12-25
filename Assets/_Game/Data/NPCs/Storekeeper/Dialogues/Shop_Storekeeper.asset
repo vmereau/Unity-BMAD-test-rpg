@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0304b2d47909a06488245b72c5ef8e83, type: 3}
   m_Name: Shop_Storekeeper
   m_EditorClassIdentifier: Game::Game.Dialogue.ShopDialogueNode
-  text: 'Company prices, posted and final. It goes on your debt or in my hand.'
+  text: These are the Company's prices, and they are final. Look at whatever you like, and pay before you take it.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 57a92d3b95bc2a54ba02c0bd042d6d35

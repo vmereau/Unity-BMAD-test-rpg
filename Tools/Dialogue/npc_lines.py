@@ -197,7 +197,7 @@ def check(review):
         known[path.stem] |= {str(data.get("text") or "")} | {str(o.get("text")) for o in data.get("choices") or []}
     for path, line in npc.barks:
         known[path.stem].add(line)
-    bad = total = 0
+    bad = total = applied = 0
     seen = set()
     for number, asset, body in ENTRY.findall(text):
         total += 1
@@ -210,7 +210,10 @@ def check(review):
         if not was or not now:
             problems.append("needs a Was and a Now line")
         elif was not in known[asset]:
-            problems.append("already applied" if now in known[asset] else "Was is not the text in the game")
+            if now in known[asset]:
+                applied += 1
+            else:
+                problems.append("Was is not the text in the game")
         if len(now) > MAX_LINE:
             problems.append(f"Now has {len(now)} characters")
         if re.search("[\u2013\u2014\u2018\u2019\u201c\u201d]", now):
@@ -218,7 +221,7 @@ def check(review):
         if problems:
             bad += 1
             print(f"{number}. {asset}: {'; '.join(problems)}")
-    print(f"{total} entries, {bad} with a problem")
+    print(f"{total} entries, {applied} already in the game, {bad} with a problem")
     return bad
 
 

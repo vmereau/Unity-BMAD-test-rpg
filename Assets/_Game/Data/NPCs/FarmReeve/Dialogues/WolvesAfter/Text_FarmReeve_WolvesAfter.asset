@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_WolvesAfter
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Eight last night and eight this morning. I counted a third time, for the pleasure of it. The east fence is still down, but a fence only lies there. It doesn't come back for more.
+  text: Eight last night and eight this morning. I counted a third time, for the pleasure of it. The east fence is still down, so I've put that next on the list.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

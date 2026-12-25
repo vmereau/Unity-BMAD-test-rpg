@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Storekeeper_Store
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: You ask for a thing, I tell you what it costs, and I write it down. That's the whole of it.
+  text: You tell me what you need, I tell you the price, and I record the sale in the ledger. It is not complicated.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0
@@ -30,6 +30,7 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
   - text: Could you lower a price?
@@ -43,6 +44,7 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
   - text: Where does all the stock go?
@@ -56,6 +58,7 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
   - text: When are you open?
@@ -69,6 +72,7 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
   - text: That's all.
@@ -82,5 +86,6 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []

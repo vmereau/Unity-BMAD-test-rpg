@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Farmhand_NoSearch
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Look for him with whom? Send a second man after the first and I'm two short. Hands come up on the cart, they wear out or they wander off, and the place is filled the week after. The barley doesn't know the difference.
+  text: Look for him with whom? If I send a second man and he dies as well, I'm two short. Hands wear out or wander off, and the week after there's a new one off the cart. The work gets done all the same.
   nextNode: {fileID: 11400000, guid: d35f336cf20278748b5ca02f72766449, type: 2}
   _voiced: 0
   _delivery: 0

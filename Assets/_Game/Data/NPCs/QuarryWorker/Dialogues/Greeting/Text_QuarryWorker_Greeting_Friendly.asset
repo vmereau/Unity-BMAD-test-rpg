@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_Greeting_Friendly
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Keep your tally up, keep your head down, and don't borrow from anyone who smiles when they lend. That's most of what I know, and it took me two years to learn it.
+  text: Make your tally every day, don't argue with the guards, and don't borrow money from anyone here, however friendly they are about it. That's what I've learned in two years.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: ff22ddd322d891f48bef387e8cb18aaa

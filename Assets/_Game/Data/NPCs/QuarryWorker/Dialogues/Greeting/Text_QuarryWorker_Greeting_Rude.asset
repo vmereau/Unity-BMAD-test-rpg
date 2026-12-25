@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_Greeting_Rude
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Fair enough. There's plenty of business here to mind, and none of it's mine.
+  text: Fair enough. I'll leave you alone, then.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 299d01fd0f9f8334f8d89af408607803

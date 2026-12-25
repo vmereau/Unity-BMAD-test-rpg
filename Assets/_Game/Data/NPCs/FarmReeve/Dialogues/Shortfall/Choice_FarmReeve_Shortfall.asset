@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_FarmReeve_Shortfall
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: And the lock is never forced. I check it myself. So either I've a ghost in my barn, or someone walks in through the door like he owns it.
+  text: And the lock is never forced. I check it myself. So whoever takes my sacks has a way to open that door.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 88e3214cc143ccf448519765b7f88baf
   choices:
   - text: I'll find your thief.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: ac875e48fb9e07c4dac40395e1867c12, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: c8c9ac901c412a54b961d69fc50dfbe6, type: 2}
     extraFacts: []
     goldCost: 0
@@ -26,10 +30,13 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I've seen Venn around the barn at night. Is that suspicious?
     requiredMemory: {fileID: 11400000, guid: 577ea812586162b4cbf3a8e48319b92b, type: 2}
     nextNode: {fileID: 11400000, guid: 29fcb64395fb08e4480b1388191d4999, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: c8c9ac901c412a54b961d69fc50dfbe6, type: 2}
     extraFacts: []
     goldCost: 0
@@ -37,10 +44,13 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I found this in Brann's stash. Does it add up?
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: bd66be7e3beb09f46a74a028a9c68e19, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: c8c9ac901c412a54b961d69fc50dfbe6, type: 2}
     extraFacts:
     - {fileID: 11400000, guid: e4b30bd6eee0339409afaecd06ae723a, type: 2}
@@ -49,10 +59,13 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 1
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: Not my problem.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
+    closesDialogue: 0
     dialogueFact: {fileID: 0}
     extraFacts: []
     goldCost: 0
@@ -60,4 +73,6 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []

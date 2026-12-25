@@ -41,7 +41,7 @@
 | **Taboo Topics** | None, but he keeps the snare thief between him and people he trusts |
 
 **Sample line:**
-> "Out here you learn to be quiet or you learn to be hungry, and the forest doesn't care which lesson you pick."
+> "I'd tell him the deer have heard about his quotas, but he wouldn't laugh."
 
 ---
 

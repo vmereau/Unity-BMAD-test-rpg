@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Shortfall_VennAccept
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Then do it properly. Ask the field gang, Pim and old Gerrit, they work by the barn all day. And if you must talk to Venn, do it by daylight and mind your manners. Bring me something I can hold, not a shadow. Twenty-five coin, counted twice.
+  text: Then do it properly. Ask the field gang, Pim and old Gerrit, they work by the barn all day. If you must talk to Venn, do it by daylight and be polite. And bring me proof I can hold in my hand. Twenty-five coin, counted twice.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: d0ba92ab2a3d113428e644d477de3f59

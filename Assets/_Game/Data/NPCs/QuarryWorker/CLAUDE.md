@@ -41,7 +41,7 @@
 | **Taboo Topics** | What he hears through the rock at night (he talks himself out of it) |
 
 **Sample line:**
-> "Night watch on the quarry is one guard and a brazier, and the guard's usually asleep before the brazier is."
+> "There's one guard on the quarry at night, and he falls asleep before his fire does."
 
 ---
 

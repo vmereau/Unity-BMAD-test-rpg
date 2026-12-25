@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Storekeeper_Name_Bye
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Is it. Then if there's nothing you want to buy, there are people who do.
+  text: Is it? Then tell me whether you intend to buy anything. I have other customers to serve.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_ShortfallAfter_Pim
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Right at dawn since Pim went. Mostly. Funny, I never had him down as clever enough. Still, the sack was under his blanket, and a sack doesn't lie.
+  text: It's been right at dawn since Pim went. Well, most mornings. I never thought he was clever enough for it. But they found the sack under his blanket, so that settles it.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: a1425899254098045bd80dbad69394e5

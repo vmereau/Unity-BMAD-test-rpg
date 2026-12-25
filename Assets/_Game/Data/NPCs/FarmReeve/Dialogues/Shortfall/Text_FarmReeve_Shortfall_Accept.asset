@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Shortfall_Accept
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Good. You're either my thief or the one man in this camp who isn't in on it yet, and I'd rather it was the second. Either way, people will tell a new face what they won't tell the reeve.
+  text: Good. I can't be certain you're not the thief yourself, but I have to ask somebody. People won't talk to their reeve. They may talk to you.
   nextNode: {fileID: 11400000, guid: 94c0b087aca0f904493321a1ac35d6e3, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: ac875e48fb9e07c4dac40395e1867c12

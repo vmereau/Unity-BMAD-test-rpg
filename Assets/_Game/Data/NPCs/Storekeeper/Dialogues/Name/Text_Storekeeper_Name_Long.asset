@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Storekeeper_Name_Long
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Long enough. A posting has a first day and a last day, and I keep a careful count of what lies between them. When it's done I'll hand over the ledger and go south.
+  text: Long enough. When my posting ends I shall hand over the ledger and travel south. I know exactly how many days that leaves.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

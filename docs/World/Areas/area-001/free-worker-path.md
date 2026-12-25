@@ -41,7 +41,7 @@
 ## Proposed: why Hobb
 
 - Every newcomer gets the hut next to his. He sees each man off the cart, and sizes him up while he shows him the bed.
-- "Ask me where and I'll tell you. Ask me why and you'll want Tam." is how he keeps clear of any talk about the Company.
+- "If you want to know about the people here, ask Tam." is how he keeps clear of any talk about the Company.
 - His taboo topic, how he came to the camp, already hides something.
 - Being old, tired and afraid of the Corner is true, and it is also his cover.
 - He has watched many newcomers fail. "See one newcomer survive their first season" becomes: find one worth trusting.

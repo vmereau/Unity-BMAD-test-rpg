@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_AudiencePointer
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: One thing, and I'll give it to you exactly as it was given to me. The Warden asked after you by name, twice, and he does not ask once about a newcomer. I told him you found my thief. Go and see him, and don't make him wait.
+  text: One thing, and I'll repeat it exactly. The Warden asked after you by name, twice. He never does that for a newcomer. I told him you found my thief. Go and see him, and don't make him wait.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: a3a276180531f6e4f90b380f382dde4d

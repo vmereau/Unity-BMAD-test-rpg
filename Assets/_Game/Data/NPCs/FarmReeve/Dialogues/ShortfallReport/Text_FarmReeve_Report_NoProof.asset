@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Report_NoProof
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: A Company guard, on a newcomer's word? If he takes it, he sells it. Find who buys my grain, and bring me something with his name on it.
+  text: A Company guard, on a newcomer's word? No. If Venn takes my grain, he sells it to somebody. Find out who buys it, and bring me something with Venn's name on it.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 892ad79aec3ff7f488849f7ac64e0c4b

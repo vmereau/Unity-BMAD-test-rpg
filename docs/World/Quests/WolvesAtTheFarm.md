@@ -208,7 +208,7 @@ npcs:
           - Player: "Not my problem."  → END
           - NPC (Accept): "I didn't ask you to, I want that understood. I only said I'd be grateful. There are two of them. Start from the broken fence on the east side of the barley and follow the drag mark. And walk round the strips, not across them, they're sown."
           # Accept → Text_Letters
-          - NPC (CalfSeen): "Dead. Well, I didn't suppose they'd taken it home to raise. Then it stays at eight, and I can stop leaving the line open. You know where they den, so I needn't tell you. And I didn't ask you to go back, mind. I only said I'd be grateful."
+          - NPC (CalfSeen): "Dead. I expected that. Then it stays at eight, and I can close the line in my book. You know where they den, so I needn't tell you. And I didn't ask you to go back, mind. I only said I'd be grateful."
           # CalfSeen → Text_Letters
           - NPC (Letters): "And if your work takes you up to the hunting camp, you might ask Corvin Ash whether he had my letters. Both of them. I kept copies."
           - NPC (AlreadyDead): "Both? Before I'd so much as mentioned it? That's irregular. I've no column for work done before it was wanted. I shall have to put it under today."
@@ -255,9 +255,9 @@ npcs:
           - NPC (Choice_2): "He seems to have taken it for a promise. People hear what they like to hear, and I can't be held to account for that."
           - Player: "That's what you said to me."  → Choice_3
           - Player: "Why has nobody gone to look for him?"  → Text_NoSearch
-          - NPC (Choice_3): "So I did. It's a perfectly good sentence, and I see no reason to write a new one each time. You're still on your feet, I notice, so it can't all be the wording."
+          - NPC (Choice_3): "So I did. It's a perfectly good sentence, and I see no reason to write a new one each time. And you came back alive, so I can't see the harm in it."
           - Player: "Why has nobody gone to look for him?"  → Text_NoSearch   # the only answer: everyone hears the whole story
-          - NPC (NoSearch): "Look for him with whom? Send a second man after the first and I'm two short. Hands come up on the cart, they wear out or they wander off, and the place is filled the week after. The barley doesn't know the difference."
+          - NPC (NoSearch): "Look for him with whom? If I send a second man and he dies as well, I'm two short. Hands wear out or wander off, and the week after there's a new one off the cart. The work gets done all the same."
           - NPC (Choice_4): "A worker I can replace. A calf I have to account for."
           - Player: "You did to him what you did to me. You deserve your face bashed in."  → END, closesDialogue  [sets: DialogueFact_FarmReeve_Farmhand_Struck]  [signal: Signal_Farmhand_Strike → fist fight, P1]
           - Player: "I've heard enough."  → END
@@ -267,7 +267,7 @@ npcs:
         invalidate: [DialogueFact_FarmReeve_Farmhand_Struck]
         dialogue_topic: WolvesAfter   # "How are the calves?"
         dialogue:
-          - NPC: "Eight last night and eight this morning. I counted a third time, for the pleasure of it. The east fence is still down, but a fence only lies there. It doesn't come back for more."
+          - NPC: "Eight last night and eight this morning. I counted a third time, for the pleasure of it. The east fence is still down, so I've put that next on the list."
 
       - asset: Mem_FarmReeve_WolvesAfter_Struck   # repeatable
         unlock:     [QuestFact_WolvesAtTheFarm_Completed, DialogueFact_FarmReeve_Farmhand_Struck]
@@ -298,8 +298,8 @@ npcs:
         invalidate: [QuestFact_WolvesAtTheFarm_Step0, QuestFact_WolvesAtTheFarm_Failed]
         dialogue_topic: Wolves   # "Pell says he's had no word from your hunters."
         dialogue:
-          - NPC (Text): "He wrote, twice. The second letter was the first one with the sum corrected. I'd have answered if I'd had anything to tell him but no."
-          - NPC (Choice): "I've a whole region to cover, and the men I have who can walk up on a wolf and walk away again, I can count on one hand. The rest can skin a deer, once somebody else has killed it. So Pell waits, and so does everybody else."
+          - NPC (Text): "He wrote twice, and the second letter was the first one again with the sums corrected. I should have answered, but all I could have told him was no."
+          - NPC (Choice): "I've a whole region to cover, and only a handful of men who can hunt a wolf. The rest can skin a deer, once somebody else has killed it. So Pell has to wait, like everybody else."
           - Player: "Any advice for someone who'd go anyway?"  → Text_Advice
           - Player: "I'll manage."  → END
           - NPC (Advice): "Don't cross the open straw, they'll have you in sight the whole way. Go round by the cave side, if you can stomach the spiders, and over the hill. You'll come down above the den. And there are two, so never let one get behind you while you look at the other."

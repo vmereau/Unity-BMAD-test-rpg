@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_SouthFace
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You'll have seen it, then. Everyone has, and everyone walks past it like it isn't there. Best way to keep your back in one piece around here is not to ask about things the Company builds overnight.
+  text: So you've seen it. Everybody has, and nobody talks about it. The Company put that door up in one night, and it's safer not to ask Dace why.
   nextNode: {fileID: 11400000, guid: 7dd03dc32b778644f97ef35f1f9a16b7, type: 2}
   _voiced: 0
   _delivery: 0

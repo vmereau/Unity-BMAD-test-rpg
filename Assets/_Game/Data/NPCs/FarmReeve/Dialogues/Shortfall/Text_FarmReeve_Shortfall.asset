@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Shortfall
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Around the fields? The gang works the fields, and I count what they bring in. No, what I could use is a pair of eyes nobody in this camp has bought yet, and you're new, so yours might still be your own. My tithe barn comes up short. Every week.
+  text: Around the fields? No, the gang works the fields, and I count what they bring in. But my tithe barn comes up short every week, and I need somebody to find out why. You're new, so nobody has had time to buy you yet.
   nextNode: {fileID: 11400000, guid: 446d4100eba47964797508b2a2a707c8, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: d2bc407775ba7774897211c02d12041f

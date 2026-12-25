@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_LeadHunter_Wolves
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: He wrote, twice. The second letter was the first one with the sum corrected. I'd have answered if I'd had anything to tell him but no.
+  text: He wrote twice, and the second letter was the first one again with the sums corrected. I should have answered, but all I could have told him was no.
   nextNode: {fileID: 11400000, guid: 8759e00cd9ae58946b2ea9ad87fa2973, type: 2}
   _voiced: 0
   _delivery: 0

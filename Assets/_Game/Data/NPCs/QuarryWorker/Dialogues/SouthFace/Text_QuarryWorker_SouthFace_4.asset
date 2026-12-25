@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_SouthFace_4
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Night watch on the quarry is one guard and a brazier, and the guard's usually asleep before the brazier is, so it wouldn't have been hard for him. Then one morning there's a door in the crack, Company timber with an iron lock, put up while we slept. And Odo's bedroll was cold.
+  text: There's one guard on the quarry at night, and he falls asleep before his fire does. Then one morning Odo's bedroll was cold, and there was a door over the crack, Company timber with an iron lock. They'd put it up while we slept.
   nextNode: {fileID: 11400000, guid: 6b7c71c8d44c28745b4caba957a919f1, type: 2}
   _voiced: 0
   _delivery: 0

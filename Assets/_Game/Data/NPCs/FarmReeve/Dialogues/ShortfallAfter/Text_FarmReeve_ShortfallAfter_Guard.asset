@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_ShortfallAfter_Guard
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Right at dusk and right at dawn, every night since. They took Venn up to the fort. I didn't ask what for. I know what for, and I've written it down.
+  text: Right at dusk and right at dawn, every night since. They took Venn up to the fort. I didn't ask what they'll do to him. I wrote down the date and closed the line.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 39038994b785e5844981a95087e92be7

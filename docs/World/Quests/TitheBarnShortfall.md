@@ -237,21 +237,21 @@ npcs:
         # ReportedGuard closes it too, so every setter of the 25-gold fact sits in a topic that fact closes
         dialogue_topic: Shortfall   # topic text: "Anything I can do for you around the fields?"
         dialogue:
-          - NPC: "Around the fields? The gang works the fields, and I count what they bring in. No, what I could use is a pair of eyes nobody in this camp has bought yet, and you're new, so yours might still be your own. My tithe barn comes up short. Every week."
+          - NPC: "Around the fields? No, the gang works the fields, and I count what they bring in. But my tithe barn comes up short every week, and I need somebody to find out why. You're new, so nobody has had time to buy you yet."
           - NPC: "I count at dusk and the barn is right. I count at dawn and it's two sacks short, three some weeks. Never more, never less. Someone is being careful."
-          - NPC: "And the lock is never forced. I check it myself. So either I've a ghost in my barn, or someone walks in through the door like he owns it."
+          - NPC: "And the lock is never forced. I check it myself. So whoever takes my sacks has a way to open that door."
           - Player: "I'll find your thief."  → Text_FarmReeve_Shortfall_Accept  [sets: DialogueFact_FarmReeve_Shortfall_Accepted]
           - Player: "I've seen Venn around the barn at night. Is that suspicious?"  → Text_FarmReeve_Shortfall_Venn  [sets: DialogueFact_FarmReeve_Shortfall_Accepted]  [requires: Mem_FarmReeve_GateSeenVenn]
           - Player: "I found this in Brann's stash. Does it add up?"  → Text_FarmReeve_Shortfall_Tally → Text_FarmReeve_Report_Guard_2  [sets: DialogueFact_FarmReeve_Shortfall_Accepted + extraFacts DialogueFact_FarmReeve_Shortfall_ReportedGuard]  [requiredItem: Item_BrannsTally (consumed), hideWhenMissing]
           - Player: "Not my problem."  → END
           - NPC (Tally): "You had this before I'd said a word? O.V., three sacks, twelve coin, every week, in the gang's own chalk. O.V. is Osric Venn, on my fields gate, with a Company key. So it was never my count that was wrong. I'll take it to the Warden myself, and write down who brought it. Twenty-five, counted twice."
           # then the shared Warden hook line (Text_FarmReeve_Report_Guard_2)
-          - NPC (Venn): "Venn? Mind your tongue with that name. He's a Company guard, and a guard at the barn after dark is a guard on duty until somebody shows me otherwise. Accuse a Company man on a newcomer's word and it's the newcomer who gets counted. Bring me real proof, not a stroll in the dark."
+          - NPC (Venn): "Venn? Be careful with that name. He's a Company guard, and a guard may stand by the barn at night. If you accuse him on your word alone, you're the one who'll be punished. Bring me real proof, something I can show the Warden."
           - Choice_FarmReeve_Shortfall_Venn NPC: "So. Are you still looking for my thief, or only for trouble?"
           - Player: "Then I'll find you proof."  → Text_FarmReeve_Shortfall_VennAccept  [sets: DialogueFact_FarmReeve_Shortfall_NeedProof]
-          - NPC (VennAccept): "Then do it properly. Ask the field gang, Pim and old Gerrit, they work by the barn all day. And if you must talk to Venn, do it by daylight and mind your manners. Bring me something I can hold, not a shadow. Twenty-five coin, counted twice."
+          - NPC (VennAccept): "Then do it properly. Ask the field gang, Pim and old Gerrit, they work by the barn all day. If you must talk to Venn, do it by daylight and be polite. And bring me proof I can hold in my hand. Twenty-five coin, counted twice."
           # Accepted on the first choice, NeedProof on the second: the quest is always started before NeedProof.
-          - NPC (Accept): "Good. You're either my thief or the one man in this camp who isn't in on it yet, and I'd rather it was the second. Either way, people will tell a new face what they won't tell the reeve."
+          - NPC (Accept): "Good. I can't be certain you're not the thief yourself, but I have to ask somebody. People won't talk to their reeve. They may talk to you."
           - NPC (Accept_2): "Ask the field gang, Pim and old Gerrit, they work by the barn all day. And ask Venn, the guard on the fields gate, whether he's seen anyone about. Bring me a name, a real one, and I'll pay for it. Twenty-five coin, counted twice."
 
       - asset: Mem_FarmReeve_ShortfallReport
@@ -266,8 +266,8 @@ npcs:
           - Player: "Not yet."  → END
           - NPC (Guard): "O.V., three sacks, twelve coin, every week, in the gang's own chalk. So it was never my count that was wrong. A Company man with a Company key. I'll take this up to the Warden myself, and I'll write down who brought it. Here, twenty-five, as promised."
           - NPC (Guard_2): "And go up and see the Warden. He wants to meet whoever found my thief."   # SmugglersTunnel hook (P9)
-          - NPC (NoProof): "A Company guard, on a newcomer's word? If he takes it, he sells it. Find who buys my grain, and bring me something with his name on it."
-          - NPC (Pim): "Pim? I had him down as slow, not careful. Then again, slow men count badly too. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised. And go up and see the Warden. He wants to meet whoever found my thief."   # last sentence: SmugglersTunnel hook (P9)
+          - NPC (NoProof): "A Company guard, on a newcomer's word? No. If Venn takes my grain, he sells it to somebody. Find out who buys it, and bring me something with Venn's name on it."
+          - NPC (Pim): "Pim? I thought he was too slow for it. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised. And go up and see the Warden. He wants to meet whoever found my thief."   # last sentence: SmugglersTunnel hook (P9)
 
       - asset: Mem_FarmReeve_GateDeal        # gate memory, no start dialogue (V15 via gated choice, V17 same NPC)
         unlock:     [DialogueFact_BarnGuard_DealStruck]
@@ -287,14 +287,14 @@ npcs:
         invalidate: []
         dialogue_topic: ShortfallAfter   # "How's the count?"
         dialogue:
-          - NPC: "Right at dusk and right at dawn, every night since. They took Venn up to the fort. I didn't ask what for. I know what for, and I've written it down."
+          - NPC: "Right at dusk and right at dawn, every night since. They took Venn up to the fort. I didn't ask what they'll do to him. I wrote down the date and closed the line."
 
       - asset: Mem_FarmReeve_ShortfallAfter_Pim
         unlock:     [DialogueFact_FarmReeve_Shortfall_BlamedPim]
         invalidate: []
         dialogue_topic: ShortfallAfter   # "How's the count?"
         dialogue:
-          - NPC: "Right at dawn since Pim went. Mostly. Funny, I never had him down as clever enough. Still, the sack was under his blanket, and a sack doesn't lie."
+          - NPC: "It's been right at dawn since Pim went. Well, most mornings. I never thought he was clever enough for it. But they found the sack under his blanket, so that settles it."
           # "Mostly": Venn is still stealing, just less. A seed for a later beat, not a mechanic.
 
   - npc: Cook (Aldric Sorn, npc-011)

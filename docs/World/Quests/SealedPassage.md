@@ -159,8 +159,8 @@ npcs:
         dialogue_topic: Greeting                  # label: "You look like you've been here a while."
         dialogue:
           - NPC: "Long enough that the dust doesn't wash out any more. You're one of the new ones off the last cart, I'd guess. You've got that look, like you're still waiting for someone to tell you it was all a mistake."
-          - Player: "Any advice for a newcomer?"  → NPC: "Keep your tally up, keep your head down, and don't borrow from anyone who smiles when they lend. That's most of what I know, and it took me two years to learn it." END  [sets: DialogueFact_QuarryWorker_Friendly]
-          - Player: "Mind your own business, old man."  → NPC: "Fair enough. There's plenty of business here to mind, and none of it's mine." END  [sets: DialogueFact_QuarryWorker_Rude]
+          - Player: "Any advice for a newcomer?"  → NPC: "Make your tally every day, don't argue with the guards, and don't borrow money from anyone here, however friendly they are about it. That's what I've learned in two years." END  [sets: DialogueFact_QuarryWorker_Friendly]
+          - Player: "Mind your own business, old man."  → NPC: "Fair enough. I'll leave you alone, then." END  [sets: DialogueFact_QuarryWorker_Rude]
           - Player: "I have to go."  → END  (no fact: opener stays available)
 
       - asset: Mem_QuarryWorker_SouthFace
@@ -168,15 +168,15 @@ npcs:
         invalidate: [DialogueFact_QuarryWorker_PassageAccepted, DialogueFact_QuarryWorker_Rude]
         dialogue_topic: SouthFace                 # label: "What's behind that door in the south face?"
         dialogue:
-          - NPC: "You'll have seen it, then. Everyone has, and everyone walks past it like it isn't there. Best way to keep your back in one piece around here is not to ask about things the Company builds overnight."
+          - NPC: "So you've seen it. Everybody has, and nobody talks about it. The Company put that door up in one night, and it's safer not to ask Dace why."
           - NPC: "Last season the lads on the south face broke into a crack wide enough for a man, and the rock opens up behind it. So Dace starts a new cut in there. Not with the likes of us, mind you. He took his best cutters, men he trusts, and told the rest of us to stay at our own benches."
           - NPC: "Odo, the lad I've looked after since we came off the same cart, couldn't leave it alone. He swore you could hear something through that crack at night, slow, like breathing. I told him it was the wind in the rock. He didn't believe me, and I'm not sure I did either."
-          - NPC: "Night watch on the quarry is one guard and a brazier, and the guard's usually asleep before the brazier is, so it wouldn't have been hard for him. Then one morning there's a door in the crack, Company timber with an iron lock, put up while we slept. And Odo's bedroll was cold."
+          - NPC: "There's one guard on the quarry at night, and he falls asleep before his fire does. Then one morning Odo's bedroll was cold, and there was a door over the crack, Company timber with an iron lock. They'd put it up while we slept."
           - NPC (choice prompt): "He went in the night before, I'm sure of it, and they shut him in. I can't go and look myself. If Dace catches me near that door I'll be hauling till I drop, and I'm too old to run from his guards."
           - Player: "What happened to the men who worked in there?"  → NPC: "Gone up to the fort, they told us. Lighter work, cleaning and mending. Funny thing, though: I carry stone up to that fort every week, and I've never once seen any of them up there." → back to the choice
-          - Player: "How would I get in?"  → NPC: "The lock's nothing special. Anyone who's had a lesson or two with a pick could open it. Or there's Dace's hut down on the floor; he leaves his keys lying about like nobody would dare." → NPC: "There's the old goat track over the rock from the wilderness side too, but I wouldn't. Things out there have eaten better men than us." → back to the choice
+          - Player: "How would I get in?"  → NPC: "The lock's nothing special. Anyone who's been taught to use a lockpick could open it. Or there's Dace's key. He leaves it lying about in his hut, down on the quarry floor." → NPC: "There's the old goat track over the rock from the wilderness side too, but I wouldn't. Things out there have eaten better men than us." → back to the choice
           - Player: "I'll find out what happened to him."  → NPC: "You'd do that for a stranger? Then I owe you, friend, and I don't forget what I owe. Whatever you find in there, good or bad, come and tell me. Not knowing is the worst of it." END  [sets: DialogueFact_QuarryWorker_PassageAccepted]
-          - Player: "Not my business."  → NPC: "No, I suppose it isn't. It's nobody's business, and that's the whole trouble with this place." END  (no fact: topic stays)
+          - Player: "Not my business."  → NPC: "No, it isn't. That's what everybody here tells me." END  (no fact: topic stays)
           - Player [requiredMemory: Mem_QuarryWorker_FoundFirst]: "I've been behind that door already. I found him."  [sets: DialogueFact_QuarryWorker_PassageAccepted]
               → NPC: "You've been in? Before I'd even asked? Then you know more than I do, friend, and I've waited long enough." → Choice_QuarryWorker_Report (the report below, ring row included)
 
@@ -218,7 +218,7 @@ npcs:
       - asset: Mem_QuarryWorker_After_Token
         unlock: [DialogueFact_QuarryWorker_ReportToken]
         dialogue:
-          - NPC: "I wear his ring on my little finger now, it's all it'll fit. Some days I cut a few blocks over and tell myself they're his, and Dace's ledger doesn't know the difference." END
+          - NPC: "I wear his ring on my little finger, it's the only one it fits. Some days I cut a few blocks more than my tally, and I tell myself those are his." END
       - asset: Mem_QuarryWorker_After_Told
         unlock: [DialogueFact_QuarryWorker_ReportTold]
         dialogue:

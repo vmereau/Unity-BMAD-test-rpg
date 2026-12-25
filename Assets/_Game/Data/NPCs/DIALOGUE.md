@@ -63,8 +63,10 @@ hints to decode, no saying in place of an answer. A secret is kept by refusing t
 **One main trait** (sheet), in measure: dry or dark humour, irony, fussiness, worry… It shows in about one line in four, and never in a line that
 gives a direction, a price, a warning or a quest step. A second trait goes under Quirks and shows less.
 
-- **No closing punchline by habit.** Cut a last sentence that only sounds good: "a sack doesn't lie", "you learn to be quiet or you learn
-  to be hungry". A turn of phrase belongs to one NPC (`python Tools/Dialogue/npc_lines.py --all` lists the shared ones).
+- **No aphorisms** (the user, 2026-12-25: "annoying to read and understand"). An aphorism sounds wise and leaves the player to work out the
+  meaning: a play on words ("There's plenty of business here to mind, and none of it's mine"), an object that acts like a person ("a sack
+  doesn't lie"), a neat contrast ("you learn to be quiet or you learn to be hungry"). Say the thing meant instead: "I'll leave you
+  alone, then.", "that settles it", "if you make noise, you don't eat". It is most often the last sentence of a line. A turn of phrase belongs to one NPC (`python Tools/Dialogue/npc_lines.py --all` lists the shared ones).
 - **A node is natural speech.** Complete sentences; use the 300 characters when the character has more to say. Split only at the limit, at a
   sentence boundary.
 - **Voice comes from the sheet:** what the NPC cares about, their work, how they address the player. Read `<NPC>/CLAUDE.md` →

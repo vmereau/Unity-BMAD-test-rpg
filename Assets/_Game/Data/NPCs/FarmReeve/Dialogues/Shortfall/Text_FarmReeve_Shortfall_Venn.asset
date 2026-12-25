@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Shortfall_Venn
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Venn? Mind your tongue with that name. He's a Company guard, and a guard at the barn after dark is a guard on duty until somebody shows me otherwise. Accuse a Company man on a newcomer's word and it's the newcomer who gets counted. Bring me real proof, not a stroll in the dark.
+  text: Venn? Be careful with that name. He's a Company guard, and a guard may stand by the barn at night. If you accuse him on your word alone, you're the one who'll be punished. Bring me real proof, something I can show the Warden.
   nextNode: {fileID: 11400000, guid: 44986d8a16fe8eb45a7c129d4c51716b, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 29fcb64395fb08e4480b1388191d4999

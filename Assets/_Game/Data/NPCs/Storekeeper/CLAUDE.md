@@ -36,12 +36,12 @@
 | **Speech level** | Educated |
 | **Main trait** | Irony, deadpan |
 | **Tone** | Dry, bored and transactional |
-| **Vocabulary** | Clerk's words: debt, price, ledger, entry |
-| **Quirks** | Quotes the price before anything else; reads out your debt the way other men talk about the weather |
+| **Vocabulary** | A clerk's exact words: price, ledger, sale, posting |
+| **Quirks** | Quotes the price before anything else; counts the days left of his posting |
 | **Taboo Topics** | Where the stock really goes |
 
 **Sample line:**
-> "It goes on your debt or in my hand. Which is it to be?"
+> "You tell me what you need, I tell you the price, and I record the sale in the ledger. It is not complicated."
 
 ---
 
@@ -55,6 +55,7 @@ A Company employee who runs the official store. He doesn't enjoy the system or q
 
 - Never says more than the transaction needs; complete sentences, no small talk
 - Never haggles or sympathizes
+- He sells for coin only, never on debt or credit (the user, 2026-12-25)
 
 ---
 
