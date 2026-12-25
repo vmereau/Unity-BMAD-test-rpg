@@ -72,6 +72,7 @@ namespace Game.Editor.World
             new Fire { Prefab = WORLD + "ShortMeasure/ShortMeasure.prefab", Holder = "Pieces/House/KitchenSmoke", Chimney = new Vector3(0f, 7.78f, 0.08f), SmokeOnly = true, NewLight = new Vector3(-4.3f, 0.5f, 6.984f) },
             new Fire { Prefab = WORLD + "ForgeStore/ForgeStore.prefab", Holder = "Pieces/Range/HearthEmbers", Drop = 0.33f, Size = 0.8f, Chimney = new Vector3(0f, 5.59f, 0.6f), SmokeSize = 1.2f },
             new Fire { Prefab = WORLD + "GuardPost/GuardPost.prefab", Holder = "Pieces/House/HearthFire", Drop = 0.35f, Size = 0.4f, Chimney = new Vector3(-0.03f, 3.3f, 0.25f), SmokeSize = 0.8f },
+            new Fire { Prefab = WORLD + "Farm/ManagersHouse.prefab", Holder = "Pieces/ManagersHouse/HearthLight", Drop = 0.35f, Size = 0.5f, Chimney = new Vector3(0.03f, 4.9f, 0f), SmokeSize = 0.8f },
             new Fire { Prefab = WORLD + "TimberYard/TimberYard.prefab", Holder = "Pieces/SickHouse/HearthFire", Chimney = new Vector3(0.97f, 5.55f, -0.02f), SmokeSize = 0.8f, SmokeOnly = true, NewLight = new Vector3(3.46f, 0.55f, 0.01f) },
             new Fire { Prefab = WORLD + "Fishery/Fishery.prefab", Holder = "Pieces/Smokehouse/SmokeFire", Drop = 0.3f, Size = 0.4f, Chimney = new Vector3(0f, 3.7f, -0.55f), SmokeSize = 0.8f, SmokeAlways = true },
 

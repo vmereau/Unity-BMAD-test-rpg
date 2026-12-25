@@ -192,9 +192,14 @@ namespace Game.Editor.World
             Name = "WretchesShelves", Seated = "/Area1_Blockout/TentCamp/WretchesCorner/Shelves", Parts = WretchesShelvesBuilder.PARTS_PATH,
         };
 
+        internal static readonly Site Farm = new Site
+        {
+            Name = FarmBuilder.PARENT, Seated = "/Area1_Blockout/Farm/House", Parts = FarmBuilder.HOUSE_PARTS,
+        };
+
         internal static readonly Site[] Sites =
         {
-            ShortMeasure, TimberYard, Garrison, ForgeStore, WorkerHuts, Warehouse, GangCorner, GangHouse, GuardPost, Keep, EastCourt, Warren, Stoneworks, WretchesShelves,
+            ShortMeasure, TimberYard, Garrison, ForgeStore, WorkerHuts, Warehouse, GangCorner, GangHouse, GuardPost, Keep, EastCourt, Warren, Stoneworks, WretchesShelves, Farm,
         };
 
         /// <summary>A working chest of a parts file.</summary>

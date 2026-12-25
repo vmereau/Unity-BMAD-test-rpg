@@ -54,6 +54,9 @@
 > The timber yard inside the wood gate (saw stage, carpenters' shop, drying shed, sick house with its dead-house; captures,
 > prompts, build brief, as built): `TIMBER_YARD_CONCEPTS.md`; its model and prefab pipeline:
 > `Prefabs/World/TimberYard/CLAUDE.md`.
+> The farm behind the fort hill (tithe barn, working yard, manager's house with its garden, fields in harvest; one doc for the
+> four: captures, prompts, build brief, verdicts, as built): `FARM_CONCEPTS.md`; its models and prefabs' pipeline:
+> `Prefabs/World/Farm/CLAUDE.md`.
 
 ---
 
@@ -94,6 +97,8 @@ its script loads the east court's; fitted to a ground capture of the bank; see `
 its script loads the Wretches' Shelves'; see `Prefabs/World/Warren/CLAUDE.md`),
 `timber yard` (saw stage, shop, drying shed, sick house, dead-house and yard pieces in one FBX with a parts file; its script
 loads the garrison's; see `Prefabs/World/TimberYard/CLAUDE.md`),
+`farm` (four models, each an FBX with a parts file: barn, yard, house, fields; `farm_lib.py` holds the shared thatch, wattle,
+sheaves and crops; its library is the garrison's; see `Prefabs/World/Farm/CLAUDE.md`),
 `wilderness gate` (the dock gate's gateway alone: its script loads the
 dock gate's and exports two of its parts).
 
@@ -146,6 +151,9 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
   model would need a ground capture and a Blender run after every sculpt.
 - **Straw needs its own cut.** `T_Hay_01a_A`'s lower quarter is empty (black on an opaque material) and its strands run
   along V: map opaque straw inside the upper three quarters (`M_Camp_StrawPale`, the garrison's butts and beds).
+- **Thatch, crops and leaves on cut-out cards** (`M_Camp_Thatch`, `ThatchFringe`, `Wheat`, `Barley`, `Oats`, `GardenLeaf`): give their
+  polygons normals that point straight up, or each card lights on its own and fringes glow. Build a course's lip as a skin of its own,
+  not by bending the top's edge down: shared vertices tilt the normals into pale stripes.
 - **A shingle slope has no underside** (the `slope` helper): an eave seen from below needs a batten under its lowest course.
 - **Kit roofs elsewhere.** Kit stones (`SM_RockStone_01a/b`) on a roof read as round boulders: weight a roof with
   lashed bark poles instead (`roof pole`), two per slope, parallel to the ridge.

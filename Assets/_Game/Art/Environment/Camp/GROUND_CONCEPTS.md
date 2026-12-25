@@ -36,6 +36,10 @@ camp-wide. Details: `FORT_SIDE_ENTRANCE_CONCEPTS.md` → As built.
 trodden lines, sawyers' ground, prints and two sets of ruts). It scatters no stones or pebbles. Details:
 `TIMBER_YARD_CONCEPTS.md` → As built.
 
+**Farm, 2026-12-25** (`spec-area-1-tithe-barn`, `spec-area-1-farm-yard-house-fields`): zones `farm-yard` (packed earth),
+`farm-paddock` (trodden), `farm-house` and `farm-garden-way` (grass), eleven worn lines, ruts on the track and out to the lane. No scattered
+clutter: straw and chaff are part of the models. Details: `FARM_CONCEPTS.md` → As built.
+
 **Grass tufts, 2026-12-02** (`spec-area-1-camp-ground-follow-ups`): from high up (G6) the bank's clumps read as planted
 rows, evenly spaced and of one size. The meadow now gathers into tufts with bare gaps (a ~2 m noise), and clump sizes
 vary more, with the bank's clump count kept (about 1,260 in the zones). In `built/`: `G5` / `G6 … built.png` after,

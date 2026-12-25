@@ -236,6 +236,28 @@ namespace Game.Editor.World
             },
             new Place
             {
+                Name = "TitheBarn", Stands = "/Area1_Blockout/Farm/Barn/Pieces/TitheBarn",
+                Centre = new Vector3(0f, 3.4f, 0f), Size = new Vector3(15.6f, 6.8f, 7.6f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Cart_Door", new Vector3(0f, 3.2f, -3.7f), new Vector3(0f, 0.2f, 0.6f), 16f, 14f),
+                    ("East_Boards", new Vector3(2.6f, 4.3f, -3f), new Vector3(6f, 1.8f, 1.2f), 9f, 10f),
+                    ("West_Boards", new Vector3(-2.6f, 4.3f, -3f), new Vector3(-6.2f, 0.6f, 1.2f), 9f, 10f),
+                },
+            },
+            new Place
+            {
+                Name = "ManagersHouse", Stands = "/Area1_Blockout/Farm/House/Pieces/ManagersHouse",
+                Centre = new Vector3(0f, 2.1f, 0f), Size = new Vector3(8.7f, 4.2f, 5.7f), Yaw = 0f,
+                Openings = new[]
+                {
+                    ("Front_Door", new Vector3(-2f, 1.9f, 1.6f), new Vector3(-1.2f, 0.2f, -1f), 5f, 8f),
+                    ("Hall_Window", new Vector3(0.5f, 1.6f, 2.75f), new Vector3(-0.4f, 0.4f, -1f), 7f, 6f),
+                    ("Chamber_Window", new Vector3(4.25f, 1.6f, 0.7f), new Vector3(2.4f, 0.4f, -0.6f), 7f, 6f),
+                },
+            },
+            new Place
+            {
                 Name = "GuardPost", Stands = "/Area1_Blockout/GuardPost/Pieces/House",
                 Centre = new Vector3(0f, 1.5f, 0f), Size = new Vector3(3.3f, 3f, 6f), Yaw = 0f,
                 Openings = new[]

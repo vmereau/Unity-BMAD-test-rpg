@@ -37,7 +37,8 @@ namespace Tests.EditMode
             JObject parts = Parts(site);
             Assert.IsTrue(GuardPostBuilder.TryReadPieces(parts, out _, out string problem), problem);
             Assert.IsNotEmpty(Pieces(site).SelectMany(p => p.Goods));
-            if (site == SiteInteriors.WretchesShelves.Name) Assert.IsEmpty(Chests(parts), "the wretches own no box");
+            if (site == SiteInteriors.Farm.Name) Assert.IsEmpty(Chests(parts), "the manager's house holds no loot yet (spec-area-1-farm-yard-house-fields)");
+            else if (site == SiteInteriors.WretchesShelves.Name) Assert.IsEmpty(Chests(parts), "the wretches own no box");
             else Assert.IsNotEmpty(Chests(parts));
         }
 

@@ -359,8 +359,9 @@ the generated tavern prefab (21 movable pieces, `Prefabs/World/ShortMeasure/CLAU
 
 ## Farm
 
-The Company farm on the plain behind the fort hill. Sites builds the root `Farm` from `Editor/World/Area1Farm` and these
-`layout.json` features: `farm-manager-house`, `tithe-barn`, `threshing-floor`, `ox-mill`, `ox-byre`, `ox-paddock`,
+The Company farm on the plain behind the fort hill. Sites seats four generated prefabs under the root `Farm` (`Barn`, `Yard`, `House`,
+`Fields`: `Prefabs/World/Farm/CLAUDE.md`) and the animals' boxes (`Herd`). Each falls back alone to its graybox from
+`Editor/World/Area1Farm`, built from these `layout.json` features: `farm-manager-house`, `tithe-barn`, `threshing-floor`, `ox-mill`, `ox-byre`, `ox-paddock`,
 `hay-yard`, `dung-heap`, `farm-well`, `farm-tally` and the five `field-*` (each with a `crop`: wheat, barley, oats, hay,
 garden).
 
@@ -371,10 +372,14 @@ garden).
 - `CampEdge/outer-fence/Panel_001` and `Panel_002` are saved as removed hand edits to let the track through.
 - Moving either gate means rechecking the walk to the farm on the NavMesh.
 - The manager's house stands outside the palisade, at least 9 m from it.
-- The barn is a closed room with shut cart doors, so the bake leaves it an unreachable island; a later theft quest opens
-  it.
-- Crop rows and haycocks have no colliders and a `NavMeshModifier` that ignores them, so the gang and agents walk
-  through.
+- The barn's cart doors stand open from 06:00 to 20:00 (`ClockDoors`, which waits for anyone in the way) and carve the NavMesh while
+  shut. Inside is the Company's at every hour (`RA_TitheBarn`). The second way is the hatch at the back
+  (`/Camp/Farm/Door_BarnHatch`), barred: only its latch inside opens it, for good.
+- The manager's house is open to anyone, with nothing to take. Pell stands before the porch.
+- The yard has no light at night on purpose: Pell and Venn use the dark by the barn's doors.
+- Standing crops, stubble and garden beds have no colliders and no part in the bake, so the gang walks through. Stooks and
+  haycocks are solid.
+- The wheat, barley and oats are half cut. The hurdle pushed over on the barley's fence is where the wolves' drag trail starts.
 - The wattle fences (0.9 m) have colliders and a 3 m gap on the field's `gate` side (n, s, e or w), or else on the side
   facing the well, and the paddock has a Not Walkable volume.
 - The terrain tool keeps the `farm` rectangle tree-free and paints each `field-*` except hay in Mud. It stops on a field

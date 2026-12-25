@@ -3117,3 +3117,12 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
   (41.3, 2.1, 56.9)): the player slides onto them instead of walking up.
 - **A save made between accepting Brann's run and taking its bundles loses them** (`RunCrate` became `BasementCrate`): the quest can't be
   finished from it. Accepted: neither of the saves on this machine is in that state, and no build is out.
+
+## The farm (spec-area-1-tithe-barn, spec-area-1-farm-yard-house-fields, 2026-12-25)
+
+- **The animals are still boxes** (four oxen, the mill's ox, two cows, two calves: `Farm/Herd`), like the Stoneworks' oxen: they need a design.
+- **The barn's roof can be reached** by a running jump from the lip of the fort's ramp, over its rail. A dead end; closing it needs a barrier
+  along some 15 m of the ramp.
+- **Nothing to steal yet:** the barn's bins, the tally table and the manager's house have no container. The house is unrestricted until then.
+- **Decals stand at 324 of 325** (`CampDecalRules.MAX_DECALS`): the next site needs a higher cap or shorter routes.
+- **An NPC still in the barn at 20:00** is shut in until morning (`ClockDoors`): only a chase takes one there.

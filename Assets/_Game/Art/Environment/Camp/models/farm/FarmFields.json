@@ -1,0 +1,7112 @@
+{
+ "version": 1,
+ "plots": {
+  "field-wheat": [
+   31.0,
+   -100.0
+  ],
+  "field-barley": [
+   31.0,
+   -132.0
+  ],
+  "field-oats": [
+   2.0,
+   -133.0
+  ],
+  "field-hay": [
+   -30.0,
+   -100.0
+  ]
+ },
+ "triangles": {
+  "Wheat_Fence_S_Wattle": 1420,
+  "Wheat_Fence_E_Wattle": 1996,
+  "Wheat_Fence_N_Wattle": 1420,
+  "Wheat_Fence_W_Wattle": 2068,
+  "Wheat_Standing_0_Crop": 614,
+  "Wheat_Standing_1_Crop": 208,
+  "Wheat_Standing_2_Crop": 452,
+  "Wheat_Stubble_Crop": 732,
+  "Wheat_Stubble_Litter": 838,
+  "Wheat_Stook_0_Sheaves": 504,
+  "Wheat_Stook_0_Crop": 36,
+  "Wheat_Stook_1_Sheaves": 672,
+  "Wheat_Stook_1_Crop": 48,
+  "Wheat_Stook_2_Sheaves": 504,
+  "Wheat_Stook_2_Crop": 36,
+  "Wheat_Stook_3_Sheaves": 672,
+  "Wheat_Stook_3_Crop": 48,
+  "Wheat_Stook_4_Sheaves": 504,
+  "Wheat_Stook_4_Crop": 36,
+  "Wheat_Stook_5_Sheaves": 672,
+  "Wheat_Stook_5_Crop": 48,
+  "Wheat_Stook_6_Sheaves": 504,
+  "Wheat_Stook_6_Crop": 36,
+  "Wheat_Stook_7_Sheaves": 672,
+  "Wheat_Stook_7_Crop": 48,
+  "Wheat_Stook_8_Sheaves": 504,
+  "Wheat_Stook_8_Crop": 36,
+  "Wheat_Stook_9_Sheaves": 672,
+  "Wheat_Stook_9_Crop": 48,
+  "Wheat_Stook_10_Sheaves": 504,
+  "Wheat_Stook_10_Crop": 36,
+  "Wheat_Sheaves_Sheaves": 756,
+  "Wheat_Sheaves_Crop": 54,
+  "Barley_Fence_S_Wattle": 1420,
+  "Barley_Fence_E_Wattle": 1476,
+  "Barley_Fence_N_Wattle": 1492,
+  "Barley_Fence_W_Wattle": 1420,
+  "Barley_Standing_0_Crop": 1126,
+  "Barley_Stubble_Crop": 330,
+  "Barley_Stubble_Litter": 428,
+  "Barley_Stook_0_Sheaves": 504,
+  "Barley_Stook_0_Crop": 36,
+  "Barley_Stook_1_Sheaves": 672,
+  "Barley_Stook_1_Crop": 48,
+  "Barley_Stook_2_Sheaves": 504,
+  "Barley_Stook_2_Crop": 36,
+  "Barley_Stook_3_Sheaves": 672,
+  "Barley_Stook_3_Crop": 48,
+  "Barley_Stook_4_Sheaves": 504,
+  "Barley_Stook_4_Crop": 36,
+  "Barley_Stook_5_Sheaves": 672,
+  "Barley_Stook_5_Crop": 48,
+  "Barley_Sheaves_Sheaves": 336,
+  "Barley_Sheaves_Crop": 24,
+  "Oats_Fence_S_Wattle": 1528,
+  "Oats_Fence_E_Wattle": 1060,
+  "Oats_Fence_N_Wattle": 1636,
+  "Oats_Fence_W_Wattle": 1060,
+  "Oats_Standing_0_Crop": 226,
+  "Oats_Standing_1_Crop": 596,
+  "Oats_Stubble_Crop": 282,
+  "Oats_Stubble_Litter": 346,
+  "Oats_Stook_0_Sheaves": 504,
+  "Oats_Stook_0_Crop": 36,
+  "Oats_Stook_1_Sheaves": 672,
+  "Oats_Stook_1_Crop": 48,
+  "Oats_Stook_2_Sheaves": 504,
+  "Oats_Stook_2_Crop": 36,
+  "Oats_Stook_3_Sheaves": 672,
+  "Oats_Stook_3_Crop": 48,
+  "Oats_Stook_4_Sheaves": 504,
+  "Oats_Stook_4_Crop": 36,
+  "Oats_Sheaves_Sheaves": 252,
+  "Oats_Sheaves_Crop": 18,
+  "Hay_Fence_S_Wattle": 952,
+  "Hay_Fence_E_Wattle": 1744,
+  "Hay_Fence_N_Wattle": 988,
+  "Hay_Fence_W_Wattle": 1744,
+  "Haycock_0_Hay": 130,
+  "Haycock_1_Hay": 130,
+  "Haycock_2_Hay": 130,
+  "Haycock_3_Hay": 130,
+  "Haycock_4_Hay": 130,
+  "Haycock_5_Hay": 130,
+  "Haycock_5_Props": 32,
+  "Haycock_6_Hay": 130,
+  "Haycock_7_Hay": 130,
+  "Haycock_8_Hay": 130,
+  "Haycock_9_Hay": 130,
+  "Haycock_9_Props": 32,
+  "Haycock_10_Hay": 130,
+  "Haycock_11_Hay": 130,
+  "Windrows_Straw": 240
+ },
+ "total": 46586,
+ "pieces": [
+  {
+   "name": "Wheat_Fence_S",
+   "position": [
+    31.0,
+    0.617,
+    -117.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -10.1538,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -6.4615,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -2.7692,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.9231,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      4.6154,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      8.3077,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      11.0769,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.8462,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -10.1538,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -6.4615,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -2.7692,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.9231,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      4.6154,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      8.3077,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      11.0769,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.8462,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Fence_S_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Fence_E",
+   "position": [
+    43.0,
+    0.617,
+    -100.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.45,
+      -15.1455
+     ],
+     "size": [
+      3.7091,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -11.4364
+     ],
+     "size": [
+      3.7091,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      -7.7273
+     ],
+     "size": [
+      3.7091,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.4503,
+      -4.0182
+     ],
+     "size": [
+      3.7091,
+      0.9006,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      -0.3091
+     ],
+     "size": [
+      3.7091,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      0.0,
+      0.45,
+      3.4
+     ],
+     "size": [
+      3.7091,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      0.0,
+      0.45,
+      7.1091
+     ],
+     "size": [
+      3.7091,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_7",
+     "centre": [
+      0.0,
+      0.45,
+      10.8182
+     ],
+     "size": [
+      3.7091,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_8",
+     "centre": [
+      0.0,
+      0.45,
+      14.5273
+     ],
+     "size": [
+      3.7091,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_9",
+     "centre": [
+      0.0,
+      0.45,
+      16.6909
+     ],
+     "size": [
+      0.6182,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.45,
+      -15.1455
+     ],
+     "size": [
+      3.7091,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -11.4364
+     ],
+     "size": [
+      3.7091,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      -7.7273
+     ],
+     "size": [
+      3.7091,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.4503,
+      -4.0182
+     ],
+     "size": [
+      3.7091,
+      1.7006,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      -0.3091
+     ],
+     "size": [
+      3.7091,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      0.0,
+      0.45,
+      3.4
+     ],
+     "size": [
+      3.7091,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      0.0,
+      0.45,
+      7.1091
+     ],
+     "size": [
+      3.7091,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_7",
+     "centre": [
+      0.0,
+      0.45,
+      10.8182
+     ],
+     "size": [
+      3.7091,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_8",
+     "centre": [
+      0.0,
+      0.45,
+      14.5273
+     ],
+     "size": [
+      3.7091,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_9",
+     "centre": [
+      0.0,
+      0.45,
+      16.6909
+     ],
+     "size": [
+      0.6182,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Fence_E_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Fence_N",
+   "position": [
+    31.0,
+    0.617,
+    -83.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -10.1538,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -6.4615,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -2.7692,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.9231,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      4.6154,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      8.3077,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      11.0769,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.8462,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -10.1538,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -6.4615,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -2.7692,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.9231,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      4.6154,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      8.3077,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      11.0769,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.8462,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Fence_N_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Fence_W",
+   "position": [
+    19.0,
+    0.617,
+    -100.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.45,
+      -15.14
+     ],
+     "size": [
+      3.72,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -11.42
+     ],
+     "size": [
+      3.72,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      -7.7
+     ],
+     "size": [
+      3.72,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      -3.98
+     ],
+     "size": [
+      3.72,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      -1.81
+     ],
+     "size": [
+      0.62,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      0.0,
+      0.45,
+      3.36
+     ],
+     "size": [
+      3.72,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      0.0,
+      0.45,
+      7.08
+     ],
+     "size": [
+      3.72,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_2",
+     "centre": [
+      0.0,
+      0.5709,
+      10.8
+     ],
+     "size": [
+      3.72,
+      1.1417,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_3",
+     "centre": [
+      0.0,
+      0.5329,
+      14.52
+     ],
+     "size": [
+      3.72,
+      1.0659,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_4",
+     "centre": [
+      0.0,
+      0.45,
+      16.69
+     ],
+     "size": [
+      0.62,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.45,
+      -15.14
+     ],
+     "size": [
+      3.72,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -11.42
+     ],
+     "size": [
+      3.72,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      -7.7
+     ],
+     "size": [
+      3.72,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      -3.98
+     ],
+     "size": [
+      3.72,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      -1.81
+     ],
+     "size": [
+      0.62,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      0.0,
+      0.45,
+      3.36
+     ],
+     "size": [
+      3.72,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      0.0,
+      0.45,
+      7.08
+     ],
+     "size": [
+      3.72,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_2",
+     "centre": [
+      0.0,
+      0.5709,
+      10.8
+     ],
+     "size": [
+      3.72,
+      1.9417,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_3",
+     "centre": [
+      0.0,
+      0.5329,
+      14.52
+     ],
+     "size": [
+      3.72,
+      1.8659,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_4",
+     "centre": [
+      0.0,
+      0.45,
+      16.69
+     ],
+     "size": [
+      0.62,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Fence_W_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Standing_0",
+   "position": [
+    27.4,
+    0.617,
+    -110.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Standing_0_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Standing_1",
+   "position": [
+    23.0,
+    0.6728,
+    -89.1
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Standing_1_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Standing_2",
+   "position": [
+    40.05,
+    0.617,
+    -100.1
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Standing_2_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stubble",
+   "position": [
+    31.0,
+    0.617,
+    -100.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stubble_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    },
+    {
+     "object": "Wheat_Stubble_Litter",
+     "part": "Litter",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_0",
+   "position": [
+    23.0,
+    0.617,
+    -96.4
+   ],
+   "yaw": 98.2,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_0_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_0_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_1",
+   "position": [
+    22.6,
+    0.617,
+    -99.0
+   ],
+   "yaw": 47.7,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_1_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_1_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_2",
+   "position": [
+    26.9,
+    0.6351,
+    -101.8
+   ],
+   "yaw": 129.6,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_2_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_2_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_3",
+   "position": [
+    27.2,
+    0.617,
+    -97.0
+   ],
+   "yaw": 114.7,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_3_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_3_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_4",
+   "position": [
+    31.8,
+    0.617,
+    -95.2
+   ],
+   "yaw": 78.3,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_4_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_4_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_5",
+   "position": [
+    33.0,
+    0.617,
+    -98.6
+   ],
+   "yaw": 147.8,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_5_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_5_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_6",
+   "position": [
+    29.4,
+    0.617,
+    -89.4
+   ],
+   "yaw": 87.1,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_6_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_6_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_7",
+   "position": [
+    33.4,
+    0.617,
+    -88.0
+   ],
+   "yaw": 1.7,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_7_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_7_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_8",
+   "position": [
+    36.2,
+    0.617,
+    -92.6
+   ],
+   "yaw": 91.8,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_8_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_8_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_9",
+   "position": [
+    36.4,
+    0.6361,
+    -101.6
+   ],
+   "yaw": 122.7,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_9_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_9_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Stook_10",
+   "position": [
+    30.6,
+    0.617,
+    -85.8
+   ],
+   "yaw": 71.3,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Stook_10_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Stook_10_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Wheat_Sheaves",
+   "position": [
+    31.0,
+    0.617,
+    -100.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Wheat_Sheaves_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Wheat_Sheaves_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Fence_S",
+   "position": [
+    31.0,
+    0.617,
+    -144.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -10.1538,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -6.4615,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -2.7692,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.9231,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      4.6154,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      8.3077,
+      0.4537,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      0.9074,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      11.0769,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.8462,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -10.1538,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -6.4615,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -2.7692,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.9231,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      4.6154,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      8.3077,
+      0.4537,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.7074,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      11.0769,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.8462,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Fence_S_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Fence_E",
+   "position": [
+    43.0,
+    1.808,
+    -132.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      -0.6985,
+      -10.1423
+     ],
+     "size": [
+      3.7154,
+      0.9849,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      -0.3738,
+      -6.4269
+     ],
+     "size": [
+      3.7154,
+      1.4646,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.2095,
+      -2.7115
+     ],
+     "size": [
+      3.7154,
+      1.502,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.1919,
+      1.0038
+     ],
+     "size": [
+      3.7154,
+      1.5372,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      -0.2591,
+      3.4808
+     ],
+     "size": [
+      1.2385,
+      1.1647,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      0.0,
+      -0.74,
+      9.6571
+     ],
+     "size": [
+      3.5143,
+      0.902,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      0.0,
+      -0.741,
+      11.7071
+     ],
+     "size": [
+      0.5857,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      -0.6985,
+      -10.1423
+     ],
+     "size": [
+      3.7154,
+      1.7849,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      -0.3738,
+      -6.4269
+     ],
+     "size": [
+      3.7154,
+      2.2646,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.2095,
+      -2.7115
+     ],
+     "size": [
+      3.7154,
+      2.302,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.1919,
+      1.0038
+     ],
+     "size": [
+      3.7154,
+      2.3372,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      -0.2591,
+      3.4808
+     ],
+     "size": [
+      1.2385,
+      1.9647,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      0.0,
+      -0.74,
+      9.6571
+     ],
+     "size": [
+      3.5143,
+      1.702,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      0.0,
+      -0.741,
+      11.7071
+     ],
+     "size": [
+      0.5857,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Fence_E_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Fence_N",
+   "position": [
+    31.0,
+    0.617,
+    -120.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -10.1471,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7059,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -6.4412,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7059,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -3.0441,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.0882,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      3.3529,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7059,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      7.0588,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7059,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_2",
+     "centre": [
+      10.4559,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.0882,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -10.1471,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7059,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -6.4412,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7059,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -3.0441,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.0882,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      3.3529,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7059,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      7.0588,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7059,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_2",
+     "centre": [
+      10.4559,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.0882,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Fence_N_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Fence_W",
+   "position": [
+    19.0,
+    0.617,
+    -132.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.45,
+      -10.1538
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -6.4615
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      -2.7692
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      0.9231
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      4.6154
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      0.0,
+      0.45,
+      8.3077
+     ],
+     "size": [
+      3.6923,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      0.0,
+      0.45,
+      11.0769
+     ],
+     "size": [
+      1.8462,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.45,
+      -10.1538
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -6.4615
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      -2.7692
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      0.9231
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      4.6154
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      0.0,
+      0.45,
+      8.3077
+     ],
+     "size": [
+      3.6923,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      0.0,
+      0.45,
+      11.0769
+     ],
+     "size": [
+      1.8462,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Fence_W_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Standing_0",
+   "position": [
+    31.05,
+    0.617,
+    -135.7
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Standing_0_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Stubble",
+   "position": [
+    31.0,
+    0.617,
+    -132.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Stubble_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    },
+    {
+     "object": "Barley_Stubble_Litter",
+     "part": "Litter",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Stook_0",
+   "position": [
+    22.4,
+    0.617,
+    -123.2
+   ],
+   "yaw": 49.9,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Stook_0_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Barley_Stook_0_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Stook_1",
+   "position": [
+    25.6,
+    0.617,
+    -124.4
+   ],
+   "yaw": 43.6,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Stook_1_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Barley_Stook_1_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Stook_2",
+   "position": [
+    36.4,
+    0.617,
+    -122.8
+   ],
+   "yaw": 97.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Stook_2_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Barley_Stook_2_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Stook_3",
+   "position": [
+    39.8,
+    0.617,
+    -124.6
+   ],
+   "yaw": 40.5,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Stook_3_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Barley_Stook_3_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Stook_4",
+   "position": [
+    34.4,
+    0.617,
+    -125.2
+   ],
+   "yaw": 127.4,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Stook_4_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Barley_Stook_4_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Stook_5",
+   "position": [
+    22.0,
+    0.617,
+    -126.3
+   ],
+   "yaw": 128.1,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Stook_5_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Barley_Stook_5_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Barley_Sheaves",
+   "position": [
+    31.0,
+    0.617,
+    -132.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Barley_Sheaves_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Barley_Sheaves_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Fence_S",
+   "position": [
+    2.0,
+    0.617,
+    -142.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -11.1429,
+      0.4875,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      0.975,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -7.4286,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -3.7143,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      3.7143,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      7.4286,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      11.1429,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -11.1429,
+      0.4875,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      1.775,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -7.4286,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -3.7143,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      3.7143,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      7.4286,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      11.1429,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.7143,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Fence_S_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Fence_E",
+   "position": [
+    15.0,
+    0.617,
+    -133.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.45,
+      -7.1379
+     ],
+     "size": [
+      3.7241,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -3.4138
+     ],
+     "size": [
+      3.7241,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      0.3103
+     ],
+     "size": [
+      3.7241,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      4.0345
+     ],
+     "size": [
+      3.7241,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      7.4483
+     ],
+     "size": [
+      3.1034,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.45,
+      -7.1379
+     ],
+     "size": [
+      3.7241,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -3.4138
+     ],
+     "size": [
+      3.7241,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      0.3103
+     ],
+     "size": [
+      3.7241,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      4.0345
+     ],
+     "size": [
+      3.7241,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      7.4483
+     ],
+     "size": [
+      3.1034,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Fence_E_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Fence_N",
+   "position": [
+    2.0,
+    0.758,
+    -124.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -11.1842,
+      0.5009,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      1.2817,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -7.5526,
+      0.9015,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      1.3196,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -3.9211,
+      0.9361,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      1.2505,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      -1.8026,
+      0.7109,
+      0.0
+     ],
+     "size": [
+      0.6053,
+      0.9998,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      3.3158,
+      0.3255,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      0.933,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      6.9474,
+      0.309,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_2",
+     "centre": [
+      10.5789,
+      0.309,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_3",
+     "centre": [
+      12.6974,
+      0.309,
+      0.0
+     ],
+     "size": [
+      0.6053,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -11.1842,
+      0.5009,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      2.0817,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -7.5526,
+      0.9015,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      2.1196,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      -3.9211,
+      0.9361,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      2.0505,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      -1.8026,
+      0.7109,
+      0.0
+     ],
+     "size": [
+      0.6053,
+      1.7998,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      3.3158,
+      0.3255,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      1.733,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      6.9474,
+      0.309,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_2",
+     "centre": [
+      10.5789,
+      0.309,
+      0.0
+     ],
+     "size": [
+      3.6316,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_3",
+     "centre": [
+      12.6974,
+      0.309,
+      0.0
+     ],
+     "size": [
+      0.6053,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Fence_N_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Fence_W",
+   "position": [
+    -11.0,
+    0.617,
+    -133.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.4875,
+      -7.1379
+     ],
+     "size": [
+      3.7241,
+      0.975,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -3.4138
+     ],
+     "size": [
+      3.7241,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      0.3103
+     ],
+     "size": [
+      3.7241,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      4.0345
+     ],
+     "size": [
+      3.7241,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.4505,
+      7.4483
+     ],
+     "size": [
+      3.1034,
+      0.901,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.4875,
+      -7.1379
+     ],
+     "size": [
+      3.7241,
+      1.775,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.45,
+      -3.4138
+     ],
+     "size": [
+      3.7241,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.45,
+      0.3103
+     ],
+     "size": [
+      3.7241,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.45,
+      4.0345
+     ],
+     "size": [
+      3.7241,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.4505,
+      7.4483
+     ],
+     "size": [
+      3.1034,
+      1.701,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Fence_W_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Standing_0",
+   "position": [
+    -4.85,
+    0.7012,
+    -127.95
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Standing_0_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Standing_1",
+   "position": [
+    8.9,
+    0.617,
+    -133.05
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Standing_1_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Stubble",
+   "position": [
+    2.0,
+    1.011,
+    -133.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Stubble_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    },
+    {
+     "object": "Oats_Stubble_Litter",
+     "part": "Litter",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Stook_0",
+   "position": [
+    -8.2,
+    0.617,
+    -134.0
+   ],
+   "yaw": 167.2,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Stook_0_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Oats_Stook_0_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Stook_1",
+   "position": [
+    -5.0,
+    0.617,
+    -136.2
+   ],
+   "yaw": 119.1,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Stook_1_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Oats_Stook_1_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Stook_2",
+   "position": [
+    -8.0,
+    0.617,
+    -139.0
+   ],
+   "yaw": 172.2,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Stook_2_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Oats_Stook_2_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Stook_3",
+   "position": [
+    -1.6,
+    0.617,
+    -138.6
+   ],
+   "yaw": 116.9,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.46,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.56,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Stook_3_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Oats_Stook_3_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Stook_4",
+   "position": [
+    1.4,
+    0.653,
+    -135.0
+   ],
+   "yaw": 33.8,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.12,
+      0.9,
+      0.62
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Stook",
+     "centre": [
+      0.0,
+      0.45,
+      0.0
+     ],
+     "size": [
+      1.22,
+      1.6,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Stook_4_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Oats_Stook_4_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Oats_Sheaves",
+   "position": [
+    2.0,
+    1.011,
+    -133.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Oats_Sheaves_Sheaves",
+     "part": "Sheaves",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Oats_Sheaves_Crop",
+     "part": "Crop",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Hay_Fence_S",
+   "position": [
+    -30.0,
+    1.38,
+    -115.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -6.1538,
+      1.4014,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      2.0132,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -2.4615,
+      0.6589,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.2717,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      1.2308,
+      0.2541,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.3379,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      4.9231,
+      -0.1312,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      1.2326,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      7.3846,
+      -0.3037,
+      0.0
+     ],
+     "size": [
+      1.2308,
+      0.9125,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -6.1538,
+      1.4014,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      2.8132,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -2.4615,
+      0.6589,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      2.0717,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      1.2308,
+      0.2541,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      2.1379,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      4.9231,
+      -0.1312,
+      0.0
+     ],
+     "size": [
+      3.6923,
+      2.0326,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      7.3846,
+      -0.3037,
+      0.0
+     ],
+     "size": [
+      1.2308,
+      1.7125,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Hay_Fence_S_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Hay_Fence_E",
+   "position": [
+    -22.0,
+    0.617,
+    -100.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.5627,
+      -13.125
+     ],
+     "size": [
+      3.75,
+      1.1075,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.64,
+      -9.375
+     ],
+     "size": [
+      3.75,
+      0.99,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.5292,
+      -5.625
+     ],
+     "size": [
+      3.75,
+      1.0315,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.4568,
+      -1.875
+     ],
+     "size": [
+      3.75,
+      0.9135,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      1.875
+     ],
+     "size": [
+      3.75,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      0.0,
+      0.45,
+      5.625
+     ],
+     "size": [
+      3.75,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      0.0,
+      0.45,
+      9.375
+     ],
+     "size": [
+      3.75,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_7",
+     "centre": [
+      0.0,
+      0.45,
+      13.125
+     ],
+     "size": [
+      3.75,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      0.5627,
+      -13.125
+     ],
+     "size": [
+      3.75,
+      1.9075,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      0.64,
+      -9.375
+     ],
+     "size": [
+      3.75,
+      1.79,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      0.5292,
+      -5.625
+     ],
+     "size": [
+      3.75,
+      1.8315,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.4568,
+      -1.875
+     ],
+     "size": [
+      3.75,
+      1.7135,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.45,
+      1.875
+     ],
+     "size": [
+      3.75,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      0.0,
+      0.45,
+      5.625
+     ],
+     "size": [
+      3.75,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      0.0,
+      0.45,
+      9.375
+     ],
+     "size": [
+      3.75,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_7",
+     "centre": [
+      0.0,
+      0.45,
+      13.125
+     ],
+     "size": [
+      3.75,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Hay_Fence_E_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Hay_Fence_N",
+   "position": [
+    -30.0,
+    0.617,
+    -85.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -6.05,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.9,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -2.8,
+      0.45,
+      0.0
+     ],
+     "size": [
+      2.6,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      3.45,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.9,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      6.7,
+      0.45,
+      0.0
+     ],
+     "size": [
+      2.6,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      -6.05,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      -2.8,
+      0.45,
+      0.0
+     ],
+     "size": [
+      2.6,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_0",
+     "centre": [
+      3.45,
+      0.45,
+      0.0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_1_1",
+     "centre": [
+      6.7,
+      0.45,
+      0.0
+     ],
+     "size": [
+      2.6,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Hay_Fence_N_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Hay_Fence_W",
+   "position": [
+    -38.0,
+    0.739,
+    -100.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      2.1383,
+      -13.125
+     ],
+     "size": [
+      3.75,
+      1.8215,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      1.5537,
+      -9.375
+     ],
+     "size": [
+      3.75,
+      1.1475,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      1.2435,
+      -5.625
+     ],
+     "size": [
+      3.75,
+      1.278,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.7523,
+      -1.875
+     ],
+     "size": [
+      3.75,
+      1.5045,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.389,
+      1.875
+     ],
+     "size": [
+      3.75,
+      1.022,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      0.0,
+      0.3345,
+      5.625
+     ],
+     "size": [
+      3.75,
+      0.913,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      0.0,
+      0.3345,
+      9.375
+     ],
+     "size": [
+      3.75,
+      0.913,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_7",
+     "centre": [
+      0.0,
+      0.328,
+      13.125
+     ],
+     "size": [
+      3.75,
+      0.9,
+      0.12
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Fence_0_0",
+     "centre": [
+      0.0,
+      2.1383,
+      -13.125
+     ],
+     "size": [
+      3.75,
+      2.6215,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_1",
+     "centre": [
+      0.0,
+      1.5537,
+      -9.375
+     ],
+     "size": [
+      3.75,
+      1.9475,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_2",
+     "centre": [
+      0.0,
+      1.2435,
+      -5.625
+     ],
+     "size": [
+      3.75,
+      2.078,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_3",
+     "centre": [
+      0.0,
+      0.7523,
+      -1.875
+     ],
+     "size": [
+      3.75,
+      2.3045,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_4",
+     "centre": [
+      0.0,
+      0.389,
+      1.875
+     ],
+     "size": [
+      3.75,
+      1.822,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_5",
+     "centre": [
+      0.0,
+      0.3345,
+      5.625
+     ],
+     "size": [
+      3.75,
+      1.713,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_6",
+     "centre": [
+      0.0,
+      0.3345,
+      9.375
+     ],
+     "size": [
+      3.75,
+      1.713,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Fence_0_7",
+     "centre": [
+      0.0,
+      0.328,
+      13.125
+     ],
+     "size": [
+      3.75,
+      1.7,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      -90.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Hay_Fence_W_Wattle",
+     "part": "Wattle",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_0",
+   "position": [
+    -34.6,
+    0.617,
+    -89.4
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.375,
+      0.0
+     ],
+     "size": [
+      1.0,
+      0.95,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.375,
+      0.0
+     ],
+     "size": [
+      1.35,
+      1.8,
+      1.35
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_0_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_1",
+   "position": [
+    -26.0,
+    0.617,
+    -88.6
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4175,
+      0.0
+     ],
+     "size": [
+      1.1,
+      1.035,
+      1.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4175,
+      0.0
+     ],
+     "size": [
+      1.45,
+      1.8,
+      1.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_1_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_2",
+   "position": [
+    -30.6,
+    0.617,
+    -92.6
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.3538,
+      0.0
+     ],
+     "size": [
+      0.95,
+      0.9075,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.3538,
+      0.0
+     ],
+     "size": [
+      1.3,
+      1.8,
+      1.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_2_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_3",
+   "position": [
+    -35.4,
+    0.617,
+    -95.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4387,
+      0.0
+     ],
+     "size": [
+      1.15,
+      1.0775,
+      1.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4387,
+      0.0
+     ],
+     "size": [
+      1.5,
+      1.8,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_3_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_4",
+   "position": [
+    -23.6,
+    0.617,
+    -93.4
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.3325,
+      0.0
+     ],
+     "size": [
+      0.9,
+      0.865,
+      0.9
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.3325,
+      0.0
+     ],
+     "size": [
+      1.25,
+      1.8,
+      1.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_4_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_5",
+   "position": [
+    -31.6,
+    0.617,
+    -98.4
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4175,
+      0.0
+     ],
+     "size": [
+      1.1,
+      1.035,
+      1.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4175,
+      0.0
+     ],
+     "size": [
+      1.45,
+      1.8,
+      1.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_5_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Haycock_5_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_6",
+   "position": [
+    -24.0,
+    0.617,
+    -99.6
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.375,
+      0.0
+     ],
+     "size": [
+      1.0,
+      0.95,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.375,
+      0.0
+     ],
+     "size": [
+      1.35,
+      1.8,
+      1.35
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_6_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_7",
+   "position": [
+    -35.0,
+    0.6204,
+    -101.6
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.3538,
+      0.0
+     ],
+     "size": [
+      0.95,
+      0.9075,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.3538,
+      0.0
+     ],
+     "size": [
+      1.3,
+      1.8,
+      1.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_7_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_8",
+   "position": [
+    -29.4,
+    0.617,
+    -103.8
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4175,
+      0.0
+     ],
+     "size": [
+      1.1,
+      1.035,
+      1.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4175,
+      0.0
+     ],
+     "size": [
+      1.45,
+      1.8,
+      1.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_8_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_9",
+   "position": [
+    -33.6,
+    0.9282,
+    -107.6
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.375,
+      0.0
+     ],
+     "size": [
+      1.0,
+      0.95,
+      1.0
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.375,
+      0.0
+     ],
+     "size": [
+      1.35,
+      1.8,
+      1.35
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_9_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Haycock_9_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_10",
+   "position": [
+    -26.2,
+    0.617,
+    -108.6
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4387,
+      0.0
+     ],
+     "size": [
+      1.15,
+      1.0775,
+      1.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.4387,
+      0.0
+     ],
+     "size": [
+      1.5,
+      1.8,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_10_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Haycock_11",
+   "position": [
+    -30.2,
+    1.0782,
+    -112.4
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.3538,
+      0.0
+     ],
+     "size": [
+      0.95,
+      0.9075,
+      0.95
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Haycock",
+     "centre": [
+      0.0,
+      0.3538,
+      0.0
+     ],
+     "size": [
+      1.3,
+      1.8,
+      1.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Haycock_11_Hay",
+     "part": "Hay",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Windrows",
+   "position": [
+    -30.0,
+    0.617,
+    -100.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [],
+   "notWalkable": [],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Windrows_Straw",
+     "part": "Straw",
+     "nav": "ignore"
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "trampled": [
+   43.0,
+   0.0,
+   -126.0,
+   90.0
+  ]
+ },
+ "restricted": [],
+ "doors": [],
+ "containers": []
+}

@@ -35,7 +35,11 @@
     { "id": "short-measure-front", "min": [-20, -25.5], "max": [-9.5, -12.6], "ground": "packed", "edge": 1.5 },
     { "id": "underkeep-portal", "min": [-8.5, -46], "max": [-1, -34], "ground": "grass", "edge": 1.5, "clutter": false },
     { "id": "keep-foot", "min": [-6.3, -34.5], "max": [-3, -26.5], "ground": "grass", "edge": 1, "clutter": false },
-    { "id": "timber-yard", "min": [-56, -24], "max": [-31.5, 1.6], "ground": "packed", "edge": 1.5, "clutter": false }
+    { "id": "timber-yard", "min": [-56, -24], "max": [-31.5, 1.6], "ground": "packed", "edge": 1.5, "clutter": false },
+    {"id": "farm-yard", "min": [-19.5, -110], "max": [18.2, -88.4], "ground": "packed", "edge": 2, "clutter": false},
+    {"id": "farm-paddock", "min": [-11.2, -118.2], "max": [7.2, -110], "ground": "trodden", "edge": 1.5, "clutter": false},
+    {"id": "farm-house", "min": [-25.3, -71.5], "max": [-10.5, -53.5], "ground": "grass", "edge": 2.5, "clutter": false},
+    {"id": "farm-garden-way", "min": [-32.5, -75.6], "max": [-25.3, -72.8], "ground": "grass", "edge": 0.8, "clutter": false}
   ],
   "lines": [
     { "id": "yard-spine", "ground": "trodden", "width": 2.2, "points": [[-9.5, 25], [-4, 27.7], [1.5, 30.4], [5.5, 32.8], [6.8, 35.5], [7.2, 37.6]] },
@@ -131,7 +135,17 @@
     { "id": "timber-shop-door", "ground": "trodden", "width": 1.5, "points": [[-40, -7], [-38.4, -5.8], [-37.8, -4.6]] },
     { "id": "timber-road", "ground": "trodden", "width": 1.5, "points": [[-46, 4.6], [-45.6, 1.6], [-45.2, -4.4], [-45.5, -7.9], [-45.6, -9.4]] },
     { "id": "timber-passage", "ground": "trodden", "width": 1.5, "points": [[-45, -9.6], [-47.1, -10.2], [-47.8, -12], [-47.5, -16.4]] },
-    { "id": "timber-dead-house", "ground": "trodden", "width": 1.2, "points": [[-47, -17.1], [-47.5, -18], [-47.5, -19.3]] }
+    { "id": "timber-dead-house", "ground": "trodden", "width": 1.2, "points": [[-47, -17.1], [-47.5, -18], [-47.5, -19.3]] },
+    {"id": "farm-track", "ground": "trodden", "width": 2.6, "points": [[-15, -52.5], [-15.5, -62], [-13, -70], [-12, -78], [-10.6, -87.6], [-8.6, -91.2], [-4, -92.6], [1, -90.5]]},
+    {"id": "farm-house-door", "ground": "trodden", "width": 1.4, "points": [[-17.6, -60], [-15.4, -61]]},
+    {"id": "farm-garden-path", "ground": "trodden", "width": 1.2, "points": [[-30.6, -73.2], [-24, -74.2], [-17, -72], [-13.4, -69]]},
+    {"id": "farm-doors-well", "ground": "trodden", "width": 1.8, "points": [[1, -89.4], [1.6, -94], [0.8, -99], [-2, -100.6]]},
+    {"id": "farm-well-mill", "ground": "trodden", "width": 1.4, "points": [[-2.6, -95.4], [-7, -96.4], [-12.6, -95.6]]},
+    {"id": "farm-doors-floor", "ground": "trodden", "width": 2.0, "points": [[1.5, -90.6], [5.5, -91.6], [8.8, -92.6]]},
+    {"id": "farm-cart-way", "ground": "trodden", "width": 2.4, "points": [[1.4, -91.5], [6, -97.4], [12, -99.4], [18.6, -100]]},
+    {"id": "farm-hay-way", "ground": "trodden", "width": 1.6, "points": [[5, -98], [6.6, -101.4], [8.8, -103.4]]},
+    {"id": "farm-byre-front", "ground": "trodden", "width": 1.8, "points": [[4.6, -100.6], [-2, -100.4], [-9.4, -100.8], [-12.4, -103.6]]},
+    {"id": "farm-mill-ring", "ground": "wet", "width": 1.3, "points": [[-13.2, -95], [-14, -97], [-16, -97.8], [-18, -97], [-18.8, -95], [-18, -93], [-16, -92.2], [-14, -93], [-13.2, -95]]}
   ],
   "spots": [
     { "at": [5.55, 38.95], "radius": 2.2, "ground": "trodden" },
@@ -231,7 +245,11 @@
     {"at": [14.2, 10.2], "radius": 1.3, "ground": "mud"},
     {"at": [-20.6, 10.4], "radius": 0.8, "ground": "wet"},
     {"at": [35.0, 24.7], "radius": 1.3, "ground": "trodden"},
-    {"at": [36.6, 24.7], "radius": 1.0, "ground": "trodden"}
+    {"at": [36.6, 24.7], "radius": 1.0, "ground": "trodden"},
+    {"at": [-17.3, -62], "radius": 1.5, "ground": "trodden"},
+    {"at": [1.0, -96.4], "radius": 1.1, "ground": "wet"},
+    {"at": [-13, -106], "radius": 2.6, "ground": "trodden"},
+    {"at": [1, -89.4], "radius": 1.7, "ground": "stony"}
   ],
   "_floors": "Floors seen from inside: no grass on them nor in the cells round them, from where it came up through the boards. 'object': start of the scene objects' names; 'half': half the inside, metres, in the object's own x and z.",
   "floors": [
@@ -398,7 +416,9 @@
       { "line": "timber-porch", "kind": "prints", "width": 1.0, "tile": 2 },
       { "line": "timber-stage", "kind": "prints", "width": 1.0, "tile": 2 },
       { "id": "timber-skid-ruts", "points": [[-53.4, 4.9], [-50.6, 5.0], [-46.8, 5.4]], "kind": "ruts", "width": 1.9, "tile": 4 },
-      { "id": "timber-handcart", "points": [[-45.4, -9.8], [-47.2, -10.6], [-47.9, -12.6], [-47.8, -16.6]], "kind": "ruts", "width": 1.2, "tile": 4 }
+      { "id": "timber-handcart", "points": [[-45.4, -9.8], [-47.2, -10.6], [-47.9, -12.6], [-47.8, -16.6]], "kind": "ruts", "width": 1.2, "tile": 4 },
+      {"id": "farm-track-ruts", "points": [[-12, -78], [-10, -88]], "kind": "ruts", "width": 1.9, "tile": 4},
+      {"id": "farm-cart-ruts", "points": [[3, -94], [6, -97.4], [12, -99.4], [17.2, -99.9]], "kind": "ruts", "width": 1.9, "tile": 4}
     ],
     "spots": { "ground": "wet", "kind": "puddle", "scale": 1.0 },
     "anchors": { "recipes": ["fire", "basket", "mark"], "kind": "ash", "scale": 1.0 }

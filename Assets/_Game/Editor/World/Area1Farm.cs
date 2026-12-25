@@ -208,6 +208,28 @@ namespace Game.Editor.World
             notWalkable.area = NOT_WALKABLE_AREA;
         }
 
+        /// <summary>
+        /// The animals alone, for the generated yard (<see cref="FarmBuilder"/>): an ox in each of the byre's stalls, the
+        /// mill's ox, the cows and their calves in the paddock. Boxes until the animals are designed.
+        /// </summary>
+        internal static void BuildHerd(Vector2 byre, Vector2 paddock, Terrain terrain, Material hide, Transform root)
+        {
+            Transform herd = new GameObject(FarmBuilder.HERD).transform;
+            herd.SetParent(root, false);
+            void Beast(string name, Vector2 at, Vector3 size)
+            {
+                Transform beast = Area1RemoteSites.Local(name, herd, hide, Vector3.zero, size);
+                beast.position = new Vector3(at.x, Area1BlockoutBuilder.Ground(terrain, at) + size.y * 0.5f + 0.1f, at.y);
+            }
+            var ox = new Vector3(0.9f, 1.2f, 2.2f);
+            for (int i = 0; i < BYRE_STALLS; i++) Beast($"Ox_{i}", byre + new Vector2(-5.06f + i * 3.375f, -0.7f), ox);
+            Beast("Ox_Mill", paddock + new Vector2(-1.4f, 1.2f), ox);   // unyoked: nobody grinds at harvest
+            Beast("Cow_0", paddock + new Vector2(-4f, -1f), new Vector3(2f, 1.1f, 0.8f));
+            Beast("Cow_1", paddock + new Vector2(3.6f, 0.6f), new Vector3(0.8f, 1.1f, 2f));
+            Beast("Calf_0", paddock + new Vector2(-2.2f, -1.8f), new Vector3(1.2f, 0.7f, 0.5f));
+            Beast("Calf_1", paddock + new Vector2(5.2f, 1.2f), new Vector3(0.5f, 0.7f, 1.2f));
+        }
+
         /// <summary>Three stacks and an open hay shed: fodder for both herds.</summary>
         internal static void BuildHayYard(Vector2 at, Terrain terrain, Material timber, Material crop, Transform root)
         {

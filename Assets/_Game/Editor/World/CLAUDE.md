@@ -37,6 +37,7 @@
 | `Capture Garrison Ground`, `Build Garrison Prefab`, `Place Area 1 Garrison`, `Reset Garrison Restricted Areas` | `GarrisonBuilder` | `Prefabs/World/Garrison/Garrison.prefab` from the garrison model and its parts file; Sites seats it as the `Garrison` root in movable pieces; the place command settles the six beds, two chests, the table's things, two unused spots and three restricted areas (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Short Measure Ground`, `Build Short Measure Prefab`, `Place Area 1 Short Measure`, `Reset Short Measure Restricted Areas` | `ShortMeasureBuilder` | `Prefabs/World/ShortMeasure/ShortMeasure.prefab` from the tavern model and its parts file; Sites seats it as the `ShortMeasure` root in movable pieces; the place command cuts the cellar's terrain hole and settles four doors, Harl's night spot, the food rack and two restricted areas (pipeline: that folder's `CLAUDE.md`); capture the terrain sculpt, rebake, then paint, scatter and decals |
 | `Capture Timber Yard Ground`, `Build Timber Yard Prefab`, `Place Timber Yard`, `Reset Timber Yard Restricted Areas` | `TimberYardBuilder` | `Prefabs/World/TimberYard/TimberYard.prefab` from the timber yard model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats it as `TimberYard/Yard` in movable pieces. The place command settles the two sawyers, their spots, their noon seat and the two restricted areas; rebake, then the ground |
+| `Capture Farm Ground`, `Build Farm Prefabs`, `Place Farm`, `Reset Farm Restricted Areas` | `FarmBuilder` | `Prefabs/World/Farm/` `TitheBarn`, `FarmYard`, `ManagersHouse`, `FarmFields` from the farm's four models and parts files (pipeline: that folder's `CLAUDE.md`); Sites seats them as `Farm/Barn`, `Yard`, `House`, `Fields` in movable pieces. The place command settles the barn's hatch, the barn's restricted area, the house's furniture and a missing herd; rebake, then the ground |
 | `Build Stoneworks Prefab` | `StoneworksBuilder` | `Prefabs/World/Stoneworks/Stoneworks.prefab` from the Stoneworks model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `WorkshopYard` root in movable pieces and keeps the graybox `Oxen` and `RubbleTip` under it; rebake afterwards, then paint, scatter and decals |
 | `Capture Camp Gates Ground`, `Build Camp Gate Prefabs` | `CampGatesBuilder` | The ground capture the six gates' model is fitted to, then `Prefabs/World/CampGates/<Gate>.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Camp Edge seats `ArrivalGate`, Sites seats `CompoundGate`, `RampGate` (+ `FieldsGate`), `QuarryGate`, `WoodGate`; rebake, then paint, scatter and decals |
 | `Build Dock Gate Prefab` | `DockGateBuilder` | `Prefabs/World/DockGate/DockGate.prefab` from the dock gate model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites places the prefab as the `DockGate` root |
@@ -271,7 +272,8 @@ corridors, the cave's rooms in world metres). `Area1WildsRules` reads both (pure
   earth: never dig that side wider. Check a change with rays: no terrain or gap from inside, no back face from outside.
   Its loot, trigger and body container are hand-owned (`Camp/TradeGoods/Lying/WolfDen_*`, `Quests/WolvesAtTheFarm`).
   The den stands on the floor the `wood` block cuts: Sites warns when the terrain there is over 0.5 m off. The farm's
-  broken fence length is the one nearest the trail's first point (`Area1Farm.Trample`); Sites warns unless exactly one breaks.
+  pushed-over hurdle is a part of the fields' model at the trail's first point (`build_farm_fields.py`): Sites warns when the two part
+  (`FarmBuilder.TrampledAt`). In the graybox it is the nearest fence length (`Area1Farm.Trample`).
   Tests: `Tests/EditMode/WolfMeadowTests`.
 - **Cave pieces** (`spec-area-1-spider-cave`; look and as built: `Art/Environment/Cave/CAVE_CONCEPTS.md`). The same
   script also writes the parts file `Art/Environment/Cave/Cave.json` (named by `shell.parts` in `wilds.json`, read by
@@ -482,7 +484,7 @@ block of `camp-ground.json` (its `_about` explains each field). Pure rules in `C
   the half-width × tan(half the turn) (at most 0.5 m); V runs on from piece to piece. Squares (puddles, ash) get a
   seeded turn, size (±10%) and mirror. Ids: `ruts camp-cart-way 00`, `puddle 10.40_41.30`, `ash home-fire`. An anchor
   missing from the scene warns and is skipped; a decal wholly over a hole or off the terrain is skipped. At most
-  `MAX_DECALS` (325, raised for one site after another, last the timber yard) in all, **314 used**.
+  `MAX_DECALS` (325, raised for one site after another, last the timber yard) in all, **324 used**: the next site needs a higher cap (the user's word) or shorter routes.
 - **Data only, no hand-edit capture.** Every run builds a new root, then destroys the old one: hand changes under it
   are lost. The meshes are stored in the scene (no asset): **save the scene after a run.** The root has a
   `NavMeshModifier` that ignores it from bakes, and the painter ignores it (`IgnoredRoots`), so decals never block
@@ -555,9 +557,10 @@ rooms): its shadows draw every building over it. Five of them cost the gang hous
 
 ### Interiors
 
-`SiteInteriors` furnishes 14 sites (tavern, timber yard, garrison, forge store, worker huts, warehouse, gang house, gang corner, guard post,
-keep, east court, Warren, Stoneworks, Wretches' Shelves) from the `goods` and `containers` of their parts files, in the first four's place
-commands and in `Tools/World/Furnish Area 1 Interiors`. A new site is a new `Site` entry there. The huts' goods come from
+`SiteInteriors` furnishes 15 sites (tavern, timber yard, garrison, forge store, worker huts, warehouse, gang house, gang corner, guard post,
+keep, east court, Warren, Stoneworks, Wretches' Shelves, the farm's house) from the `goods` and `containers` of their parts files, in the first four's place
+commands and in `Tools/World/Furnish Area 1 Interiors`. A new site is a new `Site` entry there, with its `Parts` path from a **`const`** of its builder:
+a static field would start the builder's class, whose `Slots` need `SiteInteriors`' own lists, still null (whichever class loads first decides). The huts' goods come from
 `Art/Environment/Camp/models/worker hut/Source~/dress_huts.py` → `WorkerHutInteriors.json`, no model of their own.
 
 - **Hand-owned, not in the prefab nor under its Sites root:** `Camp/<Site>/Interior/<Piece>/<kit>_<n>` and `Camp/<Site>/Chests/<name>`.
@@ -642,6 +645,9 @@ Each build tool replaces only the roots it owns; anything else in the scene is h
 - `TimberYard/Yard` is an **instance of the generated timber yard prefab** in movable pieces in the same root, seated only while
   the layout's `timber-yard` is where the model was built (`TimberYardBuilder.CanSeat`); otherwise Sites logs an error and
   builds the graybox yard, shed, shop and clamp.
+- `Farm/Barn`, `Farm/Yard`, `Farm/House` and `Farm/Fields` are **instances of the four generated farm prefabs** in movable pieces, each seated only
+  while its plots are where its model was built (`FarmBuilder.CanSeat`); otherwise Sites logs an error and builds that one's
+  graybox. `Farm/Herd` (animal boxes) is built by `Area1Farm.BuildHerd` beside them.
 - `Garrison` is a Sites root, an **instance of the generated garrison prefab** in movable pieces, seated only while the
   layout's `garrison-barracks` is where the model was built (`GarrisonBuilder.CanSeat`); otherwise
   Sites logs an error and builds the graybox (`Area1Garrison`).
