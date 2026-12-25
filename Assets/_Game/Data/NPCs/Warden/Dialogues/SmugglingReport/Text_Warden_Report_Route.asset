@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Report_Route
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: A tunnel, and nobody to stand in front of me for it. Brann's goods are the Company's as of this evening. The men who held the door I'll find without you, in time. Twenty coin.
+  text: A tunnel, and you can't tell me who runs it. I will seize Brann's goods this evening, and find the men who helped him myself. Twenty coin.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 5a078f195331fc040902b1d24d9823ed

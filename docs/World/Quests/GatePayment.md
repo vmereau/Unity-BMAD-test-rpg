@@ -118,7 +118,7 @@ npcs:
         invalidate: [DialogueFact_StashOwner_Gate_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
         dialogue_topic: Gate   # "Got more work?"
         dialogue:
-          - NPC: "Paper's one thing. Coin's another. A man who carries paper for me might still carry my coin to the wrong pocket."
+          - NPC: "I might. You brought me the paper, but that doesn't mean I trust you with my coin. So let's find out."
           - NPC (choice prompt): "Edwy Marl keeps the wilderness gate at night. He watches the road while my boats watch the lake, and I pay him five a boat. Two boats this week. Here's ten. Take it to him at the gate after dark, not in the yard where the sergeant can see. Will you?"
           - Player: "I'll take it."  → Text_StashOwner_Gate_Yes  [sets: DialogueFact_StashOwner_Gate_Accepted]  (+10 gold, PlayerRewardSO on the fact)
           - Player: "Not this one."  → END
@@ -130,7 +130,7 @@ npcs:
         dialogue_topic: GateReport   # "Edwy has his coin."
         # Start node sets DialogueFact_StashOwner_Gate_Clean.
         dialogue:
-          - NPC: "Edwy came by the fire with his thanks, and his thanks came to ten. Good. Money that goes through your hands arrives. That's rarer than it should be, newcomer."
+          - NPC: "Edwy came by the fire. He got all ten, and he thanked me for it. Good. I can't say that of every man I've sent with my coin, newcomer."
 
       - asset: Mem_StashOwner_GateReport_Short
         unlock:     [DialogueFact_GateGuard_Gate_Skimmed]
@@ -138,7 +138,7 @@ npcs:
         dialogue_topic: GateReport   # "Edwy has his coin."
         # Start node sets DialogueFact_StashOwner_Gate_Short.
         dialogue:
-          - NPC: "Edwy came by the fire asking where the other five went. I told him the road takes a toll. Keep the five, newcomer. You've earned exactly that much from me, and not a coin more."
+          - NPC: "Edwy came by the fire asking where the other five went. You took them, and we both know it. Keep the five, newcomer, but that's all you'll ever get from me."
 
   - npc: GateGuard (Edwy Marl)
     exists: true

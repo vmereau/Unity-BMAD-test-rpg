@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Audience
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Pell has a name for his thief, and the clerk has his count. Your name came up in both, which is more than I can say for the rest of that cart. The Company has use for a runner: one who carries what I send, where I send it, and keeps his mouth shut.'
+  text: 'Pell has a name for his thief, and the warehouse clerk has his count. Both of them told me it was your work. The Company has use for a runner: one who carries what I send, where I send it, and keeps his mouth shut.'
   nextNode: {fileID: 11400000, guid: 8c784b1e4dcc43f4fb6c4e01def1bcf4, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: f12da6411974e724a967e47b0ede93c4

@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Ledger
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Next is a question I don''t ask twice, newcomer. My men''s names are in my ledger, in ink. Everyone else is chalk, and chalk I wipe off when I''m done with it. You carried my paper, my coin and my crates, and you didn''t skim. I''d write you in ink.'
+  text: I'll ask you this once, newcomer. I keep a ledger. My own men are in it in ink. Everybody else is in chalk, so I can wipe them off. You carried my paper, my coin and my crates, and you stole nothing. I want to write your name in ink.
   nextNode: {fileID: 11400000, guid: d6142985867f4399a19cfa5ee32f7662, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: fea8205543df4e1a96f777caf777d536

@@ -166,11 +166,11 @@ npcs:
         invalidate: [DialogueFact_StashOwner_Run_Accepted, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_StashOwner_Smuggling_Refused]
         dialogue_topic: Run   # "Got proper work?"
         dialogue:
-          - NPC: "Ten went out and ten arrived. Proper work, then. Under this house there's a basement, and under the basement there's a tunnel, and at the far end of the tunnel there's the Company's own cellar. You didn't hear that from me, and nobody will ever hear it from you."
-          - NPC (choice prompt): "There's a crate by the basement stairs with a run in it. Tonight, between nine and the second hour, you carry it through and stow it in the crate in the side room at the far end. The barge takes it at dawn with the Company's own, signed and counted. Will you carry it?"
+          - NPC: "Edwy got his ten, so yes, proper work. There's a basement under this house, and a tunnel that runs from it to the Company's own cellar, under the warehouse. You didn't hear that from me, and nobody will ever hear it from you."
+          - NPC (choice prompt): "There's a crate by the basement stairs. Tonight, between nine and two, you carry what's in it through the tunnel and put it in the crate in the side room at the far end. The barge takes it at dawn with the Company's own cargo. Will you carry it?"
           - Player: "I'll carry it."  → Text_StashOwner_Run_Yes  [sets: DialogueFact_StashOwner_Run_Accepted, extraFacts: DialogueFact_GangDoorman_Smuggling_Named (the player knows Ketch now)]  (+ Key_GangBasement, Key_GangTunnel: PlayerRewardSO _itemRewards)
           - Player: "Not this one."  → END
-          - NPC (Yes): "Two keys: the door behind the nets, and the tunnel at both ends. Ketch knows you're coming. Before two, mind. At two the counting starts, and whatever isn't in that crate by then isn't on the barge."
+          - NPC (Yes): "Here are two keys, one for the door behind the nets, and one for the tunnel, both ends. Ketch knows you're coming. Be done before two. That's when they count the cargo, and after that it's too late for the barge."
 
       - asset: Mem_StashOwner_RunReport
         unlock:     [DialogueFact_StashOwner_Run_Accepted, WorldFact_GangRun_GoodsStowed]

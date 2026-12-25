@@ -184,7 +184,7 @@ npcs:
           - Player: "Deal."                           → D  [takes Item_GrainSweepings; sets: DialogueFact_Cook_Sweepings_Sold, DialogueFact_Sweepings_Settled; gives 8 gold]
           - Player: "No. It's for somebody else."     → E
           # D: NPC: "Here you are. Now, will you be staying for the soup? No? Can't say I blame you." END
-          # E: NPC: "Then take it to them, friend. I wouldn't want to come between a man and his feathers." END
+          # E: NPC: "Then take it to them, friend. They'll want to pick the stones out first, won't they?" END
 
   - npc: TentMate (Old Hobb)
     exists: true

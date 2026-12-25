@@ -251,7 +251,7 @@ npcs:
         dialogue_topic: Smuggling   # "Pell said you wanted to see me."
         # Start node sets DialogueFact_Warden_Smuggling_Assigned.
         dialogue:
-          - NPC: "Pell brought me a slip of chalk with a guard's initials on it. Three sacks a week. A guard doesn't risk the fort for three sacks unless someone is buying them, and a buyer doesn't stop at three sacks."
+          - NPC: "Pell brought me a slip of chalk with a guard's initials on it. Three sacks a week. No guard takes that risk unless he has a buyer, and a man who buys grain will buy other goods too."
           - → Text_Warden_Smuggling_Shared
 
       - asset: Mem_Warden_Smuggling_Pim
@@ -260,26 +260,26 @@ npcs:
         dialogue_topic: Smuggling   # "Pell said you wanted to see me."
         # Start node sets DialogueFact_Warden_Smuggling_Assigned.
         dialogue:
-          - NPC: "Pell gave me a field hand. A field hand steals a sack to eat. He doesn't sell it, and the gang sells a great deal more than sacks."
+          - NPC: "Pell gave me a field hand. A field hand steals a sack because he is hungry, and he eats it. The gang sells far more than he could ever have taken, so somebody else is supplying it."
           - → Text_Warden_Smuggling_Shared
 
         # Shared chain (both start nodes continue here):
-          - NPC (Shared): "My cargo leaves this camp counted twice, by men I pay. And yet the gang never runs short of anything it sells. Either my count is wrong, or my counters are."
-          - NPC (Shared_2): "I have no men to spare, and the men I have wear the uniform I'm asking about. You're new. Nobody has bought you yet. Find out how it's done, when your shifts allow. Make friends with the gang if that's what it takes. I won't ask how, only what."
+          - NPC (Shared): "My cargo is counted twice before it leaves this camp, by men I pay. And still the gang never runs short of goods to sell. Either my men can't count, or they are lying to me."
+          - NPC (Shared_2): "I have no men to spare, and I can't send a guard to ask questions about the guards. You're new. Nobody has bribed you yet. Find out how the goods get out. Make friends with the gang if that's what it takes. I won't ask what you did, only what you learned."
 
       - asset: Mem_Warden_SmugglingReport
         unlock:     [DialogueFact_Warden_Smuggling_Assigned]
         invalidate: [DialogueFact_Warden_Smuggling_ReportedAll, DialogueFact_Warden_Smuggling_Reported, DialogueFact_Warden_Smuggling_CoverStory]
         dialogue_topic: SmugglingReport   # "About the cargo."
         dialogue:
-          - NPC: "Well? I don't pay for news that there isn't any."
+          - NPC: "Well? Have you found something, or have you come to tell me you haven't?"
           - Player: "There's a tunnel from your cellar to the gang house. Your dock man, your gate man and the gang's doorman keep it."  → Text_Warden_Report_All  [sets: DialogueFact_Warden_Smuggling_ReportedAll]  [requires: Mem_Warden_GateAllNamed]
           - Player: "There's a tunnel from your warehouse cellar to the gang house."  → Text_Warden_Report_Route  [sets: DialogueFact_Warden_Smuggling_Reported]  [requires: Mem_Warden_GateRoute]
           - Player: "It's Brann. He takes field grain to feed his friends. That's all there is."  → Text_Warden_Report_Cover  [sets: DialogueFact_Warden_Smuggling_CoverStory]  [requires: Mem_Warden_GateJoined]
           - Player: "Not yet."  → END
-          - NPC (All): "A hole in my own cellar, and two of my own men holding the lamp. They'll lose a month's pay and stand the worst posts I have, and from tonight they'll know someone is watching. Brann's goods are the Company's as of this evening, and so is his purse. Forty coin. Earned, for once."
-          - NPC (Route): "A tunnel, and nobody to stand in front of me for it. Brann's goods are the Company's as of this evening. The men who held the door I'll find without you, in time. Twenty coin."
-          - NPC (Cover): "Field grain, for friends. That's the story. Brann will pay for the grain and stand a morning on the stage, and he'll know as well as I do that it isn't the whole of it. It's what I can hang on him. Go."
+          - NPC (All): "A tunnel out of my own cellar, and two of my own men helping them. They lose a month's pay, and they get the worst posts I have. This evening I seize Brann's goods, and his purse with them. Forty coin. For once, somebody earned it."
+          - NPC (Route): "A tunnel, and you can't tell me who runs it. I will seize Brann's goods this evening, and find the men who helped him myself. Twenty coin."
+          - NPC (Cover): "Field grain, for his friends. I don't believe that is all of it, and he will know I don't. But it is enough to punish him for. Brann pays for the grain and stands a morning on the stage. Now go."
 
       - asset: Mem_Warden_GateRoute          # gate memory, no start dialogue
         unlock:     [WorldFact_Smuggling_CellarEndFound, WorldFact_Smuggling_GangEndFound]
@@ -305,11 +305,11 @@ npcs:
         # the side question moves to his run report (Mem_StashOwner_RunReport_Voss) or RunSide topic.
         dialogue_topic: Tunnel   # "I've been through your tunnel."
         dialogue:
-          - NPC: "Have you, now. Then you know a thing men have gone into the lake for knowing. The tunnel's mine, newcomer, and so are the boats and the men at both ends of it. So you'll tell me, slowly: are you with me, or with the Warden?"
+          - NPC: "Have you, now. I've had men thrown in the lake for knowing about it. The tunnel's mine, newcomer, and so are the boats and the men at both ends of it. So tell me, slowly: are you with me, or with the Warden?"
           - Player: "I'm with you."  → Text_StashOwner_Tunnel_Joined  [sets: DialogueFact_StashOwner_Smuggling_Joined]
           - Player: "I'm with the Warden."  → Text_StashOwner_Tunnel_Refused  [sets: DialogueFact_StashOwner_Smuggling_Refused]
-          - NPC (Joined): "Good. Then you'll go up to Voss and tell him what he can afford to hear: Brann takes a bit of field grain to feed his friends, and nothing else. He'll fine me and stand me on the stage for a morning, and everyone goes back to work. Voss gets his thief, I keep my tunnel, and you get a friend who pays. Do it soon."
-          - NPC (Refused): "Then go and tell him. He'll take my goods, dock two guards a month's pay and call it justice, because it's all he can afford. And I'll still be here after, newcomer. Remember that."
+          - NPC (Joined): "Good. Then go up to Voss and tell him this: Brann takes a bit of field grain to feed his friends, and nothing else. He'll fine me and stand me on the stage for a morning, and then everyone goes back to work. Voss gets his thief, I keep my tunnel, and you get a friend who pays. Do it soon."
+          - NPC (Refused): "Then go and tell him. He'll take my goods and dock two guards a month's pay, and that's all he'll do. I'll still be here afterwards, newcomer. Remember that."
 
       - asset: Mem_StashOwner_SmugglingAfter_Joined
         unlock:     [DialogueFact_Warden_Smuggling_CoverStory]

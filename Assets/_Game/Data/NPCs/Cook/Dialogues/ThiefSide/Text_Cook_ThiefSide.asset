@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_ThiefSide
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Free time, he says. You'd be the one who went through Brann's chest, wouldn't you? Don't look at the door, friend, I'm not about to tell him. A camp this size keeps very few secrets, and I make a point of knowing the ones it does.
+  text: Free time, he says. You'd be the one who went through Brann's chest, wouldn't you? Don't look at the door, friend, I'm not about to tell him. I just like to know what goes on in this camp.
   nextNode: {fileID: 11400000, guid: 24ee02032a690b04fb2c15e17b927fdb, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 5654195cfdc2cb1439b14da92ccf27e7

@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Gate
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Paper's one thing. Coin's another. A man who carries paper for me might still carry my coin to the wrong pocket.
+  text: I might. You brought me the paper, but that doesn't mean I trust you with my coin. So let's find out.
   nextNode: {fileID: 11400000, guid: 9b69a4f292f14e340b0e9be81228d7bf, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: a7709a60da976b64f96454a5a647ff49

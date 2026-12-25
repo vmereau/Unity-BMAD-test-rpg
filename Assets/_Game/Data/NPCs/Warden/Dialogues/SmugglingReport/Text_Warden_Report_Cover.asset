@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Report_Cover
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Field grain, for friends. That's the story. Brann will pay for the grain and stand a morning on the stage, and he'll know as well as I do that it isn't the whole of it. It's what I can hang on him. Go.
+  text: Field grain, for his friends. I don't believe that is all of it, and he will know I don't. But it is enough to punish him for. Brann pays for the grain and stands a morning on the stage. Now go.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: bf07e50bc7a9df14a84786baa4cbcd1b

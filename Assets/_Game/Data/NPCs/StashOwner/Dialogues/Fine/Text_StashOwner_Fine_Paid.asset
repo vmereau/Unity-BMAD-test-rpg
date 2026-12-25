@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Fine_Paid
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Paid. The line''s struck. Not forgotten, struck. There''s a difference, and you''d do well to remember it.'
+  text: Paid. Then we're done with it. I won't forget it, though, and neither should you.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 746e1cc12de946239de2728cbeb4306f

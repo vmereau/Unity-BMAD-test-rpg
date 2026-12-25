@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Run
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Ten went out and ten arrived. Proper work, then. Under this house there's a basement, and under the basement there's a tunnel, and at the far end of the tunnel there's the Company's own cellar. You didn't hear that from me, and nobody will ever hear it from you.
+  text: Edwy got his ten, so yes, proper work. There's a basement under this house, and a tunnel that runs from it to the Company's own cellar, under the warehouse. You didn't hear that from me, and nobody will ever hear it from you.
   nextNode: {fileID: 11400000, guid: a356d064b94994245b69487e3903d56d, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 2c23e60fdcb3be44bb15b4509062da9a

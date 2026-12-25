@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Fine_Paid
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'The column is closed. Your debt is not. Give me cause to open the column again, and you will pay again.'
+  text: That settles it. You still owe your debt. Do this again, and you will pay again.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: aa6ce3be49e6ef04e8844fd11eb4e29d

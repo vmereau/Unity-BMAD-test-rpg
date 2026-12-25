@@ -93,7 +93,7 @@ He is **not a quest giver** — he points toward quests (the stash) and toward a
 | dlg-npc002-camp-people | After offering help in the opener | Impressions of key NPCs — warden, stash owner, guards |
 | dlg-npc002-stash-hint | After offering help in the opener | He's hungry and not picky about food; either answer starts quest-001 (Food for Tam). Only if the player says they have no money (a claim, not a gold check) does he point at Brann's chest: "if he catches you, please don't mention my name" |
 | dlg-npc002-feed | quest-001 started | Player hands him food through the Give window: bread or an apple (base ending) or a cooked meal ("something even better than you hoped for": better ending, he won't forget it). Completes quest-001 |
-| dlg-npc002-stash-reported | Hint + stash taken | "You were right about Brann's supplies." Worried approval, small XP, doesn't complete the quest. Ends by sending the player to Aldric ("he'll hear about you from me before you get there"): the only road to Aldric's thief side for now |
+| dlg-npc002-stash-reported | Hint + stash taken | "You were right about Brann's chest. I took some of his food." Worried approval, small XP, doesn't complete the quest. Ends by sending the player to Aldric ("he'll hear about you from me before you get there"): the only road to Aldric's thief side for now |
 | dlg-npc002-rebel-mention | Player asks about resistance | "Heard there's people who've had enough." No more than that. |
 
 ---

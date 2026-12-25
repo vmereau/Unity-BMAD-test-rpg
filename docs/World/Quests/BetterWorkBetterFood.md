@@ -422,7 +422,7 @@ npcs:
         dialogue_topic: BookErrandReport
         dialogue:
           - Player: "Twenty-three men in the book."
-          - NPC: "Twenty-three. That's the number I gave the fort, so somebody can count. Ten coins for your trouble. Now forget it."   [sets: DialogueFact_Warden_BookErrand_Reported; gives 10 gold]
+          - NPC: "Twenty-three. That is the number I gave the fort. Ten coins for your trouble. Now forget it."   [sets: DialogueFact_Warden_BookErrand_Reported; gives 10 gold]
       - asset: Mem_Warden_FortQuestions
         unlock:     [DialogueFact_TentMate_Fort_Accepted]
         invalidate: [DialogueFact_Warden_Hobb_Named, QuestFact_BetterWorkBetterFood_Completed, KilledFact_TentMate]

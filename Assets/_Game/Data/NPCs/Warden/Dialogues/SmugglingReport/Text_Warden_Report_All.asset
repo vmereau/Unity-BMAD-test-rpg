@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Report_All
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: A hole in my own cellar, and two of my own men holding the lamp. They'll lose a month's pay and stand the worst posts I have, and from tonight they'll know someone is watching. Brann's goods are the Company's as of this evening, and so is his purse. Forty coin. Earned, for once.
+  text: A tunnel out of my own cellar, and two of my own men helping them. They lose a month's pay, and they get the worst posts I have. This evening I seize Brann's goods, and his purse with them. Forty coin. For once, somebody earned it.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: a362e497150124f4bbcd5c8fd8b633c3

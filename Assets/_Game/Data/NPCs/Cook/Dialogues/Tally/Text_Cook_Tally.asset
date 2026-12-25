@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_Tally
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Brann, down at the gang house. And Brann pays nobody without chalking it down first, every sack and every coin, on little slips he keeps in his stash chest. He trusts chalk more than men, that one. Another bowl?
+  text: Brann, down at the gang house. He chalks every sack and every coin on little slips, and he keeps them in his stash chest. One of those would be all the proof you need, wouldn't it? Another bowl?
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 0911f976aea09d04db4f2c731670502f

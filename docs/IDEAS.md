@@ -49,6 +49,17 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 
 ## Quests / Narrative
 
+### Who leads the gang: the surgeon, not Brann
+- **Date:** 2026-12-25 · **Status:** à designer
+- **Settled:** the gang's leader is the old barber-surgeon in the house above the fight pit, whom Silas and Cassius call the Kingpin. Brann
+  is his quartermaster: goods, runs, coin and the ledger. The gang is not "Brann's".
+- **To revise (texts that make Brann the leader):** the faction's name and lore page "Brann's Crew" (`Data/Factions/Faction_Gang.asset`,
+  read by `GangJoinDataTests` and `UILayoutCapture`) and the glossary heading (`Glossary_StashOwner`, `Glossary_GangDoorman`); Voss's "Brann's crew or any other gang" (`Text_Warden_Audience_2`); Brann's ledger talk, where the men
+  are "mine" and he alone lets the player in (`StashOwner/Dialogues/Ledger/`, `Quest_CrewLedger`); his "one of my men" for the blood money
+  (`Choice_StashOwner_Fine`); the quests that end with "Brann is dead"; `docs/World/Quests/CrewLedger.md`, npc-003, npc-022.
+- **To explore:** the gang's name; the surgeon's own name, sheet and scene; whether he must approve a new member; what happens to the gang's
+  work when Brann dies but the surgeon lives; who in the camp knows that the surgeon and the Kingpin are the same man.
+
 ### Free worker path
 - **Date:** 2026-12-23 · **Status:** à designer
 - **Idea:** design the workers' / rebel path (`docs/World/Areas/area-001-company-encampment.md` → Worker Path), on top of the

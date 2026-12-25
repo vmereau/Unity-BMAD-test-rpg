@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Audience_Later
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Your loss, for now. The offer stays in my book until I strike it out, and I do not announce what I strike out.
+  text: Your loss. The offer stands until I change my mind, and I will not warn you when I do.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: b283196fd7d342248a9837afc5e2ecc3

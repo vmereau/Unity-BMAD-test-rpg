@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Ledger_Later
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Chalk, then. Chalk wipes off. Don''t wait so long I forget your name.'
+  text: Then it stays in chalk for now. Don't wait too long, or I'll wipe it off.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: e122c466f3664ab4861d0c7650f4742a

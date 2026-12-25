@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_GateReport_Short
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Edwy came by the fire asking where the other five went. I told him the road takes a toll. Keep the five, newcomer. You've earned exactly that much from me, and not a coin more.
+  text: Edwy came by the fire asking where the other five went. You took them, and we both know it. Keep the five, newcomer, but that's all you'll ever get from me.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: f1f2fac67292a2e4b90d63d7170c3d5e

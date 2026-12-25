@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BeatenWorker_CampPeople
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Voss, first. He hurts people in public so the rest of us remember, and once is usually enough to remember it. Harl takes whatever he can carry and calls it protection. And keep away from the nice tents up top. I'd rather not see you up on that stage next.
+  text: Voss, first. He beats people up on the stage so the rest of us stay frightened. Harl takes whatever he can carry and calls it protection. And keep away from the gang, down by the lake. I'd rather not see you up on that stage next.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0
+  _mood: 0
   _id: d30fd6fa0063f964f932939c955a1f72

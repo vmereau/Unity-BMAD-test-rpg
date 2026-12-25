@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_VennSentYou
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Venn says you know when to keep your mouth shut. That's rarer than it should be, newcomer. I'll have work for you. Not today. When I do, you'll hear it from me and nobody else.
+  text: Venn says you know when to keep your mouth shut. Good. I'll have work for you, newcomer, but not today. When I do, you'll hear it from me and nobody else.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: d33a261f65220034991a918c5d5d404f

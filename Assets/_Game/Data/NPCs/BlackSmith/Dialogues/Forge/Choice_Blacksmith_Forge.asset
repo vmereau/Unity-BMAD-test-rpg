@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Blacksmith_Forge
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Now I'd like the orders to go with it. So far it's nails, hinges and saw teeth. A forge like this gets bored on nails.
+  text: Now I'd like the orders to go with it. So far it's nails, hinges and saw teeth. This forge was built for bigger work than that.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0
@@ -30,6 +30,7 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
   - text: Is the iron any good?
@@ -43,6 +44,7 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
   - text: Does the Company pay you well?
@@ -56,6 +58,7 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
   - text: I'll let you get back to it.
@@ -69,5 +72,6 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []

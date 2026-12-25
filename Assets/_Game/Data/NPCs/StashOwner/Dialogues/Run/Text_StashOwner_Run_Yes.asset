@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Run_Yes
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Two keys: the door behind the nets, and the tunnel at both ends. Ketch knows you''re coming. Before two, mind. At two the counting starts, and whatever isn''t in that crate by then isn''t on the barge.'
+  text: Here are two keys, one for the door behind the nets, and one for the tunnel, both ends. Ketch knows you're coming. Be done before two. That's when they count the cargo, and after that it's too late for the barge.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: a626f16c947a1d6439fd02123aa86015

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_Sweepings_No
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Then take it to them, friend. I wouldn't want to come between a man and his feathers.
+  text: Then take it to them, friend. They'll want to pick the stones out first, won't they?
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

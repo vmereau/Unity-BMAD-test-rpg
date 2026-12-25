@@ -12,7 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_BeatenWorker_StashReported_AldricDead
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: You were right about Brann's supplies. They were just lying around, asking to disappear.
+  text: You were right about Brann's chest. I took some of his food.
   nextNode: {fileID: 11400000, guid: 20d67cc4e45515e4ea16cee24a9f4b09, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 25403bccd323417448c05311cae0152e
   dialogueFact: {fileID: 11400000, guid: e303787570d7e6041ab9691f1314b40a, type: 2}
+  shunnedAccess: 0
+  shunnedQuest: {fileID: 0}

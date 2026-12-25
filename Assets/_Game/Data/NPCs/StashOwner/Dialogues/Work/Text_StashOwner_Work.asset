@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Work
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Everybody in this camp wants work from me, newcomer, and most of them I wouldn't trust to carry water. So something small first, and we'll see what your hands do.
+  text: Everybody in this camp wants work from me, newcomer, and I don't trust most of them. So you get something small first, and then we'll see.
   nextNode: {fileID: 11400000, guid: 44dea73775abbdf4397da352c21ee52c, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: f0fc83c06c3b85f4595ec8bf79433eb7

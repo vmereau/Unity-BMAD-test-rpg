@@ -16,7 +16,7 @@ The quest ends by handing Tam food through his "I brought you something to eat."
 
 The given item moves into Tam's inventory. "Not yet." leaves the topic open, and "I don't have any money for food." replays the chest hint from that topic too.
 
-**Optional theft path:** Brann stands inside the gang house from 06:00 to 18:00 and goes to the gang fire from 18:00 to 06:00. The unlocked owned chest contains five bread, two apples and 25 gold coins, with no restock. Taking food or a coin sets `World.HiddenStash.Taken` (journal only); merely opening the chest does not. Collected coins immediately increase the player's gold balance. After the hint, telling Tam "You were right about Brann's supplies. They were just lying around, asking to disappear." gives 25 XP and does **not** complete the quest.
+**Optional theft path:** Brann stands inside the gang house from 06:00 to 18:00 and goes to the gang fire from 18:00 to 06:00. The unlocked owned chest contains five bread, two apples and 25 gold coins, with no restock. Taking food or a coin sets `World.HiddenStash.Taken` (journal only); merely opening the chest does not. Collected coins immediately increase the player's gold balance. After the hint, telling Tam "You were right about Brann's chest. I took some of his food." gives 25 XP and does **not** complete the quest.
 
 Mocking Tam closes every quest topic for good. Being seen stealing uses the normal theft pursuit/scold and does not fail the quest. Killing Brann frees his property using the normal ownership rule. Facts and remaining contents survive save/load.
 

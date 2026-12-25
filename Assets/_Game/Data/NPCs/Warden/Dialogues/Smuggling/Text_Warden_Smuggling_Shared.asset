@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Smuggling_Shared
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: My cargo leaves this camp counted twice, by men I pay. And yet the gang never runs short of anything it sells. Either my count is wrong, or my counters are.
+  text: My cargo is counted twice before it leaves this camp, by men I pay. And still the gang never runs short of goods to sell. Either my men can't count, or they are lying to me.
   nextNode: {fileID: 11400000, guid: 0c7c3a216f0459642a41180debe93cf6, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: c7b3fc5854fc11141ad0f16beb848fe1

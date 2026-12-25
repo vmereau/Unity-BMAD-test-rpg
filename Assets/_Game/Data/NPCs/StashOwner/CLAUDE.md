@@ -11,7 +11,7 @@
 | **Name** | Brann (npc-003) |
 | **Nickname / Known As** | Stash Owner |
 | **Profession** | Veteran laborer, gang house resident |
-| **Faction / Affiliation** | Head of **Brann's Crew** (`Faction_Gang`, combat and service faction since spec-faction-9). Authority NPC of the gang: takes its fines |
+| **Faction / Affiliation** | The gang's quartermaster: its goods, runs, coin and ledger. **Not its leader**: that is the Kingpin, the old barber-surgeon in the house above the fight pit. The faction is still called **Brann's Crew** in the game, to be revised (`docs/IDEAS.md` → Who leads the gang) (`Faction_Gang`, combat and service faction since spec-faction-9). Authority NPC of the gang: takes its fines |
 | **Location** | His gang house stash 06:00–18:00, then the gang fire until morning |
 | **Age** | Early 40s |
 | **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |

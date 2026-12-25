@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_Champion
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Oh, I heard. The whole canteen talked of nothing else, and a few men who'd bet on Cassius came in to drink their losses. So, champion, what will you do with a name like that? A name opens doors in a camp like this, and it makes a man easier to find, doesn't it?
+  text: Oh, I heard. The whole canteen talked of nothing else, and a few men who'd bet on Cassius came in to drink about it. Some people will do you favours for this, champion, and others will want to fight you. You'll be careful, won't you?
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_NoteTrusted
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: My note? So you've been through my store as well. That note was bait for quick hands, and Tam sent yours to me on his own. You can't blame an old cook for casting two lines.
+  text: My note? So you've been through my store as well. I left it there to find people with quick hands, and then Tam sent you to me anyway. You can't blame an old cook for trying twice, can you?
   nextNode: {fileID: 11400000, guid: 412cd18e20c73be4ba3852216967f4f7, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: cdc2e6a313f26c7449d3a6edc7960d8f

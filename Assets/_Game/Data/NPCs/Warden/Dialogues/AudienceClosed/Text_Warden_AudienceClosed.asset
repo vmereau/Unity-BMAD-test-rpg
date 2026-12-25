@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_AudienceClosed
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: There was a line in my book with your name on it, half written. The men who would have finished it cannot now, and the Company does not hire on half a line. Go back to your work, and do not ask me again.
+  text: There was. But the men who would have spoken for you cannot do it now, and I do not take a man nobody speaks for. Go back to your work, and do not ask me again.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 1f96a5516e45d8642aa4bb12ae2dbff7

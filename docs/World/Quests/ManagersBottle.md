@@ -141,7 +141,7 @@ npcs:
           - NPC (choice prompt): "Osgar, is it? Then you'll be wanting it at his price. Five coin, and not a word to the Warden."
           - Player: "Here's five."  → Text_Cook_Beer_OsgarSent  [goldCost: 5]  [sets: DialogueFact_Cook_Beer_OsgarSent]
           - Player: "Not today."  → END
-          - NPC (OsgarSent): "There. The other half goes against that salt. Tell him we're square, would you? He'll know what I mean."
+          - NPC (OsgarSent): "There you are. I still owe Osgar for a crate of salt, so the other half is on me. Tell him we're square now, would you?"
 
   - npc: KitchenHand (Tob)
     exists: true

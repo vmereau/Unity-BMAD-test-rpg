@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Fine_Later
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Then the debt stands, and so does my door. Shut.'
+  text: Then my door stays shut to you until you pay.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 8e97a51781fc459ca8f76937d15d9c34

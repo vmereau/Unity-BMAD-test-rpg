@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_StashOwner_Run
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: There's a crate by the basement stairs with a run in it. Tonight, between nine and the second hour, you carry it through and stow it in the crate in the side room at the far end. The barge takes it at dawn with the Company's own, signed and counted. Will you carry it?
+  text: There's a crate by the basement stairs. Tonight, between nine and two, you carry what's in it through the tunnel and put it in the crate in the side room at the far end. The barge takes it at dawn with the Company's own cargo. Will you carry it?
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: a356d064b94994245b69487e3903d56d
   choices:
   - text: I'll carry it.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: a626f16c947a1d6439fd02123aa86015, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: 81aa2b88bacdd3c42ac4321db8bc6043, type: 2}
     extraFacts:
     - {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}
@@ -27,10 +31,13 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: Not this one.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
+    closesDialogue: 0
     dialogueFact: {fileID: 0}
     extraFacts: []
     goldCost: 0
@@ -38,4 +45,6 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []

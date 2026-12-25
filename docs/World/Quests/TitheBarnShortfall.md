@@ -320,7 +320,7 @@ npcs:
           - NPC: "Who buys grain after midnight? Now there's a question a cook has no business answering. Sit, have some soup. Supposing I knew, what would it be worth to you?"
           - Player: "Five coin. Tell me."  → Text_Cook_Tally  [sets: DialogueFact_Cook_Tally]  (goldCost 5)
           - Player: "Nothing. Forget it."  → END
-          - NPC (Tally): "Brann, down at the gang house. And Brann pays nobody without chalking it down first, every sack and every coin, on little slips he keeps in his stash chest. He trusts chalk more than men, that one. Another bowl?"
+          - NPC (Tally): "Brann, down at the gang house. He chalks every sack and every coin on little slips, and he keeps them in his stash chest. One of those would be all the proof you need, wouldn't it? Another bowl?"
 
   - npc: BeatenWorker (Tam, npc-002)
     exists: true
@@ -334,7 +334,7 @@ npcs:
         # Start node sets DialogueFact_BeatenWorker_BarnTally.
         dialogue:
           - NPC: "Grain? That'll be Brann, then. Everything in this camp that's sold after dark goes through his hands. And he's careful with it, counts it all twice like your reeve does, and chalks every sack on a little slip so nobody can cheat him."
-          - NPC: "He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. Hands off it, if you like your fingers. Brann's careful with what's his, and he's not gentle with anyone who isn't."
+          - NPC: "He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. If Brann catches you with your hand in there he'll hurt you, and I'd hate that."
 
   - npc: BarnGuard (Osric Venn, npc-017)
     exists: false
@@ -493,7 +493,7 @@ npcs:
         invalidate: [DialogueFact_StashOwner_VennSentYou, DialogueFact_FarmReeve_Shortfall_ReportedGuard]
         dialogue_topic: VennSentYou   # "Venn sent me."
         dialogue:
-          - NPC: "Venn says you know when to keep your mouth shut. That's rarer than it should be, newcomer. I'll have work for you. Not today. When I do, you'll hear it from me and nobody else."
+          - NPC: "Venn says you know when to keep your mouth shut. Good. I'll have work for you, newcomer, but not today. When I do, you'll hear it from me and nobody else."
           # Sets DialogueFact_StashOwner_VennSentYou on the start node — read by the future mafia quests.
 ```
 

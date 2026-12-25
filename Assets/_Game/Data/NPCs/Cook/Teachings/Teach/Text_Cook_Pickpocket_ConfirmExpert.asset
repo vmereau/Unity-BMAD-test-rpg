@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_Pickpocket_ConfirmExpert
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Now you'll reach the bottom of a pocket before its owner feels the top. Keys, letters, the things people really keep. Careful whose you take, hm?
+  text: Good. Now you can get at the things people hide deepest, their keys and their letters, and they won't feel your hand. Careful whose you take, hm?
   nextNode: {fileID: 11400000, guid: 2f4a8145cc875e64aa3af44ea2874172, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 14660510fe2ddd84384944292d245d4e

@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BeatenWorker_BarnTally_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. Hands off it, if you like your fingers. Brann's careful with what's his, and he's not gentle with anyone who isn't.
+  text: He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. If Brann catches you with your hand in there he'll hurt you, and I'd hate that.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0
+  _mood: 0
   _id: b76a8e15f2c1ff54fb028a3419fa9a16

@@ -160,7 +160,7 @@ namespace Game.Editor.NPCs
                 new[]
                 {
                     new Line("It is, aye. I worked a village forge half this size most of my life. Here I can turn a long bar without knocking over the water, and you've no idea what a pleasure that is.", DialogueMood.Warm),
-                    new Line("Now I'd like the orders to go with it. So far it's nails, hinges and saw teeth. A forge like this gets bored on nails.", DialogueMood.Neutral),
+                    new Line("Now I'd like the orders to go with it. So far it's nails, hinges and saw teeth. This forge was built for bigger work than that.", DialogueMood.Neutral),
                 },
                 new Choice("Father", "Where did you learn the trade?",
                     new Line("From my father. He was the smith in our village, and when his arms gave out I picked up the hammer. Nobody asked me if I wanted to, and I never thought to ask either.", DialogueMood.Warm)),
@@ -169,7 +169,7 @@ namespace Game.Editor.NPCs
                 new Choice("Pay", "Does the Company pay you well?",
                     new Line("That's between me and the Company, and it stays there. Ask me about the work instead, I'll talk about that until your ears ring.", DialogueMood.Refuse)),
                 new Choice("Bye", "I'll let you get back to it.",
-                    new Line("Aye, do. Iron doesn't wait while I'm being polite.", DialogueMood.Neutral))),
+                    new Line("Aye, do. This bar's going cold while I talk.", DialogueMood.Neutral))),
             new Topic("BlackSmith", "Blacksmith", "Rumours", null, "What do you hear at the anvil?",
                 new[]
                 {

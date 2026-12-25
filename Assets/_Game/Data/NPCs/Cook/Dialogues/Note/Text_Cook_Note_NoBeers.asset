@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_Note_NoBeers
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: That's the spirit! The note and nothing else. Why carry off bottles when a word in the right ear pays better?
+  text: That's the spirit! You took the note and left the rest. Can I count on you to be that honest with me next time?
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 01bdad42b6facc84f9fd7285fa4d19a0

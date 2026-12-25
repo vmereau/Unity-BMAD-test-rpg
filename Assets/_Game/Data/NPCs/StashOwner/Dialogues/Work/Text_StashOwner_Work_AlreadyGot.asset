@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Work_AlreadyGot
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: In your pocket before I asked for it. Quick hands, or plans of your own for that paper; I'll learn which soon enough. Fifteen coin, and I'll remember your name. Come back when you want more.
+  text: You had them on you already? Either you're quick, or you had plans of your own for my paper. I'll find out which. Fifteen coin, and I'll remember your name. Come back when you want more.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 2a40961c730d03f4b99d0ac9db3757d0

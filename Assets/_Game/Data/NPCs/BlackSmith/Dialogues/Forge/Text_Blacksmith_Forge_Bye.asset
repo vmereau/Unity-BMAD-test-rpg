@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Blacksmith_Forge_Bye
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Aye, do. Iron doesn't wait while I'm being polite.
+  text: Aye, do. This bar's going cold while I talk.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

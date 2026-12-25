@@ -118,7 +118,7 @@ npcs:
         dialogue:
           - Player (topic label): "I found a note in your store chest. It says to come and see you."
           - NPC: "Did I write that? A chest that isn't yours, in a room that isn't yours, and here you stand telling me about it. Most folk would keep very quiet about a find like that. You didn't. Now why is that, I wonder?"
-          - NPC: "I like hands like yours, friend, and I'm curious what you mean to do with them. Locks, pockets, the things people would rather keep to themselves: I've work for that sort, and I can teach a pair to be quicker. Ask what I can teach you."
+          - NPC: "I like people with quick hands, friend. I've work for somebody who can open a lock or empty a pocket, and I can teach you to do it better. Ask me what I can teach you. And what do you mean to do with it all, I wonder?"
           - → Choice_Cook_Note_Beers (below)
 
       - asset: Mem_Cook_NoteTrusted   # same label; the player already got the reveal through Tam
@@ -127,7 +127,7 @@ npcs:
         dialogue_topic: NoteTrusted   # Dialogues/NoteTrusted/, start node sets no fact
         dialogue:
           - Player (topic label): "I found a note in your store chest. It says to come and see you."
-          - NPC: "My note? So you've been through my store as well. That note was bait for quick hands, and Tam sent yours to me on his own. You can't blame an old cook for casting two lines."
+          - NPC: "My note? So you've been through my store as well. I left it there to find people with quick hands, and then Tam sent you to me anyway. You can't blame an old cook for trying twice, can you?"
           - NPC: "You've no need of it now, friend. I already trust you, Tam saw to that, and a little rummaging in my store won't change my mind. If anything, it tells me he judged you well."
           - → Choice_Cook_Note_Beers (shared node, lives in Dialogues/Note/)
 
@@ -137,7 +137,7 @@ npcs:
           - NPC: "And about the beers: if you took some, consider them a gift of goodwill."
           - Player: "I did not take the beers."  → Text_Cook_Note_NoBeers  [sets: DialogueFact_Cook_Note_Mentioned, extraFacts: DialogueFact_Cook_ThiefSide_Revealed]
           - Player: "I'll make good use of them."  → Text_Cook_Note_KeptBeers  [sets: DialogueFact_Cook_Note_Mentioned, extraFacts: DialogueFact_Cook_ThiefSide_Revealed]  [requires: Mem_Cook_BeersTaken]
-          - NPC (NoBeers): "That's the spirit! The note and nothing else. Why carry off bottles when a word in the right ear pays better?"
+          - NPC (NoBeers): "That's the spirit! You took the note and left the rest. Can I count on you to be that honest with me next time?"
           - NPC (KeptBeers): "Good. And if anyone asks where you got them, tell them the canteen has more. Why waste a chance to bring me custom?"
           # Both texts end the chain (back to the topic list, where "What can you teach me?" now shows).
 

@@ -141,13 +141,13 @@ npcs:
         # Paper_Given closes it too, so both setters of the 15-gold fact sit in topics that fact closes
         dialogue_topic: Work   # "Got any work for me?"
         dialogue:
-          - NPC: "Everybody in this camp wants work from me, newcomer, and most of them I wouldn't trust to carry water. So something small first, and we'll see what your hands do."
+          - NPC: "Everybody in this camp wants work from me, newcomer, and I don't trust most of them. So you get something small first, and then we'll see."
           - NPC (choice prompt): "Osgar Pruitt keeps the Company's paper in his desk in the tally room. Bills of lading, blank, the Company's mark at the top. I want a few. He stands on the ramp twice a day watching the barge, and he sleeps like a drunk, because he is one. Will you get them?"
           - Player: "I'll get them."  → Text_StashOwner_Work_Yes  [sets: DialogueFact_StashOwner_Paper_Accepted]
           - Player: "I've already got them."  → Text_StashOwner_Work_AlreadyGot  [sets: DialogueFact_StashOwner_Paper_Accepted + extraFacts DialogueFact_StashOwner_Paper_Given]  [requiredItem: Item_LadingSlips (consumed), hideWhenMissing]
           - Player: "Not my business."  → END
           - NPC (Yes): "Good. Paper, a handful, and nobody shouting about it. Don't bring me his ink-pot as well."
-          - NPC (AlreadyGot): "In your pocket before I asked for it. Quick hands, or plans of your own for that paper; I'll learn which soon enough. Fifteen coin, and I'll remember your name. Come back when you want more."
+          - NPC (AlreadyGot): "You had them on you already? Either you're quick, or you had plans of your own for my paper. I'll find out which. Fifteen coin, and I'll remember your name. Come back when you want more."
 
       - asset: Mem_StashOwner_Paper
         unlock:     [DialogueFact_StashOwner_Paper_Accepted]

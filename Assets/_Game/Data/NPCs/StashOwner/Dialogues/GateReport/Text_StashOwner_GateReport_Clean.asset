@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_GateReport_Clean
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Edwy came by the fire with his thanks, and his thanks came to ten. Good. Money that goes through your hands arrives. That's rarer than it should be, newcomer.
+  text: Edwy came by the fire. He got all ten, and he thanked me for it. Good. I can't say that of every man I've sent with my coin, newcomer.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 48f3c754a2ac544499551ed5db0fb6a5

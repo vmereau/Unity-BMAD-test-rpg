@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_ThiefSide_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Tam thinks well of you, and Tam doesn't think well of many. So, what else do I do? Locks, pockets, and the things people would rather keep to themselves. I've work for quick hands, and I can teach a pair to be quicker. Ask what I can teach you, and we'll see where it leads.
+  text: Tam thinks well of you, and he doesn't say that of many people. So, what else do I do? I open locks and I empty pockets, and I've work for anyone who can do the same. Ask me what I can teach you, and we'll see, shall we?
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 24ee02032a690b04fb2c15e17b927fdb

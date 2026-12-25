@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Smuggling_Pim
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Pell gave me a field hand. A field hand steals a sack to eat. He doesn't sell it, and the gang sells a great deal more than sacks.
+  text: Pell gave me a field hand. A field hand steals a sack because he is hungry, and he eats it. The gang sells far more than he could ever have taken, so somebody else is supplying it.
   nextNode: {fileID: 11400000, guid: c7b3fc5854fc11141ad0f16beb848fe1, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 3e490683d8e0a5c47b28e6f347e82dd6

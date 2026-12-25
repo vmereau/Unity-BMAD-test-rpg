@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Fine_Later
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Then the column stays open, and every door the Company owns stays shut to you. Come back when your purse can carry it.'
+  text: Then every door the Company owns stays shut to you until you pay. Come back when you have the money.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 2809d3457a0161f48b4d3987c9650372

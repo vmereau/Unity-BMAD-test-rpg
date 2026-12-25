@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Audience_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Know what it costs before you answer. A Company man takes no work from Brann's crew or any other gang in this camp. Kill one of my men and you are out, and no fine buys you back in. And your debt stays your debt. The armor does not pay it.
+  text: Know what it costs before you answer. A Company man takes no work from Brann's crew or any other gang in this camp. Kill one of my men and you are out, and no fine buys you back in. You also keep your debt. The armor does not pay for it.
   nextNode: {fileID: 11400000, guid: 87d798be71b96a7469ead249c2bcc227, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 8c784b1e4dcc43f4fb6c4e01def1bcf4

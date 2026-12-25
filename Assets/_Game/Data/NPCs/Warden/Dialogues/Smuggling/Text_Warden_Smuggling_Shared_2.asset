@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Warden_Smuggling_Shared_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I have no men to spare, and the men I have wear the uniform I'm asking about. You're new. Nobody has bought you yet. Find out how it's done, when your shifts allow. Make friends with the gang if that's what it takes. I won't ask how, only what.
+  text: I have no men to spare, and I can't send a guard to ask questions about the guards. You're new. Nobody has bribed you yet. Find out how the goods get out. Make friends with the gang if that's what it takes. I won't ask what you did, only what you learned.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 0c7c3a216f0459642a41180debe93cf6
