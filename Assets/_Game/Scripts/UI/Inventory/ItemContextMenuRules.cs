@@ -4,7 +4,7 @@ using Game.Inventory;
 namespace Game.UI
 {
     /// <summary>What a context-menu row does; the host routes it.</summary>
-    public enum ContextMenuAction { Equip, Use, Unequip, QuickBar, Split, Drop, Transfer }
+    public enum ContextMenuAction { Equip, Use, Unequip, QuickBar, Split, Drop, Transfer, Read }
 
     /// <summary>Which list the right-clicked row belongs to.</summary>
     public enum ContextMenuHost
@@ -71,6 +71,7 @@ namespace Game.UI
     {
         public const string EQUIP = "Equip";
         public const string USE = "Use";
+        public const string READ = "Read";
         public const string UNEQUIP = "Unequip";
         public const string QUICK_BAR = "Put on quick bar";
         public const string SPLIT = "Split stack";
@@ -95,6 +96,7 @@ namespace Game.UI
             {
                 case ContextMenuHost.InventoryList:
                     if (facts.CanEquip) first.Add(new ContextMenuEntry(EQUIP, ContextMenuAction.Equip));
+                    if (item.IsReadable) first.Add(new ContextMenuEntry(READ, ContextMenuAction.Read));
                     if (item is UsableItemSO) first.Add(new ContextMenuEntry(USE, ContextMenuAction.Use, facts.UseEnabled));
                     if (canPart) first.Add(new ContextMenuEntry(QUICK_BAR, ContextMenuAction.QuickBar));
                     if (SplitStackRules.CanSplit(facts.Count)) second.Add(new ContextMenuEntry(SPLIT, ContextMenuAction.Split));

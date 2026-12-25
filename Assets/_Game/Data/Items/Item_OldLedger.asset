@@ -24,3 +24,4 @@ MonoBehaviour:
   isCraftingMaterial: 0
   isQuestItem: 0
   isTradeGood: 1
+  document: {fileID: 11400000, guid: 37758cc0e710289449110a6661efd94f, type: 2}

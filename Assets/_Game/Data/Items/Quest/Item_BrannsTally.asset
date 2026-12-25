@@ -23,4 +23,5 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 1
-  isTrinket: 0
+  isTradeGood: 0
+  document: {fileID: 11400000, guid: 4d74bfa2b6875534582ea29fab420c23, type: 2}

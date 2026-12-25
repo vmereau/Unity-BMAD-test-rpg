@@ -104,11 +104,23 @@ shield must set it too. `Item_Torch` sets `TorchHold`.
 | `isCraftingMaterial` | `bool` | Smithing material (`Item_IronIngot`): the only items an anvil's grid lists. Detail category **Crafting Material** (after the ingredient rule) |
 | `isQuestItem` | `bool` | Quest item: detail category **Quest Item** (wins over every other rule), Misc filter tab. It can't be sold (`NPCTradeUI.SellItem`), dropped (`InventoryUI.DropItem`), put into a container (`ContainerUI.PutItem`) or bound to the action bar (`ActionBarSystem.Assign`); the matching buttons are hidden. It only leaves the player through a dialogue choice's `requiredItem`. One rule: `ItemSO.CanPlayerPart`. Example: `Data/Items/Quest/Item_Notice_*` (Warden's errand), `sellValue` 0, no world prefab |
 | `isTradeGood` | `bool` | Trade good (was `isTrinket`, `FormerlySerializedAs`; spec-inventory-context-menu): no use of its own, carried to be sold — junk or valuable loot (`Item_ClayPipe`, `Item_BoneComb`, `Item_TinWhistle`, `Item_BoneDice`, `Item_WhittledFigure`: pickpocket loot on the StartingTown workers; the Darkness Spider head and leg; the Wolf Pelt; the twelve camp goods of spec-camp-trade-goods, built from kit props — cheap: `Item_WoodenBowl`, `WoodenSpoon`, `ClayCup`, `TinMug`, `TallowCandle`, `ClayJug`, `EmptyBottle` (buy 6–14); valuable: `Item_PewterGoblet`, `Inkpot`, `OldLedger`, `BrassScales`, `SilverPlate` (buy 40–110); sell ≈ ¼ of buy, placed in StartingTown under `Camp/TradeGoods`). Detail category **Trade Good** (after the ingredient / material rules, before the class rules), **Trade Goods** filter type (before Misc), sold at once by the trade screen's Sell all trade goods. `OnValidate` warns when combined with a quest / ingredient / material flag or a usable / equipable class |
+| `document` | `DocumentSO` | What the player reads when they open the item; any item type can have one (`IsReadable`). See Documents below |
 | `isIngredient` | `bool` | Accepted by the cooking Experiment slots and the only items the cooking grid lists (`Scripts/Crafting/CLAUDE.md`). A flag, not a subclass: any item type (raw food `PotionItemSO`, future non-edible ingredients) can be one. Its detail category is **Ingredient**, whatever the class. Never set it on a cooked meal |
 
 Create via **Assets → Create → Items → Item**.
 
 Keep `description` as flavour text; numeric effects are shown by the detail panel's stat rows (`ItemDetailFormatter`) — add a row there when a new item type gains a numeric field.
+
+---
+
+## Documents (`DocumentSO`) — spec-readable-documents
+
+`Data/Items/Documents/Document_<Name>.asset` (**Items → Document**): `_look` (Sheet / Book / Slate), `_heading`, `_pages` (one entry starts one page;
+a long one runs on by itself), `_signature`. Shown by the reading window (`Scripts/UI/Inventory/CLAUDE.md` → Reading window).
+
+- Every document is opened by an item and every recipe has one (`DocumentTextTests`), so a new `RecipeItemSO` needs its page.
+- A page must agree with the item's `description` and with what NPCs say about it (Brann's tally, the Warden's notices), and only uses the glyphs of
+  `IMFellEnglish-Italic SDF` (Latin-1, curly quotes, dashes).
 
 ---
 

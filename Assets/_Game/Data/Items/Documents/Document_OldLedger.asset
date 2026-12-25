@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3fb8773ec682f14cbe904cd3c6f06d8, type: 3}
+  m_Name: Document_OldLedger
+  m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
+  _look: 1
+  _heading: Debts, and What Was Paid
+  _pages:
+  - 'Dobb, for passage, 40.
+
+    Paid, 3.
+
+    Boots, 6.
+
+    Bread, 5.
+
+    Owes 48.
+
+
+    Rusk, for passage, 40.
+
+    Paid, 4.
+
+    A broken shovel, 7.
+
+    Bread, 5.
+
+    Owes 48.
+
+
+    Thorley, for passage, 40.
+
+    Paid, 9.
+
+    Bread, 5.
+
+    Owes 36.'
+  - 'Dobb, 48.
+
+    Paid, 3.
+
+    Medicine, 8.
+
+    Bread, 5.
+
+    Owes 58.
+
+
+    Rusk, 48.
+
+    Paid, 4.
+
+    Bread, 5.
+
+    Owes 49.
+
+
+    Thorley, 36.
+
+    Paid, 9.
+
+    Bread, 5.
+
+    A blanket, 7.
+
+    Owes 39.'
+  - 'Dobb, 58.
+
+    Died in the cold week.
+
+    His boots sold back, 2.
+
+    Owes 56.
+
+
+    Moved to his brother''s page.'
+  - 'Rusk, 49.
+
+    Asked to see the sums.
+
+    For the asking, 5.
+
+    Owes 54.
+
+
+    Thorley, 39.
+
+    Paid, 9.
+
+    Bread, 5.
+
+    Owes 35.
+
+
+    Watch this one. He is getting ahead.'
+  - 'Thorley, 35.
+
+    Passage, counted again, 20.
+
+    Owes 55.'
+  - The rest of the pages are stuck together with damp.
+  _signature: 

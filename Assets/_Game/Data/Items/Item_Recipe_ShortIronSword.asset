@@ -22,6 +22,9 @@ MonoBehaviour:
   sellValue: 15
   isIngredient: 0
   isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 0
+  document: {fileID: 11400000, guid: 9b620f75de6f1be419e0953d350d39e3, type: 2}
   consumable: 1
   _recipe: {fileID: 11400000, guid: ba38ef6a4cf78c144ae6e8cfa7df02c2, type: 2}
   _onRecipeLearned: {fileID: 11400000, guid: f84e23471acfc4e46a8b00cda909214c, type: 2}

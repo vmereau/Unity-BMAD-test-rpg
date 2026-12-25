@@ -23,6 +23,8 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
+  isTradeGood: 0
+  document: {fileID: 11400000, guid: 8f5c8bc729942f048b3e6356f626bcb9, type: 2}
   consumable: 1
   _recipe: {fileID: 11400000, guid: a2b81c2ed240f3246b039efb6bd77202, type: 2}
   _onRecipeLearned: {fileID: 11400000, guid: f84e23471acfc4e46a8b00cda909214c, type: 2}

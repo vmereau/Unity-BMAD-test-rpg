@@ -57,6 +57,49 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void InventoryList_QuestNoteWithText_OnlyRead()
+        {
+            var note = Create<ItemSO>("Folded Note");
+            note.isQuestItem = true;
+            Readable(note);
+            var model = ItemContextMenuRules.Build(ContextMenuHost.InventoryList, new ContextMenuFacts { Item = note, Count = 1 });
+
+            Assert.AreEqual(1, model.Groups.Count);
+            CollectionAssert.AreEqual(new[] { "Read" }, Labels(model)[0]);
+            Assert.AreEqual(ContextMenuAction.Read, model.Groups[0][0].Action);
+        }
+
+        [Test]
+        public void InventoryList_Recipe_ReadBeforeUse()
+        {
+            var recipe = Droppable<RecipeItemSO>("Recipe");
+            Readable(recipe);
+            var model = ItemContextMenuRules.Build(ContextMenuHost.InventoryList,
+                new ContextMenuFacts { Item = recipe, Count = 1, UseEnabled = true });
+            CollectionAssert.AreEqual(new[] { "Read", "Use" }, Labels(model)[0].Take(2));
+        }
+
+        [Test]
+        public void OtherLists_OfferNoRead()
+        {
+            var note = Droppable<ItemSO>("Old Ledger");
+            Readable(note);
+            foreach (ContextMenuHost host in System.Enum.GetValues(typeof(ContextMenuHost)))
+            {
+                if (host == ContextMenuHost.InventoryList) continue;
+                var model = ItemContextMenuRules.Build(host, new ContextMenuFacts { Item = note, Count = 1 });
+                Assert.IsFalse(Labels(model).Any(g => g.Contains("Read")), host.ToString());
+            }
+        }
+
+        private void Readable(ItemSO item)
+        {
+            item.document = ScriptableObject.CreateInstance<DocumentSO>();
+            item.document.EditorSet(DocumentLook.Sheet, "", new[] { "text" }, "");
+            _created.Add(item.document);
+        }
+
+        [Test]
         public void InventoryList_PotionStack_UseDisabledSplitDrop()
         {
             var potion = Droppable<PotionItemSO>("Health Potion");

@@ -13,6 +13,7 @@ namespace Game.UI
         [SerializeField] private Button _dropButton;
         [SerializeField] private Button _useButton;
         [SerializeField] private Button _equipButton;
+        [SerializeField] private Button _readButton;
 
         private static readonly EquipmentSlot[] AllSlots =
             (EquipmentSlot[])System.Enum.GetValues(typeof(EquipmentSlot));
@@ -22,6 +23,7 @@ namespace Game.UI
             if (item == null)  { GameLog.Warn(TAG, "Bind: item is null");  return; }
             if (owner == null) { GameLog.Warn(TAG, "Bind: owner is null"); return; }
             ManageDropButton(owner, slotIndex, item, equipmentSystem);
+            ManageReadButton(owner, slotIndex, item);
             ManageUseButton(owner, slotIndex, item);
             ManageEquipButton(item, equipmentSystem);
         }
@@ -32,6 +34,7 @@ namespace Game.UI
             if (item == null)  { GameLog.Warn(TAG, "BindForEquipmentSlot: item is null");  return; }
             if (owner == null) { GameLog.Warn(TAG, "BindForEquipmentSlot: owner is null"); return; }
             if (_useButton != null) _useButton.gameObject.SetActive(false);
+            if (_readButton != null) _readButton.gameObject.SetActive(false);
 
             if (_dropButton != null)
             {
@@ -59,6 +62,14 @@ namespace Game.UI
             bool canDrop = ItemSO.CanPlayerPart(item) && item.worldItemPrefab != null; // quest items can't be dropped; DropItem refuses without a prefab
             _dropButton.gameObject.SetActive(canDrop);
             if (canDrop) _dropButton.onClick.AddListener(() => owner.DropItem(slotIndex));
+        }
+
+        private void ManageReadButton(InventoryUI owner, int slotIndex, ItemSO item)
+        {
+            if (_readButton == null) return;
+            _readButton.onClick.RemoveAllListeners();
+            _readButton.gameObject.SetActive(item.IsReadable);
+            if (item.IsReadable) _readButton.onClick.AddListener(() => owner.ReadItem(slotIndex));
         }
 
         private void ManageUseButton(InventoryUI owner, int slotIndex, ItemSO item)

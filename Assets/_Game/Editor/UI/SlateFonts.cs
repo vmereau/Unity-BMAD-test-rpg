@@ -40,7 +40,7 @@ namespace Game.Editor
             // Inventory
             "Inventory/InventoryUI.prefab", "Inventory/InventoryRow.prefab", "Inventory/InventoryFilterTab.prefab",
             "Inventory/ItemContextMenu.prefab", "Inventory/SplitStackCard.prefab", "Items/ItemDetailPanel.prefab", "Items/ItemStatRow.prefab",
-            "Equipment/EquipmentSlot.prefab", "Inventory/InventoryDetailActions.prefab", "Trade/TradeDetailActions.prefab",
+            "Equipment/EquipmentSlot.prefab", "Inventory/InventoryDetailActions.prefab", "Inventory/DocumentWindow.prefab", "Trade/TradeDetailActions.prefab",
             // Container / trade / give
             "Container/ContainerUI.prefab", "Trade/NPCTradeUI.prefab", "Give/GiveItemUI.prefab",
             // Dialogue

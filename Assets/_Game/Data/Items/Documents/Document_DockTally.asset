@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3fb8773ec682f14cbe904cd3c6f06d8, type: 3}
+  m_Name: Document_DockTally
+  m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
+  _look: 2
+  _heading: 
+  _pages:
+  - 'Fog night. Dock man counted 12 out, chalked 10. 6 coin.
+
+
+    Gate let the second boat through, 5 extra, his girl back home''s sick again.
+
+
+    The door slept on watch, docked him 2.'
+  _signature: 

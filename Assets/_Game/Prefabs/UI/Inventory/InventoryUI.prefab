@@ -3128,6 +3128,7 @@ MonoBehaviour:
   _playerTransform: {fileID: 0}
   _contextMenuPrefab: {fileID: 1920980873936183508, guid: 6de2f5c5b8931ce43b5c68ab609a7964, type: 3}
   _splitCardPrefab: {fileID: 2283375305310817857, guid: 5cf1673c37ae74e4299f61c2472ec862, type: 3}
+  _documentWindowPrefab: {fileID: 5625919041366523368, guid: a1e9b6085a6ac6f4d852a43aed53c08e, type: 3}
   _detailPanelUI: {fileID: 5905112853055029648}
   _invActions: {fileID: 3315191502158824214}
   _actionBarUI: {fileID: 0}

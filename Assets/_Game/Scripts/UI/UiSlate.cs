@@ -25,6 +25,9 @@ namespace Game.UI
         public static readonly Color Disabled = new Color32(0x5F, 0x63, 0x6B, 0xFF);
         /// <summary>The map's paper (DESIGN.md parchment-map): the frame's fill under the map art. The map only.</summary>
         public static readonly Color Parchment = new Color32(0xD8, 0xC7, 0xA0, 0xFF);
+        /// <summary>Ink on paper and chalk on slate: the text of the documents the player reads (spec-readable-documents) only.</summary>
+        public static readonly Color Ink = new Color32(0x3B, 0x2F, 0x22, 0xFF);
+        public static readonly Color Chalk = new Color32(0xDD, 0xDF, 0xDC, 0xFF);
         /// <summary>The dark red wash over the frozen world on the death screen (DESIGN.md death-wash, 28A).</summary>
         public static readonly Color DeathWash = new Color32(0x4A, 0x2A, 0x28, 0xFF);
 

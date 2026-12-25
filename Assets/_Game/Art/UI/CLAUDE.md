@@ -103,7 +103,7 @@ asset in git) holding ASCII, Latin-1, Latin Extended-A and `– — ‘ ’ “ 
 falls back to `LiberationSans SDF`. A character added to UI strings outside that set: add it to `SlateFonts.BodyExtras`
 and rerun the tool, which completes the atlas in place. **Never delete the asset to rebuild it**: every Slate text
 points at its GUID, and a new asset gets a new one. `IMFellEnglish-Italic SDF.asset` (static, 1024², ASCII + Latin-1 +
-`‘ ’ “ ” … – —`, Liberation fallback) is the parchment map's hand only.
+`‘ ’ “ ” … – —`, Liberation fallback) is the hand of the parchment map and of the documents the player reads.
 Both are built by `SlateFonts` (`Editor/UI/`), whose `Tools/UI/Apply Slate Body Font` also swaps Liberation Sans for
 the body face in the Slate & Bone prefabs and `UICanvas` subtrees (idempotent; the builders' body constant points to
 it). A shared prefab that non-Slate screens also use (`Common/ActionButton`) stays on Liberation; its instances inside
@@ -196,6 +196,14 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
    fields and on the `Image.color` itself. Sprite Swap only for generated variants.
 5. **Preview:** `UILayoutCapture.Capture("<Screen>")` → `Previews/UI_<Screen>_Preview.png` to check the
    result in layout without entering play mode.
+
+---
+
+## Document pages (`Documents/`)
+
+`UI_Document_Sheet` / `_Book` / `_Slate.png`: blank pages of the reading window, drawn by `Tools/UI/build_document_art.py` (Pillow). A painted page can replace
+one in place: same proportions, **no writing in the picture** (Unity draws the text), sides a multiple of 4 px, transparent round the shape. If its margins
+differ, change the text boxes in `Editor/UI/DocumentWindowBuilder` and run `Tools/UI/Build Document Window`. Text colours: `UiSlate.Ink`, `UiSlate.Chalk`.
 
 ---
 

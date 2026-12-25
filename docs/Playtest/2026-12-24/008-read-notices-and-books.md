@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T14:54:20
 type: suggestion
 system: ui
-status: open
+status: done
+spec: spec-readable-documents.md
 title: "Readable items should open in a small page or book window"
 ---
 

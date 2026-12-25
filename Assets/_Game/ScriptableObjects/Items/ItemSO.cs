@@ -28,6 +28,11 @@ namespace Game.Inventory
                  "category Trade Good, Trade Goods filter type, sold by the trade screen's Sell all trade goods.")]
         [UnityEngine.Serialization.FormerlySerializedAs("isTrinket")]
         public bool isTradeGood;
+        [Tooltip("What the player reads when they open this item (a note, a notice, a book). Empty: nothing to read.")]
+        public DocumentSO document;
+
+        /// <summary>True when the item can be read (it has a document with a text).</summary>
+        public bool IsReadable => document != null && document.HasText;
 
         /// <summary>
         /// True when the item may leave the player's inventory through trade, drop, container or action bar

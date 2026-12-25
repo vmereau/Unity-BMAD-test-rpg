@@ -17,7 +17,7 @@ Notes 7 and 9 are one change, as are 13 and 14, and 10 and 11 belong together. N
 | [5](005-snoring-too-loud.md) | improvement | assets | The snoring of sleeping NPCs is too loud | done |
 | [6](006-gerrit-reason-for-not-carrying-grain.md) | improvement | dialogue | Gerrit's reason for not carrying the grain himself makes no sense | done |
 | [7](007-give-item-choice-label-pim.md) | improvement | ui | A choice that hands over an item should say "Give Pim's Scythe", not just "Pim's Scythe" | done |
-| [8](008-read-notices-and-books.md) | suggestion | ui | Readable items should open in a small page or book window | open |
+| [8](008-read-notices-and-books.md) | suggestion | ui | Readable items should open in a small page or book window | done |
 | [9](009-give-item-choice-label-everywhere.md) | improvement | ui | In every dialogue, a choice that gives a quest item should say "Give …" | done |
 | [10](010-wretches-corner-custom-bank.md) | improvement | scenes | The Wretches' Corner should get a custom bank instead of piled rocks | done |
 | [11](011-boss-garden-and-arena-custom-banks.md) | improvement | scenes | The edge of the gang boss's garden and the arena should get custom banks too | done |

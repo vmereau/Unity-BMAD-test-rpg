@@ -25,6 +25,8 @@ namespace Game.UI
         [SerializeField] private ItemContextMenuUI _contextMenuPrefab;
         [Tooltip("SplitStackCard.prefab: the count card of \"Split stack\".")]
         [SerializeField] private SplitStackCardUI _splitCardPrefab;
+        [Tooltip("DocumentWindow.prefab: the page, book or slate a readable item opens (spec-readable-documents).")]
+        [SerializeField] private DocumentWindowUI _documentWindowPrefab;
 
         [SerializeField] private ItemDetailPanelUI _detailPanelUI;
         [SerializeField] private InventoryDetailActions _invActions;
@@ -61,6 +63,8 @@ namespace Game.UI
 
         private ItemContextMenuUI _activeContextMenu;
         private SplitStackCardUI _activeSplitCard;
+        private DocumentWindowUI _activeDocument;
+        private ItemSO _readItem; // the item the open document belongs to
         private int _contextMenuSlotIndex = -1;
 
         private int _selectedSlotIndex = -1;
@@ -107,6 +111,7 @@ namespace Game.UI
             _onInventoryChanged?.RemoveListener(HandleInventoryChanged);
             if (_filterBar != null) _filterBar.FilterChanged -= HandleFilterChanged;
             UiScaleSettings.TextScaleChanged -= HandleTextScaleChanged;
+            CloseDocument();
             ReleaseHud(); // a tab closed by deactivation (load, death) must not leave the HUD hidden
         }
 
@@ -208,6 +213,7 @@ namespace Game.UI
         {
             _isOpen = false;
             HideContextMenu();
+            CloseDocument();
             ClearSelection();
             _equipmentUI?.ClearAll();
             _equipmentUI?.gameObject.SetActive(false);
@@ -237,6 +243,7 @@ namespace Game.UI
         {
             if (!_isOpen) return;
             HideContextMenu();
+            if (_readItem != null && IndexOf(_readItem) < 0) CloseDocument(); // taken away while it was read
             RefreshSlots(false);
         }
 
@@ -316,6 +323,53 @@ namespace Game.UI
             }
         }
 
+        /// <summary>Opens the item's document (double-click, menu, card). A usable item (a recipe) can be used from there.</summary>
+        public void ReadItem(int slotIndex)
+        {
+            if (_inventorySystem == null || slotIndex < 0 || slotIndex >= _inventorySystem.Count)
+            {
+                GameLog.Warn(TAG, $"Read skipped: slot {slotIndex} out of range");
+                return;
+            }
+            var item = _inventorySystem.Items[slotIndex].Item;
+            if (item == null || !item.IsReadable) return;
+            if (_documentWindowPrefab == null || _canvas == null)
+            {
+                GameLog.Warn(TAG, "Read skipped: _documentWindowPrefab or _canvas not assigned");
+                return;
+            }
+            HideContextMenu();
+            CloseDocument();
+            MarkSeen(item, null);
+
+            var usable = item as UsableItemSO;
+            _activeDocument = DocumentWindowUI.Open(_documentWindowPrefab, _canvas, item.document,
+                usable != null ? DocumentText.UseVerb(usable) : null, usable != null && usable.CanUse(),
+                () => UseRead(item));
+            _readItem = _activeDocument != null ? item : null;
+        }
+
+        // The list may have moved while the page was open: use the item wherever it now is.
+        private void UseRead(ItemSO item)
+        {
+            int index = IndexOf(item);
+            if (index >= 0) UseItem(index);
+        }
+
+        private int IndexOf(ItemSO item)
+        {
+            for (int i = 0; i < _inventorySystem.Count; i++)
+                if (_inventorySystem.Items[i].Item == item) return i;
+            return -1;
+        }
+
+        private void CloseDocument()
+        {
+            if (_activeDocument != null) _activeDocument.Close();
+            _activeDocument = null;
+            _readItem = null;
+        }
+
         public void PrimaryAction(int slotIndex, IItemSlotContainer source)
         {
             if (slotIndex < 0 || slotIndex >= _inventorySystem.Count)
@@ -336,6 +390,10 @@ namespace Game.UI
                 _equipmentSystem.Equip(slotIndex);
                 RefreshIfUnwired();
             }
+            else if (item.IsReadable)
+            {
+                ReadItem(slotIndex); // before Use: a recipe is read first, its window has Learn
+            }
             else if (item is UsableItemSO)
             {
                 UseItem(slotIndex);
@@ -352,7 +410,7 @@ namespace Game.UI
             RefreshIfUnwired();
         }
 
-        // UX 34C: Equip / Use · Put on quick bar | Split stack | Drop. A quest note has no row: no menu opens.
+        // UX 34C: Equip / Read / Use · Put on quick bar | Split stack | Drop. A quest item with no text has no row: no menu opens.
         public void ShowContextMenu(int slotIndex, Vector2 screenPos, IItemSlotContainer source)
         {
             // Same slot already showing — do nothing
@@ -394,6 +452,9 @@ namespace Game.UI
                     if (_equipmentSystem == null) return;
                     _equipmentSystem.Equip(index);
                     RefreshIfUnwired();
+                    break;
+                case ContextMenuAction.Read:
+                    ReadItem(index);
                     break;
                 case ContextMenuAction.Use:
                     UseItem(index);

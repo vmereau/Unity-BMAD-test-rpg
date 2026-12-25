@@ -13,6 +13,7 @@
 | `InventoryFilterBarUI` / `InventoryFilterTabUI` | Type filter of the list (UX pick 12C). The bar (on `Column/FilterBar`) owns `Active`; the **TYPE column heading** (`ColumnHeader/HeadTypeFilter`) opens `Column/FilterMenu` (click catcher + panel), whose rows (`InventoryFilterTab.prefab`: label + count, bone bar on the picked one) are spawned in `Awake` from the `ItemFilter` values. A type with no slot is dimmed and ignores clicks. While a type is picked the heading shows its name in bone (`ItemFilterRules.HeaderText`) and a torch cross that clears it. `ResetToAll()` on every `OnScreenOpen` (no event, closes the menu); `FilterChanged` → `InventoryUI` closes the context menu and repaints. The chevron and cross are rotated `Image` strokes (the body font has no such glyphs). The filter glyph sprites in `Art/UI/Inventory/` are no longer used by this screen. |
 | `ItemContextMenuUI` / `ContextMenuRowUI` / `ItemContextMenuRules` | The item context menu (34C) — see Context Menu below. `ItemContextMenuRules.cs` also holds `SplitStackRules` and `TradeGoodsSale` (Sell all trade goods, `CONTAINER_TRADE.md`). |
 | `SplitStackCardUI` | Split stack count card — see Context Menu below |
+| `DocumentWindowUI` / `DocumentText` | The reading window of a readable item (sheet / book / slate) — see Reading window below |
 | `ItemFilter` / `ItemFilterRules` | Pure tab logic: `Classify` (same precedence as `ItemDetailFormatter.GetCategory` — keep the two in sync), `Matches`, `Label`, `HeaderText`. Covered by `ItemFilterRulesTests`. |
 | `ItemSlotUI` | Single inventory slot. Supports drag-and-drop, hover highlight, selection, stack count display. Notifies parent `InventoryUI` on click/drag events. |
 | `ItemRowUI` / `ItemRowRules` | List row of the Inventory tab (`InventoryRow.prefab`, an `ItemSlotUI` subclass: same click / drag / drop): name with "×N" and, after `SetInUse(true)`, the plain words "in use" (`_inUseRoot`, no lozenge: the crafting screen's materials of the picked recipe / in the pot, with the `Raised` fill; reset by `Bind`), type (the category line; the only mark of a quest item, the "quest" badge was removed on the user's call), unit value (no key-stat column: removed on the user's call, stats live in the detail card); selected = 6 px bone bar + `UiSlate.RowSelected` fill (hover = `Raised`). `ItemRowRules` is pure (texts + `CardTop`), covered by `ItemRowRulesTests`. Also the row of the container / trade / give lists (`ShowBuyValue()` after `Bind` = the trader's buy price); cells after the name are anchored to the row's right edge, so the row fits any list width. `CookingUI` uses it too (the materials list). |
@@ -67,7 +68,7 @@ InventoryUI  (IScreenPanel)
   `Editor/UI/ItemContextMenuLayoutBuilder` (`Tools/UI/Build Item Context Menu`, idempotent; also builds the split card,
   the trade screen's Sell all button and the wiring). The old Inventory / Container / Trade context-menu prefabs are gone.
 - **What it lists** = pure `ItemContextMenuRules.Build(ContextMenuHost, ContextMenuFacts)` (`ItemContextMenuRulesTests`):
-  groups split by hairlines; Inventory list `Equip · Use · Put on quick bar | Split stack | Drop` (Drop danger, last);
+  groups split by hairlines; Inventory list `Equip · Read · Use · Put on quick bar | Split stack | Drop` (Drop danger, last);
   paper doll `Unequip · Put on quick bar | Drop`; other list = the transfer verb only (Take / Buy with its total);
   player list on a two-list screen = `Put / Sell | Equip · Put on quick bar | Split stack` (no Use / Drop there).
   Quest / key items (`!CanPlayerPart`) get no Drop / quick bar / transfer; an empty model opens **no** menu (right-click never
@@ -88,6 +89,19 @@ InventoryUI  (IScreenPanel)
 - Blocker: a transparent full-screen `Image` + `AnyButtonClickListener` made by the menu (Inventory: just above the
   `Menus` branch, so the docked quick bar stays clickable). The chevron is two `Image` strokes (the body font has no "›").
 - `ContextMenuRowUI`: 42 px row, hover = `UiSlate.RowSelected` fill + 6 px bone bar, label bone / danger / disabled.
+
+## Reading window (spec-readable-documents)
+
+An item with a `DocumentSO` (`ItemSO.document`, `ScriptableObjects/Items/CLAUDE.md` → Documents) opens in `DocumentWindowUI`
+(`Prefabs/UI/Inventory/DocumentWindow.prefab`, built by `Tools/UI/Build Document Window`): `InventoryUI.ReadItem(slot)`, from a
+double-click, the menu's Read row or the card's Read button. **Inventory tab only**: a double-click in a container / trade list still moves the item.
+
+- **Double-click order:** Equip, then Read, then Use. A recipe is therefore shown, and its window has **Learn** (`DocumentText.UseVerb`).
+- **Pages:** one TMP text in `TextOverflowModes.Page`, cut at `<page>` and wherever a page is full; a book's facing page holds the same text one page on.
+  The page texts sit under `UiTextScaleIgnore`: the window sizes them itself, so larger text runs on to more pages and never shrinks.
+  TMP marks letters of the pages not on show as `isVisible = false`: a check has to turn the pages (`DocumentTextTests`).
+- **Closing:** Esc (`UiCancelGuard`), Close, a click beside the page, the tab closing or changing, the item leaving the inventory.
+- World objects that ask for a decision (`ReadableObject`, a dialogue with choices) are something else and don't use it.
 
 ## Paper Doll (Equipment)
 
