@@ -13,18 +13,16 @@ MonoBehaviour:
   m_Name: Document_Notice_Hunting
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 2
   _heading: Notice of Work
   _pages:
   - 'To Corvin Ash, at the hunting camp.
 
 
-    The garrison eats meat every day, and I will not have it told to eat less. Send more.
+    The garrison needs more meat. From this week, send more deer to the kitchens.
 
 
-    You will have the same arrows as last month. An arrow lost is an arrow owed, and I have the figures.
-
-
-    If the deer have gone further off, walk further.'
+    You get the same number of arrows as last month. Your hunters pay for the ones they lose.'
   _signature: 'Voss
 
     Warden of Alderath Camp'

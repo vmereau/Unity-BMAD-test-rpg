@@ -43,10 +43,18 @@ right-click menu and a **Read** button on the card open `DocumentWindowUI`: a sh
 
 Folded Note, Brann's Grain Tally, Brann's Dock Tally (slate), Blank Bills of Lading, the Warden's four notices, the four recipes, the Old Ledger (book).
 
+## Revision (2026-12-25, after the user read them)
+
+- The texts looked printed: each writer now has a handwriting face (`DocumentHand`), and Brann's slate and slips are in grainy chalk.
+- Voss's notices were written in aphorisms, which nothing in his character sheet asks for: rewritten as plain orders.
+- The ledger's title is "Debts"; each man's account is a table (Cost, Paid, Owes), with a last page of what is still owed.
+
 ## Verification
 
 - EditMode: 4,729 tests on the final game code, 4,727 passed; the 2 failures were a wrong check inside the new `DocumentTextTests`, corrected
   and run again (18 / 18). They turn through every document at 100 % and 200 % text size and find each letter shown exactly once, inside its page.
+- Revision: full EditMode run 4,729 / 4,731, the 2 failures in the document tests. Two were the test's own measuring; the third, found on the rerun,
+  was real ("Cost" touched "Paid" at 200 %) and is fixed; `DocumentTextTests` + `ItemContextMenuRulesTests` then 42 / 42. Pages looked at in Play at 100 %.
 - Play (Test Sandbox): double-click, Read button, sheet / book / slate, page turning with arrows and A / D, Esc closing only the window, J and I while
   reading, the right-click Read row, a click on and beside the page, Learn on an unknown recipe, Learn disabled on a known one, the item removed while it is read.
 

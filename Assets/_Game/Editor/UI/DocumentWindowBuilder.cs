@@ -24,6 +24,19 @@ namespace Game.Editor
         private const string ActionsPrefab = "Assets/_Game/Prefabs/UI/Inventory/InventoryDetailActions.prefab";
         private const string Art = "Assets/_Game/Art/UI/Documents/UI_Document_";
 
+        private const string ChalkMaterial = "Assets/_Game/Art/UI/Fonts/Schoolbell SDF Chalk.mat";
+        private const string ChalkGrain = "Assets/_Game/Art/UI/Documents/T_ChalkGrain.png";
+
+        /// <summary>Handwriting per <see cref="DocumentHand"/>: font file, its size and its line pitch, both against the 28 px of the page text.</summary>
+        private static readonly (DocumentHand hand, string face, float scale, float pitch)[] Hands =
+        {
+            (DocumentHand.Neat, "NothingYouCouldDo", 1.1f, 1.4f),
+            (DocumentHand.Rough, "ReenieBeanie", 1.45f, 1.4f),
+            (DocumentHand.Warden, "LaBelleAurore", 1.25f, 1.35f),
+            (DocumentHand.Clerk, "CedarvilleCursive", 1.05f, 1.25f),
+            (DocumentHand.Chalk, "Schoolbell", 1.25f, 1.6f),
+        };
+
         private const float ScrimAlpha = 0.78f;
         private const float PageRise = 32f;   // the page stands this far above the middle: room for the buttons
         private const float BarBottom = 26f, BarH = 48f;
@@ -31,8 +44,14 @@ namespace Game.Editor
         [MenuItem("Tools/UI/Build Document Window")]
         public static string Build()
         {
-            var hand = SlateFonts.EnsureMapFont();
-            if (hand == null) return "ERROR: the written-hand font could not be built";
+            var fonts = new TMP_FontAsset[Hands.Length];
+            for (int i = 0; i < Hands.Length; i++)
+            {
+                fonts[i] = SlateFonts.EnsureHandFont(Hands[i].face);
+                if (fonts[i] == null) return $"ERROR: the font {Hands[i].face} could not be built";
+            }
+            var chalk = EnsureChalk(fonts[System.Array.FindIndex(Hands, h => h.hand == DocumentHand.Chalk)]);
+            if (chalk == null) return $"ERROR: {ChalkGrain} not found (run python Tools/UI/build_document_art.py)";
             foreach (DocumentLook look in System.Enum.GetValues(typeof(DocumentLook)))
             {
                 string error = ImportArt(Art + look + ".png");
@@ -41,7 +60,7 @@ namespace Game.Editor
             foreach (string path in new[] { InventoryPrefab, ActionsPrefab })
                 if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null) return "ERROR: " + path + " not found";
 
-            BuildWindow(hand);
+            BuildWindow(fonts, chalk);
             string read = AddReadButton();
             if (read != null) return "ERROR: " + read;
             var window = AssetDatabase.LoadAssetAtPath<GameObject>(WindowPrefab).GetComponent<DocumentWindowUI>();
@@ -73,8 +92,33 @@ namespace Game.Editor
             return null;
         }
 
-        private static void BuildWindow(TMP_FontAsset hand)
+        /// <summary>The chalk letters' material: the font's own atlas, eaten by a grain. Made once; a hand tune survives.</summary>
+        private static Material EnsureChalk(TMP_FontAsset font)
         {
+            var importer = AssetImporter.GetAtPath(ChalkGrain) as TextureImporter;
+            if (importer == null) return null;
+            if (importer.wrapMode != TextureWrapMode.Repeat || !importer.alphaIsTransparency)
+            {
+                importer.wrapMode = TextureWrapMode.Repeat;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = true;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                importer.SaveAndReimport();
+            }
+            var material = AssetDatabase.LoadAssetAtPath<Material>(ChalkMaterial);
+            if (material != null) return material;
+            material = new Material(font.material) { shader = Shader.Find("TextMeshPro/Distance Field") }; // the mobile one has no face texture
+            material.SetTexture("_FaceTex", AssetDatabase.LoadAssetAtPath<Texture2D>(ChalkGrain));
+            material.SetTextureScale("_FaceTex", new Vector2(2f, 1.5f));
+            material.SetFloat("_FaceDilate", 0.12f);
+            material.SetFloat("_OutlineSoftness", 0.08f);
+            AssetDatabase.CreateAsset(material, ChalkMaterial);
+            return material;
+        }
+
+        private static void BuildWindow(TMP_FontAsset[] fonts, Material chalk)
+        {
+            var hand = fonts[0];
             B.EditPrefab(WindowPrefab, "DocumentWindow", root =>
             {
                 var rt = (RectTransform)root.transform;
@@ -94,6 +138,18 @@ namespace Game.Editor
                 Look(rt, looks, 2, DocumentLook.Slate, new Vector2(720f, 900f), UiSlate.Chalk, hand,
                     new Rect(104f, 100f, 512f, 700f));
                 sheet.gameObject.SetActive(true); // the preview look
+
+                var hands = so.FindProperty("_hands");
+                hands.arraySize = Hands.Length;
+                for (int i = 0; i < Hands.Length; i++)
+                {
+                    var entry = hands.GetArrayElementAtIndex(i);
+                    entry.FindPropertyRelative("Hand").intValue = (int)Hands[i].hand;
+                    entry.FindPropertyRelative("Font").objectReferenceValue = fonts[i];
+                    entry.FindPropertyRelative("Material").objectReferenceValue = Hands[i].hand == DocumentHand.Chalk ? chalk : null;
+                    entry.FindPropertyRelative("Scale").floatValue = Hands[i].scale;
+                    entry.FindPropertyRelative("LinePitch").floatValue = Hands[i].pitch;
+                }
 
                 var bar = B.Child(rt, "Bar");
                 bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(0.5f, 0f);

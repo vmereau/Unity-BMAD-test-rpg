@@ -103,7 +103,7 @@ asset in git) holding ASCII, Latin-1, Latin Extended-A and `– — ‘ ’ “ 
 falls back to `LiberationSans SDF`. A character added to UI strings outside that set: add it to `SlateFonts.BodyExtras`
 and rerun the tool, which completes the atlas in place. **Never delete the asset to rebuild it**: every Slate text
 points at its GUID, and a new asset gets a new one. `IMFellEnglish-Italic SDF.asset` (static, 1024², ASCII + Latin-1 +
-`‘ ’ “ ” … – —`, Liberation fallback) is the hand of the parchment map and of the documents the player reads.
+`‘ ’ “ ” … – —`, Liberation fallback) is the parchment map's hand only.
 Both are built by `SlateFonts` (`Editor/UI/`), whose `Tools/UI/Apply Slate Body Font` also swaps Liberation Sans for
 the body face in the Slate & Bone prefabs and `UICanvas` subtrees (idempotent; the builders' body constant points to
 it). A shared prefab that non-Slate screens also use (`Common/ActionButton`) stays on Liberation; its instances inside
@@ -200,6 +200,11 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 ---
 
 ## Document pages (`Documents/`)
+
+**Handwriting:** one face per `DocumentHand`, each a static SDF (ASCII, curly quotes, dashes) built by `SlateFonts.EnsureHandFont`: `NothingYouCouldDo`
+(Neat), `ReenieBeanie` (Rough), `LaBelleAurore` (Voss), `CedarvilleCursive` (the clerk), all SIL OFL, and `Schoolbell` (Chalk, Apache 2.0), licences beside
+them. Size and line pitch per hand: `DocumentWindowBuilder.Hands`. `Schoolbell SDF Chalk.mat` eats the letters with `Documents/T_ChalkGrain.png` (full
+`TextMeshPro/Distance Field` shader, the mobile one has no face texture); it is made once, tune it by hand.
 
 `UI_Document_Sheet` / `_Book` / `_Slate.png`: blank pages of the reading window, drawn by `Tools/UI/build_document_art.py` (Pillow). A painted page can replace
 one in place: same proportions, **no writing in the picture** (Unity draws the text), sides a multiple of 4 px, transparent round the shape. If its margins

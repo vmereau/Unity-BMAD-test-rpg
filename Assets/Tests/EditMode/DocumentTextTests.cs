@@ -16,7 +16,7 @@ namespace Tests.EditMode
         private const string DocumentsFolder = "Assets/_Game/Data/Items/Documents";
         private const string ItemsFolder = "Assets/_Game/Data/Items";
 
-        private const float SLACK = 14f; // a swash letter leans a little out of its line (5 px at 28)
+        private const float SLACK = 14f; // a swash letter leans a little out of its line; at 100 %, well inside the page margin
 
         private static IEnumerable<T> Assets<T>(string folder) where T : Object =>
             AssetDatabase.FindAssets($"t:{typeof(T).Name}", new[] { folder })
@@ -44,6 +44,21 @@ namespace Tests.EditMode
         {
             Assert.AreEqual("", DocumentText.Compose(null, null, null));
             Assert.AreEqual("", DocumentText.Compose(null));
+        }
+
+        [Test]
+        public void Row_SetsCellsInColumns_AndLinesUpTheFigures()
+        {
+            Assert.AreEqual("no table here", DocumentText.Row("no table here"));
+            Assert.AreEqual("Bread<pos=56%><mspace=0.55em>  5</mspace>", DocumentText.Row("Bread | 5 |"));
+            Assert.AreEqual("Work<pos=78%><mspace=0.55em>  3</mspace>", DocumentText.Row("Work | | 3"));
+            Assert.AreEqual("Rusk<pos=56%>Cost<pos=78%>Paid", DocumentText.Row("Rusk | Cost | Paid"));
+        }
+
+        [Test]
+        public void Compose_DrawsARuleUnderTheRowBeforeIt()
+        {
+            Assert.AreEqual("a<pos=78%>b\n<u>c<pos=78%>d</u>\ntext", DocumentText.Compose("", new[] { "a|b\nc|d\n---\ntext" }, ""));
         }
 
         // ── Page turning ─────────────────────────────────────────────────────
@@ -128,9 +143,14 @@ namespace Tests.EditMode
         public void EveryDocument_IsWrittenWithTheFontsGlyphs()
         {
             var window = AssetDatabase.LoadAssetAtPath<GameObject>(WindowPrefab);
-            var font = window.GetComponentsInChildren<TMP_Text>(true).First(t => t.name == "Page").font;
+            var hands = new SerializedObject(window.GetComponent<DocumentWindowUI>()).FindProperty("_hands");
+            var fonts = Enumerable.Range(0, hands.arraySize).Select(i => hands.GetArrayElementAtIndex(i)).ToDictionary(
+                h => (DocumentHand)h.FindPropertyRelative("Hand").intValue, h => (TMP_FontAsset)h.FindPropertyRelative("Font").objectReferenceValue);
+            foreach (DocumentHand hand in System.Enum.GetValues(typeof(DocumentHand)))
+                Assert.IsTrue(fonts.ContainsKey(hand) && fonts[hand] != null, $"the window has no font for {hand}");
             foreach (var document in Assets<DocumentSO>(DocumentsFolder))
             {
+                var font = fonts[document.Hand];
                 string plain = string.Join("", document.Pages) + document.Heading + document.Signature;
                 foreach (char c in plain.Where(c => c != '\n' && c != '\r'))
                     Assert.IsTrue(font.HasCharacter(c), $"{document.name}: '{c}' is not in {font.name}");
@@ -141,6 +161,7 @@ namespace Tests.EditMode
         [TestCase(2f)]
         public void EveryDocument_ShowsAllItsTextOverItsPages(float textScale)
         {
+            float slack = SLACK * textScale;
             var canvas = new GameObject("Canvas", typeof(Canvas));
             var window = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(WindowPrefab), canvas.transform);
             try
@@ -168,10 +189,13 @@ namespace Tests.EditMode
                                 if (!c.isVisible) continue;
                                 string where = $"{document.name} at {textScale}: '{c.character}' ({i}, page {c.pageNumber + 1})";
                                 Assert.IsTrue(seen.Add(i), where + " shown twice");
-                                Assert.LessOrEqual(c.topRight.x, box.xMax + SLACK, where);
-                                Assert.GreaterOrEqual(c.bottomLeft.x, box.xMin - SLACK, where);
-                                Assert.LessOrEqual(c.topLeft.y, box.yMax + SLACK, where);
-                                Assert.GreaterOrEqual(c.bottomLeft.y, box.yMin - SLACK, where);
+                                var previous = i > 0 ? page.textInfo.characterInfo[i - 1] : default;
+                                if (i > 0 && previous.lineNumber == c.lineNumber && previous.pageNumber == c.pageNumber) // a cell must not run into the next column
+                                    Assert.GreaterOrEqual(c.origin, previous.xAdvance - 1f, where + " drawn over the letter before it");
+                                Assert.LessOrEqual(c.topRight.x, box.xMax + slack, where);
+                                Assert.GreaterOrEqual(c.bottomLeft.x, box.xMin - slack, where);
+                                Assert.LessOrEqual(c.topLeft.y, box.yMax + slack, where);
+                                Assert.GreaterOrEqual(c.bottomLeft.y, box.yMin - slack, where);
                             }
                             Assert.Greater(seen.Count, before, $"{document.name} at {textScale}: blank page");
                         }

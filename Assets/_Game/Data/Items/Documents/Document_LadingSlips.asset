@@ -13,30 +13,31 @@ MonoBehaviour:
   m_Name: Document_LadingSlips
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 3
   _heading: 'The Company
 
     Bill of Lading'
   _pages:
   - 'Shipped from
 
-    ______________________
+    ______________
 
 
     Carried by
 
-    ______________________
+    ______________
 
 
     Goods and count
 
-    ______________________
+    ______________
 
-    ______________________
+    ______________
 
-    ______________________
+    ______________
 
 
     Counted and signed
 
-    ______________________'
+    ______________'
   _signature: 

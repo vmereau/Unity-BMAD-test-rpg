@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Document_Recipe_ShortIronSword
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 1
   _heading: Short Iron Sword
   _pages:
   - 'Two iron ingots, no fewer.

@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: Document_Notice_Farm
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 2
   _heading: Notice of Work
   _pages:
   - 'To Reeve Pell, at the farm.
 
 
-    The tithe barn will be fuller by the next count.
+    The tithe barn is short at every count. I want it full by the next one.
 
 
-    You tell me the sacks go missing in the night. I don''t pay for reasons. What the barn is short, the farm owes, and I will find it in the farm''s bread if I find it nowhere else.
+    You report that sacks go missing at night. Find out who takes them, and send me the name.
 
 
-    Count again. Then find who is making you count again.'
+    Until then, the farm pays for every missing sack.'
   _signature: 'Voss
 
     Warden of Alderath Camp'

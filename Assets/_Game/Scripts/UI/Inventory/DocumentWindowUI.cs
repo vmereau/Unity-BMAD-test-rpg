@@ -32,8 +32,22 @@ namespace Game.UI
             public TMP_Text FacingPage;
         }
 
+        [Serializable]
+        private struct HandView
+        {
+            public DocumentHand Hand;
+            public TMP_FontAsset Font;
+            [Tooltip("Empty: the font's own.")]
+            public Material Material;
+            [Tooltip("Written faces differ a lot in size at the same point size.")]
+            public float Scale;
+            [Tooltip("From one line to the next, in text sizes (before the hand's scale): the faces' own spacing is anything.")]
+            public float LinePitch;
+        }
+
         [SerializeField] private LookView[] _looks;
-        [Tooltip("Size of the document's text at 100 %.")]
+        [SerializeField] private HandView[] _hands;
+        [Tooltip("Size of the document's text at 100 %, times its hand's scale.")]
         [SerializeField] private float _textSize = 28f;
         [Tooltip("The row of buttons: a click between two of them must not close the window.")]
         [SerializeField] private RectTransform _bar;
@@ -47,6 +61,7 @@ namespace Game.UI
         private InputSystem_Actions _input;
         private Action _onUse;
         private LookView _active;
+        private float _handScale = 1f;
         private int _perView = 1;
         private int _pageCount = 1;
         private int _view;
@@ -164,11 +179,46 @@ namespace Game.UI
                 return;
             }
             _perView = _active.FacingPage != null ? DocumentText.PagesPerView(document.Look) : 1;
+            WriteIn(document.Hand);
             string text = DocumentText.Compose(document);
             _active.Page.text = text;
             if (_active.FacingPage != null) _active.FacingPage.text = text; // the same text, one page further on
             _view = 0;
             Lay(textScale);
+        }
+
+        private void WriteIn(DocumentHand hand)
+        {
+            _handScale = 1f;
+            if (_hands == null) return;
+            foreach (HandView view in _hands)
+            {
+                if (view.Hand != hand || view.Font == null) continue;
+                _handScale = view.Scale > 0f ? view.Scale : 1f;
+                SetHand(_active.Page, view);
+                if (_active.FacingPage != null) SetHand(_active.FacingPage, view);
+                return;
+            }
+            GameLog.Warn(TAG, $"No font for the hand {hand}");
+        }
+
+        /// <summary>TMP's line spacing (1/100 em, added to the face's own) that gives the hand its line pitch.</summary>
+        private static float LineSpacing(HandView view)
+        {
+            var face = view.Font.faceInfo;
+            if (view.LinePitch <= 0f || view.Scale <= 0f || face.pointSize <= 0f) return 0f;
+            return (view.LinePitch / view.Scale - face.lineHeight / face.pointSize) * 100f;
+        }
+
+        private static void SetHand(TMP_Text text, HandView view)
+        {
+            text.font = view.Font;
+            text.lineSpacing = LineSpacing(view);
+            text.fontSharedMaterial = view.Material != null ? view.Material : view.Font.material;
+            // A material of its own has a grain: spread it over the page, not once per letter.
+            var mapping = view.Material != null ? TextureMappingOptions.Paragraph : TextureMappingOptions.Character;
+            text.horizontalMapping = mapping;
+            text.verticalMapping = mapping;
         }
 
         private void HandleTextScaleChanged(float scale)
@@ -181,8 +231,9 @@ namespace Game.UI
         {
             int page = DocumentText.FirstPage(_view, _perView);
             int oldCount = _pageCount;
-            _active.Page.fontSize = _textSize * textScale;
-            if (_active.FacingPage != null) _active.FacingPage.fontSize = _textSize * textScale;
+            float size = _textSize * _handScale * textScale;
+            _active.Page.fontSize = size;
+            if (_active.FacingPage != null) _active.FacingPage.fontSize = size;
             _active.Page.ForceMeshUpdate(true);
             _pageCount = Mathf.Max(1, _active.Page.textInfo.pageCount);
             if (oldCount > 1 && page > 1) page = Mathf.RoundToInt((float)page / oldCount * _pageCount);

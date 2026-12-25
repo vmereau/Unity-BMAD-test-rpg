@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: Document_Notice_Quarry
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 2
   _heading: Notice of Work
   _pages:
   - 'To Overseer Dace, at the quarry.
 
 
-    The fort is short of stone. From this week the quarry''s count goes up, and it stays up.
+    The fort needs more stone. From this week, the quarry sends up a tenth more blocks.
 
 
-    You will not write to me about hands. You have the hands you have. A man who can''t cut can haul, and a man who can''t haul still eats, and his bread goes on his debt.
+    You get no extra men for it.
 
 
-    The door in the south face stays shut.'
+    Any man who misses his count has the day''s bread added to his debt.'
   _signature: 'Voss
 
     Warden of Alderath Camp'

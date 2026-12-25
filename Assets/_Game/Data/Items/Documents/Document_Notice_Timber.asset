@@ -13,18 +13,19 @@ MonoBehaviour:
   m_Name: Document_Notice_Timber
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 2
   _heading: Notice of Work
   _pages:
   - 'To Gorm Holl, at the wood camp.
 
 
-    More logs than last month. The walls want them, the sheds want them, and the kitchens burn what is left.
+    I need more logs than last month, for the palisade and the sheds.
 
 
-    I am taking hands from you for other work. The count does not change because of it.
+    I am also taking some of your men for other work. The count stays the same without them.
 
 
-    I have read what you say about the trees. A tree falls where it is cut to fall. Cut better.'
+    If logs are missing, their cost goes on your men''s debts.'
   _signature: 'Voss
 
     Warden of Alderath Camp'

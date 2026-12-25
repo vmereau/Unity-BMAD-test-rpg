@@ -100,6 +100,7 @@ double-click, the menu's Read row or the card's Read button. **Inventory tab onl
 - **Pages:** one TMP text in `TextOverflowModes.Page`, cut at `<page>` and wherever a page is full; a book's facing page holds the same text one page on.
   The page texts sit under `UiTextScaleIgnore`: the window sizes them itself, so larger text runs on to more pages and never shrinks.
   TMP marks letters of the pages not on show as `isVisible = false`: a check has to turn the pages (`DocumentTextTests`).
+- **Hands:** `_hands` gives each `DocumentHand` its font, material, size and line pitch; tables are set by `DocumentText.Row` (`Art/UI/CLAUDE.md` → Document pages).
 - **Closing:** Esc (`UiCancelGuard`), Close, a click beside the page, the tab closing or changing, the item leaving the inventory.
 - World objects that ask for a decision (`ReadableObject`, a dialogue with choices) are something else and don't use it.
 

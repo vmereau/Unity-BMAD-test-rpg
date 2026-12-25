@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Document_Recipe_AppleTroutSandwich
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 1
   _heading: Trout and Apple
   _pages:
   - 'One river trout.

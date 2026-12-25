@@ -13,99 +13,126 @@ MonoBehaviour:
   m_Name: Document_OldLedger
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 1
-  _heading: Debts, and What Was Paid
+  _hand: 3
+  _heading: Debts
   _pages:
-  - 'Dobb, for passage, 40.
+  - 'Dobb | Cost | Paid
 
-    Paid, 3.
+    ---
 
-    Boots, 6.
+    Passage | 40 |
 
-    Bread, 5.
+    Boots | 6 |
 
-    Owes 48.
+    Bread | 5 |
 
+    Work | | 3
 
-    Rusk, for passage, 40.
+    ---
 
-    Paid, 4.
+    Owes | 48 |
 
-    A broken shovel, 7.
+    Medicine | 8 |
 
-    Bread, 5.
+    Bread | 5 |
 
-    Owes 48.
+    Work | | 3
 
+    ---
 
-    Thorley, for passage, 40.
+    Owes | 58 |
 
-    Paid, 9.
+    Boots sold | | 2
 
-    Bread, 5.
+    ---
 
-    Owes 36.'
-  - 'Dobb, 48.
-
-    Paid, 3.
-
-    Medicine, 8.
-
-    Bread, 5.
-
-    Owes 58.
+    Owes | 56 |
 
 
-    Rusk, 48.
+    Died in the cold week. His brother takes on the debt.'
+  - 'Rusk | Cost | Paid
 
-    Paid, 4.
+    ---
 
-    Bread, 5.
+    Passage | 40 |
 
-    Owes 49.
+    Shovel | 7 |
 
+    Bread | 5 |
 
-    Thorley, 36.
+    Work | | 4
 
-    Paid, 9.
+    ---
 
-    Bread, 5.
+    Owes | 48 |
 
-    A blanket, 7.
+    Bread | 5 |
 
-    Owes 39.'
-  - 'Dobb, 58.
+    Work | | 4
 
-    Died in the cold week.
+    ---
 
-    His boots sold back, 2.
+    Owes | 49 |
 
-    Owes 56.
+    Penalty | 5 |
 
+    ---
 
-    Moved to his brother''s page.'
-  - 'Rusk, 49.
-
-    Asked to see the sums.
-
-    For the asking, 5.
-
-    Owes 54.
+    Owes | 54 |
 
 
-    Thorley, 39.
+    The penalty is for asking to see the sums.'
+  - 'Thorley | Cost | Paid
 
-    Paid, 9.
+    ---
 
-    Bread, 5.
+    Passage | 40 |
 
-    Owes 35.
+    Bread | 5 |
+
+    Work | | 9
+
+    ---
+
+    Owes | 36 |
+
+    Bread | 5 |
+
+    Blanket | 7 |
+
+    Work | | 9
+
+    ---
+
+    Owes | 39 |
+
+    Bread | 5 |
+
+    Work | | 9
+
+    ---
+
+    Owes | 35 |
+
+    Passage | 20 |
+
+    ---
+
+    Owes | 55 |
 
 
-    Watch this one. He is getting ahead.'
-  - 'Thorley, 35.
+    He was paying it off too fast. Passage charged again.'
+  - 'Still owed | Coin
 
-    Passage, counted again, 20.
+    ---
 
-    Owes 55.'
-  - The rest of the pages are stuck together with damp.
+    Dobb''s brother | 56
+
+    Rusk | 54
+
+    Thorley | 55
+
+    ---
+
+    Total | 165'
   _signature: 

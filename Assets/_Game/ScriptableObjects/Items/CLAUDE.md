@@ -115,12 +115,16 @@ Keep `description` as flavour text; numeric effects are shown by the detail pane
 
 ## Documents (`DocumentSO`) — spec-readable-documents
 
-`Data/Items/Documents/Document_<Name>.asset` (**Items → Document**): `_look` (Sheet / Book / Slate), `_heading`, `_pages` (one entry starts one page;
+`Data/Items/Documents/Document_<Name>.asset` (**Items → Document**): `_look` (Sheet / Book / Slate), `_hand` (who wrote it: Neat, Rough, Warden, Clerk, Chalk), `_heading`, `_pages` (one entry starts one page;
 a long one runs on by itself), `_signature`. Shown by the reading window (`Scripts/UI/Inventory/CLAUDE.md` → Reading window).
 
 - Every document is opened by an item and every recipe has one (`DocumentTextTests`), so a new `RecipeItemSO` needs its page.
 - A page must agree with the item's `description` and with what NPCs say about it (Brann's tally, the Warden's notices), and only uses the glyphs of
-  `IMFellEnglish-Italic SDF` (Latin-1, curly quotes, dashes).
+  its hand's font (ASCII, curly quotes, dashes).
+- **Table:** `Bread | 5 |` is a row (first cell left, the others in columns of 22 % against the right edge, whole numbers lined up), a line `---` rules under
+  the row above. Keep cells after the first to four letters or three digits, and a first cell to about ten letters: they must still fit at 200 % text (tested).
+- **Say it plainly.** A letter states who, what, how much, by when and what happens otherwise. No riddles, no aphorisms, Voss included: he orders in
+  whole sentences and in the ledger's words (count, cost, debt).
 
 ---
 

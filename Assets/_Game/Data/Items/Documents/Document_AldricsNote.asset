@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Document_AldricsNote
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 0
   _heading: 
   _pages:
   - If you read this, come see me.

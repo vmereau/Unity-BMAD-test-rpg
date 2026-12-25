@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Document_BrannsTally
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 4
   _heading: 
   _pages:
   - 'O.V., 3 sacks, Company stitch, 12 coin.

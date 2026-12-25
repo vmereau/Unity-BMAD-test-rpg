@@ -12,6 +12,10 @@ namespace Game.UI
     public static class DocumentText
     {
         private const string PAGE_BREAK = "<page>";
+        private const char CELL = '|';
+        private const string RULE = "---";
+        private const int COLUMN = 22;      // width of every column but the first, in % of the page
+        private const int DIGITS = 3;       // figures line up on their last digit
         public const string LEARN = "Learn";
         public const string USE = "Use";
 
@@ -28,13 +32,46 @@ namespace Game.UI
                 {
                     if (string.IsNullOrWhiteSpace(page)) continue;
                     if (!first) text.Append(PAGE_BREAK);
-                    text.Append(page.Replace("\r", "").Trim());
+                    text.Append(Lines(page.Replace("\r", "").Trim()));
                     first = false;
                 }
             }
             if (!string.IsNullOrWhiteSpace(signature))
                 text.Append("\n\n<align=right>").Append(signature.Trim()).Append("</align>");
             return text.ToString();
+        }
+
+        /// <summary>A page's lines, its table rows set in columns; a rule goes under the row before it.</summary>
+        private static string Lines(string page)
+        {
+            if (page.IndexOf(CELL) < 0) return page;
+            string[] lines = page.Split('\n');
+            var text = new StringBuilder();
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (lines[i].Trim() == RULE) continue;
+                if (text.Length > 0) text.Append('\n');
+                bool ruled = i + 1 < lines.Length && lines[i + 1].Trim() == RULE;
+                text.Append(ruled ? "<u>" + Row(lines[i]) + "</u>" : Row(lines[i]));
+            }
+            return text.ToString();
+        }
+
+        /// <summary>"Bread | 5 |": the first cell on the left, the others in columns against the right edge.</summary>
+        public static string Row(string line)
+        {
+            if (line.IndexOf(CELL) < 0) return line;
+            string[] cells = line.Split(CELL);
+            var row = new StringBuilder(cells[0].Trim());
+            for (int i = 1; i < cells.Length; i++)
+            {
+                string cell = cells[i].Trim();
+                if (cell.Length == 0) continue;
+                row.Append("<pos=").Append(100 - (cells.Length - i) * COLUMN).Append("%>");
+                if (int.TryParse(cell, out _)) row.Append("<mspace=0.55em>").Append(cell.PadLeft(DIGITS)).Append("</mspace>");
+                else row.Append(cell);
+            }
+            return row.ToString();
         }
 
         public static string Compose(DocumentSO document) =>

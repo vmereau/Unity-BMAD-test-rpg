@@ -119,6 +119,20 @@ namespace Game.Editor
                 MapSampling, MapPadding, MapAtlas);
         }
 
+        /// <summary>
+        /// The handwriting faces of the documents the player reads (spec-readable-documents), all of them free for commercial use
+        /// (licence files beside them): ASCII, typographic quotes and dashes.
+        /// </summary>
+        public static TMP_FontAsset EnsureHandFont(string face)
+        {
+            var chars = new StringBuilder();
+            AppendRange(chars, ' ', '~');
+            chars.Append(MapExtras);
+            var fallback = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(PlaceholderFont);
+            return EnsureStaticFont(FontsFolder + face + ".ttf", FontsFolder + face + " SDF.asset", face + " SDF", chars.ToString(),
+                fallback, MapSampling, MapPadding, MapAtlas);
+        }
+
         [MenuItem("Tools/UI/Apply Slate Body Font")]
         private static void ApplyBodyFontMenu() => Debug.Log($"[SlateFonts] {ApplyBodyFont()}");
 
@@ -264,7 +278,7 @@ namespace Game.Editor
 
             var have = new HashSet<uint>(asset.characterTable.Select(c => c.unicode));
             string wanted = new string(chars.Distinct().Where(c => !have.Contains(c)).ToArray());
-            bool fallbackMissing = fallback != null && !asset.fallbackFontAssetTable.Contains(fallback);
+            bool fallbackMissing = fallback != null && (asset.fallbackFontAssetTable == null || !asset.fallbackFontAssetTable.Contains(fallback)); // null on a new asset
             if (wanted.Length == 0 && !fallbackMissing && asset.atlasPopulationMode == AtlasPopulationMode.Static)
                 return asset;
 

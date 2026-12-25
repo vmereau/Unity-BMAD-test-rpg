@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Document_Recipe_WorkersSandwich
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 0
+  _hand: 0
   _heading: Worker's Sandwich
   _pages:
   - 'Bread.

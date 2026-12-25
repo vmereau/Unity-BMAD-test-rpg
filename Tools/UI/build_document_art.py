@@ -2,6 +2,7 @@
 
 Usage: python Tools/UI/build_document_art.py
 
+Also writes T_ChalkGrain.png, the tiling grain of the chalk letters (alpha: how much chalk stuck).
 Writes Assets/_Game/Art/UI/Documents/UI_Document_{Sheet,Book,Slate}.png, RGBA, blank (Unity draws the text on top) with a soft
 shadow round the shape. Painted versions can replace them in place: keep the canvas proportions and the text areas of
 Editor/UI/DocumentWindowBuilder.cs clear.
@@ -168,7 +169,26 @@ def slate():
     finish(colour * (1 - mask) + stone * mask, smooth(inside + 1.2 * noise(rng, h, w, 30), 0, 1.5), "Slate")
 
 
+def chalk_grain(size=512):
+    """Tiling: white noise blurred on a torus, at two sizes, stretched a little along the stroke of a right hand."""
+    rng = np.random.default_rng(11)
+    fy, fx = np.meshgrid(np.fft.fftfreq(size), np.fft.fftfreq(size), indexing="ij")
+
+    def layer(across, along):
+        u, v = fx * 0.8 - fy * 0.6, fx * 0.6 + fy * 0.8
+        keep = np.exp(-2 * (np.pi * u * along) ** 2 - 2 * (np.pi * v * across) ** 2)
+        out = np.real(np.fft.ifft2(np.fft.fft2(rng.normal(size=(size, size))) * keep))
+        return out / out.std()
+
+    grain = 0.75 * layer(0.8, 1.6) + 0.5 * layer(3, 6)
+    alpha = np.clip(0.78 + 0.42 * grain, 0.08, 1)
+    rgba = np.full((size, size, 4), 255, np.uint8)
+    rgba[..., 3] = (alpha * 255).astype(np.uint8)
+    Image.fromarray(rgba, "RGBA").save(OUT / "T_ChalkGrain.png")
+
+
 if __name__ == "__main__":
+    chalk_grain()
     sheet()
     book()
     slate()

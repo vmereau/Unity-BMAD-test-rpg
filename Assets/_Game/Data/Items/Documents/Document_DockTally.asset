@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Document_DockTally
   m_EditorClassIdentifier: Game::Game.Inventory.DocumentSO
   _look: 2
+  _hand: 4
   _heading: 
   _pages:
   - 'Fog night. Dock man counted 12 out, chalked 10. 6 coin.
