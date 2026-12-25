@@ -32,6 +32,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | A dry joke in place of a complaint |
 | **Tone** | Dry, level |
 | **Vocabulary** | Trade words of the saw, explained |
 | **Quirks** | Dry jokes in place of complaints |

@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Proud, and exact about coins |
 | **Tone** | Terse, gets louder when cornered |
 | **Vocabulary** | Plain working words |
 | **Quirks** | Talks about coin in exact numbers, but never quotes a stranger the price of a fight (Silas sets it); never says how much he owes (since his loss, the man who beat him knows it is the gang's lender) |

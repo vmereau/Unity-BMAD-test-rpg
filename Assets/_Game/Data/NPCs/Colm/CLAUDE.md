@@ -32,6 +32,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Laughs at himself |
 | **Tone** | Warm and quick |
 | **Vocabulary** | Plain working words; names sums |
 | **Quirks** | Laughs at himself; tells you what went wrong before you ask |

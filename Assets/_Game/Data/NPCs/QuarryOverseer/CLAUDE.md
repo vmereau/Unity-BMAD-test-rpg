@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | Counts men in hands and blocks |
 | **Tone** | Hard, practical, tired. All business |
 | **Vocabulary** | Numbers and quotas, mason's words (face, cut, bed, block); calls the player "hands" or "newcomer" |
 | **Quirks** | Talks in tallies; only warms up about good stone; shuts down any question about the south face with "Company business". Short sentences are his trait, but they are whole sentences |

@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Slow, and compares men to stone |
 | **Tone** | Slow, flat, a little proud |
 | **Vocabulary** | Stone and tool words: chisel, seam, wedge, rubble |
 | **Quirks** | Short sentences; compares men to stone |

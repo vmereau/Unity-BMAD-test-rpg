@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Blunt, gives orders |
 | **Tone** | Rude, direct and cold to strangers; still direct, but respectful, to a man who has proved himself |
 | **Vocabulary** | Plain, physical words; fighting terms |
 | **Quirks** | No wasted words; answers a question with an order; never says "please" |

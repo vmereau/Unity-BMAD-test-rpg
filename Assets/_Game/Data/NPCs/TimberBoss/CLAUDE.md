@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | Jokes about the Company to its face |
 | **Tone** | Plain and blunt, with dry jokes; protective of his crew |
 | **Vocabulary** | Felling words: notch, limb, sawpit, drag; "my lads" |
 | **Quirks** | No titles, no flattery; jokes about the Company to its face; goes quiet about the man he lost |

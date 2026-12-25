@@ -32,6 +32,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Frightened, few words |
 | **Tone** | Low, few words |
 | **Vocabulary** | Plain |
 | **Quirks** | Keeps his hand in his shirt |

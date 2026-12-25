@@ -34,6 +34,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | Counts what he has made |
 | **Tone** | Plain and direct, a craftsman talking while he works |
 | **Vocabulary** | Wood, tools, measures |
 | **Quirks** | Counts what he has made (eleven coffins, one pair of crutches) |

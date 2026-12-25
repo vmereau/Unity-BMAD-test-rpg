@@ -32,6 +32,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Sure that things are about to get better |
 | **Tone** | Bright, chatty |
 | **Vocabulary** | Plain words, many of them |
 | **Quirks** | Sure that things are about to get better |

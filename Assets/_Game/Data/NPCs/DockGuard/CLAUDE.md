@@ -36,6 +36,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Ends on the rule |
 | **Tone** | Short, official, tired of saying it |
 | **Vocabulary** | Plain, regulations and hours |
 | **Quirks** | Quotes the closing time; says every rule as if he has said it a thousand times, because he has |

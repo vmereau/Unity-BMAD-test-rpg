@@ -32,6 +32,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Exaggerates, because he is tired |
 | **Tone** | Fast, exasperated |
 | **Vocabulary** | Plain words, big exaggerations |
 | **Quirks** | Repeats what the guard's sergeant told him, outraged |

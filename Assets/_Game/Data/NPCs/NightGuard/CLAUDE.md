@@ -32,6 +32,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Pretends that everything is part of the patrol |
 | **Tone** | Loud and friendly, half asleep |
 | **Vocabulary** | Casual |
 | **Quirks** | Forgets what he was saying; pretends that everything is part of the patrol |

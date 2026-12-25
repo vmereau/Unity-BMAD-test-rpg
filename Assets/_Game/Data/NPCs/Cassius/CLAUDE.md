@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | Mocks everybody beneath him |
 | **Tone** | Mocking, lazy, sure of himself |
 | **Vocabulary** | Smooth, a little showy; the gang's words for workers ("labourer", "Company dog") |
 | **Quirks** | Calls the player "labourer"; never says the player's name |

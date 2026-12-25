@@ -36,6 +36,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Says sorry for everything |
 | **Tone** | Polite, anxious, apologetic even when giving an order |
 | **Vocabulary** | Plain soldier's words |
 | **Quirks** | Says "sorry" and "please" (no other guard does); blames the rules ("I don't make the hours"); repeats himself when cornered ("That's all. Please. That's all it is.") |
