@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Possessive: says what is his first |
 | **Tone** | Blunt, possessive, quietly threatening |
 | **Vocabulary** | Plain; "mine" comes up a lot; thinks in debts and favours owed |
 | **Quirks** | Says what's his before anything else; threats are practical, never theatrical; calls the player "newcomer", never adventurer |

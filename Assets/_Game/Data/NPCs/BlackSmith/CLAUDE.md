@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | Grumbles about bad iron |
 | **Tone** | Gruff but fair; warms up when he talks shop |
 | **Vocabulary** | Smith's words: heat, quench, temper, stock, anvil. Swears like a man who has burned his hands too often |
 | **Quirks** | Closes a thought with "aye" now and then (at most once a line, never every line); talks about metal as if it has moods; grumbles about Company iron and Company prices |

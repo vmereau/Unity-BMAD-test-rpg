@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Educated |
+| **Main trait** | Contempt |
 | **Tone** | Contemptuous, calm, final |
 | **Vocabulary** | The ledger's words: debt, output, cost. Talks about people as numbers |
 | **Quirks** | Never says please or thanks; never repeats himself; states outcomes as facts; speaks in whole, unhurried sentences, a man who never needs to raise his voice |

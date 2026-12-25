@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | Answers a question with a question |
 | **Tone** | Warm and welcoming on the surface; careful and measured underneath |
 | **Vocabulary** | Common folk speech with an innkeeper's hospitality, occasionally too precise for a simple cook |
 | **Quirks** | Wipes the serving table even when it is already clean; answers questions with questions; turns the talk back to the guest; never volunteers information unprompted |

@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Worries about the player before himself |
 | **Tone** | Soft, weary, friendly. Grateful for small kindness |
 | **Vocabulary** | Simple working words; talks about people more than places |
 | **Quirks** | Worries about the player before himself; plays down his own hurt with a small tired joke; never asks outright for help, he says what he'd be grateful for; hesitates (one "...") only when he is hurt |
