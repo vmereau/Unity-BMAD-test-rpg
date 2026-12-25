@@ -10,6 +10,6 @@ are written into the game.
 | 2 | WarehouseManager, Doctor, Innkeeper, Silas, RacketGuard | applied 2026-12-25 |
 | 3 | BarnGuard, BarnWorker, FieldHand, Wat, KitchenHand | applied 2026-12-25 |
 | 4 | Carpenter, Colm, Jory, Ansel, Piers | read 2026-12-25, nothing to change |
-| 5 | Emmet, Ebb, Gorm, Jean, Cassius | proposed 2026-12-25 |
-| 6 | QuarryOverseer, TimberBoss, GateGuard, NightGuard, DockGuard | proposed 2026-12-25 |
-| 7 | GangDoorman, CompanyGuard, UnderkeepDay, UnderkeepNight, and the shared lines (`Barks/`, `Shared/`) | to do |
+| 5 | Emmet, Ebb, Gorm, Jean, Cassius | applied 2026-12-25 |
+| 6 | QuarryOverseer, TimberBoss, GateGuard, NightGuard, DockGuard | applied 2026-12-25 |
+| 7 | GangDoorman, CompanyGuard, UnderkeepDay, UnderkeepNight, and the shared lines (`Barks/`, `Shared/`) | proposed 2026-12-25 (Ketch only; the rest needs no change) |

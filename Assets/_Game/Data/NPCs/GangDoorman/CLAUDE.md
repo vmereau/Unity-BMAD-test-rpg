@@ -36,6 +36,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Flat, few words |
 | **Tone** | Flat, unhurried; a quiet threat he never raises his voice for |
 | **Vocabulary** | Few, plain words; short sentences and fragments ("Nets. Drying.") |
 | **Quirks** | States the obvious as if it ends the matter ("Walls are dull."); passes decisions up to Brann ("If he wants you, he'll call."); speaks of himself through the door ("the door doesn't talk") |

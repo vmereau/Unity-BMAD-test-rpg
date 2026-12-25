@@ -38,6 +38,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Orders only |
 | **Tone** | Flat orders from bored men |
 | **Vocabulary** | Imperatives; calls arrivals "new meat" |
 | **Quirks** | Never explains anything; would rather shove than talk; every line is about getting you moving |
