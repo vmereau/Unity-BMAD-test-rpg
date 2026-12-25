@@ -15,7 +15,7 @@ namespace Game.Editor.Characters
     /// <summary>
     /// Fits and checks a <c>LeftArm</c> layer pose for a held shield (spec-sword-drawn-animation-polish): nine constant
     /// left-arm muscles over a base clip, through the same two-layer mix the Animator runs (base clip + arm clip under
-    /// <c>LeftArmMask</c>), so that a shield in <c>LeftWeaponSocket</c> with <see cref="ShieldSO.heldPose"/> stands upright,
+    /// <c>LeftArmMask</c>), so that a shield on its mount with <see cref="ShieldSO.HeldPoseOn"/> stands upright,
     /// faces a chosen direction and sits at a chosen spot. Called from the Unity MCP (<c>execute_code</c>); the result of
     /// <see cref="Fit"/> goes into <see cref="OffhandArmLayerBuilder.ShieldLowReady"/> by hand.
     /// Shield frame (Prefabs/Items/CLAUDE.md): <c>Drawn</c> +Z = front face, +Y = up, origin = grip.
@@ -132,7 +132,7 @@ namespace Game.Editor.Characters
             foreach (string path in clips)
             {
                 AnimationClip clip = LoadClip(path);
-                float yawMin = 999f, yawMax = -999f, pitchMin = 999f, pitchMax = -999f, tilt = 0f, low = 999f, high = -999f;
+                float yawMin = 999f, yawMax = -999f, pitchMin = 999f, pitchMax = -999f, tilt = 0f, low = 999f, high = -999f, depth = 0f, depthAt = 0f;
                 int samples = Mathf.Max(1, Mathf.RoundToInt(clip.length * 10f));
                 for (int k = 0; k < samples; k++)
                 {
@@ -142,10 +142,12 @@ namespace Game.Editor.Characters
                     pitchMin = Mathf.Min(pitchMin, r.FacePitch); pitchMax = Mathf.Max(pitchMax, r.FacePitch);
                     tilt = Mathf.Max(tilt, r.Tilt);
                     low = Mathf.Min(low, r.Grip.y); high = Mathf.Max(high, r.Grip.y);
+                    float inside = rig.BodyDepth();
+                    if (inside > depth) { depth = inside; depthAt = (float)k / samples; }
                 }
                 report.AppendLine(string.Format(CultureInfo.InvariantCulture,
-                    "  {0}: face yaw {1:F0}..{2:F0}, pitch {3:F0}..{4:F0}, at most {5:F0} from upright, grip height {6:F2}..{7:F2}",
-                    clip.name, yawMin, yawMax, pitchMin, pitchMax, tilt, low, high));
+                    "  {0}: face yaw {1:F0}..{2:F0}, pitch {3:F0}..{4:F0}, at most {5:F0} from upright, grip height {6:F2}..{7:F2}, at least {8:F1} cm into the body (at {9:F2})",
+                    clip.name, yawMin, yawMax, pitchMin, pitchMax, tilt, low, high, depth * 100f, depthAt));
             }
             return report.ToString();
         }
@@ -164,6 +166,11 @@ namespace Game.Editor.Characters
             private readonly Animator _animator;
             private readonly AvatarMask _mask;
             private readonly AnimationClip _armClip;
+            private readonly Mesh _baked = new Mesh();
+            private readonly List<Vector3> _shieldPoints = new List<Vector3>(); // Drawn space
+            private readonly List<int> _near = new List<int>();
+            private SkinnedMeshRenderer _body;
+            private bool[] _heldArm; // per body vertex: the left arm, which the shield may touch
             public Transform Drawn { get; }
 
             public Rig(string shieldName, bool forRender)
@@ -199,11 +206,16 @@ namespace Game.Editor.Characters
                     var shield = AssetDatabase.LoadAssetAtPath<ShieldSO>(SHIELDS + shieldName + ".asset");
                     if (shield == null || shield.equipVisualPrefab == null)
                         throw new InvalidOperationException($"OffhandArmPoseFit: no shield / visual prefab for {shieldName}");
-                    Drawn = Attach(shield.equipVisualPrefab, left);
-                    shield.heldPose.ApplyTo(Drawn);
+                    var sword = AssetDatabase.LoadAssetAtPath<WeaponSO>(SWORD);
+                    Transform forearm = EquipmentVisuals.Forearm(_animator, left: true);
+                    ShieldMount mount = EquipmentVisuals.ResolveShieldMount(shield, sword != null ? sword.archetype : null, forearm != null);
+                    if (shield.MountsOnForearm && mount != ShieldMount.Forearm)
+                        throw new InvalidOperationException($"OffhandArmPoseFit: {shieldName} is not on the forearm with {SWORD} (sword, its archetype or its stance flag missing)");
+                    Drawn = Attach(shield.equipVisualPrefab, mount == ShieldMount.Forearm ? forearm : left);
+                    shield.HeldPoseOn(mount).ApplyTo(Drawn);
+                    ReadMeshes(go);
                     if (!forRender) return;
 
-                    var sword = AssetDatabase.LoadAssetAtPath<WeaponSO>(SWORD);
                     if (sword != null && sword.equipVisualPrefab != null)
                     {
                         Transform blade = Attach(sword.equipVisualPrefab, right);
@@ -224,6 +236,66 @@ namespace Game.Editor.Characters
                     Dispose();
                     throw;
                 }
+            }
+
+            private void ReadMeshes(GameObject go)
+            {
+                foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                    if (smr.name == "base_hero") _body = smr;
+                if (_body == null) throw new InvalidOperationException("OffhandArmPoseFit: no base_hero body renderer");
+                BoneWeight[] weights = _body.sharedMesh.boneWeights;
+                Transform[] bones = _body.bones;
+                _heldArm = new bool[weights.Length];
+                for (int i = 0; i < weights.Length; i++) _heldArm[i] = bones[weights[i].boneIndex0].name.Contains("Left") && IsArm(bones[weights[i].boneIndex0].name);
+                foreach (var filter in Drawn.GetComponentsInChildren<MeshFilter>())
+                {
+                    if (filter.sharedMesh == null) continue;
+                    Vector3[] vertices = filter.sharedMesh.vertices;
+                    int stride = Mathf.Max(1, vertices.Length / 150);
+                    for (int i = 0; i < vertices.Length; i += stride)
+                        _shieldPoints.Add(Drawn.InverseTransformPoint(filter.transform.TransformPoint(vertices[i])));
+                }
+                if (_shieldPoints.Count == 0) // a mesh not loaded yet (first call after a script reload) reads as empty
+                    throw new InvalidOperationException("OffhandArmPoseFit: the shield mesh gave no vertices — run it again");
+            }
+
+            private static bool IsArm(string bone) => bone.Contains("Arm") || bone.Contains("Hand") || bone.Contains("Shoulder");
+
+            /// <summary>
+            /// Deepest shield vertex inside the naked body (left arm and shoulder excluded), metres; clothes add a few centimetres. A lower
+            /// bound: depth is taken to the nearest skin, so a limb the shield passes right through reads as half its thickness.
+            /// </summary>
+            public float BodyDepth()
+            {
+                _body.BakeMesh(_baked, true);
+                Matrix4x4 toWorld = _body.transform.localToWorldMatrix;
+                Vector3[] skin = _baked.vertices, normals = _baked.normals;
+                const float REACH = 0.2f; // deeper than this inside the body is not told apart from outside
+                var points = new Vector3[_shieldPoints.Count];
+                var bounds = new Bounds(Drawn.TransformPoint(_shieldPoints[0]), Vector3.zero);
+                for (int i = 0; i < points.Length; i++) bounds.Encapsulate(points[i] = Drawn.TransformPoint(_shieldPoints[i]));
+                bounds.Expand(2f * REACH);
+                _near.Clear();
+                for (int i = 0; i < skin.Length; i++)
+                {
+                    if (_heldArm[i]) continue;
+                    skin[i] = toWorld.MultiplyPoint3x4(skin[i]);
+                    if (bounds.Contains(skin[i])) _near.Add(i);
+                }
+                float worst = 0f;
+                foreach (Vector3 point in points)
+                {
+                    int nearest = -1;
+                    float best = REACH * REACH;
+                    foreach (int i in _near)
+                    {
+                        float d = (skin[i] - point).sqrMagnitude;
+                        if (d < best) { best = d; nearest = i; }
+                    }
+                    if (nearest >= 0)
+                        worst = Mathf.Max(worst, -Vector3.Dot(point - skin[nearest], toWorld.MultiplyVector(normals[nearest]).normalized));
+                }
+                return worst;
             }
 
             private static Transform Attach(GameObject visualPrefab, Transform socket)
@@ -341,6 +413,7 @@ namespace Game.Editor.Characters
             public void Dispose()
             {
                 if (_armClip != null) UnityEngine.Object.DestroyImmediate(_armClip);
+                if (_baked != null) UnityEngine.Object.DestroyImmediate(_baked);
                 EditorSceneManager.ClosePreviewScene(_scene);
             }
         }

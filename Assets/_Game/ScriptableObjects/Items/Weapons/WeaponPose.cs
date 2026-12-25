@@ -15,6 +15,17 @@ namespace Game.Inventory
             t.localRotation = Quaternion.Euler(localEulerAngles);
         }
 
+        /// <summary><paramref name="adjustment"/> applied in the axes of <paramref name="basePose"/>, as a child transform would be.</summary>
+        public static WeaponPose Combine(WeaponPose basePose, WeaponPose adjustment)
+        {
+            Quaternion rotation = Quaternion.Euler(basePose.localEulerAngles);
+            return new WeaponPose
+            {
+                localPosition = basePose.localPosition + rotation * adjustment.localPosition,
+                localEulerAngles = (rotation * Quaternion.Euler(adjustment.localEulerAngles)).eulerAngles,
+            };
+        }
+
         public static WeaponPose From(Transform t) => new()
         {
             localPosition = t.localPosition,

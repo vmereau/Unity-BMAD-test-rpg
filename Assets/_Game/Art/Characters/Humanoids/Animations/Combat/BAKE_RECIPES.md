@@ -262,19 +262,19 @@ and write it as the importer's explicit skeleton.
   (`SkinnedMeshRenderer.BakeMesh`) for each frame: a plain preview render draws a stale, rigid body.
 - The 12–21° of foot yaw left in run back, walk back and three strafes is the mocap's own footwork.
 
-## Shield low ready (`OffhandPoses/Shield Low Ready.anim`, spec-sword-drawn-animation-polish)
+## Shield low ready (`OffhandPoses/Shield Low Ready.anim`, spec-shield-grip-categories)
 The `LeftArm` layer's second clip (`OffhandArmLayerBuilder.ShieldLowReady`), fitted with
 **`Editor/Characters/OffhandArmPoseFit`** (`Fit` / `Check` / `Capture`, called from `execute_code`; base hero in a preview
-scene, the same two-layer mix as the Animator) over `sword shield idle calm` frame 0 with the shields' `heldPose`.
-- `heldPose` is solved for the block, where the shield's **face lies along the forearm**: to face forward the forearm
-  points forward and down and the wrist bends. Cap the wrist muscles (`Target.WristLimit` 0.6): uncapped, Hand Down-Up
-  went to 1.
-- Result in the idle: face 5° left of front, 15–16° from upright (the 15° target missed by 1°), grip 0.97 m up; the
-  round shield's top edge is ~3 cm above the chest bone (target: below it), the kite's higher. Blade and body clearance
-  were judged on look, not measured. Before: lying flat, facing right.
-- A constant arm pose turns with the chest: the idle stands side-on (left shoulder 56° ahead), walk and run square up, so
-  the shield faces 40–50° left in the walk and swings −89…−39° in the run. Accepted on look; a second pose fitted on the
-  walk is the fix if it ever bothers.
+scene, the same two-layer mix as the Animator) over `sword shield idle calm` frame 0, for a shield on the forearm.
+- The shield follows the forearm only, so facing forward means the forearm level across the front. Wrist kept straight
+  (`Target.WristLimit` 0.001). Forearm twist ends at −0.99, its limit. One pose serves both shields.
+- Result in the idle: face 0–1° off front, 3° from upright, arm 1.17 m up. Changing a category's `heldPose` means fitting again.
+- A constant arm pose turns with the chest: walk −44…−35°, run −82…−32° (idle stands side-on, walk and run square up).
+  Fitting the idle 12° to the right gains as much in the walk and loses it in the strafes. A second pose is the real fix.
+- `Check` also gives the deepest shield vertex inside the naked body (left arm and shoulder left out), on the shield's real mount.
+  **It is a lower bound**: depth is taken to the nearest skin, so a limb the shield passes right through reads as half its
+  thickness. In the three sword hits it stayed near 8 cm at every offset tried, and the kite does pass through the right thigh in hit 1.
+- A call over ~30 s times out at the MCP while Unity finishes it: one fit or two checks per call.
 - `Capture` renders one pose per call (several in one editor frame draw stale skinning).
 
 ## Weapon switch leg step (`Sword Draw Step.anim` / `Sword Sheathe Step.anim`, spec-sword-drawn-animation-polish)

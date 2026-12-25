@@ -35,7 +35,9 @@ namespace Game.Inventory
         private GameObject _shieldVisual;
         private ShieldSO _shieldVisualItem; // shield the current _shieldVisual was built for — skip rebuilds on unrelated refreshes
         private bool _shieldHeld; // set by PlaceShield only once the shield is parented to the offhand socket
+        private bool _shieldOnForearm; // the held shield is on the forearm bone, not in the hand socket
         private bool _shieldSocketWarned; // warn once per equipped shield when a shield socket is missing
+        private bool _shieldForearmWarned; // same, for a rig without the forearm bone
         private GameObject _torchVisual;
         private TorchSO _torchVisualItem; // torch the current _torchVisual was built for — skip rebuilds on unrelated refreshes
         private TorchLight _torchLight; // flame + light under the torch visual's Drawn child (null on a placeholder)
@@ -94,11 +96,12 @@ namespace Game.Inventory
         /// <summary>
         /// Left-arm pose the Offhand item asks for (<see cref="EquipableItemSO.offhandArmPose"/>), None without one. Read
         /// every frame by <c>HandPoseDriver</c> for the <c>LeftArm</c> layer (spec-sword-shield-take-combo). A torch asks
-        /// only while it is in the hand: stowed (two-hander / bow drawn, hidden) it leaves the clips' arm.
+        /// only while it is in the hand: stowed (two-hander / bow drawn, hidden) it leaves the clips' arm. A shield asks only on
+        /// the forearm: the pose is fitted for that mount, and would turn a shield in the hand socket.
         /// </summary>
         public OffhandArmPose OffhandArmPose =>
             _equipmentSystem != null && _equipmentSystem.GetEquipped(EquipmentSlot.Offhand) is EquipableItemSO item
-                ? ResolveOffhandArmPose(item.offhandArmPose, item is TorchSO, TorchInHand, item is ShieldSO, ShieldInHand)
+                ? ResolveOffhandArmPose(item.offhandArmPose, item is TorchSO, TorchInHand, item is ShieldSO, ShieldInHand && _shieldOnForearm)
                 : OffhandArmPose.None;
 
         /// <summary>
@@ -289,6 +292,7 @@ namespace Game.Inventory
             _shieldVisualItem = null;
             _shieldHeld = false;
             _shieldSocketWarned = false;
+            _shieldForearmWarned = false;
 
             if (shield == null) return;
             _shieldVisualItem = shield;
@@ -298,7 +302,6 @@ namespace Game.Inventory
                 _shieldVisual = Instantiate(shield.equipVisualPrefab, transform);
                 var drawn = _shieldVisual.transform.Find("Drawn");
                 var sheathed = _shieldVisual.transform.Find("Sheathed");
-                if (drawn != null) shield.heldPose.ApplyTo(drawn);
                 if (sheathed != null) shield.backPose.ApplyTo(sheathed);
                 if (drawn == null || sheathed == null)
                     GameLog.Warn(TAG, $"Shield '{shield.itemName}': visual lacks a Drawn / Sheathed child — poses partly skipped");
@@ -312,10 +315,12 @@ namespace Game.Inventory
             PlaceShield();
         }
 
-        // Shield in the hand opposite the drawn weapon while ShieldInHand, else on the back socket (hip fallback, one warning).
+        // Shield on the arm opposite the drawn weapon while ShieldInHand (its category picks forearm or hand), else on the back
+        // socket (hip fallback, one warning).
         private void PlaceShield()
         {
             _shieldHeld = false;
+            _shieldOnForearm = false;
             if (_shieldVisual == null) return;
             bool held = ShouldHoldShield(true, WeaponInHand, _weaponVisual != null,
                 _equipmentSystem.GetEquipped(EquipmentSlot.Weapon) as WeaponSO);
@@ -336,11 +341,46 @@ namespace Game.Inventory
                 WarnShieldSocketOnce("no shield socket is assigned — shield visual not moved");
                 return;
             }
+            if (held)
+            {
+                Transform drawn = _shieldVisual.transform.Find("Drawn"); // posed here: the weapon, so the mount, can change
+                Transform forearm = Forearm(_animator, left: socket != _weaponSocket);
+                // A visual without a Drawn child (placeholder) can't take the forearm pose: it would sit on the elbow.
+                ShieldMount mount = ResolveShieldMount(_shieldVisualItem, _currentArchetype, forearm != null && drawn != null);
+                if (mount == ShieldMount.Forearm)
+                    socket = forearm;
+                else if (forearm == null && ResolveShieldMount(_shieldVisualItem, _currentArchetype, true) == ShieldMount.Forearm)
+                    WarnForearmOnce();
+                _shieldOnForearm = mount == ShieldMount.Forearm;
+                if (drawn != null) _shieldVisualItem.HeldPoseOn(mount).ApplyTo(drawn);
+            }
             _shieldHeld = held;
             _shieldVisual.transform.SetParent(socket, worldPositionStays: false);
             _shieldVisual.transform.localPosition = Vector3.zero;
             _shieldVisual.transform.localRotation = Quaternion.identity;
             ApplyCombatVisibility(_shieldVisual, held);
+        }
+
+        /// <summary>
+        /// What a held shield is fixed to (spec-shield-grip-categories, tested). The forearm pose is solved for the side-on stance
+        /// of the weapons with <c>fullBodyCombatLocomotion</c> (the rule <c>ShieldLowReady</c> follows too): over the axe's square
+        /// stance the same mount turns the shield 57 degrees outward, so any other weapon keeps it in the hand socket.
+        /// </summary>
+        public static ShieldMount ResolveShieldMount(ShieldSO shield, WeaponArchetypeSO weapon, bool hasForearm) =>
+            shield != null && shield.MountsOnForearm && hasForearm && weapon != null && weapon.fullBodyCombatLocomotion
+                ? ShieldMount.Forearm : ShieldMount.Hand;
+
+        /// <summary>The forearm bone of a humanoid Animator, else null.</summary>
+        public static Transform Forearm(Animator animator, bool left) =>
+            animator != null && animator.isHuman
+                ? animator.GetBoneTransform(left ? HumanBodyBones.LeftLowerArm : HumanBodyBones.RightLowerArm)
+                : null;
+
+        private void WarnForearmOnce()
+        {
+            if (_shieldForearmWarned) return;
+            _shieldForearmWarned = true;
+            GameLog.Warn(TAG, $"EquipmentVisuals ({gameObject.name}): no humanoid forearm bone — the shield sits in the hand socket");
         }
 
         private void WarnShieldSocketOnce(string message)

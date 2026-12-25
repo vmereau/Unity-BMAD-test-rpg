@@ -36,7 +36,7 @@ ItemSO                              (base — any item in the inventory)
     │   ├── SwordSO                 (Weapons/SwordSO.cs — every melee weapon)
     │   └── BowSO                   (Weapons/BowSO.cs — ranged: ammoItem, projectilePrefab, speed, cooldown; see Scripts/Combat/BOW.md)
     ├── ArmorSO                     (Helmet/Armor/Necklace slots; a ring asset uses `slot = Ring1` and equips to Ring1 or Ring2 — `EquipmentRules`)
-    ├── ShieldSO                    (occupies Offhand; blockStaminaCost, perfectBlockWindow, heldPose / backPose — armor = `defense` per damage type)
+    ├── ShieldSO                    (occupies Offhand; blockStaminaCost, perfectBlockWindow, archetype + heldAdjustment / backPose — armor = `defense` per damage type)
     └── TorchSO                     (occupies Offhand; light source, no stats; heldPose / stowPose — see TorchSO below)
 KeyItemSO                           (ItemSO: a key a Lockable names as its _keyItem — see KeyItemSO below)
 MapItemSO                           (ItemSO: a map shown in the Map tab — see MapItemSO below)
@@ -79,7 +79,7 @@ counterpart), `comboSteps`, `animatorOverrideController`, `stanceDamage` (0 = ar
 
 `EquipableItemSO.offhandArmPose` (`OffhandArmPose`: `None` / `TorchHold` / `ShieldLowReady`, append-only ints, spec-sword-shield-take-combo):
 the left-arm pose held while the item is in the Offhand slot (`LeftArm` Animator layer, idle and locomotion only, actions play the clips' arm —
-`Scripts/Core/Animations/CLAUDE.md`). Both shields set `ShieldLowReady` (upright in front of the left hip, counted only while the shield is in the hand beside a weapon with its own stance, the sword); a new
+`Scripts/Core/Animations/CLAUDE.md`). Both shields set `ShieldLowReady` (forearm level across the front, shield upright and facing forward, counted only while the shield is in the hand beside a weapon with its own stance, the sword); a new
 shield must set it too. `Item_Torch` sets `TorchHold`.
 
 `EquipableItemSO` defines `public abstract bool CanEquip()` — always `true` in current stories; future stories override for conditional equipping (stat gates, quest requirements). All equippability type-checks use `item is EquipableItemSO` — never `item is WeaponSO || item is ArmorSO`.
@@ -230,8 +230,18 @@ prefabs `Prefabs/Items/Shields/<Name>/` (`_World` / `_Visual` hierarchy, `Mesh` 
 | `defense` (inherited, `DamageDefense` slash / blunt / pierce) | Armor per damage type — player `Defense`, NPC armor (offhand only) |
 | `blockStaminaCost` | Player stamina per absorbed hit (and the minimum to raise the block) |
 | `perfectBlockWindow` | Player perfect-block window (s) |
-| `heldPose` | `Drawn` pose in the offhand socket — solved so the shield faces forward, world-up, in the in-game block (sword override, `IsBlocking`, UpperBody weight 1, evaluated with `Animator.Update` — **not** `clip.SampleAnimation`: `Block Idle` turns the hips ~90°, the masked layer doesn't) |
+| `archetype` | `ShieldArchetypeSO` (`Data/Items/Shields/Archetypes/`): the shield's category, see below. Empty = hand socket, posed by the adjustment alone |
+| `heldAdjustment` | This shield's own offset on top of the category pose, in the shield's axes (x right, y up, z out of the face): kite (0, −0.24, 0.03), round (0, 0, 0.03) |
 | `backPose` | `Sheathed` pose on `BackWeaponSocket` (tuned offsets: `Prefabs/Items/CLAUDE.md` → Shield prefabs) |
+
+**Shield categories (`ShieldArchetypeSO`, spec-shield-grip-categories):** `Strapped` (kite: the forearm lies in the pad) and
+`CentreGrip` (round: handle near the hand). Both have `mount` = Forearm for now. A new shield picks a category and sets `heldAdjustment`,
+which counts on the category's own mount only: a forearm shield that ends up in the hand socket takes `handPose` as it is.
+- `heldPose` = pose in `mixamorig:LeftForeArm` space (+Y runs to the hand), solved in Play so the shield faces front and upright in the
+  sword's block. **It depends on the block clip**: changing the sword override's `Block Idle` means solving it again, then `ShieldLowReady`.
+- `handPose` = the old pose in the hand socket, used on a rig without a forearm bone and with a weapon without `fullBodyCombatLocomotion` (the axe): its square stance and
+  `Block Idle` fit that pose, and the forearm mount would turn the shield 57° outward there. `EquipmentVisuals.ResolveShieldMount` decides.
+- A shield really held by its centre handle needs its own block arm pose: in the block clip the fist's grip line runs front to back.
 
 Detail panel: category "Shield", rows Block Stamina / Perfect Block, then Slash / Blunt / Pierce Defense. Shields: `Shield_RoundWoodShield`
 (+3, 20, 0.35 s, 40 g) and `Shield_KiteWoodShield` (+6, 12, 0.2 s, 60 g); both sold by the Storekeeper.

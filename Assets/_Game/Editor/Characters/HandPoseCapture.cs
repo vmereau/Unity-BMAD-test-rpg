@@ -151,7 +151,7 @@ namespace Game.Editor.Characters
                     Transform shield = null;
                     if (c.Shield != null)
                     {
-                        var shieldVisual = AttachShield(c.Shield, leftSocket);
+                        var shieldVisual = AttachShield(c.Shield, c.Weapon, leftSocket, animator);
                         spawned.Add(shieldVisual);
                         shield = RequireChild(shieldVisual, "Drawn");
                     }
@@ -407,16 +407,19 @@ namespace Game.Editor.Characters
             return visual;
         }
 
-        private static GameObject AttachShield(string shieldPath, Transform leftSocket)
+        private static GameObject AttachShield(string shieldPath, string weaponPath, Transform leftSocket, Animator animator)
         {
             var shield = AssetDatabase.LoadAssetAtPath<ShieldSO>(shieldPath);
             if (shield == null || shield.equipVisualPrefab == null)
                 throw new InvalidOperationException($"HandPoseCapture: no shield / visual prefab at {shieldPath}");
-            var visual = (GameObject)UnityEngine.Object.Instantiate(shield.equipVisualPrefab, leftSocket);
+            var weapon = weaponPath != null ? AssetDatabase.LoadAssetAtPath<WeaponSO>(weaponPath) : null;
+            Transform forearm = EquipmentVisuals.Forearm(animator, left: true);
+            ShieldMount mount = EquipmentVisuals.ResolveShieldMount(shield, weapon != null ? weapon.archetype : null, forearm != null);
+            var visual = (GameObject)UnityEngine.Object.Instantiate(shield.equipVisualPrefab, mount == ShieldMount.Forearm ? forearm : leftSocket);
             visual.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             var drawn = RequireChild(visual, "Drawn");
             var sheathed = visual.transform.Find("Sheathed");
-            shield.heldPose.ApplyTo(drawn);
+            shield.HeldPoseOn(mount).ApplyTo(drawn);
             drawn.gameObject.SetActive(true);
             if (sheathed != null) sheathed.gameObject.SetActive(false);
             return visual;

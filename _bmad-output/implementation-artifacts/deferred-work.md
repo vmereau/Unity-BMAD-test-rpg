@@ -953,27 +953,26 @@ Built on the `CombatStyleSO` + `EntityCombatTactics` utility layer of that spec;
 
 ### From spec-shield-offhand-blocking (2026-11-17)
 
-- ~~**Shield block / idle clips**~~ Idle / locomotion done (spec-sword-drawn-animation-polish: `ShieldLowReady` arm pose on the
-  `LeftArm` layer, `heldPose` unchanged). Left over: the shield turns 40–50° outward in the walk and swings in the run (one
-  constant pose follows the chest). Original note: the block reuses the sword's `Block Idle` (left forearm raised forward; since
-  spec-one-hand-braced-block it plays only with a shield in hand, the sword alone has `Sword Braced Guard`). `ShieldSO.heldPose` is
-  solved for that block pose, so in combat idle / locomotion (hand hanging) the shield sits flat at the hip — the two hand
-  orientations are 118° apart, no rigid grip fits both. Needs a shield guard idle + block clip (UpperBody override for
-  one-hand + shield), then re-solve `heldPose`.
+- ~~**Shield block / idle clips**~~ Done with the sword (spec-shield-grip-categories: forearm mount, `ShieldLowReady` refitted). Left over:
+  the shield turns 35–45° outward in the walk and swings in the run (one constant pose follows the chest); **axe + shield** keeps the
+  hand mount, so its block is right but its idle still holds the shield tilted (needs an arm pose fitted on the axe's square stance);
+  the round shield is on the forearm, its hand does not close on the handle (needs a centre-grip block arm pose); in sword hits the
+  shield still cuts into the body: in hit 1 the kite passes through the right thigh and the round shield's rim into the hip (about
+  8 cm or more; hits 2 and 3 not better for the kite). The hit clips swing the left arm back; an arm pose for the hits is the likely fix (not tried).
 - **Shield bash / shield-specific perfect-block reaction:** out of scope.
 - **NPC shield values:** NPCs ignore `blockStaminaCost` / `perfectBlockWindow` (they roll the style's `perfectBlockChance`
   and spend stance). Scale the parry chance by the shield if shields should feel different on NPCs.
 - **Bandit back clutter:** a bandit carrying a bow has no bow visual while melee; if a carried-bow visual is added later it
   shares `BackWeaponSocket` with the shield.
-- **Shield poses tuning:** `backPose` (on `BackWeaponSocket`, from the bind pose) and `heldPose` were computed offscreen, not
+- **Shield poses tuning:** `backPose` (on `BackWeaponSocket`, from the bind pose) was computed offscreen, not
   tuned in play — check the Kite's lower tip against the hips while running.
 - **Shield loot depends on the weapon in hand (review):** an NPC downed while holding its bow has its shield stowed in the
   (lootable) inventory; downed with the melee weapon, the shield stays equipped (not lootable, like armor). Pick one rule.
 - **Restore re-grants a looted starting shield (review):** `NpcArmament.GrantMissingStartingShield` (pre-shield save compat)
   can't tell "save predates shields" from "player looted the stowed shield" — loot, save, load gives the NPC a fresh one.
   Save a stowed-shield / granted flag if it matters.
-- **Left-handed one-hander + shield (review):** `ShieldSO.heldPose` is solved for the left hand; a future left-hand melee
-  archetype would put the shield in the right hand with the left-hand pose. Add a right-hand pose then.
+- **Left-handed one-hander + shield (review):** the shield categories' poses are solved for the left arm; a future left-hand melee
+  archetype would put the shield on the right arm with the left-arm pose. Add a right-hand pose then.
 - **No PlayerCombat block tests (review):** "no shield → refused", cost / window from the shield and the mid-block lower are
   verified in play only; the pure rules (`EquipmentRules`, `EquipmentVisuals.ShouldHoldShield`) are tested.
 
@@ -1968,7 +1967,7 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 - **Unarmed NPC steps** (`CombatConfig`: 0.40 + 0.37 + 0.48 = 1.25 m) were tuned to the 1.22 m chain; the player's unarmed
   chain is 1.34 m with the 0.20 s blend.
 - **Sword matrix rows not play-measured:** kite shield and finisher clearance (the round shield's box is crossed 0.12 s
-  into hit 2), cancels on each step, a sword NPC's path. An NPC's single hit stays 0.51 m ahead (player: 0.25 m).
+  into hit 2, measured with the old hand mount), cancels on each step, a sword NPC's path. An NPC's single hit stays 0.51 m ahead (player: 0.25 m).
 - **Exit transitions still carry the old clips' numbers**: each sword exit blend ends ~0.1 s past the clip's last frame
   (held pose). Harmless; retune with the exit times if the clips change again.
 - **`mixamo_motion_fit.py`**: the knee hint is the source thigh direction (could flip on a near-straight leg moved far),
@@ -1980,13 +1979,8 @@ For `/quests:implement GangNightRun` (dialogue / memories) to settle:
 
 - **Sword chain slide not re-measured in play after the idle change** — the new idle's frame 0 matches the old one and hit
   1's start to 0.01 cm, so the chain start / exit slide was not re-run with `sword_combo_play_measure.cs`.
-- **Shield low ready misses two of its targets** — 15–16° from upright (target 15°) and the round shield's top edge ~3 cm
-  above the chest bone (target below); the kite's edge and the blade / body clearance were judged on look only.
-- **Shield turns outward when moving** — one constant arm pose follows the chest: 40–50° left in the walk, −89…−39° in the
-  run. Accepted on look; a second pose fitted on the walk, blended with movement, is the fix.
-- **Axe + shield keeps the old arm** — low ready is fitted on the sword stance and limited to it
-  (`OffhandArmRule.Effective`); over the default legs it turned the shield ~60° outward. Fit a pose for the axe carry
-  stance if the axe's shield hold looks wrong.
+- ~~Shield low ready targets, shield turning outward, axe keeps the old arm~~: refitted and restated under
+  spec-shield-offhand-blocking above (spec-shield-grip-categories).
 - **Leg step review leftovers (not played):** the step's exit is measured on the clip alone, not through the 0.9 exit +
   0.12 s blend; `WeaponSwitchStepBaker.Pose.Read` undoes only the root XZ / orientation import settings (not Y on feet,
   offsets or level), fine for today's two idles.

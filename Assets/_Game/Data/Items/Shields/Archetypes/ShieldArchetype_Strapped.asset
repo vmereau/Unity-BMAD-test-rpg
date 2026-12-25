@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0355d7d524d8144f8a94b8a56f9454a, type: 3}
+  m_Name: ShieldArchetype_Strapped
+  m_EditorClassIdentifier: Game::Game.Inventory.ShieldArchetypeSO
+  mount: 1
+  heldPose:
+    localPosition: {x: -0.019846782, y: 0.16805987, z: 0.00023274303}
+    localEulerAngles: {x: 352.9351, y: 270.67188, z: 92.192894}
+  handPose:
+    localPosition: {x: 0, y: 0, z: 0}
+    localEulerAngles: {x: 313.7863, y: 275.03427, z: 74.38552}

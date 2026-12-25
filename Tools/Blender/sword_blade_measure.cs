@@ -3,8 +3,8 @@
 // the right-hand WeaponSocket and the archetype's drawnPose (blade = +Y, cutting edge = +Z of the Drawn child), so no
 // weapon has to be equipped. Used to fit the `blade_aim` / `hand_shift` blocks of Tools/Blender/meshy_motion_fit.py
 // configs and to time the hit events (spec-sword-three-hit-combo).
-// Set `dir`, `files`, `stride`; `shieldPath` (a ShieldSO, or null) adds the shield as EquipmentVisuals holds it in
-// the left hand and its distance to the blade. Columns:
+// Set `dir`, `files`, `stride`; `shieldPath` (a ShieldSO, or null) adds the shield on the mount EquipmentVisuals gives it
+// (forearm or left hand socket, spec-shield-grip-categories) and its distance to the blade. Columns:
 //   t | root x z | hips x y z yaw | LFoot | RFoot | LHand | RHand | blade dir | edge dir | tip | LHand-RHand m | LHand-blade m
 //   [| shield-blade m (closest point of the shield's oriented renderer boxes to 10 points along the blade, 10 cm
 //      apart: the true minimum can be up to 5 cm lower) | shield centre]
@@ -25,17 +25,19 @@ try {
   Transform socket = null; foreach (var t in go.GetComponentsInChildren<Transform>(true)) if (t.name == "WeaponSocket") socket = t;
   if (socket == null || arch == null) return "WeaponSocket or archetype missing";
   Quaternion dq = Quaternion.Euler(arch.drawnPose.localEulerAngles); Vector3 dp = arch.drawnPose.localPosition;
-  // The shield visual, placed like EquipmentVisuals.PlaceShield: under LeftWeaponSocket, its Drawn child on heldPose.
+  // The shield visual, placed like EquipmentVisuals.PlaceShield: same mount rule, its Drawn child on the pose for that mount.
   var shieldRenderers = new System.Collections.Generic.List<Renderer>();
   var shield = shieldPath != null ? AssetDatabase.LoadAssetAtPath<Game.Inventory.ShieldSO>(shieldPath) : null;
   if (shield != null && shield.equipVisualPrefab != null) {
     Transform leftSocket = null; foreach (var t in go.GetComponentsInChildren<Transform>(true)) if (t.name == "LeftWeaponSocket") leftSocket = t;
     if (leftSocket == null) return "LeftWeaponSocket missing"; // Instantiate under null would leave the shield in the open scene
-    var visual = (GameObject)UnityEngine.Object.Instantiate(shield.equipVisualPrefab, leftSocket, false);
+    Transform forearm = Game.Inventory.EquipmentVisuals.Forearm(anim, true);
+    var mount = Game.Inventory.EquipmentVisuals.ResolveShieldMount(shield, arch, forearm != null);
+    var visual = (GameObject)UnityEngine.Object.Instantiate(shield.equipVisualPrefab, mount == Game.Inventory.ShieldMount.Forearm ? forearm : leftSocket, false);
     visual.transform.localPosition = Vector3.zero; visual.transform.localRotation = Quaternion.identity;
     foreach (Transform child in visual.transform) {
       child.gameObject.SetActive(child.name == "Drawn");
-      if (child.name == "Drawn") { child.localPosition = shield.heldPose.localPosition; child.localRotation = Quaternion.Euler(shield.heldPose.localEulerAngles); }
+      if (child.name == "Drawn") shield.HeldPoseOn(mount).ApplyTo(child);
     }
     shieldRenderers.AddRange(visual.GetComponentsInChildren<Renderer>(false));
   }

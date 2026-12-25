@@ -101,8 +101,8 @@ timed on the blade tip on the Player rig:
 - **A press after the window (0.80 s) and before the exit (1.13 / 1.25 s) restarts the combo at hit 1** (recovery
   restart, `PLAYER_COMBO.md`); the previous clips chained until 1.18 / 1.45 s. Held movement cancels the recovery from
   0.80 s as well, before the weight settles (the single cut then stays ~0.5 m ahead).
-- With a round shield the blade crosses the shield box for a moment 0.12 s into hit 2 (during the blend). The kite
-  shield and the finisher were not measured.
+- With a round shield the blade crosses the shield box for a moment 0.12 s into hit 2 (during the blend). Measured with
+  the shield in the hand socket, before the forearm mount (spec-shield-grip-categories); the kite and the finisher were not measured.
 - The previous combo's clips stay in the folder, unreferenced, for a revert: `sword shield cut` (`sword and shield
   slash.fbx`), `sword shield rising cut` (`slash (3)`), `sword shield overhead` (`sword shield overhead.fbx`).
 - Sword NPCs play the same clips on scripted `attackSteps` (0.51 / 0.17 / 0.21 m: the player's three-hit chain, 0.89 m).

@@ -153,7 +153,7 @@ Symmetric on both sides: bridge + driver.
   drink, bow aim) or down — every action plays the clip's own left arm (a fixed torch pose came within 2–6 cm of the sword). `TorchHold` also forces the left fingers to `Fist`, attacks
   included. Bridge: `SetOffhandArmWeight` (layer looked up by name, cached). A torch asks for `TorchHold` only while
   `EquipmentVisuals.TorchInHand` (hidden while a two-hander / bow is drawn → `None`). NPC off-hand items other than shields have no pose today.
-  **Shield low ready (spec-sword-drawn-animation-polish):** shields ask for `ShieldLowReady`, only while
+  **Shield low ready (spec-sword-drawn-animation-polish, refitted in spec-shield-grip-categories):** shields ask for `ShieldLowReady`, only while
   `EquipmentVisuals.ShieldInHand` (on the back → `None`) and only over the weapon's own stance (`OffhandArmRule.Effective`:
   `fullBodyCombatLocomotion` weapon in hand, the sword — over the default legs and the axe's carry pose the same muscles
   turn the shield ~60° outward, so the axe keeps the clips' arm); same weight rule, so block, attacks and draw / sheathe keep the

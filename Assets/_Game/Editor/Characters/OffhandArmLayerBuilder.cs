@@ -48,22 +48,22 @@ namespace Game.Editor.Characters
         };
 
         /// <summary>
-        /// Shield low ready (spec-sword-drawn-animation-polish): fitted with <see cref="OffhandArmPoseFit"/> over
-        /// <c>sword shield idle calm</c> (frame 0) with the shields' <c>heldPose</c>: grip 0.07 m left of the root, 0.97 m
-        /// up, 0.41 m ahead, the shield 15 degrees from upright facing 5 degrees left of the character's front. The wrist
-        /// muscles were capped at 0.6: <c>heldPose</c> is solved for the block, where the face lies along the forearm.
+        /// Shield low ready (spec-shield-grip-categories): fitted with <see cref="OffhandArmPoseFit"/> over
+        /// <c>sword shield idle calm</c> (frame 0) for a shield on the forearm (<c>ShieldArchetypeSO</c>): the forearm level
+        /// across the front at 1.17 m, the shield upright and facing the character's front. The wrist stays straight: it does
+        /// not turn a forearm-mounted shield. One pose serves both shields. Changing a category's pose means fitting again.
         /// </summary>
         public static readonly (string muscle, float value)[] ShieldLowReady =
         {
             ("Left Shoulder Down-Up", 0.000f),
             ("Left Shoulder Front-Back", 0.000f),
-            ("Left Arm Down-Up", -0.565f),
-            ("Left Arm Front-Back", 0.433f),
-            ("Left Arm Twist In-Out", 0.298f),
-            ("Left Forearm Stretch", 0.057f),
-            ("Left Forearm Twist In-Out", -0.792f),
-            ("Left Hand Down-Up", 0.600f),
-            ("Left Hand In-Out", 0.600f),
+            ("Left Arm Down-Up", 0.056f),
+            ("Left Arm Front-Back", 0.219f),
+            ("Left Arm Twist In-Out", 0.056f),
+            ("Left Forearm Stretch", -0.350f),
+            ("Left Forearm Twist In-Out", -0.994f),
+            ("Left Hand Down-Up", 0.000f),
+            ("Left Hand In-Out", 0.000f),
         };
 
         [MenuItem("Tools/Characters/Build Offhand Arm Layer")]

@@ -59,5 +59,8 @@ goes through walls. **A lit HLSL shader needs `#pragma multi_compile_fragment _ 
 and `<Name>_Visual` (root → `Drawn` / `Sheathed` → `Mesh`, **no hitbox**). The `Mesh` child normalizes the art: **front +Z, up +Y,
 grip (back of the handle) at the origin** (Hivemind shields face +X: `Mesh` rot (0, −90, 0), pos = −(rot × grip)).
 
+Kite back, in that frame: the forearm pad is at y 0.2–0.45, the origin sits by the loose carry strap (`heldAdjustment` y −0.24 puts the
+pad on the arm). Held pose: `ScriptableObjects/Items/CLAUDE.md` → Shield categories.
+
 `ShieldSO.backPose` (`Sheathed` pose on `BackWeaponSocket`) offsets: bind pose: face backward, world-up, Kite (0, −0.47, −0.016)
 puts its top at the neck, Round (0, −0.08, 0.018); both clear the player and `NPC_base` bodies by ~1.5–2 cm; meshes at 0.8 scale.

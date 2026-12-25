@@ -23,7 +23,8 @@ MonoBehaviour:
   isIngredient: 0
   isCraftingMaterial: 0
   isQuestItem: 0
-  isTrinket: 0
+  isTradeGood: 0
+  document: {fileID: 0}
   equipVisualPrefab: {fileID: 4395296239982204464, guid: b267ba7449341ad4c9a42c5efe502da6, type: 3}
   strengthBonus: 0
   dexterityBonus: 0
@@ -36,9 +37,10 @@ MonoBehaviour:
   offhandArmPose: 2
   blockStaminaCost: 12
   perfectBlockWindow: 0.2
-  heldPose:
-    localPosition: {x: 0, y: 0, z: 0}
-    localEulerAngles: {x: 313.7863, y: 275.03427, z: 74.38552}
+  archetype: {fileID: 11400000, guid: beeaeaafb1cb0784286e2cf7e58e0a8e, type: 2}
+  heldAdjustment:
+    localPosition: {x: 0, y: -0.24, z: 0.03}
+    localEulerAngles: {x: 0, y: 0, z: 0}
   backPose:
     localPosition: {x: 0, y: -0.47, z: -0.016}
     localEulerAngles: {x: 355.72717, y: 180, z: 0}
