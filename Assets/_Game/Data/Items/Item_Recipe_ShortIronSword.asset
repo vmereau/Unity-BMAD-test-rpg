@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Inventory.RecipeItemSO
   itemId: a04d3d252d244ac0a5e06e9075301545
   itemName: 'Recipe: Short Iron Sword'
-  description: 'Edric''s old forge notes, smudged with soot: two iron ingots, heat, fold, quench. "Don''t rush the quench, Aye."'
+  description: 'Edric''s old forge notes, smudged with soot: two iron ingots, heat, fold, quench. "Don''t rush the quench, aye."'
   icon: {fileID: 21300000, guid: f0196f5ff122a7b49b3a5ca12e564608, type: 3}
   maxStacks: 10
   worldItemPrefab: {fileID: 7801363158571449870, guid: 957dbac3b61965b4b8bf87bacae8068e, type: 3}

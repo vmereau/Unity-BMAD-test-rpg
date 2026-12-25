@@ -14,45 +14,64 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
   text: The barges go out counted, signed and closed, same as every night. Nothing to ask about. So, off my dock.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: fd0722182044d5646a681bcd622108ba
   choices:
-  - text: Brann's tally says the dock man counts twelve and chalks ten.
+  - text: Brann's tally says the dock man counts twelve crates and writes down ten.
     requiredMemory: {fileID: 11400000, guid: 7a60b9f4caee8ce42a480b9649d6f920, type: 2}
     nextNode: {fileID: 11400000, guid: 9e63d7e9e79064f4aaf3e42724666a53, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: Why does a Company guard keep a gang key in his chest?
     requiredMemory: {fileID: 11400000, guid: 453805acfcc8d53459f332335f90ad1f, type: 2}
     nextNode: {fileID: 11400000, guid: 9e63d7e9e79064f4aaf3e42724666a53, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: I saw you in the gang's basement last night.
     requiredMemory: {fileID: 11400000, guid: cf7a9092ef1fe6e419f8f717b3ee6834, type: 2}
     nextNode: {fileID: 11400000, guid: 9e63d7e9e79064f4aaf3e42724666a53, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
   - text: Nothing.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
+    closesDialogue: 0
     dialogueFact: {fileID: 0}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []

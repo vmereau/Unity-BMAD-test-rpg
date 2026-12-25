@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_MovingList_Before
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Moved up to the fort. Lighter work, cleaning and mending. Name, site, went up, came down. Twenty-three names. The last column is empty.
+  text: 'The list is headed "Moved up to the fort. Lighter work: cleaning and mending." There are twenty-three names, each with a work site. The column for the men who came back down is empty.'
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

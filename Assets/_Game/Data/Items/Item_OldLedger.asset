@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
   itemId: 6f27bcaa93c04f459b8658c12ecffbda
   itemName: Old Ledger
-  description: A ledger in tooled leather, swollen with damp, its columns of names and debts still legible. Someone would pay to have it back, or to have it burned.
+  description: A ledger in tooled leather, swollen with damp. The names and the debts in it can still be read.
   icon: {fileID: 21300000, guid: 88e7b306f3ba1e44ab1a25c7ac958d09, type: 3}
   maxStacks: 5
   worldItemPrefab: {fileID: 9189074653362591346, guid: 7560c6cf79722c149a0b1e60d0bab514, type: 3}

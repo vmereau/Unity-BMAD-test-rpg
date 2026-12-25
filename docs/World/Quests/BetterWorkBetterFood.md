@@ -172,11 +172,11 @@ On the desk of the ledger room, by its candle. It opens the dialogue window with
 
 ```
 before the quest:
-  - PAGE: "Moved up to the fort. Lighter work, cleaning and mending. Name, site, went up, came down. Twenty-three names. The last column is empty."
+  - PAGE: "The list is headed "Moved up to the fort. Lighter work: cleaning and mending." There are twenty-three names, each with a work site. The column for the men who came back down is empty."
   - Player: "Close the book."  → END
 
 during the quest, Wat on the list:
-  - PAGE: "Moved up to the fort. Lighter work, cleaning and mending. Take them in under the keep, after dark. Name, site, went up, came down."   [sets: DialogueFact_MovingList_Read]
+  - PAGE: "The list is headed "Moved up to the fort. Lighter work: cleaning and mending. Take them in under the keep, after dark." It has four columns: name, work site, went up, came down."   [sets: DialogueFact_MovingList_Read]
   - PAGE (choice prompt): "Twenty-three men went up, and six of them were quarry cutters who left on the same day. Nobody is written down as coming back. The last line has no date yet: Wat, quarry. A pen lies next to the book."
   - Player: "Cross the last name out."            → END  [sets: DialogueFact_MovingList_Crossed, DialogueFact_MovingList_Decided]
   - Player: "Leave it as it is."                  → END  [sets: DialogueFact_MovingList_LeftWat, DialogueFact_MovingList_Decided]

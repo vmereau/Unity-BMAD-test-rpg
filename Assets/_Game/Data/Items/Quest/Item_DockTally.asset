@@ -16,11 +16,11 @@ MonoBehaviour:
   itemName: Brann's Dock Tally
   description: 'A slate board chalked in Brann''s hand:
 
-    "Fog night. Dock man counted 12 out, chalked 10. 6 coin."
+    "Foggy night. The dock man counted 12 crates and wrote down 10. Paid him 6 coin."
 
-    "Gate let the second boat through, 5 extra, his girl back home''s sick again."
+    "The gate guard let the second boat through. Paid him 5 extra, his daughter''s ill again."
 
-    "The door slept on watch, docked him 2."'
+    "The doorman slept on watch. Docked him 2 coin."'
   icon: {fileID: 21300000, guid: 8ffb36ff79af16d43a0953c7da91e1a7, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 0}

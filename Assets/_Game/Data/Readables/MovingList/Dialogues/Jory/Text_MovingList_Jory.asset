@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_MovingList_Jory
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Moved up to the fort. Lighter work, cleaning and mending. Take them in under the keep, after dark. Name, site, went up, came down.
+  text: 'The list is headed "Moved up to the fort. Lighter work: cleaning and mending. Take them in under the keep, after dark." It has four columns: name, work site, went up, came down.'
   nextNode: {fileID: 11400000, guid: 89951586856c05645b9e1a5de53d3672, type: 2}
   _voiced: 0
   _delivery: 0

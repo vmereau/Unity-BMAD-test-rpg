@@ -47,9 +47,9 @@ which route the player took:
    with a hidden door onto the gang's pier. The player can find it from either end.
 4. **Who's in on it.** Evidence, any of:
    - **Brann's dock tally**, in a crate in the basement. Its text is a run of chalked anecdotes:
-     - *"Fog night. Dock man counted 12 out, chalked 10. 6 coin."*
-     - *"Gate let the second boat through, 5 extra, his girl back home's sick again."*
-     - *"The door slept on watch, docked him 2."*
+     - *"Foggy night. The dock man counted 12 crates and wrote down 10. Paid him 6 coin."*
+     - *"The gate guard let the second boat through. Paid him 5 extra, his daughter's ill again."*
+     - *"The doorman slept on watch. Docked him 2 coin."*
    - **A tunnel key copy** in the Dock Guard's or the gate guard's chest, by their bed.
    - **The meeting:** 02–03 every night, the Dock Guard comes to the basement to settle the count with the
      doorman. A player who sneaks in and sees them sets `MeetingSeen`. Being spotted there is trespass on the
@@ -343,7 +343,7 @@ npcs:
         dialogue_topic: Smuggling   # "About the night barges."
         dialogue:
           - NPC: "The barges go out counted, signed and closed, same as every night. Nothing to ask about. So, off my dock."
-          - Player: "Brann's tally says the dock man counts twelve and chalks ten."  → Text_DockGuard_Smuggling_Named  [sets: DialogueFact_DockGuard_Smuggling_Named]  [requires: Mem_DockGuard_GateTally]
+          - Player: "Brann's tally says the dock man counts twelve crates and writes down ten."  → Text_DockGuard_Smuggling_Named  [sets: DialogueFact_DockGuard_Smuggling_Named]  [requires: Mem_DockGuard_GateTally]
           - Player: "Why does a Company guard keep a gang key in his chest?"  → Text_DockGuard_Smuggling_Named  [sets: DialogueFact_DockGuard_Smuggling_Named]  [requires: Mem_DockGuard_GateKey]
           - Player: "I saw you in the gang's basement last night."  → Text_DockGuard_Smuggling_Named  [sets: DialogueFact_DockGuard_Smuggling_Named]  [requires: Mem_DockGuard_GateMeeting]
           - Player: "Nothing."  → END
