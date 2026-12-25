@@ -35,6 +35,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | Warm jokes about his house |
 | **Tone** | Warm, loud enough to carry, never in a hurry |
 | **Vocabulary** | House words: cask, cup, bench, room |
 | **Quirks** | Talks about the house as if it were an old relative; asks people to wipe their boots |

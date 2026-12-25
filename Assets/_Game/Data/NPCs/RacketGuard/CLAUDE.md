@@ -34,6 +34,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Sells his threats like a shopkeeper |
 | **Tone** | Mock-friendly, then flat |
 | **Vocabulary** | Casual and slangy; calls workers "new meat"; talks about protection like a shopkeeper selling it |
 | **Quirks** | Dresses extortion up as a favour; jokes at your expense and enjoys his own jokes; turns wheedling once he has been beaten |

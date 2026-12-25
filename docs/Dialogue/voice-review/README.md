@@ -6,8 +6,8 @@ are written into the game.
 | Batch | Characters (folders) | Status |
 |---|---|---|
 | Pilot | QuarryWorker, LeadHunter, Storekeeper, FarmReeve, TentMate | applied 2026-12-25 |
-| 1 | Warden, StashOwner, Cook, BlackSmith, BeatenWorker | proposed 2026-12-25 |
-| 2 | WarehouseManager, Doctor, Innkeeper, Silas, RacketGuard | to do |
+| 1 | Warden, StashOwner, Cook, BlackSmith, BeatenWorker | applied 2026-12-25 |
+| 2 | WarehouseManager, Doctor, Innkeeper, Silas, RacketGuard | proposed 2026-12-25 |
 | 3 | BarnGuard, BarnWorker, FieldHand, Wat, KitchenHand | to do |
 | 4 | Carpenter, Colm, Jory, Ansel, Piers | to do |
 | 5 | Emmet, Ebb, Gorm, Jean, Cassius | to do |

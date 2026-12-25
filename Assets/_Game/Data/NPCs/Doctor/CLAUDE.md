@@ -35,6 +35,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Educated |
+| **Main trait** | Dry humour |
 | **Tone** | Quiet, exact, dry; kinder than he sounds |
 | **Vocabulary** | Plain body words: bone, fever, stitches, clean water; no learned Latin |
 | **Quirks** | Looks at how people walk before he looks at their faces; gives instructions twice |

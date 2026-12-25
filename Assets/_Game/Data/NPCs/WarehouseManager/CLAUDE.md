@@ -36,6 +36,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Educated |
+| **Main trait** | Counts and lists everything |
 | **Tone** | Polite, quiet, tired; dry about himself, exact about everything else |
 | **Vocabulary** | A clerk's: counts, columns, books, signing, owing ("that's two in my book", "I sign for every one of them") |
 | **Quirks** | Talks in numbers and lists ("Salt pork, six. Bread, eight."); keeps a ledger of favours ("I owe you, and I write down what I owe"); always counts after others; asks for discretion ("Quietly, mind") |

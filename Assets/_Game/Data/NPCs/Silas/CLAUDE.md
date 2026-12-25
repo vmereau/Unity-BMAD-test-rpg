@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Educated |
+| **Main trait** | Polite, with a threat under it |
 | **Tone** | Polite on the surface, a threat underneath |
 | **Vocabulary** | Counting-house words: the book, the box, what's owed, the purse |
 | **Quirks** | Calls everyone "friend"; never raises his voice |
