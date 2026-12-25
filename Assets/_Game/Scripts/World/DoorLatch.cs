@@ -19,6 +19,9 @@ namespace Game.World
         [Tooltip("Optional: set true when the player lifts this latch (e.g. SealedPassage's 'door opens from inside' report line).")]
         [SerializeField] private WorldFact _unlatchedFact; // indexed by the Quest Explorer by this field name
 
+        [Tooltip("Optional: the bar itself, shown only while the door is locked.")]
+        [SerializeField] private GameObject _shownWhileLocked;
+
         private Lockable _lockable;
 
         public string InteractPrompt => _interactPrompt;
@@ -47,6 +50,21 @@ namespace Game.World
             _lockable = _door.GetComponent<Lockable>();
             if (_lockable == null)
                 GameLog.Warn(TAG, $"{name}: door '{_door.name}' has no Lockable — the latch is never needed");
+            else if (_shownWhileLocked != null)
+            {
+                _lockable.LockChanged += ShowBar;
+                ShowBar(_lockable.IsLocked);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_lockable != null) _lockable.LockChanged -= ShowBar;
+        }
+
+        private void ShowBar(bool locked)
+        {
+            if (_shownWhileLocked != null) _shownWhileLocked.SetActive(locked);
         }
 
         // Registered while enabled, so a latch that starts inactive still hands the leaf over once it wakes.

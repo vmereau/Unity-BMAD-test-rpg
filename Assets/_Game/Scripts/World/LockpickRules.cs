@@ -18,6 +18,7 @@ namespace Game.World
     {
         public const string MissingSkillMessage = "You lack the skill to pick this lock";
         public const string MissingLockpickMessage = "You need a lockpick";
+        public const string BarredMessage = "It is barred from the inside";
 
         public static LockpickResult Evaluate(bool hasKey, bool hasSkill, int lockpickCount)
         {

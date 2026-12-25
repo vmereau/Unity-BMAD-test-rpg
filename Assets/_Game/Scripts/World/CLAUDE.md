@@ -23,6 +23,7 @@
 | `Harvestable` | Fixed world resource on layer Harvestable (9), never regrows → `INTERACTION.md` |
 | `ContainerSystem` / `ContainerInteractable` | Lootable container state + its interactable surface. Reads lock data from a sibling `Lockable` (optional). `ContainerSystem` calls `NotifyOpened()` once the window is open (past the lock gate) → `Opened` event. Optional `_takeOnly`: the window opens take-only, like corpse loot (no put) |
 | `DoorInteractable` / `DoorSystem` | Re-closeable door + player-side locked-door resolver → `INTERACTION.md`, Locks below |
+| `ClockDoors` | Doors that open and shut by the clock, used by nobody (the tithe barn's cart doors); wait for anyone in the way → `INTERACTION.md` |
 | `DoorLatch` | Inner-face latch that unlocks + opens a locked door with no skill / key / pick → `INTERACTION.md` |
 | `Lockable` | Lock-data holder shared by doors and containers; absence = never locked → `INTERACTION.md`, Locks below |
 | `DoorNavLink` / `NpcDoorUser` / `DoorNavRules` / `DoorNavAreas` | NPC door use: doorway link + key-gated areas, the NPC-side crossing, pure rules, area registry → `INTERACTION.md` → NPCs and doors |

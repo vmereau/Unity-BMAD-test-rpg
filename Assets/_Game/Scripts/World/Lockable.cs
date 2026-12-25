@@ -22,11 +22,15 @@ namespace Game.World
         [SerializeField] private string _lockedPrompt = "Locked";
         [Tooltip("Optional. A player holding this item opens the lock with no skill and no lockpick.")]
         [SerializeField] private ItemSO _keyItem;
+        [Tooltip("While locked, no key, skill or lockpick opens it from this side: only its DoorLatch does (a door barred from inside).")]
+        [SerializeField] private bool _isBarred = false;
 
         public bool IsLocked => _isLocked;
         public string RequiredSkillId => _requiredSkill != null ? _requiredSkill.skillId : null;
         public string LockedPrompt => _lockedPrompt;
-        public ItemSO KeyItem => _keyItem;
+        public ItemSO KeyItem => IsBarred ? null : _keyItem;
+        /// <summary>Locked by a bar, not a lock: nothing opens it but its <see cref="DoorLatch"/>.</summary>
+        public bool IsBarred => _isBarred && _isLocked;
 
         /// <summary>Raised with the new state whenever it changes (Unlock / Lock / RestoreLocked). Same-system only
         /// (<see cref="DoorNavLink"/> re-gates its NavMesh link).</summary>
@@ -35,7 +39,7 @@ namespace Game.World
         private void Awake()
         {
             // Every lock must define its skill; resolvers fall back to "lockpick only" when it is missing.
-            if (_isLocked && _requiredSkill == null)
+            if (_isLocked && !_isBarred && _requiredSkill == null)
                 GameLog.Warn(TAG, $"{gameObject.name} is locked but has no required skill — assign one");
         }
 

@@ -51,6 +51,24 @@ namespace Tests.EditMode
         }
 
         [Test]
+        public void Barred_Lockable_KeepsItsKeyItemToItself_UntilItIsUnlocked()
+        {
+            var lockable = MakeLockable(locked: true);
+            var key = ScriptableObject.CreateInstance<Game.Inventory.KeyItemSO>();
+            _cleanup.Add(key);
+            typeof(Lockable).GetField("_keyItem", Instance).SetValue(lockable, key);
+            Assert.IsFalse(lockable.IsBarred);
+            Assert.AreSame(key, lockable.KeyItem);
+            typeof(Lockable).GetField("_isBarred", Instance).SetValue(lockable, true);
+            Assert.IsTrue(lockable.IsBarred);
+            Assert.IsNull(lockable.KeyItem, "no key opens a bar");
+            lockable.Unlock();
+            Assert.IsFalse(lockable.IsLocked);
+            Assert.IsFalse(lockable.IsBarred, "the bar is off");
+            Assert.AreSame(key, lockable.KeyItem);
+        }
+
+        [Test]
         public void Fresh_Lockable_IsNotLocked()
         {
             var lockable = MakeLockable();

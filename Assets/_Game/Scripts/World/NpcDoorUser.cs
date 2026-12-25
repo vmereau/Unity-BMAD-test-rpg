@@ -242,6 +242,23 @@ namespace Game.World
             return false;
         }
 
+        /// <summary>
+        /// True when the player or a conscious door-using NPC has its feet where <paramref name="inTheWay"/> says. By position, not by
+        /// collider: an NPC's solid colliders are its ragdoll's, on no layer of their own.
+        /// </summary>
+        internal static bool AnyoneWhere(System.Predicate<Vector3> inTheWay)
+        {
+            FactionMember player = TargetRegistry.Player;
+            if (player != null && inTheWay(player.transform.position)) return true;
+            for (int i = 0; i < _active.Count; i++)
+            {
+                NpcDoorUser user = _active[i];
+                if (user == null || user._agent == null || !user._agent.isActiveAndEnabled || !user.IsConscious()) continue;
+                if (inTheWay(user.transform.position)) return true;
+            }
+            return false;
+        }
+
         private static float FlatDistanceSq(Vector3 a, Vector3 b)
         {
             float dx = a.x - b.x, dz = a.z - b.z;

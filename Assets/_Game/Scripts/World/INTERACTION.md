@@ -230,6 +230,13 @@ Every locked lock must set `_requiredSkill` (`Awake` warns otherwise; resolvers 
 `Success` / `MissingSkill` / `MissingLockpick` (skill checked before the lockpick, so missing both reports only the
 skill; the 2-arg overload skips the key) + `FailureMessage` toast text. Tested by `LockpickRulesTests`.
 
+**Barred doors** (`Lockable._isBarred`) — locked by a bar: no key, skill or lockpick, only the door's `DoorLatch`. `IsBarred` and the
+hidden `KeyItem` end with the unlock. The latch's optional `_shownWhileLocked` is the bar itself, hidden once it is lifted.
+
+**`ClockDoors`** — leaves on hinges that follow `GameClock.Active` (open and shut hour), not saved. Asks `NpcDoorUser.AnyoneWhere`
+before and during a swing: by position, since an NPC has no solid collider on the `Characters` layer (a physics query on that
+mask finds the player and wolves only). Holds its decision while a save loads: the player is put in place after the region's first frames.
+
 **`DoorLatch`** — `IInteractable` on a locked door's inner face (own collider on Interactable): "Lift the latch"
 unlocks + opens `_door` with no skill / key / pick. Interactable only while the door is locked and the player is on its
 +Z side (`IsOnLatchSide`), so it can't be reached through the door. It registers with its door in `Awake`; while it

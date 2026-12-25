@@ -52,6 +52,12 @@ namespace Game.World
 
             if (data.isLocked)
             {
+                if (data.door.Lockable != null && data.door.Lockable.IsBarred)
+                {
+                    GameLog.Info(TAG, $"{data.door.name} stays shut — barred from the other side");
+                    _onLockpickFailed?.Raise(LockpickRules.BarredMessage);
+                    return;
+                }
                 if (_playerInventory == null)
                 {
                     GameLog.Warn(TAG, "Player InventorySystem not assigned — cannot open locked door");
