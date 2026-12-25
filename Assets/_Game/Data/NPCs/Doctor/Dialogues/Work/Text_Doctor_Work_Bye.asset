@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Doctor_Work_Bye
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Thank you. That's rarer than you'd think.
+  text: Thank you. Most people stay and tell me about their backs.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Doctor_Welcome_Who_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I'm still learning everyone's name. So far I know the camp mostly by its hands and its backs.
+  text: I'm still learning everyone's name. So far I remember people by what was wrong with them.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

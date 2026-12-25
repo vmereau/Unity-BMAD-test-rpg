@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Help
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: A hand? Look at mine. Forty-one sacks of meal, and I've written forty-four, then thirty-one, then something that might be a seven. It's not the count, it's the morning. A beer would settle it. One. From the canteen.
+  text: A hand? Look at mine, they won't stop shaking. There are forty-one sacks of meal here, and I've written forty-four, then thirty-one. It's like this every morning. One beer would settle it. Just one, from the canteen.
   nextNode: {fileID: 11400000, guid: 2ff198003c67b5245858529c8977fcfe, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: e2e779c8b195e6b43be3d34a6da0934c

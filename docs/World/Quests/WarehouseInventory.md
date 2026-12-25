@@ -129,7 +129,7 @@ npcs:
         dialogue_topic: Inventory   # "Anything else I can do?"
         # Start node sets DialogueFact_WarehouseManager_Inventory_Accepted.
         dialogue:
-          - NPC: "Since you ask, and since you didn't drink my beer on the way. The barge just put four crates on this floor, and I sign for what's in them. I'd like a second pair of eyes before I sign. Mine aren't always my own."
+          - NPC: "Since you ask, yes. The barge just put four crates on this floor, and I have to sign for what's in them. I'd like somebody else to count them first. I don't always trust my own eyes."
           - NPC: "Salt pork, six. Bread, eight. Onions, six. Iron, four ingots. Open them, count, tell me. Nobody will stop you, I've told the guard you're with me. And mind, I sign for every one of them."
 
       - asset: Mem_WarehouseManager_InventoryReport
@@ -142,7 +142,7 @@ npcs:
           - Player: "Everything on the list is there."  → Text_WarehouseManager_Inventory_LiedAll  [sets: DialogueFact_WarehouseManager_Inventory_LiedAll]  [requires: Mem_WarehouseManager_GateCountedTaken]
           - Player: "Some of it is missing."  → Text_WarehouseManager_Inventory_LiedMissing  [sets: DialogueFact_WarehouseManager_Inventory_LiedMissing]  [requires: Mem_WarehouseManager_GateCountedTaken]
           - Player: "Not finished yet."  → END
-          - NPC (Clean): "All of it. Good. That's the first count this month I'd put my name under without a drink first. You've a straight eye, and I don't meet many. If I need one again, I know where to look."
+          - NPC (Clean): "All of it. Good. That's the first count this month I'm happy to sign. You count well, and I don't meet many who do. If I need somebody again, I'll ask you."
           - NPC (LiedAll): "All there. Thank you. I always count after, you know, but I'll take your word on this one, for now. I'll go through the crates myself later."
           - NPC (LiedMissing): "Missing? Then I'm glad you told me. I'll go through those crates myself later, line by line, and see where it went."
 

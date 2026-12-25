@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Doctor_SickHouse_Before_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: There was a surgeon before that. I never met him. I'm told he left, and people here say it in a way that doesn't invite a second question.
+  text: There was a surgeon before that. I never met him. They tell me he left, and when I ask why, people change the subject.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

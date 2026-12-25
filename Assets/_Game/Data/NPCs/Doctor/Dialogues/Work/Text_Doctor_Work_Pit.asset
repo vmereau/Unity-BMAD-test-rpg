@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Doctor_Work_Pit
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Grown men who work all day, and then line up at dusk to be hit in the head. The Company minds only if they can't stand up the next morning. I mind a little sooner than that.
+  text: Grown men who work all day, and then line up at dusk to be hit in the head. The Company only cares if they can't work the next morning. I'd rather they didn't do it at all.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

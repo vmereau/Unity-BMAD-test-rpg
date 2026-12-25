@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Silas_Dead_Gorm
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Gorm won't be fighting again. Someone saw to that before you could, so I've closed his page. The next name moves up.
+  text: Gorm is dead, so he won't be fighting anybody. I've struck him from the book, friend, and the next name moves up.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

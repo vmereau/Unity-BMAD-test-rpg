@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Bottle_Given
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Ah. That's it, that's the one. Look at that, steady as a plumb line. Forty-one sacks. I knew it was forty-one. I owe you, and I write down what I owe.
+  text: Ah, thank you. Look, my hands have stopped shaking already. Forty-one sacks. I knew it was forty-one. I owe you for this, and I write down what I owe.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 5c50f344bb4f0d846abc807a133e2d2f

@@ -44,7 +44,7 @@
 | **Taboo Topics** | His drinking (he calls it "the morning", "my hands", never "drink"); the Warden finding out |
 
 **Sample line:**
-> "A hand? Look at mine. Forty-one sacks of meal, and I've written forty-four, then thirty-one, then something that might be a seven. It's not the count, it's the morning."
+> "A hand? Look at mine, they won't stop shaking. There are forty-one sacks of meal here, and I've written forty-four, then thirty-one. It's like this every morning."
 
 ---
 
@@ -58,7 +58,7 @@ sign for a short count. He has no idea the cellar under his own desk feeds a smu
 ## Dialogue Writing Rules (NPC-specific)
 
 - Ground his lines in numbers: a count, a list, a column, what is owed. Concrete figures over adjectives
-- Never names his drinking: "the morning", "the shakes", "my hands", "mine aren't always my own"
+- Never names his drinking: "the morning", "the shakes", "my hands", "I don't always trust my own eyes"
 - Polite and quiet even when hurt or lied to; when he doubts the player he takes the word politely and says he'll count it himself ("I'll take your word on this one, for now."), and simply never trusts them with anything again. Never loud
 - He knows nothing of the smuggling: never let him hint at it. Surprise or worry about what isn't "on my books" is the most he gets
 

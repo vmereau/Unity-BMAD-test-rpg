@@ -42,7 +42,7 @@ his list (`WarehouseInventory`). A player who counted straight gets the cellar k
 **Vocabulary:** A clerk's: counts, columns, books, signing, owing
 **Quirks:** Talks in numbers and lists; keeps a ledger of favours ("I owe you, and I write down what I owe"); always counts after others; asks for discretion ("Quietly, mind")
 **Taboo topics:** His drinking (he calls it "the morning", "my hands"); the Warden finding out
-**Sample line:** "A hand? Look at mine. Forty-one sacks of meal, and I've written forty-four, then thirty-one, then something that might be a seven. It's not the count, it's the morning."
+**Sample line:** "A hand? Look at mine, they won't stop shaking. There are forty-one sacks of meal here, and I've written forty-four, then thirty-one. It's like this every morning."
 
 ---
 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Innkeeper_Rumours_Ale
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Honest. It's made from the barley on the Company's farm, the same barley that goes into the workers' gruel. I like to think my half of it got the better life.
+  text: It's good. It's made from the barley on the Company's farm, the same barley that goes into the workers' gruel. If you've tasted the gruel, you'll know which one to choose.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

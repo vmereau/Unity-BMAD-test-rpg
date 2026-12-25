@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Silas_SignUp_Jean
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Next is Jean. He's fought in this pit longer than the Kingpin has owned it, and he doesn't open up for anyone. Thirty in the box, eighty back if you put him down.
+  text: Next is Jean. He's fought in this pit longer than the Kingpin has owned it. He waits behind his guard until the other man is tired, so you'll have to break it. Thirty in the box, and I'll pay you eighty if you put him down.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   - text: Here's thirty.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: ef4ba1fcaaed3e344ab852cf1ea2e6a8, type: 2}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: 21b36c95c88695947bf6c44a734b9ac2, type: 2}
     extraFacts: []
     goldCost: 30
@@ -29,11 +30,13 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 11400000, guid: 93f7f78521657ed41a0ae12bf99a3948, type: 2}
     factionActs: []
   - text: Not tonight.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
+    closesDialogue: 0
     dialogueFact: {fileID: 0}
     extraFacts: []
     goldCost: 0
@@ -41,5 +44,6 @@ MonoBehaviour:
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []

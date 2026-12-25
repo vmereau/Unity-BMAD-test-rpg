@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Innkeeper_House_Corner
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: That one's for the Company's men. They have their own door to the yard and their own table, and they like it kept that way. Leave them their corner and they'll leave you your cup.
+  text: That one's for the Company's men. They have their own door to the yard and their own table, and they like it kept that way. Sit anywhere else and they won't bother you.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

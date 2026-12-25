@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Bottle_Money
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Fair. Here, five, it's half of what Aldric asks. Tell him Osgar sent you, he'll knock the rest off. He owes me for a crate of salt he never paid for.
+  text: That's fair. Here are five coins, half of what Aldric asks. Tell him Osgar sent you and he'll forget the other half. He owes me for a crate of salt.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 4ea552164a4f979458fb95782b2bcf48

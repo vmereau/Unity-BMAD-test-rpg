@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Doctor_Work_Advice
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Drink clean water, eat something hot once a day, and wash a cut before you're proud of it.
+  text: Drink clean water, eat something hot once a day, and wash every cut, even a small one.
   nextNode: {fileID: 11400000, guid: e7fc49f73d64b2447a9962a6c647fa8c, type: 2}
   _voiced: 0
   _delivery: 0

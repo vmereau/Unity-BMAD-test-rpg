@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Help_AlreadyGot
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: One on you already? Then give it here, quick, before the yard sees it. Ah. That's it, that's the one. Look at that, steady as a plumb line. Forty-one sacks. I knew it was forty-one. I owe you, and I write down what I owe.
+  text: You have one already? Then give it here, quick, before the yard sees it. Ah. Look, my hands have stopped shaking. Forty-one sacks. I knew it was forty-one. I owe you for this, and I write down what I owe.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: f3187fd759c0d494aaa3ea832a5d2fd8

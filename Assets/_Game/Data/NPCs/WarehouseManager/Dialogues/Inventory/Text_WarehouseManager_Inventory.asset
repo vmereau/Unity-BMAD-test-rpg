@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Inventory
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Since you ask, and since you didn't drink my beer on the way. The barge just put four crates on this floor, and I sign for what's in them. I'd like a second pair of eyes before I sign. Mine aren't always my own.
+  text: Since you ask, yes. The barge just put four crates on this floor, and I have to sign for what's in them. I'd like somebody else to count them first. I don't always trust my own eyes.
   nextNode: {fileID: 11400000, guid: 469b85d484d57bd4d9f2f40bbbc39d8b, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: b6e29ff172440f7448140114958d3b58

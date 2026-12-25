@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_RacketGuard_TollOtherGate_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Thing is, that was that gate, and this here is a different gate. Different gate, different protection. Funny how that works out, isn't it?
+  text: Only, that was for the other gate. This is a different gate, so it's a different protection. Funny how that works, isn't it?
   nextNode: {fileID: 11400000, guid: 170d2c7996e14ef47bbb8250f1a3e4a4, type: 2}
   _voiced: 0
   _delivery: 0

@@ -102,12 +102,12 @@ npcs:
         invalidate: [DialogueFact_WarehouseManager_Bottle_Accepted, DialogueFact_WarehouseManager_Bottle_Given]
         dialogue_topic: Help   # "Need a hand with anything?"
         dialogue:
-          - NPC: "A hand? Look at mine. Forty-one sacks of meal, and I've written forty-four, then thirty-one, then something that might be a seven. It's not the count, it's the morning. A beer would settle it. One. From the canteen."
+          - NPC: "A hand? Look at mine, they won't stop shaking. There are forty-one sacks of meal here, and I've written forty-four, then thirty-one. It's like this every morning. One beer would settle it. Just one, from the canteen."
           - NPC (choice prompt): "I can't fetch it myself, not with the Warden's office looking down on the yard. Would you?"
           - Player: "I'll get you one."  → Text_WarehouseManager_Help_Yes  [sets: DialogueFact_WarehouseManager_Bottle_Accepted]
           - Player: "I've got one on me."  → Text_WarehouseManager_Help_AlreadyGot  [sets: DialogueFact_WarehouseManager_Bottle_Accepted + extraFacts DialogueFact_WarehouseManager_Bottle_Given]  [requiredItem: Item_Beer (consumed), hideWhenMissing]
           - Player: "Not my business."  → END
-          - NPC (AlreadyGot): "One on you already? Then give it here, quick, before the yard sees it. Ah. That's it, that's the one. Look at that, steady as a plumb line. Forty-one sacks. I knew it was forty-one. I owe you, and I write down what I owe."
+          - NPC (AlreadyGot): "You have one already? Then give it here, quick, before the yard sees it. Ah. Look, my hands have stopped shaking. Forty-one sacks. I knew it was forty-one. I owe you for this, and I write down what I owe."
           - NPC (Yes): "Good. Quietly, mind. Aldric at the canteen sells it by the cup, or by the bottle if you smile. I'll be here, where I always am."
 
       - asset: Mem_WarehouseManager_Bottle
@@ -119,8 +119,8 @@ npcs:
           - Player: "Here's your beer."  → Text_WarehouseManager_Bottle_Given  [sets: DialogueFact_WarehouseManager_Bottle_Given]  [requiredItem: Item_Beer (consumed)]
           - Player: "I'll need coin for it."  → Text_WarehouseManager_Bottle_Money  [sets: DialogueFact_WarehouseManager_Bottle_Money]  [requires: Mem_WarehouseManager_GateNoMoney]
           - Player: "Not yet."  → END
-          - NPC (Given): "Ah. That's it, that's the one. Look at that, steady as a plumb line. Forty-one sacks. I knew it was forty-one. I owe you, and I write down what I owe."
-          - NPC (Money): "Fair. Here, five, it's half of what Aldric asks. Tell him Osgar sent you, he'll knock the rest off. He owes me for a crate of salt he never paid for."
+          - NPC (Given): "Ah, thank you. Look, my hands have stopped shaking already. Forty-one sacks. I knew it was forty-one. I owe you for this, and I write down what I owe."
+          - NPC (Money): "That's fair. Here are five coins, half of what Aldric asks. Tell him Osgar sent you and he'll forget the other half. He owes me for a crate of salt."
 
       - asset: Mem_WarehouseManager_GateNoMoney   # gate memory, no start dialogue
         unlock:     [DialogueFact_WarehouseManager_Bottle_Accepted]

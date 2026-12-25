@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Innkeeper_Rumours_Guards
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: They say it in their corner, and that's where I leave it. I've kept a house long enough to know which things a man shouldn't carry from one table to another.
+  text: I hear some of it, and I don't repeat it. If I did, they'd stop coming here to drink, and then they'd come here to talk to me.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0
