@@ -68,7 +68,7 @@ which route the player took:
 
    Either side closes the other. No double-cross in this quest.
 
-Fails only if Voss dies ("Voss is dead. Whatever the gang moves now, nobody's asking."). Killing an accomplice only removes his evidence path.
+Fails only if Voss dies ("Voss is dead. Nobody else wants to know how the gang gets its goods."). Killing an accomplice only removes his evidence path.
 
 ---
 
@@ -85,7 +85,7 @@ Fails only if Voss dies ("Voss is dead. Whatever the gang moves now, nobody's as
 | P6 | **Basement restricted area** (done: same spec; owner Brann by entity, doorman added in P8) | "Confront them, probably a fight" | `RA_GangBasement` (basement + tunnel's gang half), owned by the doorman (and Brann). The existing trespass flow (warn → chase → `ShouldFightTrespasser`) gives the fight with no new code |
 | P7 | **Seizure of Brann's goods and money** (done, `spec-fact-driven-seizure`) | Company ending | `SmugglersTunnel/Seizure` (`FactSeizure`) on `Reported` / `ReportedAll`: `BrannsStash` (tally + keys spared), `BasementCrate` (gold and GangNightRun's bundles), `DropCrate` and Brann's purse (25) go into `SmugglersTunnel/CompanyStrongbox` (tally room, Warehouse Guard's, locked), then `WorldFact_Smuggling_GoodsSeized`. The basement goods props go on `GoodsSeized` (`FactRemovedObject`, wired by the gang house builder; it also gained optional any-of facts). The two report `DialogueFact` assets exist already. Nobody is removed |
 | P8 | **New NPCs** (done: `/NPC:create` for both + spec-place-smuggling-accomplices) | Accomplices | `GateGuard` (Edwy Marl) and `GangDoorman` (Ketch) placed in StartingTown with `KilledFact_GateGuard` / `_GangDoorman`. Edwy: 21–06 the wilderness gateway, 06–14 Sleep in `GateGuardBed` (barracks `Bunk_1`, he owns bed and chest), 14–21 off duty by the garrison well. Ketch: 06–21 the deck by the hidden door, 02–03 the meeting spot, otherwise Sleep in `KetchBed` (`MafiaZone/worker-hut-28`); carries `Key_GangTunnel` + `Key_GangBasement`; in `MeetingTrigger._extraRequiredNpcs` and `RA_GangBasement`'s owners. Dock Guard leaves his patrol 02–03 for the meeting. Still open: the Dock Guard's identity (name, background), filled by `/quests:implement` |
-| P11 | **Pickpocket marks** (done, `spec-pickpocket-teaching-and-marks`) | Expert pickpockets can lift the route's keys | Ketch's `Key_GangTunnel` + `Key_GangBasement` and a new `Key_GangTunnel` copy on Edwy (the chest copy stays) are Heavy `PickpocketPockets` entries. Three quest **notes** read `NpcLacksItemFact`s (NPC + key): Ketch's basement key ("Ketch no longer has his key to the hidden door. While it stays locked, he can't get down to the count at two."), Ketch's tunnel key ("Ketch no longer has his tunnel key. He won't be using the tunnel."), Edwy's key ("Edwy Marl no longer carries the gang key he kept on him. A man who only watches the road had no use for it."). Without his basement key Ketch stops short of the meeting (behind the nets, 2.6 m flat from the spot, outside `MeetingTrigger`'s 1.8 m radius), so `MeetingSeen` can't be set while he lacks it **and the hidden door is locked**; a door the player left unlocked lets him in (doors only relock after an NPC passage). Only one evidence route; the other naming choices remain |
+| P11 | **Pickpocket marks** (done, `spec-pickpocket-teaching-and-marks`) | Expert pickpockets can lift the route's keys | Ketch's `Key_GangTunnel` + `Key_GangBasement` and a new `Key_GangTunnel` copy on Edwy (the chest copy stays) are Heavy `PickpocketPockets` entries. Three quest **notes** read `NpcLacksItemFact`s (NPC + key): Ketch's basement key ("Ketch no longer has his key to the hidden door. While it stays locked, he can't get down to the count at two."), Ketch's tunnel key ("Ketch no longer has his tunnel key. He won't be using the tunnel."), Edwy's key ("Edwy Marl no longer has the gang key he carried."). Without his basement key Ketch stops short of the meeting (behind the nets, 2.6 m flat from the spot, outside `MeetingTrigger`'s 1.8 m radius), so `MeetingSeen` can't be set while he lacks it **and the hidden door is locked**; a door the player left unlocked lets him in (doors only relock after an NPC passage). Only one evidence route; the other naming choices remain |
 | P9 | **Counted Twice edits** (done with `/quests:implement`) | Pell sends the player to Voss | See Quest Dependencies → `edits` |
 
 ---
@@ -96,7 +96,7 @@ Fails only if Voss dies ("Voss is dead. Whatever the gang moves now, nobody's as
 |---|---|
 | `questId` | `SmugglersTunnel` (asset `Quest_SmugglersTunnel`) |
 | `title` | Bigger Than It Looks |
-| `description` | Warden Voss thinks Venn's grain was the small end of something. The Company's cargo leaves the camp clean and counted, and yet the gang never runs short of what it sells. Voss is short of men he can trust, so he wants the new face to find out how it's done. Ask around, earn a friend or two, and see where it leads. |
+| `description` | The Company's cargo is counted twice before it leaves the camp, and still the gang never runs short of goods to sell. Warden Voss thinks somebody is helping them. He has no men to spare, so he wants me to find out how the goods get out. I can make friends with the gang if that helps. |
 
 ---
 
@@ -142,19 +142,19 @@ Fails only if Voss dies ("Voss is dead. Whatever the gang moves now, nobody's as
 ```
 startPart:
   fact:  DialogueFact_Warden_Smuggling_Assigned
-  entry: "Voss thinks Venn's grain was the small end of something bigger. He has no men to spare, so the new face gets to find out how it's done."
+  entry: "Voss thinks somebody is helping the gang get goods out of the camp. He has no men to spare, so he wants me to find out how they do it."
 
 completedParts:     # ANY true → completed
   - fact:  DialogueFact_Warden_Smuggling_ReportedAll
     entry: "I told Voss about the tunnel and named the men who keep it. The two guards lose a month's pay, and Brann loses his goods and his purse."
   - fact:  DialogueFact_Warden_Smuggling_Reported
-    entry: "I told Voss about the tunnel between his cellar and the gang house. Brann's goods are seized. The men who held the door are still nobody's business but mine."
+    entry: "I told Voss about the tunnel between his cellar and the gang house. Brann's goods are seized. I gave Voss no names, so he's looking for the men who helped."
   - fact:  DialogueFact_Warden_Smuggling_CoverStory
     entry: "I told Voss what Brann wanted him told: a bit of field grain for friends, nothing more. Brann paid a fine, stood a morning on the stage, and kept his tunnel."
 
 failedParts:        # only the giver's death (validator V24)
   - fact:  KilledFact_Warden
-    entry: "Voss is dead. Whatever the gang moves now, nobody's asking."
+    entry: "Voss is dead. Nobody else wants to know how the gang gets its goods."
 ```
 
 ---
@@ -164,7 +164,7 @@ failedParts:        # only the giver's death (validator V24)
 ```
 steps:
   - title: "The cellar's other door"
-    description: "Whatever the gang sells leaves the camp somehow, and the Company's cargo leaves from the warehouse."
+    description: "Find out how the gang gets its goods out of the camp. The Company's cargo leaves from the warehouse, so start with its cellar."
     parts:
       - fact:  WorldFact_Smuggling_CellarEndFound
         entry: "In the cellar's side room there's a door with a gang lock on it, not a Company one."
@@ -179,18 +179,18 @@ steps:
     # Either end first: the step shows as soon as one part is true.
 
   - title: "Who's in on it"
-    description: "A tunnel needs men who look the other way at both ends."
+    description: "Find out which men help Brann with the tunnel, at both ends."
     parts:
       - fact:  DialogueFact_DockGuard_Smuggling_Named
-        entry: "Garrick Dunn, the night dock guard, counts the barges out and chalks them short."
+        entry: "Garrick Dunn, the night dock guard, is paid to count twelve crates and write down ten."
       - fact:  DialogueFact_GateGuard_Smuggling_Named
-        entry: "Edwy Marl keeps the wilderness gate at night, and the gang's boats go by him."
+        entry: "Edwy Marl, the night guard of the wilderness gate, is paid to let the gang's boats go by."
       - fact:  DialogueFact_GangDoorman_Smuggling_Named
-        entry: "Ketch keeps the gang's door, the one behind the nets."
+        entry: "Ketch guards the gang's hidden door, the one behind the nets."
     # Optional: the route-only report doesn't need it.
 
   - title: "Brann's version"
-    description: "Brann has a smaller story he'd like the Warden to believe."
+    description: "Brann wants me to lie to the Warden for him."
     parts:
       - fact:  DialogueFact_StashOwner_Smuggling_Joined
         entry: "Brann wants Voss told that he only took some field grain to feed his friends. Nothing else."
@@ -204,7 +204,7 @@ steps:
     # Added by /quests:implement WarehouseCellar (2026-11-29), appended so earlier step indices hold.
 
   - title: "A friend in the gang"
-    description: "Brann trusts nobody with his tunnel until they've carried something through it."
+    description: "Brann won't trust me with his tunnel until I've carried something through it for him."
     parts:
       - fact:  QuestFact_GangNightRun_Completed
         entry: "Brann trusts me with his keys and his tunnel."

@@ -85,7 +85,7 @@ removals work. P5 is scene content and can go into `/quests:implement`.
 |---|---|
 | `questId` | `TitheBarnShortfall` (asset `Quest_TitheBarnShortfall`) |
 | `title` | Counted Twice |
-| `description` | Reeve Pell counts the tithe barn at dusk and again at dawn, and every week the dawn count comes up short. The lock is never forced. Pell wants the thief's name, and until he has it, everyone new is on his list. |
+| `description` | Reeve Pell counts the tithe barn at dusk and again at dawn, and every week some grain is missing at dawn. The lock is never forced. Pell wants the thief's name, and until he has it, he suspects everyone new. |
 
 ---
 
@@ -145,7 +145,7 @@ completedParts:     # ANY true → completed
 
 failedParts:
   - fact:  KilledFact_BarnGuard
-    entry: "Venn is dead. Whatever he knew about the barn went into the ground with him."
+    entry: "Venn is dead. He can't tell anyone what he knew about the barn."
   - fact:  KilledFact_FarmReeve
     entry: "Pell is dead. Nobody's counting the barn now."
 ```
@@ -166,9 +166,9 @@ steps:
       - fact:  DialogueFact_FieldHand_BarnTalk
         entry: "Pim says nobody watches the barn once the gang is out. Anyone hungry enough could slip in."
       - fact:  DialogueFact_BarnWorker_BarnTalk
-        entry: "Gerrit doesn't think it's a worker, since they'd be the first suspected. It's someone who knows the place well, though. Someone nobody counts."
+        entry: "Gerrit doesn't think it's a worker, since they'd be the first suspected. He thinks it's a man who has no trouble with the lock, and who is there so often that nobody wonders what he's doing."
       - fact:  DialogueFact_BarnGuard_BarnTalk
-        entry: "I asked Venn at the fields gate about Pell's grain. He wasn't much help, not by daylight anyway."
+        entry: "I asked Venn at the fields gate about Pell's grain. He says he's seen nothing, and that it must be one of the field workers."
     # Optional: active once any talk happens, done when all three have. Venn's part closes once he's caught
     # (same as Pim's), so a player who skips him leaves this step unfinished. That's accepted for optional steps.
 
@@ -176,7 +176,7 @@ steps:
     description: "Aldric the cook hears what sells in the camp after dark. He might know where Pell's grain goes."
     parts:
       - fact:  DialogueFact_Cook_BarnTip
-        entry: "Aldric says the barn grain reaches the gang's tent after midnight, carried by a man who didn't need to climb in."
+        entry: "Aldric says barn sacks turn up at the gang's tent after midnight. The man who brings them walks the fields road as if he were on duty."
     # Optional: a player who goes straight to the stakeout never activates this step (no part true → hidden).
 
   - title: "Watch the barn"

@@ -19,7 +19,7 @@ entry armor. The quest is tagged as the gang's join chain, so joining the Compan
 |---|---|
 | `questId` | `CrewLedger` (asset `Data/Quests/CrewLedger/Quest_CrewLedger`) |
 | `title` | Ink, Not Chalk |
-| `description` | Brann keeps his men's names in his ledger in ink, and everyone else's in chalk. He offered to write mine in ink, and made sure I knew what it would close. |
+| `description` | Brann writes his own men's names in his ledger in ink, and everyone else's in chalk. He offered to write mine in ink. If I accept, the Company will never take me. |
 | `joinChainOf` | `Faction_Gang` |
 | `joinChainClosedEntry` | I gave my word to the Company. Brann's ledger is shut to me now. |
 
@@ -27,11 +27,11 @@ entry armor. The quest is tagged as the gang's join chain, so joining the Compan
 
 | Part | Fact | Entry |
 |---|---|---|
-| Start | `DialogueFact_StashOwner_Ledger_Heard` (both answers of `Choice_StashOwner_Ledger`) | Brann offered to write my name in his ledger, in ink. Voss's door would shut for good. The offer stands while he remembers my name. |
+| Start | `DialogueFact_StashOwner_Ledger_Heard` (both answers of `Choice_StashOwner_Ledger`) | Brann offered to write my name in his ledger, in ink. That means joining the gang, and Voss would never take me into the Company. Brann won't wait for my answer for ever. |
 | Completed | `DialogueFact_StashOwner_Ledger_Joined` ("Write it.", `extraFacts`) | My name is in Brann's ledger now. I'm a carrier for his crew, and the clothes that go with it are mine. |
 | Failed | `KilledFact_StashOwner` | Brann is dead. Nobody is left to write my name in ink. |
 | Failed | `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` | I showed Voss the tunnel. Brann won't have my name in his book now. |
-| Failed | `DialogueFact_StashOwner_Smuggling_Refused` | I told Brann I'm with the Warden. There's no ink for me. |
+| Failed | `DialogueFact_StashOwner_Smuggling_Refused` | I told Brann I'm with the Warden. He won't write my name in his ledger now. |
 | (tag) | gang join chain closed (the player joined the Company) | the `joinChainClosedEntry` above |
 
 No steps. `QuestFact_CrewLedger_Started` / `_Completed` / `_Failed` in `Data/Facts/`. The betrayal parts cover a player

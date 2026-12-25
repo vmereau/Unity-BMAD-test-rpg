@@ -15,16 +15,16 @@ MonoBehaviour:
   questId: WorkersRation
   title: A Bowl of Soup
   giver: Tob
-  description: Tob, the kitchen hand at the canteen, hands every worker two bowls of soup a day. He says the first bowl of something new does the body the most good. Eat the Worker's Soup and tell him how it sat.
+  description: Tob, the kitchen hand at the canteen, gives every worker two bowls of soup a day. He says a dish does you the most good the first time you eat it. Eat the Worker's Soup, then talk to him.
   startPart:
     fact: {fileID: 11400000, guid: 7e7572ec7587eea4baf1e26dc693d8b2, type: 2}
     entry: Tob at the canteen gives every worker a ration of soup. He wants me to eat my first bowl hot.
   completedParts:
   - fact: {fileID: 11400000, guid: fe5f69a0f6fdad44686b5781e241c870, type: 2}
-    entry: 'Tob explained it: the first time you eat something new, it does the body the most good.'
+    entry: 'Tob explained it: a dish does me the most good the first time I eat it.'
   failedParts:
   - fact: {fileID: 11400000, guid: 485b6544b23932f469b60a8b140f9703, type: 2}
-    entry: Tob is dead. There's no one left to tell how the soup sat.
+    entry: Tob is dead. There's no one left to tell about the soup.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:

@@ -15,7 +15,7 @@ MonoBehaviour:
   questId: TitheBarnShortfall
   title: Counted Twice
   giver: Reeve Pell
-  description: Reeve Pell counts the tithe barn at dusk and again at dawn, and every week the dawn count comes up short. The lock is never forced. Pell wants the thief's name, and until he has it, everyone new is on his list.
+  description: Reeve Pell counts the tithe barn at dusk and again at dawn, and every week some grain is missing at dawn. The lock is never forced. Pell wants the thief's name, and until he has it, he suspects everyone new.
   startPart:
     fact: {fileID: 11400000, guid: c8c9ac901c412a54b961d69fc50dfbe6, type: 2}
     entry: Reeve Pell's tithe barn is short every dawn, and the lock is never forced. He'll pay for the thief's name.
@@ -26,7 +26,7 @@ MonoBehaviour:
     entry: I gave Pell a name, just not the right one. Pim from the field gang will pay for Venn's sacks. Pell says the Warden wants a word.
   failedParts:
   - fact: {fileID: 11400000, guid: 4cef2c1fbf261d044a5735d90fc634a8, type: 2}
-    entry: Venn is dead. Whatever he knew about the barn went into the ground with him.
+    entry: Venn is dead. He can't tell anyone what he knew about the barn.
   - fact: {fileID: 11400000, guid: a0908207631af5f4eb40ac9ab4b0aa3e, type: 2}
     entry: Pell is dead. Nobody's counting the barn now.
   joinChainOf: {fileID: 0}
@@ -39,15 +39,15 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: 6f38602beba8a6945bd7869fc97d4ee5, type: 2}
       entry: Pim says nobody watches the barn once the gang is out. Anyone hungry enough could slip in.
     - fact: {fileID: 11400000, guid: 365756376a0886041a7d2a3a3bda70b4, type: 2}
-      entry: Gerrit doesn't think it's a worker, since they'd be the first suspected. It's someone who knows the place well, though. Someone nobody counts.
+      entry: Gerrit doesn't think it's a worker, since they'd be the first suspected. He thinks it's a man who has no trouble with the lock, and who is there so often that nobody wonders what he's doing.
     - fact: {fileID: 11400000, guid: 34e97a5740a4dab4ca7a7995a34e071c, type: 2}
-      entry: I asked Venn at the fields gate about Pell's grain. He wasn't much help, not by daylight anyway.
+      entry: I asked Venn at the fields gate about Pell's grain. He says he's seen nothing, and that it must be one of the field workers.
   - title: A man with a key
     description: Aldric the cook hears what sells in the camp after dark. He might know where Pell's grain goes.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: a6f60fe3c7e29b24b86e9d053a369f8e, type: 2}
-      entry: Aldric says the barn grain reaches the gang's tent after midnight, carried by a man who didn't need to climb in.
+      entry: Aldric says barn sacks turn up at the gang's tent after midnight. The man who brings them walks the fields road as if he were on duty.
   - title: Watch the barn
     description: Whoever empties the barn does it at night. Wait by the tithe barn after midnight.
     progressLabel: 

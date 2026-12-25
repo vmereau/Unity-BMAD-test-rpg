@@ -15,25 +15,25 @@ MonoBehaviour:
   questId: SmugglersTunnel
   title: Bigger Than It Looks
   giver: Warden Voss
-  description: Warden Voss thinks Venn's grain was the small end of something. The Company's cargo leaves the camp clean and counted, and yet the gang never runs short of what it sells. Voss is short of men he can trust, so he wants the new face to find out how it's done. Ask around, earn a friend or two, and see where it leads.
+  description: The Company's cargo is counted twice before it leaves the camp, and still the gang never runs short of goods to sell. Warden Voss thinks somebody is helping them. He has no men to spare, so he wants me to find out how the goods get out. I can make friends with the gang if that helps.
   startPart:
     fact: {fileID: 11400000, guid: 8dd7c39e53ec07b48b86b0050ba7c73f, type: 2}
-    entry: Voss thinks Venn's grain was the small end of something bigger. He has no men to spare, so the new face gets to find out how it's done.
+    entry: Voss thinks somebody is helping the gang get goods out of the camp. He has no men to spare, so he wants me to find out how they do it.
   completedParts:
   - fact: {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
     entry: I told Voss about the tunnel and named the men who keep it. The two guards lose a month's pay, and Brann loses his goods and his purse.
   - fact: {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
-    entry: I told Voss about the tunnel between his cellar and the gang house. Brann's goods are seized. The men who held the door are still nobody's business but mine.
+    entry: I told Voss about the tunnel between his cellar and the gang house. Brann's goods are seized. I gave Voss no names, so he's looking for the men who helped.
   - fact: {fileID: 11400000, guid: ef87ce892523f3b4e901ff183b9229e6, type: 2}
     entry: 'I told Voss what Brann wanted him told: a bit of field grain for friends, nothing more. Brann paid a fine, stood a morning on the stage, and kept his tunnel.'
   failedParts:
   - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
-    entry: Voss is dead. Whatever the gang moves now, nobody's asking.
+    entry: Voss is dead. Nobody else wants to know how the gang gets its goods.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
   - title: The cellar's other door
-    description: Whatever the gang sells leaves the camp somehow, and the Company's cargo leaves from the warehouse.
+    description: Find out how the gang gets its goods out of the camp. The Company's cargo leaves from the warehouse, so start with its cellar.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 38d633ea0d0479741b9f6d61bdf2e5f8, type: 2}
@@ -47,17 +47,17 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: 722a30b2812462f408124f7f681e4fab, type: 2}
       entry: It comes up in a basement under the gang house, with a hidden door onto the gang's pier.
   - title: Who's in on it
-    description: A tunnel needs men who look the other way at both ends.
+    description: Find out which men help Brann with the tunnel, at both ends.
     progressLabel: Men named
     parts:
     - fact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
-      entry: Garrick Dunn, the night dock guard, counts the barges out and chalks them short.
+      entry: Garrick Dunn, the night dock guard, is paid to count twelve crates and write down ten.
     - fact: {fileID: 11400000, guid: afd812ab0797d754798b49bb23f415e8, type: 2}
-      entry: Edwy Marl keeps the wilderness gate at night, and the gang's boats go by him.
+      entry: Edwy Marl, the night guard of the wilderness gate, is paid to let the gang's boats go by.
     - fact: {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}
-      entry: Ketch keeps the gang's door, the one behind the nets.
+      entry: Ketch guards the gang's hidden door, the one behind the nets.
   - title: Brann's version
-    description: Brann has a smaller story he'd like the Warden to believe.
+    description: Brann wants me to lie to the Warden for him.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: d3274d811c8ced743b00e3c5ea608ec2, type: 2}
@@ -69,7 +69,7 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: 56764c16085e7e34a81087032238fbca, type: 2}
       entry: Voss sent me to the docks, to talk to Osgar Pruitt at the warehouse.
   - title: A friend in the gang
-    description: Brann trusts nobody with his tunnel until they've carried something through it.
+    description: Brann won't trust me with his tunnel until I've carried something through it for him.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 7f0c4f26149f3204f972fc0f10793409, type: 2}
@@ -80,4 +80,4 @@ MonoBehaviour:
   - fact: {fileID: 11400000, guid: 08f4a9a7c614f8c4bb006d22eb4d71da, type: 2}
     entry: Ketch no longer has his tunnel key. He won't be using the tunnel.
   - fact: {fileID: 11400000, guid: 10e96563ddc1f4c43a6b92d80ce6f7b4, type: 2}
-    entry: Edwy Marl no longer carries the gang key he kept on him. A man who only watches the road had no use for it.
+    entry: Edwy Marl no longer has the gang key he carried.

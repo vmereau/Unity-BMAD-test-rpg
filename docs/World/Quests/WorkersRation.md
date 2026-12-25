@@ -15,7 +15,7 @@
 |---|---|
 | `questId` | `WorkersRation` |
 | `title` | A Bowl of Soup |
-| `description` | Tob, the kitchen hand at the canteen, hands every worker two bowls of soup a day. He says the first bowl of something new does the body the most good. Eat the Worker's Soup and tell him how it sat. |
+| `description` | Tob, the kitchen hand at the canteen, gives every worker two bowls of soup a day. He says a dish does you the most good the first time you eat it. Eat the Worker's Soup, then talk to him. |
 
 ---
 
@@ -71,11 +71,11 @@ startPart:
 
 completedParts:
   - fact:  DialogueFact_KitchenHand_Ration_Done
-    entry: "Tob explained it: the first time you eat something new, it does the body the most good."
+    entry: "Tob explained it: a dish does me the most good the first time I eat it."
 
 failedParts:        # the giver's death (validator V24)
   - fact:  KilledFact_KitchenHand
-    entry: "Tob is dead. There's no one left to tell how the soup sat."
+    entry: "Tob is dead. There's no one left to tell about the soup."
 ```
 
 ---

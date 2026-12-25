@@ -24,7 +24,7 @@ MonoBehaviour:
     entry: Gorm is down. I kept out of the way of his hands and he went over like a felled tree. Silas owes me fifty.
   failedParts:
   - fact: {fileID: 11400000, guid: 36271264b0cb7b74f85ebd620e9e46ca, type: 2}
-    entry: Gorm is dead. Silas has closed his page.
+    entry: Gorm is dead. The fight is off.
   - fact: {fileID: 11400000, guid: 0e03aeef1df24ee4aba9ac0f49a59632, type: 2}
     entry: Silas is dead. No one is left to keep the book or pay the purse.
   joinChainOf: {fileID: 0}

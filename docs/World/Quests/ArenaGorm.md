@@ -56,7 +56,7 @@ completedParts:
 
 failedParts:
   - fact:  KilledFact_Gorm
-    entry: "Gorm is dead. Silas has closed his page."
+    entry: "Gorm is dead. The fight is off."
   - fact:  KilledFact_Silas
     entry: "Silas is dead. No one is left to keep the book or pay the purse."
 ```

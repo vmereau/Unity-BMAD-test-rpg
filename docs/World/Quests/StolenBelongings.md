@@ -18,7 +18,7 @@ gets no quest, no crate and no line with Voss.
 | `questId` | `StolenBelongings` (asset `Quest_StolenBelongings`) |
 | `title` | What Was Sent Ahead |
 | `giver` | none: it starts with the game |
-| `description` | The recruiter swore the player's belongings would travel ahead on the Company's baggage cart. No cart is waiting at the camp, but the belongings must be somewhere in it. |
+| `description` | The recruiter promised that my belongings would travel ahead on the Company's baggage cart. There is no cart at the camp, but my things must be somewhere in it. |
 
 ---
 
@@ -57,7 +57,7 @@ failedParts:        # none: no giver, and nobody can take the crate away
 
 notes:              # a stored fact, not a pickpocket consequence
   - fact:  DialogueFact_Warden_Belongings
-    entry: "I asked Warden Voss. There is no cart, he says, and if there was one it was lost on the road. He can't have both. Whatever comes into this camp goes through the warehouse."
+    entry: "I asked Warden Voss. He says there is no cart, and that if there was one, it was lost on the road. I don't believe him. Everything that comes into this camp goes through the warehouse."
 ```
 
 ---

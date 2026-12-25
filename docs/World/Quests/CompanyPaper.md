@@ -42,7 +42,7 @@ Voss's audience (`CompanyAudience`).
 |---|---|
 | `questId` | `CompanyPaper` (asset `Quest_CompanyPaper`) |
 | `title` | Company Paper |
-| `description` | Brann doesn't hand out work that matters to strangers. First he wants a few blank bills of lading from Osgar Pruitt's desk in the warehouse tally room: the Company's mark at the top, nothing written under it, and nobody the wiser. |
+| `description` | Before Brann gives me real work, he wants a few blank bills of lading from Osgar Pruitt's desk in the warehouse tally room: the Company's mark at the top, and nothing written under it. Nobody must know that I took them. |
 
 ---
 

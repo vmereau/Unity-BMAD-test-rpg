@@ -43,7 +43,7 @@ MonoBehaviour:
     - fact: {fileID: 11400000, guid: cf50be0ea9b92164fb847410428ab4fe, type: 2}
       entry: Twenty-three men went up to the fort. The column for coming back was empty.
     - fact: {fileID: 11400000, guid: 56d8da5e4e048ac438cdb99ab6d2647a, type: 2}
-      entry: I made up my mind about the last name on the list.
+      entry: The last man on the list hasn't been taken up yet. I decided what to do about his name.
   - title: In under the keep
     description: The list says the men are taken in under the keep. Look at the archway in the bank, facing the garrison.
     progressLabel: 

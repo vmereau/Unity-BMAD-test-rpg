@@ -15,13 +15,13 @@ MonoBehaviour:
   questId: GatePayment
   title: Five a Boat
   giver: Brann
-  description: Brann will trust anyone with paper. Coin is another matter. He's given me ten to carry to Edwy Marl, the night guard of the wilderness gate, who watches the road while the gang's boats go by on the lake. Hand it over after dark, then tell Brann it's done.
+  description: Brann wants to see if he can trust me with his money. He gave me ten coins for Edwy Marl, the night guard of the wilderness gate, who watches the road while the gang's boats go by on the lake. I hand it over after dark, then tell Brann it's done.
   startPart:
     fact: {fileID: 11400000, guid: ea28b258c211a4b4293c8f1d3ff4f995, type: 2}
     entry: Brann gave me ten coin for Edwy Marl at the wilderness gate. After dark, not in the yard.
   completedParts:
   - fact: {fileID: 11400000, guid: a18e2e513a7312946953602c3b78547c, type: 2}
-    entry: Edwy got his ten, and Brann heard it from him. Money that goes through my hands arrives.
+    entry: Edwy got all ten, and he told Brann so. Now Brann knows I don't steal from him.
   - fact: {fileID: 11400000, guid: 1ace4669c7aa01546adc20ccf9c1bfaa, type: 2}
     entry: Edwy got five and went asking Brann about the rest. Brann let me keep it, and that's all I'll get from him.
   failedParts:

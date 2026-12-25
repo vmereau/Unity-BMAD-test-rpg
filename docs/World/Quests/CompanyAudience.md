@@ -19,7 +19,7 @@ Company's join chain, so an exclusive rival join (the gang, story 8) closes it.
 |---|---|
 | `questId` | `CompanyAudience` (asset `Data/Quests/CompanyAudience/Quest_CompanyAudience`) |
 | `title` | A Place in the Company |
-| `description` | Warden Voss asked Osgar and Reeve Pell about me, and now he has a use for a runner. Joining the Company closes other doors, and he made sure I knew which ones. |
+| `description` | Warden Voss asked Osgar and Reeve Pell about me, and now he wants me as a runner. If I join the Company, I can't work for Brann or any other gang. |
 | `joinChainOf` | `Faction_Company` |
 | `joinChainClosedEntry` | I gave my word to another crew. The Company's door is shut to me now. |
 
@@ -27,10 +27,10 @@ Company's join chain, so an exclusive rival join (the gang, story 8) closes it.
 
 | Part | Fact | Entry |
 |---|---|---|
-| Start | `DialogueFact_Warden_Audience_Heard` (both answers of `Choice_Warden_Audience`) | Voss offered me a place as a Company runner and told me what it would cost. The offer stands until he strikes it out. |
+| Start | `DialogueFact_Warden_Audience_Heard` (both answers of `Choice_Warden_Audience`) | Voss offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands until he changes his mind. |
 | Completed | `DialogueFact_Warden_Audience_Joined` ("I'll serve.", `extraFacts`) | I took the Company's offer. I'm a runner now, and the armor that goes with it is mine. |
 | Failed | `KilledFact_Warden` | Voss is dead. Nobody is left to take me into the Company. |
-| Failed | `QuestFact_ManagersBottle_Failed` / `_WarehouseInventory_Failed` / `_WarehouseCellar_Failed` / `_TitheBarnShortfall_Failed` (spec-faction-9) | One line per gate quest ("Osgar's errand came to nothing. …") |
+| Failed | `QuestFact_ManagersBottle_Failed` / `_WarehouseInventory_Failed` / `_WarehouseCellar_Failed` / `_TitheBarnShortfall_Failed` (spec-faction-9) | One line per gate quest ("I can't finish Osgar's errand any more, so he can't recommend me to Voss.") |
 | (tag) | Company join chain closed | the `joinChainClosedEntry` above |
 
 No steps. `QuestFact_CompanyAudience_Started` / `_Completed` / `_Failed` in `Data/Facts/`.

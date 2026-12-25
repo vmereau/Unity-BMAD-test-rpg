@@ -15,7 +15,7 @@ MonoBehaviour:
   questId: StolenBelongings
   title: What Was Sent Ahead
   giver: 
-  description: The recruiter swore the player's belongings would travel ahead on the Company's baggage cart. No cart is waiting at the camp, but the belongings must be somewhere in it.
+  description: The recruiter promised that my belongings would travel ahead on the Company's baggage cart. There is no cart at the camp, but my things must be somewhere in it.
   startPart:
     fact: {fileID: 11400000, guid: f34cafdc7d0b56440afd7dcc02dfa3fe, type: 2}
     entry: The recruiter had me send my belongings ahead on the Company's baggage cart. I walked in with nothing, and I have seen no cart. My things must be somewhere in this camp.
@@ -34,4 +34,4 @@ MonoBehaviour:
       entry: 
   notes:
   - fact: {fileID: 11400000, guid: 188cb383e546f6f47b6547370ca05fbc, type: 2}
-    entry: I asked Warden Voss. There is no cart, he says, and if there was one it was lost on the road. He can't have both. Whatever comes into this camp goes through the warehouse.
+    entry: I asked Warden Voss. He says there is no cart, and that if there was one, it was lost on the road. I don't believe him. Everything that comes into this camp goes through the warehouse.

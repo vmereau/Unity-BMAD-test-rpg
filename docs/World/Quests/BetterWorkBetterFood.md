@@ -143,7 +143,7 @@ steps:
       - fact:  DialogueFact_MovingList_Read
         entry: "Twenty-three men went up to the fort. The column for coming back was empty."
       - fact:  DialogueFact_MovingList_Decided
-        entry: "I made up my mind about the last name on the list."
+        entry: "The last man on the list hasn't been taken up yet. I decided what to do about his name."
   - title: "In under the keep"
     description: "The list says the men are taken in under the keep. Look at the archway in the bank, facing the garrison."
     parts:

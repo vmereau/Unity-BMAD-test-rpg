@@ -25,7 +25,7 @@ the start of the game: the player offers him a hand.
 |---|---|
 | `questId` | `ManagersBottle` (asset `Quest_ManagersBottle`) |
 | `title` | Something for the Shakes |
-| `description` | Osgar Pruitt keeps the Company's counts in the warehouse tally room, when his hands let him. He wants a beer from the canteen to steady the pen, and he'd rather the Warden didn't hear about it. |
+| `description` | Osgar Pruitt keeps the Company's counts in the warehouse tally room, but his hands shake too much to write. He wants a beer from the canteen to steady them, and he doesn't want the Warden to hear about it. |
 
 ---
 

@@ -13,4 +13,4 @@ are written into the game.
 | 5 | Emmet, Ebb, Gorm, Jean, Cassius | applied 2026-12-25 |
 | 6 | QuarryOverseer, TimberBoss, GateGuard, NightGuard, DockGuard | applied 2026-12-25 |
 | 7 | GangDoorman, CompanyGuard, UnderkeepDay, UnderkeepNight, and the shared lines (`Barks/`, `Shared/`) | applied 2026-12-25 (Ketch only; the rest needs no change) |
-| Journal | the 32 quests' texts (`QuestJournal.md`) | proposed 2026-12-25 |
+| Journal | the 32 quests' texts (`QuestJournal.md`) | applied 2026-12-25 |

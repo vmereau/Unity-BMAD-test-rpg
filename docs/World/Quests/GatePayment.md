@@ -32,7 +32,7 @@ None. Gold-cost choices (`ChoiceOption.goldCost`) and hour-window memory conditi
 |---|---|
 | `questId` | `GatePayment` (asset `Quest_GatePayment`) |
 | `title` | Five a Boat |
-| `description` | Brann will trust anyone with paper. Coin is another matter. He's given me ten to carry to Edwy Marl, the night guard of the wilderness gate, who watches the road while the gang's boats go by on the lake. Hand it over after dark, then tell Brann it's done. |
+| `description` | Brann wants to see if he can trust me with his money. He gave me ten coins for Edwy Marl, the night guard of the wilderness gate, who watches the road while the gang's boats go by on the lake. I hand it over after dark, then tell Brann it's done. |
 
 ---
 
@@ -70,7 +70,7 @@ startPart:
 
 completedParts:
   - fact:  DialogueFact_StashOwner_Gate_Clean
-    entry: "Edwy got his ten, and Brann heard it from him. Money that goes through my hands arrives."
+    entry: "Edwy got all ten, and he told Brann so. Now Brann knows I don't steal from him."
   - fact:  DialogueFact_StashOwner_Gate_Short
     entry: "Edwy got five and went asking Brann about the rest. Brann let me keep it, and that's all I'll get from him."
 

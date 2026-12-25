@@ -15,10 +15,10 @@ MonoBehaviour:
   questId: CompanyAudience
   title: A Place in the Company
   giver: Warden Voss
-  description: Warden Voss asked Osgar and Reeve Pell about me, and now he has a use for a runner. Joining the Company closes other doors, and he made sure I knew which ones.
+  description: Warden Voss asked Osgar and Reeve Pell about me, and now he wants me as a runner. If I join the Company, I can't work for Brann or any other gang.
   startPart:
     fact: {fileID: 11400000, guid: b1f4dc43b7b75e34e97a761c26060408, type: 2}
-    entry: Voss offered me a place as a Company runner and told me what it would cost. The offer stands until he strikes it out.
+    entry: Voss offered me a place as a Company runner. If I take it, I can't work for any gang in this camp. The offer stands until he changes his mind.
   completedParts:
   - fact: {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
     entry: I took the Company's offer. I'm a runner now, and the armor that goes with it is mine.
@@ -26,13 +26,13 @@ MonoBehaviour:
   - fact: {fileID: 11400000, guid: afb2003e2ace22947848dd666dca4eac, type: 2}
     entry: Voss is dead. Nobody is left to take me into the Company.
   - fact: {fileID: 11400000, guid: b90fe94f04cd6d548aa13e3132908055, type: 2}
-    entry: Osgar's errand came to nothing. The man who would have spoken for me to Voss won't now.
+    entry: I can't finish Osgar's errand any more, so he can't recommend me to Voss.
   - fact: {fileID: 11400000, guid: c6bcfec4a12229645a6cf2ade0a63aba, type: 2}
-    entry: The warehouse count came to nothing. Osgar won't put my name before Voss now.
+    entry: I can't finish the count at the warehouse any more, so Osgar can't recommend me to Voss.
   - fact: {fileID: 11400000, guid: 2bdaface76cb97c46babfd7d81dfb36f, type: 2}
-    entry: The cellar came to nothing. Osgar has nothing good to tell Voss about me.
+    entry: I can't finish the search of the cellar any more, so Osgar can't recommend me to Voss.
   - fact: {fileID: 11400000, guid: af152cb5a55a14e44bb6389758575f7c, type: 2}
-    entry: Pell's shortfall came to nothing. The Reeve won't speak for me to Voss now.
+    entry: I can't find Pell's thief for him any more, so he can't recommend me to Voss.
   joinChainOf: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
   joinChainClosedEntry: I gave my word to another crew. The Company's door is shut to me now.
   steps: []

@@ -41,7 +41,7 @@ topic when Voss's quest starts later).
 |---|---|
 | `questId` | `GangNightRun` (asset `Quest_GangNightRun`) |
 | `title` | Before the Count |
-| `description` | Brann's goods leave the camp as Company cargo. Tonight a run of them goes from the gang house basement, through the tunnel, into the crate in the warehouse cellar's side room, between nine and the second hour, before the count. Brann has given me the keys. |
+| `description` | Tonight I carry Brann's goods from the gang house basement, through the tunnel, to the crate in the side room of the warehouse cellar. I have to do it between nine and two, before the cargo is counted. The barge takes them away as Company cargo. Brann has given me the keys. |
 
 ---
 
@@ -103,7 +103,7 @@ failedParts:        # only before the report: completed wins once it is true
 ```
 steps:
   - title: "Load up"
-    description: "The run is in the crate by the basement stairs."
+    description: "The goods are in the crate by the basement stairs."
     parts:
       - fact:  WorldFact_GangRun_GoodsTaken
         entry: "I took the bundles from the crate by the basement stairs."
@@ -112,7 +112,7 @@ steps:
     description: "The tunnel runs from the basement under the wilderness gate to the Company's cellar."
     parts:
       - fact:  WorldFact_Smuggling_TunnelWalked
-        entry: "Through the tunnel, under the gate."
+        entry: "I went through the tunnel, under the gate."
     # Already true for a player who walked the tunnel before (investigation, lockpicks): the step shows done.
 
   - title: "Into the Company's cargo"

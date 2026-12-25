@@ -65,7 +65,7 @@ startPart:
 
 completedParts:
   - fact:  WorldFact_Smuggling_CellarEndFound
-    entry: "In the cellar's side room there's a door with a gang lock on it. Whatever leaves the Company's cellar doesn't all belong to the Company."
+    entry: "In the cellar's side room there's a door with a gang lock on it. The gang is using the Company's cellar."
 
 failedParts:        # the giver's death (validator V24)
   - fact:  KilledFact_Warden
@@ -84,7 +84,7 @@ steps:
       - fact:  CountFact_OsgarOnTheMissingGoods_1
         entry: "Osgar says his books are right. The goods wait in the warehouse cellar before they go out on the barges, and he keeps it locked."
   - title: "Into the cellar"
-    description: "Look around the warehouse cellar. Osgar lends the key to people he trusts. Without it, there are other ways through a lock."
+    description: "Look around the warehouse cellar. Osgar lends the key to people he trusts. Without it, I'd have to pick the lock or find another key."
     parts:
       - fact:  WorldFact_WarehouseCellar_Entered
         entry: "I'm in the warehouse cellar: casks, crates, sacks, all the Company's."

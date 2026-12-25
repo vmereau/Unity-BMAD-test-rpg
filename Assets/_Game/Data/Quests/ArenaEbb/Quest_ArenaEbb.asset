@@ -24,7 +24,7 @@ MonoBehaviour:
     entry: I knocked Ebb out in the pit. Silas owes me twenty-five.
   failedParts:
   - fact: {fileID: 11400000, guid: 4b5057f2fdb91ca459dd97b1e655298c, type: 2}
-    entry: Ebb is dead. Silas has struck him from the book.
+    entry: Ebb is dead. The fight is off.
   - fact: {fileID: 11400000, guid: 0e03aeef1df24ee4aba9ac0f49a59632, type: 2}
     entry: Silas is dead. No one is left to keep the book or pay the purse.
   joinChainOf: {fileID: 0}

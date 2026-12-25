@@ -56,7 +56,7 @@ completedParts:
 
 failedParts:
   - fact:  KilledFact_Ebb
-    entry: "Ebb is dead. Silas has struck him from the book."
+    entry: "Ebb is dead. The fight is off."
   - fact:  KilledFact_Silas
     entry: "Silas is dead. No one is left to keep the book or pay the purse."
 ```
