@@ -270,9 +270,9 @@ His sheet: flat, few plain words, never raises his voice, never threatens direct
 | TrespassScold | Direct threat | Nobody comes in here. That's the whole rule. | plain |
 | | | You weren't sent. So you're leaving. | plain |
 | | | Go, before I'm told to stop you. | plain |
-| TrespassFled | Shouted | Good. Out is out. | plain |
+| TrespassFled | Shouted | Good. Now stay out. | plain |
 | | | That's far enough. Stay there. | plain |
-| TrespassPunish | Shouted, direct threat | Told you once. Now I've been told. | plain |
+| TrespassPunish | Shouted, direct threat | I told you to stay out. You didn't. | plain |
 | | | You came back. I'm supposed to stop you. | plain |
 | Woken | Talks too much | I was asleep. | plain |
 | | | It's night. Night's for sleeping. | plain |

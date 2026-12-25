@@ -421,7 +421,7 @@ npcs:
           - Player: "Brann docked you two for sleeping on watch. It's in his tally."  → Text_GangDoorman_Smuggling_Named  [sets: DialogueFact_GangDoorman_Smuggling_Named]  [requires: Mem_GangDoorman_GateTally]
           - Player: "I saw you and the dock guard counting coin in the basement."  → Text_GangDoorman_Smuggling_Named  [sets: DialogueFact_GangDoorman_Smuggling_Named]  [requires: Mem_GangDoorman_GateMeeting]
           - Player: "Nothing."  → END
-          - NPC (Named): "Two coin. He wrote that down? Course he did. Fine. I keep the door, and the door doesn't talk. You've seen what you've seen. Now go and see something else, before I'm told to stop you."
+          - NPC (Named): "Two coins. He wrote that down? Of course he did. Fine. I guard this door, and I get paid for it. That's all I'll tell you. Now go, before I'm told to stop you."
 
       - asset: Mem_GangDoorman_GateTally
         unlock: [WorldFact_Smuggling_DockTallyTaken]

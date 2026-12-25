@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _entries:
   - id: 1
-    text: "Good. Out is out."
+    text: Good. Now stay out.
     delivery: 0
   - id: 2
-    text: "That's far enough. Stay there."
+    text: That's far enough. Stay there.
     delivery: 0
   _nextId: 3

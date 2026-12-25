@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_GangDoorman_Smuggling_Named
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Two coin. He wrote that down? Course he did. Fine. I keep the door, and the door doesn't talk. You've seen what you've seen. Now go and see something else, before I'm told to stop you.
+  text: Two coins. He wrote that down? Of course he did. Fine. I guard this door, and I get paid for it. That's all I'll tell you. Now go, before I'm told to stop you.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: c26614489fedc5b4ea5fa29edb0d9faf

@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_GangDoorman_LedgerPointer
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Brann wants you. Ledger. Don''t make him wait.'
+  text: Brann wants to see you. It's about his ledger. Don't make him wait.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: b81b27fb627941ce945b7183dcdff6eb

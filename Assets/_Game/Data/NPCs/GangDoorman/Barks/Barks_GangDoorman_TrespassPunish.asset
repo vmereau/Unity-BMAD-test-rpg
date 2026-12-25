@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _entries:
   - id: 1
-    text: "Told you once. Now I've been told."
+    text: I told you to stay out. You didn't.
     delivery: 0
   - id: 2
-    text: "You came back. I'm supposed to stop you."
+    text: You came back. I'm supposed to stop you.
     delivery: 0
   _nextId: 3

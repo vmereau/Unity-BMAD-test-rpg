@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_GangDoorman_Run
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Brann said. Door's yours tonight. Crate by the stairs. Don't drop anything in the tunnel, it echoes.
+  text: Brann told me. You can use the door tonight. The crate's by the stairs. Don't drop anything in the tunnel, it echoes.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: a2d3e7d6ec7c0114cba435a6c7f232d0

@@ -222,7 +222,7 @@ npcs:
         invalidate: [QuestFact_GangNightRun_Completed, QuestFact_GangNightRun_Failed]
         dialogue_topic: Run   # "Brann sent me."
         dialogue:
-          - NPC: "Brann said. Door's yours tonight. Crate by the stairs. Don't drop anything in the tunnel, it echoes."
+          - NPC: "Brann told me. You can use the door tonight. The crate's by the stairs. Don't drop anything in the tunnel, it echoes."
 ```
 
 Order cases for the side question:
