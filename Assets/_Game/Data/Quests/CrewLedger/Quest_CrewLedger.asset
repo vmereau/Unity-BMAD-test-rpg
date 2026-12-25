@@ -32,6 +32,6 @@ MonoBehaviour:
   - fact: {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
     entry: I told Brann I'm with the Warden. He won't write my name in his ledger now.
   joinChainOf: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
-  joinChainClosedEntry: I gave my word to the Company. Brann's ledger is shut to me now.
+  joinChainClosedEntry: I joined the Company, so Brann won't write my name in his ledger now.
   steps: []
   notes: []

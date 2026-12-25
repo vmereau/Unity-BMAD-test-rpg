@@ -1,6 +1,6 @@
 # Journal review: the quest journal (2026-12-25)
 
-367 texts read in 32 quests (titles, descriptions, entries, notes), 43 to change. The journal is the player's own notebook: plain, first person, and it says what happened or what to do next.
+369 texts read in 32 quests (titles, descriptions, entries, notes, closed-chain entries), 45 to change. The journal is the player's own notebook: plain, first person, and it says what happened or what to do next.
 
 ## A Place in the Company (`Quest_CompanyAudience`)
 
@@ -286,6 +286,20 @@
 - **Was:** I made up my mind about the last name on the list.
 - **Now:** The last man on the list hasn't been taken up yet. I decided what to do about his name.
 - **Why:** "The last name on the list" doesn't say why it matters.
+- **Status:** applied
+
+## The other side is closed (`joinChainClosedEntry`)
+
+### 44. CompanyAudience · joinChainClosedEntry
+- **Was:** I gave my word to another crew. The Company's door is shut to me now.
+- **Now:** I joined another crew, so the Company won't take me now.
+- **Why:** "Is shut to me now" doesn't say why or from what.
+- **Status:** applied
+
+### 45. CrewLedger · joinChainClosedEntry
+- **Was:** I gave my word to the Company. Brann's ledger is shut to me now.
+- **Now:** I joined the Company, so Brann won't write my name in his ledger now.
+- **Why:** "Is shut to me now" doesn't say why or from what.
 - **Status:** applied
 
 ## Kept on purpose

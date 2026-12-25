@@ -21,7 +21,7 @@ entry armor. The quest is tagged as the gang's join chain, so joining the Compan
 | `title` | Ink, Not Chalk |
 | `description` | Brann writes his own men's names in his ledger in ink, and everyone else's in chalk. He offered to write mine in ink. If I accept, the Company will never take me. |
 | `joinChainOf` | `Faction_Gang` |
-| `joinChainClosedEntry` | I gave my word to the Company. Brann's ledger is shut to me now. |
+| `joinChainClosedEntry` | I joined the Company, so Brann won't write my name in his ledger now. |
 
 ## Parts
 

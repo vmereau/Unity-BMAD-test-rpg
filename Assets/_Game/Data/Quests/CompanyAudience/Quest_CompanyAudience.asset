@@ -34,6 +34,6 @@ MonoBehaviour:
   - fact: {fileID: 11400000, guid: af152cb5a55a14e44bb6389758575f7c, type: 2}
     entry: I can't find Pell's thief for him any more, so he can't recommend me to Voss.
   joinChainOf: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
-  joinChainClosedEntry: I gave my word to another crew. The Company's door is shut to me now.
+  joinChainClosedEntry: I joined another crew, so the Company won't take me now.
   steps: []
   notes: []

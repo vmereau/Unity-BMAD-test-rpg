@@ -21,7 +21,7 @@ Company's join chain, so an exclusive rival join (the gang, story 8) closes it.
 | `title` | A Place in the Company |
 | `description` | Warden Voss asked Osgar and Reeve Pell about me, and now he wants me as a runner. If I join the Company, I can't work for Brann or any other gang. |
 | `joinChainOf` | `Faction_Company` |
-| `joinChainClosedEntry` | I gave my word to another crew. The Company's door is shut to me now. |
+| `joinChainClosedEntry` | I joined another crew, so the Company won't take me now. |
 
 ## Parts
 
