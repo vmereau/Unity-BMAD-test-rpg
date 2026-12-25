@@ -206,7 +206,7 @@ The camp's east side is open.
 - **Fight pit:** the bank comes from the terrain tool (`fight-pit` feature; capture rule in `Editor/World/CLAUDE.md` →
   Valley terrain), but the `FightPit` root is hand-owned: Sites doesn't build it, so edit it
   freely. `FightPit/Ring` is the generated pit in 31 movable pieces (`Prefabs/World/FightPit/CLAUDE.md`), with the lakeside's
-  fire, lean-to and betting table, the washing place and the lookout; seven old rocks (`Rock_04..08`) stay under it. The
+  fire, lean-to and betting table, the washing place and the lookout. The rock face behind it, up to the boss's garden, is `PalisadeFoot`'s `pit-cliff`. The
   user's own props go under `Camp/FightPit`. The crest is highest towards `fort-tower` and the gap faces
   north. Arena fights: `FightPit/Arena` (`ArenaMatch`, at the ring centre (52.5, −0.83, 24), ring radius 7 as a rule, wait spot
   2.5 m south of the centre); `Scripts/World/Arena/CLAUDE.md`. The tower looks down into the bowl, so from a top eye at y 26.6 the bank alone hides only the near half of the
@@ -233,12 +233,12 @@ The camp's east side is open.
   hand-placed barricades of the old opening are gone; `TollGates/TollGate_Wilderness` stands in the gateway and
   the racket guard's post (`Spot_RacketGuard_WildernessGate`, (33, 49)) is 3 m inside it. The bridge is outside.
 - **East shore** (`spec-area-1-east-shore-rocks`; plan: `docs/World/Areas/area-001/east-shore.json`; command and
-  ownership: `Editor/World/CLAUDE.md` → One-shot authoring commands). `Environment/Rocks/EastBank` holds 29 Medieval
-  Docks rocks in seven groups (`Shore_*`, `Garden_*`), and nine older rocks. The bank from
+  ownership: `Editor/World/CLAUDE.md` → One-shot authoring commands). `Environment/Rocks/EastBank` holds the Medieval
+  Docks rocks of the shore (`Shore_*`) and one older rock; the garden's rocks gave way to the bank `pit-cliff`. The bank from
   (59, 35) to (70, 20) falls to the water over 2–3 m; a ramp from (64.8, 24.2) goes down to a gravel shelf at
   (65.2, 31.2), y −1.5, with the fight pit's washing place on it, also reached by swimming.
 - **The boss garden can be climbed into:** no invisible wall closes it (the user deleted `GardenWalls`, 2026-12-17). Walking
-  never gets in; holding jump does, over the rocks from the pit's bank and the lake side. Every way in measured lands inside
+  never gets in; holding jump does, over the bank. Every way in measured lands inside
   `RA_BossCompound`, so it counts as trespass. The thief's log was built and removed by the user: don't add it again.
 - **East path:** open, with the pit's lookout beside it (`Ring/Pieces/LookoutBench`, `LookoutFence`, about (70, 18)). Keep
   rocks off x 66.5–68, where the NavMesh path to the quarry opening runs.
@@ -717,7 +717,7 @@ bays, `PlayersZone/worker-tarp-north (6)` and the graybox `Fire`. Contract: `Pre
   owner. Agents cross the corner between the two arms on the deck and walk from the fire to the latrine east of
   the lean-to.
 - `PlayersZone/worker-hut-02 (4)` and `02 (3)` moved to (−12.2, 41.2) and (−11.8, 45.0).
-- `Environment/Rocks/WretchesBank`: eleven kit rocks at the ends of the rebuilt rock and in the crest, hand-owned.
+- The bank round the rooms: `PalisadeFoot`'s `wretches-bank`, from the tower to the broken stretch.
 - The palisade stands on the bank, 0.9 m behind the west foot line and at z 52.1–52.5 in the north: the bank cannot
   be cut back. Highest standing point 6.0 (a rock), wall tops 9.3–10.8: no way over.
 - Ground: zone `wretches-corner` (x −32..−14, z 30..51) and the `wretches-*` lines, anchors, areas and print routes

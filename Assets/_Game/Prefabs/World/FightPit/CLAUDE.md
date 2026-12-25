@@ -57,7 +57,7 @@ Root at world (52.5, 0, 24), no turn: y is the world's. 31 pieces under `Ring/Pi
 
 - The user sculpted the east bank after the build and lowered the five log seats and the stump onto it. The ground capture
   is older: a new capture and model run would change those pieces' first poses under the saved hand poses.
-- The user's garden rocks reach 0.6 m into the south edge of the 5.5 m floor circle.
+- The rock face south of the pit is no part of this prefab: `pit-cliff` in `palisade-foot.json` (`Editor/World/CLAUDE.md` → Palisade feet).
 - The boss's garden can be climbed into from the pit's bank by holding jump: its invisible walls are gone for good (no
   invisible walls in the game). Everyone who climbs in lands inside `RA_BossCompound`, so trespass still works there.
 - A stone under the foot of the boss stand's north post (45.7, 26.8) is part of `Lining_W`: the dig took the bank

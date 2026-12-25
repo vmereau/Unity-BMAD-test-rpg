@@ -152,6 +152,93 @@ namespace Tests.EditMode
             Assert.Greater(Highest(0.3f, 0.8f), Highest(0f, 0.12f) + 0.1f, "the rim stands over the middle");
         }
 
+        private static Rules.Bank PathBank(float cut = 0f, float rim = 0f, params Vector2[] points) => new Rules.Bank
+        {
+            Id = "p", Left = true, Reach = 4.5f, Rock = 0.8f, Relief = 1f, Lean = 0.3f, Overhang = 0.6f,
+            Path = (points.Length > 0 ? points : new[] { Vector2.zero, new Vector2(12f, 0f) }).Select(p => new Rules.Crest { At = p, Reach = 4.5f, Rim = rim, Cut = cut }).ToArray(),
+        };
+
+        [Test]
+        public void MalformedPath_IsRefused_WithoutAThrow()
+        {
+            int at = Array.FindIndex(RealData().Banks, b => b.Path != null), open = Array.FindIndex(RealData().Banks, b => b.Openings.Length > 0);
+            Assert.GreaterOrEqual(at, 0);
+            Assert.GreaterOrEqual(open, 0);
+            foreach ((string what, Action<JObject> change) in new (string, Action<JObject>)[]
+            {
+                ("one point", r => r["banks"][at]["path"] = new JArray(r["banks"][at]["path"][0])), ("no side", r => ((JObject)r["banks"][at]).Remove("side")),
+                ("a palisade's side", r => r["banks"][at]["side"] = "camp"), ("a line too", r => r["banks"][at]["line"] = "outer-fence-3"),
+                ("a cut of 3", r => r["banks"][at]["path"][0]["cut"] = 3f), ("a rim of 9 m", r => r["banks"][at]["path"][0]["rim"] = 9f),
+                ("a point twice", r => r["banks"][at]["path"][1]["at"] = r["banks"][at]["path"][0]["at"].DeepClone()), ("no lean", r => r["banks"][at]["lean"] = 0f),
+                ("another bank's id", r => r["banks"][at]["id"] = r["banks"][0]["id"]), ("an opening upside down", r => r["banks"][open]["openings"][0]["heights"] = new JArray(3f, 1f)),
+            })
+            {
+                JObject root = JObject.Parse(RealJson());
+                change(root);
+                Assert.IsFalse(Rules.TryParse(root.ToString(), out _, out string problem), what);
+                Assert.IsFalse(string.IsNullOrEmpty(problem), what);
+            }
+        }
+
+        [Test]
+        public void Path_CarriesItsNumbersOn_AndRoundsItsCorners()
+        {
+            Rules.Bank bank = RealData().Banks.First(b => b.Path != null);
+            Assert.IsTrue(bank.Path.All(p => p.Reach >= 1f));
+            Assert.IsTrue(bank.Path.Any(p => p.Cut >= 0.9f), "the arena's side is quarried");
+            Assert.IsTrue(bank.Path.Any(p => p.Cut == 0f && p.Rim > 0.3f), "the garden's outside is rough, with a rim");
+            Rules.Wall wall = Rules.Wall.Along(PathBank(0f, 0f, Vector2.zero, new Vector2(6f, 0f), new Vector2(6f, 6f)).Path, true);
+            Assert.That(wall.Length, Is.InRange(10f, 12f));
+            for (float s = 0f; s < wall.Length - 0.1f; s += 0.1f)
+                Assert.Less(Vector2.Angle(wall.Normal(s), wall.Normal(s + 0.1f)), 15f, $"the face turns at once at {s}");
+        }
+
+        [Test]
+        public void PathBank_CoversTheGround_StandsSteep_AndRaisesItsRim()
+        {
+            // A long gentle slope: too gentle for a rock face, so the face is brought out over it.
+            Func<Vector2, float> slope = p => Mathf.Lerp(4f, 0f, Mathf.InverseLerp(0.6f, 4f, p.y));
+            var draft = new FootDraft();
+            Rules.Bank bank = PathBank(0.5f, 0.8f);
+            Assert.Greater(Rules.AddBank(draft, Rules.Wall.Along(bank.Path, true), bank, 0.7f, 0f, 12f, slope), 0);
+            Assert.AreEqual(draft.Vertices.Count, draft.Dressed.Count);
+            Assert.IsTrue(draft.Dressed.Any(d => d > 0.4f));
+            Assert.Greater(draft.Vertices.Max(v => v.y), 4.25f, "a rim stands over the ground");
+            GameObject go = Collider(draft);
+            try
+            {
+                var skin = go.GetComponent<MeshCollider>();
+                for (float x = 1.5f; x < 10.5f; x += 0.31f)
+                {
+                    float At(float y)
+                    {
+                        Assert.IsTrue(skin.Raycast(new Ray(new Vector3(x, y, 9f), Vector3.back), out RaycastHit hit, 9f), $"no skin at {x}, {y}");
+                        Assert.Greater(hit.point.z, 0.6f + (4f - y) / 4f * 3.4f - 0.05f, $"the ground shows through at {x}, {y}");
+                        return hit.point.z;
+                    }
+                    Assert.Less(At(0.6f) - At(3.4f), 2.4f, $"the face at {x} is a slope to walk up");
+                    for (float z = 0.3f; z < 2f; z += 0.2f)      // from above, no gap between the rim and the face
+                        Assert.IsTrue(skin.Raycast(new Ray(new Vector3(x, 8f, z), Vector3.down), out _, 9f), $"a gap in the rim at {x}, {z}");
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go.GetComponent<MeshCollider>().sharedMesh);
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Bank_LeavesItsOpeningsOpen()
+        {
+            Rules.Bank bank = Bank();
+            bank.Openings = new[] { new Rules.Opening { At = new Vector2(6f, 1f), Width = 2f, Low = -1f, High = 2f } };
+            var draft = new FootDraft();
+            Rules.AddBank(draft, Straight(), bank, 0.7f, 0f, 12f, Blades);
+            Assert.IsFalse(draft.Vertices.Any(v => Mathf.Abs(v.x - 6f) < 0.7f && v.y > 0.1f && v.y < 1.8f && v.z > 0.5f), "something stands in the mouth");
+            Assert.IsTrue(draft.Vertices.Any(v => Mathf.Abs(v.x - 6f) < 0.7f && v.y > 2.4f && v.y < 3.5f && v.z > 1f), "the bank goes on over it");
+        }
+
         private static GameObject Collider(FootDraft draft)
         {
             var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };

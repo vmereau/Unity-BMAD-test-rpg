@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -8,6 +9,7 @@ using Unity.AI.Navigation;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace Game.Editor.World
 {
@@ -41,7 +43,6 @@ namespace Game.Editor.World
         // The game's own bed: nothing a player can use is modelled into the site.
         internal const string FLOOR_BED = "Bed_FloorPallet";
         private const string FLOOR_BED_PATH = "Assets/_Game/Prefabs/World/Beds/Bed_FloorPallet.prefab";
-        private const string ROCK_FOLDER = "Assets/Hivemind/HDRP(Default)/BanditVillage/Art/Prefabs/";
         private const string ROCK_LAYER = "TL_RockyCliff";
         internal const string PIECES = "Pieces";
         internal const string GOODS = "Goods";
@@ -89,10 +90,6 @@ namespace Game.Editor.World
         internal const string ZONE = "/Area1_Blockout/TentCamp/WretchesCorner";
         internal const string PLAYERS_ZONE = "/Area1_Blockout/TentCamp/PlayersZone";
         internal const string ROOT = "Shelves";
-        internal const string ROCKS = "/Environment/Rocks";
-        internal const string ROCK_GROUP = "WretchesBank";
-        /// <summary>A child of the rocks group that says which layout it was stood for: a group without it is the first pass's, and is stood again once.</summary>
-        internal const string ROCK_LAYOUT = "Layout_Rooms";
         internal const string PANELS = "/Area1_Blockout/CampEdge";
         internal const string PANEL_PREFIX = "Panel_";
         /// <summary>What the Shelves replace, under <see cref="ZONE"/>.</summary>
@@ -110,28 +107,6 @@ namespace Game.Editor.World
         {
             ("worker-hut-02 (4)", new Vector2(-12.2f, 41.2f), 270f), ("worker-hut-02 (3)", new Vector2(-11.8f, 45.0f), 270f),
         };
-        /// <summary>
-        /// The kit rocks facing the bank, stood once under <see cref="ROCKS"/>/<see cref="ROCK_GROUP"/> and hand-owned from
-        /// then on: prefab, the middle of its bounds (world), its turn, the way its top faces (zero: up; a slab leant
-        /// against the bank gives the bank's outward normal) and its scale. They sit where the rebuilt rock meets the
-        /// terrain (the ends of each hole, at the foot and in the crest) and in the crest over the rooms. None hangs
-        /// under 1.8 m over a walk: it would close the walk in the bake.
-        /// </summary>
-        internal static readonly (string prefab, Vector3 centre, float yaw, Vector3 top, float scale)[] Rocks =
-        {
-            ("SM_Rock_01_1", new Vector3(-31.9f, 2.7f, 40.6f), 47f, Vector3.zero, 0.6f),                          // west of the perch
-            ("SM_Rock_02_1", new Vector3(-29.6f, 5.2f, 44.0f), 20f, Vector3.zero, 0.4f),                           // the crest, where the west hole begins
-            ("SM_Rock_02_1", new Vector3(-27.1f, 5.7f, 46.6f), 200f, Vector3.zero, 0.4f),                          // over the two west rooms
-            ("SM_Rock_02_1", new Vector3(-25.8f, 5.1f, 48.5f), 20f, Vector3.zero, 0.4f),                           // the crest, where the west hole ends
-            ("SM_Rock_02_1", new Vector3(-23.6f, 1.0f, 47.2f), 130f, Vector3.zero, 0.4f),                          // the foot, past the last alcove
-            ("SM_Rock_02_1", new Vector3(-23.6f, 5.4f, 49.6f), 130f, Vector3.zero, 0.4f),                          // the corner, in the crest
-            ("SM_Rock_02_1", new Vector3(-21.1f, 4.8f, 51.2f), 250f, Vector3.zero, 0.35f),                         // where the north hole begins
-            ("SM_Rock_02_1", new Vector3(-17.5f, 5.3f, 52.0f), 70f, Vector3.zero, 0.4f),                           // over the rib between the two north rooms
-            ("SM_Rock_02_1", new Vector3(-14.0f, 1.4f, 50.9f), 70f, Vector3.zero, 0.6f),                           // the foot, where the north hole ends
-            ("SM_Rock_04_1", new Vector3(-13.3f, 4.2f, 51.7f), 110f, new Vector3(0f, 0.25f, -0.97f), 0.4f),
-            ("SM_Rock_04_1", new Vector3(-11.4f, 3.9f, 51.8f), 300f, new Vector3(0f, 0.25f, -0.97f), 0.4f),
-        };
-
         /// <summary>What the parts file says about where the Shelves stand.</summary>
         public struct Facts
         {
@@ -212,6 +187,27 @@ namespace Game.Editor.World
                 BankMin = new Vector2((float)bank["minX"], (float)bank["minZ"]), BankCell = (float)bank["cell"], BankHeights = heights,
             };
             problem = null;
+            return true;
+        }
+
+        /// <summary>
+        /// The bank's heights (world y, at world x, z) as they were before the place command sank corners into the holes; far
+        /// under the ground outside the captured window. False when the Shelves aren't built.
+        /// </summary>
+        public static bool TryReadBank(out Func<Vector2, float> height)
+        {
+            height = null;
+            if (!File.Exists(PARTS_PATH) || !TryRead(GuardPostBuilder.ReadParts(PARTS_PATH), out Facts facts, out _)) return false;
+            float[,] h = facts.BankHeights;
+            height = p =>
+            {
+                float x = (p.x - facts.BankMin.x) / facts.BankCell, z = (p.y - facts.BankMin.y) / facts.BankCell;
+                int i = Mathf.FloorToInt(x), j = Mathf.FloorToInt(z);
+                if (i < 0 || j < 0 || i >= h.GetLength(1) - 1 || j >= h.GetLength(0) - 1) return float.MinValue;
+                x -= i;
+                z -= j;
+                return Mathf.Lerp(Mathf.Lerp(h[j, i], h[j, i + 1], x), Mathf.Lerp(h[j + 1, i], h[j + 1, i + 1], x), z);
+            };
             return true;
         }
 
@@ -530,8 +526,7 @@ namespace Game.Editor.World
         /// <summary>
         /// Puts the Shelves in the scene: removes the graybox hovels, tarp bays and fire they replace, opens the
         /// terrain holes and sinks the corners inside them, stands the prefab as <c>WretchesCorner/Shelves</c> when
-        /// it is not there yet (on that run only it also moves the two finished huts aside), stands the kit rocks
-        /// facing the bank once for this layout (hand-owned afterwards) and rebuilds each piece's beds and props
+        /// it is not there yet (on that run only it also moves the two finished huts aside) and rebuilds each piece's beds and props
         /// under its <c>Goods</c> child. An instance already in the scene is left where it is, with its pieces as
         /// they were moved by hand. It refuses when a bank has been sculpted since the ground capture, and when a
         /// hole cell lies under a palisade panel. Everything is checked before anything changes; it never saves and
@@ -549,16 +544,12 @@ namespace Game.Editor.World
             if (!TryRead(parts, out Facts facts, out string problem)) missing.Add($"{PARTS_PATH}: {problem} (run {SCRIPT})");
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PREFAB_PATH);
             if (prefab == null) missing.Add($"{PREFAB_PATH} (run Tools/World/Build Wretches Shelves Prefab)");
-            GameObject zone = GameObject.Find(ZONE), playersZone = GameObject.Find(PLAYERS_ZONE), rocks = GameObject.Find(ROCKS);
+            GameObject zone = GameObject.Find(ZONE), playersZone = GameObject.Find(PLAYERS_ZONE);
             Terrain terrain = Terrain.activeTerrain;
             if (zone == null) missing.Add(ZONE);
             if (playersZone == null) missing.Add(PLAYERS_ZONE);
-            if (rocks == null) missing.Add(ROCKS);
             if (terrain == null) missing.Add("a terrain");
             if (AssetDatabase.LoadAssetAtPath<GameObject>(FLOOR_BED_PATH) == null) missing.Add(FLOOR_BED_PATH);
-            foreach ((string rock, Vector3 _, float _, Vector3 _, float _) in Rocks)
-                if (AssetDatabase.LoadAssetAtPath<GameObject>(ROCK_FOLDER + rock + ".prefab") == null && !missing.Contains(ROCK_FOLDER + rock + ".prefab"))
-                    missing.Add(ROCK_FOLDER + rock + ".prefab");
             if (missing.Count > 0)
             {
                 GameLog.Error(TAG, $"Open StartingTown first. Missing: {string.Join("; ", missing)}; nothing changed.");
@@ -629,7 +620,7 @@ namespace Game.Editor.World
 
             Transform root = zone.transform.Find(ROOT);
             bool stood = root == null;
-            int moved = 0, faced = 0;
+            int moved = 0;
             if (stood)
             {
                 root = ((GameObject)PrefabUtility.InstantiatePrefab(prefab, zone.transform)).transform;
@@ -648,40 +639,12 @@ namespace Game.Editor.World
                     moved++;
                 }
             }
-            faced = StandRocks(rocks.transform);
             int props = BuildGoods(root, parts);
             EditorSceneManager.MarkSceneDirty(zone.scene);
             GameLog.Info(TAG, $"Wretches' Shelves: {removed} replaced objects removed, {opened} terrain cell(s) opened{(sunk > 0 ? $" and {sunk} corner(s) inside the holes sunk (run Tools/World/Capture Area 1 Terrain Sculpt)" : "")}, " +
-                              $"{ZONE}/{ROOT} {(stood ? $"stood at {facts.Origin} ({moved} hut(s) moved aside, {faced} rock(s) stood under {ROCKS}/{ROCK_GROUP})" : "left where it stands")}, " +
-                              $"{(stood ? "" : $"{faced} rock(s) stood under {ROCKS}/{ROCK_GROUP}, ")}{props} props and beds placed. Rebake and save.");
+                              $"{ZONE}/{ROOT} {(stood ? $"stood at {facts.Origin} ({moved} hut(s) moved aside)" : "left where it stands")}, " +
+                              $"{props} props and beds placed. Rebake and save; the bank's face is Tools/World/Build Area 1 Palisade Foot's.");
             return true;
-        }
-
-        /// <summary>
-        /// The kit rocks of <see cref="Rocks"/> under a new group, each with the middle of its bounds where the table
-        /// says. Nothing when the group stands for this layout (it holds <see cref="ROCK_LAYOUT"/>): it is hand-owned.
-        /// The first pass's group is replaced once: its rocks stood where rooms and alcoves now open.
-        /// </summary>
-        private static int StandRocks(Transform rocks)
-        {
-            Transform old = rocks.Find(ROCK_GROUP);
-            if (old != null && old.Find(ROCK_LAYOUT) != null) return 0;
-            if (old != null) Object.DestroyImmediate(old.gameObject);
-            var group = new GameObject(ROCK_GROUP).transform;
-            group.SetParent(rocks, false);
-            new GameObject(ROCK_LAYOUT).transform.SetParent(group, false);
-            int count = 0;
-            foreach ((string name, Vector3 centre, float yaw, Vector3 top, float scale) in Rocks)
-            {
-                var rock = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ROCK_FOLDER + name + ".prefab"), group)).transform;
-                Quaternion lean = top == Vector3.zero ? Quaternion.identity : Quaternion.LookRotation(Vector3.ProjectOnPlane(Vector3.up, top.normalized).normalized, top.normalized);
-                rock.SetPositionAndRotation(centre, lean * Quaternion.Euler(0f, yaw, 0f));
-                rock.localScale = Vector3.one * scale;
-                var renderer = rock.GetComponentInChildren<Renderer>();
-                if (renderer != null) rock.position += centre - renderer.bounds.center;
-                count++;
-            }
-            return count;
         }
 
         /// <summary>

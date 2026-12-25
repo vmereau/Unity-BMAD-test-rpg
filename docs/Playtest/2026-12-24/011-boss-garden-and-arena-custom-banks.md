@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T15:04:10
 type: improvement
 system: scenes
-status: open
+status: done
+spec: spec-playtest-2026-12-24-custom-banks.md
 title: "The edge of the gang boss's garden and the arena should get custom banks too"
 ---
 

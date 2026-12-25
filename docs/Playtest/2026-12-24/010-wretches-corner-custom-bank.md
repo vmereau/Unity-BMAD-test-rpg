@@ -4,7 +4,8 @@ session: 2026-12-24
 recorded: 2026-12-24T14:59:01
 type: improvement
 system: scenes
-status: open
+status: done
+spec: spec-playtest-2026-12-24-custom-banks.md
 title: "The Wretches' Corner should get a custom bank instead of piled rocks"
 ---
 

@@ -45,7 +45,7 @@
 | `Build Cookhouse Prefab`, `Place Area 1 Canteen` | `CookhouseBuilder` | `Prefabs/World/Cookhouse/Cookhouse.prefab` from the cookhouse model and its parts file, then the canteen in the scene: levelled ground, the instance, `Canteen/Dressing`, moved gameplay objects, `RestrictedAreas/RA_CookhouseStore` (pipeline: that folder's `CLAUDE.md`); capture the sculpt and rebake afterwards |
 | `Build East Court Prefab`, `Place Area 1 East Court` | `EastCourtBuilder` | `Prefabs/World/EastCourt/EastCourt.prefab` from the east court model and its parts file, then the court in the hand-owned `TentCamp/PlayersZone`: ten graybox huts, a tarp and a fire removed, two `Camp/WallRun` logs removed for the gateway, the instance, its goods and floor beds, the door of `worker-hut-13` (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Build Gang Corner Prefab`, `Place Area 1 Gang Corner` | `GangCornerBuilder` | `Prefabs/World/GangCorner/GangCorner.prefab` from the gang corner model and its parts file, then the corner in the hand-owned `TentCamp/MafiaZone`: the graybox lodge, four huts, two tarps and the fire removed, the instance as `MafiaZone/GangCorner`, its goods and seat prefabs, the terrain holes of the boss's cellar, the den's door, Ketch's bed, three NPC spots, `RA_BossCompound/Box_Cellar` when missing (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
-| `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds, the kit rocks of `Environment/Rocks/WretchesBank` (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
+| `Capture Wretches Shelves Ground`, `Build Wretches Shelves Prefab`, `Place Area 1 Wretches Shelves` | `WretchesShelvesBuilder` | The ground capture the Shelves' model is fitted to, `Prefabs/World/WretchesShelves/WretchesShelves.prefab` from the model and its parts file, then the Shelves in the hand-owned `TentCamp/WretchesCorner`: graybox hovels, tarps and fire removed, two huts moved, the terrain holes of the burrow, the shelf rooms and the alcoves, the instance, its goods and floor beds (pipeline: that folder's `CLAUDE.md`); capture the sculpt, rebake, then paint, scatter and decals |
 | `Build Warren Prefab`, `Place Area 1 Warren` | `WarrenBuilder` | `Prefabs/World/Warren/Warren.prefab` from the Warren model and its parts file, then the quarter in the hand-owned `TentCamp`: 23 graybox huts, hovels, tarps and the old latrine removed, the instance as `TentCamp/Warren`, its goods and floor beds (pipeline: that folder's `CLAUDE.md`); rebake, then paint, scatter and decals |
 | `Capture Fort Ground`, `Build Fort Materials`, `Build Fort Walls Prefab` | `FortWallsBuilder` | The ground capture the fort walls' model is fitted to, `Art/Environment/Fort/Materials/M_Fort_*` (each made only when missing), then `Prefabs/World/FortWalls/FortWalls.prefab` from the model and its parts file (pipeline: that folder's `CLAUDE.md`); Sites seats the prefab as the `Fort` root in movable pieces and Camp Edge leaves the `hill-palisade` panels out; rebake afterwards |
 | `Place Area 1 Fort Keep`, `Reset Fort Keep Restricted Area` | `FortKeepBuilder` | What the scene owns in the fort's keep and the dungeon under it: two terrain holes (cut again by a terrain run), two doors under `Camp/FortKeep`, `RA_FortKeep` and `LookVolumes/FortKeep` when missing (pipeline: `Prefabs/World/FortWalls/CLAUDE.md`); run after Sites; capture the sculpt, rebake, then paint, scatter and decals |
@@ -736,10 +736,19 @@ What makes the logs look dug in. Data: `palisade-foot.json` (`styles`, `runs`, `
   bank is a row of blades; the skin is the ground's farthest reach at each height, smoothed, plus beds of rock (all tilted
   by `DIP`) and rain-cut earth. It keeps behind buildings, but always covers the terrain: where it can't do both, the ground wins.
   A new gap of terrain showing through means the sculpt moved: rerun.
+- **A bank on a line of its own** (`path` in place of `line` / `panels`): `pit-cliff`, round the fight pit's south and the boss's garden. The points
+  run about a metre behind the lip, **on the plateau**: further out, the rim hides under the plateau's edge. `rim` raises rock over the
+  ground behind, `cut` turns weathered rock into quarried faces with pick marks (uv.x), `lean` faces a slope too gentle for rock, `soil` is earth on
+  top. End it inside a wall: beside the logs a strip of plain slope stays, and one walks up it.
+- **Openings** (`wretches-bank`): the skin folds back where a room, alcove or burrow opens. Over terrain holes it follows the hill as captured
+  (`WretchesShelvesBuilder.TryReadBank`), not the sunk corners. `overhang` keeps it from bulging over a deck.
+  The last opening folds the foot away behind the boulder at the bank's east end: the lane beside it, by the player's hut, is one NPCs use.
+- **After a bank changes, compare agent paths before and after** (`CalculatePath` to the spots near it): a foot 0.6 m from a hut's corner closed that
+  lane without a warning.
 - **`PalisadeFoot/Digging`**: kit props. `solid` ones keep a collider and are Not Walkable; the others have none.
-- **The run logs the least height between a step it added and a panel's top** and warns under 1.55 m (3.85 m on 2026-12-23).
+- **The run logs the least height between a step it added and a panel's top** and warns under 1.55 m (3.75 m on 2026-12-25).
 - **Look:** shader `Game/FootEarth` (`M_Camp_FootEarth`, `M_Camp_FootTurf` for walls on grass, `M_Camp_BankFace`). Vertex colour: r rock, g the
-  ground's own layer on top, b wet, a open sky.
+  ground's own layer on top, b wet, a open sky. uv.x: dressed by tools. `_PlainRock` (`M_Camp_BankRock`) is for a model without that data.
 - **Rocks** (`PalisadeBanks`): `centre` is the middle of the rock, not the kit's pivot. Placed once, then hand-owned.
 
 
@@ -935,9 +944,9 @@ These author hand-owned geometry once; they are not part of the run order.
   saves, never bakes. Contract: `Prefabs/World/Warren/CLAUDE.md`.
 
 - **`Tools/World/Place Area 1 Wretches Shelves`** (`WretchesShelvesBuilder.Place`) edits the hand-owned
-  `TentCamp/WretchesCorner`, `PlayersZone` and `Environment/Rocks` by design, so it uses `GameObject.Find`.
+  `TentCamp/WretchesCorner` and `PlayersZone` by design, so it uses `GameObject.Find`.
   Rerunnable: an existing `Shelves` root and pieces moved by hand stay; goods and beds are rebuilt; the two huts are
-  moved on the first run only; the rocks are stood once per layout (a group without `Layout_Rooms` is replaced).
+  moved on the first run only. The bank's face round the rooms is `PalisadeFoot`'s (`wretches-bank`).
   It opens the holes and sinks the corners that touch only hole cells (a height edit: capture the sculpt), refuses
   when a rim has moved since the ground capture or when a hole cell lies under a `CampEdge` panel's box, never
   saves, never bakes. Contract: `Prefabs/World/WretchesShelves/CLAUDE.md`.

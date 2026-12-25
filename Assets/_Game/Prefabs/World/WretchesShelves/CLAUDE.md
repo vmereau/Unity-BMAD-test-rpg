@@ -28,7 +28,7 @@ capture made for other cells.
   doorway's middle), which the tests stand a capsule in.
 - **One wood** as in the east court; own parts: `Blankets`, `Sacks`, `Bark`, `Straw`, `Bank`, `RockFloor`
   (`WretchesShelvesBuilder.PartMaterials`). `Bank` is the bank the holes take away, rebuilt from the captured
-  heights on `M_Camp_BankRock` (URP Lit on the terrain rock layer's textures, mapped as the terrain is), with the
+  heights on `M_Camp_BankRock` (`Game/FootEarth` with `_PlainRock`, the same rock as the bank's skin round it), with the
   rooms, alcoves and burrow hacked into it; `RockFloor` is the rooms' floor behind the deck, on the same material
   but walkable. The rebuilt rock is one piece per arm (`Bank_West`, and inside `Burrow`): it is fitted to its hole
   and is not meant to be moved; the rooms and alcoves in front of it are.
@@ -40,10 +40,9 @@ capture made for other cells.
   (spec-camp-worker-roster): hand children `NpcApproach` / `NpcSleepAnchor`, lost on a place run (re-add them,
   `Scenes/STARTING_TOWN.md` → Camp roster).
 - **Lights:** the fire and one kit lantern on a pole at the shelf's corner, both `ClockNightLight`.
-- **Kit rocks.** The place command stands eleven `SM_Rock_01/02/04` once, as `Environment/Rocks/WretchesBank`
-  (hand-owned from then on; a group without the child `Layout_Rooms` is the first pass's and is replaced once).
-  They sit where the rebuilt rock meets the terrain and in the crest over the rooms. Their full-detail meshes are 140k–283k triangles
-  each (they have LOD groups): keep the count low. A rock hanging under 1.8 m over a walk closes it in the bake.
+- **The bank round them** is the skin `wretches-bank` of `palisade-foot.json` (`Editor/World/CLAUDE.md` → Palisade feet), which took the
+  place of the kit rocks. Its `openings` leave the rooms, alcoves and burrow open: move one of those and move its opening too, then
+  rerun `Build Area 1 Palisade Foot`.
 
 ## The holes and the terrain
 

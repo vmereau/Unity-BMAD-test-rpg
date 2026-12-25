@@ -78,12 +78,14 @@ namespace Game.Editor.World
             var runWalls = new List<(Rules.Run run, List<Rules.Wall> walls)>();
             foreach (Rules.Run r in data.Runs) runWalls.Add((r, Walls(edge.transform, r.Line, r.From, r.To, r.Camp)));
             var bankWalls = new List<(Rules.Bank bank, List<Rules.Wall> walls)>();
-            foreach (Rules.Bank b in data.Banks) bankWalls.Add((b, Walls(edge.transform, b.Line, b.From, b.To, b.Camp)));
+            foreach (Rules.Bank b in data.Banks) bankWalls.Add((b, b.Path != null ? new List<Rules.Wall> { Rules.Wall.Along(b.Path, b.Left) } : Walls(edge.transform, b.Line, b.From, b.To, b.Camp)));
             string bare = runWalls.Where(r => r.walls.Count == 0).Select(r => r.run.Id).Concat(bankWalls.Where(b => b.walls.Count == 0).Select(b => b.bank.Id)).FirstOrDefault();
             if (bare != null) { report = $"'{bare}': none of its panels stands in {EDGE}"; return false; }
 
             Physics.SyncTransforms();
             Func<Vector2, float> ground = p => Area1BlockoutBuilder.Ground(terrain, p);
+            // Under the Wretches' Shelves some corners are sunk into terrain holes: a bank follows the hill that was there.
+            Func<Vector2, float> hill = WretchesShelvesBuilder.TryReadBank(out Func<Vector2, float> before) ? p => Mathf.Max(ground(p), before(p)) : ground;
             var root = new GameObject(ROOT);
             var meshes = new MeshBook();
             int spoil = 0, banks = 0, props = 0;
@@ -126,14 +128,14 @@ namespace Game.Editor.World
                         // One mesh for the whole face: cut in chunks, its shading would break at every cut.
                         float seed = Seed(data.Seed, b.Id) * 0.01f;
                         var draft = new FootDraft();
-                        if (Rules.AddBank(draft, wall, b, seed, 0f, wall.Length, ground, (s, y) => blocked.Reach(wall, s, y)) > 0)
+                        if (Rules.AddBank(draft, wall, b, seed, 0f, wall.Length, hill, (s, y) => blocked.Reach(wall, s, y)) > 0)
                         {
                             banks += draft.TriangleCount;
                             GameObject go = Stand(faces, $"{b.Id}_{part}", draft, bank, meshes, true);
                             go.AddComponent<MeshCollider>().sharedMesh = go.GetComponent<MeshFilter>().sharedMesh;
                         }
                         var fallen = new FootDraft();
-                        Rules.AddScree(fallen, wall, b, seed, 0f, wall.Length, ground, p => blocked.Free(p, ground));
+                        Rules.AddScree(fallen, wall, b, seed, 0f, wall.Length, hill, p => blocked.Free(p, ground));
                         spoil += fallen.TriangleCount;
                         if (fallen.TriangleCount > 0) Stand(feet, $"Scree_{b.Id}_{part}", fallen, turf, meshes, true);
                         part++;
@@ -166,7 +168,7 @@ namespace Game.Editor.World
                 EditorSceneManager.MarkSceneDirty(root.scene);
             }
             Physics.SyncTransforms();
-            (float clearance, Vector3 at) = LowestStep(bankWalls.SelectMany(b => b.walls), ground);
+            (float clearance, Vector3 at) = LowestStep(bankWalls.Where(b => b.bank.Path == null).SelectMany(b => b.walls), ground);
             if (clearance < Rules.STANDABLE_UNDER_TOP)
                 GameLog.Warn(TAG, $"A step added at {at} comes within {clearance:F2} m of a panel's top: the player jumps {Rules.STANDABLE_UNDER_TOP} m and would get over the wall.");
             report = $"Palisade feet: {data.Runs.Length} runs ({spoil} triangles of spoil and stones), {data.Banks.Length} banks ({banks}), {props} props; nothing added to stand on comes closer than {clearance:F2} m to a panel's top. " +
@@ -332,10 +334,18 @@ namespace Game.Editor.World
                 float nearest = FAR;
                 foreach (RaycastHit hit in Physics.RaycastAll(new Vector3(p.x, y, p.y), new Vector3(n.x, 0f, n.y), FAR, ~0, QueryTriggerInteraction.Ignore))
                 {
-                    if (Passes(hit.collider) || hit.collider.name.Contains("Rock")) continue;
+                    if (Passes(hit.collider) || hit.collider.name.Contains("Rock") || RebuiltRock(hit.collider)) continue;
                     nearest = Mathf.Min(nearest, FROM + hit.distance);
                 }
                 return nearest;
+            }
+
+            /// <summary>The rock of the hill the Wretches' Shelves rebuild where their holes took it away.</summary>
+            private static bool RebuiltRock(Collider c)
+            {
+                for (Transform t = c.transform; t != null; t = t.parent)
+                    if (t.name == "Bank_West" || t.name == "Burrow") return true;
+                return false;
             }
 
             private static bool Passes(Collider c) =>
@@ -366,6 +376,7 @@ namespace Game.Editor.World
             mesh.SetVertices(draft.Vertices.Select(v => v - origin).ToList());
             mesh.SetNormals(draft.Normals);
             mesh.SetColors(draft.Colors.Select(c => (Color32)c).ToList());
+            if (draft.Dressed.Any(d => d > 0f)) mesh.SetUVs(0, draft.Dressed.Select(d => new Vector2(d, 0f)).ToList());
             mesh.SetTriangles(draft.Triangles, 0);
             mesh.RecalculateBounds();
 

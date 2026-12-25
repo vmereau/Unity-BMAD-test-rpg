@@ -13,14 +13,17 @@ namespace Game.Editor.World
         public readonly List<Vector3> Normals = new List<Vector3>();
         public readonly List<Color> Colors = new List<Color>();
         public readonly List<int> Triangles = new List<int>();
+        /// <summary>Per vertex, 0..1: how much tools have dressed the rock there (uv.x; the shader draws the pick marks).</summary>
+        public readonly List<float> Dressed = new List<float>();
 
         public int TriangleCount => Triangles.Count / 3;
 
-        public int Add(Vector3 position, Vector3 normal, Color color)
+        public int Add(Vector3 position, Vector3 normal, Color color, float dressed = 0f)
         {
             Vertices.Add(position);
             Normals.Add(normal);
             Colors.Add(color);
+            Dressed.Add(dressed);
             return Vertices.Count - 1;
         }
 
@@ -77,11 +80,33 @@ namespace Game.Editor.World
             public Style Style;
         }
 
+        /// <summary>A point of a bank's own line, with what the bank is like there (eased from one point to the next).</summary>
+        public struct Crest
+        {
+            public Vector2 At;
+            public float Reach;      // as Bank.Reach
+            public float Rim;        // how high the rock stands over the ground behind it, metres
+            public float Cut;        // 0 as the weather left it .. 1 quarried by men: flat faces, open joints, pick marks
+        }
+
+        /// <summary>A part of a bank left open (a room, a mouth): the skin folds back into the hill there.</summary>
+        public struct Opening
+        {
+            public Vector2 At;
+            public float Width, Low, High;   // along the bank, and between two world heights
+        }
+
         public sealed class Bank
         {
             public string Id, Line;
             public int From, To;
             public bool Camp;
+            public Crest[] Path;     // the bank's own line, about a metre behind its lip, instead of a palisade; null for a palisade's bank
+            public bool Left;        // with a path: the bank falls to the left of it, walking from the first point to the last
+            public float Lean = 9f;  // most it leans back, metres out per metre down: earth stood in a gentle slope is faced this steep
+            public float Soil;       // metres of earth on top of the rock
+            public float Overhang = 9f;   // most the face hangs over what holds it back below (a deck), metres out per metre up
+            public Opening[] Openings = Array.Empty<Opening>();
             public float Reach;      // how far from the wall the bank's toe can be
             public float Rock;       // share of bare rock, 0..1
             public float Relief = 1f; // scales how far rock and earth stand out: less where a building is close
@@ -160,10 +185,38 @@ namespace Game.Editor.World
                 {
                     var bank = new Bank
                     {
-                        Id = (string)b["id"], Line = (string)b["line"], From = (int)b["panels"][0], To = (int)b["panels"][1], Camp = Side(b),
-                        Reach = (float)b["reach"], Rock = (float)b["rock"], Relief = (float?)b["relief"] ?? 1f, Scree = (float?)b["scree"] ?? 0f,
+                        Id = (string)b["id"], Reach = (float)b["reach"], Rock = (float)b["rock"], Relief = (float?)b["relief"] ?? 1f, Scree = (float?)b["scree"] ?? 0f,
+                        Lean = (float?)b["lean"] ?? 9f, Soil = (float?)b["soil"] ?? 0f, Overhang = (float?)b["overhang"] ?? 9f,
                     };
-                    if (!Check(ids, bank.Id, bank.Line, bank.From, bank.To, out problem)) return false;
+                    if (b["path"] != null)
+                    {
+                        if (string.IsNullOrEmpty(bank.Id) || !ids.Add(bank.Id)) { problem = $"'{bank.Id}': needs an id of its own"; return false; }
+                        string fall = (string)b["side"];
+                        if (fall != "left" && fall != "right" || b["line"] != null) { problem = $"bank '{bank.Id}': a path falls to one side, 'left' or 'right', and has no line"; return false; }
+                        bank.Left = fall == "left";
+                        if (!TryPath(b, bank, out problem)) return false;
+                    }
+                    else
+                    {
+                        bank.Line = (string)b["line"];
+                        bank.From = (int)b["panels"][0];
+                        bank.To = (int)b["panels"][1];
+                        bank.Camp = Side(b);
+                        if (!Check(ids, bank.Id, bank.Line, bank.From, bank.To, out problem)) return false;
+                    }
+                    if (b["openings"] is JArray openings)
+                    {
+                        var open = new List<Opening>();
+                        foreach (JToken o in openings)
+                        {
+                            Vector2 heights = Point(o["heights"]);
+                            var opening = new Opening { At = Point(o["at"]), Width = (float)o["width"], Low = heights.x, High = heights.y };
+                            if (opening.Width <= 0f || opening.High <= opening.Low) { problem = $"bank '{bank.Id}': an opening needs a width and its heights [low, high]"; return false; }
+                            open.Add(opening);
+                        }
+                        bank.Openings = open.ToArray();
+                    }
+                    if (bank.Lean < 0.05f || bank.Soil < 0f || bank.Overhang < 0f) { problem = $"bank '{bank.Id}': lean must be 0.05 or more, soil and overhang 0 or more"; return false; }
                     if (bank.Reach < 1f || bank.Reach > 8f || bank.Rock < 0f || bank.Rock > 1f) { problem = $"bank '{bank.Id}': reach must be 1..8 m, rock 0..1"; return false; }
                     banks.Add(bank);
                 }
@@ -218,6 +271,30 @@ namespace Game.Editor.World
             }
         }
 
+        private static bool TryPath(JToken b, Bank bank, out string problem)
+        {
+            problem = null;
+            var path = new List<Crest>();
+            var last = new Crest { Reach = bank.Reach };
+            foreach (JToken p in (JArray)b["path"])
+            {
+                last.At = Point(p["at"]);          // what a point doesn't say goes on from the one before
+                last.Reach = (float?)p["reach"] ?? last.Reach;
+                last.Rim = (float?)p["rim"] ?? last.Rim;
+                last.Cut = (float?)p["cut"] ?? last.Cut;
+                if (last.Reach < 1f || last.Reach > 8f || last.Rim < 0f || last.Rim > 1.5f || last.Cut < 0f || last.Cut > 1f)
+                {
+                    problem = $"bank '{bank.Id}': a point's reach must be 1..8 m, its rim 0..1.5 m, its cut 0..1";
+                    return false;
+                }
+                if (path.Count > 0 && Vector2.Distance(path[path.Count - 1].At, last.At) < 0.5f) { problem = $"bank '{bank.Id}': two points of its path are closer than 0.5 m"; return false; }
+                path.Add(last);
+            }
+            if (path.Count < 2) { problem = $"bank '{bank.Id}': a path needs two points or more"; return false; }
+            bank.Path = path.ToArray();
+            return true;
+        }
+
         private static bool Check(HashSet<string> ids, string id, string line, int from, int to, out string problem)
         {
             problem = null;
@@ -245,12 +322,68 @@ namespace Game.Editor.World
             private readonly Vector2[] _points;     // joints
             private readonly Vector2[] _normals;    // one per segment, toward the side that is dressed
             private readonly float[] _starts;       // s at each joint
+            private readonly Crest[] _crest;        // one per joint, on a bank's own line only
             private const float TURN = 0.9f;        // metres each side of a joint over which the direction turns
 
             public float Length { get; }
+            /// <summary>No logs stand on it: a bank's own line.</summary>
+            public bool Bare => _crest != null;
 
-            public Wall(IReadOnlyList<Vector2> joints, IReadOnlyList<Vector2> normals)
+            /// <summary>A bank's own line: its corners rounded, each short piece looking the way the line turns there.</summary>
+            public static Wall Along(IReadOnlyList<Crest> path, bool left)
             {
+                var points = new List<Crest>(path);
+                for (int pass = 0; pass < 3; pass++)      // corner cutting: a quarter in from each end, three times over
+                {
+                    var next = new List<Crest> { points[0] };
+                    for (int i = 0; i < points.Count - 1; i++)
+                    {
+                        if (i > 0) next.Add(Between(points[i], points[i + 1], 0.25f));
+                        if (i < points.Count - 2) next.Add(Between(points[i], points[i + 1], 0.75f));
+                    }
+                    next.Add(points[points.Count - 1]);
+                    points = next;
+                }
+                var normals = new List<Vector2>();
+                for (int i = 0; i < points.Count - 1; i++)
+                {
+                    Vector2 along = (points[i + 1].At - points[i].At).normalized;
+                    normals.Add(left ? new Vector2(-along.y, along.x) : new Vector2(along.y, -along.x));
+                }
+                return new Wall(points.ConvertAll(p => p.At), normals, points.ToArray());
+            }
+
+            private static Crest Between(Crest a, Crest b, float t) => new Crest
+            {
+                At = Vector2.Lerp(a.At, b.At, t), Reach = Mathf.Lerp(a.Reach, b.Reach, t), Rim = Mathf.Lerp(a.Rim, b.Rim, t), Cut = Mathf.Lerp(a.Cut, b.Cut, t),
+            };
+
+            /// <summary>What the bank is like at s. Only on a bank's own line.</summary>
+            public Crest CrestAt(float s)
+            {
+                int i = Segment(s);
+                return Between(_crest[i], _crest[i + 1], (s - _starts[i]) / Mathf.Max(1e-4f, _starts[i + 1] - _starts[i]));
+            }
+
+            /// <summary>The s nearest a point.</summary>
+            public float Nearest(Vector2 p)
+            {
+                float best = float.MaxValue, at = 0f;
+                for (int i = 0; i < _points.Length - 1; i++)
+                {
+                    Vector2 run = _points[i + 1] - _points[i];
+                    float t = Mathf.Clamp01(Vector2.Dot(p - _points[i], run) / Mathf.Max(1e-6f, run.sqrMagnitude));
+                    float away = (_points[i] + run * t - p).sqrMagnitude;
+                    if (away >= best) continue;
+                    best = away;
+                    at = _starts[i] + run.magnitude * t;
+                }
+                return at;
+            }
+
+            public Wall(IReadOnlyList<Vector2> joints, IReadOnlyList<Vector2> normals, Crest[] crest = null)
+            {
+                _crest = crest;
                 _points = new List<Vector2>(joints).ToArray();
                 _normals = new List<Vector2>(normals).ToArray();
                 _starts = new float[_points.Length];
@@ -270,8 +403,9 @@ namespace Game.Editor.World
                 int i = Segment(s);
                 Vector2 n = _normals[i];
                 float before = s - _starts[i], after = _starts[i + 1] - s;
-                if (i > 0 && before < TURN) n = Vector2.Lerp((_normals[i - 1] + n) * 0.5f, n, before / TURN);
-                else if (i < _normals.Length - 1 && after < TURN) n = Vector2.Lerp((_normals[i + 1] + n) * 0.5f, n, after / TURN);
+                float turn = Mathf.Min(TURN, (_starts[i + 1] - _starts[i]) * 0.5f);    // a short piece turns over its whole length
+                if (i > 0 && before < turn) n = Vector2.Lerp((_normals[i - 1] + n) * 0.5f, n, before / turn);
+                else if (i < _normals.Length - 1 && after < turn) n = Vector2.Lerp((_normals[i + 1] + n) * 0.5f, n, after / turn);
                 return n.normalized;
             }
 
@@ -570,6 +704,19 @@ namespace Game.Editor.World
             return fall;
         }
 
+        /// <summary>The fall at one place of a bank. Where the ground leans back more than the bank may, the face is brought out over it.</summary>
+        private static Fall MeasureBank(Wall wall, Bank bank, float s, Func<Vector2, float> ground)
+        {
+            Fall fall = Measure(wall, s, wall.Bare ? wall.CrestAt(s).Reach : bank.Reach, ground);
+            if (bank.Path == null) return fall;
+            float toe = fall.Out[ENVELOPE_ROWS];
+            for (int j = 0; j < ENVELOPE_ROWS; j++)
+                fall.Out[j] = Mathf.Max(fall.Out[j], toe - (fall.Top - fall.Foot) * (1f - (float)j / ENVELOPE_ROWS) * bank.Lean);
+            return fall;
+        }
+
+        private static readonly float[] LipRows = { 0f, 0.14f, 0.32f, 0.55f, 0.8f, 0.96f };     // shares of the way from a bank's own line to its lip
+
         /// <summary>
         /// The bank's face as one skin over those blades: the farthest reach over about a metre each way, smoothed, never inside
         /// the ground, then beds of rock and rain-cut earth stood out from it, a turf lip at the logs and a talus at the toe.
@@ -585,14 +732,26 @@ namespace Game.Editor.World
             var falls = new Fall[columns + 1 + SMOOTH * 4];
             int Outer(int i) => i + SMOOTH * 2;
             for (int i = -SMOOTH * 2; i <= columns + SMOOTH * 2; i++)
-                falls[Outer(i)] = Measure(wall, Mathf.Clamp(from + i * step, 0f, wall.Length), bank.Reach, ground);
+                falls[Outer(i)] = MeasureBank(wall, bank, Mathf.Clamp(from + i * step, 0f, wall.Length), ground);
 
             float tallest = 0f;
             for (int i = 0; i <= columns; i++) tallest = Mathf.Max(tallest, falls[Outer(i)].Top - falls[Outer(i)].Foot);
             if (tallest < MIN_DROP) return 0;
             int rows = Mathf.Clamp(Mathf.CeilToInt(tallest / BANK_ROW), 6, 44) + 1;     // face rows
-            int stride = rows + 3, first = draft.Vertices.Count;                         // and the shelf behind the lip
-            float[,] room = limit == null ? null : Room(falls, from, step, columns, rows, SMOOTH, wall.Length, limit);
+            int lips = wall.Bare ? LipRows.Length : 3;                                   // and the shelf behind the lip
+            int stride = rows + lips, first = draft.Vertices.Count;
+            var open = new (float s, Opening hole)[bank.Openings.Length];
+            for (int k = 0; k < open.Length; k++) open[k] = (wall.Nearest(bank.Openings[k].At), bank.Openings[k]);
+            bool Opened(float s, float y)
+            {
+                foreach ((float at, Opening hole) in open) if (Mathf.Abs(s - at) < hole.Width * 0.5f && y > hole.Low && y < hole.High) return true;
+                return false;
+            }
+            float[,] room = limit == null ? null : Room(falls, from, step, columns, rows, SMOOTH, wall.Length, (s, y) => Opened(s, y) ? float.MaxValue : limit(s, y));
+            if (room != null)
+                for (int i = 0; i <= columns; i++)
+                    for (int j = rows - 2; j >= 0; j--)
+                        room[i, j] = Mathf.Min(room[i, j], room[i, j + 1] + bank.Overhang * (falls[Outer(i)].Top - falls[Outer(i)].Foot) / (rows - 1));
 
             for (int i = 0; i <= columns; i++)
             {
@@ -612,30 +771,58 @@ namespace Game.Editor.World
                 float whole = ends * Math.Ramp(drop, MIN_DROP * 0.6f, MIN_DROP * 1.4f);    // the skin sinks into the ground at its ends
 
                 float lipOut = Reach(falls, Outer(i), 0f, SMOOTH);
+                Crest crest = wall.Bare ? wall.CrestAt(s) : default;
+                float rim = crest.Rim * (0.35f + 0.95f * Spread(Noise(s * 0.42f + seed, 17f))) * whole;
+                float soil = bank.Soil * (0.45f + 1.1f * Noise(s * 0.6f + seed, 29f)) * (1f - Math.Ramp(rim, 0.08f, 0.3f));
+                float peak = top + rim;
                 // The shelf between the logs and the lip.
-                for (int r = 0; r < 3; r++)
+                for (int r = 0; r < lips; r++)
                 {
+                    if (wall.Bare)
+                    {
+                        float out0 = LipRows[r] * lipOut;
+                        Vector2 q = wall.At(s, out0);
+                        float up = rim * Math.Ramp(LipRows[r], 0f, 0.4f) * (0.72f + 0.45f * Noise(q.x * 1.3f + 7f, q.y * 1.3f + 3f));
+                        float bare = Math.Ramp(up, 0.1f, 0.26f);
+                        float level = r == 0 ? ground(q) - 0.12f : Mathf.Max(ground(q), top - 0.25f) + 0.04f + up;
+                        draft.Add(new Vector3(q.x, level - (1f - whole) * 0.4f, q.y), Vector3.up, new Color(bare, 1f - 0.8f * bare, 0f, 1f));
+                        continue;
+                    }
                     float d = r == 0 ? 0.05f : Mathf.Lerp(0.3f, lipOut, r * 0.42f);
                     Vector2 p = wall.At(s, d);
                     float high = float.MinValue;
-                    for (float a = -0.5f; a <= 0.51f; a += 0.25f) high = Mathf.Max(high, ground(wall.At(Mathf.Clamp(s + a, 0f, wall.Length), d)));
+                    for (float a = -0.5f; a <= 0.51f; a += 0.25f)
+                        for (float across = -0.25f; across <= 0.26f; across += 0.25f)     // a ridge between two rows shows too
+                            high = Mathf.Max(high, ground(wall.At(Mathf.Clamp(s + a, 0f, wall.Length), Mathf.Clamp(d + across, 0.05f, Mathf.Max(0.05f, lipOut)))));
                     float y = r == 0 ? top + 0.12f : Mathf.Max(top - 0.25f, Mathf.Min(high, top + 0.35f)) + 0.05f;
                     draft.Add(new Vector3(p.x, y - (1f - whole) * 0.4f, p.y), Vector3.up, new Color(0f, 1f, 0f, r == 0 ? 0.5f : 0.9f));
                 }
                 for (int j = 0; j < rows; j++)
                 {
-                    float v = (float)j / (rows - 1), y = Mathf.Lerp(top, foot, v);
-                    float reach = Reach(falls, Outer(i), v, SMOOTH);
-                    Softened(wall, s, reach, y, v, step, (top - foot) / (rows - 1), seed, bank, out float stand, out Color color);
-                    float turf = 1f - Math.Ramp(v * drop, 0.05f, 0.2f + 0.75f * Noise(s * 1.3f + seed, 7f));
+                    float w = (float)j / (rows - 1), y = Mathf.Lerp(peak, foot, w), under = Mathf.Max(0f, top - y);
+                    float v = rim > 0f ? Mathf.Clamp01(under / Mathf.Max(0.01f, drop)) : w;            // the share of the ground's own fall
+                    float reach = Reach(falls, Outer(i), v, SMOOTH) - Mathf.Max(0f, y - top) * 0.3f;
+                    float bedrock = Mathf.Lerp(1f, Math.Ramp(under, soil - 0.12f, soil + 0.16f), Mathf.Clamp01(soil / 0.15f));
+                    Softened(wall, s, reach, y, v, step, (peak - foot) / (rows - 1), seed, bank, crest.Cut, bedrock, out float stand, out Color color);
+                    float turf = (1f - Math.Ramp(v * drop, 0.05f, 0.2f + 0.75f * Noise(s * 1.3f + seed, 7f))) * (1f - 0.85f * Math.Ramp(rim, 0.08f, 0.3f));
                     float talus = 0.55f * Mathf.Pow(Math.Ramp(v, 0.7f, 1f), 1.6f) * (0.35f + 0.9f * Noise(s * 0.5f + seed, 5f));
                     float d = reach + BANK_CLEAR + (stand + (j <= 1 ? 0.12f : 0f)) * bank.Relief * whole + talus * bank.Relief * whole - (1f - whole) * 0.5f;
                     if (room != null) d = Mathf.Min(d, Mathf.Max(room[i, j], Bare(falls, Outer(i), v) + 0.07f));
+                    if (Opened(s, y)) d = 0.1f;
                     color.g = Mathf.Max(color.g, turf);
-                    color.r *= 1f - Math.Ramp(v, 0.86f, 1f) * 0.85f;                       // earth washed down over the toe
+                    // earth washed down over the toe; on a bank of its own, where the toe climbs and falls, a hand's breadth of it
+                    color.r *= 1f - (wall.Bare ? 0.45f * (1f - Math.Ramp(y - foot, 0.05f, 0.2f)) : 0.85f * Math.Ramp(v, 0.86f, 1f));
                     Vector2 p = wall.At(s, Mathf.Max(0.1f, d));
                     if (j == rows - 1) y = Mathf.Min(foot, ground(p)) - 0.12f;
-                    draft.Add(new Vector3(p.x, y - (1f - whole) * 0.3f, p.y), Vector3.up, color);
+                    if (j == 0 && !wall.Bare)       // the brow stands over the ground's own ridge, which the evened top runs under
+                    {
+                        float ridge = y;
+                        for (float along = -0.5f; along <= 0.51f; along += 0.25f)
+                            for (float back = 0f; back <= 0.76f; back += 0.25f)
+                                ridge = Mathf.Max(ridge, ground(wall.At(Mathf.Clamp(s + along, 0f, wall.Length), Mathf.Max(0.05f, d - back))) + 0.04f);
+                        y = Mathf.Min(ridge, top + 0.35f);
+                    }
+                    draft.Add(new Vector3(p.x, y - (1f - whole) * 0.3f, p.y), Vector3.up, color, crest.Cut);
                 }
             }
 
@@ -646,6 +833,12 @@ namespace Game.Editor.World
                 for (int j = 0; j < stride - 1; j++)
                 {
                     int a = first + i * stride + j, b = a + 1, c = a + stride, e = c + 1;
+                    if (wall.Bare && j < lips)      // the rim's back looks at whoever stands behind it
+                    {
+                        Up(draft, a, b, c);
+                        Up(draft, b, e, c);
+                        continue;
+                    }
                     Out(draft, wall, from + (i + 0.5f) * step, a, b, c);
                     Out(draft, wall, from + (i + 0.5f) * step, b, e, c);
                 }
@@ -656,7 +849,7 @@ namespace Game.Editor.World
             var random = new System.Random(Mathf.RoundToInt(seed * 100f) + Mathf.RoundToInt(from * 7f));
             for (int k = 0, n = Mathf.RoundToInt((to - from) * tallest * 0.4f); k < n; k++)
             {
-                int v = first + random.Next(1, columns) * stride + random.Next(5, stride - 1);
+                int v = first + random.Next(1, columns) * stride + random.Next(lips + 2, stride - 1);
                 float size = Mathf.Lerp(0.13f, 0.55f, Mathf.Pow((float)random.NextDouble(), 2.2f)), yaw = (float)random.NextDouble() * 360f, tone = (float)random.NextDouble();
                 if (draft.Colors[v].r > 0.35f || draft.Colors[v].g > 0.4f) continue;
                 Vector3 face = draft.Normals[v];
@@ -676,7 +869,7 @@ namespace Game.Editor.World
                 float s = Mathf.Lerp(from, to, Next()), size = Mathf.Lerp(0.09f, 0.42f, Mathf.Pow(Next(), 2f)), away = Next() * Next() * 1.3f, yaw = Next() * 360f, roll = Next();
                 int shape = random.Next();
                 if (Noise(s * 0.3f + seed, 53f) < 0.42f) continue;     // it comes down in places
-                Fall fall = Measure(wall, s, bank.Reach, ground);
+                Fall fall = MeasureBank(wall, bank, s, ground);
                 if (fall.Top - fall.Foot < MIN_DROP) continue;
                 Vector2 p = wall.At(s, fall.Out[ENVELOPE_ROWS] + 0.45f * bank.Relief + away);
                 if (!free(p)) continue;
@@ -741,7 +934,7 @@ namespace Game.Editor.World
         }
 
         /// <summary><see cref="Relief"/> averaged over a cell of the skin: a ledge narrower than the mesh would come out as saw teeth.</summary>
-        private static void Softened(Wall wall, float s, float reach, float y, float v, float across, float down, float seed, Bank bank, out float stand, out Color color)
+        private static void Softened(Wall wall, float s, float reach, float y, float v, float across, float down, float seed, Bank bank, float cut, float bedrock, out float stand, out Color color)
         {
             stand = 0f;
             color = Color.clear;
@@ -749,7 +942,10 @@ namespace Game.Editor.World
                 for (int b = -1; b <= 1; b++)
                 {
                     float share = (2 - Mathf.Abs(a)) * (2 - Mathf.Abs(b)) / 16f;
-                    Relief(wall.At(Mathf.Clamp(s + a * across, 0f, wall.Length), reach), y + b * down, v, seed, bank, out float one, out Color c);
+                    float at = Mathf.Clamp(s + a * across, 0f, wall.Length);
+                    Vector2 p = wall.At(at, reach);
+                    // Along a palisade and across it alike: the beds are the hill's, not the wall's. A bank's own line bends every way.
+                    Relief(p, wall.Bare ? at : (p.x + p.y) * 0.7071f, y + b * down, v, seed, bank, cut, bedrock, out float one, out Color c);
                     stand += one * share;
                     color += c * share;
                 }
@@ -757,14 +953,14 @@ namespace Game.Editor.World
 
         /// <summary>
         /// What stands out of a bank at a world point: beds of rock, tilted the same way over the whole camp, or earth cut by
-        /// rain. <paramref name="stand"/> is never below 0, so the terrain stays inside.
+        /// rain. <paramref name="stand"/> is never below 0, so the terrain stays inside. <paramref name="u"/> runs along the bank;
+        /// <paramref name="cut"/> as <see cref="Crest.Cut"/>; <paramref name="bedrock"/> is 0 up in the soil, where no rock shows.
         /// </summary>
-        public static void Relief(Vector2 p, float y, float v, float seed, Bank bank, out float stand, out Color color)
+        public static void Relief(Vector2 p, float u, float y, float v, float seed, Bank bank, float cut, float bedrock, out float stand, out Color color)
         {
-            // Along the wall and across it alike: the beds are the hill's, not the wall's.
-            float u = (p.x + p.y) * 0.7071f, bed = (y - p.x * DIP - p.y * DIP * 0.4f) / BED + 0.7f * Noise(u * 0.35f + 60f, y * 0.4f);
+            float bed = (y - p.x * DIP - p.y * DIP * 0.4f) / BED + 0.7f * Noise(u * 0.35f + 60f, y * 0.4f);
             float outcrop = Spread(0.7f * Noise(p.x * 0.17f + 80f, p.y * 0.17f + y * 0.12f + 20f) + 0.3f * Noise(u * 0.6f + 13f, y * 0.7f + 5f));
-            float rock = Math.Ramp(outcrop + 0.1f * (Noise(u * 1.9f, y * 1.9f + 44f) - 0.5f), 0.97f - bank.Rock, 1.03f - bank.Rock);
+            float rock = Math.Ramp(outcrop + 0.1f * (Noise(u * 1.9f, y * 1.9f + 44f) - 0.5f), 0.97f - bank.Rock, 1.03f - bank.Rock) * bedrock;
 
             int layer = Mathf.FloorToInt(bed);
             float inBed = bed - layer;
@@ -778,6 +974,20 @@ namespace Game.Editor.World
 
             float rill = Mathf.Abs(2f * Noise(u * 0.85f + 0.5f * Noise(u * 0.4f, y * 0.45f), y * 0.13f + 9f) - 1f);
             float earthOut = 0.03f + 0.3f * Mathf.Sqrt(rill) * (0.35f + 0.65f * v) + 0.1f * Noise(u * 1.9f + 30f, y * 1.5f) + 0.07f * Noise(u * 4.3f, y * 3.7f + 8f);
+
+            if (bank.Path != null) rockOut += (1f - cut) * 0.5f * Math.Ramp(Noise(u * 0.31f + seed, y * 0.16f + 61f), 0.38f, 0.7f);    // whole buttresses of it
+            if (cut > 0f)
+            {
+                // Men took the rock out block by block along its beds and left flat faces, each course a little inside the one under it.
+                float mark = u / 1.35f + Hash(layer, 9) * 4f;
+                int piece = Mathf.FloorToInt(mark);
+                float joint = 1f - Mathf.Abs(mark - piece - 0.5f) * 2f;                       // 0 at the joint
+                float edge = Mathf.Max(1f - Math.Ramp(Mathf.Min(inBed, 1f - inBed), 0f, 0.12f), 1f - Math.Ramp(joint, 0f, 0.14f));
+                crack = Mathf.Lerp(crack, edge, cut);
+                rockOut = Mathf.Lerp(rockOut, 0.1f + 0.36f * Hash(layer, piece) + 0.26f * v - 0.12f * edge, cut);
+                earthOut = Mathf.Lerp(earthOut, 0.05f + 0.1f * v + 0.06f * Noise(u * 1.7f + 30f, y * 1.1f), cut);   // earth is cut with a spade
+                rill = Mathf.Lerp(rill, 1f, 0.6f * cut);
+            }
 
             stand = Mathf.Max(0f, Mathf.Lerp(earthOut, rockOut, rock));
             float open = Mathf.Lerp(0.55f + 0.45f * Math.Ramp(rill, 0f, 0.35f), 1f - 0.5f * crack, rock);

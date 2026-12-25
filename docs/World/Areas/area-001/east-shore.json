@@ -1,5 +1,5 @@
 {
- "_about": "The Area 1 east shore (spec-area-1-east-shore-rocks), read by Tools/World/Place Area 1 East Shore (EastShoreBuilder, EastShoreRules). World metres (x, z), heights are world y, angles are degrees. plot: nothing outside it has its ground changed. bank: the edge of the level ground as [x, z, run] points from the north-west to the south-east (the lake on the left); the ground falls from top at the edge to the water over run metres and goes on at that grade until it meets the old bed; both ends ease into the old ground over ease metres. shelf: the gravel shelf of the washing place, level inside half (x along the shore once turned by yaw), cut out of the bank at side degrees, its apron falling into the water at apron degrees down to apronTo (deep enough to swim). ramp: the way down, from the bank (top) to the shelf, level across half metres either side, 30 degrees at most. groups: the kit rocks (Medieval Docks), at = the middle of the mesh, top = the height of its highest point, tilt about x and z before the yaw. plot: new ground eases out over its last 3 metres. The rocks and the ground are laid once (marker Environment/Rocks/EastBank/Layout_EastShore): a change here reaches the scene only if the marker, the groups and the new ground are taken back first.",
+ "_about": "The Area 1 east shore (spec-area-1-east-shore-rocks), read by Tools/World/Place Area 1 East Shore (EastShoreBuilder, EastShoreRules). World metres (x, z), heights are world y, angles are degrees. plot: nothing outside it has its ground changed. bank: the edge of the level ground as [x, z, run] points from the north-west to the south-east (the lake on the left); the ground falls from top at the edge to the water over run metres and goes on at that grade until it meets the old bed; both ends ease into the old ground over ease metres. shelf: the gravel shelf of the washing place, level inside half (x along the shore once turned by yaw), cut out of the bank at side degrees, its apron falling into the water at apron degrees down to apronTo (deep enough to swim). ramp: the way down, from the bank (top) to the shelf, level across half metres either side, 30 degrees at most. groups: the kit rocks (Medieval Docks) of the shore (the boss's garden has a bank of its own, 'pit-cliff' in palisade-foot.json), at = the middle of the mesh, top = the height of its highest point, tilt about x and z before the yaw. plot: new ground eases out over its last 3 metres. The rocks and the ground are laid once (marker Environment/Rocks/EastBank/Layout_EastShore): a change here reaches the scene only if the marker, the groups and the new ground are taken back first.",
  "version": 1,
  "water": -2.0,
  "plot": {"x": [56, 74], "z": [17, 38]},
@@ -55,35 +55,6 @@
     {"prefab": "SM_Large_Rock_D", "at": [71.6, 21.9], "top": -0.2, "yaw": 250, "tilt": [0, 0], "scale": 0.6},
     {"prefab": "SM_Small_Rock_B", "at": [69.4, 23.6], "top": 0.75, "yaw": 190, "tilt": [0, 0], "scale": 0.9},
     {"prefab": "SM_Small_Rock_A", "at": [73.0, 23.2], "top": -1.5, "yaw": 80, "tilt": [0, 0], "scale": 1.5}
-   ]
-  },
-  {
-   "name": "Garden_North",
-   "rocks": [
-    {"prefab": "SM_RockCliff_02", "at": [52.0, 17.1], "top": 4.35, "yaw": 92, "tilt": [0, 0], "scale": 0.9},
-    {"prefab": "SM_Large_Rock_D", "at": [55.7, 18.3], "top": 4.9, "yaw": 20, "tilt": [0, 0], "scale": 1.05},
-    {"prefab": "SM_RockCliff_01", "at": [60.0, 17.95], "top": 4.5, "yaw": 76, "tilt": [0, 0], "scale": 0.62},
-    {"prefab": "SM_Large_Rock_D", "at": [55.4, 18.4], "top": 2.2, "yaw": 130, "tilt": [0, 0], "scale": 0.6},
-    {"prefab": "SM_Large_Rock_D", "at": [63.0, 19.2], "top": 2.2, "yaw": 285, "tilt": [0, 0], "scale": 0.6}
-   ]
-  },
-  {
-   "name": "Garden_East",
-   "rocks": [
-    {"prefab": "SM_Large_Rock_D", "at": [63.6, 16.15], "top": 4.45, "yaw": 40, "tilt": [0, 0], "scale": 0.7},
-    {"prefab": "SM_RockCliff_02", "at": [65.2, 12.6], "top": 5.2, "yaw": -12, "tilt": [0, 0], "scale": 0.9},
-    {"prefab": "SM_Small_Rock_E", "at": [65.6, 16.1], "top": 1.5, "yaw": 200, "tilt": [0, 0], "scale": 1.2},
-    {"prefab": "SM_Large_Rock_D", "at": [64.1, 16.9], "top": 2.5, "yaw": 170, "tilt": [0, 0], "scale": 0.6},
-    {"prefab": "SM_Large_Rock_D", "at": [66.2, 10.9], "top": 3.0, "yaw": 60, "tilt": [0, 0], "scale": 0.8},
-    {"prefab": "SM_Small_Rock_D", "at": [67.1, 9.2], "top": 1.35, "yaw": 20, "tilt": [0, 0], "scale": 1.3}
-   ]
-  },
-  {
-   "name": "Garden_South",
-   "rocks": [
-    {"prefab": "SM_RockCliff_01", "at": [62.6, 9.4], "top": 4.9, "yaw": 40, "tilt": [0, 0], "scale": 0.85},
-    {"prefab": "SM_Large_Rock_D", "at": [58.9, 6.9], "top": 4.6, "yaw": 250, "tilt": [0, 0], "scale": 1.0},
-    {"prefab": "SM_Large_Rock_D", "at": [61.4, 6.6], "top": 2.4, "yaw": 100, "tilt": [0, 0], "scale": 0.7}
    ]
   }
  ]

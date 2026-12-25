@@ -2,7 +2,8 @@
 // (Editor/World/PalisadeFootBuilder). Every map is projected from the world's three axes, so a 7 m bank shows no stretched
 // texel, and the earth on flat ground lies exactly as the terrain layer of the same texture does (same tile, same origin).
 // Mesh contract, vertex colour: r = rock (1) or earth (0), g = the ground map laid on top (turf on a lip, pebbly earth on
-// spoil), b = wet, a = open to the sky (1) or shut in (0).
+// spoil), b = wet, a = open to the sky (1) or shut in (0). uv.x = dressed: how far men have cut the face (0: not at all; a
+// mesh without uv is not). _PlainRock is for models that hold neither: rock hacked open all over.
 Shader "Game/FootEarth"
 {
     Properties
@@ -25,6 +26,8 @@ Shader "Game/FootEarth"
         _WetDarken ("Wet Darkening", Range(0, 1)) = 0.45
         _Facets ("Rock Facets", Range(0, 1)) = 0.6
         _Sharpness ("Rock Edge Sharpness", Range(1, 12)) = 5
+        _PickDepth ("Pick Mark Depth", Range(0, 2)) = 0.42
+        [Toggle] _PlainRock ("No Vertex Data: Hacked Rock", Float) = 0
     }
 
     SubShader
@@ -52,6 +55,8 @@ Shader "Game/FootEarth"
             half _WetDarken;
             half _Sharpness;
             half _Facets;
+            half _PickDepth;
+            half _PlainRock;
         CBUFFER_END
         ENDHLSL
 
@@ -84,6 +89,7 @@ Shader "Game/FootEarth"
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 half4 color : COLOR;
+                float2 uv : TEXCOORD0;
             };
 
             struct Varyings
@@ -93,6 +99,7 @@ Shader "Game/FootEarth"
                 float3 normalWS : TEXCOORD1;
                 half4 color : TEXCOORD2;
                 float fogFactor : TEXCOORD3;
+                half dressed : TEXCOORD4;
             };
 
             Varyings Vert(Attributes input)
@@ -101,7 +108,8 @@ Shader "Game/FootEarth"
                 output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                output.color = input.color;
+                output.color = lerp(input.color, half4(1, 0, 0, 1), _PlainRock);
+                output.dressed = lerp(saturate(input.uv.x), 0.7, _PlainRock);
                 output.fogFactor = ComputeFogFactor(output.positionCS.z);
                 return output;
             }
@@ -121,6 +129,28 @@ Shader "Game/FootEarth"
                 return normalize(n + half3(0, x.y, x.x) * w.x + half3(y.x, 0, y.y) * w.y + half3(z.x, z.y, 0) * w.z);
             }
 
+            float Hash(float2 c)
+            {
+                return frac(sin(dot(c, float2(127.1, 311.7))) * 43758.5453);
+            }
+
+            // What a pick leaves on a face: rows of short grooves struck slantwise, each row on its own slant and in its own place.
+            // xy: the lean of the surface across a groove (along the face, up); z: 1 at the bottom of a groove.
+            half3 Picks(float2 p)
+            {
+                const float ROW = 0.37, PITCH = 0.075;
+                float row = floor(p.y / ROW + 0.35 * sin(p.x * 1.7));
+                float slant = 0.45 + 0.5 * Hash(float2(row, 3.0));
+                float2 across = normalize(float2(1.0, slant * (frac(row * 0.5) < 0.25 ? 1.0 : 0.8)));
+                float t = dot(p, across) / PITCH + Hash(float2(row, 9.0)) * 7.0 + 0.8 * sin(p.x * 2.3 + row) + 0.3 * sin(p.y * 7.0 + p.x * 3.1);
+                float stroke = floor(t), x = frac(t) * 2.0 - 1.0;
+                float struck = step(0.45, Hash(float2(stroke, row)));              // some strokes missed, or have weathered off
+                struck *= smoothstep(-0.25, 0.5, sin(p.x * 1.13 + 2.0 * sin(p.y * 0.9)) + 0.6 * sin(p.y * 2.3 + p.x * 0.7));   // and whole patches have
+                float seen = saturate(1.3 - fwidth(t) * 2.2);                      // gone before they are finer than a pixel
+                float deep = 1.0 - abs(x);
+                return half3(across * (sign(x) * smoothstep(0.0, 0.35, abs(x)) * (1.0 - smoothstep(0.75, 1.0, abs(x)))), deep * deep) * (struck * seen);
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 half3 n = normalize(input.normalWS);
@@ -131,7 +161,7 @@ Shader "Game/FootEarth"
                 half3 earth = Tri(TEXTURE2D_ARGS(_EarthMap, sampler_EarthMap), p / _EarthTile, w) * _EarthColor.rgb;
                 half3 rock = Tri(TEXTURE2D_ARGS(_RockMap, sampler_EarthMap), p / _RockTile, w);
                 rock = lerp(rock, dot(rock, half3(0.3, 0.59, 0.11)).xxx, _RockGrey) * _RockColor.rgb;
-                half3 top = SAMPLE_TEXTURE2D(_TopMap, sampler_EarthMap, p.xz / _TopTile).rgb * _TopColor.rgb;
+                half3 top = Tri(TEXTURE2D_ARGS(_TopMap, sampler_EarthMap), p / _TopTile, w) * _TopColor.rgb;
 
                 // The darker (deeper) grains of the rock fill with earth first, so the two meet along the rock's own cracks.
                 half height = dot(rock, half3(0.6, 0.6, 0.6));
@@ -143,6 +173,16 @@ Shader "Game/FootEarth"
                 half3 flatN = normalize(cross(ddy(p), ddx(p)));
                 flatN *= dot(flatN, n) < 0.0 ? -1.0 : 1.0;
                 half3 rockN = normalize(lerp(n, flatN, _Facets));
+
+                // Upright faces only: picks bite the front of a block, feet and rain wear its top.
+                half dressed = input.dressed * share * saturate(1.4 - abs(n.y) * 1.6);
+                if (dressed > 0.01)
+                {
+                    half sideX = w.x / max(w.x + w.z, 0.001);
+                    half3 px = Picks(p.zy), pz = Picks(p.xy + 5.0);
+                    rockN = normalize(rockN + _PickDepth * dressed * (half3(0, px.y, px.x) * sideX + half3(pz.x, pz.y, 0) * (1.0 - sideX)));
+                    rock *= 1.0 + dressed * (0.08 - 0.28 * lerp(pz.z, px.z, sideX));   // bruised stone is paler, its grooves hold dirt
+                }
 
                 half3 albedo = lerp(earth, rock, share);
                 half3 normalWS = normalize(lerp(

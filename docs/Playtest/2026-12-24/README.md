@@ -19,8 +19,8 @@ Notes 7 and 9 are one change, as are 13 and 14, and 10 and 11 belong together. N
 | [7](007-give-item-choice-label-pim.md) | improvement | ui | A choice that hands over an item should say "Give Pim's Scythe", not just "Pim's Scythe" | done |
 | [8](008-read-notices-and-books.md) | suggestion | ui | Readable items should open in a small page or book window | open |
 | [9](009-give-item-choice-label-everywhere.md) | improvement | ui | In every dialogue, a choice that gives a quest item should say "Give …" | done |
-| [10](010-wretches-corner-custom-bank.md) | improvement | scenes | The Wretches' Corner should get a custom bank instead of piled rocks | open |
-| [11](011-boss-garden-and-arena-custom-banks.md) | improvement | scenes | The edge of the gang boss's garden and the arena should get custom banks too | open |
+| [10](010-wretches-corner-custom-bank.md) | improvement | scenes | The Wretches' Corner should get a custom bank instead of piled rocks | done |
+| [11](011-boss-garden-and-arena-custom-banks.md) | improvement | scenes | The edge of the gang boss's garden and the arena should get custom banks too | done |
 | [12](012-voss-points-to-docks-not-cellar.md) | improvement | dialogue | Voss should point to the docks, not to the cellar under the warehouse | done |
 | [13](013-armor-comparison-value-then-difference.md) | improvement | ui | The armour comparison should show the item's value in white, then the difference in brackets | done |
 | [14](014-armor-stats-neutral-white-no-plus.md) | improvement | ui | An armour's own stats should be plain white numbers, without a plus sign | done |
