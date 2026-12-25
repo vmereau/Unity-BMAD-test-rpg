@@ -38,6 +38,8 @@ namespace Tests.EditMode
         private const string HOLL_MEMORY = GAME + "Data/NPCs/TimberBoss/Memories/Mem_TimberBoss_Hatchet.asset";
         private const string HOBB = GAME + "Data/NPCs/TentMate/NPC_TentMate.asset";
         private const string HOLL = GAME + "Data/NPCs/TimberBoss/NPC_TimberBoss.asset";
+        private const string KEEL = GAME + "Data/NPCs/Storekeeper/NPC_Storekeeper.asset";
+        private const string KEEL_MEMORY = GAME + "Data/NPCs/Storekeeper/Memories/Mem_Storekeeper_Weapons.asset";
         private const string PLAYER = GAME + "Prefabs/Player/Player.prefab";
         private const string KITCHEN_HAND = GAME + "Data/NPCs/KitchenHand/NPC_KitchenHand.asset";
         private const string SCENE = GAME + "Scenes/StartingTown.unity";
@@ -156,6 +158,19 @@ namespace Tests.EditMode
             foreach (string named in new[] { "Keel", "club", "Tob", "knife", "Voss", "Gorm Holl", "hatchet" })
                 StringAssert.Contains(named, said);
             CollectionAssert.Contains(Load<NPCEntity>(HOBB).memories, memory, "on his list, or the topic never shows");
+        }
+
+        [Test]
+        public void Keel_RefusesWorkersInGeneral_UntilThePlayerJoinsTheCompany()
+        {
+            var memory = Load<NPCMemoryEntrySO>(KEEL_MEMORY);
+            Assert.IsEmpty(memory.unlockConditions);
+            CollectionAssert.AreEqual(new[] { Load<Fact>(COMPANY_MEMBER), Load<Fact>(COMPANY_JOINED) }, memory.invalidationConditions);
+            string said = memory.effects.startdialog.nextNode.text;
+            StringAssert.Contains("No weapons are sold to workers here", said);
+            foreach (string detail in new[] { "bow", "arrow", "sword", "Flamberge", "join" })
+                StringAssert.DoesNotContain(detail, said, "he states the rule, no list and no way round it");
+            CollectionAssert.Contains(Load<NPCEntity>(KEEL).memories, memory, "on his list, or the topic never shows");
         }
 
         [Test]
