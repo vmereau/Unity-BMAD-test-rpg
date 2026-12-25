@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c74775224fcfbc4e9dad8ee64eaad95, type: 3}
+  m_Name: Weapon_ButchersKnife
+  m_EditorClassIdentifier: Game::Game.Inventory.SwordSO
+  itemId: b7b2ec93485a4955a8047f74dc65c3ec
+  itemName: Butcher's Knife
+  description: A broad kitchen blade for cutting pork off the bone, worn thin by years of sharpening. It wasn't made for fighting, but it cuts.
+  icon: {fileID: 21300000, guid: 008523af6a62be34cb00955c3a874b06, type: 3}
+  maxStacks: 1
+  worldItemPrefab: {fileID: 8602903214817111270, guid: 2c8c5d806dbb63c438fc327d80e4ad51, type: 3}
+  buyValue: 12
+  sellValue: 3
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 0
+  document: {fileID: 0}
+  equipVisualPrefab: {fileID: 2095514757248604551, guid: e314f1919d8df6947ac6da151c90a7e8, type: 3}
+  strengthBonus: 0
+  dexterityBonus: 0
+  enduranceBonus: 0
+  intelligenceBonus: 0
+  defense:
+    slash: 0
+    blunt: 0
+    pierce: 0
+  offhandArmPose: 0
+  archetype: {fileID: 11400000, guid: fc2dbd72d1523f6469137c51246c5a15, type: 2}
+  damageBonus: 9
+  scalingStat: 0
+  baseWeapon: {fileID: 0}
+  comboSteps: 0
+  animatorOverrideController: {fileID: 0}
+  stanceDamage: 15
+  knockDown: 0

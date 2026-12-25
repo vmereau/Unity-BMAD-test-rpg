@@ -58,7 +58,7 @@
   the bandit carries `Weapon_HuntingBow` + `Weapon_Axe` + `Shield_RoundWoodShield` (shields equipped after weapons — see `COMBAT.md` → Blocking). A `BowSO` next to a melee weapon is **added to the inventory but not equipped** (fights
   start with the melee weapon).
 - **Own weapons only (spec-npc-fighting-tiers):** the inventory also holds a trader's shop stock (the Storekeeper's bow,
-  arrows and Flamberge), so `CarriedBow` and the melee fallback (`DesiredWeapon`: ranged switch, waking with the weapon
+  arrows and Flamberge, once the player is a Company member), so `CarriedBow` and the melee fallback (`DesiredWeapon`: ranged switch, waking with the weapon
   looted) only take a weapon listed in the NPC's `_startingEquipment` (`IsOwnWeapon`); the equipped one always counts. Ammo
   is read from the whole inventory. Tests: `NpcArmamentTests`.
 - **Ranged switch:** `SetRanged(bool)` → `AdvanceWeaponChange` in `Update`, one step at a time,

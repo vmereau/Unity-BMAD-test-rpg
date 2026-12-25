@@ -86,6 +86,8 @@ Measured art-pack frames (mesh-local):
 | `SM_Axe_01` | `(0, 0.08, 0)` | `PosY` | `PosZ` | pivot at the handle end; head y≈0.39–0.58, edge z≈0.19 |
 | `SM_Flamberge` | `(0, -0.05, 0)` | `NegY` | `NegX` | 1.90 m; blade y −1.62..−0.30 (±0.03 X), guard −0.20..−0.10 (±0.18 X), handle −0.10..0.20; the right hand sits just under the guard |
 | `SM_WeaponBow_01a` | `(0, 0, 0)` | `PosY` | `PosZ` | recurve, limbs ±0.65 Y; "edge" = belly / target side (+Z), string and tips at −Z |
+| `SM_ToolHatchet_01a` (HouseForge) | `(0, -0.08, 0)` | `PosY` | `NegZ` | 0.53 m; head y 0.20..0.36, edge z −0.17 |
+| `WoodenClub`, `ButchersKnife` (`Art/Items/Weapons`) | `(0, 0, 0)` | `PosY` | `PosZ` | built by our own Blender script (`Source~/build_starter_weapons.py`) in the normalized frame |
 
 Per-weapon fine-tuning (a slightly different grip) goes into the `Mesh` child, never into `Drawn`/`Sheathed`.
 
@@ -108,6 +110,7 @@ the `drawnPose` (in that hand socket's space) / `sheathedPose`, the `sheathSocke
   tune it when the first Back weapon exists). If the archetype asks for Back but the socket is unassigned,
   `EquipmentVisuals` warns once and falls back to the hip.
 - Current archetypes: `Archetype_OneHandedSword`, `Archetype_OneHandedAxe` (the axe reuses `Sword_AnimatorOverride`),
+  `Archetype_OneHandedClub` (a copy of the axe's with Blunt damage and the sword's hip pose, as the axe's put the thick end through the body: poses tuned on one are not carried to the other),
   `Archetype_Bow` (**Left** hand; Back socket; `Bow_AnimatorOverride` swaps the draw / sheathe clips and the combat idle; specs
   `spec-bow-hand-grip.md`, `spec-bow-idle-compensated-bake.md`). **Drawn pose = grip, not aim:** the handle (Drawn y ±0.075, z 0.065–0.107) lies across the
   left palm at 30° toward the fingers, its string-side face on the palm (handle centre 4.6 cm out along the palm normal), and
@@ -132,6 +135,7 @@ the `drawnPose` (in that hand socket's space) / `sheathedPose`, the `sheathSocke
   reference + fallback (two-hand grip below); sheathed pose = hilt above the right shoulder, blade down-left).
 - **Two-hand grip (`twoHandedGrip`, spec `spec-two-hand-grip-constraint.md`):** `Drawn` is re-aimed every frame by `TwoHandGripConstraint` — algorithm in `Scripts/Inventory/CLAUDE.md` → TwoHandGripConstraint.
 - **Flamberge** (`TwoHanded/Flamberge/`): `Drawn` box trimmed to the blade (centre `(0, 0.91, 0)`, size `(0.03, 1.32, 0.08)`).
+- **Starter weapons** (spec-starter-weapons): `Drawn` boxes cover what strikes only: the club's thick end, the knife's blade, the hatchet's head.
 - **Bows** (`Bow/HuntingBow/`): `Drawn` has **no** `WeaponHitbox` / shape collider — `PlayerCombat` never melee-swings a `BowSO`.
 - Never hardcode per-weapon offsets in `EquipmentVisuals.cs`.
 

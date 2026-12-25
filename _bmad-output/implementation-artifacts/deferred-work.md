@@ -3126,3 +3126,9 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **Nothing to steal yet:** the barn's bins, the tally table and the manager's house have no container. The house is unrestricted until then.
 - **Decals stand at 324 of 325** (`CampDecalRules.MAX_DECALS`): the next site needs a higher cap or shorter routes.
 - **An NPC still in the barn at 20:00** is shut in until morning (`ClockDoors`): only a chase takes one there.
+
+## Starter weapons (spec-starter-weapons, 2026-12-25)
+
+- **`FactStock` doesn't check that its owner is alive:** with Keel dead when the player joins the Company, the bow, 50 arrows and Flamberge
+  land on his body and can be looted for free. Aldric's lockpicks (`Cook_LockpickStock`) have the same gap. Skip the stock, still setting the
+  done fact, when the inventory's owner is dead.

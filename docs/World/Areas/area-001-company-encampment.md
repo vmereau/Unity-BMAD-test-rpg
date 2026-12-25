@@ -164,12 +164,16 @@ Voss. That is why Voss has "no men to spare".
 
 ### Weapons
 
-*(Decided 2026-12-23. Not in the game yet: `docs/IDEAS.md` → Weapon rule for workers.)*
+*(Decided 2026-12-23. In the game since 2026-12-25, spec-starter-weapons; what stays open: `docs/IDEAS.md` → Weapon rule for
+workers.)*
 
 - Workers may not own or buy weapons.
-- Primitive ones are allowed: a club, a butcher's sword. These are the player's starter weapons.
-- The Company store sells no weapons to a worker. Its stock changes once the player joins the Company.
-- Old Hobb and Voss are the ones who tell the player about the rule.
+- Primitive ones are allowed. The player's three starter weapons, one a way of getting things in this camp:
+  - **Wooden club**, found: it leans on the chopping block in the home yard and belongs to nobody.
+  - **Butcher's knife**, stolen: it is Tob's, on the canteen's kitchen table.
+  - **Hatchet**, earned: Gorm Holl gives his crew's spare one to whoever brought him Voss's notice.
+- The Company store sells no weapons to a worker. Keel stocks a bow, arrows and a big sword once the player joins the Company.
+- Old Hobb tells the player the rule and where to find the three, for as long as they are a worker. Voss says nothing of it yet.
 
 ### The Company's Tolerance
 

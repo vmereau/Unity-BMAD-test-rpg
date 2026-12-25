@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_TentMate_Weapon_2
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: There are three you can get. The first is a club. It's leaning against the chopping block, next to the firewood in our yard. It belongs to nobody, so just pick it up.
+  nextNode: {fileID: 11400000, guid: 5a0e1a607bd91034991eeca3291f1b89, type: 2}
+  _voiced: 1
+  _delivery: 0
+  _mood: 0
+  _id: 3c0bbecae3f576244b21341776d66eb1

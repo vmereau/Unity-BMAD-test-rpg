@@ -11,7 +11,7 @@
 
 | What | Formula | Where |
 |------|---------|-------|
-| Player raw melee | `weapon damage + scaling stat` (1:1) | `DamageMath.WeaponRaw`, `PlayerCombat` |
+| Player raw melee | `weapon damage + scaling stat` (1:1), × 1.5 on the combo's last blow | `DamageMath.WeaponBlow`, `CombatConfigSO.weaponFinisherDamageMultiplier`, `PlayerCombat` |
 | Unarmed (fists) | `(unarmedDamage 10 + STR) × combo-step damageMultiplier` | `CombatConfigSO.unarmedDamage`, `PlayerCombat` |
 | Player raw arrow | `bow damage + DEX` | `PlayerCombat.ComputeRangedDamage` |
 | Sneak attack | raw × 2 on an unaware target | `CombatConfigSO.sneakAttackDamageMultiplier` |
@@ -24,6 +24,8 @@
 | Per level-up | +10 max HP, +10 LP | `ProgressionConfig` |
 | Training a base stat | each point priced by its band (*Stat training cost* below) | `StatTraining.Quote`, `StatTrainingCurve_Default` |
 
+The last-blow multiplier is the player's only, on melee weapons (spec-starter-weapons): fists have their own per blow, and the kick,
+bows and NPCs don't use it.
 Weapons choose their stat with `WeaponSO.scalingStat` (swords / axes / two-handed: Strength, bows: Dexterity).
 The armor floor (10 %) is what keeps late trash harmless but not zero, and bosses killable even with low damage.
 Armor is per damage type (spec-damage-type-defense): a hit meets the value for its type (sword / axe Slash, fists Blunt,
@@ -99,6 +101,9 @@ town guard early should be a mistake, as in Gothic.
 | Item | Damage / Defense | Scales with |
 |------|------------------|-------------|
 | Test Sword | 8 | STR |
+| Wooden Club (2 blows, blunt, stance 35, knocks down) | 8 | STR |
+| Butcher's Knife (3 blows, stance 15, no knockdown) | 9 | STR |
+| Hatchet (2 blows, stance 35, knocks down) | 10 | STR |
 | Axe, Short Iron Sword | 12 | STR |
 | Short Iron Sword (forged) | 16 | STR |
 | Big Sword | 30 | STR |
@@ -117,14 +122,19 @@ town guard early should be a mistake, as in Gothic.
 
 ## Worked examples
 
-- **Fresh start vs Wolf:** STR 10 + short iron sword 12 = 22 raw − 10 armor = **12 per hit → 6 hits**. The wolf's 18 vs
+- **Starter weapons at STR 10** (spec-starter-weapons), raw per blow: club 18 / 27, knife 19 / 19 / 28.5, hatchet 20 / 30, against
+  20 / 20 / 30 for fists and 22 / 22 / 33 for the short iron sword. Average per blow: 22.5, 22.2, 25, 23.3, 25.7. A starter weapon
+  hits about like fists and adds reach, and the club and the hatchet stagger and knock down; the sword is the first real step up.
+- **Fresh start vs Wolf:** STR 10 + short iron sword 12 = 22 / 22 / 33 raw − 10 armor = **12 / 12 / 23 per hit → 5 hits**. The wolf's 18 vs
   the Company Grunt armor (8) = 10 per bite → **4 bites** kill the 40 HP player. The player is underpowered.
-- **Fresh start vs Guard:** 22 − 25 armor → floor 2.2 per hit, ~68 hits. Don't.
+- **Fresh start vs Guard:** 22 / 22 / 33 − 25 armor → 2.2 / 2.2 / 8 per hit, ~37 hits. Don't.
 - **Fresh start fistfight vs a civilian (80 HP, armor 10):** fists (10 + STR 10) × 1 / 1 / 1.5 = 20 / 20 / 30 raw →
   10 / 10 / 20 per punch → 6 punches (2 combos). Hard but winnable; a guard (armor 25) stays out of reach.
-- **Level 10, STR 30, Flamberge (40), 30 armor:** 70 raw vs Guard → 45 per hit (4 hits); the guard's ~37 raw → 7.
+- **Level 10, STR 30, Flamberge (40), 30 armor:** 70 raw (105 on the last blow) vs Guard → 45, or 80 on the last blow (3 hits); the guard's ~37 raw → 7.
 - **Level 25, STR 80 (185 of ~240 LP when trained from 10), 60-dmg weapon, 70 armor, ~290 HP:** a wolf dies in 1 hit and bites for 1.8. Overpowered.
-  A T4 boss (armor 110, raw 150): 30 per hit, 80 per bite → still a real fight.
+  A T4 boss (armor 110, raw 150): 140 raw → 30 per hit, but 210 on the last blow → 100; 80 per bite → still a real fight.
+- **The last blow counts for more against heavy armor:** armor is taken off after the × 1.5, so the bonus is not reduced by it. Set a
+  boss's HP from the average of a whole combo (above, 53 a hit over three blows), not from the plain hit.
 
 ## Out of scope (future)
 

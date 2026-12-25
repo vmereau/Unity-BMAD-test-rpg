@@ -49,6 +49,9 @@ namespace Game.Combat
         [Header("Attack")]
         [Tooltip("Fists are a weapon: base damage added to Strength (1:1), then × the unarmed combo step's damageMultiplier.")]
         [Min(0f)] public float unarmedDamage = 10f;
+        [Tooltip("Damage multiplier on the last blow of the player's melee weapon combo. Fists have their own per blow (Unarmed " +
+                 "combo); kicks, bows and NPCs don't use it.")]
+        [Min(1f)] public float weaponFinisherDamageMultiplier = 1.5f;
         [Tooltip("Radius of the sphere overlap used for player attack hit detection.")]
         public float attackHitRange = 2f;
 

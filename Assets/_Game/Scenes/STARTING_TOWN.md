@@ -1033,5 +1033,9 @@ event-001, `spec-area-1-arrival-escort-beating` + `spec-area-1-arrival-hut-brief
 | `GateGuard` (Edwy) | 18 | — | `Key_GangTunnel` (a copy; `GateGuardChest` keeps its own) |
 
 Shop purses (they never refill): `Storekeeper` 200, `Blacksmith` 150, `Cook` 120, `KitchenHand` 40.
+**Starter weapons** (`Camp/StarterWeapons`, spec-starter-weapons, hand-owned): `HomeYard_WoodenClub` leaning on the home yard's chopping block
+(the scenery axe that stood in it is gone, from `Dress Home Yard` too) and `Kitchen_ButchersKnife` on the canteen's work table (owned
+by Tob). `NPCs/Company/Storekeeper_WeaponStock` puts the Storekeeper's bow, arrows and Flamberge on sale once the player joins the Company.
+
 The Storekeeper's stock holds the one Area 1 map, `Item_MapOfTheValley` ×1 (60 gold; spec-map-tab): the only way to get
 the Map tab in StartingTown.

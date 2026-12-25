@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c74775224fcfbc4e9dad8ee64eaad95, type: 3}
+  m_Name: Weapon_Hatchet
+  m_EditorClassIdentifier: Game::Game.Inventory.SwordSO
+  itemId: ec0711842e844cb3af19d4efca7ce248
+  itemName: Hatchet
+  description: A felling crew's hatchet for taking the branches off a cut trunk. The head is nicked, but the handle is sound.
+  icon: {fileID: 21300000, guid: 6ac2c4e2016d2b141a85b00b6448854a, type: 3}
+  maxStacks: 1
+  worldItemPrefab: {fileID: 3130043647724334343, guid: 39c225ed4686c1b4f89ed73e18a63162, type: 3}
+  buyValue: 20
+  sellValue: 5
+  isIngredient: 0
+  isCraftingMaterial: 0
+  isQuestItem: 0
+  isTradeGood: 0
+  document: {fileID: 0}
+  equipVisualPrefab: {fileID: 534155163210469966, guid: 31d8210f744b46a4b8d29cfed4653949, type: 3}
+  strengthBonus: 0
+  dexterityBonus: 0
+  enduranceBonus: 0
+  intelligenceBonus: 0
+  defense:
+    slash: 0
+    blunt: 0
+    pierce: 0
+  offhandArmPose: 0
+  archetype: {fileID: 11400000, guid: 104016b0a182d144996c31c9f24bbf3c, type: 2}
+  damageBonus: 10
+  scalingStat: 0
+  baseWeapon: {fileID: 0}
+  comboSteps: 0
+  animatorOverrideController: {fileID: 0}
+  stanceDamage: 0
+  knockDown: 0

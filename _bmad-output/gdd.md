@@ -375,9 +375,10 @@ Stats increase / Skills unlocked / Crafting tiers raised
 
 **Item Types:**
 - **Weapons:** Melee weapons (swords, axes, hammers, etc.), plus an offhand slot. In the
-  starting camp, workers may not own or buy weapons; only primitive ones are allowed (a club,
-  a butcher's sword), and those are the starter weapons. The Company store sells weapons only
-  once the player joins the Company (decided 2026-12-23, not in the game yet)
+  starting camp, workers may not own or buy weapons; only primitive ones are allowed, and those are
+  the starter weapons: a wooden club (found), a butcher's knife (stolen) and a hatchet (given by the
+  wood camp's boss). The Company store sells weapons only once the player joins the Company
+  (`implementation-artifacts/spec-starter-weapons.md`)
 - **Armor:** A helmet and one body armour per outfit (Gothic lineage) — no separate
   chest / legs / boots / gloves pieces
 - **Accessories:** Two ring slots + one neck slot

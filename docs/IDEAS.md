@@ -108,15 +108,17 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   replacements come.
 
 ### Weapon rule for workers
-- **Date:** 2026-12-23 · **Status:** à designer
+- **Date:** 2026-12-23 · **Status:** partly in the game (2026-12-25, spec-starter-weapons)
 - **Idea:** workers may not own or buy weapons; only primitive ones (a club, a butcher's sword) are allowed, as starter weapons.
   The Company store's stock has no weapons until the player joins the Company. Needs its own spec.
-- **Settled (2026-12-23):** the store's stock follows the player's actions; Edric's sword (stock, first lesson and recipe) becomes
+- **In the game:** a wooden club (found), a butcher's knife (stolen from Tob) and a hatchet (given by Gorm Holl); Hobb tells the rule;
+  the store sells no bow, arrows or sword until the player joins the Company.
+- **Settled (2026-12-23), still to do:** Edric's sword (stock, first lesson and recipe) becomes
   something less lethal, and forging a weapon could be done in secret; the Blacksmith's Apprentice origin does not imply weapons;
-  the club and the butcher's sword are to be designed and added; the pit lines that mention steel or a blade (Silas,
+  Voss tells the rule too; the pit lines that mention steel or a blade (Silas,
   Ebb, Gorm, Cassius, Jean) speak of clothes only.
-- **To explore (deferred):** what a guard does on seeing a weapon (worn, drawn, or carried); whether shields, armour, bows and
-  arrows count; tools (axes, picks) and the hunters' bows; whether the gang or the black market sells weapons.
+- **To explore (deferred):** what a guard does on seeing a weapon (worn, drawn, or carried); whether shields and armour
+  count (the store still sells them to a worker); tools (axes, picks) and the hunters' bows; whether the gang or the black market sells weapons.
 
 ### Early dialogue rework (Hobb, Voss)
 - **Date:** 2026-12-23 · **Status:** à designer

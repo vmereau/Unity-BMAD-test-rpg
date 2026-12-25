@@ -2,20 +2,15 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
-using System.IO;
 using System.Collections.Generic;
 using System.Linq;
-using Game.Inventory;
-using Game.Combat;
 using Game.Core;
+using Game.Inventory;
 
 namespace Game.Editor
 {
     public class WeaponCreatorWindow : EditorWindow
     {
-        private const string TAG = "[WeaponCreator]";
-        private const string ARCHETYPE_PREFIX = "Archetype_";
-
         // Tool-managed inputs (not SerializedObject-backed).
         private TextField _weaponNameField;
         private ObjectField _baseModelField;
@@ -27,7 +22,7 @@ namespace Game.Editor
 
         // Dynamic SO inspector.
         private VisualElement _fieldsContainer;
-        private ItemSO _workingInstance;       // Live, un-persisted draft of the selected weapon type.
+        private WeaponSO _workingInstance;       // Live, un-persisted draft of the selected weapon type.
         private SerializedObject _serializedObject;
 
         private List<System.Type> _weaponTypes;
@@ -159,7 +154,7 @@ namespace Game.Editor
             if (selectedType == null)
                 return;
 
-            _workingInstance = ScriptableObject.CreateInstance(selectedType) as ItemSO;
+            _workingInstance = ScriptableObject.CreateInstance(selectedType) as WeaponSO;
             _serializedObject = new SerializedObject(_workingInstance);
 
             _fieldsContainer.Clear();
@@ -198,161 +193,48 @@ namespace Game.Editor
                 return;
             }
 
-            string weaponName = _weaponNameField.value?.Trim();
-            if (string.IsNullOrEmpty(weaponName))
+            var request = new WeaponAssetBuilder.Request
             {
-                EditorUtility.DisplayDialog("Error", "Please enter a weapon name.", "OK");
+                weaponName = _weaponNameField.value,
+                model = _baseModelField.value as GameObject,
+                archetype = _archetypeField.value as WeaponArchetypeSO,
+                grip = _gripPointField.value,
+                blade = (SignedAxis)_bladeAxisField.value,
+                edge = (SignedAxis)_edgeAxisField.value,
+            };
+            string error = WeaponAssetBuilder.Validate(request);
+            if (error != null)
+            {
+                EditorUtility.DisplayDialog("Error", error, "OK");
                 return;
             }
 
-            string safeName = SanitizeFileName(weaponName);
-            if (string.IsNullOrEmpty(safeName))
-            {
-                EditorUtility.DisplayDialog("Error", "Weapon name contains no valid filename characters.", "OK");
-                return;
-            }
-
-            GameObject baseModel = _baseModelField.value as GameObject;
-            if (baseModel == null)
-            {
-                EditorUtility.DisplayDialog("Error", "Please select a base model.", "OK");
-                return;
-            }
-
-            var archetype = _archetypeField.value as WeaponArchetypeSO;
-            if (archetype == null)
-            {
-                EditorUtility.DisplayDialog("Error", "Please select a weapon archetype.", "OK");
-                return;
-            }
-
-            var blade = (SignedAxis)_bladeAxisField.value;
-            var edge = (SignedAxis)_edgeAxisField.value;
-            if (!WeaponGripMath.AreValid(blade, edge))
-            {
-                EditorUtility.DisplayDialog("Error", "Blade Axis and Edge Axis must lie on different axes.", "OK");
-                return;
-            }
-            Vector3 grip = _gripPointField.value;
-
-            string familyFolder = GetFamilyFolder(archetype);
-
-            // 1. Initialize folders.
-            string dataPath = $"Assets/_Game/Data/Items/Weapons/{familyFolder}";
-            string prefabsPath = $"Assets/_Game/Prefabs/Items/Weapons/{familyFolder}/{safeName}";
-
-            Directory.CreateDirectory(dataPath);
-            Directory.CreateDirectory(prefabsPath);
-            AssetDatabase.Refresh();
-
-            // 2. Persist the draft SO (it already carries the user's field edits via the bound inspector).
+            // The draft already carries the user's field edits via the bound inspector.
             _serializedObject.ApplyModifiedPropertiesWithoutUndo();
-            _workingInstance.itemName = weaponName;
-            // comboSteps (0) and animatorOverrideController (null) default to "inherit from archetype";
-            // values the user set explicitly in the inspector above are kept as per-weapon overrides.
-            if (_workingInstance is WeaponSO draftWeapon)
-                draftWeapon.archetype = archetype;
-
-            string soPath = AssetDatabase.GenerateUniqueAssetPath($"{dataPath}/Weapon_{safeName}.asset");
-            AssetDatabase.CreateAsset(_workingInstance, soPath);
-            ItemSO weaponSO = _workingInstance;
-            // Hand off ownership: the instance is now a persisted asset, not a disposable draft.
-            _workingInstance = null;
-
-            // 3. Create the equip-visual prefab (Drawn + Sheathed nodes).
-            // No Rigidbody: WeaponHitbox sweeps with physics queries, not trigger callbacks.
-            GameObject visualRoot = new GameObject($"{weaponName}_Visual");
-
-            GameObject drawn = new GameObject("Drawn");
-            drawn.transform.SetParent(visualRoot.transform);
-            SetupModelChild(drawn, baseModel, true, grip, blade, edge);
-
-            GameObject sheathed = new GameObject("Sheathed");
-            sheathed.transform.SetParent(visualRoot.transform);
-            SetupModelChild(sheathed, baseModel, false, grip, blade, edge);
-
-            string visualPrefabPath = $"{prefabsPath}/{safeName}_Visual.prefab";
-            GameObject visualPrefab = PrefabUtility.SaveAsPrefabAsset(visualRoot, visualPrefabPath);
-            DestroyImmediate(visualRoot);
-
-            // 4. Create the world (droppable / pickup) prefab.
-            GameObject worldRoot = new GameObject($"{weaponName}_World");
-            int interactableLayer = LayerMask.NameToLayer("Interactable");
-            if (interactableLayer >= 0)
-                worldRoot.layer = interactableLayer;
-            else
-                GameLog.Warn(TAG, "'Interactable' layer not found — world prefab left on Default layer.");
-
-            var pickup = worldRoot.AddComponent<ItemPickup>();
-            pickup.Configure(weaponSO);
-
-            worldRoot.AddComponent<Rigidbody>();
-
-            // World model keeps the art-pack orientation (no normalization) — only physics/LODs are stripped.
-            GameObject worldModel = Instantiate(baseModel, worldRoot.transform);
-            worldModel.name = "Model";
-            WeaponModelUtility.StripForEquip(worldModel);
-
-            var worldCollider = worldRoot.AddComponent<BoxCollider>();
-            if (WeaponModelUtility.TryGetRendererBounds(worldModel.transform, worldRoot.transform, out Bounds worldBounds))
+            WeaponSO weaponSO = _workingInstance;
+            _workingInstance = null; // the builder's from here on: an asset, or destroyed if it fails
+            try
             {
-                worldCollider.center = worldBounds.center;
-                worldCollider.size = worldBounds.size;
+                WeaponAssetBuilder.Build(weaponSO, request);
             }
-            else
-                GameLog.Warn(TAG, $"'{baseModel.name}' has no renderers — world collider left at default size.");
+            catch (System.Exception e)
+            {
+                GameLog.Error("[WeaponCreator]", $"{request.weaponName}: {e}");
+                EditorUtility.DisplayDialog("Error", $"The weapon was not created: {e.Message}", "OK");
+                RebuildFields();
+                return;
+            }
 
-            string worldPrefabPath = $"{prefabsPath}/{safeName}_World.prefab";
-            GameObject worldPrefab = PrefabUtility.SaveAsPrefabAsset(worldRoot, worldPrefabPath);
-            DestroyImmediate(worldRoot);
-
-            // 5. Wire generated prefabs back onto the SO.
-            weaponSO.worldItemPrefab = worldPrefab;
-            if (weaponSO is EquipableItemSO equipable)
-                equipable.equipVisualPrefab = visualPrefab;
-            EditorUtility.SetDirty(weaponSO);
-            AssetDatabase.SaveAssets();
-
-            // 6. Generate the inventory icon from the world prefab preview.
             ItemIconGenerator.GenerateMissingIcons();
 
             Selection.activeObject = weaponSO;
             EditorGUIUtility.PingObject(weaponSO);
             EditorUtility.DisplayDialog("Success",
-                $"Weapon '{weaponName}' created successfully!\n\nVerify grip and edge direction before use.", "OK");
+                $"Weapon '{weaponSO.itemName}' created successfully!\n\nVerify grip and edge direction before use.", "OK");
 
             // Reset the form with a fresh draft for the next weapon.
             _weaponNameField.SetValueWithoutNotify(string.Empty);
             RebuildFields();
-        }
-
-        // Drawn / Sheathed stay at identity in the saved prefab — the archetype poses are applied at runtime.
-        private void SetupModelChild(GameObject parent, GameObject baseModel, bool isDrawn,
-            Vector3 grip, SignedAxis blade, SignedAxis edge)
-        {
-            GameObject modelInstance = Instantiate(baseModel, parent.transform);
-            modelInstance.name = "Mesh";
-            WeaponModelUtility.StripForEquip(modelInstance);
-            WeaponModelUtility.Normalize(modelInstance.transform, grip, blade, edge);
-
-            if (isDrawn)
-            {
-                // Shape definition for WeaponHitbox sweeps — fitted, then disabled (never a physics participant).
-                var shape = parent.AddComponent<BoxCollider>();
-                shape.isTrigger = true;
-                parent.AddComponent<WeaponHitbox>();
-                WeaponModelUtility.FitBoxToRenderers(shape);
-                shape.enabled = false;
-            }
-        }
-
-        // Archetype_OneHandedAxe -> OneHandedAxe
-        private static string GetFamilyFolder(WeaponArchetypeSO archetype)
-        {
-            string name = archetype.name;
-            if (name.StartsWith(ARCHETYPE_PREFIX) && name.Length > ARCHETYPE_PREFIX.Length)
-                name = name.Substring(ARCHETYPE_PREFIX.Length);
-            return SanitizeFileName(name);
         }
 
         private void DestroyWorkingInstanceIfUnsaved()
@@ -360,13 +242,6 @@ namespace Game.Editor
             if (_workingInstance != null && !EditorUtility.IsPersistent(_workingInstance))
                 DestroyImmediate(_workingInstance);
             _workingInstance = null;
-        }
-
-        private static string SanitizeFileName(string name)
-        {
-            foreach (char c in Path.GetInvalidFileNameChars())
-                name = name.Replace(c, '_');
-            return name.Trim();
         }
     }
 }

@@ -13,10 +13,14 @@ Use it for every new weapon instead of hand-building prefabs. Inputs: name, C# t
 - strips every `Collider`, `Rigidbody`, `LODGroup` and `_LOD1+` child from the model (keeps LOD0),
 - builds `_Visual` (no Rigidbody; root → `Drawn` [**disabled** `BoxCollider` fitted to the renderers + `WeaponHitbox`]
   → `Mesh`; `Sheathed` → `Mesh`), both `Mesh` children normalized, `Drawn`/`Sheathed` left at identity,
-- builds `_World` (un-normalized model, root `BoxCollider` fitted to **all** renderers),
+- builds `_World` (un-normalized model, root `BoxCollider` fitted to **all** renderers, `InteractionHighlight`),
 - writes `Data/Items/Weapons/{Family}/Weapon_{Name}.asset` and `Prefabs/Items/Weapons/{Family}/{Name}/`
   (`{Family}` = archetype name without `Archetype_`), sets `archetype`, leaves `comboSteps = 0` /
   `animatorOverrideController = null` (inherit) unless edited, and generates the icon.
+
+The window only collects the inputs: the building is `Editor/Items/WeaponAssetBuilder` (`Build(draft, Request)`), callable from MCP
+`execute_code`. Its `Request` also takes a file name (`assetName`) and a hit box in the normalized frame (`hitbox`); the caller makes the
+icon (`ItemIconRenderer.Render`). A name already used in the same family is refused; a build that fails removes what it wrote.
 
 **Always verify grip and edge direction afterwards** with the Weapon Pose Tuner (below). The fitted hitbox
 covers the whole mesh — shrink it by hand for head-only hitboxes (e.g. the Axe keeps a head-only box).

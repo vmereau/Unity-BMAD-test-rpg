@@ -65,3 +65,4 @@ A Company employee who runs the official store. He doesn't enjoy the system or q
 |-------|------|
 | Shown name | `NPC_Storekeeper.entityName` "Ambrose Keel"; asset, folder, scene object and voice files keep `Storekeeper` |
 | Topics | `Dialogues/Name/` ("Do you have a name?", one-shot), `Dialogues/Store/` (always), next to the shop. Unvoiced, provisional. Made by `Tools/NPCs/2. Create Camp Cast Assets` |
+| Weapon rule | He sells no bow, arrows or sword to a worker (spec-starter-weapons): `NPCs/Company/Storekeeper_WeaponStock` (`FactStock`) adds a Hunting Bow, 50 arrows and a Flamberge once, when the player joins the Company (done fact `WorldFact_Storekeeper_WeaponStock_Added`). Shields, armour and the torch are always for sale. A save older than this keeps the stock it was saved with, and gets a second set of the three once the player is a Company member (accepted, no build is out) |

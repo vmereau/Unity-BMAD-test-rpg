@@ -65,14 +65,15 @@ Melee = `StanceMath.ComputeMeleeStanceDamage`: weapon `ResolvedStanceDamage` (ar
 own value when set; unarmed `CombatConfigSO.unarmedStanceDamage`) + Strength × `stancePerStrength`, × `finisherStanceMultiplier` on
 `IsMaxCombo()` (unarmed: × the step's `UnarmedAttack.stanceMultiplier` instead — `PLAYER_COMBO.md`). `canKnockDown` = `WeaponSO.ResolvedCanKnockDown` (archetype flag, weapon
 `KnockDownOverride`); unarmed never. Arrows snapshot the bow's resolved values at fire time (no Strength / finisher).
-Archetypes: sword 25 / no KD, axe 35 / KD, two-handed 45 / KD, bow 10 / no KD. Rules and AI side: `Scripts/AI/COMBAT.md` → Stance.
+Archetypes: sword 25 / no KD (the butcher's knife 15), axe and club 35 / KD, two-handed 45 / KD, bow 10 / no KD. Rules and AI side: `Scripts/AI/COMBAT.md` → Stance.
 
 **Melee stamina:** a swing costs `CombatConfigSO.attackStaminaCost` × `WeaponSO.ResolvedAttackStaminaMultiplier`
 (`PlayerCombat.MeleeAttackStaminaCost`; unarmed × 1; two-handed × 2).
 
 **Health damage (spec-stat-scaling-balance, tiers + worked examples in `_bmad-output/balance.md`)** — all through the pure
 `DamageMath` (`DamageMathTests`):
-- Raw player hit = `DamageMath.WeaponRaw(WeaponSO.damageBonus, stat)` where stat = the weapon's `scalingStat` (swords /
+- Raw player melee hit = `DamageMath.WeaponBlow` = (`WeaponSO.damageBonus` + stat) × `CombatConfigSO.weaponFinisherDamageMultiplier`
+  (1.5) on `IsMaxCombo()`, the combo's last blow (spec-starter-weapons; not for fists, kick, bows or NPCs), where stat = the weapon's `scalingStat` (swords /
   axes STR, bows DEX), 1:1. Fists are a weapon: (`CombatConfigSO.unarmedDamage` 10 + STR) × the step's
   `UnarmedAttack.damageMultiplier`. × `sneakAttackDamageMultiplier` on an unaware target. AI raw = `Entity.AttackDamage` + wielded weapon `damageBonus` (no stat).
 - Taken = `DamageMath.Mitigate(raw, armor, CombatConfigSO.minDamageFraction)` = `max(raw − armor, raw × 10 %)`, min 1, applied

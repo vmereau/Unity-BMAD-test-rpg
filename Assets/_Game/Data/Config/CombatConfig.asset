@@ -24,6 +24,7 @@ MonoBehaviour:
   baseHealth: 40
   minDamageFraction: 0.1
   unarmedDamage: 10
+  weaponFinisherDamageMultiplier: 1.5
   attackHitRange: 2
   sneakAttackDamageMultiplier: 2
   unarmedStanceDamage: 15

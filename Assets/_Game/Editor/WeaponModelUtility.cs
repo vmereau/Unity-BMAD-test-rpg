@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using UnityEditor;
 using UnityEngine;
 using Game.Core;
 using Game.Inventory;
@@ -18,6 +19,7 @@ namespace Game.Editor
         /// <summary>
         /// Destroys every Collider, Rigidbody and LODGroup in the hierarchy, every renderer the LODGroups
         /// list only in LOD1+, plus every child whose name ends in _LOD1+ (LOD0 and non-LOD renderers are kept).
+        /// Clears the static flags art-pack props carry: a weapon moves.
         /// </summary>
         public static void StripForEquip(GameObject model)
         {
@@ -62,6 +64,9 @@ namespace Game.Editor
                 if (go != null) // may already be gone with a destroyed ancestor
                     Object.DestroyImmediate(go);
             }
+
+            foreach (var t in model.GetComponentsInChildren<Transform>(true))
+                GameObjectUtility.SetStaticEditorFlags(t.gameObject, 0);
         }
 
         private static void RemoveRenderer(Renderer r)

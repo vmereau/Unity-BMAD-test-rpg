@@ -61,6 +61,7 @@ MonoBehaviour:
   nightState: 2
   prefab: {fileID: 7999054167717068420, guid: 6e36d857e371618449c425aa4f35c816, type: 3}
   memories:
+  - {fileID: 11400000, guid: 1194188a9461bac43968915133bac875, type: 2}
   - {fileID: 11400000, guid: a093d6cbcd74fb64c9a8617274907ea0, type: 2}
   - {fileID: 11400000, guid: dcbaede79fe29334e9aeccd68712493b, type: 2}
   _killedFact: {fileID: 11400000, guid: 2d1b37b2efc7ad741880b1fcd642c670, type: 2}
@@ -73,6 +74,7 @@ MonoBehaviour:
   _witnessProfile: {fileID: 11400000, guid: 4de51699854ecc24baf1093dac0ba8cd, type: 2}
   _playerRelationship: 0
   _relationshipConditions: []
+  _recoveryConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
   _startingEquipment:

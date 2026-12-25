@@ -63,5 +63,5 @@ falls (a later quest).
 | Asset | Path |
 |-------|------|
 | Scene | Instance under the hand-owned `WorkSiteManagers` root; stands all day at `WorkSiteManagers/TimberBoss_Spot` |
-| Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Timber`), `Dialogues/Work/` (repeatable) |
+| Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Timber`), `Dialogues/Work/` (repeatable), `Dialogues/Hatchet/` (one-time, once the notice is delivered: he gives a hatchet, `PlayerReward_TimberBoss_Hatchet` on `DialogueFact_TimberBoss_HatchetGiven`; spec-starter-weapons) |
 | Head | Borrows the GuardRight's talking head (`HeadAppearance_GuardRightTalking`) until `/characters:portrait-face`; `HeadAppearance_TimberBoss` is the old, still one |

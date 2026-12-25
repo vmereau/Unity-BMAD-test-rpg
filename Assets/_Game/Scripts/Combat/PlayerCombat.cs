@@ -20,7 +20,7 @@ namespace Game.Combat
     /// Story 2.6: PlayerStateManager integration; airborne gates; attacking state tracking.
     /// Story 2.6 (refactor): Direct Animator calls removed — all animation driven via PlayerStateManager setters.
     /// Story 2.9: ExecuteHitDetection() added — sphere overlap on attack to apply damage to EntityHealth components.
-    /// Story 3.6 / spec-stat-scaling-balance: ComputeEffectiveDamage() — weapon damage + its scaling stat.
+    /// Story 3.6 / spec-stat-scaling-balance: ComputeEffectiveDamage() — weapon damage + its scaling stat, more on a combo's last blow.
     /// Attach to the Player prefab root alongside StaminaSystem and PlayerStateManager.
     /// </summary>
     [RequireComponent(typeof(StaminaSystem))]
@@ -1565,14 +1565,16 @@ namespace Game.Combat
         // ----------------------------------------------------------------------------
 
         /// <summary>
-        /// Raw melee damage: weapon damage + its scaling stat, 1:1. Fists are a weapon too:
+        /// Raw melee damage: weapon damage + its scaling stat, 1:1, × CombatConfigSO.weaponFinisherDamageMultiplier on the
+        /// combo's last blow. Fists are a weapon too, with their own multiplier per blow:
         /// (CombatConfigSO.unarmedDamage + Strength) × the combo step's multiplier. No allocations.
         /// </summary>
         private float ComputeEffectiveDamage()
         {
             WeaponSO weapon = EquippedWeapon();
             return weapon != null
-                ? DamageMath.WeaponRaw(weapon.damageBonus, ScalingStatValue(weapon.scalingStat))
+                ? DamageMath.WeaponBlow(weapon.damageBonus, ScalingStatValue(weapon.scalingStat), IsMaxCombo(),
+                    _config.weaponFinisherDamageMultiplier)
                 : DamageMath.WeaponRaw(_config.unarmedDamage, ScalingStatValue(StatType.Strength))
                   * Mathf.Max(0f, ResolveUnarmedAttack(_currentAttackIndex).damageMultiplier)
                   * FistfightingRules.DamageMultiplier(_config, CurrentFistTier);

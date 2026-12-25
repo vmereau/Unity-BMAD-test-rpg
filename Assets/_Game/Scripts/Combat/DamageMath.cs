@@ -16,6 +16,13 @@ namespace Game.Combat
             Mathf.Max(0f, weaponDamage + Mathf.Max(0, scalingStatValue));
 
         /// <summary>
+        /// Raw damage of one melee weapon blow: <see cref="WeaponRaw"/>, multiplied on the last blow of the combo
+        /// (spec-starter-weapons). A multiplier under 1 is ignored: the last blow is never the weaker one.
+        /// </summary>
+        public static float WeaponBlow(float weaponDamage, int scalingStatValue, bool isFinisher, float finisherMultiplier) =>
+            WeaponRaw(weaponDamage, scalingStatValue) * (isFinisher ? Mathf.Max(1f, finisherMultiplier) : 1f);
+
+        /// <summary>
         /// The defence a blow is mitigated by (spec-damage-type-defense): the value for its <paramref name="type"/>, or the
         /// lowest of the three for a blow of unknown type (null).
         /// </summary>

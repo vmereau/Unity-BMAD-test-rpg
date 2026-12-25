@@ -25,6 +25,11 @@ namespace Game.Tests.EditMode
         [Test] public void WeaponRaw_Unarmed_FistsPlusStrengthTimesStep() => Assert.AreEqual(30f, DamageMath.WeaponRaw(10f, 10) * 1.5f, 0.001f);
         [Test] public void WeaponRaw_NegativeStat_IgnoredNeverNegative() => Assert.AreEqual(0f, DamageMath.WeaponRaw(-4f, -3), 0.001f);
 
+        [Test] public void WeaponBlow_BeforeTheLast_IsTheRawHit() => Assert.AreEqual(18f, DamageMath.WeaponBlow(8f, 10, false, 1.5f), 0.001f);
+        [Test] public void WeaponBlow_Last_IsMultiplied() => Assert.AreEqual(27f, DamageMath.WeaponBlow(8f, 10, true, 1.5f), 0.001f);
+        [Test] public void WeaponBlow_MultiplierUnderOne_NeverWeakens() => Assert.AreEqual(18f, DamageMath.WeaponBlow(8f, 10, true, 0.2f), 0.001f);
+        [Test] public void WeaponBlow_NegativeWeapon_NeverNegative() => Assert.AreEqual(0f, DamageMath.WeaponBlow(-20f, 10, true, 1.5f), 0.001f);
+
         [Test]
         public void Entity_NegativeXpOnKill_DerivedFromLevel()
         {

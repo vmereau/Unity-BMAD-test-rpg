@@ -461,7 +461,8 @@ namespace Game.Editor.World
             return corner;
         }
 
-        // East pocket: split firewood stacked under a loose plank lid, the chopping block with its axe in front.
+        // East pocket: split firewood stacked under a loose plank lid, the chopping block in front (the club the player finds is
+        // hand-owned: Camp/StarterWeapons).
         private static Transform DressWoodCorner(Transform corner)
         {
             Transform stack = Prop("SM_firewoodSetA_a1", corner, Vector3.zero, 0f, 0.62f, "Firewood", solid: true);
@@ -475,9 +476,7 @@ namespace Game.Editor.World
                 Centre(lid, corner, new Vector3(x, top, -0.1f));
             }
             Transform block = Prop("SM_Outskirts_CuttedWoodTrunk", corner, Vector3.zero, 0f, 0.55f, "ChoppingBlock", solid: true);
-            Bounds bb = Centre(block, corner, new Vector3(-0.7f, 0f, 1.05f));
-            Transform axe = Prop("SM_Axe_01", corner, new Vector3(-0.68f, corner.InverseTransformPoint(bb.max).y - 0.05f, 1.1f), 0f, 1.2f, "Axe");
-            axe.localRotation = Quaternion.Euler(-150f, 30f, 0f);
+            Centre(block, corner, new Vector3(-0.7f, 0f, 1.05f));
             return corner;
         }
 
