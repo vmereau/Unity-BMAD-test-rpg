@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_Greeting
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Thresh it, sack it, carry it, and let Pell count it. Third reeve I've done that for. They change, the sacks don't.
+  text: I thresh it, I sack it, I carry it, and Pell counts it. He's the third reeve I've done that for.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: b5883a80d4377554cbc60276787fbf8e

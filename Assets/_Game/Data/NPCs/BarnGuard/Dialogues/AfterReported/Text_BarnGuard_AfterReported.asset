@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnGuard_AfterReported
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: So you went to him. Fine. They'll walk me up the hill, and a sergeant will shout, and in a month I'll be on another gate. But the men I sold to don't get walked up any hill, worker. They don't forget a name either. Yours, for instance.
+  text: So you went to him. Fine. A sergeant will shout at me, and in a month I'll be on another gate. But nobody's going to punish the men I sold to, and you've cost them money. They remember names, worker, and they'll remember yours.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 50a12d4255662694c9b51a52f324f237

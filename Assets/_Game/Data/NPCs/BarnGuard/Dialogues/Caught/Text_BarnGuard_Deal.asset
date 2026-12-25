@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnGuard_Deal
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Sensible. You'd be surprised how rare that is. If you ever want proper work, go and see Brann at the gang house. Tell him Venn sent you.
+  text: Good. I knew we could be fair with each other. If you ever want proper work, go and see Brann at the gang house. Tell him Venn sent you.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: ed6603300dc501845907a60de276b758

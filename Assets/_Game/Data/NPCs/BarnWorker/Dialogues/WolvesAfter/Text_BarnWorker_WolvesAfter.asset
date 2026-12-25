@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_WolvesAfter
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'So I hear. Two wolves, one calf and one man. Think about it: which of those do you suppose isn''t in the reeve''s book? Third reeve I''ve loaded that barn for, and there''s not one of them ever wrote down a name. Hands, they write. So many pairs of hands.'
+  text: 'So I hear. That''s two wolves, one calf and one man. Think about it: which of those isn''t in the reeve''s book? Pell''s the third reeve I''ve worked for, and none of them ever wrote down a dead worker''s name.'
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

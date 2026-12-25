@@ -314,7 +314,7 @@ npcs:
         invalidate: [DialogueFact_FarmReeve_Shortfall_BlamedPim]
         dialogue_topic: WolvesAfter   # "The wolves are gone, Pim."
         dialogue:
-          - NPC: "I know. I slept right through. Joss would have been glad of it. He went up after that calf, he said the reeve would see him right. He never came back, and there's a new man in his place already. He snores. Joss didn't."
+          - NPC: "I know. I slept right through it. Joss would have been glad. He went up there after the calf, because he thought the reeve would thank him for it. He never came back, and there's a new man in his place already. He snores. Joss didn't."
 
   - npc: BarnWorker (Gerrit, npc-019)
     exists: true
@@ -326,7 +326,7 @@ npcs:
         invalidate: []
         dialogue_topic: WolvesAfter   # "The wolves are dead."
         dialogue:
-          - NPC: "So I hear. Two wolves, one calf and one man. Think about it: which of those do you suppose isn't in the reeve's book? Third reeve I've loaded that barn for, and there's not one of them ever wrote down a name. Hands, they write. So many pairs of hands."
+          - NPC: "So I hear. That's two wolves, one calf and one man. Think about it: which of those isn't in the reeve's book? Pell's the third reeve I've worked for, and none of them ever wrote down a dead worker's name."
 ```
 
 **Joss** is only a name in Pim's line: no NPC, no glossary entry. Pell never says it.

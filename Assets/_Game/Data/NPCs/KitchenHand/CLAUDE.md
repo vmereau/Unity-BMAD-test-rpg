@@ -41,7 +41,7 @@
 | **Taboo Topics** | Aldric's business, contacts and past — what Aldric keeps under the pots |
 
 **Sample line:**
-> "Same gruel every day and the body forgets how to be strong. Eat something new and it remembers — you'll feel it the first time, I promise."
+> "Eat as many different dishes as you can. A varied diet makes you stronger. You'll feel it the first time, I promise."
 
 ---
 

@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnGuard_AfterRefused
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Still here? I'd have thought you'd be halfway to Pell by now. Go on, then. I'll still be standing at this gate tomorrow, and the day after, and you'll still be a worker. Think about which of us the fort keeps.
+  text: Still here? I thought you'd be halfway to Pell by now. Go on, then, tell him. I'm a Company guard and you're a worker. Which of us do you think the fort will believe?
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 66a13488cef86134cabfa386f27a77ef

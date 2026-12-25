@@ -369,7 +369,7 @@ npcs:
         dialogue_topic: NightTalk   # "About last night, at the barn."
         # Start node sets DialogueFact_BarnGuard_BarnTalk (counts for "Ask around the farm").
         dialogue:
-          - NPC: "Not so loud, friend. A man walks his rounds at night, people get ideas, and ideas get repeated by men who can't count past their fingers. I'd rather that didn't happen to either of us."
+          - NPC: "Not so loud, friend. I was walking my rounds, that's all, but if people hear about it they'll get ideas. That would be bad for me, and it would be bad for you."
           - NPC: "If you've something to ask me, ask it where nobody's listening. Come to the barn door tonight, after midnight, on your own, and we'll talk it over properly. Like friends."
 
       - asset: Mem_BarnGuard_BarnTalk      # also invalidated by VennSeenAtNight and HourWindowFact_Night_00_03
@@ -390,10 +390,10 @@ npcs:
           - Player: "Pell gets your name."  → Text_BarnGuard_Refused  [sets: DialogueFact_BarnGuard_Refused]
           - Player: "What's it worth to you?"  → Choice_BarnGuard_Deal
           - NPC (Refused): "Go on, then, friend, tell him. A new face nobody knows against a Company guard with a key he's allowed to carry? Nobody's going to believe you. And the men who buy that grain remember faces, so think about who'll be walking behind you after dark."
-          - Choice_BarnGuard_Deal NPC: "Forty now, and nothing said by me either. But Pell wants a name, and he'll keep counting till he gets one. So give him one. Pim, from the field gang. Slow lad, sleeps near the barn wall. I'll make sure a sack turns up under his blanket."
+          - Choice_BarnGuard_Deal NPC: "I'll give you forty coins now, and we both keep quiet. But Pell wants a name, and he'll keep counting until he gets one. So give him Pim, from the field gang. He's a slow lad, and he sleeps near the barn wall. I'll make sure a sack turns up under his blanket."
           - Player: "Deal."  → Text_BarnGuard_Deal  [sets: DialogueFact_BarnGuard_DealStruck]  (+40 gold, PlayerRewardSO on the fact)
           - Player: "No. Pell gets your name."  → Text_BarnGuard_Refused  [sets: DialogueFact_BarnGuard_Refused]
-          - NPC (Deal): "Sensible. You'd be surprised how rare that is. If you ever want proper work, go and see Brann at the gang house. Tell him Venn sent you."
+          - NPC (Deal): "Good. I knew we could be fair with each other. If you ever want proper work, go and see Brann at the gang house. Tell him Venn sent you."
 
       # Follow-ups so Venn never opens an empty topic list after the confrontation.
       - asset: Mem_BarnGuard_AfterRefused
@@ -401,21 +401,21 @@ npcs:
         invalidate: [DialogueFact_FarmReeve_Shortfall_ReportedGuard]
         dialogue_topic: AfterRefused   # "About the barn."
         dialogue:
-          - NPC: "Still here? I'd have thought you'd be halfway to Pell by now. Go on, then. I'll still be standing at this gate tomorrow, and the day after, and you'll still be a worker. Think about which of us the fort keeps."
+          - NPC: "Still here? I thought you'd be halfway to Pell by now. Go on, then, tell him. I'm a Company guard and you're a worker. Which of us do you think the fort will believe?"
 
       - asset: Mem_BarnGuard_AfterDeal
         unlock:     [DialogueFact_BarnGuard_DealStruck]
         invalidate: [DialogueFact_FarmReeve_Shortfall_ReportedGuard]
         dialogue_topic: AfterDeal   # "About our arrangement."
         dialogue:
-          - NPC: "Our arrangement? Never heard of it, friend, and neither have you. That's what makes it work. Seen Brann yet? Do. He likes people who can count without saying the numbers out loud."
+          - NPC: "Our arrangement? Never heard of it, friend, and neither have you. Keep it that way and we'll both be fine. Have you been to see Brann yet? You should. He pays people who can keep quiet."
 
       - asset: Mem_BarnGuard_AfterReported
         unlock:     [DialogueFact_FarmReeve_Shortfall_ReportedGuard]
         invalidate: []   # Venn is removed 12 h after the report (P4)
         dialogue_topic: AfterReported   # "Pell knows."
         dialogue:
-          - NPC: "So you went to him. Fine. They'll walk me up the hill, and a sergeant will shout, and in a month I'll be on another gate. But the men I sold to don't get walked up any hill, worker. They don't forget a name either. Yours, for instance."
+          - NPC: "So you went to him. Fine. A sergeant will shout at me, and in a month I'll be on another gate. But nobody's going to punish the men I sold to, and you've cost them money. They remember names, worker, and they'll remember yours."
           # Same line for the double-cross (deal taken, then reported). It foreshadows the revenge follow-up below.
 
   - npc: FieldHand (Pim, npc-018)
@@ -468,7 +468,7 @@ npcs:
         invalidate: []
         dialogue_topic: Greeting
         dialogue:
-          - NPC: "Thresh it, sack it, carry it, and let Pell count it. Third reeve I've done that for. They change, the sacks don't."
+          - NPC: "I thresh it, I sack it, I carry it, and Pell counts it. He's the third reeve I've done that for."
 
       - asset: Mem_BarnWorker_BarnTalk
         unlock:     [QuestFact_TitheBarnShortfall_Started]
@@ -476,11 +476,11 @@ npcs:
         dialogue_topic: BarnTalk   # "Pell has me looking for his grain thief."
         # Start node sets DialogueFact_BarnWorker_BarnTalk.
         dialogue:
-          - NPC: "Has he now. Well, it's not one of us, I'll tell you that for free. Think about it. The first morning a sack's gone, who does Pell look at? The gang. Us. A worker who took from that barn would be the first man suspected and the first man hanged. You'd have to be a fool, and the fools here don't last long enough to steal."
+          - NPC: "Has he now. Well, it's not one of us, I'll tell you that for free. Think about it. The first morning a sack's gone, who does Pell look at? The gang. Us. A worker who took from that barn would be the first man suspected, and they'd hang him for it. You'd have to be a fool to try."
           - Player: "Then who?"  → Text_BarnWorker_BarnTalk_Who
           - Player: "Maybe one of you is a careful fool."  → Text_BarnWorker_BarnTalk_Fool
-          - NPC (Who): "Someone who knows this place well, mind. Knows when Pell counts and when he sleeps, knows where the lamps aren't, and walks past that lock like it's nothing to him. Someone who's here a lot, and that nobody bothers counting. That's as far as I go. Names get men killed in this camp, and it's never the man named."
-          - NPC (Fool): "Careful fools are still fools. Three sacks a week, every week, for months, and never a forced lock? That's not a hungry man. A hungry man takes too much once and gets caught. This one takes just enough, like he's being paid for it."
+          - NPC (Who): "Someone who knows this place well, mind. He knows when Pell counts and when he sleeps, and he has no trouble with the lock. And he's here so often that nobody wonders what he's doing. That's all I'll say. If I give you a name, I'm the one who ends up dead, not him."
+          - NPC (Fool): "No. Think about it. It's been three sacks a week for months, and the lock was never forced. A hungry man takes too much, once, and gets caught. This one takes a little every week, so I think somebody's paying him for it."
           # Both branches end; the start node already set the fact.
 
   - npc: StashOwner (Brann, npc-003)

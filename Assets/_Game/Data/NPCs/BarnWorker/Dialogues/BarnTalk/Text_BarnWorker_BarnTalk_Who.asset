@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_BarnTalk_Who
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Someone who knows this place well, mind. Knows when Pell counts and when he sleeps, knows where the lamps aren't, and walks past that lock like it's nothing to him. Someone who's here a lot, and that nobody bothers counting.
+  text: Someone who knows this place well, mind. He knows when Pell counts and when he sleeps, and he has no trouble with the lock. And he's here so often that nobody wonders what he's doing.
   nextNode: {fileID: 11400000, guid: aacb7b6b494ba8c4d966986147ce0647, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 1242068e71a20b04dbbf4d022d76e109

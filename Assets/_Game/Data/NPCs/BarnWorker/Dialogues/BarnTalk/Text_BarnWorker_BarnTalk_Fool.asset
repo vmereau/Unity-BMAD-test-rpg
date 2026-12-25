@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_BarnTalk_Fool
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Careful fools are still fools. Three sacks a week, every week, for months, and never a forced lock? That's not a hungry man. A hungry man takes too much once and gets caught. This one takes just enough, like he's being paid for it.
+  text: No. Think about it. It's been three sacks a week for months, and the lock was never forced. A hungry man takes too much, once, and gets caught. This one takes a little every week, so I think somebody's paying him for it.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 1bc7ff3c6719893439929dee15ce7b4e

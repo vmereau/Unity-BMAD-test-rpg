@@ -127,9 +127,8 @@ npcs:
         invalidate: [QuestFact_CooksExperiment_Completed]
         dialogue_topic: FoundADish         # label "I found a dish"
         dialogue:
-          - NPC: "You found one yourself? Told you. Mix, taste, remember."
-          - NPC: "And eat it with care the first time. Something new does the body good."
-          - NPC: "I sell a few written recipes too, if you'd rather read than burn."
+          - NPC: "You found one yourself? I told you that you could! Eat it slowly. The first time you eat a new dish, it does you the most good."
+          - NPC: "I sell a few written recipes too, if you're tired of burning things."
           - Player: "I'll keep trying things."  → END  [sets: DialogueFact_KitchenHand_Experiment_Done]
 ```
 

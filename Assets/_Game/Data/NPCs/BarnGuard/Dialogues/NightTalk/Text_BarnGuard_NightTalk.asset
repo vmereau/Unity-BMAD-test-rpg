@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnGuard_NightTalk
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Not so loud, friend. A man walks his rounds at night, people get ideas, and ideas get repeated by men who can't count past their fingers. I'd rather that didn't happen to either of us.
+  text: Not so loud, friend. I was walking my rounds, that's all, but if people hear about it they'll get ideas. That would be bad for me, and it would be bad for you.
   nextNode: {fileID: 11400000, guid: da1a377f9ed24ad43a54c126f94e5323, type: 2}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 9dbf437149fe0ed44a7d1c7710ca3791

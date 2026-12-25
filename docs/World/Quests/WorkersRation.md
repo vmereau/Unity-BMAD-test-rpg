@@ -140,7 +140,7 @@ npcs:
         dialogue_topic: AboutTheSoup       # label "About the soup"
         dialogue:
           - NPC: "Well? Feel that? That's the first bowl doing its work."
-          - NPC: "Same gruel every day and the body forgets how to be strong. Eat something new and it remembers."
+          - NPC: "Eat as many different dishes as you can. A varied diet makes you stronger."
           - NPC: "The first time does the most good. After that it's just a meal."
           - Player: "Good to know."  → END  [sets: DialogueFact_KitchenHand_Ration_Done]
 ```

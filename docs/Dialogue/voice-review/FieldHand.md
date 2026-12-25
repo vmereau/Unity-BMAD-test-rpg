@@ -11,6 +11,7 @@ folder: FieldHand
 - **Was:** I know. I slept right through. Joss would have been glad of it. He went up after that calf, he said the reeve would see him right. He never came back, and there's a new man in his place already. He snores. Joss didn't.
 - **Now:** I know. I slept right through it. Joss would have been glad. He went up there after the calf, because he thought the reeve would thank him for it. He never came back, and there's a new man in his place already. He snores. Joss didn't.
 - **Why:** "He said the reeve would see him right" is an idiom, and it hides why Joss died.
+- **Status:** applied
 
 ## Kept on purpose
 

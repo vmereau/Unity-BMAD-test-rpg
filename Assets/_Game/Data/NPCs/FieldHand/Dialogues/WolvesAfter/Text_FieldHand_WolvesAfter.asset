@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FieldHand_WolvesAfter
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I know. I slept right through. Joss would have been glad of it. He went up after that calf, he said the reeve would see him right. He never came back, and there's a new man in his place already. He snores. Joss didn't.
+  text: I know. I slept right through it. Joss would have been glad. He went up there after the calf, because he thought the reeve would thank him for it. He never came back, and there's a new man in his place already. He snores. Joss didn't.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

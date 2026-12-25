@@ -41,7 +41,7 @@
 | **Taboo Topics** | Names. He describes the guard without ever naming him |
 
 **Sample line:**
-> "Thresh it, sack it, carry it, and let Pell count it. Third reeve I've done that for. They change, the sacks don't."
+> "I thresh it, I sack it, I carry it, and Pell counts it. He's the third reeve I've done that for."
 
 ---
 

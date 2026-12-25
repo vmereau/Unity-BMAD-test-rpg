@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnGuard_AfterDeal
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Our arrangement? Never heard of it, friend, and neither have you. That's what makes it work. Seen Brann yet? Do. He likes people who can count without saying the numbers out loud.
+  text: Our arrangement? Never heard of it, friend, and neither have you. Keep it that way and we'll both be fine. Have you been to see Brann yet? You should. He pays people who can keep quiet.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: aae860e4c92d810429008d22fb2559ac

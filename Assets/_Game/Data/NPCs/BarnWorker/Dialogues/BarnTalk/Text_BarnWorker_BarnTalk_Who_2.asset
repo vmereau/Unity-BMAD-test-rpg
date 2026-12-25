@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_BarnTalk_Who_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: That's as far as I go. Names get men killed in this camp, and it's never the man named.
+  text: That's all I'll say. If I give you a name, I'm the one who ends up dead, not him.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: aacb7b6b494ba8c4d966986147ce0647

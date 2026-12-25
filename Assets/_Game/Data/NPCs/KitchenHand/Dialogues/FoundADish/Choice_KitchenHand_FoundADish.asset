@@ -12,17 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_KitchenHand_FoundADish
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: I sell a few written recipes too, if you'd rather read than burn.
+  text: I sell a few written recipes too, if you're tired of burning things.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: 239afd5fe8f77744383a84cae4e8d8f1
   choices:
   - text: I'll keep trying things.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
+    closesDialogue: 0
     dialogueFact: {fileID: 11400000, guid: 276330743ff9e89439b1fe31b4e9df64, type: 2}
+    extraFacts: []
     goldCost: 0
     requiredItem: {fileID: 0}
     giveToNpc: 0
     requiredCategory: 0
     hideWhenMissing: 0
+    hideGoodsLabel: 0
     signal: {fileID: 0}
+    factionActs: []
