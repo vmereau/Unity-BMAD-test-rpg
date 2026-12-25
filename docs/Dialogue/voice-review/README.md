@@ -14,3 +14,4 @@ are written into the game.
 | 6 | QuarryOverseer, TimberBoss, GateGuard, NightGuard, DockGuard | applied 2026-12-25 |
 | 7 | GangDoorman, CompanyGuard, UnderkeepDay, UnderkeepNight, and the shared lines (`Barks/`, `Shared/`) | applied 2026-12-25 (Ketch only; the rest needs no change) |
 | Journal | the 32 quests' texts (`QuestJournal.md`) | applied 2026-12-25 |
+| Readables | documents, their items and the book of names (`Readables.md`) | proposed 2026-12-25 |
