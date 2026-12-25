@@ -74,6 +74,7 @@ The `bmad-cis-*` skills were added by hand and are not managed by the installer.
 | `gds-quick-dev` | Spec and implement a feature (current default flow) |
 | `gds-code-review` | Adversarial review after a feature is complete |
 | `NPC:create`, `NPC:dialogue`, `NPC:teach-dialogue` | NPC data (incl. voice, talking head, skin tone) + dialogue authoring |
+| `NPC:review-voice <NPC>` | Check an NPC's lines against their sheet (speech level, main trait): rewrites proposed in `docs/Dialogue/voice-review/<NPC>.md`, only the approved numbers written. Reader: `Tools/Dialogue/npc_lines.py` |
 | `NPC:shop-dialogue` | Create / edit an NPC shop: topic, stock (scene `InventorySystem` via `Editor/NPCs/NpcShopEditor`), visibility conditions |
 | `NPC:voice <NPC>` | Give an NPC a voice: design → an existing voice that fits, or candidates on ElevenLabs (free to listen to) → voice asset → its lines recorded with the user's credits (asks first) → link. Editor side: `VoiceCasting` |
 | `quests:design` → `quests:implement` → `quests:audit` | Quest spec, Unity assets, then validation (all use the MCP `quest_report` tool) |

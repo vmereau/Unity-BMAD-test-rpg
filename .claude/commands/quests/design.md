@@ -107,7 +107,7 @@ Ask:
 > 1. **Name** — does this NPC already exist in `Assets/_Game/Data/NPCs/`?
 > 2. **Memory window** — under what world-state conditions should this dialogue be available? (unlock facts: all
 >    must be true / invalidation facts: any one closes it for good)
-> 3. **Dialogue** — write the exchange as a script (NPC: / Player: lines). Note any player choice that should set a
+> 3. **Dialogue** — write the exchange as a script (NPC: / Player: lines), in the NPC's speech level (`Data/NPCs/DIALOGUE.md` → Voice). Note any player choice that should set a
 >    DialogueFact, and any choice that should only appear in some situations (memory-gated)."
 
 For an existing NPC, run `quest_report` on its memories you plan to touch, and read its `CLAUDE.md` identity.

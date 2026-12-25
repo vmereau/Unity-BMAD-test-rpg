@@ -6,6 +6,9 @@ Before doing anything else, read both reference documents in parallel:
 - `Assets/_Game/Data/NPCs/DIALOGUE.md`
 - `Assets/_Game/Data/NPCs/MEMORIES.md`
 
+Once the NPC is known (Step 2), read `<NPCName>/CLAUDE.md` too: every line follows its **Speech level** and **Main trait** (`DIALOGUE.md` →
+Voice). If those rows are missing, propose them and write them in the sheet first.
+
 These are mandatory. Do not skip them.
 
 ---
@@ -141,5 +144,7 @@ After each asset creation, check Unity console for errors (`read_console`).
 
 After all assets are created/modified:
 - Confirm no Unity compilation or import errors in the console
+- Read the topic through as the player meets it (`python Tools/Dialogue/npc_lines.py <NPCName>`): each line clear on one reading, in the
+  NPC's level, no closing punchline by habit
 - List every asset created or modified with its path
 - Note any fields the user may want to review in the Inspector (e.g. unlock conditions on a memory, the one-shot `dialogueFact` + matching memory `invalidationConditions`)

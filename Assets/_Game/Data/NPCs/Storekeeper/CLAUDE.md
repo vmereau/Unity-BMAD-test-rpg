@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Educated |
+| **Main trait** | Irony, deadpan |
 | **Tone** | Dry, bored and transactional |
 | **Vocabulary** | Clerk's words: debt, price, ledger, entry |
 | **Quirks** | Quotes the price before anything else; reads out your debt the way other men talk about the weather |

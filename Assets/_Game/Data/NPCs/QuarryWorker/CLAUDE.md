@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Dry humour |
 | **Tone** | Campfire storyteller: plain, unhurried, warm under the tiredness |
 | **Vocabulary** | Working-class quarry words: benches, tally, cart, sledge, blocks, "the lads", "mind you" |
 | **Quirks** | Long sentences joined with "and" / "so"; tells things as his own story; dry understatement; calls the player "friend" once he warms up |

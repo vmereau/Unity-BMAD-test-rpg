@@ -79,11 +79,15 @@ Ask together:
 
 > "How do they speak?
 >
-> 1. **Tone** (e.g. "Gruff but fair", "Cheerful and gossipy", "Cold, formal")
-> 2. **Vocabulary** (e.g. "Simple working-class words", "Archaic and verbose", "Military jargon")
-> 3. **Quirks** (e.g. "Ends sentences with 'Aye'", "Never says 'please'")
-> 4. **Taboo topics** (things they refuse to discuss)
-> 5. **Sample line** — write one sentence in their voice"
+> 1. **Speech level**: Plain (workers, ordinary guards), Trade (plain, plus the words of their work) or Educated (longer sentences, exact words)
+> 2. **Main trait**, one only (e.g. "Dry humour", "Dark humour", "Irony", "Worries out loud"): it will show in about one line in four
+> 3. **Tone** (e.g. "Gruff but fair", "Cheerful and gossipy", "Cold, formal")
+> 4. **Vocabulary** (e.g. "Quarry words", "A clerk's words", "Military jargon")
+> 5. **Quirks** (e.g. "Ends sentences with 'Aye'", "Never says 'please'")
+> 6. **Taboo topics** (things they refuse to discuss)
+> 7. **Sample line** — write one sentence in their voice"
+
+Propose the speech level from the profession and faction (`DIALOGUE.md` → Voice) rather than asking for it bare.
 
 ### Round D — Background
 Ask as a single open question:
@@ -169,6 +173,7 @@ Create `docs/World/NPCs/npc-<ID>-<npcname-lowercase-hyphenated>.md` using the fo
 
 ## Personality
 
+**Speech level / main trait:** (from Round C)
 **Tone:** (from Round C)
 **Vocabulary:** (from Round C)
 **Quirks:** (from Round C)

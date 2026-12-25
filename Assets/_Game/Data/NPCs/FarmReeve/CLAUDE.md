@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Educated |
+| **Main trait** | Fussiness: counts, corrects, writes it down |
 | **Tone** | Prim, fussy and suspicious |
 | **Vocabulary** | Tallies, sacks, tithe, strips; every number exact |
 | **Quirks** | Corrects small things; counts out loud; treats every newcomer as a suspect in the barn shortfall |

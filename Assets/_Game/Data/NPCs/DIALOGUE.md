@@ -46,22 +46,38 @@ returns every line and answer, with gold, XP and quest items before and after. C
 
 ## Voice
 
-NPCs talk like people, not like a trailer. The default "gritty" register (clipped fragments, ellipses, "(beat)"
-pauses, one-line punches like "It's nobody's.") made every NPC sound the same; avoid it.
+NPCs talk like people, not like a trailer. Two faults to avoid: clipped "gritty" fragments, and lines so polished that a
+quarryman, a hunter and a reeve all end on the same neat saying.
 
-- **A node is natural speech.** Use the full 300 characters when the character would keep talking: complete
-  sentences, joined the way people join them ("and", "so", "mind you"). Split only at the limit, at a sentence boundary.
-- **Voice comes from the identity sheet**, not from short sentences: what the NPC cares about, their work vocabulary,
-  their rhythm (a rambler, a grumbler, a careful speaker), how they address the player. Read `<NPC>/CLAUDE.md` →
+**Say it plainly.** The player reads a line once. It names who, what and where, and answers what the player just said. No riddles, no
+hints to decode, no saying in place of an answer. A secret is kept by refusing to talk, not by talking in circles.
+
+**Speech level** (sheet → Speech Style). Education and post decide it:
+
+| Level | Who | How they talk |
+|---|---|---|
+| **Plain** | Workers, porters, ordinary guards, gang men | Everyday words, short to middling sentences joined with "and" / "so". They say what they mean |
+| **Trade** | Smith, carpenter, hunter, cook, overseers | Plain, plus the words of their work, which make sense from the line itself |
+| **Educated** | Storekeeper, doctor, clerk, reeve, the Warden | Longer, complete sentences and exact words. Clearer than the others, never more obscure; no archaic speech |
+
+**One main trait** (sheet), in measure: dry or dark humour, irony, fussiness, worry… It shows in about one line in four, and never in a line that
+gives a direction, a price, a warning or a quest step. A second trait goes under Quirks and shows less.
+
+- **No closing punchline by habit.** Cut a last sentence that only sounds good: "a sack doesn't lie", "you learn to be quiet or you learn
+  to be hungry". A turn of phrase belongs to one NPC (`python Tools/Dialogue/npc_lines.py --all` lists the shared ones).
+- **A node is natural speech.** Complete sentences; use the 300 characters when the character has more to say. Split only at the limit, at a
+  sentence boundary.
+- **Voice comes from the sheet:** what the NPC cares about, their work, how they address the player. Read `<NPC>/CLAUDE.md` →
   Speech Style first, and write it there if it is missing.
 - **No ellipses or stage directions** ("...", "(pause)", "(beat)") unless the character truly hesitates in that line.
   At most one per topic.
-- **Let lines breathe:** a complaint, a joke or a digression is what makes a speaker real (Gothic's NPCs ramble and
-  grumble). Exposition reads better as the NPC's own story than as a list of facts.
+- **Room to breathe:** a complaint or a story of their own makes a speaker real, once a talk, after the player has their answer.
 - Clipped speech is a **trait**, not a default: keep it for the few NPCs whose identity says so (e.g. Overseer Dace).
 
-Example (Bren, quarryman, "campfire storyteller"): "Night watch on the quarry is one guard and a brazier, and the
-guard's usually asleep before the brazier is, so it wouldn't have been hard for him."
+Example (Pim, field hand, Plain): "He said he'd be really grateful if I did something about them. So I went up there with my scythe. One of
+them stood up, and I dropped it and ran."
+
+**Checking an NPC's lines:** `/NPC:review-voice <NPC>`.
 
 **Shared barks** (`Barks/`) must be true for everyone who can say them, every time they play:
 

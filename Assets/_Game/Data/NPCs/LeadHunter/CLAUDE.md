@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Trade |
+| **Main trait** | Dry humour, at the expense of the camp's bosses |
 | **Tone** | Measured, dry, quietly amused |
 | **Vocabulary** | Outdoorsman's words: snares, sign, game, wind |
 | **Quirks** | Speaks to the player as an equal, the first in the camp to do so; teases the camp's hierarchy; reads people the way he reads tracks |

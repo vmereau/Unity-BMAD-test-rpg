@@ -32,6 +32,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | <!-- Plain, Trade or Educated: DIALOGUE.md → Voice --> |
+| **Main trait** | <!-- One only, shown in about one line in four, e.g. "Dry humour", "Worries out loud" --> |
 | **Tone** | <!-- Overall register, e.g. "Gruff but fair", "Cheerful and gossipy", "Cold, formal" --> |
 | **Vocabulary** | <!-- Word choice, e.g. "Working-class, simple words", "Archaic and verbose", "Military jargon" --> |
 | **Quirks** | <!-- Speech habits, e.g. "Ends sentences with 'Aye'", "Rarely asks questions", "Never says 'please'" --> |

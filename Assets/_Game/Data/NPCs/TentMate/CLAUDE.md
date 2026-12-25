@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Practical: turns everything into what to do next |
 | **Tone** | Low, plain, unsentimental; kind through what he does |
 | **Vocabulary** | Working-class, simple words; names places by what happens there |
 | **Quirks** | Gives directions by who to avoid; turns everything into a practical how-to; changes the subject when the past comes up |

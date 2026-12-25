@@ -131,7 +131,7 @@ namespace Game.Editor.NPCs
             return node;
         }
 
-        private static void Check(string text, string where)
+        internal static void Check(string text, string where)
         {
             if (string.IsNullOrWhiteSpace(text)) throw new ArgumentException($"{where}: no text");
             if (text.Length > MAX_LINE) throw new ArgumentException($"{where}: {text.Length} characters, {MAX_LINE} at most");
