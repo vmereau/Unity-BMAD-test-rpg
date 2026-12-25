@@ -26,15 +26,17 @@ Work through the steps in order and **stop at every HALT**. The work is one quic
 phases; this command supplies what goes in it. When `$ARGUMENTS` names a phase, check that the earlier phases are
 done (spec `status`, the concepts doc's verdict log) and resume there.
 
-**Never** call `generate_image` / OpenRouter. Meshy (`meshy_image_to_image`, `meshy_image_to_3d`) only after the
-plan and the cost are given and the user says yes. Never edit kit materials, `hand-edits.json`, or anything inside a
+**Never** call `generate_image` / OpenRouter. Concept art comes from **Tripo Studio** through Claude in Chrome
+(`.claude/rules/tripo-studio.md`), 3D models from the Tripo MCP: both only after the plan and the cost are given and the
+user says yes. Never edit kit materials, `hand-edits.json`, or anything inside a
 tool-owned root by hand.
 
 ## Step 0 — Load the rules
 
 Read in full (they are the source of truth; never restate them from memory):
 - `Assets/_Game/Art/ART_DIRECTION.md`, `Assets/_Game/Art/Environment/Camp/CLAUDE.md` (wood, kit props, scale,
-  weight, kit lights, custom Blender pieces, cloth, density), `.claude/rules/meshy-mcp.md` (*Image to image*)
+  weight, kit lights, custom Blender pieces, cloth, density), `.claude/rules/tripo-studio.md` (the image route) and
+  `.claude/rules/meshy-mcp.md` (*Image to image*: prompt lessons, valid for any tool)
 - `Assets/_Game/Editor/World/CLAUDE.md` (*Run order*, *Ownership*, *NavMesh bake*, *One-shot authoring commands*,
   *Play tests*, the *Checklist*) and `Assets/_Game/Scenes/CLAUDE.md`
 - the scene's site file (`Assets/_Game/Scenes/STARTING_TOWN.md` for Area 1): the section for the site and its
@@ -122,7 +124,8 @@ Title: `'<Area> <place>: concept pack, then <what is built>'`. Context: the file
 the shape the precedents converged on:
 
 - **Approach:** "Two phases. First a concept pack: captures of the site with temporary massing shapes,
-  image-to-image prompts and a build brief, then a pause while the user generates and judges the artworks. Then the
+  image-to-image prompts and a build brief, then a pause while the artworks are generated (Tripo Studio, Claude in
+  Chrome) and the user judges them. Then the
   build, from existing kit assets and Blender (MCP) models."
 - **Always:** the agreed plan with world coordinates; the gameplay rules (restricted parts and their owners, stations
   reachable without trespass, moved spots and beds still working); build quality and materials (`M_Camp_*` on kit
@@ -137,7 +140,7 @@ the shape the precedents converged on:
   laid by the existing tools after the build in the documented order (paint → scatter → decals), clutter anchors
   given by the **piece paths** (`<Root>/Pieces/<name>`) so litter follows a moved piece, hand edits captured before
   every ground run, no change to paint, grass, clutter or decals outside the plot.
-- **Ask First:** any image or Meshy generation (cost and plan first); moving a neighbour, flag, lane or waypoint;
+- **Ask First:** any image or 3D model generation (cost and plan first); moving a neighbour, flag, lane or waypoint;
   terrain changes outside the plot; a triangle budget (precedents: 40,000–60,000 for a building or site); anything
   restricted beyond what was agreed; for the ground: a new terrain layer (the set stops at 8), a new grass mesh or
   detail resolution, a new clutter mesh or more than ≈ 900 clutter pieces in all, a new decal texture, raising a cap
@@ -200,12 +203,13 @@ the shape the precedents converged on:
 
 Add a pointer to the doc in the folder `CLAUDE.md` (e.g. `Camp/CLAUDE.md` header) and tick the phase-1 tasks.
 
-**HALT:** give the user the doc and the refs folder. They generate the artworks with their own tool. If they ask for
-Meshy instead: `meshy_check_balance`, then present `meshy_image_to_image`, `nano-banana-pro`, 16:9, **9 credits per
-view**, the total and no regeneration unless agreed; generate the look-setting view first from its capture alone, the
-others with the capture first and the accepted look-setting result second, the template's second line reading
-"Repaint the first input image … add no object where the first image shows none". Save next to `refs/` under the
-doc's names.
+**HALT:** give the user the doc and the refs folder, and offer to generate the artworks in **Tripo Studio** through
+Claude in Chrome (<https://studio.tripo3d.ai/fr/workspace/generate-image>; steps in `.claude/rules/tripo-studio.md`):
+Nano Banana Pro, 16:9, one image per view, with the cost the page shows, the total and the retries allowed. They may
+also generate them with their own tool. On their yes, generate the look-setting view first from its capture alone and
+**stop for their verdict on it**; then the others with the capture first and the accepted look-setting result second,
+the template's second line reading "Edit the first input image: keep exactly the same framing … add no object where the
+first image shows none". Save next to `refs/` under the doc's names, as real PNGs.
 
 ## Step 5 — Verdicts and the build plan (HALT)
 

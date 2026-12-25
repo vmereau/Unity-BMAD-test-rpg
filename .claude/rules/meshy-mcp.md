@@ -1,4 +1,17 @@
+---
+paths:
+  - "Assets/_Game/Art/Characters/Humanoids/HEADS_SKIN.md"
+  - "Assets/_Game/Art/Characters/Humanoids/Animations/Combat/MESHY_PROMPTS.md"
+  - "Tools/Blender/meshy_motion_*"
+  - "Tools/Blender/configs/**/meshy_*.json"
+---
+
 # Meshy MCP — Generation Quirks
+
+> **The Meshy MCP is off since 2026-12-25** (removed from the user's `~/.claude.json`; its entry, with the API key, is kept in
+> `~/.claude/mcp-meshy-disabled.json`). Images are now made in Tripo Studio (`tripo-studio.md`), 3D models with the Tripo MCP.
+> To put it back, on the user's request only: copy that entry into `mcpServers.meshy` of `~/.claude.json`, start a new session.
+> *Image to image* below stays useful: its prompt lessons hold for Tripo Studio, which runs the same model.
 
 Read before calling any `mcp__meshy__*` tool that costs credits. Add a line here whenever a generation behaves
 unexpectedly. Prompt rules and the per-clip prompt log for combat clips:

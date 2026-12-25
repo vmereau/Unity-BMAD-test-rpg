@@ -33,7 +33,8 @@
 | **Game assembly definition** | `Assets/_Game/Game.asmdef` |
 | **Editor-only tools** | `Assets/_Game/Editor/` (`Game.Editor` asmdef). `Assets/_Game/Scripts/Editor/` compiles into the runtime `Game` assembly and requires `#if UNITY_EDITOR` |
 | **Git conventions** | `.claude/rules/git-conventions.md` |
-| **Path-scoped rules** | `.claude/rules/attack-pipeline.md` (auto-loads for combat / AI / animation / entity files) |
+| **Path-scoped rules** | `.claude/rules/attack-pipeline.md` (auto-loads for combat / AI / animation / entity files), `tripo-studio.md` (concept docs, icons), `meshy-mcp.md` (Meshy heads / clips; its MCP is off) |
+| **Generating an image** (concept art, icon, portrait) | Tripo Studio through Claude in Chrome: read `.claude/rules/tripo-studio.md` first; 3D models: Tripo MCP. Cost and the user's yes first |
 
 > **Ideas inbox:** when the user mentions a note, idea or suggestion to keep for later ("note",
 > "idée", "suggestion", "pour plus tard", "à explorer"…), add it to `docs/IDEAS.md` using its entry
@@ -79,11 +80,11 @@ The `bmad-cis-*` skills were added by hand and are not managed by the installer.
 | `NPC:voice <NPC>` | Give an NPC a voice: design → an existing voice that fits, or candidates on ElevenLabs (free to listen to) → voice asset → its lines recorded with the user's credits (asks first) → link. Editor side: `VoiceCasting` |
 | `quests:design` → `quests:implement` → `quests:audit` | Quest spec, Unity assets, then validation (all use the MCP `quest_report` tool) |
 | `items:create <folder> [Name]` | Build a generic pickable item (`ItemSO` + world prefab + URP material + icon) from a Meshy FBX/texture folder via `Editor/Items/ItemAssetBuilder` |
-| `items:icon-prompt <item>` | Build a Gothic-style icon prompt + Meshy `text_to_image` call from the `Art/UI/Items` template |
+| `items:icon-prompt <item>` | Build a Gothic-style icon prompt for Tripo Studio from the `Art/UI/Items` template |
 | `ui:create <element\|screen> [state]` | Build prompts for implementable UI sprites (full-bleed, 9-slice, shared across screens) from the `Art/UI` sprite catalog, with `generate_image` calls and Unity import settings |
 | `characters:concept-prompt <outfit>` | Build a T-pose character concept prompt (base hero + outfit) for Meshy image-to-3D, from the `Art/Characters/Humanoids` template |
 | `characters:portrait-face [NPC]` | Give an NPC a portrait-matched face: front + side portrait prompts, then MediaPipe fit, projection, bake, and the **talking head** built from it, which is the one assigned (asks which NPC when none is given) |
-| `characters:meshy-head [NPC]` | Give an NPC a sharper face from a Meshy 3D head of its portrait pair: generation (30 credits, asks first), trim, landmarks, ear fit, bake onto the canonical head, then the **talking head** built from it, verified and assigned |
+| `characters:meshy-head [NPC]` | Give an NPC a sharper face from a Meshy 3D head of its portrait pair: generation (30 credits, asks first; needs the Meshy MCP, off since 2026-12-25), trim, landmarks, ear fit, bake onto the canonical head, then the **talking head** built from it, verified and assigned |
 | `world:design-area <region> [phase]` | Design a region of the valley at area scale: brief and spatial program (landmarks, vistas, routes and loops, height layers, danger), terrain and forest brief, then terrain and massing checked from every vista (`Tools/World/area_views.py`), ending in a queue of sites for `world:build-site`; two pauses |
 | `world:build-site <site> [phase]` | Take one graybox site of a designed area to final look: site survey and program, concept pack (massing captures, image-to-image prompts, build brief), user's artworks and verdict, then the build (dresser / generated prefab / tool-assembled kit) and its ground (terrain paint, grass, clutter, decals from `camp-ground.json`) with two pauses; builds are split into pieces the user can move by hand |
 | `perso:playtest-triage [session]` | After a playtest recorded with **F8** in game (voice note + screenshot + context, `Scripts/Debug/CLAUDE.md`): transcribe the clips locally (faster-whisper) and file one typed markdown per remark (`bug` / `improvement` / `suggestion` / `idea` / `unclear`) in `docs/Playtest/<date>/` |

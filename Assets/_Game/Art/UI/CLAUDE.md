@@ -226,9 +226,9 @@ differ, change the text boxes in `Editor/UI/DocumentWindowBuilder` and run `Tool
   Core active while rendering (its sun, sky and fog). Over MCP the call times out while StartingTown loads, but finishes:
   wait, then check the PNG.
 - Import: Sprite (Single), no mipmaps, max size 2048, compressed HQ (set by the tool).
-- A painted version replaces the PNG in place (same path, same GUID: nothing to rewire). It is a Meshy
-  `image_to_image` repaint of the capture, run **only after the user approves the prompt and its cost**
-  (`.claude/rules/meshy-mcp.md`); never `generate_image` / OpenRouter.
+- A painted version replaces the PNG in place (same path, same GUID: nothing to rewire). It was a Meshy
+  `image_to_image` repaint of the capture; a new one is made in Tripo Studio (`.claude/rules/tripo-studio.md`), **only
+  after the user approves the prompt and its cost**; never `generate_image` / OpenRouter.
 - With no sprite, `MainMenuUI` warns once and shows the slate colour.
 
 ## Layout Tools (`Editor/UI/UILayoutCapture`)

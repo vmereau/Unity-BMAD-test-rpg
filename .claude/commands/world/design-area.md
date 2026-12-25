@@ -18,8 +18,9 @@ phases (plan, then build); this command supplies what goes in it. When `$ARGUMEN
 earlier phases are done (spec `status`, the verdict log in the spec) and resume there.
 
 **Never** move, rebuild or reshape a site that is past graybox (a prefab from a site pass, a hand-owned root, the camp
-ground) without asking: the camp's sightlines marked `exists` in `spatial.json` are binding. Meshy
-(`meshy_image_to_image`) only after the plan and the cost are given and the user says yes; never `generate_image`.
+ground) without asking: the camp's sightlines marked `exists` in `spatial.json` are binding. Concept
+paintings come from Tripo Studio through Claude in Chrome (`.claude/rules/tripo-studio.md`), only after the plan and the
+cost are given and the user says yes; never `generate_image`.
 
 ## Step 0 — Load the rules
 
@@ -38,8 +39,8 @@ Read in full (they are the source of truth; never restate them from memory):
   *NavMesh bake*, *Grading tools*; `Assets/_Game/Scenes/CLAUDE.md` and the site file (`Scenes/STARTING_TOWN.md`:
   *Remote sites*, *Quarry and Ruins 2*, and every section of a site the region touches)
 - `Assets/_Game/Art/ART_DIRECTION.md` (fog, night, region identity), `Art/Environment/CLAUDE.md` and
-  `ANCIENT_CIVILIZATION.md` (ruins, towers and markers of the old world), `.claude/rules/meshy-mcp.md` (*Image to
-  image*) if concept paintings are planned
+  `ANCIENT_CIVILIZATION.md` (ruins, towers and markers of the old world), `.claude/rules/tripo-studio.md` and
+  `.claude/rules/meshy-mcp.md` (*Image to image*: prompt lessons) if concept paintings are planned
 - the walk times between sites (`_bmad-output/implementation-artifacts/spec-area-1-blockout-remote-sites.md` and
   `spec-area-1-blockout-camp-interior.md`)
 
@@ -120,7 +121,8 @@ Through `gds-quick-dev`: `_bmad-output/implementation-artifacts/spec-<area>-desi
    clearing, and say which results depend on ground that does not exist yet.
 3. **The map:** `area_views.py map` into the spec's folder or the scratchpad, plus the planner.
 4. **Optional concept paintings** (one per vista or key approach): only if the user wants them, from a massing
-   capture repainted with `meshy_image_to_image` as in `/world:build-site` Step 4, after giving the cost.
+   capture repainted in Tripo Studio (<https://studio.tripo3d.ai/fr/workspace/generate-image>, Claude in Chrome) as in
+   `/world:build-site` Step 4, after giving the cost.
 
 **HALT:** give the user the brief, the map and the planner link. Record their verdict and every change in the spec's
 *Verdict log*.

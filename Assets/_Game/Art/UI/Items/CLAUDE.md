@@ -31,17 +31,16 @@
 
 ## AI Generation
 
-### Current: Meshy `text_to_image`
+### Current: Tripo Studio
 
-Icons are now made with Meshy (`.claude/rules/meshy-mcp.md`; ask Valentin and give the cost first), not OpenRouter:
-`meshy_text_to_image`, `ai_model: nano-banana-pro` (9 credits, ~10–30 s), `aspect_ratio: 1:1`, the prompt template
-below with the gray `{BACKGROUND}` line. Output: a 1024² RGB PNG on flat gray, no watermark. Download the
-`image_urls[0]` into a scratchpad folder, show it, then copy it here as `Item_<Name>_Icon.png`. Import: Sprite, Single,
-no mipmaps, Clamp, Max Size 256 (as `Item_BoneComb_Icon`). Several create calls can run in parallel (each is charged).
+Icons are made in Tripo Studio through Claude in Chrome (`.claude/rules/tripo-studio.md`; ask Valentin and give the cost
+first), not OpenRouter: Nano Banana Pro, 1:1, the prompt template below with the gray `{BACKGROUND}` line. Show the result,
+then save it here as a real PNG, `Item_<Name>_Icon.png`. Import: Sprite, Single, no mipmaps, Clamp, Max Size 256 (as
+`Item_BoneComb_Icon`). Earlier icons came from Meshy `text_to_image` with the same model and template (its MCP is off).
 The `{ITEM}` phrases of every quest item / key icon are in
 `_bmad-output/implementation-artifacts/spec-quest-item-key-icons.md`.
 
-### Also used: Tripo Studio image generation (spec-wolf-loot)
+### Tripo notes (spec-wolf-loot)
 
 Wolf pelt / raw / roasted meat icons: Tripo Studio in Chrome (`studio.tripo3d.ai/.../generate-image`), Nano Banana Pro, 1:1,
 the same prompt template; it was 0 credits there (free quota) at the time. **Its download is a WebP saved as `image.png`**

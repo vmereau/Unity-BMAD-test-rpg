@@ -12,6 +12,9 @@ Several NPCs: run each step for all of them before moving on (generations in par
 
 **Never** call `generate_image` / OpenRouter, rig the Meshy mesh, or ship it as a mesh.
 
+**The Meshy MCP is off since 2026-12-25** (how to put it back: top of `.claude/rules/meshy-mcp.md`). When no
+`mcp__meshy__*` tool exists, stop here, say so, and propose `/characters:portrait-face` instead.
+
 ## Step 0 — Load the rules
 
 Read in full, they are the source of truth (never restate them from memory):
