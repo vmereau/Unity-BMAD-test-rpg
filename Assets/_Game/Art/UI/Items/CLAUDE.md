@@ -22,7 +22,8 @@
   + cool fill + rim lights, 1024² on flat gray (124,124,124) like the generated icons, MSAA 8, then imports it with the
   recipe above and assigns `ItemSO.icon`. Flat objects (plate, book) read badly from 30°: tilt them toward the camera
   with `Quaternion.AngleAxis(-35, Quaternion.Euler(30,35,0) * Vector3.right).eulerAngles` as `objectEuler`; turn
-  handles into view with a yaw (Tin Mug −60). The camp trade goods use it. The older
+  handles into view with a yaw (Tin Mug −60). Long weapons: `objectEuler` (39.67, 146.15, 56.95) shows them side-on along the
+  diagonal. The camp trade goods use it. The older
   `Tools/Items/Generate Missing Icons` (`AssetPreview`, 128 px) stays for quick placeholders.
 - `Item_MapOfTheValley_Icon.png` is drawn by `Tools/UI/build_map_art.py` from the map art (a folded sheet on the same
   grey), not generated: re-run the script when the map art changes.

@@ -83,6 +83,10 @@ linked in `effects.startdialog` is added to the topic list if:
 `ChoiceOption.requiredMemory` on a `ChoiceDialogueNode` hides individual choice buttons
 unless the referenced memory `IsActive()`.
 
+**Closed by joining the Company:** list both `FactionMemberFact_Company` and `DialogueFact_Warden_Audience_Joined` in
+`invalidationConditions`. The first is computed, so alone it would bring the topic back if the player left the Company. Then raise the count
+in `GangJoinDataTests.Latch_EveryCompanyMemberClosingAlsoReadsTheStoredJoin`, which checks every such memory.
+
 ---
 
 ## Checklist When Creating a New Memory Entry
