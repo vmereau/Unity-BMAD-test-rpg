@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Gorm_Champion
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Cassius. Good. Every stone looks hard until you find the seam, and you found his. The quarrymen talk of nothing else now, and for once they don't talk about me. I like that better than I thought I would.
+  text: Cassius. Good. He's a hard man, but you found out where to hit him. All the quarrymen talk about it now. They used to talk about me. I don't mind.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

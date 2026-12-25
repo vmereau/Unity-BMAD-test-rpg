@@ -41,7 +41,7 @@
 | **Taboo Topics** | The south-face cut and the men he took into it |
 
 **Sample line:**
-> "Meet your tally and you eat. Miss it and you owe, and owing in this quarry is a hole you dig with your own hands, so cut straight and you won't need to."
+> "Meet your tally and you eat. Miss it and you owe, and I don't forget a debt any more than Voss does."
 
 ---
 

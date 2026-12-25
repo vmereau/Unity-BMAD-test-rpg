@@ -11,6 +11,7 @@ folder: GateGuard
 - **Was:** Five coin. You know what a healer back in the kingdom asks for a fever? More than the Company pays me in a month. I don't carry anything, I don't touch anything. I look at the road when the boats go by. That's all. Please. That's all it is.
 - **Now:** Five coins a boat. My daughter's ill at home, and the healer wants more than the Company pays me in a month. I don't carry anything, I don't touch anything. I look at the road when the boats go by. That's all. Please. That's all it is.
 - **Why:** He never said who is ill: the whole reason he does it was missing.
+- **Status:** applied
 
 ## Kept on purpose
 

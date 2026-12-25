@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryOverseer_Notice_3
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: And keep off the south face. That door is Company business, and so is whatever's behind it. The men tell each other stories about that crack at night. I'd rather they cut stone than tell stories, and so would you, if you want to eat.
+  text: And keep off the south face. That door is Company business, and so is whatever's behind it. The men tell each other stories about that crack at night. Don't listen to them, and don't ask me about it.
   nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
   _id: f87934a450a567a4b8ad9428c240cfd3

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cassius_Champion
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Don't come near me with that grin, labourer. One night. The crowd forgets a name by the next shift, and the Kingpin doesn't pay for yesterday's fights. You'll be back in a ditch soon enough, and I'll still be here.
+  text: Don't come near me with that grin, labourer. You won one fight. The crowd will have forgotten you by tomorrow, and so will the Kingpin. You'll be back in a ditch soon enough, and I'll still be here.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -11,6 +11,7 @@ folder: Gorm
 - **Was:** Cassius. Good. Every stone looks hard until you find the seam, and you found his. The quarrymen talk of nothing else now, and for once they don't talk about me. I like that better than I thought I would.
 - **Now:** Cassius. Good. He's a hard man, but you found out where to hit him. All the quarrymen talk about it now. They used to talk about me. I don't mind.
 - **Why:** "Every stone looks hard until you find the seam" is a proverb.
+- **Status:** applied
 
 ## Kept on purpose
 

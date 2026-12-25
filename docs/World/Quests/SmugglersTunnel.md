@@ -347,7 +347,7 @@ npcs:
           - Player: "Why does a Company guard keep a gang key in his chest?"  → Text_DockGuard_Smuggling_Named  [sets: DialogueFact_DockGuard_Smuggling_Named]  [requires: Mem_DockGuard_GateKey]
           - Player: "I saw you in the gang's basement last night."  → Text_DockGuard_Smuggling_Named  [sets: DialogueFact_DockGuard_Smuggling_Named]  [requires: Mem_DockGuard_GateMeeting]
           - Player: "Nothing."  → END
-          - NPC (Named): "Twelve, ten. Every crate that leaves this dock leaves counted, and what's packed inside is somebody else's business. Tell Voss, and he docks my pay a month. Tell Brann you told Voss, and you'll learn to swim at night. Either way, the docks close at nine. Out."
+          - NPC (Named): "All right. They pay me to count twelve crates and write down ten, and I don't ask what's in them. Tell Voss, and I lose a month's pay. But if Brann hears it was you, he'll have you thrown in the lake. The docks close at nine. Out."
 
       - asset: Mem_DockGuard_GateTally     # gate memories, no start dialogue
         unlock: [WorldFact_Smuggling_DockTallyTaken]
@@ -381,7 +381,7 @@ npcs:
           - Player: "Brann's tally says the gate let the second boat through, for five extra."  → Text_GateGuard_Smuggling_Named  [sets: DialogueFact_GateGuard_Smuggling_Named]  [requires: Mem_GateGuard_GateTally]
           - Player: "There's a gang key in the chest by your bed."  → Text_GateGuard_Smuggling_Named  [sets: DialogueFact_GateGuard_Smuggling_Named]  [requires: Mem_GateGuard_GateKey]
           - Player: "Nothing."  → END
-          - NPC (Named): "Five coin. You know what a healer back in the kingdom asks for a fever? More than the Company pays me in a month. I don't carry anything, I don't touch anything. I look at the road when the boats go by. That's all. Please. That's all it is."
+          - NPC (Named): "Five coins a boat. My daughter's ill at home, and the healer wants more than the Company pays me in a month. I don't carry anything, I don't touch anything. I look at the road when the boats go by. That's all. Please. That's all it is."
 
       - asset: Mem_GateGuard_GateTally
         unlock: [WorldFact_Smuggling_DockTallyTaken]

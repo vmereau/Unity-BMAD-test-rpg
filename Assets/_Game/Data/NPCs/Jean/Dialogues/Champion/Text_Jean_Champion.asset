@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Jean_Champion
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I saw. He hit you and you stayed in front of him. Most men back off when they're hurt, and he lives on that. You didn't. That's what beat him.
+  text: I saw. He hit you and you stayed in front of him. Most men back off when they're hurt, and that's when he beats them. You didn't back off, so he lost.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

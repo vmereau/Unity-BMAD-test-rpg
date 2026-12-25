@@ -41,7 +41,7 @@
 | **Taboo Topics** | The man crushed last month: he states it, then won't say more |
 
 **Sample line:**
-> "Ugly work, honest work. It pays nothing, and nobody here pretends it does, which makes us the only honest men in the camp."
+> "It's ugly work and it pays nothing. At least I tell you that before you start. The Company doesn't."
 
 ---
 

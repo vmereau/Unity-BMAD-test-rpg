@@ -11,6 +11,7 @@ folder: Ebb
 - **Was:** For a fight. I haul crates on the quay all day for a wage that's spent before it's counted. So at night I fight here for a bit more. You want a go at me, you know where Silas stands.
 - **Now:** For a fight. I haul crates on the quay all day, and the pay isn't enough to live on. So at night I fight here for a bit more. If you want to fight me, go and see Silas.
 - **Why:** "A wage that's spent before it's counted", and "you know where Silas stands" to somebody who may not.
+- **Status:** applied
 
 ## Kept on purpose
 

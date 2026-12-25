@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Jean_Train_Confirm
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Good. Now do it a hundred times until your body knows it without you. Anything else?
+  text: Good. Now do it a hundred times, until you don't have to think about it. Anything else?
   nextNode: {fileID: 11400000, guid: e26f7b2cc1688d343a6c887e13abf5a5, type: 2}
   _voiced: 0
   _delivery: 0
