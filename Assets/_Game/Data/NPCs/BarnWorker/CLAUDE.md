@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Works things out aloud ("Think about it") |
 | **Tone** | Dry, unhurried, thinks out loud |
 | **Vocabulary** | Threshing, sacks, the gang, reeves; plain and exact |
 | **Quirks** | Reaches answers by ruling things out ("Think about it."); "mind" as a softener; stops just short of a name |

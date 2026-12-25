@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Nobody ever asks him anything |
 | **Tone** | Plain, earnest, slightly plaintive |
 | **Vocabulary** | Simple farm words: strips, barley, rain, the gang, the reeve |
 | **Quirks** | Complains mildly that nobody asks him anything; worries out loud; asks the player for small favours |

@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Links everything to food |
 | **Tone** | Lively, warm, a little cheeky |
 | **Vocabulary** | Simple camp speech, precise kitchen words (herbs, cuts, what a dish does for the body) |
 | **Quirks** | Talks while working (stirring, peeling, tasting); compares people's health to what they eat; goes vague and changes the subject when anything touches Aldric's affairs |

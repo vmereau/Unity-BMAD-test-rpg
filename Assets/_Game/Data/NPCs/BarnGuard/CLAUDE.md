@@ -33,6 +33,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Calls everything a fair arrangement |
 | **Tone** | Friendly and reasonable, a salesman's ease |
 | **Vocabulary** | Company and guard words (gate, post, draws, the fort), trade words (arrangement, cut, fair) |
 | **Quirks** | Reframes everything as a fair arrangement; calls the player "friend"; answers a threat with a smile |

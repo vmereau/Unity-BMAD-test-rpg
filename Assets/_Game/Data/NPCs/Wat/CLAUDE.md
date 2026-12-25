@@ -34,6 +34,8 @@
 
 | Field | Value |
 |-------|-------|
+| **Speech level** | Plain |
+| **Main trait** | Polite, and exact about money |
 | **Tone** | Soft, polite, a little formal |
 | **Vocabulary** | Plain working words; says please and thank you |
 | **Quirks** | Apologises for not getting up; counts his coins aloud |
