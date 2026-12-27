@@ -224,7 +224,8 @@ Combat is weighty and deliberate — not button-mashing.
   a finishing blow. Missing a window resets the combo. All combo hits consume
   stamina; at zero stamina, the chain cannot continue.
 - **Manual Blocking:** Hold a dedicated button to raise a block. Blocking
-  costs stamina on each hit absorbed.
+  costs stamina on each hit absorbed. A block covers the front only: a hit from
+  the side or from behind lands, arrows included.
 - **Perfect Block:** A tight timing window at the moment of impact negates
   stamina cost entirely and briefly staggers the attacker.
 - **Dodge:** Directional dodge roll costs stamina. Invincibility frames

@@ -1610,9 +1610,10 @@ namespace Game.Combat
         /// Called by enemy attack code when a hit connects with the player.
         /// Returns PerfectBlock (no stamina cost, stagger attacker), Blocked (stamina consumed),
         /// or NotBlocked (apply full damage). Story 2.7 implements the caller.
+        /// A block covers only the front arc (<c>CombatConfigSO.playerBlockArcHalfAngle</c>, spec-player-block-front-arc).
         /// </summary>
-        /// <param name="attacker">The enemy GameObject that landed the hit.
-        /// Reserved for Story 2.7: EnemyBrain reads PerfectBlock result to enter Stagger state.</param>
+        /// <param name="attacker">Who landed the hit (an arrow's shooter): its position decides whether the block covers it.
+        /// Null can't be blocked.</param>
         public HitResult TryReceiveHit(GameObject attacker)
         {
             if (_stateManager.IsDodging)
@@ -1633,6 +1634,14 @@ namespace Game.Combat
             {
                 LowerBlock();
                 GameLog.Warn(TAG, "Hit received — block lowered, shield in hand changed or bow equipped");
+                return HitResult.NotBlocked;
+            }
+
+            // From outside the front arc the hit lands and takes nothing from the block: still up, no stamina, window kept.
+            if (attacker == null || !BlockArc.IsInFrontArc(transform.forward,
+                    attacker.transform.position - transform.position, _config.playerBlockArcHalfAngle))
+            {
+                GameLog.Info(TAG, "Hit received — outside the block's front arc");
                 return HitResult.NotBlocked;
             }
 

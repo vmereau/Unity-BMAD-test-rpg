@@ -115,7 +115,7 @@ namespace Game.AI
 
         private bool InReachAndArc(Vector3 toAttacker, CombatStyleSO style) =>
             toAttacker.sqrMagnitude <= style.guardThreatRange * style.guardThreatRange
-            && CombatBlockRules.IsInFrontArc(transform.forward, toAttacker, style.guardArcAngle);
+            && BlockArc.IsInFrontArc(transform.forward, toAttacker, style.guardArcAngle);
 
         // Never mid-swing, staggered / knocked down, down, switching weapon, drinking (the opening), with a broken guard,
         // without a loadout, or in ranged mode.

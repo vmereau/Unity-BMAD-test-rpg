@@ -257,7 +257,7 @@ item as equipped **before** `RemoveItem`, so the bar's inventory-changed `Valida
 
 ---
 
-## Blocking (spec-shield-offhand-blocking, spec-unshielded-blocking)
+## Blocking (spec-shield-offhand-blocking, spec-unshielded-blocking, spec-player-block-front-arc)
 
 Right click blocks in every melee mode — fists, one-hander, two-hander; a bow aims instead. A refused press
 (`CanBlock()`) is silent when the player is busy or sheathed, else warns the first failing condition (`BlockRefusalReason`,
@@ -272,6 +272,11 @@ pure, `BlockRefusalReasonTests`; same rule as `AttackRefusalReason`) — keep it
 fists `Unarmed Block Guard`, two-hander `2hand blocking`, sword alone `Sword Braced Guard` (blade diagonal, left palm on
 the blade), sword + shield `Block Idle` — picked by the `ShieldInHand` float passed to `SetBlocking(true, shield != null)`
 (`Controllers/CLAUDE.md` → `Block_State`). NPC side: `Scripts/AI/COMBAT.md` → Blocking.
+
+**Front arc:** a block or perfect block works only within `CombatConfigSO.playerBlockArcHalfAngle` (75°) of the body's facing, toward
+the attacker's position (an arrow's shooter). From outside it `TryReceiveHit` returns `NotBlocked` and takes nothing from the block
+(still up, no block cost, window kept; a landed kick still drains stamina, `KickRules`). Pure rule `BlockArc`, shared with `EntityGuard` (per style, 50–60°, plus its reach). Without lock-on
+nothing turns a blocking player to his attacker: he faces his last move.
 
 ---
 

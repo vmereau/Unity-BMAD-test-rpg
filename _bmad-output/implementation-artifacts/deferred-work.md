@@ -925,9 +925,8 @@ Built on the `CombatStyleSO` + `EntityCombatTactics` utility layer of that spec;
   to `TryReceiveHit` if it shows.
 - **Weapon after a fight:** an archer keeps the weapon it held when combat ended — the next fight can start by drawing the bow,
   then switching to the axe (two clips) if the target is close. Consider reverting to the melee weapon on combat exit.
-- **Player block vs arrows (review):** `PlayerCombat.TryReceiveHit` has no front-arc / range check, so a raised block absorbs
-  NPC arrows from any direction (also from behind), and a perfect block can open on an arrow. Pre-existing for melee; NPC
-  archers make it reachable. Add an arc check (or a projectile path) to the player's block.
+- ~~**Player block vs arrows (review):** a raised block absorbs NPC arrows from any direction~~ — done 2026-12-27
+  (`spec-player-block-front-arc`): front arc of 75° each side, melee and arrows. A frontal arrow can still be parried.
 - **Archers on bumpy terrain:** a small rise between archer and target cuts perception LOS; the brain falls back to the
   last-seen chase and walks in (seen in StartingTown around the bandit's patrol). An archer could hold its ring / reposition
   sideways instead of closing in while sight is briefly lost.
@@ -3143,3 +3142,8 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **What takes the snares past the sixth** is still open: the elite's spec picks up `WorldFact_SnareLine_HolesSeen` and Corvin's "if you find one of my stakes, tell me where".
 - **Not measured or tested:** the camp's frame time, a save and load in the middle of either quest, a rat fight with real input.
 - **Hides and pelts have no buyer at the camp**, though its men skin game all day.
+
+## From spec-player-block-front-arc (2026-12-27)
+
+- **NPCs kick a guard they stand behind:** `EntityCombatTactics` and `EntityBrain` read the player's `IsGuarding` without his facing, so a
+  Trained or Expert fighter behind him may still choose the guard-breaking kick though a combo would land. Tuning, not a fault.

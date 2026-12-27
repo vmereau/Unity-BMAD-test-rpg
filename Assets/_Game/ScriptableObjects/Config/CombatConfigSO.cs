@@ -20,6 +20,11 @@ namespace Game.Combat
         public float attackStaminaCost = 20f;
         public float dodgeStaminaCost = 25f;
 
+        [Header("Block")]
+        [Tooltip("Half-angle (degrees) of the front arc the player's block and perfect block cover, from the body's facing to " +
+                 "the attacker (an arrow's shooter). A hit from outside it lands. NPC guards have their own (CombatStyleSO.guardArcAngle).")]
+        [Range(0f, 180f)] public float playerBlockArcHalfAngle = 75f;
+
         [Header("Unshielded Block (fists, two-hander, bare one-hander)")]
         [Tooltip("Stamina spent per hit absorbed by a block without a shield in hand (also needed to raise it).")]
         [Min(0f)] public float unshieldedBlockStaminaCost = 25f;

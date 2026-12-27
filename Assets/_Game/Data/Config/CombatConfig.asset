@@ -15,6 +15,7 @@ MonoBehaviour:
   baseStaminaPool: 100
   attackStaminaCost: 20
   dodgeStaminaCost: 25
+  playerBlockArcHalfAngle: 75
   unshieldedBlockStaminaCost: 25
   unshieldedPerfectBlockWindow: 0.2
   staminaRegenRate: 20

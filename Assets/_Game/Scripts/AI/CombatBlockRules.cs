@@ -91,21 +91,9 @@ namespace Game.AI
         }
     }
 
-    /// <summary>Pure block rules (spec-ai-npc-blocking).</summary>
+    /// <summary>Pure block rules (spec-ai-npc-blocking). The front arc is <see cref="BlockArc"/>, shared with the player.</summary>
     public static class CombatBlockRules
     {
-        private const float MIN_SQR_LENGTH = 0.0001f;
-
-        /// <summary>True when <paramref name="toAttacker"/> (flattened) is within <paramref name="halfAngle"/>° of <paramref name="forward"/>.</summary>
-        public static bool IsInFrontArc(Vector3 forward, Vector3 toAttacker, float halfAngle)
-        {
-            forward.y = 0f;
-            toAttacker.y = 0f;
-            if (toAttacker.sqrMagnitude < MIN_SQR_LENGTH) return true; // standing on us: treat as in front
-            if (forward.sqrMagnitude < MIN_SQR_LENGTH) return false;
-            return Vector3.Angle(forward, toAttacker) <= halfAngle;
-        }
-
         /// <summary>Hit outcome against a defender: a raised guard facing the attacker blocks, rarely perfectly.</summary>
         public static HitResult ResolveBlock(bool raised, bool inFrontArc, float perfectRoll, float perfectBlockChance)
         {

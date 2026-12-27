@@ -11,9 +11,10 @@ public class PerfectBlockTests
 {
     // Simulates the TryReceiveHit formula
     private HitResult SimulateHit(bool isBlocking, bool isPerfectWindowOpen,
-                                   float stamina, float blockCostPerHit)
+                                   float stamina, float blockCostPerHit, bool inFrontArc = true)
     {
         if (!isBlocking) return HitResult.NotBlocked;
+        if (!inFrontArc) return HitResult.NotBlocked; // spec-player-block-front-arc
         if (isPerfectWindowOpen) return HitResult.PerfectBlock;
         if (stamina >= blockCostPerHit) return HitResult.Blocked;
         return HitResult.NotBlocked; // Block broken by stamina depletion
@@ -44,6 +45,13 @@ public class PerfectBlockTests
     {
         Assert.That(SimulateHit(true, false, 5f, 15f), Is.EqualTo(HitResult.NotBlocked));
         Assert.That(SimulateHit(true, false, 0f, 15f), Is.EqualTo(HitResult.NotBlocked)); // zero stamina
+    }
+
+    [Test]
+    public void Hit_ReturnsNotBlocked_FromOutsideTheFrontArc_WindowOpenOrNot()
+    {
+        Assert.That(SimulateHit(true, true, 100f, 15f, inFrontArc: false), Is.EqualTo(HitResult.NotBlocked));
+        Assert.That(SimulateHit(true, false, 100f, 15f, inFrontArc: false), Is.EqualTo(HitResult.NotBlocked));
     }
 
     [Test]

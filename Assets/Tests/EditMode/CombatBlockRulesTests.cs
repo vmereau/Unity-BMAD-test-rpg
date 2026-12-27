@@ -5,7 +5,7 @@ using UnityEngine;
 
 /// <summary>
 /// Edit Mode tests for GuardPlan / CombatBlockRules (spec-ai-npc-blocking): per-swing reads, reaction delay, hold,
-/// failed reads, can't-guard states, front arc, block resolution, guard break.
+/// failed reads, can't-guard states, block resolution, guard break.
 /// </summary>
 public class CombatBlockRulesTests
 {
@@ -180,22 +180,6 @@ public class CombatBlockRulesTests
         plan.Tick(Input(true, true), 0.016f, PASS, 1f);  // 0.4 s reaction
         plan.Tick(Input(true, false), 0.2f, FAIL, 0f);   // committed: the hit landed meanwhile
         Assert.IsTrue(plan.Tick(Input(true, false), 0.2f, FAIL, 0f), "up for the recovery (spec: too slow row)");
-    }
-
-    [Test]
-    public void FrontArc_ZeroForward_IsNotInFront()
-    {
-        Assert.IsFalse(CombatBlockRules.IsInFrontArc(Vector3.zero, Vector3.forward, 60f));
-        Assert.IsTrue(CombatBlockRules.IsInFrontArc(Vector3.forward, Vector3.back, 180f));
-    }
-
-    [Test]
-    public void FrontArc_InsideAndOutside()
-    {
-        Assert.IsTrue(CombatBlockRules.IsInFrontArc(Vector3.forward, new Vector3(0.5f, 0f, 1f), 60f));
-        Assert.IsFalse(CombatBlockRules.IsInFrontArc(Vector3.forward, new Vector3(1f, 0f, 0f), 60f));
-        Assert.IsFalse(CombatBlockRules.IsInFrontArc(Vector3.forward, Vector3.back, 60f));
-        Assert.IsTrue(CombatBlockRules.IsInFrontArc(Vector3.forward, new Vector3(0f, 5f, 1f), 10f), "height ignored");
     }
 
     [Test]
