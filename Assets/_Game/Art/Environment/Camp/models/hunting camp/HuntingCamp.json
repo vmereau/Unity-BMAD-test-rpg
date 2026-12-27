@@ -1,0 +1,1671 @@
+{
+ "version": 1,
+ "plots": {
+  "hunting-camp": [
+   32.0,
+   222.0
+  ]
+ },
+ "triangles": {
+  "Lodge_Logs": 3000,
+  "Lodge_Roof": 4124,
+  "Lodge_Hang": 720,
+  "Lodge_Props": 1044,
+  "Lodge_Rope": 256,
+  "Lodge_Litter": 90,
+  "Lodge_Furniture": 300,
+  "Lodge_Cloth": 224,
+  "Lodge_Iron": 120,
+  "Fire_Props": 350,
+  "Fire_Iron": 228,
+  "Fire_Rope": 64,
+  "MeatPole_Props": 434,
+  "MeatPole_Hang": 9870,
+  "MeatPole_Rope": 68,
+  "SkinningTable_Furniture": 444,
+  "SkinningTable_Iron": 24,
+  "SkinningTable_Props": 40,
+  "SkinningTable_Cloth": 144,
+  "SkinningTable_Hang": 1564,
+  "ChoppingBlock_Props": 82,
+  "ChoppingBlock_Iron": 12,
+  "SaltBarrel_Props": 180,
+  "SaltBarrel_Cloth": 97,
+  "SmokeRack_Props": 1028,
+  "SmokeRack_Hang": 492,
+  "HideFrame_0_Hang": 2978,
+  "HideFrame_0_Props": 76,
+  "HideFrame_1_Hang": 2978,
+  "HideFrame_1_Props": 76,
+  "HideFrame_2_Hang": 2978,
+  "HideFrame_2_Props": 76,
+  "ArrowBench_Furniture": 188,
+  "ArrowBench_Props": 192,
+  "ArrowBench_Cloth": 36,
+  "SpareSnares_Props": 410,
+  "SpareSnares_Rope": 960,
+  "Woodpile_Logs": 840,
+  "Sledge_Props": 476,
+  "Sledge_Rope": 64,
+  "Sledge_Cloth": 144
+ },
+ "total": 37471,
+ "pieces": [
+  {
+   "name": "Lodge",
+   "position": [
+    39.5,
+    7.052,
+    230.5
+   ],
+   "yaw": 225.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Wall_-1",
+     "centre": [
+      -3.2,
+      1.13,
+      -0.3
+     ],
+     "size": [
+      0.28,
+      2.86,
+      3.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_1",
+     "centre": [
+      3.2,
+      1.13,
+      -0.3
+     ],
+     "size": [
+      0.28,
+      2.86,
+      3.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_Back",
+     "centre": [
+      0.0,
+      0.84,
+      -2.0
+     ],
+     "size": [
+      6.9,
+      2.28,
+      0.28
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_0",
+     "centre": [
+      -3.2,
+      1.297,
+      1.6
+     ],
+     "size": [
+      0.2,
+      3.194,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      -1.05,
+      1.297,
+      1.6
+     ],
+     "size": [
+      0.2,
+      3.194,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      1.15,
+      1.297,
+      1.6
+     ],
+     "size": [
+      0.2,
+      3.194,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "centre": [
+      3.2,
+      1.297,
+      1.6
+     ],
+     "size": [
+      0.2,
+      3.194,
+      0.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Roof",
+     "centre": [
+      0.0,
+      2.671,
+      -0.1
+     ],
+     "size": [
+      7.2,
+      0.18,
+      4.8312
+     ],
+     "euler": [
+      -16.172,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate",
+     "centre": [
+      -2.62,
+      0.3333,
+      1.02
+     ],
+     "size": [
+      0.56,
+      0.45,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_95",
+     "centre": [
+      2.72,
+      0.36,
+      0.95
+     ],
+     "size": [
+      0.4,
+      0.72,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Wall_-1",
+     "centre": [
+      -3.2,
+      1.13,
+      -0.3
+     ],
+     "size": [
+      0.33,
+      3.46,
+      3.85
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_1",
+     "centre": [
+      3.2,
+      1.13,
+      -0.3
+     ],
+     "size": [
+      0.33,
+      3.46,
+      3.85
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Wall_Back",
+     "centre": [
+      0.0,
+      0.84,
+      -2.0
+     ],
+     "size": [
+      6.95,
+      2.88,
+      0.33
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_0",
+     "centre": [
+      -3.2,
+      1.297,
+      1.6
+     ],
+     "size": [
+      0.25,
+      3.794,
+      0.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_1",
+     "centre": [
+      -1.05,
+      1.297,
+      1.6
+     ],
+     "size": [
+      0.25,
+      3.794,
+      0.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_2",
+     "centre": [
+      1.15,
+      1.297,
+      1.6
+     ],
+     "size": [
+      0.25,
+      3.794,
+      0.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_3",
+     "centre": [
+      3.2,
+      1.297,
+      1.6
+     ],
+     "size": [
+      0.25,
+      3.794,
+      0.25
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crate",
+     "centre": [
+      -2.62,
+      0.3333,
+      1.02
+     ],
+     "size": [
+      0.61,
+      1.8,
+      0.61
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cask_95",
+     "centre": [
+      2.72,
+      0.36,
+      0.95
+     ],
+     "size": [
+      0.45,
+      1.8,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [
+    {
+     "name": "LodgeLantern",
+     "position": [
+      1.15,
+      2.564,
+      1.44
+     ],
+     "out": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "meshes": [
+    {
+     "object": "Lodge_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lodge_Roof",
+     "part": "Roof",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lodge_Hang",
+     "part": "Hang",
+     "nav": "ignore"
+    },
+    {
+     "object": "Lodge_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lodge_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "Lodge_Litter",
+     "part": "Litter",
+     "nav": "ignore"
+    },
+    {
+     "object": "Lodge_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Lodge_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    },
+    {
+     "object": "Lodge_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Fire",
+   "position": [
+    33.0,
+    7.043,
+    227.0
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Ring",
+     "centre": [
+      0.0,
+      0.1,
+      0.0
+     ],
+     "size": [
+      1.44,
+      0.4,
+      1.44
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Ring",
+     "centre": [
+      0.0,
+      0.1,
+      0.0
+     ],
+     "size": [
+      1.69,
+      1.8,
+      1.69
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "CampFire",
+     "position": [
+      0.0,
+      0.42,
+      0.0
+     ]
+    }
+   ],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Fire_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Fire_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "Fire_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "MeatPole",
+   "position": [
+    43.0,
+    7.7668,
+    222.6
+   ],
+   "yaw": 90.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Leg_-1",
+     "centre": [
+      -1.95,
+      1.0,
+      0.0
+     ],
+     "size": [
+      0.32,
+      2.8,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Leg_1",
+     "centre": [
+      1.95,
+      1.0,
+      0.0
+     ],
+     "size": [
+      0.32,
+      2.8,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Deer",
+     "centre": [
+      -0.85,
+      1.475,
+      0.0
+     ],
+     "size": [
+      0.6,
+      1.45,
+      0.6
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Leg_-1",
+     "centre": [
+      -1.95,
+      1.0,
+      0.0
+     ],
+     "size": [
+      0.37,
+      3.4,
+      1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Leg_1",
+     "centre": [
+      1.95,
+      1.0,
+      0.0
+     ],
+     "size": [
+      0.37,
+      3.4,
+      1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Deer",
+     "centre": [
+      -0.85,
+      1.475,
+      0.0
+     ],
+     "size": [
+      0.65,
+      2.05,
+      0.65
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "MeatPole_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "MeatPole_Hang",
+     "part": "Hang",
+     "nav": "ignore"
+    },
+    {
+     "object": "MeatPole_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "SkinningTable",
+   "position": [
+    39.6,
+    7.9828,
+    219.8
+   ],
+   "yaw": 12.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Table",
+     "centre": [
+      0.0,
+      0.38,
+      0.0
+     ],
+     "size": [
+      2.0,
+      0.96,
+      0.8
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "OffalTub",
+     "centre": [
+      -0.45,
+      -0.0133,
+      0.72
+     ],
+     "size": [
+      0.486,
+      0.26,
+      0.486
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Table",
+     "centre": [
+      0.0,
+      0.38,
+      0.0
+     ],
+     "size": [
+      2.08,
+      1.8,
+      0.88
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "OffalTub",
+     "centre": [
+      -0.45,
+      -0.0133,
+      0.72
+     ],
+     "size": [
+      0.536,
+      1.8,
+      0.536
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "SkinningTable_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "SkinningTable_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    },
+    {
+     "object": "SkinningTable_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "SkinningTable_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    },
+    {
+     "object": "SkinningTable_Hang",
+     "part": "Hang",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "ChoppingBlock",
+   "position": [
+    41.7,
+    8.1908,
+    219.3
+   ],
+   "yaw": 30.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Block",
+     "centre": [
+      0.0,
+      0.2,
+      0.0
+     ],
+     "size": [
+      0.48,
+      0.6,
+      0.48
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Block",
+     "centre": [
+      0.0,
+      0.2,
+      0.0
+     ],
+     "size": [
+      0.53,
+      1.8,
+      0.53
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "ChoppingBlock_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "ChoppingBlock_Iron",
+     "part": "Iron",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "SaltBarrel",
+   "position": [
+    37.85,
+    7.9456,
+    219.35
+   ],
+   "yaw": 0.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Barrel",
+     "centre": [
+      0.0,
+      0.38,
+      0.0
+     ],
+     "size": [
+      0.58,
+      0.82,
+      0.58
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Sack",
+     "centre": [
+      0.525,
+      0.2,
+      0.05
+     ],
+     "size": [
+      0.45,
+      0.6,
+      0.4
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Barrel",
+     "centre": [
+      0.0,
+      0.38,
+      0.0
+     ],
+     "size": [
+      0.68,
+      1.8,
+      0.68
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Sack",
+     "centre": [
+      0.525,
+      0.2,
+      0.05
+     ],
+     "size": [
+      0.5,
+      1.8,
+      0.45
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "SaltBarrel_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "SaltBarrel_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "SmokeRack",
+   "position": [
+    33.2,
+    6.7888,
+    233.4
+   ],
+   "yaw": 15.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Rack",
+     "centre": [
+      0.0,
+      0.75,
+      0.0
+     ],
+     "size": [
+      1.9,
+      1.7,
+      1.2
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Rack",
+     "centre": [
+      0.0,
+      0.75,
+      0.0
+     ],
+     "size": [
+      2.0,
+      2.3,
+      1.3
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [
+    {
+     "name": "SmokeFire",
+     "position": [
+      0.0,
+      0.34,
+      0.0
+     ]
+    }
+   ],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "SmokeRack_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "SmokeRack_Hang",
+     "part": "Hang",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "HideFrame_0",
+   "position": [
+    25.2,
+    6.6226,
+    230.9
+   ],
+   "yaw": 140.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Frame",
+     "centre": [
+      0.0,
+      0.8604,
+      -0.2081
+     ],
+     "size": [
+      1.554,
+      1.85,
+      0.16
+     ],
+     "euler": [
+      13.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Foot",
+     "centre": [
+      0.0,
+      0.45,
+      -0.525
+     ],
+     "size": [
+      1.715,
+      1.8,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "HideFrame_0_Hang",
+     "part": "Hang",
+     "nav": "ignore"
+    },
+    {
+     "object": "HideFrame_0_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "HideFrame_1",
+   "position": [
+    27.4,
+    6.6411,
+    232.4
+   ],
+   "yaw": 160.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Frame",
+     "centre": [
+      0.0,
+      0.7853,
+      -0.1935
+     ],
+     "size": [
+      1.4448,
+      1.72,
+      0.16
+     ],
+     "euler": [
+      13.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Foot",
+     "centre": [
+      0.0,
+      0.45,
+      -0.525
+     ],
+     "size": [
+      1.598,
+      1.8,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "HideFrame_1_Hang",
+     "part": "Hang",
+     "nav": "ignore"
+    },
+    {
+     "object": "HideFrame_1_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "HideFrame_2",
+   "position": [
+    29.9,
+    6.6938,
+    233.1
+   ],
+   "yaw": 178.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Frame",
+     "centre": [
+      0.0,
+      0.8608,
+      -0.2137
+     ],
+     "size": [
+      1.596,
+      1.9,
+      0.16
+     ],
+     "euler": [
+      13.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Foot",
+     "centre": [
+      0.0,
+      0.45,
+      -0.525
+     ],
+     "size": [
+      1.76,
+      1.8,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "HideFrame_2_Hang",
+     "part": "Hang",
+     "nav": "ignore"
+    },
+    {
+     "object": "HideFrame_2_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "ArrowBench",
+   "position": [
+    37.6,
+    7.3697,
+    224.2
+   ],
+   "yaw": 300.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Bench",
+     "centre": [
+      0.0,
+      0.35,
+      0.0
+     ],
+     "size": [
+      1.7,
+      0.9,
+      0.48
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Bench",
+     "centre": [
+      0.0,
+      0.35,
+      0.0
+     ],
+     "size": [
+      1.78,
+      1.8,
+      0.56
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "ArrowBench_Furniture",
+     "part": "Furniture",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "ArrowBench_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "ArrowBench_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "SpareSnares",
+   "position": [
+    23.6,
+    6.663,
+    228.6
+   ],
+   "yaw": 75.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -0.9,
+      0.65,
+      0.0
+     ],
+     "size": [
+      0.14,
+      1.7,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_0",
+     "centre": [
+      0.9,
+      0.65,
+      0.0
+     ],
+     "size": [
+      0.14,
+      1.7,
+      0.14
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Snares",
+     "centre": [
+      0.0,
+      1.225,
+      0.0
+     ],
+     "size": [
+      1.8,
+      0.65,
+      0.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Post_0",
+     "centre": [
+      -0.9,
+      0.65,
+      0.0
+     ],
+     "size": [
+      0.19,
+      2.3,
+      0.19
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Post_0",
+     "centre": [
+      0.9,
+      0.65,
+      0.0
+     ],
+     "size": [
+      0.19,
+      2.3,
+      0.19
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Snares",
+     "centre": [
+      0.0,
+      1.225,
+      0.0
+     ],
+     "size": [
+      1.85,
+      1.8,
+      0.15
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "SpareSnares_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "SpareSnares_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    }
+   ]
+  },
+  {
+   "name": "Woodpile",
+   "position": [
+    43.0,
+    7.2236,
+    227.6
+   ],
+   "yaw": 225.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Pile",
+     "centre": [
+      0.0,
+      0.325,
+      -0.07
+     ],
+     "size": [
+      0.64,
+      0.85,
+      1.5
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Pile",
+     "centre": [
+      0.0,
+      0.325,
+      -0.07
+     ],
+     "size": [
+      0.69,
+      1.8,
+      1.55
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Woodpile_Logs",
+     "part": "Logs",
+     "nav": "notWalkable"
+    }
+   ]
+  },
+  {
+   "name": "Sledge",
+   "position": [
+    35.6,
+    7.8182,
+    219.2
+   ],
+   "yaw": 20.0,
+   "walk": [],
+   "colliders": [
+    {
+     "name": "Sledge",
+     "centre": [
+      0.0,
+      0.175,
+      0.075
+     ],
+     "size": [
+      0.84,
+      0.55,
+      2.05
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "notWalkable": [
+    {
+     "name": "Sledge",
+     "centre": [
+      0.0,
+      0.175,
+      0.075
+     ],
+     "size": [
+      0.89,
+      1.8,
+      2.1
+     ],
+     "euler": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "lanterns": [],
+   "lights": [],
+   "goods": [],
+   "ladders": [],
+   "lamps": [],
+   "meshes": [
+    {
+     "object": "Sledge_Props",
+     "part": "Props",
+     "nav": "notWalkable"
+    },
+    {
+     "object": "Sledge_Rope",
+     "part": "Rope",
+     "nav": "ignore"
+    },
+    {
+     "object": "Sledge_Cloth",
+     "part": "Cloth",
+     "nav": "ignore"
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "bed0": [
+   -1.6,
+   0.0,
+   -0.86,
+   0.0
+  ],
+  "bed1": [
+   0.3,
+   0.0,
+   -0.86,
+   0.0
+  ],
+  "bed2": [
+   2.2,
+   0.0,
+   -0.86,
+   0.0
+  ],
+  "seat0": [
+   -1.644,
+   -0.021,
+   -0.599,
+   380.0
+  ],
+  "seat1": [
+   1.341,
+   0.084,
+   -1.125,
+   500.0
+  ],
+  "seat2": [
+   0.313,
+   -0.065,
+   1.773,
+   260.0
+  ],
+  "skinning": [
+   0.0,
+   -0.101,
+   0.85,
+   180.0
+  ],
+  "scraping": [
+   0.0,
+   0.023,
+   0.75,
+   180.0
+  ],
+  "fletching": [
+   0.0,
+   -0.045,
+   0.62,
+   180.0
+  ]
+ },
+ "restricted": [],
+ "doors": [],
+ "containers": []
+}

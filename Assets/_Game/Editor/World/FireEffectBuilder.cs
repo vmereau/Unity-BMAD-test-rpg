@@ -93,6 +93,8 @@ namespace Game.Editor.World
             new Fire { Prefab = WORLD + "FightPit/FightPit.prefab", Holder = "Pieces/FireBasket_W/Fire", Drop = 0.28f, Size = 0.65f },
             new Fire { Prefab = WORLD + "FightPit/FightPit.prefab", Holder = "Pieces/FireBasket_E/Fire", Drop = 0.28f, Size = 0.65f },
             new Fire { Prefab = WORLD + "FightPit/FightPit.prefab", Holder = "Pieces/CrowdFire/Fire", Drop = 0.38f, Size = 1f },
+            new Fire { Prefab = WORLD + "HuntingCamp/HuntingCamp.prefab", Holder = "Pieces/Fire/CampFire", Drop = 0.34f, Size = 0.8f },
+            new Fire { Prefab = WORLD + "HuntingCamp/HuntingCamp.prefab", Holder = "Pieces/SmokeRack/SmokeFire", Drop = 0.26f, Size = 0f, Chimney = new Vector3(0f, 1.35f, 0f), SmokeSize = 0.6f, SmokeAlways = true },
             new Fire { Prefab = WORLD + "DockGate/DockGate.prefab", Holder = "BrazierFire", Drop = 0.58f, Size = 0.7f },
             new Fire { Prefab = WORLD + "FortWalls/FortWalls.prefab", Holder = "Pieces/Gatehouse/Basket_-1", Drop = 0.3f, Size = 0.65f },
             new Fire { Prefab = WORLD + "FortWalls/FortWalls.prefab", Holder = "Pieces/Gatehouse/Basket_1", Drop = 0.3f, Size = 0.65f },

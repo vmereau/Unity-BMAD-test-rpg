@@ -60,11 +60,15 @@ namespace Game.Editor.World
             /// <summary>Points are x, y, z, yaw; rooms and doorways x, x, y, y, z, z: in the frame of the piece they belong to.</summary>
             public (string name, int count)[] Anchors;
             public (string name, Color color, float intensity, float range)[] Lights;
+            /// <summary>The farm's, unless a site elsewhere is built by this builder (<see cref="HuntingCampBuilder"/>): its folders, the
+            /// scene path its root hangs under, its build command, and the material slots only its model has.</summary>
+            public string PrefabFolder = PREFAB_FOLDER, ModelFolder = MODEL_FOLDER, Under = SEATED, Command = "Tools/World/Build Farm Prefabs";
+            public (string slot, string material)[] OwnSlots = System.Array.Empty<(string, string)>();
 
-            public string Prefab => PREFAB_FOLDER + Name + ".prefab";
-            public string Model => MODEL_FOLDER + Name + ".fbx";
-            public string Parts => MODEL_FOLDER + Name + ".json";
-            internal string Seated => SEATED + Root;
+            public string Prefab => PrefabFolder + Name + ".prefab";
+            public string Model => ModelFolder + Name + ".fbx";
+            public string Parts => ModelFolder + Name + ".json";
+            internal string Seated => Under + Root;
         }
 
         private static readonly Color Lantern = new Color(1f, 0.7f, 0.42f);
@@ -391,7 +395,7 @@ namespace Game.Editor.World
             if (File.Exists(site.Model))
             {
                 AssetDatabase.ImportAsset(site.Model, ImportAssetOptions.ForceSynchronousImport);
-                Remap(site.Model);
+                Remap(site);
             }
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(site.Model);
             var lantern = AssetDatabase.LoadAssetAtPath<GameObject>(LANTERN_PATH);
@@ -437,9 +441,9 @@ namespace Game.Editor.World
                             light.range = range;
                         }
 
-                if (!AssetDatabase.IsValidFolder(PREFAB_FOLDER.TrimEnd('/')))
+                if (!AssetDatabase.IsValidFolder(site.PrefabFolder.TrimEnd('/')))
                 {
-                    Directory.CreateDirectory(PREFAB_FOLDER);
+                    Directory.CreateDirectory(site.PrefabFolder);
                     AssetDatabase.Refresh();
                 }
                 Dictionary<string, FightPitBuilder.Pose> edits = FightPitBuilder.HandEdits(site.Seated);
@@ -523,16 +527,16 @@ namespace Game.Editor.World
             return true;
         }
 
-        /// <summary>The library's slots (Wh_*) point at the same camp materials as the warehouse's, except <see cref="Slots"/>.</summary>
-        private static void Remap(string modelPath)
+        /// <summary>The library's slots (Wh_*) point at the same camp materials as the warehouse's, except <see cref="Slots"/> and the site's own.</summary>
+        private static void Remap(Site site)
         {
             var source = AssetImporter.GetAtPath(REMAP_SOURCE) as ModelImporter;
-            var target = AssetImporter.GetAtPath(modelPath) as ModelImporter;
+            var target = AssetImporter.GetAtPath(site.Model) as ModelImporter;
             if (source == null || target == null) return;
             var wanted = new Dictionary<string, Object>();
             foreach (KeyValuePair<AssetImporter.SourceAssetIdentifier, Object> pair in source.GetExternalObjectMap())
                 if (pair.Key.type == typeof(Material) && pair.Value != null) wanted[pair.Key.name] = pair.Value;
-            foreach ((string slot, string material) in Slots)
+            foreach ((string slot, string material) in Slots.Concat(site.OwnSlots))
             {
                 var asset = AssetDatabase.LoadAssetAtPath<Material>(material);
                 if (asset != null) wanted[slot] = asset;
@@ -585,7 +589,7 @@ namespace Game.Editor.World
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(site.Prefab);
             if (prefab == null)
             {
-                problem = $"{site.Prefab} not found (run Tools/World/Build Farm Prefabs)";
+                problem = $"{site.Prefab} not found (run {site.Command})";
                 return false;
             }
             // The prefab outlives what it was built from: without the model or a material it would stand as colliders with nothing drawn.
@@ -603,7 +607,7 @@ namespace Game.Editor.World
             Transform pieces = prefab.transform.Find(PIECES);
             if (pieces == null || !BuiltFrom(site, pieces, parts, true, out _))
             {
-                problem = $"{site.Prefab} was not built from {site.Parts} (run Tools/World/Build Farm Prefabs)";
+                problem = $"{site.Prefab} was not built from {site.Parts} (run {site.Command})";
                 return false;
             }
             foreach (MeshRenderer renderer in prefab.GetComponentsInChildren<MeshRenderer>(true))

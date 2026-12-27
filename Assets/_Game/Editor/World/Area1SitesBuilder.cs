@@ -546,7 +546,14 @@ namespace Game.Editor.World
             Area1RemoteSites.BuildQuarry(Area1BlockoutBuilder.Position(features[QUARRY_FEATURE]), terrain, timber, stone, NewRoot(root.transform, QUARRY_DRESSING));
             Area1RemoteSites.BuildRuins2(Area1BlockoutBuilder.Position(ruins2), terrain, stone, NewRoot(root.transform, RUINS2_DRESSING));
             Area1RemoteSites.BuildWoodCamp(Area1BlockoutBuilder.Position(features[WOOD_FEATURE]), terrain, timber, NewRoot(root.transform, WOOD_CAMP));
-            Area1RemoteSites.BuildHuntingCamp(Area1BlockoutBuilder.Position(features[HUNTING_FEATURE]), terrain, timber, stone, glow, dayNight, NewRoot(root.transform, HUNTING_CAMP));
+            // The hunting camp root is the generated prefab (HuntingCampBuilder), its beds and seats the scene's; without it, the graybox.
+            bool huntersSeated = FarmBuilder.CanSeat(HuntingCampBuilder.Camp, features, out string huntersProblem);
+            if (huntersSeated) NewRoot(root.transform, HUNTING_CAMP, AssetDatabase.LoadAssetAtPath<GameObject>(HuntingCampBuilder.Camp.Prefab)).SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            else
+            {
+                GameLog.Error(TAG, $"{huntersProblem}: built the graybox hunting camp instead.");
+                Area1RemoteSites.BuildHuntingCamp(Area1BlockoutBuilder.Position(features[HUNTING_FEATURE]), terrain, timber, stone, glow, dayNight, NewRoot(root.transform, HUNTING_CAMP));
+            }
             Area1BlackFirs.Build(features, terrain, timber, stone, glow, dayNight, NewRoot(root.transform, Area1BlackFirs.ROOT));
             Area1OldBeeches.Build(features, terrain, stone, NewRoot(root.transform, Area1OldBeeches.ROOT));
             var hollowWarnings = new List<string>();
@@ -790,6 +797,7 @@ namespace Game.Editor.World
             }
             if (timberSeated) TimberYardBuilder.Seat(root.transform.Find(TIMBER_YARD + "/" + TimberYardBuilder.ROOT), timberFacts);
             FarmBuilder.Seat(root.transform.Find(FARM));
+            if (huntersSeated) root.transform.Find(HUNTING_CAMP).SetPositionAndRotation(Vector3.zero, Quaternion.identity);
             if (forgeSeated) ForgeStoreBuilder.Seat(root.transform.Find(TIMBER_YARD + "/" + ForgeStoreBuilder.ROOT), forgeFacts);
             if (garrisonSeated) GarrisonBuilder.Seat(root.transform.Find(GARRISON), garrisonFacts);
             if (tavernSeated) ShortMeasureBuilder.Seat(root.transform.Find(ShortMeasureBuilder.ROOT), tavernFacts);
