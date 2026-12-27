@@ -20,7 +20,7 @@ their all-day Stand spots:
 
 - `QuarryOverseer` by the quarry sledge (219, −99)
 - `TimberBoss` by the wood camp's east shelter (−214, 2)
-- `LeadHunter` by the hunting camp fire (31, 222.5)
+- `LeadHunter` by the hunting camp fire (31, 222.5) from 07:00 to 19:00; his snares at dawn (24.3, 228.8), a log in the evening, the lodge at night
 - `FarmReeve` outside the farm manager's house east door (−17.5, −62)
 
 Recheck them if a site layout moves.
@@ -485,9 +485,14 @@ South of the quarry road, x 62..200, z −170..14 (`wilds` zone). Shapes and num
   `Art/Environment/Wilds/OLD_BEECHES_CONCEPTS.md`). Tall bare beech over a leaf floor, fir from y 25 up. High loop (1.8 m, 764 m, no
   jump, 191 s): hunting camp → split beech (−120, 262) → watchtower (−334, 218, y 40.5) → river scarp → hunter's fire → wilderness
   trail. Massing under `Area1_Blockout/OldBeeches`: `Watchtower` (door in its east wall, stair inside, platform at 12 m, top 20 m),
-  `SplitBeech`, `FallenGiants`, `Snares` (set near the camp, empty to the split beech, then stake holes). Brook to step over:
+  `SplitBeech`, `FallenGiants`, `Snares` (only the stake holes past the split beech: the three set and three empty snares nearer the camp are
+  hand-owned under `/Quests/SnareLine`, and the Sites run skips a snare that stands there). Brook to step over:
   (−92, 214) → river at (−50, 101), `Wilds/Stream_beeches`. The hunting camp's fire burns at night. Keep clear: tower 24 m, split beech 13 m, back valley
   (−296, 304) 15 m, left empty for the elite. **The camp square is not seen from the tower** until the Commons region cuts seven trees.
+- **Company hunting camp** (32, 222), spec-company-hunting-camp: `Area1_Blockout/HuntingCamp` (generated: `Prefabs/World/HuntingCamp/CLAUDE.md`), beds and
+  log seats under `/Camp/HuntingCamp`, two hunters from the camp cast (`HunterSkinner`, `HunterFletcher`). **Keep:** low pieces on sightline S8.
+- **North lake shore** below the ruins (x 60–130, z 78–92): five giant rats (`/Enemies/ShoreRats`), three chewed snares (`/Quests/ShoreRats`).
+  Hand-owned. The bank climbs from y 0.5 to 5 within 15 m.
 - **Hand-owned in the meadow** (a piece moved by hand does not take them along): `Enemies/MeadowWolves` at
   (81.8, −126.6) and (83.4, −130.6), clear of `Calf` (`WolfMeadowTests` holds the same two points); `Environment/Harvestables/WolfMeadow/Meadow_HealingPlant_0..3` (their gaps in the
   straw are `clear` entries in `wilds.json`); `Camp/TradeGoods/Lying/HilltopCairn_WhittledFigure`;

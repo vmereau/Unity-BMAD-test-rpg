@@ -9,8 +9,9 @@
 ## Ranged (EntityArcher)
 
 - **Opt-in by data:** a `BowSO` in `NPCEntity._startingEquipment` + a `CombatStyleSO` (its "Ranged" values) + ammo (the bow's
-  `ammoItem`) in the NPC `InventorySystem` + `EntityArcher` and `BowAimCorrection` on the root (`NPC_base Variant`). Only the
-  bandit today: Hunting Bow + Axe, 12 `Item_Arrow` (scene `_startingItems`), `DisengageRange` 18.
+  `ammoItem`) in the NPC `InventorySystem` + `EntityArcher` and `BowAimCorrection` on the root (`NPC_base Variant`). The
+  bandit: Hunting Bow + Axe, 12 `Item_Arrow` (scene `_startingItems`), `DisengageRange` 18. Corvin Ash (LeadHunter): Hunting Bow alone, 12 arrows;
+  with no melee weapon he falls back to his fists.
 - **Weapon choice** (`CombatTacticsRules.WantsRanged`, at each decision; `ShouldDecideWeaponMode`: never while holding a
   token or while a switch plays out): `CanUseRanged` = a wieldable bow, ammo left, **faction-hostile** target (brawls /
   aggro-only fights stay melee), no fists request → bow from `rangedSwitchDistance`,

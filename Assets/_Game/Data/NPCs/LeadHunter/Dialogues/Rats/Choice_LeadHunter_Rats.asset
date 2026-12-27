@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
+  m_Name: Choice_LeadHunter_Rats
+  m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
+  text: They get to my snares before I do, so all that's left for me is the feet and a chewed cord. There are five of them. I'd do it myself, but it would cost me a day of hunting, and the Warden counts those as well.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 0
+  _id: a835d49db665e614492b60e1f1a465ad
+  choices:
+  - text: I'll kill them for you.
+    requiredMemory: {fileID: 11400000, guid: 0806f15562e562845b5b872d75da7a7d, type: 2}
+    nextNode: {fileID: 11400000, guid: 7e3b8ae4adcaabe40a4733d04ffafc1b, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: f23dc4c9b30158a41bda326b82a47fad, type: 2}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: They're already dead, all five. I ran into them.
+    requiredMemory: {fileID: 11400000, guid: 844e5a4aa8460f4419bca00afc2f25d1, type: 2}
+    nextNode: {fileID: 11400000, guid: 97e6b84600586c44f8e50ac087063cbf, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 11400000, guid: f23dc4c9b30158a41bda326b82a47fad, type: 2}
+    extraFacts:
+    - {fileID: 11400000, guid: df11e23a3a0a1e648a03c824eb52bb5d, type: 2}
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: What do you pay?
+    requiredMemory: {fileID: 11400000, guid: 0806f15562e562845b5b872d75da7a7d, type: 2}
+    nextNode: {fileID: 11400000, guid: 5aa3a693e2e268f468cdfaaee5c2af35, type: 2}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []
+  - text: Not now.
+    requiredMemory: {fileID: 0}
+    nextNode: {fileID: 0}
+    closesDialogue: 0
+    dialogueFact: {fileID: 0}
+    extraFacts: []
+    goldCost: 0
+    requiredItem: {fileID: 0}
+    requiredCount: 0
+    giveToNpc: 0
+    requiredCategory: 0
+    hideWhenMissing: 0
+    hideGoodsLabel: 0
+    signal: {fileID: 0}
+    factionActs: []

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ae694cfce352e4aac5bffa47c11818, type: 3}
+  m_Name: Mem_LeadHunter_SnaresReport
+  m_EditorClassIdentifier: Game::Game.NPC.NPCMemoryEntrySO
+  unlockConditions:
+  - {fileID: 11400000, guid: fb311376d8dfd2849ac804872116926e, type: 2}
+  invalidationConditions:
+  - {fileID: 11400000, guid: 13e8a63978f87e14b9a7444ad10751f2, type: 2}
+  - {fileID: 11400000, guid: ee5478627c3b3de408576922e6a81fc8, type: 2}
+  effects:
+    startdialog: {fileID: 11400000, guid: ebf9869b9d16ae14abbd80974cca513d, type: 2}

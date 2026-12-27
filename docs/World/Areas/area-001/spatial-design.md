@@ -355,7 +355,7 @@ levels in `wilds.json` and `layout.json`), each ready for `/world:build-site <si
   final): `wood-camp`; `charcoal-clamp` (−135, −85), cleared 11 m round, smoke to y 40 must stay in S18 and S19, the path
   goes round it; `dark-glade` (−20, −222), cleared 14 m round, slope under 5°.
 - **Old Beeches queue** (massing 2026-12-22, `spec-area-1-design-old-beeches`; trees, ground, brook, split beech, fallen giants
-  and snares are final): `hunting-camp` (32, 222), its fire lit at night; `old-watchtower` (−334, 218), cleared 24 m round, top
+  and snares are final): ~~`hunting-camp` (32, 222)~~ built 2026-12-26 (`spec-company-hunting-camp`); `old-watchtower` (−334, 218), cleared 24 m round, top
   20 m, platform 12 m, must stay in S8, S20 and S21; `back-valley` (−296, 304), cleared 15 m round and left empty, after the
   elite's spec; `hunters-fire` (−24, 109).
 - **The Halt queue** (massing 2026-12-26, `spec-area-1-design-the-halt`; terrain, stream and paths are final): `the-halt`. Must stay hidden from every vista, its fire below the rim. The plateau lies

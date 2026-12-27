@@ -10,7 +10,7 @@
 
 | ID | Name | Region | Status | Key NPCs | Key Quests |
 |----|------|--------|--------|----------|------------|
-| area-001 | Company Encampment | Frontier | draft | npc-001..030 | quest-001, quest-002, WardensErrand, TitheBarnShortfall, WolvesAtTheFarm |
+| area-001 | Company Encampment | Frontier | draft | npc-001..030 | quest-001, quest-002, WardensErrand, TitheBarnShortfall, WolvesAtTheFarm, SnareLine, ShoreRats |
 
 ---
 
@@ -27,7 +27,7 @@
 | npc-007 | Racket Guard (Harl) | area-001 exits (quarry gate 06–14, wilderness gate 14–21) | Antagonist / extortionist — one-time exit toll per gate | faction-001 | implemented |
 | npc-008 | The False Friend | area-001 | Antagonist / betrayer | none | stub |
 | npc-009 | Quarry Worker (Bren) | area-002 (quarry) | Quest giver — sealed passage | none | placed (StartingTown quarry floor) |
-| npc-010 | Lead Hunter (Corvin Ash) | area-004 (hunting camp) | Work site manager; independent-minded | faction-001 (loose) | graybox |
+| npc-010 | Lead Hunter (Corvin Ash) | area-004 (hunting camp) | Work site manager; independent-minded; gives SnareLine and ShoreRats | faction-001 (loose) | implemented |
 | npc-011 | Camp Cook (Aldric Sorn) | area-001 — Canteen | Service NPC / information broker | none (covert) | draft |
 | npc-012 | Warehouse Guard | area-001 — dock warehouse | Guard / restricted-area owner | faction-001 | draft |
 | npc-013 | Dock Guard | area-001 — dock guard post / docks | Guard / restricted-area owner (night) | faction-001 | draft |
@@ -67,6 +67,8 @@
 | quest-002 | The Sealed Passage (`SealedPassage`) | npc-009 | area-002 | worker / independent | implemented (door route, Dace's key, goat track) |
 | TitheBarnShortfall | Counted Twice (`TitheBarnShortfall`) | npc-016 | area-001 (farm) | Company / mafia hook | implemented |
 | WolvesAtTheFarm | One Calf Short (`WolvesAtTheFarm`) | npc-016 | area-001 (farm / wolf meadow) | Company | implemented |
+| SnareLine | The Snare Line (`SnareLine`) | npc-010 | area-004 (hunting camp, Old Beeches) | Company | implemented |
+| ShoreRats | Rats on the Shore (`ShoreRats`) | npc-010 | area-001 (north lake shore) | Company | implemented |
 | PairOfCrutches | A Pair of Crutches (`PairOfCrutches`) | npc-032 (Marten) | area-001 (timber yard, Wretches' Corner) | worker | implemented |
 | SnoringGuard | The Snoring Guard (`SnoringGuard`) | npc-034 (Ansel) | area-001 (East Court bunkhouse) | worker | implemented |
 | OtherEndOfTheSaw | The Other End of the Saw (`OtherEndOfTheSaw`) | npc-036 (Piers) | area-001 (timber yard) | worker | implemented |

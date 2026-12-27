@@ -100,6 +100,8 @@ namespace Game.Editor.QuestExplorer
                     }
                     foreach (var shift in root.GetComponentsInChildren<WorkShift>(true))
                         AddSceneSetter(s, shift, FactLinkSource.WorldFactTrigger, $"Work done: {shift.name}", "_doneFact");
+                    foreach (var snare in root.GetComponentsInChildren<SnareCheck>(true))
+                        AddSceneSetter(s, snare, FactLinkSource.WorldFactTrigger, $"Snare checked: {snare.name}", "_checkedFact");
                     foreach (var stock in root.GetComponentsInChildren<FactStock>(true))
                     {
                         AddSceneArrayReaders(s, stock, FactLinkSource.FactStock, $"Stocks items: {stock.name}", "_facts");
@@ -379,6 +381,8 @@ namespace Game.Editor.QuestExplorer
             if (!string.IsNullOrEmpty(stockScriptGuid)) setterScripts[stockScriptGuid] = (FactLinkSource.FactStock, "Stock added", "_doneFact");
             string shiftScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/WorkShift.cs");
             if (!string.IsNullOrEmpty(shiftScriptGuid)) setterScripts[shiftScriptGuid] = (FactLinkSource.WorldFactTrigger, "Work done", "_doneFact");
+            string snareScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/SnareCheck.cs");
+            if (!string.IsNullOrEmpty(snareScriptGuid)) setterScripts[snareScriptGuid] = (FactLinkSource.WorldFactTrigger, "Snare checked", "_checkedFact");
             string arenaScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/World/Arena/ArenaMatch.cs");
             if (!string.IsNullOrEmpty(arenaScriptGuid)) setterScripts[arenaScriptGuid] = (FactLinkSource.ArenaFight, "Arena: any win", "_anyWinFact");
             string saveScriptGuid = AssetDatabase.AssetPathToGUID("Assets/_Game/Scripts/Core/Save/SaveSystem.cs");

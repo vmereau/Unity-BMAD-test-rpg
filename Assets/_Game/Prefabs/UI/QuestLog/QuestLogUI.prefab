@@ -2625,6 +2625,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f296c52f43a93a64a99da5a2c227d5a7, type: 2}
   - {fileID: 11400000, guid: 8f37bf18eabe8d641a9cdf3b6dd0e924, type: 2}
   - {fileID: 11400000, guid: b86307f35879cad47b6aae1485c9d094, type: 2}
+  - {fileID: 11400000, guid: a332096a7010b164d89e3626863dfccd, type: 2}
+  - {fileID: 11400000, guid: edcc9be08b302844c93bc07299a4a1bf, type: 2}
   _listPanel: {fileID: 1334935607466577709}
   _infoPanel: {fileID: 1052129274159568305}
   _onQuestStarted: {fileID: 11400000, guid: 67aad4bc5c2e30b4aaed68fd09a6b30e, type: 2}

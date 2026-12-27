@@ -12,7 +12,7 @@
 | **Nickname / Known As** | Lead Hunter |
 | **Profession** | Lead hunter and manager of the Hunting Grounds (area-004) |
 | **Faction / Affiliation** | The Company in name only (`Faction_Company`); independent-minded |
-| **Location** | By the fire ring at the hunting camp, all day |
+| **Location** | Hunting camp: spare snares 05–07, by the fire 07–19, a log by the fire 19–22, asleep in the lodge 22–05 |
 | **Age** | Late 30s |
 | **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
 
@@ -64,10 +64,18 @@ Open while the quest runs and a wolf is alive.
 
 ---
 
+## Quest Role — SnareLine, ShoreRats (`docs/World/Quests/`)
+
+He gives both: `Snares` / `SnaresReport` / `StakeHoles`, then `Rats` / `RatsReport` / `RatsAfter`. He pays the rats from his own money. About the holes past
+the sixth snare he says what he found and that he doesn't know who does it.
+
+---
+
 ## Asset Reference
 
 | Asset | Path |
 |-------|------|
-| Scene | Instance under the hand-owned `WorkSiteManagers` root; stands all day at `WorkSiteManagers/LeadHunter_Spot` |
+| Scene | Instance under the hand-owned `WorkSiteManagers` root; spots `LeadHunter_Spot`, `LeadHunter_SpareSnares` there; bed and seat under `/Camp/HuntingCamp` |
 | Dialogues | `Dialogues/Notice/` (one-time Warden's-errand delivery, needs `Item_Notice_Hunting`), `Dialogues/Work/` (repeatable) |
-| Head | Borrows the DockGuard's talking head (`HeadAppearance_DockGuardTalking`) until `/characters:portrait-face`; `HeadAppearance_LeadHunter` is the old, still one |
+| Head | `HeadAppearance_CorvinTalking` (portrait source `HeadAppearance_Corvin`); `HeadAppearance_LeadHunter` is the old, still one |
+| Gear | `Armor_CompanyHunterClothes`, `Weapon_HuntingBow`, 12 arrows (scene `_startingItems`) |

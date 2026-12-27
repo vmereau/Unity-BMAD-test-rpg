@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_ShoreRats
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: ShoreRats
+  title: Rats on the Shore
+  giver: Corvin Ash
+  description: Five giant rats have settled on the lake shore south of the hunting camp, below the ruins. They eat what is caught in Corvin Ash's snares before he gets there. He wants all five dead.
+  startPart:
+    fact: {fileID: 11400000, guid: f23dc4c9b30158a41bda326b82a47fad, type: 2}
+    entry: Five giant rats live on the lake shore below the ruins, and they eat the catch out of Corvin's snares. He asked me to kill them.
+  completedParts:
+  - fact: {fileID: 11400000, guid: df11e23a3a0a1e648a03c824eb52bb5d, type: 2}
+    entry: I told Corvin the rats are dead. He paid me twenty-five gold.
+  failedParts:
+  - fact: {fileID: 11400000, guid: daba37445b817c7449d2407e46016489, type: 2}
+    entry: Corvin Ash is dead. Nobody will set snares on that shore again.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: The rats on the shore
+    description: The rats live on the lake shore south of the hunting camp, below the ruins. Kill all five, then tell Corvin.
+    progressLabel: Rats killed
+    parts:
+    - fact: {fileID: 11400000, guid: 68760bfff7734554cbef3e4dc42232ac, type: 2}
+      entry: One of the five rats is dead.
+    - fact: {fileID: 11400000, guid: 72b5334c34578fc4286e1a91a942be87, type: 2}
+      entry: Another of the rats is dead.
+    - fact: {fileID: 11400000, guid: 718ec3c3ed2dfc44890aec3698b10e10, type: 2}
+      entry: Another of the rats is dead.
+    - fact: {fileID: 11400000, guid: 30195954648d11a42a4f651874f5ffb6, type: 2}
+      entry: Another of the rats is dead.
+    - fact: {fileID: 11400000, guid: c995f4649f4787f46b0d01e239d89951, type: 2}
+      entry: Another of the rats is dead.
+  notes: []

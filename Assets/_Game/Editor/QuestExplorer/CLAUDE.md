@@ -63,7 +63,7 @@ Claude can't click the window — it reads the same data as text:
   choices, and a live state badge in Play Mode (locked / active / active · dialogue played / invalidated).
   A memory is involved if a condition reads a quest part fact (or a QuestFact targeting the quest), or its
   start dialogue chain sets a part fact. Not transitive.
-- Scene WorldFact setters (`ContainerTakeFact`, `ContainerOpenFact`, `ContainerPutFact` (`[Put]`), `WorldFactTrigger`: their `_fact` field; `DoorLatch`: `_unlatchedFact`) go into
+- Scene WorldFact setters (`ContainerTakeFact`, `ContainerOpenFact`, `ContainerPutFact` (`[Put]`), `WorldFactTrigger`: their `_fact` field; `DoorLatch`: `_unlatchedFact`; `SnareCheck`: `_checkedFact`) go into
   `IndexSources.SceneFactSetters`, from loaded scenes and as text from closed ones.
 - Scene fact readers (`FactRemovedObject._fact` and `_anyOfFacts`, any `Fact`; `FactSeizure._facts`, tag `[Seizes]`; `FactStock._facts`, tag `[Stocks]`; `Ownership._legalWhile`, tag `[Legal]`, and `_legalUntil`, tag `[Legal until]`; `RestrictedArea._legalWhile` / `_legalUntil`, tags `[Area legal]` / `[Area legal until]`, enum `AreaLegalWhile` / `AreaLegalUntil`; `quest_report` prints the enum
 names `[OwnershipWhile]` / `[OwnershipUntil]`) go

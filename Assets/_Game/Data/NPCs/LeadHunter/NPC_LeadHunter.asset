@@ -61,12 +61,21 @@ MonoBehaviour:
   nightState: 2
   prefab: {fileID: 7999054167717068420, guid: 6e36d857e371618449c425aa4f35c816, type: 3}
   memories:
+  - {fileID: 11400000, guid: 0806f15562e562845b5b872d75da7a7d, type: 2}
+  - {fileID: 11400000, guid: 844e5a4aa8460f4419bca00afc2f25d1, type: 2}
+  - {fileID: 11400000, guid: 88283522f4c70e348ad05c4c66749118, type: 2}
   - {fileID: 11400000, guid: 99caad8e8094a2b479e4bf89dfb80419, type: 2}
+  - {fileID: 11400000, guid: 70a5b6b2eb2a5fe40bc50b0f43d9413a, type: 2}
+  - {fileID: 11400000, guid: b986797eec51d6647b5e53450984931e, type: 2}
+  - {fileID: 11400000, guid: 75c1ae210f2f0ca4085bb0efa53a3b15, type: 2}
+  - {fileID: 11400000, guid: 7a02a9527bb361c4bb64d9d671d967a4, type: 2}
+  - {fileID: 11400000, guid: f5ec112d95f61a2408d7da0eee3fbb9b, type: 2}
+  - {fileID: 11400000, guid: a878ad648a376444b80fe16732894c94, type: 2}
   - {fileID: 11400000, guid: 902c9ad2887729442ac2ee416b5dc925, type: 2}
   - {fileID: 11400000, guid: de910e57dcc8c724ebf32ab9f1c060b7, type: 2}
   _killedFact: {fileID: 11400000, guid: daba37445b817c7449d2407e46016489, type: 2}
   _metFact: {fileID: 11400000, guid: 2ebcf7e51eb97464d97679d41e654303, type: 2}
-  _head: {fileID: 11400000, guid: f35d93240c48b25468ce323a77c4e591, type: 2}
+  _head: {fileID: 11400000, guid: 6e3e1974235d45940961d99483e748f8, type: 2}
   _skinTone: {fileID: 11400000, guid: cae8b7adcc50da74198893873c272014, type: 2}
   _voice: {fileID: 11400000, guid: ff8d58391427a264ba5782feef0855ce, type: 2}
   _voiceIsTemporary: 1
@@ -77,7 +86,9 @@ MonoBehaviour:
   _recoveryConditions: []
   _serviceFaction: {fileID: 0}
   _brushOffBarks: {fileID: 0}
-  _startingEquipment: []
+  _startingEquipment:
+  - {fileID: 11400000, guid: 70a1b34c878c6794ab7faaf62b910c58, type: 2}
+  - {fileID: 11400000, guid: 88f9924126aeb7947b9873e31de58fab, type: 2}
   _xpOnKnockout: 25
   _canBeExecuted: 1
   _finisherStanceMultiplier: 1.5

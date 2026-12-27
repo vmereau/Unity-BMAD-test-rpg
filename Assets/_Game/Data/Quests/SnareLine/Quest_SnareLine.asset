@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0b39fb047c6fa040bb2f031da1e5ed1, type: 3}
+  m_Name: Quest_SnareLine
+  m_EditorClassIdentifier: Game::Game.Quest.QuestSO
+  questId: SnareLine
+  title: The Snare Line
+  giver: Corvin Ash
+  description: Corvin Ash has six snares standing along the path west of the hunting camp, and nobody has walked the line since yesterday. He wants all six checked, and whatever hangs in them brought back to him.
+  startPart:
+    fact: {fileID: 11400000, guid: fdbe18dd258f49e488f88b4c5ac99f6e, type: 2}
+    entry: Corvin Ash asked me to walk his six snares, west of the hunting camp, and bring him what I find in them.
+  completedParts:
+  - fact: {fileID: 11400000, guid: 13e8a63978f87e14b9a7444ad10751f2, type: 2}
+    entry: I gave Corvin the three hares. He paid me fifteen gold and two pieces of the Company's salt pork.
+  failedParts:
+  - fact: {fileID: 11400000, guid: daba37445b817c7449d2407e46016489, type: 2}
+    entry: Corvin Ash is dead. Nobody is waiting for his hares any more.
+  joinChainOf: {fileID: 0}
+  joinChainClosedEntry: 
+  steps:
+  - title: Walk the snare line
+    description: The six snares stand along the path that leaves the hunting camp to the west. Look at every one and take what hangs in it, then bring it to Corvin.
+    progressLabel: Snares checked
+    parts:
+    - fact: {fileID: 11400000, guid: 901173fcfeca17c4981f5f899c5349c5, type: 2}
+      entry: The first snare had a hare in it.
+    - fact: {fileID: 11400000, guid: b30d3bac319dd39498e28e2c642f0866, type: 2}
+      entry: The second snare had a hare in it.
+    - fact: {fileID: 11400000, guid: cf07d33ce5526f64eb0e47a7fe68c733, type: 2}
+      entry: The third snare had a hare in it.
+    - fact: {fileID: 11400000, guid: 1fd2d12c43f2ad24f8915834e79be7e9, type: 2}
+      entry: The fourth snare had gone off, with nothing in it.
+    - fact: {fileID: 11400000, guid: b02f4dea3f2c4314181d7a0eee86f021, type: 2}
+      entry: The fifth snare was down and empty.
+    - fact: {fileID: 11400000, guid: fad9ff36208add745afeda214756397b, type: 2}
+      entry: The sixth snare was empty too, with its cord on the ground.
+  notes: []

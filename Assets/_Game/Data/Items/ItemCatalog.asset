@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Inventory.ItemCatalogSO
   _items:
   - {fileID: 11400000, guid: 4c08e7fe9db54a14f85a348d04db5015, type: 2}
+  - {fileID: 11400000, guid: 70a1b34c878c6794ab7faaf62b910c58, type: 2}
   - {fileID: 11400000, guid: c0014f3752cdfd644a65300fd1bae37d, type: 2}
   - {fileID: 11400000, guid: a3c0fe32e292478b83d1f02f089a05a1, type: 2}
   - {fileID: 11400000, guid: 67a927b8f3dd5fd41953e506ae9643d9, type: 2}
@@ -34,6 +35,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 98955bf7b5b30e84b9c7b13d3831bec5, type: 2}
   - {fileID: 11400000, guid: 954633f3d1141954aae1b32f1230d6cc, type: 2}
   - {fileID: 11400000, guid: 1e8d7573cd3ec884a8832b46342d91e9, type: 2}
+  - {fileID: 11400000, guid: d8c99d5d0600f4041bc94f2530a77050, type: 2}
   - {fileID: 11400000, guid: 3d73b6416ab7abc4089ff16a2f44bb39, type: 2}
   - {fileID: 11400000, guid: e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0, type: 2}
   - {fileID: 11400000, guid: d64098278a0670e43a4ddd37e4f67f47, type: 2}
@@ -97,3 +99,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 28eb19732edc2be47807b2885952380c, type: 2}
   - {fileID: 11400000, guid: e225170f01c09624d8d3f1776761d2d5, type: 2}
   - {fileID: 11400000, guid: c7e47490e00d1e540b25f906256e57bd, type: 2}
+  - {fileID: 11400000, guid: bd4aeb17bccd44f4fb63d72f1de239cf, type: 2}
+  - {fileID: 11400000, guid: 3c8a932b8d8e6c544ab0cbdb78182b0c, type: 2}

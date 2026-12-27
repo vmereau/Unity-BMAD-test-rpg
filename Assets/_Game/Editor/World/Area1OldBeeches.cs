@@ -20,6 +20,7 @@ namespace Game.Editor.World
         internal const string GIANT_PREFAB = "Wood_FallenGiant", SPLIT_PREFAB = "Wood_SplitBeech";
         private const string ANCIENT = "Assets/_Game/Art/Materials/Blockout_AncientDark.mat";   // darker than the ruins: at 100 to 370 m the pale blockout stone is the haze's own grey
         private const float GIANT_LENGTH = 19f;
+        internal const string QUEST_SNARES = "/Quests/SnareLine/";
 
         /// <summary>The middle of each fallen trunk and its turn; at 0 the roots lie to the west. Along the slope, off every path.</summary>
         public static readonly (Vector2 at, float yaw)[] Giants =
@@ -72,6 +73,7 @@ namespace Game.Editor.World
             if (loop != null)
                 foreach ((string name, float along, float side, string prefab) in Snares)
                 {
+                    if (GameObject.Find(QUEST_SNARES + name) != null) continue;   // Corvin's six (quest SnareLine) stand under their quest: the player checks them
                     if (!Area1BlackFirs.TryBeside(loop, along, side, out Vector2 at, out Vector2 toPath)) { missing.Add($"{name} (past the loop's end)"); continue; }
                     if (Place(prefab, name, snares, missing) is Transform snare)
                         // The noose hangs across the model's x, which runs along the path: it is seen open by whoever walks there.

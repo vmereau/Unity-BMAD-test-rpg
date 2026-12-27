@@ -36,6 +36,15 @@ error, disabled; hours start == end → warning (all day); no clock → one info
 
 ---
 
+## SnareCheck
+
+A snare the player looks at once (spec-company-hunting-camp, `/Quests/SnareLine`): sets `_checkedFact`, puts `_catch` (optional) in the bag and hides
+`_catchVisual`. Until `_allowedOnce` is true the verb is greyed out with `_notAllowedReason` ("Not your snare"). Checked = the fact is true, so a load
+restores it without a `PersistentID`. Needs layer Interactable, a trigger collider, and an `InteractionHighlight` for the outline. The Quest Explorer
+indexes `_checkedFact` as a setter. `SnareCheckTests`.
+
+---
+
 ## FactRemovedObject / FactRemovedObjectRules
 
 Hides `_target` while `_fact` (**any** `Fact`, stored or computed: World, Dialogue, Quest, `ElapsedFact`…) is true,

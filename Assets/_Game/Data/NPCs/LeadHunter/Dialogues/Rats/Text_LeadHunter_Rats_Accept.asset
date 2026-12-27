@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
+  m_Name: Text_LeadHunter_Rats_Accept
+  m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
+  text: Go down to the water and keep the ruins above you, you'll see them. Don't let them get all round you, keep the slope or a rock at your back. The meat is yours if you want it.
+  nextNode: {fileID: 0}
+  _voiced: 0
+  _delivery: 0
+  _mood: 1
+  _id: 7e3b8ae4adcaabe40a4733d04ffafc1b

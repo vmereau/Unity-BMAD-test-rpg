@@ -676,8 +676,8 @@ During mafia-zone traversal checks, the direct baked-corner route to the existin
   Ash (snares taken whole), Pell (tithe barn short every week). Each manager only plants the hook today.
 - ~~**Work shifts** — the `DialogueFact_Warden_Errand_Work*` choice is recorded but nothing reads it yet.~~ — resolved by
   spec-wardens-errand-no-work-choice (2026-11-16): no work-site choice by design, every site is open.
-- **Portrait faces for the managers** — QuarryOverseer / TimberBoss / LeadHunter / FarmReeve wear the Bandit / GuardRight /
-  DockGuard / WarehouseGuard talking heads (lookalikes) until `/characters:portrait-face`.
+- **Portrait faces for the managers** — QuarryOverseer / TimberBoss / FarmReeve (LeadHunter done 2026-12-26) wear the Bandit / GuardRight /
+  WarehouseGuard talking heads (lookalikes) until `/characters:portrait-face`.
 - **Placeholder notice icon** — the four notices reuse the trout-recipe icon; needs an `items:icon-prompt` icon.
 - **Managers have no night routine** — one all-day Stand block; they stand at their site through the night.
 - **No inventory tab for quest items** — notices sit in Misc; add a Quest filter tab if quest items multiply.
@@ -3136,3 +3136,10 @@ The *Combat readability* idea (`docs/IDEAS.md`, archived) was cut to the NPC swi
 - **The Halt's plateau is in the wall's shade all day** and reads very dark: for its site pass, with rock over the back wall's stretched texture.
 - ***Sealed Passage* was not played through on the new ground:** the goat track itself moved 0 m, and its walk was tested.
 - **Two old viewpoint lines are now cut by ground as well as trees** (the west pass from V2, V3 and V6; the wood camp from V6): felling trees won't open them.
+
+## Company hunting camp and giant rat (2026-12-26)
+
+- **No voices:** Corvin's new lines and the two hunters' are silent; recording costs ElevenLabs credits, ask first.
+- **What takes the snares past the sixth** is still open: the elite's spec picks up `WorldFact_SnareLine_HolesSeen` and Corvin's "if you find one of my stakes, tell me where".
+- **Not measured or tested:** the camp's frame time, a save and load in the middle of either quest, a rat fight with real input.
+- **Hides and pelts have no buyer at the camp**, though its men skin game all day.
