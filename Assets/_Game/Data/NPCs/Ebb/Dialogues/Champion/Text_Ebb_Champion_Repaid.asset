@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Ebb_Champion_Repaid
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I heard. I told the whole quay the man who beat Cassius gave me my ten back. Nobody believed the second part. Champion or not, you've got a friend on the quay.
+  text: I heard. I told the whole quay the man who beat Cesare gave me my ten back. Nobody believed the second part. Champion or not, you've got a friend on the quay.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

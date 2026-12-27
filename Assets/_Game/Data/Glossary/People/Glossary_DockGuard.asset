@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Glossary_DockGuard
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Garrick Dunn
+  _displayName: Dietmar Haas
   _group: The Company
   _role: dock guard
   _npc: {fileID: 11400000, guid: 632e37bbaafc0e040bdc036aa2bd8417, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
   _note: He guards the dock compound for the Company and signs for the barges that leave at night.
-  _laterNote: He counts the barges out twelve and chalks them ten. The other two belong to Brann.
+  _laterNote: He counts the barges out twelve and chalks them ten. The other two belong to Rocco.
   _laterNoteFact: {fileID: 11400000, guid: e2ab97600ee711a46869cf7304457d7b, type: 2}
   _appearsIn:
   - {fileID: 11400000, guid: 2254fa05d76ef664e9a5d8a4ca0d0c23, type: 2}

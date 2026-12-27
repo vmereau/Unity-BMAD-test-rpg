@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Core.RegionCatalogSO
   _regions:
   - sceneName: StartingTown
-    displayName: Alderath Camp
+    displayName: Altenau Camp
   - sceneName: Sandbox
     displayName: Sandbox
   - sceneName: TestScene

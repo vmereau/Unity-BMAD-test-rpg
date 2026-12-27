@@ -824,10 +824,10 @@ namespace Game.Editor
                     var picture = PlaceholderPicture();
                     var rows = new (string label, string details)[]
                     {
-                        ("Quicksave", "Alderath Camp · Level 4 · 12/12/2026 21:14 · played 6:42"),
-                        ("Autosave", "Alderath Camp · Level 4 · 12/12/2026 21:02 · played 6:30"),
-                        ("Slot 1", "Alderath Camp · Level 4 · 12/12/2026 20:51 · played 6:19"),
-                        ("Slot 2", "Alderath Camp · Level 2 · 11/12/2026 23:40 · played 2:05"),
+                        ("Quicksave", "Altenau Camp · Level 4 · 12/12/2026 21:14 · played 6:42"),
+                        ("Autosave", "Altenau Camp · Level 4 · 12/12/2026 21:02 · played 6:30"),
+                        ("Slot 1", "Altenau Camp · Level 4 · 12/12/2026 20:51 · played 6:19"),
+                        ("Slot 2", "Altenau Camp · Level 2 · 11/12/2026 23:40 · played 2:05"),
                         ("Slot 3", "Empty"),
                     };
                     for (int i = 0; i < rows.Length; i++)
@@ -872,7 +872,7 @@ namespace Game.Editor
 
         /// <summary>
         /// Glossary (spec-glossary-tab, 16B): every person of the catalog as met (no one dead, no later note), grouped under
-        /// the three headings, with Aldric Sorn picked and his page shown with every baked quest in Appears in.
+        /// the three headings, with Aldo Serra picked and his page shown with every baked quest in Appears in.
         /// </summary>
         private static void FillGlossary(Transform root)
         {
@@ -916,12 +916,12 @@ namespace Game.Editor
                 {
                     var row = UnityEngine.Object.Instantiate(rowPrefab, content);
                     row.Bind(entry, Game.UI.GlossaryModel.RowWord(false, entry.IsTrainer, entry.IsTrader), null);
-                    bool isPicked = entry.DisplayName == "Aldric Sorn";
+                    bool isPicked = entry.DisplayName == "Aldo Serra";
                     row.SetSelected(isPicked);
                     if (isPicked) picked = entry;
                 }
             }
-            if (picked == null) { Debug.LogWarning("[UILayoutCapture] Aldric Sorn not in the glossary catalog: no page"); return; }
+            if (picked == null) { Debug.LogWarning("[UILayoutCapture] Aldo Serra not in the glossary catalog: no page"); return; }
             page.Show(picked, getFact, _ => true, null);
         }
 
@@ -985,7 +985,7 @@ namespace Game.Editor
             if (expert != null) skills.Select(expert);
         }
 
-        /// <summary>Factions (20B): Company member, Brann's Crew shunning the Company runner (picked), the rest as listed.</summary>
+        /// <summary>Factions (20B): Company member, Rocco's Crew shunning the Company runner (picked), the rest as listed.</summary>
         private static void FillFactions(Transform root)
         {
             var screen = root.GetComponentInChildren<Game.UI.FactionScreenUI>(false);
@@ -1005,7 +1005,7 @@ namespace Game.Editor
                         card.rankLines.Add("Rank: Runner");
                         card.rankLines.Add("Ranks held: Runner");
                         break;
-                    case "Brann's Crew":
+                    case "Rocco's Crew":
                         Discover(card, Game.Factions.FactionStanding.Shunned);
                         card.shunnedBlocks.Add(new Game.UI.ShunnedBlock("They shun members of Company.", "Leaving Company lifts it."));
                         foreach (var entry in faction.Lore)
@@ -1118,7 +1118,7 @@ namespace Game.Editor
             var dialogue = root.GetComponentInChildren<Game.UI.DialogueUI>(false);
             if (dialogue == null) return;
             var so = new SerializedObject(dialogue);
-            if (so.FindProperty("_npcNameText").objectReferenceValue is TMPro.TMP_Text npcName) npcName.text = "Brann";
+            if (so.FindProperty("_npcNameText").objectReferenceValue is TMPro.TMP_Text npcName) npcName.text = "Rocco";
             if (so.FindProperty("_responseText").objectReferenceValue is TMPro.TMP_Text line)
                 line.text = "You again. Make it quick, the foreman is watching.";
             if (so.FindProperty("_nextNodeLabel").objectReferenceValue is TMPro.TMP_Text next) next.text = "Continue";

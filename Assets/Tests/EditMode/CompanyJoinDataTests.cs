@@ -12,7 +12,7 @@ using UnityEditor;
 namespace Tests.EditMode
 {
     /// <summary>
-    /// The shipped Company join content (spec-faction-7-join-the-company): the Company's faction data, Voss's audience
+    /// The shipped Company join content (spec-faction-7-join-the-company): the Company's faction data, Brossard's audience
     /// gate and its join choice, the tagged quest and the entry armor reward. Asset-level: reads the real assets.
     /// </summary>
     public class CompanyJoinDataTests
@@ -100,7 +100,7 @@ namespace Tests.EditMode
                 .Any(f => f.Quest == quest && f.QuestState == QuestState.IsFailed), "never sends the player to a dead Warden");
         }
 
-        // spec-faction-9-close-slice-1: a failed gate quest fails the audience, and Voss says so once.
+        // spec-faction-9-close-slice-1: a failed gate quest fails the audience, and Brossard says so once.
         [Test]
         public void Quest_FailsWhenAGateQuestFails()
         {

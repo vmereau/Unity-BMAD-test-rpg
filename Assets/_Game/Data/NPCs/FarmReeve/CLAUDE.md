@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/FarmReeve
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Reeve Wendel Pell — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Reeve Tellier — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Reeve Wendel Pell |
-| **Nickname / Known As** | Reeve Pell (`entityName`), Pell |
+| **Name** | Reeve Tellier |
+| **Nickname / Known As** | Reeve Tellier (`entityName`), Tellier |
 | **Profession** | Farm manager: the Company's reeve of the farm and its tithe barn |
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | Outside the east door of the manager's house, all day |
@@ -47,8 +47,8 @@
 
 ## Background
 
-Pell is a bookkeeper at heart. Every week he counts the tithe barn, and every week it is short. Not by much, just enough
-that someone is being careful. He is determined to find them, and anyone new is a suspect. He answers to Warden Voss and
+Tellier is a bookkeeper at heart. Every week he counts the tithe barn, and every week it is short. Not by much, just enough
+that someone is being careful. He is determined to find them, and anyone new is a suspect. He answers to Warden Brossard and
 is the way into the farm's work and the barn.
 
 ## Dialogue Writing Rules (NPC-specific)
@@ -63,15 +63,15 @@ The barn-theft quest `TitheBarnShortfall` (`Data/Quests/TitheBarnShortfall/`) st
 
 - `Dialogues/Shortfall/` — quest start; the sighting choice, gated on `Mem_FarmReeve_GateSeenVenn`, starts the quest
   (sets `Accepted`) and gives the "real proof" warning; `Choice_FarmReeve_Shortfall_Venn` then sets `NeedProof` and ends
-  on `Text_FarmReeve_Shortfall_VennAccept`. "I found this in Brann's stash." (shown only while holding `Item_BrannsTally`)
+  on `Text_FarmReeve_Shortfall_VennAccept`. "I found this in Rocco's stash." (shown only while holding `Item_BrannsTally`)
   hands it in on the spot: `Accepted` + `ReportedGuard` (`extraFacts`) → `Text_FarmReeve_Shortfall_Tally` → the shared
   `ShortfallReport/Text_FarmReeve_Report_Guard_2` Warden hook.
-- `Dialogues/ShortfallReport/` — open from quest start; name Venn by handing over `Item_BrannsTally`, the no-proof Venn
+- `Dialogues/ShortfallReport/` — open from quest start; name Vogel by handing over `Item_BrannsTally`, the no-proof Vogel
   line gated on `Mem_FarmReeve_GateCaught` sets `NeedProof`, Pim gated on `Mem_FarmReeve_GateDeal`.
 - `Dialogues/ShortfallAfter/` — one repeatable aftermath per ending.
 - `Dialogues/AudiencePointer/` — one-shot "Anything else, Reeve?" (`Mem_FarmReeve_AudiencePointer`): the Warden asked
-  after the player. Same gate as Voss's audience (`Data/NPCs/Warden/CLAUDE.md`), closed by its own fact, by
-  `DialogueFact_Warden_Audience_Heard` or by `QuestFact_CompanyAudience_Failed` (Voss dead, chain closed).
+  after the player. Same gate as Brossard's audience (`Data/NPCs/Warden/CLAUDE.md`), closed by its own fact, by
+  `DialogueFact_Warden_Audience_Heard` or by `QuestFact_CompanyAudience_Failed` (Brossard dead, chain closed).
 
 ---
 

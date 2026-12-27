@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FieldHand_BarnTalkAgain
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: I told you all I know, honest. Nobody watches it, and everybody's hungry. If you find him, will you tell Pell it wasn't me? He'd believe you before he believed me.
+  text: I told you all I know, honest. Nobody watches it, and everybody's hungry. If you find him, will you tell Tellier it wasn't me? He'd believe you before he believed me.
   nextNode: {fileID: 0}
   _id: 8a581aaf1cd08564e9608be42ded5650

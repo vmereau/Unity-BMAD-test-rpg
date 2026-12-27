@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Armor_Odo_Ring
   m_EditorClassIdentifier: Game::Game.Inventory.ArmorSO
   itemId: f3fa45ab11864c0e9971d235f291553c
-  itemName: Odo's Ring
+  itemName: Luc's Ring
   description: A thin copper band, worn smooth and nearly through at the back. Someone has scratched ODO inside it. Worth next to nothing, so nobody ever bothered to take it off him.
   icon: {fileID: 21300000, guid: b44bebad704b80b46b585da489086893, type: 3}
   maxStacks: 1

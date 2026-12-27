@@ -81,7 +81,7 @@ namespace Tests.EditMode
         [Test]
         public void QuestItem_TypeColumnSaysSo()
         {
-            var tally = Create<ItemSO>("Brann's Tally");
+            var tally = Create<ItemSO>("Rocco's Tally");
             tally.isQuestItem = true;
             var key = Create<KeyItemSO>("Tunnel Key");
             key.isQuestItem = true;

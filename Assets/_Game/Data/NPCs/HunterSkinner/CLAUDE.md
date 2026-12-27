@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/HunterSkinner
 
-> One of Corvin Ash's two nameless hunters. Made by the camp cast commands (`Editor/NPCs/CampCast.cs`, `Scripts/AI/NPC/CLAUDE.md` → Camp cast): change
+> One of Esteban Ibarra's two nameless hunters. Made by the camp cast commands (`Editor/NPCs/CampCast.cs`, `Scripts/AI/NPC/CLAUDE.md` → Camp cast): change
 > the table and rerun, don't edit the assets.
 
 | Field | Value |

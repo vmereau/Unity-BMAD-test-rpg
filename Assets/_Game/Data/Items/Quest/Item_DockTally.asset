@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Item_DockTally
   m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
   itemId: 5bd20b0f2d4746309765286621de3fdc
-  itemName: Brann's Dock Tally
-  description: 'A slate board chalked in Brann''s hand:
+  itemName: Rocco's Dock Tally
+  description: 'A slate board chalked in Rocco''s hand:
 
     "Foggy night. The dock man counted 12 crates and wrote down 10. Paid him 6 coin."
 

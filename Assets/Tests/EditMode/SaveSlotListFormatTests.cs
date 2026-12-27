@@ -42,14 +42,14 @@ namespace Tests.EditMode
                 {
                     slotId = "slot_1",
                     region = "StartingTown",
-                    regionName = "Alderath Camp",
+                    regionName = "Altenau Camp",
                     playerLevel = 4,
                     savedAtUtc = savedAt.ToString("o"),
                     playtimeSeconds = 3725f
                 }
             };
 
-            string expected = $"Alderath Camp · Level 4 · {SaveSlotListUI.FormatTimestamp(savedAt.ToString("o"))} · played 1:02";
+            string expected = $"Altenau Camp · Level 4 · {SaveSlotListUI.FormatTimestamp(savedAt.ToString("o"))} · played 1:02";
             Assert.AreEqual(expected, SaveSlotListUI.FormatDetails(slot, null));
         }
 
@@ -60,7 +60,7 @@ namespace Tests.EditMode
             try
             {
                 var meta = new SaveMeta { region = "StartingTown" };
-                Assert.AreEqual("Alderath Camp", SaveSlotListUI.RegionName(meta, catalog));
+                Assert.AreEqual("Altenau Camp", SaveSlotListUI.RegionName(meta, catalog));
             }
             finally { UnityEngine.Object.DestroyImmediate(catalog); }
         }
@@ -84,7 +84,7 @@ namespace Tests.EditMode
             var catalog = Catalog();
             try
             {
-                Assert.AreEqual("Alderath Camp", SaveSystem.StoredRegionName(catalog, "StartingTown"));
+                Assert.AreEqual("Altenau Camp", SaveSystem.StoredRegionName(catalog, "StartingTown"));
                 Assert.IsNull(SaveSystem.StoredRegionName(catalog, "Nowhere"), "a later catalog row must still name it");
                 Assert.IsNull(SaveSystem.StoredRegionName(null, "StartingTown"));
             }
@@ -98,7 +98,7 @@ namespace Tests.EditMode
             try
             {
                 var meta = new SaveMeta { region = "StartingTown", regionName = RegionCatalogSO.UNKNOWN_PLACE };
-                Assert.AreEqual("Alderath Camp", SaveSlotListUI.RegionName(meta, catalog));
+                Assert.AreEqual("Altenau Camp", SaveSlotListUI.RegionName(meta, catalog));
             }
             finally { UnityEngine.Object.DestroyImmediate(catalog); }
         }
@@ -113,7 +113,7 @@ namespace Tests.EditMode
         private static RegionCatalogSO Catalog()
         {
             var catalog = UnityEngine.ScriptableObject.CreateInstance<RegionCatalogSO>();
-            catalog.SetRegions(new[] { new RegionCatalogSO.Entry { sceneName = "StartingTown", displayName = "Alderath Camp" } });
+            catalog.SetRegions(new[] { new RegionCatalogSO.Entry { sceneName = "StartingTown", displayName = "Altenau Camp" } });
             return catalog;
         }
 
@@ -174,13 +174,13 @@ namespace Tests.EditMode
         public void FormatLastSave_ValidSave_NamesSlotRegionAndAge()
         {
             var slot = ValidSlot(Now.AddMinutes(-4).ToString("o"));
-            Assert.AreEqual("Last save: Slot 1 · Alderath Camp · 4 minutes ago", SaveSlotListUI.FormatLastSave(slot, null, Now));
+            Assert.AreEqual("Last save: Slot 1 · Altenau Camp · 4 minutes ago", SaveSlotListUI.FormatLastSave(slot, null, Now));
         }
 
         [Test]
         public void FormatLastSave_BadTimestamp_LeavesTheAgeOut()
         {
-            Assert.AreEqual("Last save: Slot 1 · Alderath Camp", SaveSlotListUI.FormatLastSave(ValidSlot("garbage"), null, Now));
+            Assert.AreEqual("Last save: Slot 1 · Altenau Camp", SaveSlotListUI.FormatLastSave(ValidSlot("garbage"), null, Now));
         }
 
         [Test]
@@ -197,7 +197,7 @@ namespace Tests.EditMode
             slotId = GameConstants.SAVE_MANUAL_SLOT_PREFIX + "1",
             exists = true,
             isValid = true,
-            meta = new SaveMeta { slotId = "slot_1", region = "StartingTown", regionName = "Alderath Camp", playerLevel = 4, savedAtUtc = savedAt },
+            meta = new SaveMeta { slotId = "slot_1", region = "StartingTown", regionName = "Altenau Camp", playerLevel = 4, savedAtUtc = savedAt },
         };
     }
 }

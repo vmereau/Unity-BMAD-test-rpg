@@ -368930,7 +368930,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _nameTag
-      value: Tam's bed
+      value: Fabien's bed
       objectReference: {fileID: 0}
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _npcApproach
@@ -463707,7 +463707,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _nameTag
-      value: Osric's bed
+      value: Vogel's bed
       objectReference: {fileID: 0}
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _npcApproach
@@ -501874,7 +501874,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4337777753193801801, guid: a94b10553cd3eb14fb173a9a0f1b381f, type: 3}
       propertyPath: _nameTag
-      value: Odo
+      value: Luc
       objectReference: {fileID: 0}
     - target: {fileID: 4337777753193801801, guid: a94b10553cd3eb14fb173a9a0f1b381f, type: 3}
       propertyPath: _interactPrompt
@@ -514607,7 +514607,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _nameTag
-      value: Edwy's bed
+      value: Emil's bed
       objectReference: {fileID: 0}
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _npcApproach
@@ -611508,7 +611508,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _nameTag
-      value: Osgar's bed
+      value: Basile's bed
       objectReference: {fileID: 0}
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _npcApproach
@@ -617984,7 +617984,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _nameTag
-      value: Edric's bed
+      value: Rainer's bed
       objectReference: {fileID: 0}
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _npcApproach
@@ -659451,7 +659451,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _nameTag
-      value: Bren's bed
+      value: Stefan's bed
       objectReference: {fileID: 0}
     - target: {fileID: 1539838352003052425, guid: e3fdefe78aca0374caac597a4bc0ca22, type: 3}
       propertyPath: _npcApproach

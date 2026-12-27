@@ -8,8 +8,8 @@ using UnityEditor;
 namespace Tests.EditMode
 {
     /// <summary>
-    /// spec-arena-fights-8-champion-lines: once Cassius is beaten, camp NPCs (Hobb, Aldric, Jean, then Gorm, Cassius and Ebb)
-    /// have a one-shot topic about the new champion; Ebb's depends on whether the player gave him his fee back. Reads the
+    /// spec-arena-fights-8-champion-lines: once Cesare is beaten, camp NPCs (Hobb, Aldo, Jean, then Gregor, Cesare and Nando)
+    /// have a one-shot topic about the new champion; Nando's depends on whether the player gave him his fee back. Reads the
     /// real assets.
     /// </summary>
     public class ArenaChampionLinesTests

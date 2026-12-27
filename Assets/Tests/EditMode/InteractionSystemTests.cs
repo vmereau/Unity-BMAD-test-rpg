@@ -178,10 +178,10 @@ namespace Tests.EditMode
         {
             // e.g. a sneaking player steps into pickpocket reach: same verb, the "Too far from target" reason goes
             var stub = new StubInteractable();
-            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Pickpocket", "Tam", false, "Too far from target",
-                                                           stub, "Pickpocket", "Tam", true, ""));
-            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Pickpocket", "Tam", false, "Too far from target",
-                                                           stub, "Pickpocket", "Tam", false, ""));
+            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Pickpocket", "Fabien", false, "Too far from target",
+                                                           stub, "Pickpocket", "Fabien", true, ""));
+            Assert.IsTrue(InteractionFocus.HasFocusChanged(stub, "Pickpocket", "Fabien", false, "Too far from target",
+                                                           stub, "Pickpocket", "Fabien", false, ""));
         }
 
         // ── Liveness ───────────────────────────────────────────────────────────

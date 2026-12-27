@@ -13,8 +13,8 @@ using UnityEditor;
 namespace Tests.EditMode
 {
     /// <summary>
-    /// The shipped gang join content (spec-faction-8-join-the-crew): Brann's Crew faction data and reveal beats, the
-    /// Company / gang exclusive pair, Brann's ledger and its tagged quest, Ketch's pointer, Brann's fine topic and the
+    /// The shipped gang join content (spec-faction-8-join-the-crew): Rocco's Crew faction data and reveal beats, the
+    /// Company / gang exclusive pair, Rocco's ledger and its tagged quest, Ketch's pointer, Rocco's fine topic and the
     /// CompanyPaper migration (Company membership closes every gang offer). Asset-level: reads the real assets.
     /// </summary>
     public class GangJoinDataTests
@@ -59,7 +59,7 @@ namespace Tests.EditMode
         {
             var gang = Load<FactionSO>(GANG);
             Assert.AreEqual("gang", gang.FactionId);
-            Assert.AreEqual("Brann's Crew", gang.factionName);
+            Assert.AreEqual("Rocco's Crew", gang.factionName);
             Assert.IsFalse(gang.KnownFromStart);
             CollectionAssert.AreEquivalent(s_revealFacts, gang.RevealFacts.Select(f => f.name));
             Assert.AreEqual(FactionStanding.Neutral, gang.InitialStanding);
@@ -233,12 +233,12 @@ namespace Tests.EditMode
             {
                 var quest = Load<QuestSO>($"{DATA}Quests/{id}/Quest_{id}.asset");
                 Assert.IsTrue(quest.failedParts.Any(p => p.fact == refused), id + " keeps the betrayal rule");
-                // Story 9 moved the membership part onto the latch fact (Voss's accept, set with the membership): one entry.
+                // Story 9 moved the membership part onto the latch fact (Brossard's accept, set with the membership): one entry.
                 Assert.IsTrue(quest.failedParts.Any(p => p.fact == Load<DialogueFact>(AUDIENCE_JOINED) && !string.IsNullOrEmpty(p.entry)), id);
             }
         }
 
-        // spec-faction-9-close-slice-1: leaving the Company never reopens Brann's work (latched on Voss's accept fact).
+        // spec-faction-9-close-slice-1: leaving the Company never reopens Rocco's work (latched on Brossard's accept fact).
         [Test]
         public void Latch_EveryCompanyMemberClosingAlsoReadsTheStoredJoin()
         {
@@ -252,7 +252,7 @@ namespace Tests.EditMode
                 memories++;
                 Assert.That(memory.invalidationConditions, Has.Member(joined), memory.name);
             }
-            Assert.AreEqual(17, memories, "Brann's 12 + Ketch's pointer + WardenSide + Hobb's runner idea + Hobb's and Keel's weapon rule, nowhere else");
+            Assert.AreEqual(17, memories, "Rocco's 12 + Ketch's pointer + WardenSide + Hobb's runner idea + Hobb's and Conti's weapon rule, nowhere else");
 
             foreach (var id in s_gateQuests)
             {
@@ -307,7 +307,7 @@ namespace Tests.EditMode
             Assert.That(Load<NPCMemoryEntrySO>(path).invalidationConditions, Has.Member(Load<FactionMemberFact>(COMPANY_MEMBER)));
         }
 
-        // CAP-5: quests in progress keep working while the gang shuns the player (Brann / Ketch serve it now).
+        // CAP-5: quests in progress keep working while the gang shuns the player (Rocco / Ketch serve it now).
         [TestCase("StashOwner/Dialogues/Paper/Start_StashOwner_Paper", "CompanyPaper")]
         [TestCase("StashOwner/Dialogues/GateReport/Start_StashOwner_GateReport_Clean", "GatePayment")]
         [TestCase("StashOwner/Dialogues/GateReport/Start_StashOwner_GateReport_Short", "GatePayment")]

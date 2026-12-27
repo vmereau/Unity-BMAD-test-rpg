@@ -34,7 +34,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: What's Corvin like to work for?
+  - text: What's Esteban like to work for?
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: b0491454e4ab1e3489a058b5b0f05f14, type: 2}
     closesDialogue: 0

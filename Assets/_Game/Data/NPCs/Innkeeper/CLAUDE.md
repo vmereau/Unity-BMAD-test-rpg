@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Innkeeper
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Hugh Tarrow, the innkeeper — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Gaspard Bonnet, the innkeeper — read it before writing any dialogue, memory or behaviour for this NPC.
 >
 > **Provisional:** generic for now; the user designs him in detail later. World sheet: `docs/World/NPCs/npc-029-hugh-tarrow.md`.
 
@@ -10,8 +10,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Hugh Tarrow |
-| **Nickname / Known As** | Hugh; "the innkeeper" |
+| **Name** | Gaspard Bonnet |
+| **Nickname / Known As** | Gaspard; "the innkeeper" |
 | **Profession** | Innkeeper of The Short Measure |
 | **Faction / Affiliation** | Neutral: the house stands on the Company's ground, he is not its man (`Faction` Neutral) |
 | **Location** | The Short Measure, on the fort road: kitchen 07–09, bar 09–24, his room upstairs 00–07 (restricted) |
@@ -58,7 +58,7 @@ He keeps the one house in camp where workers and guards drink under the same roo
 - Sentences may run on a little: he likes to talk, and he is good company
 - He never repeats what he overheard, only what everybody already says
 - No shop, no paid bed yet: no line may promise one
-- He runs no trade behind the counter: he is no second Aldric Sorn
+- He runs no trade behind the counter: he is no second Aldo Serra
 
 ---
 

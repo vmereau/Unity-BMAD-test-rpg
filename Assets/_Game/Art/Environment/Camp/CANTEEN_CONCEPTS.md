@@ -5,7 +5,7 @@
 > whose wood and roof this building shares: `WAREHOUSE_CONCEPTS.md`. Spec: `spec-area-1-canteen-cookhouse`.
 
 The canteen is where the camp's workers are fed, west of the punishment square (`Area1_Blockout/TentCamp/Canteen`,
-around (−15, 18)). Aldric (Cook) and Tob (KitchenHand) spend their day here. Before this pack it was a graybox:
+around (−15, 18)). Aldo (Cook) and Tonio (KitchenHand) spend their day here. Before this pack it was a graybox:
 an open-fronted box, a canvas bay and a few kit tables. This pack fixes its look before the build: seven captures
 with temporary massing shapes, one image-to-image prompt per capture, and the facts the build must keep.
 
@@ -21,7 +21,7 @@ what changed is listed under *As built*.
 - **Who built it.** The Company, for its own convenience: fed workers work. It is better built than the huts
   (squared posts, tight boards, a real roof) and plainer than the warehouse. Same wood family, weathered, never new.
 - **The cookhouse.** One building, 9 × 5.5 m, long side to the square. The south room is the kitchen: a rubble
-  hearth with a clay-and-rubble chimney on the inner wall, a work table, shelves, Tob's pallet in a corner, and a
+  hearth with a clay-and-rubble chimney on the inner wall, a work table, shelves, Tonio's pallet in a corner, and a
   serving hatch with a counter and a propped shutter toward the square. The north room is the store: shelves, casks,
   sacks, hanging meat. Its only ways in are an inner door from the kitchen and a wide delivery door at the back.
 - **The store is off limits** to the player at all hours (owners: both cooks). The kitchen is not.
@@ -218,7 +218,7 @@ Constraints:
   `NPC_KitchenHand`, all hours, under `RestrictedAreas`.
 - **Things that move with the build**: `CookingStation_Fireplace` (−9.4, 21.2) → the porch; `KitchenHandBed` → the
   kitchen's south-west corner; `Spot_Cook_Night` (−14.5, 23.3) is inside the future store and moves to the kitchen;
-  Tob's stand spot (−10.6, 22.3) → behind the counter; Aldric's (−6, 20) → in front of the hatch;
+  Tonio's stand spot (−10.6, 22.3) → behind the counter; Aldo's (−6, 20) → in front of the hatch;
   `Decor/SM_cartB_a1` → the alley; `SM_Trough` (−20, 16) stays or goes to the work corner.
 - **Removed by the build**: `TentCamp/Canteen/worker-canteen`, `worker-dining`, and the kit sets under `Camp/Canteen`.
 - `walkway-canteen` (layout road (−2, 20) → (−9, 23), tool-owned, no visible boards today) ends short of the hatch.
@@ -272,7 +272,7 @@ template lists (sacks, crate, firewood, fish rack) against the nearest wall.
 - The fish rack stands at the south end of the alley, on levelled ground (world (-20.3, 13.3)), not on the bank by
   the palisade. The wood corner (three firewood stacks) is on the unlevelled strip against the palisade; the chopping block
   stands at the porch's open east end.
-- The Cook's night spot is in the kitchen between the hearth and the store's door, not in a corner: Tob's pallet has
+- The Cook's night spot is in the kitchen between the hearth and the store's door, not in a corner: Tonio's pallet has
   the south-west corner.
 - The tally board is plain boards (no chalk marks); no window in the kitchen's west wall; no shelves on the store's
   east wall (the inner door's leaf stands there).

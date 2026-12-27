@@ -643,7 +643,7 @@ safe communities in the wilderness.
 **Relationships:** Hate the Company and the Kingdom alike. Cautious of independent factions.
 No link with the camp's gang, which does not care about them, or with the bandits.
 Potentially allies to players who earn trust.
-**What the Company knows:** Voss and the Company know that they exist. They don't know
+**What the Company knows:** Brossard and the Company know that they exist. They don't know
 where their camp is, and don't think they are a threat. They don't talk about it openly.
 They suspect that there is a ring in the starting camp, but not who is in it.
 *(Decided 2026-12-24, to be designed further.)*

@@ -77,7 +77,7 @@ namespace Tests.EditMode
             _state = new PlayerFactionState(_catalog, f => _trueFacts.Contains(f));
 
             _voss = Make<NPCEntity>("NPC_Warden");
-            _voss.entityName = "Voss";
+            _voss.entityName = "Brossard";
             _company.InitFineForTest(_voss, 50, 25);
         }
 
@@ -144,14 +144,14 @@ namespace Tests.EditMode
         public void ShunnedBeforeReveal_NamesTheCardWithCauseAndFix()
         {
             var brann = Make<NPCEntity>("NPC_StashOwner");
-            brann.entityName = "Brann";
+            brann.entityName = "Rocco";
             _gang.InitFineForTest(brann, 40, 20);
             _state.RecordWitnessedMurder(new List<FactionSO> { _gang }); // no reveal fact true
             var card = Card(_gang);
             Assert.IsTrue(card.discovered, "spec-faction-8: a faction that shuns the player is never '? ? ?'");
             Assert.AreEqual("Gang", card.name);
             Assert.AreEqual("Shunned", card.standingLabel);
-            Assert.AreEqual("Pay the fine (40g) to Brann.", card.shunnedBlocks.Single().fix);
+            Assert.AreEqual("Pay the fine (40g) to Rocco.", card.shunnedBlocks.Single().fix);
         }
 
         [Test]
@@ -215,7 +215,7 @@ namespace Tests.EditMode
             Assert.AreEqual("Shunned", card.standingLabel);
             Assert.AreEqual(1, card.shunnedBlocks.Count);
             Assert.AreEqual("Murder witnessed.", card.shunnedBlocks[0].cause);
-            Assert.AreEqual("Pay the fine (75g) to Voss.", card.shunnedBlocks[0].fix);
+            Assert.AreEqual("Pay the fine (75g) to Brossard.", card.shunnedBlocks[0].fix);
         }
 
         [Test]
@@ -226,7 +226,7 @@ namespace Tests.EditMode
             _state.RecordWitnessedMurder(new FactionSO[0], _company, null); // unnamed: left out
             _state.RecordWitnessedMurder(new FactionSO[0], _company, "Worker");
             Assert.AreEqual("Murder witnessed: Ketch, Worker, Worker.", Card(_company).shunnedBlocks.Single().cause);
-            Assert.AreEqual("Pay the fine (125g) to Voss.", Card(_company).shunnedBlocks.Single().fix, "4 records: 50 + 3 × 25");
+            Assert.AreEqual("Pay the fine (125g) to Brossard.", Card(_company).shunnedBlocks.Single().fix, "4 records: 50 + 3 × 25");
             _trueFacts.Add(_revealFact);
             Assert.AreEqual("Murder witnessed: Ketch.", Card(_gang).shunnedBlocks.Single().cause);
         }
@@ -237,7 +237,7 @@ namespace Tests.EditMode
             _state.SetEarnedShunned(_company, true);
             var block = Card(_company).shunnedBlocks.Single();
             Assert.AreEqual("You have been cast out.", block.cause);
-            Assert.AreEqual("Pay the fine (50g) to Voss.", block.fix);
+            Assert.AreEqual("Pay the fine (50g) to Brossard.", block.fix);
         }
 
         [Test]
@@ -256,7 +256,7 @@ namespace Tests.EditMode
             typeof(NPCEntity).GetField("_killedFact", System.Reflection.BindingFlags.Instance |
                 System.Reflection.BindingFlags.NonPublic).SetValue(_voss, killed);
             _state.RecordWitnessedMurder(new[] { _company });
-            Assert.AreEqual("Pay the fine (50g) to Voss.", Card(_company).shunnedBlocks.Single().fix, "alive");
+            Assert.AreEqual("Pay the fine (50g) to Brossard.", Card(_company).shunnedBlocks.Single().fix, "alive");
 
             _trueFacts.Add(killed);
             Assert.IsTrue(_state.IsAuthorityDead(_company));
@@ -271,7 +271,7 @@ namespace Tests.EditMode
             var card = Card(_company);
             Assert.AreEqual("Shunned", card.standingLabel);
             Assert.IsEmpty(card.rankLines);
-            Assert.AreEqual("Pay the fine (50g) to Voss.", card.shunnedBlocks.Single().fix);
+            Assert.AreEqual("Pay the fine (50g) to Brossard.", card.shunnedBlocks.Single().fix);
         }
 
         [Test]
@@ -330,7 +330,7 @@ namespace Tests.EditMode
             foreach (var card in FactionScreenModel.Build(_state))
             {
                 string text = AllText(card);
-                StringAssert.DoesNotContain("Voss", text, card.name);
+                StringAssert.DoesNotContain("Brossard", text, card.name);
                 StringAssert.DoesNotContain("Warden", text, card.name);
                 StringAssert.DoesNotContain("Title_r3", text, card.name);
                 if (card.faction != _company) StringAssert.DoesNotContain("Company", text, card.name);

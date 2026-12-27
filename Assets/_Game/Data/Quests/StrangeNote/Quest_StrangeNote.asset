@@ -14,17 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: StrangeNote
   title: Strange Note
-  giver: Aldric
-  description: 'I found a note in a chest in the canteen store: "If you read this, come see me. Aldric." Do I mention the note to Aldric, the camp''s cook?'
+  giver: Aldo
+  description: 'I found a note in a chest in the canteen store: "If you read this, come see me. Aldo." Do I mention the note to Aldo, the camp''s cook?'
   startPart:
     fact: {fileID: 11400000, guid: 0db9bdc9474aa184d89294fe3b3b6e2a, type: 2}
-    entry: I took a note from a chest in the canteen store. Aldric wants to see whoever reads it.
+    entry: I took a note from a chest in the canteen store. Aldo wants to see whoever reads it.
   completedParts:
   - fact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
-    entry: I told Aldric about his note. He has a use for quick hands, and he's willing to teach me.
+    entry: I told Aldo about his note. He has a use for quick hands, and he's willing to teach me.
   failedParts:
   - fact: {fileID: 11400000, guid: 5d8dd24d8ae0bee4a91ac3264c98cfe5, type: 2}
-    entry: Aldric is dead. Whatever he wanted from me, I'll never know.
+    entry: Aldo is dead. Whatever he wanted from me, I'll never know.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps: []

@@ -45,33 +45,33 @@ namespace Game.Editor.NPCs
         /// <summary>Display names given late: changed only while the asset still has the old one.</summary>
         internal static readonly (string path, string was, string name)[] Renames =
         {
-            ($"{CampCast.NPCS}/Storekeeper/NPC_Storekeeper.asset", "Storekeeper", "Ambrose Keel"),
-            ($"{CampCast.NPCS}/BlackSmith/NPC_Blacksmith.asset", "Blacksmith", "Edric"),
+            ($"{CampCast.NPCS}/Storekeeper/NPC_Storekeeper.asset", "Storekeeper", "Donato Conti"),
+            ($"{CampCast.NPCS}/BlackSmith/NPC_Blacksmith.asset", "Blacksmith", "Rainer"),
         };
 
         /// <summary>New people of the glossary, each listed after the last entry of his group. <c>npc</c> = his folder under <c>Data/NPCs</c>; a man of
         /// another tool's cast is found by it too.</summary>
         internal static readonly (string npc, string name, string group, string role, string note)[] People =
         {
-            ("Innkeeper", "Hugh Tarrow", "The camp", "innkeeper of The Short Measure",
+            ("Innkeeper", "Gaspard Bonnet", "The camp", "innkeeper of The Short Measure",
                 "He keeps the tavern in the Company yard: pours, sweeps and goes up last. Anyone may sit in the big room. The guards have their corner."),
-            ("Doctor", "Lambert Sayle", "The camp", "doctor at the sick house",
+            ("Doctor", "Lambert Sorel", "The camp", "doctor at the sick house",
                 "He runs the sick house by the timber yard. Before him it was the carpenter who set the bones."),
             ("Carpenter", "Marten", "The camp", "carpenter at the timber yard",
                 "He makes the coffins, and the crutches. He set the camp's bones until the doctor came."),
-            ("Wat", "Wat", "The camp", "quarryman, out of work",
+            ("Wat", "Walter", "The camp", "quarryman, out of work",
                 "His back gave out at the quarry, and they moved him to the Wretches' Corner. He sits by the fire there all day."),
-            ("Jory", "Jory", "The camp", "quarryman with a bad knee",
-                "He sits with Wat in the Wretches' Corner and does the talking for both of them. He's sure things are about to get better."),
-            ("Colm", "Colm", "The camp", "porter on the quay",
+            ("Jory", "Pascal", "The camp", "quarryman with a bad knee",
+                "He sits with Walter in the Wretches' Corner and does the talking for both of them. He's sure things are about to get better."),
+            ("Colm", "Jordi", "The camp", "porter on the quay",
                 "He carries crates between the fishery and the quay. He's worked on the water for two years and can't swim."),
-            ("Piers", "Piers", "The camp", "sawyer at the timber yard",
-                "He works the top of the big saw. Emmet works the other end."),
-            ("Emmet", "Emmet", "The camp", "sawyer at the timber yard",
-                "He works the bottom of the big saw, with Piers on top."),
+            ("Piers", "Sylvain", "The camp", "sawyer at the timber yard",
+                "He works the top of the big saw. Remi works the other end."),
+            ("Emmet", "Remi", "The camp", "sawyer at the timber yard",
+                "He works the bottom of the big saw, with Sylvain on top."),
             ("Ansel", "Ansel", "The camp", "woodcutter in the East Court",
                 "He splits firewood in the East Court and sleeps in the bunkhouse there. When he can."),
-            ("NightGuard", "Wilf", "The Company", "guard, night patrol",
+            ("NightGuard", "Wim", "The Company", "guard, night patrol",
                 "He should be patrolling the fields at night. He sleeps in the East Court bunkhouse, in any bed he likes."),
         };
 
@@ -275,7 +275,7 @@ namespace Game.Editor.NPCs
             var keel = AssetDatabase.LoadAssetAtPath<GlossaryEntrySO>($"{PEOPLE}/Glossary_Storekeeper.asset");
             if (keel == null) return;
             var shop = new SerializedObject(keel);
-            if (shop.FindProperty("_displayName").stringValue == "The Storekeeper") shop.FindProperty("_displayName").stringValue = "Ambrose Keel";
+            if (shop.FindProperty("_displayName").stringValue == "The Storekeeper") shop.FindProperty("_displayName").stringValue = "Donato Conti";
             if (shop.FindProperty("_note").stringValue == KEEL_WAS) shop.FindProperty("_note").stringValue = KEEL_NOTE;
             if (shop.ApplyModifiedPropertiesWithoutUndo()) report.Add("Glossary_Storekeeper: his name and his store");
         }

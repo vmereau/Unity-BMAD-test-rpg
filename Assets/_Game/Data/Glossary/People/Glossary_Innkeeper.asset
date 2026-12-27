@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_Innkeeper
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Hugh Tarrow
+  _displayName: Gaspard Bonnet
   _group: The camp
   _role: innkeeper of The Short Measure
   _npc: {fileID: 11400000, guid: 3cca775543d98f04db543f4326cc35aa, type: 2}

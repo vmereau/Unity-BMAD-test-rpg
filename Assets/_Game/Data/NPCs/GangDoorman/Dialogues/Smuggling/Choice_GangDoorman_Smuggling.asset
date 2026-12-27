@@ -16,7 +16,7 @@ MonoBehaviour:
   nextNode: {fileID: 0}
   _id: 2dc09b805d308f048826e87eb281209e
   choices:
-  - text: Brann docked you two for sleeping on watch. It's in his tally.
+  - text: Rocco docked you two for sleeping on watch. It's in his tally.
     requiredMemory: {fileID: 11400000, guid: ff90fb49596379e4282e41e4a0d5dd97, type: 2}
     nextNode: {fileID: 11400000, guid: c26614489fedc5b4ea5fa29edb0d9faf, type: 2}
     dialogueFact: {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}

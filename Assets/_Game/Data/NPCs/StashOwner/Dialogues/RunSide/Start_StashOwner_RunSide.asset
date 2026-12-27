@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_StashOwner_RunSide
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Voss has me asking about his cargo.
+  text: Brossard has me asking about his cargo.
   nextNode: {fileID: 11400000, guid: e08c04423efb2d7409e6b72759fbfebb, type: 2}
   _id: 7d2711b0f967a2a4881fd143f9cf1933
   dialogueFact: {fileID: 0}

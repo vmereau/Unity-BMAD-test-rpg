@@ -12,10 +12,10 @@
 | `ArenaMatch` | Scene component (StartingTown `Area1_Blockout/FightPit/Arena`, at the ring centre): sign-up → challenge → fight → end, for the next fight of its ladder |
 | `ArenaRules` | **Static, pure.** Next fight (dead men skipped), rung reached, how a running fight ends, forfeit, ring limit (`ArenaRulesTests`) |
 | `ArenaSparring` | Plain class owned by `ArenaMatch`: two men at a time spar in the ring while no fight is on (Sparring below) |
-| `ScriptableObjects/World/ArenaSparSO` | The pairs, bouts per turn, bout / rest lengths, marks, drift, delays (`Data/Arena/ArenaSpar_Area1`: Ebb and Gorm, then two nameless workers of the evening crowd, `CampWorker_Quarry` and `_Field`; never Jean, who must stay free to talk and train), referenced by the ladder's `spar` (none = no sparring) |
+| `ScriptableObjects/World/ArenaSparSO` | The pairs, bouts per turn, bout / rest lengths, marks, drift, delays (`Data/Arena/ArenaSpar_Area1`: Nando and Gregor, then two nameless workers of the evening crowd, `CampWorker_Quarry` and `_Field`; never Jean, who must stay free to talk and train), referenced by the ladder's `spar` (none = no sparring) |
 | `ScriptableObjects/World/ArenaFightSO` | One rung: fighter (`NPCEntity`, his `KilledFact` = `DeadFact`), sign-up signal, challenge signal, won fact, signed-up fact, purse fact (the organiser's purse topic fact; `Data/Arena/ArenaFight_<Fighter>`) |
-| `ScriptableObjects/World/ArenaLadderSO` | The rungs in order (`Data/Arena/ArenaLadder_Area1`: Ebb, Gorm, Jean, Cassius); `ReadState` reads each rung's won / dead (/ paid) facts |
-| `ScriptableObjects/Facts/ArenaRungReachedFact` | Computed `Arena.Reached.<fight>`: every earlier rung of its ladder is closed out, i.e. won **and its purse claimed** (`purseFact`; none = paid), or its man dead unbeaten (spec-arena-silas-dialogue-pass: the next fight waits for the last purse). `ArenaRules.NextFight` (the match) ignores the purse. Pull-only (memory conditions only, V27); gates Silas's sign-up and dead-man topics |
+| `ScriptableObjects/World/ArenaLadderSO` | The rungs in order (`Data/Arena/ArenaLadder_Area1`: Nando, Gregor, Jean, Cesare); `ReadState` reads each rung's won / dead (/ paid) facts |
+| `ScriptableObjects/Facts/ArenaRungReachedFact` | Computed `Arena.Reached.<fight>`: every earlier rung of its ladder is closed out, i.e. won **and its purse claimed** (`purseFact`; none = paid), or its man dead unbeaten (spec-arena-silas-dialogue-pass: the next fight waits for the last purse). `ArenaRules.NextFight` (the match) ignores the purse. Pull-only (memory conditions only, V27); gates Florian's sign-up and dead-man topics |
 | `ArenaCrowd` | Scene component beside `ArenaMatch`: takes its fixed list of free spectators to their spots during a fight, sends them back (Crowd below). The men, clips and lines are the shared `CrowdGathering` (`Scripts/World/Crowd/CLAUDE.md`) |
 | `ScriptableObjects/World/CrowdSO` | The crowd asset (was `ArenaCrowdSO`, same script GUID): spectators (in spot order), one reaction per `CrowdEvent`, watch clips, timings (`Data/Arena/ArenaCrowd_Area1`, `CrowdDataTests`) |
 | `ScriptableObjects/Facts/BareHandedFact` | Computed `Player.BareHanded`: nothing in Armor / Helmet (work clothes count), Weapon or Offhand (rings, necklace allowed) |
@@ -28,10 +28,10 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
 
 - **Next fight** = first rung neither won nor its man dead (`ArenaRules.NextFight(won, dead)`); none left = the chain is
   over (the champion beaten or dead).
-- **A dead man is skipped:** his sign-up topic is closed by his `KilledFact`, and Silas's one-shot `Mem_Silas_Dead_<Fighter>`
+- **A dead man is skipped:** his sign-up topic is closed by his `KilledFact`, and Florian's one-shot `Mem_Silas_Dead_<Fighter>`
   ("What about X?", unlock reached + dead, closed by the won fact) stands in for the fight. His quest never starts.
 - **One quest per fight** (`docs/World/Quests/Arena<Fighter>.md`): start = the paid choice's `DialogueFact_Silas_SignUp_<Fighter>_Paid`,
-  completed = the won fact, failed = his or Silas's `KilledFact`; no steps; XP 50 / 100 / 150 / 250 via
+  completed = the won fact, failed = his or Florian's `KilledFact`; no steps; XP 50 / 100 / 150 / 250 via
   `PlayerReward_Arena<Fighter>_Completed`. A loss or forfeit leaves it open: signing up again pays the fee again.
 - **Per-fight signed-up fact:** `ArenaMatch` sets the shared `WorldFact_Arena_SignedUp` (closes every sign-up topic) and the
   fight's own `signedUpFact` (opens only that man's fight topics), clears both on release.
@@ -43,7 +43,7 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
 
 ## Flow
 
-1. **Sign-up:** the organiser's topic (Silas, `Mem_Silas_SignUp_<Fighter>`, unlocked by `HourWindowFact_Arena_19_23` + the rung's `ArenaRungReachedFact` + `DialogueFact_Silas_Introduced`, the reply that ends his "Who are you?") has a
+1. **Sign-up:** the organiser's topic (Florian, `Mem_Silas_SignUp_<Fighter>`, unlocked by `HourWindowFact_Arena_19_23` + the rung's `ArenaRungReachedFact` + `DialogueFact_Silas_Introduced`, the reply that ends his "Who are you?") has a
    choice with `goldCost` (the fee, paid before the signal) and `signal` = the fight's `signUpSignal`. `ArenaMatch` hears it on
    `OnDialogueSignal` only for the **next** fight (first neither won nor its man dead): sets `WorldFact_Arena_SignedUp` and the fight's `signedUpFact`, suspends the fighter's `NpcRoutine` and sends him to
    `_waitSpot` (`SetRoutineTarget`). A fighter not loaded (`PersistentID.TryGetActive`) = warning, fee lost.
@@ -118,11 +118,11 @@ fight / not-ready topics, a quest `Arena<Fighter>` and its XP reward). `ArenaLad
 
 ## Champion lines (spec-arena-fights-8-champion-lines)
 
-- Once `WorldFact_Arena_Won_Cassius` is set, Hobb, Aldric (after his intro), Jean (after his Respect topic), Gorm, Cassius
-  and Ebb each have a one-shot `Champion` topic
+- Once `WorldFact_Arena_Won_Cassius` is set, Hobb, Aldo (after his intro), Jean (after his Respect topic), Gregor, Cesare
+  and Nando each have a one-shot `Champion` topic
   (`Mem_<Folder>_Champion`, closed by `DialogueFact_<Folder>_Champion`). Nothing else changes. Data only; another speaker is
-  a memory and a topic, checked by `ArenaChampionLinesTests` (at least three). Ebb has two versions by his fee plea's answer
-  (`_Repaid` / `_ToldOff`, sharing one heard-fact), none while it is unanswered. A Cassius killed before he was beaten makes no champion: no lines (one
+  a memory and a topic, checked by `ArenaChampionLinesTests` (at least three). Nando has two versions by his fee plea's answer
+  (`_Repaid` / `_ToldOff`, sharing one heard-fact), none while it is unanswered. A Cesare killed before he was beaten makes no champion: no lines (one
   killed after the knockout still lost, and the lines stay). They don't say when it happened, so they hold on any later day.
 
 ## Rules

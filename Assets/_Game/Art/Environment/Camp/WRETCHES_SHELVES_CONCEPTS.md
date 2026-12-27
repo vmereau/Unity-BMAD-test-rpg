@@ -239,7 +239,7 @@ Constraints:
   1.2 m or more north of it. Check `Lane_L_*` paths after the rebake.
 - **Kept clear:** `Spot_QuarryWorker_Night` (−7.2, 37.8) at the fire; the walk from the fire past the lean-to to the
   latrine (−10, 48.7); 1.9 m between the ramp and the moved shell huts.
-- **Not touched:** the Sites-owned `Latrine`, the palisade panels, `ArrivalGate`, Bren's hut `worker-hut-02 (5)`, the
+- **Not touched:** the Sites-owned `Latrine`, the palisade panels, `ArrivalGate`, Stefan's hut `worker-hut-02 (5)`, the
   east row `worker-hut-16`–`18`, the south-west groups of `WretchesCorner`.
 - **The burrow is a terrain hole** (cells of 1 m): its sides, roof and back are modelled. The back wall stands
   before the palisade's line (z 52.4); behind it, about 2 m of earth to the compound side. Opening it is a later spec.

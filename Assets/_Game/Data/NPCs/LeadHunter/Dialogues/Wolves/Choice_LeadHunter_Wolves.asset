@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_LeadHunter_Wolves
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: I've a whole region to cover, and only a handful of men who can hunt a wolf. The rest can skin a deer, once somebody else has killed it. So Pell has to wait, like everybody else.
+  text: I've a whole region to cover, and only a handful of men who can hunt a wolf. The rest can skin a deer, once somebody else has killed it. So Tellier has to wait, like everybody else.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

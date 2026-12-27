@@ -11,10 +11,10 @@ using UnityEditor;
 namespace Tests.EditMode
 {
     /// <summary>
-    /// spec-arena-fights-6-full-ladder: the shipped Area 1 ladder (Ebb, Gorm, Jean, then the champion Cassius). Each rung
-    /// is offered by Silas once the rung is reached, costs its fee, pays its purse once after the win, and has its own quest
-    /// (started by the paid sign-up, completed by the win, failed by the man's or Silas's death) paying its XP once. A dead
-    /// man gets Silas's one-shot line instead. Reads the real assets.
+    /// spec-arena-fights-6-full-ladder: the shipped Area 1 ladder (Nando, Gregor, Jean, then the champion Cesare). Each rung
+    /// is offered by Florian once the rung is reached, costs its fee, pays its purse once after the win, and has its own quest
+    /// (started by the paid sign-up, completed by the win, failed by the man's or Florian's death) paying its XP once. A dead
+    /// man gets Florian's one-shot line instead. Reads the real assets.
     /// </summary>
     public class ArenaLadderDataTests
     {
@@ -176,7 +176,7 @@ namespace Tests.EditMode
                 string id = "Arena" + man;
                 var quest = Load<QuestSO>(DATA + $"Quests/{id}/Quest_{id}.asset");
                 Assert.AreEqual(id, quest.questId);
-                Assert.AreEqual("Silas", quest.giver);
+                Assert.AreEqual("Florian", quest.giver);
                 Assert.AreEqual($"DialogueFact_Silas_SignUp_{man}_Paid", quest.startPart.fact.name, man);
                 CollectionAssert.AreEqual(new[] { "WorldFact_Arena_Won_" + man }, quest.completedParts.Select(p => p.fact.name).ToArray());
                 CollectionAssert.AreEquivalent(new[] { "KilledFact_" + man, "KilledFact_Silas" },

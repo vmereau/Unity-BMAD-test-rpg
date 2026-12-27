@@ -90,7 +90,7 @@ namespace Game.Editor.World
         public static readonly Home[] All =
         {
             new Home("Tam", "worker-hut-03", true, new[] { TAM },
-                new[] { new BedSpot("TamsBed", null, TAM, "Tam's bed", new Vector3(0.89f, 0f, -0.26f)) },
+                new[] { new BedSpot("TamsBed", null, TAM, "Fabien's bed", new Vector3(0.89f, 0f, -0.26f)) },
                 "TamsBox", "Box", new Vector3(0.75f, 0f, 1.0f), NPCS + "BeatenWorker/Facts/KilledFact_TamsBox.asset",
                 new[] { ("Item_Gold", 3), ("Item_Bread", 1), ("Item_HealingPlant", 2) }),
             new Home("PimGerrit", "worker-hut", false, new[] { PIM, GERRIT },
@@ -103,7 +103,7 @@ namespace Game.Editor.World
                 NPCS + "FieldHand/Facts/KilledFact_PimAndGerritsBox.asset",
                 new[] { ("Item_Gold", 5), ("Item_Apple", 2), ("Item_Onion", 2) }),
             new Home("Bren", "worker-hut-02 (5)", true, new[] { BREN },
-                new[] { new BedSpot("BrensBed", null, BREN, "Bren's bed", new Vector3(0.89f, 0f, -0.26f)) },
+                new[] { new BedSpot("BrensBed", null, BREN, "Stefan's bed", new Vector3(0.89f, 0f, -0.26f)) },
                 "BrensBox", "Box", new Vector3(0.75f, 0f, 1.0f), NPCS + "QuarryWorker/Facts/KilledFact_BrensBox.asset",
                 new[] { ("Item_Gold", 6), ("Item_SaltPork", 1), ("Item_Torch", 1) }),
         };
@@ -130,7 +130,7 @@ namespace Game.Editor.World
             }
         }
 
-        /// <summary>Tam keeps the fire by day and sleeps 22–06; Bren works the quarry, sits at the Wretches' fire, sleeps 23–06.</summary>
+        /// <summary>Fabien keeps the fire by day and sleeps 22–06; Stefan works the quarry, sits at the Wretches' fire, sleeps 23–06.</summary>
         public static readonly (string npcPath, Block[] blocks)[] Routines =
         {
             ("BeatenWorker", new[]

@@ -16,7 +16,7 @@ MonoBehaviour:
   nextNode: {fileID: 0}
   _id: acf302b98399ce04b9083ee266635973
   choices:
-  - text: Pell gets your name.
+  - text: Tellier gets your name.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: 157f4f40e161f434eb9247091cf2db20, type: 2}
     dialogueFact: {fileID: 11400000, guid: e1d39d9d0ceb0bd439b6001e0cce081e, type: 2}

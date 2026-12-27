@@ -19,7 +19,7 @@ namespace Game.Core
         {
             [Tooltip("Region scene name, as SceneLoader loads it (e.g. StartingTown).")]
             public string sceneName;
-            [Tooltip("The name the player reads (e.g. Alderath Camp).")]
+            [Tooltip("The name the player reads (e.g. Altenau Camp).")]
             public string displayName;
         }
 

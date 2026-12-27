@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_StashOwner_GateReport_Short
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Edwy has his coin.
+  text: Emil has his coin.
   nextNode: {fileID: 11400000, guid: f1f2fac67292a2e4b90d63d7170c3d5e, type: 2}
   _id: b84451fd55820134d8f6bdf477a21ff5
   dialogueFact: {fileID: 11400000, guid: 1ace4669c7aa01546adc20ccf9c1bfaa, type: 2}

@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Gorm
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Gorm — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Gregor — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,10 +8,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Gorm |
-| **Nickname / Known As** | Gorm; "the quarryman" at the pit |
+| **Name** | Gregor |
+| **Nickname / Known As** | Gregor; "the quarryman" at the pit |
 | **Profession** | Company quarryman; rung 2 of the arena ladder (spec-arena-fights) |
-| **Faction / Affiliation** | Company worker (`Faction_Neutral`, like Ebb) |
+| **Faction / Affiliation** | Company worker (`Faction_Neutral`, like Nando) |
 | **Location** | StartingTown: work spot by day, the fighters' corner 19–23, a night spot by the workers (no bed) |
 | **Age** | Late 30s |
 | **Fighting tier** | Untrained (`CombatStyle_Untrained`, combo max 2): slow, and his hits break a guard (`fighters.md`: dodge, don't block). HP 150, `_attackDamage` 13, stance damage 35, cooldown 3 s, engage speed 3.2, stance 150: **placeholders** until playtested |
@@ -47,13 +47,13 @@
 
 ## Background
 
-Gorm came north on a Company contract to cut stone and has done it for years. The pit pays better than the quarry, and
+Gregor came north on a Company contract to cut stone and has done it for years. The pit pays better than the quarry, and
 every purse goes into the passage money for his younger brother. He fights the way he works: one heavy blow after another.
 
 ## Dialogue Writing Rules (NPC-specific)
 
 - Few words, never clever. A proud man, not a cruel one.
-- Pit fighting is something camp workers do in the evening for a bit of coin, not a job for Silas (playtest 2026-12-19). He likes the fight; the money goes home.
+- Pit fighting is something camp workers do in the evening for a bit of coin, not a job for Florian (playtest 2026-12-19). He likes the fight; the money goes home.
 - His brother is back in the Kingdom; only men live in the camp.
 
 ---

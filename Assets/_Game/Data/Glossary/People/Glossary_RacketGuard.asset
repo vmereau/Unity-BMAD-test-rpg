@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_RacketGuard
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Guard Harl
+  _displayName: Guard Zoller
   _group: The Company
   _role: camp guard
   _npc: {fileID: 11400000, guid: 9c9976d7afe11694db020ca1804bc82e, type: 2}

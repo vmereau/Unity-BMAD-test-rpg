@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_GateGuard_Gate
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Brann sent me.
+  text: Rocco sent me.
   nextNode: {fileID: 11400000, guid: 0f0a85de6239c3a449634f43f7d91d15, type: 2}
   _id: 9f6dccbb2d8c7b644b9648dddaedb9b1
   dialogueFact: {fileID: 0}

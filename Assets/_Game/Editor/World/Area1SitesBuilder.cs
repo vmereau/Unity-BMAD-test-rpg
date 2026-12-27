@@ -1432,8 +1432,8 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// The Company door in the seal (quest-002): a Simple door instance, locked (beginner lockpicking, or Dace's key),
-        /// owned by Dace, swinging into the cleft, with a fixed save id. Behind it a latch opens it from the inside.
+        /// The Company door in the seal (quest-002): a Simple door instance, locked (beginner lockpicking, or Krantz's key),
+        /// owned by Krantz, swinging into the cleft, with a fixed save id. Behind it a latch opens it from the inside.
         /// </summary>
         private static bool BuildCleftDoor(Transform seal)
         {
@@ -1444,7 +1444,7 @@ namespace Game.Editor.World
             bool prefabUsable = prefab != null && prefab.GetComponent<DoorInteractable>() != null && prefab.GetComponent<Lockable>() != null;
             if (!prefabUsable || skill == null || key == null || owner == null || LayerMask.NameToLayer(INTERACTABLE_LAYER) < 0)
             {
-                GameLog.Error(TAG, "Cleft door assets missing (door prefab with DoorInteractable + Lockable, lockpicking skill, key, Dace or the Interactable layer) - doorway walled up instead");
+                GameLog.Error(TAG, "Cleft door assets missing (door prefab with DoorInteractable + Lockable, lockpicking skill, key, Krantz or the Interactable layer) - doorway walled up instead");
                 return false;
             }
 

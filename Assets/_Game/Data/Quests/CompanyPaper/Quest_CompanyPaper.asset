@@ -14,32 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: CompanyPaper
   title: Company Paper
-  giver: Brann
-  description: 'Before Brann gives me real work, he wants a few blank bills of lading from Osgar Pruitt''s desk in the warehouse tally room: the Company''s mark at the top, and nothing written under it. Nobody must know that I took them.'
+  giver: Rocco
+  description: 'Before Rocco gives me real work, he wants a few blank bills of lading from Basile Perrin''s desk in the warehouse tally room: the Company''s mark at the top, and nothing written under it. Nobody must know that I took them.'
   startPart:
     fact: {fileID: 11400000, guid: af01dfd565408fe4c8bb2cad6959d513, type: 2}
-    entry: Brann wants a few blank bills of lading from Osgar's desk in the tally room. Quietly.
+    entry: Rocco wants a few blank bills of lading from Basile's desk in the tally room. Quietly.
   completedParts:
   - fact: {fileID: 11400000, guid: 6c63d30e52202724cb080fcb3efbc6c9, type: 2}
-    entry: I brought Brann Osgar's paper. He knows my name now.
+    entry: I brought Rocco the paper from Basile's desk. He knows my name now.
   failedParts:
   - fact: {fileID: 11400000, guid: 4837eb4f41b9f8c4698de1b4373d10fd, type: 2}
-    entry: I showed Voss the tunnel. Brann won't take anything from my hands now.
+    entry: I showed Brossard the tunnel. Rocco won't take anything from my hands now.
   - fact: {fileID: 11400000, guid: cb22c5a03ed524d498e0bdfb592d3de7, type: 2}
-    entry: I showed Voss the tunnel. Brann won't take anything from my hands now.
+    entry: I showed Brossard the tunnel. Rocco won't take anything from my hands now.
   - fact: {fileID: 11400000, guid: 60f13080a306dbb41af77b813cdc5fe8, type: 2}
-    entry: I told Brann I'm with the Warden. The errand is off.
+    entry: I told Rocco I'm with the Warden. The errand is off.
   - fact: {fileID: 11400000, guid: 5c23be5347c89664391906146ba47162, type: 2}
-    entry: I joined the Company. Brann won't take paper from a Company man's hands.
+    entry: I joined the Company. Rocco won't take paper from a Company man's hands.
   - fact: {fileID: 11400000, guid: 99aa20bd89baf0e408d019125d85bdb2, type: 2}
-    entry: Brann is dead. Nobody wants Osgar's paper now.
+    entry: Rocco is dead. Nobody wants Basile's paper now.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
-  - title: Paper from Osgar's desk
-    description: Osgar keeps the Company's blank paper in his desk in the tally room. He watches the barge from the ramp twice a day, and at night he sleeps like a drunk.
+  - title: Paper from Basile's desk
+    description: Basile keeps the Company's blank paper in his desk in the tally room. He watches the barge from the ramp twice a day, and at night he sleeps like a drunk.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 7d755d705e704c88ae3dc1568f19e675, type: 2}
-      entry: 'I have the paper from Osgar''s desk: a handful of blank bills, the Company''s mark at the top. Now to put them in Brann''s hands.'
+      entry: 'I have the paper from Basile''s desk: a handful of blank bills, the Company''s mark at the top. Now to put them in Rocco''s hands.'
   notes: []

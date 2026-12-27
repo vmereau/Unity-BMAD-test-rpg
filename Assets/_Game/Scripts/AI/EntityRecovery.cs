@@ -23,7 +23,7 @@ namespace Game.AI
     /// a clip cut before it (a fight, a hit, the NPC busy) heals nothing and takes nothing. A potion heals at the sip; food
     /// heals over its game-time duration on <see cref="GameClock"/> (instantly without a clock). Not saved.
     /// An NPC that runs a shop (<see cref="NPCEntity.RunsShop"/>) never eats its own food (its stock): given food only.
-    /// <see cref="NPCEntity.RecoveryConditions"/> gate the whole recovery (Tam: only once fed). After a search for an
+    /// <see cref="NPCEntity.RecoveryConditions"/> gate the whole recovery (Fabien: only once fed). After a search for an
     /// enemy, items wait <see cref="CombatConfigSO.recoveryAfterSearchDelay"/> (the hunter may find the player again).
     /// </summary>
     public class EntityRecovery : MonoBehaviour

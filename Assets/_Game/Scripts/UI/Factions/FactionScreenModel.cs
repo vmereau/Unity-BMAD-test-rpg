@@ -74,7 +74,7 @@ namespace Game.UI
         public const string UNDISCOVERED_NAME = "? ? ?";
         public const string UNDISCOVERED_DETAILS = "You know nothing of this faction yet.";
         public const string CAUSE_MURDER = "Murder witnessed.";
-        /// <summary>Murder cause naming the dead: "Murder witnessed: Tob, Worker." (spec-fine-records).</summary>
+        /// <summary>Murder cause naming the dead: "Murder witnessed: Tonio, Worker." (spec-fine-records).</summary>
         public const string CAUSE_MURDER_NAMED_PREFIX = "Murder witnessed: ";
         public const string CAUSE_CAST_OUT = "You have been cast out.";
         public const string FIX_NO_AUTHORITY = "No one will take your fine.";
@@ -167,7 +167,7 @@ namespace Game.UI
         }
 
         /// <summary>
-        /// "Murder witnessed: Tob, Worker." — the named dead of <paramref name="records"/> in recording order, repeats kept
+        /// "Murder witnessed: Tonio, Worker." — the named dead of <paramref name="records"/> in recording order, repeats kept
         /// (no count: the fine is the only number shown); unnamed records are left out, and none named → <see cref="CAUSE_MURDER"/>.
         /// </summary>
         public static string MurderCause(IReadOnlyList<FineRecord> records)

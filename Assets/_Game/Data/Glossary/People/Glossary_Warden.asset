@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_Warden
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Warden Voss
+  _displayName: Warden Brossard
   _group: The Company
   _role: warden of the camp
   _npc: {fileID: 11400000, guid: b45b6317fc9d94f4093b0fdd8059fe75, type: 2}

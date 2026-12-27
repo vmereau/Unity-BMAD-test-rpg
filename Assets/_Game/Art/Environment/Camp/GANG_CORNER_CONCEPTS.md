@@ -19,7 +19,7 @@ massing shapes, one image-to-image prompt per capture, and the facts the build m
 ## The place
 
 - **Who lives here.** The gang's rank and file: the men who collect for the boss, run the pit's bets and sell his
-  leaf. Ketch has a room of his own; Silas and Cassius sleep in the long room; Brann holds the fire.
+  leaf. Ketch has a room of his own; Florian and Cesare sleep in the long room; Rocco holds the fire.
 - **Who built it.** The same hands as the boss's house, with what was left over. Better than a worker hut (a
   porch, a hearth, a real door), poorer than the boss's (board roofs, no shingles, canvas where boards ran out).
 - **The smoke den** fills the alcove under the boss's porch: a lean-to half dug into the bank, a low board roof
@@ -428,7 +428,7 @@ at 23:00 in Play). Pipeline and contract: `Prefabs/World/GangCorner/CLAUDE.md`. 
   the card corner stands further south than drawn.
 - **Bunks and pallets are furniture**; the only bed is Ketch's own, moved into his room.
 - **The fire's seats** are the game's seat prefabs (three benches and a log, two places each), not modelled planks;
-  the west bench stands 1.6 m from the ring so Brann's spot lies between them.
+  the west bench stands 1.6 m from the ring so Rocco's spot lies between them.
 - **The cellar's lantern is always on**; the other five lights follow the clock.
 
 **Ground as built** (`camp-ground.json`, entries `gang-*`):

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Weapon
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Not from Keel's store. The Company doesn't let workers own real weapons, so he won't sell you one unless you join them. If you carry a club or a tool, the guards leave you alone.
+  text: Not from Conti's store. The Company doesn't let workers own real weapons, so he won't sell you one unless you join them. If you carry a club or a tool, the guards leave you alone.
   nextNode: {fileID: 11400000, guid: 3c0bbecae3f576244b21341776d66eb1, type: 2}
   _voiced: 1
   _delivery: 0

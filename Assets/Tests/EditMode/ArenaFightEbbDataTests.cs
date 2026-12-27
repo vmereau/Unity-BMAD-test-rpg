@@ -10,8 +10,8 @@ using UnityEditor;
 namespace Tests.EditMode
 {
     /// <summary>
-    /// spec-arena-fights-4-one-fight: the shipped data of the first arena fight (Silas signs the player up for a fee of 10,
-    /// Ebb is challenged once the player is signed up and bare-handed, Silas pays 25 once after a win). Reads the real assets.
+    /// spec-arena-fights-4-one-fight: the shipped data of the first arena fight (Florian signs the player up for a fee of 10,
+    /// Nando is challenged once the player is signed up and bare-handed, Florian pays 25 once after a win). Reads the real assets.
     /// </summary>
     public class ArenaFightEbbDataTests
     {

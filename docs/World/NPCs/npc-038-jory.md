@@ -1,8 +1,8 @@
-# NPC 038 — Jory
+# NPC 038 — Pascal
 
 > id: npc-038
 > type: npc
-> name: Jory
+> name: Pascal
 > status: implemented
 > location: area-001 — Wretches' Corner
 > faction: none
@@ -18,7 +18,7 @@
 
 ## Identity
 
-He is the second name on the fort's list. If Wat is dead when Hobb asks about the fort, it's Jory who is on it in his place. When Wat is gone, he can take the crutches and the sweepings meant for him.
+He is the second name on the fort's list. If Walter is dead when Hobb asks about the fort, it's Pascal who is on it in his place. When Walter is gone, he can take the crutches and the sweepings meant for him.
 
 **Looks:** 50s, a worker's face for now: `WorkerF`.
 
@@ -26,7 +26,7 @@ He is the second name on the fort's list. If Wat is dead when Hobb asks about th
 
 ## Role in Area
 
-Wat's neighbour at the fire. He keeps the favours for Wat possible once Wat is gone.
+Walter's neighbour at the fire. He keeps the favours for Walter possible once Walter is gone.
 
 **Daily rhythm:** The Wretches' Corner: by the shared fire 06–22, asleep in an alcove of the Shelves 22–06.
 
@@ -38,7 +38,7 @@ Wat's neighbour at the fire. He keeps the favours for Wat possible once Wat is g
 **Vocabulary:** plain words, many of them
 **Quirks:** sure that things are about to get better
 **Taboo topics:** None
-**Sample line:** "It isn't so bad. Wat keeps the fire in and I do the talking, so we both do what we're good at."
+**Sample line:** "It isn't so bad. Walter keeps the fire in and I do the talking, so we both do what we're good at."
 
 ---
 
@@ -46,7 +46,7 @@ Wat's neighbour at the fire. He keeps the favours for Wat possible once Wat is g
 
 | NPC | Relationship |
 |-----|-------------|
-| Wat | His company at the fire |
+| Walter | His company at the fire |
 | Hobb | Knows him as a kind neighbour, nothing more |
 
 ---
@@ -56,8 +56,8 @@ Wat's neighbour at the fire. He keeps the favours for Wat possible once Wat is g
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
 | Corner | from the start | How he came here |
-| WatGone | 12 h after Wat was left on the list | He has Wat's blanket, and hopes to be next |
-| Crutches, Sweepings | the favour accepted, Wat gone to the fort | Give them to him |
+| WatGone | 12 h after Walter was left on the list | He has Walter's blanket, and hopes to be next |
+| Crutches, Sweepings | the favour accepted, Walter gone to the fort | Give them to him |
 | Fort | he is on the list | He is happy to be leaving |
 
 ---
@@ -65,4 +65,4 @@ Wat's neighbour at the fire. He keeps the favours for Wat possible once Wat is g
 ## Open Threads
 
 - A face and a voice of his own
-- With Wat dead he has only `Fort`, while he is on the list and nothing is decided: before and after that he has no topic
+- With Walter dead he has only `Fort`, while he is on the list and nothing is decided: before and after that he has no topic

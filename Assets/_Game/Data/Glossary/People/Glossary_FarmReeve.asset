@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_FarmReeve
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Reeve Pell
+  _displayName: Reeve Tellier
   _group: The Company
   _role: reeve of the farm
   _npc: {fileID: 11400000, guid: 4f924762d244bb746945d9083bb14cd6, type: 2}

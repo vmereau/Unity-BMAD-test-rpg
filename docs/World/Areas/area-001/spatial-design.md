@@ -160,7 +160,7 @@ Ranked in the order the player should meet them. `reveals` and measurements come
   overseer's timber lookout on the edge.
 - **Sees (measured, with a 30 m clearing):** the camp, the fort from behind and above its back wall, the lake, the
   hunter's fire, the tithe barn, the ruins, the waterfall, the NW plateau. Without the raise it sees only the quarry.
-- **Why:** it is the Company's lookout over the work road (Dace watches the workers and the road from here), so
+- **Why:** it is the Company's lookout over the work road (Krantz watches the workers and the road from here), so
   climbing it is trespass by day and free at night. It shows the fort's back and the farm, which plants later theft
   routes (tithe barn, ramp, hoists).
 - **Make it earned:** a ladder, or a scramble up the crag's back; guarded by day.
@@ -172,7 +172,7 @@ Ranked in the order the player should meet them. `reveals` and measurements come
 - **Where:** the keep's roof at (0.8, −31), floor y 24.8, eye 26.5, with a bench; one barred window per side in the watch room under it.
 - **Sees:** everything the Company owns: the square (56 m below, in detail), the docks, the lake, the hunter's fire,
   the tithe barn, the ruins, the waterfall.
-- **Why last:** the fort comes last in the theft order. Reaching it means the player stands where Voss stands; it
+- **Why last:** the fort comes last in the theft order. Reaching it means the player stands where Brossard stands; it
   fits the prologue's end (a confrontation, an escape, a declaration). The view should make the camp look like a
   thing that can be held.
 - **Ways up:** six ladders from the dungeon under the keep (the guarded archway in the west bank, (−3.2, −40)), or from
@@ -189,7 +189,7 @@ Ranked in the order the player should meet them. `reveals` and measurements come
   floor, the waterfall and the **west pass**. It is the only vista that shows the way out of the valley, so it sets
   up the prologue's ending.
 - **Why:** it gives the hunting grounds a landmark (L7, today they have none) and a reason to climb above the work
-  site. Corvin and the independent hunter would know it.
+  site. Esteban and the independent hunter would know it.
 - **Needs:** a sight corridor ≈ 60 m long cut through the forest from the hunting camp clearing towards it (S8), or the
   tower stays hidden from the camp it should orient. The view runs 370–470 m to the camp, so it reads as silhouettes
   and lights: build it for a dusk or night view.

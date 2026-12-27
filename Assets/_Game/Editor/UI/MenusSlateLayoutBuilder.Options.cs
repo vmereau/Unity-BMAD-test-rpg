@@ -371,7 +371,7 @@ namespace Game.Editor
             var sampleText = J.BodyText(B.Child(textPreview, "Text"), _body, OptProseFont, UiSlate.Bone, TextAlignmentOptions.TopLeft);
             sampleText.textWrappingMode = TextWrappingModes.Normal;
             sampleText.lineSpacing = 8f;
-            sampleText.text = "Brann wants the tally checked. The count comes up short every dawn.";
+            sampleText.text = "Rocco wants the tally checked. The count comes up short every dawn.";
             parts.textPreview = textPreview.gameObject;
 
             // Subtitle preview: a real SpeechBubble entry over a light backdrop (a bright sky is the worst case). It

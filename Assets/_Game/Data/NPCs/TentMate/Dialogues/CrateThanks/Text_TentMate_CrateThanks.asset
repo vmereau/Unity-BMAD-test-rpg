@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_CrateThanks
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Colm told me you swam across the river for his crate. He'd have been paying for it until spring. Thank you for doing that.
+  text: Jordi told me you swam across the river for his crate. He'd have been paying for it until spring. Thank you for doing that.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

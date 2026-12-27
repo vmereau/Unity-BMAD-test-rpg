@@ -28,7 +28,7 @@
   then engages **that attacker** if it is hostile (never a bystander), while Idle/Patrolling/Suspicious/
   Searching/Warning. Unknown source → the stealth target only if in sight, else the closest radius hostile.
   Skipped for passive entities. **Any new damage source must call `NotifyHitBy`.**
-- **Witness mode is per target, not per entity.** Every StartingTown NPC (except Tam, `NPC_BeatenWorker`: passive `DetectionRange 0` since event-001, so he never witnesses thefts or trespass) uses its own `NPCEntity` asset with
+- **Witness mode is per target, not per entity.** Every StartingTown NPC (except Fabien, `NPC_BeatenWorker`: passive `DetectionRange 0` since event-001, so he never witnesses thefts or trespass) uses its own `NPCEntity` asset with
   `DetectionRange 8` (they fight monsters) — never gate witnessing on `DetectionRange <= 0`. `ScanForTarget`:
   closest **hostile** stealth target first (`DetectionRange > 0`); none and `CanWitness` (enabled
   `WitnessProfileSO` on the `NPCEntity`) → closest **non-hostile** one, `IsWitnessing = true`. Witnessing only
@@ -87,7 +87,7 @@
   it** (`ReturnQuestItems` first, `StolenGoodsLedger.SetSourceContainer` / `TakeOutQuestItems`; spec-carried-quest-item-fact),
   so the quest can still be done; container gone → the player keeps them (warning). `GetPickpocketMarkState` (Alert = reacting / glaring) / `SeesTheftBy`
   back the pickpocket intent. **`HandlePickpocketCaught(thief, config)`**: Friendly **through its own `NPCEntity` override**
-  (`PlayerRelationship.IsFriendlyByOverride`, Tam fed; spec-faction-7) → `friendlyWarnBarks` bubble (asleep → wake), nothing
+  (`PlayerRelationship.IsFriendlyByOverride`, Fabien fed; spec-faction-7) → `friendlyWarnBarks` bubble (asleep → wake), nothing
   recorded (Friendly from the player's standing, a fellow member, reacts like anyone else); else the catch is recorded (runtime `_pickpocketCatches` + game time, expiring after
   `PickpocketConfigSO.repeatWindowHours` 24 with `RestrictedAreaRules.ActiveWarnings`). A sleeper gets up first
   (`ExitSleepPose` + quiet wait, **not** `WakeByPlayer`, so no trespass response doubles the escalation) and then reacts

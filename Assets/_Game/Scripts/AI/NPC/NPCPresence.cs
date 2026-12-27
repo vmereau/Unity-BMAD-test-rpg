@@ -17,7 +17,7 @@ namespace Game.AI
         [SerializeField] private GameEventSO_NPCDialogueRequest _onDialogueRequested;
         [Tooltip("Raised by RequestDialogueClose (OnDialogueCloseRequested): closes the dialogue this NPC opened.")]
         [SerializeField] private GameEventSO_DialogueCloseRequest _onDialogueCloseRequested;
-        [Tooltip("Optional: the player can't talk to this NPC until this fact is true (e.g. Tam before the arrival event). " +
+        [Tooltip("Optional: the player can't talk to this NPC until this fact is true (e.g. Fabien before the arrival event). " +
                  "Loot and NPC-forced topics are unaffected. An ElapsedFact delays it.")]
         [SerializeField] private Fact _availableAfter;
         [Tooltip("Things this NPC brings up once on the player's next \"Talk\" (first pending wins), before its topic list.")]

@@ -1,8 +1,8 @@
-# NPC 027 — Gorm
+# NPC 027 — Gregor
 
 > id: npc-027
 > type: npc
-> name: Gorm
+> name: Gregor
 > status: draft
 > location: area-001 — work spot by day, the pit's fighters' corner 19–23
 > faction: Company worker (`Faction_Neutral`)
@@ -18,7 +18,7 @@
 
 ## Identity
 
-Gorm came north on a Company contract to cut stone. The pit pays better than the quarry, and every purse goes into the
+Gregor came north on a Company contract to cut stone. The pit pays better than the quarry, and every purse goes into the
 passage money for his younger brother. He fights the way he works: one heavy blow after another.
 
 ---
@@ -44,7 +44,7 @@ dodge rather than block: his hits break a guard.
 
 | NPC | Relationship |
 |-----|-------------|
-| Silas | Pays his purses |
+| Florian | Pays his purses |
 | Jean | Respects him; has never beaten him |
 
 ---
@@ -54,7 +54,7 @@ dodge rather than block: his hits break a guard.
 | Condition | Change |
 |-----------|--------|
 | Signed up to fight him (`WorldFact_Arena_SignedUp_Gorm`) | "Ready?" topic (bare-handed) or the not-ready line |
-| Beaten in the pit (`WorldFact_Arena_Won_Gorm`) | Silas pays the purse; no greeting change yet |
+| Beaten in the pit (`WorldFact_Arena_Won_Gorm`) | Florian pays the purse; no greeting change yet |
 
 ---
 

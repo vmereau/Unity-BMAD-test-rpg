@@ -90,7 +90,7 @@
   champion Expert (`_bmad-output/specs/spec-arena-fights/fighters.md`). Combo length per tier (2 / 3 / 4) is set on the
   NPC's Entity SO (`_comboHitsMax`; the minimum stays 1 on world NPCs).
 - **World NPCs (spec-npc-fighting-tiers):** every NPC under `Data/NPCs/` except the Sandbox ones uses a tier style — workers
-  and civilians Untrained, guards / gang / bandit Trained, Voss Expert (4 hits: 3 armed, the cross in a fists brawl). Per-NPC
+  and civilians Untrained, guards / gang / bandit Trained, Brossard Expert (4 hits: 3 armed, the cross in a fists brawl). Per-NPC
   table and the rule for new NPCs: `Data/NPCs/CLAUDE.md` → Fighting tier. `NpcFightingTierTests` fails on an NPC without a
   tier style or with a combo above its tier.
 - **Pulled blows (spec-arena-sparring):** `StartBrawl(..., pullBlows: true)` sets `EntityMeleeAttacker.PulledTarget`: hits on
@@ -117,7 +117,7 @@
   standing out the cooldown. Attacking **without** a token (stance reaction ended tactics, retarget) → straight back to
   Engaging — never a plain swing that would break the cap. Out of sight a tactical fighter only chases the last seen
   position (no swing); tactics handing back to the plain chase restore its agent settings. Skipped (plain chase) while chasing a last-seen position and against a
-  **passive target** (`DetectionRange <= 0`, e.g. Tam in the arrival beating — circling a victim that never fights back
+  **passive target** (`DetectionRange <= 0`, e.g. Fabien in the arrival beating — circling a victim that never fights back
   reads wrong). **Single release point:** `Update` calls `EndTactics()` whenever the state is not Engaging / Attacking, and
   on death, unconscious and stance reactions — never add per-exit release calls.
 - **Decision** every `decisionInterval` (`CombatTacticsRules.Decide`): held token → Attack; beyond ring + `approachMargin`
@@ -190,7 +190,7 @@
 - **Opt-in by data:** `CombatStyleSO` "Potions" (`drinkHealthThreshold` 0 = never; Untrained 0, Trained 0.35, Expert 0.4 — needs a potion in the inventory) +
   `EntityPotionDrinker` on the root (`NPC_base Variant`) + a drinkable `PotionItemSO` (`IsDrunk`: kind `Potion`, not an ingredient) in the NPC `InventorySystem`
   (six of the seven Company guards: one `Item_Health_Potion` each, scene `_startingItems` overrides in StartingTown;
-  `BarnGuard` (Venn) has none). Meals / raw
+  `BarnGuard` (Vogel) has none). Meals / raw
   food are never drunk.
 - **Decision** (`CombatTacticsRules.WantsDrink`, checked **first**, before the held-token rule — the token is given back):
   health ≤ threshold, has a potion, `DrinksUsed < maxDrinksPerFight`, off `drinkCooldown` → `BackOff` (destination past
@@ -225,7 +225,7 @@ spec-npc-post-fight-recovery. Without it an NPC never regains health outside the
   player's dialogue speaker, not hunting the player for a murder — `MurderFight.IsHunting`): asleep, chasing, fleeing or
   looting, it waits. **After a search for an enemy** (`EndSearch`, not an investigation) items wait
   `recoveryAfterSearchDelay` (30 s, `HoldAfterSearch`): a player who broke line of sight finds the hunter as worn as he left it.
-- **Who may heal:** `NPCEntity.RecoveryConditions` (any fact true, empty = always) gate the whole recovery — Tam
+- **Who may heal:** `NPCEntity.RecoveryConditions` (any fact true, empty = always) gate the whole recovery — Fabien
   (`NPC_BeatenWorker`): `DialogueFact_HiddenStash_FedFood` / `_FedMeal`, so he stays hurt from the arrival beating until
   his quest is done. **Traders** (`NPCEntity.RunsShop`: a memory's start chain reaches a `ShopDialogueNode` along
   `nextNode`) never eat carried food — their inventory is their stock — and go straight to given food.

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_WarehouseManager
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Osgar Pruitt
+  _displayName: Basile Perrin
   _group: The Company
   _role: warehouse clerk
   _npc: {fileID: 11400000, guid: 5f298fd4db71dec4bb33fe385cc4030c, type: 2}

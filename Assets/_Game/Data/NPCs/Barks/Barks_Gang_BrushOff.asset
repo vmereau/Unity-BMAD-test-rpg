@@ -17,7 +17,7 @@ MonoBehaviour:
     text: "Keep walking. There's nothing here for you."
     delivery: 0
   - id: 2
-    text: "Brann says you're not to be dealt with. So you're not."
+    text: "Rocco says you're not to be dealt with. So you're not."
     delivery: 0
   - id: 3
     text: "Not you. Come back when you're welcome."

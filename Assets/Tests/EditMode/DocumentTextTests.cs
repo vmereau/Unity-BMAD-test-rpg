@@ -33,9 +33,9 @@ namespace Tests.EditMode
         [Test]
         public void Compose_PutsTheHeadingFirst_AndTheSignatureLast()
         {
-            string text = DocumentText.Compose("Notice", new[] { "body" }, "Voss");
+            string text = DocumentText.Compose("Notice", new[] { "body" }, "Brossard");
             StringAssert.StartsWith("<align=center>", text);
-            StringAssert.EndsWith("Voss</align>", text);
+            StringAssert.EndsWith("Brossard</align>", text);
             Assert.Less(text.IndexOf("Notice"), text.IndexOf("body"));
         }
 

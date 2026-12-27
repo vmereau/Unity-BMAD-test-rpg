@@ -37,7 +37,7 @@ Hard rules:
    (`Tools/Blender/configs/heads/refs/<name>_front.png`), look at it.
 3. Write a **voice brief** of 3 to 5 lines: sex, age, timbre, accent, manner, what it must be able to do (shout? threaten
    calmly? joke?). Mark each point *from the sheet* or *my guess*. Age or sex unknown → ask.
-   The sheet's manner wins over the profession: Voss never raises his voice, so a booming voice is wrong for him.
+   The sheet's manner wins over the profession: Brossard never raises his voice, so a booming voice is wrong for him.
 
 ## Step 2 — Does an existing voice fit?
 

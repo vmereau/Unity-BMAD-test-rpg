@@ -11,8 +11,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Garrick Dunn (`entityName`) |
-| **Nickname / Known As** | The dock guard; "the dock man" in Brann's dock tally |
+| **Name** | Dietmar Haas (`entityName`) |
+| **Nickname / Known As** | The dock guard; "the dock man" in Rocco's dock tally |
 | **Profession** | Company guard of the dock compound |
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | Dock guard post by the compound gate (day); the docks (night) (npc-013) |
@@ -27,7 +27,7 @@
 |-------|-------|
 | **Alignment** | Corrupt by habit: keeps every rule he isn't paid to break |
 | **Traits** | Watchful, rule-bound, tired |
-| **Fears / Flaws** | Losing a month's pay; Brann's men; thinks a count signed is a count true |
+| **Fears / Flaws** | Losing a month's pay; Rocco's men; thinks a count signed is a count true |
 | **Desires / Goals** | The extra coin a guard's wage never gives, and a quiet watch |
 
 ---
@@ -50,8 +50,8 @@
 
 ## Background
 
-Garrick has stood the Company's night watch on the docks for years, long enough to know that a crate counted and signed
-is never opened again. Brann's people pay him to count the barge cargo out twelve and chalk it ten, and the goods packed
+Dietmar has stood the Company's night watch on the docks for years, long enough to know that a crate counted and signed
+is never opened again. Rocco's people pay him to count the barge cargo out twelve and chalk it ten, and the goods packed
 in among the Company's crates leave the camp under his signature. He keeps a copy of the tunnel key in the chest by his
 bed and goes down to the gang's basement at two each night to settle the count with Ketch.
 

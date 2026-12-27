@@ -1,8 +1,8 @@
-# NPC 031 — Wat
+# NPC 031 — Walter
 
 > id: npc-031
 > type: npc
-> name: Wat
+> name: Walter
 > status: implemented
 > location: area-001 — the Wretches' Corner, by the shared fire
 > faction: none
@@ -26,7 +26,7 @@ A quarryman in his 40s with a ruined back. A block came off the sledge while he 
 
 ## Role in Area
 
-He is the reason the player has to stand up to Harl, then the reason to look into the fort. He is not a rebel and knows nothing about Hobb.
+He is the reason the player has to stand up to Zoller, then the reason to look into the fort. He is not a rebel and knows nothing about Hobb.
 
 **Daily rhythm:** 06–22 on the log by the fire, 22–06 asleep in the lean-to beside it.
 
@@ -47,7 +47,7 @@ He is the reason the player has to stand up to Harl, then the reason to look int
 | NPC | Relationship |
 |-----|-------------|
 | Marten | Made his crutches for nothing |
-| Harl | Takes his purse (`WhatHarlTook`) |
+| Zoller | Takes his purse (`WhatHarlTook`) |
 | Hobb | Knows him as a kind neighbour, nothing more |
 
 ---

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Piers_SawReady_Coins
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: That's our food for the week. All right, you'll have it when we're done. Emmet needs his place more than we need supper.
+  text: That's our food for the week. All right, you'll have it when we're done. Remi needs his place more than we need supper.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

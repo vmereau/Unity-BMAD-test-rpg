@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Glossary_Jory
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Jory
+  _displayName: Pascal
   _group: The camp
   _role: quarryman with a bad knee
   _npc: {fileID: 11400000, guid: 65020d1591c2334429300c780ff57a89, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
-  _note: He sits with Wat in the Wretches' Corner and does the talking for both of them. He's sure things are about to get better.
+  _note: He sits with Walter in the Wretches' Corner and does the talking for both of them. He's sure things are about to get better.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
   _appearsIn:

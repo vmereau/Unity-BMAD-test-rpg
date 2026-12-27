@@ -125,7 +125,7 @@ namespace Tests.EditMode
         [Test]
         public void InventoryList_QuestItem_NoEntry_NoMenu()
         {
-            var tally = Create<ItemSO>("Brann's Grain Tally");
+            var tally = Create<ItemSO>("Rocco's Grain Tally");
             tally.isQuestItem = true;
             var model = ItemContextMenuRules.Build(ContextMenuHost.InventoryList, new ContextMenuFacts { Item = tally, Count = 1 });
 

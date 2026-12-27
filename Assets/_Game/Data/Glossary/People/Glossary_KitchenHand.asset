@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_KitchenHand
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Tob
+  _displayName: Tonio
   _group: The camp
   _role: kitchen hand
   _npc: {fileID: 11400000, guid: bc80a87de3ae48638da29d05686e6070, type: 2}

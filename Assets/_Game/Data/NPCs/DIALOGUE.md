@@ -37,7 +37,7 @@ returns every line and answer, with gold, XP and quest items before and after. C
   colon or "..." instead. Check with `grep -rlE 'u2014|—' Assets/_Game/Data/NPCs --include=*.asset` (Unity stores the
   character as the escape `\u2014` in YAML).
 - **Greeting opener pattern** (most NPCs): a stranger doesn't share secrets on the first meeting. Give the NPC one
-  opener topic (e.g. Tam's "Are you alright?") that ends on a `ChoiceDialogueNode` with attitude choices, each setting
+  opener topic (e.g. Fabien's "Are you alright?") that ends on a `ChoiceDialogueNode` with attitude choices, each setting
   its own `ChoiceOption.dialogueFact` (`DialogueFact_<NPC>_<Attitude>`). The opener memory is invalidated by any of
   those facts; deeper topics (quest hints, gossip) unlock on the favourable fact and are invalidated by the hostile
   one. A neutral "leave" choice with no fact keeps the opener available. Example: `BeatenWorker/` (see its `CLAUDE.md`).
@@ -74,7 +74,7 @@ gives a direction, a price, a warning or a quest step. A second trait goes under
 - **No ellipses or stage directions** ("...", "(pause)", "(beat)") unless the character truly hesitates in that line.
   At most one per topic.
 - **Room to breathe:** a complaint or a story of their own makes a speaker real, once a talk, after the player has their answer.
-- Clipped speech is a **trait**, not a default: keep it for the few NPCs whose identity says so (e.g. Overseer Dace).
+- Clipped speech is a **trait**, not a default: keep it for the few NPCs whose identity says so (e.g. Overseer Krantz).
 
 Example (Pim, field hand, Plain): "He said he'd be really grateful if I did something about them. So I went up there with my scythe. One of
 them stood up, and I dropped it and ran."
@@ -85,7 +85,7 @@ them stood up, and I dropped it and ran."
 
 - Theft lines are said by any witness, not only the owner: never "that's mine".
 - The pickpocket set also plays as the fight starts (second catch): no "try that again".
-- Not everyone sleeps at night (Edwy sleeps 06-14): no "shift in the morning".
+- Not everyone sleeps at night (Emil sleeps 06-14): no "shift in the morning".
 - Every line has a delivery (shout / threat / whisper / plain), and no two lines share the same words. Current list:
   `_bmad-output/forge/generic-npc-voices/bark-lines.md`.
 
@@ -174,14 +174,14 @@ choices. Each `ChoiceOption` routes to its own sub-chain.
 | `nextNode` | `DialogueNode` | Node to advance to when selected. Null = the topic ends: back to the NPC's topic list (or the dialogue closes, `closesDialogue`) |
 | `closesDialogue` | `bool` | With no `nextNode`: the dialogue closes once the choice is applied (facts, signal, topic played) instead of returning to the topic list. Ignored (with an `OnValidate` warning) when `nextNode` is set. Use it when the answer hands over to gameplay that waits for the dialogue to close, e.g. the arena fighters' "Ready." |
 | `dialogueFact` | `DialogueFact` | When set, written to `WorldStateManager` when this choice is selected. Use to track which branch the player took. |
-| `extraFacts` | `DialogueFact[]` | More facts the same answer establishes, written with `dialogueFact` (e.g. Brann's "I'll carry it." also sets `DialogueFact_GangDoorman_Smuggling_Named`: accepting the run means knowing Ketch). Empty = none. Quest Explorer lists them as setters of the choice. Not applied on teach choices. |
+| `extraFacts` | `DialogueFact[]` | More facts the same answer establishes, written with `dialogueFact` (e.g. Rocco's "I'll carry it." also sets `DialogueFact_GangDoorman_Smuggling_Named`: accepting the run means knowing Ketch). Empty = none. Quest Explorer lists them as setters of the choice. Not applied on teach choices. |
 | `goldCost` | `int` | Gold the player pays the NPC on pick (coins go into the NPC's `InventorySystem` as `Item_Gold`, lootable back). The row shows " (Ng)" and is disabled + red while unaffordable. 0 = free. Skill teach choices use the same field; stat ones are priced by the training curve (`TEACHING.md`). |
-| `requiredItem` | `ItemSO` | Item the player hands over on pick: one unit is removed from the player's inventory (consumed, unless `giveToNpc`). A worn (equipped) copy counts as held and is unequipped on pick when none is loose in the bag. The row shows " (item name)" and is disabled + red while the player doesn't hold it. Checked before the gold is paid. Null = none. Not used by teach choices. Use it with a quest item (`isQuestItem`) so the player can't lose it, e.g. the Warden's-errand notices (`<Manager>/Dialogues/Notice/`); a normal item the player may sell or lose (Odo's ring) needs `hideWhenMissing` plus an always-visible fallback row. |
-| `requiredCount` | `int` | How many of the `requiredItem` go at once (Corvin's three hares), all or nothing, from the bag only. 0 or 1 = one. |
-| `giveToNpc` | `bool` | The `requiredItem` moves into the NPC's `InventorySystem` (lootable back) instead of being consumed. Use it for things the NPC keeps (Bren's `Report` ring rows); leave it off for hand-ins that should vanish (the Warden's notices). |
-| `requiredCategory` | `GiveItemCategory` | Kind of item handed over: `ReadyFood` (Apple / Bread, `PotionItemSO._readyToEat`) or `Meal` (cooked meals). Picking it opens the **Give window** (`GiveItemUI`): the player's matching items, one picked in the detail panel, Give / Cancel. The item **moves into the NPC's `InventorySystem`** (lootable back), unlike `requiredItem`. The row shows " (Food)" / " (Meal)", red + disabled while nothing matches; Cancel / Escape returns to the choices with nothing applied. Quest items never match. Ignored when `requiredItem` is set. Example: Tam's `Feed/` topic. |
-| `hideWhenMissing` | `bool` | Hide the row (instead of red + disabled) while the player holds no `requiredItem` / no item of `requiredCategory` — for bonus answers like Tam's meal choice. Keep at least one always-visible way out (e.g. "Not yet."): Escape doesn't work on a choice node. |
-| `hideGoodsLabel` | `bool` | Leave "(Give …)" off the row though the item is taken: for a lie about it (Colm's "It's gone. The river took it.") |
+| `requiredItem` | `ItemSO` | Item the player hands over on pick: one unit is removed from the player's inventory (consumed, unless `giveToNpc`). A worn (equipped) copy counts as held and is unequipped on pick when none is loose in the bag. The row shows " (item name)" and is disabled + red while the player doesn't hold it. Checked before the gold is paid. Null = none. Not used by teach choices. Use it with a quest item (`isQuestItem`) so the player can't lose it, e.g. the Warden's-errand notices (`<Manager>/Dialogues/Notice/`); a normal item the player may sell or lose (Luc's ring) needs `hideWhenMissing` plus an always-visible fallback row. |
+| `requiredCount` | `int` | How many of the `requiredItem` go at once (Esteban's three hares), all or nothing, from the bag only. 0 or 1 = one. |
+| `giveToNpc` | `bool` | The `requiredItem` moves into the NPC's `InventorySystem` (lootable back) instead of being consumed. Use it for things the NPC keeps (Stefan's `Report` ring rows); leave it off for hand-ins that should vanish (the Warden's notices). |
+| `requiredCategory` | `GiveItemCategory` | Kind of item handed over: `ReadyFood` (Apple / Bread, `PotionItemSO._readyToEat`) or `Meal` (cooked meals). Picking it opens the **Give window** (`GiveItemUI`): the player's matching items, one picked in the detail panel, Give / Cancel. The item **moves into the NPC's `InventorySystem`** (lootable back), unlike `requiredItem`. The row shows " (Food)" / " (Meal)", red + disabled while nothing matches; Cancel / Escape returns to the choices with nothing applied. Quest items never match. Ignored when `requiredItem` is set. Example: Fabien's `Feed/` topic. |
+| `hideWhenMissing` | `bool` | Hide the row (instead of red + disabled) while the player holds no `requiredItem` / no item of `requiredCategory` — for bonus answers like Fabien's meal choice. Keep at least one always-visible way out (e.g. "Not yet."): Escape doesn't work on a choice node. |
+| `hideGoodsLabel` | `bool` | Leave "(Give …)" off the row though the item is taken: for a lie about it (Jordi's "It's gone. The river took it.") |
 | `signal` | `DialogueSignalSO` | Raised on `OnDialogueSignal` after the gold is paid — how gameplay systems react to an answer (e.g. `TollGate`; `DialogueBrawl` on the NPC makes him fight the player, `Scripts/AI/NPC/CLAUDE.md` → Dialogue brawls). Never use a `DialogueFact` for that: they are permanent. Menu `Game/Dialogue/Signal`, name `Signal_<Topic>_<Answer>`, stored in the topic folder. |
 
 `ChoiceDialogueNode.IsEndNode()` always returns `false` — the chain continues via each
@@ -225,8 +225,8 @@ Shows its `text` (NPC line), then opens the trade window on the NPC's `Inventory
 A system can open a topic on the player: `NPCPresence.RequestForcedTopic(startNode)` → `NPCDialogueRequestData.forcedStartNode`.
 The panel opens straight into the chain (no topic list), Escape closes it at any point, and the end of the chain closes the
 dialogue. The start node's `text` is never shown. Such topics are usually not exposed through a memory (Quest Explorer may flag them
-as unattributed); a walk-up plea that must stay reachable after Escape is (`NpcApproachTalk`, Ebb's `Coins`: memory
-unlocked by the walk-up's played fact). Example: `RacketGuard/Dialogues/Toll/` (Harl's exit toll, `TollRacket_Harl`).
+as unattributed); a walk-up plea that must stay reachable after Escape is (`NpcApproachTalk`, Nando's `Coins`: memory
+unlocked by the walk-up's played fact). Example: `RacketGuard/Dialogues/Toll/` (Zoller's exit toll, `TollRacket_Harl`).
 
 **Line mood:** `_mood` on any node with a text picks the gesture the NPC makes while saying it (Explain, Angry, Afraid,
 Refuse, Sad, Warm). Set it on the lines that carry a feeling; the default Neutral nods or makes a small hand gesture. How it

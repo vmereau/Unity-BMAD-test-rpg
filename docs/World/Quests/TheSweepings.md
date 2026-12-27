@@ -6,9 +6,9 @@
 > Design with `/quests:design`, build with `/quests:implement TheSweepings`, check with `/quests:audit TheSweepings`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
 
-Old Gerrit has a sack of grain swept off the threshing floor. Reeve Pell says it's too dirty to count, and wants it on the dung
+Old Gerrit has a sack of grain swept off the threshing floor. Reeve Tellier says it's too dirty to count, and wants it on the dung
 heap. Gerrit would rather see it eaten, but he is out in the fields all day and has no time to carry it. The player carries it to
-the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
+the hungry men of the Wretches' Corner, or sells it to Aldo at the canteen.
 
 ## Story beats
 
@@ -18,8 +18,8 @@ the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
 
 | Ending | What happens | Reward | Counts as a favour |
 |---|---|---|---|
-| Given to Wat | He shares it with the men who can't work any more | 50 XP | Yes |
-| Sold to Aldric | He pays eight coins, and it goes into the canteen's soup | 50 XP and 8 gold | No |
+| Given to Walter | He shares it with the men who can't work any more | 50 XP | Yes |
+| Sold to Aldo | He pays eight coins, and it goes into the canteen's soup | 50 XP and 8 gold | No |
 
 ---
 
@@ -30,7 +30,7 @@ the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
 | `questId` | `TheSweepings` |
 | `title` | The Sweepings |
 | `giver` | Gerrit |
-| `description` | Gerrit has a sack of grain swept off the threshing floor. Reeve Pell wants it thrown on the dung heap. Gerrit wants it to go to the men of the Wretches' Corner, who don't have enough to eat, but he's out in the fields all day and can't take it himself. |
+| `description` | Gerrit has a sack of grain swept off the threshing floor. Reeve Tellier wants it thrown on the dung heap. Gerrit wants it to go to the men of the Wretches' Corner, who don't have enough to eat, but he's out in the fields all day and can't take it himself. |
 
 ---
 
@@ -41,10 +41,10 @@ the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
 | Asset name | Type | Key / trigger |
 |---|---|---|
 | `DialogueFact_BarnWorker_Sweepings_Accepted` | `DialogueFact` | "I'll take it to them." picked: starts the quest, gives the sack |
-| `DialogueFact_Wat_Sweepings_Given` | `DialogueFact` | Wat got the grain. **The favour's credit** |
-| `DialogueFact_Cook_Sweepings_Sold` | `DialogueFact` | Aldric bought it |
+| `DialogueFact_Wat_Sweepings_Given` | `DialogueFact` | Walter got the grain. **The favour's credit** |
+| `DialogueFact_Cook_Sweepings_Sold` | `DialogueFact` | Aldo bought it |
 | `DialogueFact_Sweepings_Settled` | `DialogueFact` | Set with either of them (`extraFacts`) |
-| `ElapsedFact_Sweepings_Settled_12h` | `ElapsedFact` | Twelve hours after `DialogueFact_Sweepings_Settled`: Gerrit has had time to see Wat |
+| `ElapsedFact_Sweepings_Settled_12h` | `ElapsedFact` | Twelve hours after `DialogueFact_Sweepings_Settled`: Gerrit has had time to see Walter |
 | `DialogueFact_BarnWorker_SweepingsAfter_Heard` | `DialogueFact` | Either of Gerrit's closing lines played |
 | `WorldFact_Hobb_SweepingsThanks_Played` | `WorldFact` | Hobb's line has played (talk opener) |
 | `QuestFact_TheSweepings_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
@@ -53,7 +53,7 @@ the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
 
 | Asset name | Type | Use |
 |---|---|---|
-| `KilledFact_Wat` | `KilledFact` | Wat dead (created by `PairOfCrutches` or `WhatHarlTook`, whichever is built first) |
+| `KilledFact_Wat` | `KilledFact` | Walter dead (created by `PairOfCrutches` or `WhatHarlTook`, whichever is built first) |
 
 ### Already exists
 
@@ -61,7 +61,7 @@ the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
 |---|---|---|
 | `KilledFact_BarnWorker_Gerrit` | `KilledFact` | Gerrit dead |
 | `DialogueFact_FarmReeve_Shortfall_BlamedPim` | `DialogueFact` | The player named Pim as the grain thief: Gerrit doesn't ask |
-| `DialogueFact_Cook_Intro_Done` | `DialogueFact` | Aldric's other topics need it |
+| `DialogueFact_Cook_Intro_Done` | `DialogueFact` | Aldo's other topics need it |
 
 ---
 
@@ -70,17 +70,17 @@ the hungry men of the Wretches' Corner, or sells it to Aldric at the canteen.
 ```
 startPart:
   fact:  DialogueFact_BarnWorker_Sweepings_Accepted
-  entry: "Gerrit gave me a sack of grain that Pell wanted thrown away. It's for the men in the Wretches' Corner. Wat, by the fire, will share it out."
+  entry: "Gerrit gave me a sack of grain that Tellier wanted thrown away. It's for the men in the Wretches' Corner. Walter, by the fire, will share it out."
 
 completedParts:
   - fact:  DialogueFact_Wat_Sweepings_Given
-    entry: "I gave the grain to Wat. Six men will eat tonight. Carefully, because of the stones."
+    entry: "I gave the grain to Walter. Six men will eat tonight. Carefully, because of the stones."
   - fact:  DialogueFact_Cook_Sweepings_Sold
-    entry: "I sold Gerrit's grain to Aldric for eight coins. The men in the Corner got nothing."
+    entry: "I sold Gerrit's grain to Aldo for eight coins. The men in the Corner got nothing."
 
 failedParts:
   - fact:  KilledFact_Wat
-    entry: "Wat is dead. There's nobody left to share out the grain."
+    entry: "Walter is dead. There's nobody left to share out the grain."
   - fact:  KilledFact_BarnWorker_Gerrit
     entry: "Gerrit is dead. The grain was his idea."
 ```
@@ -92,13 +92,13 @@ failedParts:
 ```
 steps:
   - title: "Dirty grain"
-    description: "Take the sack to Wat, by the fire of the Wretches' Corner."
+    description: "Take the sack to Walter, by the fire of the Wretches' Corner."
     parts:
       - fact:  DialogueFact_Sweepings_Settled
         entry: ""
 ```
 
-Selling it isn't written in the journal: the player finds it by talking to Aldric with the sack in hand.
+Selling it isn't written in the journal: the player finds it by talking to Aldo with the sack in hand.
 
 ---
 
@@ -129,20 +129,20 @@ npcs:
         dialogue_topic: Sweepings
         dialogue:
           - Player: "What's in that sack?"
-          - NPC: "Grain, off the threshing floor. It's got dust in it, and stones, and I'd rather not say what else. Pell won't count it, so he told me to throw it on the dung heap."
+          - NPC: "Grain, off the threshing floor. It's got dust in it, and stones, and I'd rather not say what else. Tellier won't count it, so he told me to throw it on the dung heap."
           - NPC (choice prompt): "There are men in the Wretches' Corner who can't work any more, and they don't get enough to eat. I want them to have it. Would you take it to them?"
           - Player: "I'll take it to them."          → A  [sets: DialogueFact_BarnWorker_Sweepings_Accepted; gives Item_GrainSweepings]
           - Player: "Why don't you take it?"         → B, then back to the choice
           - Player: "Not now."                       → END
-          # A: NPC: "Good. Ask for Wat, he sits by the fire down there. He'll share it out fairly. And tell him to pick the stones out first, he's got few enough teeth."
-          # B: NPC: "Because I haven't got the time. I'm out in the fields from morning until evening, and Pell notices when a man misses work. If I wait until I'm free, the mice will have it."
+          # A: NPC: "Good. Ask for Walter, he sits by the fire down there. He'll share it out fairly. And tell him to pick the stones out first, he's got few enough teeth."
+          # B: NPC: "Because I haven't got the time. I'm out in the fields from morning until evening, and Tellier notices when a man misses work. If I wait until I'm free, the mice will have it."
 
       - asset: Mem_BarnWorker_SweepingsAfter
         unlock:     [DialogueFact_Wat_Sweepings_Given, ElapsedFact_Sweepings_Settled_12h]
         invalidate: [DialogueFact_BarnWorker_SweepingsAfter_Heard]
         dialogue_topic: SweepingsAfter
         dialogue:
-          - Player: "Wat has the grain."
+          - Player: "Walter has the grain."
           - NPC: "I know, I went to see him. They ate until the pot was empty, and one of them broke a tooth on a stone. He said it was worth it. Thank you for taking it."   [sets: DialogueFact_BarnWorker_SweepingsAfter_Heard]
       - asset: Mem_BarnWorker_SweepingsAfterSold
         unlock:     [DialogueFact_Cook_Sweepings_Sold, ElapsedFact_Sweepings_Settled_12h]
@@ -150,7 +150,7 @@ npcs:
         dialogue_topic: SweepingsAfter
         dialogue:
           - Player: "About that grain."
-          - NPC: "You sold it to Aldric. I went to see Wat, and he'd never heard of any grain. Six men went hungry so you could have eight coins. Next time I'll carry it myself and take my chances."   [sets: DialogueFact_BarnWorker_SweepingsAfter_Heard]
+          - NPC: "You sold it to Aldo. I went to see Walter, and he'd never heard of any grain. Six men went hungry so you could have eight coins. Next time I'll carry it myself and take my chances."   [sets: DialogueFact_BarnWorker_SweepingsAfter_Heard]
 
   - npc: Wat
     exists: false (new NPC, created by `PairOfCrutches` or `WhatHarlTook`, whichever is built first)
@@ -169,7 +169,7 @@ npcs:
           #    Player: "Pick the stones out first."   → NPC: "I've eaten at the canteen for a year. I know how to chew around a stone." END
           #    Player: "Eat well."                    → NPC: "We will. We'll boil it tonight, all of it, before anyone can take it off us." END
 
-  - npc: Cook (Aldric Sorn)
+  - npc: Cook (Aldo Serra)
     exists: true
     folder: Assets/_Game/Data/NPCs/Cook/
 
@@ -193,7 +193,7 @@ npcs:
       condition: DialogueFact_Wat_Sweepings_Given
       played:    WorldFact_Hobb_SweepingsThanks_Played
       topic:     Start_TentMate_SweepingsThanks
-        - NPC: "Gerrit told me you carried his grain to the Wretches' Corner. Wat and the others have a proper meal because of you. Thank you."
+        - NPC: "Gerrit told me you carried his grain to the Wretches' Corner. Walter and the others have a proper meal because of you. Thank you."
 ```
 
 ---
@@ -216,27 +216,27 @@ Two `PlayerRewardSO` of type Dialogue: `DialogueFact_BarnWorker_Sweepings_Accept
 ## Walkthrough
 
 1. Threshing floor, 06:00 to 21:00 → "What's in that sack?" → "I'll take it to them." → quest starts, the sack is in the bag.
-2. Wretches' Corner, by day → Wat at the fire → "It's from Gerrit. It's for all of you." → completed. Hobb's line opens the next
-   talk with him, and Gerrit has a word twelve hours later. Or Aldric at the canteen → eight coins, no credit.
+2. Wretches' Corner, by day → Walter at the fire → "It's from Gerrit. It's for all of you." → completed. Hobb's line opens the next
+   talk with him, and Gerrit has a word twelve hours later. Or Aldo at the canteen → eight coins, no credit.
 
 Checked for dead ends:
 
 - The sack only exists once Gerrit hands it over, so nothing can be found or done early.
 - It's a quest item (`isQuestItem`): it can't be sold in a shop, dropped or put in a chest.
-- A player who hasn't met Aldric yet only sees the sale after his introduction.
-- Wat and Gerrit don't need to have been met before.
+- A player who hasn't met Aldo yet only sees the sale after his introduction.
+- Walter and Gerrit don't need to have been met before.
 
 ## Prerequisites
 
 - **`Item_GrainSweepings`:** quest item with an icon (a patched, half-full sack). It's never seen in the world, so no world model.
 - **A sack by Gerrit** on the threshing floor, so the first line makes sense. `FactRemovedObject` hides it once the quest is accepted.
-- **Wat**, see above. He sits by the fire of the Wretches' Corner by day.
+- **Walter**, see above. He sits by the fire of the Wretches' Corner by day.
 - No new system.
 - **Voice:** all new lines play as subtitles until recorded.
 
 ## Open points
 
-- **Wat can be taken to the fort** (`BetterWorkBetterFood`). Jory, the other man at Wat's fire, then takes the sack in his place, and it
+- **Walter can be taken to the fort** (`BetterWorkBetterFood`). Pascal, the other man at Walter's fire, then takes the sack in his place, and it
   still counts. Lines and facts: that spec, *What it changes in the other quests*.
 
 ---
@@ -245,7 +245,7 @@ Checked for dead ends:
 
 - [x] `Data/Quests/TheSweepings/Quest_TheSweepings`, facts in `Data/Facts/`
 - [x] `Item_GrainSweepings`; its icon is a render of the pack's grain sack, a stand-in for a painted one
-- [x] Gerrit `Sweepings`, `SweepingsAfter`, `SweepingsAfterSold`; Wat `Sweepings`; Aldric `Sweepings`; Hobb's talk opener `SweepingsThanks`
+- [x] Gerrit `Sweepings`, `SweepingsAfter`, `SweepingsAfterSold`; Walter `Sweepings`; Aldo `Sweepings`; Hobb's talk opener `SweepingsThanks`
 - [x] Rewards `PlayerReward_TheSweepings_Accepted / _Given / _Sold` (paid on the outcome facts, not on the quest's end)
 - [x] Scene `Quests/TheSweepings/Sack_Gerrit`, hidden once accepted
 - [x] Played: both endings, Gerrit's closing lines the next day, Hobb's thanks

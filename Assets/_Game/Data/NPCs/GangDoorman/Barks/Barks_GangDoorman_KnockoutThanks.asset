@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Dialogue.BarkSetSO
   _entries:
   - id: 1
-    text: "That'll do. Brann gets his cut."
+    text: "That'll do. Rocco gets his cut."
     delivery: 0
   - id: 2
     text: "Coin's coin. No hard feelings."

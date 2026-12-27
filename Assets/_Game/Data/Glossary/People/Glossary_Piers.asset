@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Glossary_Piers
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Piers
+  _displayName: Sylvain
   _group: The camp
   _role: sawyer at the timber yard
   _npc: {fileID: 11400000, guid: 34c2287a618e16f488a1eced7abd5946, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
-  _note: He works the top of the big saw. Emmet works the other end.
+  _note: He works the top of the big saw. Remi works the other end.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
   _appearsIn:

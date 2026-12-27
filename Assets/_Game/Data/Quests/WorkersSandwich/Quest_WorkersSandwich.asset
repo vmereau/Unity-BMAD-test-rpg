@@ -14,30 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: WorkersSandwich
   title: Bread, Onion and Pork
-  giver: Tob
-  description: 'Tob gave me his recipe for the sandwich the workers carry to the quarry: bread, onion and salt pork. He sells the onion and the pork himself. I should cook one at a fire.'
+  giver: Tonio
+  description: 'Tonio gave me his recipe for the sandwich the workers carry to the quarry: bread, onion and salt pork. He sells the onion and the pork himself. I should cook one at a fire.'
   startPart:
     fact: {fileID: 11400000, guid: bc77b7d801ad0d742b9827c48deeddb9, type: 2}
-    entry: Tob wants to teach me the sandwich the workers carry to the quarry.
+    entry: Tonio wants to teach me the sandwich the workers carry to the quarry.
   completedParts:
   - fact: {fileID: 11400000, guid: 33de3e186e7db3c4ea2230f9df58dd12, type: 2}
-    entry: I cooked Tob's sandwich and he approved.
+    entry: I cooked Tonio's sandwich and he approved.
   - fact: {fileID: 11400000, guid: e21965ee85930894191b3714d57ec40e, type: 2}
-    entry: I already knew how to make Tob's sandwich.
+    entry: I already knew how to make Tonio's sandwich.
   failedParts:
   - fact: {fileID: 11400000, guid: 485b6544b23932f469b60a8b140f9703, type: 2}
-    entry: Tob is dead. There's no one left to taste the sandwich.
+    entry: Tonio is dead. There's no one left to taste the sandwich.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
   - title: Learn the recipe
-    description: Read the recipe Tob gave me.
+    description: Read the recipe Tonio gave me.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: c0af80c286f13ea4abcc91393b7e6927, type: 2}
       entry: I know how to make the Worker's Sandwich.
   - title: Cook it
-    description: Get onion and salt pork (Tob sells them), then cook them at a fire.
+    description: Get onion and salt pork (Tonio sells them), then cook them at a fire.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 6d3a01f257ac75547b6b7cb83fa5d315, type: 2}

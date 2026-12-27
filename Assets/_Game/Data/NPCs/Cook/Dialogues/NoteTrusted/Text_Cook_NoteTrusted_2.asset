@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_NoteTrusted_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You've no need of it now, friend. I already trust you, Tam saw to that, and a little rummaging in my store won't change my mind. If anything, it tells me he judged you well.
+  text: You've no need of it now, friend. I already trust you, Fabien saw to that, and a little rummaging in my store won't change my mind. If anything, it tells me he judged you well.
   nextNode: {fileID: 11400000, guid: b744864dbd8711748a542cae731b990e, type: 2}
   _id: 412cd18e20c73be4ba3852216967f4f7

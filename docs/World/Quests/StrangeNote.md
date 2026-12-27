@@ -5,20 +5,20 @@
 > Spec path: `docs/World/Quests/StrangeNote.md`
 > Design with `/quests:design`, build with `/quests:implement StrangeNote`, check with `/quests:audit StrangeNote`.
 
-The general opening road to Aldric's thief side, open from the start of the game (the other road is Tam's stash
-report, spec-aldric-introduction-thief-reveal). Aldric leaves a note in the chest of the canteen store, bait for quick
-hands: "If you read this, come see me. Aldric." The store is a restricted area (`RA_CookhouseStore`, owners Aldric and
-Tob, all hours), and its back door is now locked, so the player goes through the kitchen past Tob, sneaks into the
-store and opens the chest. Taking the note starts the quest; mentioning it to Aldric completes it and reveals his
+The general opening road to Aldo's thief side, open from the start of the game (the other road is Fabien's stash
+report, spec-aldric-introduction-thief-reveal). Aldo leaves a note in the chest of the canteen store, bait for quick
+hands: "If you read this, come see me. Aldo." The store is a restricted area (`RA_CookhouseStore`, owners Aldo and
+Tonio, all hours), and its back door is now locked, so the player goes through the kitchen past Tonio, sneaks into the
+store and opens the chest. Taking the note starts the quest; mentioning it to Aldo completes it and reveals his
 thief side (`DialogueFact_Cook_ThiefSide_Revealed`): his teaching and the rest of the thieves' questline open. The
-beers beside the note are a test of their own: Aldric calls them a gift of goodwill.
+beers beside the note are a test of their own: Aldo calls them a gift of goodwill.
 
 ## Prerequisites (build these first, in `/quests:implement` or a `gds-quick-dev` spec)
 
 | # | Need | Notes |
 |---|---|---|
-| P1 | **`Item_AldricsNote`** (new quest item) | `Data/Items/Quest/Item_AldricsNote.asset`, `ItemSO`, itemName "Folded Note", description: `A scrap of paper folded twice, in a neat, careful hand: "If you read this, come see me. Aldric."`, `isQuestItem` 1, `maxStacks` 1, buy / sell 0, no world prefab. Needs its **own icon** (`Art/UI/Items/`, `items:icon-prompt`): generate through Meshy only after the user approves the cost, never OpenRouter |
-| P2 | **Note and beer facts on `Canteen/StoreChest`** | Add 1 × `Item_AldricsNote` to the chest (keeps its 3 × `Item_Beer`). Two `ContainerTakeFact` components on the scene instance, `_fact` set on the instance (not a prefab override, `FACT_OBJECTS.md`): allowlist `Item_AldricsNote` → `WorldFact_Cook_NoteTaken`; allowlist `Item_Beer` → `WorldFact_Cook_StoreBeerTaken`. Brann's stash already carries two (`StashOwner/CLAUDE.md`) |
+| P1 | **`Item_AldricsNote`** (new quest item) | `Data/Items/Quest/Item_AldricsNote.asset`, `ItemSO`, itemName "Folded Note", description: `A scrap of paper folded twice, in a neat, careful hand: "If you read this, come see me. Aldo."`, `isQuestItem` 1, `maxStacks` 1, buy / sell 0, no world prefab. Needs its **own icon** (`Art/UI/Items/`, `items:icon-prompt`): generate through Meshy only after the user approves the cost, never OpenRouter |
+| P2 | **Note and beer facts on `Canteen/StoreChest`** | Add 1 × `Item_AldricsNote` to the chest (keeps its 3 × `Item_Beer`). Two `ContainerTakeFact` components on the scene instance, `_fact` set on the instance (not a prefab override, `FACT_OBJECTS.md`): allowlist `Item_AldricsNote` → `WorldFact_Cook_NoteTaken`; allowlist `Item_Beer` → `WorldFact_Cook_StoreBeerTaken`. Rocco's stash already carries two (`StashOwner/CLAUDE.md`) |
 | P3 | **Locked back door of the store** (west delivery door, onto the alley, world z ≈ 22..23.6) | Remove the model's fixed open leaf from that doorway (`models/cookhouse/Source~/build_cookhouse.py`, then `Build Cookhouse Prefab`, `Place Area 1 Canteen`, terrain capture if levelled, NavMesh rebake). Place a `Door Base` instance in the doorway (hand-owned, outside the regenerated `Cookhouse` / `Dressing` roots so a rerun keeps it): `Lockable` locked, `_requiredSkill` = Expert Lockpicking, **no key**; `Ownership` = `NPC_Cook`; a `DoorLatch` on the store side (no `_unlatchedFact` needed), so the player can slip out after looting. Its +Z side must face into the store (`IsOnLatchSide`). No key → `DoorNavLink` area `LockedDoor`: no NPC paths through (none uses it today). Update `CookhousePrefabTests` (clear doorways) if the delivery doorway check changes, and `Prefabs/World/Cookhouse/CLAUDE.md` → Known limits ("store closed by the restricted area only") plus `Scenes/STARTING_TOWN.md` → Canteen |
 
 Nothing is pocketable: the door has no key, and the note is in a chest, not on an NPC.
@@ -31,7 +31,7 @@ Nothing is pocketable: the door has no key, and the note is in a chest, not on a
 |---|---|
 | `questId` | `StrangeNote` (asset `Quest_StrangeNote`) |
 | `title` | Strange Note |
-| `description` | I found a note in a chest in the canteen store: "If you read this, come see me. Aldric." Do I mention the note to Aldric, the camp's cook? |
+| `description` | I found a note in a chest in the canteen store: "If you read this, come see me. Aldo." Do I mention the note to Aldo, the camp's cook? |
 
 ---
 
@@ -49,9 +49,9 @@ Nothing is pocketable: the door has no key, and the note is in a chest, not on a
 
 | Asset name | Type | Where it lives |
 |---|---|---|
-| `DialogueFact_Cook_Intro_Done` | `DialogueFact` | `Data/Facts/` — gate of every Aldric topic but the intro |
-| `DialogueFact_Cook_ThiefSide_Revealed` | `DialogueFact` | `Data/Facts/` — set today by `Start_Cook_ThiefSide` (Tam's road); here also an `extraFacts` of both beer answers. Unlocks `Mem_Cook_Teach`; entry fact of the thieves' questline |
-| `DialogueFact_HiddenStash_Reported` | `DialogueFact` | `Data/Quests/HiddenStash/` — Tam's referral (read only through the reveal) |
+| `DialogueFact_Cook_Intro_Done` | `DialogueFact` | `Data/Facts/` — gate of every Aldo topic but the intro |
+| `DialogueFact_Cook_ThiefSide_Revealed` | `DialogueFact` | `Data/Facts/` — set today by `Start_Cook_ThiefSide` (Fabien's road); here also an `extraFacts` of both beer answers. Unlocks `Mem_Cook_Teach`; entry fact of the thieves' questline |
+| `DialogueFact_HiddenStash_Reported` | `DialogueFact` | `Data/Quests/HiddenStash/` — Fabien's referral (read only through the reveal) |
 | `KilledFact_Cook` | `KilledFact` | `Data/Enemies/StartingTown/Generic/` (`NPC_Cook._killedFact`) |
 
 ---
@@ -61,15 +61,15 @@ Nothing is pocketable: the door has no key, and the note is in a chest, not on a
 ```
 startPart:
   fact:  WorldFact_Cook_NoteTaken
-  entry: "I took a note from a chest in the canteen store. Aldric wants to see whoever reads it."
+  entry: "I took a note from a chest in the canteen store. Aldo wants to see whoever reads it."
 
 completedParts:     # ANY true → completed
   - fact:  DialogueFact_Cook_Note_Mentioned
-    entry: "I told Aldric about his note. He has a use for quick hands, and he's willing to teach me."
+    entry: "I told Aldo about his note. He has a use for quick hands, and he's willing to teach me."
 
 failedParts:        # the giver / hand-in NPC's death (validator V24)
   - fact:  KilledFact_Cook
-    entry: "Aldric is dead. Whatever he wanted from me, I'll never know."
+    entry: "Aldo is dead. Whatever he wanted from me, I'll never know."
 
 notes: []           # nothing pocketable (no key, note not on an NPC)
 ```
@@ -88,14 +88,14 @@ None. Taking the note is the start, mentioning it is the end.
 reads: []
 read_by:
   - Mem_Cook_Teach: unlocks on DialogueFact_Cook_ThiefSide_Revealed, which this quest's answers set
-  - Mem_Cook_ThiefSide: already invalidated by ThiefSide_Revealed (Tam's reveal closes after the note road)
+  - Mem_Cook_ThiefSide: already invalidated by ThiefSide_Revealed (Fabien's reveal closes after the note road)
   - Mem_Cook_FreeTime: ADD DialogueFact_Cook_ThiefSide_Revealed to its invalidations (the brush-off goes once the
-    note has revealed Aldric's trade; today it only closes on Tam's referral)
+    note has revealed Aldo's trade; today it only closes on Fabien's referral)
   - thieves' questline (designed later): entry fact ThiefSide_Revealed
-  - Mem_Cook_TamSent (added by the audit, 2026-12-02): "Tam sent me." unlocks on DialogueFact_HiddenStash_Reported +
-    DialogueFact_Cook_Note_Mentioned (note road revealed first, Tam's referral after or unused), one-shot
+  - Mem_Cook_TamSent (added by the audit, 2026-12-02): "Fabien sent me." unlocks on DialogueFact_HiddenStash_Reported +
+    DialogueFact_Cook_Note_Mentioned (note road revealed first, Fabien's referral after or unused), one-shot
     DialogueFact_Cook_TamSent_Done; closed by DialogueFact_Cook_NoteTrusted_Heard (set by Start_Cook_NoteTrusted:
-    in the Tam-first order the trusted note topic already names Tam). Answers Tam's "he'll hear about you from me"
+    in the Fabien-first order the trusted note topic already names Fabien). Answers Fabien's "he'll hear about you from me"
 ```
 
 ---
@@ -104,7 +104,7 @@ read_by:
 
 ```
 npcs:
-  - npc: Cook (Aldric Sorn)
+  - npc: Cook (Aldo Serra)
     exists: true
     folder: Assets/_Game/Data/NPCs/Cook/
 
@@ -121,14 +121,14 @@ npcs:
           - NPC: "I like people with quick hands, friend. I've work for somebody who can open a lock or empty a pocket, and I can teach you to do it better. Ask me what I can teach you. And what do you mean to do with it all, I wonder?"
           - → Choice_Cook_Note_Beers (below)
 
-      - asset: Mem_Cook_NoteTrusted   # same label; the player already got the reveal through Tam
+      - asset: Mem_Cook_NoteTrusted   # same label; the player already got the reveal through Fabien
         unlock:     [WorldFact_Cook_NoteTaken, DialogueFact_Cook_Intro_Done, DialogueFact_Cook_ThiefSide_Revealed]
         invalidate: [DialogueFact_Cook_Note_Mentioned]
         dialogue_topic: NoteTrusted   # Dialogues/NoteTrusted/, start node sets no fact
         dialogue:
           - Player (topic label): "I found a note in your store chest. It says to come and see you."
-          - NPC: "My note? So you've been through my store as well. I left it there to find people with quick hands, and then Tam sent you to me anyway. You can't blame an old cook for trying twice, can you?"
-          - NPC: "You've no need of it now, friend. I already trust you, Tam saw to that, and a little rummaging in my store won't change my mind. If anything, it tells me he judged you well."
+          - NPC: "My note? So you've been through my store as well. I left it there to find people with quick hands, and then Fabien sent you to me anyway. You can't blame an old cook for trying twice, can you?"
+          - NPC: "You've no need of it now, friend. I already trust you, Fabien saw to that, and a little rummaging in my store won't change my mind. If anything, it tells me he judged you well."
           - → Choice_Cook_Note_Beers (shared node, lives in Dialogues/Note/)
 
       # Shared beer choice, reached from both chains
@@ -146,10 +146,10 @@ npcs:
         invalidate: []
 ```
 
-Writing rules held: at most 300 characters per node, no em-dashes, Aldric answers with questions and never threatens
+Writing rules held: at most 300 characters per node, no em-dashes, Aldo answers with questions and never threatens
 (`Cook/CLAUDE.md`). The two "Note" memories are exclusive: `Mem_Cook_Note` closes on the reveal, `Mem_Cook_NoteTrusted`
-needs it. The trusted lines name Tam because his referral is the only other road to the reveal today. A later road that
-sets `ThiefSide_Revealed` without Tam must give `Mem_Cook_NoteTrusted` a Tam condition (`DialogueFact_HiddenStash_Reported`)
+needs it. The trusted lines name Fabien because his referral is the only other road to the reveal today. A later road that
+sets `ThiefSide_Revealed` without Fabien must give `Mem_Cook_NoteTrusted` a Fabien condition (`DialogueFact_HiddenStash_Reported`)
 and its own variant.
 
 Docs to update at implementation: `Cook/CLAUDE.md` → Asset Reference (the note road, the two Note memories, the
@@ -175,20 +175,20 @@ rewards:
 
 ## Flow and edge cases
 
-1. **Main road:** through the kitchen past Tob (07–21 behind the counter, 21–05 asleep in the kitchen, Aldric by the
-   hearth at night) → store (restricted, owners Aldric and Tob) → chest → take the note (`NoteTaken`, quest started),
+1. **Main road:** through the kitchen past Tonio (07–21 behind the counter, 21–05 asleep in the kitchen, Aldo by the
+   hearth at night) → store (restricted, owners Aldo and Tonio) → chest → take the note (`NoteTaken`, quest started),
    optionally the beers (`StoreBeerTaken`) → slip out through the back door's latch, or back through the kitchen →
-   talk to Aldric ("Who are you?" first if not played) → Note topic → a beer answer (`Note_Mentioned` +
-   `ThiefSide_Revealed`): quest completed, +50 XP, "What can you teach me?" shows, Tam's reveal topic and the FreeTime
+   talk to Aldo ("Who are you?" first if not played) → Note topic → a beer answer (`Note_Mentioned` +
+   `ThiefSide_Revealed`): quest completed, +50 XP, "What can you teach me?" shows, Fabien's reveal topic and the FreeTime
    brush-off close.
-2. **Tam's road first:** the reveal is already done; `Mem_Cook_NoteTrusted` plays instead ("I already trust you"),
+2. **Fabien's road first:** the reveal is already done; `Mem_Cook_NoteTrusted` plays instead ("I already trust you"),
    then the same beer choice; the extra `ThiefSide_Revealed` is a no-op.
 3. **Note taken before the intro:** the topic waits for "Who are you?".
 4. **Caught, and the note confiscated:** the quest and topic stay (they read the take, not the item in the bag).
 5. **Dialogue closed at the beer choice:** nothing set, the topic stays.
 6. **Beers taken without the note:** only the gate memory turns on, which does nothing alone.
-7. **Aldric dead:** quest failed.
-8. **From the alley:** the back door needs Expert Lockpicking (taught by Aldric only after the reveal), so in practice
+7. **Aldo dead:** quest failed.
+8. **From the alley:** the back door needs Expert Lockpicking (taught by Aldo only after the reveal), so in practice
    the first visit goes through the kitchen.
 
 No dead end: every fact has a setter, every memory closes, and the topic is reachable after the intro.

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_HunterFletcher_Arrows_Hunting
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Deer, when Corvin takes me along. I'm a fair shot if the thing stands still. Wolves and bears I leave to him, he doesn't shake.
+  text: Deer, when Esteban takes me along. I'm a fair shot if the thing stands still. Wolves and bears I leave to him, he doesn't shake.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

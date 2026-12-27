@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Wat
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Harl took Wat's purse yesterday. Wat's the quarryman with the ruined back, by the fire in the Wretches' Corner. Harl went through his bedding while he lay there, and called it protection.
+  text: Zoller took Walter's purse yesterday. Walter's the quarryman with the ruined back, by the fire in the Wretches' Corner. Zoller went through his bedding while he lay there, and called it protection.
   nextNode: {fileID: 11400000, guid: 9ea8cab7dcd4bab42bc8f304a3a5618c, type: 2}
   _voiced: 1
   _delivery: 0

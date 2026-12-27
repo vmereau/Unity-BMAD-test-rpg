@@ -1,8 +1,8 @@
-# NPC 024 — Ebb
+# NPC 024 — Nando
 
 > id: npc-024
 > type: npc
-> name: Ebb
+> name: Nando
 > status: draft
 > location: area-001 — warehouse quay (06–19), fight pit fighters' corner (19–23)
 > faction: none (camp worker, `Faction_Neutral`); owes the gang's lender
@@ -12,20 +12,20 @@
 > quests-given: (none)
 > quests-involved: arena ladder fight 1 (quest in arena story 6)
 > events: (TBD)
-> knows-of: Silas and the pit's rules; the gang's lender
+> knows-of: Florian and the pit's rules; the gang's lender
 
 ---
 
 ## Identity
 
-Ebb came on a Company contract that pays less than it promised. He borrowed from the gang's lender to cover the gap,
+Nando came on a Company contract that pays less than it promised. He borrowed from the gang's lender to cover the gap,
 and the interest grows faster than his wage. The pit is the only place he sees to make up the difference.
 
 ---
 
 ## Role in Area
 
-A porter on the warehouse quay by day. In the evening he waits at the pit's fighters' corner; once the player pays Silas,
+A porter on the warehouse quay by day. In the evening he waits at the pit's fighters' corner; once the player pays Florian,
 he walks into the ring and is the player's first opponent: wild swings, rarely a block, openings to parry and punish.
 
 ---
@@ -44,7 +44,7 @@ he walks into the ring and is the player's first opponent: wild swings, rarely a
 
 | NPC | Relationship |
 |-----|-------------|
-| Silas | Takes his fights' fees and pays him; Ebb resents him and needs him |
+| Florian | Takes his fights' fees and pays him; Nando resents him and needs him |
 
 ---
 
@@ -52,9 +52,9 @@ he walks into the ring and is the player's first opponent: wild swings, rarely a
 
 | Condition | Change |
 |-----------|--------|
-| Player signs up with Silas | Leaves his routine, waits in the ring |
-| Player beaten by Ebb | Ebb robs him as after any knockout |
-| Ebb beaten | Silas owes the player the purse; the next rung opens once it is claimed (story 6, spec-arena-silas-dialogue-pass) |
+| Player signs up with Florian | Leaves his routine, waits in the ring |
+| Player beaten by Nando | Nando robs him as after any knockout |
+| Nando beaten | Florian owes the player the purse; the next rung opens once it is claimed (story 6, spec-arena-silas-dialogue-pass) |
 
 ---
 

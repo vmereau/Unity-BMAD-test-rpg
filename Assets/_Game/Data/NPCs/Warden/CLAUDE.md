@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Warden
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Warden Voss — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Warden Brossard — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Warden Voss |
+| **Name** | Warden Brossard |
 | **Nickname / Known As** | the Warden |
 | **Profession** | Camp overseer for the Company (npc-006) |
 | **Faction / Affiliation** | The Company |
@@ -47,7 +47,7 @@
 
 ## Background
 
-Voss runs Alderath Camp for the Company. He uses punishment as theater: every beating at the center stage is staged for the people watching. Not a final boss — a mid-tier bully who feels enormous when the player has nothing.
+Brossard runs Altenau Camp for the Company. He uses punishment as theater: every beating at the center stage is staged for the people watching. Not a final boss — a mid-tier bully who feels enormous when the player has nothing.
 
 ---
 
@@ -62,7 +62,7 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
 ## Gameplay Notes
 
 - event-001: snapped to `ArrivalSequence/WardenStageSpot` for the arrival; forced topic `Dialogues/Arrival/Start_Warden_ArrivalSpeech`,
-  then beats Tam; closing bubble `Barks_Warden_ArrivalClosing`. His routine resumes afterwards.
+  then beats Fabien; closing bubble `Barks_Warden_ArrivalClosing`. His routine resumes afterwards.
 - Own barks (spec-npc-voice-system): 9 sets in `Barks/` through `_ownBarks` + `Barks_Warden_BrushOff` (`_brushOffBarks`), texts
   in `_bmad-output/forge/generic-npc-voices/bark-lines.md` part 2. Voice borrowed: `Voice_Male1_Wyatt`.
 - `_engageStoppingDistance` 0.9 / `_attackRange` 1.1 (not the humanoid 1.3 / 1.5): at the default range his unarmed punches
@@ -72,9 +72,9 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
   the Wretch), invalidated by `DialogueFact_Warden_Belongings` or `WorldFact_Belongings_Found`. He denies any baggage cart exists, then says
   that if there was one it was lost on the road (`Text_Warden_Belongings_Excuse`, not voiced yet). Asking adds a note to
   `Quest_StolenBelongings` (`docs/World/Quests/StolenBelongings.md`).
-- SmugglersTunnel (quest giver and turn-in): `Dialogues/Smuggling/` ("Pell said you wanted to see me.", one version per
+- SmugglersTunnel (quest giver and turn-in): `Dialogues/Smuggling/` ("Tellier said you wanted to see me.", one version per
   Counted Twice ending: `Mem_Warden_Smuggling_Venn` / `_Pim`, both set `DialogueFact_Warden_Smuggling_Assigned`, shared tail
-  `Text_Warden_Smuggling_Shared` → `_2`); `Dialogues/SmugglingReport/` ("About the cargo.": full report / route only / Brann's
+  `Text_Warden_Smuggling_Shared` → `_2`); `Dialogues/SmugglingReport/` ("About the cargo.": full report / route only / Rocco's
   cover story, gated by `Mem_Warden_GateAllNamed` / `_GateRoute` / `_GateJoined`; the two report gates also close on
   `FactionMemberFact_Gang`, so a Carrier can't report the tunnel, spec-faction-9). The two reports trigger
   `SmugglersTunnel/Seizure` and pay 40 / 20 (`PlayerReward_SmugglersTunnel_ReportedAll` / `_Reported`).
@@ -95,7 +95,7 @@ Voss runs Alderath Camp for the Company. He uses punishment as theater: every be
 - Audience closed (spec-faction-9-close-slice-1): one-shot `Dialogues/AudienceClosed/` ("Is there still a place for me in the
   Company?" → the half-written line), `Mem_Warden_AudienceClosed`: unlocked by `QuestFact_CompanyAudience_Failed` (a gate quest
   failed, or the chain closed), invalidated by its own `DialogueFact_Warden_AudienceClosed` and `DialogueFact_StashOwner_Ledger_Joined`
-  (Voss doesn't know of the ledger). The only word the player gets: `CompanyAudience` is never started, so not in the log.
+  (Brossard doesn't know of the ledger). The only word the player gets: `CompanyAudience` is never started, so not in the log.
 
 - BetterWorkBetterFood (`docs/World/Quests/BetterWorkBetterFood.md`): `Dialogues/BookErrand/` sends a Company man to the ledger room
   (`DialogueFact_Warden_BookErrand_Given` makes the room legal), `BookErrandReport/` pays 10 gold. `FortQuestions/`: naming Hobb pays 30 gold

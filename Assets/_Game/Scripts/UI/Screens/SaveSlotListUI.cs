@@ -258,7 +258,7 @@ namespace Game.UI
         private static string Plural(int count, string unit) => count == 1 ? $"1 {unit} ago" : $"{count} {unit}s ago";
 
         /// <summary>
-        /// Death screen line: "Last save: Slot 1 · Alderath Camp · 4 minutes ago" (the age left out when the timestamp
+        /// Death screen line: "Last save: Slot 1 · Altenau Camp · 4 minutes ago" (the age left out when the timestamp
         /// can't be read), or <see cref="NO_SAVE_LINE"/> when <paramref name="slot"/> is not a valid save.
         /// </summary>
         public static string FormatLastSave(SlotInfo? slot, RegionCatalogSO catalog, DateTime nowUtc)

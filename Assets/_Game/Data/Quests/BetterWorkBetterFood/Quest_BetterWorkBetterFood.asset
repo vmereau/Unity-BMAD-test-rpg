@@ -31,7 +31,7 @@ MonoBehaviour:
   joinChainClosedEntry: 
   steps:
   - title: Ask around
-    description: 'Ask two people about the men who went up to the fort: Bren at the quarry, Marten the carpenter at the timber yard, or the doctor at the sick house.'
+    description: 'Ask two people about the men who went up to the fort: Stefan at the quarry, Marten the carpenter at the timber yard, or the doctor at the sick house.'
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 6632f232ffbaed845970cd3f6a8ca49c, type: 2}
@@ -58,7 +58,7 @@ MonoBehaviour:
       entry: 
   notes:
   - fact: {fileID: 11400000, guid: 0de20a9fe256fb748b5f3b6dbe95fe4e, type: 2}
-    entry: Bren asked for the quarry's cutters at the fort's gate. He was told there are no cutters there.
+    entry: Stefan asked for the quarry's cutters at the fort's gate. He was told there are no cutters there.
   - fact: {fileID: 11400000, guid: c7ca79b3bd224754aac4ee6287fc858a, type: 2}
     entry: Marten makes a coffin for every dead man in the camp. He has never made one for the fort.
   - fact: {fileID: 11400000, guid: e7d7ad5bcac961c40bca0bd2fe2e5443, type: 2}

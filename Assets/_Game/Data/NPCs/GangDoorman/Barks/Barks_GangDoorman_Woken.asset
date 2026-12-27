@@ -20,6 +20,6 @@ MonoBehaviour:
     text: "It's night. Night's for sleeping."
     delivery: 0
   - id: 3
-    text: "Did Brann send you? No? Then no."
+    text: "Did Rocco send you? No? Then no."
     delivery: 0
   _nextId: 4

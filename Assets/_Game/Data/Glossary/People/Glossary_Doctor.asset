@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_Doctor
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Lambert Sayle
+  _displayName: Lambert Sorel
   _group: The camp
   _role: doctor at the sick house
   _npc: {fileID: 11400000, guid: 39e8d5251b9cc684ea2e771a8a278186, type: 2}

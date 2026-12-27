@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_BarnGuard_AfterReported
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Pell knows.
+  text: Tellier knows.
   nextNode: {fileID: 11400000, guid: 50a12d4255662694c9b51a52f324f237, type: 2}
   _id: 5392ecd213b57874ca0c175c25027cff
   dialogueFact: {fileID: 0}

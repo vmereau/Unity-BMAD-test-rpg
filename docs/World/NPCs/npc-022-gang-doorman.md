@@ -5,29 +5,29 @@
 > name: Ketch
 > status: draft
 > location: area-001 — gang house deck by the hidden door (06–21); gang basement (02–03); sleeps in a Mafia zone hut (`worker-hut-28`)
-> faction: Brann's gang (none / `Faction_Neutral`)
+> faction: Rocco's gang (none / `Faction_Neutral`)
 > role: accomplice / gatekeeper (SmugglersTunnel "the door")
 > personality: slow to speak, literal, loyal for pay
 > unity-asset: Assets/_Game/Data/NPCs/GangDoorman/
 > quests-given: (none)
 > quests-involved: SmugglersTunnel
 > events: (TBD)
-> knows-of: the hidden door and the tunnel; the nightly count with the Dock Guard; Brann's tally (his docked pay)
+> knows-of: the hidden door and the tunnel; the nightly count with the Dock Guard; Rocco's tally (his docked pay)
 
 ---
 
 ## Identity
 
-Ketch came to the camp on a work contract and was too big to be left hauling sacks. Brann saw a man who would
+Ketch came to the camp on a work contract and was too big to be left hauling sacks. Rocco saw a man who would
 stand where he was put and not ask why, and now he keeps the gang's door for a cut of the count. He took the Dock
-Guard's coin for the tunnel the same way he takes Brann's: without thinking about where it goes.
+Guard's coin for the tunnel the same way he takes Rocco's: without thinking about where it goes.
 
 ---
 
 ## Role in Area
 
 Stands on the gang house deck by the hidden door (behind the drying nets) from 06 to 21 and turns the curious away
-to Brann. From 02 to 03 he is in the basement settling the count with the Dock Guard (the smuggling meeting).
+to Rocco. From 02 to 03 he is in the basement settling the count with the Dock Guard (the smuggling meeting).
 Sleeps in `worker-hut-28` in the Mafia zone. Carries `Key_GangTunnel` and `Key_GangBasement`, lootable after a knockout.
 
 ---
@@ -36,9 +36,9 @@ Sleeps in `worker-hut-28` in the Mafia zone. Carries `Key_GangTunnel` and `Key_G
 
 **Tone:** Flat, unhurried; a quiet threat he never raises his voice for
 **Vocabulary:** Few, plain words; short sentences and fragments
-**Quirks:** States the obvious as if it ends the matter; passes decisions up to Brann; speaks of himself through the door
+**Quirks:** States the obvious as if it ends the matter; passes decisions up to Rocco; speaks of himself through the door
 **Taboo topics:** What's behind the nets, the basement, the tunnel, the money
-**Sample line:** "Nets. Drying. Nothing to see. Brann's inside if you want him. If he wants you, he'll call."
+**Sample line:** "Nets. Drying. Nothing to see. Rocco's inside if you want him. If he wants you, he'll call."
 
 ---
 
@@ -46,9 +46,9 @@ Sleeps in `worker-hut-28` in the Mafia zone. Carries `Key_GangTunnel` and `Key_G
 
 | NPC | Relationship |
 |-----|-------------|
-| npc-003 Brann (Stash Owner) | His boss and paymaster; docked him two coin for sleeping on watch |
+| npc-003 Rocco (Stash Owner) | His boss and paymaster; docked him two coin for sleeping on watch |
 | npc-013 Dock Guard | Meets him 02–03 in the basement to settle the count ("the dock man") |
-| npc-021 Edwy Marl (Gate Guard) | Fellow accomplice ("the gate") |
+| npc-021 Emil Maurer (Gate Guard) | Fellow accomplice ("the gate") |
 
 ---
 
@@ -66,7 +66,7 @@ Sleeps in `worker-hut-28` in the Mafia zone. Carries `Key_GangTunnel` and `Key_G
 
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
-| Greeting | Always | Nets drying, nothing to see, Brann's inside |
+| Greeting | Always | Nets drying, nothing to see, Rocco's inside |
 | Smuggling | `QuestFact_SmugglersTunnel_Started` | "Behind the nets there's a wall"; admits with the tally or the meeting as evidence |
 
 ---

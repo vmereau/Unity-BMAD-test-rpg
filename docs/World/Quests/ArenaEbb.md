@@ -6,11 +6,11 @@
 > Design with `/quests:design`, build with `/quests:implement ArenaEbb`, check with `/quests:audit ArenaEbb`.
 
 One fight of the arena ladder (spec-arena-fights-6-full-ladder; rules: `Assets/_Game/Scripts/World/Arena/CLAUDE.md`).
-Silas offers Ebb only once his rung is reached (`ArenaRungReachedFact_Ebb`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
+Florian offers Nando only once his rung is reached (`ArenaRungReachedFact_Ebb`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
 player pays the fee (10 g), completes on the knockout win (`WorldFact_Arena_Won_Ebb`, set by `ArenaMatch`), and pays
 50 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again. A man dead before his fight is
-never offered (Silas's one-shot `Mem_Silas_Dead_Ebb` line stands in for it), so his quest never starts; if he dies after
-the fee was paid, the quest fails. The purse (25 g) is Silas's one-shot topic `Mem_Silas_Purse_Ebb`, not a quest reward.
+never offered (Florian's one-shot `Mem_Silas_Dead_Ebb` line stands in for it), so his quest never starts; if he dies after
+the fee was paid, the quest fails. The purse (25 g) is Florian's one-shot topic `Mem_Silas_Purse_Ebb`, not a quest reward.
 No steps: the start entry tells the player what to do, and a step on the won fact would toast twice with the completion.
 
 ---
@@ -21,8 +21,8 @@ No steps: the start entry tells the player what to do, and a step on the won fac
 |---|---|
 | `questId` | `ArenaEbb` (asset `Quest_ArenaEbb`) |
 | `title` | Ten in the Box |
-| `description` | Silas runs the fight pit for the Kingpin. I paid him ten to fight Ebb, a porter off the quay who fights because he owes money. Knock him out in the ring and Silas pays twenty-five. |
-| `giver` | Silas |
+| `description` | Florian runs the fight pit for the Kingpin. I paid him ten to fight Nando, a porter off the quay who fights because he owes money. Knock him out in the ring and Florian pays twenty-five. |
+| `giver` | Florian |
 
 ---
 
@@ -48,17 +48,17 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Ebb_Paid
-  entry: "I paid Silas ten to fight Ebb in the pit. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Ebb in the ring and we fight."
+  entry: "I paid Florian ten to fight Nando in the pit. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Ebb
-    entry: "I knocked Ebb out in the pit. Silas owes me twenty-five."
+    entry: "I knocked Nando out in the pit. Florian owes me twenty-five."
 
 failedParts:
   - fact:  KilledFact_Ebb
-    entry: "Ebb is dead. The fight is off."
+    entry: "Nando is dead. The fight is off."
   - fact:  KilledFact_Silas
-    entry: "Silas is dead. No one is left to keep the book or pay the purse."
+    entry: "Florian is dead. No one is left to keep the book or pay the purse."
 ```
 
 ---
@@ -112,7 +112,7 @@ rewards:
   onCompleted:
     xp: 50
     lp: 0
-    gold: 0      # the purse is Silas's topic (PlayerReward_Arena_Purse_Ebb)
+    gold: 0      # the purse is Florian's topic (PlayerReward_Arena_Purse_Ebb)
     stats: []
   onFailed: null
 ```
@@ -121,7 +121,7 @@ rewards:
 
 ## Implementation Checklist
 
-- [x] QuestSO created — `Assets/_Game/Data/Quests/ArenaEbb/Quest_ArenaEbb.asset` (giver Silas, no steps)
+- [x] QuestSO created — `Assets/_Game/Data/Quests/ArenaEbb/Quest_ArenaEbb.asset` (giver Florian, no steps)
 - [x] PlayerRewardSO — `Assets/_Game/Data/Rewards/PlayerReward_ArenaEbb_Completed.asset` (`QuestFact_ArenaEbb_Completed`, synced to `Player.prefab`)
 - [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
 - [x] `quest_report ArenaEbb` shows no Error / Warning (Info V13 only: "ten" / "twenty-five" in the description read as counts, as in GatePayment). The won fact's setter is listed as `[Arena]` (`ArenaFightSO`, Quest Explorer)

@@ -65,7 +65,7 @@ setter exists in code, V3). Confirm with the user before proceeding.
 
 `QuestEditActions.CreateQuest(id, title, description)` → `Data/Quests/{QuestId}/Quest_{QuestId}.asset`, already
 added to QuestLogUI. Then add the steps (`AddStep`, `SetStepTitle`, `SetStepDescription`) and the parts
-(`AddPart`) — empty for now. Set `QuestSO.giver` to the giver NPC's `entityName` (e.g. "Reeve Pell"; a
+(`AddPart`) — empty for now. Set `QuestSO.giver` to the giver NPC's `entityName` (e.g. "Reeve Tellier"; a
 `SerializedObject` write, then `AssetDatabase.SaveAssets`): the Journal page shows it as "giver · state". Check
 `read_console`.
 

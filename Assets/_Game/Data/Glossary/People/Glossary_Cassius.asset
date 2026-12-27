@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_Cassius
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Cassius
+  _displayName: Cesare
   _group: The pit
   _role: the pit's champion
   _npc: {fileID: 11400000, guid: fc025654e991b47419525e1515d10282, type: 2}

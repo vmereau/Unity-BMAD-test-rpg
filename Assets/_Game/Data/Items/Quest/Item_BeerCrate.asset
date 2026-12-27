@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
   itemId: 4ec2413cebfa41f4b79dccda3232335f
   itemName: Crate of Beer
-  description: Six bottles of beer in a wooden crate, meant for the garrison. It fell off the quay, and Colm pays for it if it's lost.
+  description: Six bottles of beer in a wooden crate, meant for the garrison. It fell off the quay, and Jordi pays for it if it's lost.
   icon: {fileID: 21300000, guid: e8b3318c20c0d92479ec7e1475c8331a, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 2987485827092907720, guid: 223f5cdb4812a9447b31cdc1bd2eabb0, type: 3}

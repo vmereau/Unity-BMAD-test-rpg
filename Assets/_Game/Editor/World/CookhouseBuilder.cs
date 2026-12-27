@@ -31,7 +31,7 @@ namespace Game.Editor.World
         private const string COOK = "Assets/_Game/Data/NPCs/Cook/NPC_Cook.asset";
         private const string KITCHEN_HAND = "Assets/_Game/Data/NPCs/KitchenHand/NPC_KitchenHand.asset";
         // The store's back door (spec StrangeNote): the game's door prefab, locked with no key, picked at Expert
-        // Lockpicking from the alley, owned by Aldric, opened from inside by a latch.
+        // Lockpicking from the alley, owned by Aldo, opened from inside by a latch.
         private const string DOOR_PATH = "Assets/_Game/Prefabs/World/Doors/Poor small door.prefab";
         private const string BACK_DOOR_SKILL = "Assets/_Game/Data/Skills/Lockpicking/Skill_Expert_Lockpicking.asset";
         private const string LATCH_MATERIAL = "Assets/_Game/Art/Environment/Camp/Materials/M_Camp_HutShellDark.mat";
@@ -426,7 +426,7 @@ namespace Game.Editor.World
 
         /// <summary>
         /// The store's back door: the game's door prefab hung in the west doorway, locked with no key (Expert
-        /// Lockpicking from the alley), owned by Aldric, with a fixed save id so a rebuild keeps its saved state, and
+        /// Lockpicking from the alley), owned by Aldo, with a fixed save id so a rebuild keeps its saved state, and
         /// left out of the bake like the warehouse's doors. Beside it the latch (its +z into the store): from inside, the
         /// leaf defers to it, so the player slips out with no pick and no theft (<see cref="DoorLatch"/>).
         /// </summary>
@@ -488,7 +488,7 @@ namespace Game.Editor.World
 
         /// <summary>
         /// Levels the ground, removes the graybox canteen and the old kit tables, places the prefab and its dressing,
-        /// moves the cooking station, Tob's bed, the cart, both cooks and the Cook's night spot, and builds the
+        /// moves the cooking station, Tonio's bed, the cart, both cooks and the Cook's night spot, and builds the
         /// store's restricted area. Rerunning gives the same scene. Nothing changes when something is missing.
         /// Rebake the NavMesh afterwards.
         /// </summary>

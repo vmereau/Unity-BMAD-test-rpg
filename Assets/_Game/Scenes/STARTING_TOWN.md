@@ -29,24 +29,24 @@ Recheck them if a site layout moves.
 
 Hand-owned root outside the builders:
 
-- `DaceHut` — graybox shed at (210.5, −95) with Dace's owned key pickup on the table.
+- `DaceHut` — graybox shed at (210.5, −95) with Krantz's owned key pickup on the table.
 - `NewCut` — Company scaffold, tools and survey stakes at the cleft's ring end.
 - `SurveyNumbers` — red marks on the Ruins 2 altar.
 - `OdoRemains` — graybox seated body facing the altar + `OdoBundle`: a `Base_Container` with its chest visual off,
-  `ContainerTakeFact` → `TokenTaken`, Odo's ring + bread + mushroom.
+  `ContainerTakeFact` → `TokenTaken`, Luc's ring + bread + mushroom.
 - `RingEntryTrigger` — `WorldFactTrigger` → `RingEntered`: `Shape` 17 m past the door, `Shape_GoatTrack` at the goat
   track's foot, `Shape_GoatTrackDrop` over the landing pit.
 - `GoatTrack` — three cairns, and three `Monster_DarknessSpider Variant` on the shelf east of the ring, each with its own
   generated KilledFact.
 
-Bren (`WorkSiteManagers/QuarryWorker`) stands at `QuarryWorker_Spot` on the quarry floor 06:00–21:00 and at
+Stefan (`WorkSiteManagers/QuarryWorker`) stands at `QuarryWorker_Spot` on the quarry floor 06:00–21:00 and at
 `NpcRoutineSpots/Spot_QuarryWorker_Night` (Wretches' Corner fire) at night.
 
 ### HiddenStashQuest
 
-Hand-owned root outside the builders: Brann, two routine spots, and `BrannsStash` inside the gang house.
+Hand-owned root outside the builders: Rocco, two routine spots, and `BrannsStash` inside the gang house.
 
-- Brann watches the chest 06:00–18:00, then stands at the Mafia Zone gang fire 18:00–06:00.
+- Rocco watches the chest 06:00–18:00, then stands at the Mafia Zone gang fire 18:00–06:00.
 - Chest stock is five bread/two apples/25 gold coins, owned and persistent, with no lock. Food and gold are in its
   quest-take allowlist.
 - Recheck these placements if the gang house moves; do not run a builder to author this quest.
@@ -54,7 +54,7 @@ Hand-owned root outside the builders: Brann, two routine spots, and `BrannsStash
 ### Restricted areas
 
 `RestrictedAreas` (scene root, hand-owned) holds `RestrictedArea` volumes: `RA_Warehouse` (warehouse interior, owners
-`NPC_WarehouseGuard` and `NPC_WarehouseManager` (Osgar, who sleeps in its tally room), 21–06 only since spec-place-warehouse-manager: the warehouse is open by day), `RA_WarehouseCellar` (the cellar under it, owner `NPC_WarehouseGuard` only, always; rebuilt by
+`NPC_WarehouseGuard` and `NPC_WarehouseManager` (Basile, who sleeps in its tally room), 21–06 only since spec-place-warehouse-manager: the warehouse is open by day), `RA_WarehouseCellar` (the cellar under it, owner `NPC_WarehouseGuard` only, always; rebuilt by
 `Tools/World/Place Warehouse Cellar`) and `RA_Docks` (layout `docks` rect clipped north of the warehouse, owner
 `Faction_Company`, 21–06) and `RA_CookhouseStore` (the cookhouse's store room inside its boards, owners `NPC_Cook` and
 `NPC_KitchenHand`, always; rebuilt by `Tools/World/Place Area 1 Canteen`) and `RA_GangBasement` (hand-placed,
@@ -217,7 +217,7 @@ The camp's east side is open.
   ramp to its camp door, a balcony over the lake, a deck at y −0.5 along the base's foot, a pier out to the boat
   (`GangDock` now holds the boat alone) and a walkway down its east end, the only way to the deck on foot. It
   stands on the tents-to-ruins line, with the ridge at y 6.8 and the chimney at y 7.45; keep both under y 10.
-  `HiddenStashQuest` (Brann, his two spots, `BrannsStash`) is unchanged, on the main floor's east half.
+  `HiddenStashQuest` (Rocco, his two spots, `BrannsStash`) is unchanged, on the main floor's east half.
 - **Basement and smuggling tunnel:** behind the nets on the deck a door (`GangHouse/HiddenDoor`, locked: `Key_GangBasement` or Lockpicking 1) opens
   into a rubble basement under the house (a terrain **hole**: heights unchanged, sculpting under the house shows
   nothing). From its west end a shored tunnel runs about 23 m underground, under the gang fence, the wilderness
@@ -292,7 +292,7 @@ pieces: `Yard` and `ForgeStore`.
 - `CampWorker_Timber4` chops at `HewingBlock`, `_Timber5` at `HewingBeam`; both sit on `Camp/TimberYard/Seat_Shelter_Log` at
   noon. After moving either piece run `Tools/World/Place Timber Yard`.
 - `RA_SickHouseTreatment` (always) and `RA_CarpentersToolRoom` (21–06), the Company's, are hand-owned. The rest is free. The
-  doctor (Lambert Sayle, `NPCs/Company/Doctor`) works in the ward and sleeps in the treatment room; its owner list names him. The cots are free.
+  doctor (Lambert Sorel, `NPCs/Company/Doctor`) works in the ward and sleeps in the treatment room; its owner list names him. The cots are free.
 - Ground: zone, lines and spots `timber-*` of `camp-ground.json`.
 - `path-timberworks` is paint only, so moving it needs a terrain run. It leaves the wood road at x −30 and joins the fort
   road at z −10.5.
@@ -300,7 +300,7 @@ pieces: `Yard` and `ForgeStore`.
   it, store, round a court with an ox stall), in movable pieces: `Prefabs/World/ForgeStore/CLAUDE.md`, look
   `FORGE_STORE_CONCEPTS.md`. The passage joins the wood road to the court; a ladder in it leads through the loft down
   into the store's back room.
-- Edric, the Storekeeper, their beds and night spots, `SmithingStation_Anvil`, both chests, the scales and the areas
+- Rainer, the Storekeeper, their beds and night spots, `SmithingStation_Anvil`, both chests, the scales and the areas
   `RA_EdricRoom`, `RA_StoreBackRoom` (back room and loft) and `RA_CompanyShop` (21–06) are hand-owned: after moving
   `Range` or `AnvilStump`, run `Tools/World/Place Forge And Store`. Both men's day spot is their spawn position.
 - Ground: zone `forge-court`, lines and spots `forge-*` of `camp-ground.json`.
@@ -318,7 +318,7 @@ graybox of `Editor/World/Area1Garrison` (features `garrison-barracks`, `staff-ho
   gate in the north alley (−30, −25.4), and the tavern's guards' corner. No locks.
 - **Restricted:** `RA_Garrison` (yard, barracks, staff house, gate tower) until the player joins the Company;
   `RA_GarrisonStores` (armoury, ledger room) always. The alley with the pay hatch is free.
-- **Edwy** (`GateGuard`, 14–21 at the well) can be reached there only by trespassing; he is at his gate 21–06.
+- **Emil** (`GateGuard`, 14–21 at the well) can be reached there only by trespassing; he is at his gate 21–06.
 - The gate tower's deck (y about 5.5) looks down the fort road, onto the fields gate and into the yard. The alarm bell
   hangs on it.
 
@@ -347,8 +347,8 @@ the generated tavern prefab (21 movable pieces, `Prefabs/World/ShortMeasure/CLAU
 - **`RA_ShortMeasure`:** the house's rooms: kitchen, ration store, cask room, cellar, keeper's room.
 - **Ways in:** main door (road), kitchen door and barrel hatch (back alley, the hatch down a ladder into the cellar), yard door.
 - The balcony stands 2.1 m from the gate tower's deck, which is 1.5 m higher since 2026-12-23: no jump joins them either way (tested in Play). Only from the east end of the balcony's rail do three hops reach the tower's roof. Room 2's window looks over a lean-to in the yard, and is too small to get through.
-- Hugh Tarrow (`NPCs/Workers/Innkeeper`) keeps it: behind the bar till midnight, asleep in the keeper's room; both areas name him an owner. Three
-  workers and two guards drink there from 18 or 19 to 21 or 22. No shop, no paid bed yet. Harl stands outside at night (`Spot_RacketGuard_Night`).
+- Gaspard Bonnet (`NPCs/Workers/Innkeeper`) keeps it: behind the bar till midnight, asleep in the keeper's room; both areas name him an owner. Three
+  workers and two guards drink there from 18 or 19 to 21 or 22. No shop, no paid bed yet. Zoller stands outside at night (`Spot_RacketGuard_Night`).
 - The cellar is a room under a terrain hole. A terrain rebuild must replay the sculpt capture, or the ground comes back in it.
 - The graves are on the low bank at the toe of the moved fence, with mounds along the contour. That bank is gullied from
   the hand flatten, so some mounds overhang. Their numbers are TextMeshPro objects, because a legacy `TextMesh` with the
@@ -375,8 +375,8 @@ garden).
 - The barn's cart doors stand open from 06:00 to 20:00 (`ClockDoors`, which waits for anyone in the way) and carve the NavMesh while
   shut. Inside is the Company's at every hour (`RA_TitheBarn`). The second way is the hatch at the back
   (`/Camp/Farm/Door_BarnHatch`), barred: only its latch inside opens it, for good.
-- The manager's house is open to anyone, with nothing to take. Pell stands before the porch.
-- The yard has no light at night on purpose: Pell and Venn use the dark by the barn's doors.
+- The manager's house is open to anyone, with nothing to take. Tellier stands before the porch.
+- The yard has no light at night on purpose: Tellier and Vogel use the dark by the barn's doors.
 - Standing crops, stubble and garden beds have no colliders and no part in the bake, so the gang walks through. Stooks and
   haycocks are solid.
 - The wheat, barley and oats are half cut. The hurdle pushed over on the barley's fence is where the wolves' drag trail starts.
@@ -558,7 +558,7 @@ its south end, about (284, −161).
 
 - `FactRemovedObject` hides its `Seal` child while `WorldFact_QuarryPassageOpened` is true.
 - The `Seal` is a wall (three box colliders round a 1.3 m doorway) holding `CompanyDoor` (a `Simple door` instance:
-  locked, beginner lockpicking, key `Item_Key_QuarrySouthDoor`, owned by Dace, swings into the cleft, fixed save id
+  locked, beginner lockpicking, key `Item_Key_QuarrySouthDoor`, owned by Krantz, swings into the cleft, fixed save id
   `area1-quarry-south-face-door` so a rebuild keeps its saved state) and `InsideLatch` (`DoorLatch`); its `Cap` starts
   3.2 m over the ground so the doorway stays open.
 - The `NavMeshObstacle` still spans the whole width: NPCs never path through the cleft. The bake ignores the blocker
@@ -598,7 +598,7 @@ contract, pipeline and what a rerun discards: `Prefabs/World/Cookhouse/CLAUDE.md
   z 20.8..21, back door in the west wall, z 22.23..23.37). The store is `RestrictedAreas/RA_CookhouseStore`; the
   kitchen, porch, mess and alley are free to enter. The back door (`Cookhouse/StoreBackDoor`, part of the prefab) is
   locked with no key: Expert Lockpicking from the alley, a latch from inside (StrangeNote), so the way in is through
-  the kitchen past Tob. `Canteen/StoreChest` (Aldric's: 3 beers and `Item_AldricsNote`, two `ContainerTakeFact`s →
+  the kitchen past Tonio. `Canteen/StoreChest` (Aldo's: 3 beers and `Item_AldricsNote`, two `ContainerTakeFact`s →
   `WorldFact_Cook_NoteTaken` / `WorldFact_Cook_StoreBeerTaken`) stands against the store's east wall at (−13.7, 22.9),
   north of the inner door: hand-placed, the place command leaves it alone.
 - **The north end is fixed by the arrival sight lane** (6 m wide, post → `arrival-gate`): its south edge is at z 26.0
@@ -611,8 +611,8 @@ contract, pipeline and what a rerun discards: `Prefabs/World/Cookhouse/CLAUDE.md
   `Decor/SM_cartB_a1` at (−20.6, 0, 18.3), the fish rack at its south end.
 - **Ground:** the command cut the plot down to y 0 (x −21..−12, z 12.4..25.2 and x −12.5..−5, z 9.9..15.2); it is in the
   captured sculpt. The strip against the palisade south of the porch stays about 0.4 m higher (the wood corner).
-- **People:** Tob (`KitchenHand`) stands behind the counter at (−13.95, 0.15, 19.7) and sleeps on `KitchenHandBed` in
-  the kitchen's south-west corner (−17.3, 0.15, 16.3); Aldric (`Cook`) stands outside north of the hatch at
+- **People:** Tonio (`KitchenHand`) stands behind the counter at (−13.95, 0.15, 19.7) and sleeps on `KitchenHandBed` in
+  the kitchen's south-west corner (−17.3, 0.15, 16.3); Aldo (`Cook`) stands outside north of the hatch at
   (−11.3, 0, 21.7) and spends the night at `Spot_Cook_Night`, by the hearth (−14.8, 0.15, 19.4).
 - `CampCentre/Flag_0` stands at (−5.5, 19), clear of the hatch (Sites owns it). `Camp/CanteenYard/SM_Trough` stands at
   (−21.85, 11.05), against `worker-hut-02 (6)`; the yard and its alley are the ground zone `canteen-yard`.
@@ -758,7 +758,7 @@ bays, `PlayersZone/worker-tarp-north (6)` and the graybox `Fire`. Contract: `Pre
 `PlayersZone/EastCourt` (x 7..25, z 9.5..30) replaced ten huts, `worker-tarp-south` and the graybox `Fire` with a
 court round one fire: a bunkhouse (five pallets, doors east and north), a twin hut (west room to the court under a
 porch, east room to the lane north), a long hut with a bark roof, an open sleeping shed against the inner palisade
-with three `Bed_FloorPallet` (places to sleep, no owner; Ebb and two crowd workers sleep in them), log seats, a woodpile and a lantern pole. Pieces, place
+with three `Bed_FloorPallet` (places to sleep, no owner; Nando and two crowd workers sleep in them), log seats, a woodpile and a lantern pole. Pieces, place
 command and limits: `Prefabs/World/EastCourt/CLAUDE.md`; look: `Art/Environment/Camp/EAST_COURT_CONCEPTS.md`.
 
 - **Ways in:** the gateway cut in `Camp/WallRun` at (9, 19.9), in line with `Flag_3` (clear way about 2.2 m); the
@@ -820,7 +820,7 @@ Fifteen nameless workers (`NPCs/Workers/CampWorker_<Field|Quarry|Timber><1..5>`)
 Routines: `Scripts/AI/NPC/CLAUDE.md` → routine cast; data, heads, purses: `Data/NPCs/CampWorker/` and `Data/NPCs/CampGuard/`.
 Spots `NpcRoutineSpots/Spot_CampWorker_<Key>_<Work|Noon|Evening>` / `Spot_CompanyGuard_<Post>_<Post|Yard|Drill>`, routes
 `NpcPatrolRoutes/CompanyGuard_FarmWatch`, `_NightPatrol` (his stroll through the camp) and `_NightPatrol_Fields` (his real round; at least 20 m
-from the barn door, where Venn stands 00–03).
+from the barn door, where Vogel stands 00–03).
 
 | Root (hand-owned) | Holds |
 |-------------------|-------|
@@ -863,10 +863,10 @@ a thin table; a dropped copy of the prefab still falls). An `Ownership` makes ta
 | `WorkerHuts` | Goods beside `WorkerBed_Quarry3` / `_Timber1` / `_Timber2` (owned); `Timber2Box` on the bed's approach side, 1.25 m out (clear of the window sill) |
 | `SharedBeds` | One good beside each free generated bed a roster worker sleeps in (Hovel_2/3, Stoneworks Hut_0/1, Warren BankRow ×2, StiltHut), **owned by that worker** although the bed is free |
 | `Garrison` | Four goods on the barracks `Table` (owned by four guards); `GuardFootlocker_QuarryRoad` at `GuardBed_QuarryRoad`'s foot (12 gold, tin mug, candles, bone dice) — that bed's `NpcApproach` moved to local x −2.2, past the footlocker, as on `GateGuardBed` |
-| `WarehouseTallyRoom` | Osgar's goblet (tally stool) and inkpot (strongbox lid) |
+| `WarehouseTallyRoom` | Basile's goblet (tally stool) and inkpot (strongbox lid) |
 | `Canteen` | Jug and mug on the kitchen work table, owned by the Cook |
 | `CompanyStore` | Brass scales on the store's counter (moved there by `Place Forge And Store`), owned by the Storekeeper |
-| `GangHouse` | Goblet, jug, mug on the lodge table (owned by Brann); an empty bottle by `KetchBed` (owned by Ketch) |
+| `GangHouse` | Goblet, jug, mug on the lodge table (owned by Rocco); an empty bottle by `KetchBed` (owned by Ketch) |
 | `Lying` | Unowned: Shelves fire, Warren court fire and den table, east court, mess tables, tent-camp fire, quarry floor by `QuarryWorker_Spot` |
 
 Containers that got a good in their `_startingItems`: `Quests/CompanyTrust/OsgarsDesk` (Old Ledger),
@@ -890,16 +890,16 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   is about 1.2 m up): a `Key_GangTunnel` copy → `WorldFact_Smuggling_DockGuardKeyFound`. Not west of the lean-to: the
   compound gate's `Leaf_South` stands there.
 - `GateGuardBed` (`Bed_WorkerPallet`) and `BarnGuardBed`, the two western beds on the barracks floor; `GateGuardChest` at its foot:
-  a `Key_GangTunnel` copy → `WorldFact_Smuggling_GateGuardKeyFound`. Both owned by Edwy (`NPC_GateGuard`, name tags
-  "Edwy's bed" / "Chest"); the bed's `NpcApproach` stands past the chest at the bunk's foot (local x −2.2).
+  a `Key_GangTunnel` copy → `WorldFact_Smuggling_GateGuardKeyFound`. Both owned by Emil (`NPC_GateGuard`, name tags
+  "Emil's bed" / "Chest"); the bed's `NpcApproach` stands past the chest at the bunk's foot (local x −2.2).
 - `KetchBed` (`Bed_FloorPallet`, owned by Ketch, "Ketch's bed") in the graybox `TentCamp/MafiaZone/worker-hut-28`, along
   its east wall (hut local x +0.65), head to the back wall; `NpcApproach` in the middle of the hut. The anchor sits 0.3 m
   lower than a worker pallet's (`Bed_FloorPallet` is 0.3 m lower). Swapping the hut for a shell means moving the bed.
 - `BasementCrate` (kit `SM_Crate_B_01`, the container's chest model off) in the gang basement against the camp wall,
-  between the stacked crates and the stair well, owned by Brann: `Item_DockTally` → `WorldFact_Smuggling_DockTallyTaken`.
-  It also serves Brann's run: `Quests/GangRun/Load_Run` puts the three `Item_GangBundle` in it, a second
+  between the stacked crates and the stair well, owned by Rocco: `Item_DockTally` → `WorldFact_Smuggling_DockTallyTaken`.
+  It also serves Rocco's run: `Quests/GangRun/Load_Run` puts the three `Item_GangBundle` in it, a second
   `ContainerTakeFact` sets `WorldFact_GangRun_GoodsTaken`, and opening it is legal while
-  `DialogueFact_StashOwner_Run_Accepted`, until `_Run_Done` / Warden `Reported` / `ReportedAll` / Brann `Refused` /
+  `DialogueFact_StashOwner_Run_Accepted`, until `_Run_Done` / Warden `Reported` / `ReportedAll` / Rocco `Refused` /
   `Audience_Joined`. In that window the tally and the gold are legal to take too (accepted).
   The kit crate's pivot is off-centre: its box collider is fitted to the mesh, not the root.
 - `DiscoveryTriggers` (spec-smuggling-discovery-triggers-and-basement-area, quest P4), `WorldFactTrigger`s with one
@@ -915,9 +915,9 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
   not count; the Dock Guard stands 0.8 m from it) → `_MeetingSeen`. `_requiredNpc` = scene `DockGuard`;
   `_extraRequiredNpcs` = scene `GangDoorman` (Ketch): it fires only while both men are there (02–03, both by the hidden
   door).
-- **Accomplices** (spec-place-smuggling-accomplices): scene-root `GateGuard` (Edwy Marl) and `GangDoorman` (Ketch),
+- **Accomplices** (spec-place-smuggling-accomplices): scene-root `GateGuard` (Emil Maurer) and `GangDoorman` (Ketch),
   `NPC_base Variant` + `NpcRoutine`, killed facts `KilledFact_GateGuard` / `_GangDoorman` (`Data/Enemies/StartingTown/Generic/`).
-  Spots under `NpcRoutineSpots`: `Spot_GateGuard_Night` (the gateway's camp side, 2 m west of Harl's post),
+  Spots under `NpcRoutineSpots`: `Spot_GateGuard_Night` (the gateway's camp side, 2 m west of Zoller's post),
   `Spot_GateGuard_Yard` (garrison yard by the well), `Spot_GangDoorman_Deck` (deck, beside the hidden door, facing the lake).
   `RA_GangBasement` is owned by `NPC_StashOwner` and `NPC_GangDoorman`. Its legal window and the `BasementCrate` /
   `Quests/GangRun/DropCrate` windows also close on `DialogueFact_Warden_Audience_Joined` (anyone who ever joined the Company, spec-faction-9).
@@ -932,18 +932,18 @@ container is a `Base_Container` with `Ownership`, `SaveableObject`, a `Persisten
 - `Seizure` (`FactSeizure`): on `DialogueFact_Warden_Smuggling_Reported` / `_ReportedAll` it empties `BrannsStash`
   (sparing `Item_BrannsTally` and both gang keys), `BasementCrate` (sparing `Item_DockTally`: its gold and any bundles go),
   the run's `DropCrate` (the bundles, wherever they are when the Warden hears)
-  and Brann's purse (`GoldSystem`, authored 25) into `CompanyStrongbox`, then sets `WorldFact_Smuggling_GoodsSeized`.
+  and Rocco's purse (`GoldSystem`, authored 25) into `CompanyStrongbox`, then sets `WorldFact_Smuggling_GoodsSeized`.
   The basement's goods props vanish on that done fact (`Prefabs/World/GangHouse/CLAUDE.md` → Stores).
 
 ---
 
 ## Company trust (`CompanyTrust`, hand-owned)
 
-Osgar Pruitt, the warehouse clerk (spec-place-warehouse-manager; quest `docs/World/Quests/ManagersBottle.md` P1).
+Basile Perrin, the warehouse clerk (spec-place-warehouse-manager; quest `docs/World/Quests/ManagersBottle.md` P1).
 
 - Scene-root `WarehouseManager` (`NPC_base Variant` + `NpcRoutine`, killed fact `KilledFact_WarehouseManager` in
   `Data/Enemies/StartingTown/Generic/`), spawned on his desk spot.
-- `CompanyTrust/WarehouseManagerBed` (`Bed_WorkerPallet`, owned by Osgar, "Osgar's bed") along the tally room's south
+- `CompanyTrust/WarehouseManagerBed` (`Bed_WorkerPallet`, owned by Basile, "Basile's bed") along the tally room's south
   wall at (22.85, 4.65, 53.45), yaw 0 (x 21.85..23.85, z 53.0..54.1): the room's only free strip, south of the desk and
   stool (z ≥ 54.4) and north of `TallyFurniture`'s iron box (z ≤ 52.9). `NpcApproach` on the open floor between the bed
   and `TallyDoor` (22.25, 54.45); `NpcSleepAnchor` as `HobbsBed`'s.
@@ -954,7 +954,7 @@ Osgar Pruitt, the warehouse clerk (spec-place-warehouse-manager; quest `docs/Wor
   desk top's south end at (23.78, 5.40, 54.66), yaw 90, chest `Visual` off, child `PaperStack` (`Multistory Dungeons 2`
   `Paper_01`, the sealed stack), child `Inkpot` (`Inkpot_01`, dressing, no collider) at world (24.0, 5.40, 54.95), and a
   root box collider round the paper (the base prefab's collider is on `Visual`). Added per instance as on `HobbsBox`:
-  `Ownership` (Osgar), `InteractionHighlight` (`_targets` = the `PaperStack` renderer only), `SaveableObject`,
+  `Ownership` (Basile), `InteractionHighlight` (`_targets` = the `PaperStack` renderer only), `SaveableObject`,
   `PersistentID` → `KilledFact_OsgarsDesk`. Unlocked, "Desk", holds `Item_LadingSlips` ×1, no take fact.
   `CompanyTrust` and `Quests` sit at the origin, so these positions are world ones. The desk's ledger (x 23.6..23.94,
   z 54.85..55.58) and candle are part of `TallyFurniture`: keep new props off them.
@@ -985,8 +985,8 @@ The quests of `docs/World/Areas/area-001/free-worker-path.md`. A thing not liste
 | `LeftInTheMeadow` | `PimsScythe_Pickup` (75.29, 3.23, −129.20) |
 | `OneThatFloatedOff` | `BeerCrate_Pickup` (−13.00, −2.13, 90.30) between three rocks by the far bank |
 | `SnoringGuard` | `Spot_Ansel_ChoppingBlock` (14.45, 0.50, 16.60), `Camp/EastCourt/Seats/Seat_Fire_Ansel` (16.20, 0.49, 17.90), the bunkhouse's beds |
-| `OtherEndOfTheSaw` | `PlankStack` (−34.90, 0.29, −6.50), Emmet's `Camp/TimberYard/Seat_Shelter_Log` (−40.60, 0.32, −5.00) |
-| `WhatHarlTook` | `FishingFire` (108.60, −1.05, 11.20): the cove's fire pit burns while Harl fishes; his seat is on the cove's log |
+| `OtherEndOfTheSaw` | `PlankStack` (−34.90, 0.29, −6.50), Remi's `Camp/TimberYard/Seat_Shelter_Log` (−40.60, 0.32, −5.00) |
+| `WhatHarlTook` | `FishingFire` (108.60, −1.05, 11.20): the cove's fire pit burns while Zoller fishes; his seat is on the cove's log |
 | `BetterWorkBetterFood` | `MovingList`, the book in the ledger room (−44.33, 1.93, −23.10); `MovedMensCart` (−6, 0.21, −43) and `ArchwaySeen` at the archway; `WatTaken`, `WatsCrutchesGone`, `JoryTaken`; `Seat_Fire_Jory` (−9.38, 0.60, 37.87); area `RA_GarrisonLedgerRoom` |
 | `ShutTheDoor` | `HobbsCandle` (−2.81, 1.21, 43.91), lit 21–02 once he has asked the player in (`CandleAfterInvitation`, `CandleHours`). Its light hangs in front of him (−1.55, 1.75, 44.05): at the wick his face stayed black |
 
@@ -994,7 +994,7 @@ The quests of `docs/World/Areas/area-001/free-worker-path.md`. A thing not liste
 
 ## Gang run (`Quests/GangRun`, hand-owned)
 
-Brann's night smuggling run (spec-gang-night-run-crates-and-bundle; quest `docs/World/Quests/GangNightRun.md` P3–P4).
+Rocco's night smuggling run (spec-gang-night-run-crates-and-bundle; quest `docs/World/Quests/GangNightRun.md` P3–P4).
 `Quests/GangRun` sits at the origin. Its crate is a copy of `SmugglersTunnel/BasementCrate` (`Base_Container`, chest
 `Visual` off, kit `SM_Crate_B_01` model, root box collider fitted to the off-centre mesh), with its own
 `PersistentID` → `KilledFact_GangDropCrate` (`Data/Enemies/StartingTown/Generic/`), a
@@ -1050,17 +1050,17 @@ event-001, `spec-area-1-arrival-escort-beating` + `spec-area-1-arrival-hut-brief
 | NPC (root) | Purse | Light | Heavy |
 |---|---|---|---|
 | `QuarryWorker` | 12 | `Item_SaltPork`, `Item_ClayPipe` | — |
-| `BeatenWorker` (Tam) | 3 | `Item_Bread`, `Item_Lockpick`, `Item_BoneComb` | — |
+| `BeatenWorker` (Fabien) | 3 | `Item_Bread`, `Item_Lockpick`, `Item_BoneComb` | — |
 | `FieldHand_Pim` | 5 | `Item_Apple` ×2, `Item_WhittledFigure` | — |
 | `BarnWorker_Gerrit` | 8 | `Item_Bread`, `Item_BoneDice` | — |
 | `TentMate` (Hobb) | 6 | `Item_Apple`, `Item_TinWhistle` | — |
 | `GangDoorman` (Ketch) | 30 | — | `Key_GangTunnel`, `Key_GangBasement` |
-| `GateGuard` (Edwy) | 18 | — | `Key_GangTunnel` (a copy; `GateGuardChest` keeps its own) |
+| `GateGuard` (Emil) | 18 | — | `Key_GangTunnel` (a copy; `GateGuardChest` keeps its own) |
 
 Shop purses (they never refill): `Storekeeper` 200, `Blacksmith` 150, `Cook` 120, `KitchenHand` 40.
 **Starter weapons** (`Camp/StarterWeapons`, spec-starter-weapons, hand-owned): `HomeYard_WoodenClub` leaning on the home yard's chopping block
 (the scenery axe that stood in it is gone, from `Dress Home Yard` too) and `Kitchen_ButchersKnife` on the canteen's work table (owned
-by Tob). `NPCs/Company/Storekeeper_WeaponStock` puts the Storekeeper's bow, arrows and Flamberge on sale once the player joins the Company.
+by Tonio). `NPCs/Company/Storekeeper_WeaponStock` puts the Storekeeper's bow, arrows and Flamberge on sale once the player joins the Company.
 
 The Storekeeper's stock holds the one Area 1 map, `Item_MapOfTheValley` ×1 (60 gold; spec-map-tab): the only way to get
 the Map tab in StartingTown.

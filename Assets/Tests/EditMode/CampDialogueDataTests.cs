@@ -49,7 +49,7 @@ namespace Tests.EditMode
             }
         }
 
-        // Sent by Voss, the player always gets one answer from Osgar, and either one ends the quest's first step.
+        // Sent by Brossard, the player always gets one answer from Basile, and either one ends the quest's first step.
         [Test]
         public void Osgar_AnswersWhetherHeTrustsThePlayerOrNot()
         {
@@ -80,7 +80,7 @@ namespace Tests.EditMode
             CollectionAssert.IsEmpty(bunk.choices.Where(c => c != warden && c != barn && c.requiredMemory != null).Select(c => c.text), "the others stay open to everyone");
         }
 
-        // The barn is robbed on the round he skips: a threat only while Pell still looks for his thief.
+        // The barn is robbed on the round he skips: a threat only while Tellier still looks for his thief.
         [Test]
         public void Wilf_IsBlackmailedOverTheBarn_WhilePellLooksForHisThief()
         {

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_Waiting
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Any luck? No, I can see it on you. Pick the lock if you've the skill, or lift Dace's key from his hut while he's out on the floor. And if you go round by the goat track, take a proper weapon. I mean it.
+  text: Any luck? No, I can see it on you. Pick the lock if you've the skill, or lift Krantz's key from his hut while he's out on the floor. And if you go round by the goat track, take a proper weapon. I mean it.
   nextNode: {fileID: 0}
   _id: 3a696e11c613c0343b89f003991d88ee

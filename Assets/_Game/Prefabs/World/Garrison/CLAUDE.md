@@ -67,7 +67,7 @@
 | `Tower` | `Spot_Garrison_Watchman` (deck), `Spot_Garrison_Sergeant` (room): the camp cast's Watchman (20–06) and Sergeant |
 
 `RestrictedAreas/RA_Garrison` (yard, barracks, staff house, tower; the Company's at all hours, legal while
-`FactionMemberFact_Company` holds), `RA_GarrisonStores` (armoury; never legal) and `RA_GarrisonLedgerRoom` (legal once Voss
+`FactionMemberFact_Company` holds), `RA_GarrisonStores` (armoury; never legal) and `RA_GarrisonLedgerRoom` (legal once Brossard
 sent his runner there: `DialogueFact_Warden_BookErrand_Given`, `BetterWorkBetterFood`) are hand-owned: built
 only when missing (a warning when a box no longer stands with its piece);
 `Tools/World/Reset Garrison Restricted Areas` rebuilds the three and touches nothing else. The areas never overlap; boxes of one
@@ -111,8 +111,8 @@ and `Tower` must stay, switched on.
   and clears `outer-fence` panels 003-009 (tops 5.4-6.2). Moving props does not close it, the tower deck is a way too.
 - The main gate is 3.1 m between its posts' middles, 2.76 m clear.
 - The arms rack gives a jump out over the front log wall, from inside only.
-- **Getting in at night** (sneaking, 23 h and 2 h, played 2026-12-23): by the alley gate to the ledger room, the armoury and Edwy's chest, nobody notices. The Watchman
-  on the tower cannot see the ground (deck and breastwork). By the main gate, Harl (outside, from 21) catches a sneaking player in front of it. By day the Sergeant and
+- **Getting in at night** (sneaking, 23 h and 2 h, played 2026-12-23): by the alley gate to the ledger room, the armoury and Emil's chest, nobody notices. The Watchman
+  on the tower cannot see the ground (deck and breastwork). By the main gate, Zoller (outside, from 21) catches a sneaking player in front of it. By day the Sergeant and
   `FortRoad` walk the yard. An outsider is caught only when a guard sees them.
 - Guards path up a porch's open end that the player can't climb (0.47 m): both ends have a rail for that reason.
 - The staff house's hearth burns from 6 to 21 (`FireEffectBuilder.Fires`), the barracks' chimney smokes at all hours.

@@ -9,7 +9,7 @@ namespace Game.Editor.World
 {
     /// <summary>
     /// Art pass for the player's home yard in StartingTown: props inside the player's, Hobb's and the owned huts
-    /// (<see cref="HomeYardHomes"/>: Tam, Pim and Gerrit, Bren), the shared fire with its kettle, the wood, work,
+    /// (<see cref="HomeYardHomes"/>: Fabien, Pim and Gerrit, Stefan), the shared fire with its kettle, the wood, work,
     /// evening (card game and lantern) and water corners, and the night lights. Beds, boxes and restricted areas of
     /// the owned huts are hand-owned and set by <see cref="HomeYardOwners"/>. Everything here goes under
     /// <c>PlayersZone/HomeYardDressing</c>; rerunning rebuilds that group and discards hand edits inside it.
@@ -319,7 +319,7 @@ namespace Game.Editor.World
         // Hut frame: +Z is the doorway, the boards' inner faces at ±1.28. Beds and boxes are hand-owned objects placed
         // by HomeYardOwners at the table's poses; the props below keep clear of them and of the entry pocket.
 
-        // Tam (mirrored doorway, bed on the +X wall): rags drying on a peg rail, walking stick, crate table, two sacks.
+        // Fabien (mirrored doorway, bed on the +X wall): rags drying on a peg rail, walking stick, crate table, two sacks.
         private static void DressTamHut(Transform hut, DayNightConfigSO dayNight)
         {
             Straw(hut, new Vector3(-0.3f, 0.1f, -0.3f), 25f, new Vector3(-0.45f, 0.09f, 0.45f), 80f);
@@ -354,7 +354,7 @@ namespace Game.Editor.World
             }
         }
 
-        // Bren (mirrored doorway, bed on the +X wall): Odo's blanket rolled at the bed's foot, the stone he shapes with
+        // Stefan (mirrored doorway, bed on the +X wall): Luc's blanket rolled at the bed's foot, the stone he shapes with
         // its chisel and mallet, the tally board on the wall, crate table, two sacks.
         private static void DressBrenHut(Transform hut, DayNightConfigSO dayNight)
         {

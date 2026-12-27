@@ -1,8 +1,8 @@
-# NPC 020 — Tob
+# NPC 020 — Tonio
 
 > id: npc-020
 > type: npc
-> name: Tob
+> name: Tonio
 > status: draft
 > location: area-001 — Canteen cookhouse
 > faction: none (Company worker)
@@ -18,9 +18,9 @@
 
 ## Identity
 
-Tob was signed into a Company contract young to cover a family debt and ended up scrubbing pots at the canteen.
-Aldric saw he had a feel for food and taught him to cook. Now in his early twenties, Tob does most of the real
-kitchen work while Aldric "sees to the guests" — and he has learned not to ask what that means.
+Tonio was signed into a Company contract young to cover a family debt and ended up scrubbing pots at the canteen.
+Aldo saw he had a feel for food and taught him to cook. Now in his early twenties, Tonio does most of the real
+kitchen work while Aldo "sees to the guests" — and he has learned not to ask what that means.
 
 ---
 
@@ -28,7 +28,7 @@ kitchen work while Aldric "sees to the guests" — and he has learned not to ask
 
 Cooks for the workers at the canteen. For the player, he is the introduction to cooking: discovering recipes by
 experimenting with ingredients, learning them from recipe items, cooking at a station, and why eating varied meals matters (first-eat meal bonuses, explained in-world as "a varied diet is
-good for the body"). He gives a short quest chain that teaches these systems. He keeps Aldric's fence business
+good for the body"). He gives a short quest chain that teaches these systems. He keeps Aldo's fence business
 entirely out of his talk.
 
 ---
@@ -37,8 +37,8 @@ entirely out of his talk.
 
 **Tone:** Lively, warm, a little cheeky
 **Vocabulary:** Simple camp speech, precise kitchen words
-**Quirks:** Talks while working; compares people's health to what they eat; goes vague about Aldric's affairs
-**Taboo topics:** Aldric's business, contacts and past
+**Quirks:** Talks while working; compares people's health to what they eat; goes vague about Aldo's affairs
+**Taboo topics:** Aldo's business, contacts and past
 **Sample line:** "Eat as many different dishes as you can. A varied diet makes you stronger. You'll feel it the first time, I promise."
 
 ---
@@ -47,7 +47,7 @@ entirely out of his talk.
 
 | NPC | Relationship |
 |-----|-------------|
-| Aldric Sorn (npc-011) | His master in the kitchen; loyal, asks no questions |
+| Aldo Serra (npc-011) | His master in the kitchen; loyal, asks no questions |
 
 ---
 

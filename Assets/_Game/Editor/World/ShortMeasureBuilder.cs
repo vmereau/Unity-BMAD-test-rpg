@@ -753,7 +753,7 @@ namespace Game.Editor.World
 
         /// <summary>
         /// Settles what the scene owns in the tavern, which Sites must have seated: opens the cellar's holes in the terrain,
-        /// hangs the four doors upstairs (under <c>Camp/ShortMeasure</c>, unlocked, found again by name on a rerun), puts Harl's
+        /// hangs the four doors upstairs (under <c>Camp/ShortMeasure</c>, unlocked, found again by name on a rerun), puts Zoller's
         /// night spot on the road side, moves the user's food rack out of the ration store once, and furnishes the rooms (<see cref="SiteInteriors"/>). The two restricted areas
         /// (the house's back rooms; the guards' corner, legal while the player is of the Company) are hand-owned: built only
         /// when missing, and only <see cref="ResetAreas"/> rebuilds them. Everything is checked before anything changes; it
@@ -818,7 +818,7 @@ namespace Game.Editor.World
             string furnished = SiteInteriors.Place(SiteInteriors.ShortMeasure);
             int built = BuildAreas(areas.transform, pieces, facts, company, member, false);
             EditorSceneManager.MarkSceneDirty(pieces.gameObject.scene);
-            GameLog.Info(TAG, $"Short Measure settled: {opened} terrain cell(s) opened and {sunk} corner(s) sunk for the cellar{(sunk > 0 ? " (run Tools/World/Capture Area 1 Terrain Sculpt)" : "")}, {Doors.Length} doors hung, Harl's night spot on the road side{(racked ? ", the food rack moved into the yard" : "")}; {furnished}; " +
+            GameLog.Info(TAG, $"Short Measure settled: {opened} terrain cell(s) opened and {sunk} corner(s) sunk for the cellar{(sunk > 0 ? " (run Tools/World/Capture Area 1 Terrain Sculpt)" : "")}, {Doors.Length} doors hung, Zoller's night spot on the road side{(racked ? ", the food rack moved into the yard" : "")}; {furnished}; " +
                               $"{built} restricted areas built, {2 - built} left as they are (hand-owned; Tools/World/Reset Short Measure Restricted Areas rebuilds them). Rebake and save.");
             return true;
         }

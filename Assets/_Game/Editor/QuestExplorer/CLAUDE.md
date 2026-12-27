@@ -118,7 +118,7 @@ names `[OwnershipWhile]` / `[OwnershipUntil]`) go
   the start `DialogueFact`) and the **hand-in NPC** (the one NPC whose dialogue sets every completed part) must each
   have their `KilledFact` as a failed part. No giver when the start is not a `DialogueFact` (WardensErrand:
   `WorldFact_Arrival_Done`) or several NPCs set it. Fix: add the `KilledFact` as a failed part with an entry like
-  "Bren is dead. There is no one left to tell." Safe after the hand-in: `QuestSO.IsFailed` is false once completed,
+  "Stefan is dead. There is no one left to tell." Safe after the hand-in: `QuestSO.IsFailed` is false once completed,
   and nothing reports before the start (`QuestEventRules`).
   Per-outcome rewards go on the completed parts' facts (SealedPassage, WarehouseInventory).
 - **Notes** (`QuestSO.notes`, slot `QuestPartSlot.Note`, "Note #n"): enumerated last by `EnumerateParts`, so V2 / V3

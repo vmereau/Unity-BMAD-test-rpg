@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_StashOwner_Work
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Osgar Pruitt keeps the Company's paper in his desk in the tally room. Bills of lading, blank, the Company's mark at the top. I want a few. He stands on the ramp twice a day watching the barge, and he sleeps like a drunk, because he is one. Will you get them?
+  text: Basile Perrin keeps the Company's paper in his desk in the tally room. Bills of lading, blank, the Company's mark at the top. I want a few. He stands on the ramp twice a day watching the barge, and he sleeps like a drunk, because he is one. Will you get them?
   nextNode: {fileID: 0}
   _id: 44dea73775abbdf4397da352c21ee52c
   choices:

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Wat_Welcome
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Good day. Forgive me for not getting up, my back won't let me. I'm Wat. I cut stone at the quarry, until this season.
+  text: Good day. Forgive me for not getting up, my back won't let me. I'm Walter. I cut stone at the quarry, until this season.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0
@@ -45,7 +45,7 @@ MonoBehaviour:
     hideWhenMissing: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: Good day, Wat.
+  - text: Good day, Walter.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
     closesDialogue: 0

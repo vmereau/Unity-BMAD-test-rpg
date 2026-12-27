@@ -100,7 +100,7 @@ namespace Game.Editor
             var last = J.BodyText(lastRt, _body, B.Body, UiSlate.TextSecond, TextAlignmentOptions.TopLeft);
             last.margin = new Vector4(WordInset, 4f, 16f, 30f); // the gap above the rows is part of the line's box
             last.textWrappingMode = TextWrappingModes.Normal; // two lines at large text sizes, never cut
-            last.text = "Last save: Slot 1 · Alderath Camp · 4 minutes ago";
+            last.text = "Last save: Slot 1 · Altenau Camp · 4 minutes ago";
 
             var loadLast = MenuRow(content, "LoadLastButton", "Load last save", null);
             var loadQuick = MenuRow(content, "LoadQuickButton", "Load quicksave", null);
@@ -415,7 +415,7 @@ namespace Game.Editor
             var line = J.BodyText(lineRt, _body, B.Body, UiSlate.TextSecond, TextAlignmentOptions.TopLeft);
             line.margin = new Vector4(BareInset, 2f, 0f, 10f);
             line.textWrappingMode = TextWrappingModes.Normal;
-            line.text = "Slot 1 · Alderath Camp · Level 4 · 12/12/2026 20:51 · played 6:19";
+            line.text = "Slot 1 · Altenau Camp · Level 4 · 12/12/2026 20:51 · played 6:19";
             var newGame = BareRow(main, "NewGameButton", "New game");
             var load = BareRow(main, "LoadButton", "Load game");
             var options = BareRow(main, "OptionsButton", "Options");

@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/TimberBoss
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Gorm Holl — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Ulrich Holtz — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Gorm Holl |
+| **Name** | Ulrich Holtz |
 | **Nickname / Known As** | TBD |
 | **Profession** | Wood camp manager: worker gang boss of the Wood Camp (area-003) |
 | **Faction / Affiliation** | None, a worker who runs the felling crew (`Faction_Neutral`) |
@@ -47,9 +47,9 @@
 
 ## Background
 
-Holl came out as a worker like everyone else and earned the crew's trust by keeping them alive, not by any title. Lately
+Holtz came out as a worker like everyone else and earned the crew's trust by keeping them alive, not by any title. Lately
 the woods frighten him: trees his men have notched come down against the cut, and one of them was crushed last month. He
-reports to Warden Voss and does the bare minimum the notices ask. He is the way into the wood camp's work and its strange
+reports to Warden Brossard and does the bare minimum the notices ask. He is the way into the wood camp's work and its strange
 falls (a later quest).
 
 ## Dialogue Writing Rules (NPC-specific)

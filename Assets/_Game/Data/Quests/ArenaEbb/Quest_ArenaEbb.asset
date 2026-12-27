@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: ArenaEbb
   title: Ten in the Box
-  giver: Silas
-  description: Silas runs the fight pit for the Kingpin. I paid him ten to fight Ebb, a porter off the quay who fights because he owes money. Knock him out in the ring and Silas pays twenty-five.
+  giver: Florian
+  description: Florian runs the fight pit for the Kingpin. I paid him ten to fight Nando, a porter off the quay who fights because he owes money. Knock him out in the ring and Florian pays twenty-five.
   startPart:
     fact: {fileID: 11400000, guid: b738e386515b3fe489790afa328f832c, type: 2}
-    entry: 'I paid Silas ten to fight Ebb in the pit. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Ebb in the ring and we fight.'
+    entry: 'I paid Florian ten to fight Nando in the pit. Fists only: no armor, no weapon. Between seven and eleven at night I talk to Nando in the ring and we fight.'
   completedParts:
   - fact: {fileID: 11400000, guid: c589a82f0c20d664188771539ebfa8eb, type: 2}
-    entry: I knocked Ebb out in the pit. Silas owes me twenty-five.
+    entry: I knocked Nando out in the pit. Florian owes me twenty-five.
   failedParts:
   - fact: {fileID: 11400000, guid: 4b5057f2fdb91ca459dd97b1e655298c, type: 2}
-    entry: Ebb is dead. The fight is off.
+    entry: Nando is dead. The fight is off.
   - fact: {fileID: 11400000, guid: 0e03aeef1df24ee4aba9ac0f49a59632, type: 2}
-    entry: Silas is dead. No one is left to keep the book or pay the purse.
+    entry: Florian is dead. No one is left to keep the book or pay the purse.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps: []

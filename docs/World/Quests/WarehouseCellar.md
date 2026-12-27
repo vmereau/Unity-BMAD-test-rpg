@@ -5,9 +5,9 @@
 > Spec path: `docs/World/Quests/WarehouseCellar.md`
 > Design with `/quests:design`, build with `/quests:implement WarehouseCellar`, check with `/quests:audit WarehouseCellar`.
 
-Warden Voss's pointer into the smuggling investigation (`SmugglersTunnel`): most goods pass through the docks, so he
-sends the newcomer to Osgar Pruitt, who runs the warehouse. Voss names neither the cellar nor the key; Osgar does.
-A player who earned Osgar's trust (`WarehouseInventory` reported honestly, `DialogueFact_WarehouseManager_Inventory_Clean`; a lie completes that quest but not his trust) gets the key by asking; anyone else gets in another
+Warden Brossard's pointer into the smuggling investigation (`SmugglersTunnel`): most goods pass through the docks, so he
+sends the newcomer to Basile Perrin, who runs the warehouse. Brossard names neither the cellar nor the key; Basile does.
+A player who earned Basile's trust (`WarehouseInventory` reported honestly, `DialogueFact_WarehouseManager_Inventory_Clean`; a lie completes that quest but not his trust) gets the key by asking; anyone else gets in another
 way (lockpicks, the Warehouse Guard's key, the tunnel from the gang side). The quest ends at the side room's door with
 the gang lock, the first step of `SmugglersTunnel`.
 
@@ -15,7 +15,7 @@ the gang lock, the first step of `SmugglersTunnel`.
 
 | # | Need | Notes |
 |---|---|---|
-| P1 | **Osgar Pruitt** placed | See `ManagersBottle.md` P1 |
+| P1 | **Basile Perrin** placed | See `ManagersBottle.md` P1 |
 | P2 | **Cellar trigger** (scene) (done, `spec-warehouse-cellar-entered-trigger`) | `WorldFactTrigger` covering the warehouse cellar's main room (not the side room) → `WorldFact_WarehouseCellar_Entered`, under `SmugglersTunnel/DiscoveryTriggers` |
 
 `Key_WarehouseCellar`, `Warehouse/CellarDoor` (locked, Lockpicking 1) and `WorldFact_Smuggling_CellarEndFound`
@@ -29,7 +29,7 @@ the gang lock, the first step of `SmugglersTunnel`.
 |---|---|
 | `questId` | `WarehouseCellar` (asset `Quest_WarehouseCellar`) |
 | `title` | Down at the Docks |
-| `description` | The Company's goods are going missing. Warden Voss wants me to start at the docks, where the barges load, and talk to Osgar Pruitt, who runs the warehouse. |
+| `description` | The Company's goods are going missing. Warden Brossard wants me to start at the docks, where the barges load, and talk to Basile Perrin, who runs the warehouse. |
 
 ---
 
@@ -42,7 +42,7 @@ the gang lock, the first step of `SmugglersTunnel`.
 | `DialogueFact_Warden_Cellar_Asked` | `DialogueFact` | Start node `Start_Warden_Cellar` |
 | `DialogueFact_WarehouseManager_Cellar_KeyGiven` | `DialogueFact` | Start node `Start_WarehouseManager_Cellar` (reward: `Key_WarehouseCellar`) |
 | `DialogueFact_WarehouseManager_Cellar_Refused` | `DialogueFact` | Start node `Start_WarehouseManager_CellarRefused` (he doesn't trust the player yet) |
-| `CountFact_OsgarOnTheMissingGoods_1` | `CountFact` | One of `_KeyGiven`, `_Refused`: the player talked to Osgar (step 1) |
+| `CountFact_OsgarOnTheMissingGoods_1` | `CountFact` | One of `_KeyGiven`, `_Refused`: the player talked to Basile (step 1) |
 | `WorldFact_WarehouseCellar_Entered` | `WorldFact` | `WorldFactTrigger` in the cellar's main room (P2) |
 | `QuestFact_WarehouseCellar_Started` / `_Completed` | `QuestFact` | IsStarted / IsCompleted |
 
@@ -61,7 +61,7 @@ the gang lock, the first step of `SmugglersTunnel`.
 ```
 startPart:
   fact:  DialogueFact_Warden_Cellar_Asked
-  entry: "Goods are going missing, and most of them pass through the docks. Voss sent me to talk to Osgar Pruitt at the warehouse."
+  entry: "Goods are going missing, and most of them pass through the docks. Brossard sent me to talk to Basile Perrin at the warehouse."
 
 completedParts:
   - fact:  WorldFact_Smuggling_CellarEndFound
@@ -69,7 +69,7 @@ completedParts:
 
 failedParts:        # the giver's death (validator V24)
   - fact:  KilledFact_Warden
-    entry: "Voss is dead. Nobody's waiting to hear where the goods go."
+    entry: "Brossard is dead. Nobody's waiting to hear where the goods go."
 ```
 
 ---
@@ -78,13 +78,13 @@ failedParts:        # the giver's death (validator V24)
 
 ```
 steps:
-  - title: "Osgar's books"
-    description: "Talk to Osgar Pruitt about the missing goods. He's at the tally desk in the warehouse."
+  - title: "Basile's books"
+    description: "Talk to Basile Perrin about the missing goods. He's at the tally desk in the warehouse."
     parts:
       - fact:  CountFact_OsgarOnTheMissingGoods_1
-        entry: "Osgar says his books are right. The goods wait in the warehouse cellar before they go out on the barges, and he keeps it locked."
+        entry: "Basile says his books are right. The goods wait in the warehouse cellar before they go out on the barges, and he keeps it locked."
   - title: "Into the cellar"
-    description: "Look around the warehouse cellar. Osgar lends the key to people he trusts. Without it, I'd have to pick the lock or find another key."
+    description: "Look around the warehouse cellar. Basile lends the key to people he trusts. Without it, I'd have to pick the lock or find another key."
     parts:
       - fact:  WorldFact_WarehouseCellar_Entered
         entry: "I'm in the warehouse cellar: casks, crates, sacks, all the Company's."
@@ -96,8 +96,8 @@ steps:
 
 ```
 reads:
-  - QuestFact_SmugglersTunnel_Started: unlocks Voss's topic
-  - DialogueFact_WarehouseManager_Inventory_Clean: Osgar lends the key only to a player who reported his crates honestly
+  - QuestFact_SmugglersTunnel_Started: unlocks Brossard's topic
+  - DialogueFact_WarehouseManager_Inventory_Clean: Basile lends the key only to a player who reported his crates honestly
 read_by:
   - SmugglersTunnel (deferred step "Down at the docks"): QuestFact_WarehouseCellar_Started
 ```
@@ -108,7 +108,7 @@ read_by:
 
 ```
 npcs:
-  - npc: Warden (Warden Voss, npc-006)
+  - npc: Warden (Warden Brossard, npc-006)
     exists: true
     folder: Assets/_Game/Data/NPCs/Warden/
     memories:
@@ -119,9 +119,9 @@ npcs:
         # Start node sets DialogueFact_Warden_Cellar_Asked.
         dialogue:
           - NPC: "Start at the docks. Most of what comes into this camp or leaves it goes by barge. If goods are going missing, somebody down there has seen something."
-          - NPC: "Talk to Osgar Pruitt, he runs the warehouse. Tell him I sent you."
+          - NPC: "Talk to Basile Perrin, he runs the warehouse. Tell him I sent you."
 
-  - npc: WarehouseManager (Osgar Pruitt)
+  - npc: WarehouseManager (Basile Perrin)
     exists: false   # created for ManagersBottle
     memories:
       - asset: Mem_WarehouseManager_Cellar
@@ -140,8 +140,8 @@ npcs:
           - NPC: "My books are right. The barge goods wait in the cellar, it's locked, and I don't lend the key to a man I don't know."
 ```
 
-A player without Osgar's trust hears that the cellar is locked, and gets the key topic once he has it. The quest completes by any way into the
-cellar, even without talking to Osgar.
+A player without Basile's trust hears that the cellar is locked, and gets the key topic once he has it. The quest completes by any way into the
+cellar, even without talking to Basile.
 
 ---
 
@@ -176,5 +176,5 @@ rewards:
   `PlayerReward_WarehouseCellar_Key` (`Key_WarehouseCellar` ×1 on `_KeyGiven`)
 - [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
 - [x] `SmugglersTunnel` deferred step added — step 5 "Down at the docks", part `QuestFact_WarehouseCellar_Started`
-  ("Voss sent me to the docks, to talk to Osgar Pruitt at the warehouse.")
+  ("Brossard sent me to the docks, to talk to Basile Perrin at the warehouse.")
 - [x] `quest_report WarehouseCellar` shows no Error / Warning (audit: only the pre-existing WardensErrand / WorkersRation issues)

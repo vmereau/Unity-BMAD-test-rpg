@@ -10,7 +10,7 @@
 |-------|-------|
 | **Name** | Gerrit |
 | **Nickname / Known As** | Gerrit, "old Gerrit" |
-| **Profession** | Field-gang hand: threshing floor and barn loading under Pell's eye |
+| **Profession** | Field-gang hand: threshing floor and barn loading under Tellier's eye |
 | **Faction / Affiliation** | None (`Faction_Neutral`) |
 | **Location** | Threshing floor by day, tent-camp pallet near Pim at night |
 | **Age** | Early 60s |
@@ -41,18 +41,18 @@
 | **Taboo Topics** | Names. He describes the guard without ever naming him |
 
 **Sample line:**
-> "I thresh it, I sack it, I carry it, and Pell counts it. He's the third reeve I've done that for."
+> "I thresh it, I sack it, I carry it, and Tellier counts it. He's the third reeve I've done that for."
 
 ---
 
 ## Background
 
 Gerrit has worked the Company farm longer than anyone on the gang and has outlasted three reeves. He loads the tithe
-barn and knows its routine as well as Pell does, which is why he knows the thief isn't a worker.
+barn and knows its routine as well as Tellier does, which is why he knows the thief isn't a worker.
 
 ## Dialogue Writing Rules (NPC-specific)
 
-- Never names Venn or any guard; he describes and stops.
+- Never names Vogel or any guard; he describes and stops.
 
 ---
 
@@ -66,7 +66,7 @@ Topics: `Greeting`, `BarnTalk` (one-shot).
 
 ## Quest Role — WolvesAtTheFarm (`docs/World/Quests/WolvesAtTheFarm.md`)
 
-`WolvesAfter`: aftermath, on what Pell writes in his book and what he leaves out.
+`WolvesAfter`: aftermath, on what Tellier writes in his book and what he leaves out.
 
 ---
 
@@ -82,4 +82,4 @@ Giver. `Sweepings` hands over the sack; `SweepingsAfter` / `SweepingsAfterSold` 
 |-------|------|
 | Scene | StartingTown `TitheBarnShortfall/BarnWorker_Gerrit` (NPC_base Variant instance). Routine: 06–21 Stand `Spot_BarnWorker_Threshing`, 21–06 Sleep `TitheBarnShortfall/BarnWorkerBed` (next to Pim's) |
 
-Once Wat is gone to the fort, Gerrit names Jory in his place (`Sweepings_Jory`, `SweepingsAfterJory`).
+Once Walter is gone to the fort, Gerrit names Pascal in his place (`Sweepings_Jory`, `SweepingsAfterJory`).

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_TentMate_WatRepaid
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: I gave Wat the rest.
+  text: I gave Walter the rest.
   nextNode: {fileID: 11400000, guid: 1fc5372c05e7c0b458edfd4ef9c84d22, type: 2}
   _voiced: 0
   _delivery: 0

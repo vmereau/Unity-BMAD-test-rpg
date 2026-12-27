@@ -80,7 +80,7 @@ namespace Tests.EditMode
         [Test]
         public void IsReached_WonRungNeedsItsPurseClaimed()
         {
-            // spec-arena-silas-dialogue-pass: Silas offers the next fight only once the last purse is paid.
+            // spec-arena-silas-dialogue-pass: Florian offers the next fight only once the last purse is paid.
             var won = new[] { true, false };
             var alive = new[] { false, false };
             Assert.IsFalse(ArenaRules.IsReached(1, won, alive, new[] { false, false }), "Ebb beaten, purse not claimed");

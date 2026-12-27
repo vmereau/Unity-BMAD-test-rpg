@@ -6,7 +6,7 @@
 > Design with `/quests:design`, build with `/quests:implement ManagersBottle`, check with `/quests:audit ManagersBottle`.
 
 First of the Company trust quests (chain: `ManagersBottle` → `WarehouseInventory`, then `WarehouseCellar` for the
-smuggling investigation, `SmugglersTunnel`). Osgar Pruitt, the Company's warehouse clerk, drinks. His hands shake by
+smuggling investigation, `SmugglersTunnel`). Basile Perrin, the Company's warehouse clerk, drinks. His hands shake by
 mid-morning and his counts stop adding up. He asks the newcomer, quietly, for a beer from the canteen. Available from
 the start of the game: the player offers him a hand.
 
@@ -14,8 +14,8 @@ the start of the game: the player offers him a hand.
 
 | # | Need | Notes |
 |---|---|---|
-| P1 | **Osgar Pruitt** (new NPC `WarehouseManager`) (done, `spec-place-warehouse-manager`) | `/NPC:create` with the identity notes below, then placed: a bed in the warehouse tally room (sleeps 21–06), 06–21 at the tally desk, 10–11 and 16–17 standing at the dock end of the warehouse ramp's top, watching the quay. `Faction_Company` (co-owner of `RA_Warehouse` with the Warehouse Guard; the area is restricted 21–06 only since this spec, `WarehouseInventory` P5, so the player can reach his desk by day). Shared by the three trust quests |
-| P2 | **`Item_Beer`** (done, `spec-item-beer`; icon pending) | New drink item (ready to eat, small heal like an apple), `buyValue` 10. Art through `items:create`. A few beers in the cookhouse store container (`RA_CookhouseStore`, owned by Aldric), so it can be stolen |
+| P1 | **Basile Perrin** (new NPC `WarehouseManager`) (done, `spec-place-warehouse-manager`) | `/NPC:create` with the identity notes below, then placed: a bed in the warehouse tally room (sleeps 21–06), 06–21 at the tally desk, 10–11 and 16–17 standing at the dock end of the warehouse ramp's top, watching the quay. `Faction_Company` (co-owner of `RA_Warehouse` with the Warehouse Guard; the area is restricted 21–06 only since this spec, `WarehouseInventory` P5, so the player can reach his desk by day). Shared by the three trust quests |
+| P2 | **`Item_Beer`** (done, `spec-item-beer`; icon pending) | New drink item (ready to eat, small heal like an apple), `buyValue` 10. Art through `items:create`. A few beers in the cookhouse store container (`RA_CookhouseStore`, owned by Aldo), so it can be stolen |
 
 ---
 
@@ -25,7 +25,7 @@ the start of the game: the player offers him a hand.
 |---|---|
 | `questId` | `ManagersBottle` (asset `Quest_ManagersBottle`) |
 | `title` | Something for the Shakes |
-| `description` | Osgar Pruitt keeps the Company's counts in the warehouse tally room, but his hands shake too much to write. He wants a beer from the canteen to steady them, and he doesn't want the Warden to hear about it. |
+| `description` | Basile Perrin keeps the Company's counts in the warehouse tally room, but his hands shake too much to write. He wants a beer from the canteen to steady them, and he doesn't want the Warden to hear about it. |
 
 ---
 
@@ -53,18 +53,18 @@ None.
 ```
 startPart:
   fact:  DialogueFact_WarehouseManager_Bottle_Accepted
-  entry: "Osgar Pruitt, the warehouse clerk, wants a beer from the canteen to steady his hands. Quietly."
+  entry: "Basile Perrin, the warehouse clerk, wants a beer from the canteen to steady his hands. Quietly."
 
 completedParts:
   - fact:  DialogueFact_WarehouseManager_Bottle_Given
-    entry: "I brought Osgar his beer. His count adds up again, and he owes me one."
+    entry: "I brought Basile his beer. His count adds up again, and he owes me one."
 
 failedParts:        # the giver's death (validator V24)
   - fact:  KilledFact_WarehouseManager
-    entry: "Osgar is dead. His hands won't shake anymore."
+    entry: "Basile is dead. His hands won't shake anymore."
 ```
 
-**Beer already in the bag.** Beer is sold and stealable from the start, so the player may carry one when Osgar first
+**Beer already in the bag.** Beer is sold and stealable from the start, so the player may carry one when Basile first
 asks. His offer then shows "I've got one on me." (hidden otherwise): it hands the beer over and records the start and
 completion facts together, so the quest starts and completes at once (same 100 XP).
 
@@ -87,7 +87,7 @@ read_by:
 
 ```
 npcs:
-  - npc: WarehouseManager (Osgar Pruitt)
+  - npc: WarehouseManager (Basile Perrin)
     exists: false
     identity_notes: >
       Company warehouse clerk, early 50s, keeps the counts and the keys of the warehouse (tally room, cellar). Honest,
@@ -108,7 +108,7 @@ npcs:
           - Player: "I've got one on me."  → Text_WarehouseManager_Help_AlreadyGot  [sets: DialogueFact_WarehouseManager_Bottle_Accepted + extraFacts DialogueFact_WarehouseManager_Bottle_Given]  [requiredItem: Item_Beer (consumed), hideWhenMissing]
           - Player: "Not my business."  → END
           - NPC (AlreadyGot): "You have one already? Then give it here, quick, before the yard sees it. Ah. Look, my hands have stopped shaking. Forty-one sacks. I knew it was forty-one. I owe you for this, and I write down what I owe."
-          - NPC (Yes): "Good. Quietly, mind. Aldric at the canteen sells it by the cup, or by the bottle if you smile. I'll be here, where I always am."
+          - NPC (Yes): "Good. Quietly, mind. Aldo at the canteen sells it by the cup, or by the bottle if you smile. I'll be here, where I always am."
 
       - asset: Mem_WarehouseManager_Bottle
         unlock:     [DialogueFact_WarehouseManager_Bottle_Accepted]
@@ -120,30 +120,30 @@ npcs:
           - Player: "I'll need coin for it."  → Text_WarehouseManager_Bottle_Money  [sets: DialogueFact_WarehouseManager_Bottle_Money]  [requires: Mem_WarehouseManager_GateNoMoney]
           - Player: "Not yet."  → END
           - NPC (Given): "Ah, thank you. Look, my hands have stopped shaking already. Forty-one sacks. I knew it was forty-one. I owe you for this, and I write down what I owe."
-          - NPC (Money): "That's fair. Here are five coins, half of what Aldric asks. Tell him Osgar sent you and he'll forget the other half. He owes me for a crate of salt."
+          - NPC (Money): "That's fair. Here are five coins, half of what Aldo asks. Tell him Basile sent you and he'll forget the other half. He owes me for a crate of salt."
 
       - asset: Mem_WarehouseManager_GateNoMoney   # gate memory, no start dialogue
         unlock:     [DialogueFact_WarehouseManager_Bottle_Accepted]
         invalidate: [DialogueFact_WarehouseManager_Bottle_Money, DialogueFact_WarehouseManager_Bottle_Given]
 
-  - npc: Cook (Aldric Sorn)
+  - npc: Cook (Aldo Serra)
     exists: true
     folder: Assets/_Game/Data/NPCs/Cook/
-    # Beer at its full price (10 g) is in Aldric's shop, open once his intro has played ("What do you sell?", 10 beers in stock,
+    # Beer at its full price (10 g) is in Aldo's shop, open once his intro has played ("What do you sell?", 10 beers in stock,
     # no restock; spec-cook-beer-shop). Only the discount is a quest topic.
 
     memories:
       - asset: Mem_Cook_Beer
         unlock:     [DialogueFact_WarehouseManager_Bottle_Money, DialogueFact_Cook_Intro_Done]   # intro gate: spec-aldric-introduction-thief-reveal
         invalidate: [DialogueFact_Cook_Beer_OsgarSent]
-        dialogue_topic: Beer   # "Osgar sent me for a beer."
+        dialogue_topic: Beer   # "Basile sent me for a beer."
         dialogue:
-          - NPC (choice prompt): "Osgar, is it? Then you'll be wanting it at his price. Five coin, and not a word to the Warden."
+          - NPC (choice prompt): "Basile, is it? Then you'll be wanting it at his price. Five coin, and not a word to the Warden."
           - Player: "Here's five."  → Text_Cook_Beer_OsgarSent  [goldCost: 5]  [sets: DialogueFact_Cook_Beer_OsgarSent]
           - Player: "Not today."  → END
-          - NPC (OsgarSent): "There you are. I still owe Osgar for a crate of salt, so the other half is on me. Tell him we're square now, would you?"
+          - NPC (OsgarSent): "There you are. I still owe Basile for a crate of salt, so the other half is on me. Tell him we're square now, would you?"
 
-  - npc: KitchenHand (Tob)
+  - npc: KitchenHand (Tonio)
     exists: true
     folder: Assets/_Game/Data/NPCs/KitchenHand/
 
@@ -153,7 +153,7 @@ npcs:
         invalidate: [DialogueFact_WarehouseManager_Bottle_Given]
         dialogue_topic: Beer   # "Can I get a beer here?" (repeatable while the quest runs)
         dialogue:
-          - NPC: "Beer? Not from my pot. Aldric sees to the drink, I see to the food. Ask him at the table. Now, if you want something that'll do you good, the stew's nearly there."
+          - NPC: "Beer? Not from my pot. Aldo sees to the drink, I see to the food. Ask him at the table. Now, if you want something that'll do you good, the stew's nearly there."
 ```
 
 ---
@@ -189,7 +189,7 @@ rewards:
   - `Data/NPCs/WarehouseManager/Memories/Mem_WarehouseManager_Help`, `_Bottle`, `_GateNoMoney`
   - `Data/NPCs/Cook/Dialogues/Beer/` (`Start_`, `Choice_`, `Text_Cook_Beer_OsgarSent`), `Memories/Mem_Cook_Beer`
   - `Data/NPCs/KitchenHand/Dialogues/Beer/` (`Start_`, `Text_`), `Memories/Mem_KitchenHand_Beer`
-  - Aldric's shop sells the beer (spec-cook-beer-shop)
+  - Aldo's shop sells the beer (spec-cook-beer-shop)
 - [x] PlayerRewardSO assets created — `Assets/_Game/Data/Rewards/PlayerReward_ManagersBottle_Completed` (100 XP),
   `_Money` (5 gold), `_BeerOsgarSent` (1 `Item_Beer`); synced to `Player.prefab`
 - [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`

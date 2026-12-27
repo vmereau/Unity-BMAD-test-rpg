@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_BarnTalk_Who
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Someone who knows this place well, mind. He knows when Pell counts and when he sleeps, and he has no trouble with the lock. And he's here so often that nobody wonders what he's doing.
+  text: Someone who knows this place well, mind. He knows when Tellier counts and when he sleeps, and he has no trouble with the lock. And he's here so often that nobody wonders what he's doing.
   nextNode: {fileID: 11400000, guid: aacb7b6b494ba8c4d966986147ce0647, type: 2}
   _voiced: 0
   _delivery: 0

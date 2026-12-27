@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_SmugglingAfter_Reported
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: My chest is light, newcomer, and my purse is lighter. Voss's men carried it all up the hill, counted twice. I don't forget who showed them the way.
+  text: My chest is light, newcomer, and my purse is lighter. Brossard's men carried it all up the hill, counted twice. I don't forget who showed them the way.
   nextNode: {fileID: 0}
   _id: 2c3d468fd00fb6f43bb8f8ddae250f74

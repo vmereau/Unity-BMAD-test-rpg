@@ -372,7 +372,7 @@ namespace Tests.EditMode
                     Assert.Greater(toFire.magnitude, 1.5f, $"the seat of {piece["name"]} stands in the fire's ring");
                 }
             Assert.AreEqual(4, seats, "three benches and the log");
-            // Brann's spot: between the west bench and the ring, clear of both
+            // Rocco's spot: between the west bench and the ring, clear of both
             JToken spot = _parts["anchors"]["brannSpot"];
             Vector3 stand = Piece((string)spot["piece"]).TransformPoint(V(spot["position"]));
             Assert.IsFalse(Physics.CheckCapsule(stand + Vector3.up * 0.4f, stand + Vector3.up * 1.4f, 0.3f, ~0, QueryTriggerInteraction.Ignore), "something stands on Brann's spot");

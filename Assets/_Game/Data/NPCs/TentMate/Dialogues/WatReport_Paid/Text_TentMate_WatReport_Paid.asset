@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_WatReport_Paid
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You paid Harl twenty coins of your own so Wat could have his purse back. That was generous. It won't stop Harl from doing it again, but Wat can send his money home, and that's thanks to you.
+  text: You paid Zoller twenty coins of your own so Walter could have his purse back. That was generous. It won't stop Zoller from doing it again, but Walter can send his money home, and that's thanks to you.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

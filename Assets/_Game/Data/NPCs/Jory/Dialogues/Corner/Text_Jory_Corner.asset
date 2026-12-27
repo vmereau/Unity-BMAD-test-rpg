@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Jory_Corner
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Since my knee went. It isn't so bad. Wat keeps the fire in and I do the talking, so we both do what we're good at.
+  text: Since my knee went. It isn't so bad. Walter keeps the fire in and I do the talking, so we both do what we're good at.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -33,7 +33,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: I've seen Venn around the barn at night. Is that suspicious?
+  - text: I've seen Vogel around the barn at night. Is that suspicious?
     requiredMemory: {fileID: 11400000, guid: 577ea812586162b4cbf3a8e48319b92b, type: 2}
     nextNode: {fileID: 11400000, guid: 29fcb64395fb08e4480b1388191d4999, type: 2}
     closesDialogue: 0
@@ -47,7 +47,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: I found this in Brann's stash. Does it add up?
+  - text: I found this in Rocco's stash. Does it add up?
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: bd66be7e3beb09f46a74a028a9c68e19, type: 2}
     closesDialogue: 0

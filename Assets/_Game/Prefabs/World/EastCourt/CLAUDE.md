@@ -46,7 +46,7 @@ An authoring command on the hand-owned `TentCamp` (it uses `GameObject.Find`); r
 
 ## Known limits
 
-- The shed's west bed (17.2, 10.9) is Ebb's NPC bed: its `NpcApproach` (north side, on the NavMesh) and `NpcSleepAnchor`
+- The shed's west bed (17.2, 10.9) is Nando's NPC bed: its `NpcApproach` (north side, on the NavMesh) and `NpcSleepAnchor`
   are scene children added by hand (spec-arena-fights-4-one-fight), copied from `KetchBed`. A rerun of the place command
   that replaces the beds drops them: add them again.
 - The middle (18.92, 10.90) and east (20.63, 10.90) beds are the crowd workers `CampWorker_Quarry` / `_Timber`'s, wired

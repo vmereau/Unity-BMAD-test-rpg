@@ -1,8 +1,8 @@
-# NPC 023 — Osgar Pruitt (Warehouse Manager)
+# NPC 023 — Basile Perrin (Warehouse Manager)
 
 > id: npc-023
 > type: npc
-> name: Osgar Pruitt
+> name: Basile Perrin
 > status: draft
 > location: area-001 — dock warehouse: tally desk (06–21), ramp top at the dock end (10–11, 16–17), sleeps in the tally room (21–06)
 > faction: faction-001 (the Company, `Faction_Company`)
@@ -12,13 +12,13 @@
 > quests-given: ManagersBottle, WarehouseInventory
 > quests-involved: ManagersBottle, WarehouseInventory, WarehouseCellar (lends the cellar key), SmugglersTunnel (deferred step "A friend in the warehouse")
 > events: (TBD)
-> knows-of: the warehouse counts and every cargo that leaves on the barges; Aldric owes him for a crate of salt; nothing of the smuggling
+> knows-of: the warehouse counts and every cargo that leaves on the barges; Aldo owes him for a crate of salt; nothing of the smuggling
 
 ---
 
 ## Identity
 
-Osgar has kept the Company's books for most of his working life and came out to the camp to keep the warehouse's.
+Basile has kept the Company's books for most of his working life and came out to the camp to keep the warehouse's.
 Somewhere between the barges and the long nights in the tally room the beer stopped being a habit and became the thing
 that steadies his pen. He is still honest, still exact once his hands are still, and he would rather die than sign for
 a short count. He has no idea the cellar under his own desk feeds a smugglers' tunnel.
@@ -31,7 +31,7 @@ Keeps the warehouse counts at the tally desk from 06 to 21 and signs for the car
 day (10–11, 16–17) he stands at the dock end of the ramp top watching the quay. Sleeps in the tally room, in his own
 bed along its south wall (co-owner of `RA_Warehouse`, restricted 21–06: a trespasser who wakes him at night gets a trespass response; by day the warehouse is open). For the
 player he is the way into the Company's trust: a beer for his shakes (`ManagersBottle`), then a cargo to check against
-his list (`WarehouseInventory`). A player who counted straight gets the cellar key when Voss sends him
+his list (`WarehouseInventory`). A player who counted straight gets the cellar key when Brossard sends him
 (`WarehouseCellar`); one who stole from the crates loses him for good.
 
 ---
@@ -50,9 +50,9 @@ his list (`WarehouseInventory`). A player who counted straight gets the cellar k
 
 | NPC | Relationship |
 |-----|-------------|
-| npc-006 Warden Voss | His superior; Osgar fears the office "looking down on the yard". Voss thinks him "a drinker, but an honest one" |
-| npc-011 Aldric Sorn (Cook) | Sells him beer on the quiet; owes him for a crate of salt he never paid for |
-| npc-012 Warehouse Guard | Guards his warehouse; Osgar tells him when the player is "with me" |
+| npc-006 Warden Brossard | His superior; Basile fears the office "looking down on the yard". Brossard thinks him "a drinker, but an honest one" |
+| npc-011 Aldo Serra (Cook) | Sells him beer on the quiet; owes him for a crate of salt he never paid for |
+| npc-012 Warehouse Guard | Guards his warehouse; Basile tells him when the player is "with me" |
 
 ---
 
@@ -77,7 +77,7 @@ his list (`WarehouseInventory`). A player who counted straight gets the cellar k
 | Bottle | `_Bottle_Accepted` | Hand in the beer, or get five coin for it |
 | Inventory | `QuestFact_ManagersBottle_Completed` | Four crates, one list: check them before he signs |
 | InventoryReport | `_Inventory_Accepted` | Report the count; a take makes every report a lie |
-| Cellar | Voss asked + honest inventory report (`_Inventory_Clean`) | Lends the cellar key |
+| Cellar | Brossard asked + honest inventory report (`_Inventory_Clean`) | Lends the cellar key |
 
 Lines are in `docs/World/Quests/ManagersBottle.md`, `WarehouseInventory.md`, `WarehouseCellar.md`.
 

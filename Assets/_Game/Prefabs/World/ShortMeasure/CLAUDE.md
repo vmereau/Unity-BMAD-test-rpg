@@ -59,7 +59,7 @@
 | Terrain holes over the cellar | 44 cells; the corners inside are sunk 0.5 m under the cellar's floor, or the terrain shows in it. Needs the sculpt capture after |
 | `Camp/ShortMeasure/Door_Keeper`, `Door_Room1`–`3` | `Poor small door`, unlocked, save ids `area1-short-measure-door-…` |
 | `Camp/ShortMeasure/Interior`, `Camp/ShortMeasure/Chests` | the goods and six chests of the parts file |
-| `NpcRoutineSpots/Spot_RacketGuard_Night` (Harl) | On the road side of the old house (−10, −28.3) |
+| `NpcRoutineSpots/Spot_RacketGuard_Night` (Zoller) | On the road side of the old house (−10, −28.3) |
 | `Outskirts/SouthWestCamp/SM_FoodStorage_01a` | The user's food rack, 1.7 m into the yard, once |
 | `RestrictedAreas/RA_ShortMeasure` | The house's own rooms: kitchen, ration store, cask room, cellar, keeper's room |
 | `RestrictedAreas/RA_ShortMeasureGuards` | The guards' corner, legal while `FactionMemberFact_Company` holds |
@@ -83,7 +83,7 @@ Small pieces can be deleted. Own props go under `Camp/ShortMeasure`, never insid
 
 - **Capturing the ground again reads the sunk corners** inside the cellar's hole: the script must not take a height there.
 - **Sites has not been run on the live scene with this prefab** (see the garrison's file): the roots were seated one by one.
-- **Beds are real; only the keeper has one** (Hugh Tarrow, `Data/NPCs/Innkeeper/`). Paid rooms are a later spec. The casks and the store hold no loot.
+- **Beds are real; only the keeper has one** (Gaspard Bonnet, `Data/NPCs/Innkeeper/`). Paid rooms are a later spec. The casks and the store hold no loot.
 - Rooms behind the four doors and the hatch ladder were checked by NavMesh path in Play, not walked by the player.
 - NavMesh paths cut the foot of the service stair's rail and the low end of the cellar stair close: a test capsule snagged
   there, and passed when it kept to the middle.

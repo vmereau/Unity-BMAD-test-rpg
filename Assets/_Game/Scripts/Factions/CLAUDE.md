@@ -129,15 +129,15 @@
 - **Shown:** Faction screen cause names the dead (`Scripts/UI/Factions/CLAUDE.md`); the fine topics need nothing new
   (`OwesFineTo` reads the earned Shunned, the choice cost is the owner's fine). Dialogue lines name nobody.
   Several authorities per faction: later.
-- **Authority NPC dead** → no fallback: the Shunned stays (one Info log at the murder). Company: Voss
+- **Authority NPC dead** → no fallback: the Shunned stays (one Info log at the murder). Company: Brossard
   (`Data/NPCs/Warden/CLAUDE.md`). Quest Explorer **V31** checks the wiring (`Editor/QuestExplorer/CLAUDE.md`).
 
 ## Company content (spec-faction-7-join-the-company)
 
 - `Faction_Company`: known from the start, one rank `runner` "Runner" (armor `Armor_CompanyGrunt`, reference data), three
   lore entries ("Runners" unlocks on `DialogueFact_Warden_Audience_Joined`, a stored fact: never key lore on a faction
-  fact), authority Voss, fine 50 + 25. No emblem yet (empty well).
-- **Joining:** Voss's audience (`Data/NPCs/Warden/CLAUDE.md`, quest `CompanyAudience`, `docs/World/Quests/CompanyAudience.md`):
+  fact), authority Brossard, fine 50 + 25. No emblem yet (empty well).
+- **Joining:** Brossard's audience (`Data/NPCs/Warden/CLAUDE.md`, quest `CompanyAudience`, `docs/World/Quests/CompanyAudience.md`):
   `[Join Company]` on the accept choice, the armor from the quest's completion reward. Faction armor is never in normal shop
   stock: `Armor_CompanyGrunt` was taken out of the StartingTown Storekeeper's stock (the Sandbox merchant is a test scene).
 - Membership makes every Company NPC Friendly: the Friendly rules that assumed one personal friend (kill credit, pickpocket)
@@ -145,24 +145,24 @@
 
 ## Gang content (spec-faction-8-join-the-crew)
 
-- `Faction_Gang` "Brann's Crew" (`factionId` `gang`): not known from start, revealed by any of `DialogueFact_StashOwner_Paper_Accepted`
-  (Brann's first errand), `QuestFact_SmugglersTunnel_Started` (Voss's hunch), `WorldFact_GangStash_TallyTaken` (Brann's grain
-  tally), `WorldFact_Smuggling_DockTallyTaken` (Brann's dock tally). One rank `carrier` "Carrier" (armor `Armor_GangLeathers`),
-  three lore entries ("Carriers" on `DialogueFact_StashOwner_Ledger_Joined`), authority Brann, fine 40 + 20,
-  `Barks_Gang_BrushOff`. No emblem yet. Its NPCs (Brann, Ketch) hold it as **combat and service faction** (story 9: the tier
+- `Faction_Gang` "Rocco's Crew" (`factionId` `gang`): not known from start, revealed by any of `DialogueFact_StashOwner_Paper_Accepted`
+  (Rocco's first errand), `QuestFact_SmugglersTunnel_Started` (Brossard's hunch), `WorldFact_GangStash_TallyTaken` (Rocco's grain
+  tally), `WorldFact_Smuggling_DockTallyTaken` (Rocco's dock tally). One rank `carrier` "Carrier" (armor `Armor_GangLeathers`),
+  three lore entries ("Carriers" on `DialogueFact_StashOwner_Ledger_Joined`), authority Rocco, fine 40 + 20,
+  `Barks_Gang_BrushOff`. No emblem yet. Its NPCs (Rocco, Ketch) hold it as **combat and service faction** (story 9: the tier
   reads the combat faction, so a Carrier gets Friendly gang NPCs and their assist). Combat lists mirror `Faction_Neutral`:
   hostile to Monsters and Bandits, both listing it back; not hostile to the Company.
 - **Catalog pair:** Company ↔ gang, Exclusive on (no fact), no shunning, not hostile.
 - **Third faction:** `Faction_Rebels` (id `rebels`, The Free Workers), discovered on `DialogueFact_TentMate_Reveal_Heard`, one rank. Its pair with the Company
   is Exclusive only once `DialogueFact_SideChosen` is true (set by nothing yet): until then a player can be in both, as a spy.
-- **Joining:** Brann's ledger (`Data/NPCs/StashOwner/CLAUDE.md`, quest `CrewLedger`, `docs/World/Quests/CrewLedger.md`).
+- **Joining:** Rocco's ledger (`Data/NPCs/StashOwner/CLAUDE.md`, quest `CrewLedger`, `docs/World/Quests/CrewLedger.md`).
 - **Per-topic closing, no partial flag:** Company membership closes the gang's offers through
   `Data/Facts/Factions/FactionMemberFact_Company` in each offer memory's invalidation and the gang quests' failed parts
   (`docs/World/Quests/CompanyPaper.md` → Side rule), **latched** (spec-faction-9-close-slice-1) by the stored
   `DialogueFact_Warden_Audience_Joined`: beside the member fact in the memories, in its place in the quests' failed parts
-  (both true at once would list two Failed entries). An expelled runner never gets Brann's work back. To latch a closing on a
+  (both true at once would list two Failed entries). An expelled runner never gets Rocco's work back. To latch a closing on a
   past membership, use the join choice's stored fact, never a faction fact (membership is live). The same fact closes the
   gang basement / run crate legal windows (StartingTown). `FactionMemberFact_Gang` hides the betrayal choices from a
-  Carrier (Voss's report, Brann's "I'm with the Warden.").
+  Carrier (Brossard's report, Rocco's "I'm with the Warden.").
 - **A failed gate quest** fails `CompanyAudience` (its failed parts read the four gate quests' `_Failed` QuestFacts), and
-  Voss says so once (`Data/NPCs/Warden/CLAUDE.md`). No second way in yet.
+  Brossard says so once (`Data/NPCs/Warden/CLAUDE.md`). No second way in yet.

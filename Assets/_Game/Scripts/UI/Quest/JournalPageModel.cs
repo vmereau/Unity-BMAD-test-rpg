@@ -80,7 +80,7 @@ namespace Game.UI
             : quest != null && quest.IsFailed ? FailedWord
             : InProgressWord;
 
-        /// <summary>"Reeve Pell · in progress"; the state word alone when the giver is empty.</summary>
+        /// <summary>"Reeve Tellier · in progress"; the state word alone when the giver is empty.</summary>
         public static string StateLine(string giver, string stateWord) =>
             string.IsNullOrWhiteSpace(giver) ? stateWord : giver.Trim() + Separator + stateWord;
 

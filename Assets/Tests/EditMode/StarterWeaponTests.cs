@@ -148,14 +148,14 @@ namespace Tests.EditMode
         {
             var memory = Load<NPCMemoryEntrySO>(HOBB_MEMORY);
             Assert.IsEmpty(memory.unlockConditions);
-            // The stored join too: leaving the Company must not bring the topic back, Keel's weapons stay on sale.
+            // The stored join too: leaving the Company must not bring the topic back, Conti's weapons stay on sale.
             CollectionAssert.AreEqual(new[] { Load<Fact>(COMPANY_MEMBER), Load<Fact>(COMPANY_JOINED) }, memory.invalidationConditions);
             StartDialogueNode start = memory.effects.startdialog;
             Assert.IsNull(start.dialogueFact, "he can be asked again");
 
             string said = "";
             for (DialogueNode node = start.nextNode; node != null; node = node.nextNode) said += node.text + " ";
-            foreach (string named in new[] { "Keel", "club", "Tob", "knife", "Voss", "Gorm Holl", "hatchet" })
+            foreach (string named in new[] { "Conti", "club", "Tonio", "knife", "Brossard", "Ulrich Holtz", "hatchet" })
                 StringAssert.Contains(named, said);
             CollectionAssert.Contains(Load<NPCEntity>(HOBB).memories, memory, "on his list, or the topic never shows");
         }

@@ -11,7 +11,7 @@ namespace Tests.EditMode
     /// <summary>
     /// The contract the game relies on in the generated gang house prefab (Tools/World/Build Gang House Prefab) and
     /// in the wilderness gate beside it (Tools/World/Build Wilderness Gate Prefab): doorways a person passes, walk
-    /// surfaces for every deck, Brann and his chest left clear, night lights on the clock, the roof under the
+    /// surfaces for every deck, Rocco and his chest left clear, night lights on the clock, the roof under the
     /// tents-to-ruins sight line, and parts files that are refused when malformed.
     /// </summary>
     public class GangHousePrefabTests
@@ -23,7 +23,7 @@ namespace Tests.EditMode
         private const float DOOR_WIDTH = 1f, DOOR_HEIGHT = 2.1f;       // STARTING_TOWN.md -> Camp centre
         private const float SIGHT_LINE = 10f;                          // STARTING_TOWN.md -> Lakeside: ridge and chimney under y 10
         private const float WATER = -2f;
-        // HiddenStashQuest (hand-owned): where Brann stands by day and where his chest lies, in the world.
+        // HiddenStashQuest (hand-owned): where Rocco stands by day and where his chest lies, in the world.
         private static readonly Vector3 BrannSpot = new Vector3(44.6f, 2.18f, 52.8f);
         private static readonly Vector3 Stash = new Vector3(45.57f, 2.45f, 52.98f);
         // Far from anything a loaded scene holds, so only the prefab's own colliders answer the overlap tests.

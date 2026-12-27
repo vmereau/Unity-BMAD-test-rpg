@@ -6,17 +6,17 @@
 > Design with `/quests:design`, build with `/quests:implement OtherEndOfTheSaw`, check with `/quests:audit OtherEndOfTheSaw`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
 
-The big saw of the timber yard takes two men, one on top of the stage and one underneath. Emmet has crushed his hand and hides
+The big saw of the timber yard takes two men, one on top of the stage and one underneath. Remi has crushed his hand and hides
 it. If the planks aren't cut, he goes to the Wretches' Corner. The player takes his end of the saw for an afternoon. It's
 the favour where the player simply works for someone else, and it gives the first hint of the men "moved up to the fort".
 
 ## Story beats
 
-1. **Piers**, a sawyer, explains why nobody works the big saw, and asks for help.
-2. **Emmet** (optional) sits on the log by the shelter with his hand in his shirt. The doctor's house is a few steps away, and
+1. **Sylvain**, a sawyer, explains why nobody works the big saw, and asks for help.
+2. **Remi** (optional) sits on the log by the shelter with his hand in his shirt. The doctor's house is a few steps away, and
    he won't go there: men who see the doctor are written down, then moved up to the fort.
 3. **The work.** Four hours under the saw: a fade to black, the sound of the saw, and the afternoon is gone.
-4. **Afterwards** Piers thanks the player, or pays them his last six coins if they asked for them.
+4. **Afterwards** Sylvain thanks the player, or pays them his last six coins if they asked for them.
 
 | Ending | Reward | Counts as a favour |
 |---|---|---|
@@ -31,8 +31,8 @@ the favour where the player simply works for someone else, and it gives the firs
 |---|---|
 | `questId` | `OtherEndOfTheSaw` |
 | `title` | The Other End of the Saw |
-| `giver` | Piers |
-| `description` | The big saw at the timber yard needs two men, and Emmet has crushed his hand. If the planks aren't cut before the Company counts them, he'll be sent to the Wretches' Corner. Piers needs somebody to take the other end for an afternoon. |
+| `giver` | Sylvain |
+| `description` | The big saw at the timber yard needs two men, and Remi has crushed his hand. If the planks aren't cut before the Company counts them, he'll be sent to the Wretches' Corner. Sylvain needs somebody to take the other end for an afternoon. |
 
 ---
 
@@ -45,12 +45,12 @@ the favour where the player simply works for someone else, and it gives the firs
 | `DialogueFact_Piers_Saw_Accepted` | `DialogueFact` | "I'll take his end." picked: starts the quest |
 | `DialogueFact_Piers_Saw_AskedCoins` | `DialogueFact` | "I'll do it for your six coins." picked |
 | `WorldFact_Saw_PlanksCut` | `WorldFact` | The afternoon's work is done (set by P2, at the black of the fade) |
-| `DialogueFact_Piers_Saw_Thanked` | `DialogueFact` | Piers thanked the player. **The favour's credit** |
-| `DialogueFact_Piers_Saw_PaidHeard` | `DialogueFact` | Piers paid the six coins |
-| `DialogueFact_Emmet_Hand_Heard` | `DialogueFact` | Emmet talked about his hand |
-| `DialogueFact_Emmet_SawAfter_Heard` | `DialogueFact` | Either of Emmet's closing lines played |
+| `DialogueFact_Piers_Saw_Thanked` | `DialogueFact` | Sylvain thanked the player. **The favour's credit** |
+| `DialogueFact_Piers_Saw_PaidHeard` | `DialogueFact` | Sylvain paid the six coins |
+| `DialogueFact_Emmet_Hand_Heard` | `DialogueFact` | Remi talked about his hand |
+| `DialogueFact_Emmet_SawAfter_Heard` | `DialogueFact` | Either of Remi's closing lines played |
 | `HourWindowFact_Day_07_15` | `HourWindowFact` | True from 07:00 to 15:00 |
-| `ElapsedFact_Saw_PlanksCut_72h` | `ElapsedFact` | Three days after the work: Emmet's hand is well enough to work again |
+| `ElapsedFact_Saw_PlanksCut_72h` | `ElapsedFact` | Three days after the work: Remi's hand is well enough to work again |
 | `WorldFact_Hobb_SawThanks_Played` | `WorldFact` | Hobb's line has played (talk opener) |
 | `Signal_Saw_Start` | `DialogueSignalSO` | "Let's start." picked: starts the work (P2) |
 | `QuestFact_OtherEndOfTheSaw_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
@@ -59,8 +59,8 @@ the favour where the player simply works for someone else, and it gives the firs
 
 | Asset name | Type | Use |
 |---|---|---|
-| `KilledFact_CampWorker_Timber5` | `KilledFact` | Piers dead |
-| `KilledFact_CampWorker_Timber4` | `KilledFact` | Emmet dead |
+| `KilledFact_CampWorker_Timber5` | `KilledFact` | Sylvain dead |
+| `KilledFact_CampWorker_Timber4` | `KilledFact` | Remi dead |
 
 ---
 
@@ -69,19 +69,19 @@ the favour where the player simply works for someone else, and it gives the firs
 ```
 startPart:
   fact:  DialogueFact_Piers_Saw_Accepted
-  entry: "Emmet crushed his hand, and the big saw needs two men. If the planks aren't cut, he goes to the Corner. I told Piers I'd take the other end."
+  entry: "Remi crushed his hand, and the big saw needs two men. If the planks aren't cut, he goes to the Corner. I told Sylvain I'd take the other end."
 
 completedParts:
   - fact:  DialogueFact_Piers_Saw_Thanked
-    entry: "We cut the planks. I still have sawdust in my ears, and Emmet keeps his place."
+    entry: "We cut the planks. I still have sawdust in my ears, and Remi keeps his place."
   - fact:  DialogueFact_Piers_Saw_PaidHeard
-    entry: "We cut the planks. Emmet keeps his place, and I took the last six coins the two of them had."
+    entry: "We cut the planks. Remi keeps his place, and I took the last six coins the two of them had."
 
 failedParts:
   - fact:  KilledFact_CampWorker_Timber5
-    entry: "Piers is dead. There's nobody left to work the saw with."
+    entry: "Sylvain is dead. There's nobody left to work the saw with."
   - fact:  KilledFact_CampWorker_Timber4
-    entry: "Emmet is dead. Nobody needs to keep his place any more."
+    entry: "Remi is dead. Nobody needs to keep his place any more."
 ```
 
 ---
@@ -91,7 +91,7 @@ failedParts:
 ```
 steps:
   - title: "An afternoon's work"
-    description: "Tell Piers when I'm ready to saw. He starts between seven in the morning and three."
+    description: "Tell Sylvain when I'm ready to saw. He starts between seven in the morning and three."
     parts:
       - fact:  WorldFact_Saw_PlanksCut
         entry: "Four hours under the saw. We cut every plank they owed."
@@ -106,7 +106,7 @@ reads:   none. The favour is offered from the start of the game.
 read_by:
   - the favour count (four of eight): counts on DialogueFact_Piers_Saw_Thanked
   - Hobb's talk opener (below)
-  - the fort investigation ("Lighter work"): Emmet's fear is what Lambert's part of it explains
+  - the fort investigation ("Lighter work"): Remi's fear is what Lambert's part of it explains
 ```
 
 ---
@@ -117,7 +117,7 @@ read_by:
 npcs:
   - npc: Piers
     exists: partly (nameless `CampWorker_Timber5`: scene instance, head, routine and purse exist; no sheet, no dialogue)
-    identity_notes: "Sawyer of the timber yard, 40s. Loyal to Emmet, worried about him, dry humour. Works the top of the saw. No faction."
+    identity_notes: "Sawyer of the timber yard, 40s. Loyal to Remi, worried about him, dry humour. Works the top of the saw. No faction."
 
     memories:
       - asset: Mem_Piers_Saw
@@ -126,7 +126,7 @@ npcs:
         dialogue_topic: Saw
         dialogue:
           - Player: "Why is nobody working the big saw?"
-          - NPC: "Because it takes two men, one on top and one underneath. Emmet is my other man, and he crushed his hand under a log. He can't hold a cup with it, let alone a saw."
+          - NPC: "Because it takes two men, one on top and one underneath. Remi is my other man, and he crushed his hand under a log. He can't hold a cup with it, let alone a saw."
           - NPC (choice prompt): "We owe the Company forty planks. If they count before we've cut them, they'll find out about his hand and send him to the Wretches' Corner. Would you take his end?"
           - Player: "I'll take his end."                 → A  [sets: DialogueFact_Piers_Saw_Accepted]
           - Player: "Why doesn't he see the doctor?"     → B, then back to the choice
@@ -146,7 +146,7 @@ npcs:
           - Player: "Let's start."                       → closes, the work begins  [signal: Signal_Saw_Start]
           - Player: "I'll do it for your six coins."     → D  [sets: DialogueFact_Piers_Saw_AskedCoins; hidden once set]
           - Player: "Not yet."                           → END
-          # D: NPC (choice prompt): "That's our food for the week. All right, you'll have it when we're done. Emmet needs his place more than we need supper."
+          # D: NPC (choice prompt): "That's our food for the week. All right, you'll have it when we're done. Remi needs his place more than we need supper."
           #    Player: "Let's start."  → closes, the work begins  [signal: Signal_Saw_Start]
 
       - asset: Mem_Piers_SawLater
@@ -164,14 +164,14 @@ npcs:
         dialogue_topic: SawDone
         dialogue:
           - Player: "That was the last plank."
-          - NPC: "Forty planks! You worked for four hours for a man you hardly know, and Emmet keeps his place because of it. Thank you. You've got sawdust in your ears, by the way."   [sets: DialogueFact_Piers_Saw_Thanked]
+          - NPC: "Forty planks! You worked for four hours for a man you hardly know, and Remi keeps his place because of it. Thank you. You've got sawdust in your ears, by the way."   [sets: DialogueFact_Piers_Saw_Thanked]
       - asset: Mem_Piers_SawPaid
         unlock:     [WorldFact_Saw_PlanksCut, DialogueFact_Piers_Saw_AskedCoins]
         invalidate: [DialogueFact_Piers_Saw_PaidHeard]
         dialogue_topic: SawDone
         dialogue:
           - Player: "That was the last plank."
-          - NPC: "Forty planks. Here are your six coins. Emmet keeps his place, so I won't complain. But the two of us will be hungry this week."   [sets: DialogueFact_Piers_Saw_PaidHeard; gives 6 gold]
+          - NPC: "Forty planks. Here are your six coins. Remi keeps his place, so I won't complain. But the two of us will be hungry this week."   [sets: DialogueFact_Piers_Saw_PaidHeard; gives 6 gold]
 
   - npc: Emmet
     exists: partly (nameless `CampWorker_Timber4`: scene instance, head, routine and purse exist; no sheet, no dialogue)
@@ -183,7 +183,7 @@ npcs:
         invalidate: [DialogueFact_Emmet_Hand_Heard, WorldFact_Saw_PlanksCut]
         dialogue_topic: Hand
         dialogue:
-          - Player: "Piers told me about your hand."
+          - Player: "Sylvain told me about your hand."
           - NPC (choice prompt): "Then please don't tell anyone else. Two of my fingers are broken."
           - Player: "The doctor's house is right there."       → E  [sets: DialogueFact_Emmet_Hand_Heard]
           - Player: "I'm taking your place at the saw."        → F  [sets: DialogueFact_Emmet_Hand_Heard]
@@ -212,7 +212,7 @@ npcs:
       condition: DialogueFact_Piers_Saw_Thanked
       played:    WorldFact_Hobb_SawThanks_Played
       topic:     Start_TentMate_SawThanks
-        - NPC: "You worked the big saw all afternoon so Emmet could rest his hand. You kept him out of the Corner. Thank you for that."
+        - NPC: "You worked the big saw all afternoon so Remi could rest his hand. You kept him out of the Corner. Thank you for that."
 ```
 
 ---
@@ -234,26 +234,26 @@ One `PlayerRewardSO` of type Dialogue: `DialogueFact_Piers_Saw_PaidHeard` gives 
 ## Walkthrough
 
 1. Timber yard, daytime → "Why is nobody working the big saw?" → "I'll take his end." → quest starts.
-2. Optional: Emmet on the log → his hand, the doctor, the fort.
+2. Optional: Remi on the log → his hand, the doctor, the fort.
 3. Between 07:00 and 15:00 → "I'm ready to saw." → "Let's start." → fade, four hours pass, the player stands by the stage.
-4. Piers speaks at once → completed. For nothing: Emmet's thanks, and Hobb's line at the next talk with him.
+4. Sylvain speaks at once → completed. For nothing: Remi's thanks, and Hobb's line at the next talk with him.
 
 Checked for dead ends:
 
 - Asking for the coins and then choosing "Not yet" isn't possible: the next choice is only "Let's start."
-- If Piers's last talk is cut short, or the game is saved and loaded right after the work, the topic is still there.
-- Outside working hours Piers says when to come. The work ends at 19:00 at the latest, before the sawyers leave.
-- If Emmet dies before the offer, Piers doesn't make it.
+- If Sylvain's last talk is cut short, or the game is saved and loaded right after the work, the topic is still there.
+- Outside working hours Sylvain says when to come. The work ends at 19:00 at the latest, before the sawyers leave.
+- If Remi dies before the offer, Sylvain doesn't make it.
 
 ## Prerequisites
 
-- **P1. A routine that follows a fact:** the one of `SnoringGuard`. Emmet sits on `Camp/TimberYard/Seat_Shelter_Log` in his work
+- **P1. A routine that follows a fact:** the one of `SnoringGuard`. Remi sits on `Camp/TimberYard/Seat_Shelter_Log` in his work
   hours, and goes back to his block once `ElapsedFact_Saw_PlanksCut_72h` is true.
 - **P2. An afternoon of work** (new, small): answers `Signal_Saw_Start` once the dialogue has closed. Fade to black with a sawing
   sound, `GameClock.SkipTo` four hours later, `WorldFact_Saw_PlanksCut`, the player placed by the stage, fade back, then it opens
-  Piers's last topic. The fade and time skip of `SleepSystem` are the model, without its healing. Refused with an enemy near.
+  Sylvain's last topic. The fade and time skip of `SleepSystem` are the model, without its healing. Refused with an enemy near.
 - **No sawing animation:** none exists, and the fade hides the work.
-- **Piers and Emmet:** a folder and a sheet each, in place of the nameless worker's. Scene instances, heads and routines kept.
+- **Sylvain and Remi:** a folder and a sheet each, in place of the nameless worker's. Scene instances, heads and routines kept.
 - **Voice:** all new lines play as subtitles until recorded.
 
 - **The planks:** a new stack by the drying shed, shown once `WorldFact_Saw_PlanksCut` is true, whatever the ending. Nothing shows an
@@ -264,9 +264,9 @@ Checked for dead ends:
 ## Implementation Checklist
 
 - [x] `Data/Quests/OtherEndOfTheSaw/Quest_OtherEndOfTheSaw`, facts in `Data/Facts/`, rewards `PlayerReward_OtherEndOfTheSaw_Thanked / _Paid`
-- [x] Piers (npc-036, the former `CampWorker_Timber5`): `Saw`, `SawReady`, `SawLater`, `SawThanks`, `SawPaid`; Emmet (npc-037, the former `CampWorker_Timber4`): `Hand`, `SawAfter`, `SawAfterPaid`; Hobb's talk opener `SawThanks`
+- [x] Sylvain (npc-036, the former `CampWorker_Timber5`): `Saw`, `SawReady`, `SawLater`, `SawThanks`, `SawPaid`; Remi (npc-037, the former `CampWorker_Timber4`): `Hand`, `SawAfter`, `SawAfterPaid`; Hobb's talk opener `SawThanks`
 - [x] `WorkShift` (`Scripts/World/`): fade, the saw's sound, hours passed with `SleepSystem.PassTime` (no healing), planks shown on the stack; refused with an enemy near
-- [x] Emmet sits on `Camp/TimberYard/Seat_Shelter_Log` in his work hours
+- [x] Remi sits on `Camp/TimberYard/Seat_Shelter_Log` in his work hours
 - [x] `SFX_Saw_Shift` is a synthesized stand-in
-- [x] Played: the offer, Emmet, the shift, the thanks. Not played: the six-coins ending, "Not at this hour", the failures, an enemy near
+- [x] Played: the offer, Remi, the shift, the thanks. Not played: the six-coins ending, "Not at this hour", the failures, an enemy near
 - [ ] Lines recorded

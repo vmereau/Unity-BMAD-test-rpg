@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Glossary_Emmet
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Emmet
+  _displayName: Remi
   _group: The camp
   _role: sawyer at the timber yard
   _npc: {fileID: 11400000, guid: 79152a24e06b1e44c9564f5561165482, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
-  _note: He works the bottom of the big saw, with Piers on top.
+  _note: He works the bottom of the big saw, with Sylvain on top.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
   _appearsIn:

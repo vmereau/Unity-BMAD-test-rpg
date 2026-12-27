@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_LeadHunter
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Corvin Ash
+  _displayName: Esteban Ibarra
   _group: The Company
   _role: lead hunter
   _npc: {fileID: 11400000, guid: 8aeb354f0bbf66843bed6e65444aa319, type: 2}

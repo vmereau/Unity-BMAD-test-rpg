@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Weapon_4
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: The third is a hatchet. Go to Voss and tell him you're here for work. He'll give you notices to deliver, and one of them is for Gorm Holl, at the wood camp. Once Gorm has it, ask him for a hatchet. His felling crew has spares.
+  text: The third is a hatchet. Go to Brossard and tell him you're here for work. He'll give you notices to deliver, and one of them is for Ulrich Holtz, at the wood camp. Once Ulrich has it, ask him for a hatchet. His felling crew has spares.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
   itemId: b09807446db54ae59e0816c198c03f69
   itemName: A Pair of Crutches
-  description: Ash wood, sanded smooth where the hands go, with rag tied round the arm rests. Marten made them for Wat.
+  description: Ash wood, sanded smooth where the hands go, with rag tied round the arm rests. Marten made them for Walter.
   icon: {fileID: 21300000, guid: caf38a2dd722efd4bb7d30f991f03626, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 0}

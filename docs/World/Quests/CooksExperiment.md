@@ -4,7 +4,7 @@
 > Status: `implemented`
 > Spec path: `docs/World/Quests/CooksExperiment.md`
 > Design with `/quests:design`, build with `/quests:implement CooksExperiment`, check with `/quests:audit CooksExperiment`.
-> Chain: `WorkersRation` → `WorkersSandwich` → **CooksExperiment** (Tob's cooking tutorial, npc-020).
+> Chain: `WorkersRation` → `WorkersSandwich` → **CooksExperiment** (Tonio's cooking tutorial, npc-020).
 > **Implemented** 2026-11-26 (`/quests:implement`); prerequisites: `WorldFact_Cooking_MealDiscovered` setter, experiment-only Forager's Stew.
 
 ---
@@ -15,7 +15,7 @@
 |---|---|
 | `questId` | `CooksExperiment` |
 | `title` | Something New |
-| `description` | Tob says a good cook finds dishes by mixing ingredients, not by reading recipes. He only gave me a hint: onion and pork aren't only good on bread, try them with something from the woods. I should experiment at a fire until I find a new dish. |
+| `description` | Tonio says a good cook finds dishes by mixing ingredients, not by reading recipes. He only gave me a hint: onion and pork aren't only good on bread, try them with something from the woods. I should experiment at a fire until I find a new dish. |
 
 ---
 
@@ -27,7 +27,7 @@
    for discoveries made **before** the quest. Serialized field on `CookingUI` (fact reference), Quest Explorer setter.
 2. ✅ **An experiment-only dish** **Done** (2026-11-26) (otherwise a dead end, see *Flow*): proposed `Item_ForagersStew` (Salt Pork + Onion +
    Brown Mushroom), `Recipe_ForagersStew` + `RecipeFact_ForagersStew`, on `CookingStation_Base._recipes`, **no recipe
-   item anywhere**. Meal, heal ~30, first-meal bonus **+1 Endurance** (confirmed 2026-11-26). Assets built by `/items:create`, 18 g / 8 g; heal 30 over 60 min; `Recipe_ForagersStew` + `RecipeFact_ForagersStew` on `CookingStation_Base`. Tob's hint points at it.
+   item anywhere**. Meal, heal ~30, first-meal bonus **+1 Endurance** (confirmed 2026-11-26). Assets built by `/items:create`, 18 g / 8 g; heal 30 over 60 min; `Recipe_ForagersStew` + `RecipeFact_ForagersStew` on `CookingStation_Base`. Tonio's hint points at it.
 
 ---
 
@@ -58,17 +58,17 @@
 ```
 startPart:
   fact:  DialogueFact_KitchenHand_Experiment_Offered
-  entry: "Tob wants me to find a dish of my own by mixing ingredients at a fire."
+  entry: "Tonio wants me to find a dish of my own by mixing ingredients at a fire."
 
 completedParts:
   - fact:  DialogueFact_KitchenHand_Experiment_Done
-    entry: "I found a new dish by experimenting, and Tob was pleased."
+    entry: "I found a new dish by experimenting, and Tonio was pleased."
   - fact:  DialogueFact_KitchenHand_Experiment_AlreadyFound
     entry: "I had already found a dish of my own."
 
 failedParts:        # the giver's death (validator V24)
   - fact:  KilledFact_KitchenHand
-    entry: "Tob is dead. There's no one left to show a new dish to."
+    entry: "Tonio is dead. There's no one left to show a new dish to."
 ```
 
 ---
@@ -78,7 +78,7 @@ failedParts:        # the giver's death (validator V24)
 ```
 steps:
   - title: "Find a new dish"
-    description: "At a fire, put ingredients together in the Experiment tab until something new comes out. Tob's hint: onion and pork, with something from the woods."
+    description: "At a fire, put ingredients together in the Experiment tab until something new comes out. Tonio's hint: onion and pork, with something from the woods."
     parts:
       - fact:  WorldFact_Cooking_MealDiscovered
         entry: "I discovered a new dish."
@@ -90,7 +90,7 @@ steps:
 
 ```
 reads:
-  - QuestFact_WorkersSandwich_Completed: unlocks Tob's offer
+  - QuestFact_WorkersSandwich_Completed: unlocks Tonio's offer
 read_by: []
 ```
 
@@ -100,7 +100,7 @@ read_by: []
 
 ```
 npcs:
-  - npc: KitchenHand (Tob)
+  - npc: KitchenHand (Tonio)
     exists: true
     folder: Assets/_Game/Data/NPCs/KitchenHand/
 
@@ -159,8 +159,8 @@ rewards:
 
 - **Already discovered a meal before** (any time, e.g. Apple Mushroom Sandwich found by experimenting, or the
   Worker's Sandwich found before `WorkersSandwich`): the gate opens, "I've already found a dish of my own." completes the quest at once.
-- **Dead end without Prerequisite 2:** a player who bought both recipe items from Tob's shop (Apple Mushroom, Apple Trout)
-  and got the Worker's Sandwich from Tob would have no meal left to discover. The experiment-only Forager's Stew
+- **Dead end without Prerequisite 2:** a player who bought both recipe items from Tonio's shop (Apple Mushroom, Apple Trout)
+  and got the Worker's Sandwich from Tonio would have no meal left to discover. The experiment-only Forager's Stew
   guarantees one.
 - "Later.": quest started, the topic stays until a choice is made. The step can still complete in the meantime;
   the report topic then opens alongside it.

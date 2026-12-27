@@ -6,31 +6,31 @@
 > Design with `/quests:design`, build with `/quests:implement BetterWorkBetterFood`, check with `/quests:audit BetterWorkBetterFood`.
 > Path: last quest of the free worker path's acceptance chain, just before Hobb's reveal (`docs/World/Areas/area-001/free-worker-path.md`).
 
-The Company moves worn-out men "up to the fort", for lighter work. Nobody ever sees them again. Wat is next. Hobb asks
+The Company moves worn-out men "up to the fort", for lighter work. Nobody ever sees them again. Walter is next. Hobb asks
 the player to find out where the men go. The player finds it out alone, so when Hobb shows himself afterwards he doesn't have to
 convince anybody. Nobody mentions rebels in this quest.
 
 ## Story beats
 
-1. **Hobb, by the newcomers' huts** (start). Wat has been told he's moving up to the fort. He can't lift a bucket. Hobb has seen nine men
+1. **Hobb, by the newcomers' huts** (start). Walter has been told he's moving up to the fort. He can't lift a bucket. Hobb has seen nine men
    go up and none come down.
 2. **Asking around** (two of three, any order). Any two of them lead to the staff house.
-   - **Bren**, at the quarry: he asked for his cutters at the fort's gate. There are none, and there never were.
+   - **Stefan**, at the quarry: he asked for his cutters at the fort's gate. There are none, and there never were.
    - **Marten**, the carpenter, at the timber yard: he makes a coffin for every dead man in the camp. Never one for the fort.
    - **Lambert**, the doctor, at the sick house: he writes down the men who won't work again. He was told it was for lighter duties.
 3. **The list**, in the ledger room of the Company staff house, inside the garrison. Off limits to everyone, at all hours. Twenty-three men
-   went up. The column for coming back is empty. Wat is the last name, with no date yet.
+   went up. The column for coming back is empty. Walter is the last name, with no date yet.
    Two ways to get to it:
    - **Sneak in**, best at night by the alley gate.
-   - **Work for Voss.** The player does Osgar's and Pell's quests, then becomes Voss's runner (`CompanyAudience`). A runner walks into the
-     garrison freely, and Voss sends him to the ledger room himself, to count the names in that book. Hobb suggests it to a player who
+   - **Work for Brossard.** The player does Basile's and Tellier's quests, then becomes Brossard's runner (`CompanyAudience`). A runner walks into the
+     garrison freely, and Brossard sends him to the ledger room himself, to count the names in that book. Hobb suggests it to a player who
      asks for another way. It takes longer, and it closes nothing (`docs/World/Areas/area-001/free-worker-path.md` → *Two points of no return*).
-4. **Wat's name.** The player decides there and then, with the pen that lies by the book:
+4. **Walter's name.** The player decides there and then, with the pen that lies by the book:
 
 | Choice | What happens |
 |---|---|
-| Cross it out | Wat stays by his fire |
-| Leave it | Wat is taken |
+| Cross it out | Walter stays by his fire |
+| Leave it | Walter is taken |
 | Put the book down for now | Nothing is decided. The player can come back |
 
 5. **The archway under the keep.** The list says "in under the keep, after dark". Beside the archway stands a handcart piled with the men's
@@ -49,7 +49,7 @@ What happens to the men inside stays unknown. That is for the undermining stage.
 |---|---|---|
 | Crossed the name out | Grateful: he never dared to do it himself | Opens |
 | Left the name | Sad, but he did no better himself | Opens, and Hobb remembers it at the reveal |
-| Gave Hobb's name to Voss | A guard visits him. He never asks the player for anything again | Closed for good |
+| Gave Hobb's name to Brossard | A guard visits him. He never asks the player for anything again | Closed for good |
 
 ---
 
@@ -71,8 +71,8 @@ What happens to the men inside stays unknown. That is for the undermining stage.
 | Asset name | Type | Key / trigger |
 |---|---|---|
 | `DialogueFact_TentMate_Fort_Accepted` | `DialogueFact` | "I'll ask around." picked: starts the quest |
-| `DialogueFact_TentMate_Fort_Jory` | `DialogueFact` | Set with it when Wat is already dead: Jory is the man on the list |
-| `DialogueFact_QuarryWorker_Fort_Heard` | `DialogueFact` | Bren's part |
+| `DialogueFact_TentMate_Fort_Jory` | `DialogueFact` | Set with it when Walter is already dead: Pascal is the man on the list |
+| `DialogueFact_QuarryWorker_Fort_Heard` | `DialogueFact` | Stefan's part |
 | `DialogueFact_Carpenter_Fort_Heard` | `DialogueFact` | Marten's part |
 | `DialogueFact_Doctor_Fort_Heard` | `DialogueFact` | Lambert's part |
 | `CountFact_FortWitnesses_2` | count fact (new type, see Prerequisites) | Two of the three above are true |
@@ -84,14 +84,14 @@ What happens to the men inside stays unknown. That is for the undermining stage.
 | `WorldFact_Archway_Seen` | `WorldFact` | The player stands by the handcart after reading the list |
 | `DialogueFact_UnderkeepDay_Heard` / `DialogueFact_UnderkeepNight_Heard` | `DialogueFact` | Each archway guard's answer |
 | `DialogueFact_Doctor_FortAfter_Heard` | `DialogueFact` | Lambert, told about the list |
-| `DialogueFact_Wat_FortAfter_Heard` | `DialogueFact` | Wat, once he wasn't called |
+| `DialogueFact_Wat_FortAfter_Heard` | `DialogueFact` | Walter, once he wasn't called |
 | `DialogueFact_TentMate_FortReport_Heard` | `DialogueFact` | Hobb's invitation: completes the quest |
-| `DialogueFact_Warden_Hobb_Named` | `DialogueFact` | "Old Hobb." picked with Voss |
+| `DialogueFact_Warden_Hobb_Named` | `DialogueFact` | "Old Hobb." picked with Brossard |
 | `ElapsedFact_Warden_Hobb_Named_12h` | `ElapsedFact` | The guard has been to see Hobb |
-| `DialogueFact_Warden_BookErrand_Given` | `DialogueFact` | Voss sends his runner to count the names: the ledger room is legal from then on |
-| `DialogueFact_Warden_BookErrand_Reported` | `DialogueFact` | The runner gives Voss the number |
+| `DialogueFact_Warden_BookErrand_Given` | `DialogueFact` | Brossard sends his runner to count the names: the ledger room is legal from then on |
+| `DialogueFact_Warden_BookErrand_Reported` | `DialogueFact` | The runner gives Brossard the number |
 | `DialogueFact_TentMate_FortBetrayed_Heard` | `DialogueFact` | Hobb's last word on it |
-| `KilledFact_Jory` | `KilledFact` | Jory dies |
+| `KilledFact_Jory` | `KilledFact` | Pascal dies |
 | `QuestFact_BetterWorkBetterFood_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
 
 ### Already exists, or created by an earlier quest of the path
@@ -100,11 +100,11 @@ What happens to the men inside stays unknown. That is for the undermining stage.
 |---|---|---|
 | Favour count, four of eight | count fact | Opens the quest (same new type) |
 | `QuestFact_WhatHarlTook_Completed`, `DialogueFact_Wat_ReturnedFull` | | Open the quest |
-| `DialogueFact_TentMate_Wat_Told` | `DialogueFact` | Tells whether What Harl Took was ever offered |
+| `DialogueFact_TentMate_Wat_Told` | `DialogueFact` | Tells whether What Zoller Took was ever offered |
 | `KilledFact_RacketGuard`, `KilledFact_Wat`, `KilledFact_TentMate` | `KilledFact` | Other ways in, failure |
-| `QuestFact_CompanyAudience_Failed`, `KilledFact_Warden` | | Hobb doesn't suggest working for Voss when it's no longer possible |
-| `DialogueFact_QuarryWorker_ReportLied` | `DialogueFact` | Bren believes Odo is at the fort |
-| `FactionMemberFact_Company` | `FactionMemberFact` | "I work for Voss." is offered with the answers |
+| `QuestFact_CompanyAudience_Failed`, `KilledFact_Warden` | | Hobb doesn't suggest working for Brossard when it's no longer possible |
+| `DialogueFact_QuarryWorker_ReportLied` | `DialogueFact` | Stefan believes Luc is at the fort |
+| `FactionMemberFact_Company` | `FactionMemberFact` | "I work for Brossard." is offered with the answers |
 
 ---
 
@@ -133,7 +133,7 @@ failedParts:
 ```
 steps:
   - title: "Ask around"
-    description: "Ask two people about the men who went up to the fort: Bren at the quarry, Marten the carpenter at the timber yard, or the doctor at the sick house."
+    description: "Ask two people about the men who went up to the fort: Stefan at the quarry, Marten the carpenter at the timber yard, or the doctor at the sick house."
     parts:
       - fact:  CountFact_FortWitnesses_2
         entry: "Nobody has seen those men again. The Company keeps their names in the staff house, by the garrison."
@@ -157,7 +157,7 @@ steps:
 
 notes:
   - fact: DialogueFact_QuarryWorker_Fort_Heard
-    entry: "Bren asked for the quarry's cutters at the fort's gate. He was told there are no cutters there."
+    entry: "Stefan asked for the quarry's cutters at the fort's gate. He was told there are no cutters there."
   - fact: DialogueFact_Carpenter_Fort_Heard
     entry: "Marten makes a coffin for every dead man in the camp. He has never made one for the fort."
   - fact: DialogueFact_Doctor_Fort_Heard
@@ -175,15 +175,15 @@ before the quest:
   - PAGE: "The list is headed "Moved up to the fort. Lighter work: cleaning and mending." There are twenty-three names, each with a work site. The column for the men who came back down is empty."
   - Player: "Close the book."  → END
 
-during the quest, Wat on the list:
+during the quest, Walter on the list:
   - PAGE: "The list is headed "Moved up to the fort. Lighter work: cleaning and mending. Take them in under the keep, after dark." It has four columns: name, work site, went up, came down."   [sets: DialogueFact_MovingList_Read]
-  - PAGE (choice prompt): "Twenty-three men went up, and six of them were quarry cutters who left on the same day. Nobody is written down as coming back. The last line has no date yet: Wat, quarry. A pen lies next to the book."
+  - PAGE (choice prompt): "Twenty-three men went up, and six of them were quarry cutters who left on the same day. Nobody is written down as coming back. The last line has no date yet: Walter, quarry. A pen lies next to the book."
   - Player: "Cross the last name out."            → END  [sets: DialogueFact_MovingList_Crossed, DialogueFact_MovingList_Decided]
   - Player: "Leave it as it is."                  → END  [sets: DialogueFact_MovingList_LeftWat, DialogueFact_MovingList_Decided]
   - Player: "Put the book down for now."          → END
 
-during the quest, Jory on the list (DialogueFact_TentMate_Fort_Jory):
-  - same pages with "Jory, quarry" and DialogueFact_MovingList_LeftJory in place of _LeftWat
+during the quest, Pascal on the list (DialogueFact_TentMate_Fort_Jory):
+  - same pages with "Pascal, quarry" and DialogueFact_MovingList_LeftJory in place of _LeftWat
 
 once decided:
   - PAGE: "The list of men moved up to the fort. The ink is dry."
@@ -209,26 +209,26 @@ npcs:
         dialogue_topic: Fort
         dialogue:
           - Player: "Something's bothering you, Hobb."
-          - NPC: "They've told Wat he's moving up to the fort. He's the quarryman with the ruined back, in the Wretches' Corner. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Wat can't even bend down for a broom. Why would they pick him?"
+          - NPC: "They've told Walter he's moving up to the fort. He's the quarryman with the ruined back, in the Wretches' Corner. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Walter can't even bend down for a broom. Why would they pick him?"
           - NPC: "I've seen nine men go up there, and every one of them was too old or too hurt to work. Not one has come back down, not even to say hello."
-          - NPC (choice prompt): "I want to know where they go, before Wat goes too. Bren lost men from the quarry that way. Marten the carpenter and the doctor might know something. Would you ask them?"
+          - NPC (choice prompt): "I want to know where they go, before Walter goes too. Stefan lost men from the quarry that way. Marten the carpenter and the doctor might know something. Would you ask them?"
           - Player: "I'll ask around."      → A  [sets: DialogueFact_TentMate_Fort_Accepted]
           - Player: "Why me?"               → B, then back to the choice
-          - Player: "I work for Voss."      → V, then back to the choice   [gate: FactionMemberFact_Company]
+          - Player: "I work for Brossard."      → V, then back to the choice   [gate: FactionMemberFact_Company]
           - Player: "Not now."              → END
           # A: NPC: "Thank you. Be careful who hears you. The Company doesn't like that question."
           # B: NPC: "Because you've helped people here when you had nothing to gain by it. And if I start asking, I'll be on the next cart. I'm old enough for it."
           # V: NPC: "I know. He sends you all over the camp, so nobody will wonder why you're asking. But please don't tell him that I asked."
-      - asset: Mem_TentMate_Fort_NoHarl        # Harl died before What Harl Took was offered. Same topic
+      - asset: Mem_TentMate_Fort_NoHarl        # Zoller died before What Zoller Took was offered. Same topic
         unlock:     [<four of the eight favours done>, KilledFact_RacketGuard]
         invalidate: [DialogueFact_TentMate_Wat_Told, DialogueFact_TentMate_Fort_Accepted, KilledFact_Wat]
         dialogue_topic: Fort
-      - asset: Mem_TentMate_Fort_Jory          # Wat is dead: Jory is next
+      - asset: Mem_TentMate_Fort_Jory          # Walter is dead: Pascal is next
         unlock:     [<four of the eight favours done>, KilledFact_Wat]
         invalidate: [DialogueFact_TentMate_Fort_Accepted, KilledFact_Jory]
         dialogue_topic: Fort_Jory
-        # Same dialogue with Jory for Wat. "I'll ask around." also sets DialogueFact_TentMate_Fort_Jory.
-          - NPC (first line): "They've told Jory he's moving up to the fort. He sat with Wat in the Wretches' Corner, and he has a bad knee. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Jory can't stand for an hour. Why would they pick him?"
+        # Same dialogue with Pascal for Walter. "I'll ask around." also sets DialogueFact_TentMate_Fort_Jory.
+          - NPC (first line): "They've told Pascal he's moving up to the fort. He sat with Walter in the Wretches' Corner, and he has a bad knee. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Pascal can't stand for an hour. Why would they pick him?"
 
       - asset: Mem_TentMate_FortWhere          # so the player is never stuck, even with two of the three dead
         unlock:     [DialogueFact_TentMate_Fort_Accepted]
@@ -238,9 +238,9 @@ npcs:
           - Player: "Would the Company write their names down?"
           - NPC (choice prompt): "I suppose so, they write everything down. But they'd keep it in the garrison, and workers don't get in there. I've never been past the gate myself."
           - Player: "How could I get in?"          → W  [shown by gate memory Mem_TentMate_GateRunnerIdea: closed by FactionMemberFact_Company, QuestFact_CompanyAudience_Failed, KilledFact_Warden]
-          - Player: "I'm Voss's runner now."       → X  [shown by gate memory Mem_TentMate_GateRunner: FactionMemberFact_Company, closed by KilledFact_Warden]
+          - Player: "I'm Brossard's runner now."       → X  [shown by gate memory Mem_TentMate_GateRunner: FactionMemberFact_Company, closed by KilledFact_Warden]
           - Player: "I'll find it."                → END
-          # W: NPC: "Earn a place with them. Do Voss a few favours, and get on with the Company's people, like Osgar at the warehouse and Pell at the farm. If they make you one of theirs, you can walk in and nobody will ask why."
+          # W: NPC: "Earn a place with them. Do Brossard a few favours, and get on with the Company's people, like Basile at the warehouse and Tellier at the farm. If they make you one of theirs, you can walk in and nobody will ask why."
           # X: NPC: "Then they'll let you through the gate. I can't tell you where to look, but you can ask around in there, and I can't."
 
       - asset: Mem_TentMate_FortReport
@@ -267,7 +267,7 @@ npcs:
           - Player: "Are you all right, Hobb?"
           - NPC: "A guard came to my hut. He knew I'd been asking about the fort, and you're the only one I told. I'll still tell you where things are, the same as I do for anybody. Don't ask me for more than that."   [sets: DialogueFact_TentMate_FortBetrayed_Heard]
 
-  - npc: QuarryWorker (Bren)
+  - npc: QuarryWorker (Stefan)
     exists: true
     folder: Assets/_Game/Data/NPCs/QuarryWorker/
 
@@ -280,14 +280,14 @@ npcs:
           - Player: "What happened to the men who went up to the fort?"
           - NPC: "Six cutters, all on the same day, and the best we had. I took a load of stone up there last week and I asked for them by name. The man on the gate said there are no cutters at the fort, and there never were."
           - NPC: "And they didn't pick them out, mind you. A guard read their names off a sheet, so somebody wrote that sheet."   [sets: DialogueFact_QuarryWorker_Fort_Heard]
-      - asset: Mem_QuarryWorker_Fort_Lied      # the player told him Odo was at the fort
+      - asset: Mem_QuarryWorker_Fort_Lied      # the player told him Luc was at the fort
         unlock:     [DialogueFact_TentMate_Fort_Accepted, DialogueFact_QuarryWorker_ReportLied]
         invalidate: [DialogueFact_QuarryWorker_Fort_Heard, QuestFact_BetterWorkBetterFood_Completed]
         dialogue_topic: Fort_Lied
         dialogue:
           - Player: "What happened to the men who went up to the fort?"
-          - NPC: "I took a load of stone up last week, and I asked for Odo and the other lads by name. The man on the gate said there are no cutters at the fort, and there never were."
-          - NPC: "You told me Odo was up there, friend. I think you were being kind to me. A guard read the others' names off a sheet, so if you want to know where they went, find out who wrote it."   [sets: DialogueFact_QuarryWorker_Fort_Heard]
+          - NPC: "I took a load of stone up last week, and I asked for Luc and the other lads by name. The man on the gate said there are no cutters at the fort, and there never were."
+          - NPC: "You told me Luc was up there, friend. I think you were being kind to me. A guard read the others' names off a sheet, so if you want to know where they went, find out who wrote it."   [sets: DialogueFact_QuarryWorker_Fort_Heard]
 
   - npc: Carpenter (Marten)
     exists: partly (his sheet is created by `PairOfCrutches`)
@@ -302,7 +302,7 @@ npcs:
           - NPC: "I make them for the whole camp. When a man dies, the staff house sends me a slip with his number on it. I've had slips from the quarry, the farm, the docks and the wood camp. I've never had one from the fort."
           - NPC: "They only send old men and hurt men up there. Some of them should have died by now, and nobody has asked me for a coffin. The clerks keep the names in the staff house, by the garrison. I'd like to know what's written next to them."   [sets: DialogueFact_Carpenter_Fort_Heard]
 
-  - npc: Doctor (Lambert Sayle)
+  - npc: Doctor (Lambert Sorel)
     exists: true
     folder: Assets/_Game/Data/NPCs/Doctor/
 
@@ -338,21 +338,21 @@ npcs:
         dialogue:
           - Player: "I hear you're going up to the fort."
           - NPC (choice prompt): "A guard came and told me. Work I can do sitting down, he said, and meat twice a week. I didn't ask why they picked me. I was afraid he'd change his mind."
-          - Player: "Don't go, Wat."          → NPC: "And do what? I can't work and I can't run. If it's true, it's the best thing that's happened to me here. If it isn't, I'd rather not know until I get there." END
+          - Player: "Don't go, Walter."          → NPC: "And do what? I can't work and I can't run. If it's true, it's the best thing that's happened to me here. If it isn't, I'd rather not know until I get there." END
           - Player: "When do you leave?"      → NPC: "On the next cart. They'll call my name when it's time." END
       - asset: Mem_Wat_FortCrossed              # optional, once the cart has gone without him
         unlock:     [ElapsedFact_MovingList_Crossed_12h]
         invalidate: [DialogueFact_Wat_FortAfter_Heard, DialogueFact_TentMate_Fort_Jory]
         dialogue_topic: FortCrossed
         dialogue:
-          - Player: "You're still here, Wat."
+          - Player: "You're still here, Walter."
           - NPC (choice prompt): "The cart came, and they never called my name. The guard says I'm not on his list. I'd already said goodbye to everybody."
           - Player: "I took you off it. Nobody comes back from there."   → NPC: "Nobody? Then I've been angry all morning about the best luck I ever had. Thank you. I mean that." END  [sets: DialogueFact_Wat_FortAfter_Heard]
           - Player: "You're better off here."                            → NPC: "In the Wretches' Corner? You're the first one to say so. Well, I'm here, so I hope you're right." END  [sets: DialogueFact_Wat_FortAfter_Heard]
 
   - npc: Jory
     exists: false
-    identity_notes: "New NPC (folder `Jory`). Farm hand turned quarryman, 50s, with a bad knee. Sits at the same fire as Wat in the Wretches' Corner, from the start of the game, and sleeps in the Corner. Cheerful, talks too much, sure that things are about to get better. No faction, not a rebel."
+    identity_notes: "New NPC (folder `Jory`). Farm hand turned quarryman, 50s, with a bad knee. Sits at the same fire as Walter in the Wretches' Corner, from the start of the game, and sleeps in the Corner. Cheerful, talks too much, sure that things are about to get better. No faction, not a rebel."
 
     memories:
       - asset: Mem_Jory_Corner                  # his everyday topic, repeatable
@@ -361,15 +361,15 @@ npcs:
         dialogue_topic: Corner
         dialogue:
           - Player: "How long have you been here?"
-          - NPC: "Since my knee went. It isn't so bad. Wat keeps the fire in and I do the talking, so we both do what we're good at."
-      - asset: Mem_Jory_WatGone                 # Wat was left on the list
+          - NPC: "Since my knee went. It isn't so bad. Walter keeps the fire in and I do the talking, so we both do what we're good at."
+      - asset: Mem_Jory_WatGone                 # Walter was left on the list
         unlock:     [ElapsedFact_MovingList_LeftWat_12h]
         invalidate: []
         dialogue_topic: WatGone
         dialogue:
-          - Player: "Where's Wat?"
+          - Player: "Where's Walter?"
           - NPC: "Gone up to the fort on the cart. He gave me his blanket, because he won't need it up there. I hope they pick me next."
-      - asset: Mem_Jory_Fort                    # only when Jory is the man on the list
+      - asset: Mem_Jory_Fort                    # only when Pascal is the man on the list
         unlock:     [DialogueFact_TentMate_Fort_Jory]
         invalidate: [DialogueFact_MovingList_Decided]
         dialogue_topic: Fort
@@ -404,7 +404,7 @@ npcs:
           - Player: "I see."                                       → END
           # A: NPC: "At night? No. I'm here all night, every night. I'd rather you hadn't told me that. Go on, move along."
 
-  - npc: Warden (Voss)
+  - npc: Warden (Brossard)
     exists: true
     folder: Assets/_Game/Data/NPCs/Warden/
 
@@ -456,43 +456,43 @@ Two `PlayerRewardSO` of type Dialogue: `DialogueFact_Warden_Hobb_Named` gives 30
 
 ## What it changes in the other quests
 
-Wat can now leave the camp, so two favours need an answer. **Jory** gives it: he sits at the same fire, and he's only ever on the list when Wat is already dead.
+Walter can now leave the camp, so two favours need an answer. **Pascal** gives it: he sits at the same fire, and he's only ever on the list when Walter is already dead.
 
-| Quest | Not started when Wat leaves | Started when Wat leaves |
+| Quest | Not started when Walter leaves | Started when Walter leaves |
 |---|---|---|
-| `PairOfCrutches` | Marten stops offering it (`DialogueFact_MovingList_LeftWat` closes the offer) | Jory takes the crutches: "Wat's gone up to the fort. My knee's bad, so I could use them, if Marten doesn't mind." Sets `DialogueFact_Jory_Crutches_Given`: completes the quest and counts as a favour |
-| `TheSweepings` | Gerrit names Jory in place of Wat | Jory takes the sack: "For us? All of it? I told them something good was coming." Sets `DialogueFact_Jory_Sweepings_Given`: completes the quest and counts as a favour |
+| `PairOfCrutches` | Marten stops offering it (`DialogueFact_MovingList_LeftWat` closes the offer) | Pascal takes the crutches: "Walter's gone up to the fort. My knee's bad, so I could use them, if Marten doesn't mind." Sets `DialogueFact_Jory_Crutches_Given`: completes the quest and counts as a favour |
+| `TheSweepings` | Gerrit names Pascal in place of Walter | Pascal takes the sack: "For us? All of it? I told them something good was coming." Sets `DialogueFact_Jory_Sweepings_Given`: completes the quest and counts as a favour |
 
-Hobb's thanks for these two: "You gave Jory the crutches. He's walking better already. Thank you for that." and "You carried Gerrit's grain to the
-Wretches' Corner. Jory and the others have a proper meal because of you. Thank you."
+Hobb's thanks for these two: "You gave Pascal the crutches. He's walking better already. Thank you for that." and "You carried Gerrit's grain to the
+Wretches' Corner. Pascal and the others have a proper meal because of you. Thank you."
 
 ---
 
 ## Walkthrough
 
-1. Four favours done, and all of Wat's money returned → "Something's bothering you, Hobb." → "I'll ask around." → quest starts.
-2. Two of Bren, Marten and Lambert → step 1 done. Any two of them name the staff house.
-3. The garrison, at night by the alley gate, or in daylight as Voss's runner once he has sent the player → the ledger room → the list → read, then decide.
+1. Four favours done, and all of Walter's money returned → "Something's bothering you, Hobb." → "I'll ask around." → quest starts.
+2. Two of Stefan, Marten and Lambert → step 1 done. Any two of them name the staff house.
+3. The garrison, at night by the alley gate, or in daylight as Brossard's runner once he has sent the player → the ledger room → the list → read, then decide.
 4. The archway → the handcart → step 3 done. The guards can be asked, by day and by night.
 5. Hobb → what the player did about the name → "Come to my hut tonight, after nine." → completed.
-6. Twelve hours after the choice, Wat is gone from the fire, or he tells how the cart left without him.
+6. Twelve hours after the choice, Walter is gone from the fire, or he tells how the cart left without him.
 
 Checked for dead ends:
 
 - **Two of the three witnesses dead:** Hobb tells where the list is ("Would the Company write their names down?").
   Step 1 stays open in the journal, but nothing waits for it.
-- **The player was rude to Bren at first:** that closes his own quest, not this topic.
+- **The player was rude to Stefan at first:** that closes his own quest, not this topic.
 - **The player goes straight to the ledger room:** the list can be read and decided at once.
 - **The player goes to the archway first:** it counts only after reading the list, which gives a reason to look.
-- **The player read the book before the quest:** it has no choices then, and opens again with Wat's line once the quest starts.
-- **The player closes the book without deciding:** it stays open to him, and Wat isn't taken before a choice.
-- **Harl died before What Harl Took:** `Mem_TentMate_Fort_NoHarl` opens the quest on four favours.
-- **Wat died before the quest:** Jory is on the list. **Both dead:** Hobb has nobody to name, and the path stops there (see Open points).
-- **Wat dies during the quest:** nothing breaks. Hobb's answers speak of what the player did, not of how Wat is.
-- **The player works for Voss, before or during the quest:** nothing closes. The garrison's yard and staff house are open to him.
-  The ledger room is too, once Voss has sent him there. He can also sneak in without asking.
-- **The player wants to work for Voss but can't any more** (one of the four quests failed, he's Brann's man, or Voss is dead): Hobb doesn't suggest it, and sneaking in still works.
-- **The player names Hobb to Voss:** the quest fails, and the path is closed.
+- **The player read the book before the quest:** it has no choices then, and opens again with Walter's line once the quest starts.
+- **The player closes the book without deciding:** it stays open to him, and Walter isn't taken before a choice.
+- **Zoller died before What Zoller Took:** `Mem_TentMate_Fort_NoHarl` opens the quest on four favours.
+- **Walter died before the quest:** Pascal is on the list. **Both dead:** Hobb has nobody to name, and the path stops there (see Open points).
+- **Walter dies during the quest:** nothing breaks. Hobb's answers speak of what the player did, not of how Walter is.
+- **The player works for Brossard, before or during the quest:** nothing closes. The garrison's yard and staff house are open to him.
+  The ledger room is too, once Brossard has sent him there. He can also sneak in without asking.
+- **The player wants to work for Brossard but can't any more** (one of the four quests failed, he's Rocco's man, or Brossard is dead): Hobb doesn't suggest it, and sneaking in still works.
+- **The player names Hobb to Brossard:** the quest fails, and the path is closed.
 
 ## Prerequisites and checks before building
 
@@ -507,31 +507,31 @@ Checked for dead ends:
   restricted area, with `DialogueFact_MovingList_Read` as its required fact.
 - **Under the keep:** left as it is for now, an empty dungeon with a barred opening. Getting in there is designed later, as a way to start this
   investigation sooner (Valentin, 2026-12-24): `docs/IDEAS.md` → *Under the keep*. This quest can be built without it.
-- **`FactRemovedObject`** for Wat (`ElapsedFact_MovingList_LeftWat_12h`) and for Jory (`_LeftJory_12h`), like Venn and Pim. Built.
-- **Jory:** folder, sheet, head and voice, a place at Wat's fire and a bed in the Corner.
+- **`FactRemovedObject`** for Walter (`ElapsedFact_MovingList_LeftWat_12h`) and for Pascal (`_LeftJory_12h`), like Vogel and Pim. Built.
+- **Pascal:** folder, sheet, head and voice, a place at Walter's fire and a bed in the Corner.
 - **The two archway guards** need their first dialogue topic. Check that they can be talked to at their post.
 - **Hobb's hut at night** is off limits to the player today: the reveal's spec must open it for that evening.
 - **Voice:** all new lines play as subtitles until recorded.
 
 ## Settled
 
-- Becoming Voss's runner is one way to investigate, never a required one. (Valentin, 2026-12-24)
+- Becoming Brossard's runner is one way to investigate, never a required one. (Valentin, 2026-12-24)
 - The player can only cross the name out or leave it. Putting another man's name in its place was removed. (Valentin, 2026-12-24)
 
 ## Open points
 
-- **Wat and Jory both dead before the quest:** the path stops. Suggestion: accept it, as it takes two killings.
+- **Walter and Pascal both dead before the quest:** the path stops. Suggestion: accept it, as it takes two killings.
 
 ---
 
 ## Implementation Checklist
 
 - [x] `Data/Quests/BetterWorkBetterFood/Quest_BetterWorkBetterFood` (four steps, three notes), facts in `Data/Facts/`, `CountFact_FortWitnesses_2`; rewards `PlayerReward_BetterWorkBetterFood_List / _Completed / _HobbNamed / _BookErrand`
-- [x] The list is a book: `ReadableObject` on `Quests/BetterWorkBetterFood/MovingList`, pages in `Data/Readables/MovingList/Dialogues/` (Before, Wat, Jory, Decided)
+- [x] The list is a book: `ReadableObject` on `Quests/BetterWorkBetterFood/MovingList`, pages in `Data/Readables/MovingList/Dialogues/` (Before, Walter, Pascal, Decided)
 - [x] `RestrictedAreas/RA_GarrisonLedgerRoom` is its own area, legal while `DialogueFact_Warden_BookErrand_Given`; the stores next to it stay forbidden
 - [x] `MovedMensCart` with the bedding and the `ArchwaySeen` trigger in front of the archway
-- [x] Hobb `Fort`, `Fort_Jory`, `FortWhere`, `FortReport`, `FortBetrayed`; Bren, Marten, the doctor, Wat, Jory (npc-038, new), Gerrit, Voss, and both archway guards, who now have folders (`UnderkeepDay`, `UnderkeepNight`)
-- [x] Wat, his crutches or Jory leave the camp 12 h after their name was left on the list (`FactRemovedObject`)
-- [x] Jory takes the crutches and the sweepings once Wat is gone: `PlayerReward_PairOfCrutches_GivenJory`, `PlayerReward_TheSweepings_GivenJory`
-- [x] Played: name left and name crossed out, Voss's errand, Hobb named to Voss, Jory on the list, both guards' answers about each other. Not played: Bren after a lie (`Fort_Lied`), Wat's "work for Voss" answer
+- [x] Hobb `Fort`, `Fort_Jory`, `FortWhere`, `FortReport`, `FortBetrayed`; Stefan, Marten, the doctor, Walter, Pascal (npc-038, new), Gerrit, Brossard, and both archway guards, who now have folders (`UnderkeepDay`, `UnderkeepNight`)
+- [x] Walter, his crutches or Pascal leave the camp 12 h after their name was left on the list (`FactRemovedObject`)
+- [x] Pascal takes the crutches and the sweepings once Walter is gone: `PlayerReward_PairOfCrutches_GivenJory`, `PlayerReward_TheSweepings_GivenJory`
+- [x] Played: name left and name crossed out, Brossard's errand, Hobb named to Brossard, Pascal on the list, both guards' answers about each other. Not played: Stefan after a lie (`Fort_Lied`), Walter's "work for Brossard" answer
 - [ ] Lines recorded

@@ -98,7 +98,7 @@ namespace Game.Editor.World
         private static readonly string[] Areas = { YARD_AREA, STORES_AREA, LEDGER_AREA };
         private const string COMPANY = "Assets/_Game/Data/Factions/Faction_Company.asset";
         private const string MEMBER = "Assets/_Game/Data/Facts/Factions/FactionMemberFact_Company.asset";
-        private const string BOOK_ERRAND = "Assets/_Game/Data/Facts/DialogueFact_Warden_BookErrand_Given.asset";   // Voss sent his runner to count the names
+        private const string BOOK_ERRAND = "Assets/_Game/Data/Facts/DialogueFact_Warden_BookErrand_Given.asset";   // Brossard sent his runner to count the names
 
         /// <summary>The six beds, west to east, and how far from its middle each owner stands to get in: past the chest at its foot.</summary>
         private static readonly (string path, string anchor, float approach)[] Beds =
@@ -629,7 +629,7 @@ namespace Game.Editor.World
         /// hand, run it again: the six beds (on the floor, each owner getting in at its foot), two chests and the things on
         /// the table follow <c>Barracks</c>; the bench and three guards' spots follow <c>Well</c>, two <c>Pell_0</c>; the watchman's and the sergeant's spots follow <c>Tower</c>. The barrel and the crate that stood in the front log wall move
         /// once. The three restricted areas (the yard and its rooms, the Company's until the player is one of them; the
-        /// armoury, always; the ledger room, until Voss sends the player there) are hand-owned: built only when missing, and only <see cref="ResetAreas"/>
+        /// armoury, always; the ledger room, until Brossard sends the player there) are hand-owned: built only when missing, and only <see cref="ResetAreas"/>
         /// rebuilds them. Everything is checked before anything changes; it never saves and never bakes.
         /// </summary>
         internal static bool Place()

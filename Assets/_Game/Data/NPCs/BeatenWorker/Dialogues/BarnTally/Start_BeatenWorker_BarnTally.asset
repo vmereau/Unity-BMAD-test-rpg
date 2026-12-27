@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_BeatenWorker_BarnTally
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Pell's grain ends up with the gang. Know who buys it?
+  text: Tellier's grain ends up with the gang. Know who buys it?
   nextNode: {fileID: 11400000, guid: 6db38554b7833784bb59d42e63c3f053, type: 2}
   _id: 08d5aee14b289b842b5d8e903d599655
   dialogueFact: {fileID: 11400000, guid: bc44f62fefa514e4ab6a5f3b206fb300, type: 2}

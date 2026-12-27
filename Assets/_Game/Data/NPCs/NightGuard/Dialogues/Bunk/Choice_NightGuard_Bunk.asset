@@ -34,7 +34,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: Somebody robs Pell's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?
+  - text: Somebody robs Tellier's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?
     requiredMemory: {fileID: 11400000, guid: 534dad8e3f184e74aae68b0b13a9a2b9, type: 2}
     nextNode: {fileID: 11400000, guid: 63302e42c11f2c54d9010562848f6539, type: 2}
     closesDialogue: 0

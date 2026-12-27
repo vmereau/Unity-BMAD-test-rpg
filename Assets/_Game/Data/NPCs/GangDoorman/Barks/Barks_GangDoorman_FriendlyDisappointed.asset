@@ -17,6 +17,6 @@ MonoBehaviour:
     text: "You shouldn't have done that."
     delivery: 0
   - id: 2
-    text: "Brann won't like this. I don't either."
+    text: "Rocco won't like this. I don't either."
     delivery: 0
   _nextId: 3

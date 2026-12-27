@@ -52,7 +52,7 @@ namespace Game.Quest
         [Tooltip("Display title shown in Quest Log (Story 6-5).")]
         public string title;
 
-        [Tooltip("Display name of the NPC who gives the quest (e.g. 'Reeve Pell'), shown on the journal page as " +
+        [Tooltip("Display name of the NPC who gives the quest (e.g. 'Reeve Tellier'), shown on the journal page as " +
                  "\"giver · state\". Empty = the state alone.")]
         public string giver;
 

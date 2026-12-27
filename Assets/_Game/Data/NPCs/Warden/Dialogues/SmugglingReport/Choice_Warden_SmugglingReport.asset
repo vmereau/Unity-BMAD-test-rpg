@@ -47,7 +47,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: It's Brann. He takes field grain to feed his friends. That's all there is.
+  - text: It's Rocco. He takes field grain to feed his friends. That's all there is.
     requiredMemory: {fileID: 11400000, guid: ee0a14e8dcb254e4983596b4241e67f1, type: 2}
     nextNode: {fileID: 11400000, guid: bf07e50bc7a9df14a84786baa4cbcd1b, type: 2}
     closesDialogue: 0

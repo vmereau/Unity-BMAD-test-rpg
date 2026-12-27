@@ -19,7 +19,7 @@ namespace Tests.EditMode
         [Test]
         public void DifferentTarget_IsNotSolo()
         {
-            // The Warden beating Tam retargets the player who hit him: colleagues defend him again.
+            // The Warden beating Fabien retargets the player who hit him: colleagues defend him again.
             Assert.IsFalse(EntityBrain.IsSoloFight(new object(), new object()));
         }
 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Cook_Champion
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: I beat Cassius in the pit.
+  text: I beat Cesare in the pit.
   nextNode: {fileID: 11400000, guid: 344e26bcecec8c5479500be33f18eb22, type: 2}
   _voiced: 0
   _delivery: 0

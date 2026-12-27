@@ -38,7 +38,7 @@ namespace Game.AI
 
         /// <summary>
         /// True when <paramref name="npc"/> is Friendly to the player through its own active <see cref="NPCEntity"/>
-        /// override (Tam once fed), not through the player's standing with its faction
+        /// override (Fabien once fed), not through the player's standing with its faction
         /// (spec-faction-7-join-the-company): personal leniency, such as letting a caught pickpocket go, reads this.
         /// </summary>
         public static bool IsFriendlyByOverride(FactionMember npc)

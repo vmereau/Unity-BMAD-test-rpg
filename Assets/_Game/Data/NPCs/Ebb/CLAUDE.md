@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Ebb
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Ebb — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Nando — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Ebb |
-| **Nickname / Known As** | Ebb |
+| **Name** | Nando |
+| **Nickname / Known As** | Nando |
 | **Profession** | Porter on the warehouse quay; rung 1 of the arena ladder (spec-arena-fights) |
 | **Faction / Affiliation** | Camp workers (`Faction_Neutral`); owes the gang's lender |
 | **Location** | Warehouse quay by day, the fight pit's fighters' corner in the evening (StartingTown) |
@@ -37,24 +37,24 @@
 | **Main trait** | Proud, and exact about coins |
 | **Tone** | Terse, gets louder when cornered |
 | **Vocabulary** | Plain working words |
-| **Quirks** | Talks about coin in exact numbers, but never quotes a stranger the price of a fight (Silas sets it); never says how much he owes (since his loss, the man who beat him knows it is the gang's lender) |
+| **Quirks** | Talks about coin in exact numbers, but never quotes a stranger the price of a fight (Florian sets it); never says how much he owes (since his loss, the man who beat him knows it is the gang's lender) |
 | **Taboo Topics** | How much he owes, home (he told the man who beat him about the contract and the lender, nothing more) |
 
 **Sample line:**
-> Pay Silas at the gate, then we see who eats tomorrow.
+> Pay Florian at the gate, then we see who eats tomorrow.
 
 ---
 
 ## Background
 
-Ebb came on a Company contract that pays less than it promised. He borrowed from the gang's lender to cover the gap,
+Nando came on a Company contract that pays less than it promised. He borrowed from the gang's lender to cover the gap,
 and the interest grows faster than his wage. The pit is the only place he sees to make up the difference, and he fights
 like a man who can't afford to lose.
 
 ## Dialogue Writing Rules (NPC-specific)
 
 - Short sentences. He doesn't explain himself to strangers.
-- Pit fighting is something camp workers do in the evening for a bit of coin, not a job for Silas (playtest 2026-12-19).
+- Pit fighting is something camp workers do in the evening for a bit of coin, not a job for Florian (playtest 2026-12-19).
 - Before the fight he is tense, never friendly; after losing to the player he is bitter, not hateful.
 - After the loss he swallows his pride once: he walks up to the player and asks for his 10 g fee back (`Coins`). Paid → a
   friend (Friendly override), who stands by the player; told to fuck off → a grudge, his greeting turns cold

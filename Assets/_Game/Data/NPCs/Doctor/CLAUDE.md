@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Doctor
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Lambert Sayle, the camp's doctor — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Lambert Sorel, the camp's doctor — read it before writing any dialogue, memory or behaviour for this NPC.
 >
 > **Provisional:** generic for now; the user designs him in detail later. World sheet: `docs/World/NPCs/npc-030-lambert-sayle.md`.
 
@@ -10,8 +10,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Lambert Sayle |
-| **Nickname / Known As** | Sayle; "the doctor" |
+| **Name** | Lambert Sorel |
+| **Nickname / Known As** | Sorel; "the doctor" |
 | **Profession** | Doctor of the sick house |
 | **Faction / Affiliation** | Posted by the Company, but Neutral in the game (`Faction` Neutral), like the storekeeper |
 | **Location** | The timber yard's sick house: treatment room 06–08, ward 08–19 (noon on the porch), treatment room 19–06 (restricted) |

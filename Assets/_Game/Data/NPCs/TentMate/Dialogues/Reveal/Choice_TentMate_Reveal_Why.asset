@@ -19,7 +19,7 @@ MonoBehaviour:
   _mood: 6
   _id: 0a27efc7d5183744196798c3de9ee8e4
   choices:
-  - text: Was Wat's purse a test?
+  - text: Was Walter's purse a test?
     requiredMemory: {fileID: 11400000, guid: ec7b1a7ec6b23db44b848cb6a039a65c, type: 2}
     nextNode: {fileID: 11400000, guid: 6f0af819b69af894b8d3a8271d06b48f, type: 2}
     closesDialogue: 0
@@ -71,7 +71,7 @@ MonoBehaviour:
     hideWhenMissing: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: Harl is dead.
+  - text: Zoller is dead.
     requiredMemory: {fileID: 11400000, guid: 5d49019ebde8f4f4d83261b96d5a7f54, type: 2}
     nextNode: {fileID: 11400000, guid: 5eedde1150468dd4a860cbc97b66b00e, type: 2}
     closesDialogue: 0

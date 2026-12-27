@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_OdoThanks
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Bren told me you went in after Odo. Nobody else here would have done that for him. Thank you.
+  text: Stefan told me you went in after Luc. Nobody else here would have done that for him. Thank you.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_BarnGuard_Caught
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Those are Pell's sacks.
+  text: Those are Tellier's sacks.
   nextNode: {fileID: 11400000, guid: acf302b98399ce04b9083ee266635973, type: 2}
   _id: 5f198af740c1a714686e4466a54dfe18
   dialogueFact: {fileID: 0}

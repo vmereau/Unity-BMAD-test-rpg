@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnGuard_BarnTalk_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Me, I've seen nothing out of the ordinary, and I'd have told Pell if I had. Now, I've a gate to keep and you're standing in it, so be a good friend and stop bothering me with Pell's arithmetic.
+  text: Me, I've seen nothing out of the ordinary, and I'd have told Tellier if I had. Now, I've a gate to keep and you're standing in it, so be a good friend and stop bothering me with Tellier's arithmetic.
   nextNode: {fileID: 0}
   _id: fb0c43eabdcad8043a194c87c06562da

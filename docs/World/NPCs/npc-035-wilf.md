@@ -1,8 +1,8 @@
-# NPC 035 — Wilf
+# NPC 035 — Wim
 
 > id: npc-035
 > type: npc
-> name: Wilf
+> name: Wim
 > status: implemented
 > location: area-001 — worker camp by night, East Court bunkhouse
 > faction: faction-001

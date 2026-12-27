@@ -37,7 +37,7 @@ Agreed on 2026-12-25; the user then asked for an autonomous run with the recomme
 - **Inside.** A cart bay between the doors. West: grain bins, sacks, the counting table with its tally sticks. East:
   sheaves on the floor and on a loft with a ladder.
 - **Tally post** by the farm track: a blank board under a small roof, a rack of scythes, a water barrel. It holds the only
-  night light. The doors stay dark: that is why Venn and Pell do their business there.
+  night light. The doors stay dark: that is why Vogel and Tellier do their business there.
 
 ## What the artworks should settle
 
@@ -185,7 +185,7 @@ World x, z in metres; the plot is flat at y 0.62. Sizes are the captures'.
 | Cart | (8.4, −91.2) | Shafts west |
 
 **Constraints**
-- Clear: Venn's spot (1, −89.6) and the two door triggers, with no light near; the lane behind the barn (≥ 3 m); the walk
+- Clear: Vogel's spot (1, −89.6) and the two door triggers, with no light near; the lane behind the barn (≥ 3 m); the walk
   round the west corner (−7, −88); the farm track.
 - The doors shut at 20:00 and open at 06:00. Whoever is shut in leaves by the hatch.
 - The inside is restricted (Company) at every hour; the yard isn't.
@@ -233,7 +233,7 @@ Captures: `Artworks/Starting area/Camp/Farm/built/`, taken in Play at 11:00 and 
   hide the staged view of the farm.
 - **Hatch:** its latch reads "Lift the bar", and the bar disappears once lifted.
 - **Mill:** the ox is in the paddock, not in the yoke: nobody grinds at harvest, and the box animal hid the mill.
-- **Yard:** no light at night, on purpose (Pell and Venn do their business "where the lamps aren't"). Only the tally post, the
+- **Yard:** no light at night, on purpose (Tellier and Vogel do their business "where the lamps aren't"). Only the tally post, the
   house's porch and its hearth burn.
 - **House:** open to anyone, nothing to steal, no chest: loot comes with a later spec. Two rooms, 40 furnishings.
 - **Fields:** barley and oats are partly cut too, so that each has stooks. The standing crop, stubble and garden beds can be

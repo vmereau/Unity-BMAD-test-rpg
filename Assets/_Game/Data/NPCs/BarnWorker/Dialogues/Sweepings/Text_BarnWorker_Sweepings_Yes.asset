@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_Sweepings_Yes
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Good. Ask for Wat, he sits by the fire down there. He'll share it out fairly. And tell him to pick the stones out first, he's got few enough teeth.
+  text: Good. Ask for Walter, he sits by the fire down there. He'll share it out fairly. And tell him to pick the stones out first, he's got few enough teeth.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

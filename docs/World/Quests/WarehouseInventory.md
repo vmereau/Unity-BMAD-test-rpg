@@ -5,11 +5,11 @@
 > Spec path: `docs/World/Quests/WarehouseInventory.md`
 > Design with `/quests:design`, build with `/quests:implement WarehouseInventory`, check with `/quests:audit WarehouseInventory`.
 
-Second Company trust quest, after `ManagersBottle`. A shipment has just come in off the barge, and Osgar asks the
+Second Company trust quest, after `ManagersBottle`. A shipment has just come in off the barge, and Basile asks the
 newcomer to confirm it against the bill of lading: four crates on the warehouse floor. Everything on the list really is
 there. The crates stand empty until the quest starts; the goods land in them when it does (the shipment arrives). While the quest runs the player
 may open the crates and even take from them without an alarm, but every take is recorded. A player who took anything
-lies whatever he reports. Osgar thanks him and says he'll count it himself later: the quest still completes, at
+lies whatever he reports. Basile thanks him and says he'll count it himself later: the quest still completes, at
 half the XP (75 instead of 150), but only an honest report earns his trust, so a liar never gets the `WarehouseCellar`
 key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; lies used to fail the quest).
 
@@ -17,10 +17,10 @@ key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; l
 
 | # | Need | Notes |
 |---|---|---|
-| P1 | **Osgar Pruitt** placed | See `ManagersBottle.md` P1 |
+| P1 | **Basile Perrin** placed | See `ManagersBottle.md` P1 |
 | P2 | **`ContainerOpenFact`** (new component) (done, `spec-container-open-fact-and-legal-ownership`) | Sets a `WorldFact` the first time the player opens its container (like `ContainerTakeFact`, on open). Quest Explorer setter support (`SceneFactSetters`), as for `ContainerTakeFact` |
 | P3 | **Ownership "legal while"** (code) (done, `spec-container-open-fact-and-legal-ownership`) | `Ownership` gains optional facts: legal while ALL of `_legalWhile` are true and NONE of `_legalUntil` are. Here: legal while `QuestFact_WarehouseInventory_Started`, until `_Completed` / `_Failed`. Opening and taking are then not thefts (no witness reaction, goods not marked stolen) |
-| P4 | **Four cargo crates** (scene) (done, `spec-warehouse-inventory-crates-and-shipment`; QuestFact wiring pending, see checklist) | `WarehouseInventory/Crate_1..4` on the warehouse floor: `Base_Container` + kit crate model, owned by Osgar (`NPC_WarehouseManager`), `PersistentID` + `SaveableObject`, with P3's legal-while facts. **Authored empty.** Each: a `ContainerOpenFact` → `WorldFact_WarehouseInventory_Crate{N}Checked` with `_requiredFact` = `QuestFact_WarehouseInventory_Started`, and a `ContainerTakeFact` (all four items listed) → `WorldFact_WarehouseInventory_GoodsTaken` |
+| P4 | **Four cargo crates** (scene) (done, `spec-warehouse-inventory-crates-and-shipment`; QuestFact wiring pending, see checklist) | `WarehouseInventory/Crate_1..4` on the warehouse floor: `Base_Container` + kit crate model, owned by Basile (`NPC_WarehouseManager`), `PersistentID` + `SaveableObject`, with P3's legal-while facts. **Authored empty.** Each: a `ContainerOpenFact` → `WorldFact_WarehouseInventory_Crate{N}Checked` with `_requiredFact` = `QuestFact_WarehouseInventory_Started`, and a `ContainerTakeFact` (all four items listed) → `WorldFact_WarehouseInventory_GoodsTaken` |
 | P4b | **Shipment fill on quest start** (scene, no code) (done, `spec-warehouse-inventory-crates-and-shipment`; QuestFact wiring pending, see checklist) | The shipment (the list): Crate 1 salt pork ×6, Crate 2 bread ×8, Crate 3 onions ×6, Crate 4 iron ingots ×4. Per crate, a hidden source `WarehouseInventory/Shipment/Load_{N}` (`InventorySystem` + `SaveableObject` with a scene `_saveId`, no collider, no interactable) holds that crate's goods, and a `FactSeizure` moves them in: `_facts` = `QuestFact_WarehouseInventory_Started`, `_containers` = `Load_{N}`, `_destination` = `Crate_{N}`, `_doneFact` = `WorldFact_WarehouseInventory_Crate{N}Filled`. Started is computed, so the move lands on the next 1 s poll (no save block: a save in that second reloads as started + not filled, and the move then runs after the load). The Quest Explorer lists these as `[Seizes]` readers of Started |
 | P5 | **`RA_Warehouse` night-only** (data) (done, pulled into `spec-place-warehouse-manager`) | Restricted 21–06 only, like `RA_Docks`. Permanent: the warehouse is open by day |
 
@@ -32,7 +32,7 @@ key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; l
 |---|---|
 | `questId` | `WarehouseInventory` (asset `Quest_WarehouseInventory`) |
 | `title` | Counted Once More |
-| `description` | A shipment has just come in for the Company, and Osgar Pruitt has the bill of lading that says what's in it. He wants a second pair of eyes on the four crates before he signs for it. Open them, check them against the list, and tell him what you found. |
+| `description` | A shipment has just come in for the Company, and Basile Perrin has the bill of lading that says what's in it. He wants a second pair of eyes on the four crates before he signs for it. Open them, check them against the list, and tell him what you found. |
 
 ---
 
@@ -64,19 +64,19 @@ key from him (changed 2026-11-29, `spec-warehouse-inventory-lie-semi-success`; l
 ```
 startPart:
   fact:  DialogueFact_WarehouseManager_Inventory_Accepted
-  entry: "A shipment just came in. Osgar wants it checked against his list: salt pork, bread, onions and iron in four crates on the warehouse floor."
+  entry: "A shipment just came in. Basile wants it checked against his list: salt pork, bread, onions and iron in four crates on the warehouse floor."
 
 completedParts:
   - fact:  DialogueFact_WarehouseManager_Inventory_Clean
-    entry: "Everything on Osgar's list was in the crates, and I told him so. He trusts my count now."
+    entry: "Everything on Basile's list was in the crates, and I told him so. He trusts my count now."
   - fact:  DialogueFact_WarehouseManager_Inventory_LiedAll
-    entry: "I told Osgar the cargo was all there. He took my word for it, for now. He'll count it himself later."
+    entry: "I told Basile the cargo was all there. He took my word for it, for now. He'll count it himself later."
   - fact:  DialogueFact_WarehouseManager_Inventory_LiedMissing
-    entry: "I told Osgar some of the cargo was missing, as if someone else had taken it. He'll go through the crates himself later."
+    entry: "I told Basile some of the cargo was missing, as if someone else had taken it. He'll go through the crates himself later."
 
 failedParts:        # the giver's death (validator V24)
   - fact:  KilledFact_WarehouseManager
-    entry: "Osgar is dead. Nobody will sign for that shipment now."
+    entry: "Basile is dead. Nobody will sign for that shipment now."
 ```
 
 ---
@@ -104,9 +104,9 @@ steps:
 
 ```
 reads:
-  - QuestFact_ManagersBottle_Completed: unlocks Osgar's inventory topic
+  - QuestFact_ManagersBottle_Completed: unlocks Basile's inventory topic
 read_by:
-  - WarehouseCellar: Osgar's key topic needs DialogueFact_WarehouseManager_Inventory_Clean (the honest report, not just completion)
+  - WarehouseCellar: Basile's key topic needs DialogueFact_WarehouseManager_Inventory_Clean (the honest report, not just completion)
   - P3 crates: legal while QuestFact_WarehouseInventory_Started, until _Completed / _Failed
   - P4b shipment fill: FactSeizure on QuestFact_WarehouseInventory_Started
   - Gate memories: QuestFact_WarehouseInventory_Started in their unlock
@@ -120,7 +120,7 @@ read_by:
 
 ```
 npcs:
-  - npc: WarehouseManager (Osgar Pruitt)
+  - npc: WarehouseManager (Basile Perrin)
     exists: false   # created for ManagersBottle
     memories:
       - asset: Mem_WarehouseManager_Inventory

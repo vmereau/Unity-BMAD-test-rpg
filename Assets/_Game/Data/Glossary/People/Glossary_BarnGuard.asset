@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Glossary_BarnGuard
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Osric Venn
+  _displayName: Otto Vogel
   _group: The Company
   _role: guard on the fields gate
   _npc: {fileID: 11400000, guid: ba8b7e24a51c39640b9e021d6ff11afc, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
   _note: He stands the fields gate by day and keeps the fort's second key to the tithe barn. Friendly enough, in daylight.
-  _laterNote: It was Venn all along. He walks out of the barn after midnight with sacks on his back and his own key in the lock.
+  _laterNote: It was Vogel all along. He walks out of the barn after midnight with sacks on his back and his own key in the lock.
   _laterNoteFact: {fileID: 11400000, guid: 4d1bd5f652da10e449b0a1e4ebcaeb8a, type: 2}
   _appearsIn:
   - {fileID: 11400000, guid: a17d292038ce07447aa24379d7fc89f9, type: 2}

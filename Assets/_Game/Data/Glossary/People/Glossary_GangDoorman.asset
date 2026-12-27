@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
   _displayName: Ketch
-  _group: Brann's Crew
-  _role: Brann's doorman
+  _group: Rocco's Crew
+  _role: Rocco's doorman
   _npc: {fileID: 11400000, guid: eaa002852c6c4fe9918fb77b1e016401, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
-  _note: A big man who stands on the gang house deck and doesn't ask why. Brann put him there.
+  _note: A big man who stands on the gang house deck and doesn't ask why. Rocco put him there.
   _laterNote: He keeps the hidden door behind the nets, the one that leads down to the tunnel.
   _laterNoteFact: {fileID: 11400000, guid: dac12828b976a3441acd65428628c319, type: 2}
   _appearsIn:

@@ -6,11 +6,11 @@
 > Design with `/quests:design`, build with `/quests:implement ArenaJean`, check with `/quests:audit ArenaJean`.
 
 One fight of the arena ladder (spec-arena-fights-6-full-ladder; rules: `Assets/_Game/Scripts/World/Arena/CLAUDE.md`).
-Silas offers Jean only once his rung is reached (`ArenaRungReachedFact_Jean`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
+Florian offers Jean only once his rung is reached (`ArenaRungReachedFact_Jean`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
 player pays the fee (30 g), completes on the knockout win (`WorldFact_Arena_Won_Jean`, set by `ArenaMatch`), and pays
 150 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again. A man dead before his fight is
-never offered (Silas's one-shot `Mem_Silas_Dead_Jean` line stands in for it), so his quest never starts; if he dies after
-the fee was paid, the quest fails. The purse (80 g) is Silas's one-shot topic `Mem_Silas_Purse_Jean`, not a quest reward.
+never offered (Florian's one-shot `Mem_Silas_Dead_Jean` line stands in for it), so his quest never starts; if he dies after
+the fee was paid, the quest fails. The purse (80 g) is Florian's one-shot topic `Mem_Silas_Purse_Jean`, not a quest reward.
 No steps: the start entry tells the player what to do, and a step on the won fact would toast twice with the completion.
 
 ---
@@ -21,8 +21,8 @@ No steps: the start entry tells the player what to do, and a step on the won fac
 |---|---|
 | `questId` | `ArenaJean` (asset `Quest_ArenaJean`) |
 | `title` | The Old Fighter |
-| `description` | Jean has fought in the pit for years and gives nothing away. I paid Silas thirty to face him. A win pays eighty. |
-| `giver` | Silas |
+| `description` | Jean has fought in the pit for years and gives nothing away. I paid Florian thirty to face him. A win pays eighty. |
+| `giver` | Florian |
 
 ---
 
@@ -48,17 +48,17 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Jean_Paid
-  entry: "I paid Silas thirty to fight Jean. He waits behind his guard and lets the other man tire himself out. I'll have to break that guard to beat him."
+  entry: "I paid Florian thirty to fight Jean. He waits behind his guard and lets the other man tire himself out. I'll have to break that guard to beat him."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Jean
-    entry: "I beat Jean in the pit. He got up, looked at me and nodded. Silas owes me eighty."
+    entry: "I beat Jean in the pit. He got up, looked at me and nodded. Florian owes me eighty."
 
 failedParts:
   - fact:  KilledFact_Jean
     entry: "Jean is dead. He never got home."
   - fact:  KilledFact_Silas
-    entry: "Silas is dead. No one is left to keep the book or pay the purse."
+    entry: "Florian is dead. No one is left to keep the book or pay the purse."
 ```
 
 ---
@@ -112,7 +112,7 @@ rewards:
   onCompleted:
     xp: 150
     lp: 0
-    gold: 0      # the purse is Silas's topic (PlayerReward_Arena_Purse_Jean)
+    gold: 0      # the purse is Florian's topic (PlayerReward_Arena_Purse_Jean)
     stats: []
   onFailed: null
 ```
@@ -121,7 +121,7 @@ rewards:
 
 ## Implementation Checklist
 
-- [x] QuestSO created — `Assets/_Game/Data/Quests/ArenaJean/Quest_ArenaJean.asset` (giver Silas, no steps)
+- [x] QuestSO created — `Assets/_Game/Data/Quests/ArenaJean/Quest_ArenaJean.asset` (giver Florian, no steps)
 - [x] PlayerRewardSO — `Assets/_Game/Data/Rewards/PlayerReward_ArenaJean_Completed.asset` (`QuestFact_ArenaJean_Completed`, synced to `Player.prefab`)
 - [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
 - [x] `quest_report ArenaJean` shows no Error / Warning. The won fact's setter is listed as `[Arena]` (`ArenaFightSO`, Quest Explorer)

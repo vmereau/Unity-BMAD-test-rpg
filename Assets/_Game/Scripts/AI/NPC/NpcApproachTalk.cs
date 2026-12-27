@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.AI
 {
     /// <summary>
-    /// An NPC that walks up to the player once and opens a topic itself (Ebb asking for his fee back after his arena loss).
+    /// An NPC that walks up to the player once and opens a topic itself (Nando asking for his fee back after his arena loss).
     /// While <c>_condition</c> is true and <c>_played</c> is not, the first time the NPC is free (on its routine, conscious,
     /// awake) and sees the player within <c>_noticeRadius</c>, it intercepts him (<see cref="EntityBrain.BeginIntercept"/>,
     /// as a toll collector does) and opens <c>_topic</c> as a forced topic; <c>_played</c> is set once the dialogue really

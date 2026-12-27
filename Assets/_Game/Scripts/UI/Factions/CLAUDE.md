@@ -22,7 +22,7 @@
   stores the ranks once held), Hostile has no cause line.
 - **The standing word is written once, in the list row** (danger for Hostile / Shunned, always a word): never on the page, as a
   line or a heading (spec-faction-tab-standing-once). A member without a titled rank has no rank paragraph.
-- **Shunned blocks**: earned first — "Murder witnessed: Tob, Worker." (the faction's own fine records, named dead in
+- **Shunned blocks**: earned first — "Murder witnessed: Tonio, Worker." (the faction's own fine records, named dead in
   recording order, repeats kept, unnamed ones left out; none named → "Murder witnessed."; `MurderCause`, spec-fine-records)
   else "You have been cast out.", then
   "Pay the fine ({GetFine}g) to {AuthorityNpc.entityName}." or "No one will take your fine." (no authority, or a dead one:

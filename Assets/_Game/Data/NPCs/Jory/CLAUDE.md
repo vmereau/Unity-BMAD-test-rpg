@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Jory
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Jory — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Pascal — read it before writing any dialogue, memory or behaviour for this NPC.
 > World sheet: `docs/World/NPCs/npc-038-jory.md`.
 
 ---
@@ -9,7 +9,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Jory |
+| **Name** | Pascal |
 | **Profession** | Quarryman with a bad knee, a farm hand before that |
 | **Faction / Affiliation** | None. **Not a rebel** |
 | **Location** | The Wretches' Corner: by the shared fire 06–22, asleep in an alcove of the Shelves 22–06 |
@@ -40,13 +40,13 @@
 | **Taboo Topics** | None |
 
 **Sample line:**
-> "It isn't so bad. Wat keeps the fire in and I do the talking, so we both do what we're good at."
+> "It isn't so bad. Walter keeps the fire in and I do the talking, so we both do what we're good at."
 
 ---
 
 ## Background
 
-He is the second name on the fort's list. If Wat is dead when Hobb asks about the fort, it's Jory who is on it in his place. When Wat is gone, he can take the crutches and the sweepings meant for him.
+He is the second name on the fort's list. If Walter is dead when Hobb asks about the fort, it's Pascal who is on it in his place. When Walter is gone, he can take the crutches and the sweepings meant for him.
 
 ---
 

@@ -67,7 +67,7 @@ trainer may ask no gold, through a curve override on its teach choice (`Data/NPC
 | T3 late | 15–24 | 250–450 | 60–100 | 50–80 | 150–240 | 45–65 | 55–75 |
 | T4 challenge | 25+ | 600–1500 | 120–200 | 90–150 | 250+ | 70–90 | 80–100 |
 
-\* Band exception: Tam's HP is sized for the scripted arrival beating (3 Warden blows of 30), not for the player.
+\* Band exception: Fabien's HP is sized for the scripted arrival beating (3 Warden blows of 30), not for the player.
 
 Humanoid damage bands include the wielded weapon. Worn-armor bands are the total of all pieces; a single piece
 (e.g. Company Grunt armor 8) sits below its tier until the set is completed. Civilians sit at T1, guards at T2: picking a fight with the
@@ -78,7 +78,7 @@ town guard early should be a mistake, as in Gothic.
 | Entity | Tier | Lvl | HP | Dmg | Armor | XP |
 |--------|------|-----|----|-----|-------|----|
 | Giant Rat | T0 | 1 | 20 | 6 | 0 | 10 |
-| Beaten Worker (Tam) | T0* | 2 | 75 | 8 | 0 | 20 |
+| Beaten Worker (Fabien) | T0* | 2 | 75 | 8 | 0 | 20 |
 | Darkness Spider / Grunt | T1 | 3 | 45 / 50 | 15 | 5 | 30 |
 | Giant Viper | T1 | 4 | 50 | 20 | 5 | 40 |
 | Wolf | T1 | 5 | 70 | 18 | 10 | 50 |
@@ -93,10 +93,10 @@ town guard early should be a mistake, as in Gothic.
 
 | Rung | Fighter | HP | Dmg | Stance dmg | Tier | Fee | Purse | Quest XP |
 |------|---------|----|-----|------------|------|-----|-------|----------|
-| 1 | Ebb | 100 | 7 | 15 | Untrained | 10 | 25 | 50 |
-| 2 | Gorm | 150 | 13 | 35 | Untrained | 20 | 50 | 100 |
+| 1 | Nando | 100 | 7 | 15 | Untrained | 10 | 25 | 50 |
+| 2 | Gregor | 150 | 13 | 35 | Untrained | 20 | 50 | 100 |
 | 3 | Jean | 180 | 10 | 15 | Trained | 30 | 80 | 150 |
-| Champion | Cassius (2 healing potions) | 220 | 12 | 20 | Expert | 50 | 150 | 250 |
+| Champion | Cesare (2 healing potions) | 220 | 12 | 20 | Expert | 50 | 150 | 250 |
 
 | Item | Damage / Defense | Scales with |
 |------|------------------|-------------|

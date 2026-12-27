@@ -13,16 +13,16 @@ a bed.
 ## The place
 
 - **Story.** The Company built both to run one loop. Iron and tools go out over the counter onto a worker's debt, come
-  back broken, and Edric mends them. It is better built than the huts, plainer than the warehouse: the Company spends on
+  back broken, and Rainer mends them. It is better built than the huts, plainer than the warehouse: the Company spends on
   what earns. The forge side is black with soot; the store side is counted and swept.
 - **Shape.** One range round a working court open to the Timberworks lane: the forge wing on the west, the store on the
   north, and between them a covered cart passage to the wood road with a hay-and-bale loft above.
 - **Forge.** An open workshop on posts (hearth, anvil, quench trough, bench, tongs), where anyone may walk in; behind the
-  hearth wall, Edric's own room, warmed by it: a bed, a table and the good blade the Company would not pay for.
+  hearth wall, Rainer's own room, warmed by it: a bed, a table and the good blade the Company would not pay for.
 - **Store.** A porch and shop toward the inner gate: counter, shelves, the brass scales. Behind it the Storekeeper's
   room: bed, ledger desk, stock, two chests.
 - **Second way in.** A ladder in the passage climbs to the loft; another goes down from the loft into the back room.
-  By day Edric sees it from his anvil.
+  By day Rainer sees it from his anvil.
 - **Court.** An ox-shoeing stall, a mending heap in three bays (one per gang) beside the store's tool hatch, an iron
   rack, a grindstone; the charcoal bunker is outside the forge's west wall, filled from the lane side.
 
@@ -69,7 +69,7 @@ fort tower, the camp's huts and towers in the distance. Every smooth single-colo
 | Pale yellow cylinders | Casks and small kegs |
 | Off-white shapes | Sacks; bedding on the beds; an open ledger on the desk; canvas slings in the ox stall |
 | Dark brown boxes | Crates |
-| Black surfaces | Charcoal; the doorway to Edric's room; the loft's hoist opening |
+| Black surfaces | Charcoal; the doorway to Rainer's room; the loft's hoist opening |
 | Small bright yellow boxes | Lanterns and candles |
 
 Dark flat-coloured sheds at the edges (the sawpit, the carpenters' shop, the seasoning shed) are neighbours not built yet.
@@ -184,7 +184,7 @@ World x, z in metres. Ground about y 0.3 west of x −18 and 0.0 east of it: no 
 | Workshop | x −27.5..−20.5, z −8.2..−1.9, floor y ≈ 0.3 | 7 × 6.3 m; open south and east on posts; eaves 3.0, ridge y ≈ 5.5 (north–south) |
 | Hearth and chimney | (−24.7, −2.8) on the partition wall | 2.6 × 1.4 m bench, 0.85 m high; chimney top y ≈ 7.1 |
 | Anvil (`SmithingStation_Anvil`) | (−23.1, −5.2) | On a stump, top of the stump y ≈ 0.86; free ground 1.2 m round it |
-| Edric's room | x −27.1..−20.75, z −1.7..1.2 | Door to the workshop at x −21.9..−20.9 |
+| Rainer's room | x −27.1..−20.75, z −1.7..1.2 | Door to the workshop at x −21.9..−20.9 |
 | Passage | x −20.35..−17.15, z −4.6..1.75 | Clear width 2.5 m beside the ladder at least; headroom 2.9 m |
 | Loft | Over the passage, floor y ≈ 3.15 | 3.2 × 6.3 m; walls 1.6 m, ridge y ≈ 6.05; hoist door 1.2 m south |
 | Ladders | Passage foot (−19.75, −1); back room foot (−16.2, −1.3), opening z −1.85..−0.75 | About 2.8 m each |
@@ -204,7 +204,7 @@ World x, z in metres. Ground about y 0.3 west of x −18 and 0.0 east of it: no 
 - Moves with the build: the anvil station, both yard chests (into the back room, both owned by the Storekeeper), the
   brass scales (onto the counter), both NPCs' day spots, a bed and night spot for each. Removed: the chimney segment and
   bench of `Camp/Forge`, and from `Decor` the store's table, chair, bench and open barrel at (−5, 1).
-- Restricted: Edric's room (owner Edric), back room and loft (owner Storekeeper) always; the shop 21–06. The anvil,
+- Restricted: Rainer's room (owner Rainer), back room and loft (owner Storekeeper) always; the shop 21–06. The anvil,
   the porch, the passage and the court never.
 - Nothing on the north side gives a way over the inner palisade (z ≈ 9, top y ≈ 5.5): the roofs end at z 2.3.
 - Night lights (`ClockNightLight`): hearth embers, passage lantern, porch lantern, a candle in each private room.
@@ -261,7 +261,7 @@ J2–J7: Tripo Studio, Nano Banana Pro, the capture first and J1 second, one pas
 - **Pieces (12):** `Range` (forge, passage, loft and store in one, since they share walls and roofs, with hearth, counter,
   shelves, beds, desk and both ladders); `AnvilStump`, `Workbench`, `Grindstone`, `CharcoalBunker`, `IronRack`,
   `MendingHeap`, `OxStall`, `OxTrough`, `PassageCrate`, `PorchGoods`, `PorchBench`.
-- **Corrections to the captures:** the workshop's water cask moves off Edric's door to the partition's hearth side; the
+- **Corrections to the captures:** the workshop's water cask moves off Rainer's door to the partition's hearth side; the
   shop's inner boards run upright.
 - **Ground:** as in the ground brief, the cinders reaching the iron rack; no deep mud on the walk from the gate to the
   porch; one zone, four worn lines, three wet spots, no new clutter, at most 23 decals.
@@ -278,7 +278,7 @@ meshes). Captures: `Artworks/Starting area/Camp/Forge and store/built/`. Pipelin
 
 - The counter is 0.4 m shorter: the way behind it was too narrow for the NavMesh.
 - The loft floor is 0.2 m higher and both ladders stand upright, for the climb system.
-- **The hearth burns by day** (user, 2026-12-22): a fire from 6 to 21 while Edric works, embers at night. J1 and J3 show it
+- **The hearth burns by day** (user, 2026-12-22): a fire from 6 to 21 while Rainer works, embers at night. J1 and J3 show it
   dead by day, and with every light off the workshop was very dark at noon. The shop and the private rooms still are.
 - The ground is drier and paler than J1 and J6. The cinders are part of the pieces and end 0.2 to 0.4 m past the workshop:
   the black apron out to the iron rack (J1, J6) is not built, and there is no charcoal litter or ash mark (the clutter caps

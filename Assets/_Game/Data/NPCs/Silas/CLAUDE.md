@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Silas
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Silas — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Florian — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Silas |
-| **Nickname / Known As** | Silas, the tally-man |
+| **Name** | Florian |
+| **Nickname / Known As** | Florian, the tally-man |
 | **Profession** | The gang's arena organiser: takes the fees, pays the purses, keeps the book |
 | **Faction / Affiliation** | The gang (`Faction_Gang`); answers to the Kingpin |
 | **Location** | The fight pit: betting table by day, outside the gateway 19–23 (StartingTown) |
@@ -47,7 +47,7 @@
 
 ## Background
 
-Silas kept accounts for a merchant house until a ledger went missing with him. The Kingpin found a use for a man who
+Florian kept accounts for a merchant house until a ledger went missing with him. The Kingpin found a use for a man who
 can count and keep quiet, and gave him the pit. He takes every fee, pays every purse to the copper, and remembers every
 man who owes.
 

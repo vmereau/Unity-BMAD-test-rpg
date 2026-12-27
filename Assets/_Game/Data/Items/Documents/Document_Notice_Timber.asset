@@ -16,7 +16,7 @@ MonoBehaviour:
   _hand: 2
   _heading: Notice of Work
   _pages:
-  - 'To Gorm Holl, at the wood camp.
+  - 'To Ulrich Holtz, at the wood camp.
 
 
     I need more logs than last month, for the palisade and the sheds.
@@ -26,6 +26,6 @@ MonoBehaviour:
 
 
     If logs are missing, their cost goes on your men''s debts.'
-  _signature: 'Voss
+  _signature: 'Brossard
 
-    Warden of Alderath Camp'
+    Warden of Altenau Camp'

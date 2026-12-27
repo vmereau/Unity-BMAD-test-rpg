@@ -95,7 +95,7 @@ namespace Game.NPC
 
         [Header("Post-fight recovery (spec-npc-post-fight-recovery)")]
         [Tooltip("The NPC heals itself after a fight or a knockout only while ANY of these facts is true. Empty = always. " +
-                 "Tam: only once his quest is done (fed), so he stays hurt in the arrival scene.")]
+                 "Fabien: only once his quest is done (fed), so he stays hurt in the arrival scene.")]
         [SerializeField] private List<Fact> _recoveryConditions = new();
 
         public IReadOnlyList<Fact> RecoveryConditions => _recoveryConditions;

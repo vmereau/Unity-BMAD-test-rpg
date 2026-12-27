@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TimberBoss_Hatchet
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You walked all the way out here with Voss's notice, and you stood clear of the trees. So yes. Take this one, my lads have a spare.
+  text: You walked all the way out here with Brossard's notice, and you stood clear of the trees. So yes. Take this one, my lads have a spare.
   nextNode: {fileID: 11400000, guid: 33b2e242bca78c34aaddf91ce35b20bf, type: 2}
   _voiced: 0
   _delivery: 0

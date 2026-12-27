@@ -625,7 +625,7 @@ namespace Game.Editor.World
         /// Casks, crates and sacks on the deck and in the room, under <c>Goods</c>. The model's script owns where each
         /// stands (<c>goods</c> in the parts file, the prefab's frame): this only maps a kit piece to it. Dressing
         /// stays out of the bake. The basement's stores (below the room floor) go under <c>Goods/BasementStores</c>,
-        /// which a <see cref="FactRemovedObject"/> on <c>Goods</c> hides once Voss's seizure ran (its done fact, so the
+        /// which a <see cref="FactRemovedObject"/> on <c>Goods</c> hides once Brossard's seizure ran (its done fact, so the
         /// props and the emptied containers never disagree; spec-fact-driven-seizure), wired here so a rebuild keeps it.
         /// </summary>
         internal static void BuildGoods(Transform root)

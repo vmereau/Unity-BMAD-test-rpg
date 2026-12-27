@@ -25,7 +25,7 @@
   read it like any `Fact` (`PlayerRewardSO` does not — its `RewardFactType` has no Recipe entry yet). Write it only through `WorldStateManager.SetRecipeKnown`; read with `IsRecipeKnown`.
 - Setters: the Experiment tab's first successful cook of a recipe (Quest Explorer shows the recipe as the fact's
   `[Recipe]` setter) and **recipe items** (`RecipeItemSO`, e.g. `Item_Recipe_AppleMushroomSandwich` and
-  `Item_Recipe_AppleTroutSandwich`, both sold by Tob, the kitchen hand): `OnUse` sets the fact, raises `OnRecipeLearned` (toast "Recipe learned: …") and is consumed; it is
+  `Item_Recipe_AppleTroutSandwich`, both sold by Tonio, the kitchen hand): `OnUse` sets the fact, raises `OnRecipeLearned` (toast "Recipe learned: …") and is consumed; it is
   rejected (`CanUse()` false → Use disabled, item kept, only sellable) once the recipe is known. Quest Explorer
   doesn't list recipe items as setters yet (the recipe is enough to avoid "never set").
 - `RecipeFact._recipeId` is the save key — never rename it once shipped. It also keys the craft count.
@@ -44,18 +44,18 @@
 
 ## Smithing (anvil)
 
-- `SmithingStation_Anvil` (`Prefabs/World/SmithingStations/`, by Edric in `StartingTown`): `CookingStation` with
+- `SmithingStation_Anvil` (`Prefabs/World/SmithingStations/`, by Rainer in `StartingTown`): `CookingStation` with
   `_kind = Smithing`, `_requiredSkill = SkillFact_Smithing_Learned`, prompt "Forge", name "Anvil".
 - Smithing screen mode (Recipes tab only, Forge button / count): `Scripts/UI/Crafting/CLAUDE.md`.
-- Recipes are learned only from recipe items (`Item_Recipe_ShortIronSword`, given once by Edric after Smithing is
-  learned — `Data/NPCs/BlackSmith/CLAUDE.md`). Ingots: Edric's shop.
+- Recipes are learned only from recipe items (`Item_Recipe_ShortIronSword`, given once by Rainer after Smithing is
+  learned — `Data/NPCs/BlackSmith/CLAUDE.md`). Ingots: Rainer's shop.
 - **Crafted bonus = a forged asset** (`Weapon_<Name>_Forged`), not instance data — owned by `ScriptableObjects/Items/CLAUDE.md` → Forged weapons.
 
 ---
 
 ## First-meal bonus
 
-A cooked food can grant a one-time permanent bonus (e.g. Apple Mushroom Sandwich: +5 Max HP; Apple Trout Sandwich — Bread + Apple + Trout, Trout sold by Tob: +1 Strength) the first time it is eaten — data on
+A cooked food can grant a one-time permanent bonus (e.g. Apple Mushroom Sandwich: +5 Max HP; Apple Trout Sandwich — Bread + Apple + Trout, Trout sold by Tonio: +1 Strength) the first time it is eaten — data on
 the food item, not on the recipe, so a bought / looted copy counts too. Details: `ScriptableObjects/Items/CLAUDE.md`
 (`PotionItemSO`); claim key in `Data/Facts/CLAUDE.md`.
 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Warden_Smuggling_Pim
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Pell said you wanted to see me.
+  text: Tellier said you wanted to see me.
   nextNode: {fileID: 11400000, guid: 3e490683d8e0a5c47b28e6f347e82dd6, type: 2}
   _id: 142e855122225a24a825bc5727dbfd38
   dialogueFact: {fileID: 11400000, guid: 8dd7c39e53ec07b48b86b0050ba7c73f, type: 2}

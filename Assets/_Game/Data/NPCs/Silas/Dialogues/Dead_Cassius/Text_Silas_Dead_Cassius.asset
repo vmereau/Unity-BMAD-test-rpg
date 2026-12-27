@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Silas_Dead_Cassius
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Cassius is dead, and the Kingpin is not pleased. There's no champion left to fight, friend, so the book is closed. The pit has no title to give you.
+  text: Cesare is dead, and the Kingpin is not pleased. There's no champion left to fight, friend, so the book is closed. The pit has no title to give you.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

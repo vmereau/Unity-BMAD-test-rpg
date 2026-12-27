@@ -148,9 +148,9 @@ today (disabled Pickpocket); the HUD's execute row uses the same look (`Scripts/
   poll). Quest Explorer V26 flags an entry the NPC needs (key to a `DoorNavLink` door, or an item feeding a quest-part
   fact) with no such note.
 - Tuning: `Data/Config/PickpocketConfig.asset` (`PickpocketConfigSO`).
-- **Content** (spec-pickpocket-teaching-and-marks): Aldric teaches both tiers (`Data/NPCs/Cook/CLAUDE.md` → Teaching).
-  Heavy: Ketch's two gang keys, Edwy's tunnel key copy (notes in SmugglersTunnel). Light: the five workers'
-  food, Tam's lockpick and the trinkets (trade goods, `ItemSO.isTradeGood`), listed in `Scenes/STARTING_TOWN.md` → Pickpocket marks.
+- **Content** (spec-pickpocket-teaching-and-marks): Aldo teaches both tiers (`Data/NPCs/Cook/CLAUDE.md` → Teaching).
+  Heavy: Ketch's two gang keys, Emil's tunnel key copy (notes in SmugglersTunnel). Light: the five workers'
+  food, Fabien's lockpick and the trinkets (trade goods, `ItemSO.isTradeGood`), listed in `Scenes/STARTING_TOWN.md` → Pickpocket marks.
   Shop purses: Storekeeper 200, Blacksmith 150, Cook 120, KitchenHand 40 (no refill: shop gold only comes back
   when the player buys).
 
@@ -184,8 +184,8 @@ player, the legal window counts as closed (read live); the hours window still ap
   sight or warnings recorded in play).
 - The reaction lives in `EntityPerception` / `EntityBrain` (`Scripts/AI/PERCEPTION.md` → Trespass).
 - **Owners of neutral NPCs go in `_ownerEntities`, never `_ownerFactions`:** `Faction_Neutral` holds most workers, so
-  listing it makes all of them owners (e.g. `RA_GangBasement` lists `NPC_StashOwner`, not Brann's faction).
-- Owners hear through floors: an owner standing right above an area (Brann at his stash over the gang basement) hears a
+  listing it makes all of them owners (e.g. `RA_GangBasement` lists `NPC_StashOwner`, not Rocco's faction).
+- Owners hear through floors: an owner standing right above an area (Rocco at his stash over the gang basement) hears a
   walking trespasser below and goes Suspicious / searches, but only catches one he can path to.
 - Place areas under the scene root `RestrictedAreas`, never inside a tool-built root — except the worker hut shells,
   whose builder creates an inactive `RestrictedArea` child itself (`Prefabs/World/Huts/CLAUDE.md`).

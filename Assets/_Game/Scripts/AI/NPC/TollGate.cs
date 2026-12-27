@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Game.AI
 {
     /// <summary>
-    /// A camp exit where a racket collector (Harl) stops the player for a one-time protection fee (spec-racket-guard-exit-toll).
+    /// A camp exit where a racket collector (Zoller) stops the player for a one-time protection fee (spec-racket-guard-exit-toll).
     /// Zone = every <see cref="BoxCollider"/> on this GO and its children (span the whole gate; containment computed on
     /// demand, no trigger events). While in hours, unpaid, unbeaten, re-armed and with the collector on duty at
     /// <c>_post</c>, a player entering the zone is intercepted (<see cref="EntityBrain.BeginIntercept"/>) and handed a
@@ -34,7 +34,7 @@ namespace Game.AI
         }
 
         [SerializeField] private TollRacketSO _racket;
-        [Tooltip("The collector (Harl's scene instance).")]
+        [Tooltip("The collector (Zoller's scene instance).")]
         [SerializeField] private EntityBrain _collector;
         [Tooltip("Where the collector stands on duty for this gate (his routine spot). Null = this transform.")]
         [SerializeField] private Transform _post;
@@ -99,7 +99,7 @@ namespace Game.AI
             _onDialogueSignal.RemoveListener(HandleDialogueSignal);
             if (_subscribedKnockout) _collectorHealth.KnockedOut -= HandleCollectorKnockedOut;
             _subscribedKnockout = false;
-            // Region unload mid-talk: the Core-owned dialogue outlives Harl — close his toll panel (no gate hears a late pick).
+            // Region unload mid-talk: the Core-owned dialogue outlives Zoller — close his toll panel (no gate hears a late pick).
             if (_phase == Phase.Talking) _collectorPresence.RequestDialogueClose();
             if (_phase == Phase.Approaching || _phase == Phase.Talking) _collector.EndIntercept();
             _phase = Phase.Watching;

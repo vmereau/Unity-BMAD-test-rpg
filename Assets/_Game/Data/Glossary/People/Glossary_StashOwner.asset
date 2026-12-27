@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Glossary_StashOwner
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Brann
-  _group: Brann's Crew
+  _displayName: Rocco
+  _group: Rocco's Crew
   _role: head of the crew
   _npc: {fileID: 11400000, guid: c1931e18067590344a7c4cbecaef29a8, type: 2}
   _foundFact: {fileID: 0}

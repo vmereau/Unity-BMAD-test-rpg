@@ -1,8 +1,8 @@
-# NPC 028 — Cassius
+# NPC 028 — Cesare
 
 > id: npc-028
 > type: npc
-> name: Cassius
+> name: Cesare
 > status: draft
 > location: area-001 — by the gang house by day, by the pit 19–23
 > faction: the gang (`Faction_Gang`)
@@ -18,7 +18,7 @@
 
 ## Identity
 
-Cassius came up through the gang by winning every fight the Kingpin put him in. He is the pit's champion and wants the
+Cesare came up through the gang by winning every fight the Kingpin put him in. He is the pit's champion and wants the
 whole camp to know it.
 
 ---
@@ -36,7 +36,7 @@ His death ends the chain; beating him ends it too.
 **Vocabulary:** smooth, a little showy; the gang's words for workers
 **Quirks:** calls the player "labourer"
 **Taboo topics:** the Kingpin's business; any fight he nearly lost
-**Sample line:** "Another labourer who thinks he can fight. Pay Silas, and I'll make it quick."
+**Sample line:** "Another labourer who thinks he can fight. Pay Florian, and I'll make it quick."
 
 ---
 
@@ -45,7 +45,7 @@ His death ends the chain; beating him ends it too.
 | NPC | Relationship |
 |-----|-------------|
 | The Kingpin | His man |
-| Silas | Works for the same master; tolerates him |
+| Florian | Works for the same master; tolerates him |
 | Jean | The old fighter he took the title from |
 
 ---
@@ -55,7 +55,7 @@ His death ends the chain; beating him ends it too.
 | Condition | Change |
 |-----------|--------|
 | Signed up to fight him (`WorldFact_Arena_SignedUp_Cassius`) | "Ready?" topic (bare-handed) or the not-ready line |
-| Beaten in the pit (`WorldFact_Arena_Won_Cassius`) | Silas pays the purse; no greeting change yet (story 8 adds the camp's lines) |
+| Beaten in the pit (`WorldFact_Arena_Won_Cassius`) | Florian pays the purse; no greeting change yet (story 8 adds the camp's lines) |
 
 ---
 

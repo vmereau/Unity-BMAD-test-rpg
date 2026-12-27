@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_WarehouseManager_Help_Yes
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Good. Quietly, mind. Aldric at the canteen sells it by the cup, or by the bottle if you smile. I'll be here, where I always am.
+  text: Good. Quietly, mind. Aldo at the canteen sells it by the cup, or by the bottle if you smile. I'll be here, where I always am.
   nextNode: {fileID: 0}
   _id: 93ffadb78e2de5b44950a39dff253a65

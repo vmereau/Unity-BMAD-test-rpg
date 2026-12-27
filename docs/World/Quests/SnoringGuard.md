@@ -20,7 +20,7 @@ quest is light and funny, and shows how slack the guards are.
 | Way | What happens | Reward | Counts as a favour |
 |---|---|---|---|
 | "I run errands for the Warden. Shall I tell him where you sleep?" (members of the Company only) | He panics and goes back on patrol | 50 XP | Yes |
-| "Somebody robs Pell's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?" (while `TitheBarnShortfall` runs) | He fears they'll say he was paid to look away, and goes back on patrol | 50 XP | Yes |
+| "Somebody robs Tellier's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?" (while `TitheBarnShortfall` runs) | He fears they'll say he was paid to look away, and goes back on patrol | 50 XP | Yes |
 | "Have a beer, and drink it on your rounds." (takes a beer) | He leaves happy | 50 XP | Yes |
 | "Get out, or I'll throw you out." | A fist fight. Win or lose, he goes back on patrol | 50 XP | Yes |
 | "Ten coins, and I'll let you sleep." | He pays, and keeps snoring there every night | 50 XP and 10 gold | No |
@@ -159,7 +159,7 @@ npcs:
           - Player: "That guard won't be back."
           - NPC: "Because he's dead! You said you'd see what you could do. I thought you'd talk to him! He snored, that's all he did."   [sets: DialogueFact_Ansel_Snoring_KilledHeard]
 
-  - npc: NightGuard (Wilf)
+  - npc: NightGuard (Wim)
     exists: partly (nameless `NPC_CompanyGuard_NightPatrol`: scene instance, head, patrol and purse exist; no sheet, no dialogue)
     identity_notes: "Company guard, night patrol of the fields. Not cruel, just lazy, fond of beer and scared of his sergeant. Loud and friendly, and forgets what he was saying."
 
@@ -172,12 +172,12 @@ npcs:
           - Player: "This isn't your bed."
           - NPC (choice prompt): "I'm on patrol. I'm patrolling this bed. What do you want?"
           - Player: "I run errands for the Warden. Shall I tell him where you sleep?"  [requires: Mem_NightGuard_GateRunner: FactionMemberFact_Company, closed by KilledFact_Warden]  → A  [sets: DialogueFact_NightGuard_Bunk_Left, DialogueFact_NightGuard_Bunk_Dealt]
-          - Player: "Somebody robs Pell's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?"  [requires: Mem_NightGuard_GateBarnThief: QuestFact_TitheBarnShortfall_Started, closed by _Completed, _Failed, KilledFact_FarmReeve]  → D  [sets the same facts]
+          - Player: "Somebody robs Tellier's barn every night, and you're supposed to be patrolling the fields. Shall I tell him where you were?"  [requires: Mem_NightGuard_GateBarnThief: QuestFact_TitheBarnShortfall_Started, closed by _Completed, _Failed, KilledFact_FarmReeve]  → D  [sets the same facts]
           - Player: "Have a beer, and drink it on your rounds."    → B  [takes Item_Beer (giveToNpc); sets: DialogueFact_NightGuard_Bunk_Left, DialogueFact_NightGuard_Bunk_Dealt]
           - Player: "Get out, or I'll throw you out."              → closes, fist fight (DialogueBrawl)  [sets: DialogueFact_NightGuard_Bunk_Left, DialogueFact_NightGuard_Bunk_Fought, DialogueFact_NightGuard_Bunk_Dealt]
           - Player: "Ten coins, and I'll let you sleep."           → C  [sets: DialogueFact_NightGuard_Bunk_Paid, DialogueFact_NightGuard_Bunk_Dealt; gives 10 gold]
           - Player: "Go back to sleep."                            → END
-          # A: NPC: "You're Voss's runner? No, no, don't tell him! Look, I'm up, I've got my boots on, I'm patrolling. You never saw me in this bed." END
+          # A: NPC: "You're Brossard's runner? No, no, don't tell him! Look, I'm up, I've got my boots on, I'm patrolling. You never saw me in this bed." END
           # D: NPC: "Robbed? On my rounds? Nobody told me! They'll say I was paid to look away. All right, I'm up. I was never in this bed, and I never slept." END
           # B: NPC: "A beer? You should have started with that. All right, I'm going. Which way was I patrolling?" END
           # C: NPC: "Ten coins for a bed, and nobody shouting at me? Done. Here. Shut the door, there's a draught." END
@@ -222,8 +222,8 @@ Checked for dead ends:
 - The fight counts on the choice, so losing it doesn't block anything: he goes back on patrol either way.
 - By day the guard doesn't talk about the bed.
 
-**A side effect worth keeping:** while he snores, nobody patrols the fields at night, which leaves Venn free to empty Pell's barn
-(`TitheBarnShortfall`). Getting him out puts a guard with a torch in the fields. His round stays 20 m from the barn door, so Venn can still be caught.
+**A side effect worth keeping:** while he snores, nobody patrols the fields at night, which leaves Vogel free to empty Tellier's barn
+(`TitheBarnShortfall`). Getting him out puts a guard with a torch in the fields. His round stays 20 m from the barn door, so Vogel can still be caught.
 
 ## Prerequisites
 
@@ -250,9 +250,9 @@ Checked for dead ends:
 ## Implementation Checklist
 
 - [x] `Data/Quests/SnoringGuard/Quest_SnoringGuard`, facts in `Data/Facts/`, rewards `PlayerReward_SnoringGuard_Thanked / _Paid / _PaidHeard`
-- [x] Ansel (npc-034, new): `Firewood`, `Snoring` and four last words; Wilf (npc-035, folder `NightGuard`, the former night patrol): `Bunk`; Hobb's talk opener `SnoringThanks`
-- [x] Routine that follows a fact: `onlyIf` / `unless` on an `NpcRoutine` block. Wilf strolls through the camp 20-21, sleeps in the bunkhouse 21-06, and patrols the fields 20-06 once `DialogueFact_NightGuard_Bunk_Left` is true. He takes another bed each night (`otherBeds`, `newBedEachNight`)
-- [x] Ansel goes to bed at 22 (the spec said 21), so that he can be asked about the guard once Wilf is in
+- [x] Ansel (npc-034, new): `Firewood`, `Snoring` and four last words; Wim (npc-035, folder `NightGuard`, the former night patrol): `Bunk`; Hobb's talk opener `SnoringThanks`
+- [x] Routine that follows a fact: `onlyIf` / `unless` on an `NpcRoutine` block. Wim strolls through the camp 20-21, sleeps in the bunkhouse 21-06, and patrols the fields 20-06 once `DialogueFact_NightGuard_Bunk_Left` is true. He takes another bed each night (`otherBeds`, `newBedEachNight`)
+- [x] Ansel goes to bed at 22 (the spec said 21), so that he can be asked about the guard once Wim is in
 - [x] `SleepSound` plays the snore: `SFX_Snore_Loop`, a synthesized stand-in
-- [x] Played: the offer, Wilf in his bed, sent off, paid, the brawl, the last words. Not played: the beer, ten coins, Wilf killed, the fallback beds
+- [x] Played: the offer, Wim in his bed, sent off, paid, the brawl, the last words. Not played: the beer, ten coins, Wim killed, the fallback beds
 - [ ] Lines recorded

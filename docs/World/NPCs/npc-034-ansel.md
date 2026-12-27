@@ -46,7 +46,7 @@ He gives one of the eight favours, the one done at night.
 
 | NPC | Relationship |
 |-----|-------------|
-| Wilf | The guard who takes his bed |
+| Wim | The guard who takes his bed |
 | Hobb | Tells him who helped him |
 
 ---
@@ -57,7 +57,7 @@ He gives one of the eight favours, the one done at night.
 |----------|---------|---------|
 | Firewood | always | What he does here |
 | Snoring | from the start | The guard who snores in the bunkhouse |
-| SnoringThanks and three others | after | His last word, by how Wilf left |
+| SnoringThanks and three others | after | His last word, by how Wim left |
 
 ---
 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_Sweepings_Jory_Yes
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Good. Ask for Jory, he sits by the fire down there. He'll share it out, and he'll talk to you the whole time. Tell him to pick the stones out first.
+  text: Good. Ask for Pascal, he sits by the fire down there. He'll share it out, and he'll talk to you the whole time. Tell him to pick the stones out first.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

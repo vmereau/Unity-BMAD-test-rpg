@@ -10,7 +10,7 @@
 
 - **Opt-in by data:** a `BowSO` in `NPCEntity._startingEquipment` + a `CombatStyleSO` (its "Ranged" values) + ammo (the bow's
   `ammoItem`) in the NPC `InventorySystem` + `EntityArcher` and `BowAimCorrection` on the root (`NPC_base Variant`). The
-  bandit: Hunting Bow + Axe, 12 `Item_Arrow` (scene `_startingItems`), `DisengageRange` 18. Corvin Ash (LeadHunter): Hunting Bow alone, 12 arrows;
+  bandit: Hunting Bow + Axe, 12 `Item_Arrow` (scene `_startingItems`), `DisengageRange` 18. Esteban Ibarra (LeadHunter): Hunting Bow alone, 12 arrows;
   with no melee weapon he falls back to his fists.
 - **Weapon choice** (`CombatTacticsRules.WantsRanged`, at each decision; `ShouldDecideWeaponMode`: never while holding a
   token or while a switch plays out): `CanUseRanged` = a wieldable bow, ammo left, **faction-hostile** target (brawls /
@@ -55,7 +55,7 @@
 - **Loadout:** `NPCEntity._startingEquipment` is added to the NPC inventory and equipped in `NpcArmament.Start` (skipped on a
   corpse). Equipped items leave the inventory → not lootable while up (weapon + shield return to it when down, see
   **Down**). Guards (all `Faction_Company`: CompanyGuard_ArrivalLeft /
-  Right, DockGuard, WarehouseGuard, Harl, Warden, BarnGuard Venn) wear `Armor_CompanyGrunt` + `Weapon_ShortIronSword` + `Shield_KiteWoodShield`;
+  Right, DockGuard, WarehouseGuard, Zoller, Warden, BarnGuard Vogel) wear `Armor_CompanyGrunt` + `Weapon_ShortIronSword` + `Shield_KiteWoodShield`;
   the bandit carries `Weapon_HuntingBow` + `Weapon_Axe` + `Shield_RoundWoodShield` (shields equipped after weapons — see `COMBAT.md` → Blocking). A `BowSO` next to a melee weapon is **added to the inventory but not equipped** (fights
   start with the melee weapon).
 - **Own weapons only (spec-npc-fighting-tiers):** the inventory also holds a trader's shop stock (the Storekeeper's bow,
@@ -72,7 +72,7 @@
   the bow), else fists. Leaving combat keeps the current weapon.
 - **Mode:** armed (weapon equipped with a `WeaponHitbox` under its visual → registered as `Weapon`, weapon animator override)
   unless the current fight asked for fists — `EntityBrain.StartBrawl(target, useFists: true)` (the arrival sequence's
-  Warden → Tam beating, the arena, a `DialogueBrawl`) — or there is no weapon: `Unarmed` + `UnarmedLeft` + the default controller. **Weapon and
+  Warden → Fabien beating, the arena, a `DialogueBrawl`) — or there is no weapon: `Unarmed` + `UnarmedLeft` + the default controller. **Weapon and
   fists are never registered together** (sword clips fire `HitboxEnable` with an empty id = every hitbox). The fists request ends with the fight
   (`SetCombatState(false)`). Every fight is armed by default, brawls included.
 - **Controller swaps** (`EquipmentVisuals.ForceDefaultController` / `Refresh`) reset every animator parameter and state:
@@ -107,7 +107,7 @@
   `RestoreLoadout` replaces the granted loadout (`RestoreEquipped` never touches the already-restored inventory) and sets
   `_loadoutRestored` so a corpse whose `Start` runs later doesn't grant again. Knockout isn't saved: a living NPC saved while
   down loads standing and re-equips its dropped weapon if its inventory still holds it; a corpse keeps it as loot.
-  `equipped == null` (old save / no armament) → the loadout is granted as before. Brann (`NPC_StashOwner`) has no loadout.
+  `equipped == null` (old save / no armament) → the loadout is granted as before. Rocco (`NPC_StashOwner`) has no loadout.
 - **`WeaponSwap` event:** `EntityAnimationEventReceiver.WeaponSwap(AnimationEvent)` (draw / sheathe clips) →
   `NpcArmament.CompleteWeaponSwitch(fromDraw)` — draw vs sheathe read from the firing state name (`Draw_State` /
   `Sheathe_State` in `Humanoid_Template`; **renaming them** makes a superseded clip's event complete a reversed switch); no

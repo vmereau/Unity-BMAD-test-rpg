@@ -33,7 +33,7 @@
   layout's `gang-house`: Sites builds the graybox house when they differ by more than 5 cm or 0.5°); the gate's
   (`CENTRE`, `YAW` and the layout's `wilderness-gate`, which is what places it); the palisade's line (the layout's
   `gang-fence`, laid 0.9 m off the house's west gable by hand); the tunnel's first point (`TUNNEL_PATH[0]` here and
-  `SIDE_TUNNEL` in the warehouse's script: a test and the place command compare them); Brann's and the chest's
+  `SIDE_TUNNEL` in the warehouse's script: a test and the place command compare them); Rocco's and the chest's
   world positions (the tests).
 - **No ground capture.** The base, the piles and the ramp's feet are modelled deeper than the ground. The heights
   the script assumes (`CAMP_GROUND`, `WALKWAY_HEAD_Y`, `WATER`) were measured on the site: after a sculpt there,
@@ -58,7 +58,7 @@ Local frame of the house: x along the house toward its **west** end (the chimney
 - **Room** 9 × 6 m, plates 2.6 m above the floor, ridge at world y 6.8, chimney top 7.45 (limit 10: the
   tents-to-ruins line). Camp door local x −2.55..−1.45 in the +z wall, balcony door x 0.55..1.65 in the −z wall,
   both 2.1 m high with fixed leaves standing open inward. **No hatch**: nothing joins the room and the basement.
-- **Kept clear for `HiddenStashQuest`** (hand-owned, not moved): Brann's spot at local (−1.3, 0, 0.2) and his
+- **Kept clear for `HiddenStashQuest`** (hand-owned, not moved): Rocco's spot at local (−1.3, 0, 0.2) and his
   chest at (−2.1, 0.3, −0.4), in the room's east half. The table and benches are west of the middle, the bunks
   along the east gable.
 - **Deck** local x −5.8..4.8, z −6.5..−3.05 at world y −0.5; **pier** x 0..2.4 out to z −15, same height, with
@@ -76,7 +76,7 @@ Local frame of the house: x along the house toward its **west** end (the chimney
   the top of `GangHouseBuilder`.
 - **Wilderness gate:** the dock gate's gateway (2.5 m clear, 3.2 m under the lintel, two leaves standing open) at
   the layout's `wilderness-gate` (31.95, 52), turned 90° so its leaves stand on the camp side. No lean-to, no fire.
-- Tests: `Tests/EditMode/GangHousePrefabTests` (doorways, walk boxes, deck above the water, Brann and his chest
+- Tests: `Tests/EditMode/GangHousePrefabTests` (doorways, walk boxes, deck above the water, Rocco and his chest
   clear, heights, night and always-on lights, bake modifiers, the hidden door, the tunnel clear from end to end
   and meeting the warehouse's opening, the hole's cells, malformed parts refused, the gateway's opening).
 
@@ -105,7 +105,7 @@ at world y −0.5 (the deck's), 2.35 m to the joists.
   floor (`BuriedLight`, `BURIED_EYE_TOP`).
 - **Stores** (`Goods`): three casks against the lake wall, three crates and three sacks along the east wall. Sites puts
   every goods prop below local y −1 (the basement's) under `Goods/BasementStores`, and adds a `FactRemovedObject` on
-  `Goods` that hides it once `WorldFact_Smuggling_GoodsSeized` is true (set by Voss's seizure,
+  `Goods` that hides it once `WorldFact_Smuggling_GoodsSeized` is true (set by Brossard's seizure,
   `SmugglersTunnel/Seizure`, spec-fact-driven-seizure); the room's three props stay. Wired by `GangHouseBuilder.BuildGoods`, so a rerun keeps it.
 - No restricted area yet (later spec).
 

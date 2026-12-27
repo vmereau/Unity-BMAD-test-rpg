@@ -14,22 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: SnareLine
   title: The Snare Line
-  giver: Corvin Ash
-  description: Corvin Ash has six snares standing along the path west of the hunting camp, and nobody has walked the line since yesterday. He wants all six checked, and whatever hangs in them brought back to him.
+  giver: Esteban Ibarra
+  description: Esteban Ibarra has six snares standing along the path west of the hunting camp, and nobody has walked the line since yesterday. He wants all six checked, and whatever hangs in them brought back to him.
   startPart:
     fact: {fileID: 11400000, guid: fdbe18dd258f49e488f88b4c5ac99f6e, type: 2}
-    entry: Corvin Ash asked me to walk his six snares, west of the hunting camp, and bring him what I find in them.
+    entry: Esteban Ibarra asked me to walk his six snares, west of the hunting camp, and bring him what I find in them.
   completedParts:
   - fact: {fileID: 11400000, guid: 13e8a63978f87e14b9a7444ad10751f2, type: 2}
-    entry: I gave Corvin the three hares. He paid me fifteen gold and two pieces of the Company's salt pork.
+    entry: I gave Esteban the three hares. He paid me fifteen gold and two pieces of the Company's salt pork.
   failedParts:
   - fact: {fileID: 11400000, guid: daba37445b817c7449d2407e46016489, type: 2}
-    entry: Corvin Ash is dead. Nobody is waiting for his hares any more.
+    entry: Esteban Ibarra is dead. Nobody is waiting for his hares any more.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
   - title: Walk the snare line
-    description: The six snares stand along the path that leaves the hunting camp to the west. Look at every one and take what hangs in it, then bring it to Corvin.
+    description: The six snares stand along the path that leaves the hunting camp to the west. Look at every one and take what hangs in it, then bring it to Esteban.
     progressLabel: Snares checked
     parts:
     - fact: {fileID: 11400000, guid: 901173fcfeca17c4981f5f899c5349c5, type: 2}

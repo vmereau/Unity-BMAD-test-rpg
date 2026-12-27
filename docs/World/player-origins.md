@@ -1,7 +1,7 @@
 # Player Origins and the Stripped Beat
 
 > Status: first cut implemented (2026-11-16, `spec-player-origins`): pick panel in `MainMenu`, `Data/Origins/`,
-> Voss's belongings topic. Extended 2026-12-23: **Pickpocket** and **Pit Fighter** (`spec-pickpocket-and-fistfighter-origins`),
+> Brossard's belongings topic. Extended 2026-12-23: **Pickpocket** and **Pit Fighter** (`spec-pickpocket-and-fistfighter-origins`),
 > and the belongings are now real and can be found (`spec-stolen-belongings-quest`, `Quests/StolenBelongings.md`): where this
 > page says "no quest" or "never spawn", that decision is superseded. Shipped values: see *Origins*. Replaces the old "stripped beat / empty starting inventory" item
 > deferred from `spec-area-1-arrival-escort-beating`, `-hut-briefing` and `-wardens-errand`.
@@ -69,14 +69,14 @@ sending it ahead.
    cart" as a final reassurance before the escort.
 3. **Asking.** After event-001 (`WorldFact_Arrival_Done`), NPCs in authority get a **"Where are my belongings?"**
    topic, shown only when the origin had belongings.
-   - **First cut: Voss only.** He is cold and final: there is no cart and no record of one. The player came in with
+   - **First cut: Brossard only.** He is cold and final: there is no cart and no record of one. The player came in with
      what they're wearing and should forget it and think about their debt. His line alone has to make the theft
      clear: the denial is too flat, and too practiced, to be a mistake.
    - *Later:* escort / gate guards ("What cart?"), the storekeeper / Debt Manager (nothing in the ledger, but "lost"
      goods can be bought back on credit), and **Hobb**, who says it plainly: nobody's cart ever arrives, it's how they
      get men to come.
 4. **Close.** Since 2026-12-23: a journal quest from the start of the game (*What Was Sent Ahead*), closed by finding the
-   crate in the warehouse cellar. Asking Voss is optional and adds a note to it.
+   crate in the warehouse cellar. Asking Brossard is optional and adds a note to it.
 
 ## Possible payoffs (later specs, not in the first cut)
 
@@ -107,5 +107,5 @@ sending it ahead.
 - **Wretch:** no starting gear, stats or skills. That is the intended design for now; a compensation may come later.
 - **Entry point:** New Game in a start menu → origin pick → arrival sequence.
 - **Belongings:** never in the inventory on arrival (2026-12-23: in the cellar crate instead of only on the pick screen).
-- **Belongings topic:** Voss only in the first cut.
+- **Belongings topic:** Brossard only in the first cut.
 - **Roster:** Blacksmith's Apprentice, Wretch and a Dexterity origin with Beginner Lockpicking: Joiner's Apprentice (confirmed).

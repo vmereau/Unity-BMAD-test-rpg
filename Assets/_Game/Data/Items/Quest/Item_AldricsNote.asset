@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Inventory.ItemSO
   itemId: 294911b5a05140de8a6c66eef3036a6f
   itemName: Folded Note
-  description: 'A scrap of paper folded twice, in a neat, careful hand: "If you read this, come see me. Aldric."'
+  description: 'A scrap of paper folded twice, in a neat, careful hand: "If you read this, come see me. Aldo."'
   icon: {fileID: 21300000, guid: 65eb755ea0080aa4bb732d66773c76d6, type: 3}
   maxStacks: 1
   worldItemPrefab: {fileID: 0}

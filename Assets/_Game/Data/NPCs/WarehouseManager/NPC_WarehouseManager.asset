@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6497232981e61d42abf8ddcb4e1ea99, type: 3}
   m_Name: NPC_WarehouseManager
   m_EditorClassIdentifier: Game::Game.NPC.NPCEntity
-  entityName: Osgar Pruitt
+  entityName: Basile Perrin
   _faction: {fileID: 11400000, guid: 25566c71b5ac7e74f948117616c16d27, type: 2}
   _aidGroup: {fileID: 0}
   _level: 4

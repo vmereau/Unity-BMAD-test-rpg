@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_Sweepings_Jory
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Grain, off the threshing floor. It's got dust in it, and stones, and I'd rather not say what else. Pell won't count it, so he told me to throw it on the dung heap.
+  text: Grain, off the threshing floor. It's got dust in it, and stones, and I'd rather not say what else. Tellier won't count it, so he told me to throw it on the dung heap.
   nextNode: {fileID: 11400000, guid: daf9811ee2f1e844bbd007b31dceaa7e, type: 2}
   _voiced: 0
   _delivery: 0

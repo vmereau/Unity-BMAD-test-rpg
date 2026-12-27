@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_QuarryWorker_SouthFace
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: He went in the night before, I'm sure of it, and they shut him in. I can't go and look myself. If Dace catches me near that door I'll be hauling till I drop, and I'm too old to run from his guards.
+  text: He went in the night before, I'm sure of it, and they shut him in. I can't go and look myself. If Krantz catches me near that door I'll be hauling till I drop, and I'm too old to run from his guards.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

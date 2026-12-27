@@ -33,7 +33,7 @@ MonoBehaviour:
     hideGoodsLabel: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: I'm Voss's runner now.
+  - text: I'm Brossard's runner now.
     requiredMemory: {fileID: 11400000, guid: b034c109f7027de4eb9ba5df83f83f7d, type: 2}
     nextNode: {fileID: 11400000, guid: 5f3dcebe7b5665e4ba84aaedc2a271dc, type: 2}
     closesDialogue: 0

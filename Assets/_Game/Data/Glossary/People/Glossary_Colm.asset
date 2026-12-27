@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_Colm
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Colm
+  _displayName: Jordi
   _group: The camp
   _role: porter on the quay
   _npc: {fileID: 11400000, guid: 53b99902926383f4aa29bfca1ae31863, type: 2}

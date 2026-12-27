@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Fort
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: They've told Wat he's moving up to the fort. He's the quarryman with the ruined back, in the Wretches' Corner. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Wat can't even bend down for a broom. Why would they pick him?
+  text: They've told Walter he's moving up to the fort. He's the quarryman with the ruined back, in the Wretches' Corner. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Walter can't even bend down for a broom. Why would they pick him?
   nextNode: {fileID: 11400000, guid: 829aa7acdd97e7e46b6fafa77f9dc4c7, type: 2}
   _voiced: 1
   _delivery: 0

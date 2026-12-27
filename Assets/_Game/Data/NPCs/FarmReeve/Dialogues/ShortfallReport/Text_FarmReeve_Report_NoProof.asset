@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Report_NoProof
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: A Company guard, on a newcomer's word? No. If Venn takes my grain, he sells it to somebody. Find out who buys it, and bring me something with Venn's name on it.
+  text: A Company guard, on a newcomer's word? No. If Vogel takes my grain, he sells it to somebody. Find out who buys it, and bring me something with Vogel's name on it.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

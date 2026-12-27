@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Silas_SignUp_Ebb
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Next in the book is Ebb, a porter off the quay. Ten in the box, friend, and he's yours. Beat him and I pay you twenty-five. Lose, and whatever he takes off you is his business, not mine.
+  text: Next in the book is Nando, a porter off the quay. Ten in the box, friend, and he's yours. Beat him and I pay you twenty-five. Lose, and whatever he takes off you is his business, not mine.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

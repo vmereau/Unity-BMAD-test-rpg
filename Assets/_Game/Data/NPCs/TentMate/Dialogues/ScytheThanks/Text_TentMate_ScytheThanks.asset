@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_ScytheThanks
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Pim told me you got his scythe back from the meadow. Pell had no business talking him into going after wolves. Thank you for helping him.
+  text: Pim told me you got his scythe back from the meadow. Tellier had no business talking him into going after wolves. Thank you for helping him.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

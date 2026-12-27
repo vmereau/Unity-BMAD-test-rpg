@@ -16,7 +16,7 @@ MonoBehaviour:
   _hand: 3
   _heading: Debts
   _pages:
-  - 'Dobb | Cost | Paid
+  - 'Denis | Cost | Paid
 
     ---
 
@@ -126,7 +126,7 @@ MonoBehaviour:
 
     ---
 
-    Dobb''s brother | 56
+    Denis''s brother | 56
 
     Rusk | 54
 

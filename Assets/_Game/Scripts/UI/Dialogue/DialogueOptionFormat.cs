@@ -93,7 +93,7 @@ namespace Game.UI
         public static string GoldCostLabel(int goldCost, bool canAfford) => ChoiceCostLabel(goldCost, canAfford, null, true);
 
         /// <summary>
-        /// " (10g, Give Notice for Overseer Dace)" for a regular choice: its gold cost and the item it hands over, each part
+        /// " (10g, Give Notice for Overseer Krantz)" for a regular choice: its gold cost and the item it hands over, each part
         /// in red when the player can't pay it / doesn't hold it. Empty when the choice is free and needs no item.
         /// </summary>
         public static string ChoiceCostLabel(int goldCost, bool canAfford, string requiredItemName, bool hasItem)

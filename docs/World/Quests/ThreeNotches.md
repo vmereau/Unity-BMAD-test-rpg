@@ -16,9 +16,9 @@ the wild can follow. At the camp, their leader asks for the player's word. **Giv
 3. **The way through the firs.** Five marks to hang: under the charcoal smoke, at the half-felled fir, at the fallen root, at the dark glade,
    and by the stream beyond it. Two wolves live between the root and the glade. The lost man's body lies near the glade (optional).
 4. **The door in the rocks**, up along the stream. Nye keeps watch there. He lets nobody in before dark.
-5. **The Halt.** Eleven men live in a place the first explorers left behind. **Rowan** leads them. He slept in the player's hut before the player did.
-6. **The word.** Rowan says what it costs, then asks. Until the player answers yes, nothing is closed, and Voss's runner may go on spying.
-7. **Back in the camp.** Half a day later the Company knows. Its people no longer deal with the player, and Voss says why only if asked.
+5. **The Halt.** Eleven men live in a place the first explorers left behind. **Sandro** leads them. He slept in the player's hut before the player did.
+6. **The word.** Sandro says what it costs, then asks. Until the player answers yes, nothing is closed, and Brossard's runner may go on spying.
+7. **Back in the camp.** Half a day later the Company knows. Its people no longer deal with the player, and Brossard says why only if asked.
 
 ---
 
@@ -30,7 +30,7 @@ the wild can follow. At the camp, their leader asks for the player's word. **Giv
 | Where | Hidden, off the beaten path: **a small plateau up in the rocks**, beside a stream that comes down the mountain (Valentin, 2026-12-24). Built as massing on 2026-12-26 in the southern mountain wall, past the dark glade: fire (−57, −365), door (−46.5, −354), lookout (−107, −360) (`Scenes/STARTING_TOWN.md` → The Halt) |
 | Way in | Up along the stream, into the rocks. A door of logs closes a cleft there, behind cut branches, barred from inside. Steps climb from it to the plateau |
 | What's there | Explorers' stone huts, half fallen and roofed again with branches, a fire that can't be seen from below, the stream, a workbench, a store, a free bed |
-| Who | Rowan, Nye, and nine others without a role yet |
+| Who | Sandro, Nye, and nine others without a role yet |
 | Why the Company never found it | It came by its own road, so it never learned the old foot way |
 
 - **Found early**, the door is barred and nobody answers a knock. Nobody stands outside before this quest. It can't be lockpicked.
@@ -78,12 +78,12 @@ They can be hung in any order, by day or night. Each shows a prompt ("Hang a mar
 | `WorldFact_Mark_Smoke`, `_HalfFelled`, `_Root`, `_Glade`, `_Stream` | `WorldFact` | A mark hung at each place |
 | `WorldFact_LostMan_Found` | `WorldFact` | The player has stood by the lost man's body |
 | `DialogueFact_Nye_LetIn` | `DialogueFact` | Nye opens the door |
-| `DialogueFact_Rowan_Met` | `DialogueFact` | Rowan's first talk |
+| `DialogueFact_Rowan_Met` | `DialogueFact` | Sandro's first talk |
 | `DialogueFact_Rowan_LostMan_Told` | `DialogueFact` | The player told him about the lost man |
 | `DialogueFact_Rowan_Word_Given` | `DialogueFact` | "You have my word." picked: completes the quest |
 | `DialogueFact_SideChosen` | `DialogueFact` | Set with it. Shared with the final choice in the fort |
-| `DialogueFact_Rowan_Strengths_Heard` | `DialogueFact` | Rowan has named what keeps the camp strong: opens stage 4 |
-| `ElapsedFact_Rowan_Word_12h`, `ElapsedFact_Rowan_Word_48h` | `ElapsedFact` | The Company knows; Wat has reached the Halt |
+| `DialogueFact_Rowan_Strengths_Heard` | `DialogueFact` | Sandro has named what keeps the camp strong: opens stage 4 |
+| `ElapsedFact_Rowan_Word_12h`, `ElapsedFact_Rowan_Word_48h` | `ElapsedFact` | The Company knows; Walter has reached the Halt |
 | `DialogueFact_TentMate_WordAfter_Heard`, `DialogueFact_Warden_Runaways_Heard`, `DialogueFact_Wat_Halt_Heard` | `DialogueFact` | One-time talks after it |
 | `KilledFact_Rowan`, `KilledFact_Nye` | `KilledFact` | Failure |
 | `QuestFact_ThreeNotches_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
@@ -94,9 +94,9 @@ They can be hung in any order, by day or night. Each shows a prompt ("Hang a mar
 |---|---|---|
 | `DialogueFact_TentMate_Reveal_Agreed` | `DialogueFact` | The player agreed to help |
 | `HourWindowFact_Night_21_02`, `HourWindowFact_Night_21_06` | `HourWindowFact` | Hobb's evenings; Nye opens the door after dark |
-| `FactionMemberFact_Company` | `FactionMemberFact` | Voss's runner |
-| `DialogueFact_MovingList_Crossed`, `DialogueFact_TentMate_Fort_Jory`, `DialogueFact_Wat_Crutches_Given` | `DialogueFact` | Whether Wat can come |
-| `KilledFact_TentMate`, `KilledFact_CampWorker_Timber7`, `KilledFact_Wat`, `KilledFact_Warden` | `KilledFact` | Failure, Marten dead, Wat dead, Voss dead |
+| `FactionMemberFact_Company` | `FactionMemberFact` | Brossard's runner |
+| `DialogueFact_MovingList_Crossed`, `DialogueFact_TentMate_Fort_Jory`, `DialogueFact_Wat_Crutches_Given` | `DialogueFact` | Whether Walter can come |
+| `KilledFact_TentMate`, `KilledFact_CampWorker_Timber7`, `KilledFact_Wat`, `KilledFact_Warden` | `KilledFact` | Failure, Marten dead, Walter dead, Brossard dead |
 
 ### Item
 
@@ -113,7 +113,7 @@ startPart:
 
 completedParts:
   - fact:  DialogueFact_Rowan_Word_Given
-    entry: "I gave Rowan my word. I'm one of the Free Workers now, and there's no going back to the Company."
+    entry: "I gave Sandro my word. I'm one of the Free Workers now, and there's no going back to the Company."
 
 failedParts:
   - fact:  KilledFact_TentMate
@@ -121,7 +121,7 @@ failedParts:
   - fact:  KilledFact_Nye
     entry: "I killed the man who watched their door. The Free Workers will never take me in."
   - fact:  KilledFact_Rowan
-    entry: "Rowan is dead. The Free Workers will never take me in."
+    entry: "Sandro is dead. The Free Workers will never take me in."
   # the final choice in the fort will fail it too, once that quest exists
 ```
 
@@ -158,7 +158,7 @@ steps:
         entry: "Nye keeps the door. He let me in."
 
   - title: "My word"
-    description: "Talk to Rowan, who leads the Free Workers. If I give him my word, I can never go back to the Company."
+    description: "Talk to Sandro, who leads the Free Workers. If I give him my word, I can never go back to the Company."
     parts:
       - fact:  DialogueFact_Rowan_Word_Given
         entry: ""
@@ -233,10 +233,10 @@ npcs:
         invalidate: [DialogueFact_TentMate_WordAfter_Heard]
         dialogue_topic: WordAfter
         dialogue:
-          - Player: "I gave Rowan my word."
+          - Player: "I gave Sandro my word."
           - NPC: "Then you're one of us. I'm glad, and I'm sorry too, because it only gets harder from here. How is he?"
           - Player: "He's well. He says he's still alive."
-          - NPC: "He was the first one I ever sent out there. I didn't sleep for a week. Voss will hear about you soon, if he hasn't already. His people will stop talking to you, but they won't lock you up. He doesn't think we're worth the trouble."   [sets: DialogueFact_TentMate_WordAfter_Heard]
+          - NPC: "He was the first one I ever sent out there. I didn't sleep for a week. Brossard will hear about you soon, if he hasn't already. His people will stop talking to you, but they won't lock you up. He doesn't think we're worth the trouble."   [sets: DialogueFact_TentMate_WordAfter_Heard]
 
   - npc: Carpenter (Marten)
     exists: partly (his sheet is created by `PairOfCrutches`; add: he's a Free Worker, and nothing before this quest may show it)
@@ -280,7 +280,7 @@ npcs:
         dialogue_topic: LetIn
         dialogue:
           - Player: "Hobb sent me. The marks are up."
-          - NPC: "All of them? Then you've done more for us tonight than I have all year. I'm Nye. Go in, it's open. Rowan's by the fire, and he'll want to talk to you."   [sets: DialogueFact_Nye_LetIn; the door opens and stays open]
+          - NPC: "All of them? Then you've done more for us tonight than I have all year. I'm Nye. Go in, it's open. Sandro's by the fire, and he'll want to talk to you."   [sets: DialogueFact_Nye_LetIn; the door opens and stays open]
 
   - npc: Rowan
     exists: false
@@ -292,7 +292,7 @@ npcs:
         invalidate: [DialogueFact_Rowan_Met]
         dialogue_topic: Meet
         dialogue:
-          - Player: "Are you Rowan?"
+          - Player: "Are you Sandro?"
           - NPC: "I am. You'll have the hut next to Hobb's. It was mine, before I came out here. He showed me my bed, told me where to eat, and a year later he told me how to get away."
           - NPC: "There are eleven of us. We hunt, we mend the tools and blades that Hobb gets out to us, and nobody tells us when to get up. Come and sit down."   [sets: DialogueFact_Rowan_Met]
           → HUB
@@ -314,19 +314,19 @@ npcs:
           - Player: "What do you want from me?"                 → WORD
           - Player: "I should go."                              → END
           # F: NPC: "We call it the Halt. The first explorers slept here, when the only way over the mountains was on foot. Then the Company cut its road, and everybody forgot the old way. The Company never knew it, so it's never looked here."
-          # G: NPC: "It knows we exist. Voss knows that some men get away and don't die. He thinks we're a few starving runaways, so he doesn't waste guards on us, and he doesn't talk about us either. I'd like him to go on thinking that."
+          # G: NPC: "It knows we exist. Brossard knows that some men get away and don't die. He thinks we're a few starving runaways, so he doesn't waste guards on us, and he doesn't talk about us either. I'd like him to go on thinking that."
           # H: NPC: "No. But there's a whole camp of men in there who hate it as much as we do. They won't fight while the guards have steel, food and walls. Somebody has to take those away first, from inside. We can't walk in there. You can."
           # I: NPC: "Grey hair, and a scarf round his neck? That's Simon. We waited for him three nights at the door. Thank you for telling me. We'll go and bury him tomorrow."   [sets: DialogueFact_Rowan_LostMan_Told]
 
       # WORD
           - NPC: "Your word that you're one of us. It means you don't walk away when it gets hard, and that you never sell us, whatever they offer you."
-          - NPC (choice prompt): "Think before you answer, because you can't take it back. Voss will hear of it, and the Company will never have you again. You can still walk into the camp, but his people won't deal with you. Will you stand with us?"
+          - NPC (choice prompt): "Think before you answer, because you can't take it back. Brossard will hear of it, and the Company will never have you again. You can still walk into the camp, but his people won't deal with you. Will you stand with us?"
           - Player: "You have my word."                                    → J  [Join Rebels as Free Worker; sets: DialogueFact_Rowan_Word_Given, DialogueFact_SideChosen]   [gate: not a Company member]
-          - Player: "You have my word. I'm done with Voss."                → J  [Leave Company, Join Rebels as Free Worker; same facts]                                         [gate: FactionMemberFact_Company]
-          - Player: "I'm Voss's runner. I'm more use to you there."        → K  [gate: FactionMemberFact_Company]
+          - Player: "You have my word. I'm done with Brossard."                → J  [Leave Company, Join Rebels as Free Worker; same facts]                                         [gate: FactionMemberFact_Company]
+          - Player: "I'm Brossard's runner. I'm more use to you there."        → K  [gate: FactionMemberFact_Company]
           - Player: "I need more time."                                    → L
           # J: NPC: "Then you're one of us. Welcome. There's a bed for you here, and a place by the fire, whenever you need them. And tell Hobb his old neighbour is still alive. He worries."
-          # K: NPC: "You are, for now. Go back, keep your eyes open, and tell Hobb what you hear. But one day you'll have to pick a side, and I'd rather you did it before Voss makes you."
+          # K: NPC: "You are, for now. Go back, keep your eyes open, and tell Hobb what you hear. But one day you'll have to pick a side, and I'd rather you did it before Brossard makes you."
           # L: NPC: "Take it. I'd worry more about a man who said yes without thinking. You know where our door is now, so please be careful who you talk to."
 
       - asset: Mem_Rowan_Strengths              # opens stage 4
@@ -338,7 +338,7 @@ npcs:
           - NPC: "With what keeps the camp strong. The guards' weapons are in the armoury, in the garrison. Their food is in the tithe barn. Their alarm bell hangs in the garrison's gate tower. Every one of those we take away means fewer of us die."
           - NPC: "The fort is harder. The guards up there are better than the others, and they answer to a mage. I don't know how to beat him yet. Start with the camp, and talk to Hobb. He knows every corner of it."   [sets: DialogueFact_Rowan_Strengths_Heard]
 
-  - npc: Warden (Voss)
+  - npc: Warden (Brossard)
     exists: true
     folder: Assets/_Game/Data/NPCs/Warden/
 
@@ -366,7 +366,7 @@ npcs:
         invalidate: [DialogueFact_Wat_Halt_Heard]
         dialogue_topic: Halt
         dialogue:
-          - Player: "Wat! You got here."
+          - Player: "Walter! You got here."
           - NPC: "It took me all night. I went from one mark to the next, and I sat down at every one of them. Hobb told me you hung them. I'd never have dared without that. Nobody here asks me what I can carry."   [sets: DialogueFact_Wat_Halt_Heard]
 ```
 
@@ -392,15 +392,15 @@ rewards:
 
 | | |
 |---|---|
-| **At once** | The player is a Free Worker. A runner stops being one. Voss's offer to join is gone for good |
+| **At once** | The player is a Free Worker. A runner stops being one. Brossard's offer to join is gone for good |
 | **12 hours later** | The Company shuns the player: its people refuse to talk or trade, and its restricted areas stop being open to him. The lines they already have fit: "I've orders not to deal with you, so don't ask." |
-| **What it isn't** | Nobody attacks him, nobody locks him up, and nobody explains. Voss doesn't think the Free Workers are a threat. The player still walks about the camp, or stage 4 couldn't be played |
-| **48 hours later** | Wat is at the Halt, if the player crossed his name out and gave him his crutches |
+| **What it isn't** | Nobody attacks him, nobody locks him up, and nobody explains. Brossard doesn't think the Free Workers are a threat. The player still walks about the camp, or stage 4 couldn't be played |
+| **48 hours later** | Walter is at the Halt, if the player crossed his name out and gave him his crutches |
 | **Unchanged** | Workers, the gang, the pit, and the player's hut. Workers don't know about it |
 
 - **Shunning already exists** in the game (it follows a murder). Here it comes from the relation between the two factions: *the Company shuns
   members of the Free Workers*, turned on by `ElapsedFact_Rowan_Word_12h`. It can't be paid off with a fine.
-- **Company quests still open** when the player gives his word can't be handed in any more. Hobb and Rowan both say it before he answers.
+- **Company quests still open** when the player gives his word can't be handed in any more. Hobb and Sandro both say it before he answers.
 - **The Company's relation "exclusive"** is turned on by `DialogueFact_SideChosen`: it refuses any later join.
 
 ## Walkthrough
@@ -409,42 +409,42 @@ rewards:
 2. Marten, at the timber yard by day → five marks → step 1 done.
 3. Wood road, up to the smoke, fir path, glade, piles of stones, stream → five marks → step 2 done, 100 XP. About 390 m from the wood gate to the glade, then about 95 m of stone piles and 100 m up the stream to the door.
 4. After nine, Nye → the door opens → step 3 done.
-5. Rowan → questions → "What do you want from me?" → the cost → the word → completed.
+5. Sandro → questions → "What do you want from me?" → the cost → the word → completed.
 6. "Where do we start?" → stage 4 opens.
-7. Hobb, the next evening. Voss, if the player goes to him.
+7. Hobb, the next evening. Brossard, if the player goes to him.
 
 Checked for dead ends:
 
 - **The player finds the door before the quest:** barred, no answer. Nothing is given away.
 - **He goes there by day, or with marks missing:** Nye says what to do. If both are true, he gives the daytime line first.
-- **He won't give his word:** the quest stays open at its last step, as long as he likes. Voss knows nothing.
+- **He won't give his word:** the quest stays open at its last step, as long as he likes. Brossard knows nothing.
 - **Marten is dead:** Hobb gives the marks, before or after the quest starts.
-- **The player is Voss's runner:** he can visit the Halt, and go back to work for Voss.
+- **The player is Brossard's runner:** he can visit the Halt, and go back to work for Brossard.
 - **Company quests are still running:** see above. They stay in the log; to check whether the shunned rules should fail them.
-- **Voss is dead:** the shunning comes all the same. His talk isn't offered.
-- **Wat left on the list, dead, or without his crutches:** he doesn't come. If Jory was the man on the list, Wat was already dead.
-- **`TheSweepings` still running when Wat leaves:** Jory takes the sack, as when Wat is taken to the fort.
-- **Hobb, Nye or Rowan dies before the word:** the quest fails and the path is closed.
+- **Brossard is dead:** the shunning comes all the same. His talk isn't offered.
+- **Walter left on the list, dead, or without his crutches:** he doesn't come. If Pascal was the man on the list, Walter was already dead.
+- **`TheSweepings` still running when Walter leaves:** Pascal takes the sack, as when Walter is taken to the fort.
+- **Hobb, Nye or Sandro dies before the word:** the quest fails and the path is closed.
 
 ## Prerequisites and checks before building
 
-- **`ShutTheDoor`** and what it needs. `Faction_Rebels` gets Rowan as its authority, and the two relations above in `FactionCatalog`.
+- **`ShutTheDoor`** and what it needs. `Faction_Rebels` gets Sandro as its authority, and the two relations above in `FactionCatalog`.
 - **The Halt** stands as massing (stream, plateau, cleft, door, huts, fire, thirteen beds, lookout), checked: hidden from below and from the vista points. Still missing: its people, the door's fact,
   the marks, the lookout's find.
 - **The piles of stones** from the glade to the stream, and the two wolves near the fir path (existing wolf prefab). The firs have no creature today.
 - **A spot to press that takes an item and sets a fact** (new, small): one per mark, showing the mark once hung.
-- **An object shown by a fact** (new, already needed by earlier quests of the path): Nye outside his door, Wat at the Halt.
+- **An object shown by a fact** (new, already needed by earlier quests of the path): Nye outside his door, Walter at the Halt.
 - **The door** opens with `FactRemovedObject` on `DialogueFact_Nye_LetIn`, like the quarry's blocker.
 - **"All five marks hung" as one fact**, for Nye's line about missing marks: the counting fact that the favours already need.
-- **Wat** hidden in the Corner by `ElapsedFact_Rowan_Word_48h` and shown at the Halt, both only if `DialogueFact_MovingList_Crossed` and `DialogueFact_Wat_Crutches_Given` are true and
+- **Walter** hidden in the Corner by `ElapsedFact_Rowan_Word_48h` and shown at the Halt, both only if `DialogueFact_MovingList_Crossed` and `DialogueFact_Wat_Crutches_Given` are true and
   `DialogueFact_TentMate_Fort_Jory` and `KilledFact_Wat` are not. His talks in the Corner close at the same time.
-- **Voss's topic** is marked story-critical, or shunning hides it.
-- **To check:** which men serve the Company without being its fighters (Osgar, Pell, the store, the doctor), since shunning also closes the store and the doctor to the player.
-- **Voices:** Hobb's and Voss's lines play as subtitles until recorded (asks first: it costs credits). Rowan and Nye need a voice and a head.
+- **Brossard's topic** is marked story-critical, or shunning hides it.
+- **To check:** which men serve the Company without being its fighters (Basile, Tellier, the store, the doctor), since shunning also closes the store and the doctor to the player.
+- **Voices:** Hobb's and Brossard's lines play as subtitles until recorded (asks first: it costs credits). Sandro and Nye need a voice and a head.
 
 ## Open points
 
 - **The Halt's final look** (`/world:build-site`), before or after the quest.
 - **How hard the Company's reaction is.** Proposed: it only turns its back on the player. Harder versions would be a search at the gates or guards who throw him out, but stage 4 needs him inside the camp.
 - **A Free Worker's outfit** as a reward, like the runner's armour.
-- **What Voss does with his suspicion** ("one day I'll have his name") belongs to the design of what the Company knows.
+- **What Brossard does with his suspicion** ("one day I'll have his name") belongs to the design of what the Company knows.

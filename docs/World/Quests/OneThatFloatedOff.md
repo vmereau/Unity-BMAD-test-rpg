@@ -6,20 +6,20 @@
 > Design with `/quests:design`, build with `/quests:implement OneThatFloatedOff`, check with `/quests:audit OneThatFloatedOff`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
 
-Colm, the porter of the quay, dropped a crate of beer in the river. It floated off and got stuck near the far bank. He has to pay
+Jordi, the porter of the quay, dropped a crate of beer in the river. It floated off and got stuck near the far bank. He has to pay
 for it if it's lost, and he can't swim. The player swims out for it, then gives it back or keeps the beer and says it's gone.
 
 ## Story beats
 
-1. **Colm** asks for help on the quay, or in the tavern in the evening.
+1. **Jordi** asks for help on the quay, or in the tavern in the evening.
 2. **The river.** The crate is caught on the rocks by the far bank, downstream of the pier. The player swims out and takes it.
    At night, the hunter's fire shows in the trees on that side.
 3. **What becomes of the beer:**
 
 | Ending | What happens | Reward | Counts as a favour |
 |---|---|---|---|
-| Given back | Colm is relieved, and gives the player his own beer | 50 XP and 1 beer | Yes |
-| Kept | The player says it's lost. Colm believes it, and thanks them for trying | 50 XP and 6 beers | No |
+| Given back | Jordi is relieved, and gives the player his own beer | 50 XP and 1 beer | Yes |
+| Kept | The player says it's lost. Jordi believes it, and thanks them for trying | 50 XP and 6 beers | No |
 
 ---
 
@@ -29,8 +29,8 @@ for it if it's lost, and he can't swim. The player swims out for it, then gives 
 |---|---|
 | `questId` | `OneThatFloatedOff` |
 | `title` | The One That Floated Off |
-| `giver` | Colm |
-| `description` | Colm dropped a crate of beer off the quay, and the river took it. It's stuck near the far bank, where he can see it and can't reach it. He's worked on the water for two years and never learned to swim. If it's lost, he pays for it. |
+| `giver` | Jordi |
+| `description` | Jordi dropped a crate of beer off the quay, and the river took it. It's stuck near the far bank, where he can see it and can't reach it. He's worked on the water for two years and never learned to swim. If it's lost, he pays for it. |
 
 ---
 
@@ -41,7 +41,7 @@ for it if it's lost, and he can't swim. The player swims out for it, then gives 
 | Asset name | Type | Key / trigger |
 |---|---|---|
 | `DialogueFact_Colm_Crate_Accepted` | `DialogueFact` | "I'll swim out for it." or "I've already got it." picked: starts the quest |
-| `DialogueFact_Colm_Crate_Returned` | `DialogueFact` | Colm has his crate back. **The favour's credit** |
+| `DialogueFact_Colm_Crate_Returned` | `DialogueFact` | Jordi has his crate back. **The favour's credit** |
 | `DialogueFact_Colm_Crate_Kept` | `DialogueFact` | "It's gone. The river took it." picked: the player keeps the beer |
 | `DialogueFact_Colm_Crate_Settled` | `DialogueFact` | Set with either of them (`extraFacts`) |
 | `HasItemFact_BeerCrate` | `HasItemFact` | The player carries the crate, or once `DialogueFact_Colm_Crate_Settled` is true |
@@ -52,7 +52,7 @@ for it if it's lost, and he can't swim. The player swims out for it, then gives 
 
 | Asset name | Type | Use |
 |---|---|---|
-| `KilledFact_CampWorker_Dock1` | `KilledFact` | Colm dead |
+| `KilledFact_CampWorker_Dock1` | `KilledFact` | Jordi dead |
 
 ---
 
@@ -61,17 +61,17 @@ for it if it's lost, and he can't swim. The player swims out for it, then gives 
 ```
 startPart:
   fact:  DialogueFact_Colm_Crate_Accepted
-  entry: "Colm dropped a crate of beer in the river. He can't swim, and he'll pay for it if it's lost. I said I'd get it."
+  entry: "Jordi dropped a crate of beer in the river. He can't swim, and he'll pay for it if it's lost. I said I'd get it."
 
 completedParts:
   - fact:  DialogueFact_Colm_Crate_Returned
-    entry: "Colm has his crate back. He gave me his own beer for it."
+    entry: "Jordi has his crate back. He gave me his own beer for it."
   - fact:  DialogueFact_Colm_Crate_Kept
-    entry: "I told Colm the river took his crate. He'll be paying for it until spring. I have six beers."
+    entry: "I told Jordi the river took his crate. He'll be paying for it until spring. I have six beers."
 
 failedParts:
   - fact:  KilledFact_CampWorker_Dock1
-    entry: "Colm is dead. Nobody is waiting for that crate any more."
+    entry: "Jordi is dead. Nobody is waiting for that crate any more."
 ```
 
 ---
@@ -81,12 +81,12 @@ failedParts:
 ```
 steps:
   - title: "The crate"
-    description: "Swim out to Colm's crate. It's stuck on the rocks near the far bank, downstream of the pier."
+    description: "Swim out to Jordi's crate. It's stuck on the rocks near the far bank, downstream of the pier."
     parts:
       - fact:  HasItemFact_BeerCrate
         entry: "I got the crate off the rocks. Six bottles, and none of them broken."
   - title: "Back to the quay"
-    description: "Bring the crate back to Colm. He works on the quay by day, and drinks in the tavern in the evening."
+    description: "Bring the crate back to Jordi. He works on the quay by day, and drinks in the tavern in the evening."
     parts:
       - fact:  DialogueFact_Colm_Crate_Settled
         entry: ""
@@ -103,7 +103,7 @@ read_by:
   - Hobb's talk opener (below)
 ```
 
-**The beer has a use:** `SnoringGuard` (tempting the guard out) and `ManagersBottle` (Osgar) both take one. So keeping the crate is
+**The beer has a use:** `SnoringGuard` (tempting the guard out) and `ManagersBottle` (Basile) both take one. So keeping the crate is
 a real temptation, and the kind ending's single beer is worth having too.
 
 ---
@@ -173,7 +173,7 @@ npcs:
       condition: DialogueFact_Colm_Crate_Returned
       played:    WorldFact_Hobb_CrateThanks_Played
       topic:     Start_TentMate_CrateThanks
-        - NPC: "Colm told me you swam across the river for his crate. He'd have been paying for it until spring. Thank you for doing that."
+        - NPC: "Jordi told me you swam across the river for his crate. He'd have been paying for it until spring. Thank you for doing that."
 ```
 
 ---
@@ -196,14 +196,14 @@ Two `PlayerRewardSO` of type Dialogue: `DialogueFact_Colm_Crate_Returned` gives 
 
 1. The quay → "You look worried." → "I'll swim out for it." → quest starts.
 2. Swim to the crate, take it from the water → step 1 done.
-3. Colm → "Here it is." → completed, one beer, and Hobb's line opens the next talk with him. Or "It's gone." → six beers, no credit.
+3. Jordi → "Here it is." → completed, one beer, and Hobb's line opens the next talk with him. Or "It's gone." → six beers, no credit.
 
 Checked for dead ends:
 
 - The crate is in the water from the start of the game. A player who finds it first gets "I've already got it."
 - It's a quest item (`isQuestItem`): it can't be sold, dropped, opened or put in a chest. The beer only comes out at the end.
 - The "About your crate." topic only shows with the crate in hand, so the player can't lie without having gone.
-- Colm can be found all day: 05:00 to 19:00 between the fishery and the quay, 19:00 to 22:00 in the tavern. The quay and the pier are
+- Jordi can be found all day: 05:00 to 19:00 between the fishery and the quay, 19:00 to 22:00 in the tavern. The quay and the pier are
   restricted from 21:00 to 06:00.
 
 ## Prerequisites
@@ -213,7 +213,7 @@ Checked for dead ends:
   reached by swimming only a short way, with a low bank nearby to get out. Add rocks if there are none.
 - **Taking it while swimming:** the interaction code doesn't forbid it, but nothing has been picked up from the water yet. Test it first.
 - **The crate rocks gently** on the water: a small loop on the model only. It doesn't drift.
-- **Colm:** a folder and a sheet in place of the nameless worker's. Scene instance, head, voice and routine kept.
+- **Jordi:** a folder and a sheet in place of the nameless worker's. Scene instance, head, voice and routine kept.
 - **Voice:** all new lines play as subtitles until recorded.
 
 ---
@@ -222,6 +222,6 @@ Checked for dead ends:
 
 - [x] `Data/Quests/OneThatFloatedOff/Quest_OneThatFloatedOff`, facts in `Data/Facts/`, rewards `PlayerReward_OneThatFloatedOff_Returned / _Kept`
 - [x] `Item_BeerCrate` (script-built model in `Art/Environment/Camp/models/quest props/`, its icon is a render of it) and its pickup on the rocks by the far bank, moved by `WaterBob`
-- [x] Colm (npc-033, folder `Colm`, the former `CampWorker_Dock1`): `Crate`, `CrateReturn`, `CrateAfter`, `CrateAfterKept`, gate `Mem_Colm_GateHasCrate`; Hobb's talk opener `CrateThanks`
-- [x] Played: the offer, the swim, both endings. Not played: "I've already got it.", the failure (Colm dead)
+- [x] Jordi (npc-033, folder `Colm`, the former `CampWorker_Dock1`): `Crate`, `CrateReturn`, `CrateAfter`, `CrateAfterKept`, gate `Mem_Colm_GateHasCrate`; Hobb's talk opener `CrateThanks`
+- [x] Played: the offer, the swim, both endings. Not played: "I've already got it.", the failure (Jordi dead)
 - [ ] Lines recorded

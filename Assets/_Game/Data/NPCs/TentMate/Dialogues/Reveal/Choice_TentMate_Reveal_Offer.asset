@@ -36,7 +36,7 @@ MonoBehaviour:
       faction: {fileID: 11400000, guid: 519729475708d99438f080794bb13f66, type: 2}
       rankId: 
       standing: 1
-  - text: I work for Voss.
+  - text: I work for Brossard.
     requiredMemory: {fileID: 11400000, guid: 9d973e490cc1a584398cc2c8d1fa822c, type: 2}
     nextNode: {fileID: 11400000, guid: eddb6ad37bab79b42a07b3f54d4f8e04, type: 2}
     closesDialogue: 0
@@ -49,7 +49,7 @@ MonoBehaviour:
     hideWhenMissing: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: I work for Brann.
+  - text: I work for Rocco.
     requiredMemory: {fileID: 11400000, guid: 74f21af893761834a8eca9e2fe85665e, type: 2}
     nextNode: {fileID: 11400000, guid: 7de966e54665400489946f00c301d548, type: 2}
     closesDialogue: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Reveal_Offer2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You don't have to swear anything tonight. You can still be useful here in the camp, even inside the Company. If Voss will have you, work your way up, and help us from there.
+  text: You don't have to swear anything tonight. You can still be useful here in the camp, even inside the Company. If Brossard will have you, work your way up, and help us from there.
   nextNode: {fileID: 11400000, guid: d0398cdc3e26ca04a9f2d8d4938effb3, type: 2}
   _voiced: 1
   _delivery: 0

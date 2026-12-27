@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_WatReport_Faced
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You stood up to Harl, and you gave Wat back every coin. Most men here look at the ground when Harl goes by, and I'm one of them. Be careful now, he won't forget it. And thank you.
+  text: You stood up to Zoller, and you gave Walter back every coin. Most men here look at the ground when Zoller goes by, and I'm one of them. Be careful now, he won't forget it. And thank you.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

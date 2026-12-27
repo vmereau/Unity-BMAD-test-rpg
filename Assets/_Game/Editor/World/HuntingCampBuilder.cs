@@ -150,7 +150,7 @@ namespace Game.Editor.World
         }
 
         /// <summary>
-        /// Corvin Ash's day: snares at dawn, his place by the fire while there's light, a log in the evening, the first bed at night. Written
+        /// Esteban Ibarra's day: snares at dawn, his place by the fire while there's light, a log in the evening, the first bed at night. Written
         /// once, while his routine is still the one block he stood through; his two men are the camp cast's (<see cref="CampCast"/>).
         /// </summary>
         private static void LeadHunterDay(Transform holder, List<string> warnings)

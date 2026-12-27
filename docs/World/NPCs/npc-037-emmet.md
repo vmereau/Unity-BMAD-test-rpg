@@ -1,8 +1,8 @@
-# NPC 037 — Emmet
+# NPC 037 — Remi
 
 > id: npc-037
 > type: npc
-> name: Emmet
+> name: Remi
 > status: implemented
 > location: area-001 — timber yard
 > faction: none
@@ -46,8 +46,8 @@ The reason for the favour, and an early warning about the fort.
 
 | NPC | Relationship |
 |-----|-------------|
-| Piers | His partner at the saw |
-| Lambert Sayle | Won't go to him: he is afraid of the list |
+| Sylvain | His partner at the saw |
+| Lambert Sorel | Won't go to him: he is afraid of the list |
 
 ---
 
@@ -55,7 +55,7 @@ The reason for the favour, and an early warning about the fort.
 
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
-| Hand | Piers told the player about it | Two broken fingers, and why he hides them |
+| Hand | Sylvain told the player about it | Two broken fingers, and why he hides them |
 | SawAfter | after | How the hand is, by ending |
 
 ---

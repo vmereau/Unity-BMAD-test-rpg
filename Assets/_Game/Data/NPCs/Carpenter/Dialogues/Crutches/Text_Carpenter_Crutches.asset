@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Carpenter_Crutches
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Crutches. They're for Wat, a quarryman. His back gave out, so they moved him to the Wretches' Corner. He's been crawling to the water barrel since.
+  text: Crutches. They're for Walter, a quarryman. His back gave out, so they moved him to the Wretches' Corner. He's been crawling to the water barrel since.
   nextNode: {fileID: 11400000, guid: 745d8c305feecc542ad77162a58ffd96, type: 2}
   _voiced: 0
   _delivery: 0

@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Cassius
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Cassius — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Cesare — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Cassius |
-| **Nickname / Known As** | Cassius; "the champion" at the pit |
+| **Name** | Cesare |
+| **Nickname / Known As** | Cesare; "the champion" at the pit |
 | **Profession** | The pit's champion, the Kingpin's man (spec-arena-fights, last rung) |
 | **Faction / Affiliation** | The gang (`Faction_Gang`), close to the Kingpin |
 | **Location** | StartingTown: by the gang house by day, by the pit 19–23, a night spot by the gang's quarters (no bed) |
@@ -41,18 +41,18 @@
 | **Taboo Topics** | The Kingpin's business; any fight he nearly lost |
 
 **Sample line:**
-> Another labourer who thinks he can fight. Pay Silas, and I'll make it quick.
+> Another labourer who thinks he can fight. Pay Florian, and I'll make it quick.
 
 ---
 
 ## Background
 
-Cassius came up through the gang by winning every fight the Kingpin put him in. He is the pit's champion, the man every
+Cesare came up through the gang by winning every fight the Kingpin put him in. He is the pit's champion, the man every
 other fighter is measured against, and he wants the whole camp to know it. He is meant to be disliked (`fighters.md`).
 
 ## Dialogue Writing Rules (NPC-specific)
 
-- Arrogant and contemptuous, never afraid. Insults the player, never Silas or the Kingpin.
+- Arrogant and contemptuous, never afraid. Insults the player, never Florian or the Kingpin.
 - Only men live in the camp: no wife, daughter or mother there.
 
 ---
@@ -65,4 +65,4 @@ other fighter is measured against, and he wants the whole camp to know it. He is
 | Arena | Last rung: `Data/Arena/ArenaFight_Cassius`, quest `ArenaCassius`; his death ends the chain (spec-arena-fights-6-full-ladder) |
 | Champion | `Dialogues/Champion/` (`Mem_Cassius_Champion`): one-shot line after his loss (sore, still mocking, never afraid), unlocked by `Data/Arena/WorldFact_Arena_Won_Cassius`, gone once heard (`DialogueFact_Cassius_Champion`; spec-arena-fights-8-champion-lines, user 2026-12-19) |
 | Head | `HeadAppearance_CassiusTalking`, his own (sharp cheekbones, black crop, thin jawline beard, amber eyes; portraits in `Tools/Blender/configs/heads/refs/`); skin Olive |
-| Voice | Pool voice `Voice_Male2_Sawyer`, temporary (Ebb uses it too) |
+| Voice | Pool voice `Voice_Male2_Sawyer`, temporary (Nando uses it too) |

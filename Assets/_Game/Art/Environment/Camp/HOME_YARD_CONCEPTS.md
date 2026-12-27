@@ -8,7 +8,7 @@
 The home yard is the ring of board huts round one fire in `TentCamp/PlayersZone`, around (5.5, 39), where the player
 and Hobb live (`STARTING_TOWN.md` → Home yard art pass). Two passes gave it its huts, tarps and the player's and
 Hobb's interiors. Every other hut is still empty. Four workers of the yard have no home: Pim's and Gerrit's pallets
-stand in the open in Wretches' Corner, Tam stands at the fire day and night, and Bren stands at the Wretches' fire
+stand in the open in Wretches' Corner, Fabien stands at the fire day and night, and Stefan stands at the Wretches' fire
 all night. The yard's props (repair trunk, card game, chopping block, firewood) were dropped wherever there was room,
 two of them in the escort's lane corridor. This pack fixes the look of the four new homes and of the rearranged yard
 before the build: seven captures with temporary massing shapes, one image-to-image prompt per capture, and the facts
@@ -22,17 +22,17 @@ the build must keep.
   whatever boards the Company let go. Every hut is built at the poorest quality in the camp (the warehouse is the best).
   What people use every day ended up against the hut walls and under the eaves, never in the walkway. The trodden
   mud between the doors gets boards where it stays wet.
-- **The hearth.** The tripod fire with a kettle, the plank bench to the north and Tam's log seat to the east.
+- **The hearth.** The tripod fire with a kettle, the plank bench to the north and Fabien's log seat to the east.
   The escort passes on both sides of it, so nothing stands south of it.
-- **Tam's hut** (`worker-hut-03`, door facing the fire). A long-time labourer, beaten more than once, who keeps the
+- **Fabien's hut** (`worker-hut-03`, door facing the fire). A long-time labourer, beaten more than once, who keeps the
   fire. A pallet bed, a crate table with a candle and a bowl, two sacks, rags drying on a peg rail, a walking stick
   by the bed. Poor and tidy.
 - **Pim's and Gerrit's hut** (`worker-hut`, the east hut with full eaves). Two field-gang hands who share: old Gerrit
   and young Pim. Two pallet beds along the side walls, one crate table between their heads under the rear opening,
   Gerrit's threshing flail hung on his wall, Pim's sack hung on a peg above his bed, their box by the door, and Pim's
   hoe leaning outside by the doorway.
-- **Bren's hut** (`worker-hut-02 (5)`, door facing the Wretches' Corner fire). A quarryman who tells stories at that
-  fire. A pallet bed with a second blanket rolled at its foot, kept for Odo, who vanished; a rough stone block he
+- **Stefan's hut** (`worker-hut-02 (5)`, door facing the Wretches' Corner fire). A quarryman who tells stories at that
+  fire. A pallet bed with a second blanket rolled at its foot, kept for Luc, who vanished; a rough stone block he
   shapes in the evenings, with a chisel on it; a tally stick on the wall (what he owes the Company); two sacks.
 - **The wood corner** (east pocket). A stack of split firewood and a chopping block on a patch of chips.
 - **The work corner.** The repair trunk against the front wall of Pim's and Gerrit's hut, beside the doorway, and a
@@ -86,9 +86,9 @@ flags. Every smooth single-coloured shape is a temporary massing placeholder, by
 | Pale yellow cylinders | The tall one is a water barrel, the low wide one on the bench a wash basin, the small one a bucket |
 | Off-white flattened balls | Full sacks (in Y5 one hangs on the wall from a peg) |
 | Flat pale straw-yellow slabs | Loose straw on the hut floors; outside, wood chips round the chopping block |
-| Thin pale grey-beige slabs on a wall | Rags hung to dry (Tam's hut) |
-| Grey box | A rough block of quarry stone being shaped (Bren's hut) |
-| Dull green-grey roll | A rolled wool blanket (Bren's hut) |
+| Thin pale grey-beige slabs on a wall | Rags hung to dry (Fabien's hut) |
+| Grey box | A rough block of quarry stone being shaped (Stefan's hut) |
+| Dull green-grey roll | A rolled wool blanket (Stefan's hut) |
 | Small yellow box | A tallow candle (on the crate tables); the lantern on its post |
 | Black ball | An iron kettle hanging from the tripod |
 
@@ -143,9 +143,9 @@ and delete `no fire, no lit lanterns, no lit candles, ` from the last line. View
 View at night from the doors at the north end of the yard, looking south across it. In the foreground, loose boards on the mud. In the middle, the tripod fire burning low with the kettle over it and the plank bench in front. Beyond it on the left, the stack of firewood and the chopping block, and nearer on the left, the sawhorse and the repair trunk in shadow. On the right, the card game in front of the hut fronts: the low crate with three round stools and the lit lantern on its post above them. In the right foreground, the water barrel, the wash basin on its bench and a bucket, dark. At the right, the doorway of the hut with the boards in front of it shows a candle inside. Dark huts and the black line of the palisade behind; pale moonlit hills.
 ```
 
-### Y4 — Tam's hut
+### Y4 — Fabien's hut
 
-Input: `refs/Y4 Tam hut interior ref.png`. Save as `Y4 Tam hut interior.png`.
+Input: `refs/Y4 Tam hut interior ref.png`. Save as `Y4 Fabien hut interior.png`.
 
 Replace the template's **fifth line** with:
 
@@ -169,9 +169,9 @@ Replace the template's **fifth line** with the one of Y4. View paragraph:
 Interior of a small board hut shared by two farm labourers, seen from just inside the doorway. Rough board walls, a dirt floor with trodden straw. Two wooden pallet beds with their blankets stand along the left and the right walls and stay as they are. Between their heads, under the small square opening in the back wall, a small crate used as a table, with a candle stub in a clay dish and a wooden bowl. High on the right wall, a threshing flail hangs from two pegs: a long wooden staff with a short swingle tied to its end by a leather thong. A plank box with a rope handle stands in the lower right corner beside the doorway, and a linen sack lies next to it.
 ```
 
-### Y6 — Bren's hut
+### Y6 — Stefan's hut
 
-Input: `refs/Y6 Bren hut interior ref.png`. Save as `Y6 Bren hut interior.png`.
+Input: `refs/Y6 Bren hut interior ref.png`. Save as `Y6 Stefan hut interior.png`.
 
 Replace the template's **fifth line** with the one of Y4. View paragraph:
 
@@ -197,13 +197,13 @@ coordinates in each hut's own frame: +Z is the doorway, origin at the floor cent
 | What | Value |
 |------|-------|
 | Hearth | Stays at (5.55, 38.95) with its ring, bench (4.95, 40.4) and log seat (7.8, 39.2); a kettle hangs from the tripod |
-| Tam's hut | `worker-hut-03`, Tight_D (doorway mirrored: local x −1.05..0), centre (4.8, 34.7), yaw 354, door (4.1, 36.3) |
+| Fabien's hut | `worker-hut-03`, Tight_D (doorway mirrored: local x −1.05..0), centre (4.8, 34.7), yaw 354, door (4.1, 36.3) |
 | Pim's and Gerrit's hut | `worker-hut`, Home (doorway local x 0..1.05, full eaves), centre (7.68, 46.05), yaw 219, door (6.2, 45.1) |
-| Bren's hut | `worker-hut-02 (5)`, Tight_D (mirrored), centre (−4.7, 33.4), yaw 272, door (−6.4, 32.9), 4 m from the Wretches' fire (−8.5, 36.5) |
-| Beds (hut-local, yaw 90, head to the back) | Tam and Bren (0.89, −0.26); Gerrit (−0.89, −0.26), Pim (0.89, −0.36) |
-| Crate table, candle | Tam and Bren (−0.75, −1.0); Pim and Gerrit (0, −1.0) between the bed heads |
-| Owned box | Tam and Bren (0.75, 1.0); Pim and Gerrit (−0.55, 1.02) |
-| Wall things | Tam: peg rail and rags on the −X wall (y 1.4–1.75); Gerrit: flail on the −X wall (y 1.55); Pim: sack on a peg on the +X wall (y 1.25); Bren: tally stick on the −X wall (y 1.5) |
+| Stefan's hut | `worker-hut-02 (5)`, Tight_D (mirrored), centre (−4.7, 33.4), yaw 272, door (−6.4, 32.9), 4 m from the Wretches' fire (−8.5, 36.5) |
+| Beds (hut-local, yaw 90, head to the back) | Fabien and Stefan (0.89, −0.26); Gerrit (−0.89, −0.26), Pim (0.89, −0.36) |
+| Crate table, candle | Fabien and Stefan (−0.75, −1.0); Pim and Gerrit (0, −1.0) between the bed heads |
+| Owned box | Fabien and Stefan (0.75, 1.0); Pim and Gerrit (−0.55, 1.02) |
+| Wall things | Fabien: peg rail and rags on the −X wall (y 1.4–1.75); Gerrit: flail on the −X wall (y 1.55); Pim: sack on a peg on the +X wall (y 1.25); Stefan: tally stick on the −X wall (y 1.5) |
 | Wood corner | Firewood stack (9.95, 38.8), 0.6 × 1.7 m, 1 m high; chopping block (8.9, 39.95) on chips |
 | Work corner | Repair trunk against `worker-hut`'s front wall, hut-local (−0.65, 1.85); sawhorse hut-local (−0.8, 2.45), parallel to the wall |
 | Evening corner | Card crate (1.7, 37.9); stools (1.0, 37.75), (1.85, 37.2), (2.4, 38.05); lantern post (0.75, 38.55), lantern at 1.5 m |
@@ -214,7 +214,7 @@ Constraints:
 
 - **Lanes.** Nothing solid within 0.7 m of a `HutLanes` segment. Measured on the massing: sawhorse 0.72 m, wash bench
   0.96 m, bucket 0.82 m, repair trunk 1.13 m, card-game stools 1.18 m. The sawhorse had to come 0.4 m in toward the
-  wall to pass. Tam's hut already stands 0.34–0.55 m from the lane (its walls, since the rollout), so props *inside*
+  wall to pass. Fabien's hut already stands 0.34–0.55 m from the lane (its walls, since the rollout), so props *inside*
   it measure 0.33–0.56 m behind the wall: the dresser's lane check must skip props inside a hut room.
 - **The work corner moved.** The plan said "under `worker-hut`'s west eave". That eave faces the tarp bay 0.5 m
   away, so the trunk stands against the hut's south-west front, left of the doorway, instead.
@@ -225,9 +225,9 @@ Constraints:
   and `BarnWorkerBed` move into `worker-hut` (same parent).
 - **Crate tables.** `SM_Crate_01` (about 356k triangles at LOD0) and `SM_Crate_02` (about 292k) are replaced
   everywhere in the dressing by a crate under 3,000 triangles.
-- **Restricted areas.** Each owned shell's `RestrictedArea` switched on with its owner(s): `worker-hut-03` Tam,
-  `worker-hut` Pim and Gerrit (today on with a null owner), `worker-hut-02 (5)` Bren; all day, one warning.
-- Tam is passive (`DetectionRange 0`): as an owner he sees trespass at his witness profile's theft sight range.
+- **Restricted areas.** Each owned shell's `RestrictedArea` switched on with its owner(s): `worker-hut-03` Fabien,
+  `worker-hut` Pim and Gerrit (today on with a null owner), `worker-hut-02 (5)` Stefan; all day, one warning.
+- Fabien is passive (`DetectionRange 0`): as an owner he sees trespass at his witness profile's theft sight range.
 - The shells have no floor: props stand on the terrain (flat within ±0.1 m in all three rooms).
 
 ---
@@ -238,12 +238,12 @@ Constraints:
 
 | View | Date | Kept? | Notes (Carry / Ignore / Differs from) |
 |------|------|-------|---------------------------------------|
-| Y1 home yard day | 2026-11-26 (Meshy) | | **Carry:** the look: weathered grey-brown boards, the firewood stacked in two cross-laid bays on rails under a loose plank lid, a chopping block on a fan of chips, a second low block beside it, the sawhorse of split timber, overcast light on wet mud. **Ignore:** the crates, sacks, barrel and lantern piled against Tam's side wall and the pallet bed laid in the open (invented from the template's list); the lantern post beside the fire; the sawhorse moved to the middle. **Differs:** the work corner was painted as a standing tool rack (a frame with hanging tools) beside the far hut's door |
+| Y1 home yard day | 2026-11-26 (Meshy) | | **Carry:** the look: weathered grey-brown boards, the firewood stacked in two cross-laid bays on rails under a loose plank lid, a chopping block on a fan of chips, a second low block beside it, the sawhorse of split timber, overcast light on wet mud. **Ignore:** the crates, sacks, barrel and lantern piled against Fabien's side wall and the pallet bed laid in the open (invented from the template's list); the lantern post beside the fire; the sawhorse moved to the middle. **Differs:** the work corner was painted as a standing tool rack (a frame with hanging tools) beside the far hut's door |
 | Y2 overview | 2026-11-26 (Meshy) | | **Carry:** only the ring layout and the chopping block with an axe in it on scattered chips. **Ignore:** most placeholders left unpainted (yellow and orange shapes); a barrel, basin and bucket painted among the Wretches' graybox sheds; a second card game (crate, stools, lantern) invented at the flags. Weakest view: not a layout reference |
-| Y3 home yard night | 2026-11-26 (Meshy) | | **Carry:** the night: low fire under the kettle lighting the bench and a few metres of mud, a lantern hung from a bracket on a post, a candle in a doorway, everything else in moonlit blue. The water corner (oak barrel, tub on a plank bench, a bucket), three log stools round a crate, the firewood stack under its plank lid with a chopping block and a log, the sawhorse, the trunk in shadow, loose boards in front of the doors. **Differs:** the lantern and its post stand at Tam's doorway, not over the card game |
-| Y4 Tam hut interior | 2026-11-26 (Meshy) | | **Carry:** two worn rags hung from a peg rail of round pegs, a plank crate table with a candle stub in a clay dish and a wooden bowl, two half-empty patched sacks, trodden straw spread on the dirt. **Ignore:** the walking stick left as a smooth orange pole (model a rough stick) |
+| Y3 home yard night | 2026-11-26 (Meshy) | | **Carry:** the night: low fire under the kettle lighting the bench and a few metres of mud, a lantern hung from a bracket on a post, a candle in a doorway, everything else in moonlit blue. The water corner (oak barrel, tub on a plank bench, a bucket), three log stools round a crate, the firewood stack under its plank lid with a chopping block and a log, the sawhorse, the trunk in shadow, loose boards in front of the doors. **Differs:** the lantern and its post stand at Fabien's doorway, not over the card game |
+| Y4 Fabien hut interior | 2026-11-26 (Meshy) | | **Carry:** two worn rags hung from a peg rail of round pegs, a plank crate table with a candle stub in a clay dish and a wooden bowl, two half-empty patched sacks, trodden straw spread on the dirt. **Ignore:** the walking stick left as a smooth orange pole (model a rough stick) |
 | Y5 Pim and Gerrit hut interior | 2026-11-26 (Meshy) | | **Carry:** the crate table between the bed heads with candle and bowl; the flail: a long pole on two pegs with a short swingle tied by a thong; a tied sack on the box by the door. **Ignore:** the straw placeholders left unpainted (Y4 and Y6 show the straw). **Differs:** the flail's staff runs along the wall as a rail, the swingle hanging from it |
-| Y6 Bren hut interior | 2026-11-26 (Meshy) | | **Carry:** all of it: the second blanket rolled and tied with cord across the bed's foot, a rough grey block with a chisel and a wooden mallet on it and chips on the straw, the crate table with candle and bowl, patched sacks, the rear opening closed by its plank shutter. **Differs:** the tally is a notched board hung from a peg rail, not a stick |
+| Y6 Stefan hut interior | 2026-11-26 (Meshy) | | **Carry:** all of it: the second blanket rolled and tied with cord across the bed's foot, a rough grey block with a chisel and a wooden mallet on it and chips on the straw, the crate table with candle and bowl, patched sacks, the rear opening closed by its plank shutter. **Differs:** the tally is a notched board hung from a peg rail, not a stick |
 | Y7 west pocket | 2026-11-26 (Meshy) | | **Carry:** the card game: a plank crate with cards and a wooden mug, three log stools; the lantern hung from an iron bracket on a rough post; the oak water barrel with a dipper hooked on it, a wash tub on a plank bench; loose boards and straw on the mud. **Ignore:** nothing invented beyond small straw patches |
 
 Generated through Meshy at the user's request with `meshy_image_to_image`, `nano-banana-pro`, 16:9, 9 credits each
@@ -258,9 +258,9 @@ materials paragraph somewhere in the frame, as K1 did for the canteen.
    chopping block on chips (Y1, Y3); the work corner is the trunk and the sawhorse with a plank, **no tool rack**.
 2. **Density**: four corners plus the hearth, none of Y1's extra crates, sacks or barrel.
 3. **Belongings**: as Y4–Y7. Kit where it has them (crate tables, hanging lantern and bracket, kettle, log stools,
-   walking stick, mallet); Blender pieces for the flail, Bren's tally (a **notched board** on a peg, as Y6), the rolled
+   walking stick, mallet); Blender pieces for the flail, Stefan's tally (a **notched board** on a peg, as Y6), the rolled
    and tied blanket, the stone block with its chisel, and the rags.
-4. **Night**: the fire, **one lantern on a bracket post over the card game** (Y7, not at Tam's door as Y3), a candle
+4. **Night**: the fire, **one lantern on a bracket post over the card game** (Y7, not at Fabien's door as Y3), a candle
    in each owned hut.
 5. **Boards** at the owned doorways only, plus the existing mud boards.
 6. **Card game** in front of the two west huts (Y7).

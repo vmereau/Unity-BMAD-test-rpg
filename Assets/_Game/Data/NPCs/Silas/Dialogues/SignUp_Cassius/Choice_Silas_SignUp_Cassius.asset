@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Silas_SignUp_Cassius
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: 'There''s one name left in the book, friend: Cassius, the Kingpin''s champion. It''s fifty to fight him. Put him on the ground and I''ll pay you a hundred and fifty, and the whole camp will hear of it.'
+  text: 'There''s one name left in the book, friend: Cesare, the Kingpin''s champion. It''s fifty to fight him. Put him on the ground and I''ll pay you a hundred and fifty, and the whole camp will hear of it.'
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

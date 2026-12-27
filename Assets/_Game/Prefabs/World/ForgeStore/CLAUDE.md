@@ -37,15 +37,15 @@ roofs; with the hearth, counter, shelves, desk, both ladders and all seven light
 `PorchBench`, and the empties `EdricStool`, `StoreStool`: goods and three chests stand under `Camp/ForgeStore`
 (`Editor/World/CLAUDE.md` → Interiors). The model is 59,909 triangles (cap 60,000); the two lanterns' kit meshes bring the instance to about 66,000.
 
-- **Rooms.** Workshop (open to the lane and the court), Edric's room behind the hearth wall, shop behind the porch, back
+- **Rooms.** Workshop (open to the lane and the court), Rainer's room behind the hearth wall, shop behind the porch, back
   room, loft. Doorways 2.1 × 1 m or more. The way behind the counter is 1.5 m wide at its north end: narrower, the
   NavMesh was cut and the Storekeeper could reach neither his post nor his bed.
 - **The second way in:** ladder from the passage to the loft, ladder from the loft down into the back room
   (`Scripts/World/Ladders`). It passes neither the counter nor the shop. Both wear the `HutWood` skin; the model's own
   ladder meshes are switched off.
 - **Kept clear:** the wood road, the Timberworks lane, the way past the forge at x −30, the passage.
-- **Lights.** The hearth is a `ClockHearth`: a fire from 6 to 21, while Edric works, banked to dim red embers at night. The
-  passage and porch lanterns and the three candles (Edric's room, back room, shop) are `ClockNightLight`. The candles' values are
+- **Lights.** The hearth is a `ClockHearth`: a fire from 6 to 21, while Rainer works, banked to dim red embers at night. The
+  passage and porch lanterns and the three candles (Rainer's room, back room, shop) are `ClockNightLight`. The candles' values are
   `ForgeStoreBuilder.SmallLights`, the hearth's are in `BuildHearth`; judge them in Play only.
 - Tests: `Tests/EditMode/ForgeStorePrefabTests` check the layout as the script wrote it, not hand-moved pieces.
 
@@ -53,10 +53,10 @@ roofs; with the hearth, counter, shelves, desk, both ladders and all seven light
 
 | Follows | Objects |
 |---------|---------|
-| `AnvilStump` | `Camp/Forge/SmithingStation_Anvil`, Edric (his spawn is his day spot) |
+| `AnvilStump` | `Camp/Forge/SmithingStation_Anvil`, Rainer (his spawn is his day spot) |
 | `Range` | `Camp/Forge/EdricBed`, `Camp/CompanyYard/StorekeeperBed` (+ `Chest`, `Locked Chest`, owned by the Storekeeper), the brass scales, the Storekeeper, both `Spot_*_Night` |
 
-Both men's block starting at 21 becomes Sleep in their own bed. `RestrictedAreas/RA_EdricRoom` (owner Edric),
+Both men's block starting at 21 becomes Sleep in their own bed. `RestrictedAreas/RA_EdricRoom` (owner Rainer),
 `RA_StoreBackRoom` (back room, loft and the opening between them, owner Storekeeper) and `RA_CompanyShop` (21–06) are hand-owned: built only when
 missing (a warning when one no longer stands with the range); `Tools/World/Reset Forge And Store Restricted Areas`
 rebuilds the three and touches nothing else. The place command also removes the old forge's and store
@@ -87,5 +87,5 @@ Own props go under `Camp/Forge` or `Camp/CompanyYard`, never inside `TimberYard`
 - The prefab build keeps hand-moved pieces in the open scene (`FightPitBuilder.HandEdits` / `Restore`).
 - The ox stall is empty (no animals yet).
 - No charcoal litter outside the pieces: the clutter caps are full. The cinders are modelled into the pieces.
-- An open door leaf or a wall hides a trespasser from Edric at his anvil. He notices when he sees.
+- An open door leaf or a wall hides a trespasser from Rainer at his anvil. He notices when he sees.
 - The climb was checked in Play with the player's collider but driven by code, not by key presses.

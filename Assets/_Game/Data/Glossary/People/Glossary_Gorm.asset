@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Glossary_Gorm
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Gorm
+  _displayName: Gregor
   _group: The pit
   _role: quarryman, pit fighter
   _npc: {fileID: 11400000, guid: 10ca9e574b27424479bf2c26b653955f, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
-  _note: A big quarryman who fights in the pit in the evening. Silas says his blows break a man's guard.
+  _note: A big quarryman who fights in the pit in the evening. Florian says his blows break a man's guard.
   _laterNote: I put him down in the pit. He took it quietly, like a man who's used to losing to stone, not to men.
   _laterNoteFact: {fileID: 11400000, guid: b53ff8bf759cc954daa83135a921dc61, type: 2}
   _appearsIn:

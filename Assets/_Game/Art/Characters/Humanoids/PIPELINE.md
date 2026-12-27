@@ -214,4 +214,4 @@ pose captures. `Tools/Blender/verify_company_grunt.cs` includes this setting.
 
 Tripo model fitted like the grunt armor: `Tools/Blender/fit_company_hunter.py` → `models/Company/Hunter clothes/` →
 `Editor/Characters/CompanyHunterClothesBuilder`. It has a tall collar, so `CompanyGruntArmorBuilder` takes a `collarTop`. Poses:
-`Tools/Blender/verify_company_hunter.cs`. Worn by Corvin Ash and his two men; not sold or found anywhere.
+`Tools/Blender/verify_company_hunter.cs`. Worn by Esteban Ibarra and his two men; not sold or found anywhere.

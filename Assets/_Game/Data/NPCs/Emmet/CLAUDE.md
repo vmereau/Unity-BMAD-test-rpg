@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Emmet
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Emmet — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Remi — read it before writing any dialogue, memory or behaviour for this NPC.
 > World sheet: `docs/World/NPCs/npc-037-emmet.md`.
 
 ---
@@ -9,7 +9,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Emmet |
+| **Name** | Remi |
 | **Profession** | Sawyer at the timber yard, bottom of the big saw |
 | **Faction / Affiliation** | None. Not a rebel |
 | **Location** | The shelter log in the timber yard 06–19, until 72 h after the planks are cut (`ElapsedFact_Saw_PlanksCut_72h`), then back at the saw; sleeps in the Warren bank row |

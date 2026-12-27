@@ -4,7 +4,7 @@
 > Status: `implemented`
 > Spec path: `docs/World/Quests/WorkersRation.md`
 > Design with `/quests:design`, build with `/quests:implement WorkersRation`, check with `/quests:audit WorkersRation`.
-> Chain: **WorkersRation** → `WorkersSandwich` → `CooksExperiment` (Tob's cooking tutorial, npc-020).
+> Chain: **WorkersRation** → `WorkersSandwich` → `CooksExperiment` (Tonio's cooking tutorial, npc-020).
 > **Implemented** 2026-11-26 (`/quests:implement`). `quest_report WorkersRation`: no Error / Warning (Info V13 only: "two bowls" in the description is not a step count).
 
 ---
@@ -15,7 +15,7 @@
 |---|---|
 | `questId` | `WorkersRation` |
 | `title` | A Bowl of Soup |
-| `description` | Tob, the kitchen hand at the canteen, gives every worker two bowls of soup a day. He says a dish does you the most good the first time you eat it. Eat the Worker's Soup, then talk to him. |
+| `description` | Tonio, the kitchen hand at the canteen, gives every worker two bowls of soup a day. He says a dish does you the most good the first time you eat it. Eat the Worker's Soup, then talk to him. |
 
 ---
 
@@ -27,16 +27,16 @@
    first-meal bonus (no bonus → never claimed → never true): `Awake`/validator warning when `_meal` has none.
    Quest Explorer: show the meal as the setter (like `RecipeFact`).
 2. ✅ **`Item_WorkersSoup`** **Done** (2026-11-26) — new `PotionItemSO`, kind `Meal`, not an ingredient, heal ~15 over time (`SE_WellFed`),
-   first-meal bonus **+5 Max HP**, not sold by anyone (only Tob's ration), no recipe. Icon + world prefab built by `/items:create`, 6 g / 3 g; heal 15 over 60 min.
+   first-meal bonus **+5 Max HP**, not sold by anyone (only Tonio's ration), no recipe. Icon + world prefab built by `/items:create`, 6 g / 3 g; heal 15 over 60 min.
 3. ✅ **Daily ration give** **Done** (`spec-tob-cooking-prerequisites`). Built as a `DailyRationDialogueNode` topic (text "My daily ration", `item`, `perDay` 2,
    `noneLeftLine`, `notNowLine`): a dialogue topic that gives an item a limited number of times per day:
-   - Tob's topic *"My daily ration (2 left)"* / *"(1 left)"*; the count is in the label.
-   - 2 bowls per day; the count resets **when Tob wakes up at the end of his routine sleep** (not at midnight).
-   - Refused while Tob is awake because the player woke him (line: "Not at this hour."), and while none are left
+   - Tonio's topic *"My daily ration (2 left)"* / *"(1 left)"*; the count is in the label.
+   - 2 bowls per day; the count resets **when Tonio wakes up at the end of his routine sleep** (not at midnight).
+   - Refused while Tonio is awake because the player woke him (line: "Not at this hour."), and while none are left
      ("That's your two for today.").
    - The remaining count is saved.
    - Generic (per NPC, item + count), not soup-specific.
-4. ✅ **Tob placed in StartingTown** **Done** (2026-11-26). `KitchenHand` (NPC_base Variant) by the cookhouse fire, `PersistentID` + `KilledFact_KitchenHand`; routine 05–07 kitchen garden (farm), 07–21 cookhouse fire, 21–05 asleep in `KitchenHandBed` (cookhouse). Wake hour 05:00.
+4. ✅ **Tonio placed in StartingTown** **Done** (2026-11-26). `KitchenHand` (NPC_base Variant) by the cookhouse fire, `PersistentID` + `KilledFact_KitchenHand`; routine 05–07 kitchen garden (farm), 07–21 cookhouse fire, 21–05 asleep in `KitchenHandBed` (cookhouse). Wake hour 05:00.
 
 All four prerequisites are done. Shared with `WorkersSandwich` / `CooksExperiment`
 prerequisites (same spec recommended).
@@ -67,15 +67,15 @@ None.
 ```
 startPart:
   fact:  DialogueFact_KitchenHand_Ration_Offered
-  entry: "Tob at the canteen gives every worker a ration of soup. He wants me to eat my first bowl hot."
+  entry: "Tonio at the canteen gives every worker a ration of soup. He wants me to eat my first bowl hot."
 
 completedParts:
   - fact:  DialogueFact_KitchenHand_Ration_Done
-    entry: "Tob explained it: a dish does me the most good the first time I eat it."
+    entry: "Tonio explained it: a dish does me the most good the first time I eat it."
 
 failedParts:        # the giver's death (validator V24)
   - fact:  KilledFact_KitchenHand
-    entry: "Tob is dead. There's no one left to tell about the soup."
+    entry: "Tonio is dead. There's no one left to tell about the soup."
 ```
 
 ---
@@ -85,7 +85,7 @@ failedParts:        # the giver's death (validator V24)
 ```
 steps:
   - title: "Eat the soup"
-    description: "Ask Tob for my daily ration and eat a bowl of the Worker's Soup."
+    description: "Ask Tonio for my daily ration and eat a bowl of the Worker's Soup."
     parts:
       - fact:  MealEatenFact_WorkersSoup
         entry: "I ate my first bowl of the Worker's Soup."
@@ -107,7 +107,7 @@ read_by:
 
 ```
 npcs:
-  - npc: KitchenHand (Tob)
+  - npc: KitchenHand (Tonio)
     exists: true
     folder: Assets/_Game/Data/NPCs/KitchenHand/
 
@@ -116,7 +116,7 @@ npcs:
         unlock:     []
         invalidate: [DialogueFact_KitchenHand_Ration_Offered]
         dialogue_topic: NewHere            # topic label "New here?"
-        # Tob's first topic. Replaces the greeting-opener pattern: a tutorial giver has no hostile branch
+        # Tonio's first topic. Replaces the greeting-opener pattern: a tutorial giver has no hostile branch
         # that could lock the cooking chain away.
         dialogue:
           - NPC: "New face! You look like you've been eating dust."      [start node, sets: DialogueFact_KitchenHand_Ration_Offered]
@@ -132,7 +132,7 @@ npcs:
           - NPC: "Here. Still hot."                                        [gives Item_WorkersSoup, 1 of 2 today]
           - [END]
           # none left today:   NPC: "That's your two for today. Come back tomorrow."
-          # Tob woken up:      NPC: "Not at this hour. Let me sleep."
+          # Tonio woken up:      NPC: "Not at this hour. Let me sleep."
 
       - asset: Mem_KitchenHand_RationReport
         unlock:     [QuestFact_WorkersRation_Started, QuestFact_WorkersRation_Step0]
@@ -145,7 +145,7 @@ npcs:
           - Player: "Good to know."  → END  [sets: DialogueFact_KitchenHand_Ration_Done]
 ```
 
-Writing rules: no em-dashes, no game terms ("permanent", "Max HP", "bonus"), never mention Aldric's business.
+Writing rules: no em-dashes, no game terms ("permanent", "Max HP", "bonus"), never mention Aldo's business.
 
 ---
 
@@ -169,8 +169,8 @@ The +5 Max HP comes from the soup itself (first-meal bonus), not from the quest.
 
 ## Flow / edge cases
 
-1. Player talks to Tob → *New here?* plays → quest started, ration topic opens.
-2. *My daily ration* → soup in the inventory (2 per Tob-day).
+1. Player talks to Tonio → *New here?* plays → quest started, ration topic opens.
+2. *My daily ration* → soup in the inventory (2 per Tonio-day).
 3. Player eats it → "Permanent bonus: +5 Max HP" toast → `MealEatenFact_WorkersSoup` → step 0 done → *About the soup* opens.
 4. *About the soup* → "Good to know." → quest completed (50 XP) → `WorkersSandwich` offer unlocks.
 
@@ -182,7 +182,7 @@ The +5 Max HP comes from the soup itself (first-meal bonus), not from the quest.
 
 ## Implementation Checklist
 
-- [x] Prerequisites 1–4 done (`spec-tob-cooking-prerequisites`, Tob placed)
+- [x] Prerequisites 1–4 done (`spec-tob-cooking-prerequisites`, Tonio placed)
 - [x] Fact assets created
   - `Assets/_Game/Data/NPCs/KitchenHand/Facts/DialogueFact_KitchenHand_Ration_Offered.asset`
   - `Assets/_Game/Data/NPCs/KitchenHand/Facts/DialogueFact_KitchenHand_Ration_Done.asset`

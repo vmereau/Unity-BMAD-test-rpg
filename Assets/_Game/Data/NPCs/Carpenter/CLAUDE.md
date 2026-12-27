@@ -48,13 +48,13 @@
 
 ## Background
 
-He set the camp's bones until Lambert Sayle came, and still makes the crutches and the coffins. He made Wat's crutches for nothing (`PairOfCrutches`). In `BetterWorkBetterFood` he is one of the three witnesses.
+He set the camp's bones until Lambert Sorel came, and still makes the crutches and the coffins. He made Walter's crutches for nothing (`PairOfCrutches`). In `BetterWorkBetterFood` he is one of the three witnesses.
 
 ---
 
 ## Dialogue Writing Rules (NPC-specific)
 
-- Direct: if the player made Wat pay, he says so to his face
+- Direct: if the player made Walter pay, he says so to his face
 - He is not a rebel
 
 ---
@@ -66,6 +66,6 @@ He set the camp's bones until Lambert Sayle came, and still makes the crutches a
 | Entity | `NPC_CampWorker_Timber7`: he was a nameless worker, so his asset, scene object and KilledFact (`Data/Enemies/StartingTown/Generic/KilledFact_CampWorker_Timber7`) keep that name. Dialogue assets say `Carpenter` |
 | Scene | StartingTown `NPCs/Workers/CampWorker_Timber7` (`CampCast`) |
 | Topics | `Dialogues/Crutches` (the offer), `WhereIsWat`, `CrutchesGiven` / `CrutchesCharged` (his last word, once); unvoiced |
-| Free worker path | `Dialogues/Fort/` (he makes a coffin for every dead man, and never made one for the fort), `CrutchesJory/` ("Jory has the crutches.") |
+| Free worker path | `Dialogues/Fort/` (he makes a coffin for every dead man, and never made one for the fort), `CrutchesJory/` ("Pascal has the crutches.") |
 | Head, voice | `WorkerGTalking`, tone Weathered; `Voice_Male1_Wyatt`, lent (`_voiceIsTemporary`) |
 | Glossary | `Data/Glossary/People/Glossary_Carpenter` |

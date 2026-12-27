@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_MovingList_Wat_Names
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: 'Twenty-three men went up, and six of them were quarry cutters who left on the same day. Nobody is written down as coming back. The last line has no date yet: Wat, quarry. A pen lies next to the book.'
+  text: 'Twenty-three men went up, and six of them were quarry cutters who left on the same day. Nobody is written down as coming back. The last line has no date yet: Walter, quarry. A pen lies next to the book.'
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

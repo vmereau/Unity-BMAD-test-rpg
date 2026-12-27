@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_Silas_SignUp_Gorm
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Next in the book is Gorm, a quarryman. He hits as hard as he works, and he'll go straight through your guard, so don't stand there and block. Twenty in the box, friend. Beat him and I'll pay you fifty.
+  text: Next in the book is Gregor, a quarryman. He hits as hard as he works, and he'll go straight through your guard, so don't stand there and block. Twenty in the box, friend. Beat him and I'll pay you fifty.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_SawThanks
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You worked the big saw all afternoon so Emmet could rest his hand. You kept him out of the Corner. Thank you for that.
+  text: You worked the big saw all afternoon so Remi could rest his hand. You kept him out of the Corner. Thank you for that.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

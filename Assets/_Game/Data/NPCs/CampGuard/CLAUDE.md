@@ -42,7 +42,7 @@ their own yet; they speak only through the shared reaction barks (theft, trespas
 | `NPC_CompanyGuard_Watchman` | Gate tower's deck 20–06 (torch) | `GuardDTalking` | Olive | Philip | sword | 27; health potion, beer, bread |
 | `NPC_CompanyGuard_CompanyYard` | Patrols the Company yard 20–06 (torch) | `GuardLeftTalking` (borrowed) | Fair | Wyatt | sword | 24; health potion, salt pork, bone dice |
 
-- `NightPatrol` is **Wilf** (`Data/NPCs/NightGuard/`): he strolls through the worker camp 20–21 and then sleeps in the East Court bunkhouse, until `SnoringGuard` puts him back on
+- `NightPatrol` is **Wim** (`Data/NPCs/NightGuard/`): he strolls through the worker camp 20–21 and then sleeps in the East Court bunkhouse, until `SnoringGuard` puts him back on
   his round in the fields. The two archway guards have their own folders too, `Data/NPCs/UnderkeepDay/` and `UnderkeepNight/` (topic `Men`).
 - The last four come from the camp cast table (`Data/NPCs/CLAUDE.md` → Camp cast). The two borrowed faces belong to
   the dock guard and the arrival gate's left man, whose posts are far from theirs. "Sergeant" is a post, not a name: he is shown as Company Guard.

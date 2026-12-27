@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_QuarryWorker_Waiting
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: About Odo.
+  text: About Luc.
   nextNode: {fileID: 11400000, guid: 3a696e11c613c0343b89f003991d88ee, type: 2}
   _id: d9c858ac35cdfbc4980160fd0ecd87ee
   dialogueFact: {fileID: 0}

@@ -203,7 +203,7 @@ namespace Game.Editor.NPCs
             As(Worker("CampWorker_Dock1", "WorkerE", "Deep", "Male2_Sawyer", 8, new[] { ("Item_Beer", 1, false), ("Item_BoneDice", 1, false) },
                 Sleep(22, 5, "Shelves1"), Patrol("Rounds", 5, 11, "CampWorker_Dock1"),
                 Eat("Noon", 11, 12, MESS + "/Table_5/Bench_5S/Seat_A", MESS + "/Table_5"), Patrol("Rounds", 12, 19, "CampWorker_Dock1"),
-                Eat("Tavern", 19, 22, TAVERN + "/Table_Window/Seat_TableBench_0/Seat_C", TAVERN + "/Table_Window")), "Colm", "Colm"),
+                Eat("Tavern", 19, 22, TAVERN + "/Table_Window/Seat_TableBench_0/Seat_C", TAVERN + "/Table_Window")), "Colm", "Jordi"),
 
             Guard("CompanyGuard_Sergeant", "GuardC", "Fair", "Male1_Wyatt", true, 39, false, new[] { ("Item_Bread", 1, false), ("Item_ClayPipe", 1, false) },
                 Sleep(21, 6, "SergeantsCot"), Stand("Gate", 6, 8, "Spot_Garrison_Sergeant"), Patrol("Rounds", 8, 12, "CompanyGuard_Sergeant"),
@@ -222,24 +222,24 @@ namespace Game.Editor.NPCs
                 Eat("Breakfast", 6, 8, MESS + "/Table_5/Bench_5N/Seat_B", MESS + "/Table_5"), Talk("Yard", 15, 18, "Spot_CompanyGuard_CompanyYard_Yard"),
                 Eat("Supper", 18, 20, BARRACKS + "/Seat_TableBench_Wall_0/Seat_B", BARRACKS)),
 
-            Named("Innkeeper", "Hugh Tarrow", "Workers", "Fair", "Male2_Sawyer", 38, new[] { ("Item_Bread", 1, false), ("Item_TallowCandle", 1, false) },
+            Named("Innkeeper", "Gaspard Bonnet", "Workers", "Fair", "Male2_Sawyer", 38, new[] { ("Item_Bread", 1, false), ("Item_TallowCandle", 1, false) },
                 Sleep(0, 7, "KeepersBed"), Stand("Kitchen", 7, 9, "Spot_Innkeeper_Kitchen"), Stand("Bar", 9, 14, "Spot_Innkeeper_Bar"),
                 Eat("Meal", 14, 15, TAVERN + "/Table_Bar/Seat_TableBench_0/Seat_B", TAVERN + "/Table_Bar"), Stand("Bar", 15, 0, "Spot_Innkeeper_Bar")),
-            Named("Doctor", "Lambert Sayle", "Company", "Fair", "Male3_Philip", 21, new[] { ("Item_Apple", 1, false), ("Item_Health_Potion", 1, true) },
+            Named("Doctor", "Lambert Sorel", "Company", "Fair", "Male3_Philip", 21, new[] { ("Item_Apple", 1, false), ("Item_Health_Potion", 1, true) },
                 Sleep(22, 6, "DoctorsBed"), Stand("Treatment", 6, 8, "Spot_Doctor_Treatment"), Stand("Ward", 8, 12, "Spot_Doctor_Ward"),
                 Talk("Noon", 12, 13, "Spot_Doctor_Porch"), Stand("Ward", 13, 19, "Spot_Doctor_Ward"),
                 Sit("Evening", 19, 22, SICK + "/DoctorsStool/Seat_KitStool_0/Seat")),
 
             // The free worker path (docs/World/Areas/area-001/free-worker-path.md).
-            As(Named("Wat", "Wat", "Workers", "Weathered", "Male3_Philip", 3, new[] { ("Item_Bread", 1, false) },
-                Sleep(22, 6, "ShelvesLeanTo"), Sit("Fire", 6, 22, "/Camp/WretchesShelves/Seats/Seat_Fire_Wat")), "Wat", "Wat", "WorkerD"),
-            As(Named("Jory", "Jory", "Workers", "Fair", "Male2_Sawyer", 2, new[] { ("Item_Onion", 1, false) },
-                Sleep(22, 6, "ShelvesAlcove2"), Sit("Fire", 6, 22, "/Camp/WretchesShelves/Seats/Seat_Fire_Jory")), "Jory", "Jory", "WorkerF"),
+            As(Named("Wat", "Walter", "Workers", "Weathered", "Male3_Philip", 3, new[] { ("Item_Bread", 1, false) },
+                Sleep(22, 6, "ShelvesLeanTo"), Sit("Fire", 6, 22, "/Camp/WretchesShelves/Seats/Seat_Fire_Wat")), "Wat", "Walter", "WorkerD"),
+            As(Named("Jory", "Pascal", "Workers", "Fair", "Male2_Sawyer", 2, new[] { ("Item_Onion", 1, false) },
+                Sleep(22, 6, "ShelvesAlcove2"), Sit("Fire", 6, 22, "/Camp/WretchesShelves/Seats/Seat_Fire_Jory")), "Jory", "Pascal", "WorkerF"),
             As(Named("Ansel", "Ansel", "Workers", "Olive", "Male3_Philip", 6, new[] { ("Item_WorkersSandwich", 1, false) },
                 Sleep(22, 7, "BunkhouseDoor"), Work(7, 12, NpcWorkKind.Chop, "Spot_Ansel_ChoppingBlock"), Sit("Noon", 12, 13, "/Camp/EastCourt/Seats/Seat_Fire_Ansel"),
                 Work(13, 19, NpcWorkKind.Chop, "Spot_Ansel_ChoppingBlock"), Sit("Fire", 19, 22, "/Camp/EastCourt/Seats/Seat_Fire_Ansel")), "Ansel", "Ansel", "WorkerC"),
 
-            // Corvin Ash's two men at the hunting camp (spec-company-hunting-camp).
+            // Esteban Ibarra's two men at the hunting camp (spec-company-hunting-camp).
             Hunter("HunterSkinner", "WorkerE", "Deep", "Male2_Sawyer", 9, new[] { ("Item_SaltPork", 1, false), ("Item_BoneDice", 1, false) },
                 Sleep(22, 5, "HuntersLodge1"), Stand("Hides", 5, 8, "Spot_HunterSkinner_Hide"), Stand("Skinning", 8, 12, "Spot_HunterSkinner_Table"),
                 Sit("Noon", 12, 13, "/Camp/HuntingCamp/FireSeat_1/Seat_A"), Stand("Skinning", 13, 18, "Spot_HunterSkinner_Table"),

@@ -32,7 +32,7 @@ MonoBehaviour:
     hideWhenMissing: 0
     signal: {fileID: 0}
     factionActs: []
-  - text: Harl had it after all.
+  - text: Zoller had it after all.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: cd511d462b9e37e4e800bbf947996192, type: 2}
     closesDialogue: 0

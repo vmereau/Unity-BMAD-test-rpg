@@ -1,10 +1,10 @@
-# NPC 029 — Hugh Tarrow (Innkeeper)
+# NPC 029 — Gaspard Bonnet (Innkeeper)
 
 > **Provisional:** generic for now. The user designs him in detail later; everything here may change.
 >
 > id: npc-029
 > type: npc
-> name: Hugh Tarrow
+> name: Gaspard Bonnet
 > status: draft
 > location: area-001 — The Short Measure
 > faction: none (the house stands on the Company's ground)
@@ -20,8 +20,8 @@
 
 ## Identity
 
-Hugh keeps the camp's tavern: the bar, the kitchen, the ration store, the cask room and the beds upstairs. He is an
-ordinary innkeeper who likes a full room and a quiet one in equal measure. He is no second Aldric Sorn (npc-011): he runs
+Gaspard keeps the camp's tavern: the bar, the kitchen, the ration store, the cask room and the beds upstairs. He is an
+ordinary innkeeper who likes a full room and a quiet one in equal measure. He is no second Aldo Serra (npc-011): he runs
 no trade behind the counter.
 
 **Looks:** early 50s, big and well fed, ruddy face, short chestnut hair going grey, long side whiskers and a thick
@@ -52,8 +52,8 @@ the talk everybody already knows.
 
 | NPC | Relationship |
 |-----|-------------|
-| Harl (npc-007) | Stands on the road outside at night; Hugh leaves him to it |
-| Aldric Sorn (npc-011) | Keeps the workers' canteen; Hugh keeps the tavern |
+| Zoller (npc-007) | Stands on the road outside at night; Gaspard leaves him to it |
+| Aldo Serra (npc-011) | Keeps the workers' canteen; Gaspard keeps the tavern |
 
 ---
 

@@ -24,7 +24,7 @@
 |-------|-------|
 | **Alignment** | Innocent, naive |
 | **Traits** | Slow-spoken, trusting, tired, earnest, a little wounded |
-| **Fears / Flaws** | Being blamed; Pell looks at him "funny"; nobody listens to him |
+| **Fears / Flaws** | Being blamed; Tellier looks at him "funny"; nobody listens to him |
 | **Desires / Goals** | To be asked his opinion once; to get through the season without trouble |
 
 ---
@@ -48,7 +48,7 @@
 ## Background
 
 Pim came to the camp on a debt cart and was put on the field gang because he was too slight for the quarry. He sleeps
-near the barn wall side of the camp and works the strips under Pell's eye. He is the easy name Venn hands the player
+near the barn wall side of the camp and works the strips under Tellier's eye. He is the easy name Vogel hands the player
 in the deal ending of TitheBarnShortfall.
 
 ## Dialogue Writing Rules (NPC-specific)
@@ -60,7 +60,7 @@ in the deal ending of TitheBarnShortfall.
 ## Quest Role — TitheBarnShortfall
 
 Lead (optional step 0): `BarnTalk` sets `DialogueFact_FieldHand_BarnTalk`. Scapegoat in the deal ending: removed 12 h
-after Pell hears his name (`ElapsedFact_FarmReeve_Shortfall_BlamedPim_12h`, scene `FactRemovedObject` wrapper).
+after Tellier hears his name (`ElapsedFact_FarmReeve_Shortfall_BlamedPim_12h`, scene `FactRemovedObject` wrapper).
 
 Topics: `Greeting`, `BarnTalk` (one-shot), `BarnTalkAgain` (repeat).
 
@@ -74,7 +74,7 @@ Topics: `Greeting`, `BarnTalk` (one-shot), `BarnTalkAgain` (repeat).
 
 ## Quest Role — LeftInTheMeadow (`docs/World/Quests/LeftInTheMeadow.md`)
 
-Giver. `Scythe`, or `ScytheWolvesDead` once the wolves are dead; `ScytheReturn`; `ScythePell` if Pell got it. None of it once he is blamed for the grain.
+Giver. `Scythe`, or `ScytheWolvesDead` once the wolves are dead; `ScytheReturn`; `ScythePell` if Tellier got it. None of it once he is blamed for the grain.
 
 ---
 

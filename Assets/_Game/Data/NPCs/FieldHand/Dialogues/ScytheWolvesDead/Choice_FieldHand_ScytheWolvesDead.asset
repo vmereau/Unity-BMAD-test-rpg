@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_FieldHand_ScytheWolvesDead
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: I know they're dead now, but I still can't make myself go back up there. It's the Company's scythe, and Pell will put it on my debt. Would you get it for me?
+  text: I know they're dead now, but I still can't make myself go back up there. It's the Company's scythe, and Tellier will put it on my debt. Would you get it for me?
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

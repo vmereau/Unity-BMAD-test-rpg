@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_StashOwner_RunSide
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: 'Now. Voss has had you asking about his cargo, I hear. So tell me, slowly: are you with me, or with the Warden?'
+  text: 'Now. Brossard has had you asking about his cargo, I hear. So tell me, slowly: are you with me, or with the Warden?'
   nextNode: {fileID: 0}
   _id: e08c04423efb2d7409e6b72759fbfebb
   choices:

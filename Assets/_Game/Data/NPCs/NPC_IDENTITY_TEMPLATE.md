@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | <!-- Full name, e.g. "Edric the Greysmith" --> |
-| **Nickname / Known As** | <!-- How NPCs/players call them, e.g. "Edric", "the Old Smith" --> |
+| **Name** | <!-- Full name, e.g. "Rainer the Greysmith" --> |
+| **Nickname / Known As** | <!-- How NPCs/players call them, e.g. "Rainer", "the Old Smith" --> |
 | **Profession** | <!-- What they do, e.g. "Blacksmith", "Town Guard", "Innkeeper" --> |
 | **Faction / Affiliation** | <!-- Group they belong to, e.g. "Merchant Guild", "Iron Pact", "Unaffiliated" --> |
 | **Location** | <!-- Where they are found, e.g. "Ironhold Forge, Starting Town" --> |
@@ -47,13 +47,13 @@
 ## Background
 
 <!-- 2–4 sentences. Keep it tight: origin, key event that shaped them, current situation.
-     Example: "Edric spent thirty years at the capital forge before a falling beam crushed his
+     Example: "Rainer spent thirty years at the capital forge before a falling beam crushed his
      left hand. He moved north to start over, cheaper land and fewer questions. He is good at
      his work and knows it." -->
 
 ## Dialogue Writing Rules (NPC-specific)
 
-- <!-- e.g. "Never use contractions — Edric speaks in full sentences" -->
+- <!-- e.g. "Never use contractions — Rainer speaks in full sentences" -->
 - <!-- e.g. "Do not reference magic or the gods — he is strictly secular" -->
 - <!-- e.g. "Greeting topics should always feel slightly impatient, like he has work to do" -->
 

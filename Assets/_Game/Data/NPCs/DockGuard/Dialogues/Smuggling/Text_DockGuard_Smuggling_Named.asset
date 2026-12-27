@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_DockGuard_Smuggling_Named
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: All right. They pay me to count twelve crates and write down ten, and I don't ask what's in them. Tell Voss, and I lose a month's pay. But if Brann hears it was you, he'll have you thrown in the lake. The docks close at nine. Out.
+  text: All right. They pay me to count twelve crates and write down ten, and I don't ask what's in them. Tell Brossard, and I lose a month's pay. But if Rocco hears it was you, he'll have you thrown in the lake. The docks close at nine. Out.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

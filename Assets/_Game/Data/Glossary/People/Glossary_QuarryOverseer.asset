@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_QuarryOverseer
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Overseer Dace
+  _displayName: Overseer Krantz
   _group: The Company
   _role: overseer of the quarry
   _npc: {fileID: 11400000, guid: 1262fcbea5fb0a947aa274f23dfd73e9, type: 2}

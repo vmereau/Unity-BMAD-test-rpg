@@ -102,7 +102,7 @@ sub-folders (e.g. `Assets/_Game/Scenes/Core.unity`). Edit `.unity` files directl
 
 ---
 
-## StartingTown = Alderath Camp (Area 1 graybox)
+## StartingTown = Altenau Camp (Area 1 graybox)
 
 > **Read `STARTING_TOWN.md` before placing or moving anything in StartingTown; read `Editor/World/CLAUDE.md` before
 > running an Area 1 tool.** Tool-built roots under `Area1_Blockout` are replaced on every run.
@@ -148,8 +148,8 @@ Relative `GameObject.Find("Parent/Child")` paths (e.g. `WorkSiteManagers/QuarryW
 | Zone | Where (x, z) | Notes |
 |------|--------------|-------|
 | `CompanyHouse` | Outcrop y≈10, (0..30, −33..−45) | Hall + flags; `House` (lockable, door faces the camp) is the Warden's office; ramp on the north side |
-| Company yard | South of the inner fence | Chests, Storekeeper's table; the store building and Edric's forge are in the Timberworks |
-| `InnerFence` | z≈9, gate at x≈0 | Only the two `SM_Gate_Side_C` posts remain. The tall inner palisade is in `CampEdge`, and `InnerGate` holds the leaves and guard hut. Guard Harl stands in the gap |
+| Company yard | South of the inner fence | Chests, Storekeeper's table; the store building and Rainer's forge are in the Timberworks |
+| `InnerFence` | z≈9, gate at x≈0 | Only the two `SM_Gate_Side_C` posts remain. The tall inner palisade is in `CampEdge`, and `InnerGate` holds the leaves and guard hut. Guard Zoller stands in the gap |
 | `Area1_Blockout/TentCamp/Canteen` | (−15.75, 20) | The cookhouse (kitchen + restricted store), cook porch with `CookingStation_Fireplace`, mess shelter and back alley: an instance of the generated `Prefabs/World/Cookhouse/Cookhouse.prefab` plus `Dressing`, placed by `Tools/World/Place Area 1 Canteen` (that folder's `CLAUDE.md`); see `STARTING_TOWN.md` → Canteen. `Camp/Canteen` is now empty |
 | `Area1_Blockout/TentCamp`, `CampCentre` | Worker half, (−25..40, 10..48) | Hand-owned timber housing and tool-built square; see `STARTING_TOWN.md` → Worker settlement and Home yard |
 | `Area1_Blockout/CampEdge` | Ring at about 50 m | Graybox palisade from `Tools/World/Build Area 1 Camp Edge`; see `STARTING_TOWN.md` → Camp edge |

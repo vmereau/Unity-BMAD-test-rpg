@@ -23,12 +23,12 @@ palisade, then the basement and the tunnel. Pipeline and contract: `Prefabs/Worl
 ## The place
 
 - **Who built it.** The Company put up a fishing lodge on the shore when the camp was young. The gang took it
-  over: the top men sleep under a real roof, and Brann keeps his stash there. Better built than the huts (squared
+  over: the top men sleep under a real roof, and Rocco keeps his stash there. Better built than the huts (squared
   posts, tight boards, a shingled roof), plainer than the warehouse, and patched by people who do not care how it
   looks: boards nailed over gaps, a few shingles replaced by planks.
 - **The house.** One room on a raised floor, on a rubble base that shows 1.2 m on the camp side and a full storey
   on the lake side. Door and plank ramp on the camp side. Inside: a rubble hearth and chimney at the west end, a
-  table, Brann's corner with his chest, two bunks, a shut hatch in the floor.
+  table, Rocco's corner with his chest, two bunks, a shut hatch in the floor.
 - **The lake side.** The base is a storey high there. A plank deck on piles runs along it at its foot, 1.5 m above
   the water, under a narrow balcony of the main floor carried on four posts. A pier runs from the deck into the
   lake, with a boat. Net poles, barrels and crates stand on the deck.
@@ -240,11 +240,11 @@ Constraints:
   gateway. **Kept where they are:** the flag `SM_Flag_UV_SM_Flag_UV` (34.6, 50.5), 1.2 m east of the gate's east post;
   `NpcRoutineSpots/Spot_RacketGuard_WildernessGate` (33, 49), 3 m south of the gateway; the bench and barrels by the
   palisade's end.
-- **`HiddenStashQuest`** is hand-owned: Brann and `Brann_DaySpot` (44.6, 2.18, 52.8) and `BrannsStash`
+- **`HiddenStashQuest`** is hand-owned: Rocco and `Brann_DaySpot` (44.6, 2.18, 52.8) and `BrannsStash`
   (45.6, 2.45, 53.0) stand on the main floor, which keeps its height. Furniture leaves both clear.
 - **`CampEdge/ShoreRail`** ends 1.5 m south-east of the walkway's head (its last post near (47.5, 48.5)): the
   walkway starts beyond it.
-- **Paths that must stay complete** after the rebake: gang fire (33, 19.5) → Brann's spot; the racket guard's
+- **Paths that must stay complete** after the rebake: gang fire (33, 19.5) → Rocco's spot; the racket guard's
   post → through the gate → the bridge's south end (35, 58.5); camp → the walkway → the deck.
 - **Hand edits:** `hand-edits.json` pins `GangHouse`, `BackDeck`, nine posts, four skirts and the ramp. Once the
   root is a prefab instance each Sites run warns that they match nothing: the user unticks them.
@@ -303,7 +303,7 @@ Pipeline and contract: `Prefabs/World/GangHouse/CLAUDE.md`. Captures of the buil
 `Artworks/Starting area/Camp/Gang River House/built/` (R1–R4, R7 by day; R8, R9 and R10 at 23:00 in Play).
 
 - **No ground capture:** the base, the piles and the ramp's feet are modelled deeper than the ground.
-- **Balcony door** at local x 0.55..1.65, west of the middle, not at x −2: Brann's chest lies between the camp
+- **Balcony door** at local x 0.55..1.65, west of the middle, not at x −2: Rocco's chest lies between the camp
   door and that spot. It matches R2, which drew the door on the right.
 - **Balcony roof:** rough boards on pole rafters under one bark pole, not shingles.
 - **Pier** square to the deck (local x 0..2.4, out to z −15), not 14° off as the graybox dock.

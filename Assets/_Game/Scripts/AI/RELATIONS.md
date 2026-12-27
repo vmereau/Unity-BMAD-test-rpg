@@ -17,7 +17,7 @@
   direction (**faction-only**); Friendly when either lists the other in `_alliedFactions`, else Neutral. Then an active
   `NPCEntity` override (`_playerRelationship` Neutral / Friendly, active while **any** `_relationshipConditions` fact is
   true; empty = always; no `WorldStateManager` = inactive) beats a Neutral or Friendly tier, **never Hostile**. No player →
-  Neutral. Only Tam has an override today (Friendly once fed — `Data/NPCs/BeatenWorker/CLAUDE.md`).
+  Neutral. Only Fabien has an override today (Friendly once fed — `Data/NPCs/BeatenWorker/CLAUDE.md`).
 - **Personal vs standing Friendly** (spec-faction-7-join-the-company): `IsFriendlyByOverride(npc)` = Friendly through the
   NPC's own active override (never Hostile). Personal leniency reads it, not the tier: only such an NPC lets a caught
   pickpocket go (`PERCEPTION.md`). A Friendly kill credits the player only within `friendlyAssistRange` (`KNOCKOUT.md`).
@@ -54,7 +54,7 @@
 - **Friendly grace:** `HandleHealthChanged`, before the passive early return: the player hits a Friendly NPC **not in
   combat** → `TryFriendlyWarn` — outside the window: `friendlyWarnBarks` bubble + window opens, no reaction; within
   `friendlyWarnLockout` of the warning: absorbed (the rest of the same combo must not start the brawl); later inside the
-  window: window closes, the normal damage reaction runs (brawl). A passive friendly (Tam) keeps the window open — one
+  window: window closes, the normal damage reaction runs (brawl). A passive friendly (Fabien) keeps the window open — one
   bubble per window, never fights back. Grace resets in `OnEnable`; runtime only.
 - **Friendly knockout winner:** `TryStartLooting` → Friendly → `friendlyDisappointedBarks` bubble, no loot,
   `DisengageFromCombat` there (returns true, so the caller doesn't log "target lost").
@@ -92,7 +92,7 @@
   defended. A defender without a faction still defends its aid group (brawl only). First scan staggered in `OnEnable`. Range measured to the **opponent**:
   `min(memberDefendRange, 0.9 × DisengageRange)`.
 - **Skips:** a **solo brawl** (`StartBrawl(target, useFists, solo: true)`, scripted beats only — the Warden's
-  beating of Tam, the arena and its sparring, a `DialogueBrawl`) while its target is still the brain's `_currentTarget` (`IsSoloFight`, `EntityBrainSoloFightTests`;
+  beating of Fabien, the arena and its sparring, a `DialogueBrawl`) while its target is still the brain's `_currentTarget` (`IsSoloFight`, `EntityBrainSoloFightTests`;
   a retarget reopens it, cleared when the fight ends, runtime only); an opponent the defender also defends; the player
   when the defender is the player's personal friend (`IsFriendlyByOverride`: it stays out of a fight between its colleague
   and the player — the player is never on the defended side, that's the friendly assist's job); opponents neither faction-hostile nor a

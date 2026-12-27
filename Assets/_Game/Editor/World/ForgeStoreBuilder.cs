@@ -14,9 +14,9 @@ using UnityEngine;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// Edric's forge and the Company store round one court: the prefab built round the Blender model
+    /// Rainer's forge and the Company store round one court: the prefab built round the Blender model
     /// (<c>Art/Environment/Camp/models/forge store</c>) and the command that settles the two men in it. The prefab is a
-    /// set of <b>pieces</b>, each one object under <c>Pieces</c>: <c>Range</c> (workshop, Edric's room, the cart passage
+    /// set of <b>pieces</b>, each one object under <c>Pieces</c>: <c>Range</c> (workshop, Rainer's room, the cart passage
     /// with the loft, the store with its back room and porch, both ladders) and the yard's pieces (anvil stump,
     /// workbench, grindstone, charcoal bunker, iron rack, mending heap, ox stall, trough, goods). A piece moved by hand
     /// takes its meshes, colliders and lights along, and the Hand Edits window keeps the move through a Sites run.
@@ -35,7 +35,7 @@ namespace Game.Editor.World
         private const string REMAP_SOURCE = "Assets/_Game/Art/Environment/Camp/models/warehouse/Warehouse.fbx";
         private const string LANTERN_PATH = "Assets/Hivemind/HDRP(Default)/Medieval_Docks/Art/Prefabs/SM_Lantern_Hanging.prefab";
         private const string HEARTH = "HearthEmbers";
-        private const float WORK_START = 6f, WORK_END = 21f;   // Edric's hours at the anvil
+        private const float WORK_START = 6f, WORK_END = 21f;   // Rainer's hours at the anvil
 
         /// <summary>The candles, dimmer than the guard post's fire light: both stand near a wall.</summary>
         private static readonly (string name, Color color, float intensity)[] SmallLights =
@@ -543,9 +543,9 @@ namespace Game.Editor.World
 
         /// <summary>
         /// Settles the hand-owned objects in the range <b>as it stands in the scene</b>, so after moving <c>Range</c> or
-        /// <c>AnvilStump</c> by hand, run it again: the anvil and Edric's day spot follow the stump; the scales, both
+        /// <c>AnvilStump</c> by hand, run it again: the anvil and Rainer's day spot follow the stump; the scales, both
         /// chests, both beds, both men's night spots and the Storekeeper's day spot follow the range. Their night blocks
-        /// become sleep in those beds. Removes the old forge's and store front's kit props. The restricted areas (Edric's
+        /// become sleep in those beds. Removes the old forge's and store front's kit props. The restricted areas (Rainer's
         /// room; the back room and the loft; the shop, 21 to 6) are hand-owned: built only when missing, and only
         /// <see cref="ResetAreas"/> rebuilds them. Everything is checked before anything changes; it never saves and never
         /// bakes.
@@ -598,7 +598,7 @@ namespace Game.Editor.World
             foreach (string chest in new[] { CHEST, LOCKED_CHEST }) ContainerPlacer.Reskin(found[chest], "Chest_Company", -90f);
             Move(found[SCALES], range, facts.Anchor("scales"));
 
-            Bed edricBed = SettleBed(found[FORGE_GROUP], EDRIC_BED, "Edric's bed", bedPrefab, range, facts.Anchor("edricBed"), edric, approachOnPlusZ: false);
+            Bed edricBed = SettleBed(found[FORGE_GROUP], EDRIC_BED, "Rainer's bed", bedPrefab, range, facts.Anchor("edricBed"), edric, approachOnPlusZ: false);
             Bed storekeeperBed = SettleBed(found[STORE_GROUP], STOREKEEPER_BED, "Storekeeper's bed", bedPrefab, range, facts.Anchor("storekeeperBed"), storekeeper, approachOnPlusZ: true);
             SleepAtNight(found[EDRIC], edricBed);
             SleepAtNight(found[STOREKEEPER], storekeeperBed);

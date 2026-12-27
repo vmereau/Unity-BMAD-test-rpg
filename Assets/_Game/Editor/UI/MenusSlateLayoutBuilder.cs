@@ -41,7 +41,7 @@ namespace Game.Editor
 
         private static readonly (string scene, string name)[] Regions =
         {
-            ("StartingTown", "Alderath Camp"),
+            ("StartingTown", "Altenau Camp"),
             ("Sandbox", "Sandbox"),
             ("TestScene", "Test scene"),
         };
@@ -175,7 +175,7 @@ namespace Game.Editor
                 detailsRt.offsetMax = new Vector2(-16f, -2f);
                 var details = J.BodyText(detailsRt, _body, B.Body, UiSlate.TextSecond, TextAlignmentOptions.TopLeft);
                 details.overflowMode = TextOverflowModes.Ellipsis;
-                details.text = "Alderath Camp · Level 4 · 12/12/2026 20:51 · played 6:19";
+                details.text = "Altenau Camp · Level 4 · 12/12/2026 20:51 · played 6:19";
 
                 // Verbs on the name line, right-aligned: the name is short, the details line keeps the full width.
                 var verbs = B.Child(rt, "Verbs");

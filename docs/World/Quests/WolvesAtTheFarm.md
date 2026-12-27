@@ -5,35 +5,35 @@
 > Spec path: `docs/World/Quests/WolvesAtTheFarm.md`
 > Design with `/quests:design`, build with `/quests:implement WolvesAtTheFarm`, check with `/quests:audit WolvesAtTheFarm`.
 
-Side quest for Reeve Wendel Pell (npc-016). Two wolves den in the meadow beside the Company farm and have taken a calf.
-Pell never asks anyone to go: he only says he would be "really grateful". He said the same to a field hand, whose body lies
-in the den. Killing the wolves is the quest. Finding the man, and what Pell says about him, is optional.
+Side quest for Reeve Tellier (npc-016). Two wolves den in the meadow beside the Company farm and have taken a calf.
+Tellier never asks anyone to go: he only says he would be "really grateful". He said the same to a field hand, whose body lies
+in the den. Killing the wolves is the quest. Finding the man, and what Tellier says about him, is optional.
 
 The place, the trail, the body, the calf and the wolves are already built: `Scenes/STARTING_TOWN.md` → Wolf meadow.
 
 ## Story beats
 
-1. **The hint** (start). The player asks Pell if something is wrong. Wolves here don't run from people, and two of them den
-   at the edge of his barley. They took a calf. The guards won't go, the hunters don't answer, the Warden has no time. Pell
+1. **The hint** (start). The player asks Tellier if something is wrong. Wolves here don't run from people, and two of them den
+   at the edge of his barley. They took a calf. The guards won't go, the hunters don't answer, the Warden has no time. Tellier
    can't order anyone up there, but he would be "really grateful". He says nothing about a missing man.
-2. **Asking around** (optional). Venn, at the fields gate, brushes it off. Corvin Ash says he has too few capable men for the
+2. **Asking around** (optional). Vogel, at the fields gate, brushes it off. Esteban Ibarra says he has too few capable men for the
    whole region, and gives a tip: come over the hill from the cave side.
 3. **The trail and the den.** Trodden fence → drag mark → pack → the den. The wolves dragged the farmhand inside: his body lies in the
    chamber behind a low passage the player must crouch through (the wolves follow him in). Entering the chamber adds a journal
    note. His purse and pockets can be searched; a torch lies by the way in.
 4. **The wolves.** Both must die.
-5. **The report.** The player's word is enough. The line only shows once both are dead, so there is no way to lie. Pell pays,
+5. **The report.** The player's word is enough. The line only shows once both are dead, so there is no way to lie. Tellier pays,
    and puts the player's name before the Warden: the quest counts towards the Company audience (see Company audience).
-6. **The man in the meadow** (optional, any time after the body is found). Pell admits he "hinted" to a field hand, with the
+6. **The man in the meadow** (optional, any time after the body is found). Tellier admits he "hinted" to a field hand, with the
    same words he used on the player. Nobody looked for him: workers are replaced within the week, a calf has to be
    accounted for. The player can leave it there, or hit him: a fist fight, nobody dies.
-7. **Aftermath.** Pell counts eight calves. Pim misses Joss (the dead man's only naming). Gerrit counts what Pell left out.
+7. **Aftermath.** Tellier counts eight calves. Pim misses Klaas (the dead man's only naming). Gerrit counts what Tellier left out.
 
-**Hitting Pell** never fails this quest: the wolves can still be reported and are still paid, before or after the fight. It
-only costs Pell's word: the quest no longer counts towards the Company audience. The audience itself stays open, and other
+**Hitting Tellier** never fails this quest: the wolves can still be reported and are still paid, before or after the fight. It
+only costs Tellier's word: the quest no longer counts towards the Company audience. The audience itself stays open, and other
 quests can make up for it.
 
-Fail: Pell dies before the report.
+Fail: Tellier dies before the report.
 
 ---
 
@@ -41,14 +41,14 @@ Fail: Pell dies before the report.
 
 | Question | Decision |
 |---|---|
-| Farmhand | Pell gives no hint of him at the offer. Once the body is found the player can ask, and he admits the "hint" and the promised reward. Asked why nobody looked: workers are expendable and replaced the week after |
-| Hunters | Corvin Ash has one topic: not enough capable men to cover the region. The snare thief is not mentioned, so the two stay separate |
-| Guards, Voss | Venn gets one line. Voss gets none |
+| Farmhand | Tellier gives no hint of him at the offer. Once the body is found the player can ask, and he admits the "hint" and the promised reward. Asked why nobody looked: workers are expendable and replaced the week after |
+| Hunters | Esteban Ibarra has one topic: not enough capable men to cover the region. The snare thief is not mentioned, so the two stay separate |
+| Guards, Brossard | Vogel gets one line. Brossard gets none |
 | Completion | Both wolves dead, then report. No pelt needed |
 | Early answers | "They're already dead" (starts and completes at once) and "I've seen your calf" |
-| Reward | 30 gold, 2 bread, 100 XP, and Pell's word: the quest **counts towards** the Company audience, but is not required for it. No faction standing act |
-| Confronting Pell | After his whole explanation, the player can start a non-lethal fight with him, always one against one. The quest still succeeds, but doesn't count towards the Company audience. It never locks the player out |
-| Aftermath | Pell, Pim and Gerrit |
+| Reward | 30 gold, 2 bread, 100 XP, and Tellier's word: the quest **counts towards** the Company audience, but is not required for it. No faction standing act |
+| Confronting Tellier | After his whole explanation, the player can start a non-lethal fight with him, always one against one. The quest still succeeds, but doesn't count towards the Company audience. It never locks the player out |
+| Aftermath | Tellier, Pim and Gerrit |
 | Title | One Calf Short |
 
 ---
@@ -57,7 +57,7 @@ Fail: Pell dies before the report.
 
 | # | Need | Why | Notes |
 |---|---|---|---|
-| P1 | **A dialogue choice that starts a brawl**: `DialogueBrawl`, **built** (`spec-dialogue-brawl`) | Nothing generic answered a `DialogueSignalSO` with a fight | On the NPC: signal, `_useFists`, `_solo`, `OnDialogueSignal`. Fights once the dialogue has closed. Pell qualifies: melee attacker, `DetectionRange` 8, Untrained |
+| P1 | **A dialogue choice that starts a brawl**: `DialogueBrawl`, **built** (`spec-dialogue-brawl`) | Nothing generic answered a `DialogueSignalSO` with a fight | On the NPC: signal, `_useFists`, `_solo`, `OnDialogueSignal`. Fights once the dialogue has closed. Tellier qualifies: melee attacker, `DetectionRange` 8, Untrained |
 | P2 | **Counting quests for the Company audience** (own spec, **not blocking**: this quest can ship first) | Today the audience needs a fixed list of four quests, all of them. "Counts, but isn't required" can't be written with memory conditions, which are all-true | See Company audience |
 
 The two detection zones use the existing `WorldFactTrigger` (see Scene work).
@@ -70,8 +70,8 @@ The two detection zones use the existing `WorldFactTrigger` (see Scene work).
 |---|---|
 | `questId` | `WolvesAtTheFarm` (asset `Quest_WolvesAtTheFarm`) |
 | `title` | One Calf Short |
-| `giver` | Reeve Pell |
-| `description` | Two wolves den in the meadow beside the Company farm, and they have taken a calf. The guards won't go, the hunters don't answer and the Warden has no time for it. Reeve Pell would be really grateful if somebody did something. |
+| `giver` | Reeve Tellier |
+| `description` | Two wolves den in the meadow beside the Company farm, and they have taken a calf. The guards won't go, the hunters don't answer and the Warden has no time for it. Reeve Tellier would be really grateful if somebody did something. |
 
 ---
 
@@ -97,9 +97,9 @@ The two detection zones use the existing `WorldFactTrigger` (see Scene work).
 | Asset name | Type | Where it lives |
 |---|---|---|
 | `KilledFact_Monster_FantasyWolf_Meadow_A` / `_B` | `KilledFact` | `Data/Enemies/StartingTown/Generic/`, wired on `Enemies/MeadowWolves` |
-| `KilledFact_FarmReeve` | `KilledFact` | Pell's `PersistentID` |
+| `KilledFact_FarmReeve` | `KilledFact` | Tellier's `PersistentID` |
 | `WorldFact_Arrival_Done` | `WorldFact` | `Data/Facts/`, set by `ArrivalSequence` |
-| `HourWindowFact_Night_00_03` | `HourWindowFact` | `Data/Facts/`, pull-only (Venn's topic) |
+| `HourWindowFact_Night_00_03` | `HourWindowFact` | `Data/Facts/`, pull-only (Vogel's topic) |
 | `WorldFact_TitheBarn_ThiefCaught`, `DialogueFact_FarmReeve_Shortfall_ReportedGuard`, `DialogueFact_FarmReeve_Shortfall_BlamedPim` | | `Data/Facts/` (TitheBarnShortfall) |
 
 ---
@@ -109,23 +109,23 @@ The two detection zones use the existing `WorldFactTrigger` (see Scene work).
 ```
 startPart:
   fact:  DialogueFact_FarmReeve_Wolves_Accepted
-  entry: "Two wolves den beside the Company farm, and they've taken a calf. Reeve Pell didn't ask me to do anything about it. He only said he'd be really grateful if somebody did."
+  entry: "Two wolves den beside the Company farm, and they've taken a calf. Reeve Tellier didn't ask me to do anything about it. He only said he'd be really grateful if somebody did."
 
 completedParts:
   - fact:  DialogueFact_FarmReeve_Wolves_Reported
-    entry: "I told Pell the wolves are dead. He counted out thirty coin, fifteen a head, and two loaves."
+    entry: "I told Tellier the wolves are dead. He counted out thirty coin, fifteen a head, and two loaves."
 
 failedParts:
   - fact:  KilledFact_FarmReeve
-    entry: "Pell is dead. There's nobody left to be grateful."
+    entry: "Tellier is dead. There's nobody left to be grateful."
 
 notes:              # optional discoveries: shown once the quest is started, no progress, no toast
   - fact:  WorldFact_WolfMeadow_FarmhandFound
     entry: "Inside the wolves' den I found a dead man in work clothes. They had dragged him in. Nobody at the farm had said a word about anyone missing."
   - fact:  DialogueFact_FarmReeve_Farmhand_Admitted
-    entry: "Pell admitted he'd hinted to one of the field hands that he'd be really grateful. The same words he used on me. The man went up there alone, and nobody went to look for him."
+    entry: "Tellier admitted he'd hinted to one of the field hands that he'd be really grateful. The same words he used on me. The man went up there alone, and nobody went to look for him."
   - fact:  DialogueFact_FarmReeve_Farmhand_Struck
-    entry: "I hit Pell for it. Whatever good word he had for me with the Warden, he won't be saying it now."
+    entry: "I hit Tellier for it. Whatever good word he had for me with the Warden, he won't be saying it now."
 ```
 
 ---
@@ -135,7 +135,7 @@ notes:              # optional discoveries: shown once the quest is started, no 
 ```
 steps:
   - title: "The wolves by the farm"
-    description: "Two wolves den above the meadow, east of the barley. The drag mark from the broken fence leads to them. Once they're dead, Pell will want to hear it."
+    description: "Two wolves den above the meadow, east of the barley. The drag mark from the broken fence leads to them. Once they're dead, Tellier will want to hear it."
     progressLabel: "Wolves killed"
     parts:
       - fact:  KilledFact_Monster_FantasyWolf_Meadow_A
@@ -154,7 +154,7 @@ report is the completion itself, as in the other quests.
 
 ```
 reads:
-  - WorldFact_Arrival_Done: Pell's offer only opens after the arrival
+  - WorldFact_Arrival_Done: Tellier's offer only opens after the arrival
 read_by:
   - Company audience count (P2, not built yet): counts while _Completed is true and DialogueFact_FarmReeve_Farmhand_Struck is false
   - Mem_FarmReeve_WolvesReport, Mem_BarnGuard_Wolves, Mem_LeadHunter_Wolves: unlock on _Started
@@ -162,22 +162,22 @@ read_by:
   - Mem_FarmReeve_GateWolvesAlive / _GateWolvesDead / _GateWolvesDeadStruck / _GateCalfSeen, Mem_LeadHunter_Wolves: read _Step0
 ```
 
-`TitheBarnShortfall` doesn't change, and hitting Pell doesn't take away the credit for it.
+`TitheBarnShortfall` doesn't change, and hitting Tellier doesn't take away the credit for it.
 
 ## Company audience
 
 | Player | Counts towards the audience |
 |---|---|
-| Wolves reported, Pell never confronted over the farmhand | Yes, always |
-| Pell hit, before or after the report | No. The credit is lost, the audience stays reachable through other quests |
+| Wolves reported, Tellier never confronted over the farmhand | Yes, always |
+| Tellier hit, before or after the report | No. The credit is lost, the audience stays reachable through other quests |
 | Quest never taken, or failed | No. Same: nothing is locked |
 
-**Direction (user, 2026-12-22):** Voss will ask for about 10 finished quests out of about 15, spread over the NPCs of the camp
+**Direction (user, 2026-12-22):** Brossard will ask for about 10 finished quests out of about 15, spread over the NPCs of the camp
 and the work sites (`docs/IDEAS.md` → Company audience: a number of quests, not a fixed list). This quest is one of them.
 
 **Until P2 exists** the audience keeps its four quests and this one has no effect on it. `CompanyAudience`, its three memories
 and `CompanyJoinDataTests` are **not** touched by this quest: adding it to today's all-required list would make it mandatory,
-and hitting Pell would lock the player out. What P2 must read is ready: `QuestFact_WolvesAtTheFarm_Completed` and
+and hitting Tellier would lock the player out. What P2 must read is ready: `QuestFact_WolvesAtTheFarm_Completed` and
 `DialogueFact_FarmReeve_Farmhand_Struck`.
 
 ---
@@ -188,7 +188,7 @@ Line length limit: 300 characters per node. No em-dashes in dialogue.
 
 ```
 npcs:
-  - npc: FarmReeve (Reeve Wendel Pell, npc-016)
+  - npc: FarmReeve (Reeve Tellier, npc-016)
     exists: true
     folder: Assets/_Game/Data/NPCs/FarmReeve/
 
@@ -210,7 +210,7 @@ npcs:
           # Accept → Text_Letters
           - NPC (CalfSeen): "Dead. I expected that. Then it stays at eight, and I can close the line in my book. You know where they den, so I needn't tell you. And I didn't ask you to go back, mind. I only said I'd be grateful."
           # CalfSeen → Text_Letters
-          - NPC (Letters): "And if your work takes you up to the hunting camp, you might ask Corvin Ash whether he had my letters. Both of them. I kept copies."
+          - NPC (Letters): "And if your work takes you up to the hunting camp, you might ask Esteban Ibarra whether he had my letters. Both of them. I kept copies."
           - NPC (AlreadyDead): "Both? Before I'd so much as mentioned it? That's irregular. I've no column for work done before it was wanted. I shall have to put it under today."
           # AlreadyDead → Text_FarmReeve_WolvesReport (the shared payment lines below)
 
@@ -276,7 +276,7 @@ npcs:
         dialogue:
           - NPC: "Eight. And I'll thank you to ask me from over there, out of arm's reach. I've written that down as well, with the date."
 
-  - npc: BarnGuard (Osric Venn, npc-017)
+  - npc: BarnGuard (Otto Vogel, npc-017)
     exists: true
     folder: Assets/_Game/Data/NPCs/BarnGuard/
 
@@ -286,9 +286,9 @@ npcs:
         invalidate: [QuestFact_WolvesAtTheFarm_Completed, QuestFact_WolvesAtTheFarm_Failed, HourWindowFact_Night_00_03, WorldFact_TitheBarn_ThiefCaught, DialogueFact_FarmReeve_Shortfall_ReportedGuard]
         dialogue_topic: Wolves   # "Can't the guards do something about the wolves?"
         dialogue:
-          - NPC: "Wolves? They live on the far side of the fence, friend, and I'm paid to watch this side of it. If one comes up the road and asks to be let in, I'll turn it away, you have my word. Anything past that is between Pell and the wolves."
+          - NPC: "Wolves? They live on the far side of the fence, friend, and I'm paid to watch this side of it. If one comes up the road and asks to be let in, I'll turn it away, you have my word. Anything past that is between Tellier and the wolves."
 
-  - npc: LeadHunter (Corvin Ash, npc-010)
+  - npc: LeadHunter (Esteban Ibarra, npc-010)
     exists: true
     folder: Assets/_Game/Data/NPCs/LeadHunter/
 
@@ -296,10 +296,10 @@ npcs:
       - asset: Mem_LeadHunter_Wolves           # repeatable until both wolves are dead
         unlock:     [QuestFact_WolvesAtTheFarm_Started]
         invalidate: [QuestFact_WolvesAtTheFarm_Step0, QuestFact_WolvesAtTheFarm_Failed]
-        dialogue_topic: Wolves   # "Pell says he's had no word from your hunters."
+        dialogue_topic: Wolves   # "Tellier says he's had no word from your hunters."
         dialogue:
           - NPC (Text): "He wrote twice, and the second letter was the first one again with the sums corrected. I should have answered, but all I could have told him was no."
-          - NPC (Choice): "I've a whole region to cover, and only a handful of men who can hunt a wolf. The rest can skin a deer, once somebody else has killed it. So Pell has to wait, like everybody else."
+          - NPC (Choice): "I've a whole region to cover, and only a handful of men who can hunt a wolf. The rest can skin a deer, once somebody else has killed it. So Tellier has to wait, like everybody else."
           - Player: "Any advice for someone who'd go anyway?"  → Text_Advice
           - Player: "I'll manage."  → END
           - NPC (Advice): "Don't cross the open straw, they'll have you in sight the whole way. Go round by the cave side, if you can stomach the spiders, and over the hill. You'll come down above the den. And there are two, so never let one get behind you while you look at the other."
@@ -314,7 +314,7 @@ npcs:
         invalidate: [DialogueFact_FarmReeve_Shortfall_BlamedPim]
         dialogue_topic: WolvesAfter   # "The wolves are gone, Pim."
         dialogue:
-          - NPC: "I know. I slept right through it. Joss would have been glad. He went up there after the calf, because he thought the reeve would thank him for it. He never came back, and there's a new man in his place already. He snores. Joss didn't."
+          - NPC: "I know. I slept right through it. Klaas would have been glad. He went up there after the calf, because he thought the reeve would thank him for it. He never came back, and there's a new man in his place already. He snores. Klaas didn't."
 
   - npc: BarnWorker (Gerrit, npc-019)
     exists: true
@@ -326,10 +326,10 @@ npcs:
         invalidate: []
         dialogue_topic: WolvesAfter   # "The wolves are dead."
         dialogue:
-          - NPC: "So I hear. That's two wolves, one calf and one man. Think about it: which of those isn't in the reeve's book? Pell's the third reeve I've worked for, and none of them ever wrote down a dead worker's name."
+          - NPC: "So I hear. That's two wolves, one calf and one man. Think about it: which of those isn't in the reeve's book? Tellier's the third reeve I've worked for, and none of them ever wrote down a dead worker's name."
 ```
 
-**Joss** is only a name in Pim's line: no NPC, no glossary entry. Pell never says it.
+**Klaas** is only a name in Pim's line: no NPC, no glossary entry. Tellier never says it.
 
 ---
 
@@ -350,18 +350,18 @@ rewards:
   onFailed: null
 ```
 
-Pell's word for the player is the quest's completion itself (see Company audience): no faction act. Hitting him keeps the full
+Tellier's word for the player is the quest's completion itself (see Company audience): no faction act. Hitting him keeps the full
 reward and loses his word.
 
 ---
 
-## The fight with Pell
+## The fight with Tellier
 
 - **Fists, one against one** (`useFists: true, solo: true`, as in the arena). Two humans who aren't hostile can only knock each
   other out, so nobody dies unless the player executes him afterwards, which is a murder with its usual consequences.
 - **Nobody joins:** a solo fight is skipped by the defence and assist scans, so guards and workers stay out on both sides. It
   gathers no crowd either.
-- **Losing:** Pell takes some of the player's gold, as after any lost brawl. **Winning:** the usual one-time knockout XP.
+- **Losing:** Tellier takes some of the player's gold, as after any lost brawl. **Winning:** the usual one-time knockout XP.
 - Either way the quest stops counting for the audience: the fact is set by the words, not by the result. No Company standing
   change, no fine.
 
@@ -389,49 +389,49 @@ piece is moved by hand, its trigger must be moved too: add a line to `Scenes/STA
 | Both wolves dead before the offer | "They're already dead" replaces the two accept lines. Starts and completes at once, full reward, every outcome text shown |
 | One wolf dead before the offer | Normal offer. The Journal already shows the first kill |
 | Calf seen, wolves alive | Both "I'll see to your wolves." and the calf answer show |
-| Body found before the offer | The note shows once the quest starts, and Pell's farmhand topic opens then |
+| Body found before the offer | The note shows once the quest starts, and Tellier's farmhand topic opens then |
 | Body found after the report | The farmhand topic still opens (Started stays true) |
 | Body found in a save made when it lay on the trail | The fact and the note stay; the body in the den and its loot are there to be found |
 | Body never found | Pim's aftermath line is the late hint that a man went up there |
 | Pelts sold or left behind | Irrelevant |
 | A wolf killed by someone else | Counts (the KilledFact is set anyway); only the kill XP depends on credit |
-| Pell hit before the report | The report still works, with its own answer and full pay. Doesn't count towards the audience |
-| Pell hit after the report | Quest stays completed, but stops counting. An offer Voss has already made should stay open (rule for P2) |
-| Pell hit by a player who is already a Runner | Only the fight and Pell's lines. Membership is not touched |
-| Pell knocked out in any other brawl | Nothing here changes: only the confrontation costs the credit |
+| Tellier hit before the report | The report still works, with its own answer and full pay. Doesn't count towards the audience |
+| Tellier hit after the report | Quest stays completed, but stops counting. An offer Brossard has already made should stay open (rule for P2) |
+| Tellier hit by a player who is already a Runner | Only the fight and Tellier's lines. Membership is not touched |
+| Tellier knocked out in any other brawl | Nothing here changes: only the confrontation costs the credit |
 | "I've heard enough." picked | The topic is closed, and so is the chance to hit him over it |
-| Pell dies before the report | Quest failed. No effect on the audience from this quest (`TitheBarnShortfall` has its own rule) |
-| Pell dies before the offer | The quest can't be taken |
-| Venn reported, caught, or 00–03 | His wolf topic is hidden |
+| Tellier dies before the report | Quest failed. No effect on the audience from this quest (`TitheBarnShortfall` has its own rule) |
+| Tellier dies before the offer | The quest can't be taken |
+| Vogel reported, caught, or 00–03 | His wolf topic is hidden |
 | Pim blamed for the grain | His aftermath is hidden; Gerrit's stays |
 
 ## Known limits
 
-- **Pell's promise has no effect until P2.** He says he'll put the player's name before the Warden, which is only a line until
+- **Tellier's promise has no effect until P2.** He says he'll put the player's name before the Warden, which is only a line until
   the audience counts quests.
-- **Notes raise no toast.** Finding the body only adds a Journal entry; the new Pell topic is the player's to discover.
-- **Corvin's tip** is written from the map (second way in, past the cairn, spider outside the cave mouth). Whether it helps
+- **Notes raise no toast.** Finding the body only adds a Journal entry; the new Tellier topic is the player's to discover.
+- **Esteban's tip** is written from the map (second way in, past the cairn, spider outside the cave mouth). Whether it helps
   in the fight is not tested.
 
 ---
 
 ## Implementation Checklist
 
-- [x] `DialogueBrawl` (P1, built) on Pell's scene instance, wired to `Signal_Farmhand_Strike` and `OnDialogueSignal`, fists and solo on
+- [x] `DialogueBrawl` (P1, built) on Tellier's scene instance, wired to `Signal_Farmhand_Strike` and `OnDialogueSignal`, fists and solo on
 - [x] Facts created in `Data/Facts/`: 4 `DialogueFact`, 2 `WorldFact`, 4 `QuestFact`
-- [x] `Data/Quests/WolvesAtTheFarm/Quest_WolvesAtTheFarm` created (`giver` Reeve Pell, 3 notes) and registered (`QuestEventsManager`, `QuestLogUI`)
+- [x] `Data/Quests/WolvesAtTheFarm/Quest_WolvesAtTheFarm` created (`giver` Reeve Tellier, 3 notes) and registered (`QuestEventsManager`, `QuestLogUI`)
 - [x] Dialogue: `FarmReeve/Dialogues/Wolves/`, `WolvesReport/`, `Farmhand/`, `WolvesAfter/`; `BarnGuard/Dialogues/Wolves/`;
       `LeadHunter/Dialogues/Wolves/`; `FieldHand/Dialogues/WolvesAfter/`; `BarnWorker/Dialogues/WolvesAfter/`
-- [x] Memories: 9 for Pell (4 of them gates), 1 each for Venn, Corvin, Pim and Gerrit
+- [x] Memories: 9 for Tellier (4 of them gates), 1 each for Vogel, Esteban, Pim and Gerrit
 - [x] `Data/Rewards/PlayerReward_WolvesAtTheFarm_Completed` (100 XP, 30 gold, 2 bread)
 - [x] Company audience: nothing to change here (P2)
 - [x] Scene: `Quests/WolvesAtTheFarm` root with the two triggers
 - [x] Docs: `world-index.md`, `STARTING_TOWN.md`, and the Quest Role section of the five NPC `CLAUDE.md` files
 - [x] `quest_report WolvesAtTheFarm` and `quest_report audit` show no new Error / Warning
 - [x] Play test (StartingTown, After Arrival; dialogue, wolf kills and the player's blows driven by script): normal route, both
-      early answers, both triggers, the farmhand topic before and after the report, Pell hit before the report (lost and won)
-      and after it, Pell's death failing the quest. Venn, 12 m away, stayed out
-- [ ] Not played: walking the trail and fighting the wolves by hand, saving during the fight with Pell, how the Journal
+      early answers, both triggers, the farmhand topic before and after the report, Tellier hit before the report (lost and won)
+      and after it, Tellier's death failing the quest. Vogel, 12 m away, stayed out
+- [ ] Not played: walking the trail and fighting the wolves by hand, saving during the fight with Tellier, how the Journal
       page reads on screen
 
-- [x] Added by `LeftInTheMeadow` (2026-12-24): in Pell's `Farmhand` topic, "You said the same thing to Pim.", for a player who heard Pim (`Mem_FarmReeve_GateHeardPim`). Not played
+- [x] Added by `LeftInTheMeadow` (2026-12-24): in Tellier's `Farmhand` topic, "You said the same thing to Pim.", for a player who heard Pim (`Mem_FarmReeve_GateHeardPim`). Not played

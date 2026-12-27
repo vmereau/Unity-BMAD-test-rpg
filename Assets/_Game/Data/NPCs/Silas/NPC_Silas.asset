@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6497232981e61d42abf8ddcb4e1ea99, type: 3}
   m_Name: NPC_Silas
   m_EditorClassIdentifier: Game::Game.NPC.NPCDataSO
-  entityName: Silas
+  entityName: Florian
   _faction: {fileID: 11400000, guid: e5ce968aea9147b7bf756ff9028a9b47, type: 2}
   _aidGroup: {fileID: 0}
   _level: 6

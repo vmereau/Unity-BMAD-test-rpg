@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_Storekeeper
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Ambrose Keel
+  _displayName: Donato Conti
   _group: The Company
   _role: Company storekeeper
   _npc: {fileID: 11400000, guid: 555f185113a4121449d9ad8548f57170, type: 2}

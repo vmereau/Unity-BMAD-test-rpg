@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_BarnWorker_SweepingsAfterSold
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You sold it to Aldric. I went down to the Corner, and nobody there had heard of any grain. Six men went hungry so you could have eight coins. Next time I'll carry it myself and take my chances.
+  text: You sold it to Aldo. I went down to the Corner, and nobody there had heard of any grain. Six men went hungry so you could have eight coins. Next time I'll carry it myself and take my chances.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

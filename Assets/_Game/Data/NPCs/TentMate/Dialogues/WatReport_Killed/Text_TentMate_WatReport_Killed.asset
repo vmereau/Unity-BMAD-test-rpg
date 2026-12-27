@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_WatReport_Killed
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You gave Wat his money back, and that was right. But Harl's dead over it. A dead guard brings ten more round the huts, and it's the workers they'll take it out on. Think of that, the next time you're angry.
+  text: You gave Walter his money back, and that was right. But Zoller's dead over it. A dead guard brings ten more round the huts, and it's the workers they'll take it out on. Think of that, the next time you're angry.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

@@ -17,7 +17,7 @@ captures with temporary massing shapes, one image-to-image prompt per capture, a
 
 ## The place
 
-- **Who lives here.** The man who runs the gang and the pit, above Brann: the camp's old barber-surgeon. He patched
+- **Who lives here.** The man who runs the gang and the pit, above Rocco: the camp's old barber-surgeon. He patched
   the fighters, learned who owes whom, and now takes a cut of every fight and every pipe smoked in the camp. No NPC
   yet: the place only has to read as his.
 - **Who built it.** The gang, from the Company's own timber skimmed off the warehouse. Better than any hut (a plank

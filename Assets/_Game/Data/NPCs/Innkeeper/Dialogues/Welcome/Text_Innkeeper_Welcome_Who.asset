@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Innkeeper_Welcome_Who
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Hugh Tarrow. I keep The Short Measure, which means I pour, I sweep, and I'm the last one up the stairs at night.
+  text: Gaspard Bonnet. I keep The Short Measure, which means I pour, I sweep, and I'm the last one up the stairs at night.
   nextNode: {fileID: 11400000, guid: 543f4713699b5d44793af41ed5a9ff86, type: 2}
   _voiced: 0
   _delivery: 0

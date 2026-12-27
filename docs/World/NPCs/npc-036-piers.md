@@ -1,8 +1,8 @@
-# NPC 036 — Piers
+# NPC 036 — Sylvain
 
 > id: npc-036
 > type: npc
-> name: Piers
+> name: Sylvain
 > status: implemented
 > location: area-001 — timber yard
 > faction: none
@@ -18,7 +18,7 @@
 
 ## Identity
 
-He works the big saw with Emmet, who crushed his hand under a log. They owe the Company forty planks. He gives `OtherEndOfTheSaw`.
+He works the big saw with Remi, who crushed his hand under a log. They owe the Company forty planks. He gives `OtherEndOfTheSaw`.
 
 **Looks:** 40s, a borrowed face for now: `Blacksmith`.
 
@@ -37,7 +37,7 @@ He gives one of the eight favours, the one that is plain work.
 **Tone:** dry, level
 **Vocabulary:** trade words of the saw, explained
 **Quirks:** dry jokes in place of complaints
-**Taboo topics:** Emmet's hand, until asked
+**Taboo topics:** Remi's hand, until asked
 **Sample line:** "Nothing. We have six coins between the two of us, and that's our food for the week."
 
 ---
@@ -46,7 +46,7 @@ He gives one of the eight favours, the one that is plain work.
 
 | NPC | Relationship |
 |-----|-------------|
-| Emmet | His partner at the saw |
+| Remi | His partner at the saw |
 | Hobb | Tells him who helped them |
 
 ---

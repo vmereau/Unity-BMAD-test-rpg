@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_TentMate_Champion
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: I beat Cassius in the pit.
+  text: I beat Cesare in the pit.
   nextNode: {fileID: 11400000, guid: a8a98b136a43ea24d86b6538a179a0a3, type: 2}
   _voiced: 0
   _delivery: 0

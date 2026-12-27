@@ -64,17 +64,17 @@ namespace Tests.EditMode
             _cleanup.Add(quest);
             quest.questId = "CountedTwice";
             quest.title = "Counted Twice";
-            quest.giver = "Reeve Pell";
+            quest.giver = "Reeve Tellier";
             quest.startPart = Part(_start, "The barn is short every dawn.");
             quest.steps = new List<QuestStep>
             {
                 Step("Ask around the farm.", Part(_a1, "Pim says nobody watches."), Part(_a2, "Gerrit doubts a worker.")),
-                Step("Ask the cook.", Part(_b1, "Aldric says after midnight.")),
-                Step("Wait by the tithe barn after midnight.", Part(_c1, "I caught Venn.")),
+                Step("Ask the cook.", Part(_b1, "Aldo says after midnight.")),
+                Step("Wait by the tithe barn after midnight.", Part(_c1, "I caught Vogel.")),
             };
-            quest.notes = new List<QuestPart> { Part(_note, "Venn lost his key.") };
-            quest.completedParts = new List<QuestPart> { Part(_done, "I gave Pell the name.") };
-            quest.failedParts = new List<QuestPart> { Part(_failed, "Pell is dead.") };
+            quest.notes = new List<QuestPart> { Part(_note, "Vogel lost his key.") };
+            quest.completedParts = new List<QuestPart> { Part(_done, "I gave Tellier the name.") };
+            quest.failedParts = new List<QuestPart> { Part(_failed, "Tellier is dead.") };
             return quest;
         }
 
@@ -101,7 +101,7 @@ namespace Tests.EditMode
             Set(_start); Set(_a1); Set(_a2); Set(_b1);
             CollectionAssert.AreEqual(new[]
             {
-                "The barn is short every dawn.", "Pim says nobody watches.", "Gerrit doubts a worker.", "Aldric says after midnight.",
+                "The barn is short every dawn.", "Pim says nobody watches.", "Gerrit doubts a worker.", "Aldo says after midnight.",
             }, Paragraphs(quest));
             Assert.AreEqual("Wait by the tithe barn after midnight.", JournalPageModel.NextLead(quest));
         }
@@ -122,7 +122,7 @@ namespace Tests.EditMode
             Set(_note);
             Assert.AreEqual(0, Paragraphs(quest).Count, "not started: no note");
             Set(_start); Set(_a1);
-            CollectionAssert.AreEqual(new[] { "The barn is short every dawn.", "Pim says nobody watches.", "Venn lost his key." },
+            CollectionAssert.AreEqual(new[] { "The barn is short every dawn.", "Pim says nobody watches.", "Vogel lost his key." },
                 Paragraphs(quest));
         }
 
@@ -132,9 +132,9 @@ namespace Tests.EditMode
             var quest = CountedTwice();
             Set(_start); Set(_a1); Set(_done);
             var list = Paragraphs(quest);
-            Assert.AreEqual("I gave Pell the name.", list[list.Count - 1]);
+            Assert.AreEqual("I gave Tellier the name.", list[list.Count - 1]);
             Assert.IsNull(JournalPageModel.NextLead(quest));
-            Assert.AreEqual("Reeve Pell · done", JournalPageModel.StateLine(quest.giver, JournalPageModel.StateWord(quest)));
+            Assert.AreEqual("Reeve Tellier · done", JournalPageModel.StateLine(quest.giver, JournalPageModel.StateWord(quest)));
         }
 
         [Test]
@@ -142,7 +142,7 @@ namespace Tests.EditMode
         {
             var quest = CountedTwice();
             Set(_start); Set(_failed);
-            CollectionAssert.AreEqual(new[] { "The barn is short every dawn.", "Pell is dead." }, Paragraphs(quest));
+            CollectionAssert.AreEqual(new[] { "The barn is short every dawn.", "Tellier is dead." }, Paragraphs(quest));
             Assert.IsNull(JournalPageModel.NextLead(quest));
             Assert.AreEqual(JournalPageModel.FailedWord, JournalPageModel.StateWord(quest));
         }
@@ -172,7 +172,7 @@ namespace Tests.EditMode
         {
             var quest = CountedTwice();
             Set(_b1); Set(_note); Set(_done);
-            CollectionAssert.AreEqual(new[] { "Aldric says after midnight.", "I gave Pell the name." }, Paragraphs(quest),
+            CollectionAssert.AreEqual(new[] { "Aldo says after midnight.", "I gave Tellier the name." }, Paragraphs(quest),
                 "listed under Done: no start entry, no notes, but its entries");
         }
 
@@ -188,7 +188,7 @@ namespace Tests.EditMode
         [Test]
         public void StateLine_GiverOrStateAlone()
         {
-            Assert.AreEqual("Reeve Pell · in progress", JournalPageModel.StateLine("Reeve Pell", JournalPageModel.InProgressWord));
+            Assert.AreEqual("Reeve Tellier · in progress", JournalPageModel.StateLine("Reeve Tellier", JournalPageModel.InProgressWord));
             Assert.AreEqual("in progress", JournalPageModel.StateLine("", JournalPageModel.InProgressWord));
             Assert.AreEqual("in progress", JournalPageModel.StateLine(null, JournalPageModel.InProgressWord));
         }

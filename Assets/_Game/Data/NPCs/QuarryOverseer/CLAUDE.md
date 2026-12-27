@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/QuarryOverseer
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Overseer Dace — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Overseer Krantz — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Overseer Dace |
-| **Nickname / Known As** | Dace |
+| **Name** | Overseer Krantz |
+| **Nickname / Known As** | Krantz |
 | **Profession** | Quarry manager: Company overseer of the Stone Quarry (area-002) |
 | **Faction / Affiliation** | The Company (`Faction_Company`) |
 | **Location** | By the sledge on the quarry floor, all day |
@@ -41,16 +41,16 @@
 | **Taboo Topics** | The south-face cut and the men he took into it |
 
 **Sample line:**
-> "Meet your tally and you eat. Miss it and you owe, and I don't forget a debt any more than Voss does."
+> "Meet your tally and you eat. Miss it and you owe, and I don't forget a debt any more than Brossard does."
 
 ---
 
 ## Background
 
-Dace was a mason before the Company made him an overseer, and he still respects good stonework more than any person. He
+Krantz was a mason before the Company made him an overseer, and he still respects good stonework more than any person. He
 opened a new cut behind the crack in the south face with his trusted cutters, then the Company sealed it with a locked
 door. He keeps the men away from it as "Company business" and dismisses their stories about it, but never explains it.
-He takes orders from Warden Voss. He is the way into the quarry's work and, later, the sealed passage (quest-002, with
+He takes orders from Warden Brossard. He is the way into the quarry's work and, later, the sealed passage (quest-002, with
 npc-009).
 
 ## Dialogue Writing Rules (NPC-specific)

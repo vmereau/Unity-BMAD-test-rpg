@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Cook_Tally
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Who buys Pell's grain?
+  text: Who buys Tellier's grain?
   nextNode: {fileID: 11400000, guid: 0a3a92db96c91bc4cb201f20a6d267b2, type: 2}
   _id: 42a8fc47f16b3dd4f8df98a88af955a0
   dialogueFact: {fileID: 0}

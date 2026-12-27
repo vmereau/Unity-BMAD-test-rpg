@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_Fort_Lied_Sheet
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You told me Odo was up there, friend. I think you were being kind to me. A guard read the others' names off a sheet, so if you want to know where they went, find out who wrote it.
+  text: You told me Luc was up there, friend. I think you were being kind to me. A guard read the others' names off a sheet, so if you want to know where they went, find out who wrote it.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_QuarryWorker_SouthFace_4
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: There's one guard on the quarry at night, and he falls asleep before his fire does. Then one morning Odo's bedroll was cold, and there was a door over the crack, Company timber with an iron lock. They'd put it up while we slept.
+  text: There's one guard on the quarry at night, and he falls asleep before his fire does. Then one morning Luc's bedroll was cold, and there was a door over the crack, Company timber with an iron lock. They'd put it up while we slept.
   nextNode: {fileID: 11400000, guid: 6b7c71c8d44c28745b4caba957a919f1, type: 2}
   _voiced: 0
   _delivery: 0

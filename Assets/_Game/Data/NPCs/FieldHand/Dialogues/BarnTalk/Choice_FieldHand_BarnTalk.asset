@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_FieldHand_BarnTalk
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Pell checks the lock morning and night, and that's all he checks. Once the gang's out on the strips there's nobody watching it at all. Someone could sneak in easy when no one's looking.
+  text: Tellier checks the lock morning and night, and that's all he checks. Once the gang's out on the strips there's nobody watching it at all. Someone could sneak in easy when no one's looking.
   nextNode: {fileID: 0}
   _id: 778a7321249cbf9438c2e7a9c570ec22
   choices:

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Cook_Beer_OsgarSent
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: There you are. I still owe Osgar for a crate of salt, so the other half is on me. Tell him we're square now, would you?
+  text: There you are. I still owe Basile for a crate of salt, so the other half is on me. Tell him we're square now, would you?
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

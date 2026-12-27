@@ -11,7 +11,7 @@ namespace Game.World
     /// <see cref="ArrivalSequenceSO.completedFact"/>, two guards escort the player from the arrival gate down the lane to the
     /// stage (free walk: they wait for a lagging player, warn then brawl a straying one; a player knocked out on the way is
     /// moved to the stage). There the player is held in place, the Warden gives a forced speech, then knocks the worker
-    /// (Tam) out in a real non-lethal brawl. Part 2 (spec-area-1-arrival-hut-briefing): the Warden and Tam go back to their
+    /// (Fabien) out in a real non-lethal brawl. Part 2 (spec-area-1-arrival-hut-briefing): the Warden and Fabien go back to their
     /// routines, the guards escort the player on to their hut with the same rules, and the tent mate (Hobb) opens a forced
     /// briefing that ends on his topic list. When it closes, the guards and Hobb go back to their routines and the fact is
     /// set. The participants' <see cref="NpcRoutine"/>s are suspended meanwhile; the brains stay the only movers. Saving is
@@ -38,7 +38,7 @@ namespace Game.World
         [SerializeField] private EntityBrain _guardLeft;
         [SerializeField] private EntityBrain _guardRight;
         [SerializeField] private EntityBrain _warden;
-        [Tooltip("The worker beaten on the stage (Tam). Passive, so he never hits back.")]
+        [Tooltip("The worker beaten on the stage (Fabien). Passive, so he never hits back.")]
         [SerializeField] private EntityBrain _victim;
         [Tooltip("The tent mate (Hobb) who briefs the player at the hut.")]
         [SerializeField] private EntityBrain _tentMate;
@@ -482,7 +482,7 @@ namespace Game.World
 
         // --- Hut ---
 
-        // The stage is over: the Warden and Tam go back to their routines (Tam gets up, then walks to the campfire), the
+        // The stage is over: the Warden and Fabien go back to their routines (Fabien gets up, then walks to the campfire), the
         // player is released and the guards lead on to the hut.
         private void StartHutEscort(bool snapStageCast)
         {
@@ -611,7 +611,7 @@ namespace Game.World
             GameLog.Info(TAG, "arrival skipped (dev)");
         }
 
-        // Starts part 2 at once: Warden and Tam on their routines, guards at the stage, player at the watch spot.
+        // Starts part 2 at once: Warden and Fabien on their routines, guards at the stage, player at the watch spot.
         [ContextMenu("Dev: Skip to Hut Escort")]
         private void DevSkipToHutEscort()
         {

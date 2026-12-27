@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/RacketGuard
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Guard Harl — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Guard Zoller — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Guard Harl |
-| **Nickname / Known As** | Harl |
+| **Name** | Guard Zoller |
+| **Nickname / Known As** | Zoller |
 | **Profession** | Armed camp guard and extortionist (npc-007) |
 | **Faction / Affiliation** | The Company |
 | **Location** | Camp exits and the Company yard |
@@ -48,11 +48,11 @@
 
 ## Background
 
-Harl abuses his small authority: he skims food and coin and sells "protection" to new arrivals. The Warden and some guards know. It's pocket money: they
+Zoller abuses his small authority: he skims food and coin and sells "protection" to new arrivals. The Warden and some guards know. It's pocket money: they
 frown on it, but nobody has the time or the wish to confront him. He works
 two exit tolls (spec-racket-guard-exit-toll): the quarry opening by the tally post 06–14 and the wilderness opening
 (bridge head) 14–21; nights outside The Short Measure. The fee is 10 gold per gate, paid once. "Can't pay" works once across
-both gates. Refusing or walking off means a brawl: if the player loses, Harl robs them and that gate counts as paid. If Harl
+both gates. Refusing or walking off means a brawl: if the player loses, Zoller robs them and that gate counts as paid. If Zoller
 loses any fight to the player, he never collects again.
 
 **Fishing:** every night from 21:00 to midnight he fishes alone at the cove on the lake shore

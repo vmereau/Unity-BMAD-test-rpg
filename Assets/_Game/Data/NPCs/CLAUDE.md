@@ -4,6 +4,11 @@
 
 ---
 
+**Names:** `docs/World/naming-rules.md` has the rules and the cast. Most folders keep an older name than the one shown: `Silas/` is Florian, `Wat/` is
+Walter. The shown name is `NPCEntity.entityName`.
+
+---
+
 ## Folder Structure
 
 Each NPC must have its own dedicated subfolder:
@@ -78,8 +83,8 @@ NPC brush the player off while that faction shuns them, without changing its com
 `Faction_Neutral` worker in fights). `_brushOffBarks` overrides the faction's brush-off lines (`FactionSO._brushOffBarks`,
 e.g. `Barks/Barks_Company_BrushOff`). Mark the topics that must stay reachable while shunned on their start node
 (`shunnedAccess`: StoryCritical / QuestInProgress + quest / FineTopic); everything else is hidden. Rules:
-`Scripts/Factions/CLAUDE.md` → Shunned. Service factions so far: Brann and Ketch serve `Faction_Gang` (story 8), and fight for it too (story 9). Fine topics (`FineTopic`): Voss (Company, story 5)
-and Brann (gang, story 8).
+`Scripts/Factions/CLAUDE.md` → Shunned. Service factions so far: Rocco and Ketch serve `Faction_Gang` (story 8), and fight for it too (story 9). Fine topics (`FineTopic`): Brossard (Company, story 5)
+and Rocco (gang, story 8).
 
 Every `NPC_<Name>.asset` also references its own `KilledFact` in `_killedFact` — the **same** asset as the scene
 NPC's `PersistentID` (`PersistentID.Awake` warns on a mismatch). Objects owned by the NPC (`Ownership`) become free to
@@ -116,9 +121,9 @@ how it fights in its lore, not its rank (a crew boss or a gang head who is no tr
 
 | Tier (`_combatStyle`) | Who | `_comboHitsMax` | NPCs |
 |---|---|---|---|
-| `CombatStyle_Untrained` | Workers, civilians, clerks and crew bosses | 2 | BarnWorker, BeatenWorker, CampWorker (all twenty-four), FieldHand, KitchenHand, QuarryWorker (passive, `DetectionRange` 0: they never fight today, except CampWorker `Quarry` and `Field`, who spar in the arena; the tier is ready for the arena), TentMate, TimberBoss, BlackSmith, Cook, Storekeeper, Innkeeper, Doctor, FarmReeve, QuarryOverseer, Ebb (arena rung 1); WarehouseManager keeps 1 (a weak clerk) |
-| `CombatStyle_Trained` | Plain guards, gang men, bandits, hunters | 3 | BarnGuard, DockGuard, GateGuard, RacketGuard, WarehouseGuard, CompanyGuard (both), CampGuard (all eleven), GangDoorman, Silas, StashOwner, LeadHunter, Bandit, Jean (arena rung 3, trainer) |
-| `CombatStyle_Expert` | Veteran fighters who rule by force (Voss) | 4 (fists; armed NPCs are clamped to 3 in code) | Warden |
+| `CombatStyle_Untrained` | Workers, civilians, clerks and crew bosses | 2 | BarnWorker, BeatenWorker, CampWorker (all twenty-four), FieldHand, KitchenHand, QuarryWorker (passive, `DetectionRange` 0: they never fight today, except CampWorker `Quarry` and `Field`, who spar in the arena; the tier is ready for the arena), TentMate, TimberBoss, BlackSmith, Cook, Storekeeper, Innkeeper, Doctor, FarmReeve, QuarryOverseer, Nando (arena rung 1); WarehouseManager keeps 1 (a weak clerk) |
+| `CombatStyle_Trained` | Plain guards, gang men, bandits, hunters | 3 | BarnGuard, DockGuard, GateGuard, RacketGuard, WarehouseGuard, CompanyGuard (both), CampGuard (all eleven), GangDoorman, Florian, StashOwner, LeadHunter, Bandit, Jean (arena rung 3, trainer) |
+| `CombatStyle_Expert` | Veteran fighters who rule by force (Brossard) | 4 (fists; armed NPCs are clamped to 3 in code) | Warden |
 
 `NpcFightingTierTests` fails on an NPC with no tier style or a combo above its tier: a new NPC needs one (`/NPC:create`
 asks). A man between tiers gets his own style asset named `CombatStyle_<Tier>_<Who>` (the test reads the tier from the name),

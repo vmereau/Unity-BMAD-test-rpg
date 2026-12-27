@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FieldHand_Scythe
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Reeve Pell told me two wolves had taken a calf. He said he'd be really grateful if somebody did something about them. So I took my scythe and went up to the meadow.
+  text: Reeve Tellier told me two wolves had taken a calf. He said he'd be really grateful if somebody did something about them. So I took my scythe and went up to the meadow.
   nextNode: {fileID: 11400000, guid: 1f2a124de8e8a8e4fb8b93a5f4551c02, type: 2}
   _voiced: 0
   _delivery: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_Piers_Saw
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Because it takes two men, one on top and one underneath. Emmet is my other man, and he crushed his hand under a log. He can't hold a cup with it, let alone a saw.
+  text: Because it takes two men, one on top and one underneath. Remi is my other man, and he crushed his hand under a log. He can't hold a cup with it, let alone a saw.
   nextNode: {fileID: 11400000, guid: 7c388741e811ebd41b67419ece0dfd1f, type: 2}
   _voiced: 0
   _delivery: 0

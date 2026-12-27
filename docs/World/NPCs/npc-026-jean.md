@@ -47,8 +47,8 @@ the ladder (story 6) and a later companion.
 | NPC | Relationship |
 |-----|-------------|
 | The Kingpin | Holds his winnings; Jean can't leave |
-| Silas | Takes the fees; Jean has no use for him |
-| Ebb | A worker who fights because he must; Jean thinks he'll get hurt |
+| Florian | Takes the fees; Jean has no use for him |
+| Nando | A worker who fights because he must; Jean thinks he'll get hurt |
 
 ---
 

@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Colm
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Colm — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Jordi — read it before writing any dialogue, memory or behaviour for this NPC.
 > World sheet: `docs/World/NPCs/npc-033-colm.md`.
 
 ---
@@ -9,7 +9,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Colm |
+| **Name** | Jordi |
 | **Profession** | Porter of the quay and the fishery yard |
 | **Faction / Affiliation** | None. Not a rebel |
 | **Location** | The quay and the fishery yard 05–19, the canteen at noon, The Short Measure 19–22, asleep in the Shelves 22–05 |

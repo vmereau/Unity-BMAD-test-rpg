@@ -18,7 +18,7 @@
 
 ## Identity
 
-Carpenter of the timber yard. He set the camp's bones until Lambert Sayle came, and still makes the crutches and the coffins.
+Carpenter of the timber yard. He set the camp's bones until Lambert Sorel came, and still makes the crutches and the coffins.
 
 **Looks:** mid-50s, a worker's face (`WorkerG`).
 
@@ -46,8 +46,8 @@ Gives the first favour of the free worker path, and later speaks as a witness.
 
 | NPC | Relationship |
 |-----|-------------|
-| Lambert Sayle | Took over the bones from him; they eat together at noon |
-| Wat | He made him crutches for nothing |
+| Lambert Sorel | Took over the bones from him; they eat together at noon |
+| Walter | He made him crutches for nothing |
 
 ---
 
@@ -55,8 +55,8 @@ Gives the first favour of the free worker path, and later speaks as a witness.
 
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
-| Crutches | from the start | Asks the player to take the crutches to Wat |
-| WhereIsWat | quest started | Where Wat sits |
+| Crutches | from the start | Asks the player to take the crutches to Walter |
+| WhereIsWat | quest started | Where Walter sits |
 | CrutchesGiven / CrutchesCharged | crutches delivered | His last word, kind or angry |
 
 ---

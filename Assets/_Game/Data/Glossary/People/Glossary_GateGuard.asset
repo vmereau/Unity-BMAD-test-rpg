@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_GateGuard
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Edwy Marl
+  _displayName: Emil Maurer
   _group: The Company
   _role: guard on the wilderness gate
   _npc: {fileID: 11400000, guid: 505dc562225618441a7e8620ae2e4709, type: 2}

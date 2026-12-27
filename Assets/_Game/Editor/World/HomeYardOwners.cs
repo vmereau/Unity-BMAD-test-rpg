@@ -11,9 +11,9 @@ using UnityEngine;
 namespace Game.Editor.World
 {
     /// <summary>
-    /// <c>Tools/World/Settle Home Yard Owners</c>: gives Tam, Pim and Gerrit, and Bren their huts
+    /// <c>Tools/World/Settle Home Yard Owners</c>: gives Fabien, Pim and Gerrit, and Stefan their huts
     /// (<see cref="HomeYardHomes"/>): an owned bed each (Pim's and Gerrit's existing ones move in), an owned box with a
-    /// little loot, the shell's restricted area switched on for its owners, and Sleep blocks in Tam's and Bren's
+    /// little loot, the shell's restricted area switched on for its owners, and Sleep blocks in Fabien's and Stefan's
     /// routines. An authoring command on hand-owned objects (it uses <c>GameObject.Find</c>), rerunnable: the same poses
     /// and values, no duplicates. Checks everything before changing anything; never saves, never bakes.
     /// </summary>
@@ -217,7 +217,7 @@ namespace Game.Editor.World
             SetOwner(bed.gameObject, owner);
 
             // The prefab has neither point: every bed in the scene carries them as added children (Hobb's, the tithe
-            // barn's, Tob's), with these poses.
+            // barn's, Tonio's), with these poses.
             var points = new SerializedObject(component);
             Transform approach = Point(bed, points.FindProperty("_npcApproach"), "NpcApproach", ApproachOnPlusZ, APPROACH_YAW);
             Point(bed, points.FindProperty("_npcSleepAnchor"), "NpcSleepAnchor", SleepAnchor, 270f);

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_Silas
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Silas
+  _displayName: Florian
   _group: The pit
   _role: organiser of the fights
   _npc: {fileID: 11400000, guid: b8663da3caf5903468d3d97a308b37b8, type: 2}

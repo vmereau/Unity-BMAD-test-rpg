@@ -22,7 +22,7 @@ namespace Game.Glossary
         [SerializeField] private GlossaryKind _kind;
         [Tooltip("Name on the row and the page title.")]
         [SerializeField] private string _displayName;
-        [Tooltip("Heading the row sits under (The Company, Brann's Crew, The camp, The valley…). Heading order = catalog order.")]
+        [Tooltip("Heading the row sits under (The Company, Rocco's Crew, The camp, The valley…). Heading order = catalog order.")]
         [SerializeField] private string _group;
         [Tooltip("People only: the role on the page line, after the group (\"reeve of the farm\").")]
         [SerializeField] private string _role;

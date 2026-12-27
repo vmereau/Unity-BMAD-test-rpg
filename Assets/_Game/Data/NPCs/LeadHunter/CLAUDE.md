@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/LeadHunter
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Corvin Ash — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Esteban Ibarra — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Corvin Ash (npc-010) |
+| **Name** | Esteban Ibarra (npc-010) |
 | **Nickname / Known As** | Lead Hunter |
 | **Profession** | Lead hunter and manager of the Hunting Grounds (area-004) |
 | **Faction / Affiliation** | The Company in name only (`Faction_Company`); independent-minded |
@@ -47,7 +47,7 @@
 
 ## Background
 
-Ash keeps the Company fed and in return is mostly left alone, which suits him. He tolerates Warden Voss and the arrow
+Ash keeps the Company fed and in return is mostly left alone, which suits him. He tolerates Warden Brossard and the arrow
 count. Something has been taking his snares whole, stakes and all, and leaving no tracks he knows. He is a seed of the
 independent path (with npc-004, the hunter across the river).
 
@@ -59,7 +59,7 @@ independent path (with npc-004, the hunter across the river).
 
 ## Quest Role — WolvesAtTheFarm (`docs/World/Quests/WolvesAtTheFarm.md`)
 
-`Wolves`: why Pell's letters had no answer (too few men who can handle a wolf), plus a tip on the way round to the den.
+`Wolves`: why Tellier's letters had no answer (too few men who can handle a wolf), plus a tip on the way round to the den.
 Open while the quest runs and a wolf is alive.
 
 ---

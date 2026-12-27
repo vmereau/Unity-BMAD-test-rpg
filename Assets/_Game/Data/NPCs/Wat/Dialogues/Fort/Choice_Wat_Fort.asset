@@ -19,7 +19,7 @@ MonoBehaviour:
   _mood: 0
   _id: f863e87c9c9dd624aa83a746c3e9f0c9
   choices:
-  - text: Don't go, Wat.
+  - text: Don't go, Walter.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 11400000, guid: f45205632ea8a5d4ba1cfe269e30504d, type: 2}
     closesDialogue: 0

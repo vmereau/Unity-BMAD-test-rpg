@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FarmReeve_Wolves_Letters
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: And if your work takes you up to the hunting camp, you might ask Corvin Ash whether he had my letters. Both of them. I kept copies.
+  text: And if your work takes you up to the hunting camp, you might ask Esteban Ibarra whether he had my letters. Both of them. I kept copies.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

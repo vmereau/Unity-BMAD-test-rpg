@@ -76,5 +76,5 @@ For `Scenes/Sandbox.unity` (play scenario Test Sandbox; `Scenes/CLAUDE.md` → S
 - `SandboxShopStock` — pure rule for the merchant's stock: every `ItemCatalog` item except gold, quest items and keys
   (`ItemSO.CanPlayerPart`), default 5, per-item overrides (`SandboxShopStockTests`). Applied by
   `Editor/Sandbox/SandboxShopStockTool` (`Tools/Sandbox/Restock Merchant`, arrows 50, lockpicks 20) through
-  `NpcShopEditor.SetStock`; rerun after adding catalog items. Story items not flagged `isQuestItem` (Odo's ring, the gang
+  `NpcShopEditor.SetStock`; rerun after adding catalog items. Story items not flagged `isQuestItem` (Luc's ring, the gang
   bundle) are sold too.

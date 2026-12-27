@@ -29,7 +29,7 @@ don't have. They speak only through the crowd's lines (`Data/Arena/Barks/Barks_C
 | What | Value |
 |------|-------|
 | Scene | StartingTown `NPCs/Workers/CampWorker_Quarry` / `_Timber` / `_Field` (routines: `Scripts/AI/NPC/CLAUDE.md` → routine cast) |
-| Sparring | `Quarry` and `Field` take turns in the ring with Ebb and Gorm, 19–23 (`Scripts/World/Arena/CLAUDE.md` → Sparring). So `_detectionRange` 8, the only two of these workers who fight back when attacked; the others are passive (0) |
+| Sparring | `Quarry` and `Field` take turns in the ring with Nando and Gregor, 19–23 (`Scripts/World/Arena/CLAUDE.md` → Sparring). So `_detectionRange` 8, the only two of these workers who fight back when attacked; the others are passive (0) |
 | Crowd | Spectators 5–7 of `Data/Arena/ArenaCrowd_Area1` (`Scripts/World/Arena/CLAUDE.md` → Crowd) |
 | Head | Borrowed, kept apart from the faces round the pit: Quarry `CookTalking` (Weathered), Timber `TobTalking` (Fair), Field `TamTalking` (Deep) |
 | Voice | Temporary pool voices: Quarry `Voice_Male3_Philip`, Timber `Voice_Male1_Wyatt`, Field `Voice_Male2_Sawyer`; lines unrecorded |
@@ -75,7 +75,7 @@ never in one site, group, table or home:
 
 `Timber7` is **Marten**, the carpenter the doctor's lines speak of. He has a name, a sheet and dialogues: his asset lives in `Data/NPCs/Carpenter/`.
 
-`Timber4` is **Emmet** (`Data/NPCs/Emmet/`), `Timber5` is **Piers** (`Data/NPCs/Piers/`) and `Dock1` is **Colm** (`Data/NPCs/Colm/`): sheet, name and
+`Timber4` is **Remi** (`Data/NPCs/Emmet/`), `Timber5` is **Sylvain** (`Data/NPCs/Piers/`) and `Dock1` is **Jordi** (`Data/NPCs/Colm/`): sheet, name and
 dialogues of their own, the same object in the scene.
 
 The three crowd workers now work at their spots (Mine / Chop / Harvest) instead of standing; their pit evening is unchanged.

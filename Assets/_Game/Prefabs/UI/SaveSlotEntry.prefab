@@ -486,7 +486,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Alderath Camp \xB7 Level 4 \xB7 12/12/2026 20:51 \xB7 played 6:19"
+  m_text: "Altenau Camp \xB7 Level 4 \xB7 12/12/2026 20:51 \xB7 played 6:19"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
   m_sharedMaterial: {fileID: 5753959678911341096, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}

@@ -53,12 +53,15 @@ After creation, check Unity console for errors (`read_console`).
 Walk the user through each section of `NPC_IDENTITY_TEMPLATE.md`. Group the questions into logical rounds to avoid overwhelming the user. For each field, state what it is for and give a brief example.
 
 ### Round A — Core Identity
+
+Read `docs/World/naming-rules.md` first. Propose two or three names that follow it (real European names, no two people sharing their first two
+letters, none from the banned list), refuse one that breaks it, and add the chosen name to its table.
 Ask all of these together (the user can answer in one message):
 
 > "Let's fill in the core identity. Answer what you know — you can leave anything blank for now.
 >
-> 1. **Full name** (e.g. "Edric the Greysmith")
-> 2. **Nickname / known as** (e.g. "Edric", "the Old Smith")
+> 1. **Full name** (e.g. "Rainer the Greysmith")
+> 2. **Nickname / known as** (e.g. "Rainer", "the Old Smith")
 > 3. **Profession** (e.g. "Blacksmith", "Town Guard")
 > 4. **Faction / affiliation** (e.g. "Merchant Guild", "Unaffiliated")
 > 5. **Location** (where is this NPC found?)

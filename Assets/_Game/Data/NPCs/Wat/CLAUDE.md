@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Wat
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Wat — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Walter — read it before writing any dialogue, memory or behaviour for this NPC.
 > World sheet: `docs/World/NPCs/npc-031-wat.md`.
 
 ---
@@ -9,8 +9,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Wat |
-| **Nickname / Known As** | Wat |
+| **Name** | Walter |
+| **Nickname / Known As** | Walter |
 | **Profession** | Quarryman, out of work since his back gave out |
 | **Faction / Affiliation** | None. **Not a rebel, and he knows nothing about Hobb** |
 | **Location** | The Wretches' Corner: on the log by the shared fire 06–22, asleep in the lean-to beside it 22–06 |
@@ -48,7 +48,7 @@
 
 ## Background
 
-He cut stone at the quarry until a block came off the sledge while he was holding the rope. The Company gave his bed to the man who took his place and moved him to the Wretches' Corner. He crawled to the water barrel until Marten's crutches came (`PairOfCrutches`). Harl takes his purse in `WhatHarlTook`, and he is on the fort's list in `BetterWorkBetterFood`.
+He cut stone at the quarry until a block came off the sledge while he was holding the rope. The Company gave his bed to the man who took his place and moved him to the Wretches' Corner. He crawled to the water barrel until Marten's crutches came (`PairOfCrutches`). Zoller takes his purse in `WhatHarlTook`, and he is on the fort's list in `BetterWorkBetterFood`.
 
 ---
 

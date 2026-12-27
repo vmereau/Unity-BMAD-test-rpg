@@ -469,7 +469,7 @@ namespace Game.Editor.World
         /// the three hut 28s, the two tarps, the graybox fire), stands the prefab as <c>MafiaZone/GangCorner</c> when
         /// it is not there yet (an instance already there is left alone: its pieces are the user's to move), rebuilds
         /// each piece's kit props and beds under its <c>Goods</c> child, cuts the cellar's holes in the terrain, hangs
-        /// the door in the den's back wall, moves Ketch's bed and bottle into his room and Silas's and Cassius's night
+        /// the door in the den's back wall, moves Ketch's bed and bottle into his room and Florian's and Cesare's night
         /// spots into the long room, and adds the cellar's box to <c>RA_BossCompound</c> when it has none. After
         /// moving a piece by hand, run it again: the door, the bed, the bottle and the spots follow. Everything is
         /// checked before anything changes; it never saves and never bakes.
@@ -556,7 +556,7 @@ namespace Game.Editor.World
                 Keep(door);
             }
 
-            // Ketch's bed and his bottle, Silas's and Cassius's night spots: each follows its piece
+            // Ketch's bed and his bottle, Florian's and Cesare's night spots: each follows its piece
             Follow(pieces, facts.Anchors["ketchBed"], bed.transform, false, notes);
             if (bottle != null) Follow(pieces, facts.Anchors["ketchShelf"], bottle.transform, true, notes);
             else notes.Add($"{KETCH_BOTTLE} not found (taken out of the scene?): nothing put on Ketch's shelf");

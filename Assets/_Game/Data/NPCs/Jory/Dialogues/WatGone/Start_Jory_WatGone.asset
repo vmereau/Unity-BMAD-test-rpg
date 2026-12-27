@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Jory_WatGone
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Where's Wat?
+  text: Where's Walter?
   nextNode: {fileID: 11400000, guid: a8d5f248eedf0f64c8ebfa773a50bf6e, type: 2}
   _voiced: 0
   _delivery: 0

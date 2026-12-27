@@ -52,7 +52,7 @@ shows it again when false — only a target **it** hid (`_hiddenByMe`), so anoth
 (spec-fact-driven-npc-removal). Optional `_anyOfFacts` (spec-fact-driven-seizure): hidden while `_fact` **or** any of
 them is true, and a fact event on any of their keys triggers the read; an empty slot warns and is skipped.
 
-- **`_shownWhileTrue`** turns it round: the target shows only while one of the facts is true (what a quest brings: Wat's crutches,
+- **`_shownWhileTrue`** turns it round: the target shows only while one of the facts is true (what a quest brings: Walter's crutches,
   `WretchesShelves/Seats/WatCrutches`). Leave the target active in the scene; `Start` hides it.
 - Read through `WorldStateManager.GetFact` on `Start`, on `OnWorldFactChanged` (key match) and every `_pollInterval`
   (1 s): Quest / Skill / Stat facts raise no fact event. An `ElapsedFact` raises its event when its delay ends
@@ -62,7 +62,7 @@ them is true, and a fact event on any of their keys triggers the read; an empty 
 - Sits on a parent of the target, so it keeps listening. Facts load before the region, so `Start` covers a load.
   Without Core the target stays until one loads.
 - **NPC target** (`EntityHealth` on `_target` itself — a wrapper with the entity below logs an error and is treated as
-  a blocker; e.g. Venn / Pim leaving 12 h after a report): never touched once dead (`IsDead` or its `KilledFact` set:
+  a blocker; e.g. Vogel / Pim leaving 12 h after a report): never touched once dead (`IsDead` or its `KilledFact` set:
   corpse and loot stay with `PersistentID` / `SaveableObject`), **waits** while `EntityBrain.IsInCombat`,
   `IsChasingThief` (Pursuing / Confronting: not combat, and the scold line has no requester to close) or
   `IsUnconscious` (re-checked by the poll), then `NPCPresence.RequestDialogueClose()` (closes its dialogue and its
@@ -106,11 +106,11 @@ none (warning; also when the destination refuses part of it). Then it sets `_don
 ## FactStock / FactStockRules
 
 Adds `_items` (`{item, count}` entries) to `_inventory` once **any** of `_facts` is true, then sets `_doneFact`
-(WorldFact) and disables itself (spec-cook-beer-shop; root `Cook_LockpickStock`: Aldric's lockpicks join his shop
-once `SkillFact_BeginnerLockpicking_Learned` is true; `NPCs/Company/Storekeeper_WeaponStock`: Keel's bow, arrows and Flamberge
+(WorldFact) and disables itself (spec-cook-beer-shop; root `Cook_LockpickStock`: Aldo's lockpicks join his shop
+once `SkillFact_BeginnerLockpicking_Learned` is true; `NPCs/Company/Storekeeper_WeaponStock`: Conti's bow, arrows and Flamberge
 once `FactionMemberFact_Company` is true, spec-starter-weapons). `FactSeizure`'s twin: same done-fact memory, `IsLoading` skip
 (the saved inventory lands one frame after the region), save block between a matching fact event and the stock, 1 s
-poll for computed facts (a `SkillFact` raises no event, so Aldric's grant gets no save block: a save in that second
+poll for computed facts (a `SkillFact` raises no event, so Aldo's grant gets no save block: a save in that second
 holds "skill true, done false" and the grant simply lands again after the load). Entries with no item or a count ≤ 0 are skipped; an inventory
 that takes fewer warns and the rest is dropped. Lives on its own GameObject, not on the NPC. Pure `FactStockRules`
 (`FactStockRulesTests`). Quest Explorer: `_facts` readers (`[Stocks]`), `_doneFact` setter. With `_pickedOriginBelongings` (the origin
@@ -192,7 +192,7 @@ Placed by `SiteLights.Bury`.
 
 ## ClockHearth
 
-A hearth someone works at (Edric's, 6 to 21): a fire during its hours, banked to dim red embers outside them, both with
+A hearth someone works at (Rainer's, 6 to 21): a fire during its hours, banked to dim red embers outside them, both with
 their own colour, intensity and glow on the coals. Polls `GameClock.Active` like `ClockNightLight` and stays out without a
 clock. Start before end, same day (a night shift needs a wrap it doesn't have). Pure `WorkLevel` (`ClockHearthTests`).
 

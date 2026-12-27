@@ -13,8 +13,8 @@ public class PlayerRelationshipTests
     [TestCase(true, false, PlayerRelationshipOverride.Neutral, true, RelationshipTier.Hostile)]    // can't calm a hostile faction
     [TestCase(false, false, PlayerRelationshipOverride.Faction, false, RelationshipTier.Neutral)]
     [TestCase(false, true, PlayerRelationshipOverride.Faction, false, RelationshipTier.Friendly)]  // allied faction
-    [TestCase(false, false, PlayerRelationshipOverride.Friendly, true, RelationshipTier.Friendly)] // Tam fed
-    [TestCase(false, false, PlayerRelationshipOverride.Friendly, false, RelationshipTier.Neutral)] // Tam not fed yet
+    [TestCase(false, false, PlayerRelationshipOverride.Friendly, true, RelationshipTier.Friendly)] // Fabien fed
+    [TestCase(false, false, PlayerRelationshipOverride.Friendly, false, RelationshipTier.Neutral)] // Fabien not fed yet
     [TestCase(false, true, PlayerRelationshipOverride.Friendly, false, RelationshipTier.Friendly)] // falls back to faction
     [TestCase(false, true, PlayerRelationshipOverride.Neutral, true, RelationshipTier.Neutral)]    // override beats alliance
     [TestCase(false, true, PlayerRelationshipOverride.Neutral, false, RelationshipTier.Friendly)]
@@ -25,8 +25,8 @@ public class PlayerRelationshipTests
     }
 
     // spec-faction-7-join-the-company: only a personal (override) friend lets a pickpocket go, never standing alone.
-    [TestCase(false, PlayerRelationshipOverride.Friendly, true, true)]   // Tam fed
-    [TestCase(false, PlayerRelationshipOverride.Friendly, false, false)] // Tam not fed yet
+    [TestCase(false, PlayerRelationshipOverride.Friendly, true, true)]   // Fabien fed
+    [TestCase(false, PlayerRelationshipOverride.Friendly, false, false)] // Fabien not fed yet
     [TestCase(false, PlayerRelationshipOverride.Faction, false, false)]  // a fellow member: Friendly from standing only
     [TestCase(false, PlayerRelationshipOverride.Neutral, true, false)]
     [TestCase(true, PlayerRelationshipOverride.Friendly, true, false)]   // hostile beats the override

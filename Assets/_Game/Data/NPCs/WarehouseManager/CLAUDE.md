@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/WarehouseManager
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Osgar Pruitt — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Basile Perrin — read it before writing any dialogue, memory or behaviour for this NPC.
 >
 > Giver of the Company trust quests (`docs/World/Quests/ManagersBottle.md` → `WarehouseInventory.md`, then the key in
 > `WarehouseCellar.md`), npc-023. Placed in StartingTown (spec-place-warehouse-manager).
@@ -11,8 +11,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Osgar Pruitt |
-| **Nickname / Known As** | Osgar; "the clerk", "the warehouse clerk" (Voss: "a drinker, but an honest one") |
+| **Name** | Basile Perrin |
+| **Nickname / Known As** | Basile; "the clerk", "the warehouse clerk" (Brossard: "a drinker, but an honest one") |
 | **Profession** | The Company's warehouse clerk: keeps the counts, signs for the cargo that leaves on the barges, holds the warehouse keys (tally room, cellar) |
 | **Faction / Affiliation** | The Company (`Faction_Company`; co-owner of `RA_Warehouse`, restricted 21–06) |
 | **Location** | Dock warehouse: the tally desk 06–21, the dock end of the warehouse ramp's top 10–11 and 16–17 (watching the quay), sleeps in the tally room 21–06 |
@@ -50,7 +50,7 @@
 
 ## Background
 
-Osgar has kept the Company's books for most of his working life and came out to the camp to keep the warehouse's.
+Basile has kept the Company's books for most of his working life and came out to the camp to keep the warehouse's.
 Somewhere between the barges and the long nights in the tally room the beer stopped being a habit and became the
 thing that steadies his pen. He is still honest, still exact once his hands are still, and he would rather die than
 sign for a short count. He has no idea the cellar under his own desk feeds a smugglers' tunnel.
@@ -69,6 +69,6 @@ sign for a short count. He has no idea the cellar under his own desk feeds a smu
 | Asset | Path |
 |-------|------|
 | Stats / equipment | `NPC_WarehouseManager`: level 4, armour 0, 70 HP, 8 damage, no `_startingEquipment` (a clerk: no armour, no weapon) |
-| Quest role | `ManagersBottle` (giver: Help, Bottle, gate GateNoMoney; Help's "I've got one on me.", shown only while holding `Item_Beer`, hands it in on the spot: `Bottle_Accepted` + `Bottle_Given` via `extraFacts`), `WarehouseInventory` (giver: Inventory, InventoryReport, gates GateCountedClean / GateCountedTaken; owns the four cargo crates), `WarehouseCellar` (lends `Key_WarehouseCellar` only after the honest inventory report, `DialogueFact_WarehouseManager_Inventory_Clean`; a lie completes WarehouseInventory at 75 XP instead of 150 but never earns the key). Pointer to Voss's Company audience: one-shot "How are the books, Osgar?" (`Dialogues/AudiencePointer/`, same gate as the audience, closed by its own fact, `DialogueFact_Warden_Audience_Heard` or `QuestFact_CompanyAudience_Failed`; worded for both the honest and the lying inventory report). Memories `Mem_WarehouseManager_*`, facts `DialogueFact_WarehouseManager_*` (see the specs) |
-| Scene | StartingTown root `WarehouseManager` (`NPC_base Variant` + `NpcRoutine`): `Ramp` 10–11 / 16–17 `Spot_WarehouseManager_Ramp` (landing's dock end, facing the quay), `Desk` 06–21 `Spot_WarehouseManager_Desk` (tally room), `Sleep` 21–06 in `CompanyTrust/WarehouseManagerBed` (tally room, owned, "Osgar's bed"). Co-owner of `RA_Warehouse` with the Warehouse Guard (restricted 21–06 only, so the player reaches his desk by day). Details: `Scenes/STARTING_TOWN.md` → Company trust |
+| Quest role | `ManagersBottle` (giver: Help, Bottle, gate GateNoMoney; Help's "I've got one on me.", shown only while holding `Item_Beer`, hands it in on the spot: `Bottle_Accepted` + `Bottle_Given` via `extraFacts`), `WarehouseInventory` (giver: Inventory, InventoryReport, gates GateCountedClean / GateCountedTaken; owns the four cargo crates), `WarehouseCellar` (lends `Key_WarehouseCellar` only after the honest inventory report, `DialogueFact_WarehouseManager_Inventory_Clean`; a lie completes WarehouseInventory at 75 XP instead of 150 but never earns the key). Pointer to Brossard's Company audience: one-shot "How are the books, Basile?" (`Dialogues/AudiencePointer/`, same gate as the audience, closed by its own fact, `DialogueFact_Warden_Audience_Heard` or `QuestFact_CompanyAudience_Failed`; worded for both the honest and the lying inventory report). Memories `Mem_WarehouseManager_*`, facts `DialogueFact_WarehouseManager_*` (see the specs) |
+| Scene | StartingTown root `WarehouseManager` (`NPC_base Variant` + `NpcRoutine`): `Ramp` 10–11 / 16–17 `Spot_WarehouseManager_Ramp` (landing's dock end, facing the quay), `Desk` 06–21 `Spot_WarehouseManager_Desk` (tally room), `Sleep` 21–06 in `CompanyTrust/WarehouseManagerBed` (tally room, owned, "Basile's bed"). Co-owner of `RA_Warehouse` with the Warehouse Guard (restricted 21–06 only, so the player reaches his desk by day). Details: `Scenes/STARTING_TOWN.md` → Company trust |
 | KilledFact | `Data/Enemies/StartingTown/Generic/KilledFact_WarehouseManager`, on both the scene `PersistentID` and `NPC_WarehouseManager._killedFact` |

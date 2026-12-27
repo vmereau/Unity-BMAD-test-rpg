@@ -16,7 +16,7 @@ MonoBehaviour:
   _hand: 2
   _heading: Notice of Work
   _pages:
-  - 'To Overseer Dace, at the quarry.
+  - 'To Overseer Krantz, at the quarry.
 
 
     The fort needs more stone. From this week, the quarry sends up a tenth more blocks.
@@ -26,6 +26,6 @@ MonoBehaviour:
 
 
     Any man who misses his count has the day''s bread added to his debt.'
-  _signature: 'Voss
+  _signature: 'Brossard
 
-    Warden of Alderath Camp'
+    Warden of Altenau Camp'

@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/BarnGuard
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Osric Venn — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Otto Vogel — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,10 +8,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Osric Venn |
-| **Nickname / Known As** | Venn |
+| **Name** | Otto Vogel |
+| **Nickname / Known As** | Vogel |
 | **Profession** | Garrison guard, fields gate post; keeps the second key to the tithe barn for the fort's ration draws |
-| **Faction / Affiliation** | The Company (`Faction_Company`); secretly sells barn grain to the gang through Brann (npc-003) |
+| **Faction / Affiliation** | The Company (`Faction_Company`); secretly sells barn grain to the gang through Rocco (npc-003) |
 | **Location** | Fields gate by day, barracks bunk at night, tithe barn door 00–03 |
 | **Age** | Mid-30s |
 | **Fighting tier** | Trained (`CombatStyle_Trained`), combo up to 3 — `Data/NPCs/CLAUDE.md` → Fighting tier |
@@ -47,8 +47,8 @@
 
 ## Background
 
-Venn has stood the fields gate for two seasons and holds the fort's second key to the tithe barn. He sells two or
-three sacks a week to the gang's black market through Brann, carefully enough that Pell's count is only ever a little
+Vogel has stood the fields gate for two seasons and holds the fort's second key to the tithe barn. He sells two or
+three sacks a week to the gang's black market through Rocco, carefully enough that Tellier's count is only ever a little
 short. He thinks of it as a tax on a Company that taxes everyone.
 
 ## Dialogue Writing Rules (NPC-specific)
@@ -62,7 +62,7 @@ short. He thinks of it as a tax on a Company that taxes everyone.
 ## Quest Role — TitheBarnShortfall (`docs/World/Quests/TitheBarnShortfall.md`)
 
 The thief. Caught at the barn door 00–03 (`WorldFact_TitheBarn_ThiefCaught`), he offers a deal (40 gold, name Pim) or
-is refused. Removed 12 h after Pell hears his name (`ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h`, scene
+is refused. Removed 12 h after Tellier hears his name (`ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h`, scene
 `FactRemovedObject` wrapper). His death fails the quest (`KilledFact_BarnGuard`).
 
 Topics: `NightPatrol` (00–03 via `HourWindowFact_Night_00_03`, until caught: "walking the fields for the fort, back to the camp"), `NightTalk` (by day, quest started + `WorldFact_TitheBarn_VennSeenAtNight`: shushes the player, meet me at the barn door after midnight; replaces `BarnTalk`), `Greeting` (by day, until caught), `BarnTalk` (quest started, until caught: blames the workers, brush-off), `Caught` (deal / refuse; refuse = calm threat, dialogue only), `AfterRefused`, `AfterDeal`, `AfterReported`.

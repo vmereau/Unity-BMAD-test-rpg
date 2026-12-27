@@ -1103,7 +1103,7 @@ namespace Game.AI
         private FactionMember _passiveCheckTarget;
         private bool _passiveCheckResult;
 
-        // A target that never fights back (passive entity, e.g. Tam in the arrival beating) gets no circling — just the
+        // A target that never fights back (passive entity, e.g. Fabien in the arrival beating) gets no circling — just the
         // plain chase-and-swing. The player is never passive. Cached per target (no per-frame GetComponent).
         private bool IsPassiveTarget(FactionMember target)
         {
@@ -1648,7 +1648,7 @@ namespace Game.AI
             PerceptionActive && _perception.CanWitness && IsLive(thief) && _perception.CanSeeTheft(thief);
 
         /// <summary>
-        /// The player was caught pickpocketing this NPC (nothing taken). Friendly through its own override (Tam): a warning
+        /// The player was caught pickpocketing this NPC (nothing taken). Friendly through its own override (Fabien): a warning
         /// bark, nothing recorded; Friendly from standing doesn't count.
         /// Otherwise the catch is recorded; a sleeper wakes (<see cref="WakeByPlayer"/>), an awake mark scolds and glares.
         /// A catch while an earlier one is still inside <see cref="PickpocketConfigSO.repeatWindowHours"/> starts a brawl

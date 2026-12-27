@@ -6,13 +6,13 @@
 > Design with `/quests:design`, build with `/quests:implement PairOfCrutches`, check with `/quests:audit PairOfCrutches`.
 > Path: one of the eight favours of the free worker path (`docs/World/Areas/area-001/free-worker-path.md`).
 
-The carpenter has made crutches for Wat, a quarryman whose back gave out. Take them to him in the Wretches' Corner. It's a
-short walk and a kind word, and it introduces Wat, who matters in `WhatHarlTook` and in the fort investigation.
+The carpenter has made crutches for Walter, a quarryman whose back gave out. Take them to him in the Wretches' Corner. It's a
+short walk and a kind word, and it introduces Walter, who matters in `WhatHarlTook` and in the fort investigation.
 
 ## Story beats
 
 1. **The carpenter** is at his block in the timber yard. He made the crutches for nothing, and he can't take them himself.
-2. **Wat** sits by the fire in the Wretches' Corner. He never asked for them, and worries about paying.
+2. **Walter** sits by the fire in the Wretches' Corner. He never asked for them, and worries about paying.
 3. **The choice:** tell him they're his, or make him pay five coins.
 4. **Afterwards** the carpenter says what he thinks of it. If the player was kind, Hobb thanks him too.
 
@@ -30,7 +30,7 @@ short walk and a kind word, and it introduces Wat, who matters in `WhatHarlTook`
 | `questId` | `PairOfCrutches` |
 | `title` | A Pair of Crutches |
 | `giver` | Marten, the carpenter |
-| `description` | Marten, the camp's carpenter, made a pair of crutches for Wat, a quarryman whose back gave out. Wat can't walk to the timber yard to fetch them. He sits by the fire in the Wretches' Corner. |
+| `description` | Marten, the camp's carpenter, made a pair of crutches for Walter, a quarryman whose back gave out. Walter can't walk to the timber yard to fetch them. He sits by the fire in the Wretches' Corner. |
 
 ---
 
@@ -46,7 +46,7 @@ short walk and a kind word, and it introduces Wat, who matters in `WhatHarlTook`
 | `DialogueFact_Wat_Crutches_Delivered` | `DialogueFact` | Set by both of them (`extraFacts`) |
 | `DialogueFact_Carpenter_CrutchesAfter_Heard` | `DialogueFact` | Either of the carpenter's closing lines played |
 | `WorldFact_Hobb_CrutchesThanks_Played` | `WorldFact` | Hobb's thanks has played (talk opener) |
-| `KilledFact_Wat` | `KilledFact` | Wat dies (shared with `WhatHarlTook`) |
+| `KilledFact_Wat` | `KilledFact` | Walter dies (shared with `WhatHarlTook`) |
 | `QuestFact_PairOfCrutches_Started` / `_Completed` / `_Failed` | `QuestFact` | Computed |
 
 ### Already exists
@@ -62,19 +62,19 @@ short walk and a kind word, and it introduces Wat, who matters in `WhatHarlTook`
 ```
 startPart:
   fact:  DialogueFact_Carpenter_Crutches_Accepted
-  entry: "Marten the carpenter made crutches for Wat, a quarryman whose back gave out. Wat can't come and fetch them, so I said I'd take them to him."
+  entry: "Marten the carpenter made crutches for Walter, a quarryman whose back gave out. Walter can't come and fetch them, so I said I'd take them to him."
 
 completedParts:
   - fact:  DialogueFact_Wat_Crutches_Given
-    entry: "I gave Wat his crutches. He'd been crawling to the water barrel."
+    entry: "I gave Walter his crutches. He'd been crawling to the water barrel."
   - fact:  DialogueFact_Wat_Crutches_Charged
-    entry: "I gave Wat his crutches and took five coins for them. It was his bread money."
+    entry: "I gave Walter his crutches and took five coins for them. It was his bread money."
 
 failedParts:
   - fact:  KilledFact_Wat
-    entry: "Wat is dead. He won't need the crutches."
+    entry: "Walter is dead. He won't need the crutches."
   - fact:  KilledFact_CampWorker_Timber7
-    entry: "Marten is dead. I never told him whether the crutches reached Wat."
+    entry: "Marten is dead. I never told him whether the crutches reached Walter."
 ```
 
 ---
@@ -83,8 +83,8 @@ failedParts:
 
 ```
 steps:
-  - title: "Crutches for Wat"
-    description: "Take the crutches to Wat. He sits by the fire in the Wretches' Corner."
+  - title: "Crutches for Walter"
+    description: "Take the crutches to Walter. He sits by the fire in the Wretches' Corner."
     parts:
       - fact:  DialogueFact_Wat_Crutches_Delivered
         entry: ""
@@ -98,7 +98,7 @@ steps:
 reads:   none. The favour is offered from the start of the game.
 read_by:
   - the favour count (four of eight): counts on DialogueFact_Wat_Crutches_Given
-  - WhatHarlTook: same Wat. Hobb's words there fit whether the player knows him or not
+  - WhatHarlTook: same Walter. Hobb's words there fit whether the player knows him or not
 ```
 
 ---
@@ -118,7 +118,7 @@ npcs:
         dialogue_topic: Crutches
         dialogue:
           - Player: "What are you making?"
-          - NPC: "Crutches. They're for Wat, a quarryman. His back gave out, so they moved him to the Wretches' Corner. He's been crawling to the water barrel since."
+          - NPC: "Crutches. They're for Walter, a quarryman. His back gave out, so they moved him to the Wretches' Corner. He's been crawling to the water barrel since."
           - NPC (choice prompt): "They're finished, but I've two coffins to do before dark, and he'll be asleep by the time I'm done. Would you take them to him?"
           - Player: "I'll take them to him."     → A  [sets: DialogueFact_Carpenter_Crutches_Accepted; gives Item_Crutches]
           - Player: "What do I get for it?"      → B, then back to the choice
@@ -131,7 +131,7 @@ npcs:
         invalidate: [DialogueFact_Wat_Crutches_Delivered, KilledFact_Wat]
         dialogue_topic: WhereIsWat
         dialogue:
-          - Player: "Where do I find Wat?"
+          - Player: "Where do I find Walter?"
           - NPC: "In the Wretches' Corner, by the fire. He can't have gone far without those."
 
       - asset: Mem_Carpenter_CrutchesGiven
@@ -139,7 +139,7 @@ npcs:
         invalidate: [DialogueFact_Carpenter_CrutchesAfter_Heard]
         dialogue_topic: CrutchesAfter
         dialogue:
-          - Player: "Wat has his crutches."
+          - Player: "Walter has his crutches."
           - NPC: "Thank you for taking them. I've made eleven coffins this season, and one pair of crutches. I liked making the crutches."   [sets: DialogueFact_Carpenter_CrutchesAfter_Heard]
 
       - asset: Mem_Carpenter_CrutchesCharged
@@ -147,7 +147,7 @@ npcs:
         invalidate: [DialogueFact_Carpenter_CrutchesAfter_Heard]
         dialogue_topic: CrutchesAfter
         dialogue:
-          - Player: "Wat has his crutches."
+          - Player: "Walter has his crutches."
           - NPC: "He told me you made him pay for them. I made those for nothing, and you took five coins off a man who can't walk. I won't ask you again."   [sets: DialogueFact_Carpenter_CrutchesAfter_Heard]
 
   - npc: Wat
@@ -177,7 +177,7 @@ npcs:
       condition: DialogueFact_Wat_Crutches_Given
       played:    WorldFact_Hobb_CrutchesThanks_Played
       topic:     Start_TentMate_CrutchesThanks
-        - NPC: "You took Wat his crutches. He's already trying them out. Thank you for that."
+        - NPC: "You took Walter his crutches. He's already trying them out. Thank you for that."
 ```
 
 ---
@@ -200,7 +200,7 @@ Three `PlayerRewardSO` of type Dialogue: `DialogueFact_Carpenter_Crutches_Accept
 ## Walkthrough
 
 1. Timber yard, daytime → "What are you making?" → "I'll take them to him." → quest starts, crutches in the bag.
-2. Wretches' Corner → "The carpenter made these for you." appears on Wat.
+2. Wretches' Corner → "The carpenter made these for you." appears on Walter.
 3. Kind answer → completed, 50 XP, the favour counts. Or five coins → completed, no credit.
 4. The carpenter's closing line, once. Hobb's thanks opens the next talk with him (kind ending only).
 
@@ -208,30 +208,30 @@ Checked for dead ends:
 
 - The crutches are a quest item (`isQuestItem`), so they can't be sold, dropped or put in a chest. The player always has them.
 - Every "Not today" and "I'll come back" leaves the topic open.
-- If Wat dies before the offer, the carpenter doesn't make it.
+- If Walter dies before the offer, the carpenter doesn't make it.
 
 ## Prerequisites
 
 - **`Item_Crutches`**: quest item with an icon. No world model needed, since it can't be dropped.
-- **Wat**: folder, sheet, head, voice, scene instance, seat by the fire and a bed (`/NPC:create`). He also needs a greeting.
+- **Walter**: folder, sheet, head, voice, scene instance, seat by the fire and a bed (`/NPC:create`). He also needs a greeting.
 - **The carpenter**: his own folder and sheet in place of the nameless worker's, with his scene instance, head and routine kept.
-- **Nice to have:** a pair of crutches leaning by Wat's seat once `DialogueFact_Wat_Crutches_Delivered` is true.
+- **Nice to have:** a pair of crutches leaning by Walter's seat once `DialogueFact_Wat_Crutches_Delivered` is true.
 - **Voice:** all new lines play as subtitles until recorded.
 
 ## Open points
 
-- **Wat can be taken to the fort** (`BetterWorkBetterFood`). If the crutches weren't accepted by then, Marten stops offering them. If
-  they were, Jory, the other man at Wat's fire, takes them, and it still counts. Lines and facts: that spec, *What it changes in the other quests*.
-- `WhatHarlTook`: the five coins are Wat's bread money, not part of the twenty in his purse.
+- **Walter can be taken to the fort** (`BetterWorkBetterFood`). If the crutches weren't accepted by then, Marten stops offering them. If
+  they were, Pascal, the other man at Walter's fire, takes them, and it still counts. Lines and facts: that spec, *What it changes in the other quests*.
+- `WhatHarlTook`: the five coins are Walter's bread money, not part of the twenty in his purse.
 
 ## Implementation Checklist
 
 - [x] `Data/Quests/PairOfCrutches/Quest_PairOfCrutches`, registered in the quest log and the events manager
 - [x] Facts in `Data/Facts/`; `KilledFact_Wat` in `Data/NPCs/Wat/Facts/`
 - [x] `Item_Crutches`; the model `Art/Environment/Camp/models/quest props/Crutch.fbx` (script-built); its icon is a render of the model, a stand-in for a painted one
-- [x] Marten: `Data/NPCs/Carpenter/` (npc-032). Wat: `Data/NPCs/Wat/` (npc-031), with a greeting (`Welcome`) and `Back`, written at the build
+- [x] Marten: `Data/NPCs/Carpenter/` (npc-032). Walter: `Data/NPCs/Wat/` (npc-031), with a greeting (`Welcome`) and `Back`, written at the build
 - [x] Marten's closing line is two topics, `CrutchesGiven` and `CrutchesCharged`
 - [x] Rewards `PlayerReward_PairOfCrutches_Accepted / _Given / _Charged`
 - [x] Hobb's talk opener `CrutchesThanks`; also his thanks for `SealedPassage` and `HiddenStash`
-- [x] The crutches lean on Wat's log once delivered (`FactRemovedObject`, shown while true)
-- [ ] Lines recorded; a face and a voice of his own for Wat
+- [x] The crutches lean on Walter's log once delivered (`FactRemovedObject`, shown while true)
+- [ ] Lines recorded; a face and a voice of his own for Walter

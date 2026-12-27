@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Cook_BarnTip
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Pell's barn is short. Heard anything?
+  text: Tellier's barn is short. Heard anything?
   nextNode: {fileID: 11400000, guid: 424aa36c00c7144469bd5cfcf0caef65, type: 2}
   _id: 6b105fbffd1307145a157ca51123339f
   dialogueFact: {fileID: 0}

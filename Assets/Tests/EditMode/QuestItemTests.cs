@@ -32,7 +32,7 @@ namespace Tests.EditMode
         private ItemSO QuestItem()
         {
             var item = Create<ItemSO>();
-            item.itemName = "Notice for Overseer Dace";
+            item.itemName = "Notice for Overseer Krantz";
             item.isQuestItem = true;
             return item;
         }

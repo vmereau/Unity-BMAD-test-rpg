@@ -38,8 +38,8 @@ MonoBehaviour:
   - title: The Company
     text: A trading house with a royal charter and a long memory for debts. It owns the barges, the warehouse, the farm and the quarry, and most of the people who work them.
     unlockFact: {fileID: 0}
-  - title: Alderath Camp
-    text: The Company's camp on the river, run by Warden Voss. Workers come in on the carts with a debt already written against their names, and work it off one day at a time.
+  - title: Altenau Camp
+    text: The Company's camp on the river, run by Warden Brossard. Workers come in on the carts with a debt already written against their names, and work it off one day at a time.
     unlockFact: {fileID: 0}
   - title: Runners
     text: 'The lowest rank the Company gives: a pair of legs that carries what the Warden sends, where he sends it. Runners wear the Company''s armor, and the guards count them as their own.'

@@ -119,11 +119,11 @@ Keep `description` as flavour text; numeric effects are shown by the detail pane
 a long one runs on by itself), `_signature`. Shown by the reading window (`Scripts/UI/Inventory/CLAUDE.md` → Reading window).
 
 - Every document is opened by an item and every recipe has one (`DocumentTextTests`), so a new `RecipeItemSO` needs its page.
-- A page must agree with the item's `description` and with what NPCs say about it (Brann's tally, the Warden's notices), and only uses the glyphs of
+- A page must agree with the item's `description` and with what NPCs say about it (Rocco's tally, the Warden's notices), and only uses the glyphs of
   its hand's font (ASCII, curly quotes, dashes).
 - **Table:** `Bread | 5 |` is a row (first cell left, the others in columns of 22 % against the right edge, whole numbers lined up), a line `---` rules under
   the row above. Keep cells after the first to four letters or three digits, and a first cell to about ten letters: they must still fit at 200 % text (tested).
-- **Say it plainly.** A letter states who, what, how much, by when and what happens otherwise. No riddles, no aphorisms, Voss included: he orders in
+- **Say it plainly.** A letter states who, what, how much, by when and what happens otherwise. No riddles, no aphorisms, Brossard included: he orders in
   whole sentences and in the ledger's words (count, cost, debt).
 
 ---
@@ -282,8 +282,8 @@ opens with nothing consumed and no skill (`Scripts/World/CLAUDE.md` → Locks).
 - Keys: `Data/Items/Quest/Item_Key_QuarrySouthDoor` (converted by an `m_Script` swap, `itemId` kept),
   `Key_WarehouseCellar`, `Key_GangTunnel`, `Key_GangBasement` (each has its own icon, `Art/UI/Items/Item_Key_*_Icon`).
 - Other quest items in `Data/Items/Quest/`: the notices (one shared icon, `Item_CompanyNotice_Icon`), `Item_BrannsTally`,
-  `Item_DockTally`, `Item_LadingSlips` (`CompanyPaper`: stolen from `OsgarsDesk`, handed to Brann), `Item_AldricsNote`
-  ("Folded Note", `StrangeNote`: taken from Aldric's store chest, never handed in). A new quest item
+  `Item_DockTally`, `Item_LadingSlips` (`CompanyPaper`: stolen from `OsgarsDesk`, handed to Rocco), `Item_AldricsNote`
+  ("Folded Note", `StrangeNote`: taken from Aldo's store chest, never handed in). A new quest item
   gets its own icon, never a borrowed one (the recipe parchment is for `Item_Recipe_*`). Quest items can't go into a container,
   so goods a quest has the player stow must be normal items: `Item_GangBundle` ("Oilcloth Bundle", `GangNightRun`,
   not a quest item, values 0, no world prefab so it can't be dropped; it sits in `Data/Items/Quest/` with them).

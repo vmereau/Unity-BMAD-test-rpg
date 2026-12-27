@@ -26,13 +26,13 @@ Layout: `Editor/UI/GlossarySlateLayoutBuilder` (`Tools/UI/Build Slate Glossary`,
 ## Who is listed
 
 - **Person**: its `NPCEntity.MetFact` is true (set by `NPCPresence` when the NPC's dialogue really opens, i.e. the
-  cursor unlocked) or any of its `_introducedBy` facts is true (only Voss: `WorldFact_Arrival_Done`).
+  cursor unlocked) or any of its `_introducedBy` facts is true (only Brossard: `WorldFact_Arrival_Done`).
 - **Place**: its `_foundFact` is true (`StartingTown` → `GlossaryPlaces/Found_<Place>`, a `WorldFactTrigger` box;
   `Scenes/STARTING_TOWN.md`).
 - An entry with a `Problem()` (no name / group / NPC / known fact, later note without fact) is never listed; the tab
   warns once per entry on first open, `OnValidate` in the inspector.
 - Headings come from the entries' `_group`, ordered by first appearance in the catalog list (known or not), so they
-  never move. Groups are set by hand, not from the combat faction: The Company · Brann's Crew · The camp (people),
+  never move. Groups are set by hand, not from the combat faction: The Company · Rocco's Crew · The camp (people),
   The camp · The valley (places). Excluded on purpose: the bandit and the nameless guards.
 - Row word: DEAD (the NPC's `KilledFact`) wins over TRAINER / TRADER / TRAINER · TRADER (baked flags). A dead person's
   line ends in "· dead".

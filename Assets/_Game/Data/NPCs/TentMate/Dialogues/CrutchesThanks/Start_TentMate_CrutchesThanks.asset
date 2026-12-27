@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_TentMate_CrutchesThanks
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: About Wat's crutches
+  text: About Walter's crutches
   nextNode: {fileID: 11400000, guid: 643d92a072e1b5c49bd1fa10bc1c1d54, type: 2}
   _voiced: 0
   _delivery: 0

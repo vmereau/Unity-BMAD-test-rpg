@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Glossary_BeatenWorker
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Tam
+  _displayName: Fabien
   _group: The camp
   _role: worker by the fire
   _npc: {fileID: 11400000, guid: b1c51d3807d1f584cad80ff91bb0c2c2, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
   _note: He sits by the campfire, bruised and worn out. Kind to anyone who is kind to him, and he hears everything.
-  _laterNote: When I came back from Brann's chest, he sent me straight to Aldric. A tired worker by the fire doesn't know the cook's business like that.
+  _laterNote: When I came back from Rocco's chest, he sent me straight to Aldo. A tired worker by the fire doesn't know the cook's business like that.
   _laterNoteFact: {fileID: 11400000, guid: e303787570d7e6041ab9691f1314b40a, type: 2}
   _appearsIn:
   - {fileID: 11400000, guid: 718c2d235a98afe4d9d8e0db801cce29, type: 2}

@@ -51,7 +51,7 @@ namespace Game.Editor.Audio
             return text.ToString();
         }
 
-        /// <summary>"Voss (Warden)": display name, and the asset it is.</summary>
+        /// <summary>"Brossard (Warden)": display name, and the asset it is.</summary>
         public static string NpcName(NPCEntity npc)
         {
             string asset = npc.name.StartsWith("NPC_") ? npc.name.Substring(4) : npc.name;

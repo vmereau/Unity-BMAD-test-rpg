@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Ledger_2
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Know what it costs you. The Company doesn't take a man who's in my book, so Voss's door shuts for good. Kill one of mine and you're out, and no coin buys you back in. You can still work for Osgar and Pell. I don't care who else you work for, so long as it isn't Voss.
+  text: Know what it costs you. The Company doesn't take a man who's in my book, so Brossard's door shuts for good. Kill one of mine and you're out, and no coin buys you back in. You can still work for Basile and Tellier. I don't care who else you work for, so long as it isn't Brossard.
   nextNode: {fileID: 11400000, guid: 1a44e4effb614cfeb331f841c7959b95, type: 2}
   _voiced: 0
   _delivery: 0

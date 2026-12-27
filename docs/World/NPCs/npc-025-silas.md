@@ -1,8 +1,8 @@
-# NPC 025 — Silas
+# NPC 025 — Florian
 
 > id: npc-025
 > type: npc
-> name: Silas
+> name: Florian
 > status: draft
 > location: area-001 — fight pit betting table (06–19), outside the pit's gateway (19–23)
 > faction: the gang (`Faction_Gang`), answers to the Kingpin
@@ -18,7 +18,7 @@
 
 ## Identity
 
-Silas kept accounts for a merchant house until a ledger went missing with him. The Kingpin found a use for a man who can
+Florian kept accounts for a merchant house until a ledger went missing with him. The Kingpin found a use for a man who can
 count and keep quiet, and gave him the pit.
 
 ---
@@ -44,8 +44,8 @@ After a win he pays the purse (the fee back plus a bonus). While the gang shuns 
 
 | NPC | Relationship |
 |-----|-------------|
-| The Kingpin | His master; Silas keeps his book |
-| Ebb | A fighter on his ladder who owes the gang |
+| The Kingpin | His master; Florian keeps his book |
+| Nando | A fighter on his ladder who owes the gang |
 
 ---
 
@@ -65,7 +65,7 @@ After a win he pays the purse (the fee back plus a bonus). While the gang shuns 
 |----------|---------|---------|
 | Greeting | always | Who he is and what the pit is; ends on the reply "Understood." (`DialogueFact_Silas_Introduced`) |
 | SignUp | 19–23, next fight open (last purse claimed), after the Greeting reply | Fee for the next man |
-| Purse_Ebb | won against Ebb | Pays 25 |
+| Purse_Ebb | won against Nando | Pays 25 |
 
 ---
 

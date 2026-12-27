@@ -17,6 +17,6 @@ MonoBehaviour:
     text: "Not much there."
     delivery: 0
   - id: 2
-    text: "Not worth telling Brann about."
+    text: "Not worth telling Rocco about."
     delivery: 0
   _nextId: 3

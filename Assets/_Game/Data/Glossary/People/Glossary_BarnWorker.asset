@@ -19,7 +19,7 @@ MonoBehaviour:
   _npc: {fileID: 11400000, guid: 77a58e519fdd865428a2932958730c14, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
-  _note: He has worked the farm longer than anyone on the gang and outlasted three reeves. He knows the barn's routine as well as Pell does.
+  _note: He has worked the farm longer than anyone on the gang and outlasted three reeves. He knows the barn's routine as well as Tellier does.
   _laterNote: 
   _laterNoteFact: {fileID: 0}
   _appearsIn:

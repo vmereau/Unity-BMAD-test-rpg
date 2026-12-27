@@ -1,8 +1,8 @@
-# NPC 011 — Camp Cook (Aldric Sorn)
+# NPC 011 — Camp Cook (Aldo Serra)
 
 > id: npc-011
 > type: npc
-> name: Aldric Sorn
+> name: Aldo Serra
 > status: draft
 > location: area-001 — Canteen
 > faction: none (covert contacts)
@@ -21,7 +21,7 @@
 
 ## Identity
 
-Aldric Sorn ran a modest inn in the capital before a failed deal left him owing debts to people who do not forgive. He relocated to the outskirts, opened the Creaking Flagon, and quietly rebuilt — this time trading in information and discreet services rather than just ale. Friendly by habit and dangerous by necessity, he has survived long enough to know that patience and a warm smile outlast most weapons.
+Aldo Serra ran a modest inn in the capital before a failed deal left him owing debts to people who do not forgive. He relocated to the outskirts, opened the Creaking Flagon, and quietly rebuilt — this time trading in information and discreet services rather than just ale. Friendly by habit and dangerous by necessity, he has survived long enough to know that patience and a warm smile outlast most weapons.
 
 ---
 
@@ -45,8 +45,8 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 
 | NPC | Relationship |
 |-----|-------------|
-| npc-002 (Tam) | Secret accomplice: scouts and tests newcomers, sends the worthy ones. Nobody knows they work together. |
-| Tob (kitchen hand) | Does most of the cooking; loyal, discreet about Aldric's affairs. |
+| npc-002 (Fabien) | Secret accomplice: scouts and tests newcomers, sends the worthy ones. Nobody knows they work together. |
+| Tonio (kitchen hand) | Does most of the cooking; loyal, discreet about Aldo's affairs. |
 
 ---
 
@@ -54,9 +54,9 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 
 | Condition | Change |
 |-----------|--------|
-| First meeting | Only "Who are you?": he introduces himself (cook on paper, Tob cooks, he pours and serves). Then the shop and quest topics open |
+| First meeting | Only "Who are you?": he introduces himself (cook on paper, Tonio cooks, he pours and serves). Then the shop and quest topics open |
 | Asked "What else do you do?", not referred | Polite brush-off: go chat with someone who has more time, unless you're buying |
-| Referred by Tam (stash report) | He drops the act: locks, pockets, the things people keep. Teaching opens (+1 Dexterity, lockpicking, pickpocketing) and the thieves' questline starts from here (designed later) |
+| Referred by Fabien (stash report) | He drops the act: locks, pockets, the things people keep. Teaching opens (+1 Dexterity, lockpicking, pickpocketing) and the thieves' questline starts from here (designed later) |
 
 ---
 
@@ -65,8 +65,8 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 | Topic ID | Trigger | Summary |
 |----------|---------|---------|
 | Intro | first meeting | "Who are you?" |
-| FreeTime / ThiefSide | after the intro | Brush-off, or the thief-side reveal once Tam has referred the player |
-| Note / NoteTrusted | after the intro, once the player took his note from the store chest | Quest `StrangeNote`: he reveals his trade (or, if Tam already sent the player, says he already trusts them), then the beers: a gift of goodwill |
+| FreeTime / ThiefSide | after the intro | Brush-off, or the thief-side reveal once Fabien has referred the player |
+| Note / NoteTrusted | after the intro, once the player took his note from the store chest | Quest `StrangeNote`: he reveals his trade (or, if Fabien already sent the player, says he already trusts them), then the beers: a gift of goodwill |
 | Teach | after the reveal | +1 Dexterity, Beginner / Expert Lockpicking and Pickpocketing |
 
 ---
@@ -74,6 +74,6 @@ Runs the Creaking Flagon, the player's base for rest and resupply. Offers servic
 ## Open Threads
 
 - Lockpicking / pickpocket introduction quest and the thieves' questline (start: `DialogueFact_Cook_ThiefSide_Revealed`)
-- More roads to the reveal besides Tam's referral and the note in the store chest (`StrangeNote`)
+- More roads to the reveal besides Fabien's referral and the note in the store chest (`StrangeNote`)
 - Cellar secret — what is actually down there?
-- Prior debts — who does Aldric owe, and could they become a quest hook?
+- Prior debts — who does Aldo owe, and could they become a quest hook?

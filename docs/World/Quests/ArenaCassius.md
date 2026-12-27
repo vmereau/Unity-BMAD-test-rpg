@@ -6,11 +6,11 @@
 > Design with `/quests:design`, build with `/quests:implement ArenaCassius`, check with `/quests:audit ArenaCassius`.
 
 One fight of the arena ladder (spec-arena-fights-6-full-ladder; rules: `Assets/_Game/Scripts/World/Arena/CLAUDE.md`).
-Silas offers Cassius only once his rung is reached (`ArenaRungReachedFact_Cassius`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
+Florian offers Cesare only once his rung is reached (`ArenaRungReachedFact_Cassius`: the last fight won and its purse claimed), after the player has picked "Understood." at the end of his "Who are you?" (`DialogueFact_Silas_Introduced`), and only 19:00–23:00. The quest starts when the
 player pays the fee (50 g), completes on the knockout win (`WorldFact_Arena_Won_Cassius`, set by `ArenaMatch`), and pays
 250 XP once. A loss or a forfeit leaves it open: the player signs up again, paying again. A man dead before his fight is
-never offered (Silas's one-shot `Mem_Silas_Dead_Cassius` line stands in for it), so his quest never starts; if he dies after
-the fee was paid, the quest fails. The purse (150 g) is Silas's one-shot topic `Mem_Silas_Purse_Cassius`, not a quest reward.
+never offered (Florian's one-shot `Mem_Silas_Dead_Cassius` line stands in for it), so his quest never starts; if he dies after
+the fee was paid, the quest fails. The purse (150 g) is Florian's one-shot topic `Mem_Silas_Purse_Cassius`, not a quest reward.
 No steps: the start entry tells the player what to do, and a step on the won fact would toast twice with the completion.
 
 ---
@@ -21,8 +21,8 @@ No steps: the start entry tells the player what to do, and a step on the won fac
 |---|---|
 | `questId` | `ArenaCassius` (asset `Quest_ArenaCassius`) |
 | `title` | The Champion |
-| `description` | One name is left in Silas's book: Cassius, the Kingpin's champion. I paid fifty to fight him. Beat him and the pit has a new champion, and Silas pays a hundred and fifty. |
-| `giver` | Silas |
+| `description` | One name is left in Florian's book: Cesare, the Kingpin's champion. I paid fifty to fight him. Beat him and the pit has a new champion, and Florian pays a hundred and fifty. |
+| `giver` | Florian |
 
 ---
 
@@ -48,17 +48,17 @@ None (created with the arena data of spec-arena-fights-6-full-ladder).
 ```
 startPart:
   fact:  DialogueFact_Silas_SignUp_Cassius_Paid
-  entry: "I paid Silas fifty to fight Cassius, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose."
+  entry: "I paid Florian fifty to fight Cesare, the Kingpin's champion. He kicks, he drinks, and he comes at you the moment you step back. If I back off, I lose."
 
 completedParts:
   - fact:  WorldFact_Arena_Won_Cassius
-    entry: "Cassius is on his back in the dirt and the whole pit saw it. I'm the champion now. Silas owes me a hundred and fifty."
+    entry: "Cesare is on his back in the dirt and the whole pit saw it. I'm the champion now. Florian owes me a hundred and fifty."
 
 failedParts:
   - fact:  KilledFact_Cassius
-    entry: "Cassius is dead. The pit has no champion left to beat."
+    entry: "Cesare is dead. The pit has no champion left to beat."
   - fact:  KilledFact_Silas
-    entry: "Silas is dead. No one is left to keep the book or pay the purse."
+    entry: "Florian is dead. No one is left to keep the book or pay the purse."
 ```
 
 ---
@@ -112,7 +112,7 @@ rewards:
   onCompleted:
     xp: 250
     lp: 0
-    gold: 0      # the purse is Silas's topic (PlayerReward_Arena_Purse_Cassius)
+    gold: 0      # the purse is Florian's topic (PlayerReward_Arena_Purse_Cassius)
     stats: []
   onFailed: null
 ```
@@ -121,7 +121,7 @@ rewards:
 
 ## Implementation Checklist
 
-- [x] QuestSO created — `Assets/_Game/Data/Quests/ArenaCassius/Quest_ArenaCassius.asset` (giver Silas, no steps)
+- [x] QuestSO created — `Assets/_Game/Data/Quests/ArenaCassius/Quest_ArenaCassius.asset` (giver Florian, no steps)
 - [x] PlayerRewardSO — `Assets/_Game/Data/Rewards/PlayerReward_ArenaCassius_Completed.asset` (`QuestFact_ArenaCassius_Completed`, synced to `Player.prefab`)
 - [x] Registered — `QuestEventsManager` (auto-synced) and `QuestLogUI._allQuests`
 - [x] `quest_report ArenaCassius` shows no Error / Warning. The won fact's setter is listed as `[Arena]` (`ArenaFightSO`, Quest Explorer)

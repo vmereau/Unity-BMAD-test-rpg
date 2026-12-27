@@ -16,15 +16,15 @@ namespace Game.Inventory
     /// <summary>Whose handwriting a document is in; the window holds a font for each. Saved in assets as an int: append only.</summary>
     public enum DocumentHand
     {
-        /// <summary>Someone who takes care over it: Aldric, Tob.</summary>
+        /// <summary>Someone who takes care over it: Aldo, Tonio.</summary>
         Neat = 0,
-        /// <summary>Someone who scrawls: Edric, the guard.</summary>
+        /// <summary>Someone who scrawls: Rainer, the guard.</summary>
         Rough = 1,
-        /// <summary>Voss.</summary>
+        /// <summary>Brossard.</summary>
         Warden = 2,
         /// <summary>The Company's clerk: ledgers and bills.</summary>
         Clerk = 3,
-        /// <summary>Chalk, on slate or on paper: Brann.</summary>
+        /// <summary>Chalk, on slate or on paper: Rocco.</summary>
         Chalk = 4,
     }
 

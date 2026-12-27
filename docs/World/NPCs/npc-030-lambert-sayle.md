@@ -1,10 +1,10 @@
-# NPC 030 — Lambert Sayle (Doctor)
+# NPC 030 — Lambert Sorel (Doctor)
 
 > **Provisional:** generic for now. The user designs him in detail later; everything here may change.
 >
 > id: npc-030
 > type: npc
-> name: Lambert Sayle
+> name: Lambert Sorel
 > status: draft
 > location: area-001 — the sick house, timber yard
 > faction: faction-001 (posted by the Company)
@@ -72,7 +72,7 @@ Left open on purpose, for the user:
 
 - Why he accepted a post this far north
 - What he learns, or guesses, about the man who had the post before him
-- Whether he will report what he sees to the Warden (Voss), or keep it to himself
+- Whether he will report what he sees to the Warden (Brossard), or keep it to himself
 - The numbered stakes behind the dead-house: whether he does anything about the names
 - Healing, medicine for sale, teaching: no service yet
 - A voice of his own

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_FieldHand_ScytheReturn_Unseen
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: You walked right up to them and they never saw you? Thank you! I'm not going back to that meadow, however grateful Pell is.
+  text: You walked right up to them and they never saw you? Thank you! I'm not going back to that meadow, however grateful Tellier is.
   nextNode: {fileID: 0}
   _voiced: 0
   _delivery: 0

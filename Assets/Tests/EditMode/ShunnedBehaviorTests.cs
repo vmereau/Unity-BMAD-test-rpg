@@ -335,7 +335,7 @@ namespace Tests.EditMode
             wsm.Factions.SetEarnedShunned(_a, false);
             Assert.IsFalse(owned.IsIllegal, "lifted");
 
-            // Brann's case: the owner fights for the shunning faction (combat faction, no service faction).
+            // Rocco's case: the owner fights for the shunning faction (combat faction, no service faction).
             Set(owned, typeof(Ownership), "_owner", Npc(_a));
             Assert.IsFalse(owned.IsIllegal, "combat-faction owner, window open");
             wsm.Factions.SetEarnedShunned(_a, true);

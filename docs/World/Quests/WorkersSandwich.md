@@ -4,7 +4,7 @@
 > Status: `implemented`
 > Spec path: `docs/World/Quests/WorkersSandwich.md`
 > Design with `/quests:design`, build with `/quests:implement WorkersSandwich`, check with `/quests:audit WorkersSandwich`.
-> Chain: `WorkersRation` → **WorkersSandwich** → `CooksExperiment` (Tob's cooking tutorial, npc-020).
+> Chain: `WorkersRation` → **WorkersSandwich** → `CooksExperiment` (Tonio's cooking tutorial, npc-020).
 > **Implemented** 2026-11-26 (`/quests:implement`); `quest_report WorkersSandwich` clean.
 
 ---
@@ -15,7 +15,7 @@
 |---|---|
 | `questId` | `WorkersSandwich` |
 | `title` | Bread, Onion and Pork |
-| `description` | Tob gave me his recipe for the sandwich the workers carry to the quarry: bread, onion and salt pork. He sells the onion and the pork himself. I should cook one at a fire. |
+| `description` | Tonio gave me his recipe for the sandwich the workers carry to the quarry: bread, onion and salt pork. He sells the onion and the pork himself. I should cook one at a fire. |
 
 ---
 
@@ -26,11 +26,11 @@
    raise `OnFactChanged` with that key on the **first** craft (0 → 1). An Experiment cook that matches the recipe counts
    (it already calls `AddRecipeCraft`), so learning the sandwich by experimenting also sets it.
 2. ✅ **New items** **Done** (2026-11-26) (`/items:create`, Meshy models + icons):
-   - `Item_Onion`, `Item_SaltPork` — ingredients (`isIngredient`), sold by Tob (his shop, open once `WorkersRation` is completed; scene stock, `/NPC:shop-dialogue`). Built by `/items:create` (Onion 3 g / 1 g, Salt Pork 6 g / 2 g); Tob stock done (5 each, StartingTown; moved from the Storekeeper by `spec-tob-food-shop`); raw food (heal 4 / 8 over 20 / 30 min).
+   - `Item_Onion`, `Item_SaltPork` — ingredients (`isIngredient`), sold by Tonio (his shop, open once `WorkersRation` is completed; scene stock, `/NPC:shop-dialogue`). Built by `/items:create` (Onion 3 g / 1 g, Salt Pork 6 g / 2 g); Tonio stock done (5 each, StartingTown; moved from the Storekeeper by `spec-tob-food-shop`); raw food (heal 4 / 8 over 20 / 30 min).
    - `Item_WorkersSandwich` — `PotionItemSO` Meal, heal ~25 over time, first-meal bonus **+5 Max HP** (decided 2026-11-26). Assets built by `/items:create`, 15 g / 7 g; heal 25 over 60 min.
 3. ✅ **Recipe** **Done** (2026-11-26) — `Recipe_WorkersSandwich` (Bread + Onion + Salt Pork → `Item_WorkersSandwich`),
    `RecipeFact_WorkersSandwich` (`_recipeId` `WorkersSandwich`), added to `CookingStation_Base._recipes`.
-4. ✅ **Recipe item** **Done** (2026-11-26; prefab copied from the Apple Trout recipe, its icon reused) — `Item_Recipe_WorkersSandwich` (`RecipeItemSO`), **not sold**: only given by Tob (reward below).
+4. ✅ **Recipe item** **Done** (2026-11-26; prefab copied from the Apple Trout recipe, its icon reused) — `Item_Recipe_WorkersSandwich` (`RecipeItemSO`), **not sold**: only given by Tonio (reward below).
 
 ---
 
@@ -43,7 +43,7 @@
 | `DialogueFact_KitchenHand_Sandwich_Offered` | `DialogueFact` | Set when `Start_KitchenHand_SandwichOffer` plays |
 | `DialogueFact_KitchenHand_Sandwich_RecipeTaken` | `DialogueFact` | Choice "Show me." — triggers the recipe item reward |
 | `DialogueFact_KitchenHand_Sandwich_AlreadyKnown` | `DialogueFact` | Gated choice "I already know this meal." |
-| `DialogueFact_KitchenHand_Sandwich_Done` | `DialogueFact` | Choice "Thanks, Tob." in `SandwichReport` |
+| `DialogueFact_KitchenHand_Sandwich_Done` | `DialogueFact` | Choice "Thanks, Tonio." in `SandwichReport` |
 | `RecipeFact_WorkersSandwich` | `RecipeFact` | Experiment discovery or using `Item_Recipe_WorkersSandwich` (Prerequisite 3) |
 | `CraftedFact_WorkersSandwich` | `CraftedFact` (new) | First successful cook of the sandwich |
 | `QuestFact_WorkersSandwich_Started` | `QuestFact` | IsStarted |
@@ -63,17 +63,17 @@
 ```
 startPart:
   fact:  DialogueFact_KitchenHand_Sandwich_Offered
-  entry: "Tob wants to teach me the sandwich the workers carry to the quarry."
+  entry: "Tonio wants to teach me the sandwich the workers carry to the quarry."
 
 completedParts:
   - fact:  DialogueFact_KitchenHand_Sandwich_Done
-    entry: "I cooked Tob's sandwich and he approved."
+    entry: "I cooked Tonio's sandwich and he approved."
   - fact:  DialogueFact_KitchenHand_Sandwich_AlreadyKnown
-    entry: "I already knew how to make Tob's sandwich."
+    entry: "I already knew how to make Tonio's sandwich."
 
 failedParts:        # the giver's death (validator V24)
   - fact:  KilledFact_KitchenHand
-    entry: "Tob is dead. There's no one left to taste the sandwich."
+    entry: "Tonio is dead. There's no one left to taste the sandwich."
 ```
 
 ---
@@ -83,12 +83,12 @@ failedParts:        # the giver's death (validator V24)
 ```
 steps:
   - title: "Learn the recipe"
-    description: "Read the recipe Tob gave me."
+    description: "Read the recipe Tonio gave me."
     parts:
       - fact:  RecipeFact_WorkersSandwich
         entry: "I know how to make the Worker's Sandwich."
   - title: "Cook it"
-    description: "Get onion and salt pork (Tob sells them), then cook them at a fire."
+    description: "Get onion and salt pork (Tonio sells them), then cook them at a fire."
     parts:
       - fact:  CraftedFact_WorkersSandwich
         entry: "I cooked a Worker's Sandwich."
@@ -100,7 +100,7 @@ steps:
 
 ```
 reads:
-  - QuestFact_WorkersRation_Completed: unlocks Tob's offer
+  - QuestFact_WorkersRation_Completed: unlocks Tonio's offer
 read_by:
   - Mem_KitchenHand_ExperimentOffer: unlocks on QuestFact_WorkersSandwich_Completed (starts CooksExperiment)
 ```
@@ -111,7 +111,7 @@ read_by:
 
 ```
 npcs:
-  - npc: KitchenHand (Tob)
+  - npc: KitchenHand (Tonio)
     exists: true
     folder: Assets/_Game/Data/NPCs/KitchenHand/
 
@@ -141,7 +141,7 @@ npcs:
         dialogue:
           - NPC: "You made it? Let me smell. Yes, that's right."
           - NPC: "That'll keep you on your feet till evening."
-          - Player: "Thanks, Tob."  → END  [sets: DialogueFact_KitchenHand_Sandwich_Done]
+          - Player: "Thanks, Tonio."  → END  [sets: DialogueFact_KitchenHand_Sandwich_Done]
 ```
 
 ---
@@ -170,7 +170,7 @@ rewards:
 1. `WorkersRation` completed → *Something to carry* opens → start node → quest started.
 2. "Show me." → recipe item given → player uses it → step 0 done.
 3. Player buys onion + pork, cooks at any fire → `CraftedFact` → step 1 done → *I made your sandwich* opens.
-4. "Thanks, Tob." → completed (75 XP) → `CooksExperiment` offer unlocks.
+4. "Thanks, Tonio." → completed (75 XP) → `CooksExperiment` offer unlocks.
 
 - **Already learned by experimenting** (Bread + Onion + Salt Pork before the offer): the gate opens, "I already know this
   meal." completes the quest at once (75 XP, no recipe item). Steps 0 and 1 are already true too (an experiment cook counts as a craft).
@@ -182,7 +182,7 @@ rewards:
 
 ## Implementation Checklist
 
-- [x] Prerequisites 1–4 done (`gds-quick-dev` spec + `/items:create` + Tob shop stock)
+- [x] Prerequisites 1–4 done (`gds-quick-dev` spec + `/items:create` + Tonio shop stock)
 - [x] Fact assets created
   - `Assets/_Game/Data/NPCs/KitchenHand/Facts/DialogueFact_KitchenHand_Sandwich_Offered.asset`, `_RecipeTaken`, `_AlreadyKnown`, `_Done`
   - `Assets/_Game/Data/Facts/CraftedFact_WorkersSandwich.asset` (`_recipe` = `RecipeFact_WorkersSandwich`)

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_TentMate_WatReport_Quiet
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: Wat has his purse back.
+  text: Walter has his purse back.
   nextNode: {fileID: 11400000, guid: 22bf266bc8b950a4c9e345f0a6feb421, type: 2}
   _voiced: 0
   _delivery: 0

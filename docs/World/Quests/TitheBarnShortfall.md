@@ -5,62 +5,62 @@
 > Spec path: `docs/World/Quests/TitheBarnShortfall.md`
 > Design with `/quests:design`, build with `/quests:implement TitheBarnShortfall`, check with `/quests:audit TitheBarnShortfall`.
 
-Manager quest for Reeve Wendel Pell (npc-016), planted by the Warden's Errand notice. The tithe barn
-comes up short every week. The thief is **Osric Venn**, a garrison guard who holds a barn key and sells
-the grain to the gang's black market. The player can hand Venn to Pell (Company side), or take Venn's cut
-and give Pell a scapegoat, Pim from the field gang. Siding with Venn opens the mafia route through
-Brann (npc-003).
+Manager quest for Reeve Tellier (npc-016), planted by the Warden's Errand notice. The tithe barn
+comes up short every week. The thief is **Otto Vogel**, a garrison guard who holds a barn key and sells
+the grain to the gang's black market. The player can hand Vogel to Tellier (Company side), or take Vogel's cut
+and give Tellier a scapegoat, Pim from the field gang. Siding with Vogel opens the mafia route through
+Rocco (npc-003).
 
 ## Story beats
 
-**Why nobody sees Venn:** the fields have a night patrol, Wilf (npc-035), who sleeps in the East Court bunkhouse instead (`SnoringGuard`).
+**Why nobody sees Vogel:** the fields have a night patrol, Wim (npc-035), who sleeps in the East Court bunkhouse instead (`SnoringGuard`).
 
-**Before the quest (optional): seen at night.** A player at the barn door 00–03 while Venn stands there sets
+**Before the quest (optional): seen at night.** A player at the barn door 00–03 while Vogel stands there sets
 `WorldFact_TitheBarn_VennSeenAtNight` (`BarnSightingTrigger`, no quest gate). Talking to him then gets his night
-patrol line ("walking the fields for the fort, back to the camp with you"). Pell's start topic gains "I've seen Venn
-around the barn at night. Is that suspicious?": Pell warns against accusing a Company guard without real proof
-and the choice starts the quest; "Then I'll find you proof." then sets `NeedProof` (opens the Tam / Aldric tally leads)
-and Pell closes on his own accept line (ask the gang, talk to Venn only by daylight).
-By day, once the quest is on, Venn's brush-off is replaced by a shush: not so loud, come to the barn door after
+patrol line ("walking the fields for the fort, back to the camp with you"). Tellier's start topic gains "I've seen Vogel
+around the barn at night. Is that suspicious?": Tellier warns against accusing a Company guard without real proof
+and the choice starts the quest; "Then I'll find you proof." then sets `NeedProof` (opens the Fabien / Aldo tally leads)
+and Tellier closes on his own accept line (ask the gang, talk to Vogel only by daylight).
+By day, once the quest is on, Vogel's brush-off is replaced by a shush: not so loud, come to the barn door after
 midnight, alone. The catch itself (`BarnDoorTrigger`) needs the quest started.
 
-1. **Pell's shortfall** (start). The player asks Pell if there's work around the fields. Pell counts at dusk
+1. **Tellier's shortfall** (start). The player asks Tellier if there's work around the fields. Tellier counts at dusk
    and the barn is right. He counts at dawn and it is short by two or three sacks. The lock is never forced.
    A newcomer nobody has bought yet is useful to him: he sends the player to ask the field gang (Pim, Gerrit)
-   and Venn at the fields gate. He'll pay for a name.
-2. **Asking around the farm** (optional). Venn brushes the player off: it's one of the poor workers, go ask
+   and Vogel at the fields gate. He'll pay for a name.
+2. **Asking around the farm** (optional). Vogel brushes the player off: it's one of the poor workers, go ask
    them, he's seen nothing, stop bothering him. Pim, a young field hand, says the barn isn't that secure:
    nobody watches it once the gang is out, and "someone who's really hungry" could slip in. His guess
    points at the workers, and it makes him easy to blame later. Gerrit, an old hand on the threshing
-   floor, reasons the other way. It can't be a worker, because workers are the first ones Pell suspects.
-   It has to be someone who knows the place well, though: when Pell counts, where the lamps aren't, and
+   floor, reasons the other way. It can't be a worker, because workers are the first ones Tellier suspects.
+   It has to be someone who knows the place well, though: when Tellier counts, where the lamps aren't, and
    someone "nobody counts". That points at the guards.
-3. **Aldric's tip** (optional). The Cook, an information broker, sells for 5 gold what he hears: barn
+3. **Aldo's tip** (optional). The Cook, an information broker, sells for 5 gold what he hears: barn
    grain turns up at the gang's tent after midnight, carried by "a man who didn't need to climb in".
-4. **The stakeout.** Between 00:00 and 03:00, Venn walks from the barracks to the tithe barn and stands
+4. **The stakeout.** Between 00:00 and 03:00, Vogel walks from the barracks to the tithe barn and stands
    at the barn door with sacks. A player who reaches the barn while he is there catches him.
-5. **The confrontation.** Venn offers a deal. The player refuses, or takes 40 gold and agrees to name Pim.
+5. **The confrontation.** Vogel offers a deal. The player refuses, or takes 40 gold and agrees to name Pim.
    A refusal gets a calm threat: nobody will believe a newcomer over a Company guard, and the men who buy
    the grain remember faces (dialogue only).
-6. **Pell wants proof.** "I caught him at the barn door" isn't enough: Pell won't write down a Company
-   guard's name on a newcomer's word. If Venn takes it, he sells it, so find the buyer and bring something
-   with his name on it (`NeedProof`). Aldric (5 gold) and Tam (free) both point at Brann, who chalks every
+6. **Tellier wants proof.** "I caught him at the barn door" isn't enough: Tellier won't write down a Company
+   guard's name on a newcomer's word. If Vogel takes it, he sells it, so find the buyer and bring something
+   with his name on it (`NeedProof`). Aldo (5 gold) and Fabien (free) both point at Rocco, who chalks every
    purchase on slips kept in his stash chest at the gang house.
-7. **The tally.** The player takes Brann's Grain Tally ("O.V., 3 sacks, Company stitch, 12 coin", weekly)
-   from `BrannsStash`. It's a theft from Brann, with the usual witness / scold / return flow.
-8. **The report to Pell.** The player hands over the tally to name Venn (works with or without the
-   stakeout), or names Pim (needs the deal, no proof: Pell believes the convenient lie). Pell pays either
+7. **The tally.** The player takes Rocco's Grain Tally ("O.V., 3 sacks, Company stitch, 12 coin", weekly)
+   from `BrannsStash`. It's a theft from Rocco, with the usual witness / scold / return flow.
+8. **The report to Tellier.** The player hands over the tally to name Vogel (works with or without the
+   stakeout), or names Pim (needs the deal, no proof: Tellier believes the convenient lie). Tellier pays either
    way. 12 game hours later, the named man is gone ("taken up to the fort").
-9. **Aftermath.** If the player took the deal, Brann has a one-time "Venn says you keep your mouth shut"
+9. **Aftermath.** If the player took the deal, Rocco has a one-time "Vogel says you keep your mouth shut"
    topic. It is the mafia route hook, and its quests come later. A player who took the deal and still
-   named Venn keeps the 40 gold, and the Brann hook closes.
+   named Vogel keeps the 40 gold, and the Rocco hook closes.
 
-**Tally before the quest.** `BrannsStash` is open from the start, so a player may hold the tally before Pell ever
-mentions his barn. His start topic then shows "I found this in Brann's stash. Does it add up?" (hidden otherwise): it
+**Tally before the quest.** `BrannsStash` is open from the start, so a player may hold the tally before Tellier ever
+mentions his barn. His start topic then shows "I found this in Rocco's stash. Does it add up?" (hidden otherwise): it
 hands the tally over and records `Accepted` + `ReportedGuard` together, so the quest starts and completes at once with
-the Venn ending's rewards (the "Something with his name on it" step is already done by the take).
+the Vogel ending's rewards (the "Something with his name on it" step is already done by the take).
 
-Fail: Venn dies before the report ("dead men keep their secrets"), or Pell, the giver, dies before it.
+Fail: Vogel dies before the report ("dead men keep their secrets"), or Tellier, the giver, dies before it.
 
 ---
 
@@ -70,9 +70,9 @@ Fail: Venn dies before the report ("dead men keep their secrets"), or Pell, the 
 |---|---|---|---|
 | P1 | **HUD time of day** (**done**, `HudClockUI`) | The stakeout is time-gated, and nothing on screen shows the hour today | Small, diegetic-friendly readout (e.g. sun/moon dial + hour) on the HUD; reads `GameClock` |
 | P2 | **Sleep / wait to a chosen hour** | Reach 00:00 without guessing | **Done** (`spec-hud-clock-and-sleep-hour-picker`): bed hour picker in `SleepUI` (any target hour); stays bed-only |
-| P3 | **Hour-gated, NPC-gated `WorldFactTrigger`** (**done**, `spec-gated-world-fact-trigger`: use `NearSpot` on `Spot_BarnGuard_BarnDoor`, hours 0→3) | `WorldFact_TitheBarn_ThiefCaught` must only set while Venn is actually at the barn | Optional hour window (00–03) + optional required NPC (scene `EntityBrain` ref) that must be present, alive, conscious, and in a labelled routine block / near a spot |
-| P4 | **Fact-driven NPC removal on an `ElapsedFact`** (**done**, `spec-fact-driven-npc-removal`) | Venn / Pim leave 12 h after the report | `FactRemovedObject._fact` takes any `Fact` (incl. `ElapsedFact`). Put it on a parent of the NPC root with the NPC as `_target`. The NPC waits out a fight or knockout, its dialogue / trade closes, it is never removed once dead, and it stays gone after a reload |
-| P5 | **Venn's night routine** | He must walk to the barn and stand there in the window | Content on `NpcRoutine`: Sleep in a barracks bed, Stand at `Spot_BarnGuard_BarnDoor` 00–03, day post at the fields gate. A sack prop on the spot (or in hand) sells the theft |
+| P3 | **Hour-gated, NPC-gated `WorldFactTrigger`** (**done**, `spec-gated-world-fact-trigger`: use `NearSpot` on `Spot_BarnGuard_BarnDoor`, hours 0→3) | `WorldFact_TitheBarn_ThiefCaught` must only set while Vogel is actually at the barn | Optional hour window (00–03) + optional required NPC (scene `EntityBrain` ref) that must be present, alive, conscious, and in a labelled routine block / near a spot |
+| P4 | **Fact-driven NPC removal on an `ElapsedFact`** (**done**, `spec-fact-driven-npc-removal`) | Vogel / Pim leave 12 h after the report | `FactRemovedObject._fact` takes any `Fact` (incl. `ElapsedFact`). Put it on a parent of the NPC root with the NPC as `_target`. The NPC waits out a fight or knockout, its dialogue / trade closes, it is never removed once dead, and it stays gone after a reload |
+| P5 | **Vogel's night routine** | He must walk to the barn and stand there in the window | Content on `NpcRoutine`: Sleep in a barracks bed, Stand at `Spot_BarnGuard_BarnDoor` 00–03, day post at the fields gate. A sack prop on the spot (or in hand) sells the theft |
 
 P1–P2 were requested. P3–P5 are the smallest code changes I can see that make the stakeout and the
 removals work. P5 is scene content and can go into `/quests:implement`.
@@ -85,7 +85,7 @@ removals work. P5 is scene content and can go into `/quests:implement`.
 |---|---|
 | `questId` | `TitheBarnShortfall` (asset `Quest_TitheBarnShortfall`) |
 | `title` | Counted Twice |
-| `description` | Reeve Pell counts the tithe barn at dusk and again at dawn, and every week some grain is missing at dawn. The lock is never forced. Pell wants the thief's name, and until he has it, he suspects everyone new. |
+| `description` | Reeve Tellier counts the tithe barn at dusk and again at dawn, and every week some grain is missing at dawn. The lock is never forced. Tellier wants the thief's name, and until he has it, he suspects everyone new. |
 
 ---
 
@@ -100,24 +100,24 @@ removals work. P5 is scene content and can go into `/quests:implement`.
 | `DialogueFact_BarnWorker_BarnTalk` | `DialogueFact` | `Start_BarnWorker_BarnTalk` plays (Gerrit's "not one of us" topic) |
 | `KilledFact_BarnWorker_Gerrit` | `KilledFact` | Gerrit's `PersistentID` (generated with the NPC; not read by the quest) |
 | `DialogueFact_Cook_BarnTip` | `DialogueFact` | "Five coin. Tell me." choice in `Choice_Cook_BarnTip` (`goldCost` 5) |
-| `WorldFact_TitheBarn_ThiefCaught` | `WorldFact` | Hour- and NPC-gated `WorldFactTrigger` at the barn door (P3): player enters 00–03 while Venn is there, alive and up |
-| `DialogueFact_BarnGuard_Refused` | `DialogueFact` | "Pell gets your name." choice (either Venn choice node) |
+| `WorldFact_TitheBarn_ThiefCaught` | `WorldFact` | Hour- and NPC-gated `WorldFactTrigger` at the barn door (P3): player enters 00–03 while Vogel is there, alive and up |
+| `DialogueFact_BarnGuard_Refused` | `DialogueFact` | "Tellier gets your name." choice (either Vogel choice node) |
 | `DialogueFact_BarnGuard_DealStruck` | `DialogueFact` | "Deal." choice in `Choice_BarnGuard_Deal` |
-| `DialogueFact_FarmReeve_Shortfall_ReportedGuard` | `DialogueFact` | "It's Venn, a garrison man. He has a key." choice in `Choice_FarmReeve_ShortfallReport` |
+| `DialogueFact_FarmReeve_Shortfall_ReportedGuard` | `DialogueFact` | "It's Vogel, a garrison man. He has a key." choice in `Choice_FarmReeve_ShortfallReport` |
 | `DialogueFact_FarmReeve_Shortfall_BlamedPim` | `DialogueFact` | "It's Pim, from your field gang." choice (gated on the deal) |
 | `DialogueFact_StashOwner_VennSentYou` | `DialogueFact` | `Start_StashOwner_VennSentYou` plays (mafia-route hook for later quests) |
-| `KilledFact_BarnGuard` | `KilledFact` | Venn's `PersistentID` (`Game/World/Generate Missing KilledFacts`) |
+| `KilledFact_BarnGuard` | `KilledFact` | Vogel's `PersistentID` (`Game/World/Generate Missing KilledFacts`) |
 | `KilledFact_FieldHand_Pim` | `KilledFact` | Pim's `PersistentID` (generated with the NPC; not read by the quest) |
-| `ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h` | `ElapsedFact` | `ReportedGuard` + 12 h → removes Venn (P4) |
+| `ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h` | `ElapsedFact` | `ReportedGuard` + 12 h → removes Vogel (P4) |
 | `ElapsedFact_FarmReeve_Shortfall_BlamedPim_12h` | `ElapsedFact` | `BlamedPim` + 12 h → removes Pim (P4) |
-| `DialogueFact_BarnGuard_BarnTalk` | `DialogueFact` | `Start_BarnGuard_BarnTalk` plays (Venn's brush-off) |
-| `DialogueFact_FarmReeve_Shortfall_NeedProof` | `DialogueFact` | "It's Venn. I caught him at the barn door." choice (no proof) |
+| `DialogueFact_BarnGuard_BarnTalk` | `DialogueFact` | `Start_BarnGuard_BarnTalk` plays (Vogel's brush-off) |
+| `DialogueFact_FarmReeve_Shortfall_NeedProof` | `DialogueFact` | "It's Vogel. I caught him at the barn door." choice (no proof) |
 | `DialogueFact_Cook_Tally` | `DialogueFact` | "Five coin. Tell me." choice in `Choice_Cook_Tally` (`goldCost` 5) |
-| `DialogueFact_BeatenWorker_BarnTally` | `DialogueFact` | `Start_BeatenWorker_BarnTally` plays (Tam's free lead) |
-| `HasItemFact_BrannsTally` | `HasItemFact` | the player carries `Item_BrannsTally`, or once `DialogueFact_FarmReeve_Shortfall_ReportedGuard` is true (he gave it to Pell). Added 2026-12-22, spec-carried-quest-item-fact |
+| `DialogueFact_BeatenWorker_BarnTally` | `DialogueFact` | `Start_BeatenWorker_BarnTally` plays (Fabien's free lead) |
+| `HasItemFact_BrannsTally` | `HasItemFact` | the player carries `Item_BrannsTally`, or once `DialogueFact_FarmReeve_Shortfall_ReportedGuard` is true (he gave it to Tellier). Added 2026-12-22, spec-carried-quest-item-fact |
 | `WorldFact_GangStash_TallyTaken` | `WorldFact` | `ContainerTakeFact` on `BrannsStash`, item `Item_BrannsTally`: ever taken, read by the gang's glossary / faction data only |
-| `WorldFact_TitheBarn_VennSeenAtNight` | `WorldFact` | `BarnSightingTrigger` (same box / hours / Venn gates as `BarnDoorTrigger`, no quest gate) |
-| `HourWindowFact_Night_00_03` | `HourWindowFact` | computed: game hour in [0, 3). Pull-only (Venn's night topics) |
+| `WorldFact_TitheBarn_VennSeenAtNight` | `WorldFact` | `BarnSightingTrigger` (same box / hours / Vogel gates as `BarnDoorTrigger`, no quest gate) |
+| `HourWindowFact_Night_00_03` | `HourWindowFact` | computed: game hour in [0, 3). Pull-only (Vogel's night topics) |
 | `QuestFact_TitheBarnShortfall_Started` | `QuestFact` | IsStarted |
 | `QuestFact_TitheBarnShortfall_Completed` | `QuestFact` | IsCompleted |
 | `QuestFact_TitheBarnShortfall_Failed` | `QuestFact` | IsFailed |
@@ -126,7 +126,7 @@ removals work. P5 is scene content and can go into `/quests:implement`.
 
 | Asset name | Type | Where it lives |
 |---|---|---|
-| `WorldFact_Arrival_Done` | `WorldFact` | `Data/Facts/` (set by `ArrivalSequence`), unlocks Pell's shortfall topic |
+| `WorldFact_Arrival_Done` | `WorldFact` | `Data/Facts/` (set by `ArrivalSequence`), unlocks Tellier's shortfall topic |
 
 ---
 
@@ -135,23 +135,23 @@ removals work. P5 is scene content and can go into `/quests:implement`.
 ```
 startPart:
   fact:  DialogueFact_FarmReeve_Shortfall_Accepted
-  entry: "Reeve Pell's tithe barn is short every dawn, and the lock is never forced. He'll pay for the thief's name."
+  entry: "Reeve Tellier's tithe barn is short every dawn, and the lock is never forced. He'll pay for the thief's name."
 
 completedParts:     # ANY true → completed
   - fact:  DialogueFact_FarmReeve_Shortfall_ReportedGuard
-    entry: "I gave Pell the thief's name: Osric Venn, a garrison guard with a key to the barn. Pell says the Warden wants a word."
+    entry: "I gave Tellier the thief's name: Otto Vogel, a garrison guard with a key to the barn. Tellier says the Warden wants a word."
   - fact:  DialogueFact_FarmReeve_Shortfall_BlamedPim
-    entry: "I gave Pell a name, just not the right one. Pim from the field gang will pay for Venn's sacks. Pell says the Warden wants a word."
+    entry: "I gave Tellier a name, just not the right one. Pim from the field gang will pay for Vogel's sacks. Tellier says the Warden wants a word."
 
 failedParts:
   - fact:  KilledFact_BarnGuard
-    entry: "Venn is dead. He can't tell anyone what he knew about the barn."
+    entry: "Vogel is dead. He can't tell anyone what he knew about the barn."
   - fact:  KilledFact_FarmReeve
-    entry: "Pell is dead. Nobody's counting the barn now."
+    entry: "Tellier is dead. Nobody's counting the barn now."
 ```
 
-Completion wins over failure (`QuestSO.IsFailed` is false once completed), so killing Venn after the
-report changes nothing. Pell's report topic closes on `Failed` so a dead Venn can't flip a failed quest to
+Completion wins over failure (`QuestSO.IsFailed` is false once completed), so killing Vogel after the
+report changes nothing. Tellier's report topic closes on `Failed` so a dead Vogel can't flip a failed quest to
 completed (deferred-work, sealed-passage review).
 
 ---
@@ -161,42 +161,42 @@ completed (deferred-work, sealed-passage review).
 ```
 steps:
   - title: "Ask around the farm"
-    description: "Pell wants me to ask the field gang, who work next to the barn every day, and Venn, the guard on the fields gate."
+    description: "Tellier wants me to ask the field gang, who work next to the barn every day, and Vogel, the guard on the fields gate."
     parts:
       - fact:  DialogueFact_FieldHand_BarnTalk
         entry: "Pim says nobody watches the barn once the gang is out. Anyone hungry enough could slip in."
       - fact:  DialogueFact_BarnWorker_BarnTalk
         entry: "Gerrit doesn't think it's a worker, since they'd be the first suspected. He thinks it's a man who has no trouble with the lock, and who is there so often that nobody wonders what he's doing."
       - fact:  DialogueFact_BarnGuard_BarnTalk
-        entry: "I asked Venn at the fields gate about Pell's grain. He says he's seen nothing, and that it must be one of the field workers."
-    # Optional: active once any talk happens, done when all three have. Venn's part closes once he's caught
+        entry: "I asked Vogel at the fields gate about Tellier's grain. He says he's seen nothing, and that it must be one of the field workers."
+    # Optional: active once any talk happens, done when all three have. Vogel's part closes once he's caught
     # (same as Pim's), so a player who skips him leaves this step unfinished. That's accepted for optional steps.
 
   - title: "A man with a key"
-    description: "Aldric the cook hears what sells in the camp after dark. He might know where Pell's grain goes."
+    description: "Aldo the cook hears what sells in the camp after dark. He might know where Tellier's grain goes."
     parts:
       - fact:  DialogueFact_Cook_BarnTip
-        entry: "Aldric says barn sacks turn up at the gang's tent after midnight. The man who brings them walks the fields road as if he were on duty."
+        entry: "Aldo says barn sacks turn up at the gang's tent after midnight. The man who brings them walks the fields road as if he were on duty."
     # Optional: a player who goes straight to the stakeout never activates this step (no part true → hidden).
 
   - title: "Watch the barn"
     description: "Whoever empties the barn does it at night. Wait by the tithe barn after midnight."
     parts:
       - fact:  WorldFact_TitheBarn_ThiefCaught
-        entry: "I caught Osric Venn, a garrison guard, carrying sacks out of the tithe barn with his own key."
+        entry: "I caught Otto Vogel, a garrison guard, carrying sacks out of the tithe barn with his own key."
 
-  - title: "Pell wants proof"
-    description: "Pell won't take a newcomer's word against a Company guard."
+  - title: "Tellier wants proof"
+    description: "Tellier won't take a newcomer's word against a Company guard."
     parts:
       - fact:  DialogueFact_FarmReeve_Shortfall_NeedProof
-        entry: "Pell won't believe me without proof. If Venn takes the grain, someone buys it. I need something with his name on it."
+        entry: "Tellier won't believe me without proof. If Vogel takes the grain, someone buys it. I need something with his name on it."
     # Hidden for a player who brings the tally before ever reporting without proof.
 
   - title: "Something with his name on it"
-    description: "Whoever takes Pell's grain sells it, and whoever buys it may keep a record."
+    description: "Whoever takes Tellier's grain sells it, and whoever buys it may keep a record."
     parts:
       - fact:  HasItemFact_BrannsTally   # no reward on this step: the tally can be lost and taken again
-        entry: "I took Brann's grain tally from his stash. Every week the same line: O.V., three sacks, twelve coin."
+        entry: "I took Rocco's grain tally from his stash. Every week the same line: O.V., three sacks, twelve coin."
     # Two one-part steps so the tally-first route still completes a step.
 ```
 
@@ -206,12 +206,12 @@ steps:
 
 ```
 reads:
-  - WorldFact_Arrival_Done: Pell's shortfall topic only opens after the arrival
+  - WorldFact_Arrival_Done: Tellier's shortfall topic only opens after the arrival
 read_by:
   - Mem_FarmReeve_ShortfallReport: unlocks on QuestFact_TitheBarnShortfall_Started (choices gate themselves: tally item, Mem_FarmReeve_GateCaught, Mem_FarmReeve_GateDeal); closes on ReportedGuard / BlamedPim / Failed
   - Mem_FarmReeve_GateCaught: unlocks on WorldFact_TitheBarn_ThiefCaught; closes on NeedProof / HasItemFact_BrannsTally (the no-proof line plays once)
   - Mem_BarnGuard_BarnTalk: unlocks on Started; closes on its own fact / ThiefCaught / Completed / Failed
-  - Mem_Cook_Tally / Mem_BeatenWorker_BarnTally (Tam also needs DialogueFact_BeatenWorker_OfferedHelp): unlock on NeedProof; close on their own fact / HasItemFact_BrannsTally / Completed / Failed
+  - Mem_Cook_Tally / Mem_BeatenWorker_BarnTally (Fabien also needs DialogueFact_BeatenWorker_OfferedHelp): unlock on NeedProof; close on their own fact / HasItemFact_BrannsTally / Completed / Failed
   - Mem_FieldHand_BarnTalk / Mem_BarnWorker_BarnTalk: unlock on QuestFact_TitheBarnShortfall_Started
   - Mem_Cook_BarnTip: unlocks on QuestFact_TitheBarnShortfall_Started; closes on Completed / Failed
   - Mem_BarnGuard_Caught: closes on Completed / Failed
@@ -226,7 +226,7 @@ read_by:
 
 ```
 npcs:
-  - npc: FarmReeve (Reeve Wendel Pell, npc-016)
+  - npc: FarmReeve (Reeve Tellier, npc-016)
     exists: true
     folder: Assets/_Game/Data/NPCs/FarmReeve/
 
@@ -241,18 +241,18 @@ npcs:
           - NPC: "I count at dusk and the barn is right. I count at dawn and it's two sacks short, three some weeks. Never more, never less. Someone is being careful."
           - NPC: "And the lock is never forced. I check it myself. So whoever takes my sacks has a way to open that door."
           - Player: "I'll find your thief."  → Text_FarmReeve_Shortfall_Accept  [sets: DialogueFact_FarmReeve_Shortfall_Accepted]
-          - Player: "I've seen Venn around the barn at night. Is that suspicious?"  → Text_FarmReeve_Shortfall_Venn  [sets: DialogueFact_FarmReeve_Shortfall_Accepted]  [requires: Mem_FarmReeve_GateSeenVenn]
-          - Player: "I found this in Brann's stash. Does it add up?"  → Text_FarmReeve_Shortfall_Tally → Text_FarmReeve_Report_Guard_2  [sets: DialogueFact_FarmReeve_Shortfall_Accepted + extraFacts DialogueFact_FarmReeve_Shortfall_ReportedGuard]  [requiredItem: Item_BrannsTally (consumed), hideWhenMissing]
+          - Player: "I've seen Vogel around the barn at night. Is that suspicious?"  → Text_FarmReeve_Shortfall_Venn  [sets: DialogueFact_FarmReeve_Shortfall_Accepted]  [requires: Mem_FarmReeve_GateSeenVenn]
+          - Player: "I found this in Rocco's stash. Does it add up?"  → Text_FarmReeve_Shortfall_Tally → Text_FarmReeve_Report_Guard_2  [sets: DialogueFact_FarmReeve_Shortfall_Accepted + extraFacts DialogueFact_FarmReeve_Shortfall_ReportedGuard]  [requiredItem: Item_BrannsTally (consumed), hideWhenMissing]
           - Player: "Not my problem."  → END
-          - NPC (Tally): "You had this before I'd said a word? O.V., three sacks, twelve coin, every week, in the gang's own chalk. O.V. is Osric Venn, on my fields gate, with a Company key. So it was never my count that was wrong. I'll take it to the Warden myself, and write down who brought it. Twenty-five, counted twice."
+          - NPC (Tally): "You had this before I'd said a word? O.V., three sacks, twelve coin, every week, in the gang's own chalk. O.V. is Otto Vogel, on my fields gate, with a Company key. So it was never my count that was wrong. I'll take it to the Warden myself, and write down who brought it. Twenty-five, counted twice."
           # then the shared Warden hook line (Text_FarmReeve_Report_Guard_2)
-          - NPC (Venn): "Venn? Be careful with that name. He's a Company guard, and a guard may stand by the barn at night. If you accuse him on your word alone, you're the one who'll be punished. Bring me real proof, something I can show the Warden."
+          - NPC (Vogel): "Vogel? Be careful with that name. He's a Company guard, and a guard may stand by the barn at night. If you accuse him on your word alone, you're the one who'll be punished. Bring me real proof, something I can show the Warden."
           - Choice_FarmReeve_Shortfall_Venn NPC: "So. Are you still looking for my thief, or only for trouble?"
           - Player: "Then I'll find you proof."  → Text_FarmReeve_Shortfall_VennAccept  [sets: DialogueFact_FarmReeve_Shortfall_NeedProof]
-          - NPC (VennAccept): "Then do it properly. Ask the field gang, Pim and old Gerrit, they work by the barn all day. If you must talk to Venn, do it by daylight and be polite. And bring me proof I can hold in my hand. Twenty-five coin, counted twice."
+          - NPC (VennAccept): "Then do it properly. Ask the field gang, Pim and old Gerrit, they work by the barn all day. If you must talk to Vogel, do it by daylight and be polite. And bring me proof I can hold in my hand. Twenty-five coin, counted twice."
           # Accepted on the first choice, NeedProof on the second: the quest is always started before NeedProof.
           - NPC (Accept): "Good. I can't be certain you're not the thief yourself, but I have to ask somebody. People won't talk to their reeve. They may talk to you."
-          - NPC (Accept_2): "Ask the field gang, Pim and old Gerrit, they work by the barn all day. And ask Venn, the guard on the fields gate, whether he's seen anyone about. Bring me a name, a real one, and I'll pay for it. Twenty-five coin, counted twice."
+          - NPC (Accept_2): "Ask the field gang, Pim and old Gerrit, they work by the barn all day. And ask Vogel, the guard on the fields gate, whether he's seen anyone about. Bring me a name, a real one, and I'll pay for it. Twenty-five coin, counted twice."
 
       - asset: Mem_FarmReeve_ShortfallReport
         unlock:     [QuestFact_TitheBarnShortfall_Started]   # AND-only unlocks: each choice gates itself
@@ -260,13 +260,13 @@ npcs:
         dialogue_topic: ShortfallReport   # "About your barn thief."
         dialogue:
           - NPC: "Well? A name. I've had a week of guesses, I don't need another."
-          - Player: "It's Venn. Here's Brann's tally, with his mark on it."  → Text_FarmReeve_Report_Guard  [sets: DialogueFact_FarmReeve_Shortfall_ReportedGuard]  [requiredItem: Item_BrannsTally (consumed), hideWhenMissing]
-          - Player: "It's Venn. I caught him at the barn door."  → Text_FarmReeve_Report_NoProof  [sets: DialogueFact_FarmReeve_Shortfall_NeedProof]  [requires: Mem_FarmReeve_GateCaught]
+          - Player: "It's Vogel. Here's Rocco's tally, with his mark on it."  → Text_FarmReeve_Report_Guard  [sets: DialogueFact_FarmReeve_Shortfall_ReportedGuard]  [requiredItem: Item_BrannsTally (consumed), hideWhenMissing]
+          - Player: "It's Vogel. I caught him at the barn door."  → Text_FarmReeve_Report_NoProof  [sets: DialogueFact_FarmReeve_Shortfall_NeedProof]  [requires: Mem_FarmReeve_GateCaught]
           - Player: "It's Pim, from your field gang."  → Text_FarmReeve_Report_Pim  [sets: DialogueFact_FarmReeve_Shortfall_BlamedPim]  [requires: Mem_FarmReeve_GateDeal]
           - Player: "Not yet."  → END
           - NPC (Guard): "O.V., three sacks, twelve coin, every week, in the gang's own chalk. So it was never my count that was wrong. A Company man with a Company key. I'll take this up to the Warden myself, and I'll write down who brought it. Here, twenty-five, as promised."
           - NPC (Guard_2): "And go up and see the Warden. He wants to meet whoever found my thief."   # SmugglersTunnel hook (P9)
-          - NPC (NoProof): "A Company guard, on a newcomer's word? No. If Venn takes my grain, he sells it to somebody. Find out who buys it, and bring me something with Venn's name on it."
+          - NPC (NoProof): "A Company guard, on a newcomer's word? No. If Vogel takes my grain, he sells it to somebody. Find out who buys it, and bring me something with Vogel's name on it."
           - NPC (Pim): "Pim? I thought he was too slow for it. I'll have his blanket turned over before the gang goes out. Twenty-five, as promised. And go up and see the Warden. He wants to meet whoever found my thief."   # last sentence: SmugglersTunnel hook (P9)
 
       - asset: Mem_FarmReeve_GateDeal        # gate memory, no start dialogue (V15 via gated choice, V17 same NPC)
@@ -277,7 +277,7 @@ npcs:
         unlock:     [WorldFact_TitheBarn_VennSeenAtNight]
         invalidate: []
 
-      - asset: Mem_FarmReeve_GateCaught      # gate memory for the no-proof Venn choice
+      - asset: Mem_FarmReeve_GateCaught      # gate memory for the no-proof Vogel choice
         unlock:     [WorldFact_TitheBarn_ThiefCaught]
         invalidate: []
 
@@ -287,7 +287,7 @@ npcs:
         invalidate: []
         dialogue_topic: ShortfallAfter   # "How's the count?"
         dialogue:
-          - NPC: "Right at dusk and right at dawn, every night since. They took Venn up to the fort. I didn't ask what they'll do to him. I wrote down the date and closed the line."
+          - NPC: "Right at dusk and right at dawn, every night since. They took Vogel up to the fort. I didn't ask what they'll do to him. I wrote down the date and closed the line."
 
       - asset: Mem_FarmReeve_ShortfallAfter_Pim
         unlock:     [DialogueFact_FarmReeve_Shortfall_BlamedPim]
@@ -295,9 +295,9 @@ npcs:
         dialogue_topic: ShortfallAfter   # "How's the count?"
         dialogue:
           - NPC: "It's been right at dawn since Pim went. Well, most mornings. I never thought he was clever enough for it. But they found the sack under his blanket, so that settles it."
-          # "Mostly": Venn is still stealing, just less. A seed for a later beat, not a mechanic.
+          # "Mostly": Vogel is still stealing, just less. A seed for a later beat, not a mechanic.
 
-  - npc: Cook (Aldric Sorn, npc-011)
+  - npc: Cook (Aldo Serra, npc-011)
     exists: true
     folder: Assets/_Game/Data/NPCs/Cook/
 
@@ -305,9 +305,9 @@ npcs:
       - asset: Mem_Cook_BarnTip
         unlock:     [QuestFact_TitheBarnShortfall_Started, DialogueFact_Cook_Intro_Done]   # intro gate: spec-aldric-introduction-thief-reveal
         invalidate: [DialogueFact_Cook_BarnTip, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed, WorldFact_TitheBarn_ThiefCaught]
-        dialogue_topic: BarnTip   # "Pell's barn is short. Heard anything?"
+        dialogue_topic: BarnTip   # "Tellier's barn is short. Heard anything?"
         dialogue:
-          - NPC: "Pell's grain? Why would a cook hear about grain? Well. Supposing I did, what would hearing it be worth to you?"
+          - NPC: "Tellier's grain? Why would a cook hear about grain? Well. Supposing I did, what would hearing it be worth to you?"
           - Player: "Five coin. Tell me."  → Text_Cook_BarnTip  [sets: DialogueFact_Cook_BarnTip]  (goldCost 5)
           - Player: "Nothing. Forget it."  → END
           - NPC (Tip): "Barn sacks turn up at the gang's tent, late, after midnight. Good sacks, Company stitching. And the man who brings them doesn't come over the fence. He walks the fields road like he's on duty. Make of that what you like."
@@ -315,14 +315,14 @@ npcs:
       - asset: Mem_Cook_Tally
         unlock:     [DialogueFact_FarmReeve_Shortfall_NeedProof, DialogueFact_Cook_Intro_Done]
         invalidate: [DialogueFact_Cook_Tally, HasItemFact_BrannsTally, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
-        dialogue_topic: Tally   # "Who buys Pell's grain?"
+        dialogue_topic: Tally   # "Who buys Tellier's grain?"
         dialogue:
           - NPC: "Who buys grain after midnight? Now there's a question a cook has no business answering. Sit, have some soup. Supposing I knew, what would it be worth to you?"
           - Player: "Five coin. Tell me."  → Text_Cook_Tally  [sets: DialogueFact_Cook_Tally]  (goldCost 5)
           - Player: "Nothing. Forget it."  → END
-          - NPC (Tally): "Brann, down at the gang house. He chalks every sack and every coin on little slips, and he keeps them in his stash chest. One of those would be all the proof you need, wouldn't it? Another bowl?"
+          - NPC (Tally): "Rocco, down at the gang house. He chalks every sack and every coin on little slips, and he keeps them in his stash chest. One of those would be all the proof you need, wouldn't it? Another bowl?"
 
-  - npc: BeatenWorker (Tam, npc-002)
+  - npc: BeatenWorker (Fabien, npc-002)
     exists: true
     folder: Assets/_Game/Data/NPCs/BeatenWorker/
 
@@ -330,17 +330,17 @@ npcs:
       - asset: Mem_BeatenWorker_BarnTally   # free lead
         unlock:     [DialogueFact_FarmReeve_Shortfall_NeedProof, DialogueFact_BeatenWorker_OfferedHelp]   # greeting-opener gate
         invalidate: [DialogueFact_BeatenWorker_BarnTally, HasItemFact_BrannsTally, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed, DialogueFact_BeatenWorker_Mocked]
-        dialogue_topic: BarnTally   # "Pell's grain ends up with the gang. Know who buys it?"
+        dialogue_topic: BarnTally   # "Tellier's grain ends up with the gang. Know who buys it?"
         # Start node sets DialogueFact_BeatenWorker_BarnTally.
         dialogue:
-          - NPC: "Grain? That'll be Brann, then. Everything in this camp that's sold after dark goes through his hands. And he's careful with it, counts it all twice like your reeve does, and chalks every sack on a little slip so nobody can cheat him."
-          - NPC: "He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. If Brann catches you with your hand in there he'll hurt you, and I'd hate that."
+          - NPC: "Grain? That'll be Rocco, then. Everything in this camp that's sold after dark goes through his hands. And he's careful with it, counts it all twice like your reeve does, and chalks every sack on a little slip so nobody can cheat him."
+          - NPC: "He keeps those slips in the chest in the gang house, with his bread. I'm not saying go near it, mind. If Rocco catches you with your hand in there he'll hurt you, and I'd hate that."
 
-  - npc: BarnGuard (Osric Venn, npc-017)
+  - npc: BarnGuard (Otto Vogel, npc-017)
     exists: false
     identity_notes: >
       Garrison guard (Faction_Company), mid 30s. Keeps the second key to the tithe barn for the fort's
-      ration draws. Sells two or three sacks a week to the gang's black market through Brann. Easy
+      ration draws. Sells two or three sacks a week to the gang's black market through Rocco. Easy
       charm, practical, not cruel. He thinks of it as a tax on a Company that taxes everyone.
       Voice: friendly and reasonable, a salesman's ease, reframes everything as a fair arrangement.
       Taboo: being called a thief. Routine: day post at the fields gate, sleeps in the barracks
@@ -375,45 +375,45 @@ npcs:
       - asset: Mem_BarnGuard_BarnTalk      # also invalidated by VennSeenAtNight and HourWindowFact_Night_00_03
         unlock:     [QuestFact_TitheBarnShortfall_Started]
         invalidate: [DialogueFact_BarnGuard_BarnTalk, WorldFact_TitheBarn_VennSeenAtNight, WorldFact_TitheBarn_ThiefCaught, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
-        dialogue_topic: BarnTalk   # "About Pell's missing grain."
+        dialogue_topic: BarnTalk   # "About Tellier's missing grain."
         # Start node sets DialogueFact_BarnGuard_BarnTalk.
         dialogue:
-          - NPC: "Pell's sacks again? Friend, I keep a gate, I don't count barley. But if you want my guess, it's one of the poor devils on the strips. Hungry men, a barn full of grain, and all night to think about it. Go and ask them, they'd know better than me."
-          - NPC: "Me, I've seen nothing out of the ordinary, and I'd have told Pell if I had. Now, I've a gate to keep and you're standing in it, so be a good friend and stop bothering me with Pell's arithmetic."
+          - NPC: "Tellier's sacks again? Friend, I keep a gate, I don't count barley. But if you want my guess, it's one of the poor devils on the strips. Hungry men, a barn full of grain, and all night to think about it. Go and ask them, they'd know better than me."
+          - NPC: "Me, I've seen nothing out of the ordinary, and I'd have told Tellier if I had. Now, I've a gate to keep and you're standing in it, so be a good friend and stop bothering me with Tellier's arithmetic."
 
       - asset: Mem_BarnGuard_Caught
         unlock:     [WorldFact_TitheBarn_ThiefCaught]
         invalidate: [DialogueFact_BarnGuard_Refused, DialogueFact_BarnGuard_DealStruck, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
-        dialogue_topic: Caught   # "Those are Pell's sacks."
+        dialogue_topic: Caught   # "Those are Tellier's sacks."
         dialogue:
           - NPC: "Easy. You didn't see a man stealing, you saw a man moving the Company's grain from one Company place to another. All right, you saw a bit more than that. So what happens now?"
-          - Player: "Pell gets your name."  → Text_BarnGuard_Refused  [sets: DialogueFact_BarnGuard_Refused]
+          - Player: "Tellier gets your name."  → Text_BarnGuard_Refused  [sets: DialogueFact_BarnGuard_Refused]
           - Player: "What's it worth to you?"  → Choice_BarnGuard_Deal
           - NPC (Refused): "Go on, then, friend, tell him. A new face nobody knows against a Company guard with a key he's allowed to carry? Nobody's going to believe you. And the men who buy that grain remember faces, so think about who'll be walking behind you after dark."
-          - Choice_BarnGuard_Deal NPC: "I'll give you forty coins now, and we both keep quiet. But Pell wants a name, and he'll keep counting until he gets one. So give him Pim, from the field gang. He's a slow lad, and he sleeps near the barn wall. I'll make sure a sack turns up under his blanket."
+          - Choice_BarnGuard_Deal NPC: "I'll give you forty coins now, and we both keep quiet. But Tellier wants a name, and he'll keep counting until he gets one. So give him Pim, from the field gang. He's a slow lad, and he sleeps near the barn wall. I'll make sure a sack turns up under his blanket."
           - Player: "Deal."  → Text_BarnGuard_Deal  [sets: DialogueFact_BarnGuard_DealStruck]  (+40 gold, PlayerRewardSO on the fact)
-          - Player: "No. Pell gets your name."  → Text_BarnGuard_Refused  [sets: DialogueFact_BarnGuard_Refused]
-          - NPC (Deal): "Good. I knew we could be fair with each other. If you ever want proper work, go and see Brann at the gang house. Tell him Venn sent you."
+          - Player: "No. Tellier gets your name."  → Text_BarnGuard_Refused  [sets: DialogueFact_BarnGuard_Refused]
+          - NPC (Deal): "Good. I knew we could be fair with each other. If you ever want proper work, go and see Rocco at the gang house. Tell him Vogel sent you."
 
-      # Follow-ups so Venn never opens an empty topic list after the confrontation.
+      # Follow-ups so Vogel never opens an empty topic list after the confrontation.
       - asset: Mem_BarnGuard_AfterRefused
         unlock:     [DialogueFact_BarnGuard_Refused]
         invalidate: [DialogueFact_FarmReeve_Shortfall_ReportedGuard]
         dialogue_topic: AfterRefused   # "About the barn."
         dialogue:
-          - NPC: "Still here? I thought you'd be halfway to Pell by now. Go on, then, tell him. I'm a Company guard and you're a worker. Which of us do you think the fort will believe?"
+          - NPC: "Still here? I thought you'd be halfway to Tellier by now. Go on, then, tell him. I'm a Company guard and you're a worker. Which of us do you think the fort will believe?"
 
       - asset: Mem_BarnGuard_AfterDeal
         unlock:     [DialogueFact_BarnGuard_DealStruck]
         invalidate: [DialogueFact_FarmReeve_Shortfall_ReportedGuard]
         dialogue_topic: AfterDeal   # "About our arrangement."
         dialogue:
-          - NPC: "Our arrangement? Never heard of it, friend, and neither have you. Keep it that way and we'll both be fine. Have you been to see Brann yet? You should. He pays people who can keep quiet."
+          - NPC: "Our arrangement? Never heard of it, friend, and neither have you. Keep it that way and we'll both be fine. Have you been to see Rocco yet? You should. He pays people who can keep quiet."
 
       - asset: Mem_BarnGuard_AfterReported
         unlock:     [DialogueFact_FarmReeve_Shortfall_ReportedGuard]
-        invalidate: []   # Venn is removed 12 h after the report (P4)
-        dialogue_topic: AfterReported   # "Pell knows."
+        invalidate: []   # Vogel is removed 12 h after the report (P4)
+        dialogue_topic: AfterReported   # "Tellier knows."
         dialogue:
           - NPC: "So you went to him. Fine. A sergeant will shout at me, and in a month I'll be on another gate. But nobody's going to punish the men I sold to, and you've cost them money. They remember names, worker, and they'll remember yours."
           # Same line for the double-cross (deal taken, then reported). It foreshadows the revenge follow-up below.
@@ -423,7 +423,7 @@ npcs:
     identity_notes: >
       Young field-gang worker, slow-spoken, trusting, tired. Sleeps in a tent-camp hut near the fields
       path (first field-gang roster entry). Day: works the strips (Stand / Patrol on the farm). No
-      faction. He's the scapegoat in the deal ending and is removed 12 h after Pell hears his name (P4).
+      faction. He's the scapegoat in the deal ending and is removed 12 h after Tellier hears his name (P4).
       Run /NPC:create.
 
     memories:
@@ -437,27 +437,27 @@ npcs:
       - asset: Mem_FieldHand_BarnTalk
         unlock:     [QuestFact_TitheBarnShortfall_Started]
         invalidate: [DialogueFact_FieldHand_BarnTalk, WorldFact_TitheBarn_ThiefCaught, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
-        dialogue_topic: BarnTalk   # "Pell says the barn keeps coming up short."
+        dialogue_topic: BarnTalk   # "Tellier says the barn keeps coming up short."
         # Start node sets DialogueFact_FieldHand_BarnTalk.
         dialogue:
-          - NPC: "Short again? He'll have us all counted twice by supper. Thing is, the barn's not that secure, you know. Pell checks the lock morning and night, and that's all he checks. Once the gang's out on the strips there's nobody watching it at all. Someone could sneak in easy when no one's looking."
+          - NPC: "Short again? He'll have us all counted twice by supper. Thing is, the barn's not that secure, you know. Tellier checks the lock morning and night, and that's all he checks. Once the gang's out on the strips there's nobody watching it at all. Someone could sneak in easy when no one's looking."
           - Player: "Any idea who it might be?"  → Text_FieldHand_BarnTalk_Who
           - Player: "Thanks, Pim."  → END
           - NPC (Who): "Me? No idea. Someone who's really hungry, perhaps? Only everyone here is hungry, so that's not much of a guess, is it. Don't tell the reeve I said that. He already looks at me funny."
         # Design intent: Pim is innocent and naive. His "hungry worker" guess points the wrong way and makes
-        # him the easy name Venn picks later.
+        # him the easy name Vogel picks later.
 
       - asset: Mem_FieldHand_BarnTalkAgain   # optional repeat after the first talk
         unlock:     [DialogueFact_FieldHand_BarnTalk]
         invalidate: [WorldFact_TitheBarn_ThiefCaught, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
         dialogue_topic: BarnTalkAgain   # "About the barn again."
         dialogue:
-          - NPC: "I told you all I know, honest. Nobody watches it, and everybody's hungry. If you find him, will you tell Pell it wasn't me? He'd believe you before he believed me."
+          - NPC: "I told you all I know, honest. Nobody watches it, and everybody's hungry. If you find him, will you tell Tellier it wasn't me? He'd believe you before he believed me."
 
   - npc: BarnWorker (Gerrit, npc-019)
     exists: false
     identity_notes: >
-      Old field-gang hand, early 60s, works the threshing floor and loads the barn under Pell's eye. He has
+      Old field-gang hand, early 60s, works the threshing floor and loads the barn under Tellier's eye. He has
       outlasted three reeves. Dry, unhurried, shrewd: he thinks out loud and reaches the right answer
       by ruling things out. No faction. Day: threshing floor (Stand). Night: tent-camp hut near Pim. He
       doesn't name names, because naming a guard gets a worker killed. Run /NPC:create.
@@ -468,22 +468,22 @@ npcs:
         invalidate: []
         dialogue_topic: Greeting
         dialogue:
-          - NPC: "I thresh it, I sack it, I carry it, and Pell counts it. He's the third reeve I've done that for."
+          - NPC: "I thresh it, I sack it, I carry it, and Tellier counts it. He's the third reeve I've done that for."
 
       - asset: Mem_BarnWorker_BarnTalk
         unlock:     [QuestFact_TitheBarnShortfall_Started]
         invalidate: [DialogueFact_BarnWorker_BarnTalk, QuestFact_TitheBarnShortfall_Completed, QuestFact_TitheBarnShortfall_Failed]
-        dialogue_topic: BarnTalk   # "Pell has me looking for his grain thief."
+        dialogue_topic: BarnTalk   # "Tellier has me looking for his grain thief."
         # Start node sets DialogueFact_BarnWorker_BarnTalk.
         dialogue:
-          - NPC: "Has he now. Well, it's not one of us, I'll tell you that for free. Think about it. The first morning a sack's gone, who does Pell look at? The gang. Us. A worker who took from that barn would be the first man suspected, and they'd hang him for it. You'd have to be a fool to try."
+          - NPC: "Has he now. Well, it's not one of us, I'll tell you that for free. Think about it. The first morning a sack's gone, who does Tellier look at? The gang. Us. A worker who took from that barn would be the first man suspected, and they'd hang him for it. You'd have to be a fool to try."
           - Player: "Then who?"  → Text_BarnWorker_BarnTalk_Who
           - Player: "Maybe one of you is a careful fool."  → Text_BarnWorker_BarnTalk_Fool
-          - NPC (Who): "Someone who knows this place well, mind. He knows when Pell counts and when he sleeps, and he has no trouble with the lock. And he's here so often that nobody wonders what he's doing. That's all I'll say. If I give you a name, I'm the one who ends up dead, not him."
+          - NPC (Who): "Someone who knows this place well, mind. He knows when Tellier counts and when he sleeps, and he has no trouble with the lock. And he's here so often that nobody wonders what he's doing. That's all I'll say. If I give you a name, I'm the one who ends up dead, not him."
           - NPC (Fool): "No. Think about it. It's been three sacks a week for months, and the lock was never forced. A hungry man takes too much, once, and gets caught. This one takes a little every week, so I think somebody's paying him for it."
           # Both branches end; the start node already set the fact.
 
-  - npc: StashOwner (Brann, npc-003)
+  - npc: StashOwner (Rocco, npc-003)
     exists: true
     folder: Assets/_Game/Data/NPCs/StashOwner/
 
@@ -491,9 +491,9 @@ npcs:
       - asset: Mem_StashOwner_VennSentYou
         unlock:     [DialogueFact_BarnGuard_DealStruck]
         invalidate: [DialogueFact_StashOwner_VennSentYou, DialogueFact_FarmReeve_Shortfall_ReportedGuard]
-        dialogue_topic: VennSentYou   # "Venn sent me."
+        dialogue_topic: VennSentYou   # "Vogel sent me."
         dialogue:
-          - NPC: "Venn says you know when to keep your mouth shut. Good. I'll have work for you, newcomer, but not today. When I do, you'll hear it from me and nobody else."
+          - NPC: "Vogel says you know when to keep your mouth shut. Good. I'll have work for you, newcomer, but not today. When I do, you'll hear it from me and nobody else."
           # Sets DialogueFact_StashOwner_VennSentYou on the start node — read by the future mafia quests.
 ```
 
@@ -506,7 +506,7 @@ rewards:
   onStart: null
 
   onStepCompleted:
-    - stepIndex: 2          # caught Venn at the barn
+    - stepIndex: 2          # caught Vogel at the barn
       xp: 50
       lp: 0
       gold: 0
@@ -520,11 +520,11 @@ rewards:
 
   onFact:                   # PlayerRewardSO, FactType = Dialogue
     - fact: DialogueFact_BarnGuard_DealStruck
-      gold: 40              # Venn's cut
+      gold: 40              # Vogel's cut
     - fact: DialogueFact_FarmReeve_Shortfall_ReportedGuard
-      gold: 25              # Pell's fee
+      gold: 25              # Tellier's fee
     - fact: DialogueFact_FarmReeve_Shortfall_BlamedPim
-      gold: 25              # Pell's fee (paid for the wrong name)
+      gold: 25              # Tellier's fee (paid for the wrong name)
 
   onFailed: null
 ```
@@ -535,42 +535,42 @@ Scale reference: SealedPassage endings 150 XP, WardensErrand completion 100 XP.
 
 ## Design notes / open items
 
-- **Consequence:** the named man is removed 12 h after the report (P4). The report-Venn ending is the only
+- **Consequence:** the named man is removed 12 h after the report (P4). The report-Vogel ending is the only
   one that leaves the barn "honest". The deal ending keeps a corrupt key-holder at the barn. The later
-  worker-path "secure food reserves" quest can use Venn as its way in (deal) or face a new lock (report).
-- **Follow-up needed: Venn takes the fall → gang revenge (to design, own spec/quest).** Reporting Venn
+  worker-path "secure food reserves" quest can use Vogel as its way in (deal) or face a new lock (report).
+- **Follow-up needed: Vogel takes the fall → gang revenge (to design, own spec/quest).** Reporting Vogel
   cuts the gang's grain supply, and nothing in the world reacts to that yet. Planned direction: some time
-  after `ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h` (Venn gone), gang members from the Mafia Zone
+  after `ElapsedFact_FarmReeve_Shortfall_ReportedGuard_12h` (Vogel gone), gang members from the Mafia Zone
   jump the player at night, e.g. on the lakeside or fields path. This could be a beating that leaves the
-  player knocked out and robbed (existing knockout + loot flow) rather than a fight to the death. Brann
+  player knocked out and robbed (existing knockout + loot flow) rather than a fight to the death. Rocco
   should know about it ("you cost us a supplier") and may offer a way to settle the debt, which turns the
-  revenge into an entry to the mafia route from the other side. A double-cross (deal taken, then Venn
+  revenge into an entry to the mafia route from the other side. A double-cross (deal taken, then Vogel
   named) should make it worse. Read: `DialogueFact_FarmReeve_Shortfall_ReportedGuard`,
-  `DialogueFact_BarnGuard_DealStruck`. Venn's `Mem_BarnGuard_AfterReported` line already foreshadows it.
+  `DialogueFact_BarnGuard_DealStruck`. Vogel's `Mem_BarnGuard_AfterReported` line already foreshadows it.
   Also tracked in `deferred-work.md`.
-- **Double-cross:** taking the deal and then naming Venn is allowed. The player keeps the 40 gold, Venn is
-  removed, and Brann's hook closes. Nothing punishes it yet. A later mafia beat can read
+- **Double-cross:** taking the deal and then naming Vogel is allowed. The player keeps the 40 gold, Vogel is
+  removed, and Rocco's hook closes. Nothing punishes it yet. A later mafia beat can read
   `DialogueFact_BarnGuard_DealStruck` + `_ReportedGuard`.
-- **Proof (spec-tithe-barn-proof-and-leads):** the truth needs evidence and the lie doesn't. Pell won't name a
-  Company guard on a newcomer's word, but he takes Pim's name at once. The tally alone is enough to report Venn,
+- **Proof (spec-tithe-barn-proof-and-leads):** the truth needs evidence and the lie doesn't. Tellier won't name a
+  Company guard on a newcomer's word, but he takes Pim's name at once. The tally alone is enough to report Vogel,
   even without the stakeout. A witness who catches the theft and gets the goods back puts the tally back in
-  **Brann's stash**: the step and both leads open again, and the player can try once more (spec-carried-quest-item-fact).
-- **Stakeout without the leads:** a player who skips Pim, Gerrit and Aldric can still catch Venn. Steps 0–1 then
+  **Rocco's stash**: the step and both leads open again, and the player can try once more (spec-carried-quest-item-fact).
+- **Stakeout without the leads:** a player who skips Pim, Gerrit and Aldo can still catch Vogel. Steps 0–1 then
   never show.
 - **Clue design:** the three leads point at the guard from different angles. Pim (wrongly) points at hungry
-  workers, Gerrit rules the workers out and describes the guard without naming him, and Aldric says where the
+  workers, Gerrit rules the workers out and describes the guard without naming him, and Aldo says where the
   grain goes and that the carrier walks the road "like he's on duty".
-- **Venn attacked or knocked out:** a knockout doesn't fail the quest, and the trigger (P3) won't fire while
+- **Vogel attacked or knocked out:** a knockout doesn't fail the quest, and the trigger (P3) won't fire while
   he's down. Killing him fails the quest, unless the report has already been made.
 - **Refused, then never reported:** the quest stays open with the report topic available. That's fine.
-- **Sacks:** a theftable sack container at Venn's spot during the window is a nice extra (theft-return
+- **Sacks:** a theftable sack container at Vogel's spot during the window is a nice extra (theft-return
   flow), not required.
 
 ---
 
 ## Implementation Checklist
 
-- [x] Prerequisites P1–P4 shipped (`gds-quick-dev`), P5 done in implement (Venn's routine, see Scene)
+- [x] Prerequisites P1–P4 shipped (`gds-quick-dev`), P5 done in implement (Vogel's routine, see Scene)
 - [x] Fact assets created — `Assets/_Game/Data/Facts/`: `DialogueFact_FarmReeve_Shortfall_Accepted` / `_ReportedGuard` /
       `_BlamedPim`, `DialogueFact_FieldHand_BarnTalk`, `DialogueFact_BarnWorker_BarnTalk`, `DialogueFact_Cook_BarnTip`,
       `DialogueFact_BarnGuard_Refused` / `_DealStruck`, `DialogueFact_StashOwner_VennSentYou`, `WorldFact_TitheBarn_ThiefCaught`,
@@ -579,7 +579,7 @@ Scale reference: SealedPassage endings 150 XP, WardensErrand completion 100 XP.
       `Data/Enemies/StartingTown/Generic/`: `KilledFact_BarnGuard`, `KilledFact_FieldHand_Pim`, `KilledFact_BarnWorker_Gerrit`
       (on each `PersistentID` and `NPCEntity._killedFact`)
 - [x] QuestSO created — `Assets/_Game/Data/Quests/TitheBarnShortfall/Quest_TitheBarnShortfall.asset`
-- [x] NPCs created — `Data/NPCs/BarnGuard/` (Venn, npc-017), `Data/NPCs/FieldHand/` (Pim, npc-018),
+- [x] NPCs created — `Data/NPCs/BarnGuard/` (Vogel, npc-017), `Data/NPCs/FieldHand/` (Pim, npc-018),
       `Data/NPCs/BarnWorker/` (Gerrit, npc-019), each with `NPC_*.asset` + identity `CLAUDE.md`; world-index rows.
       Heads are the base head until `/characters:portrait-face`
 - [x] Dialogue chains created — `FarmReeve/Dialogues/Shortfall/`, `ShortfallReport/`, `ShortfallAfter/` (Guard + Pim);
@@ -596,7 +596,7 @@ Scale reference: SealedPassage endings 150 XP, WardensErrand completion 100 XP.
 - [x] Scene (StartingTown, root `TitheBarnShortfall`): `BarnGuard_Removal/BarnGuard` and `FieldHand_Removal/FieldHand_Pim`
       (wrappers carry `FactRemovedObject` on the 12 h ElapsedFacts), `BarnWorker_Gerrit`, NPC beds `BarnGuardBed` (barracks
       `Bunk_0`), `FieldHandBed` / `BarnWorkerBed` (tent camp, west of Hobb's hut), `BarnDoorTrigger` (hours 0→3, required
-      NPC Venn, NearSpot `Spot_BarnGuard_BarnDoor` r 3). Spots under `NpcRoutineSpots`: `Spot_BarnGuard_BarnDoor`,
+      NPC Vogel, NearSpot `Spot_BarnGuard_BarnDoor` r 3). Spots under `NpcRoutineSpots`: `Spot_BarnGuard_BarnDoor`,
       `Spot_BarnGuard_Gate`, `Spot_FieldHand_Strips`, `Spot_BarnWorker_Threshing`. No sack prop yet (optional extra)
 - [x] Registered — `QuestEventsManager` (synced) and `QuestLogUI._allQuests`
 - [x] `quest_report TitheBarnShortfall` shows no Error / Warning; `quest_report audit` adds no issue (WardensErrand's
@@ -607,6 +607,6 @@ Scale reference: SealedPassage endings 150 XP, WardensErrand completion 100 XP.
       icon until `/items:icon-prompt`); chains `BarnGuard/Dialogues/BarnTalk/`, `Cook/Dialogues/Tally/`,
       `BeatenWorker/Dialogues/BarnTally/`, `FarmReeve` `Text_FarmReeve_Shortfall_2` / `_Accept_2` / `Text_FarmReeve_Report_NoProof`;
       memories `Mem_BarnGuard_BarnTalk`, `Mem_FarmReeve_GateCaught`, `Mem_Cook_Tally`, `Mem_BeatenWorker_BarnTally`;
-      `BrannsStash` holds 1× tally + a second `ContainerTakeFact` (tally only); quest steps "Pell wants proof" and
+      `BrannsStash` holds 1× tally + a second `ContainerTakeFact` (tally only); quest steps "Tellier wants proof" and
       "Something with his name on it"
 - [ ] Play-test: stakeout window, both endings, the 12 h removals, the proof route (not run yet)

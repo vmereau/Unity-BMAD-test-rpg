@@ -49,16 +49,16 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 
 ## Quests / Narrative
 
-### Who leads the gang: the surgeon, not Brann
+### Who leads the gang: the surgeon, not Rocco
 - **Date:** 2026-12-25 · **Status:** à designer
-- **Settled:** the gang's leader is the old barber-surgeon in the house above the fight pit, whom Silas and Cassius call the Kingpin. Brann
-  is his quartermaster: goods, runs, coin and the ledger. The gang is not "Brann's".
-- **To revise (texts that make Brann the leader):** the faction's name and lore page "Brann's Crew" (`Data/Factions/Faction_Gang.asset`,
-  read by `GangJoinDataTests` and `UILayoutCapture`) and the glossary heading (`Glossary_StashOwner`, `Glossary_GangDoorman`); Voss's "Brann's crew or any other gang" (`Text_Warden_Audience_2`); Brann's ledger talk, where the men
+- **Settled:** the gang's leader is the old barber-surgeon in the house above the fight pit, whom Florian and Cesare call the Kingpin. Rocco
+  is his quartermaster: goods, runs, coin and the ledger. The gang is not "Rocco's".
+- **To revise (texts that make Rocco the leader):** the faction's name and lore page "Rocco's Crew" (`Data/Factions/Faction_Gang.asset`,
+  read by `GangJoinDataTests` and `UILayoutCapture`) and the glossary heading (`Glossary_StashOwner`, `Glossary_GangDoorman`); Brossard's "Rocco's crew or any other gang" (`Text_Warden_Audience_2`); Rocco's ledger talk, where the men
   are "mine" and he alone lets the player in (`StashOwner/Dialogues/Ledger/`, `Quest_CrewLedger`); his "one of my men" for the blood money
-  (`Choice_StashOwner_Fine`); the quests that end with "Brann is dead"; `docs/World/Quests/CrewLedger.md`, npc-003, npc-022.
+  (`Choice_StashOwner_Fine`); the quests that end with "Rocco is dead"; `docs/World/Quests/CrewLedger.md`, npc-003, npc-022.
 - **To explore:** the gang's name; the surgeon's own name, sheet and scene; whether he must approve a new member; what happens to the gang's
-  work when Brann dies but the surgeon lives; who in the camp knows that the surgeon and the Kingpin are the same man.
+  work when Rocco dies but the surgeon lives; who in the camp knows that the surgeon and the Kingpin are the same man.
 
 ### Free worker path
 - **Date:** 2026-12-23 · **Status:** à designer
@@ -69,18 +69,18 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 - **Settled too:** the base outside gathers gear and undermines the camp's strengths (sneak in, assassinate, poison, other
   means) until the full attack.
 - **Designed (2026-12-24):** stages 1 to 3, ten quest specs `ready`, up to the player giving his word at the camp in the wild:
-  `docs/World/Areas/area-001/free-worker-path.md`. Old Hobb leads the cell, Rowan the camp in the wild.
+  `docs/World/Areas/area-001/free-worker-path.md`. Old Hobb leads the cell, Sandro the camp in the wild.
 - **To explore later, when things are clearer:** a second pass on stage 4 (weakening the camp, only an outline) and stage 5 (the attack and the
   camp's fate); the area of the Free Workers' camp (a small plateau in the rocks, by a stream).
 
 ### Company path: the spy, and the final choice in the fort
 - **Date:** 2026-12-24 · **Status:** à designer
-- **Idea:** joining the Company through Voss doesn't close Hobb's path, so the player can spy for either side. A later choice in the fort is the
+- **Idea:** joining the Company through Brossard doesn't close Hobb's path, so the player can spy for either side. A later choice in the fort is the
   Company's point of no return: it closes the free workers and the spy road. The free workers' own is at their camp in the wild
   (`docs/World/Areas/area-001/free-worker-path.md` → *Two points of no return*).
-- **Settled (2026-12-24):** Voss and the Company know that the Free Workers exist and suspect a ring in the camp. They don't know where their camp is, don't
+- **Settled (2026-12-24):** Brossard and the Company know that the Free Workers exist and suspect a ring in the camp. They don't know where their camp is, don't
   think they are a threat, and don't talk about it openly.
-- **To explore:** how that suspicion shows in the game; what Voss asks of the spy and what the player can hide; who in the fort asks for the final choice, and its price; how it leads to
+- **To explore:** how that suspicion shows in the game; what Brossard asks of the spy and what the player can hide; who in the fort asks for the final choice, and its price; how it leads to
   the crackdown (event-003); how a runner learns what happens under the keep.
 
 ### Under the keep: an early way into the investigation
@@ -89,7 +89,7 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   investigation (`docs/World/Quests/BetterWorkBetterFood.md`) sooner, without waiting for the favours or for Hobb. Not on the Company path,
   which may lead there in its own way later.
 - **To explore:** what the player finds (today the dungeon is empty, with a barred opening that leads nowhere); who they tell, and what Hobb
-  says to someone who already knows; whether the favours and What Harl Took are still needed before the reveal; how the Company path gets there.
+  says to someone who already knows; whether the favours and What Zoller Took are still needed before the reveal; how the Company path gets there.
 
 ### The fort's people: elite guards, the Company's mage, the Expeditional Corps
 - **Date:** 2026-12-23 · **Status:** à designer
@@ -97,7 +97,7 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
   and a group from a corps of explorers who study the land, the ancient remnants and the artifacts. Secret experiments on
   "disposable" workers go on under the keep; the quarry's cutters "moved up to the fort" (`SealedPassage`) ended there.
   The elite guards mind only the fort and its objectives, step in only in extreme cases, and answer to the mage.
-- **To explore:** is the corps the Company's or the Kingdom's, and its name; where the mage stands against Voss; who runs the
+- **To explore:** is the corps the Company's or the Kingdom's, and its name; where the mage stands against Brossard; who runs the
   experiments; whether the camp's leader is the mage or someone else.
 
 ### A camp that looks crowded and badly guarded
@@ -111,20 +111,20 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 - **Date:** 2026-12-23 · **Status:** partly in the game (2026-12-25, spec-starter-weapons)
 - **Idea:** workers may not own or buy weapons; only primitive ones (a club, a butcher's sword) are allowed, as starter weapons.
   The Company store's stock has no weapons until the player joins the Company. Needs its own spec.
-- **In the game:** a wooden club (found), a butcher's knife (stolen from Tob) and a hatchet (given by Gorm Holl); Hobb tells the rule;
+- **In the game:** a wooden club (found), a butcher's knife (stolen from Tonio) and a hatchet (given by Ulrich Holtz); Hobb tells the rule;
   the store sells no bow, arrows or sword until the player joins the Company.
-- **Settled (2026-12-23), still to do:** Edric's sword (stock, first lesson and recipe) becomes
+- **Settled (2026-12-23), still to do:** Rainer's sword (stock, first lesson and recipe) becomes
   something less lethal, and forging a weapon could be done in secret; the Blacksmith's Apprentice origin does not imply weapons;
-  Voss tells the rule too; the pit lines that mention steel or a blade (Silas,
-  Ebb, Gorm, Cassius, Jean) speak of clothes only.
+  Brossard tells the rule too; the pit lines that mention steel or a blade (Florian,
+  Nando, Gregor, Cesare, Jean) speak of clothes only.
 - **To explore (deferred):** what a guard does on seeing a weapon (worn, drawn, or carried); whether shields and armour
   count (the store still sells them to a worker); tools (axes, picks) and the hunters' bows; whether the gang or the black market sells weapons.
 
-### Early dialogue rework (Hobb, Voss)
+### Early dialogue rework (Hobb, Brossard)
 - **Date:** 2026-12-23 · **Status:** à designer
-- **Idea:** rework Hobb's introduction and early topics, and some of Voss's lines, for the settled lore: a crowded, chaotic camp,
+- **Idea:** rework Hobb's introduction and early topics, and some of Brossard's lines, for the settled lore: a crowded, chaotic camp,
   too few guards, and the weapon rule.
-- **Also:** Hugh's line "With the pass closed there aren't many of those" (`Text_Innkeeper_House_Upstairs`) is wrong now: the
+- **Also:** Gaspard's line "With the pass closed there aren't many of those" (`Text_Innkeeper_House_Upstairs`) is wrong now: the
   pass is open to anyone who pays.
 - **To explore:** Hobb's lines are recorded, so changed ones need recording again (credits, ask first).
 
@@ -140,14 +140,14 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 
 ### Company audience: a number of quests, not a fixed list
 - **Date:** 2026-12-22 · **Status:** à designer
-- **Idea:** Voss's audience (`CompanyAudience`) opens once the player has finished about 10 quests out of about 15,
+- **Idea:** Brossard's audience (`CompanyAudience`) opens once the player has finished about 10 quests out of about 15,
   scattered across the NPCs of the camp and the work sites, instead of today's four required ones. No single quest is
-  necessary. A quest can also be finished in a way that doesn't count: hitting Reeve Pell in `WolvesAtTheFarm`
+  necessary. A quest can also be finished in a way that doesn't count: hitting Reeve Tellier in `WolvesAtTheFarm`
   (`docs/World/Quests/WolvesAtTheFarm.md` → Company audience).
 - **To explore:** a computed fact that counts quests (list, number needed, a fact per quest that cancels its credit); the number while
   fewer quests exist (e.g. 4 of 5: today's four and the wolves); when the audience fails, since one failed quest no longer closes
   it (the free worker path needs the same counting fact, four favours of eight: `docs/World/Areas/area-001/free-worker-path.md`);
-  the lines of Voss, Pell and Osgar that name the thief and the count as if both were done; how the player sees
+  the lines of Brossard, Tellier and Basile that name the thief and the count as if both were done; how the player sees
   his progress; whether an offer already made can be withdrawn; the same rule for the gang?
 
 ## Player / Progression
@@ -211,32 +211,32 @@ Inventory / Crafting · UI / UX · Audio / Art · Tech / Tools
 - **To explore:** range or line of sight; which NPCs join (passive workers?); how "escaped" is decided; is the fine
   higher after a fight. First user: a fighter killed in the arena (`specs/spec-arena-fights/fight-rules.md`).
 
-### Tob (aide de cuisine) : suite de quêtes tutoriel cuisine
+### Tonio (aide de cuisine) : suite de quêtes tutoriel cuisine
 - **Date:** 2026-11-21 · **Status:** designé (2026-11-26) → `docs/World/Quests/WorkersRation.md`,
   `WorkersSandwich.md`, `CooksExperiment.md` ; les trois quêtes sont `implemented` (archivé 2026-12-19). L'étape 4
   (« manger plusieurs plats ») reste reportée : à reprendre quand il y aura plus de plats à bonus (s'appuiera sur
   `MealEatenFact`).
-- **Decision (2026-11-21):** deux personnages. Aldric (`Data/NPCs/Cook/`) reste receleur. Tob (npc-020,
-  `Data/NPCs/KitchenHand/`, ~20 ans) enseigne la cuisine et **ne parle jamais des affaires d'Aldric** (ni
+- **Decision (2026-11-21):** deux personnages. Aldo (`Data/NPCs/Cook/`) reste receleur. Tonio (npc-020,
+  `Data/NPCs/KitchenHand/`, ~20 ans) enseigne la cuisine et **ne parle jamais des affaires d'Aldo** (ni
   indice, ni renvoi vers lui). Fiche : `Data/NPCs/KitchenHand/CLAUDE.md` ; doc monde : `docs/World/NPCs/npc-020-tob.md`.
-- **Idea:** une suite de quêtes donnée par Tob qui enseigne les systèmes de cuisine existants :
+- **Idea:** une suite de quêtes donnée par Tonio qui enseigne les systèmes de cuisine existants :
   découverte par expérimentation (onglet Experiment, `spec-cooking-experiment-and-recipes`), objets recette
   (Storekeeper, `spec-recipe-items-and-craft-count`) et bonus du premier repas (`spec-meal-permanent-stat-bonus`),
   expliqué en jeu comme « varier ce qu'on mange, c'est bon pour le corps ».
 - **Piste de suite (brouillon, non validé) :**
-  1. Premier plat : Tob demande des ingrédients, fait cuisiner une recette qu'il donne, le joueur mange →
+  1. Premier plat : Tonio demande des ingrédients, fait cuisiner une recette qu'il donne, le joueur mange →
      explication du premier repas.
-  2. Expérimenter : Tob donne seulement un indice / les ingrédients, le joueur trouve la combinaison
+  2. Expérimenter : Tonio donne seulement un indice / les ingrédients, le joueur trouve la combinaison
      (candidat : Apple Mushroom Sandwich, +5 PV max au premier repas).
-  3. Acheter une recette chez Tob (ex. Apple Trout Sandwich) et la cuisiner.
+  3. Acheter une recette chez Tonio (ex. Apple Trout Sandwich) et la cuisiner.
   4. (Optionnel) Varier : manger plusieurs plats différents pour la première fois → récompense.
 - **Prochaine session (Unity ouvert) :**
   - ~~Lancer `quests:design`~~ (fait), puis `quests:implement` et `quests:audit` une fois les prérequis livrés.
   - `NPC_KitchenHand.asset` a été écrit à la main en YAML (copie de `NPC_FieldHand`) : vérifier qu'il
     s'importe sans erreur (`read_console`).
-  - Placer Tob dans StartingTown au cookhouse (Cook à (-6,20), feu à (-7,22)) avec routine, `PersistentID`
+  - Placer Tonio dans StartingTown au cookhouse (Cook à (-6,20), feu à (-7,22)) avec routine, `PersistentID`
     et `KilledFact` (même fact dans `_killedFact`) ; tête / teinte de peau (`characters:portrait-face`).
-- **To explore:** qui enseigne le crochetage ; une chaîne de quêtes de voleur / pickpocket pour Aldric ;
+- **To explore:** qui enseigne le crochetage ; une chaîne de quêtes de voleur / pickpocket pour Aldo ;
   `docs/World/NPCs/npc-011-innkeeper.md` parle encore d'une auberge (à mettre à jour).
 
 ### Combat readability: missing sounds and tells

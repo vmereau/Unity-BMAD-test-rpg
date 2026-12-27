@@ -15,7 +15,7 @@
 
 ## Overview
 
-> **In Unity (2026-11-07):** graybox in `StartingTown.unity`; zone map in `Assets/_Game/Scenes/CLAUDE.md`. The 1000 m valley terrain, river, lake, roads, forest and the camp's palisade ring are in, along with the quarry cliffs, the sealed Ruins 2 ring, the cleft blocker and the camp-side sites: fort wall and tower, docks, bridge rails, the Fight Pit and the hunter's fire. The remote sites are grayboxed too: the ridge ruins, quarry and Ruins 2 dressing, wood camp, hunting camp and tutorial cave, with the spiders at the cave and the bandit patrol near (−110, 30). Art replaces these one root at a time. The camp interior is grayboxed too: a tall inner palisade with one guarded gate, work-gang tents, latrine, the Timberworks by the wood opening, with Edric's forge and the Company store, the Stoneworks by the quarry opening, and a dock warehouse built into the north palisade. The dock compound has its guard post, tally shed, lockup, smokehouse and net racks. The lake side stands open behind a broken shore rail, with the sunken Fight Pit and the gang house and its dock. The Company house stays on the south outcrop, with the garrison quarter under its ramp. The worker half has its tent camp: Wretches' Corner, the Player's Zone and the Mafia Zone, with the camp square and its sight lanes (2026-11-08).
+> **In Unity (2026-11-07):** graybox in `StartingTown.unity`; zone map in `Assets/_Game/Scenes/CLAUDE.md`. The 1000 m valley terrain, river, lake, roads, forest and the camp's palisade ring are in, along with the quarry cliffs, the sealed Ruins 2 ring, the cleft blocker and the camp-side sites: fort wall and tower, docks, bridge rails, the Fight Pit and the hunter's fire. The remote sites are grayboxed too: the ridge ruins, quarry and Ruins 2 dressing, wood camp, hunting camp and tutorial cave, with the spiders at the cave and the bandit patrol near (−110, 30). Art replaces these one root at a time. The camp interior is grayboxed too: a tall inner palisade with one guarded gate, work-gang tents, latrine, the Timberworks by the wood opening, with Rainer's forge and the Company store, the Stoneworks by the quarry opening, and a dock warehouse built into the north palisade. The dock compound has its guard post, tally shed, lockup, smokehouse and net racks. The lake side stands open behind a broken shore rail, with the sunken Fight Pit and the gang house and its dock. The Company house stays on the south outcrop, with the garrison quarter under its ramp. The worker half has its tent camp: Wretches' Corner, the Player's Zone and the Mafia Zone, with the camp square and its sight lanes (2026-11-08).
 
 > **Layout planning (2026-11-04):** [zone planner](https://claude.ai/artifact/FLxhSZ4NDN1EtunT4bukyv) (source in `area-001/planner.html`). The approved valley geography and camp interior are in `area-001/layout.json`.
 >
@@ -45,7 +45,7 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
   `spec-area-1-design-cave-stream`; layout in `area-001/spatial-design.md` and `Scenes/STARTING_TOWN.md`.
 
 ### Structures
-- **Company House** — the fort on the outcrop. Officers' quarters and warden's office. More maintained than the rest. Voss stays here, out of the player's reach early on.
+- **Company House** — the fort on the outcrop. Officers' quarters and warden's office. More maintained than the rest. Brossard stays here, out of the player's reach early on.
 - **Storage Hut** — company-controlled warehouse, built into the north palisade above the docks. Its door faces the camp and its river door leads to the deck. Accessible via warden task (hauling goods).
 - **Stoneworks** — the yard inside the quarry opening, on the Company side of the inner gate. It is the only part of that side workers cross every day. Stone comes in through the opening, is weighed and cut here, then goes up the hoists to the fort repairs or on through the inner gate to the warehouse.
   - **Stone mason's lodge** — half-finished stone building made from quarry offcuts, with an open cutting bay. It replaces the old shared workshop.
@@ -64,14 +64,14 @@ This area serves as the game's tutorial, first demo, and prologue. It ends with 
   - **Timber yard** — logs come in by the wood gate and roll down two skids onto a raised saw stage under the bank, with the lower sawyer working beneath it. Two sawyers hew beams in the yard. The charcoal burns in the Black Firs, not here.
   - **Drying shed** — an open-sided roof over plank stacks. Wood dries here before use.
   - **Carpenters' shop** — a closed tool room and a bay open to the wood road, turning out beams, cart wheels, crutches and coffins.
-  - **Sick house** — when the Company's barber-surgeon left to run the gang, the post stood empty and the carpenter, who had the saws and the bench, set the bones. The Company has now sent a doctor, Lambert Sayle (npc-030), a newcomer who never met the old one: a porch, a ward of four cots, and a treatment room only he may enter. The carpenter still makes the crutches and the coffins.
+  - **Sick house** — when the Company's barber-surgeon left to run the gang, the post stood empty and the carpenter, who had the saws and the bench, set the bones. The Company has now sent a doctor, Lambert Sorel (npc-030), a newcomer who never met the old one: a porch, a ward of four cots, and a treatment room only he may enter. The carpenter still makes the crutches and the coffins.
   - **Dead-house** — a lean-to in the pocket behind it, with coffins and numbered stakes that carry no names.
-  - **Forge** — Edric's bigger forge on the lane, stone-backed and open to it, with a small room for him. It replaces the open-air anvil in the yard.
-- **Company store** — the building of the storekeeper, Ambrose Keel (a provisional name), at the lane's east end, by the commute. He serves behind his counter by day and sleeps in the back room.
+  - **Forge** — Rainer's bigger forge on the lane, stone-backed and open to it, with a small room for him. It replaces the open-air anvil in the yard.
+- **Company store** — the building of the storekeeper, Donato Conti (a provisional name), at the lane's east end, by the commute. He serves behind his counter by day and sleeps in the back room.
 - **Garrison quarter** — the ground under the fort ramp, south of the Timberworks. A closed quarter: the backs of its buildings and short log walls shut it in. A gate tower with the alarm bell stands over the main gate on the fort road; a second gate opens on the north alley, and the tavern's guards' corner has a door to the yard. The yard is for the Company's members only. It is built to guard the ramp gate. Its armoury and the tavern's ration store are later theft targets for the worker path; the docks and warehouse hold the early ones, and the fort comes last.
   - **Barracks** — rank-and-file guards, along the palisade. The stone end nearest the ramp gate is the locked armoury.
-  - **Company staff house** — shared lodging for lower employees: the Debt Manager, the steward under Voss and other low-ranking staff. The false ledgers are in its ledger room. Workers deal with the Debt Manager at a pay hatch on the road side, behind a queue rail, and never go inside.
-  - **The Short Measure** — the camp's tavern: the old alehouse and a taller hall joined into one two-storey house. A common room open to everyone, with a gallery and three guest rooms and a dormitory for travellers; a guards' corner for the Company's men, with a door to the garrison's yard; behind, a kitchen on the back alley, the ration store and a beer cellar. Workers eat at the canteen on their own side. Hugh Tarrow (npc-029) keeps the house.
+  - **Company staff house** — shared lodging for lower employees: the Debt Manager, the steward under Brossard and other low-ranking staff. The false ledgers are in its ledger room. Workers deal with the Debt Manager at a pay hatch on the road side, behind a queue rail, and never go inside.
+  - **The Short Measure** — the camp's tavern: the old alehouse and a taller hall joined into one two-storey house. A common room open to everyone, with a gallery and three guest rooms and a dormitory for travellers; a guards' corner for the Company's men, with a door to the garrison's yard; behind, a kitchen on the back alley, the ration store and a beer cellar. Workers eat at the canteen on their own side. Gaspard Bonnet (npc-029) keeps the house.
   - **Drill yard** — pells, a guards' well and straw butts with the bank behind them. The guards' mess and an arms bench stand by the fire.
   - **Workers' graves** — on the low bank, with numbers on stakes and no names (not in the scene today: left out of the garrison's art pass).
   - **Reserved ground** — plots are kept for kennels and a barber-surgeon.
@@ -140,13 +140,13 @@ looks stronger than it is.
   Company men above the workers. Skilled Company staff is scarce.
 - **Workers are plenty and disposable.** New faces come every week, until the succession war back home stops the
   arrivals. The guards and the Company stay greedy and keep their old habits even then. One man who disappears is not really investigated,
-  he is replaced (`docs/World/Quests/WolvesAtTheFarm.md`: Joss).
+  he is replaced (`docs/World/Quests/WolvesAtTheFarm.md`: Klaas).
 - **The gang gets some leeway**, the fight pit for example, as long as it does not interfere with Company business. The
   smuggling through the dock warehouse does (`docs/World/Quests/SmugglersTunnel.md`), so there the Company acts.
 - **Deep networks live in the gaps:** the black market, and a rebel network (*Factions* in
   `_bmad-output/narrative-design.md`). The rebels are one faction: a base hidden in the wild and a cell in the camp. The
   gang does not care about them.
-- **What the Company knows about the rebels** *(2026-12-24, to be designed further)*. Voss and the Company know that the Free Workers exist.
+- **What the Company knows about the rebels** *(2026-12-24, to be designed further)*. Brossard and the Company know that the Free Workers exist.
   They don't know where their camp is, don't think they are a threat, and don't talk about it openly. They suspect that there is a ring
   in the camp, but not that Old Hobb leads it.
 
@@ -162,7 +162,7 @@ and never seen again (`docs/World/Quests/SealedPassage.md`), ended there. *(None
 
 **The elite guards** do not care about the camp's day-to-day life. They care about the fort's security and its objectives,
 and step in only in extreme cases. They answer to the mage (and to the camp's leader, if that is someone else), not to
-Voss. That is why Voss has "no men to spare".
+Brossard. That is why Brossard has "no men to spare".
 
 ### Weapons
 
@@ -172,10 +172,10 @@ workers.)*
 - Workers may not own or buy weapons.
 - Primitive ones are allowed. The player's three starter weapons, one a way of getting things in this camp:
   - **Wooden club**, found: it leans on the chopping block in the home yard and belongs to nobody.
-  - **Butcher's knife**, stolen: it is Tob's, on the canteen's kitchen table.
-  - **Hatchet**, earned: Gorm Holl gives his crew's spare one to whoever brought him Voss's notice.
-- The Company store sells no weapons to a worker. Keel stocks a bow, arrows and a big sword once the player joins the Company.
-- Old Hobb tells the player the rule and where to find the three, for as long as they are a worker. Voss says nothing of it yet.
+  - **Butcher's knife**, stolen: it is Tonio's, on the canteen's kitchen table.
+  - **Hatchet**, earned: Ulrich Holtz gives his crew's spare one to whoever brought him Brossard's notice.
+- The Company store sells no weapons to a worker. Conti stocks a bow, arrows and a big sword once the player joins the Company.
+- Old Hobb tells the player the rule and where to find the three, for as long as they are a worker. Brossard says nothing of it yet.
 
 ### The Company's Tolerance
 
@@ -206,8 +206,8 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 | npc-006 | The Warden | Camp authority. Main antagonist. Issues tasks, enforces order. | Company house / camp center |
 | npc-007 | Racket Guard | Extorts newcomers at exits. | Camp exits |
 | npc-008 | The False Friend | Befriends player, leads them to robbery. | Neutral zone / camp |
-| npc-029 | Hugh Tarrow | Innkeeper, generic for now. Knows what everybody knows. | The Short Measure |
-| npc-030 | Lambert Sayle | Doctor sent by the Company, new in camp. Generic for now. | Sick house |
+| npc-029 | Gaspard Bonnet | Innkeeper, generic for now. Knows what everybody knows. | The Short Measure |
+| npc-030 | Lambert Sorel | Doctor sent by the Company, new in camp. Generic for now. | Sick house |
 
 ---
 
@@ -226,13 +226,13 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 | ID | Name | Giver | Type | Notes |
 |----|------|-------|------|-------|
 | quest-001 | The Hidden Stash | npc-002 | Stealth / social | Steal from npc-003. Teaches stealth and social consequence. |
-| quest-002 | The Sealed Passage | npc-009 | Exploration / mystery | Find out what became of Odo behind the Company door in the south face (`docs/World/Quests/SealedPassage.md`). |
+| quest-002 | The Sealed Passage | npc-009 | Exploration / mystery | Find out what became of Luc behind the Company door in the south face (`docs/World/Quests/SealedPassage.md`). |
 
 ### Warden's Tasks (Non-quest work assignments)
 | Task | Type | Hidden Value |
 |------|------|-------------|
 | Hauling goods to warehouse | Access task | Unlocks storage area, reveals guard positions |
-| Delivering notices to work sites | Access task (quest `WardensErrand`, implemented) | Forces a tour of the four work sites and introduces each manager; ends with a report to Voss; every site stays open to the player, with no assignment |
+| Delivering notices to work sites | Access task (quest `WardensErrand`, implemented) | Forces a tour of the four work sites and introduces each manager; ends with a report to Brossard; every site stays open to the player, with no assignment |
 | Latrine cleaning | Degrading | None — atmospheric |
 | Canteen cleanup | Degrading | None — atmospheric |
 
@@ -244,7 +244,7 @@ The fights are not illegal. The Company frowns on them and tolerates them: the p
 **Seeds:** Reporting rule-breakers, informing on the quarry passage, complying with warden tasks.
 **Pivot moment:** Warden offers the player an insider role — spy on the suspected rebel ring using newcomer status as cover.
 **Ending trigger:** Player accepts and reports the rebel network → event-003.
-**No lock at Voss's audience (2026-12-24):** becoming a runner doesn't close Hobb's path, so the player can spy for either side.
+**No lock at Brossard's audience (2026-12-24):** becoming a runner doesn't close Hobb's path, so the player can spy for either side.
 **Point of no return (2026-12-24, to design):** a later choice in the fort. It closes the free workers and the spy road for good. The free
 workers have their own, at their camp in the wild (`area-001/free-worker-path.md` → *Two points of no return*).
 
@@ -304,10 +304,10 @@ No hard resource gate. Endings become available when player's actions and comple
 
 | ID | Name | Flavor | Key Hook |
 |----|------|--------|----------|
-| area-002 | Stone Quarry | Hardest work, desperate workers; manager Overseer Dace | Sealed passage to ruins (quest-002); the men won't work the south face |
-| area-003 | Wood Camp | Physical labor, forest edge; boss Gorm Holl | Notched trees fall against the cut |
-| — | Company farm | Field gang, under the fort's eye; Reeve Wendel Pell | Tithe barn: the food the revolt needs; the counts come up short every week |
-| area-004 | Hunting Grounds | Tracker/ranger flavor | Lead hunter Corvin Ash (npc-010) — independent-minded, speaks to player as equal; something takes his snares whole |
+| area-002 | Stone Quarry | Hardest work, desperate workers; manager Overseer Krantz | Sealed passage to ruins (quest-002); the men won't work the south face |
+| area-003 | Wood Camp | Physical labor, forest edge; boss Ulrich Holtz | Notched trees fall against the cut |
+| — | Company farm | Field gang, under the fort's eye; Reeve Tellier | Tithe barn: the food the revolt needs; the counts come up short every week |
+| area-004 | Hunting Grounds | Tracker/ranger flavor | Lead hunter Esteban Ibarra (npc-010) — independent-minded, speaks to player as equal; something takes his snares whole |
 
 ---
 
@@ -318,12 +318,12 @@ No hard resource gate. Endings become available when player's actions and comple
 - **Black market operator** — the gang runs it from its tent; who stands at the counter and what they sell are open
 - **Gang house stash** — where npc-003 keeps it and how quest-001 gets in
 - **Lakeside** — what the open ground is for, and where the field gang sleeps
-- **Camp official shop/trader** — run by a Company employee, Ambrose Keel; his story is still to be designed
+- **Camp official shop/trader** — run by a Company employee, Donato Conti; his story is still to be designed
 - **Fight club design** — rules, opponent roster, reward structure, reputation effects, which guards bet, and what the Company does when a fighter can't work the next day
 - **NPC roster completion** — names for all stub NPCs, full dialogue seeds
 - **Wood camp quest details** — beyond basic flavor
-- **Field gang** — the farm's workers have no roster yet (the reeve is Wendel Pell)
-- **Work site manager quests** — Dace, Holl, Ash and Pell each have a planted hook but no quest yet
+- **Field gang** — the farm's workers have no roster yet (the reeve is Tellier)
+- **Work site manager quests** — Krantz, Holtz, Ash and Tellier each have a planted hook but no quest yet
 
 ## Finalized worker settlement (2026-11-11)
 
@@ -333,7 +333,7 @@ The saved `StartingTown.unity` scene is now authoritative for `Area1_Blockout/Te
 
 The mafia settlement's communal building is the gang's barracks and warehouse at (24.9,13.2): a rough timber hall of about 6 × 7.5 m, taller than the worker huts, that fills its whole plot against the inner palisade. Its single door faces east, towards the mafia fire, and the plot no longer offers a way through from the Player's Zone. Bunks line the rear wall and stores stand at the palisade end. Rough raised viewing decks stand along the arena's west bank, accessed by stairs from the mafia square. Above the arena's south side, the better-built timber boss residence at (45.5,12.5) connects to an enclosed rear garden and a shaded private overlook with seating and room for an eventual announcer. The private deck projects over the bowl; its floor clears the existing rim rocks. These are blockout spaces, without new NPCs or arena gameplay.
 
-All five additions belong to the hand-owned `TentCamp/MafiaZone` scene hierarchy. The existing lakeside `GangHouse` and Brann's hidden-stash quest are separate and unchanged. Preserve the nearby hut entrances, fire benches and arena entry when refining the new buildings. The one-time editor authoring command refuses to replace existing additions; subsequent layout work edits the saved scene directly.
+All five additions belong to the hand-owned `TentCamp/MafiaZone` scene hierarchy. The existing lakeside `GangHouse` and Rocco's hidden-stash quest are separate and unchanged. Preserve the nearby hut entrances, fire benches and arena entry when refining the new buildings. The one-time editor authoring command refuses to replace existing additions; subsequent layout work edits the saved scene directly.
 
 `settlement-hand-owned` in both layout files protects the entire TentCamp root: full Sites builds skip it, and Build Area 1 Worker Settlement refuses to regenerate it. Edit its scene geometry directly. The earlier `worker-*` plots are historical generation inputs, not a complete current layout: they cannot reproduce duplicates, child edits or current placements. Do not disable ownership merely to refresh another site. Other roots, including CampCentre and Walkways, retain their existing ownership.
 

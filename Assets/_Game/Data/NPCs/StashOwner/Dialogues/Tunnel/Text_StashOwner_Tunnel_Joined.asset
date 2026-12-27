@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_StashOwner_Tunnel_Joined
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: 'Good. Then go up to Voss and tell him this: Brann takes a bit of field grain to feed his friends, and nothing else. He''ll fine me and stand me on the stage for a morning, and then everyone goes back to work.'
+  text: 'Good. Then go up to Brossard and tell him this: Rocco takes a bit of field grain to feed his friends, and nothing else. He''ll fine me and stand me on the stage for a morning, and then everyone goes back to work.'
   nextNode: {fileID: 11400000, guid: 2b2ba8e474362d440bd10488d33cae1b, type: 2}
   _voiced: 0
   _delivery: 0

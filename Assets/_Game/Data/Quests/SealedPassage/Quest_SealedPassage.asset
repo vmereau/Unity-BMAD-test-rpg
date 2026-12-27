@@ -14,34 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Quest.QuestSO
   questId: SealedPassage
   title: The Sealed Passage
-  giver: Bren
-  description: The Company sealed the crack in the quarry's south face with a locked door overnight, without warning. Bren believes his lad Odo slipped in the night before and was walled in. The lock is simple, and Dace keeps the key in his hut. There is also an old goat track over the rock from the wilderness, but nobody goes out there. Get inside and find out what became of Odo.
+  giver: Stefan
+  description: The Company sealed the crack in the quarry's south face with a locked door overnight, without warning. Stefan believes his lad Luc slipped in the night before and was walled in. The lock is simple, and Krantz keeps the key in his hut. There is also an old goat track over the rock from the wilderness, but nobody goes out there. Get inside and find out what became of Luc.
   startPart:
     fact: {fileID: 11400000, guid: ca5e108bd56096c4999f3564d71bd81d, type: 2}
-    entry: Bren's lad Odo slipped through the crack in the quarry's south face the night before the Company sealed it with a door. Bren wants to know what became of him.
+    entry: Stefan's lad Luc slipped through the crack in the quarry's south face the night before the Company sealed it with a door. Stefan wants to know what became of him.
   completedParts:
   - fact: {fileID: 11400000, guid: caad1101ad6e37d4492d4ba4a5bd2913, type: 2}
-    entry: I gave Bren Odo's ring. At least he knows now.
+    entry: I gave Luc's ring to Stefan. At least he knows now.
   - fact: {fileID: 11400000, guid: 6e10accb720949044acdcb437cb3e2c9, type: 2}
-    entry: I told Bren what I found beyond the door.
+    entry: I told Stefan what I found beyond the door.
   - fact: {fileID: 11400000, guid: 29fb7abfb38382c489cc5d16bb999485, type: 2}
-    entry: I told Bren that Odo got out and went up to the fort. He wanted to believe it.
+    entry: I told Stefan that Luc got out and went up to the fort. He wanted to believe it.
   failedParts:
   - fact: {fileID: 11400000, guid: bcff5b9fad839f848a4cd3870b5462f7, type: 2}
-    entry: Bren is dead. There is no one left to tell.
+    entry: Stefan is dead. There is no one left to tell.
   joinChainOf: {fileID: 0}
   joinChainClosedEntry: 
   steps:
   - title: Past the sealed crack
-    description: The crack is shut behind a Company door. I could pick its lock, take the key from Dace's hut, or brave the old goat track from the wilderness.
+    description: The crack is shut behind a Company door. I could pick its lock, take the key from Krantz's hut, or brave the old goat track from the wilderness.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: a92f0664bf4836e4ab22ed0a20df8e45, type: 2}
       entry: I made it past the sealed crack.
-  - title: Find Odo
+  - title: Find Luc
     description: Search the new cut and the old stones beyond it.
     progressLabel: 
     parts:
     - fact: {fileID: 11400000, guid: 3c06312fefa99b34f8a00ce94795b7a6, type: 2}
-      entry: I found Odo, and took the ring from his hand.
+      entry: I found Luc, and took the ring from his hand.
   notes: []

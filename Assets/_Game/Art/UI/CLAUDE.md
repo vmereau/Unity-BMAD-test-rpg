@@ -202,7 +202,7 @@ Variant `<state change>` examples: `SlotWell_Selected` → `the frame is dull br
 ## Document pages (`Documents/`)
 
 **Handwriting:** one face per `DocumentHand`, each a static SDF (ASCII, curly quotes, dashes) built by `SlateFonts.EnsureHandFont`: `NothingYouCouldDo`
-(Neat), `ReenieBeanie` (Rough), `LaBelleAurore` (Voss), `CedarvilleCursive` (the clerk), all SIL OFL, and `Schoolbell` (Chalk, Apache 2.0), licences beside
+(Neat), `ReenieBeanie` (Rough), `LaBelleAurore` (`Voss`, the Warden's hand), `CedarvilleCursive` (the clerk), all SIL OFL, and `Schoolbell` (Chalk, Apache 2.0), licences beside
 them. Size and line pitch per hand: `DocumentWindowBuilder.Hands`. `Schoolbell SDF Chalk.mat` eats the letters with `Documents/T_ChalkGrain.png` (full
 `TextMeshPro/Distance Field` shader, the mobile one has no face texture); it is made once, tune it by hand.
 
@@ -247,7 +247,7 @@ differ, change the text boxes in `Editor/UI/DocumentWindowBuilder` and run `Tool
   Matrix`) runs every screen × 100 / 140 / 200 % × 1280×720 / 2560×1440 / 3840×2160 (HUD × 75 / 100 / 150 %), writes
   `Temp/UiScaleCaptures/matrix.txt` and a 4K 200 % capture per screen. Must report 0 issues. It takes ~2 min: over MCP
   the call can drop while Unity keeps running — wait for `matrix.txt`.
-- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Glossary` (every person met, Aldric Sorn's page), `Map` (Map of the Valley listed, picked and shown whole), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
+- Screens: `HUD`, `Inventory` (filter tabs built via `InventoryFilterBarUI.BuildTabs`, shared `header` hidden), `Journal` (sample Counted Twice rows and page), `Glossary` (every person met, Aldo Serra's page), `Map` (Map of the Valley listed, picked and shown whole), `Character`, `Factions`, `Skills`, `Container`, `Trade`, `Give` (these three: real items in the rows, third row of the left list picked, card placed), `Crafting` (Recipes
   view: real cooking recipes, first one picked, its materials "in use", NEEDS + stepper), `CraftingExperiment` (two
   ingredients in the pot, the bread row picked with "Add to the pot"), `Dialogue` (8A sample rows), `DialogueLine` (a line + Continue), `GameMenu`, `SaveLoad` (sample Load rows, Slot 1 picked), `Options` / `OptionsControls` / `OptionsDisplay` (Game Menu Options: Accessibility with Subtitle size picked, Controls with Interact picked, Display with Text size picked; `ScreenDef.OptionsCategory` / `OptionsPick`), `Sleep`, `DeathScreen` (a last-save
   line, Restart hidden), `DeathNoSave` ("No saved game", Restart + Quit), `MainMenu`, `OriginPick` (the Joiner picked),

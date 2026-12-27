@@ -8,7 +8,7 @@
 > (captures, prompts, build brief, as built): `QUAY_CONCEPTS.md`; the gate's prefab: `Prefabs/World/DockGate/CLAUDE.md`.
 > Palisade look (captures, prompts, build brief): `PALISADE_CONCEPTS.md`; the collapsed stretch: `BROKEN_STRETCH_CONCEPTS.md`;
 > the canteen (cookhouse, mess, back alley): `CANTEEN_CONCEPTS.md`; its model and prefab pipeline:
-> `Prefabs/World/Cookhouse/CLAUDE.md`. The home yard's owned huts (Tam, Pim and Gerrit, Bren) and its rearranged
+> `Prefabs/World/Cookhouse/CLAUDE.md`. The home yard's owned huts (Fabien, Pim and Gerrit, Stefan) and its rearranged
 > corners: `HOME_YARD_CONCEPTS.md`. The gang's house on the lake, its deck and pier, the wilderness gate, the basement
 > and the smuggling tunnel (captures, prompts, build brief, as built): `GANG_HOUSE_CONCEPTS.md`; its model and prefab
 > pipeline: `Prefabs/World/GangHouse/CLAUDE.md`. The dock guard post by the compound gate (fenced yard, guardhouse,
@@ -43,7 +43,7 @@
 > `WARREN_CONCEPTS.md`; its model and prefab pipeline: `Prefabs/World/Warren/CLAUDE.md`. The six other camp gates
 > (arrival towers, compound, fort, fields, quarry toll gate, wood gate; captures, prompts, build brief, as built):
 > `GATES_CONCEPTS.md`; their model and prefab pipeline: `Prefabs/World/CampGates/CLAUDE.md`.
-> Edric's forge and the Company store round one court (workshop, store, two private rooms, loft over a cart passage;
+> Rainer's forge and the Company store round one court (workshop, store, two private rooms, loft over a cart passage;
 > captures, prompts, build brief, as built): `FORGE_STORE_CONCEPTS.md`; its model and prefab pipeline:
 > `Prefabs/World/ForgeStore/CLAUDE.md`.
 > The garrison, the guards' closed quarter (gate tower, barracks, staff house, yard; captures, prompts, build
@@ -195,5 +195,5 @@ Targets: `Art/Artworks/Starting area/Camp/H1 home yard day`, `H2 hut interior`, 
 
 ## Quest props (`models/quest props/`)
 
-Script-built props of the free worker path, sources in `Source~/`: crutches, scythe, beer crate, Wat's purse, plank stack. Their item icons are renders of
+Script-built props of the free worker path, sources in `Source~/`: crutches, scythe, beer crate, Walter's purse, plank stack. Their item icons are renders of
 them (`QuestItemWriter`), until painted ones replace the PNGs.

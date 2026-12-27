@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.AI
 {
     /// <summary>
-    /// This NPC gives the player a thing he carries, when his dialogue sets one of <c>_facts</c> (Harl and Wat's purse). The opposite of
+    /// This NPC gives the player a thing he carries, when his dialogue sets one of <c>_facts</c> (Zoller and Walter's purse). The opposite of
     /// <c>ChoiceOption.giveToNpc</c>, and not a <c>PlayerRewardSO</c>, which makes a new item: here the one he holds changes hands, so it is the
     /// same one a pickpocket or a looter could take. Works again each time the line plays, as long as he holds it.
     /// </summary>

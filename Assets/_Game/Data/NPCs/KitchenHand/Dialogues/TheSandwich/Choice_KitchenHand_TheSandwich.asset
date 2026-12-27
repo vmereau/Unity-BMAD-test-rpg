@@ -16,7 +16,7 @@ MonoBehaviour:
   nextNode: {fileID: 0}
   _id: 7f9531c3a68a82a4bbffa2d152bcf100
   choices:
-  - text: Thanks, Tob.
+  - text: Thanks, Tonio.
     requiredMemory: {fileID: 0}
     nextNode: {fileID: 0}
     dialogueFact: {fileID: 11400000, guid: 33de3e186e7db3c4ea2230f9df58dd12, type: 2}

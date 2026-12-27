@@ -21,7 +21,7 @@ namespace Game.Editor.World
 
         private const float FORGE_HALF_WIDTH = 4.5f;
         private const float FORGE_HALF_DEPTH = 3.5f;
-        private const float FORGE_ROOM_WEST = 1.5f; // everything east of this is Edric's room
+        private const float FORGE_ROOM_WEST = 1.5f; // everything east of this is Rainer's room
         private const float CHIMNEY_TOP = 5.5f;     // clears the ridge at about 4.6
 
         private const float SHED_HALF_WIDTH = 7f;
@@ -61,7 +61,7 @@ namespace Game.Editor.World
             Area1RemoteSites.Column("TallyBoard", root, timber, terrain, center + new Vector2(3.7f, 6f), new Vector2(1.6f, 0.2f), 2f, 0f);
         }
 
-        /// <summary>Open to the lane on the south. The hearth backs on the north wall, and the room at the east end is Edric's.</summary>
+        /// <summary>Open to the lane on the south. The hearth backs on the north wall, and the room at the east end is Rainer's.</summary>
         internal static void BuildForge(Vector2 center, Terrain terrain, Material timber, Material stone, Transform root)
         {
             Transform forge = Area1Stoneworks.Group("Forge", root, center, 0f, terrain);

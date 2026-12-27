@@ -5,7 +5,7 @@
 > Spec path: `docs/World/Quests/ShoreRats.md`
 > Check with `/quests:audit ShoreRats`. Tech specs: `spec-company-hunting-camp`, `spec-giant-rat-monster`.
 
-Second side quest for Corvin Ash, offered once The Snare Line is done. Five giant rats live on the lake's north shore, below the
+Second side quest for Esteban Ibarra, offered once The Snare Line is done. Five giant rats live on the lake's north shore, below the
 ruins, and eat what his snares there catch.
 
 ## Story beats
@@ -20,13 +20,13 @@ ruins, and eat what his snares there catch.
 |---|---|
 | Rats killed before the offer | "They're already dead, all five." starts and completes the quest at once, for the same pay |
 | Level | 1, as `_bmad-output/balance.md` has it: 20 HP, 6 damage |
-| Corvin dies | The quest fails |
+| Esteban dies | The quest fails |
 
 ## Quest
 
 | Field | Value |
 |---|---|
-| Title / giver | Rats on the Shore / Corvin Ash |
+| Title / giver | Rats on the Shore / Esteban Ibarra |
 | Start | `DialogueFact_LeadHunter_Rats_Accepted` |
 | Step 0 "The rats on the shore" | `KilledFact_Monster_GiantRat_Shore_A`–`E` ("Rats killed") |
 | Completed | `DialogueFact_LeadHunter_Rats_Reported` |

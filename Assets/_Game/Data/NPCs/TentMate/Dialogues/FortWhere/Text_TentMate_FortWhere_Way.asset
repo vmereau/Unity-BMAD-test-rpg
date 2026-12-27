@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_FortWhere_Way
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Earn a place with them. Do Voss a few favours, and get on with the Company's people, like Osgar at the warehouse and Pell at the farm. If they make you one of theirs, you can walk in and nobody will ask why.
+  text: Earn a place with them. Do Brossard a few favours, and get on with the Company's people, like Basile at the warehouse and Tellier at the farm. If they make you one of theirs, you can walk in and nobody will ask why.
   nextNode: {fileID: 0}
   _voiced: 1
   _delivery: 0

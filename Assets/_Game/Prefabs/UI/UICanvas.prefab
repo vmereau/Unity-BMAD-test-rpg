@@ -12692,7 +12692,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Brann wants the tally checked. The count comes up short every dawn.
+  m_text: Rocco wants the tally checked. The count comes up short every dawn.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
   m_sharedMaterial: {fileID: 5753959678911341096, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
@@ -17568,7 +17568,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Last save: Slot 1 \xB7 Alderath Camp \xB7 4 minutes ago"
+  m_text: "Last save: Slot 1 \xB7 Altenau Camp \xB7 4 minutes ago"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}
   m_sharedMaterial: {fileID: 5753959678911341096, guid: 0c17b899581b4e54e85283cff5147e01, type: 2}

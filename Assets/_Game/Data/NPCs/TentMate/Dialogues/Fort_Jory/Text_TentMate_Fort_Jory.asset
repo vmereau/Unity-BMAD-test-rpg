@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Fort_Jory
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: They've told Jory he's moving up to the fort. He sat with Wat in the Wretches' Corner, and he has a bad knee. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Jory can't stand for an hour. Why would they pick him?
+  text: They've told Pascal he's moving up to the fort. He sat with Walter in the Wretches' Corner, and he has a bad knee. A place came free, and they picked him. Lighter work, they said, cleaning and mending. Pascal can't stand for an hour. Why would they pick him?
   nextNode: {fileID: 11400000, guid: 65668bec043744742b2dcad7c79b4096, type: 2}
   _voiced: 1
   _delivery: 0

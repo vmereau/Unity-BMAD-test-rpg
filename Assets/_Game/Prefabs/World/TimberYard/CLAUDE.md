@@ -92,7 +92,7 @@ A small piece can be deleted: the commands go on without it. `SickHouse`, `Carpe
 
 ## Known limits
 
-- **Nobody works the saw:** there is no sawing clip. The doctor (Lambert Sayle, `Data/NPCs/Doctor/`) has the ward and the bed in the treatment
+- **Nobody works the saw:** there is no sawing clip. The doctor (Lambert Sorel, `Data/NPCs/Doctor/`) has the ward and the bed in the treatment
   room, the carpenter (`CampWorker_Timber7`) the shop's block; the cots are free.
 - **The sick house's porch step** runs to the porch's east end (`STEP_EAST`): NPC paths cut that corner, 0.5 m high without it.
 - **The saw stage's steps from the side:** the NavMesh lets an agent climb onto them sideways (its climb is 0.75 m), the player only from

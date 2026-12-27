@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Silas_Dead_Ebb
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: What about Ebb?
+  text: What about Nando?
   nextNode: {fileID: 11400000, guid: 21fc7041cc910904cb2f53380a3258fa, type: 2}
   _voiced: 0
   _delivery: 0

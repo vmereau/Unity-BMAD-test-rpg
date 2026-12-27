@@ -12,7 +12,7 @@ namespace Tests.EditMode
         private static SaveData BuildFull() => new SaveData
         {
             version = GameConstants.SAVE_FORMAT_VERSION,
-            meta = new SaveMeta { slotId = "slot_1", savedAtUtc = "2026-10-07T12:34:56.0000000Z", region = "StartingTown", regionName = "Alderath Camp", playerLevel = 3, playtimeSeconds = 123.5f, thumbnail = "AAEC" },
+            meta = new SaveMeta { slotId = "slot_1", savedAtUtc = "2026-10-07T12:34:56.0000000Z", region = "StartingTown", regionName = "Altenau Camp", playerLevel = 3, playtimeSeconds = 123.5f, thumbnail = "AAEC" },
             region = "StartingTown",
             worldFacts = new Dictionary<string, bool> { { "Killed.abc", true }, { "World.gate", false } },
             recipeCrafts = new Dictionary<string, int> { { "Recipe.Known.Sandwich", 2 } },
@@ -106,7 +106,7 @@ namespace Tests.EditMode
             {
                 victims = new List<MurderVictimSaveData>
                 {
-                    new MurderVictimSaveData { key = "worker-guid", factionIds = new List<string> { "company" }, displayName = "Tob", lawFactionId = "company" }
+                    new MurderVictimSaveData { key = "worker-guid", factionIds = new List<string> { "company" }, displayName = "Tonio", lawFactionId = "company" }
                 },
                 witnesses = new List<MurderWitnessSaveData>
                 {
@@ -120,7 +120,7 @@ namespace Tests.EditMode
             Assert.AreEqual(1, copy.fight.murder.victims.Count);
             Assert.AreEqual("worker-guid", copy.fight.murder.victims[0].key);
             CollectionAssert.AreEqual(new[] { "company" }, copy.fight.murder.victims[0].factionIds);
-            Assert.AreEqual("Tob", copy.fight.murder.victims[0].displayName);
+            Assert.AreEqual("Tonio", copy.fight.murder.victims[0].displayName);
             Assert.AreEqual("company", copy.fight.murder.victims[0].lawFactionId);
             Assert.AreEqual(2, copy.fight.murder.witnesses.Count);
             Assert.AreEqual("Fight", copy.fight.murder.witnesses[0].role);

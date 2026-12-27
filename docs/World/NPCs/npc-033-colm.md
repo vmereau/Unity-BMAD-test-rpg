@@ -1,8 +1,8 @@
-# NPC 033 — Colm
+# NPC 033 — Jordi
 
 > id: npc-033
 > type: npc
-> name: Colm
+> name: Jordi
 > status: implemented
 > location: area-001 — the quay
 > faction: none

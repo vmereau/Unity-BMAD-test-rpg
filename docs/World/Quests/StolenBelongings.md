@@ -7,7 +7,7 @@
 
 The recruiter promised that the player's belongings would travel ahead on the Company's baggage cart. They sit in an
 unlocked crate in the warehouse cellar. Every origin that had belongings starts the game with this quest; the **Wretch**
-gets no quest, no crate and no line with Voss.
+gets no quest, no crate and no line with Brossard.
 
 ---
 
@@ -38,7 +38,7 @@ gets no quest, no crate and no line with Voss.
 |---|---|---|
 | `WorldFact_Origin_HadBelongings` | `WorldFact` | `Data/Facts/`, set on the new-game boot for every origin but the Wretch |
 | `WorldFact_Origin_Wretch` | `WorldFact` | `Data/Facts/`, removes the crate |
-| `DialogueFact_Warden_Belongings` | `DialogueFact` | `Data/Facts/`, set when Voss is asked |
+| `DialogueFact_Warden_Belongings` | `DialogueFact` | `Data/Facts/`, set when Brossard is asked |
 
 ---
 
@@ -57,7 +57,7 @@ failedParts:        # none: no giver, and nobody can take the crate away
 
 notes:              # a stored fact, not a pickpocket consequence
   - fact:  DialogueFact_Warden_Belongings
-    entry: "I asked Warden Voss. He says there is no cart, and that if there was one, it was lost on the road. I don't believe him. Everything that comes into this camp goes through the warehouse."
+    entry: "I asked Warden Brossard. He says there is no cart, and that if there was one, it was lost on the road. I don't believe him. Everything that comes into this camp goes through the warehouse."
 ```
 
 ---
@@ -135,7 +135,7 @@ rewards:
 
 - [x] Facts
 - [x] `Quest_StolenBelongings`, registered in the quest log and the events manager
-- [x] Voss's extra line and the topic's second invalidation
+- [x] Brossard's extra line and the topic's second invalidation
 - [x] `PlayerReward_StolenBelongings_Completed`
 - [x] Crate, `FactStock`, `FactRemovedObject` in `StartingTown`
 - [x] `quest_report StolenBelongings` shows no Error / Warning

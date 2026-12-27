@@ -200,7 +200,7 @@ World x, z in metres; ground y 0.6 over the whole plot (0.5–0.6 measured; no l
 - Clear and on the NavMesh: the quarry road (4 m, (12.6, 2) → (45.4, −1.5) → (65.1, −10.7)); the sledge track
   (2.5 m, (47, −3.4) → (45, −11) → (42, −18.5) → (38.5, −22) → (37, −24)) and so the 3 m gap between the lodge's
   east end and the pen; the walk to the fort's drop zone (24.7, −19.8).
-- Untouched: Gorm and `Spot_Gorm_Quarry` (54.5, −9.5), `Spot_RacketGuard_QuarryGate` (54.5, −4.5), `TollGate_Quarry`
+- Untouched: Gregor and `Spot_Gorm_Quarry` (54.5, −9.5), `Spot_RacketGuard_QuarryGate` (54.5, −4.5), `TollGate_Quarry`
   (56, −5.5), the rubble tip outside the wall, the fort side entrance's pieces and its foot path.
 - Nothing a player can stand on within jump reach of a palisade top (y ≈ 5.5; jump 1.27 m): hut ridges under y 3.6,
   props at a palisade under 1.2 m, the pen's roofs sloping down toward the wall or Not Walkable.

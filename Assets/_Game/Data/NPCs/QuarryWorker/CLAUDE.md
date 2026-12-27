@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/QuarryWorker
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Bren — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Stefan — read it before writing any dialogue, memory or behaviour for this NPC.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Bren |
-| **Nickname / Known As** | Bren, "old Bren" to the younger workers |
+| **Name** | Stefan |
+| **Nickname / Known As** | Stefan, "old Stefan" to the younger workers |
 | **Profession** | Quarryman (stone cutter / hauler) |
 | **Faction / Affiliation** | None (indentured worker, `Faction_Neutral`) |
 | **Location** | Stone Quarry floor by day (area-002), tent camp at night |
@@ -24,8 +24,8 @@
 |-------|-------|
 | **Alignment** | Decent, quietly defiant |
 | **Traits** | Worn, patient, stubborn, dry-humoured, loyal |
-| **Fears / Flaws** | Too old and tired to act himself; afraid of Dace and of what he hears through the south face |
-| **Desires / Goals** | To know what happened to Odo; to pay off his tally and die anywhere but here |
+| **Fears / Flaws** | Too old and tired to act himself; afraid of Krantz and of what he hears through the south face |
+| **Desires / Goals** | To know what happened to Luc; to pay off his tally and die anywhere but here |
 
 ---
 
@@ -47,10 +47,10 @@
 
 ## Background
 
-Bren has cut stone for the Company for two years. He came off the same cart as Odo, a young worker he took under his
-wing. When the south-face crew broke into a crack with open rock behind it, Dace started a new cut there with a few
-trusted cutters and kept the rest away. Odo was drawn to the breathing sound through the crack, slipped in one night,
-and the next morning a Company door sealed it. Bren believes the boy was walled in.
+Stefan has cut stone for the Company for two years. He came off the same cart as Luc, a young worker he took under his
+wing. When the south-face crew broke into a crack with open rock behind it, Krantz started a new cut there with a few
+trusted cutters and kept the rest away. Luc was drawn to the breathing sound through the crack, slipped in one night,
+and the next morning a Company door sealed it. Stefan believes the boy was walled in.
 
 ## Dialogue Writing Rules (NPC-specific)
 
@@ -63,8 +63,8 @@ and the next morning a Company door sealed it. Bren believes the boy was walled 
 ## Quest Role
 
 Giver of **SealedPassage** (quest-002, `docs/World/Quests/SealedPassage.md`). Topics: Greeting opener (Friendly /
-Rude) → South face (accept sets `DialogueFact_QuarryWorker_PassageAccepted`) → About Odo (reminder) → I found Odo
-(truth or a kind lie; after the truth: Odo's ring (given to Bren, `giveToNpc`, also when worn) / nothing, plus "the door opens from the inside" if the player lifted the
+Rude) → South face (accept sets `DialogueFact_QuarryWorker_PassageAccepted`) → About Luc (reminder) → I found Luc
+(truth or a kind lie; after the truth: Luc's ring (given to Stefan, `giveToNpc`, also when worn) / nothing, plus "the door opens from the inside" if the player lifted the
 `InsideLatch`, gated by `Mem_QuarryWorker_KnowsLatch`) → How are you holding up? (one `After_Token` / `_Told` / `_Lied`
 memory per ending). A player who took the ring before accepting gets an extra SouthFace row, "I've been behind that door already. I found him." (gate-only `Mem_QuarryWorker_FoundFirst` on `TokenTaken`): it starts the quest and goes straight into the report. Rude in the opener closes the quest for good.
 
@@ -74,7 +74,7 @@ memory per ending). A player who took the ring before accepting gets an extra So
 
 | Asset | Path |
 |-------|------|
-| NPCEntity | `Assets/_Game/Data/NPCs/QuarryWorker/NPC_QuarryWorker.asset` (copied from Tam's: Neutral faction, base head until `/characters:portrait-face`) |
+| NPCEntity | `Assets/_Game/Data/NPCs/QuarryWorker/NPC_QuarryWorker.asset` (copied from Fabien's: Neutral faction, base head until `/characters:portrait-face`) |
 | Dialogues | `Assets/_Game/Data/NPCs/QuarryWorker/Dialogues/` (Greeting, SouthFace, Waiting, Report, After) |
 | BetterWorkBetterFood | `Dialogues/Fort/` and `Fort_Lied/` (after a lie about the ring): he asked for the quarry's cutters at the fort's gate. One of the three witnesses |
 | Scene instance | StartingTown `WorkSiteManagers/QuarryWorker` (`NPC_base Variant`, `NpcRoutine`: `QuarryWorker_Spot` 06–21, `Spot_QuarryWorker_Night` 21–06); `_killedFact` = `KilledFact_QuarryWorker` |

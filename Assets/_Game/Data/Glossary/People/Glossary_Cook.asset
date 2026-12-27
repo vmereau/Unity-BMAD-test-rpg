@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Glossary_Cook
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Aldric Sorn
+  _displayName: Aldo Serra
   _group: The camp
   _role: cook at the canteen
   _npc: {fileID: 11400000, guid: e2e8bdfae6b16de438bf2988dad1f97b, type: 2}
   _foundFact: {fileID: 0}
   _introducedBy: []
-  _note: The canteen is his, though Tob does most of the cooking. Aldric pours, serves and listens. He hears what sells in the camp after dark.
+  _note: The canteen is his, though Tonio does most of the cooking. Aldo pours, serves and listens. He hears what sells in the camp after dark.
   _laterNote: He has a use for quick hands, and he'll teach them. The canteen is the least of his trades.
   _laterNoteFact: {fileID: 11400000, guid: 63c1bc775abefe84fbe88655ee78e0ef, type: 2}
   _appearsIn:

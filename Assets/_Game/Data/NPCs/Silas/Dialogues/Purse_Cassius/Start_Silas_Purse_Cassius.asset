@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac92814fd7f780849a2ffc435cc5ae4b, type: 3}
   m_Name: Start_Silas_Purse_Cassius
   m_EditorClassIdentifier: Game::Game.Dialogue.StartDialogueNode
-  text: I beat Cassius. Pay me.
+  text: I beat Cesare. Pay me.
   nextNode: {fileID: 11400000, guid: ddb6fdd32dc465346a035190efc48aaa, type: 2}
   _voiced: 0
   _delivery: 0

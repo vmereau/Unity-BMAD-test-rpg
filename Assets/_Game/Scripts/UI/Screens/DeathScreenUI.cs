@@ -24,7 +24,7 @@ namespace Game.UI
         [SerializeField] private Button _loadQuickButton;
         [SerializeField] private Button _restartButton;
         [SerializeField] private Button _quitButton;
-        [Tooltip("\"Last save: Slot 1 · Alderath Camp · 4 minutes ago\" or \"No saved game\".")]
+        [Tooltip("\"Last save: Slot 1 · Altenau Camp · 4 minutes ago\" or \"No saved game\".")]
         [SerializeField] private TMP_Text _lastSaveText;
         [Tooltip("Region names for saves made before the name was stored in them.")]
         [SerializeField] private RegionCatalogSO _regionCatalog;

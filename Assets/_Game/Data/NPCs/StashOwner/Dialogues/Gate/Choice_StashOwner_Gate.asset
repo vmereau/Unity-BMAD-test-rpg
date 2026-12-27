@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2bbd71de1c0dc944832b9f2ea09e57c, type: 3}
   m_Name: Choice_StashOwner_Gate
   m_EditorClassIdentifier: Game::Game.Dialogue.ChoiceDialogueNode
-  text: Edwy Marl keeps the wilderness gate at night. He watches the road while my boats watch the lake, and I pay him five a boat. Two boats this week. Here's ten. Take it to him at the gate after dark, not in the yard where the sergeant can see. Will you?
+  text: Emil Maurer keeps the wilderness gate at night. He watches the road while my boats watch the lake, and I pay him five a boat. Two boats this week. Here's ten. Take it to him at the gate after dark, not in the yard where the sergeant can see. Will you?
   nextNode: {fileID: 0}
   _id: 9b69a4f292f14e340b0e9be81228d7bf
   choices:

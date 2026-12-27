@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Game.NPC
 {
     /// <summary>
-    /// One extortion racket shared by its <c>TollGate</c>s (e.g. Harl's quarry and wilderness gates): the shared facts, the
+    /// One extortion racket shared by its <c>TollGate</c>s (e.g. Zoller's quarry and wilderness gates): the shared facts, the
     /// forced toll topics and the signals the toll choices raise. Each gate keeps its own paid fact and hours. The fee itself
     /// is the pay choice's <c>ChoiceOption.goldCost</c> (single source).
     /// </summary>

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Inventory.RecipeItemSO
   itemId: 367223fe25a0413f9b49e6661f35e29a
   itemName: 'Recipe: Worker''s Sandwich'
-  description: 'Tob''s recipe, written in a careful hand on a scrap of sacking paper: bread, onion and salt pork. "Any fire will do. Don''t burn the onion."'
+  description: 'Tonio''s recipe, written in a careful hand on a scrap of sacking paper: bread, onion and salt pork. "Any fire will do. Don''t burn the onion."'
   icon: {fileID: 21300000, guid: f0196f5ff122a7b49b3a5ca12e564608, type: 3}
   maxStacks: 10
   worldItemPrefab: {fileID: 7801363158571449870, guid: f49ea98d7ea15f9429ad05b447f39750, type: 3}

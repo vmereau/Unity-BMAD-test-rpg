@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Glossary_Wat
   m_EditorClassIdentifier: Game::Game.Glossary.GlossaryEntrySO
   _kind: 0
-  _displayName: Wat
+  _displayName: Walter
   _group: The camp
   _role: quarryman, out of work
   _npc: {fileID: 11400000, guid: e753479bb72f150439f982dddef24098, type: 2}

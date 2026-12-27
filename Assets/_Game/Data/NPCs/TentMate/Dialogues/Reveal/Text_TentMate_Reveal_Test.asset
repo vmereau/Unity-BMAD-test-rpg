@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc698db6e1221934e8011b9c737b57d7, type: 3}
   m_Name: Text_TentMate_Reveal_Test
   m_EditorClassIdentifier: Game::Game.Dialogue.TextDialogueNode
-  text: Yes. Harl really did take it, and Wat really needed it back. But I also wanted to know what you'd do. I'm sorry I didn't tell you. I couldn't, until I was sure of you.
+  text: Yes. Zoller really did take it, and Walter really needed it back. But I also wanted to know what you'd do. I'm sorry I didn't tell you. I couldn't, until I was sure of you.
   nextNode: {fileID: 11400000, guid: 0a27efc7d5183744196798c3de9ee8e4, type: 2}
   _voiced: 1
   _delivery: 0

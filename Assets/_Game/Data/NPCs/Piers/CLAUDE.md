@@ -1,6 +1,6 @@
 # CLAUDE.md — Assets/_Game/Data/NPCs/Piers
 
-> Loaded when Claude accesses this NPC's data. Character sheet for Piers — read it before writing any dialogue, memory or behaviour for this NPC.
+> Loaded when Claude accesses this NPC's data. Character sheet for Sylvain — read it before writing any dialogue, memory or behaviour for this NPC.
 > World sheet: `docs/World/NPCs/npc-036-piers.md`.
 
 ---
@@ -9,7 +9,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Name** | Piers |
+| **Name** | Sylvain |
 | **Profession** | Sawyer at the timber yard, top of the big saw |
 | **Faction / Affiliation** | None. Not a rebel |
 | **Location** | The timber yard by day; sleeps in the Warren stilt hut |
@@ -24,7 +24,7 @@
 | **Alignment** | Good |
 | **Traits** | Loyal, worried, patient |
 | **Fears / Flaws** | The Company counting the planks before they are cut |
-| **Desires / Goals** | Keep Emmet out of the Wretches' Corner |
+| **Desires / Goals** | Keep Remi out of the Wretches' Corner |
 
 ---
 
@@ -37,7 +37,7 @@
 | **Tone** | Dry, level |
 | **Vocabulary** | Trade words of the saw, explained |
 | **Quirks** | Dry jokes in place of complaints |
-| **Taboo Topics** | Emmet's hand, until asked |
+| **Taboo Topics** | Remi's hand, until asked |
 
 **Sample line:**
 > "Nothing. We have six coins between the two of us, and that's our food for the week."
@@ -46,13 +46,13 @@
 
 ## Background
 
-He works the big saw with Emmet, who crushed his hand under a log. They owe the Company forty planks. He gives `OtherEndOfTheSaw`.
+He works the big saw with Remi, who crushed his hand under a log. They owe the Company forty planks. He gives `OtherEndOfTheSaw`.
 
 ---
 
 ## Dialogue Writing Rules (NPC-specific)
 
-- Says plainly what the Company would do to Emmet
+- Says plainly what the Company would do to Remi
 - Exact about planks and coins
 - Speaks to the player directly and names what the player did: no hints
 

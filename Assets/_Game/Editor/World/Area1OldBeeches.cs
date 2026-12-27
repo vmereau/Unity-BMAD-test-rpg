@@ -73,7 +73,7 @@ namespace Game.Editor.World
             if (loop != null)
                 foreach ((string name, float along, float side, string prefab) in Snares)
                 {
-                    if (GameObject.Find(QUEST_SNARES + name) != null) continue;   // Corvin's six (quest SnareLine) stand under their quest: the player checks them
+                    if (GameObject.Find(QUEST_SNARES + name) != null) continue;   // Esteban's six (quest SnareLine) stand under their quest: the player checks them
                     if (!Area1BlackFirs.TryBeside(loop, along, side, out Vector2 at, out Vector2 toPath)) { missing.Add($"{name} (past the loop's end)"); continue; }
                     if (Place(prefab, name, snares, missing) is Transform snare)
                         // The noose hangs across the model's x, which runs along the path: it is seen open by whoever walks there.
