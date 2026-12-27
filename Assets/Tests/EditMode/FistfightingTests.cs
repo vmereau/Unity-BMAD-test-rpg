@@ -44,7 +44,7 @@ namespace Game.Tests
         public void Tier_ExpertWinsOverBeginner(bool beginner, bool expert, FistTier tier) =>
             Assert.That(FistfightingRules.Tier(beginner, expert), Is.EqualTo(tier));
 
-        [TestCase(FistTier.None, 1f, 1f)]
+        [TestCase(FistTier.None, 1f, 0.75f)]
         [TestCase(FistTier.Beginner, 0.8f, 1.15f)]
         [TestCase(FistTier.Expert, 0.65f, 1.3f)]
         public void Tier_StaminaAndDamage(FistTier tier, float stamina, float damage)
@@ -134,6 +134,7 @@ namespace Game.Tests
         {
             var c = AssetDatabase.LoadAssetAtPath<CombatConfigSO>(CONFIG);
             Assert.That(c, Is.Not.Null);
+            Assert.That(c.fistUntrainedDamageMultiplier, Is.EqualTo(0.75f).Within(EPS));
             Assert.That(c.fistBeginnerStaminaMultiplier, Is.EqualTo(0.8f).Within(EPS));
             Assert.That(c.fistBeginnerDamageMultiplier, Is.EqualTo(1.15f).Within(EPS));
             Assert.That(c.fistExpertStaminaMultiplier, Is.EqualTo(0.65f).Within(EPS));

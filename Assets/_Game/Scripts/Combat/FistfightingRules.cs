@@ -61,7 +61,7 @@ namespace Game.Combat
             {
                 case FistTier.Expert: return Mathf.Max(0f, config.fistExpertDamageMultiplier);
                 case FistTier.Beginner: return Mathf.Max(0f, config.fistBeginnerDamageMultiplier);
-                default: return 1f;
+                default: return Mathf.Max(0f, config.fistUntrainedDamageMultiplier);
             }
         }
 

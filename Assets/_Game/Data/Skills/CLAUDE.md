@@ -34,7 +34,7 @@ DEX 15) and `Skill_Expert_Pickpocket` (`expert_pickpocket`, 15 LP, DEX 30, requi
 **Fistfighting** (`Combat/Skill_Fistfighting_Beginner` / `_Expert`, spec-arena-fights-2-fistfighting): `fistfighting_beginner`
 10 LP, STR 15; `fistfighting_expert` 20 LP, STR 30, requires Beginner; line "Combat". Ids read through
 `CombatConfigSO.fistBeginnerSkillId` / `fistExpertSkillId`; the effect texts quote the stamina costs (16 / 13), the damage
-(+15 % / +30 %) and Expert's cross punch: keep them in step with the config. Taught by Jean (50 / 120 g, same gate as the Kick); the Sandbox Trainer teaches both.
+(about +50 % / +75 % on untrained fists: 1.15 and 1.3 over 0.75) and Expert's cross punch: keep them in step with the config. Taught by Jean (50 / 120 g, same gate as the Kick); the Sandbox Trainer teaches both.
 
 ---
 

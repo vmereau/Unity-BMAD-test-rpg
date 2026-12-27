@@ -119,6 +119,7 @@ lower, crouch block, impacts, death, kick, jump, casting, power up, sheath (defe
 
 ### One handed — axe (`one handed/`, `Axe_AnimatorOverride`)
 
+The club left this set for the sword's (`spec-untrained-fists-and-club-swing`): `Archetype_OneHandedClub` plays `sword cut fit` / `sword cut 2 fit`, two blows, by root motion. Only the hatchet is left on it.
 The axe keeps the previous in-place two-hit combo on a scripted step (`Archetype_OneHandedAxe` → its own override copy):
 
 | Clip | State | HitboxEnable | HitboxDisable | ComboWindowOpen | ComboWindowClose |

@@ -28,21 +28,21 @@ MonoBehaviour:
   gripRoll: 0
   gripSlide: 0
   sheathSocket: 0
-  animatorOverrideController: {fileID: 22100000, guid: 5797bd63901bb7b47909da96862b891c, type: 2}
-  fullBodyCombatLocomotion: 0
+  animatorOverrideController: {fileID: 22100000, guid: 5e410d603e59ca64fb0e1f276a797f50, type: 2}
+  fullBodyCombatLocomotion: 1
   attackSteps:
-  - distance: 0.5
-    startTime: 0.35
-    duration: 0.35
-    rootMotionScale: 0
-  - distance: 0.6
-    startTime: 0.5
-    duration: 0.35
-    rootMotionScale: 0
-  - distance: 0.6
-    startTime: 0.3
+  - distance: 0.51
+    startTime: 0.15
+    duration: 0.5
+    rootMotionScale: 1
+  - distance: 0.17
+    startTime: 0.1
+    duration: 0.25
+    rootMotionScale: 1
+  - distance: 0.21
+    startTime: 0.1
     duration: 0.3
-    rootMotionScale: 0
+    rootMotionScale: 1
   defaultComboSteps: 2
   attackStaminaMultiplier: 1
   stanceDamage: 35

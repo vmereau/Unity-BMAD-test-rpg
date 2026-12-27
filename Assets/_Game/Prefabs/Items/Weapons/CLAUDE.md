@@ -110,7 +110,7 @@ the `drawnPose` (in that hand socket's space) / `sheathedPose`, the `sheathSocke
   tune it when the first Back weapon exists). If the archetype asks for Back but the socket is unassigned,
   `EquipmentVisuals` warns once and falls back to the hip.
 - Current archetypes: `Archetype_OneHandedSword`, `Archetype_OneHandedAxe` (the axe reuses `Sword_AnimatorOverride`),
-  `Archetype_OneHandedClub` (a copy of the axe's with Blunt damage and the sword's hip pose, as the axe's put the thick end through the body: poses tuned on one are not carried to the other),
+  `Archetype_OneHandedClub` (the axe's numbers with Blunt damage, the sword's clips, travel and hip pose, as the axe's put the thick end through the body: poses tuned on one are not carried to the other),
   `Archetype_Bow` (**Left** hand; Back socket; `Bow_AnimatorOverride` swaps the draw / sheathe clips and the combat idle; specs
   `spec-bow-hand-grip.md`, `spec-bow-idle-compensated-bake.md`). **Drawn pose = grip, not aim:** the handle (Drawn y ±0.075, z 0.065–0.107) lies across the
   left palm at 30° toward the fingers, its string-side face on the palm (handle centre 4.6 cm out along the palm normal), and

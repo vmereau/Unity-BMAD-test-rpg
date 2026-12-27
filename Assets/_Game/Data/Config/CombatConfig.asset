@@ -151,6 +151,7 @@ MonoBehaviour:
     rootMotionScale: 1
   fistBeginnerSkillId: fistfighting_beginner
   fistExpertSkillId: fistfighting_expert
+  fistUntrainedDamageMultiplier: 0.75
   fistBeginnerStaminaMultiplier: 0.8
   fistBeginnerDamageMultiplier: 1.15
   fistExpertStaminaMultiplier: 0.65

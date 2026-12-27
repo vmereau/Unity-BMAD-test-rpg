@@ -228,7 +228,7 @@ Two skills, ids in `CombatConfigSO` (`fistBeginnerSkillId` / `fistExpertSkillId`
 
 | Tier | Stamina × (cost of 20) | Damage × | Combo |
 |------|------------------------|----------|-------|
-| None | 1 (20) | 1 | 3 |
+| None | 1 (20) | `fistUntrainedDamageMultiplier` 0.75: under every weapon at any Strength (`StarterWeaponTests`) | 3 |
 | Beginner | `fistBeginnerStaminaMultiplier` 0.8 (16) | `fistBeginnerDamageMultiplier` 1.15 | 3 |
 | Expert | `fistExpertStaminaMultiplier` 0.65 (13) | `fistExpertDamageMultiplier` 1.3 | `fistExpertComboSteps` 4 (capped by `unarmedAttacks`) |
 

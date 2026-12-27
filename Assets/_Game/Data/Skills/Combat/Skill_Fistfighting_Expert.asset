@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Expert Fistfighting
   _line: Combat
   _description: A pit fighter's economy of movement, and the rear-hand cross that ends a man's evening.
-  _effectDescription: 'Punches cost 13 stamina and deal 30 % more damage. A fourth press ends the combo with a right cross, the hardest blow (twice the damage, more stance broken).'
+  _effectDescription: 'Punches cost 13 stamina and deal about 75 % more damage than untrained ones. A fourth press ends the combo with a right cross, the hardest blow (twice the damage, more stance broken).'
   _lpCost: 20
   _statsRequirements:
   - statType: 0

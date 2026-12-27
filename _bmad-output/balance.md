@@ -12,7 +12,7 @@
 | What | Formula | Where |
 |------|---------|-------|
 | Player raw melee | `weapon damage + scaling stat` (1:1), × 1.5 on the combo's last blow | `DamageMath.WeaponBlow`, `CombatConfigSO.weaponFinisherDamageMultiplier`, `PlayerCombat` |
-| Unarmed (fists) | `(unarmedDamage 10 + STR) × combo-step damageMultiplier` | `CombatConfigSO.unarmedDamage`, `PlayerCombat` |
+| Unarmed (fists) | `(unarmedDamage 10 + STR) × combo-step damageMultiplier × tier` (untrained 0.75, Beginner 1.15, Expert 1.3) | `CombatConfigSO.unarmedDamage`, `FistfightingRules`, `PlayerCombat` |
 | Player raw arrow | `bow damage + DEX` | `PlayerCombat.ComputeRangedDamage` |
 | Sneak attack | raw × 2 on an unaware target | `CombatConfigSO.sneakAttackDamageMultiplier` |
 | AI raw | `Entity.AttackDamage + wielded weapon damage` | `EntityBrain` |
@@ -98,6 +98,9 @@ town guard early should be a mistake, as in Gothic.
 | 3 | Jean | 180 | 10 | 15 | Trained | 30 | 80 | 150 |
 | Champion | Cesare (2 healing potions) | 220 | 12 | 20 | Expert | 50 | 150 | 250 |
 
+Nando has 5 Blunt armor instead of 10, so an untrained newcomer needs 9 punches (8 before untrained fists were lowered). From Gregor (15) on, training
+or a lot of patience is expected: untrained at STR 15, about 22 punches.
+
 | Item | Damage / Defense | Scales with |
 |------|------------------|-------------|
 | Test Sword | 8 | STR |
@@ -123,13 +126,13 @@ town guard early should be a mistake, as in Gothic.
 ## Worked examples
 
 - **Starter weapons at STR 10** (spec-starter-weapons), raw per blow: club 18 / 27, knife 19 / 19 / 28.5, hatchet 20 / 30, against
-  20 / 20 / 30 for fists and 22 / 22 / 33 for the short iron sword. Average per blow: 22.5, 22.2, 25, 23.3, 25.7. A starter weapon
-  hits about like fists and adds reach, and the club and the hatchet stagger and knock down; the sword is the first real step up.
+  15 / 15 / 22.5 for untrained fists and 22 / 22 / 33 for the short iron sword. Average per blow: 22.5, 22.2, 25, 17.5, 25.7. **Untrained fists
+  always hit softer than any weapon**, blow for blow (playtest, 2026-12-27); trained ones may not. The club and the hatchet also stagger and knock down.
 - **Fresh start vs Wolf:** STR 10 + short iron sword 12 = 22 / 22 / 33 raw − 10 armor = **12 / 12 / 23 per hit → 5 hits**. The wolf's 18 vs
   the Company Grunt armor (8) = 10 per bite → **4 bites** kill the 40 HP player. The player is underpowered.
 - **Fresh start vs Guard:** 22 / 22 / 33 − 25 armor → 2.2 / 2.2 / 8 per hit, ~37 hits. Don't.
-- **Fresh start fistfight vs a civilian (80 HP, armor 10):** fists (10 + STR 10) × 1 / 1 / 1.5 = 20 / 20 / 30 raw →
-  10 / 10 / 20 per punch → 6 punches (2 combos). Hard but winnable; a guard (armor 25) stays out of reach.
+- **Fresh start fistfight vs a civilian (80 HP, armor 10):** fists (10 + STR 10) × 0.75 × 1 / 1 / 1.5 = 15 / 15 / 22.5 raw →
+  5 / 5 / 12.5 per punch → 11 punches (4 combos). Hard but winnable; a guard (armor 25) stays out of reach.
 - **Level 10, STR 30, Flamberge (40), 30 armor:** 70 raw (105 on the last blow) vs Guard → 45, or 80 on the last blow (3 hits); the guard's ~37 raw → 7.
 - **Level 25, STR 80 (185 of ~240 LP when trained from 10), 60-dmg weapon, 70 armor, ~290 HP:** a wolf dies in 1 hit and bites for 1.8. Overpowered.
   A T4 boss (armor 110, raw 150): 140 raw → 30 per hit, but 210 on the last blow → 100; 80 per bite → still a real fight.

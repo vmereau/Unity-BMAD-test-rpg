@@ -325,6 +325,8 @@ namespace Game.Combat
         public string fistBeginnerSkillId = "fistfighting_beginner";
         [Tooltip("SkillSO.skillId of Fistfighting Expert (Data/Skills/Combat/Skill_Fistfighting_Expert). Wins over Beginner.")]
         public string fistExpertSkillId = "fistfighting_expert";
+        [Tooltip("Punch health damage x without any tier. Under 1 so that no weapon, not even a starter one, hits softer than bare hands.")]
+        [Range(0f, 1f)] public float fistUntrainedDamageMultiplier = 0.75f;
         [Tooltip("Punch stamina cost x with Beginner (the kick and weapons are never affected).")]
         [Min(0f)] public float fistBeginnerStaminaMultiplier = 0.8f;
         [Tooltip("Punch health damage x with Beginner.")]

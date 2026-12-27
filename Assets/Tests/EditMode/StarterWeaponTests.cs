@@ -4,6 +4,7 @@ using Game.Core;
 using Game.Dialogue;
 using Game.Inventory;
 using Game.NPC;
+using Game.Player;
 using Game.Progression;
 using Game.World;
 using NUnit.Framework;
@@ -84,6 +85,38 @@ namespace Tests.EditMode
                     Config.weaponFinisherDamageMultiplier), 0.001f, $"blow {i + 1}");
         }
 
+        /// <summary>Blow for blow and at any Strength: a new player never does better by putting the weapon away.</summary>
+        [Test]
+        public void UntrainedFists_HitSofterThanAnyMeleeWeapon([Values(START_STRENGTH, 30, 80)] int strength)
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:WeaponSO", new[] { GAME + "Data/Items/Weapons" }))
+            {
+                var weapon = Load<WeaponSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (weapon.scalingStat != StatType.Strength) continue;
+                for (int i = 0; i < weapon.ResolvedComboSteps; i++)
+                {
+                    float fist = DamageMath.WeaponRaw(Config.unarmedDamage, strength) * Config.unarmedAttacks[i].damageMultiplier
+                        * FistfightingRules.DamageMultiplier(Config, FistTier.None);
+                    Assert.Less(fist, DamageMath.WeaponBlow(weapon.damageBonus, strength, i == weapon.ResolvedComboSteps - 1,
+                        Config.weaponFinisherDamageMultiplier), $"{weapon.name}, blow {i + 1}");
+                }
+            }
+        }
+
+        [Test]
+        public void Club_StrikesWithTheSwordsClips_AndTheirTravel()
+        {
+            var club = Load<WeaponArchetypeSO>(WEAPONS + "Archetypes/Archetype_OneHandedClub.asset");
+            var sword = Load<WeaponArchetypeSO>(WEAPONS + "Archetypes/Archetype_OneHandedSword.asset");
+            Assert.AreSame(sword.animatorOverrideController, club.animatorOverrideController);
+            Assert.IsTrue(club.fullBodyCombatLocomotion);
+            for (int i = 0; i < club.defaultComboSteps; i++)
+            {
+                Assert.IsTrue(club.attackSteps[i].UsesRootMotion, "the clip moves the body");
+                Assert.AreEqual(sword.attackSteps[i].distance, club.attackSteps[i].distance, "the step an NPC takes");
+            }
+        }
+
         [TestCase(CLUB, 8f, 35f, true, DamageType.Blunt)]
         [TestCase(KNIFE, 9f, 15f, false, DamageType.Slash)]
         [TestCase(HATCHET, 10f, 35f, true, DamageType.Slash)]
@@ -155,8 +188,10 @@ namespace Tests.EditMode
 
             string said = "";
             for (DialogueNode node = start.nextNode; node != null; node = node.nextNode) said += node.text + " ";
-            foreach (string named in new[] { "Conti", "club", "Tonio", "knife", "Brossard", "Ulrich Holtz", "hatchet" })
+            foreach (string named in new[] { "aren't allowed weapons", "club", "branch leaning by the fire" })
                 StringAssert.Contains(named, said);
+            foreach (string found in new[] { "Tonio", "knife", "Holtz", "hatchet" })
+                StringAssert.DoesNotContain(found, said, "the player finds these himself");
             CollectionAssert.Contains(Load<NPCEntity>(HOBB).memories, memory, "on his list, or the topic never shows");
         }
 

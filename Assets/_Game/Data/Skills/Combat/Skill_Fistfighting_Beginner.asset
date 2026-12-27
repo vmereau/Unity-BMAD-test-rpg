@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Beginner Fistfighting
   _line: Combat
   _description: How to throw a punch from the legs and keep the guard up between blows, as the pit men do.
-  _effectDescription: Punches cost 16 stamina instead of 20 and deal 15 % more damage.
+  _effectDescription: Punches cost 16 stamina instead of 20 and deal about 50 % more damage.
   _lpCost: 10
   _statsRequirements:
   - statType: 0

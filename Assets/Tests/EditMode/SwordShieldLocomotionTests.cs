@@ -136,14 +136,14 @@ namespace Tests.EditMode
         }
 
         [Test]
-        public void OnlyTheSwordArchetype_HasFullBodyCombatLocomotion()
+        public void OnlyTheSwordAndTheClub_HaveFullBodyCombatLocomotion()
         {
             var guids = AssetDatabase.FindAssets("t:WeaponArchetypeSO", new[] { ARCHETYPES.TrimEnd('/') });
             Assert.That(guids, Is.Not.Empty, "no archetype found");
             foreach (var guid in guids)
             {
                 var archetype = AssetDatabase.LoadAssetAtPath<WeaponArchetypeSO>(AssetDatabase.GUIDToAssetPath(guid));
-                Assert.That(archetype.fullBodyCombatLocomotion, Is.EqualTo(archetype.name == "Archetype_OneHandedSword"), archetype.name);
+                Assert.That(archetype.fullBodyCombatLocomotion, Is.EqualTo(archetype.name is "Archetype_OneHandedSword" or "Archetype_OneHandedClub"), archetype.name);
             }
         }
     }
